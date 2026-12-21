@@ -52,7 +52,8 @@ const page = (t) => {
   return view;
 };
 /** @param {any} t @returns {string} */
-const textOf = (t) => { const v = page(t); const out = v.container.textContent || ''; v.unmount(); return out; };
+const textOf = (t) => { const v = page(t); v.container.querySelectorAll('.lk-account__note').forEach((n) => n.before(' ')); // THE SWITCH (T-19): an account row's note is its own block; read as one line
+  const out = v.container.textContent || ''; v.unmount(); return out; };
 
 /** [seed, the unmarked line that must NOT print, what prints instead] */
 const NOT = /** @type {const} */ ([

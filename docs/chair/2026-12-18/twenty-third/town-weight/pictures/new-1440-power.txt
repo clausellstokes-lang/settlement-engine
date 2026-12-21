@@ -1,0 +1,176 @@
+Who runs this settlement?
+?
+THE POWER:
+Merchant Guild Council (minor)
+THE SEAT:
+Roswitha Lenz, the senior guild master and Master of the Guilds
+PUBLIC LEGITIMACY:
+Contested
+STABILITY:
+Vulnerable (decisions shaped from outside)
+CRIMINAL CAPTURE:
+CRIMINAL: ADVERSARIAL
+
+The Merchant Guild Council governs Schwarzwalde. Its seat is held by Roswitha Lenz, the senior guild master and Master of the Guilds. In Schwarzwalde, the Merchant Guild Council's right to rule is contested. Poverty and hunger are the reason. The Merchant Guild Council has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet.
+
+The seat and its contenders (4)
+
+Who holds and who contests the seat. Open a power to see the institutions behind it.
+
+Merchant Guild Council RULERMerchantMINOR
+
+Merchant Guilds COULD CONTENDMerchantMINOR
+
+Military/Guard COULD CONTENDMilitaryMINOR
+
+Religious Authorities COULD CONTENDReligiousMINOR
+
+The powers (9)
+
+Merchant Guilds
+Could contest the seat
+Merchant18
+
+9 members · first Aleidis Lenz · second Siegfried Walter · third Wendelgard Huber
+
+Military/Guard
+Could contest the seat
+Military14
+
+7 members · first Valentin Werner · second Simon Graf · third Franziska Vogel
+
+“Nobody asks us anything.”
+Simon Graf, the prison warden
+
+Religious Authorities
+Could contest the seat
+Religious14
+
+4 members · first Irmgard Mayer · second Meinhard Friedmann · third Josef Wagner
+
+“We do more of the work, so we should have more say.”
+Cordula Engel, the midwife
+
+Merchant Guild Council
+Holds power
+Merchant11
+
+13 members · first Roswitha Lenz · second Luise Friedmann · third Rainer Frank
+
+“Those the rulers wronged are still helped by their neighbours.”
+Irmgard Mayer, the senior priestess
+
+Noble FamiliesNoble10
+
+2 members · first Yohan Jäger · second Wolfger Mayer
+
+Craft GuildsMerchant9
+
+21 members · first Bertram Schmidt · second Theodor Roth · third Paul Müller
+
+The Independent BlocOther9
+
+1 member · first Thomas Meyer
+
+Thieves' GuildCriminal8
+
+6 members · first Wicher Lenz · second Leonhard Brauer · third Cuno Maier
+
+Arcane OrdersArcane7
+
+1 member · first The Archmagister
+
+The web (8)
+
+How the powers stand to one another, grouped by the kind of tie.
+
+COMPETITIVE
+(3)
+
+Merchant Guild Council STABLE Thieves' Guild
+
+The Merchant Guild Council is hunting the Thieves' Guild in earnest but not catching all of it; the Thieves' Guild pulls back and regroups, and does not go away.
+
+Merchant Guilds STABLE Craft Guilds
+
+The Merchant Guilds buy the materials, set the prices and sell the goods; the Craft Guilds only make them, and their masters are becoming hired hands in all but name.
+
+Thieves' Guild ESCALATING Military/Guard
+
+The Guard is hunting the Thieves' Guild in earnest and making real arrests; the Thieves' Guild knows the streets and the people better, hides, and comes back.
+
+DEPENDENT
+(4)
+
+Merchant Guild Council STABLE Merchant Guilds
+
+The Merchant Guild Council needs the taxes and loans of the Merchant Guilds, and the Merchant Guilds need the Merchant Guild Council to enforce their contracts and keep the law. Neither can afford to ruin the other.
+
+Merchant Guild Council STABLE Religious Authorities
+
+The Merchant Guild Council holds the seat and collects the taxes; the Religious Authorities tell people that the Merchant Guild Council's rule is right and ordained. Each props up the other.
+
+Merchant Guilds STABLE Religious Authorities
+
+The money of the Merchant Guilds pays for the charity of the Religious Authorities, and the charity keeps the poor quiet. Each needs the other, and neither likes it.
+
+Noble Families DECLINING Merchant Guild Council
+
+The Noble Families live under the rule of the Merchant Guild Council but keep enough rights of their own (land, courts, levies) to bargain, not simply obey.
+
+SYMBIOTIC
+(1)
+
+Merchant Guild Council STABLE Military/Guard
+
+The Merchant Guild Council gives the orders and the Guard carries them out; each needs the other to stay strong. Even so, the two are now at odds over a broken promise of support.
+
+The shape of authority
+
+What the Merchant Guild Council at Schwarzwalde fears most is running out of money, and every decision is made with that in mind.
+
+Rule and succession
+
+Schwarzwalde is waiting. The hall could change hands within the season and the city has already begun arranging itself for both answers.
+
+Crime and the hall
+
+Somebody at Schwarzwalde does very well out of business nobody asks about; the money is all anyone sees.
+
+Who really runs this city
+
+For the DM only. Nothing here appears on a player view or a shared page.
+
+THE RULING THREE OF MERCHANT GUILD COUNCIL
+
+Head · Roswitha Lenz, the senior guild master
+
+Second · Luise Friedmann, the mint master
+
+Third · Rainer Frank, the master of granaries
+
+WHO ANSWERS TO WHOM
+
+Thieves' Guild · led by Wicher Lenz, the gang boss
+
+handled by Cuno Maier, the network's spider (Underground network)
+
+Dagmar Schwarz, the master carpenter (Carpenters) · brings a place for the money and the goods · held over them: a secret
+
+handled by Leonhard Brauer, the keeper of the houses (Brothel quarter)
+
+Meinhard Friedmann, the senior abbot (Multiple monasteries) · brings protection and decisions · held over them: someone they love
+
+handled by Peter Jung, the front man (Front businesses)
+
+Dominik Schäfer, the bath-keeper (Public bathhouse) · brings a place for the money and the goods · a silent partnership
+
+THE FRONTS
+
+Carpenters · Dagmar Schwarz · fronts for Thieves' Guild · handled by Cuno Maier
+
+Public bathhouse · Dominik Schäfer · fronts for Thieves' Guild · handled by Peter Jung
+
+THE HALL
+
+Fighting the criminals. The Thieves' Guild works against the Merchant Guild Council, and the Merchant Guild Council is ahead. Nobody at its head answers to the criminals.

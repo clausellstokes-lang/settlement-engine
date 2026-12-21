@@ -6,53 +6,42 @@
    corner or shadow. The header the rail docks under is the list's one property (--lk-sl-dock, sectionList.css). */
 
 .lk-dr-frame { container: lkdr / inline-size; --lk-dr-pad: 0.75rem; }
+.lk-dr-pin { display: none; }
 .lk-dr { display: none; }
-/* THE RIBBON (E-65): the owner's picture in two layers, the shade under the band, each filling the box; drawn only while the rail
-   is shut; the lift's second copy of the shade at no strength at rest. Its red is the picture's own. Its name is spoken only
-   while shut. */
-.lk-dr__spoken { display: none; }
-.lk-dr__ribbon { display: none; position: relative; width: 54px; height: 24px; }
-.lk-dr__ribbon > img { position: absolute; left: 0; top: 0; display: block; width: 54px; height: 24px; }
-.lk-dr__lift { opacity: 0; }
+/* THE FOLDS (BOX FOLDS 1, F1 and F3): a part folded is its head line alone. The sections' head folds the list; the actions' head
+   folds every line after it. Read wherever the box stands (the box itself is drawn only on a desk, below). */
+.lk-dr > .lk-dr__head:not([open]) + .lk-dr__body > .lk-sl-list { display: none; }
+.lk-dr__actions > .lk-dr__head:not([open]) ~ * { display: none; }
 
-/* THE VERBS, in the rail and in the row's menu alike: one line each and no box (the kit's verb draws each). A running verb
-   shows its hint line, the progress words, at rest. */
+/* THE ACTIONS, in the rail and in the row's menu alike: one line each (organic/ActionLine.jsx and its sheet; DRAFT ACTIONS 7, S3,
+   X-2 point 3 (c)). IN THE BOX each line stands at the section links' pitch (26 px a line at 1,440), no hint line under it at rest;
+   a running action's progress words stand on its own line. IN THE ROW'S MENU (the phone) each line keeps its touch height. */
 .lk-dr__verbs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; }
-.lk-dr__act { display: flex; flex-direction: column; min-height: 2.25rem; justify-content: center; }
-/* UNIT V (the chair's ruling of 09:20 UTC): THE BUSY LINE IS DRAWN AT REST under its inert verb, in the flow, in the form of the
-   main verb's hint (the kit's rule for it), no ground and no edge; under the pointer and the focus it stays in the flow. The kit
-   hides a hint that is not the main verb's, and floats it under the pointer, by rules of three classes: these weigh four, so
-   they win in any order, and they set the place outright (position, left, top, width), so no custom property of the kit's
-   pointer rule moves the line. */
-.lk-dr .lk-dr__act--busy > .lk-verbline > .lk-verb__hint,
-.lk-dr-row__menu .lk-dr__act--busy > .lk-verbline > .lk-verb__hint {
-  display: block; flex-basis: 100%; position: static; left: auto; top: auto; z-index: auto; width: auto; max-width: var(--lk-measure);
-  padding: 0; border: 0; background: none; font-family: var(--_serif); font-size: var(--lk-t5); line-height: 1.45; color: var(--_ink-body);
-}
-/* UNIT V: A LAUNCH VERB IN THE RAIL AND IN THE ROW'S MENU IS DRAWN AS ITS SIBLINGS (E-52 point 2 (c)): no ground, no edge, no
-   padding of its own, the siblings' ink and their one underline; "Available at launch" stays after it, the kit's note. */
-/* UNIT V2 (the chair's ruling of 10:00 UTC): A SECOND LINE BINDS TO ITS OWN VERB. A verb's box is 44 px and its words 17, so a
-   line under the box stood midway between its verb and the next; the main verb's hint, the busy line and (in the rail, where it
-   stands under its verb) the note are drawn up into the foot of their verb's box, never pressable themselves (a press on the
-   verb's box lands on the verb). THE NOTE is a remark: the serif small type, regular, in the launch hue; in the narrow row's menu,
-   where it stands beside its verb, it stays there. */
-.lk-dr .lk-verbline--main > .lk-verb__hint, .lk-dr-row__menu .lk-verbline--main > .lk-verb__hint,
-.lk-dr .lk-dr__act--busy > .lk-verbline > .lk-verb__hint, .lk-dr-row__menu .lk-dr__act--busy > .lk-verbline > .lk-verb__hint,
-.lk-dr .lk-verbline > .lk-verb__note { margin-top: -0.65rem; pointer-events: none; }
-.lk-dr .lk-verbline > .lk-verb__note { flex-basis: 100%; }
-.lk-dr .lk-verb__note, .lk-dr-row__menu .lk-verb__note { font-family: var(--_serif); font-weight: 400; pointer-events: none; }
-.lk-dr .lk-verb--launch, .lk-dr-row__menu .lk-verb--launch { background: none; border: 0; padding: 0; }
-.lk-dr .lk-verb--launch .lk-verb__text, .lk-dr-row__menu .lk-verb--launch .lk-verb__text { color: inherit; text-decoration: underline 1px var(--_hairline); }
+.lk-dr__act { display: flex; flex-direction: column; max-width: 100%; min-width: 0; justify-content: center; }
+.lk-dr-row__menu .lk-act__press, .lk-dr-row__menu .lk-act__press.sf-btn { padding-block: 0; line-height: 2.75rem; }
+/* THE WORDS' FLOOR (CURES LOOK 1, unit (12)): an action's line is a pressed word, at the house's UI-large step (14 px at a phone, 15
+   at the desk), in the row's menu here and in the box beside its links (below); the line's own sheet (actionLine.css) is unchanged. */
+.lk-dr-row__menu .lk-act__press, .lk-dr-row__menu .lk-act__press.sf-btn { font-size: var(--oc-type-uiL); }
 
 /* NARROWER THAN 60rem: THE DOCKED ROW (the list's own row). "Jump to" at its left; at its right one control, "Actions", a word,
    which opens every verb. With no list the row holds "Actions" alone, at its right. */
 .lk-dr-row__more { position: relative; flex: none; margin-left: auto; }
 .lk-dr-row__ctl {
   list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem;
-  font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong);
+  font-family: var(--_sans); font-size: var(--oc-type-uiL); font-weight: 700; color: var(--_ink-strong);
   text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline);
 }
 .lk-dr-row__ctl::-webkit-details-marker { display: none; }
+/* ITS MARK AT THE LINE'S RIGHT END (CURES LOOK 1, unit (6); X-8 point 6 (6)): the control is the kit's section fold by its two
+   classes (organic/DossierRail.jsx), so the ruled pair stands after the word as it stands everywhere else (organicDevices.css,
+   `.lk-secfold__summary::after`, never copied here): open the down-pointing triangle, folded the up-pointing one. The fold's own
+   rule and room are taken off; a room of 1.25rem parts the control from the "Jump to" field, whose own mark stands at the
+   field's right end and no longer reads as a mark before "Actions". */
+.lk-dr-row__more.lk-secfold { padding: 0 0 0 1.25rem; border: 0; }
+.lk-dr-row__ctl::after { margin-left: 0.35em; font-weight: 400; }
+/* AS WIDE AS ITS WORDS AND ITS MARK (EDIT TABS 8, unit (P45); the owner's picture 45): Edit mode's room for the marks' column at a
+   section fold's right (styles/editKit.css) is not this control's: it holds no marks, and the room took the "Jump to" field's. */
+.lk-dr-row__more > .lk-dr-row__ctl.lk-secfold__summary { padding-right: 0; }
 .lk-dr-row__menu {
   position: absolute; right: 0; top: 3rem; z-index: 3; box-sizing: border-box; width: min(18rem, calc(100cqi - 2rem)); padding: 0.5rem 0.9rem;
   background-color: var(--_ground); border: 1px solid var(--_hairline);
@@ -63,53 +52,229 @@
   .lk-dr-row__menu { left: 0; right: 0; top: 100%; width: auto; }
 }
 
-/* A DESK, BY THE RAIL'S OWN CONTAINER: ONE RAIL ON THE LEFT, in the list's margin, pinned under the site's header, never running
-   past the window. */
+/* A DESK: THE BOOKMARKS OF THE DOSSIER, A BOX OUTSIDE THE SHEET, ATTACHED TO ITS SIDE AND STICKING OUT (FIRST SCREEN 3; the owner's
+   word of 2026-12-15, "the dossier should have its full with and then a box is attached to it from the side sticking out", in the
+   chair's message of 00:57 UTC). THE SHEET IS WHOLE: the page's column takes the frame's whole width at every state; nothing of
+   the sheet is cut away for the bookmarks. The pin is a grid item of no width standing at the sheet's side edge in the column's
+   own cell, sticky under the dark bar's foot (--lk-bm-top, handed by organic/DossierRail.jsx from the bar's own box, else the
+   site's header) to the sheet's foot; the box hangs from it outside the sheet, its near side on the sheet's edge (the card's
+   transparent pixel of border), as short as what it holds. ITS PAPER is the page's own tone (--sem-page-bg, the colour the ground's paper is drawn in past the sheet: one colour, the chair's T-34), whole under its words; its top,
+   its far side and its foot dissolve into the picture by the ground's own generated outline (`--wash-paper` and its bands,
+   styles/wash/wash-dossier.css, DOSSIER GROUND 1), painted as the box's border image past its box; the near side carries
+   nothing. THE BOX STANDS WHERE THE WINDOW HOLDS IT beside the sheet at the frame's floor (80rem): narrower, the frame's own
+   row (the list's "Jump to" row and its "Actions"). */
 @container lkdr (min-width: 60rem) {
-  .lk-dr {
-    display: flex; flex-direction: column; grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: var(--lk-sl-dock); z-index: 2;
-    max-height: calc(100vh - var(--lk-sl-dock)); box-sizing: border-box; padding: 0 0.5rem 0 var(--lk-sl-gutter); background-color: var(--_ground);
+  @media (max-width: 79.99rem) {
+    .lk-sl-sheet > .lk-sl-jump { display: flex; }
   }
-  /* THE HEAD LINE, a native disclosure: "Jump to" (or, with no list, "Actions") and "Hide". */
-  .lk-dr > details { flex: none; }
-  .lk-dr > details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; border-bottom: 1px solid var(--_hairline); }
-  .lk-dr > details > summary::-webkit-details-marker { display: none; }
-  .lk-dr__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
-  .lk-dr__hide {
-    margin: 0 0 0 auto; display: inline-flex; align-items: center; min-height: 2.75rem;
-    font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong);
-    text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline);
-  }
-  /* THE BODY: the list, which scrolls inside itself where the list and the actions do not both fit; one hairline; the actions,
-     which stay whole. */
-  .lk-dr__body { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto; }
-  .lk-dr > details:not([open]) + .lk-dr__body { display: none; }
-  .lk-dr .lk-sl-list { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: var(--lk-dr-pad) 0; }
-  .lk-dr__actions { flex: none; border-top: 1px solid var(--_hairline); padding: var(--lk-dr-pad) 0 1rem; }
-  .lk-dr__body > .lk-dr__actions:first-child { border-top: 0; }
-  .lk-dr__actions > .lk-dr__label { display: block; margin: 0 0 0.25rem; }
+}
+/* THE BOX STANDS AT EVERY WINDOW FROM 80rem (THE EQUAL BANDS, the owner's word in the chair's message of 04:15 UTC on 2026-12-15,
+   point (d)): at 1,280 the sheet is 832 wide, so the box asks a frame of 51rem, under the list's own 60rem; there the box's sheet
+   draws what the list's desk form draws (sectionList.css): the list shown in the box, the row hidden, the gutter, where a jump
+   lands. */
+@container lkdr (min-width: 51rem) {
+  @media (min-width: 80rem) {
+    .lk-sl-sheet:has(> .lk-dr-pin) { --lk-sl-gutter: clamp(1rem, 2cqi, 1.5rem); }
+    .lk-sl-sheet:has(> .lk-dr-pin) > .lk-sl-jump { display: none; }
+    .lk-sl:has(.lk-dr-pin) .lk-sl-column [id] { scroll-margin-top: calc(var(--lk-sl-dock) + 0.75rem); }
+    .lk-sl-sheet:has(> .lk-dr-pin) { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .lk-sl-sheet:has(> .lk-dr-pin) > .lk-sl-column { grid-area: 1 / 1; overflow-x: hidden; overflow-x: clip; }
+    /* THE ONE SPOT (the twentieth chair's T-51 point 1 (g) (viii)): the box and its ribbon keep one spot on the screen from the first
+       pixel of scroll: the pin sticks at the box's rest top (--lk-bm-rest, the tab's first line at scroll 0, handed by the part with
+       the box's whole height --lk-bm-h). On a short window the box stands just high enough to fit whole between the header's foot
+       (or a pinned bar's, --lk-bm-top) and the footer strip's top, never above its own card, which clips it (--lk-bm-card); where
+       even that does not fit, its list (else its body) scrolls inside it. THE SPOT AT THE BAR'S FOOT (the owner's words of 2026-12-15,
+       X-2 point 3 (b); DRAFT ACTIONS 6, S2): the spot's top is the dark bar's foot as it stands at scroll 0 (--lk-bm-at, with the part's
+       one named offset); the pin still sticks at its own place, and the box is drawn that far above it. THE BOX'S WIDTH (the chair's
+   ruling of 20:17 UTC on S3): the width the part hands (--lk-bm-w: up to 13.5rem where the margin holds it), else its least. */
+    .lk-dr-pin {
+      display: block; grid-area: 1 / 1; justify-self: start; align-self: start; width: 0; height: 0;
+      --_bm-rest: var(--lk-bm-rest, var(--lk-bm-top, var(--lk-sl-dock))); --_bm-floor: var(--sf-footer-inset, 0px);
+      --_bm-spot: clamp(max(var(--lk-bm-top, var(--lk-sl-dock)), var(--lk-bm-card, 0px), min(var(--lk-bm-clear, 0px), var(--lk-bm-at, var(--_bm-rest)), 100vh - var(--_bm-floor) - var(--lk-bm-least, 100vh))), 100vh - var(--_bm-floor) - var(--lk-bm-h, 0px), var(--lk-bm-at, var(--_bm-rest)));
+      position: sticky; top: var(--_bm-rest); z-index: 2;
+    }
+    .lk-dr[data-scrolls] > .lk-dr__body { overflow-y: auto; }
+    .lk-dr {
+      display: flex; flex-direction: column; position: absolute; top: calc(var(--_bm-spot) - var(--_bm-rest)); right: 1px; width: var(--lk-bm-w, var(--lk-bm-box)); box-sizing: border-box;
+      max-height: calc(100vh - var(--_bm-floor) - var(--_bm-spot)); padding: 0 var(--lk-sl-gutter) 0.25rem;
+      background-color: var(--sem-page-bg);
+      border-image: var(--wash-box-l) 0 fill / 0 / var(--wash-box-dt) 0 var(--wash-box-db) var(--wash-box-dl);
+    }
+    /* THE HEAD LINES (BOX FOLDS 1, F2): "Jump to" over the list and "Actions" over the actions, each the kit's section fold (its
+       pointer, its marker hidden, its 44 px target, ITS MARK: organicDevices.css, `.lk-secfold__summary::after`, never copied here),
+       the fold's own rule and room taken off; the line whole the one press target, its words at the left and the mark at the box's
+       right inner edge. The line under "Jump to" stands while the sections are open, so that folded the box keeps one hairline. */
+    .lk-dr .lk-dr__head { flex: none; padding: 0; border: 0; }
+    .lk-dr__head > summary { display: flex; align-items: center; gap: 0.75rem; }
+    .lk-dr__head > summary::after { margin-left: auto; }
+    .lk-dr > .lk-dr__head[open] > summary { border-bottom: 1px solid var(--_hairline); }
+    .lk-dr__label { font-family: var(--_sans); font-size: var(--oc-type-uiL); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
+    /* THE BODY: the list, which scrolls inside itself where the list and the actions do not both fit; one hairline; the actions,
+       which stay whole. */
+    .lk-dr__body { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto; }
+    .lk-dr .lk-sl-list { display: block; flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: var(--lk-dr-pad) 0; }
+    /* THE LIST HOLDS WHOLE LINES (CURES LOOK 3, unit (42)): the part ends the list's height under the last whole line, with the room
+       below it up to 1rem (`BM_LIST_FADE_REM`, handed as --lk-sl-fade); while more lies below, that band fades into the paper,
+       never a line cut hard. The keyboard's focus within the list lifts the fade. */
+    .lk-dr .lk-sl-list[data-more]:not(:has(:focus-visible)) {
+      -webkit-mask-image: linear-gradient(to bottom, currentColor calc(100% - var(--lk-sl-fade, 1rem)), transparent);
+      mask-image: linear-gradient(to bottom, currentColor calc(100% - var(--lk-sl-fade, 1rem)), transparent);
+    }
+    /* THE WORDS' FLOOR (CURES LOOK 1, unit (12)): the box's links and its action lines are pressed words, at the house's UI-large step (14 px at a phone,
+       15 at the desk); the list's own sheet keeps the label size where the list stands without the box */
+    .lk-dr .lk-sl-list a, .lk-dr .lk-act__press, .lk-dr .lk-act__press.sf-btn { font-size: var(--oc-type-uiL); }
+    .lk-dr__actions { flex: none; border-top: 1px solid var(--_hairline); padding: var(--lk-dr-pad) 0 1rem; }
+    .lk-dr__body > .lk-dr__actions:first-child { border-top: 0; }
+    .lk-dr__actions > .lk-dr__head > summary { min-height: 1.5rem; margin: 0 0 0.25rem; }
+    .lk-dr__actions:has(> .lk-dr__head:not([open])) { padding-bottom: 0; }
 
-  /* SHUT (E-57, E-65): nothing is left but the ribbon, lying across the sheet's left edge: its box, 54 by 24 px and the pressable
-     area, stands 18 px outside the sheet's edge and 36 px inside it, its top 10 px below the top of where the rail's head stood,
-     pinned as the rail is pinned. Its name is spoken and never drawn. The sheet takes the rail's room. */
-  .lk-sl-sheet:has(> .lk-dr > details:not([open])) { grid-template-columns: 0 minmax(0, 1fr); }
-  .lk-sl-sheet:has(> .lk-dr > details:not([open])) > .lk-sl-column { grid-column: 1 / -1; }
-  .lk-dr:has(> details:not([open])) { width: 0; max-height: none; padding: 0; overflow: visible; background: none; }
-  .lk-dr > details:not([open]) > summary { display: block; width: 54px; min-height: 0; height: 24px; margin: 10px 0 0 -18px; padding: 0; border: 0; }
-  .lk-dr > details:not([open]) .lk-dr__label, .lk-dr > details:not([open]) .lk-dr__hide { display: none; }
-  .lk-dr > details:not([open]) .lk-dr__spoken {
-    display: block; position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-  }
-  .lk-dr > details:not([open]) .lk-dr__ribbon { display: block; }
-  /* THE LIFT (E-65 point 4): under a pointer or the keyboard's focus a second copy of the shade comes in at half strength and,
-     unless a person has asked for reduced motion, the band rises 1 px. */
-  .lk-dr > details:not([open]) > summary:hover .lk-dr__lift, .lk-dr > details:not([open]) > summary:focus-visible .lk-dr__lift { opacity: 0.5; }
-  @media (prefers-reduced-motion: no-preference) {
-    .lk-dr__band { transition: transform 120ms ease-out; }
-    .lk-dr > details:not([open]) > summary:hover .lk-dr__band, .lk-dr > details:not([open]) > summary:focus-visible .lk-dr__band { transform: translateY(-1px); }
+    /* AT THE PAGE'S END (T-26 point 2 (e); the owner: "it also fades out if the users scroll all the way to the bottom to see the
+       picture"): over the window's last 9rem of scroll the box fades to nothing, and at the end it can be neither seen, pressed nor
+       reached; it returns on the way up. DRIVEN BY THE PAGE'S OWN SCROLL TIMELINE, no script: the browser runs the opacity on its
+       compositor and turns the visibility once, at the end. Never while the keyboard's focus is within it. Where a person asks for
+       reduced motion nothing fades: the box is there, or (at the very end) it is not. A browser without scroll timelines keeps
+       the box. */
+    @supports (animation-timeline: scroll()) {
+      .lk-dr { animation: lk-dr-away linear both; animation-timeline: scroll(root block); animation-range: calc(100% - 9rem) 100%; }
+      .lk-dr:has(:focus-visible) { animation: none; } /* the keyboard's focus alone (T-39 point 3 (d)): a pointer's press holds nothing */
+      @media (prefers-reduced-motion: reduce) { .lk-dr { animation-timing-function: steps(1, jump-end); } }
+    }
+
+    /* THE SIDE, A PREFERENCE (T-26 point 2 (j)): at the right the pin stands at the sheet's right edge and the box hangs beyond it,
+       its free sides mirrored. The floating scroll buttons and the card of next steps stand at the window's lower
+       right corner: there the box ends short of them (its foot room) and its list scrolls within. */
+    .lk-dr-frame--right .lk-dr-pin { justify-self: end; --_bm-floor: 11.5rem; }
+    .lk-dr-frame--right .lk-dr {
+      right: auto; left: 1px;
+      max-height: calc(100vh - max(var(--_bm-spot), var(--lk-dr-top, 0px)) - var(--_bm-floor));
+      border-image: var(--wash-box-r) 0 fill / 0 / var(--wash-box-dt) var(--wash-box-dr) var(--wash-box-db) 0;
+    }
   }
 }
 
+@keyframes lk-dr-away { to { opacity: 0; visibility: hidden; } }
+
+/* THE SHEET'S PLACE AND WIDTH ARE THE WINDOW'S ALONE (THE EQUAL BANDS, the owner's word in the chair's message of 04:15 UTC on
+   2026-12-15, in place of T-35 point 2 (b) and T-36 point 1's standing aside), on every face that draws the dossier's card, with
+   bookmarks or without, open or hidden, on every tab: THE SHEET IS CENTRED IN THE WINDOW IN BOTH STATES and never moves at a press.
+   Where the box stands the window keeps a band of the box's room on EACH side of the sheet, the box in the band on its own side
+   and the picture in the other, equal; the sheet takes its cap or what the two bands leave, whichever is less. The card's
+   horizontal clip goes to the tab's column while the box stands, so the box may stick out past the card.
+   ONE ELEMENT A FACE TAKES THE PLACE (FIRST SCREEN 4; the chair's T-35 point 4 (b)): the card itself, or, on a face where a dark bar
+   and a notice line stand above the card and outside it (a made draft on Create, GenerateWizard.jsx), the wrapper that holds the
+   three, `.lk-sheet-place`, its cap handed as `--lk-sheet-cap`; the card inside such a wrapper fills it. So the bar, the line and
+   the card have one place and one width at every state. */
+/* THE BOX'S LEAST WIDTH (FIRST SCREEN 4, unit 4; the chair's T-35 point 4 (e)): 12rem, measured: the longest common entry on one
+   line, "Knowledge & information" in the list's own type (144 px), and the box's padding (48 px); the maker's longest action, "Edit
+   (Cartographer)", is 114 px. A longer entry wraps. Its far band keeps 2rem: the box's room, and the band on each side. */
+.lk-dossier-card, .lk-sheet-place { --lk-bm-box: 12rem; --lk-bm-room: calc(var(--lk-bm-box) + 2rem); }
+@media (min-width: 80rem) {
+  /* NO BOX ON THIS PAGE: the sheet centred at its cap or the room, whichever is less. */
+  .lk-dossier-card, .lk-sheet-place {
+    --_lk-w: min(100%, var(--lk-sheet-cap, 100%));
+    box-sizing: border-box; width: var(--_lk-w);
+    margin-left: calc((100% - var(--_lk-w)) / 2);
+  }
+  /* WHERE THE BOX STANDS, OPEN OR HIDDEN (THE EQUAL BANDS; THE ONE RULE of T-36 point 1 (c)): the sheet's width is the same in both
+     states at every width, the lesser of its cap and the window less the box's room twice; centred, so the two bands are equal. */
+  .lk-dossier-card:where(:has(.lk-dr-frame--box)), .lk-sheet-place:where(:has(.lk-dr-frame--box)) {
+    --_lk-w: min(100%, var(--lk-sheet-cap, 100%), 100vw - 2 * var(--lk-bm-room));
+  }
+  .lk-sheet-place .lk-dossier-card { width: auto; margin-left: 0; }
+  .lk-dossier-card:has(.lk-sl-sheet > .lk-dr-pin) { overflow-x: visible; overflow-y: clip; }
+}
+/* A SAVED OR SHARED PAGE'S CARD, ITS PLACE (PAPER 4, unit (5)): the card's own parent takes the card's place and width by the
+   rules above, the card filling it, so the page's paper can lie under the card outside its clip (styles/siteWash.css). */
+:has(> .lk-dossier-card):not(.lk-sheet-place *) { --lk-bm-box: 12rem; --lk-bm-room: calc(var(--lk-bm-box) + 2rem); }
+@media (min-width: 80rem) {
+  :has(> .lk-dossier-card):not(.lk-sheet-place *) {
+    --_lk-w: min(100%, var(--lk-sheet-cap, 100%));
+    box-sizing: border-box; width: var(--_lk-w);
+    margin-left: calc((100% - var(--_lk-w)) / 2);
+  }
+  :has(> .lk-dossier-card .lk-dr-frame--box):not(.lk-sheet-place *) {
+    --_lk-w: min(100%, var(--lk-sheet-cap, 100%), 100vw - 2 * var(--lk-bm-room));
+  }
+}
+
+/* THE DOSSIER'S CARD (OutputContainer.jsx, `.lk-dossier-card`; FIRST SCREEN 2). ITS CLIP (T-24 point 2 (c)): it clips what stands
+   outside it, by the word that makes it no scroll container (so the frame's pins dock under the site's header), and a browser
+   that does not know that word keeps the older one. ITS PAPER IS THE GROUND'S (DOSSIER GROUND 1, `.dossier-ground`: the card's
+   own line and styles/siteWash.css, section 6), whole under the card; nothing here paints it (the meeting of the two lanes,
+   FIRST SCREEN 3, the chair's message of 00:57 UTC on 2026-12-15, point 8). */
+.lk-dossier-card { overflow: hidden; overflow: clip; }
+
 @media print {
   .lk-dr, .lk-dr-row__more { display: none !important; }
+}
+
+/* A GALLERY VISITOR'S PAGE (GALLERY VISITOR 1): "Report" a little apart from the lines above it; the vote's up arrow in the
+   quiet ink, and once pressed in the page's gold with its count in bold. */
+.lk-dr__act--apart { margin-top: 0.7rem; }
+.gv-vote { margin-left: 0.3rem; font-size: 0.85em; opacity: 0.7; }
+.lk-dr__act--on .gv-vote { color: var(--color-gold-500); opacity: 1; }
+.lk-dr__act--on .lk-act__state { font-weight: 800; }
+
+/* ── CURES LOOK B 1 ─────────────────────────────────────────────────────────────────────────────────────────────────
+   (23) THE ROW'S MENU, THE PAGE'S PAPER LAID OVER THE TEXT: no thin square edge; the paper is the list's own ground, and it
+   dissolves at every side by the ground's own generated outlines of the desk box (`--wash-box-l` and `--wash-box-r`,
+   styles/wash/wash-dossier.css, never a hand-made edge), the two laid as one mask so that each side's fade is one of
+   theirs; the menu casts a soft shadow from that shape, in the page's deepest ink. The paper's room is wide enough that
+   no word stands in the fade. Each line keeps its 44 px target and stands on the next with no gap beyond it (the rule
+   near this file's head); no word, mark or press moves. */
+.lk-dr-row__menu {
+  background-color: transparent; border: 0; padding: 0;
+  filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--oc-ink-deepest) 22%, transparent));
+}
+.lk-dr-row__menu > .lk-dr__verbs {
+  padding: 1.75rem 1.9rem; background-color: var(--_ground);
+  -webkit-mask-image: var(--wash-box-l), var(--wash-box-r);
+  mask-image: var(--wash-box-l), var(--wash-box-r);
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+
+/* ── CURES LOOK B 3 ─────────────────────────────────────────────────────────────────────────────────────────────────
+   (66) NO LETTER OF THE PAGE SHOWS THROUGH AN OPEN MENU (the chair's order of 12:12 UTC on 2026-12-16). The menu's paper
+   dissolves at its edge (CURES LOOK B 1's (23), above), and a dissolving edge over text let the text show through it. The
+   menu is now a ground of the page's own paper tone (`--_ground`, the colour of the paper it lies on, so it is not seen as a
+   shape): opaque under the whole list (but its top 2 px, where the menu hangs on the row's foot rule, which stays drawn), and
+   a room of it past the list at the sides and the foot that dissolves outward through a plain mask, so that no straight
+   line cuts the text beyond it. On it the blotched paper stands as before; its soft shadow is drawn from the same outline
+   (the same two generated masks) in the same deepest ink, at 13% (the drop shadow's 22% spread over its blur), a little
+   larger than the paper and 4 px lower, so that the outline's own fade makes the halo the drop shadow made. The blotched edge
+   stays; no word, line, mark or press moves. */
+.lk-dr-row__menu {
+  --_room: 1rem;
+  filter: none;
+  isolation: isolate;
+  margin-right: calc(0px - var(--_room));
+  width: calc(min(18rem, calc(100cqi - 2rem)) + 2 * var(--_room));
+  padding: 0 var(--_room) calc(var(--_room) + 0.25rem);
+  background: linear-gradient(to bottom, transparent 2px, var(--_ground) 2px);
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--_room), black calc(100% - var(--_room)), transparent),
+    linear-gradient(to bottom, black calc(100% - var(--_room)), transparent);
+  mask-image: linear-gradient(to right, transparent, black var(--_room), black calc(100% - var(--_room)), transparent),
+    linear-gradient(to bottom, black calc(100% - var(--_room)), transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+@container lkdr (max-width: 29.99rem) {
+  .lk-dr-row__menu { margin: 0 calc(0px - var(--_room)); width: auto; }
+}
+.lk-dr-row__menu::before {
+  content: '';
+  position: absolute;
+  top: calc(4px - 0.15rem);
+  bottom: calc(var(--_room) + 0.25rem - 0.4rem - 4px);
+  left: calc(var(--_room) - 0.25rem);
+  right: calc(var(--_room) - 0.25rem);
+  z-index: -1;
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--oc-ink-deepest) 13%, transparent);
+  -webkit-mask-image: var(--wash-box-l), var(--wash-box-r);
+  mask-image: var(--wash-box-l), var(--wash-box-r);
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
 }

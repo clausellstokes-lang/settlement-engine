@@ -8,8 +8,9 @@
  * including subscriptions are to have a pill that says available at launch."
  *
  * The controls this file holds, each rendered in the state that shows it:
- *   1. SaveQuotaMeter's free-tier Upgrade (its anon Sign in sibling stays live);
- *   2. SettlementCard's "Free a slot or upgrade" recovery button on a frozen row;
+ *   1. SaveQuotaMeter's free-tier Upgrade (the anon meter carries no control: its "Sign in" went, unit (35));
+ *   2. SettlementCard's "Upgrade" recovery button on a frozen row (was "Free a slot or upgrade"
+ *      until PLAIN REST 1, ruling (b): at a limit, one action whose label says where it leads);
  *   3. SettlementCard's kebab-menu row "Run campaigns. Upgrade" (was "Advance time and run
  *      campaigns. Upgrade" until the owner took advancing out of the Library, 2026-11-10:
  *      "No longer does it advance time." The same row, re-keyed by its new words);
@@ -35,6 +36,13 @@
  */
 
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+// THE CANONIZE SWITCH (EDIT PAGE 6, (A1b); config/bookmarkLines.js, closed for release): OPENED here, so that every case below
+// holds the menu as before; both branches are held in tests/ui/bookmarkLinesSwitch.test.jsx.
+const BL = vi.hoisted(() => ({ canonize: true, fullEditor: true }));
+vi.mock('../../src/config/bookmarkLines.js', () => ({
+  get CANONIZE_LINE_SHOWN() { return BL.canonize; }, get FULL_EDITOR_LINE_SHOWN() { return BL.fullEditor; },
+}));
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 
 import { AVAILABLE_AT_LAUNCH } from '../../src/components/primitives/AvailableAtLaunchPill.jsx';
@@ -148,6 +156,7 @@ import { navigate } from '../../src/hooks/useRoute.js';
 import SaveQuotaMeter from '../../src/components/settlements/SaveQuotaMeter.jsx';
 import { SettlementCard } from '../../src/components/settlements/SettlementCard.jsx';
 import LandingBelowFold from '../../src/components/home/LandingBelowFold.jsx';
+import HomeLanding from '../../src/components/HomeLanding.jsx';
 
 beforeEach(() => {
   H.route = { view: 'compendium', params: {}, legacy: false, notFound: false };
@@ -218,11 +227,11 @@ function renderCard(props) {
   return render(<table><tbody><SettlementCard {...cardProps} {...props} /></tbody></table>);
 }
 
-const FREE_A_SLOT = 'Free a slot or upgrade';
+const FREE_A_SLOT = 'Upgrade';
 
 /** Open the header's account plate and return its Upgrade row (still a `header button`). */
 async function headerUpgrade() {
-  fireEvent.click(await screen.findByRole('button', { name: 'Account menu, Wanderer Test' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Wanderer Test, Account menu' }));
   const row = within(screen.getByRole('menu')).getByRole('menuitem', { name: /^Upgrade/ });
   expect(row.closest('header'), 'the menu stays inside the header').toBeTruthy();
   return row;
@@ -234,25 +243,27 @@ describe('closed (the default build): every purchase control here is locked and 
     expect(purchasesOpen()).toBe(false);
   });
 
-  test('SaveQuotaMeter: the free-tier Upgrade is disabled with the pill, and a click does not route', () => {
+  // RE-AIMED (CURES LOOK B 3, unit (61); the chair's order of 11:18 UTC on 2026-12-16): before launch the free meter's
+  // Upgrade is not drawn at all, so no purchase is reachable from it, locked or live, and no launch pill stands there.
+  test('SaveQuotaMeter: the free-tier Upgrade is not shown before launch (no purchase control, no pill)', () => {
     const onUpgrade = vi.fn();
     render(<SaveQuotaMeter tier="free" used={3} max={3} onUpgrade={onUpgrade} />);
-    const upgrade = screen.getByText('Upgrade', { selector: 'button' });
-    expectLocked(upgrade);
-    fireEvent.click(upgrade);
+    expect(screen.queryByText('Upgrade', { selector: 'button' })).toBeNull();
+    expect(screen.queryAllByRole('button')).toHaveLength(0);
+    expect(screen.queryByText(/Available at launch/i)).toBeNull();
     expect(onUpgrade).not.toHaveBeenCalled();
   });
 
-  test('SaveQuotaMeter: the anon Sign in is not a purchase and stays live', () => {
-    const onSignIn = vi.fn();
-    render(<SaveQuotaMeter tier="anon" used={0} max={0} onSignIn={onSignIn} />);
-    const signIn = screen.getByText('Sign in', { selector: 'button' });
-    expectLive(signIn, 'Sign in');
-    fireEvent.click(signIn);
-    expect(onSignIn).toHaveBeenCalledTimes(1);
+  // RE-AIMED (LINK REACH 1, unit (35); the owner's word of 2026-12-16): the anon meter's own "Sign in" went; what stays
+  // true is that the anon meter carries no purchase, locked or live: it carries no control at all, and no launch pill.
+  test('SaveQuotaMeter: the anon meter carries no purchase (no control at all, no launch pill)', () => {
+    render(<SaveQuotaMeter tier="anon" used={0} max={0} />);
+    expect(screen.getByTestId('quota-label').textContent).toMatch(/a free account/);
+    expect(screen.queryAllByRole('button')).toHaveLength(0);
+    expect(screen.queryByText(/Available at launch/i)).toBeNull();
   });
 
-  test('SettlementCard: "Free a slot or upgrade" on a frozen row is disabled with the pill', () => {
+  test('SettlementCard: the recovery "Upgrade" on a frozen row is disabled with the pill', () => {
     const onNavigate = vi.fn();
     renderCard({ s: frozenSave, canReactivate: false, onReactivate: vi.fn(), onNavigate });
     const recovery = screen.getByText(FREE_A_SLOT, { selector: 'button' });
@@ -261,13 +272,14 @@ describe('closed (the default build): every purchase control here is locked and 
     expect(onNavigate).not.toHaveBeenCalled();
   });
 
-  test('SettlementCard: the free-tier menu row "Run campaigns. Upgrade" is disabled with the pill', () => {
+  // RE-AIMED BY STRICT F 1 (row 74; T-49 point 5): the card's menu sells nothing, so the row a free tier saw is gone in
+  // both builds; the menu itself opens (Canonize stands in it), so the absence is of the row and not of the menu.
+  test('SettlementCard: the free-tier menu carries no "Run campaigns. Upgrade" row', () => {
     const onNavigate = vi.fn();
     renderCard({ s: draftSave, canManageCampaigns: false, onNavigate });
-    fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
-    const row = screen.getByText(MENU_UPGRADE, { selector: 'button' });
-    expectLocked(row);
-    fireEvent.click(row);
+    fireEvent.click(screen.getByRole('button', { name: /^Actions for / }));
+    expect(screen.getByText('Canonize', { selector: 'button' })).toBeTruthy();
+    expect(screen.queryByText(MENU_UPGRADE, { selector: 'button' })).toBeNull();
     expect(onNavigate).not.toHaveBeenCalled();
   });
 
@@ -289,8 +301,16 @@ describe('closed (the default build): every purchase control here is locked and 
     fireEvent.click(cta);
     expect(onNavigate).not.toHaveBeenCalledWith('pricing');
     // The pricing links are information, not purchases, and stay live.
-    const pricingLink = screen.getByText(landing.voice.pricingLink, { selector: 'button' });
-    expectLive(pricingLink, landing.voice.pricingLink);
+    // RE-POINTED 2026-12-08 (site-page landing, step 2; the chair's ruling 3): "Credit pricing"
+    // moved from under The voice to beside the hero's free line, so the arm reads it there.
+    // RE-POINTED AGAIN 2026-12-15 (the strict pass, unit A, ruled line 5): "Credit pricing" left the
+    // hero, so the arm reads the page's one way to the plans, the closer's "Compare plans", inside
+    // LandingBelowFold. The guarantee above is unchanged, word for word.
+    const pricingLink = screen.getByText(landing.closer.fullPricing, { selector: 'button' });
+    expectLive(pricingLink, landing.closer.fullPricing);
+    cleanup();
+    render(<HomeLanding isMobile={false} signedIn={false} onNavigate={onNavigate} onSignIn={vi.fn()} />);
+    expect(screen.queryByText(/^Credit pricing$/)).toBeNull();
   });
 });
 
@@ -310,7 +330,7 @@ describe('open (VITE_PURCHASES_OPEN=true): every control behaves exactly as befo
     expect(onUpgrade).toHaveBeenCalledTimes(1);
   });
 
-  test('SettlementCard: "Free a slot or upgrade" is enabled, pill-free, and routes to pricing', () => {
+  test('SettlementCard: the recovery "Upgrade" is enabled, pill-free, and routes to pricing', () => {
     openPurchases();
     const onNavigate = vi.fn();
     renderCard({ s: frozenSave, canReactivate: false, onReactivate: vi.fn(), onNavigate });
@@ -321,17 +341,14 @@ describe('open (VITE_PURCHASES_OPEN=true): every control behaves exactly as befo
     expect(onNavigate).toHaveBeenCalledWith('pricing');
   });
 
-  test('SettlementCard: the menu upgrade row is enabled, pill-free, closes the menu and routes to pricing', () => {
+  test('SettlementCard: with purchases open the menu still carries no upgrade row (RE-AIMED BY STRICT F 1, row 74)', () => {
     openPurchases();
     const onNavigate = vi.fn();
     renderCard({ s: draftSave, canManageCampaigns: false, onNavigate });
-    fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
-    const row = screen.getByText(MENU_UPGRADE, { selector: 'button' });
-    expectLive(row, MENU_UPGRADE);
-    expect(row.style.flexWrap).toBe('');
-    fireEvent.click(row);
-    expect(onNavigate).toHaveBeenCalledWith('pricing');
-    expect(screen.queryByRole('menu')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /^Actions for / }));
+    expect(screen.getByText('Canonize', { selector: 'button' })).toBeTruthy();
+    expect(screen.queryByText(MENU_UPGRADE, { selector: 'button' })).toBeNull();
+    expect(onNavigate).not.toHaveBeenCalled();
   });
 
   test('App header: Upgrade is enabled, pill-free, and routes to pricing', async () => {

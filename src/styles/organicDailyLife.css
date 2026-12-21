@@ -1,0 +1,23 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicDailyLife.css: THE DAILY LIFE TAB'S OWN CLASSES (LOOK WORLD A 2, 2026-12-15):
+   src/components/new/tabs/DailyLifeTab.jsx, beside the devices' sheet (organicDevices.css).
+   New selectors only, every one under the prefix .lk-dailylife-; the five sizes of writing
+   only (--lk-t1..t5); no colour of its own. Not eager: the tab's own lazy chunk imports it.
+   The forms are the History tab's (organicHistory.css) and the rebuilt Power tab's caption.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* The four facts: a field list held to the measure, the page's first block. */
+.lk-dailylife-page .lk-dailylife-facts { max-width: var(--lk-measure); margin: 0 0 0.9rem; }
+
+/* The desk's standing of living: one size smaller, italic, held to the measure (History's prose). */
+.lk-dailylife-page .lk-dailylife-desk { font-size: var(--lk-t4); line-height: 1.6; color: var(--_ink-body); margin: 0 0 0.6rem; max-width: var(--lk-measure); }
+
+/* The page's own lines and the saved account: reading columns at the reading size. */
+.lk-dailylife-page .lk-dailylife-lines,
+.lk-dailylife-page .lk-dailylife-account { margin: 0.4rem 0 0.9rem; }
+.lk-dailylife-page .lk-dailylife-line { font-size: var(--lk-t3); line-height: 1.7; color: var(--_ink-body); }
+.lk-dailylife-page .lk-dailylife-lines > * + *,
+.lk-dailylife-page .lk-dailylife-account > * + * { margin-top: 0.75em; }
+
+/* The owner-only line: its caption above it, small, as the rebuilt Power tab sets its own. */
+.lk-dailylife-page .lk-dailylife-caption { font-size: var(--lk-t5); line-height: 1.5; color: var(--_ink-secondary); margin: 0 0 0.2rem; }

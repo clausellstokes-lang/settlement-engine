@@ -48,8 +48,8 @@ const birthDials = (seed) => {
 /** The Imports pills and the needs line, as printed. @param {any} town */
 const tradeColumn = (town) => {
   const { container, unmount } = render(<EconomicsTab settlement={town} narrativeNote={null} />);
-  const header = [...container.querySelectorAll('div')].find((d) => d.textContent === 'Imports');
-  const pills = header ? [...(header.nextElementSibling?.querySelectorAll('span') || [])].map((x) => (x.textContent || '').trim()).filter(Boolean) : [];
+  /* THE SWITCH (T-19): the kit's Roll, its label then its items */ const header = [...container.querySelectorAll('.lk-roll__label')].find((d) => d.textContent === 'Imports');
+  const pills = [...(header?.closest('.lk-roll')?.querySelectorAll('.lk-roll__item') || [])].map((x) => (x.textContent || '').trim()).filter(Boolean);
   const needs = container.querySelector('[data-testid="economics-needs-not-met"]')?.textContent || '';
   unmount();
   return { found: Boolean(header), pills, needs };
@@ -106,7 +106,8 @@ describe('the Imports line prints what trade brings; a need prints as a need (it
     expectNoSeedFailures(collectSeedFailures(['r2s-wartime-thorp-1', 'r2s-occupied-hamlet-1', 'r2s-succession_void-town-1'], (seed) => {
       const town = /** @type {any} */ (birthDials(seed));
       const { container, unmount } = render(<ResourcesTab settlement={town} narrativeNote={null} />);
-      const t = container.textContent || ''; unmount();
+      // RE-AIMED AT THE SWITCH (TABS SWITCH A 2, T-19 point 2 (c)): the kit's flow line spaces its arrows; read as the old card ran them
+      const t = (container.textContent || '').replace(/ → /g, '→'); unmount();
       expect(t, `${seed}: anchored, the card's chain`).toMatch(/Gold and silver ore→gold and silver bars→/);
       // (the tab's prose fills, "No one here works the gold/silver ore …", are the next row's: economyStateProse / validationOnPage)
       // anchored: two lines above, the card's chain is found in this same Resources text

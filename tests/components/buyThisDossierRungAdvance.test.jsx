@@ -24,6 +24,9 @@ const { storeRef, saveMock } = vi.hoisted(() => ({
   saveMock: { fn: null },
 }));
 
+// THE SWITCH ON (CURES LOOK B 3, unit (64); config/buyThisDossier.js is OFF for release): this file holds the control's own
+// behaviour, so it runs with the control shown; nothing here is loosened.
+vi.mock('../../src/config/buyThisDossier.js', () => ({ BUY_THIS_DOSSIER_ON: true }));
 vi.mock('../../src/store/index.js', () => ({
   useStore: (selector) => selector(storeRef.current),
 }));

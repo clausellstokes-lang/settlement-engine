@@ -149,13 +149,13 @@ function SummaryTab({ settlement:r }) {
   const copyText=()=>{
     const lines=[
       `# ${name}`,
-      `*${tierLabel} · Pop. ${formatCount(pop)} · ${tradeAccess} · ${hist?.age||'?'} years old*`,
+      `*${tierLabel} · Population ${formatCount(pop)} · ${tradeAccess} · ${hist?.age||'?'} years old*`,
       stresses.length?'\n**Active Crisis:** '+stresses.map(v=>`${v.label} - ${crisisHookFor(r,v)}`).join(' | '):'',
       r.arrivalScene?`\n> ${r.arrivalScene}`:'',
       `\n**${characterSentence(r)}**`,
       `\n**Power:** ${allFactions.slice(0,3).map(f=>`${f.faction} (${f.power}%)`).join(', ')}. ${ps?.stability||''}`,
       `**Economy:** ${eco.prosperity||'?'} - ${eco.economicComplexity||''}.${prosperityInCrisis?` ${prosperityInCrisis}`:''} Exports: ${exportsAsPrinted(r).join(', ')||'none'}.${foodCanon.deficit>0?` Food deficit ${foodCanon.deficitPct}%.`:''}`,
-      `**Defense:** ${dp.readiness?.label||'Unknown'}`,
+      `**Defence:** ${dp.readiness?.label||'Unknown'}`,
       `\n**Key NPCs:**`,...topNPCs.map(v=>{
         const traits=normalizeNpcTraits(v).filter(t=>t.visibility!=='gm').slice(0,4).map(t=>`${t.label}: ${t.value}`).join('; ');
         return `- ${v.name} (${v.title||v.role||'NPC'}): ${traits || 'No visible traits listed'}`;
@@ -190,7 +190,7 @@ function SummaryTab({ settlement:r }) {
         <div style={{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:10,marginBottom:8}}>
           <div style={{minWidth:0,flex:1}}>
             <div style={{...serif,fontSize:isMobile?22:28,fontWeight:600,color:swatch['#C49A3C'],lineHeight:1.1,marginBottom:4}}>{name}</div>
-            <div style={{fontSize:chromeFontSize(FS.xs, isMobile),color:swatch.inkMag3,letterSpacing:'0.02em'}}>{tierLabel} · {formatCount(pop)} pop. · {tradeAccess} · est. {hist?.age?`~${hist.age} yrs ago`:'unknown'}</div>
+            <div style={{fontSize:chromeFontSize(FS.xs, isMobile),color:swatch.inkMag3,letterSpacing:'0.02em'}}>{tierLabel} · population {formatCount(pop)} · {tradeAccess} · est. {hist?.age?`~${hist.age} yrs ago`:'unknown'}</div>
           </div>
           <Button variant="gold" size="md" onClick={copyText} style={{flexShrink:0}}>
             {copied?'✓ Copied':'Copy'}
@@ -234,7 +234,7 @@ function SummaryTab({ settlement:r }) {
       <div style={{display:'flex',gap:8,marginBottom:14,flexWrap:'wrap'}}>
         <SitTile label="Power" value={stabilityBandOf(powStab) ?? powStab.trim()} color={powColor} sub={allFactions[0]?.faction}/>
         <SitTile label="Economy" value={eco.prosperity||EMPTY_VALUE} color={ecoTileColor} sub={ecoSub||(complexityBandOf(eco.economicComplexity) ?? eco.economicComplexity)}/>
-        <SitTile label="Defense" value={statusCase(dp.readiness?.label)||EMPTY_VALUE} color={defColor} sub={defScore?`Systems average: ${statusCase(scoreBand(defScore))}`:undefined}/>
+        <SitTile label={printedGroupingOf('Defense')} value={statusCase(dp.readiness?.label)||EMPTY_VALUE} color={defColor} sub={defScore?`Systems average: ${statusCase(scoreBand(defScore))}`:undefined}/>
       </div>
 
       {/* ── ECONOMY FRESHNESS (R-3 declaration, R-4 shared leaf) — the honest
@@ -314,7 +314,7 @@ function SummaryTab({ settlement:r }) {
 
       {/* ── PLOT HOOKS (collapsible) ───────────────────────────────────────── */}
       {allHooks.length>0&&<div style={{border:'1px solid #c8b0e0',borderLeft:'3px solid #5a2a8a',overflow:'hidden',marginBottom:12}}>
-        <Button variant="ghost" aria-expanded={hooksOpen} aria-pressed={hooksOpen} onClick={()=>setHooksOpen(v=>!v)} fullWidth trailingIcon={<span style={{fontSize:chromeFontSize(FS.xs, isMobile),color:muted}}>{hooksOpen?'▲':'▼'}</span>} style={{justifyContent:'space-between',padding:'9px 13px',background:hooksOpen?'#f4f0fd':'#f8f4fd',border:'none',borderRadius:0,WebkitTapHighlightColor:'transparent'}}>
+        <Button variant="ghost" aria-expanded={hooksOpen} aria-pressed={hooksOpen} onClick={()=>setHooksOpen(v=>!v)} fullWidth trailingIcon={<span style={{fontSize:chromeFontSize(FS.xs, isMobile),color:muted}}>{hooksOpen?'▾':'▴'}</span>} style={{justifyContent:'space-between',padding:'9px 13px',background:hooksOpen?'#f4f0fd':'#f8f4fd',border:'none',borderRadius:0,WebkitTapHighlightColor:'transparent'}}>
           <span style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:swatch.magic,textTransform:'uppercase',letterSpacing:'0.06em'}}>Plot Hooks ({allHooks.length})</span>
         </Button>
         {hooksOpen&&<div style={{padding:'10px 14px',borderTop:'1px solid #c8b0e0'}}>
@@ -350,7 +350,7 @@ function SummaryTab({ settlement:r }) {
 
       {/* ── SETTING accordion ─────────────────────────────────────────────── */}
       {(firstQuarter||spatial?.layout||hist?.historicalCharacter||Array.isArray(reason))&&<div style={{border:'1px solid #c8d8b0',overflow:'hidden',marginBottom:10}}>
-        <Button variant="ghost" aria-expanded={settingOpen} aria-pressed={settingOpen} onClick={()=>setSettingOpen(v=>!v)} fullWidth trailingIcon={<span style={{fontSize:chromeFontSize(FS.xs, isMobile),color:muted}}>{settingOpen?'▲':'▼'}</span>} style={{justifyContent:'space-between',padding:'9px 13px',background:settingOpen?'#edf5e8':'#f4faf0',border:'none',borderRadius:0,WebkitTapHighlightColor:'transparent'}}>
+        <Button variant="ghost" aria-expanded={settingOpen} aria-pressed={settingOpen} onClick={()=>setSettingOpen(v=>!v)} fullWidth trailingIcon={<span style={{fontSize:chromeFontSize(FS.xs, isMobile),color:muted}}>{settingOpen?'▾':'▴'}</span>} style={{justifyContent:'space-between',padding:'9px 13px',background:settingOpen?'#edf5e8':'#f4faf0',border:'none',borderRadius:0,WebkitTapHighlightColor:'transparent'}}>
           <span style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:swatch['#1A4A2A'],textTransform:'uppercase',letterSpacing:'0.06em'}}>Setting & Context</span>
         </Button>
         {settingOpen&&<div style={{padding:'12px 14px',borderTop:'1px solid #c8d8b0'}}>
@@ -390,13 +390,13 @@ function SummaryTab({ settlement:r }) {
             {catOrder.filter(c=>instByCat[c]?.length).map(c=>(
               <span key={c} style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:600,color:catColor(c),background:`${catColor(c)}15`,padding:'1px 6px'}}>{instByCat[c].length}</span>
             ))}
-            <span style={{fontSize:chromeFontSize(FS.xs, isMobile),color:muted,marginLeft:4}}>{instOpen?'▲':'▼'}</span>
+            <span style={{fontSize:chromeFontSize(FS.xs, isMobile),color:muted,marginLeft:4}}>{instOpen?'▾':'▴'}</span>
           </div>
         </button>
         {instOpen&&<div style={{padding:'10px 14px',borderTop:'1px solid #e0d0b0'}}>
           {catOrder.filter(cat=>instByCat[cat]?.length).map(cat=>(
             <div key={cat} style={{marginBottom:10}}>
-              <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:catColor(cat),marginBottom:5}}>{tokenCase(cat)} ({instByCat[cat].length})</div>
+              <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:catColor(cat),marginBottom:5}}>{tokenCase(printedGroupingOf(cat))} ({instByCat[cat].length})</div>
               <div style={{display:'flex',flexWrap:'wrap',gap:4}}>
                 {/* §934.13 — sorted and printed through the label seam; the anchor id below
                     keeps the RAW institution, because it is an identity, not a word. NAMES BUILD 1, unit 2: through the
@@ -423,3 +423,4 @@ import { prosperityInCrisisLine } from '../../domain/display/prosperityInCrisis.
 import { exportsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // PDF-CURE MS-1 ROUTES (ruling (A)): the summary's exports are the list the page prints
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9b-2 (G68 (P1)): the Defense tile's mean reads the scores as printed; at the end, so no line-keyed row moves
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
+import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves

@@ -1,0 +1,41 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicVersions.css: VERSIONS' OWN CLASSES (LOOK NOTES B 1, 2026-12-15):
+   src/components/settlement/VersionsTab.jsx, beside the devices' sheet (organicDevices.css).
+   New selectors only, every one under the prefix .lk-versions-; the five sizes of writing
+   only (--lk-t1..t5); no colour of its own (the page's inks and the kit's rubric alone).
+   Not eager: the tab's own lazy chunk imports it. The forms are the kit's and the rebuilt
+   tabs' (the annals of History and the Chronicle; the search's ruled slip).
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* The page's own lines (the flag's notice, the unsaved line, the wait, no history yet), as History's empty line. */
+.lk-versions-page .lk-versions-line { font-size: var(--lk-t4); line-height: 1.5; font-style: italic; color: var(--_ink-body); margin: 0.4rem 0; }
+.lk-versions-page .lk-versions-code { font-family: monospace; font-style: normal; margin-left: 0.25em; }
+
+/* The head and its count of entries on one line. */
+.lk-versions-page .lk-versions-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.6rem; margin: 0 0 0.7rem; }
+.lk-versions-page .lk-versions-head .lk-sechead { margin: 0; }
+.lk-versions-page .lk-versions-count { font-family: var(--_sans); font-size: max(var(--lk-t5), 0.875rem); /* FIXES 7, i-33: 14 px on a phone (the token is 14 from 640) */ color: var(--_ink-secondary); }
+
+/* An error said in the kit's rubric ink. */
+.lk-versions-page .lk-versions-error { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); margin: 0 0 0.5rem; }
+
+/* The snapshot lever: its label and its ruled slip, then the verb, on one line where the width holds them. */
+.lk-versions-page .lk-versions-lever { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 0 0 1rem; max-width: var(--lk-measure); }
+.lk-versions-page .lk-versions-label { flex: 1 1 16rem; display: flex; flex-direction: column; gap: 0.1rem; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_ink-secondary); }
+.lk-versions-page .lk-versions-field { text-transform: none; letter-spacing: normal; font-weight: 400; }
+
+/* The moments: the first carries no hairline; the margin carries the kind and the time as printed. */
+.lk-versions-page .lk-versions-moments > .lk-entry:first-child { border-top: 0; padding-top: 0.2rem; }
+.lk-versions-page .lk-versions-moment .lk-entry__key { text-transform: none; letter-spacing: 0.02em; }
+
+/* A moment's verbs, and the confirm's words before them. */
+.lk-versions-page .lk-versions-actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 1rem; margin-top: 0.3rem; }
+.lk-versions-page .lk-versions-confirm { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); }
+
+/* The generation receipt: a page of its own after the timeline, its first entry without a hairline; its profile line
+   beside the name; a finding that needs review in the rubric ink. */
+.lk-versions-receipt { padding-top: 0; }
+.lk-versions-receipt > .lk-entry:first-child { border-top: 1px solid var(--_hairline); }
+.lk-versions-receipt .lk-versions-profile { font-size: var(--lk-t4); }
+.lk-versions-receipt .lk-versions-review .lk-entry__name,
+.lk-versions-receipt .lk-versions-flag { color: var(--_rubric); }

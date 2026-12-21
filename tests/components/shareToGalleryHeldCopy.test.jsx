@@ -23,6 +23,7 @@
  */
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup, waitFor, within } from '@testing-library/react';
+import { applyButton, choose } from '../helpers/shareChoice.js';
 import { galleryPayloadFor, writeShareVeil, readShareMode } from '../../src/domain/display/galleryVeil.js';
 import { publishSettlement } from '../../src/lib/gallery.js';
 
@@ -58,8 +59,8 @@ async function saveDetails({ shareDm, overrides }) {
       galleryMemberOverrides={overrides}
     />,
   );
-  fireEvent.click(screen.getByRole('button', { name: /^manage gallery$/i }));
-  fireEvent.click(screen.getByRole('button', { name: /save gallery details/i }));
+  // SHARE MODEL, S2 (b): a Public share draws its controls at once ("Manage gallery" is gone).
+  fireEvent.click(screen.getByRole('button', { name: /^save$/i }));
   await waitFor(() => expect(galleryRef.updateCalls).toHaveLength(1));
   return galleryRef.updateCalls[0].metadata.memberOverrides;
 }
@@ -103,7 +104,7 @@ async function refreshAfterTick({ savedShareDm, tick }) {
       galleryMemberOverrides={held}
     />,
   );
-  fireEvent.click(screen.getByRole('button', { name: /^manage gallery$/i }));
+  // SHARE MODEL, S2 (b): a Public share draws its controls at once ("Manage gallery" is gone).
   const box = screen.getByRole('checkbox', { name: /reveal dm-private content/i });
   if (tick !== undefined && box.checked !== tick) fireEvent.click(box);
   fireEvent.click(screen.getByRole('button', { name: /refresh snapshot now/i }));
@@ -145,8 +146,9 @@ describe('ShareToGallery — 6e: a refresh freezes by the SAVED switch, not an u
         settlement={today()} galleryTags={['town']} galleryShareDm={false} galleryImportable={false}
       />,
     );
+    choose('Public'); // SHARE MODEL, S2 (b): the first Public share is the choice "Public" and its "Share"
     fireEvent.click(screen.getByRole('checkbox', { name: /reveal dm-private content/i }));
-    fireEvent.click(screen.getByRole('button', { name: /export to gallery/i }));
+    fireEvent.click(applyButton('Share'));
     await waitFor(() => expect(publishSettlement).toHaveBeenCalledTimes(1));
     const [, sentMeta] = publishSettlement.mock.calls[0];
     expect(sentMeta.shareDm).toBe(true);
@@ -166,11 +168,11 @@ async function curateDoneAfterTick({ savedShareDm, held, tick }) {
       galleryMemberOverrides={held}
     />,
   );
-  fireEvent.click(screen.getByRole('button', { name: /^manage gallery$/i }));
+  // SHARE MODEL, S2 (b): a Public share draws its controls at once ("Manage gallery" is gone).
   const box = screen.getByRole('checkbox', { name: /reveal dm-private content/i });
   if (tick !== undefined && box.checked !== tick) fireEvent.click(box);
-  fireEvent.click(screen.getByRole('button', { name: /^curate for visitors$/i }));
-  const region = await screen.findByRole('region', { name: /curate for visitors/i });
+  fireEvent.click(screen.getByRole('button', { name: /^choose what’s hidden$/i }));
+  const region = await screen.findByRole('region', { name: /choose what’s hidden/i });
   fireEvent.click(within(region).getByRole('button', { name: /^done$/i }));
   await waitFor(() => expect(galleryRef.updateCalls).toHaveLength(1));
   return galleryRef.updateCalls[0].metadata;
@@ -224,9 +226,9 @@ describe('ShareToGallery — 6m (m1): the details save tells the saved entry its
     });
     storeRef.current = { auth: { user: { id: 'u1' } }, updateSavedSettlement, savedSettlements: [], campaigns: [] };
     ({ rerender } = render(<ShareToGallery {...props} />));
-    fireEvent.click(screen.getByRole('button', { name: /^manage gallery$/i }));
+    // SHARE MODEL, S2 (b): a Public share draws its controls at once ("Manage gallery" is gone).
     fireEvent.click(screen.getByRole('checkbox', { name: /reveal dm-private content/i }));
-    fireEvent.click(screen.getByRole('button', { name: /save gallery details/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^save$/i }));
     await waitFor(() => expect(updateSavedSettlement).toHaveBeenCalled());
     expect(updateSavedSettlement.mock.calls[0][1]).toMatchObject({ gallery_share_dm: false });
     fireEvent.click(screen.getByRole('button', { name: /refresh snapshot now/i }));

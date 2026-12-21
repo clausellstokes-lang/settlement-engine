@@ -1,10 +1,6 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 // Drama (the theatre masks) is already in the first-paint icon set via the
 // Plot Hooks tab — reusing it for Session Mode adds no vendor-icons bytes.
-import {Link2, ChevronLeft, X, RotateCcw, Edit3, Share2} from 'lucide-react';
-import ShareToGallery from './ShareToGallery.jsx';
-import Button from './primitives/Button.jsx';
-import IconButton from './primitives/IconButton.jsx';
 // Settlement PDF export drags in @react-pdf/renderer (~1MB) plus all PDF
 // section components. Import lazily on user click so opening a settlement
 // detail view doesn't pay for export machinery up front.
@@ -18,10 +14,10 @@ const generateFoundryModule = (settlement, ...rest) =>
   Promise.all([import('../foundry/generateFoundryModule.js'), import('../domain/display/printRecord.js')])
     .then(([m, g]) => m.generateFoundryModule(g.printRecordOf(settlement, { audience: 'owner' }), ...rest));
 import { validateDossier } from '../domain/validation/consistency.js';
-import { flag } from '../lib/flags.js';
+import { flag } from '../lib/flags.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';
 // The shared export seam (campaign assembly + faith premium gate) — one
 // resolver for BOTH export formats so PDF and Foundry can never drift.
-import { resolveExportSeam } from './settlementDetail/resolveExportSeam.js';
+import { resolveExportSeam } from './settlementDetail/resolveExportSeam.js'; import { shareAskedOnArrival, forgetShareAsk } from './settlementDetail/shareOnArrival.js'; import { usePreviewPage } from './settlementDetail/usePreviewPage.js'; import ReaderPreview from './gallery/ReaderPreview.jsx';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js';
 import { useStore } from '../store/index.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 
@@ -34,56 +30,34 @@ const SessionMode = lazy(() => import('./session/SessionMode.jsx'));
 // (still absent from the entry static closure — tests/build/vendorPdfLazy.test.js).
 import SettlementDossierHero from './settlementDetail/SettlementDossierHero.jsx';
 import { renameDetailSettlement, npcRenameRefusalLine } from './settlements/helpers.js';
-import ChroniclePanel from './ChroniclePanel.jsx';
-import WhatChangedPanel from './settlement/WhatChangedPanel.jsx';
-// Wave R-2 (atlas A20): the event-keyed pre-event narrative archive, read side.
-// Lazy leaf — its chunk loads only when a narrated/stamped save opens edit mode.
-const NarrativeArchivePanel = lazy(() => import('./settlement/NarrativeArchivePanel.jsx'));
 // (THE WORLD LOCKS — the "What a new roll keeps" box that sat under the regenerate verb
 // in edit mode — were removed by owner order 2026-09-17, with their lazy import.)
 // Campaign-state engine UI — phase, locks, system state, events,
 // timeline, coherence checks. Each is hidden when not relevant
 // (Timeline only shows in canon, CoherencePanel only in draft).
 import PhaseBadge       from './settlement/PhaseBadge.jsx';
-import SystemStateBar   from './settlement/SystemStateBar.jsx';
-import EventComposer    from './settlement/EventComposer.jsx';
-import Timeline         from './settlement/Timeline.jsx';
-import PendingIntentions from './settlement/PendingIntentions.jsx';
-import CoherencePanel   from './settlement/CoherencePanel.jsx';
 // Wave 2 audit components: contextual AI, action rail, provenance,
 // export sheet picker. Each is small and additive — they replace
 // scattered chrome with consistent surfaces in the right rail.
-import ProvenanceBlock  from './settlement/ProvenanceBlock.jsx';
-import AIInlineCard     from './settlement/AIInlineCard.jsx';
 import ExportSheet      from './settlement/ExportSheet.jsx';
 // PDF-export access seam (owner ruling 2026-07-13: free = per-dossier $2.99,
 // premium = unlimited). resolveExportAccess is the same decision BuyThisDossier
 // uses; the saved-view Export button gates on it and hands non-entitled tiers the
 // purchase rung instead of a free export.
 import { resolveExportAccess } from './BuyThisDossier.jsx';
-import SettlementDetailActions from './settlementDetail/SettlementDetailActions.jsx';
-// Modal that fires after pillar-tier KILL_NPC commits. Reads
-// pendingSuccession off the slice, shows ranked successors, and
-// pre-fills the EventComposer with ASSIGN_NPC_TO_ROLE on selection.
-import SuccessorPrompt  from './settlement/SuccessorPrompt.jsx';
-import RegionalImpactInbox from './region/RegionalImpactInbox.jsx';
 import { triggerPricingMoment } from '../lib/pricingMoments.js';
 import { downloadShareCard, settlementToShareSummary } from '../lib/shareImage.js';
 import { t } from '../copy/index.js';
-// Tier 7.15 — phased UI redesign rollout: the Narrated/Raw chip below
-// migrates from an inline ad-hoc <span> to the StateBadge primitive,
-// which centralizes the visual styling and the role="status" a11y
-// announcement under one shared component.
-import StateBadge        from './primitives/StateBadge.jsx';
 import { ConfirmDialog } from './primitives/Dialog.jsx';
-import NetworkEffectsPanel from './settlementDetail/SettlementDetailNetworkEffectsPanel.jsx';
-import LinkNeighbourCard from './settlementDetail/SettlementDetailLinkNeighbourCard.jsx';
-import SettlementDetailEditNames from './settlementDetail/SettlementDetailEditNames.jsx';
-import { INK, MUTED, SECOND, BORDER, CARD, sans, serif_, FS, swatch } from './theme';
-import { REL_HEX, relColor } from '../domain/display/relationshipColors.js';
+import '../styles/organicDevices.css';
+import '../styles/organicEditStack.css';
+import { Surface } from './organic/Manuscript.jsx';
 import { track, EVENTS } from '../lib/analytics.js';
 import useIsMobile from '../hooks/useIsMobile.js';
-import { chromeFontSize } from '../design/proseScale.js';
+import { formatDate } from './gallery/galleryUtils.js'; // the Gallery's day form, for the bar's "Last updated" (FIXES 6, (BB))
+// EDIT MODE ON THE MAKER'S OWN PAGE (EDIT KIT 1, unit K1): its one state, provided here and on no other page.
+import { EditKitContext } from './editKit/EditKitContext.jsx';
+import { useEditKitState, editKitOwnerOf, sharingWayOf, secretsSwitchOf } from './editKit/editKitState.js';
 
 // §67.2: the copy that stood here carried the canonical VALUES but was missing
 // `vassal` and `criminal_network` entirely, so those two live edge types fell to
@@ -107,7 +81,7 @@ const NPC_PAIR_CATS = {
 
 const CONTACT_DESC = {
   trade_partner:(a,ar,b,br,bs)=>`${a} (${ar}) maintains trade connections with ${b} (${br}) in ${bs}.`,
-  allied:       (a,ar,b,br,bs)=>`${a} (${ar}) coordinates with ${b} (${br}) of ${bs} on matters of mutual defense and policy.`,
+  allied:       (a,ar,b,br,bs)=>`${a} (${ar}) coordinates with ${b} (${br}) of ${bs} on matters of mutual defence and policy.`,
   patron:       (a,ar,b,br,bs)=>`${a} (${ar}) reports to ${b} (${br}) of ${bs}, who exercises oversight authority.`,
   client:       (a,ar,b,br,bs)=>`${a} (${ar}) supplies goods and services to ${b} (${br}) in ${bs}.`,
   rival:        (a,ar,b,br,bs)=>`${a} (${ar}) and ${b} (${br}) of ${bs} are known adversaries competing for the same interests.`,
@@ -182,9 +156,9 @@ export default function SettlementDetail({
   linking, setLinking,
   editNamesOpen, setEditNamesOpen,
   handleLink, removeNeighbour, applyRename,
-  onLoad,
 }) {
   const mobile = useIsMobile();
+  const phone = useIsMobile(601); // PHONE VIEW 1 (AA-9 point 2): at a phone's width, `(max-width: 600px)` as the sheets turn, a town is read and not changed; what is drawn, never what is allowed
   const [editingName, setEditingName] = useState(null);  // {type,id,oldName}
   const [editDraft,   setEditDraft]   = useState('');
   const [renameRefusal, setRenameRefusal] = useState(null); // CUT-3: {id, line} — a person's rename the guard refused
@@ -192,7 +166,9 @@ export default function SettlementDetail({
   const [exporting,   setExporting]   = useState(false); // PDF export spinner
   const [exportSheetOpen, setExportSheetOpen] = useState(false); // variant picker modal
   const [sessionOpen, setSessionOpen] = useState(false); // W-Session run-of-play takeover
-  const [shareOpen, setShareOpen] = useState(false); // Share to Gallery panel, toggled from the header button
+  const sessionModeShown = SESSION_VIEW_SHOWN && flag('sessionMode'); // CURES AFTER 1 (A): held off while config/sessionView.js is false
+  const [shareOnArrival] = useState(shareAskedOnArrival); // asked by the address (a made draft's "Share"): the Community tab's Sharing opens once (EDIT PAGE 1, U2): settlementDetail/shareOnArrival.js
+  useEffect(() => { if (shareOnArrival) forgetShareAsk(); }, [shareOnArrival]); // the ask leaves the address once the page stands (L40, EDIT PAGE 2)
   const [confirmRevertRaw, setConfirmRevertRaw] = useState(false);
   const [pdfError, setPdfError] = useState(null);
   const [imageExporting, setImageExporting] = useState(false); // share-image (PNG) export spinner
@@ -202,6 +178,7 @@ export default function SettlementDetail({
   // this, the OutputContainer's narrative chrome would show "Generate"
   // for a save that already has a narrative on disk.
   const saveId = detail?.saveData?.id || null;
+  const previewPage = usePreviewPage(saveId); // EDIT PAGE 6, (V): the maker's preview stands where the page stood
   const hydrateAiFromSave = useStore(s => s.hydrateAiFromSave);
   const revertCurrentToRaw = useStore(s => s.revertCurrentToRaw);
   const clearAiSettlement = useStore(s => s.clearAiSettlement);
@@ -219,7 +196,8 @@ export default function SettlementDetail({
   // the store so per-tab EditableText components can read it without
   // prop threading. Non-premium users see a greyed-out button that
   // opens the pricing modal on click.
-  const editMode             = useStore(s => s.editMode);
+  // THE OLD PAID EDITOR LEFT THE SITE (EDITOR OUT 1): the page reads no flag; a stale store bit draws nothing of it here.
+  const editMode             = false;
   const toggleEditMode       = useStore(s => s.toggleEditMode);
   const isSettlementEdited   = useStore(s => s.isSettlementEdited);
   const countSettlementEdits = useStore(s => s.countSettlementEdits);
@@ -282,6 +260,17 @@ export default function SettlementDetail({
       : null
   ));
   const currentSettlement = liveSettlement || detail.settlement;
+  // EDIT MODE (the design's point (1)): free for any signed-in maker of this saved row, by the same owner scope as the editors
+  // above less the paid gate; its own state lives in the kit's hook, so leaving the page leaves it.
+  const editKitOwner = editKitOwnerOf({ saveId, entry: liveSaveEntry, authId: authenticatedOwnerId, libraryOwnerId: savedLibraryOwnerId });
+  const updateSavedSettlement = useStore(s => s.updateSavedSettlement);
+  const openSignIn = useStore(s => s.setAuthModalOpen);
+  const editKitSharing = React.useMemo(() => ({ way: sharingWayOf(liveSaveEntry), hideAll: secretsSwitchOf(liveSaveEntry) }), [liveSaveEntry]);
+  const editKitState = useEditKitState({ owner: editKitOwner, signedIn: authenticatedOwnerId != null, onSignIn: () => openSignIn?.(true), sharing: editKitSharing,
+    saveId, overrides: liveSaveEntry?.gallery_member_overrides,
+    edits: liveSaveEntry?.dossier_edits, record: currentSettlement, updateSavedSettlement });
+  // the paid full editor and Edit mode never stand together: while the full editor is open, Edit mode's marks are off
+  const editKit = React.useMemo(() => ((editMode || phone) && editKitState.editing ? { ...editKitState, editing: false } : editKitState), [editMode, phone, editKitState]);
   const network = currentSettlement?.neighbourNetwork || [];
   const chronicleEntries = liveSaveEntry?.aiData?.chronicle;
 
@@ -480,93 +469,19 @@ export default function SettlementDetail({
     }
   };
 
-    return<div>
+    // "PREVIEW AS READER" (EDIT PAGE 6, (V1), (V2)): the reader's page of the server's answer alone; the maker's page is not drawn
+    if (previewPage.preview) return <ReaderPreview way={previewPage.preview.way} dossier={previewPage.preview.dossier} onExit={previewPage.exit} />;
+    return<EditKitContext.Provider value={editKit}><div data-testid="settlement-detail" data-edit-kit={editKit.editing ? 'on' : undefined}>
       {/* Local keyframe so the export-button spinner animates even when
           OutputContainer (which also defines @keyframes spin) isn't mounted. */}
       <style>{'@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'}</style>
-      <div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:16,padding:'12px 14px',background:swatch['#F5EDE0'],border:`1px solid ${BORDER}`}}>
-        <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
-          <Button variant="secondary" size="sm" icon={<ChevronLeft size={13}/>} onClick={()=>{setDetail(null);setLinking(false);}}>
-            Back to list
-          </Button>
-          <span style={{fontFamily:serif_,fontSize:FS.lg,fontWeight:600,color:INK}}>{currentSettlement?.name || detail.name}</span>
-          {/* chipOnly in read mode: the Mark Canon action moved to the Actions
-              panel (owner order 2026-07-22); the header keeps only the status chip. */}
-          <PhaseBadge chipOnly={!editMode} />
-          <span style={{flex:1}} />
-          {/* Narrated/Raw — Tier 7.15 phased rollout: migrated to StateBadge primitive. */}
-          <StateBadge
-            kind={narrated ? 'narrated' : 'raw'}
-            size="sm"
-            tooltip={narrated
-              ? 'This save has a narrative refinement or daily-life prose layer atop the simulated facts.'
-              : 'This save has no narrative layer. The raw simulator output is shown.'}
-          />
-          {editMode && narrated && (
-            <Button
-              variant="ai"
-              size="sm"
-              icon={<RotateCcw size={12}/>}
-              onClick={handleRevertToRaw}
-              title="Clear the narrative refinement and daily-life prose on this save, returning it to the raw simulator output. Chronicle history is preserved."
-            >
-              Revert to Raw
-            </Button>
-          )}
-
-          {/* Tier 5.4 — Edited badge surfaces when ANY field on this
-              settlement has been hand-authored. Tooltip SCOPES the guarantee:
-              NPC edits survive a reroll; other sections have no such tail. */}
-          {editedCount > 0 && (
-            <span
-              title="This dossier contains hand-edited prose. An edited NPC survives an NPC reroll; the AI overlay passes edits through verbatim."
-              style={{
-                display:'inline-flex',alignItems:'center',gap:4,
-                padding:'3px 9px',fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:800,
-                fontFamily:sans,letterSpacing:'0.07em',textTransform:'uppercase',
-                background:'transparent',
-                color:swatch.ai,
-                border:'1px solid #5A6E82',
-              }}
-            >
-              <Edit3 size={10}/> Edited · {editedCount}
-            </span>
-          )}
-
-          {/* Owner order (2026-07-22): the settlement's verbs (Edit, Session Mode,
-              Export, Export Image, Share) live in the Actions panel (NextActionRail)
-              in READ mode; retained in the toolbar ONLY in EDIT mode (no rail there),
-              so a premium editor still reaches them and can Stop Editing. Extracted
-              to SettlementDetailActions to keep this surface under the 600-line
-              ratchet. (JUDGMENT, vetoable: the alternative renders the rail in edit
-              mode too and deletes these entirely.) */}
-          {editMode && (
-            <SettlementDetailActions
-              settlement={currentSettlement}
-              saveId={saveId}
-              canEdit={canEdit}
-              editMode={editMode}
-              toggleEditMode={toggleEditMode}
-              setPurchaseModalOpen={setPurchaseModalOpen}
-              sessionModeEnabled={flag('sessionMode')}
-              onOpenSession={() => setSessionOpen(true)}
-              exportAllowed={exportAccess.allowed}
-              exporting={exporting}
-              onOpenExportSheet={() => setExportSheetOpen(true)}
-              imageExporting={imageExporting}
-              onExportImage={handleExportImage}
-              shareOpen={shareOpen}
-              onToggleShare={() => setShareOpen(v => !v)}
-              galleryPublished={liveSaveEntry?.is_public}
-            />
-          )}
-        </div>
-      </div>
+      {/* THE HEAD STRIP IS DRAWN IN NEITHER MODE (T-49 point 9 (g), T-51 point 1 (i); DRAFT ACTIONS 4, 6 and 7): edit mode's verbs,
+          Mark Canon and Reset among them, stand in the bookmarks' box (organic/editModeVerbs.jsx); the phase chip in the bar, both modes. */}
 
       {/* W-Session — the run-of-play takeover. Mounted once (outside the
           editMode fork) following the TableView doctrine: flag-gated, lazy,
           the chunk loads only while open. */}
-      {sessionOpen && flag('sessionMode') && (
+      {sessionOpen && sessionModeShown && (
         <Suspense fallback={null}>
           <SessionMode
             settlement={currentSettlement}
@@ -576,106 +491,9 @@ export default function SettlementDetail({
         </Suspense>
       )}
 
-      {/* Share to Gallery — revealed by the header's "Share to Gallery" button
-          (in line with Edit Dossier / Export Dossier). The publish flow has an
-          expandable details form, so the header button toggles this panel
-          rather than living inline in the dense button row. Owners only;
-          ShareToGallery self-gates on auth + canonized state. */}
-      {saveId && shareOpen && (
-        <div style={{ border:`1px solid ${BORDER}`, padding:'10px 14px', marginBottom:14, background:CARD }}>
-          <div style={{ fontSize:chromeFontSize(FS.xxs, mobile), fontWeight:800, color:MUTED, textTransform:'uppercase', letterSpacing:'0.06em', marginBottom:8, display:'flex', alignItems:'center', gap:6 }}>
-            <Share2 size={12}/> {liveSaveEntry?.is_public ? 'Edit Gallery Listing' : 'Share to Gallery'}
-          </div>
-          <ShareToGallery
-            saveId={saveId}
-            isPublic={liveSaveEntry?.is_public} publicSlug={liveSaveEntry?.public_slug}
-            visibility={liveSaveEntry?.visibility} unlistedSlug={liveSaveEntry?.unlisted_slug}
-            settlement={currentSettlement}
-            galleryDescription={liveSaveEntry?.gallery_description}
-            galleryTitle={liveSaveEntry?.gallery_title}
-            galleryImageUrl={liveSaveEntry?.gallery_image_url}
-            galleryImageAlt={liveSaveEntry?.gallery_image_alt}
-            galleryTags={liveSaveEntry?.gallery_tags}
-            campaignState={liveSaveEntry?.campaignState || detail.saveData?.campaignState}
-            galleryShareNarrated={liveSaveEntry?.gallery_share_narrated}
-            galleryShareDm={liveSaveEntry?.gallery_share_dm}
-            galleryImportable={liveSaveEntry?.gallery_importable}
-            galleryMemberOverrides={liveSaveEntry?.gallery_member_overrides}
-          />
-        </div>
-      )}
-
-      {/* Edit-mode chrome — hidden in the read-only View, revealed by "Edit
-          Dossier". State snapshot, AI polish, event composer, next-action rail,
-          provenance, settlement editor, name editing, neighbour links, network
-          effects, and the chronicle live behind this gate so View opens to a
-          clean dossier. */}
-      {editMode && (<>
-      <div style={{display:'flex',gap:8,marginBottom:12,alignItems:'center',flexWrap:'wrap'}}>
-        <Button variant="info" size="sm" onClick={()=>{onLoad({settlement:currentSettlement,config:detail.config,institutionToggles:detail.institutionToggles,categoryToggles:detail.categoryToggles,goodsToggles:detail.goodsToggles||{},servicesToggles:detail.servicesToggles||{},});setDetail(null);}}>
-          ↩ Apply Saved Configuration &amp; Regenerate
-        </Button>
-        <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:SECOND,lineHeight:1.4,flex:1,background:CARD,padding:'4px 8px',border:`1px solid ${BORDER}`}}>
-          Restores settings &amp; runs a fresh generation. The new settlement will differ from the saved one.
-        </span>
-      </div>
-
-      {/* ── Campaign-state engine ─────────────────────────────────────────
-            SystemStateBar shows the four-dimension health snapshot,
-            AIInlineCard prompts for AI polish when not yet narrated,
-            CoherencePanel surfaces structural warnings in draft mode,
-            the Make Changes panel (EventComposer) applies in-world events
-            (writes to the timeline in canon mode; the Roster & Tune
-            correction editor it once hosted was removed — every change
-            goes through the event catalog now), Timeline displays the
-            canon log. */}
-      <SystemStateBar />
-      <AIInlineCard
-        settlement={currentSettlement}
-        onPolish={() => {
-          // The AI slice's actual handler is `requestNarrative(saveId)` —
-          // there's no `runAiLayer` action. Fixed 2026-04 after the audit
-          // verification revealed the dangling reference. The save id
-          // comes from the currently-open detail save record.
-          const live = useStore.getState();
-          const saveId = detail?.saveData?.id || detail?.id;
-          if (typeof live.requestNarrative === 'function' && saveId) {
-            live.requestNarrative(saveId).catch(e => {
-              console.warn('[AIInlineCard] requestNarrative failed:', e);
-            });
-          }
-          // Fire pricing moment on first AI use (cooldowned per-user).
-          triggerPricingMoment('first_ai_use', () => {
-            live.setPurchaseModalOpen?.(true);
-          }, { tier: live.auth?.tier });
-        }}
-      />
-      <CoherencePanel />
-      <EventComposer />
-      <PendingIntentions />
-      <Timeline />
-      <RegionalImpactInbox
-        saveId={detail?.saveData?.id || detail?.id}
-        onApplied={handleRegionalImpactApplied}
-      />
-
-      {/* Provenance block. The "Next best action" rail was removed: its
-          Canonize / Polish with AI / Export actions are now in the always-
-          visible dossier header, so the rail was pure duplication. */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12, marginBottom: 12 }}>
-        <ProvenanceBlock save={detail.saveData || detail} />
-      </div>
-
-      {/* Successor prompt — modal that appears after a pillar-tier
-          KILL_NPC commits. Reads `pendingSuccession` off the slice;
-          self-hides when the user dismisses or applies. The pendingState
-          is set inside applyEvent() in the slice, so the modal mounts
-          here at the dossier level rather than at App-root. */}
-      <SuccessorPrompt />
-
-      {/* Export variant picker — opened by the Export Dossier button in the
-          header. Closed by Cancel or successful export. PDF always; the
-          Foundry VTT module format appears behind the foundryExport flag. */}
+      {/* THE OLD PAID EDITOR LEFT THE SITE (the owner's order of 13:18 UTC on 2026-12-20, "Remove the old paid editor"; EDITOR OUT 1,
+          the chair's ruling of 14:02 UTC): its stack, which stood here while the store's `editMode` was on, is mounted no more. What
+          the page mounted in both faces stands once: the export's sheet and the slip of a printed file's error (part 2.11). */}
       <ExportSheet
         open={exportSheetOpen}
         exporting={exporting}
@@ -684,110 +502,9 @@ export default function SettlementDetail({
         onExportFoundry={foundryEnabled ? handleFoundryExport : undefined}
       />
       {pdfError && (
-        <div style={{background:swatch['#FAF8F4'],border:'1px solid #e8b0b0',borderLeft:`3px solid ${swatch.danger}`,padding:'10px 12px',marginBottom:12,color:swatch.danger,fontSize:FS.sm,fontFamily:sans}}>
-          {pdfError}
-        </div>
-      )}
-
-      {/* Neighbour links — moved out of the always-visible header into its own
-          card here, under Edit Dossier. The toggle reveals the linking picker;
-          the network list below shows existing links. */}
-      <div style={{ border:`1px solid ${BORDER}`, overflow:'hidden', marginBottom:14 }}>
-        <button type="button" aria-pressed={linking} onClick={()=>setLinking(v=>!v)} style={{ width:'100%', display:'flex', alignItems:'center', gap:8, padding:'10px 14px', background:linking?'#f5ede0':CARD, border:'none', cursor:'pointer', textAlign:'left' }}>
-          <Link2 size={14} color="#2a3a7a"/>
-          <span style={{ fontFamily:serif_, fontSize:FS.md, fontWeight:600, color:INK, flex:1 }}>Link a Neighbouring Settlement</span>
-          <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:MUTED }}>{linking?'Cancel':'Connect to another saved settlement'}</span>
-        </button>
-        {linking&&<div style={{ padding:'10px 14px', borderTop:`1px solid ${BORDER}` }}><LinkNeighbourCard currentSave={detail} allSaves={saves} onLink={handleLink}/></div>}
-      </div>
-
-      {network.length>0&&!linking&&<div style={{background:swatch['#FAF8F4'],border:'1px solid #c0c8e8',borderLeft:'3px solid #2a3a7a',padding:'12px 14px',marginBottom:14}}>
-        <div style={{fontSize:chromeFontSize(FS.xs, mobile),fontWeight:700,color:swatch.info,textTransform:'uppercase',letterSpacing:'0.06em',marginBottom:8,display:'flex',alignItems:'center',gap:6}}>
-          <Link2 size={12}/> Neighbour Network ({network.length})
-        </div>
-        {network.map((n,i)=>{
-          const c=relColor(n.relationshipType);
-          const rel=(n.displayRelationshipType||n.localRelationshipRole||n.relationshipType||'linked').replace(/_/g,' ');
-          return<div key={i} style={{display:'flex',alignItems:'center',gap:8,padding:'4px 0',borderBottom:'1px solid #dde4f8'}}>
-            <div style={{width:6,height:6,borderRadius:'50%',background:c,flexShrink:0}}/>
-            <span style={{fontSize:FS.sm,fontWeight:600,color:INK,flex:1}}>{n.name}</span>
-            <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:c,fontWeight:600,background:`${c}18`,padding:'1px 6px'}}>{rel}</span>
-            <IconButton Icon={X} label="Remove link" tone="ghost" size="md" onClick={()=>removeNeighbour(i)} />
-          </div>;
-        })}
-      </div>}
-
-      {/* ── Network Effects (cascading modifiers) ─────────────────────────── */}
-      {detail?.saveData?.id && <NetworkEffectsPanel settlementId={detail.saveData.id} saves={saves} relColors={REL_HEX} />}
-
-      {/* The Settlement Editor (catalog roster + Tune priorities) now lives
-          inside the Make Changes panel above, embedded below the change form.
-          It is no longer a separate panel — institution add/remove is owned by
-          that panel's ADD_INSTITUTION / REMOVE_INSTITUTION events. */}
-
-      {/* ── Full settlement output ──────────────────────────────────────────── */}
-      {/* ── Edit Names ─────────────────────────────────────────────────────── */}
-      <SettlementDetailEditNames
-        settlement={currentSettlement}
-        aiData={liveSaveEntry?.aiData}
-        editNamesOpen={editNamesOpen}
-        setEditNamesOpen={setEditNamesOpen}
-        editingName={editingName}
-        setEditingName={setEditingName}
-        editDraft={editDraft}
-        setEditDraft={setEditDraft}
-        isCanonLocked={isCanonLocked}
-        handleApplyRename={handleApplyRename}
-        renameRefusal={renameRefusal}
-      />
-
-      {/* ── What changed & why: the erratum-slip read of the last world move.
-             Self-gates to null unless the settlement carries a population arc or
-             a prior causal snapshot, so a fresh/never-advanced town shows nothing
-             extra. Sits above the Chronicle annals (the correction slip precedes
-             the log). ── */}
-      <WhatChangedPanel settlement={currentSettlement} />
-
-      {/* ── Chronicle: collapsible history log, only surfaced when a save has entries ── */}
-      {saveId && Array.isArray(chronicleEntries) && chronicleEntries.length > 0 && (
-        <ChroniclePanel entries={chronicleEntries} />
-      )}
-
-      {/* ── Narrative Archive (Wave R-2, atlas A20): the event-keyed stamps of the
-             narrative that stood BEFORE each canon event — the read side of the
-             archive both canon writers fill. Mount condition mirrors the writers'
-             own gate (the save carries a settlement narrative), plus any save
-             already holding stamps, so the honest empty state is reachable the
-             moment stamps become possible. ── */}
-      {saveId && (liveSaveEntry?.aiData?.aiSettlement
-        || (Array.isArray(liveSaveEntry?.aiData?.eventNarrativeSnapshots) && liveSaveEntry.aiData.eventNarrativeSnapshots.length > 0)) && (
-        <Suspense fallback={<span role="status">Opening the narrative archive…</span>}>
-          <NarrativeArchivePanel save={liveSaveEntry} />
-        </Suspense>
-      )}
-      </>)}
-
-      {!editMode && (
-        <>
-          <ExportSheet
-            open={exportSheetOpen}
-            exporting={exporting}
-            onClose={() => setExportSheetOpen(false)}
-            onExport={handlePdfExport}
-            onExportFoundry={foundryEnabled ? handleFoundryExport : undefined}
-          />
-          {pdfError && (
-            <div style={{background:swatch['#FAF8F4'],border:'1px solid #e8b0b0',borderLeft:`3px solid ${swatch.danger}`,padding:'10px 12px',marginBottom:12,color:swatch.danger,fontSize:FS.sm,fontFamily:sans}}>
-              {pdfError}
-            </div>
-          )}
-          {/* SystemStateBar (the raw "Settlement State" engine snapshot),
-              the Provenance card (seed / timestamps / campaign link), the
-              Narrative Chronicles log, and the Network Effects panel are
-              edit-only — they render inside the editMode block above. View
-              mode opens to the polished dossier (OutputContainer) with no
-              raw state or bookkeeping. */}
-        </>
+        <Surface className="lk-page lk-edit-panel">
+          <p className="lk-edit-alert">{pdfError}</p>
+        </Surface>
       )}
 
       {/* The dossier body + the phase-aware NextActionRail two-column dossier hero
@@ -798,21 +515,28 @@ export default function SettlementDetail({
         detail={detail}
         settlement={currentSettlement}
         editMode={editMode}
-        canEdit={canEdit}
-        canAuthorNpc={canAuthorNpc}
+        canEdit={canEdit && !phone}
+        canAuthorNpc={canAuthorNpc && !phone}
         saveId={saveId}
         authTier={authTier}
         phase={phase}
-        narrated={narrated}
+        narrated={narrated} editedCount={editedCount} chip={<PhaseBadge chipOnly deskSize={14} />}
+        // LAST UPDATED (FIXES 6, (BB)): the save's day as the Library's card reads it (the durable `timestamp`, else the numeric
+        // `savedAt`), in the Gallery's form; no save or no parse prints nothing
+        updated={formatDate(detail?.saveData?.timestamp ?? detail?.saveData?.savedAt) || null}
         toggleEditMode={toggleEditMode}
         openExportSheet={() => { setPdfError(null); setExportSheetOpen(true); }}
-        onRenameSettlement={handleRenameSettlement}
+        onRenameSettlement={phone ? null : handleRenameSettlement}
         // Owner order (2026-07-22): the relocated header verbs feed the Actions rail.
-        openSessionMode={flag('sessionMode') ? () => setSessionOpen(true) : undefined}
+        openSessionMode={sessionModeShown ? () => setSessionOpen(true) : undefined}
         exportImage={handleExportImage}
-        openShare={saveId ? () => setShareOpen(v => !v) : undefined}
-        galleryPublished={!!liveSaveEntry?.is_public}
+        arriveAt={saveId && (shareOnArrival || previewPage.toSharing) ? 'community_sharing' : null}
+        galleryPublished={!!liveSaveEntry?.is_public} listing={liveSaveEntry}
         exportAllowed={exportAccess.allowed}
+        editVerbs={{ settlement: currentSettlement, saveId, canEdit, toggleEditMode, setPurchaseModalOpen, narrated,
+          onRevertToRaw: handleRevertToRaw, sessionModeEnabled: sessionModeShown, onOpenSession: () => setSessionOpen(true),
+          exportAllowed: exportAccess.allowed, exporting, onOpenExportSheet: () => setExportSheetOpen(true),
+          galleryPublished: liveSaveEntry?.is_public }}
       />
 
       <ConfirmDialog
@@ -825,5 +549,5 @@ export default function SettlementDetail({
         onCancel={() => setConfirmRevertRaw(false)}
       />
 
-    </div>;
+    </div></EditKitContext.Provider>;
 }

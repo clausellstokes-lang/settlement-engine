@@ -83,7 +83,7 @@ export default function ChairDrawer({ chair, onClose }) {
       >
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: SP.md }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs, minWidth: 0 }}>
-            <span style={numeralStyle(mobile)}>Seat {numeral}</span>
+            <span style={numeralStyle(mobile)}>Chair {numeral}</span>
             <h2
               id={titleId}
               style={{
@@ -113,7 +113,7 @@ export default function ChairDrawer({ chair, onClose }) {
           <p style={covenantProseStyle}>{chair.bio}</p>
         ) : (
           <p style={{ ...covenantProseStyle, color: HALL.faint, fontStyle: 'italic' }}>
-            This founder has not written a line for their plate. The chair speaks for itself.
+            This founder has not written a line for their plate.
           </p>
         )}
 

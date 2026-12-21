@@ -150,22 +150,22 @@ describe('R3-5 (b): the slot plans with the DM\'s rites the dossier hands it', (
  * render body, verbatim, over the same quote).
  */
 describe('E-83 ruling 1: the byline prop', () => {
-  /** The base's render body (CardVoice.jsx before the prop), verbatim, over a quote already chosen. @param {{ quote: any, inset?: number }} p */
+  /** The slot's render body as LOOK PANELS 3 drew it in the new look (re-aimed from the base's old form: the same fact,
+   * the default prints this body to the byte), verbatim, over a quote already chosen. @param {{ quote: any, inset?: number }} p */
   async function baseMarkup(quote, inset = 0) {
-    const { FS, MUTED, swatch } = await import('../../src/components/theme.js');
-    const { chromeFontSize, proseFontSize } = await import('../../src/design/proseScale.js');
-    const DM_INK = swatch['#4A1A4A'];
-    const DM_LINE = Object.freeze({ borderLeft: `3px solid ${DM_INK}`, paddingLeft: 6, marginTop: 2, fontStyle: 'normal' });
-    const mobile = false;
+    const VOICE = Object.freeze({ marginTop: '0.35rem', fontFamily: "'Lora', 'Crimson Text', Georgia, serif", fontSize: 'var(--oc-type-uiL)', lineHeight: 1.5, color: 'var(--oc-ink-body)' });
+    const UPRIGHT = Object.freeze({ fontStyle: 'normal', color: 'var(--oc-ink-secondary)' });
+    const DM_LINE = Object.freeze({ ...UPRIGHT, marginTop: '0.25rem' });
+    const DM_MARK = Object.freeze({ fontFamily: "'Nunito', system-ui, sans-serif", fontSize: 'var(--oc-type-uiS)', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--oc-ink-secondary)' });
     const { name, role } = quote.speaker;
     const { container, unmount } = render(<div data-testid="host">
       <div data-testid="card-voice" data-voice-line={quote.lineId} data-voice-kind={quote.kind}
-        style={{ marginTop: 4, paddingLeft: inset, fontSize: proseFontSize(FS.xs, mobile), color: swatch.inkMag3, lineHeight: 1.4 }}>
+        style={{ ...VOICE, paddingLeft: inset }}>
         <span style={{ fontStyle: 'italic' }}>{`“${quote.text}”`}</span>
-        <div data-testid="card-voice-by" style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>{role ? `${name}, ${role}` : name}</div>
+        <div data-testid="card-voice-by" style={UPRIGHT}>{role ? `${name}, ${role}` : name}</div>
         {quote.liar && (
-          <div data-testid="card-voice-dm" data-layer="dm" style={{ ...DM_LINE, fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>
-            <span style={{ fontWeight: 800, color: DM_INK, letterSpacing: '0.04em' }}>DM</span>{` In truth, ${quote.liar.inTruth}.`}
+          <div data-testid="card-voice-dm" data-layer="dm" style={DM_LINE}>
+            <span style={DM_MARK}>DM</span>{` In truth, ${quote.liar.inTruth}.`}
           </div>
         )}
       </div>

@@ -32,7 +32,7 @@ import {
 // dim); the decorative hairline is pinned as a negative control (fails as text).
 import { INK as OINK, FIELD_INK, INK_TEXT_STEPS, FIELD_TEXT_STEPS } from '../../src/design/organic/ink.js';
 import { RUBRIC, FIELD_RUBRIC } from '../../src/design/organic/rubrication.js';
-import { INSTRUMENT, FIELD_INSTRUMENT } from '../../src/design/organic/instruments.js';
+import { INSTRUMENT, FIELD_INSTRUMENT, LATE_INSTRUMENT } from '../../src/design/organic/instruments.js';
 // THE LANTERN TABLE (C14) — the four lamp-tone kind accents (moss/gold/slate/ember)
 // worn by TableView on its umber field ground; pinned per-state below.
 import { LAMP_ACCENTS } from '../../src/design/organic/lampTones.js';
@@ -450,6 +450,98 @@ describe('Organic instrument fills — legible at every state (WCAG AA / 1.4.11)
   });
 });
 
+// ── THE INK BLOTS (LOOK BUTTONS 1; the owner's words of 2026-12-15, the twenty-first chair's ruling B2 and B3) ──
+// A button that drew a square is now a patch of its ink fading to the paper at an uneven edge. A blot has no
+// line, so its INK carries the boundary: at least 3:1 against CARD and against PARCH, and its words at least
+// 4.5:1 on it. THE MAIN GOLD IS THE ONE EXCEPTION: it stood at 2.33 on CARD and 2.20 on PARCH with no line that
+// reached 3, and it is not made worse: its two numbers are pinned as they are, so they cannot fall. A button
+// that cannot be pressed takes a faint wash whose WORDS owe 4.5:1 (an inactive control owes no boundary,
+// WCAG 1.4.11).
+describe('THE INK BLOTS: each ink carries the boundary, each word reads on its ink (B2, B3)', () => {
+  const INKS = [
+    ['sepia, an ordinary action', INSTRUMENT.blotSepia, INSTRUMENT.blotSepiaInk],
+    ['oxblood, a dangerous action', INSTRUMENT.blotRed, INSTRUMENT.blotRedInk],
+    ['black, the chosen option', INSTRUMENT.blotChosen, INSTRUMENT.blotChosenInk],
+  ];
+  for (const [name, ink, words] of INKS) {
+    test(`${name}: the ink against CARD and PARCH >= ${AA_UI}:1`, () => {
+      expect(ratio(ink, CARD)).toBeGreaterThanOrEqual(AA_UI);
+      expect(ratio(ink, PARCH)).toBeGreaterThanOrEqual(AA_UI);
+    });
+    test(`${name}: its words on its ink >= ${AA_TEXT}:1`, () => {
+      expect(ratio(words, ink)).toBeGreaterThanOrEqual(AA_TEXT);
+    });
+  }
+  test('the ruled values, as the chair gave them', () => {
+    expect([INSTRUMENT.blotSepia, INSTRUMENT.blotSepiaInk, INSTRUMENT.blotRed, INSTRUMENT.blotRedInk,
+      INSTRUMENT.blotChosen, INSTRUMENT.blotChosenInk, INSTRUMENT.blotWash, INSTRUMENT.blotWashInk])
+      .toEqual(['#A08060', '#1B1408', '#8B2E2E', '#FBF5E6', '#1B1408', '#FBF5E6', '#E6DBC6', '#6B5340']);
+  });
+  test('the main gold: its two numbers cannot fall (2.33 on CARD, 2.20 on PARCH), its words clear AA', () => {
+    expect(ratio(INSTRUMENT.primary, CARD)).toBeGreaterThanOrEqual(2.32);
+    expect(ratio(INSTRUMENT.primary, PARCH)).toBeGreaterThanOrEqual(2.20);
+    expect(ratio(INSTRUMENT.primaryInk, INSTRUMENT.primary)).toBeGreaterThanOrEqual(AA_TEXT);
+    expect(INSTRUMENT.primary).toBe(GOLD); // the blot's main ink is the main fill of today
+  });
+  test('not pressable: the words on the faint wash >= 4.5:1', () => {
+    expect(ratio(INSTRUMENT.blotWashInk, INSTRUMENT.blotWash)).toBeGreaterThanOrEqual(AA_TEXT);
+  });
+});
+
+// THE GREY BLOT (BLOT 1; the owner's words of 2026-12-18, "Black means chosen but let's add grey"; point (3) of the
+// chair's six). While the pointer is on another choice of its set, the chosen one turns grey: the chosen black thinned
+// upon the paper. Its words read on it like every other pair; it carries the boundary as every ink does; and the three
+// states of a choice never read alike: lighter than the black, darker than the wash of a press that cannot be pressed,
+// each by 3:1 at least, and set apart from the sepia of an ordinary press by its words, the paper's where the sepia's
+// are the deepest ink.
+describe('THE GREY BLOT: the chosen black thinned, its words readable, never like its neighbours (BLOT 1)', () => {
+  const G = LATE_INSTRUMENT.blotGrey;
+  const W = LATE_INSTRUMENT.blotGreyInk;
+  test(`its words on it >= ${AA_TEXT}:1`, () => {
+    expect(ratio(W, G)).toBeGreaterThanOrEqual(AA_TEXT);
+  });
+  test(`the grey against CARD and PARCH >= ${AA_UI}:1`, () => {
+    expect(ratio(G, CARD)).toBeGreaterThanOrEqual(AA_UI);
+    expect(ratio(G, PARCH)).toBeGreaterThanOrEqual(AA_UI);
+  });
+  test('lighter than the chosen black and darker than the wash, by 3:1 from each; its words the black\'s', () => {
+    expect(ratio(G, INSTRUMENT.blotChosen)).toBeGreaterThanOrEqual(AA_UI);
+    expect(ratio(G, INSTRUMENT.blotWash)).toBeGreaterThanOrEqual(AA_UI);
+    expect(ratio(G, PARCH)).toBeLessThan(ratio(INSTRUMENT.blotChosen, PARCH));
+    expect(ratio(G, PARCH)).toBeGreaterThan(ratio(INSTRUMENT.blotWash, PARCH));
+    expect(W).toBe(INSTRUMENT.blotChosenInk);
+    expect(W).not.toBe(INSTRUMENT.blotSepiaInk);
+  });
+  test('it is the black thinned, warm: its channels lie on the line from the chosen black to the paper', () => {
+    const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const [k, p, g] = [rgb(INSTRUMENT.blotChosen), rgb(INSTRUMENT.blotChosenInk), rgb(G)];
+    const t = (g[0] - p[0]) / (k[0] - p[0]);
+    for (let c = 0; c < 3; c += 1) expect(Math.abs(Math.round(k[c] * t + p[c] * (1 - t)) - g[c])).toBeLessThanOrEqual(1);
+    expect(g[0]).toBeGreaterThan(g[2]); // warm: more red than blue, as the paper and the ink are
+  });
+});
+
+// THE SIGNED TABLE (LOOK BUTTONS 1, U8; B2 (7), signed by the twenty-first chair at 20:56 UTC on 2026-12-15): the five
+// variants that keep their own hue, each now a full colour fading to the paper, its words the paper's colour.
+describe('THE INK BLOTS, the signed table: ai, aiSolid, success, warning, info (B2 (7), B3)', () => {
+  const TABLE = [
+    ['ai', INSTRUMENT.blotAi, INSTRUMENT.blotAiInk, '#5A6E82'],
+    ['aiSolid', INSTRUMENT.blotAiSolid, INSTRUMENT.blotAiSolidInk, '#435463'],
+    ['success', INSTRUMENT.blotSuccess, INSTRUMENT.blotSuccessInk, '#3F6831'],
+    ['warning', INSTRUMENT.blotWarning, INSTRUMENT.blotWarningInk, '#8A5212'],
+    ['info', INSTRUMENT.blotInfo, INSTRUMENT.blotInfoInk, '#2A3A7A'],
+  ];
+  for (const [name, ink, words, signed] of TABLE) {
+    test(`${name}: the signed ink ${signed}, against CARD and PARCH >= ${AA_UI}:1, its words >= ${AA_TEXT}:1`, () => {
+      expect(ink).toBe(signed);
+      expect(words).toBe('#FBF5E6');
+      expect(ratio(ink, CARD)).toBeGreaterThanOrEqual(AA_UI);
+      expect(ratio(ink, PARCH)).toBeGreaterThanOrEqual(AA_UI);
+      expect(ratio(words, ink)).toBeGreaterThanOrEqual(AA_TEXT);
+    });
+  }
+});
+
 // ── THE LIVING BACKDROP wash (LB-c) — RETIRED by TE-STRIP-1 (owner ruling, ODQ §725) ──
 // The library dossier's background WAS the last-viewed town map painted as an ink wash
 // at WASH_INK_OPACITY; the whole surface (SettlementDossierBackdrop.jsx) left with the
@@ -531,4 +623,22 @@ describe('THE PAINTED ARROW HEADER: the plate slip and the ring tones (the fourt
     expect(ratio(house, PARCH_100)).toBeLessThan(ratio(INK, PARCH_100));
     expect(ratio(house, INK)).toBeLessThan(AA_TEXT);
   });
+});
+
+// THE BOXED CARDS LEFT THE PAPER (CARDS, 2026-12-20): a question or a warning is now written straight on the paper
+// with no ground of its own beneath it, so its red ink owes the text floor on the paper itself. Two rows: the
+// alert's red ink (RED, the bulk bar's export error) and the question's danger ink (swatch.danger, the question
+// that Delete asks), each on the darkest paper tone a glyph sits on (PARCH_100) and on the two lighter grounds.
+describe('THE QUESTIONS AND WARNINGS ON THE PAPER: their red inks clear AA (WCAG 4.5:1)', () => {
+  const rows = [
+    ['the alert\'s red ink (RED)', RED],
+    ['the question\'s danger ink (swatch.danger)', swatch.danger],
+  ];
+  for (const [name, ink] of rows) {
+    test(`${name} ${ink} on the paper >= ${AA_TEXT}:1`, () => {
+      expect(ratio(ink, PARCH_100)).toBeGreaterThanOrEqual(AA_TEXT);
+      expect(ratio(ink, PARCH)).toBeGreaterThanOrEqual(AA_TEXT);
+      expect(ratio(ink, CARD)).toBeGreaterThanOrEqual(AA_TEXT);
+    });
+  }
 });

@@ -20,6 +20,7 @@
  * moment) are driven in the same harness and must stay live with no pill.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 
 const mocks = vi.hoisted(() => ({
@@ -107,12 +108,12 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
     const cta = screen.getByRole('button', { name: /^Subscribe/ });
     expect(cta.disabled, 'a visitor can still start a subscription checkout before launch').toBe(true);
     expect(within(cta).getByText(AVAILABLE_AT_LAUNCH)).toBeTruthy();
-    // Nothing is in flight: the label is its own, not the checkout's "Redirecting".
-    expect(screen.queryByText(/Redirecting/i)).toBeNull();
-    // CONTROL: the navigate-only Wanderer CTA takes no money, so it is live under
-    // its exact label (no pill words in its name).
-    const wanderer = screen.getByRole('button', { name: /^Current plan$/ });
-    expect(wanderer.disabled).toBe(false);
+    // Nothing is in flight: the label is its own, not the checkout's "Opening checkout…".
+    expect(screen.queryByText(/Opening checkout/i)).toBeNull();
+    // CONTROL: the reader's own plan (Wanderer) takes no money, so it wears no pill: since the strict pass
+    // (unit B, row 27) it is a state, printed whole as its words and drawn as no control at all.
+    expect(screen.getByText(/^Current plan$/).tagName).toBe('P');
+    expect(screen.queryByRole('button', { name: /Current plan/ })).toBeNull();
   });
 
   test('every credit pack tile is disabled and wears the pill', () => {
@@ -120,7 +121,7 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
     const packs = Object.values(getActivePacks());
     expect(packs.length, 'no active packs: the scan broke').toBeGreaterThan(0);
     for (const pack of packs) {
-      const name = `${t('pricing.creditPacks.pack', { credits: pack.credits })}, ${pack.price}, ${AVAILABLE_AT_LAUNCH}`;
+      const name = `Buy ${t('pricing.creditPacks.pack', { credits: pack.credits })} for ${pack.price}, ${AVAILABLE_AT_LAUNCH}`;
       const tile = screen.getByRole('button', { name });
       expect(tile.disabled, `pack ${pack.key} can still be bought before launch`).toBe(true);
       expect(within(tile).getByText(AVAILABLE_AT_LAUNCH)).toBeTruthy();
@@ -138,7 +139,7 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
     // above is a fact about the manage CTA, not about a pill that never renders.
     const firstPack = Object.values(getActivePacks())[0];
     const tile = screen.getByRole('button', {
-      name: new RegExp(`^${escapeRe(t('pricing.creditPacks.pack', { credits: firstPack.credits }))}`),
+      name: new RegExp(`^Buy ${escapeRe(t('pricing.creditPacks.pack', { credits: firstPack.credits }))}`),
     });
     expect(within(tile).getByText(AVAILABLE_AT_LAUNCH)).toBeTruthy();
   });
@@ -164,7 +165,10 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
     const section = container.querySelector('section[aria-labelledby="comparison-heading"]');
     expect(section, 'the comparison section did not render').toBeTruthy();
     /** Every value cell in the ladder, with its rendered words. */
-    const cells = [...section.querySelectorAll('td')];
+    // RE-POINTED (SITE-PAGE PRICING 3, layout L): the ladder now shares one table with the plans' head rows (names
+    // and prices, the buttons, the kept lines) and the service note; those are not ladder cells (the price slot's
+    // lock is the price-slot census's), so the scan reads the ladder's own rows only.
+    const cells = [...section.querySelectorAll('tr:not(.pr-price-row):not(.pr-act-row):not(.pr-lines):not(.pr-note) td')];
     expect(cells.length, 'the ladder rendered no cells: the scan broke').toBeGreaterThanOrEqual(12);
 
     const priced = cells.filter((td) => /[$£€]/.test(td.textContent || ''));
@@ -197,7 +201,13 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
    */
   test("the tier cards' priced lines wear the mark and only their priced lines", () => {
     const { container } = render(<PricingPage onNavigate={() => {}} />);
-    const lines = [...container.querySelectorAll('article[aria-labelledby^="tier-"] li')];
+    // RE-AIMED (SITE-PAGE PRICING 9, at the merge of the join, on T-25 point 2's four conditions): the lane's page
+    // has no tier cards; a card's lines stand in its plan's column of the plan table, either as a kept line
+    // (`.pr-also li`) or as the ladder row that now states it (the free card's "$2.99" line is the export row's
+    // cell). The scan reads both; every assertion below is the join's, unchanged.
+    const lines = [...container.querySelectorAll(
+      'table.pr-plans .pr-also li, table.pr-plans tr:not(.pr-price-row):not(.pr-act-row):not(.pr-lines):not(.pr-note) td',
+    )];
     expect(lines.length, 'the tier cards rendered no lines: the scan broke').toBeGreaterThanOrEqual(8);
     const priced = lines.filter((li) => /[$£€]/.test(li.textContent || ''));
     expect(priced.length, 'no card line quotes a figure, so the arm below is vacuous').toBeGreaterThanOrEqual(1);
@@ -234,7 +244,7 @@ describe('launch lock: PurchaseModal', () => {
 
   test('the auto-reload consent checkbox is disabled with the pill beside it', () => {
     render(<PurchaseModal onClose={() => {}} />);
-    const checkbox = screen.getByRole('checkbox', { name: /save my card for automatic credit reloads/i });
+    const checkbox = screen.getByRole('checkbox', { name: /save my card for automatic reloads/i });
     expect(checkbox.disabled, 'a card can still be saved for reloads before launch').toBe(true);
     expect(checkbox.checked).toBe(false);
     const label = checkbox.closest('label');
@@ -244,7 +254,7 @@ describe('launch lock: PurchaseModal', () => {
 
   test('the upgrade-to-Cartographer upsell is disabled and wears the pill', () => {
     render(<PurchaseModal onClose={() => {}} />);
-    const upsell = screen.getByRole('button', { name: /upgrade to/i });
+    const upsell = screen.getByRole('button', { name: /subscribe to/i });
     expect(upsell.disabled, 'a subscription can still be started from the modal before launch').toBe(true);
     expect(within(upsell).getByText(AVAILABLE_AT_LAUNCH)).toBeTruthy();
     fireEvent.click(upsell);

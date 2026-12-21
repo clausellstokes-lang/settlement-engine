@@ -22,7 +22,7 @@
  * follow the house voice (no em dash) even though the voiceMechanics guard does
  * not scan this file.
  */
-import { titleForView, viewToPath } from './routes.js';
+import { NOT_FOUND_VIEW, titleForView, viewToPath } from './routes.js';
 import { DOOR, doorClosed } from './underDevelopment.js';
 
 export const ORIGIN = 'https://settlementforge.com';
@@ -71,33 +71,33 @@ export const VIEW_DESCRIPTIONS = {
   // generic site fallback — so the page a searcher is most likely to meet first
   // described the product in the abstract instead of saying what it offers. It
   // gets the landing's own promise: free, no account, tonight.
-  home:       'Forge a living tabletop-RPG settlement free, with no account: economies, factions, NPCs and history, simulated from constraints and ready for tonight.',
-  generate:   'Forge a living tabletop-RPG settlement: economy, factions, NPCs, institutions and history, ready for the table.',
+  home:       'Forge a settlement for your tabletop RPG: its economy, factions, people and history. Free, no account needed.',
+  generate:   'Forge a settlement for your tabletop RPG: its economy, factions, NPCs, institutions and history.',
   // SB4: description copy is kept at SERP length (~120-160 chars — Google
   // truncates past ~160) AND byte-lean: seo.js is first-paint EAGER and the
   // closure budget has only a few hundred bytes of headroom. Trim, never pad.
-  compendium: 'The SettlementForge compendium: settlement tiers, trade, power and faction archetypes, religion, stress, and the institution catalog.',
+  compendium: 'Every list a settlement is forged from: its sizes, institutions, trade, powers, faiths, stresses, and calamities.',
   // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the clause that
   // sells the Realm is withheld while its door is closed.
   pricing:    doorClosed(DOOR.REALM)
-    ? 'SettlementForge pricing. Forge and save settlements free, or unlock AI narration.'
-    : 'SettlementForge pricing. Forge and save settlements free, or unlock the Realm, AI narration, and cross-settlement simulation.',
+    ? "Plans and prices: forge and save settlements free; Cartographer and the Surveyor's AI tasks are paid."
+    : 'Plans and prices: forge and save settlements free; Cartographer, the Realm and AI tasks are paid.',
   // THE ABOUT SPLIT: the trust page keeps the old /how-to description (it kept
   // the content); the Practical Guide gets its own, task-shaped one. `howto`
   // stays keyed for the retired route's one pre-redirect frame.
-  'about-what-this-is': 'Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.',
-  'about-guide': doorClosed(DOOR.REALM) ? 'How to use SettlementForge from a first town on, with a reference and the common questions.' : 'How to use SettlementForge, from a first town to the living world, with a reference and the common questions.',
-  howto:      'Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.',
+  'about-what-this-is': 'What SettlementForge is: settlements forged from the conditions you set, where every fact has a cause.',
+  'about-guide': doorClosed(DOOR.REALM) ? 'How to forge, keep and share settlements in SettlementForge.' : 'How to forge, keep and share settlements in SettlementForge, from a first settlement to the living world.',
+  howto:      'Why you can trust SettlementForge: a world simulator built to be checked.',
   gallery:    doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? 'Browse settlements shared by the SettlementForge community.' : 'Browse settlements and realms shared by the SettlementForge community.',
   // The Hall is an invitation, never an offer — the description must not read as
   // a sales blurb for something that cannot be bought (DESIGN_FOUNDERS_HALL §1).
-  founders:   "The Founders' Hall: thirty chairs, given by invitation, to the people who carried SettlementForge before it could carry itself.",
-  terms:      'The SettlementForge terms of service: your account, acceptable use, subscriptions, cancellation, and refunds.',
-  privacy:    'The SettlementForge privacy policy: what we collect, how research telemetry is consent-gated and opt-in, and how to request deletion.',
+  founders:   'The Founders’ Hall: thirty chairs, given by invitation.',
+  terms:      'The SettlementForge terms of service: your account, acceptable use, plans, cancellation and refunds.',
+  privacy:    'The SettlementForge privacy policy: what is collected, the research data sent only if you opt in, and how to ask for deletion.',
   // /refunds is a back-compat alias that renders the Terms "Refunds and
   // cancellation" section — kept so a shared /refunds link still unfurls with an
   // accurate refund-policy description, even though the URL is noindex (below).
-  refunds:    'The SettlementForge refund policy: how credit refunds on failed generations, subscription cancellation, and PDF entitlements work.',
+  refunds:    'The SettlementForge refund policy: refunds of credits for a failed forge, how to cancel a plan, and what a PDF purchase includes.',
   // SB4 (SEO bar 14): the public content routes below previously fell back to
   // DEFAULT_DESCRIPTION, so sharing /roadmap unfurled with the
   // whole-product tagline. Copy is receipt-true to each page's actual content.
@@ -105,8 +105,8 @@ export const VIEW_DESCRIPTIONS = {
   // every-indexable-route-has-its-own-description pin in prerenderRoutes.test.js.
   // `world` is DELIBERATELY absent: the seed-post family is noindex (below) and
   // its scraper-facing card is built by api/_metaShell.js from the decoded code.
-  roadmap:    'The public SettlementForge roadmap: what is available, what is being built, and what is being explored.',
-  'first-hundred': 'The First Hundred: an honor roll of the first hundred people to make a home in SettlementForge, distinct from the Founder seats.',
+  roadmap:    'The SettlementForge roadmap: what is available, what is under development and what is being explored.',
+  'first-hundred': 'The First Hundred: a roll of thanks to the first hundred members of SettlementForge.',
 };
 
 // Private / app / transient routes that must never index. Mirrors robots.txt.
@@ -246,7 +246,7 @@ export function setSocialImage(image, alt) {
  * single source of truth for both; the prerender pins verify the two agree.
  * @param {string} view
  * @param {{ slug?: string, id?: string }} [params]
- * @returns {{ title: string, description: string, canonical: string,
+ * @returns {{ title: string, description: string, canonical: string|null,
  *   ogType: string, image: string, imageAlt: string, isGalleryItem: boolean,
  *   noindex: boolean, jsonLd: object }}
  */
@@ -254,7 +254,8 @@ export function headForView(view, params) {
   const title = titleForView(view);
   const description = VIEW_DESCRIPTIONS[view] || DEFAULT_DESCRIPTION;
   const path = view === 'home' ? '/' : (viewToPath(view, params) || '/');
-  const canonical = ORIGIN + path;
+  // THE PAGE NOT FOUND names no canonical (NOT FOUND 1, unit (n1)): any canonical would point elsewhere.
+  const canonical = view === NOT_FOUND_VIEW ? null : ORIGIN + path;
   const isGalleryItem = view === 'gallery' && !!(params && params.slug);
   // The dynamic per-settlement card for a shared dossier, else the site-default.
   const image = isGalleryItem ? galleryCardImage(params.slug) : OG_IMAGE_DEFAULT;
@@ -266,7 +267,7 @@ export function headForView(view, params) {
     image,
     imageAlt: OG_IMAGE_ALT_DEFAULT,
     isGalleryItem,
-    noindex: NOINDEX_VIEWS.has(view),
+    noindex: NOINDEX_VIEWS.has(view) || view === NOT_FOUND_VIEW,
     jsonLd: siteGraph(),
   };
 }
@@ -280,6 +281,23 @@ export function headForView(view, params) {
 // The page clears it on unmount. tests/ui/checkoutTitleContract.test.jsx.
 const stateTitles = new Map();
 let headView = null;
+let headParams;
+
+// A PAGE THAT SHOWS THE PAGE NOT FOUND (NOT FOUND 1, unit (n2); the chair's X-18 point 1 (g)): a view whose address
+// names nothing it has (the Gallery's unknown collection) says what the page not found says in its head while it shows
+// it: robots noindex, no canonical, no og:url. The page names its state here and clears it on unmount, as a title.
+const stateNotFound = new Set();
+
+/**
+ * Name the page's state as "not found" (`false` gives the route's own head back).
+ * @param {string} view the route view the page renders for
+ * @param {boolean} notFound
+ */
+export function setViewStateNotFound(view, notFound) {
+  if (notFound) stateNotFound.add(view);
+  else stateNotFound.delete(view);
+  if (view === headView) applyDocumentHead(headView, headParams);
+}
 
 function applyTitle(title) {
   document.title = title;
@@ -304,6 +322,8 @@ export function applyDocumentHead(view, params) {
   if (typeof document === 'undefined') return;
   const h = headForView(view, params);
   headView = view;
+  headParams = params;
+  if (stateNotFound.has(view)) { h.canonical = null; h.noindex = true; }
   if (stateTitles.has(view)) h.title = `${stateTitles.get(view)} · ${SITE_NAME}`;
 
   // A per-entry Compendium route (/compendium/<id>) carries its OWN title / OG /
@@ -332,9 +352,14 @@ export function applyDocumentHead(view, params) {
 
   // Site-level bits — always correct regardless of route kind.
   upsertMeta('property', 'og:site_name', SITE_NAME);
-  upsertMeta('property', 'og:url', h.canonical);
   upsertMeta('name', 'twitter:card', 'summary_large_image');
-  upsertCanonical(h.canonical);
+  if (h.canonical) {
+    upsertMeta('property', 'og:url', h.canonical);
+    upsertCanonical(h.canonical);
+  } else {
+    document.head.querySelector('meta[property="og:url"]')?.remove();
+    document.head.querySelector('link[rel="canonical"]')?.remove();
+  }
   setRobotsNoindex(h.noindex);
 
   // Site-level structured data on every route (it describes the site, not the
@@ -342,5 +367,11 @@ export function applyDocumentHead(view, params) {
   // (lib/seoDossier.js, loaded lazily with the gallery); leaving a route clears
   // any stale item graph.
   upsertJsonLd('ld-site', h.jsonLd);
-  if (!h.isGalleryItem) removeJsonLd('ld-gallery-item');
+  // The item graph stands only while it describes THIS route: a gallery item whose canonical is the node's own address. Going from one
+  // settlement's address to another's (or to one that opens nothing) must not leave the first one's name and facts in the head.
+  let itemStands = false;
+  if (h.isGalleryItem && h.canonical) {
+    try { itemStands = JSON.parse(document.head.querySelector('script[type="application/ld+json"]#ld-gallery-item')?.textContent || 'null')?.url === h.canonical; } catch { itemStands = false; }
+  }
+  if (!itemStands) removeJsonLd('ld-gallery-item');
 }

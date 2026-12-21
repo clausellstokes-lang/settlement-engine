@@ -3,8 +3,8 @@
  "folded": [
   {
    "kind": "button",
-   "name": "Back to Create",
-   "text": "Create"
+   "name": "Back to Forge",
+   "text": "Forge"
   },
   {
    "kind": "button",
@@ -26,103 +26,103 @@
   },
   {
    "kind": "button",
-   "name": "Merchant Republic",
-   "text": "Merchant Republic",
+   "name": "Merchants’ haven",
+   "text": "Merchants’ haven",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Trade Crossroads",
-   "text": "Trade Crossroads",
+   "name": "Trade crossroads",
+   "text": "Trade crossroads",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Mining Colony",
-   "text": "Mining Colony",
+   "name": "Mining colony",
+   "text": "Mining colony",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Military Fortress",
-   "text": "Military Fortress",
+   "name": "Military fortress",
+   "text": "Military fortress",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Frontier Outpost",
-   "text": "Frontier Outpost",
+   "name": "Frontier outpost",
+   "text": "Frontier outpost",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Besieged Holdout",
-   "text": "Besieged Holdout",
+   "name": "Besieged holdout",
+   "text": "Besieged holdout",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Embattled: Creature Threat",
-   "text": "Embattled: Creature Threat",
+   "name": "Beset by creatures",
+   "text": "Beset by creatures",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Theocracy",
-   "text": "Theocracy",
+   "name": "Devout community",
+   "text": "Devout community",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Holy Sanctuary",
-   "text": "Holy Sanctuary",
+   "name": "Holy sanctuary",
+   "text": "Holy sanctuary",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Crusader Chapter",
-   "text": "Crusader Chapter",
+   "name": "Crusader chapter",
+   "text": "Crusader chapter",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Mage City",
-   "text": "Mage City",
+   "name": "Mage city",
+   "text": "Mage city",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Arcane Academy",
-   "text": "Arcane Academy",
+   "name": "Arcane academy",
+   "text": "Arcane academy",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Monster Hunters' Lodge",
-   "text": "Monster Hunters' Lodge",
+   "name": "Monster hunters’ lodge",
+   "text": "Monster hunters’ lodge",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Lawless Frontier",
-   "text": "Lawless Frontier",
+   "name": "Lawless frontier",
+   "text": "Lawless frontier",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Criminal Haven",
-   "text": "Criminal Haven",
+   "name": "Criminal haven",
+   "text": "Criminal haven",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Safe Province Capital",
-   "text": "Safe Province Capital",
+   "name": "Safe province capital",
+   "text": "Safe province capital",
    "pressed": "false"
   },
   {
    "kind": "input:text",
-   "name": "Settlement Name (optional)",
+   "name": "Name",
    "value": "",
    "placeholder": "Random name",
    "maxLength": 25
@@ -149,12 +149,12 @@
   },
   {
    "kind": "button",
-   "name": "Help: Trade Route",
+   "name": "Help: Trade route",
    "text": "?"
   },
   {
    "kind": "select",
-   "name": "Trade Route",
+   "name": "Trade route",
    "options": [
     "Random",
     "Road",
@@ -162,7 +162,7 @@
     "Port",
     "Crossroads",
     "Isolated",
-    "Mountain Pass"
+    "Mountain pass"
    ],
    "value": "Random"
   },
@@ -175,16 +175,16 @@
    "kind": "select",
    "name": "Terrain",
    "options": [
-    "Auto (from route)",
-    "Plains / Farmland",
-    "Forest / Woodland",
-    "Rolling Hills",
-    "River Valley",
+    "From the trade route",
+    "Plains / farmland",
+    "Forest / woodland",
+    "Rolling hills",
+    "River valley",
     "Coastal",
     "Mountain",
-    "Desert / Arid"
+    "Desert / arid"
    ],
-   "value": "Auto (from route)"
+   "value": "From the trade route"
   },
   {
    "kind": "button",
@@ -213,7 +213,7 @@
   },
   {
    "kind": "select",
-   "name": "Generated themes",
+   "name": "Themes",
    "options": [
     "Heroic",
     "Grounded",
@@ -221,11 +221,6 @@
     "Custom boundaries"
    ],
    "value": "Grounded"
-  },
-  {
-   "kind": "button",
-   "name": "Help: Age",
-   "text": "?"
   },
   {
    "kind": "select",
@@ -239,45 +234,45 @@
   },
   {
    "kind": "button",
-   "name": "Help: Regional Threat",
+   "name": "Help: Regional threat",
    "text": "?"
   },
   {
    "kind": "select",
-   "name": "Regional Threat",
+   "name": "Regional threat",
    "options": [
     "Random",
-    "Safe Heartland",
-    "Active Frontier",
-    "Embattled Region"
+    "Safe heartland",
+    "Active frontier",
+    "Embattled region"
    ],
    "value": "Random"
   },
   {
    "kind": "button",
-   "name": "Help: Magic in the World?",
+   "name": "Help: Magic in the world?",
    "text": "?"
   },
   {
    "kind": "select",
-   "name": "Magic in the World",
+   "name": "Magic in the world",
    "options": [
-    "Yes. Magic exists",
-    "No. Historical mode"
+    "Yes",
+    "No"
    ],
-   "value": "Yes. Magic exists"
+   "value": "Yes"
   },
   {
    "kind": "button",
-   "name": "Forge a draft",
-   "text": "Forge a draft"
+   "name": "Forge a settlement",
+   "text": "Forge a settlement"
   }
  ],
  "unfolded": [
   {
    "kind": "button",
-   "name": "Back to Create",
-   "text": "Create"
+   "name": "Back to Forge",
+   "text": "Forge"
   },
   {
    "kind": "button",
@@ -299,103 +294,103 @@
   },
   {
    "kind": "button",
-   "name": "Merchant Republic",
-   "text": "Merchant Republic",
+   "name": "Merchants’ haven",
+   "text": "Merchants’ haven",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Trade Crossroads",
-   "text": "Trade Crossroads",
+   "name": "Trade crossroads",
+   "text": "Trade crossroads",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Mining Colony",
-   "text": "Mining Colony",
+   "name": "Mining colony",
+   "text": "Mining colony",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Military Fortress",
-   "text": "Military Fortress",
+   "name": "Military fortress",
+   "text": "Military fortress",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Frontier Outpost",
-   "text": "Frontier Outpost",
+   "name": "Frontier outpost",
+   "text": "Frontier outpost",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Besieged Holdout",
-   "text": "Besieged Holdout",
+   "name": "Besieged holdout",
+   "text": "Besieged holdout",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Embattled: Creature Threat",
-   "text": "Embattled: Creature Threat",
+   "name": "Beset by creatures",
+   "text": "Beset by creatures",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Theocracy",
-   "text": "Theocracy",
+   "name": "Devout community",
+   "text": "Devout community",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Holy Sanctuary",
-   "text": "Holy Sanctuary",
+   "name": "Holy sanctuary",
+   "text": "Holy sanctuary",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Crusader Chapter",
-   "text": "Crusader Chapter",
+   "name": "Crusader chapter",
+   "text": "Crusader chapter",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Mage City",
-   "text": "Mage City",
+   "name": "Mage city",
+   "text": "Mage city",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Arcane Academy",
-   "text": "Arcane Academy",
+   "name": "Arcane academy",
+   "text": "Arcane academy",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Monster Hunters' Lodge",
-   "text": "Monster Hunters' Lodge",
+   "name": "Monster hunters’ lodge",
+   "text": "Monster hunters’ lodge",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Lawless Frontier",
-   "text": "Lawless Frontier",
+   "name": "Lawless frontier",
+   "text": "Lawless frontier",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Criminal Haven",
-   "text": "Criminal Haven",
+   "name": "Criminal haven",
+   "text": "Criminal haven",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Safe Province Capital",
-   "text": "Safe Province Capital",
+   "name": "Safe province capital",
+   "text": "Safe province capital",
    "pressed": "false"
   },
   {
    "kind": "input:text",
-   "name": "Settlement Name (optional)",
+   "name": "Name",
    "value": "",
    "placeholder": "Random name",
    "maxLength": 25
@@ -422,12 +417,12 @@
   },
   {
    "kind": "button",
-   "name": "Help: Trade Route",
+   "name": "Help: Trade route",
    "text": "?"
   },
   {
    "kind": "select",
-   "name": "Trade Route",
+   "name": "Trade route",
    "options": [
     "Random",
     "Road",
@@ -435,7 +430,7 @@
     "Port",
     "Crossroads",
     "Isolated",
-    "Mountain Pass"
+    "Mountain pass"
    ],
    "value": "Random"
   },
@@ -448,20 +443,20 @@
    "kind": "select",
    "name": "Terrain",
    "options": [
-    "Auto (from route)",
-    "Plains / Farmland",
-    "Forest / Woodland",
-    "Rolling Hills",
-    "River Valley",
+    "From the trade route",
+    "Plains / farmland",
+    "Forest / woodland",
+    "Rolling hills",
+    "River valley",
     "Coastal",
     "Mountain",
-    "Desert / Arid"
+    "Desert / arid"
    ],
-   "value": "Auto (from route)"
+   "value": "From the trade route"
   },
   {
    "kind": "input:number",
-   "name": "Custom Population",
+   "name": "Population",
    "value": "1500"
   },
   {
@@ -491,7 +486,7 @@
   },
   {
    "kind": "select",
-   "name": "Generated themes",
+   "name": "Themes",
    "options": [
     "Heroic",
     "Grounded",
@@ -502,28 +497,23 @@
   },
   {
    "kind": "input:checkbox",
-   "name": "Allow generated human trafficking",
+   "name": "Allow human trafficking",
    "checked": false
   },
   {
    "kind": "input:checkbox",
-   "name": "Allow generated slavery and forced labour",
+   "name": "Allow slavery and forced labour",
    "checked": false
   },
   {
    "kind": "input:checkbox",
-   "name": "Allow generated torture",
+   "name": "Allow torture",
    "checked": false
   },
   {
    "kind": "input:checkbox",
-   "name": "Allow generated hard-drug trade and use",
+   "name": "Allow hard-drug trade and use",
    "checked": true
-  },
-  {
-   "kind": "button",
-   "name": "Help: Age",
-   "text": "?"
   },
   {
    "kind": "select",
@@ -542,38 +532,38 @@
   },
   {
    "kind": "button",
-   "name": "Help: Regional Threat",
+   "name": "Help: Regional threat",
    "text": "?"
   },
   {
    "kind": "select",
-   "name": "Regional Threat",
+   "name": "Regional threat",
    "options": [
     "Random",
-    "Safe Heartland",
-    "Active Frontier",
-    "Embattled Region"
+    "Safe heartland",
+    "Active frontier",
+    "Embattled region"
    ],
    "value": "Random"
   },
   {
    "kind": "button",
-   "name": "Help: Magic in the World?",
+   "name": "Help: Magic in the world?",
    "text": "?"
   },
   {
    "kind": "select",
-   "name": "Magic in the World",
+   "name": "Magic in the world",
    "options": [
-    "Yes. Magic exists",
-    "No. Historical mode"
+    "Yes",
+    "No"
    ],
-   "value": "Yes. Magic exists"
+   "value": "Yes"
   },
   {
    "kind": "button",
-   "name": "Forge a draft",
-   "text": "Forge a draft"
+   "name": "Forge a settlement",
+   "text": "Forge a settlement"
   }
  ],
  "request": {

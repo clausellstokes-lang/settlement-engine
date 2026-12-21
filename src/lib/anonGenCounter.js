@@ -18,12 +18,13 @@
  *     full      — full first-generation runs (population, full
  *                 derivations). 1 per day for anonymous.
  *     reroll    — preset switches or section rerolls (the user has
- *                 already seen a full dossier and is tweaking). 2
- *                 per day for anonymous.
+ *                 already seen a full dossier and is tweaking). 0
+ *                 per day for anonymous since 2026-12-16 (the owner:
+ *                 one forge a day without an account).
  *
- *   When the user is at-cap on `full` but has rerolls remaining, the
- *   hero offers a reroll instead of full regeneration. When both are
- *   exhausted, the upgrade nudge appears.
+ *   The bucket stays so the counter's shape and its stored rows are
+ *   unchanged; with no re-forge, the day is spent after the one forge
+ *   and the sign-in nudge appears.
  *
  * Storage shape (extends prior single-counter shape, backward
  * compatible — pre-7.2 saves have only `count` and get interpreted
@@ -36,7 +37,10 @@
 
 const KEY = 'sf.anon.gens';
 export const DEFAULT_DAILY_FULL_CAP = 1;
-export const DEFAULT_DAILY_REROLL_CAP = 2;
+// ONE FORGE A DAY WITHOUT AN ACCOUNT (CURES LOOK 3, unit (27) a1; the owner's word of 2026-12-16: "One roll per anonymous per
+// day. Not two rerolls. If they want more they need to make an account."): no re-forge, so the combined cap below is the one
+// forge and the gate closes after it.
+export const DEFAULT_DAILY_REROLL_CAP = 0;
 // Backward-compatibility alias — many call sites still pass DEFAULT_DAILY_CAP.
 // It now represents the COMBINED cap (full + reroll = 3) so existing
 // "remaining" displays stay sensible without changing the call site.

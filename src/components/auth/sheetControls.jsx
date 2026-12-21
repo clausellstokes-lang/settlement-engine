@@ -15,14 +15,22 @@
  */
 import { useState, useId } from 'react';
 import DSButton from '../primitives/Button.jsx';
-import IconButton from '../primitives/IconButton.jsx';
 import { t } from '../../copy/index.js';
 import { refusalCopy } from '../primitives/RefusalNotice.jsx';
 
+// THE BOXES AGAIN (FIXES 5, unit (SG); the owner's word of about 18:16 UTC on 2026-12-19, "Also revert the sign in back to
+// its boxes and regular buttons. That is the only place it's allowed to be geometric"): the corner is asked once more, so
+// the shared Button reads the sheet's actions as a look of their own and draws each as the box it drew before the blots
+// (its fill, its line and its words, the house's variant pairs). These actions stand inside the sign-in pop-up alone.
 const SHEET_ACTION = Object.freeze({ borderRadius: 0, fontSize: 14 });
+const QUIET_REVEAL = Object.freeze({ color: 'var(--oc-ink-secondary)', fontWeight: 600 });
 
-/** A labelled field: the label above, the input the full column, 16 px, 44 px tall (device 8). */
-export function SheetInput({ type = 'text', placeholder, value, onChange, onKeyDown, label }) {
+/**
+ * A labelled field: the label above, the input the full column, 16 px, 44 px tall (device 8). `quiet` (CURES LOOK 5,
+ * unit (l)): the reveal's word in the secondary ink at the body's weight, for the three pages a mail leads to; the pop-up
+ * never passes it and draws as before.
+ */
+export function SheetInput({ type = 'text', placeholder, value, onChange, onKeyDown, label, quiet = false }) {
   const [reveal, setReveal] = useState(false);
   const isPassword = type === 'password';
   const effectiveType = isPassword && reveal ? 'text' : type;
@@ -45,14 +53,19 @@ export function SheetInput({ type = 'text', placeholder, value, onChange, onKeyD
     <div className="sg-signin-secret">
       {field}
       <div className="sg-signin-reveal">
-        <IconButton
-          glyph={reveal ? '◉' : '◎'}
-          label={reveal ? t('auth.password.hide') : t('auth.password.show')}
-          tone="ghost"
-          size="xl"
-          pressed={reveal}
+        {/* The reveal prints the first word of its spoken name (LOOK SITE 2, the chair's ruling). */}
+        <DSButton
+          variant="ghost"
+          size="sm"
+          aria-label={reveal ? t('auth.password.hide') : t('auth.password.show')}
+          aria-pressed={reveal}
           onClick={() => setReveal(r => !r)}
-        />
+          // On the field's own ground in every state (LOOK SITE 3, the seating's find TWO): the shared button's hover
+          // rule reads this ground first, so no tile is laid under the word, under the pointer or after a tap.
+          style={{ minHeight: 44, '--sf-btn-hover-bg': 'transparent', ...(quiet ? QUIET_REVEAL : null) }}
+        >
+          {reveal ? 'Hide' : 'Show'}
+        </DSButton>
       </div>
     </div>
   );
@@ -130,11 +143,11 @@ export function SheetOAuthButton({ glyph, label, onClick, disabled }) {
       fullWidth
       onClick={onClick}
       disabled={disabled}
-      title={`Continue with ${label}`}
+      title={`Sign in with ${label}`}
       icon={glyph}
       style={SHEET_ACTION}
     >
-      <span>Continue with {label}</span>
+      <span>Sign in with {label}</span>
     </DSButton>
   );
 }

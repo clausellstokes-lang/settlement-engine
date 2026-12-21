@@ -18,7 +18,8 @@ afterEach(cleanup);
 
 /** @param {string | null} culture */
 const townOf = (culture) => ({ ...(culture ? { config: { culture } } : {}), institutions: [{ name: 'Druid Circle', category: 'Religious' }] });
-const CASES = /** @type {const} */ ([['south_asian', 'Grove Circle'], ['steppe', 'Grove Circle'], ['mixed', 'Grove Circle'], ['germanic', 'Druid Circle'], [null, 'Druid Circle']]);
+// RE-AIMED 2026-12-14 by NAMES ROWS B 1 (COMMON point 16 (a), N-96): the Germanic-inspired "Druid Circle" row is built (N-39 point 3 (e)), so a town of it prints "Grove Circle": the pin moved by exactly its ruled cell.
+const CASES = /** @type {const} */ ([['south_asian', 'Grove Circle'], ['steppe', 'Grove Circle'], ['mixed', 'Grove Circle'], ['germanic', 'Grove Circle'], [null, 'Druid Circle']]);
 
 /** @param {any} record @param {any} index */
 const linkIn = (record, index) => render(

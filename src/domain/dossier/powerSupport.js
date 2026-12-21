@@ -220,6 +220,11 @@ export function houseBacksOf(settlement) {
   for (const edit of walkUserEdits(/** @type {import('../userEdits.js').EditableEntity} */ (settlement))) {
     if (edit.kind === 'institution' && edit.path === 'backs' && edit.record) authoredBacks.set(edit.entityIndex, editedValueOf(edit.entity, edit.path));
   }
+  // A maker's list of whom a house backs never holds a power the town keeps hidden; the town's own hidden ties stay as the town
+  // made them (TOWN SECOND 4, STEP 6, the chair's ruling of 11:19 UTC on 2026-12-20, 4 (c)): the town's ties, read once without
+  // the makers' lists, where a house the maker spoke for is tied to a hidden power
+  const hidden = hiddenPowerFolds(settlement);
+  const townTies = hidden.size && authoredBacks.size ? houseBacksOf(withoutBacksEdits(settlement)) : null;
 
   for (let index = 0; index < institutions.length; index += 1) {
     const inst = institutions[index];
@@ -242,8 +247,9 @@ export function houseBacksOf(settlement) {
     // THE DM'S WORD REPLACES EVERY DERIVED REASON, an empty word included: a house the DM
     // cleared stands behind nobody. The weight splits equally.
     if (authoredBacks.has(index)) {
-      const names = parseBacksValue(authoredBacks.get(index)).filter((n) => roster.has(n.toLowerCase()));
+      const names = parseBacksValue(authoredBacks.get(index)).filter((n) => roster.has(n.toLowerCase()) && !hidden.has(n.toLowerCase()));
       for (const n of names) add(n, 'authored', AUTHORED_BASIS, 1 / names.length);
+      for (const b of (townTies && townTies.get(key)) || []) if (hidden.has(b.faction.toLowerCase()) && !list.some((x) => x.faction === b.faction)) list.push({ ...b });
       byHouse.set(key, list);
       continue;
     }
@@ -280,6 +286,46 @@ export function houseBacksOf(settlement) {
     byHouse.set(key, list);
   }
   return byHouse;
+}
+
+/**
+ * THE POWERS THE TOWN KEEPS HIDDEN, as a backs line's names are read (TOWN SECOND 4, STEP 6; the chair's ruling of 11:19 UTC on
+ * 2026-12-20, point 4): each row stamped `hidden: true`, its name folded to lower case, and again with '_' read as ' '. Empty where
+ * the town hides none (a shared copy, whose hidden rows are not sent). A maker's list of whom a house backs never holds a power
+ * the town keeps hidden; the town's own hidden ties stay as the town made them.
+ * @param {SupportSettlement} settlement @returns {Set<string>}
+ */
+export function hiddenPowerFolds(settlement) {
+  /** @type {Set<string>} */
+  const out = new Set();
+  const factions = Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [];
+  for (const f of factions) {
+    if (!f || /** @type {any} */ (f).hidden !== true) continue;
+    const name = nameOf(f);
+    if (name) { out.add(name.toLowerCase()); out.add(name.toLowerCase().replaceAll('_', ' ')); }
+  }
+  return out;
+}
+
+/**
+ * Whether a backs line names a power the town keeps hidden, in any letter case or spelt form the reading accepts: the one test
+ * every write of a house's `backs` line passes (the door's `set-backs`; the old inline editors' write, InstitutionsTab.jsx).
+ * @param {SupportSettlement} settlement @param {unknown} value @returns {boolean}
+ */
+export function backsLineHoldsHidden(settlement, value) {
+  const hidden = hiddenPowerFolds(settlement);
+  if (!hidden.size) return false;
+  return parseBacksValue(value).some((n) => hidden.has(n.toLowerCase()) || hidden.has(n.toLowerCase().replaceAll('_', ' ')));
+}
+
+/** The record with each house's `backs` edit left out (the town's own ties, read beside a maker's list). @param {any} settlement */
+function withoutBacksEdits(settlement) {
+  return { ...settlement, institutions: settlement.institutions.map((/** @type {any} */ inst) => {
+    if (!inst || typeof inst !== 'object' || !inst._userEdits || !('backs' in inst._userEdits)) return inst;
+    const { backs: _gone, ...rest } = inst._userEdits;
+    const { _userEdits: _all, ...bare } = inst;
+    return Object.keys(rest).length ? { ...bare, _userEdits: rest } : bare;
+  }) };
 }
 
 /**

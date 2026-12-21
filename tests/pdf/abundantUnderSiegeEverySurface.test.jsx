@@ -52,7 +52,8 @@ const pdfAbundant = (town) => leaves(ResourcesProduction({ settlement: town, nar
 /** Whether the tab prints the "Abundant" group. @param {any} town */
 const tabAbundant = (town) => {
   const { container, unmount } = render(<ResourcesTab settlement={town} />);
-  const has = [...container.querySelectorAll('div')].some((d) => d.childNodes.length === 1 && d.textContent === 'Abundant');
+  // RE-AIMED AT THE SWITCH (TABS SWITCH A 2, T-19 point 2 (c)): the group's label is the kit's roll label
+  const has = [...container.querySelectorAll('.lk-roll__label')].some((d) => d.textContent === 'Abundant');
   unmount();
   return has;
 };

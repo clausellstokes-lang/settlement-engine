@@ -15,10 +15,11 @@
  *      emails and shared links (e.g. /?view=settlements). Highest
  *      precedence so an old link always lands where it used to, then the
  *      hook silently upgrades the URL to the canonical path.
- *   2. Exact path match (/create, /settlements, …).
+ *   2. Exact path match (/forge, /settlements, …); a renamed path (/create) lands on its new one.
  *   3. Param path match (/settlements/:id).
- *   4. Root "/" → default view (/create).
- *   5. Unknown path → default view, notFound:true (hook rewrites to /create).
+ *   4. Root "/" → default view (/forge).
+ *   5. Unknown path → default view, notFound:true. App keeps the address as typed and shows the page not found
+ *      (NOT_FOUND_VIEW below; NOT FOUND 1, unit (n1), the owner's word of 2026-12-16).
  */
 
 import {
@@ -28,6 +29,14 @@ import { COMPENDIUM_SECTION_SLUGS } from './compendiumSections.js';
 
 const SITE_NAME = 'SettlementForge';
 const DEFAULT_VIEW = 'generate';
+
+/**
+ * THE PAGE NOT FOUND (NOT FOUND 1, unit (n1); the owner's word of 2026-12-16). Not a route: no address names it, so it is
+ * in no table the sitemap or the prerender reads. App shows it in place of the default view whenever resolveLocation
+ * says `notFound`, and keeps the address as typed. Its title is the page's own heading, "Page not found".
+ */
+export const NOT_FOUND_VIEW = 'not-found';
+const NOT_FOUND_TITLE = 'Page not found';
 
 // ── The canonical table ─────────────────────────────────────────────────────
 // `view`  — internal id used by App's render switch + nav arrays.
@@ -42,10 +51,10 @@ const DEFAULT_VIEW = 'generate';
 //           adding/relabelling/reordering a nav tab is a one-place edit here
 //           instead of a parallel array that can silently drift.
 export const ROUTES = Object.freeze([
-  { view: 'generate',              path: '/create',                title: 'Forge a settlement',            nav: { label: 'Create',     order: 20 } },
-  // The Welcome front door: a hero over the same generation flow as /create.
-  // A bare root visit ('/') canonicalizes here for logged-out visitors (the
-  // marketing CTAs); signed-in members are sent to /create — via App's front-door
+  { view: 'generate',              path: '/forge',                 title: 'Forge a settlement',            nav: { label: 'Forge',      order: 20 } },
+  // The Welcome front door: a hero over the same generation flow as /forge.
+  // A bare root visit ('/') canonicalizes here for everyone, signed in or not (NOT
+  // FOUND 1, unit (n3), the owner's word of 2026-12-16), via App's front-door
   // effect (it rewrites only '/', not deep links).
   //
   // NO `nav` BLOCK: OWNER DIRECTIVE, 2026-08-03 (lane FL), and still true of the
@@ -61,7 +70,7 @@ export const ROUTES = Object.freeze([
   // construction rather than by a second exclusion list. One
   // consequence is deliberate: on the landing page NO nav cell is active, because no
   // cell claims that view.
-  { view: 'home',                  path: '/home',                  title: 'Welcome' },
+  { view: 'home',                  path: '/home',                  title: SITE_NAME },
   // UX Phase 4 — `settlements` keeps its view id + /settlements path (back-compat),
   // but the nav LABEL becomes "Library" (via the nav.label below).
   { view: 'settlements',           path: '/settlements',           title: 'Library',                       nav: { label: 'Library',    order: 30 } },
@@ -103,7 +112,7 @@ export const ROUTES = Object.freeze([
   // (components/founders/FoundersHallPage.jsx). The PATH stays /founders on
   // purpose — the page's design changed, its address did not, so every link and
   // index entry already in the world still lands.
-  { view: 'founders',              path: '/founders',              title: "The Founders' Hall" },
+  { view: 'founders',              path: '/founders',              title: 'The Founders’ Hall' },
   // The First Hundred: the founding-cohort honor roll (an unpriced acknowledgment of
   // early members, distinct from the Founder chairs, which are given and never sold).
   // Public + indexable, no top-nav block, no guard. LINKED FROM THE FOUNDERS' HALL
@@ -136,7 +145,7 @@ export const ROUTES = Object.freeze([
   // it has no stable content of its own to index, NOT because it is internal. It
   // is a real DM-facing surface, and the Practical Guide's navigation reference
   // has linked it since 2026-09-18 (it had no inbound link before that).
-  { view: 'screen',                path: '/screen',                title: 'The DM Screen' },
+  { view: 'screen',                path: '/screen',                title: 'DM Screen' },
   // The dedicated competitor pages were deleted; App's redirect effect bounces
   // every `compare*` view to the "How We Compare" section of What this Is
   // (`/about/what-this-is#how-we-compare` — the About split moved the
@@ -151,16 +160,16 @@ export const ROUTES = Object.freeze([
   { view: 'compare-kanka',         path: '/compare/kanka',         title: 'About' },
   // Titled by its function: its heading, "Welcome back", is a greeting, not a name (P30).
   { view: 'signin',                path: '/signin',                title: 'Sign in',             feedback: false },
-  { view: 'register',              path: '/register',              title: 'Create your account', feedback: false },
-  { view: 'reset-password',        path: '/reset-password',        title: 'Reset your password', feedback: false },
+  { view: 'register',              path: '/register',              title: 'Create account', feedback: false },
+  { view: 'reset-password',        path: '/reset-password',        title: 'Reset password', feedback: false },
   // The recovery-link landing: completes a forgot-password reset. The auth-
   // recovery edge function redirects its emailed link here; the page detects the
   // recovery session and shows the set-new-password form.
   { view: 'set-new-password',      path: '/set-new-password',      title: 'Set a new password',  feedback: false },
-  { view: 'verify-email',          path: '/verify-email',          title: 'Verify your email',   feedback: false },
+  { view: 'verify-email',          path: '/verify-email',          title: 'Confirm your email',   feedback: false },
   // Titled as it opens, while the link is checked; the page names "Email confirmed"
   // through lib/seo.js setViewStateTitle once it is (P30).
-  { view: 'confirm-email',         path: '/confirm-email',         title: 'Verify your email',   feedback: false },
+  { view: 'confirm-email',         path: '/confirm-email',         title: 'Confirm your email',   feedback: false },
   { view: 'dossier-success',       path: '/checkout/success',      title: 'Confirming your purchase', feedback: false },
 ]);
 
@@ -173,6 +182,8 @@ export const ROUTES = Object.freeze([
 // the gallery view — GalleryHubPage renders its own not-found state.
 const PARAM_ROUTES = Object.freeze([
   { view: 'settlements', re: /^\/settlements\/([^/]+)$/, build: m => ({ id: decodeURIComponent(m[1]) }) },
+  // "PREVIEW AS READER" ON THE SETTLEMENT'S OWN PAGE (EDIT PAGE 6, (V7)): the settlement's own address with /preview after it.
+  { view: 'settlements', re: /^\/settlements\/([^/]+)\/preview$/, build: m => ({ id: decodeURIComponent(m[1]), preview: true }) },
   // Per-ENTRY Compendium routes (V-19 the long tail): /compendium/<entry-id>
   // (kebab-case ids like `tier-thorp`, `arch-plague-of-beasts`, `deity-…`). The
   // exact `/compendium` overview is matched first (PATH_TO_ROUTE); this fans the
@@ -200,6 +211,15 @@ const PARAM_ROUTES = Object.freeze([
 // in the same place without a 404.
 const LEGACY_VIEW_ALIASES = Object.freeze({
   map: 'realm',
+});
+
+// Old PATHS that have since been renamed map here (old → new canonical path). An old
+// link resolves to the new path's view with `legacy: true`, so App's canonical-URL
+// upgrade rewrites the address to the new path (its query kept). "Create" became
+// "Forge" by the owner's word (2026-12-16: "so the url should also be /forge instead
+// of /create"); /create still lands.
+const LEGACY_PATH_ALIASES = Object.freeze({
+  '/create': '/forge',
 });
 
 // ── Fast lookups (built once) ───────────────────────────────────────────────
@@ -303,7 +323,7 @@ function normalizeLegacyView(v) {
 
 /**
  * view (+ optional params) → canonical path string. Unknown views fall
- * back to the default (/create) rather than producing a broken URL.
+ * back to the default (/forge) rather than producing a broken URL.
  */
 export function viewToPath(view, params) {
   if (params && params.slug && view === 'gallery') {
@@ -317,6 +337,7 @@ export function viewToPath(view, params) {
       : `/gallery/${encodeURIComponent(facet)}`;
   }
   if (params && params.id && view === 'settlements') {
+    if (params.preview === true) return `/settlements/${encodeURIComponent(params.id)}/preview`; // EDIT PAGE 6, (V7)
     return `/settlements/${encodeURIComponent(params.id)}`;
   }
   // A Compendium section page (/compendium/<section-slug>).
@@ -338,7 +359,7 @@ export function viewToPath(view, params) {
 export function resolveLocation(location) {
   let url;
   try {
-    // Base host lets us parse a bare path like "/create?x=1#h".
+    // Base host lets us parse a bare path like "/forge?x=1#h".
     url = new URL(String(location ?? '/'), 'http://localhost');
   } catch {
     return { view: DEFAULT_VIEW, params: {}, notFound: true };
@@ -368,6 +389,9 @@ export function resolveLocation(location) {
 
   if (path === '/') return { view: DEFAULT_VIEW, params: {} };
 
+  const renamed = LEGACY_PATH_ALIASES[path];
+  if (renamed && PATH_TO_ROUTE[renamed]) return { view: PATH_TO_ROUTE[renamed].view, params: {}, legacy: true };
+
   const exact = PATH_TO_ROUTE[path];
   if (exact) {
     const params = {};
@@ -392,11 +416,13 @@ export function resolveLocation(location) {
 
 /**
  * Per-route document title. Create is titled by its heading like every other page
- * (P30, 2026-12-06: it was the bare site name); an unknown view gets SITE_NAME.
+ * (P30, 2026-12-06: it was the bare site name); an unknown view gets SITE_NAME, and so
+ * does the landing, whose title is the site's name alone (X-3 4 (a) (iii), 2026-12-15).
  */
 export function titleForView(view) {
+  if (view === NOT_FOUND_VIEW) return `${NOT_FOUND_TITLE} · ${SITE_NAME}`;
   const r = VIEW_TO_ROUTE[view];
-  if (!r) return SITE_NAME;
+  if (!r || r.title === SITE_NAME) return SITE_NAME;
   return `${r.title} · ${SITE_NAME}`;
 }
 
@@ -456,6 +482,9 @@ export function allowsFloatingFeedback(view) {
  *   - covenant  → the retired Portability Covenant; the Privacy page states export
  *                 and deletion (RULED-4 1.2).
  *   - bounty    → the retired Contradiction Bounty; About's close carries its line.
+ *   - screen    → the DM Screen is HIDDEN FOR RELEASE (CURES LOOK B 3, unit (63); the chair's ruling of 11:18 UTC on
+ *                 2026-12-16 on the owner's question, his to strike): its address leads to the Library, where its one
+ *                 line sent the reader. Its route entry and its code stay, so lifting this line restores it.
  *
  * @param {string} view              the resolved view id
  * @param {string} [search]          the current location.search (for `howto`)
@@ -469,6 +498,7 @@ export function redirectForView(view, search = '') {
   if (view.startsWith('compare')) return destinationForLegacyTab('compare');
   if (view === 'covenant') return { view: 'privacy', hash: '' };
   if (view === 'bounty') return { view: ABOUT_WHAT_VIEW, hash: '' };
+  if (view === 'screen') return { view: 'settlements', hash: '' };
   return null;
 }
 

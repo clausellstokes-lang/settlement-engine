@@ -14,6 +14,7 @@
  *     see it.
  */
 import { describe, test, expect, afterEach, vi } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { render, cleanup, screen } from '@testing-library/react';
 import { fireEvent } from '@testing-library/react';
 
@@ -189,7 +190,7 @@ describe('AccountSubscriptionSection — the save-cap nudge sells only what Cart
       <AccountSubscriptionSection {...BASE_PROPS} activeSaves={2} auth={{ tier: 'free' }} isElevated={false} onNavigatePricing={vi.fn()} />,
     );
     const text = container.textContent || '';
-    expect(text).toContain('One save left. Cartographer has unlimited saves.');
+    expect(text).toContain('Room for one more. Cartographer has unlimited saves.');
     expect(text).not.toMatch(/cloud sync/i); // anchored: the nudge is asserted present on the line above
   });
 });

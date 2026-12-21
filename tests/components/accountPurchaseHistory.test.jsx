@@ -50,7 +50,7 @@ describe('AccountPurchaseHistoryPanel', () => {
   test('calm empty state when there are no purchases', async () => {
     mocks.fetchPurchaseHistory.mockResolvedValueOnce({ rows: [], hasMore: false, nextBefore: null });
     render(<AccountPurchaseHistoryPanel auth={{ user: { id: 'u1' } }} />);
-    expect(await screen.findByText(/no purchases yet/i)).toBeTruthy();
+    expect(await screen.findByText('No purchases.')).toBeTruthy();
   });
 
   test('the pager loads an earlier page keyed on the occurred_at cursor and appends it', async () => {

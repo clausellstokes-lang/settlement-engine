@@ -96,7 +96,7 @@ export const ENTITLEMENT_LADDER = Object.freeze([
     area: 'world-generation',
     rows: Object.freeze([
       Object.freeze({ id: 'every-size',      free: true, cartographer: true, axis: 'account', enforcement: 'TIER_GATE.free.maxTier' }),
-      Object.freeze({ id: 'saves',           free: `${TIER_FACTS.free.saveLimit} saves`, cartographer: 'unlimited', axis: 'account', enforcement: 'TIER_GATE.maxSaves' }),
+      Object.freeze({ id: 'saves',           free: `${TIER_FACTS.free.saveLimit}`, cartographer: 'Unlimited', axis: 'account', enforcement: 'TIER_GATE.maxSaves' }),
       Object.freeze({ id: 'custom-content',  free: false, cartographer: true, axis: 'authoring', enforcement: 'TIER_GATE.customContent' }),
       Object.freeze({ id: 'gallery-viewing', free: true, cartographer: true, axis: 'viewing', enforcement: 'parity' }),
     ]),
@@ -121,13 +121,13 @@ export const ENTITLEMENT_LADDER = Object.freeze([
     // presentational reason.
     area: 'maps-exports',
     rows: Object.freeze([
-      Object.freeze({ id: 'export-bundle',   free: SINGLE_DOSSIER.priceLabel + ' per settlement', cartographer: 'included', axis: 'account', enforcement: 'TIER_GATE.export' }),
+      Object.freeze({ id: 'export-bundle',   free: SINGLE_DOSSIER.priceLabel + ' per settlement', cartographer: true, axis: 'account', enforcement: 'TIER_GATE.export' }),
     ]),
   }),
   Object.freeze({
     area: 'ai',
     rows: Object.freeze([
-      Object.freeze({ id: 'surveyor-stages', free: false, cartographer: 'per task', axis: 'account', enforcement: 'isSurveyorTier' }),
+      Object.freeze({ id: 'surveyor-stages', free: false, cartographer: 'Per task', axis: 'account', enforcement: 'isSurveyorTier' }),
     ]),
   }),
 ]);

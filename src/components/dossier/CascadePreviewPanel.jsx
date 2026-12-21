@@ -48,9 +48,11 @@ const BORDER = swatch['#E8D9B0'];
 function ImpactRow({ accent, title, body }) {
   const mobile = useIsMobile();
   return (
+    // WRITTEN ON THE PAPER (CARDS 2, AA-9 point 4; the chair's ruling of 06:56 UTC: "A question as STEP 2"): the side bar
+    // goes and its 3 px join the left padding, so the words keep their place; the ledger's hairline beneath stays.
     <div style={{
       padding: SP.sm,
-      borderLeft: `3px solid ${accent}`,
+      paddingLeft: SP.sm + 3,
       borderBottom: `1px solid ${RULE}`,
       fontSize: proseFontSize(FS.xs, mobile),
       color: OINK.body,
@@ -224,8 +226,8 @@ export default function CascadePreviewPanel({ onClose, onCommit }) {
               previewClass === 'unavailable'
                 ? 'Unavailable. No effect claim is made.'
                 : previewClass === 'partial_projection'
-                  ? 'Partial projection. Known queued changes are shown, but some consequences are not simulated.'
-                  : 'Bounded projection. This uses the queued intents and current read model; commit has not run.'
+                  ? 'Partial preview.'
+                  : 'Preview. Not yet applied.'
             }
           />
 

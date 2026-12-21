@@ -15,15 +15,12 @@ import { useCallback, useEffect, useState } from 'react';
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import { INK, BODY, MUTED, SECOND, BORDER, SP, FS, swatch } from '../theme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
 const COL_DATE = '0 0 92px';
 const COL_AMOUNT = '0 0 84px';
 const COL_RECEIPT = '0 0 68px';
 
 export default function AccountPurchaseHistoryPanel({ auth }) {
-  const mobile = useIsMobile();
   const signedIn = Boolean(auth?.user?.id);
   const [rows, setRows] = useState(null);      // null = loading; [] = loaded/empty
   const [hasMore, setHasMore] = useState(false);
@@ -75,10 +72,10 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
   return (
     <Section title="Past purchases">
       {rows === null ? (
-        <div style={{ fontSize: FS.sm, color: MUTED, padding: `${SP.sm}px 0` }}>Loading your purchases…</div>
+        <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], padding: `${SP.sm}px 0` }}>Loading your purchases…</div>
       ) : rows.length === 0 ? (
-        <div style={{ fontSize: FS.sm, color: MUTED, padding: `${SP.sm}px 0` }}>
-          {failed ? 'Your purchases did not load. Reload the page to try again.' : 'No purchases yet.'}
+        <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], padding: `${SP.sm}px 0` }}>
+          {failed ? 'Your purchases did not load. Reload the page.' : 'No purchases.'}
         </div>
       ) : (
         <div role="table" aria-label="Past purchases">
@@ -87,7 +84,7 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
             style={{
               display: 'flex', gap: SP.md, padding: `${SP.xs}px 0`,
               borderBottom: `1px solid ${BORDER}`,
-              fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: MUTED,
+              fontSize: FS['14'], fontWeight: 700, color: MUTED,
               textTransform: 'uppercase', letterSpacing: '0.06em',
             }}
           >
@@ -105,15 +102,15 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
                 style={{
                   display: 'flex', gap: SP.md, alignItems: 'baseline',
                   padding: `${SP.sm}px 0`, borderBottom: `1px solid ${BORDER}`,
-                  fontSize: FS.sm, color: INK,
+                  fontSize: FS['14'], color: INK,
                 }}
               >
-                <span role="cell" style={{ flex: COL_DATE, color: BODY, fontSize: chromeFontSize(FS.xs, mobile) }}>{r.dateLabel}</span>
+                <span role="cell" style={{ flex: COL_DATE, color: BODY, fontSize: FS['14'] }}>{r.dateLabel}</span>
                 <span role="cell" style={{ flex: 1, minWidth: 0 }}>
                   {r.label}
                   {r.status !== 'paid' && (
                     <span style={{
-                      marginLeft: SP.xs, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700,
+                      marginLeft: SP.xs, fontSize: FS['14'], fontWeight: 700,
                       textTransform: 'uppercase', letterSpacing: '0.04em', color: swatch.danger,
                     }}>
                       {r.status}
@@ -136,12 +133,12 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
                       href={r.receiptUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ fontSize: chromeFontSize(FS.xs, mobile), color: SECOND, textDecoration: 'underline' }}
+                      style={{ fontSize: FS['14'], color: SECOND, textDecoration: 'underline' }}
                     >
                       Receipt
                     </a>
                   ) : (
-                    <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }} aria-hidden="true">–</span>
+                    <span style={{ fontSize: FS['14'], color: MUTED }} aria-hidden="true">–</span>
                   )}
                 </span>
               </div>

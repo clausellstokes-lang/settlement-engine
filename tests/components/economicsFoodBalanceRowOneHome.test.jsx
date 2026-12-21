@@ -36,18 +36,25 @@ const birthApp = (seed) => {
 };
 /** @param {string} t @param {RegExp} re @returns {number | null} */
 const figure = (t, re) => { const m = t.match(re); return m ? Number(m[1].replace(/,/g, '')) : null; };
-/** The Food Security stat row, as printed, and its figures. @param {any} town */
+/**
+ * The Food Security account, as printed, and its figures. THE SWITCH (2026-12-14, T-19): the ledger prints the stat row as
+ * the kit's account (a row a label, its figure beside it, the unit once in the head), so the row is read from the account's
+ * rows under the Food Security head; `text` is the rows as printed, label and figure. @param {any} town
+ */
 const rowOf = (town) => {
   const { container, unmount } = render(<EconomicsTab settlement={town} narrativeNote={null} />);
-  const text = [...container.querySelectorAll('div')].map((d) => d.textContent || '').find((x) => /^Production: [\d,]+ lbs\/day/.test(x) && x.length < 200) || '';
+  const sec = container.querySelector('#economics-food')?.closest('.lk-secfold'); // C7 (CURES AFTER 12): the section is no disclosure; found by its class
+  const rows = [...(sec?.querySelectorAll('.lk-account__row') || [])]
+    .map((tr) => [tr.querySelector('.lk-account__name')?.textContent || '', tr.querySelector('.lk-account__fig')?.textContent || '']);
   unmount();
+  const fig = (/** @type {RegExp} */ re) => { const r = rows.find(([n]) => re.test(n)); return r ? Number(r[1].replace(/,/g, '')) : null; };
   return {
-    text,
-    production: figure(text, /^Production: ([\d,]+) lbs\/day/),
-    imported: figure(text, /\+ ([\d,]+) imported/),
-    provision: figure(text, /\+ ([\d,]+) by \w+ provision/),
-    need: figure(text, /Need: ([\d,]+) lbs\/day/),
-    short: figure(text, /Short: ([\d,]+) lbs\/day/),
+    text: rows.map(([n, f]) => `${n} ${f}`).join(' · '),
+    production: fig(/^Production$/),
+    imported: fig(/^Imported$/),
+    provision: fig(/^By \w+ provision$/),
+    need: fig(/^Need$/),
+    short: fig(/^Short$/),
   };
 };
 /** @param {ReturnType<typeof rowOf>} r */
@@ -77,8 +84,8 @@ describe('the food balance row reads the food record and adds up as printed (ite
     const town = birthApp('rr2s-town-under_siege-rand-1');
     expect(town.economicState.foodSecurity.importCoverage, 'anchored: the record imports nothing').toBe(0);
     const r = rowOf(town);
-    expect(r.text, 'the row prints').toMatch(/^Production: [\d,]+ lbs\/day/);
-    expect(r.text).not.toContain('imported'); // anchored: the line above finds the row
+    expect(r.text, 'the row prints').toMatch(/^Production [\d,]+/);
+    expect(r.text).not.toContain('Imported'); // anchored: the line above finds the row
     expect(r.short, r.text).toBe(town.economicState.foodSecurity.dailyNeed - town.economicState.foodSecurity.dailyProduction);
     expect(addsUp(r)).toBe(r.need);
   }, 60000);
@@ -88,8 +95,8 @@ describe('the food balance row reads the food record and adds up as printed (ite
     expect(town.economicState.foodSecurity.importCoverage, 'anchored: the record still counts an import').toBeGreaterThan(0);
     expect(town.economicState.tradeAccess, 'anchored: no port').not.toBe('port');
     const r = rowOf(town);
-    expect(r.text, 'the row prints').toMatch(/^Production: [\d,]+ lbs\/day/);
-    expect(r.text).not.toContain('imported'); // anchored: the line above finds the row
+    expect(r.text, 'the row prints').toMatch(/^Production [\d,]+/);
+    expect(r.text).not.toContain('Imported'); // anchored: the line above finds the row
     expect(addsUp(r), r.text).toBe(r.need);
   }, 60000);
 
@@ -100,8 +107,8 @@ describe('the food balance row reads the food record and adds up as printed (ite
     // add up (N-11 point 7 (b) (i)): old, its rounded parts fell a pound short (15 of 16); new, they make the need (16).
     expect(fs.dailyProduction + fs.importCoverage + fs.magicOffset, 'anchored: its whole pounds make the need').toBe(fs.dailyNeed);
     const r = rowOf(town);
-    expect(r.text, 'the row prints').toMatch(/^Production: [\d,]+ lbs\/day/);
-    expect(r.text).not.toContain('imported'); // anchored: the line above finds the row
+    expect(r.text, 'the row prints').toMatch(/^Production [\d,]+/);
+    expect(r.text).not.toContain('Imported'); // anchored: the line above finds the row
     expect(r.text).not.toContain('Short'); // anchored: the row was found two lines above
   }, 60000);
 });

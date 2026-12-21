@@ -221,7 +221,7 @@ export function EditedBadge({ count = null, style = {} }) {
   const mobile = useIsMobile();
   return (
     <span
-      title="This dossier contains user-edited prose. An edited NPC survives an NPC reroll; the AI overlay passes edits through verbatim."
+      title="This dossier contains user-edited prose. An edited NPC is kept when NPCs are regenerated; the AI overlay passes edits through verbatim."
       style={{
         display: 'inline-flex', alignItems: 'center', gap: 4,
         fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: COLORS.edited,
@@ -243,12 +243,17 @@ function RevertChip({ originalValue, onClick }) {
       type="button"
       onClick={onClick}
       title={originalValue ? `Revert to: "${truncate(originalValue, 60)}"` : 'Revert to generated value'}
+      className="sf-blot"
+      // THE INK BLOTS (U7): the revert mark is a small sepia blot, its words the sepia's
       style={{
         marginLeft: 6,
-        background: 'none',
-        border: `1px solid ${COLORS.editedBdr}`,
+        '--blot-ink': 'var(--oc-btn-blotsepia)',
+        // BLOT EACH 1 (B3): no line and no fill until the late sheet; the words in the body's ink until then
+        background: 'var(--blot-fill, transparent)',
+        border: '1px solid var(--blot-line, transparent)',
         padding: '0 5px',
-        color: COLORS.edited,
+        '--blot-words': 'var(--oc-btn-blotsepiaink)',
+        color: 'var(--blot-on, var(--oc-ink-body))',
         fontSize: chromeFontSize(FS.micro, mobile),
         fontWeight: 700,
         cursor: 'pointer',

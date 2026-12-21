@@ -1,0 +1,492 @@
+diff --git a/e2e/bookmarks-one-spot.spec.js b/e2e/bookmarks-one-spot.spec.js
+index 9dbd103a2..212b5cc4c 100644
+--- a/e2e/bookmarks-one-spot.spec.js
++++ b/e2e/bookmarks-one-spot.spec.js
+@@ -3,7 +3,8 @@
+  * "the bookmark is not staying in its relative position on the page when scrolling. It should."). The spot is where the box opens
+  * today at scroll 0, level with the first line of the tab's content; it holds from the first pixel of scroll on.
+  * (1) At 1,440 by 900 and 1,920 by 1,080, on a made draft and on a saved page: the open box's top edge, and the ribbon's when the box
+- *     is hidden, equal within 1 px at depths 0, 60, 120, 240, 520 and 1,400 (the browser holds a depth past the page's end at its end).
++ *     is hidden, equal within 1 px at depths 0, 60, 120, 240, 520 and 1,400 (the browser holds a depth past the page's end at its end);
++ *     at rest the box's first rule on the search line's rule within 1 px (DOSSIER GROUND 9, unit C3 (iii)).
+  * (2) ON A SHORT WINDOW the box sits just high enough to fit whole between the header's foot (and the foot of any dark bar pinned
+  *     under it) and the footer strip's top, at one spot over the scroll short of the page-end fade; where even that does not fit, its
+  *     own list scrolls inside it, its actions stay whole, and the page gains no second scroll bar. Every control of the box is the
+@@ -78,6 +79,10 @@ function read() {
+     y: Math.round(window.scrollY), room: document.documentElement.scrollHeight - window.innerHeight,
+     top: a.top, bottom: a.bottom, ribbon: s.top, column: document.querySelector('.lk-sl-column').getBoundingClientRect().top,
+     foot: Math.max(...[...document.querySelectorAll('[data-dark-bar]')].map((b) => b.getBoundingClientRect().bottom)),
++    // the box's first rule (its first head line's lower border) and the search line's (the search input's lower border), each at
++    // its middle (DOSSIER GROUND 9, unit C3 (iii))
++    boxRule: s.bottom - (parseFloat(getComputedStyle(aside.querySelector('summary')).borderBottomWidth) || 0) / 2,
++    searchRule: (() => { const i = document.querySelector('[role="search"] input'); return i ? i.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(i).borderBottomWidth) || 0) / 2 : null; })(),
+     ceiling, floor, buried,
+     scrolls: scroller.scrollHeight > scroller.clientHeight + 1, hasList: !!list,
+     actionsBottom: actions ? actions.getBoundingClientRect().bottom : null,
+@@ -91,9 +96,12 @@ async function oneSpotFaults(page, label) {
+   await scrollTo(page, 0);
+   await settle(page);
+   const rest = await page.evaluate(read);
+-  // the spot's top edge is the dark bar's foot as the bar stands at scroll 0 (the owner's words of 2026-12-15, X-2 point 3 (b); DRAFT
+-  // ACTIONS 6, S2: replaced from the tab's first line); the offset below the foot is the part's one named value, 0 today
+-  if (Math.abs(rest.top - rest.foot) > 1) faults.push(`${label}: at rest the box's top ${rest.top.toFixed(1)}, the bar's foot ${rest.foot.toFixed(1)}`);
++  // THE SPOT (REPLACED BY DOSSIER GROUND 9, unit C3 (iii), the twenty-first chair's ruling C3; signed N-96): the box's first line
++  // stands on the search line's own line, its first rule on the search line's rule within 1 px, at rest, on both faces (the part's
++  // one named offset, 0 today, is from that line). It replaced: the box's top on the dark bar's foot (X-2 point 3 (b); DRAFT
++  // ACTIONS 6, S2).
++  if (rest.searchRule === null) faults.push(`${label}: no search line`);
++  else if (Math.abs(rest.boxRule - rest.searchRule) > 1) faults.push(`${label}: at rest the box's first rule ${rest.boxRule.toFixed(1)}, the search line's ${rest.searchRule.toFixed(1)}`);
+   for (const y of DEPTHS) {
+     await scrollTo(page, y);
+     const m = await page.evaluate(read);
+diff --git a/e2e/dossier-bar-box-joint.spec.js b/e2e/dossier-bar-box-joint.spec.js
+new file mode 100644
+index 000000000..5bc8e66f9
+--- /dev/null
++++ b/e2e/dossier-bar-box-joint.spec.js
+@@ -0,0 +1,179 @@
++/**
++ * e2e/dossier-bar-box-joint.spec.js: THE JOINT OF THE DARK BAR AND THE BOX (the owner's words of 2026-12-15, "you see how
++ * moving the bookmark up (which I like) has cut into the dark bar? please fix that"; the twenty-first chair's unit C3 to
++ * DOSSIER GROUND 8). A made draft and a saved page, at 1,440 by 900 and 1,920 by 1,080, the box at the left and at the
++ * right, on a pale and on a dark painting, at rest (and scrolled 300 px for (iv)). Read by painted pixels.
++ *
++ * (i)   THE BAR'S LAYER LIES OVER THE BOX'S GROUND: 4 px out from the sheet's edge, 12 px over the bar's foot, where the box's
++ *       top stands under the dark's end, the pixel is the dark.
++ * (ii)  NO DARK ON THE BOX'S FIRST LINE: on its words and controls (the head line's label and its control, the line's right end
++ *       included) no pixel moves by more than 2 in 100 of the scale between the page shot with the bar's layer and without it.
++ * (iii) THE BOX'S FIRST LINE STANDS ON THE SEARCH LINE'S LINE: its first rule's middle on the search line's rule's middle
++ *       (the search input's lower border) within 1 px, where the box fits whole at that spot; a box too long for it (a long
++ *       list over the right side's floor) is lifted by the one spot's rule (T-51 point 1 (g) (viii)), whole above its floor.
++ * (iv)  THE BOX'S OWN TOP EDGE SHOWS AND WANDERS: between the box's far side and the bar's end, the first row down where the
++ *       box's drawing shows (the page shot with the box and without it) wanders 4 px at the least across the columns, at rest
++ *       and with the bar scrolled away; no card's clip cuts it straight.
++ * (v)   NO RULE OF THE BAR OR THE SHEET CROSSES THE BOX OR SHOWS BEYOND THE SHEET'S SIDES: from 14 px over the bar's foot to
++ *       40 under it, and at the card's top under the bar (where its paper begins: from 2 px over the bar's top to 6 under it),
++ *       beyond each of the sheet's sides, across the sheet from the foot to the search input, and under the foot across the search
++ *       input's empty end, no row steps from the row above it by 2 levels or more in four fifths of the columns. ONE LAYER PAINTS
++ *       THE PAPER (the chair's ruling on the seam): on a made draft the card begins at the bar's top within 1 px.
++ * Each read carries its presence control.
++ */
++import { test, expect } from '@playwright/test';
++import sharp from 'sharp';
++
++const FREE = {
++  user: { id: 'mock-joint', email: 'maker@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
++  tier: 'free', role: 'user', displayName: 'Maker', isFounder: false, needsVerification: false, emailNotifications: true,
++};
++const PAINT = { pale: 'export-dispatch', dark: 'dim-desk' };
++
++async function shot(page) {
++  const png = await page.screenshot({ animations: 'disabled', caret: 'hide' });
++  const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
++  const at = (x, y) => { const i = (Math.round(y) * info.width + Math.round(x)) * info.channels; return [data[i], data[i + 1], data[i + 2]]; };
++  return { info, at };
++}
++const diff = (a, b) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
++const style = (page, css) => page.addStyleTag({ content: css });
++const drop = (h) => h.evaluate((n) => n.remove());
++
++async function open(page, face, side, vp) {
++  await page.setViewportSize(vp);
++  await page.addInitScript((a) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* private mode */ } }, FREE);
++  if (side === 'right') { await page.goto('/account?section=preferences'); await page.getByRole('radio', { name: 'Right side' }).check(); }
++  await page.goto('/create');
++  await page.getByRole('button', { name: /^Forge a town/ }).click();
++  await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 40_000 });
++  if (face === 'saved') {
++    const more = page.locator('.lk-dr-row__more');
++    if (await more.isVisible()) await more.locator('summary').click();
++    await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
++    await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
++    const town = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}));
++    expect(town.id, 'presence control: the town was saved').toBeTruthy();
++    await page.goto(`/settlements/${encodeURIComponent(String(town.id))}`);
++    await expect(page.locator('.lk-db')).toBeVisible({ timeout: 15_000 });
++    await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 15_000 });
++  }
++  await page.mouse.move(vp.width - 2, vp.height - 2);
++  await page.waitForTimeout(900);
++}
++
++const geometry = (page) => page.evaluate(() => {
++  const r = (e) => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; };
++  const bar = document.querySelector('[data-dark-bar]');
++  const card = document.querySelector('.dossier-ground');
++  const box = document.querySelector('.lk-dr');
++  const sum = box && box.querySelector(':scope > details > summary');
++  const input = document.querySelector('[role="search"] input');
++  if (!bar || !card || !box || !sum || !input) return null;
++  const half = (e, side) => parseFloat(getComputedStyle(e)[`border${side}Width`]) / 2;
++  // the first line's words and controls: every leaf of the head line with a drawn box
++  const words = [...sum.querySelectorAll('*')].filter((e) => e.children.length === 0 && e.textContent.trim()).map(r)
++    .filter((k) => k.r - k.l > 2 && k.b - k.t > 2);
++  // whether the box fits whole at the spot (else the one spot's rule, T-51 point 1 (g) (viii), lifts it above its floor)
++  const pin = box.closest('.lk-dr-pin');
++  const probe = document.createElement('div'); probe.style.height = 'var(--_bm-floor, 0px)'; pin?.appendChild(probe);
++  const floor = probe.getBoundingClientRect().height; probe.remove();
++  const at = parseFloat(box.closest('.lk-dr-frame')?.style.getPropertyValue('--lk-bm-at')) || 0;
++  const fits = at + box.getBoundingClientRect().height <= window.innerHeight - floor;
++  return { bar: r(bar), card: r(card), box: r(box), sum: r(sum), input: r(input), words, fits, floor,
++    boxRule: sum.getBoundingClientRect().bottom - half(sum, 'Bottom'), searchRule: input.getBoundingClientRect().bottom - half(input, 'Bottom') };
++});
++
++for (const vp of [{ width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
++  for (const face of ['made', 'saved']) {
++    for (const side of ['left', 'right']) {
++      test(`${face} at ${vp.width}, the box at the ${side}: the bar's layer over the box, no dark on its first line, its line on the search line's, its own top edge, no rule`, async ({ page }) => {
++        test.setTimeout(150_000);
++        await open(page, face, side, vp);
++        const faults = [];
++        const g = await geometry(page);
++        expect(g, 'presence control: the bar, the card, the box with its head line and the search line').not.toBeNull();
++        expect(g.words.length, 'presence control: the box\'s first line holds words').toBeGreaterThan(0);
++        const right = side === 'right';
++        expect(right ? g.box.l >= g.card.r - 2 : g.box.r <= g.card.l + 2, 'presence control: the box stands on its side').toBe(true);
++        const foot = g.bar.b;
++        const tag = `${face}@${vp.width} ${side}`;
++
++        // (v) ONE LAYER PAINTS THE PAPER: on a made draft the card begins at the bar's top, under the whole bar (its paper with it)
++        if (face === 'made' && Math.abs(g.card.t - g.bar.t) > 1) faults.push(`${tag}: (v) the card's top ${g.card.t.toFixed(1)}, not the bar's top ${g.bar.t.toFixed(1)}`);
++        // (iii) the box's first rule on the search line's rule, where the box fits whole at the spot; where it does not (a long list
++        // over the right side's floor), the one spot's rule lifts it whole above its floor, and that is read instead
++        if (g.fits && Math.abs(g.boxRule - g.searchRule) > 1) faults.push(`${tag}: (iii) the box's first rule ${g.boxRule.toFixed(1)}, the search line's ${g.searchRule.toFixed(1)}`);
++        if (!g.fits && g.box.b > vp.height - g.floor + 1) faults.push(`${tag}: (iii) a box too long for the spot, its foot ${g.box.b.toFixed(1)} under its floor ${vp.height - g.floor}`);
++        if (!g.fits) console.log(`${tag}: (iii) the box does not fit whole at the spot (its height ${(g.box.b - g.box.t).toFixed(1)}, floor ${g.floor}): lifted, read whole above its floor`);
++
++        for (const [pn, pic] of Object.entries(PAINT)) {
++          const paint = await style(page, `.page-wash { --page-bg: url('/backgrounds/${pic}.jpg') !important; }`);
++          await page.waitForTimeout(500);
++          const t = `${tag} ${pn}`;
++          const full = await shot(page);
++          const noLayer = await style(page, '[data-dark-bar]::before { visibility: hidden !important; }');
++          const bare = await shot(page);
++          await drop(noLayer);
++          // (i) the bar's layer over the box's ground, where the dark's end meets the box's top
++          const ix = right ? g.card.r + 4 : g.card.l - 4;
++          const iy = foot - 12;
++          expect(g.box.t - 30 < iy, 'presence control: the box\'s drawing reaches the read').toBe(true);
++          if (Math.max(...full.at(ix, iy)) > 110) faults.push(`${t}: (i) at ${Math.round(ix)},${Math.round(iy)} not the dark (${full.at(ix, iy)})`);
++          // (ii) no dark on the first line's words and controls
++          let worst = 0;
++          for (const k of g.words) {
++            for (let y = Math.ceil(k.t); y < Math.floor(k.b); y++) for (let x = Math.ceil(k.l); x < Math.floor(k.r); x++) worst = Math.max(worst, diff(full.at(x, y), bare.at(x, y)));
++          }
++          if (worst > 5) faults.push(`${t}: (ii) a pixel of the box's first line moves by ${worst} with the bar's layer`);
++          // (v) no straight row: beyond the sheet's far side from the box, and across the search input's empty end
++          const runs = [
++            { name: 'beyond the sheet', x0: right ? g.card.l - 40 : g.card.r + 2, x1: right ? g.card.l - 2 : g.card.r + 40 },
++            { name: 'beyond the sheet on the box\'s side', x0: right ? g.card.r + 2 : g.card.l - 40, x1: right ? g.card.r + 40 : g.card.l - 2 },
++            { name: 'the search input', x0: g.input.r - 300, x1: g.input.r - 20 },
++            { name: 'the sheet under the bar\'s foot', x0: g.input.l + 20, x1: g.input.r - 20 },
++          ];
++          for (const run of runs) {
++            // under the bar's foot; in the input, inside its own border
++            // the rows: from 14 px over the foot to 40 under it, and beyond the sheet also the card's top under the bar (its paper's
++            // sides begin there): from 2 px over the bar's top to 6 under it
++            const rows = [];
++            if (run.name === 'the sheet under the bar\'s foot') { for (let y = Math.ceil(foot) + 1; y < g.input.t - 2; y++) rows.push(y); }
++            else {
++              for (let y = Math.ceil(run.name === 'the search input' ? Math.max(foot, g.input.t + 2) : foot - 14) + 1; y < Math.min(g.input.b - 2, foot + 40); y++) rows.push(y);
++              if (run.name !== 'the search input') for (let y = Math.ceil(g.bar.t) - 2; y < g.bar.t + 6; y++) rows.push(y);
++            }
++            for (const y of rows) {
++              let n = 0, all = 0;
++              for (let x = Math.ceil(run.x0); x < run.x1; x++) { all++; if (diff(full.at(x, y), full.at(x, y - 1)) >= 2 && diff(full.at(x, y), full.at(x, y + 1)) < diff(full.at(x, y), full.at(x, y - 1))) n++; }
++              if (all > 10 && n >= 0.8 * all) faults.push(`${t}: (v) a straight row at ${y} ${run.name} (${n} of ${all} columns)`);
++            }
++          }
++          // (iv) the box's own top edge, at rest and with the bar scrolled away: where its drawing first shows, down each column
++          for (const y0 of [0, 300]) {
++            await page.evaluate((y) => window.scrollTo(0, y), y0);
++            await page.waitForTimeout(400);
++            const g2 = await geometry(page);
++            const withBox = await shot(page);
++            const noBox = await style(page, '.lk-dr { visibility: hidden !important; } .lk-dr * { visibility: hidden !important; }');
++            const without = await shot(page);
++            await drop(noBox);
++            const near = right ? g2.card.r + 40 : g2.card.l - 40; // clear of the dark's end
++            const far = right ? g2.box.r - 40 : g2.box.l + 40;
++            const tops = [];
++            for (let x = Math.min(near, far); x < Math.max(near, far); x += 3) {
++              for (let y = Math.max(1, Math.floor(g2.box.t - 40)); y < g2.box.t + 30; y++) {
++                if (diff(withBox.at(x, y), without.at(x, y)) > 8) { tops.push(y); break; }
++              }
++            }
++            if (tops.length < 10) faults.push(`${t} scrolled ${y0}: (iv) the box's top edge found in ${tops.length} columns`);
++            else if (Math.max(...tops) - Math.min(...tops) < 4) faults.push(`${t} scrolled ${y0}: (iv) the box's top edge straight (${Math.min(...tops)} to ${Math.max(...tops)})`);
++          }
++          await page.evaluate(() => window.scrollTo(0, 0));
++          await drop(paint);
++        }
++        expect(faults).toEqual([]);
++      });
++    }
++  }
++}
+diff --git a/e2e/dossier-sheet-head.spec.js b/e2e/dossier-sheet-head.spec.js
+index b9349b29f..f194602ec 100644
+--- a/e2e/dossier-sheet-head.spec.js
++++ b/e2e/dossier-sheet-head.spec.js
+@@ -80,7 +80,9 @@ for (const face of FACES) {
+         const px = (v) => parseFloat(v) || 0;
+         const words = { l: sb.l + px(cs.borderLeftWidth) + px(cs.paddingLeft), t: sb.t + px(cs.borderTopWidth) + px(cs.paddingTop),
+           r: sb.r - px(cs.borderRightWidth) - px(cs.paddingRight), b: sb.b - px(cs.borderBottomWidth) - px(cs.paddingBottom) };
+-        return { bar: r(bar), card: r(card), search: sb, words, kids };
++        // where the paper's repeated sides begin under its top corners (DOSSIER GROUND 9, unit C3): the card's top and its ring's top width
++        const join = card.getBoundingClientRect().top + (parseFloat(getComputedStyle(card).borderImageWidth) || 0);
++        return { bar: r(bar), card: r(card), search: sb, words, kids, join };
+       });
+       expect(g, 'presence control: the bar, the card and the search line are on the page').not.toBeNull();
+       const tag = `${face.id}@${width}`;
+@@ -105,8 +107,10 @@ for (const face of FACES) {
+       // (b) one curve along each side
+       const yEnd = Math.min(H - 1, bB + 200);
+       expect(yEnd - bT, 'presence control: the run from the bar\'s top to under its foot is in the window').toBeGreaterThan(bB - bT + 60);
+-      // where the paper's sides begin: the dark's layer's foot (desk: its wandering foot's band; phone: 4 px)
+-      const foot = bB + (phone ? 4 : BELOW);
++      // where the paper's sides join: the phone, the dark's layer's foot (4 px); the desk (RE-AIMED BY DOSSIER GROUND 9, unit C3,
++      // signed N-96; it read the dark's wandering foot's band, `bB + BELOW`): ONE LAYER PAINTS THE PAPER, its sides from the card's
++      // own top, so its one join is where its top corners (drawn once) meet its repeated sides
++      const foot = phone ? bB + 4 : Math.round(g.join);
+       for (const [side, x0, dir] of [['left', L - 1, -1], ['right', R, 1]]) {
+         const half = [];
+         for (let y = Math.max(bT, 0); y <= yEnd; y += 1) {
+diff --git a/scripts/generate-wash-outlines.mjs b/scripts/generate-wash-outlines.mjs
+index 7bbab8115..ccb9a53cf 100644
+--- a/scripts/generate-wash-outlines.mjs
++++ b/scripts/generate-wash-outlines.mjs
+@@ -147,7 +147,7 @@ export function svg(p, flood = '#fff', box = null, dark = null) {
+   // the paper's image keeps clear its top slice (`box.t` rows: the head band and the sheet's top band) and the core; the
+   // dark's image is that top slice alone
+   const cut = box
+-    ? `<clipPath id="c"><path clip-rule="evenodd" d="${dark ? `M0 0H${box.w}V${box.t + (foot ? foot.below : 0)}H0Z` : `M0 ${box.pt ?? box.t}H${box.w}V${box.h}H0Z M${box.x} ${box.pt ?? box.t}H${box.x + box.q}V${box.h - p.db - 1}H${box.x}Z`}"/></clipPath>`
++    ? `<clipPath id="c"><path clip-rule="evenodd" d="${dark ? `M0 0H${box.w}V${box.t + (foot ? foot.below : 0)}H0Z` : `M0 ${box.pt === undefined ? box.t : 0}H${box.w}V${box.h}H0Z M${box.x} ${box.pt === undefined ? box.t : 0}H${box.x + box.q}V${box.h - p.db - 1}H${box.x}Z`}"/></clipPath>`
+     : '';
+   // the dark's colour: its own tone, turning to the paper's across its last `blend` rows (the alpha is the one outline's)
+   // with a wandering foot the dark is one tone: the foot's own pass turns it to the paper's
+@@ -170,10 +170,19 @@ export function svg(p, flood = '#fff', box = null, dark = null) {
+   const fy0 = foot ? box.t - foot.above : 0, fy1 = foot ? box.t + foot.below : 0, xr = box ? box.x + box.q : 0;
+   const footDefs = foot
+     ? g('fl', box.x - foot.ends, 0, box.x, 0) + g('fr', xr + foot.ends, 0, xr, 0) + g('fb', 0, fy1, 0, fy0)
++      + g('gl', box.x, 0, box.x + foot.ends, 0) + g('gr', xr, 0, xr - foot.ends, 0) + g('fw', 0, fy0, 0, box.t)
++      + `<mask id="w" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect y="${fy0}" width="100%" height="${fy1 - fy0}" fill="#fff"/>`
++      + `<rect y="${fy0}" width="100%" height="${box.t - fy0}" fill="url(#fw)"/></mask>`
+       + `<mask id="o" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/>`
+       + `<rect width="${box.x - foot.ends}" height="100%"/><rect x="${box.x - foot.ends}" width="${foot.ends}" height="100%" fill="url(#fl)"/>`
+       + `<rect x="${xr}" width="${foot.ends}" height="100%" fill="url(#fr)"/><rect x="${xr + foot.ends}" width="${box.w - xr - foot.ends}" height="100%"/>`
+-      + `<rect y="${fy0}" width="100%" height="${fy1 - fy0}" fill="url(#fb)"/></mask>`
++      + `<rect y="${fy0}" width="100%" height="${fy1 - fy0}" fill="url(#fb)"/>`
++      // UNDER THE BAR'S FOOT THE ENDS TURN INWARD (unit C3): from the band's top to the bar's foot the ends' bands move in from
++      // outside the card's edge to inside it, both by the one ramp (so the dark's end is never cut along the card's edge), and
++      // under the foot no dark lies past the card's edge (where the box stands)
++      + `<g mask="url(#w)"><rect width="${box.x}" height="100%"/><rect x="${xr}" width="${box.w - xr}" height="100%"/>`
++      + `<rect x="${box.x}" width="${foot.ends}" height="100%" fill="url(#gl)"/>`
++      + `<rect x="${xr - foot.ends}" width="${foot.ends}" height="100%" fill="url(#gr)"/></g></mask>`
+       + filter('k', ease(p.slope), `<feTurbulence type="fractalNoise" baseFrequency="${foot.fx} ${foot.fy}" numOctaves="${foot.oct}" seed="${foot.seed}" stitchTiles="stitch" x="${box.x}" y="0" width="${box.q}" height="${fy1}" result="t"/><feTile in="t" result="n"/>`)
+       + `<mask id="u" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><g filter="url(#k)"><rect width="100%" height="100%" fill="#fff" mask="url(#o)"/></g></mask>`
+     : '';
+@@ -193,7 +202,12 @@ export function svg(p, flood = '#fff', box = null, dark = null) {
+         + (dark.turn
+           // the sheet's alpha is the one outline's; its colour the paper's, the dark laid over it by the turn along the sides
+           ? `<mask id="s" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><g filter="url(#h)"><rect width="100%" height="100%" fill="#fff" mask="url(#x)"/></g></mask>${footDefs}</defs>`
+-            + `<g mask="url(#a)" clip-path="url(#c)"><rect width="100%" height="100%" fill="${flood}"/>${foot ? '<g mask="url(#u)">' : ''}<rect width="100%" height="100%" fill="url(#v)" mask="url(#s)"/>${foot ? '</g>' : ''}</g></svg>${foot ? '</svg>' : ''}`
++            // ONE LAYER PAINTS THE PAPER (unit C3, the chair's ruling on the seam): with a wandering foot the image carries the dark
++            // alone, no paper at all, its turn along the sides by its coverage over the card's own paper, which begins at the card's
++            // own top under the whole bar (src/styles/siteWash.css, section 6), so no two images of paper meet anywhere
++            + (foot
++              ? `<g mask="url(#a)" clip-path="url(#c)"><g mask="url(#u)"><rect width="100%" height="100%" fill="url(#v)" mask="url(#s)"/></g></g></svg></svg>`
++              : `<g mask="url(#a)" clip-path="url(#c)"><rect width="100%" height="100%" fill="${flood}"/><rect width="100%" height="100%" fill="url(#v)" mask="url(#s)"/></g></svg>`)
+           : `</defs><rect width="100%" height="100%" fill="url(#v)" mask="url(#a)" clip-path="url(#c)"/></svg>`)
+       : `</defs><g filter="url(#f)"${box ? ' clip-path="url(#c)"' : ''}>${shape}</g></svg>`);
+ }
+@@ -216,13 +230,14 @@ function boxOf(p, l, r, [across, down], top = 0) {
+ // bar's layer and its head band above it (`--wash-dark-band`, `--wash-dark-reach`), and no foot; `--wash-dark-clip`, its
+ // farthest reach, one length (the card's clip margin, which takes no calc in this browser).
+ // With a wandering foot (`foot`, unit C2): the dark's own slice, its top slice stretched over the bar and its foot's band
+-// (`above` + `below` rows) drawn at its own px; the paper's sides begin `below` px under the bar's foot (`--wash-dark-below`)
++// (`above` + `below` rows) drawn at its own px; at the desk the card's paper's sides begin at the card's own top under the whole bar (unit C3: the dark's image
++// carries no paper; src/styles/siteWash.css), the layer reaching `below` px under the bar's foot (`--wash-dark-below`)
+ // and the bar keeps `room` px over what follows it (`--wash-dark-room`); without one, the dark's slice is the paper's and
+ // its layer ends 4 px under the bar's foot, as before.
+ const ring = (l, r, b, t, dt = null, foot = null) => `--wash-paper-slice: ${t} ${r + 1} ${b + 1} ${l + 1}; --wash-paper-band: ${t}px ${r + 1}px ${b + 1}px ${l + 1}px; `
+   + `--wash-paper-reach: 0 ${r}px ${b}px ${l}px;`
+   + (dt === null ? '' : ` --wash-paper-sides: ${r + 1}px ${b + 1}px ${l + 1}px; --wash-dark-band: ${foot ? `calc(100% - ${foot.above + foot.below}px)` : '100%'} ${r + 1}px ${foot ? foot.above + foot.below : 0}${foot ? 'px' : ''} ${l + 1}px; --wash-dark-reach: ${dt}px ${r}px 0 ${l}px; --wash-dark-clip: ${Math.max(l, r, dt)}px;`
+-    + ` --wash-dark-slice: ${foot ? `${t - foot.below - foot.above} ${r + 1} ${foot.above + foot.below} ${l + 1}` : `${t} ${r + 1} ${b + 1} ${l + 1}`}; --wash-dark-below: ${foot ? foot.below : 4}px; --wash-dark-room: ${foot ? foot.room : 0}px;`);
++    + ` --wash-dark-slice: ${foot ? `${t} ${r + 1} ${foot.above + foot.below} ${l + 1}` : `${t} ${r + 1} ${b + 1} ${l + 1}`}; --wash-dark-below: ${foot ? foot.below : 4}px; --wash-dark-room: ${foot ? foot.room : 0}px;`);
+ 
+ /** The outline of one name: its parameters, both masks, and the stylesheet the product imports. */
+ export function outline(name) {
+@@ -237,10 +252,11 @@ export function outline(name) {
+   // the dark's wandering foot at the desk (unit C2): its noise the footer strip's frequencies and octaves, its own seed
+   const sp = own?.darkFoot ? params(own.darkFoot.noise) : null;
+   const foot = own?.darkFoot ? { ...own.darkFoot, fx: sp.fx, fy: sp.fy, oct: sp.oct, seed: fnv(own.darkFoot.seed) % 100000 } : null;
+-  // (with it, the paper's sides begin `below` rows lower (`pt`) and the image is as many rows taller, the noise's tile where
+-  // it was: the paper's repeated side slice stays whole periods of the noise, and the bar's head is not moved)
++  // (with it, the paper's sides begin `above` rows higher (`pt`, the foot band's top: unit C3, where the dark's image keeps
++  // no paper) and the image is as many rows shorter, the noise's tile where it was: the paper's repeated side slice stays
++  // one whole period of the noise, and the bar's head is not moved)
+   const deskBox0 = own?.cells ? boxOf(p, p.dl, p.dr, own.cells.desk, own.top) : null;
+-  const deskBox = deskBox0 && foot ? { ...deskBox0, pt: deskBox0.t + foot.below, h: deskBox0.h + foot.below } : deskBox0;
++  const deskBox = deskBox0 && foot ? { ...deskBox0, pt: deskBox0.t - foot.above, h: deskBox0.h - foot.above } : deskBox0;
+   const phoneBox = own?.cells ? boxOf(pp, own.reach, own.reach, own.cells.phone, own.top) : null;
+   const desk = `url("data:image/svg+xml,${encodeURIComponent(svg(p, flood, deskBox))}")`;
+   const phone = `url("data:image/svg+xml,${encodeURIComponent(svg(pp, flood, phoneBox))}")`;
+diff --git a/src/components/OutputContainer.jsx b/src/components/OutputContainer.jsx
+index e16e3c3b8..fe11fac8e 100644
+--- a/src/components/OutputContainer.jsx
++++ b/src/components/OutputContainer.jsx
+@@ -30,15 +30,25 @@ import { viewerCanAuthor } from '../lib/viewerAuthority.js'; import { recordWith
+ // first-saved + ledger-unspent state; renders nothing otherwise.
+ // ONE SHEET, ONE OUTLINE (DOSSIER GROUND 6): the card's paper begins where the dark bar inside it ends, so the card is handed
+ // the bar's foot as its depth under the card's top (`--sheet-dark-h`; styles/siteWash.css, section 6), kept as the bar
+-// grows. A ref callback with its own cleanup (React 19); a card that holds no bar is handed nothing.
++// grows. A ref callback with its own cleanup (React 19); a card that holds no bar is handed nothing. THE SAME READ ON A MADE DRAFT
++// (unit C3, DOSSIER GROUND 9): there the bar stands just above the card (generate/WizardOutputToolbar.jsx, before the arrival that
++// holds it), and the card begins at the bar's top, under it: it is handed that lift (`--sheet-bar-lift`, the bar's top above where
++// the card stands without it, read past the card's own margin, so the read holds once the lift is applied; read in the page's
++// layout, which the arrival's own entrance (a transform, styles/organic.css) does not move).
++const layoutTop = (e) => { let y = 0; for (let n = e; n; n = n.offsetParent) y += n.offsetTop; return y; };
+ const handSheetDark = (card) => {
+-  const bar = card?.querySelector(':scope > [data-dark-bar]');
++  const inside = card?.querySelector(':scope > [data-dark-bar]');
++  const above = inside ? null : card?.parentElement?.previousElementSibling;
++  const bar = inside || (above?.hasAttribute('data-dark-bar') ? above : null);
+   if (!bar) return undefined;
+-  const hand = () => card.style.setProperty('--sheet-dark-h', `${Math.round(bar.getBoundingClientRect().bottom - card.getBoundingClientRect().top)}px`);
++  const prop = inside ? '--sheet-dark-h' : '--sheet-bar-lift';
++  const hand = () => card.style.setProperty(prop, `${Math.round(inside
++    ? bar.getBoundingClientRect().bottom - card.getBoundingClientRect().top
++    : layoutTop(card) - (parseFloat(getComputedStyle(card).marginTop) || 0) - layoutTop(bar))}px`);
+   hand();
+   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(hand) : null;
+   ro?.observe(bar);
+-  return () => { ro?.disconnect(); card.style.removeProperty('--sheet-dark-h'); };
++  return () => { ro?.disconnect(); card.style.removeProperty(prop); };
+ };
+ const WelcomeCreditCard = lazy(() => import('./dossier/WelcomeCreditCard.jsx'));
+ // P106 / E-2 — Pending changes drawer (queue + cascade preview).
+diff --git a/src/components/organic/DossierRail.jsx b/src/components/organic/DossierRail.jsx
+index 53377f7f0..b8758b887 100644
+--- a/src/components/organic/DossierRail.jsx
++++ b/src/components/organic/DossierRail.jsx
+@@ -86,7 +86,8 @@ function barsOver(frame) {
+   }
+   return [];
+ }
+-/** THE SPOT'S OFFSET BELOW THE DARK BAR'S FOOT, in px (X-2 point 3 (b) (iii)): ONE NAMED VALUE, changed by a later order in this line. */
++/** THE SPOT'S OFFSET, in px (X-2 point 3 (b) (iii)): ONE NAMED VALUE. Since unit C3 (DOSSIER GROUND 8) the spot is read from the
++ *  search line (the box's first rule on the search line's rule, below), and this is the offset from that line. */
+ export const BM_SPOT_OFFSET = 0;
+ 
+ function placeUnderBar(frame, rail) {
+@@ -121,7 +122,17 @@ function placeUnderBar(frame, rail) {
+     bar.style.position = was;
+     return foot;
+   });
+-  if (feet.length) frame.style.setProperty('--lk-bm-at', `${Math.max(...feet) + BM_SPOT_OFFSET}px`);
++  // THE BOX'S FIRST LINE ON THE SEARCH LINE'S LINE (unit C3, DOSSIER GROUND 8): where the card holds the search line, the spot is
++  // the search input's lower rule as it stands at scroll 0, less the box's head line to the middle of its own rule (the open
++  // head line's own height, the same open or hidden: its least height and its one pixel of rule); else the bar's foot
++  const card0 = frame.closest('.dossier-ground') || frame.closest('.lk-dossier-card');
++  const input = card0 && card0.querySelector('[role="search"] input');
++  const sum = rail.querySelector(':scope > details > summary');
++  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
++  const headRule = sum && sum.parentElement.open ? sum.getBoundingClientRect().bottom - rail.getBoundingClientRect().top - (parseFloat(getComputedStyle(sum).borderBottomWidth) || 0) / 2 : 2.75 * rem + 0.5;
++  const line = input && input.offsetParent ? input.getBoundingClientRect().bottom + window.scrollY - (parseFloat(getComputedStyle(input).borderBottomWidth) || 0) / 2 - headRule : null;
++  if (line !== null) frame.style.setProperty('--lk-bm-at', `${line + BM_SPOT_OFFSET}px`);
++  else if (feet.length) frame.style.setProperty('--lk-bm-at', `${Math.max(...feet) + BM_SPOT_OFFSET}px`);
+   else frame.style.removeProperty('--lk-bm-at');
+   rail.style.maxHeight = 'none';
+   const whole = rail.offsetHeight;
+diff --git a/src/styles/siteWash.css b/src/styles/siteWash.css
+index 157ff70e7..c1b885828 100644
+--- a/src/styles/siteWash.css
++++ b/src/styles/siteWash.css
+@@ -169,8 +169,27 @@
+ .page-wash[data-sheet="dossier"] .dossier-ground:has([data-dark-bar]) { overflow-clip-margin: var(--wash-dark-clip); }
+ @media (min-width: 80rem) {
+   /* where the box stands the card clips its height alone (organic/dossierRail.css), and a clip on one side only takes no
+-     margin: there it does not clip its height while it holds the bar */
+-  .page-wash[data-sheet="dossier"] .dossier-ground:has([data-dark-bar]):has(.lk-sl-sheet > .lk-dr-pin) { overflow-y: visible; }
++     margin: there it does not clip its height while it holds the bar, nor where the bar stands just above it (a made
++     draft), so the box's own top edge is never cut straight (unit C3) */
++  .page-wash[data-sheet="dossier"] .dossier-ground:has([data-dark-bar]):has(.lk-sl-sheet > .lk-dr-pin),
++  .page-wash[data-sheet="dossier"] [data-dark-bar] + .oc-arrival > .dossier-ground:has(.lk-sl-sheet > .lk-dr-pin) { overflow-y: visible; }
++}
++/* THE JOINT OF THE BAR AND THE BOX (DOSSIER GROUND 8 and 9, unit C3; the owner's words of 2026-12-15, "you see how moving
++   the bookmark up (which I like) has cut into the dark bar? please fix that"; the twenty-first chair's ruling on the seam:
++   ONE LAYER PAINTS THE PAPER). At the desk the dark's image carries the dark alone (scripts/generate-wash-outlines.mjs), and
++   THE CARD PAINTS EVERY PIXEL OF PAPER, ITS SIDES FROM ITS OWN TOP (its top corners the outline's own head band, drawn once,
++   so the sides come in from the card's top as the outline's head does, and repeat below): on a saved or shared page the bar
++   stands inside the card; on a made draft, where the bar stands above the card, THE CARD BEGINS AT THE BAR'S TOP, under the
++   bar, and gives the same length back as room inside it, so its words do not move. That length (`--sheet-bar-lift`) is
++   handed by the same read as `--sheet-dark-h` (OutputContainer.jsx), kept as the bar grows, and the bar (its own layer, over
++   the card) keeps its words over the card's paper. So no two images of paper meet: no row of the joint ends straight, and
++   the box (over the card's paper, under the bar's layer) keeps its words clear of the dark. */
++@media (min-width: 601px) {
++  .page-wash[data-sheet="dossier"] .dossier-ground { border-image-width: var(--wash-paper-band); border-image-outset: 12px var(--wash-dr) var(--wash-db) var(--wash-dl); }
++  .page-wash[data-sheet="dossier"] [data-dark-bar] + .oc-arrival > .dossier-ground {
++    margin-top: calc(0px - var(--sheet-bar-lift, 0px));
++    padding-top: var(--sheet-bar-lift, 0px);
++  }
+ }
+ 
+ /* THE FOOTER'S STRIP FADES AT ITS HEAD (the owner's word of 2026-12-15, "no straight lines or borders showing at all";
+diff --git a/tests/build/washOutlines.test.js b/tests/build/washOutlines.test.js
+index 7f28ef859..17a58b570 100644
+--- a/tests/build/washOutlines.test.js
++++ b/tests/build/washOutlines.test.js
+@@ -106,11 +106,14 @@ describe('the dossier\'s paper is drawn at a fixed size', () => {
+       // the head band's end to the foot band's start (the ring's slices, one pixel deeper than the bands)
+       // ONE SHEET, ONE OUTLINE (DOSSIER GROUND 6): the image's top slice is the head band and the sheet's top band (`top`
+       // rows more), which the paper's image keeps clear and the dark's (`--wash-dark`) holds alone
+-      // (THE DARK'S WANDERING FOOT, DOSSIER GROUND 7 unit C2: at the desk the paper's sides begin `below` rows lower, under
+-      // the dark's foot's band, and the image is as many rows taller; the noise's tile stays where it was)
++      // (THE DARK'S WANDERING FOOT, DOSSIER GROUND 7 unit C2, and THE JOINT, DOSSIER GROUND 9 unit C3, ONE LAYER PAINTS THE
++      // PAPER: at the desk the ring's top slice ends `above` rows higher, at the dark's foot's band's top, and the image is as
++      // many rows shorter; its corners are kept from the image's first row (the outline's own head band, so the card's sides
++      // come in from its own top under the dark), the core cut out from the first row; the noise's tile stays where it was)
+       const top = p.dt + SETTINGS.dossier.top;
+-      const cut = top + (face === 'desk' ? SETTINGS.dossier.darkFoot.below : 0);
+-      const x0 = l + 1, y0 = top, q = w - (l + 1) - (r + 1), pp = h - cut - (p.db + 1);
++      const desk = face === 'desk';
++      const pt = top - (desk ? SETTINGS.dossier.darkFoot.above : 0), cut = desk ? 0 : top;
++      const x0 = l + 1, y0 = top, q = w - (l + 1) - (r + 1), pp = h - pt - (p.db + 1);
+       expect(q).toBeGreaterThan(0);
+       expect(pp).toBeGreaterThan(0);
+       const t = /<feTurbulence [^>]*>/.exec(s)?.[0] || '';
+@@ -125,12 +128,13 @@ describe('the dossier\'s paper is drawn at a fixed size', () => {
+   it('the ring takes the top slice (the head band, the sheet\'s top band and the dark\'s foot) from the corners: the slice carries it, the reach none; the dark takes its own slice, its head band as its reach and its foot at its own px', () => {
+     const css = readFileSync(join(OUT_DIR, 'wash-dossier.css'), 'utf8');
+     const p = o.params, t = p.dt + SETTINGS.dossier.top;
+-    // THE DARK'S WANDERING FOOT (DOSSIER GROUND 7, unit C2): at the desk the paper's sides begin `below` rows under the
+-    // sheet's top band; the dark's image ends there, its top slice stretched over the bar and its foot's band (`above` +
+-    // `below` rows) its own bottom slice, drawn at its own px
++    // THE DARK'S WANDERING FOOT (DOSSIER GROUND 7, unit C2) AND THE JOINT (DOSSIER GROUND 9, unit C3): at the desk the paper's
++    // top slice ends at the dark's foot's band's top (`above` rows over the sheet's top band), drawn at its own px from the
++    // card's top; the dark's image ends `below` rows under the sheet's top band, its top slice (as deep as the paper's) stretched
++    // over the bar and its foot's band (`above` + `below` rows) its own bottom slice, drawn at its own px
+     const { above: A, below: B } = SETTINGS.dossier.darkFoot;
+-    expect(css).toContain(`--wash-paper-slice: ${t + B} ${p.dr + 1} ${p.db + 1} ${p.dl + 1};`);
+-    expect(css).toContain(`--wash-paper-band: ${t + B}px ${p.dr + 1}px ${p.db + 1}px ${p.dl + 1}px;`);
++    expect(css).toContain(`--wash-paper-slice: ${t - A} ${p.dr + 1} ${p.db + 1} ${p.dl + 1};`);
++    expect(css).toContain(`--wash-paper-band: ${t - A}px ${p.dr + 1}px ${p.db + 1}px ${p.dl + 1}px;`);
+     expect(css).toContain(`--wash-paper-reach: 0 ${p.dr}px ${p.db}px ${p.dl}px;`);
+     expect(css).toContain(`--wash-paper-sides: ${p.dr + 1}px ${p.db + 1}px ${p.dl + 1}px; --wash-dark-band: calc(100% - ${A + B}px) ${p.dr + 1}px ${A + B}px ${p.dl + 1}px; --wash-dark-reach: ${p.dt}px ${p.dr}px 0 ${p.dl}px;`);
+     expect(css).toContain(`--wash-dark-slice: ${t - A} ${p.dr + 1} ${A + B} ${p.dl + 1}; --wash-dark-below: ${B}px;`);
+diff --git a/tests/ui/dossierBookmarks.test.jsx b/tests/ui/dossierBookmarks.test.jsx
+index bf1eed65d..4abe50d19 100644
+--- a/tests/ui/dossierBookmarks.test.jsx
++++ b/tests/ui/dossierBookmarks.test.jsx
+@@ -124,7 +124,9 @@ describe('THE CARD\'S CLIP (T-24 point 2 (c)) AND ITS LINE', () => {
+     const line = CARD_SRC.split('\n').find((l) => /className="[^"]*\blk-dossier-card\b/.test(l));
+     expect(line, 'the card carries the class').toBeTruthy();
+     // RE-AIMED AT THE GROUND'S MEETING (DOSSIER GROUND 4): the ground's own paper is the page's token since DOSSIER GROUND 2 (T-37 point 4 (a)).
+-    expect(line).toMatch(/className="dossier-ground lk-dossier-card" style=\{\{ background: 'var\(--sem-page-bg\)',/);
++    // RE-AIMED BY DOSSIER GROUND 9 (unit C3) at the line as DOSSIER GROUND 6 unit B left it: the card's read of the dark bar's height
++    // (`ref={handSheetDark}`, ONE SHEET, ONE OUTLINE) stands between the class and the style.
++    expect(line).toMatch(/className="dossier-ground lk-dossier-card" ref=\{handSheetDark\} style=\{\{ background: 'var\(--sem-page-bg\)',/);
+     expect(line.slice(0, line.indexOf('}}>'))).not.toMatch(/overflow|border:/);
+     expect(RAIL_CSS).not.toMatch(/\.lk-dossier-card \{[^}]*(background|border)/);
+   });

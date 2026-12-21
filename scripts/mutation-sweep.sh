@@ -165,7 +165,6 @@ MUTATED_FILES=(
   src/components/organic/samples/look/look-people.css
   src/components/organic/samples/look/LookPeople.jsx
   src/components/organic/samples/look/LookInstitutions.jsx
-  src/components/organic/proving/EconomicsLedger.jsx
   src/generators/economy/economicState.js
   src/components/new/publicProseCompose.js
   src/domain/display/printedFigures.js
@@ -1940,15 +1939,15 @@ check_caught "look-once/two traits print once only where they carry one word" sr
 #      must red on KIND 4.
 #      Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 4 passed; planted => 1 red, 3 passed, the title
 #      once; restored byte-identically (sha256) => 4 passed.
-perl -0pi -e 's/incomeDisplayName\(incomeEntry\) === shown\.label \? null :/false ? null :/' src/components/organic/proving/EconomicsLedger.jsx
-check_caught "look-once/a flow line never names its own card" src/components/organic/proving/EconomicsLedger.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "KIND 4 · a flow line does not name its own card; a line naming another card's income keeps the name"
+perl -0pi -e 's/incomeDisplayName\(incomeEntry\) === shown\.label \? null :/false ? null :/' src/components/new/tabs/EconomicsTab.jsx
+check_caught "look-once/a flow line never names its own card" src/components/new/tabs/EconomicsTab.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "KIND 4 · a flow line does not name its own card; a line naming another card's income keeps the name"
 
 # 151. ONE FORM FOR A LABEL, THE TWIN'S CAMPAIGN FIELD LIST (the chair's ruling of 2026-12-06 on DOSSIER-LOOK 7's named
 #      item). Live trade flow's "Inbound" gets its colon back; it prints on no look page, so tests/design/organicOneForm.test.jsx
 #      must red on its source arm. Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 5 passed; planted =>
 #      1 red, 4 passed, the title once; restored byte-identically (sha256) => 5 passed.
-perl -0pi -e "s/\{ label: 'Inbound', value:/{ label: 'Inbound:', value:/" src/components/organic/proving/EconomicsLedger.jsx
-check_caught "look-one-form/the twin spells no label with a colon" src/components/organic/proving/EconomicsLedger.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "the twin spells no label with a colon, its campaign-only field list included (it prints on no look page)"
+perl -0pi -e "s/\{ label: 'Inbound', value:/{ label: 'Inbound:', value:/" src/components/new/tabs/EconomicsTab.jsx
+check_caught "look-one-form/the twin spells no label with a colon" src/components/new/tabs/EconomicsTab.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "the twin spells no label with a colon, its campaign-only field list included (it prints on no look page)"
 
 # 152. THE LIST ON INSTITUTIONS TAKES ITS CATEGORY RUNS AND THE FABRIC'S LABEL (UNIT 7, the sixteenth chair's ruling (a) on
 #      DOSSIER-LOOK 7's LOOK STOP 7, 2026-12-06). The fabric's first house loses its run's address, so the city's list
@@ -2234,8 +2233,10 @@ check_caught "site-defects-c/P1 links on Terms and Privacy are the body ink, und
 #      The filter sidebar is written before the search strip again; tests/design/galleryFocusOrder.test.jsx must red.
 #      Measured in this checkout (2026-12-06): clean => 4 passed; planted => 2 red, 2 passed, title_matches=1;
 #      restored byte-identically => 4 passed.
-perl -0pi -e 's/(        <GalleryTopbar\n.*?\/>\n)(        <GallerySidebar\n.*?\/>\n)/$2$1/s' src/components/gallery/GalleryList.jsx
-check_caught "site-defects-c/P11 the Gallery search box comes first in the keyboard order" src/components/gallery/GalleryList.jsx "npx vitest run tests/design/galleryFocusOrder.test.jsx --no-file-parallelism" "the search box is the first stop of the Settlements tab, before any filter"
+# RE-KEYED (SITE-PAGE GALLERY 2, 2026-12-08): the list stands in the site grammar; the phone's filter fold is written
+# before the search and sort (the find row's two lines swapped).
+perl -0pi -e 's/(        <GalleryFindFields [^\n]*\/>\n)(        \{folded && <GallerySidebar form="phone" [^\n]*\n)/$2$1/s' src/components/gallery/GalleryList.jsx
+check_caught "site-defects-c/P11 the Gallery search box comes first in the keyboard order" src/components/gallery/GalleryList.jsx "npx vitest run tests/design/galleryFocusOrder.test.jsx --no-file-parallelism" "GalleryList.jsx: the search strip is written before the filter sidebar"
 
 # 161. A GALLERY FILTER CHIP NAMES A VALUE AS CREATE NAMES IT (SITE-DEFECTS C, P12, the sixteenth chair, 2026-12-06).
 #      The Rolling Hills chip reads Hills again; tests/design/galleryFilterNames.census.test.jsx must red.
@@ -2269,7 +2270,9 @@ check_caught "site-defects-c/P24 the Gallery gives a population in one form and 
 #      The hub link back reads its old arrow and wording again; tests/design/galleryHubBackLink.test.jsx must red.
 #      Measured in this checkout (2026-12-06): clean => 1 passed; planted => 1 red, title_matches=1;
 #      restored byte-identically => 1 passed.
-perl -0pi -e 's/\{t\(\x27gallery\.backToList\x27\)\}(\n\s+<\/Button>\n\s+<h1)/← Full gallery$1/' src/components/gallery/GalleryHubPage.jsx
+#      RE-AIMED (SITE-PAGE GALLERY 10, 2026-12-15, the hubs' form): the way back is now a plain link above the title; the
+#      plant writes the old wording into that link. Measured: clean => 1 passed; planted => 1 red; restored => 1 passed.
+perl -0pi -e 's/\{t\(\x27gallery\.backToList\x27\)\}<\/a>/← Full gallery<\/a>/' src/components/gallery/GalleryHubPage.jsx
 check_caught "site-defects-c/P34 a Gallery hub reads Back to gallery with no arrow sign" src/components/gallery/GalleryHubPage.jsx "npx vitest run tests/design/galleryHubBackLink.test.jsx --no-file-parallelism" "reads \"Back to gallery\", as the dossier does, with no arrow sign"
 
 # 166. EACH COMPENDIUM SEARCH BOX SAYS WHAT IT SEARCHES (SITE-DEFECTS C, P35, the sixteenth chair, 2026-12-06).

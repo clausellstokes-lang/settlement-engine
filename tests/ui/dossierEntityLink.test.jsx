@@ -159,7 +159,9 @@ describe('EntityLink — verbatim (pronoun) links', () => {
       </Harness>
     );
     // A resolved pronoun link shows "they" (the word), never "Iron Guild"…
-    const btn = screen.getByRole('button', { name: 'Go to Iron Guild' });
+    // (FIXES 7, iii-41, the chair's ruling of 2026-12-20: the spoken name is "Go to" and the words the link prints, so "Go to they";
+    //  it was "Go to Iron Guild". The target is still the entity: the click below.)
+    const btn = screen.getByRole('button', { name: 'Go to they' });
     expect(btn.textContent).toBe('they');
     expect(screen.queryByText('Iron Guild')).toBeNull();
     // …and clicking it navigates to the entity's card.
@@ -190,13 +192,19 @@ describe('PILOT round-trip: NPC faction link -> Power tab opens that faction', (
     // affordance fired for the focused faction (and not the other one).
     render(<PowerTab powerStructure={settlement.powerStructure} settlement={settlement} narrativeNote={null} />);
 
-    expect(screen.queryByText('The metalworkers who hold the forge.')).toBeNull();
+    // THE SWITCH'S FORM (TABS SWITCH F 1, T-19 point 2 (c)): a roster row is the kit's fold, and a closed fold's body is
+    // not shown: the page's shown text leaves every closed fold's body out.
+    const shownText = () => { const c = document.body.cloneNode(true); for (const d of c.querySelectorAll('details:not([open]) > :not(summary)')) d.remove(); return c.textContent; };
+    // anchored: the same shown text holds this line once the faction is focused, asserted below
+    expect(shownText()).not.toContain('The metalworkers who hold the forge.');
 
     act(() => { useStore.getState().focusEntity(id); });
 
-    expect(screen.getByText('The metalworkers who hold the forge.')).toBeTruthy();
+    expect(shownText()).toContain('The metalworkers who hold the forge.');
     // The OTHER faction stays collapsed.
-    expect(screen.queryByText('The dockers who run the quay.')).toBeNull();
+    expect(document.body.textContent, 'positive control: the other faction\'s line is in the page, folded').toContain('The dockers who run the quay.');
+    // anchored: the line above proves the other faction's line is in the page, only folded away from the shown text
+    expect(shownText()).not.toContain('The dockers who run the quay.');
   });
 });
 
@@ -336,7 +344,9 @@ describe('X-20 (a, b, d): every mention is a door, rendered', () => {
         <p><ProseParagraph text={'⟦entity:npc_1|Mara Voss⟧ meets Odo Penn; ⟦pronoun:npc_1|she⟧ leaves.'} /></p>
       </Harness>,
     );
-    expect(screen.getAllByRole('button', { name: 'Go to Mara Voss' }).map((b) => b.textContent)).toEqual(['Mara Voss', 'she']);
+    // FIXES 7, iii-41: a pronoun's spoken name holds its printed word ("Go to she", it was "Go to Mara Voss"); both doors are still found and counted.
+    expect(screen.getAllByRole('button', { name: 'Go to Mara Voss' }).map((b) => b.textContent)).toEqual(['Mara Voss']);
+    expect(screen.getAllByRole('button', { name: 'Go to she' }).map((b) => b.textContent)).toEqual(['she']);
     expect(screen.getAllByRole('button', { name: 'Go to Odo Penn' })).toHaveLength(1);
   });
 

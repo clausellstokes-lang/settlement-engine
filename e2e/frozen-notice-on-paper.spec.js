@@ -1,0 +1,60 @@
+import { test, expect } from '@playwright/test';
+
+/**
+ * e2e/frozen-notice-on-paper.spec.js: CARDS 3, STEP 3 (d), THE NOTICES. The Library row's notice that a town is frozen
+ * (`SettlementCard.jsx`, "Frozen until ...") is written on the paper in the notice's form (the chair's ruling of 06:56 UTC):
+ * one line in the second ink under the kit's hairline; no ground of its own, no box, no side bar. Its words stay letter for
+ * letter, and its first letter keeps its place. At 390 by 844 and at 1440 by 900; a frozen save seeded beside a live one.
+ */
+
+test.skip(({ browserName }) => browserName !== 'chromium', 'Measured in Chromium');
+
+function save(id, name, extra) {
+  return {
+    id, name, tier: 'town', timestamp: '2026-01-01T00:00:00.000Z',
+    settlement: {
+      id, name, tier: 'town', population: 1500, config: {}, institutions: [],
+      powerStructure: { factions: [], conflicts: [] }, npcs: [],
+      economicState: { primaryExports: [], primaryImports: [], activeChains: [] },
+      activeConditions: [], neighbourNetwork: [],
+    },
+    campaignState: { phase: 'draft', eventLog: [], locks: {} },
+    ...extra,
+  };
+}
+
+for (const [width, height, x] of [[390, 844, 41], [1440, 900, 269]]) {
+  test(`${width}: the frozen notice is one line in the second ink under the kit's hairline`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    const list = [save('live-1', 'Ashford', {}), save('frozen-1', 'Brindle', { accessState: 'inactive_plan', retentionExpiresAt: '2027-03-20T12:00:00.000Z' })];
+    await page.addInitScript((saves) => {
+      try {
+        localStorage.clear();
+        localStorage.setItem('dnd_settlement_saves', JSON.stringify(saves));
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-e2e', email: 'dm@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
+          tier: 'premium', role: 'user', displayName: 'DM', isFounder: false, needsVerification: false,
+        }));
+      } catch { /* storage unavailable */ }
+    }, list);
+    await page.goto('/settlements');
+    await page.waitForFunction(() => !document.querySelector('[data-sf-route-loading]'));
+    const line = page.getByText(/^Frozen until /).first();
+    await expect(line).toBeVisible({ timeout: 15_000 });
+    const found = await line.evaluate((el) => {
+      const cs = getComputedStyle(el);
+      const r = document.createRange(); r.setStart(el.firstChild, 0); r.setEnd(el.firstChild, 1);
+      const sides = ['Right', 'Bottom', 'Left'].filter((s) => parseFloat(cs[`border${s}Width`]) > 0 && cs[`border${s}Style`] !== 'none');
+      return {
+        text: el.textContent, ground: cs.backgroundColor, color: cs.color, sides,
+        top: `${cs.borderTopWidth} ${cs.borderTopStyle} ${cs.borderTopColor}`, x: Math.round(r.getBoundingClientRect().left),
+      };
+    });
+    expect(found.text, 'its words stay').toMatch(/^Frozen until .+\.$/);
+    expect(found.ground, 'no ground of its own').toBe('rgba(0, 0, 0, 0)');
+    expect(found.sides, 'no box and no side bar').toEqual([]);
+    expect(found.top, 'the kit\'s hairline above').toBe('1px solid rgb(200, 184, 154)');
+    expect(found.color, 'the second ink').toBe('rgb(44, 34, 16)');
+    expect(found.x, 'its first letter keeps its place').toBe(x);
+  });
+}

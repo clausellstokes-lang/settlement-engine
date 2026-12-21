@@ -148,6 +148,8 @@ import { navigate } from '../../src/hooks/useRoute.js';
 
 const ROOT = process.cwd();
 const WIDTH = 1440;
+/** A settlement in hand: Create shows the made settlement (the dossier), never washed. */
+const MADE = Object.freeze({ name: 'Ashford' });
 
 /** Give the document element a clientWidth (jsdom reports 0). */
 const setClientWidth = (w) => {
@@ -176,7 +178,7 @@ beforeEach(() => {
   H.narrow = null;
   H.storeState = makeState();
   setClientWidth(WIDTH);
-  window.history.replaceState(null, '', '/create');
+  window.history.replaceState(null, '', '/forge');
 });
 
 afterEach(() => {
@@ -250,9 +252,9 @@ describe('(a) structure: the painting is the nav, and the doors keep their names
     const homes = controls(container).filter((b) => b.getAttribute('aria-label') === 'SettlementForge home');
     expect(homes.length).toBe(1);
     expect(homes[0].closest('nav')).toBeNull();
-    const signIn = screen.getByRole('button', { name: 'Sign In' });
+    const signIn = screen.getByRole('button', { name: 'Sign in' });
     expect(header(container).contains(signIn)).toBe(true);
-    expect(signIn.textContent).toBe('Sign In');
+    expect(signIn.textContent).toBe('Sign in');
   });
 
   test('a painted word calls App\'s own nav handler, and home routes home', () => {
@@ -278,9 +280,9 @@ describe('(b) the feather hangs from its own zero-height sticky layer', () => {
     expect(hang.style.position).toBe('sticky');
     expect(hang.style.top).toBe(HEADER_H);
     expect(Number(hang.style.zIndex)).toBe(35);
-    // Under the pinned dossier toolbar (40) and the header (50), read from source.
-    const toolbar = readFileSync(join(ROOT, 'src/components/generate/WizardOutputToolbar.jsx'), 'utf8').match(/position: 'sticky', top: HEADER_H, zIndex: (\d+)/);
-    expect(toolbar, 'presence control: the toolbar still declares its sticky layer').not.toBeNull();
+    // Under the dossier toolbar (40; in flow since DOSSIER GROUND 6) and the header (50), read from source.
+    const toolbar = readFileSync(join(ROOT, 'src/components/generate/WizardOutputToolbar.jsx'), 'utf8').match(/position: 'relative', zIndex: (\d+)/);
+    expect(toolbar, 'presence control: the toolbar still declares its layer').not.toBeNull();
     expect(Number(hang.style.zIndex)).toBeLessThan(Number(toolbar[1]));
     expect(Number(hang.style.zIndex)).toBeLessThan(Number(h.style.zIndex));
     expect(hang.querySelector('[data-sf-arrow-paint="hang"]')).not.toBeNull();
@@ -331,7 +333,7 @@ describe('(d) the containing-block and clipping traps', () => {
   test('no overflow clip on the header, any control\'s chain, or the open account menu\'s chain', () => {
     H.storeState = makeState({ auth: { tier: 'free', displayName: 'Wanderer', role: null, user: { id: 'u1' }, loading: false } });
     const { container } = render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Account menu, Wanderer' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Wanderer, Account menu' }));
     const menu = screen.getByRole('menu');
     const starts = [...controls(container), menu];
     expect(starts.length, 'presence control: controls and the menu rendered').toBeGreaterThan(8);
@@ -381,7 +383,7 @@ describe('(e) the two-tone ring, and the hover glow', () => {
     const home = within(header(container)).getByRole('button', { name: 'SettlementForge home' });
     fireEvent.mouseEnter(home);
     expect(home.querySelector('[data-sf-arrow-glow]')).not.toBeNull();
-    const plate = within(header(container)).getByRole('button', { name: 'Sign In' });
+    const plate = within(header(container)).getByRole('button', { name: 'Sign in' });
     fireEvent.mouseEnter(plate);
     expect(plate.querySelector('[data-sf-arrow-glow]')).not.toBeNull();
     // The glow is a radial light through the house color-mix idiom (jsdom drops gradients, so
@@ -417,7 +419,7 @@ describe('(e) the two-tone ring, and the hover glow', () => {
 
   test('NEGATIVE CONTROL: a mouse focus (no :focus-visible) draws no inner band', () => {
     const { container } = render(<App />);
-    const create = navButtons(container).find((b) => b.textContent === 'Create');
+    const create = navButtons(container).find((b) => b.textContent === 'Forge');
     const original = Element.prototype.matches;
     vi.spyOn(Element.prototype, 'matches').mockImplementation(function matches(sel) {
       return sel === ':focus-visible' ? false : original.call(this, sel);
@@ -455,7 +457,15 @@ describe('(f) THE ONE WRITER: the painted lengths', () => {
   });
 
   test('main reserves the hang on every view but the landing, which pulls its hero up under the header', () => {
+    // The example view is the DM Screen, a view no lane lists, on today's ground (RE-AIMED by CURES REDS 2, unit 4: it was
+    // the made settlement, until DOSSIER GROUND put every page that shows a dossier on the dossier's wash, VIEW_GROUNDS
+    // `generate.settlement`); a page on the wash owns the room around it (styles/siteWash.css), so main has no padding there.
+    // RE-AIMED AGAIN (CURES AFTER 2, L16): the DM Screen with no settlement open went onto the wash (CURES LOOK B 3, unit
+    // (58), VIEW_GROUNDS `screen.empty`), so the example is the comparison page, a view no row lists.
+    H.route = { view: 'compare', params: {}, legacy: false, notFound: false };
+    window.history.replaceState(null, '', '/compare');
     const view = render(<App />);
+    expect(view.container.querySelector('.parchment-bg').classList.contains('page-wash'), 'the example stands on today\'s ground').toBe(false);
     const main = view.container.querySelector('main#main-content');
     expect(main.style.paddingTop).toBe(`calc(${ARROW_HANG} + 16px)`);
     cleanup();
@@ -483,10 +493,15 @@ describe('(g) the breakpoint arms', () => {
     const h = header(container);
     expect(h.getAttribute('data-sf-arrow-header')).toBe('compact');
     expect(h.querySelector('nav')).toBeNull();
-    expect(bottomBar(container).querySelectorAll('button').length).toBe(5);
+    // RE-AIMED (CURES AFTER 2, L16): the back-to-top arrow is the bar's last seat on a phone (CURES LOOK 1, unit (22) item
+    // 1, the chair's order of 01:18 UTC on 2026-12-16): five destinations, then the arrow. Was: five buttons in all.
+    const seats = [...bottomBar(container).querySelectorAll('button')];
+    expect(seats.length).toBe(6);
+    expect(seats.filter((b) => b.getAttribute('aria-label') !== 'Scroll to top').length, 'the five destinations').toBe(5);
+    expect(seats.at(-1).getAttribute('aria-label'), 'the arrow is the last seat').toBe('Scroll to top');
     expect(bottomBar(container).getAttribute('aria-label')).toBe('Primary');
     const home = within(h).getByRole('button', { name: 'SettlementForge home' });
-    const plate = within(h).getByRole('button', { name: 'Sign In' });
+    const plate = within(h).getByRole('button', { name: 'Sign in' });
     for (const b of [home, plate]) {
       expect(parseFloat(b.style.minHeight)).toBeGreaterThanOrEqual(44);
       expect(parseFloat(b.style.height)).toBeGreaterThanOrEqual(44);
@@ -505,13 +520,15 @@ describe('(g) the breakpoint arms', () => {
   test('640 to 1023 px: the compact arrow, a six-seat bar in the painting\'s order, desktop paddings, and the page clears the bar', () => {
     H.narrow = true;
     setClientWidth(800);
+    // The made settlement, as in (f): a page on today's ground, whose main carries the paddings.
+    H.storeState = makeState({ settlement: MADE });
     const { container } = render(<App />);
     expect(header(container).getAttribute('data-sf-arrow-header')).toBe('compact');
     expect(header(container).querySelector('nav')).toBeNull();
     const seats = [...bottomBar(container).querySelectorAll('button')].map((b) => b.textContent.trim());
     expect(seats).toEqual(barNav(false).map((item) => item.label));
     expect(seats, 'the tablet keeps the Realm and every seat')
-      .toEqual(['Create', 'Library', 'Realm', 'Compendium', 'Gallery', 'About']);
+      .toEqual(['Forge', 'Library', 'Realm', 'Compendium', 'Gallery', 'About']);
     const main = container.querySelector('main#main-content');
     expect([main.style.paddingRight, main.style.paddingBottom, main.style.paddingLeft]).toEqual(['24px', '16px', '24px']);
     expect(main.style.paddingTop).toBe(`calc(${ARROW_HANG} + 16px)`);

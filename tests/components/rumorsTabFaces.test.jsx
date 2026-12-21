@@ -37,19 +37,20 @@ describe('the Rumors tab: the maker\'s own page', () => {
     const tab = screen.getByTestId('rumors-tab');
     const section = screen.getByTestId('town-rumors');
     expect(tab.firstElementChild).toBe(section);
-    expect(section.querySelector('h3')?.textContent).toBe(`Rumors in ${town.name}`);
+    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+    expect(section.querySelector('h2.lk-sechead__text')?.textContent).toBe(`Rumours in ${town.name}`); // the kit's section head (LOOK WORLD B 3)
     const cards = screen.getAllByTestId('town-rumor');
     expect(cards).toHaveLength(words.length);
     cards.forEach((card, i) => {
-      expect(card.querySelector('h4')?.textContent).toBe(words[i].telling);
-      expect(card.querySelector('p')?.textContent).toBe(words[i].heard);
+      expect(card.querySelector('.lk-entry__name')?.textContent).toBe(words[i].telling); // the kit's entry: the telling its name
+      expect(card.querySelector('.lk-entry__desc p')?.textContent).toBe(words[i].heard); // where it is heard, its description
       expect(card.querySelector('summary')?.textContent).toBe('DM truth');
       expect(card.querySelector('details')?.textContent).toContain(`${words[i].kind}. ${words[i].so}`);
       expect(card.querySelector('details')?.textContent).toContain(`${words[i].card.tab}: ${words[i].card.name}`);
     });
     expect(screen.getByTestId('rumors-teaser').textContent).toBe(MARK);
-    expect(tab.textContent).not.toContain(sentence());
-    expect(tab.textContent).not.toContain(DM);
+    expect(tab.textContent).not.toContain(sentence()); // anchored: the same tab holds every card's telling and heard, asserted just above
+    expect(tab.textContent).not.toContain(DM); // anchored: the same tab holds every card's telling and heard, asserted just above
   });
 });
 
@@ -57,13 +58,13 @@ describe('the Rumors tab: a reader\'s face loses the sentence and gains nothing'
   for (const [name, props] of /** @type {const} */ ([['the player view', { playerView: true }], ['the shared page', { publicDossier: true }]])) {
     test(name, () => {
       const { container } = render(<RumorsTab settlement={town} saveId="rm-faces" {...props} />);
-      // node for node: the tab, the teaser, its one paragraph, the mark
-      expect(outline(/** @type {Element} */ (container.firstElementChild))).toBe('div[rumors-tab](div[rumors-teaser](p(span[mark]())))');
+      // node for node: the tab (the kit's page, LOOK WORLD B 3), the teaser, its one paragraph, the mark
+      expect(outline(/** @type {Element} */ (container.firstElementChild))).toBe('article[rumors-tab](div[rumors-teaser](p(span[mark]())))');
       expect(container.textContent).toBe(MARK);
-      expect(container.textContent).not.toContain(sentence());
+      expect(container.textContent).not.toContain(sentence()); // anchored: the face's whole text is the mark, asserted on the line above
       expect(screen.queryByTestId('town-rumors')).toBeNull();
       for (const w of townRumorWordsOf(town)) {
-        for (const t of [w.telling, w.heard, w.so]) expect(container.textContent).not.toContain(t);
+        for (const t of [w.telling, w.heard, w.so]) expect(container.textContent).not.toContain(t); // anchored: the face's whole text is the mark, asserted above
       }
     });
   }

@@ -58,9 +58,10 @@ describe('About in the site grammar (SITE-PAGE ABOUT)', () => {
     for (const s of sheets) expect(s.classList.contains('sg-sheet--reading'), 'a reading sheet').toBe(true);
     const head = container.querySelector('.sg-sheet > .sg-head');
     expect(head, 'the grammar\'s head').toBeTruthy();
-    expect(head.querySelector('.sg-kicker')?.textContent).toBe('What this is');
-    expect(head.querySelector('h1')?.textContent).toBe('A settlement that remembers what your players did to it.');
-    expect(head.querySelector('.sg-deck')?.textContent).toBe('A deterministic world simulator, and how it works.');
+    // RE-AIMED (the strict pass, unit H, rows 3 to 5): the tab's word, the true title, the deck gone (it described the page).
+    expect(head.querySelector('.sg-kicker')?.textContent).toBe('About');
+    expect(head.querySelector('h1')?.textContent).toBe('A settlement where every fact has a cause.');
+    expect(head.querySelector('.sg-deck')).toBeNull();
     expect(container.querySelectorAll('h1').length, 'one h1').toBe(1);
   });
 

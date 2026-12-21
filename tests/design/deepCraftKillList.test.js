@@ -294,22 +294,88 @@ const CEILINGS = Object.freeze({
   // LOWERED BY SITE-PAGE GUIDE (the seventeenth chair's rebuild, wave 4; 2026-12-08): borderRadius 82->77. The
   // Guide composed in the site grammar: HowToUse.jsx's two rounded marks (the numbered gold circle, the aside's dot)
   // and LivingWorldTab.jsx's three (the two premium pills, the system card's pill) struck; nothing rounded added.
-  borderRadius: 77,     // the rounded-card tell — plates are rule-framed, not rounded
+  // BANKED AT THE LANDING LANE'S MERGE OF THE JOIN (SITE-PAGE LANDING 5, 2026-12-08): the two
+  // lowerings were cut from the same 82 by two lanes (the Guide's 5, the landing's 18); the merged
+  // tree measures 59 (82 - 5 - 18), so the ceiling is 59: nothing restyled by the merge.
+  // RAISED BY THE OWNER'S VETO (SITE-PAGE LANDING 6, 2026-12-09): the owner struck the paper plates on the
+  // landing's closer; its base drawing (6fbd84e61) came back, the three tier cards rounded and the marker's
+  // round dot and pill: borderRadius 59->62, boxShadow 48->49 (the dot's lift), rgbaLiterals 138->150 (the
+  // cards' tints, edges and light inks, the marker's). Each still under the lane's base 82 / 59 / 157.
+  // 77 -> 76 and boxShadow 59 -> 58 on 2026-12-15, LOOK PANELS 2 part 3 (measured by this walk on its own lane): the
+  // shared card (Card.jsx) left its rounded corner and its ELEV[1] lift for an entry ruled by the page's hairline;
+  // nothing rounded or lifted added; a shrink, banked. 76 -> 75 on 2026-12-15, LOOK PANELS 5 unit 2 (measured by this
+  // walk on its own lane): the shared badge (Badge.jsx) left its rounded chip for a word in the page's inks; a shrink, banked.
+  // 75 -> 74 on 2026-12-15, LOOK PANELS 5 unit 3 (measured by this walk on its own lane): the shared pill (Pill.jsx) left
+  // its rounded corner for a word on the paper; a shrink, banked. boxShadow 58 -> 57 on 2026-12-15, LOOK PANELS 6 unit 3
+  // (measured by this walk on its own lane): the shared bottom sheet (BottomSheet.jsx) left its ELEV[3] lift for one
+  // sheet of the paper; nothing lifted added; a shrink, banked.
+  // MEASURED AT FIFTH JOIN D 2's GROUP D MERGE 4 (the look's site lane at b0ea45552db5 upon the landing's; 2026-12-15):
+  // the merged tree gives borderRadius 47, boxShadow 50, rgbaLiterals 144, tintedCallouts 151. The one over each of the
+  // first two is the join's own (its tip 78 and 60 against 77 and 59): a ceiling never rises at a merge, so borderRadius
+  // takes the measure less that one (46) and boxShadow stays 49; the last two fall to the tree's figures.
+  // LOWERED BY CURES REDS 2 (unit 5, 2026-12-16), measured by this walk on the lane's tree (the second merge and CURES REDS'
+  // units 1 to 4): borderRadius 46->45, rgbaLiterals 141->134, tintedCallouts 148->140, each the tree's figure after the
+  // merges' own falls (a ceiling only ever falls). boxShadow stood at 51, two over: the draft's dark bar (the head of the sheet,
+  // in flow; WizardOutputToolbar.jsx) and the welcome-back card on Home (WelcomeBackCard.jsx) left their lifts, the two
+  // rgba inks with them; boxShadow holds 49. Nothing lifted, rounded or tinted added.
+  // LOWERED AGAIN BY CURES REDS 2 (the chair's ruling of 02:56 UTC on 2026-12-16, Home's collision): the landing closer's
+  // marker left its shadow and its label its rounded corner; borderRadius 45->44, boxShadow 49->48. Nothing added.
+  borderRadius: 44,     // the rounded-card tell — plates are rule-framed, not rounded
+                        // (82->64, SITE-PAGE LANDING 3 step 3, 2026-12-08: the landing's
+                        // journey cards, chips, pills, labels and tier strip squared; win locked)
+                        // (75->58, LOOK SITE 1 unit 4, 2026-12-15: Home's demonstrations, seventeen corners struck in
+                        // LandingArtifacts.jsx and LandingBelowFold.jsx; win locked)
+                        // (77->75, LOOK SITE 1 unit 3, 2026-12-15: Segmented's two pill radii and the gallery
+                        // filter count's pill struck; the gallery chip face's one line reading Create's square
+                        // corner came in; win locked)
                         // (100->86 on the 2026-07-22 zero-exemption refinement: 15
                         // flat-enforcing zero lines left the count; 86->85 at the
                         // walk-completions fold: order-14 collapsed two gallery
                         // section badges into one, striking one radius; win locked)
-  boxShadow: 59,        // print has no z-axis — depth is ink, never elevation
+  boxShadow: 48,        // print has no z-axis — depth is ink, never elevation
+                        // (59->49, LOOK SITE 1 unit 4, 2026-12-15: eleven shadows struck on Home's demonstrations; the
+                        // base stood at 60, one over its ceiling, from another lane; win locked)
+                        // (59->48, SITE-PAGE LANDING 3 step 3: the landing's plates lost their lifts)
                         // (72->69 at LANE PW's burn-down: five z-axis lifts struck,
                         // four of them carrying an rgba that fell with them)
-  rgbaLiterals: 156,    // off-palette translucent washes; ink tones come from the ramp
+  // MEASURED AT THE LANDING LANE'S MERGE OF THE FIFTH JOIN (SITE-PAGE LANDING 9, 2026-12-15): the merged tree
+  // gives borderRadius 63, boxShadow 50, rgbaLiterals 148, tintedCallouts 156. The first two stay at the lane's
+  // 62 and 49 (a ceiling never rises at a merge): the one over each is the join's own, its tip measuring 78 and 60
+  // against its own 77 and 59, and no file of the landing adds one. The last two fall to the tree's figures.
+  // LOWERED BY LOOK CHROME 1 (2026-12-14): rgbaLiterals 156->155. The old desk tab strip's Guidance wash
+  // ('rgba(122,58,168,0.05)', DossierTabStrip.jsx) left with the strip for the kit's IndexTabs; nothing added.
+  // LOWERED BY LOOK PANELS 1 (2026-12-15): rgbaLiterals 155->151. The rows of the state's badge's two translucent
+  // kinds (StateBadge.jsx) and the export's sheet's shadow and picked wash (ExportSheet.jsx) left for the page's own
+  // inks and hairline; nothing added.
+  // LOWERED BY LOOK PANELS 5 (2026-12-15): rgbaLiterals 151->150. The broken dependencies' edge of the card of a
+  // regeneration's changes ('rgba(196,128,60,0.4)', RegenerationDeltaCard.jsx) left with its box; nothing added.
+  // LOWERED BY THE STRICT PASS, UNIT A (SITE-PAGE LANDING 10, 2026-12-15): rgbaLiterals 148->147. The hero's cue to
+  // scroll ("Follow the road", ruled line 6) left, and its rgba ink with it; nothing added. Then 147->145 (part
+  // two, row M2): the member's "Library" button in the hero left, its fill and its edge with it.
+  // MEASURED AT FIFTH JOIN D 2's GROUP D MERGE 7 (the landing at 371316b3089c upon the look's site lane's 144): the
+  // merged tree gives 141, the landing's three falls and the look-site lane's six together; set to the measure.
+  rgbaLiterals: 111,   // 113->111 by CARDS 4, GROUP (f) (DossierSessionNotices.jsx: the partial refinement's amber ground and side bar, two lines); 115->113 by CARDS 3, STEP 3 (e) (DossierNarrativeBanner.jsx: the aside's violet ground and side bar, two lines); 134->123 at CURES REDS 2's merge of the third merge (the merged lanes' falls; banked); 123->122 by CURES LOOK 4 (h1)(a), the narrated card's violet frame; 122->118 by its (g), the closer's plates and frames; 118->115 banked by CURES AFTER 17 (33) after merge 18 (FORGING 1's PipelineReveal -2, PAPER 3's SimulationDrawer -1)    // off-palette translucent washes; ink tones come from the ramp
+                        // (154->152, LOOK SITE 1 unit 4, 2026-12-15: a stop's label on Home left its wash and border; win locked)
+                        // (156->154, LOOK SITE 1 unit 2, 2026-12-15: the Library sample card's "Sample" pill
+                        // left its gold wash and gold border for the kit's capitals label; win locked)
                         // (157->156, SITE-PAGE CREATE H (b), 2026-12-09: Fine-tune's random-pool resource chip
                         // left its gold wash for the sheet's chip face; win locked)
                         // (158->157, WORDS-BUILD A, 2026-12-08: the landing closer's span line
                         // was cut by RULED-1 L9 and its paragraph's rgba ink went with it; win locked)
-  tintedCallouts: 158,  // the tinted callout box: replaced by rubric-headed clerk's notes
+  // LOWERED BY LOOK PANELS 1 (2026-12-15): tintedCallouts 158->156. The phase's Clock-bound mark's gold ground
+  // (GOLD_BG, PhaseBadge.jsx) and its theme import left for a plain word; nothing added.
+  // LOWERED BY LOOK PANELS 5 (2026-12-15): tintedCallouts 156->148. The shared badge's tinted grounds (SLATE_BG,
+  // AMBER_BG, GREEN_BG, RED_BG, BLUE_BG, GOLD_BG; the walk counts lines: two of its import, six of its tones) left for
+  // the page's inks.
+  tintedCallouts: 125, // 126->125 by CARDS 4, GROUP (f) (DossierSessionNotices.jsx: the AI error's danger ground, one line); 127->126 by CARDS 3, STEP 3 (d) (SettlementCard.jsx: the frozen notice's gold ground, one line); 129->127 by CARDS 2, STEP 3 (d) (PendingChangesBar.jsx: the notice's amber ground and its constant, two lines); 131->129 by CARDS 1, STEP 3 (a) (BulkActionBar.jsx: the export error's red ground and its import, two lines); 140->138 at the same merge (banked); 138->131 by CURES LOOK 4 (h1)(d) (Home's chip palette, six lines; one fall before its seating)  // the tinted callout box: replaced by rubric-headed clerk's notes
+                        // (158->155 at the merge of the join into SITE-PAGE PRICING's lane, 2026-12-15: the
+                        // merged tree's measured count; the lane's three and the join's two struck, none added)
+                        // (156 landing / 155 pricing -> 153 at FIFTH JOIN D 1's group D merge 3, 2026-12-15:
+                        // the merged tree's measured count; none added)
+                        // (158->156, LOOK SITE 1 unit 4, 2026-12-15: Home's gold stop mark left GOLD_BG, its import with it; win locked)
                         // (160->158, SITE-PAGE CREATE V (f), 2026-12-12: the close-out "Your settings" left its
                         // GOLD_BG fact chips for the sheet's plain row, its import with them; win locked)
+                        // (SITE-PAGE PRICING 3, layout L: 160 -> 157, the cards and the one-time band)
 });
 
 const PATTERNS = Object.freeze({

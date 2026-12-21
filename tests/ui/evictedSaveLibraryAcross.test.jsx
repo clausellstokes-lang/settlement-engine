@@ -83,7 +83,9 @@ const npcs = () => useStore.getState().settlement?.npcs || [];
 const nameOf = (npcId) => npcs().find((n) => n.id === npcId)?.name ?? null;
 const stagedOwners = () => (useStore.getState().pendingEditsQueue || [])
   .filter((e) => !e?.reverted && !e?.committed).map((e) => e.ownerRef?.id ?? null);
-const detailOpen = (view) => (view.container.textContent || '').includes('Back to list');
+// The saved page is open where the dossier's bar is drawn (the bar's "‹ Library" was the mark until the owner's words of 2026-12-15
+// took the way back from the bar, X-2 point 3 (a); re-aimed by the place, DRAFT ACTIONS 6: the Library's list draws no bar).
+const detailOpen = (view) => !!view.container.querySelector('.lk-db');
 
 const LOCAL_KEY = 'dnd_settlement_saves';
 const storedRow = () => (JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]')).find((r) => String(r.id) === SAVE_ID) || null;
@@ -212,7 +214,8 @@ describe('B3-2 unit 1: the Library mounted across the sign-in', () => {
     expect(useStore.getState().activeSaveId).toBe(null);
     expect(detailOpen(view)).toBe(false);
     expect(window.location.pathname).toBe('/settlements');
-    expect(view.container.textContent).not.toContain(world.name);
+    expect(view.container.textContent.trim().length, 'the Library page prints').toBeGreaterThan(0);
+    expect(view.container.textContent).not.toContain(world.name); // anchored: the Library page prints, on the line above
     await useStore.getState().commitPendingEdits();
     const c = npcs()[2];
     await useStore.getState().queueEdit('rename-npc', { npcId: c.id, newName: 'Library Other After' });
@@ -221,7 +224,7 @@ describe('B3-2 unit 1: the Library mounted across the sign-in', () => {
     expect(useStore.getState().activeSaveId).toBe(null);
     for (const w of writes) {
       expect(w.row).not.toBe(SAVE_ID);
-      expect(w.args).not.toContain(SAVE_ID);
+      expect(w.args).not.toContain(SAVE_ID); // anchored: `args` is the write's own arguments as JSON, set for every write by the spy above
     }
     expect(writes.filter((w) => w.asAccount === OTHER_USER.id && w.args.includes(SAVE_ID))).toEqual([]);
   }, 180_000);

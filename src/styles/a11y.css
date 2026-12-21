@@ -156,3 +156,131 @@ input[type="radio"],
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
+
+/* THE LINK'S SIGN (the owner, 2026-12-15: every link bolds or pops when the pointer is on it). ONE RULE for the
+ * whole site, on hover where a pointer can hover and on the keyboard's focus: the link, or a control drawn as words
+ * alone (no ground, no edge), takes the full ink of its ground (the paper's pale on a dark ground), a hair-wide stroke
+ * of that same colour (no width changes, so neither it nor its neighbours move), and an underline in that ink (a
+ * frame verb's underline stands on its words' span, which takes the ink). A short fade; none under reduced motion
+ * (the floor above). Not the header's painted menu, a drawn button, the sign-in pop-up or the mail-link pages' sheet. */
+:root { --sf-link-ink: var(--oc-ink-deepest); }
+.oc-field, .lk-db, [data-testid="legal-ribbon-row"] { --sf-link-ink: var(--sem-page-bg); }
+:where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *),
+:where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *) .lk-verb__text {
+  transition: color 120ms ease-out, text-decoration-color 120ms ease-out, -webkit-text-stroke-color 120ms ease-out;
+}
+@media (hover: hover) {
+  :where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):hover {
+  color: var(--sf-link-ink);
+  -webkit-text-stroke: 0.025em var(--sf-link-ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--sf-link-ink);
+  text-underline-offset: 0.15em;
+  }
+  :where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):hover .lk-verb__text {
+  color: var(--sf-link-ink);
+  text-decoration-color: var(--sf-link-ink);
+  }
+}
+:where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):focus-visible {
+  color: var(--sf-link-ink);
+  -webkit-text-stroke: 0.025em var(--sf-link-ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--sf-link-ink);
+  text-underline-offset: 0.15em;
+}
+:where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):focus-visible .lk-verb__text {
+  color: var(--sf-link-ink);
+  text-decoration-color: var(--sf-link-ink);
+}
+
+/* ==== LINK REACH 1 (the twenty-first chair's seat; X-8 points 2 (c) and (d)) ==== THE SAME SIGN, WHERE THE RULE ABOVE DID
+ * NOT REACH. One sign, never a second: the full ink of the ground, the hair-wide stroke, the underline at the links' offset.
+ * (1) It outweighs a colour or an underline set inline (the footer's links, the primitive's words), on hover and focus alone.
+ * (2) It reaches the controls drawn as words that the rule above did not name: the primitive's ghost and unchosen option
+ *     (`data-sf-words`, Button.jsx), the action lines, the section folds' heads, the sheets' fold heads, the goods' head,
+ *     the Gallery's filter heads, the ledger's filter, the sub-tabs drawn as words, the size gauge's stations.
+ * (3) A CHOSEN control (pressed, current, selected) keeps its own colour under the pointer and takes the stroke and the
+ *     underline alone, in that colour.
+ * (4) Dark grounds the rule above did not name take the pale ink: the made draft's dark bar.
+ * Not the header's painted menu, the sign-in pop-up or the mail-link pages' sheet, as above. */
+[data-dark-bar] { --sf-link-ink: var(--sem-page-bg); }
+.lk-verb[aria-pressed='true'] { --sf-link-ink: var(--_ink); }
+.lk-db__choice .lk-verb[aria-pressed='true'] { --sf-link-ink: var(--lk-db-gold); }
+.lk-sl-list a[aria-current] { --sf-link-ink: var(--_ink); }
+:is(:where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink, .sf-btn[data-sf-words]:not(:disabled), .lk-act__press:not(:disabled), summary.lk-secfold__summary, .sheet-fold-head, .cr-goods-head, .sg-filters summary, .gx-phonefilters > summary, .lk-ledger-filter, .lk-tabs__sub.lk-tabs__tab--act, .sf-gauge-station):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *)), :is(:where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink, .sf-btn[data-sf-words]:not(:disabled), .lk-act__press:not(:disabled), summary.lk-secfold__summary, .sheet-fold-head, .cr-goods-head, .sg-filters summary, .gx-phonefilters > summary, .lk-ledger-filter, .lk-tabs__sub.lk-tabs__tab--act, .sf-gauge-station):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *)) :is(.lk-verb__text, .lk-act__words, .sheet-fold-title, .sheet-fold-mark, .sf-gauge-station div, [data-sf-words] span) {
+  transition: color 120ms ease-out, text-decoration-color 120ms ease-out, -webkit-text-stroke-color 120ms ease-out;
+}
+@media (hover: hover) {
+  :is(:where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink, .sf-btn[data-sf-words]:not(:disabled), .lk-act__press:not(:disabled), summary.lk-secfold__summary, .sheet-fold-head, .cr-goods-head, .sg-filters summary, .gx-phonefilters > summary, .lk-ledger-filter, .lk-tabs__sub.lk-tabs__tab--act, .sf-gauge-station):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *)):not([aria-pressed="true"]):not([aria-current]:not([aria-current="false"])):not([aria-selected="true"]):hover, :is(:where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink, .sf-btn[data-sf-words]:not(:disabled), .lk-act__press:not(:disabled), summary.lk-secfold__summary, .sheet-fold-head, .cr-goods-head, .sg-filters summary, .gx-phonefilters > summary, .lk-ledger-filter, .lk-tabs__sub.lk-tabs__tab--act, .sf-gauge-station):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *)):not([aria-pressed="true"]):not([aria-current]:not([aria-current="false"])):not([aria-selected="true"]):hover :is(.lk-verb__text, .lk-act__words, .sheet-fold-title, .sheet-fold-mark, .sf-gauge-station div, [data-sf-words] span) {
+  color: var(--sf-link-ink) !important;
+  text-decoration-color: var(--sf-link-ink) !important;
+  text-underline-offset: 0.15em !important;
+  }
+  :is(:where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink, .sf-btn[data-sf-words]:not(:disabled), .lk-act__press:not(:disabled), summary.lk-secfold__summary, .sheet-fold-head, .cr-goods-head, .sg-filters summary, .gx-phonefilters > summary, .lk-ledger-filter, .lk-tabs__sub.lk-tabs__tab--act, .sf-gauge-station):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *)):hover {
+  -webkit-text-stroke: 0.025em currentColor !important;
+  text-decoration-line: underline !important;
+  text-decoration-style: solid !important;
+  text-underline-offset: 0.15em !important;
+  }
+}
+:is(:where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink, .sf-btn[data-sf-words]:not(:disabled), .lk-act__press:not(:disabled), summary.lk-secfold__summary, .sheet-fold-head, .cr-goods-head, .sg-filters summary, .gx-phonefilters > summary, .lk-ledger-filter, .lk-tabs__sub.lk-tabs__tab--act, .sf-gauge-station):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *)):not([aria-pressed="true"]):not([aria-current]:not([aria-current="false"])):not([aria-selected="true"]):focus-visible, :is(:where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink, .sf-btn[data-sf-words]:not(:disabled), .lk-act__press:not(:disabled), summary.lk-secfold__summary, .sheet-fold-head, .cr-goods-head, .sg-filters summary, .gx-phonefilters > summary, .lk-ledger-filter, .lk-tabs__sub.lk-tabs__tab--act, .sf-gauge-station):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *)):not([aria-pressed="true"]):not([aria-current]:not([aria-current="false"])):not([aria-selected="true"]):focus-visible :is(.lk-verb__text, .lk-act__words, .sheet-fold-title, .sheet-fold-mark, .sf-gauge-station div, [data-sf-words] span) {
+  color: var(--sf-link-ink) !important;
+  text-decoration-color: var(--sf-link-ink) !important;
+  text-underline-offset: 0.15em !important;
+}
+:is(:where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink, .sf-btn[data-sf-words]:not(:disabled), .lk-act__press:not(:disabled), summary.lk-secfold__summary, .sheet-fold-head, .cr-goods-head, .sg-filters summary, .gx-phonefilters > summary, .lk-ledger-filter, .lk-tabs__sub.lk-tabs__tab--act, .sf-gauge-station):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *)):focus-visible {
+  -webkit-text-stroke: 0.025em currentColor !important;
+  text-decoration-line: underline !important;
+  text-decoration-style: solid !important;
+  text-underline-offset: 0.15em !important;
+}
+/* A control drawn as words takes no ground under the pointer: the sign above is its one sign (the house's hover fill, the
+ * floor at the top of this file, is a box's). */
+.sf-btn[data-sf-words]:hover:not(:disabled) { background-color: transparent; }
+
+/* ==== LINK REACH 1, THE BLOT'S HOVER WAVE (the owner, 2026-12-16: "the blotches to have a light wavy animation touch";
+ * the chair's ruling of 03:43 UTC) ==== While a blot is under the pointer, or has the keyboard's focus, its ink's edge creeps
+ * slowly, as wet ink into paper: the ink's mask (blot.css, the button's ::before) drifts and swells by 2 px at the most, one
+ * cycle in about 3 s, eased. The box, its words and its press target never move. The phase is a paused animation that runs
+ * only while the blot is hovered or focused; its reach is a number that rises to 1 on hover and falls back to 0 over 0.6 s
+ * when the pointer leaves, the phase held, so the ink settles back with no snap. Nothing moves by itself; no SVG filter.
+ * None under reduced motion, none where nothing can hover (focus alone then), none on the launch skin (its shimmer is its
+ * motion), the painted header, the sign-in sheet or the pop-up. */
+@property --sf-wave-reach { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --sf-wave-x { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --sf-wave-y { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --sf-wave-w { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --sf-wave-h { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@keyframes sf-blot-wave {
+  0%, 100% { --sf-wave-x: 0px; --sf-wave-y: 0px; --sf-wave-w: 0px; --sf-wave-h: 0px; }
+  25% { --sf-wave-x: -1px; --sf-wave-y: 0.5px; --sf-wave-w: 2px; --sf-wave-h: -1px; }
+  50% { --sf-wave-x: 0.5px; --sf-wave-y: -1px; --sf-wave-w: -1px; --sf-wave-h: 2px; }
+  75% { --sf-wave-x: 1px; --sf-wave-y: 0.5px; --sf-wave-w: -2px; --sf-wave-h: -1px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain):not([data-skin='launch']):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *)::before {
+    animation: sf-blot-wave 3s ease-in-out infinite paused;
+    transition: --sf-wave-reach 600ms ease-out;
+    -webkit-mask-position: calc(var(--sf-wave-x) * var(--sf-wave-reach)) calc(var(--sf-wave-y) * var(--sf-wave-reach));
+    mask-position: calc(var(--sf-wave-x) * var(--sf-wave-reach)) calc(var(--sf-wave-y) * var(--sf-wave-reach));
+    -webkit-mask-size: calc(100% + var(--sf-wave-w) * var(--sf-wave-reach)) calc(100% + var(--sf-wave-h) * var(--sf-wave-reach));
+    mask-size: calc(100% + var(--sf-wave-w) * var(--sf-wave-reach)) calc(100% + var(--sf-wave-h) * var(--sf-wave-reach));
+  }
+  :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain):not([data-skin='launch']):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):focus-visible::before {
+    animation-play-state: running;
+    --sf-wave-reach: 1;
+  }
+  @media (hover: hover) {
+    :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain):not([data-skin='launch']):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):hover:not(:disabled)::before {
+      animation-play-state: running;
+      --sf-wave-reach: 1;
+    }
+  }
+}
+
+/* ── CURES LOOK B 1 ─────────────────────────────────────────────────────────────────────────────────────────────────
+ * (18) THE MAIN BUTTON'S GOLD: on the paper the main action's blot takes the deeper gold (`--oc-btn-blotgold`,
+ * design/organic/instruments.js); on a painting or a dark ground (the landing's first screen and its dark closing
+ * scene, the dark field, a settlement's dark bar) it keeps today's gold. Its words stay dark on both. */
+.sf-landing-hero, .sf-landing-scene-dark, .oc-field, .lk-db { --oc-btn-blotgold: var(--oc-btn-primary); }

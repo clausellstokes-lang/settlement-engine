@@ -28,10 +28,10 @@ describe('P24: the Gallery counts in words', () => {
     const { container } = render(<GalleryCard item={ITEM} onOpen={noop} onVote={noop} voting={false} />);
     const spans = [...container.querySelectorAll('span')].map((el) => el.textContent);
     // anchored: the next line holds the same spans to contain 1 vote
-    expect(spans).not.toContain('1 votes');
-    expect(spans).toContain('1 vote');
-    const box = screen.getByRole('button', { name: /Upvote/ });
-    expect(box.textContent).toBe('1 vote');
+    expect(spans).not.toContain('1 likes');
+    expect(spans).toContain('1 like');
+    const box = screen.getByRole('button', { name: /^Like/ });
+    expect(box.textContent).toBe('1 like');
   });
 
   it('a card gives the population in the dossier’s one form', () => {
@@ -41,13 +41,23 @@ describe('P24: the Gallery counts in words', () => {
     expect(container.textContent).not.toMatch(/2\.4k/);
   });
 
-  it('the public frame gives the population in the dossier’s one form, and its vote box says "0 votes"', () => {
-    const { container } = render(<GalleryDetail dossier={DOSSIER} loading={false} onBack={noop} onVote={noop} />);
-    const head = container.querySelector('h1').parentElement;
-    expect(head.textContent).toContain('2,392 pop.');
-    // anchored: the line above holds the head to the 2,392 pop. form
+  // RE-AIMED (CURES AFTER 8, L43): the frame's head is the bar's one facts line, "population N" as the saved page's bar
+  // prints it (GALLERY VISITOR 1 at `8df047d821`, X-16 point 1 (l) of the twenty-first chair's file, and CURES LOOK 3
+  // (w12)); the vote is a like (GALLERY VISITOR 1, ORDER-0522 item (44), accepted in X-13 point 2 (a)): the line prints
+  // "Like" with its count beside it, and its spoken name gives the count in words, "(0 likes)". Was: an h1 head of the
+  // frame's own with "2,392 pop.", and a vote box reading "0 likes" (its title said "0 votes").
+  it('the public frame gives the population in the bar\'s one form, and its like says "0 likes"', async () => {
+    render(<GalleryDetail dossier={DOSSIER} loading={false} onBack={noop} onVote={noop} />);
+    const head = (await screen.findByRole('heading', { level: 1, name: 'Dunham' }, { timeout: 10_000 })).parentElement;
+    expect(head.textContent).toContain('population 2,392');
+    // anchored: the line above holds the head to the population 2,392 form
     expect(head.textContent).not.toMatch(/2\.4k|Population/);
-    const box = screen.getByRole('button', { name: /Upvote/ });
-    expect(box.textContent).toBe('0 votes');
+    const boxes = screen.getAllByRole('button', { name: /^(Like|Sign in to like) \(/ });
+    expect(boxes.length, 'the like is drawn').toBeGreaterThan(0);
+    for (const box of boxes) {
+      expect(box.getAttribute('aria-label')).toBe('Sign in to like (0 likes)');
+      expect(box.textContent).toBe('Like');
+      expect(box.closest('.lk-act')?.querySelector(':scope > .lk-act__state')?.textContent, 'the count beside it').toBe('0');
+    }
   });
 });

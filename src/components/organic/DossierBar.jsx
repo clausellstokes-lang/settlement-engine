@@ -4,7 +4,7 @@ import { displayLabel } from '../../domain/display/humanizeEngineTokens.js';
 import { TIER_LABELS } from '../new/design';
 import { threatDisplay, isCalmThreat } from '../map/settlementThreat.js';
 import { EVENTS } from '../../lib/analytics.js';
-import { t, tx } from '../../copy/index.js';
+import { t } from '../../copy/index.js';
 import EditableInline from '../primitives/EditableInline.jsx';
 import { ClerksWord, Verb } from './Devices.jsx';
 import '../../styles/organicDevices.css';
@@ -22,22 +22,43 @@ import './dossierBar.css';
  * no record of its own.
  *
  * ITS AUDIENCE, by the live expressions over the same props, never by a prop of its own: the name is the app's own rename
- * primitive, mounted as it is, where the live row's `nameEditable` holds; the one way back and the five steps stand where
- * the live band's gate holds (`hideHeader` is the host's: it mounts no bar); the choice of view stands where the live
- * toggle stands, and is inert while a regeneration runs, as the live toggle is.
+ * primitive, mounted as it is, where the live row's `nameEditable` holds; the owner's facts below stand where the live
+ * band's gate holds (`hideHeader` is the host's: it mounts no bar); the choice of view stands where the live toggle stands,
+ * and is inert while a regeneration runs, as the live toggle is.
  *
- * WHAT IT PRINTS, in the live bar's order and words: on the owner's face the one way back first; the town's seal, as the
- * live bar draws it; THE NAME BY THE WORDS: printed unless the host prints the same words as its title (a visitor then
- * reads it once), and always where it is the rename; on a narrated town, on the name's line, the choice between the
- * narrative and the raw simulation, two of the kit's verbs with the chip's own words, the view shown pressed, one group
- * named by the view shown; the tier, the population and the route; the threat where it is not calm and the stress, each
- * as the kit's clerk's word; then the five steps of the town's standing, the live spine's words and hints read from the
- * spine's own source, the current step announced as the spine announces it, none acting. The progress of a narration and
+ * WHAT IT PRINTS (the owner's words of 2026-12-15, the twenty-first chair's X-2 point 3 (a); DRAFT ACTIONS 6): THE NAME BY THE
+ * WORDS first on the dark: printed unless the host prints the same words as its title (a visitor then reads it once), and
+ * always where it is the rename; the town's seal, as the live bar draws it, at the name's right on its line (first, where
+ * no name is printed); on a narrated town, on the name's line, the choice between the narrative and the raw simulation,
+ * two of the kit's verbs with the chip's own words, the view shown pressed, one group named by the view shown; the tier,
+ * the population and the route; the threat where it is not calm and the stress, each as the kit's clerk's word. The one way
+ * back and the five steps of the town's standing are drawn no more: the site's own "Library" is the way back. `stage` and
+ * `onBack` are still handed by the host (cases name them) and are not read.
+ * WHAT THE SAVED PAGE'S HEAD STRIP ALONE HELD (the twentieth chair's T-49 point 9 (g); DRAFT ACTIONS 4, unit 3), handed by
+ * the strip's own names, `narrated` and `editedCount`, and printed on the owner's face in the strip's words with its hints: the
+ * narrative's state where no choice of view is drawn, and the count of hand edits where there are any; and (T-51 point 1 (i); DRAFT
+ * ACTIONS 5) the phase's status chip, the chip alone, handed whole by the host as `chip`. The progress of a narration and
  * edit mode's paid verbs are the rail's, never the bar's (E-70 point 4 (b) (iii)): it draws neither.
+ * A GALLERY VISITOR'S PAGE (GALLERY VISITOR 1; X-5 point 2 (b), point 3): its host hands `visit`, the listing's own facts the
+ * card over the dossier printed before the card went: `name` (the listing's title, printed in place of the town's name), `facts`
+ * (words after the bar's own, such as the living world's figure) and `end` (at the bar's right end, one word or several in the same
+ * letters: the day it was shared and the count of views; unit (53): an entry may be `{ key, words, tab }`, a link that opens
+ * that tab by the host's `openTab`)
+ * and `maker` (unit (53): `{ name, mark }`, the maker's public name and the host's picture, at the right end over `end`).
+ * Every other host hands none, and the bar is as it was.
+ * THE BAR SIMPLIFIED AND SHORTENED (FIXES 6, (BB); the owner's words of 2026-12-19, "keep the black on the phone and desktop just
+ * simplify it shorten it", "Remove the raw in the black", "In the black have a "last updated""): on every page but a Gallery
+ * visitor's (which keeps its words, its rows and its height) the bar is ONE ROW: the name and the seal (drawn at 30 px, from 38),
+ * then the threat's and the stress's clerk's words, and on the maker's own page the narrative's state where it stands ("Narrated";
+ * "Raw" is printed no more), the phase's chip and the count of hand edits; the choice of view at the row's right on a narrated
+ * town. The kind, the population and the route are the sheet head's, under the bar. On the maker's own saved page alone (the
+ * band's gate, no visitor's facts, no preview's word) the row's right end prints "Last updated" and the day the host hands as
+ * words (`updated`, the Library card's date in the Gallery's form, galleryUtils.js :: formatDate); no other page prints it.
  */
 export default function DossierBar({ settlement, stressObj, hostTitle = null, readOnly = true, queueEdit = null, saveId = null,
   allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,
-  aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null }) {
+  aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,
+  narrated = null, editedCount = 0, chip = null, visit = null, word = null, updated = null }) {
   const threat = settlement.config?.monsterThreat;
   const route = settlement.config?.tradeRouteAccess;
   const nameEditable = (!readOnly && queueEdit) || (allowRename && typeof onRenameSettlement === 'function');
@@ -53,10 +74,6 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
   const choice = narrativeEnabled && !(!aiSettlement && !aiLoading) && !(aiLoading && !aiRegenerating);
   const regenerating = aiLoading && aiRegenerating;
   const showing = storeShowNarrative ? 'narrated' : 'raw';
-  const labels = tx('lifecycle.labels') || {};
-  const hints = tx('lifecycle.hints') || {};
-  const steps = Object.keys(labels);
-  const here = Math.max(0, steps.indexOf(stage));
   const name = nameEditable ? (
     <EditableInline
       value={settlement.name || ''}
@@ -65,40 +82,78 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
       provenance={{ kind: 'rename-settlement', entityId: saveId || 'unsaved' }}
       onCommit={commitRename}
     />
-  ) : settlement.name;
-  const nameLine = (nameEditable || hostTitle !== settlement.name) && <div className="lk-db__name">{name}</div>;
+  ) : (visit?.name || settlement.name);
+  const named = nameEditable || hostTitle !== settlement.name;
+  // A GALLERY VISITOR'S BAR (V3, the chair's order of 01:07 UTC on 2026-12-16): a dot between every two facts (the tier carries its
+  // own after it) and between the day and the count at the bar's right end; drawn on a visitor's bar alone, never spoken.
+  const seen = { pop: settlement.population != null, threat: !!threat && !isCalmThreat(threat) };
+  const dot = (on, key = undefined) => (visit && on ? <span key={key} className="lk-db__dot" aria-hidden="true">{'\u00B7'}</span> : null);
+  const ends = [].concat(visit?.end ?? []).filter(Boolean);
+  // the sheet's case: the first letter up, the rest as written
+  const sheetWord = (w) => { const s = String(w ?? ''); return s ? s[0].toUpperCase() + s.slice(1).toLowerCase() : s; };
+  // the right end's line: the day, the count of views and, as the host hands it, the count of comments, which opens them (unit (53))
+  const endLine = (
+    <span className="lk-db__end">{ends.map((e, i) => {
+      const key = typeof e === 'string' ? e : e.key;
+      return [i > 0 ? <span key={`d-${key}`} className="lk-db__dot" aria-hidden="true">{'\u00B7'}</span> : null,
+        typeof e === 'string' ? <span key={key}>{e}</span>
+          : <a key={key} className="lk-db__endlink" href={`#sf-panel-${e.tab}`} onClick={(ev) => { ev.preventDefault(); visit?.openTab?.(e.tab); }}>{e.words}</a>];
+    })}</span>
+  );
+  const row = !visit; // THE ONE ROW (FIXES 6, (BB)): every bar but a Gallery visitor's
+  const seal = <span className="lk-db__seal" aria-hidden="true" dangerouslySetInnerHTML={{ __html: emblem(settlement.name || 'settlement', { mode: 'field', size: row ? 30 : 38 }) }} />;
+  // THE NAME FIRST ON THE DARK, THE SEAL AT ITS RIGHT (the owner's words of 2026-12-15; X-2 point 3 (a)): where no name is printed
+  // the seal stands where it stood, first.
   return (
-    <div className="lk-db">
-      {band && <Verb onAction={() => onBack?.()}>{'‹ Library'}</Verb>}
-      <span className="lk-db__seal" aria-hidden="true" dangerouslySetInnerHTML={{ __html: emblem(settlement.name || 'settlement', { mode: 'field', size: 38 }) }} />
-      <div className={choice ? 'lk-db__id lk-db__id--wide' : 'lk-db__id'}>
-        {choice ? (
+    <div className="lk-db" data-dark-bar="">
+      {!named && seal}
+      <div className={['lk-db__id', choice && 'lk-db__id--wide', row && 'lk-db__id--row'].filter(Boolean).join(' ')}>
+        {(named || choice) && (
           <div className="lk-db__nameline">
-            {nameLine}
-            <span className="lk-db__choice" role="group" aria-label={t(`state.badges.${showing}`)}>
-              {['narrated', 'raw'].map((v) => (
-                <Verb key={v} onAction={() => setShowNarrative?.(v === 'narrated')} pressed={v === showing} disabled={regenerating}>{t(`state.badges.${v}`)}</Verb>
-              ))}
-            </span>
+            {named && <div className="lk-db__name">{name}</div>}
+            {named && seal}
+            {choice && (
+              <span className="lk-db__choice" role="group" aria-label={t(`state.badges.${showing}`)}>
+                {['narrated', 'raw'].map((v) => (
+                  <Verb key={v} onAction={() => setShowNarrative?.(v === 'narrated')} pressed={v === showing} disabled={regenerating}>{t(`state.badges.${v}`)}</Verb>
+                ))}
+              </span>
+            )}
           </div>
-        ) : nameLine}
+        )}
         <div className="lk-db__facts">
-          <span className="lk-db__tier">{TIER_LABELS[settlement.tier] || settlement.tier}<span aria-hidden="true">{' ·'}</span></span>
-          {settlement.population != null && <span>{formatCount(settlement.population) + ' pop.'}</span>}
-          {route && <span>{displayLabel('tradeRouteAccess', route)}</span>}
-          {threat && !isCalmThreat(threat) && <ClerksWord>{threatDisplay(threat)?.label || threat}</ClerksWord>}
-          {stressObj && <ClerksWord>{stressObj.label}</ClerksWord>}
+          {/* the kind, the population and the route: a Gallery visitor's bar alone (FIXES 6, (BB): the sheet head prints them) */}
+          {!row && <span className="lk-db__tier">{TIER_LABELS[settlement.tier] || settlement.tier}<span aria-hidden="true">{' ·'}</span></span>}
+          {!row && settlement.population != null && <span>{'population ' + formatCount(settlement.population)}</span>}
+          {dot(route && seen.pop)}
+          {/* A GALLERY VISITOR'S BAR (the chair's order of 09:32 UTC on 2026-12-16): one line in one face and one case, in the sheet's
+              own words: the road as the sheet names it, then the host's facts (the terrain), then the war's words, in the line's case */}
+          {!row && route && <span>{visit ? sheetWord(route.replace(/_/g, ' ')) : displayLabel('tradeRouteAccess', route)}</span>}
+          {visit && visit.facts?.map((f, i) => [dot(i > 0 || seen.pop || route, `d-${f}`), <span key={f}>{f}</span>])}
+          {dot(seen.threat && (seen.pop || route || (visit && visit.facts?.length > 0)))}
+          {seen.threat && (visit ? <span>{sheetWord(threatDisplay(threat)?.label || threat)}</span> : <ClerksWord>{threatDisplay(threat)?.label || threat}</ClerksWord>)}
+          {dot(stressObj && (seen.pop || route || seen.threat || (visit && visit.facts?.length > 0)))}
+          {stressObj && (visit ? <span>{sheetWord(stressObj.label)}</span> : <ClerksWord>{stressObj.label}</ClerksWord>)}
+          {/* the narrative's state where it stands; "Raw" is printed no more (the owner's word: "Remove the raw in the black") */}
+          {band && !choice && narrated && <span title="Narrative added">{t('state.badges.narrated')}</span>}
+          {band && chip}
+          {band && editedCount > 0 && (
+            <span title="This dossier contains hand-edited prose. Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written.">{`Edited · ${editedCount}`}</span>
+          )}
         </div>
       </div>
-      {band && (
-        <ol className="lk-db__steps" aria-label="Settlement lifecycle">
-          {steps.map((id, i) => (
-            <li key={id} className={i === here ? 'lk-db__step lk-db__step--here' : 'lk-db__step'}>
-              <span aria-current={i === here ? 'step' : undefined} title={hints[id] || ''}><span className="lk-db__n" aria-hidden="true">{i + 1}</span>{labels[id] || id}</span>
-            </li>
-          ))}
-        </ol>
-      )}
+      {visit?.maker ? (
+        <div className="lk-db__side">
+          {/* THE MAKER (GALLERY VISITOR 1, unit (53)): "by", the public name in the bar's gold serif, the host's picture after it */}
+          <div className="lk-db__maker"><span className="lk-db__by">by</span><span className="lk-db__makername">{visit.maker.name}</span>{visit.maker.mark ?? null}</div>
+          {ends.length > 0 && endLine}
+        </div>
+      ) : (ends.length > 0 && endLine)}
+      {/* LAST UPDATED (FIXES 6, (BB)): the maker's own saved page alone, at the row's right end in the visitor's end's letters; on a
+          phone, where the row cannot hold it, it folds whole under the row at its left (a flex item at its own width: never cut) */}
+      {row && band && !word && updated && <span className="lk-db__end lk-db__updated">{`Last updated ${updated}`}</span>}
+      {/* THE MAKER'S PREVIEW (EDIT PAGE 6, (V3)): the one word, in the name's letters and the bar's ink; a word and no control */}
+      {word && <span className="lk-db__word">{word}</span>}
     </div>
   );
 }

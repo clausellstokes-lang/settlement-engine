@@ -20,6 +20,7 @@
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, within, fireEvent, cleanup, act } from '@testing-library/react';
+import { applyButton, choose } from '../helpers/shareChoice.js';
 
 const { storeRef, published } = vi.hoisted(() => ({ storeRef: { current: {} }, published: { ids: [] } }));
 vi.mock('../../src/store/index.js', () => {
@@ -80,12 +81,16 @@ describe('posting to the gallery, FREE account, before launch', () => {
     expect(purchasesOpen()).toBe(false);
   });
 
-  it('"Export to gallery" and "Unlisted link" are enabled and ungated, and the export publishes', async () => {
+  it('"Public" and "Private link" and their "Share" are enabled and ungated, and the export publishes', async () => {
     storeRef.current = FREE();
     const { container } = render(<ShareToGallery saveId="s1" campaignState={CANON()} settlement={SETTLEMENT()} />);
-    const exportControl = screen.getByRole('button', { name: /Export to gallery/ });
-    const unlistedControl = screen.getByRole('button', { name: /Unlisted link/ });
-    for (const control of [exportControl, unlistedControl]) {
+    // SHARE MODEL, S2 (b): the two ways are choices; the one apply button "Share" does what the choice asks.
+    choose('Private link');
+    const unlistedControl = applyButton('Share');
+    expect(unlistedControl.disabled).toBe(false);
+    choose('Public');
+    const exportControl = applyButton('Share');
+    for (const control of [screen.getByRole('radio', { name: 'Public' }), screen.getByRole('radio', { name: 'Private link' }), exportControl]) {
       expect(control.disabled).toBe(false);
       expect(control.getAttribute('data-skin')).toBeNull();
       expect(control.getAttribute('aria-describedby')).toBeNull();
@@ -103,9 +108,10 @@ describe('the import box says what an import receives (6n, LL-17)', () => {
   it('beside the old sentence, the import box says an import takes the town as it is today, not the frozen copy', () => {
     storeRef.current = FREE();
     render(<ShareToGallery saveId="s1" campaignState={CANON()} settlement={SETTLEMENT()} />);
+    choose('Public'); // SHARE MODEL, S2 (b): the import box stands under "Public"
     const box = screen.getByRole('checkbox', { name: 'Allow others to import this settlement' });
     const words = box.closest('label').textContent.replace(/\s+/g, ' ');
-    expect(words).toContain('An import copies the public dossier as the server sends it, which still includes what you hide from visitors. It copies the settlement as it is today, not the frozen copy.');
+    expect(words).toContain('An import copies the public dossier, which still includes what you hide from visitors. It copies the settlement as it is today, not the frozen copy.');
   });
 });
 
@@ -113,6 +119,7 @@ describe('the gallery visibility editor, FREE account, before launch', () => {
   it('the settlement-level visibility toggles and the per-member overrides work, ungated', () => {
     storeRef.current = FREE();
     const { container } = render(<ShareToGallery saveId="s1" campaignState={CANON()} settlement={SETTLEMENT()} />);
+    choose('Public'); // SHARE MODEL, S2 (b): the visibility toggles stand under "Public"
     const revealDm = screen.getByRole('checkbox', { name: 'Reveal DM-private content' });
     const allowImport = screen.getByRole('checkbox', { name: 'Allow others to import this settlement' });
     expect(revealDm.disabled).toBe(false);
@@ -137,20 +144,19 @@ describe('the gallery visibility editor, FREE account, before launch', () => {
     expectNoLaunchGate(container);
   });
 
-  it('"Manage gallery" opens the curate, snapshot-or-live and remove controls on an exported dossier, ungated', () => {
+  it('a Public dossier draws the curate, snapshot-or-live and stop controls at once, ungated', () => {
     storeRef.current = FREE();
     const { container } = render(
       <ShareToGallery saveId="s1" isPublic publicSlug="stoneford" campaignState={CANON()} settlement={SETTLEMENT()} />,
     );
-    const manage = screen.getByRole('button', { name: /Manage gallery/ });
-    expect(manage.disabled).toBe(false);
-    fireEvent.click(manage);
-    const region = screen.getByRole('region', { name: 'Manage gallery' });
-    const curate = within(region).getByRole('button', { name: /Curate for visitors/ });
+    // SHARE MODEL, S2 (b): "Manage gallery" is gone; the chosen way draws its controls, and "Stop sharing" is a choice.
+    const region = container;
+    const curate = within(region).getByRole('button', { name: /Choose what’s hidden/ });
     expect(curate.disabled).toBe(false);
     expect(within(region).getByText('Snapshot')).toBeTruthy();
     expect(within(region).getByText('Live')).toBeTruthy();
-    expect(within(region).getByRole('button', { name: /Remove from gallery/ }).disabled).toBe(false);
+    choose('Stop sharing');
+    expect(applyButton('Stop sharing').disabled).toBe(false);
     expectNoLaunchGate(container);
   });
 

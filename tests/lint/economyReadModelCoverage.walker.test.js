@@ -72,6 +72,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 
 const SCAN_ROOTS = ['src/components', 'src/pdf'];
+// GRANTED by the chair (19:09 UTC on 2026-12-18, EDIT PAGE 1's item 8), additive: the live Sharing form's listing helper, which
+// took the old share panel's facet read out of src/components.
+const SCAN_FILES = ['src/lib/galleryListingFacts.js'];
 
 const NOTE_LEAF = 'src/components/new/EconomyFreshnessNote.jsx';
 const DETECTOR = 'src/domain/display/economyFreshness.js';
@@ -124,11 +127,8 @@ const COVERED = [
   'src/components/TableView.jsx',
   'src/components/new/SummaryTab.jsx',
   'src/components/new/tabs/EconomicsTab.jsx',
-  // THE PROVING TWIN of EconomicsTab.jsx (F2; the chair's ruling of 2026-12-05 20:57 UTC: the twin's rows carry the live
-  // tab's classification for the same read, no exemption): unrouted until the switch, it renders the same note leaf.
-  'src/components/organic/proving/EconomicsLedger.jsx',
-  // T1-14 (2026-10-30, chair ruling 5): the Institutions tab renders the Services tab's own rows and note.
-  'src/components/new/tabs/InstitutionsTab.jsx',
+  // T1-14 (2026-10-30, chair ruling 5): the Institutions tab renders the Services tab's own rows and note. ITS ROW LEFT at the
+  // tab's switch (TABS SWITCH D 1): its one read moved to institutionsHelpers.js (FROZEN_DEFERRED below); it still renders the note.
   'src/components/new/tabs/ServicesTab.jsx',
   'src/components/session/SessionMode.jsx',
 ];
@@ -162,10 +162,14 @@ const PRINT_DEFERRED = [
 
 /** Reaches a read-model, owns no freshness claim. Reason is mandatory. */
 const FROZEN_DEFERRED = {
-  // THE PROVING TWIN's view (F2; the chair's ruling of 2026-12-05 20:57 UTC): EconomicsTab.jsx's inline derivations
-  // mirrored for the ledger only, "exists until the switch"; the live tab's reads are COVERED in that tab, the twin's here.
-  'src/components/organic/proving/economicsView.js':
-    'Renders nothing: the live Economics tab\'s inline derivations mirrored unchanged for the proving ledger (EconomicsLedger.jsx, COVERED: it renders the note leaf as the live tab does); it goes at the switch with the doubling.',
+  // THE INSTITUTIONS TAB'S HELPERS LEAF (TABS SWITCH D 1, at the tab's switch, T-19 point 2 (b)): moved byte for byte out of
+  // InstitutionsTab.jsx, which re-exports them and renders the note leaf.
+  'src/components/new/tabs/institutionsHelpers.js':
+    'Renders nothing: the Institutions tab\'s record reads (the houses joined to their services, a house\'s state, its badge, the roster\'s powers) MOVED byte for byte out of InstitutionsTab.jsx at the tab\'s switch to break an import cycle; the tab renders the note leaf (EconomyFreshnessNote) for what it prints.',
+  // THE ECONOMICS TAB'S VIEW (the proving twin's view, moved beside the tab at the switch, T-19 point 2 (b)): the tab's
+  // reads are COVERED in EconomicsTab.jsx, which renders the note leaf.
+  'src/components/new/tabs/economicsView.js':
+    'Renders nothing: the Economics tab\'s derivations (moved beside it at the switch from the proving directory), read by EconomicsTab.jsx, COVERED: it renders the note leaf.',
   // SW-B7b PROJECTION (STYLE-RULINGS-2 B10(a)): neither renders; the tabs that render their answers carry the claim.
   'src/components/new/deskHostArgs.js':
     'Renders nothing: the desk hosts\' arguments (the food balance, the granary outlook, the flow drift, the impaired house) EXTRACTED from EconomicsTab and ServicesTab so the tab and the public prose composer derive them once; those tabs carry the freshness claim for what they print.',
@@ -176,8 +180,8 @@ const FROZEN_DEFERRED = {
     'Reads `economicState.safetyProfile.flags` ONLY, in `faithDeskReadings` (the FaithTab readings EXTRACTED so the tab and the public prose composer derive them once): the birth-time faith stress flags that choose DS-FTH-4\'s temple-ground pool. A flag is a fact of the faith, not an economy tally; the module prints no prosperity, chain, service or output figure, so it owns no freshness claim. RE-KEYED BY CAUSE: this is FaithTab.jsx\'s former entry (W4 PEOPLE, DS-FTH-4\'s mount at faith.templeGround, 86c893cc8); FaithTab no longer reads the record itself.',
   'src/components/new/tabs/SubstrateTab.jsx':
     'Reads `economicState.foodSecurity.foodRecord` ONLY, through domain/foodSurplus.js :: offersFoodSurplus, to keep the Foundations Food row from grading "Surplus" on a place whose record says it grows less than it eats (FOOD-EXPORTS residue, 2026-11-04). The record is written once at generation and the row is a band WORD, never a tally, so the tab owns no freshness claim of its own.',
-  'src/components/new/tabs/MagicTab.jsx':
-    'Reads `economicState.activeChains[].magicNote` ONLY, to list the chain notes under the generation-frozen `magicDependency` record that moved here from ViabilityTab (UX consolidation 2026-10-30, RULINGS-T2 T2-15). Those notes are frozen with the record, the block they sit in is stamped "as judged at the first survey" on the page, and nothing in it is a tally, so it owns no freshness claim of its own.',
+  'src/components/new/tabs/magicView.js':
+    'Reads `economicState.activeChains[].magicNote` ONLY (MagicTab.jsx\'s former entry: its reads moved unchanged into its view, LOOK SYSTEMS 1), to list the chain notes under the generation-frozen `magicDependency` record that moved here from ViabilityTab (UX consolidation 2026-10-30, RULINGS-T2 T2-15). Those notes are frozen with the record, the block they sit in is stamped "as judged at the first survey" on the page, and nothing in it is a tally, so it owns no freshness claim of its own.',
   'src/components/map/heraldRegister.js':
     'Gazetteer register rows: prosperity is banded into ONE word inside a glance sentence ("A prosperous town, at peace") — a register makes no freshness claim, and every row entity-links straight into the settlement dossier where the COVERED surfaces own the note. A second note per roster row would be noise, not honesty.',
   'src/components/map/HeraldGazetteer.jsx':
@@ -193,18 +197,16 @@ const FROZEN_DEFERRED = {
     'The general desk\'s ONE CALLER (the mount registry\'s ARM 2). It RENDERS NOTHING: it reads economicState / prosperity / economicViability only to assemble pool keys and hands back drawn corpus SENTENCES, which the owning tabs place. A freshness note is a rendered claim and this module has no surface to place one on; the tabs that render its lines carry their own standing. Same routing-only standing as OutputContainer.jsx above, one layer down.',
   'src/components/ShareToGallery.jsx':
     'Writes a gallery FACET (facetProsperity) onto a published record. Not a reader-facing economy display, and the published snapshot is a snapshot by definition.',
+  'src/lib/galleryListingFacts.js':
+    'Writes a gallery FACET (facetProsperity) onto a published record. Not a reader-facing economy display, and the published snapshot is a snapshot by definition.',
   'src/components/dossier/EngineSections.jsx':
     'Dead code: zero importers in src (verified by import census). Classified rather than cured; retire-vs-wire is the owner queue.',
   'src/components/dossier/proseFieldLabels.js':
     'Pure frozen label vocabulary (zero imports, no render surface) extracted from WorkbenchProseEditor: the economicState mentions are path string literals naming AUTHORED safetyProfile prose fields, and each such label itself already says "as first surveyed". The editor now reaches these paths only through this map, so it left the census (the documented helper shape).',
-  'src/components/gallery/GallerySidebar.jsx':
-    'Gallery filter chips over published rows (filters.prosperity), not a live settlement read-model.',
   'src/components/gallery/galleryUtils.js':
     'Gallery facet vocabulary; the economicState.prosperity mention is a comment naming the label source.',
   'src/components/new/SupplyChainsPanel.jsx':
     'Child of a covered surface: no panel of its own since the UX consolidation of 2026-10-30 (RULINGS-T2 T2-6). `chainFlowFacts` feeds EconomicsTab\'s Economic Flows cards and `ChainRow` renders inside the Compendium\'s SupplyChainsManager; the host tab carries the note above it.',
-  'src/components/new/tabs/EconomicsGlance.jsx':
-    'Child of a covered surface, on the SupplyChainsPanel.jsx standing directly above: the prosperity header and the at-a-glance tiles were lifted out of EconomicsTab.jsx verbatim (the tab sat exactly on its 600-line ceiling and the dossier mount registry needed a position layer), and this leaf renders only inside that tab. EconomicsTab still renders <EconomyFreshnessNote variant="tallies"> ABOVE it in the same return, so the tallies this leaf prints are already caveated on the same screen; a second note six inches below the first would double the caveat, not the honesty. The corpus sentences it routes are banded prose and carry no figure at all (§0d bans digits from dossier-state prose and the kernel rejects a numeric fill outright), so the lit half of this leaf makes no freshness claim of its own.',
   'src/components/new/dailyLifeLogic.js':
     'Derived-prose selection only: reads prosperity band + activeChains to CHOOSE descriptive paragraphs for DailyLifeTab, never to print a tally or a count.',
   'src/components/new/tabHelpers.js':
@@ -229,8 +231,8 @@ function walk(dir, out = []) {
 /** @returns {Map<string, string[]>} rel path → which read-model patterns hit */
 function censusEconomyReaders() {
   const found = new Map();
-  for (const root of SCAN_ROOTS) {
-    for (const abs of walk(join(ROOT, root))) {
+  for (const abs of [...SCAN_ROOTS.flatMap((root) => walk(join(ROOT, root))), ...SCAN_FILES.map((f) => join(ROOT, f))]) {
+    {
       const src = readFileSync(abs, 'utf8');
       const hits = READ_PATTERNS.filter(([, re]) => re.test(src)).map(([name]) => name);
       if (hits.length) found.set(relative(ROOT, abs).replace(/\\/g, '/'), hits);

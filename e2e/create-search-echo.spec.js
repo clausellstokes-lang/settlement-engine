@@ -18,10 +18,15 @@
  *   (3) A GROUP THAT STANDS OPEN AND HOLDS A MATCH STAYS OPEN THROUGH THE KEY (SITE-PAGE CREATE S, cure (d)): groups
  *       opened by hand, then keys typed on past the first letter and back, a Backspace among them (SITE-PAGE CREATE U,
  *       E-133 point 3 (a)): in every frame while the field holds a text, each of them drawn there stands open;
- *   (4) WHAT MATCHES IS IN THE WINDOW (SITE-PAGE CREATE T, cure (e)): "temple" typed from three depths of Available
- *       Services' open list: once it stands, a matching row stands in the window and the head of the first fold that
- *       shows a match stands just under the held field; the page never moves in a key's own frame, nor twice for one
- *       key; typed at the section's top, where a match stands in the window, the page never moves.
+ *   (4) WHAT MATCHES IS IN THE WINDOW (SITE-PAGE CREATE T, cure (e); RE-AIMED by the chair's ruling of 19:28 UTC on
+ *       2026-12-18, (a): the guarantee is what the maker sees, not who moves the page): "temple" typed from three depths
+ *       of Available Services' open list: once it stands, a matching row stands WHOLE in the window, with no press and no
+ *       scroll of the maker's; any move the page makes is never in a key's own frame, nor twice for one key; typed at the
+ *       section's top, where a match stands in the window, the page never moves. THE ARM THAT ASSERTED THE PAGE'S OWN
+ *       MOVE ("the page moved", and each move bringing the first showing fold's head under the held field) IS RETIRED BY
+ *       THAT RULING: a text that narrows the list brings its matches into the window by the document's own shrinking (the
+ *       measure of CURES BROWSER 2: "temple" from 22183 px to 3030, the document from about 70,000 px to 3,930), and a
+ *       text that narrows little leaves matches in the window, so no scene needs the move.
  * Desktop Chromium only: it sets its own viewport.
  */
 
@@ -64,7 +69,10 @@ async function openDesigner(page) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/create', { waitUntil: 'domcontentloaded' });
   await settle(page);
-  await page.getByRole('button', { name: /Advanced/ }).first().click({ timeout: 15000 });
+  // RE-AIMED (CURES BROWSER 1): the road the Guide gives (STRICT I 1): "press Designer mode on Forge, then Advanced" (the
+  // owner's name "Designer mode", SITE-PAGE CREATE FIRST 6 unit 1); the first screen no longer draws an "Advanced" of its own
+  await page.getByRole('button', { name: 'Designer mode', exact: true }).click({ timeout: 15000 });
+  await page.getByRole('button', { name: 'Advanced', exact: true }).click({ timeout: 15000 });
   await settle(page);
   await page.evaluate(() => Promise.race([
     Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))),
@@ -89,7 +97,7 @@ function startFrames() {
     const svc = sec.querySelector('[data-section-id="services"]');
     const inst = sec.querySelector('[data-section-id="institutions"]');
     const svcHeads = svc ? [...svc.querySelectorAll('button[aria-label$=" services, collapse"], button[aria-label$=" services, expand"]')] : [];
-    const instHeads = inst ? [...inst.querySelectorAll('button')].filter((b) => /[▲▼]$/.test(b.textContent.trim())) : [];
+    const instHeads = inst ? [...inst.querySelectorAll('button')].filter((b) => /[▴▾]$/.test(b.textContent.trim())) : [];
     const trade = sec.querySelector('[data-section-id="trade"]');
     const tradeHeads = trade ? [...trade.querySelectorAll('.cr-goods-head')] : [];
     return {
@@ -105,8 +113,8 @@ function startFrames() {
       ],
       open: [
         ...svcHeads.filter((b) => b.getAttribute('aria-expanded') === 'true').map((b) => `S:${b.getAttribute('aria-label').replace(/, collapse$/, '')}`),
-        ...instHeads.filter((b) => b.textContent.trim().endsWith('▲')).map((b) => `I:${b.querySelector('span').textContent.trim()}`),
-        ...tradeHeads.filter((b) => b.textContent.trim().endsWith('▲')).map((b) => `T:${b.querySelector('.cr-goods-label').textContent.trim()}`),
+        ...instHeads.filter((b) => b.textContent.trim().endsWith('▾')).map((b) => `I:${b.querySelector('span').textContent.trim()}`),
+        ...tradeHeads.filter((b) => b.textContent.trim().endsWith('▾')).map((b) => `T:${b.querySelector('.cr-goods-label').textContent.trim()}`),
       ],
     };
   };
@@ -218,7 +226,7 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
       await page.locator(`${SECTION} [data-section-id="${id}"] .sheet-fold-head`).click();
       await settle(page);
     }
-    const inst = page.locator(`${SECTION} [data-section-id="institutions"] button`).filter({ hasText: /▼$/ });
+    const inst = page.locator(`${SECTION} [data-section-id="institutions"] button`).filter({ hasText: /▴$/ });
     for (const k of [0, 1, 2, 3]) { await inst.nth(k).click(); await settle(page); }
     const svc = page.locator(`${SECTION} [data-section-id="services"] button[aria-label$=" services, expand"]`);
     for (const k of [0, 1, 2, 3]) { await svc.nth(k).click(); await settle(page); }
@@ -248,18 +256,16 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
       'in every frame while a text stands, each group opened by hand that it draws stands open').toEqual([]);
   });
 
-  // SITE-PAGE CREATE T, cure (e) (E-42 point 3 (e)): WHAT MATCHES IS IN THE WINDOW. After a key's paint, where a fold
-  // shows a match and no row that matches stands in the window, the page moves so that the head of the first fold that
-  // shows a match stands just under the held field; never while a matching row stands in the window, never twice for
-  // one key, never in the key's own frame. Read from three depths of Available Services' open list (every house
-  // expanded); "temple" leaves no match in the window there before the cure (three houses of Available Services, about
-  // a thousand pixels above it).
+  // SITE-PAGE CREATE T, cure (e) (E-42 point 3 (e)): WHAT MATCHES IS IN THE WINDOW, read from three depths of Available
+  // Services' open list (every house expanded). RE-AIMED (CURES BROWSER 2, the chair's ruling of 19:28 UTC on 2026-12-18,
+  // (a)): once the text stands a matching row stands whole in the window, with no press and no scroll of the maker's; the
+  // arm of the page's own move is retired by that ruling (the head of this file).
   test('(4) what matches is in the window: typed from three depths of a long open list, and never moved where a match stands in it', async ({ page }) => {
     const TEXT = 'temple';
     await openDesigner(page);
     await page.locator(`${SECTION} [data-section-id="services"] .sheet-fold-head`).click();
     await settle(page);
-    await page.locator(`${SECTION} [data-section-id="services"]`).getByRole('button', { name: /Expand All/ }).first().click();
+    await page.locator(`${SECTION} [data-section-id="services"]`).getByRole('button', { name: /Expand all/ }).first().click();
     await settle(page);
     const field = page.getByRole('textbox', { name: FIELD });
     const span = await page.evaluate((sel) => {
@@ -271,9 +277,11 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
     const windowNow = () => page.evaluate(() => {
       const sec = document.querySelector('section[aria-labelledby="cr-constraints"]');
       const fieldBottom = sec.querySelector('.cr-search').getBoundingClientRect().bottom;
+      // a matching row WHOLE in the window: below the held field's foot and above the window's (under a text every row a
+      // panel draws is a match)
       const inView = [...sec.querySelectorAll('.cr-folds .sheet-fold-body [role="button"]')].filter((row) => {
         const r = row.getBoundingClientRect();
-        return r.height > 0 && r.bottom > fieldBottom && r.top < innerHeight;
+        return r.height > 0 && r.top >= fieldBottom - 0.5 && r.bottom <= innerHeight + 0.5;
       }).length;
       const folds = ['institutions', 'services', 'trade'].map((id) => {
         const head = sec.querySelector(`[data-section-id="${id}"] .sheet-fold-head`);
@@ -326,12 +334,8 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
       expect(frames[frames.length - 1].v).toBe(TEXT);
       expect(keyFrameMoves(frames, moves), `from ${depth}: never in a key's own frame`).toEqual([]);
       expect(moves.filter((m, k) => moves.findIndex((o) => o.v === m.v) !== k), `from ${depth}: never twice for one key`).toEqual([]);
-      expect(seen.inView, `from ${depth}: once the text stands, a matching row stands in the window`).toBeGreaterThan(0);
+      expect(seen.inView, `from ${depth}: once the text stands, a matching row stands whole in the window`).toBeGreaterThan(0);
       expect(seen.folds.find((f) => f.shows)?.id, `from ${depth}: the first fold that shows a match`).toBe('services');
-      expect(moves.length, `from ${depth}: the page moved`).toBeGreaterThan(0);
-      // each move brings the head of the first fold that then shows a match just under the held field
-      expect(moves.filter((m) => !m.head || m.fold !== m.firstShowing || m.under < 0 || m.under > 16),
-        `from ${depth}: each move brings the first showing fold's head just under the held field`).toEqual([]);
       await clearField(page);
     }
     // at the section's top, a match stands in the window from the first key on: the page never moves

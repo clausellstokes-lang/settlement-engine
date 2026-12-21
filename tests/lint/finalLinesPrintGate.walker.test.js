@@ -154,6 +154,7 @@ const audienceOf = (span) => {
     'src/domain/crisis/crisisHooks.js': [3, 'the one reader (`crisisHookFor`) re-answering the stored hook'],
     'src/components/compendium/CatalogTabs.jsx': [3, 'a catalogue stress definition (the compendium: its search and its card, no town)'],
     'src/domain/stressorPicker.js': [1, 'a catalogue stress definition (the generator\'s picker, no town)'],
+    'src/domain/townEdit/crisisChoices.js': [1, 'a catalogue stress definition read for a maker\'s pick list and its search (the town editor\'s "Add a crisis" page; no town\'s stored entry; the chair\'s ruling of 2026-12-20, row 4)'],
   };
   it('ARM 4 (S-E-3-a): a stress entry\'s crisis hook is read only by the one reader and the catalogue', () => {
     /** @type {Record<string, number>} */ const live = {};

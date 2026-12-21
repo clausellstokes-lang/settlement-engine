@@ -248,14 +248,18 @@ describe('the dossier search bar: mount, results in the body, keyboard path, aud
     const field = await findByRole('searchbox', { name: 'Search this dossier' }, { timeout: 15000 });
     fireEvent.change(field, { target: { value: 'Odo Penn' } });
     const exact = await findByRole('region', { name: 'Search results for Odo Penn' }, { timeout: 15000 });
+    // RE-AIMED TO THE FOLD'S STATE (the owner's word of about 02:08 UTC on 2026-12-20: a result is drawn as its page draws it,
+    // and the page's entry is a fold, which keeps its words in the page when shut; the twenty-fourth chair's ruling S0b):
+    // for the exact name the entry's fold is open and the line stands inside it; for a part of a name the fold is shut.
     const people = within(exact.querySelector('[data-testid="search-group-npcs"]'));
-    expect(people.getByText('Odo keeps the tally sticks.')).toBeTruthy();
-    // A fresh partial query (the reader cleared the field): the card keeps its tab's collapsed shape.
+    const line = people.getByText('Odo keeps the tally sticks.');
+    expect(line.closest('details.lk-fold')?.open, 'the exact name: the fold open, the line inside it').toBe(true);
+    // A fresh partial query (the reader cleared the field): the entry lands shut, as on its page.
     fireEvent.keyDown(field, { key: 'Escape' });
     await waitFor(() => expect(field.value).toBe(''));
     fireEvent.change(field, { target: { value: 'Odo' } });
     const partial = await findByRole('region', { name: 'Search results for Odo' }, { timeout: 15000 });
-    expect(within(partial).queryByText('Odo keeps the tally sticks.')).toBeNull();
+    expect(within(partial).getByText('Odo keeps the tally sticks.').closest('details.lk-fold')?.open, 'a part of the name: the fold shut').toBe(false);
   });
 
   test('Enter opens the best result\'s owning tab and ends the search; a group header opens its tab', async () => {
@@ -285,7 +289,9 @@ describe('the dossier search bar: mount, results in the body, keyboard path, aud
     fireEvent.change(field, { target: { value: 'Mara Voss' } });
     const results = await findByRole('region', { name: 'Search results for Mara Voss' }, { timeout: 15000 });
     const card = results.querySelector('[data-search-object="npc"]');
-    fireEvent.click(within(card).getAllByRole('button')[0]); // open the person's card
+    // RE-AIMED (SEARCH 3, (SB2); the owner's word of about 02:08 UTC on 2026-12-20): a found person is the People page's own
+    // entry, a fold; it is opened by its fold, as the old card was by its button.
+    card.querySelectorAll('details').forEach((d) => { d.open = true; }); // open the person's card
     expect(card.textContent).toMatch(/Reeve/);
     // anchored: the line above proves the opened card's live text is read, so the absent secret cannot be vacuous
     expect(container.textContent).not.toMatch(/tithe ledger/);
@@ -295,5 +301,48 @@ describe('the dossier search bar: mount, results in the body, keyboard path, aud
     fireEvent.change(field, { target: { value: 'tithe ledger' } });
     const none = await findByRole('region', { name: 'Search results for tithe ledger' }, { timeout: 15000 });
     expect(none.textContent).toBe('Nothing in this dossier matches "tithe ledger".');
+  });
+});
+
+/**
+ * A SHARED PAGE SHOWS NO "NOTES" (GALLERY VISITOR 1; the twenty-first chair's order of 09:35 UTC on 2026-12-16): on a shared page
+ * (read only, no save: the Gallery's page and the private link's alike) the "Notes" tab is not shown; "Chronicle" stands in its
+ * place only while the chronicle has entries, holding what the Chronicle shows; the owner's own page keeps "Notes".
+ */
+describe('a shared page: no "Notes"; "Chronicle" only with entries', () => {
+  afterEach(cleanup);
+  const TOWN = { id: 's-shared', name: 'Ashford', tier: 'town', population: 900, npcs: [], institutions: [] };
+  const ENTRY = { id: 'evt-1', appliedAt: '2026-02-03T00:00:00Z', narrativeSummary: 'A tremor damaged the granary.', event: { id: 'evt-1', type: 'natural_disaster', cause: 'world_event' } };
+  const groupsOf = (container) => [...container.querySelectorAll('[role="tablist"][aria-label="Dossier sections"] [role="tab"]')].map((t) => t.textContent);
+
+  test('a shared page with no chronicle: neither "Notes" nor "Chronicle"', async () => {
+    const { default: OutputContainer } = await import('../../src/components/OutputContainer.jsx');
+    for (const playerView of [true, false]) {
+      const { container, findByRole } = render(<OutputContainer settlement={TOWN} readOnly playerView={playerView} publicChronicle={[]} />);
+      await findByRole('searchbox', { name: 'Search this dossier' }, { timeout: 15000 });
+      const groups = groupsOf(container);
+      expect(groups.slice(0, 3)).toEqual(['Summary', 'Systems', 'World']);
+      expect(groups).not.toContain('Notes'); // anchored: the strip's first three are asserted on the line above
+      expect(groups).not.toContain('Chronicle'); // anchored: the strip's first three are asserted above
+      cleanup();
+    }
+  });
+
+  test('a shared page with a chronicle: "Chronicle" in Notes\' place, holding the Chronicle', async () => {
+    const { default: OutputContainer } = await import('../../src/components/OutputContainer.jsx');
+    const { container, findByRole } = render(<OutputContainer settlement={TOWN} readOnly playerView publicChronicle={[ENTRY]} />);
+    await findByRole('searchbox', { name: 'Search this dossier' }, { timeout: 15000 });
+    expect(groupsOf(container)).toEqual(['Summary', 'Systems', 'World', 'Chronicle']);
+    fireEvent.click(container.querySelector('#sf-group-chronicle'));
+    await waitFor(() => expect(container.querySelector('#sf-panel-chronicle')).toBeTruthy());
+    expect(container.querySelector('#sf-panel-chronicle').textContent).toContain('A tremor damaged the granary.');
+  });
+
+  test('the owner\'s own page keeps "Notes"', async () => {
+    const { default: OutputContainer } = await import('../../src/components/OutputContainer.jsx');
+    const { container, findByRole } = render(<OutputContainer settlement={TOWN} readOnly saveId="save-1" />);
+    await findByRole('searchbox', { name: 'Search this dossier' }, { timeout: 15000 });
+    expect(groupsOf(container)).toContain('Notes');
+    expect(groupsOf(container)).not.toContain('Chronicle'); // anchored: "Notes" is asserted present on the line above
   });
 });

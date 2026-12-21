@@ -25,6 +25,7 @@ vi.mock('../../src/components/AnonTierTeaser.jsx', () => ({ default: () => null 
 
 // Anon cap helper — signed-in never hits it, but the module is imported.
 vi.mock('../../src/lib/anonGenCounter.js', () => ({
+  DEFAULT_DAILY_FULL_CAP: 1, // the counter's own cap, read by the hero's free line since CURES LOOK 3, unit (27)
   anonAtCap: () => false,
   anonFullRemaining: () => 1,
   anonRerollRemaining: () => 2,
@@ -114,7 +115,7 @@ describe('HomeHero — instant generation preserves the (null) instant origin', 
     const button = screen.getByRole('button', { name: /forge a /i });
     fireEvent.click(button);
 
-    expect((await screen.findByRole('alert')).textContent).toMatch(/forge stalled/i);
+    expect((await screen.findByRole('alert')).textContent).toMatch(/The settlement could not be forged\. Try again\./);
     expect(button.disabled).toBe(false);
     expect(Funnel.anonGenerationCompleted).not.toHaveBeenCalled();
     consoleError.mockRestore();

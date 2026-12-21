@@ -38,6 +38,7 @@ vi.mock('../../src/lib/flags.js', () => ({
 
 // Anon daily-cap helper — never at cap in the test.
 vi.mock('../../src/lib/anonGenCounter.js', () => ({
+  DEFAULT_DAILY_FULL_CAP: 1, // the counter's own cap, read by the hero's free line since CURES LOOK 3, unit (27)
   anonAtCap: vi.fn(() => false),
 }));
 
@@ -52,8 +53,10 @@ vi.mock('../../src/lib/saves.js', () => ({
 // Stub HomeHero — it drags in WelcomeBackCard / AnonTierTeaser and a
 // pile of its own store selectors. The extraction under test is the four
 // generate/* sub-components, so keep the empty-state surface focused.
+// The stub draws what the screen hands the hero to stand beside its forge (`beside`: "Designer mode", unit (26) of
+// CURES LOOK B 1, the owner's order of 2026-12-16), so the way to the form is still drawn here.
 vi.mock('../../src/components/HomeHero.jsx', () => ({
-  default: () => null,
+  default: ({ beside = null }) => beside,
 }));
 
 // Store mock. A mutable singleton drives every selector; subscribe and
@@ -94,7 +97,7 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 describe('GenerateWizard — decomposition smoke', () => {
-  test('mounts without throwing and renders the mode selector', async () => {
+  test('mounts without throwing and renders the way to the form', async () => {
     const GenerateWizard = (await import('../../src/components/GenerateWizard.jsx')).default;
     const { container } = render(
       <GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />
@@ -104,10 +107,11 @@ describe('GenerateWizard — decomposition smoke', () => {
     expect(document.body).toBeTruthy();
     expect(container.firstChild).not.toBeNull();
 
-    // The empty-state (signed-in) branch renders the extracted ModeSelector.
-    // Pinning its stable card labels means a broken extraction (e.g. a wrong
-    // relative import in generate/ModeSelector.jsx) surfaces here.
-    expect(await screen.findByText('Basic')).toBeTruthy();
-    expect(await screen.findByText('Advanced')).toBeTruthy();
+    // The empty-state (signed-in) branch renders WizardEmptyState. Pinning its
+    // one control means a broken extraction (e.g. a wrong relative import in
+    // generate/WizardEmptyState.jsx) surfaces here.
+    // The first screen's one way to the form (SITE-PAGE CREATE FIRST 6, the owner's word of 2026-12-09: the two
+    // mode buttons became one; the form's own switch chooses Basic or Advanced).
+    expect(await screen.findByRole('button', { name: 'Designer mode' })).toBeTruthy();
   });
 });

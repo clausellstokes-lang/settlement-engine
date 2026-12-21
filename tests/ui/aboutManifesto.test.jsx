@@ -18,11 +18,18 @@
  */
 
 import { describe, it, expect, afterEach, vi } from 'vitest';
+// RE-AIMED (CURES AFTER 16, (32b); the chair's ruling of 14:43 UTC on 2026-12-19): the mechanism band's paragraph that names the
+// Compendium's Operations, its count and its link is drawn only while the Compendium draws that section
+// (lib/compendiumOperationsGate.js compendiumOperationsShown), hidden as the build stands; its HIDDEN branch is held by
+// tests/ui/compendiumOperationsHidden.test.jsx. This file reads the section drawn (the switch set on before the modules load);
+// every assertion is as it was.
+vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
 import { render, cleanup, fireEvent, waitFor } from '@testing-library/react';
 import { fixture as landingFixture } from '../../src/components/home/landingFixture.js';
-import { GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js';
+import { FORK_PRIORITIES_ROLLED, GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js';
 
 import { COMPENDIUM_DATA as CD } from '../../src/domain/compendium/generated/compendiumData.generated.js';
+import { shownOperations } from '../../src/lib/underDevelopmentOperations.js';
 
 afterEach(cleanup);
 
@@ -41,28 +48,33 @@ describe('About manifesto — the trust page', () => {
     const { container } = render(<AboutPage />);
     const text = container.textContent;
     // The hero headline now renders through the shared PageHeader (design §2/§3).
-    expect(text).toContain('A settlement that remembers what your players did to it.');
+    // RE-AIMED (the strict pass, unit H, row 4): the title says what is true of the product as it stands.
+    expect(text).toContain('A settlement where every fact has a cause.');
     // RULED-4 (1.2): About's covenant band goes; its facts join the tick's band, and the
     // page names no covenant. (P36's one-name pin held the band's heading until then.)
-    expect(text).toContain('operations the engine can perform, each with its class and whether it can be undone.');
+    expect(text).toContain(', each with its class and whether it can be undone.');
     expect(text).not.toMatch(/covenant/i);  // anchored: the registry's fact, moved from the band, is asserted present just above
-    // RULED-6 (C6 narrowed): the map's fact, said of the town map alone.
-    expect(text).toContain('The town map is drawn from the same settlement as the dossier.');
+    // RULED-6 (C6 narrowed); RE-AIMED (the strict pass, unit H, row 30): the map's fact said once, by the loop.
+    expect(text).toContain('the dossier draws the maps');
+    // anchored: the map's fact in its narrowed words is asserted present on the line above
+    expect(text).not.toContain('The town map is drawn from the same settlement as the dossier.');
     expect(text).not.toContain('Every map renders');  // anchored: the narrowed line is asserted present just above
-    expect(text.toLowerCase()).toContain('one tick, in dependency order');
+    expect(text).toContain('How a settlement is forged');
     // RULED-2 AI-e/AI-h (2026-12-06): the eyebrow's words became the band's heading.
     expect(text).toContain('Where the AI fits');
     expect(text).not.toContain('Caged by mechanism');  // anchored: the band's new heading is asserted present just above
-    expect(text).toContain('Examine it thoroughly');
+    expect(text).toContain('Check every cause');
   });
 
-  it('the AI boundary is told as the read / propose / write architecture', async () => {
+  // RE-AIMED (the strict pass, unit H, rows 41 to 43, ruled by the chair).
+  it('the AI band says what the AI does, and no more', async () => {
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { container } = render(<AboutPage />);
-    const text = container.textContent.toLowerCase();
-    expect(text).toContain('reads');
-    expect(text).toContain('proposes');
-    expect(text).toContain('writes');
+    const text = container.textContent;
+    expect(text).toContain('AI writes the narration. You can remove it at any time.');
+    expect(text).toContain('The Surveyor answers from the settlement’s own facts.');
+    expect(text).toContain('The AI writes from the settlement’s own dossier.');
+    expect(text).not.toContain('proposes');  // anchored: the band's three lines are asserted present just above
     // Links to the op registry as the proof surface.
     const opLink = [...container.querySelectorAll('a')].some((a) => a.getAttribute('href') === '/compendium?tab=operations');
     expect(opLink, 'About must link to the operation registry').toBe(true);
@@ -74,9 +86,11 @@ describe('About manifesto — the trust page', () => {
     const text = container.textContent;
     // The causal-variable count (16), the pressure count (9), and the op count (164)
     // must each match the generated artifact — proving they came from source.
+    // The op count is the operations that print: while a door is shut its operations do not print in the counts that
+    // name them (N-122 point 5 (b), lib/underDevelopmentOperations.js), so it is read through the same filter.
     expect(text).toContain(String(CD.causal.variableCount));
     expect(text).toContain(String(CD.pressures.count));
-    expect(text).toContain(String(CD.operations.count));
+    expect(text).toContain(String(shownOperations(CD.operations.entries).length));
     // The demo world is the frozen landing fixture's town, by construction.
     expect(text).toContain(CD.meta.demoWorld.name);
     // Point 129: the seed is shown to no one, the product's own fixture seed included.
@@ -88,7 +102,7 @@ describe('About manifesto — the trust page', () => {
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { container } = render(<AboutPage />);
     const close = container.querySelector('#examine-it').textContent.replace(/\s+/g, ' ');
-    expect(close).toContain('tell us what you were looking at');
+    expect(close).toContain('send what you were looking at through Feedback & support');
     expect(close).not.toMatch(/\bseed\b/i);  // anchored: the decided words are asserted present in the same text just above
   });
 
@@ -104,7 +118,9 @@ describe('About manifesto — the trust page', () => {
 // handed the identical town rather than a Town clamp or a floor refusal; the lane half of
 // the pin (the fixture's own config reaching the engine) lives in tests/ui/anonPreGenLocked.
 describe('About: the exact-town replay', () => {
-  it('replays the fixture seed as a curated fork', async () => {
+  // …and says, from the fixture's own recorded mode, that its frozen birth rolled its priorities (the chair's
+  // ruling of 2026-12-14); the town it forges is compared whole in tests/ui/homeLanding.test.jsx.
+  it('replays the fixture seed as a curated fork, with its birth\'s recorded mode', async () => {
     const generateSettlement = vi.fn(async () => null);
     Object.assign(storeState, {
       generateSettlement, updateConfig: vi.fn(), setWizardMode: vi.fn(),
@@ -112,8 +128,9 @@ describe('About: the exact-town replay', () => {
     });
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { getByRole } = render(<AboutPage />);
-    fireEvent.click(getByRole('button', { name: 'Forge this exact town' }));
+    fireEvent.click(getByRole('button', { name: 'Forge this exact settlement' }));
     await waitFor(() => expect(generateSettlement).toHaveBeenCalledTimes(1));
-    expect(generateSettlement).toHaveBeenCalledWith(landingFixture.seed, { intent: GENERATION_INTENT_SAMPLE_FORK });
+    expect(landingFixture.forge.randomSliderMode, 'the frozen birth rolled its priorities').toBe(true);
+    expect(generateSettlement).toHaveBeenCalledWith(landingFixture.seed, { intent: GENERATION_INTENT_SAMPLE_FORK, forkPriorities: FORK_PRIORITIES_ROLLED });
   });
 });

@@ -42,6 +42,13 @@
  * the floor yields for those references and nowhere else. A card delta on any
  * other house (and on every other kind) still reads as its depth, never the card.
  *
+ * ── THE SECOND EXCEPTION TO THE EXISTENCE FLOOR (the owner's word of 2026-12-14, N-121 point 1 (a)) ──
+ * A TIE OF DEBT OR OF LEVERAGE may be hidden WHOLE, and is BY DEFAULT: for that class only (`isHideableTie`),
+ * `card:relationship:<id>` is admitted (`isHideable(address, settlement)` checks the data; `applyVeil` re-checks it).
+ * Hiding it removes the tie, and the relationship the page leads with where the lead is that tie. EVERY TIE'S LINE OF
+ * TENSION is hidden by default (`class:relationship:tension`). Each comes back whole when the maker lifts it, tie by
+ * tie. A card delta on any other tie still reads as its depth, never the card.
+ *
  * ── THE VEIL ONLY REMOVES (X-21 (d)) ────────────────────────────────────────────────
  * `applyVeil` takes an ALREADY-PROJECTED public settlement (toPublicSafe's output) and
  * only deletes from it. It never reads a source record, so no veil entry, delta or
@@ -269,8 +276,7 @@ function cardsOf(s, kind) {
     if (star === path.length - 1) { out.push(...bucketsAt(s, path.slice(0, star)).flat()); continue; }
     for (const owner of listAt(s, path.slice(0, star))) out.push(...listAt(owner, path.slice(star + 1)));
   }
-  return out;
-}
+  return out; }
 
 /**
  * The record lists held under a record's keys (the defence profile's buckets).
@@ -310,8 +316,7 @@ function dropHookKeys(v) {
     if (HOOK_KEY_RE.test(k)) continue;
     out[k] = dropHookKeys(c);
   }
-  return out;
-}
+  return out; }
 
 /** @param {Rec} s @param {string} key @returns {Rec|null} */
 function recAt(s, key) {
@@ -421,8 +426,7 @@ export function parseVeilAddress(address) {
     if (k <= 0 || k === tail.length - 1) return null;
     return { type: 'field', kind, id: tail.slice(0, k), field: tail.slice(k + 1) };
   }
-  return null;
-}
+  return null; }
 
 /**
  * May this address enter the hidden set? Groupings must be registered; card addresses
@@ -448,6 +452,7 @@ export function isHideable(address, settlement) {
     return true;
   }
   if (p.type === 'card') {
+    if (p.kind === 'relationship') return settlement === undefined || cardsOf(isRec(settlement) ? settlement : {}, 'relationship').some(t => CARD_KINDS.relationship.idOf(t) === p.id && isHideableTie(t)); // N-121 (1)(a)
     if (p.kind !== 'institution') return false;
     if (settlement === undefined) return true;
     const s = isRec(settlement) ? settlement : {};
@@ -455,6 +460,12 @@ export function isHideable(address, settlement) {
   }
   return typeof address === 'string' && Object.prototype.hasOwnProperty.call(GROUPING_REMOVERS, address);
 }
+
+/**
+ * THE SECOND EXCEPTION TO THE EXISTENCE FLOOR (N-121 point 1 (a)): a tie of debt or of leverage.
+ * @param {unknown} tie @returns {boolean}
+ */
+export const isHideableTie = (/** @type {unknown} */ tie) => isRec(tie) && (tie.type === 'debtor_creditor' || tie.type === 'political');
 
 /** @param {string} kind @param {string} id @returns {string[]} */
 function cardDepthAddresses(kind, id) {
@@ -545,6 +556,8 @@ export const DEFAULT_VEIL_RULES = Object.freeze([
       .filter(kind => CARD_KINDS[kind].fields.hooks && cardsOf(s, kind).some(c => c.plotHooks != null))
       .map(kind => `class:${kind}:hooks`),
   },
+  { cls: 'tie-debt-leverage', reason: 'N-121 (1)(a): a tie of debt or of leverage, hidden whole', select: (s) => cardsOf(s, 'relationship').filter(isHideableTie).map(t => `card:relationship:${CARD_KINDS.relationship.idOf(t)}`) },
+  { cls: 'tie-tension', reason: 'N-121 (1)(a): every tie\'s line of tension', select: (s) => (cardsOf(s, 'relationship').some(t => t.tension != null) ? ['class:relationship:tension'] : []) },
 ]);
 
 /**
@@ -600,7 +613,7 @@ export function resolveVeil(defaults, shareDeltas) {
     if (!p) continue;
     // X-21e: an institution card stays a card address (applyVeil checks its class);
     // every other card delta reads as the card's depth.
-    const targets = p.type === 'card' && p.kind !== 'institution' ? cardDepthAddresses(p.kind, p.id) : [delta.address];
+    const targets = p.type === 'card' && p.kind !== 'institution' && p.kind !== 'relationship' ? cardDepthAddresses(p.kind, p.id) : [delta.address];
     for (const t of targets) {
       if (!isHideable(t)) continue;
       const isField = t.startsWith('field:');
@@ -669,6 +682,8 @@ export function applyVeil(publicSettlement, veil) {
     .filter(a => isHideable(a)));
   /** @type {Set<string>} institution ids named by a card address (X-21e) */
   const cardHides = new Set();
+  /** @type {Set<string>} tie ids named by a card address (N-121 (1)(a)) */
+  const tieHides = new Set();
   /** @type {string[]} */
   const groupings = [];
   /** @type {Map<string, Set<string>>} kind -> fields hidden on every card */
@@ -679,12 +694,11 @@ export function applyVeil(publicSettlement, veil) {
     const p = parseVeilAddress(a);
     if (!p) continue;
     if (p.type === 'tab' || p.type === 'block') { groupings.push(a); continue; }
-    if (p.type === 'card') { cardHides.add(p.id); continue; }
+    if (p.type === 'card') { (p.kind === 'relationship' ? tieHides : cardHides).add(p.id); continue; }
     if (p.type === 'class') {
       if (!classes.has(p.kind)) classes.set(p.kind, new Set());
       /** @type {Set<string>} */ (classes.get(p.kind)).add(p.field);
-      continue;
-    }
+      continue; }
     if (p.type === 'field') {
       if (!fields.has(p.kind)) fields.set(p.kind, new Map());
       const byId = /** @type {Map<string, Set<string>>} */ (fields.get(p.kind));
@@ -721,6 +735,17 @@ export function applyVeil(publicSettlement, veil) {
       if (!byId.has(id)) byId.set(id, new Set());
       for (const f of Object.keys(instKind.fields)) /** @type {Set<string>} */ (byId.get(id)).add(f);
     }
+  }
+
+  // N-121 (1)(a): a card-hidden tie goes whole only when the data puts it in the class; any other tie, its depth.
+  /** @type {Set<Rec>} */
+  const goneTies = new Set();
+  for (const tie of tieHides.size ? cardsOf(s, 'relationship') : []) {
+    const id = CARD_KINDS.relationship.idOf(tie);
+    if (!tieHides.has(id)) continue;
+    if (isHideableTie(tie)) { goneTies.add(tie); continue; }
+    const byId = /** @type {Map<string, Set<string>>} */ (fields.get('relationship') || fields.set('relationship', new Map()).get('relationship'));
+    byId.set(id, new Set([...(byId.get(id) || []), ...Object.keys(CARD_KINDS.relationship.fields)]));
   }
 
   // Virtual institution eyes, read BEFORE any card is touched (ids derive from names).
@@ -797,6 +822,14 @@ export function applyVeil(publicSettlement, veil) {
     }
   }
 
+  // N-121 (1)(a): a tie hidden whole leaves, and the lead where the lead is that tie (its names in order and its kind word)
+  if (goneTies.size) {
+    for (const tie of goneTies) for (const key of Object.values(CARD_KINDS.relationship.fields).flat()) textsOf(tie[key], removedTexts);
+    const lead = recAt(s, 'prominentRelationship');
+    if (lead && str(lead.npc1) && [...goneTies].some(t => str(t.npc1Name) === str(lead.npc1) && str(t.npc2Name) === str(lead.npc2) && str(t.typeName) === str(lead.type))) delete s.prominentRelationship;
+    if (Array.isArray(s.relationships)) s.relationships = s.relationships.filter(t => !goneTies.has(/** @type {Rec} */ (t)));
+  }
+
   // What the record ALSO states of what was just hidden (LL-8, LL-7, LL-11; veilWithheld.js).
   withholdComposedFields(s, removedTexts, VEIL_LIMITS.hiddenTextMin);
   // 6c: a chain a hidden house works (by the product's join) and no shown house works goes too.
@@ -807,7 +840,7 @@ export function applyVeil(publicSettlement, veil) {
   for (const g of groupings) GROUPING_REMOVERS[g](s);
   // THE VEIL ON STRINGS (STYLE-RULINGS-2 B10(a), SW-B7b item 2): a block hidden here drops the
   // rungs the owner's save shipped for it as TEXT, so the owner's later toggle needs no re-save.
-  dropVeiledPublicProse(s, groupings);
+  dropVeiledPublicProse(s, groupings, hiddenHouses);
 
   // VEIL-CURE: a string that names a house hidden whole, in any form the product prints for it, is withheld whole, whatever
   // wrote it (veilWithheld.js :: withholdStringsNamingHiddenHouses); before LL-2, so an edit entry of a withheld field leaves.
@@ -819,8 +852,7 @@ export function applyVeil(publicSettlement, veil) {
 
   markVeiled(s, [...groupings].sort());
   VEILED_HOUSES.set(s, Object.freeze(hiddenHouses.flatMap(h => [str(h.name), str(h.id)]).filter(Boolean)));
-  return s;
-}
+  return s; }
 
 /**
  * Each hideable BLOCK whose display the public prose projection (`data.publicProse`, see
@@ -843,11 +875,12 @@ export const VEILED_PUBLIC_PROSE = Object.freeze({
  * Drop the shipped rungs of every hidden block (in place, on applyVeil's own clone). A rung
  * another site aliased (`{'@': site}`) resolves to null once its target is gone, which is the
  * same text hidden; an alias held BY a hidden rung is dropped with it.
- * @param {Rec} s @param {readonly string[]} groupings
+ * @param {Rec} s @param {readonly string[]} groupings @param {readonly Rec[]} [heldHouses] the houses held back whole ((TW), below)
  */
-function dropVeiledPublicProse(s, groupings) {
+function dropVeiledPublicProse(s, groupings, heldHouses = []) {
   const blocks = recAt(recAt(s, 'publicProse') || {}, 'blocks');
   if (!blocks) return;
+  dropHeldHouseLines(s, blocks, heldHouses, houseFormsOf); // (TW): the page twin, veilHeldHouseLines.js
   for (const g of groupings) {
     for (const [site, keys] of Object.entries(VEILED_PUBLIC_PROSE[g] || {})) {
       if (!(site in blocks)) continue;
@@ -910,8 +943,7 @@ function chronicleTimeOf(e) {
     const at = typeof v === 'string' ? Date.parse(v) : typeof v === 'number' ? v : NaN;
     if (Number.isFinite(at)) return at;
   }
-  return NaN;
-}
+  return NaN; }
 
 /**
  * LL-15 (6n): THE PUBLIC CHRONICLE as the page may print it. The server answers the LIVE event
@@ -1034,8 +1066,7 @@ export function writeShareVeil(memberOverrides, deltas, mode = {}) {
     snapshot: mode.snapshot !== undefined ? mode.snapshot : prior.snapshot,
   });
   out[VEIL_OVERRIDE_KEY] = { v: VEIL_VERSION, deltas: rest, ...next };
-  return out;
-}
+  return out; }
 
 // ── SNAPSHOT OR LIVE (X-24) ─────────────────────────────────────────────────────────
 // SNAPSHOT (the default) freezes the public copy at export, with its time; the reader
@@ -1067,8 +1098,7 @@ export function clampShareMode(raw) {
     try { size = JSON.stringify(raw.snapshot).length; } catch { /* unserialisable: dropped */ }
     if (size <= VEIL_LIMITS.snapshotMaxChars) out.snapshot = raw.snapshot;
   }
-  return out;
-}
+  return out; }
 
 /**
  * Read a share's mode record. `mode` is null for a share exported before X-24 (the reader
@@ -1284,7 +1314,8 @@ export function curateModelFor(publicSettlement, deltas) {
         if (!id || seen.has(id)) return [];
         seen.add(id);
         const name = cardName(card, kind) || id;
-        const whole = kind === 'institution' && isHideableHouse(card) ? eye(`card:institution:${id}`) : null;
+        const whole = kind === 'institution' && isHideableHouse(card) ? eye(`card:institution:${id}`)
+          : kind === 'relationship' && isHideableTie(card) ? eye(`card:relationship:${id}`) : null; // N-121 (1)(a)
         const eyes = Object.keys(k.fields).flatMap((field) => {
           if (GROUPING_OWNED_FIELDS.has(`${kind}:${field}`)) return [];
           const v = valueOf(card, kind, field);
@@ -1294,8 +1325,7 @@ export function curateModelFor(publicSettlement, deltas) {
         });
         if (!whole && !eyes.length) return [];
         return [{ kind, id, name, whole, eyes }];
-      });
-    });
+      }); });
     const switches = sec.switches.filter(([address]) => usable.has(address)).map(([address, label]) => {
       const e = { ...eye(address), label };
       note(e, `${label}: hidden for everyone`);
@@ -1319,12 +1349,26 @@ export function curateModelFor(publicSettlement, deltas) {
  * stored deltas, applied. An unmarked (pre-veil) share is returned unchanged.
  * @param {Rec} publicSettlement  toPublicSafe's output
  * @param {unknown} memberOverrides  the share row's gallery_member_overrides
+ * @param {{ pressed?: boolean, full?: boolean }} [opts] B2: the read's `pressed` and the switch at No (the page's `full`)
  * @returns {Rec}
  */
-export function projectShareVeil(publicSettlement, memberOverrides) {
+export function projectShareVeil(publicSettlement, memberOverrides, { pressed = false, full = false } = {}) {
   const { marked, deltas } = readShareVeil(memberOverrides);
   if (!marked) return withVeilMarksOf(publicSettlement, withoutPowersWants(withPrintedFigures(publicSettlement))); // FIGURES: every share a players' page prints is a share of its rows; JOIN CURES 3: no powers' wants
-  const veiled = applyVeil(publicSettlement, resolveVeil(defaultVeilFor(publicSettlement), deltas)); return withVeilMarksOf(veiled, withoutPowersWants(withPrintedFigures(veiled)));
+  // B2 (EDIT MODE 10): on a copy pressed under the new rules with the switch at No, the default rows that hold back what the switch
+  // governs give way (isSwitchGovernedDefault); every other default row stands; a written hide still hides. Else, as it stands.
+  const defaults = pressed && full ? defaultVeilFor(publicSettlement).filter((d) => !isSwitchGovernedDefault(d.address)) : defaultVeilFor(publicSettlement);
+  const veiled = applyVeil(publicSettlement, resolveVeil(defaults, deltas)); return withVeilMarksOf(veiled, withoutPowersWants(withPrintedFigures(veiled)));
+}
+
+/**
+ * B2 (EDIT MODE 10): the default rows that hold back what the secrets switch governs, and no other: people's secrets
+ * (`class:npc:secret`), their corruption (`class:npc:corruption`), the hooks of every kind (`class:<kind>:hooks`) and the plot
+ * hooks' tab (`tab:plot_hooks`). @param {string} address @returns {boolean}
+ */
+export function isSwitchGovernedDefault(address) {
+  return address === 'class:npc:secret' || address === 'class:npc:corruption' || address === 'tab:plot_hooks'
+    || /^class:[a-z]+:hooks$/.test(String(address));
 }
 import { withPrintedFigures } from './printedFigures.js'; // FIGURES: the players' projection's end; at the end, so no cited line moves
 
@@ -1339,10 +1383,10 @@ function withVeilMarksOf(from, to) {
   if (groupings) VEILED_GROUPINGS.set(to, groupings);
   const houses = VEILED_HOUSES.get(from);
   if (houses) VEILED_HOUSES.set(to, houses);
-  return to;
-}
+  return to; }
 import { withholdStringsNamingHiddenHouses } from './veilWithheld.js'; // VEIL-CURE: at the end, so no cited line moves
 import { institutionHouseLabel } from './institutionDisplayName.js'; import { houseNameFormsOf } from './churchLinesElsewhere.js'; // VEIL-CURE, likewise; THE DOOR'S GUARANTEE
+import { dropHeldHouseLines } from './veilHeldHouseLines.js'; // (TW): at the end, so no cited line moves
 
 /**
  * VEIL-CURE: every form the product prints for a house: its stored name, its label (the display seam), and the label the

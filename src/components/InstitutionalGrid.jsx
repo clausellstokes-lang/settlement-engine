@@ -75,7 +75,7 @@ function OutOfTierSection({ category, institutions, tier, toggles, onToggle, for
           textAlign: 'left', fontWeight: 400, marginBottom: open ? 4 : 0,
         }}
       >
-        <span style={{ fontSize: FS.xxs, color: MUTED }}>▸</span>
+        <span style={{ fontSize: FS.xxs, color: MUTED }}>•</span>
         <span style={{ fontSize: FS.xxs, fontWeight: 700, color: MUTED, flex: 1,
           textTransform: 'uppercase', letterSpacing: '0.05em' }}>
           Other-tier options ({instCount})
@@ -88,7 +88,7 @@ function OutOfTierSection({ category, institutions, tier, toggles, onToggle, for
           </span>
         )}
         <span style={{ fontSize: FS.micro, color: MUTED, fontStyle: 'italic' }}>
-          {open ? '▲ hide' : '▼ show'}
+          {open ? '▾ hide' : '▴ show'}
         </span>
       </Button>
 
@@ -96,7 +96,7 @@ function OutOfTierSection({ category, institutions, tier, toggles, onToggle, for
         <div style={{ paddingLeft: 8, display: 'flex', flexDirection: 'column', gap: 3 }}>
           <div style={{ fontSize: FS.xxs, color: MUTED, fontStyle: 'italic', marginBottom: 4, padding: '2px 6px',
             background: swatch['#FAF8F4'], border: `1px solid ${swatch['#E8DCC8']}` }}>
-            These institutions are excluded by default. Click to force-include. Contradictions will appear in the Viability tab.
+            Excluded at this size.
           </div>
           {Object.entries(institutions).sort(([a],[b])=>a.localeCompare(b)).map(([name, instDef]) => {
             const st = getOutToggleState(name);
@@ -187,9 +187,9 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
   // (createForms.css); its state told by its word AND its weight (forced, cross-tier:
   // heavy) or its strike (excluded, overridden), never by a stripe, a hue or a ground.
   // "Required" is told by its word, as a service's "Allow" is.
-  const labelText = reqOverridden                  ? '✕ Overridden'
+  const labelText = reqOverridden                  ? '✕ Required, excluded'
     : def.required && !reqOverridden               ? 'Required'
-    : req && isOutOfTier                           ? 'Cross-tier'
+    : req && isOutOfTier                           ? 'From another size'
     : req                                          ? 'Forced'
     : isExcluded                                   ? 'Excluded'
     : null;
@@ -234,10 +234,10 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
       onFocus={(e) => { e.currentTarget.style.outline = `2px solid ${gold}`; e.currentTarget.style.outlineOffset = '2px'; }}
       onBlur={(e) => { e.currentTarget.style.outline = 'none'; }}
       title={
-        reqOverridden           ? 'Force-excluded. Click to restore'
-        : isOutOfTier && !req   ? `Out-of-tier (${def.nativeTier || 'other'} tier). Click to force include`
-        : isOutOfTier && req    ? 'Cross-tier forced. Click to remove'
-        : def.required          ? 'Required. Click to force-exclude'
+        reqOverridden           ? 'Excluded. Press to allow'
+        : isOutOfTier && !req   ? 'From another size'
+        : isOutOfTier && req    ? 'Forced from another size'
+        : def.required          ? 'Required. Press to exclude'
         : def.desc
       }
     >
@@ -250,7 +250,7 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
             </span>
           )}
           {def.exclusiveGroup && !def.required && (
-            <span className="cr-good-meta">excl.</span>
+            <span className="cr-good-meta">one of a set</span>
           )}
           {/* the word stands on the name's line, at its right, before the description, as the card printed it */}
           {labelText && <span className="cr-good-state">{labelText}</span>}
@@ -310,13 +310,13 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
           aria-expanded, never by a ground. */}
       <Button variant="ghost" fullWidth aria-expanded={!isCollapsed} onClick={onHeader} style={GROUP_HEAD}>
         <span className="cr-goods-title">
-          <span className="cr-group-name">{category}</span>
+          <span className="cr-group-name">{printedGroupingOf(category)}</span>
         </span>
         {forceCount > 0 && <span className="cr-goods-strong">{forceCount} forced</span>}
         {excludeCount > 0 && <span className="cr-goods-strong">{excludeCount} excluded</span>}
-        {overrideCount > 0 && <span className="cr-goods-strong">{overrideCount} req. overridden</span>}
+        {overrideCount > 0 && <span className="cr-goods-strong">{overrideCount} required but excluded</span>}
         <span>{Object.keys(institutions).length - forceCount - excludeCount} allowed</span>
-        <span>{isCollapsed ? '▼' : '▲'}</span>
+        <span>{isCollapsed ? '▴' : '▾'}</span>
       </Button>
 
       {!isCollapsed && (
@@ -344,12 +344,6 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
     </div>
   );
 }
-
-/**
- * FORCED-A (3): the one line of help beside the institution picker, where a user forces a house. A NEW WORDING under the
- * owner's veto. Below it, the notes the configuration alone decides for a required house (`forcedHouseNotes.js`).
- */
-export const FORCED_HOUSE_HELP = "A house you require is placed as asked, unless the world's rules refuse it. The town's other text may not mention it, a house forced below its usual size keeps its own description, and two houses that normally exclude each other both stay.";
 
 export default function InstitutionalGrid({ query = '' } = {}) {
   const tier = useStore(selectTierForGrid);
@@ -420,7 +414,7 @@ export default function InstitutionalGrid({ query = '' } = {}) {
   );
 
   if (!catalog || categories.length === 0) {
-    return <div style={{ padding: 16, color: body, fontSize: FS.sm }}>No catalog for this tier.</div>;
+    return <div style={{ padding: 16, color: body, fontSize: FS.sm }}>No institutions at this size.</div>;
   }
 
   return (
@@ -440,11 +434,8 @@ export default function InstitutionalGrid({ query = '' } = {}) {
         tier={tier}
       />
 
-      {/* FORCED-A (3), the chair's ruling of 2026-12-05: what a force does and does not promise, beside the control that
-          forces a house (a NEW WORDING under the owner's veto) */}
-      <div data-testid="institutions-force-help" className="sg-help-line">
-        {FORCED_HOUSE_HELP}
-      </div>
+      {/* FORCED-A (3)'s line, what a force does and does not promise, stands in the Guide's institutions section (the
+          nineteenth chair's row D13, N-96 point 6 ruling (n)). Below: the notes the configuration alone decides. */}
       {forcedNotes.length > 0 && (
         <div data-testid="institutions-force-notes" className="sg-help-line">
           {forcedNotes.map((n) => <div key={n.name}>{n.line}</div>)}
@@ -539,3 +530,4 @@ export function useInstitutionsMatchCount(query, filterMode = 'all') {
   return useMemo(() => Object.values(institutionsMatching(filterCatalogForMagic(catalog || {}, config), query, filterMode, toggles, tier))
     .reduce((n, insts) => n + Object.keys(insts).length, 0), [catalog, config, query, filterMode, toggles, tier]);
 }
+import { printedGroupingOf } from '../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay

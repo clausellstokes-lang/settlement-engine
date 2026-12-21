@@ -22,6 +22,33 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { toPublicSafe, galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { galleryPayloadFor, clampHeldSnapshot, writeShareVeil, readShareMode } from '../../src/domain/display/galleryVeil.js';
 import { EDITABLE_FIELDS, applyUserEdit } from '../../src/domain/userEdits.js';
+import { veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
+// 217 (17), part B: the default set's rows leave a served frozen copy as the page withholds them
+const veiledHeld = (ov, stored) => { const o = JSON.parse(JSON.stringify(ov)); if (o?.$veil?.snapshot) o.$veil.snapshot = veilFieldsOf(o.$veil.snapshot, null, stored, true); return o; };
+
+// RE-AIMED (B) (EDIT MODE 15): the lines (B) takes from the two towns' frozen copies, each by the held row it serves (the blocks of the
+// default set; in the city, its four houses of crime by their cards, with what the cut takes for them)
+const LL_HELD_HOUSES = { 'll-a': [], 'll-b': ['Multiple criminal factions', 'Front businesses', 'Rookery', 'Black market'] };
+const lessHeldByB = (ov, seed) => {
+  const o = JSON.parse(JSON.stringify(ov));
+  const s = o.$veil.snapshot;
+  const sp = s.economicState.safetyProfile;
+  delete sp.crimeTypes; delete sp.criminalInstitutions; // block:defense.criminalStructure
+  delete sp.blackMarketCapture; // block:power.criminalUnderside
+  delete s.availableServices.criminal; // block:services.criminal
+  delete s.coherenceNotes; delete s.structuralSuggestions; delete s.structuralViolations; // the housekeeping blocks
+  const held = LL_HELD_HOUSES[seed];
+  if (held.length) { // card:institution rows of the criminal houses, and their consequences
+    s.institutions = s.institutions.filter((h) => !held.includes(h.name));
+    for (const inst of [s.economicState.compound.inst, sp.compound.inst]) {
+      inst.names = inst.names.filter((n) => !held.map((x) => x.toLowerCase()).includes(n));
+      inst.hasGangInfra = false; inst.hasBlackMarket = false; inst.hasCriminalInst = false;
+    }
+    s.economicState.activeChains = s.economicState.activeChains.filter((c) => c.chainId !== 'black_market');
+    for (const [cat, rows] of Object.entries(s.availableServices)) s.availableServices[cat] = rows.filter((r) => !held.includes(r.institution)); // the houses' services
+  }
+  return o;
+};
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 const CURE = join(MIGRATIONS_DIR, '204_bare_user_edit_ledgers_public.sql');
@@ -79,6 +106,19 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
       values ($1, 'T', 'town', $2::jsonb, true, $3, $4, $5::jsonb)`, [uid, JSON.stringify(data), slug, shareDm, JSON.stringify(overrides)]);
   }
   const dossier = (slug) => asAnon(async () => (await q('select data, gallery_member_overrides from public.get_gallery_dossier($1)', [slug]))[0]);
+  // (B5, EDIT MODE 10) the copy taken again: by 225's own section 10 (a copy from before), or, with none, by a share that begins
+  const SECTION_10 = (() => {
+    const src = readFileSync(join(MIGRATIONS_DIR, '225_edit_mode_shared_copy.sql'), 'utf8');
+    const at = src.indexOf('-- ── 10.');
+    return src.slice(at, src.indexOf(';\n', at) + 1);
+  })();
+  async function retake(slug, section10) {
+    await q('alter table public.settlements disable trigger trg_dossier_edits_guard');
+    await q('update public.settlements set shared_copy = null where public_slug = $1', [slug]);
+    await q('alter table public.settlements enable trigger trg_dossier_edits_guard');
+    if (section10) await q(section10);
+    else await q('update public.settlements set name = name where public_slug = $1', [slug]);
+  }
 
   beforeAll(async () => {
     ({ db } = await chainDb());
@@ -150,7 +190,9 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
         expect(worded(reveal.data) + originals(reveal.data)).toBe(0);
         expect(reveal.data.npcs[0]).toHaveProperty('secret');
         const dm = await dossier(`${seed}-dm`);
-        expect(sorted(dm.gallery_member_overrides)).toBe(sorted(frozen));
+        // RE-AIMED (B) (EDIT MODE 15): the DM share's frozen copy is served to anon; the new expected value is the old less exactly
+        // what (B) takes, each line by the held row it serves
+        expect(sorted(dm.gallery_member_overrides)).toBe(sorted(lessHeldByB(veiledHeld(frozen, frozen), seed)));
         expect(worded(dm.data)).toBeGreaterThan(0); // the owner's own share travels whole, by rule
       } catch (e) { failures.push(`${seed}: ${e.message}`); }
     }
@@ -164,12 +206,23 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
         const one = galleryMemberKey(rec.npcs[0]);
         const held = writeShareVeil({ [one]: { revealDm: true } }, [], { mode: 'snapshot', at: '2026-01-01T00:00:00.000Z', snapshot: galleryPayloadFor(rec, { shareDm: true }) });
         await insertRow(`${seed}-held`, rec, { overrides: held });
+        // RE-POINTED TO BOTH HALVES (the chair's word of 03:25 UTC, B5): (i) on the copy 225's section 10 takes (marked before 225), the
+        // old assertions letter for letter; (ii) on a copy a share that begins takes (pressed under the new rules), S3: the entry's old
+        // reveal is not served, the frozen copy restores no person whole, its time as stored, no worded edit and no original word
+        await retake(`${seed}-held`, SECTION_10);
         const { gallery_member_overrides: got } = await dossier(`${seed}-held`);
-        expect(sorted(got)).toBe(sorted(json(clampHeldSnapshot(held, false))));
+        expect(sorted(got)).toBe(sorted(veiledHeld(json(clampHeldSnapshot(held, false)), held)));
         const snap = readShareMode(got).snapshot;
         expect(snap.npcs.filter(n => 'secret' in n).length).toBe('secret' in rec.npcs[0] ? 1 : 0);
         expect(readShareMode(got).at).toBe('2026-01-01T00:00:00.000Z');
         expect(worded(snap) + originals(snap)).toBe(0);
+        await retake(`${seed}-held`, null);
+        const { gallery_member_overrides: pressed } = await dossier(`${seed}-held`);
+        expect(pressed[one]?.revealDm, 'pressed: the entry\'s old reveal').toBeUndefined();
+        const psnap = readShareMode(pressed).snapshot;
+        expect(psnap.npcs.filter(n => 'goal' in n || 'plotHooks' in n), 'pressed: no goal and no hook in the frozen copy').toEqual([]);
+        expect(readShareMode(pressed).at).toBe('2026-01-01T00:00:00.000Z');
+        expect(worded(psnap) + originals(psnap)).toBe(0);
       } catch (e) { failures.push(`${seed}: ${e.message}`); }
     }
     expect(failures).toEqual([]);

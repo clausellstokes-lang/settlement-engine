@@ -198,7 +198,12 @@ describe('K12-S5: a BRACKET DROPPED runs the cascade (the do-nothing rule fires 
     // its stripped possessive, outside a leaf left as born: the same exemption as the full name's, no wider (LINE-REDS, the fifteenth
     // chair's K12-S5 (a), 2026-12-05). Since pdfcure AR-24 (3079fdeecc, a mentor tie written elder first) a no-id leaf can hold the
     // name in full AND its stripped possessive in one sentence, and K12-S7 leaves that leaf whole, as born; the witness arm below.
-    expect(strings(after).filter((t) => t.includes('Masao Deng the warehouse factor\'s') && !bornLeaves.has(t)), 'its stripped possessive, outside a leaf left as born').toEqual([]);
+    // THE EXEMPTION IS THE LEAF'S, not the form's (the nineteenth chair's ruling N-125, 2026-12-14): since the staple's births
+    // (merge 15) the pressure sentence holds the possessive without the full name, a no-id leaf left as born all the same.
+    const POSS = 'Masao Deng the warehouse factor\'s'; const possOf = (/** @type {any} */ rec) => strings(rec).filter((t) => t.includes(POSS));
+    const bornPoss = new Set(possOf(pre));
+    expect(possOf(after).filter((t) => !bornLeaves.has(t) && !bornPoss.has(t)), 'its stripped possessive, outside a leaf left as born').toEqual([]);
+    expect(possOf(after).length, 'fewer than at birth: the keyed homes moved (a leaf with an id that keeps it reds here)').toBeLessThan(possOf(pre).length);
     expect(brewerPrint(after, brewer.id), 'the brewer\'s forms and goals').toBe(brewerPrint(pre, brewer.id));
   });
   // THE EXEMPTION'S WITNESS (LINE-REDS, the fifteenth chair's K12-S5 (a), 2026-12-05). At the line's tip 449d54a17e dp-town-2's

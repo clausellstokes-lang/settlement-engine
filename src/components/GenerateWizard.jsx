@@ -14,6 +14,7 @@
  */
 import { useCallback, useState, useRef, useEffect, lazy, Suspense } from 'react';
 import { useStore } from '../store/index.js';
+import useIsMobile from '../hooks/useIsMobile.js';
 import { track, EVENTS } from '../lib/analytics.js';
 // UX overhaul Phase 6 — the Create fork (Basic/Advanced ModeSelector + the linear
 // step wizard) collapses into ONE layered ConfigurationPanel. The old per-step
@@ -33,13 +34,11 @@ import { ConfirmDialog } from './primitives/Dialog.jsx';
 import Button from './primitives/Button.jsx';
 import { ChangeModeBar } from './generate/ChangeModeBar.jsx';
 import { ModeSelector } from './generate/ModeSelector.jsx';
-import { SaveToLibraryButton } from './generate/SaveToLibraryButton.jsx';
-import BuyThisDossier from './BuyThisDossier.jsx';
 import { WizardEmptyState } from './generate/WizardEmptyState.jsx';
-import FoundingWorlds from './generate/FoundingWorlds.jsx';
+import FoundingWorldsCards from './generate/FoundingWorldsCards.jsx';
+import InterruptedSaveNote from './generate/InterruptedSaveNote.jsx';
 import { WizardLoadedBanners } from './generate/WizardLoadedBanners.jsx';
 import { WizardOutputToolbar } from './generate/WizardOutputToolbar.jsx';
-import ExportDraftButton from './generate/ExportDraftButton.jsx';
 import { ClerkNote, ClerkNoteStrong } from './generate/ClerkNote.jsx';
 import { readDraft, clearDraft } from '../lib/pendingSaveDraft.js';
 
@@ -81,7 +80,8 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   // (No `config` subscription: the retired coach effect was its only reader, and
   // the analytics payload takes config off a fresh useStore.getState() snapshot
   // in handleGenerate. Nothing this component RENDERS depends on config.)
-  const wizardMode    = useStore(s => s.wizardMode);
+  const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) Designer mode is not drawn; the pick of a size and the one button stay
+  const wizardMode    = useStore(s => (phone ? null : s.wizardMode));
   const loadedFromSave = useStore(s => s.loadedFromSave);
   const importedNeighbour = useStore(s => s.importedNeighbour);
   const canSave       = useStore(s => s.canSave());
@@ -341,42 +341,34 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   // mode cards are gated to signed-in users: anonymous visitors get instant
   // generation (hamlet / village / town) only and must sign in (free) to reach
   // Basic and Advanced. Custom Generate was removed entirely.
-  const showModePicker = !wizardMode && !settlement && authTier !== 'anon';
+  const showModePicker = !wizardMode && !settlement && authTier !== 'anon' && !phone;
 
   if (!wizardMode && !settlement) {
     return (
-      <>
-        {restorableDraft && (
-          <div style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%', padding: `${SP.md}px 0 0` }}>
-            {/* The interrupted-save recovery, as a rubric-headed clerk's note
-                (Deep Craft cluster 1 — no tinted wash; the rubric speaks). */}
-            <ClerkNote
-              rubric="A save was interrupted"
-              actions={
-                <>
-                  <Button variant="primary" size="sm" onClick={handleRestoreDraft}>Restore</Button>
-                  <Button variant="ghost" size="sm" onClick={handleDismissDraft}>Discard</Button>
-                </>
-              }
-            >
-              Your unsaved {restorableDraft.tier && restorableDraft.tier !== 'unknown' ? `${restorableDraft.tier} ` : ''}
-              {restorableDraft.name && restorableDraft.name !== 'Untitled Settlement'
-                ? `"${restorableDraft.name}"` : 'settlement'} is still here.
-            </ClerkNote>
-          </div>
-        )}
-        <WizardEmptyState
-          showHomeHero={showHomeHero}
-          showModePicker={showModePicker}
-          setWizardMode={setWizardMode}
-          onSignIn={onSignIn}
-          onNavigate={onNavigate}
-          isMobile={isMobile}
-        />
-        {/* R-2 CURATED FIRST SEEDS — offered on the create landing (forges a real
-            world whose opening years tell a story; claims-parity-proven). */}
-        <FoundingWorlds onNavigate={onNavigate} />
-      </>
+      // THE FIRST SCREEN ON THE PAPER (the owner's ruling of 2026-12-09, SITE-PAGE CREATE FIRST 4): the ground lists
+      // the page `first` on the wash (src/config/pageBackgrounds.js VIEW_GROUNDS.generate), so the screen is ONE root
+      // of the grammar with its working sheet (site-ground STATE, "HOW A PAGE TAKES THE GROUND"), and its three parts
+      // stand inside it with no box of their own (`onPaper`): the note, the hero with the two modes, the sample towns.
+      // @enforced-by tests/components/createFirstScreen.guards.test.jsx
+      <div className="sg">
+        <div className="sg-sheet">
+          {/* The interrupted-save recovery, in the site grammar; "Restore" in the plain face (one gold action on the
+              first screen). generate/InterruptedSaveNote.jsx. */}
+          <InterruptedSaveNote draft={restorableDraft} onRestore={handleRestoreDraft} onDiscard={handleDismissDraft} onPaper />
+          <WizardEmptyState
+            showHomeHero={showHomeHero}
+            showModePicker={showModePicker}
+            setWizardMode={setWizardMode}
+            onSignIn={onSignIn}
+            onNavigate={onNavigate}
+            isMobile={isMobile}
+            onPaper
+          />
+          {/* R-2 CURATED FIRST SEEDS — offered on the create landing (forges a real
+              world whose opening years tell a story; claims-parity-proven). */}
+          <FoundingWorldsCards onNavigate={onNavigate} onPaper />
+        </div>
+      </div>
     );
   }
 
@@ -481,7 +473,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
             disabled={generating}
             busy={generating}
           >
-            {generating ? 'Forging…' : 'Forge a draft'}
+            {generating ? 'Forging…' : 'Forge a settlement'}
           </Button>
         </p>
       </div>
@@ -536,20 +528,20 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           the overlay dismissing on top of it. */}
       {settlement && showOutput && !pipelineRevealActive && (
         <>
+          {/* THE SHEET'S PLACE (FIRST SCREEN 4; the chair's T-35 point 4 (b)): the bar, the notice line and the dossier stand in one
+              wrapper, which takes the sheet's one place and width beside the bookmarks (`.lk-sheet-place`, the bookmarks' own sheet),
+              so the bar and the card line up at every state; the flex column's gap is kept inside it, and the bar keeps its sticky box. */}
+          <div className="lk-sheet-place" style={{ '--lk-sheet-cap': `${PAGE_MAX}px`, display: 'flex', flexDirection: 'column', gap: 16 }}>
           {/* ── Back navigation toolbar ──────────────────────────── */}
           <WizardOutputToolbar
             settlement={settlement}
             isMobile={isMobile}
-            handleBack={handleBack}
-            handleGenerate={handleGenerate}
-            generating={generating}
-            handleNewSettlement={handleNewSettlement}
             maxWidth={PAGE_MAX}
           />
 
           {/* ⛔ THE FOURTH REGENERATE WAS A DEAD CLICK (REVIEW-P F3, ODQ §934.24(c)).
-              After one generation and two rerolls the toolbar's "↻ Regenerate draft"
-              left the town unchanged, recorded `dailyCap` on the store, and rendered
+              After the day's allowance (since 2026-12-16 one forge without an account, CURES LOOK 3,
+              unit (27) a5) a press of the draft's forge again left the town unchanged, recorded `dailyCap` on the store, and rendered
               NOTHING — no role=alert anywhere on the page, the button still enabled.
               The dossier branch was the one generation surface with no notice at all.
               It is mounted HERE, under the sticky bar that carries the button and
@@ -558,7 +550,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
               band, where a clerk's note (ink on no wash) would not be readable. */}
           <RefusalNotice refusal={raisedHere(lastRefusal, REFUSAL_SURFACES.GENERATE_WIZARD) ? lastRefusal : null} style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' }} />
 
-          <Suspense fallback={<div style={{ padding: 40, textAlign: 'center', color: MUTED, fontFamily: sans }}>Laying out the settlement dossier…</div>}>
+          <Suspense fallback={<div style={{ padding: 40, textAlign: 'center', color: MUTED, fontFamily: sans }}>{`Laying out ${settlement.name || 'the dossier'}…`}</div>}>
             {/* P139 — cap the dossier body to the shared page width so it
                 doesn't sprawl edge-to-edge on wide screens; the sticky nav
                 toolbar above stays full-width.
@@ -576,29 +568,16 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
                 own sticky box (it must NOT be wrapped), so the seam is closed from
                 the dossier side. Holds on scroll (the sticky bar reserves its flow
                 box) and on mobile (the auto-hiding bar keeps its reserved space). */}
-            <div className="oc-arrival" style={{ maxWidth: PAGE_MAX, margin: '0 auto', marginTop: -16, width: '100%', willChange: 'transform' }}>
-              <OutputContainer hideHeader />
+            {/* No will-change here: it would frame every fixed layer the dossier opens (organic.css, THE ARRIVAL). */}
+            <div className="oc-arrival" style={{ maxWidth: PAGE_MAX, margin: '0 auto', marginTop: -16, width: '100%' }}>
+              <OutputContainer hideHeader draft={{ settlement, canSave, isMobile, saveId: activeSaveId, onSignIn, onNavigate, handleGenerate, generating, handleNewSettlement, handleBack: wizardMode ? handleBack : undefined }} />
             </div>
           </Suspense>
-
-          {/* Save to library — the primary post-generate action. Export PDF sits
-              beside it for export-capable tiers (Cartographer / Founder /
-              elevated), who can export the unsaved draft directly; it self-hides
-              for free + anon (who save first, or take the hero Buy CTA). */}
-          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-start', gap: SP.sm, flexWrap: 'wrap', paddingTop: SP.xs }}>
-            <SaveToLibraryButton
-              settlement={settlement}
-              canSave={canSave}
-              isMobile={isMobile}
-              onSignIn={onSignIn}
-            />
-            {/* Buy this dossier — the anonymous/free one-time purchase CTA,
-                mirrored from master's Save row (B4a). Self-gates by tier/config
-                (hidden for export-capable tiers), so it never competes with the
-                Save/Export primaries when they apply. */}
-            <BuyThisDossier settlement={settlement} saveId={activeSaveId} onSignIn={onSignIn} onNavigate={onNavigate} size="lg" />
-            <ExportDraftButton />
           </div>
+
+          {/* THE SAVE ROW IS GONE (the owner's word of 2026-12-15, T-35 point 2 (c)): the save, the one-time purchase and the
+              export are the dossier's bookmarks' actions (organic/DraftActions.jsx), handed what the row was (`draft` above);
+              nothing stands under the dossier's card. */}
 
           {/* Post-generate "what's next" guidance now lives in the app-level
               PostGenCoach (the guidance registry's wizard-postgen host, mounted

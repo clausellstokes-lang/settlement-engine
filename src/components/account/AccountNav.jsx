@@ -8,6 +8,11 @@
  * right. It owns ONLY the chooser — the panels themselves stay rendered by
  * AccountPage, which is the state owner, so no props are re-threaded.
  *
+ * ACCOUNT SHEET 1: the rail is now PLAIN LINKS in the form of a dossier's section list (organic/SectionList.jsx,
+ * the bookmark box's "Jump to" list): one line each, the section on show marked as that list marks its own (the names'
+ * ink, bold, aria-current), on desk and phone alike; Sign out stands at the list's foot, apart. The words below are
+ * today's; what each press does is today's. The paragraphs that follow describe the form before it.
+ *
  * Desktop (>=640): a vertical <nav> rail of ghost Button rows, each marked
  * aria-current="page" when active. The Developer-Admin row (elevated only) sits
  * below a hairline divider as a subordinate utility affordance.
@@ -28,13 +33,10 @@
  */
 import { useMemo } from 'react';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import {
-  INK, SECOND, BORDER, GOLD_TXT, GOLD_SOFT, FS, SP, sans } from '../theme.js';
-import { space } from '../../design/tokens.js';
+import { viewToPath } from '../../lib/routes.js';
+import { SP } from '../theme.js';
 import Button from '../primitives/Button.jsx';
-import MobileTabStrip from '../primitives/MobileTabStrip.jsx';
 import UnreadMessageBadge, { normalizeUnreadCount } from './UnreadMessageBadge.jsx';
-import { chromeFontSize } from '../../design/proseScale.js';
 
 /**
  * The canonical section order. Profile leads (the default landing section);
@@ -47,13 +49,16 @@ export const ACCOUNT_SECTIONS = [
   { id: 'subscription', label: 'Subscription' },
   { id: 'messages', label: 'Messages' },
   { id: 'support', label: 'Support' },
-  { id: 'data', label: 'Data' },
+  { id: 'data', label: 'Data and privacy' },
   { id: 'preferences', label: 'Preferences' },
-  { id: 'ai', label: 'AI & keys' },
+  { id: 'ai', label: 'AI provider and keys' },
 ];
 
-/** Synthetic tab id for the elevated-only admin affordance on mobile. */
-const ADMIN_TAB_ID = '__admin__';
+/** The shared button's quiet form drawn as a line of the list: no inset, at the left, in the list's own weight. */
+const PLAIN = Object.freeze({ justifyContent: 'flex-start', textAlign: 'left', padding: 0, fontWeight: 400, fontSize: 15, display: 'block' });
+
+/** A press the browser keeps for itself (a new tab, a new window, a download): the link's own address does it. */
+const ownPress = (e) => e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
 
 export default function AccountNav({
   section,
@@ -63,8 +68,8 @@ export default function AccountNav({
   showAiKeys = true,
   unreadCount = 0,
   onNavigateAdmin,
+  onSignOut,
 }) {
-  const mobile = useIsMobile();
   const isMobile = useIsMobile();
   // The support desk (T9) gets the same door to /admin, under its own name;
   // staff win if both ever read true.
@@ -76,80 +81,57 @@ export default function AccountNav({
     (showAiKeys ? ACCOUNT_SECTIONS : ACCOUNT_SECTIONS.filter((s) => s.id !== 'ai'))
       .map(row => row.id === 'messages' ? ({ ...row, label: <MessageLabel count={unreadCount} /> }) : row)
   ), [showAiKeys, unreadCount]);
+  const base = viewToPath('account');
 
-  // ── Mobile: the shipped tab strip, no section hidden ──────────────────────
-  // The admin link rides as a trailing tab so the elevated affordance survives
-  // the reflow; selecting it navigates away rather than switching a panel.
-  if (isMobile) {
-    const tabs = showAdmin
-      ? [...sections, { id: ADMIN_TAB_ID, label: 'Admin' }]
-      : sections;
-    return (
-      <MobileTabStrip
-        tabs={tabs}
-        value={section}
-        ariaLabel="Account settings"
-        idPrefix="account-nav"
-        onChange={(id) => {
-          if (id === ADMIN_TAB_ID) onNavigateAdmin();
-          else setSection(id);
-        }}
-      />
-    );
-  }
-
-  // ── Desktop: a vertical rail of ghost rows ────────────────────────────────
   return (
-    <nav aria-label="Account settings" style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
-      {sections.map(({ id, label }) => {
-        const active = section === id;
-        return (
-          <Button
-            key={id}
-            variant="ghost"
-            size="md"
-            fullWidth
-            onClick={() => setSection(id)}
-            aria-current={active ? 'page' : undefined}
-            style={{
-              justifyContent: 'flex-start',
-              textAlign: 'left',
-              fontFamily: sans,
-              fontWeight: active ? 800 : 600,
-              color: active ? GOLD_TXT : SECOND,
-              background: active ? GOLD_SOFT : 'transparent',
-            }}
-          >
-            <span style={{ flex: 1, textAlign: 'left' }}>{label}</span>
-          </Button>
-        );
-      })}
+    <nav aria-label="Account settings" className="acct-nav">
+      <ul className="acct-nav__entries">
+        {sections.map(({ id, label }) => {
+          const active = section === id;
+          return (
+            <li key={id}>
+              <a
+                href={`${base}?section=${encodeURIComponent(id)}`}
+                aria-current={active ? 'page' : undefined}
+                onClick={(e) => {
+                  if (ownPress(e)) return;
+                  e.preventDefault();
+                  setSection(id);
+                }}
+              >
+                {label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
 
+      {/* The staff's door, below a hairline: today's words (the phone's tab said "Admin"; the desk's row its name and
+          its line), today's press. */}
       {showAdmin && (
-        <>
-          <div
-            aria-hidden="true"
-            style={{ borderTop: `1px solid ${BORDER}`, margin: `${space['space-7'] / 4}px 0` }}
-          />
-          <Button
-            variant="ghost"
-            size="md"
-            fullWidth
-            onClick={onNavigateAdmin}
-            style={{ justifyContent: 'flex-start', fontFamily: sans, textAlign: 'left' }}
-          >
-            <span style={{ flex: 1, textAlign: 'left' }}>
-              <span style={{ display: 'block', fontSize: FS.sm, fontWeight: 700, color: INK }}>
-                {supportDesk ? 'Support console' : 'Developer Admin Panel'}
-              </span>
-              <span style={{ display: 'block', fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 400, color: SECOND }}>
-                {supportDesk
-                  ? 'Work the support queue, look up accounts, and read the usage dashboards'
-                  : 'Manage users, credits, roles, and system configuration'}
-              </span>
-            </span>
+        <div className="acct-nav__apart">
+          <Button variant="ghost" size="md" fullWidth className="acct-nav__plain" style={PLAIN} onClick={onNavigateAdmin}>
+            {isMobile ? 'Admin' : (
+              <>
+                <span className="acct-nav__name">{supportDesk ? 'Support console' : 'Developer admin panel'}</span>
+                <span className="acct-nav__line">
+                  {supportDesk
+                    ? 'Work the support queue, look up accounts, and read the usage dashboards'
+                    : 'Manage users, credits, roles, and system configuration'}
+                </span>
+              </>
+            )}
           </Button>
-        </>
+        </div>
+      )}
+
+      {/* Sign out at the list's foot, apart from the other links: the same words, the same press. */}
+      {onSignOut && (
+        <div className="acct-nav__apart acct-nav__foot">
+          <Button variant="ghost" size="md" fullWidth className="acct-nav__plain" style={PLAIN} onClick={onSignOut}>
+            Sign out
+          </Button>
+        </div>
       )}
     </nav>
   );

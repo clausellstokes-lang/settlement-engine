@@ -31,7 +31,7 @@ import { test, expect } from '@playwright/test';
 const FIELD = 'Search institutions, services and goods';
 const SECTION = 'section[aria-labelledby="cr-constraints"]';
 const REST_PIN = new URL('./fixtures/createSearchHeldRest.json', import.meta.url);
-const PHONE_NOTICE = 'Open on a wider screen to force or forbid.';
+const PHONE_NOTICE = 'Open on a wider screen to force or exclude.';
 
 const MEMBER = {
   user: { id: 'mock-search-held-e2e', email: 'held@example.test', user_metadata: {} },
@@ -73,7 +73,10 @@ async function openDesigner(page, width, height) {
   await page.setViewportSize({ width, height });
   await page.goto('/create', { waitUntil: 'domcontentloaded' });
   await settle(page);
-  await page.getByRole('button', { name: /Advanced/ }).first().click({ timeout: 15000 });
+  // RE-AIMED (CURES BROWSER 1): the road the Guide gives (STRICT I 1): "press Designer mode on Forge, then Advanced" (the
+  // owner's name "Designer mode", SITE-PAGE CREATE FIRST 6 unit 1); the first screen no longer draws an "Advanced" of its own
+  await page.getByRole('button', { name: 'Designer mode', exact: true }).click({ timeout: 15000 });
+  await page.getByRole('button', { name: 'Advanced', exact: true }).click({ timeout: 15000 });
   await settle(page);
   // every animation and transition run out (the form's entrance settles by a scale), so a box is read at rest
   await page.evaluate(() => Promise.race([
@@ -91,7 +94,7 @@ const headerBottom = (page) => page.evaluate(() => document.querySelector('heade
 async function openLongFold(page) {
   await page.locator(`${SECTION} [data-section-id="services"] button[aria-expanded]`).first().click();
   await settle(page);
-  await page.locator(`${SECTION} [data-section-id="services"]`).getByRole('button', { name: /Expand All/ }).first().click();
+  await page.locator(`${SECTION} [data-section-id="services"]`).getByRole('button', { name: /Expand all/ }).first().click();
   await settle(page);
 }
 

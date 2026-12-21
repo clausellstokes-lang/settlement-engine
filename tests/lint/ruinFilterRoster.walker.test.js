@@ -85,6 +85,12 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   'src/domain/display/printRecord.js': 'display — the print copy of the roster (every house as stored, its description re-answered); no count, no provider read',
   'src/domain/display/playersFeedAtRest.js': 'withholding lookup (RULED EXEMPT BY THE CHAIR, 2026-12-05) — a file made for players is made from the same record as the players\' page at rest: a WITHHOLDING lookup must see every house the owner\'s record holds, ruined or standing, so that a ruined house\'s name is withheld as a standing one\'s is; pinned by tests/security/playerBookFeedAtRest.test.js (the ruined house)',
   'src/domain/display/institutionDescShown.js': 'name-lookup (RULED EXEMPT BY THE CHAIR, 2026-11-28, the category of impairedListShown.js and edit/pools.js) — S-A-5: finds the roster rows of the houses whose DM-edited description it reads (by catalogue id + name), so a copy of a house prints the DM\'s words; it sums nothing and credits no capacity; it counts a ruined house\'s identity too, which keeps the fail-closed rule (an identity two houses share, ruined or live, answers neither)',
+  // ── CURES AFTER 20, R6 (the chair's ruling of 2026-12-20; the town merge's files) ──────────────────────────────────────────────
+  'src/domain/townEdit/importFit.js': 'delegates — reads `w.institutions` from `goodFit.js :: exportWriterInputs`, which routes the roster through liveInstitutions (CURES AFTER 20, R6; the case tests/domain/townEdit/ruinedHouseDoesNotCount.test.js); the file reads no row of its own roster',
+  'src/domain/townEdit/tradeGoodsHeld.js': 'delegates / explains what the record already holds — reads `w.institutions` from `goodFit.js :: exportWriterInputs` (the live roster) to say which house a held good comes from; it counts no provider of its own and draws nothing',
+  'src/domain/townEdit/townWeight.js': 'delegates — weighs the houses of `weightWorking.js :: conditionsOf`, whose roster is routed through liveInstitutions (CURES AFTER 20, R6; the same case); the file reads no raw row',
+  'src/domain/townEdit/institutionAbsorbs.js': 'explains what the record already holds — names the houses of the record\'s OWN roster that a ladder step would take in or be taken in by (a ruined house stands in the record and an add or a removal moves it too), so the maker is told what the change does to the record; it credits no capacity and counts no provider',
+  'src/domain/townEdit/institutionChoices.js': 'name-lookup/affordance — the held names the maker\'s pick list leaves out (a house already in the record, ruined or standing, is not offered again); a SELECTION LIST, never a live-provider aggregation',
   // ── delegates: routes the roster through a helper that already filters ──────────
   'src/domain/worldPulse/navalStrength.js': 'delegates — navalLayer.isStanding filters _worldPulseInactive/status',
   'src/domain/worldPulse/tradeWar.js': 'delegates — institutionTolerance.institutionConscience skips !isStandingInstitution',
@@ -327,6 +333,111 @@ function discoverReaders() {
   return readers;
 }
 
+/**
+ * ⛔ THE THIRD KIND, HANDS ON (CURES AFTER 20, STEP D2; the chair's ruling of 2026-12-20 04:52 UTC): an EDIT TRANSACTION of the town editor
+ * (houseAdd, houseRemove, houseCrisis, houseGoods, houseWorking, weightSeam) hands the record's roster WHOLE to the functions that work the
+ * town and writes the whole roster back; it counts nothing of it itself. THE KIND IS A CHECKED KIND AND NOT A LABEL: a row names (a) each
+ * function the file hands the roster to, with that function's file, and (b) in one clause that the file writes the whole roster back and
+ * counts nothing of it. `handsOnFailures` PROVES (a): the file is a reader that is neither COMPLIANT nor EXEMPT; each named function is called
+ * in the file and exported by the named file; each named file inside src/domain is itself COMPLIANT or EXEMPT, or a HANDS ON row that itself
+ * resolves (no cycle); a row that names none is red. A named file OUTSIDE src/domain (the simulator's pipeline, `src/generators`) is outside
+ * this walker's table: it is checked for existence, export and call alone, and the row says so (SCOPE GAP, named to the chair).
+ */
+const RUIN_HANDS_ON = Object.freeze({
+  'src/domain/townEdit/houseAdd.js': {
+    to: [
+      { fn: 'pairedWorking', file: 'src/domain/townEdit/houseWorking.js' },
+      { fn: 'institutionAbsorbs', file: 'src/domain/townEdit/institutionAbsorbs.js' },
+      { fn: 'seatCandidatesOf', file: 'src/domain/dossier/seatHolder.js' },
+      { fn: 'removeUnweighed', file: 'src/domain/townEdit/houseRemove.js' },
+      { fn: 'addDrawnPerson', file: 'src/domain/townEdit/addPerson.js' },
+      { fn: 'weightSeam', file: 'src/domain/townEdit/weightSeam.js' },
+    ],
+    writes: 'writes the whole roster back (`settlement.institutions = secondRoster`, the stored roster with the seat added) and counts nothing of it itself; its two reads of a house are by NAME (is the name held, is the larger form held)',
+  },
+  'src/domain/townEdit/houseRemove.js': {
+    to: [
+      { fn: 'pairedWorking', file: 'src/domain/townEdit/houseWorking.js' },
+      { fn: 'seatCandidatesOf', file: 'src/domain/dossier/seatHolder.js' },
+      { fn: 'weightSeam', file: 'src/domain/townEdit/weightSeam.js' },
+      { fn: 'removePersonKind', file: 'src/domain/townEdit/removePerson.js' },
+      { fn: 'readShareVeil', file: 'src/domain/display/galleryVeil.js' },
+      { fn: 'recordBatteryFindings', file: 'src/generators/recordBatteryFindings.js' },
+    ],
+    writes: 'writes the whole roster back (`settlement.institutions = rest`, the stored roster less the named house) and counts nothing of it itself; it finds the named house by NAME',
+  },
+  'src/domain/townEdit/houseCrisis.js': {
+    to: [
+      { fn: 'workTown', file: 'src/domain/townEdit/houseWorking.js' },
+      { fn: 'seatCandidatesOf', file: 'src/domain/dossier/seatHolder.js' },
+      { fn: 'houseBacksOf', file: 'src/domain/dossier/powerSupport.js' },
+      { fn: 'dealDoubledNiches', file: 'src/domain/dossier/powerSupport.js' },
+      { fn: 'removePersonKind', file: 'src/domain/townEdit/removePerson.js' },
+    ],
+    writes: 'writes the whole roster back (`settlement.institutions = list(...).map(...)`, each house as stored with the description the working gives) and counts nothing of it itself; its one loop over the roster (the per-house table of the powers a house backs) keeps one entry for EVERY house, ruined or standing, and counts none',
+  },
+  'src/domain/townEdit/houseGoods.js': {
+    to: [
+      { fn: 'workTown', file: 'src/domain/townEdit/houseWorking.js' },
+      { fn: 'goodsUniverse', file: 'src/domain/townEdit/goodFit.js' },
+    ],
+    writes: 'hands the roster as stored to the working twice and writes the goods settings, never the roster; it counts nothing of the roster itself',
+  },
+  'src/domain/townEdit/houseWorking.js': {
+    to: [
+      { fn: 'generateSettlementPipeline', file: 'src/generators/generateSettlementPipeline.js' },
+    ],
+    writes: 'hands the roster as given to the simulator\'s own run, sets the held roster back after each step that would set it again, and writes the whole roster back unchanged; it counts nothing of it itself (`lateInstitutions` reads each house\'s source field, a name list, never its standing)',
+  },
+  'src/domain/townEdit/weightSeam.js': {
+    to: [
+      { fn: 'workTown', file: 'src/domain/townEdit/houseWorking.js' },
+      { fn: 'weighTown', file: 'src/domain/townEdit/townWeight.js' },
+    ],
+    writes: 'hands the roster as stored to the working and the rule of weight (whose roster is the live one) and lays the result onto the record; it counts nothing of the roster itself (it counts the rule\'s own rows, `weighTown`\'s) and takes the houses the rule names out of a copy by name',
+  },
+});
+
+/**
+ * @param {Record<string, { to: Array<{ fn: string, file: string }>, writes: string }>} rows
+ * @param {Array<{ rel: string, compliant: boolean }>} readers
+ * @returns {string[]} one line per fault, empty when every HANDS ON row resolves
+ */
+function handsOnFailures(rows, readers) {
+  const readerBy = new Map(readers.map((r) => [r.rel, r]));
+  const fails = [];
+  const source = (/** @type {string} */ rel) => { try { return readFileSync(join(ROOT, rel), 'utf8'); } catch { return null; } };
+  /** @param {string} rel @param {string[]} chain @returns {string | null} why not, or null */
+  const resolves = (rel, chain) => {
+    if (chain.includes(rel)) return `a cycle (${[...chain, rel].join(' > ')})`;
+    const r = readerBy.get(rel);
+    if (r && (r.compliant || rel in RUIN_AGNOSTIC_EXEMPT)) return null;
+    if (rel in rows) {
+      for (const to of rows[rel].to) { const why = resolves(to.file, [...chain, rel]); if (why && rel.startsWith('src/domain/')) return `${to.file}: ${why}`; }
+      return null;
+    }
+    if (!rel.startsWith('src/domain/')) return source(rel) === null ? 'no such file' : null; // OUTSIDE the walker's table: existence, export and call are checked by the caller
+    return r ? 'a reader that is neither COMPLIANT, EXEMPT nor HANDS ON' : 'not in the table (it is not a reader of .institutions that this walker disposes)';
+  };
+  for (const [rel, row] of Object.entries(rows)) {
+    const me = readerBy.get(rel);
+    if (!me) fails.push(`${rel}: a HANDS ON row for a file that is not a reader`);
+    else if (me.compliant || rel in RUIN_AGNOSTIC_EXEMPT) fails.push(`${rel}: a HANDS ON row for a file that is already COMPLIANT or EXEMPT`);
+    if (!row.to || !row.to.length) fails.push(`${rel}: a HANDS ON row that names no function the roster is handed to`);
+    if (!/whole roster|roster/.test(row.writes || '') || !/counts? (nothing|none)/.test(row.writes || '')) fails.push(`${rel}: a HANDS ON row with no clause that the file writes the whole roster back and counts nothing of it`);
+    const mine = source(rel) || '';
+    for (const { fn, file } of row.to || []) {
+      const theirs = source(file);
+      if (theirs === null) { fails.push(`${rel} > ${fn}: ${file} does not exist`); continue; }
+      if (!new RegExp(`\\b${fn}\\b`).test(mine)) fails.push(`${rel} > ${fn}: the file does not call ${fn}`);
+      if (!new RegExp(`export\\s+(?:async\\s+)?(?:function|const|class)\\s+${fn}\\b|export\\s*\\{[^}]*\\b${fn}\\b|export\\s+default`).test(theirs)) fails.push(`${rel} > ${fn}: ${file} does not export ${fn}`);
+      const why = resolves(file, [rel]);
+      if (why) fails.push(`${rel} > ${fn}: ${file} is ${why}`);
+    }
+  }
+  return fails;
+}
+
 describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
   const readers = discoverReaders();
 
@@ -334,11 +445,14 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     expect(readers.length).toBeGreaterThan(40);
   });
 
-  test('every `.institutions` reader is COMPLIANT or EXEMPT', () => {
+  const handsOnBad = handsOnFailures(RUIN_HANDS_ON, readers);
+
+  test('every `.institutions` reader is COMPLIANT, EXEMPT or HANDS ON (a HANDS ON row only while its chain resolves)', () => {
     const violations = [];
     for (const { rel, compliant } of readers) {
       if (compliant) continue;
       if (rel in RUIN_AGNOSTIC_EXEMPT) continue;
+      if (rel in RUIN_HANDS_ON && !handsOnBad.some((l) => l.startsWith(`${rel}`))) continue;
       if (UNDISPOSITIONED_RUIN_READERS.includes(rel)) continue;
       violations.push(
         `${rel}: reads the raw .institutions roster but neither routes through the ruin filter `
@@ -349,6 +463,25 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
       );
     }
     expect(violations).toEqual([]);
+  });
+
+  test('every HANDS ON row resolves: each function it names is called, exported, and in a file that is COMPLIANT, EXEMPT or itself resolving', () => {
+    expect(handsOnBad).toEqual([]);
+  });
+
+  test('⛔ the HANDS ON kind is checked, not a label: a plant turns each of its checks red', () => {
+    const real = RUIN_HANDS_ON['src/domain/townEdit/houseGoods.js'];
+    const plant = (/** @type {object} */ row) => handsOnFailures({ ...RUIN_HANDS_ON, 'src/domain/townEdit/houseGoods.js': { ...real, ...row } }, readers);
+    // a row pointed at a file that is not in the table
+    expect(plant({ to: [{ fn: 'nameOf', file: 'src/domain/rulingPower.js' }] }).join('\n')).toMatch(/not in the table/);
+    // a row that names no function
+    expect(plant({ to: [] }).join('\n')).toMatch(/names no function/);
+    // a function the named file does not export
+    expect(plant({ to: [{ fn: 'workTownTwo', file: 'src/domain/townEdit/houseWorking.js' }] }).join('\n')).toMatch(/does not (export|call)/);
+    // a row without its clause
+    expect(plant({ writes: 'nothing is said' }).join('\n')).toMatch(/no clause/);
+    // a row for a file that is already disposed
+    expect(handsOnFailures({ 'src/domain/townEdit/goodFit.js': real }, readers).join('\n')).toMatch(/already COMPLIANT or EXEMPT/);
   });
 
   test('⛔ quarantine honesty: the undispositioned list is EXACT — an un-banked shrink reds too', () => {
@@ -577,7 +710,14 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // JOIN CURES 2 (2026-12-13, the nineteenth chair's N-96 (c), SIGNED): 120 -> 121, src/domain/supply/supplyTownInputs.js (the
     // supply account's adapter, through the trunk at the fifth join), EXEMPT above (birth seam only). Read from this arm's own
     // failure at the join's tip ("expected 121 to be 120").
-    expect(readers.length).toBe(121);
+    // PEOPLE VOICES 5, unit 4 (2026-12-14, N-96 (a), SIGNED BY THE SEAT): 121 -> 122, src/domain/rumors/townRumors.js (the town's
+    // rumors, joined at merge 21), COMPLIANT (liveInstitutions for every house a rumor names; its limits read the whole roster);
+    // src/domain/rumors/rumorWords.js no longer reads the raw roster. Read from this arm's own failure ("expected 122 to be 121").
+    // CURES AFTER 20 (2026-12-20, SIGNED BY THE SEAT, N-96 (a); the chair reads): 122 -> 139, the seventeen files the town merge
+    // (9ba59548ee64) brought under src/domain/townEdit (each a reader of the raw roster): addPerson, goodFit, houseAdd, houseCrisis,
+    // houseGoods, houseRemove, houseWorking, importFit, institutionAbsorbs, institutionChoices, institutionFit, personAttribute,
+    // removePerson, townWeight, tradeGoodsHeld, weightSeam, weightWorking. Read from this arm's own failure ("expected 139 to be 122").
+    expect(readers.length).toBe(139);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

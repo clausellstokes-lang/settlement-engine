@@ -15,7 +15,7 @@
 
 import { useState } from 'react';
 import { fixture } from '../home/landingFixture.js';
-import { GENERATION_INTENT_SAMPLE_FORK } from '../../lib/generationIntent.js';
+import { FORK_PRIORITIES_ROLLED, GENERATION_INTENT_SAMPLE_FORK } from '../../lib/generationIntent.js';
 import { useStore } from '../../store/index.js';
 import { navigate } from '../../hooks/useRoute.js';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
@@ -46,8 +46,13 @@ export default function ForgeExactDemo() {
       // ⛔ A CURATED REPLAY, ASKED AS ONE (chair ruling, 2026-10-30). The fixture is a
       // village and a signed-out forge is otherwise a Town on random dials; the curated
       // intent hands every reader the identical town, passing the anonymous floor but
-      // never the ceiling (store/settlementGenerateAction.js).
-      const forged = await generate(fixture.seed, { intent: GENERATION_INTENT_SAMPLE_FORK });
+      // never the ceiling (store/settlementGenerateAction.js). The frozen birth's own recorded
+      // mode goes with it (the chair's ruling of 2026-12-14): a fork keeps its stated priorities
+      // unless its caller says the birth rolled them, and this one's did.
+      const forged = await generate(fixture.seed, {
+        intent: GENERATION_INTENT_SAMPLE_FORK,
+        ...(fixture.forge.randomSliderMode === true ? { forkPriorities: FORK_PRIORITIES_ROLLED } : {}),
+      });
       // A refusal STAYS HERE, under the demo, with its reason. Navigating away from a
       // refusal is what made the class invisible.
       if (!forged) { setForging(false); return; }
@@ -65,14 +70,14 @@ export default function ForgeExactDemo() {
   // stripe and the box are gone. It renders inside About's close section (`.sg-prose`).
   return (
     <>
-      <h3>See it for yourself</h3>
+      <h3>The same settlement every time</h3>
       <p>
-        This forges <strong>{fixture.town.name}</strong>, the exact town
-        the landing page shows, every time.
+        <strong>{fixture.town.name}</strong>, the settlement on the landing page, comes out the
+        same each time it is forged.
       </p>
       <div className="sg-actions">
         <Button variant="secondary" size="md" busy={forging} onClick={forge}>
-          Forge this exact town
+          Forge this exact settlement
         </Button>
       </div>
       {/* The refusal reads under the control that raised it. */}

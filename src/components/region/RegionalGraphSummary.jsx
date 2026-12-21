@@ -1,18 +1,9 @@
 /*
- * §69.3 PROSE-LEAK ALLOWANCE — DM-TOOL TIER, recorded in-file as the ruling requires.
- * "matures in N tick(s)" is an instruction to the DM about how many advances the
- * queued impact still needs; the count is the action, not decoration.
- *
- * §69.3 splits the tiers: a raw engine tick counter is ALLOWED on a DM-facing
- * instrument, where the number is the control the DM operates, and FORBIDDEN on
- * player, public and PDF surfaces, which cure to the calendar phrase
- * (src/domain/display/humanizeEngineTokens.js).
- *
- * This record is LOAD-BEARING, not decorative: tests/copy/proseLeak.test.js parses
- * the line below, exempts exactly that many hits of that class in this file, and
- * reds both ways — if the file grows one more, and if the allowance outlives the
- * sites it was granted for.
- * prose-leak-allowance: tick 2
+ * THE REGIONAL SYSTEM'S WORDS (STRICT K 1, 2026-12-16): a link between two settlements, a change it carries, a week of
+ * the campaign's own time. A delayed change is ready after a number of WEEKS (a tick is one week,
+ * src/domain/display/humanizeEngineTokens.js `tickCalendarLabel`); the Realm's advance that matures it is behind its
+ * shut door, so no line here sends the reader there. The two counters it once printed as ticks are cured, and their
+ * prose-leak allowance is struck with them (tests/copy/proseLeak.test.js).
  */
 
 import { useState } from 'react';
@@ -30,13 +21,18 @@ function labelForType(type) {
 }
 
 function goodsLabel(channel) {
-  if (!channel?.goods?.length) return 'general route';
-  return channel.goods.map(g => g.label || g.id).slice(0, 3).join(', ');
+  if (!channel?.goods?.length) return '';
+  return ` · ${channel.goods.map(g => g.label || g.id).slice(0, 3).join(', ')}`;
 }
 
 function impactGoodsLabel(impact) {
   if (!impact?.goods?.length) return 'trade access';
   return impact.goods.map(g => g.label || g.id).slice(0, 3).join(', ');
+}
+
+/** "1 week", "2 weeks": a delay in the campaign's weeks (a tick is one week). */
+function weeksPhrase(count) {
+  return `${count} ${count === 1 ? 'week' : 'weeks'}`;
 }
 
 export default function RegionalGraphSummary({
@@ -101,22 +97,23 @@ export default function RegionalGraphSummary({
           Towns" and the raw five-count stat is demoted to the secondary line. */}
       <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: INK, fontWeight: 700, fontFamily: sans, marginBottom: 4 }}>
         {confirmed.length === 0
-          ? 'No trade routes link your towns yet.'
-          : `${confirmed.length} trade route${confirmed.length === 1 ? '' : 's'} link your towns.`}
+          ? 'No confirmed links between your settlements.'
+          : `${confirmed.length} confirmed link${confirmed.length === 1 ? '' : 's'} between your settlements.`}
         {availableImpacts.length > 0 && ` ${availableImpacts.length} change${availableImpacts.length === 1 ? '' : 's'} ready to apply.`}
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
         <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: INK, fontWeight: 800, fontFamily: sans }}>
-          Between Your Towns
+          Between your settlements
         </span>
         <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: BODY, fontFamily: sans }}>
-          {confirmed.length} confirmed · {suggested.length} suggested · {availableImpacts.length}/{queuedImpacts.length} ready · {appliedImpacts.length} applied · {resolvedImpacts.length} resolved
+          {suggested.length} suggested · {queuedImpacts.length - availableImpacts.length} waiting · {appliedImpacts.length} applied · {resolvedImpacts.length} resolved
         </span>
         {availableImpacts.length > 1 && (
           <>
             <IconButton
               glyph="✓✓"
-              label="Apply all queued regional impacts"
+              word="Apply all"
+              label="Apply all ready changes"
               onClick={() => onApplyAllImpacts?.(campaign.id)}
               tone="primary"
               size="md"
@@ -124,7 +121,8 @@ export default function RegionalGraphSummary({
             />
             <IconButton
               glyph="⊘"
-              label="Ignore all queued regional impacts"
+              word="Ignore all"
+              label="Ignore all waiting and ready changes"
               onClick={() => onIgnoreAllImpacts?.(campaign.id)}
               tone="default"
               size="md"
@@ -145,10 +143,9 @@ export default function RegionalGraphSummary({
             }
           }}
           aria-expanded={suggestionsOpen}
-          title={suggestionsOpen ? 'Hide discovered channels' : 'Discover regional channels'}
           style={{ marginLeft: availableImpacts.length > 1 ? 0 : 'auto' }}
         >
-          Discover
+          {suggestionsOpen ? 'Hide suggestions' : 'Suggest links'}
         </Button>
       </div>
 
@@ -171,15 +168,15 @@ export default function RegionalGraphSummary({
             >
               <div style={{ minWidth: 0, flex: 1 }}>
                 <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: BODY, fontWeight: 700, fontFamily: sans }}>
-                  {labelForType(channel.type)} · {goodsLabel(channel)}
+                  {labelForType(channel.type)}{goodsLabel(channel)}
                 </div>
                 <div style={{ fontSize: chromeFontSize(FS.micro, mobile), color: BODY, fontFamily: sans }}>
-                  {Math.round((channel.confidence || 0) * 100)}% confidence · strength {Math.round((channel.strength || 0) * 100)}%
+                  {Math.round((channel.confidence || 0) * 100)}% likely · {Math.round((channel.strength || 0) * 100)}% strong
                 </div>
               </div>
               <IconButton
                 glyph="✓"
-                label="Confirm channel"
+                label="Confirm link"
                 onClick={() => onConfirmChannel?.(campaign.id, channel.id)}
                 tone="primary"
                 size="md"
@@ -215,17 +212,18 @@ export default function RegionalGraphSummary({
                 <div style={{ fontSize: chromeFontSize(FS.micro, mobile), color: BODY, fontFamily: sans }}>
                   {impactGoodsLabel(impact)} · severity {Math.round((impact.severity || 0) * 100)}%
                   {!available && delayTicks > 0 && (
-                    <span style={{ color: SECOND, fontWeight: 700 }}> · matures in {delayTicks} tick{delayTicks === 1 ? '' : 's'}</span>
+                    <span style={{ color: SECOND, fontWeight: 700 }}> · ready in {weeksPhrase(delayTicks)}</span>
                   )}
                 </div>
               </div>
               <IconButton
                 glyph="✓"
+                word={available ? undefined : 'Delayed'}
                 label={available
-                  ? 'Apply regional impact'
+                  ? 'Apply change'
                   : delayTicks > 0
-                    ? `Delayed: matures in ${delayTicks} tick${delayTicks === 1 ? '' : 's'}; advance the realm to apply`
-                    : 'Impact is delayed'}
+                    ? `Delayed: ready in ${weeksPhrase(delayTicks)}`
+                    : 'Delayed'}
                 disabled={!available}
                 onClick={() => onApplyImpact?.(campaign.id, impact.id)}
                 tone="primary"
@@ -233,7 +231,7 @@ export default function RegionalGraphSummary({
               />
               <IconButton
                 glyph="⊘"
-                label="Ignore regional impact"
+                label="Ignore change"
                 onClick={() => onIgnoreImpact?.(campaign.id, impact.id)}
                 tone="default"
                 size="md"
@@ -268,7 +266,7 @@ export default function RegionalGraphSummary({
               <span style={{ color: BODY, fontWeight: 700 }}>
                 {nodeNames.get(String(event.sourceSettlementId)) || event.sourceSettlementName || event.sourceSettlementId}
               </span>
-              <span>{event.sourceEvent?.type || 'event'} · {event.impactIds?.length || 0} impact{(event.impactIds?.length || 0) === 1 ? '' : 's'}</span>
+              <span>{String(event.sourceEvent?.type || 'event').replace(/_/g, ' ')} · {event.impactIds?.length || 0} change{(event.impactIds?.length || 0) === 1 ? '' : 's'}</span>
             </div>
           ))}
         </div>

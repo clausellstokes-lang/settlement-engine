@@ -20,6 +20,8 @@ import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { temporaryText } from '../searchTempText.js';
+import '../../styles/searchTempText.css';
 
 export default function CatalogPicker({
   items,
@@ -28,6 +30,7 @@ export default function CatalogPicker({
   categoryFilters,
   closeOnPick = false,
   triggerLabel,
+  example = '',          // one example the field finds (FIXES 8); the spoken name stays the placeholder
 }) {
   const mobile = useIsMobile();
   const [open, setOpen] = useState(false);
@@ -59,7 +62,7 @@ export default function CatalogPicker({
   if (!open) {
     return (
       <Button variant="gold" size="sm" icon={<Plus size={11}/>} onClick={() => setOpen(true)} style={{ marginTop:6 }}>
-        {triggerLabel || `Add from catalog (${items.length} available)`}
+        {triggerLabel || `Add from catalogue (${items.length} available)`}
       </Button>
     );
   }
@@ -69,17 +72,17 @@ export default function CatalogPicker({
       {/* Search bar */}
       <div style={{ display:'flex', alignItems:'center', gap:6, padding:'6px 8px', borderBottom:`1px solid ${BORDER}` }}>
         {/* eslint-disable-next-line jsx-a11y/no-autofocus -- focus the search field when the picker panel expands */}
-        <input value={query} onChange={e => setQuery(e.target.value)} placeholder={placeholder || 'Search catalog...'} aria-label={placeholder || 'Search catalog'} autoFocus style={{ flex:1, border:'none', background:'transparent', fontSize:chromeFontSize(FS.xs, mobile), fontFamily:sans, color:INK, outline:'none' }}/>
-        <IconButton Icon={X} label="Close catalog" tone="ghost" size="md" onClick={collapse}/>
+        <input className={example ? 'sf-temp-text' : undefined} value={query} onChange={e => setQuery(e.target.value)} placeholder={temporaryText(placeholder || 'Search catalogue...', example)} aria-label={placeholder || 'Search catalogue'} autoFocus style={{ flex:1, border:'none', background:'transparent', fontSize:chromeFontSize(FS.xs, mobile), fontFamily:sans, color:INK, outline:'none' }}/>
+        <IconButton Icon={X} label="Close catalogue" tone="ghost" size="md" onClick={collapse}/>
       </div>
 
       {/* Category filter pills */}
       {categoryFilters && categoryFilters.length > 1 && (
-        <div style={{ display:'flex', gap:3, padding:'4px 8px', flexWrap:'wrap', borderBottom:`1px solid ${BORDER}` }}>
+        <div data-blot-set style={{ display:'flex', gap:3, padding:'4px 8px', flexWrap:'wrap', borderBottom:`1px solid ${BORDER}` }}>
           {['All', ...categoryFilters].map(c => (
             <Button key={c} variant={catFilter===c ? 'gold' : 'ghost'} size="sm" aria-pressed={catFilter===c} onClick={() => setCatFilter(c)}
               style={{ minHeight:'auto', padding:'1px 7px', fontSize:chromeFontSize(FS.micro, mobile), fontWeight:catFilter===c?700:500, border:`1px solid ${catFilter===c?GOLD:BORDER}`, color:catFilter===c?GOLD:SECOND }}>
-              {c}
+              {printedGroupingOf(c)}
             </Button>
           ))}
         </div>
@@ -101,7 +104,7 @@ export default function CatalogPicker({
               </div>
               {item.desc && <div style={{ fontSize:chromeFontSize(FS.micro, mobile), color:MUTED, lineHeight:1.3, marginTop:1, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{item.desc}</div>}
             </div>
-            {item.category && <span style={{ fontSize:chromeFontSize(FS.micro, mobile), fontWeight:600, color:SECOND, background:`${SECOND}10`, padding:'1px 5px', flexShrink:0 }}>{item.category}</span>}
+            {item.category && <span style={{ fontSize:chromeFontSize(FS.micro, mobile), fontWeight:600, color:SECOND, background:`${SECOND}10`, padding:'1px 5px', flexShrink:0 }}>{printedGroupingOf(item.category)}</span>}
             {item.alreadyAdded && <span style={{ fontSize:chromeFontSize(FS.micro, mobile), color:MUTED, fontStyle:'italic' }}>Added</span>}
           </button>
         ))}
@@ -110,3 +113,4 @@ export default function CatalogPicker({
     </div>
   );
 }
+import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay

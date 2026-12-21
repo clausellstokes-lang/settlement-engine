@@ -52,7 +52,7 @@ describe('AuthPanel — confirm-password mismatch guard', () => {
     fill('auth.placeholder.password', 'abcdef');
     fill('auth.placeholder.confirmPassword', 'zzzzzz');
 
-    fireEvent.click(screen.getByRole('button', { name: t('auth.button.createAcct') }));
+    fireEvent.click(screen.getAllByRole('button', { name: t('auth.button.createAcct') }).find((b) => !b.hasAttribute('aria-pressed'))); // the action, not the tab that reads the same
 
     expect(authSignUp).not.toHaveBeenCalled();
     expect(screen.getByText(t('auth.error.passwordMismatch'))).toBeTruthy();
@@ -65,7 +65,7 @@ describe('AuthPanel — confirm-password mismatch guard', () => {
     fill('auth.placeholder.password', 'abcdef');
     fill('auth.placeholder.confirmPassword', 'abcdef');
 
-    fireEvent.click(screen.getByRole('button', { name: t('auth.button.createAcct') }));
+    fireEvent.click(screen.getAllByRole('button', { name: t('auth.button.createAcct') }).find((b) => !b.hasAttribute('aria-pressed'))); // the action, not the tab that reads the same
 
     // The 3rd arg is the Wave-D captchaToken (ADDITIVE, undefined while the
     // perimeterCaptcha flag is off — the mocked flags.js returns false here, so

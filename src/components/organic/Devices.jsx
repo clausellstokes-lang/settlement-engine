@@ -170,18 +170,19 @@ export function GroupLabel({ children, count = null }) {
  * margin column beside the entry and folds in above it on a phone. `stripe` (a colour) keeps a coloured left edge where a
  * form asks for one; `crisis` gives the one rubric rule. Parted from the next entry by a hairline. Given `kind`, the
  * ACCENT form decides where the kind and the edge go (deviceChoices :: accentOf): `todayStripe` is the live card's colour,
- * `keyed` form C's one keyed colour, drawn only on an entry with a clerk's word.
+ * `keyed` form C's one keyed colour, drawn only on an entry with a clerk's word. `testId` carries a switched tab's old card
+ * mark on the entry itself, beside its address (T-19 point 2 (d)); absent, the entry draws none.
  */
 export function Entry({ id, name, href, particulars: givenParts = null, word = null, margin: givenMargin = null,
   stripe: givenStripe = null, kind, accent = DEVICE_CHOICES.accent, todayStripe = null, keyed, crisis = false,
-  children = null, lines = [], className = '' }) {
+  children = null, lines = [], className = '', testId }) {
   const placed = kind !== undefined || todayStripe != null || keyed ? accentOf({ kind, status: word, todayStripe, ...(keyed ? { keyed } : {}) }, accent) : null;
   const particulars = placed ? placed.particulars : givenParts;
   const margin = placed ? placed.margin : givenMargin;
   const stripe = placed ? placed.stripe : givenStripe;
   const style = stripe ? { '--lk-stripe': stripe } : undefined;
   return (
-    <section id={id} className={cx('lk-entry', margin != null && 'lk-entry--keyed', stripe && 'lk-entry--striped',
+    <section id={id} data-testid={testId} className={cx('lk-entry', margin != null && 'lk-entry--keyed', stripe && 'lk-entry--striped',
       crisis && 'lk-entry--crisis', className)} style={style}>
       {margin != null && <div className="lk-entry__key">{margin}</div>}
       <div className="lk-entry__body">
@@ -365,7 +366,8 @@ export function DeviceRule({ variant = 'single' }) {
  * named as the live one, each tab a real button (the house's, its box unset) with role tab, aria-selected, the live ids
  * (`{idPrefix}-group-{id}`, `{idPrefix}-tab-{id}` with aria-controls `{idPrefix}-panel-{id}`) and a roving tabIndex; the
  * arrow keys (wrapping), Home and End select and move the focus on the next frame; the selected sub-tab is brought into
- * view in its row when the selection changes. The tones change the drawing only, as they do live.
+ * view in its row, by the row's own sideways scroll alone, at mount and when the selection changes. The tones change the
+ * drawing only, as they do live.
  */
 const TAB_KEYS = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
 function onTabKeys(ids, current, pick, idOf) {
@@ -387,13 +389,49 @@ function onTabKeys(ids, current, pick, idOf) {
 
 export function IndexTabs({ groups, active, tabs, activeTab, launch = [], onGroup = null, onTab = null, idPrefix = 'sf' }) {
   const subsRef = useRef(null);
+  const groupsRef = useRef(null);
   const subClass = (t) => cx('lk-tabs__sub', t.id === activeTab && 'is-on', (t.crisis || t.tone === 'crisis') && 'is-crisis',
     (launch.includes(t.id) || t.tone === 'launch') && 'is-launch');
+  // THE ROW ALONE MOVES (LOOK CHROME 2, T-34 point 3): the selected sub-tab is brought into view by the row's own sideways
+  // scroll, never by the platform's call into view (which also moves the window), and only when the selection changes and
+  // once at mount: never on a re-render that changes no selection, whatever the handler's identity.
+  const live = !!onTab;
+  // GALLERY VISITOR 1, unit (53): the main tabs' row, where it scrolls (a phone's row of five), brings its chosen tab into view alike.
   useLayoutEffect(() => {
-    if (!onTab || !subsRef.current) return;
-    const on = subsRef.current.querySelector('[aria-selected="true"]');
-    if (on && typeof on.scrollIntoView === 'function') on.scrollIntoView({ inline: 'nearest', block: 'nearest' });
-  }, [onTab, activeTab]);
+    for (const row of [subsRef.current, groupsRef.current]) {
+      const on = live && row ? row.querySelector('[aria-selected="true"]') : null;
+      if (!on) continue;
+      const r = row.getBoundingClientRect();
+      const t = on.getBoundingClientRect();
+      if (t.left < r.left) row.scrollLeft -= r.left - t.left;
+      else if (t.right > r.right) row.scrollLeft += Math.min(t.right - r.right, t.left - r.left);
+    }
+  }, [live, activeTab, active]);
+  // THE ROW SHOWS WHERE TABS LIE PAST ITS EDGE (CURES LOOK B 1, unit (20)): on the live row, the side with tabs beyond the
+  // edge is marked (`data-more-start`, `data-more-end`) and the sheet fades that edge into the paper; a side with nothing
+  // beyond it is not marked. Look only: written straight to the row, no render, no tab's word, order or role moved.
+  useLayoutEffect(() => {
+    const rows = [subsRef.current, groupsRef.current].filter(Boolean);
+    if (!live || !rows.length) return undefined;
+    const marks = rows.map((row) => {
+      const mark = () => {
+        const max = row.scrollWidth - row.clientWidth;
+        const at = Math.abs(row.scrollLeft);
+        row.toggleAttribute('data-more-start', max > 1 && at > 1);
+        row.toggleAttribute('data-more-end', max > 1 && at < max - 1);
+      };
+      mark();
+      row.addEventListener('scroll', mark, { passive: true });
+      return [row, mark];
+    });
+    const all = () => marks.forEach(([, mark]) => mark());
+    const seen = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(all) : null;
+    if (seen) rows.forEach((row) => seen.observe(row)); else window.addEventListener('resize', all);
+    return () => {
+      marks.forEach(([row, mark]) => row.removeEventListener('scroll', mark));
+      if (seen) seen.disconnect(); else window.removeEventListener('resize', all);
+    };
+  }, [live, tabs.length, activeTab, groups.length, active]);
   if (!onGroup && !onTab) {
     return (
       <nav className="lk-tabs" aria-label="Dossier sections">
@@ -402,7 +440,7 @@ export function IndexTabs({ groups, active, tabs, activeTab, launch = [], onGrou
             <a key={g.id} role="tab" aria-selected={g.id === active} className={cx('lk-tabs__group', g.id === active && 'is-on')} href={`#${g.id}`}>{g.label}</a>
           ))}
         </div>
-        <div className="lk-tabs__subs" role="tablist">
+        <div data-blot-set className="lk-tabs__subs" role="tablist">
           {tabs.map((t) => (
             <a key={t.id} role="tab" aria-selected={t.id === activeTab} className={subClass(t)} href={`#${t.id}`}>{t.label}</a>
           ))}
@@ -419,13 +457,13 @@ export function IndexTabs({ groups, active, tabs, activeTab, launch = [], onGrou
   return (
     <div className="lk-tabs">
       {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- roving tabIndex lives on the child tabs (WAI-ARIA tabs pattern, as the live strips); the tablist forwards the arrow keys but is not itself a focus stop */}
-      <div className="lk-tabs__groups" role="tablist" aria-label="Dossier sections"
+      <div className="lk-tabs__groups" role="tablist" aria-label="Dossier sections" ref={groupsRef}
         onKeyDown={onGroup ? onTabKeys(groups.map((g) => g.id), active, onGroup, groupId) : undefined}>
         {groups.map((g) => tab(g.id, g.id === active, cx('lk-tabs__group', g.id === active && 'is-on'), groupId(g.id),
           onGroup ? () => onGroup(g.id) : undefined, g.label))}
       </div>
       {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- roving tabIndex lives on the child tabs (WAI-ARIA tabs pattern, as the live strips); the tablist forwards the arrow keys but is not itself a focus stop */}
-      <div className="lk-tabs__subs" role="tablist" aria-label="Dossier tabs" ref={subsRef}
+      <div data-blot-set className="lk-tabs__subs" role="tablist" aria-label="Dossier tabs" ref={subsRef}
         onKeyDown={onTab ? onTabKeys(tabs.map((t) => t.id), activeTab, onTab, tabId) : undefined}>
         {tabs.map((t) => tab(t.id, t.id === activeTab, subClass(t), tabId(t.id), onTab ? () => onTab(t.id) : undefined,
           t.label, `${idPrefix}-panel-${t.id}`))}
@@ -480,9 +518,25 @@ export function Quotation({ lines }) {
   return <blockquote className="lk-quote">{lines.map((t, k) => <p key={k}>{t}</p>)}</blockquote>;
 }
 
-/** THE FEINT FIELD: a writing field on feint rules (in slate inside an `lk-slate` block), its hint as the placeholder. */
-export function FeintField({ className = '', labelledBy, placeholder, rows = 8 }) {
-  return <textarea className={cx('lk-feint', className)} aria-labelledby={labelledBy} placeholder={placeholder} rows={rows} />;
+/**
+ * THE FEINT FIELD: a writing field on feint rules (in slate inside an `lk-slate` block), its hint as the placeholder.
+ * Handed a `value` and an `onChange` (LOOK NOTES C 1, T-24 point 5 (a), additive) it is the caller's controlled field;
+ * handed neither, it is drawn exactly as before. Handed `grow` (CURES LOOK 3, the owner's words of 2026-12-16: the notes "should
+ * theoretically be infinite and extend the bottom of the paper") it grows with its text: no scroll inside it and no drag handle,
+ * its height its text's, never less than its rows; handed `maxLength`, it stops there. Without them, as before.
+ */
+export function FeintField({ className = '', labelledBy, placeholder, rows = 8, value, onChange, grow = false, maxLength }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!grow || !el) return undefined;
+    const fit = () => { el.style.height = 'auto'; el.style.height = `${el.scrollHeight}px`; };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [grow, value]);
+  return <textarea ref={ref} className={cx('lk-feint', grow && 'lk-feint--grow', className)} aria-labelledby={labelledBy}
+    placeholder={placeholder} rows={rows} value={value} onChange={onChange} maxLength={maxLength} />;
 }
 
 /**
@@ -515,21 +569,22 @@ export function Fold({ summary, children, open = false }) {
 }
 
 /**
- * A SECTION FOLD (F2, the proving Economics tab, 2026-12-05): a section whose head is its own control, kept where the live
- * page folds a section (its "▲/▼" header button). A <details> whose summary is the section head at the head size, the
- * "?" pill beside it when the live page prints one; `open` is the live section's first-paint state (the live
- * `defaultOpen`), open unless told otherwise. The marker is drawn by a sheet, never printed: by the kit's own sheet
- * (src/styles/organicDevices.css) since unit K5, with the fold's rule, its room and its 44 px target.
+ * A SECTION OF A SETTLEMENT'S PAGE (F2, the proving Economics tab, 2026-12-05). IT DOES NOT FOLD (CURES AFTER 12, unit C7; the
+ * owner's words of 2026-12-19: "sections in the dossier itself are collapsible. They should not be. Remove those."; Z-15 point
+ * 5): a plain heading at the head size, the "?" pill beside it when the page prints one, over a body that always stands. The
+ * head is no control and draws no fold's mark. The head's line and the body keep their class names (`lk-secfold__summary`,
+ * `lk-secfold__body`) so that a sheet placing a mark in the head's line still matches, and the heading keeps its id (the
+ * bookmark's section links go to it). An `open` handed by a tab is no longer read: every section stands open.
  */
-export function SectionFold({ head, pill = null, open = true, id, headCase = DEVICE_CHOICES.headCase, children }) {
+export function SectionFold({ head, pill = null, id, headCase = DEVICE_CHOICES.headCase, children }) {
   return (
-    <details className="lk-secfold" open={open}>
-      <summary className="lk-sechead lk-secfold__summary">
+    <div className="lk-secfold">
+      <div className="lk-sechead lk-secfold__summary">
         <h2 className="lk-sechead__text" id={id}>{typeof head === 'string' ? headIn(head, headCase) : head}</h2>
         {pill && <InfoPill text={pill} />}
-      </summary>
+      </div>
       <div className="lk-secfold__body">{children}</div>
-    </details>
+    </div>
   );
 }
 

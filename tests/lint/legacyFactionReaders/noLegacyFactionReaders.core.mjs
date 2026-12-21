@@ -42,7 +42,6 @@ export const OTHER_SHAPES = Object.freeze({
   'src/components/new/tabs/HistoryTab.jsx': 'a tension\'s faction names', 'src/components/new/tabs/OverviewTab.jsx': 'a tension\'s faction names',
   'src/components/new/tabs/PowerTab.jsx': 'r = powerStructure',
   // JOIN CURES 2 (the nineteenth chair's N-96 (b)): one of these two rows leaves when the tab's switch retires its twin.
-  'src/components/organic/proving/PowerRegister.jsx': 'r = powerStructure (the proving twin of PowerTab.jsx)',
   'src/components/settlement/EventComposer.jsx:179': 'the DM\'s custom powers',
   'src/components/dossier/CascadePreviewPanel.jsx:288': 'the preview\'s powers count (MERGE-5AB ruling 1: the preview is the edit layer\'s)',
   'src/lib/editFingerprint.js:63': 'the preview\'s powers count (MERGE-5AB ruling 1)',
@@ -77,8 +76,8 @@ export const OTHER_SHAPES = Object.freeze({
   // S-G1 V-7 (7) (2026-11-28): the voices' tension card reads a tension's faction names (ruling 3: never a member of a power the
   // tension names voices it), the shape HistoryTab's, plotHooks' and viewModel's rows hold; read by VOICES-ENGINE at the site;
   // re-keyed by identity 371 -> 373 (V-2's gate red, 20:08: the tension loop typed, `rec(tension)` above it); 373 -> 376
-  // (V-8 (5): three lines of the file's head on a power's rename, above it); 376 -> 382 (V-9 (2): the seat card's governments); 382 -> 388 (V-9 (10): the seat's rows); 388 -> 392 (V-9 (10): the seat's people); 392 -> 400 (V-9 (13)-a: the band); 400 -> 403 (V-9 (13)-b); 403 -> 410 (V-9 (14): the vacant seat); 410 -> 419 (PEOPLE VOICES 1, e317abce37, JOIN CURES 4: nine lines above it, the line itself byte-identical)
-  'src/domain/voices/cardsOf.js:419': 'a tension\'s faction names',
+  // (V-8 (5): three lines of the file's head on a power's rename, above it); 376 -> 382 (V-9 (2): the seat card's governments); 382 -> 388 (V-9 (10): the seat's rows); 388 -> 392 (V-9 (10): the seat's people); 392 -> 400 (V-9 (13)-a: the band); 400 -> 403 (V-9 (13)-b); 403 -> 410 (V-9 (14): the vacant seat); 410 -> 419 (PEOPLE VOICES 1, e317abce37, JOIN CURES 4: nine lines above it, the line itself byte-identical); 419 -> 420 (RUMORS 1 unit 4, 8f7a798314, merge 21: one line above it; JOIN CURES 7, the chair's word, N-125)
+  'src/domain/voices/cardsOf.js:420': 'a tension\'s faction names',
   // density plan / ladder rows that PEOPLE-1 retires with the roster (kept so the draft is exact at the base):
   'src/generators/density/applyDensityLaw.js:269': 'the density plan', 'src/generators/density/applyDensityLaw.js:375': 'a powerStructure copy',
   'src/generators/density/applyDensityLaw.js:476': 'the density plan',

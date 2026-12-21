@@ -112,7 +112,7 @@ function makeState(overrides = {}) {
 }
 
 const NO_RAIL = () =>
-  expect(screen.queryByRole('complementary', { name: 'How this was simulated' })).toBeNull();
+  expect(screen.queryByRole('complementary', { name: 'How it was made' })).toBeNull();
 
 beforeEach(() => { H.state = makeState(); });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
@@ -133,17 +133,19 @@ describe('the post-forge surface carries no above-dossier receipts (§767.2/§77
 });
 
 describe('the dossier lands head-first', () => {
-  test('toolbar → dossier → save row, and NO "What a new roll keeps" section (owner order 2026-09-17)', async () => {
+  // THE SAVE ROW LEFT THE PAGE (DRAFT ACTIONS 1; the owner's word of 2026-12-15, T-35 point 2 (c)): its controls are the
+  // dossier's bookmarks' actions, so this case no longer finds a row after the dossier (tests/components/draftRowLeaves.test.jsx
+  // finds none there).
+  test('toolbar → dossier, and NO "What a new roll keeps" section (owner order 2026-09-17)', async () => {
     const { container } = render(<GenerateWizard isMobile={false} />);
     const dossier = await screen.findByTestId('dossier-body');
-    const back = screen.getByRole('button', { name: 'Back' });
-    const saveRow = await screen.findByTestId('save-row');
-    // DOCUMENT_POSITION_FOLLOWING (4): the dossier follows the toolbar…
-    expect(back.compareDocumentPosition(dossier) & 4).toBe(4);
-    // …and the save row follows the dossier.
-    expect(dossier.compareDocumentPosition(saveRow) & 4).toBe(4);
+    // the toolbar found by its own hook (it draws no "Back" since DRAFT ACTIONS 8's S4)
+    const bar = container.querySelector('[data-dark-bar]');
+    expect(bar, 'the toolbar stands').not.toBeNull();
+    // DOCUMENT_POSITION_FOLLOWING (4): the dossier follows the toolbar.
+    expect(bar.compareDocumentPosition(dossier) & 4).toBe(4);
     // The owner: "Remove the entire section that says what a new roll keeps and any button
-    // associated with that." The render above is live (dossier and save row present).
+    // associated with that." The render above is live (the dossier present).
     expectAbsentWithAnchor(container.textContent, 'What a new roll keeps', 'dossier',
       'the "What a new roll keeps" section is back below the dossier');
   });
@@ -198,7 +200,7 @@ describe('PipelineRail viewer mode — §807(b)', () => {
     H.state = makeState({ pipelineHistory: [], settlement: null });
     const { default: PipelineRail } = await import('../../src/components/PipelineRail.jsx');
     render(<PipelineRail settlement={SETTLEMENT} />);
-    const block = await screen.findByRole('complementary', { name: 'How this was simulated' });
+    const block = await screen.findByRole('complementary', { name: 'How it was made' });
     expect(block).toBeTruthy();
     // No fabricated step receipts: the registry labels of a generating session
     // are absent (anchored: the block itself rendered above).

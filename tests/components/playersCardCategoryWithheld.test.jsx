@@ -6,7 +6,7 @@
  *
  * The veil's floor keeps a card's `category`; the PRINT asks `display/cardCategoryShown.js :: cardCategoryShownOf`, so a
  * card that carries no role on the page prints no category: no archetype line under the name, no category colour on the
- * card or on the Summary's Key Figures stripe. A card whose role the page shows keeps its category, so the owner's page
+ * card or on the Summary's Key NPCs stripe. A card whose role the page shows keeps its category, so the owner's page
  * (every born card carries a role) reads as before.
  *
  * The page is built as the party link builds it (`lib/gallery.js`): `projectShareVeil(toPublicSafe(the saved record),
@@ -141,6 +141,7 @@ describe('AR-4 · the players\' chip of a veiled power reads its printed name', 
     cleanup();
     return text;
   };
+  // THE SWITCH'S FORM (TABS SWITCH F 1, T-19 point 2 (c)): the rebuilt card reads the power's name, then its word, then its chip
   for (const [seed, dials] of CRIM) {
     it(`${seed} (${dials.settType}): the ruler's chip on the players' page and the owner's preview is its printed name's; the owner's page as before`, () => {
       const owner = bornAt(seed, dials);
@@ -150,10 +151,10 @@ describe('AR-4 · the players\' chip of a veiled power reads its printed name', 
       const chip = LABEL[printedNameArchetypeOf(ruler.faction)];
       expect(chip, 'anchored').toBe('Government');
       const players = tabText(page, { publicDossier: true });
-      expect(players).toContain(`Ruler${ruler.faction}${chip}`);
-      expect(players).not.toContain(`Ruler${ruler.faction}Criminal`); // anchored: the same text holds the ruler's row with its printed name's chip (the line above)
-      expect(tabText(owner, { playerView: true }), 'the owner\'s preview').toContain(`Ruler${ruler.faction}${chip}`);
-      expect(tabText(owner, {}), 'the owner\'s page').toContain(`Ruler${ruler.faction}Criminal`);
+      expect(players).toContain(`${ruler.faction} Ruler${chip}`);
+      expect(players).not.toContain(`${ruler.faction} RulerCriminal`); // anchored: the same text holds the ruler's row with its printed name's chip (the line above)
+      expect(tabText(owner, { playerView: true }), 'the owner\'s preview').toContain(`${ruler.faction} Ruler${chip}`);
+      expect(tabText(owner, {}), 'the owner\'s page').toContain(`${ruler.faction} RulerCriminal`);
     }, 60_000);
   }
   for (const [seed, dials] of CRIM.slice(0, 2)) {

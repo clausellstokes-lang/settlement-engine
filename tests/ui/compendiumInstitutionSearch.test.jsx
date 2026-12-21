@@ -14,6 +14,11 @@
  * shrines, churches and the like, so it stays a no-match by the data, not the search).
  */
 import { describe, it, expect, afterEach, vi } from 'vitest';
+// RE-AIMED (CURES AFTER 16, item (32)): the Compendium's Operations section is hidden as the build stands
+// (lib/compendiumOperationsGate.js compendiumOperationsShown; its HIDDEN branch is held by tests/ui/compendiumOperationsHidden.test.jsx).
+// This file reads the section drawn: the build's switch is set on before the modules load (the search index is built at
+// load), and again before each case where the file clears its stubs; every assertion is as it was.
+vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
 import { render, cleanup, act, fireEvent } from '@testing-library/react';
 import { COMPENDIUM_DATA as CD } from '../../src/domain/compendium/generated/compendiumData.generated.js';
 import { searchCompendium, COMPENDIUM_INDEX } from '../../src/domain/compendium/searchIndex.js';
@@ -81,7 +86,8 @@ describe('H6 — institutions in the global search', () => {
     await act(async () => { fireEvent.click(target.querySelector('button')); });
     expect(window.location.pathname).toBe('/compendium/institutions');
     expect(window.location.hash).toBe(`#${institutionAnchor('Wayside inn')}`);
-    expect(container.querySelector('input[aria-label="Search this section"]').value).toBe('Wayside inn');
+    expect(document.getElementById(container.querySelector('input#cx-section-search').getAttribute('aria-labelledby')).textContent).toBe('Search this section');
+    expect(container.querySelector('input#cx-section-search').value).toBe('Wayside inn');
     expect(container.querySelector(`#${institutionAnchor('Wayside inn')}`)).not.toBeNull();
   });
 });

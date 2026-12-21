@@ -39,7 +39,7 @@
 
 /* 2. THE PAPER: main::before, flat page tone, opaque over the core (the sheet's box), dissolving through the
    page's seeded mask across the bands outside it. */
-.page-wash main#main-content {
+.page-wash:not([data-sheet="dossier"]) main#main-content {
   --wash-m: 0px;                                     /* the core is the sheet's box itself */
   --wash-band: calc(0px - var(--sf-header-h));       /* desk: the head band lies under the header strip */
   --wash-fband: 44px;                                /* painting left between the foot of the wash and the footer */
@@ -50,7 +50,10 @@
   overflow-x: clip;
   padding: 0;                                        /* App.jsx gives main no padding of its own under the wash */
 }
-.page-wash main#main-content::before {
+/* THE SEAMLESS FADE (DOSSIER GROUND 4; the twentieth chair's ruling on its trials): a reading page's flat paper stops 36 px
+   outside its text column (the sheet's own padding is --space-8), so that as much of the veiled picture shows as can. */
+.page-wash[data-sheet="reading"] main#main-content { --wash-m: calc(36px - var(--space-8)); }
+.page-wash:not([data-sheet="dossier"]) main#main-content::before {
   content: '';
   position: absolute;
   z-index: -1;
@@ -68,7 +71,7 @@
 }
 
 /* 3. THE SHEET ON THE WASH: the head and foot room sits on the grammar's root; the sheet keeps its box. */
-.page-wash .sg {
+.page-wash:not([data-sheet="dossier"]) .sg {
   padding: calc(var(--wash-band) + var(--wash-dt)) var(--space-6) calc(var(--wash-db) + var(--wash-fband));
 }
 
@@ -76,12 +79,12 @@
    is set WHOLE across the head of the page, sized to the screen's width, scrolling with the page, and dissolves
    down into the paper. It never rests on a background pinned to the screen. */
 @media (max-width: 600px) {
-  .page-wash main#main-content {
+  .page-wash:not([data-sheet="dossier"]) main#main-content {
     --wash-band: 26px;
     --wash-fband: 36px;
     --core-half: 50vw;
   }
-  .page-wash main#main-content::before { left: calc(0px - var(--wash-dl)); width: calc(100% + var(--wash-dl) + var(--wash-dr)); }
+  .page-wash:not([data-sheet="dossier"]) main#main-content::before { left: calc(0px - var(--wash-dl)); width: calc(100% + var(--wash-dl) + var(--wash-dr)); }
   .page-wash.page-painted.parchment-bg,
   .page-wash.page-bg.parchment-bg {
     background-size: auto, 100% auto;
@@ -89,15 +92,478 @@
     background-attachment: scroll, scroll;
     background-repeat: no-repeat, no-repeat;
   }
-  .page-wash .sg { padding-left: 0; padding-right: 0; }
+  .page-wash:not([data-sheet="dossier"]) .sg { padding-left: 0; padding-right: 0; }
   /* the first line: the paper's own rise is room enough above the head (the chair, 2026-12-06) */
-  .page-wash .sg .sg-sheet { padding-top: var(--space-3); }
+  .page-wash:not([data-sheet="dossier"]) .sg .sg-sheet { padding-top: var(--space-3); }
 }
 
-/* 5. PRINT: text on plain paper. No veil, no mask, no painting. */
+/* 6. A SETTLEMENT'S PAGE (the owner's word of 2026-12-14: no line round the dossier, its paper fading into the
+   picture; the twentieth chair's T-30 point 3; DOSSIER GROUND 1). The sheet `dossier` takes the veil (1, and on a phone
+   4's painting at the page's head) as every wash, and none of the main's or the sheet's rules of 2 to 4: main keeps its
+   own room (App.jsx) and draws no paper, so the dossier's box does not move. THE PAPER IS THE DOSSIER'S OWN: the card
+   (`.dossier-ground`, OutputContainer.jsx) paints it as its border image, outset past its box on its sides and at its
+   foot and drawn there alone (the image is sliced so that nothing of it lies over the box, whose ground stays the
+   card's own), and over the box's one edge pixel, unpainted by the card. From the generated
+   src/styles/wash/wash-dossier.css: `--wash-paper`, the paper in the page tone (the wash's own paper, which the
+   rebuilt tabs paint inside the box) dissolving along its seeded outline;
+   `--wash-paper-slice`, `--wash-paper-band` and `--wash-paper-reach`, the ring of its bands (`--wash-dl`, `--wash-dr`,
+   `--wash-db`). Painted with the card it is clipped by none of the card's overflow, adds no
+   scroll width, makes no stacking context, and lies under every word and control of the page that follows the card.
+   At its head it reaches no higher than the box: the dark bar stays hard. On a phone the sides are flat paper reaching
+   past the window's edge (the outline's phone block). THE PAPER IS DRAWN AT A FIXED SIZE WHATEVER THE PAGE'S HEIGHT
+   (T-43 point 2 (c); DOSSIER GROUND 3): the image is one fixed box about a screen tall; its corners give the head band
+   and the foot's ends, and its middle slices, whose noise is stitched to them, repeat whole (`round`) down the sides
+   and across the foot, so the paper costs the same on a card of one screen and of eight. */
+.page-wash[data-sheet="dossier"] .dossier-ground {
+  border-image: var(--wash-paper) var(--wash-paper-slice) / var(--wash-paper-band) / var(--wash-paper-reach) round;
+  /* ONE SHEET (below): the paper's sides begin 4 px under the dark bar's foot (`--sheet-dark-h`, the bar's foot below the
+     card's top, handed by organic/DossierBar.jsx; none where the bar stands above the card), where the dark's own end;
+     at the desk `--wash-dark-below` px under it (the dark's wandering foot, below), less the bar's room where the bar
+     stands above the card (its room lies between them) */
+  border-image-width: calc(var(--sheet-dark-h, calc(0px - var(--wash-dark-room))) + var(--wash-dark-below)) var(--wash-paper-sides);
+}
+/* The page's foot: room after the page's last line for the paper's foot band and the wash's own strip of painting
+   before the footer (2's --wash-fband), so that at the page's end the paper dissolves wholly into the picture. The
+   page grows at its foot; nothing above it moves. */
+.page-wash[data-sheet="dossier"] main#main-content::after {
+  content: '';
+  display: block;
+  height: calc(var(--wash-db) + 44px);
+}
+@media (max-width: 600px) {
+  .page-wash[data-sheet="dossier"] main#main-content::after { height: calc(var(--wash-db) + 36px); }
+}
+/* ONE SHEET, ONE OUTLINE (the owner's words of 2026-12-15: "The black back and the paper should be considered one and the
+   same ... rather consider it all the same paper (fade included) where the black bar is simply turned black continuous and
+   seamless"; the twentieth chair's ruling to DOSSIER GROUND 6, points 2 and 3). The bar at a settlement's head, a saved or
+   shared page's (`.lk-db`, organic/DossierBar.jsx) and a made draft's (generate/WizardOutputToolbar.jsx), each marked
+   `data-dark-bar`, keeps its place, its height, its words and its controls, has no outline, mask or fade of its own, and
+   lays its own ground aside here (`--dark-bar-paint`, `--dark-bar-shadow`, which each bar reads with its own as the
+   fallback). THE SHEET'S TOP BAND is the dark: the image `--wash-dark` (generated: the dossier's one outline and noise, its
+   top slice alone, turning to the paper's tone in its last rows), drawn as the bar's layer over the card's width from the
+   bar's top to 4 px under its foot (where the paper's sides begin, above), its head band dissolving above the bar's top
+   and its two ends dissolving by the paper's own sides, no foot: from dark to paper no line. The layer makes the bar a
+   group of its own (so it lies over the card's paper and under the bar's words); the card's clip gives it its room. */
+/* THE DARK'S FOOT AND ITS TWO ENDS WANDER (DOSSIER GROUND 7, unit C2; the twenty-first chair's order of 16:12 UTC on
+   2026-12-15, by the owner's word "a bit more organic blend between them. like the borders"): at the desk the layer runs
+   `--wash-dark-below` px under the bar's foot, its foot's band drawn as the image's own bottom slice at its own px
+   (`--wash-dark-slice`, `--wash-dark-band`), so the wandering edge is the same on a bar of any height; the bar keeps
+   `--wash-dark-room` px over what follows it; the layer lies OVER what follows (the search row's ground, the box's) and
+   takes no pointer, and none of its dark lies on a word or a control (e2e/dossier-sheet-head.spec.js (d)). The phone:
+   4 px and no room, as before. */
+.page-wash[data-sheet="dossier"] [data-dark-bar] { --dark-bar-paint: transparent; --dark-bar-shadow: none; isolation: isolate; margin-bottom: var(--wash-dark-room, 0px); }
+.page-wash[data-sheet="dossier"] .lk-db { position: relative; }
+/* over the box's ground, where the box stands (the desk; the phone reads right as it stands) */
+@media (min-width: 601px) { .page-wash[data-sheet="dossier"] .lk-db { z-index: 3; } }
+.page-wash[data-sheet="dossier"] [data-dark-bar]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0 0 calc(0px - var(--wash-dark-below, 4px));
+  border: 0 solid transparent;
+  border-image: var(--wash-dark) var(--wash-dark-slice) / var(--wash-dark-band) / var(--wash-dark-reach) round;
+}
+/* a saved or shared page's bar stands inside the card's one-pixel edge: its layer takes the card's own width */
+.page-wash[data-sheet="dossier"] .lk-db::before { inset: -1px -1px calc(0px - var(--wash-dark-below, 4px)); }
+.page-wash[data-sheet="dossier"] .dossier-ground:has([data-dark-bar]) { overflow-clip-margin: var(--wash-dark-clip); }
+@media (min-width: 80rem) {
+  /* where the box stands the card clips its height alone (organic/dossierRail.css), and a clip on one side only takes no
+     margin: there it does not clip its height while it holds the bar, nor where the bar stands just above it (a made
+     draft), so the box's own top edge is never cut straight (unit C3) */
+  .page-wash[data-sheet="dossier"] .dossier-ground:has([data-dark-bar]):has(.lk-sl-sheet > .lk-dr-pin),
+  .page-wash[data-sheet="dossier"] [data-dark-bar] + .oc-arrival > .dossier-ground:has(.lk-sl-sheet > .lk-dr-pin) { overflow-y: visible; }
+}
+/* THE JOINT OF THE BAR AND THE BOX (DOSSIER GROUND 8 and 9, unit C3; the owner's words of 2026-12-15, "you see how moving
+   the bookmark up (which I like) has cut into the dark bar? please fix that"; the twenty-first chair's ruling on the seam:
+   ONE LAYER PAINTS THE PAPER). At the desk the dark's image carries the dark alone (scripts/generate-wash-outlines.mjs), and
+   THE CARD PAINTS EVERY PIXEL OF PAPER, ITS SIDES FROM ITS OWN TOP (its top corners the outline's own head band, drawn once,
+   so the sides come in from the card's top as the outline's head does, and repeat below): on a saved or shared page the bar
+   stands inside the card; on a made draft, where the bar stands above the card, THE CARD BEGINS AT THE BAR'S TOP, under the
+   bar, and gives the same length back as room inside it, so its words do not move. That length (`--sheet-bar-lift`) is
+   handed by the same read as `--sheet-dark-h` (OutputContainer.jsx), kept as the bar grows, and the bar (its own layer, over
+   the card) keeps its words over the card's paper. So no two images of paper meet: no row of the joint ends straight, and
+   the box (over the card's paper, under the bar's layer) keeps its words clear of the dark. */
+/* AT EVERY WIDTH (CURES LOOK 1, unit (9); the twenty-first chair's X-8 point 6 (9)): at a phone the dark bar takes the edge it has at
+   the desk (the generated phone block carries the same wandering foot), so the card paints the paper from the bar's top there too. */
+.page-wash[data-sheet="dossier"] .dossier-ground { border-image-width: var(--wash-paper-band); border-image-outset: 12px var(--wash-dr) var(--wash-db) var(--wash-dl); }
+.page-wash[data-sheet="dossier"] [data-dark-bar] + .oc-arrival > .dossier-ground {
+  margin-top: calc(0px - var(--sheet-bar-lift, 0px));
+  padding-top: var(--sheet-bar-lift, 0px);
+}
+
+/* THE FOOTER'S STRIP FADES AT ITS HEAD (the owner's word of 2026-12-15, "no straight lines or borders showing at all";
+   the twentieth chair's T-46 point 3 (f), its extension, and T-49 point 13 (c); DOSSIER GROUND 5). On every page that
+   stands on the picture the site's strip at the window's foot (App.jsx) draws its own ground (`--dark-strip-ground`)
+   upward past its box, through the generated mask `--wash-strip`, and down over the line across its head, which the
+   full dark covers: its head dissolves into the picture along a wandering line. Its links stand on the full dark;
+   nothing of its place, height or links moves. */
+.page-wash > footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: calc(var(--wash-strip-dt) + 1px);
+  pointer-events: none;
+  background: var(--dark-strip-ground);
+  -webkit-mask: var(--wash-strip) 0 0 / 100% 100% no-repeat;
+  mask: var(--wash-strip) 0 0 / 100% 100% no-repeat;
+}
+
+/* 5. PRINT: text on plain paper. No veil, no mask, no painting, no paper past the dossier's box. */
 @media print {
   .page-wash.page-painted.parchment-bg,
   .page-wash.page-bg.parchment-bg { background: none; }
   .page-wash main#main-content::before { content: none; }
   .page-wash .sg { padding: 0; }
+  .page-wash[data-sheet="dossier"] .dossier-ground { border-image: none; }
+  .page-wash[data-sheet="dossier"] main#main-content::after { content: none; }
+  .page-wash[data-sheet="dossier"] [data-dark-bar] { --dark-bar-paint: initial; --dark-bar-shadow: initial; }
+  .page-wash[data-sheet="dossier"] [data-dark-bar]::before { content: none; }
+  .page-wash > footer::before { content: none; }
+}
+
+/* ── CURES LOOK B 1 ─────────────────────────────────────────────────────────────────────────────────────────────────
+   (33) THE PAPER'S HEADROOM ON FIRST LOAD (the owner's word of 2026-12-16): at the desk a page that lays its paper on a
+   painting starts that paper as far below the header strip as a settlement's page starts its dark bar, by that page's own
+   room (`--sf-page-room`, handed by App.jsx from the same expression as its padding), so the two cannot drift apart. The
+   whole sheet moves down with the paper; the paper's top dissolves into the painting by its own mask, as its sides do.
+   A settlement's page and every phone width (2 and 4 above) are as they were. */
+@media (min-width: 601px) {
+  .page-wash:not([data-sheet="dossier"]) main#main-content { --wash-band: var(--sf-page-room, calc(0px - var(--sf-header-h))); }
+}
+
+/* ── CURES LOOK B 3 ─────────────────────────────────────────────────────────────────────────────────────────────────
+   (65) THE PAPER ENDS WITH ITS TEXT (the owner's word of about 11:37 UTC on 2026-12-16, "make sure height is determined by
+   text"). The paper (2 above) spanned main, and main is held at least the window's height (index.css `.app-route-main`, the
+   route's floor against a shift while a page's chunk loads), so a short page's paper ran on to the footer. At the desk, under
+   the wash (a settlement's page apart, whose ground is the dossier's own), the paper is drawn on the page's grammar root
+   instead, by the same rule and the same seeded mask: it ends the sheet's own foot room below the last line and dissolves
+   there as at its top and sides; main keeps its floor, so on a short page the footer still stands at the window's foot and
+   the painting shows between. A page taller than the window ends exactly where it did. AT A PHONE (600 px and under) the
+   painting stands at the page's head alone and the ground below it is the paper's own tone, so the paper runs on to the
+   footer as it did (4 above): ending it there would leave only a faint seam. */
+@media (min-width: 601px) {
+  .page-wash:not([data-sheet="dossier"]) main#main-content:has(.sg)::before { content: none; }
+  .page-wash:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg) { position: relative; }
+  .page-wash:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    top: var(--wash-band);
+    bottom: var(--wash-fband);
+    left: calc(50% - var(--core-half) - var(--wash-dl));
+    width: calc(2 * var(--core-half) + var(--wash-dl) + var(--wash-dr));
+    background: var(--sem-page-bg);
+    -webkit-mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
+            mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
+    will-change: transform;
+  }
+}
+/* THE CONSISTENCY PASS (the chair's order of 17:57 UTC on 2026-12-16): AT A PHONE, THE SAME HEADROOM AS A MADE TOWN'S PAGE. A
+   settlement's page starts its dark bar its own room below the header (`--sf-page-room`, App.jsx: 50 px at 390); a page on
+   the wash started its paper's fade 26 px below it (4 above). At a phone too the paper now starts where the dark bar starts,
+   by the same variable, as the desk does since CURES LOOK B 1's (33); the whole sheet moves down with it. */
+@media (max-width: 600px) {
+  .page-wash:not([data-sheet="dossier"]) main#main-content { --wash-band: var(--sf-page-room, 26px); }
+}
+
+/* ── PAPER 1, unit P2 ───────────────────────────────────────────────────────────────────────────────────────────────
+   EVERY PAGE'S SHEET ITS OWN EDGE (the owner's orders of 2026-12-19, "no paper's fade or tear should look the same as
+   another's"; the twenty-third chair's Z-14 point 3). Where App.jsx hands the wrapper its page's number (`data-paper`, and
+   `--paper-ol`, `--paper-or`, `--paper-ot`, `--paper-ob`, px along each strip, from the page's address), the sheet's paper is
+   cut by the four strips of edge its file carries (`--paper-strip-l` and the rest, generated from the one recipe,
+   src/design/paperEdge.js), each shifted along its side by the page's own offset and drawn as deep as the page's own band:
+   the solid paper less the four strips, which is the product of the four sides' strengths. Each strip is a fixed image,
+   rastered once; no box moves (the bands are the page's own). Without the number, the page's own outline as before. */
+.page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content::before,
+.page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {
+  -webkit-mask: none;
+          mask: none;
+  mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-r), var(--paper-strip-t), var(--paper-strip-b);
+  mask-size: 100% 100%, var(--wash-dl) var(--paper-strip-len), var(--wash-dr) var(--paper-strip-len),
+    var(--paper-strip-len) var(--wash-dt), var(--paper-strip-len) var(--wash-db);
+  mask-position: 0 0, left 0 top calc(0px - var(--paper-ol)), right 0 top calc(0px - var(--paper-or)),
+    left calc(0px - var(--paper-ot)) top 0, left calc(0px - var(--paper-ob)) bottom 0;
+  mask-repeat: no-repeat, repeat-y, repeat-y, repeat-x, repeat-x;
+  mask-composite: subtract, add, add, add, add;
+}
+
+/* ── PAPER 2, unit P5: EVERY NARROW READING PAGE TAKES THE LONG FADE ──────────────────────────────────────────────────
+   (the owner's order of 2026-12-19, "make sure every paper organically fades into the filter it's over, seamlessly, not
+   rushed"; the twenty-third chair's order of 06:44 UTC: Terms and the other reading pages faded over 45 to 82 px, too
+   short). At the desk a reading sheet's two sides are drawn over bands 240 px wider than its outline's own, outward: the
+   sheet's inner side (where its band ends and the solid paper begins) stays where it stood, so no word stands nearer the
+   fade than before and no box moves; each page's four strips, shifted by its own number, are drawn on the wider bands, so
+   each page keeps its own edge, now faded over some 150 to 270 px. The head and the foot are as they were. */
+@media (min-width: 601px) {
+  .page-wash[data-paper][data-sheet="reading"] main#main-content .sg:not(.sg .sg)::before {
+    --paper-dl: calc(var(--wash-dl) + 240px);
+    --paper-dr: calc(var(--wash-dr) + 240px);
+    left: calc(50% - var(--core-half) - var(--paper-dl));
+    width: calc(2 * var(--core-half) + var(--paper-dl) + var(--paper-dr));
+    mask-size: 100% 100%, var(--paper-dl) var(--paper-strip-len), var(--paper-dr) var(--paper-strip-len),
+      var(--paper-strip-len) var(--wash-dt), var(--paper-strip-len) var(--wash-db);
+    mask-position: 0 0, left 0 top calc(0px - var(--paper-ol)), right 0 top calc(0px - var(--paper-or)),
+      left calc(0px - var(--paper-ot)) top 0, left calc(0px - var(--paper-ob)) bottom 0;
+  }
+}
+
+/* ── PAPER 3: THE FORGE'S HEAD (the twenty-third chair's word of 09:30 UTC on 2026-12-19: Forge's page, the one wide sheet of
+   its kind, kept a run of 221 px across its head, its head strip drawn into that sheet's shallow band). At the desk the wide Create sheet's head
+   is drawn over a band 40 px deeper, outward: the paper's top lies 40 px higher and its inner side, where the paper is full,
+   stays where it stood, so no word stands nearer the fade and no box moves (e2e/paper-edge-straightness.spec.js, /forge). */
+@media (min-width: 601px) {
+  .page-wash[data-paper][data-wash="create"][data-sheet="working"] main#main-content .sg:not(.sg .sg)::before {
+    top: calc(var(--wash-band) - 40px);
+    mask-size: 100% 100%, var(--wash-dl) var(--paper-strip-len), var(--wash-dr) var(--paper-strip-len),
+      var(--paper-strip-len) calc(var(--wash-dt) + 40px), var(--paper-strip-len) var(--wash-db);
+  }
+}
+
+/* ── PAPER 1, unit P3, PAPER 2, units P3b, P3c and P6: THE PARCHMENT ON EVERY PAPER ───────────────────────────────────
+   (the owner's word of 2026-12-19, "give each paper... appropriate medieval texture"; the twenty-third chair's Z-14 point 3
+   (h), its ruling of 05:45 UTC, and its order of 06:46 UTC that the third try spreads to every paper). Every page's sheet
+   under its number (`data-paper`) is calf skin: a fine grain and soft clouds under the words (tiles made ahead of time,
+   scripts/gen-parchment.mjs; never a filter), and at the desk soft stains in its margins; every tile placed by the page's
+   own number, so no two papers carry the same clouds. Under words they are faint (the clouds at most 9 of 255, the grain
+   at most 14), so every word keeps its contrast. The edge takes no tone of its own: the torn outline alone shapes it.
+   A settlement's page and the papers inside pages are not on it. */
+.page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content::before,
+.page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {
+  background:
+    url('/textures/parchment-hair.png') var(--paper-ot, 0px) var(--paper-ol, 0px) / 128px 128px repeat,
+    url('/textures/parchment-clouds.png') var(--paper-ob, 0px) var(--paper-or, 0px) / 768px 768px repeat,
+    var(--sem-page-bg);
+}
+/* AT THE DESK, THE MARGINS (P3b): one strip of stronger clouds down each side of the paper, from its edge to short of the
+   words' column (its band and 40 px: the words stand some 50 px inside the band on a wide sheet, 60 on a reading sheet's
+   long one, P5), each tile easing to nothing along a wandering line before its inner side. At a phone the words
+   fill the paper side to side, so it keeps the faint layer alone. */
+@media (min-width: 601px) {
+  .page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {
+    --parch-reach-l: calc(var(--paper-dl, var(--wash-dl)) + 40px);
+    --parch-reach-r: calc(var(--paper-dr, var(--wash-dr)) + 40px);
+    background:
+      url('/textures/parchment-hair.png') var(--paper-ot, 0px) var(--paper-ol, 0px) / 128px 128px repeat,
+      url('/textures/parchment-clouds.png') var(--paper-ob, 0px) var(--paper-or, 0px) / 768px 768px repeat,
+      url('/textures/parchment-margin-l.png') left 0 top var(--paper-ol, 0px) / var(--parch-reach-l) 768px repeat-y,
+      url('/textures/parchment-margin-r.png') right 0 top var(--paper-or, 0px) / var(--parch-reach-r) 768px repeat-y,
+      var(--sem-page-bg);
+  }
+}
+
+/* ── PAPER 4, unit (5): A SETTLEMENT'S PAGE ITS OWN EDGE, AND THE BOOKMARK'S BOX ITS OWN ─────────────────────────────────
+   (the owner's words of 2026-12-19, "no paper's fade or tear should look the same as another's"; the twenty-third chair's
+   word of 11:26 UTC, upon PAPER 3's measure of 09:24 UTC: a paper layer of its own, outside the card's clip, painted once).
+   THE PAGE: the card's ring is laid aside and a layer of its own lies under the card, in the card's own place (a made draft's
+   `.lk-sheet-place`, which holds the bar and the card; on a saved or shared page the card's own parent, which takes the
+   card's place and width in organic/dossierRail.css, the card filling it), reaching past it by the ring's own bands (12 px
+   at the head, where the dark bar's own layer lies over it; `--wash-dl`, `--wash-dr`, `--wash-db`): the page tone, cut by
+   the pages' four strips shifted by the page's own number (a saved town's address carries its id), as every page's sheet.
+   Nothing in it changes while the page scrolls (measured: a layer placed by an anchor was re-laid on scroll and is not used).
+   THE BOX (the desk, where it stands): its ring laid aside likewise; a layer of its own past its free sides by its own
+   bands, cut by the strips drawn 768 px long (at its shallow bands the wander would read straight) and shifted 1,024 px from
+   the page's own placing, so the box never wears its page's edge. No box moves. */
+.page-wash[data-sheet="dossier"][data-paper] .dossier-ground { border-image: none; }
+.page-wash[data-sheet="dossier"][data-paper] .lk-sheet-place,
+.page-wash[data-sheet="dossier"][data-paper] :has(> .dossier-ground):not(.lk-sheet-place *) { position: relative; isolation: isolate; }
+/* THE LAYER IS THE CARD'S OWN (PAPER 5): drawn by the card, so it is shown and hidden with the card
+   (e2e/dossier-sheet-head.spec.js reads the sheet alone: the card and the bar shown, all else hidden); placed by the card's
+   place, its nearest placed ancestor, so it lies where it lay, and clipped by none of the card's own clip.
+   THE JOINT OF THE BAR AND THE BOX (PAPER 6; e2e/dossier-bar-box-joint.spec.js (v)): the head strip is drawn 128 px long, so
+   the end of its 12 px fade wanders within a few columns and ends on no one row at the bar's top; the box's top strip is drawn
+   128 px long (its tear wanders faster) and its top band lies 20 px higher, so the band has ended before the dark bar's foot
+   turns to paper over it and the two fades end on no one row beside the sheet. */
+.page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: -12px;
+  bottom: calc(0px - var(--wash-db));
+  left: calc(0px - var(--wash-dl));
+  right: calc(0px - var(--wash-dr));
+  background-color: var(--sem-page-bg);
+  mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-r), var(--paper-strip-t), var(--paper-strip-b);
+  mask-size: 100% 100%, var(--wash-dl) var(--paper-strip-len), var(--wash-dr) var(--paper-strip-len),
+    128px 12px, var(--paper-strip-len) var(--wash-db);
+  mask-position: 0 0, left 0 top calc(0px - var(--paper-ol)), right 0 top calc(0px - var(--paper-or)),
+    left calc(0px - var(--paper-ot)) top 0, left calc(0px - var(--paper-ob)) bottom 0;
+  mask-repeat: no-repeat, repeat-y, repeat-y, repeat-x, repeat-x;
+  mask-composite: subtract, add, add, add, add;
+}
+/* at a phone the layer's sides lie past the window's edges, as the ring's did: they add no scroll width */
+@media (max-width: 600px) {
+  .page-wash[data-sheet="dossier"][data-paper] main#main-content { overflow-x: clip; }
+  /* and its sides are flat paper reaching past the window's edge, as the ring's were (PAPER 5: on a page whose card stands
+     in from the window, a shared page's, the torn sides showed beside the dark bar, wider than the dark;
+     e2e/dossier-sheet-head.spec.js, the phone's read): the head and the foot keep their tear */
+  .page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after {
+    mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-t), var(--paper-strip-b);
+    mask-size: 100% 100%, 128px 12px, var(--paper-strip-len) var(--wash-db);
+    mask-position: 0 0, left calc(0px - var(--paper-ot)) top 0, left calc(0px - var(--paper-ob)) bottom 0;
+    mask-repeat: no-repeat, repeat-x, repeat-x;
+    mask-composite: subtract, add;
+  }
+}
+@media (min-width: 80rem) {
+  .page-wash[data-paper] .lk-dr { border-image: none; isolation: isolate; --box-len: 768px; }
+  .page-wash[data-paper] .lk-dr::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    top: calc(0px - var(--wash-box-dt) - 20px);
+    /* THE FOOT BY THE LAYER'S OWN BORDER IMAGE (PAPER 5): a layer reaching past the box's foot made the box overflow
+       itself (a second scroll inside it, e2e/bookmarks-one-spot.spec.js); the layer ends at the box's foot, its own border
+       image (the page tone, outset by the foot's band) paints the band, which adds no scroll, and the mask reaches past the
+       box (no-clip) over it. The same pixels. */
+    bottom: 0;
+    border-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)) 0 fill / 0 / 0 0 var(--wash-box-db) 0;
+    left: calc(0px - var(--wash-box-dl));
+    right: 0;
+    background-color: var(--sem-page-bg);
+    mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-t), var(--paper-strip-b);
+    mask-clip: no-clip;
+    mask-size: 100% calc(100% + var(--wash-box-db)), var(--wash-box-dl) var(--box-len), 128px var(--wash-box-dt), var(--box-len) var(--wash-box-db);
+    mask-position: 0 0, left 0 top calc(1024px - var(--paper-ol)), left calc(1024px - var(--paper-ot)) top 0,
+      left calc(1024px - var(--paper-ob)) bottom calc(0px - var(--wash-box-db));
+    mask-repeat: no-repeat, repeat-y, repeat-x, repeat-x;
+    mask-composite: subtract, add, add;
+  }
+  .page-wash[data-paper] .lk-dr-frame--right .lk-dr::before {
+    left: 0;
+    right: calc(0px - var(--wash-box-dr));
+    mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-r), var(--paper-strip-t), var(--paper-strip-b);
+    mask-size: 100% calc(100% + var(--wash-box-db)), var(--wash-box-dr) var(--box-len), 128px var(--wash-box-dt), var(--box-len) var(--wash-box-db);
+    mask-position: 0 0, right 0 top calc(1024px - var(--paper-or)), left calc(1024px - var(--paper-ot)) top 0,
+      left calc(1024px - var(--paper-ob)) bottom calc(0px - var(--wash-box-db));
+  }
+}
+/* ── PAPER 6, unit (3): THE GRAIN UNDER A SETTLEMENT'S PAGE AND UNDER THE BOOKMARK'S BOX ────────────────────────────────
+   (the owner's word of 2026-12-19, "give each paper... appropriate medieval texture"; the twenty-third chair's word of 14:18
+   UTC). The page's layer and the box carry the parchment's grain and soft clouds as every page's sheet does (the same
+   tiles, scripts/gen-parchment.mjs; never a filter), placed by the page's own number, the box's 1,024 px apart from its page's.
+   The card's two grounds (OutputContainer.jsx: the card's and the tab area's, `--dossier-ground-paint`) and the tab page's and
+   the section list's own surface ground give way, so the layer's paper, the same tone, shows under the words with its grain;
+   the box's own ground carries the grain itself.
+   The page's layer is its own layer (`will-change`), rastered once, so a scroll does not repaint the grain (measured). */
+.page-wash[data-sheet="dossier"][data-paper] .dossier-ground { --dossier-ground-paint: transparent; }
+.page-wash[data-sheet="dossier"][data-paper] .dossier-ground .oc-surface.lk-sl,
+.page-wash[data-sheet="dossier"][data-paper] .dossier-ground .oc-surface.lk-page { background-color: transparent; }
+.page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after {
+  background:
+    url('/textures/parchment-hair.png') var(--paper-ot, 0px) var(--paper-ol, 0px) / 128px 128px repeat,
+    url('/textures/parchment-clouds.png') var(--paper-ob, 0px) var(--paper-or, 0px) / 768px 768px repeat,
+    var(--sem-page-bg);
+  will-change: transform;
+}
+@media (min-width: 80rem) {
+  /* THE BOX: its own ground carries the grain (so it stays painted and its layer under it is hidden there), and its layer past its
+     free sides, its bands, is drawn in the grained paper's mean tone (the page tone with one part in a hundred of the body's ink:
+     measured, so no step where the box's ground meets its bands), its foot band by its border image's bottom edge alone. Neither
+     is made a layer of its own (a seam showed at the box's side, measured). */
+  .page-wash[data-paper] .lk-dr {
+    background:
+      url('/textures/parchment-hair.png') calc(1024px - var(--paper-ot, 0px)) calc(1024px - var(--paper-ol, 0px)) / 128px 128px repeat,
+      url('/textures/parchment-clouds.png') calc(1024px - var(--paper-ob, 0px)) calc(1024px - var(--paper-or, 0px)) / 768px 768px repeat,
+      var(--sem-page-bg);
+  }
+  .page-wash[data-paper] .lk-dr::before {
+    --box-foot-tone: color-mix(in srgb, var(--sem-page-bg) 99%, var(--oc-ink-body));
+    background-color: var(--box-foot-tone);
+    border-image: linear-gradient(var(--box-foot-tone), var(--box-foot-tone)) 0 0 1 0 / 0 0 var(--wash-box-db) 0 / 0 0 var(--wash-box-db) 0;
+  }
+}
+/* ── PAPER 7, (3c): THE "JUMP TO" ROW ON THE PAGE'S OWN PAPER ───────────────────────────────────────────────────────────
+   (the twenty-third chair's order of 17:54 UTC on 2026-12-19, from its look at a phone's width: the row sat on a flat band of
+   the page tone, without the grain, with straight edges and a hairline under it). Where the row stands (a phone, a desk under
+   80rem), its own ground and its hairline give way (the hairline transparent, its width kept: no box moves), and a layer of its
+   own under its words carries the page's paper with its grain (the same tiles, placed 2,048 px from the page's own, as the box's
+   are placed 1,024 px from it), cut by the pages' strips drawn 128 px long: its sides fade inward over bands narrower than its
+   padding, so its words stand on full paper; its top fades over 12 px, half past the row and half inside it (measured: a band
+   of 6 px reads straight by the measure; past the row by 12 it pales the sub tabs' chosen blot at its foot; inside it by 8 the
+   column's words show through under the site's header when the row is docked); its foot runs on past the row over a band of its
+   own, so the column's words that pass under the docked row come in through a tear. It docks as before. */
+.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump { background-color: transparent; border-bottom-color: transparent; --jump-dt: 12px; --jump-ds: 12px; --jump-db: 16px; }
+.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: calc(0px - var(--jump-dt) / 2);
+  left: 0;
+  right: 0;
+  bottom: calc(0px - var(--jump-db));
+  mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-r), var(--paper-strip-t), var(--paper-strip-b);
+  mask-size: 100% 100%, var(--jump-ds) 128px, var(--jump-ds) 128px, 128px var(--jump-dt), 128px var(--jump-db);
+  mask-position: 0 0, left 0 top calc(2048px - var(--paper-ol)), right 0 top calc(2048px - var(--paper-or)),
+    left calc(2048px - var(--paper-ot)) top 0, left calc(2048px - var(--paper-ob)) bottom 0;
+  mask-repeat: no-repeat, repeat-y, repeat-y, repeat-x, repeat-x;
+  mask-composite: subtract, add, add, add, add;
+}
+/* its grain in a rule of its own, as the page's layer's (the parchment's law: no parchment rule lays a gradient) */
+.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump::before {
+  background:
+    url('/textures/parchment-hair.png') calc(2048px - var(--paper-ot, 0px)) calc(2048px - var(--paper-ol, 0px)) / 128px 128px repeat,
+    url('/textures/parchment-clouds.png') calc(2048px - var(--paper-ob, 0px)) calc(2048px - var(--paper-or, 0px)) / 768px 768px repeat,
+    var(--sem-page-bg);
+}
+/* ── PAPER 7, (3d): THE ROW'S TOP FADE BACKED BY ITS OWN PAPER ─────────────────────────────────────────────────────────
+   (the twenty-third chair's word of 18:59 UTC on 2026-12-19). Docked under the site's header, the column's words showed through
+   the inner half of the row's top fade (measured by the same reading on the built site: up to 196 levels at 1024 and 131 at 390,
+   none on the tip before (3c)). Under that half, between the side bands, a backing of the row's own paper (the same tiles, laid in
+   step with its layer's) covers them: its top meets the fade at the row's own top, its sides and its foot lie where the layer is
+   whole. The layer's bands are unchanged, so the sub tabs' blot at rest is too. */
+.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 0;
+  left: var(--jump-ds);
+  right: var(--jump-ds);
+  height: calc(var(--jump-dt) / 2);
+}
+.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump::after {
+  background:
+    url('/textures/parchment-hair.png') calc(2048px - var(--paper-ot, 0px) - var(--jump-ds)) calc(2048px - var(--paper-ol, 0px) - var(--jump-dt) / 2) / 128px 128px repeat,
+    url('/textures/parchment-clouds.png') calc(2048px - var(--paper-ob, 0px) - var(--jump-ds)) calc(2048px - var(--paper-or, 0px) - var(--jump-dt) / 2) / 768px 768px repeat,
+    var(--sem-page-bg);
+}
+/* ── PAPER 9, (7): THE ROW'S LINE BACK AT A PHONE'S WIDTH ──────────────────────────────────────────────────────────────
+   (the twenty-fourth chair's word of 03:03 UTC on 2026-12-20; the owner's: "Bring the lines back underneath the action bar for
+   the phone. The phone can be more simplified and conventional than the desktop"). At a phone's width alone the row's hairline is
+   drawn again, in the colour and the width its own rule gives it (`organic/sectionList.css`), at rest and docked; no box moves. The
+   row's layer ends at the row's own foot (no band past it), so the column's words pass under the line whole and no word fades below
+   it: a line with a fade under it would read as two edges. Everything else of (3c) and (3d) stands: the page's paper with its grain,
+   its sides, its top and its backing. Above 600 px not one declaration above moves. */
+@media (max-width: 600px) {
+  .page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump { border-bottom-color: var(--_hairline); --jump-db: 0px; }
+}
+/* ── PAPER 9, (8): THE STRIP ABOVE THE DOCKED ROW ───────────────────────────────────────────────────────────────────────
+   (the twenty-fourth chair's word of 04:02 UTC on 2026-12-20; item (R3) of the list to fix afterwards). Docked under the site's header,
+   the column's words showed in the last 4 to 8 px above the row's top, where the header's thinned lower edge and the row's top tear
+   leave the page bare (measured on the built tip, the largest darkening by the column: 205 at 390, 208 at 768, 189 at 1024). The
+   row is its own scroll-state container, and while it is stuck at its dock alone the backing of (3d) runs on upward over that strip
+   (10 px, under the header, which is opaque above it), its tiles shifted by the same depth so they stay in step with the layer's. At
+   rest nothing moves: a backing there would pale the sub tabs' chosen blot at its foot ((3c)'s own note). Where the browser has no
+   scroll-state query the strip stays as it was. */
+.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump { container-type: scroll-state; --jump-st: 10px; }
+@container scroll-state(stuck: top) {
+  .page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump::after {
+    top: calc(0px - var(--jump-st));
+    height: calc(var(--jump-st) + var(--jump-dt) / 2);
+    background:
+      url('/textures/parchment-hair.png') calc(2048px - var(--paper-ot, 0px) - var(--jump-ds)) calc(2048px - var(--paper-ol, 0px) - var(--jump-dt) / 2 + var(--jump-st)) / 128px 128px repeat,
+      url('/textures/parchment-clouds.png') calc(2048px - var(--paper-ob, 0px) - var(--jump-ds)) calc(2048px - var(--paper-or, 0px) - var(--jump-dt) / 2 + var(--jump-st)) / 768px 768px repeat,
+      var(--sem-page-bg);
+  }
+}
+@media print {
+  .page-wash[data-sheet="dossier"] .dossier-ground::after,
+  .page-wash .lk-dr::before { content: none; }
 }

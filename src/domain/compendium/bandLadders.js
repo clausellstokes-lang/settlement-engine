@@ -67,10 +67,10 @@ export const PROSPERITY_READINGS = Object.freeze({
  * @type {Readonly<Record<string, string>>}
  */
 const PRIORITY_READING_BY_KEY = Object.freeze({
-  very_low: 'At or below 15. The engine expects almost nothing of this domain; its institutions are unlikely and its mark on the settlement is faint.',
+  very_low: 'At or below 15. Almost nothing is expected of this domain; its institutions are unlikely and its mark on the settlement is faint.',
   low: 'Up to 35. A minor emphasis. A few of this domain\'s institutions may appear, but it does not steer the settlement.',
   medium: 'Up to 65. The default weight. This domain carries ordinary influence, neither driving the settlement nor absent from it.',
-  high: 'Up to 85. A strong emphasis. The engine expects this domain\'s institutions to be present and to leave a mark.',
+  high: 'Up to 85. A strong emphasis. This domain\'s institutions are expected to be present and to leave a mark.',
   very_high: 'Above 85. A dominant priority. This domain\'s institutions are expected in force and can define the settlement\'s character.',
 });
 /** @type {ReadonlyArray<BandLevel>} */
@@ -147,11 +147,11 @@ const MAGIC_LEVEL_LEVELS = Object.freeze([
  * @type {ReadonlyArray<BandLevel>}
  */
 const MAGIC_LEGALITY_LEVELS = Object.freeze([
-  { name: 'Forbidden',  reading: 'Magic is outlawed; practicing it is a crime.' },
+  { name: 'Forbidden',  reading: 'Magic is outlawed; practising it is a crime.' },
   { name: 'Restricted', reading: 'Magic is tightly controlled, permitted only in narrow licensed forms.' },
   { name: 'Regulated',  reading: 'Magic is legal but overseen, with rules on who may practice and how.' },
   { name: 'Tolerated',  reading: 'Magic is accepted as an ordinary part of life.' },
-  { name: 'Celebrated', reading: 'Magic is embraced and openly honored.' },
+  { name: 'Celebrated', reading: 'Magic is embraced and openly honoured.' },
 ]);
 
 /**
@@ -179,7 +179,7 @@ const FOOD_SECURITY_LEVELS = Object.freeze([
  */
 const LEGITIMACY_LEVELS = Object.freeze([
   { name: 'Endorsed',          reading: 'At or above 75. The ruling power is broadly accepted; it governs at full strength and crime finds little room.' },
-  { name: 'Approved',          reading: 'At or above 60. Accepted, with a modest edge in the ruling power\'s favour.' },
+  { name: 'Approved',          reading: 'At or above 60. Accepted, with a modest edge in the ruling power\'s favor.' },
   { name: 'Tolerated',         reading: 'At or above 45. The ruling power holds on sufferance, with no edge either way.' },
   { name: 'Contested',         reading: 'At or above 30. Acceptance is fraying; the ruling power weakens and crime gains ground.' },
   { name: 'Legitimacy Crisis', reading: 'Below 30. The ruling power has lost the populace; governance can fracture and crime fills the vacuum.' },
@@ -224,11 +224,11 @@ const LADDER_META = Object.freeze([
   { id: 'prosperity', concept: 'Prosperity', tab: 'economy', anchor: 'economy',
     blurb: 'Derived from export volume, income sources, supply chains, trade route, and safety. Not a dial you set. An output you read.' },
   { id: 'priority', concept: 'Priority Bands', tab: 'economy', anchor: 'economy', levels: PRIORITY_LEVELS,
-    blurb: 'The five priority sliders (economy, military, magic, religion, and criminal) run from 5 to 95 and default to 50. The engine reads each slider on these five bands to decide how strongly that domain shapes the settlement. The magic slider also resolves to a separate magic level the world reads (see the Magic and Religion tab).' },
+    blurb: 'The five priority sliders (economy, military, magic, religion, and criminal) run from 5 to 95 and default to 50. Each slider\'s band sets how strongly that domain shapes the settlement. The magic slider also sets the world\'s magic level (see Magic and religion).' },
   { id: 'chain-status', concept: 'Chain Status', tab: 'economy', anchor: 'economy', levels: CHAIN_STATUS_LEVELS,
-    blurb: 'Every supply chain the settlement runs carries a status shown as a chip on the dossier. These are the states you will see. Two further engine states, captured and collapsing, are defined but not yet produced by the generator.' },
+    blurb: 'Every supply chain the settlement runs carries a status shown as a chip on the dossier. These are the states you will see. A scarce or blocked chain under heavy regional pressure can also collapse: a collapse counts against the settlement but has no chip of its own.' },
   { id: 'coherence', concept: 'Coherence Check', tab: 'economy', anchor: 'economy', levels: COHERENCE_LEVELS,
-    blurb: 'Not a score. The engine checks whether the settlement makes logical sense and returns one of three verdicts. The findings behind a verdict are graded critical (survival-blocking), implausible (breaks historical believability), dependency (relies on open trade), or inefficiency (waste the settlement can survive).' },
+    blurb: 'Not a score. One of three verdicts on whether the settlement makes sense. The findings behind a verdict are graded critical (survival-blocking), implausible (breaks historical believability), dependency (relies on open trade), or inefficiency (waste the settlement can survive).' },
   { id: 'food-security', concept: 'Food Security', tab: 'economy', anchor: 'economy', levels: FOOD_SECURITY_LEVELS,
     blurb: 'How well the settlement feeds itself, read from local production, imports, and any magical supplement against demand. A famine or a severe deficit caps prosperity no matter how strong the trade.' },
   { id: 'stability', concept: 'Settlement Stability', tab: 'stress', anchor: 'stress', category: 'stability-band',
@@ -241,17 +241,17 @@ const LADDER_META = Object.freeze([
     blurb: 'How much an ally gives when it sends relief.' },
   { id: 'safety', concept: 'Safety', tab: 'stress', anchor: 'stress', levels: SAFETY_LEVELS,
     blurb: 'How safe daily life is, read from enforcement against criminal presence. A crisis stress can override the label with a compound form, such as Tense under an active siege.' },
-  { id: 'defense-readiness', concept: 'Defense Readiness', tab: 'stress', anchor: 'stress', levels: DEFENSE_READINESS_LEVELS,
-    blurb: 'Each of the five defense arms (beasts and monsters, invasion and war, internal security, economic survival, disasters and famine) carries a readiness badge on this scale. The settlement\'s overall defense reads from well defended down to undefended.' },
-  { id: 'legitimacy', concept: 'Public Legitimacy', tab: 'power', anchor: 'power', levels: LEGITIMACY_LEVELS,
-    blurb: 'How far the populace accepts the ruling power, on a 0 to 100 scale built from prosperity, safety, defense, and food. It scales how well the ruling power performs and, inversely, how much room crime finds.' },
-  { id: 'capture', concept: 'Criminal Capture', tab: 'power', anchor: 'power', category: 'capture-rung',
+  { id: 'defense-readiness', concept: 'Defence Readiness', tab: 'stress', anchor: 'stress', levels: DEFENSE_READINESS_LEVELS,
+    blurb: 'Each of the five defence arms (beasts and monsters, invasion and war, internal security, economic survival, disasters and famine) carries a readiness badge on this scale. The settlement\'s overall defence reads from well defended down to undefended.' },
+  { id: 'legitimacy', concept: 'Public legitimacy', tab: 'power', anchor: 'power', levels: LEGITIMACY_LEVELS,
+    blurb: 'How far the populace accepts the ruling power, on a 0 to 100 scale built from prosperity, safety, defence, and food. It scales how well the ruling power performs and, inversely, how much room crime finds.' },
+  { id: 'capture', concept: 'Criminal capture', tab: 'power', anchor: 'power', category: 'capture-rung',
     blurb: 'How far a criminal interest has taken a seat of power.' },
   { id: 'pantheon-rank', concept: 'Pantheon Rank', tab: 'arcane', anchor: 'faith', levels: PANTHEON_RANK_LEVELS,
     blurb: 'A seat is a settlement whose patron is this god. Rank rises with seats (cult to minor at two, minor to major at four) and falls back below them, but a change must hold for two ticks, and at most two ranks change across the whole realm each tick. Rank is earned through spread, so a single custom deity can rise on its own.' },
-  { id: 'magic-level', concept: 'Magic Level', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEVEL_LEVELS,
+  { id: 'magic-level', concept: 'Magic level', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEVEL_LEVELS,
     blurb: 'The Magic priority slider resolves to one of these levels. None means magic is disabled in the world, not a slider position. The level sets how available magic is and feeds its legality, risk, and role.' },
-  { id: 'magic-legality', concept: 'Magic Legality', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEGALITY_LEVELS,
+  { id: 'magic-legality', concept: 'Magic legality', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEGALITY_LEVELS,
     blurb: 'Where magic exists, its standing in law runs from forbidden to celebrated. Only a major god can shift a realm\'s legality (see the deity axes above). A world with no magic reads as absent.' },
 ]);
 

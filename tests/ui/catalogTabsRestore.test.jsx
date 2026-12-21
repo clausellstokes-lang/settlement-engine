@@ -69,6 +69,6 @@ describe('InstitutionsTab — load failure vs empty search (RESTORATION #11)', (
 
     render(<InstitutionsTab search="zzzznomatchxyz" />);
     expect(screen.queryByRole('alert')).toBeNull();
-    expect(screen.getByText(/No institutions match your search/i)).toBeTruthy();
+    expect(screen.getByText(/No institution matches this search/i)).toBeTruthy();
   });
 });

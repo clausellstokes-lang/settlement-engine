@@ -31,10 +31,10 @@ import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
-import EconomicsLedger, { LEDGER_HEADS } from '../../src/components/organic/proving/EconomicsLedger.jsx';
+import EconomicsLedger, { LEDGER_HEADS } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { headIn } from '../../src/design/organic/deviceChoices.js';
 import { SectionHead, GroupLabel } from '../../src/components/organic/Devices.jsx';
-import SectionList, { JUMP_LABEL, LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES, entriesIn, headsIn, groupsIn, runsIn, markOf } from '../../src/components/organic/SectionList.jsx';
+import SectionList, { JUMP_LABEL, TOP_LABEL, TOP_HREF, LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES, entriesIn, headsIn, groupsIn, runsIn, markOf } from '../../src/components/organic/SectionList.jsx';
 import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry.jsx';
 import { MARK_SOURCE } from '../../src/components/organic/samples/look/LookSectionList.jsx';
 import { FACE_STATES, pagesOf } from './lookPatternGuard.js';
@@ -98,7 +98,8 @@ async function mountLedger(rec, state, names = LEDGER_NAMES) {
     </VoicesAudience>,
   );
 }
-const listOf = (c) => [...c.querySelectorAll('nav.lk-sl-list a')].map((a) => ({ href: a.getAttribute('href'), words: a.textContent, current: a.getAttribute('aria-current') }));
+// the section entries; the list's first entry "Top" (X-2 point 3 (b) (ii)) is read apart, by its own arm in R1
+const listOf = (c) => [...c.querySelectorAll('nav.lk-sl-list li:not(.lk-sl-list__top) a')].map((a) => ({ href: a.getAttribute('href'), words: a.textContent, current: a.getAttribute('aria-current') }));
 const frame = () => new Promise((r) => window.requestAnimationFrame(() => setTimeout(r, 0)));
 const scrollTo = async (y) => { Object.defineProperty(window, 'scrollY', { configurable: true, value: y }); await act(async () => { window.dispatchEvent(new window.Event('scroll')); await frame(); }); };
 /** The geometry jsdom does not lay out: each addressed element's top on the screen (by id), the row's foot at 41 px. */
@@ -167,12 +168,16 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
     });
     expect(printed.map((h) => h.textContent).filter((w) => /\d/.test(w))).toEqual([expect.stringMatching(/^Economic flows \(\d+ active\)$/), expect.stringMatching(/^Shadow economy: \d+% of trade unrecorded$/)]);
     expect(container.querySelectorAll('nav.lk-sl-list ol ol, nav.lk-sl-list ul').length).toBe(0);
-    expect(container.querySelector('nav.lk-sl-list').textContent).toBe(list.map((e) => e.words).join(''));
+    expect(container.querySelector('nav.lk-sl-list').textContent).toBe(TOP_LABEL + list.map((e) => e.words).join(''));
+    const top = container.querySelector('nav.lk-sl-list ol > li:first-child a');
+    // RE-AIMED BY EDIT TABS 3, unit J5 (the owner's words of 2026-12-19, "And a common section link called Tabs which shoots it to the very top" and "Tabs should be renamed to pages"): the first entry reads "Pages" (was 'Top')
+    expect([top.textContent, top.getAttribute('href'), top.getAttribute('aria-current')]).toEqual(['Pages', TOP_HREF, null]);
     const jumps = container.querySelectorAll('.lk-sl-jump');
     expect(jumps.length).toBe(1);
     expect(jumps[0].querySelector('label .lk-sl-jump__label').textContent).toBe(JUMP_LABEL);
-    expect([...jumps[0].querySelectorAll('option')].map((o) => o.textContent)).toEqual(list.map((e) => e.words));
-    expect(jumps[0].textContent).toBe(JUMP_LABEL + list.map((e) => e.words).join(''));
+    expect([...jumps[0].querySelectorAll('option')].map((o) => o.textContent)).toEqual([TOP_LABEL, ...list.map((e) => e.words)]);
+    expect(jumps[0].querySelector('select').value).not.toBe(TOP_HREF);
+    expect(jumps[0].textContent).toBe(JUMP_LABEL + TOP_LABEL + list.map((e) => e.words).join(''));
     expect(JUMP_LABEL).toBe('Jump to'); // the sample's words, on the owner's veto list since DOSSIER-LOOK 6
   });
 
@@ -223,16 +228,22 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
     expect([LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES]).toEqual([4, 4, 12]);
   });
 
-  test('R9 · IN THE RAIL (LOOK FRAME 6, unit R1): under four, no list; but where actions stand the rail and the row stand for them; with none, neither', async () => {
+  // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the
+  // section links in the bookmark as well"): the rail is the dossier's, where a page of three heads now lists them
+  // (tests/ui/dossierSectionLinks.test.jsx); the page with no list prints no part. Was: "under four, no list", a page of three heads.
+  // RE-AIMED AGAIN BY EDIT TABS 3, unit J6 (the chair's order of 04:19 UTC on 2026-12-19, by the owner's words "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which shoots it to the very top", "Tabs should be renamed to pages"): on a dossier page the list stands always, "Pages" alone where the page prints no part; was: a page of no part had no list, the rail and the row standing for actions alone, and with none, neither.
+  test('R9 · IN THE RAIL (LOOK FRAME 6, unit R1): a page that prints no part lists "Pages" alone, with actions or without', async () => {
     const Rail = await railPart();
     expect(Rail, 'the rail\'s part is built').toBeTruthy();
-    const page = <div className="lk-page"><Heads n={3} /></div>;
-    const withActions = (await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onExport: () => {} }} settlement={{ name: 'Dunham' }}>{page}</Rail>)).container;
-    expect(withActions.querySelectorAll('nav.lk-sl-list, select').length).toBe(0);
+    const page = <div className="lk-page"><Heads n={0} /></div>;
+    // The action handed is a standing one, Session mode: an action that prints nowhere would make this arm the same as the arm without (CURES AFTER 20, A1).
+    const withActions = (await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onSessionMode: () => {} }} settlement={{ name: 'Dunham' }}>{page}</Rail>)).container;
+    expect([...withActions.querySelectorAll('nav.lk-sl-list a')].map((a) => a.textContent)).toEqual([TOP_LABEL]);
     expect(withActions.querySelectorAll('.lk-dr, .lk-sl-jump').length, 'the rail and the row').toBe(2);
     cleanup();
     const none = (await mount(<Rail name="Hand" save={null} handlers={{}} settlement={{ name: 'Dunham' }}>{page}</Rail>)).container;
-    expect(none.querySelectorAll('.lk-dr, .lk-sl-jump, nav.lk-sl-list').length).toBe(0);
+    expect([...none.querySelectorAll('nav.lk-sl-list a')].map((a) => a.textContent)).toEqual([TOP_LABEL]);
+    expect(none.querySelectorAll('.lk-dr, .lk-sl-jump').length, 'the rail and the row').toBe(2);
   });
 
   test('R11 · the rule is general: on every look page the live readers find what the sample\'s readers find', () => {
@@ -267,17 +278,20 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
 });
 
 describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and the fourth conditions', () => {
-  test('R3 · THE THIRD CONDITION: the desk form follows the list\'s OWN CONTAINER, never the window; the margin is kept', () => {
+  test('R3 · THE THIRD CONDITION: the desk form follows the list\'s OWN CONTAINER, never the window; NO MARGIN AND NO COLUMN IS KEPT (the owner\'s word, 2026-12-14)', () => {
     expect(block('.lk-sl')).toMatch(/container: lksl \/ inline-size;/); // the list's own root is the query container
     const d = desk();
     expect(d.length).toBeGreaterThan(0);
-    expect(d).toMatch(/\.lk-sl-sheet \{[^}]*display: grid; grid-template-columns: var\(--lk-sl-margin\) minmax\(0, 1fr\);/);
+    expect(d).toMatch(/\.lk-sl-sheet \{ --lk-sl-panel: 13rem; --lk-sl-gutter: [^}]*\}/); // the open panel's width, read by the rail; no track
+    // anchored: the line above proves d holds the sheet's desk rule
+    expect(CSS).not.toMatch(/grid/); // FIRST SCREEN 1: the sheet stays one block and the page's column takes its whole width
     expect(d).toMatch(/\.lk-sl-list \{[^}]*display: block;/);
     // THE PIN IS THE RAIL'S (LOOK FRAME 6, unit R1; the measure's (d)): the list's desk form stands in the rail's column and
     // pins nothing of its own (tests/ui/dossierRailLive.test.jsx holds the rail's pin)
     // anchored: the lines above prove d holds the list's desk rules
     expect(d).not.toMatch(/\.lk-sl-list \{[^}]*position: sticky/);
-    expect(d).toMatch(/\.lk-sl-column \{ grid-column: 2;/);
+    // anchored: d is asserted above to hold the list's desk rules
+    expect(d).not.toMatch(/\.lk-sl-column \{/); // the column is placed by no desk rule: it is the sheet's whole width
     expect(d).toMatch(/\.lk-sl-jump \{ display: none; \}/);
     // anchored: the desk rules are asserted inside the container query above; no rule anywhere asks the window's width
     expect(CSS).not.toMatch(/@media[^{]*width/);
@@ -317,7 +331,10 @@ describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and t
   test('R5 · IN THE RAIL (LOOK FRAME 6, unit R1): the row holds one control "Actions" at its right where actions stand, and "Jump to" at its left', async () => {
     const Rail = await railPart();
     expect(Rail, 'the rail\'s part is built').toBeTruthy();
-    const { container } = await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onExport: () => {} }} settlement={{ name: 'Dunham' }}><div className="lk-page"><Heads n={4} /></div></Rail>);
+    // RE-AIMED (CURES LOOK 4, unit (k)): the action handed was Share (was Export, now hidden while exports wait for launch)
+    // RE-AIMED AGAIN (CURES AFTER 19, row 9; the chair's ruling of 2026-12-20): the share line left the page's bookmark (EDIT TABS 6 unit (c),
+    // `e9741f017d`), so the action handed is Session mode, a line that still stands there. The row's shape asserted below is unchanged.
+    const { container } = await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onSessionMode: () => {} }} settlement={{ name: 'Dunham' }}><div className="lk-page"><Heads n={4} /></div></Rail>);
     const row = container.querySelector('.lk-sl-jump');
     expect(row.querySelector('.lk-sl-jump__label').textContent).toBe(JUMP_LABEL);
     expect(row.lastElementChild.matches('details') && row.lastElementChild.querySelector('summary').textContent).toBe('Actions');
@@ -347,7 +364,10 @@ describe('THE SECTION LIST, LIVE: R4, R6, R13 (the mark and the jump)', () => {
   const Long = () => <div className="lk-page"><Heads n={5} /><details id="hand-fold"><summary>Fold</summary><section><SectionHead id="hand-head-5">Head f</SectionHead></section></details></div>;
   beforeAll(() => { Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, get: () => 6000 }); });
 
-  test('R4 · the current section\'s entry is marked as the reader scrolls, in the names\' ink, bold (the one form)', async () => {
+  // RE-AIMED BY FIXES 4, unit (BK3) (the owner's word of about 18:02 UTC on 2026-12-19, "no bookmark ink blots at all", and the
+  // twenty-third chair's order: "The current section gets NO visible mark"): the current entry is still marked as the reader scrolls
+  // (`aria-current`, the select's value), and the sheet draws nothing for it; it was the names' ink, bold
+  test('R4 · the current section\'s entry is marked as the reader scrolls (aria-current), in the names\' ink, bold (FIXES 6, (BK4))', async () => {
     places(LONG);
     const { container } = await mount(<SectionList name="Hand"><div className="lk-page"><Heads n={5} /></div></SectionList>);
     await scrollTo(0);
@@ -363,8 +383,11 @@ describe('THE SECTION LIST, LIVE: R4, R6, R13 (the mark and the jump)', () => {
       await scrollTo(0);
       expect(current(), `the fifth head at ${top}`).toEqual([want]);
     }
-    expect(block('.lk-sl-list a[aria-current]')).toBe(' color: var(--_ink); font-weight: 700; ');
-    // anchored: the sheet is read whole; its one mark (the ink and the weight) is asserted on the line above
+    // RE-AIMED BY FIXES 6, (BK4) (the twenty-fourth chair's ruling of 00:48 UTC on 2026-12-20: the bold comes back exactly as merge 20
+    // draws it, no ink blot with it): the sheet's one rule for the current entry is the names' ink, bold, and nothing more
+    expect(CSS.match(/a\[aria-current\][^{]*\{[^}]*\}/g), 'the one rule of the sheet that names the current entry')
+      .toEqual(['a[aria-current] { color: var(--_ink); font-weight: 700; }']);
+    // anchored: the sheet is read whole; the current entry's one rule (asserted on the line above)
     expect(CSS).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsl|--_rubric|border-left|::before|box-shadow: (?!none)|border-radius: (?!0)/i);
   });
 
@@ -372,7 +395,7 @@ describe('THE SECTION LIST, LIVE: R4, R6, R13 (the mark and the jump)', () => {
     places({});
     const { container } = await mount(<SectionList name="Hand"><Long /></SectionList>);
     await scrollTo(0);
-    for (const a of container.querySelectorAll('nav.lk-sl-list a')) expect(a.getAttribute('href')).toMatch(/^#hand-head-\d$/);
+    for (const a of container.querySelectorAll('nav.lk-sl-list li:not(.lk-sl-list__top) a')) expect(a.getAttribute('href')).toMatch(/^#hand-head-\d$/);
     const fold = container.querySelector('#hand-fold');
     expect(fold.open).toBe(false);
     await act(async () => { container.querySelector('nav.lk-sl-list a[href="#hand-head-5"]').click(); await new Promise((r) => setTimeout(r, 5)); });
@@ -476,7 +499,14 @@ describe('THE SECTION LIST, LIVE: R7, R8 (what it is called, and where it is not
     // sample pages, which mount the rail's part (src/components/organic/samples/look/LookRailMount.jsx). That one literal in
     // that one file is set aside; an import of the component or of its sheet, there or anywhere, is still a user.
     const REGISTRY = join('components', 'organic', 'samples', 'look', 'registry.jsx');
-    const textOf = (p) => { const t = readFileSync(p, 'utf-8'); return p.endsWith(REGISTRY) ? t.split("'src/components/organic/sectionList.css'").join('') : t; };
+    // CURES AFTER 19, row 9 (the chair's ruling of 2026-12-20): the Guide's map of what each word of a surface points to names the file as a
+    // path STRING ('Pages' in components/HowToUse.jsx, `1b7e966dc9`); it imports and mounts nothing, so that one literal in that one file is set aside.
+    const GUIDE = join('components', 'HowToUse.jsx');
+    const textOf = (p) => {
+      const t = readFileSync(p, 'utf-8');
+      if (p.endsWith(GUIDE)) return t.split("'src/components/organic/SectionList.jsx'").join('');
+      return p.endsWith(REGISTRY) ? t.split("'src/components/organic/sectionList.css'").join('') : t;
+    };
     const users = walk(resolve(ROOT, 'src')).filter((p) => /\.(jsx?|mjs|tsx?)$/.test(p) && !p.endsWith(join('organic', 'SectionList.jsx')))
       .filter((p) => /organic\/SectionList(\.jsx)?['"]|from '\.\/SectionList(\.jsx)?'|sectionList\.css/.test(textOf(p)));
     // the rail's part (LOOK FRAME 6, unit R1) carries the list, and nothing mounts the rail (tests/ui/dossierRailLive.test.jsx)
@@ -526,7 +556,7 @@ function listFaultsOn(container, ownerHeads) {
   const printed = [...container.querySelectorAll('.lk-sl-column h2.lk-sechead__text[id]')].map((h) => h.id);
   const want = printed.length >= LIST_MIN ? printed.map((i) => `#${i}`) : [];
   const list = listOf(container);
-  const options = [...container.querySelectorAll('.lk-sl-jump option')].map((o) => o.value);
+  const options = [...container.querySelectorAll('.lk-sl-jump option')].map((o) => o.value).filter((v) => v !== TOP_HREF);
   if (JSON.stringify(list.map((e) => e.href)) !== JSON.stringify(want)) faults.push(`entries ${JSON.stringify(list.map((e) => e.href))}, the page's heads ${JSON.stringify(want)}`);
   if (JSON.stringify(options) !== JSON.stringify(want)) faults.push(`options ${JSON.stringify(options)}, the page's heads ${JSON.stringify(want)}`);
   for (const e of list) {

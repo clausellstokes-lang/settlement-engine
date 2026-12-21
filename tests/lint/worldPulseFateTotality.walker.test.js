@@ -67,8 +67,9 @@ import { institutionProvenanceOf } from '../../src/domain/provenance/rosterProve
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const LEAF = 'src/domain/worldPulse/worldPulseFates.js';
-// The badge moved from OverviewTab to InstitutionsTab with the roster (owner addendum T1-15, 2026-10-30).
-const BADGE = 'src/components/new/tabs/InstitutionsTab.jsx';
+// The badge moved from OverviewTab to InstitutionsTab with the roster (owner addendum T1-15, 2026-10-30), then, byte for
+// byte, to the tab's helpers leaf at the tab's switch (TABS SWITCH D 1, T-19 point 2 (b)); the tab re-exports it.
+const BADGE = 'src/components/new/tabs/institutionsHelpers.js';
 
 // ── THE MATCHER — a COMMENT-ONLY strip that KEEPS string contents ─────────────
 // Copied verbatim from tests/domain/ruinInstitution.test.js:192. The shared `codeOnly`

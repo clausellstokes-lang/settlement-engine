@@ -1,0 +1,18 @@
+/* librarySheet.css: THE LIBRARY'S SHEET (LIBRARY SHEET 1; the owner's words of 2026-12-15, "also the library also
+   needs to be redesigned to fit wit hteh theme as well"; the twenty-first chair's X-5 point 2 (i), points 24 to 32,
+   and X-7 point 2 (a), "fewer buttons per row").
+
+   The shelf stands on the site's wash (src/styles/siteWash.css, the outline src/styles/wash/wash-library.css, the
+   view's page `list` in src/config/pageBackgrounds.js :: VIEW_GROUNDS) inside the grammar's sheet
+   (src/styles/siteGrammar.css, `.sg` and `.sg-sheet`): one paper with the blotched edge, no box of its own.
+   Imported by src/components/SettlementsPanel.jsx alone, so it arrives with the Library's chunk.
+
+   This sheet holds only what the grammar's root would otherwise change under the shelf: the register keeps today's
+   type (the house's sans at its own sizes, which every row sets inline), so the root's reading face is not inherited
+   by the rows. Nothing rounded, no shadow, no colour but a token, no !important. */
+
+.sg.lib-sheet {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}

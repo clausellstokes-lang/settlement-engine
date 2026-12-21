@@ -28,7 +28,7 @@ function readPeople(T) {
   return starts.map(({ i, n }, k) => {
     const end = k + 1 < starts.length ? starts[k + 1].i : lines.length;
     let j = i + 1;
-    while (j < end && /^[▲▼]$/.test(lines[j])) j++;
+    while (j < end && /^[▲▼▴▾]$/.test(lines[j])) j++;
     const house = lines[j] || '';
     const title = lines[j + 1] || '';
     const body = [];
@@ -61,10 +61,10 @@ function readBars(T) {
   const def = T.tabs['Systems/Defense'] || [];
   const out = [];
   def.forEach((l, i) => {
-    if (!BAR_LABELS.includes(l) || !/^[A-Z][a-z]+[▲▼]?$/.test(def[i + 1] || '')) return;
+    if (!BAR_LABELS.includes(l) || !/^[A-Z][a-z]+[▲▼▴▾]?$/.test(def[i + 1] || '')) return;
     const under = [];
     for (let j = i + 2; j < def.length && !BAR_LABELS.includes(def[j]) && !/^Criminal Architecture/.test(def[j]); j++) under.push({ i: j, text: def[j] });
-    out.push({ label: l, word: def[i + 1].replace(/[▲▼]/g, ''), i: i + 1, under });
+    out.push({ label: l, word: def[i + 1].replace(/[▲▼▴▾]/g, ''), i: i + 1, under });
   });
   return out;
 }

@@ -13,7 +13,9 @@
  * siblings a closed-only wrap by VIEWPORT width missed it.
  *
  * ── THE RULE ───────────────────────────────────────────────────────────────────
- * Every `<AvailableAtLaunchPill>` whose parent JSX element is a `<Button>` is a SITE.
+ * Every `<AvailableAtLaunchPill>` whose parent JSX element is a `<Button>` is a SITE; so is
+ * one whose parent is the control a component is handed as a prop whose default is the house
+ * Button (`as: Control = Button`), which draws as a Button wherever no other control is handed.
  * A site WRAPS when the Button's own `style` attribute source names `flexWrap` (the
  * closed-only idiom: `style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}`),
  * or when the pill's own style sets `whiteSpace: 'normal'` (its words can then break,
@@ -35,6 +37,8 @@
  *     source read; BuyThisDossier is the one such host and is EXEMPT by name.
  *   - Only files that mention the pill are parsed; every one must parse and must
  *     import the pill under its own name, so an alias cannot hide a site.
+ *   - A prop's local name defaulting to the house Button is read once for the whole file, not
+ *     per component: one name in one file is one kind of host.
  *   - This pins the ABILITY to wrap, not the geometry; the geometry was measured in
  *     Chromium at 1024 and 390 wide when this walker landed (the chair's survey).
  */
@@ -59,7 +63,7 @@ const WRAPS = Object.freeze({
   // closed-only wrap idiom.
   'src/components/compendium/CustomContentGate.jsx': 2,
   'src/components/dossier/DossierSessionNotices.jsx': 1,
-  'src/components/gallery/GalleryDetail.jsx': 1,
+  // GalleryDetail.jsx out (EDIT PAGE 3, U5 (A)): its Import line is not drawn while purchases are closed, so it holds no locked press.
   'src/components/generate/PlaceInRegionCard.jsx': 1,
   'src/components/home/LandingBelowFold.jsx': 1,
   'src/components/instant/InstantWorldEntry.jsx': 1,
@@ -69,21 +73,25 @@ const WRAPS = Object.freeze({
   // longer appears here and RealmLockedGate does.
   'src/components/map/RealmLockedGate.jsx': 1,
   'src/components/pricing/PricingMomentCard.jsx': 1,
-  // the Subscribe CTA wraps; the credit-pack tile's pill sets whiteSpace: 'normal'
-  'src/components/pricing/PricingTierCards.jsx': 2,
+  // RE-POINTED (SITE-PAGE PRICING 4, 2026-12-08, the plan table): the tier card and the pack tile are
+  // gone. Their two hosts moved: the Subscribe CTA is now PlanButton in the plan table's action row
+  // (PricingBands, below), and the credit-pack pill now sits in PackRow's buy button; both carry the
+  // closed-only flexWrap idiom. The sites that wrap: 2 before, 1 + 1 after.
+  'src/components/pricing/PricingBands.jsx': 1, // PlanButton (Subscribe)
+  'src/components/pricing/PricingTierCards.jsx': 1, // PackRow's buy button
   'src/components/settlement/DeityAssignmentPanel.jsx': 2,
-  'src/components/settlement/FaithSection.jsx': 1,
   'src/components/settlement/eventComposer/EventComposerDeityField.jsx': 1,
   'src/components/settlementDetail/SettlementDetailActions.jsx': 1,
-  'src/components/settlements/SaveQuotaMeter.jsx': 1,
-  'src/components/settlements/SettlementCard.jsx': 2,
+  // 'src/components/settlements/SaveQuotaMeter.jsx' LEFT (CURES LOOK B 3, unit (61)): its Upgrade is not drawn before
+  // launch, so it hosts no pill to wrap.
+  'src/components/settlements/SettlementCard.jsx': 1,
 });
 
 /** Button sites that cannot wrap, each deliberately. */
 const EXEMPT = Object.freeze({
   'src/components/BuyThisDossier.jsx': {
     count: 2,
-    reason: 'the host is a min-content inline grid, where a wrap would ALWAYS break the line on desktop; it wraps on phones through the lockedButtonStyle spread (tests/components/launchLock.dossier.test.jsx pins both widths)',
+    reason: 'the host is a min-content inline grid, where a wrap would ALWAYS break the line on desktop; it wraps on phones through the lockedButtonStyle spread (tests/components/launchLock.dossier.test.jsx pins both widths); the host is now the control the component is handed as its `as` prop, the house Button by default, drawn as a line of the box\'s actions on a made draft',
   },
 });
 
@@ -107,8 +115,10 @@ const OTHER_HOSTS = Object.freeze({
   // sidebar clipped "ee Premium", because the cure carries its own geometry: the cell
   // drops `whiteSpace: 'nowrap'` to `'normal'` exactly where the pill joins the figure,
   // so the pill takes its own line inside a narrow column instead of spilling out of one.
-  'src/components/pricing/PricingBands.jsx': 2, // the ladder's free + cartographer <td> cells
-  'src/components/pricing/PricingTierCards.jsx': 1, // a tier card's priced line: an inline <span> in a list line that wraps (N-110 5 (c))
+  // RE-POINTED (SITE-PAGE PRICING 4, 2026-12-08): the two cells are now drawn by ONE source site,
+  // `valueCell` in the plan table, rendered once per plan column: 2 source sites before, 1 after.
+  'src/components/pricing/PricingBands.jsx': 1, // the ladder's value <td> (free + cartographer columns)
+  'src/components/pricing/PricingTierCards.jsx': 1, // a plan's priced kept line: the pill inline in a list line that wraps (N-110 5 (c))
   // TWO TEASER CARDS, LOOKED AT (cure lane T10, 2026-10-30; owner addendum X-7a..c, landed
   // by T3's 252530c3). The War and Rumors tabs' launch teasers carry the pill bare, as the
   // first child of a block <div> card (`war-teaser`, `rumors-teaser`) the full width of the
@@ -168,6 +178,31 @@ function attrSource(element, source, attr) {
 }
 
 /**
+ * The local names a component gives a prop whose default is the house Button: the control it
+ * draws with, handed in as a prop (`as: Control = Button`). An element of such a name is a
+ * Button host and is judged as one.
+ * @param {any} node
+ * @returns {string[]}
+ */
+function buttonDefaultedProps(node) {
+  const names = [];
+  const walk = (n) => {
+    if (!n || typeof n.type !== 'string') return;
+    if (n.type === 'Property' && n.value && n.value.type === 'AssignmentPattern'
+      && n.value.left.type === 'Identifier' && n.value.right.type === 'Identifier' && n.value.right.name === 'Button') {
+      names.push(n.value.left.name);
+    }
+    for (const key of Object.keys(n)) {
+      const value = n[key];
+      if (Array.isArray(value)) value.forEach(walk);
+      else if (value && typeof value.type === 'string') walk(value);
+    }
+  };
+  walk(node);
+  return names;
+}
+
+/**
  * Census one source text.
  * @returns {{ sites: { line: number, wraps: boolean }[], others: { line: number, parent: string }[], importsUnderOwnName: boolean }}
  */
@@ -177,10 +212,11 @@ function censusSource(source) {
   });
   const sites = [];
   const others = [];
+  const buttonHosts = new Set(['Button', ...buttonDefaultedProps(ast)]);
   visitJsx(ast, null, (element, parent) => {
     if (elementName(element) !== PILL) return;
     const parentName = parent ? elementName(parent) : '(none)';
-    if (parentName !== 'Button') {
+    if (!buttonHosts.has(parentName)) {
       others.push({ line: element.loc.start.line, parent: parentName });
       return;
     }
@@ -253,6 +289,17 @@ describe('the detector sees what it claims to (mutant arms)', () => {
   test('a wrap arriving only through a spread is invisible (why BuyThisDossier is named)', () => {
     const src = "export const A = () => <Button style={{ minHeight: 44, ...locked }}>Buy<AvailableAtLaunchPill /></Button>;";
     expect(censusSource(src).sites).toEqual([{ line: 1, wraps: false }]);
+  });
+
+  test('the control a component is handed as a prop whose default is the house Button is a Button host', () => {
+    const src = [
+      "export function A({ as: Control = Button }) { return <Control style={{ ...locked }}>Buy<AvailableAtLaunchPill /></Control>; }",
+      "export function B({ as: Control = Button }) { return <Control style={{ flexWrap: 'wrap' }}>Go<AvailableAtLaunchPill /></Control>; }",
+      "export function C({ as: Anchor = Link }) { return <Anchor>Go<AvailableAtLaunchPill /></Anchor>; }",
+    ].join('\n');
+    const result = censusSource(src);
+    expect(result.sites).toEqual([{ line: 1, wraps: false }, { line: 2, wraps: true }]);
+    expect(result.others).toEqual([{ line: 3, parent: 'Anchor' }]);
   });
 
   test('a pill inside a span inside a Button is judged by its span, and an aliased import is caught', () => {

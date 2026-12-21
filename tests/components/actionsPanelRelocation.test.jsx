@@ -21,6 +21,9 @@ import { renderHook } from '@testing-library/react';
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
 const { storeRef } = vi.hoisted(() => ({ storeRef: { current: {} } }));
+// THE SWITCH ON (CURES LOOK B 3, unit (64); config/buyThisDossier.js is OFF for release): this file holds the control's own
+// behaviour, so it runs with the control shown; nothing here is loosened.
+vi.mock('../../src/config/buyThisDossier.js', () => ({ BUY_THIS_DOSSIER_ON: true }));
 vi.mock('../../src/store/index.js', () => {
   const useStore = (selector) => selector(storeRef.current);
   useStore.getState = () => storeRef.current;
@@ -62,12 +65,15 @@ describe('useNextActionRailHandlers — relocated verbs + routing', () => {
     expect(free.onExport).toBe(openExportUnlock);
   });
 
-  test('Edit stays a premium upsell for a free owner — opens the purchase modal', () => {
-    const setPurchaseModalOpen = vi.fn();
-    const h = handlers({ canEdit: false, setPurchaseModalOpen });
-    expect(typeof h.onEdit).toBe('function');
-    h.onEdit();
-    expect(setPurchaseModalOpen).toHaveBeenCalledWith(true);
+  // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site, EDITOR OUT 1): old, a free owner's Edit
+  // opened the purchase modal; new, no owner of any tier is handed an Edit, and nothing opens the modal.
+  test('no Edit is handed to a free owner or a paid one, and nothing opens the purchase modal', () => {
+    for (const canEdit of [false, true]) {
+      const setPurchaseModalOpen = vi.fn();
+      const h = handlers({ canEdit, setPurchaseModalOpen });
+      expect(h.onEdit, `canEdit ${canEdit}`).toBeUndefined();
+      expect(setPurchaseModalOpen).not.toHaveBeenCalled();
+    }
   });
 });
 
@@ -80,24 +86,26 @@ describe('NextActionRail — the "Actions" panel census', () => {
     };
     render(<NextActionRail settlement={{ name: 'X' }} save={{}} handlers={rail} canEdit={false} galleryPublished={false} />);
     expect(screen.getByText('Actions')).toBeTruthy();
-    // Session Mode + the premium-gated Edit rung are present (Edit shows the lock label).
-    expect(screen.getByRole('button', { name: 'Session Mode' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Edit (Cartographer)' })).toBeTruthy();
+    // Session mode + the premium-gated Edit rung are present (one name for the act, whoever looks: FRAME WORDS 1, W5).
+    expect(screen.getByRole('button', { name: 'Session mode' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Full editor' })).toBeTruthy();
     // Share may sit under "Show more" (5-item cap) — reveal it.
     const more = screen.queryByRole('button', { name: /show \d+ more/i });
     if (more) fireEvent.click(more);
-    expect(screen.getByRole('button', { name: 'Share to Gallery' })).toBeTruthy();
+    // RE-AIMED (EDIT TABS 6, unit (c); the chair's word of 11:44 UTC on 2026-12-19, (viii)): "Share" left the reading pages: it stands only in the bookmark of the Sharing
+    // page; was `getByRole('button', { name: 'Share' })` present
+    expect(screen.queryByRole('button', { name: 'Share' })).toBeNull();
     // Export Image is WITHHELD (the owner, 2026-09-19): its map is still being made.
-    // anchored: Share to Gallery is proven present on the line above, so this rail rendered.
+    // anchored: Session mode and Full editor are proven present above, so this rail rendered.
     expect(screen.queryByRole('button', { name: 'Export Image' })).toBeNull();
   });
 
-  test('with purchases open, a free owner\'s Edit (Cartographer) and Export rungs are live, unpilled, and fire their handlers', () => {
+  test('with purchases open, a free owner\'s Edit dossier and Export rungs are live, unpilled, and fire their handlers', () => {
     storeRef.current = { phase: 'draft', eventLog: [], aiSettlement: null, aiDailyLife: null, auth: { tier: 'wanderer' } };
     const rail = { onEdit: vi.fn(), onExport: vi.fn() };
     render(<NextActionRail settlement={{ name: 'X' }} save={{ id: 'save-1' }} handlers={rail} canEdit={false} />);
-    const edit = screen.getByRole('button', { name: 'Edit (Cartographer)' });
-    const exportRung = screen.getByRole('button', { name: 'Export Dossier' });
+    const edit = screen.getByRole('button', { name: 'Full editor' });
+    const exportRung = screen.getByRole('button', { name: 'Export dossier' });
     for (const rung of [edit, exportRung]) {
       expect(rung.disabled).toBe(false);
       expect(rung.querySelector('[data-launch-pill]')).toBeNull();
@@ -148,7 +156,7 @@ describe('BuyThisDossier — the unpurchased pitch is a popup, not a static capt
     // The explainer is NOT on the surface as a static block before any click.
     expect(screen.queryByText(/A one-time purchase unlocks every export/i)).toBeNull();
     // The unlock button IS present…
-    const btn = screen.getByRole('button', { name: /Unlock all exports for this settlement/i });
+    const btn = screen.getByRole('button', { name: /^Unlock exports$/i });
     // …and clicking it surfaces the explainer inside the popup.
     fireEvent.click(btn);
     expect(screen.getByText(/A one-time purchase unlocks every export/i)).toBeTruthy();

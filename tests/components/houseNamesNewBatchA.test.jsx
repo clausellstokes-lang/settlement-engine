@@ -29,7 +29,8 @@ afterEach(cleanup);
 
 /** @param {string | null} culture */
 const townOf = (culture) => ({ ...(culture ? { config: { culture } } : {}), institutions: [{ name: 'Druid Circle', category: 'Religious' }] });
-const CASES = /** @type {const} */ ([['south_asian', 'Grove Circle', 'Druid Circle'], ['east_asian', 'Grove Circle', 'Druid Circle'], ['mixed', 'Grove Circle', 'Druid Circle'], ['germanic', 'Druid Circle', 'Grove Circle'], [null, 'Druid Circle', 'Grove Circle']]);
+// RE-AIMED 2026-12-14 by NAMES ROWS B 1 (COMMON point 16 (a), N-96): the Germanic-inspired "Druid Circle" row is built (N-39 point 3 (e)), so a town of it prints "Grove Circle": the pin moved by exactly its ruled cell.
+const CASES = /** @type {const} */ ([['south_asian', 'Grove Circle', 'Druid Circle'], ['east_asian', 'Grove Circle', 'Druid Circle'], ['mixed', 'Grove Circle', 'Druid Circle'], ['germanic', 'Grove Circle', 'Druid Circle'], [null, 'Druid Circle', 'Grove Circle']]);
 /** @param {string} text @param {string} word */
 const count = (text, word) => text.split(word).length - 1;
 
@@ -37,12 +38,14 @@ describe('unit 2, src/components/new (a): a house\'s name through the door', () 
   test.each(CASES)('the service row\'s name, in a town of culture %s, prints "%s" and never "%s"', (culture, word, not) => {
     const { container } = render(<ServiceItem svc={{ name: 'Druid Circle', desc: '' }} settlement={townOf(culture)} />);
     expect(container.textContent).toContain(word);
+    // anchored: the line above proves the same text holds the door's word, so the collection is the live print
     expect(container.textContent).not.toContain(not);
   });
 
   test.each(CASES)('the DM panel\'s three houses, in a town of culture %s, print "%s" and never "%s"', (culture, word, not) => {
     const { container } = render(<WhoRunsThisTownPanel settlement={townOf(culture)} />);
     expect(count(container.textContent || '', word)).toBe(3);
+    // anchored: the line above proves the same text holds the door's word three times, so the collection is the live print
     expect(container.textContent).not.toContain(not);
   });
 });

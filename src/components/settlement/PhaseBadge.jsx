@@ -13,16 +13,20 @@
 import { useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { triggerPricingMoment } from '../../lib/pricingMoments.js';
-import { GOLD, GOLD_BG, INK, sans, FS } from '../theme.js';
+import { sans, FS } from '../theme.js';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import Button from '../primitives/Button.jsx';
 import { t } from '../../copy/index.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
+// THE NEW LOOK (LOOK PANELS 1, part 2): the phase is a state word in one of the page's own inks,
+// read from the root, with no fill and no edge; pinned in tests/components/lookPanelsPageHead.test.jsx.
+// T-43 point 6 (c) (LOOK PANELS 2): the mark prints the lifecycle's own label for the stage, read from
+// `lifecycle.labels`; this badge stands on a saved settlement's page alone, so a phase not yet canon reads "Saved".
 const COLORS = {
-  draft: { bg: '#f3ead8', fg: '#6a4a1c', border: '#c8a96a', label: 'Draft' },
-  canon: { bg: '#1a3a2a', fg: '#e0d6b8', border: '#2d5a44', label: 'Canon' },
+  draft: { fg: 'var(--oc-entry)', stage: 'saved' },
+  canon: { fg: 'var(--oc-ink-deepest)', stage: 'canon' },
 };
 
 /**
@@ -33,8 +37,13 @@ const COLORS = {
  *   2026-07-22): the verbs live in the Actions panel now, so the header keeps only
  *   nav + identity + status chips. Edit mode passes chipOnly=false to keep the
  *   inline Mark Canon / Reset affordance where the Actions rail is not shown.
+ * @param {any} [props.verbs=null]  THE VERBS ALONE (a prop of form, the twentieth chair's grant of 16:03 UTC on 2026-12-15, X-2
+ *   point 3 (d)): given a control, the badge draws only Mark Canon (a draft) or Reset (canon, not clock-bound) with it, each with its
+ *   own confirm, handler, gate and words, and no chip (the dossier's bookmarks hand their line, organic/editModeVerbs.jsx).
+ * @param {number|null} [props.deskSize=null]  THE CHIP'S SIZE AT A DESK AND A TABLET (FIXES 6, (BB) (e); the floor of 14 at a desk,
+ *   Z-7 and Z-8): the dark bar's host hands 14; on a phone the chip keeps its size. Size only.
  */
-export default function PhaseBadge({ chipOnly = false }) {
+export default function PhaseBadge({ chipOnly = false, verbs: Verb = null, deskSize = null }) {
   const mobile = useIsMobile();
   const phase     = useStore(s => s.phase);
   const canonize  = useStore(s => s.canonize);
@@ -75,6 +84,45 @@ export default function PhaseBadge({ chipOnly = false }) {
     uncanonize();
   };
 
+  const confirms = (
+    <>
+      <ConfirmDialog
+        open={confirmAction === 'canonize'}
+        tone="warning"
+        title="Mark settlement as canon?"
+        body="Future changes will be logged as in-world events with timeline entries."
+        confirmLabel={t('canon.markCanon')}
+        onConfirm={confirmCanonize}
+        onCancel={() => setConfirmAction(null)}
+      />
+      <ConfirmDialog
+        open={confirmAction === 'reset'}
+        tone="danger"
+        title="Reset to draft?"
+        body={`This will discard ${eventCount} timeline entr${eventCount === 1 ? 'y' : 'ies'} and cannot be undone.`}
+        confirmLabel="Reset"
+        onConfirm={confirmReset}
+        onCancel={() => setConfirmAction(null)}
+      />
+    </>
+  );
+
+  if (Verb) {
+    return (
+      <>
+        {phase === 'draft' && (
+          <Verb variant="gold" size="sm" onClick={onCanonize} title="Mark as canon. Start tracking in-world events on a timeline">
+            {t('canon.markCanon')}
+          </Verb>
+        )}
+        {phase === 'canon' && !clockBound && (
+          <Verb variant="danger" size="sm" onClick={onReset} title="Reset to draft and clear the event timeline">Reset</Verb>
+        )}
+        {confirms}
+      </>
+    );
+  }
+
   return (
     <>
       <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
@@ -84,14 +132,13 @@ export default function PhaseBadge({ chipOnly = false }) {
             : 'In draft: changes are authorial, no timeline yet.'}
           style={{
             display: 'inline-flex', alignItems: 'center', gap: 4,
-            padding: '3px 8px',
-            background: c.bg, color: c.fg,
-            border: `1px solid ${c.border}`,
-            fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, fontFamily: sans, letterSpacing: '0.04em',
+            padding: '3px 0',
+            color: c.fg,
+            fontSize: deskSize && !mobile ? deskSize : chromeFontSize(FS.xs, mobile), fontWeight: 800, fontFamily: sans, letterSpacing: '0.04em',
           }}
         >
           {/* Rung 3: COLORS already writes 'Draft'/'Canon'; the transform was the shout. */}
-          {c.label}
+          {t(`lifecycle.labels.${c.stage}`)}
           {phase === 'canon' && eventCount > 0 && (
             <span style={{ opacity: 0.7, marginLeft: 4 }}>· {eventCount}</span>
           )}
@@ -121,9 +168,8 @@ export default function PhaseBadge({ chipOnly = false }) {
             title="On the world-map clock. Reset is at the map level (undo a World Pulse). The settlement can't be individually reset to draft."
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 4,
-              padding: '3px 8px',
-              background: GOLD_BG, color: INK,
-              border: `1px solid ${GOLD}`,
+              padding: '3px 0',
+              color: 'var(--oc-ink-body)',
               fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, fontFamily: sans,
             }}
           >
@@ -131,24 +177,7 @@ export default function PhaseBadge({ chipOnly = false }) {
           </span>
         )}
       </div>
-      <ConfirmDialog
-        open={confirmAction === 'canonize'}
-        tone="warning"
-        title="Mark settlement as canon?"
-        body="Future changes will be logged as in-world events with timeline entries."
-        confirmLabel={t('canon.markCanon')}
-        onConfirm={confirmCanonize}
-        onCancel={() => setConfirmAction(null)}
-      />
-      <ConfirmDialog
-        open={confirmAction === 'reset'}
-        tone="danger"
-        title="Reset to draft?"
-        body={`This will discard ${eventCount} timeline entr${eventCount === 1 ? 'y' : 'ies'} and cannot be undone.`}
-        confirmLabel="Reset"
-        onConfirm={confirmReset}
-        onCancel={() => setConfirmAction(null)}
-      />
+      {confirms}
     </>
   );
 }

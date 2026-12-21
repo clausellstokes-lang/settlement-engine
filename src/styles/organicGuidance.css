@@ -1,0 +1,23 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicGuidance.css: GUIDANCE'S OWN CLASSES (LOOK SUMMARY 3, 2026-12-15):
+   src/components/new/tabs/DMCompassTab.jsx, rebuilt in place in the kit's devices,
+   beside the devices' sheet (organicDevices.css). New selectors only, every one under
+   the prefix .lk-guidance-; the five sizes of writing only (--lk-t1..t5); the page's
+   inks alone. Not eager: the tab's lazy chunk imports it.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* A line of the compass or of the markers: reading prose at the measure. */
+.lk-guidance-page .lk-guidance-line { font-size: var(--lk-t3); line-height: 1.55; color: var(--_ink-body); max-width: var(--lk-measure); padding: 0.3rem 0; }
+
+/* The compass's three groups follow one another; the first opens right under the head. */
+.lk-guidance-page .lk-guidance-group:first-of-type > .lk-group { margin-top: 0; }
+
+/* An edge of the map: its parts in one wrapping line, set apart by a word-space as the live row set them apart. */
+.lk-guidance-page .lk-guidance-edge {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5em; font-size: var(--lk-t4); line-height: 1.5;
+  padding: 0.35rem 0; border-top: 1px solid var(--_hairline);
+}
+.lk-guidance-page .lk-guidance-edge:first-of-type { border-top: 0; }
+
+/* The empty state: one sentence, as every rebuilt tab prints its own. */
+.lk-guidance-page .lk-guidance-none { font-size: var(--lk-t3); line-height: 1.6; color: var(--_ink-secondary); }

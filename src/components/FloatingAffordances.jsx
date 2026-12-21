@@ -16,6 +16,8 @@
  */
 
 import FeedbackWidget from './FeedbackWidget.jsx';
+// The shell's corner buttons give way to the bookmarks' box (NEXT STEPS 2, R7): the rule rides this lazy chunk, off first paint.
+import '../styles/cornerButtons.css';
 import SurveyorDoor from './surveyor/SurveyorDoor.jsx';
 
 export default function FloatingAffordances({ visible = true }) {

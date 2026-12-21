@@ -13,8 +13,8 @@
 
 import { INK, FIELD_INK } from './ink.js';
 import { RUBRIC, FIELD_RUBRIC } from './rubrication.js';
-import { INSTRUMENT, FIELD_INSTRUMENT } from './instruments.js';
-import { TYPE, SPACE } from './fluidScale.js';
+import { INSTRUMENT, FIELD_INSTRUMENT, LATE_INSTRUMENT } from './instruments.js';
+import { TYPE, SPACE, TYPE_FLOORS } from './fluidScale.js';
 import { MOTION_DURATION, MOTION_EASE } from './motion.js';
 
 export * from './ink.js';
@@ -51,6 +51,17 @@ export function organicCssVars() {
 }
 
 /**
+ * THE LATE INKS (BLOT 1): the names only the late blot sheet reads, as a `:root{…}` block for
+ * src/styles/blot-inks.css. Kept out of organicCssVars, so the eager sheet and the inlined
+ * fixtures stay byte-identical.
+ * @returns {string}
+ */
+export function organicLateCssRootBlock() {
+  const body = Object.entries(LATE_INSTRUMENT).map(([k, v]) => `  --oc-btn-${k.toLowerCase()}: ${v};`).join('\n');
+  return `:root {\n${body}\n}`;
+}
+
+/**
  * Emit the organic CSS custom properties onto a target (default :root). No-op in
  * a non-DOM env. Idempotent. Lazy-only — never call at app boot.
  * @param {HTMLElement} [target]
@@ -64,4 +75,14 @@ export function emitOrganicTokens(target = typeof document !== 'undefined' ? doc
 export function organicCssRootBlock() {
   const body = Object.entries(organicCssVars()).map(([k, v]) => `  ${k}: ${v};`).join('\n');
   return `:root {\n${body}\n}`;
+}
+
+/**
+ * The owner's floors on the two smallest type steps, as CSS that follows the :root block in the live sheet
+ * (Z-7 point 5 (b)); never inlined into the stored samples.
+ */
+export function organicCssFloorsBlock() {
+  const rem = (px) => `${px / 16}rem`;
+  const lines = (sizes) => Object.entries(sizes).map(([k, px]) => `--oc-type-${k}: ${rem(px)};`).join(' ');
+  return `:root { ${lines(TYPE_FLOORS.phone)} }\n@media (min-width: ${TYPE_FLOORS.line}px) { :root { ${lines(TYPE_FLOORS.desk)} } }`;
 }

@@ -33,7 +33,7 @@ import DossierBar from '../../DossierBar.jsx';
  *    THE APP WOULD MOUNT IT (`organic/DossierBar.jsx`, its owner's face, unit C2), as the visitor's bar is.
  */
 
-/** A hint's cost, in the words the hint itself uses (`ai.inlineHint`: "{cost} credits · …"): its first part. */
+/** A hint's cost, in the words the hint itself uses (`ai.inlineHint`: "{cost} credits", N-136 point 2 (g)): its first part. */
 const costOf = (hint) => hint.split(' · ')[0];
 const POLISH_HINT = t('ai.inlineHint', { cost: getAiCost('narrative') });
 
@@ -45,14 +45,14 @@ const POLISH_HINT = t('ai.inlineHint', { cost: getAiCost('narrative') });
  */
 export const OWNER_ACTIONS = Object.freeze([
   { id: 'canonize', words: t('detail.canonizeCta'), main: true, hint: t('detail.canonizeHint') },
-  { id: 'session', words: 'Session Mode', hint: 'A distraction-free run-of-play view for the table.' },
-  { id: 'edit', words: 'Edit Dossier', hint: 'Edit dossier prose. Edited NPCs survive a reroll.' },
+  { id: 'session', words: 'Session mode', hint: 'Shows this dossier for play at the table.' },
+  { id: 'edit', words: 'Edit dossier', hint: 'Edited NPCs are kept when NPCs are regenerated.' },
   { id: 'polish', words: t('ai.polishCta'), hint: POLISH_HINT, cost: costOf(POLISH_HINT) },
   { id: 'export', words: t('export.primaryCta'), launch: true },
-  { id: 'share', words: 'Share to Gallery', hint: 'Publish this dossier to the public gallery, or manage its listing.' },
+  { id: 'share', words: 'Share', hint: 'List it in the Gallery, or make a link for your players.' },
 ]);
 /**
- * THE SAME PANEL ON A NARRATED TOWN (R4 (i)'s page): the first-narrate rung gives way to "Regenerate narrative" with its own
+ * THE SAME PANEL ON A NARRATED TOWN (R4 (i)'s page): the first-narrate rung gives way to "Narrate again" with its own
  * hint and cost (`computeItems`: `narrated && onRegenerateAi`); the rest as above.
  */
 const REGENERATE_HINT = t('ai.regenerateHint', { cost: getAiCost('narrative') });
@@ -65,9 +65,9 @@ export const NARRATED_ACTIONS = Object.freeze(OWNER_ACTIONS.map((a) => (a.id ===
  */
 export const DRAFT_ACTIONS = Object.freeze([
   { id: 'save', words: 'Save to Library', main: true },
-  { id: 'simulated', words: 'How this was simulated' },
+  { id: 'simulated', words: 'How it was made' },
   { id: 'forge', words: 'Forge again' },
-  { id: 'new', words: 'New Draft' },
+  { id: 'new', words: 'Start over' },
 ]);
 /** The live panel's title (NextActionRail.jsx: `<ActionRail title="Actions">`). */
 export const ACTIONS_TITLE = 'Actions';

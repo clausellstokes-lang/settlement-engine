@@ -9,13 +9,22 @@ import PageHeader from './primitives/PageHeader.jsx';
 import DesktopOnlyGate from './primitives/DesktopOnlyGate.jsx';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { navigate } from '../hooks/useRoute.js';
-import { purchasesOpen } from '../lib/launchGate.js';
+import { purchasesOpen, customContentShown } from '../lib/launchGate.js';
+import { compendiumOperationsShown } from '../lib/compendiumOperationsGate.js';
 import { useStore } from '../store/index.js';
 import CompendiumGlobalSearch from './compendium/CompendiumGlobalSearch.jsx';
 import { TiersTab, EconomyTab, PowerTab_, ArcaneTab, StressTab, NeighbourTab, InstitutionsTab } from './compendium/CatalogTabs.jsx';
+import { REBUILT_SECTIONS, revealFold } from './compendium/CompendiumRoll.jsx';
 import { OperationsHub, SystemsHub } from './compendium/RegistryHubs.jsx';
 import { CalamityHub } from './compendium/CatalogHubs.jsx';
 import { CompendiumHubGrid, AtoZIndex } from './compendium/CompendiumDashboard.jsx';
+// The site grammar and the Compendium's own rules (SITE-PAGE COMPENDIUM): imported here, so they arrive
+// with the Compendium's chunk and never with the landing's first paint. The grammar first: the page's
+// own sheet follows it.
+import '../styles/siteGrammar.css';
+import '../styles/siteWash.css';
+import '../styles/wash/wash-compendium.css';
+import '../styles/compendiumPage.css';
 import { CustomContentManager, ReadOnlyCustomContentList, CUSTOM_CATEGORIES } from './compendium/CustomContent.jsx';
 import UnderDevelopment from './UnderDevelopment.jsx';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
@@ -52,21 +61,28 @@ const REMOVED_ENTRY_IDS = new Set([
 // gone: /compendium is a grid of twelve boxes, each a link to /compendium/<slug>
 // (lib/compendiumSections.js owns the slugs and their order).
 const SECTION_LOOK = {
-  tiers:        { label:'Tiers & Routes',   Icon: Layers },
+  tiers:        { label:'Size and region',   Icon: Layers },
   economy:      { label:'Economy',          Icon: Coins },
   power:        { label:'Powers',           Icon: Shield },
   institutions: { label:'Institutions',     Icon: Building2 },
   operations:   { label:'Operations',       Icon: Shield },
-  arcane:       { label:'Magic & Religion', Icon: Sparkles },
-  living:       { label:'Living World',     Icon: Globe },
-  stress:       { label:'Stress',           Icon: AlertTriangle },
+  arcane:       { label:'Magic and religion', Icon: Sparkles },
+  living:       { label:'Living world',     Icon: Globe },
+  stress:       { label:'Stress and stability',           Icon: AlertTriangle },
   calamity:     { label:'Calamity',         Icon: AlertTriangle },
-  neighbour:    { label:'Neighbour System', Icon: Link2 },
-  az:           { label:'A–Z Index',        Icon: List },
-  custom:       { label:'My Custom Content', Icon: Sparkles },
+  neighbour:    { label:'Neighbours', Icon: Link2 },
+  az:           { label:'A–Z index',        Icon: List },
+  custom:       { label:'Custom content', Icon: Sparkles },
 };
 const SECTIONS = COMPENDIUM_SECTIONS.map((s) => ({ ...s, ...SECTION_LOOK[s.tab] }));
 const SECTION_BY_TAB = Object.freeze(Object.fromEntries(SECTIONS.map((s) => [s.tab, s])));
+// THE OWNER (2026-12-19): "Hide the custom content button and page". While the build hides it
+// (lib/launchGate.js customContentShown) the front page draws no Custom content tile, its addresses
+// land on the front page, and the section is no section of the panel's.
+const SECTIONS_WITHOUT_CUSTOM = SECTIONS.filter((s) => s.tab !== 'custom');
+// While the build hides the Operations section (lib/compendiumOperationsGate.js compendiumOperationsShown; CURES AFTER 16, item (32)) the
+// front page draws no Operations tile and its addresses land on the front page, as a section the panel does not have.
+const withoutHiddenOperations = (sections) => (compendiumOperationsShown() ? sections : sections.filter((s) => s.tab !== 'operations'));
 
 // P127 / CP-3 — Anchor → tab map. HelpPopover and external deep-links
 // land at URL hashes like `#trade-routes` or `#magic`. The hash maps
@@ -102,25 +118,30 @@ const ANCHOR_TO_TAB = Object.freeze({
  * address is already the landing's own. Pure (exported for the pin).
  * @param {string} search  location.search
  * @param {string} hash    location.hash
+ * @param {boolean} [customShown] whether the build draws the custom content page (lib/launchGate.js)
+ * @param {boolean} [operationsShown] whether the build draws the Operations section (lib/compendiumOperationsGate.js)
  * @returns {{ section?: string, search: string, hash: string }|null}
  */
-export function legacyCompendiumTarget(search, hash) {
+export function legacyCompendiumTarget(search, hash, customShown = customContentShown(), operationsShown = compendiumOperationsShown()) {
   const params = new URLSearchParams(search || '');
   const anchor = String(hash || '').replace(/^#/, '');
   const cat = params.get('cat');
   const validCat = cat && CUSTOM_CAT_KEYS.has(cat) ? cat : null;
   if (params.get('mode') === 'custom' || validCat) {
+    // Hidden, the two older forms land on the front page as an unknown tab does.
+    if (!customShown) return { search: '', hash: '' };
     return { section: 'custom', search: validCat ? `?cat=${encodeURIComponent(validCat)}` : '', hash: '' };
   }
   const tab = params.get('tab');
   if (tab !== null) {
     const slugFor = sectionSlugForTab(tab);
     // A live section keeps its anchor; overview / a removed tab land on the landing.
-    return slugFor && tab !== 'custom'
+    // Hidden, the Operations section is a removed tab too (CURES AFTER 16, item (32)).
+    return slugFor && tab !== 'custom' && (tab !== 'operations' || operationsShown)
       ? { section: slugFor, search: '', hash: anchor ? `#${anchor}` : '' }
       : { search: '', hash: '' };
   }
-  if (anchor && ANCHOR_TO_TAB[anchor]) {
+  if (anchor && ANCHOR_TO_TAB[anchor] && (ANCHOR_TO_TAB[anchor] !== 'operations' || operationsShown)) {
     return { section: sectionSlugForTab(ANCHOR_TO_TAB[anchor]), search: '', hash: `#${anchor}` };
   }
   return null;
@@ -131,8 +152,8 @@ export function legacyCompendiumTarget(search, hash) {
 // The landing's own head (the old Overview tab's). Each section page's head lives in
 // lib/seoCompendium.js (COMPENDIUM_SECTION_META), shared with the prerender.
 const LANDING_META = Object.freeze({
-  title: 'The SettlementForge Compendium',
-  desc: 'Every catalog a settlement is simulated from: tiers, institutions, archetypes, the operations, calamity, and the Living World systems.',
+  title: 'SettlementForge Compendium',
+  desc: 'Every list a settlement is forged from: its sizes, institutions, trade, powers, faiths, stresses, and calamities.',
 });
 
 export default function CompendiumPanel({ config, standalone=false, routeEntry, routeSection }) {
@@ -141,22 +162,34 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   //   /compendium/<section-slug> → a SECTION page: Back, the title, its search, its body.
   //   /compendium/<entry-id>     → an ENTRY page (V-19 long tail): its section's page,
   //                                scrolled to the entry, with the entry's own head.
-  // An entry id that is not in the index resolves to null and lands on the landing; a
-  // REMOVED id (REMOVED_ENTRY_IDS above) also has its dead address replaced below.
+  // An entry id that is not in the index resolves to null and lands on the landing, its dead
+  // address replaced below (a REMOVED id, REMOVED_ENTRY_IDS above, among them): the landing
+  // stands on the long sheet and an entry page on the narrow one (config/pageBackgrounds.js), so
+  // the landing never shows under an entry's address.
   const entryFromRoute = routeEntry
     ? COMPENDIUM_INDEX.find((e) => e.id === routeEntry) || null
     : null;
   // Outside the standalone page (no router props) the panel keeps its own section.
   const [localTab, setLocalTab] = useState(null);
+  const customShown = customContentShown();
+  // Hidden, the custom content page's own address is no section: it lands on the front page.
+  const hiddenSectionRoute = (standalone && routeSection === 'custom' && !customShown)
+    // Hidden, the Operations section's address is no section either (CURES AFTER 16, item (32)).
+    || (standalone && routeSection === 'operations' && !compendiumOperationsShown());
   const activeTab = standalone
-    ? (routeSection ? tabForSectionSlug(routeSection) || null : (entryFromRoute ? entryFromRoute.tab : null))
+    ? (routeSection && !hiddenSectionRoute ? tabForSectionSlug(routeSection) || null : (entryFromRoute ? entryFromRoute.tab : null))
     : localTab;
   const section = activeTab ? SECTION_BY_TAB[activeTab] || null : null;
 
   useEffect(() => {
-    if (!standalone || !routeEntry || !REMOVED_ENTRY_IDS.has(routeEntry)) return;
+    if (!standalone || !routeEntry || (entryFromRoute && !REMOVED_ENTRY_IDS.has(routeEntry))) return;
     navigate('compendium', { replace: true, scroll: false });
-  }, [standalone, routeEntry]);
+  }, [standalone, routeEntry, entryFromRoute]);
+  // Hidden, `/compendium/custom` is replaced by the front page's address, as an unknown entry's is.
+  useEffect(() => {
+    if (!hiddenSectionRoute) return;
+    navigate('compendium', { replace: true, scroll: false });
+  }, [hiddenSectionRoute]);
   // OLD LINKS KEEP WORKING (ruling H5). Before the owner's word of 2026-11-10 a
   // section was `/compendium?tab=<id>` (or a bare `#anchor` that ANCHOR_TO_TAB maps to a
   // tab) and custom content was `?mode=custom` (a valid `?cat=` implied it). Each is
@@ -186,12 +219,25 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     const id = setTimeout(() => {
       if (typeof document === 'undefined') return;
       const el = document.getElementById(hash);
+      revealFold(el);
       if (el && typeof el.scrollIntoView === 'function') {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }, 120);
     return () => clearTimeout(id);
   }, [activeTab]);
+  // SITE-PAGE COMPENDIUM 10, unit 2 (the reader's R1-4): an address that changes only its hash on the same page lands
+  // on the row as a fresh load does, its fold open (before the rebuild every entry's text stood open on the page).
+  // The browser scrolls to the anchor itself; this only opens the fold.
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onHash = () => {
+      const hash = (window.location.hash || '').replace(/^#/, '');
+      if (hash && typeof document !== 'undefined') revealFold(document.getElementById(hash));
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
   // Each page has its own search: a query typed on one section page does not follow
   // the reader to the next. (The global search hands its term to the page it opens.)
   const [searchState, setSearchState] = useState({ tab: null, q: '' });
@@ -205,6 +251,14 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   // case-insensitive, plain substring — is hidden; clearing the box shows everything again.
   // The sections that already filtered by their own search prop keep doing so underneath.
   const filterRoot = useRef(null);
+  // THE SECTION FIELD'S TEMPORARY WORDS (the owner, 2026-12-20): "Search this section, e.g. " and the term of the first entry the section prints, as printed.
+  // Read from the page itself once it is drawn (never a second list); a section with no entry draws none.
+  const [firstTerm, setFirstTerm] = useState('');
+  useEffect(() => {
+    if (search) return;
+     
+    setFirstTerm(filterRoot.current?.querySelector('.cx-name')?.textContent?.trim() || '');
+  });
   useEffect(() => {
     const root = filterRoot.current;
     if (!root || activeTab === 'custom') return undefined;
@@ -220,6 +274,8 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
       // children) — so an entry's own parts (its title, key, line, chip) are never split.
       const narrow = (list) => {
         for (const child of list.children) {
+          // A section's index that narrows with the search (`data-filter-keep`, CompendiumRoll.jsx) is its own filter.
+          if (child.hasAttribute('data-filter-keep')) continue;
           if (!(child.textContent || '').toLowerCase().includes(q)) {
             child.setAttribute('data-filter-hidden', child.style.display || '');
             child.style.display = 'none';
@@ -244,7 +300,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   // entry page its entry head (the effect after this one).
   useEffect(() => {
     if (!standalone || entryFromRoute) return;
-    if (routeSection) { setCompendiumSectionMeta(routeSection); return; }
+    if (routeSection && !hiddenSectionRoute) { setCompendiumSectionMeta(routeSection); return; }
     if (activeTab) return;
     document.title = LANDING_META.title;
     let descEl = document.querySelector('meta[name="description"]');
@@ -254,7 +310,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
       document.head.appendChild(descEl);
     }
     descEl.setAttribute('content', LANDING_META.desc);
-  }, [standalone, routeSection, entryFromRoute, activeTab]);
+  }, [standalone, routeSection, entryFromRoute, activeTab, hiddenSectionRoute]);
 
   // V-19 long tail: arriving via /compendium/<id> refines the head to THAT entry
   // (so a JS-rendering crawler's DOM matches the prerendered page — bar 14) and
@@ -266,6 +322,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     const timer = setTimeout(() => {
       if (typeof document === 'undefined') return;
       const el = document.getElementById(entryFromRoute.anchor);
+      revealFold(el);
       if (el && typeof el.scrollIntoView === 'function') {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -287,6 +344,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     setTimeout(() => {
       if (typeof document === 'undefined') return;
       const el = document.getElementById(anchor);
+      revealFold(el);
       if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior:'smooth', block:'start' });
     }, 140);
   };
@@ -299,14 +357,14 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     const q = search.toLowerCase();
     switch(activeTab) {
       case 'tiers':        return <TiersTab search={q}/>;
-      case 'economy':      return <EconomyTab/>;
+      case 'economy':      return <EconomyTab search={search}/>;
       case 'power':        return <PowerTab_ search={q}/>;
       case 'institutions': return <InstitutionsTab config={config} search={search}/>;
-      case 'operations':   return <OperationsHub/>;
-      case 'arcane':       return <ArcaneTab/>;
-      case 'living':       return <SystemsHub/>;
+      case 'operations':   return <OperationsHub search={q}/>;
+      case 'arcane':       return <ArcaneTab search={q}/>;
+      case 'living':       return <SystemsHub search={q}/>;
       case 'stress':       return <StressTab search={q}/>;
-      case 'calamity':     return <CalamityHub/>;
+      case 'calamity':     return <CalamityHub search={q}/>;
       case 'neighbour':    return <NeighbourTab search={q}/>;
       case 'az':           return <AtoZIndex onNavigate={openSection}/>;
       default:             return null;
@@ -337,17 +395,32 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     </div>
   );
 
+  // THE SITE GRAMMAR (SITE-PAGE COMPENDIUM, the accepted sample): the standalone front page and every
+  // section and entry page stand on the grammar's root; the custom content page (`/compendium/custom`,
+  // the door's page) is NOT rebuilt and keeps today's frame below, as does the embedded panel.
+  const grammar = standalone && activeTab !== 'custom';
+  // A section's own field (the sample's rule B), with its clear control inside it.
+  // Its label stands above it and stays while the reader types (T-49 point 3 (g)).
+  const searchField = (label) => (
+    <>
+      <span id="cx-section-search-label" className="sg-label cx-field-label">{label}</span>
+      <div className="cx-hubsearch cx-field">
+        <input id="cx-section-search" aria-labelledby="cx-section-search-label" className="cx-search" placeholder={firstTerm ? `Search this section, e.g. ${firstTerm}` : undefined} value={search} onChange={e=>setSearch(e.target.value)}/>
+        {search && <span className="cx-clear"><Button onClick={()=>setSearch('')} variant="ghost" size="sm" aria-label="Clear search">×</Button></span>}
+      </div>
+    </>
+  );
+
   let body;
   if (!section) {
     // THE LANDING (ruling H1): the global search and the grid of twelve boxes. (The intro paragraph
     // and the sample-world line were removed by the owner's word of 2026-11-10: "remove the
     // everything here is rednedered by the deteremistic.... all the way to the sample world cnocby...")
+    // In the site grammar (the page's frame below): the field, then the painted tiles on the paper.
     body = (
       <>
         <CompendiumGlobalSearch onSelect={handleGlobalSelect} />
-        <div style={{ padding:'14px', background:CARD }}>
-          <CompendiumHubGrid sections={SECTIONS} customCount={doorClosed(DOOR.CUSTOM_CONTENT) ? 0 : customContentCount} launchLocked={!purchasesOpen()} onOpen={(s) => openSection(tabForSectionSlug(s))} />
-        </div>
+          <CompendiumHubGrid sections={withoutHiddenOperations(customShown ? SECTIONS : SECTIONS_WITHOUT_CUSTOM)} customCount={doorClosed(DOOR.CUSTOM_CONTENT) ? 0 : customContentCount} launchLocked={!purchasesOpen()} onOpen={(s) => openSection(tabForSectionSlug(s))} />
       </>
     );
   } else if (activeTab !== 'custom') {
@@ -410,12 +483,60 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   const back = section && (
     <div style={{ marginBottom:12 }}>
       <Button variant="secondary" size="sm" icon={<ChevronLeft size={13}/>} onClick={backToLanding}>
-        Back
+        Back to the Compendium
       </Button>
     </div>
   );
 
   if (!standalone) return <>{back}{panel}</>;
+
+  if (grammar) {
+    // The front page (the sample's `hub-new.html`): the head (kicker, title, deck), the whole
+    // Compendium's field, the painted tiles. A section page (the sections' common frame): Back, the
+    // path line, the title, the section's own field, then the section's body as it stands.
+    const toLanding = (e) => { e.preventDefault(); backToLanding(); };
+    const toSection = (e) => { e.preventDefault(); openSection(activeTab); };
+    // A section rebuilt in the sample's form names its sheet and its deck (CompendiumRoll.jsx).
+    const rebuilt = section ? REBUILT_SECTIONS[section.slug] : null;
+    const sheetClass = !section ? 'sg-sheet cx-hub' : rebuilt?.reading ? 'sg-sheet sg-sheet--reading' : 'sg-sheet';
+    return (
+      <div className="sg">
+        <div className={sheetClass}>
+          {section && (
+            <div className="cx-back">
+              <Button variant="secondary" size="sm" icon={<ChevronLeft size={13}/>} onClick={backToLanding}>
+                Back to the Compendium
+              </Button>
+            </div>
+          )}
+          <header className="sg-head">
+            {section ? (
+              <ol className="cx-path" aria-label="Path">
+                <li><a href="/compendium" onClick={toLanding}>Compendium</a></li>
+                {/* An entry page (the sample's `entry-new.html`): the section a link, the entry's own word last. */}
+                {entryFromRoute
+                  ? <><li><a href={`/compendium/${section.slug}`} onClick={toSection}>{section.label}</a></li><li aria-current="page">{entryFromRoute.term}</li></>
+                  : <li aria-current="page">{section.label}</li>}
+              </ol>
+            ) : null}
+            <h1>{section ? section.label : 'Compendium'}</h1>
+            {!section && <p className="sg-deck">How a settlement is forged, what it is made of, and how it runs.</p>}
+          </header>
+          {section ? (
+            <>
+              {searchField('Search this section')}
+              <div ref={filterRoot} data-compendium-filter-root="" style={contentColumn}>
+                {/* C3, ONE ORDER ON EVERY SECTION PAGE (the chair's order; CURES AFTER 14): a section's line leaves the head and
+                    stands first among the opening lines, in the body's size and face, every letter kept. */}
+                {rebuilt?.deck && <div className="sg-prose cx-note"><p>{rebuilt.deck}</p></div>}
+                {renderTab()}
+              </div>
+            </>
+          ) : body}
+        </div>
+      </div>
+    );
+  }
 
   // Standalone page identity: the canonical Page frame + PageHeader. The landing keeps
   // the compendium's kicker, title and subtitle; a section page names its section.
@@ -426,9 +547,8 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
         <PageHeader eyebrow="Compendium" title={section.label} />
       ) : (
         <PageHeader
-          eyebrow="Rules and data reference"
           title="Compendium"
-          subtitle="How the simulator builds and runs a settlement."
+          subtitle="How a settlement is forged, what it is made of, and how it runs."
         />
       )}
       {panel}

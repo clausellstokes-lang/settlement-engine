@@ -57,13 +57,12 @@ import { SP } from '../theme.js';
 
 // Deep-constraints sections — each keeps its wizard STEP ID so funnel analytics
 // (wizard_step_viewed) still fire when the section is opened.
-// `collapsedHint` names what each section SHAPES (information scent) rather than
-// the bare "Optional" — a paying GM scanning the panel needs to see that this is
-// the expert depth, not fine print (P1 progressive-disclosure-WITH-scent).
+// No folded hint (STRICT C, rows A27, A20): each fold's title names what it holds, and
+// each list's key names the three acts; `collapsedHint` stays a prop, given by none.
 const DEEP_SECTIONS = [
-  { id: 'institutions', label: 'Institutions', collapsedHint: 'Force or forbid', Panel: InstitutionalGrid },
-  { id: 'services', label: 'Available Services', hint: 'A forced service brings its institution.', collapsedHint: 'Guarantee or forbid', Panel: ServicesTogglePanel },
-  { id: 'trade', label: 'Trade Dynamics', hint: 'Goods that leave and goods that arrive.', collapsedHint: 'Exports & imports', Panel: TradeDynamicsPanel },
+  { id: 'institutions', label: 'Institutions', Panel: InstitutionalGrid },
+  { id: 'services', label: 'Services', hint: 'A forced service brings its institution.', Panel: ServicesTogglePanel },
+  { id: 'trade', label: 'Exports and imports', Panel: TradeDynamicsPanel },
 ];
 
 /**
@@ -99,6 +98,9 @@ function DeepSection({ id, label, hint, collapsedHint, Panel, open, onOpenChange
 
 // SITE-PAGE CREATE S, cure (m): how long the text stands unchanged before the region says the folds' lines.
 const REST_MS = 500;
+
+// The one search's example (FIXES 8): typed as it stands, the folds' own filters find rows (held by tests/ui/searchFieldExamples.test.jsx).
+export const DESIGNER_SEARCH_EXAMPLE = 'blacksmith';
 
 // The words a fold's line says while the section's search holds a text (the owner's ruled words, 2026-12-09).
 function matchWords(n) {
@@ -196,7 +198,7 @@ function ConstraintFolds() {
   return (
     <>
       <div className="cr-search" ref={wrapRef}>
-        <StripSearch search={typed} setSearch={onQuery} placeholder="Search institutions, services and goods" />
+        <StripSearch search={typed} setSearch={onQuery} placeholder="Search institutions, services and goods" example={DESIGNER_SEARCH_EXAMPLE} />
       </div>
       <div className="cr-folds" ref={foldsRef}>
         {DEEP_SECTIONS.map((s) => (
@@ -284,7 +286,6 @@ export default function LayeredConfigurationPanel({ mode = 'advanced', showPlace
           @enforced-by tests/components/createFormFrame.test.jsx, tests/components/createHeadersOnPlates.test.jsx */}
       <section data-section-id="config" className="cr-section" aria-labelledby="cr-foundations">
         <h2 id="cr-foundations" data-testid="foundations-band">Foundations</h2>
-        <p className="sg-help-line">size, route, culture: the essentials</p>
         <ConfigurationPanel showFineTune={advancedOnDesktop} sheet />
       </section>
 
@@ -297,7 +298,6 @@ export default function LayeredConfigurationPanel({ mode = 'advanced', showPlace
         <section className="cr-section" aria-labelledby="cr-constraints">
           <h2 id="cr-constraints" data-testid="constraints-band">Institutions, services and trade</h2>
           <div className="cr-line-tools">
-            <p className="sg-help-line">force or forbid specifics</p>
             <ResetConstraintsButton />
           </div>
           <ConstraintFolds />
@@ -313,7 +313,7 @@ export default function LayeredConfigurationPanel({ mode = 'advanced', showPlace
       {advanced && mobile && (
         <div style={{ marginTop: SP.md }} data-testid="deep-constraints-mobile-gate">
           <DesktopOnlyGate
-            title="Open on a wider screen to force or forbid."
+            title="Open on a wider screen to force or exclude."
             message={null}
           />
         </div>

@@ -117,53 +117,11 @@ const EDITOR_SURFACES = Object.freeze([
  * EXACT: a new nowrap in one of these files reds, and so does one that leaves.
  */
 const NOWRAP_REGISTRY = Object.freeze([
-  {
-    path: 'src/components/new/tabs/WarTab.jsx', nowrap: 1,
-    holds: 'the unit-staleness band word',
-    proof: 'A closed vocabulary from STALENESS_TONE, longest member "stale" — the kicker is'
-      + ' `marginLeft: auto` beside a flexible label, so it is the element that takes what it needs.',
-  },
-  {
-    path: 'src/components/new/tabs/EconomicsTab.jsx', nowrap: 1,
-    holds: 'the revenue percentage printed INSIDE the share run',
-    proof: 'An integer percent plus a sign: at most four characters ("100%"), and it is drawn'
-      + ' only when the run is at least 8% wide, so the glyphs always have room.',
-  },
-  {
-    path: 'src/components/new/tabs/RumorsTab.jsx', nowrap: 1,
-    holds: 'the rumor-age kicker',
-    proof: 'A formatted relative age from a closed grammar ("3d ago"), bounded by the formatter'
-      + ' rather than by the width of the card.',
-  },
-  {
-    path: 'src/components/new/tabs/HistoryTab.jsx', nowrap: 1,
-    holds: 'the timeline year label',
-    proof: 'An integer and one letter ("142y"). The label is absolutely positioned OUTSIDE any'
-      + ' clipping box, so nowrap keeps the number on one line and clips nothing.',
-  },
-  {
-    path: 'src/components/new/tabs/TraditionsTab.jsx', nowrap: 1,
-    holds: 'a tradition chip',
-    proof: 'A chip from the tradition vocabulary in a wrapping flex row: the ROW wraps, so a'
-      + ' chip that will not fit moves to the next line rather than being cut.',
-  },
-  {
-    path: 'src/components/new/tabs/OverviewTab.jsx', nowrap: 3,
-    holds: 'the three identity facts beside the name (head count, trade access, age)',
-    proof: 'THE PHONE FIX (the owner, 2026-11-01, ODQ §934.103). Each fact is a bounded string:'
-      + ' a grouped integer from formatCount plus "pop.", one of the FIVE tradeRouteAccess'
-      + ' config values (humanizeEngineTokens.js names them) with its underscore spaced, and an'
-      + ' integer age plus "years old". Each sits with its own separator dot in a WRAPPING flex'
-      + ' row (`flexWrap: \'wrap\'`), so a fact that will not fit moves WHOLE to the next line,'
-      + ' dot and all, instead of the row breaking after the dot or inside the fact; nothing'
-      + ' clips because the row has no fixed width and no overflow box.',
-  },
-  {
-    path: 'src/components/dossier/DossierTabStrip.jsx', nowrap: 1,
-    holds: 'a tab label',
-    proof: 'The tab vocabulary is a fixed, authored list and the strip SCROLLS horizontally'
-      + ' (`flexShrink: 0` on each tab), so a long label widens the strip instead of losing letters.',
-  },
+  // The Economics tab's row left at the switch (T-19 point 2 (a)): the switched tab draws no share run and sets no nowrap.
+  // (WarTab.jsx's one row, the unit-staleness band word, LEFT with its inline kicker: LOOK WORLD B 2, 2026-12-15. The
+  // band word is the kit's clerk's word now, which draws no inline style.)
+  // (RumorsTab.jsx's one row, the freshness kicker, LEFT with it: LOOK WORLD B 3, 2026-12-15. The freshness and distance
+  // run in after the rumor's headline in the kit's entry now, which draws no inline style.)
   {
     path: 'src/components/dossier/DossierNarrativeButtons.jsx', nowrap: 1,
     holds: 'a button label',
@@ -277,7 +235,11 @@ describe('no clamp on dossier text (ODQ §934.23) — the product prints what it
   });
 
   it('ARM 2b — a registry row without a real proof is not a registry row', () => {
-    expect(NOWRAP_REGISTRY.length).toBeGreaterThanOrEqual(5);
+    // 5 -> 4 by exactly the one row that left (WarTab.jsx's, LOOK WORLD B 2, 2026-12-15); 4 -> 3 by exactly the one row
+    // that left (RumorsTab.jsx's, LOOK WORLD B 3, 2026-12-15); 3 -> 2 by exactly the one row that left on the other side
+    // of the merge (TraditionsTab.jsx's, LOOK WORLD A 2, taken in at group B merge 3), both sides' removals composed at
+    // FIFTH JOIN B 2 group B merge 7 (for the one signing); the two that stand are real.
+    expect(NOWRAP_REGISTRY.length).toBeGreaterThanOrEqual(2);
     for (const row of NOWRAP_REGISTRY) {
       expect(typeof row.holds, row.path).toBe('string');
       expect(row.holds.length, `${row.path}: say what the line holds`).toBeGreaterThan(10);

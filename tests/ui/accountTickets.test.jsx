@@ -77,7 +77,7 @@ describe('A5 — Account Support section (FAQ-first + tickets)', () => {
   test('lists my tickets (number + status) via list_my_tickets', async () => {
     const Section = await importSection();
     render(<Section auth={{ user: { email: 'alice@example.com' } }} />);
-    fireEvent.click(screen.getByRole('button', { name: /refresh/i }));
+    fireEvent.click(screen.getByRole('button', { name: /reload/i }));
     expect(await screen.findByText('SF-000001')).toBeTruthy();
     expect(screen.getByText('My town vanished')).toBeTruthy();
     expect(invoke).toHaveBeenCalledWith('account-actions', { body: { action: 'list_my_tickets' } });
@@ -120,7 +120,7 @@ describe('A5 — Account Support section (FAQ-first + tickets)', () => {
   test('opening a ticket shows the thread with ONLY user-visible events (no internal note)', async () => {
     const Section = await importSection();
     render(<Section auth={{ user: { email: 'alice@example.com' } }} />);
-    fireEvent.click(screen.getByRole('button', { name: /refresh/i }));
+    fireEvent.click(screen.getByRole('button', { name: /reload/i }));
     const row = await screen.findByText('My town vanished');
     fireEvent.click(row);
 
@@ -136,7 +136,7 @@ describe('A5 — Account Support section (FAQ-first + tickets)', () => {
     const Section = await importSection();
     render(<Section operatorMessage={{ id: 'message-7', kind: 'direct', subject: 'A concern about your gallery item' }} />);
 
-    expect((await screen.findByRole('status')).textContent).toMatch(/This ticket is linked to it/i);
+    expect((await screen.findByRole('status')).textContent).toBe('This ticket is about a message from SettlementForge.');
     expect(screen.getByLabelText(/subject/i).value).toBe('Re: A concern about your gallery item');
     expect(screen.getByLabelText(/^category$/i).value).toBe('account');
     fireEvent.change(screen.getByLabelText(/describe your issue/i), { target: { value: 'Here is the context.' } });

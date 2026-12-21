@@ -49,7 +49,7 @@ describe('compendium power — legitimacy, factions, governance', () => {
   test('the Power tab renders the ladder, the faction archetypes, and the governance labels', () => {
     const { container } = render(<PowerTab_ />);
     const text = container.textContent || '';
-    expect(text.includes('Public Legitimacy')).toBe(true);
+    expect(text.includes('Public legitimacy')).toBe(true);
     expect(text.includes('Endorsed')).toBe(true);
     for (const f of CD.factionArchetypes) expect(text.includes(f.label), `Power tab missing faction "${f.label}"`).toBe(true);
     for (const g of CD.governance.labels) expect(text.includes(g.label), `Power tab missing governance "${g.label}"`).toBe(true);

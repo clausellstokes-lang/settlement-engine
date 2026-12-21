@@ -22,7 +22,7 @@ import { BarMeter } from '../primitives/BarMeter.jsx';
 import { Pill } from '../primitives/Pill.jsx';
 import { EditableText, EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt, swatch } from '../theme.js';
-import { cap, num, smart, label, finite, safePct } from '../lib/format.js';
+import { cap, num, smart, foodFigure, label, finite, safePct } from '../lib/format.js';
 import { flag } from '../../lib/flags.js';
 import {
   tradeLabelOwnership,
@@ -33,6 +33,7 @@ import { chainHousesOf } from '../../domain/display/chainHouses.js'; // R2-CODE-
 import { SupplyChainFlow } from './SupplyChainFlow.jsx';
 import { StateProse } from '../primitives/StateProse.jsx';
 import { tradePillWord } from '../../domain/display/tradePillWord.js';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 import { foodBlockShown } from '../../domain/display/foodCarrier.js'; // SURFACES-3 item 1: the tab's food row
 import { revenuesOffTheLists, tradeListsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // CENSUS-3c R-P 2 — the revenues that left the trade lists; W2-C-LEAVES-7 item 8 — the tab's trade lists
 
@@ -179,7 +180,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
               items={trade.local}
               tone="muted"
               emptyText="None recorded"
-              itemRender={(item) => label(item)}
+              itemRender={(item) => goodNamePrinted(label(item))}
             />
           </View>
         }
@@ -271,7 +272,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
                 c.processingInstitutions?.length ? { label: 'PROC', value: chainHousesOf(c.processingInstitutions, []).map((h) => label(h.name)).filter(Boolean).join(', ') } : null,
                 // PDF-CURE MS-1 ROUTES (ruling (A)): the killswitch rows print the card's outputs (economicsCrisisMarks.js :: chainOutputsOnCard);
                 // a chain whose card prints none keeps its row with no OUT cell
-                outsShown(i).length ? { label: chainYieldRefused(printedChains[i]) ? NORMALLY_YIELDS.toUpperCase() : 'OUT', value: outsShown(i).map(label).filter(Boolean).join(', ') } : null,
+                outsShown(i).length ? { label: chainYieldRefused(printedChains[i]) ? NORMALLY_YIELDS.toUpperCase() : 'OUT', value: outsShown(i).map((o) => goodNamePrinted(label(o))).filter(Boolean).join(', ') } : null,
                 c.dependency ? { label: 'DEP', value: depText(c.dependency) } : null,
                 c.incomeContribution != null ? { label: 'INC', value: smart(c.incomeContribution) } : null,
               ].filter(b => b && b.value)}
@@ -474,14 +475,14 @@ function FoodBalanceBlock({ fb, settlement = null }) {
           <View style={{ height: 5, backgroundColor: swatch['#F0E8D8'], borderRadius: 1, marginTop: 1 }}>
             <View style={{ width: `${prodPct}%`, height: '100%', backgroundColor: palette.good }} />
           </View>
-          <Text style={{ ...type.caption, fontSize: pt['8'], marginTop: 1 }}>{smart(prod)}</Text>
+          <Text style={{ ...type.caption, fontSize: pt['8'], marginTop: 1 }}>{foodFigure(prod)}</Text>
         </View>
         <View style={{ flex: 1 }}>
           <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted }}>NEEDED</Text>
           <View style={{ height: 5, backgroundColor: swatch['#F0E8D8'], borderRadius: 1, marginTop: 1 }}>
             <View style={{ width: `${needPct}%`, height: '100%', backgroundColor: palette.bad }} />
           </View>
-          <Text style={{ ...type.caption, fontSize: pt['8'], marginTop: 1 }}>{smart(need)}</Text>
+          <Text style={{ ...type.caption, fontSize: pt['8'], marginTop: 1 }}>{foodFigure(need)}</Text>
         </View>
         </>) : (
         <View style={{ flex: 2 }}>
@@ -502,7 +503,7 @@ function FoodBalanceBlock({ fb, settlement = null }) {
           <View style={{ flex: 1 }}>
             {fb.deficit > 0 && (<>
             <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.bad }}>DEFICIT</Text>
-            <Text style={{ ...type.numeric, fontSize: pt['13'], color: palette.bad }}>{smart(fb.deficit)}</Text>
+            <Text style={{ ...type.numeric, fontSize: pt['13'], color: palette.bad }}>{foodFigure(fb.deficit)}</Text>
             {fb.deficitPct != null && (
               <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted }}>
                 {fb.deficitPct}% of need
@@ -523,7 +524,7 @@ function FoodBalanceBlock({ fb, settlement = null }) {
                 above it; the screen names the same channel in the same words. */}
             {fb.magicOffset != null && (
               <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted }}>
-                {churchLineShown(fb.magicChannel, settlement)} provision covers {smart(fb.magicOffset)}
+                {churchLineShown(fb.magicChannel, settlement)} provision covers {foodFigure(fb.magicOffset)}
               </Text>
             )}
           </View>

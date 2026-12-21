@@ -9,15 +9,17 @@
  * carries status. The control itself is the whole plate (a transparent components/nav/
  * ArrowControl), so the target stays as large as the brass.
  *
- *   - Signed out: the slip reads "Sign In" in capitals (the control's accessible name,
- *     unchanged) and opens the sign-in modal. The rule is GOLD_TXT.
+ *   - Signed out: the slip reads "Sign in" as written, no capitals (the chair's words of 10:18 UTC on 2026-12-16, CURES LOOK 3,
+ *     unit (27)), and the control's accessible name is the same "Sign in"; it opens the sign-in modal. The rule is GOLD_TXT.
+ *     Where "Sign in" does not stand whole at 12 px in the slip (measured; below 380 px), the plate shows a circle holding
+ *     the house's outline person instead, pressing and named exactly as "Sign in" (CURES LOOK B 3, the chair's ruling (u)).
  *   - Signed in: the slip shows the display name (or "Developer" / "Account") as written, no
- *     capitals and no letter-spacing, and the control opens this menu. A name wider than the
- *     slip first steps its type down, half a pixel at a time, to SLIP_FLOOR; only a name
- *     still too wide there ends in an ellipsis, and the full name stays in the plate's
- *     accessible name and in a title on the text. The plate's name is "Account menu" plus
- *     the visible name when there is one, plus the unread count, so the visible text is
- *     inside the accessible name (WCAG 2.5.3). The rule is GREEN for members and SLATE for
+ *     capitals and no letter-spacing, at 12 px, and the control opens this menu. A name that does not stand whole at 12 px
+ *     in the slip (measured) gives its place to the member's circle, the Account's own avatar (the picture or the initial)
+ *     (CURES LOOK B 3, the chair's order of 18:08 UTC); the plate's words never stand under 12 px. The full name stays in
+ *     the plate's accessible name and in a title on the text. The plate's name is the visible name
+ *     when there is one, then "Account menu", plus the unread count, so the spoken name begins
+ *     with the visible text (WCAG 2.5.3; the census's row iii-63, FIXES 2). The rule is GREEN for members and SLATE for
  *     elevated accounts; the unread badge sits on the slip's corner.
  *
  * THE MENU drops below the plate, right-aligned to it, inside the header, and shifts right
@@ -81,6 +83,8 @@ import {
 import Button from './primitives/Button.jsx';
 import AvailableAtLaunchPill from './primitives/AvailableAtLaunchPill.jsx';
 import ArrowControl from './nav/ArrowControl.jsx';
+import PublicAvatar, { CIRCLE, ringOf } from './primitives/PublicAvatar.jsx';
+import InkMark from './primitives/InkMark.jsx';
 import { padTarget, slipFont } from './nav/arrowGeometry.js';
 import { PHONE_CHROME_FLOOR } from '../design/proseScale.js';
 import UnreadMessageBadge, { unreadMessagesLabel } from './account/UnreadMessageBadge.jsx';
@@ -189,6 +193,7 @@ export default function AccountMenu({
   roomy = false,
   isAnon,
   displayName,
+  avatarUrl = null,
   isElevated = false,
   unreadCount,
   creditBalance = 0,
@@ -250,10 +255,16 @@ export default function AccountMenu({
     ? padTarget(layout.hits.plate, 44, layout.width)
     : { ...layout.hits.plate, h: Math.max(layout.hits.plate.h, 40) };
   const slip = layout.hits.slip;
-  const name = displayName || (isElevated ? 'Developer' : 'Account');
-  const nameMax = slipFont(layout.s);
+  const name = displayName || 'Account';
+  // THE PLATE'S WORDS NEVER UNDER THE LABEL FLOOR (CURES LOOK B 3, the chair's order of 18:08 UTC on 2026-12-16): 12 px at
+  // every width. Signed out, "Sign in" stands at 12 where the painted slip holds a 12 px line, else at the slip's own size
+  // (at 320 the slip is 10 px tall: measured, the chair's stop). Signed in, a name that does not stand whole at 12 in the slip
+  // gives its place to the member's circle (the Account's own avatar, the picture or the initial), the same control pressing.
+  const WORD_FLOOR = 12;
+  const nameMax = Math.max(WORD_FLOOR, slipFont(layout.s));
   const nameRef = useRef(null);
   const [nameSize, setNameSize] = useState(nameMax);
+  const [circle, setCircle] = useState(false);
 
   // Fit a signed-in name to the slip: step the type down before any ellipsis, and again once
   // the web font has loaded (its widths differ from the fallback's).
@@ -263,18 +274,20 @@ export default function AccountMenu({
     let live = true;
     const fit = () => {
       if (!live) return;
-      let size = nameMax;
+      const size = nameMax;
       el.style.fontSize = px(size);
-      while (el.scrollWidth > el.clientWidth && size > SLIP_FLOOR) {
-        size = Math.max(SLIP_FLOOR, size - 0.5);
-        el.style.fontSize = px(size);
-      }
       setNameSize(size);
+      setCircle(el.scrollWidth > el.clientWidth || slip.h < WORD_FLOOR);
     };
     fit();
     document.fonts?.ready.then(fit);
-    return () => { live = false; };
-  }, [name, nameMax, slip.w, isAnon]);
+    // THE NAME WHOLE ON EVERY PAGE (CURES LOOK B 3, the chair's order of 17:58 UTC on 2026-12-16): `ready` can resolve before the
+    // slip's bold face has begun to load (a page that uses it nowhere else), so the fit above is taken in the wider fallback and
+    // ends the name early; fit again whenever a face finishes loading.
+    const fonts = typeof document !== 'undefined' ? document.fonts : null;
+    fonts?.addEventListener?.('loadingdone', fit);
+    return () => { live = false; fonts?.removeEventListener?.('loadingdone', fit); };
+  }, [name, nameMax, slip.w, slip.h, isAnon]);
   // Status reads in the slip's RULE, never in a wash: slate for elevated accounts, green
   // for members, the house gold text step when signed out (tests/design/contrast.test.js).
   const rule = isAnon ? GOLD_TXT : isElevated ? SLATE : GREEN;
@@ -282,11 +295,14 @@ export default function AccountMenu({
   const slipStyle = {
     position: 'absolute', pointerEvents: 'none', boxSizing: 'border-box',
     left: px(slip.x - plate.x), top: px(slip.y - plate.y), width: px(slip.w), height: px(slip.h),
-    display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 3px',
+    // the name's room inside the slip's rule: 1 px a side (was 3), so an eight-letter name stands whole at 390 with room to
+    // spare in any face (CURES LOOK B 3, the chair's order of 17:58 UTC; at 390 the 3 px left none)
+    display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 1px',
     background: PARCH_100, border: `1px solid ${rule}`,
     color: INK, fontFamily: sans, fontWeight: 700, fontSize: slipFont(layout.s), lineHeight: 1,
     letterSpacing: layout.s >= 0.4 ? '0.04em' : '0.02em', textTransform: 'uppercase', whiteSpace: 'nowrap',
   };
+  const circleSize = Math.round(Math.min(layout.bandPx - 2, 30));
   const plateBox = {
     position: 'absolute', left: px(plate.x), top: px(plate.y), width: px(plate.w), height: px(plate.h),
   };
@@ -301,10 +317,26 @@ export default function AccountMenu({
             text node — every other one (home, each painted word, the signed-in plate)
             carries an explicit label — so a slip that was ever hidden, replaced by a
             mark, or shrunk out of the accessibility tree would leave an anonymous
-            button. The label is the painting's own capitals, so it is IDENTICAL to the
-            visible text and WCAG 2.5.3 (Label in Name) holds exactly as before. */}
-        <ArrowControl rect={control} glow={glow} paintedH={layout.bandPx} aria-label="Sign In" onClick={onSignIn}>
-          <span style={slipStyle}>Sign In</span>
+            button. The label is the visible words, letter for letter ("Sign in"), so WCAG 2.5.3 (Label
+            in Name) holds exactly as before. */}
+        <ArrowControl rect={control} glow={glow} paintedH={layout.bandPx} aria-label="Sign in" onClick={onSignIn}>
+          {/* THE SIGNED-OUT CIRCLE (CURES LOOK B 3; the chair's ruling (u) of 18:26 UTC): where "Sign in" does not stand whole at
+              12 px in the painted slip (measured, as the name is), the same circle holds the house's outline person (the site's
+              own ink mark, primitives/InkMark.jsx), pressing exactly as "Sign in" does; the control's name stays "Sign in". */}
+          {circle && (
+            <span aria-hidden="true" data-sf-plate-circle="" style={{
+              position: 'absolute', pointerEvents: 'none', boxSizing: 'border-box',
+              left: px(slip.x - plate.x + slip.w / 2 - circleSize / 2), top: px(slip.y - plate.y + slip.h / 2 - circleSize / 2),
+              width: px(circleSize), height: px(circleSize), ...CIRCLE, ...ringOf('gold'),
+              background: PARCH_100, color: INK, display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontSize: px(Math.round(circleSize * 0.62)),
+            }}>
+              <InkMark kind="person" />
+            </span>
+          )}
+          <span style={{ ...slipStyle, textTransform: 'none', ...(circle ? { visibility: 'hidden' } : null) }}>
+            <span ref={nameRef} style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', fontSize: nameSize }}>Sign in</span>
+          </span>
         </ArrowControl>
       </div>
     );
@@ -356,7 +388,7 @@ export default function AccountMenu({
     }
   };
 
-  const plateLabel = unreadMessagesLabel(name === 'Account' ? 'Account menu' : `Account menu, ${name}`, messageUnreadCount);
+  const plateLabel = unreadMessagesLabel(name === 'Account' ? 'Account menu' : `${name}, Account menu`, messageUnreadCount);
 
   return (
     <div ref={ref} data-sf-arrow-plate="" style={plateBox}>
@@ -373,7 +405,17 @@ export default function AccountMenu({
         aria-controls={open ? menuId : undefined}
         aria-label={plateLabel}
       >
-        <span style={slipStyle}>
+        {circle && (
+          // THE MEMBER'S CIRCLE in the name's place (CURES LOOK B 3): the Account's own avatar, centred on the slip, as tall as
+          // the plate allows; decorative here, the plate's accessible name carries the name.
+          <span aria-hidden="true" data-sf-plate-circle="" style={{
+            position: 'absolute', pointerEvents: 'none',
+            left: px(slip.x - plate.x + slip.w / 2 - circleSize / 2), top: px(slip.y - plate.y + slip.h / 2 - circleSize / 2),
+          }}>
+            <PublicAvatar identity={{ displayName: name, imageUrl: avatarUrl || '', optedIn: true }} rung="micro" size={circleSize} ring="gold" eager />
+          </span>
+        )}
+        <span style={circle ? { ...slipStyle, visibility: 'hidden' } : slipStyle}>
           <span
             ref={nameRef}
             title={name}
@@ -387,7 +429,7 @@ export default function AccountMenu({
           {!open && (
             <UnreadMessageBadge
               count={messageUnreadCount}
-              style={{ position: 'absolute', right: -5, bottom: -5, pointerEvents: 'none', zIndex: 1 }}
+              style={{ position: 'absolute', right: -5, bottom: -5, pointerEvents: 'none', zIndex: 1, visibility: 'visible' }}
             />
           )}
         </span>
@@ -447,8 +489,8 @@ export default function AccountMenu({
           />
           <MenuRow
             icon={<CreditCard size={15} />}
-            label="Manage subscription & credits"
-            ariaLabel={`Manage subscription & credits, ${creditBalance} ${creditBalance === 1 ? 'credit' : 'credits'} remaining`}
+            label="Plan & credits"
+            ariaLabel={`Plan & credits, ${creditBalance} ${creditBalance === 1 ? 'credit' : 'credits'} left`}
             trailing={<span data-sf-credit-balance="" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{creditBalance} {creditBalance === 1 ? 'credit' : 'credits'}</span>}
             onClick={choose(onManageSubscription)}
           />
@@ -458,7 +500,7 @@ export default function AccountMenu({
             </MenuRow>
           )}
           {isElevated && (
-            <MenuRow label="Developer Admin Panel" onClick={choose(onAdmin)} />
+            <MenuRow label="Admin panel" onClick={choose(onAdmin)} />
           )}
         </div>
       )}

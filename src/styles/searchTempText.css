@@ -1,0 +1,10 @@
+/*
+ * searchTempText.css: THE TEMPORARY TEXT OF A SEARCH FIELD THAT HAS NO SHEET OF ITS OWN (FIXES 8, the chair's order of
+ * 06:05 UTC on 2026-12-20). A field that says what it searches and one example draws that text in the house's second ink
+ * at full strength; the browser's own grey is not the house's and sits under the text floor on this paper. The sheets of
+ * the Gallery, the Compendium, the Library and the Create page carry the same rule on their own fields.
+ * Imported by the components that draw such a field (the realm's strip, the map's palette, the command palette, the
+ * catalogue pickers) and held by tests/ui/searchFieldExamples.test.jsx.
+ */
+.sf-temp-text::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
+.sf-temp-text:placeholder-shown { text-overflow: ellipsis; }

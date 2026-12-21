@@ -19,11 +19,9 @@ import { useCallback, useEffect, useState } from 'react';
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
-import { purchasesOpen } from '../../lib/launchGate.js';
-import { INK, BODY, MUTED, SECOND, BORDER, sans, SP, FS, swatch } from '../theme.js';
+import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
+import { INK, BODY, MUTED, BORDER, sans, SP, FS, swatch } from '../theme.js';
 import { t } from '../../copy/index.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { proseFontSize } from '../../design/proseScale.js';
 
 const INCOMING_ACTIONABLE = ['initiated', 'nominee_verified', 'awaiting_payment'];
 const OUTGOING_LIVE = ['initiated', 'nominee_verified', 'awaiting_payment', 'cooling'];
@@ -35,7 +33,7 @@ function Row({ label, children }) {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: SP.md,
       minHeight: 44, padding: `${SP.sm}px 0`, borderBottom: `1px solid ${BORDER}`,
     }}>
-      <span style={{ fontSize: FS.sm, color: INK, fontWeight: 600 }}>{label}</span>
+      <span style={{ fontSize: FS['14'], color: INK, fontWeight: 600 }}>{label}</span>
       <span style={{ flexShrink: 0 }}>{children}</span>
     </div>
   );
@@ -44,7 +42,7 @@ function Row({ label, children }) {
 const textInputStyle = {
   width: 220, minHeight: 44, boxSizing: 'border-box',
   padding: `${SP.sm}px ${SP.sm}px`, border: `1px solid ${BORDER}`,
-  background: 'transparent', color: INK, fontFamily: sans, fontSize: FS.sm,
+  background: 'transparent', color: INK, fontFamily: sans, fontSize: FS['14'],
 };
 const codeInputStyle = { ...textInputStyle, width: 140, letterSpacing: '0.3em', textAlign: 'center' };
 
@@ -64,15 +62,13 @@ export function noteAria(tone) {
 }
 
 function Note({ children, tone = 'muted' }) {
-  const mobile = useIsMobile();
   const color = tone === 'danger' ? swatch.danger : tone === 'success' ? swatch.success : MUTED;
-  const accent = tone === 'danger' ? swatch.danger : SECOND;
   const aria = noteAria(tone);
   return (
     <div
       role={aria.role}
       aria-live={aria['aria-live']}
-      style={{ paddingLeft: SP.md, borderLeft: `3px solid ${accent}`, fontSize: proseFontSize(FS.xs, mobile), color, marginTop: SP.sm, lineHeight: 1.55 }}
+      style={{ paddingLeft: SP.md + 3, fontSize: FS['14'], color, marginTop: SP.sm, lineHeight: 1.55 }}
     >
       {children}
     </div>
@@ -90,11 +86,11 @@ function when(iso) {
 }
 
 const STATE_LABEL = {
-  initiated: 'Awaiting the outgoing holder’s confirmation',
-  nominee_verified: 'Verified: awaiting payment',
-  awaiting_payment: 'Awaiting the $99 payment',
-  cooling: 'In the 72-hour review period',
-  finalized: 'Completed: the seat has transferred',
+  initiated: 'Waiting for the outgoing holder’s confirmation',
+  nominee_verified: 'Verified: waiting for payment',
+  awaiting_payment: 'Waiting for the $99 payment',
+  cooling: 'In the 72-hour review',
+  finalized: 'Chair transferred.',
 };
 const PAYOUT_LABEL = {
   none: null,
@@ -102,7 +98,7 @@ const PAYOUT_LABEL = {
   releasing: 'Your payout is being released',
   released: 'Your payout has been released',
   held: 'Your payout is on hold',
-  failed: 'Your payout could not be completed. Contact support',
+  failed: 'Your payout was not completed. Write to Support.',
 };
 
 /**
@@ -163,26 +159,26 @@ function BuybackAffordance({ onDone }) {
 
   return (
     <div style={{ marginTop: SP.xl }}>
-      <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>Sell your seat back</div>
-      <p style={{ fontSize: FS.sm, color: BODY, lineHeight: 1.6, margin: `${SP.xs}px 0 ${SP.sm}px` }}>
-        You can sell your Founder seat back to SettlementForge at any time. The seat returns
-        to the pool and you receive the standing buyback amount at the payout form you elect.
+      <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>Sell your chair back</div>
+      <p style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.6, margin: `${SP.xs}px 0 ${SP.sm}px` }}>
+        Sell your chair back to SettlementForge at any time, and receive the buyback amount in
+        the payout you choose.
       </p>
       {step === 'idle' ? (
         <div>
           <Row label="Your payout">
-            <select aria-label="Buyback payout form" value={payoutForm}
+            <select aria-label="Buyback payout" value={payoutForm}
               onChange={(e) => setPayoutForm(e.target.value)} style={{ ...textInputStyle, width: 220 }}>
-              <option value="connect_cash">Cash via Stripe (requires onboarding)</option>
+              <option value="connect_cash">Cash through Stripe (needs a payout account)</option>
               <option value="account_credits">Account credits</option>
             </select>
           </Row>
           <div style={{ marginTop: SP.md }}>
             <Button variant="secondary" size="md" disabled={busy} onClick={start}>
-              {busy ? 'Working…' : 'Sell seat back: email me a code'}
+              {busy ? 'Working…' : 'Sell chair back: email me a code'}
             </Button>
           </div>
-          <Note>You’ll confirm with an emailed code. Re-enter your password first if prompted.</Note>
+          <Note>You confirm with a code sent by email. Enter your password again if asked.</Note>
         </div>
       ) : (
         <div>
@@ -248,7 +244,7 @@ export default function AccountSeatTransferPanel({ auth }) {
       await refresh();
       return out;
     } catch (e) {
-      setError(e?.message || 'The request could not be completed.');
+      setError(e?.message || 'The request did not finish. Try again.');
       return null;
     } finally {
       setBusy(false);
@@ -279,14 +275,13 @@ export default function AccountSeatTransferPanel({ auth }) {
   if (!available) return buybackEligible ? <BuybackAffordance onDone={refresh} /> : null;
 
   return (
-    <Section title="Founder seat transfer">
+    <Section title="Chair transfer">
         <div>
           {/* ── Incoming: a nominee with a pending invitation ── */}
           {incoming && (
             <div>
-              <p style={{ fontSize: FS.sm, color: BODY, lineHeight: 1.6, margin: `0 0 ${SP.sm}px` }}>
-                You have been offered Founder seat #{incoming.seat_id} for $99, through the
-                official transfer process.
+              <p style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.6, margin: `0 0 ${SP.sm}px` }}>
+                You have been offered Founder chair #{incoming.seat_id} for $99.
               </p>
               {incoming.state === 'initiated' && (
                 <Button variant="primary" size="md" disabled={!purchasesAreOpen || busy}
@@ -294,12 +289,15 @@ export default function AccountSeatTransferPanel({ auth }) {
                   onClick={() => run(async () => {
                     const { nomineeAcceptStart } = await import('../../lib/founderTransferClient.js');
                     return nomineeAcceptStart();
-                  }, 'We emailed you a verification code.')}>
+                  }, 'A verification code was sent to your email.')}>
                   {busy ? 'Working…' : 'Accept: email me a code'}
                   {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
                 </Button>
               )}
-              {(incoming.state === 'nominee_verified' || incoming.state === 'awaiting_payment') && (
+              {/* THE OWNER (2026-12-18): while the launch controls are hidden (lib/launchGate.js :: launchControlsShown) the
+                  code field goes with its launch-locked button (the chair's ruling of 00:08 UTC on 2026-12-19, row 8); the
+                  statement above stays. */}
+              {(incoming.state === 'nominee_verified' || incoming.state === 'awaiting_payment') && launchControlsShown() && (
                 <div>
                   <Row label="Verification code">
                     <input aria-label="Verification code" style={codeInputStyle} value={nomineeCode}
@@ -314,7 +312,7 @@ export default function AccountSeatTransferPanel({ auth }) {
                         if (out?.url) window.location.assign(out.url);
                         return out;
                       })}>
-                      {busy ? 'Working…' : 'Verify & pay $99'}
+                      {busy ? 'Working…' : 'Verify and pay $99'}
                       {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
                     </Button>
                   </div>
@@ -326,7 +324,7 @@ export default function AccountSeatTransferPanel({ auth }) {
           {/* ── Outgoing: a live or finalized case → the register timeline ── */}
           {!incoming && outgoing && (
             <div>
-              <Row label="Seat">#{outgoing.seat_id}</Row>
+              <Row label="Chair">#{outgoing.seat_id}</Row>
               <Row label="Status">{STATE_LABEL[outgoing.state] || outgoing.state}</Row>
               {outgoing.counterparty_email && <Row label="Nominee">{outgoing.counterparty_email}</Row>}
               {outgoing.state === 'cooling' && outgoing.cooling_ends_at && (
@@ -361,7 +359,7 @@ export default function AccountSeatTransferPanel({ auth }) {
                       if (out?.url) window.location.assign(out.url);
                       return out;
                     })}>
-                    {busy ? 'Working…' : 'Set up cash payout (Stripe)'}
+                    {busy ? 'Working…' : 'Set up cash payout with Stripe'}
                   </Button>
                   {outgoing.payout_status === 'held' && (
                     <Button variant="secondary" size="md" disabled={busy}
@@ -380,10 +378,10 @@ export default function AccountSeatTransferPanel({ auth }) {
           {/* ── Outgoing: a founder with no live case → the initiate flow ── */}
           {!incoming && !outgoing && isFounder && (
             <div>
-              <p style={{ fontSize: FS.sm, color: BODY, lineHeight: 1.6, margin: `0 0 ${SP.sm}px` }}>
-                Transfer your Founder seat to another person through the official process:
-                a fixed $99 price ($49.50 to you), a 72-hour review period, and verification
-                of both parties. This does not move your account, credits, or worlds.
+              <p style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.6, margin: `0 0 ${SP.sm}px` }}>
+                Transfer your chair to another person: a fixed $99 price ($49.50 to you), a
+                72-hour review, and both of you verified. Your account, credits, and everything
+                you have made stay with you.
               </p>
               {!initiateCaseId ? (
                 <div>
@@ -392,10 +390,10 @@ export default function AccountSeatTransferPanel({ auth }) {
                       onChange={(e) => setToEmail(e.target.value)} placeholder="them@example.com" />
                   </Row>
                   <Row label="Your payout">
-                    <select aria-label="Your payout form" value={payoutForm}
+                    <select aria-label="Your payout" value={payoutForm}
                       onChange={(e) => setPayoutForm(e.target.value)}
                       style={{ ...textInputStyle, width: 220 }}>
-                      <option value="connect_cash">Cash via Stripe (requires onboarding)</option>
+                      <option value="connect_cash">Cash through Stripe (needs a payout account)</option>
                       <option value="account_credits">Account credits ($49.50)</option>
                     </select>
                   </Row>
@@ -406,11 +404,11 @@ export default function AccountSeatTransferPanel({ auth }) {
                         const out = await initiateTransfer({ toEmail: toEmail.trim().toLowerCase(), payoutForm });
                         if (out?.case_id) setInitiateCaseId(out.case_id);
                         return out;
-                      }, 'We emailed you a confirmation code.')}>
+                      }, 'A confirmation code was sent to your email.')}>
                       {busy ? 'Working…' : 'Begin transfer: email me a code'}
                     </Button>
                   </div>
-                  <Note>You’ll confirm with an emailed code. Re-enter your password first if prompted.</Note>
+                  <Note>You confirm with a code sent by email. Enter your password again if asked.</Note>
                 </div>
               ) : (
                 <div>
@@ -425,7 +423,7 @@ export default function AccountSeatTransferPanel({ auth }) {
                         const out = await confirmInitiate({ caseId: initiateCaseId, code: initiateCode.trim() });
                         setInitiateCaseId(null); setInitiateCode(''); setToEmail('');
                         return out;
-                      }, 'Confirmed. We’ve emailed your nominee their invitation.')}>
+                      }, 'Confirmed. An invitation was emailed to your nominee.')}>
                       {busy ? 'Working…' : 'Confirm'}
                     </Button>
                   </div>

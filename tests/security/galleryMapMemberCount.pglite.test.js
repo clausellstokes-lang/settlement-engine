@@ -96,7 +96,9 @@ describe('gallery maps member_count — net-current execution (pglite)', () => {
         -- get_gallery_map (088) deep-links each member to its own dossier when the
         -- member settlement is itself published, so it reads these columns.
         is_public boolean default false,
-        public_slug text
+        public_slug text,
+        -- 217 (17): get_gallery_map reads each member through the share's hides
+        gallery_member_overrides jsonb
       );
       create table public.saved_maps (
         id uuid primary key default gen_random_uuid(),
@@ -152,6 +154,23 @@ describe('gallery maps member_count — net-current execution (pglite)', () => {
       -- 216: the log's projection masked as the record is (its own test: logMask.pglite.test.js)
       create or replace function public._gallery_public_chronicle_json(p jsonb, r jsonb)
         returns jsonb language sql immutable as $$ select coalesce(p, '[]'::jsonb) $$;
+      -- 217 (17): the share's hides applied to a member (its own test: servedVeilWhole.pglite.test.jsx)
+      create or replace function public._gallery_veil_fields(p jsonb, s jsonb, o jsonb, f boolean)
+        returns jsonb language sql immutable as $$ select p $$;
+      -- 217 (18): the share's hides at the addresses the page reads them by (its own test: servedVeilWhole.pglite.test.jsx)
+      create or replace function public._gallery_veil_drawn(o jsonb, r jsonb, s jsonb, n jsonb)
+        returns jsonb language sql immutable as $$ select o $$;
+      -- 225 (E1 card by card): a member's closed cards cut (its own test: editModeSharedCopy.pglite.test.js)
+      create or replace function public._closed_cards(s public.settlements)
+        returns text[] language sql stable as $$ select '{}'::text[] $$;
+      create or replace function public._closed_cards_cut(p jsonb, c text[])
+        returns jsonb language sql immutable as $$ select p $$;
+      -- 225 (EDIT MODE 13): a member's chronicle cut by the houses the cut removes (its own test: editModeSharedCopy.pglite.test.js)
+      create or replace function public._closed_chronicle_cut(p jsonb, r jsonb, c text[])
+        returns jsonb language sql immutable as $$ select p $$;
+      -- 225 ((5), EDIT MODE 16): the houses a removal keeps, laid for the cut alone (its own test: editModeSharedCopy.pglite.test.js)
+      create or replace function public._gone_houses(s public.settlements)
+        returns jsonb language sql stable as $$ select '[]'::jsonb $$;
     `);
     // publish_map (088) is SECURITY DEFINER and calls account_is_active + a slug
     // minter; stub both. account_is_active returns true (the account-gate path is

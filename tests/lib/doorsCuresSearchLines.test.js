@@ -22,13 +22,13 @@ vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
 const { DOOR } = await import('../../src/lib/underDevelopment.js');
 
 const OPEN = {
-  guide: 'How to use SettlementForge, from a first town to the living world, with a reference and the common questions.',
+  guide: 'How to forge, keep and share settlements in SettlementForge, from a first settlement to the living world.',
   gallery: 'Browse settlements and realms shared by the SettlementForge community.',
   fallback: 'Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running.',
   server: 'Browse living settlements and realms shared by the SettlementForge community.',
 };
 const CLOSED = {
-  guide: 'How to use SettlementForge from a first town on, with a reference and the common questions.',
+  guide: 'How to forge, keep and share settlements in SettlementForge.',
   gallery: 'Browse settlements shared by the SettlementForge community.',
   fallback: 'Living tabletop-RPG settlements with economies, factions, NPCs and history.',
 };
@@ -89,7 +89,9 @@ describe('every door closed: the ruled lines', () => {
 
   test('no baked page carries an open line; the Guide\'s page bakes its closed line', async () => {
     const pages = await bakedPages();
-    expect(pages.length, 'anchor: the build bakes its pages').toBeGreaterThan(300);
+    // RE-AIMED (CURES AFTER 16, item (32)): more than 200 before; while the build hides the Compendium's Operations section
+    // (lib/compendiumOperationsGate.js compendiumOperationsShown) neither it nor any operation's page is baked: 80 fewer (151 baked).
+    expect(pages.length, 'anchor: the build bakes its pages').toBeGreaterThan(140); // 311 less the 80 shut doors' operations (PLAIN LAST 1), less the 80 of the hidden section
     const guide = pages.find(([path]) => path === '/about/guide');
     expect(guide, 'anchor: the Guide\'s page is baked').toBeTruthy();
     expect(ogDescription(guide[1])).toBe(CLOSED.guide);

@@ -40,7 +40,7 @@ import {
 } from '../../src/domain/facts/registeredWords.js';
 import { CRISIS_KIND_ALIASES, declarationOfMarks, declarationOfTags } from '../../src/domain/facts/factVocabulary.js';
 import { populationBandOf } from '../../src/domain/facts/populationBand.js';
-import { bandOfHouses, housesOfLiteral } from './houseNameBinding.shared.mjs';
+import { bandOfHouses, housesOfLiteral, thingsStandingWith } from './houseNameBinding.shared.mjs';
 
 const require = createRequire(import.meta.url);
 const ts = require('typescript');
@@ -539,7 +539,8 @@ function boundTo(rel, src, node, declared) {
   if (!band) return new Set();
   const own = houses.flatMap((h) => [...thingsNamedIn(h), ...newWordsNamedIn(h).filter((id) => REGISTERED_WORDS[id]?.kind === 'thing')]);
   declared.needs.push(`tier: ≥ ${band.lowest}`, `population: ≥ ${populationBandOf({ tier: band.lowest })}`, ...own.flatMap((id) => REGISTERED_WORDS[id]?.atoms || []));
-  return new Set(own);
+  // N-41 point 4 (d): and the things the facts' own home says stand where its house stands (`thingsStandingWith`)
+  return new Set([...own, ...thingsStandingWith(rel, houses)]);
 }
 
 /** @param {string} root the repository root @returns {string[]} the files arm 1 reads */

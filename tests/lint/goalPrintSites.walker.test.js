@@ -31,7 +31,10 @@ const THROUGH = Object.freeze([
   'src/pdf/lib/viewModel.js',
   // LOOK PEOPLE 2 (2026-12-12; E-70 point 7 (h), the census row signed by the chair, E-111 point 5 (a)): the proving People tab's view,
   // the live card's goal text mirrored unchanged, through the door
-  'src/components/organic/proving/peopleView.js',
+  'src/components/new/tabs/peopleView.js',
+  // TOWN PAGES 6 (THE CHAIR's yes of 17:47 UTC on 2026-12-19, for the merger): a person's editing page, the maker's own, whose two
+  // goal lines show the person's present goal through the door
+  'src/components/townPages/TownPersonPage.jsx',
 ]);
 /** The door itself: its read-model (npcInteriority) reads the goal of the card a caller hands it. */
 const DOOR = 'src/domain/display/npcInteriorityRead.js';
@@ -56,7 +59,7 @@ const HELPER_CALLERS = Object.freeze({
   'src/domain/summary/tonightSheet.js': 'wantOf, voicedLineOf and hasOwnGoal over peopleOf, which the door maps',
   'src/domain/summary/settlementQuickGuide.js': 'voicedLineOf over selectImportantPeople, which the door maps',
   // LOOK PEOPLE 2 (2026-12-12; E-70 point 7 (h), the census row signed by the chair, E-111 point 5 (a))
-  'src/components/organic/proving/peopleView.js': 'normalizeNpcTraits, npcInteriority and npcFacetOf(…, "goal") over npcGoalShownOf, as the live card',
+  'src/components/new/tabs/peopleView.js': 'normalizeNpcTraits, npcInteriority and npcFacetOf(…, "goal") over npcGoalShownOf, as the live card',
 });
 /** Callers that hand a helper no goal at all. */
 const HELPER_CALLERS_NO_GOAL = Object.freeze({
@@ -79,7 +82,7 @@ describe('every print site of a person\'s goal goes through npcGoalShownOf (D-3b
   test('the readers of `.goal` in the print code are exactly the pinned ones', () => {
     const readers = files.filter((f) => /\.goal\b/.test(code(f.src))).map((f) => f.rel).sort();
     expect(readers).toEqual([...THROUGH, DOOR, HELPER_HOME, ...Object.keys(NOT_PRINTED)].sort());
-    expect(readers.length, 'the pinned count').toBe(16); // 15 -> 16, LOOK PEOPLE 2's census row (the proving People view), signed by the chair (E-111 point 5 (a))
+    expect(readers.length, 'the pinned count').toBe(17); // 15 -> 16, LOOK PEOPLE 2's census row (the proving People view), signed by the chair (E-111 point 5 (a)); 16 -> 17, TOWN PAGES 6's THROUGH row (the person's editing page), THE CHAIR's yes of 17:47 UTC on 2026-12-19
   });
 
   test('each THROUGH file calls the door', () => {

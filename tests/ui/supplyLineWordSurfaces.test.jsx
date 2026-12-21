@@ -28,7 +28,7 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import EconomicsTab from '../../src/components/new/tabs/EconomicsTab.jsx';
-import EconomicsLedger from '../../src/components/organic/proving/EconomicsLedger.jsx';
+import EconomicsLedger from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
 import { InstitutionCard, houseStatus, institutionsWithServices } from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import { computeChainSets, markWordOf } from '../../src/components/new/tabHelpers.js';
@@ -93,9 +93,10 @@ async function openEverything(container) {
   }
   for (const d of container.querySelectorAll('details')) d.open = true;
 }
-/** The flows' section of a rendered tab: the chain cards, by the section that holds the filter words. */
+/** The flows' section of a rendered tab: the chain cards, by the section that holds the filter words (the switched tab's
+ * flows fold, found by its address; its head is in the kit's sentence case, "Economic flows"). */
 const flowsText = (container) => {
-  const head = [...container.querySelectorAll('*')].find((el) => /^Economic Flows/.test(el.textContent || '') && el.children.length === 0);
+  const head = container.querySelector('#economics-flows');
   let box = head;
   while (box && !(box.textContent || '').includes('All (')) box = box.parentElement;
   return nodesText(box);
@@ -127,7 +128,7 @@ beforeAll(async () => {
       cleanup();
       const twin = await mount(<EconomicsLedger settlement={rec} narrativeNote={null} saveId={null} {...f.props} />, rec, f.voices);
       await openEverything(twin.container);
-      const twinText = nodesText(twin.container.querySelector('#economics-flows')?.closest('details'));
+      const twinText = nodesText(twin.container.querySelector('#economics-flows')?.closest('.lk-secfold')) // C7 (CURES AFTER 12): the section is no disclosure; found by its class;
       cleanup();
       pages.push({ at: `${seed} / ${face}`, face, settType, rec, liveText, twinText });
     }

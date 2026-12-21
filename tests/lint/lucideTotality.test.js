@@ -206,7 +206,6 @@ const GATE_PRIMITIVES = Object.freeze([
 const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/App.jsx',
   'src/components/AccountMenu.jsx',
-  'src/components/AuthModal.jsx',
   'src/components/BuyThisDossier.jsx',
   'src/components/CampaignSyncBanner.jsx',
   'src/components/ChroniclePanel.jsx',
@@ -215,16 +214,10 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/EntityPicker.jsx',
   'src/components/FeedbackWidget.jsx',
   'src/components/GalleryDescriptionEditor.jsx',
-  'src/components/GalleryPage.jsx',
   'src/components/HomeHero.jsx',
-  'src/components/HomeLanding.jsx',
   'src/components/InterviewPanel.jsx',
-  'src/components/OutputContainer.jsx',
-  'src/components/PostGenCoach.jsx',
   'src/components/PublicDossierView.jsx',
-  'src/components/PurchaseModal.jsx',
   'src/components/SessionEvictedBanner.jsx',
-  'src/components/SettlementDetail.jsx',
   'src/components/SettlementsPanel.jsx',
   'src/components/ShareToGallery.jsx',
   'src/components/SingleDossierSuccessPage.jsx',
@@ -233,18 +226,17 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   // DialogClose (lane hygiene A1, 27dd2937a), so its lucide `X` import is gone; the instrument's CLEARED, banked.
   'src/components/UndoHistoryPanel.jsx',
   'src/components/new/npcComponents.jsx',
-  'src/components/new/tabs/NPCsTab.jsx',
-  'src/components/new/tabs/NotesTab.jsx',
-  'src/components/new/tabs/ServicesTab.jsx',
-  'src/components/settlement/AIInlineCard.jsx',
+  // src/components/new/tabs/NPCsTab.jsx LEFT (2026-12-14, TABS SWITCH A 1, T-19): the old People tab's code left at the switch,
+  // and the rebuilt tab at its path imports no lucide icon; the offender is gone, banked.
+  // src/components/new/tabs/NotesTab.jsx LEFT (2026-12-15, LOOK NOTES C 1): the notes' tab set in the kit's devices saves through
+  // the kit's verb, so its lucide import is gone; the instrument's CLEARED, banked.
+  // src/components/new/tabs/ServicesTab.jsx LEFT (2026-12-14, TABS SWITCH B 1): the bill switched in place clears its search
+  // through the kit's Button, so its lucide import is gone; the instrument's CLEARED, banked.
   'src/components/settlement/CatalogPicker.jsx',
-  'src/components/settlement/CoherencePanel.jsx',
   'src/components/settlement/EventComposer.jsx',
-  'src/components/settlement/ExportSheet.jsx',
-  'src/components/settlement/FaithSection.jsx',
-  'src/components/settlement/NarrativeArchivePanel.jsx',
+  // src/components/settlement/NarrativeArchivePanel.jsx LEFT (2026-12-15, LOOK PANELS B 2 part 2.9): the archive's fold is a
+  // verb of the kit, its book icon gone; the instrument's CLEARED, banked.
   'src/components/settlement/NextActionRail.jsx',
-  'src/components/settlement/PendingIntentions.jsx',
   'src/components/settlement/SuccessorPrompt.jsx',
   'src/components/settlement/Timeline.jsx',
   'src/components/settlement/eventComposer/ApplyControls.jsx',
@@ -256,7 +248,7 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/settlements/CampaignFolder.jsx',
   'src/components/settlements/CampaignImportPanel.jsx',
   'src/components/settlements/LivingWorldGates.jsx',
-  'src/components/settlements/SampleDashboard.jsx',
+  // src/components/settlements/SampleDashboard.jsx LEFT (2026-12-14, FIRST SCREENS WORDS 1 unit 3): the note's dismiss control, its one `X`, left with the note.
   'src/components/settlements/SettlementCard.jsx',
   'src/components/settlements/StructuredCampaignReconciliation.jsx',
 ]);
@@ -295,6 +287,12 @@ const NO_ICON_CHANNEL = Object.freeze([
  * consumer is named in exactly one place.
  */
 const PROP_ICON_CONSUMERS = Object.freeze([
+  // LOOK PANELS 2 (2026-12-15): the shared door draws the word "Close" outside the map and the IconButton it was inside
+  // the map's gate, so it consults the gate and is pinned here.
+  'src/components/primitives/DialogClose.jsx',
+  // LOOK PANELS 6 (2026-12-15): the shared empty state draws its new form outside the map and its old plate inside
+  // the map's gate (the map's news panel mounts it), and hands its action's glyph to the button as a prop.
+  'src/components/primitives/EmptyState.jsx',
   'src/components/primitives/IconButton.jsx',
   'src/components/primitives/Pill.jsx',
   'src/components/primitives/Segmented.jsx',
@@ -486,7 +484,7 @@ describe('lucide totality — the icons-off gate is enforced, not merely documen
     // list against an empty list forever. Each roster is really populated, and
     // the letters really select different blocks.
     expect(rosterNames('A').length).toBe(9);
-    expect(rosterNames('B').length).toBe(4);
+    expect(rosterNames('B').length).toBe(6); // LOOK PANELS 2: DialogClose joined roster B; LOOK PANELS 6: EmptyState (2026-12-15)
     expect(rosterNames('C').length).toBe(3);
     expect(rosterNames('A')).not.toEqual(rosterNames('B'));
     // …and a letter that does not exist parses to nothing rather than to

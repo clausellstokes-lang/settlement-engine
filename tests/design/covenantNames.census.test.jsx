@@ -34,7 +34,7 @@ describe('P36: one name for one covenant', () => {
     const { default: AboutPage } = await import('../../src/components/about/AboutWhatThisIs.jsx');
     const { container } = render(<AboutPage />);
     const all = headings(container);
-    expect(all).toContain('One tick, in dependency order');
+    expect(all).toContain('How a settlement is forged');
     expect(all.filter((h) => /covenant/i.test(h))).toEqual([]);
     expect(ABOUT_UNITS.map((u) => u.id)).toContain('mechanism');
     expect(ABOUT_UNITS.find((u) => u.id === 'covenant')).toBeUndefined();  // anchored: the band its facts joined is asserted present just above

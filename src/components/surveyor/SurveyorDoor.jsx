@@ -56,15 +56,18 @@
  * conversation's first reply, never a control.
  */
 
+import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { useRef, useState } from 'react';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import { useDialogDismiss } from '../primitives/useDialogFocusTrap.js';
+import useIsMobile from '../../hooks/useIsMobile.js';
 import SurveyorTextIntentShell from './SurveyorTextIntentShell.jsx';
 import { useSurveyorContext } from './useSurveyorContext.js';
 import { useSurveyorEntitled } from './useSurveyorEntitled.js';
 import { routeDoorPrompt, isAcceptReply } from '../../domain/intent/doorRouter.js';
 import { getSurveyorAiCost } from '../../config/pricing.js';
+import { surveyorButtonShown } from '../../lib/launchGate.js';
 import AnalystReply, { useAnalyst, costLineFor } from '../AiAnalystPanel.jsx';
 import InterviewPanel from '../InterviewPanel.jsx';
 import SurveyorWorkshop, { useWorkshopProposal, ProposalMessage, acceptNote } from './SurveyorWorkshop.jsx';
@@ -93,6 +96,8 @@ export default function SurveyorDoor({ visible = true }) {
   const [nonce, setNonce] = useState(0);
   const surveyorEntitled = useSurveyorEntitled();
   const { anchorLabel } = useSurveyorContext();
+  // P42: the phone condition is the product's own (the shell's sheet reads the same flag).
+  const phone = useIsMobile();
   // The analyst's reads (the rotating placeholder's suggested questions, the ask) and the
   // workshop's proposal hand-off. Neither routes; both answer the router's verdict.
   const analyst = useAnalyst();
@@ -142,7 +147,7 @@ export default function SurveyorDoor({ visible = true }) {
     const res = await proposals.compile(q);
     if (res.error) return { from: 'surveyor', text: res.error };
     const ops = res.interpretation?.ops || [];
-    if (ops.length === 0) return { from: 'surveyor', text: 'Nothing in that recap is a change the engine records.' };
+    if (ops.length === 0) return { from: 'surveyor', text: 'Nothing in that recap can be recorded.' };
     pendingRef.current = res;
     const costLine = firstCost(getSurveyorAiCost('interpret'), 'recap');
     return { from: 'surveyor', node: <ProposalMessage ops={ops} costLine={costLine} /> };
@@ -200,6 +205,9 @@ export default function SurveyorDoor({ visible = true }) {
 
   return (
     <>
+      {/* THE OWNER (2026-12-19): "Hide the ask the surveyor button for now". While the build hides it
+          (lib/launchGate.js surveyorButtonShown) the tab is not drawn; the rest of the door stands. */}
+      {surveyorButtonShown() && <>
       {/* The marker: no text until hover/focus (the label is a reveal flag; AT reads the
           aria-label regardless). ALWAYS mounted, so the non-modal dismiss can hand focus
           back here; tucked under the composer while that is open (sf-door-tab--open).
@@ -207,13 +215,18 @@ export default function SurveyorDoor({ visible = true }) {
       <Button
         variant="ai"
         size="sm"
-        className={`sf-door-tab${composing ? ' sf-door-tab--open' : ''}`}
+        className={`sf-door-tab${phone ? ' sf-door-tab--phone' : ''}${composing ? ' sf-door-tab--open' : ''}`}
         onClick={() => { setPromptOpen(true); setFolded(false); }}
         aria-label={t('surveyorDoor.label')}
         aria-expanded={promptOpen && !folded}
+        // AT THE DESK A SLIM BOOKMARK (CURES LOOK 1, unit (22) 1b; the chair's message of 02:24 UTC on 2026-12-16): no box of the
+        // Button's (no ground, no edge), its height its words', its words on the AI blot's ink; the blot is the sheet's
+        // (index.css, `.sf-door-tab:not(.sf-door-tab--phone)`). The phone's Form B is unchanged.
+        style={phone ? undefined : { minHeight: 0, padding: '14px 0', '--sf-btn-bg': 'transparent', border: '1px solid transparent', color: 'var(--oc-btn-blotaiink)' }}
       >
         <span className="sf-door-label" aria-hidden="true">{t('surveyorDoor.label')}</span>
       </Button>
+      </>}
 
       {/* The shell stays MOUNTED while the door is, so a close/reopen keeps the draft;
           it renders nothing while `open` is false. */}

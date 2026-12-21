@@ -17,11 +17,12 @@ import { FS, swatch } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
+// THE INK BLOTS (LOOK BUTTONS 1, U7): the two actions of the add row are ordinary actions, the sepia ink and its words
+const SEPIA_INK = 'var(--oc-btn-blotsepia)';
+const SEPIA_WORDS = 'var(--oc-btn-blotsepiaink)';
+
 const NEW = '__new__';
-const BORDER = swatch['#D8C8A8'];
 const INK = swatch['#1B1408'];
-const GOLD = swatch['#8C6F32'];
-const MUTED = swatch['#9C8068'];
 const sans = '"Nunito", system-ui, sans-serif';
 
 export default function CategorySelect({
@@ -38,7 +39,7 @@ export default function CategorySelect({
   const [adding, setAdding] = useState(false);
   const [text, setText] = useState('');
   const raw = options || categoryOptions(type, customContent);
-  const asPair = (b) => (typeof b === 'string' ? { value: b, label: b } : b);
+  const asPair = (b) => (typeof b === 'string' ? { value: b, label: printedGroupingOf(b) } : b);
   const builtins = (raw.builtins || []).map(asPair);
   const customs = (raw.customs || []).map((c) => (typeof c === 'string' ? c : c.value));
 
@@ -59,8 +60,8 @@ export default function CategorySelect({
           placeholder="New category name…"
           style={{ ...style, flex: 1 }}
         />
-        <button type="button" onClick={commit} style={{ padding: '4px 9px', border: `1px solid ${GOLD}`, background: 'transparent', color: GOLD, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, cursor: 'pointer' }}>Add</button>
-        <button type="button" onClick={() => { setAdding(false); setText(''); }} style={{ padding: '4px 9px', border: `1px solid ${BORDER}`, background: 'transparent', color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), cursor: 'pointer' }}>Cancel</button>
+        <button type="button" onClick={commit} className="sf-blot" style={{ padding: '4px 9px', '--blot-ink': SEPIA_INK, border: '1px solid var(--blot-line, transparent)', background: 'var(--blot-fill, transparent)', '--blot-words': SEPIA_WORDS, color: 'var(--blot-on, var(--oc-ink-body))', fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, cursor: 'pointer' }}>Add</button>
+        <button type="button" onClick={() => { setAdding(false); setText(''); }} className="sf-blot" style={{ padding: '4px 9px', '--blot-ink': SEPIA_INK, border: '1px solid var(--blot-line, transparent)', background: 'var(--blot-fill, transparent)', '--blot-words': SEPIA_WORDS, color: 'var(--blot-on, var(--oc-ink-body))', fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), cursor: 'pointer' }}>Cancel</button>
       </div>
     );
   }
@@ -92,3 +93,4 @@ export default function CategorySelect({
     </select>
   );
 }
+import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay

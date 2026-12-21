@@ -380,6 +380,10 @@ export const ENGINE_SHARED_DOMAIN_EXCISIONS = [
   '/src/domain/supply/supplyTownInputs.js',
   '/src/domain/supply/supplyLaws.js',
   '/src/domain/supply/supplyAccount.js',
+  '/src/domain/townEdit/townWeight.js', // TOWN WEIGHT 2 (the chair's word of 12:59 UTC on 2026-12-19): the rule of weight, read by the simulator's final pass
+  '/src/domain/townEdit/weightIncomeLines.js', // only, rode EAGER engine-core by the derivation and made the whole engine eager (first paint 1,325,518 -> 4,887,850 B raw);
+  '/src/domain/townEdit/weightSizes.js', // excised AND PINNED to its own `town-weight` chunk below.
+  '/src/domain/townEdit/weightWorking.js',
 ];
 // FIRSTPAINT-2 (LANDING-6, 2026-11-05; the chair's ruling on vendorPdfLazy x4, "a cure, not a rise"). The rung-1
 // window's lanes (CRISIS, the coherence findings of TRUTH / SELF-VOUCH / F1 / F3 / F9 / F10, PLACE-NOT-TIER's sea
@@ -482,8 +486,8 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   '/src/domain/facts/terrain.js',
   '/src/domain/facts/warState.js',
   '/src/domain/facts/water.js',
-  '/src/domain/institutions/institutionCategory.js',
-  '/src/domain/resolveCulture.js',
+  '/src/domain/institutions/institutionCategory.js', '/src/domain/institutions/processorMatch.js', // FIRST PAINT 1 (2026-12-14): processorMatch.js rides with institutionCategory.js (the note at this file's foot; both rows on the one line)
+  '/src/domain/resolveCulture.js', '/src/domain/display/churchWordCultures.js', '/src/domain/display/churchLinesElsewhere.js', '/src/domain/display/institutionDisplayNameShown.js', // FIRST PAINT 2 (2026-12-14): the three ride with resolveCulture.js and factsOf.js, the modules they read (the note at this file's foot; the rows on the one line)
   '/src/domain/roles/roleClass.js',
   '/src/domain/worldPulse/warFrontReads.js',
   // FIRSTPAINT-4 (BOOT-TIP, 2026-11-10; the chair's bisect: the tip BOOTS at merge point 21 e870d7ca9 and FAILS
@@ -1388,6 +1392,7 @@ export default defineConfig({
           // chunk imports it. ⛔ The pin is the half that is never dropped.
           // @enforced-by tests/build/engineChunkLazy.test.js (KINDS-1 K1).
           if (id.includes('/src/domain/trouble/troubleLaw.js')) return 'trouble-law';
+          if (/\/src\/domain\/townEdit\/(townWeight|weightIncomeLines|weightSizes|weightWorking)\.js$/.test(id)) return 'town-weight'; // TOWN WEIGHT 2: the rule of weight, its own lazy chunk
 
           // ── Engine-core (generator-shared domain vocabulary) ──────
           // This derived grouping prevents Rollup from folding shared domain
@@ -1672,3 +1677,39 @@ export default defineConfig({
 // @guarded-by tests/build/engineChunkLazy.test.js (no first-paint-reachable excision is left unpinned),
 //   tests/build/personRenameLazy.test.js (the person's rules in no eager module) and tests/build/vendorPdfLazy.test.js (the
 //   first-paint byte budget).
+
+// ── FIRST PAINT 1 (the nineteenth chair's N-115 point 4): domain/institutions/processorMatch.js in FIRSTPAINT2_LAZY_DOMAIN ──
+// Written here, below every cited line of this file, so that no `vite.config.js:<line>` the repository cites moves; the row
+// itself shares institutionCategory.js's line above. WHY: processorMatch.js (the chain-processor join, moved whole out of
+// generators/computeActiveChains.js by ENGINE STEP 12, 3d62facda) imports ALL_CATALOG_NAMES from institutionCategory.js,
+// which this list pins to coherence-lazy. The ESD derivation seeds processorMatch.js (a generator imports it), so it rode
+// EAGER engine-core, and its one import made engine-core import coherence-lazy statically: coherence-lazy, data-lazy,
+// fortune-law and fortune-merits entered the first page (8 chunks and 1,223,357 B raw before merge 15; 12 chunks and
+// 3,712,027 B at the fifth join's tip after merge 23), and engine-core > coherence-lazy > data-lazy > engine-core closed a
+// chunk CYCLE whose TDZ throw stopped the shell mounting (tests/build/bootSmoke.test.js). NO module of the first page
+// imports processorMatch.js: its two importers in src, generators/computeActiveChains.js (`resource-chains`) and
+// domain/worldPulse/supplyKernel.js (`convergence`), sit in lazy chunks that already import coherence-lazy, so no chunk gains
+// an edge. Its imports: data/institutionalCatalog.js (eager `data`), institutionCategory.js (this chunk) and
+// content/customContentSemanticAuthority.js (engine-core): lazy -> eager, the safe direction. Placement only; no source line
+// moves. The two readings the brief named first, measured (docs/chair/2026-12-13/nineteenth/first-paint/STATE.md, unit 3),
+// each put more bytes on the first page: ALL_CATALOG_NAMES moved to a leaf both sides read, or institutionCategory.js taken
+// off this list to ride engine-core.
+// @guarded-by tests/architecture/engineCoreLazyEdge.test.js (no engine-core module statically imports a lazily pinned one),
+//   tests/build/bootSmoke.test.js (the acyclic chunk graph) and tests/build/vendorPdfLazy.test.js (the first-paint budget).
+
+// ── FIRST PAINT 2 (the nineteenth chair's N-120 point 2 (a)): three display modules in FIRSTPAINT2_LAZY_DOMAIN ──
+// Written here, below every cited line of this file, so that no `vite.config.js:<line>` the repository cites moves; the rows
+// share resolveCulture.js's line above. WHY: merge 24 (the house names' lane) gave display/churchLinesElsewhere.js static
+// imports of resolveCulture.js and facts/factsOf.js, and display/churchWordCultures.js one of resolveCulture.js; this list
+// pins both of those to coherence-lazy. The ESD derivation seeds the two display files (a generator's domain imports, walked),
+// so they rode EAGER engine-core, and their three imports made engine-core import coherence-lazy statically: coherence-lazy,
+// data-lazy, fortune-law and fortune-merits entered the first page again (12 chunks, 3,722,752 B raw on the merged tree) and
+// engine-core > coherence-lazy > data-lazy > engine-core closed the chunk CYCLE whose TDZ throw stops the shell mounting
+// (tests/build/bootSmoke.test.js). MEASURED on Rollup's own resolved module graph: NO module the entry reaches imports either
+// file. Their one importer on an eager chunk, display/institutionDisplayNameShown.js, is itself reached by no module of the
+// first page and has no eager importer; left in engine-core beside them pinned lazy, it would be the next engine-core ->
+// coherence-lazy edge, so it rides with them. The three have no importer in data-lazy (no data-lazy <-> coherence-lazy
+// cycle) and import nothing of the lazy `engine` chunk. Their other imports ride engine-core and the eager `data` chunk: lazy
+// -> eager, the safe direction. Placement only; no source line moves, and neither file of the house names' lane is touched.
+// @guarded-by tests/architecture/engineCoreLazyEdge.test.js (no engine-core module statically imports a lazily pinned one),
+//   tests/build/bootSmoke.test.js (the acyclic chunk graph) and tests/build/vendorPdfLazy.test.js (the first-paint budget).

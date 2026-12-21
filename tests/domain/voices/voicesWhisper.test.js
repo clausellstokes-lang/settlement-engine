@@ -52,7 +52,7 @@ describe('the whisper on a card', () => {
         expect(r, where).toBeTruthy();
         expect(r.kind === 'false' || r.matter === 'bond', where).toBe(true);
         const named = r.kind === 'false' ? [r.target] : [r.person, r.other];
-        expect(named, where).not.toContain(npc.id);
+        expect(named, where).not.toContain(npc.id); // anchored: named is the rumor's own people, built on the line above from the rumor asserted present
         const mine = firstRankMembershipOf(npc, order)?.power;
         const cold = named.some((id) => s.relationships.some((t) => COLD_TIES.includes(t.type) && ((t.from === npc.id && t.to === id) || (t.to === npc.id && t.from === id))))
           || named.some((id) => {

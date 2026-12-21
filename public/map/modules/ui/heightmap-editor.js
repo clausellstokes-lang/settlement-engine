@@ -56,7 +56,7 @@ function editHeightmap(options) {
 
     customization = 1;
     closeDialogs();
-    tip('Heightmap edit mode is active. Click on "Exit Customization" to finalize the heightmap', true);
+    tip('Heightmap edit mode is active. Click on "Exit customization" to finalize the heightmap', true);
 
     byId("options")
       .querySelectorAll(".tabcontent")
@@ -1452,7 +1452,7 @@ function editHeightmap(options) {
       colorsUnassigned.style.display = "none";
       colorsSelectValue.innerHTML = colorsSelectFriendly.innerHTML = 0;
       viewbox.style("cursor", "default").on(".drag", null);
-      tip('Heightmap edit mode is active. Click on "Exit Customization" to finalize the heightmap', true);
+      tip('Heightmap edit mode is active. Click on "Exit customization" to finalize the heightmap', true);
       $("#imageConverter").dialog("destroy");
       openBrushesPanel();
     }

@@ -90,15 +90,18 @@ describe('Entity Inspector', () => {
     renderWorkbench(npc);
 
     expect(screen.getByRole('heading', { name: 'Mara' })).toBeTruthy();
-    expect(screen.getByText(/No recorded cause is attached/i)).toBeTruthy();
+    expect(screen.getByText('No recorded cause.')).toBeTruthy();
     expect(screen.getByText('River Guild')).toBeTruthy();
   });
 
-  test('routes authoring and navigation through the existing dossier actions', () => {
+  // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site, EDITOR OUT 1): old, "Edit NPC details" turned the old editor on
+  // (setEditMode(true)) and navigated; new, the button is drawn no more, the editor's switch is never pressed, and navigation stays.
+  test('routes navigation through the existing dossier actions; no button turns the old editor on', () => {
     renderWorkbench(npc);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Edit NPC details' }));
-    expect(mocks.setEditMode).toHaveBeenCalledWith(true);
+    expect(screen.queryByRole('button', { name: 'Edit NPC details' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Show in dossier' }));
+    expect(mocks.setEditMode).not.toHaveBeenCalled();
     expect(mocks.navigateToEntity).toHaveBeenCalledWith('npc.mara');
 
     fireEvent.click(screen.getByRole('button', { name: 'Close Entity Inspector' }));
@@ -275,7 +278,7 @@ describe('Change Dock', () => {
         domainReceipt: { reason: 'name_taken', collision: { name: 'Fang Sun', held: false, holder: 'Fang Sun (the stable keeper)', kind: 'person' } },
       }],
     });
-    expect(screen.getByText('Fang Sun is already how this town names Fang Sun (the stable keeper), so the name is unchanged.')).toBeTruthy();
+    expect(screen.getByText('Fang Sun is already how this settlement names Fang Sun (the stable keeper), so the name is unchanged.')).toBeTruthy();
     expect(screen.queryByText(/Name taken/)).toBeNull();
   });
 

@@ -177,7 +177,7 @@ describe('PRICE-NAMES: a printed price-list row is never named by a guess', () =
           // ("Finished clothing", "Exotic imports", "Alchemical reagents and scribal supplies"); the guess is refused where
           // the reviewed table governs
           if (namesGood(raw)) continue;
-          expect(got, `${b.seed}: "${raw}" prints the guess`).not.toContain(guess);
+          expect(got, `${b.seed}: "${raw}" prints the guess`).not.toContain(guess); // anchored: `got` is pinned whole to `want` two lines above
           // the page: the guess's name is printed only where another printed entry names that good exactly. Anchored by
           // the read before the table (the catalogue's own name for each printed entry, as arm d reads it): the guess was
           // there, so its absence from the page's rows is the table's doing, not a list that drifted away.
@@ -223,7 +223,7 @@ describe('PRICE-NAMES: a printed price-list row is never named by a guess', () =
           services += 1;
           const rows = resolveGoods(raw);
           if (noRow) expect(rows, `${b.seed}: the NO-ROW entry "${raw}" prints a row`).toEqual([]);
-          for (const id of ids) expect(rows.map((r) => r.id), `${b.seed}: the service ${id} of "${raw}" prints a row`).not.toContain(id);
+          for (const id of ids) expect(rows.map((r) => r.id), `${b.seed}: the service ${id} of "${raw}" prints a row`).not.toContain(id); // anchored: the same reader prints the goods' rows pinned in (a) and (b) above (gotLabels)
           continue;
         }
         const g = normalizeGood(raw);

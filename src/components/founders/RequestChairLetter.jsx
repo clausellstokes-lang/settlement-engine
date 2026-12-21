@@ -23,7 +23,7 @@
  * SIGNED-IN REQUIRED — an honor needs a bearer. An anonymous visitor sees the
  * control and is asked to sign in first, on a real link that returns to the Hall.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import {
   HALL_LETTER_PROMPTS, HALL_LETTER_MAX,
@@ -34,9 +34,9 @@ const SIGN_IN_HREF = `/signin?next=${encodeURIComponent('/founders')}`;
 
 /** Why a band-failed answer was refused, said plainly and without moralizing. */
 function refusal(reason) {
-  if (reason === 'empty') return 'Please answer both prompts.';
-  if (reason === 'short') return 'A line or two more, please. This is a letter.';
-  if (reason === 'long') return `Please keep this under ${HALL_LETTER_MAX} characters.`;
+  if (reason === 'empty') return 'Answer both questions.';
+  if (reason === 'short') return 'Write a line or two more.';
+  if (reason === 'long') return `Keep this under ${HALL_LETTER_MAX} characters.`;
   if (reason === 'blocked') return 'That wording can’t be used here. Think this is wrong? Feedback & support.';
   return null;
 }
@@ -57,6 +57,22 @@ export default function RequestChairLetter({ auth, onSubmit, onLoadStanding, civ
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [sendError, setSendError] = useState(null);
+  // THE LETTER'S FIELDS GROW WITH THEIR TEXT (CURES LOOK B 3, unit (60a); the chair's cure of 11:25 UTC on 2026-12-16): each
+  // starts at two rows and grows as the house's notes field grows (organic/Devices.jsx FeintField `grow`, CURES LOOK 3: its
+  // height set to its text's on each change and on a resize), with no scroll inside it and no drag handle
+  // (styles/foundersHall.css).
+  const fieldRefs = useRef({});
+  useLayoutEffect(() => {
+    if (!writing) return undefined;
+    const fit = () => {
+      for (const el of Object.values(fieldRefs.current)) {
+        if (el) { el.style.height = 'auto'; el.style.height = `${el.scrollHeight}px`; }
+      }
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [writing, answers]);
 
   useEffect(() => {
     let alive = true;
@@ -80,7 +96,7 @@ export default function RequestChairLetter({ auth, onSubmit, onLoadStanding, civ
     setSendError(null);
     const res = await onSubmit({ userId, email: auth?.user?.email || '', answers });
     setSending(false);
-    if (res?.ok) { setSent(true); setWriting(false); } else setSendError(res?.error || 'Your letter could not be sent.');
+    if (res?.ok) { setSent(true); setWriting(false); } else setSendError(res?.error || 'Your letter was not sent. Try again.');
   };
 
   // COMPOSED IN THE SITE GRAMMAR (SITE-PAGE FOUNDERS 2): a section under the grammar's rule, its heading
@@ -97,15 +113,15 @@ export default function RequestChairLetter({ auth, onSubmit, onLoadStanding, civ
       </div>
 
       {sent ? (
-        <div className="sg-prose"><p>Your letter is in. There is nothing to track.</p></div>
+        <div className="sg-prose"><p>Letter sent.</p></div>
       ) : !userId ? (
         <div className="sg-actions">
-          <a href={SIGN_IN_HREF} className="sg-btn sg-btn--main">Sign in to write a letter</a>
+          <a href={SIGN_IN_HREF} className="sg-btn sg-btn--main">Sign in</a>
         </div>
       ) : standing && standing.state === 'open' ? (
-        <div className="sg-prose"><p>Your letter is already in hand.</p></div>
+        <div className="sg-prose"><p>Your letter is waiting for an answer.</p></div>
       ) : standing && standing.state === 'cooling' ? (
-        <div className="sg-prose"><p>You may write again in {standing.daysLeft} days.</p></div>
+        <div className="sg-prose"><p>You may write again in {standing.daysLeft} {standing.daysLeft === 1 ? 'day' : 'days'}.</p></div>
       ) : !writing ? (
         <div className="sg-actions">
           <Button variant="primary" size="lg" onClick={() => setWriting(true)}>
@@ -117,16 +133,17 @@ export default function RequestChairLetter({ auth, onSubmit, onLoadStanding, civ
           {HALL_LETTER_PROMPTS.map((p) => (
             <label key={p.key} htmlFor={`sf-hall-letter-${p.key}`} className="sg-field">
               <span className="sg-field-label">{p.label}</span>
-              <span className="sg-help-line">{p.help}</span>
+              {p.help && <span className="sg-help-line">{p.help}</span>}
               <textarea
                 id={`sf-hall-letter-${p.key}`}
+                ref={(el) => { fieldRefs.current[p.key] = el; }}
                 // The <label htmlFor> above already binds this control; the
                 // explicit aria-label is here because the id is a template
                 // literal the a11y linter cannot resolve statically, and a
                 // control the linter cannot prove is labelled is one nobody can
                 // prove is labelled.
                 aria-label={p.label}
-                rows={5}
+                rows={2}
                 value={answers[p.key] || ''}
                 onChange={(e) => setAnswers((a) => ({ ...a, [p.key]: e.target.value }))}
                 className={errors[p.key] ? 'is-refused' : undefined}

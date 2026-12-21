@@ -79,12 +79,15 @@ describe('public/sitemap.xml', () => {
   // (/compendium/<slug>); the old ?tab= URLs redirect there, so the sitemap lists the
   // eleven catalog section pages (My Custom Content is per-reader) and no ?tab= URL.
   // The twelfth old ?tab= URL was the dead `deities` section, which this re-key drops.
-  it('canonicalizes home to / and fans the compendium out to its 11 catalog section pages', () => {
+  // RE-AIMED (CURES AFTER 16, item (32)): eleven section pages before; the Operations section is listed only while the build
+  // draws it (lib/compendiumOperationsGate.js compendiumOperationsShown), hidden as the build stands, so ten, and it is absent.
+  it('canonicalizes home to / and fans the compendium out to its 10 catalog section pages', () => {
     const locs = staticUrls().map((u) => u.loc);
     expect(locs).toContain('https://settlementforge.com/');
     expect(locs).not.toContain('https://settlementforge.com/home');
-    const sections = COMPENDIUM_SECTIONS.filter((x) => x.tab !== 'custom').map((x) => `https://settlementforge.com/compendium/${x.slug}`);
-    expect(sections).toHaveLength(11);
+    const sections = COMPENDIUM_SECTIONS.filter((x) => x.tab !== 'custom' && x.tab !== 'operations').map((x) => `https://settlementforge.com/compendium/${x.slug}`);
+    expect(sections).toHaveLength(10);
+    expectAbsentWithAnchor(locs, 'https://settlementforge.com/compendium/operations', 'https://settlementforge.com/compendium/tiers', 'sitemap section pages');
     for (const loc of sections) expect(locs, loc).toContain(loc);
     expect(locs.filter((l) => l.includes('/compendium?tab='))).toEqual([]);
     expectAbsentWithAnchor(locs, 'https://settlementforge.com/compendium/custom', 'https://settlementforge.com/compendium/tiers', 'sitemap section pages');
@@ -116,9 +119,9 @@ describe('public/sitemap.xml', () => {
       expect(hubLocs).toContain(loc);
       expect(committed, `hub ${hub.id} missing from the committed sitemap`).toContain(`<loc>${loc}</loc>`);
     }
-    // The hub set = 7 terrains + 6 tiers + at-war + most-alive. A vocabulary
+    // The hub set = 7 terrains + 6 tiers + at-war (RE-AIMED (51), the owner's word of 2026-12-16: most-alive is gone, was 15). A vocabulary
     // change legitimately reshapes this — regenerate the sitemap with it.
-    expect(GALLERY_HUBS).toHaveLength(15);
+    expect(GALLERY_HUBS).toHaveLength(14);
   });
 
   it('the per-slug fan-out contributes nothing when suppressed or credential-less (deterministic committed file)', async () => {

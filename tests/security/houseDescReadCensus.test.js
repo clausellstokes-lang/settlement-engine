@@ -38,6 +38,7 @@ const CENSUS = Object.freeze({
   'src/components/primitives/InstitutionCard.jsx .oneLiner': { count: 2, why: 'the popover prints the profile\'s line, which the shared reader chose' },
   // ── APART, WITH ITS REASON ──
   'src/components/primitives/InstitutionLink.jsx deriveInstitutionProfile': { count: 1, why: 'the trigger\'s honesty gate reads the contributions alone and prints no line' },
+  'src/components/townPages/TownAddingPage.jsx institutionDescShown': { count: 1, why: 'the adding page (TOWN PAGES 1) prints a catalogue institution\'s description for the maker alone (audience owner), through the shared reader; drawn only on the maker\'s own page in Edit mode' },
   'src/components/new/tabs/DefenseTab.jsx institutionDescShown': { count: 1, why: 'the defence copy of a house prints its own line or none, never the one-liner; the veil strips a hidden line from the copy' },
   'src/components/new/tabs/DefenseTab.jsx BARE': { count: 2, why: 'the same row: the gate on the copy\'s own line' },
   'src/domain/display/printRecord.js institutionDescShown': { count: 2, why: 'the whole-document record (the PDF, the owner\'s search) re-answers stored lines; the PDF has no players\' version' },
@@ -45,7 +46,7 @@ const CENSUS = Object.freeze({
   'src/components/compendium/CatalogTabs.jsx BARE': { count: 3, why: 'the compendium prints the catalogue\'s entries, not a settlement\'s house; it has no share' },
   'src/components/settlement/CatalogPicker.jsx BARE': { count: 1, why: 'the catalogue picker\'s search filter, before a settlement exists; it prints nothing of a house' },
   // ── LOOK HOUSES 1 (lane/dossier-look-houses-2026-12-11), authorised by the eighteenth chair's E-21 ──
-  'src/components/organic/proving/institutionsView.js institutionDescription': { count: 1, why: 'the proving twin of the house card, routed by nothing: the live tab\'s own wrapper of the shared reader, with the page\'s audience (the live row `InstitutionsTab.jsx institutionDescription`)' },
+  'src/components/new/tabs/institutionsView.js institutionDescription': { count: 1, why: 'the live Institutions tab\'s own view, which builds each house of the roll by the tab\'s wrapper of the shared reader, handed in by the tab, with the page\'s audience (the row `InstitutionsTab.jsx institutionDescription`)' },
 });
 
 const walk = (dir) => readdirSync(dir).flatMap((name) => {

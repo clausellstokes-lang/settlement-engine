@@ -98,9 +98,9 @@ async function findHouseErrorLine() {
   return alert;
 }
 
-/** The empty-gallery panel, identified by its community-voice invitation. */
+/** The empty-gallery panel, identified by its one line (P1, SITE-PAGE GALLERY 9: emptyTitle in place of emptyBody). */
 async function findEmptyGalleryPanel() {
-  return screen.findByText(en.gallery.emptyBody);
+  return screen.findByText(en.gallery.emptyTitle);
 }
 
 /**
@@ -131,7 +131,7 @@ describe('the gallery list surface — a failed read is not an empty gallery', (
     expect(alert).toBeTruthy();
     // The failure must not be told as an empty gallery: the alert IS on screen
     // (above), and the invitation that stood in for it is gone.
-    expect(screen.queryByText(en.gallery.emptyBody)).toBeNull();
+    expect(screen.queryByText(en.gallery.emptyTitle)).toBeNull();
     // The raw transport string is a diagnostic (P10/P11): the console, never the page.
     expect(screen.queryByText(/ECONNREFUSED/)).toBeNull();
     expect(consoleError).toHaveBeenCalledWith('[gallery] list fetch failed', expect.any(Error));
@@ -144,7 +144,7 @@ describe('the gallery list surface — a failed read is not an empty gallery', (
 
     const alert = await findHouseErrorLine();
     expect(alert).toBeTruthy();
-    expect(screen.queryByText(en.gallery.emptyBody)).toBeNull();
+    expect(screen.queryByText(en.gallery.emptyTitle)).toBeNull();
   });
 
   test('an UNCONFIGURED client is the empty gallery, and never reaches the network', async () => {
@@ -210,10 +210,11 @@ describe('the gallery list surface — the error state is recoverable and never 
 
     render(<GalleryPage onNavigate={() => {}} />);
     expect(await screen.findByText('Alpha')).toBeTruthy();
-    expect(screen.getByText('1 public settlement')).toBeTruthy();
+    expect(screen.getByText('1 settlement')).toBeTruthy(); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D58
 
     // Applying a tier facet is a NEW query — and it fails.
-    fireEvent.click(screen.getByRole('button', { name: 'Town' }));
+    // RE-KEYED (SITE-PAGE GALLERY 2): the Size value is a tick box in a fold, where it was a chip.
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Town', hidden: true }));
     expect(await findHouseErrorLine()).toBeTruthy();
 
     // The previous query's tile and count must not stand under the error line
@@ -227,8 +228,8 @@ describe('the gallery list surface — the error state is recoverable and never 
     // The strip is present and says NOTHING; the alert says what happened.
     const countStrip = screen.getByRole('status');
     expect(countStrip.textContent).toBe('');
-    expect(screen.queryByText('0 public settlements')).toBeNull();
-    expect(screen.queryByText('1 public settlement')).toBeNull();
+    expect(screen.queryByText('0 settlements')).toBeNull(); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D58
+    expect(screen.queryByText('1 settlement')).toBeNull();
   });
 
   test('Try again re-runs the failed query and clears the error line', async () => {

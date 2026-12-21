@@ -13,11 +13,16 @@ import './sectionList.css';
  * nav's name), the heads' own names where the code holds them (`names`, by address), and the page. Nothing else: it reads
  * no record.
  *  R1 an entry is the head's NAME WITHOUT ITS FIGURE: `names[id]` where given, else the printed head; page order; one level.
+ *     UNIT (d) (EDIT TABS 7; the owner's order of 2026-12-19, "Economic flows is section header. Please do this for all
+ *     counterparts accross the dossier", with the chair's line of 09:29 UTC): an entry's words are the name alone (`nameOf`):
+ *     no count or note after it, no tally the head marks as chrome (`data-sf-chrome`), no closing mark. The head keeps its words.
  *  R2 WHAT THE LIST READS IS WHAT THE PAGE PRINTS: the entries are read from the page's own rendered elements after each
  *     render and each change of them, so a section a players' page withholds has no head there, no entry and no address.
- *  R3 the desk form (the LIST'S OWN CONTAINER 60rem wide or more, not the window: W-90's third condition): the list stands
- *     in the sheet's left margin; the margin is kept with or without a list. THE PIN IS THE RAIL'S (organic/DossierRail.jsx,
- *     LOOK FRAME 7, unit R1): the list pins nothing of its own.
+ *  R3 the desk form (the LIST'S OWN CONTAINER 60rem wide or more, not the window: W-90's third condition): NO MARGIN AND NO
+ *     COLUMN IS KEPT FOR THE LIST, with a list or without one (the owner's word, 2026-12-14): the page's column takes the
+ *     sheet's whole width. In the rail the list stands in the rail's panel (organic/DossierRail.jsx), which holds the pin, in
+ *     the margin the rail's own sheet keeps where the rail stands (FIRST SCREEN 2, T-26 point 2); alone, it stands at the head
+ *     of the column. The list pins nothing of its own.
  *  R4 the current entry is marked as the reader scrolls, in the names' ink, bold; WHICH entry is `markOf`, the sample's one
  *     pure function, rule for rule (its guard runs the sample's own characters beside this over the same layouts).
  *  R5 narrower: one "Jump to" row at the head of the tab, which alone docks under the site's header; a head lands below it.
@@ -27,13 +32,30 @@ import './sectionList.css';
  *  R9 THE RULE OF FOUR: four section heads or more; else four group labels or more; else the houses' category runs where
  *     the page holds four categories or more and twelve houses or more (R12); else no list and no row; but where the rail
  *     hands actions (`more`) the rail and the row stand for them.
+ *     ON A DOSSIER PAGE (`dossier`, handed by organic/DossierRail.jsx alone; the owner's words of 2026-12-19, "So every dossier
+ *     page should have the section links in the bookmark as well"; EDIT TABS 3, unit J5) THE LIST STANDS WHEREVER THE PAGE
+ *     PRINTS ANY PART: where the rule of four lists, the same entries in the same order; else the page's parts in page order
+ *     (its section heads and its marked parts, as `partsIn` reads them), however few; where it prints none, its group labels,
+ *     however few; where none, the houses' category runs, however few (`dossierEntriesIn`). J6 (the chair's order of 04:19 UTC):
+ *     the houses' runs as the Institutions page prints them in place of the runs alone, then the group labels that carry their
+ *     address inside the label; and the list stands on every dossier page, its first entry alone where the page draws no other part.
  *  R10 THE SITE'S HEADER IS ONE PROPERTY, --lk-site-header, which whatever header a page has may set on any ancestor; unset,
  *     the product's own header height (--sf-header-h, written by components/nav/ArrowHeader.jsx); with neither, 0 (W-90's
  *     fourth condition).
+ *  THE LAST ENTRY OUTSIDE THE PAGE (GALLERY VISITOR 1; X-5 point 2 (b), point 5): a host may hand `tail`, one entry after the
+ *     page's own (`{ href, words }`, an address outside the tab's page, such as a Gallery settlement's comments); a pick brings
+ *     it into view. It is never the current entry and counts toward no rule of four.
+ *  WHAT FOLLOWS THE PAGE IN ITS COLUMN (GALLERY VISITOR 1, unit (50)): a host may hand `after`, drawn in the column after the
+ *     tab's page and outside it, so that the rail stands beside it as it does beside the page (a Gallery settlement's lower sheet).
  */
 
 /** The label of the select (the sample's words, on the owner's veto list since DOSSIER-LOOK 6). */
 export const JUMP_LABEL = 'Jump to';
+/** The list's first entry, the page's very top (X-2 point 3 (b) (ii)): never the current entry. Its address is the one the
+ * browser itself reads as the document's top (`#top`, no element carries it). Its words "Pages" (EDIT TABS 3, unit J5, by the owner's words of 2026-12-19, "And a common section link called Tabs which shoots it to the very top" and "Tabs should be renamed to pages";
+ * was "Top"). */
+export const TOP_LABEL = 'Pages';
+export const TOP_HREF = '#top';
 /** R9 · a tab prints the list when it prints this many section heads (or group labels) or more. */
 export const LIST_MIN = 4;
 /** R12 · a tab lists its category runs only with this many categories and this many houses or more. */
@@ -41,10 +63,43 @@ export const RUN_MIN_CATEGORIES = 4;
 export const RUN_MIN_HOUSES = 12;
 
 const text = (el) => (el ? el.textContent : '');
+/** UNIT (d): a head's printed words without what it marks as chrome (`data-sf-chrome`, a tally beside its name). */
+const headText = (el) => {
+  if (!el) return '';
+  let words = '';
+  const walk = el.ownerDocument.createTreeWalker(el, 4);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    const chrome = n.parentElement?.closest('[data-sf-chrome]');
+    if (!chrome || !el.contains(chrome)) words += n.data;
+  }
+  return words;
+};
+/**
+ * UNIT (d): A SECTION LINK SHOWS THE SECTION'S NAME AND NOTHING ELSE. The words up to a note after a colon (": 22% of trade
+ * unrecorded"), up to a count in brackets and what follows it (" (6 active · 13 disrupted)", " (5) 2 disrupted"), with no closing
+ * mark (". ! ? : ; ,") at the end.
+ */
+export function nameOf(words) {
+  let name = String(words ?? '');
+  const note = name.indexOf(': ');
+  if (note > 0) name = name.slice(0, note);
+  const count = name.search(/\s\(\d/);
+  if (count > 0) name = name.slice(0, count);
+  return name.trim().replace(/[\s.!?:;,]+$/, '');
+}
 
 /** R2 · the section heads the page prints: every head that carries an address, in page order. */
 export function headsIn(page) {
-  return [...page.querySelectorAll('h2.lk-sechead__text[id]')].map((h) => ({ id: h.id, words: text(h) }));
+  return [...page.querySelectorAll('h2.lk-sechead__text[id]')].map((h) => ({ id: h.id, words: headText(h) }));
+}
+
+/**
+ * A COMMUNITY TAB'S PARTS (GALLERY VISITOR 1, unit (53)): the section heads the page prints and each part that names itself
+ * (`data-lk-mark`, its words), in page order.
+ */
+export function partsIn(page) {
+  return [...page.querySelectorAll('h2.lk-sechead__text[id], [id][data-lk-mark]')]
+    .map((el) => ({ id: el.id, words: el.getAttribute('data-lk-mark') || headText(el) }));
 }
 
 /** R9 · the group labels the page prints: every group whose label opens an element that carries an address. */
@@ -87,6 +142,46 @@ export function entriesIn(page, names = null) {
 }
 
 /**
+ * R9 ON A DOSSIER PAGE (EDIT TABS 3, unit J5): the rule of four's entries where it lists; else the page's parts, however few;
+ * else its group labels, however few; else its category runs, however few; else none. Read from what the page prints (R2).
+ */
+export function dossierEntriesIn(page, names = null) {
+  const listed = entriesIn(page, names);
+  if (listed.length >= LIST_MIN) return listed;
+  const parts = partsIn(page).map((p) => ({ id: p.id, words: names?.[p.id] ?? p.words }));
+  if (parts.length) return parts;
+  const groups = groupsIn(page);
+  if (groups.length) return groups;
+  // J6: the houses' category runs as the Institutions page draws them (the category's word on a run's first card, and the runs that
+  // carry a run's address), then the group labels that carry their address inside the label (the NPCs page)
+  const runs = houseRunsIn(page);
+  return runs.length ? runs : labelledGroupsIn(page);
+}
+
+/**
+ * J6 (EDIT TABS 3; the chair's order of 04:19 UTC on 2026-12-19, by the owner's words of that night): the group labels whose address
+ * stands inside the label (`h3.lk-group .lk-group__text [id]`, as the NPCs page prints its groups), each by its printed label alone
+ * (UNIT (d): its printed count is not drawn in the link), in page order.
+ */
+export function labelledGroupsIn(page) {
+  return [...page.querySelectorAll('h3.lk-group .lk-group__text [id]')].map((el) => ({ id: el.id, words: text(el) }));
+}
+
+/**
+ * J6: the houses' category runs as the Institutions page draws them, in page order: each run that carries a run's address (R12's
+ * reading, its words R12's), and each house card that prints its category's word in its margin (`.lk-entry__key`, printed on a
+ * run's first card), by that word and the card's own address. Each name once (UNIT (e)): where two places print one name (the
+ * fabric's roll printing its first card's class again), the link goes to the first.
+ */
+export function houseRunsIn(page) {
+  const named = new Map(runsIn(page).runs.map((r) => [r.id, r.words]));
+  return [...page.querySelectorAll('section.lk-entry[id^="dossier-institution-"], section.lk-entry[id^="institutions-run-"]')]
+    .map((card) => ({ id: card.id, words: named.has(card.id) ? named.get(card.id) : text(card.querySelector(':scope > .lk-entry__key')).trim() }))
+    // UNIT (e) (EDIT TABS 7; the chair, 10:38 UTC): each name once, the link to the first place that name heads
+    .filter((r, i, all) => r.words && all.findIndex((o) => o.words === r.words) === i);
+}
+
+/**
  * R4 · WHICH ENTRY IS MARKED: the sample's MARK_SOURCE (SECTION LIST 3), rule for rule. `y` the scroll's place, `screen`
  * the screen's height, `length` the page's length, `heads` each head's place on the page, `foot` the dock's foot on the
  * screen (on a narrow sheet the "Jump to" row's foot, while it shows), `pick` the entry the reader picked (-1 for none).
@@ -104,6 +199,8 @@ export function markOf(y, screen, length, heads, foot, pick) {
   return i;
 }
 
+/** UNIT (d): each entry of the page by its name alone. */
+const named = (entries) => entries.map((e) => ({ id: e.id, words: nameOf(e.words) }));
 const same = (a, b) => a.length === b.length && a.every((e, i) => e.id === b[i].id && e.words === b[i].words);
 /** The element of the page that carries an address, found inside the page only. */
 const headOf = (page, id) => [...page.querySelectorAll('[id]')].find((el) => el.id === id) ?? null;
@@ -112,16 +209,22 @@ const headOf = (page, id) => [...page.querySelectorAll('[id]')].find((el) => el.
  * The list and the row round a tab's page. In the rail (organic/DossierRail.jsx, its only user) it is handed two more: `rail`,
  * which draws the margin round the list (handed the list, or null where none stands), and `more`, the row's control at its
  * right, whose presence makes the rail and the row stand though no list does (R9).
- * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, children: React.ReactNode }} props
+ * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, tail?: { href: string, words: string }|null, after?: React.ReactNode, few?: boolean, dossier?: boolean, place?: string|null, children: React.ReactNode }} props
  */
-export default function SectionList({ name, names = null, rail = null, more = null, children }) {
+export default function SectionList({ name, names = null, rail = null, more = null, tail = null, after = null, few = false, dossier = false, place = null, children }) {
   const rootRef = useRef(null);
   const pageRef = useRef(null);
   const [entries, setEntries] = useState([]);
   const [marked, setMarked] = useState(0);
   const st = useRef({ pick: -1, from: 0, rest: null, ticking: false });
-  const selectId = `lk-sl-jump${useId().replace(/[^A-Za-z0-9_-]/g, '')}`;
-  const listed = entries.length >= LIST_MIN;
+  // R1 (EDIT TABS 5): the jump field's id stable from mount to mount where the caller hands the list's place (one list per place);
+  // a list handed no place keeps a document-unique id
+  const autoId = useId();
+  const selectId = place ? `lk-sl-jump-${String(place).replace(/[^A-Za-z0-9_-]/g, '')}` : `lk-sl-jump${autoId.replace(/[^A-Za-z0-9_-]/g, '')}`;
+  // `few` (GALLERY VISITOR 1, unit (53)): a Community tab's page lists its one or two parts (the host's word; no other page hands it)
+  // `dossier` (EDIT TABS 3, unit J5): a dossier page lists whatever parts it prints, however few (R9 on a dossier page)
+  // J6: on a dossier page the list stands always, "Pages" alone where the page draws no other part
+  const listed = dossier || entries.length >= (few ? 1 : LIST_MIN);
   const stands = listed || !!more;
   const ids = entries.map((e) => e.id);
   const idsRef = useRef(ids);
@@ -132,13 +235,13 @@ export default function SectionList({ name, names = null, rail = null, more = nu
   useLayoutEffect(() => {
     const page = pageRef.current;
     if (!page) return undefined;
-    const read = () => setEntries((was) => { const now = entriesIn(page, names); return same(was, now) ? was : now; });
+    const read = () => setEntries((was) => { const now = named(few ? partsIn(page) : dossier ? dossierEntriesIn(page, names) : entriesIn(page, names)); return same(was, now) ? was : now; });
     read();
     if (typeof MutationObserver === 'undefined') return undefined;
     const watch = new MutationObserver(read);
     watch.observe(page, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['id', 'class'] });
     return () => watch.disconnect();
-  }, [names]);
+  }, [names, few, dossier]);
 
   /** The dock's foot on the screen: the "Jump to" row's foot while it shows, else the dock itself (the site's header), read
    * from what pins the list: the rail round it (the margin's element), or the list itself where it stands alone. */
@@ -233,6 +336,8 @@ export default function SectionList({ name, names = null, rail = null, more = nu
 
   const onChoose = (e) => {
     const value = e.target.value;
+    if (value === TOP_HREF) { toTop(); return; }
+    if (tail && value === tail.href) { toTail(); return; }
     const id = value.slice(1);
     const k = ids.indexOf(id);
     if (k < 0) return;
@@ -244,13 +349,39 @@ export default function SectionList({ name, names = null, rail = null, more = nu
     setMarked(current());
   };
 
+  /** "Pages", the first entry: the page goes to its very top as the list's own jumps move (the page's own scroll behaviour, so reduced motion is
+   * honoured), the address unchanged, and the keyboard's focus goes to the selected tab of the panel the list stands in. */
+  const toTop = () => {
+    st.current.pick = -1;
+    window.scrollTo(0, 0);
+    const panel = rootRef.current?.closest('[role="tabpanel"]');
+    const by = panel?.getAttribute('aria-labelledby');
+    const tab = (by && document.getElementById(by))
+      || (panel?.id && document.querySelector(`[role="tab"][aria-selected="true"][aria-controls="${panel.id}"]`))
+      || document.querySelector('[role="tab"][aria-selected="true"]');
+    tab?.focus({ preventScroll: true });
+  };
+  const onTop = (e) => { e.preventDefault(); toTop(); };
+  /** The entry outside the page: its element brought into view, its focus taken where it can hold one. */
+  const toTail = () => {
+    st.current.pick = -1;
+    const el = tail && document.getElementById(tail.href.slice(1));
+    if (!el) return;
+    el.scrollIntoView({ block: 'start' });
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  };
+  const onTail = (e) => { e.preventDefault(); toTail(); };
+
   const at = Math.min(marked, Math.max(0, entries.length - 1));
   const list = listed ? (
     <nav className="lk-sl-list" aria-label={name}>
       <ol className="lk-sl-list__entries">
+        <li className="lk-sl-list__top"><a href={TOP_HREF} onClick={onTop}>{TOP_LABEL}</a></li>
         {entries.map((h, i) => (
           <li key={h.id}><a href={`#${h.id}`} aria-current={i === at ? 'location' : undefined} onClick={() => onEntry(h.id)}>{h.words}</a></li>
         ))}
+        {tail && <li className="lk-sl-list__tail"><a href={tail.href} onClick={onTail}>{tail.words}</a></li>}
       </ol>
     </nav>
   ) : null;
@@ -264,8 +395,10 @@ export default function SectionList({ name, names = null, rail = null, more = nu
               <label className="lk-sl-jump__row" htmlFor={selectId}>
                 <span className="lk-sl-jump__label">{JUMP_LABEL}</span>
                 <span className="lk-sl-jump__field">
-                  <select id={selectId} className="lk-sl-select" value={`#${entries[at].id}`} onChange={onChoose}>
+                  <select id={selectId} className="lk-sl-select" value={entries.length ? `#${entries[at].id}` : TOP_HREF} onChange={onChoose}>
+                    <option value={TOP_HREF}>{TOP_LABEL}</option>
                     {entries.map((h) => <option key={h.id} value={`#${h.id}`}>{h.words}</option>)}
+                    {tail && <option value={tail.href}>{tail.words}</option>}
                   </select>
                 </span>
               </label>
@@ -273,7 +406,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
             {more}
           </div>
         )}
-        <div className="lk-sl-column" ref={pageRef}>{children}</div>
+        <div className="lk-sl-column" ref={pageRef}>{children}{after}</div>
       </div>
     </Surface>
   );

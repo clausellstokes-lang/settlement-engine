@@ -55,14 +55,13 @@ export const GUIDANCE_BUDGET_CLASSES = Object.freeze(['teaching', 'wayfinding', 
 export const GUIDANCE_SURFACES = Object.freeze([
   'dossier',        // the generated dossier (the coach's three preserved steps; the first-dossier
                     //   teaching band that hosted them was removed, site defects T, 2026-12-06)
-  'wizard-postgen', // the post-generate what's-next coach (PostGenCoach)
   'home',           // the signed-in home hero (WelcomeBackCard)
   'config',         // inline config-field help (HelpPopover)
   // ── W-GUIDE-2: empty-states-as-invitations (§8). Each empty seam becomes a
   //    themed invitation registered here. 'realm' is the realm-DASHBOARD empty
   //    state (CampaignEmptyState), NOT the map canvas — the map-pane guidance
   //    surfaces stay reserved for the map-coordinated pass. ──────────────────
-  'library',        // the empty library (SampleDashboard) — a Surveyor's-note invitation
+  'library',        // the empty library (SampleDashboard); its note left it (N-136 point 2 (f))
   'gallery',        // the empty public gallery (GalleryList) — plain, community voice
   'realm',          // the empty realm dashboard (CampaignEmptyState) — plain, wayfinding
 ]);
@@ -149,8 +148,7 @@ const whisper = (w) => Object.freeze({
 });
 
 /**
- * THE WHISPERS. Seeded with W-GUIDE-1's re-registered keepers + the retired
- * PostGenCoach's preserved steps + the absorbed HelpPopover compendium hints.
+ * THE WHISPERS. Seeded with W-GUIDE-1's re-registered keepers + the absorbed HelpPopover compendium hints.
  * @type {ReadonlyArray<GuidanceWhisper>}
  */
 export const GUIDANCE_WHISPERS = Object.freeze([
@@ -162,32 +160,8 @@ export const GUIDANCE_WHISPERS = Object.freeze([
   // ── THE RETIRED PostGenCoach's THREE PRESERVED STEPS ARE GONE (the nineteenth chair's ruling (r), N-101 point 2 (c)):
   //    no page drew them once the first-dossier band went, and below the coach's own whisper they never changed when
   //    the coach shows. They left with their keys as dead copy. ──────────────────────────────────────────────────────
-  // ── Post-generate what's-next (PostGenCoach, the C4 component swap). The one
-  //    wizard-postgen whisper is now HOSTED by the revived PostGenCoach coach
-  //    (the standalone WizardNextSteps card it replaced is deleted). Still ONE
-  //    whisper on the surface — the swap changed the renderer, not the budget.
-  //    The read/watch/save teaching stays consolidated on the DOSSIER band
-  //    (the postgen_* whispers above); the coach carries only the forward
-  //    "what's next" moves, so the swap does not duplicate teaching. ──────────
-  whisper({
-    id: 'wizard_next_steps',
-    surface: 'wizard-postgen',
-    // ⭐ THE ORDER'S OWN CASE (§934.29). The forward moves are born at the forge, so
-    // they belong to /create and nowhere else. This whisper's host used to be mounted
-    // in the App shell and followed the reader to every route in the product.
-    origin: ['generate'],
-    lane: 'builder',
-    register: 'plain',
-    trigger: {
-      first: 'first_generate',
-      condition: (ctx) => !!ctx.data.hasSettlement,
-    },
-    priority: 50,
-    newbornOnly: false,
-    body: 'guidance.wizardNextSteps',
-    budgetClass: 'wayfinding',
-    component: 'PostGenCoach',
-  }),
+  // ── THE CARD OF NEXT STEPS IS GONE (the owner's word of 2026-12-15: "remove that pop up entirely"; NEXT STEPS 2):
+  //    its whisper `wizard_next_steps`, its surface `wizard-postgen` and its host PostGenCoach left together. ──────────
 
   // ── Return-visit resume (WelcomeBackCard, re-registered inventory). ───────
   whisper({
@@ -261,22 +235,9 @@ export const GUIDANCE_WHISPERS = Object.freeze([
   }),
 
   // ── W-GUIDE-2 §8: empty-states-as-invitations ─────────────────────────────
-  // The empty library is the one non-commerce rest-point warm enough for the
-  // Surveyor's persona (the note register). Its body is a guidance.notes.* key
-  // (the register binding the walker checks); the actual variant is FNV-selected
-  // by SurveyorNote at render, so the same keeper sees a stable line.
-  whisper({
-    id: 'library_empty_invitation',
-    surface: 'library',
-    origin: ['settlements'],
-    lane: 'reader',
-    register: 'note',
-    trigger: { condition: (ctx) => (ctx.data.savedCount || 0) === 0 },
-    priority: 40,
-    body: 'guidance.notes.library.empty.a',
-    budgetClass: 'teaching',
-    component: 'SampleDashboard',
-  }),
+  // The empty library's note in the Surveyor's voice (library_empty_invitation) LEFT
+  // the empty Library with its one mount (the chair's N-136 point 2 (f); the plain
+  // surface): no whisper is registered for that surface now.
   // The public gallery empty state: community voice, PLAIN (a publish/discovery
   // surface — the persona precedence guard keeps it off the costume). Reuses the
   // existing gallery.emptyBody copy.
@@ -327,9 +288,8 @@ export const GUIDANCE_WHISPERS = Object.freeze([
  * instructional component is registered OR on this list (both directions).
  *
  * Seeded from the §1 census MINUS the components W-GUIDE-1 registers
- * (FirstDossierCallouts, since removed; WelcomeBackCard, HelpPopover) and the wizard-postgen
- * host. C4 revived that host as PostGenCoach (a registered whisper host, not
- * legacy) and DELETED the standalone WizardNextSteps card it replaced — so
+ * (FirstDossierCallouts, since removed; WelcomeBackCard, HelpPopover) and the post-generate
+ * host (PostGenCoach, removed with its whisper by the owner's word of 2026-12-15), so
  * neither is on this ledger. Map-pane instructional components stay here until
  * the map-coordinated pass.
  *
@@ -367,8 +327,7 @@ export const LEGACY_GUIDANCE_CEILING = LEGACY_GUIDANCE_COMPONENTS.length;
 // W-R2-SURFACE-2 (content-immersion-r2-3) BURNED THIS DOWN TO EMPTY: every host is
 // now wired through the unified sf:guidance dismissal (lib/guidance) with its body
 // rendered or its dismissal unified — RealmVerbComposer + RealmDocket mount the
-// once-dead mechanism whispers; the wizard-postgen host (C4: PostGenCoach) rides the
-// unified sf:guidance:wizard_next_steps dismissal; the
+// once-dead mechanism whispers; the
 // four empty-invitation hosts (WelcomeBackCard, SampleDashboard, GalleryList,
 // CampaignEmptyState) reference + dismiss their whispers. The walker is now FULLY
 // STRICT: every whisper must render via its host — nothing hides here.
@@ -445,9 +404,7 @@ export function isWhisperOnRoute(w, route) {
 
 /**
  * Every whisper whose page of origin includes `route`, highest-priority first.
- * Read off the retained GUIDANCE_REGISTRY object, so the lazy consumer that asks the page
- * budget (PostGenCoach) keeps the sentinel in its chunk now that FirstDossierCallouts, the
- * object's former reader, is removed (tests/build/vendorPdfLazy.test.js non-vacuity).
+ * Read off the retained GUIDANCE_REGISTRY object, as `whisperById` is.
  * @param {string} route
  */
 export function whispersForRoute(route) {
@@ -477,10 +434,9 @@ export function selectWhisper(surface, ctx) {
  * may show, across every surface that page hosts, chosen by priority — never a stack.
  *
  * The per-surface budget above is not enough on its own, because one page hosts several
- * surfaces: /create carries `dossier` (the teaching band), `wizard-postgen` (the forward
- * moves) and `config` at once, and two of those would otherwise open together on a
- * newborn's first forge. Priority decides, and the loser waits for the winner to be
- * closed rather than stacking beside it.
+ * surfaces: /realm carries the realm's empty invitation and its two mechanism whispers
+ * at once, and two of those would otherwise open together. Priority decides, and the
+ * loser waits for the winner to be closed rather than stacking beside it.
  *
  * ⚠ SUMMONED WHISPERS ARE NOT IN THIS BUDGET and must not be: HelpPopover's six config
  * hints open because the reader clicked "?" beside a label. Folding them in would mean a
@@ -534,9 +490,14 @@ export function deriveGuidanceNewborn(savedCount) {
   return (savedCount || 0) === 0;
 }
 
-/** A whisper by id (the topic-addressed path, e.g. HelpPopover). @param {string} id */
+/**
+ * A whisper by id (the topic-addressed path, e.g. HelpPopover). Read off the retained GUIDANCE_REGISTRY object, so its lazy
+ * consumer keeps the sentinel in its chunk now that the card of next steps, the object's former reader, is removed
+ * (tests/build/vendorPdfLazy.test.js non-vacuity).
+ * @param {string} id
+ */
 export function whisperById(id) {
-  return GUIDANCE_WHISPERS.find((w) => w.id === id) || null;
+  return GUIDANCE_REGISTRY.whispers.find((w) => w.id === id) || null;
 }
 
 /** Every registered whisper id (walker helper). */

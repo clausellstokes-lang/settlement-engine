@@ -34,12 +34,16 @@ vi.mock('../../src/lib/anonGenCounter.js', () => ({ anonAtCap: vi.fn(() => false
 vi.mock('../../src/lib/saves.js', () => ({ saves: { save: vi.fn(() => Promise.resolve()) } }));
 
 // HomeHero → a marker so the instant/Create-landing surface is identifiable.
-vi.mock('../../src/components/HomeHero.jsx', () => ({ default: () => <div>home-hero-instant</div> }));
+vi.mock('../../src/components/HomeHero.jsx', () => ({ default: ({ beside = null }) => <><div>home-hero-instant</div>{beside}</> }));
 vi.mock('../../src/components/generate/FoundingWorlds.jsx', () => ({ default: () => null }));
 
 // Post-generation dossier siblings — heavy; stub to keep the Back control (from
 // the real WizardOutputToolbar) the focus of the dossier render.
-vi.mock('../../src/components/OutputContainer', () => ({ default: () => <div>dossier-body</div> }));
+// THE WAY BACK (DRAFT ACTIONS 8, S4): the bar draws no "Back"; the bookmarks' "Change settings" calls the `draft.handleBack` Create
+// hands, only where a form stands to go back to. The stand-in draws that line from what it is handed, as the box does.
+vi.mock('../../src/components/OutputContainer', () => ({ default: ({ draft }) => (
+  <div>dossier-body{draft?.handleBack ? <button type="button" onClick={() => draft.handleBack()}>Change settings</button> : null}</div>
+) }));
 vi.mock('../../src/components/generate/PipelineReveal.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/generate/SaveToLibraryButton.jsx', () => ({ SaveToLibraryButton: () => null }));
 vi.mock('../../src/components/BuyThisDossier.jsx', () => ({ default: () => null }));
@@ -106,26 +110,25 @@ describe('GenerateWizard — Back returns to the entry origin', () => {
   beforeEach(resetStore);
   afterEach(cleanup);
 
-  it('INSTANT origin: pressing Back keeps wizardMode null (returns to the instant page)', async () => {
+  it('INSTANT origin: no way back to a form is handed (no "Back", no "Change settings"); "Start over" is the way back there', async () => {
     storeState.settlement = { name: 'Rollton', tier: 'town', population: 1200 };
     storeState.wizardMode = null;   // instant origin
-    storeState.auth = { tier: 'anon', role: 'user' }; // anon skips the unsaved-draft confirm
+    storeState.auth = { tier: 'anon', role: 'user' };
 
     await renderWizard();
-    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
-
-    // Draft dropped, but the (null) instant origin is preserved — no mode stamp.
-    expect(storeState.clearSettlement).toHaveBeenCalled();
-    expect(storeState.setWizardMode).not.toHaveBeenCalled();
+    expect(await screen.findByText(/dossier-body/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Back' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Change settings' })).toBeNull();
+    expect(storeState.clearSettlement).not.toHaveBeenCalled();
   });
 
-  it('ADVANCED origin: pressing Back keeps wizardMode "advanced" (returns to advanced config)', async () => {
+  it('ADVANCED origin: pressing "Change settings" keeps wizardMode "advanced" (returns to advanced config)', async () => {
     storeState.settlement = { name: 'Craftbury', tier: 'town', population: 1200 };
     storeState.wizardMode = 'advanced';   // advanced-config origin
     storeState.auth = { tier: 'anon', role: 'user' };
 
     await renderWizard();
-    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Change settings' }));
 
     expect(storeState.clearSettlement).toHaveBeenCalled();
     expect(storeState.setWizardMode).not.toHaveBeenCalled();
@@ -138,7 +141,8 @@ describe('GenerateWizard — Back returns to the entry origin', () => {
 
     await renderWizard();
     expect(await screen.findByText('home-hero-instant')).toBeTruthy();
-    expect(screen.getByText('Basic')).toBeTruthy();
+    // The first screen's one way to the form (SITE-PAGE CREATE FIRST 6, the owner's word of 2026-12-09).
+    expect(screen.getByText('Designer mode')).toBeTruthy();
   });
 
   it('"advanced" origin renders the advanced config surface, NOT the instant hero', async () => {
@@ -147,7 +151,7 @@ describe('GenerateWizard — Back returns to the entry origin', () => {
     storeState.auth = { tier: 'free', role: 'user' };
 
     await renderWizard();
-    expect(await screen.findByText('Forge a draft')).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Forge a settlement' })).toBeTruthy();
     expect(screen.queryByText('home-hero-instant')).toBeNull();
   });
 });

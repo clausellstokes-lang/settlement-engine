@@ -11,7 +11,9 @@
  * publishes; and the gate's own gallery answer (LaunchGatedExport `gallery`) is open.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
+import { applyButton, choose } from '../helpers/shareChoice.js';
 
 const { storeRef, published } = vi.hoisted(() => ({ storeRef: { current: {} }, published: { ids: [] } }));
 vi.mock('../../src/store/index.js', () => {
@@ -54,7 +56,9 @@ describe('the gallery export, NON-STAFF, before launch', () => {
   it('"Export to gallery" stays enabled, unskinned and unpilled, and publishes', async () => {
     storeRef.current = NON_STAFF();
     render(<ShareToGallery saveId="s1" campaignState={{ phase: 'canon', eventLog: [], locks: {} }} settlement={{ id: 's1', name: 'Stoneford', npcs: [] }} />);
-    const control = screen.getByRole('button', { name: /Export to gallery/ });
+    // SHARE MODEL, S2 (b): the export is the apply button "Share" once "Public" is chosen.
+    choose('Public');
+    const control = applyButton('Share');
     expect(control.disabled).toBe(false);
     expect(control.getAttribute('data-skin')).toBeNull();
     expect(control.getAttribute('aria-describedby')).toBeNull();

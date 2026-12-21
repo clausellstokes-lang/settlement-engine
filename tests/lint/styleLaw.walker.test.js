@@ -174,8 +174,17 @@ describe('the scanner\'s rules, EXECUTED on planted source', () => {
   });
 
   test('an allow-listed en.js key is not counted; the same words under another key are', () => {
-    const en = "export const en = { surveyorDoor: { proposed: 'The rest is up to the simulator.' }, other: { x: 'up to the simulator' } };";
+    const en = "export const en = { aboutLiving: { headerEyebrow: 'The rest is up to the simulator.' }, other: { x: 'up to the simulator' } };";
     expect(count(en, 'src/copy/en.js')).toEqual({ 'the-engine': 1 });
+  });
+
+  // RE-AIMED by THE CHAIR's word of 12:41 UTC on 2026-12-19: the town editor's warnings no longer use the word, so their allow row is gone
+  test('the town editor\'s warnings have no allow row, so the machinery\'s word is counted under every key of that file', () => {
+    const src = "export const FORCE_WARNING = Object.freeze({ forceWarningNotPlaced: 'The simulator would not place it.', forceWarningNeverPlaced: 'The simulator never places it.', forceWarningCrisis: 'The simulator would not bring it.', forceWarningGood: 'The simulator would not send it.', goodCapFull: 'the most the simulator writes', forceWarningImport: 'The simulator would not import it.', other: 'up to the simulator' });";
+    const { counts, hits } = scanSource('src/copy/townFit.js', src);
+    expect(counts).toEqual({ 'the-engine': 7 });
+    expect(hits.map((h) => h.key)).toEqual(['forceWarningNotPlaced', 'forceWarningNeverPlaced', 'forceWarningCrisis', 'forceWarningGood', 'goodCapFull', 'forceWarningImport', 'other']);
+    expect(hits.filter((h) => h.allowed)).toEqual([]);
   });
 
   test('⛔ RED: a planted literal that RAISES a count is a rise; one that only FALLS is green', () => {

@@ -12,10 +12,14 @@
  *
  * ONE interactive artifact control (owner addition W-L2/5): the §02 "Forge this
  * exact town" button replays the fixture's recorded { seed, config } through the
- * SAME store forge action as every other generation — generateSettlement() owns
- * the anon cap guard and the counting, so there is no special path and no cap
- * bypass. At-cap anons route to the create surface, where the existing at-cap
- * treatment lives. All other chips remain decorative spans (§3.8).
+ * SAME store forge action as every other generation, AS A CURATED FORK (the
+ * chair's ruling of 2026-12-14), as its sister on the Guide does
+ * (howto/ForgeExactDemo.jsx): it asks the sample fork's intent and says, from the
+ * fixture's own recorded mode, that the frozen birth rolled its priorities, so
+ * every reader, with an account or without, is handed the town the page shows.
+ * Like every sample fork it is exempt from the daily count and passes the floor,
+ * never the ceiling; a refusal is said under the button. All other chips remain
+ * decorative spans (§3.8).
  *
  * Lives in the SAME lazy chunk as LandingBelowFold (its only importer) — the
  * store/gallery/fixture imports here never touch first paint.
@@ -30,24 +34,27 @@
 // (measured: the forge button's Hammer cost +324 B against a sub-100 B margin).
 // That rule still holds for anyone tempted to add one; the icons-off gate is
 // now the first reason not to, and this cost is the second.
+import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { useState } from 'react';
 import Button from '../primitives/Button.jsx';
-import StateBadge from '../primitives/StateBadge.jsx';
-import Badge from '../primitives/Badge.jsx';
+import { tx } from '../../copy/index.js';
+// The shared StateBadge and Badge are rounded; the landing draws their words as square labels (StateLabel, below).
 import { fontFamily, radius } from '../../design/tokens.js';
 import {
-  INK, SECOND, BODY, MUTED, GOLD, GOLD_DEEP, GOLD_TXT,
-  PARCH, PARCH_100, BORDER, CARD, CARD_ALT,
-  SLATE, SLATE_BG, SLATE_DEEP, RED, RED_BG, GREEN, GREEN_BG, AMBER, AMBER_BG, AMBER_DEEP,
-  FS, SP, R, ELEV, sans, serif_,
+  INK, SECOND, BODY, GOLD, GOLD_DEEP,
+  BORDER, CARD,
+  SLATE_DEEP, RED, GREEN, AMBER, AMBER_DEEP,
+  FS, SP, sans, serif_,
 } from '../theme.js';
 import { useStore } from '../../store/index.js';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
 import { raisedHere, REFUSAL_REASONS, REFUSAL_SURFACES, refusalOf } from '../../lib/refusalReasons.js';
+import { FORK_PRIORITIES_ROLLED, GENERATION_INTENT_SAMPLE_FORK } from '../../lib/generationIntent.js';
 import { trackLandingFixtureForge } from '../../lib/landingFunnelAnalytics.js';
 import { tl } from '../../copy/landing.js';
 import { fixture } from './landingFixture.js';
 import { preferredImageExt } from '../../config/pageBackgrounds.js';
+import { SIZE_LABEL } from '../../config/tierFacts.js';
 
 const MONO = fontFamily.mono;
 export const SCENE = (name) => `url('/backgrounds/landing/${name}-1400.jpg')`;
@@ -97,51 +104,39 @@ export function realmMapPreview(ext = preferredImageExt('png')) {
   return `url('${REALM_MAP_BASE}.${ext}'), url('${REALM_MAP_PLATE}')`;
 }
 
-// Status-tint chip palette — all from tokens. `faith` reuses the app's
-// faith-event convention (semantic violet), the one §9-sanctioned violet
-// outside §03; it is NOT a second violet — it is the same violet token family.
-const CHIP = {
-  neutral:  { bg: PARCH_100, fg: BODY,        border: BORDER },
-  warning:  { bg: AMBER_BG,  fg: AMBER_DEEP,  border: AMBER },
-  success:  { bg: GREEN_BG,  fg: GREEN,       border: GREEN },
-  danger:   { bg: RED_BG,    fg: RED,         border: RED },
-  war:      { bg: RED_BG,    fg: RED,         border: RED },
-  faith:    { bg: SLATE_BG, fg: SLATE_DEEP, border: SLATE },
-  economic: { bg: PARCH_100, fg: GOLD_TXT,    border: BORDER },
-};
 const dotColor = { danger: RED, success: GREEN, gold: GOLD, warning: AMBER };
 
-export const cardStyle = { background: CARD, border: `1px solid ${BORDER}`, borderRadius: R.lg, boxShadow: ELEV[2] };
-const eyebrowGold = { fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: GOLD_DEEP };
-const monoTag = { fontFamily: MONO, fontSize: FS.xs, color: MUTED };
-// The quiet provenance stamp: how far the artifact's world was advanced. Mono, muted,
-// deliberately unshouty. §69.3: this is the PUBLIC landing page, so the raw counter
-// `week K` is forbidden — the same fact reads as an elapsed span, which is what a
-// visitor can actually use. It prints no seed (point 129: the seed is shown to no one).
-const ageTag = `${fixture.weeks} weeks in`;
+// THE SCENE'S ONE SHEET (CURES LOOK 4, (h1)(a)): these artifacts stand on their scene's sheet of paper (LandingBelowFold,
+// `.sf-home-sheet`), so none draws a card, a frame, a fill or a shadow of its own; a list's rows stand between hairlines.
+const HAIRLINE = `1px solid ${BORDER}`;
+/** A row of a list on the sheet: a hairline above it, and below the last. */
+const hairRow = (last) => ({ borderTop: HAIRLINE, ...(last ? { borderBottom: HAIRLINE } : null), padding: '10px 0' });
+const eyebrowGold = { fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: GOLD_DEEP };
+// The pale notes on the cards' paper: the house's secondary ink (#6B5340), not MUTED (step 5).
+const NOTE_INK = 'var(--oc-ink-secondary)';
+const monoTag = { fontFamily: MONO, fontSize: FS['14'], color: NOTE_INK };
+// The span is named once, in the advance card's head ("The first 12 weeks"); the quiet stamp "12 weeks in" said it
+// again and left (the strict pass, part two, row R3). No seed is printed (point 129).
+/** The sample's own size word, as the size ladder spells it ("village"): ruled lines 14 and 16 name it. */
+export const SAMPLE_SIZE_WORD = String(SIZE_LABEL[fixture.town.tier] || fixture.town.tier).toLowerCase();
 
-// A small status chip (band label). radius 4 = R.sm.
-export function Chip({ tone, children, style }) {
-  const c = CHIP[tone] || CHIP.neutral;
-  return (
-    <span style={{
-      display: 'inline-flex', alignItems: 'center',
-      fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.04em',
-      textTransform: 'uppercase', color: c.fg, background: c.bg,
-      border: `1px solid ${c.border}`, borderRadius: R.sm, padding: '1px 7px',
-      whiteSpace: 'nowrap', ...style,
-    }}>
-      {children}
-    </span>
-  );
+// A band label as WORDS (CURES LOOK 4, (h1)(d); every element drawn with it carries `data-label-words`, the mark the landing's
+// floor test reads: 12 px for a label, 14 for every other line, the chair's floor of X-8): spaced capitals at 12 px, weight 700, in the secondary ink (#6B5340), with no
+// fill and no frame. The border incident alone keeps the rubric's oxblood (#8B2E2E), its words only (`rubric`).
+export const LABEL_WORDS = {
+  fontFamily: sans, fontSize: FS.sm, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
+  color: 'var(--oc-ink-secondary)', whiteSpace: 'nowrap',
+};
+export function Chip({ rubric = false, children, style }) {
+  return <span data-label-words="" style={{ ...LABEL_WORDS, ...(rubric ? { color: 'var(--oc-rubric)' } : null), ...style }}>{children}</span>;
 }
 
 // ── The one interactive artifact control: Forge this exact town ─────────────
 // Replays fixture.forge.config + fixture.seed through the store's ONE forge
-// entry point. generateSettlement() enforces the anon daily cap and owns the
-// counting (a slot is consumed only when generation actually runs); an at-cap
-// anon is routed to the create surface where the existing at-cap/unlock
-// treatment renders — identical to the hero path, no special case.
+// entry point, as a curated fork (the chair's ruling of 2026-12-14): the lane's
+// sample fork exemptions apply (no daily count, the floor passed, the ceiling
+// held), and the frozen birth's rolled priorities are rolled again, so the
+// output is the frozen artifact or the lane's refusal, said under the button.
 function ForgeExactButton({ onNavigate }) {
   const generate = useStore(s => s.generateSettlement);
   const updateConfig = useStore(s => s.updateConfig);
@@ -176,7 +171,13 @@ function ForgeExactButton({ onNavigate }) {
       // `at` names WHERE the reader clicked (REVIEW-P F12): one store record was
       // painted by every mount on the page, so one refusal was announced twice. The
       // gate stamps this key; only this surface says what it raised.
-      const forged = await generate(fixture.seed, { at: REFUSAL_SURFACES.LANDING_ARTIFACTS });
+      // A CURATED FORK (the chair's ruling of 2026-12-14): the sample fork's intent, and the
+      // frozen birth's own recorded mode, so the replay rolls what the birth rolled.
+      const forged = await generate(fixture.seed, {
+        intent: GENERATION_INTENT_SAMPLE_FORK,
+        ...(fixture.forge.randomSliderMode === true ? { forkPriorities: FORK_PRIORITIES_ROLLED } : {}),
+        at: REFUSAL_SURFACES.LANDING_ARTIFACTS,
+      });
       // ⛔ A REFUSAL NEVER NAVIGATES. The old `finally` navigated on EVERY path, so a
       // refused or failed forge still threw the reader at /create with no settlement
       // and no reason — which is indistinguishable, from the chair, from nothing
@@ -194,8 +195,8 @@ function ForgeExactButton({ onNavigate }) {
     // The control and its refusal are ONE block: the notice renders directly beneath
     // the button the reader pressed, never on another page.
     <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: SP.sm }}>
-      <Button variant="secondary" size="sm" busy={forging} onClick={forgeExact}>
-        {tl('brief.forgeExact')}
+      <Button variant="secondary" size="sm" style={{ fontSize: FS['14'] }} busy={forging} onClick={forgeExact}>
+        {tl('brief.forgeExact', { size: SAMPLE_SIZE_WORD })}
       </Button>
       <RefusalNotice refusal={raisedHere(lastRefusal, REFUSAL_SURFACES.LANDING_ARTIFACTS) ? lastRefusal : null} />
     </span>
@@ -203,35 +204,31 @@ function ForgeExactButton({ onNavigate }) {
 }
 
 // ── 02 · Brief — the mini dossier, frozen real engine output ────────────────
+// The bar's spaced capitals (CURES LOOK 4, (h1)(b)): the size and terrain line and the population, on the dark.
+export const BAR_INK = 'var(--oc-btn-blotwash)'; // #E6DBC6
+const BAR_CAPS = { fontFamily: sans, fontSize: FS['14'], fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: BAR_INK };
 export function MiniDossierCard({ onNavigate }) {
   const tabs = tl('brief.tabs') || [];
   const town = fixture.town;
   return (
-    <div style={{ ...cardStyle, overflow: 'hidden' }}>
-      <div style={{ padding: '18px 22px 0' }}>
-        <div style={{ ...eyebrowGold, letterSpacing: '0.12em', marginBottom: 6 }}>
-          {town.eyebrow}
+    <div>
+      {/* A MINIATURE OF A SETTLEMENT'S PAGE (CURES LOOK 4, (h1)(b)): the dark name bar with its torn foot (the footer strip's
+          own wandering edge, turned under the bar: siteLate.css), the name in the lighter gold, the size and terrain line under
+          it and the population at its right in spaced capitals; no Draft label. The tabs: the chosen one a three-sided box
+          standing on the row's rule. */}
+      <div className="sf-home-mini-bar">
+        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: SP.md, flexWrap: 'wrap' }}>
+          <span className="sf-home-mini-name">{town.name}</span>
+          <span style={BAR_CAPS}>{tl('brief.population', { n: town.population })}</span>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: SP.md, flexWrap: 'wrap' }}>
-          <span style={{ fontFamily: serif_, fontSize: FS['26'], fontWeight: 600, color: INK }}>
-            {town.name}
-          </span>
-          <span style={{ display: 'inline-flex', gap: SP.sm, alignItems: 'center' }}>
-            <StateBadge kind="draft" />
-            <Badge tone="gold" size="md">{tl('brief.population', { n: town.population })}</Badge>
-          </span>
-        </div>
-        <div style={{ display: 'flex', gap: 2, marginTop: SP.md, borderBottom: `1px solid ${BORDER}` }}>
-          {tabs.map((tab, i) => (
-            <span key={tab} style={{
-              fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase',
-              color: i === 0 ? INK : MUTED, padding: '8px 12px',
-              boxShadow: i === 0 ? `inset 0 -2px 0 ${GOLD}` : 'none',
-            }}>{tab}</span>
-          ))}
-        </div>
+        <div style={BAR_CAPS}>{town.eyebrow}</div>
       </div>
-      <div style={{ padding: '16px 22px 20px' }}>
+      <div className="sf-home-mini-tabs">
+        {tabs.map((tab, i) => (
+          <span key={tab} className={i === 0 ? 'is-on' : undefined}>{tab}</span>
+        ))}
+      </div>
+      <div style={{ paddingTop: 16 }}>
         <p style={{ margin: '0 0 6px', fontFamily: serif_, fontSize: FS.lg, lineHeight: 1.6, color: BODY }}>
           {town.prose}
         </p>
@@ -240,15 +237,15 @@ export function MiniDossierCard({ onNavigate }) {
         <p className="sf-landing-prose-fade" style={{ margin: '0 0 14px', fontFamily: serif_, fontStyle: 'italic', fontSize: FS.lg, lineHeight: 1.6, color: SECOND }}>
           {town.pressure}
         </p>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
           {town.hooks.map((hook, i) => (
-            <div key={i} style={{ background: CARD_ALT, border: `1px solid ${BORDER}`, borderRadius: R.md, padding: '10px 13px' }}>
+            <div key={i} style={hairRow(i === town.hooks.length - 1)}>
+              {/* The machinery's tag beside the kind ("derived · npcs") is gone (ruled line 12). */}
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: SP.sm, marginBottom: 3 }}>
                 <span style={{
-                  fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase',
+                  fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase',
                   color: hook.tone === 'success' ? GREEN : AMBER_DEEP,
                 }}>{hook.kind}</span>
-                <span style={monoTag}>{hook.tag}</span>
               </div>
               <span style={{ fontFamily: serif_, fontSize: FS['14'], lineHeight: 1.5, color: BODY }}>
                 {hook.lead && <strong style={{ color: SECOND }}>{hook.lead}</strong>}
@@ -257,19 +254,10 @@ export function MiniDossierCard({ onNavigate }) {
             </div>
           ))}
         </div>
-        <div style={{ marginTop: SP.sm, fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: MUTED }}>
+        <div style={{ marginTop: SP.sm, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: NOTE_INK }}>
           {tl('brief.more', { n: town.hooksMore })}
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginTop: SP.md, borderTop: `1px solid ${BORDER}`, paddingTop: SP.md, flexWrap: 'wrap' }}>
-          {/* Decorative — non-interactive span styled like a secondary button (§3.8). */}
-          <span style={{
-            fontFamily: sans, fontSize: FS.xs, fontWeight: 800, color: SECOND,
-            background: CARD, border: `1px solid ${BORDER}`, borderRadius: R.lg, padding: '6px 12px',
-          }}>{tl('brief.save')}</span>
-          <span style={{ fontFamily: sans, fontSize: FS.xs, fontWeight: 700, color: MUTED }}>
-            {tl('brief.saveNote')}
-          </span>
-        </div>
+        {/* The sample's dummy "Save to Library" and its note left it (CURES LOOK 4, (h1)(c)): its real control stays. */}
         <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginTop: SP.md, flexWrap: 'wrap' }}>
           <ForgeExactButton onNavigate={onNavigate} />
         </div>
@@ -313,7 +301,7 @@ export function VoiceNarrateButton({ onNavigate }) {
     // The control and its refusal are ONE block — the notice renders directly beneath
     // the button the reader pressed, never on another page (the ForgeExactButton idiom).
     <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: SP.sm }}>
-      <Button variant="ai" onClick={narrate}>{tl('voice.cta')}</Button>
+      <Button variant="ai" style={{ fontSize: FS['14'] }} onClick={narrate}>{tl('voice.cta')}</Button>
       <RefusalNotice
         refusal={refusal}
         actions={(
@@ -328,32 +316,30 @@ export function VoiceNarrateButton({ onNavigate }) {
 
 // ── 03 · Voice — RAW receipts + stock-narrated card ──────────────────────────
 export function VoiceCards() {
-  const receipts = fixture.voice.receipts || [];
+  // The left card prints the three facts in plain words (ruled line 19); each is one of fixture.voice.receipts.
+  const facts = tl('voice.asForged') || [];
   return (
-    <div style={{
-      maxWidth: 960, margin: `${SP.xl}px auto 0`, display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 18, alignItems: 'stretch',
-    }}>
-      {/* RAW — real trace receipts from the fixture generation. */}
-      <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: R.lg, boxShadow: ELEV[1], padding: '18px 20px', display: 'flex', flexDirection: 'column' }}>
+    // THE TWO TEXTS SIDE BY SIDE ON THE PAPER, A HAIRLINE BETWEEN THEM (CURES LOOK 4, (h1)(e)): `.sf-home-voice`, siteLate.css.
+    <div className="sf-home-voice" style={{ maxWidth: 960, margin: `${SP.xl}px auto 0` }}>
+      {/* AS FORGED: the fixture's own facts, in plain words. One label ("As forged"), ruled line 18. */}
+      <div style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.sm, marginBottom: SP.md }}>
-          <StateBadge kind="raw" />
-          <span style={monoTag}>{tl('voice.rawTag')}</span>
+          <span data-label-words="" style={LABEL_WORDS}>{tl('voice.rawTag')}</span>
         </div>
-        <div style={{ fontFamily: MONO, fontSize: FS['12.5'], lineHeight: 1.75, color: BODY, flex: 1 }}>
-          {receipts.map((r) => <div key={r.label}>{r.label}: {r.text}</div>)}
+        <div style={{ fontFamily: MONO, fontSize: FS['14'], lineHeight: 1.75, color: BODY, flex: 1 }}>
+          {facts.map((line) => <div key={line}>{line}</div>)}
         </div>
       </div>
-      {/* NARRATED — the one violet border on the page (§3.2/§7). Stock prose,
-          owner-sanctioned, grounded exclusively in the receipts at left. */}
-      <div style={{ background: CARD, border: '1px solid rgba(123,79,207,0.35)', borderRadius: R.lg, boxShadow: ELEV[1], padding: '18px 20px' }}>
+      {/* NARRATED: stock prose, owner-sanctioned, grounded exclusively in the receipts at left. On the sheet, no frame
+          (its violet border left with the cards, CURES LOOK 4 (h1)(a)). */}
+      <div style={{ padding: '18px 20px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.sm, marginBottom: SP.md }}>
-          <StateBadge kind="narrated" />
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: MONO, fontSize: FS.xs, color: SLATE_DEEP }}>
+          <StateLabel kind="narrated" />
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: MONO, fontSize: FS['14'], color: SLATE_DEEP }}>
             {tl('voice.credit')}
           </span>
         </div>
-        <p style={{ margin: 0, fontFamily: serif_, fontStyle: 'italic', fontSize: FS['16'], lineHeight: 1.7, color: BODY }}>
+        <p style={{ margin: 0, fontFamily: serif_, fontStyle: 'italic', fontSize: FS.lg, lineHeight: 1.7, color: BODY }}>
           {fixture.voice.narrated}
         </p>
       </div>
@@ -396,7 +382,7 @@ export function AdvanceTimeCard() {
     else chapters.push({ season: entry.season, entries: [entry] });
   }
   return (
-    <div style={{ ...cardStyle, padding: '20px 22px' }}>
+    <div>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: SP.sm, marginBottom: SP.md }}>
         <span style={eyebrowGold}>{tl('realm.whyTraceTitle', { week: fixture.weeks })}</span>
         <span style={monoTag}>{chapters[0]?.season}</span>
@@ -405,15 +391,15 @@ export function AdvanceTimeCard() {
         {chapters.map((chapter, ci) => (
           <div key={chapter.season + ci} style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
             {chapters.length > 1 && (
-              <span style={{ ...eyebrowGold, color: MUTED, letterSpacing: '0.08em' }}>{chapter.season}</span>
+              <span style={{ ...eyebrowGold, color: NOTE_INK, letterSpacing: '0.08em' }}>{chapter.season}</span>
             )}
             {chapter.entries.map((entry) => (
               <div key={entry.week + entry.headline} style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
-                  <Chip tone="neutral">{entry.week}</Chip>
-                  <span style={{ fontFamily: sans, fontSize: FS['12.5'], fontWeight: 800, color: SECOND }}>{entry.headline}</span>
+                  <Chip>{entry.week}</Chip>
+                  <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: SECOND }}>{entry.headline}</span>
                 </div>
-                <span style={{ fontFamily: serif_, fontSize: FS['14.5'], lineHeight: 1.5, color: BODY }}>
+                <span style={{ fontFamily: serif_, fontSize: FS.lg, lineHeight: 1.5, color: BODY }}>
                   {entry.text}
                 </span>
               </div>
@@ -422,8 +408,7 @@ export function AdvanceTimeCard() {
         ))}
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: SP.sm, flexWrap: 'wrap', borderTop: `1px solid ${BORDER}`, marginTop: SP.lg, paddingTop: SP.md }}>
-        <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: MUTED }}>{tl('realm.derivedLine')}</span>
-        <span style={monoTag}>{ageTag}</span>
+        <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: NOTE_INK }}>{tl('realm.derivedLine')}</span>
       </div>
     </div>
   );
@@ -446,7 +431,7 @@ export function RealmMapCard() {
   const fallbackPos = [{ top: '52%', left: '38%' }, { top: '22%', left: '60%' }, { top: '70%', left: '64%' }];
   return (
     <div style={{
-      ...cardStyle, maxWidth: 1080, margin: `${SP.xl + SP.md}px auto 0`, overflow: 'hidden',
+      maxWidth: 1080, margin: `${SP.xl + SP.md}px auto 0`, overflow: 'hidden',
       display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
     }}>
       {/* Map half */}
@@ -454,21 +439,14 @@ export function RealmMapCard() {
         position: 'relative', minHeight: 320, overflow: 'hidden',
         backgroundImage: realmMapPreview(), backgroundSize: 'cover', backgroundPosition: 'center',
       }}>
-        <div style={{
-          position: 'absolute', top: 14, left: 14, background: 'rgba(255,251,245,0.94)',
-          border: `1px solid ${BORDER}`, borderRadius: R.lg, padding: '12px 16px', boxShadow: ELEV[2],
-        }}>
-          <div style={{ fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: MUTED, marginBottom: 2 }}>
+        <div style={{ position: 'absolute', top: 14, left: 14, padding: '12px 16px' }}>
+          <div data-label-words="" style={{ ...LABEL_WORDS, marginBottom: 2 }}>
             {tl('realm.clockLabel')}
           </div>
-          <div style={{ fontFamily: serif_, fontSize: FS['22'], fontWeight: 600, color: INK, marginBottom: SP.sm }}>
+          {/* Its dummy "Advance time" left it (CURES LOOK 4, (h1)(c)). */}
+          <div style={{ fontFamily: serif_, fontSize: FS['22'], fontWeight: 600, color: INK }}>
             {tl('realm.clockValue', { week: fixture.weeks })}
           </div>
-          {/* Decorative — non-interactive span styled like a small primary button (§3.8). */}
-          <span style={{
-            display: 'inline-flex', alignItems: 'center', fontFamily: sans, fontSize: FS.xs, fontWeight: 800,
-            color: CARD, background: GOLD, border: `1px solid ${GOLD}`, borderRadius: R.lg, padding: '5px 12px',
-          }}>{tl('realm.clockCta')}</span>
         </div>
         <div style={{
           position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)',
@@ -483,22 +461,24 @@ export function RealmMapCard() {
                 <span style={{
                   position: 'absolute', left: 0, top: 0, transform: 'translate(-50%, -50%)', boxSizing: 'border-box',
                   width: 10, height: 10, borderRadius: radius.button, background: dotColor[pin.dotTone] || GOLD,
-                  border: `2px solid ${CARD}`, boxShadow: ELEV[1],
+                  border: `2px solid ${CARD}`,
                 }} />
                 {showLabel && (
                   <span data-realm-pin-label="" style={{
                     position: 'absolute', top: 8, left: 0, transform: 'translateX(-50%)',
-                    fontFamily: sans, fontSize: FS.xs, fontWeight: 800, color: INK,
-                    background: 'rgba(255,251,245,0.92)', borderRadius: R.sm, padding: '1px 7px',
-                    boxShadow: ELEV[1], whiteSpace: 'nowrap',
+                    fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: INK,
+                    background: CARD, padding: '1px 7px',
+                    whiteSpace: 'nowrap',
                   }}>{pin.name}</span>
                 )}
                 {pin.tag && (
                   <span style={{
                     position: 'absolute', bottom: 8, ...tagAnchor,
-                    fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase',
-                    color: PARCH, background: pin.tagTone === 'danger' ? RED : AMBER,
-                    borderRadius: R.sm, padding: '1px 7px', boxShadow: ELEV[1], whiteSpace: 'nowrap',
+                    // Words, no fill (CURES LOOK 4, (h1)(d)): the border incident's oxblood at 14 px, weight 800, so it reads on
+                    // the map's pale ground.
+                    fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase',
+                    color: pin.tagTone === 'danger' ? 'var(--oc-rubric)' : AMBER_DEEP,
+                    whiteSpace: 'nowrap',
                   }}>{pin.tag}</span>
                 )}
               </div>
@@ -510,7 +490,6 @@ export function RealmMapCard() {
       <div style={{ padding: '20px 22px', borderLeft: `1px solid ${BORDER}` }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: SP.sm, marginBottom: SP.md }}>
           <span style={{ fontFamily: serif_, fontSize: FS['18'], fontWeight: 600, color: INK }}>{tl('realm.chronicleTitle')}</span>
-          <span style={monoTag}>{tl('realm.chronicleTag')}</span>
         </div>
         {/* ⛔ THE TWO CARDS NOW SAY DIFFERENT THINGS, AND THE READER IS TOLD WHICH.
             Since ODQ §934.30 item 4 the advance-time card carries the TOWN'S own
@@ -518,24 +497,25 @@ export function RealmMapCard() {
             a line naming that, two lists of engine sentences side by side read as
             one list printed twice, which is the defect shape the 09-18 walk kept
             finding. Approved in the copy draft (owner, 2026-09-19). */}
-        <p style={{ margin: `0 0 ${SP.md}px`, fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: MUTED, lineHeight: 1.5 }}>
+        <p style={{ margin: `0 0 ${SP.md}px`, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: NOTE_INK, lineHeight: 1.5 }}>
           {tl('realm.regionLine')}
         </p>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
           {chronicle.map((entry, i) => (
-            <div key={i} style={{ background: CARD_ALT, border: `1px solid ${BORDER}`, borderRadius: R.md, padding: '10px 13px' }}>
+            <div key={i} style={hairRow(i === chronicle.length - 1)}>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, marginBottom: 3 }}>
-                <Chip tone={entry.tone} style={{ borderColor: 'transparent' }}>{entry.kind}</Chip>
-                <span style={{ fontFamily: sans, fontSize: FS.xs, fontWeight: 700, color: MUTED }}>{entry.week}</span>
+                <Chip>{entry.kind}</Chip>
+                <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: NOTE_INK }}>{entry.week}</span>
               </div>
-              <span style={{ fontFamily: serif_, fontSize: FS['14.5'], lineHeight: 1.5, color: BODY }}>{entry.text}</span>
+              <span style={{ fontFamily: serif_, fontSize: FS.lg, lineHeight: 1.5, color: BODY }}>{entry.text}</span>
             </div>
           ))}
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: SP.md, borderTop: `1px solid ${BORDER}`, paddingTop: SP.md }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: SP.md, paddingTop: SP.md }}>
           {relationships.map((rel, i) => (
-            <Chip key={i} tone={rel.tone} style={{ borderRadius: radius.button, padding: '3px 10px' }}>
-              {rel.from} {rel.tone === 'danger' ? '⤬' : '⇆'} {rel.to} · {rel.type}
+            <Chip key={i} rubric={rel.tone === 'danger'} style={{ whiteSpace: 'normal' }}>
+              {/* Words, not arrow signs (no icon that is not a logo; the strict pass, part two, row R4). */}
+              {rel.from} and {rel.to} · {rel.type}
             </Chip>
           ))}
         </div>
@@ -594,3 +574,15 @@ const TAG_LEFTWARD = Object.freeze({ right: -10 });
 // settlement-map lens plates and their flip control — is REMOVED with the rest of
 // the legacy settlement map. The realm-map preview (realmMapPreview above) is a
 // DIFFERENT surface and stays.
+
+// The journey's labels were square plates (site-page landing step 3); on the sheet they are words (CURES LOOK 4, (h1)(e)).
+// The word names the state; its ink is the label's own (no second channel: the look's law, T-42 point 4 (b)).
+// No hover note and no second spoken name: the shared notes said the word again in the machinery's terms
+// ("Narrative refinement layer is present."), so the label is its word alone (the strict pass, part two, row S1).
+function StateLabel({ kind }) {
+  const label = tx('state.badges')?.[kind] || kind;
+  return (
+    // Words in spaced capitals on the sheet, no plate (CURES LOOK 4, (h1)(e)).
+    <span role="status" data-label-words="" style={LABEL_WORDS}>{label}</span>
+  );
+}

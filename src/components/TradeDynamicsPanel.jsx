@@ -6,6 +6,7 @@ import {GOODS_MODIFIERS_BY_TIER} from '../data/tradeGoodsData';
 import {TIER_ORDER} from '../generators/helpers';
 import { useFoldState } from './generate/foldState.js';
 import { wordsOf, everyWord } from './generate/searchWords.js';
+import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): the card prints the British word; the toggle's key and the filter keep the stored name (the filter finds both)
 
 // ON THE SHEET (SITE-PAGE CREATE I, 2026-12-09, section (e)): the panel's one caller is Create Advanced's "Trade
 // Dynamics" fold, so it is drawn by Create's own stylesheet (src/styles/createForms.css, `cr-good*` and `cr-goods*`
@@ -13,7 +14,7 @@ import { wordsOf, everyWord } from './generate/searchWords.js';
 // good's state is told by more than colour, with no new pressed state: forced, its word and the row set heavy;
 // excluded, its word and the name struck through (as today); allowed, its word, plain. Every word as before.
 const CAT_LABELS = {
-  agricultural: 'Agricultural', raw_materials: 'Raw Material', manufactured: 'Manufactured',
+  agricultural: 'Agricultural', raw_materials: 'Raw material', manufactured: 'Manufactured',
   luxury: 'Luxury', services: 'Service', food_processed: 'Processed',
 };
 
@@ -46,14 +47,14 @@ function GoodCard({ good, state, onCycle }) {
   const isForced    = force && !forceExclude;
   const isExcluded  = forceExclude;
 
-  const labelText  = isForced ? ' Forced' : isExcluded ? '✕ Excluded' : '○ Allow';
+  const labelText  = isForced ? '◆ Forced' : isExcluded ? '✕ Excluded' : '○ Allow';
   const cls = isForced ? 'cr-good cr-good--forced' : isExcluded ? 'cr-good cr-good--excluded' : 'cr-good';
 
   return (
     <div onClick={onCycle} role="button" tabIndex={0} onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); onCycle(); } }} className={cls}>
       <div className="cr-good-main">
         <div className="cr-good-line">
-          <span className="cr-good-name">{good.name}</span>
+          <span className="cr-good-name">{goodNamePrinted(good.name)}</span>
           {cat && <span className="cr-good-cat">{cat}</span>}
           {good.requiredInstitution && <span className="cr-good-needs">needs {good.requiredInstitution}</span>}
         </div>
@@ -76,7 +77,7 @@ function SectionHeader({ label, forced, allowed, _total, isOpen, onToggle }) {
         <span>{allowed} allowed</span>
         <span className="cr-goods-strong">{forced} forced</span>
       </>}
-      <span>{isOpen ? '▲' : '▼'}</span>
+      <span>{isOpen ? '▾' : '▴'}</span>
     </button>
   );
 }
@@ -99,7 +100,7 @@ export function goodsOfTier(tier) {
 export function goodsMatching(goods, search) {
   const words = wordsOf(search);
   return search
-    ? goods.filter(g => everyWord(words, [g.name, g.desc, g.category]))
+    ? goods.filter(g => everyWord(words, [g.name, goodNamePrinted(g.name), g.desc, g.category]))
     : goods;
 }
 
@@ -237,7 +238,7 @@ function GoodsPanel({ query = '' } = {}) {
         tier={tier}
       />
 
-      <SectionHeader label="Export Goods" forced={forcedCount} allowed={allowedCount+forcedCount} total={goods.length} isOpen={exportOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,export:!exportOpen})) : setShowExport(v=>!v))}/>
+      <SectionHeader label="Exports" forced={forcedCount} allowed={allowedCount+forcedCount} total={goods.length} isOpen={exportOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,export:!exportOpen})) : setShowExport(v=>!v))}/>
       {exportOpen && (
         <div className="cr-goods-list">
           {sorted.length===0 && search
@@ -247,7 +248,7 @@ function GoodsPanel({ query = '' } = {}) {
         </div>
       )}
 
-      <SectionHeader label="Import Goods" forced={0} allowed={allowedCount+forcedCount} total={goods.length} isOpen={importOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,import:!importOpen})) : setShowImport(v=>!v))}/>
+      <SectionHeader label="Imports" forced={0} allowed={allowedCount+forcedCount} total={goods.length} isOpen={importOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,import:!importOpen})) : setShowImport(v=>!v))}/>
       {importOpen && (
         <div className="cr-goods-list">
           {sorted.length===0 && search

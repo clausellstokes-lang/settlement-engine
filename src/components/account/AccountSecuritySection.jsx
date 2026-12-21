@@ -21,11 +21,10 @@ import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import {
-  INK, MUTED, SECOND, BODY, BORDER, sans, SP, FS, swatch } from '../theme.js';
+  INK, SECOND, BODY, BORDER, sans, SP, FS, swatch } from '../theme.js';
 import Section from './AccountSection.jsx';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
-const PROVIDER_LABELS = { google: 'Google', discord: 'Discord', email: 'Email & password' };
+const PROVIDER_LABELS = { google: 'Google', discord: 'Discord', email: 'Email and password' };
 const LINKABLE = [
   { provider: 'google', label: 'Google' },
   { provider: 'discord', label: 'Discord' },
@@ -45,14 +44,14 @@ function formatSignedInAt(iso) {
 function fieldStyle() {
   return {
     padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`,
-    fontSize: FS.sm, fontFamily: sans, color: INK,
+    fontSize: FS['14'], fontFamily: sans, color: INK,
     boxSizing: 'border-box', width: '100%',
   };
 }
 
 function ErrorBanner({ children }) {
   return (
-    <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.dangerBg, border: '1px solid #e8b0b0', fontSize: FS.sm, color: swatch.danger }}>
+    <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.dangerBg, border: '1px solid #e8b0b0', fontSize: FS['14'], color: swatch.danger }}>
       {children}
     </div>
   );
@@ -60,7 +59,7 @@ function ErrorBanner({ children }) {
 
 function OkBanner({ children }) {
   return (
-    <div style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.successBg, border: '1px solid #b0d8b0', fontSize: FS.sm, color: swatch.success }}>
+    <div style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.successBg, border: '1px solid #b0d8b0', fontSize: FS['14'], color: swatch.success }}>
       {children}
     </div>
   );
@@ -71,7 +70,6 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
   // everywhere) and the linked-accounts rows have no wrap fallback, so a narrow
   // phone squeezes the copy against the button. `actionRow` stacks the action
   // below the text on mobile; desktop keeps the single centred row byte-identical.
-  const mobile = useIsMobile();
   const isMobile = useIsMobile();
   const actionRow = {
     display: 'flex',
@@ -152,7 +150,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
       setPwOpen(false);
     } catch (e) {
       // Generic by construction — the service already sanitized this.
-      setPwError(e?.message || 'Could not update your password. Please try again.');
+      setPwError(e?.message || 'Your password was not changed. Try again.');
     } finally {
       setPwBusy(false);
     }
@@ -169,7 +167,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
       // Anti-enumeration doesn't apply here: the user is authenticated and the
       // address is their own, so a failure is a genuine one (network, outage,
       // rate limit). Surface it with a retry cue rather than a false "sent".
-      setResetError(e?.message || 'Could not send the reset email. Please try again.');
+      setResetError(e?.message || 'The reset link was not sent. Try again.');
     } finally {
       setResetBusy(false);
     }
@@ -186,7 +184,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
       const list = await authService.getIdentities();
       setIdentities(Array.isArray(list) ? list : []);
     } catch (e) {
-      setIdentityError(e?.message || 'Could not link this provider.');
+      setIdentityError(e?.message || 'This sign-in method was not linked. Try again.');
     } finally {
       setIdentityBusy(null);
     }
@@ -200,7 +198,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
       const list = await authService.getIdentities();
       setIdentities(Array.isArray(list) ? list : []);
     } catch (e) {
-      setIdentityError(e?.message || 'Could not unlink this provider.');
+      setIdentityError(e?.message || 'This sign-in method was not unlinked. Try again.');
     } finally {
       setIdentityBusy(null);
     }
@@ -220,15 +218,15 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
   const onlyOneIdentity = (identities || []).length <= 1;
 
   return (
-    <Section title="Login and security">
+    <Section title="Security">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl }}>
 
         {/* ── Password ──────────────────────────────────────────────────── */}
         <div>
-          <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>
+          <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
             Password
           </div>
-          {pwDone && <div style={{ marginTop: SP.sm }}><OkBanner>Your password has been updated.</OkBanner></div>}
+          {pwDone && <div style={{ marginTop: SP.sm }}><OkBanner>Password changed.</OkBanner></div>}
           {resetError && <div style={{ marginTop: SP.sm }}><ErrorBanner>{resetError}</ErrorBanner></div>}
           {!pwOpen ? (
             <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', marginTop: SP.sm }}>
@@ -236,7 +234,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                 Change password
               </Button>
               <Button variant="ghost" size="md" busy={resetBusy} onClick={handleResetEmail}>
-                {resetSent ? 'Reset email sent' : 'Reset via email instead'}
+                {resetSent ? 'Reset link sent' : 'Email me a reset link'}
               </Button>
             </div>
           ) : (
@@ -259,14 +257,11 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
               />
               <div style={{ display: 'flex', gap: SP.sm }}>
                 <Button variant="primary" size="md" busy={pwBusy} onClick={handleChangePassword}>
-                  Update password
+                  Save password
                 </Button>
                 <Button variant="ghost" size="md" disabled={pwBusy} onClick={() => { setPwOpen(false); setPwError(null); setCurrentPw(''); setNewPw(''); setConfirmPw(''); }}>
                   Cancel
                 </Button>
-              </div>
-              <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>
-                Your current password is checked before it is changed.
               </div>
             </div>
           )}
@@ -274,16 +269,16 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
 
         {/* ── Linked accounts ───────────────────────────────────────────── */}
         <div>
-          <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>
-            Linked accounts
+          <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
+            Sign-in methods
           </div>
-          <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
-            Sign in with any connected provider. You must keep at least one method connected.
+          <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
+            Keep at least one sign-in method linked.
           </p>
           {identityError && <div style={{ marginBottom: SP.sm }}><ErrorBanner>{identityError}</ErrorBanner></div>}
 
           {identities === null ? (
-            <div style={{ fontSize: FS.sm, color: BODY }}>Loading…</div>
+            <div style={{ fontSize: FS['14'], color: BODY }}>Loading…</div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
               {LINKABLE.map(({ provider, label }) => {
@@ -291,32 +286,31 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                 const busy = identityBusy === provider;
                 return (
                   <div key={provider} style={{ display: 'flex', alignItems: 'center', gap: SP.md, padding: `${SP.xs}px 0`, flexWrap: isMobile ? 'wrap' : 'nowrap' }}>
-                    <span style={{ flex: isMobile ? '1 1 100%' : 1, fontSize: FS.sm, color: INK, fontWeight: 600 }}>{label}</span>
+                    <span style={{ flex: isMobile ? '1 1 100%' : 1, fontSize: FS['14'], color: INK, fontWeight: 600 }}>{label}</span>
                     {linked ? (
                       <>
-                        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: swatch.success, fontWeight: 700 }}>
-                          Connected
+                        <span style={{ fontSize: FS['14'], color: swatch.success, fontWeight: 700 }}>
+                          Linked
                         </span>
                         <Button
                           variant="ghost" size="md" busy={busy}
                           disabled={onlyOneIdentity}
-                          title={onlyOneIdentity ? 'You must keep at least one method connected' : undefined}
-                                  onClick={() => handleUnlink(linked)}
+                          onClick={() => handleUnlink(linked)}
                         >
-                          Unlink
+                          Unlink {label}
                         </Button>
                       </>
                     ) : (
                       <Button variant="secondary" size="md" busy={busy} onClick={() => handleLink(provider)}>
-                        Link
+                        Link {label}
                       </Button>
                     )}
                   </div>
                 );
               })}
               {connectedProviders.has('email') && (
-                <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, marginTop: SP.xs }}>
-                  {PROVIDER_LABELS.email} is connected. You can also ask the sign-in screen to email you a sign-in link.
+                <div style={{ fontSize: FS['14'], color: BODY, marginTop: SP.xs }}>
+                  {PROVIDER_LABELS.email} is linked.
                 </div>
               )}
             </div>
@@ -329,16 +323,15 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
         <div>
           <div style={actionRow}>
             <div style={{ flex: 1 }}>
-              <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>Active session</div>
-              <div style={{ fontSize: FS.sm, color: INK, marginTop: 2, lineHeight: 1.45 }}>
+              <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>Active session</div>
+              <div style={{ fontSize: FS['14'], color: INK, marginTop: 2, lineHeight: 1.45 }}>
                 {activeSession?.deviceLabel || deviceFallback || 'This device'}
                 {formatSignedInAt(activeSession?.signedInAt)
                   ? <span style={{ color: BODY }}> · signed in {formatSignedInAt(activeSession?.signedInAt)}</span>
                   : null}
               </div>
-              <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, marginTop: 2, lineHeight: 1.45 }}>
-                Your account allows one active session at a time. Signing in on another device
-                signs this one out. If you lose a device, press Sign out everywhere.
+              <div style={{ fontSize: FS['14'], color: BODY, marginTop: 2, lineHeight: 1.45 }}>
+                One device at a time: signing in on another signs this one out.
               </div>
             </div>
             <Button variant="secondary" size="md" busy={globalBusy} onClick={handleSignOutEverywhere}>
@@ -347,7 +340,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
           </div>
         </div>
 
-        <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans }}>
+        <div style={{ fontSize: FS['14'], color: BODY, fontFamily: sans }}>
           Signed in as <span style={{ color: SECOND, fontWeight: 700 }}>{auth.user?.email}</span>.
         </div>
       </div>

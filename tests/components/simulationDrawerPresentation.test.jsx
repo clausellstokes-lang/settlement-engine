@@ -17,16 +17,14 @@ import SimulationDrawer from '../../src/components/dossier/SimulationDrawer.jsx'
 afterEach(cleanup);
 
 describe('Simulation drawer — reader language', () => {
-  it('explains replayability without implementation jargon or a stale stage count', () => {
+  it('names the drawer plainly, with no replay claim, no instruction and no implementation jargon (rows D1 to D3)', () => {
     render(<SimulationDrawer />);
-    const trigger = screen.getByRole('button', { name: 'How this was simulated' });
-    expect(trigger.getAttribute('title'))
-      .toBe('See the stages and decisions that built this settlement');
+    const trigger = screen.getByRole('button', { name: 'How it was made' });
+    expect(trigger.getAttribute('title')).toBe('How it was made');
 
     fireEvent.click(trigger);
-    const dialog = screen.getByRole('dialog');
-    expect(dialog.textContent).toMatch(/same choices and seed rebuild the same settlement/i);
-    expect(dialog.textContent).toMatch(/Open a stage to see what it decided and why/i);
-    expect(dialog.textContent).not.toMatch(/pure-functional|deterministic|fourteen|seventeen/i);
+    const dialog = screen.getByRole('dialog', { name: 'How it was made' });
+    expect(dialog.textContent).not.toMatch(/same choices|rebuild|Open a stage|decided and why/i);
+    expect(dialog.textContent).not.toMatch(/simulat|pure-functional|deterministic|fourteen|seventeen/i);
   });
 });

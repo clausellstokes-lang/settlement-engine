@@ -86,10 +86,12 @@ function GlossaryCard({ open, entry, onClose }) {
           <IconButton glyph="×" label="Close" tone="ghost" size="sm" onClick={onClose} />
         </header>
         <div style={{ padding: SP.lg, display: 'grid', gap: SP.md }}>
-          <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.5 }}>
+          {/* THE FLOORS (FIXES 1, rows i-44 and i-43; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the
+              sentence and the link at 14 px, and the link's ink to the house's #6B5340. */}
+          <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: FS['14'], lineHeight: 1.5 }}>
             {entry.definition}
           </p>
-          <a href={href} style={{ fontSize: FS.sm, color: GOLD, fontFamily: sans, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+          <a href={href} style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans, textDecoration: 'underline', textUnderlineOffset: 3 }}>
             Read more in the Compendium
           </a>
         </div>
@@ -124,7 +126,7 @@ export default function SurveyorGlossary({ id, children, style }) {
         onKeyDown={onKeyDown}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={`What is “${entry.term}”?`}
+        aria-label={`${typeof label === 'string' ? label : entry.term}, what is “${entry.term}”?`}
         style={{
           display: 'inline', minHeight: 0, padding: 0, border: 'none', background: 'transparent',
           color: 'inherit', fontFamily: 'inherit', fontSize: 'inherit', fontWeight: 'inherit',
@@ -134,7 +136,9 @@ export default function SurveyorGlossary({ id, children, style }) {
         }}
       >
         {label}
-        <span aria-hidden="true" style={{ fontSize: '0.72em', color: GOLD, verticalAlign: 'super', marginLeft: 2, fontWeight: 800 }}>?</span>
+        {/* THE MARK AT THE LABEL FLOOR (CURES LOOK B 3, the chair's order of 17:58 UTC on 2026-12-16): 0.72 of its word, never
+            under 12 px (beside a 12 px word, as the Library's health word at a phone, it stood at 8.6 px). */}
+        <span aria-hidden="true" style={{ fontSize: 'max(0.72em, 12px)', color: GOLD, verticalAlign: 'super', marginLeft: 2, fontWeight: 800 }}>?</span>
       </Button>
       <GlossaryCard open={open} entry={entry} onClose={() => setOpen(false)} />
     </>

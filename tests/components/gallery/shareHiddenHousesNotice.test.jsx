@@ -38,7 +38,7 @@ vi.mock('../../../src/lib/mapThumb.js', () => ({
   captureCampaignThumb: vi.fn(async () => null),
 }));
 
-const PARTY = 'Players who open this link do not see the houses the town hides by default, such as criminal houses.';
+const PARTY = 'Players who open this link do not see what the settlement hides by default, such as criminal institutions.';
 const CAMPAIGN = 'Visitors who open a settlement on the shared map do not see the houses it hides by default, such as criminal houses.';
 const UNPUBLISHED = 'Anyone who opens the shared map can open the public page of every settlement on it, including ones you have not published.';
 const has = (sentence) => document.body.textContent.replace(/\s+/g, ' ').includes(sentence);
@@ -53,13 +53,13 @@ async function share(props) {
 describe('the party link bar', () => {
   test('the unlisted state says the houses hidden by default are not shown', async () => {
     await share({ isPublic: false, visibility: 'unlisted', unlistedSlug: 'party-slug' });
-    expect(screen.getByRole('button', { name: /copy party link/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^copy link$/i })).toBeTruthy();
     expect(has(PARTY)).toBe(true);
   });
 
   test('the public state and the unshared state do not', async () => {
     await share({ isPublic: true, publicSlug: 'rivermouth' });
-    expect(screen.getByRole('button', { name: /^manage gallery$/i })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: 'Public' }).checked).toBe(true); // SHARE MODEL: the chosen way is the state
     expect(has(PARTY)).toBe(false);
     cleanup();
     await share({ isPublic: false });

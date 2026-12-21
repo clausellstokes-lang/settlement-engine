@@ -108,7 +108,7 @@ export function previewImportReconciliation(session) {
     return {
       ok: false,
       code: 'application_already_started',
-      error: 'This reconciliation has application receipts and cannot be re-planned.',
+      error: 'These changes were applied already.',
       value: current,
     };
   }
@@ -117,9 +117,9 @@ export function previewImportReconciliation(session) {
     return {
       ok: false,
       code: 'decisions_incomplete',
-      error: `${decisions.undecided} settlement proposal${
+      error: `${decisions.undecided} settlement${
         decisions.undecided === 1 ? ' still needs' : 's still need'
-      } a decision.`,
+      } a choice.`,
       pendingProposalIds: current.proposals
         .filter(proposal => !proposal.decision)
         .map(proposal => proposal.proposalId),
@@ -310,7 +310,7 @@ export async function applyImportReconciliation(session, options = {}) {
     return {
       ok: false,
       code: 'preview_required',
-      error: 'Preview this reconciliation before applying it.',
+      error: 'Preview the changes before applying them.',
       value: current,
     };
   }
@@ -318,7 +318,7 @@ export async function applyImportReconciliation(session, options = {}) {
     return {
       ok: false,
       code: 'command_adapter_unavailable',
-      error: 'No reconciliation command adapter is available; no changes were applied.',
+      error: 'These changes cannot be applied. Nothing was changed.',
       value: current,
     };
   }
@@ -327,7 +327,7 @@ export async function applyImportReconciliation(session, options = {}) {
     return {
       ok: false,
       code: 'prior_receipt_invalid',
-      error: 'The supplied recovery receipt is malformed.',
+      error: 'The saved choices could not be read.',
       value: current,
     };
   }
@@ -344,7 +344,7 @@ export async function applyImportReconciliation(session, options = {}) {
     return {
       ok: false,
       code: 'prior_receipt_mismatch',
-      error: 'The supplied recovery receipt belongs to a different import session.',
+      error: 'The saved choices are from another import.',
       value: current,
     };
   }
@@ -358,7 +358,7 @@ export async function applyImportReconciliation(session, options = {}) {
       return {
         ok: false,
         code: 'prior_receipt_invalid',
-        error: 'The supplied recovery receipt is malformed.',
+        error: 'The saved choices could not be read.',
         value: current,
       };
     }

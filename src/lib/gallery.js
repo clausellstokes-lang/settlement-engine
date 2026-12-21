@@ -23,6 +23,8 @@ import { REACTION_KEYS } from '../data/galleryReactionVocab.js';
 import { AGE_BAND_IDS } from '../domain/ageBands.js';
 import { resolveSettlementTerrain, terrainOrNull } from '../domain/resolveTerrain.js';
 import { clampAliveness } from './galleryAliveness.js';
+import { listedMakerFrom } from './avatarUpload.js';
+import { fetchGalleryCommentPage } from './galleryCommentReplies.js';
 
 const LIST_PAGE_SIZE = 24;
 const DEFAULT_SORT = 'relevant';
@@ -32,15 +34,14 @@ export const GALLERY_SORT_OPTIONS = Object.freeze([
   // GALLERY-2 phase 2 (migration 148): the publish-time aliveness snapshot —
   // worlds with the most lived simulation first; un-stamped shares fall back
   // to relevance order (server-side nulls-last).
-  ['most_alive', 'Most alive'],
-  ['top_voted', 'Top voted'],
+  ['top_voted', 'Most liked'],
   ['most_viewed', 'Most viewed'],
-  ['most_commented', 'Most discussed'],
+  ['most_commented', 'Most commented'],
   ['newest', 'Newest'],
   ['recently_updated', 'Recently updated'],
   ['population_desc', 'Population: high to low'],
   ['population_asc', 'Population: low to high'],
-  ['name_asc', 'A-Z'],
+  ['name_asc', 'Name: A to Z'],
 ]);
 
 // IN-list facets the public feed accepts. governmentType + stability were
@@ -436,7 +437,7 @@ export async function setFeatured(settlementId, featured, sortOrder = null) {
 // existing consumer keeps importing from gallery.js.
 export {
   fetchFeaturedMaps, setFeaturedMap,
-  shareSettlementUnlisted, rotateSettlementUnlistedSlug, revokeSettlementUnlisted,
+  shareSettlementUnlisted, rotateSettlementUnlistedSlug, revokeSettlementUnlisted, stopSharingSettlement,
   fetchMyUnlistedDossiers, fetchUnlistedDossier,
   shareMapUnlisted, rotateMapUnlistedSlug, fetchMyUnlistedMaps, fetchUnlistedMap,
   adaptUnlistedCampaign, fetchUnlistedCampaign,
@@ -484,7 +485,9 @@ export async function setPartyLiveUpdates(settlementId, on) {
  * unlisted read reuses the SAME server sanitizer, so it leaks no more than a
  * public read.
  */
-export async function fetchPublicDossier(slug) {
+export async function fetchPublicDossier(slug, { answer = null } = {}) {
+  // "Preview as reader" (EDIT PAGE 1, U2g): the preview's row, mapped here as this page maps its own; no votes, no view
+  if (answer) return sanitizeDossier(answer);
   if (!isConfigured) return null;
   if (!slug || typeof slug !== 'string') return null;
 
@@ -525,11 +528,12 @@ export async function fetchPublicDossier(slug) {
  * already sanitized the dossier; sanitizeDossier's party-link road applies the projection and the
  * veil. No votes / reactions / view-bump (public-gallery features an unlisted world is absent from).
  * @param {string} slug the unlisted slug
- * @param {{ throwOnError?: boolean }} [options] `throwOnError`: a failed read throws instead of
+ * @param {{ throwOnError?: boolean, answer?: any }} [options] `answer`: the preview's payload (U2g), mapped with no read; `throwOnError`: a failed read throws instead of
  *   reading as a missing link (a live refresh keeps the page on a failure)
  */
-export async function fetchPartyLinkDossier(slug, { throwOnError = false } = {}) {
-  const unlisted = await fetchUnlistedDossier(slug, { throwOnError });
+export async function fetchPartyLinkDossier(slug, { throwOnError = false, answer = null } = {}) {
+  // "Preview as reader" (EDIT PAGE 1, U2g): the preview's payload, mapped here as this page maps its own
+  const unlisted = answer || await fetchUnlistedDossier(slug, { throwOnError });
   if (!unlisted) return null;
   return {
     ...sanitizeDossier({
@@ -546,6 +550,7 @@ export async function fetchPartyLinkDossier(slug, { throwOnError = false } = {})
       // — no full mode by "Reveal DM content", no per-member revealDm restore — so
       // the server's gallery_share_dm is not read here at all.
       gallery_member_overrides: unlisted.gallery_member_overrides,
+      pressed: unlisted.pressed === true, // G1: the players' read's signal (225, B1)
     }, { partyLink: true }),
     unlisted: true,
     // The players' page names who shared the town (SW-B7 row (b)); the author's
@@ -571,23 +576,26 @@ async function bumpPublicView(slug) {
   }
 }
 
-export async function fetchMoreByCreator(slug, limit = 6) {
+// "FROM THE MAKER"'s FIRST PAGE (migration 224; the chair's ruling of 11:34 UTC on 2026-12-16): the paged read, 20 most liked and viewed;
+// the pages after it are galleryFromMaker.js's. The old read (list_gallery_more_by_creator) is no longer called.
+export async function fetchMoreByCreator(slug) {
   if (!isConfigured || !slug) return [];
-  const { data, error } = await supabase.rpc('list_gallery_more_by_creator', {
+  const { data, error } = await supabase.rpc('list_gallery_from_maker', {
     source_slug: slug,
-    limit_count: limit,
   });
   if (error) {
     console.error('[gallery] more-by-creator failed:', error);
     return [];
   }
-  return (data || []).map(sanitizeTile);
+  // the rows as served: the dossier's door (sanitizeDossier) cuts each tile once (GALLERY VISITOR 1, unit (53): cut twice, a tile
+  // lost its address, the second cut reading the first's `slug` as `public_slug`)
+  return data || [];
 }
 
 export async function toggleGalleryVote(settlementId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { data, error } = await supabase.rpc('toggle_gallery_vote', { target_settlement_id: settlementId });
-  if (error) throw new Error(error.message || 'Vote failed');
+  if (error) throw new Error(error.message || 'Your like could not be saved.');
   try { track(EVENTS.GALLERY_ENGAGEMENT, { action: 'vote' }); } catch { /* never affects vote */ }
   const row = Array.isArray(data) ? data[0] : data;
   return { netVotes: Math.max(0, Number(row?.net_votes) || 0), voted: !!row?.voted };
@@ -659,23 +667,15 @@ export async function fetchGalleryReactionState(settlementId) {
   return sanitizeReactionState(Array.isArray(data) ? data : []);
 }
 
-export async function fetchGalleryComments(settlementId) {
+// One page of a settlement's comments in an order, after a cursor (221; galleryCommentReplies.js holds the page's one shape).
+export async function fetchGalleryComments(settlementId, { order = 'top', after = null } = {}) {
   if (!isConfigured || !settlementId) return [];
-  const { data, error } = await supabase.rpc('list_gallery_comments', { target_settlement_id: settlementId });
-  if (error) {
+  try {
+    return (await fetchGalleryCommentPage(settlementId, { order, after })).comments;
+  } catch (error) {
     console.error('[gallery] comments failed:', error);
     return [];
   }
-  return (data || []).map(row => ({
-    id: row.id,
-    // A moderation tombstone (172) carries no body/author — the RPC nulls them.
-    moderated: !!row.moderated,
-    body: String(row.body || ''),
-    createdAt: row.created_at,
-    updatedAt: row.updated_at,
-    canDelete: !!row.can_delete,
-    authorLabel: row.author_label || (row.moderated ? '' : 'A DM'),
-  }));
 }
 
 export async function addGalleryComment(settlementId, body) {
@@ -756,7 +756,7 @@ function readGovernmentType(data) {
 // the FALLBACK), so before this seam the veil was outrun by the field beside it.
 // Veiling at the boundary rather than per-field means a new hoisted column is covered
 // on arrival. Cheap: veilDeep returns the SAME references when nothing is flagged.
-function sanitizeTile(row) {
+export function sanitizeTile(row) {
   const data = row.data || {};
   return veilPublicPayload({
     id:           row.id,
@@ -864,8 +864,8 @@ function sanitizeChronicle(entries) {
  * 6h (LL-14 as amended): a road whose server answers NO veil mark (a shared campaign map's
  * members from get_gallery_map). Unmarked there is not a share exported before the veil, so the
  * page projects the DEFAULT veil at rest (the marked-empty veil, what a gallery share prints when
- * its DM has touched no eye) through this same door. A gallery row with no mark never comes here
- * and projects exactly as before. (THE CLOSE, 2026-12-02: on the working line the party link
+ * its DM has touched no eye) through this same door. A gallery row with no mark never comes here:
+ * the gallery read gives it the same default veil (UNMARKED, SERVER-VEIL 18, E-69 point 2 (d)). (THE CLOSE, 2026-12-02: on the working line the party link
  * does NOT come here: its server read, migration 208, returns the share's veil, and
  * sanitizeDossier's `partyLink` road (VEIL-FIX R1, R4) applies it, failing closed to this same
  * default veil when the share is unmarked.)
@@ -894,9 +894,9 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
   // R4 (VEIL-FIX, 2026-11-10): THE VEIL FAILS CLOSED ON THE PARTY LINK. Only the gallery export
   // writes the veil marker, so a town shared by link alone carried none; with no marker the link
   // takes the DEFAULT veil, built by the export's own writer (writeShareVeil with no deltas, which
-  // marks the share so the one default set applies). The gallery read keeps an unmarked listed
-  // page as it was (the owner rules on the pre-veil pages: the lane's STOP).
-  const veilOverrides = partyLink && !readShareVeil(row.gallery_member_overrides).marked
+  // marks the share so the one default set applies). UNMARKED (SERVER-VEIL 18; the chair's E-69 point 2 (d)): A SHARE THAT
+  // CARRIES NO VEIL MARK IS SHOWN, ON EVERY ROAD, AS A SHARE MARKED WITH THE DEFAULT SET, the gallery read's included.
+  const veilOverrides = !readShareVeil(row.gallery_member_overrides).marked
     ? writeShareVeil(row.gallery_member_overrides, [])
     : row.gallery_member_overrides;
   const share = readShareMode(overrides);
@@ -906,14 +906,19 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
   // removes: a share marked with a veil (its deltas ride the reserved key inside
   // gallery_member_overrides) is projected through the one default set plus those
   // deltas, so a hidden fact is ABSENT from what renders, the Table View included. A
-  // share exported before the veil is unmarked and projects exactly as before.
+  // share exported before the veil is unmarked and is projected as a share marked with the
+  // default set, on every road (UNMARKED, above).
   // ⚠ CLIENT MIRROR: the server twin (_gallery_apply_veil in get_gallery_dossier) is a
   // migration and the owner's hand; until it lands the stored payload still carries the
   // veiled facts, and this projection is what keeps them off the page.
+  // G1 (EDIT PAGE 5): the read's own signal that its copy was pressed under the new rules (225, B1); anything but true is a copy
+  // from before, drawn as it stands. On such a copy the twins follow the server's rule (B2); the players' link reveals nothing either way.
+  const pressed = row.pressed === true;
   const settlement = projectShareVeil(toPublicSafe(source, {
     full: dmFull,
     memberOverrides: partyLink ? null : overrides,
-  }), veilOverrides);
+    pressed,
+  }), veilOverrides, { pressed, full: dmFull });
   return veilPublicPayload({
     id:           row.id,
     slug:         row.public_slug,
@@ -958,6 +963,10 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
     // null for rows shared before the score existed).
     aliveness:    sanitizeAliveness(row.aliveness),
     moreByCreator: Array.isArray(row.moreByCreator) ? row.moreByCreator.map(sanitizeTile) : [],
+    // THE MAKER (GALLERY VISITOR 1, unit (53); migration 220): a LISTED settlement's maker, by `publicIdentityOf` alone, from the
+    // one name the listed read serves (its `maker_name`, the public name of a maker who opted in; absent or null otherwise). The
+    // party link and every other road carry no maker. Nothing else of the row is read for it.
+    maker: partyLink ? null : listedMakerFrom(row.maker_name, row.maker_avatar),
   });
 }
 
@@ -1047,8 +1056,16 @@ function galleryMetadataPatch(metadata = {}) {
   // it XSS-safe regardless of which consumer renders it. Cap the raw input
   // before sanitizing, then bound the sanitized result to the column budget.
   if (metadata.description !== undefined) {
-    const description = sanitizeGalleryHtml(String(metadata.description || '').slice(0, 8000)).trim().slice(0, 4000);
+    // SHARE MODEL (222): the Description holds 4,000 VISIBLE characters (markup not counted), counted by the editor
+    // and refused past it by the server; the raw bound (64,000) leaves room for its markup, so a description the
+    // editor allows is never cut.
+    const description = sanitizeGalleryHtml(String(metadata.description || '').slice(0, 64000)).trim();
     patch.gallery_description = description || null;
+  }
+  // SHARE MODEL (222): the Summary, plain text, at most 160 characters (the server refuses a longer one).
+  if (metadata.summary !== undefined) {
+    const summary = Array.from(String(metadata.summary || '').trim()).slice(0, 160).join('');
+    patch.gallery_summary = summary || null;
   }
   if (metadata.imageUrl !== undefined) {
     const imageUrl = String(metadata.imageUrl || '').trim().slice(0, 1000);

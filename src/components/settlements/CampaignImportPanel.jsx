@@ -34,7 +34,7 @@ import {
   confirmedRecords, importSummary,
 } from '../../lib/campaignImport.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { chromeFontSize } from '../../design/proseScale.js';
 
 // Structured reconciliation pulls in hostile JSON admission and the settlement
 // migration seam. Keep that graph behind its own user action; opening the notes
@@ -71,26 +71,28 @@ function ReviewRow({ row, settlements, onPatch, onConfirm, onSkip }) {
     }}>
       <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', alignItems: 'center' }}>
         <span style={descStyle(mobile)}>What happened</span>
-        <select aria-label="What kind of event" value={row.kind} onChange={e => onPatch({ kind: e.target.value })} style={fieldStyle(mobile)}>
+        <select aria-label="What happened" value={row.kind} onChange={e => onPatch({ kind: e.target.value })} style={fieldStyle(mobile)}>
           {TABLE_EVENT_KINDS.map(k => <option key={k} value={k}>{TABLE_EVENT_META[k]?.label || k}</option>)}
         </select>
-        <span style={descStyle(mobile)}>How big</span>
-        <select aria-label="How big the event was" value={row.band} onChange={e => onPatch({ band: e.target.value })} style={fieldStyle(mobile)}>
+        <span style={descStyle(mobile)}>How much</span>
+        <select aria-label="How much" value={row.band} onChange={e => onPatch({ band: e.target.value })} style={fieldStyle(mobile)}>
           {MAGNITUDE_BANDS.map(b => <option key={b} value={b}>{b}</option>)}
         </select>
-        <span style={descStyle(mobile)}>At tick</span>
-        <input aria-label="At which tick" type="number" min={0} step={1} value={row.tick}
+        <span style={descStyle(mobile)}>Weeks from the start</span>
+        <input aria-label="Weeks from the start" type="number" min={0} step={1} value={row.tick}
           onChange={e => onPatch({ tick: Math.max(0, Math.floor(Number(e.target.value) || 0)) })}
           style={{ ...fieldStyle(mobile), width: 76 }} />
         {!row.confident && (
           <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, fontStyle: 'italic', fontFamily: sans }}>
-            unsure, set it yourself
+            Unsure: set it yourself
           </span>
         )}
       </div>
 
-      <span style={descStyle(mobile)}>Your words (kept verbatim, shown in the chronicle, does not change the mechanics)</span>
-      <textarea aria-label="Your words for this event, kept verbatim" value={row.flavor} rows={2}
+      <span style={descStyle(mobile)}>
+        Your words. <span style={{ fontWeight: 400 }}>Kept as written and shown in the chronicle; they change nothing in play.</span>
+      </span>
+      <textarea aria-label="Your words for this event" value={row.flavor} rows={2}
         onChange={e => onPatch({ flavor: e.target.value })}
         placeholder="What the table remembers…"
         style={{ ...fieldStyle(mobile), resize: 'vertical', fontFamily: serif_, fontSize: FS.sm }} />
@@ -186,42 +188,41 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
     <div role="presentation" className="oc-m-warmdim"
       style={{ position: 'fixed', inset: 0, zIndex: 300, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: SP.lg }}
       onMouseDown={e => { if (e.target === e.currentTarget) onClose?.(); }}>
-      <section ref={dialogRef} role="dialog" aria-modal="true" aria-label="Bring your campaign to the world"
+      <section ref={dialogRef} role="dialog" aria-modal="true" aria-label="Import notes"
         tabIndex={-1}
         style={{ width: 'min(100%, 760px)', maxHeight: 'min(92vh, 780px)', overflow: 'auto', border: `1px solid ${BORDER}`, background: CARD }}>
         <header style={{ display: 'flex', alignItems: 'flex-start', gap: SP.md, padding: `${SP.lg}px ${SP.lg}px ${SP.md}px`, borderBottom: `1px solid ${BORDER}`, background: CARD_ALT }}>
           <ScrollText size={18} color={GOLD} style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
           <div style={{ flex: 1, minWidth: 0 }}>
             <h2 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.lg, fontWeight: 900 }}>
-              Bring your campaign
+              Import notes
             </h2>
             <p style={{ margin: `${SP.xs}px 0 0`, color: BODY, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.45 }}>
-              Paste what your table already remembers. We propose a shape for each event; you confirm each one before it enters the chronicle. Nothing is written until you say so.
+              Nothing changes until you say so.
             </p>
           </div>
-          <IconButton Icon={X} label="Close import" onClick={onClose} tone="ghost" size="sm" />
+          <IconButton Icon={X} label="Close" onClick={onClose} tone="ghost" size="sm" />
         </header>
 
         <div style={{ padding: SP.lg }}>
           {step === 'paste' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
               <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900, color: INK, fontFamily: sans }}>
-                Your campaign notes
+                Campaign notes
               </span>
-              <textarea aria-label="Your campaign notes" value={notes} onChange={e => setNotes(e.target.value)} rows={8}
-                placeholder={'One event per line works best. For example:\nThe famine struck Ashford in the third winter.\nThe party bought grain and saved the granary.\nThe steward was exposed as corrupt.'}
+              <textarea aria-label="Campaign notes" value={notes} onChange={e => setNotes(e.target.value)} rows={8}
                 style={{ ...fieldStyle(mobile), minHeight: 160, fontFamily: serif_, fontSize: FS.sm, resize: 'vertical' }} />
               <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', alignItems: 'center' }}>
                 <Button variant="primary" size="sm" icon={<ScrollText size={12} />} onClick={readNotes} disabled={!notes.trim()}>
                   Read the notes
                 </Button>
                 <Button variant="secondary" size="sm" icon={<Upload size={12} />} onClick={() => fileRef.current?.click()}>
-                  Upload a file
+                  Choose a file
                 </Button>
                 <input ref={fileRef} type="file" accept=".txt,.md,text/plain,text/markdown" onChange={onFile}
                   style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }} aria-hidden="true" tabIndex={-1} />
                 <Button variant="ghost" size="sm" icon={<Plus size={12} />} onClick={startManual}>
-                  Or add events by hand
+                  Add events by hand
                 </Button>
               </div>
               <div style={{
@@ -233,16 +234,7 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
                 gap: SP.sm,
               }}>
                 <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900 }}>
-                  Already have a SettlementForge export?
-                </span>
-                <span style={{
-                  color: MUTED,
-                  fontFamily: sans,
-                  fontSize: proseFontSize(FS.xxs, mobile),
-                  lineHeight: 1.45,
-                }}>
-                  Compare its structured settlements with this campaign before anything is
-                  created or attached.
+                  Export file
                 </span>
                 <Button
                   variant="secondary"
@@ -250,7 +242,7 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
                   icon={<FileJson size={12} />}
                   onClick={() => setStep('reconcile')}
                 >
-                  Reconcile a SettlementForge export
+                  Add settlements
                 </Button>
               </div>
             </div>
@@ -259,7 +251,7 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
           {step === 'reconcile' && (
             <Suspense fallback={(
               <div role="status" style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>
-                Opening structured reconciliation…
+                Preparing to read an export file…
               </div>
             )}>
               <StructuredCampaignReconciliation
@@ -300,7 +292,7 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
           {step === 'done' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md, alignItems: 'flex-start' }}>
               <p style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.md, lineHeight: 1.5 }}>
-                {committed} event{committed === 1 ? '' : 's'} joined your chronicle. They now read as your table's own history, marked as authored at the table.
+                {committed} event{committed === 1 ? '' : 's'} added to the chronicle, marked as from your table.
               </p>
               <Button variant="primary" size="sm" onClick={onClose}>Done</Button>
             </div>

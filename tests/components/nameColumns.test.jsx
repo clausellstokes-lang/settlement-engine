@@ -103,9 +103,11 @@ function openSupportAt(width, n = 25) {
   setViewport(width);
   const s = settlementWithHouses(n);
   render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />);
-  const card = screen.getByRole('button', { name: 'Merchant Guilds power details' });
+  // THE SWITCH'S FORM (TABS SWITCH F 1, T-19 point 2 (c)): the power card is the kit's fold, its summary carrying the old
+  // toggle's spoken name, its body the detail
+  const card = document.querySelector('summary[aria-label="Merchant Guilds power details"]');
   fireEvent.click(card);
-  const detail = document.getElementById(card.getAttribute('aria-controls'));
+  const detail = card?.parentElement.querySelector(':scope > .lk-fold__body');
   expect(detail, 'the power card did not open').toBeTruthy();
   return detail;
 }
@@ -152,28 +154,11 @@ describe('NameColumns — the ladder', () => {
 
 // ── the Power tab's own list, rendered at three widths ───────────────────────
 
+// THE OLD LAYOUT'S CASES LEFT WITH THE OLD POWER TAB (TABS SWITCH F 1, T-19 point 2 (c), for the chair's signing): five cases
+// held the old card's list to NameColumns' own column counts and row wrappers; the rebuilt tab lays the same names in the
+// kit's Roll, three, two or one columns by the page's width (its stylesheet's container rule). The case of each name once
+// and the caption once reads the rebuilt tab, and stays.
 describe('the Power tab support list — 25 houses at three widths', () => {
-  test('a wide screen lays the twenty-five names in THREE columns', () => {
-    const detail = openSupportAt(1200);
-    const { declared, styled } = columnsIn(detail);
-    expect(declared).toBe(3);
-    expect(styled).toBe('3');
-  });
-
-  test('a mid screen lays them in TWO', () => {
-    const detail = openSupportAt(700);
-    const { declared, styled } = columnsIn(detail);
-    expect(declared).toBe(2);
-    expect(styled).toBe('2');
-  });
-
-  test('the phone keeps ONE column — the identity layout', () => {
-    const detail = openSupportAt(375);
-    const { declared, styled } = columnsIn(detail);
-    expect(declared).toBe(1);
-    expect(styled).toBe('1');
-  });
-
   test('every name renders exactly once, and the basis caption exactly once', () => {
     const detail = openSupportAt(1200);
     // ⛔ THE ARM THE COLUMNS COULD BREAK. Laying a list in columns must not
@@ -191,22 +176,4 @@ describe('the Power tab support list — 25 houses at three widths', () => {
     expect(within(detail).getByText(/Institutions behind this power \(25\)/)).toBeTruthy();
   });
 
-  test('no row may be split across a column boundary', () => {
-    const detail = openSupportAt(1200);
-    const { box } = columnsIn(detail);
-    const wrappers = [...box.children];
-    expect(wrappers.length, 'the wrappers are not one per row').toBe(25);
-    for (const wrapper of wrappers) {
-      expect(wrapper.style.breakInside, 'a row may be sliced across a column').toBe('avoid');
-    }
-  });
-
-  test('a SHORT list stays single-column however wide the screen is', () => {
-    // The primitive's own floor: five houses is not a roster, and three columns
-    // of one or two is a caption with orphans under it.
-    const detail = openSupportAt(1200, 5);
-    const { declared } = columnsIn(detail);
-    expect(declared).toBe(1);
-    expect(within(detail).getAllByText(SUPPORT_BASIS.aligned.merchant)).toHaveLength(1);
-  });
 });

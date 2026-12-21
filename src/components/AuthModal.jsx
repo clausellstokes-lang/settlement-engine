@@ -14,10 +14,9 @@
  * This file is now just modal chrome.
  */
 import { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
 import { GOLD, INK, INK_DEEP, BORDER, CARD, serif_, SP, FS } from './theme.js';
 import { t } from '../copy/index.js';
-import IconButton from './primitives/IconButton.jsx';
+import Button from './primitives/Button.jsx';
 import AuthPanel from './auth/AuthPanel.jsx';
 import { SheetRefusal, SheetAlert } from './auth/sheetControls.jsx';
 import { passwordSetNoticePending, clearPasswordSetNotice } from './auth/passwordSetNotice.js';
@@ -30,6 +29,9 @@ import { useStore } from '../store/index.js';
 // both under `.sg`, arriving with this lazy chunk (never with the landing's first paint).
 import '../styles/siteGrammar.css';
 import '../styles/signinSheet.css';
+// No paper of its own past its box (FIXES 5, unit (SG); the owner's word of about 18:16 UTC on 2026-12-19, "Also revert the
+// sign in back to its boxes and regular buttons. That is the only place it's allowed to be geometric"): the dialog wears no
+// `.paper-pop` mark, its hairline frame and its flat band as they were drawn before the new look.
 
 // The band's heading follows the form the panel shows (SITE-PAGE SIGNIN 11, step 2; the chair's ruling): sign in keeps
 // the copy's "Welcome back"; create account and forgot password take their route's own title, the words their pages
@@ -60,6 +62,11 @@ export default function AuthModal(props) {
   const at = typeof window === 'undefined' ? '' : window.location.pathname + window.location.search;
   return <AuthModalShowing key={at} {...props} />;
 }
+
+// THE SHEET'S OWN CLOSE IS A REGULAR BUTTON IN ITS BOX (FIXES 5, unit (SG), by the owner's word above): its word in the band's
+// own gold so it reads on the dark band, a line of that gold round it, the shared button's ground under the pointer and its
+// target floor; no underline (the export sheet's verb, LOOK SITE 3, F4, is left).
+const SHEET_CLOSE = Object.freeze({ color: GOLD, border: `1px solid ${GOLD}` });
 
 function AuthModalShowing({ onClose: close, initialMode: asked, onAuthed: authed, notice = null, address = null }) {
   const addressMode = (address && SIGNIN_ADDRESS_MODE[address]) || null;
@@ -124,7 +131,10 @@ function AuthModalShowing({ onClose: close, initialMode: asked, onAuthed: authed
           <h2 id="auth-modal-title" style={{ margin: 0, fontSize: FS.xl + 1, fontFamily: serif_, fontWeight: 600 }}>
             {(HEADING[mode] || HEADING.signin)()}
           </h2>
-          <IconButton Icon={X} label={t('common.close')} onClick={onClose} tone="ghost" size="lg" />
+          {/* The close prints its spoken name, in the band's own ink (LOOK SITE 2, the chair's ruling), in its box (FIXES 5). */}
+          <Button variant="ghost" size="md" aria-label={t('common.close')} onClick={onClose} style={SHEET_CLOSE}>
+            Close
+          </Button>
         </div>
 
         <div style={{

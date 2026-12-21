@@ -2,9 +2,10 @@ import { Children, isValidElement } from 'react';
 import { Loader2 } from 'lucide-react';
 import { useIconsOn } from './IconsContext.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { launchControlsShown } from '../../lib/launchGate.js';
+import { chromeFontSize, PRESSED_FLOOR } from '../../design/proseScale.js';
 import {
-  AMBER, AMBER_BG, AMBER_DEEP, BLUE, BLUE_BG, FS,
+  AMBER, AMBER_BG, AMBER_DEEP, BLUE, BLUE_BG,
   GOLD, GOLD_SOFT, GOLD_TXT, GREEN, GREEN_BG, INK, RED, RED_BG, R, SECOND, SP,
   SLATE, SLATE_BG, SLATE_DEEP, sans, swatch, launchSkin,
 } from '../theme.js';
@@ -108,6 +109,55 @@ const VARIANTS = {
   },
 };
 
+// THE INK BLOTS (LOOK BUTTONS 1; the owner's words of 2026-12-15: "ink blotches that also act as organic button
+// throughout"; the twenty-first chair's B1 to B6). A variant that drew a square is drawn in its INK: at first paint its
+// words alone in the body's ink, with no line and no fill (BLOT EACH 1, (B1)), and once the late sheet
+// (styles/blot.css, asked for below, never blocking the paint) has arrived, a patch of that ink behind the words,
+// fading to the paper at an uneven edge. The swap moves custom properties only (`--blot-line`, the fill, `--blot-on`),
+// so nothing moves. The inks are the instrument palette's (design/organic/instruments.js, projected eagerly
+// to --oc-btn-* custom properties); the main action keeps the gold it has. Ghost draws no square and stays as it is.
+const SEPIA = { ink: 'var(--oc-btn-blotsepia)', words: 'var(--oc-btn-blotsepiaink)' };
+const BLOTS = {
+  // the main action: the deeper gold on paper, today's gold on a painting or the dark (CURES LOOK B 1, unit (18))
+  primary: { ink: 'var(--oc-btn-blotgold)', words: 'var(--oc-btn-blotgoldink)' },
+  secondary: SEPIA,
+  gold: SEPIA, // every gold is an action here; a chosen option is drawn by its aria state (U4)
+  danger: { ink: 'var(--oc-btn-blotred)', words: 'var(--oc-btn-blotredink)' },
+  // the signed table (B2 (7), U8): each keeps its own hue as a full ink, the paper's colour for its words
+  ai: { ink: 'var(--oc-btn-blotai)', words: 'var(--oc-btn-blotaiink)' },
+  aiSolid: { ink: 'var(--oc-btn-blotaisolid)', words: 'var(--oc-btn-blotaisolidink)' },
+  success: { ink: 'var(--oc-btn-blotsuccess)', words: 'var(--oc-btn-blotsuccessink)' },
+  warning: { ink: 'var(--oc-btn-blotwarning)', words: 'var(--oc-btn-blotwarningink)' },
+  info: { ink: 'var(--oc-btn-blotinfo)', words: 'var(--oc-btn-blotinfoink)' },
+};
+// THE CHOSEN AND THE UNCHOSEN (B4, U4): among square buttons that are the options of one choice (aria-pressed,
+// aria-checked or aria-selected on a variant that draws a square), only the chosen one is a blot, in black; an
+// unchosen option is plain words in the body's ink, its box, hover, ring, cursor and press target its own. A lone
+// toggle follows the same rule. A variant that draws no square (ghost) stays as it is in either state.
+const PICKS = new Set(['primary', 'secondary', 'gold', 'danger']);
+const CHOSEN = { ink: 'var(--oc-btn-blotchosen)', words: 'var(--oc-btn-blotchosenink)' };
+const UNCHOSEN = { border: '1px solid transparent', '--sf-btn-bg': 'transparent', color: 'var(--oc-ink-body)', opacity: 1 };
+// Not pressable (disabled, busy): a faint wash, the words readable on it (a price or a state stays legible).
+const WASH = { ink: 'var(--oc-btn-blotwash)', words: 'var(--oc-btn-blotwashink)' };
+// A use that brings a look of its own (a class with its own sheet, or a background or a border through `style`) keeps
+// today's look exactly: the shared part does not draw it as a blot.
+const ownLook = (className, style) => className !== ''
+  || (!!style && Object.keys(style).some((k) => /^(background|border)/.test(k)));
+// A caller's style that draws a ground or an edge at both sides (LINK REACH 1): the control is a box, not words. A rule
+// above or below alone (a chosen view's underline) is not a box.
+const shown = (v) => v !== undefined && v !== 0 && v !== '0' && !/^(none|0|0px)$|transparent/.test(String(v).trim());
+const boxedBy = (style) => !!style && (Object.entries(style).some(([k, v]) => /^background/.test(k) && shown(v))
+  || shown(style.border) || (shown(style.borderLeft) && shown(style.borderRight)));
+// Words: a child that is text holding a letter, or an element whose own children are (a mark such as "?" or a figure alone
+// is not words).
+const saysWords = (children) => Children.toArray(children).some((c) => ((typeof c === 'string' || typeof c === 'number')
+  ? /[A-Za-z]/.test(String(c)) : isValidElement(c) && typeof c.type === 'string' && saysWords(/** @type {any} */ (c.props).children)));
+// THE LATE SHEET (the chair's ruling on the cost, option (d)): the shapes and the rules that draw a blot are asked for
+// when the page's script starts, by this module itself, and never block the first paint. Where it never arrives the
+// plain box stays: the fallback, not an error.
+// With it comes the measuring of each control's hit layer, the size of its patch (BLOT EACH 1, (B1); lib/blotLate.js).
+if (typeof document !== 'undefined') import('../../lib/blotLate.js').catch(() => {});
+
 /**
  * A control carrying the Available-at-launch pill as a direct child is launch-locked. The pill
  * marks itself (`AvailableAtLaunchPill.isLaunchPill`), so this reads a flag and imports nothing:
@@ -128,9 +178,11 @@ function carriesLaunchPill(children) {
 // `fontSize:` in the style below — the only place the viewport flag is bound.
 const SIZES = {
   // phone-floor: floored at the read below.
-  sm: { fontSize: FS.xs, padding: `${SP.xs}px ${SP.sm}px`, icon: 12, minHeight: 32 },
-  md: { fontSize: FS.sm, padding: `${SP.sm}px ${SP.md}px`, icon: 14, minHeight: 40 },
-  lg: { fontSize: FS.md, padding: `${SP.md}px ${SP.lg}px`, icon: 16, minHeight: 44 },
+  // THE WORDS' FLOOR (CURES LOOK 1, unit (12); the chair's ruling: a word that is pressed stands at 14 px or more, at 1440 and
+  // at 390): each size's words at 14 (they stood at 11, 12 and 13).
+  sm: { fontSize: PRESSED_FLOOR, padding: `${SP.xs}px ${SP.sm}px`, icon: 12, minHeight: 32 },
+  md: { fontSize: PRESSED_FLOOR, padding: `${SP.sm}px ${SP.md}px`, icon: 14, minHeight: 40 },
+  lg: { fontSize: PRESSED_FLOOR, padding: `${SP.md}px ${SP.lg}px`, icon: 16, minHeight: 44 },
 };
 
 export default function Button({
@@ -153,6 +205,13 @@ export default function Button({
   // own mark, so a locked purchase control wears the register without naming it.
   const launch = variant === 'launch' || carriesLaunchPill(children);
   const v = launch ? VARIANTS.launch : (VARIANTS[variant] || VARIANTS.secondary);
+  const kind = VARIANTS[variant] ? variant : 'secondary';
+  const own = ownLook(className, style);
+  const pickState = rest['aria-pressed'] ?? rest['aria-checked'] ?? rest['aria-selected'];
+  // the chair's R3: the rule holds for primary, secondary, gold and danger alone; the five hues keep their own ink
+  const pick = !own && !launch && PICKS.has(kind) && pickState !== undefined && pickState !== null;
+  const chosen = pick && (pickState === true || pickState === 'true' || pickState === 'mixed');
+  const blot = !own && (launch || (pick ? chosen : !!BLOTS[kind]));
   const s = SIZES[size] || SIZES.md;
   // Mobile-only 44px tap floor (at-the-table reachability). Desktop density is
   // unchanged: the existing SIZES.minHeight (sm 32 / md 40 / lg 44) win there.
@@ -165,6 +224,15 @@ export default function Button({
   // lucide icons render only inside the map's Provider.
   const iconsOn = useIconsOn();
   const Icon = busy ? <Loader2 className="sf-spin" size={s.icon} /> : (iconsOn ? icon : null);
+  const ink = blot && !launch ? (inert ? WASH : (pick ? CHOSEN : BLOTS[kind])) : null;
+  // DRAWN AS WORDS ALONE (LINK REACH 1; the owner's words of 2026-12-15, every link signs under the pointer): a ghost, or
+  // an unchosen option, whose caller's style brings no ground and no visible edge, is marked so that the link's sign
+  // (styles/a11y.css) reaches it. Not on the map (icons on there), where nothing of the sign is drawn.
+  const words = !blot && !launch && !iconsOn && (kind === 'ghost' || (pick && !chosen)) && !boxedBy(style) && saysWords(children);
+  // THE OWNER (2026-12-18): "For now we can hide the purple buttons because that's for launch". A control carrying the
+  // pill is launch-locked (it opens nothing before launch), so while the switch is off (lib/launchGate.js
+  // :: launchControlsShown) it is not drawn at all. Read after the hooks, so the hooks run in the same order every render.
+  if (!launchControlsShown() && carriesLaunchPill(children)) return null;
 
   return (
     <button
@@ -177,8 +245,9 @@ export default function Button({
       // sf-btn = the interactive state floor (a11y.css): the fill rides the
       // --sf-btn-bg custom property so :hover can derive a perceivable shift
       // for EVERY variant; a caller's inline `background` override still wins.
-      className={`oc-m-press sf-btn ${className}`.trim()}
+      className={`oc-m-press sf-btn${blot ? ' sf-blot' : ''}${blot && fullWidth ? ' sf-blot--full' : ''} ${className}`.trim()}
       data-skin={launch ? 'launch' : undefined}
+      data-sf-words={words ? '' : undefined}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -188,7 +257,11 @@ export default function Button({
         minHeight,
         padding: s.padding,
         border: `1px solid ${v.border}`,
-        borderRadius: R.sm,
+        // SQUARE ON THE SITE (the look's law: no rounded corner; LOOK SITE 1, unit 1). The radius
+        // token is kept, not changed, where it is still read: inside the Realm map's subtree (the
+        // one place the icons Provider opts in, so the map's look does not move) and on the launch
+        // skin (the owner's ruling keeps it). Pinned in tests/components/lookSiteButtonCorner.
+        borderRadius: (iconsOn || launch) ? R.sm : 0,
         '--sf-btn-bg': v.bg,
         color: v.fg,
         fontFamily: sans,
@@ -199,6 +272,20 @@ export default function Button({
         boxShadow: v.shadow,
         transition: 'background 120ms ease-out, box-shadow 120ms ease-out, opacity 120ms ease-out',
         whiteSpace: 'nowrap',
+        // the blot's ink: the plain box at first paint, the patch once the late sheet has arrived
+        // NO BOX AT ANY MOMENT (BLOT EACH 1, (B1); the owner's words of 2026-12-19, "not to show those borders"): until the
+        // late sheet arrives the words stand alone in the body's ink on the paper, with no line and no fill; the sheet then
+        // turns on the ink's patch and the words' own colour (`--blot-on`). Where masks never draw, or colours are forced,
+        // the sheet gives the plain box back (`--blot-line`, `--blot-fill`).
+        ...(ink ? {
+          border: '1px solid var(--blot-line, transparent)',
+          '--sf-btn-bg': 'var(--blot-fill, transparent)',
+          '--blot-ink': ink.ink,
+          '--blot-words': ink.words,
+          color: 'var(--blot-on, var(--oc-ink-body))',
+          opacity: 1,
+        } : null),
+        ...(pick && !chosen ? { ...UNCHOSEN, ...(inert ? { color: WASH.words } : null) } : null),
         ...style,
         // THE LAUNCH SKIN, TWO BACKGROUND LAYERS ON ONE ELEMENT, AFTER THE CALLER'S STYLE
         // (a purchase button wears the register whatever look its site gave it). The first
@@ -209,14 +296,19 @@ export default function Button({
         // rounded edge stay the button's. The house shimmer moves the first layer only (the
         // ground is sized to its box). The hover rule's flat fill sits under both.
         ...(launch ? {
-          backgroundImage: `${launchSkin.shimmer.backgroundImage}, ${launchSkin.ground}`,
+          // a blot moves the ground under its patch (the late sheet empties `--blot-ground-layer`); until then, and
+          // wherever the sheet never arrives, the ground is this layer exactly
+          backgroundImage: blot
+            ? `${launchSkin.shimmer.backgroundImage}, var(--blot-ground-layer, ${launchSkin.ground})`
+            : `${launchSkin.shimmer.backgroundImage}, ${launchSkin.ground}`,
           backgroundSize: `${launchSkin.shimmer.backgroundSize}, 100% 100%`,
           backgroundRepeat: 'no-repeat, no-repeat',
           WebkitBackgroundClip: 'text, border-box',
           backgroundClip: 'text, border-box',
           color: 'transparent',
           animation: launchSkin.shimmer.animation,
-          border: `1px solid ${launchSkin.border}`,
+          border: blot ? `1px solid var(--blot-line, ${launchSkin.border})` : `1px solid ${launchSkin.border}`,
+          ...(blot ? { '--blot-ground': launchSkin.ground, '--blot-ink': launchSkin.border } : null),
           opacity: 1,
         } : null),
       }}

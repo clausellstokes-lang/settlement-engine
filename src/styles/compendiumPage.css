@@ -1,0 +1,145 @@
+/* compendiumPage.css: THE COMPENDIUM'S OWN RULES, where no device of the grammar serves (the recipe's step 6;
+   SITE-PAGE COMPENDIUM, seventeenth chair). Brought from the accepted sample's stylesheet
+   (site-look-research/samples/compendium/extra.css): A, the path line; B, the search field; D, the painted
+   tiles with the name on the paper; and the front page's tail. Under the grammar's law (held by
+   tests/design/siteGrammarSheet.test.js, the COMPENDIUM arm): every selector under .sg, colour only from the
+   house's tokens by var() with no fallback literal, nothing rounded, no shadow, no !important, no text under
+   14 px at desk width nor under 12 px on a phone.
+   Added here, beyond the sample (it draws one state, and these are the page's others): the field's clear
+   control and the front page's drop list of results, a ruled list on the paper under the field, its
+   category in ONE ink (the sample is silent on it). */
+
+/* ---- A. THE PATH LINE: the kicker's voice, each step a link but the last ---- */
+.sg .cx-path { margin: 0 0 var(--space-2); padding: 0; list-style: none; display: flex; flex-wrap: wrap;
+  font-family: 'Lora', Georgia, serif; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--oc-ink-body); }
+.sg .cx-path li { display: inline; }
+.sg .cx-path li + li::before { content: "/"; padding: 0 0.6em; color: var(--oc-ink-secondary); }
+.sg .cx-path a { display: inline-block; min-height: 24px; }
+.sg .cx-back { margin: 0 0 var(--space-5); }
+
+/* ---- B. THE SEARCH FIELD: device 8's edge and size, placeholder in ink-secondary ---- */
+.sg .cx-search { display: block; width: 100%; max-width: 34.5rem; min-height: 44px; margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-strong);
+  background: var(--sem-page-bg); border: 1px solid var(--oc-btn-border); border-radius: 0; }
+.sg .cx-search::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
+.sg .cx-hubsearch { margin: 0 0 var(--space-6); }
+/* A field's label stands above it and stays while the reader types (T-49 point 3 (g)). */
+.sg .cx-field-label { display: block; margin: 0 0 var(--space-2); }
+/* the field with its clear control and (on the front page) its drop list */
+.sg .cx-field { position: relative; max-width: 34.5rem; }
+.sg .cx-field .cx-search:not(:placeholder-shown) { padding-right: var(--space-9); } /* the room for the clear control is taken only while it is drawn */
+.sg .cx-search:placeholder-shown { text-overflow: ellipsis; } /* temporary text that does not fit ends in an ellipsis, never a hard cut */
+.sg .cx-clear { position: absolute; top: 0; right: var(--space-1); height: 44px; display: flex; align-items: center; }
+.sg .cx-drop { position: absolute; left: 0; right: 0; top: 100%; z-index: 50; margin: 0; padding: 0;
+  background: var(--sem-page-bg); border: 1px solid var(--oc-ink-hairline); border-top: 0; overflow-y: auto; }
+.sg .cx-drop [role="option"] + [role="option"] { border-top: 1px solid var(--oc-ink-hairline); }
+.sg .cx-opt { display: flex; align-items: baseline; gap: var(--space-3); width: 100%; min-height: 44px; margin: 0;
+  padding: var(--space-2) var(--space-3); border: 0; background: transparent; text-align: left; cursor: pointer;
+  font-family: 'Nunito', system-ui, sans-serif; }
+.sg .cx-opt-term { flex: 1; font-size: 16px; font-weight: 700; color: var(--oc-ink-strong); }
+.sg [aria-selected="true"] > .cx-opt .cx-opt-term { color: var(--oc-ink-deepest); text-decoration: underline;
+  text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.sg .cx-opt-cat { font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+  color: var(--oc-ink-secondary); }
+.sg .cx-drop--none { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; padding: var(--space-2) var(--space-3);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-body); }
+.sg .cx-drop--none > span:first-child { flex: 1; min-width: 180px; }
+
+/* ---- D. THE PAINTED TILES: the painting whole, its name and count on the paper under it ---- */
+.sg .cx-group { margin: 0 0 var(--space-3); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.3; color: var(--oc-rubric); }
+.sg .cx-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5) var(--space-5); }
+.sg .cx-tiles a:not(.sg-btn) { display: block; text-decoration: none; }
+.sg .cx-tiles img { display: block; width: 100%; height: auto; aspect-ratio: 800 / 320; object-fit: cover; border: 1px solid var(--oc-ink-hairline); }
+.sg .cx-tile-line { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-top: var(--space-2); }
+.sg .cx-tile-name { font-family: 'Lora', Georgia, serif; font-size: 18px; font-weight: 700; line-height: 1.25; color: var(--oc-ink-deepest);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.sg .cx-tile-count { font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-body); font-variant-numeric: tabular-nums lining-nums; }
+.sg .cx-tile-pill { display: block; margin-top: var(--space-1); max-width: 100%; }
+.sg .cx-hub-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-7) var(--space-5); }
+.sg .cx-hub-groups > section { grid-column: span 4; }
+.sg .cx-hub-groups > section.cx-half { grid-column: span 2; }
+.sg .cx-hub-groups > section.cx-half .cx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sg .cx-hub-groups .cx-nohead { padding-top: calc(14px * 1.3 + var(--space-3)); }
+/* a half-row group of ONE tile takes one column, so no empty column stands between it and the next group (CURES AFTER 16,
+   item (32): with the Operations tile hidden, "How it works" holds "Living world" alone) */
+@media (min-width: 901px) {
+  .sg .cx-hub-groups > section.cx-half:has(.cx-tiles > li:only-child) { grid-column: span 1; }
+  .sg .cx-hub-groups > section.cx-half:has(.cx-tiles > li:only-child) .cx-tiles { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .sg .cx-hub-groups { grid-template-columns: 1fr; }
+  .sg .cx-hub-groups > section, .sg .cx-hub-groups > section.cx-half { grid-column: auto; }
+  .sg .cx-tiles, .sg .cx-hub-groups > section.cx-half .cx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+  .sg .cx-hub-groups .cx-nohead { padding-top: 0; }
+}
+@media (max-width: 600px) {
+  .sg .cx-group { font-size: 14px; } /* the floor of writing (the roadmap's item 5): 14 px at every width */
+  .sg .cx-tile-name { font-size: 16px; }
+  .sg .cx-tile-line { flex-direction: column; gap: 0; }
+}
+
+/* ---- the front page's tail ---- */
+.sg .cx-hub .sg-head { max-width: none; margin-bottom: var(--space-5); }
+@media (min-width: 901px) { .sg .cx-hub .cx-hub-groups { row-gap: var(--space-5); } .sg .cx-hub .cx-tiles { row-gap: var(--space-4); } }
+
+/* ---- C. THE FOLDED ROLL (the sample's rule C): a section's entries as rows of a ruled roll, each row
+   folding the entry's own text; the index by class above. Built by `compendium/CompendiumRoll.jsx`.
+   The row carries one fact (the size) under the roll's head; the index carries each class's count.
+   THE FOLD'S MARK (TOWN FIT 4, unit F; the site's rule for folds): the kit's pair (organicDevices.css,
+   .lk-secfold__summary::after), up while folded and down while open, at the right end of the row's head in a slot of
+   one width, so a roll's facts stand in one column under its head word; the browser's own marker is not drawn. ---- */
+.sg .cx-lead { margin: 0 0 var(--space-6); }
+.sg .cx-lead p { margin: 0 0 var(--space-2); }
+.sg .cx-ix { display: inline-flex; align-items: center; min-height: 32px; }
+.sg .cx-count { font-family: 'Nunito', system-ui, sans-serif; font-variant-numeric: tabular-nums lining-nums; color: var(--oc-ink-secondary); margin-left: 0.4em; }
+.sg .cx-roll { list-style: none; margin: 0 0 var(--space-7); padding: 0; max-width: 44rem; }
+.sg .cx-roll > li { border-bottom: 1px solid var(--oc-ink-hairline); scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
+.sg .cx-roll > li:first-child { border-top: 1px solid var(--oc-ink-hairline); }
+.sg .cx-roll > li.cx-rollhead { border-top: 0; text-align: right; padding: 0 0 var(--space-1); padding-right: 1.5rem; color: var(--oc-ink-secondary); }
+.sg .cx-fold > summary { display: flex; align-items: baseline; list-style: none; cursor: pointer; padding: var(--space-2) 0; min-height: 44px; color: var(--oc-ink-strong); }
+.sg .cx-fold > summary::-webkit-details-marker { display: none; }
+.sg .cx-fold > summary::after { content: '▴'; flex: 0 0 1.5rem; margin-left: auto; text-align: right; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
+.sg .cx-fold[open] > summary::after { content: '▾'; }
+.sg .cx-row { display: flex; flex: 1 1 auto; min-width: 0; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+.sg .cx-fact { flex-shrink: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-body); }
+.sg .cx-name { font-family: 'Lora', Georgia, serif; font-size: 16px; font-weight: 700; color: var(--oc-ink-deepest); }
+.sg .cx-core { margin-left: 0.6em; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400; color: var(--oc-ink-secondary); }
+.sg .cx-body { padding: 0 0 var(--space-4); }
+.sg .cx-body p { margin: 0 0 var(--space-2); font-size: 16px; }
+/* a row of options: 30 px between options side by side, the smallest gap at which no two neighbours' blots share a pixel with
+   any option chosen and the pointer on its neighbour; 18 px between wrapped lines, the smallest at which no pixel is shared
+   above and below (CURES AFTER 15, unit (5b), measured on the built site; the chair's ruling of 11:49 UTC on 2026-12-19) */
+.sg .cx-filters { display: flex; flex-wrap: wrap; gap: 18px 30px; margin: 0 0 var(--space-4); }
+/* a row of seven options (the Institutions page's sizes, the Powers page's categories) cannot hold one line at 1440 once every letter
+   stands on the ink (CURES AFTER 16, unit (5c); the chair's words of 12:15, 12:32 and 13:02 UTC on 2026-12-19: the letters win): it
+   wraps evenly, four options above three, no option alone on a line. 340 px holds four of either row and not five (measured on the
+   built site: four need 322.9 and 325.5 px, five 397.1 and 404.6); at 390 the row is 350 px and wraps the same. */
+.sg .cx-filters:has(> :nth-child(7):last-child) { max-width: 340px; }
+.sg .cx-plain { display: block; padding: var(--space-2) 0; }
+.sg .cx-anchor { scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
+.sg .cx-facts { margin: 0; }
+.sg .cx-facts > div { display: grid; grid-template-columns: 9.5rem 1fr; column-gap: var(--space-4); padding: 2px 0; }
+.sg .cx-facts dt { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--oc-rubric); padding-top: 0.15em; }
+.sg .cx-facts dd { margin: 0; font-size: 16px; color: var(--oc-ink-body); }
+@media (max-width: 600px) {
+  .sg .cx-facts > div { grid-template-columns: 1fr; }
+  .sg .cx-facts dt { font-size: 14px; } /* the floor of writing: 14 px at every width */
+}
+
+/* ---- E. THE ENTRY'S FIELD LISTS (the sample's `entry-new.html`, SITE-PAGE COMPENDIUM 5): a tier's band under its
+   label, in the label's own column; the page's notes and headings; each tier row a landing clear of the header ---- */
+.sg .cx-pop { display: block; margin-top: 2px; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400;
+  letter-spacing: 0; text-transform: none; color: var(--oc-ink-secondary); font-variant-numeric: tabular-nums lining-nums; }
+.sg .cx-note { margin: 0 0 var(--space-4); max-width: 34.5rem; }
+/* C3, ONE ORDER (CURES AFTER 14): a section's heading is the bare h2 on every page; above it the room the roll leaves (space-7) */
+.sg .sg-fields.cx-side { margin-bottom: var(--space-7); }
+.sg .sg-fields.cx-side > div[id] { scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
+/* the chair's ruling 2 on the sample: at 390 a label of one or two short words sits beside its value (a label column of
+   about 112 px, as today's page set it); a longer label (`cx-long`) stays above */
+@media (max-width: 600px) {
+  .sg .sg-fields.cx-side > div { grid-template-columns: 112px 1fr; column-gap: var(--space-3); row-gap: 0; }
+  .sg .sg-fields.cx-side > div.cx-long { grid-template-columns: 1fr; row-gap: var(--space-1); }
+}

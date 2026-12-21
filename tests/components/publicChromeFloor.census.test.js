@@ -61,7 +61,7 @@ import {
   PHONE_CHROME_FLOOR, SUB_FLOOR_KEYS, SUB_PROSE_KEYS, censusOfSource, emptyCensus,
   proseFloorCensusOfSource,
 } from './phoneFloorCensus.shared.mjs';
-import { PHONE_PROSE_FLOOR, chromeFontSize, proseFontSize } from '../../src/design/proseScale.js';
+import { DESK_CHROME_FLOOR, PHONE_PROSE_FLOOR, chromeFontSize, proseFontSize } from '../../src/design/proseScale.js';
 import { legacy } from '../../src/design/tokens.js';
 import { layoutArrow, padTarget, slipFont } from '../../src/components/nav/arrowGeometry.js';
 
@@ -78,15 +78,21 @@ const ROOT = process.cwd();
 const ROSTER = Object.freeze({
   'src/App.jsx': {
     surface: "the phone's bottom bar — the WHOLE of the primary nav below 1024px, where the painted words leave the header",
-    chrome: 1, prose: 0, ruled: 0,
+    // 1 → 0 (CURES LOOK 2, unit (21)): the words' floor of the chair's (12) set the bar's seats at 14 px, a pressed word's floor,
+    // as a plain size; the one site no longer passes through the chrome helper.
+    chrome: 0, prose: 0, ruled: 0,
   },
   'src/components/HomeHero.jsx': {
     surface: 'the /create hero: the tier gauge (station labels + population bands) and the at-cap unlock block',
-    chrome: 1, prose: 3, ruled: 0,
+    // SITE-PAGE CREATE FIRST 8, unit (e): the four sites set a fixed 14 px at every width (the floor of writing),
+    // held by tests/components/createFirstFloor.test.js; none passes through a helper now.
+    chrome: 0, prose: 0, ruled: 0,
   },
   'src/components/AnonTierTeaser.jsx': {
     surface: "the /create pricing cards shown once an anonymous visitor is capped — the Founder card's own defect line",
-    chrome: 2, prose: 2, ruled: 0,
+    // chrome 2 → 1, prose 2 → 0 (FIXES 1, rows i-23, i-16 and i-37; the chair's ruling of 12:59 UTC on 2026-12-19): the
+    // unit beside a price, the tagline and the list now draw at 14 px at every width, above the floor.
+    chrome: 1, prose: 0, ruled: 0,
   },
   'src/components/generate/WizardEmptyState.jsx': {
     surface: 'the /create landing frame that mounts the hero and the mode picker',
@@ -109,14 +115,18 @@ const ROSTER = Object.freeze({
   // it, and its second line — the tier and the population, tracked uppercase at FS.xxs — was
   // 10 px at 375 wide. It fell between the two censuses exactly as the roster's docblock
   // predicts a file can: the dossier census governs `src/components/new` and this is not that,
-  // and this roster had only the pre-generate surfaces.
+  // and this roster had only the pre-generate surfaces. LEFT THE SURFACE (DRAFT ACTIONS 4, 2026-12-15): that second line now
+  // stands in the look's label size (`--oc-type-uiS`, 12 px at a phone by its own clamp, held by e2e/draft-bar-name.spec.js
+  // at 390), the mock's form, so no literal size is left for the floor's helper: the row falls 1 -> 0.
   'src/components/generate/WizardOutputToolbar.jsx': {
-    surface: "the post-generate title strip pinned above the dossier: the settlement's name, its tier and its population",
-    chrome: 1, prose: 0, ruled: 0,
+    surface: "the post-generate title strip at the dossier's head: the settlement's name, its tier and its population",
+    chrome: 0, prose: 0, ruled: 0,
   },
+  // STRICT C (rows M8 to M10): the card's small head, title and line are gone with their words, and its one
+  // chrome-floor site with them: the row falls 1 -> 0.
   'src/components/home/WelcomeBackCard.jsx': {
     surface: "the signed-in /create card above the hero",
-    chrome: 1, prose: 0, ruled: 0,
+    chrome: 0, prose: 0, ruled: 0,
   },
   'src/components/AccountMenu.jsx': {
     surface: "the painted arrow's brass plate — the Sign In slip on every page, and the signed-in name",
@@ -135,15 +145,20 @@ const ROSTER = Object.freeze({
   // surface, which is what this file is for.
   'src/components/PricingPage.jsx': {
     surface: 'the /pricing page frame: the anti-AI line, the no-hidden-fees sentence, the redeem notice, the one-time band and the local-mode note',
-    chrome: 0, prose: 2, ruled: 0,
+    // FELL 0/2/0 -> 0/0/0 (SITE-PAGE PRICING 4, 2026-12-08): the page is composed in the site grammar
+    // under `.sg`; every size it prints is declared in its stylesheet (PROSE_FLOOR_STYLESHEETS below).
+    chrome: 0, prose: 0, ruled: 0,
   },
   'src/components/pricing/PricingBands.jsx': {
     surface: "/pricing bands 2 to 5: the Surveyor band, the Founder charter's chair meter, the task menu, the entitlement ladder and the FAQ",
-    chrome: 2, prose: 2, ruled: 0,
+    // FELL 2/2/0 -> 0/0/0 (SITE-PAGE PRICING 4, 2026-12-08): as the page frame above.
+    chrome: 0, prose: 0, ruled: 0,
   },
   'src/components/pricing/PricingTierCards.jsx': {
     surface: "/pricing's tier cards and credit-pack tiles: the recommended stamp, the taglines, the feature rows, the seat line, the discount and pack labels",
-    chrome: 3, prose: 1, ruled: 0,
+    // FELL 3/1/0 -> 0/0/0 (SITE-PAGE PRICING 4, 2026-12-08): the cards and tiles are gone; what the file
+    // still draws (the plan lines, the pack rows) takes its sizes from the page's stylesheet.
+    chrome: 0, prose: 0, ruled: 0,
   },
 });
 
@@ -170,10 +185,44 @@ const ROSTER = Object.freeze({
  * EXACT in both directions, for the reason the chrome roster's own baselines are.
  */
 const PROSE_FLOOR_ROSTER = Object.freeze({
-  'src/components/PricingPage.jsx': { floored: 9 },
-  'src/components/pricing/PricingBands.jsx': { floored: 12 },
-  'src/components/pricing/PricingTierCards.jsx': { floored: 3 },
+  // FELL 9, 12 and 3 -> 0, 0 and 0 (SITE-PAGE PRICING 4, 2026-12-08, the chair's ruling on the pricing
+  // lane's question): the page is composed in the site grammar and no longer sizes a line inline. The
+  // rows stay at zero, exact, so a size written back into these files is seen.
+  'src/components/PricingPage.jsx': { floored: 0 },
+  'src/components/pricing/PricingBands.jsx': { floored: 0 },
+  'src/components/pricing/PricingTierCards.jsx': { floored: 0 },
 });
+
+/**
+ * ⭐ THE PROSE FLOOR, RE-POINTED TO WHERE THE PAGE NOW DECLARES ITS SIZES (SITE-PAGE PRICING 4,
+ * 2026-12-08; the chair's ruling: "the prose arm reads the page's own stylesheet: no size declared
+ * there is under the phone's prose floor").
+ *
+ * /pricing's sizes left the JSX for the page's own stylesheet under `.sg`, so the JSX walk above now
+ * judges nothing there. A stylesheet's size is a literal, and a literal can be judged from source:
+ * EVERY `font-size` this sheet declares, at any width, is a pixel figure at or above the phone's prose
+ * floor. A size in any other unit cannot be judged here and reds as such. (The grammar's own 12 px
+ * chrome labels, the table's group heads and column heads, are declared in `siteGrammar.css`, which
+ * is the grammar's and not this page's.)
+ *
+ * `judged` is the ANCHOR AGAINST A VACUOUS PASS: the count of size declarations the arm judged in the
+ * sheet when it was re-pointed, pinned as a floor. A sheet that stopped declaring sizes, or a parse
+ * that stopped finding them, reads as fewer and reds.
+ */
+const PROSE_FLOOR_STYLESHEETS = Object.freeze({
+  // judged 10 -> 9 (SITE-PAGE PRICING 5): the plan's name left the price row for its column's head, and its
+  // 16 px rule (.pr-name) left the sheet with it; the actual count is 9.
+  'src/styles/pricingPage.css': { surface: '/pricing, composed in the site grammar', judged: 9 },
+});
+
+/** Every `font-size` a stylesheet declares (comments stripped): its figure in px, or null if not px. */
+function sizesOfStylesheet(css) {
+  const body = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  return [...body.matchAll(/font-size\s*:\s*([^;}]+)/g)].map((m) => {
+    const px = /^\s*(\d+(?:\.\d+)?)px\s*(?:!important)?\s*$/.exec(m[1]);
+    return { decl: m[1].trim(), px: px ? Number(px[1]) : null };
+  });
+}
 
 /**
  * ⛔ THE EXCEPTION REGISTER (the chair's ruling on lane 28's stop, ODQ §934.26).
@@ -260,7 +309,11 @@ describe('THE PHONE FLOORS ON THE PUBLIC CHROME — the bottom nav and /create',
     expect(
       CENSUS.chrome.length + CENSUS.prose.length + CENSUS.bare.length + CENSUS.ruled.length,
       'the walk judged no sub-floor sizes at all — the `fontSize` shape it looks for has changed',
-    ).toBeGreaterThanOrEqual(10);
+    // 10 → 9 (CURES LOOK 2, unit (21)): the one site the words' floor took out of the bottom bar's row (above);
+    // 9 → 8 (STRICT C, row M8): the one site that went with WelcomeBackCard's small head (above). No other.
+    // 8 → 5 (FIXES 1, rows i-16, i-23 and i-37; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the
+    // three sites of AnonTierTeaser.jsx that now draw at 14 px at every width, above the floor (below). No other.
+    ).toBeGreaterThanOrEqual(5);
   });
 
   test('every sub-floor size on these surfaces passes through a helper or carries a ruling', () => {
@@ -312,13 +365,15 @@ describe('THE PHONE FLOORS ON THE PUBLIC CHROME — the bottom nav and /create',
     ).toEqual(expected);
   });
 
-  test('DESKTOP IS UNTOUCHED: both helpers are the identity above the breakpoint', () => {
+  test('DESKTOP IS UNTOUCHED: both helpers are the identity above the breakpoint, but for the words\' floor', () => {
     // The order the cure was taken under is "every chrome label >= 12px and prose >= 14px
     // on the phone; the desktop sizes unchanged". This is the second half, and it is a
     // property of the helpers rather than of any one call site — so it holds for every
     // site in the roster at once, including the ones added tomorrow.
     for (const [key, px] of Object.entries(legacy.FS)) {
-      expect(chromeFontSize(px, false), `chromeFontSize moved FS.${key} on desktop`).toBe(px);
+      // THE WORDS' FLOOR (the twenty-first chair's (12), CURES LOOK 1; re-aimed by CURES LOOK 2, unit (21)): at the desk a chrome
+      // size stands at 12 px or more, and every size at or above the floor is untouched.
+      expect(chromeFontSize(px, false), `chromeFontSize moved FS.${key} on desktop`).toBe(Math.max(px, DESK_CHROME_FLOOR));
       expect(proseFontSize(px, false), `proseFontSize moved FS.${key} on desktop`).toBe(px);
       // …and on a phone neither may LOWER a size: they are floors, never caps.
       expect(chromeFontSize(px, true)).toBeGreaterThanOrEqual(Math.min(px, PHONE_CHROME_FLOOR));
@@ -395,10 +450,25 @@ describe('THE PHONE FLOORS ON THE PUBLIC CHROME — the bottom nav and /create',
       SUB_PROSE_KEYS.size,
       'no FS token reads below the prose floor — the token table or the floor moved',
     ).toBeGreaterThan(SUB_FLOOR_KEYS.size);
-    expect(
-      PROSE_CENSUS.prose.length,
-      'the prose-floor walk judged nothing — the roster files stopped carrying floored prose',
-    ).toBeGreaterThanOrEqual(20);
+    // RE-STATED ON THE NEW HOST (SITE-PAGE PRICING 4, 2026-12-08): the roster files carry no floored
+    // prose now (">= 20" judged held until the page took the grammar); the anchor is the stylesheet's
+    // count of size declarations judged, pinned as a floor at its actual count.
+    for (const [rel, row] of Object.entries(PROSE_FLOOR_STYLESHEETS)) {
+      expect(existsSync(join(ROOT, rel)), `${rel} is gone: re-point the row`).toBe(true);
+      const sizes = sizesOfStylesheet(readFileSync(join(ROOT, rel), 'utf8'));
+      expect(
+        sizes.length,
+        `the prose-floor walk judged fewer size declarations in ${rel} than when it was pinned`,
+      ).toBeGreaterThanOrEqual(row.judged);
+      expect(
+        sizes.filter((d) => d.px === null).map((d) => d.decl),
+        `${rel} declares a size this arm cannot judge (not a px figure)`,
+      ).toEqual([]);
+      expect(
+        sizes.filter((d) => d.px < PHONE_PROSE_FLOOR).map((d) => d.decl),
+        `${rel} declares a size under the ${PHONE_PROSE_FLOOR}px phone prose floor`,
+      ).toEqual([]);
+    }
 
     expect(
       PROSE_CENSUS.bare,

@@ -40,11 +40,14 @@ const birthApp = (seed) => {
 const cardHeaders = (town, label) => {
   const { container, unmount } = render(<EconomicsTab settlement={town} narrativeNote={null} />);
   for (const e of [...container.querySelectorAll('[aria-expanded="false"]')]) if (/Economic Flows/.test(e.textContent || '')) fireEvent.click(e);
-  const rows = [...container.querySelectorAll('span')].filter((s) => s.textContent === label).map((s) => s.parentElement?.textContent || '');
+  // THE SWITCH (T-19): a card is the kit's Entry; its header row is the entry's lead (title, need, state word)
+  const rows = [...container.querySelectorAll('section.lk-ledger-flow')]
+    .filter((e) => [...(e.querySelector('.lk-entry__name')?.childNodes || [])].some((c) => c.nodeType === 3 && c.textContent === label))
+    .map((e) => e.querySelector('.lk-entry__lead')?.textContent || '');
   unmount();
   return rows;
 };
-const CHIPS = ['✓ Running', '○ Operational', 'Impaired', 'Feeder impaired', 'Feeder missing', 'On a substitute', 'Strained', 'Trade dependent', 'Entrepôt']; // W2: the five words of a line's state by cause in the old word's place
+const CHIPS = ['Running', 'Operational', 'Impaired', 'Feeder impaired', 'Feeder missing', 'On a substitute', 'Strained', 'Trade dependent', 'Entrepôt']; // W2: the five words of a line's state by cause in the old word's place
 /** @param {any} town */
 const names = (town) => town.institutions.map((/** @type {any} */ i) => i.name);
 
@@ -71,7 +74,7 @@ describe('under a siege, a chain that runs only through an "Access to ..." row p
     expect(town.economicState.primaryExports, 'anchored: the sea route open').toContain('Salted fish (naval route only)');
     const rows = cardHeaders(town, 'Fishing & Seafood');
     expect(rows.length).toBeGreaterThan(0);
-    expect(rows.map((r) => [r.includes('✓ Running'), r.includes('Impaired')])).toEqual(rows.map(() => [true, false]));
+    expect(rows.map((r) => [r.includes('Running'), r.includes('Impaired')])).toEqual(rows.map(() => [true, false]));
   }, 60000);
 
   test('guard: a siege town whose own church stands keeps its chip (rww-village-under_siege-1)', () => {
@@ -79,6 +82,6 @@ describe('under a siege, a chain that runs only through an "Access to ..." row p
     expect(names(town), 'anchored: its own church').toContain('Parish church');
     const rows = cardHeaders(town, 'Faith & Worship');
     expect(rows.length).toBeGreaterThan(0);
-    expect(rows.every((r) => r.includes('✓ Running'))).toBe(true);
+    expect(rows.every((r) => r.includes('Running'))).toBe(true);
   }, 60000);
 });

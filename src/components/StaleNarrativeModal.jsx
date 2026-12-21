@@ -22,7 +22,7 @@ import { X } from 'lucide-react';
 import { useStore } from '../store/index.js';
 import { CREDIT_COSTS } from '../store/creditsSlice.js';
 import { t } from '../copy/index.js';
-import { INK, MUTED, SECOND, BORDER, CARD, CARD_HDR, GOLD, GOLD_DEEP, sans, FS } from './theme.js';
+import { INK, MUTED, SECOND, BORDER, CARD, CARD_HDR, GOLD, sans, FS } from './theme.js';
 import IconButton from './primitives/IconButton.jsx';
 import useDialogFocusTrap from './primitives/useDialogFocusTrap.js';
 import useIsMobile from '../hooks/useIsMobile.js';
@@ -119,12 +119,16 @@ export default function StaleNarrativeModal({
             type="button"
             onClick={onRegenerate}
             aria-label={t('staleNarrative.regenerateTitle')}
+            className="sf-blot"
             style={{
               display: 'flex', alignItems: 'center', gap: 10,
               padding: '10px 12px',
-              background: GOLD,
-              border: `1px solid ${GOLD_DEEP}`,
-              color: INK, fontFamily: sans,
+              // THE INK BLOTS (LOOK BUTTONS 1, U7): the main action's gold, a blot once the late sheet arrives
+              '--blot-ink': GOLD,
+              // BLOT EACH 1 (B3): no line and no fill until the late sheet; the words in the body's ink until then
+              background: 'var(--blot-fill, transparent)',
+              border: '1px solid var(--blot-line, transparent)',
+              '--blot-words': INK, color: 'var(--blot-on, var(--oc-ink-body))', fontFamily: sans,
               cursor: 'pointer', textAlign: 'left',
             }}
           >
@@ -142,12 +146,16 @@ export default function StaleNarrativeModal({
             type="button"
             onClick={onClose}
             aria-label={t('staleNarrative.continueTitle')}
+            className="sf-blot"
             style={{
               display: 'flex', alignItems: 'center', gap: 10,
               padding: '10px 12px',
-              background: CARD,
-              border: `1px solid ${BORDER}`,
-              color: SECOND, fontFamily: sans,
+              // THE INK BLOTS (LOOK BUTTONS 1, U7): an ordinary action, the sepia ink and its words
+              '--blot-ink': 'var(--oc-btn-blotsepia)',
+              // BLOT EACH 1 (B3): no line and no fill until the late sheet; the words in the body's ink until then
+              background: 'var(--blot-fill, transparent)',
+              border: '1px solid var(--blot-line, transparent)',
+              '--blot-words': 'var(--oc-btn-blotsepiaink)', color: 'var(--blot-on, var(--oc-ink-body))', fontFamily: sans,
               cursor: 'pointer', textAlign: 'left',
             }}
           >

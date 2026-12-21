@@ -21,9 +21,6 @@
  * @enforced-by tests/components/CardVoice.test.jsx
  */
 import { createContext, useContext, useEffect, useState } from 'react';
-import { FS, MUTED, swatch } from '../theme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
 /** @typedef {{ audience: string, settlement?: unknown, customTraditions?: unknown }} VoicesAudienceValue */
 /** THE AUDIENCE OF A PAGE'S VOICES: 'owner' alone hears them. Default: a reader (fail-closed). */
@@ -54,9 +51,19 @@ export function useVoicesModule(active) {
   return mod;
 }
 
-/** The DM mark's box (the dossier's owner-only style: `DailyLifeTab.jsx :: DM_BOX`). */
-const DM_INK = swatch['#4A1A4A'];
-const DM_LINE = Object.freeze({ borderLeft: `3px solid ${DM_INK}`, paddingLeft: 6, marginTop: 2, fontStyle: 'normal' });
+/**
+ * THE NEW LOOK (LOOK PANELS 3, unit 2; T-45 point 1 (b)): the slot draws as the look's sample draws a card's quote
+ * (`organic/samples/look/look-voice.css`): the site's serif, italic, at the kit's detail size (`--oc-type-uiL`, a clamp the
+ * same at every width and above every tab's floor of writing) in the page's body ink; the byline upright in the secondary
+ * ink at the same size; the liar's DM note with no stripe, its mark in the site's sans at the label size. Inline rules
+ * reading the root's variables (`organicVars.css`): no sheet is added. Pinned in tests/components/lookPanelsCardVoice.test.jsx.
+ */
+const VOICE = Object.freeze({ marginTop: '0.35rem', fontFamily: "'Lora', 'Crimson Text', Georgia, serif", fontSize: 'var(--oc-type-uiL)', lineHeight: 1.5, color: 'var(--oc-ink-body)' });
+const UPRIGHT = Object.freeze({ fontStyle: 'normal', color: 'var(--oc-ink-secondary)' });
+const DM_LINE = Object.freeze({ ...UPRIGHT, marginTop: '0.25rem' });
+const DM_MARK = Object.freeze({ fontFamily: "'Nunito', system-ui, sans-serif", fontSize: 'var(--oc-type-uiS)', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--oc-ink-secondary)' });
+/** The roots and bond lines: the page's plain voice at the same detail size, upright, in the body ink. */
+const ROOTS = Object.freeze({ marginTop: '0.35rem', fontSize: 'var(--oc-type-uiL)', lineHeight: 1.5, color: 'var(--oc-ink-body)' });
 
 /**
  * @param {{ settlement?: any, kind: string, id: string | null | undefined, dm?: boolean, inset?: number | string, byline?: boolean }} props
@@ -71,21 +78,20 @@ export default function CardVoice({ settlement: own = null, kind, id, dm = true,
   const settlement = own || given;
   const owner = audience === 'owner' && !!settlement && !!id;
   const mod = useVoicesModule(owner);
-  const mobile = useIsMobile();
   if (!owner || !mod) return null;
   const quote = mod.quoteFor(mod.voicePlanOf(settlement, { audience, customTraditions }), kind, id);
   if (!quote || (quote.liar && !dm)) return null;
   const { name, role } = quote.speaker;
   return (
     <div data-testid="card-voice" data-voice-line={quote.lineId} data-voice-kind={kind}
-      style={{ marginTop: 4, paddingLeft: inset, fontSize: proseFontSize(FS.xs, mobile), color: swatch.inkMag3, lineHeight: 1.4 }}>
+      style={{ ...VOICE, paddingLeft: inset }}>
       <span style={{ fontStyle: 'italic' }}>{`“${quote.text}”`}</span>
       {/* R3-8 (the chair's ruling at 2d243dac6): the attribution is a BYLINE on its own line, `Name, role`, no dash; the
           print twin says the same words (`pdf/primitives/CardVoice.jsx`) */}
-      {byline && <div data-testid="card-voice-by" style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>{role ? `${name}, ${role}` : name}</div>}
+      {byline && <div data-testid="card-voice-by" style={UPRIGHT}>{role ? `${name}, ${role}` : name}</div>}
       {quote.liar && (
-        <div data-testid="card-voice-dm" data-layer="dm" style={{ ...DM_LINE, fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>
-          <span style={{ fontWeight: 800, color: DM_INK, letterSpacing: '0.04em' }}>DM</span>{` In truth, ${quote.liar.inTruth}.`}
+        <div data-testid="card-voice-dm" data-layer="dm" style={DM_LINE}>
+          <span style={DM_MARK}>DM</span>{` In truth, ${quote.liar.inTruth}.`}
         </div>
       )}
     </div>
@@ -106,12 +112,11 @@ export function CardRoots({ settlement: own = null, npc, inset = 0 }) {
   const settlement = own || given;
   const owner = audience === 'owner' && !!settlement && !!npc;
   const mod = useVoicesModule(owner);
-  const mobile = useIsMobile();
   if (!owner || !mod) return null;
   const line = mod.rootsLineOf(settlement, npc);
   const bond = mod.bondLineOf(settlement, npc);
   if (!line && !bond) return null;
-  const style = { marginTop: 4, paddingLeft: inset, fontSize: proseFontSize(FS.xs, mobile), color: swatch.inkMag3, lineHeight: 1.4 };
+  const style = { ...ROOTS, paddingLeft: inset };
   return (
     <>
       {line && <div data-testid="card-roots" style={style}>{line}</div>}

@@ -379,7 +379,7 @@ export default function CustomContentPanel({ initialPrompt = '' }) {
               data-testid="content-unsupported"
               style={{ display: 'flex', flexDirection: 'column', gap: 4 }}
             >
-              <Eyebrow>Asked for, but the engine has no registered rule</Eyebrow>
+              <Eyebrow>Asked for, but not supported</Eyebrow>
               {unsupported.map((entry, index) => (
                 <div key={index} style={{ display: 'flex', alignItems: 'center', gap: SP.xs, flexWrap: 'wrap' }}>
                   <FieldLabelBadge kind="unsupported" />

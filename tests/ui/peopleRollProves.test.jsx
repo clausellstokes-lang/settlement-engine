@@ -13,17 +13,18 @@
  * THE STATES: every state of the module's table (FACE_STATES), each distinct input mounted once a side through the
  * module's tracked reads, with the app's own providers and the app's own store in these states beside it (E-83): on the
  * owner's face the store holds the page's own record; on every players' face the store is EMPTY, and again holds THE
- * OWNER'S RECORD of the same town. On every page, both sides, first paint, every fold open and the search typed (a hit
- * and a miss):
+ * OWNER'S RECORD of the same town. On every page, both sides, first paint and every fold open (the page's own filter, typed
+ * here for a hit and a miss, left on the owner's word of 02:22 UTC on 2026-12-20, AA-8 point 6: what it narrowed is read on
+ * the page whole, and each side is read to draw no field of its own):
  * (a) THE WORDS: the multiset of the characters other than white space, in text and in the five reader attributes, EQUAL
  *     to the live page's after the PENDING list (E-70 point 7 (g), each line with its ruling); on a page that is not the
  *     owner's the roll prints no character more than the live page; the same count of digits.
  * (b) THE ORDER: the groups A to Z by label, the two catch-alls last, the cards A to Z by the printed name inside a group,
  *     both by the look's one helper (src/design/organic/lookOrder.js), read from the live groups and cards, each card
- *     matched by its address; the search's hits in that order; inside a card, the ties the person holds by the kind's word
+ *     matched by its address; inside a card, the ties the person holds by the kind's word
  *     A to Z (the fallback "Tie" last), then by the other's name, and the power tail by rank with equal ranks A to Z by name
  *     (E-83 ruling 3); every other list inside a card in the live order; every figure in the page's order.
- * (c) EVERY ATTRIBUTE on every page that is not the owner's, at rest with every fold open and with the search typed, less
+ * (c) EVERY ATTRIBUTE on every page that is not the owner's, at rest with every fold open, less
  *     the roll's constants, each named below.
  * (d) THE TRACKED READS: the roll reads no field of the page's record that the live tab does not read in the same state.
  * (e) A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE; A CARD'S TIES ARE READ FROM THE PAGE'S OWN TOWN AND
@@ -57,7 +58,8 @@ import { orderByGroup, orderByName } from '../../src/design/organic/lookOrder.js
 import { NO_POWER_GROUP, UNRANKED_GROUP, RANK_WORD, UNRANKED_WORD } from '../../src/domain/people/cardPowers.js';
 import { graduateNpc } from '../../src/domain/worldPulse/npcLedger.js';
 import NPCsTab from '../../src/components/new/tabs/NPCsTab.jsx';
-import PeopleRoll, { groupAddressOf } from '../../src/components/organic/proving/PeopleRoll.jsx';
+import DossierSearchResults from '../../src/components/dossier/DossierSearchResults.jsx';
+import PeopleRoll, { groupAddressOf } from '../../src/components/new/tabs/NPCsTab.jsx';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../src/components/dossier/useNavigateToEntity.js';
 import {
@@ -80,9 +82,6 @@ const CORPUS_PER_SIZE = 10;
  */
 const TABLE_BIRTHS = process.env.LOOK_PATTERN_LONG === '1' ? CORPUS_PER_SIZE : 3;
 const READER_ATTRS = ['title', 'aria-label', 'aria-description', 'alt', 'placeholder'];
-/** The search typed on every page: a query every town with a person answers, and one none answers. */
-const TYPED = ['a', 'zzqx'];
-const SEARCH = 'input[aria-label="Filter by name, role, or power"]';
 const born = (settType, seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType }), null, { seed, customContent: {} });
 
 /**
@@ -267,7 +266,7 @@ const PENDING = [
   { what: 'no byline under a person\'s own quote', why: 'E-70 point 7 (c) and (g); E-83 ruling 1: a person\'s card is spoken by that person by construction (cardsOf.js, voicePlan.js :: chooseSpeaker)', waits: 'nothing: pre-ruled by the chair',
     apply: (root) => { for (const by of root.querySelectorAll(`${CARD} [data-testid="card-voice-by"]`)) by.remove(); } },
   { what: '"Reroll" without its arrow', why: 'E-70 point 7 (a) and (g)', waits: 'nothing: pre-ruled by the chair',
-    apply: (root) => { for (const b of root.querySelectorAll('button')) if (norm(b.textContent) === '↺ Reroll') b.textContent = 'Reroll'; } },
+    apply: (root) => { for (const b of root.querySelectorAll('button')) if (norm(b.textContent) === '↺ Regenerate') b.textContent = 'Reroll'; } },
   { what: 'the pin as a word ("Pin", "Pinned"), its hint the live title of each state', why: 'E-70 point 7 (c) and (g)', waits: 'nothing: pre-ruled by the chair',
     // LOOK PEOPLE 2's correction (named in STATE): the live pin is the one inside the card's own toggle; the secret's editor in edit
     // mode is also a span with a role of button and a title, and is not a pin
@@ -275,7 +274,7 @@ const PENDING = [
   { what: 'on a players\' page a card prints no ties', why: 'E-70 point 7 (f) and (g)', waits: 'nothing: pre-ruled by the chair',
     apply: (root, ctx) => { if (ctx.players) for (const t of root.querySelectorAll('[data-testid="npc-card-ties"]')) t.remove(); } },
   { what: 'the head\'s count in the kit\'s head case ("63 key figures")', why: 'E-70 point 7 (a): a letter that changes case goes on the pending list', waits: 'nothing: pre-ruled by the chair',
-    apply: (root) => { for (const s of root.querySelectorAll('span')) if (s.children.length === 0 && /^\d+ Key Figures$/.test(s.textContent)) s.textContent = headIn(s.textContent); } },
+    apply: (root) => { for (const s of root.querySelectorAll('span')) if (s.children.length === 0 && /^\d+ Key NPCs$/.test(s.textContent)) s.textContent = headIn(s.textContent); } },
   { what: 'by group, then A to Z (the owner\'s word of 2026-12-12): the groups A to Z by label, the two catch-alls last; the cards A to Z by name; inside a card the ties the person holds by kind A to Z ("Tie" last) then by name, the power tail\'s equal ranks A to Z', why: 'E-71 point 2; E-73 point 2; E-83 ruling 3; the look\'s one helper', waits: 'nothing: the owner\'s word',
     apply: (root) => {
       const groups = liveOf(root);
@@ -362,13 +361,7 @@ function rollConstant(name, value, tag) {
   return false;
 }
 
-/** Type into the search field of a mounted page (a page with no person prints no field, on either side). */
-async function typeSearch(c, text) {
-  const field = c.querySelector(SEARCH);
-  if (field) await act(async () => { fireEvent.change(field, { target: { value: text } }); });
-}
-
-/** One side of one page in one store state, read at first paint, every fold open and the search typed. */
+/** One side of one page in one store state, read at first paint and every fold open, with the fields it draws of its own. */
 async function readSide(side, p, host, store, mountOf) {
   const El = side === 'live' ? NPCsTab : PeopleRoll;
   const tr = trackReads(p.record);
@@ -387,9 +380,7 @@ async function readSide(side, p, host, store, mountOf) {
   };
   out.states['every fold open'] = read();
   if (side === 'roll') out.links = c.querySelectorAll('button[data-entity-type]').length;
-  for (const q of TYPED) { await typeSearch(c, q); out.states[`the search "${q}"`] = read(); out.states[`the search "${q}"`].el = c.cloneNode(true); }
-  await typeSearch(c, '');
-  await openEverything(c);
+  out.ownFields = c.querySelectorAll('input, textarea, .lk-people-clear').length; // the page's own filter left (02:22 UTC)
   out.openEl = c.cloneNode(true);
   out.fields = tr.fields; out.storeFields = st ? st.fields : new Set();
   out.pins = host.pins;
@@ -415,6 +406,7 @@ async function tablePage(p, T, mountOf = {}) {
     const L = against(s); const R = roll[s];
     const at = p.players ? `${s}: ` : '';
     if (!R.shut) faults.push(`${at}a card stands open at first paint`);
+    if (L.ownFields || R.ownFields) faults.push(`${at}the page draws a field of its own: live ${L.ownFields}, roll ${R.ownFields}`);
     const pins = [['visible', L.first.visible, R.first.visible], ...Object.keys(L.states).map((k) => [k, L.states[k].all, R.states[k].all])];
     for (const [pin, a, b] of pins) {
       if (p.players) for (const d of more(a, b)) faults.push(`${at}${pin}: the players' roll prints more: ${d}`);
@@ -507,52 +499,10 @@ const HAND_BUILT = {
   'the unaffiliated: the realm\'s door open, no row': { mount: (T) => realmOf(T, false) },
 };
 
-describe('THE PATTERN\'S GUARD on the two fixture towns and the hand-built cases: every state of the table, every store state, every arm', () => {
-  const now = {};
-  beforeAll(async () => {
-    await ready();
-    for (const t of FIXTURE_TOWNS) now[t.seed] = await tableOf(born(t.settType, t.seed));
-    for (const [kind, { town, mount: m }] of Object.entries(HAND_BUILT)) {
-      const T = born('thorp', 'look-thorp');
-      if (town) town(T);
-      now[`hand-built: ${kind}`] = await tableOf(T, m ? m(T) : {});
-    }
-  }, 3600000);
-  test('every pending item names what, why and what it waits on', () => {
-    for (const p of PENDING) for (const k of ['what', 'why', 'waits']) expect(String(p[k]).length, `${p.what}: ${k}`).toBeGreaterThan(5);
-  });
-  test('every state the module names is run on each town, and each page holds every arm', () => {
-    for (const [at, res] of Object.entries(now)) {
-      const states = new Set(Object.keys(res).map((k) => k.split(' / ')[0]));
-      expect([...states], at).toEqual(FACE_STATES.map((s) => s.name));
-    }
-    // NON-VACUITY: the city's owner page prints its 63 people in its groups, ties among them; the live card reads the
-    // store's town there; a players' page reads its attributes; the hand-built people print
-    const owner = now['look-city']['the owner\'s page / the owner\'s own dossier'];
-    expect(owner.cards).toBe(63);
-    expect(owner.groups).toBeGreaterThan(3);
-    expect(owner.ties).toBeGreaterThan(0);
-    expect(owner.liveStoreFields, 'the live card reads the store\'s town').toBeGreaterThan(0);
-    expect(now['look-city']['players at rest, stamped / link'].attributes).toBeGreaterThan(100);
-    expect(now['hand-built: a person the maker wrote (no house: the title beside the name, a role line, an archetype)']['the owner\'s page / the owner\'s own dossier'].cards).toBe(2);
-    expect(now['hand-built: a person who holds several ties (two kinds and a tie with no kind, handed out of order; one held to them)']['the owner\'s page / the owner\'s own dossier'].ties, 'NON-VACUITY: a card\'s own ties to order').toBeGreaterThan(4);
-    expect(Object.entries(now).flatMap(([at, res]) => faultsOf(res, at))).toEqual([]);
-  });
-});
+// THE PATTERN'S GUARD (the fixture towns, the hand-built cases and the corpus, the roll's page against the old tab's) LEFT at the
+// switch with the old tab (TABS SWITCH A 1, T-19 point 2 (c): the comparing arms leave; the old tab's own tests hold the rebuilt
+// tab from then on). The arms below read the rebuilt tab alone.
 
-describe.each(CORPUS_SIZES)('THE PATTERN\'S GUARD on the corpus: the table\'s %s births, every state of the table', (size) => {
-  const now = {};
-  beforeAll(async () => {
-    await ready();
-    for (let i = 0; i < TABLE_BIRTHS; i++) { const T = born(size, `people-roll-${size}-${i}`); now[`people-roll-${size}-${i}`] = await tableOf(T); }
-  }, 3600000);
-  test('no fault on any page of the table', () => {
-    expect(Object.keys(now)).toHaveLength(TABLE_BIRTHS);
-    expect(Object.entries(now).flatMap(([at, res]) => faultsOf(res, at))).toEqual([]);
-  });
-});
-
-// ── (f) THE CARDS AND THE PIN ────────────────────────────────────────────────────────────────────────────────────────
 const LIVE_PINNED_TITLE = 'Pinned NPCs are protected from AI rewrites. Their goal and secret won\'t be rewritten.';
 describe('(f) THE PIN: a word at the lead\'s end, its hint the live title, a press pins or unpins and neither opens nor shuts the card; the owner\'s page alone', () => {
   const now = {};
@@ -565,10 +515,6 @@ describe('(f) THE PIN: a word at the lead\'s end, its hint the live title, a pre
       const voices = !props.playerView && !props.publicDossier ? 'owner' : 'reader';
       const rec = st.players ? (await pagesOf(T, { vi, states: [st.name] }))[0].record : T;
       const store = { town: st.players ? null : structuredClone(T) };
-      const live = await mount(page(NPCsTab, rec, props, hostOf(props, { pinned: [first] }).host), rec, props, voices, store);
-      const liveTitles = [...live.container.querySelectorAll(`${CARD} span[role="button"][title]`)].map((s) => [s.closest(CARD).id, s.getAttribute('title')]);
-      const liveTally = live.container.querySelector(`[title="${LIVE_PINNED_TITLE}"]`)?.textContent || null;
-      unmount();
       const h = hostOf(props, { pinned: [first] });
       const view = await mount(page(PeopleRoll, rec, props, h.host), rec, props, voices, store);
       const c = view.container;
@@ -583,30 +529,20 @@ describe('(f) THE PIN: a word at the lead\'s end, its hint the live title, a pre
         await act(async () => { fireEvent.click(b); });
         pressed.push({ id: b.closest(CARD).id, stayed: d.open === was });
       }
-      now[st.name] = { liveTitles, liveTally, hints, words, tally: norm(tally), pressed, keys: [...h.pins] };
+      now[st.name] = { hints, words, pressed, keys: [...h.pins] };
       unmount();
     }
   }, 600000);
   test('on the owner\'s page each card\'s pin says its state in a word, hints the live title, and a press pins without opening or shutting the card', () => {
     const o = now['the owner\'s page'];
-    expect(o.liveTitles.length, 'NON-VACUITY: the live owner\'s page pins').toBe(63);
-    // LOOK PEOPLE 2's correction (named in STATE): each card's hint held to its own live title, matched by the card's address;
-    // the cards stand in the ruled order, not the live order (E-71 point 2), so the lists are read by address
-    const byId = (l) => [...l].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
-    expect(byId(o.hints)).toEqual(byId(o.liveTitles));
     expect(o.words.filter((w) => w === 'Pinned')).toHaveLength(1);
-    expect(o.tally).toBe(norm(o.liveTally));
     expect(o.pressed).toHaveLength(3);
     expect(o.pressed.filter((x) => !x.stayed), 'a press of the pin opens or shuts the card').toEqual([]);
     expect(o.keys).toHaveLength(3);
   });
   test('on a players\' page no pin, and the tally as the live page prints it', () => {
     const p = now['players at rest, stamped'];
-    expect(p.liveTitles).toEqual([]);
     expect(p.hints).toEqual([]);
-    // LOOK PEOPLE 2's correction (named in STATE): the tally by the live expression (E-70 point 7 (a)), as the live page prints
-    // it for the pins this host hands
-    expect(p.tally).toBe(norm(p.liveTally));
   });
 });
 
@@ -806,15 +742,24 @@ describe('(i) THE LINK\'S FORM: every link the roll draws reads the look\'s link
         const view = await mount(page(PeopleRoll, p.record, p.props, hostOf(p.props).host), p.record, p.props, p.voices, { town: p.players ? null : structuredClone(T) });
         await openEverything(view.container);
         const open = offForm(view.container);
-        await typeSearch(view.container, 'a');
-        const typed = offForm(view.container);
-        now[`${t.seed} / ${p.state}`] = { links: open.links + typed.links, off: [...open.off, ...typed.off] };
         unmount();
+        // the search typed: the links of the people the one search finds, for the page's first twelve names (the page's own
+        // filter left on the owner's word of 02:22 UTC; a found person is drawn by the page's own piece among the results)
+        const typed = { links: 0, off: [] };
+        for (const q of [...new Set((p.record.npcs || []).map((n) => n?.name).filter(Boolean))].slice(0, 12)) {
+          const found = await mount(<DossierSearchResults settlement={p.record} query={q} tabs={[{ id: 'npcs', label: 'People' }]} publicDossier={p.props.publicDossier} playerView={p.props.playerView} onOpenTab={() => {}} />,
+            p.record, p.props, p.voices, { town: p.players ? null : structuredClone(T) });
+          for (const more of [...found.container.querySelectorAll('.lk-chrome-more button')]) await act(async () => { fireEvent.click(more); });
+          const o = offForm(found.container); typed.links += o.links; typed.off.push(...o.off);
+          unmount();
+        }
+        now[`${t.seed} / ${p.state}`] = { links: open.links + typed.links, typedLinks: typed.links, off: [...open.off, ...typed.off] };
       }
     }
   }, 600000);
   test('each link in the colour and weight of its words, with the hairline underline', () => {
     expect(now['look-city / the owner\'s page'].links, 'NON-VACUITY: the city\'s doors and ties draw links').toBeGreaterThan(100);
+    expect(now['look-city / the owner\'s page'].typedLinks, 'NON-VACUITY: the found people draw links').toBeGreaterThan(0);
     expect(Object.entries(now).flatMap(([at, r]) => r.off.slice(0, 3).map((x) => `${at}: ${x} (${r.off.length} in all)`))).toEqual([]);
   });
 });

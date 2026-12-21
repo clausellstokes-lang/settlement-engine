@@ -21,6 +21,12 @@
  */
 
 import { test, expect } from '@playwright/test';
+import { purchasesOpen } from '../src/lib/launchGate.js';
+
+// RE-AIMED TO THE SWITCH (CURES BROWSER 3), as e2e/box-action-lines.spec.js reads it: on a maker's page what cannot be used yet is
+// hidden (CURES LOOK 4, unit (k); src/components/organic/DossierRail.jsx `hideNotYetUsable`): a free account's "Export dossier" is
+// not drawn while exports are closed to it (src/lib/exportLaunchGate.js `exportsOpenFor`: staff, or `purchasesOpen()`).
+const PURCHASES_OPEN = purchasesOpen({ VITE_PURCHASES_OPEN: process.env.VITE_PURCHASES_OPEN });
 
 // A signed-in free-tier session. tier:'free' → canSave() true (maxSaves 3),
 // so the wizard renders the real "Save to Library" action (not the anon
@@ -55,7 +61,7 @@ function primaryCta(scope) {
 function dossierMeta(page) {
   return page
     .locator('main')
-    .getByText(/\b(thorp|hamlet|village|town|city|capital|metropolis)\b\s*·\s*pop\.?\s*\d/i)
+    .getByText(/\b(thorpe?|hamlet|village|town|city|capital|metropolis)\b\s*·\s*(pop\.?|population)\s*\d/i) // the bar's line since CURES LOOK 3, (27) w12: \"Town · population 344\"
     .first();
 }
 
@@ -102,7 +108,11 @@ test.describe('Tier 3.7 Flow C — signed-in save journey', () => {
     await waitForDossier(page);
 
     // 2. The signed-in free user sees the real save action (canSave true).
-    const saveBtn = page.getByRole('button', { name: /^Save to Library$/ });
+    // THE SAVE STANDS AMONG THE BOOKMARKS' ACTIONS (DRAFT ACTIONS 1, T-35 point 2 (c)): in the box, or under the docked row's
+    // "Actions" where the box does not stand.
+    await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 15_000 });
+    if (await page.locator('.lk-dr-row__more').isVisible()) await page.locator('.lk-dr-row__more > summary').click();
+    const saveBtn = page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ });
     await expect(saveBtn).toBeVisible({ timeout: 15_000 });
     await saveBtn.click();
 
@@ -129,7 +139,15 @@ test.describe('Tier 3.7 Flow C — signed-in save journey', () => {
     //    which renders the dossier chrome (name heading + Export action).
     await page.goto(`/settlements/${encodeURIComponent(saved.id)}`);
     await expect(page.getByText(saved.name, { exact: false }).first()).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByRole('button', { name: /Export Dossier|Building PDF/i })).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByRole('button', { name: /Back to list/i })).toBeVisible();
+    if (PURCHASES_OPEN) {
+      await expect(page.getByRole('button', { name: /Export dossier|Building PDF/i })).toBeVisible({ timeout: 15_000 });
+    } else {
+      // closed: the saved page's actions are drawn (positive control), its export is not
+      await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act').first()).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByRole('button', { name: /Export dossier|Building PDF/i })).toHaveCount(0);
+    }
+    // the saved page's way back is the site's own "Library" (the bar draws none since the owner's words of 2026-12-15, X-2 point 3 (a))
+    await expect(page.locator('.lk-db')).toBeVisible();
+    await expect(page.locator('header, nav').getByRole('button', { name: 'Library', exact: true }).filter({ visible: true }).first()).toBeVisible();
   });
 });

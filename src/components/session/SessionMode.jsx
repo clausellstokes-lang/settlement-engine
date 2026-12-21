@@ -28,16 +28,14 @@
  * first-paint bytes. Esc closes.
  */
 
+import '../../styles/organicKit.css'; // the kit's sheet, loaded with the kit (CURES REDS 2, unit 6)
 import { useMemo } from 'react';
 import CardVoice, { VoicesAudience } from '../primitives/CardVoice.jsx';
 import { personCardId } from '../../domain/voices/cardIds.js';
 import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
-import { FS, ELEV, swatch } from '../theme.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { isFaithEventEntry } from '../../domain/display/faithEventFilter.js';
 import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { composeTonightSheet, TONIGHT_COPY } from '../../domain/summary/tonightSheet.js';
 import TonightSheet from '../TonightSheet.jsx';
 import EconomyFreshnessNote from '../new/EconomyFreshnessNote.jsx';
@@ -51,57 +49,17 @@ import { faithPanelModel } from '../settlement/faithPanelModel.js';
 import { faithReadingOf } from '../../domain/dossier/faithReading.js';
 import { shownTraditionsOf, motifChipOf } from '../../domain/traditions/shownTraditions.js';
 import { CATEGORY_BY_KEY } from '../compendium/customCategoryDefs.js';
-import IconButton from '../primitives/IconButton.jsx';
-import Button from '../primitives/Button.jsx';
+import { Entry, Rating, SectionHead, SheetHead, Verb } from '../organic/Devices.jsx';
+import EditVerb from '../settlement/EditVerb.jsx';
+import '../../styles/organicDevices.css';
+import '../../styles/organicEditStack.css';
 
-const GOLD_ACCENT = swatch['#C9A24C'];
-const INK = swatch['#1B1408'];
-const INK_DEEP = swatch['#2C2210'];
-const BODY = swatch['#3A2F18'];
-const MUTED = swatch['#9C8068'];
-const PARCH = swatch['#FBF5E6'];
-const BORDER = swatch['#E8D9B0'];
-const GREEN = swatch['#4A7A3A'];
-const SLATE = swatch['#5A6E82'];
-const AMBER = swatch['#D08020'];
-const RED = swatch['#A23434'];
-
-const serif = '"Crimson Text", Georgia, serif';
-const sans = '"Nunito", system-ui, sans-serif';
-
-// The parchment palette for the one Tonight sheet.
+// The page's own inks for the one Tonight sheet (LOOK PANELS B 4, part 5.2): the shared sheet (TonightSheet.jsx, which
+// the Table View also mounts) is not this screen's file, so the screen hands it the kit's role inks and no ground.
 const DAY_PALETTE = Object.freeze({
-  ink: INK, body: BODY, faint: MUTED, rule: BORDER, card: swatch.white, alarm: RED, accent: AMBER,
+  ink: 'var(--_ink-strong)', body: 'var(--_ink-body)', faint: 'var(--_ink-secondary)', rule: 'var(--_hairline)',
+  card: 'transparent', alarm: 'var(--_rubric)', accent: 'var(--_rubric)',
 });
-
-const BAND_TONE = {
-  Stable: GREEN, Strained: AMBER, Vulnerable: AMBER, Critical: RED,
-};
-
-function SectionTitle({ children }) {
-  const mobile = useIsMobile();
-  return (
-    <div style={{
-      fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, letterSpacing: '0.14em',
-      textTransform: 'uppercase', color: AMBER, marginBottom: 10,
-    }}>
-      {children}
-    </div>
-  );
-}
-
-function Card({ accent = null, children }) {
-  return (
-    <div style={{
-      padding: '10px 12px',
-      background: swatch.white,
-      border: `1px solid ${BORDER}`,
-      borderLeft: accent ? `4px solid ${accent}` : `1px solid ${BORDER}`,
-    }}>
-      {children}
-    </div>
-  );
-}
 
 /** The war panel — the WarFaithTab read-model set, rendered run-of-play terse. */
 function warModel({ saveId, settlement, campaigns, savedSettlements }) {
@@ -137,39 +95,42 @@ function warModel({ saveId, settlement, campaigns, savedSettlements }) {
   return hasWar ? model : null;
 }
 
+const GRAVE = 'is-grave';
+const WATCH = 'is-watch';
+
 function WarPanel({ war }) {
-  // THE PHONE PROSE FLOOR — the war row's sentence; its bold label stays a label.
-  const mobile = useIsMobile();
+  // THE NEW LOOK (part 5.4): each row a ruled line of words, its label bold in the ink of its class (a grave row the
+  // rubric ink, a watched one the strong ink), its sentence after it, every word as before.
   const { status, exhaustionBand, mobilization, occupied, holdings, nameFor } = war;
   const rows = [];
   if (status?.besiegedBy?.length) {
-    rows.push(['Under siege', RED, `${status.besiegedBy.map(nameFor).join(', ')} at the walls.`]);
+    rows.push(['Under siege', GRAVE, `${status.besiegedBy.map(nameFor).join(', ')} at the walls.`]);
   }
   if (status?.besiegingTargets?.length) {
-    rows.push(['At war', RED, `Its army besieges ${status.besiegingTargets.map(nameFor).join(', ')}.`]);
+    rows.push(['At war', GRAVE, `Its army besieges ${status.besiegingTargets.map(nameFor).join(', ')}.`]);
   }
   if (occupied) {
-    rows.push(['Occupied', RED, occupied.statePhrase
+    rows.push(['Occupied', GRAVE, occupied.statePhrase
       ? `Held by ${occupied.occupierName}. ${occupied.statePhrase}${occupied.resistancePhrase ? `; the population is ${occupied.resistancePhrase}.` : '.'}`
       : `Held by ${occupied.occupierName || 'an occupier'}.`]);
   }
   if (mobilization) {
-    rows.push(['Mobilizing', AMBER, `${mobilization.phrase}${mobilization.ticksToDeploy > 0 ? `, roughly ${mobilization.ticksToDeploy} ${mobilization.ticksToDeploy === 1 ? 'week' : 'weeks'} from marching.` : '.'}`]);
+    rows.push(['Mobilizing', WATCH, `${mobilization.phrase}${mobilization.ticksToDeploy > 0 ? `, roughly ${mobilization.ticksToDeploy} ${mobilization.ticksToDeploy === 1 ? 'week' : 'weeks'} from marching.` : '.'}`]);
   }
   if (holdings?.holds?.length) {
-    rows.push(['Occupier', AMBER, `Holds ${holdings.holds.map(h => h.name).join(', ')}${holdings.stretchedThin ? ', stretched thin.' : '.'}`]);
+    rows.push(['Occupier', WATCH, `Holds ${holdings.holds.map(h => h.name).join(', ')}${holdings.stretchedThin ? ', stretched thin.' : '.'}`]);
   }
   if (exhaustionBand && exhaustionBand !== 'rested') {
-    rows.push(['War-weary', AMBER, `This settlement's war fatigue reads ${exhaustionBand}.`]);
+    rows.push(['War-weary', WATCH, `This settlement's war fatigue reads ${exhaustionBand}.`]);
   }
   if (!rows.length) return null;
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <div className="lk-session-lines">
       {rows.map(([labelText, tone, body], i) => (
-        <Card key={i} accent={tone}>
-          <span style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.md, color: tone, marginRight: 6 }}>{labelText}.</span>
-          <span style={{ fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.5 }}>{body}</span>
-        </Card>
+        <p key={i} className="lk-session-line lk-session-war">
+          <span className={`lk-session-war__label ${tone}`}>{labelText}.</span>
+          <span>{body}</span>
+        </p>
       ))}
     </div>
   );
@@ -185,11 +146,6 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
   // Escape dismisses (stacked-aware), and focus restores to the trigger on
   // close — the shared primitive every modal here uses.
   const dialogRef = useDialogFocusTrap(true, onClose);
-  // THE PHONE PROSE FLOOR — this takeover covers the whole viewport, phone
-  // included, so its READING text takes the floor: the Tonight sheet (its own
-  // leaf), the event tail, each NPC's temperament / want / secret, and the
-  // hook bodies. Eyebrows, kind tags, band figures and PWR counts are glanced at.
-  const mobile = useIsMobile();
   // THE VOICES (S-G1): the session view is the DM's own (it prints secrets), so its person cards hear the owner's plan;
   // the liar's line is not shown here (the screen may face the table: `dm={false}`)
   // ONE PLAN ON EVERY SURFACE (V-4 (F)): the same custom traditions the dossier's plan reads
@@ -271,77 +227,48 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
     hooks.length ? ["Hooks", "sf-session-hooks"] : null,
   ].filter(Boolean);
 
+  // THE NEW LOOK (LOOK PANELS B 4, part 5.1; the owner's order of 2026-12-14): the screen is a page of the kit on the
+  // paper. Its head the kit's sheet head (the name, then the particulars as one run, every word as before); the close a
+  // verb that prints "Close" and keeps its spoken name (T-42 point 4 (c)); the rail the kit's verbs on the house's Button.
+  // Its few rules in styles/organicEditStack.css. Pinned in tests/components/lookPanelsSession.test.jsx.
   return (
     <div
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={`Session mode: ${settlement?.name || 'settlement'}`}
-      style={{
-        position: 'fixed', inset: 0, zIndex: 1100,
-        background: PARCH,
-        display: 'flex', flexDirection: 'column',
-        fontFamily: sans,
-      }}
+      className="oc-surface lk-page lk-session"
     >
-      {/* Header */}
-      <header style={{
-        flexShrink: 0,
-        padding: '14px 22px',
-        background: `linear-gradient(135deg, ${INK} 0%, ${INK_DEEP} 100%)`,
-        display: 'flex', alignItems: 'center', gap: 12,
-        boxShadow: ELEV[2],
-      }}>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <h1 style={{
-            margin: 0, fontFamily: serif, fontWeight: 600, fontSize: FS.xxl,
-            color: GOLD_ACCENT, lineHeight: 1.12,
-            overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-          }}>
-            {settlement?.name || 'Untitled settlement'}
-          </h1>
-          <div style={{ marginTop: 3, fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, letterSpacing: '0.04em' }}>
+      <div className="lk-session__top">
+        <SheetHead
+          name={settlement?.name || 'Untitled settlement'}
+          particulars={[<>
             {String(settlement?.tier || 'SETTLEMENT').toUpperCase()}
             {settlement?.population != null && <> · {formatCount(settlement.population)} pop</>}
             {phase === 'canon' && <> · CANON</>}
-          </div>
-        </div>
-        <IconButton glyph="×" label="Close session mode" onClick={onClose} tone="ghost" size="lg" />
-      </header>
+          </>]}
+        />
+        <EditVerb label="Close session mode" onAction={onClose}>Close</EditVerb>
+      </div>
 
       {/* Body: quick-nav rail + content column */}
-      <div style={{ flex: 1, minHeight: 0, display: 'flex', justifyContent: 'center' }}>
-        <nav aria-label="Session sections" style={{
-          flexShrink: 0, width: 132, padding: '22px 0 22px 18px',
-          display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'stretch',
-        }}>
+      <div className="lk-session__body">
+        <nav aria-label="Session sections" className="lk-session__rail">
           {nav.map(([labelText, sectionId]) => (
-            <Button
+            <Verb
               key={labelText}
-              variant="ghost"
-              size="sm"
-              onClick={() => document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" })}
-              style={{
-                justifyContent: 'flex-start',
-                fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800,
-                letterSpacing: '0.08em', textTransform: 'uppercase', color: MUTED,
-              }}
+              onAction={() => document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" })}
             >
               {labelText}
-            </Button>
+            </Verb>
           ))}
         </nav>
 
-        <div style={{
-          flex: 1, minWidth: 0, maxWidth: 820, overflowY: 'auto',
-          padding: '22px 26px 60px',
-          display: 'flex', flexDirection: 'column', gap: 26,
-          scrollPaddingTop: 12,
-        }}>
+        <div className="lk-session__column">
           {/* THE ONE TONIGHT SHEET (X-51): the crisis, the people to voice, the two facts the
               players test first, and the hooks. */}
           <div id="sf-session-tonight">
-            <TonightSheet sheet={sheet} palette={DAY_PALETTE} />
+            <TonightSheet sheet={sheet} palette={DAY_PALETTE} form="kit" />
             {/* ECONOMY FRESHNESS (Wave R-4) — JUDGMENT, vetoable: this surface IS wired rather
                 than frozen-deferred, as the Table View is. The sheet's food fact reads the
                 generation-time economicState.foodSecurity record, which is not re-derived when
@@ -350,31 +277,28 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
             <EconomyFreshnessNote settlement={settlement} variant="tallies" margin="10px 0 0" />
           </div>
 
+          {/* THE NEW LOOK (part 5.3): each dimension a rubric label and the kit's rating word, ruled, as the Edit face's
+              state rows draw it; each event a line of words, its lead-in bold. */}
           {(dims.length > 0 || recent.length > 0) && (
             <section id="sf-session-state" aria-label="Settlement state">
-              <SectionTitle>Settlement state</SectionTitle>
+              <SectionHead headCase="today">Settlement state</SectionHead>
               {dims.length > 0 && (
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: recent.length ? 10 : 0 }}>
+                <div className="lk-session-state">
                   {dims.map(([name, d]) => (
-                    <div key={name} style={{
-                      flex: '1 1 140px', padding: '8px 10px', background: swatch.white,
-                      border: `1px solid ${BORDER}`,
-                    }}>
-                      <div style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: MUTED }}>{name}</div>
-                      <div style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.lg, color: BAND_TONE[d.band] || INK }}>
-                        {d.band || d.value}
-                      </div>
+                    <div key={name} className="lk-edit-state__line lk-session-state__row">
+                      <span className="lk-edit-state__label">{name}</span>
+                      <Rating word={d.band || d.value} />
                     </div>
                   ))}
                 </div>
               )}
               {recent.length > 0 && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                <div className="lk-session-lines">
                   {recent.map((en, i) => (
-                    <div key={i} style={{ fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.5 }}>
-                      <strong style={{ color: INK }}>{en?.event?.description || en?.event?.type || 'Event'}</strong>
+                    <p key={i} className="lk-session-line">
+                      <strong className="lk-strong">{en?.event?.description || en?.event?.type || 'Event'}</strong>
                       {en?.narrativeSummary ? <>: {en.narrativeSummary}</> : null}
-                    </div>
+                    </p>
                   ))}
                 </div>
               )}
@@ -383,7 +307,7 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
 
           {war && (
             <section id="sf-session-war" aria-label="Live war state">
-              <SectionTitle>The war right now</SectionTitle>
+              <SectionHead headCase="today">The war right now</SectionHead>
               <WarPanel war={war} />
             </section>
           )}
@@ -396,10 +320,8 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
             <section id="sf-session-faith" aria-label="Faith">
               {churchLineOnly ? (
                 <>
-                  <SectionTitle>Faith</SectionTitle>
-                  <div data-testid="faith-line" style={{ color: BODY, fontFamily: serif, fontSize: proseFontSize(FS.sm, mobile), lineHeight: 1.5 }}>
-                    {faithLine}
-                  </div>
+                  <SectionHead headCase="today">Faith</SectionHead>
+                  <p data-testid="faith-line" className="lk-session-line">{faithLine}</p>
                 </>
               ) : <FaithSection settlement={settlement} />}
             </section>
@@ -407,30 +329,29 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
 
           {dmRites.length > 0 && (
             <section id="sf-session-traditions" aria-label={dmRitesTitle}>
-              <SectionTitle>{dmRitesTitle}</SectionTitle>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                {dmRites.map((rec) => (
-                  <Card key={String(rec.id)}>
-                    <div data-testid="session-dm-rite">
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-                        <span data-testid="session-dm-rite-name" style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.md, color: INK }}>{rec.name}</span>
-                        <span style={{ fontSize: chromeFontSize(FS.nano, mobile), fontWeight: 800, color: MUTED, flexShrink: 0 }}>{motifChipOf(rec)}</span>
-                      </div>
-                      {rec.expression?.epithet && (
-                        <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.45, fontStyle: 'italic' }}>{rec.expression.epithet}</div>
-                      )}
-                    </div>
-                  </Card>
-                ))}
-              </div>
+              {/* THE NEW LOOK (part 5.5): each rite an entry of the kit, its name the lead, its chip run in, its epithet
+                  under it in italic; the test ids kept. */}
+              <SectionHead headCase="today">{dmRitesTitle}</SectionHead>
+              {dmRites.map((rec) => (
+                <Entry
+                  key={String(rec.id)}
+                  testId="session-dm-rite"
+                  name={<span data-testid="session-dm-rite-name">{rec.name}</span>}
+                  particulars={motifChipOf(rec)}
+                >
+                  {rec.expression?.epithet ? <span className="lk-i">{rec.expression.epithet}</span> : null}
+                </Entry>
+              ))}
             </section>
           )}
 
           {npcs.length > 0 && (
             <VoicesAudience value={sessionVoices}>
             <section id="sf-session-npcs" aria-label="Key NPCs">
-              <SectionTitle>The people at the table&apos;s elbow</SectionTitle>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 8 }}>
+              {/* THE NEW LOOK (part 5.6): each person an entry of the kit, the name the lead with the power run in, the
+                  office, the quote, the temperament and the two labelled lines under it; every word as before. */}
+              <SectionHead headCase="today">The people at the table&apos;s elbow</SectionHead>
+              <div className="lk-session-people">
                 {npcs.map((n, i) => {
                   const p = n?.personality;
                   // X-48: the temperament, never the nervous habit (`tell`), which prints nowhere.
@@ -438,25 +359,17 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
                   const goal = typeof n?.goal === 'object' && n.goal ? (n.goal.short || n.goal.long) : n?.goal;
                   const secret = n?.secret && typeof n.secret === 'object' ? n.secret.what : n?.secret;
                   return (
-                    <Card key={i} accent={GREEN}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-                        <span style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.md, color: INK }}>{n?.name || 'Unnamed'}</span>
-                        <span style={{ fontSize: chromeFontSize(FS.nano, mobile), fontWeight: 800, color: MUTED, flexShrink: 0 }}>PWR {n?.power || 0}</span>
-                      </div>
-                      {(n?.role || n?.title) && <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, marginBottom: 3 }}>{officeAsHeld(n) || n.title}</div>}
+                    <Entry key={i} name={n?.name || 'Unnamed'} particulars={<>PWR {n?.power || 0}</>}>
+                      {(n?.role || n?.title) && <p className="lk-secondary">{officeAsHeld(n) || n.title}</p>}
                       {/* THE CARD'S ONE QUOTE (S-G1), as the dossier's person card carries it */}
                       <CardVoice kind="person" id={personCardId(n)} dm={false} />
-                      {temperament && <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.45 }}>{temperament}</div>}
+                      {temperament && <p>{temperament}</p>}
                       {/* "Wants" reads the same way here as on the dossier NPC card and
-                          as the SECRET label directly below: a bold inline label, no
-                          colon, the want as ordinary body copy after it. */}
-                      {goal && <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.45 }}><span style={{ fontWeight: 800 }}>Wants</span> {goal}</div>}
-                      {secret && (
-                        <div style={{ marginTop: 4, fontSize: proseFontSize(FS.xs, mobile), color: SLATE, lineHeight: 1.45 }}>
-                          <span style={{ fontWeight: 800, letterSpacing: '0.06em', fontSize: chromeFontSize(FS.nano, mobile) }}>SECRET</span> {secret}
-                        </div>
-                      )}
-                    </Card>
+                          as the SECRET label directly below: a label, no colon, the want
+                          as ordinary body copy after it. */}
+                      {goal && <p><span className="lk-entry__label">Wants</span> {goal}</p>}
+                      {secret && <p><span className="lk-entry__label">SECRET</span> {secret}</p>}
+                    </Entry>
                   );
                 })}
               </div>
@@ -466,28 +379,19 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
 
           {hooks.length > 0 && (
             <section id="sf-session-hooks" aria-label="Plot hooks">
-              <SectionTitle>Threads to pull</SectionTitle>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                {hooks.slice(0, 12).map((hook, i) => {
-                  const cat = PLOT_HOOK_CATEGORIES[hook.category] || PLOT_HOOK_CATEGORIES.tension;
-                  return (
-                    <Card key={i} accent={cat.color}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, marginBottom: 2 }}>
-                        <span style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.md, color: INK, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{nameOrTokenCase(hook.source)}</span>
-                        {/* The same 'NPCs' -> 'NPCS' break as PlotHooksTab's badge, on the DM-screen twin. */}
-                        <span style={{ fontSize: chromeFontSize(FS.nano, mobile), fontWeight: 800, color: cat.color, flexShrink: 0 }}>{tokenCase(cat.label)}</span>
-                      </div>
-                      <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.5 }}>{hook.text}</div>
-                    </Card>
-                  );
-                })}
-              </div>
+              {/* THE NEW LOOK (part 5.7): each hook an entry of the kit, its source the name (a writer's own spelling
+                  kept), its category the clerk's word, its words under it; the category's colour and the card leave. */}
+              <SectionHead headCase="today">Threads to pull</SectionHead>
+              {hooks.slice(0, 12).map((hook, i) => {
+                const cat = PLOT_HOOK_CATEGORIES[hook.category] || PLOT_HOOK_CATEGORIES.tension;
+                return (
+                  <Entry key={i} className="lk-session-hook" name={nameOrTokenCase(hook.source)} word={tokenCase(cat.label)}>
+                    {hook.text}
+                  </Entry>
+                );
+              })}
             </section>
           )}
-
-          <div style={{ marginTop: 'auto', paddingTop: 8, fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, textAlign: 'center', fontStyle: 'italic' }}>
-            Press Esc to return to the dossier
-          </div>
         </div>
       </div>
     </div>

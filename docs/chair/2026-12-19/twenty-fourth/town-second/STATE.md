@@ -1,0 +1,544 @@
+# TOWN SECOND: STATE (TOWN SECOND 1, 2 and 3, then TOWN SECOND 4)
+
+TOWN SECOND 3 CLOSED AT ITS CONTEXT LINE after STEP 5 (2026-12-20, at 10:29 UTC). TOWN SECOND 4 SEATED at about 10:35 UTC on the tip
+`0e378fc33903b5e716d17c30ce37466eb55d3cb8` (equal, read by name), by the chair's seating message (filed on the record when the chair files it);
+`START-SUCCESSOR.txt` sha256 equal.
+
+The town editor's second round (the twenty-fourth chair's AA-7 point 5 and AA-8 point 9; start file
+`docs/chair/2026-12-19/twenty-fourth/prompts/START-TOWN-SECOND-1.txt` on `lane/chair-2026-11-08` at `60ba965f`, sha256
+`b77ecef6...d434`, equal). Lane `lane/town-second-2026-12-20`, made at `9ba59548ee643c7d70ff034a61b32255bb25b89f` (the
+combined copy: the town merge with its STATE). Seated 2026-12-20 at about 04:42 UTC. TOWN SECOND 1 closed at
+`5f4af360abc7e4feb1c85fcb0b5b6171d6ea9275`. TOWN SECOND 2 seated at about 06:08 UTC on the same lane at that tip, by the
+twenty-fourth chair's seating message of 06:05 UTC (the chair's rulings R1 to R7, summed below), start file
+`START-SUCCESSOR.txt` (sha256 `53f5e946...47f2`, equal) with its predecessor's. TOWN SECOND 2 closed at its context line at
+`8f812e5632b4db21e46184372bb7f679cc2d129a`. TOWN SECOND 3 seated at about 08:52 UTC on that tip (equal, read by name), by the chair's
+seating message of 08:49 UTC (its point 5 is the work list below, RESUME PLAN point 4); `START-SUCCESSOR.txt` sha256 equal.
+
+## Pushes
+
+| Step | Commit | State |
+|---|---|---|
+| STEP 0, the search joins: one plain merge of `lane/search-words-2026-12-19` at `fa5a342b435534b360e58d67730cb85ba01298ea` | `09fb2dbda48368d2a6e9ca24c0b40dd6d49a06d9`, tree `260e0f4f7debbd81e9e5159880e14ef073c63981` | PUSHED; merge-base one line, `c8a56b8e`; no file met; sent to the chair |
+| STEP 1 (M-MARK), the trade mark's case re-aimed | `f40930177` | PUSHED; READ BY THE CHAIR AT 05:25 UTC: IT STANDS |
+| STEP 1 (M-SEAM) | none | STOPPED, two ways sent; RULED BY THE CHAIR AT 05:25 UTC: way (1), narrowed |
+| STEP 0 (b), the chair's addition of 04:50 UTC: one plain merge of `lane/cures-after-2026-12-17` at `372634f44d9ba6e7f030aee7baaba8a39245946e` | `79151423ee8986cf7a2d42178f8e40576eae1534`, tree `a18be4bc76404ab388d2731cccf8385f4b00e582` | PUSHED; the tree equals the chair's trial |
+| M-SEAM CURED, the chair's way (1), narrowed (one commit, pushed alone, for the chair's read) | `75a13c415` | PUSHED |
+| The chair's point 5: one plain merge of `lane/cures-after-2026-12-17` at `2055506c7b3c8162a816e8ead80253da4bed30d8` | `1e85df22e14f0677e103bd0bb550772c6f3f9a53`, tree `8db2980cc16a38d2dde2b26e3b9519a733448352` | PUSHED |
+| T9, a ruined house does not count for a new person | `cb26af812` | PUSHED; READ BY THE CHAIR: IT STANDS |
+| STEP 3 (TP-P) | none | STOPPED by TOWN SECOND 1; RULED (R3: way (a)); built again by TOWN SECOND 2 after R1 and R2 |
+| TOWN SECOND 2, R1 and R2: the adding actions in the bookmark; every plus leaves; the Crisis page with no crisis | `6c8999da271513a3381a80c7915933708190d378`, STATE `02c5f675495c7f8657c321fdf7936db87b887514` | PUSHED; sent to the chair |
+| TOWN SECOND 2, STEP 3 by R3 and R4: the page; then the security file's own commit | page `7e0c78b1aea7be04638ffb8c126d4c13e51e6db4`, security `fb92b5463cc5ab67f6572afb1d3c4e28b230d2b4` | PUSHED; sent to the chair |
+| TOWN SECOND 2, STEP 2 by R5: the adding pages' search fields | `3b3d04374391e27908a169a940702a2500d6e03a` | PUSHED; sent to the chair |
+| TOWN SECOND 2, STEP 4 (i): the die on a person's page | `dee0c2a445c8f64bdd138afc0b254b70c0df5d25` | PUSHED |
+| TOWN SECOND 2, the chair's note of 06:57 UTC (AA-11 point 4 (e)): `.tp-warn` loses its side bar and indent, style only | `d4a20432ad3f3cdab1d0134f7f06eecfd079f93a` | PUSHED; READ BY THE CHAIR: IT STANDS |
+| TOWN SECOND 3, (1) the warning's case and picture | `4e78ddb116038f96d86980890cfe4a6ddeba8bb0` | PUSHED; sent to the chair |
+| TOWN SECOND 3, (2) the labels "Search institutions", "Search trade goods", with three pictures | `45825bcb096928ba75a5e8b2c3dd6f48ae35c29e` | PUSHED; sent to the chair |
+| TOWN SECOND 3, (3) STEP 4 (ii) and (iii): the die in the People page's head row and History's sheet head | `d50802d30804c065827077cf1763418f0e57dd15` | PUSHED; sent to the chair |
+| TOWN SECOND 3, the merge of the later merge's first part `a2c8ea8b7c12` (the chair's 09:35 and 09:47 UTC) | `ff16bc164e3f99d26af8ea219b0d5c724d5188ce` | PUSHED; sent to the chair |
+| TOWN SECOND 3, the search field draws no label (the chair's 09:13 UTC) | `0615439098272d28a883cc01d507463e33182de9` | PUSHED; sent to the chair |
+| TOWN SECOND 3, (4) T8, way (a) granted at 09:47 UTC | `007ebb15b2af35b1ce348279f4fb9168a9909d22` | PUSHED; sent to the chair |
+| TOWN SECOND 3, the die's outline at the edge (the chair's 09:47 UTC, point 4) | `0fe9c50caa473afe4a3367ce2a12a3bf93a89bee` | PUSHED; sent to the chair |
+| TOWN SECOND 3, STEP 5 (T1, T2, T3), style | `97c56972ff45393f17ddeea193303a18af7d5a68` | PUSHED (this push) |
+| TOWN SECOND 3, STEP 5 (T6), words | `f4631bbe48a1ba6ec6a9edb529e87946d97b4853` | PUSHED (this push) |
+
+## STEP 1, THE TWO MEASURES
+
+### (M-MARK) `tests/ui/townPagesTradeMark.test.jsx`: THE CASE WAS AT FAULT, THE PRODUCT IS RIGHT
+
+- Lines 76 and 91 (a null where the fold is looked for): the case asked `head.closest('details')`. CURES AFTER 12 (C7,
+  `bc20ce693`, "a settlement's sections do not fold") made `SectionFold` (`src/components/organic/Devices.jsx`) a plain
+  `div.lk-secfold`: there is no `details` on the page. The plus stands first in the section, above the two rolls, as
+  ordered. RE-AIMED to `.lk-secfold`, with a note.
+- "Not steady": once the first, the case went red at line 66 (the wait for the Economics page, a lazy part, kept
+  `waitFor`'s default second, which a cold run outlasts); green in the three runs after. RE-AIMED: the same wait, 15 s,
+  with a note. No assertion weakened.
+- Before: 2 red of 12. After: 12 of 12, four runs. PLANT: the plus taken out of `EconomicsTab.jsx` line 149 reds the
+  first case (1 red); file sha256 equal after (`9949cd14...a96a0`).
+- The plus in a browser, on the sample town, as a maker: to be looked at with the pictures of STEP 2.
+
+### (M-SEAM) `tests/domain/townEdit/weightSeam.test.js`: THE SEAM IS AT FAULT; ITS CURE IS IN A FILE NOT MINE: STOPPED
+
+- Run on this tip: 2 red of 7 (line 72: the add of the institution's own power is listed with the cause
+  `institution_added`, not `weighed`; line 101: 20 received, 18 expected), as the merger's STATE says.
+- WHY. Since the weight's step (TOWN WEIGHT 2, (b2)), the simulator lays the rule itself (`src/generators/weightPass.js`
+  `weighFinalRecord`, called in `generateSettlementPipeline.js`). The town editor's working copy is forged by that same
+  pipeline (`houseWorking.js :: workTown`), and an added institution is seated `forcedByToggle: true`: so the working copy
+  comes back ALREADY WEIGHED, with the institution's own power laid. The seam (`weightSeam.js :: simulatorsFigures`) takes
+  the powers' shares from that working, drops the laid power, and asks the rule again: THE WEIGHT COUNTS TWICE (20, where
+  the rule once gives 18), and the add of the own power is the kind's own line, not the seam's.
+- PROOF: the seven cases run in a scratch copy with `weighFinalRecord` stubbed to hand the record back: 7 of 7 green.
+- WHICH IS WRONG: the seam (its header's own promise, "weight never counts twice", fails); the case and the rule are
+  right. NOT CURED: the smallest cure that keeps the seam's design needs the working copy forged without the simulator's
+  pass, a switch in a generator file (not mine, and under the weight's guard Q1); the other way changes what the seam
+  lists and re-aims two cases. Both sent to the chair; its word decides.
+
+### M-SEAM, CURED (the chair's ruling of 05:25 UTC, point 2)
+
+- `generateSettlementPipeline.js`: the one call of `weighFinalRecord` guarded by `options.unweighed !== true` (the same line,
+  still marked TOWN WEIGHT 2); absent by default, so every forge runs as before. `houseWorking.js :: workTown` hands the option
+  on; `pairedWorking` (the institution kinds alone) passes it, three workings; `weightSeam.js` passes it in its two askings.
+- `weightSeam.test.js`: 7 of 7, untouched. NEW `weightSeamOtherKinds.test.js`: on a town holding a power of its own, a crisis,
+  an export, an import and a new person each leave the rule once, the seam's way: 5 of 5 (the crisis red on the tree before).
+  NEW `weightUnweighedCallers.scan.test.js`: every passer and the one reader by name; plant (the crisis kind passing it) reds it.
+- The golden master, a scratch read: 525 new values equal before and after, row for row; nothing re-recorded.
+- Q1 moved by one line (the call must carry the guard). Q1's first arm is broken on the base by TOWN PEOPLE 2's two generator
+  files (`narrativeGenerator.js`, `people/poolMap.js`), not by this lane.
+
+### T9, A RUINED HOUSE DOES NOT COUNT FOR A NEW PERSON (the chair's ruling of 05:25 UTC, point 5)
+
+- In `addPerson.js`, `personAttribute.js`, `removePerson.js` alone, `drawTies` (and through it `getInstFlags`, `seatHouseOf`) is
+  handed the standing houses alone (`liveInstitutions` at the call). No generator file. The look-up by name stays.
+- NEW `ruinedHouseNewPerson.test.js`: 4 cases (a watch in ruins; a seat house in ruins; a tie set again and a person removed; the
+  record keeps the ruined house). RED FIRST 3 of 4. Plants in addPerson.js (2 red) and removePerson.js (1 red), sha256 equal.
+- The walker, untouched: both arms green. The three files are COMPLIANT by the accessor's import (the walker is file-granular),
+  so they take no row; an EXEMPT row for the name look-up would red its own "exempt honesty" arm (FOR STRIKING, below).
+
+### STEP 3 (TP-P): STOPPED
+
+- `tests/security/townPagesPersonOneDoor.test.jsx` line 171 and line 180 pin the new person's sections in the OLD order
+  (`['Role', 'Institution', 'Name']`). The owner's order changes exactly that order, and the start file keeps that case
+  untouched: the two cannot both hold. Two ways sent to the chair. The page's change stands in the working tree, unpushed.
+
+### THE CHAIR'S ORDERS OF 05:35, 05:41 AND 05:44 UTC (the owner's words of 05:29 to 05:38 UTC; AA-9 of the chair's file)
+
+- 05:44: the M-SEAM commit `75a13c415f5d9550a846ec2682ab1217fb92b8f2` READ BY THE CHAIR, WHOLE: IT STANDS.
+- 05:35 and 05:41 point 3, THE SEARCH BARS' TEMPORARY TEXT (STEP 2): "Search institutions, e.g. blacksmith", "Search trade
+  goods, e.g. salt", "Search services, e.g. healing" (no adding page of a service is built: the chair's closing of AA-7 point
+  5 (a) stands, so the third is not built); the ink `--oc-ink-secondary` at opacity 1, as the Library's field; the label stays
+  printed; one case per page that the example finds a row of the kind's catalogue, with a plant; the contrast ratio said once.
+  No temporary text on any typing field of a person's page. NOT BUILT YET.
+- 05:41 point 1, THE PLUS MARKS LEAVE THE PAGES; the adding actions stand in the bookmark, at the foot of its list, with or without
+  Edit mode, wherever the door would open for that reader. MEASURED, NOTHING BUILT:
+  - THE BOOKMARK: `src/components/organic/DossierRail.jsx` (the box: "Jump to" over the list, then "Actions") and
+    `src/components/organic/SectionList.jsx` (the list: `lk-sl-list`, at tablet width the opened list of the "Jump to" row).
+    A page hands its LINKS through its own section heads (the list reads them); a page hands ACTIONS one way only,
+    `useHandRailActions(acts)`, which REPLACES the bookmark's "Actions" while it stands (the adding pages' Save and Cancel).
+    The one entry at the LIST's foot is `tail` (`{ href, words }`, a link; a Gallery visitor's page), drawn
+    `li.lk-sl-list__tail` and, in the tablet's opened list, an `option`. An adding action at the list's foot is therefore a new
+    entry of the list's own (a button, not a link): SectionList.jsx and DossierRail.jsx change, and OutputContainer.jsx hands it.
+  - THE EDIT MODE QUESTION: no refusal of the door (`door.js`) or of the working copy (`store/townEditSession.js`) reads Edit mode;
+    the plus's reading (`AddMark.jsx :: useAddMarkShown`) is where Edit mode is asked (`kit.editing`). No STOP.
+  - OTHER LANES ON THOSE FILES SINCE THE TOWN MERGE: FIXES 7 (`lane/fixes-2026-12-19`, `e48141320`) changed
+    `OutputContainer.jsx` by ONE line: the tab label "Rumours & News" to "Rumours & news" (with its merge of the town merge,
+    `0ce0b4f3b`, the head of the function). DossierRail.jsx, SectionList.jsx, sectionList.css, dossierRail.css: unchanged on the
+    paper, fixes, spelling, edit tabs, search and cures lanes since `9ba59548ee64`.
+  - THE PLUSES TODAY: `InstitutionsTab.jsx` 237 (the head), `NPCsTab.jsx` 241 and 253, `EconomicsTab.jsx` 149 and
+    `TradeMarkFold.jsx` (the trade fold), `CrisisTab.jsx` 199. THE SMALLEST WAY to take every plus out without touching the
+    tab files of other lanes: `AddMark` (mine) draws nothing and `TradeMarkFold` (mine) draws nothing; the four tabs' calls then
+    stand dead for the merger to clear.
+- 05:41 point 2, THE CRISIS PAGE WITH NO CRISIS. MEASURED: `OutputContainer.jsx` 568 lists the Crisis page only for the maker's
+  own views (never a player's page, never a shared page: `!playerView && !publicDossier`), and there only where a crisis
+  stands or the plus is drawn; `CrisisTab.jsx` returns nothing with no crisis and no plus. So a reader's page (a player's, a
+  shared one) never draws the Crisis page, with or without a crisis, held back or not: the guarantee holds by the page's absence.
+  With the plus gone, the page must stay listed for the maker where the bookmark's "Add crisis" stands. NOT BUILT YET.
+- FOR THE LIST TO FIX AFTERWARDS (the chair's word of 05:44 UTC): the weight's guard Q1
+  (`docs/chair/2026-12-18/twenty-third/town-weight/scripts/q1-forging-untouched.sh`), its first arm broken on the base by two
+  generator files of TOWN PEOPLE 2 (`src/generators/narrativeGenerator.js`, `src/generators/people/poolMap.js`). Repaired nothing.
+
+## TOWN SECOND 2: THE CHAIR'S RULINGS OF 06:05 UTC (THE SEATING MESSAGE), IN SHORT
+
+- R1: each adding action is ONE MORE LINE of the bookmark's "Actions", last, a little apart (`apart`), on its own page: "Add
+  institution" (Institutions), "Add NPC" (NPCs), "Add crisis" (Crisis), "Add trade good" (Economics). Added, never replacing.
+  Every plus leaves the pages by `AddMark` and `TradeMarkFold` drawing nothing; dead calls stay in files of other lanes. Drawn
+  wherever the door would open for this reader, with or without Edit mode. Hook `data-town-add`. None at 600 px and under.
+- R2: the Crisis page with no crisis prints one line, "No crisis at present.", listed wherever "Add crisis" stands.
+- R3: STEP 3's stop by way (a): `tests/security/townPagesPersonOneDoor.test.jsx`, the one case's two lists and steps re-aimed
+  to the new order in a commit of its own; every other assertion letter for letter.
+- R4: the new person's page as TOWN SECOND 1 built it, without the line under the role; a held role disabled with "Held by
+  {name}" only if the door refuses a second holder (measure first); affiliation a pick, "Unaffiliated" first; the die in the
+  name's row, outline, no fill.
+- R5: STEP 2's search fields: "Search institutions, e.g. blacksmith", "Search trade goods, e.g. salt"; one case each that the
+  example finds a row, with a plant; the label stays printed; no adding page of a service.
+- R6: FOR THE LIST TO FIX AFTERWARDS kept (below). R7: the order: (1) R1 with R2; (2) STEP 3 by R3, R4; (3) STEP 2 with R5;
+  (4) STEP 4 with T8; (5) STEP 5; (6) STEP 6 by message alone. Desk and tablet only but R1 (d).
+
+## TOWN SECOND 2, R1 AND R2: BUILT
+
+- THE WAY THE TAB'S ADDING ACTION IS HANDED (R1, my choice, the smallest): a new prop of the bookmark, `adding` (one act or
+  null), appended to the actions after the maker's lines are filtered and before a page's handed actions (which still replace
+  all, so an adding page open shows its Save and Cancel alone). `src/components/organic/DossierRail.jsx`: the prop, the one
+  append, and the hook `data-town-add` passed to the line (absent on every other line). The act is made by
+  `AddMark.jsx :: addingActOf(tab, door)` (the page's kind and words; `apart: true`).
+- `src/components/OutputContainer.jsx`, THREE LINES CHANGED, none moved: line 75 (the import gains `addingActOf`); line 245
+  (`addingKind` no longer asks `editKit.editing`, and its comment says so); the `<DossierRail` call's last attribute line
+  (`adding={addingKind ? null : addingActOf(selectedTab, crisisMarkShown ? townDoor : null)}`).
+- `useAddMarkShown` no longer asks `kit.editing` (R1 (b)). MEASURED: on the maker's own saved page the kit's `editing` equals
+  `owner` (`editKitState.js` line 250), so nothing a maker sees changes by it; the store's Edit mode (`editMode`, the paid
+  editor's) was never read. No refusal of the door or the working copy rests on either. No STOP.
+- R1 (d), THE PHONE: one rule in a sheet of my own, `src/components/townPages/addingActions.css` (imported by AddMark.jsx):
+  `@media (max-width: 600px) { .lk-dr__act:has([data-town-add]) { display: none; } }`. Not in `dossierRail.css`: that sheet's
+  look law (`tests/ui/dossierRailLive.test.jsx`, "asked by the one width, 80rem, and nowhere else") would have had to move.
+- R2: `CrisisTab.jsx`: with no crisis, where the page is listed, one `p.lk-crisis-prose` (the page's own body type and ink, the
+  kit's class), words `TOWN_PAGE_WORDS.noCrisis`; the plus's call gone. The listing (OutputContainer line 568) is unchanged
+  and follows the reading, so the Crisis page is listed wherever "Add crisis" stands, at every width.
+- NEW WORDS (old beside new): the plus's spoken names "Add an institution", "Add a person", "Add a crisis", "Add a trade good"
+  (no longer drawn as a plus; the pages' headings keep them) beside the bookmark's lines "Add institution", "Add NPC", "Add
+  crisis", "Add trade good"; the Crisis page with no crisis: nothing (an empty page with a plus) beside "No crisis at present.".
+- SEEN IN THE BROWSER: on the maker's saved page in read mode, while purchases are closed, the bookmark held NO action (no
+  "Actions" part at all); it now shows "Actions" with the adding line alone. In Edit mode the line follows Stop Editing and
+  Mark Canon. At 390 the docked row draws no "Actions" control at all, before and after.
+
+### The cases
+
+- NEW `tests/ui/townPagesAddingActions.test.jsx`: 23 cases. RED FIRST on the base: 14 of 23 red (the four pages under three
+  kits and Edit modes, the bookmark's own case, the Crisis page's line); the readers' cases green on the base too, as they must.
+  GREEN: 23 of 23. PLANTS: the append taken out of DossierRail.jsx: 13 red; the Crisis page's line taken out: 1 red; each file's
+  sha256 equal after.
+- R2 (c), THE PIN: the same file's case "the players' page / a shared page lists no Crisis page: with a crisis, with none, with
+  one held back" (2 cases). No such case stood before (the crisis plus's case pinned only the calm town's listing).
+- NEW BROWSER CASE `e2e/town-adding-actions.spec.js` (4 cases: 1440 by 900 and 820 by 1180, Edit mode off and on, the four
+  pages, pressed opens the adding page under its own heading, no plus; a made draft, a canon town and a visitor; 390 by 844).
+  RED FIRST on the base: 3 of 4 (the readers' case green on the base, as it must). GREEN: 4 of 4. PLANT: the phone rule taken
+  out: the 390 case red; sha256 equal after.
+- RE-AIMED, each with a note naming R1 (every expectation kept or turned by the ruling, none weakened):
+  `tests/ui/townPagesAddMark.test.jsx` (the plus draws nothing and opens nothing on the maker's page);
+  `tests/ui/townPagesCrisisMark.test.jsx` (no plus on the page; "Add crisis" in the bookmark; the calm page's line; the row
+  "the maker's page out of Edit mode" moved from the readers to the maker's cases, by R1 (b));
+  `tests/ui/townPagesTradeMark.test.jsx` (likewise; with no trade no Trade Profile is drawn, as for every viewer);
+  `tests/ui/townPagesPersonQuill.test.jsx` (two cases: every adding mark of the kind person and in the bookmark; "Add NPC" with
+  people and with none, the people's head holding none);
+  `tests/ui/dossierRailLive.test.jsx` (the part's one signature gains `adding`: SIGNED BY THE SEAT, below).
+- THE SET BY NAME (the town pages' twelve ui files and four security files, the bookmark's `dossierRailLive`,
+  `sectionListLive`, `organicSectionList`, and `editTabsCrisis`, `institutionProvenanceBadges`, `dossier.smoke`,
+  `houseDescReadCensus`): BASE 157 of 158; MINE 180 of 181 (the new file's 23 added). The one red on both: `houseDescReadCensus`,
+  its pinned total, ON THE OWNER'S ONE LIST already. The four security cases of the town pages green and untouched.
+- THE BOOKMARK'S BROWSER CASES BY NAME (`dossier-bookmarks`, `dossier-bookmarks-box`, `bookmarks-one-spot`, `box-action-lines`,
+  `edit-mode-verbs-in-the-box`, `bookmark-no-blot`; 26 cases): BASE 21 passed, 5 red; MINE 21 passed, 5 red, THE SAME FIVE
+  BY NAME (`bookmarks-one-spot` "a short window"; `box-action-lines` at 1440 and at 1920 and its (R3); `dossier-bookmarks-box`
+  "the right side"). None pinned the list of actions or a plus's place; none re-aimed.
+- `tests/design/organicSectionList.test.jsx`, `tests/ui/sectionListLive.test.jsx`: green, unchanged. `SectionList.jsx`: no change.
+
+### Pictures, old beside new
+
+`docs/chair/2026-12-19/twenty-fourth/town-second/pictures/r1/`: `{institutions,npcs,crisis}-{1440,820}-{old,new}.jpg` (JPEG, quality 85), at 1440 by
+900 and 820 by 1180, scale 2, the maker's own saved town (the same town old and new: its saved row carried from the old take to
+the new), the dev server of each tree (old: the lane's tip `5f4af360`; new: this push). At 820 the docked row's "Actions" is
+shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis line is not in these pictures; the cases hold it.
+
+## TOWN SECOND 2, STEP 3 (TP-P) BY R3 AND R4: BUILT
+
+- `src/components/townPages/TownPersonPage.jsx`, a new person in the owner's order: (1) NAME, its line with THE DIE in the same
+  row (new `src/components/townPages/DieMark.jsx`: an outline on the kit's 24 grid, stroke 2, `fill="none"`, five pips, the kit's
+  mark class `ek-mark` and so its 2.75rem target; spoken and titled "Regenerate name"); a press writes the next of the town's free
+  names (`typedWords.js :: namePoolOf(town, {})` less the names the town carries) into the line; (2) AFFILIATION, a `select`
+  (never typed), "Unaffiliated" first, then the standing houses (`isLiveInstitution`) grouped as the Institutions page groups them
+  (`institutionsView.js :: housesAndFabricOf`, houses then fabric, an `optgroup` per printed category, `tokenCase`); a change
+  clears the role; (3) ROLE, its line and its options filtered to the house picked (the house's own face, `faceOfInstitution`;
+  every role unaffiliated or where the catalogue gives the house no face), further as one types; "Add" under it. After the add:
+  Name (the card's own roll), Affiliation, Role, then the traits in the page's order. Row style: `.tp-namerow` in `townPages.css`.
+- R4 (a): NO line under the role, no `typedRoleRank` word. R4 (b), MEASURED: neither `addPerson.js` nor `door.js` holds a refusal
+  for a second person in one role of one house; a domain case proves two adds of one house's face both pass. So a held role is
+  offered as any other and nothing is said ("Held by" NOT built).
+- NEW WORDS (old beside new): "Institution" beside "Affiliation"; "None" beside "Unaffiliated"; "Reroll" (not on the new form
+  before) beside the die's spoken name "Regenerate name"; the line "A typed role still takes its rank from the affiliation."
+  (TOWN SECOND 1's, never pushed) not printed.
+- NEW `tests/ui/townPagesNewPersonOrder.test.jsx` (5): RED FIRST on `02c5f675` 4 of 5 (the domain measure green on both, as a
+  measure). GREEN 5 of 5. PLANTS: the role's filter taken out reds its case; the die's write taken out reds its case; sha256 equal.
+- RE-AIMED: `tests/ui/townPagesPersonQuill.test.jsx` (mine), the new page's sections, old ['Role', 'Institution', 'Name'], new
+  ['Name', 'Affiliation', 'Role'], with a note.
+- R3, ITS OWN COMMIT (after the page's): `tests/security/townPagesPersonOneDoor.test.jsx`, the case under "a new person is the
+  same page": its two lists of sections (['Name', 'Affiliation', 'Role'], and the same three before the traits), its steps in the
+  new order (the name typed, then the role chosen), its title; every other assertion letter for letter. Its sha is in the message.
+- THE SET BY NAME (`tests/ui/townPages*`, `tests/security/townPages*`, `tests/domain/townEdit/*`,
+  `tests/lint/ruinFilterRoster.walker.test.js`; 57 files): 753 of 753 green.
+- PICTURES, old beside new: `pictures/step3/add-person-{1440,820}-{old,new}.jpg` (the same town as R1's; opened from the bookmark's
+  "Add NPC").
+
+## TOWN SECOND 2, STEP 2 (TP-S) BY R5: BUILT
+
+- `src/components/townPages/TownAddingPage.jsx`: on "Add an institution" and "Add a trade good", ONE field at the head of the
+  page's list, in the dossier's own field's look (the kit's `.lk-search`), its label printed above ("Find an institution", "Find a
+  trade good"), its temporary text "Search institutions, e.g. blacksmith" and "Search trade goods, e.g. salt" (the ink
+  `--oc-ink-secondary` at full strength, as the Library's; the ink FIXES 7 measured on the paper at 6.57 to 1). No `role="search"`
+  on it: the bookmark aligns its box to the dossier's own search field by that role.
+- THE RANKING: new `src/components/townPages/addingSearch.js :: rankAddingRows`, the search's own `rankDossierObjects` (its one
+  matcher, its spelling twins, its table of common words, its order of relevance) over the page's rows: an institution by its
+  printed name and catalogue name and by the services the catalogue gives it (`INSTITUTION_SERVICES`); a good by its label. Under
+  two letters nothing is searched and the page is as it was. With words typed, an institution's rows stand as one list in order of
+  relevance (no category heads); a good's rows stand under Exports and Imports, each in order of relevance, a side with none left out.
+  "Nothing found." where neither finds any.
+- THE HELD ROWS: the search's table holds back the rows `slave_market`, `slave_market_district`, `enslaved_people` (by catalogue
+  id) and two more rows of the criminal class. MEASURED: through its services a common word reached one of those two rows on the
+  adding page. So the held rows are matched by their own names alone, through the one matcher (`isHeldRow` in `addingSearch.js`).
+- NEW `tests/ui/townPagesAddingSearch.test.jsx` (5): RED FIRST on `fb92b546` 5 of 5. GREEN 5 of 5. PLANTS: the ranking emptied: 4
+  red (both examples, the common word, the held rows' own names); the held rows' list emptied: 1 red; sha256 equal after.
+- No adding page of a service; "Add a crisis" has no field.
+- The field is `type="text"` with `role="searchbox"`, as the dossier's own (a `type="search"` field drew the browser's blue clear mark).
+- PICTURES, old beside new: `pictures/step2/{institution,trade}-{1440,820}-{old,new}.jpg` ("blacksmith" and "salt" typed on the new;
+  the old page has no field). The same town as R1's.
+- NEW WORDS: "Find an institution", "Find a trade good" (labels); "Search institutions, e.g. blacksmith", "Search trade goods, e.g.
+  salt" (temporary text); "Nothing found.".
+
+## TOWN SECOND 2, STEP 4 (TD), PART (i): THE DIE ON A PERSON'S PAGE, BUILT
+
+- `TownPersonPage.jsx :: roll(...)`: the button "Reroll" under each rolling part is gone; `DieMark` stands in the same row as the
+  part's line (`.tp-namerow`), spoken "Regenerate" and the part's heading in lower case ("Regenerate name", "Regenerate
+  temperament", "Regenerate flaw", ...), its press `reroll(key)` as the button's. `W.reroll` left the copy; `W.regenerate` added.
+- NEW `tests/ui/townPagesPersonDice.test.jsx` (1): RED FIRST on `a5394610` (the word "Reroll" printed). GREEN. PLANT: the die's
+  press emptied reds it; sha256 equal.
+- THE SET BY NAME (59 files): 759 of 759 green.
+- NOT YET: parts (ii) and (iii) (`NPCsTab.jsx` line 255, `HistoryTab.jsx` line 234) in a commit of their own; T8.
+
+## TOWN SECOND 3, (1) THE WARNING'S CASE AND PICTURE; (2) THE LABELS: BUILT
+
+- (1) NEW CASE in `e2e/town-adding-actions.spec.js` (a browser case: "at 1440 by 900 an adding page's warning draws no border on
+  any side and no ground"): on "Add an institution", the first row that carries a warning opened, `.tp-warn`'s computed style read.
+  RED on `dee0c2a44`'s sheet (received: a border on the left), GREEN on the tip; the sheet's sha256 equal after (`eb16e81b...37ed`).
+  A jsdom form (the sheet laid as a style in `townPagesWeightWarn.test.jsx`) was tried first and was green on both trees: jsdom drops a
+  border shorthand that holds `var()`, so it could not show the old bar; not kept.
+- (1) PICTURE, old beside new: `pictures/warn/institution-warning-1440-{old,new}.jpg` (the same town and row; old: `dee0c2a44`'s sheet).
+- (2) `src/copy/townPages.js`: `findInstitution` "Find an institution" to "Search institutions"; `findTrade` "Find a trade good" to
+  "Search trade goods" (keys kept). `tests/ui/townPagesAddingSearch.test.jsx`: its two expectations; 5 of 5. Temporary texts unchanged.
+- (2) PICTURES at 1440 by 900, scale 2, old beside new: `pictures/labels/institution-empty-1440-{old,new}.jpg`,
+  `institution-forger-1440-{old,new}.jpg` ("forger" typed: one row, Village scribe), `trade-empty-1440-{old,new}.jpg`.
+- NEW WORDS (old beside new): "Find an institution" beside "Search institutions"; "Find a trade good" beside "Search trade goods".
+
+## TOWN SECOND 3, (3) STEP 4 (ii) AND (iii): THE DIE IN THE PEOPLE PAGE'S HEAD AND HISTORY'S HEAD: BUILT
+
+- `src/components/new/tabs/NPCsTab.jsx` line 255: `{onRerollNPCs && <DieMark label="Regenerate NPCs" onPress={onRerollNPCs} />}`;
+  `src/components/new/tabs/HistoryTab.jsx` line 234: `controls={onReroll && <DieMark label="Regenerate history" onPress={onReroll} />} />`;
+  one import line each, appended at the file's end. No other line of either file; none moved.
+- RE-AIMED, each with a note: `tests/components/npcRowLockToggle.test.jsx` (the press found by its spoken name; the gated arm also
+  checks that no spoken name stands); `tests/components/sectionRerollBoundary.test.jsx` (the spoken names; its anchor `/Key NPCs/` read
+  without case, as the head prints "key NPCs" on the base: its NPCs arm was red on the base); `tests/components/libraryDetailNoApplyRegenerate.test.js`
+  (the two source lines). The second header comment of `tests/ui/townPagesPersonDice.test.jsx` goes (it described another file's case).
+- PLANT: the tip's two tab files put back: 5 red (the four re-aimed cases and the source case); sha256 equal after.
+- THE SET BY NAME (every case file that mounts either tab, 55 files, 1011 cases): BASE 4 red, AFTER 4 red, THE SAME FOUR BY NAME:
+  `peopleRollProves` (g) (boxes 0 to 63 and 0 to 1), `dossierWordsHold` (its stored record; the same cells moved by the same amounts on
+  both trees), and two of `organicPeopleTowns`. None is this lane's.
+- "Reroll" is now printed nowhere on a settlement's pages (one comment in `TownPersonPage.jsx` holds the word).
+- PICTURES, old beside new, 1440 by 900, scale 2, on a made draft (the roll is drawn there; a saved town's page holds none for its
+  maker, before and after): `pictures/heads/{people,history}-head-1440-{old,new}.jpg`.
+
+## TOWN SECOND 3, (4) T8: MEASURED, STOPPED
+
+- On the maker's saved town (the kit's Edit mode on, `data-edit-kit="on"`), the People page's marks stand absolutely at the row's right
+  (`.ek-marks--edit`, `src/styles/editKit.css`), and the kit keeps words off them by `[data-edit-kit="on"] .lk-entry { padding-right:
+  6.5rem }`. The People page's sheet sets `.lk-people-page .lk-people-person { padding: 0; }` (`src/styles/organicPeopleRoll.css` line
+  26), of the same weight and later: the row's right padding computes to 0 and a long line runs under the marks.
+- MEASURED (a town forged and saved as the maker): at 1440, 1 row of 20 with its words 4 px under the eye; at 1024, none; at 768, 6
+  rows, up to 77 px under.
+- THE SMALLEST CURE, TRIED AND TAKEN OUT (sha256 equal after): line 26 becomes `{ padding-block: 0; padding-left: 0; }`, so the kit's
+  right padding (and its own phone rule) stand: at 1440, 1024 and 768 the right padding computes to 104 px and no row's words reach the
+  marks. NOT BUILT: `organicPeopleRoll.css` is not this lane's; the chair's word decides (the stop names the file and two ways).
+
+## TOWN SECOND 3: THE MERGE, THE LABEL, T8: BUILT
+
+- THE MERGE (`ff16bc164e`): merge base `2055506c` alone; two files met, settled by the chair's one rule (the side that differs from the
+  base is kept, line by line): `src/components/OutputContainer.jsx` (head line the first part's, first body line this lane's), sha256
+  `28bc22a3...9245`; `src/components/new/tabs/HistoryTab.jsx` (`lines=` the first part's, `controls=` this lane's), sha256
+  `dc7b67f9...f2e4`; both equal the chair's trial. Lock file the same. ESLint 0 errors (the one warning named). The named set (66 files:
+  the lane's cases, the bookmark's, the three re-aimed, `dossier.smoke`): 843 of 843. `e2e/town-adding-actions.spec.js`: 5 of 5.
+- THE LABEL (`0615439098`): `.tp-find__label` keeps its words, id and the input's aria-labelledby, takes `sr-only`; its rule left
+  `townPages.css`. RED FIRST: `townPagesAddingSearch` 2 red then 5 of 5; browser case (the label's box no larger than 1 by 1 px) red
+  before (551 by 22 px), green after; PLANT `sr-only` out: 2 red, sha256 equal. Pictures: `pictures/labels-unlabelled/` (merged copy,
+  one town).
+- T8 (`007ebb15b2`): `src/styles/organicPeopleRoll.css` line 26 alone (granted): `{ padding-block: 0; padding-left: 0; }`. RED FIRST:
+  browser case at 1440 and 768 on the maker's saved town (rows ran 21 to 51 px under the marks at 1440), and on a reader's page (kit off)
+  the row's right padding 0 px; PLANT the line put back: red; sha256 equal. `peopleRollProves` (g) red as on the base, figures equal
+  with and without the line. Pictures at 768: `pictures/t8/people-rows-768-{old,new}.jpg`.
+
+## TOWN SECOND 3, THE DIE AT THE EDGE (the chair's 09:47 UTC, point 4): BUILT
+
+- New `src/components/townPages/dieMark.css` (imported by `DieMark.jsx`, one line): History's die overhangs left, the People head's die
+  overhangs right, each by `calc(-0.75rem - 1.25rem * 2.5 / 24)` (the target's inset plus the outline's own inset), so the drawn
+  outline (the stroke's outer edge) meets the name's left edge and the head row's end. The target keeps 2.75rem.
+- RED FIRST: browser case on a made draft at 1440 (outline within 1 px; target 44 by 44): red before (14 px in), green after. PLANT: the
+  import taken out: red; sha256 equal. `townPagesPersonDice`, `townPagesNewPersonOrder`, `npcRowLockToggle`: 13 of 13.
+- THE FIRST PAINT (raw bytes of the js and css files `dist/index.html` names, 9 files): this step 1,349,656 before and after; STEP 4
+  (ii)/(iii) measured likewise, 1,348,829 before and after. Not measured for the label step or T8 (style and attribute lines in lazy
+  and existing sheets): OWED if the chair asks.
+- Pictures: `pictures/heads-edge/{people,history}-head-1440-{old,new}.jpg` (one town, the merged copy, a made draft).
+
+## TOWN SECOND 3, STEP 5 (T1, T2, T3, T6): BUILT
+
+- MEASURED: (T1) the pale straight band behind an adding page's title is the kit's sticky strip `.ek-page__top` with its own ground
+  (`src/styles/editKitPage.css`, the kit's); (T2) the small triangle on a row is the row's fold mark (`.tp-fold > summary::after`,
+  this lane's sheet), which says nothing; (T3) the list used the left part of the sheet because the side panel `.tp-pick` kept its 20rem
+  column and gap while empty (nothing picked); (T6) the crises' names are the stored labels of `STRESS_TYPE_MAP`, in title case.
+- BUILT, in this lane's files only: `townPages.css` (T1: `.tp-page .ek-page__top { position: static; background-color: transparent; }`;
+  T2: the mark's two rules leave; T3: `.tp-body:has(> .tp-pick:empty)` one column, the empty panel not drawn); `TownAddingPage.jsx` (T6:
+  `sentenceCase` of `deviceChoices.js` at the page's print sites: `crisisName`, the row and its spoken name).
+- RED FIRST: a browser case (1440 by 900, "Add an institution"): red before on T1; PLANTS: T3's rule out red (815 of 1175), T2's mark
+  back red; sha256 equal. T6 is words (COMMON 16 (c)): `townPagesChanged` "Under Siege" to "Under siege".
+- NO FAULT ONLY AT A PHONE'S WIDTH: none dropped. THE SET BY NAME: 843 of 843; the browser spec 9 of 9.
+- NEW WORDS (old beside new): the fourteen crisis names, e.g. "Under Siege" beside "Under siege", "Beast & Raider Threat" beside
+  "Beast & raider threat", "Indebted to Outside Power" beside "Indebted to outside power".
+- Pictures: `pictures/step5/{institution,crisis}-1440-{old,new}.jpg` (one town, the merged copy).
+
+## TOWN SECOND 4, (1) THE FIRST PAINT AGAINST THE FIRST PART; (2) STEP 6
+
+- THE FIRST PAINT, raw (the js and css files `dist/index.html` names, 9 files, and the page): this lane's tip `0e378fc3` against the later
+  merge's first part `a2c8ea8b`: 1,349,656 beside 1,349,656 (the page 7,257 beside 7,257; the first style sheet 22,963 beside 22,963; the
+  entry 513,561 beside 513,561). NO RISE.
+- STEP 6 measured, by message.
+- STEP 6 (iii): measured and ruled by message.
+
+## TOWN SECOND 4, STEP 6: WHO AN INSTITUTION BACKS, BUILT (the chair's rulings of 11:01 and 11:19 UTC on 2026-12-20)
+
+A maker's list of whom a house backs never holds a power the town keeps hidden; the town's own hidden ties stay as the town made them.
+
+- BUILT: the Backs line's "✎ Edit" verb is the kit's quill (`townPages/BacksQuill.jsx`), spoken "Edit who <house> backs", armed by
+  today's Edit mode (the kit's `editing`) with `canAuthor` as before, where the town's door stands (the maker's own saved page), on a
+  live house, wider than 600 px. It opens the house's page (`townPages/TownBacksPage.jsx`, routed by `TownAddingPage.jsx` as
+  `backs:<house>`): the roster's powers as toggles A to Z (several may be chosen; none prints "nobody" on the line), a power stamped
+  hidden not offered, "As recorded" where the house holds a maker's list, Save and Cancel the bookmark's. Each press is a step
+  through the one door: a new kind `set-backs` (`domain/townEdit/houseBacks.js`, one line in `kindTable.js`), on the live roster,
+  writing the house's `backs` edit record as before; it refuses a hidden power in any letter case. THE ONE READING
+  (`powerSupport.js` :: `houseBacksOf`): a maker's list leaves out a hidden power and keeps the town's own tie to one beside it;
+  `hiddenPowerFolds` and `backsLineHoldsHidden` stand there. The old inline editors' write (`InstitutionsTab.jsx`, both `onDone`s)
+  passes the same refusal. Nothing of power's figures, ranks or legitimacy moves. The hint line is gone.
+- `InstitutionsTab.jsx`, the Backs line's own lines only: the store's `editMode` read becomes `useBacksQuillShown()`; `mayEditBacks`
+  reads `editing && backsQuill` in place of `editMode`; the verb's line draws `<BacksQuill>`; both `onDone`s pass the refusal; two
+  imports at the end of the file.
+- CASES: `tests/domain/townEdit/houseBacks.test.js` (6), `tests/domain/townEdit/houseBacksHiddenTie.test.jsx` (6),
+  `tests/ui/townBacksPage.test.jsx` (3), `tests/components/institutionsInverted.test.jsx` (13, section 7 re-aimed). RED FIRST on
+  `0ff12f41`: 9 red (the kind, the quill and the page absent). PLANTS, each red and restored with sha256 equal: the door's hidden
+  refusal (two cases red), the page's hidden filter, the phone's rule, the kept hidden tie in the reading, the inline editors'
+  refusal.
+- THE RE-AIMS OF `institutionsInverted.test.jsx` section 7, case by case (none dropped, none weakened): (1) "no edit affordance
+  without authoring rights": unchanged, now drawn under the kit and the door. (2) "toggles the roster": the verb is pressed as
+  before and is the quill (asserted); the editor is the page; the hint's presence becomes its absence (the ruling: the hint goes),
+  anchored on the page's "Backs"; the two pressed states as before; "Done" becomes the bookmark's Save; the stored line, the line,
+  the mark and the Power web are read from the saved row as before. (3) "clearing every chip means nobody": the same, Save for Done;
+  "outside edit mode" is the kit's `editing` off in place of the old switch; "As recorded" on the page, then Save.
+- THE FIRST PAINT after the build: 1,349,656 beside 1,349,656 (the entry 513,561, the first style sheet 22,963, the page 7,257).
+  NO RISE. (A first try that refused in the store rose by 600 raw bytes and was taken back; the refusal stands in the inline
+  editors' calls, the store's only callers for this line.)
+- THE PEOPLE PAGE, for the owner: a person's ranks in a power are dealt when the town is made; changing who a house backs does not
+  move them until NPCs are regenerated.
+- THE SET BY NAME (the lane's cases and every file that mounts the Institutions page or reads `powerSupport.js`, 150 files):
+  1,727 run; red only where the lane's tip `0ff12f41` is red, file for file (the same 31, measured on that tip), after the one
+  re-pin below.
+- NOT YET: the pictures (point 2 (f) of the 11:01 ruling) and a browser case at 1440 and 820: owed, RESUME PLAN.
+
+
+## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
+
+- THE CRISIS PAGE'S LISTING, EXACTLY (`src/components/OutputContainer.jsx` line 568, unchanged by this lane): `hasCrisisTab =
+  !playerView && !publicDossier && (crisisMarkShown || a stress entry with a type or a label)`, where `crisisMarkShown =
+  useAddMarkShown(townDoor)` (`townPages/AddMark.jsx`: `kit.owner && door && !canon`, the saved row read from the store, a row
+  the store does not hold read as canon) and `townDoor` (line 245) is `saveId != null && !playerView && editKit.owner`. It is keyed
+  to the town's standing (the maker's own saved row, not canon), never to the width nor to what a page draws; the phone lane's
+  flag does not reach it. A players' page and a shared page never list it.
+- `src/components/OutputContainer.jsx`, the lines this lane changed (three, none moved): line 75 (the import of `addingActOf`),
+  line 245 (`addingKind = townDoor ? townAdding : null`, and its comment), and the `<DossierRail` call's attribute line that ends
+  `getCost={getCost}` (`adding={...}` appended).
+- `src/components/organic/DossierRail.jsx`: the prop `adding`, its one append, the hook passed to the line, two comment lines.
+- THE HELD ROWS' ONE LIST (the chair's word of 07:52 UTC, point 2): when the search lane's export of that list stands in this tree,
+  `src/components/townPages/addingSearch.js` imports it and its two constants go, and `tests/ui/townPagesAddingSearch.test.jsx`
+  reads the same export.
+
+## FOR THE LIST TO FIX AFTERWARDS (R6; TOWN SECOND 2 repairs neither)
+
+- (TOWN SECOND 4, STEP 6) CODE NO PAGE REACHES NOW, left and not deleted (the chair's ruling of 11:01 UTC, 2 (e)): in
+  `InstitutionsTab.jsx`, `RollBacksEditor` and the `editingBacks` branch of the roll's house (nothing sets it since the verb became
+  the quill); the old card's `BacksEditor` (`InstitutionCard`, which the search mounts) stays armed by the old switch, which no page
+  sets.
+
+- The weight's guard Q1 (`docs/chair/2026-12-18/twenty-third/town-weight/scripts/q1-forging-untouched.sh`), its first arm broken
+  on the base by two generator files of TOWN PEOPLE 2 (`src/generators/narrativeGenerator.js`, `src/generators/people/poolMap.js`).
+- THE DEAD CALLS OF R1 (a), each drawing nothing now (AddMark.jsx and TradeMarkFold.jsx return null), in files of other lanes:
+  `src/components/new/tabs/InstitutionsTab.jsx` line 237 (`<AddMark kind="institution" ...>`) and its import, line 397;
+  `src/components/new/tabs/NPCsTab.jsx` lines 241 and 253 (`<AddMark kind="person" ...>`) and its import, line 284;
+  `src/components/new/tabs/EconomicsTab.jsx` line 149 (`<AddMark kind="trade" ...>`), line 329 (`<TradeMarkFold ...>`) and their
+  import, line 434. `CrisisTab.jsx` (mine for R2) lost its call.
+- `src/components/new/tabs/HistoryTab.jsx` line 7: `Verb` imported and no longer used since STEP 4 (iii) (a lint warning; the order
+  allowed only the control's line and one import line in that file).
+
+## CHOICES MADE, FOR STRIKING
+
+- (M-MARK) the lazy page's wait given 15 s (the case's own helper, every case of the file).
+- (T9) no walker row for the three files (they are COMPLIANT by the import); the name look-up's reason stands in no row.
+- (R1, TOWN SECOND 2) the tab's adding action handed by a new prop of the bookmark, `adding`, made by `addingActOf` in AddMark.jsx;
+  old: none, new: one prop, one append.
+- (R1) the line stands apart by the kit's own form `apart` (`.lk-dr__act--apart`, 0.7rem above); it served, no new form.
+- (R1) while an adding page is open, no adding action is handed (its Save and Cancel replace all, as before).
+- (R1) on the maker's read page, where no other action stands (purchases closed), "Actions" now shows with the adding line alone;
+  old: no "Actions" part; new: "Actions" and one line.
+- (R1 (d)) the phone's rule in a sheet of my own, `townPages/addingActions.css`, not in `dossierRail.css` (its one-width law).
+- (R1) `useAddMarkShown` no longer asks `kit.editing`, and the adding page's opening (`addingKind`) no longer asks it: old, drawn
+  and opened with the kit's Edit mode on; new, with or without it (on a maker's page the two are equal today).
+- (STEP 3) the die is the kit's mark (`ek-mark`, its 1.25rem drawing in a 2.75rem target) beside the name's line; its pips are
+  stroked dots (no fill anywhere).
+- (STEP 3) the die on a new person's name writes the next free name of the simulator's pool (both given-name lists: the person has
+  no gender before the add); presses walk the pool in order.
+- (STEP 3) a house the catalogue gives no face offers every role.
+- (STEP 2) the line "Nothing found." where no row is found. (The labels are the chair's words since TOWN SECOND 3's (2).)
+- (STEP 2) with words typed, the institutions stand as one list in order of relevance without their category heads; the size
+  buttons stay and still narrow the list.
+- (STEP 2) while the field has the keyboard's focus the site's own focus ring (a gold rounded outline) stands round it, as on
+  every field of the site; not changed.
+- (STEP 2) the held rows' list copied into `addingSearch.js` (the chair's word of 07:52 UTC: it stands until the search lane's export joins).
+- (R2) the line's element `p.lk-crisis-prose` (the page's own prose class), its words in `src/copy/townPages.js` (`noCrisis`).
+- (R2 (c)) "one held back" in the pin's case is a crisis town drawn under a kit that answers every part hidden (the Crisis page
+  holds no kit mark; no other road holds a crisis back that the case could stand up).
+- (TOWN SECOND 3, (1)) the warning's case is a browser case (jsdom cannot read the old bar), on "Add an institution", the first row
+  with a warning.
+- (TOWN SECOND 3, (3)) the die stands where the word stood: at the People page's head row's end; in History's sheet head, in the
+  head's row of controls under the town's lines (not beside its name: that would take lines of the shared head part). Its 2.75rem
+  target makes the People head about 5 px taller and sets History's drawing about 12 px in from the text's edge.
+- (TOWN SECOND 3, (3)) spoken "Regenerate NPCs" and "Regenerate history" (the chair's words), written in the tab files, not the copy file.
+- (STEP 5, T1) the title strip is no longer held at the top while the list scrolls (it had a ground so it could be); old: sticky on a
+  pale band, new: on the paper, scrolling with the page.
+- (STEP 5, T2) the triangle goes (the other choice was a word saying what it does; the owner's steer leaves people to explore).
+- (STEP 5, T3) when a row is picked the side panel returns and the list narrows beside it, as before.
+- (TOWN SECOND 3, the die at the edge) the edge is the outline's ink (the stroke's outer edge), not the drawing's empty box.
+- (TOWN SECOND 3, (2)) the copy keys `findInstitution` and `findTrade` keep their names.
+- (R1 (f)) "another reader" is held in jsdom alone (a kit that is not the maker's): in the dev server's local mode every signed-in
+  face on the same browser storage opens the town as its maker.
+
+## SIGNED BY THE SEAT (N-96)
+
+- (TOWN SECOND 4) `tests/architecture/powerKindNameReads.test.js`, the row of `src/domain/dossier/powerSupport.js`: old `count: 5`, new
+  `count: 6`, its reason gaining the one read: the town's own tie to a power it keeps hidden, kept beside a maker's list by the
+  hidden rows' folded names (the reading of the chair's ruling of 11:19 UTC, 4 (c)). Exactly the one row this change adds.
+
+- `tests/ui/dossierRailLive.test.jsx`, case (1) FIELD BY FIELD: the part's one signature, old `[..., 'visit']`, new
+  `[..., 'visit', 'adding']`: the prop R1 adds.
+
+## FOR THE OWNER'S SIGNING
+
+- none yet.
+
+## RESUME PLAN
+
+TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER ACCOUNT, starting alone:
+1. Read COMMON-TWENTIETH.md and the four later COMMON files, `START-SUCCESSOR.txt` and `START-TOWN-SECOND-1.txt`, the filed seating
+   messages `seats/SEAT-TOWN-SECOND-2.txt` (R1 to R7) and, when filed, TOWN SECOND 3's, the chair's file
+   `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md` (AA-9 points 3, 5 and 6, AA-11 point 4, every later entry
+   naming TOWN SECOND), all on `lane/chair-2026-11-08`; then this STATE whole.
+2. `git fetch origin lane/town-second-2026-12-20`, stand at its tip, `npm ci` (the hook: `git config core.hooksPath` reads
+   `.husky/_`). Push only `git push origin HEAD:refs/heads/lane/town-second-2026-12-20`. Never force, never `--no-verify`,
+   never a pull request, never master. One heavy run at a time (vitest `--maxWorkers=3`); browser cases through a scratch
+   config outside the tree (`/opt/pw-browsers/chromium`, traces off, `outputDir` in scratch, one dev server on 5173, `--mode e2e`).
+3. DONE AND PUSHED: everything of TOWN SECOND 1 (STEP 0, STEP 1, T9); R1 and R2; STEP 3 by R3 and R4; STEP 2 by R5; STEP 4 (i);
+   `.tp-warn`'s style; TOWN SECOND 3's (1) the warning's case and picture, (2) the labels, (3) STEP 4 (ii) and (iii) (sections above).
+4. LEFT, IN THE CHAIR'S ORDER (its seating message of 08:49 UTC):
+   DONE SINCE: the merge of the first part, the label step, T8, the die at the edge, STEP 5 (sections above).
+   TOWN SECOND 4 (seated about 10:35 UTC): the first paint measured (no rise); STEP 6 measured, ruled (11:01 and 11:19 UTC) and BUILT
+   (section above). NEXT: the pictures of the 11:01 ruling, 2 (f): old beside new on one town and one state, 1440 by 900 and 820 by
+   1180, scale 2: the line with its quill; the editing page with two powers chosen; the line after Save; the Power page's "Backed by"
+   after Save; and a browser case at 1440 and 820 (the quill, the page, Save) with its plant. Desk and tablet only.
+   THE MERGE RULE OF THIS STEP (the chair's ruling of 11:19 UTC, point 5, letter for letter): "with point 4 whole I RULE THAT NO
+   FURTHER CURE IS NEEDED BEFORE THE BUILD JOINS A MERGE. THE BUILD JOINS A MERGE ONLY AT A SHA I HAVE READ WHOLE AND NAMED. Until I
+   name one, a merge takes your lane at `0ff12f411e24bbd90e0b843ca46d165a04cc2c8b` and nothing after it."
+   WAS NEXT: (6) STEP 6, WHO AN INSTITUTION BACKS (TB, AA-7 point 5 (g)): A MEASURE BY MESSAGE ALONE, NO BUILD, NOTHING OF PART (3)
+   IN A PUSHED FILE (START-TOWN-SECOND-1.txt STEP 6): (1) why the editor of an institution's "Backs" line (it exists in
+   `src/components/new/tabs/InstitutionsTab.jsx`) shows on no page today: the switch that arms it, and what today's Edit mode sets;
+   (2) whether the Power page follows a maker's change (`src/domain/dossier/powerSupport.js` and what reads it); (3) what a shared copy
+   and a player's page are sent of a maker's choice, on each road, from the code and one fixture: BY MESSAGE ALONE; (4) the smallest
+   build, as AA-7 plans it. Send it to the chair and END THE TURN: the chair rules on it.
+   DESK AND TABLET ONLY. Push each commit when green and say its full sha.
+   NEWER THAN THE STATE, from the 08:49 message: (A) the phone lane merges this lane at `a539461000637367df939a02acecfe9a6068c64c` and
+   cures `addingKind` in `OutputContainer.jsx` (`&& !phone`); change nothing for it; if a step must touch that function's first body
+   line or the `<DossierRail` call's `adding=` attribute, STOP first. (B) the search lane's export of the held rows
+   (`eb14ecb0d910496eaa885abd50d9f8b93027f352`, pin `8568b034cd63618e6f6ae9a86eb049e4fb3dbac0`) is imported by the merger at the later
+   merge's second part (FOR THE MERGER above); change no line for it now. (C) this lane joins no merge before the search lane's named
+   sha. (D) WHEN THE CHAIR SENDS THE FIRST PART'S SHA: merge it at the next step's boundary (`git fetch --unshallow origin` first if
+   shallow); `git merge-base --all HEAD <sha>` must print `2055506c7b3c8162a816e8ead80253da4bed30d8` alone; a plain merge, its own
+   commit; a file this lane changed that meets: keep both sides' intent and name it here; any other meeting is a STOP. After it every
+   word a person reads is spelt the British way. (E) noted for the one pass, change nothing: "Nothing found."; an adding action's
+   words against its page's heading; "NPC" against "person". (F) the dead calls of R1 (a) and Q1 are the chair's to carry.
+5. Cases to run by name: `tests/ui/townPages*`, `tests/security/townPages*` (the four of STEP 3), `tests/domain/townEdit/*`,
+   `tests/lint/ruinFilterRoster.walker.test.js`, `e2e/town-adding-actions.spec.js`.

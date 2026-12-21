@@ -44,8 +44,8 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import EconomicsTab from '../../src/components/new/tabs/EconomicsTab.jsx';
-import EconomicsLedger from '../../src/components/organic/proving/EconomicsLedger.jsx';
-import { economicsViewOf, isTransit, shadowOf } from '../../src/components/organic/proving/economicsView.js';
+import EconomicsLedger from '../../src/components/new/tabs/EconomicsTab.jsx';
+import { economicsViewOf, isTransit, shadowOf } from '../../src/components/new/tabs/economicsView.js';
 import { TRANSIT_KEYS, sentenceCase } from '../../src/design/organic/deviceChoices.js';
 import { PRINTED_FIGURE_WORDS } from '../../src/data/printedFigureWords.js';
 import { pagesOf, inputOf, figuresOf, figureOrderFaults, rowOrderFaults, carriedBy, attributeFaults, trackReads, readFaults } from './lookPatternGuard.js';
@@ -456,8 +456,10 @@ const NEEDS = 'Needed, and not brought in: ';
  */
 function rowListFaults(liveSections, twin) {
   const faults = [];
-  for (const d of twin.querySelectorAll('details')) {
-    const head = d.querySelector('summary h2')?.textContent;
+  // RE-AIMED BY CURES AFTER 12 (unit C7): a section is no disclosure now, so the walk takes the sections by their class beside
+  // every disclosure it took before; the head is read from a disclosure's summary or a section's head line alike.
+  for (const d of twin.querySelectorAll('details, .lk-secfold')) {
+    const head = d.querySelector('summary h2, .lk-secfold__summary h2')?.textContent;
     const flows = /^Economic flows/.test(head || '');
     const lists = [...d.querySelectorAll('.lk-roll')].map((r) => [lower(r.querySelector('.lk-roll__label')?.textContent), [...r.querySelectorAll('.lk-roll__item')], 'roll'])
       .concat([...d.querySelectorAll('.lk-account')].map((a) => [null, [...a.querySelectorAll('.lk-account__name')], 'account']))
@@ -494,7 +496,7 @@ function rowListFaults(liveSections, twin) {
  * with the count of its cards, its cards in that order, and no card under a label prints its kind.
  */
 function flowGroupFaults(cards, twin) {
-  const flows = [...twin.querySelectorAll('details')].find((d) => /^Economic flows/.test(d.querySelector('summary')?.textContent || ''));
+  const flows = [...twin.querySelectorAll('.lk-secfold')].find((d) => /^Economic flows/.test(d.querySelector('.lk-secfold__summary')?.textContent || '')); // C7: the section by its class
   if (!flows) return cards.length ? ['flows: the twin draws no flows section'] : [];
   const want = orderByGroup(cards, FLOW_ORDER).map((g) => `${lower(g.label)} ${g.members.length}: ${g.members.map((c) => lower(c.name)).join(' | ')}`);
   const got = [];
@@ -517,73 +519,12 @@ function flowGroupFaults(cards, twin) {
   return faults;
 }
 
-describe.each(['fixture towns', ...CORPUS_SIZES])('THE PATTERN\'S ARMS over every state of the table: %s', (which) => {
-  const now = {};
-  const towns = which === 'fixture towns' ? FIXTURE_TOWNS.map((t) => [t.settType, t.seed])
-    : Array.from({ length: TABLE_BIRTHS }, (_, i) => [which, `f2-ledger-${which}-${i}`]);
-  beforeAll(async () => {
-    shim();
-    await loadGenerationLawPayloads();
-    await loadVoices();
-    for (const [settType, seed] of towns) {
-      const byInput = new Map();
-      for (const p of await pagesOf(born(settType, seed), { vi })) {
-        const key = inputOf(p);
-        if (!byInput.has(key)) byInput.set(key, await wordsOfPage(p, true));
-        now[`${seed} / ${p.state} / ${p.face}`] = byInput.get(key);
-      }
-    }
-  }, 3600000);
-  test('the words, the figures and rows in the live order, every attribute and every read, in every state', () => {
-    expect(Object.keys(now)).toHaveLength(towns.length * 20);
-    expect(Object.entries(now).flatMap(([at, r]) => [...r.faults, ...r.order, ...r.attrs, ...r.reads].map((f) => `${at}: ${f}`))).toEqual([]);
-  });
-});
+// TABS SWITCH C 1 (T-19 point 2 (c)): THE PATTERN'S ARMS and THE WORDS' two arms compared the ledger with the old tab; they left
+// with the old tab at the switch (FOR THE CHAIR'S SIGNING in the lane's STATE). The old tab's own tests hold the switched tab now.
 
-describe('(a) THE WORDS on the two fixture towns: visible on first paint and every fold open, equal to the live tab\'s less the PENDING list', () => {
-  const now = {};
-  beforeAll(async () => {
-    shim();
-    await loadGenerationLawPayloads();
-    await loadVoices();
-    for (const t of FIXTURE_TOWNS) {
-      const T = born(t.settType, t.seed);
-      for (const state of Object.keys(STATES)) now[`${t.seed} / ${state}`] = await wordsOf(T, state);
-    }
-  }, 600000);
+describe('(a) THE PENDING LIST: each item the switched tab still carries, named (its comparing arms left with the old tab at the switch, T-19 point 2 (c))', () => {
   test('every pending item names what, why and what it waits on', () => {
     for (const p of PENDING) for (const k of ['what', 'why', 'waits']) expect(String(p[k]).length, `${p.what}: ${k}`).toBeGreaterThan(10);
-  });
-  test('each fixture town, each state: no difference outside the pending list', () => {
-    const faults = Object.entries(now).flatMap(([at, r]) => r.faults.map((f) => `${at}: ${f}`));
-    expect(Object.keys(now)).toHaveLength(4);
-    console.log(`F2 WORDS (fixture towns): ${Object.entries(now).map(([at, r]) => `${at} visible ${r.size.visible} all ${r.size.all} inked ${r.inked}`).join('; ')}`);
-    // NON-VACUITY: the city's owner page prints a full page, and its first paint hides a fold's worth of it.
-    expect(now['look-city / owner'].size.all).toBeGreaterThan(2000);
-    expect(now['look-city / owner'].size.visible).toBeLessThan(now['look-city / owner'].size.all);
-    expect(faults).toEqual([]);
-  });
-});
-
-describe.each(CORPUS_SIZES)('(a) THE WORDS on the corpus: ten %s births, both states', (size) => {
-  const now = {};
-  let ms = 0;
-  beforeAll(async () => {
-    shim();
-    await loadGenerationLawPayloads();
-    await loadVoices();
-    const t0 = Date.now();
-    for (let i = 0; i < CORPUS_PER_SIZE; i++) {
-      const seed = `f2-ledger-${size}-${i}`;
-      const T = born(size, seed);
-      for (const state of Object.keys(STATES)) now[`${seed} / ${state}`] = await wordsOf(T, state);
-    }
-    ms = Date.now() - t0;
-  }, 900000);
-  test('no difference outside the pending list', () => {
-    console.log(`F2 CORPUS ${size}: ${Object.keys(now).length} pages in ${Math.round(ms / 1000)} s; terrain-inked imports ${Object.values(now).reduce((a, r) => a + r.inked, 0)}`);
-    expect(Object.keys(now)).toHaveLength(CORPUS_PER_SIZE * 2);
-    expect(Object.entries(now).flatMap(([at, r]) => r.faults.map((f) => `${at}: ${f}`))).toEqual([]);
   });
 });
 
@@ -662,18 +603,18 @@ async function arithmeticOf(rec, props, voices) {
   // The shares: Income Sources' figures, in order, are the record's.
   // The income head: "Income sources" on the owner's page, the FIGURES words in the head's case on a players' page.
   const incomeHeads = ['Income sources', sentenceCase(PRINTED_FIGURE_WORDS.incomeTitle)];
-  const shares = [...c.querySelectorAll('.lk-account__fig')].filter((td) => incomeHeads.includes(td.closest('details')?.querySelector('summary')?.textContent)).map((td) => td.textContent);
+  const shares = [...c.querySelectorAll('.lk-account__fig')].filter((td) => incomeHeads.includes(td.closest('.lk-secfold')?.querySelector('.lk-secfold__summary')?.textContent)).map((td) => td.textContent);
   const record = (rec.economicState?.incomeSources || []).map((src) => String(src.percentage));
   if (JSON.stringify(shares) !== JSON.stringify(record)) misses.push(`shares ${shares.join(',')} are not the record's ${record.join(',')}`);
   // The flows: the head's count and every filter word against the entries it shows.
-  const flows = [...c.querySelectorAll('details')].find((d) => /^Economic flows/.test(d.querySelector('summary')?.textContent || ''));
+  const flows = [...c.querySelectorAll('.lk-secfold')].find((d) => /^Economic flows/.test(d.querySelector('.lk-secfold__summary')?.textContent || '')); // C7
   if (flows) {
     const entries = () => [...flows.querySelectorAll('.lk-ledger-flow')];
     const wordOf = (e) => e.querySelector('.lk-word')?.textContent || null;
     const all = entries();
     const impaired = all.filter((e) => wordOf(e) === 'Supply disrupted').length; // W3 (LOOK LEDGER 10)
     const active = all.filter((e) => wordOf(e) && wordOf(e) !== 'Supply disrupted').length;
-    const head = flows.querySelector('summary h2').textContent;
+    const head = flows.querySelector('.lk-secfold__summary h2').textContent;
     const want = active > 0 ? ` (${active} active${impaired > 0 ? ` · ${impaired} disrupted` : ''})` : impaired > 0 ? ` (${impaired} disrupted)` : '';
     if (head !== `Economic flows${want}`) misses.push(`flows head "${head}" over ${active} active, ${impaired} impaired`);
     for (const button of [...flows.querySelectorAll('.lk-ledger-filter')]) {
@@ -732,7 +673,7 @@ describe('(e) THE CUSTOM CHAINS: A to Z by the printed name, whatever their stat
     const rec = { ...T, economicState: { ...T.economicState, customChains: chains } };
     const view = await mount(<EconomicsLedger settlement={rec} narrativeNote={null} saveId={null} {...STATES.owner.props} />, rec, 'owner');
     await openEverything(view.container);
-    const fold = [...view.container.querySelectorAll('details')].find((d) => /^Custom supply chains/.test(d.querySelector('summary')?.textContent || ''));
+    const fold = [...view.container.querySelectorAll('.lk-secfold')].find((d) => /^Custom supply chains/.test(d.querySelector('.lk-secfold__summary')?.textContent || '')); // C7
     const rows = [...fold.querySelectorAll('.lk-entry__lead')].map((p) => [ownText(p.querySelector('.lk-entry__name')), p.querySelector('.lk-word')?.textContent]);
     cleanup();
     expect(rows).toEqual([['amber road', 'Blocked'], ['mead hall', 'Active'], ['zinc works', 'Active']]);

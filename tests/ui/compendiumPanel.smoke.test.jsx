@@ -20,12 +20,23 @@
  * Overview dashboard, whose stable artifact-rendered copy we assert on.
  */
 
-import { describe, test, expect, afterEach, vi } from 'vitest';
+import { describe, test, expect, afterEach, beforeEach, vi } from 'vitest';
+// RE-AIMED (CURES AFTER 16, item (32)): the Compendium's Operations section is hidden as the build stands
+// (lib/compendiumOperationsGate.js compendiumOperationsShown; its HIDDEN branch is held by tests/ui/compendiumOperationsHidden.test.jsx).
+// This file reads the section drawn: the build's switch is set on before the modules load (the search index is built at
+// load), and again before each case where the file clears its stubs; every assertion is as it was.
+vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import { existsSync } from 'node:fs';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+// THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
+// button and page"): this file holds the Compendium as it is drawn when the build shows that page, its assertions as they
+// were; the hidden branch is held by tests/ui/compendiumCustomHidden.test.jsx.
+beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
+afterEach(() => { vi.unstubAllEnvs(); });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -70,9 +81,9 @@ vi.mock('../../src/store/index.js', () => {
 function assertLandingTrimmed(container) {
   const text = container.textContent;
   expect(container.querySelector('[data-compendium-grid]')).not.toBeNull();
-  expectAbsentWithAnchor(text, 'rendered by the deterministic engine', 'Tiers & Routes', 'the landing text');
-  expectAbsentWithAnchor(text, 'It cannot drift from what the simulator actually does', 'Tiers & Routes', 'the landing text');
-  expectAbsentWithAnchor(text, 'The sample world is', 'Tiers & Routes', 'the landing text');
+  expectAbsentWithAnchor(text, 'rendered by the deterministic engine', 'Size and region', 'the landing text');
+  expectAbsentWithAnchor(text, 'It cannot drift from what the simulator actually does', 'Size and region', 'the landing text');
+  expectAbsentWithAnchor(text, 'The sample world is', 'Size and region', 'the landing text');
 }
 
 describe('CompendiumPanel — decomposition smoke', () => {
@@ -121,9 +132,13 @@ describe('CompendiumPanel — decomposition smoke', () => {
       '/compendium/calamity', '/compendium/neighbours', '/compendium/operations',
       '/compendium/living-world', '/compendium/a-z', '/compendium/custom',
     ]);
-    expect(nav.querySelector('ul').style.gridTemplateColumns).toBe('repeat(3, minmax(0, 1fr))');
+    // SITE-PAGE COMPENDIUM (the accepted sample's hub-new.html): the tiles stand in the grammar's tile
+    // lists (four to a row at the working width, two on a phone: src/styles/compendiumPage.css), and
+    // each kicker is printed ONCE, as its group's head. Was: one grid of three columns, the kicker on
+    // every tile.
+    expect([...nav.querySelectorAll('ul.cx-tiles')].map((ul) => ul.children.length)).toEqual([8, 2, 2]);
     // The kickers: the owner's two approved words, eight then two then none.
-    const kickers = links.map((a) => a.querySelector('[data-tile-kicker]')?.textContent ?? null);
+    const kickers = links.map((a) => a.closest('section').querySelector('h2.cx-group')?.textContent ?? null);
     expect(kickers).toEqual([...Array(8).fill('The world'), 'How it works', 'How it works', null, null]);
     // H13: every tile is lettered over a painting of our stock — lazy, sized, decorative.
     for (const a of links) {
@@ -137,25 +152,27 @@ describe('CompendiumPanel — decomposition smoke', () => {
       expect(existsSync(join(ROOT, 'public', 'backgrounds', 'compendium', `${slug}.webp`)), slug).toBe(true);
     }
     // No tile carries a description line any more (H13): the name and the count only.
-    expect(links[0].textContent).toBe('The worldTiers & Routes6');
-    // H14: with purchases closed (this test build), My Custom Content wears the launch skin
-    // and the existing "Available at launch" pill; no other tile does.
-    expect(links[11].getAttribute('data-skin')).toBe('launch');
-    expect(links[11].querySelector('[data-launch-pill]')).not.toBeNull();
-    expect(links.slice(0, 11).filter((a) => a.querySelector('[data-launch-pill]'))).toEqual([]);
+    expect(links[0].textContent).toBe('Size and region6');
+    // H14, AS N-136 point 2 (c) RULES IT (ONE DOOR, ONE MARK): with purchases closed (this
+    // test build) and its door shut, My Custom Content wears the door's own two words and
+    // neither the launch skin nor the launch pill; no tile wears the launch pill
+    // (tests/components/oneDoorOneMark.test.jsx holds both states).
+    expect(links[11].getAttribute('data-skin')).toBeNull();
+    expect(links[11].querySelector('[data-under-development-mark]')?.textContent).toBe('Under development');
+    expect(links.filter((a) => a.querySelector('[data-launch-pill]'))).toEqual([]);
     // The twelfth box is My Custom Content (ruling H4); the mode toggle is gone.
-    expect(links[11].textContent).toContain('My Custom Content');
+    expect(links[11].textContent).toContain('Custom content');
     expect(screen.queryByRole('tablist')).toBeNull();
     expect(screen.queryAllByRole('tab')).toHaveLength(0);
     expect(screen.queryByRole('button', { name: /Built-in Catalog/ })).toBeNull();
     // No Back on the landing.
-    expect(screen.queryByRole('button', { name: 'Back' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Back to the Compendium' })).toBeNull();
   });
 
   test('a section page leads with Back, its title and its own search', async () => {
     const CompendiumPanel = (await import('../../src/components/CompendiumPanel.jsx')).default;
     const { container } = render(<CompendiumPanel standalone routeSection="institutions" />);
-    const back = screen.getByRole('button', { name: 'Back' });
+    const back = screen.getByRole('button', { name: 'Back to the Compendium' });
     expect(screen.getByRole('heading', { level: 1, name: 'Institutions' })).toBeTruthy();
     expect(screen.getByLabelText('Search this section')).toBeTruthy();
     // Back comes first: before the heading in document order.
@@ -175,8 +192,8 @@ describe('CompendiumPanel — decomposition smoke', () => {
   test('an entry page also leads with Back', async () => {
     const CompendiumPanel = (await import('../../src/components/CompendiumPanel.jsx')).default;
     render(<CompendiumPanel standalone routeEntry="tier-thorp" />);
-    expect(screen.getByRole('button', { name: 'Back' })).toBeTruthy();
-    expect(screen.getByRole('heading', { level: 1, name: 'Tiers & Routes' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Back to the Compendium' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Size and region' })).toBeTruthy();
   });
 
   // H8 (the owner: "The search bar acts as a search bar that filters based on string
@@ -187,7 +204,7 @@ describe('CompendiumPanel — decomposition smoke', () => {
     expect(container.querySelectorAll('input')).toHaveLength(1); // one box, no second search
     const root = container.querySelector('[data-compendium-filter-root]');
     const visible = () => [...root.querySelectorAll('*')].filter((el) => !el.closest('[data-filter-hidden]')).map((el) => el.textContent).join(' ');
-    expect(visible()).toContain('Flavours');
+    expect(visible()).toContain('Kind by terrain');
     fireEvent.change(screen.getByLabelText('Search this section'), { target: { value: 'FLOOD' } });
     expect(visible().toLowerCase()).toContain('flood');
     expect(root.querySelectorAll('[data-filter-hidden]').length).toBeGreaterThan(0);
@@ -226,14 +243,16 @@ describe('CompendiumPanel — decomposition smoke', () => {
 
   // The same rule on a second page measured past five children before the fix: Economy's band
   // ladders (title, blurb, seven bands). "poor" names a band of Prosperity; the ladder shows whole.
+  // In the Institutions page's pattern (SITE-PAGE COMPENDIUM 11) a ladder is a class: its head (an h2), its blurb and
+  // its roll of seven bands; the same guarantee is read of that form: the class shows whole, no band split from it.
   test('the Economy filter shows a band ladder WHOLE ("poor" keeps the Prosperity ladder with its title)', async () => {
     const CompendiumPanel = (await import('../../src/components/CompendiumPanel.jsx')).default;
     const { container } = render(<CompendiumPanel standalone routeSection="economy" />);
     const root = container.querySelector('[data-compendium-filter-root]');
-    const title = [...root.querySelectorAll('div')].find((d) => d.textContent === 'Prosperity');
+    const title = [...root.querySelectorAll('h2')].find((d) => d.textContent === 'Prosperity');
     expect(title).toBeTruthy();
     const ladder = title.parentElement;
-    expect(ladder.children.length).toBeGreaterThanOrEqual(5);
+    expect(ladder.querySelectorAll('li[data-filter-entry]').length).toBeGreaterThanOrEqual(5);
     fireEvent.change(screen.getByLabelText('Search this section'), { target: { value: 'poor' } });
     expect(isHidden(ladder)).toBe(false);
     expect(isHidden(title)).toBe(false);

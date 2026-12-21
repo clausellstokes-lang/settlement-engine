@@ -29,11 +29,14 @@ import { getPendingRedeemCode, clearPendingRedeemCode } from '../lib/referralRed
 import { DEFAULT_MODEL_PREFERENCE } from '../config/pricing.js';
 import { activeSaveCount, inactiveRetentionCount } from '../lib/saveAccess.js';
 import { MUTED, sans, FS } from './theme.js';
-import { layout, space } from '../design/tokens.js';
+import { space } from '../design/tokens.js';
 import useIsMobile from '../hooks/useIsMobile.js';
-import Page from './primitives/Page.jsx';
-import PageHeader from './primitives/PageHeader.jsx';
-import Button from './primitives/Button.jsx';
+// The site grammar, the wash and the Account's own sheet (ACCOUNT SHEET 1): imported here, so they arrive with this
+// page's chunk and never with the landing's first paint.
+import '../styles/siteGrammar.css';
+import '../styles/siteWash.css';
+import '../styles/wash/wash-account.css';
+import '../styles/accountSheet.css';
 import AccountNav, { ACCOUNT_SECTIONS } from './account/AccountNav.jsx';
 import { useAccountSurveyorGate } from './account/useAccountSurveyorGate.js';
 import AccountProfileSection from './account/AccountProfileSection.jsx';
@@ -47,6 +50,7 @@ import { ReferralCard, RedeemBlock } from './account/ReferralRedeemBlocks.jsx';
 import AccountSupportSection from './account/AccountSupportSection.jsx';
 import AccountDataPrivacySection from './account/AccountDataPrivacySection.jsx';
 import AccountEmailPreferencesSection from './account/AccountEmailPreferencesSection.jsx';
+import AccountBookmarksSideSection from './account/AccountBookmarksSideSection.jsx'; // FIRST SCREEN 2, T-26 point 2 (j)
 import AccountAiKeysSection from './account/AccountAiKeysSection.jsx';
 import AccountMessagesSection from './account/AccountMessagesSection.jsx';
 import { useOperatorMessages } from './account/OperatorMessagesProvider.jsx';
@@ -74,10 +78,10 @@ function rowsTheScrubMoved(beforeRows, afterRows) {
 // tests/ui/accountSectionTitleContract.test.jsx holds each one to its printed heading.
 const SECTION_HEADINGS = {
   profile: 'Profile',
-  security: 'Login and security',
+  security: 'Security',
   subscription: t('account.subscriptionHeading'),
   messages: 'Messages',
-  support: 'Customer Support',
+  support: 'Support',
   data: 'Data and privacy',
   preferences: 'Email preferences',
   ai: 'AI provider and keys',
@@ -257,7 +261,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       setProfileSaved(true);
       setTimeout(() => setProfileSaved(false), 1800);
     } catch (e) {
-      setProfileError(e.message || 'Your profile was not saved. Try again.');
+      setProfileError(e.message || 'Your changes could not be saved. Try again.');
     } finally {
       setProfileSaving(false);
     }
@@ -362,7 +366,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
         }
       }
       throw new Error(
-        `${failedIds.length} of ${ids.length} settlements could not be deleted from the server. `
+        `${failedIds.length} of ${ids.length} settlements could not be deleted. `
         + 'They remain in your library. Try again.'
       );
     });
@@ -392,7 +396,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     const failedIds = ids.filter((_, index) => results[index].status === 'rejected');
     if (failedIds.length > 0) {
       throw new Error(
-        `${failedIds.length} of ${ids.length} campaigns could not be deleted from the server. `
+        `${failedIds.length} of ${ids.length} campaigns could not be deleted. `
         + 'They remain in your account. Try again.'
       );
     }
@@ -401,7 +405,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   if (!auth.user) {
     return (
       <div style={{ textAlign: 'center', padding: '60px 20px', color: MUTED, fontFamily: sans }}>
-        <p style={{ fontSize: FS.lg }}>Sign in to access your account settings.</p>
+        <p style={{ fontSize: FS.lg }}>Sign in to see your account.</p>
       </div>
     );
   }
@@ -413,7 +417,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     security: 'Security',
     subscription: 'Subscription',
     messages: 'Messages',
-    support: 'Customer Support',
+    support: 'Support',
     data: 'Data and privacy',
     preferences: 'Preferences',
     ai: 'AI provider and keys',
@@ -426,13 +430,10 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       {section === 'profile' && (
         <AccountProfileSection
           auth={auth}
-          modelPreference={modelPreference} setModelPreference={setModelPreference}
           editingName={editingName} setEditingName={setEditingName}
           nameInput={nameInput} setNameInput={setNameInput}
           nameSaving={nameSaving} handleSaveName={handleSaveName}
           nameError={nameError}
-          profileError={profileError} profileSaving={profileSaving} profileSaved={profileSaved}
-          handleSaveProfilePreferences={handleSaveProfilePreferences}
         />
       )}
 
@@ -503,6 +504,9 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
           onImport={importAccountData}
           canSave={canSave}
           maxSaves={maxSaves}
+          modelPreference={modelPreference} setModelPreference={setModelPreference}
+          profileError={profileError} profileSaving={profileSaving} profileSaved={profileSaved}
+          handleSaveProfilePreferences={handleSaveProfilePreferences}
         />
       )}
 
@@ -512,6 +516,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       {section === 'preferences' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: space['space-7'] }}>
           <AccountEmailPreferencesSection />
+          <AccountBookmarksSideSection />
         </div>
       )}
 
@@ -521,48 +526,41 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     </>
   );
 
+  // THE PAPER SHEET (ACCOUNT SHEET 1): the page stands on the site's own sheet (styles/siteGrammar.css, `.sg` and
+  // `.sg-sheet`) over its own wash (config/pageBackgrounds.js VIEW_GROUNDS `account`; styles/wash/wash-account.css),
+  // the blotched edge the site's other sheets draw. The head is the grammar's; the menu (AccountNav) stands left of
+  // the panel at a desk and above it on a phone; Sign out stands at the menu's foot. Every word is today's.
   return (
-    <Page max={layout.page}>
-      {/* ── Page header — the page's one dominant focal point ────── */}
-      <PageHeader title="Account" subtitle={auth.user.email} />
+    <div className="sg acct">
+      <div className="sg-sheet acct-sheet">
+        <header className="sg-head">
+          <h1>Account</h1>
+          <p className="sg-deck">{auth.user.email}</p>
+        </header>
 
-      {/* Left-sidebar settings layout: a 220px rail of section rows + the active
-          panel. On mobile the rail reflows to a top tab strip (AccountNav
-          branches internally), so the layout collapses to a single column with
-          the chooser pinned above the panel. */}
-      <div style={isMobile
-        ? { display: 'flex', flexDirection: 'column', gap: space['space-7'] }
-        : { display: 'grid', gridTemplateColumns: '220px 1fr', gap: space['space-7'], alignItems: 'start' }}
-      >
-        <AccountNav
-          section={section}
-          setSection={setSection}
-          isElevated={isElevated}
-          isSupport={isSupport}
-          showAiKeys={surveyorEntitled}
-          unreadCount={operatorUnreadCount}
-          onNavigateAdmin={onNavigateAdmin}
-        />
-        {/* Content panel. tabIndex={-1} + aria-label make it a focusable, named
-            landmark; focus moves here on section change (see effect). */}
-        <section
-          ref={panelRef}
-          tabIndex={-1}
-          aria-label={PANEL_LABELS[section] || 'Account'}
-          style={{ outline: 'none', minWidth: 0 }}
-        >
-          {panel}
-        </section>
+        <div className={isMobile ? 'acct-layout acct-layout--phone' : 'acct-layout'}>
+          <AccountNav
+            section={section}
+            setSection={setSection}
+            isElevated={isElevated}
+            isSupport={isSupport}
+            showAiKeys={surveyorEntitled}
+            unreadCount={operatorUnreadCount}
+            onNavigateAdmin={onNavigateAdmin}
+            onSignOut={authSignOut}
+          />
+          {/* Content panel. tabIndex={-1} + aria-label make it a focusable, named
+              landmark; focus moves here on section change (see effect). */}
+          <section
+            ref={panelRef}
+            tabIndex={-1}
+            aria-label={PANEL_LABELS[section] || 'Account'}
+            className="acct-panel"
+          >
+            {panel}
+          </section>
+        </div>
       </div>
-
-      {/* Normal single-device sign-out. THEIRS relies on a header chip sign-out
-          row; OURS chip has none, so the page keeps a reachable Sign Out.
-          "Sign out everywhere" (global) lives in the Security panel. */}
-      <div style={{ marginTop: space['space-7'] }}>
-        <Button variant="danger" size="lg" fullWidth onClick={authSignOut}>
-          Sign out
-        </Button>
-      </div>
-    </Page>
+    </div>
   );
 }

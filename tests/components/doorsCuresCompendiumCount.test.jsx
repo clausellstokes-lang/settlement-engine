@@ -37,6 +37,12 @@ import CompendiumPanel from '../../src/components/CompendiumPanel.jsx';
 import { DOOR } from '../../src/lib/underDevelopment.js';
 import { sectionSlugForTab } from '../../src/lib/compendiumSections.js';
 
+// THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
+// button and page"): this file holds what is drawn when the build shows that page, its assertions as they were; the hidden
+// branch is held by tests/ui/compendiumCustomHidden.test.jsx and tests/components/eventComposerAuthorDeityHidden.test.jsx.
+beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); });
+afterEach(() => { vi.unstubAllEnvs(); });
+
 // Three definitions in two categories: the count the base prints is 3.
 function topTierWithDefinitions() {
   const state = {

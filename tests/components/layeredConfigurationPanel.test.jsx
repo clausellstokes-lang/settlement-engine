@@ -85,10 +85,10 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
     const stepViews = () => trackMock.mock.calls.filter(([ev]) => ev === 'WIZARD_STEP_VIEWED');
     expect(stepViews().some(([, p]) => p.step_id === 'config')).toBe(true);
 
-    fireEvent.click(screen.getByText('Available Services'));
+    fireEvent.click(screen.getByText('Services'));
     expect(stepViews().some(([, p]) => p.step_id === 'services')).toBe(true);
 
-    fireEvent.click(screen.getByText('Trade Dynamics'));
+    fireEvent.click(screen.getByText('Exports and imports'));
     expect(stepViews().some(([, p]) => p.step_id === 'trade')).toBe(true);
   });
 
@@ -131,8 +131,8 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
     // not the muted "Deep constraints" micro-cap.
     expect(screen.getByText(/Institutions, services and trade/)).toBeTruthy();
     expect(screen.getByText('Institutions')).toBeTruthy();
-    expect(screen.getByText('Available Services')).toBeTruthy();
-    expect(screen.getByText('Trade Dynamics')).toBeTruthy();
+    expect(screen.getByText('Services')).toBeTruthy();
+    expect(screen.getByText('Exports and imports')).toBeTruthy();
     expect(screen.getByTestId('place-in-region-card')).toBeTruthy();
   });
 
@@ -146,8 +146,8 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
     // No Deep constraints (Institutions/Services/Trade) and no Place in Region.
     expect(screen.queryByText('Deep constraints')).toBeNull();
     expect(screen.queryByText('Institutions')).toBeNull();
-    expect(screen.queryByText('Available Services')).toBeNull();
-    expect(screen.queryByText('Trade Dynamics')).toBeNull();
+    expect(screen.queryByText('Services')).toBeNull();
+    expect(screen.queryByText('Exports and imports')).toBeNull();
     expect(screen.queryByTestId('place-in-region-card')).toBeNull();
   });
 
@@ -163,17 +163,17 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
     it('Basic: one Character card in its chip-only form, no sliders, no Place in Region', () => {
       render(<LayeredConfigurationPanel mode="basic" />);
       // anchored: the real Foundations controls are on the page.
-      expect(screen.getByLabelText('Settlement Name (optional)')).toBeTruthy();
+      expect(screen.getByLabelText('Name')).toBeTruthy();
       const cards = screen.getAllByTestId('character-preset-card');
       expect(cards.map((c) => c.getAttribute('data-advanced'))).toEqual(['false']);
-      expect(screen.getAllByText('Theocracy')).toHaveLength(1);
+      expect(screen.getAllByText('Devout community')).toHaveLength(1);
       expect(screen.queryByLabelText('Economy'), 'Basic leaked the Advanced priority sliders').toBeNull();
       expect(screen.queryByTestId('place-in-region-card')).toBeNull();
     });
 
     it('Advanced: one Character card with its sliders, one Place in Region card', () => {
       render(<LayeredConfigurationPanel mode="advanced" />);
-      expect(screen.getByLabelText('Settlement Name (optional)')).toBeTruthy();
+      expect(screen.getByLabelText('Name')).toBeTruthy();
       const cards = screen.getAllByTestId('character-preset-card');
       expect(cards.map((c) => c.getAttribute('data-advanced'))).toEqual(['true']);
       expect(screen.getAllByLabelText('Economy')).toHaveLength(1);
@@ -195,11 +195,11 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
       render(<LayeredConfigurationPanel mode="advanced" />);
       // The "best on desktop" gate stands in for the constraint console.
       expect(screen.getByTestId('deep-constraints-mobile-gate')).toBeTruthy();
-      expect(screen.getByText('Open on a wider screen to force or forbid.')).toBeTruthy();
+      expect(screen.getByText('Open on a wider screen to force or exclude.')).toBeTruthy();
       // The raw constraint editors and their disclosure headers are gone.
       expect(screen.queryByText('Institutions')).toBeNull();
-      expect(screen.queryByText('Available Services')).toBeNull();
-      expect(screen.queryByText('Trade Dynamics')).toBeNull();
+      expect(screen.queryByText('Services')).toBeNull();
+      expect(screen.queryByText('Exports and imports')).toBeNull();
       expect(screen.queryByTestId('place-in-region-card')).toBeNull();
     });
 

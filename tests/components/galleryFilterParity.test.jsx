@@ -36,15 +36,20 @@ import EmptyState from '../../src/components/primitives/EmptyState.jsx';
 const noop = () => {};
 
 describe('gallery filter panels — shared GalleryFilterShell parity', () => {
-  test('the Settlements panel renders the shared bordered shell + Filters header', () => {
+  // RE-KEYED (SITE-PAGE GALLERY 2, 2026-12-08): the owner accepted the Gallery's list in the site grammar (sample
+  // 5), so the Settlements filters leave the shared bordered shell for the grammar's folded filters: a column named
+  // "Filters", each group a fold, no border or fill of its own, still no glyph. The Maps and Campaigns panels (behind
+  // their doors) keep the shell below.
+  test('the Settlements panel renders the grammar\'s folded filters in a column named Filters', () => {
     const { container } = render(
-      <GallerySidebar filters={{}} onToggleArray={noop} onToggleBool={noop} onClear={noop} isSignedIn={false} />,
+      <GallerySidebar filters={{}} onToggleArray={noop} onToggleBool={noop} isSignedIn={false} />,
     );
-    const panel = container.querySelector('.gallery-sidebar-panel');
+    const panel = container.querySelector('aside.gx-side');
     expect(panel).toBeTruthy();
-    expect(panel.style.border).toContain('1px solid');   // the bordered aside
+    expect(panel.getAttribute('style')).toBeNull();      // no border, fill or corner of its own
+    expect(panel.querySelector('.sg-filters details summary')).toBeTruthy();
     expect(panel.querySelector('svg')).toBeNull();        // icons-off: no glyph survives here
-    expect(screen.getByRole('heading', { name: 'Filters' })).toBeTruthy();
+    expect(screen.getByRole('complementary', { name: 'Filters' })).toBeTruthy();
   });
 
   test('the Maps panel now renders the SAME shell chrome it used to lack', () => {

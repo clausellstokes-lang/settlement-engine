@@ -79,6 +79,8 @@ export default function WelcomeJourneyBackdrop({ rootRef }) {
         // film only shows in the transparent travel legs, where it should read at
         // full richness (the loading surface dims because UI overlays it).
         scrimOpacity={0}
+        // Ruling 1 (2026-12-08): each leg fetched once (the prefetched element plays it).
+        keepNextLeg
       />
     </div>
   );

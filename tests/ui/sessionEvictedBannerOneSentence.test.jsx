@@ -22,8 +22,9 @@ import SessionEvictedBanner from '../../src/components/SessionEvictedBanner.jsx'
 
 const SOURCE = join(import.meta.dirname, '..', '..', 'src', 'components', 'SessionEvictedBanner.jsx');
 
-export const BANNER_SENTENCE = 'Signed out because your account signed in on another device. '
-  + 'Anything on this page that is not saved yet is kept only while this page stays open. '
+// STRICT J 1, row 53, by the chair's ruling of 04:17 UTC on 2026-12-16.
+export const BANNER_SENTENCE = 'You were signed out: your account signed in on another device. '
+  + 'What is not saved yet is kept only while this page is open. '
   + 'To keep it, sign in again here with your password, or open an emailed sign-in link in another tab. '
   + 'Any other way of signing in reloads this page and loses it.';
 
@@ -56,7 +57,7 @@ describe('B3-1: the eviction banner, one sentence in every state', () => {
     const reads = [...src.matchAll(/useStore\s*\(([^;]*?)\);/g)].map((m) => m[1].replace(/\s+/g, ''));
     expect(reads).toEqual(['(s)=>s.sessionEvicted']);
     expect(src.match(/useStore/g)?.length, 'useStore is imported once and called once').toBe(2);
-    expect(src).not.toMatch(/getState\s*\(/);
-    expect(src).not.toMatch(/\b(settlement|activeSaveId|pendingEditsQueue|savedSettlements|draftOrigin)\b/);
+    expect(src).not.toMatch(/getState\s*\(/); // anchored: `src` holds the one read pinned above
+    expect(src).not.toMatch(/\b(settlement|activeSaveId|pendingEditsQueue|savedSettlements|draftOrigin)\b/); // anchored: `src` holds the one read pinned above
   });
 });

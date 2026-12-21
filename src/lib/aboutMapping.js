@@ -30,6 +30,8 @@
  * Pure data + pure functions — no React, no DOM. Unit-testable in node.
  */
 
+import { DOOR, doorClosed } from './underDevelopment.js';
+
 /** The two page views the About family split into (lib/routes.js view ids). */
 export const ABOUT_WHAT_VIEW = 'about-what-this-is';
 export const ABOUT_GUIDE_VIEW = 'about-guide';
@@ -53,6 +55,8 @@ export const ABOUT_GUIDE_VIEW = 'about-guide';
  * @property {string} view          destination view id
  * @property {string} anchor        destination section id (the new `#anchor`)
  * @property {string} heading       the section heading rendered at that anchor
+ * @property {string} [door]        the door (lib/underDevelopment.js) the whole section stands behind, if any: while it
+ *                                  is shut the anchor is not published (PLAIN LAST 3, the chair's ruling (iii))
  */
 export const ABOUT_UNITS = Object.freeze(/** @type {ReadonlyArray<AboutUnit>} */ ([
   // ── The "What this is" collapsible — the manifesto's six bands ──────────────
@@ -75,20 +79,20 @@ export const ABOUT_UNITS = Object.freeze(/** @type {ReadonlyArray<AboutUnit>} */
 
   // ── The "Keeper's Handbook" collapsible — its six tabs (the ?tab= set) ──────
   { id: 'quick', source: 'handbook', legacyTab: 'quick', view: ABOUT_GUIDE_VIEW,
-    anchor: 'quick-start', heading: 'Quick start' },
+    anchor: 'quick-start', heading: 'Forge your first settlement' },
   { id: 'power', source: 'handbook', legacyTab: 'power', view: ABOUT_GUIDE_VIEW,
-    anchor: 'power-user', heading: 'Power user' },
+    anchor: 'power-user', heading: 'Shape a settlement' },
   { id: 'living', source: 'handbook', legacyTab: 'living', view: ABOUT_GUIDE_VIEW,
-    anchor: 'the-living-world', heading: 'The living world' },
+    anchor: 'the-living-world', heading: 'The living world', door: DOOR.REALM },
   { id: 'ref', source: 'handbook', legacyTab: 'ref', view: ABOUT_GUIDE_VIEW,
-    anchor: 'reference', heading: 'Reference' },
+    anchor: 'reference', heading: 'Find your way around' },
   // THE ONE CROSS-HALF ASSIGNMENT: "How We Compare" is the POSITIONING LADDER,
   // which design §1 names explicitly as conceptual — so it leaves the handbook
   // and lands on What this Is. Every /compare* redirect follows it there.
   { id: 'compare', source: 'handbook', legacyTab: 'compare', view: ABOUT_WHAT_VIEW,
     anchor: 'how-we-compare', heading: 'How SettlementForge compares' },
   { id: 'faq', source: 'handbook', legacyTab: 'faq', view: ABOUT_GUIDE_VIEW,
-    anchor: 'faq', heading: 'Frequently asked questions' },
+    anchor: 'faq', heading: 'Look up plans and billing' },
 ]));
 
 /** Units belonging to a destination page, in reading order (design §3). */
@@ -125,7 +129,27 @@ export const LEGACY_ABOUT_TABS = Object.freeze(
 export function destinationForLegacyTab(tab) {
   const unit = tab ? ABOUT_UNITS.find((u) => u.legacyTab === tab) : undefined;
   if (!unit) return { view: ABOUT_WHAT_VIEW, hash: '' };
+  // A link to an anchor that is not published lands on its page, not on the anchor (the chair's ruling (iii)).
+  if (!isPublished(unit.id)) return { view: unit.view, hash: '' };
   return { view: unit.view, hash: `#${unit.anchor}` };
+}
+
+/**
+ * THE PUBLISHED ANCHORS (PLAIN LAST 3, the Guide's section 3; the chair's ruling (iii), 2026-12-14): THE ANCHOR OF A
+ * SECTION BEHIND A SHUT DOOR IS NOT PUBLISHED WHILE THE DOOR IS SHUT, by the doors' one record
+ * (lib/underDevelopment.js). The manifest above stays whole; this is the one question every reader of an anchor asks.
+ * @param {string} id  a unit id of the manifest
+ * @returns {boolean}
+ */
+export function isPublished(id) {
+  const unit = ABOUT_UNITS.find((u) => u.id === id);
+  if (!unit) throw new Error(`aboutMapping: unknown About unit "${id}"`);
+  return !unit.door || !doorClosed(unit.door);
+}
+
+/** The units of a view whose anchors are published now (the Guide's index reads this). @param {string} view */
+export function publishedUnitsForView(view) {
+  return unitsForView(view).filter((u) => isPublished(u.id));
 }
 
 /**

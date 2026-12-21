@@ -53,7 +53,7 @@
  * verifier's FIX-6). Every off-stage decree wears a PHANTOM or REAL badge, and which one is a
  * fact about the LIBRARY — `badgeFor` in `src/domain/edit/phantoms.js` answers REAL only for
  * a save row — which this page cannot reach and must not: it imports nothing from `src/store`
- * (see above), and A10 below pins its static imports at exactly four. So the badge arrives the
+ * (see above), and A10 below pins its static imports at exactly seven. So the badge arrives the
  * way every other thing this page cannot honestly know arrives: as a bound reader the mount
  * supplies, exactly like `chronicleHref`. The reader answers `null` for an entry whose op names
  * no counterparty — which is every home act — and a page of ordinary decrees therefore renders
@@ -76,9 +76,14 @@
  * and is not restated here: this page draws the DM's list, which is the thing the controls
  * act on.
  *
- * ⛔ THE TOME'S IDIOM, AND NO HALO. Design §3's halo ruling item 5: the glow belongs to the
- * editor's pop-up only and never to the registry page, which stays in the tome's idiom. So
- * this page carries the house card tokens and no glow, no elevation and no new hex.
+ * ⛔ THE NEW LOOK, AND NO HALO (LOOK PANELS B 3, part 4; the owner's order of 2026-12-14). Design
+ * §3's halo ruling item 5: the glow belongs to the editor's pop-up only and never to the registry
+ * page. The page is a page of the kit (organic/Manuscript.jsx, organic/Devices.jsx): its section
+ * head, each status the kit's group label, each entry a ruled line, each control a verb of the
+ * kit (the house's Button with the kit's verb class, its box unset as the kit's own verb unsets
+ * it, so the keyboard walker still reads each by its tag); its few rules in `styles/organicEditStack.css`. No
+ * box, no fill, no stripe, no glow, no elevation and no colour of its own. Every word, press and
+ * order is as before. Pinned in tests/components/lookPanelsEditStack.test.jsx.
  *
  * ⛔ THE ADVANCE CONTROL IS THE REALM'S OWN (design §12.2). The realm already owns it
  * (`WorldMapToolbar.jsx`: `handleAdvanceRealm` behind the Advance Realm control, rendered
@@ -89,12 +94,27 @@
  * (`src/components/map/RealmLockedGate.jsx`): this page mints no second gate and no upsell.
  * `realmRung` (default true) is the mount's word on whether that rung is drawn at all: the
  * shell hands false while the Realm's door is closed (lib/underDevelopment.js), and this page
- * asks no registry itself (A10 holds its static imports at four).
+ * asks no registry itself (A10 holds its static imports at seven).
  */
+import '../../styles/organicDevices.css';
+import '../../styles/organicEditStack.css';
 import { t } from '../../copy/index.js';
 import { compareCodepoint } from '../../domain/deterministicSort.js';
+import { Surface } from '../organic/Manuscript.jsx';
+import { GroupLabel, SectionHead } from '../organic/Devices.jsx';
 import Button from '../primitives/Button.jsx';
-import { BODY, BORDER, CARD, CARD_ALT, FS, GOLD, INK, SECOND, SP, sans } from '../theme.js';
+
+/** A control of this page: the kit's verb (organicDevices.css `.lk-verb--act`). */
+const VERB = 'lk-verb lk-verb--act';
+
+/**
+ * The house Button's own box, unset (a copy of the kit's `AS_DRAWN`, which the kit does not export;
+ * held here and not imported, so the editor's chunk shares no file with the saved page's).
+ */
+const AS_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
+  minHeight: undefined, padding: undefined, border: undefined, borderRadius: undefined, '--sf-btn-bg': undefined,
+  color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
+  boxShadow: undefined, transition: undefined, whiteSpace: undefined });
 
 /** ONE shared frozen empty list, so an absent prop allocates nothing. */
 const NO_ROWS = Object.freeze([]);
@@ -154,7 +174,7 @@ export const GUARD_OFFER_LABELS = Object.freeze({
  * `COUNTERPARTY_BADGES`, so a badge the resolver can answer always has words and this page can
  * never draw a word the resolver does not know. The pin lives in the SUITE, not here: the
  * vocabulary's home is `src/domain/edit/phantoms.js` and A10 holds this page's static imports
- * at exactly four, which is the same reason `AUTHOR_LABELS` spells its keys rather than
+ * at exactly seven, which is the same reason `AUTHOR_LABELS` spells its keys rather than
  * importing `DECREE_AUTHORS`.
  */
 export const COUNTERPARTY_BADGE_LABELS = Object.freeze({
@@ -199,23 +219,6 @@ const summaryOf = (entry) => {
 /** What it requires, out of the op's own declared relation (design §2.7a). */
 const requiresOf = (entry) => (Array.isArray(entry.op.requires) ? entry.op.requires : NO_ROWS);
 
-const styles = Object.freeze({
-  page: { display: 'grid', gap: SP.md, padding: SP.lg, background: CARD_ALT, border: `1px solid ${GOLD}` },
-  title: { margin: 0, color: INK, fontFamily: sans, fontSize: FS.xl, fontWeight: 950 },
-  heading: { margin: 0, color: INK, fontFamily: sans, fontSize: FS.md, fontWeight: 950 },
-  note: { margin: 0, color: BODY, fontFamily: sans, fontSize: FS['14'], lineHeight: 1.55 },
-  quiet: { margin: 0, color: SECOND, fontFamily: sans, fontSize: FS['14'], lineHeight: 1.55 },
-  section: { display: 'grid', gap: SP.sm },
-  list: { listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: SP.sm },
-  row: { display: 'grid', gap: 6, padding: SP.sm, background: CARD, borderLeft: `3px solid ${GOLD}` },
-  line: { color: INK, fontFamily: sans, fontSize: FS['14'], lineHeight: 1.55 },
-  meta: { color: SECOND, fontFamily: sans, fontSize: FS.sm, fontWeight: 850, textTransform: 'uppercase', letterSpacing: '0.05em' },
-  controls: { display: 'flex', gap: SP.xs, flexWrap: 'wrap', alignItems: 'center' },
-  badge: { display: 'grid', gap: 4, padding: SP.sm, background: CARD_ALT, border: `1px solid ${BORDER}` },
-  rung: { display: 'grid', gap: 4, padding: SP.sm, background: CARD, borderLeft: `3px solid ${GOLD}` },
-  rungCta: { color: INK, fontFamily: sans, fontSize: FS.md, fontWeight: 950 },
-  link: { color: INK, fontFamily: sans, fontSize: FS['14'], lineHeight: 1.55 },
-});
 
 /**
  * @param {{ saveId?: string, decrees?: readonly object[],
@@ -300,7 +303,7 @@ export default function DecreeRegistryPage({
     const words = GUARD_OFFER_LABELS[name] ?? String(name);
     if (!canOffer) {
       return (
-        <span key={String(name)} style={styles.meta} data-testid="decree-guard-offer" data-offer={String(name)}>
+        <span key={String(name)} className="lk-edit-hint" data-testid="decree-guard-offer" data-offer={String(name)}>
           {words}
         </span>
       );
@@ -308,8 +311,8 @@ export default function DecreeRegistryPage({
     return (
       <Button
         key={String(name)}
-        variant="secondary"
-        size="sm"
+        className={VERB}
+        style={AS_DRAWN}
         onClick={() => offer(guard, name)}
         data-testid="decree-guard-offer"
         data-offer={String(name)}
@@ -323,21 +326,21 @@ export default function DecreeRegistryPage({
     const mine = guardsFor(entry.id);
     if (mine.length === 0) return null;
     return (
-      <ul style={styles.list} data-testid="decree-guards">
+      <ul className="lk-edit-guards" data-testid="decree-guards">
         {mine.map((guard) => (
           <li
             key={String(guard.id)}
-            style={styles.badge}
+            className="lk-edit-guard"
             data-testid="decree-guard"
             data-guard-kind={String(guard.kind)}
             data-guard-overridden={guard.overridden === true ? 'yes' : 'no'}
           >
-            <span style={styles.meta}>
+            <span className="lk-edit-kicker">
               {GUARD_KIND_LABELS[guard.kind] ?? String(guard.kind)}
               {guard.overridden === true ? ' · proceeded past' : ''}
             </span>
-            <span style={styles.line}>{String(guard.message ?? '')}</span>
-            <span style={styles.controls}>
+            <span className="lk-edit-line">{String(guard.message ?? '')}</span>
+            <span className="lk-edit-verbs">
               {(Array.isArray(guard.offers) ? guard.offers : NO_ROWS).map((name) => offerOf(guard, name))}
             </span>
           </li>
@@ -351,18 +354,18 @@ export default function DecreeRegistryPage({
     const reality = realityOf(entry);
     return (
       <>
-        <span style={styles.line} data-testid="decree-entry-summary">{summaryOf(entry)}</span>
+        <span className="lk-edit-decree__what" data-testid="decree-entry-summary">{summaryOf(entry)}</span>
         {reality === '' ? null : (
-          <span style={styles.meta} data-testid="decree-entry-reality" data-badge={reality}>
+          <span className="lk-word" data-testid="decree-entry-reality" data-badge={reality}>
             {COUNTERPARTY_BADGE_LABELS[reality]}
           </span>
         )}
         {requires.length === 0 ? null : (
-          <span style={styles.line} data-testid="decree-entry-requires">
+          <span className="lk-edit-line" data-testid="decree-entry-requires">
             {`Requires: ${requires.join(', ')}`}
           </span>
         )}
-        <span style={styles.meta} data-testid="decree-entry-author">
+        <span className="lk-word" data-testid="decree-entry-author">
           {AUTHOR_LABELS[entry.addedBy] ?? AUTHOR_LABELS.dm}
         </span>
       </>
@@ -372,17 +375,17 @@ export default function DecreeRegistryPage({
   const waitingRow = (entry, at) => (
     <li
       key={entry.id}
-      style={styles.row}
+      className="lk-edit-decree"
       data-testid="decree-entry"
       data-entry-id={entry.id}
       data-status={entry.status}
     >
       {rowHeadOf(entry)}
       {badgesFor(entry)}
-      <span style={styles.controls}>
+      <span className="lk-edit-verbs">
         <Button
-          variant="secondary"
-          size="sm"
+          className={VERB}
+          style={AS_DRAWN}
           disabled={!canMove || at === 0}
           onClick={() => move(entry.id, at - 1)}
           data-testid="decree-move-up"
@@ -390,8 +393,8 @@ export default function DecreeRegistryPage({
           Move up
         </Button>
         <Button
-          variant="secondary"
-          size="sm"
+          className={VERB}
+          style={AS_DRAWN}
           disabled={!canMove || at === waiting.length - 1}
           onClick={() => move(entry.id, at + 1)}
           data-testid="decree-move-down"
@@ -399,8 +402,8 @@ export default function DecreeRegistryPage({
           Move down
         </Button>
         <Button
-          variant="secondary"
-          size="sm"
+          className={VERB}
+          style={AS_DRAWN}
           disabled={!canReopen}
           onClick={() => reopen(entry)}
           data-testid="decree-reopen"
@@ -408,8 +411,8 @@ export default function DecreeRegistryPage({
           Reopen
         </Button>
         <Button
-          variant="secondary"
-          size="sm"
+          className={VERB}
+          style={AS_DRAWN}
           disabled={!canWithdraw}
           onClick={() => drop(entry.id)}
           data-testid="decree-withdraw"
@@ -425,14 +428,14 @@ export default function DecreeRegistryPage({
     return (
       <li
         key={entry.id}
-        style={styles.row}
+        className="lk-edit-decree"
         data-testid="decree-entry"
         data-entry-id={entry.id}
         data-status={entry.status}
       >
         {rowHeadOf(entry)}
         {href === '' ? null : (
-          <a href={href} style={styles.link} data-testid="decree-chronicle-link">
+          <a href={href} className="lk-edit-decree__link" data-testid="decree-chronicle-link">
             Read its chronicle line
           </a>
         )}
@@ -445,14 +448,14 @@ export default function DecreeRegistryPage({
     return (
       <li
         key={entry.id}
-        style={styles.row}
+        className="lk-edit-decree"
         data-testid="decree-entry"
         data-entry-id={entry.id}
         data-status={entry.status}
       >
         {rowHeadOf(entry)}
         {reason === null ? null : (
-          <span style={styles.line} data-testid="decree-entry-reason">
+          <span className="lk-edit-line" data-testid="decree-entry-reason">
             {`Withdrawn: ${String(reason.was)} is no longer in the catalogue`}
           </span>
         )}
@@ -467,34 +470,35 @@ export default function DecreeRegistryPage({
   };
 
   return (
-    <section style={styles.page} data-testid="decree-registry-page" aria-label="The page of decrees">
-      <h2 style={styles.title}>Decrees</h2>
+    <Surface as="section" className="lk-page lk-edit-panel lk-edit-decrees" data-testid="decree-registry-page"
+      aria-label="The page of decrees">
+      <SectionHead>Decrees</SectionHead>
 
       {inCampaign ? (
         advanceControl === null ? null : (
-          <div style={styles.controls} data-testid="decree-registry-advance">{advanceControl}</div>
+          <div className="lk-edit-verbs" data-testid="decree-registry-advance">{advanceControl}</div>
         )
       ) : realmRung !== true ? null : (
-        <div style={styles.rung} data-testid="decree-registry-realm-rung">
-          <span style={styles.rungCta}>{t('detail.sendToRealmCta')}</span>
-          <span style={styles.line}>{t('detail.sendToRealmHint')}</span>
+        <div className="lk-edit-rung" data-testid="decree-registry-realm-rung">
+          <span className="lk-edit-row__name">{t('detail.sendToRealmCta')}</span>
+          <span className="lk-edit-line">{t('detail.sendToRealmHint')}</span>
         </div>
       )}
 
-      <p style={styles.note} data-testid="decree-registry-rewind">
+      <p className="lk-edit-line" data-testid="decree-registry-rewind">
         {typeof rewindLimit === 'number' && Number.isFinite(rewindLimit)
           ? `A rewind returns the decrees of a tick to the waiting list in their own order. It reaches the last ${rewindLimit} advances of this session, and a reload clears it.`
           : 'A rewind returns the decrees of a tick to the waiting list in their own order. It lasts for this session only, and a reload clears it.'}
       </p>
 
       {skipped.length === 0 ? null : (
-        <p style={styles.quiet} data-testid="decree-registry-unevaluated">
+        <p className="lk-edit-note" data-testid="decree-registry-unevaluated">
           {`Not judged here: ${skipped.join(', ')}. No rule, no guard, and the absence is stated.`}
         </p>
       )}
 
       {rows.length === 0 ? (
-        <p style={styles.quiet} data-testid="decree-registry-empty">
+        <p className="lk-edit-note" data-testid="decree-registry-empty">
           Nothing is decreed yet. An edit made here waits in this list until time advances.
         </p>
       ) : null}
@@ -503,12 +507,12 @@ export default function DecreeRegistryPage({
         const group = status === STATUS_SECTIONS[0].status ? waiting : groupOf(status);
         if (group.length === 0) return null;
         return (
-          <div key={status} style={styles.section} data-testid={`decree-registry-${status}`}>
-            <h3 style={styles.heading}>{heading}</h3>
-            <ol style={styles.list}>{rowsOfSection(status, group)}</ol>
+          <div key={status} className="lk-edit-decrees__group" data-testid={`decree-registry-${status}`}>
+            <GroupLabel>{heading}</GroupLabel>
+            <ol className="lk-edit-rows">{rowsOfSection(status, group)}</ol>
           </div>
         );
       })}
-    </section>
+    </Surface>
   );
 }

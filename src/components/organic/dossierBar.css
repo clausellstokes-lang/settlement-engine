@@ -5,8 +5,10 @@
    or shadow; the seal is the town's own, drawn as the live bar draws it. The name wraps and is never cut.
    THE OWNER'S FACE (LOOK FRAME 5, unit C2, 2026-12-12), the samples' owner's bar promoted (look-rail.css): the kit's verbs in
    the bar's ink, their underline in its quiet ink; the choice of view at the bar's right on the name's line, the view shown
-   in the gold and not underlined; the five steps on a line of their own under a rule of the quiet ink, the current one in
-   the gold. No new colour.
+   in the gold and not underlined. No new colour. THE NAME FIRST (X-2 point 3 (a), DRAFT ACTIONS 6): no steps and no way back;
+   the seal follows the name on its line.
+   THE GROUND FADES ON A SETTLEMENT'S PAGE (DOSSIER GROUND 5; T-49 point 9 (a)): the ground is `--dark-bar-ground`, painted here
+   unless the page's sheet lays it aside (`--dark-bar-paint`) and draws it past the bar's box, faded (styles/siteWash.css, 6).
    THE PENCIL (LOOK FRAME 6, unit P, 2026-12-12; E-81 point 4 (i)): the rename primitive's pencil is not drawn in the bar, in no
    state, and its box takes no room in the name's line; one plain rule inside the name, the primitive not edited. */
 
@@ -20,7 +22,11 @@
   --_sans: 'Nunito', system-ui, sans-serif;
   --_serif: 'Lora', 'Crimson Text', Georgia, serif;
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; padding: 0.8rem clamp(1rem, 3vw, 1.25rem);
-  background-color: var(--lk-db-ground); color: var(--lk-db-ink);
+  /* THE NAME'S LEFT EDGE ON THE SEARCH LINE'S (X-2 point 3 (a)): the search row's own inset, which is the kit page's side padding
+     (organicDevices.css `.lk-page`, clamp(1rem, 4cqi, 2.5rem)); the bar spans the search page's width, so 4% of it is 4cqi there
+     (CURES REDS 1: the inset moved from 0.5rem when the search became a page of the kit, LOOK CHROME 1) */
+  padding-left: clamp(1rem, 4%, 2.5rem);
+  --dark-bar-ground: var(--lk-db-ground); background-color: var(--dark-bar-paint, var(--lk-db-ground)); color: var(--lk-db-ink);
 }
 .lk-db__seal { display: inline-flex; flex: none; line-height: 0; }
 .lk-db__id { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
@@ -32,10 +38,34 @@
 .lk-db .lk-verb { color: var(--lk-db-ink); }
 .lk-db .lk-verb__text { text-decoration-color: var(--lk-db-quiet); }
 .lk-db__id--wide { flex: 1 1 auto; }
+.lk-db__end { flex: none; align-self: center; display: inline-flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-db-quiet); } /* a Gallery visitor's page: the day it was shared and the count of views */
+/* A GALLERY VISITOR'S BAR (V3, the chair's order of 01:07 UTC on 2026-12-16): its dots are marks of the bar's own (`.lk-db__dot`,
+   organic/DossierBar.jsx); at 390 the day and the count, on a line of their own, begin at the facts' own left edge (the row's gap
+   parts them from the facts at the desk; no margin of their own). */
 .lk-db__nameline { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.2rem; }
+.lk-db__name + .lk-db__seal { margin-left: -0.45rem; } /* the seal 0.75rem after the name (the line's gap less 0.45rem) */
 .lk-db__choice { margin: -0.7rem 0 -0.7rem auto; display: inline-flex; align-items: center; gap: 1rem; }
 .lk-db__choice .lk-verb[aria-pressed='true'], .lk-db__choice .lk-verb[aria-pressed='true'] .lk-verb__text { color: var(--lk-db-gold); text-decoration: none; }
-.lk-db__steps { flex-basis: 100%; list-style: none; margin: 0.4rem 0 0; padding: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem;
-  border-top: 1px solid var(--lk-db-quiet); font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-db-quiet); }
-.lk-db__n { font-weight: 700; margin-right: 0.3em; }
-.lk-db__step--here { color: var(--lk-db-gold); font-weight: 700; }
+/* A GALLERY VISITOR'S BAR, ITS MAKER (GALLERY VISITOR 1, unit (53)): at the bar's right end, "by", the maker's public name in the
+   bar's gold serif and the picture after it; the day, the views and the comments beneath, at the same right edge. */
+.lk-db__side { flex: none; align-self: center; display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; }
+.lk-db__side .lk-db__end { align-self: flex-end; justify-content: flex-end; }
+.lk-db__maker { display: flex; align-items: center; gap: 0.5rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-db-quiet); }
+.lk-db__makername { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; line-height: 1.2; color: var(--lk-db-gold); overflow-wrap: anywhere; }
+.lk-db__endlink { color: var(--lk-db-ink); text-decoration: underline; text-decoration-color: var(--lk-db-quiet); text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .lk-db__side { align-items: flex-start; }
+  .lk-db__side .lk-db__end { align-self: flex-start; justify-content: flex-start; }
+}
+/* THE MAKER'S PREVIEW (EDIT PAGE 6, (V3)): the one word "Preview", in the name's letters (size and weight) and the bar's own ink, at
+   the bar's right end on a desk and on its first line on a phone; whole, never cut, never on two lines */
+.lk-db__word { flex: none; margin-left: auto; align-self: center; overflow-wrap: normal; word-break: keep-all; hyphens: none; font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; line-height: 1.2; color: var(--lk-db-ink); }
+@media (max-width: 640px) { .lk-db__word { order: -1; flex-basis: 100%; } }
+/* THE ONE ROW (FIXES 6, (BB); the owner's words of 2026-12-19, "just simplify it shorten it"): on every bar but a Gallery
+   visitor's, the name, the seal, the facts' words and the choice of view stand on one row (the name's line is laid open into
+   it; the choice keeps the row's right end); the seal is drawn at 30 px. "Last updated" stands at the bar's right end in the
+   visitor's end's letters, at its own width; where the row cannot hold it (a phone) it folds whole under the row at its left. */
+.lk-db__id--row { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 1.2rem; row-gap: 0.3rem; }
+.lk-db__id--row .lk-db__nameline { display: contents; }
+.lk-db__id--row .lk-db__choice { order: 1; }
+.lk-db__updated { flex: none; }

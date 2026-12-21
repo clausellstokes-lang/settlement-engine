@@ -270,8 +270,11 @@ const byRole = (page, role, name) => page.getByRole(role, { name }).first();
 
 /** The named steps a page's row may take after it settles (`action`). */
 export const ACTIONS = {
-  async modeBasic(page) { await byRole(page, 'button', /Basic/).click({ timeout: 8000 }); },
-  async modeAdvanced(page) { await byRole(page, 'button', /Advanced/).click({ timeout: 8000 }); },
+  async modeBasic(page) { await byRole(page, 'button', /^Designer mode$/).click({ timeout: 8000 }); },
+  async modeAdvanced(page) {
+    await ACTIONS.modeBasic(page);
+    await page.getByRole('group', { name: 'Designer mode' }).getByRole('button', { name: /^Advanced$/ }).click({ timeout: 8000 });
+  },
   async forgeTown(page) {
     await byRole(page, 'button', /^(Forge|Generate) a /).click({ timeout: 8000 });
     await page.getByPlaceholder('Search this dossier').first().waitFor({ timeout: 60000 });
@@ -293,7 +296,7 @@ export const ACTIONS = {
       await r.fulfill({ response: resp, body: html });
     });
     await page.evaluate(() => { history.pushState({}, '', '/pricing'); dispatchEvent(new PopStateEvent('popstate')); });
-    await page.getByText('SettlementForge has been updated').first().waitFor({ timeout: 15000 });
+    await page.getByText(/SettlementForge (was|has been) updated/).first().waitFor({ timeout: 15000 });
   },
   /** The route's loading fallback, held: Pricing's code is asked for and never answered. */
   async routeLoading(page) {

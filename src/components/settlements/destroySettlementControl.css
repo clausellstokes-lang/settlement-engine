@@ -1,0 +1,7 @@
+/*
+ * destroySettlementControl.css: the destruction question's two fields (DestroySettlementControl.jsx), ruled lines on the
+ * paper (CARDS 2). Their temporary text takes the house's second ink at full strength, as the Gallery's, the Compendium's
+ * and the Create page's fields print theirs: the browser's own grey stood under the text floor on the paper (the chair's
+ * word of 07:42 UTC on 2026-12-20). Held by e2e/destroy-question-fields-ruled.spec.js.
+ */
+.lib-destroy-field::placeholder { color: var(--oc-ink-secondary); opacity: 1; }

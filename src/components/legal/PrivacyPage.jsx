@@ -69,7 +69,7 @@ export default function PrivacyPage() {
           the basis for the setting can be audited without relying on analytics.
         </LegalP>
         <LegalP>
-          If your browser sends a Do Not Track signal, we honor it as a full
+          If your browser sends a Do Not Track signal, we honour it as a full
           opt-out of all telemetry, including the essential tier, regardless of
           these toggles. Every research snapshot is stamped with the version of
           the consent model it was captured under, so its basis is auditable.
@@ -102,7 +102,7 @@ export default function PrivacyPage() {
           Purchases and subscriptions are processed by Stripe. Your card details
           go to Stripe, not to us. We store the record of what you bought, the
           entitlement it granted, and the ids that link your account to Stripe’s
-          records, so we can honor it.
+          records, so we can honour it.
         </LegalP>
       </LegalSection>
 
@@ -137,8 +137,8 @@ export default function PrivacyPage() {
           remain as operator records without a receipt tied to you.
         </LegalP>
         <LegalP>
-          If a paid plan lapses, the free tier’s {FREE_SAVE_LIMIT} saves stay active and
-          the rest enter a three-month retention window. Export or delete them during
+          If a paid plan lapses, every save is frozen and you can reactivate up to {FREE_SAVE_LIMIT} of
+          them; the rest enter a three-month retention window. Export them during
           that window, or resubscribe to keep them; when the window ends they are
           permanently cleared. A settlement whose PDF you bought is kept.
         </LegalP>

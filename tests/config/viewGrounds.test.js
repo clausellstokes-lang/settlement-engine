@@ -64,12 +64,15 @@ const todayFields = (r) => [r.url.match(/backgrounds\/([\w-]+)\.jpg/)[1], r.isFl
 // (below), each on its mode's own painting as TODAY has it; `generate:custom` and `generate:null` stay in the table
 // of views not listed, as the base has them.
 const LISTED_FORMS = Object.freeze({ 'generate:basic': 'basic', 'generate:advanced': 'advanced' });
+// A settlement in the store (the wait and a made settlement) left today's ground for the dossier's own wash (the owner's
+// word of 2026-12-14; the twentieth chair's T-30 point 3 (a)); `generate:custom` stays in the table of views not listed.
+const LISTED_DOSSIER = Object.freeze({ 'generate:null': 'settlement' });
 
 describe('a view that is not listed keeps today\'s ground', () => {
   for (const key of Object.keys(TODAY)) {
     const view = key.split(':')[0];
     if (Object.hasOwn(VIEW_GROUNDS, view) && !key.includes(':')) continue;
-    if (Object.hasOwn(LISTED_FORMS, key)) continue;
+    if (Object.hasOwn(LISTED_FORMS, key) || Object.hasOwn(LISTED_DOSSIER, key)) continue;
     it(`${key} resolves exactly as on the base, with today's ground`, () => {
       const r = resolve(key);
       expect(todayFields(r)).toEqual(TODAY[key]);
@@ -81,9 +84,19 @@ describe('a view that is not listed keeps today\'s ground', () => {
 });
 
 describe('a listed view stands on the wash', () => {
-  it('the widths are the two decided', () => {
-    expect([...WASH_WIDTHS].sort()).toEqual(['reading', 'working']);
+  it('the widths are the three decided (the two sheets, and a settlement\'s page, whose paper is the dossier\'s own)', () => {
+    expect([...WASH_WIDTHS].sort()).toEqual(['dossier', 'reading', 'working']);
   });
+
+  for (const [key, page] of Object.entries(LISTED_DOSSIER)) {
+    it(`${key}: the wash \`dossier\`, the dossier's width, and today's painting for that page`, () => {
+      const r = resolve(key);
+      expect([r.ground, r.washName, r.width]).toEqual(['wash', 'dossier', 'dossier']);
+      expect(WASH_NAMES).toContain('dossier');
+      expect(todayFields(r)).toEqual(TODAY[key]);
+      expect(VIEW_GROUNDS.generate.pages[page]).toEqual({ wash: 'dossier', width: 'dossier' });
+    });
+  }
 
   for (const [view, g] of Object.entries(VIEW_GROUNDS)) {
     // A view listed by its pages ({ pages: { <page>: { wash, width } } }) is held page by page in viewPages.test.js.
@@ -100,6 +113,16 @@ describe('a listed view stands on the wash', () => {
       expect(!r.clean || r.paintedBelowHeader, `${view} paints at page level`).toBe(true);
     });
   }
+
+  // Create's first screen (the bare `generate` row of TODAY: no mode, no settlement), listed BY ITS PAGE `first`
+  // (the owner's ruling of 2026-12-09, SITE-PAGE CREATE FIRST 4): it leaves the table above by the loop's own rule.
+  it('generate, the page `first`: the wash `create`, the width `working`, and today\'s painting', () => {
+    const r = resolveViewBackground({ view: 'generate' });
+    expect(r.ground).toBe('wash');
+    expect(r.washName).toBe('create');
+    expect(r.width).toBe('working');
+    expect(todayFields(r)).toEqual(TODAY.generate);
+  });
 
   for (const [key, mode] of Object.entries(LISTED_FORMS)) {
     it(`${key}: the wash \`create\`, the working width, and today's painting for that mode`, () => {

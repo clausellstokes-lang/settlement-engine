@@ -37,7 +37,7 @@ import { useStore } from '../../store/index.js';
 import { ARCHETYPES, ARCHETYPE_GROUPS, archetypePatch } from './characterPresets.js';
 import Button from '../primitives/Button.jsx';
 import PrioritySliders from './PrioritySliders.jsx';
-import { crChipStyle } from './crChip.js';
+import { crInkChip } from './crChip.js';
 
 /** The one read of an archetype's description: the chip's title, on both paths. */
 function archetypeTitle(a) { return a.desc; }
@@ -148,17 +148,16 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
   // the five sliders under them (PrioritySliders on the sheet).
   // @enforced-by tests/components/createFormFrame.test.jsx, tests/components/createAdvancedCensus.test.jsx
   const chip = (key, on, onClick, title, name) => (
-    <Button key={key} aria-pressed={on} onClick={onClick} title={title} style={crChipStyle(on)}>
+    <Button key={key} aria-pressed={on} onClick={onClick} title={title} {...crInkChip(on)}>
       {name}
     </Button>
   );
   return (
     <section className="cr-section" aria-labelledby="cr-character">
-      <h2 id="cr-character">Character</h2>
-      <p className="sg-help-line">Archetype</p>
+      <h2 id="cr-character">Archetype</h2>
       {advanced && (
         <div className="cr-groupbox">
-          <div className="cr-chips">
+          <div data-blot-set className="cr-chips">
             {chip(RANDOM_KEY, active === RANDOM_KEY, chooseRandom, undefined, 'Random')}
           </div>
         </div>
@@ -166,7 +165,7 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
       {ARCHETYPE_GROUPS.filter(g => magicExists || g.label !== 'Arcane').map(({ label, keys }) => (
         <div key={label} className="cr-groupbox">
           <p className="sg-label cr-group">{label}</p>
-          <div className="cr-chips">
+          <div data-blot-set className="cr-chips">
             {keys.map(key => {
               const a = ARCHETYPES.find(x => x.key === key);
               if (!a) return null;
@@ -177,7 +176,7 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
       ))}
       {advanced && (
         <div className="cr-groupbox">
-          <div className="cr-chips">
+          <div data-blot-set className="cr-chips">
             {chip(CUSTOM_KEY, active === CUSTOM_KEY, chooseCustom, undefined, 'Custom')}
           </div>
         </div>

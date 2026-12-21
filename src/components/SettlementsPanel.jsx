@@ -1,6 +1,6 @@
 import { powerNameHeldBy } from '../domain/powerNameHeld.js';
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { FolderPlus, Plus } from 'lucide-react';
+import { FolderPlus } from 'lucide-react';
 
 import { track, EVENTS } from '../lib/analytics.js';
 import { useFunnelEvent } from '../hooks/useFunnelEvent.js';
@@ -8,7 +8,7 @@ import { useFunnelEvent } from '../hooks/useFunnelEvent.js';
 import {generateCrossSettlementConflictsDeterministic} from '../generators/crossSettlementConflicts';
 import {getAllModifiers} from '../lib/relationshipGraph.js';
 import { campaignMembershipIndex } from '../domain/relationships/effectiveNeighbours.js';
-import { INK, BODY, BORDER, sans, serif_, FS, SP, swatch, PROSE_MAX, PARCH } from './theme.js';
+import { INK, BODY, BORDER, sans, serif_, FS, SP, swatch, PROSE_MAX } from './theme.js';
 import { useStore } from '../store/index.js';
 import { navigate } from '../hooks/useRoute.js';
 import { viewToPath } from '../lib/routes.js';
@@ -22,6 +22,7 @@ import {
 } from '../domain/relationships/canonicalRelationship.js';
 import { buildInterSettlementNPCs } from '../domain/relationships/neighbourBackLink.js';
 import { useLibraryBulkSelect } from '../hooks/useLibraryBulkSelect.js';
+import useIsMobile from '../hooks/useIsMobile.js';
 import { useLibraryLiveWorld } from '../hooks/useLibraryLiveWorld.js';
 import LibraryToolbar, { applyLibraryFilters as _applyLibraryFilters } from './library/LibraryToolbar.jsx';
 import SettlementDetail from './SettlementDetail';
@@ -45,21 +46,25 @@ import { useOwnerScopedSaves } from '../hooks/useOwnerScopedSaves.js';
 import Button from './primitives/Button.jsx';
 import RefusalNotice from './primitives/RefusalNotice.jsx';
 import { REFUSAL_REASONS } from '../lib/refusalReasons.js';
-import Page from './primitives/Page.jsx';
+// THE LIBRARY'S SHEET (LIBRARY SHEET 1; X-5 point 2 (i)): the shelf stands on the site's wash at the working width, in
+// the grammar's sheet, as the Gallery and the Compendium do; the register's own rules are in librarySheet.css.
+import '../styles/siteGrammar.css';
+import '../styles/siteWash.css';
+import '../styles/wash/wash-library.css';
+import '../styles/librarySheet.css';
 import PageHeader from './primitives/PageHeader.jsx';
 import UnassignedLedger from './settlements/UnassignedLedger.jsx';
-import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
 
 // ── Main Panel ──────────────────────────────────────────────────────────────
 
 export default function SettlementsPanel({ onNavigate, routeId }) {
-  const mobile = useIsMobile();
+  const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) no campaign is made
+  const mobile = useIsMobile(); // the title's phone size (LINK REACH 1, unit (34)); the new campaign's label (STRICT F 1)
   const updateConfig = useStore(s => s.updateConfig);
   const setInstitutionToggles = useStore(s => s.setInstitutionToggles);
   const setCategoryToggles = useStore(s => s.setCategoryToggles);
   const setGoodsToggles = useStore(s => s.setGoodsToggles);
-  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   const setServiceToggles = useStore(s => s.setServiceToggles);
   const setSettlement = useStore(s => s.setSettlement);
   const setLoadedFromSave = useStore(s => s.setLoadedFromSave);
@@ -235,6 +240,8 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         // own persist rejection and reports it, so the promise it returns cannot
         // reject and the discarded return value is not a leak.
         if (typeof setActiveSaveId === 'function') setActiveSaveId(newSaveId);
+        // (31): the Library's own read, so the saved row reaches the store without leaving the page (store/freshSaveListRead.js).
+        import('../store/freshSaveListRead.js').then(({ readListAfterFreshSave }) => readListAfterFreshSave(newSaveId)).catch(() => {});
       } catch (e) {
         console.error('[SettlementsPanel] fork auto-save failed:', e);
       }
@@ -733,6 +740,18 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     [filteredSaves, assignedIds],
   );
 
+  // The Library search's example (FIXES 8, (L)): the name of the first row the list prints, a campaign's folders first, in the
+  // order they are drawn, then the unassigned pile; the field finds it by its own rule (a row's name).
+  const firstRowName = useMemo(() => {
+    for (const campaign of campaigns) {
+      if (!(canManageCampaigns && isCampaignActive(campaign))) continue;
+      const ids = new Set((campaign.settlementIds || []).map(String));
+      const row = filteredSaves.find(s => ids.has(String(s.id)));
+      if (row) return row.name || '';
+    }
+    return unassignedSaves[0]?.name || '';
+  }, [campaigns, canManageCampaigns, filteredSaves, unassignedSaves]);
+
   const onViewSettlement = (s) => {
     if (!isSaveActive(s)) return;
     // SETTLEMENT_REOPENED — the revisit-gap event. Fired at the explicit
@@ -771,10 +790,10 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     // header + meter) groups tight via local margins, then a single loose break
     // (SP.xl) drops to the GM's own content so the town list reads as the
     // dominant band rather than another peer in an even stack.
-    <Page>
-     <div style={{ display:'flex', flexDirection:'column', gap:SP.sm }}>
-      {persistenceError && <div role="alert" style={alertStyle}><strong>Library:</strong> {persistenceError}</div>}
-      {reactivationError && <div role="alert" style={alertStyle}><strong>Reactivation:</strong> {reactivationError}</div>}
+    <div className="sg lib-sheet">
+     <div className="sg-sheet" style={{ display:'flex', flexDirection:'column', gap:SP.sm }}>
+      {persistenceError && <div role="alert" style={alertStyle}>{persistenceError}</div>}
+      {reactivationError && <div role="alert" style={alertStyle}>{reactivationError}</div>}
 
       {/* Page header — the GM's own content owns the top of their own page; the
           SaveQuotaMeter is demoted to a slim strip below so the funnel frames
@@ -784,8 +803,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           own creation task. */}
       <PageHeader
         title="Library"
-        subtitle="Your saved settlements and campaigns."
-        actions={<Button variant="primary" size="md" icon={<Plus size={16}/>} onClick={() => onNavigate?.('generate')}>New settlement</Button>}
+        titleStyle={{ fontFamily: "'Lora', Georgia, serif", fontSize: mobile ? FS['28'] : FS['32'], lineHeight: 1.2 }}
       />
 
       {/* Save-quota meter + funnel header (W4a) — COUNT limit, never a size cap.
@@ -794,7 +812,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           Tight to the header above (one funnel cluster); the loose content
           break lives on the toolbar/list region below, not here. */}
       <SaveQuotaMeter tier={authTier} used={activeSlotsUsed} max={maxSaves}
-        onUpgrade={() => onNavigate?.('pricing')} onSignIn={() => setAuthModalOpen(true)} />
+        onUpgrade={() => onNavigate?.('pricing')} />
 
       {/* Library toolbar (search + sort + Filters▾ + Select). The loose break
           (SP.xl) lives here: the toolbar opens the GM's own content region, so
@@ -805,7 +823,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           query={libraryQuery} setQuery={setLibraryQuery}
           sort={librarySort} setSort={setLibrarySort}
           filters={libraryFilters} setFilters={setLibraryFilters}
-          totalCount={shelfSaves.length} visibleCount={filteredSaves.length}
+          totalCount={shelfSaves.length} visibleCount={filteredSaves.length} example={firstRowName}
           // The THRESHOLD (5) is the owner's and is unchanged; only the count it reads is
           // the shelf's now, so a phantom cannot draw the full face over a small library.
           minimal={shelfSaves.length < 5}
@@ -824,22 +842,24 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           just the library list now. */}
 
       {/* New campaign button */}
-      {canManageCampaigns && (
+      {canManageCampaigns && !phone && (
         <div style={{ display:'flex', gap:8, alignItems:'center' }}>
           {showNewCampaign ? (
-            <div style={{ flex:1, display:'flex', gap:6 }}>
+            <div style={{ flex:1, display:'flex', gap:6, flexWrap:'wrap', alignItems:'flex-end' }}>
+              {/* THE FIELD'S LABEL (STRICT F 1, rows 91 and 92; T-49 point 3 (g)): a label that stays when typed in; the
+                  placeholder that said it again is gone. */}
+              <span aria-hidden="true" style={{ flexBasis:'100%', fontFamily:sans, fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:INK, textTransform:'uppercase', letterSpacing:'0.06em' }}>Campaign name</span>
               <input value={newCampaignName} onChange={e => setNewCampaignName(e.target.value)} aria-label="Campaign name"
                 onKeyDown={e => { if (e.key === 'Enter') handleCreateCampaign(); if (e.key === 'Escape') setShowNewCampaign(false); }}
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- new-campaign field appears on user action; focus lets them type the name immediately
-                placeholder="Campaign name..." autoFocus
-                style={{ flex:1, padding:'6px 10px', border:`1px solid ${BORDER}`, fontSize:FS.sm, fontFamily:sans, outline:'none' }}/>
+                autoFocus
+                style={{ flex:1, padding:'6px 2px', border:'none', borderBottom:`1px solid ${BORDER}`, background:'transparent', fontSize:FS.sm, fontFamily:sans, outline:'none' }}/>
               <Button variant="primary" size="sm" onClick={handleCreateCampaign} disabled={!newCampaignName.trim()}>Create</Button>
               <Button variant="secondary" size="sm" onClick={() => { setShowNewCampaign(false); setNewCampaignName(''); }}>Cancel</Button>
             </div>
           ) : (
             <div style={{ display:'flex', flexDirection:'column', gap:2 }}>
-              <Button variant="secondary" size="sm" onClick={() => setShowNewCampaign(true)} icon={<FolderPlus size={14}/>} style={{ alignSelf:'flex-start' }}>New campaign</Button>
-              <span style={{ fontSize:chromeFontSize(FS.xs, mobile), color:BODY, fontFamily:sans }}>Group settlements into one world.</span>
+              <Button variant="ghost" size="sm" onClick={() => setShowNewCampaign(true)} icon={<FolderPlus size={14}/>} style={{ alignSelf:'flex-start', color:INK, textDecorationLine:'underline', textDecorationColor:BORDER, textUnderlineOffset:'0.2em' }}>New campaign</Button>
             </div>
           )}
         </div>
@@ -849,9 +869,9 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         // Skeleton card rows: first paint matches the eventual list shape so
         // the layout doesn't pop when saves resolve. PARCH-tinted, card-height
         // rhythm; role=status announces the polite loading live region.
-        <div role="status" aria-live="polite" aria-busy="true" aria-label="Loading saves" style={{ marginTop:SP.xl, display:'flex', flexDirection:'column', gap:SP.sm }}>
+        <div role="status" aria-live="polite" aria-busy="true" aria-label="Loading saved settlements" style={{ marginTop:SP.xl, display:'flex', flexDirection:'column', gap:SP.sm }}>
           {[0,1,2].map(i => (
-            <div key={i} aria-hidden="true" style={{ height:76, background:PARCH, border:`1px solid ${BORDER}`, borderLeft:`3px solid ${BORDER}` }} />
+            <div key={i} aria-hidden="true" style={{ height:76, borderTop:`1px solid ${BORDER}` }} />
           ))}
         </div>
       ) : (shelfSaves.length === 0 && campaigns.length === 0) ? (
@@ -871,10 +891,10 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         // Offer a recovery CTA rather than a silent dead-end (no inert list).
         // Flat PARCH placeholder surface — distinct from the CARD-filled real
         // cards so the surface itself carries the elevation difference.
-        <div style={{ padding:'28px 16px', textAlign:'center', background:PARCH, display:'flex', flexDirection:'column', alignItems:'center', gap:SP.sm }}>
-          <h2 style={{ margin:0, fontFamily:serif_, fontSize:FS.lg, fontWeight:600, color:INK }}>No settlements match your search or filters</h2>
-          <div style={{ maxWidth:PROSE_MAX, fontFamily:sans, fontSize:FS.sm, color:BODY }}>Try a broader term, or clear the active filters to see all {shelfSaves.length} saved settlement{shelfSaves.length === 1 ? '' : 's'}.</div>
-          <Button variant="secondary" size="sm" onClick={() => { setLibraryQuery(''); setLibraryFilters({}); }}>Clear filters</Button>
+        <div style={{ padding:'28px 16px', textAlign:'center', display:'flex', flexDirection:'column', alignItems:'center', gap:SP.sm }}>
+          <h2 style={{ margin:0, fontFamily:serif_, fontSize:FS.lg, fontWeight:600, color:INK }}>No settlements match</h2>
+          <div style={{ maxWidth:PROSE_MAX, fontFamily:sans, fontSize:FS.sm, color:BODY }}>{shelfSaves.length} saved settlement{shelfSaves.length === 1 ? ' is' : 's are'} hidden.</div>
+          <Button variant="secondary" size="sm" onClick={() => { setLibraryQuery(''); setLibraryFilters({}); }}>Clear search and filters</Button>
         </div>
       ) : (
         // Group-of-groups rhythm: campaign folders and the unassigned pile are
@@ -939,6 +959,6 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         </div>
       )}
      </div>
-    </Page>
+    </div>
   );
 }

@@ -23,102 +23,49 @@
 import CardVoice from '../../primitives/CardVoice.jsx';
 import { traditionCardId } from '../../../domain/voices/cardIds.js';
 import { useMemo } from 'react';
-import { motifGlyph } from '../../../domain/traditions/genesis.js';
-import { shownTraditionsOf, sameWindowPlan, calendarLineOf, motifChipOf, descriptionSetOf } from '../../../domain/traditions/shownTraditions.js';
+import '../../../styles/organicDevices.css';
+import '../../../styles/organicTraditions.css';
+import { Surface } from '../../organic/Manuscript.jsx';
+import { Entry, labelWords } from '../../organic/Devices.jsx';
+import { shownTraditionsOf, sameWindowPlan, descriptionSetOf } from '../../../domain/traditions/shownTraditions.js';
 import { describeTradition } from '../../../domain/traditions/traditionDescription.js';
 import { publicProseOf } from '../../../domain/display/publicProse.js';
 import { useStore } from '../../../store/index.js'; import { shownCustomTraditions } from '../../../lib/customContentDraw.js';
-import {
-  BODY, BORDER, CARD, FS, GOLD, INK, MUTED, SECOND, sans,
-} from '../../theme.js';
-import useIsMobile from '../../../hooks/useIsMobile.js';
 import { MentionText } from '../../ProseParagraph.jsx';
-import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
+import { traditionRowOf } from './traditionsView.js';
 
-const OUTCOME_LABEL = {
-  triumph: 'a triumph', good: 'well kept', modest: 'modestly kept',
-  troubled: 'a troubled year', failure: 'a failure', cancelled: 'set aside',
-};
+/**
+ * THE LOOK (LOOK WORLD A 2, 2026-12-15; the owner's order of 2026-12-14, "new look please"): the tab set in the kit's
+ * devices, in place: its props, its exports (`TraditionRow`, which the dossier search mounts, and the default) and its
+ * callers are unchanged; the row's derivations moved unchanged into traditionsView.js; it prints the words it printed,
+ * in the order it printed them. A tradition is an entry: its name the lead-in, its motif chip the clerk's word, then its
+ * calendar line, its description, its card's one quote, its owner and last outcome as the entry's run-in lines, and its
+ * provenance in italics. The motif's glyph stamp (an icon) and the bordered card are not drawn. No head, as before.
+ */
 
-/** A tradition row: motif glyph, name, motif element, window phrase, and (engine mode
+/** A tradition row: name, motif element, window phrase, and (engine mode
  *  only) owner, last outcome and provenance. Exported for the dossier search (W2-SEARCH U2).
  *  `sameWindowAs` (the tab's plan, X-50 F2 REPEAT-ONCE): the name of an earlier tradition on
  *  the tab kept in the same weeks; the calendar line then names it instead of repeating. */
 export function TraditionRow({ rec, preview, sameWindowAs = null, description = '', calendarLine = null }) {
-  // THE PHONE PROSE FLOOR — the window phrase and the provenance line. The name,
-  // the motif chip and the owner/outcome pair keep their own steps.
-  const mobile = useIsMobile();
-  const owner = rec.ownerLabel || rec.ownerKey || '–';
-  const outcome = OUTCOME_LABEL[rec.lastOutcome] || rec.lastOutcome || '–';
-  const glyph = motifGlyph(rec.coreMotif?.element);
-  const log = Array.isArray(rec.mutationLog) ? rec.mutationLog : [];
-  // The mutationLog as a provenance line (design §10): a count, then the most recent
-  // changes as their own readable causes (the tradition's history, most recent last).
-  const recentCauses = log.map((e) => (e && typeof e.cause === 'string' ? e.cause : '')).filter(Boolean).slice(-3);
-  // The epithet stands in for an empty log on a lit mirror, and in the preview only for a
-  // DM-authored custom tradition (R7): the six generated preview epithets were decoration
-  // restating "founding" (chair ruling 2026-10-30).
-  const provenance = log.length > 0
-    ? `${log.length} ${log.length === 1 ? 'change' : 'changes'} recorded: ${recentCauses.join('; ')}`
-    : ((preview && !rec.custom) ? null : (rec.expression?.epithet || null));
-  // The motif chip names the ELEMENT; the act is printed only when the name does not
-  // already end in it (every generated name does; an authored one may not).
-  // A shared-page row (CTR9) carries its chip as the owner's save drew it.
-  const motifChip = typeof rec.chip === 'string' ? rec.chip : motifChipOf(rec);
-  const when = calendarLine ?? calendarLineOf(rec, sameWindowAs);
-  // Rule-framed plate (the composite kill-list reconciliation): the card and its
-  // motif stamp fell to the flat idiom — radius struck, the gold tinted wash now a
-  // gold-ruled ink stamp (the ResumeChip precedent). The motif tooltip is struck
-  // too: its text is already VISIBLE as the row's small-cap motif chip, and a
-  // native title= on an aria-hidden glyph is an AT-invisible affordance (the
-  // title= census stays at its shrink-only baseline).
+  const { owner, outcome, provenance, motifChip, when } = traditionRowOf(rec, preview, sameWindowAs, calendarLine);
   return (
-    <article style={{ border: `1px solid ${BORDER}`, background: CARD, padding: '10px 12px' }}>
-      <div style={{ display: 'flex', gap: 8, alignItems: 'baseline', flexWrap: 'wrap' }}>
-        <span aria-hidden="true" style={{
-          flex: '0 0 auto', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-          width: 22, height: 22, border: `1px solid ${GOLD}`, color: GOLD,
-          fontSize: FS.sm, fontWeight: 900, lineHeight: 1, alignSelf: 'center',
-        }}>
-          {glyph}
-        </span>
-        <h4 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 900, overflowWrap: 'anywhere' }}>
-          {rec.name}
-        </h4>
-        <span style={{
-          marginLeft: 'auto', color: SECOND, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800,
- whiteSpace: 'nowrap',
-        }}>
-          {motifChip}
-        </span>
-      </div>
+    <Entry className="lk-traditions-rite" name={rec.name} word={motifChip}>
       {/* none for a DM's rite (no window: the form has no date, POINT 128 U3 (a)) */}
-      {when !== null && (
-        <div style={{ marginTop: 5, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
-          {when}
-        </div>
-      )}
+      {when !== null && <p className="lk-traditions-when">{when}</p>}
       {/* THE DESCRIPTION (TRAD-1): two or three plain sentences from the town's own record
           (domain/traditions/traditionDescription.js), composed for this page's audience. */}
-      {description && (
-        <p data-testid="tradition-description" style={{ margin: '5px 0 0', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
-          {description}
-        </p>
-      )}
+      {description && <p data-testid="tradition-description">{description}</p>}
       {/* THE CARD'S ONE QUOTE (S-G1): under the description */}
       <CardVoice kind="tradition" id={traditionCardId(rec, !preview)} />
-      {!preview && (
-        <div style={{ marginTop: 6, display: 'flex', gap: 14, flexWrap: 'wrap', color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 750 }}>
-          <span>Owner: <MentionText text={owner} structural /></span>
-          <span>Last held: {outcome}</span>
-        </div>
-      )}
-      {provenance && (
-        <div style={{ marginTop: 6, color: SECOND, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), fontStyle: 'italic', lineHeight: 1.5 }}>
-          {provenance}
-        </div>
-      )}
-    </article>
+      {/* The owner and the last outcome (engine mode only): the entry's run-in lines, in the kit's form, before the
+          provenance as the row printed them. */}
+      {!preview && <>
+        <p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Owner')}</span> <MentionText text={owner} structural /></p>
+        <p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Last held')}</span> {outcome}</p>
+      </>}
+      {provenance && <p className="lk-i lk-traditions-provenance">{provenance}</p>}
+    </Entry>
   );
 }
 
@@ -146,10 +93,6 @@ function OwnTraditionRow({ rec, preview, sameWindowAs, settlement, audience, des
  *   players read it; the description is composed for the reader. Neither given: the owner's page.
  */
 export default function TraditionsTab({ settlement, publicDossier = false, playerView = false }) {
-  // THE PHONE PROSE FLOOR — the framing paragraph, the founding note and the
-  // no-traditions line. Bound above the early return so the hook order is stable.
-  const mobile = useIsMobile();
-
   // WB-j genesis consumption — a DM's authored custom traditions merge into the PREVIEW founding set; the lit mirror
   // is the tick mover's authored truth. The set, the admissible rows (CENSUS-3b unit 5) and the calendar plan are the
   // one helper's (domain/traditions/shownTraditions.js), which the save-time composer of the shared page also reads.
@@ -178,27 +121,27 @@ export default function TraditionsTab({ settlement, publicDossier = false, playe
 
   if (!traditions || traditions.length === 0) {
     return (
-      <div data-testid="traditions-tab" style={{ padding: '12px 14px', fontFamily: sans, color: MUTED, fontSize: proseFontSize(FS.sm, mobile) }}>
-        {publicDossier ? <>No traditions are shared for {name}.</> : <>No traditions are recorded for {name} yet.</>}
-      </div>
+      <Surface as="article" data-testid="traditions-tab" className="lk-page lk-traditions-page">
+        <p className="lk-i lk-traditions-empty">{publicDossier ? <>No traditions are shared for {name}.</> : <>No traditions are recorded for {name} yet.</>}</p>
+      </Surface>
     );
   }
 
   return (
-    <div data-testid="traditions-tab" style={{ padding: '12px 14px', fontFamily: sans }}>
-      <p style={{ margin: '0 0 12px', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
+    <Surface as="article" data-testid="traditions-tab" className="lk-page lk-traditions-page">
+      <p className="lk-traditions-intro">
         {preview ? (
-          <>The <strong style={{ color: INK }}>founding traditions</strong> of {name}.</>
+          <>The <strong>founding traditions</strong> of {name}.</>
         ) : (
           <>The traditions of {name}, as the years have shaped them.</>
         )}
       </p>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <div className="lk-traditions-list">
         {traditions.map((rec, i) => (publicDossier
           ? <SharedTraditionRow key={rec.id || i} row={rec} />
           : <OwnTraditionRow key={rec.id} rec={rec} preview={preview} sameWindowAs={windowPlan.get(rec.id) ?? null} settlement={settlement} audience={audience} descriptionSet={descriptionSet} />
         ))}
       </div>
-    </div>
+    </Surface>
   );
 }

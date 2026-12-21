@@ -34,7 +34,7 @@ const birthApp = (seed) => {
   return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: stresses,
     _randomizePriorities: true }), null, { seed, customContent: {} });
 };
-/** @param {any} town */
+/** THE SWITCH (T-19): the import figure is the food account's row "Imported" beside its figure (was "+ N imported"). @param {any} town */
 const foodCard = (town) => {
   const { container, unmount } = render(<EconomicsTab settlement={town} narrativeNote={null} />);
   const text = container.textContent || '';
@@ -55,7 +55,7 @@ describe('the food card says what trade brings by the food record (item 4(a), th
       expect(town.economicViability.metrics.foodBalance.importCoverage ?? 0, `anchored: ${seed}'s metric reads the record: nothing comes in`).toBe(0);
       const text = foodCard(town);
       expect(text, `anchored: ${seed} prints its food sentence`).toContain(`No food comes into ${town.name} by trade.`);
-      expect([/\b(?:carts|ships|boats|trade) brings? in /.test(text), /\+ [\d,]+ imported/.test(text), /Trade covers/.test(text)]).toEqual([false, false, false]); // re-keyed by identity at W2-C-LEAVES-5: any carrier bringing food in (item 3 re-cut the share words)
+      expect([/\b(?:carts|ships|boats|trade) brings? in /.test(text), /Imported[\d,]+/.test(text), /Trade covers/.test(text)]).toEqual([false, false, false]); // re-keyed by identity at W2-C-LEAVES-5: any carrier bringing food in (item 3 re-cut the share words)
     }), 'a besieged town says food comes in by trade');
   }, 120000);
 
@@ -63,6 +63,6 @@ describe('the food card says what trade brings by the food record (item 4(a), th
     const town = birthApp('rw3-city-famine-1');
     expect(Number(town.economicState.foodSecurity.foodRecord.normalImportPct)).toBeGreaterThan(0);
     const text = foodCard(town);
-    expect(/\b(?:carts|ships|boats|trade|airships|the teleportation circle) brings? in /.test(text) && /\+ [\d,]+ imported/.test(text)).toBe(true); // re-keyed by identity at W2-C-LEAVES-5 (item 3 re-cut the share words); 2026-11-16 BAR6-ECON (9c.carts): the carrier is the record's channel where no cart carries it
+    expect(/\b(?:carts|ships|boats|trade|airships|the teleportation circle) brings? in /.test(text) && /Imported[\d,]+/.test(text)).toBe(true); // re-keyed by identity at W2-C-LEAVES-5 (item 3 re-cut the share words); 2026-11-16 BAR6-ECON (9c.carts): the carrier is the record's channel where no cart carries it
   }, 60000);
 });

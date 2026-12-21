@@ -48,11 +48,11 @@ beforeEach(() => {
 describe('CommandPalette — the jump bar', () => {
   it('opens as a combobox dialog and lists page destinations on an empty query', () => {
     render(<CommandPalette onClose={() => {}} />);
-    expect(screen.getByRole('dialog', { name: 'Command palette' })).toBeTruthy();
+    expect(screen.getByRole('dialog', { name: 'Go to' })).toBeTruthy();
     expect(screen.getByRole('combobox')).toBeTruthy();
     // A primary route surfaces as a jump target with no query typed. (SB5: the
     // rows are role=option — the option IS the interactive element now.)
-    expect(screen.getByRole('option', { name: 'Go to Realm' })).toBeTruthy();
+    expect(screen.getByRole('option', { name: 'Realm page, go to Realm' })).toBeTruthy();
   });
 
   it('filters to a settlement by typed text', () => {
@@ -60,7 +60,7 @@ describe('CommandPalette — the jump bar', () => {
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'Iron' } });
     expect(screen.getByRole('option', { name: 'Ironhold' })).toBeTruthy();
     // A non-matching page drops out of the results.
-    expect(screen.queryByRole('option', { name: 'Go to Realm' })).toBeNull();
+    expect(screen.queryByRole('option', { name: 'Realm page, go to Realm' })).toBeNull();
   });
 
   it('finds a figure and jumps to its owning settlement on select', () => {
@@ -74,15 +74,15 @@ describe('CommandPalette — the jump bar', () => {
   it('navigates to a page on select', () => {
     const onClose = vi.fn();
     render(<CommandPalette onClose={onClose} />);
-    fireEvent.click(screen.getByRole('option', { name: 'Go to Compendium' }));
+    fireEvent.click(screen.getByRole('option', { name: 'Compendium page, go to Compendium' }));
     expect(navigate).toHaveBeenCalledWith('compendium');
     expect(onClose).toHaveBeenCalled();
   });
 
-  it('shows the house-voice empty line when nothing matches', () => {
+  it('shows the empty line when nothing matches', () => {
     render(<CommandPalette onClose={() => {}} />);
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'zzzznowhere' } });
-    expect(screen.getByText(/Nothing by that name in this realm/)).toBeTruthy();
+    expect(screen.getByText(/No page, settlement or NPC by that name/)).toBeTruthy();
   });
 
   it('closes on Escape through the shared focus trap', () => {
@@ -188,8 +188,9 @@ describe('CommandPalette — map-lens commands (DESK-5)', () => {
     const toggleLayer = vi.fn();
     mockState = { ...mockState, toggleLayer };
     render(<CommandPalette onClose={() => {}} />);
-    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'travelers' } });
-    const option = await screen.findByRole('option', { name: /Toggle the travelers lens on the map/ });
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'travellers' } });
+    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+    const option = await screen.findByRole('option', { name: /Toggle the travellers lens on the map/ });
     fireEvent.click(option);
     expect(navigate).toHaveBeenCalledWith('map');
     expect(toggleLayer).toHaveBeenCalledWith('travelers');

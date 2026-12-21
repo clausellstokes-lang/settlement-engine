@@ -11,27 +11,26 @@
  */
 
 import { useState, useMemo } from 'react';
-import { GOLD, GOLD_TXT, INK, MUTED as MUT, SECOND as SEC, BORDER as BOR, serif_, sans, FS, swatch } from '../theme.js';
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
-import { slug, ANCHOR_SCROLL_MARGIN } from './registrySlug.js';
-import { Tag, Card } from './primitives.jsx';
+import { slug } from './registrySlug.js';
+import { SectionIndex, RollRow, NamedList, classAnchor } from './CompendiumRoll.jsx';
 import Button from '../primitives/Button.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { DOOR } from '../../lib/underDevelopment.js';
+import { shownOperations } from '../../lib/underDevelopmentOperations.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
-const KLASS_COLOR = { canon: '#8b1a1a', macro: '#3a1a7a', mechanical: '#6b5340' };
 const KLASS_MEANING = {
-  canon: 'writes to your world’s canon',
-  macro: 'orchestrates a batch of changes as one intent',
-  mechanical: 'moves store or view state without touching canon',
+  canon: 'changes your canon',
+  macro: 'makes a batch of changes as one act',
+  mechanical: 'changes what is stored or shown, never canon',
 };
 const SCOPE_MEANING = {
-  save: 'one settlement record',
-  campaign: 'a linked campaign world',
-  global: 'account-wide state',
+  save: 'one settlement',
+  campaign: 'one campaign',
+  global: 'your whole account',
 };
+// A class's word as a heading or a control prints it: sentence case (T-49 point 3 (c)); the data keeps its key.
+const klassWord = (k) => k.charAt(0).toUpperCase() + k.slice(1);
 
 // ── THE OPERATION REGISTRY (public) ──────────────────────────────────────────
 // H9 — KEYS BEHIND A TOGGLE (the chair's ruling on the owner's "apply your suggestions"):
@@ -40,7 +39,7 @@ const SCOPE_MEANING = {
 // behind ONE toggle per page, labelled "Show keys"; the plain names and descriptions stay.
 function ShowKeysToggle({ on, onChange }) {
   return (
-    <div style={{ margin: '0 0 12px' }}>
+    <div className="cx-filters">
       <Button variant={on ? 'primary' : 'ghost'} size="sm" aria-pressed={on} onClick={() => onChange(!on)}>
         Show keys
       </Button>
@@ -48,208 +47,227 @@ function ShowKeysToggle({ on, onChange }) {
   );
 }
 
-export function OperationsHub() {
-  const mobile = useIsMobile();
-  const ops = CD.operations;
+// The Operations page on the Institutions page's pattern (SITE-PAGE COMPENDIUM 13; `CompendiumRoll.jsx`): the page's
+// two lines as notes; the count line as the lead; the class buttons, the legend and the keys' toggle kept; an index of
+// its classes (each class word with its count, which the count line's tally carried); each class (canon, macro,
+// mechanical) a head and a roll of its operations, each row at its address (`op-<key>`) folding its description, its
+// keys when shown, and whether it can be undone. The words as the page printed them. UNDER A SEARCH the rows shown are
+// the rows the page showed before its rebuild: an operation when the text its card printed (its label, its class, its
+// key when shown, its description, its scope and receipt when shown, then "reversible" or "one-way", joined as the
+// browser joined them) holds the typed string, as the panel's in-place filter kept or hid each card.
+const opPrinted = (o, keys) => [
+  o.label, o.klass, keys ? o.opType : '', o.description,
+  keys ? `scope: ${o.targetScope}` : '', keys ? (o.receiptRef ? `receipt: ${o.receiptRef}` : 'no receipt') : '',
+  o.undoToken ? 'Can be undone' : 'Cannot be undone',
+].join('');
+export function OperationsHub({ search = '' }) {
+  // WHILE A DOOR IS SHUT ITS OPERATIONS DO NOT PRINT (N-122 point 5 (b)): the rows, the count and the class counts
+  // read the operations that print; they come back with the door (lib/underDevelopmentOperations.js).
+  const ops = useMemo(() => {
+    const entries = shownOperations(CD.operations.entries);
+    const byKlass = Object.fromEntries(Object.keys(CD.operations.byKlass).map((k) => [k, entries.filter((o) => o.klass === k).length]));
+    return { ...CD.operations, entries, count: entries.length, byKlass };
+  }, []);
   const [klass, setKlass] = useState('all');
   const [showKeys, setShowKeys] = useState(false);
   const filters = ['all', 'canon', 'macro', 'mechanical'];
+  const q = String(search || '').trim().toLowerCase();
   const shown = useMemo(
-    () => ops.entries.filter((o) => klass === 'all' || o.klass === klass),
-    [ops.entries, klass],
+    () => ops.entries.filter((o) => (klass === 'all' || o.klass === klass) && (!q || opPrinted(o, showKeys).toLowerCase().includes(q))),
+    [ops.entries, klass, q, showKeys],
   );
-  return (
-    <div id="operations" style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
-      <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.65, margin: '0 0 10px', fontFamily: sans, maxWidth: '40em' }}>
-        Every operation: the complete list of ways your world can change, each with its class and
+  const classes = Object.keys(ops.byKlass).map((k) => ({ word: k, id: classAnchor(k), rows: shown.filter((o) => o.klass === k) })).filter((k) => k.rows.length);
+  const open = !!q;
+  return <>
+    <div id="operations" className="cx-anchor" />
+    <div className="sg-prose cx-note">
+      <p>
+        Every change that can be made to your settlements, campaigns, and account, with its class and
         whether it can be undone.
       </p>
-      <div style={{ borderLeft: `3px solid ${GOLD}`, paddingLeft: 12, margin: '0 0 12px', maxWidth: '40em' }}>
-        <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.6, margin: 0, fontFamily: sans }}>
-          The AI works in three stages: an analyst
-          <strong style={{ color: INK }}> reads </strong> the state, a compiler
-          <strong style={{ color: INK }}> proposes </strong> a plan or prose, and only these operations
-          <strong style={{ color: INK }}> write</strong>. Read, propose, write.
-        </p>
-      </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', marginBottom: 12 }}>
-        <div style={{ fontSize: FS.sm, color: INK, fontWeight: 700, fontFamily: sans }}>
-          {ops.count} operations
-        </div>
-        <span style={{ color: MUT }}>·</span>
-        {Object.entries(ops.byKlass).map(([k, n]) => (
-          <span key={k} style={{ fontSize: chromeFontSize(FS.xs, mobile), color: SEC, fontFamily: sans }}>
-            <Tag label={k} color={KLASS_COLOR[k] || GOLD} />{n}
-          </span>
-        ))}
-        <span style={{ color: MUT }}>·</span>
-        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUT, fontFamily: sans }}>{ops.exemptCount} pure-UI actions exempt</span>
-      </div>
-      <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', marginBottom: 12 }}>
-        {filters.map((f) => (
-          <Button key={f} onClick={() => setKlass(f)} variant={klass === f ? 'primary' : 'ghost'} size="sm" aria-pressed={klass === f}>
-            {f === 'all' ? 'All' : f}{f !== 'all' && ` (${ops.byKlass[f] || 0})`}
-          </Button>
-        ))}
-      </div>
-      {/* The klass + scope legends are ALWAYS visible: the default All view stamps a
-          klass tag and a scope on every card, so the tags cannot go undefined. */}
-      <div style={{ margin: '0 0 12px' }}>
-        {['canon', 'macro', 'mechanical'].map((k) => (
-          <div key={k} style={{ fontSize: proseFontSize(FS.xs, mobile), color: SEC, fontFamily: sans, lineHeight: 1.6 }}>
-            <Tag label={k} color={KLASS_COLOR[k] || GOLD} /> {KLASS_MEANING[k]}.
-          </div>
-        ))}
-        <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUT, fontFamily: sans, marginTop: 4 }}>
-          scope: save = {SCOPE_MEANING.save} · campaign = {SCOPE_MEANING.campaign} · global = {SCOPE_MEANING.global}.
-        </div>
-      </div>
-      <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(280px,1fr))', gap: 6 }}>
-        {shown.map((o) => (
-          <div key={o.opType} id={`op-${slug(o.opType)}`}
-            style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN, border: `1px solid ${BOR}`,
-              borderLeft: `3px solid ${KLASS_COLOR[o.klass] || GOLD}`, padding: '8px 10px' }}>
-            {/* The legible, authored label headings the card; the raw camelCase
-                opType stays as a small monospace reference (the deep-link anchor
-                and the store-verb name). Then a plain description of what it does. */}
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 2 }}>
-              <span style={{ fontFamily: serif_, fontSize: FS.md, fontWeight: 700, color: INK, flex: 1 }}>{o.label}</span>
-              <Tag label={o.klass} color={KLASS_COLOR[o.klass] || GOLD} />
-            </div>
-            {showKeys && <code data-key="" style={{ display: 'block', fontFamily: 'monospace', fontSize: chromeFontSize(FS.xxs, mobile), color: MUT, marginBottom: 4 }}>{o.opType}</code>}
-            <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: SEC, lineHeight: 1.5, marginBottom: 6, fontFamily: sans }}>{o.description}</div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, fontSize: chromeFontSize(FS.xxs, mobile), color: SEC, fontFamily: sans }}>
-              {showKeys && <span data-key="" style={{ background: `${GOLD}14`, padding: '1px 6px' }}>scope: {o.targetScope}</span>}
-              {showKeys && <span data-key="" style={{ background: o.receiptRef ? '#1a5a2814' : swatch['#E8E2D6'],
-                color: o.receiptRef ? '#1a5a28' : MUT, padding: '1px 6px' }}>
-                {o.receiptRef ? `receipt: ${o.receiptRef}` : 'no receipt'}
-              </span>}
-              <span style={{ background: o.undoToken ? '#1a3a7a14' : (swatch['#E8E2D6']),
-                color: o.undoToken ? '#1a3a7a' : MUT, padding: '1px 6px' }}>
-                {o.undoToken ? 'reversible' : 'one-way'}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
     </div>
-  );
+    <div className="sg-prose cx-note">
+      <p>
+        The Surveyor reads a settlement or campaign and proposes a plan or prose; only these
+        operations change it.
+      </p>
+    </div>
+    {/* The klass + scope legends are ALWAYS visible: every class is a head and every row may show its scope,
+        so the words cannot go undefined. C3, ONE ORDER (CURES AFTER 14): the legends stand with the opening lines; then the
+        count line, the index by class, and the filters directly above the list, no figure in them. */}
+    <div className="sg-prose cx-note">
+      {['canon', 'macro', 'mechanical'].map((k) => (
+        <p key={k}><strong>{klassWord(k)}</strong> {KLASS_MEANING[k]}.</p>
+      ))}
+      <p>
+        Scope: save = {SCOPE_MEANING.save} · campaign = {SCOPE_MEANING.campaign} · global = {SCOPE_MEANING.global}.
+      </p>
+    </div>
+    <div className="sg-prose cx-lead">
+      <p><strong>{ops.count}</strong> operations</p>
+    </div>
+    <SectionIndex label="Operations by class" items={classes.map((k) => ({ id: k.id, word: klassWord(k.word), count: k.rows.length }))} />
+    <div data-blot-set className="cx-filters">
+      {filters.map((f) => (
+        <Button key={f} onClick={() => setKlass(f)} variant={klass === f ? 'primary' : 'ghost'} size="sm" aria-pressed={klass === f}>
+          {f === 'all' ? 'All' : klassWord(f)}
+        </Button>
+      ))}
+    </div>
+    <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
+    {classes.map((k) => (
+      <section key={k.id}>
+        <h2 id={k.id}>{klassWord(k.word)}</h2>
+        <ul className="cx-roll">
+          {k.rows.map((o) => (
+            <RollRow key={o.opType} id={`op-${slug(o.opType)}`} name={o.label} open={open}>
+              <p>{o.description}</p>
+              {showKeys && <p data-key=""><code>{o.opType}</code></p>}
+              {showKeys && <p data-key="">scope: {o.targetScope}</p>}
+              {showKeys && <p data-key="">{o.receiptRef ? `receipt: ${o.receiptRef}` : 'no receipt'}</p>}
+              <p>{o.undoToken ? 'Can be undone' : 'Cannot be undone'}</p>
+            </RollRow>))}
+        </ul>
+      </section>))}
+  </>;
 }
 
 // ── THE LIVING WORLD — the causal substrate, pressures, systems, presets ──────
-export function SystemsHub() {
-  const mobile = useIsMobile();
+// The Living World page on the Institutions page's pattern (SITE-PAGE COMPENDIUM 13; `CompendiumRoll.jsx`): the page's
+// lead as a note (its Realm mark kept) and the keys' toggle; an index of its classes; each class (the causal
+// substrate, the pressures, the endgame systems, the presets, birth and death, NPC goals) a head (its anchor kept), its
+// paragraph and a roll, each row folding its own words and its key when the keys are shown. The words as the page
+// printed them. UNDER A SEARCH the rows shown are the rows the page showed before its rebuild: a variable, a system, a
+// preset, a remnant and a goal each by the text its card or row printed (joined as the browser joined it, the key in it
+// when shown); the pressures all or none, by the text of their block (its card and every pressure), as the panel's
+// in-place filter kept or hid that block whole.
+const causalTitle = (n) => `The ${n} measures`;
+const causalBody = (n, bands) => `Beneath every settlement sit ${n} measures, each with a score, a band (${bands.join(' / ')}), and the named causes that move it. Every other system reads them. As time advances they shift together.`;
+const pressTitle = (n) => `The ${n} pressures`;
+const pressBody = (n) => `Above the measures sit ${n} pressures, each scored from 0 to 1 with its own reasons: the strains that push a settlement to act.`;
+const SYSTEMS_HEAD = 'The endgame systems';
+const SYSTEMS_NOTE = 'A system runs when a preset\'s rules switch it on.';
+const presetsHead = (n) => `The ${n} presets`;
+const LIFECYCLE_HEAD = 'Birth and death';
+const GOALS_HEAD = 'NPC goals';
+const litLine = (s) => (s.dormant ? 'Runs in no preset' : `Runs in: ${s.presets.map(presetLabel).join(', ')}`);
+const presetName = (p) => `${p.label}${p.isDefault ? ' · default' : ''}`;
+const presetLine = (p) => `Intensity ${p.intensity} · autonomy ${p.autonomyLabel} · ${p.lights.length === 0 ? 'no endgame systems' : `${p.lights.length} endgame systems`}`;
+// A preset named by its key (a system's "Runs in") prints the preset's own name.
+const presetLabel = (k) => (CD.presets.find((p) => p.id === k) || {}).label || k;
+function KeyLine({ on, children }) {
+  return on ? <p data-key=""><code>{children}</code></p> : null;
+}
+export function SystemsHub({ search = '' }) {
   const { causal, pressures, systems, presets } = CD;
   const [showKeys, setShowKeys] = useState(false);
-  return (
-    <div id="living-world" style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
-      <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.6, margin: '0 0 14px', fontFamily: sans, maxWidth: '40em' }}>
+  const q = String(search || '').trim().toLowerCase();
+  const holds = (text) => !q || text.toLowerCase().includes(q);
+  const open = !!q;
+  const keyed = (k) => (showKeys ? k : '');
+  const vars = causal.variableEntries.filter((v) => holds(`${v.label}${keyed(v.id)}${v.description}`));
+  const showCausal = vars.length > 0 || holds(`${causalTitle(causal.variableCount)}${causalBody(causal.variableCount, causal.bands)}`);
+  const pressBlock = `${pressTitle(pressures.count)}${pressBody(pressures.count)}${pressures.entries.map((p) => `${p.label}${keyed(p.id)}${p.description}`).join('')}`;
+  const press = holds(pressBlock) ? pressures.entries : [];
+  const sys = systems.filter((x) => holds(`${x.label}${keyed(x.flag)}${x.blurb}${litLine(x)}`));
+  const showSystems = sys.length > 0 || holds(`${SYSTEMS_HEAD}${SYSTEMS_NOTE}`);
+  const pres = presets.filter((p) => holds(`${presetName(p)}${p.summary}${presetLine(p)}`));
+  const showPresets = pres.length > 0 || holds(presetsHead(presets.length));
+  const remnants = CD.lifecycle.remnants.filter((r) => holds(`${r.label}${r.reading}`));
+  const showLifecycle = remnants.length > 0 || holds(`${LIFECYCLE_HEAD}${CD.lifecycle.satellites}`);
+  const goals = CD.npcGoals.entries.filter((g) => holds(`${g.label}. ${g.reading}`));
+  const showGoals = goals.length > 0 || holds(`${GOALS_HEAD}${CD.npcGoals.note}`);
+  const causalId = classAnchor(causalTitle(causal.variableCount));
+  const presetKeys = new Set(presets.map((p) => p.id));
+  const presetIdByLabel = new Map(presets.map((p) => [p.label, p.id]));
+  const presetAddress = (name) => { const k = presetIdByLabel.get(name) || name; return presetKeys.has(k) ? `preset-${slug(k)}` : null; };
+  return <>
+    <div id="living-world" className="cx-anchor" />
+    <div className="sg-prose cx-note">
+      <p>
         {/* The living world runs on the closed Realm (lib/underDevelopment.js): the mark at the sentence's end. */}
         A settlement is forged; the living world then runs its region for years.
         <UnderDevelopmentMark doors={DOOR.REALM} />{' '}
-        These systems wake once a campaign advances. Each is opt-in and off by default. A
-        non-campaign save stays byte-identical.
+        These systems start once a campaign advances, and each is off until a campaign&apos;s preset
+        switches it on. The living world never changes a settlement outside a campaign.
       </p>
-      <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
-
-      <Card title={`The causal substrate: ${causal.variableCount} variables`} accent="#1a3a7a" lead>
-        Beneath every settlement sit {causal.variableCount} live causal variables, each with a score, a
-        band ({causal.bands.join(' / ')}), and named contributors. They are the shared state every other
-        system reads from. Advance time and they shift together.
-      </Card>
-      {/* Each variable with its authored label (not a split of the snake_case id)
-          and a plain reading of what its score captures. */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))', gap: 6, margin: '0 0 4px' }}>
-        {causal.variableEntries.map((v) => (
-          <div key={v.id} style={{ border: `1px solid ${BOR}`, borderLeft: '3px solid #1a3a7a', padding: '8px 10px' }}>
-            <div style={{ fontFamily: serif_, fontSize: FS['12.5'], fontWeight: 700, color: INK, marginBottom: 2 }}>{v.label}</div>
-            {showKeys && <code data-key="" style={{ display: 'block', fontFamily: 'monospace', fontSize: chromeFontSize(FS.xxs, mobile), color: MUT, marginBottom: 4 }}>{v.id}</code>}
-            <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: SEC, lineHeight: 1.5, fontFamily: sans }}>{v.description}</div>
-          </div>
-        ))}
-      </div>
-      <div id="pressures" style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
-        <Card title={`Pressures: ${pressures.count} axes`} accent="#a0762a">
-          Above the variables ride {pressures.count} pressures, scored 0&ndash;1: the directional strain on
-          the settlement, each carrying its own reasons. Pressures turn a static state into a settlement
-          about to do something.
-        </Card>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))', gap: 6, margin: '6px 0 0' }}>
-          {pressures.entries.map((p) => (
-            <div key={p.id} style={{ border: `1px solid ${BOR}`, borderLeft: '3px solid #a0762a', padding: '8px 10px' }}>
-              <div style={{ fontFamily: serif_, fontSize: FS['12.5'], fontWeight: 700, color: INK, marginBottom: 2 }}>{p.label}</div>
-              {showKeys && <code data-key="" style={{ display: 'block', fontFamily: 'monospace', fontSize: chromeFontSize(FS.xxs, mobile), color: MUT, marginBottom: 4 }}>{p.id}</code>}
-              <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: SEC, lineHeight: 1.5, fontFamily: sans }}>{p.description}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div id="systems" style={{ fontFamily: serif_, fontSize: FS['14'], fontWeight: 600, color: INK, margin: '18px 0 4px', scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
-        The endgame systems
-      </div>
-      <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUT, margin: '0 0 8px', fontFamily: sans, fontStyle: 'italic' }}>
-        A system runs when a preset's rules switch it on.
-      </p>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))', gap: 6 }}>
-        {systems.map((s) => (
-          <div key={s.id} id={`system-${slug(s.id)}`}
-            style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN, border: `1px solid ${BOR}`,
-              borderLeft: `3px solid ${s.dormant ? MUT : GOLD}`, padding: '8px 10px' }}>
-            <div style={{ fontFamily: serif_, fontSize: FS['12.5'], fontWeight: 700, color: INK, marginBottom: 3 }}>{s.label}</div>
-            {showKeys && <code data-key="" style={{ fontFamily: 'monospace', fontSize: chromeFontSize(FS.xxs, mobile), color: SEC }}>{s.flag}</code>}
-            <div style={{ marginTop: 5, fontSize: proseFontSize(FS.xxs, mobile), color: SEC, lineHeight: 1.5, fontFamily: sans }}>{s.blurb}</div>
-            <div style={{ marginTop: 5, fontSize: chromeFontSize(FS.xxs, mobile), color: SEC, fontFamily: sans }}>
-              {s.dormant
-                ? <span style={{ color: MUT, fontStyle: 'italic' }}>dormant: lit by no preset</span>
-                : <>lit in: {s.presets.join(', ')}</>}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div id="presets" style={{ fontFamily: serif_, fontSize: FS['14'], fontWeight: 600, color: INK, margin: '18px 0 6px', scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
-        The {presets.length} simulation presets
-      </div>
-      {presets.map((p) => (
-        <div key={p.id} id={`preset-${slug(p.id)}`}
-          style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN, display: 'flex', gap: 10, padding: '6px 0', borderBottom: `1px solid ${BOR}`, alignItems: 'baseline' }}>
-          <span style={{ fontSize: FS.sm, fontWeight: 700, color: p.isDefault ? GOLD_TXT : INK, minWidth: 150, flexShrink: 0 }}>
-            {p.label}{p.isDefault && <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: GOLD_TXT }}> · default</span>}
-          </span>
-          {/* The summary + the distinguishing axes (intensity, autonomy) give a DM a
-              basis to choose among the four otherwise-identical "quiet" presets. */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <span style={{ fontSize: proseFontSize(FS.xs, mobile), color: SEC, lineHeight: 1.5 }}>{p.summary}</span>
-            <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUT, fontFamily: sans }}>
-              intensity: {p.intensity} · autonomy: {p.autonomyLabel} · {p.lights.length === 0 ? 'no endgame systems' : `lights ${p.lights.length}`}
-            </span>
-          </div>
-        </div>
-      ))}
-
-      {/* Settlement birth and death (the lifecycle system) + the NPC goal vocabulary. */}
-      <div id="lifecycle" style={{ fontFamily: serif_, fontSize: FS['14'], fontWeight: 600, color: INK, margin: '18px 0 6px', scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
-        Birth and death
-      </div>
-      {CD.lifecycle.remnants.map((r) => (
-        <div key={r.label} style={{ display: 'flex', gap: 10, padding: '4px 0', borderBottom: `1px solid ${BOR}`, alignItems: 'baseline' }}>
-          <span style={{ fontSize: FS.sm, fontWeight: 700, color: INK, minWidth: 130, flexShrink: 0 }}>{r.label}</span>
-          <span style={{ fontSize: proseFontSize(FS.xs, mobile), color: SEC, lineHeight: 1.5, fontFamily: sans }}>{r.reading}</span>
-        </div>))}
-      <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: SEC, lineHeight: 1.5, margin: '6px 0 0', fontFamily: sans }}>{CD.lifecycle.satellites}</p>
-
-      <div id="npc-goals" style={{ fontFamily: serif_, fontSize: FS['14'], fontWeight: 600, color: INK, margin: '18px 0 6px', scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
-        NPC goals
-      </div>
-      <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUT, fontStyle: 'italic', margin: '0 0 6px', fontFamily: sans }}>{CD.npcGoals.note}</p>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(240px,1fr))', gap: 4 }}>
-        {CD.npcGoals.entries.map((g) => (
-          <div key={g.id} style={{ fontSize: proseFontSize(FS.xxs, mobile), color: SEC, lineHeight: 1.5, fontFamily: sans }}>
-            <strong style={{ color: INK }}>{g.label}.</strong> {g.reading}
-          </div>))}
-      </div>
     </div>
-  );
+    <SectionIndex label="Living world by class" items={[
+      ...(showCausal ? [{ id: causalId, word: causalTitle(causal.variableCount), count: vars.length }] : []),
+      ...(press.length ? [{ id: 'pressures', word: pressTitle(pressures.count), count: press.length }] : []),
+      ...(showSystems ? [{ id: 'systems', word: SYSTEMS_HEAD, count: sys.length }] : []),
+      ...(showPresets ? [{ id: 'presets', word: presetsHead(presets.length), count: pres.length }] : []),
+      ...(showLifecycle ? [{ id: 'lifecycle', word: LIFECYCLE_HEAD, count: remnants.length }] : []),
+      ...(showGoals ? [{ id: 'npc-goals', word: GOALS_HEAD, count: goals.length }] : []),
+    ]} />
+    {/* C3, ONE ORDER (CURES AFTER 14): the keys' toggle directly above the list, after the index. */}
+    <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
+    {showCausal && (
+      <section>
+        <h2 id={causalId}>{causalTitle(causal.variableCount)}</h2>
+        <p>{causalBody(causal.variableCount, causal.bands)}</p>
+        {vars.length > 0 && (
+          <ul className="cx-roll">
+            {/* Each variable with its authored label (not a split of the snake_case id) and a plain reading of what its
+                score captures. */}
+            {vars.map((v) => (
+              <RollRow key={v.id} name={v.label} open={open}><p>{v.description}</p><KeyLine on={showKeys}>{v.id}</KeyLine></RollRow>))}
+          </ul>)}
+      </section>)}
+    {press.length > 0 && (
+      <section>
+        <h2 id="pressures">{pressTitle(pressures.count)}</h2>
+        <p>{pressBody(pressures.count)}</p>
+        <ul className="cx-roll">
+          {press.map((p) => (
+            <RollRow key={p.id} name={p.label} open={open}><p>{p.description}</p><KeyLine on={showKeys}>{p.id}</KeyLine></RollRow>))}
+        </ul>
+      </section>)}
+    {showSystems && (
+      <section>
+        <h2 id="systems">{SYSTEMS_HEAD}</h2>
+        <p>{SYSTEMS_NOTE}</p>
+        {sys.length > 0 && (
+          <ul className="cx-roll">
+            {sys.map((x) => (
+              <RollRow key={x.id} id={`system-${slug(x.id)}`} name={x.label} open={open}>
+                <p>{x.blurb}</p><KeyLine on={showKeys}>{x.flag}</KeyLine>
+                {/* Each preset it is lit in a link to that preset's row (`litLine`'s words, the search's text). */}
+                <p>{x.dormant ? litLine(x) : <>Runs in: <NamedList names={x.presets.map(presetLabel)} addressOf={presetAddress} /></>}</p>
+              </RollRow>))}
+          </ul>)}
+      </section>)}
+    {showPresets && (
+      <section>
+        <h2 id="presets">{presetsHead(presets.length)}</h2>
+        {pres.length > 0 && (
+          <ul className="cx-roll">
+            {/* The summary + the distinguishing axes (intensity, autonomy) give a DM a basis to choose among the four
+                otherwise-identical "quiet" presets. */}
+            {pres.map((p) => (
+              <RollRow key={p.id} id={`preset-${slug(p.id)}`} name={presetName(p)} open={open}>
+                <p>{p.summary}</p><p>{presetLine(p)}</p>
+              </RollRow>))}
+          </ul>)}
+      </section>)}
+    {/* Settlement birth and death (the lifecycle system) + the NPC goal vocabulary. */}
+    {showLifecycle && (
+      <section>
+        <h2 id="lifecycle">{LIFECYCLE_HEAD}</h2>
+        {remnants.length > 0 && (
+          <ul className="cx-roll">
+            {remnants.map((r) => <RollRow key={r.label} name={r.label} open={open}>{r.reading}</RollRow>)}
+          </ul>)}
+        <p>{CD.lifecycle.satellites}</p>
+      </section>)}
+    {showGoals && (
+      <section>
+        <h2 id="npc-goals">{GOALS_HEAD}</h2>
+        <p>{CD.npcGoals.note}</p>
+        {goals.length > 0 && (
+          <ul className="cx-roll">
+            {goals.map((g) => <RollRow key={g.id} name={g.label} open={open}>{g.reading}</RollRow>)}
+          </ul>)}
+      </section>)}
+  </>;
 }

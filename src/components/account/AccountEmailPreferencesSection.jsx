@@ -19,8 +19,6 @@ import { useStore } from '../../store/index.js';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import Section from './AccountSection.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { proseFontSize } from '../../design/proseScale.js';
 
 function Toggle({ checked, onChange, label }) {
   const id = `email-pref-${String(label).replace(/\s+/g, '-').toLowerCase()}`;
@@ -39,7 +37,6 @@ function Toggle({ checked, onChange, label }) {
 }
 
 export default function AccountEmailPreferencesSection() {
-  const mobile = useIsMobile();
   const auth = useStore(state => state.auth);
   const ownerId = auth?.user?.id || null;
   const sessionIdentity = authSessionIdentity(auth);
@@ -64,7 +61,7 @@ export default function AccountEmailPreferencesSection() {
           ownerId,
           sessionIdentity,
           prefs: null,
-          error: 'Email preferences did not load. Nothing was changed; press Retry.',
+          error: 'Email preferences did not load.',
         });
       }
     }
@@ -84,7 +81,7 @@ export default function AccountEmailPreferencesSection() {
             ownerId,
             sessionIdentity,
             prefs: null,
-            error: 'Email preferences did not load. Nothing was changed; press Retry.',
+            error: 'Email preferences did not load.',
           });
         }
       });
@@ -149,23 +146,23 @@ export default function AccountEmailPreferencesSection() {
   return (
     <Section title="Email preferences">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
-        <p style={{ fontSize: FS.sm, color: BODY, margin: 0, lineHeight: 1.5 }}>
-          Choose which non-essential emails you receive. Changes save as you make them.
+        <p style={{ fontSize: FS['14'], color: BODY, margin: 0, lineHeight: 1.5 }}>
+          Changes save as you make them.
         </p>
 
         {visibleError && (
-          <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.dangerBg, fontSize: FS.sm, color: swatch.danger }}>
+          <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.dangerBg, fontSize: FS['14'], color: swatch.danger }}>
             {visibleError}
             {visiblePrefs === null && (
               <Button variant="secondary" size="sm" onClick={retryLoad} style={{ marginLeft: SP.sm }}>
-                Retry
+                Try again
               </Button>
             )}
           </div>
         )}
 
         {visiblePrefs === null && !visibleError ? (
-          <div style={{ fontSize: FS.sm, color: BODY }}>Loading…</div>
+          <div style={{ fontSize: FS['14'], color: BODY }}>Loading…</div>
         ) : visiblePrefs ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
             {EMAIL_CATEGORIES.map(cat => (
@@ -175,8 +172,8 @@ export default function AccountEmailPreferencesSection() {
                 border: `1px solid ${BORDER}`,
               }}>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: FS.md, fontWeight: 600, color: INK }}>{cat.label}</div>
-                  <div style={{ fontSize: FS.sm, color: MUTED, lineHeight: 1.5 }}>{cat.description}</div>
+                  <div style={{ fontSize: FS['14'], fontWeight: 600, color: INK }}>{cat.label}</div>
+                  <div style={{ fontSize: FS['14'], color: MUTED, lineHeight: 1.5 }}>{cat.description}</div>
                 </div>
                 <Toggle
                   checked={visiblePrefs[cat.id] !== false}
@@ -188,8 +185,9 @@ export default function AccountEmailPreferencesSection() {
           </div>
         ) : null}
 
-        <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, margin: 0, lineHeight: 1.5 }}>
-          Other mails about your account are sent whatever these settings say.
+        {/* THE FLOORS (FIXES 1, row i-22; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the quiet ink to the house's #6B5340, ink only. */}
+        <p style={{ fontSize: FS['14'], color: swatch['#6B5340'], margin: 0, lineHeight: 1.5 }}>
+          Mail about your account is sent whatever these settings say.
         </p>
       </div>
     </Section>

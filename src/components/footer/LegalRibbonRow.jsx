@@ -57,6 +57,7 @@ import Button from '../primitives/Button.jsx';
 import { t } from '../../copy/footer.js';
 import { barNav, viewToPath } from '../../lib/routes.js';
 import { FOOTER_LINKS_ATTR, FS, PARCH_100, SP, sans } from '../theme.js';
+import { PRESSED_FLOOR } from '../../design/proseScale.js';
 
 const SEP = 'rgba(244,234,208,0.4)';
 
@@ -112,11 +113,13 @@ export function footerLinks(isMobile) {
 
 /** The shared link register — ghost buttons in the footer's parchment tone. */
 const linkStyle = (isMobile) => ({
-  color: PARCH_100, fontFamily: sans, fontSize: FS.sm, fontWeight: 500,
+  // THE WORDS' FLOOR (CURES LOOK 1, unit (12)): a pressed word at 14 px (it stood at 12)
+  color: PARCH_100, fontFamily: sans, fontSize: PRESSED_FLOOR, fontWeight: 500,
   letterSpacing: '0.04em', minHeight: isMobile ? 44 : undefined,
 });
 
-const Sep = () => <span aria-hidden="true" style={{ color: SEP }}>|</span>;
+// FIXES 7, i-25: the mark between two links at the links' own 14 px (it stood at the page's 12).
+const Sep = () => <span aria-hidden="true" style={{ color: SEP, fontSize: PRESSED_FLOOR }}>|</span>;
 
 /**
  * ⭐ A PAGE IS A LINK (site defects B, P13, 2026-12-06). The items that open a page were
@@ -198,7 +201,9 @@ export default function LegalRibbonRow({
           <HouseDevice size={20} alt="" />
         </Button>
       )}
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
+      {/* THE FLOORS (FIXES 1, row i-1, with i-60; the census's table, ruled by the chair at 12:59 UTC and its word of 14:20
+          UTC on 2026-12-19, the chrome is one): the two lines at 14 px on every page, size only. */}
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', fontSize: FS['14'] }}>
         <span>{t('footer.copyright', { year: 2026 })}</span>
         <span style={{ fontStyle: 'italic' }}>{t('footer.antiAi')}</span>
       </div>

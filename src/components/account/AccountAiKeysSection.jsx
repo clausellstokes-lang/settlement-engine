@@ -14,14 +14,13 @@
  */
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { useAccountSurveyorGate } from './useAccountSurveyorGate.js';
-import { INK, BODY, MUTED, BORDER, CARD, GOLD, GREEN, RED, AMBER, CARD_ALT, SP, R, FS, sans, serif_, swatch } from '../theme.js';
+import { INK, BODY, MUTED, BORDER, GOLD, GREEN, RED, AMBER, CARD_ALT, SP, R, FS, sans, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import {
   keyPrefixHint, getByokStatus, setByokKey, clearByokKey, verifyByokKey, probeByokKey,
   probeTierLabel, probeTierSentence, getSurveyorSettings, setSurveyorSettings,
 } from '../../lib/surveyorByok.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
 const AiUsageDashboard = lazy(() => import('./AiUsageDashboard.jsx'));
 
@@ -37,14 +36,15 @@ function healthMeta(health) {
     case 'healthy':       return { label: 'Healthy', color: GREEN, bg: 'transparent' };
     case 'out_of_credit': return { label: 'Out of credit', color: AMBER, bg: 'transparent' };
     case 'invalid':       return { label: 'Invalid or expired', color: RED, bg: 'transparent' };
-    case 'rate_limited':  return { label: 'Rate-limited', color: AMBER, bg: 'transparent' };
+    case 'rate_limited':  return { label: 'Too many requests', color: AMBER, bg: 'transparent' };
     case 'down':          return { label: 'Provider unavailable', color: MUTED, bg: CARD_ALT };
     default:              return { label: 'Not verified', color: MUTED, bg: CARD_ALT };
   }
 }
 
-const inputStyle = { padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`, fontSize: FS.sm, fontFamily: sans, color: INK, background: '#fff', width: '100%', boxSizing: 'border-box' };
-const labelStyle = (mobile) => ({ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, marginBottom: 2 });
+const inputStyle = { padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`, fontSize: FS['14'], fontFamily: sans, color: INK, background: '#fff', width: '100%', boxSizing: 'border-box' };
+// THE FLOORS (FIXES 1, row i-6; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the quiet ink to the house's #6B5340, ink only.
+const labelStyle = (_mobile) => ({ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans, marginBottom: 2 });
 // §69.4: the bare form reads the HOST locale, so the same key showed a different
 // date to a de-DE reader than to an en-US one. Explicit, per the Wave-4h pin.
 const fmtDate = (iso) => (iso ? new Date(iso).toLocaleString('en-US') : '–');
@@ -100,7 +100,7 @@ export default function AccountAiKeysSection() {
   const tierLabel = probeTierLabel(statusRow?.probe_tier);
   const probeSentence = health === 'healthy'
     ? probeTierSentence(statusRow)
-    : 'Verify this key first, then the capability check can run.';
+    : 'Verify this key first.';
   const probeMeta = statusRow?.probe_checked_at
     ? `Last checked ${fmtDate(statusRow.probe_checked_at)}${statusRow.probe_model ? ` using ${statusRow.probe_model}` : ''}.`
     : null;
@@ -172,19 +172,18 @@ export default function AccountAiKeysSection() {
     // Inline card matching AccountSection's default tone. The heading is text content,
     // NOT a `title=` prop, so this new section does not grow the shrink-only native
     // title= census (tests/domain/guidanceRegistry.walker.test.js — never-raise ceiling).
-    <div style={{ border: `1px solid ${BORDER}`, overflow: 'hidden', background: CARD }}>
-      <div style={{ padding: `${SP.md}px ${SP.lg}px` }}>
-        <h2 style={{ fontFamily: serif_, fontSize: FS.lg, fontWeight: 600, color: INK, margin: 0 }}>AI provider and keys</h2>
-      </div>
-      <div style={{ padding: `0 ${SP.lg}px ${SP.lg}px` }}>
+    // ACCOUNT SHEET 1: on the paper as every section is (AccountSection.jsx): no box, no ground.
+    <div className="acct-section">
+      <h2 className="acct-section__title">AI provider and keys</h2>
+      <div className="acct-section__body">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg }}>
-        <p style={{ fontSize: FS.sm, color: BODY, margin: 0, lineHeight: 1.5 }}>
-          Add your own provider key, and Surveyor’s AI requests run on your provider account. Your key is stored
-          encrypted and read only on the server. It is not shown again after you save it.
+        <p style={{ fontSize: FS['14'], color: BODY, margin: 0, lineHeight: 1.5 }}>
+          Add your own provider key, and the Surveyor’s tasks run on your provider account. Your key is stored
+          encrypted, read only on the server, and not shown again.
         </p>
 
         {error && (
-          <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch['#FAF8F4'], borderLeft: `3px solid ${swatch.danger}`, fontSize: FS.sm, color: swatch.danger }}>{error}</div>
+          <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px ${SP.sm}px ${SP.md + 3}px`, fontSize: FS['14'], color: swatch.danger }}>{error}</div>
         )}
 
         {/* ── Provider + key + verify ─────────────────────────────────────────── */}
@@ -201,30 +200,30 @@ export default function AccountAiKeysSection() {
             <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap' }}>
               <input
                 type="password" autoComplete="off" spellCheck={false}
-                aria-label="Provider API key"
+                aria-label="Provider key"
                 placeholder="sk-ant-…" value={keyInput}
                 onChange={(e) => setKeyInput(e.target.value)}
                 style={{ ...inputStyle, flex: '1 1 260px' }}
               />
               <Button variant="primary" size="md" disabled={!keyInput.trim() || busy === 'save'} onClick={handleSaveAndVerify}>
-                {busy === 'save' ? 'Saving…' : 'Save & verify'}
+                {busy === 'save' ? 'Saving…' : 'Save and verify'}
               </Button>
             </div>
-            {hint && <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: AMBER, marginTop: 4 }}>{hint}</div>}
+            {hint && <div style={{ fontSize: FS['14'], color: AMBER, marginTop: 4 }}>{hint}</div>}
           </div>
         </div>
 
         {/* ── Key-health status ───────────────────────────────────────────────── */}
         {statusRow?.has_key && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap', padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`, background: CARD_ALT }}>
-            <span style={{ padding: `2px ${SP.sm}px`, borderRadius: R.pill || R.md, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: hm.color, background: hm.bg, border: `1px solid ${hm.color}` }}>{hm.label}</span>
-            <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>Last verified: {fmtDate(statusRow?.last_verified_at)}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap', padding: `${SP.sm + 1}px ${SP.md + 1}px` }}>
+            <span style={{ padding: `2px ${SP.sm}px`, borderRadius: R.pill || R.md, fontSize: FS['14'], fontWeight: 700, color: hm.color, background: hm.bg, border: `1px solid ${hm.color}` }}>{hm.label}</span>
+            <span style={{ fontSize: FS['14'], color: MUTED }}>Last verified: {fmtDate(statusRow?.last_verified_at)}</span>
             <div style={{ marginLeft: 'auto', display: 'flex', gap: SP.sm }}>
               <Button variant="ghost" size="sm" disabled={busy === 'verify'} onClick={handleVerify}>{busy === 'verify' ? 'Verifying…' : 'Verify'}</Button>
               <Button variant="ghost" size="sm" disabled={busy === 'remove'} onClick={handleRemove} style={{ color: RED }}>Remove</Button>
             </div>
             {verify && !verify.ok && verify.message && (
-              <div style={{ flexBasis: '100%', fontSize: chromeFontSize(FS.xs, mobile), color: BODY }}>{verify.message}</div>
+              <div style={{ flexBasis: '100%', fontSize: FS['14'], color: BODY }}>{verify.message}</div>
             )}
           </div>
         )}
@@ -233,25 +232,24 @@ export default function AccountAiKeysSection() {
         {statusRow?.has_key && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap' }}>
-              <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>Model capability</div>
+              <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>Model capability</div>
               {tierLabel && (
-                <span style={{ padding: `2px ${SP.sm}px`, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: GOLD, border: `1px solid ${GOLD}` }}>{tierLabel}</span>
+                <span style={{ padding: `2px ${SP.sm}px`, fontSize: FS['14'], fontWeight: 700, color: GOLD, border: `1px solid ${GOLD}` }}>{tierLabel}</span>
               )}
               <div style={{ marginLeft: 'auto' }}>
                 <Button variant="ghost" size="sm" disabled={busy === 'probe' || health !== 'healthy'} onClick={handleProbe}>
-                  {busy === 'probe' ? 'Checking…' : (tierLabel ? 'Check again' : 'Run the capability check')}
+                  {busy === 'probe' ? 'Checking…' : (tierLabel ? 'Check again' : 'Run the check')}
                 </Button>
               </div>
             </div>
-            <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5 }}>{probeSentence}</div>
-            {probeMeta && <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>{probeMeta}</div>}
+            <div style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>{probeSentence}</div>
+            {probeMeta && <div style={{ fontSize: FS['14'], color: MUTED }}>{probeMeta}</div>}
             {probe && !probe.ok && probe.message && (
-              <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY }}>{probe.message}</div>
+              <div style={{ fontSize: FS['14'], color: BODY }}>{probe.message}</div>
             )}
-            <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5 }}>
-              The check sends three sample requests through your key and grades the answers by the
-              rules the app enforces. It costs no credits. Your provider charges you for the three
-              requests.
+            <div style={{ fontSize: FS['14'], color: MUTED, lineHeight: 1.5 }}>
+              The check sends three sample requests through your key. It costs no credits; your provider
+              charges for the three requests.
             </div>
           </div>
         )}
@@ -259,10 +257,10 @@ export default function AccountAiKeysSection() {
         {/* ── Per-task model choice (from the key's models ∩ adapter set) ──────── */}
         {models.length > 0 ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
-            <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>Model per task</div>
+            <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>Model per task</div>
             {TASK_CLASSES.map((t) => (
               <div key={t.id} style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
-                <div style={{ width: 130, fontSize: FS.sm, color: BODY }}>{t.label}</div>
+                <div style={{ width: 130, fontSize: FS['14'], color: BODY }}>{t.label}</div>
                 <select
                   aria-label={`Model for ${t.label}`}
                   value={modelPrefs[t.id] || ''} disabled={busy === 'model'}
@@ -276,15 +274,15 @@ export default function AccountAiKeysSection() {
                 </select>
               </div>
             ))}
-            <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>Retention is your provider’s data-retention class for that model.</div>
+            <div style={{ fontSize: FS['14'], color: MUTED }}>Retention is your provider’s data-retention class for that model.</div>
           </div>
         ) : hasKey && (
-          <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>Verify your key to choose a model per task from the models it can access.</div>
+          <div style={{ fontSize: FS['14'], color: MUTED }}>Verify your key to choose a model per task.</div>
         )}
 
         {/* ── Usage governors: caps + warn + pause ────────────────────────────── */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
-          <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>Usage caps</div>
+          <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>Usage caps</div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: SP.sm }}>
             {[
               ['daily_token_cap', 'Daily tokens'],
@@ -298,7 +296,7 @@ export default function AccountAiKeysSection() {
                 <input
                   type="number" min="0" inputMode="numeric"
                   aria-label={label}
-                  placeholder={field === 'warn_pct' ? '80' : 'uncapped'}
+                  placeholder={field === 'warn_pct' ? '80' : 'No cap'}
                   value={caps[field]} onChange={(e) => setCaps((c) => ({ ...c, [field]: e.target.value }))}
                   style={inputStyle}
                 />
@@ -310,15 +308,16 @@ export default function AccountAiKeysSection() {
               {busy === 'caps' ? 'Saving…' : 'Save caps'}
             </Button>
             <label htmlFor="ai-pause-toggle" style={{ display: 'inline-flex', alignItems: 'center', gap: SP.sm, cursor: 'pointer' }}>
-              <input id="ai-pause-toggle" aria-label="Pause Surveyor" type="checkbox" checked={paused} disabled={busy === 'pause'} onChange={(e) => handleTogglePause(e.target.checked)} style={{ accentColor: GOLD, width: 18, height: 18 }} />
-              <span style={{ fontSize: FS.sm, color: paused ? RED : BODY, fontWeight: paused ? 700 : 400 }}>
-                {paused ? 'Surveyor is paused' : 'Pause Surveyor'}
+              <input id="ai-pause-toggle" aria-label="Pause the Surveyor" type="checkbox" checked={paused} disabled={busy === 'pause'} onChange={(e) => handleTogglePause(e.target.checked)} style={{ accentColor: GOLD, width: 18, height: 18 }} />
+              <span style={{ fontSize: FS['14'], color: paused ? RED : BODY, fontWeight: paused ? 700 : 400 }}>
+                {paused ? 'The Surveyor is paused' : 'Pause the Surveyor'}
               </span>
             </label>
           </div>
-          <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5 }}>
-            Caps and the pause apply to Surveyor. Over a cap or paused, a Surveyor request is refused
-            before it runs, and nothing is charged. Blank fields mean no cap.
+          {/* THE FLOORS (FIXES 1, row i-6): the quiet ink to the house's #6B5340, ink only. */}
+          <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], lineHeight: 1.5 }}>
+            Over a cap or paused, a Surveyor task is refused before it runs, and nothing is charged. A
+            blank field means no cap.
           </div>
         </div>
 
@@ -329,7 +328,7 @@ export default function AccountAiKeysSection() {
           </Button>
           {showUsage && (
             <div style={{ marginTop: SP.md }}>
-              <Suspense fallback={<div style={{ fontSize: FS.sm, color: BODY }}>Loading usage…</div>}>
+              <Suspense fallback={<div style={{ fontSize: FS['14'], color: BODY }}>Loading usage…</div>}>
                 <AiUsageDashboard provider={PROVIDER} />
               </Suspense>
             </div>

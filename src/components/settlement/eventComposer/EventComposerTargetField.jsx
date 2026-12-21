@@ -45,7 +45,7 @@ export function EventComposerTargetField({
   const mayDraw = customContentMayDraw();
   if (type === 'ADD_INSTITUTION') {
     return (
-      <Field label="Institution" hint={target ? `Adding: ${target}` : 'Pick from the catalog'}>
+      <Field label="Institution" hint={target ? `Adding: ${target}` : 'Pick from the catalogue'}>
         {target && (
           <div style={pickedChipStyle(mobile)}>
             <span>{target}</span>
@@ -57,6 +57,7 @@ export function EventComposerTargetField({
           items={institutionCatalogItems}
           onAdd={(item) => { setTarget(item.name); setAddCategory(item.category || 'civic'); }}
           placeholder="Search institutions..."
+          example="blacksmith"
           categoryFilters={institutionCategories}
           triggerLabel={target ? 'Pick a different institution' : undefined}
         />
@@ -65,7 +66,7 @@ export function EventComposerTargetField({
   }
   if (type === 'APPLY_STRESSOR') {
     return (
-      <Field label="Stressor" hint={target ? `Applying: ${stressorPick?.name || target}` : (mayDraw ? 'Pick from the full catalog (incl. custom)' : 'Pick from the full catalog')}>
+      <Field label="Stressor" hint={target ? `Applying: ${stressorPick?.name || target}` : (mayDraw ? 'Pick from the full catalogue (incl. custom)' : 'Pick from the full catalogue')}>
         {target && (
           <div style={pickedChipStyle(mobile)}>
             <span>{stressorPick?.name || target}</span>
@@ -77,6 +78,7 @@ export function EventComposerTargetField({
           items={stressorPickerItems}
           onAdd={(item) => { setTarget(item.key); setStressorPick(item); }}
           placeholder="Search stressors..."
+          example="famine"
           categoryFilters={mayDraw ? ['Settlement', 'Campaign', 'Custom'] : ['Settlement', 'Campaign']}
           triggerLabel={target ? 'Pick a different stressor' : undefined}
         />

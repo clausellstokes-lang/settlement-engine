@@ -1,0 +1,197 @@
+/**
+ * copy/townPages.js: THE WORDS OF THE ADDING PAGES (TOWN PAGES 1; the town chair's seating message of 2026-12-19, point 10).
+ *
+ * Every sentence the adding pages print that the fit's own words (`copy/townFit.js`) do not already give: the plus mark's
+ * spoken name, the page's top row and heading, what a pick changes before Save, the lines for what a change leaves as it was,
+ * and one line for each code a page can meet. A code is never printed: `refusalLine` and `leftLine` give a line for every
+ * code, with one plain line for a code not named here. DRAFTS until the twenty-third chair passes them.
+ */
+
+/** The page's own words. */
+export const TOWN_PAGE_WORDS = Object.freeze({
+  addInstitution: 'Add an institution',
+  addCrisis: 'Add a crisis',
+  addTrade: 'Add a trade good',
+  // THE ADDING ACTIONS IN THE BOOKMARK (TOWN SECOND 2, R1): one line each, on its own page; the page each opens keeps its heading
+  actInstitution: 'Add institution',
+  actPerson: 'Add NPC',
+  actCrisis: 'Add crisis',
+  actTrade: 'Add trade good',
+  // THE CRISIS PAGE WITH NO CRISIS (TOWN SECOND 2, R2; the owner's words of about 05:37 UTC on 2026-12-20)
+  noCrisis: 'No crisis at present.',
+  exports: 'Exports',
+  imports: 'Imports',
+  atTable: 'At the table:',
+  adding: 'Adding',
+  save: 'Save',
+  saving: 'Saving\u2026',
+  cancel: 'Cancel',
+  add: 'Add',
+  size: 'Size',
+  core: 'Core',
+  coreTitle: 'Always appears at this size.',
+  sizes: 'Sizes',
+  changes: 'What changes',
+  added: 'Added',
+  changed: 'Changed',
+  removed: 'Removed',
+  leftAsItWas: 'Left as it was',
+  leaveTitle: 'Leave this edit?',
+  leaveBody: 'This edit is not saved and will be lost.',
+  keep: 'Keep editing',
+  discard: 'Discard and go back',
+  customContent: 'This settlement holds custom content, so nothing can be added to it here.',
+  // A PERSON'S ONE PAGE (TOWN PAGES 4): the plus and the heading, the sections by name (the card's own labels where it has one)
+  addPerson: 'Add a person',
+  name: 'Name',
+  temperament: 'Temperament',
+  flaw: 'Flaw',
+  goalHead: 'Goal',
+  goalShort: 'This season',
+  goalLong: 'In life',
+  secretHead: 'Secret',
+  presentation: 'Presentation',
+  disposition: 'Disposition',
+  dealing: 'How they deal',
+  hook: 'Hook',
+  tie: 'Tie',
+  standing: 'Standing',
+  title: 'Title',
+  role: 'Role',
+  chooseRole: 'Choose a role',
+  institution: 'Institution',
+  none: 'None',
+  // THE ADDING PAGES' SEARCH FIELDS (TOWN SECOND 2, STEP 2; R5 of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20): the
+  // label printed above, the temporary text with ONE example that typed as it stands finds a row, and the line when none is found
+  findInstitution: 'Search institutions',
+  findTrade: 'Search trade goods',
+  searchInstitutions: 'Search institutions, e.g. blacksmith',
+  searchTrade: 'Search trade goods, e.g. salt',
+  nothingFound: 'Nothing found.',
+  // A NEW PERSON IN THE OWNER'S ORDER (TOWN SECOND 2, STEP 3; the owner's order of 03:18 UTC on 2026-12-20): the name, the
+  // affiliation (a pick, "Unaffiliated" first), the role; the die beside the name speaks the house word with the thing
+  affiliation: 'Affiliation',
+  unaffiliated: 'Unaffiliated',
+  regenerateName: 'Regenerate name',
+  // "What changes" on a person's page (TOWN PAGES 4, the twenty-third chair's (4) of 12:11 UTC): the person and the part, never its words
+  goalShortPart: 'Goal, this season',
+  goalLongPart: 'Goal, in life',
+  regenerate: 'Regenerate', // the die's spoken name begins with the house word (TOWN SECOND 2, STEP 4)
+});
+
+/** The dossier page a part of the record is shown on, by the part's name and the page's own name on the bookmark; a part with
+ * no page a maker can open prints nothing. */
+const PART_PAGE = Object.freeze({
+  economicState: 'Economics',
+  economicViability: 'Outlook',
+  resourceAnalysis: 'Resources',
+  powerStructure: 'Power',
+  'powerStructure.factions': 'Power',
+  conflicts: 'Power',
+  defenseProfile: 'Defence', // BRITISH SPELLING (the owner's word of about 17:00 UTC on 2026-12-19; the twenty-third chair's word of 17:25 UTC)
+  availableServices: 'Services',
+  settlementReason: 'Overview',
+  pressureSentence: 'Overview',
+  prominentRelationship: 'Relationships',
+  structuralViolations: 'Outlook',
+  structuralSuggestions: 'Outlook',
+  stressors: 'Crisis',
+  stress: 'Crisis',
+  history: 'History',
+  institutions: 'Institutions',
+});
+
+/** @param {string} part a part's name @returns {string | null} the page that shows it */
+export function partPage(part) {
+  return PART_PAGE[/** @type {keyof typeof PART_PAGE} */ (part)] || null;
+}
+
+/** The constraint's link: "Edit {its heading}", the quill's form. @param {string} heading */
+export const editPartLine = (heading) => `Edit ${heading}`;
+/** A person's step in "What changes": the person's name and the part's heading. @param {string} name @param {string} part */
+export const personPartLine = (name, part) => `${name}: ${part}`;
+/** A new person in "What changes": the name and the role. @param {string} name @param {string} role */
+export const newPersonLine = (name, role) => `${name}, ${role}`;
+
+/** @param {string} label an export's label @returns {string} */
+export const exportLine = (label) => `Export: ${label}`;
+/** @param {string} label an import's label @returns {string} */
+export const importLine = (label) => `Import: ${label}`;
+
+/**
+ * Where a `left` line of the door goes: a thing that STILL STANDS after the change and now looks odd is said under "Left as
+ * it was", with "still" or "stays"; a line that reports a change names the page it changed under "Changed". `thing` is
+ * already named as the page prints it. The two lines about a Regenerate print nothing (the control is gone).
+ * @param {string} cause @param {string} thing @param {string} town the town's name @param {string} [where] the line's `where`
+ * @returns {null | { changed: string } | { left: string } | { warn: string }}
+ */
+export function leftPlace(cause, thing, town, where = '') {
+  switch (cause) {
+    case 'forge_face_at_regenerate':
+    case 'larger_form_lost_at_regenerate': return null;
+    // a list of services the change left empty (the domain's STATE: "a list of services left empty"): a change of Services
+    case 'service_gone': return { changed: 'Services' };
+    // the seat of government passed to another holder: a change of Power
+    case 'seat_passed': return { changed: 'Power' };
+    case 'power_without_member': return { left: `${thing} still stands, with no members.` };
+    case 'membership_power_gone': return { left: `${thing} is still listed in a power that no longer stands.` };
+    case 'not_taken_in': return { left: `${thing} stays and is not taken in.` };
+    case 'seat_empty': return { left: `The seat of government in ${town} stays empty.` };
+    case 'name_still_stands': return { left: 'Some words still name what was taken in.' };
+    case 'handler_house_gone': return { left: `${thing} is still listed with an institution that is gone.` };
+    case 'face_not_made': return { left: `${thing} still has no person of its own.` };
+    // THE SEAM OF WEIGHT (TOWN PAGES 3): two WARNINGS (the twenty-third chair, 10:33 UTC), printed first, above the lists
+    case 'not_fit': return { warn: `${countWords(Number(where))} institutions are too big for ${town}.` };
+    case 'larger_hold_most': return { warn: `Institutions too big for ${town} hold most of its power.` };
+    default: return { left: 'One more thing stays as it was.' };
+  }
+}
+
+/** A count of institutions in words, from two (the warning is never drawn for one): Two to Nine, then "Ten or more". @param {number} n */
+export const countWords = (n) => (n >= 10 ? 'Ten or more' : ['', '', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] || String(n));
+
+/**
+ * THE LINE FOR A REFUSAL, by its code (the door's, a kind's or the working copy's).
+ * @param {string} code @param {string} town the town's name @param {unknown} [detail] the refusal's detail (a name's longest length)
+ * @returns {string}
+ */
+export function refusalLine(code, town, detail) {
+  switch (code) {
+    // A PERSON (TOWN PAGES 4): the codes of add-person and set-person-attribute
+    case 'unknown_role': return 'This role is not in the Compendium.';
+    case 'name_refused': return 'This name cannot be used. Pick another.';
+    case 'name_taken': return `Someone in ${town} already has this name.`;
+    case 'name_too_long': return `A name can be at most ${typeof detail === 'number' ? detail : 60} characters.`;
+    case 'bad_name': return 'This name has a character that cannot be used.';
+    case 'unknown_person': return `This person is no longer in ${town}.`;
+    case 'not_an_option': return 'This no longer fits. Pick another.';
+    // THE MAKER'S OWN WORDS ((PT), the twenty-third chair's words passed at 17:25 UTC on 2026-12-19)
+    case 'words_too_long': return `This can be at most ${typeof detail === 'number' ? detail : 30} characters.`;
+    case 'words_refused': return 'These words cannot be used. Pick others.';
+    case 'bad_words': return 'This has a character that cannot be used.';
+    case 'no_option': return 'Nothing else fits here.';
+    case 'unknown_attribute':
+    case 'unknown_part':
+    case 'never_offered':
+    case 'engine_worked':
+    case 'not_built': return 'This cannot be changed here.';
+    case 'institution_held': return `${town} already has this institution.`;
+    case 'unknown_institution': return 'This institution is not in the Compendium.';
+    case 'crisis_held': return `${town} already faces this crisis.`;
+    case 'crisis_not_held': return `${town} does not face this crisis.`;
+    case 'unknown_crisis': return 'This crisis is not in the Compendium.';
+    case 'no_seed': return `${town} cannot be changed here.`;
+    case 'good_held': return `${town} already has this trade good.`;
+    case 'good_not_held': return `${town} does not have this trade good.`;
+    case 'bad_good': return 'This trade good is not in the Compendium.';
+    case 'custom_content_held': return TOWN_PAGE_WORDS.customContent;
+    case 'canon_locked': return `${town} is canon and cannot be changed here.`;
+    case 'saved_town_moved': return `${town} was changed somewhere else. Cancel and open it again.`;
+    case 'edit_open': return 'Another edit is open. Save or cancel it first.';
+    case 'no_save':
+    case 'no_settlement': return 'Save this settlement to the Library first.';
+    case 'save_refused':
+    case 'save_failed': return 'Could not save this. Try again.';
+    default: return 'Could not add this. Try again.';
+  }
+}

@@ -26,7 +26,8 @@ const NOTE = 'Holds the title, but the decisions that matter are made elsewhere'
 const born = (tier, i) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier }), null, { seed: `rulers-${tier}-${i}`, customContent: {} });
 const tab = (s) => render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />).container;
 /** Open the governing faction's roster row (one row opens at a time) so its crisis note is on the page. */
-const openGoverning = (s) => fireEvent.click(screen.getByRole('button', { name: `${nameOf(governingFactionOf(s))} details` }));
+// THE SWITCH'S FORM (TABS SWITCH F 1, T-19 point 2 (c)): a roster row is the kit's fold, its summary carrying the old toggle's spoken name
+const openGoverning = (s) => fireEvent.click(document.querySelector(`summary[aria-label="${nameOf(governingFactionOf(s))} details"]`));
 
 beforeAll(async () => { await loadGenerationLawPayloads(); });
 
@@ -47,9 +48,9 @@ describe('"Holds power" is the ruler\'s word alone', () => {
     const contenders = powers.filter((p) => p.role === 'contender');
     expect(contenders.length, 'fixture premise: contenders press the seat').toBeGreaterThan(0);
     const text = tab(s).textContent;
-    expect(text.split('↑ Holds power').length - 1).toBe(1);
+    expect(text.split('Holds power').length - 1).toBe(1); // the rebuilt tab's marker draws no glyph (E-66 point 4)
     expect(text.split('Contests the seat').length - 1).toBe(contenders.length);
-    for (const c of contenders) expect(screen.getByRole('button', { name: new RegExp(`^${c.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} contests the seat`) })).toBeTruthy();
+    for (const c of contenders) expect(screen.getByRole('button', { description: new RegExp(`^${c.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} contests the seat`) })).toBeTruthy(); // the old label, the rebuilt jump's description
   });
 });
 

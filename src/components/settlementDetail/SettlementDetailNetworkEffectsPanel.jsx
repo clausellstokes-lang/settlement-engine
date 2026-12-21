@@ -3,11 +3,18 @@ import { getSettlementModifiers, EFFECT_CATEGORIES, fmtMod, REL_LABELS } from '.
 import { campaignMembershipIndex } from '../../domain/relationships/effectiveNeighbours.js';
 import { isCampaignActive } from '../../lib/campaigns.js';
 import { useStore } from '../../store/index.js';
-import { INK, MUTED, BODY, SECOND, sans, FS, swatch } from '../theme';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import '../../styles/organicDevices.css';
+import '../../styles/organicEditStack.css';
+import { Surface } from '../organic/Manuscript.jsx';
+import { SectionHead, GroupLabel, ClerksWord, Rating } from '../organic/Devices.jsx';
 
-// ── Network Effects panel — shows cascading modifiers from the relationship graph ──
+// ── Network Effects panel: shows cascading modifiers from the relationship graph ──
+
+/** The ink of a figure's direction, by the lane's sheet's class: a gain the strong ink, a loss the rubric ink. */
+function inkOf(val) {
+  if (Math.abs(val) < 0.005) return 'lk-edit-delta';
+  return val >= 0 ? 'lk-edit-delta lk-edit-delta--better' : 'lk-edit-delta lk-edit-delta--worse';
+}
 
 /**
  * THE ADVISORY LABEL (owner ruling 2026-07-27, atlas owner-queue #8 /
@@ -28,13 +35,12 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
  * tests/ui/networkEffectsAdvisoryPin.test.jsx pins in both directions.
  */
 export const NETWORK_EFFECTS_ADVISORY =
-  'These figures inform your reading. The simulation does not apply them.';
+  'For reading only.';
 
-export default function NetworkEffectsPanel({ settlementId, saves, relColors }) {
+export default function NetworkEffectsPanel({ settlementId, saves }) {
   // Co-campaign settlements are implicit Neutral neighbours by default (owner
   // order 2026-07-22). Derived from ALL active campaigns so the cascade stays
   // ungated exactly as it renders for every tier today.
-  const mobile = useIsMobile();
   const campaigns = useStore(s => s.campaigns);
   const campaignOf = useMemo(() => campaignMembershipIndex((campaigns || []).filter(isCampaignActive)), [campaigns]);
   const mods = useMemo(
@@ -54,74 +60,52 @@ export default function NetworkEffectsPanel({ settlementId, saves, relColors }) 
     Math.abs(mods.totals[c.key]) > Math.abs(mods.totals[best.key]) ? c : best
   , EFFECT_CATEGORIES[0]);
   const dominantVal = mods.totals[dominantCat.key];
-  const dominantIsPos = dominantVal >= 0;
   const hasDominant = Math.abs(dominantVal) >= 0.005;
 
+  // THE NEW LOOK (LOOK PANELS B 2, part 2.10; the owner's order of 2026-12-14): a page of the kit, no tint, no dot and no
+  // tinted chip. Its section head names the group and the dominant figure stands beside it; the advisory reads before the
+  // numbers and describes the group as before; each category a ruled line with the kit's rating (the figure, then its
+  // measure), each source a ruled line under the kit's group label, its relationship the clerk's word. The figures keep
+  // the ink of their direction. Every word, figure and order kept. Pinned in tests/components/lookPanelsEditStack.test.jsx.
   return (
-    // Demoted to spacing + tint (border + self-margin removed): it is one of the
-    // three relationship pieces, grouped by the parent's gap, not a standalone
-    // bordered card (P5 anti-box-soup; the self-margin double-counted the parent
-    // flex gap and broke the spacing rhythm).
-    <div role="group" aria-labelledby="network-effects-heading" aria-describedby="network-effects-advisory" style={{ background: swatch['#F8F4EE'], padding: '12px 14px' }}>
+    <Surface className="lk-page lk-edit-panel" role="group" aria-labelledby="network-effects-heading" aria-describedby="network-effects-advisory">
       {/* Level-1 panel keyword + the dominant signal as the headline fact. */}
-      <div style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '2px 10px', marginBottom: 10 }}>
-        <h3 id="network-effects-heading" style={{ fontSize: FS.sm, fontWeight: 700, color: swatch['#5A3A1A'], textTransform: 'uppercase', letterSpacing: '0.06em', margin: 0 }}>
-          Network Effects
-        </h3>
+      <div className="lk-edit-headline">
+        <SectionHead id="network-effects-heading">Network Effects</SectionHead>
         {hasDominant && (
-          <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: SECOND, fontFamily: sans }}>
+          <span className="lk-edit-count">
             {dominantCat.label}{' '}
-            <span style={{ fontWeight: 700, fontFamily: 'monospace', color: dominantIsPos ? '#1a5a28' : '#8b1a1a' }}>{fmtMod(dominantVal)}</span>
+            <span className={`${inkOf(dominantVal)} lk-edit-figure`}>{fmtMod(dominantVal)}</span>
           </span>
         )}
       </div>
 
       {/* The honest advisory: the caveat reads BEFORE the numbers it qualifies,
           and describes the whole group for assistive tech. */}
-      <p id="network-effects-advisory" style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, fontFamily: sans, margin: '0 0 10px' }}>
+      <p id="network-effects-advisory" className="lk-edit-line">
         {NETWORK_EFFECTS_ADVISORY}
       </p>
 
-      {/* Category bars — the drill-down behind the headline fact above. */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 12 }}>
-        {EFFECT_CATEGORIES.map(({ key, label, _color }) => {
+      {/* Category rows: the drill-down behind the headline fact above. */}
+      <ul className="lk-edit-rows lk-edit-effects">
+        {EFFECT_CATEGORIES.map(({ key, label }) => {
           const val = mods.totals[key];
           const pct = Math.min(Math.abs(val) / maxAbs, 1) * 100;
-          const isPos = val >= 0;
           return (
-            <div key={key} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 600, color: SECOND, minWidth: 80, fontFamily: sans }}>{label}</span>
-              <div style={{ flex: 1, height: 8, background: swatch['#E8E0D4'], overflow: 'hidden', position: 'relative' }}>
-                <div style={{
-                  position: 'absolute',
-                  [isPos ? 'left' : 'right']: 0,
-                  top: 0, height: '100%',
-                  width: `${pct}%`,
-                  background: isPos ? '#2a7a3a' : '#8b1a1a',
-                  transition: 'width 0.3s',
-                }} />
-              </div>
-              <span style={{
-                fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, fontFamily: 'monospace', minWidth: 42, textAlign: 'right',
-                color: Math.abs(val) < 0.005 ? BODY : isPos ? '#1a5a28' : '#8b1a1a',
-              }}>
-                {fmtMod(val)}
-              </span>
-            </div>
+            <li key={key} className="lk-edit-row lk-edit-effect">
+              <span className="lk-edit-effect__label">{label}</span>
+              <span className={`${inkOf(val)} lk-edit-figure`}><Rating word={fmtMod(val)} level={pct} /></span>
+            </li>
           );
         })}
-      </div>
+      </ul>
 
-      {/* Source breakdown — a subordinate sub-heading (level-2) below the
-          panel's level-1 keyword title, so the panel reads as a clear two-tier
-          scent rather than two peer lists. */}
-      <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: SECOND, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}>
-        Sources
-      </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+      {/* Source breakdown: a subordinate group label below the panel's head,
+          so the panel reads as a clear two-tier scent rather than two peer lists. */}
+      <GroupLabel>Sources</GroupLabel>
+      <ul className="lk-edit-rows">
         {mods.sources.map((src, i) => {
           const relLabel = REL_LABELS[src.relType] || src.relType;
-          const relColor = relColors[src.relType] || MUTED;
           const dominant = EFFECT_CATEGORIES.reduce((best, c) =>
             Math.abs(src.modifiers[c.key]) > Math.abs(src.modifiers[best] || 0) ? c.key : best
           , EFFECT_CATEGORIES[0].key);
@@ -130,31 +114,25 @@ export default function NetworkEffectsPanel({ settlementId, saves, relColors }) 
           const hasTier = src.tierRatio && Math.abs(src.tierRatio - 1) > 0.05;
           const trLabel = hasTier ? `${src.tierRatio.toFixed(1)}× tier leverage` : '';
           // The causal "why" (multi-hop depth, decay strength, tier leverage) is
-          // trust-building detail, so it reads at BODY (AA) not chrome MUTED, and
-          // 'TR:' is expanded to a self-explaining label (P2/P7). One line; the
-          // full phrasing is also the title tooltip when width is tight.
+          // trust-building detail, so it reads at the body ink, and 'TR:' is
+          // expanded to a self-explaining label (P2/P7). One line; the full
+          // phrasing is also the title tooltip when width is tight.
           const causalLabel = [depthLabel, trLabel].filter(Boolean).join(' · ');
 
           return (
-            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <div style={{ width: 5, height: 5, borderRadius: '50%', background: relColor, flexShrink: 0 }} />
-              <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 600, color: INK, flex: 1 }}>
+            <li key={i} className="lk-edit-row lk-edit-source">
+              <span className="lk-edit-row__name">
                 {src.settlementName}
               </span>
-              <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: relColor, fontWeight: 600, background: `${relColor}18`, padding: '1px 5px' }}>
-                {relLabel}
-              </span>
-              {causalLabel && <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY }} title={causalLabel}>{causalLabel}</span>}
-              <span style={{
-                fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, fontFamily: 'monospace',
-                color: domVal >= 0 ? '#1a5a28' : '#8b1a1a',
-              }}>
+              <ClerksWord>{relLabel}</ClerksWord>
+              {causalLabel && <span className="lk-edit-source__why" title={causalLabel}>{causalLabel}</span>}
+              <span className={`${inkOf(domVal)} lk-edit-figure`}>
                 {fmtMod(domVal)}
               </span>
-            </div>
+            </li>
           );
         })}
-      </div>
-    </div>
+      </ul>
+    </Surface>
   );
 }

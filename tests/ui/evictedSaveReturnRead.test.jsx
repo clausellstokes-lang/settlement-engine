@@ -40,7 +40,7 @@ const SAVE_ID = 'save-read-a';
 const LOCAL_KEY = 'dnd_settlement_saves';
 const ELSEWHERE = 'Renamed On Another Device';
 const REFUSED = {
-  ledger: 'Those entries could not be applied. They remain here for review.',
+  ledger: 'Those entries could not be applied. Try again.',
   bar: 'Nothing was applied. The changes remain here for review.',
 };
 let world;

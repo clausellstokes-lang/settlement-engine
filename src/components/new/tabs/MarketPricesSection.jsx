@@ -101,11 +101,14 @@ export default function MarketPricesSection({ prices }) {
   if (!pricesMoved(prices)) return null;
   return (
     <Section title="Market Prices" collapsible defaultOpen accent={GOLD_DEEP}>
+      {/* ON THE PAPER (CARDS 3, AA-9 point 4; the aside's form, the chair's ruling of 06:56 UTC): the crier's line is the kit's
+          Quotation (organicDevices.css `.lk-quote`: indented italic, no rule at its left); its own size and ink kept. */}
       {prices.highlight && (
-        <p style={{fontSize:proseFontSize(FS.md, mobile),color:swatch.inkMag,lineHeight:1.55,margin:'0 0 10px',fontStyle:'italic',
-          borderLeft:`3px solid ${PRICE_TAG_COLOR[prices.highlight.tag] || GOLD_DEEP}`,paddingLeft:10}}>
-          &ldquo;{prices.highlight.crierLine}&rdquo;
-        </p>
+        <blockquote className="lk-quote" style={{margin:'0 0 10px 2rem'}}>
+          <p style={{fontSize:proseFontSize(FS.md, mobile),color:swatch.inkMag,lineHeight:1.55,margin:0,fontStyle:'italic'}}>
+            &ldquo;{prices.highlight.crierLine}&rdquo;
+          </p>
+        </blockquote>
       )}
       <div style={{display:'grid',gridTemplateColumns:'1fr',gap:10}}>
         {prices.exports.length > 0 && (

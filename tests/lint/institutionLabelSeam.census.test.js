@@ -99,11 +99,13 @@ const ALLOWED_RAW_READS = Object.freeze({
   },
   'src/components/compendium/CatalogTabs.jsx': {
     count: 1,
-    why: 'a React key — an identity, not a word, and it must stay stable when the label changes',
+    why: 'one helper (`nameOf`) for the entry\'s name as an identity: a React key, an anchor and a size lookup, never a printed word, and it must stay stable when the label changes',
   },
-  'src/components/new/tabs/InstitutionsTab.jsx': {
-    count: 2,
-    why: 'the JOIN KEY to the service rows (each row names its house by the raw roster name) and a React key; neither is printed — the card title goes through the seam',
+  // RE-KEYED AT THE TAB'S SWITCH (TABS SWITCH D 1, T-19 point 2 (b)): the join key moved byte for byte from
+  // InstitutionsTab.jsx to its helpers leaf; the React key left with the old stack of cards. 2 -> 1.
+  'src/components/new/tabs/institutionsHelpers.js': {
+    count: 1,
+    why: 'the JOIN KEY to the service rows (each row names its house by the raw roster name), in the Institutions tab\'s helpers; it is not printed, the house title goes through the seam',
   },
   'src/pdf/sections/EconomicsTrade.jsx': {
     count: 1,

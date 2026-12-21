@@ -8,6 +8,10 @@
  */
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+// CURES LOOK 2, unit (29) (the chair's ruling of 04:03 UTC on 2026-12-16): this file needs the War and Faith tabs, so it turns their
+// switches on for its own run (src/config/dossierWorldTabs.js ships both off); nothing else of the file changes.
+vi.mock('../../src/config/dossierWorldTabs.js', async () => (await import('../helpers/worldTabsSwitch.jsx')).SWITCHES_MODULE);
+import { worldTabsHiddenCase } from '../helpers/worldTabsSwitch.jsx';
 vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
 vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
 import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react';
@@ -47,7 +51,7 @@ const STATES = /** @type {Array<[string, Record<string, unknown>]>} */ ([
 
 /** The page's lines and attributes, every group and tab, as one string. @param {Element} container */
 async function walked(container) {
-  const norm = (/** @type {string} */ h) => h.replace(/[:«»]r[0-9a-z]+[:«»]/g, '·id·');
+  const norm = (/** @type {string} */ h) => h.replace(/[:«»]r[0-9a-z]+[:«»]|_r_[0-9a-z]+_/g, '·id·');
   const groups = () => [...container.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
   const subs = () => [...container.querySelectorAll('[aria-label="Dossier tabs"] [role="tab"]')];
   await waitFor(() => expect(groups().length).toBeGreaterThan(0), { timeout: 20000 });
@@ -111,7 +115,10 @@ describe('the steadings, the Economics, Rumors & News and War tabs and their tea
       expect(world, line).toContain(line);
     }
     const trading = await shown(own, STATES[2][1]);
-    expect(empty, 'the live trade flow').not.toContain('Live Trade Flow'); // anchored: empty is asserted to print above, and the next line prints it in a fuller store
-    expect(trading, 'the live trade flow').toContain('Live Trade Flow');
+    expect(empty, 'the live trade flow').not.toContain('Live trade flow'); // anchored: empty is asserted to print above, and the next line prints it in a fuller store
+    expect(trading, 'the live trade flow').toContain('Live trade flow');
   }, 900000);
 });
+
+// CURES LOOK 2, unit (29): with its two switches off, a settlement's page registers neither the War nor the Faith tab.
+test('with the War and Faith switches off, the page registers neither tab (CURES LOOK 2, unit (29))', () => worldTabsHiddenCase());

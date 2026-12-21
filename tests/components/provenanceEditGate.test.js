@@ -42,38 +42,30 @@ function walk(dir) {
 }
 
 describe('ProvenanceBlock is exclusively Edit Dossier chrome', () => {
-  test('SettlementDetail.jsx is the only component that renders it', () => {
+  // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site, EDITOR OUT 1):
+  // old, SettlementDetail.jsx was the one component that rendered it, inside the editMode gate; new, no component renders it.
+  test('no component renders it (the old editor, its one home, left the site)', () => {
     const renderers = walk(COMPONENTS_ROOT)
       .filter(path => renderSite().test(readFileSync(path, 'utf8')));
 
-    expect(renderers).toEqual([DETAIL_PATH]);
+    expect(renderers).toEqual([]);
   });
 
-  test('the single render site sits inside the editMode gate', () => {
+  // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site, EDITOR OUT 1):
+  // old, the single render site sat inside the editMode gate; new, the page has no render site and no editMode gate at all.
+  test('the saved page has no render site and no editMode gate', () => {
     const source = readFileSync(DETAIL_PATH, 'utf8');
 
-    const sites = [...source.matchAll(renderSite())];
-    expect(sites).toHaveLength(1);
-
-    const editOpen = source.indexOf(EDIT_GATE_OPEN);
-    const editClose = source.indexOf(EDIT_GATE_CLOSE, editOpen);
-    expect(editOpen).toBeGreaterThan(-1);
-    expect(editClose).toBeGreaterThan(editOpen);
-
-    const siteIdx = sites[0].index;
-    expect(siteIdx).toBeGreaterThan(editOpen);
-    expect(siteIdx).toBeLessThan(editClose);
+    expect([...source.matchAll(renderSite())]).toHaveLength(0);
+    expect(source.indexOf(EDIT_GATE_OPEN)).toBe(-1);
   });
 
+  // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site, EDITOR OUT 1):
+  // old, the read-only View block (from its gate to the end) held no ProvenanceBlock; new, the whole page holds none.
   test('the read-only View block contains no ProvenanceBlock', () => {
     const source = readFileSync(DETAIL_PATH, 'utf8');
 
-    const readOpen = source.indexOf(READ_GATE_OPEN);
-    expect(readOpen).toBeGreaterThan(-1);
-
-    // The only render site is inside the edit gate, which closes before
-    // the read-only gate opens — so everything from the read gate to EOF
-    // must be ProvenanceBlock-free.
-    expect(source.slice(readOpen)).not.toMatch(renderSite());
+    expect(source.indexOf(READ_GATE_OPEN), 'the read face is the page, unwrapped').toBe(-1);
+    expect(source).not.toMatch(renderSite());
   });
 });

@@ -4,18 +4,17 @@
  * HTML. Opening a detail, not merely visiting this section, marks it read.
  */
 import { useEffect, useMemo, useState } from 'react';
-import { BODY, BORDER, CARD_HDR, GOLD_SOFT, GOLD_TXT, INK, SECOND, SP, FS, swatch } from '../theme.js';
+import { BODY, BORDER, CARD_HDR, GOLD_SOFT, GOLD_TXT, INK, SECOND, SP, FS } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import Pill from '../primitives/Pill.jsx';
 import Section from './AccountSection.jsx';
 import { useOperatorMessages } from './OperatorMessagesProvider.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import GalleryCommentNoticeList from './GalleryCommentNoticeList.jsx';
 
 function formatMessageDate(value) {
-  if (!value) return 'Date unavailable';
+  if (!value) return 'No date';
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return 'Date unavailable';
+  if (Number.isNaN(date.getTime())) return 'No date';
   return new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
 }
 
@@ -30,7 +29,6 @@ function senderRoleLabel(senderRole) {
 }
 
 export default function AccountMessagesSection({ onReply }) {
-  const mobile = useIsMobile();
   const { messages, loading, loadingMore, hasMore, error, refresh, loadMore, markRead } = useOperatorMessages();
   const [selectedId, setSelectedId] = useState(null);
   const selected = useMemo(
@@ -51,9 +49,9 @@ export default function AccountMessagesSection({ onReply }) {
     <Section title="Messages">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
         {error && (
-          <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', color: BODY, fontSize: FS.sm }}>
+          <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', color: BODY, fontSize: FS['14'] }}>
             <span style={{ flex: 1 }}>{error}</span>
-            <Button variant="secondary" size="sm" onClick={refresh}>Retry</Button>
+            <Button variant="secondary" size="sm" onClick={refresh}>Try again</Button>
           </div>
         )}
 
@@ -67,29 +65,29 @@ export default function AccountMessagesSection({ onReply }) {
                 <Pill bg={selected.messageClass === 'announcement' ? GOLD_SOFT : CARD_HDR} color={selected.messageClass === 'announcement' ? GOLD_TXT : BODY}>
                   {classLabel(selected.messageClass)}
                 </Pill>
-                <span style={{ color: BODY, fontSize: chromeFontSize(FS.xs, mobile) }}>{formatMessageDate(selected.createdAt || selected.deliveredAt)}</span>
+                <span style={{ color: BODY, fontSize: FS['14'] }}>{formatMessageDate(selected.createdAt || selected.deliveredAt)}</span>
               </div>
-              <div style={{ color: SECOND, fontSize: chromeFontSize(FS.xs, mobile), marginBottom: SP.xs }}>
+              <div style={{ color: SECOND, fontSize: FS['14'], marginBottom: SP.xs }}>
                 SettlementForge, {senderRoleLabel(selected.senderRole)}
               </div>
               <h3 id={`operator-message-${selected.id}`} style={{ color: INK, fontSize: FS.xl, margin: `0 0 ${SP.md}px` }}>
                 {selected.subject}
               </h3>
-              <div style={{ color: INK, fontSize: FS.md, lineHeight: 1.65, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+              <div style={{ color: INK, fontSize: FS['14'], lineHeight: 1.65, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
                 {selected.body}
               </div>
             </div>
             {selected.kind === 'direct' && (
               <Button variant="primary" size="md" onClick={() => onReply?.(selected)} style={{ alignSelf: 'flex-start' }}>
-                Reply in Customer Support
+                Reply in Support
               </Button>
             )}
           </article>
         ) : loading && messages.length === 0 ? (
-          <div role="status" style={{ color: BODY, fontSize: FS.sm, padding: `${SP.md}px 0` }}>Opening your messages…</div>
+          <div role="status" style={{ color: BODY, fontSize: FS['14'], padding: `${SP.md}px 0` }}>Opening your messages…</div>
         ) : messages.length === 0 && !error ? (
-          <div style={{ color: SECOND, fontSize: FS.sm, lineHeight: 1.5 }}>
-            You have no messages from SettlementForge.
+          <div style={{ color: SECOND, fontSize: FS['14'], lineHeight: 1.5 }}>
+            No messages.
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
@@ -106,8 +104,10 @@ export default function AccountMessagesSection({ onReply }) {
                   onClick={() => openMessage(message)}
                   style={{
                     justifyContent: 'flex-start', textAlign: 'left', whiteSpace: 'normal',
-                    border: `1px solid ${BORDER}`, background: unread ? GOLD_SOFT : swatch.white,
-                    padding: `${SP.md}px`,
+                    // ACCOUNT SHEET 1: a row on the paper under a hairline, no box. (c5) of COMMUNITY REPLIES 1 (the chair's order of
+                    // 11:24 UTC on 2026-12-16): an unread row has no ground of its own; its bold line and "Unread" mark it.
+                    border: 0, borderTop: '1px solid var(--oc-ink-hairline)', background: 'transparent',
+                    padding: `${SP.md}px 0`,
                   }}
                 >
                   <span style={{ display: 'flex', flex: 1, minWidth: 0, flexDirection: 'column', gap: SP.xs }}>
@@ -115,10 +115,10 @@ export default function AccountMessagesSection({ onReply }) {
                       <Pill bg={message.messageClass === 'announcement' ? GOLD_SOFT : CARD_HDR} color={message.messageClass === 'announcement' ? GOLD_TXT : BODY}>
                         {classLabel(message.messageClass)}
                       </Pill>
-                      <span style={{ color: BODY, fontSize: chromeFontSize(FS.xs, mobile) }}>{formatMessageDate(message.createdAt || message.deliveredAt)}</span>
-                      {unread && <span style={{ color: SECOND, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800 }}>Unread</span>}
+                      <span style={{ color: BODY, fontSize: FS['14'] }}>{formatMessageDate(message.createdAt || message.deliveredAt)}</span>
+                      {unread && <span style={{ color: SECOND, fontSize: FS['14'], fontWeight: 800 }}>Unread</span>}
                     </span>
-                    <span style={{ color: INK, fontSize: FS.md, fontWeight: unread ? 800 : 600, overflowWrap: 'anywhere' }}>
+                    <span style={{ color: INK, fontSize: FS['14'], fontWeight: unread ? 800 : 600, overflowWrap: 'anywhere' }}>
                       {message.subject}
                     </span>
                   </span>
@@ -128,11 +128,13 @@ export default function AccountMessagesSection({ onReply }) {
             </div>
             {hasMore && (
               <Button variant="secondary" size="sm" disabled={loading || loadingMore} onClick={loadMore} style={{ alignSelf: 'center' }}>
-                {loadingMore ? 'Loading…' : 'Load more messages'}
+                {loadingMore ? 'Loading…' : 'Show earlier messages'}
               </Button>
             )}
           </div>
         )}
+        {/* COMMUNITY REPLIES 1, R2: the replies to your comments and your @names, under the site's messages */}
+        {!selected && <GalleryCommentNoticeList />}
       </div>
     </Section>
   );

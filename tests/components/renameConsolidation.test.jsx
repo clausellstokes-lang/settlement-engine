@@ -178,8 +178,9 @@ describe('Rename relocation — persistent header card <h1> (read/edit split)', 
     storeState.auth = { tier: 'premium', user: { id: 'u1' } };
     await renderHeaderDetail();
     expect(screen.queryByRole('button', { name: /Edit settlement name/i })).toBeNull();
-    // The name still renders as static header text.
-    expect(screen.getAllByText('Stoneford').length).toBeGreaterThan(0);
+    // The name still renders as static header text (since DRAFT ACTIONS 6 the head strip leaves in edit mode too: the name is the
+    // dossier bar's, which the dossier's lazy part draws, so it is awaited).
+    expect((await screen.findAllByText('Stoneford', {}, { timeout: 15000 })).length).toBeGreaterThan(0);
     expect(queueChange).not.toHaveBeenCalled();
   });
 

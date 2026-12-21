@@ -26,15 +26,17 @@ import '../../styles/wash/wash-roadmap.css';
 import Button from '../primitives/Button.jsx';
 import { orderedRoadmap, ROADMAP_STATUS_LABELS } from '../../data/roadmapLedger.js';
 import {
-  MUTED, GOLD_DEEP, GOLD_BG, GREEN_DEEP, GREEN_BG, BORDER, sans, FS,
+  GOLD_BG, GREEN_DEEP, GREEN_BG, BORDER, sans, FS, swatch,
 } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
+// THE FLOORS (FIXES 1, rows i-45 and i-25; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the
+// words of "Under development" and "Exploring" in the house's #6B5340, which reaches 4.5 to 1 on each ground; ink only.
 const STATUS_STYLE = {
   available: { color: GREEN_DEEP, bg: GREEN_BG },
-  building: { color: GOLD_DEEP, bg: GOLD_BG },
-  exploring: { color: MUTED, bg: 'transparent' },
+  building: { color: swatch['#6B5340'], bg: GOLD_BG },
+  exploring: { color: swatch['#6B5340'], bg: 'transparent' },
 };
 
 function StatusPill({ status }) {
@@ -82,13 +84,7 @@ export default function RoadmapPage({ onNavigate }) {
     <div className="sg">
       <div className="sg-sheet sg-sheet--reading">
         <div className="sg-head">
-          <div className="sg-kicker">Roadmap</div>
-          <h1>Where the world is going</h1>
-          <p className="sg-deck">What is here now, what we are building, and what we are still weighing.</p>
-        </div>
-
-        <div className="sg-prose">
-          <p>What ships, ships when it is ready.</p>
+          <h1>Roadmap</h1>
         </div>
 
         {groups.map(({ status, entries }) => (
@@ -105,7 +101,6 @@ export default function RoadmapPage({ onNavigate }) {
           <Button variant="primary" size="lg" onClick={() => onNavigate && onNavigate('generate')}>
             Forge a settlement
           </Button>
-          <span>The best way to see where this is going is to forge one.</span>
         </div>
       </div>
     </div>

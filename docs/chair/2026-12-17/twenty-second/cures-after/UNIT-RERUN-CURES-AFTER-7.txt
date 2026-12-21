@@ -1,0 +1,519 @@
+CURES AFTER 7: THE UNIT RED TABLE RE-RUN ON THE LANE AT 1607a5e41 (2026-12-18, 20:58 to 21:40 UTC; 212 files of the base table that still exist, one run, the JSON reporter; heavy: a timed case may be load). Per file: the red cases, then each red case title and the first line of its message. Cured since in push 36: authUiShell, staffOnlyRoute, staffRefusalOnwardContract, createFirstOneControl, galleryCommentNotices.
+
+tests/generation.test.js  1
+  - village_riverside_river structure is stable :: Error: Snapshot `snapshot shape > village_riverside_river structure is stable 1` mismatched
+tests/architecture/layerBoundaries.test.js  1
+  - dependency-cycle set equals the checked-in baseline (shrink-only) :: AssertionError: the set of import cycles (strongly-connected components of size > 1) drifted from the allowlist. A new cycle → break it (route the offending imp
+tests/architecture/powerKindNameReads.test.js  1
+  - every file that reads a power's name by a regex or a name table is listed, at its count :: AssertionError: expected [ Array(1) ] to deeply equal []
+tests/build/aiMediaProvenance.test.js  1
+  - every file marked present carries every marker it declares :: AssertionError: a shipped file LOST its AI-provenance marking. Higgsfield section 5.5 forbids removing provenance signals from 2026-08-27 and BytePlus section 2
+tests/build/arrowHeaderAssets.test.js  6
+  - exist at the URLs the geometry names, at their canvas sizes, under their byte ceilings :: AssertionError: public/brand/arrow/arrow-strip.webp bytes: expected 69618 to be 70230 // Object.is equality
+  - are pinned by sha256, so a re-cut forces this whole file to be re-measured :: AssertionError: public/brand/arrow/arrow-strip.webp: expected 'd59e986344b60b9d9497ba18555934091df10…' to be '427f9d98fb9a714c443f074b233ab9ec9cf49…' // Object.
+  - are the cut kit's WebPs byte for byte plus the committed injector's credit, never re-encoded :: AssertionError: public/brand/arrow/arrow-strip.webp: expected [ 'VP8X', 'ALPH', 'VP8 ' ] to deeply equal [ 'VP8X', 'ALPH', 'VP8 ', 'XMP ' ]
+  - CONTROL: the round trip convicts a file whose coded image changed :: AssertionError: expected 'd59e986344b60b9d9497ba18555934091df10…' to be 'e2f7dc00d11a83af2618a553ff013782dcef2…' // Object.is equality
+  - every wood run is plain and maximal :: AssertionError: expected [ …(2) ] to deeply equal []
+  - the logo plate lies between the nock's binding and binding 1, and each word's glow clears its bindings :: AssertionError: expected [ [ 81, 118 ], [ 369, 374 ], …(3) ] to deeply equal [ [ 79, 118 ], [ 368, 407 ], …(2) ]
+tests/build/brandDerivatives.test.js  4
+  - arrow-strip.webp is byte-for-byte the strip the rects were read off :: AssertionError: the painted header was re-cut. Every rect in scripts/derive-brand-marks.mjs was measured on the OLD pixels, so re-measure the seal, the wordmark
+  - the wax disc still sits at the measured centre and radius :: AssertionError: the wax seal moved or changed size under the crop. SEAL in scripts/derive-brand-marks.mjs is stale:
+  - ARM B - every input the derivation reads is the input the record was minted over :: AssertionError: the derivation's inputs moved without a re-mint, so the record no longer certifies anything about what the script would produce today. Re-run th
+  - PLANT: an edited script closure reds ARM B - the drift the byte arm could never see off-platform :: AssertionError: an edited script was treated as the minted script: expected 2 to be 1 // Object.is equality
+tests/build/engineBundleReplay.test.js  3
+  - every golden-corpus config: the committed bundle's settlement JSON equals the in-process pipeline's, byte for  :: AssertionError: 525 of 525 rows differ between supabase/functions/_shared/engineBundle.js and the in-process pipeline. If src/ changed, the bundle is stale: run
+  - the espionage fence's 360-settlement driven corpus: bundle equals in-process byte for byte, and its hash meets :: AssertionError: 360 of 360 fence settlements differ bundle vs in-process: expected [ …(360) ] to deeply equal []
+  - the engine-generate birth: for the three service cases, the bundle's stamped birth equals the in-process birth :: AssertionError: the bundle's birth equals the in-process birth - 3 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have repo
+tests/build/engineServiceCore.test.js  1
+  - the bundle's runGenerationRequest equals the in-process core for the service's request :: AssertionError: the bundle's core answers the in-process core's settlement and step list - 3 of 3 case(s) failed. This is the TRUE count: every case ran. A bare
+tests/build/engineServiceStoreParity.test.js  4
+  - generate: the bundle's birth for the wire body equals the local core on the store's request, stamp included :: AssertionError: 2 of the seeds failed; every seed ran: expected [ …(2) ] to deeply equal []
+  - generate: an account that may customize, with custom content turned off - neither side stamps :: AssertionError: expected '{"name":"Kulubtepec","tier":"hamlet",…' to be '{"name":"Kulubtepec","tier":"hamlet",…' // Object.is equality
+  - derive: the remote re-derivation of a store-born world equals the local one :: AssertionError: expected '{"record":{"name":"Morkås","tier":"to…' to be '{"record":{"name":"Morkås","tier":"to…' // Object.is equality
+  - regenSection: the bundle's passes over the wire body equal the local passes over the store-born world :: AssertionError: expected '{"npcs":[{"id":"npc_barracks","name":…' to be '{"npcs":[{"id":"npc_barracks","name":…' // Object.is equality
+tests/build/landingFixtureFreshness.test.js  2
+  - a fresh derivation reproduces the committed module BYTE FOR BYTE :: AssertionError: THE LANDING PAGE IS SHOWING A TOWN THE ENGINE NO LONGER GENERATES.
+  - the script's own --check arm agrees, and is wired to say how to fix it :: AssertionError: --check reported the fixture stale:
+tests/config/viewPages.test.js  1
+  - the table covers every exact path of the routes table and each param route :: AssertionError: /forge: expected false to be true // Object.is equality
+tests/copy/authMailedLinkNames.test.js  1
+  - every "<kind> link" in the auth copy is one of the three names :: AssertionError: expected [ Array(1) ] to deeply equal []
+tests/copy/wordsBuildC.pins.test.js  1
+  - after-base: site-library-2026-12 :: AssertionError: expected [ …(7) ] to deeply equal [ …(7) ]
+tests/data/dossierStateProseProjection.contract.test.js  4
+  - is not stale against the two authored annexes :: Error: Command failed: node /home/user/settlement-engine/scripts/generate-dossier-state-prose.mjs --check
+  - MUTANT: the sha interlock refuses a census taken over a composer that has since moved :: AssertionError: expected [Function] to not throw an error but 'Error: the wiring census: is STALE ag…' was thrown
+  - ⭐ recomputes every pin from the leaves themselves - a pin is a measurement, not a promise :: AssertionError: expected [ …(5) ] to deeply equal []
+  - MUTANT: a mechanism that moves without its row moving reds naming the mechanism :: AssertionError: expected 3192 to be 3182 // Object.is equality
+tests/data/faceHonorificsHolder.test.js  1
+  - MOVE (every row) seed · name (gender, face): the line does not open on the old word :: AssertionError: MOVE: each holder's line does not open on the old word and prints the line named instead - 1 of 7 case(s) failed. This is the TRUE count: every 
+tests/data/tailHouses3DefenceDeposit.test.js  1
+  - where the record denies the old claim, the house prints the rewording, not the old text :: AssertionError: a house text claims nothing the record denies - 3 of 12 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have repo
+tests/data/tailHouses5ExportsTerrain.test.js  1
+  - where the record denies the old claim, the town prints the rewording, not the old text :: AssertionError: a strategic line or a house text claims nothing the record denies - 3 of 19 case(s) failed. This is the TRUE count: every case ran. A bare seed 
+tests/data/w2FixData3Mine.test.js  1
+  - a hamlet's open-cast mine keeps the surface line (r2r-hamlet-3) :: AssertionError: r2r-hamlet-3 has its mine: expected undefined to be truthy
+tests/edgeFunctions/aiCharterBundle.freshness.test.js  1
+  - the current source tree matches the recorded hash (regenerate via npm run build:edge-shared) :: AssertionError: Bundle is stale. One of these inputs changed since the last bundle:
+tests/edgeFunctions/aiGroundingBundle.freshness.test.js  2
+  - the current source tree matches the recorded hash (regenerate via npm run build:edge-shared) :: AssertionError: Bundle is stale. One of these inputs changed since the last bundle:
+  - buildAiGroundingPayload from the bundle agrees with the source for a fixture :: AssertionError: expected '{"identity":{"id":"sett.bundle","name…' to be '{"identity":{"id":"sett.bundle","name…' // Object.is equality
+tests/edgeFunctions/aiOutputSchemaBundle.freshness.test.js  1
+  - the current source tree matches the recorded hash (regenerate via npm run build:edge-shared) :: AssertionError: Bundle is stale. One of these inputs changed since the last bundle:
+tests/edgeFunctions/edgeSharedBundleReproducibility.test.js  5
+  - the recorded sourceHash equals the builder hash over INDEX content :: AssertionError: aiGroundingBundle.meta.json was built from content that is neither committed nor staged.
+  - the recorded sourceHash equals the builder hash over INDEX content :: AssertionError: aiCharterBundle.meta.json was built from content that is neither committed nor staged.
+  - the recorded sourceHash equals the builder hash over INDEX content :: AssertionError: intentAtlasBundle.meta.json was built from content that is neither committed nor staged.
+  - the recorded sourceHash equals the builder hash over INDEX content :: AssertionError: aiOutputSchemaBundle.meta.json was built from content that is neither committed nor staged.
+  - the recorded sourceHash equals the builder hash over INDEX content :: AssertionError: engineBundle.meta.json was built from content that is neither committed nor staged.
+tests/edgeFunctions/intentAtlasBundle.freshness.test.js  2
+  - the current source tree matches the recorded hash (regenerate via npm run build:edge-shared) :: AssertionError: Bundle is stale. One of these inputs changed since the last bundle:
+  - the bundle carries the same distillate version and the same cells as the source :: AssertionError: expected [ …(96) ] to deeply equal [ …(96) ]
+tests/foundry/foundryWorldModule.test.js  1
+  - still renders the public settlement (not vacuous) :: AssertionError: expected '## Saltmoor Reach\nA realm of **1** s…' to contain 'The River Guild'
+tests/foundry/journalMarksCrisisRows.test.js  1
+  - r2s-under_siege-town-3 Institutions: not "- **Inns**: Lodging for traveling merchants."; prints "- **Inns**: C :: AssertionError: LIVENESS ANCHOR [r2s-under_siege-town-3 Institutions]: the anchor sibling is missing from the collection, so the exclusion assertion below canno
+tests/components/aboutCurrent.test.jsx  1
+  - every sentence appears verbatim in the share panel :: AssertionError: Public dossiers appear in the gallery.: expected false to be true // Object.is equality
+tests/components/bar2ServicesRows.test.jsx  1
+  - SV1 MARKED: each row prints with its house's mark before it :: AssertionError: expected [ …(3) ] to deeply equal []
+tests/components/createFirstOneControl.test.jsx  1
+  - a visitor: no "Designer mode" (who sees the control is as before) :: AssertionError: expected [ 'Forge a settlement', …(4) ] to include 'Forge a town'
+tests/components/createFirstScreen.guards.test.jsx  2
+  - idle :: Error: Snapshot `the old component's markup (the landing's commons fallback) does not move > idle 1` mismatched
+  - with a refusal raised on this surface :: Error: Snapshot `the old component's markup (the landing's commons fallback) does not move > with a refusal raised on this surface 1` mismatched
+tests/components/crisisStoppedRows.test.jsx  2
+  - S5, the keep pairs: a row whose house the input reaches prints unmarked, and a town with no such gap prints no :: AssertionError: expected [ Array(1) ] to deeply equal []
+  - S8, the houses added: each takes its crisis's mark in a census town under that crisis :: AssertionError: expected [ Array(1) ] to deeply equal []
+tests/components/defenseForceCardNoProvenance.test.jsx  1
+  - every force card still prints its force by name :: AssertionError: expected [ …(4) ] to deeply equal []
+tests/components/displayEconShortWords.test.jsx  1
+  - every NOT row: its seed does not print its line (every row runs; each failure names its seed and line) :: AssertionError: every NOT row: the go-short words do not print beside band Secure, and the twin prints - 1 of 3 case(s) failed. This is the TRUE count: every ca
+tests/components/dossierPhoneFloorAllViews.test.jsx  2
+  - every line in every tab clears its floor (prose 14px, chrome 12px) at phone width :: AssertionError: expected 17 to be greater than 100
+  - desktop is untouched - the SAME walk, pinned to DESKTOP_BASELINE :: AssertionError: expected 17 to be greater than 100
+tests/components/forcedHouseNotes.test.jsx  1
+  - THE PICKER prints the note under its help line; the conflict removed, it prints none :: TestingLibraryElementError: Unable to find an element by: [data-testid="institutions-force-help"]
+tests/components/galleryPage.test.jsx  2
+  - renders filterable cards and opens a gallery detail page :: Error: Unable to find an element with the text: Back to the Gallery. This could be because the text is broken up by multiple elements. In this case, you can pro
+  - reports a settlement from the detail view when signed in :: Error: Unable to find an element with the text: Back to the Gallery. This could be because the text is broken up by multiple elements. In this case, you can pro
+tests/components/gatheredAdjudication.test.jsx  1
+  - an empty docket says so and offers a plain close :: TestingLibraryElementError: Found multiple elements with the text: Close
+tests/components/governmentNameTwinPage127.test.jsx  1
+  - dp-city-134: High Temple Council / Ecclesiastical Council :: AssertionError: expected [ …(6) ] to deeply equal []
+tests/components/handlerNotCrossed.test.jsx  2
+  - Uaxachuitz, the view: neither leader handles the other's agents; The Black Circle keeps its "led by"; own peop :: AssertionError: expected [ 'Ek Hau', 'Oc Ixim' ] to deeply equal [ 'Owl Nauat', 'Ek Hau', 'Oc Ixim' ]
+  - Uaxachuitz, the owner's page: no crossed "handled by"; the front reads whole :: AssertionError: LIVENESS ANCHOR [the Black Circle's front names no crossed handler]: the anchor sibling is missing from the collection, so the exclusion asserti
+tests/components/institutionsFabricGroup.test.jsx  1
+  - lists houses only in the houses' stack, and the fabric in its own group headed "The fabric of the settlement", :: AssertionError: expected null to be truthy
+tests/components/launchLock.upsells.test.jsx  1
+  - GalleryDetail: the non-premium "Import (premium)" step is locked, the premium Import is not :: TestingLibraryElementError: Unable to find an element with the text: Import (premium), which matches selector 'button'. This could be because the text is broken
+tests/components/magicMeasuresApart.test.jsx  1
+  - the 300: a line exactly where the two words sit on opposite sides, in the page's own words :: AssertionError: expected 28 to be 29 // Object.is equality
+tests/components/npcAuthoringScope.test.jsx  16
+  - a public dossier denies writers even when editMode and the caller capability are stale :: Error: Unable to find role="button" and name `/Mara/i`
+  - a player view denies writers even when it carries a save id and permissive capability :: Error: Unable to find role="button" and name `/Mara/i`
+  - a saved read-only dossier without current owner scope is fail-closed :: Error: Unable to find role="button" and name `/Mara/i`
+  - an authorized saved owner retains secret, lifecycle, and inspector authoring :: Error: Found multiple elements with the role "button" and name `/Mara/i`
+  - the live draft remains an intentional owner authoring surface :: Error: Found multiple elements with the role "button" and name `/Mara/i`
+  - an anonymous viewer gets the reader surface, no authoring levers :: Error: Unable to find role="button" and name `/Mara/i`
+  - a free tier gets the reader surface, no authoring levers :: Error: Unable to find role="button" and name `/Mara/i`
+  - a viewer with no tier gets the reader surface, no authoring levers :: Error: Unable to find role="button" and name `/Mara/i`
+  - an unentitled tier is denied even with a truthy non-boolean isElevated :: Error: Unable to find role="button" and name `/Mara/i`
+  - premium keeps the Create-flow authoring levers :: Error: Found multiple elements with the role "button" and name `/Mara/i`
+  - founder keeps the Create-flow authoring levers :: Error: Found multiple elements with the role "button" and name `/Mara/i`
+  - an elevated role on a free tier keeps the Create-flow authoring levers :: Error: Found multiple elements with the role "button" and name `/Mara/i`
+  - premium: an authorized saved owner still authors :: Error: Found multiple elements with the role "button" and name `/Mara/i`
+  - founder: an authorized saved owner still authors :: Error: Found multiple elements with the role "button" and name `/Mara/i`
+  - an elevated role on a free tier: an authorized saved owner still authors :: Error: Found multiple elements with the role "button" and name `/Mara/i`
+  - a saved read-only dossier is still fail-closed without owner scope :: Error: Unable to find role="button" and name `/Mara/i`
+tests/components/pageCensus.walker.test.jsx  8
+  - r2r-village-0 :: AssertionError: expected [] to deeply equal [ 'P17' ]
+  - r2s-indebted-village-0 :: AssertionError: expected [ 'NEW2' ] to deeply equal [ 'NEW2', 'P17' ]
+  - r2r-town-0 :: AssertionError: expected [ 'P18' ] to deeply equal [ 'P17', 'P18' ]
+  - r2s-infiltrated-town-0 :: AssertionError: expected [ 'P18' ] to deeply equal [ 'P17', 'P18' ]
+  - r2r-city-0 :: AssertionError: expected [] to deeply equal [ 'P17' ]
+  - r2s-succession_void-city-0 :: AssertionError: expected [ 'P16three', 'P18' ] to deeply equal [ 'P16three', 'P17', 'P18' ]
+  - r2r-metropolis-0 :: AssertionError: expected [] to deeply equal [ 'P17' ]
+  - r2s-insurgency-metropolis-0 :: AssertionError: expected [ 'P18' ] to deeply equal [ 'P17', 'P18' ]
+tests/components/pdfCureIncomeMixServed.test.jsx  2
+  - Cnocleigh, Yekegol, Mahapeth: the stamp reads the page's rows; the owner's own view is as before :: AssertionError: the stamp counts the page's rows - 3 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and sto
+  - THE STANDING ARM: over the corpus, every stamp is the draw on the page's rows, its pool the rows' own :: AssertionError: towns whose rows the veil changes (non-vacuity): expected 1 to be greater than 2
+tests/components/pdfCureLeadingExportRoutes.test.jsx  1
+  - the quick guide: Qaratala, Buyancaravansarai (no export printed), Nahrsaray, Dharmanand :: AssertionError: the guide names the printed first export - 1 of 4 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1
+tests/components/pdfCureRoutes3.test.jsx  1
+  - the players' surface is the one that hands the rail a record: the public band hands the served record, no owne :: AssertionError: expected 'import React, { useState, useRef, use…' to match /\{publicDossier && <Suspense[^\n]*<P…/>
+tests/components/sectionRerollBoundary.test.jsx  1
+  - NPCs: the premium owner holds ↺ Regenerate; the free owner does not :: Error: Unable to find role="button" and name `/↺ Regenerate/`
+tests/components/silentFamilyRenders.test.jsx  1
+  - income silent, and powers silent: every tab renders, with no NaN, no undefined, no bare "%", no "0 percent" :: AssertionError: expected [ Array(1) ] to deeply equal []
+tests/components/staffOnlyRoute.test.jsx  1
+  - it offers NO door - a staff role is not for sale :: AssertionError: expected [ '/forge' ] to deeply equal [ '/create' ]
+tests/components/tailDisplayCivicBatch2.test.jsx  1
+  - the cured chips no longer print, and the pair still does :: AssertionError: expected [ Array(1) ] to deeply equal []
+tests/components/versionDiffView.test.jsx  1
+  - refuses rather than half-renders when an entry carries no payload :: TestingLibraryElementError: Unable to find an element with the text: /nothing to compare/i. This could be because the text is broken up by multiple elements. In
+tests/joins/crisisTripleSync.test.js  1
+  - the twin actions are referenced only by their definitions and the directive consumer :: AssertionError: expected [ …(9) ] to deeply equal [ …(8) ]
+tests/joins/supplyGoods.test.js  1
+  - no file under src imports the table but src/data/supplyRecipes.js and files under src/domain/supply/ :: AssertionError: expected [ 'src/domain/rumors/townRumors.js' ] to deeply equal []
+tests/generators/bar2People2Trade.test.js  2
+  - r2r-hamlet-23: not "Every client Cassius Severus wins is one Egeria …"; its twin prints :: AssertionError: LIVENESS ANCHOR [r2r-hamlet-23: the shared-trade claim; its twin in the same slot]: the anchor sibling is missing from the collection, so the ex
+  - KEEP r2r-hamlet-23: "Cassius Severus and Egeria Calvus will both pres…" still prints :: AssertionError: expected '{"relationships":[{"id":"tie_npc_aleh…' to contain 'Cassius Severus and Egeria Calvus wil…'
+tests/generators/bar3People2Rows.test.js  1
+  - r2s-religious_conversion-village-0: not "Wilhelm Hoffmann owes Roswitha Becker for an old…"; what prints inste :: AssertionError: LIVENESS ANCHOR [r2s-religious_conversion-village-0: the refused claim; the same slot's true text]: the anchor sibling is missing from the colle
+tests/generators/bar3PeopleTies.test.js  2
+  - r2r-hamlet-10: not "Antonia Nero has asked Macer Varro for a vote ag…"; what prints instead :: AssertionError: LIVENESS ANCHOR [r2r-hamlet-10: the refused claim; its twin in the same slot]: the anchor sibling is missing from the collection, so the exclusi
+  - r2r-hamlet-3: not "Guta Müller has fallen on hard times…"; what prints instead :: AssertionError: LIVENESS ANCHOR [r2r-hamlet-3: the refused claim; its twin in the same slot]: the anchor sibling is missing from the collection, so the exclusio
+tests/generators/bar4RecordHouseInput.test.js  2
+  - the detector reads zero in every census town where it fired at c4ac1ef84a :: AssertionError: no house short in the record and answered on the page - 1 of 132 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would 
+  - KEEP: the gap line the record now asks for prints, and the mark has its line :: AssertionError: expected [ Array(1) ] to include 'No camels reach the caravanserai.'
+tests/generators/bar4ScenePresumption.test.js  1
+  - REACHABLE (MU1): every twin of the trades at work prints where its original is drawn and the town's state refu :: AssertionError: expected [ Array(1) ] to deeply equal []
+tests/generators/bar8People.test.js  1
+  - THE POSITIVE: the line is still dealt where the power holds four (r2r-hamlet-8) :: AssertionError: expected false to be true // Object.is equality
+tests/generators/bar8Scenes.test.js  1
+  - bar0-metropolis-calm-rand-29: a prosperous metropolis whose food band is pressured :: AssertionError: expected 'importDependent' to be 'pressured' // Object.is equality
+tests/generators/blocLineSharedPower.test.js  1
+  - B3 (keep): the guard towns still print it, for a pair that shares a power :: AssertionError: the guard towns still print the bloc line, for a pair sharing a power - 1 of 3 case(s) failed. This is the TRUE count: every case ran. A bare se
+tests/generators/conflictRelationsTwin.test.js  1
+  - r2s-monster_pressure-metropolis-0: Grand Merchant Senate ~ Military/Guard names the quarrel and escalates :: AssertionError: anchored: the conflicts hold the pair at HIGH: expected undefined to be truthy
+tests/generators/faultsNeed.test.js  1
+  - the towns: v1 refused and v6 admitted where the list holds a need; the same facts with the list empty, v1 and  :: AssertionError: undefined - 1 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one.
+tests/generators/fenceWordOfMouthTavern.test.js  1
+  - r2r-town-15 (the fence house stands): the row names no house, beside the house's own rows :: AssertionError: expected [ 'Discreet sale' ] to deeply equal [ 'Contraband purchase', …(1) ]
+tests/generators/gapSaysWhichKind.test.js  1
+  - imported: the smelter's iron ore and the city bakers' grain run on imports :: AssertionError: soak1k-5 Bakers (5-15) -> grain: expected [] to deeply equal [ 'imported' ]
+tests/generators/generationForkCensus.test.js  2
+  - A1 - the instrument reaches the generator graph: mints split 4 direct / 106 via fork, no golden moves, 493 dra :: AssertionError: the control row regenerated under both mocks: expected 'ea8d11138546a57ed4237dee0c85a449ac171…' to be '71ea4d5f28843f3a8027fe9ec2e23824d13c5…' /
+  - A4 - both landing triples re-executed: the six varies rows, the sixteen disagreements, and zero differing land :: AssertionError: 
+tests/generators/hookSecretStarving.test.js  1
+  - soak1k-857: a besieged metropolis with fifteen months of stores has no one say people are starving :: AssertionError: expected 'deficit' to be 'importDependent' // Object.is equality
+tests/generators/hookThemeDraws.test.js  1
+  - pin:no-hook-is-lost - the count the DM sees is byte-for-byte what it was :: AssertionError: the corpus NPC-hook total moved - HK-3 must never drop a hook: expected 2123 to be 2144 // Object.is equality
+tests/generators/institutionBudgetPromise.test.js  1
+  - every one of sixty seeds is byte-identical with the density factor forced to 1.0 :: AssertionError: expected [ Array(60) ] to deeply equal []
+tests/generators/nameHeldThroughAssembly.test.js  1
+  - A1 - EM-R4: inert with no pins: the golden corpus and an empty bag leave every byte where it was :: AssertionError: a golden row moved with no pin bag anywhere: expected [ …(41) ] to deeply equal []
+tests/generators/pipelinePinnedChoosers.test.js  2
+  - A1 - the null change: an unpinned run and pins {} leave the golden corpus byte-identical :: AssertionError: the pin consults moved generated output: expected [ …(41) ] to deeply equal []
+  - A6 - the pin bag is never written through, and the uncloned control keeps that honest :: AssertionError: expected 33 to be 32 // Object.is equality
+tests/generators/pipelinePinnedMode.test.js  3
+  - A1 - the null change: no pins and pins {} leave the golden corpus byte-identical :: AssertionError: golden rows moved - version 1 of this packet moved 41 of 41 here: expected [ …(41) ] to deeply equal []
+  - A2 - the lift moves nothing: the golden corpus, the draw count and the one-stream shape :: AssertionError: the lift moved a byte of generated output: expected [ …(41) ] to deeply equal []
+  - A5 - EM-R1b: a supplied transient chooser is still handed back, and the unpinned path is inert :: AssertionError: the golden moved: an unpinned run took a branch this member added: expected [ …(41) ] to deeply equal []
+tests/generators/powerEconomyFreshness.test.js  2
+  - A4 - the golden is unmoved by construction, and a held bag does move it :: AssertionError: the pin-aware guards moved generated output with no pin bag: expected [ …(41) ] to deeply equal []
+  - A5 - no new stream, no new draw, and the later mint disappears :: AssertionError: expected 47 to be 46 // Object.is equality
+tests/generators/powersReadTheRosterP31.test.js  2
+  - r2r-village-43: not "dug clay from land that belongs to someone else…"; prints "Has been selling pots bought i :: AssertionError: LIVENESS ANCHOR [r2r-village-43: the cured line]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot dis
+  - r2r-town-29: not "The Merchant Guilds and the Craft Guilds vote to…"; prints "The Merchant Guilds and the Craf :: AssertionError: LIVENESS ANCHOR [r2r-town-29: the cured line]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distin
+tests/generators/rosterFinalUnderHeldRoster.test.js  1
+  - A1 - inert with no pins: the golden corpus and the coherence tail are byte-unmoved :: AssertionError: a golden row moved with no pin bag anywhere: expected [ …(41) ] to deeply equal []
+tests/generators/tailDefeconCatalogueCommodities.test.js  1
+  - each coast with a Salt works still lists "salt" (every row) :: AssertionError: D34: every coast with a Salt works still lists salt - 3 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have
+tests/generators/tailDefeconExportSide.test.js  1
+  - KEEP (every row): seed exports the good where its house stands :: AssertionError: KEEP: each town exports the good its standing house works - 1 of 11 case(s) failed. This is the TRUE count: every case ran. A bare seed loop wou
+tests/generators/tailDefeconMadeListWhole.test.js  1
+  - each KEEP_A town still lists the good its house makes (every row) :: AssertionError: D30 (a): every KEEP_A town still lists the good, and its house stands - 1 of 3 case(s) failed. This is the TRUE count: every case ran. A bare se
+tests/generators/tailNarrativeRows.test.js  1
+  - the founder and the Origin row agree; the founder that could not be is gone or its row moved (every row) :: AssertionError: the founder and the Origin row agree - 1 of 11 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 an
+tests/generators/tailTies2Batch1.test.js  2
+  - NOT (T6): the reversed mentor ties no longer say the pair backwards; each second tie is written in the first t :: AssertionError: every reversed mentor town writes its second tie in the first tie's order - 2 of 3 case(s) failed. This is the TRUE count: every case ran. A bar
+  - NOT (T6): under one ruler no tie line is about a vote; the tie keeps its kind; KEEP: a ruling body's town stil :: AssertionError: under one ruler no tie line is about a vote and the tie keeps its kind - 1 of 8 case(s) failed. This is the TRUE count: every case ran. A bare s
+tests/generators/tailTies4Batch2.test.js  1
+  - NOT: the line that gave the card an office no longer prints; INSTEAD: the same tie prints the reworded line :: AssertionError: NOT: every old office line is gone and its tie prints the reworded line - 2 of 18 case(s) failed. This is the TRUE count: every case ran. A bare
+tests/generators/tailTiesBatch1.test.js  1
+  - NOT (T2): "repaid in small amounts ever since" never sits beside "has started repaying"; KEEP: the debt line p :: AssertionError: the desc[4] debt tie prints with its sibling second beat, never the started repaying - 1 of 3 case(s) failed. This is the TRUE count: every case
+tests/generators/tensionTemplateDeclaration.test.js  1
+  - eight of the 61: the referee's reader:tension-memory finds nothing on the rendered page :: TypeError: Cannot read properties of undefined (reading 'institution')
+tests/generators/upkeepVocation.test.jsx  1
+  - RED-FIRST, the page: on the Services tab, every house shows each own service the roster offers when the place  :: AssertionError: expected [ …(36) ] to deeply equal []
+tests/generators/x46NpcBand.test.js  1
+  - sixty seeds (ten a tier) generate byte-identically to the dark digests captured at the window tip (2026-11-04) :: AssertionError: v1 worlds this car moved: expected [ 'x46-dark-thorp-000', …(59) ] to deeply equal []
+tests/lib/terrainReaderRouting.test.jsx  2
+  - prints the engine terrain for a contradicting legacy save :: AssertionError: expected 0 to be greater than 0
+  - a fresh save now shows a terrain in the meta line, where the dead first leg showed none :: AssertionError: expected 0 to be greater than 0
+tests/ops/migrationRehearsal.test.js  LOAD: The wave manifest ends at 217, but the repository head is 224. Extend and review the final bounded wave.
+tests/pdf/journalForceNoProvenance.test.js  1
+  - COLLECTED: no Armed forces bullet carries its force's source in brackets; KEEP: the force still prints whole :: AssertionError: KEEP-GUARD: every force still prints its label and description: expected [ [ 'r2r-city-0', …(1) ], …(1) ] to deeply equal []
+tests/pdf/pdfCureChainVenture.test.jsx  1
+  - the three towns: each card names the house with its mark, and no state, no outputs, no export :: AssertionError: each card through an abandoned house names it with its mark, and no state, no outputs, no export - 1 of 3 case(s) failed. This is the TRUE count
+tests/pdf/restoredSubsections.test.js  1
+  - every backed house prints its powers, keyed by the display name the chapter prints :: AssertionError: Coaching inn prints: expected 'Oberwalde  SETTLEMENT DOSSIER  06  In…' to contain 'Coaching inn'
+tests/pdf/tailExportsPdf2Batch2.test.jsx  1
+  - every NOT row: not printed (every row runs; each failure names its id, seed and surface) :: AssertionError: every NOT row: the false line is not printed, and what prints instead does - 1 of 16 case(s) failed. This is the TRUE count: every case ran. A b
+tests/property/dmLayerGoldenIsolation.test.js  1
+  - A7 - THE ISOLATION PROPERTY: a dormant layer is the committed golden on EVERY corpus row, and a one-root layer :: AssertionError: a dormant layer pins nothing, so its re-derivation IS the golden: expected [ …(525) ] to deeply equal []
+tests/property/dossierProseManifest.test.js  3
+  - ⭐⭐ THE DRIFT CORPUS CARRIES FOUR SEEDS, and the tally is derived rather than described :: AssertionError: the DRIFT corpus by seed, cells and towns: expected { 'golden-master-v3': { …(2) }, …(3) } to deeply equal { 'golden-master-v3': { …(2) }, …(3) 
+  - ⭐ THE DRIFT ARM: no row added, no row removed, no row moved :: AssertionError: rows whose composed prose moved: expected [ …(1050) ] to deeply equal []
+  - ⭐ THE MIXED-POOL AUDIENCE ARM: the two faces differ only where a pool is mixed :: AssertionError: positions the DM sees and the player does not, pinned as lawful: expected 213 to be 214 // Object.is equality
+tests/property/editCorpusRatchet.test.js  4
+  - A3 no merged object mixes a taken leaf with a settled leaf outside a declared consistency group :: AssertionError: the instrument is not idle: expected 328 to be 327 // Object.is equality
+  - A4 the town keeps its invariants, the layer channel escalates nothing, and the config channel is named :: AssertionError: expected { E7: 29, E8: 10 } to deeply equal { E7: 29, E8: 9 }
+  - A7 the honesty figures are re-measured and the ride-along has its first population in the chain :: AssertionError: the edits that DO reach a reading: expected [ 692, 329, 2796 ] to deeply equal [ 695, 275, 2179 ]
+  - A8 the family declared instruments hold at this seam :: AssertionError: the scores are WITNESSED, not assumed: expected [ 25, 32 ] to deeply equal [ 26, 32 ]
+tests/property/espionageDormancyFence.test.js  1
+  - THE DRIVEN GOLDEN: 360 settlements at this tip hash to the PRE-COUPLING corpus :: AssertionError: THE DRIVEN CORPUS MOVED. This is a STOP, not a re-record. The constant is re-recorded ONLY inside a NAMED CHARTERED WINDOW, and after the ENGINE
+tests/property/generatorGoldenMaster.test.js  1
+  - every config produces byte-identical output to the golden master :: AssertionError: expected [ …(525) ] to deeply equal []
+tests/property/generatorGoldenMasterLit.test.js  3
+  - manifest exists (the owner's signed capture through the door records it) :: AssertionError: no lit manifest: it is recorded only through the signed door, by the owner's shift record: expected false to be true // Object.is equality
+  - covers the full corpus (no keys added/removed without a manifest update) :: AssertionError: expected [ …(525) ] to deeply equal []
+  - every config, born through birthConfig, produces byte-identical output to the lit golden master :: AssertionError: no lit manifest to compare against: red by name, never a silent pass: expected false to be true // Object.is equality
+tests/property/habitNeutralIdentity.test.js  1
+  - AN IMPORTED CAMPAIGN'S ACTORS HAVE LEARNED NOTHING, and the ledger returns ABSENCE :: AssertionError: expected '/**\n * Source ingest and candidate a…' to contain '[\'worldState\', \'world_state_not_im…'
+tests/property/heraldKnowledgeDeskGolden.test.js  1
+  - THE REFILE MOVES NO CONTENT BYTE, AND EXACTLY THE DECLARED ITEMS CHANGE DESK :: AssertionError: expected '621ad4c6e0882aed1e00c2d2fa487cf963c40…' to be 'a4294c066e34f62ba2dbcb8987a1a5c0c19f4…' // Object.is equality
+tests/scripts/implementationPackets.test.js  1
+  - discharges a row whose subject an authorized ruling removed, and refuses an uncited retirement :: AssertionError: expected { ok: false, errors: [ …(5) ] } to deeply equal { ok: true, errors: [] }
+tests/scripts/provenanceMap.test.js  LOAD: Command failed: git show refs/heads/review-fixes-2026-07-08:docs/PROVENANCE_MAP.tsv
+tests/scripts/soakProseRepetition.test.js  1
+  - sourcePoolOf names the file and symbol a skeleton's words live in (a tab's own copy lives under src/components :: AssertionError: expected undefined to be 'src/components/new/tabs/RumorsTab.jsx' // Object.is equality
+tests/lint/chartProportionCensus.walker.test.js  2
+  - ARM 1b - the census is non-trivial and every row is well-formed :: AssertionError: expected 17 to be greater than or equal to 20
+  - ARM 4 - a derived run comes through a leaf that reads the figure’s own field :: AssertionError: expected 1 to be greater than or equal to 3
+tests/lint/contractTestAntiVacuity.walker.test.js  1
+  - Rule 2 - no exhaustive claim is backed by a local literal in a non-deriving file :: AssertionError: literal-union vacuity:
+tests/lint/domainAnyCastBaseline.test.js  4
+  - no file exceeds its baseline (new files get 0) - fix the types, do not widen :: AssertionError: any-cast debt grew - replace the any/* / ts-ignore with a real type. ⛔ Widening the baseline is not the cure and neither is adding a DECLARED_OV
+  - baseline exactly matches the tree (airtight against any drift mode) :: AssertionError: expected { …(183) } to deeply equal { …(169) }
+  - ⛔ no UNDECLARED file exceeds its baseline (the ledger is the only widening path) :: AssertionError: undeclared overruns:
+  - ⛔ every LIVE declared row is refused against the LIVE register :: AssertionError: a clean-tip --update would still move the committed register: expected { …(181) } to deeply equal { …(167) }
+tests/lint/factLayers.walker.test.js  1
+  - READERS: every file reads exactly its banked LINES (by content, each with its reason), and no file reads outsi :: AssertionError: expected { …(111) } to deeply equal { …(107) }
+tests/lint/guideControls.guard.test.js  1
+  - each word is printed by its file, or stands in the register with its lane :: AssertionError: a word the Guide names that its file does not print: expected [ Array(1) ] to deeply equal []
+tests/lint/ledgerCitationIntegrity.test.js  LOAD: Command failed: git -C /home/user/settlement-engine ls-tree -r --name-only -z refs/heads/review-fixes-2026-07-08 -- docs
+tests/lint/loadingNarrationRatchet.test.js  1
+  - silent fallback={null} boundaries across src/ stay at exactly 36 :: AssertionError: silent-boundary debt fell to 35 - lower NULL_FALLBACK_PIN to lock the win: expected 35 to be 36 // Object.is equality
+tests/lint/mutationCoverageManifest.test.js  1
+  - TOTALITY: every enumerated invariant file has a manifest entry :: AssertionError: 
+tests/lint/negativeAssertionAnchor.walker.test.js  1
+  - no NEW un-anchored negative assertion anywhere in the test corpus :: AssertionError: expected [ …(47) ] to deeply equal []
+tests/lint/netCurrentExtractorAnchor.walker.test.js  1
+  - no NEW unanchored create-or-replace-function regex in tests/ or scripts/ :: AssertionError: expected [ …(3) ] to deeply equal []
+tests/lint/newsHeadlineContract.walker.test.js  LOAD: 
+tests/lint/newsVoiceContract.walker.test.js  LOAD: 
+tests/lint/noClampOnDossierText.walker.test.js  1
+  - ARM 2b - a registry row without a real proof is not a registry row :: AssertionError: expected 1 to be greater than or equal to 2
+tests/lint/observedShapeReaders.walker.test.js  6
+  - the producers ran and the corpus is not empty :: AssertionError: expected { canonEventLogEntries: 1, …(7) } to deeply equal { canonEventLogEntries: 1, …(7) }
+  - SHRINK-ONLY: no file exceeds its frozen ceiling, and no row has vanished :: AssertionError: the live heuristic inventory must exactly match the frozen one. A lawful shrink is `node scripts/check-observed-shape-readers.mjs --write` on a 
+  - THE ERASURE GUARD: no frozen row has vanished from the DETECTOR while its read still stands :: AssertionError: A FROZEN ROW VANISHED FROM THE DETECTOR ITSELF, upstream of every post-filter.
+  - THE LIVE ESTATE INSTANCE: a freshly re-minted baseline has NO drift at all :: AssertionError: an execution INPUT drifted since the mint - lawful, and the shrink-only re-freeze absorbs it: expected [ …(9) ] to deeply equal []
+  - A1/A7: schema-7 filters narrow ordinary noise while explained writers stay banked live :: AssertionError: expected { reads: 2219, identities: 1565, …(3) } to deeply equal { reads: 2197, identities: 1552, …(3) }
+  - the UNREVIEWED-UI cohort is ENFORCED, banked, and exactly its measured size :: AssertionError: expected { files: 54, identities: 135, …(2) } to match object { files: 49, identities: 129, …(1) }
+tests/lint/oneList.walker.test.js  1
+  - THE REGISTER ONLY SHRINKS: no row met more often than counted; every row names its unit; the sum under the cei :: AssertionError: a row is met more often than registered: write the one word: expected [ Array(1) ] to deeply equal []
+tests/lint/partyPlacingLines.walker.test.js  3
+  - every span that names the party is EXEMPT or OWED (a new one reds) :: AssertionError: expected [ Array(1) ] to deeply equal []
+  - the EXEMPT list is exact: each row is still in the tree :: AssertionError: expected [ Array(1) ] to deeply equal []
+  - exact, as a multiset (a span printed twice is listed twice), and never vacuous :: AssertionError: expected [ …(61) ] to deeply equal [ …(61) ]
+tests/lint/presumptionClasses.walker.test.js  2
+  - no NEW undeclared line: every hit is banked (declare the line; the door never banks a new one) :: AssertionError: expected [ …(7) ] to deeply equal []
+  - no stale row: a cured line leaves the register (the close runs `node scripts/presumption-classes-door.mjs --sh :: AssertionError: expected [ …(2) ] to deeply equal []
+tests/lint/proseComposed.walker.test.js  1
+  - ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY :: AssertionError: expected 2326 to be less than or equal to 2103
+tests/lint/proseCorpusBytes.test.js  2
+  - RAW is EXACT: above fails, below demands the row be lowered :: AssertionError: expected [ …(6) ] to deeply equal []
+  - GZIP sits inside the 1 % band around its committed figure :: AssertionError: expected [ …(4) ] to deeply equal []
+tests/lint/proseDrawnAnchors.walker.test.js  1
+  - no NEW file carries a literal state-prose anchor, and no frozen row grows :: AssertionError: A literal state-prose sentence is being used as a test anchor. Compute it instead - `drawnMember` / `variantByVid` / `poolMemberTexts` from test
+tests/lint/proseFamilyContract.walker.test.js  3
+  - A1 reconstructs the exact four-family AO-0 corpus twice from one build :: AssertionError: expected { scalarRows: 37869, …(8) } to deeply equal { scalarRows: 38417, …(8) }
+  - A3 freezes all 58 identities counts bytes digest and movement polarities :: AssertionError: expected [ Array(64) ] to deeply equal [ Array(64) ]
+  - A5 closes twelve pulse-history records and pins overlapping headline aliases :: AssertionError: expected { family: 'pulseHistory', …(3) } to deeply equal { family: 'pulseHistory', …(3) }
+tests/lint/proseWiringCensus.walker.test.js  9
+  - one table, and the join between them is total :: AssertionError: predicates over a field no composer holds: expected 112 to be 108 // Object.is equality
+  - the tiers name the block, the field, the reading function and the COUNT :: AssertionError: held facts with no pool keyed on them: expected 35 to be 33 // Object.is equality
+  - ⭐ NOT ONE RELATION ROW JOINS TWO FIELDS A DESK READS, and that is the car's finding :: AssertionError: the desks read this many distinct field roots: expected 110 to be 108 // Object.is equality
+  - the draft over the SHIPPED endpoints and read paths, with its evidence and its debt :: AssertionError: candidate rows at this tip, docblock withdrawn: expected 28 to be 25 // Object.is equality
+  - ⭐ THE RECORD-SERVICE LISTS ARE THE SHIPPED ROSTER'S OWN WORDS, re-measured here :: AssertionError: ROWS by source standing: expected { LICENSED: 125, OFFICE: 3, …(1) } to deeply equal { LICENSED: 131, OFFICE: 3, …(1) }
+  - the `stateOrgan` column names the rows a captured town can move, and only those :: AssertionError: rows a captured ruling structure can make interested: expected 47 to be 53 // Object.is equality
+  - ⭐ THE DRY READ: both modes, and the one that writes is not among them :: AssertionError: the committed register is current at this tip: expected false to be true // Object.is equality
+  - the committed census is byte-identical to a fresh build, and the stamp is live :: AssertionError: the committed file is current: expected 'stale-stamp' to be '' // Object.is equality
+  - the COMMITTED census carries the column, and it agrees with the module :: AssertionError: and it is the module's own answer: expected { …(93) } to deeply equal { …(97) }
+tests/lint/publicIdentitySingleRender.walker.test.js  1
+  - the census of avatar readers EQUALS the manifest :: AssertionError: A new file reads the avatar pointer. Before adding it to AVATAR_READERS, ask whether it should call publicIdentityOf() instead - a surface that 
+tests/lint/samenessHideable.walker.test.js  1
+  - TOTALITY: every pool-shaped table a draw site reads is reached by corpusPools or on the hand list :: AssertionError: expected { …(2) } to deeply equal { unregistered: [], stale: [] }
+tests/lint/seedLoopTotality.walker.test.js  1
+  - no NEW bare seed loop anywhere in the test corpus :: AssertionError: expected [ …(10) ] to deeply equal []
+tests/lint/siteCoherenceRatchet.test.js  1
+  - C1 - the live row set equals the frozen baseline in both directions :: AssertionError: THE CONTRADICTION INVENTORY MOVED. `added` = new (terrain, siteKind, decisiveToken) identities, a regression until proven otherwise. `grown` = a
+tests/lint/sourceCitationIntegrity.walker.test.js  1
+  - ARM 2 - ONLY-SHRINKS: no NEW past-EOF citation in a live document :: AssertionError: 
+tests/lint/sovereigntyLightingContract.walker.test.js  2
+  - ⛔ THE EACH-FAMILY PARK DEBT ONLY SHRINKS - and the false reformat reds here :: AssertionError: MORE files now park solely because of `each`/`for` than the frozen ceiling allows. This number is not permitted to rise: the cure is a plain par
+  - THE CENSUS IS AN ASSERTION, NOT A SENTENCE - every stated figure is executed :: AssertionError: the estate's file count moved - re-measure, do not re-word: expected 4490 to be 3996 // Object.is equality
+tests/lint/styleLaw.walker.test.js  1
+  - the allow-list holds no dead key: each named en.js key exists and carries its phrase :: AssertionError: src/copy/en.js :: the-engine dead allowances: expected [ …(2) ] to deeply equal []
+tests/lint/styleShorthandLonghand.walker.test.js  1
+  - the walk is live: it parsed the tree and found co-occurrences to judge :: AssertionError: the walk found almost no shorthand/longhand pairs - the shape it looks for changed: expected 108 to be greater than or equal to 186
+tests/lint/terrainReadSingleSource.test.js  1
+  - 'src/components/gallery/GalleryDetail.…' has only its enumerated non-config .terrain receivers :: AssertionError: src/components/gallery/GalleryDetail.jsx grew a raw terrain read on: resourceAnalysis: expected [ 'resourceAnalysis' ] to deeply equal []
+tests/lint/tuningRegister.walker.test.js  6
+  - every measured table has a declared row :: AssertionError: TOTALITY: a tuning table with no declared row is a dial nobody has named, and this population carries no ceiling precisely so that a new one can
+  - the measured tree matches the committed inventory exactly :: AssertionError: the inventory is EXACT, both ways, including digests, leaves and dependents. A tuning value that moved without a refreeze is exactly the event t
+  - no file carries more bare decimals than the inventory banked :: AssertionError: P3 is SHRINK-ONLY with new files at zero. A new bare decimal in the seeded pipeline is an unregistered dial; give it a name and a register row, 
+  - no file carries more unregistered named constants than the inventory banked :: AssertionError: P2 is SHRINK-ONLY with new files at zero.: expected [ …(4) ] to deeply equal []
+  - the six ceilings never rise :: AssertionError: every ceiling here is a banked MEASUREMENT of what the estate already is, so the only movement it permits is downward. Raising one is not a lane
+  - units are all-or-none per table :: AssertionError: a HALF-united table is worse than an un-united one: it reads as enriched while leaving the keys nobody thought about silently unlabelled.: expec
+tests/lint/writerReach.walker.test.js  9
+  - the frozen shapesDigest EQUALS the in-process digest of corpus.shapes - two executions of one builder are one  :: AssertionError: expected '3fc81f1c9b26b737acd6a523be63c834268d2…' to be 'e5a7c99d4477d89fe2c9bc136237078a8f346…' // Object.is equality
+  - the surfaceReach grammar round-trips: parse(format(reach)) equals reach for every LIT identity :: AssertionError: stressTypes on _config is missing from the frozen surfaceReach: expected 'campaign-pdf=N dossier-pdf=N foundry=…' to be 'campaign-pdf=N dossier-
+  - the producers ran and the write population is not empty :: AssertionError: expected 1758 to be 1746 // Object.is equality
+  - every DARK identity is REGISTERED or BANKED - the shrink-only comparison is clean :: AssertionError: a DARK identity nobody rowed or banked is ceiling 0: expected [ 'animal on kinds', …(26) ] to deeply equal []
+  - the banked cohort is exact - a member now LIT or no longer written is stale, never silently spent :: AssertionError: expected 1446 to be 1419 // Object.is equality
+  - THE MUTANT REDS: a synthetic written key on a judged shape with no reader is DARK, unregistered, ceiling 0 :: AssertionError: expected [ …(28) ] to deeply equal [ '__plantedWrittenKey on settlement' ]
+  - THE SWAP MUTANT: a new dark identity at constant count reds with its identity named :: AssertionError: expected 1446 to be 1419 // Object.is equality
+  - THE GROWTH LAW IS EXECUTED: a live-derived register is green and ONE planted dark identity reds :: AssertionError: expected [ 'animal on kinds', …(26) ] to deeply equal []
+  - the lit arm changes no draw: the walker corpus is byte-identical beside the lit one, and the dials are passed  :: AssertionError: expected '3fc81f1c9b26b737acd6a523be63c834268d2…' to be 'e5a7c99d4477d89fe2c9bc136237078a8f346…' // Object.is equality
+tests/domain/bar3Defecon2Lines.test.js  1
+  - NOT C48585: with no timber import the carts and rafts that stopped are gone, and the twin prints :: AssertionError: undefined - 1 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one.
+tests/domain/bar4PeopleKinds.test.js  1
+  - KEEP r2r-village-41: "Wen Tang named Haruka Wang as successor in f…" still prints (the namer heads a power the :: AssertionError: expected '{"relationships":[{"id":"tie_npc_fish…' to contain 'Wen Tang named Haruka Wang as success…'
+tests/domain/birthKindsLaw.test.js  1
+  - arm 1 · THE POSITIVE CONTROL: each control town, read blind (the birth's words struck), marks its house again :: AssertionError: every positive control fires - 1 of 9 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped
+tests/domain/close7Mirror.test.js  2
+  - C dp-village-51: Famine over production adequate reads the critical fare, and the row FEDFARE reads nothing :: AssertionError: dp-village-51: expected 'strained' to be 'adequate' // Object.is equality
+  - C dp-village-51: Dawn Work prints K1; the fare prints neither C7 nor K2 :: AssertionError: C dp-village-51: expected false to be true // Object.is equality
+tests/domain/compendiumSearch.test.js  1
+  - matches tiers, routes and threats on the tiers tab :: AssertionError: expected [ 'Frontier Outpost', …(2) ] to include 'Active Frontier'
+tests/domain/crimeDeniedBesideBackgroundCrime.test.js  2
+  - soak1k-362 made with nothing criminal held (Background crime alone): the Defense tab and the print chapter pri :: TypeError: Cannot read properties of undefined (reading 'institution')
+  - soak1k-1801 (a conversion's patterns): still no denial :: TypeError: Cannot read properties of undefined (reading 'institution')
+tests/domain/crimeDeniedBesidePatterns.test.js  1
+  - soak1k-1801: neither the Defense tab nor the print chapter prints a denial under the conversion's patterns :: TypeError: Cannot read properties of undefined (reading 'institution')
+tests/domain/crisisRenameCascade.test.js  1
+  - the criminal service label is NOT a handle: where it names a house, its own institution is a different house :: AssertionError: anti-vacuity: no criminal service in the sample names a roster house: expected 0 to be greater than 0
+tests/domain/dailyLifeDawn.test.js  1
+  - every place prints a line of its branch's pool whose atoms it holds, its houses live, nameable and said with " :: AssertionError: every born place prints an eligible line of its branch's pool, its houses live and said with "the" - 1 of 19 case(s) failed. This is the TRUE co
+tests/domain/editWorldFactResources.test.js  2
+  - A2 - THE NO-EDIT PATH IS UNMOVED: a dormant re-derivation is byte-identical to the PRE-CHANGE step's own outpu :: AssertionError: a config carrying NO world-fact roster resolves exactly as it did before this change: the mark is absent, the branch is not taken, and not one b
+  - A6 - THE MARK IS NOT THE ECHO: the step's own resolved write-back, handed back in as a generation input, resol :: AssertionError: a replay from the resolved config is byte-identical to the PRE-CHANGE step's own replay: the generator's answer is never mistaken for the DM's w
+tests/domain/faultsBirth.test.js  1
+  - FR21 (3): on a river the fishing grounds a landing proves give fish and no salt; on the sea they give salt :: AssertionError: the six river towns - 6 of 6 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the f
+tests/domain/governmentNameClassifiers127.test.js  1
+  - a file that reads a power's name holds no more short literals of a renamed word than listed :: AssertionError: a NEW renamed-word literal where a name is read: expected [ Array(1) ] to deeply equal []
+tests/domain/intentAtlasSoakDistiller.test.js  1
+  - the documented default run reproduces the committed distillate byte for byte :: AssertionError: expected '{\n  "atlasVersion": "0.2.0",\n  "gen…' to be '{\n  "atlasVersion": "0.2.0",\n  "gen…' // Object.is equality
+tests/domain/mergeLadderHeldKeys.test.js  4
+  - A2 · the escalation census by channel: the layer channel is silent and the config channel EXHAUSTS :: AssertionError: the config channel escalates on both world-fact edits, at the figures measured at this landing: expected [ Array(2) ] to deeply equal [ Array(2)
+  - A3 · the mirror: the two counted rows equal the merged record, and no other character moves :: AssertionError: trials whose conflict citations the post-pass rebuilt: expected 63 to be 62 // Object.is equality
+  - A5 · THE PROMISE: the repairs sub-path is never read and never written by the restatement :: AssertionError: the trials in which no rung fires at all: expected 473 to be 471 // Object.is equality
+  - A6 · where no rung fires the merged record IS the post-pass pipeline, byte for byte :: AssertionError: the quiet trials, which are 471 of 498 once the ladder stops repairing held facts: expected 473 to be 471 // Object.is equality
+tests/domain/powerRenameTensionKeyed.test.js  1
+  - V dp-city-32: "Council of Syndics" renamed "The Ashen Hand": the head's title follows in the tension; back byt :: AssertionError: the corpus tension that prints the head's title: expected -1 to be greater than or equal to 0
+tests/domain/recordMerge.test.js  2
+  - A3 · absent is a value, and nothing is merged by position :: AssertionError: the rows carrying a food collection the two re-derivations can outgrow: expected 49 to be 51 // Object.is equality
+  - A4 · keyed by the declared key: a permuted collection joins by name and the order arm is counted :: AssertionError: the rows whose food collection has two entries to permute: expected 49 to be 51 // Object.is equality
+tests/domain/settlementQuickGuide.test.js  1
+  - names the seat of government in place of "the hall" when the roster has a seat building (X-43, the owner 2026- :: AssertionError: expected 'Norse-inspired, built around the Asse…' to be 'Norse-inspired, built around the Town…' // Object.is equality
+tests/domain/storedTitleHonorific127.test.js  1
+  - no file outside src/generators names `gender` in code more often than listed: a new reader in any shape reds :: AssertionError: a NEW read of gender: expected [ …(10) ] to deeply equal []
+tests/domain/supplyLineWord.test.js  1
+  - the look corpus's sixty births: 275 lines :: AssertionError: expected { 'On a substitute': 39, …(4) } to deeply equal { 'Trade dependent': 189, …(4) }
+tests/domain/tailCrisisBatch2.test.js  1
+  - every KEEP sibling still prints :: AssertionError: a KEEP sibling no longer prints - 1 of 9 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stop
+tests/domain/threatRowsTrueUnderBand.test.js  1
+  - each cell's town: its twin prints and the contradicted sentence does not :: AssertionError: expected 'Walls and professional garrison provi…' to be 'Walls, and a watch to keep them.' // Object.is equality
+tests/domain/tonightOwnGoal.test.js  1
+  - the three lines the reader read are gone, and the cards' own goals print in their place :: AssertionError: expected 'Their public neutrality is a cover. T…' to match /^Mixes ground chalk and bean meal int…/
+tests/domain/townCartographyCalibration.test.js  2
+  - every sampled row reproduces its manifest record exactly :: AssertionError: expected [ …(22) ] to deeply equal []
+  - LIVE: each tier's argmax row re-measures at ZERO stacked buildings, and matches its record :: AssertionError: expected [ …(4) ] to deeply equal []
+tests/domain/worldFactRederive.test.js  1
+  - A7 - THE GOLDENS CANNOT SEE ANY OF IT: both fixtures are byte-identical and a no-layer re-derivation is still  :: AssertionError: the stride is non-empty, or the absence above is vacuous: expected 7 to be +0 // Object.is equality
+tests/store/lifecycleRoundTrip.test.js  2
+  - settlements DB: read columns, writer columns, and no orphaned write (source scan) :: AssertionError: expected [ Array(1) ] to deeply equal []
+  - a clear retires this tab's own draft - and only its own :: AssertionError: expected 'w-ashford\u0000seed-a' to be null
+tests/store/personRenameAiCopyBar.test.js  1
+  - the rows of both corpora: 263 people; probe 21: the 163 goals keyed by id to the person follow in the copy as  :: AssertionError: the 263 (anti-vacuity: both corpora ran): expected 259 to be 263 // Object.is equality
+tests/store/personRenameAiCopyServerBar.test.js  2
+  - (1) every name-reference leaf that named the person names him as the record's card does, where no entity the r :: AssertionError: the 263 (anti-vacuity: both corpora ran): expected 259 to be 263 // Object.is equality
+  - (4) the put-back: the copy the server built comes back byte for byte for 262 of 263; the one is V dp-city-143, :: AssertionError: expected 258 to be 262 // Object.is equality
+tests/store/personRenameHeldForms.test.js  1
+  - C dp-hamlet-8: a person renamed "Petrov" (another man's later mention), then renamed again: Vasili Petrov's la :: AssertionError: the premise: Vasili Petrov's later mention, and Vesna Aleksandrov: expected undefined to be truthy
+tests/ui/SteadingsSection.test.jsx  1
+  - a remnant settlement shows the grade banner: the label and ONE line, the desk's (chair ruling T1-11) :: AssertionError: the banner is the label and one line: expected 1 to be 2 // Object.is equality
+tests/ui/authUiShell.test.jsx  1
+  - renders the wordmark as a crawlable /create anchor that navigates on click :: AssertionError: expected '/forge' to be '/create' // Object.is equality
+tests/ui/dossierWordsHold.test.jsx  1
+  - each (town, tab, audience) prints the characters it printed at the record :: AssertionError: expected [ …(1208) ] to deeply equal []
+tests/ui/evictedSaveRenewalOrder.test.jsx  5
+  - A SAME-ACCOUNT TOKEN RENEWAL REACHING THE STORE BETWEEN THE EVICTION AND ITS SIGN-OUT: the page shows the pers :: AssertionError: what the evicted page shows and says: expected { signedIn: null, banner: false, …(2) } to deeply equal { signedIn: null, banner: true, …(2) }
+  - A SAME-ACCOUNT SIGN-IN EVENT REACHING THE STORE BETWEEN THE EVICTION AND ITS SIGN-OUT: the page shows the pers :: AssertionError: what the evicted page shows and says: expected { signedIn: null, banner: false, …(2) } to deeply equal { signedIn: null, banner: true, …(2) }
+  - the control, the other order (no renewal before the sign-out): the notice shows, and the return gives the save :: AssertionError: what the evicted page shows and says: expected { signedIn: null, banner: false, …(2) } to deeply equal { signedIn: null, banner: true, …(2) }
+  - NOTHING IS GIVEN BACK TO ANYONE BY THAT TOKEN RENEWAL: after it and the sign-out, ANOTHER account signing in g :: AssertionError: expected { signedIn: null, banner: false, …(2) } to deeply equal { signedIn: null, banner: true, …(2) }
+  - NOTHING IS GIVEN BACK TO ANYONE BY THAT SIGN-IN EVENT: after it and the sign-out, ANOTHER account signing in g :: AssertionError: expected { signedIn: null, banner: false, …(2) } to deeply equal { signedIn: null, banner: true, …(2) }
+tests/ui/forgotPasswordFlow.test.jsx  5
+  - reveals "no account" when the email does not exist :: TestingLibraryElementError: Unable to find an element with the placeholder text of: /email address/i
+  - shows the "cannot recover this way" note when the account has no question :: TestingLibraryElementError: Unable to find an element with the placeholder text of: /email address/i
+  - renders the returned question text and mails the link on a correct answer :: TestingLibraryElementError: Unable to find an element with the placeholder text of: /email address/i
+  - shows a calm "did not match" notice and keeps the field on a wrong answer :: TestingLibraryElementError: Unable to find an element with the placeholder text of: /email address/i
+  - disables the verify control and shows back-off copy when rate-limited :: TestingLibraryElementError: Unable to find an element with the placeholder text of: /email address/i
+tests/ui/galleryCommentNotices.test.jsx  1
+  - with no notices, no list and no heading :: Error: Unable to find an element with the text: You have no messages from SettlementForge.. This could be because the text is broken up by multiple elements. In
+tests/ui/galleryCommentsTombstone.test.jsx  1
+  - a signed-in reader can report a comment via the kebab menu :: TestingLibraryElementError: Unable to find an accessible element with the role "button" and name `/comment options/i`
+tests/ui/lookPatternGuard.test.jsx  2
+  - the roads project as the product rules: a hidden house is gone at rest and back under a reveal; a secret only  :: AssertionError: Reveal DM content, marked and unmarked / gallery, unmarked: expected false to be true // Object.is equality
+  - a page decided by playerView alone prints more on the Reveal DM content face only, where the record carries th :: AssertionError: expected [] to deeply equal [ Array(1) ]
+tests/ui/partyLinkView.test.jsx  1
+  - control: the listed dossier page keeps its gallery chrome :: TestingLibraryElementError: Unable to find an element by: [data-testid="vote"]
+tests/ui/peopleRollProves.test.jsx  1
+  - each count at or below the live tab's, and no more sizes of writing :: AssertionError: expected [ …(2) ] to deeply equal []
+tests/ui/powerTabSwitch.test.jsx  3
+  - THE MAKER'S SAVED PAGE: every head has an address and the list links to each :: AssertionError: expected [ 'top', 'power-rulers', …(5) ] to deeply equal [ 'power-rulers', 'power-seat', …(4) ]
+  - THE PLAYER VIEW: every head has an address and the list links to each :: AssertionError: expected [ 'top', 'power-rulers', …(3) ] to deeply equal [ 'power-rulers', 'power-seat', …(2) ]
+  - A SHARED PAGE: every head has an address and the list links to each :: AssertionError: expected [ 'top', 'power-rulers', …(3) ] to deeply equal [ 'power-rulers', 'power-seat', …(2) ]
+tests/ui/safetyReaderBytes.test.jsx  1
+  - each town's every reader surface hashes as pinned :: AssertionError: expected [ …(3300) ] to deeply equal []
+tests/ui/sectionListLive.test.jsx  1
+  - R8 · not printed; and MOUNTED BY NOTHING: no file of the app imports the component but the rail's part, which  :: AssertionError: expected [ 'components/HowToUse.jsx', …(1) ] to deeply equal [ Array(1) ]
+tests/ui/staffRefusalOnwardContract.test.jsx  1
+  - it ends in one link onward, to Create, in the words the product prints :: AssertionError: expected '/forge' to be '/create' // Object.is equality
+tests/ui/verbLineTarget.test.js  1
+  - no other sheet of the product sets a verb's height or target :: AssertionError: src/styles/organicChrome.css: expected [ [ …(2) ] ] to deeply equal []
+tests/components/primitives/editorHalo.test.jsx  2
+  - A2a the phone sheet is byte-identical for the gallery consumer, closed and opened, when the prop is absent :: AssertionError: expected '<button type="button" class="oc-m-pre…' to be '<button type="button" class="oc-m-pre…' // Object.is equality
+  - A2b the phone sheet is byte-identical for the library consumer, closed and opened, when the prop is absent :: AssertionError: expected '<button type="button" class="oc-m-pre…' to be '<button type="button" class="oc-m-pre…' // Object.is equality
+tests/generators/power/bar2PeoplePowers.test.js  3
+  - r2r-hamlet-3: not "Sells ore by the cart; hires workers by the week…"; "Sells ore by the cart, from what the w :: AssertionError: LIVENESS ANCHOR [r2r-hamlet-3: the refused line; what prints in its place]: the anchor sibling is missing from the collection, so the exclusion 
+  - r2r-hamlet-8: not "Has been sending miners into a gallery they know…"; "Has sent miners into a gallery they kn :: AssertionError: LIVENESS ANCHOR [r2r-hamlet-8: the refused line; what prints in its place]: the anchor sibling is missing from the collection, so the exclusion 
+  - KEEP r2r-city-41: "Carters are waiting at the post because two sets…" still prints :: AssertionError: expected '{"hall":"The seat is not in criminal …' to contain 'Carters are waiting at the post becau…'
+tests/generators/people/boundCardLines.test.js  1
+  - every bound card line of the births reads its card's own reflexive; all twelve rows met; a rare row is still k :: AssertionError: expected [ +0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11 ] to deeply equal [ +0, 1, 2, 3, 4, 5, 6, 7, 8, 9, …(2) ]
+tests/generators/people/goalSentencesOnceInTown.test.js  7
+  - (p) hamlet: every sentence printed twice is held by an 'exhausted' card, and the count is at most 0 :: AssertionError: (u) hamlet, under law 1, the reference's own law: only repeats and refused cards move (0 holdings moved): expected [ …(6) ] to deeply equal []
+  - (p) village: every sentence printed twice is held by an 'exhausted' card, and the count is at most 0 :: AssertionError: (u) village, under law 1, the reference's own law: only repeats and refused cards move (0 holdings moved): expected [ …(13) ] to deeply equal []
+  - (p) town: every sentence printed twice is held by an 'exhausted' card, and the count is at most 0 :: AssertionError: (u) town, under law 1, the reference's own law: only repeats and refused cards move (0 holdings moved): expected [ …(15) ] to deeply equal []
+  - (p) city: every sentence printed twice is held by an 'exhausted' card, and the count is at most 1 :: AssertionError: (u) city, under law 1, the reference's own law: only repeats and refused cards move (54 holdings moved): expected [ …(20) ] to deeply equal []
+  - (p) metropolis: every sentence printed twice is held by an 'exhausted' card, and the count is at most 2 :: AssertionError: (u) metropolis, under law 1, the reference's own law: only repeats and refused cards move (186 holdings moved): expected [ …(20) ] to deeply equ
+  - (u) over the six sizes: read on at least 264 of the 300 towns, at most 20 set aside on a withholding land, and :: AssertionError: (u) towns read (set aside: hxd-hamlet-22 (desert), hxd-village-21 (desert), hxd-village-33 (desert), hxd-village-43 (desert), hxd-village-49 (de
+  - (u) D-4's set-aside bites (the U-ARM ruling's planted cases, on the towns just born) :: AssertionError: (iii) seventeen: expected '(u) read on 201 towns, under 264 | 9 …' to match /17 towns set aside by D-4's pass/
+tests/generators/people/handlerPoolAdmits.test.js  1
+  - the re-deals, by name: each network is handled by its own people :: AssertionError: expected { Object (Zac Chel, Akna Tzuc, ...) } to deeply equal { Object (Zac Chel, Iztli Cohuoh, ...) }
+tests/generators/people/holderTitleForms.test.js  1
+  - MOVE: the face never prints as the title, the role or a row end of a holder of the other sex :: AssertionError: expected [ Array(1) ] to deeply equal []
+tests/generators/people/mintedLordKeepsLines.test.js  1
+  - the review's six true house lines are on their cards again :: AssertionError: expected [ …(2) ] to deeply equal []
+tests/generators/people/npcConstraintPools.test.js  1
+  - a printed wording is admitted, of its house's kind, past its gates, and on its own category :: AssertionError: expected [ Array(1) ] to deeply equal []
+tests/generators/people/representatives.test.js  1
+  - one card per face house, zero duplicates, the seat always faced, the envelope: the soak 1,000's first 200 :: AssertionError: village min house faces: expected 2 to be greater than or equal to 3
+tests/generators/people/seatKeeperContender.test.js  1
+  - the contender keeps its people: the keeper of rvf-succession_void-town-63 stays a member of Landed Gentry and  :: AssertionError: expected 'the wharfinger' to be 'the mine captain' // Object.is equality
+tests/generators/people/titleLinesClaimTheTrade.test.js  1
+  - r2s-indebted-hamlet-2: not "Waters the milk before it goes to market and has…"; the same card prints the hedge :: AssertionError: LIVENESS ANCHOR [r2s-indebted-hamlet-2: the refused line; the same card prints the hedge]: the anchor sibling is missing from the collection, so
+tests/lib/instantWorld/mundaneRealmAcceptance.test.js  1
+  - the recorded census figures are the ones the harness actually produces :: AssertionError: THE RECORDED TWIN-CENSUS HAS DRIFTED FROM THE HARNESS.
+tests/domain/display/tensionCause.test.js  1
+  - each is reborn with payCut on the owner record, and its crime_wave sentence is the same on plain toPublicSafe :: AssertionError: r2s-recently_betrayed-city-1: expected false to be true // Object.is equality
+tests/domain/summary/inlandScopePhrases.test.js  1
+  - the identity sentence carries it too, and the seat takes its real name :: AssertionError: expected 'Norse-inspired, built around the Grea…' to be 'Norse-inspired, built around the Pala…' // Object.is equality
+tests/domain/voices/voicePlan.test.js  1
+  - a line marked, at the LINE, with a card word its house does not hold is refused there; the whole group marked, :: AssertionError: every case (the true count: each ran): expected [ Array(1) ] to deeply equal []

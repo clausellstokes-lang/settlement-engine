@@ -17,9 +17,11 @@
  */
 import React, { useState } from 'react';
 import { describe, it, expect, afterEach, beforeAll, beforeEach, vi } from 'vitest';
-import { render, cleanup, screen, fireEvent, act, within } from '@testing-library/react';
+import { render, cleanup, screen, fireEvent, act, within, waitFor } from '@testing-library/react';
 
 vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
+// TOWN SECOND 4, STEP 6: section 7's Save writes through the town's working copy; the row's write is held here, never sent
+vi.mock('../../src/store/campaignSliceShared.js', async (importOriginal) => ({ ...(await importOriginal()), persistSaveUpdate: async () => true }));
 
 import InstitutionsTab, { InstitutionCard, houseStatus, institutionDescription, institutionsWithServices } from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
@@ -30,6 +32,10 @@ import { entityAnchor, entityIdFor, serviceEntityOf } from '../../src/domain/dos
 import { deriveFactionSupport } from '../../src/domain/dossier/powerSupport.js';
 import { INSTITUTION_IDENTITY } from '../../src/domain/display/institutionVocabulary.js';
 import { useStore } from '../../src/store/index.js';
+import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
+import DossierRail from '../../src/components/organic/DossierRail.jsx';
+import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
+import { TownPagesOpen } from '../../src/components/townPages/townPagesOpen.js';
 
 const GRAIN = { name: 'Grain sale', desc: 'Sacks by the stone, honest weight.', institution: 'Granary' };
 const ROOTS = { name: 'Root storage', desc: 'A dry shelf for the winter.', institution: 'Communal root cellar' };
@@ -98,7 +104,7 @@ describe('2. the subtitle is a row of doors', () => {
     const granary = [...container.querySelectorAll('[data-testid="institution-card"]')].find((c) => c.textContent.includes('Granary'));
     const doors = within(granary.querySelector('[data-testid="institution-services"]')).getAllByRole('button', { name: /^Go to / });
     expect(doors.map((d) => d.textContent)).toEqual(['Grain sale']);
-    expect(granary.querySelectorAll('[data-testid="institution-service"]').length).toBe(1);
+    expect(granary.querySelectorAll('[data-testid="institution-services"] .lk-houses-name').length).toBe(1); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): a door is the roll's name wrapper
     // the inverse, not a copy: the row's own sentence is NOT on this page (anchored on the name)
     expect(container.textContent).toContain('Grain sale');
     expect(container.textContent).not.toContain('Sacks by the stone'); // anchored: the row name is asserted present one line above
@@ -149,17 +155,20 @@ describe('3. a door opens the Services tab on the row', () => {
 describe('4. a folded category opens for its focused row', () => {
   it('fold "Lodging", focus its row, and the row is back', () => {
     const { container } = render(<ServicesTab services={SETTLEMENT.availableServices} settlement={SETTLEMENT} narrativeNote={null} />);
+    // T-19 (TABS SWITCH B 1): re-aimed at the switch to the tab's own fold, a <details> whose rows stay in the page's text
+    // when it is folded; "the row is back" reads as its category open. The reader folds by the fold's own head.
+    // RE-AIMED BY CURES AFTER 12 (C7, Z-15 point 5): a category is a section that does not fold, so the reader cannot fold it;
+    // its row stands at first paint and stands after a focus of its own row or of another's (OLD: folded by its head, reopened
+    // by its row's focus, left folded by an unrelated focus).
+    const fold = () => [...container.querySelectorAll('.lk-secfold')].find((d) => /^Lodging/.test(d.querySelector(':scope > .lk-secfold__summary')?.textContent || ''));
     expect(container.textContent).toContain('A bed above the taproom.');
-    const toggle = screen.getByRole('button', { name: /^Lodging/ });
-    fireEvent.click(toggle);
-    expect(container.textContent).not.toContain('A bed above the taproom.'); // anchored: the same row text is asserted present after a focus in this test
+    expect(fold(), 'anchored: the Lodging section stands').toBeTruthy();
+    expect(fold().tagName, 'the category is no disclosure').not.toBe('DETAILS');
+    expect(fold().textContent).toContain('A bed above the taproom.');
     act(() => { useStore.getState().focusEntity(entityIdFor('service', serviceEntityOf(LODGING))); });
-    expect(container.textContent).toContain('A bed above the taproom.');
-    // an unrelated focus does not reopen a category the reader folded (anchored on the reopen above)
-    fireEvent.click(screen.getByRole('button', { name: /^Lodging/ }));
-    expect(container.textContent).not.toContain('A bed above the taproom.'); // anchored: the same row text is asserted present after a focus in this test
+    expect(fold().textContent).toContain('A bed above the taproom.');
     act(() => { useStore.getState().focusEntity(entityIdFor('service', serviceEntityOf(GRAIN))); });
-    expect(container.textContent).not.toContain('A bed above the taproom.'); // anchored: the same row text is asserted present after a focus in this test
+    expect(fold().textContent).toContain('A bed above the taproom.');
   });
 });
 
@@ -197,7 +206,7 @@ describe('6. the Backs line (X-40): who the house contributes to, each a door to
     );
     const cards = [...container.querySelectorAll('[data-testid="institution-card"]')];
     const granary = cards.find((c) => c.textContent.includes('Granary'));
-    const backs = granary.querySelector('[data-testid="institution-backs"]');
+    const backs = granary.querySelector('[data-testid="institution-backs"]').closest('.lk-entry__line'); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the roll's run-in line, its label beside its names
     expect(backs.textContent).toContain('Backs');
     expect(backs.textContent).toContain('Merchant Council');
     // under the description, above the doors
@@ -212,6 +221,10 @@ describe('6. the Backs line (X-40): who the house contributes to, each a door to
 });
 
 describe('7. the backs editor (X-45): the DM adds, removes or changes who a house backs', () => {
+  // RE-AIMED (TOWN SECOND 4, STEP 6; the chair's ruling of 11:01 UTC on 2026-12-20, point 2): the Backs line is armed by today's
+  // Edit mode (the kit's `editing`) on the maker's own page, where the town's door stands, with `canAuthor` as before; its quill
+  // opens the house's page (TownBacksPage.jsx), whose toggles are steps through the one door (`set-backs`) and whose Save and
+  // Cancel are the bookmark's. Every assertion below stands; each is read where the change now lands (the saved row).
   // The same town with a seat: the granary is raised by the Merchant Council (the exact mark),
   // the root cellar is a civic store (the catalogue), the mill is a stranger with nothing of its
   // own (the default), so every house backs a power.
@@ -222,15 +235,40 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
       { faction: 'Town Council', category: 'government', power: 40, isGoverning: true },
     ] },
   });
-  /** The tab as the dossier mounts it: on the store's own settlement, so an edit re-renders it. */
-  function Live({ canAuthor = true }) {
-    const settlement = useStore((s) => s.settlement);
-    return <InstitutionsTab settlement={settlement} canAuthor={canAuthor} />;
+  /** The tab as the dossier mounts it on the maker's own page: the saved row's town, the kit, the town's door, the bookmark. */
+  function Live({ canAuthor = true, editing = true }) {
+    const settlement = useStore((s) => s.savedSettlements?.[0]?.settlement || null);
+    const [page, setPage] = useState(null);
+    const door = React.useMemo(() => ({ saveId: 's1', open: setPage }), []);
+    const kit = { ...INERT_KIT, owner: true, editing };
+    return (
+      <EditKitContext.Provider value={kit}><TownPagesOpen.Provider value={door}>
+        <DossierRail name="Institutions" settlement={settlement}>
+          {page ? <TownAddingPage kind={page} saveId="s1" onClose={() => setPage(null)} /> : <InstitutionsTab settlement={settlement} canAuthor={canAuthor} />}
+        </DossierRail>
+      </TownPagesOpen.Provider></EditKitContext.Provider>
+    );
   }
-  const cardOf = (container, name) => [...container.querySelectorAll('[data-testid="institution-card"]')].find((c) => c.textContent.includes(name));
+  // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): a house is its entry with the editor the roll opens beneath it
+  const cardOf = (container, name) => [...container.querySelectorAll('[data-testid="institution-card"]')].find((c) => c.textContent.includes(name))?.closest('.lk-houses-at');
   const lineOf = (container, name) => cardOf(container, name).querySelector('[data-testid="institution-backs"]');
-  beforeEach(() => { act(() => { useStore.setState({ settlement: RULED(), editMode: true }); }); });
-  afterEach(() => { act(() => { useStore.setState({ settlement: null, editMode: false }); }); });
+  const pageOf = (container) => container.querySelector('[data-town-page="backs"]');
+  const saved = () => useStore.getState().savedSettlements[0].settlement;
+  const rail = (container, words) => [...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === words);
+  const stepTaken = (n) => waitFor(() => expect(useStore.getState().townEdit?.steps?.length).toBe(n));
+  const saveAndWait = async (container) => { fireEvent.click(rail(container, 'Save')); await waitFor(() => expect(pageOf(container)).toBeNull()); };
+  beforeEach(() => {
+    act(() => {
+      const settlement = RULED();
+      useStore.setState({ settlement, activeSaveId: 's1', townEdit: null,
+        savedSettlements: [{ id: 's1', name: settlement.name, timestamp: '2026-12-20T00:00:00.000Z', settlement }],
+        updateSavedSettlement: (id, partial) => {
+          useStore.setState((st) => ({ savedSettlements: st.savedSettlements.map((r) => (String(r.id) === String(id) ? { ...r, ...partial } : r)) }));
+          return { ok: true };
+        } });
+    });
+  });
+  afterEach(() => { act(() => { useStore.setState({ settlement: null, savedSettlements: [], activeSaveId: null, townEdit: null }); }); });
 
   it('every house backs a power: the mill, with nothing of its own, answers to the seat; no edit affordance without authoring rights', () => {
     const { container } = render(<Live canAuthor={false} />);
@@ -240,52 +278,59 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
     expect(within(cardOf(container, 'Granary')).queryByRole('button', { name: /Edit who/ })).toBeNull();
   });
 
-  it('a viewer who may author, in edit mode, toggles the roster; the house keeps the DM word as one line and wears the mark', () => {
+  it('a viewer who may author, in edit mode, toggles the roster; the house keeps the DM word as one line and wears the mark', async () => {
     const { container } = render(<Live />);
-    fireEvent.click(within(cardOf(container, 'Granary')).getByRole('button', { name: 'Edit who Granary backs' }));
-    const editor = cardOf(container, 'Granary').querySelector('[data-testid="institution-backs-editor"]');
-    // the editor's hint names what the DM's choice does, without the machinery (SW-9; audit row InstitutionsTab:221)
-    expect(editor.textContent).toContain('Who this house stands behind. Your choice replaces the original.');
-    expect(editor.textContent).not.toMatch(/the engine derived/); // anchored: the hint is asserted present on the line above
+    const quill = within(cardOf(container, 'Granary')).getByRole('button', { name: 'Edit who Granary backs' });
+    expect(quill.querySelector('[data-mark="quill"]'), 'the old verb is the kit\'s quill now').toBeTruthy();
+    fireEvent.click(quill);
+    const editor = pageOf(container);
+    // RE-AIMED (the chair's ruling of 11:01 UTC, point 2 (c)): the hint line goes; the page is headed by the house, its powers under "Backs"
+    expect(editor.textContent).toContain('Backs');
+    expect(editor.textContent).not.toContain('Who this institution stands behind'); // anchored: the page's "Backs" is asserted present on the line above
+    expect(editor.textContent).not.toMatch(/the engine derived/);
     // the chips are the roster, the derived backer already pressed
     expect(within(editor).getByRole('button', { name: 'Merchant Council' }).getAttribute('aria-pressed')).toBe('true');
     expect(within(editor).getByRole('button', { name: 'Town Council' }).getAttribute('aria-pressed')).toBe('false');
     fireEvent.click(within(editor).getByRole('button', { name: 'Town Council' }));
-    fireEvent.click(within(editor).getByRole('button', { name: 'Done editing who Granary backs' }));
-    const house = useStore.getState().settlement.institutions[0];
+    await stepTaken(1);
+    await saveAndWait(container);
+    const house = saved().institutions[0];
     expect(house._userEdits.backs.value).toBe('Merchant Council · Town Council');
     const line = lineOf(container, 'Granary');
     expect(line.textContent).toContain('Merchant Council');
     expect(line.textContent).toContain('Town Council');
-    expect(line.querySelector('[data-testid="institution-backs-authored"]')).toBeTruthy();
-    expect(cardOf(container, 'Granary').querySelector('[data-testid="institution-backs-editor"]')).toBeNull();
+    expect(line.querySelector('[title="Named by you"]')).toBeTruthy(); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the roll's "✎ YOU" mark, by its title
+    expect(pageOf(container)).toBeNull();
     // the Power tab's web agrees: the granary stands under both, by the DM word
-    const web = deriveFactionSupport(useStore.getState().settlement);
+    const web = deriveFactionSupport(saved());
     expect(web.get('Town Council').map((e) => [e.name, e.basis])).toContainEqual(['Granary', 'authored']);
     expect(web.get('Merchant Council').map((e) => [e.name, e.basis])).toContainEqual(['Granary', 'authored']);
   });
 
-  it('clearing every chip means nobody, still marked; "As the engine has it" lets the DM word go', () => {
-    const { container } = render(<Live />);
+  it('clearing every chip means nobody, still marked; "As the engine has it" lets the DM word go', async () => {
+    const { container, rerender } = render(<Live />);
     fireEvent.click(within(cardOf(container, 'Granary')).getByRole('button', { name: 'Edit who Granary backs' }));
-    let editor = cardOf(container, 'Granary').querySelector('[data-testid="institution-backs-editor"]');
+    let editor = pageOf(container);
     fireEvent.click(within(editor).getByRole('button', { name: 'Merchant Council' })); // off
-    fireEvent.click(within(editor).getByRole('button', { name: 'Done editing who Granary backs' }));
-    expect(useStore.getState().settlement.institutions[0]._userEdits.backs.value).toBe('');
+    await stepTaken(1);
+    await saveAndWait(container);
+    expect(saved().institutions[0]._userEdits.backs.value).toBe('');
     let line = lineOf(container, 'Granary');
     expect(line.textContent).toContain('nobody');
-    expect(line.querySelector('[data-testid="institution-backs-authored"]')).toBeTruthy();
+    expect(line.querySelector('[title="Named by you"]')).toBeTruthy(); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the roll's "✎ YOU" mark, by its title
     // outside edit mode the emptied line still shows, marked, so the DM can see what they said
-    act(() => { useStore.setState({ editMode: false }); });
+    rerender(<Live editing={false} />);
     line = lineOf(container, 'Granary');
     expect(line.textContent).toContain('nobody');
     expect(within(cardOf(container, 'Granary')).queryByRole('button', { name: /Edit who/ })).toBeNull();
-    act(() => { useStore.setState({ editMode: true }); });
+    rerender(<Live />);
     // revert
     fireEvent.click(within(cardOf(container, 'Granary')).getByRole('button', { name: 'Edit who Granary backs' }));
-    editor = cardOf(container, 'Granary').querySelector('[data-testid="institution-backs-editor"]');
-    fireEvent.click(within(editor).getByRole('button', { name: 'As the engine has it' }));
-    expect(useStore.getState().settlement.institutions[0]._userEdits).toBeUndefined();
+    editor = pageOf(container);
+    fireEvent.click(within(editor).getByRole('button', { name: 'As recorded' }));
+    await stepTaken(1);
+    await saveAndWait(container);
+    expect(saved().institutions[0]._userEdits).toBeUndefined();
     line = lineOf(container, 'Granary');
     expect(line.textContent).toContain('Merchant Council');
     expect(line.textContent).not.toContain('nobody'); // anchored: the power name is asserted present on this line one line above

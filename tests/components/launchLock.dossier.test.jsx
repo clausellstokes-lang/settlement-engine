@@ -14,8 +14,8 @@
  * control is disabled by the launch gate and not by a missing payments setup.
  *
  * The gate is scoped, not blanket, and the same closed build pins that: the ladder's
- * create-account rung, the signed-in save-first rung, a premium owner's Edit Dossier, the
- * popup's Not now and the rail's Polish with AI all stay live with no pill. Since the owner's
+ * create-account rung, the signed-in save-first rung, a premium owner's Edit dossier, the
+ * popup's Not now and the rail's Narrate with AI all stay live with no pill. Since the owner's
  * 2026-11-03 word a non-staff owner's EXPORT (a premium owner's, or a free owner's holding a
  * durable right) is the export launch teaser instead (LaunchGatedExport, X-53; pinned whole by
  * tests/components/exportLaunchTeaser.test.jsx): live, no pill inside, its click opens the
@@ -26,11 +26,16 @@
  * actionsPanelRelocation). The render setups here are the ones those suites use.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
 
 afterEach(() => { cleanup(); vi.clearAllMocks(); mobile.value = false; });
 
 const { storeRef, mobile } = vi.hoisted(() => ({ storeRef: { current: {} }, mobile: { value: false } }));
+// THE SWITCH (CURES LOOK B 3, unit (64); config/buyThisDossier.js is OFF for release): ON by default here, so every case
+// below holds the control's behaviour as before; the case marked "SWITCH OFF" turns it off and asserts no line is left.
+const SW = vi.hoisted(() => ({ on: true }));
+vi.mock('../../src/config/buyThisDossier.js', () => ({ get BUY_THIS_DOSSIER_ON() { return SW.on; } }));
 vi.mock('../../src/store/index.js', () => {
   const useStore = (selector) => selector(storeRef.current);
   useStore.getState = () => storeRef.current;
@@ -122,14 +127,14 @@ describe('launch lock (dossier): BuyThisDossier', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('the signed-in "Unlock all exports" button is disabled, wears the pill, and a click opens no popup', () => {
+  it('the signed-in "Unlock exports" button is disabled, wears the pill, and a click opens no popup', () => {
     storeRef.current = freeOwnerStore();
     render(<BuyThisDossier settlement={{ name: 'Testburg', tier: 'wanderer' }} saveId="save-1" />);
-    const unlock = screen.getByRole('button', { name: /^unlock all exports for this settlement/i });
+    const unlock = screen.getByRole('button', { name: /^unlock exports/i });
     expectLockedWithPill(unlock);
-    expectLabelOnlyThenPill(unlock, 'Unlock all exports for this settlement');
-    // The hover title is the label too: no price, no second "Available at launch".
-    expect(unlock.getAttribute('title')).toBe('Unlock all exports for this settlement');
+    expectLabelOnlyThenPill(unlock, 'Unlock exports');
+    // No hover title: one that only repeated the label goes (FRAME WORDS 1, W1), so no price and no second "Available at launch".
+    expect(unlock.getAttribute('title')).toBeNull();
     fireEvent.click(unlock);
     expect(screen.queryByText(/A one-time purchase unlocks every export/i)).toBeNull();
     expect(screen.queryByRole('dialog')).toBeNull();
@@ -139,13 +144,13 @@ describe('launch lock (dossier): BuyThisDossier', () => {
     storeRef.current = freeOwnerStore();
     mobile.value = true;
     const { unmount } = render(<BuyThisDossier settlement={{ name: 'Testburg', tier: 'wanderer' }} saveId="save-1" />);
-    const phoneButton = screen.getByRole('button', { name: /unlock all exports/i });
+    const phoneButton = screen.getByRole('button', { name: /^unlock exports/i });
     expectLockedWithPill(phoneButton);
     expect(phoneButton.style.flexWrap).toBe('wrap');
     unmount();
     mobile.value = false;
     render(<BuyThisDossier settlement={{ name: 'Testburg', tier: 'wanderer' }} saveId="save-1" />);
-    const desktopButton = screen.getByRole('button', { name: /unlock all exports/i });
+    const desktopButton = screen.getByRole('button', { name: /^unlock exports/i });
     expectLockedWithPill(desktopButton);
     expect(desktopButton.style.flexWrap).toBe('');
   });
@@ -218,22 +223,22 @@ describe('launch lock (dossier): DossierSessionNotices', () => {
 });
 
 describe('launch lock (dossier): NextActionRail', () => {
-  it('a free owner: "Edit (Cartographer)" and "Export Dossier" are locked with the pill; Polish with AI stays live', () => {
+  it('a free owner: "Edit dossier" and "Export dossier" are locked with the pill; Narrate with AI stays live', () => {
     storeRef.current = freeOwnerStore();
     const handlers = { onEdit: vi.fn(), onExport: vi.fn(), onPolishAi: vi.fn() };
     render(<NextActionRail settlement={{ name: 'X' }} save={{ id: 'save-1' }} handlers={handlers} canEdit={false} />);
 
-    const edit = screen.getByRole('button', { name: 'Edit (Cartographer)' });
-    const exportRung = screen.getByRole('button', { name: 'Export Dossier' });
+    const edit = screen.getByRole('button', { name: 'Full editor' });
+    const exportRung = screen.getByRole('button', { name: 'Export dossier' });
     expectLockedWithPill(edit);
     expectLockedWithPill(exportRung);
     // The pill is announced with the row: it sits in the hint the row is described by.
     expect(document.getElementById(exportRung.getAttribute('aria-describedby')).textContent).toBe(PILL);
     expect(document.getElementById(edit.getAttribute('aria-describedby')).textContent)
-      .toBe(`Manual editing is a Cartographer feature. Click to upgrade.${PILL}`);
+      .toBe(`Cartographer${PILL}`);
     // THE OWNER (2026-11-09): the pill alone says "Available at launch". The row's tooltip is its
     // label, not the words a second time, so the reason is said once (name + title + description).
-    for (const [rung, label] of [[edit, 'Edit (Cartographer)'], [exportRung, 'Export Dossier']]) {
+    for (const [rung, label] of [[edit, 'Full editor'], [exportRung, 'Export dossier']]) {
       expect(rung.getAttribute('title')).toBe(label);
       const said = [rung.getAttribute('aria-label'), rung.getAttribute('title'),
         document.getElementById(rung.getAttribute('aria-describedby')).textContent].join(' | ');
@@ -245,7 +250,7 @@ describe('launch lock (dossier): NextActionRail', () => {
     expect(handlers.onEdit).toHaveBeenCalledTimes(0);
     expect(handlers.onExport).toHaveBeenCalledTimes(0);
 
-    const polish = screen.getByRole('button', { name: 'Polish with AI' });
+    const polish = screen.getByRole('button', { name: 'Narrate with AI' });
     expectLiveWithoutPill(polish);
     fireEvent.click(polish);
     expect(handlers.onPolishAi).toHaveBeenCalledTimes(1);
@@ -255,14 +260,14 @@ describe('launch lock (dossier): NextActionRail', () => {
   // available at launch" / "Anyone that is not a developer can only have access to the free
   // account version." A non-staff owner's Export rung is no longer a purchase lock but the
   // EXPORT teaser (LaunchGatedExport, X-53): live, unpilled inside, and a click opens the
-  // Available-at-launch dialog instead of the export. Edit Dossier is untouched.
-  it('a premium owner: Edit Dossier stays live; Export Dossier is the export launch teaser, not a purchase lock', () => {
+  // Available-at-launch dialog instead of the export. Edit dossier is untouched.
+  it('a premium owner: Edit dossier stays live; Export dossier is the export launch teaser, not a purchase lock', () => {
     storeRef.current = freeOwnerStore({ auth: { tier: 'premium' }, canExport: () => true });
     const handlers = { onEdit: vi.fn(), onExport: vi.fn() };
     render(<NextActionRail settlement={{ name: 'X' }} save={{ id: 'save-1' }} handlers={handlers} canEdit />);
 
-    const edit = screen.getByRole('button', { name: 'Edit Dossier' });
-    const exportRung = screen.getByRole('button', { name: 'Export Dossier' });
+    const edit = screen.getByRole('button', { name: 'Full editor' });
+    const exportRung = screen.getByRole('button', { name: 'Export dossier' });
     expectLiveWithoutPill(edit);
     expectLiveWithoutPill(exportRung);
     expect(exportRung.getAttribute('data-skin')).toBe('launch');
@@ -271,18 +276,18 @@ describe('launch lock (dossier): NextActionRail', () => {
     expect(screen.getByRole('dialog', { name: PILL })).toBeTruthy();
   });
 
-  it('a free owner holding the durable right for this save: Export is the export launch teaser, Edit (Cartographer) stays locked', () => {
+  it('a free owner holding the durable right for this save: Export is the export launch teaser, Edit dossier stays locked', () => {
     storeRef.current = freeOwnerStore({ dossierEntitlements: { 'save-1': true } });
     const handlers = { onEdit: vi.fn(), onExport: vi.fn() };
     render(<NextActionRail settlement={{ name: 'X' }} save={{ id: 'save-1' }} handlers={handlers} canEdit={false} />);
 
-    const exportRung = screen.getByRole('button', { name: 'Export Dossier' });
+    const exportRung = screen.getByRole('button', { name: 'Export dossier' });
     expectLiveWithoutPill(exportRung);
     expect(exportRung.getAttribute('data-skin')).toBe('launch');
     fireEvent.click(exportRung);
     expect(handlers.onExport).toHaveBeenCalledTimes(0);
     expect(screen.getByRole('dialog', { name: PILL })).toBeTruthy();
-    expectLockedWithPill(screen.getByRole('button', { name: 'Edit (Cartographer)' }));
+    expectLockedWithPill(screen.getByRole('button', { name: 'Full editor' }));
   });
 });
 
@@ -306,10 +311,23 @@ describe('launch lock (dossier): SettlementDetailActions', () => {
     fireEvent.click(edit);
     expect(setPurchaseModalOpen).toHaveBeenCalledTimes(0);
     // The non-entitled export branch is BuyThisDossier's unlock button.
-    expectLockedWithPill(screen.getByRole('button', { name: /unlock all exports for this settlement/i }));
+    expectLockedWithPill(screen.getByRole('button', { name: /^unlock exports/i }));
   });
 
-  it('a premium editor: Stop Editing stays live with no pill; Export Dossier is the export launch teaser', () => {
+  it('SWITCH OFF (unit (64), hidden for release): a non-premium owner\'s detail actions keep no buy rung; the control draws nothing', () => {
+    SW.on = false;
+    try {
+      storeRef.current = freeOwnerStore();
+      render(<SettlementDetailActions {...baseProps} canEdit={false} setPurchaseModalOpen={vi.fn()} exportAllowed={false} />);
+      expect(screen.getByRole('button', { name: /^Edit \(Cartographer\)/ }), 'the actions are drawn').toBeTruthy();
+      expect(screen.queryByRole('button', { name: /^unlock exports/i })).toBeNull();
+      cleanup();
+      const { container } = render(<BuyThisDossier settlement={{ name: 'Dunham' }} saveId="save-1" />);
+      expect(container.innerHTML).toBe('');
+    } finally { SW.on = true; }
+  });
+
+  it('a premium editor: Stop Editing stays live with no pill; Export dossier is the export launch teaser', () => {
     storeRef.current = freeOwnerStore({ auth: { tier: 'premium' }, canExport: () => true });
     const toggleEditMode = vi.fn();
     render(<SettlementDetailActions {...baseProps} canEdit toggleEditMode={toggleEditMode} setPurchaseModalOpen={vi.fn()} exportAllowed />);
@@ -318,7 +336,7 @@ describe('launch lock (dossier): SettlementDetailActions', () => {
     expectLiveWithoutPill(stop);
     fireEvent.click(stop);
     expect(toggleEditMode).toHaveBeenCalledTimes(1);
-    const exportDossier = screen.getByRole('button', { name: 'Export Dossier' });
+    const exportDossier = screen.getByRole('button', { name: 'Export dossier' });
     expectLiveWithoutPill(exportDossier);
     expect(exportDossier.getAttribute('data-skin')).toBe('launch');
   });

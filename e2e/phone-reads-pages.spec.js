@@ -1,0 +1,168 @@
+/**
+ * AT A PHONE'S WIDTH, THE PAGES THE SAVED TOWN'S SWITCH DOES NOT REACH (PHONE VIEW 1, STEP 3; the chair's ruling of 06:32 UTC on
+ * 2026-12-20). A phone's width is `(max-width: 600px)`, the width the sheets turn at. Each group: not drawn at 390; drawn at 601
+ * and at 1440, as before.
+ *   - THE LIBRARY lists, searches, opens and deletes a town: no card's Edit and Actions, no making, renaming or deleting of a
+ *     campaign, no import of notes.
+ *   - THE SHARING PAGE prints what is chosen as words, under the labels the form prints: no switch, no field, no Share or Stop
+ *     sharing among the bookmark's actions; "Preview as reader" stays.
+ *   - THE VERSIONS PAGE is read: no naming of a moment, no snapshot, no revert.
+ *   - THE FORGE PAGE keeps the pick of a size and the one button; no Designer mode, and a designer asked for by the store draws
+ *     the plain Forge page.
+ *   - AN ADDING PAGE open on a tablet draws the town's own page once the window is a phone's width.
+ * What is drawn, never what is allowed: this case reads the page alone.
+ */
+import { test, expect } from '@playwright/test';
+import { makeSettlement, prepare, settle } from './support/pageProof.js';
+
+const TREE = process.cwd();
+const WIDTHS = [{ width: 390, height: 844 }, { width: 601, height: 900 }, { width: 1440, height: 900 }];
+const phone = (vp) => vp.width <= 600;
+
+async function open(page, vp, path, seed = ['save'], patch = null) {
+  const st = await makeSettlement(TREE);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await prepare(page, { who: 'paid', seed }, st, 'phone-reads-pages');
+  if (patch) await page.addInitScript(patch); // after the states are laid down
+  await page.goto(path);
+  await settle(page);
+  return async () => { await page.setViewportSize(vp); await settle(page, { loading: true }); };
+}
+
+async function tab(page, sec, name) {
+  await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });
+  await page.getByRole('tablist', { name: 'Dossier sections' }).getByRole('tab', { name: sec, exact: true }).click();
+  const second = page.getByRole('tablist', { name: 'Dossier tabs' }).getByRole('tab', { name, exact: true });
+  if (await second.count()) await second.click();
+  await page.waitForTimeout(400);
+  await page.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; }); // every fold, the bookmark's Actions among them
+  await page.waitForTimeout(150);
+}
+
+const count = (page, role, name) => page.getByRole(role, { name }).evaluateAll((els) => els.filter((e) => {
+  const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0;
+}).length);
+
+test.describe('at a phone\'s width the pages beyond the town are read', () => {
+  test.setTimeout(120_000);
+
+  for (const vp of WIDTHS) {
+    test(`the Library at ${vp.width}`, async ({ page }) => {
+      const turn = await open(page, vp, '/settlements');
+      await page.getByRole('button', { name: /^New campaign$/ }).click();
+      await page.getByRole('textbox', { name: 'Campaign name' }).fill('Ravens');
+      await page.getByRole('button', { name: /^Create$/ }).click();
+      await expect(page.getByRole('button', { name: /^Rename campaign$/ }), 'positive control: a campaign stands').toBeVisible();
+      await turn();
+      expect(await count(page, 'button', /^Delete /), 'Delete stays').toBeGreaterThan(0);
+      expect(await count(page, 'button', /^Open /), 'a town is opened').toBeGreaterThan(0);
+      const changing = {
+        actions: await count(page, 'button', /^Actions for /),
+        newCampaign: await count(page, 'button', /^New campaign$/),
+        rename: await count(page, 'button', /^Rename campaign$/),
+        deleteCampaign: await count(page, 'button', /^Delete campaign$/),
+      };
+      for (const [k, v] of Object.entries(changing)) expect(v, `${k} at ${vp.width}`).toBe(phone(vp) ? 0 : 1);
+      if (phone(vp)) expect(await count(page, 'button', /^Import notes$/), 'no import at a phone\'s width').toBe(0);
+    });
+
+    test(`the Sharing page at ${vp.width}`, async ({ page }) => {
+      const turn = await open(page, vp, '/settlements/proof-save-1');
+      await tab(page, 'Community', 'Sharing');
+      await turn();
+      await tab(page, 'Community', 'Sharing');
+      expect(await count(page, 'button', /^Preview as reader$/), 'Preview as reader stays').toBe(1);
+      const switches = (await count(page, 'button', /^(Public|Private|Yes|No|Share|Update shared page|Stop sharing|New link)$/))
+        + (await count(page, 'textbox', /^(Gallery title|Title|Summary|Description)$/))
+        + (await count(page, 'button', /^Choose an image/));
+      if (phone(vp)) {
+        expect(switches, 'no switch and no field at a phone\'s width').toBe(0);
+        await expect(page.locator('[data-sharing-read] .ms-value').first(), 'what is chosen, as words').toHaveText(/^(Public|Private)$/);
+      } else {
+        expect(switches, 'the switches and fields drawn above a phone\'s width').toBeGreaterThan(5);
+      }
+    });
+
+    test(`the Versions page at ${vp.width}`, async ({ page }) => {
+      const turn = await open(page, vp, '/settlements/proof-save-1');
+      await tab(page, 'Notes', 'Versions');
+      await page.getByRole('button', { name: /^Take a snapshot$/ }).click();
+      await expect(page.getByRole('button', { name: /^Revert to this snapshot$/ }).first(), 'positive control: a snapshot stands').toBeVisible({ timeout: 10_000 });
+      await turn();
+      await tab(page, 'Notes', 'Versions');
+      const levers = (await count(page, 'button', /^(Take a snapshot|Revert to this snapshot)$/)) + (await count(page, 'textbox', /^Name this moment/));
+      expect(levers, `the levers at ${vp.width}`).toBe(phone(vp) ? 0 : 3);
+    });
+
+    test(`the Forge page at ${vp.width}`, async ({ page }) => {
+      const turn = await open(page, vp, '/create', []);
+      await turn();
+      expect(await count(page, 'button', /^Forge a /), 'the one button stays').toBeGreaterThan(0);
+      expect(await count(page, 'button', /^Designer mode$/), `Designer mode at ${vp.width}`).toBe(phone(vp) ? 0 : 1);
+      // the designer asked for by the store (as a landing's sample asks it)
+      await page.evaluate(() => window.__store.getState().setWizardMode('basic'));
+      await page.waitForTimeout(400);
+      const plain = await count(page, 'button', /^Forge a /);
+      if (phone(vp)) expect(plain, 'the plain Forge page is drawn').toBeGreaterThan(0);
+      else await expect(page.locator('[data-create-form]'), 'the designer is drawn above a phone\'s width').toBeVisible();
+    });
+  }
+
+  for (const vp of WIDTHS) {
+    test(`a shared town's Sharing page and a locked shared town's card at ${vp.width}: the share is ended from here`, async ({ page }) => {
+      // two rows laid before any script: the saved town shared by its private link; a second, locked by the plan and shared
+      const patch = () => {
+        if (sessionStorage.getItem('__phone_share')) return;
+        sessionStorage.setItem('__phone_share', '1');
+        const rows = JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]');
+        if (!rows[0]) return;
+        rows[0].unlisted_slug = 'party-proof';
+        rows.push({ ...rows[0], id: 'proof-save-2', name: 'Lockby', settlement: { ...rows[0].settlement, id: 'proof-save-2', name: 'Lockby' }, accessState: 'inactive_plan', unlisted_slug: 'party-lock' });
+        localStorage.setItem('dnd_settlement_saves', JSON.stringify(rows));
+      };
+      const turn = await open(page, vp, '/settlements/proof-save-1', ['save'], patch);
+      await tab(page, 'Community', 'Sharing');
+      await turn();
+      await tab(page, 'Community', 'Sharing');
+      expect(await count(page, 'button', /^Stop sharing$/), '"Stop sharing" among the Actions').toBe(1);
+      if (phone(vp)) expect(await count(page, 'button', /^(Share|Update shared page|New link)$/), 'no share and no new link').toBe(0);
+      await page.getByRole('button', { name: /^Stop sharing$/ }).filter({ visible: true }).first().click();
+      await expect(page.getByRole('button', { name: /^Cancel$/ }).filter({ visible: true }).first(), 'the question, with its Cancel').toBeVisible();
+      expect(await count(page, 'button', /^Stop sharing$/), 'the question\'s own answer').toBeGreaterThan(0);
+      await page.goto('/settlements');
+      await settle(page);
+      const press = page.locator('[data-locked-share-stop] button');
+      await expect(press, 'the locked town\'s card offers the end of its share').toHaveCount(1);
+      await press.click();
+      await expect(page.getByRole('button', { name: /^Cancel$/ }).filter({ visible: true }).first(), 'its question, with its Cancel').toBeVisible();
+    });
+  }
+
+  test('at 390 the bookmark draws no "Actions" that holds nothing (the chair\'s word of 08:41 UTC)', async ({ page }) => {
+    const turn = await open(page, { width: 390, height: 844 }, '/settlements/proof-save-1');
+    await turn();
+    for (const [sec, name] of [['Summary', 'Overview'], ['Summary', 'Crisis'], ['World', 'NPCs'], ['Systems', 'Institutions'], ['Systems', 'Economics']]) {
+      await tab(page, sec, name);
+      const empty = await page.locator('.lk-dr-row__more').evaluateAll((els) => els.filter((d) => {
+        const r = d.getBoundingClientRect();
+        if (!(r.width > 0 && r.height > 0)) return false;
+        const acts = Array.from(d.querySelectorAll('button, a')).filter((b) => !b.closest('summary') && b.getBoundingClientRect().height > 0);
+        return acts.length === 0;
+      }).length);
+      expect(empty, `${sec} / ${name}: an "Actions" with nothing in it`).toBe(0);
+    }
+  });
+
+  test('an adding page open at 601 draws the town\'s own page at 390', async ({ page }) => {
+    const turn = await open(page, { width: 390, height: 844 }, '/settlements/proof-save-1');
+    await page.setViewportSize({ width: 601, height: 900 });
+    await tab(page, 'World', 'NPCs');
+    // RE-AIMED at the merge with the town editor's second round (the chair's order of 08:10 UTC): the plus left the page and the
+    // adding action stands in the bookmark's Actions (opened with every fold by `tab`), keeping its hook `data-town-add`
+    await page.locator('[data-town-add]').filter({ visible: true }).first().click();
+    await expect(page.locator('[data-town-page]'), 'positive control: the adding page is open').toBeVisible({ timeout: 10_000 });
+    await turn();
+    await expect(page.locator('[data-town-page]')).toHaveCount(0);
+    await expect(page.locator('[role="tabpanel"]')).toBeVisible();
+  });
+});

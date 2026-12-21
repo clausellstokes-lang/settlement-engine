@@ -123,11 +123,10 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
     expectAbsentWithAnchor(Object.keys(en.hero), 'antiAi', 'title', 'en.hero copy block');
   });
 
-  it('exposes pricing.antiAi positioning line', () => {
-    const line = t('pricing.antiAi');
-    expect(typeof line).toBe('string');
-    expect(line.length).toBeGreaterThan(40);
-    expect(line.toLowerCase()).toContain('simulated');
+  // The plans' page's AI line went whole (the strict pass, unit B, row 7, ruled by the chair at 05:35 UTC on
+  // 2026-12-16): its claim that every AI task only proposes is untrue of the narration. The key went with it.
+  it('carries no pricing.antiAi key (the plans page prints no AI line until the owner words one)', () => {
+    expectAbsentWithAnchor(Object.keys(en.pricing), 'antiAi', 'pageTitle', 'en.pricing copy block');
   });
 
   it('exposes footer.antiAi positioning line', () => {
@@ -152,13 +151,13 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
     expect(t('pricing.creditPacks.heading')).toBe('Narrative Credit Packs');
   });
 
-  it('aiUnavailable error mentions narrative refinement, not "AI features"', () => {
-    expect(t('errors.aiUnavailable')).toMatch(/narrative refinement/i);
+  it('aiUnavailable error names the Surveyor (the one list, T-49 4 (c)), not "AI features"', () => {
+    expect(t('errors.aiUnavailable')).toMatch(/The Surveyor/);
     expect(t('errors.aiUnavailable')).not.toMatch(/ai features/i);
   });
 
-  it('pipeline.quillLabel says "Narrative refinement", not "AI refinement"', () => {
-    expect(t('pipeline.quillLabel')).toBe('Narrative refinement');
+  it('pipeline.quillLabel says "Written with AI" (the AI disclosure, the nineteenth chair\'s row D4)', () => {
+    expect(t('pipeline.quillLabel')).toBe('Written with AI');
   });
 
   it('tier feature bullets do not say "Pay-per-use AI features"', () => {
@@ -185,8 +184,8 @@ describe('Tier 7.14 migration coverage', () => {
     // section list's 'Subscription'; one name now (accountSubscriptionNameContract).
     expect(t('account.subscriptionHeading')).toBe('Subscription');
     // RULED-8 SB2 and SB9: sentence case; "Buy credits".
-    expect(t('account.cardCurrentTier')).toBe('Current tier');
-    expect(t('account.cardCredits')).toBe('Narrative credits');
+    expect(t('account.cardCurrentTier')).toBe('Plan');
+    expect(t('account.cardCredits')).toBe('Credits');
     expect(t('account.cardSaves')).toBe('Saved settlements');
     expect(t('account.fullAccess')).toBe('Full access');
     expect(t('account.purchaseCreditsLabel')).toBe('Buy credits');
@@ -197,7 +196,7 @@ describe('Tier 7.14 migration coverage', () => {
     expect(t('gallery.pageSubtitle')).toContain('Settlements other DMs have shared');
     expect(t('gallery.forgeYourOwn')).toBe('Forge your own');
     expect(t('gallery.untitled')).toBe('Untitled settlement');
-    expect(t('gallery.backToList')).toBe('Back to gallery');
+    expect(t('gallery.backToList')).toBe('Back to the Gallery'); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC)
   });
 
   it('exposes all narrative-drift modal strings', () => {
@@ -211,8 +210,8 @@ describe('Tier 7.14 migration coverage', () => {
   });
 
   it('exposes all purchase modal strings', () => {
-    expect(t('purchase.title')).toBe('Buy more credits');
-    expect(t('purchase.packsHeading')).toContain('Narrative Credit Packs');
+    expect(t('purchase.title')).toBe('Buy credits');
+    expect(t('purchase.packsHeading')).toBe('Credit packs');
     expect(t('purchase.bestLabel')).toBe('Best value');
     expect(t('purchase.valueLabel')).toBe('Most popular');
   });
@@ -229,13 +228,14 @@ describe('Tier 7.14 migration coverage', () => {
     // Magic-link close + alternatives divider + modal title:
     expect(t('auth.magic.sent', { email: 'gm@example.com' })).toContain('gm@example.com');
     expect(t('auth.oauth.divider')).toBe('or');
-    expect(t('auth.modalTitle')).toBe('Welcome back');
+    expect(t('auth.modalTitle')).toBe('Sign in');
     // Placeholders:
-    expect(t('auth.placeholder.email')).toBe('Email address');
+    expect(t('auth.placeholder.email')).toBe('Email');
     expect(t('auth.placeholder.password')).toBe('Password');
     // Subtitle + checkbox (the sign-in's own subtitle left with the plain surface's S2):
-    expect(t('auth.signupSubtitle', { tier: 'Wanderer' })).toBe('A free Wanderer account saves your work and opens every size.');
-    expect(t('auth.rememberMe')).toBe('Remember me on this device');
-    expect(t('auth.localMode')).toContain('local mode');
+    expect(t('auth.signupSubtitle', { tier: 'Wanderer' })).toBe('A free account saves your settlements and opens every size.');
+    // RE-AIMED to the ruled line (row 134 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
+    expect(t('auth.rememberMe')).toBe('Stay signed in on this device');
+    expect(t('auth.localMode')).toBe('Sign-in is off here.');
   });
 });

@@ -1,7 +1,12 @@
 import { FS } from '../theme.js';
 import Button from '../primitives/Button.jsx';
+import { launchControlsShown } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+
+// THE AI PASS wears the launch skin (X-39) only while the launch controls are drawn: it works today, so while the switch is
+// off (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18) it is drawn as the AI kind, its words unchanged.
+const AI_PASS_VARIANT = () => (launchControlsShown() ? 'launch' : 'ai');
 
 // ── Button group state ─────────────────────────────────────────────────────
 // Three distinct buttons replace the old single action so view-toggling
@@ -52,10 +57,10 @@ export default function DossierNarrativeButtons({
           {/* THE AI PASS BUTTON wears the launch skin (the owner, 2026-11-01, X-39); the
               free view toggle below keeps the AI register. */}
           <Button
-            variant="launch"
+            variant={AI_PASS_VARIANT()}
             size="sm"
             onClick={runNarrativeLayer}
-            title="Narrative Refinement Layer. Turns the simulator output into prose that feels specific to this settlement. Uses credits."
+            title="Narrative Layer. Uses credits."
             icon={<span style={{ fontSize: chromeFontSize(FS.xs, mobile) }}>{'\u2726'}</span>}
           >
             {`Generate Narrative${costLabel}`}
@@ -98,22 +103,20 @@ export default function DossierNarrativeButtons({
           size="sm"
           onClick={() => setShowNarrative(!inNarrativeView)}
           disabled={regenerating}
-          title={inNarrativeView
-            ? 'Switch to the raw generated data (no AI polish). No credits used.'
-            : 'Switch to the AI-refined view. No credits used.'}
+          title="No credits used."
         >
-          {inNarrativeView ? 'View Raw Simulation' : 'View Narrative'}
+          {inNarrativeView ? 'View without narrative' : 'View Narrative'}
         </Button>
         {/* Regenerate button — spends credits. Suppressed in read mode (the
             rail owns the paid Regenerate rung); the free view toggle stays. */}
         {!suppressNarrativeCta && (
         <Button
-          variant="launch"
+          variant={AI_PASS_VARIANT()}
           size="sm"
           onClick={runNarrativeLayer}
           disabled={regenerating}
           busy={regenerating}
-          title={`Regenerate the Narrative Layer from the simulator output. Spends ${getCost('narrative')} credits.`}
+          title={`Regenerate the narrative: ${getCost('narrative')} credits.`}
         >
           {regenerating ? (displayProgress || 'Regenerating\u2026') : `Regenerate${costLabel}`}
         </Button>

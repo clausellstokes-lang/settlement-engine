@@ -25,6 +25,7 @@
  * paid download; it only forgoes the later auto-upgrade.
  */
 
+import { BUY_THIS_DOSSIER_ON } from '../config/buyThisDossier.js';
 import { useEffect, useState, useId } from 'react';
 import { Download, Save } from 'lucide-react';
 import { useStore } from '../store/index.js';
@@ -62,6 +63,16 @@ export function resolveExportAccess({ tier, canExportFreely, saveId, entitled })
 }
 
 /**
+ * HIDDEN FOR RELEASE (CURES LOOK B 3, unit (64); config/buyThisDossier.js): while the switch is off the control draws
+ * nothing at all, wherever it is mounted; on, it is the control below, unchanged.
+ * @param {Parameters<typeof BuyThisDossierControl>[0]} props
+ */
+export default function BuyThisDossier(props) {
+  if (!BUY_THIS_DOSSIER_ON) return null;
+  return <BuyThisDossierControl {...props} />;
+}
+
+/**
  * @param {object} props
  * @param {object} props.settlement                    — the in-memory or saved settlement.
  * @param {string|null} [props.saveId]                 — the SAVED settlement id, or null for a draft.
@@ -69,8 +80,10 @@ export function resolveExportAccess({ tier, canExportFreely, saveId, entitled })
  * @param {() => void} [props.onSaveFirst]            — save the unsaved draft (the "save first" rung); falls back to the canonical save chokepoint when omitted.
  * @param {(view: string) => void} [props.onNavigate] — app navigation (ladder "Cartographer").
  * @param {string} [props.size]                        — Button size token.
+ * @param {import('react').ElementType} [props.as]      : the control it draws with, its one prop of form (the house button by
+ *   default; the dossier's bookmarks hand their own, organic/DraftActions.jsx): what it does, gates and says is the same with either.
  */
-export default function BuyThisDossier({ settlement, saveId = null, onSignIn, onSaveFirst, onNavigate, size = 'sm' }) {
+function BuyThisDossierControl({ settlement, saveId = null, onSignIn, onSaveFirst, onNavigate, size = 'sm', as: Control = Button, besideTheSave = false }) {
   const mobile = useIsMobile();
   const tier = useStore(s => s.auth?.tier);
   const canExportFreely = useStore(s => (typeof s.isElevated === 'function' && s.isElevated())
@@ -185,6 +198,8 @@ export default function BuyThisDossier({ settlement, saveId = null, onSignIn, on
       // 'unpurchased' immediately — the save-first button is gone on re-render, so
       // there is no button left to double-insert with.
       if (typeof setActiveSaveId === 'function') setActiveSaveId(newSaveId);
+      // (31): the Library's own read, so the saved row reaches the store without leaving the page (store/freshSaveListRead.js).
+      import('../store/freshSaveListRead.js').then(({ readListAfterFreshSave }) => readListAfterFreshSave(newSaveId)).catch(() => {});
       setLocalSaveId(newSaveId);
       import('../store/saveMoments.js')
         .then(({ recordSaveMomentForActiveSave }) =>
@@ -216,7 +231,7 @@ export default function BuyThisDossier({ settlement, saveId = null, onSignIn, on
             (The manager flagged mobile-invisibility to the owner separately; the
             string's aria-describedby home keeps it reachable regardless.) */}
         <div style={{ position: 'relative', display: 'inline-flex' }}>
-          <Button
+          <Control
             type="button"
             variant="primary"
             size={size}
@@ -238,7 +253,7 @@ export default function BuyThisDossier({ settlement, saveId = null, onSignIn, on
                 one-time rung, both seen before checkout. */}
             Buy this dossier
             {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
-          </Button>
+          </Control>
           <span id={noteId} role="tooltip" style={{ ...pillStyle(mobile), opacity: captionHover ? 1 : 0 }}>
             One-time, no account needed.
           </span>
@@ -262,6 +277,23 @@ export default function BuyThisDossier({ settlement, saveId = null, onSignIn, on
 
   // ── State: signed-in, no export gate, UNSAVED draft → save-first CTA ─────────
   if (access.reason === 'unsaved') {
+    // BESIDE THE SAVE (a prop of form: the box's actions on a made draft draw the save first, organic/DraftActions.jsx; the
+    // chair's T-39 point 5 (b)): where a save is possible this line is not drawn, since the save beside it is the same act. At
+    // the save limit the line and its warning stand. Everywhere else the line is drawn as below.
+    if (besideTheSave && canSave) return null;
+    // IN THE BOX AT THE SAVE LIMIT (the chair's ruling of 20:17 UTC on 2026-12-15, DRAFT ACTIONS 7): a line that is a sentence is not a
+    // line. The line is "Export" in the unavailable look with the state word "Save first"; the save-limit sentence stands whole, word
+    // for word, behind its "?". Its press is the same (`runSaveFirst`). Every other host draws the control below.
+    if (besideTheSave) {
+      return (
+        <div style={wrapStyle}>
+          <Control type="button" busy={busy} onClick={runSaveFirst} unavailable state="Save first" title={t('dossierExport.saveFirst.atCap')}>
+            Export
+          </Control>
+          {error && <span style={errStyle(mobile)}>{error}</span>}
+        </div>
+      );
+    }
     // Owner order (2026-07-22, order-6 extension): the save-first EXPORT-pitch
     // explainer no longer renders as a static caption. The button label already
     // states the action ("Save this settlement to unlock its exports"), so the
@@ -271,7 +303,7 @@ export default function BuyThisDossier({ settlement, saveId = null, onSignIn, on
     // only when the account is at its save limit.
     return (
       <div style={wrapStyle}>
-        <Button
+        <Control
           type="button"
           variant="secondary"
           size={size}
@@ -282,7 +314,7 @@ export default function BuyThisDossier({ settlement, saveId = null, onSignIn, on
           title={canSave ? undefined : t('dossierExport.saveFirst.atCap')}
         >
           {t('dossierExport.saveFirst.cta')}
-        </Button>
+        </Control>
         {!canSave && <span style={captionStyle(mobile)}>{t('dossierExport.saveFirst.atCap')}</span>}
         {error && <span style={errStyle(mobile)}>{error}</span>}
       </div>
@@ -297,7 +329,7 @@ export default function BuyThisDossier({ settlement, saveId = null, onSignIn, on
   // (access.allowed short-circuits to null above), so the export runs directly.
   return (
     <div style={wrapStyle}>
-      <Button
+      <Control
         type="button"
         variant="secondary"
         size={size}
@@ -305,11 +337,10 @@ export default function BuyThisDossier({ settlement, saveId = null, onSignIn, on
         disabled={!purchasesAreOpen || !isConfigured}
         onClick={() => { setError(null); setUnlockOpen(true); }}
         style={{ minHeight: 44, ...lockedButtonStyle }}
-        title={t('dossierExport.buySaved.cta')}
       >
         {t('dossierExport.buySaved.cta')}
         {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
-      </Button>
+      </Control>
       {error && <span style={errStyle(mobile)}>{error}</span>}
       <ExportUnlockDialog open={unlockOpen} saveId={effectiveSaveId} onClose={() => setUnlockOpen(false)} />
     </div>

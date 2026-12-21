@@ -1,17 +1,16 @@
 /**
- * ManageGallery.jsx — "Manage gallery", one panel per share link (RULINGS-CROSS X-24 (c), X-24b).
- *
- * Mounted by ShareToGallery once a dossier is exported. Carries: snapshot or live (and
- * "Refresh snapshot now"), the hidden-items list with its counter and the door into
- * "Curate for visitors" (CurateMode), the gallery details ShareToGallery hands in, and
- * "Remove from gallery". Presentational: ShareToGallery owns the share state and the writes.
+ * ManageGallery.jsx: two parts of the share settings (RULINGS-CROSS X-24 (c); SHARE MODEL, S2 (b)), presentational,
+ * ShareToGallery owning the share state and the writes. `GalleryModeRow`: Snapshot or Live, its line and "Refresh
+ * snapshot now" (Public only). The default, `HiddenFromReaders`: the hidden-items list with its counter and the door
+ * into CurateMode ("Choose what's hidden"), under either way of sharing. "Manage gallery" and "Remove from gallery"
+ * are gone: the chosen way is the state, and "Stop sharing" ends a share without clearing a choice (G8, G9).
  */
 
 import Button from '../primitives/Button.jsx';
 import Segmented from '../primitives/Segmented.jsx';
 import CurateMode from './CurateMode.jsx';
 import { VEIL_MODES } from '../../domain/display/galleryVeil.js';
-import { BORDER2, CARD_ALT, INK, BODY, RED, sans, SP, FS } from '../theme.js';
+import { INK, BODY, sans, SP, FS } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
@@ -26,53 +25,50 @@ export function GalleryModeToggle({ mode, onChange }) {
   return <Segmented options={MODE_OPTIONS} value={mode} onChange={onChange} size="sm" ariaLabel="Snapshot or live" />;
 }
 
-export default function ManageGallery({
-  mode, onMode, share, veil, veilModel, visitorCopy,
-  curating, setCurating, onCurateDone, onRefresh, onRemove, busy, details,
-}) {
+/** Snapshot or Live, its line, and (snapshot, once Public) "Refresh snapshot now". */
+export function GalleryModeRow({ mode, onMode, share, onRefresh, busy, exported }) {
   const mobile = useIsMobile();
   const lineStyle = { fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK };
-  const snapshotWhen = share.at ? new Date(share.at).toLocaleString('en-US') : '';
+  const snapshotWhen = share?.at ? new Date(share.at).toLocaleString('en-US') : '';
   return (
-    <div role="region" aria-label="Manage gallery" style={{
-      width: '100%', display: 'grid', gap: SP.sm, padding: SP.sm,
-      border: `1px solid ${BORDER2}`, background: CARD_ALT, marginTop: SP.xs,
-    }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
+      <GalleryModeToggle mode={mode} onChange={onMode} />
+      <span style={lineStyle}>
+        {mode === 'live'
+          ? 'Live: the Gallery page follows every save.'
+          : (exported && share?.snapshot && snapshotWhen ? `Snapshot taken ${snapshotWhen}.` : 'Snapshot: the Gallery page shows the last copy taken.')}
+      </span>
+      {exported && mode !== 'live' && (
+        <Button variant="secondary" size="sm" onClick={onRefresh} busy={busy}>Refresh snapshot now</Button>
+      )}
+    </div>
+  );
+}
+
+/** What is hidden from readers, and the door into choosing it. */
+export default function HiddenFromReaders({ veil, veilModel, visitorCopy, curating, setCurating, onCurateDone }) {
+  const mobile = useIsMobile();
+  const lineStyle = { fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK };
+  return (
+    <div style={{ display: 'grid', gap: 4, width: '100%' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
-        <GalleryModeToggle mode={mode} onChange={onMode} />
-        <span style={lineStyle}>
-          {mode === 'live'
-            ? 'Live: the gallery page follows every save and every advance.'
-            : (share.snapshot && snapshotWhen ? `Snapshot taken ${snapshotWhen}.` : 'Snapshot: the gallery page shows the copy taken at export.')}
-        </span>
-        {mode !== 'live' && (
-          <Button variant="secondary" size="sm" onClick={onRefresh} busy={busy}>Refresh snapshot now</Button>
-        )}
+        <strong style={lineStyle}>
+          {veilModel ? `Hidden from readers (${veilModel.count})` : 'Hidden from readers'}
+        </strong>
+        <Button variant="secondary" size="sm" aria-expanded={curating} onClick={() => setCurating(v => !v)}>
+          Choose what’s hidden
+        </Button>
       </div>
-      <div style={{ display: 'grid', gap: 4 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
-          <strong style={lineStyle}>
-            {veilModel ? `Hidden from visitors (${veilModel.count})` : 'Hidden from visitors'}
-          </strong>
-          <Button variant="secondary" size="sm" aria-expanded={curating} onClick={() => setCurating(v => !v)}>
-            Curate for visitors
-          </Button>
-        </div>
-        {veil.marked
-          ? (veilModel && veilModel.lines.length > 0 && (
-            <ul style={{ margin: 0, paddingLeft: 18, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
-              {veilModel.lines.map(l => <li key={l.address}>{l.text}{l.byDefault ? ' (by default)' : ''}</li>)}
-            </ul>
-          ))
-          : <span style={{ ...lineStyle, color: BODY }}>Exported before the visitor veil: every public fact shows until you curate.</span>}
-      </div>
+      {veil.marked
+        ? (veilModel && veilModel.lines.length > 0 && (
+          <ul style={{ margin: 0, paddingLeft: 18, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
+            {veilModel.lines.map(l => <li key={l.address}>{l.text}{l.byDefault ? ' (by default)' : ''}</li>)}
+          </ul>
+        ))
+        : <span style={{ ...lineStyle, color: BODY }}>Exported before the visitor veil: every public fact shows until you curate.</span>}
       {curating && visitorCopy && (
         <CurateMode payload={visitorCopy} deltas={veil.deltas} onDone={onCurateDone} onCancel={() => setCurating(false)} />
       )}
-      {details}
-      <Button variant="ghost" size="sm" onClick={onRemove} busy={busy} style={{ justifySelf: 'start', color: RED }}>
-        Remove from gallery
-      </Button>
     </div>
   );
 }

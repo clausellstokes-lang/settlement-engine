@@ -1,26 +1,47 @@
 import React from 'react';
-import { FS, swatch, MUTED, GOLD_TINT, GOLD_DEEP } from '../../theme.js';
-import { sans, Section, Empty } from '../Primitives';
-
-import {NarrativeNote} from '../NarrativeNote';
+import '../../../styles/organicDevices.css';
+import '../../../styles/organicEconomicsLedger.css';
+import { FS, swatch, MUTED } from '../../theme.js';
+import { Surface } from '../../organic/Manuscript.jsx';
+import { SectionFold, FieldList, Roll, Entry } from '../../organic/Devices.jsx';
+import { NarrativeNote } from '../NarrativeNote';
 import { economyDeskRead } from '../economyDeskRead.js';
-import { DeskLines } from './EconomicsGlance.jsx'; // the shared position renderer (see its docblock)
 import useIsMobile from '../../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
-// THE TWO LABEL SEAMS (§934.13 / §934.22). `rawResource` is a catalogue key on a desert
-// town ('desert_salt', 'glass_sand', 'mountain_timber') and the processing names are
-// institution keys; both are PRINTS here, and nothing on this tab matches on them.
-import { resourceDisplayName, RESOURCE_DISPLAY_LABELS } from '../../../domain/display/resourceDisplayName.js';
-// NAMES BUILD 2, unit 2 (CN-4): "Needs" names each house through the door, handed the tab's settlement.
+import { chromeFontSize } from '../../../design/proseScale.js';
+import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.js';
+import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weaveBlock.js';
+import EntityLink from '../../primitives/EntityLink.jsx';
+import { linkMentions } from '../../../domain/dossier/linkMentions.js';
+import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
+import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
+import { resourceDisplayName } from '../../../domain/display/resourceDisplayName.js';
+// NAMES BUILD 2, unit 2 (CN-4): "Needs" names each house through the door, handed the tab's settlement (the old card's
+// door, carried into the ledger at the switch: TABS SWITCH A 2, T-29 point 2 (b)).
 import { institutionDisplayNameShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
-// READER-R1 ruling 3: the gap rows the DM reads are the record-read lines, in the house voice.
-import { resourceGapLines, housesStillNeeded, exploitationGroupsShown } from '../../../domain/display/validationOnPage.js';
-import { FLUSH } from '../../../design/flush.js';
-import { tradeStoppedHere } from '../../../domain/display/chainStateShown.js';
-import { fullCardWordUnderSiege } from '../../../domain/display/economicsCrisisMarks.js'; // BAR3-LABELS-3 L3b
-import { plainGoodName } from '../../../domain/display/tradeListDisplay.js'; // W2-C-LEAVES-13 (15): no slash label
-import { commoditiesShown, FAILED_MARK } from '../../../domain/display/commoditiesShown.js'; // BAR5-FOOD (L3.failedFood)
-import { impliedGroundsOnPage } from '../../../domain/facts/houseInputAtHand.js'; // BIRTH-2: the grounds the houses prove (stored nowhere)
+import { resourceGapLines, housesStillNeeded } from '../../../domain/display/validationOnPage.js';
+import { fullCardWordUnderSiege } from '../../../domain/display/economicsCrisisMarks.js';
+import { plainGoodName } from '../../../domain/display/tradeListDisplay.js';
+import { commoditiesShown, FAILED_MARK } from '../../../domain/display/commoditiesShown.js';
+// The economics' view file stands where it stands on this lane; the joiner brings the view files together (T-29).
+import { upperFirst } from './economicsView.js';
+import { exploitationOf, cardStripeOf, strengthsOf, groundsOf, gapStripeOf, exportsOf, valColor as valueStripeOf } from './resourcesView.js';
+import { orderByName } from '../../../design/organic/lookOrder.js';
+
+/**
+ * new/tabs/ResourcesTab.jsx: THE RESOURCES TAB, the rebuilt ledger (LOOK LEDGER 1, 2026-12-11) switched into the old tab's
+ * path and name on the owner's word of 2026-12-14 ("yes i want the new versions over the old. make that switch
+ * immediately"; T-19 of the twentieth chair; TABS SWITCH A 2). The tab is set in the organic kit's devices with the
+ * ledger's forms as Economics' ledger uses them; its view (resourcesView.js) stands beside it.
+ *
+ * `ResourceChainCard` is the old tab's one worked-resource card, KEPT HERE UNDER ITS NAME, ITS CODE UNCHANGED (T-19 point 2
+ * (b)): the dossier's search mounts a chain through it (src/components/dossier/DossierSearchResults.jsx). The tab itself
+ * draws each chain as the kit's entry (`LedgerCard`), handed each stage what the old section handed the card.
+ *
+ * Each part is handed what the old tab handed the same part, field by field: `LedgerCard` takes ResourceChainCard's own
+ * props (`chain`, `stage`, `settlement`, `moved`); `drawsOnOf` takes DrawsOn's `deps`; `LedgerLines` takes DeskLines' four
+ * props. A colour the old tab drew with no word (a card's grade, a gap's severity, an export's value) goes to the entry as
+ * `todayStripe`, so the owner's accent (DEVICE_CHOICES) decides whether it is drawn.
+ */
 
 /**
  * WHAT A RESOURCE DRAWS ON (`exploitation.*[].dependsOn`). Its only reader was Economics'
@@ -124,197 +145,167 @@ export function ResourceChainCard({ chain, stage, settlement = null, moved = fal
   );
 }
 
-/** DS-ECO-11's one position on this page; named once so the header and the paragraph read the same row. */
+/** DS-ECO-11's one position on this page, spelled once (the old tab's GROUND_MOUNT). */
 const GROUND_MOUNT = 'resources.groundAndWorkings';
 
+/** The heads' names, keyed by address (the section list prints them; the head prints them in the device's case). */
+export const RESOURCES_HEADS = Object.freeze({
+  'resources-exploitation': 'Resource Exploitation',
+  'resources-nearby': 'Nearby Resources',
+  'resources-gaps': 'Gaps & Opportunities',
+  'resources-exports': 'Export Potential',
+  'resources-effects': 'Terrain Effects',
+});
+
 /**
- * @param {object} props
- * @param {object} props.settlement
- * @param {object} [props.narrativeNote]
- * @param {boolean} [props.publicDossier] §885.3 — a free, anonymous gallery viewer draws no
- *   corpus prose. Threaded from OutputContainer and answered inside economyDeskRead.
- * @param {boolean} [props.playerView] the desk audience, the PowerTab term exactly.
+ * ProseParagraph.jsx :: MentionText, mirrored with the look's link form (unit L; E-28 point 6 as E-69 point 4 corrects it), as
+ * the houses' twins mirror it: the live component hands its links no style, so the twin segments the words as it does (the
+ * same `linkMentions`) and draws each link in the look's form (`lookLink.js :: LOOK_LINK_STYLE`). It changes how a link is
+ * drawn, never whether a name is a link.
  */
-export function ResourcesTab({settlement:r, narrativeNote, publicDossier = false, playerView = false}) {
-  // THE PHONE PROSE FLOOR — the strategic-value line, the opportunity notes, a
-  // gap's impact and the terrain effects. Bound above the early return so the
-  // hook order is stable; the resource names and value chips keep their steps.
-  const mobile = useIsMobile();
+function LedgerMentions({ text }) {
+  const { index, scope } = useDossierEntities();
+  if (typeof text !== 'string' || !text) return text ?? null;
+  const segments = linkMentions(text, index, scope, { selfId: null, structural: false });
+  if (segments.length === 1 && segments[0].type === 'text') return text;
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+}
+
+/** One mounted position drawn as one paragraph (EconomicsGlance :: DeskLines' props, in the kit's type). */
+function LedgerLines({ mount, rungs, settlementName, tier }) {
+  const lines = (rungs || []).map((rung) => drawnAtMount(mount, rung)?.sentence).filter(Boolean);
+  if (lines.length === 0) return null;
+  const { paragraph } = weaveBlock(lines, { settlementName, tierNoun: tierNounFor(tier) });
+  if (!paragraph) return null;
+  return <p className="lk-ledger-desk"><LedgerMentions text={paragraph} /></p>;
+}
+
+/** ResourcesTab :: DrawsOn, as an entry's line (its `deps` only). */
+function drawsOnOf(deps) {
+  const list = Array.isArray(deps) ? deps.filter((d) => typeof d === 'string' && d) : [];
+  return list.length ? [{ label: 'Draws on', value: list.join(', ') }] : [];
+}
+
+/** The flow of goods as the live card sets it: the resource, then each good after an arrow. */
+function FlowLine({ goods }) {
+  return <p className="lk-ledger-line">{goods.map((g, j) => <React.Fragment key={j}>{j > 0 && <span> → </span>}<span>{g}</span></React.Fragment>)}</p>;
+}
+
+/** ResourcesTab :: ResourceChainCard, in the kit: the grade as the clerk's word, the value as the entry's kind. */
+export function LedgerCard({ chain, stage, settlement = null, moved = false }) {
+  const name = plainGoodName(resourceDisplayName(chain.rawResource));
+  const value = stage === 'failed' ? null : `${chain.exportValue} value`;
+  if (stage === 'unexploited') {
+    const needs = housesStillNeeded(settlement, chain?.processingInstitutions);
+    const goods = [name, ...(moved ? [] : (chain.intermediateGoods || [])).map((g) => plainGoodName(g)), ...(chain.finalProducts || []).slice(0, moved ? 0 : 2)];
+    return (
+      <Entry name={name} word="Unexploited" kind={value} todayStripe={cardStripeOf(stage)}
+        lines={[...(needs.length > 0 ? [{ label: 'Needs', value: needs.map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (settlement)) || n).join(', ') }] : []), ...(moved ? [] : drawsOnOf(chain.dependsOn))]}>
+        <FlowLine goods={goods} />
+      </Entry>
+    );
+  }
+  if (stage === 'failed') return <Entry name={name} word="Failed this year" todayStripe={cardStripeOf(stage)} />;
+  if (stage === 'partial') {
+    const goods = [name, ...(moved ? [] : (chain.intermediateGoods || [])).map((g) => plainGoodName(g))];
+    return (
+      <Entry name={name} word="Partial" kind={value} todayStripe={cardStripeOf(stage)} lines={drawsOnOf(chain.dependsOn)}>
+        <FlowLine goods={goods} />
+      </Entry>
+    );
+  }
+  const besieged = fullCardWordUnderSiege(settlement, chain);
+  return <Entry name={name} word={besieged ? besieged.charAt(0).toUpperCase() + besieged.slice(1) : 'Fully exploited'} kind={value}
+    todayStripe={cardStripeOf(stage, !!besieged)} lines={drawsOnOf(chain.dependsOn)} />;
+}
+
+/** A ground as the live chip names it, with the custom mark "✦" where the ground is the owner's own. */
+const groundItem = (g, rk) => ({ name: g.fmtKey(rk), mark: g.custom.has(rk) ? '✦' : null });
+
+/**
+ * WHAT THE PAGE HANDS ITS WORKED CHAINS' ENTRIES, for one record, stage by stage as the page draws them (unexploited,
+ * partial, full, failed): each card's props as the page hands them, its key, and the stage it is filed under. The one function the page and the
+ * dossier search's results both call, so that a chain found by the search is drawn exactly as this page draws it (the
+ * owner's word of about 02:08 UTC on 2026-12-20).
+ * @param {any} r
+ */
+export function ledgerEntriesOf(r) {
+  const groups = exploitationOf(r);
+  return {
+    unexploited: groups.unexploited.map((x, i) => ({ key: `u${i}`, filed: x.filed, props: { chain: x.card, stage: 'unexploited', settlement: r, moved: x.moved } })),
+    partial: groups.partial.map((x, i) => ({ key: `p${i}`, filed: x.filed, props: { chain: x.card, stage: 'partial', moved: x.moved } })),
+    full: groups.full.map((x, i) => ({ key: `f${i}`, filed: x.filed, props: { chain: x.card, stage: 'full', settlement: r } })),
+    failed: groups.failed.map((x, i) => ({ key: `x${i}`, filed: x.filed, props: { chain: x.card, stage: 'failed' } })),
+  };
+}
+
+/**
+ * The page. The old tab's props, and the old tab's reads in its order.
+ * @param {{ settlement: any, narrativeNote?: string|null, publicDossier?: boolean, playerView?: boolean }} props
+ */
+export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = false, playerView = false }) {
   const res = r?.resourceAnalysis;
-  if (!res) return <Empty message="No resource data available."/>;
-  const _config = r?.config || {};
-  // THE ECONOMY DESK, through its one caller. DS-ECO-11 renders here and nowhere else.
+  if (!res) return <Surface as="article" className="lk-page lk-ledger-page"><p className="lk-ledger-line lk-i">No resource data available.</p></Surface>;
   const deskProse = economyDeskRead(r, { publicDossier, playerView, publicSite: 'economy:resources', tier: r?.tier });
-  // ⭐ ONE STRATEGIC-VALUE SENTENCE (RULINGS-T2 T2-9): DS-ECO-11's lens, on every view (the shared
-  // page prints the owner's player-view draw: SW-B7b). The generator's rated line (`strategicValue`)
-  // LEFT with that cause: no owner view reached it (0 of 300 towns), and a page with no draw is silent.
-  // ⭐ THE GAPS READ THE RECORD (READER-R1, the chair's ruling 3). The generator's gap rows
-  // ("Mill exists but lacks access to grain") ask the catalogue, not the place; a gap prints
-  // here only when the record holds none of the house's inputs, as a fact about the place.
-  // The raw rows and the priority notes (the generator's sliders: "Strong economic focus…")
-  // are on the Viability tab's staff panel only.
   const gapLines = resourceGapLines(r);
-
-  // Imports: object {critical:[], recommended:[], reasons:{}}
-
-  // Exploitation buckets: the grade each card PRINTS (P1, W2-C-LEAVES-3): the chain model governs the yes or no where it
-  // takes the resource, through the one reader the "No one here works" sentence and the PDF read.
-  const shown = exploitationGroupsShown(r);
-  const byRes = (a,b)=>(a.card.rawResource||'').localeCompare(b.card.rawResource||'');
-  const unexploited    = [...shown.unexploited].sort(byRes);
-  const partExploited  = [...shown.partial].sort(byRes);
-  const fullExploited  = [...shown.full].sort(byRes);
-  const famineFailed   = [...shown.failed].sort(byRes);
-
-  // Terrain accent color
-  const terrainColor = {
-    Coastal:'#1a3a6a', Plains:'#3a6a1a', Forest:'#1a5a28',
-    Hills:'#6a4a1a', Mountains:'#4a4a5a', River:'#1a5a6a',
-    Desert:'#8a5a1a', Swamp:'#2a5a3a', Tundra:'#3a4a6a',
-  }[res.terrain] || '#a0762a';
+  const groups = ledgerEntriesOf(r);
+  const strengths = strengthsOf(res);
+  const g = groundsOf(r);
+  const exportsShown = exportsOf(res);
+  const any = groups.unexploited.length > 0 || groups.partial.length > 0 || groups.full.length > 0 || groups.failed.length > 0;
 
   return (
-    <div style={{...sans}}>
+    <Surface as="article" className="lk-page lk-ledger-page">
       <NarrativeNote note={narrativeNote} />
 
-      {/* ── TERRAIN IDENTITY HEADER ───────────────────────────────────────── */}
-      <div style={{background:`linear-gradient(to right, ${terrainColor}18, ${terrainColor}08)`,border:`1px solid ${terrainColor}35`,borderLeft:`4px solid ${terrainColor}`,padding:'14px 18px',...FLUSH}}>
-        <div style={{display:'flex',alignItems:'flex-start',gap:14,flexWrap:'wrap'}}>
-          <div style={{flex:1,minWidth:160}}>
-            <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:terrainColor,marginBottom:4}}>Terrain</div>
-            <div style={{fontSize: FS['22'],fontWeight:700,color:swatch.inkMag,lineHeight:1.1,marginBottom:6}}>{res.terrain||'Unknown'}</div>
-          </div>
-          {res.economicStrengths?.length>0&&<div style={{flex:'2 1 200px'}}>
-            <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:swatch.inkMag3,marginBottom:6}}>What the land offers</div>
-            <div style={{display:'flex',flexWrap:'wrap',gap:5}}>
-              {[...res.economicStrengths].sort((a,b)=>(a||'').localeCompare(b||'')).map((s,i)=>(
-                <span key={i} style={{fontSize:chromeFontSize(FS.xs, mobile),fontWeight:600,color:swatch.success,background:swatch['#E0F0E4'],border:'1px solid #a8d8b0',padding:'2px 9px'}}>✓ {s}</span>
-              ))}
-            </div>
-          </div>}
-        </div>
-      </div>
+      <section className="lk-ledger-head">
+        <FieldList rows={[{ label: 'Terrain', value: res.terrain || 'Unknown' }]} />
+        {strengths.length > 0 && <Roll label="What the land offers" items={strengths} />}
+      </section>
 
-      {/* ── CRITICAL IMPORTS (what they can't produce) ───────────────────── */}
-      {(unexploited.length>0||partExploited.length>0||fullExploited.length>0||famineFailed.length>0)&&<Section title="Resource Exploitation" collapsible defaultOpen>
-        <div style={{display:'flex',flexDirection:'column',gap:8}}>
+      {any && (
+        <SectionFold head={RESOURCES_HEADS['resources-exploitation']} id="resources-exploitation">
+          {groups.unexploited.map((e) => <LedgerCard key={e.key} {...e.props} />)}
+          {groups.partial.map((e) => <LedgerCard key={e.key} {...e.props} />)}
+          {groups.full.map((e) => <LedgerCard key={e.key} {...e.props} />)}
+          {groups.failed.map((e) => <LedgerCard key={e.key} {...e.props} />)}
+        </SectionFold>
+      )}
 
-          {/* Unexploited — most interesting for DMs */}
-          {unexploited.map((x,i)=><ResourceChainCard key={i} chain={x.card} stage="unexploited" settlement={r} moved={x.moved}/>)}
+      <LedgerLines mount={GROUND_MOUNT} settlementName={r?.name} tier={r?.tier} rungs={[deskProse.strategicValue, deskProse.exploitation, deskProse.resourceCondition]} />
 
-          {/* Partially exploited */}
-          {partExploited.map((x,i)=><ResourceChainCard key={i} chain={x.card} stage="partial" moved={x.moved}/>)}
+      {g.shown && (
+        <SectionFold head={RESOURCES_HEADS['resources-nearby']} id="resources-nearby">
+          {g.besieged && g.abundant.length > 0 && <Roll items={g.abundant.map((rk) => groundItem(g, rk))} />}
+          {g.proven.length > 0 && <Roll items={g.proven.map((rk) => ({ name: g.fmtKey(rk) }))} />}
+          {g.depleted.length > 0 && <Roll label="Depleted" items={g.depleted.map((rk) => groundItem(g, rk))} />}
+          {!g.besieged && g.abundant.length > 0 && <Roll label="Abundant" items={g.abundant.map((rk) => groundItem(g, rk))} />}
+          {res.availableResources?.length > 0 && (
+            <Roll label="Commodities available" items={orderByName(commoditiesShown(r), (item) => upperFirst(item.label)).map((item) => upperFirst(item.failed ? `${item.label} (${FAILED_MARK})` : item.label))} />
+          )}
+        </SectionFold>
+      )}
 
-          {/* Fully exploited */}
-          {fullExploited.map((x,i)=><ResourceChainCard key={i} chain={x.card} stage="full" settlement={r}/>)}
+      {gapLines.length > 0 && (
+        <SectionFold head={RESOURCES_HEADS['resources-gaps']} id="resources-gaps">
+          {gapLines.map((gap, i) => <Entry key={i} name={null} todayStripe={gapStripeOf(gap.severity)}>{gap.impact}</Entry>)}
+        </SectionFold>
+      )}
 
-          {/* The food the famine failed (V2: the record's failed source) */}
-          {famineFailed.map((x,i)=><ResourceChainCard key={i} chain={x.card} stage="failed"/>)}
-        </div>
-      </Section>}
+      {exportsShown.length > 0 && (
+        <SectionFold head={RESOURCES_HEADS['resources-exports']} open={false} id="resources-exports">
+          {exportsShown.map((e, i) => (
+            <Entry key={i} name={e.product || e.good || e.name} todayStripe={valueStripeOf(e.value || 'medium')}>{e.reason || null}</Entry>
+          ))}
+        </SectionFold>
+      )}
 
-      {/* ── THE GROUND AND ITS WORKINGS (DS-ECO-11 at resources.groundAndWorkings) ──
-          TWO LENSES SINCE THE UX CONSOLIDATION (2026-10-30, T2-9): the strategic-value
-          sentence (which stands in for the generator's line in the header on DM views) and the
-          ONE resource line on the Resource Exploitation section, UNDER the chains it reads (the
-          block law, X-16: prose never above the fact it explains). The terrain lens
-          is cut (the Overview's place passage owns the ground, X-1) and the strengths lens is
-          cut (the chips above are the strengths, R2). */}
-      <DeskLines mount={GROUND_MOUNT} settlementName={r?.name} tier={r?.tier} rungs={[deskProse.strategicValue, deskProse.exploitation, deskProse.resourceCondition]} />
-
-      {/* ── AVAILABLE RAW RESOURCES ───────────────────────────────────────── */}
-      {(r?.config?.nearbyResources?.length>0||res.availableResources?.length>0||impliedGroundsOnPage(r).there.length>0||impliedGroundsOnPage(r).used.length>0)&&<Section title="Nearby Resources" collapsible defaultOpen={true}>
-        {(() => {
-          const allRes = [...(r?.config?.nearbyResources || [])].sort();
-          // BIRTH-2 (BR4 (b), BR5; the audit's W1 and W2): THE GROUND A HOUSE PROVES is printed here and stored nowhere: there,
-          // under the section's own title without "Abundant" (one quarry does not prove plenty); used up, under "Depleted"
-          const implied = impliedGroundsOnPage(r);
-          const depleted = [...new Set([...(r?.config?.nearbyResourcesDepleted || []), ...implied.used])].sort();
-          const abundant = allRes.filter(rk => !depleted.includes(rk));
-          const customSet = new Set(r?.config?.nearbyResourcesCustom || []);
-          const fmtKey = rk => (!customSet.has(rk) && Object.hasOwn(RESOURCE_DISPLAY_LABELS, rk)) ? RESOURCE_DISPLAY_LABELS[rk] : rk.replace(/_/g,' ').replace(/\b./g,c=>c.toUpperCase()); // TAIL-DISPLAY-ECON-4 (X26): A RESOURCE'S NAME HAS ONE HOME, the catalogue's own label (RESOURCE_DATA[k].label, through the seam's verbatim table); a custom ground keeps its key's words
-          // W2-C-LEAVES-SIDE (the cut's #937): under a siege in force the grounds around the walls are not called
-          // "Abundant" (the tab's own food line says the siege has taken the outlying fields): the word of plenty is
-          // left out and the grounds print first, unlabelled, under the section's own title (never under "Depleted").
-          const besieged = tradeStoppedHere(r);
-          const abundantChips = abundant.map((rk,i)=>customSet.has(rk)
-            ? <span key={i} style={{fontSize:chromeFontSize(FS.xs, mobile),color:GOLD_DEEP,...GOLD_TINT,borderWidth:1,borderStyle:'solid',padding:'2px 9px',display:'inline-flex',alignItems:'center',gap:4}}>{fmtKey(rk)}<span style={{fontWeight:800}}>✦</span></span>
-            : <span key={i} style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.success,background:swatch['#FAF8F4'],border:'1px solid #88c880',padding:'2px 9px'}}>{fmtKey(rk)}</span>);
-          const provenChips = implied.there.filter(rk => !allRes.includes(rk)).sort().map((rk,i)=><span key={`p${i}`} style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.success,background:swatch['#FAF8F4'],border:'1px solid #88c880',padding:'2px 9px'}}>{fmtKey(rk)}</span>);
-          return <>
-            {besieged&&abundant.length>0&&<div data-testid="resources-grounds-besieged" style={{marginBottom:8}}>
-              <div style={{display:'flex',flexWrap:'wrap',gap:5}}>{abundantChips}</div>
-            </div>}
-            {provenChips.length>0&&<div data-testid="resources-grounds-proven" style={{marginBottom:8}}>
-              <div style={{display:'flex',flexWrap:'wrap',gap:5}}>{provenChips}</div>
-            </div>}
-            {depleted.length>0&&<div style={{marginBottom:8}}>
-              <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:swatch['#C05000'],letterSpacing:'0.06em',marginBottom:4}}>Depleted</div>
-              <div style={{display:'flex',flexWrap:'wrap',gap:5}}>
-                {depleted.map((rk,i)=>customSet.has(rk)
-                  ? <span key={i} style={{fontSize:chromeFontSize(FS.xs, mobile),color:GOLD_DEEP,...GOLD_TINT,borderWidth:1,borderStyle:'solid',padding:'2px 9px',fontWeight:600,display:'inline-flex',alignItems:'center',gap:4}}>{fmtKey(rk)}<span style={{fontWeight:800}}>✦</span></span>
-                  : <span key={i} style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch['#8B3000'],background:swatch['#FFF3ED'],border:'1px solid #e08040',padding:'2px 9px',fontWeight:600}}>{fmtKey(rk)}</span>)}
-              </div>
-            </div>}
-            {!besieged&&abundant.length>0&&<div style={{marginBottom:res.availableResources?.length>0?8:0}}>
-              <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:swatch.success,letterSpacing:'0.06em',marginBottom:4}}>Abundant</div>
-              <div style={{display:'flex',flexWrap:'wrap',gap:5}}>
-                {abundantChips}
-              </div>
-            </div>}
-            {res.availableResources?.length>0&&<div style={{paddingTop:6,borderTop:'1px solid #e8dcc8'}}>
-              <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:MUTED,letterSpacing:'0.06em',marginBottom:4}}>Commodities available</div>
-              <div style={{display:'flex',flexWrap:'wrap',gap:5}}>
-                {/* BAR5-FOOD (L3.failedFood): the famine's failed food is marked where it is listed (commoditiesShown.js) */}
-                {commoditiesShown(r).map((item,i)=><span key={i} style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag2,background:swatch['#F0EAD8'],border:'1px solid #d8c890',padding:'2px 9px',textTransform:'capitalize'}}>{item.failed ? `${item.label} (${FAILED_MARK})` : item.label}</span>)}
-              </div>
-            </div>}
-          </>;
-        })()}
-      </Section>}
-
-      {/* ── GAPS & OPPORTUNITIES (combined) ──────────────────────────────── */}
-      {gapLines.length>0&&<Section title="Gaps & Opportunities" collapsible defaultOpen accent="#5a2a8a">
-        <div style={{display:'flex',flexDirection:'column',gap:6}}>
-          {gapLines.map((g,i)=>{
-            const sev = g.severity;
-            const gc = sev==='high'?'#8b1a1a':sev==='medium'?'#a0762a':'#6b5340';
-            const gbg = sev==='high'?'#fdf4f4':sev==='medium'?'#faf4e8':'#f7f0e4';
-            return <div key={i} style={{display:'flex',gap:8,padding:'8px 12px',background:gbg,border:`1px solid ${gc}40`,borderLeft:`3px solid ${gc}`}}>
-              <div style={{flex:1}}>
-                <span style={{fontSize:proseFontSize(FS.sm, mobile),color:swatch.inkMag2}}>{g.impact}</span>
-              </div>
-            </div>;
-          })}
-        </div>
-      </Section>}
-
-      {/* ── EXPORT POTENTIAL ─────────────────────────────────────────────── */}
-      {res.exports?.length>0&&<Section title="Export Potential" collapsible defaultOpen={false}>
-        <div style={{display:'flex',flexWrap:'wrap',gap:6}}>
-          {[...res.exports].sort((a,b)=>{
-              const vOrder={['very high']:0,high:1,medium:2,low:3};
-              return (vOrder[a.value||'medium']??2)-(vOrder[b.value||'medium']??2)||(a.good||'').localeCompare(b.good||'');
-            }).map((e,i)=>{
-            const v = e.value||'medium';
-            return <div key={i} style={{background:swatch['#FAF8F4'],border:'1px solid #a8d8b0',borderLeft:`3px solid ${valColor(v)}`,padding:'6px 10px',minWidth:0}}>
-              <div style={{fontSize:FS.sm,fontWeight:700,color:swatch.inkMag}}>{e.product||e.good||e.name}</div>
-              {e.reason&&<div style={{fontSize:proseFontSize(FS.xxs, mobile),color:swatch.inkMag3,marginTop:2}}>{e.reason}</div>}
-            </div>;
-          })}
-        </div>
-      </Section>}
-
-      {/* ── TERRAIN EFFECTS (only if data exists) ────────────────────────── */}
-      {res.featureEffects?.length>0&&<Section title="Terrain Effects" collapsible defaultOpen={false}>
-        {res.featureEffects.map((e,i)=>(
-          <div key={i} style={{padding:'6px 0',borderBottom:'1px solid #f0e8d8',fontSize:proseFontSize(FS.sm, mobile),color:swatch.inkMag2}}>
-            <strong style={{color:swatch.inkMag}}>{e.feature}:</strong> {e.effect}
-          </div>
-        ))}
-      </Section>}
-
-    </div>
+      {res.featureEffects?.length > 0 && (
+        <SectionFold head={RESOURCES_HEADS['resources-effects']} open={false} id="resources-effects">
+          {orderByName(res.featureEffects, (e) => String(e.feature ?? '')).map((e, i) => <p key={i} className="lk-ledger-line"><strong>{e.feature}:</strong> {e.effect}</p>)}
+        </SectionFold>
+      )}
+    </Surface>
   );
 }
 

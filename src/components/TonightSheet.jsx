@@ -6,11 +6,17 @@
  * "Tonight at the table". It is handed the composed sheet (domain/summary/tonightSheet.js ::
  * composeTonightSheet) and a palette, so the lantern table and the parchment session screen
  * each keep their own colours while the words are one.
+ *
+ * ITS FORM IS HANDED BY THE MOUNT (LOOK PANELS B 5, part 5.8; the chair's ruling T-52 point 2 (w)): `form` is "today"
+ * by default, the edged crisis box with its stripe, the people's left rule and the hooks' edged boxes, which the Table
+ * View carries; the session's screen hands "kit", the new look's form: no edged box and no stripe, the kit's eyebrow and
+ * hairline (its few rules in styles/organicEditStack.css, which that screen loads). Every word is the same in both.
  */
+import '../styles/organicKit.css'; // the kit's sheet, loaded with the kit (CURES REDS 2, unit 6)
 import { FS } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
-import { TONIGHT_COPY, printsAsWant, secretLeadOf } from '../domain/summary/tonightSheet.js';
+import { TONIGHT_COPY, personTagOf, printsAsWant, secretLeadOf } from '../domain/summary/tonightSheet.js';
 
 const serif = '"Crimson Text", Georgia, serif';
 
@@ -25,9 +31,11 @@ const serif = '"Crimson Text", Georgia, serif';
  * @property {string} accent section eyebrows
  */
 
-/** @param {{ children: import('react').ReactNode, color: string }} props */
-function Eyebrow({ children, color }) {
+/** @param {{ children: import('react').ReactNode, color: string, kit?: boolean }} props */
+function Eyebrow({ children, color, kit = false }) {
   const mobile = useIsMobile();
+  // the capitals are the style's, the word TONIGHT_COPY's (tests/components/dossierLabelCase.test.jsx reads them here)
+  if (kit) return <div className="oc-eyebrow lk-tonight__eyebrow" style={{ color, textTransform: 'uppercase' }}>{children}</div>;
   return (
     <div style={{
       fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800,
@@ -39,19 +47,19 @@ function Eyebrow({ children, color }) {
 }
 
 /**
- * @param {{ sheet: import('../domain/summary/tonightSheet.js').TonightSheet, palette: TonightPalette }} props
+ * @param {{ sheet: import('../domain/summary/tonightSheet.js').TonightSheet, palette: TonightPalette, form?: 'today' | 'kit' }} props
  */
-export default function TonightSheet({ sheet, palette }) {
+export default function TonightSheet({ sheet, palette, form = 'today' }) {
   const mobile = useIsMobile();
-  const why = { seat: TONIGHT_COPY.seat, secret: TONIGHT_COPY.secret, cleric: TONIGHT_COPY.cleric };
+  const kit = form === 'kit';
   return (
-    <section aria-label={TONIGHT_COPY.title} data-tonight-sheet="" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+    <section aria-label={TONIGHT_COPY.title} data-tonight-sheet="" className={kit ? 'lk-tonight' : undefined} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       {sheet.opening && (
-        <div style={{
+        <div className={kit ? 'lk-tonight__ruled' : undefined} style={kit ? undefined : {
           padding: '10px 12px', background: palette.card,
           border: `1px solid ${palette.rule}`, borderLeft: `3px solid ${palette.alarm}`,
         }}>
-          <Eyebrow color={palette.alarm}>{sheet.crisis ? TONIGHT_COPY.crisis : TONIGHT_COPY.urgent}</Eyebrow>
+          <Eyebrow color={palette.alarm} kit={kit}>{sheet.crisis ? TONIGHT_COPY.crisis : TONIGHT_COPY.urgent}</Eyebrow>
           <div style={{ fontFamily: serif, fontSize: proseFontSize(FS.lg, mobile), color: palette.ink, lineHeight: 1.4 }}>
             {sheet.opening}
           </div>
@@ -60,13 +68,13 @@ export default function TonightSheet({ sheet, palette }) {
 
       {sheet.people.length > 0 && (
         <div>
-          <Eyebrow color={palette.accent}>{TONIGHT_COPY.people}</Eyebrow>
+          <Eyebrow color={palette.accent} kit={kit}>{TONIGHT_COPY.people}</Eyebrow>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {sheet.people.map((p) => (
-              <div key={p.name} style={{ paddingLeft: 9, borderLeft: `2px solid ${palette.rule}` }}>
+              <div key={p.name} className={kit ? 'lk-tonight__ruled' : undefined} style={kit ? undefined : { paddingLeft: 9, borderLeft: `2px solid ${palette.rule}` }}>
                 <div style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.md, color: palette.ink }}>{p.name}</div>
                 <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: palette.faint }}>
-                  {[p.role, p.castLabel || why[p.why]].filter(Boolean).join(' · ')}
+                  {personTagOf(p)}
                 </div>
                 {p.line && (
                   <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: palette.body, lineHeight: 1.45 }}>
@@ -83,7 +91,7 @@ export default function TonightSheet({ sheet, palette }) {
 
       {sheet.facts.length > 0 && (
         <div>
-          <Eyebrow color={palette.accent}>{TONIGHT_COPY.facts}</Eyebrow>
+          <Eyebrow color={palette.accent} kit={kit}>{TONIGHT_COPY.facts}</Eyebrow>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
             {sheet.facts.map((f) => (
               <div key={f.id} style={{ fontSize: proseFontSize(FS.sm, mobile), color: palette.body, lineHeight: 1.45 }}>
@@ -96,10 +104,10 @@ export default function TonightSheet({ sheet, palette }) {
 
       {sheet.hooks.length > 0 && (
         <div>
-          <Eyebrow color={palette.accent}>{TONIGHT_COPY.hooks}</Eyebrow>
+          <Eyebrow color={palette.accent} kit={kit}>{TONIGHT_COPY.hooks}</Eyebrow>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {sheet.hooks.map((h) => (
-              <div key={h.text} style={{
+              <div key={h.text} className={kit ? 'lk-tonight__ruled' : undefined} style={kit ? undefined : {
                 padding: '8px 10px', background: palette.card,
                 border: `1px solid ${palette.rule}`,
               }}>

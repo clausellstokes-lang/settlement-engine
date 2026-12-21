@@ -50,7 +50,7 @@ export const CRISIS_PAGE_COPY = Object.freeze({
   editedTitle: 'Named by you',
   edit: '✎ Edit',
   done: 'Done',
-  revert: 'As the engine has it',
+  revert: 'As recorded',
   cancel: 'Cancel',
   remove: 'Remove',
   add: 'Add',

@@ -87,8 +87,10 @@ describe('the founder purchase path is absent from the rendered pricing page', (
     expect(text.length, 'the pricing page rendered almost nothing — the negatives below are vacuous')
       .toBeGreaterThan(200);
     expect(text, 'the charter band must still be on the page').toContain(tp('band2.charter.name'));
+    // The charter's lead says it since the strict pass (unit B, rows 92 and 94): "…given by invitation".
+    expect(tp('band2.charter.lead', { seats: 30 })).toMatch(/given by invitation/);
     expect(text, 'the charter must say a chair is given, never sold')
-      .toContain(tp('band2.charter.capNote'));
+      .toContain(tp('band2.charter.lead', { seats: 30 }));
     expect(text, 'the charter CTA must ask for a chair').toContain(tp('band2.charter.cta'));
     expect(tp('band2.charter.cta')).toBe('Request a chair');
     expect(text).toMatch(/by invitation/i);

@@ -308,7 +308,7 @@ export function pageCensusFindings(settlement, views) {
     return origin && by && FOUNDER.test(origin) && !/^was founded as/.test(origin) && founderKind(origin) !== founderKind(by) ? [`Origin: ${origin}`, `Founded by: ${by}`] : null;
   });
   run('P7b', () => {
-    const first = OV[OV.indexOf('Settlement Origin▲') + 1] || '';
+    const first = OV[OV.findIndex((l) => /^Settlement Origin[▲▼▴▾]$/.test(l)) + 1] || ''; // the fold's mark, either pair (CURES LOOK B 2, (47))
     return /wharf/.test(first) && /trading port|maritime hub|naval base|natural harbour|shipwright/.test(origin) ? [first, `Origin: ${origin}`] : null;
   });
   run('P8any', () => {
@@ -322,7 +322,7 @@ export function pageCensusFindings(settlement, views) {
   run('P9', () => {
     const at = D.indexOf('Beasts & Monsters');
     if (at < 0) return null;
-    const rating = (D[at + 1] || '').replace(/[▲▼]/g, ''); const text = D[at + 2] || ''; const p = beast.find((x) => x.re.test(text));
+    const rating = (D[at + 1] || '').replace(/[▲▼▴▾]/g, ''); const text = D[at + 2] || ''; const p = beast.find((x) => x.re.test(text));
     return p && /settled/.test(p.key) && /Critical|Weak/.test(rating) ? [`Beasts & Monsters: ${rating}`, `[${p.key}] ${text}`] : null;
   });
   run('P10', () => {
@@ -368,7 +368,10 @@ export function pageCensusFindings(settlement, views) {
     return counts.length >= 2 && new Set(counts).size > 1 ? [counts[0], counts[1]] : null;
   });
   run('P17', () => {
-    const at = E.indexOf('Produced locally'); const produced = at >= 0 ? E[at + 1] || '' : '';
+    // the roll prints each good on a line of its own after its label; the list runs to the next label of the page (a roll's or Food security's)
+    const at = E.indexOf('Produced locally'); const items = [];
+    if (at >= 0) for (const l of E.slice(at + 1)) { if (/^(Exports|Imports|Food security)$/.test(l) || l.length > 60 || items.length >= 80) break; items.push(l); }
+    const produced = items.join(', ');
     const named = NOT_A_GOOD.map((x) => s(x).toLowerCase()).filter((x) => produced.toLowerCase().includes(x));
     const access = produced.match(/[a-z ]*access|[A-Z][a-z]+ services/g) || [];
     return named.length || access.length ? [`Produced locally: ${produced}`, [...new Set([...named, ...access])].join(', ')] : null;
@@ -390,7 +393,8 @@ export function pageCensusFindings(settlement, views) {
     return l && !obj(econ.foodSecurity).hasSiege ? [l.slice(0, 120), 'not besieged'] : null;
   });
   run('NEW1', () => {
-    const head = OV[1] || ''; const at = OV.indexOf('Defense'); const verdict = at >= 0 ? OV[at + 1] || '' : '';
+    // the status row is ONE rendered line, the label with its colon and the verdict after it (either spelling of the label)
+    const head = OV[1] || ''; const verdict = (OV.map((l) => /^Defen[cs]e:\s*(.+)$/.exec(l)).find(Boolean) || [])[1] || '';
     if (/underdefended/.test(head) && /^(Defensible|Well-defended|Fortress)$/.test(verdict)) return [head.slice(head.lastIndexOf('·')), `Defense ${verdict}`];
     if (/strong military presence/.test(head) && /^(Undefended|Lightly defended|Vulnerable)$/.test(verdict)) return [head.slice(head.lastIndexOf('·')), `Defense ${verdict}`];
     return null;

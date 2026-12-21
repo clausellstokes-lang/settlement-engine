@@ -47,6 +47,7 @@ describe('unit 2, batch src/domain/display (c): the Medical Readiness row names 
   test.each(CASES)('the healer\'s house (culture %s, door %s)', (culture, door) => {
     const row = deriveSupportingCapabilities(/** @type {any} */ (town(culture))).find((c) => c.label === 'Medical Readiness');
     expect(row?.note).toMatch(/Wounds and fevers treated one at a time/);
+    // anchored: the line above proves the same note holds the house's line, so the collection is the live print
     expect(row?.note).not.toMatch(/\(5-10\)/);
     expect(DOOR.test(String(row?.note))).toBe(door);
   });

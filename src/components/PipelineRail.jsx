@@ -40,6 +40,7 @@ import { simulationSpineRows } from '../domain/simulationSpine.js';
 import { t } from '../copy/index.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
+import { INK as OINK } from '../design/organic/ink.js'; // CARDS 4: the kit's hairline above the spine
 
 // Visual grammar — kept here so the rail's identity is one read.
 const COG_COLOR = swatch['#8C6F32'];      // gold-700 (procedural, bronze cog)
@@ -133,14 +134,14 @@ function SimulationSpine({ settlement, exportsShown = null }) {
   const rows = simulationSpineRows(settlement, { exportsShown });
   if (!rows.length) return null;
   return (
+    // ON THE PAPER (CARDS 4, AA-9 point 4; the record's form, the chair's ruling of 06:56 UTC): the page's own entry, under
+    // the kit's hairline with the kit's `.lk-entry` padding; no ground, no box, no side bar.
     <section
       aria-label="Simulation spine"
       style={{
         marginBottom: 14,
-        padding: '10px 12px',
-        background: swatch.white,
-        border: `1px solid ${RAIL_BORDER}`,
-        borderLeft: `3px solid ${COG_COLOR}`,
+        padding: '0.7rem 0 0.75rem',
+        borderTop: `1px solid ${OINK.hairline}`,
         fontFamily: sans,
       }}
     >
@@ -195,7 +196,7 @@ export default function PipelineRail({ compact = false, settlement: settlementPr
 
   return (
     <aside
-      aria-label="How this was simulated"
+      aria-label="How it was made"
       style={{
         background: RAIL_BG,
         border: `1px solid ${RAIL_BORDER}`,
@@ -211,14 +212,6 @@ export default function PipelineRail({ compact = false, settlement: settlementPr
         }}>
           {t('pipeline.title')}
         </h3>
-        <p style={{
-          margin: '4px 0 0',
-          fontSize: FS.sm, fontStyle: 'italic', color: BODY,
-          fontFamily: serif_,
-          lineHeight: 1.5,
-        }}>
-          {t('pipeline.subtitle')}
-        </p>
         {/* Visual legend — explains the cog vs quill grammar exactly
             once, at the top, so the meaning is set before the user
             reads any step. Viewer mode has no step list, so no legend. */}

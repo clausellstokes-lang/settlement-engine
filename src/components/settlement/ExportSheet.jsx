@@ -14,26 +14,23 @@
  *
  * Some variants are disabled by phase: a Timeline Packet from a draft
  * settlement would print an empty timeline chapter, which is useless.
+ *
+ * THE NEW LOOK (LOOK PANELS 1, part 3): one sheet of the page's paper over the dimmed page, ruled by
+ * hairlines in the page's own ink; no shadow and no icon; each kind of export an entry ruled off from
+ * the next, the picked one marked by its tick; the close a verb that says its name. Pinned in
+ * tests/components/lookPanelsExportSheet.test.jsx.
  */
 
 import { useState, useEffect } from 'react';
 import { FS, swatch } from '../theme.js';
-import { FileText, X, BookMarked, Clock, Edit3, Swords } from 'lucide-react';
 import { useStore } from '../../store/index.js';
 import { PDF_VARIANTS } from '../../pdf/variants.js';
 import { t } from '../../copy/index.js';
-import IconButton from '../primitives/IconButton.jsx';
 import Button from '../primitives/Button.jsx';
 import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
-const VARIANT_ICON = {
-  draft_brief:     Edit3,
-  canon_dossier:   BookMarked,
-  timeline_packet: Clock,
-  campaign_state:  Swords,
-};
 
 // pdf-5: canon-only flagship variants. Their headline chapters (timeline / live
 // Faith & War) are `if-canon`, so a DRAFT-phase export of one silently drops them.
@@ -96,7 +93,6 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
 
   const variants = Object.entries(PDF_VARIANTS).map(([id, spec]) => ({
     id, ...spec,
-    Icon: VARIANT_ICON[id] || FileText,
     disabled: isDisabledVariant(id),
     disabledReason: isDisabledVariant(id)
       ? 'Available once the settlement is canonized.'
@@ -119,12 +115,12 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
       <div style={sheetStyle}>
         <header style={headerStyle}>
           <h2 id="export-sheet-title" style={titleStyle}>
-            <FileText size={16} aria-hidden="true" /> {t('export.sheetTitle')}
+            {t('export.sheetTitle')}
           </h2>
-          <IconButton Icon={X} label="Close" tone="ghost" size="sm" onClick={onClose} />
+          <button type="button" aria-label="Close" onClick={onClose} style={verbStyle}>Close</button>
         </header>
 
-        <div style={{ padding: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div style={{ padding: '4px 12px 12px', display: 'flex', flexDirection: 'column' }}>
           {variants.map(v => (
             <VariantCard
               key={v.id}
@@ -138,7 +134,7 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
         {hasFoundry && (
           <div style={{ padding: '0 12px 8px' }}>
             <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: swatch.inkMag3, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 6 }}>Format</div>
-            <div style={{ display: 'flex', gap: 6 }}>
+            <div data-blot-set style={{ display: 'flex', gap: 6 }}>
               {[{ id: 'pdf', label: 'PDF Dossier' }, { id: 'foundry', label: 'Foundry VTT Module' }].map(opt => (
                 <Button
                   key={opt.id}
@@ -154,7 +150,7 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
             </div>
             {format === 'foundry' && (
               <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: swatch.inkMag3, fontStyle: 'italic', lineHeight: 1.4, marginTop: 6 }}>
-                A module zip: the dossier as journal pages. Extract into Foundry&apos;s Data/modules and enable. The journals import on first load.
+                A module zip: the dossier as journal pages.
               </div>
             )}
           </div>
@@ -163,8 +159,8 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
         {hasAi && (
           <div style={{ padding: '0 12px 4px' }}>
             <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: swatch.inkMag3, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 6 }}>Source</div>
-            <div style={{ display: 'flex', gap: 6 }}>
-              {[{ ai: false, label: 'Raw Simulation' }, { ai: true, label: 'AI-Enhanced' }].map(opt => (
+            <div data-blot-set style={{ display: 'flex', gap: 6 }}>
+              {[{ ai: false, label: 'Without narrative' }, { ai: true, label: 'With narrative' }].map(opt => (
                 <Button
                   key={opt.label}
                   variant={useAi === opt.ai ? 'secondary' : 'ghost'}
@@ -176,11 +172,6 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
                   {opt.label}
                 </Button>
               ))}
-            </div>
-            <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: swatch.inkMag3, fontStyle: 'italic', lineHeight: 1.4, marginTop: 6 }}>
-              {useAi
-                ? 'Exports the narrated dossier. Canonical facts are preserved.'
-                : 'Exports the raw simulation. Your AI narrative stays out of this file.'}
             </div>
           </div>
         )}
@@ -208,7 +199,6 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
 
 function VariantCard({ v, picked, onPick }) {
   const mobile = useIsMobile();
-  const Icon = v.Icon;
   return (
     <button
       type="button"
@@ -218,19 +208,18 @@ function VariantCard({ v, picked, onPick }) {
       title={v.disabled ? v.disabledReason : v.description}
       style={{
         display: 'flex', alignItems: 'flex-start', gap: 10,
-        padding: 10,
-        // A dispatch parcel: quiet by default, selection carried by an ink border
-        // + a faint ink wash + the trailing tally mark — never gold. Gold is spent
-        // once, on the dispatch seal (the footer Export button).
-        background: picked ? 'rgba(28,20,9,0.05)' : '#fff',
-        border: `1px solid ${picked ? swatch.inkMag2 : '#d2bd96'}`,
+        padding: '10px 0',
+        // An entry of the page (LOOK PANELS 1, part 3): no fill and no box, ruled off from the next by
+        // a hairline; the pick is carried by aria-pressed and the trailing tally mark, as before.
+        background: 'none',
+        border: 'none',
+        borderBottom: '1px solid var(--oc-ink-hairline)',
         cursor: v.disabled ? 'not-allowed' : 'pointer',
         opacity: v.disabled ? 0.5 : 1,
         textAlign: 'left',
         fontFamily: 'system-ui, -apple-system, sans-serif',
       }}
     >
-      <Icon size={18} aria-hidden="true" style={{ marginTop: 2, flexShrink: 0, color: swatch.inkMag2 }} />
       <div style={{ flex: 1 }}>
         <div style={{ fontSize: FS.md, fontWeight: 700, color: swatch.inkMag }}>
           {v.label}
@@ -269,13 +258,12 @@ const sheetStyle = {
   width: 'min(480px, calc(100vw - 32px))',
   maxHeight: 'calc(100vh - 32px)', overflow: 'auto',
   background: '#fffbf5',
-  border: '1px solid #d2bd96',
-  boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
+  border: '1px solid var(--oc-ink-hairline)',
 };
 const headerStyle = {
   display: 'flex', alignItems: 'center', justifyContent: 'space-between',
   padding: '10px 12px',
-  borderBottom: '1px solid #d2bd96',
+  borderBottom: '1px solid var(--oc-ink-hairline)',
 };
 const titleStyle = {
   margin: 0, display: 'flex', alignItems: 'center', gap: 6,
@@ -285,5 +273,11 @@ const titleStyle = {
 const footerStyle = {
   display: 'flex', justifyContent: 'flex-end', gap: 8,
   padding: 12,
-  borderTop: '1px solid #d2bd96',
+  borderTop: '1px solid var(--oc-ink-hairline)',
+};
+// The close, a verb of the page (the kit's action form): a word in the page's ink, underlined, no box.
+const verbStyle = {
+  background: 'none', border: 'none', padding: 0, cursor: 'pointer',
+  fontFamily: "'Nunito', system-ui, sans-serif", fontSize: 13, fontWeight: 700,
+  color: 'var(--oc-ink-strong)', textDecoration: 'underline', textUnderlineOffset: 3,
 };

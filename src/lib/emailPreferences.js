@@ -41,7 +41,7 @@ export const EMAIL_CATEGORIES = Object.freeze([
  */
 export async function getMyEmailPreferences() {
   if (!isConfigured || !supabase) {
-    throw new Error('Email preferences are unavailable in this environment.');
+    throw new Error('Email preferences cannot be changed here.');
   }
   const { data, error } = await supabase.rpc('get_my_email_preferences');
   const row = Array.isArray(data) ? data[0] : data;
@@ -72,7 +72,7 @@ export async function setMyEmailPreference(category, enabled, expectedOwnerId = 
     throw new Error('A valid email preference and boolean value are required.');
   }
   if (!isConfigured || !supabase) {
-    throw new Error('Email preferences are unavailable in this environment.');
+    throw new Error('Email preferences cannot be changed here.');
   }
   const { data: { user } = {}, error: userError } = await supabase.auth.getUser();
   if (userError) throw userError;

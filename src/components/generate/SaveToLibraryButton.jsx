@@ -21,7 +21,9 @@ import Button from '../primitives/Button.jsx';
 // isMobile is part of the public prop contract (callers still pass it); the
 // responsive padding it drove now lives in the Button primitive's size, so the
 // value is intentionally unused here — aliased to _isMobile to keep lint clean.
-export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, onSignIn }) {
+// `as` is the control it draws with, its one prop of form (the house button by default; the dossier's bookmarks hand their own,
+// organic/DraftActions.jsx): what it does, gates and says is the same with either.
+export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, onSignIn, as: Control = Button }) {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState(null);
@@ -38,6 +40,10 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
   const maxSaves = useStore(s => s.maxSaves);
   // The door's words promise a free account, so the pop-up it opens asks for create account (E-32 point 3).
   const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
+  // A SAVED DRAFT IS NOT OFFERED ITS SAVE AGAIN (the chair's message of 17:09 UTC on 2026-12-15, DRAFT ACTIONS 7's S3): a second
+  // press creates a second saved settlement (savesService.save is a create), so while this draft is the active saved settlement
+  // (the id stamped below; a new draft clears it, store/settlementSlice.js) the control is the quiet state "Saved to Library".
+  const activeSaveId = useStore(s => s.activeSaveId);
 
   const handleSave = async () => {
     if (!settlement || savingRef.current) return;
@@ -63,6 +69,8 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
       // Bind the returned id into the store BEFORE the success chrome so a
       // re-render sees the draft as saved (activeSaveId set).
       if (typeof setActiveSaveId === 'function') setActiveSaveId(saveId);
+      // (31): the Library's own read, so the saved row reaches the store without leaving the page (store/freshSaveListRead.js).
+      import('../../store/freshSaveListRead.js').then(({ readListAfterFreshSave }) => readListAfterFreshSave(saveId)).catch(() => {});
       setSaved(true);
       clearDraft();
       setTimeout(() => setSaved(false), 3000);
@@ -133,7 +141,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
 
     return (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: SP.xs }}>
-        <Button
+        <Control
           variant="gold"
           size="lg"
           onClick={handleSignupSave}
@@ -144,10 +152,14 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
           {/* THE NOUN FOLLOWS THE TIER (ODQ §934.22 item 3): this door asked a village of
             * 633 to save a 'town'. `tierNounFor` refuses a tier this build does not know,
             * and the fallback is the product's own word rather than a guessed rung. */}
-          {saving ? 'Preparing your save…' : t('save.signupButton', { tierNoun: tierNounFor(settlement?.tier) || 'settlement' })}
-        </Button>
+          {/* IN THE BOX the line reads as the signed-in save reads (the owner's words of 2026-12-15, X-4 point 2 (c)); the house
+            * button, where any other host draws it, keeps the door's own words. */}
+          {saving ? 'Preparing your save…' : Control === Button
+            ? t('save.signupButton', { tierNoun: tierNounFor(settlement?.tier) || 'settlement' })
+            : 'Save to Library'}
+        </Control>
         {saveError && (
-          <div role="alert" style={{ color: swatch.danger, fontSize: FS.xs, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
+          <div role="alert" style={{ color: swatch.danger, fontSize: FS.sm, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
             {saveError}
           </div>
         )}
@@ -157,16 +169,17 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: SP.xs }}>
-      <Button
+      <Control
         variant="success"
         size="lg"
         onClick={handleSave}
-        disabled={saving || saved}
+        disabled={saving || saved || (activeSaveId != null && Control !== Button)}
+        quiet={Control !== Button && !saving && (saved || activeSaveId != null) ? true : undefined}
       >
-        {saved ? '✓ Saved to Library' : saving ? 'Saving...' : 'Save to Library'}
-      </Button>
+        {saved || (activeSaveId != null && Control !== Button && !saving) ? 'Saved to Library' : saving ? 'Saving...' : 'Save to Library'}
+      </Control>
       {saveError && (
-        <div role="alert" style={{ color: swatch.danger, fontSize: FS.xs, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
+        <div role="alert" style={{ color: swatch.danger, fontSize: FS.sm, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
           {saveError}
         </div>
       )}

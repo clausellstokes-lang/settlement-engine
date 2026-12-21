@@ -33,7 +33,9 @@
   color: var(--_ink-body); text-decoration: none;
 }
 .lk-sl-list a:hover { text-decoration: underline; text-decoration-color: var(--_hairline); text-underline-offset: 0.16em; }
-/* R4 · the current entry: the names' ink, bold. */
+/* R4 · the current entry: the names' ink, bold, as merge 20 draws it (FIXES 6, (BK4); the twenty-fourth chair's ruling of 00:48 UTC on
+   2026-12-20: the owner's word "no bookmark ink blots at all" asked no blot, and the mark of where the reader is comes back; no blot
+   comes back with it (styles/blot.css keeps every press inside the bookmark without one). */
 .lk-sl-list a[aria-current] { color: var(--_ink); font-weight: 700; }
 
 /* R5 · the "Jump to" row: in the flow at the tab's head; it alone docks under the site's header once the head has gone. */
@@ -45,7 +47,7 @@
 .lk-sl-jump__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
 .lk-sl-jump__field { position: relative; flex: 1 1 auto; min-width: 0; }
 .lk-sl-jump__field::after {
-  content: '▾'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none;
+  content: '▴'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none;
   font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary);
 }
 .lk-sl-select {
@@ -54,16 +56,17 @@
   background: transparent; font-family: var(--_serif); font-size: 16px; color: var(--_ink); text-overflow: ellipsis;
 }
 
-/* R3 · the desk form, by THE LIST'S OWN CONTAINER: the margin always kept, so the column stands in the same place with a list
-   or without one. THE PIN IS THE RAIL'S (dossierRail.css, LOOK FRAME 7, unit R1): the list stands in the rail's column and
-   pins nothing of its own. */
+/* R3 · the desk form, by THE LIST'S OWN CONTAINER. NO MARGIN AND NO COLUMN IS KEPT FOR THE LIST, ON ANY FACE, WITH A LIST OR
+   WITHOUT ONE (the owner's word, 2026-12-14, FIRST SCREEN 1): the sheet stays one block and the page's column takes its whole
+   width. In the rail the list stands in the rail's panel, in the margin the rail's own sheet keeps where the rail stands
+   (dossierRail.css; FIRST SCREEN 2); alone, it stands at the head of the column. The list pins nothing of its own.
+   --lk-sl-panel is the margin's width, --lk-sl-gutter the panel's inner edge. */
 @container lksl (min-width: 60rem) {
-  .lk-sl-sheet { --lk-sl-margin: 13rem; --lk-sl-gutter: clamp(1rem, 2cqi, 1.5rem); display: grid; grid-template-columns: var(--lk-sl-margin) minmax(0, 1fr); }
+  .lk-sl-sheet { --lk-sl-panel: 13rem; --lk-sl-gutter: clamp(1rem, 2cqi, 1.5rem); }
   .lk-sl-list {
-    display: block; grid-column: 1; grid-row: 1; align-self: start; box-sizing: border-box;
+    display: block; box-sizing: border-box;
     padding: clamp(1.25rem, 2.5cqi, 2rem) 0.5rem 1rem var(--lk-sl-gutter);
   }
-  .lk-sl-column { grid-column: 2; grid-row: 1; }
   .lk-sl-jump { display: none; }
   .lk-sl .lk-sl-column [id] { scroll-margin-top: calc(var(--lk-sl-dock) + 0.75rem); }
 }

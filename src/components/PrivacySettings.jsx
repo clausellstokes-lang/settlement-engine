@@ -39,7 +39,14 @@ import { authSessionIdentity, captureAuthSessionFence, isAuthSessionFenceCurrent
 import { useStore } from '../store/index.js';
 import { GOLD, INK, BODY, MUTED, BORDER, CARD, sans, serif_, FS, SP } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
+import { chromeFontSize, PHONE_PROSE_FLOOR, PRESSED_FLOOR } from '../design/proseScale.js';
+
+// THE NOTES STAND AT THE WORDS' FLOOR FOR BODY TEXT, 14 PX, AT THE DESK AS ON A PHONE (CURES LOOK 3; the chair's ruling of
+// 04:10 UTC on 2026-12-16): size only, every word, control and behaviour unchanged.
+const NOTE_SIZE = PHONE_PROSE_FLOOR;
+// EACH TITLE IS ITS SWITCH'S NAME, AT THE FLOOR FOR A PRESSED WORD, 14 PX (CURES LOOK 3, unit 2d; the chair's ruling of 05:51 UTC on
+// 2026-12-16), so no title stands smaller than its note: size only, weight and ink kept.
+const TITLE_SIZE = PRESSED_FLOOR;
 
 function Toggle({ on, disabled, onClick, label }) {
   return (
@@ -51,13 +58,13 @@ function Toggle({ on, disabled, onClick, label }) {
       disabled={disabled}
       onClick={onClick}
       style={{
-        flexShrink: 0, width: 42, height: 24, borderRadius: 12, position: 'relative',
+        flexShrink: 0, width: 42, height: 24, position: 'relative',
         border: `1px solid ${on ? GOLD : BORDER}`, background: on ? GOLD : '#e8dcc8',
         cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.5 : 1, transition: 'background 120ms',
       }}
     >
       <span style={{
-        position: 'absolute', top: 2, left: on ? 20 : 2, width: 18, height: 18, borderRadius: '50%',
+        position: 'absolute', top: 2, left: on ? 20 : 2, width: 18, height: 18,
         background: CARD, transition: 'left 120ms',
       }} />
     </button>
@@ -73,8 +80,8 @@ function Row({ id, title, desc, on, disabled, note, onToggle }) {
   return (
     <div style={{ display: 'flex', gap: SP.md, alignItems: 'flex-start', padding: `${SP.md}px 0` }}>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK, fontFamily: sans }}>{title}</div>
-        <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, marginTop: 2, lineHeight: 1.45, fontFamily: sans }}>{desc}</div>
+        <div style={{ fontSize: TITLE_SIZE, fontWeight: 700, color: INK, fontFamily: sans }}>{title}</div>
+        <div style={{ fontSize: NOTE_SIZE, color: BODY, marginTop: 2, lineHeight: 1.45, fontFamily: sans }}>{desc}</div>
         {note && <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, marginTop: 2, fontStyle: 'italic' }}>{note}</div>}
       </div>
       <Toggle on={on} disabled={disabled} onClick={() => onToggle(id, !on)} label={title} />
@@ -92,7 +99,6 @@ function Row({ id, title, desc, on, disabled, note, onToggle }) {
  *   (onboarding/consent) that still want the self-contained card.
  */
 export default function PrivacySettings({ bare = false }) {
-  const mobile = useIsMobile();
   const auth = useStore(state => state.auth);
   const ownerId = auth?.user?.id || null;
   const sessionIdentity = authSessionIdentity(auth);
@@ -158,35 +164,35 @@ export default function PrivacySettings({ bare = false }) {
         // headers ("Export my data" / "Delete content") in
         // AccountDataPrivacySection so the embedded instance reads as one more
         // sub-group, not a second concentric card (P5 anti-box-soup).
-        <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK, fontFamily: sans }}>
-          Privacy &amp; analytics
+        <div style={{ fontSize: TITLE_SIZE, fontWeight: 700, color: INK, fontFamily: sans }}>
+          Privacy and analytics
         </div>
       ) : (
         <h3 style={{ fontFamily: serif_, fontSize: FS.lg, fontWeight: 600, color: INK, margin: 0 }}>
           Privacy &amp; data
         </h3>
       )}
-      <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5, fontFamily: sans }}>
-        Usage and settlement <em>structure</em> help improve the generator. Your own campaign text
-        and notes are not collected for this. Research is off by default and pseudonymous; you can
-        change it at any time.
+      <p style={{ fontSize: NOTE_SIZE, color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5, fontFamily: sans }}>
+        Usage and the <em>structure</em> of settlements improve the generator. Your campaign text and
+        notes are not collected. Research is pseudonymous and off until you turn it on; turn it off at
+        any time.
       </p>
 
       {dnt && (
-        <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, margin: `0 0 ${SP.sm}px`, fontStyle: 'italic' }}>
+        <p style={{ fontSize: NOTE_SIZE, color: MUTED, margin: `0 0 ${SP.sm}px`, fontStyle: 'italic' }}>
           Your browser sends “Do Not Track”, so these switches are off and no usage or research data is sent.
         </p>
       )}
 
       <Row
         id="essential" title="Product analytics"
-        desc="Cookieless, pseudonymous usage events that show us which features land and where new users get stuck."
+        desc="Cookieless, pseudonymous usage events: which features are used and where people get stuck."
         on={consent.essential} disabled={dnt}
         onToggle={update}
       />
       <Row
         id="research" title="Generator research"
-        desc="SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonymous id, to make generation better. It does not copy the names or text you write. It is off by default; you can turn it on here at any time."
+        desc="SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonymous id, to make generation better. It does not copy the names or text you write. It is off until you turn it on."
         on={consent.research} disabled={dnt}
         onToggle={update}
       />
@@ -204,9 +210,9 @@ export default function PrivacySettings({ bare = false }) {
       />
 
       {syncError && (
-        <p role="status" style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 0`, lineHeight: 1.45, fontFamily: sans }}>
-          Saved on this device, but we could not reach your account just now, so your other
-          devices still have the old setting. It will save next time you change it here.
+        <p role="status" style={{ fontSize: NOTE_SIZE, color: BODY, margin: `${SP.xs}px 0 0`, lineHeight: 1.45, fontFamily: sans }}>
+          Saved on this device only: your account was not reached. It saves to your account the next
+          time you change it.
         </p>
       )}
     </section>

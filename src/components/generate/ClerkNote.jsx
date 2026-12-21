@@ -31,8 +31,8 @@ export function ClerkNote({ rubric, children, role, actions, style }) {
     <div
       role={role}
       style={{
-        borderLeft: '2px solid var(--oc-rubric)',
-        padding: `${SP.xs}px ${SP.md}px ${SP.xs}px ${SP.md}px`,
+        // ON THE PAPER (CARDS 2, AA-9 point 4): no side bar; its 2 px join the left padding, so the words keep their place.
+        padding: `${SP.xs}px ${SP.md}px ${SP.xs}px ${SP.md + 2}px`,
         display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: SP.md,
         textAlign: 'left',
         ...style,

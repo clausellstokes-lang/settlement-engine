@@ -376,12 +376,17 @@ describe('EM-D3: the registry page at the dossier foot', () => {
     expect(controls.filter((node) => node.getAttribute('tabindex') === '-1')).toEqual([]);
   });
 
-  it('A10 it draws nothing, its static imports are the declared four, and its ONE importer under src is the shell', () => {
+  it('A10 it draws nothing, its static imports are the declared seven, and its ONE importer under src is the shell', () => {
+    // LOOK PANELS B 3 (the new look): the theme's tokens left; the kit's two sheets, its page and its devices' file came
+    // in. None reaches `src/store` or `src/application`.
     expect(importsOf(LEAF_SOURCE).slice().sort()).toEqual([
       '../../copy/index.js',
       '../../domain/deterministicSort.js',
+      '../../styles/organicDevices.css',
+      '../../styles/organicEditStack.css',
+      '../organic/Devices.jsx',
+      '../organic/Manuscript.jsx',
       '../primitives/Button.jsx',
-      '../theme.js',
     ]);
     expect(drawsIn(LEAF_SOURCE)).toEqual([]);
     expect(drawsIn(DRAW_CONTROL).length).toBe(3);
@@ -404,7 +409,7 @@ describe('EM-D3: the registry page at the dossier foot', () => {
   it('A11 the reality badge vocabulary is the resolver own in both directions, and an answer it has no words for draws nothing', () => {
     // EM-F1e, design §13. The words are this page's, the VOCABULARY is the resolver's: the
     // pin lives here rather than in the leaf because A10 above holds the page's static
-    // imports at exactly four, which is the same reason `AUTHOR_LABELS` spells its keys.
+    // imports at exactly seven, which is the same reason `AUTHOR_LABELS` spells its keys.
     const set = (rows) => [...rows].sort();
     expect(set(Object.keys(COUNTERPARTY_BADGE_LABELS))).toEqual(set(COUNTERPARTY_BADGES));
     expect(Object.values(COUNTERPARTY_BADGE_LABELS).map((word) => typeof word === 'string' && word.length > 0))

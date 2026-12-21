@@ -23,6 +23,17 @@ import { chromeFontSize } from '../../design/proseScale.js';
 
 const SUMMARY_LIMIT = 3;
 
+/**
+ * (41, the twenty-first chair's message of 05:00 UTC on 2026-12-16) EACH REACTION IS A BLOT: at rest the kit's WASH blot, a
+ * reaction the reader has given the black CHOSEN blot, by the inks `Button` defines for them (primitives/Button.jsx, WASH and
+ * CHOSEN; styles/organicVars.css), drawn by the blot sheet's own class (`sf-blot`, styles/blot.css). The count beside the label
+ * in the blot's own words' ink (5.2 to 1 on the wash, far above on the black); the words at the floor for pressed words.
+ */
+const REACTION_INK = Object.freeze({
+  rest: { ink: 'var(--oc-btn-blotwash)', words: 'var(--oc-btn-blotwashink)' },
+  given: { ink: 'var(--oc-btn-blotchosen)', words: 'var(--oc-btn-blotchosenink)' },
+});
+
 /** Interactive dossier chip row. `state` = { counts, mine } (sanitizeReactionState). */
 export default function GalleryReactionChips({ state, onReact, busyKey = null, itemId = null }) {
   const counts = state?.counts || {};
@@ -37,8 +48,18 @@ export default function GalleryReactionChips({ state, onReact, busyKey = null, i
           <Button
             key={key}
             type="button"
-            variant={pressed ? 'success' : 'secondary'}
+            variant="secondary"
             size="sm"
+            className="sf-blot gv-reaction"
+            style={{
+              // BLOT EACH 1 (B3): no line and no fill until the late sheet; the words in the body's ink until then
+              '--sf-btn-bg': 'var(--blot-fill, transparent)',
+              '--blot-ink': REACTION_INK[pressed ? 'given' : 'rest'].ink,
+              border: '1px solid var(--blot-line, transparent)',
+              '--blot-words': REACTION_INK[pressed ? 'given' : 'rest'].words,
+              color: 'var(--blot-on, var(--oc-ink-body))',
+              fontSize: FS['14'],
+            }}
             aria-pressed={pressed}
             aria-label={`${pressed ? 'Remove reaction' : 'React'}: ${label}${count ? ` (${count})` : ''}`}
             disabled={busy}
@@ -50,7 +71,7 @@ export default function GalleryReactionChips({ state, onReact, busyKey = null, i
           >
             {label}
             {count > 0 && (
-              <span style={{ color: GOLD_TXT, fontWeight: 800, marginLeft: 5 }}>{count}</span>
+              <span style={{ color: 'inherit', fontWeight: 800, marginLeft: 5 }}>{count}</span>
             )}
           </Button>
         );

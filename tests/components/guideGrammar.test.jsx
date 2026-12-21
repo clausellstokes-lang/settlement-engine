@@ -31,11 +31,12 @@ vi.mock('../../src/store/index.js', () => {
   return { useStore };
 });
 
-import HowToUse, * as GuideModule from '../../src/components/HowToUse.jsx';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import HowToUse from '../../src/components/HowToUse.jsx';
 import AccountFAQ from '../../src/components/account/AccountFAQ.jsx';
 import { tx } from '../../src/copy/index.js';
 import { fireEvent } from '@testing-library/react';
-import { unitsForView, ABOUT_GUIDE_VIEW } from '../../src/lib/aboutMapping.js';
+import { unitsForView, publishedUnitsForView, ABOUT_GUIDE_VIEW } from '../../src/lib/aboutMapping.js';
 import { ANCHOR_OFFSET } from '../../src/components/theme.js';
 
 afterEach(cleanup);
@@ -75,36 +76,35 @@ describe('the Guide in the site grammar', () => {
     const { container } = render(<HowToUse />);
     const units = unitsForView(ABOUT_GUIDE_VIEW);
     expect(units.map((u) => u.anchor)).toEqual(['quick-start', 'power-user', 'the-living-world', 'reference', 'faq']);
-    for (const u of units) {
+    // PLAIN LAST 3 (the chair's ruling (iii)): the page draws the published anchors, read from the doors' record.
+    for (const u of publishedUnitsForView(ABOUT_GUIDE_VIEW)) {
       const s = container.querySelector(`#${u.anchor}`);
       expect(s?.tagName, `#${u.anchor}`).toBe('SECTION');
       expect(s.querySelector('h2')?.textContent, `#${u.anchor} heading`).toBe(u.heading);
       expect(s.style.scrollMarginTop, `#${u.anchor} scroll margin`).toBe(ANCHOR_OFFSET);
       const links = [...container.querySelectorAll(`.sg-sheet nav a[href="#${u.anchor}"]`)];
-      expect(links.map((a) => a.firstElementChild?.textContent), `the index link to #${u.anchor}`).toEqual([u.heading]);
+      // STRICT I 1: the index row is the section's name alone, the link's whole text (aboutSplit pins no second line).
+      expect(links.map((a) => a.textContent), `the index link to #${u.anchor}`).toEqual([u.heading]);
     }
   });
 
-  test('arm 4: the questions are set open, each an h3 over its answer, the Account FAQ\'s keys and sentences', () => {
-    const keys = GuideModule.GUIDE_FAQ_KEYS;
-    expect(keys, 'the Guide reads the Account FAQ\'s copy keys, in their order').toEqual(Object.keys(tx('accountFaq')));
-    // What the Account page prints for each key: its folds' titles, then each answer once opened.
+  test('arm 4: the plans\' questions have left the Guide; its section points to Pricing; the Account still prints them', () => {
+    // STRICT I 1 (the strict pass, 2026-12-16; the unit's file, item (d)): the plans' questions and the account of why the
+    // thing works are another page's work and leave the Guide, not moved by it. The arm that held the Guide's questions
+    // equal to the Account's moved with them: the Guide prints none of the Account FAQ's questions, its section (the
+    // old address #faq kept) points to Pricing, and the Account page still prints every key, folded as before.
+    const keys = Object.keys(tx('accountFaq'));
+    expect(keys.length, 'the Account FAQ has questions to look for').toBeGreaterThan(0);
     const acct = render(<AccountFAQ />);
-    const folds = [...acct.container.querySelectorAll('button[aria-expanded]')];
-    expect(folds.length).toBe(keys.length);
-    const want = folds.map((b) => {
-      const shown = b.cloneNode(true);
-      shown.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());   // the fold's caret, not a word
-      const q = shown.textContent.trim();
-      fireEvent.click(b);
-      const panel = acct.container.querySelector(`#${b.getAttribute('aria-controls')}`);
-      return [q, panel.textContent.trim()];
-    });
+    expect(acct.container.querySelectorAll('button[aria-expanded]').length, 'the Account still prints each question').toBe(keys.length);
     acct.unmount();
     const { container } = render(<HowToUse />);
     const faq = container.querySelector('#faq');
     expect(faq.querySelectorAll('details, button[aria-expanded]').length, 'nothing folded').toBe(0);
-    const got = [...faq.querySelectorAll('h3')].map((h) => [h.textContent, h.nextElementSibling?.tagName === 'P' ? h.nextElementSibling.textContent : null]);
-    expect(got).toEqual(want);
+    expect(faq.querySelector('a[href="/pricing"]')?.textContent).toBe('Pricing');
+    for (const k of keys) {
+      expectAbsentWithAnchor(container.textContent, tx('accountFaq')[k].q, 'answers the common questions', `the Guide, question ${k}`);
+    }
+    expect(faq.querySelectorAll('h3').length).toBe(0);
   });
 });

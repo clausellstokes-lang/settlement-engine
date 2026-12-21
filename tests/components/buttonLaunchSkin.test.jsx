@@ -15,10 +15,11 @@
  */
 import React from 'react';
 import { describe, it, expect, afterEach, beforeAll } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { render, cleanup, screen } from '@testing-library/react';
 import Button from '../../src/components/primitives/Button.jsx';
 import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from '../../src/components/primitives/AvailableAtLaunchPill.jsx';
-import { PackTile } from '../../src/components/pricing/PricingTierCards.jsx';
+import { PackRow } from '../../src/components/pricing/PricingTierCards.jsx';
 import { CARD, INK, launchSkin } from '../../src/components/theme.js';
 
 beforeAll(() => {
@@ -39,7 +40,15 @@ const SHIMMER = () => cssBackground(launchSkin.shimmer.backgroundImage);
 /** Both layers on the one element: the letters' gradient first, the ground beneath it. */
 const LAYERS = () => cssBackground(`${launchSkin.shimmer.backgroundImage}, ${launchSkin.ground}`);
 const layers = (el) => cssBackground(el.style.backgroundImage);
-const skinned = (el) => el.getAttribute('data-skin') === 'launch' && layers(el) === LAYERS() && el.style.animation.includes('sf-goldShimmer');
+/** THE INK BLOTS (LOOK BUTTONS 1, B2 (6)): a launch control drawn as a blot keeps both layers, its ground behind a
+ *  custom property (`--blot-ground-layer`) that the late sheet empties once the patch, which carries the same ground
+ *  (`--blot-ground`), lies under the letters; until then, and wherever the sheet never arrives, the ground is the layer
+ *  exactly. A control that brings a look of its own keeps today's two layers exactly. */
+const BLOT_LAYERS = `${launchSkin.shimmer.backgroundImage}, var(--blot-ground-layer, ${launchSkin.ground})`;
+const blotSkinned = (el) => el.classList.contains('sf-blot') && el.style.backgroundImage === BLOT_LAYERS
+  && el.style.getPropertyValue('--blot-ground') === launchSkin.ground;
+const skinned = (el) => el.getAttribute('data-skin') === 'launch' && (layers(el) === LAYERS() || blotSkinned(el))
+  && el.style.animation.includes('sf-goldShimmer');
 
 describe('the Button primitive and the launch skin', () => {
   it('a locked purchase control (the pill inside it) wears the skin and is not dimmed', () => {
@@ -50,6 +59,7 @@ describe('the Button primitive and the launch skin', () => {
     const locked = screen.getByRole('button', { name: new RegExp(`Buy this dossier.*${AVAILABLE_AT_LAUNCH}`) });
     const plain = screen.getByRole('button', { name: 'Save it' });
     expect(skinned(locked), 'the locked control wears both layers and the shimmer').toBe(true);
+    expect(blotSkinned(locked), 'drawn as a blot, its ground under the patch').toBe(true);
     expect(locked.disabled).toBe(true);
     expect(locked.style.opacity).toBe('1'); // the register is the state; no 0.62 dim
     // the letters are the button's OWN text node (the gradient is clipped on the button)
@@ -65,19 +75,27 @@ describe('the Button primitive and the launch skin', () => {
     render(<Button variant="primary" disabled style={{ background: CARD, color: INK }}>Subscribe<AvailableAtLaunchPill /></Button>);
     const b = screen.getByRole('button', { name: /^Subscribe/ });
     expect(skinned(b)).toBe(true);
+    expect(layers(b), 'a look of its own: today\'s two layers exactly, no blot').toBe(LAYERS());
+    expect(b.classList.contains('sf-blot')).toBe(false);
     expect(b.style.color).toBe('transparent');
   });
 
   it('a locked credit-pack tile gives its parchment inks to the skin (the price shimmers, the rest is gold)', () => {
     const pack = { key: 'starter', credits: 25, price: '$4.99', perCredit: '$0.20', discount: null, tier: 'starter' };
-    render(<PackTile pack={pack} onBuy={() => {}} loading={false} emphasised={false} />);
+    // RE-POINTED (SITE-PAGE PRICING 3, layout L): the tile is now a row of the packs' ruled table (PackRow); its
+    // locked control is the row's buy button, whose words ARE the price. The price shimmers as the button's own
+    // text (the skin clips its gold gradient to the button's direct text node); the rest of the control (the pill)
+    // keeps the skin's gold. The per-credit figure has left the control: it is the row's "each" cell.
+    render(<table><tbody><PackRow pack={pack} onBuy={() => {}} loading={false} /></tbody></table>);
     const tile = screen.getByRole('button', { name: new RegExp(AVAILABLE_AT_LAUNCH) });
     expect(skinned(tile)).toBe(true);
-    const price = tile.querySelector('[data-testid="pack-price"]');
-    const per = tile.querySelector('[data-testid="pack-per-credit"]');
-    expect(cssBackground(price.style.backgroundImage)).toBe(SHIMMER());
-    expect(price.style.color).toBe('transparent');
-    expect(per.style.color.toLowerCase()).toBe(cssColor(launchSkin.ink).toLowerCase());
+    const priceText = [...tile.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('');
+    // The button names its act beside the price (the strict pass, unit B, row 113).
+    expect(priceText).toBe(`Buy for ${pack.price}`);
+    expect(blotSkinned(tile), 'both layers, the ground under the patch').toBe(true);
+    expect(tile.style.color).toBe('transparent');
+    const inked = [...tile.querySelectorAll('*')].filter((el) => !el.closest('[data-launch-pill]') && el.style.color && el.style.color !== 'transparent');
+    expect(inked.map((el) => el.style.color.toLowerCase()).filter((c) => c !== cssColor(launchSkin.ink).toLowerCase())).toEqual([]);
   });
 
   it('variant="launch" wears the skin without the pill (the AI pass button), and a disabled one dims nothing', () => {

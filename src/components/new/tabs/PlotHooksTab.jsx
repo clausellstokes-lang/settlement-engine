@@ -9,16 +9,18 @@
  * Summary and Plot Hooks read as the distinct surfaces the spec calls for.
  */
 import { useMemo } from 'react';
+import '../../../styles/organicDevices.css';
+import '../../../styles/organicPlotHooks.css';
 
-import { Empty } from '../Primitives';
-import { FS, swatch } from '../../theme.js';
 import { collectPlotHooks, groupPlotHooksBySourcePage, PLOT_HOOK_CATEGORIES } from '../../../domain/dossier/plotHooks.js';
 import { collectPlotHooksShown } from '../../../domain/dossier/storedHookShown.js';
-import useIsMobile from '../../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
-import { literaryTitle, nameOrTokenCase } from '../labelLadder.js';
-import { MentionText } from '../../ProseParagraph.jsx';
-import { FLUSH_PAGE, FLUSH_RULED, FLUSH_STACK } from '../../../design/flush.js';
+import { nameOrTokenCase } from '../labelLadder.js';
+import { linkMentions } from '../../../domain/dossier/linkMentions.js';
+import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
+import EntityLink from '../../primitives/EntityLink.jsx';
+import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
+import { Surface } from '../../organic/Manuscript.jsx';
+import { SectionHead, Entry } from '../../organic/Devices.jsx';
 
 /**
  * ⭐ THE PAGE IS THE HOOK CARDS AND NOTHING ABOVE THEM (chair rulings, RULINGS-T1 Plot
@@ -29,47 +31,45 @@ import { FLUSH_PAGE, FLUSH_RULED, FLUSH_STACK } from '../../../design/flush.js';
  * naming that page (domain/dossier/plotHooks.js :: groupPlotHooksBySourcePage), so the
  * per-card category tag, which said the same thing again, is gone too; the card's left rule
  * keeps the category colour.
+ *
+ * PLOT HOOKS IN THE NEW LOOK (LOOK SUMMARY 2, 2026-12-15; the owner's order "get rid of the old look now in favor for
+ * the new look on all surfaces", T-21 point 3). Rebuilt IN PLACE in the kit's devices (organic/Devices.jsx, its sheet
+ * organicDevices.css, and this tab's own organicPlotHooks.css), in the forms the rebuilt tabs already have: the page is
+ * the kit's page; each source page's caption is a section head the floating list reads (an `h2.lk-sechead__text` with
+ * an address); each card is an entry, its source the entry's name and its hook sentences the entry's description. Every
+ * read is the read the old tab made, through the same helpers, in the same order, and every word is the old tab's. The
+ * category colour the old card's left rule drew with no word goes to the entry as `todayStripe`, so the owner's accent
+ * decides whether it is drawn (the Overview's rule). The cards' old test ids are carried on a plain wrapper.
  */
 
-const INK = swatch['#1B1408'];
-const BODY = swatch['#3A2F18'];
-const BORDER = swatch['#E8D9B0'];
-const SERIF = 'Crimson Text, Georgia, serif';
+/**
+ * ProseParagraph.jsx :: MentionText, mirrored with the look's link form (as the rebuilt tabs mirror it): the same
+ * `linkMentions` over the same words, each link drawn in the look's form (`lookLink.js :: LOOK_LINK_STYLE`). It changes
+ * how a link is drawn, never whether a name is a link.
+ */
+function HookMentions({ text, structural = false }) {
+  const { index, scope } = useDossierEntities();
+  if (typeof text !== 'string' || !text) return text ?? null;
+  const segments = linkMentions(text, index, scope, { selfId: null, structural });
+  if (segments.length === 1 && segments[0].type === 'text') return text;
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+}
 
 /**
  * One hook card, extracted verbatim from the tab's group list (BUILD-W2-SEARCH U2, no
  * behaviour change) so the dossier search mounts a hook through its own card.
  */
 export function PlotHookCard({ hook }) {
-  // THE PHONE PROSE FLOOR — the hook body. The source name is the card's furniture and keeps
-  // its own step (it moved here from the tab with the card).
-  const mobile = useIsMobile();
   const cat = PLOT_HOOK_CATEGORIES[hook.category] || PLOT_HOOK_CATEGORIES.tension;
   return (
-    <div
-      data-testid="plot-hook-card"
-      style={{
-        padding: '8px 11px',
-        background: swatch.white,
-        border: `1px solid ${BORDER}`,
-        borderLeft: `3px solid ${cat.color}`,
-      }}
-    >
-      <div style={{
-        // The source NAME — furniture, and long enough to be read (a conflict
-        // source reads "X vs Y"), so it takes the chrome floor and wraps rather
-        // than clamping (ODQ §934.23: a floor inside a clamp shows less).
-        fontFamily: SERIF, fontWeight: 700, fontSize: chromeFontSize(FS['11.5'], mobile),
-        color: INK, minWidth: 0, overflow: 'visible', textOverflow: 'clip', whiteSpace: 'normal',
-      }}>
-        {/* `nameOrTokenCase`: this field is `npc.name` for an NPC hook and
-            `parties.join(' vs ')` for a faction one; it cases a raw token ("npc"
-            reads "NPC") and leaves a generated name exactly as spelled. */}
-        <MentionText text={nameOrTokenCase(hook.source)} structural />
-      </div>
-      <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: BODY, marginTop: 2, lineHeight: 1.45 }}>
-        <MentionText text={hook.text} />
-      </div>
+    <div className="lk-plothooks-card" data-testid="plot-hook-card">
+      {/* `nameOrTokenCase`: this field is `npc.name` for an NPC hook and
+          `parties.join(' vs ')` for a faction one; it cases a raw token ("npc"
+          reads "NPC") and leaves a generated name exactly as spelled. The name wraps,
+          never clamped (ODQ §934.23: a floor inside a clamp shows less). */}
+      <Entry name={<HookMentions text={nameOrTokenCase(hook.source)} structural />} todayStripe={cat.color}>
+        <p><HookMentions text={hook.text} /></p>
+      </Entry>
     </div>
   );
 }
@@ -118,29 +118,14 @@ export function foldSharedHookText(hooks) {
 
 /** One source, several hooks: the name once, then each hook on its own line. */
 export function PlotHookSourceCard({ source, hooks }) {
-  const mobile = useIsMobile();
   const cat = PLOT_HOOK_CATEGORIES[hooks[0]?.category] || PLOT_HOOK_CATEGORIES.tension;
   return (
-    <div
-      data-testid="plot-hook-source-card"
-      style={{
-        padding: '8px 11px',
-        background: swatch.white,
-        border: `1px solid ${BORDER}`,
-        borderLeft: `3px solid ${cat.color}`,
-      }}
-    >
-      <div style={{
-        fontFamily: SERIF, fontWeight: 700, fontSize: chromeFontSize(FS['11.5'], mobile),
-        color: INK, minWidth: 0, overflow: 'visible', textOverflow: 'clip', whiteSpace: 'normal',
-      }}>
-        <MentionText text={nameOrTokenCase(source)} structural />
-      </div>
-      {hooks.map((hook, i) => (
-        <div key={i} data-testid="plot-hook-line" style={{ fontSize: proseFontSize(FS.xxs, mobile), color: BODY, marginTop: i === 0 ? 2 : 6, lineHeight: 1.45 }}>
-          <MentionText text={hook.text} />
-        </div>
-      ))}
+    <div className="lk-plothooks-card" data-testid="plot-hook-source-card">
+      <Entry name={<HookMentions text={nameOrTokenCase(source)} structural />} todayStripe={cat.color}>
+        {hooks.map((hook, i) => (
+          <p key={i} data-testid="plot-hook-line"><HookMentions text={hook.text} /></p>
+        ))}
+      </Entry>
     </div>
   );
 }
@@ -150,25 +135,25 @@ export default function PlotHooksTab({ settlement, publicDossier = false }) {
 
   if (!groups.length) {
     return (
-      <Empty message="This settlement has no plot hooks yet." />
+      <Surface as="article" className="lk-page lk-plothooks-page">
+        <p className="lk-plothooks-none lk-i">This settlement has no plot hooks yet.</p>
+      </Surface>
     );
   }
 
   return (
-    <div style={{ ...FLUSH_PAGE, ...FLUSH_STACK }}>
+    <Surface as="article" className="lk-page lk-plothooks-page">
       {groups.map(({ page, hooks }) => {
         const sourceGroups = groupHooksBySource(foldSharedHookText(hooks));
         return (
-        <section key={page.id} data-testid={`plot-hooks-from-${page.id}`} style={FLUSH_RULED}>
-          <div style={{ ...literaryTitle(FS.sm), color: INK, marginBottom: 6 }}>{page.label}</div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            {sourceGroups.map((g, i) => (g.hooks.length === 1
-              ? <PlotHookCard key={i} hook={g.hooks[0]} />
-              : <PlotHookSourceCard key={i} source={g.source} hooks={g.hooks} />))}
-          </div>
+        <section key={page.id} className="lk-block" data-testid={`plot-hooks-from-${page.id}`}>
+          <SectionHead id={`plot-hooks-${page.id}`}>{page.label}</SectionHead>
+          {sourceGroups.map((g, i) => (g.hooks.length === 1
+            ? <PlotHookCard key={i} hook={g.hooks[0]} />
+            : <PlotHookSourceCard key={i} source={g.source} hooks={g.hooks} />))}
         </section>
         );
       })}
-    </div>
+    </Surface>
   );
 }

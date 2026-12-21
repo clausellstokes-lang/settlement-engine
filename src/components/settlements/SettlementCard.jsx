@@ -1,5 +1,5 @@
-import { lazy, Suspense, useMemo, useState, useRef, useEffect } from 'react';
-import {Clock, FolderOpen, ArrowRight, Unlock, BookMarked, ChevronDown, FileText, Flame} from 'lucide-react';
+import { lazy, Suspense, useMemo, useState, useRef, useEffect, useLayoutEffect } from 'react';
+import {FolderOpen, ArrowRight, Unlock, BookMarked, FileText, Flame} from 'lucide-react';
 
 // The type-the-name destruction confirm. Lazy: a Library page that never opens
 // the row pays nothing for it (mirrors the frozen-export PDF boundary below).
@@ -10,7 +10,7 @@ const DestroySettlementControl = lazy(() => import('./DestroySettlementControl.j
 // chunk stays out of the Library first paint (mirrors CampaignFolder's export).
 const generateSettlementPDF = (...args) =>
   import('../../utils/generateSettlementPDF.js').then(m => m.generateSettlementPDF(...args));
-import { EFFECT_CATEGORIES, fmtMod } from '../../lib/relationshipGraph.js';
+import { EFFECT_CATEGORIES } from '../../lib/relationshipGraph.js';
 import { GOLD, GOLD_BG, GOLD_TXT, INK, MUTED, BODY, SECOND, BORDER, BORDER_STRONG, CARD, FS, SP, swatch, sans, serif_ } from '../theme.js';
 import { isPlanInactiveSave, isSaveActive } from '../../lib/saveAccess.js';
 import { canonPhaseOf } from './helpers.js';
@@ -18,9 +18,9 @@ import { settlementSignals, healthPip } from './livingWorldSignals.js';
 import LivingWorldSignalRow from './LivingWorldSignalRow.jsx';
 import HealthPip from './HealthPip.jsx';
 import Button from '../primitives/Button.jsx';
+import { useLockedShareStop, LockedSharePress, LockedShareQuestion } from '../gallery/LockedShareStop.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
-import IconButton from '../primitives/IconButton.jsx';
 import DeleteConfirmation from '../DeleteConfirmation';
 import { emblem } from '../../design/organic/ornament/compose.js';
 import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
@@ -31,6 +31,12 @@ import { purchasesOpen } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
+import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
+import { CANONIZE_LINE_SHOWN } from '../../config/bookmarkLines.js';
+// THE ONE READER OF A SIZE'S WORD: a saved settlement's size prints as its word ("Thorpe"),
+// never by casing its stored id (the chair's N-136 point 2 (i); tests/copy/smallestSizeOneWord.test.jsx).
+import { TIER_LABELS } from '../new/design.js';
+import { INK as OINK } from '../../design/organic/ink.js'; // CARDS 3: the kit's hairline above the frozen notice
 
 // Relationship-type swatch for the neighbour chips. §67.2: the inline copy that
 // stood here was NOT a cosmetic duplicate — it rendered `allied` in the canonical
@@ -68,9 +74,12 @@ const plainModeOf = (editor) =>
 // container (jsdom-tolerant; every query is by text/label/testid, not tag).
 export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId, deleteConfirmed, campaigns, addToCampaign, removeFromCampaign, currentCampaignId, regionalCounts, onReactivate, canReactivate, reactivatingId, onCanonize, worldState = null, regionalGraph = null, nameFor, onCreateCampaign, onNavigate, canManageCampaigns = false, selectMode = false, selected = false, onToggleSelect }) {
   const mobile = useIsMobile();
+  const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) a town is opened and deleted, not changed
   const [menuOpen, setMenuOpen] = useState(false);
   const [destroyOpen, setDestroyOpen] = useState(false);
   const menuRef = useRef(null);
+  const menuBoxRef = useRef(null);
+  const [menuPos, setMenuPos] = useState(null);
   // Pre-launch lockout (lib/launchGate.js): the two upgrade routes on this row
   // render disabled and wear the pill until purchases open.
   const purchasesAreOpen = purchasesOpen();
@@ -96,6 +105,11 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   const isCanon = canonPhaseOf(s) === 'canon';
   // A settlement the canon already records as destroyed cannot be destroyed twice.
   const alreadyDestroyed = s.settlement?.status === 'destroyed';
+  // A MENU THAT WOULD HOLD NO LINE DRAWS NO CONTROL (CURES AFTER 15, C8 (a)): its lines below, as the switches stand: Canonize (open
+  // switch) or the canon mark; a campaign to add to or move to; "New campaign"; "Remove from campaign"; and on a canon town its
+  // destruction, which the canon mark already answers.
+  const menuHasLine = isCanon || CANONIZE_LINE_SHOWN || !!currentCampaignId
+    || (campaigns || []).some(c => c.id !== currentCampaignId) || (canManageCampaigns && !(campaigns || []).length);
   const retentionUntil = s.retentionExpiresAt ? ts(s.retentionExpiresAt) : null;
   // The saved-on line: prefer the durable `timestamp` (Supabase updated_at), fall
   // back to the numeric `savedAt` epoch that the local save path always stamps.
@@ -170,7 +184,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
         customTraditions: Array.isArray(authoredRites) ? authoredRites : null,
       });
     } catch (err) {
-      setExportError(err?.message ? `PDF export failed: ${err.message}` : 'PDF export failed. Please try again.');
+      setExportError(t('errors.libraryPdfFail'));
     } finally {
       setExportBusy(false);
     }
@@ -181,10 +195,50 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   useEffect(() => {
     if (!menuOpen) return;
     const onDoc = (e) => { if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false); };
-    const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuRef.current?.querySelector('button')?.focus();
+    };
+    // C8 (b): the open menu is placed in the window from its button, so a resize or the scroll of any box holding the
+    // button would leave it standing apart: either closes it (scroll does not bubble, so it is heard in the capture phase).
+    const onMove = () => setMenuOpen(false);
     document.addEventListener('mousedown', onDoc);
     document.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('mousedown', onDoc); document.removeEventListener('keydown', onKey); };
+    window.addEventListener('resize', onMove);
+    window.addEventListener('scroll', onMove, true);
+    return () => {
+      document.removeEventListener('mousedown', onDoc);
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onMove);
+      window.removeEventListener('scroll', onMove, true);
+    };
+  }, [menuOpen]);
+
+  // C8 (b), A LAYER OF ITS OWN (the chair's ruling of 09:01 UTC on 2026-12-19): the open menu stands fixed in the window,
+  // so the register's scroll wrapper (UnassignedLedger, overflow-x auto) no longer cuts it; it stays in its place in the
+  // document, so its lines keep their order after the button for the keyboard and a screen reader. Placed from the button
+  // before paint: below it where there is room, above it where there is not, right edges aligned, held inside the window.
+  useLayoutEffect(() => {
+    if (!menuOpen) { setMenuPos(null); return; }
+    const button = menuRef.current?.querySelector('button');
+    const box = menuBoxRef.current;
+    if (!button || !box) return;
+    const r = button.getBoundingClientRect();
+    const h = box.offsetHeight;
+    const w = box.offsetWidth;
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    // Where the phone's fixed bottom bar stands, the window ends at the bar's top (the chair's ruling of 09:17 UTC).
+    const bar = document.querySelector('[data-sf-bottom-nav]');
+    const barTop = bar && bar.getClientRects().length ? bar.getBoundingClientRect().top : Infinity;
+    const vh = Math.min(window.innerHeight, barTop);
+    const GAP = 4;
+    const below = r.bottom + GAP;
+    const top = below + h <= vh - GAP ? below : r.top - GAP - h;
+    setMenuPos({
+      top: Math.max(GAP, Math.min(top, vh - h - GAP)),
+      left: Math.max(GAP, Math.min(r.right - w, vw - w - GAP)),
+    });
   }, [menuOpen]);
 
   // Living-world signal model — REUSES the dossier's read-models (settlementSignals
@@ -242,14 +296,10 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
     onView?.(s);
   };
 
-  // Crisis/war drives a red semantic rail; canon a gold rail; selection wins with
-  // gold; otherwise a transparent 3px keeps every row's text on one column edge.
-  // Two-channel encoding: the rail is a second cue alongside the pips/checkbox, so
-  // phase / crisis is readable from the row edge. Reads the SAME model the pips
-  // render (signals.war + health.severity). severity >= 2 == Vulnerable/Critical.
-  const inCrisis = !!signals?.war || (health?.severity ?? 0) >= 2;
-  const railColor = inCrisis ? swatch.danger : (isCanon ? GOLD : null);
-  const leadRail = selected ? `3px solid ${GOLD}` : railColor ? `3px solid ${railColor}` : `3px solid transparent`;
+  // THE LIBRARY'S SHEET (LIBRARY SHEET 1, L3): a register on the paper has no coloured edge (the red rail of a crisis
+  // and the gold of the canon went); the crisis and the canon stay readable from the Health and Status words, and a
+  // chosen row keeps its gold mark beside its checked tally. A transparent 3px keeps every row's text on one edge.
+  const leadRail = selected ? `3px solid ${GOLD}` : `3px solid transparent`;
   // Row ground: inactive keeps its muted grey-tan; active rows sit on the page
   // parchment (no card fill — the ledger idiom is rows on the ground, parted by
   // rules, not boxes). Selection reads off the gold rail + the checked box, so no
@@ -258,6 +308,25 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   // Column count for the full-width confirmation / recovery rows. The tally column
   // exists only in select mode: [tally?] settlement · tier · phase · standing · actions.
   const colCount = (selectMode ? 1 : 0) + (mobile ? 2 : 4) + 1;
+  const door = useLockedShareStop(s); // EDIT PAGE 2 (4a): a locked, shared town's share can be ended here
+
+  // Destructive: quiet, separated by a scale-based gap. Named by its WORD (site defects B, section G, measured
+  // 2026-12-06: a bin drawn alone, its word only in the aria-label; no icon stands alone), in the danger ink the menu's
+  // "Record its destruction" wears. A FROZEN SAVE HAS IT TOO (the owner's order of 2026-12-14, N-145 point 7): the
+  // same control and its one confirming question; the hosted side lets its owner erase it (migration 179).
+  const canDelete = active || planInactive;
+  const deleteControl = (
+    <span style={{ marginLeft:SP.sm, display:'inline-flex', flexShrink:0 }}>
+      <Button variant="ghost" size="sm"
+        aria-label={`Delete ${s.name}`}
+        aria-pressed={deleteId === s.id}
+        disabled={!canDelete || mutationBlocks.deletion}
+        onClick={() => canDelete && setDeleteId(deleteId === s.id ? null : s.id)}
+        style={{ color:swatch.danger }}>
+        Delete
+      </Button>
+    </span>
+  );
 
   return (
     <>
@@ -303,12 +372,21 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           {/* On a phone the name line wraps, as the action cluster's does below (the row gets
               taller, which is free): a folder card's "name · world" would not, so its table ran
               44 px past the folder's box and cut Open, the menu and Delete at its right edge. */}
+          {/* AT A PHONE THE NAME AND ITS CAMPAIGN WRAP (CURES LOOK 1, unit (13)): unbroken, they held the row past the phone's width
+              and the ledger's last columns (its heads among them) stood off the screen */}
           <div style={{ display:'flex', alignItems:'baseline', gap:SP.sm, minWidth:0, flexWrap: mobile ? 'wrap' : 'nowrap' }}>
             <span aria-hidden="true" style={{ flexShrink:0, lineHeight:0, alignSelf:'center' }} dangerouslySetInnerHTML={{ __html: medallion }} />
             {/* The name is a real heading so screen-reader users navigate row-by-row. */}
-            <h3 style={{ margin:0, fontSize:FS.lg, fontWeight:700, color:INK, fontFamily:serif_, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap', minWidth:0 }}>{s.name}</h3>
+            {/* THE NAME OPENS IT (LIBRARY SHEET 1, L4): the settlement's name is the link, in place of the separate
+                "Open"; its spoken name is the old control's ("Open" and the name), so a reader by ear meets the same act. */}
+            <h3 style={{ margin:0, fontSize:FS.lg, fontWeight:700, color:INK, fontFamily:serif_, overflow:'hidden', textOverflow:'ellipsis', whiteSpace: mobile ? 'normal' : 'nowrap', minWidth:0 }}>
+              {active
+                ? <Button variant="ghost" size="sm" onClick={() => onView(s)} aria-label={`Open ${s.name}`}
+                    style={{ display:'inline', padding:0, minHeight:0, maxWidth:'100%', overflow:'hidden', textOverflow:'ellipsis', whiteSpace: mobile ? 'normal' : 'nowrap', textAlign:'left', fontFamily:serif_, fontSize:'inherit', fontWeight:'inherit', color:INK, textDecorationLine:'underline', textDecorationColor:BORDER, textDecorationThickness:'1px', textUnderlineOffset:'0.2em' }}>{s.name}</Button>
+                : s.name}
+            </h3>
             {/* "name · world" — the owning campaign after the interpunct. */}
-            {campaignName && <span style={{ fontSize:FS.sm, color:SECOND, whiteSpace:'nowrap', flexShrink:0 }}><span aria-hidden="true">· </span>{campaignName}</span>}
+            {campaignName && <span style={{ fontSize:FS.sm, color:SECOND, whiteSpace: mobile ? 'normal' : 'nowrap', flexShrink: mobile ? 1 : 0 }}><span aria-hidden="true">· </span>{campaignName}</span>}
           </div>
           {/* ⛔ THE FOLDED COLUMNS (browser pass 3, 2026-09-19). At phone width the Size and
               Status cells below do not render — six columns of ledger measured 547 px inside a
@@ -316,13 +394,14 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               the Open button off the right edge (§934.26: every control reachable on the
               phone, no horizontal page scroll). The two facts are NOT dropped, they move here,
               which is the difference between collapsing a ledger and losing a column. */}
+          {/* THE FLOORS (FIXES 1, rows i-23 and i-42; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): 14 px, size only. */}
           {mobile && (
-            <div style={{ marginTop:2, display:'flex', alignItems:'baseline', gap:SP.xs, flexWrap:'wrap', fontSize:FS.sm, color:BODY }}>
-              <span style={{ textTransform:'capitalize' }}>{s.tier}</span>
+            <div style={{ marginTop:2, display:'flex', alignItems:'baseline', gap:SP.xs, flexWrap:'wrap', fontSize:FS['14'], color:BODY }}>
+              <span style={{ textTransform:'capitalize' }}>{TIER_LABELS[s.tier] || s.tier}</span>
               <span aria-hidden="true" style={{ color:MUTED }}>·</span>
               {isCanon
                 ? <span style={{ ...rubric(mobile), color:GOLD_TXT }}>Canon</span>
-                : <span style={{ color:SECOND }}>Draft</span>}
+                : <span style={{ color:SECOND }}>{t('lifecycle.labels.saved')}</span>}
               {alreadyDestroyed && (
                 <>
                   <span aria-hidden="true" style={{ color:MUTED }}>·</span>
@@ -342,10 +421,14 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             {/* Living-world signal row (self-gating — nothing for a peaceful card). */}
             <LivingWorldSignalRow model={signals} />
             {!active && (
-              <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:GOLD_TXT, background:GOLD_BG, padding:'2px 6px', display:'inline-flex', alignItems:'center', gap:4, fontWeight:700, alignSelf:'flex-start' }}>
-                Frozen{retentionUntil ? ` until ${retentionUntil}` : ''}. Reactivate or export.
+              // ON THE PAPER (CARDS 3, AA-9 point 4; the notice's form, the chair's ruling of 06:56 UTC): one line in the second
+              // ink under the kit's hairline; no ground. The hairline's 1 px comes out of the top padding, so the words keep their place.
+              <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:SECOND, borderTop:`1px solid ${OINK.hairline}`, padding:'1px 6px 2px', display:'inline-flex', alignItems:'center', gap:4, fontWeight:700, alignSelf:'flex-start' }}>
+                Frozen{retentionUntil ? ` until ${retentionUntil}` : ''}.
               </div>
             )}
+            {/* EDIT PAGE 2 (the chair's ruling (4a)): a locked town that is shared can still end its share, here */}
+            <LockedSharePress door={door} />
             {/* AUDIT-2.2 — a failed read-only export is surfaced here (not silent). */}
             {exportError && (
               <div role="alert" style={{ fontSize:chromeFontSize(FS.xs, mobile), color:swatch.danger, fontFamily:sans }}>{exportError}</div>
@@ -355,12 +438,12 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 scoped to the blocked state so reactivatable/active rows stay clean. */}
             {!active && planInactive && !canReactivate && (
               <div style={{ display:'flex', alignItems:'center', gap:6, flexWrap:'wrap', fontSize:chromeFontSize(FS.xs, mobile), color:BODY }}>
-                <span>Active-save slots are full.</span>
+                <span>You have {FREE_SAVE_LIMIT} active settlements, the limit.</span>
                 {/* The pill wraps below the label (closed only) so the Settlement
                     column keeps its width. */}
                 <Button variant="ghost" size="sm" disabled={!purchasesAreOpen} onClick={() => onNavigate?.('pricing')}
                   style={{ padding:'6px 10px', fontSize:chromeFontSize(FS.xs, mobile), color:GOLD_TXT, fontWeight:700, flexWrap: purchasesAreOpen ? undefined : 'wrap' }}>
-                  Free a slot or upgrade
+                  Upgrade
                   {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
                 </Button>
               </div>
@@ -392,7 +475,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   return <div style={{display:'flex',gap:SP.xs,flexWrap:'wrap'}}>
                     {badges.map(c => {
                       const v = m.totals[c.key]; const pos = v >= 0;
-                      return <span key={c.key} title={`${c.label} ${fmtMod(v)}`} style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:pos?swatch.success:swatch.danger, background:pos?swatch.successBg:swatch.dangerBg, padding:'1px 5px', whiteSpace:'nowrap' }}>
+                      return <span key={c.key} style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:pos?swatch.success:swatch.danger, background:pos?swatch.successBg:swatch.dangerBg, padding:'1px 5px', whiteSpace:'nowrap' }}>
                         {c.label}: {pos ? 'helped' : 'hurt'}
                       </span>;
                     })}
@@ -429,9 +512,12 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             {/* Save metadata — the LEAST table-relevant fact, pushed below.
                 Dropped entirely when no parseable timestamp exists, so an absent
                 or malformed date never renders as "Invalid Date" (defect 7b). */}
+            {/* THE FLOORS (FIXES 1, row i-41; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): 14 px, size only.
+                ON ONE LINE (FIXES 4, unit (LD); the chair's order of 17:12 UTC): at 14 px the widest date outgrew the phone's name cell
+                and its "AM" or "PM" broke onto a line alone; it no longer breaks, and the table gives the cell the few px it needs. */}
             {savedWhen && (
-              <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:BODY, display:'flex', alignItems:'center', gap:6 }}>
-                <Clock size={10}/> {savedWhen}
+              <div style={{ fontSize:FS['14'], color:BODY, display:'flex', alignItems:'center', gap:6, whiteSpace:'nowrap' }}>
+                {savedWhen}
               </div>
             )}
           </div>
@@ -440,11 +526,14 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
         {/* ── Tier (desktop; folded into the name cell on a phone) */}
         {!mobile && (
         <td style={LEDGER_CELL}>
-          <span style={{ fontSize:FS.sm, color:BODY, textTransform:'capitalize', whiteSpace:'nowrap' }}>{s.tier}</span>
+          {/* THE FLOORS (FIXES 1, row i-23; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): 14 px, size only. */}
+          <span style={{ fontSize:FS['14'], color:BODY, textTransform:'capitalize', whiteSpace:'nowrap' }}>{TIER_LABELS[s.tier] || s.tier}</span>
         </td>
         )}
 
-        {/* ── Phase — CANON as a small-caps rubric; drafts read quiet. A destroyed
+        {/* ── Phase: CANON as a small-caps rubric; a saved settlement not yet canon reads quiet, in the lifecycle's
+            own label for its stage ("Saved", as the saved page's dark bar prints it; never "Draft": the chair's T-43
+            point 6 (b)), the stored phase and its names unchanged. A destroyed
             settlement stacks a danger rubric UNDER its phase word: destruction is a
             LIFECYCLE fact, and the Phase column is this row's single lifecycle
             encoding (see the spine note above — a second encoding elsewhere is the
@@ -458,9 +547,10 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             as before — the guard yields nothing. */}
         {!mobile && (
         <td style={LEDGER_CELL}>
+          {/* THE FLOORS (FIXES 1, row i-42): "Saved" at 14 px, size only. */}
           {isCanon
             ? <span style={{ ...rubric(mobile), color:GOLD_TXT }}>Canon</span>
-            : <span style={{ fontSize:FS.sm, color:SECOND }}>Draft</span>}
+            : <span style={{ fontSize:FS['14'], color:SECOND }}>{t('lifecycle.labels.saved')}</span>}
           {alreadyDestroyed && (
             <div style={{ ...rubric(mobile), color:swatch.danger, marginTop:2 }}>Destroyed</div>
           )}
@@ -496,7 +586,6 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 disabled={!canReactivate || reactivatingId === s.id}
                 busy={reactivatingId === s.id}
                 icon={<Unlock size={12}/>}
-                title={canReactivate ? 'Reactivate this retained settlement' : undefined}
               >
                 {reactivatingId === s.id ? 'Reactivating…' : 'Reactivate'}
               </Button>
@@ -507,28 +596,27 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   (X-53, LaunchGatedExport). */}
               <LaunchGatedExport>
                 <Button
-                  variant="info"
+                  variant="ghost"
                   size="sm"
                   onClick={handleExportFrozen}
+                  style={{ color:INK, textDecorationLine:'underline', textDecorationColor:BORDER, textUnderlineOffset:'0.2em' }}
                   disabled={exportBusy}
                   busy={exportBusy}
                   icon={<FileText size={12}/>}
-                  title="Export this settlement as a PDF."
                 >
                   {exportBusy ? 'Exporting…' : 'Export PDF'}
                 </Button>
               </LaunchGatedExport>
+              {deleteControl}
             </>
           ) : (
             <>
-              {/* The whole row is the primary open target; this is the explicit,
-                  subordinate echo of that action — outline, not solid. */}
-              <Button variant="info" size="sm" disabled={!active} onClick={() => active && onView(s)} aria-label={`Open ${s.name}`}>Open</Button>
+              {/* The separate "Open" went with LIBRARY SHEET 1 (L4): the settlement's name above is the link that opens it. */}
 
               {/* Edit mode's door. It sets the editor's transient mode and opens the
                   same dossier the row already opens, so no new prop crosses the three
                   call sites this card has. */}
-              {canEditSettlement && (
+              {canEditSettlement && !phone && (
                 <Button variant="secondary" size="sm" disabled={!active}
                   onClick={() => active && enterEditMode()}
                   aria-label={t('edit.shell.enterNamed', { name: s.name })}>
@@ -537,48 +625,43 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               )}
 
               {/* Overflow: campaign / canonize — infrequent, disclosed. */}
-              {active && (
+              {active && menuHasLine && !phone && (
                 <div ref={menuRef} style={{ position:'relative' }}>
-                  <IconButton
-                    Icon={ChevronDown}
-                    label="More actions"
-                    tone="ghost"
-                    size="md"
-                    pressed={menuOpen}
+                  {/* The overflow prints the first word of its spoken name (LOOK SITE 2, the chair's ruling). */}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-label={`Actions for ${s.name}`}
+                    aria-pressed={menuOpen}
                     onClick={() => setMenuOpen(o => !o)}
-                  />
+                  >
+                    Actions
+                  </Button>
                   {/* Floating chrome separates by its STRONG RULE, not a lift — the
                       MoreMenu popover's ruled treatment (WorldMapToolbar, C5-a·iii).
                       Print has no z-axis; the drop shadow and its rgba went with it. */}
                   {menuOpen && (
-                    <div role="menu" style={{ position:'absolute', right:0, top:'100%', marginTop:4, zIndex:20, background:CARD, border:`1px solid ${BORDER_STRONG}`, minWidth:200, padding:4, display:'flex', flexDirection:'column', gap:1, textAlign:'left' }}>
+                    <div role="menu" ref={menuBoxRef} style={{ position:'fixed', top:menuPos?.top ?? 0, left:menuPos?.left ?? 0, visibility:menuPos ? undefined : 'hidden', zIndex:20, background:CARD, border:`1px solid ${BORDER_STRONG}`, minWidth:200, padding:4, display:'flex', flexDirection:'column', gap:1, textAlign:'left' }}>
                       {/* Canonize (draft → canon) or a static Canon marker. */}
-                      {!isCanon ? (
+                      {/* HIDDEN WHILE THE CANONIZE SWITCH IS CLOSED (config/bookmarkLines.js; EDIT PAGE 6, (A1b)) */}
+                      {!isCanon ? (CANONIZE_LINE_SHOWN && (
                         <Button variant="ghost" fullWidth onClick={() => { onCanonize?.(s); setMenuOpen(false); }}
                           icon={<BookMarked size={13} color={GOLD}/>}
-                          title="Canonize: lock names and start the campaign timeline"
                           style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', gap:6, fontSize:FS.sm, color:INK, fontWeight:500 }}>
                           Canonize
                         </Button>
-                      ) : (
+                      )) : (
                         <div style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'6px 8px', fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:GOLD_TXT }}>
-                          <BookMarked size={12}/> Canon. Names locked
+                          <BookMarked size={12}/> Canon: names locked
                         </div>
                       )}
                       {/* Free tier (no campaign management): campaigns
                           are impossible, so collapse the inert stub + the path-less
                           "No campaigns yet" into ONE upgrade-preview row at the
                           moment of intent (limits → previews, no dead-end). */}
-                      {!currentCampaignId && !canManageCampaigns && campaigns.length === 0 ? (
-                        <Button variant="ghost" fullWidth
-                          disabled={!purchasesAreOpen}
-                          onClick={() => { setMenuOpen(false); onNavigate?.('pricing'); }}
-                          icon={<FolderOpen size={13} color={GOLD}/>}
-                          style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', gap:6, fontSize:FS.sm, color:GOLD_TXT, fontWeight:500, flexWrap: purchasesAreOpen ? undefined : 'wrap' }}>
-                          Run campaigns. Upgrade
-                          {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
-                        </Button>
-                      ) : (
+                      {/* STRICT F 1, row 74: no selling inside a working menu (T-49 point 5); a Wanderer with no
+                          campaign meets campaigns on the plans' page. */}
+                      {!currentCampaignId && !canManageCampaigns && campaigns.length === 0 ? null : (
                         <>
                           <div style={{ height:1, background:BORDER, margin:'2px 4px' }} />
 
@@ -589,7 +672,6 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                               if (result?.ok !== false) setMenuOpen(false);
                             }}
                               icon={<FolderOpen size={13} color={GOLD}/>}
-                              title={currentCampaignId ? `Move to ${realmNameOf(c)}` : `Add to ${realmNameOf(c)}`}
                               style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', gap:6, fontSize:FS.sm, color:INK, fontWeight:500 }}>
                               {currentCampaignId ? 'Move to' : 'Add to'} {realmNameOf(c)}
                             </Button>
@@ -599,9 +681,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                           {canManageCampaigns && campaigns.length === 0 && (
                             <Button variant="ghost" fullWidth onClick={() => { setMenuOpen(false); onCreateCampaign?.(); }}
                               icon={<ArrowRight size={13} color={GOLD}/>}
-                              title="Create a campaign to organize this settlement"
                               style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', gap:6, fontSize:FS.sm, color:INK, fontWeight:500 }}>
-                              Create a campaign
+                              New campaign
                             </Button>
                           )}
                         </>
@@ -645,36 +726,29 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 </div>
               )}
 
-              {/* Destructive: quiet, separated by a scale-based gap. Named by its WORD
-                  (site defects B, section G, measured 2026-12-06: a bin drawn alone, its
-                  word only in the aria-label; no icon stands alone), in the danger ink the
-                  menu's "Record its destruction" wears. */}
-              <span style={{ marginLeft:SP.sm, display:'inline-flex', flexShrink:0 }}>
-                <Button variant="ghost" size="sm"
-                  aria-label={`Delete ${s.name}`}
-                  aria-pressed={deleteId === s.id}
-                  disabled={!active || mutationBlocks.deletion}
-                  onClick={() => active && setDeleteId(deleteId === s.id ? null : s.id)}
-                  style={{ color:swatch.danger }}>
-                  Delete
-                </Button>
-              </span>
+              {deleteControl}
             </>
           )}
           </div>
         </td>
       </tr>
 
+      {/* EDIT PAGE 2 (4a, cure (ii)): the door's question, a full-width ledger row under the card's row */}
+      {door.asking && <tr><td colSpan={colCount} style={{ padding: 0, borderTop: LEDGER_CELL.borderTop }}><LockedShareQuestion door={door} /></td></tr>}
+
       {/* Delete confirmation — a full-width ledger row. DeleteConfirmation carries
           its own frame + confirm/cancel controls. */}
       {deleteId === s.id && (
         <tr>
-          <td colSpan={colCount} style={{ padding:0 }}>
+          <td colSpan={colCount} style={{ padding:`0 ${SP.md}px`, borderTop: LEDGER_CELL.borderTop }}>
             <DeleteConfirmation
               entityName={s.name}
-              details={(s.settlement?.neighbourNetwork||[]).length > 0
-                ? `Deleting it removes its ${s.settlement.neighbourNetwork.length} neighbour link${s.settlement.neighbourNetwork.length === 1 ? '' : 's'}. This cannot be undone. Export a copy first if you want one.`
-                : 'This cannot be undone. Export a copy first if you want one.'}
+              details={(s.settlement?.neighbourNetwork||[]).length > 1
+                ? `Its ${s.settlement.neighbourNetwork.length} neighbour links go with it. This cannot be undone.`
+                : (s.settlement?.neighbourNetwork||[]).length === 1
+                  ? 'Its neighbour link goes with it. This cannot be undone.'
+                  : 'This cannot be undone.'}
+              confirmLabel="Delete" cancelLabel="Keep"
               onConfirm={() => deleteConfirmed(s.id)}
               onCancel={() => setDeleteId(null)}
             />
@@ -704,7 +778,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           </tr>
         }>
           <tr>
-            <td colSpan={colCount} style={{ padding:0 }}>
+            <td colSpan={colCount} style={{ padding:`0 ${SP.md}px`, borderTop: LEDGER_CELL.borderTop }}>
               <DestroySettlementControl save={s} onCancel={() => setDestroyOpen(false)} />
             </td>
           </tr>

@@ -16,20 +16,21 @@ import { render, cleanup } from '@testing-library/react';
 const { default: CompendiumPanel } = await import('../../src/components/CompendiumPanel.jsx');
 
 function boxes(container) {
-  return [...container.querySelectorAll('input')].map((i) => ({ placeholder: i.placeholder, label: i.getAttribute('aria-label') }));
+  return [...container.querySelectorAll('input')].map((i) => ({ placeholder: i.placeholder, label: (i.getAttribute('aria-labelledby') ? i.ownerDocument.getElementById(i.getAttribute('aria-labelledby'))?.textContent : i.getAttribute('aria-label')) }));
 }
 
 describe('P35: a Compendium search box says what it searches', () => {
   afterEach(() => cleanup());
 
-  it('the landing box reads "Search the whole Compendium", its name and its words alike', () => {
+  // RE-AIMED by FIXES 8 (the chair's order of 06:05 UTC on 2026-12-20): the label stays, and the temporary text is what the box searches and ONE example.
+  it('the landing box is labelled "Search the Compendium", a label that stays, with the temporary text "Search the Compendium, e.g. blacksmith"', () => {
     const { container } = render(<CompendiumPanel standalone />);
-    expect(boxes(container)).toEqual([{ placeholder: 'Search the whole Compendium', label: 'Search the whole Compendium' }]);
+    expect(boxes(container)).toEqual([{ placeholder: 'Search the Compendium, e.g. blacksmith', label: 'Search the Compendium' }]);
   });
 
-  it('a section page’s box reads "Search this section", its name and its words alike', () => {
+  it('a section page’s box is labelled "Search this section", a label that stays, with the temporary text "Search this section, e.g. <its first entry>"', () => {
     const { container } = render(<CompendiumPanel standalone routeSection="institutions" />);
-    expect(boxes(container)).toContainEqual({ placeholder: 'Search this section', label: 'Search this section' });
+    expect(boxes(container)).toContainEqual({ placeholder: 'Search this section, e.g. Subsistence farming', label: 'Search this section' });
     expect(boxes(container).some((b) => /^Search\.\.\.$|…$/.test(b.placeholder))).toBe(false);
   });
 });

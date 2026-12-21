@@ -15,7 +15,7 @@
  * "export is a free-tier capability, TIER_GATE.free.export === true" — was
  * REVERSED by the owner ruling of 2026-07-13 ("only premium exports freely;
  * free pays $2.99 per dossier"). `TIER_GATE.free.export` is now `false`
- * (store/authSlice.js) and SettlementDetail.jsx routes the "Export Dossier"
+ * (store/authSlice.js) and SettlementDetail.jsx routes the "Export dossier"
  * button through `resolveExportAccess`, so a free-tier click opens the
  * per-settlement purchase modal ("Unlock all exports for this settlement ·
  * $2.99") instead of the ExportSheet. The spec was matching that PAYWALL by
@@ -41,6 +41,13 @@
 
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
+import { purchasesOpen } from '../src/lib/launchGate.js';
+
+// RE-AIMED TO THE SWITCH (CURES BROWSER 3), as e2e/box-action-lines.spec.js reads it: on a maker's page what cannot be used yet is
+// hidden, not shown with a hint (CURES LOOK 4, unit (k), the owner's word of 2026-12-16; src/components/organic/DossierRail.jsx
+// `hideNotYetUsable`): a non-staff account's "Export dossier" is not drawn while exports are closed to it
+// (src/lib/exportLaunchGate.js `exportsOpenFor`: staff, or `purchasesOpen()`). The dev servers take the runner's environment.
+const PURCHASES_OPEN = purchasesOpen({ VITE_PURCHASES_OPEN: process.env.VITE_PURCHASES_OPEN });
 
 const MOCK_EXPORT_AUTH = {
   user: { id: 'mock-premium-e2e', email: 'cartographer@example.test', user_metadata: {} },
@@ -66,8 +73,10 @@ const MOCK_STAFF_EXPORT_AUTH = {
 
 const SAVES_KEY = 'dnd_settlement_saves';
 
+// RE-AIMED (CURES BROWSER 3): Create's hero is labelled "Make a settlement" (HomeHero.jsx), as
+// e2e/flow-c-save-journey.spec.js and e2e/dossier-wheel.spec.js read it; no section of the page is named a generator.
 function hero(page) {
-  return page.locator('section[aria-label*="generator"]').first();
+  return page.locator('section[aria-label="Make a settlement"]').first();
 }
 function sizeButton(scope, label) {
   return scope.locator(`button[data-settlement-size="${label.toLowerCase()}"]`);
@@ -78,7 +87,7 @@ function primaryCta(scope) {
 function dossierMeta(page) {
   return page
     .locator('main')
-    .getByText(/\b(thorp|hamlet|village|town|city|capital|metropolis)\b\s*·\s*pop\.?\s*\d/i)
+    .getByText(/\b(thorpe?|hamlet|village|town|city|capital|metropolis)\b\s*·\s*(pop\.?|population)\s*\d/i) // the bar's line since CURES LOOK 3, (27) w12: \"Town · population 344\"
     .first();
 }
 async function waitForDossier(page) {
@@ -93,8 +102,9 @@ function seedAuth(page, auth) {
   }, auth);
 }
 
-/** Generate a village through the real hero, save it, open its detail view; returns the export button. */
-async function savedDossierExportButton(page) {
+/** Generate a village through the real hero, save it, open its detail view; returns the export button (`hidden`: the saved page
+ * is reached and the button is returned unawaited, for a case that proves it is not drawn). */
+async function savedDossierExportButton(page, { hidden = false } = {}) {
   await page.goto('/create');
 
   // Generate a complete settlement via the real hero (guarantees every field
@@ -117,7 +127,12 @@ async function savedDossierExportButton(page) {
   expect(savedId, 'save id not found').toBeTruthy();
 
   await page.goto(`/settlements/${encodeURIComponent(savedId)}`);
-  const openExport = page.getByRole('button', { name: /Export Dossier|Building PDF/i });
+  const openExport = page.getByRole('button', { name: /Export dossier|Building PDF/i });
+  if (hidden) {
+    // positive control: the saved page and its box's actions are drawn
+    await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act').first()).toBeVisible({ timeout: 30_000 });
+    return openExport;
+  }
   await expect(openExport).toBeVisible({ timeout: 15_000 });
   return openExport;
 }
@@ -133,12 +148,21 @@ test.describe('Tier 3.7 Flow D — PDF export journey', () => {
     const downloads = [];
     page.on('download', (d) => downloads.push(d));
 
+    if (!PURCHASES_OPEN) {
+      // CLOSED: the export is hidden on the maker's page (unit (k)), so nothing can start a download
+      const openExport = await savedDossierExportButton(page, { hidden: true });
+      await expect(openExport, 'before launch a non-staff account\'s export is not drawn').toHaveCount(0);
+      await expect(page.getByRole('dialog', { name: 'Export dossier' })).toHaveCount(0);
+      await page.waitForTimeout(1_500);
+      expect(downloads.length, 'no download starts before launch for a non-staff account').toBe(0);
+      return;
+    }
     const openExport = await savedDossierExportButton(page);
     await openExport.click();
 
     const teaser = page.getByRole('dialog', { name: 'Available at launch' });
     await expect(teaser).toBeVisible({ timeout: 10_000 });
-    await expect(page.getByRole('dialog', { name: 'Export Dossier' }), 'the variant picker never opens behind the teaser').toHaveCount(0);
+    await expect(page.getByRole('dialog', { name: 'Export dossier' }), 'the variant picker never opens behind the teaser').toHaveCount(0);
 
     await teaser.getByRole('button', { name: 'OK', exact: true }).click();
     await expect(teaser).toHaveCount(0);
@@ -160,8 +184,8 @@ test.describe('Tier 3.7 Flow D — PDF export journey', () => {
     // ⚠ NAMED EXACTLY, never /Export/i: the loose regex also matched the
     // "Unlock all exports for this settlement · $2.99" purchase modal, so the
     // dialog assertion below could pass on a sheet that has no variant CTA at
-    // all. 'Export Dossier' is ExportSheet.jsx's own aria-labelledby title.
-    const sheet = page.getByRole('dialog', { name: 'Export Dossier' });
+    // all. 'Export dossier' is ExportSheet.jsx's own aria-labelledby title.
+    const sheet = page.getByRole('dialog', { name: 'Export dossier' });
     await expect(sheet).toBeVisible({ timeout: 10_000 });
     const commit = sheet.getByRole('button', { name: /^Export (Draft Brief|Canon Dossier|Timeline Packet)$/ });
     await expect(commit).toBeVisible();

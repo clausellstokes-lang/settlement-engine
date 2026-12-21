@@ -55,7 +55,7 @@ const THE_NAME = 'the name itself — the name is printed (its article and case:
 
 /** @type {Readonly<Record<string, { count: number, reason: string }>>} */
 const EXEMPT = Object.freeze({
-  'src/components/GenerateWizard.jsx': { count: 1, reason: 'not a power — a draft settlement\'s name against the untitled default' },
+  'src/components/generate/InterruptedSaveNote.jsx': { count: 1, reason: 'not a power — a draft settlement\'s name against the untitled default' },
   'src/domain/crimeSignal.js': { count: 1, reason: `${ROUTED4('a criminal seat named a thieves\' guild (/thie|criminal guild/): dmKind.thievesGuild, owner-only (K3-2 (6))')}` },
   'src/domain/crisis/crisisCast.js': { count: 2, reason: `${ROUTED4('an occupation by name, after its archetype (534): kind.occupier')}; ${IDENTITY} (699)` },
   'src/domain/display/defenseDisplay.js': { count: 1, reason: IDENTITY },
@@ -64,7 +64,7 @@ const EXEMPT = Object.freeze({
   'src/domain/display/governanceAccount.js': { count: 1, reason: IDENTITY },
   'src/domain/display/stateProse/magicFlagTruth.js': { count: 1, reason: `${IDENTITY} (a backer's category, looked up by its name: the K3-3 key form)` },
   'src/domain/dossier/powerStrata.js': { count: 2, reason: `${ROUTED4('an occupation by name, after its archetype: kind.occupier')}; routed (R6, the chair's ruling of 20:40 UTC on 2026-11-29) — a vacant seat's claimants (CLAIMANT_NAMED): kind.claimant` },
-  'src/domain/dossier/powerSupport.js': { count: 5, reason: `${ROUTED4('a craft power by /craft|artisan/ (152): kind.craftPower')}; ${IDENTITY} (310, 313; the backing tallies keyed by name, 507 and 557, the K3-3 key form)` },
+  'src/domain/dossier/powerSupport.js': { count: 6, reason: `${ROUTED4('a craft power by /craft|artisan/ (152): kind.craftPower')}; ${IDENTITY} (310, 313; the backing tallies keyed by name, 507 and 557, the K3-3 key form; the town's own tie to a power it keeps hidden, kept beside a maker's list by the hidden rows' folded names, TOWN SECOND 4)` },
   'src/domain/events/batch.js': { count: 3, reason: `${IDENTITY} (the event namespace)` },
   // K8-17 (the chair's ruling of 12:19 UTC on 2026-11-30): NOT identity, as this row once said (NO_FACE is a constant table, not names
   // the rename moves on both sides): a READER of a kind off a name, routed for the debt crisis; the other NO_FACE kinds keep the name

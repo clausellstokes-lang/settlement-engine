@@ -9,7 +9,8 @@
  * the durable, signed-in home for that enrollment. The test pins:
  *   • Status reads from authGetSecurityQuestionIds and lists the current
  *     questions when set ("already set" status reflected).
- *   • A not-set account shows the nudge + "not set" status.
+ *   • A not-set account shows the "not set" status, and no nudge beside it (PLAIN REST 1: the nudge, an
+ *     instruction, left the page for the Guide).
  *   • Saving calls authSetSecurityAnswers with the chosen questions/answers and
  *     re-reads status afterward.
  *
@@ -53,18 +54,18 @@ describe('AccountRecoveryQuestionsSection — already-set status', () => {
     expect(screen.getByText(/name of your first pet/i)).toBeTruthy();
     expect(screen.getByText(/what city were you born/i)).toBeTruthy();
     // When set, the control offers to replace, not first-time set.
-    expect(screen.getByText('Replace recovery questions')).toBeTruthy();
+    expect(screen.getByText('Replace questions')).toBeTruthy();
   });
 });
 
-describe('AccountRecoveryQuestionsSection — not-set nudge', () => {
-  it('shows the not-set status and the gentle nudge', async () => {
+describe('AccountRecoveryQuestionsSection: not-set status', () => {
+  it('shows the not-set status, and the nudge is gone', async () => {
     authGetSecurityQuestionIds.mockResolvedValue([]);
     render(<AccountRecoveryQuestionsSection />);
 
-    await screen.findByText('You have not set any recovery questions yet.');
-    expect(screen.getByText(/Set up account recovery questions/i)).toBeTruthy();
-    expect(screen.getByText('Set recovery questions')).toBeTruthy();
+    await screen.findByText('No recovery questions set.');
+    expect(screen.queryByText(/Set up account recovery questions/i)).toBeNull();
+    expect(screen.getByText('Set questions')).toBeTruthy();
   });
 });
 
@@ -73,7 +74,7 @@ describe('AccountRecoveryQuestionsSection — saving', () => {
     authGetSecurityQuestionIds.mockResolvedValue([]);
     render(<AccountRecoveryQuestionsSection />);
 
-    fireEvent.click(await screen.findByText('Set recovery questions'));
+    fireEvent.click(await screen.findByText('Set questions'));
 
     // Two question pickers appear (labelled by SecurityQuestionsFields).
     fireEvent.change(screen.getByLabelText('First question'), { target: { value: 'first_pet' } });
@@ -87,7 +88,7 @@ describe('AccountRecoveryQuestionsSection — saving', () => {
       { slot: 2, questionId: 'birth_city' },
     ]);
 
-    fireEvent.click(screen.getByText('Save recovery questions'));
+    fireEvent.click(screen.getByText('Save questions'));
 
     await waitFor(() => expect(authSetSecurityAnswers).toHaveBeenCalledTimes(1));
     expect(authSetSecurityAnswers).toHaveBeenCalledWith({

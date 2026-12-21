@@ -13,9 +13,22 @@
  *
  * Dormancy-correct: a settlement whose read-model yields nothing degrades to a
  * short note rather than a fabricated grid.
+ *
+ * FOUNDATIONS IN THE NEW LOOK (LOOK SUMMARY 2, 2026-12-15; the owner's order "get rid of the old look now in favor for
+ * the new look on all surfaces", T-21 point 3). Rebuilt IN PLACE in the kit's devices (organic/Devices.jsx, its sheet
+ * organicDevices.css, and this tab's own organicFoundations.css), in the forms the rebuilt tabs already have (the Magic
+ * tab's facets above all): the page is the kit's page; the title a section head with its "?" pill; the sub-line a
+ * detail line; the grid's caption a group label; each foundation a row of the kit's field list (its label with the
+ * owner's colon, its band word in the page's ink) in the columns the owner ordered (NameColumns, 2026-09-19); the two
+ * notes lines of the page. Every read is the read the old tab made, through the same helpers, in the same order, and
+ * every word is the old tab's. The band's colour (the old pill's ground) is still read and no longer drawn: the word
+ * carries the band, as on the Overview. The old hooks (`data-substrate-row`, `data-band`, the test ids) are kept.
  */
 
-import InfoPill from '../../primitives/InfoPill.jsx';
+import '../../../styles/organicDevices.css';
+import '../../../styles/organicFoundations.css';
+import { Surface } from '../../organic/Manuscript.jsx';
+import { SectionHead, GroupLabel, labelWords } from '../../organic/Devices.jsx';
 import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 import { statusCase, tokenCase } from '../labelLadder.js';
 import { useMemo } from 'react';
@@ -23,26 +36,24 @@ import { causalBandWord, deriveCausalState, variablePolarity } from '../../../do
 import { activeConditionWords, conditionsSentence } from '../../../domain/display/conditionWords.js';
 import { humanizeToken } from '../../../domain/display/humanizeEngineTokens.js';
 import { deriveMagicRelianceView, magicRowsGated } from '../../../domain/display/dossierViewModel.js';
-import { FS, INK, MUTED, BODY, BORDER, CARD, CARD_HDR, GREEN, AMBER, RED, sans, SP, swatch } from '../../theme.js';
-import useIsMobile from '../../../hooks/useIsMobile.js';
+import { RED } from '../../theme.js';
 import { foundationBandShown } from '../../../domain/display/foundationBandShown.js';
 import { offersFoodSurplus } from '../../../domain/foodSurplus.js';
 import { foodWordShown } from '../../../domain/display/foodWordShown.js';
 import { rulingAuthorityBandShown } from '../../../domain/display/rulingAuthorityShown.js';
 import NameColumns from '../../primitives/NameColumns.jsx';
-import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
 
 // Humanized labels for the 16 SYSTEM_VARIABLES (mirrors causalState.js's internal
 // VARIABLE_LABEL, kept here so the display layer owns its own copy).
 const VAR_LABEL = {
   food_security: 'Food', // GS-3a (G1 U2, ODQ §934.101): the score reads the food balance and reserves, the chains as a mean (causalState.js :: deriveFoodSecurity); ruling 4's "Food supply chains" retired with the chain sum
-  labor_capacity: 'Labor capacity',
+  labor_capacity: 'Labour capacity',
   public_legitimacy: 'Public legitimacy',
   ruling_authority: 'Ruling authority',
   faction_power: 'Strength of the powers',
   trade_connectivity: 'Trade connectivity',
   healing_capacity: 'Healing capacity',
-  defense_readiness: 'Defense readiness',
+  defense_readiness: 'Defence readiness',
   criminal_opportunity: 'Criminal opportunity',
   religious_authority: 'Religious authority',
   housing_pressure: 'Housing pressure',
@@ -53,15 +64,8 @@ const VAR_LABEL = {
   law_order: 'Law & order',
 };
 
-// The band vocabulary IS the model's health signal (it drives summary + pressuresOn),
-// so colour by band directly — worst (collapsed) → best (surplus).
-const BAND_TONE = {
-  surplus: GREEN,
-  adequate: '#3f7d3f',
-  strained: AMBER,
-  critical: '#b15a1f',
-  collapsed: RED,
-};
+// The band vocabulary IS the model's health signal (it drives summary + pressuresOn); it orders the rows. In the new
+// look the band's word is drawn in the page's ink, so no colour is kept for it here.
 const BAND_RANK = { collapsed: 0, critical: 1, strained: 2, adequate: 3, surplus: 4 };
 
 // Convert the raw score onto the same higher-is-healthier axis used to compute
@@ -81,17 +85,9 @@ function healthOrientedScore(row) {
  * print "COLLAPSED" beside it, which reads as "the crime is gone". causalBandWord
  * is the function that already existed to fix precisely this, and had no caller.
  */
-function BandPill({ variable, band, word: recordWord = null, tone: recordTone = null }) {
-  const mobile = useIsMobile();
-  const tone = recordTone || BAND_TONE[band] || MUTED;
+function BandPill({ variable, band, word: recordWord = null }) {
   const word = recordWord || tokenCase(causalBandWord(variable, band));
-  return (
-    <span data-band={band} style={{
-      display: 'inline-block', minWidth: 66, textAlign: 'center', padding: '1px 7px',
-      fontSize: chromeFontSize(FS.pico, mobile), fontWeight: 800,
-      color: swatch.white, background: tone,
-    }}>{word}</span>
-  );
+  return <span className="lk-fields__value" data-band={band}>{word}</span>;
 }
 
 /**
@@ -148,10 +144,6 @@ function siegeCrisisWord(settlement) {
  * @param {{ settlement: any }} props
  */
 export default function SubstrateTab({ settlement, reader = false }) {
-  // THE PHONE PROSE FLOOR — the framing paragraph, the pressures callout and the
-  // unassessed note. Bound above the early return so the hook order is stable;
-  // the variable labels and their band pills keep their own steps.
-  const mobile = useIsMobile();
   const model = useMemo(() => (settlement ? deriveCausalState(settlement) : null), [settlement]);
 
   const rows = useMemo(() => {
@@ -193,72 +185,61 @@ export default function SubstrateTab({ settlement, reader = false }) {
 
   if (!model || rows.length === 0) {
     return (
-      <div data-testid="substrate-tab" style={{ padding: 24, color: MUTED, fontFamily: sans, fontSize: proseFontSize(FS.sm, mobile) }}>
-        The settlement&apos;s underlying conditions have not been assessed.
-      </div>
+      <Surface as="article" className="lk-page lk-foundations-page" data-testid="substrate-tab">
+        <p className="lk-foundations-none lk-secondary">The settlement&apos;s underlying conditions have not been assessed.</p>
+      </Surface>
     );
   }
 
   return (
-    <div data-testid="substrate-tab" style={{ padding: '12px 14px', fontFamily: sans }}>
+    <Surface as="article" className="lk-page lk-foundations-page" data-testid="substrate-tab">
       {/* ⭐ UX CONSOLIDATION 2026-10-30 (RULINGS-T2 T2-25; RULINGS-CROSS X-12). The page title
           agrees with the tab's new label, "Foundations", and the sub-line keeps the old title's
           words. The framing paragraph is TRIMMED to its one fact (the readings include current
           conditions, which is why a row can disagree with its home page's first-survey reading)
           and the "Under pressure" callout is CUT: it restated the rows sorted worst-first right
           below it (999/1000). The sixteen rows are the engine view and stay (R7). */}
-      <div style={{ display: 'flex', alignItems: 'center', marginBottom: 2 }}>
-        <div data-testid="substrate-title" style={{ fontSize: FS.lg, fontWeight: 800, color: INK }}>
-          Foundations
-        </div>
-        <InfoPill text={SECTION_HELP.foundations} />
-      </div>
-      <div style={{ fontSize: proseFontSize(FS.sm, mobile), fontWeight: 700, color: BODY, marginBottom: 12 }}>
-        What is holding, what is strained
-      </div>
+      <SectionHead id="substrate-foundations" pill={SECTION_HELP.foundations}>
+        <span data-testid="substrate-title">Foundations</span>
+      </SectionHead>
+      <p className="lk-foundations-sub lk-detail">What is holding, what is strained</p>
 
       {/* The 16-variable grid. */}
-      <div style={{ background: CARD, border: `1px solid ${BORDER}`, overflow: 'hidden' }}>
-        <div style={{
-          fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, color: MUTED, textTransform: 'uppercase', letterSpacing: '0.05em',
-          background: CARD_HDR, padding: `${SP.sm}px ${SP.md}px`, borderBottom: `1px solid ${BORDER}`,
-        }}>Settlement foundations</div>
-        {/* ⭐ THE FOUNDATIONS RUN IN COLUMNS (owner order 2026-09-19 — "sections like
-            these … in two or three columns to conserve space"). Sixteen rows of a
-            label and a band word is sixteen lines of page for sixteen readings, and
-            the reading is a glance rather than a passage. NameColumns keeps DOM order
-            as reading order DOWN each column, so the model's own row order survives.
-            Each row keeps its flex box, so the band word still sits at the right edge
-            of its column exactly as it sat at the right edge of the page. */}
-        <NameColumns count={rows.length} style={{ padding: `0 ${SP.md}px` }}>
+      <GroupLabel>Settlement foundations</GroupLabel>
+      {/* ⭐ THE FOUNDATIONS RUN IN COLUMNS (owner order 2026-09-19 — "sections like
+          these … in two or three columns to conserve space"). Sixteen rows of a
+          label and a band word is sixteen lines of page for sixteen readings, and
+          the reading is a glance rather than a passage. NameColumns keeps DOM order
+          as reading order DOWN each column, so the model's own row order survives.
+          Each row is a row of the kit's field list, its band word at the right edge
+          of its column exactly as it sat at the right edge of the page. */}
+      <div className="lk-foundations-rows">
+        <NameColumns count={rows.length}>
           {rows.map(row => {
             const recordRead = row.key === 'food_security' ? foodRecordWord(settlement)
               : row.key === 'public_legitimacy' ? legitimacyRecordWord(settlement)
               : row.key === 'trade_connectivity' ? siegeCrisisWord(settlement) : null;
             return (
-            <div key={row.key} data-substrate-row style={{
-              display: 'flex', alignItems: 'center', gap: SP.sm,
-              padding: `${SP.sm}px 0`, borderBottom: `1px solid ${BORDER}`,
-            }}>
-              <span style={{ flex: 1, fontSize: FS.sm, fontWeight: 600, color: INK }}>{row.label}</span>
-              <BandPill variable={row.key} band={row.band} word={recordRead?.word} tone={recordRead?.tone} />
+            <div key={row.key} data-substrate-row className="lk-fields__row lk-foundations-row">
+              <span className="lk-fields__label">{labelWords(row.label)}</span>
+              <BandPill variable={row.key} band={row.band} word={recordRead?.word} />
             </div>
             );
           })}
         </NameColumns>
       </div>
       {magicReliance.shown && (
-        <p data-testid="substrate-magic-reliance" style={{ fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.5, margin: '12px 0 0' }}>
+        <p data-testid="substrate-magic-reliance" className="lk-foundations-note">
           Reliance on magic: {magicReliance.word}
         </p>
       )}
       {/* THE BLOCK LAW (X-16; BUILD-W2-BLOCKLAW U3): the one fact sentence sits UNDER the rows
           it qualifies, never above them. It prints only when there is a condition to name. */}
       {conditionWords.length > 0 && (
-        <p data-testid="substrate-conditions-note" style={{ fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.5, margin: '12px 0 0' }}>
+        <p data-testid="substrate-conditions-note" className="lk-foundations-note">
           {conditionsSentence(conditionWords)}
         </p>
       )}
-    </div>
+    </Surface>
   );
 }

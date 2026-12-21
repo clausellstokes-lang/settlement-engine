@@ -50,9 +50,18 @@
 import { useState } from 'react';
 import { useStore } from '../../store/index.js';
 import Button from '../primitives/Button.jsx';
-import { BODY, FS, SP, sans, swatch } from '../theme.js';
+import { BODY, BORDER, FS, SP, sans, swatch } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { proseFontSize } from '../../design/proseScale.js';
+import { proseFontSize, chromeFontSize } from '../../design/proseScale.js';
+import './destroySettlementControl.css';
+
+// THE HOUSE'S FIELD FORM (CARDS 2; the chair's word of 07:21 UTC, point (ii)): a ruled line to write on, as the Library's
+// search field is drawn (LIBRARY SHEET 1, L6). No ground, no box; no outline of its own, so the house's keyboard ring
+// (a11y.css, --sf-focus) is drawn while the field holds focus. 7 px above and the 1 px rule below keep the old box's height.
+const RULED_FIELD = {
+  padding: '7px 2px 6px', fontFamily: sans, fontSize: FS.sm, fontWeight: 400,
+  border: 0, borderBottom: `1px solid ${BORDER}`, background: 'transparent', boxSizing: 'border-box',
+};
 
 /**
  * The name the action will demand. Mirrors the helper's own resolution order so
@@ -81,8 +90,7 @@ export default function DestroySettlementControl({ save, onCancel, onDestroyed }
     setRefusal(null);
     const result = destroySavedSettlement?.(save.id, cause.trim() || 'destroyed', { confirmName: typed });
     if (!result || result.ok === false) {
-      setRefusal(result?.userMessage
-        || 'The destruction was not recorded, so nothing about this settlement changed.');
+      setRefusal(result?.userMessage || 'The destruction was not recorded. Try again.');
       return;
     }
     onDestroyed?.();
@@ -90,34 +98,39 @@ export default function DestroySettlementControl({ save, onCancel, onDestroyed }
   };
 
   return (
-    <div style={{
-      marginTop: 6, padding: '10px 12px', fontFamily: sans,
-      background: swatch['#FAF8F4'], border: `1px solid ${swatch.danger}`,
-      borderLeft: `3px solid ${swatch.danger}`,
-    }}>
+    // WRITTEN ON THE PAPER (CARDS 1, AA-9 point 4; the chair's ruling of 06:56 UTC: "A question as STEP 2"): no ground, no
+    // border, no side bar; the old card's outer height kept, so nothing outside the question moves.
+    <div style={{ marginTop: 6, padding: '11px 0', fontFamily: sans }}>
       <div style={{ fontSize: FS.sm, color: swatch.danger, fontWeight: 600, marginBottom: 5 }}>
         Record the destruction of {expected}?
       </div>
       <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5, marginBottom: 8 }}>
-        This writes the settlement&rsquo;s destruction into its canon and cannot be undone.
-        The dossier stays in your Library, marked destroyed, so the campaign can still read
-        what was there. Type its exact name to confirm.
+        This cannot be undone. {expected} stays in your Library, marked destroyed.
       </div>
       <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', marginBottom: 8 }}>
+        {/* THE FIELDS' LABELS (STRICT F 1, rows 130 to 134; T-49 point 3 (g)): each stays when typed in and is the
+            field's spoken name. */}
+        <div style={{ flex: '1 1 180px', minWidth: 140, display: 'flex', flexDirection: 'column', gap: 2, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: BODY }}>
+        <span aria-hidden="true">Type its exact name</span>
         <input
           value={typed}
           onChange={e => setTyped(e.target.value)}
-          aria-label={`Type ${expected} to confirm its destruction`}
+          aria-label="Type its exact name"
           placeholder={expected}
-          style={{ flex: '1 1 180px', minWidth: 140, padding: '6px 10px', fontFamily: sans, fontSize: FS.sm, border: `1px solid ${swatch.danger}`, boxSizing: 'border-box' }}
+          className="lib-destroy-field"
+          style={RULED_FIELD}
         />
+        </div>
+        <div style={{ flex: '1 1 180px', minWidth: 140, display: 'flex', flexDirection: 'column', gap: 2, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: BODY }}>
+        <span aria-hidden="true">Cause (optional)</span>
         <input
           value={cause}
           onChange={e => setCause(e.target.value)}
-          aria-label="What destroyed it"
-          placeholder="what destroyed it"
-          style={{ flex: '1 1 180px', minWidth: 140, padding: '6px 10px', fontFamily: sans, fontSize: FS.sm, border: `1px solid ${swatch.danger}`, boxSizing: 'border-box' }}
+          aria-label="Cause (optional)"
+          className="lib-destroy-field"
+          style={RULED_FIELD}
         />
+        </div>
       </div>
       {refusal && (
         <div role="alert" style={{ fontSize: proseFontSize(FS.xs, mobile), color: swatch.danger, lineHeight: 1.5, marginBottom: 8 }}>
@@ -129,7 +142,7 @@ export default function DestroySettlementControl({ save, onCancel, onDestroyed }
           Record the destruction
         </Button>
         <Button variant="secondary" size="sm" onClick={onCancel}>
-          Cancel
+          Keep
         </Button>
       </div>
     </div>

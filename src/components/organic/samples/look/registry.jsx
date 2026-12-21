@@ -15,7 +15,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { VoicesAudience } from '../../../primitives/CardVoice.jsx';
 // THE PROVING TWIN (F2): this registry is the one file outside src/components/organic/proving/ that may import from it (the
 // mount walker's PROVING TWIN arm); the F2 pages render the ledger itself from the frozen records (samples/towns/*.ledger.json).
-import EconomicsLedger, { LEDGER_HEADS } from '../../proving/EconomicsLedger.jsx';
+import EconomicsLedger, { LEDGER_HEADS } from '../../../new/tabs/EconomicsTab.jsx';
 import cityLedger from '../towns/city.ledger.json';
 import thorpLedger from '../towns/thorp.ledger.json';
 
@@ -164,19 +164,19 @@ export const LOOK_SAMPLES = Object.freeze([
 // ── LOOK HOUSES 1 (lane/dossier-look-houses-2026-12-11): the houses' sample pages. This registry is the one file outside the
 // proving directory that may import from it (the mount walker's PROVING TWIN arm). Declarations hoist, so the entries above
 // may name them. ──
-import InstitutionsRoll from '../../proving/InstitutionsRoll.jsx';
+import InstitutionsRoll from '../../../new/tabs/InstitutionsTab.jsx';
 import cityHouses from '../towns/city.houses.json';
 import thorpHouses from '../towns/thorp.houses.json';
 
 // LOOK HOUSES 5 (unit 2 (c)): every houses page is drawn with the town's names resolved as the app resolves them (the
 // dossier's entity index provided around the twin, as OutputContainer provides it), so a page draws a link wherever the
 // app draws one. The tabs the index is handed are the houses' guards' (tests/ui/servicesBillProves.test.jsx :: TABS).
-import ServicesBill from '../../proving/ServicesBill.jsx';
+import ServicesBill from '../../../new/tabs/ServicesTab.jsx';
 import { DossierEntityContext } from '../../../dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../../dossier/useNavigateToEntity.js';
 // LOOK HOUSES 9 (unit P3): the Power register mounted as the host mounts the live Power tab (OutputContainer: the record's
 // power structure, no narrative note; a sample town belongs to no world, so no world state).
-import PowerRegister from '../../proving/PowerRegister.jsx';
+import PowerRegister from '../../../new/tabs/PowerTab.jsx'; // the Power tab since TABS SWITCH F 1; its markup here unchanged
 export const HOUSES_TABS = Object.freeze([{ id: 'institutions' }, { id: 'services' }, { id: 'npcs' }, { id: 'power' }, { id: 'overview' }]);
 /** The dossier's entity index around a twin, as the app provides it. */
 export function HousesAsTheApp({ settlement, viewer, children }) {
@@ -224,7 +224,7 @@ function houses(id, title, townId, state, tab = 'institutions') {
 // ── LOOK PEOPLE 3 (lane/dossier-look-people-2026-12-12): the people's sample pages, on the people's own frozen towns (the
 // owner's record, and the record a players' host hands its page at rest). A card reads the record its page is handed and
 // nothing else; on a players' page a card prints no ties. ──
-import PeopleRoll from '../../proving/PeopleRoll.jsx';
+import PeopleRoll from '../../../new/tabs/NPCsTab.jsx';
 import cityPeople from '../towns/city.people.json';
 import thorpPeople from '../towns/thorp.people.json';
 
@@ -349,7 +349,7 @@ function terrainOf(townId) { return { city: 'forest', thorp: 'coastal' }[townId]
 function cap(w) { return String(w).replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toUpperCase()); }
 function hostOf(townId, face, titled) {
   const r = TOWNS[townId].record;
-  if (face === 'players') return { title: r.name, words: 'Shared with the players by A game master. This link is private; the town is not listed in the gallery through it.' };
+  if (face === 'players') return { title: r.name, words: 'Shared with the players by A game master. This link is private; the settlement is not listed in the gallery through it.' };
   // R5 (c) (E-54 point 4 (d)): with the look's bar under it the tier and the population are the bar's; the listing's line
   // keeps what the bar does not say, the terrain and the day it was shared, in the host's own words and case.
   const meta = [resolveSettlementTerrain(r) || terrainOf(townId), `shared ${formatDate('2026-11-01T10:00:00Z')}`].filter(Boolean).map(cap);

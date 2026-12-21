@@ -22,20 +22,21 @@
  * open/submit state) so that mount is a one-liner. Styling uses this tree's
  * theme vocabulary only — no new raw colors.
  */
+import { t } from '../copy/index.js';
 import { useState, useEffect } from 'react';
 import { Check } from 'lucide-react';
 import { useStore } from '../store/index.js';
 import { supabase, isConfigured } from '../lib/supabase.js';
 import { deriveGenerationId } from '../lib/generationTelemetry.js';
 import useIsMobile from '../hooks/useIsMobile.js';
-import { INK, BODY, MUTED, BORDER, CARD, sans, SP, FS, swatch, CHROME, bottomClearance, aboveFooter, aboveBottomNav } from './theme.js';
+import { INK, BODY, BORDER, CARD, sans, SP, FS, swatch, CHROME, bottomClearance, aboveFooter, aboveBottomNav } from './theme.js';
 import Button from './primitives/Button.jsx';
 import DialogClose from './primitives/DialogClose.jsx';
 import { useDialogDismiss } from './primitives/useDialogFocusTrap.js';
-import { proseFontSize } from '../design/proseScale.js';
+// its paper runs on past its box, torn and faded by its own number (PAPER 3, unit (4))
+import '../styles/paperPop.css';
 
 export default function FeedbackWidget({ visible = true }) {
-  const mobile = useIsMobile();
   const auth = useStore(s => s.auth);
   const generationId = useStore(s => s.generationId);
   const lastSeed = useStore(s => s.lastSeed);
@@ -85,7 +86,7 @@ export default function FeedbackWidget({ visible = true }) {
     setSending(true);
     setError(null);
     try {
-      // RULED-9 FW3: the thank-you follows only a write that did not fail. With no
+      // RULED-9 FW3: the sent line follows only a write that did not fail. With no
       // server set up there is no write, so the panel says the note was not sent.
       if (!isConfigured || !supabase) throw new Error('');
       const { error: insErr } = await supabase.from('support_messages').insert({
@@ -99,8 +100,8 @@ export default function FeedbackWidget({ visible = true }) {
       if (insErr) throw insErr;
       setSent(true);
       setMessage('');
-    } catch (e) {
-      setError(e?.message || 'Could not send your feedback. Please try again.');
+    } catch {
+      setError(t('errors.feedbackSendFail'));
     } finally {
       setSending(false);
     }
@@ -130,20 +131,22 @@ export default function FeedbackWidget({ visible = true }) {
     <div
       ref={panelRef}
       role="dialog"
-      aria-label="Send feedback"
+      aria-label="Feedback & support"
       tabIndex={-1}
+      className="paper-pop" data-paper-pop="feedback"
       style={{
         ...anchor,
         width: isMobile ? 'calc(100vw - 32px)' : 340,
         maxWidth: 'calc(100vw - 32px)',
         background: CARD,
-        border: `1px solid ${BORDER}`,
+        border: '1px solid transparent',
         padding: SP.lg,
         display: 'flex', flexDirection: 'column', gap: SP.md,
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: SP.sm }}>
-        <span style={{ fontFamily: sans, fontSize: FS.md, fontWeight: 700, color: INK }}>
+        {/* THE FLOORS (FIXES 1, row i-36; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): 14 px, size only. */}
+        <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: INK }}>
           Feedback &amp; support
         </span>
         {/* ⭐ THE EXIT (owner order, ODQ §934.31). This was a ghost icon-only Button at
@@ -160,27 +163,25 @@ export default function FeedbackWidget({ visible = true }) {
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: SP.sm, padding: SP.md }}>
           <Check size={28} color={swatch.success} />
           <div style={{ fontSize: FS.sm, color: BODY, textAlign: 'center', lineHeight: 1.5 }}>
-            Thank you. Your note was sent.
+            Message sent.
           </div>
           <Button variant="secondary" size="sm" onClick={reset}>Send another</Button>
         </div>
       ) : (
         <>
-          <p style={{ fontSize: FS.sm, color: BODY, margin: 0, lineHeight: 1.5 }}>
-            Tell us what you found, or ask a question.
-          </p>
-
           {error && (
-            <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch['#FAF8F4'], borderLeft: `3px solid ${swatch.danger}`, fontSize: FS.sm, color: swatch.danger }}>
+            <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px ${SP.sm}px ${SP.md + 3}px`, fontSize: FS.sm, color: swatch.danger }}>{/* on the paper (CARDS 2): no ground, no side bar; its 3 px join the left padding */}
               {error}
             </div>
           )}
 
           {!signedIn && (
+            <label htmlFor="sf-feedback-email" style={{ display: 'flex', flexDirection: 'column', gap: SP.xs, fontFamily: sans, fontSize: FS['14'], color: INK }}>
+            <span>Email</span>
             <input
-              aria-label="Your email address"
+              id="sf-feedback-email"
+              aria-label="Email"
               type="email"
-              placeholder="Your email address"
               value={email}
               onChange={e => setEmail(e.target.value)}
               style={{
@@ -189,11 +190,14 @@ export default function FeedbackWidget({ visible = true }) {
                 fontSize: FS.sm, fontFamily: sans, outline: 'none', boxSizing: 'border-box',
               }}
             />
+            </label>
           )}
 
+          <label htmlFor="sf-feedback-message" style={{ display: 'flex', flexDirection: 'column', gap: SP.xs, fontFamily: sans, fontSize: FS['14'], color: INK }}>
+          <span>Message</span>
           <textarea
-            aria-label="Your feedback"
-            placeholder="Your feedback…"
+            id="sf-feedback-message"
+            aria-label="Message"
             value={message}
             onChange={e => setMessage(e.target.value)}
             rows={4}
@@ -204,10 +208,11 @@ export default function FeedbackWidget({ visible = true }) {
               resize: 'vertical', boxSizing: 'border-box',
             }}
           />
+          </label>
 
           {generationRef && (
-            <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5 }}>
-              This note will include a reference to the settlement you are viewing, so we can find it.
+            <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], lineHeight: 1.5 }}>
+              This note includes a reference to the settlement you are viewing, so we can find it.
             </div>
           )}
 
@@ -216,13 +221,13 @@ export default function FeedbackWidget({ visible = true }) {
               on the payload above), disclosed in the same microcopy voice. Anonymous
               submitters send with just their email and no account id. */}
           {signedIn && (
-            <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5 }}>
-              Sent with your account's ID and email address.
+            <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], lineHeight: 1.5 }}>
+              Sent with your account’s ID and email address.
             </div>
           )}
 
           <Button variant="primary" size="md" fullWidth busy={sending} disabled={!canSubmit} onClick={handleSubmit}>
-            {sending ? 'Sending…' : 'Send feedback'}
+            {sending ? 'Sending…' : 'Send'}
           </Button>
         </>
       )}

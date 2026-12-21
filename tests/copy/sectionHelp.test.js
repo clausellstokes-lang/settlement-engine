@@ -13,6 +13,8 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SECTION_HELP, SYSTEMS_HEALTH_VINTAGE } from '../../src/copy/sectionHelp.js';
+import { en } from '../../src/copy/en.js';
+import { whisperById } from '../../src/domain/display/guidanceRegistry.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const META_WORDS = /\b(this (section|page|tab|panel|card)|the (section|page|tab) (shows|explains|lists)|click|tap|hover|below|above)\b/i;
@@ -53,10 +55,6 @@ describe('the ? pills say one plain thing each', () => {
   // file under src/components/organic/proving/ is the same face as its live tab, in the look whose switch
   // is held for the owner's word, so a pill worn by the pair counts once and no pill is taken from either.
   const PROVING_TWIN_OF = {
-    'src/components/organic/proving/InstitutionsRoll.jsx': 'src/components/new/tabs/InstitutionsTab.jsx',
-    'src/components/organic/proving/PeopleRoll.jsx': 'src/components/new/tabs/NPCsTab.jsx',
-    'src/components/organic/proving/PowerRegister.jsx': 'src/components/new/tabs/PowerTab.jsx',
-    'src/components/organic/proving/ServicesBill.jsx': 'src/components/new/tabs/ServicesTab.jsx',
     'src/components/organic/proving/EconomicsLedger.jsx': 'src/components/new/tabs/EconomicsTab.jsx',
   };
 
@@ -77,6 +75,53 @@ describe('the ? pills say one plain thing each', () => {
     const wrong = [...wearers.entries()]
       .map(([k, byFile]) => [k, [...byFile.entries()]])
       .filter(([, files]) => new Set(files.map(([f]) => PROVING_TWIN_OF[f] ?? f)).size !== 1 || files.some(([, n]) => n !== 1));
+    expect(wrong).toEqual([]);
+  });
+
+  // NO PILL HOLDS MORE THAN TWO SENTENCES (PLAIN LAST 1, unit 4, 2026-12-14; the owner's word of 2026-11-02 as N-90 (b)
+  // holds it): the cap above reaches every pill a person can open, because every pill is handed one of the nine. A
+  // pill's text is read where it is handed: `<InfoPill text={...}>`, and the `pill`/`help` a section's head passes on
+  // to it (organic/Devices.jsx SectionHead and SectionFold, new/Primitives.jsx Section). The look's sample pages are
+  // not a person's and are left out.
+  it('no pill holds more than two sentences: every pill a person can open is handed one of the nine', () => {
+    const WRAPPERS = new Set(['src/components/organic/Devices.jsx', 'src/components/new/Primitives.jsx']);
+    const HANDED = /<InfoPill\b[^>]*?\btext=\{([^}]*)\}|<InfoPill\b[^>]*?\btext=("[^"]*"|'[^']*')|<(?:SectionHead|SectionFold|Section)\b[^>]*?\b(?:pill|help)=(\{[^}]*\}|"[^"]*"|'[^']*')/g;
+    const handed = [];
+    const wrong = [];
+    for (const file of walk(join(ROOT, 'src'))) {
+      const rel = relative(ROOT, file).split(sep).join('/');
+      if (rel.includes('/organic/samples/')) continue;
+      const src = readFileSync(file, 'utf8');
+      for (const m of src.matchAll(HANDED)) {
+        const value = (m[1] ?? m[2] ?? m[3]).replace(/^\{|\}$/g, '').trim();
+        handed.push(`${rel}: ${value}`);
+        const passedOn = WRAPPERS.has(rel) && /^(?:pill|help)$/.test(value);
+        if (!/^SECTION_HELP\.[A-Za-z]+$/.test(value) && !passedOn) wrong.push(`${rel}: ${value}`);
+      }
+    }
+    expect(handed.length, 'anti-vacuity: the pills are found where they are handed').toBeGreaterThanOrEqual(entries.length);
+    expect(wrong, 'a pill handed words that are not one of the nine').toEqual([]);
+  });
+
+  // EVERY HELP ON THE PAGE THAT MAKES A SETTLEMENT IS READ AGAINST ITS CONTROL (the chair, N-133 point 2 (b),
+  // 2026-12-14; PLAIN LAST 2, unit A): each `<Lbl topic="x">Label</Lbl>` whose help the registry knows opens a help
+  // titled by the control's own label, letter for letter, in two sentences at most, naming no raw key.
+  it('every help on the page that makes a settlement is titled by its control and holds two sentences at most', () => {
+    const panel = readFileSync(join(ROOT, 'src/components/ConfigurationPanel.jsx'), 'utf8');
+    const read = [];
+    const wrong = [];
+    for (const m of panel.matchAll(/<Lbl topic="([a-z-]+)">([^<]+)<\/Lbl>/g)) {
+      const [, topic, label] = m;
+      if (!whisperById(`config_${topic.replace(/-/g, '_')}`)) continue;
+      const camel = topic.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+      const { title, body } = en.guidance.compendium[camel];
+      read.push(topic);
+      if (title !== label) wrong.push(`${topic}: title "${title}" is not the control's label "${label}"`);
+      const sentences = body.split(/(?<=[.!?])\s+/).filter(Boolean);
+      if (sentences.length > 2) wrong.push(`${topic}: ${sentences.length} sentences`);
+      if (/"[a-z][a-z_-]*"|[=≠]/.test(body)) wrong.push(`${topic}: a raw key or a sign in "${body}"`);
+    }
+    expect(read.length, 'anti-vacuity: the six helps are read').toBe(6);
     expect(wrong).toEqual([]);
   });
 

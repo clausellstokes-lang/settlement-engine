@@ -102,6 +102,12 @@ import CompendiumPanel from '../../src/components/CompendiumPanel.jsx';
 import { DOOR, CLOSED_DOORS } from '../../src/lib/underDevelopment.js';
 import { en } from '../../src/copy/en.js';
 
+// THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
+// button and page"): this file holds the Compendium as it is drawn when the build shows that page, its assertions as they
+// were; the hidden branch is held by tests/ui/compendiumCustomHidden.test.jsx.
+beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); });
+afterEach(() => { vi.unstubAllEnvs(); });
+
 const WORDS = 'Under development';
 
 function resetCounts() {
@@ -186,6 +192,10 @@ for (const width of ['desk', 'phone']) {
       ['D3 share maps', 'Maps', DOOR.SHARE_MAPS, 'maps', 'Sort maps'],
       ['D4 share campaign', 'Campaigns', DOOR.SHARE_CAMPAIGN, 'campaigns', 'Sort campaigns'],
     ])('%s: the tab stays, its body is the two words, its fetcher is not called', async (_label, tabName, door, key, control) => {
+      // THE GALLERY'S TABS SWITCH (src/lib/launchGate.js galleryMapsCampaignsShown; the owner, 2026-12-19: "Oh in the gallery hide
+      // the maps and campaigns tab for the time being"): this case holds the tabs as drawn when the build shows them, its
+      // assertions as they were; tests/components/galleryTabsSwitch.test.jsx holds the hidden branch (the build as it is).
+      vi.stubEnv('VITE_GALLERY_MAPS_CAMPAIGNS_SHOWN', 'true');
       render(<GalleryPage onNavigate={() => {}} />);
       fireEvent.click(screen.getByRole('button', { name: tabName }));
       const words = screen.getByText(WORDS);
@@ -203,6 +213,10 @@ for (const width of ['desk', 'phone']) {
       ['D3 share maps', 'Maps', DOOR.SHARE_MAPS, 'maps', 'Sort maps'],
       ['D4 share campaign', 'Campaigns', DOOR.SHARE_CAMPAIGN, 'campaigns', 'Sort campaigns'],
     ])('%s opened by the double: the tab mounts what it mounted before', async (_label, tabName, door, key, control) => {
+      // THE GALLERY'S TABS SWITCH (src/lib/launchGate.js galleryMapsCampaignsShown; the owner, 2026-12-19: "Oh in the gallery hide
+      // the maps and campaigns tab for the time being"): this case holds the tabs as drawn when the build shows them, its
+      // assertions as they were; tests/components/galleryTabsSwitch.test.jsx holds the hidden branch (the build as it is).
+      vi.stubEnv('VITE_GALLERY_MAPS_CAMPAIGNS_SHOWN', 'true');
       H.open = [door];
       render(<GalleryPage onNavigate={() => {}} />);
       fireEvent.click(screen.getByRole('button', { name: tabName }));
@@ -216,7 +230,7 @@ for (const width of ['desk', 'phone']) {
     // holds while share maps is open (the page must then ask, to serve the open kind).
     test('D4 a party link, both share doors closed: no request for the share; the ruled sentence, no door panel', async () => {
       render(<GalleryPage onNavigate={() => {}} routeSlug="party-1" />);
-      await screen.findByText('This link is not available. Shared maps and campaigns are under development.');
+      await screen.findByText('This link is not available. If it led to a shared map or campaign, those are under development.');
       expect(H.gallery.fetchUnlistedCampaign).not.toHaveBeenCalled();
       expect(screen.queryByText(WORDS)).toBeNull();
       expect(screen.queryByText('The Ashen March')).toBeNull();

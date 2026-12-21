@@ -91,7 +91,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 // FIX-T2 (2026-09-20): tightened 39 → 36, and the habitat is gone rather than worked
 // around. The detector now reads comment-stripped source, so the THREE prose matches it was
 // still counting left the census on their own: HomeHero.jsx:57, AuthPanel.jsx:80 and
-// PricingTierCards.jsx:244, each a sentence ABOUT a raw button. The budget stood at 39 with
+// PricingTierCards.jsx (its line 244 then), each a sentence ABOUT a raw button. The budget stood at 39 with
 // the measured count at exactly 39 — no headroom at all, three units of it sentences — so a
 // genuine new raw button and a single explanatory comment were indistinguishable to the
 // gate. The third prose sighting is what finally bought the cure the two earlier ones asked
@@ -102,7 +102,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 // collapsible with it; its header toggle was the file's one raw button, so the file reads
 // zero and its row was a stale grandfather (which would also have kept
 // jsx-hygiene/no-raw-button OFF for the Overview). The unit is locked, not left as headroom.
-const BUTTON_BUDGET = 35;
+// LOOK CHROME 1 (2026-12-14): tightened 35 -> 32 and DossierTabStrip.jsx leaves the baseline. The index of tabs is drawn
+// by the kit's IndexTabs, whose tabs are the house Button: the old strip's three raw buttons (its two scroll arrows and
+// its tab) are gone, and their units are locked here, not left as headroom.
+const BUTTON_BUDGET = 32;
 
 const BUTTON_FILE_RE = /<button[\s/>]/;
 const BUTTON_OCC_RE = /<button[\s/>]/g;

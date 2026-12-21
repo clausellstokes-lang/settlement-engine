@@ -5,7 +5,7 @@
  * on the pattern's module (tests/ui/lookPatternGuard.js) with the ten conditions of E-34. The part
  * (src/components/organic/DossierBar.jsx, its sheet dossierBar.css) is the dossier's dark bar as the look rules it (E-40
  * point 3, E-54 point 4), built for what a VISITOR'S FACE is handed; the owner's face joins it later (unit C2). It is
- * MOUNTED BY NOTHING. It is read against the live bar (src/components/dossier/DossierHeaderRow.jsx), mounted here with
+ * MOUNTED BY THE PAGE ALONE since the frame's switch (LOOK FRAME 8). It is read against the retired bar (src/components/dossier/DossierHeaderRow.jsx), mounted here with
  * exactly the props OutputContainer hands it on a visitor's face (OutputContainer.jsx:283, 287, 449, 768, 846-859).
  *
  * THE TEN CONDITIONS, and where each is held:
@@ -49,12 +49,15 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import DossierHeaderRow from '../../src/components/dossier/DossierHeaderRow.jsx';
 import DossierNarrativeButtons from '../../src/components/dossier/DossierNarrativeButtons.jsx';
-import Button from '../../src/components/primitives/Button.jsx';
 import LifecycleSpine from '../../src/components/primitives/LifecycleSpine.jsx';
 import { t } from '../../src/copy/index.js';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry.jsx';
 import { TOWNS } from '../../src/components/organic/samples/look/townWords.js';
+import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
+import { TIER_LABELS } from '../../src/components/new/design.js';
+import { formatCount } from '../../src/domain/formatNumber.js';
+import { displayLabel } from '../../src/domain/display/humanizeEngineTokens.js';
 import { FACE_STATES, pagesOf, figuresOf, figureOrderFaults, carriedBy, attributeFaults, trackReads, readFaults, supabaseStub } from './lookPatternGuard.js';
 
 /** The build the stub stands for: a configured one (its `isConfigured`), as every visitor's face is served. */
@@ -110,8 +113,11 @@ function LiveBar({ settlement }) {
 // ── THE LIVE HEAD ON THE OWNER'S SAVED FACE, as SettlementDossierHero mounts OutputContainer ────────────────────────
 const OC = read('src/components/OutputContainer.jsx');
 const NB = read('src/components/dossier/DossierNarrativeButtons.jsx');
-/** The live band's way back, its words read from the host's own source (OutputContainer.jsx, the lifecycle band). */
-const WAY_BACK = (OC.match(/onClick=\{\(\) => navigate\('settlements'\)\}[^>]*>\{'([^']+)'\}<\/Button>/) || [])[1];
+/** The way back's words. THE FRAME'S SWITCH (LOOK FRAME 8, 2026-12-14) retired the host's lifecycle band: the words are read from
+ * the part's own way back, and pinned to the band's words by arm (2). */
+const WAY_BACK = (SOURCE.match(/<Verb onAction=\{\(\) => onBack\?\.\(\)\}>\{'([^']+)'\}<\/Verb>/) || [])[1];
+// THE NAME FIRST (the owner's words of 2026-12-15, X-2 point 3 (a); DRAFT ACTIONS 6): the bar draws no way back and no steps; the
+// live head the part is read against draws neither either (the band below is not drawn), and the site's own "Library" is the way back.
 /** The live toggle's two words (DossierNarrativeButtons.jsx), the one flipping button the choice replaces. */
 const TOGGLE_WORDS = (NB.match(/>\s*\{inNarrativeView \? '([^']+)' : '([^']+)'\}\s*<\/Button>/) || []).slice(1);
 const CHOICE_WORDS = ['narrated', 'raw'].map((v) => t(`state.badges.${v}`)); // the chip's own words (E-58 point 4 (c))
@@ -135,9 +141,7 @@ function LiveOwner({ settlement, o }) {
           aiSettlement={n.aiSettlement ?? null} aiLoading={!!n.aiLoading} aiRegenerating={!!n.aiRegenerating} displayProgress={n.displayProgress ?? null}
           storeShowNarrative={!!n.showing} setShowNarrative={o.onShow} runNarrativeLayer={o.onPaid} suppressNarrativeCta={!o.editMode} /></span>}
         allowRename={readOnly && !!saveId && typeof onRenameSettlement === 'function'} onRenameSettlement={onRenameSettlement} />
-      {!o.playerView && !(readOnly && !saveId) && (
-        <div data-live-band=""><Button variant="ghost" size="sm" onClick={o.onBack}>{WAY_BACK}</Button><LifecycleSpine stage={o.stage} /></div>
-      )}
+      {/* the band (the way back and the five steps) is drawn no more: X-2 point 3 (a) */}
     </div>
   );
 }
@@ -180,31 +184,62 @@ const controlsOf = (c) => [...c.querySelectorAll(CONTROL)].map((el) => el.outerH
  *  - THE CHIPS AS CLERK'S WORDS (E-40 point 3; E-54 point 4 (c)): the threat and the stress are the kit's clerk's word;
  *    the words are the live chips' own, so no word moves: a departure of drawing only, held by the attributes' constants.
  * THE SEAL is drawn wherever the live row draws it (E-54 point 4 (b)) and is no departure.
+ *  - THE BAR SIMPLIFIED (FIXES 6, (BB); the owner's words of 2026-12-19, "keep the black on the phone and desktop just simplify it
+ *    shorten it"): on every bar but a Gallery visitor's the kind (with the dot after it), the population (its words and its figure)
+ *    and the route are not printed, the sheet head under the bar printing them. RE-AIMED with this note: the live row's words for
+ *    them are taken out of what the part is read against, and every other word, figure, attribute and read is held as before; the
+ *    positive side (they are not in the bar, the name and the chip are) is tests/ui/dossierBarOneRow.test.jsx. The seal is drawn
+ *    at 30 px there (from 38, to hold the row's height): its two sizes are the bar's own constants.
  */
 const nameHidden = (rec, hostTitle) => hostTitle != null && hostTitle === rec.name;
 const NAME_ONCE = { what: 'the name by the words', ruling: 'E-40 point 3 (c); E-54 point 4 (a)',
   apply: (f, ctx) => (ctx.hidden ? f.slice((String(ctx.name ?? '').match(/\d(?:[\d,.]*\d)?/g) || []).length) : f) };
+const FIGURES = (s) => String(s ?? '').match(/\d(?:[\d,.]*\d)?/g) || [];
+const tierWord = (rec) => TIER_LABELS[rec.tier] || rec.tier;
+/** The live row's words the simplified bar does not print (each taken out once, the kind with its dot after it). */
+const barShort = (live, rec) => {
+  const drop = [tierWord(rec), rec.population != null ? 'population ' + formatCount(rec.population) : null,
+    rec.config?.tradeRouteAccess ? displayLabel('tradeRouteAccess', rec.config.tradeRouteAccess) : null].filter((w) => w != null);
+  const out = [];
+  for (let i = 0; i < live.length; i++) {
+    const at = drop.indexOf(live[i]);
+    if (at < 0) { out.push(live[i]); continue; }
+    if (at === 0 && live[i + 1] === '·') i++;
+    drop[at] = null;
+  }
+  return out;
+};
+/** The population's figure, taken out once after the name's own figures (where the name is printed). */
+const BAR_SHORT = { what: 'the bar simplified', ruling: 'FIXES 6, (BB); the owner\'s words of 2026-12-19',
+  apply: (f, ctx) => {
+    const pop = ctx.pop == null ? [] : FIGURES(formatCount(ctx.pop));
+    let want = [...f];
+    for (const fig of pop) { const at = want.indexOf(fig, ctx.hidden ? 0 : FIGURES(ctx.name).length); if (at >= 0) want = [...want.slice(0, at), ...want.slice(at + 1)]; }
+    return want;
+  } };
 const pendingWords = (live, rec, hostTitle) => {
   if (!nameHidden(rec, hostTitle)) return live;
   const at = live.indexOf(String(rec.name).replace(/\s+/g, ' ').trim());
   return at === 0 ? live.slice(1) : live; // the name is the row's first words; elsewhere it is not the pending line's
 };
 /** The part's own constants: its class names (the kit's prefix). Every other attribute is read against the live row. */
-const constant = (name, value) => name === 'class' && value.split(' ').every((c) => c.startsWith('lk-'));
+const constant = (name, value, tag) => (name === 'class' && value.split(' ').every((c) => c.startsWith('lk-')))
+  // THE SEAL AT 30 PX IN THE ONE ROW (FIXES 6, (BB) (d)): its drawing's size, the bar's own (the live row draws it at 38)
+  || (/^svg$/i.test(String(tag)) && (name === 'width' || name === 'height') && value === '30');
 /**
  * THE PENDING LIST, THE OWNER'S FACE (the measure's lines, LOOK FRAME 4's STATE, unit C2; E-51 point 3 (d); E-58 point 4
  * (c); E-70 point 4 (b)), nothing else:
  *  - THE ONE WAY BACK AND THE FIVE STEPS stand in the bar: the band's way back and its steps, their words and the current
  *    step's announcement as the live band prints them (read each as its own run of words).
  *  - THE CHOICE'S TWO WORDS, "Narrated" and "Raw" (the chip's own), where the live head prints the one flipping button
- *    "View Narrative" / "View Raw Simulation"; one group named by the view shown, each word saying whether it is pressed.
+ *    "View Narrative" / "View without narrative"; one group named by the view shown, each word saying whether it is pressed.
  *  - THE PROGRESS OF A NARRATION AND EDIT MODE'S PAID VERBS are the rail's, never the bar's: none of their words is drawn.
  *  - "Back to list", the phase chip and the "Narrated"/"Raw" chip are the host's strip (SettlementDetail.jsx), not the live
  *    row's: not drawn, and not read here.
  */
 /** The kit's verb draws through the app's own button (Devices.jsx :: Verb), which carries its two classes of its own. */
 const VERB_CLASSES = new Set(['oc-m-press', 'sf-btn']);
-const ownerConstant = (name, value, tag) => constant(name, value)
+const ownerConstant = (name, value, tag) => constant(name, value, tag)
   || (name === 'class' && tag === 'BUTTON' && value.split(' ').every((c) => c.startsWith('lk-') || VERB_CLASSES.has(c)))
   || (name === 'aria-pressed' && tag === 'BUTTON' && /^(true|false)$/.test(value)) // the choice's pressed word
   || (name === 'role' && value === 'group') || (name === 'aria-label' && CHOICE_WORDS.includes(value)); // its one group, named by the view shown
@@ -247,10 +282,10 @@ async function faultsOf(rec, hostTitle, playerView = true) {
   const pt = trackReads(rec);
   const part = (await mount(visitorPart(P, pt.record, hostTitle, playerView))).container;
   const faults = [];
-  const want = pendingWords(wordsOf(live), rec, hostTitle);
+  const want = barShort(pendingWords(wordsOf(live), rec, hostTitle), rec);
   const got = wordsOf(part);
   if (JSON.stringify(want) !== JSON.stringify(got)) faults.push(`words: live ${JSON.stringify(want)}, part ${JSON.stringify(got)}`);
-  faults.push(...figureOrderFaults(figuresOf(live, false), figuresOf(part, false), [NAME_ONCE], { hidden: nameHidden(rec, hostTitle), name: rec.name }));
+  faults.push(...figureOrderFaults(figuresOf(live, false), figuresOf(part, false), [NAME_ONCE, BAR_SHORT], { hidden: nameHidden(rec, hostTitle), name: rec.name, pop: rec.population }));
   faults.push(...attributeFaults(carriedBy(live), part, constant));
   faults.push(...readFaults(lt.fields, pt.fields));
   const liveControls = controlsOf(live);
@@ -297,14 +332,14 @@ async function ownerFaults(rec, over = {}) {
     'the five steps': [band ? wordsOf(band.querySelector('ol')) : [], flat([...part.querySelectorAll('ol')])],
     'the current step': [band ? flat([...band.querySelectorAll('[aria-current="step"]')]) : [], flat([...part.querySelectorAll('[aria-current="step"]')])],
     'the choice': [toggled ? CHOICE_WORDS : [], flat([...part.querySelectorAll('.lk-db__choice')])],
-    'the bar': [wordsOf(less(live, ['[data-live-band]', '[data-live-slot]'])), wordsOf(less(part, ['.lk-db__choice', 'ol', 'button.lk-verb']))],
+    'the bar': [barShort(wordsOf(less(live, ['[data-live-band]', '[data-live-slot]'])), rec), wordsOf(less(part, ['.lk-db__choice', 'ol', 'button.lk-verb']))],
   };
   for (const [run, [want, got]] of Object.entries(runs)) if (JSON.stringify(want) !== JSON.stringify(got)) faults.push(`${run}: live ${JSON.stringify(want)}, part ${JSON.stringify(got)}`);
   const all = wordsOf(part);
   for (const w of slotWords.filter((x) => !TOGGLE_WORDS.includes(x))) if (all.includes(w)) faults.push(`the rail's words in the bar: "${w}"`);
   const liveFigures = [...figuresOf(less(live, ['[data-live-band]', '[data-live-slot]']), false), ...(band ? figuresOf(band.querySelector('ol'), false) : [])];
   const partFigures = [...figuresOf(less(part, ['.lk-db__choice', 'ol', 'button.lk-verb']), false), ...[...part.querySelectorAll('ol')].flatMap((e) => figuresOf(e, false))];
-  faults.push(...figureOrderFaults(liveFigures, partFigures));
+  faults.push(...figureOrderFaults(liveFigures, partFigures, [BAR_SHORT], { hidden: false, name: rec.name, pop: rec.population }));
   faults.push(...attributeFaults(carriedBy(live), part, ownerConstant));
   faults.push(...readFaults(lt.fields, pt.fields));
   const controls = controlsOf(part).length;
@@ -327,9 +362,15 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
     expect(sig, 'the part\'s one signature').toBeTruthy();
     expect(sig.split(',').map((x) => x.trim().replace(/ = .*$/, ''))).toEqual(['settlement', 'stressObj', 'hostTitle', 'readOnly', 'queueEdit',
       'saveId', 'allowRename', 'onRenameSettlement', 'playerView', 'stage', 'onBack', 'narrativeEnabled', 'aiSettlement', 'aiLoading',
-      'aiRegenerating', 'storeShowNarrative', 'setShowNarrative']);
+      'aiRegenerating', 'storeShowNarrative', 'setShowNarrative', 'narrated', 'editedCount', 'chip',
+      // a Gallery visitor's page: the listing's facts its card printed (GALLERY VISITOR 1, X-5 point 2 (b); signed by the seat, N-96)
+      'visit',
+      // the maker's preview: its one word (EDIT PAGE 6, unit (V3); signed by the seat, N-96)
+      'word',
+      // the maker's own saved page: the day of "Last updated", handed as words (FIXES 6, (BB); signed by the seat, N-96)
+      'updated']);
     // its defaults are a visitor's face: read-only, no save, no rename, no narrative
-    expect(sig).toMatch(/hostTitle = null, readOnly = true, queueEdit = null, saveId = null,\s+allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,\s+aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null/);
+    expect(sig).toMatch(/hostTitle = null, readOnly = true, queueEdit = null, saveId = null,\s+allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,\s+aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,\s+narrated = null, editedCount = 0, chip = null/);
     expect(code.match(/function /g), 'one function: the part').toHaveLength(1);
     // anchored: its imports are read whole; none is a store, a hook or a record of its own
     expect([...code.matchAll(/^import [^\n]*$/gm)].map((m) => m[0])).toEqual([
@@ -339,7 +380,7 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
       "import { TIER_LABELS } from '../new/design';",
       "import { threatDisplay, isCalmThreat } from '../map/settlementThreat.js';",
       "import { EVENTS } from '../../lib/analytics.js';",
-      "import { t, tx } from '../../copy/index.js';",
+      "import { t } from '../../copy/index.js';", // the steps' copy (`tx`) leaves with the steps (X-2 point 3 (a); signed, N-96)
       "import EditableInline from '../primitives/EditableInline.jsx';",
       "import { ClerksWord, Verb } from './Devices.jsx';",
       "import '../../styles/organicDevices.css';",
@@ -359,15 +400,20 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
     expect(commit(code), 'the commit, as the live row commits').toBe(commit(live));
     const PUBLIC = 'const publicDossier = readOnly && !saveId;';
     expect(OC).toContain(PUBLIC);
-    expect(OC).toContain('{!playerView && !hideHeader && !publicDossier && (');
+    // THE FRAME'S SWITCH (LOOK FRAME 8): the band's gate `!playerView && !hideHeader && !publicDossier` is now the host's mount
+    // (the hideHeader host mounts no bar) and the part's own expression below, the host handing it the face and the way back
+    expect(OC).toContain('{hideHeader ? null : (');
+    expect(OC).toMatch(/<DossierBar [\s\S]*?playerView=\{playerView\}[\s\S]*?onBack=\{\(\) => navigate\('settlements'\)\}[\s\S]*?\/>/);
     expect(code).toContain(PUBLIC);
     expect(code, 'the way back and the steps, by the band\'s gate (hideHeader is the host\'s: it mounts no bar)').toContain('const band = !playerView && !publicDossier;');
     for (const s of ['if (!narrativeEnabled) return null;', 'if (!aiSettlement && !aiLoading) {', 'if (aiLoading && !aiRegenerating) {', 'const regenerating = aiLoading && aiRegenerating;', 'disabled={regenerating}']) expect(NB).toContain(s);
     expect(code, 'the choice where the live toggle stands').toContain('const choice = narrativeEnabled && !(!aiSettlement && !aiLoading) && !(aiLoading && !aiRegenerating);');
     expect(code).toContain('const regenerating = aiLoading && aiRegenerating;');
     // the words a screen reader hears of the rename and the steps are the live parts', read against them by arm (5)
-    expect(WAY_BACK).toBe('\u2039 Library');
-    expect(TOGGLE_WORDS).toEqual(['View Raw Simulation', 'View Narrative']);
+    expect(WAY_BACK, 'no way back is drawn in the bar (X-2 point 3 (a))').toBeUndefined();
+    // anchored: the same code is asserted above to hold the choice and the regenerating lines
+    expect(code, 'no way back and no steps in the bar').not.toMatch(/onBack\?\.\(|lifecycle\.labels|<ol\b/);
+    expect(TOGGLE_WORDS).toEqual(['View without narrative', 'View Narrative']);
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
   });
@@ -464,10 +510,10 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
   }, 600000);
   const part = async (o) => { const P = await loadPart(); const f = ownerFace(o); return { f, c: (await mount(ownerPart(P, city, f))).container }; };
   const verb = (c, words) => [...c.querySelectorAll('button')].find((b) => b.textContent === words);
-  test('EACH VERB ACTS: the way back calls the host\'s navigation; each word of the choice shows its view; a commit of the name renames', async () => {
+  test('EACH VERB ACTS: no way back is drawn; each word of the choice shows its view; a commit of the name renames', async () => {
     const { f, c } = await part({ narr: { ...NARR, showing: false } });
-    fireEvent.click(verb(c, WAY_BACK));
-    expect(f.onBack).toHaveBeenCalledTimes(1);
+    expect([...c.querySelectorAll('button')].filter((b) => /Library/.test(b.textContent)), 'no way back in the bar').toEqual([]);
+    expect(f.onBack).not.toHaveBeenCalled();
     fireEvent.click(verb(c, CHOICE_WORDS[0]));
     expect(f.onShow.mock.calls).toEqual([[true]]);
     fireEvent.click(verb(c, CHOICE_WORDS[1]));
@@ -498,22 +544,19 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
     expect(mine).toEqual(live);
     expect(mine.calls).toEqual([['Newbridge']]);
   }, 600000);
-  test('NO STEP ACTS: the five steps offer no control, and a press on each calls nothing; the current step is announced as the live spine announces it', async () => {
+  test('NO STEPS ARE DRAWN (X-2 point 3 (a)): at every stage the bar holds no list of steps, no current step and none of the spine\'s words', async () => {
     for (const stage of ['draft', 'saved', 'canon', 'simulated', 'shared']) {
-      const { f, c } = await part({ stage });
-      const steps = c.querySelector('ol');
-      expect(controlsOf(steps), stage).toEqual([]);
-      for (const li of steps.querySelectorAll('li, li *')) fireEvent.click(li);
-      expect([f.onBack, f.onShow, f.onRename, f.onPaid].map((s) => s.mock.calls.length), stage).toEqual([0, 0, 0, 0]);
-      cleanup();
+      const { c } = await part({ stage });
+      expect(c.querySelector('ol'), stage).toBeNull();
+      expect(c.querySelector('[aria-current="step"], [aria-label="Settlement lifecycle"]'), stage).toBeNull();
       const spine = (await mount(<LifecycleSpine stage={stage} />)).container.querySelector('ol');
-      const { c: c2 } = await part({ stage });
-      const mine = c2.querySelector('ol');
-      // what is said of each step: its name, its hint, the current one, the number hidden from a screen reader (the live
-      // spine's drawn joins between steps say nothing and are not drawn: a drawing, not a word)
-      const said = (ol) => [ol.getAttribute('aria-label'), ...[...ol.querySelectorAll('[aria-current], [title], [aria-hidden]')].filter((e) => e.textContent.trim())
-        .map((e) => [e.getAttribute('aria-current'), e.getAttribute('title'), e.getAttribute('aria-hidden'), e.textContent])];
-      expect(said(mine), stage).toEqual(said(spine));
+      expect(spine, 'positive control: the spine itself still draws its steps').toBeTruthy();
+      const own = wordsOf(c.querySelector('.lk-db'));
+      expect(own.length, `${stage}: positive control: the bar's own words are read`).toBeGreaterThan(0);
+      for (const w of [...spine.querySelectorAll('li')].map((li) => li.textContent.replace(/^\d+/, '').trim()).filter(Boolean)) {
+        // anchored: own is asserted non-empty above: the bar's live words
+        if (!/^(Draft|Canon)$/.test(w)) expect(own, `${stage}: the step "${w}"`).not.toContain(w);
+      }
       cleanup();
     }
   }, 600000);
@@ -605,7 +648,7 @@ describe('THE BAR, LIVE: (4) THE CORPUS, sixty births, every visitor\'s state an
   }, 900000 * CORPUS_SIZES.length);
 });
 
-describe('THE BAR, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
+describe('THE BAR, LIVE: its sheet, and MOUNTED BY THE PAGE ALONE', () => {
   test('its sheet: every selector under .lk-db; no colour but the bar\'s four, declared once with the samples\' own values', () => {
     expect(rules.length).toBeGreaterThan(0);
     const selectors = [...rules.matchAll(/(^|\})\s*([^{}@]+?)\s*\{/g)].map((m) => m[2].trim()).filter((s) => !/^(from|to|\d)/.test(s));
@@ -624,13 +667,13 @@ describe('THE BAR, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
     // anchored: the four tones asserted above prove rules is the bar's sheet
     expect(rules).not.toMatch(/lk-rail|lk-bar\b|lk-f3|lk-sl/);
   });
-  test('MOUNTED BY NOTHING: no file of the app imports the part or its sheet, and the part imports no sample', () => {
+  test('MOUNTED BY THE PAGE ALONE (THE FRAME\'S SWITCH, LOOK FRAME 8): OutputContainer is the one file of the app that imports the part or its sheet, and the part imports no sample', () => {
     // the samples are not the app (nothing of the app imports them: tests/design/organicFixtureLeak.test.js); they mount the
     // part for condition (9), the arm below
     const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? (f === 'samples' ? [] : walk(p)) : [p]; });
     const users = walk(resolve(ROOT, 'src')).filter((p) => /\.(jsx?|mjs|tsx?)$/.test(p) && !p.endsWith(join('organic', 'DossierBar.jsx')))
       .filter((p) => /DossierBar(\.jsx)?['"]|dossierBar\.css/.test(readFileSync(p, 'utf-8')));
-    expect(users).toEqual([]);
+    expect(users).toEqual([resolve(ROOT, 'src/components/OutputContainer.jsx')]);
     expect(SOURCE.length).toBeGreaterThan(0);
     // anchored: the line above proves SOURCE, of which code is the stripped text, is built
     expect(code).not.toMatch(/samples\/|LookRail|lk-rail/);
@@ -680,4 +723,27 @@ describe('THE BAR, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
     expect(draft.stylesheet.length, 'the draft names its sheets').toBeGreaterThan(0);
     expect(draft.stylesheet).not.toContain(SHEET_PATH); // anchored: the line above proves the subject is there to be searched
   });
+});
+
+describe('THE HEAD\'S WORDS FOR THE SIZE AND THE POPULATION (N-110 point 5 (b); N-134 point 2 (f), row 8)', () => {
+  let thorp = null;
+  beforeAll(async () => { await loadGenerationLawPayloads(); thorp = born('thorp', 'look-thorp'); }, 600000);
+  test('a thorp birth: the dark bar prints "Thorpe" and "population <figure>"; the Overview\'s identity line prints "Thorpe"; both from the one table', () => {
+    shim();
+    expect(thorp.tier).toBe('thorp');
+    expect(TIER_LABELS.thorp).toBe('Thorpe'); // the one table both read (components/new/design.js), no second
+    const bar = render(<LiveBar settlement={thorp} />);
+    const barWords = [...bar.container.querySelectorAll('span')].filter((e) => e.children.length === 0).map((e) => (e.textContent || '').trim());
+    expect(barWords).toContain('Thorpe');
+    expect(barWords).toContain(`population ${formatCount(thorp.population)}`);
+    expect(barWords).not.toContain('Thorp'); // anchored: the line above it finds the size's word among the same leaves
+    cleanup();
+    const overview = render(<OverviewTab settlement={thorp} />);
+    const identity = overview.getByTestId('overview-identity-row');
+    const idWords = [...identity.querySelectorAll('h1, span')] /* re-aimed (LOOK SUMMARY 1): the name is the sheet head's h1 */.filter((e) => e.children.length === 0).map((e) => (e.textContent || '').trim());
+    expect(idWords[0]).toBe(thorp.name);
+    expect(idWords[1]).toBe('Thorpe');
+    expect(idWords).not.toContain('Thorp'); // anchored: the size's word stands second in the same leaves
+    cleanup();
+  }, 120000);
 });

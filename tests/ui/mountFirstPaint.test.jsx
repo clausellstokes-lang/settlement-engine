@@ -34,7 +34,7 @@
  */
 import React from 'react';
 import { describe, test, expect, beforeAll, afterEach } from 'vitest';
-import { render, cleanup, fireEvent } from '@testing-library/react';
+import { render, cleanup } from '@testing-library/react';
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
@@ -70,10 +70,29 @@ afterEach(() => { cleanup(); });
  * children only while open, so the host element is what "inside the fold" means.
  */
 function foldOf(container, title) {
+  // THE KIT'S SECTION FOLD (LOOK SUMMARY 1, 2026-12-14): a rebuilt tab folds a section as a <details> whose summary is the
+  // head, spelled in the owner's case (deviceChoices :: headCase); it is open on first paint where `open` is set.
+  // RE-AIMED BY CURES AFTER 12 (unit C7, Z-15 point 5): a settlement's section does not fold. The kit's section is found by its
+  // head's line and is its own host; it stands open, always (`open` is reported as true, the head's line as the `button`).
+  const kit = [...container.querySelectorAll('.lk-secfold')]
+    .find((d) => (d.querySelector(':scope > .lk-secfold__summary')?.textContent || '').toLowerCase().includes(title.toLowerCase()));
+  if (kit) return { button: kit.querySelector(':scope > .lk-secfold__summary'), host: kit, open: kit.tagName === 'DETAILS' ? kit.open === true : true };
   const button = [...container.querySelectorAll('button')].find((b) => (b.textContent || '').includes(title));
-  if (!button) return null;
-  return { button, host: button.closest('div'), open: button.getAttribute('aria-expanded') === 'true' };
+  if (button) return { button, host: button.closest('div'), open: button.getAttribute('aria-expanded') === 'true' };
+  // THE KIT'S SECTION FOLD (LOOK SYSTEMS 3, the rebuilt Defense tab): a <details> whose summary is the head, in the kit's
+  // sentence case; the fold is its own host, and its children stand inside it, shown only while it is open.
+  const fold = [...container.querySelectorAll('details.lk-secfold')]
+    .find((d) => (d.querySelector('summary')?.textContent || '').toLowerCase().includes(title.toLowerCase()));
+  if (fold) return { button: fold.querySelector('summary'), host: fold, open: fold.open };
+  // THE SWITCH (T-19 point 2 (c), FORM): the kit's fold (Economics) is a disclosure whose summary holds the head.
+  const twin = [...container.querySelectorAll('details')].find((d) => (d.querySelector(':scope > summary')?.textContent || '').includes(title));
+  return twin ? { button: twin.querySelector(':scope > summary'), host: twin, open: twin.open } : null;
 }
+
+/** What a fold shows a reader: the whole host where it is open (or is the old primitive's), its head alone where a shut
+ * kit's fold keeps its children hidden inside it. */
+const shownOf = (fold) => (fold.host.tagName === 'DETAILS' && !fold.host.open
+  ? (fold.host.querySelector('summary')?.textContent || '') : fold.host.textContent);
 
 /**
  * One town's whole answer for one position, read from TWO renders: the private dossier
@@ -139,21 +158,20 @@ describe('THE FIRST-PAINT LAW — the four cured positions reach a reader with n
     // that could never hold the fold's children, every "not inside the fold" assertion in
     // this file would be true for the wrong reason. So: the container is proved to be the
     // one that GAINS the fold's children when the header is clicked.
+    // RE-AIMED BY CURES AFTER 12 (unit C7, Z-15 point 5): the section no longer folds, so the guard proves the host is the
+    // section's OWN container by its children standing in it on first paint (the head's line alone does not hold them), and the
+    // cured position still outside it. OLD: shut on first paint, its children absent, a click on the head opening it.
     const { container } = render(e(DefenseTab, { settlement: TOWNS[0], narrativeNote: null, publicDossier: false }));
-    const shut = foldOf(container, 'Supporting Capabilities');
-    expect(shut, 'the Supporting Capabilities fold is gone').toBeTruthy();
-    expect(shut.open, 'the fold is not shut on first paint, so this arm proves nothing').toBe(false);
-    const before = shut.host.textContent;
-    // anchored: `after` below is asserted to contain a string absent here, on the same node
-    expect(before).not.toContain('Legal Infrastructure');
-    fireEvent.click(shut.button);
     const opened = foldOf(container, 'Supporting Capabilities');
-    const after = opened.host.textContent;
-    expect(opened.open, 'the click did not open the fold').toBe(true);
-    expect(after.length, 'the container did not gain the fold\'s children, so it is the wrong node')
-      .toBeGreaterThan(before.length);
+    expect(opened, 'the Supporting Capabilities section is gone').toBeTruthy();
+    expect(opened.open, 'the section stands open on first paint').toBe(true);
+    const head = opened.button.textContent;
+    // anchored: `after` below is asserted to contain a string absent here, on the same section
+    expect(head).not.toContain('Legal Infrastructure');
+    const after = shownOf(opened);
+    expect(after.length, 'the host does not hold the section\'s children, so it is the wrong node').toBeGreaterThan(head.length);
     expect(after).toContain('Legal Infrastructure');
-    // …and the cured position is STILL outside it, in BOTH fold states.
+    // …and the cured position is STILL outside it.
     expect(opened.host.querySelector('[data-testid="defense-supporting-lines"]')).toBeNull();
     expect(container.querySelector('[data-testid="defense-supporting-lines"]')).toBeTruthy();
   });
@@ -198,7 +216,7 @@ describe('THE FIRST-PAINT LAW — the four cured positions reach a reader with n
     const { publicText } = provePosition({
       Tab: EconomicsTab,
       selector: '[data-testid="economics-food-security-line"]',
-      foldTitle: 'Food Security',
+      foldTitle: 'Food security', // THE SWITCH: the kit's sentence case
       label: 'economics.foodSecurity',
       props: () => ({ saveId: null }),
     });
@@ -214,7 +232,7 @@ describe('THE FIRST-PAINT LAW — the four cured positions reach a reader with n
     const { text, publicText } = provePosition({
       Tab: EconomicsTab,
       selector: '[data-testid="economics-shadow-economy-line"]',
-      foldTitle: 'Shadow Economy',
+      foldTitle: 'Shadow economy', // THE SWITCH: the kit's sentence case
       label: 'economics.shadowEconomy',
       props: () => ({ saveId: null }),
     });

@@ -58,6 +58,8 @@ describe('viewPage names the page a view shows, from the address alone', () => {
     ['/compendium/custom', 'custom'],
     ['/compendium/tier-thorpe', 'entry'],
     ['/compendium?mode=custom', 'hub'],
+    ['/settlements', 'list'],
+    ['/settlements/abc', 'settlement'],
     ['/terms', null],
     ['/pricing', null],
   ]) {
@@ -132,7 +134,9 @@ describe('a view with `pages` washes the pages it names and no other', () => {
   }
   it('a page of a `pages` entry is never taken from another view', () => {
     expect(resolveViewBackground(at('/terms'), GROUNDS).washName).toBe('terms');
-    expect(resolveViewBackground(at('/pricing'), GROUNDS).ground).toBe('today');
+    // `/admin`: a view no lane lists (Pricing stands on the wash since SITE-PAGE PRICING, the recipe's step 7; the
+    // Account since ACCOUNT SHEET 1, which re-aimed this line from `/account`).
+    expect(resolveViewBackground(at('/admin'), GROUNDS).ground).toBe('today');
   });
 });
 
@@ -170,6 +174,10 @@ const ADDRESS_OF = Object.freeze({
     entry: '/compendium/tier-thorpe null/false', custom: '/compendium/custom null/false' },
   generate: { first: '/create null/false', basic: '/create basic/false', advanced: '/create advanced/false',
     settlement: '/create null/true' },
+  // The Library: its shelf and a saved settlement's page (DOSSIER GROUND 1; the twentieth chair's T-30).
+  settlements: { list: '/settlements null/false', settlement: '/settlements/abc null/false' },
+  // The DM screen: no settlement open, and one open (CURES LOOK B 3, unit (58)).
+  screen: { empty: '/screen null/false', settlement: '/screen null/true' },
 });
 
 describe('every entry listed by its pages names pages its view renders', () => {

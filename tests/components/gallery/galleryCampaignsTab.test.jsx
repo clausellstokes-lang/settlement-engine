@@ -105,6 +105,11 @@ const CAMPAIGN_TILE = {
 };
 
 describe('the Campaigns third tab', () => {
+  // THE GALLERY'S TABS SWITCH (src/lib/launchGate.js galleryMapsCampaignsShown; the owner, 2026-12-19: "Oh in the gallery hide
+  // the maps and campaigns tab for the time being"): every case here holds the tabs as drawn when the build shows them, its
+  // assertions as they were; tests/components/galleryTabsSwitch.test.jsx holds the hidden branch (the build as it is).
+  beforeEach(() => { vi.stubEnv('VITE_GALLERY_MAPS_CAMPAIGNS_SHOWN', 'true'); });
+  afterEach(() => { vi.unstubAllEnvs(); });
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
@@ -141,13 +146,15 @@ describe('the Campaigns third tab', () => {
     );
   });
 
-  test('campaign card anatomy: world age, settlement count, aliveness, at-war, author — all render for ANON', async () => {
+  // RE-AIMED (51), the owner's word of 2026-12-16: was "world age, settlement count, aliveness, at-war, author"; the living world's figure is not printed.
+  test('campaign card anatomy: world age, settlement count, at-war, author — all render for ANON; no living world figure', async () => {
     mocks.galleryApi.fetchGalleryMaps.mockResolvedValue({ items: [CAMPAIGN_TILE] });
     render(<GalleryCampaigns onNavigate={vi.fn()} />);
     expect(await screen.findByText('The Reach')).toBeTruthy();
     expect(screen.getByLabelText('World age: a year old')).toBeTruthy();
     expect(screen.getByLabelText('4 settlements')).toBeTruthy();
-    expect(screen.getByLabelText('Aliveness 87 out of 100')).toBeTruthy();
+    expect(screen.queryByLabelText('Aliveness 87 out of 100')).toBeNull();
+    expect(screen.queryByText(/Living world/)).toBeNull();
     expect(screen.getByLabelText('This realm is at war')).toBeTruthy();
     expect(screen.getByText('by Keeper of Maps')).toBeTruthy();
     // Anon caps bind the ACTION: the import affordance is present and pressing
@@ -338,6 +345,18 @@ describe('CampaignWorldView — the §807 gallery campaign view', () => {
     fireEvent.click(within(screen.getByTestId('campaign-member-rail')).getByLabelText('Open the dossier for Farhold'));
     await waitFor(() => expect(screen.getByTestId('stub-public-dossier').textContent).toBe('Farhold'));
     expect(screen.getAllByTestId('stub-public-dossier')).toHaveLength(1);
+  });
+
+  // THE CHOSEN MEMBER (LOOK BUTTONS 1, U3b; the twenty-first chair's message of 20:56 UTC on 2026-12-15): the rail is a
+  // pick among the members, so each of its buttons says whether it is the chosen one, the unchosen alike, and the
+  // shared Button draws the chosen one by that state (B4).
+  test('the member rail says which member is chosen, by aria-pressed on every member', async () => {
+    render(<CampaignWorldView detail={DETAIL} />);
+    const rail = () => screen.getByTestId('campaign-member-rail');
+    const pressed = () => ['Nearby', 'Farhold'].map((n) => within(rail()).getByLabelText(`Open the dossier for ${n}`).getAttribute('aria-pressed'));
+    expect(pressed()).toEqual(['false', 'false']);
+    fireEvent.click(within(rail()).getByLabelText('Open the dossier for Farhold'));
+    await waitFor(() => expect(pressed()).toEqual(['false', 'true']));
   });
 
   test('the WAR and FAITH world tabs ride the MAP HEADER (§807(c)), gated by the sharer sections (§807(d))', () => {

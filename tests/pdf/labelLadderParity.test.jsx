@@ -258,6 +258,11 @@ function screenLeaves(root) {
     if (el.children.length > 0) continue;
     const text = (el.textContent || '').trim();
     if (!text) continue;
+    // A flow's or a service's OWN NAME on the switched Economics ledger (an income label such as "Entertainment &
+    // Culture") is a proper name, never a status word or a field name, though it may spell one. The old tab printed
+    // the same name, but only inside its "Economic Flows" fold once opened, which this arm never opened; the kit's
+    // fold keeps its body in the page. The need groups' own heads over those entries are still read.
+    if (el.closest('.lk-entry__name') && el.closest('section.lk-ledger-flow')) continue;
     let transform = 'none';
     for (let node = /** @type {HTMLElement|null} */ (el); node; node = node.parentElement) {
       const declared = node.style?.textTransform;
@@ -673,7 +678,7 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
         .toContain('VERDICT');
       expect(
         // The tab's own vintage label since the UX consolidation (T2-11) replaced the caption.
-        screened.some((w) => w.startsWith('Judged at the first survey; not re-run since.')),
+        screened.some((w) => w.startsWith('Judged at the first survey.')),
         `${town}: the viability tab rendered its empty state, so the parity below is vacuous`,
       ).toBe(true);
 

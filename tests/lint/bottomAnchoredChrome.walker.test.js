@@ -34,7 +34,10 @@
  * ── KNOWN EDGES (accepted, stated) ─────────────────────────────────────────────
  *   - CSS-declared fixed layers are not walked (src/index.css and src/styles/*.css).
  *     Today the only bottom-anchored one is the Surveyor door's MOBILE sheet
- *     (.sf-door-panel--sheet, bottom: 0), where the inset is 0px anyway.
+ *     (.sf-door-panel--sheet, src/styles/surveyorChat.css), which stands on the fixed
+ *     bottom bar (`bottom: var(--sf-bottom-nav-h, 0px)`, P41) and lifts its content
+ *     over a keyboard by padding, the greater of the bar and the keyboard, never their
+ *     sum (P41b); the footer's inset is 0px on a phone anyway.
  *   - A `bottom` supplied only through a spread is invisible; that is what OPAQUE
  *     freezes, and the one entry is the unused Toast primitive.
  *   - A non-literal position that can evaluate to 'fixed' is asserted absent.
@@ -70,8 +73,6 @@ const LIFTED = Object.freeze({
   'src/App.jsx': 3,
   'src/components/FeedbackWidget.jsx': 1,
   'src/components/InterviewPanel.jsx': 1,
-  // the post-generate coach's desktop corner card (the owner, 2026-10-30), its default anchor
-  'src/components/PostGenCoach.jsx': 1,
   'src/components/map/WorldMapOverlays.jsx': 1,
   'src/components/pricing/PricingMomentCard.jsx': 1,
   'src/components/surveyor/SurveyorWorkshop.jsx': 1,

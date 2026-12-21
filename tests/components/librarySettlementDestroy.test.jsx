@@ -75,7 +75,7 @@ function seedStore(save) {
   useStore.setState({ savedSettlements: save ? [structuredClone(save)] : [] });
 }
 
-const openMenu = () => fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
+const openMenu = () => fireEvent.click(screen.getByRole('button', { name: /^Actions for / }));
 
 beforeEach(() => { seedStore(null); });
 afterEach(() => { cleanup(); seedStore(null); });
@@ -92,7 +92,8 @@ describe('the destruction affordance appears only where the act is coherent', ()
   test('a draft does not (the act would open a canon timeline behind the GM)', () => {
     const save = canonSave({ campaignState: { phase: 'draft', eventLog: [] } });
     seedStore(save);
-    render(<SettlementCard s={save} {...baseProps} />);
+    // RE-AIMED (CURES AFTER 15, C8 (a), the chair's ruling of 09:01 UTC on 2026-12-19: a card's menu that would hold no line draws no "Actions" control): this draft card had no campaign line, so its menu was empty; it is now one that may make a campaign (its menu holds "New campaign"), and every assertion stands as before.
+    render(<SettlementCard s={save} {...baseProps} canManageCampaigns />);
     openMenu();
     expect(screen.queryByRole('button', { name: /Record its destruction/ })).toBeNull();
   });
@@ -139,7 +140,7 @@ describe('the library row carries the mark the confirm sentence promises', () =>
     openMenu();
     fireEvent.click(screen.getByRole('button', { name: /Record its destruction/ }));
     await waitFor(() => screen.getByRole('button', { name: 'Record the destruction' }));
-    fireEvent.change(screen.getByLabelText(/^Type Ashford to confirm/), { target: { value: 'Ashford' } });
+    fireEvent.change(screen.getByLabelText('Type its exact name'), { target: { value: 'Ashford' } });
     fireEvent.click(screen.getByRole('button', { name: 'Record the destruction' }));
 
     const stored = useStore.getState().savedSettlements[0];
@@ -168,12 +169,12 @@ describe('the control drives the real confirm-gated action', () => {
     expect(confirmButton.disabled).toBe(true);
 
     // The save row is called "The Doomed Save"; the gate wants "Ashford".
-    fireEvent.change(screen.getByLabelText(/^Type Ashford to confirm/), {
+    fireEvent.change(screen.getByLabelText('Type its exact name'), {
       target: { value: 'The Doomed Save' },
     });
     expect(screen.getByRole('button', { name: 'Record the destruction' }).disabled).toBe(true);
 
-    fireEvent.change(screen.getByLabelText(/^Type Ashford to confirm/), { target: { value: 'Ashford' } });
+    fireEvent.change(screen.getByLabelText('Type its exact name'), { target: { value: 'Ashford' } });
     expect(screen.getByRole('button', { name: 'Record the destruction' }).disabled).toBe(false);
   });
 
@@ -181,8 +182,8 @@ describe('the control drives the real confirm-gated action', () => {
     const save = canonSave();
     seedStore(save);
     await openConfirm(save);
-    fireEvent.change(screen.getByLabelText(/^Type Ashford to confirm/), { target: { value: 'Ashford' } });
-    fireEvent.change(screen.getByLabelText('What destroyed it'), { target: { value: 'a winter siege' } });
+    fireEvent.change(screen.getByLabelText('Type its exact name'), { target: { value: 'Ashford' } });
+    fireEvent.change(screen.getByLabelText('Cause (optional)'), { target: { value: 'a winter siege' } });
     fireEvent.click(screen.getByRole('button', { name: 'Record the destruction' }));
 
     const stored = useStore.getState().savedSettlements[0];
@@ -200,10 +201,10 @@ describe('the control drives the real confirm-gated action', () => {
     const save = canonSave();
     seedStore(canonSave({ id: 'some-other-save' }));
     await openConfirm(save);
-    fireEvent.change(screen.getByLabelText(/^Type Ashford to confirm/), { target: { value: 'Ashford' } });
+    fireEvent.change(screen.getByLabelText('Type its exact name'), { target: { value: 'Ashford' } });
     fireEvent.click(screen.getByRole('button', { name: 'Record the destruction' }));
 
-    expect(screen.getByRole('alert').textContent).toMatch(/nothing about this settlement changed/i);
+    expect(screen.getByRole('alert').textContent).toBe('The destruction was not recorded. Try again.');
     expect(useStore.getState().savedSettlements[0].settlement.status).toBeUndefined();
   });
 });

@@ -48,9 +48,9 @@ function choiceValue(proposal) {
 }
 
 function evidenceLabel(candidate) {
-  if (candidate.matchClass === 'stable_source_id') return 'same stable save ID';
+  if (candidate.matchClass === 'stable_source_id') return 'same settlement';
   if (candidate.matchClass === 'stable_import_provenance') {
-    return 'same prior import provenance';
+    return 'imported before';
   }
   return 'same name only';
 }
@@ -87,14 +87,6 @@ export function ImportProposalRow({
             {proposal.sourceTier}
           </span>
         )}
-        <span style={{
-          marginLeft: 'auto',
-          color: MUTED,
-          fontFamily: sans,
-          fontSize: chromeFontSize(FS.xxs, mobile),
-        }}>
-          Source ID: {proposal.sourceSaveId || 'none'}
-        </span>
       </div>
 
       <label
@@ -111,13 +103,13 @@ export function ImportProposalRow({
         </span>
         <select
           id={decisionId}
-          aria-label={`Decision for ${proposal.sourceName}`}
+          aria-label={`Choice for ${proposal.sourceName}`}
           value={choiceValue(proposal)}
           onChange={event => onChoose(event.target.value)}
           style={reconciliationFieldStyle(mobile)}
         >
-          <option value="">Choose an action…</option>
-          <option value="create">Create a new settlement and add it</option>
+          <option value="">Choose…</option>
+          <option value="create">Add as a new settlement</option>
           {proposal.candidates.map(candidate => (
             <option key={candidate.candidateId} value={`match:${candidate.candidateId}`}>
               Use {candidate.targetName} ({evidenceLabel(candidate)})
@@ -136,7 +128,7 @@ export function ImportProposalRow({
           fontSize: proseFontSize(FS.xxs, mobile),
           lineHeight: 1.45,
         }}>
-          Review evidence: {conflict.message}
+          {conflict.message}
         </p>
       ))}
       {unsupported.map(issue => (
@@ -147,7 +139,7 @@ export function ImportProposalRow({
           fontSize: proseFontSize(FS.xxs, mobile),
           lineHeight: 1.45,
         }}>
-          Not applied in this pass: {issue.message}
+          Not added: {issue.message}
         </p>
       ))}
     </li>
@@ -158,14 +150,14 @@ export function ImportPreviewFacts({ preview }) {
   const mobile = useIsMobile();
   const facts = [
     ['New settlements', preview.effects.settlementsToCreate],
-    ['Existing settlements reused', preview.effects.existingSettlementsToReuse],
-    ['Campaign memberships added', preview.effects.membershipsToAdd],
-    ['Old campaign memberships removed', preview.effects.membershipsToRemove],
-    ['Settlements rehomed', preview.effects.settlementsToRehome],
+    ['Saved settlements used', preview.effects.existingSettlementsToReuse],
+    ['Added to this campaign', preview.effects.membershipsToAdd],
+    ['Removed from other campaigns', preview.effects.membershipsToRemove],
+    ['Settlements moved here', preview.effects.settlementsToRehome],
     ['Already in this campaign', preview.effects.membershipsAlreadyPresent],
     ['Skipped', preview.effects.skipped],
-    ['Deferred', preview.effects.deferred],
-    ['Relationships deferred', preview.effects.relationshipsDeferred],
+    ['Decided later', preview.effects.deferred],
+    ['Links to other settlements not added', preview.effects.relationshipsDeferred],
   ];
   return (
     <dl style={{
@@ -221,9 +213,9 @@ export function ImportMembershipTransfers({ session }) {
       fontSize: proseFontSize(FS.xs, mobile),
       lineHeight: 1.45,
     }}>
-      <strong style={{ color: INK }}>Exclusive membership changes</strong>
+      <strong style={{ color: INK }}>Moving from other campaigns</strong>
       <ul
-        aria-label="Campaign memberships to remove"
+        aria-label="Moving from other campaigns"
         style={{ margin: `${SP.xs}px 0 0`, paddingLeft: SP.lg }}
       >
         {transfers.map((transfer) => {

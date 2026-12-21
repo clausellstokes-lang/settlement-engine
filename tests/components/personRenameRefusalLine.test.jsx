@@ -24,9 +24,9 @@ const STABLE = 'Fang Sun (the stable keeper)';
 /** THE SENTENCES AS PRINTED (G2: on the owner's veto list) */
 const PRINTED = {
   dialogX: 'Fang Sun (the stable keeper) is already the name of another person here, so Name is unchanged.',
-  dialogB: 'Fang Sun is already how this town names Fang Sun (the stable keeper), so Name is unchanged.',
+  dialogB: 'Fang Sun is already how this settlement names Fang Sun (the stable keeper), so Name is unchanged.',
   rowX: 'Fang Sun (the stable keeper) is already the name of another person here, so the name is unchanged.',
-  rowB: 'Fang Sun is already how this town names Fang Sun (the stable keeper), so the name is unchanged.',
+  rowB: 'Fang Sun is already how this settlement names Fang Sun (the stable keeper), so the name is unchanged.',
 };
 let rec;
 beforeAll(async () => {
@@ -79,7 +79,7 @@ describe('G2: the Library\'s "Edit names" row says the refusal under the open ro
   it('K12-S26: the row and the Library\'s rename read the save\'s AI copy (a name only the narration uses)', () => {
     const aiData = { aiSettlement: { ...JSON.parse(JSON.stringify(rec)), thesis: 'The Ashen Pact still binds the valley.' }, aiDailyLife: null };
     expect(npcRenameRefusalLine(rec, DAIRY, 'The Ashen Pact'), 'the premise: the record alone does not use it').toBe(null);
-    expect(npcRenameRefusalLine(rec, DAIRY, 'The Ashen Pact', aiData)).toBe('The Ashen Pact already appears in this town\'s text, so the name is unchanged.');
+    expect(npcRenameRefusalLine(rec, DAIRY, 'The Ashen Pact', aiData)).toBe('The Ashen Pact already appears in this settlement\'s text, so the name is unchanged.');
     const save = { id: 's', settlement: JSON.parse(JSON.stringify(rec)), aiData };
     expect(withNpcRenamed(save, true, rec.name, DAIRY, 'The Ashen Pact'), 'the Library\'s rename: refused, the save handed back as it was').toBe(save);
     expect(withNpcRenamed(save, true, rec.name, DAIRY, 'Odalric Venn')).not.toBe(save);

@@ -17,16 +17,20 @@
  * name (e.g. the dynamic per-pack accent on the discount badge). `absolute`
  * supports the discount badge's corner-anchored layout variant.
  */
-import { FS, R, sans } from '../theme.js';
+import { FS, sans } from '../theme.js';
 import { useIconsOn } from './IconsContext.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
+// THE NEW LOOK (LOOK PANELS 5, unit 3): a pill is a word in the run of the line, as the shared badge is: no fill, no
+// corner, no side inset. The ground a caller hands (`bg`) is no longer drawn; the ink a caller hands stays, being the
+// page's existing ink, and without one the pill takes the root's secondary ink. Pinned in
+// tests/components/lookPanelsPill.test.jsx.
 export default function Pill({
   children,
   icon = null,
-  bg,
-  color,
+  bg: _ground, // kept in the signature so a caller's ground is not spread onto the span
+  color = 'var(--oc-ink-secondary)',
   absolute = false,
   style,
   ...rest
@@ -37,8 +41,7 @@ export default function Pill({
     <span
       style={{
         display: 'inline-flex', alignItems: 'center', gap: 3,
-        padding: '2px 8px', borderRadius: R.md,
-        background: bg, color,
+        padding: '2px 0', color,
         fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700,
         whiteSpace: 'nowrap',
         ...(absolute ? { position: 'absolute' } : null),

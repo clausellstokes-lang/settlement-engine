@@ -7,7 +7,7 @@
  * premium owner's. The dossier's two section rerolls (History, NPCs — the store's
  * `regenSection` regenerates exactly these, engineRemote.js REMOTE_REGEN_SECTIONS) are driven
  * through the real OutputContainer as a free and a premium owner. Red at the base: the free
- * owner held the History ↺ Reroll.
+ * owner held the History ↺ Regenerate.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import React from 'react';
@@ -50,19 +50,26 @@ async function openTab(tier, tabName) {
 
 afterEach(() => cleanup());
 
-/** Text in the same header row as each tab's ↺ Reroll. */
-const ANCHOR = { History: /years old/, NPCs: /Key Figures/ };
+/** Text in the same header row as each tab's ↺ Regenerate. */
+// RE-AIMED (TOWN SECOND 3): the head prints "key NPCs" in sentence case on the base; the anchor reads it without regard to case.
+const ANCHOR = { History: /years old/, NPCs: /key NPCs/i };
+/** Each tab's reroll by its name: History's was the kit's verb, "Regenerate", its arrow glyph left with the old look (LOOK
+ * WORLD A 1, 2026-12-14; the chair's T-26 point 5). RE-AIMED (TOWN SECOND 3, STEP 4 (ii) and (iii); the owner's order of 03:29 UTC
+ * on 2026-12-20, the die "in all other counterparts on the dossier"): each is now the die, a mark with no printed word, found by its
+ * spoken name, "Regenerate history" and "Regenerate NPCs". The NPCs tab had printed "Reroll" since the glyph left, so its arm was
+ * red on the base; the law (the premium owner holds it, the free owner does not) is unchanged. */
+const REROLL = { History: /^Regenerate history$/, NPCs: /^Regenerate NPCs$/ };
 
 describe('the per-section rerolls are the premium owner\'s (law (1))', () => {
   for (const tabName of ['History', 'NPCs']) {
-    test(`${tabName}: the premium owner holds ↺ Reroll; the free owner does not`, async () => {
+    test(`${tabName}: the premium owner holds ↺ Regenerate; the free owner does not`, async () => {
       await openTab('premium', tabName);
-      expect((await screen.findAllByRole('button', { name: /↺ Reroll/ }, { timeout: 15000 })).length).toBeGreaterThan(0);
+      expect((await screen.findAllByRole('button', { name: REROLL[tabName] }, { timeout: 15000 })).length).toBeGreaterThan(0);
       cleanup();
       await openTab('free', tabName);
       // LIVENESS FIRST: the tab's own header beside where the button stands has rendered.
       await screen.findByText(ANCHOR[tabName], {}, { timeout: 15000 });
-      expect(screen.queryByRole('button', { name: /↺ Reroll/ })).toBeNull(); // anchored: the header text beside the button rendered just above
+      expect(screen.queryByRole('button', { name: REROLL[tabName] })).toBeNull(); // anchored: the header text beside the button rendered just above
     }, 60000);
   }
 });

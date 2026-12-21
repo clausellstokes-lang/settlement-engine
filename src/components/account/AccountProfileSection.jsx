@@ -2,7 +2,8 @@
  * AccountProfileSection.jsx — Profile / identity section of the Account page.
  *
  * Extracted verbatim from AccountPage.jsx during decomposition. Presentational:
- * the name/model-preference state, handlers and store access stay in AccountPage
+ * the name/model-preference state, handlers and store access stay in AccountPage (the model preference's field
+ * itself stands at the head of the Data section since CURES LOOK 2, unit (31))
  * and arrive via props. The RoleBadge helper moved here with it (it was only
  * used by this section).
  *
@@ -14,19 +15,15 @@
  * AccountPage's state would spread a temporary schema condition across three
  * files for no gain.
  */
-import { AI_MODEL_OPTIONS } from '../../config/pricing.js';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import FounderBadge from '../primitives/FounderBadge.jsx';
 import FounderCreditToggle from './FounderCreditToggle.jsx';
 import FounderChairBio from './FounderChairBio.jsx';
-import IconButton from '../primitives/IconButton.jsx';
 import PublicAvatar from '../primitives/PublicAvatar.jsx';
 import AccountIdentitySection from './AccountIdentitySection.jsx';
-import { GOLD, INK, MUTED, SECOND, BORDER, CARD, SLATE_DEEP, sans, serif_, SP, FS, swatch } from '../theme.js';
+import { GOLD, INK, SLATE_DEEP, sans, serif_, SP, FS, swatch } from '../theme.js';
 import Section from './AccountSection.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
 // A role the badge does not know renders NO badge. It used to fall back to the
 // Admin badge, so the support desk (T9) read "Admin" on its own profile.
@@ -40,7 +37,6 @@ const ROLE_BADGES = {
 };
 
 function RoleBadge({ role }) {
-  const mobile = useIsMobile();
   const c = Object.prototype.hasOwnProperty.call(ROLE_BADGES, role) ? ROLE_BADGES[role] : null;
   if (!c) return null;
   return (
@@ -49,7 +45,7 @@ function RoleBadge({ role }) {
       padding: '3px 10px',
       background: c.bg, color: c.color,
       border: c.rule ? `1px solid ${c.rule}` : undefined,
-      fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700,
+      fontSize: FS['14'], fontWeight: 700,
       textTransform: 'uppercase', letterSpacing: '0.04em',
     }}>
       {c.label}
@@ -59,14 +55,10 @@ function RoleBadge({ role }) {
 
 export default function AccountProfileSection({
   auth,
-  modelPreference, setModelPreference,
   editingName, setEditingName,
   nameInput, setNameInput,
   nameSaving, handleSaveName, nameError,
-  profileError, profileSaving, profileSaved,
-  handleSaveProfilePreferences,
 }) {
-  const mobile = useIsMobile();
   return (
     <Section title="Profile">
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: SP.lg }}>
@@ -88,6 +80,8 @@ export default function AccountProfileSection({
           ring="none"
           eager
         />
+        {/* THE PICTURE IS A CIRCLE (CURES LOOK B 3, unit (62); the chair's order of 11:18 UTC on 2026-12-16): the uploaded
+            picture and the letter standing in for it take the shared avatar's own circle (the `square` tile went). */}
 
         <div style={{ flex: 1 }}>
           {/* Display name */}
@@ -108,48 +102,52 @@ export default function AccountProfileSection({
                   // eslint-disable-next-line jsx-a11y/no-autofocus -- focus the inline name editor when it opens
                   autoFocus
                 />
-                <IconButton
-                  glyph="✓"
-                  label="Save name"
+                {/* Each control prints the first word of its spoken name, in the shared button's quiet form
+                    (an icon-alone control prints a word: the chair's ruling, LOOK SITE 2). */}
+                <Button
+                  variant="ghost"
+                  size="md"
+                  aria-label="Save name"
                   onClick={handleSaveName}
                   disabled={nameSaving}
-                  tone="ghost"
-                  size="lg"
-                />
-                <IconButton
-                  glyph="×"
-                  label="Cancel editing"
+                >
+                  Save
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="md"
+                  aria-label="Cancel editing"
                   onClick={() => setEditingName(false)}
-                  tone="danger"
-                  size="lg"
-                />
+                >
+                  Cancel
+                </Button>
               </>
             ) : (
               <>
                 <span style={{ fontSize: FS.xl, fontWeight: 700, color: INK, fontFamily: serif_ }}>
                   {auth.displayName || t('account.setDisplayName')}
                 </span>
-                <IconButton
-                  glyph="✎"
-                  label="Edit name"
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  aria-label="Edit name"
                   onClick={() => { setNameInput(auth.displayName || ''); setEditingName(true); }}
-                  tone="ghost"
-                  size="md"
-                />
+                >
+                  Edit
+                </Button>
               </>
             )}
           </div>
           {/* The civility refusal (and any save failure) lands HERE, on the row
-              that caused it — not in the Save-profile error slot further down,
-              which the user is not looking at while renaming themselves. The copy
+              that caused it, where the user is looking while renaming themselves. The copy
               is non-accusatory and never echoes the matched word: checkCivility
               does not return it, so this surface could not echo it if it tried. */}
           {nameError && (
-            <div role="alert" style={{ marginTop: SP.xs, fontSize: chromeFontSize(FS.xs, mobile), color: swatch.danger, fontFamily: sans }}>
+            <div role="alert" style={{ marginTop: SP.xs, fontSize: FS['14'], color: swatch.danger, fontFamily: sans }}>
               {nameError}
             </div>
           )}
-          <div style={{ fontSize: FS.sm, color: MUTED }}>{auth.user.email}</div>
+          {/* the account's address is printed once on the page, in the page's head (AccountPage.jsx). */}
           <div style={{ marginTop: SP.sm, display: 'flex', alignItems: 'center', gap: SP.xs, flexWrap: 'wrap' }}>
             <RoleBadge role={auth.role} />
             <FounderBadge size="md" />
@@ -158,34 +156,13 @@ export default function AccountProfileSection({
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md, marginTop: SP.lg }}>
-        {profileError && (
-          <div style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.dangerBg, border: '1px solid #e8b0b0', fontSize: FS.sm, color: swatch.danger }}>
-            {profileError}
-          </div>
-        )}
         {/* THE PROFILE IMAGE (DESIGN_PROFILE_IMAGE.md §3/§4).
             This REPLACES the old free-text "Avatar URL" box, deliberately and
             with a behavior change worth naming: pasting a remote URL hotlinked
             an image this product did not host, could not moderate, could not
             sweep, and whose EXIF it never touched. The upload pipeline owns all
-            four. It is also now the SINGLE WRITER of profiles.avatar_url — the
-            old box wrote the same column from the Save-profile button below, and
-            a stale draft string there would have clobbered a freshly uploaded
-            image on the next save. */}
+            four. It is also now the SINGLE WRITER of profiles.avatar_url. */}
         <AccountIdentitySection />
-        <label htmlFor="account-model-preference" style={{ display: 'flex', flexDirection: 'column', gap: SP.xs, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: SECOND }}>
-          <span>AI model preference</span>
-          <select
-            id="account-model-preference"
-            value={modelPreference}
-            onChange={e => setModelPreference(e.target.value)}
-            style={{ padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`, fontSize: FS.sm, fontFamily: sans, color: INK, background: CARD }}
-          >
-            {AI_MODEL_OPTIONS.map(option => (
-              <option key={option.key} value={option.key}>{option.label}</option>
-            ))}
-          </select>
-        </label>
         {/* Founder-only: opt in to the public credits roll (170). Self-gates +
             hides itself when the migration is undeployed. */}
         <FounderCreditToggle />
@@ -194,16 +171,9 @@ export default function AccountProfileSection({
             EXISTS only for an account that holds a chair (the presence law), and
             hides itself while the chair schema is undeployed. */}
         <FounderChairBio />
-        <Button
-          variant="primary"
-          size="md"
-          onClick={handleSaveProfilePreferences}
-          busy={profileSaving}
-         
-          style={{ alignSelf: 'flex-start' }}
-        >
-          {profileSaving ? 'Saving...' : profileSaved ? 'Saved' : 'Save profile'}
-        </Button>
+        {/* NO "Save profile" HERE (CURES LOOK 3, unit (49); the chair's order of 07:07 UTC on 2026-12-16): its handler saved only
+            the AI model choice (and the e-mail notice setting, shown nowhere), and that field stands on Data with its own Save
+            since unit (31) (AccountModelPreferenceField.jsx). Each block above keeps its own save. */}
       </div>
     </Section>
   );

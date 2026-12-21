@@ -1,0 +1,66 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   editKitPage.css: THE EDITING PAGE (EDIT KIT 2, unit K5; `drawings/EDITING-PAGE.md` on the chair's record).
+   Made of the site's own parts: the paper, the two faces, hairlines, blots through the shared Button. No box round a field,
+   no rounded corner, no shadow. Every colour by the house's name; no text under 14 px on a desk or under 12 px on a phone.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* THE PAGE: in the dossier's own column, the paper at least the window's height. It rises from where its quill stood to its
+   place on the house's settle time and curve, and its ink comes up on the ink time; place and opacity alone. */
+.ek-page { min-height: 100vh; animation: ek-rise var(--oc-motion-settle) var(--oc-ease-settle) both; }
+@keyframes ek-rise {
+  from { opacity: 0; transform: translateY(var(--ek-rise, 0px)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ek-page { animation: none; }
+}
+
+/* THE TOP ROW, THE HEADING AND THE TOOLS stay in view under the site's top bar while the fields scroll. */
+.ek-page__top { position: sticky; top: var(--sf-header-h, 0px); z-index: 2; background-color: var(--_ground); padding-bottom: 0.2rem; }
+.ek-page__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.125rem; }
+.ek-page__state { font-family: var(--_sans); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_rubric); }
+.ek-page__acts { display: inline-flex; align-items: center; gap: 0.75rem; }
+.ek-page__refused { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); margin: 0.2rem 0 0; }
+.ek-page__heading { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_ink); line-height: 1.2; margin: 0.8rem 0 0.4rem; }
+
+/* THE TOOLS: one row at desk, then a hairline across the column: the page's only long rule. */
+.ek-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; padding: 0.25rem 0; border-bottom: 1px solid var(--_hairline); }
+.ek-tools__set, .ek-tools__look, .ek-choices { display: inline-flex; align-items: center; gap: 0.125rem; }
+.ek-tools__set { padding-right: 0.75rem; border-right: 1px solid var(--_hairline); }
+.ek-tools__rule { display: inline-block; inline-size: 1px; block-size: 1.25rem; background-color: var(--_hairline); margin: 0 0.5rem; }
+.ek-tools__link { display: inline-flex; align-items: center; gap: 0.25rem; }
+.ek-tools__link input { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-body); background: transparent; border: 0; border-bottom: 1px solid var(--_hairline); inline-size: 12rem; }
+.ek-tool { color: var(--_ink-body); }
+.ek-dot { display: inline-block; inline-size: 0.75rem; block-size: 0.75rem; border-radius: 50%; }
+.ek-dot--ink { background-color: var(--_ink-body); }
+.ek-dot--sepia { background-color: var(--_ink-secondary); }
+.ek-dot--red { background-color: var(--_rubric); }
+.ek-dot--slate { background-color: var(--lk-slate); }
+
+/* THE FIELDS: the words' column at the dossier's own measure, the room for options beside it kept empty. */
+.ek-page__body { display: grid; grid-template-columns: minmax(0, 38.25rem) minmax(0, 18.75rem); justify-content: space-between; gap: 2rem; padding-top: 2.125rem; }
+.ek-page__room { min-block-size: 1px; }
+.ek-page__line + .ek-page__line { margin-top: 0.75rem; }
+.ek-page__lead { display: block; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_ink-secondary); }
+.ek-page__fixed { color: var(--_ink-body); margin: 0 0 0.75rem; }
+.ek-field { position: relative; }
+.ek-field__words { display: block; font-family: var(--_serif); font-size: var(--lk-t3); line-height: 1.55; padding-bottom: 0.4375rem;
+  border-bottom: 1px solid var(--_hairline); outline: none; min-block-size: 1.55em; }
+.ek-field__words:focus-visible { border-bottom-color: var(--_ink-strong); }
+.ek-field__words p { margin: 0; }
+.ek-field__back { position: absolute; right: -3rem; bottom: 0; }
+
+/* ON A PHONE: the tools in two rows, no room for options, the circle arrow inside the column at the hairline's end. */
+/* The state line's 12 px is the phone's floor alone: it is keyed to the window (a phone), not to the column, so the desk and
+   the tablet keep the line at the 14 px of the sheet's own rule above (CURES AFTER 19, R2). */
+@media (max-width: 40rem) {
+  .ek-page__state { font-size: 0.75rem; }
+}
+@container lkpage (max-width: 40rem) {
+  .ek-tools__set { padding-right: 0; border-right: 0; flex-basis: 100%; }
+  .ek-tools__look { flex-wrap: wrap; row-gap: 0.25rem; }
+  .ek-page__body { grid-template-columns: minmax(0, 1fr); }
+  .ek-page__room { display: none; }
+  .ek-field__words { padding-right: 2.75rem; }
+  .ek-field__back { right: 0; }
+}

@@ -32,7 +32,7 @@ describe('P38: the Compendium says "Thorpe"', () => {
   });
 
   it('the tier entry reads "Thorpe" at its unchanged address', () => {
-    const entry = COMPENDIUM_INDEX.find((e) => e.category === 'Tier' && e.anchor === 'tier-thorp');
+    const entry = COMPENDIUM_INDEX.find((e) => e.category === 'Size' && e.anchor === 'tier-thorp');
     expect(entry).toMatchObject({ id: 'tier-thorp', term: 'Thorpe' });
   });
 
@@ -43,8 +43,12 @@ describe('P38: the Compendium says "Thorpe"', () => {
     expect(az.container.textContent).not.toMatch(BARE);
     cleanup();
     const inst = render(<InstitutionsTab config={{}} search="" />);
-    expect(inst.container.textContent).toMatch(/Size:\s*Thorpe/);
-    // anchored: the cards are shown to print Size: Thorpe on the line above
+    // The size is printed once, on the row, under the roll's head "Size" since SITE-PAGE COMPENDIUM 4 (its
+    // label "Size" kept for a screen reader, hidden from the eye; the colon was the old card line's):
+    // a row's "Size" reads "Thorpe".
+    const sizes = [...inst.container.querySelectorAll('summary .cx-fact[data-inst-fact="Size"]')].map((d) => d.textContent);
+    expect(sizes).toContain('Size Thorpe');
+    // anchored: the rows are shown to print Size beside Thorpe on the line above
     expect(inst.container.textContent).not.toMatch(BARE);
   });
 });

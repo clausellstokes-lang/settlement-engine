@@ -101,9 +101,21 @@ const RULED = Object.freeze({
   'src/components/new/tabs/power/PowerStrata.jsx :: group.edges':
     'columns — THE ORDER\'S OWN LIST: the institutions behind a power, one name per row, '
     + 'under a basis caption said once for the whole group. Twenty-five of them on a real town.',
+  'src/components/new/tabs/PowerTab.jsx :: g.edges':
+    'card - the web\'s ties of one kind, each an entry; the same expression hands the institutions behind a power to the '
+    + 'kit\'s Roll, which lays its own three, two or one columns by width under a basis caption said once (the switch, T-19).',
+  'src/components/new/tabs/PowerTab.jsx :: ranked':
+    'prose - a power\'s first three members, each a link inside its members line (the switch, T-19).',
+  'src/components/new/tabs/PowerTab.jsx :: rungs':
+    'card - the ladder\'s rungs of one power, the kit\'s Schedule of rank, name and measure (the switch, T-19).',
+  'src/components/new/tabs/PowerTab.jsx :: segments':
+    'prose - the words of one desk paragraph, each mention a link inside the sentence (RegisterMentions; the switch, T-19).',
   'src/components/new/tabs/SubstrateTab.jsx :: rows':
     'columns — the sixteen settlement foundations, each a label and one band word. A glance '
     + 'table, not a passage; the band still sits at the right edge of its own column.',
+  'src/components/new/tabs/systemsLook.jsx :: segments':
+    'inline-run (a desk paragraph\'s words and the names linked inside it run inline as one sentence: the '
+    + 'Systems tabs\' MentionText in the look\'s link form, LOOK SYSTEMS 1).',
   'src/components/new/tabs/MagicTab.jsx :: FACET_ORDER':
     'columns — the six envelope facets, each a label and one typed word. At six rows the '
     + 'primitive\'s own floor gives two columns and never three.',
@@ -118,16 +130,13 @@ const RULED = Object.freeze({
     'prose — a BulletRow holding the red flag as a sentence, same row component as the hooks.',
   'src/components/new/tabs/DMCompassTab.jsx :: markers':
     'prose — a BulletRow holding a concrete scene detail to read aloud at the table.',
-  'src/components/new/tabs/DMCompassTab.jsx :: points':
-    'prose — a friction point is a name and then the grievance, which is a sentence.',
   'src/components/new/tabs/WarTab.jsx :: beliefs':
     'prose — what this town believes of one neighbour, as a clause with two band words and a '
     + 'heard-how-long-ago tail.',
   'src/components/new/tabs/WarTab.jsx :: doc.successionLines':
     'prose — the treaty\'s open-question line, a full sentence inside the document card.',
-  'src/components/new/tabs/ServicesTab.jsx :: searchResults':
-    'prose — a ServiceItem (its own description sentence and impairment reason) with the '
-    + 'category word beneath it.',
+  'src/components/new/tabs/ServicesTab.jsx :: segments':
+    'prose — the words of one desk paragraph, each mention a link inside the sentence (BillMentions).',
 
   // ── CARDS AND DISCLOSURES: THE ROW HAS ITS OWN INSIDE ──────────────────────
   'src/components/new/tabs/DefenseTab.jsx :: walls':
@@ -138,8 +147,17 @@ const RULED = Object.freeze({
     'card — a ForceCard; a chartered company carries its terms under its name.',
   'src/components/new/tabs/DefenseTab.jsx :: magicDef':
     'card — a ForceCard for an arcane defence, with the same inside as its siblings.',
+  // TABS SWITCH A 1 (2026-12-14, T-19): the People tab rebuilt in the kit took this path; its list sites, each by what it is
   'src/components/new/tabs/NPCsTab.jsx :: groups':
-    'card — an NPCCategoryGroup is a whole power\'s roster (its first-rank faces; PEOPLE-5A re-keyed the subject), not a row.',
+    'card - a whole power\'s roster under its group label and count (its first-rank faces; PEOPLE-5A re-keyed the subject), not a row.',
+  'src/components/new/tabs/NPCsTab.jsx :: shown':
+    'card - a group\'s people, each a person\'s card (the kit\'s small fold with its own inside), as the old group\'s cards were.',
+  'src/components/new/tabs/NPCsTab.jsx :: c.publicTraits':
+    'card - the run-in lines inside one person\'s opened card, each a label and its value; the card is the row, not each line.',
+  'src/components/new/tabs/NPCsTab.jsx :: c.wants':
+    'inline-run - a person\'s wants run on one "Wants:" line, joined by " · ".',
+  'src/components/new/tabs/NPCsTab.jsx :: segments':
+    'inline-run - the pieces of one sentence, split where a name is a link, printed back on one line.',
   'src/components/new/tabs/RelationshipsTab.jsx :: neighbours':
     'card — a NeighbourLinkCard is a whole neighbour standing with its own fold (cause, status, '
     + 'tensions, connections); the desk line that rode beside it glances since 2026-10-30.',
@@ -147,6 +165,8 @@ const RULED = Object.freeze({
     'card — an NPCRelCard2 carries the tie and its description.',
   'src/components/new/tabs/RelationshipsTab.jsx :: conflicts':
     'card — a ConflictCard: parties, issue, stakes and hooks under one head.',
+  'src/components/new/tabs/RelationshipsTab.jsx :: REL_TYPES':
+    'inline-run — the type filter\'s verbs run inline in one line (LOOK WORLD A 3: the list moved to relationshipsView.js).',
   'src/components/new/tabs/RumorsTab.jsx :: rumors':
     'card — a RumorCard carries the rumour, its provenance chain and its truth state.',
   'src/components/new/tabs/RumorsTab.jsx :: words':
@@ -165,22 +185,53 @@ const RULED = Object.freeze({
     'card — a TensionRow: the tension kind, its severities, the description and its factions.',
   'src/components/new/tabs/HistoryTab.jsx :: sortedEvents':
     'card — a HistoryEventCard: name, type, description and age, with a lasting-effects fold.',
-  'src/components/new/tabs/InstitutionsTab.jsx :: houses':
-    'card — an InstitutionCard: the house, its badge and category, what it is, and the doors to its services beneath (X-35).',
+  'src/components/new/tabs/ServicesTab.jsx :: b.catOrder':
+    'card — a category fold: its head, then the service entries of that category inside it (the switch, T-19).',
+  // THE FAITH TAB IN THE KIT'S DEVICES (LOOK WORLD B 1, 2026-12-15): the desk's linked names.
+  'src/components/new/tabs/WarFaithDesk.jsx :: segments':
+    'inline-run of the linked names of one desk paragraph, inside that paragraph.',
+  // THE HISTORY TAB IN THE KIT'S DEVICES (LOOK WORLD A 1, 2026-12-14): three sites its look's forms add.
+  'src/components/new/tabs/HistoryTab.jsx :: segments':
+    'inline-run of the linked names of one sentence, inside that sentence.',
+  'src/components/new/tabs/HistoryTab.jsx :: strip.points':
+    'inline-run of the strip\'s ages, each a tick on one ruled line.',
+  'src/components/new/tabs/HistoryTab.jsx :: t.factions':
+    'inline-run of a tension\'s parties, one comma line.',
+  // THE OVERVIEW IN THE NEW LOOK (LOOK SUMMARY 1, 2026-12-14): the tensions are the kit's entries, and the woven
+  // paragraphs' words run with their links in one line.
+  'src/components/new/tabs/OverviewTab.jsx :: hist.currentTensions?':
+    'prose (a tension entry): its sentence as the lead, then the parties in one comma line.',
+  'src/components/new/tabs/OverviewTab.jsx :: segments':
+    'inline-run (one woven paragraph): its words and its entity links run inline (OverviewMentions, as MentionText).',
+  // THE CHRONICLE IN THE KIT'S DEVICES (LOOK NOTES B 1, 2026-12-15): two sites its look's forms add.
+  'src/components/new/tabs/ChronicleTab.jsx :: entries':
+    'card (a ChronicleRow): the day, the title, the source word, the summary and the address lines beneath.',
+  'src/components/new/tabs/ChronicleTab.jsx :: chain':
+    'inline-run of the subject\'s address chain, its linked levels on one comma line.',
   'src/components/new/tabs/PlotHooksTab.jsx :: groups':
     'card — a source-page section: the page caption and the hook cards that grow from it.',
   // THE TRIM (the owner, 2026-11-01, ODQ §934.103): the per-hook `hooks` site became the
   // per-source `sourceGroups` site — a source's name once over all of its hook sentences.
   'src/components/new/tabs/PlotHooksTab.jsx :: sourceGroups':
     'card — a PlotHookCard or a PlotHookSourceCard: the source name once, then its hook sentences.',
-  'src/components/new/tabs/ResourcesTab.jsx :: unexploited':
-    'card — a ResourceChainCard: the resource, its value, the chain flow and what it needs.',
-  'src/components/new/tabs/ResourcesTab.jsx :: partExploited':
-    'card — a ResourceChainCard, the partial variant of the same card.',
-  'src/components/new/tabs/ResourcesTab.jsx :: fullExploited':
-    'card — a ResourceChainCard, the fully-worked variant of the same card.',
-  'src/components/new/tabs/ResourcesTab.jsx :: famineFailed':
-    'card — a ResourceChainCard, the variant for the food a famine failed: the resource alone (TAIL-DISPLAY-CIVIC-3 V2).',
+  // PLOT HOOKS IN THE NEW LOOK (LOOK SUMMARY 2, 2026-12-15): a hook's words run with their links in one line.
+  'src/components/new/tabs/PlotHooksTab.jsx :: segments':
+    'inline-run (one hook sentence or source name): its words and its entity links run inline (HookMentions, as MentionText).',
+  // TABS SWITCH A 2 (2026-12-14, T-19): the Resources tab rebuilt in the kit took this path; its list sites, each by what it is
+  'src/components/new/tabs/ResourcesTab.jsx :: groups.unexploited':
+    'card - a worked-resource entry (the kit\'s entry): the resource, its grade and value, the chain flow and what it needs.',
+  'src/components/new/tabs/ResourcesTab.jsx :: groups.partial':
+    'card - a worked-resource entry, the partial variant of the same entry.',
+  'src/components/new/tabs/ResourcesTab.jsx :: groups.full':
+    'card - a worked-resource entry, the fully-worked variant of the same entry.',
+  'src/components/new/tabs/ResourcesTab.jsx :: groups.failed':
+    'card - a worked-resource entry, the variant for the food a famine failed: the resource alone (TAIL-DISPLAY-CIVIC-3 V2).',
+  'src/components/new/tabs/ResourcesTab.jsx :: gapLines':
+    'prose - each row is one gap\'s sentence in the house voice, an entry with no name.',
+  'src/components/new/tabs/ResourcesTab.jsx :: goods':
+    'inline-run - the chain\'s goods run inline with arrow separators, as one flow.',
+  'src/components/new/tabs/ResourcesTab.jsx :: segments':
+    'inline-run - the pieces of one sentence, split where a name is a link, printed back on one line.',
   // THE DM VIEW (ALLEGIANCE-CAR3, 2026-11-08; the allegiance design §9), the Power tab's DM panel:
   'src/components/new/tabs/WhoRunsThisTownPanel.jsx :: view.answers':
     'card — a criminal power or house with its boss line and its handlers nested beneath.',
@@ -198,15 +249,40 @@ const RULED = Object.freeze({
   // both arrivals of the rung-1 window, ruled at LANDING-7 (lane F, 2026-11-06).
   'src/components/new/tabs/CrisisTab.jsx :: sections':
     'card — a CrisisSection is a whole crisis: its event line, cast, stakes, levers, what is seen first and the escalation.',
-  'src/components/new/tabs/InstitutionsTab.jsx :: fabric':
-    'card — an InstitutionCard, the same card as the houses above it, gathered under "The fabric of the place".',
 
+  // THE INSTITUTIONS TAB'S SWITCH (TABS SWITCH D 2, signed by the twentieth chair, 2026-12-15): the rebuilt roll's
+  // three sites; the old stack's `houses` and `fabric` rows left with the code they named.
+  'src/components/new/tabs/InstitutionsTab.jsx :: backs':
+    'inline-run - the powers a house backs run inline after its "Backs" label on one line, a short run of names.',
+  'src/components/new/tabs/InstitutionsTab.jsx :: services':
+    'inline-run - a house\'s services run inline after its "Services" label on one line, a short run of names.',
+  'src/components/new/tabs/InstitutionsTab.jsx :: segments':
+    'inline-run - a description\'s own words and its links set in one line of prose, not a list a reader scans down.',
+  // TOWN PAGES 6, (PC) (the twenty-third chair's ruling of 17:05 UTC on 2026-12-19; signed by the twenty-third chair at 18:45 UTC
+  // on 2026-12-19 (TC-17)): the people the maker gives a house, after its face on the connection row
+  'src/components/new/tabs/InstitutionsTab.jsx :: others':
+    'inline-run - the people after a house\'s face run inline on its "Connections:" row, a short run of names.',
   // ── NOT ROWS, OR TOO FEW TO BE ─────────────────────────────────────────────
   'src/components/new/tabs/ResourcesTab.jsx :: chain.finalProducts':
     'inline-run — the chain\'s final products run inline with arrow separators, as one flow.',
   'src/components/new/tabs/CrisisTab.jsx :: roster':
     'inline-run — the rows are the <option>s of the cast editor\'s two <select>s: each control is one line '
     + 'on the page and the browser draws its list, so there is nothing to column.',
+  // TABS SWITCH C 4 (2026-12-15, T-19): the Economics tab rebuilt in the kit took this path; its list sites, each by what it is
+  'src/components/new/tabs/EconomicsTab.jsx :: f.filters':
+    'inline-run - the flows\' filter words, each a pressable word, run inline in one line under the head.',
+  'src/components/new/tabs/EconomicsTab.jsx :: segments':
+    'inline-run - the pieces of one sentence, split where a name is a link, printed back on one line.',
+  'src/components/new/tabs/EconomicsTab.jsx :: nodes':
+    'inline-run - a custom chain\'s steps run inline with arrow separators, as one flow.',
+  'src/components/new/tabs/EconomicsTab.jsx :: v.food.rows':
+    'short - the food account\'s rows (production, imported, provision, need, short): at most five by construction.',
+  'src/components/new/tabs/EconomicsTab.jsx :: v.shownLocal':
+    'card - the goods produced locally, each a short name; the expression hands them to the kit\'s Roll, which lays its own '
+    + 'three, two or one columns by width under its label said once (the switch, T-19; signed, T-44 point 4 (d) (E)).',
+  'src/components/new/tabs/CrisisTab.jsx :: CRISIS_ROLES':
+    'inline-run (LOOK SUMMARY 3): the rows are the <option>s of the cast editor\'s role <select>; the control is one '
+    + 'line on the page and the browser draws its list, so there is nothing to column.',
 });
 
 // ── the walk ─────────────────────────────────────────────────────────────────

@@ -81,7 +81,7 @@ function makeState(overrides = {}) {
     migrateLocalCustomContentToCloud: vi.fn(() => Promise.resolve()),
     clearCloudCustomContent: vi.fn(),
     setActivePricingMoment: vi.fn(),
-    // Read by the always-mounted children (PostGenCoach, CampaignSyncBanner).
+    // Read by the always-mounted child (CampaignSyncBanner).
     canSave: () => false,
     activeSaveId: null,
     savedSettlements: [],
@@ -174,7 +174,7 @@ describe('(1) routed Suspense is wrapped in a recoverable error boundary', () =>
     // catches the throw and renders the fallback instead. The lazy view resolves
     // a microtask after the initial render, so we await the boundary's card.
     expect(() => render(<App />)).not.toThrow();
-    expect(await screen.findByText(/couldn.t be loaded/i)).toBeTruthy();
+    expect(await screen.findByText(/This page could not be shown/i)).toBeTruthy();
     expect(screen.getByRole('button', { name: /reload/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /try again/i })).toBeTruthy();
     // The broken view's content is absent — only the fallback shows.
@@ -200,14 +200,10 @@ describe('(2) bare root is owned by the front door, order-independent', () => {
     expect(targets).not.toContain('/create');
   });
 
-  test("a returning signed-in member at '/' lands on /create, not /home", () => {
-    // LINEAGE NOTE (master merge W6): RF's bare-root front door (App.jsx:154-177)
-    // is member-aware BY DESIGN (decision 7's member-redirect): anon visitors go
-    // to /home (the marketing Welcome), signed-in members go straight to /create
-    // (their workspace) so a returning member never lands on marketing. Master's
-    // variant rewrote '/' to /home for everyone; this assertion is re-pointed to
-    // RF's deliberate member-redirect. With a restored session (token present,
-    // auth resolved), the effect fires once authLoading clears.
+  test("a returning signed-in member at '/' lands on /home, as everyone does", () => {
+    // RE-AIMED (NOT FOUND 1, unit (n3)), by the owner's word of 2026-12-16 ("Oh and can you make it do that [the
+    // site's bare address] redirects to /home"): it pinned decision 7's member redirect to /create, which the
+    // owner's word replaces. With a restored session (token present, auth resolved), the bare root goes to /home.
     window.history.replaceState(null, '', '/');
     H.route = { view: 'generate', params: {}, legacy: false, notFound: false };
     H.hasToken = true;
@@ -216,11 +212,33 @@ describe('(2) bare root is owned by the front door, order-independent', () => {
     render(<App />);
 
     const targets = replacePath.mock.calls.map((c) => c[0]);
-    expect(targets).toContain('/create');
-    expect(targets).not.toContain('/home');
+    expect(targets).toContain('/home');
+    expect(targets).not.toContain('/create');
   });
 
-  test('legacy / notFound paths still upgrade to their canonical path', () => {
+  test("a member whose session is still restoring at '/' goes to /home at once, with no wait", () => {
+    window.history.replaceState(null, '', '/');
+    H.route = { view: 'generate', params: {}, legacy: false, notFound: false };
+    H.storeState = makeState({ auth: { tier: 'anon', displayName: null, role: null, user: null, loading: true } });
+    try { localStorage.setItem('sb-test-auth-token', '{}'); } catch { /* none */ }
+
+    render(<App />);
+
+    try { localStorage.removeItem('sb-test-auth-token'); } catch { /* none */ }
+    expect(replacePath.mock.calls.map((c) => c[0])).toContain('/home');
+  });
+
+  test("CONTROL: a checkout's return at '/' is still not redirected while it is in flight", () => {
+    window.history.replaceState(null, '', '/?checkout=success&session_id=cs_test');
+    H.route = { view: 'generate', params: {}, legacy: false, notFound: false };
+    H.storeState = makeState({ auth: { tier: 'premium', displayName: 'Buyer', role: null, user: { id: 'u1' }, loading: false } });
+
+    render(<App />);
+
+    expect(replacePath.mock.calls.map((c) => c[0])).not.toContain('/home');
+  });
+
+  test('legacy paths still upgrade to their canonical path (an unknown path keeps its own: block (5))', () => {
     // The canonical-upgrade effect must still fire for non-root legacy URLs.
     window.history.replaceState(null, '', '/settlements?view=settlements');
     H.route = { view: 'settlements', params: {}, legacy: true, notFound: false };
@@ -277,5 +295,32 @@ describe('(4) the route reserve keeps the page floor and the in-flow footer belo
     // The retired per-layout reserve is gone from the sheet, anchored on the live floor.
     const selectors = css.replace(/\/\*[\s\S]*?\*\//g, '').match(/[.#]?[\w-]+(?=\s*\{)/g) ?? [];
     expectAbsentWithAnchor(selectors, '.app-route-main--mobile', '.app-route-main', 'the mobile reserve class retired');
+  });
+});
+
+describe('(5) the page not found keeps its address and is a page of its own (NOT FOUND 1, unit (n1))', () => {
+  test('an unknown address is not rewritten to /create, shows the page, and lights no place', async () => {
+    window.history.replaceState(null, '', '/this-page-does-not-exist');
+    H.route = { view: 'generate', params: {}, legacy: false, notFound: true };
+
+    const { container } = render(<App />);
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Page not found' })).toBeTruthy();
+    expect(replacePath.mock.calls.map((c) => c[0])).not.toContain('/create');
+    expect(window.location.pathname).toBe('/this-page-does-not-exist');
+    // Create is not drawn under it, and neither the header nor the bar lights a place.
+    expect(screen.queryByTestId('generate-view')).toBeNull();
+    expect(container.querySelector('[aria-current="page"]')).toBeNull();
+    // About's painting and paper outline at the reading width; the site's own title.
+    const wrapper = container.querySelector('.parchment-bg');
+    expect([wrapper.getAttribute('data-wash'), wrapper.getAttribute('data-sheet')]).toEqual(['about', 'reading']);
+    expect(document.title).toBe('Page not found · SettlementForge');
+  });
+
+  test('CONTROL: a known address draws its own view', async () => {
+    H.route = { view: 'generate', params: {}, legacy: false, notFound: false };
+    render(<App />);
+    expect(await screen.findByTestId('generate-view')).toBeTruthy();
+    expect(screen.queryByRole('heading', { level: 1, name: 'Page not found' })).toBeNull();
   });
 });

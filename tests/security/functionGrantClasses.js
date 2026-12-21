@@ -39,16 +39,56 @@
  * SERVER-VEIL 4 (2026-12-06): _gallery_world_snapshot_is_safe(jsonb) KEPT_OPEN -> USER, by hand: 217 (8) grants it to
  * authenticated by name (the invoker trigger _saved_maps_world_snapshot_guard calls it as the writing user), so its grants
  * now say USER and its KEPT_OPEN reason leaves with it. KEPT_OPEN 3 -> 2, USER 82 -> 83.
+ * SERVER-VEIL 7 (2026-12-06), by hand, by the grants 217 now states: _gallery_sanitize_public_json(jsonb,text[]) KEPT_OPEN ->
+ * NOBODY (revoked from public, anon and authenticated; its reason leaves with it: the invoker per-member reveal that calls it
+ * runs only inside SECURITY DEFINER readers, as their owner, and is itself closed now);
+ * _gallery_apply_member_overrides(jsonb,jsonb,jsonb,boolean,boolean,boolean) ANYONE -> NOBODY (revoked likewise; it runs
+ * only inside the definer readers get_gallery_dossier, import_gallery_dossier and get_unlisted_dossier and the definer
+ * trigger _party_live_stamp); _gallery_world_snapshot_is_safe(jsonb) stays USER and joins SIGNED_IN_ONLY (217 revokes it
+ * from public and anon: a visitor writes no map). KEPT_OPEN 2 -> 1, ANYONE -1, NOBODY +2, SIGNED_IN_ONLY 3 -> 4.
+ * GALLERY VISITOR 1 (2026-12-16), by hand, by the grants migration 218 states, as the reaction pair beside them:
+ * get_gallery_comment_votes(uuid) ANYONE (granted to authenticated and anon by name: an open page reads a comment's count) and
+ * toggle_gallery_comment_vote(uuid) USER (granted to authenticated by name; it refuses a caller with no sign-in itself, as
+ * toggle_gallery_reaction does). ANYONE +1, USER +1.
+ * COMMUNITY REPLIES 1 (2026-12-16), by hand, by the grants migration 221 states: _gallery_comment_shown(uuid),
+ * _gallery_comment_nameable(uuid) and _gallery_comment_notify(uuid) NOBODY (each revoked from public, anon and authenticated;
+ * they run only inside the SECURITY DEFINER comment writers and readers); reply_gallery_comment(uuid,text),
+ * list_gallery_comment_mention_names(uuid), list_my_gallery_comment_notices(integer),
+ * get_my_gallery_comment_notice_unread_count(), mark_gallery_comment_notice_read(uuid) and clear_gallery_comment_notice(uuid)
+ * USER (221 revokes each from public and anon and grants it to authenticated by name; a caller with no sign-in is refused
+ * by the writers and gets nothing from the readers, as toggle_gallery_comment_vote does). NOBODY +3, USER +6.
+ * COMMUNITY REPLIES 1, R1b (2026-12-16), by hand, by the grants 221 states: list_gallery_comments takes the order and the
+ * cursor: (uuid,text,integer,timestamp with time zone,uuid) ANYONE (granted to anon and authenticated by name), and its 172
+ * row (uuid) stays ANYONE, 221 keeping that signature as the default first page; list_gallery_comment_replies(uuid,timestamp with time zone,uuid) ANYONE likewise (an open page reads
+ * a comment's further replies); pin_gallery_comment(uuid) and unpin_gallery_comment(uuid) USER (revoked from public and anon,
+ * granted to authenticated by name; the maker alone, checked inside). ANYONE +2, USER +2.
+ * SHARE MODEL 1 (2026-12-16), by hand, by the grants migration 222 states: get_private_link_target(text),
+ * get_gallery_summaries(text[]) and _settlement_is_public(uuid) ANYONE (granted to anon and authenticated by name: an open
+ * link, a Gallery card and the community's own-row rules read them); stop_sharing_settlement(uuid) USER
+ * (granted to authenticated by name, revoked from public and anon); _gallery_visible_length(text) NOBODY (revoked from
+ * public, anon and authenticated; it runs only inside the definer trigger); _gallery_text_limits(),
+ * _settlement_link_namespace() and _settlement_takedown_guard() TRIGGER. ANYONE +3, USER +1, NOBODY +1, TRIGGER +3.
+ * EDIT MODE 10 (2026-12-19), by hand, by the grants migration 225 states: update_shared_page(uuid), preview_shared_page(uuid,text),
+ * shared_page_status(uuid), save_dossier_part(uuid,text,jsonb) and set_dossier_eye(uuid,text,boolean) USER (granted to authenticated by
+ * name, revoked from public and anon; the maker alone, checked inside), each also in SIGNED_IN_ONLY; its 34 helpers NOBODY (revoked
+ * from public, anon and authenticated by name; they run only inside its definer functions and triggers); _dossier_edits_guard(),
+ * _dossier_edits_check() and _dossier_people_kept() TRIGGER. The eleven functions 225 re-states keep their rows. USER +5, NOBODY +34,
+ * TRIGGER +3.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
-  "_gallery_sanitize_public_json(jsonb,text[])": "called by the SECURITY INVOKER _gallery_apply_member_overrides, which a user runs",
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
 });
 
 export const SIGNED_IN_ONLY = Object.freeze({
+  "_gallery_world_snapshot_is_safe(jsonb)": "the invoker guard of saved_maps calls it as the writing user; 217 revokes it from anon and public",
+  "preview_shared_page(uuid,text)": "Preview as reader: the maker alone, signed in; 225 revokes it from anon and public",
+  "save_dossier_part(uuid,text,jsonb)": "one part's words saved: the maker alone, signed in; 225 revokes it from anon and public",
   "set_curated(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
+  "set_dossier_eye(uuid,text,boolean)": "one eye moved: the maker alone, signed in; 225 revokes it from anon and public",
   "set_featured(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
-  "set_featured_map(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public"
+  "set_featured_map(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
+  "shared_page_status(uuid)": "the shared page's status: the maker alone, signed in; 225 revokes it from anon and public",
+  "update_shared_page(uuid)": "the press: the maker alone, signed in; 225 revokes it from anon and public"
 });
 
 export const FUNCTION_CLASSES = Object.freeze({
@@ -64,8 +104,21 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_campaign_patch_content_binding(jsonb,jsonb,jsonb,timestamp with time zone)": 'NOBODY',
   "_campaign_reviewed_supply_chain_history_references_valid(uuid,jsonb)": 'NOBODY',
   "_campaign_reviewed_supply_chain_references_valid(uuid,jsonb)": 'NOBODY',
+  "_catalog_names()": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_civility_stem_hits(text)": 'ANYONE',
   "_civility_token_hits(text)": 'ANYONE',
+  "_closed_addresses_cut(jsonb,text[],jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_closed_cards(settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_closed_cards_cut(jsonb,text[])": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_closed_cards_cut(jsonb,text[],boolean)": 'NOBODY', // 225 (F2-B, EDIT MODE 11)
+  "_closed_chronicle_cut(jsonb,jsonb,text[])": 'NOBODY', // 225 (the chronicle, EDIT MODE 13)
+  "_closed_house_forms(jsonb,text[])": 'NOBODY', // 225 (the chronicle widened, EDIT MODE 14)
+  "_closed_houses_cut(jsonb,text[],text[],boolean,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_closed_ids_cut(jsonb,text[])": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_closed_income_words(text[],numeric)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_closed_kinds_cut(jsonb,text[],boolean,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_closed_names_cut(jsonb,text[])": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_closed_strings_cut(jsonb,text[],text[])": 'NOBODY', // 225 ((B), EDIT MODE 15)
   "_consume_action_rate_limit(uuid,text,integer)": 'NOBODY',
   "_content_canonical_json(jsonb)": 'NOBODY',
   "_content_environment_valid(jsonb)": 'NOBODY',
@@ -74,6 +127,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_content_pack_manifest_valid(jsonb,text,text,text)": 'NOBODY',
   "_content_sha256(jsonb)": 'NOBODY',
   "_content_uuid(text)": 'NOBODY',
+  "_crime_house_spellings(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_custom_content_archive_destination_hash(uuid,text,text,text)": 'NOBODY',
   "_custom_content_archive_destination_text(text,uuid,text,text)": 'NOBODY',
   "_custom_content_archive_destination_uuid(uuid,text,text,text)": 'NOBODY',
@@ -88,10 +142,20 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_custom_content_projection(custom_content_definitions,custom_content_revisions)": 'NOBODY',
   "_custom_content_record_valid(text,jsonb)": 'NOBODY',
   "_custom_content_reviewed_lifecycle_guard()": 'TRIGGER',
+  "_custom_house(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_default_veil(jsonb)": 'NOBODY', // 225 ((B), EDIT MODE 15)
   "_deity_chart_axes_valid(jsonb)": 'ANYONE',
+  "_dossier_edits_check()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_dossier_edits_guard()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_dossier_people_kept()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_edit_field_path(jsonb,text,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_edit_item_mark(text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_edit_part_at(jsonb,text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_edit_part_fields(text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_eye_after(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_founder_transfer_cron_should_dispatch(jsonb)": 'SERVER',
   "_founder_transfer_dial(text,integer)": 'SERVER',
-  "_gallery_apply_member_overrides(jsonb,jsonb,jsonb,boolean,boolean,boolean)": 'ANYONE',
+  "_gallery_apply_member_overrides(jsonb,jsonb,jsonb,boolean,boolean,boolean)": 'NOBODY',
   "_gallery_bare_user_edits(jsonb,boolean)": 'NOBODY',
   "_gallery_carry_canonical_words(jsonb,jsonb)": 'NOBODY',
   "_gallery_carry_key(jsonb,jsonb,text)": 'NOBODY',
@@ -99,6 +163,9 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_carry_tie_role(jsonb,jsonb,text)": 'NOBODY',
   "_gallery_chronicle_entry(jsonb)": 'NOBODY',
   "_gallery_chronicle_json(jsonb)": 'NOBODY',
+  "_gallery_comment_nameable(uuid)": 'NOBODY',
+  "_gallery_comment_notify(uuid)": 'NOBODY',
+  "_gallery_comment_shown(uuid)": 'NOBODY',
   "_gallery_hidden_power_names(jsonb)": 'NOBODY',
   "_gallery_mask_forms(text[])": 'NOBODY',
   "_gallery_mask_strings(jsonb,text[])": 'NOBODY',
@@ -109,30 +176,64 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_mask_text(text,text[])": 'NOBODY',
   "_gallery_power_name(jsonb)": 'NOBODY',
   "_gallery_js_number_text(numeric)": 'NOBODY',
+  "_gallery_entity_slug(text)": 'NOBODY',
+  "_gallery_entity_text(jsonb,text[])": 'NOBODY',
+  "_gallery_kept_entity_ids(jsonb)": 'NOBODY',
+  "_gallery_text_limits()": 'TRIGGER',
+  "_gallery_unwrap_unkept_refs(text,text[])": 'NOBODY',
+  "_gallery_stable_part(text)": 'NOBODY',
+  "_gallery_unseen_capture_id(text,text[])": 'NOBODY',
+  "_gallery_unseen_capture_ids(jsonb,text[],jsonb)": 'NOBODY',
+  "_gallery_unseen_minted_id(text,text[])": 'NOBODY',
+  "_gallery_minted_key(text)": 'NOBODY',
+  "_gallery_door_spelt_names(text[])": 'NOBODY',
+  "_gallery_js_text(jsonb,text)": 'NOBODY',
+  "_gallery_js_or(jsonb,text[])": 'NOBODY',
+  "_gallery_veil_card_id(text,jsonb)": 'NOBODY',
+  "_gallery_veil_cards(jsonb)": 'NOBODY',
+  "_gallery_unseen_veil_addresses(jsonb,jsonb,jsonb)": 'NOBODY',
+  "_gallery_unseen_powers(jsonb,jsonb)": 'NOBODY',
+  "_gallery_dm_full_unseen(jsonb)": 'NOBODY',
+  "_gallery_event_legacy_id(jsonb,boolean)": 'NOBODY',
+  "_gallery_veil_kinds()": 'NOBODY',
+  "_gallery_veil_fields(jsonb,jsonb,jsonb,boolean)": 'NOBODY',
+  "_gallery_veil_drawn(jsonb,jsonb,jsonb,jsonb)": 'NOBODY',
+  "_gallery_veil_one_rule(jsonb,jsonb,jsonb)": 'NOBODY',
+  "_gallery_veil_one_rule_at(jsonb,jsonb,jsonb)": 'NOBODY',
   "_gallery_dm_full_json(jsonb)": 'ANYONE',
   "_gallery_map_backdrop(jsonb)": 'ANYONE',
   "_gallery_npc_key(jsonb)": 'ANYONE',
   "_gallery_only_match(jsonb,text,jsonb)": 'NOBODY',
   "_gallery_public_member_overrides(jsonb,boolean)": 'NOBODY',
   "_gallery_public_tile_rows()": 'NOBODY',
-  "_gallery_sanitize_public_json(jsonb,text[])": 'KEPT_OPEN',
+  "_gallery_sanitize_public_json(jsonb,text[])": 'NOBODY',
+  "_gallery_visible_length(text)": 'NOBODY',
   "_gallery_world_snapshot_is_safe(jsonb)": 'USER',
   "_gc_dim_sql(text)": 'NOBODY',
+  "_gone_houses(settlements)": 'NOBODY', // 225 ((5), EDIT MODE 16)
   "_guard_server_owned_columns()": 'TRIGGER',
+  "_hideable_house(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_house_runs(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_import_campaign_members(jsonb)": 'NOBODY',
   "_import_campaign_shape(jsonb)": 'NOBODY',
   "_import_patch_campaign_members(jsonb,uuid,boolean,timestamp with time zone)": 'NOBODY',
   "_log_founder_transfer_event(uuid,text,text,jsonb)": 'SERVER',
   "_make_public_slug()": 'ANYONE',
   "_make_unlisted_slug()": 'ANYONE',
+  "_name_order_key(text)": 'NOBODY', // 225 (F2-B, EDIT MODE 11)
+  "_page_fold(text)": 'NOBODY', // 225 (the chronicle widened, EDIT MODE 14)
+  "_page_house_forms(jsonb)": 'NOBODY', // 225 ((B), EDIT MODE 15)
   "_party_link_served(settlements)": 'NOBODY',
   "_party_live_base(settlements)": 'NOBODY',
   "_party_live_stamp()": 'TRIGGER',
   "_party_live_within_bounds(jsonb)": 'NOBODY',
   "_payment_refund_recovery_cron_should_dispatch(jsonb)": 'SERVER',
+  "_people_by_key(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_people_kept(jsonb,jsonb,jsonb,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_pricing_cron_should_dispatch(jsonb,timestamp with time zone)": 'SERVER',
   "_require_operational_service_role()": 'SERVER',
   "_retention_warning_cron_should_dispatch(jsonb,timestamp with time zone)": 'SERVER',
+  "_reveals_off(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_reviewed_supply_chain_archive_graph_valid(jsonb)": 'NOBODY',
   "_reviewed_supply_chain_archive_remap_data(jsonb,jsonb)": 'NOBODY',
   "_reviewed_supply_chain_content_hash(jsonb)": 'NOBODY',
@@ -142,12 +243,27 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reviewed_supply_chain_record_valid(jsonb)": 'NOBODY',
   "_reviewed_supply_chain_text_array_valid(jsonb,integer)": 'NOBODY',
   "_reviewed_supply_chain_text_valid(jsonb,integer,boolean)": 'NOBODY',
+  "_runs_pattern(text,text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_saved_maps_world_snapshot_guard()": 'TRIGGER',
   "_seat_buyback_cents()": 'SERVER',
   "_seat_holder_last_active(uuid)": 'SERVER',
   "_seat_stewardship_dial(text,integer)": 'SERVER',
+  "_secret_shown_keys(jsonb,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_secrets_by_eye(jsonb,jsonb,settlements,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_settlement_is_public(uuid)": 'ANYONE',
+  "_settlement_link_namespace()": 'TRIGGER',
+  "_settlement_takedown_guard()": 'TRIGGER',
+  "_shared_overrides(jsonb,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_shared_row(settlements,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_shared_veil_frozen(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_shared_veil_now(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_surveyor_byok_secret()": 'NOBODY',
   "_trunc_unit(text)": 'NOBODY',
+  "_veil_address_ok(text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_veil_clamp(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_veil_read(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_veil_write(jsonb,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_without_frozen_page(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "account_is_active(uuid)": 'USER',
   "acknowledge_operational_obligation(text,text,uuid,text,boolean)": 'SERVER',
   "add_gallery_comment(uuid,text)": 'USER',
@@ -216,6 +332,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "cleanup_recovery_rate_limits(integer)": 'SERVER',
   "cleanup_token_buckets(integer)": 'SERVER',
   "cleanup_user_action_rate_limits(integer)": 'SERVER',
+  "clear_gallery_comment_notice(uuid)": 'USER',
   "clear_recovery_lockout(uuid)": 'SERVER',
   "clear_recovery_lockout_by_email(text)": 'SERVER',
   "compare_and_swap_campaign_content_binding(uuid,text,text,uuid,text,jsonb,jsonb)": 'USER',
@@ -261,14 +378,18 @@ export const FUNCTION_CLASSES = Object.freeze({
   "get_credit_balance(uuid)": 'USER',
   "get_gallery_dossier(text)": 'ANYONE',
   "get_gallery_map(text)": 'ANYONE',
+  "get_gallery_comment_votes(uuid)": 'ANYONE',
   "get_gallery_reaction_state(uuid)": 'ANYONE',
+  "get_gallery_summaries(text[])": 'ANYONE',
   "get_gallery_vote_state(uuid)": 'ANYONE',
   "get_my_email_preferences()": 'USER',
+  "get_my_gallery_comment_notice_unread_count()": 'USER',
   "get_my_operator_message(uuid)": 'USER',
   "get_my_operator_service_export()": 'USER',
   "get_my_operator_unread_count()": 'USER',
   "get_my_security_question_ids()": 'USER',
   "get_or_mint_unsubscribe_token(uuid)": 'SERVER',
+  "get_private_link_target(text)": 'ANYONE',
   "get_unlisted_dossier(text)": 'ANYONE',
   "get_unlisted_dossier_version(text)": 'ANYONE',
   "get_unlisted_map(text)": 'ANYONE',
@@ -301,11 +422,16 @@ export const FUNCTION_CLASSES = Object.freeze({
   "list_featured_dossiers()": 'ANYONE',
   "list_featured_maps()": 'ANYONE',
   "list_founder_seats_public()": 'ANYONE',
+  "list_gallery_comment_mention_names(uuid)": 'USER',
+  "list_gallery_comment_replies(uuid,timestamp with time zone,uuid)": 'ANYONE',
   "list_gallery_comments(uuid)": 'ANYONE',
+  "list_gallery_comments(uuid,text,integer,timestamp with time zone,uuid)": 'ANYONE',
   "list_gallery_dossiers(integer,integer,text,text,jsonb,boolean)": 'ANYONE',
+  "list_gallery_from_maker(text,bigint,timestamp with time zone,uuid)": 'ANYONE', // 224: "From the maker", paged (signed at 11:34 (2)(e))
   "list_gallery_maps(integer,integer,text,text,jsonb)": 'ANYONE',
   "list_gallery_more_by_creator(text,integer)": 'ANYONE',
   "list_gallery_reports(text,integer)": 'USER',
+  "list_my_gallery_comment_notices(integer)": 'USER',
   "list_my_gallery_dossiers()": 'USER',
   "list_my_operator_messages(integer,timestamp with time zone,uuid)": 'USER',
   "list_my_tickets()": 'USER',
@@ -319,6 +445,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "load_sim_metrics(jsonb)": 'SERVER',
   "mark_account_deletion_auth_revoked(uuid,uuid)": 'SERVER',
   "mark_application_command_reconcile(uuid,text,text,text)": 'NOBODY',
+  "mark_gallery_comment_notice_read(uuid)": 'USER',
   "mark_low_balance_notified(uuid,text)": 'SERVER',
   "mark_operator_message_read(uuid)": 'USER',
   "market_k_min_campaigns()": 'SERVER',
@@ -334,7 +461,9 @@ export const FUNCTION_CLASSES = Object.freeze({
   "page_operator_message_recipients(uuid,uuid,timestamp with time zone,uuid,integer)": 'SERVER',
   "persist_world_pulse_advance(uuid,jsonb,jsonb,bigint)": 'USER',
   "pick_recovery_question(text)": 'SERVER',
+  "pin_gallery_comment(uuid)": 'USER',
   "post_ticket_reply(uuid,uuid,text,text)": 'SERVER',
+  "preview_shared_page(uuid,text)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "process_account_deletions(uuid,integer,integer)": 'SERVER',
   "profile_has_premium_access(uuid)": 'ANYONE',
   "prune_client_error_events()": 'NOBODY',
@@ -363,6 +492,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "release_payment_refund_obligation_lease(text,uuid,text,integer)": 'SERVER',
   "release_stripe_webhook_event(text,uuid)": 'SERVER',
   "renew_operator_message_delivery_job_lease(uuid,uuid,integer)": 'SERVER',
+  "reply_gallery_comment(uuid,text)": 'USER',
   "report_ai_usage(date,date)": 'SERVER',
   "report_application_command_health(integer)": 'SERVER',
   "report_channel_funnel(date,date)": 'SERVER',
@@ -416,6 +546,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "run_payment_refund_recovery()": 'SERVER',
   "run_pricing_resync_nightly()": 'SERVER',
   "run_retention_warning_nightly()": 'SERVER',
+  "save_dossier_part(uuid,text,jsonb)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "service_adjust_credits(uuid,uuid,integer,text)": 'SERVER',
   "service_set_credits(uuid,uuid,integer,text)": 'SERVER',
   "service_update_profile_metadata(uuid,uuid,jsonb,text)": 'SERVER',
@@ -424,6 +555,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "set_account_disabled(uuid,uuid,boolean,text)": 'SERVER',
   "set_auto_reload_settings(boolean,integer,integer,integer)": 'USER',
   "set_curated(uuid,boolean,integer)": 'USER',
+  "set_dossier_eye(uuid,text,boolean)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "set_featured(uuid,boolean,integer)": 'USER',
   "set_featured_map(uuid,boolean,integer)": 'USER',
   "set_founder_credit_listed(boolean)": 'USER',
@@ -435,7 +567,9 @@ export const FUNCTION_CLASSES = Object.freeze({
   "set_ticket_status(uuid,uuid,text,text)": 'SERVER',
   "share_map_unlisted(uuid)": 'ANYONE',
   "share_settlement_unlisted(uuid)": 'ANYONE',
+  "shared_page_status(uuid)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "spend_credits(text,text,text)": 'USER',
+  "stop_sharing_settlement(uuid)": 'USER',
   "support_ticket_assign_number()": 'TRIGGER',
   "support_ticket_touch()": 'TRIGGER',
   "surveyor_byok_clear(text)": 'USER',
@@ -454,6 +588,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "sync_profile_email()": 'TRIGGER',
   "system_clawback_credits(text,text)": 'SERVER',
   "system_grant_credits(uuid,integer,text,jsonb,timestamp with time zone)": 'SERVER',
+  "toggle_gallery_comment_vote(uuid)": 'USER',
   "toggle_gallery_reaction(uuid,text)": 'USER',
   "toggle_gallery_vote(uuid)": 'USER',
   "touch_custom_content_updated_at()": 'TRIGGER',
@@ -465,12 +600,14 @@ export const FUNCTION_CLASSES = Object.freeze({
   "transfer_case_open(smallint,uuid,text,text)": 'SERVER',
   "transfer_case_regress_awaiting_payment(text)": 'SERVER',
   "transfer_case_reverse(uuid,text)": 'SERVER',
+  "unpin_gallery_comment(uuid)": 'USER',
   "unpublish_map(uuid)": 'USER',
   "unpublish_settlement(uuid)": 'ANYONE',
   "unsubscribe_via_token(uuid,text)": 'SERVER',
   "update_display_name(text)": 'ANYONE',
   "update_external_name(text)": 'ANYONE',
   "update_profile_names(text,text,text)": 'ANYONE',
+  "update_shared_page(uuid)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "update_updated_at()": 'TRIGGER',
   "validate_redeem_code(text)": 'USER',
   "verify_buyback_challenge(uuid,text)": 'SERVER',

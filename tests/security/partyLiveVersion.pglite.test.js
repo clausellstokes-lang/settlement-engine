@@ -118,9 +118,13 @@ async function boot(through) {
 
 it('PRESENCE: 215 exists, re-states get_unlisted_dossier and creates the version read', () => {
   expect(M215, '215 on disk').toBeTruthy();
-  expect(lastDefiner('get_unlisted_dossier')).toBe(M215);
+  // RE-AIMED (EDIT MODE 2, the chair's word of 05:36 UTC on 2026-12-17): 225 re-states the players' read to serve the copy
+  // the maker's press took (was: 215 for get_unlisted_dossier, 217 for _party_link_served); the version read stays 215's
+  const M225 = files.find((f) => f.startsWith('225_'));
+  expect(lastDefiner('get_unlisted_dossier')).toBe(M225);
   expect(lastDefiner('get_unlisted_dossier_version')).toBe(M215);
-  expect(lastDefiner('_party_link_served')).toBe(M215);
+  // SERVER-VEIL 13 (217, (11)): 217 re-stated the served object's overrides line; 225 re-states it through the copy
+  expect(lastDefiner('_party_link_served')).toBe(M225);
 });
 
 describe('215 on the whole chain', () => {
@@ -373,6 +377,12 @@ describe("215: the comparison's bounds, on what the link would serve", () => {
   const SLUG_B = 'bounded-link';
   const version = async () => { await db.exec('set role anon'); try { return (await q('select public.get_unlisted_dossier_version($1) as v', [SLUG_B]))[0].v; } finally { await db.exec('reset role'); } };
   const served = async () => { await db.exec('set role anon'); try { return (await q('select public.get_unlisted_dossier($1) as d', [SLUG_B]))[0].d; } finally { await db.exec('reset role'); } };
+  // 225 (EDIT MODE 2, the chair's word of 05:36 UTC on 2026-12-17): a save reaches the link at the maker's press
+  const press = async () => {
+    const [{ id }] = await q('select id from public.settlements where unlisted_slug = $1', [SLUG_B]);
+    await db.exec(`set test.uid = '${OWNER}'`); await db.exec('set role authenticated');
+    try { await q('select public.update_shared_page($1)', [id]); } finally { await db.exec('reset role'); await db.exec("set test.uid = ''"); }
+  };
   const setData = (d) => q('update public.settlements set data = $1::jsonb where unlisted_slug = $2', [JSON.stringify(d), SLUG_B]);
   const setNarration = (n, shared) => q('update public.settlements set ai_data = $1::jsonb, gallery_share_narrated = $2 where unlisted_slug = $3',
     [JSON.stringify(n ? { aiSettlement: n } : null), shared, SLUG_B]);
@@ -426,7 +436,8 @@ describe("215: the comparison's bounds, on what the link would serve", () => {
       const v2 = await version();
       await setData(await over('Ana Over, Moved'));
       expect(await version(), 'just over: the stamp stays').toBe(v2);
-      expect((await served()).dossier.npcs[0].name, 'a reload serves the change').toBe('Ana Over, Moved');
+      await press(); // RE-AIMED (225): a press, then a reload, serves the change
+      expect((await served()).dossier.npcs[0].name, 'a press, then a reload, serves the change').toBe('Ana Over, Moved');
     } finally {
       await setData(TOWN);
     }
@@ -470,6 +481,7 @@ describe("215: the comparison's bounds, on what the link would serve", () => {
       const v0 = await version();
       await setNarration(named(narration, 'Ana Narrated Moved'), true);
       expect(await version()).toBe(v0);
+      await press(); // RE-AIMED (225): a press, then a reload, serves the change
       expect((await served()).dossier.npcs[0].name).toBe('Ana Narrated Moved');
     } finally { await setNarration(null, false); await setData(TOWN); }
   });

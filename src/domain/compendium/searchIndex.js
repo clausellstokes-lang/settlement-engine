@@ -25,6 +25,8 @@
 import { COMPENDIUM_DATA as CD } from './generated/compendiumData.generated.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
+import { shownOperations } from '../../lib/underDevelopmentOperations.js';
+import { compendiumOperationsShown } from '../../lib/compendiumOperationsGate.js';
 
 /** The reader's word for a size, keyed by the tier token (P38). @type {Readonly<Record<string, string>>} */
 const TIER_WORD = SIZE_LABEL;
@@ -80,7 +82,7 @@ const TIER_KW = {
 const TIER_ENTRIES = CD.tiers.map((t) => ({
   // The anchor is the tier's own row (P19, 2026-12-06), never the section's head.
   // The address keeps the artifact's label (tier-thorp); the reader sees SIZE_LABEL (P38).
-  id: `tier-${slug(t.label)}`, term: TIER_WORD[t.id] || t.label, category: 'Tier', tab: 'tiers', anchor: `tier-${t.id}`,
+  id: `tier-${slug(t.label)}`, term: TIER_WORD[t.id] || t.label, category: 'Size', tab: 'tiers', anchor: `tier-${t.id}`,
   // The top tier is open (X-46 car 1b): '15000+', never the roll body's edge as a ceiling.
   keywords: `${TIER_KW[t.id] || ''} ${t.id === 'metropolis' ? `${t.min}+` : `${t.min}-${t.max}`}`,
 }));
@@ -93,18 +95,18 @@ const ROUTE_ENTRIES = [
   ['Mountain Pass', 'chokepoint toll garrison'],
   ['Isolated', 'no trade route subsistence secrets'],
 ].map(([term, kw]) => ({
-  id: `route-${slug(term)}`, term, category: 'Trade Route', tab: 'tiers', anchor: 'trade-routes', keywords: kw,
+  id: `route-${slug(term)}`, term, category: 'Trade route', tab: 'tiers', anchor: 'trade-routes', keywords: kw,
 }));
 
 // The engine's canonical monster-threat vocabulary is heartland/frontier/plagued
-// (config display names Safe Heartland / Active Frontier / Embattled Region). The old
+// (config display names Safe heartland / Active frontier / Embattled region). The old
 // 'Safe'/'Dangerous' were phantom rungs; keep them only as search keywords.
 const THREAT_ENTRIES = [
-  ['Safe Heartland', 'heartland safe monsters rumor civilian institutions'],
-  ['Active Frontier', 'frontier active managed threat walls garrison patrols'],
-  ['Embattled Region', 'plagued embattled dangerous monster plague crisis siege-like militia war'],
+  ['Safe heartland', 'heartland safe monsters rumor civilian institutions'],
+  ['Active frontier', 'frontier active managed threat walls garrison patrols'],
+  ['Embattled region', 'plagued embattled dangerous monster plague crisis siege-like militia war'],
 ].map(([term, kw]) => ({
-  id: `threat-${slug(term)}`, term, category: 'Monster Threat', tab: 'tiers', anchor: 'threat', keywords: kw,
+  id: `threat-${slug(term)}`, term, category: 'Monster threat', tab: 'tiers', anchor: 'threat', keywords: kw,
 }));
 
 const ECONOMY_ENTRIES = [
@@ -124,7 +126,7 @@ const ARCANE_ENTRIES = [
   ['Religion & Governance', 'theocracy religious fraud church'],
   ['Magic & Faith Unified', 'mage theocracy arcane clergy governs'],
 ].map(([term, kw]) => ({
-  id: `arcane-${slug(term)}`, term, category: 'Magic & Religion', tab: 'arcane', anchor: 'magic', keywords: kw,
+  id: `arcane-${slug(term)}`, term, category: 'Magic and religion', tab: 'arcane', anchor: 'magic', keywords: kw,
 }));
 
 const STRESS_ENTRIES = [
@@ -142,7 +144,7 @@ const CROSS_SETTLEMENT_ENTRIES = [
   ['Bidirectional Cascade', 'rename npc faction power propagates linked partner'],
   ['Delink Cleanup', 'removing link removes contacts conflicts'],
 ].map(([term, kw]) => ({
-  id: `xset-${slug(term)}`, term, category: 'Neighbour System', tab: 'neighbour', anchor: 'neighbours', keywords: kw,
+  id: `xset-${slug(term)}`, term, category: 'Neighbours', tab: 'neighbour', anchor: 'neighbours', keywords: kw,
 }));
 
 // The Living World tab (aboutLiving.systems) — the premium living-simulation systems
@@ -156,7 +158,7 @@ const LIVING_ENTRIES = [
   ['The Living Pantheon', 'deity contest converts seats cult major faith rises alignment corruption'],
   ['The Chronicle', 'history pulse record scrubbable what happened self-writing'],
 ].map(([term, kw]) => ({
-  id: `living-${slug(term)}`, term, category: 'Living World', tab: 'living', anchor: 'living-world', keywords: kw,
+  id: `living-${slug(term)}`, term, category: 'Living world', tab: 'living', anchor: 'living-world', keywords: kw,
 }));
 
 // ── Derived entries from the shared arrays (zero-drift) ────────────────────
@@ -173,7 +175,7 @@ const ARCHETYPE_ENTRIES = CD.archetypes.entries.map((a) => ({
 const REL_ENTRIES = CD.relationships.entries.map((r) => ({
   id: `rel-${slug(r.id)}`,
   term: r.label,
-  category: 'Neighbour Relationship',
+  category: 'Relationship',
   tab: 'neighbour',
   anchor: 'neighbours',
   keywords: r.effect,
@@ -187,7 +189,10 @@ const REL_ENTRIES = CD.relationships.entries.map((r) => ({
 // The operation entry's display term is the authored, human label; the raw
 // camelCase opType stays searchable via keywords, and the anchor keeps the
 // op-<slug(opType)> form so existing deep-links survive.
-const OPERATION_ENTRIES = CD.operations.entries.map((o) => ({
+// A shut door's operations are not found (N-122 point 5 (b)); they come back with the door.
+// While the Compendium's Operations section is hidden (lib/compendiumOperationsGate.js compendiumOperationsShown; CURES AFTER 16, item (32))
+// no operation is a search hit or an entry page.
+const OPERATION_ENTRIES = (compendiumOperationsShown() ? shownOperations(CD.operations.entries) : []).map((o) => ({
   id: `op-${slug(o.opType)}`,
   term: o.label,
   category: 'Operation',
@@ -199,7 +204,7 @@ const OPERATION_ENTRIES = CD.operations.entries.map((o) => ({
 const SYSTEM_ENTRIES = CD.systems.map((s) => ({
   id: `system-${slug(s.id)}`,
   term: s.label,
-  category: 'Living World System',
+  category: 'System',
   tab: 'living',
   anchor: `system-${slug(s.id)}`,
   keywords: `${s.flag} ${s.dormant ? 'dormant' : s.presets.join(' ')} simulation`,

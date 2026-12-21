@@ -160,6 +160,7 @@ export default function RegionalImpactInbox({ saveId, onApplied }) {
                   <div style={{ display: 'flex', gap: 4, flexShrink: 0 }}>
                     <IconButton
                       glyph="✓"
+                      word={available ? undefined : 'Delayed'}
                       label={available
                         ? 'Apply regional impact'
                         : delayTicks > 0

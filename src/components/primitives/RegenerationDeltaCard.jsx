@@ -29,26 +29,33 @@
 
 import { useState } from 'react';
 import { causalBandWord } from '../../domain/causalState.js';
-import { FS, swatch } from '../theme.js';
+import { FS } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { HAND_LABEL, handLines } from '../../domain/editKit/regenerationReportLines.js';
 
+// THE NEW LOOK (LOOK PANELS 5, unit 1): the card is drawn as the kit draws a group of entries, on the paper: its head a
+// label, each section a group label (the kit's `.lk-group`: small capitals in the rubric), each change a line ruled off
+// from the next by the root's hairline (the entry's name in the deepest ink, its particulars in the secondary ink), the
+// broken dependencies a rubric label in the run of words; no fill, no edge box, no corner, no shadow, no icon, and every
+// ink read from the root (`organicVars.css`, which the first paint loads). The section's old hue per kind leaves with the
+// boxes; the dismiss glyph, the control's only face, prints the control's spoken name. Every word, count, control and
+// attribute kept. Pinned in tests/components/lookPanelsRegenerationCard.test.jsx.
 const COLORS = Object.freeze({
-  bg:        '#fffbf5',
-  border:    '#d2bd96',
-  headerBg:  swatch['#FAF8F4'],
-  ink:       '#1c1409',
-  muted:     '#9c8068',
-  gold:      '#a0762a',
-  direct:    '#2a3a7a',   // navy — direct effects
-  ripple:    '#5a2a8a',   // violet — ripple effects
-  capacity:  '#1a5a28',   // green — capacity
-  daily:     '#7a4f0f',   // amber — daily life
-  canon:     '#1a4a20',   // forest — preserved canon
-  hook:      '#a0762a',   // gold — opportunities
-  risk:      '#8b1a1a',   // red — risks
-  broken:    swatch['#FAF8F4'],
-  brokenBdr: 'rgba(196,128,60,0.4)',
+  hairline:  'var(--oc-ink-hairline)',
+  ink:       'var(--oc-ink-deepest)',
+  body:      'var(--oc-ink-body)',
+  muted:     'var(--oc-ink-secondary)',
+  verb:      'var(--oc-ink-strong)',
+  label:     'var(--oc-rubric)',
+});
+const RULE = `1px solid ${COLORS.hairline}`;
+/** The kit's verb, on a button: no ground, no edge; the strong ink, underlined. */
+const VERB = Object.freeze({
+  background: 'none', border: 0, cursor: 'pointer',
+  fontWeight: 700, color: COLORS.verb,
+  textDecoration: 'underline', textUnderlineOffset: 3,
+  whiteSpace: 'nowrap',
 });
 
 function countItems(delta) {
@@ -61,7 +68,8 @@ function countItems(delta) {
     (delta.preservedCanon?.length || 0) +
     (delta.newEntities?.length || 0) +
     (delta.removedEntities?.length || 0) +
-    (delta.brokenDependencies?.length || 0)
+    (delta.brokenDependencies?.length || 0) +
+    handLines(delta.hand).length
   );
 }
 
@@ -89,8 +97,7 @@ export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What change
       aria-label="Regeneration delta summary"
       style={{
         margin: '8px 18px',
-        background: COLORS.bg,
-        border: `1px solid ${COLORS.border}`,
+        borderBottom: RULE,
         overflow: 'hidden',
         fontFamily: 'Nunito, sans-serif',
       }}
@@ -98,13 +105,12 @@ export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What change
       <header
         style={{
           display: 'flex', alignItems: 'center', gap: 8,
-          padding: '7px 12px',
-          background: COLORS.headerBg,
-          borderBottom: collapsed ? 'none' : `1px solid ${COLORS.border}`,
+          padding: '7px 0',
+          borderBottom: collapsed ? 'none' : RULE,
         }}
       >
         <span style={{
-          fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, color: COLORS.gold,
+          fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, color: COLORS.label,
           textTransform: 'uppercase', letterSpacing: '0.06em',
         }}>
           {heading}
@@ -117,8 +123,8 @@ export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What change
           onClick={() => setCollapsed(c => !c)}
           aria-expanded={!collapsed}
           style={{
-            background: 'none', border: 'none', cursor: 'pointer',
-            fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: COLORS.muted,
+            ...VERB,
+            fontSize: chromeFontSize(FS.xxs, mobile),
             padding: '2px 6px',
           }}
         >
@@ -131,26 +137,24 @@ export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What change
             aria-label="Dismiss"
             title="Dismiss this delta summary. Run another regenerate to recompute."
             style={{
-              background: 'none', border: `1px solid ${COLORS.border}`,
-              cursor: 'pointer',
-              fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: COLORS.muted,
-              padding: '2px 7px',
+              ...VERB,
+              fontSize: chromeFontSize(FS.xxs, mobile),
+              padding: '2px 6px',
             }}
           >
-            ✕
+            Dismiss
           </button>
         )}
       </header>
 
       {!collapsed && (
-        <div id="regen-delta-body" style={{ padding: '8px 12px 10px' }}>
+        <div id="regen-delta-body" style={{ padding: '8px 0 10px' }}>
           {/* Broken dependencies — warn loudly */}
           <BrokenDependenciesRow items={delta.brokenDependencies} removed={delta.removedEntities} />
 
           {/* The seven sections */}
           <Section title="Direct effects"
             items={delta.directEffects}
-            color={COLORS.direct}
             describe={d => d.label || d.field}
             detail={d => formatBandChange(d.before, d.after)}
           />
@@ -165,7 +169,6 @@ export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What change
               vocabulary and stays raw. */}
           <Section title="Ripple effects"
             items={delta.rippleEffects}
-            color={COLORS.ripple}
             describe={d => d.variable || d.label}
             detail={d => formatBandChange(
               rippleWord(d, d.bandBefore ?? d.beforeBand),
@@ -174,19 +177,16 @@ export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What change
           />
           <Section title="Capacity shifts"
             items={delta.capacityShifts}
-            color={COLORS.capacity}
             describe={d => d.capacity || d.label}
             detail={d => formatBandChange(d.before?.band ?? d.beforeBand, d.after?.band ?? d.afterBand)}
           />
           <Section title="Daily-life shifts"
             items={delta.dailyLifeShifts}
-            color={COLORS.daily}
             describe={d => d.slot}
             detail={d => d.summary || `${d.beforeKey || ''} → ${d.afterKey || ''}`}
           />
           <Section title="Preserved canon"
             items={delta.preservedCanon}
-            color={COLORS.canon}
             describe={d => `${d.type}: ${d.label}`}
             detail={() => 'kept across the rerun'}
           />
@@ -198,7 +198,6 @@ export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What change
                 ? delta.newOpportunities
                 : delta.newEntities?.filter(e => e.type === 'hook')
             }
-            color={COLORS.hook}
             describe={d => `${d.type}: ${d.label}`}
             detail={() => 'introduced by the change'}
           />
@@ -208,7 +207,6 @@ export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What change
                 ? delta.newRisks
                 : delta.newEntities?.filter(e => ['threat', 'condition', 'clock'].includes(e.type))
             }
-            color={COLORS.risk}
             describe={d => `${d.type}: ${d.label}`}
             detail={() => 'introduced by the change'}
           />
@@ -227,22 +225,28 @@ export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What change
               lengths to `countItems` (and a part to `summarizeCounts`). */}
           <Section title="The DM's fields"
             items={delta.dmFields?.roots}
-            color={COLORS.gold}
             describe={dmFieldLabel}
             detail={d => formatBandChange(d.engineValue, d.dmValue)}
           />
           <Section title="World facts the DM set"
             items={delta.dmFields?.worldFacts}
-            color={COLORS.direct}
             describe={d => d.configKey}
             detail={d => formatBandChange(d.engineValue, d.dmValue)}
+          />
+
+          {/* K6.1 point 3 (EDIT KIT 3): what the maker's hides and words stand on now, one line a thing, shown only where a
+              list holds a thing; its lines HELD FOR THE OWNER (the chair's ruling of 23:49 UTC on 2026-12-18) */}
+          <Section title={HAND_LABEL}
+            items={handLines(delta.hand)}
+            describe={line => line}
+            detail={() => ''}
           />
 
           {/* Summary lines from the derivation, if any */}
           {Array.isArray(delta.summary) && delta.summary.length > 0 && (
             <div style={{
               marginTop: 6, paddingTop: 6,
-              borderTop: `1px dashed ${COLORS.border}`,
+              borderTop: RULE,
               fontSize: proseFontSize(FS.xs, mobile), color: COLORS.muted, lineHeight: 1.5,
             }}>
               {delta.summary.map((line, i) => (
@@ -256,7 +260,7 @@ export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What change
   );
 }
 
-function Section({ title, items, color, describe, detail }) {
+function Section({ title, items, describe, detail }) {
   const mobile = useIsMobile();
   if (!Array.isArray(items) || items.length === 0) return null;
   return (
@@ -264,22 +268,20 @@ function Section({ title, items, color, describe, detail }) {
       <h4 style={{
         margin: '4px 0',
         fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, letterSpacing: '0.05em',
-        textTransform: 'uppercase', color,
+        textTransform: 'uppercase', color: COLORS.label,
       }}>
         {title} ({items.length})
       </h4>
       <ul style={{
         listStyle: 'none', margin: 0, padding: 0,
-        background: swatch['#FAF6EE'],
-        border: `1px solid ${COLORS.border}`,
       }}>
         {items.map((item, idx) => (
           <li
             key={`${title}-${idx}`}
             style={{
               display: 'flex', alignItems: 'baseline', gap: 8,
-              padding: '4px 8px',
-              borderBottom: idx === items.length - 1 ? 'none' : `1px solid ${COLORS.border}`,
+              padding: '4px 0',
+              borderBottom: idx === items.length - 1 ? 'none' : RULE,
             }}
           >
             <span style={{ flex: 1, fontSize: chromeFontSize(FS['11.5'], mobile), color: COLORS.ink, fontWeight: 600 }}>
@@ -332,13 +334,11 @@ function BrokenDependenciesRow({ items, removed }) {
       role="alert"
       style={{
         marginBottom: 8,
-        padding: '6px 9px',
-        background: COLORS.broken,
-        border: `1px solid ${COLORS.brokenBdr}`,
-        fontSize: proseFontSize(FS.xs, mobile), color: swatch['#7A4F0F'], lineHeight: 1.5,
+        padding: '4px 0',
+        fontSize: proseFontSize(FS.xs, mobile), color: COLORS.body, lineHeight: 1.5,
       }}
     >
-      <strong>Broken dependencies:</strong> {items.map((id) => brokenDependencyName(id, removed)).join(' · ')}
+      <strong style={{ color: COLORS.label }}>Broken dependencies:</strong> {items.map((id) => brokenDependencyName(id, removed)).join(' · ')}
     </div>
   );
 }

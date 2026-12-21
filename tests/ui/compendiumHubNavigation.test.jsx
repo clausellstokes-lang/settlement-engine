@@ -12,11 +12,22 @@
  * landing. H5 — the old ?tab= / ?mode=custom / #anchor addresses are REPLACED by their
  * section pages; the global search and the A–Z index open section pages (pushed).
  */
-import { describe, it, expect, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
+// RE-AIMED (CURES AFTER 16, item (32)): the Compendium's Operations section is hidden as the build stands
+// (lib/compendiumOperationsGate.js compendiumOperationsShown; its HIDDEN branch is held by tests/ui/compendiumOperationsHidden.test.jsx).
+// This file reads the section drawn: the build's switch is set on before the modules load (the search index is built at
+// load), and again before each case where the file clears its stubs; every assertion is as it was.
+vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
 import { render, cleanup, act, fireEvent } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+// THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
+// button and page"): this file holds the Compendium as it is drawn when the build shows that page, its assertions as they
+// were; the hidden branch is held by tests/ui/compendiumCustomHidden.test.jsx.
+beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
+afterEach(() => { vi.unstubAllEnvs(); });
 
 const storeState = {
   getCustomContentCount: () => 0,
@@ -56,7 +67,7 @@ async function mountHost(path) {
   return render(<Host />);
 }
 const grid = (c) => c.querySelector('nav[aria-label="Compendium sections"]');
-const backButton = (c) => [...c.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Back');
+const backButton = (c) => [...c.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Back to the Compendium');
 
 describe('H2 — a box opens its section page, pushed; Back returns', () => {
   it('clicking the Institutions box pushes /compendium/institutions, and Back pushes /compendium', async () => {

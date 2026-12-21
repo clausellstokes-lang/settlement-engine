@@ -642,6 +642,27 @@ export function secretLeadOf(p) {
 }
 
 /**
+ * The line under a person's name: their office, then why they are voiced. ONE home for the three renderers
+ * (components/TonightSheet.jsx, pdf/sections/TonightAtTheTable.jsx, foundry/journalPages.js). ONE WORD FOR ONE THING
+ * (the nineteenth chair's N-136 point 2 (a), the first screens' reader's row 23): where the second word only says the
+ * person's role again it is not printed. "Senior cleric" says why a cleric is voiced; it is dropped only where the
+ * office itself already names a senior cleric ("the senior priest", "High Priestess", "Archbishop"), and kept beside
+ * any other office ("Priest", "temple scribe"), where it says more.
+ * @param {{ role?: string, why?: string, castLabel?: string }} p @returns {string}
+ */
+export function personTagOf(p) {
+  const why = { seat: TONIGHT_COPY.seat, secret: TONIGHT_COPY.secret, cleric: TONIGHT_COPY.cleric };
+  const second = p.castLabel || (p.why === 'cleric' && namesSeniorCleric(p.role) ? '' : /** @type {Record<string, string>} */ (why)[p.why ?? '']);
+  return [p.role, second].filter(Boolean).join(' · ');
+}
+
+/** Does an office already say "senior cleric": a word of rank beside a word of the clergy, or an arch- office? */
+function namesSeniorCleric(/** @type {string | undefined} */ role) {
+  const r = String(role || '');
+  return /\barch(bishop|priest|priestess|deacon|abbot|abbess|mandrite)/i.test(r) || (/\b(senior|high|head|chief)\b/i.test(r) && /(priest|cleric|clergy|abbot|abbess|bishop|prelate|vicar|monk|nun)/i.test(r));
+}
+
+/**
  * ONE WANT, ONE HOME (X-50, F2 REPEAT-ONCE): two people on the sheet can carry the same want
  * (two NPCs given one structural goal, npcStructure.js). The first prints it; a later one names
  * the first instead of repeating the sentence. A secret line is never folded.

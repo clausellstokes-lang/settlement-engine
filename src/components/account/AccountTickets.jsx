@@ -23,14 +23,13 @@ import Pill from '../primitives/Pill.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import {
   GOLD_TXT, INK, SECOND, BODY, BORDER, BORDER2, CARD_HDR, RED, sans, FS, SP, swatch } from '../theme.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
 const CATEGORIES = ['general', 'billing', 'bug', 'account', 'gallery', 'feature', 'other'];
 const PRIORITIES = ['low', 'normal', 'high', 'urgent'];
 
 const STATUS_LABEL = {
   new: 'New', triage: 'Triage', assigned: 'Assigned', in_progress: 'In progress',
-  waiting_on_user: 'Awaiting your reply', resolved: 'Resolved', closed: 'Closed',
+  waiting_on_user: 'Waiting for your reply', resolved: 'Resolved', closed: 'Closed',
   reopened: 'Reopened',
 };
 
@@ -40,7 +39,7 @@ async function callAccount(body) {
   // this every create/open/reply path would deref supabase.functions and surface
   // a raw "Cannot read properties of null" in the error banner. loadTickets
   // already short-circuits on !supabase; this covers the write paths too.
-  if (!supabase) throw new Error('Support tickets are unavailable in this environment.');
+  if (!supabase) throw new Error('Support tickets cannot be opened here.');
   const { data, error } = await supabase.functions.invoke('account-actions', { body });
   if (error) throw error;
   if (data?.error) throw new Error(data.error);
@@ -68,7 +67,6 @@ export default function AccountTickets({ operatorMessage = null }) {
   // Mobile reflow: stack the two-up category/priority row, let the ticket reply
   // box pin its Send button below the textarea, and wrap long ticket subjects
   // instead of truncating them. All guarded so desktop renders byte-identical.
-  const mobile = useIsMobile();
   const isMobile = useIsMobile();
   const [view, setView] = useState('list');   // 'list' | 'create' | 'thread'
   const [tickets, setTickets] = useState([]);
@@ -98,7 +96,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       const data = await callAccount({ action: 'list_my_tickets' });
       setTickets(Array.isArray(data?.tickets) ? data.tickets : []);
     } catch (e) {
-      setError(e?.message || 'Your tickets did not load. Press Refresh.');
+      setError(e?.message || 'Your tickets did not load.');
     } finally {
       setLoading(false);
     }
@@ -181,21 +179,22 @@ export default function AccountTickets({ operatorMessage = null }) {
   const inputStyle = {
     width: '100%', padding: `${SP.sm + 2}px ${SP.md}px`,
     border: `1px solid ${BORDER}`,
-    fontSize: FS.md, fontFamily: sans, outline: 'none', boxSizing: 'border-box',
+    fontSize: FS['14'], fontFamily: sans, outline: 'none', boxSizing: 'border-box',
   };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm }}>
-        <span style={{ fontSize: FS.md, fontWeight: 700, color: INK, fontFamily: sans, flex: 1 }}>
+        <span style={{ fontSize: FS['14'], fontWeight: 700, color: INK, fontFamily: sans, flex: 1 }}>
           My tickets
         </span>
         {view === 'list' && (
           <>
             <Button variant="ghost" size="sm" onClick={loadTickets}>
-              Refresh
+              Reload
             </Button>
-            <Button variant="gold" size="sm" onClick={() => {
+            {/* "New ticket" is this part's one gold blot (the shared button's main action). */}
+            <Button variant="primary" size="sm" onClick={() => {
               setError(null); setLinkedOperatorMessageId(null);
               setSubject(''); setMessage(''); setCategory('general'); setPriority('normal'); setSettlementId('');
               setView('create');
@@ -216,7 +215,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       {error && (
         <div role="alert" style={{
           padding: `${SP.sm}px ${SP.md}px`, background: swatch.dangerBg,
-          border: '1px solid #e8b0b0', fontSize: FS.sm, color: RED,
+          border: '1px solid #e8b0b0', fontSize: FS['14'], color: RED,
         }}>
           {error}
         </div>
@@ -225,10 +224,10 @@ export default function AccountTickets({ operatorMessage = null }) {
       {/* ── LIST ─────────────────────────────────────────────────────── */}
       {view === 'list' && (
         loading ? (
-          <div style={{ textAlign: 'center', padding: SP.lg, color: BODY, fontSize: FS.sm }}>Loading…</div>
+          <div style={{ textAlign: 'center', padding: SP.lg, color: BODY, fontSize: FS['14'] }}>Loading…</div>
         ) : tickets.length === 0 ? (
-          <div style={{ fontSize: FS.sm, color: SECOND, lineHeight: 1.5 }}>
-            No tickets yet. If the FAQ above did not answer your question, open a new ticket.
+          <div style={{ fontSize: FS['14'], color: SECOND, lineHeight: 1.5 }}>
+            No tickets.
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
@@ -236,12 +235,13 @@ export default function AccountTickets({ operatorMessage = null }) {
               <Button key={t.id} variant="ghost" size="md" fullWidth onClick={() => openThread(t)}
                 style={{
                   justifyContent: 'flex-start', textAlign: 'left', gap: SP.sm,
-                  padding: `${SP.sm + 2}px ${SP.md}px`, border: `1px solid ${BORDER2}`,
-                  background: swatch.white, whiteSpace: 'normal',
+                  // ACCOUNT SHEET 1: a row on the paper under a hairline, no box and no white ground.
+                  padding: `${SP.sm + 2}px 0`, border: 0, borderTop: '1px solid var(--oc-ink-hairline)',
+                  background: 'transparent', whiteSpace: 'normal',
                 }}>
                 <span style={{ flex: 1, minWidth: 0 }}>
-                  <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: BODY, fontFamily: sans }}>{t.ticket_number}</span>
-                  <span style={{ display: 'block', fontSize: FS.sm, fontWeight: 600, color: INK, overflow: 'hidden', textOverflow: isMobile ? 'clip' : 'ellipsis', whiteSpace: isMobile ? 'normal' : 'nowrap' }}>
+                  <span style={{ fontSize: FS['14'], color: BODY, fontFamily: sans }}>{t.ticket_number}</span>
+                  <span style={{ display: 'block', fontSize: FS['14'], fontWeight: 600, color: INK, overflow: 'hidden', textOverflow: isMobile ? 'clip' : 'ellipsis', whiteSpace: isMobile ? 'normal' : 'nowrap' }}>
                     {t.subject}
                   </span>
                 </span>
@@ -256,19 +256,19 @@ export default function AccountTickets({ operatorMessage = null }) {
       {view === 'create' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
           {linkedOperatorMessageId && (
-            <div role="status" style={{ padding: `${SP.sm}px ${SP.md}px`, background: CARD_HDR, border: `1px solid ${BORDER}`, color: BODY, fontSize: FS.sm }}>
-              You are replying to a direct message from SettlementForge. This ticket is linked to it.
+            <div role="status" style={{ padding: `${SP.sm}px ${SP.md}px`, background: CARD_HDR, border: `1px solid ${BORDER}`, color: BODY, fontSize: FS['14'] }}>
+              This ticket is about a message from SettlementForge.
             </div>
           )}
           <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: SP.sm }}>
-            <label htmlFor="ticket-category" style={{ flex: 1, fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans }}>
+            <label htmlFor="ticket-category" style={{ flex: 1, fontSize: FS['14'], color: BODY, fontFamily: sans }}>
               Category
               <select id="ticket-category" value={category} onChange={(e) => setCategory(e.target.value)}
                 style={{ ...inputStyle, marginTop: 2 }}>
                 {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </label>
-            <label htmlFor="ticket-priority" style={{ flex: 1, fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans }}>
+            <label htmlFor="ticket-priority" style={{ flex: 1, fontSize: FS['14'], color: BODY, fontFamily: sans }}>
               Priority
               <select id="ticket-priority" value={priority} onChange={(e) => setPriority(e.target.value)}
                 style={{ ...inputStyle, marginTop: 2 }}>
@@ -282,15 +282,15 @@ export default function AccountTickets({ operatorMessage = null }) {
             placeholder="Describe your issue or question…"
             value={message} onChange={(e) => setMessage(e.target.value)} rows={4}
             style={{ ...inputStyle, resize: 'vertical' }} />
-          <input aria-label="Related settlement id (optional)" type="text"
-            placeholder="Related settlement id (optional)"
+          <input aria-label="Related settlement ID (optional)" type="text"
+            placeholder="Related settlement ID (optional)"
             value={settlementId} onChange={(e) => setSettlementId(e.target.value)} style={inputStyle} />
           <Button variant="primary" size="lg" fullWidth busy={creating}
             onClick={submitCreate} disabled={creating || !subject.trim() || !message.trim()}>
             {creating ? 'Creating…' : 'Create ticket'}
           </Button>
-          <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans }}>
-            The ticket also records which browser and system you use.
+          <span style={{ fontSize: FS['14'], color: BODY, fontFamily: sans }}>
+            The ticket records your browser and system.
           </span>
         </div>
       )}
@@ -299,24 +299,24 @@ export default function AccountTickets({ operatorMessage = null }) {
       {view === 'thread' && active && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans }}>{active.ticket_number}</span>
-            <span style={{ fontSize: FS.md, fontWeight: 700, color: INK, fontFamily: sans, flex: 1 }}>
+            <span style={{ fontSize: FS['14'], color: BODY, fontFamily: sans }}>{active.ticket_number}</span>
+            <span style={{ fontSize: FS['14'], fontWeight: 700, color: INK, fontFamily: sans, flex: 1 }}>
               {active.subject}
             </span>
             <StatusPill status={active.status} />
           </div>
 
           {active.linked_faq && (
-            <div style={{ fontSize: FS.sm, color: SECOND, background: swatch['#FBF5E6'], padding: `${SP.sm}px ${SP.md}px` }}>
-              Support linked a help article that may answer this: <strong>{active.linked_faq}</strong>
+            <div style={{ fontSize: FS['14'], color: SECOND, background: swatch['#FBF5E6'], padding: `${SP.sm}px ${SP.md}px` }}>
+              Support linked a help article: <strong>{active.linked_faq}</strong>
             </div>
           )}
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, maxHeight: 320, overflowY: 'auto' }}>
             {loading ? (
-              <div style={{ textAlign: 'center', padding: SP.md, color: BODY, fontSize: FS.sm }}>Loading…</div>
+              <div style={{ textAlign: 'center', padding: SP.md, color: BODY, fontSize: FS['14'] }}>Loading…</div>
             ) : events.length === 0 ? (
-              <div style={{ fontSize: FS.sm, color: BODY }}>No replies yet.</div>
+              <div style={{ fontSize: FS['14'], color: BODY }}>No replies yet.</div>
             ) : events.map((ev) => {
               const fromAgent = ev.author_role && ev.author_role !== 'user';
               return (
@@ -327,11 +327,11 @@ export default function AccountTickets({ operatorMessage = null }) {
                   alignSelf: fromAgent ? 'flex-start' : 'flex-end',
                   maxWidth: '85%',
                 }}>
-                  <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: BODY, fontFamily: sans, marginBottom: 2 }}>
+                  <div style={{ fontSize: FS['14'], color: BODY, fontFamily: sans, marginBottom: 2 }}>
                     {fromAgent ? 'Support' : 'You'}
                     {ev.kind === 'status_change' ? ' · update' : ''}
                   </div>
-                  <div style={{ fontSize: FS.sm, color: INK, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{ev.body}</div>
+                  <div style={{ fontSize: FS['14'], color: INK, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{ev.body}</div>
                 </div>
               );
             })}

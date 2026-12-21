@@ -1,7 +1,5 @@
-import { GOLD, INK, MUTED, SECOND, BORDER, CARD, sans, serif_, FS, swatch, BODY } from '../theme.js';
+import { INK, SECOND, BORDER, sans, serif_, FS, BODY, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 import { tierStockImage } from '../../domain/display/tierStockImage.js';
 
 // ⛔ THE LIBRARY'S EMPTY STATE SHOWED THREE TEXT PLATES (owner order ODQ
@@ -18,23 +16,22 @@ const SAMPLE_CARD_IMAGE_H = 96;
 // loads the sample's config into the wizard with a user-suffixed seed.
 
 export function SampleCard({ sample, onFork, forking }) {
-  const mobile = useIsMobile();
   return (
     <article style={{
-      // Single-elevation surface: the colored left rail teaches phase (P5) and
-      // the 1px perimeter contains the card; the boxShadow is dropped so the card
-      // is not a triple-edged box stacked inside the dashboard's tint.
-      background: CARD,
-      border: `1px solid ${BORDER}`,
-      borderLeft: `3px solid ${GOLD}`,
-      padding: '14px 16px',
+      // Single-elevation surface: the 1px perimeter contains the card; the boxShadow is
+      // dropped so the card is not a triple-edged box stacked inside the dashboard's tint.
+      // No coloured stripe at its left (the look's law; LOOK SITE 1, unit 2): the hairline
+      // all round is its one edge.
+      // THE LIBRARY'S SHEET (LIBRARY SHEET 1, L10): a sample is a line of the register on the paper, a hairline above it.
+      borderTop: `1px solid ${BORDER}`,
+      padding: '14px 0',
       display: 'flex', flexDirection: 'column', gap: 8,
       fontFamily: sans,
     }}>
       {tierStockImage(sample.tier) && (
         <img
           src={tierStockImage(sample.tier)}
-          alt={`A ${sample.tier} of the kind ${sample.name} is`}
+          alt={`A ${sample.tier} like ${sample.name}`}
           loading="lazy"
           style={{ width: '100%', height: SAMPLE_CARD_IMAGE_H, objectFit: 'cover', display: 'block' }}
         />
@@ -46,41 +43,29 @@ export function SampleCard({ sample, onFork, forking }) {
         }}>
           {sample.name}
         </h4>
+        {/* The sample's mark is a word in the kit's capitals label (the form of .lk-entry__label:
+            sans, 700, spaced capitals, the secondary ink), never a pill (LOOK SITE 1, unit 2). */}
         <span style={{
-          fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, color: swatch['#7A5A1A'],
-          background: 'rgba(201,162,76,0.14)',
-          border: '1px solid rgba(201,162,76,0.45)',
-          padding: '1px 6px', borderRadius: 999,
-          letterSpacing: '0.06em', textTransform: 'uppercase',
-        }}>
-          Sample
-        </span>
-        <span style={{
-          marginLeft: 'auto', fontSize: chromeFontSize(FS.xs, mobile), color: MUTED,
+          // THE LIBRARY'S LETTERS (the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19): a sample's facts in the samples' ink.
+          marginLeft: 'auto', fontSize: FS['14'], color: swatch['#6B5340'], // FIXES 7, i-14: 14 px at every width (it was 12 on a desk)
           textTransform: 'capitalize',
         }}>
           {sample.tier} · {sample.terrain}
         </span>
       </div>
       <p style={{
-        margin: 0, fontSize: FS['12.5'], color: BODY,
+        // THE READING FLOOR AT A PHONE (CURES LOOK B 3, the consistency pass): 14 px there, size only.
+        margin: 0, fontSize: FS['14'], color: BODY, // FIXES 7, i-1: 14 px at every width (a phone had it already; a desk had 12.5)
         fontFamily: serif_, fontStyle: 'italic', lineHeight: 1.5,
       }}>
         {sample.teaser}
       </p>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-        {sample.tags.map(tag => (
-          <span key={tag} style={{
-            fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: SECOND,
-            background: swatch['#FAF6EE'],
-            border: `1px solid ${BORDER}`,
-            padding: '1px 6px',
-            textTransform: 'uppercase', letterSpacing: '0.05em',
-          }}>
-            {tag}
-          </span>
-        ))}
-      </div>
+      {/* THE TAGS AS ONE LINE (LIBRARY SHEET 1, unit 4, L-T; the chair's order of 01:07 UTC on 2026-12-16): plain words
+          parted by a dot, as the Gallery's listings draw their line of tags; no box, no capitals set by style. The
+          words are as before. THE OWNER'S FLOORS (the chair, 17:03 UTC on 2026-12-18): a plain line, at 14 px at every width. */}
+      <p data-testid="sample-tags" style={{ margin: 0, fontSize: FS['14'], color: SECOND }}>
+        {sample.tags.join(' · ')}
+      </p>
       <Button
         variant="gold"
         size="sm"
@@ -88,7 +73,7 @@ export function SampleCard({ sample, onFork, forking }) {
         busy={forking}
         style={{ alignSelf: 'flex-start', marginTop: 4 }}
       >
-        {forking ? 'Visiting…' : `Visit ${sample.name}`}
+        {forking ? 'Forging…' : `Forge your own ${sample.name}`}
       </Button>
     </article>
   );

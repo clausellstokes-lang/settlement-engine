@@ -55,7 +55,8 @@ const BAND_RE = /^(Strong|Adequate|Weak|Critical)$/;
  * the Defense tab carry the same reading.
  */
 const SCORE_ROWS = [
-  ['Monster Defense', 'monster'],
+  // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+  ['Monster Defence', 'monster'],
   ['Economic Resilience', 'economic'],
   ['Magical Capability', 'magical'],
 ];
@@ -125,6 +126,17 @@ function forEveryCase(body) {
 
 // ── The ladder itself ────────────────────────────────────────────────────────
 
+
+/** Open the Defense tab's Supporting Capabilities section: the kit's section fold, its head in sentence case (LOOK SYSTEMS 3).
+ * RE-AIMED BY CURES AFTER 12 (unit C7, Z-15 point 5): the section does not fold; it is found by its head's line and asserted to
+ * stand with its body. */
+function openSupporting() {
+  const fold = [...document.querySelectorAll('.lk-secfold')]
+    .find((d) => /Supporting capabilities/i.test(d.querySelector(':scope > .lk-secfold__summary')?.textContent || ''));
+  expect(fold, 'the Supporting Capabilities section').toBeTruthy();
+  expect(fold.querySelector(':scope > .lk-secfold__body'), 'its body stands').toBeTruthy();
+}
+
 describe('defenseScoreBands — the one ladder', () => {
   test('the four band words are the frozen readiness vocabulary at 65/40/20', () => {
     expect(scoreBand(100)).toBe('STRONG');
@@ -157,10 +169,12 @@ describe('OverviewTab Systems Health — bands, not digits', () => {
     const scores = settlement.defenseProfile?.scores || {};
 
     for (const [label, key] of SCORE_ROWS) {
-      const labelEl = [...container.querySelectorAll('span')].find((el) => el.textContent === label);
+      // RE-AIMED TO THE NEW LOOK (LOOK SUMMARY 1): each score is a row of the Overview's situation register, its label
+      // cell carrying the owner's colon, its rating the band word and the graduated rule.
+      const labelEl = [...container.querySelectorAll('th')].find((el) => el.textContent === `${label}:`);
       expect(labelEl, `${label} row must render`).toBeTruthy();
       const row = labelEl.parentElement;
-      const value = row.lastElementChild.textContent;
+      const value = row.querySelector('.lk-rating__word').textContent;
 
       // ONE NAME, ONE FACT, AND NO EXCEPTION (review 10). Magical Capability used to be
       // skipped here, because it printed the Defense tab's PRESENCE word instead of its own
@@ -176,7 +190,7 @@ describe('OverviewTab Systems Health — bands, not digits', () => {
       // component does, so the band still cannot drift to a neighbour's score.
       expect(value).toBe(statusCase(scoreBand(n)));
       // ...and the retired digit is gone from the whole row.
-      expect(row.textContent).toBe(`${label}${value}`);
+      expect(row.textContent).toBe(`${label}:${value}`);
       expect(row.textContent).not.toMatch(/\d/);
     }
   }));
@@ -184,10 +198,11 @@ describe('OverviewTab Systems Health — bands, not digits', () => {
   test('the bar still carries the magnitude (band replaced the digit, not the bar)', () => {
     const settlement = settlements.find(([n]) => n === 'city')[1];
     const { container } = render(<OverviewTab settlement={settlement} />);
-    const labelEl = [...container.querySelectorAll('span')].find((el) => el.textContent === 'Monster Defense');
-    const bar = labelEl.parentElement.nextElementSibling.firstElementChild;
+    // RE-AIMED TO THE NEW LOOK (LOOK SUMMARY 1): the bar is the rating's graduated rule, filled to the score's level.
+    const labelEl = [...container.querySelectorAll('th')].find((el) => el.textContent === 'Monster Defence:');
+    const bar = labelEl.parentElement.querySelector('.lk-scale__fill');
     const n = Math.min(100, Math.max(0, settlement.defenseProfile.scores.monster || 0));
-    expect(bar.style.width).toBe(`${n}%`);
+    expect(bar.style.getPropertyValue('--lk-level')).toBe(`${n}%`);
   });
 });
 
@@ -225,7 +240,7 @@ describe('DefenseTab Supporting Capabilities — bands, not digits', () => {
   test('every case (thorp, village, city, metropolis): every scored capability row says its grade exactly once', () => forEveryCase((name) => {
     const settlement = settlements.find(([n]) => n === name)[1];
     render(<DefenseTab settlement={settlement} />);
-    fireEvent.click(screen.getByRole('button', { name: /Supporting Capabilities/ }));
+    openSupporting();
 
     // The scored row (Arcane Support) is present; the unscored ones (no bar) carry no band
     // and are untouched. ⭐ Economic Backing left the rows in the UX consolidation (T2-23):
@@ -321,8 +336,8 @@ describe('DefenseTab Supporting Capabilities — bands, not digits', () => {
     for (const economic of [0, 19, 20, 22, 24, 25, 30, 39, 40, 50, 64, 65, 80, 100]) {
       const settlement = withScores(base, { economic });
       const { container } = render(<DefenseTab settlement={settlement} />);
-      fireEvent.click(screen.getByRole('button', { name: /Supporting Capabilities/ }));
-      const row = screen.getByText('Economic Survival').closest('[role="button"]');
+      openSupporting();
+      const row = screen.getByText('Economic Survival').closest('summary');
       expect(row.textContent, `econScore ${economic}: the Economic Survival band`).toContain(statusCase(scoreBand(economic)));
       reached.add(scoreBand(economic));
       expect(container.textContent).not.toContain('Economic Backing'); // anchored: the Economic Survival row is asserted on this render above
@@ -439,9 +454,10 @@ describe('DefenseTab Supporting Capabilities — bands, not digits', () => {
  */
 describe('Two names, two facts — the Overview score and the Defense presence read', () => {
   /** Every label-ish leaf word rendered in a container, for a membership question. */
-  const labelsIn = (container) => [...container.querySelectorAll('span')]
+  // RE-AIMED TO THE NEW LOOK (LOOK SUMMARY 1): a register's label is a `th` carrying the owner's colon; read without it.
+  const labelsIn = (container) => [...container.querySelectorAll('span, th')]
     .filter((el) => el.children.length === 0)
-    .map((el) => el.textContent.trim());
+    .map((el) => el.textContent.trim().replace(/:$/, ''));
 
   test('the two label vocabularies are DISJOINT, so no name can answer two questions', () => {
     // Derived from the shipped producers, not retyped: the Systems Health row list this
@@ -465,16 +481,16 @@ describe('Two names, two facts — the Overview score and the Defense presence r
 
     const { container: overview } = render(<OverviewTab settlement={settlement} />);
     const overviewLabels = labelsIn(overview);
-    // 'Monster Defense' is the sibling ScoreRow: it proves the Systems Health block rendered,
+    // 'Monster Defence' is the sibling ScoreRow: it proves the Systems Health block rendered,
     // so the exclusion below is a name that is not here rather than a section that is not.
-    expectAbsentWithAnchor(overviewLabels, 'Arcane Support', 'Monster Defense',
+    expectAbsentWithAnchor(overviewLabels, 'Arcane Support', 'Monster Defence',
       `${name}: the Defense tab's presence-read name on the Overview`);
     expect(overviewLabels, `${name}: the Overview's own magic row must render`)
       .toContain('Magical Capability');
     cleanup();
 
     const { container: defense } = render(<DefenseTab settlement={settlement} />);
-    fireEvent.click(screen.getByRole('button', { name: /Supporting Capabilities/ }));
+    openSupporting();
     const defenseLabels = labelsIn(defense);
     // 'Legal Infrastructure' is the sibling capability row: it proves the fold is open and the
     // list rendered, which is exactly the drift that would make a bare exclusion vacuous.
@@ -504,8 +520,14 @@ describe('Two names, two facts — the Overview score and the Defense presence r
  */
 describe('No rendered row says "None" beside a bar that has width', () => {
   /** A bar, as BOTH renderers spell one: a filled inner div sized by inline percent. */
-  const barsIn = (el) => [...el.querySelectorAll('div')].filter(
-    (d) => d.style?.height === '100%' && /^\d+(\.\d+)?%$/.test(d.style?.width || ''),
+  // RE-AIMED TO THE NEW LOOK (LOOK SUMMARY 1): the kit's graduated rule is a bar too, its fill the `--lk-level` it is
+  // handed; `widthOf` reads either form, so the Overview's half of the probe stays live.
+  // A bar in either form: the old div filled by its inline width, or the kit's rating rule (LOOK SYSTEMS 3, the rebuilt
+  // Defense tab), filled by its `--lk-level`; `widthOf` reads the run of either.
+  const widthOf = (b) => b.style?.width || b.style?.getPropertyValue?.('--lk-level') || '';
+  const barsIn = (el) => [...el.querySelectorAll('div, span')].filter(
+    (d) => (d.style?.height === '100%' && /^\d+(\.\d+)?%$/.test(d.style?.width || ''))
+      || (d.classList?.contains('lk-scale__fill') && /^\d+(\.\d+)?%$/.test(widthOf(d))),
   );
 
   /**
@@ -519,9 +541,9 @@ describe('No rendered row says "None" beside a bar that has width', () => {
       if (el.textContent.trim() !== 'None') continue;
       let scope = el.parentElement;
       for (let up = 0; up < 2 && scope; up += 1, scope = scope.parentElement) {
-        const wide = barsIn(scope).filter((b) => parseFloat(b.style.width) > 0);
+        const wide = barsIn(scope).filter((b) => parseFloat(widthOf(b)) > 0);
         if (barsIn(scope).length === 0) continue; // no bar at this reach — widen once
-        if (wide.length > 0) offenders.push(`${scope.textContent.trim()} :: ${wide[0].style.width}`);
+        if (wide.length > 0) offenders.push(`${scope.textContent.trim()} :: ${widthOf(wide[0])}`);
         break; // the NEAREST reach that holds a bar is this word's row; never leave it
       }
     }
@@ -568,14 +590,14 @@ describe('No rendered row says "None" beside a bar that has width', () => {
       const settlement = generateSettlementPipeline(config, null, { seed, customContent: {} });
       const { container: overview } = render(<OverviewTab settlement={settlement} />);
       nones += [...overview.querySelectorAll('span')].filter((el) => el.textContent.trim() === 'None').length;
-      barred += barsIn(overview).filter((b) => parseFloat(b.style.width) > 0).length;
+      barred += barsIn(overview).filter((b) => parseFloat(widthOf(b)) > 0).length;
       for (const hit of nonesBesideABar(overview)) offenders.push(`${seed} overview :: ${hit}`);
       cleanup();
 
       const { container: defense } = render(<DefenseTab settlement={settlement} />);
-      fireEvent.click(screen.getByRole('button', { name: /Supporting Capabilities/ }));
+      openSupporting();
       nones += [...defense.querySelectorAll('span')].filter((el) => el.textContent.trim() === 'None').length;
-      barred += barsIn(defense).filter((b) => parseFloat(b.style.width) > 0).length;
+      barred += barsIn(defense).filter((b) => parseFloat(widthOf(b)) > 0).length;
       for (const hit of nonesBesideABar(defense)) offenders.push(`${seed} defense :: ${hit}`);
       cleanup();
     }
@@ -611,8 +633,8 @@ describe('DefenseTab Threat Assessment — one score, one word, both tabs', () =
     const { container: overview } = render(<OverviewTab settlement={settlement} />);
     // The shared score is `scores.economic` since X-13 cut the Overview's Internal Security
     // bar: the Overview names it Economic Resilience, the Defense tab Economic Survival.
-    const overviewWord = [...overview.querySelectorAll('span')]
-      .find((el) => el.textContent === 'Economic Resilience').parentElement.lastElementChild.textContent;
+    const overviewWord = [...overview.querySelectorAll('th')] // re-aimed (LOOK SUMMARY 1): the register's row
+      .find((el) => el.textContent === 'Economic Resilience:').parentElement.querySelector('.lk-rating__word').textContent;
     cleanup();
 
     const { container: defense } = render(<DefenseTab settlement={settlement} />);

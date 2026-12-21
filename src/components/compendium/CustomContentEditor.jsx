@@ -101,11 +101,13 @@ function hasAuthoredValue(value) {
   return true;
 }
 
-function ChoicePills({ field, options, draft, setDraft, accent }) {
+// THE INK BLOTS (U7): a choice's options are drawn by the shared rule (the chosen one a black blot, the others plain
+// words); the field's accent no longer tints them.
+function ChoicePills({ field, options, draft, setDraft }) {
   const mobile = useIsMobile();
   const selected = new Set(listValue(draft[field]));
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, padding: '4px 0' }}>
+    <div data-blot-set style={{ display: 'flex', flexWrap: 'wrap', gap: 4, padding: '4px 0' }}>
       {options.map(option => {
         const active = selected.has(option);
         return (
@@ -125,9 +127,6 @@ function ChoicePills({ field, options, draft, setDraft, accent }) {
               fontSize: chromeFontSize(FS.xxs, mobile),
               minHeight: 0,
               letterSpacing: '0.03em',
-              border: `1px solid ${active ? accent : BOR}`,
-              background: active ? `${accent}14` : 'transparent',
-              color: active ? accent : SEC,
             }}
           >
             {humanize(option)}
@@ -167,24 +166,12 @@ function EnumSelect({
 
 function BooleanToggle({ field, draft, setDraft }) {
   const active = draft[field] === true;
-  const accent = field === 'essential'
-    ? swatch.success
-    : field === 'magical'
-      ? swatch.magic
-      : swatch.danger;
   return (
     <Button
       variant={active ? 'gold' : 'secondary'}
       size="sm"
       aria-pressed={active}
       onClick={() => setDraft(current => ({ ...current, [field]: !active }))}
-      style={active
-        ? {
-            border: `1px solid ${accent}`,
-            background: `${accent}14`,
-            color: accent,
-          }
-        : undefined}
     >
       {active ? 'Enabled' : 'Not enabled'}
     </Button>

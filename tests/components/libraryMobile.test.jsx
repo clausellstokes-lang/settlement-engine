@@ -24,6 +24,7 @@ import { describe, test, expect, afterEach, beforeAll, afterAll, vi } from 'vite
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import LibraryToolbar from '../../src/components/library/LibraryToolbar.jsx';
 import BulkActionBar from '../../src/components/settlements/BulkActionBar.jsx';
+vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), launchControlsShown: () => true })); // the launch-locked controls drawn (the owner's word of 2026-12-18; CURES AFTER 17, (33))
 
 // ── matchMedia width shim ─────────────────────────────────────────────────────
 const ORIGINAL_INNER_WIDTH = window.innerWidth;
@@ -88,6 +89,7 @@ describe('LibraryToolbar — mobile filter sheet', () => {
     const panel = screen.getByTestId('library-filter-panel');
     expect(panel).toBeTruthy();
     // A secondary chip is present once the inline disclosure is open.
+    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
     expect(screen.getByRole('button', { name: 'Has neighbours' })).toBeTruthy();
   });
 
@@ -110,7 +112,7 @@ describe('LibraryToolbar — mobile filter sheet', () => {
     expect(screen.getByTestId('library-filter-panel')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'In crisis' })).toBeTruthy();
     // The phase lens (a Segmented control) is in the sheet too.
-    expect(screen.getByRole('button', { name: 'Drafts' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Saved' })).toBeTruthy();
   });
 });
 

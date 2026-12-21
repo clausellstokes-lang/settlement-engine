@@ -96,7 +96,7 @@ STOPPED there and sent to the chair (23:31 UTC).
 | directory | red on my tip | on the root | the figures lane's, red before the cure and on it | new with the cure |
 |---|---|---|---|---|
 | tests/security (2,402) | 7 | 0 | 5: ledgerLeakCriminalIncome 6i(a), 6i(b) J2, LL-12; ledgerLeakCriminalIncomeRoads 6i(b) on both roads | 2: ledgerLeakPartyAndCampaign 6h on both roads |
-| tests/lint (3,476) | 39 | 35, every PDFTIP lint name | 4: noLegacyFactionReaders (printedFigures.js:91); proseNumerics "a regenerated exact baseline…"; tuningRegister P2 (printedFigures.js, publicProse.js 0 -> 1) and "the six ceilings never rise" (541 -> 543) | 0 |
+| tests/lint (3,476) | 39 | 35, every PDFTIP lint name | 4: noLegacyFactionReaders (printedFigures.js); proseNumerics "a regenerated exact baseline…"; tuningRegister P2 (printedFigures.js, publicProse.js 0 -> 1) and "the six ceilings never rise" (541 -> 543) | 0 |
 
   The predecessor's partial run: ledgerLeakCriminalIncome (3) is the figures lane's and NOT cured by the merge;
   ledgerLeakChronicle (1) and printedFiguresOnPlayersPage (1) are red on 6761973cb and CURED by the merge.

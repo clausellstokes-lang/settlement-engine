@@ -2,19 +2,14 @@ import React, { useState, useRef, useEffect, useCallback, lazy, Suspense } from 
 import { VoicesAudience } from './primitives/CardVoice.jsx';
 import { FS, MUTED, SP, sans, swatch } from './theme.js';
 import { runTemplateNarrative } from '../generators/aiLayer';
-import { MapPin, Coins, Building2, Shield, Swords, Users, History, Package, CircleCheckBig, Compass, Cog, StickyNote, Sparkles, Drama, ScrollText, Clock } from 'lucide-react';
 import { useStore } from '../store/index.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 import { isConfigured } from '../lib/supabase.js';
 import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
-import LifecycleSpine from './primitives/LifecycleSpine.jsx';
-import Button from './primitives/Button.jsx';
-import MobileTabStrip from './primitives/MobileTabStrip.jsx';
 import { LAUNCH_TONE } from '../domain/dossier/launchTeasers.js';
 import useLaunchTones from './dossier/useLaunchTones.js';
-import useIsMobile from '../hooks/useIsMobile.js';
+import { WAR_TAB_SHOWN, FAITH_TAB_SHOWN } from '../config/dossierWorldTabs.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';
 import { useLiveAiCostResolver } from '../hooks/useLivePricing.js';
 import { navigate } from '../hooks/useRoute.js';
-import { triggerPricingMoment } from '../lib/pricingMoments.js';
 import DossierSessionNotices from './dossier/DossierSessionNotices.jsx';
 import DossierActionBand from './dossier/DossierActionBand.jsx';
 import { flag } from '../lib/flags.js';
@@ -31,9 +26,31 @@ import { useCrossSettlementFocus } from './dossier/useCrossSettlementFocus.js';
 import { RealmEntityContext } from './map/RealmEntityContext.jsx';
 import { useRealmEntityNav } from './map/useRealmEntityNav.js';
 import SettlementWorkbenchMount from './dossier/SettlementWorkbenchMount.jsx';
-import { viewerCanAuthor } from '../lib/viewerAuthority.js'; import { recordWithRoleTitlesFollowed } from '../domain/display/publicSafe.js'; // D-10a: the preview's title homes
+import { viewerCanAuthor } from '../lib/viewerAuthority.js'; import { recordWithRoleTitlesFollowed } from '../domain/display/publicSafe.js'; import useIsMobile from '../hooks/useIsMobile.js'; // D-10a: the preview's title homes
 // P104 / X-4 — Welcome-credit gift card. Self-gates on signed-in +
 // first-saved + ledger-unspent state; renders nothing otherwise.
+// ONE SHEET, ONE OUTLINE (DOSSIER GROUND 6): the card's paper begins where the dark bar inside it ends, so the card is handed
+// the bar's foot as its depth under the card's top (`--sheet-dark-h`; styles/siteWash.css, section 6), kept as the bar
+// grows. A ref callback with its own cleanup (React 19); a card that holds no bar is handed nothing. THE SAME READ ON A MADE DRAFT
+// (unit C3, DOSSIER GROUND 9): there the bar stands just above the card (generate/WizardOutputToolbar.jsx, before the arrival that
+// holds it), and the card begins at the bar's top, under it: it is handed that lift (`--sheet-bar-lift`, the bar's top above where
+// the card stands without it, read past the card's own margin, so the read holds once the lift is applied; read in the page's
+// layout, which the arrival's own entrance (a transform, styles/organic.css) does not move).
+const layoutTop = (e) => { let y = 0; for (let n = e; n; n = n.offsetParent) y += n.offsetTop; return y; };
+const handSheetDark = (card) => {
+  const inside = card?.querySelector(':scope > [data-dark-bar]');
+  const above = inside ? null : card?.parentElement?.previousElementSibling;
+  const bar = inside || (above?.hasAttribute('data-dark-bar') ? above : null);
+  if (!bar) return undefined;
+  const prop = inside ? '--sheet-dark-h' : '--sheet-bar-lift';
+  const hand = () => card.style.setProperty(prop, `${Math.round(inside
+    ? bar.getBoundingClientRect().bottom - card.getBoundingClientRect().top
+    : layoutTop(card) - (parseFloat(getComputedStyle(card).marginTop) || 0) - layoutTop(bar))}px`);
+  hand();
+  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(hand) : null;
+  ro?.observe(bar);
+  return () => { ro?.disconnect(); card.style.removeProperty(prop); };
+};
 const WelcomeCreditCard = lazy(() => import('./dossier/WelcomeCreditCard.jsx'));
 // P106 / E-2 — Pending changes drawer (queue + cascade preview).
 // Self-gates inside on flag + pending queue presence.
@@ -46,7 +63,7 @@ const TableView = lazy(() => import('./TableView.jsx'));
 // (§777's survivor). The band is a sibling leaf; the drawer stays lazy inside.
 const PublicSimulationBand = lazy(() => import('./dossier/PublicSimulationBand.jsx'));
 const DossierSearchBar = lazy(() => import('./dossier/DossierSearchBar.jsx')); // X-19b: the dossier search (bar + results), both lazy
-const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.jsx'));
+const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.jsx')); const EditingPage = lazy(() => import('./editKit/EditingPage.jsx')); const TownAddingPage = lazy(() => import('./townPages/TownAddingPage.jsx')); // THE EDITING PAGE (EDIT KIT 2, K5), its chunk loaded only when opened // TOWN PAGES 1: an adding page, its chunk loaded only when opened
 // STRIP-1 (owner ruling, ODQ §725): the legacy settlement-map tab is GONE from the
 // product. The dossier's tab set is Summary / Systems / World / Notes — there is no
 // fifth Map tab, no MapTabShell specifier, and no map body to keep off first paint.
@@ -55,10 +72,9 @@ const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.j
 // edit through the pending-edits drawer (E-2). The editable name now
 // lives inside DossierHeaderRow, which imports EditableInline directly.
 import DossierNarrativeButtons from './dossier/DossierNarrativeButtons.jsx';
-import DossierHeaderRow from './dossier/DossierHeaderRow.jsx';
+import { useEditKit } from './editKit/EditKitContext.jsx'; import DossierBar from './organic/DossierBar.jsx'; import DossierRail from './organic/DossierRail.jsx'; import { TownPagesOpen } from './townPages/townPagesOpen.js'; import { useAddMarkShown, addingActOf } from './townPages/AddMark.jsx'; // THE FRAME'S SWITCH (LOOK FRAME 8) // TOWN PAGES 1 // TOWN PAGES 3
 import DossierNarrativeBanner from './dossier/DossierNarrativeBanner.jsx';
 import DossierTabStrip from './dossier/DossierTabStrip.jsx';
-import DossierGroupTabStrip from './dossier/DossierGroupTabStrip.jsx';
 
 // ── Lazy-loaded tabs (each loads only when first viewed) ────────────────────
 // Extracted VERBATIM to the sibling registry (the DossierGroupTabStrip idiom)
@@ -73,6 +89,9 @@ import {
   ServicesTab, SubstrateTab, TraditionsTab, VersionsTab, ViabilityTab, WarTab, InstitutionsTab, CrisisTab,
 } from './dossier/dossierLazyTabs.js';
 import { CRISIS_TONE } from './new/tabs/tabPalette.js';
+// A settlement's page stands on the wash (VIEW_GROUNDS): its sheet and the dossier's own outline load with the dossier.
+import '../styles/siteWash.css';
+import '../styles/wash/wash-dossier.css'; import { printedGroupingOf } from '../data/categoryVocabulary.js'; // SPELLING 2 (ii): on this line, so no line moves
 
 
 // P102 / D-1 — Thematic group tabs façade (spec §8: Summary / Systems / World /
@@ -127,32 +146,37 @@ export const TAB_GROUPS = Object.freeze({
   notes:   { label: 'Notes',   tabs: ['dm_notes', 'ai_notes', 'chronicle', 'versions'] },
 });
 
+// COMMUNITY (GALLERY VISITOR 1, unit (53); the owner's design of 2026-12-16): a LISTED Gallery settlement's page alone, the last
+// group, after Notes. Not a group of the dossier's own: its tabs are the host's pages (`rail.visit.community`), and the group
+// stands only where a host hands them; no other page hands any.
+// A SHARED PAGE'S CHRONICLE (the chair's order of 09:35 UTC on 2026-12-16): the main tab that stands in Notes' place there.
+const CHRONICLE_GROUP = Object.freeze({ label: 'Chronicle', tabs: Object.freeze(['chronicle']) });
+const COMMUNITY_GROUP = Object.freeze({ label: 'Community', tabs: Object.freeze(['community_sharing', 'community_description', 'community_comments', 'community_maker']) });
+
 const TABS = [
-  { id: 'overview',   label: 'Overview',   Icon: MapPin },
-  { id: 'power',      label: 'Power',      Icon: Shield },
-  { id: 'economics',  label: 'Economics',  Icon: Coins },
-  { id: 'services',   label: 'Services',   Icon: Building2 },
-  // T1-14: the Institutions tab reuses the already-bundled Building2 glyph (no new first-paint icon).
-  { id: 'institutions', label: 'Institutions', Icon: Building2 },
-  { id: 'defense',    label: 'Defense',    Icon: Swords },
-  { id: 'resources',  label: 'Resources',  Icon: Package },
-  { id: 'viability',  label: 'Outlook',    Icon: CircleCheckBig },
+  { id: 'overview',   label: 'Overview' },
+  { id: 'power',      label: 'Power' },
+  { id: 'economics',  label: 'Economics' },
+  { id: 'services',   label: 'Services' },
+  { id: 'institutions', label: 'Institutions' },
+  { id: 'defense',    label: printedGroupingOf('Defense') }, // printed "Defence"; the stored word stays (SPELLING 2, unit (ii))
+  { id: 'resources',  label: 'Resources' },
+  { id: 'viability',  label: 'Outlook' },
   // Phase 5 W4e — the causal-engine + magic reads. Always available (every
   // settlement derives a substrate / magic posture); each self-handles dormancy
-  // inside. Reuse already-bundled icons (Cog / Sparkles) — no new first-paint icon.
+  // inside.
   // X-12 (2026-10-30): the Causes tab reads as "Foundations"; the id is unchanged.
-  { id: 'substrate',  label: 'Foundations', Icon: Cog },
-  { id: 'magic',      label: 'Magic',      Icon: Sparkles },
-  { id: 'history',    label: 'History',    Icon: History },
-  { id: 'daily_life', label: 'Daily Life', Icon: Users },
+  { id: 'substrate',  label: 'Foundations' },
+  { id: 'magic',      label: 'Magic' },
+  { id: 'history',    label: 'History' },
+  { id: 'daily_life', label: 'Daily Life' },
   // THE TRADITIONS wave (T-1) — the founding-traditions register (World group,
-  // beside Daily Life). Reuses the already-bundled Drama glyph (festivals /
-  // ceremony) so registering the tab adds no new first-paint icon.
-  { id: 'traditions', label: 'Traditions', Icon: Drama },
-  { id: 'npcs',       label: 'NPCs',       Icon: Users },
-  { id: 'dm_notes',   label: 'DM Notes',   Icon: StickyNote },
-  { id: 'ai_notes',   label: 'AI Notes',   Icon: Sparkles },
-  { id: 'chronicle',  label: 'Chronicle',  Icon: ScrollText },
+  // beside Daily Life).
+  { id: 'traditions', label: 'Traditions' },
+  { id: 'npcs',       label: 'NPCs' },
+  { id: 'dm_notes',   label: 'DM Notes' },
+  { id: 'ai_notes',   label: 'AI Notes' },
+  { id: 'chronicle',  label: 'Chronicle' },
 ];
 
 // Coarse dwell-time banding (taxonomy §"Banding vocabularies": dwell_ms_band).
@@ -217,8 +241,8 @@ export function collectChronicle(saveEntry, settlement, publicChronicle = null, 
   return feed;
 }
 
-export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false }) {
-  const storeSettlement = useStore(s => s.settlement);
+export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, editedCount = 0, chip = null, barVisit = null, barWord = null, barUpdated = null }) {
+  const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const phone = useIsMobile(601); const townDoor = React.useMemo(() => (saveId != null && !playerView && editKit.owner ? { saveId, open: setTownAdding } : null), [saveId, playerView, editKit.owner]); const addingKind = townDoor && !phone ? townAdding : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
   const storeAi = useStore(s => s.aiSettlement);
   const storeSetAi = useStore(s => s.setAiSettlement);
   const _clearAiSettlement = useStore(s => s.clearAiSettlement);
@@ -267,9 +291,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // P131 / E-1 — inline-edit pipe. queueEdit goes into the
   // PendingChangesBar's drawer where the cascade preview lives.
   const queueEdit = useStore(s => s.queueEdit);
-  // Pricing-moment opener — the recovery CTA on the insufficient-credits AI
-  // error surfaces the pricing moment through DossierSessionNotices. (B1.)
-  const setActivePricingMoment = useStore(s => s.setActivePricingMoment);
+  // The purchase dialog's opener: the recovery CTA on the insufficient-credits AI
+  // error opens it through DossierSessionNotices. (B1; PLAIN REST 2, unit 4.)
+  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   // The AUTHORING authority (premium / founder / elevated), read from the ONE
   // spelling in src/lib/viewerAuthority.js — see npcAuthoringAllowed below.
   // (TIER-PARITY-FIX, 2026-11-09: the `viewerIsPremium` presence read that sat here is
@@ -300,7 +324,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // the pref reactively so the overlay mounts/unmounts on toggle.
   const [tableViewHeld, setTableViewHeld] = useState(() => !!(playerView || (readOnly && !saveId)) && !!useStore.getState().userPrefs?.tableViewOpen); const tableViewOpen = useStore(s => s.userPrefs?.tableViewOpen) && !tableViewHeld; // N-75: on a reader's page what stands open at opening is the page's own choice, then the reader's
   const setUserPref = useStore(s => s.setUserPref);
-  const [activeTab, _setActiveTab] = useState('overview');
+  // EDIT PAGE 1 (U2): a made draft's "Share" opens the Community tab's Sharing once, as the page first stands
+  const [activeTab, _setActiveTab] = useState(() => rail?.visit?.arrive || 'overview');
   // Analytics: how the next resolved tab came to be selected. A direct tab-strip
   // click reports 'tab_click', a group click 'group_click'; the resolver falling
   // back to a different tab (or the initial mount) reports 'auto_select'. Read +
@@ -327,10 +352,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const [localAiLoading, setLocalAiLoading] = useState(false);
   const [localAiError, setLocalAiError]     = useState(null);
   const [aiProgress, setAiProgress] = useState('');
-  const scrollRef = useRef(null);
-  // Mobile swaps the desktop scroll-arrow sub-tab strip for MobileTabStrip. Read
-  // here (before the deferred early-return) so hook order is stable. (A3.)
-  const mobile = useIsMobile();
   // NOTE: do not early-return here. React Hooks must always be called
   // in the same order on every render; an early return before subsequent
   // useMemo/useCallback hooks (line 124 etc.) would create a hooks-order
@@ -486,7 +507,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // Workbench gate leaves without a review surface no longer hold live
   // queueEdit levers here (docs/CAPABILITY_REMEDIATION_PLAN.md, Deferred #26 —
   // the full cure still rides G-2b promotion). Veto = drop `viewerMayAuthor &&`.
-  const npcAuthoringAllowed = !publicDossier && !playerView && viewerMayAuthor && (!readOnly || (canAuthorNpc && saveId != null));
+  const npcAuthoringAllowed = !publicDossier && !playerView && viewerMayAuthor && (!readOnly || (canAuthorNpc && saveId != null)) && !phone; // PHONE VIEW 1: at a phone's width (`max-width: 600px`) no part is rolled again or authored
   const compassSource = hasCompass(aiSettlement)
     ? aiSettlement
     : (publicDossier && hasCompass(rawSettlement) ? rawSettlement : null);
@@ -502,7 +523,19 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
 
   // The simulation pipeline lives behind the SimulationDrawer trigger in the
   // action band, not as a reading tab, so the strip carries no meta entry.
+  // THE COMMUNITY TAB'S PAGES (GALLERY VISITOR 1, unit (53)): handed by a listed Gallery settlement's host alone.
+  const communityTabs = (rail?.visit?.community || []).filter((c) => c && COMMUNITY_GROUP.tabs.includes(c.id));
+  // A SHARED PAGE SHOWS NO "NOTES" (the chair's order of 09:35 UTC on 2026-12-16): on the Gallery's page and the private link's
+  // alike, "Chronicle" stands in Notes' place, and only while the chronicle has entries; the owner's own pages keep Notes.
+  const sharedChronicle = publicDossier && Array.isArray(chronicle) && chronicle.length > 0;
+  const tabGroups = {};
+  for (const [gid, group] of Object.entries(TAB_GROUPS)) {
+    if (publicDossier && gid === 'notes') { if (sharedChronicle) tabGroups.chronicle = CHRONICLE_GROUP; continue; }
+    tabGroups[gid] = group;
+  }
+  if (communityTabs.length) tabGroups.community = COMMUNITY_GROUP;
   const baseTabs = TABS.filter(t => {
+    if (publicDossier && t.id === 'chronicle' && !sharedChronicle) return false; // a shared page's empty chronicle: no tab (09:35)
     // Notes (DM/AI) are owner-private prep: hidden from the public player
     // view, but shown on saved settlements even though the dossier prose is
     // readOnly (editability is keyed on saveId inside NotesTab, not readOnly).
@@ -531,49 +564,47 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // THE CRISIS TAB (the owner, 2026-11-03: "the tab only appears when there is a crises"): registered
   // only while a stress entry is active, for the DM alone (its cast names who exploits and who is
   // blamed), painted with the criminal mark. The presence read stays inline: the page's composer
-  // is lazy-only. Reuses the already-bundled Drama glyph (no new first-paint icon).
-  const hasCrisisTab = !playerView && !publicDossier && [rawSettlement?.stress].flat().some(e => !!(e && (e.type || e.label)));
+  // is lazy-only.
+  const crisisMarkShown = useAddMarkShown(townDoor); const hasCrisisTab = !playerView && !publicDossier && (crisisMarkShown || [rawSettlement?.stress].flat().some(e => !!(e && (e.type || e.label)))); // TOWN PAGES 3: listed for the maker with no crisis, by the plus mark's one reading
   const allTabs = [...baseTabs,
-    ...(hasCrisisTab ? [{ id:'crisis', label:'Crisis', Icon: Drama, tone: CRISIS_TONE }] : []),
+    ...(hasCrisisTab ? [{ id:'crisis', label:'Crisis', tone: CRISIS_TONE }] : []),
     // Plot Hooks — a Summary sub-tab (spec §8); shown only when the settlement
     // actually surfaces structural hooks.
-    ...(hasPlotHooks ? [{ id:'plot_hooks', label:'Plot Hooks', Icon: Drama }] : []),
-    // §805 — WAR and FAITH (World). Reuse the already-bundled Swords / Sparkles
-    // glyphs (no new first-paint icon; Sparkles doubles for AI Notes the way
-    // Drama doubles for Traditions / Plot Hooks). Presence gates above.
+    ...(hasPlotHooks ? [{ id:'plot_hooks', label:'Plot Hooks' }] : []),
+    // §805: WAR and FAITH (World). Presence gates above.
     // X-7a (the owner, 2026-10-30): WAR is always registered; with no live war picture the
     // tab itself shows its launch teaser (BUILD-T3, WarTab :: warTabHasContent). X-7c
     // withdrew the strip resolver that would have hidden it.
-    { id:'war', label:'War', Icon: Swords, ...launchTone(teasers.war) },
-    ...(hasFaithTab ? [{ id:'faith', label:'Faith', Icon: Sparkles, ...launchTone(teasers.faith) }] : []),
+    // CURES LOOK 2, unit (29): both held off the page while their switches (config/dossierWorldTabs.js) are false.
+    ...(WAR_TAB_SHOWN ? [{ id:'war', label:'War', ...launchTone(teasers.war) }] : []),
+    ...(FAITH_TAB_SHOWN && hasFaithTab ? [{ id:'faith', label:'Faith', ...launchTone(teasers.faith) }] : []),
     // Guidance (DM Compass) — the AI-narrated layer; only present once narration
-    // produced it, and tinted purple in the strip below.
-    ...(!playerView && hasDMCompass ? [{ id:'dm_compass', label:'Guidance', Icon: Compass }] : []),
+    // produced it.
+    ...(!playerView && hasDMCompass ? [{ id:'dm_compass', label:'Guidance' }] : []),
     // Relationships — the full relational web (RelationshipsTab). Declared in
     // TAB_GROUPS.world + renderTab but was never registered here, so the resolver
     // dropped it and only the narrower Neighbours tab rendered. Shown when the
     // settlement surfaces any relational content.
     ...(rawSettlement?.relationships?.length || rawSettlement?.powerStructure?.factions?.length
       || rawSettlement?.neighbourNetwork?.length || rawSettlement?.neighborRelationship?.name
-      // Reuses the already-bundled Users glyph (relationships = people/factions)
-      // so registering the tab adds no new icon to the first-paint vendor-icons
-      // chunk — keeps the closure ratchet green.
-      ? [{ id:'relationships', label:'Relationships', Icon: Users }] : []),
+      ? [{ id:'relationships', label:'Relationships' }] : []),
     // Rumors & News (World) — X-7a (the owner, 2026-10-30): always registered; with no
-    // rumor ledger the tab itself shows its launch teaser (BUILD-T3). Reuses the
-    // already-bundled ScrollText glyph — no new first-paint icon.
-    { id:'rumors', label:'Rumors & News', Icon: ScrollText, ...launchTone(teasers.rumors) },
+    // rumor ledger the tab itself shows its launch teaser (BUILD-T3). CURES LOOK 2, unit (28) (the owner, 2026-12-16: "change
+    // rumors to be no longer be purple but everything else"): drawn as every other tab, no launch tone.
+    { id:'rumors', label:'Rumours & news' },
     // Versions — the P109/E-5 snapshot timeline. Owner-only (revert mutates the
     // save): needs an owning saved entry and never renders on the public player
     // view. Self-gates further inside (versionHistory flag, tier lock).
     ...(liveSaveEntry && !playerView
-      ? [{ id:'versions', label:'Versions', Icon: Clock }] : []),
+      ? [{ id:'versions', label:'Versions' }] : []),
     // STRIP-1: the town-map tab registration is REMOVED (owner ruling, ODQ §725).
+    // COMMUNITY (unit (53)): the tabs a listed Gallery settlement's host hands, each with something to show.
+    ...communityTabs.map(({ id, label }) => ({ id, label })),
   ];
   const selectedTab = allTabs.some(t => t.id === activeTab)
     ? activeTab
     : (allTabs[0]?.id || activeTab);
-  const visibleGroupEntries = Object.entries(TAB_GROUPS)
+  const visibleGroupEntries = Object.entries(tabGroups)
     .filter(([, group]) => group.tabs.some(tid => allTabs.some(t => t.id === tid)));
 
   // P102 / D-1 — Thematic group tabs (Summary / Systems / World / Notes). A group
@@ -583,7 +614,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // the facade is now the only path.
   const tabToGroup = (() => {
     const m = {};
-    Object.entries(TAB_GROUPS).forEach(([gid, g]) => {
+    Object.entries(tabGroups).forEach(([gid, g]) => {
       g.tabs.forEach(tid => { m[tid] = gid; });
     });
     return m;
@@ -609,7 +640,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     : (visibleGroupEntries[0]?.[0] || 'summary');
   const handleGroupClick = (gid) => {
     setActiveGroup(gid);
-    const group = TAB_GROUPS[gid];
+    const group = tabGroups[gid];
     if (group && group.tabs[0] && selectedTab !== group.tabs[0]) {
       const firstAvailable = group.tabs.find(tid => allTabs.some(t => t.id === tid));
       if (firstAvailable) setActiveTab(firstAvailable, 'group_click');
@@ -621,11 +652,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // shows NPCs before History; Systems leads with Services), not the flat TABS
   // array. Resolve each declared id to its live tab object and drop any the
   // current settlement doesn't render.
-  const tabs = (TAB_GROUPS[selectedGroup]?.tabs || [])
+  const tabs = (tabGroups[selectedGroup]?.tabs || [])
     .map(tid => allTabs.find(t => t.id === tid))
     .filter(Boolean);
-
-  const scroll = (dir) => scrollRef.current?.scrollBy({ left: dir * 120, behavior: 'smooth' });
 
   // ── Dossier-reading analytics (taxonomy §2; additive, fire-and-forget) ──────
   // Coarse props only: tab/group enums, narrative-mode enum, dwell bands, counts.
@@ -698,6 +727,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
 
   const renderTab = () => {
     const s = activeSettlement;
+    // COMMUNITY (unit (53)): a page the listed Gallery settlement's host handed, drawn as handed; no settlement's tab
+    const community = communityTabs.find((c) => c.id === selectedTab);
+    if (community) return community.node;
     switch (selectedTab) {
       case 'plot_hooks': return <PlotHooksTab settlement={s} publicDossier={publicDossier} playerView={playerView} />;
       case 'chronicle':  return <ChronicleTab entries={chronicle} />;
@@ -709,7 +741,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       case 'traditions': return <TraditionsTab settlement={s} saveId={saveId} publicDossier={publicDossier} playerView={playerView} />;
       // The Table View trigger moved here when the DM Summary tab, which carried it, was
       // removed (X-5). A first dossier opens with no teaching card (site defects T, 2026-12-06).
-      case 'overview':   return <OverviewTab settlement={s} narrativeNote={null} onNavigateTab={setActiveTab} publicDossier={publicDossier} playerView={playerView} worldState={owningWorldState} onOpenTableView={flag('tableView') ? () => { setTableViewHeld(false); useStore.getState().setUserPref?.('tableViewOpen', true); } : undefined} />;
+      case 'overview':   return <OverviewTab settlement={s} narrativeNote={null} onNavigateTab={setActiveTab} publicDossier={publicDossier} playerView={playerView} worldState={owningWorldState} onOpenTableView={SESSION_VIEW_SHOWN && flag('tableView') ? () => { setTableViewHeld(false); useStore.getState().setUserPref?.('tableViewOpen', true); } : undefined} />;
       case 'economics':  return <EconomicsTab settlement={s} narrativeNote={null} saveId={saveId} publicDossier={publicDossier} playerView={playerView} />;
       case 'services':   return <ServicesTab services={s.availableServices} settlement={s} narrativeNote={null} publicDossier={publicDossier} playerView={playerView} />;
       case 'institutions': return <InstitutionsTab settlement={s} canAuthor={npcAuthoringAllowed} publicDossier={publicDossier} playerView={playerView} />;
@@ -760,6 +792,16 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     }
   };
 
+  // A LISTED GALLERY SETTLEMENT'S BAR (unit (53)): an entry of its right end that names a Community tab opens that tab and brings
+  // the tab's page into view.
+  const openCommunity = (tab) => {
+    if (!communityTabs.some((c) => c.id === tab)) return;
+    setActiveTab(tab, 'bar_link');
+    // the index of tabs at the window's head, below the site's own header (6rem, the comments' own room)
+    requestAnimationFrame(() => document.getElementById(`sf-tab-${tab}`)?.closest('.lk-tabs')?.scrollIntoView?.({ block: 'start' }));
+  };
+  const barVisitLive = barVisit && { ...barVisit, openTab: openCommunity };
+
   // Header chips read from the raw settlement — mechanical facts shouldn't
   // change between views.
   const settlement = rawSettlement;
@@ -779,13 +821,16 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     : saveId ? 'saved'
     : 'draft';
 
-  // The insufficient-credits AI error gets a recovery CTA that surfaces the
-  // pricing moment (reusing the existing welcome_credit moment copy through OUR
-  // pricing-moment seam); other AI errors carry their own in-copy action.
+  // The insufficient-credits AI error gets a recovery CTA that opens the purchase
+  // dialog itself; other AI errors carry their own in-copy action. It opens NO
+  // pricing moment: the welcome_credit card promises a free Narrative, and a person
+  // out of credits has, as a rule, spent it (PLAIN REST 2, unit 4; held by
+  // tests/components/creditsRecoveryOpensNoFreeNarrative.test.jsx). While purchases
+  // are closed DossierSessionNotices keeps the CTA disabled with its launch pill.
   // DossierSessionNotices owns the empty-band gating. (B1.)
   const aiErrorIsCredits = !!aiError && /credit/i.test(String(aiError));
   const openCreditsMoment = () => {
-    triggerPricingMoment('welcome_credit', setActivePricingMoment, { force: true });
+    setPurchaseModalOpen?.(true);
   };
 
   // ── Button group state ─────────────────────────────────────────────────────
@@ -838,47 +883,21 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           trigger in the action band below, not as a top-of-page rail — so the
           dossier card itself is the default landing surface and the simulation
           detail is one tap away rather than always-on chrome above the fold. */}
-      <div style={{ background: swatch['#FFFBF5'], border: '1px solid #c8b89a', overflow: 'hidden' }}>
-        {/* Header — suppressed via hideHeader in the embedded generate-flow view,
-            where the wizard's own sticky toolbar already shows name/tier/pop, so
-            the two dark identity bars collapse into one. */}
+      <div className="dossier-ground lk-dossier-card" ref={handSheetDark} style={{ background: 'var(--dossier-ground-paint, var(--sem-page-bg))', borderStyle: 'solid', borderWidth: 1, borderColor: 'transparent' }}>{/* ONE PAPER: the card's ground is the look's page paper by its token, as the band past it and the panel's ground (T-34 point 5). No line: the edge keeps its pixel unpainted, so the box and the measure hold (longhands: the shorthand would reset the border image); on a settlement's page the paper dissolves past it into the picture (styles/siteWash.css, section 6); its clip, with its fallback, is the class's (organic/dossierRail.css) */}
+        {/* THE FRAME'S SWITCH (LOOK FRAME 8, 2026-12-14): the dossier's bar (organic/DossierBar.jsx) stands where the identity
+            header and the lifecycle band stood, handed what they were; the hideHeader host (the wizard's draft) mounts none. */}
         {hideHeader ? null : (
-          <DossierHeaderRow
-            readOnly={readOnly}
-            queueEdit={queueEdit}
-            settlement={settlement}
-            saveId={saveId}
-            stressObj={stressObj}
-            narrativeButtons={(!flag('narrativeLayerStrip') || readOnly) && renderNarrativeButtons()}
-            // The owner's saved dossier (readOnly + saveId) opts into inline
-            // settlement rename; the public gallery view (readOnly, no saveId)
-            // never does. The callback threads from SettlementDetail, which owns
-            // the persist (renameSettlement) + the detail-view sync.
-            allowRename={readOnly && !!saveId && typeof onRenameSettlement === 'function'}
-            onRenameSettlement={onRenameSettlement}
-          />
-        )}
-        {/* Lifecycle secondary bar — a thin parchment band under the identity
-            header: a Library back-link plus the lifecycle breadcrumb showing how
-            far this dossier has travelled (draft → shared). The spine is
-            read-only (no onStep): the in-card steps don't map cleanly across the
-            Realm/Gallery routes, so only the explicit Library link navigates. It
-            shares one continuous parchment field with the action band below (no
-            bottom divider). Gated to owner surfaces where the header renders; the
-            extra !publicDossier keeps it off an anonymous gallery visitor's view —
-            they have no Library to return to and no saveId (a false 'Draft'). */}
-        {!playerView && !hideHeader && !publicDossier && (
-          <div style={{ padding: `${SP.sm}px ${SP.lg}px 0`, background: swatch['#FAF8F4'], display: 'flex', alignItems: 'center', gap: SP.md, overflowX: 'auto' }}>
-            <Button variant="ghost" size="sm" onClick={() => navigate('settlements')} style={{ flexShrink: 0, padding: 0, color: swatch.inkMag3, whiteSpace: 'nowrap' }}>{'‹ Library'}</Button>
-            <LifecycleSpine stage={lifecycleStage} />
-          </div>
-        )}
+          <DossierBar settlement={settlement} stressObj={stressObj} readOnly={readOnly} queueEdit={queueEdit} saveId={saveId}
+            allowRename={readOnly && !!saveId && typeof onRenameSettlement === 'function'} onRenameSettlement={onRenameSettlement}
+            playerView={playerView} stage={lifecycleStage} onBack={() => navigate('settlements')} narrativeEnabled={narrativeEnabled}
+            aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} narrated={narrated} editedCount={editedCount} chip={chip} visit={barVisitLive} word={barWord} updated={barUpdated} />
+        )} {editingAddress ? <Suspense fallback={null}>{/* THE EDITING PAGE INSIDE THE BOOKMARK (EDIT TABS 6, unit (a)): its Save and Cancel are the bookmark's actions */}<DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})} draft={draft}><EditingPage address={editingAddress} /></DossierRail></Suspense> : (<>{/* THE WASH (EDIT KIT 2, K5): while a part is open on the editing page, the name bar above stays and the page stands in place of all below; inert but on the maker's own page (G-P1) */}
         {/* §807(b) — a shared world shows its machinery proudly: the read-only
             public dossier keeps the "How this was simulated" drawer trigger.
             THE ONE BOUNDARY FOR THIS CHUNK, and it NARRATES (the witnessed-wait
             ratchet): PublicSimulationBand deliberately carries no Suspense of its
             own, so this fallback covers both its lazy import and the drawer's. */}
-        {publicDossier && <Suspense fallback={<div role="status" style={{ padding: `${SP.sm}px ${SP.lg}px 0`, color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the simulation record…</div>}><PublicSimulationBand settlement={rawSettlement} /></Suspense>}
+        {publicDossier && (!rail?.visit || rail.visit.band) && <Suspense fallback={<div role="status" style={{ padding: `${SP.sm}px ${SP.lg}px 0`, color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening…</div>}><PublicSimulationBand settlement={rawSettlement} /></Suspense>}
         {/* P121 — Single chrome band below the header — collapses the old violet
             narrative-layer strip + owner/visitor actions strip into one calm row
             (see DossierActionBand). Skipped in readOnly (public viewer), where
@@ -917,27 +936,12 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
         {!flag('settlementWorkbench') && !publicDossier && !playerView && (
           <Suspense fallback={null}><PendingChangesBar /></Suspense>
         )}
-        {/* The dossier search (X-19b; its placeholder holds the row while the chunk loads), then the group strip (P102 / D-1). */}
-        <Suspense fallback={<div aria-hidden="true" style={{ minHeight: 34 }} />}><DossierSearchBar query={searchQuery} onQueryChange={setSearchQuery} settlement={activeSettlement} tabs={allTabs} publicDossier={publicDossier} playerView={playerView} onOpenTab={setActiveTab} /></Suspense>
-        <DossierGroupTabStrip
-          visibleGroupEntries={visibleGroupEntries} selectedGroup={selectedGroup} handleGroupClick={handleGroupClick}
-        />
-        {/* Sub-tab strip. Desktop = scroll-arrow strip (unchanged); mobile =
-            MobileTabStrip. idPrefix="sf" keeps the sf-tab-/sf-panel- id namespace
-            the content panel's aria-labelledby needs in both modes. */}
-        {mobile ? (
-          <MobileTabStrip tabs={tabs} value={selectedTab} onChange={setActiveTab} ariaLabel="Dossier tabs" idPrefix="sf" />
-        ) : (
-          <DossierTabStrip
-            scroll={scroll}
-            scrollRef={scrollRef}
-            tabs={tabs}
-            selectedTab={selectedTab}
-            setActiveTab={setActiveTab}
-          />
-        )}
+        {/* The dossier search (X-19b; its placeholder holds the row while the chunk loads), then the index of tabs (LOOK CHROME 1). */}
+        {!addingKind && <Suspense fallback={<div aria-hidden="true" style={{ minHeight: 34 }} />}><DossierSearchBar query={searchQuery} onQueryChange={setSearchQuery} settlement={activeSettlement} tabs={allTabs} publicDossier={publicDossier} playerView={playerView} onOpenTab={setActiveTab} /></Suspense>}
+        {!addingKind && <DossierTabStrip visibleGroupEntries={visibleGroupEntries} selectedGroup={selectedGroup} handleGroupClick={handleGroupClick}
+          tabs={tabs} selectedTab={selectedTab} setActiveTab={setActiveTab} />}
         {/* Content — dimmed overlay during regenerate so the user sees "something is changing" */}
-        <div style={{ position: 'relative', minHeight: 300, background: swatch['#FAF8F4'] }}>
+        <div style={{ position: 'relative', minHeight: 300, background: 'var(--dossier-ground-paint, var(--sem-page-bg))' }}>
           {/* ── Banners above tab content ────────────────────────────────────────
               Banner targeting:
                 • Thesis (identity-level prose) lives only on Summary & Overview —
@@ -975,7 +979,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             onDismissRegenDelta={clearLastRegenerationDelta}
           />}
           {/* Regenerate overlay — floats progress above the dimmed existing content */}
-          {aiRegenerating && (
+          {(aiRegenerating || (aiLoading && !playerView && !publicDossier)) && ( /* the overlay also takes a first narration (LOOK FRAME 8) */
             <div
               style={{
                 position: 'absolute', top: 10, left: '50%', transform: 'translateX(-50%)',
@@ -989,6 +993,11 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
               {displayProgress || 'Regenerating\u2026'}
             </div>
           )}
+          {/* THE RAIL (organic/DossierRail.jsx) round the tab's page: its sections and, on the owner's page, the actions; on a made
+              draft's page (Create hands `draft`) the draft's own three controls (DRAFT ACTIONS 1). */}
+          <DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})}
+            {...(rail?.visit ? { visit: { ...rail.visit, few: communityTabs.some((c) => c.id === selectedTab) } } : null)} draft={draft} aiLoading={aiLoading}
+            aiRegenerating={aiRegenerating} displayProgress={displayProgress} narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={getCost} adding={addingKind || phone ? null : addingActOf(selectedTab, crisisMarkShown ? townDoor : null)}>
           <Suspense
             fallback={
               // Lightweight skeleton matching a tab's rough shape (a heading bar
@@ -1026,11 +1035,12 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
                 {searchQuery.trim() ? (
                   <DossierSearchResults settlement={activeSettlement} query={searchQuery} tabs={allTabs} publicDossier={publicDossier} playerView={playerView}
                     npcProps={{ pinnedIds, onTogglePin, canAuthorNpc: npcAuthoringAllowed }} onOpenTab={setActiveTab}>{renderTab()}</DossierSearchResults>
-                ) : renderTab()}
+                ) : addingKind ? <TownAddingPage kind={addingKind} saveId={saveId} onClose={() => setTownAdding(null)} /> : <TownPagesOpen.Provider value={townDoor}>{renderTab()}</TownPagesOpen.Provider>}
                 </VoicesAudience>
               </div>
             </FeatureErrorBoundary>
           </Suspense>
+          </DossierRail>
           {/* The dossier foot's house seal + counterseal (HouseColophon) was
               removed from the dossier surface per owner order (2026-07-21): the
               identity mark and its motto caption no longer close the on-screen
@@ -1038,14 +1048,15 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
               PDF export cover — those are untouched (HouseColophon remains used by
               components/organic/samples/DossierSample + howto/AboutManifesto). */}
           <style>{'@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }'}</style>
-        </div>
+        </div></>)}
       </div>
       <SettlementWorkbenchMount enabled={flag('settlementWorkbench') && !publicDossier && !playerView}
         readOnly={readOnly && (!mapCanEdit || !npcAuthoringAllowed)} />
       {/* P142 / D-6 — Table View overlay. Rendered as a sibling of the dossier
           card so it takes over the full viewport. Gated on flag + the
-          tableViewOpen pref so the lazy chunk only loads when actually opened. */}
-      {flag('tableView') && tableViewOpen && (
+          tableViewOpen pref so the lazy chunk only loads when actually opened. CURES AFTER 1 (A): held off the page,
+          whatever the store holds, while the session view's switch (config/sessionView.js) is false. */}
+      {SESSION_VIEW_SHOWN && flag('tableView') && tableViewOpen && (
         <Suspense fallback={null}>
           <TableView
             settlement={activeSettlement} audience={publicDossier || playerView ? 'reader' : 'owner'}
@@ -1056,7 +1067,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       <DossierAiConfirms
         pendingAiAction={pendingAiAction} onConfirmContext={confirmGuidedAiAction} onCancelContext={() => setPendingAiAction(null)}
         pendingRegenerate={pendingRegenerate} onConfirmRegenerate={confirmRegenerate} onCancelRegenerate={() => setPendingRegenerate(false)}
-        regenerateBody={`This discards the current narrative prose and generates a new one${isConfigured ? `, spending ${getCost('narrative')} credits` : ''}. The raw simulation is unchanged.`}
+        regenerateBody={`This replaces the current narrative${isConfigured ? `, for ${getCost('narrative')} credits` : ''}.`}
       />
      </RealmEntityContext.Provider>
     </DossierEntityContext.Provider>

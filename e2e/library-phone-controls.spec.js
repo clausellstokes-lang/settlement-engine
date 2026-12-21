@@ -68,7 +68,9 @@ async function measureRow(page, name) {
     if (!tr) return { missing: true };
     const box = tr.closest('table').parentElement;
     box.scrollLeft = 0;
-    const controls = [...tr.querySelectorAll('[data-card-actions] button')];
+    // RE-AIMED (CURES BROWSER 3): the separate "Open" went with LIBRARY SHEET 1 (L4): the settlement's name is the control that
+    // opens it (spoken "Open" and the name), so the row's action controls are that name's press and the action cell's.
+    const controls = [...tr.querySelectorAll('h3 button, [data-card-actions] button')];
     // Bring the row to the middle of the screen vertically only; never sideways.
     window.scrollTo(0, window.scrollY + tr.getBoundingClientRect().top - window.innerHeight / 2);
     const b = box.getBoundingClientRect();
@@ -95,8 +97,9 @@ for (const [kind, name] of [['a campaign folder card', 'Hearthfell'], ['an unass
     await page.goto('/settlements');
     await page.waitForFunction(() => !document.querySelector('[data-sf-route-loading]'));
     await expect(page.getByRole('heading', { name: 'Library', exact: true })).toBeVisible();
-    await expect(page.getByRole('status', { name: 'Loading saves' })).toHaveCount(0);
-    await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
+    await expect(page.getByRole('status', { name: 'Loading saved settlements' })).toHaveCount(0);
+    // the row's heading is spoken as its press, "Open" and the name (LIBRARY SHEET 1, L4)
+    await expect(page.getByRole('heading', { name: `Open ${name}`, exact: true })).toBeVisible();
     const m = await measureRow(page, name);
     expect(m.missing, `${name}'s row is on the page`).toBe(false);
     expect(m.count, `${name}'s row carries its action controls`).toBeGreaterThanOrEqual(3);

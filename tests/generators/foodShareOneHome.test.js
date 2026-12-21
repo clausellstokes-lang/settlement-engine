@@ -76,7 +76,8 @@ describe('the food share has one home, the writer\'s record', () => {
     // (iii) and (v): the summary prints the share it is handed; a share of nothing is no strain
     const strain = STRAIN.exec(summary);
     if (strain) expect(Number(strain[1])).toBe(rec.gapPct);
-    if (rec.gapPct === 0) expect(summary).not.toMatch(/PROVISIONING STRAIN/);
+    expect(typeof s.economicViability.summary, 'the summary is a sentence the town stores').toBe('string');
+    if (rec.gapPct === 0) expect(summary).not.toMatch(/PROVISIONING STRAIN/); // anchored: the summary is proven a stored string on the line above
     // and a form that says the need is met (support, self-sufficient) stands only beside a share of nothing
     if (/PROVISIONING SUPPORT|self-sufficient/.test(summary)) expect(rec.gapPct).toBe(0);
   });

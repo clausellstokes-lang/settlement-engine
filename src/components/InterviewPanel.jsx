@@ -12,6 +12,7 @@
  * guess as record.
  */
 
+import '../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { useState, useMemo, useCallback } from 'react';
 import { X, ThumbsUp, ThumbsDown } from 'lucide-react';
 import { useStore } from '../store/index.js';
@@ -76,14 +77,16 @@ function AnswerSegments({ segments }) {
     <div data-testid="interview-answer" style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
       {(Array.isArray(segments) ? segments : []).map((seg, i) => (
         seg.register === 'cited' ? (
-          <div key={i} style={{ borderLeft: `2px solid ${SLATE}`, paddingLeft: SP.sm }}>
+          // ON THE PAPER (CARDS 4, AA-9 point 4): no side bar; its 2 px join the left padding, so the words keep their place.
+          <div key={i} style={{ paddingLeft: SP.sm + 2 }}>
             <p style={{ margin: 0, fontSize: FS.sm, color: BODY, lineHeight: 1.45 }}>{seg.text}</p>
             <CitationChips citations={seg.citations} />
           </div>
         ) : (
-          <div key={i} data-testid="interview-conjecture" style={{ borderLeft: `2px dashed ${MUTED}`, paddingLeft: SP.sm }}>
+          // ON THE PAPER (CARDS 4; the aside's form, the chair's ruling of 06:56 UTC): the kit's Quotation, on the same element.
+          <div key={i} data-testid="interview-conjecture" className="lk-quote">
             <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-              Conjecture · not in the record
+              Conjecture · not on record
             </span>
             <p style={{ margin: 0, fontSize: FS.sm, color: MUTED, fontStyle: 'italic', fontFamily: serif_, lineHeight: 1.5 }}>{seg.text}</p>
           </div>
@@ -264,8 +267,8 @@ export default function InterviewPanel({ open = false, onClose, initialQuestion 
                   {ti === lastIdx && (
                     <>
                       <span style={{ flex: 1 }} />
-                      <IconButton Icon={ThumbsUp} label="Answer was helpful" size="sm" onClick={() => rate(true)} aria-pressed={feedback === 'up'} />
-                      <IconButton Icon={ThumbsDown} label="Answer was not helpful" size="sm" onClick={() => rate(false)} aria-pressed={feedback === 'down'} />
+                      <IconButton Icon={ThumbsUp} word="Helpful" label="Answer was helpful" size="sm" onClick={() => rate(true)} aria-pressed={feedback === 'up'} />
+                      <IconButton Icon={ThumbsDown} word="Not helpful" label="Answer was not helpful" size="sm" onClick={() => rate(false)} aria-pressed={feedback === 'down'} />
                     </>
                   )}
                 </div>
@@ -281,8 +284,8 @@ export default function InterviewPanel({ open = false, onClose, initialQuestion 
         aria-label={hasThread ? 'Your follow-up for the Interview' : 'Your question for the Interview'}
         placeholder={
           hasThread
-            ? 'Ask a follow-up… (it remembers what you already asked)'
-            : (audience === 'player' ? 'Ask something safe to share with the party…' : 'Why does the temple hate the guild? Is the road safe? …')
+            ? 'Ask a follow-up…'
+            : (audience === 'player' ? 'Ask a question…' : 'Why does the temple hate the guild? Is the road safe? …')
         }
         rows={2}
         style={{

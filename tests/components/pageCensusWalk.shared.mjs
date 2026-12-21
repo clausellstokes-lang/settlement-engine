@@ -106,7 +106,7 @@ export async function walkDossier(container, { fireEvent, waitFor, expect }) {
         await waitFor(() => { const p = container.querySelector(`#sf-panel-${id}`); expect(p).toBeTruthy(); expect((p?.textContent || '').length).toBeGreaterThan(15); }, { timeout: 10000 });
       } catch { /* an empty panel is read as it is */ }
       const panel = container.querySelector(`#sf-panel-${id}`);
-      const name = `${groupName}/${tabName}`;
+      const name = `${groupName}/${storedGroupingOfPrinted(tabName)}`;
       if (!panel) { views[name] = ['[NO PANEL]']; continue; }
       const seen = new Set(); /** @type {string[]} */ const acc = [];
       const snap = () => { for (const l of linesOf(panel)) if (!seen.has(l)) { seen.add(l); acc.push(l); } };
@@ -129,3 +129,4 @@ export async function walkDossier(container, { fireEvent, waitFor, expect }) {
   }
   return views;
 }
+import { storedGroupingOfPrinted } from '../../src/data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the view keeps its stored key ('Systems/Defense')

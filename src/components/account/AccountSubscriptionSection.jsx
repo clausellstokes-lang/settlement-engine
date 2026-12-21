@@ -11,16 +11,12 @@ import { lazy as _lazy, Suspense as _Suspense, useEffect, useState } from 'react
 import { getTierDisplayName, getActivePacks } from '../../config/pricing.js';
 import { isConfigured, supabase } from '../../lib/supabase.js';
 import { t } from '../../copy/index.js';
-import { GOLD, GOLD_BG, INK, MUTED, SECOND, CARD, sans, serif_, SP, FS, swatch, AMBER, launchSkin } from '../theme.js';
+import { GOLD, INK, MUTED, SECOND, CARD, sans, serif_, SP, FS, swatch, AMBER, launchSkin } from '../theme.js';
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
-import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
-import { DOOR } from '../../lib/underDevelopment.js';
-import { purchasesOpen } from '../../lib/launchGate.js';
+import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
 import { useFounderTileEligible } from '../../hooks/useFounderTileEligible.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 // P116 / X-8 — Founder Lifetime tile, audience-gated to worldbuilder
 // behavior. Self-gates inside; renders null for non-worldbuilder users.
 const FounderTile = _lazy(() => import('../pricing/FounderTile.jsx'));
@@ -39,7 +35,6 @@ export default function AccountSubscriptionSection({
   handlePurchase,
   onNavigatePricing,
 }) {
-  const mobile = useIsMobile();
   const isFree = !isElevated && auth.tier !== 'premium';
   // ⛔ THE HYDRATION GATE (LD-6 item 2, second half). `auth.tier` reads 'anon'/
   // 'free' until the session resolves, so mid-hydration a paying Cartographer is
@@ -80,100 +75,57 @@ export default function AccountSubscriptionSection({
   }, [userId]);
   return (
     <Section title={t('account.subscriptionHeading')} tone="feature">
-      <div style={{ display: 'flex', gap: SP.lg, flexWrap: 'wrap' }}>
-        {/* Tier card — P125 / AC-1 grows an "unlock" footer for free users. */}
-        <div style={{
-          flex: '1 1 180px',
-          background: GOLD_BG,
-          border: `1px solid rgba(160,118,42,0.2)`,
-          overflow: 'hidden',
-        }}>
-          <div style={{ padding: SP.lg, textAlign: 'center' }}>
-            <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: SP.xs }}>
-              {t('account.cardCurrentTier')}
-            </div>
-            <div style={{
-              fontSize: FS.xxl, fontWeight: 700, fontFamily: serif_,
-              color: isElevated ? '#7c3aed' : auth.tier === 'premium' ? '#2a7a2a' : GOLD,
+      {/* THE THREE TILES AS ONE LIST ON THE PAPER (ACCOUNT SHEET 1): a row each for the plan, the credits and the
+          saves, a hairline between rows (styles/accountSheet.css); no ground, no frame. Every word, figure and state is
+          today's, in today's order and inks; a row's note stands under it where the tile's footer stood. */}
+      <div className="acct-list">
+        {/* The plan's row. P125 / AC-1: the "unlock" note for free users. */}
+        <div className="acct-list__row">
+          <div className="acct-list__head">
+            <div className="acct-list__label">{t('account.cardCurrentTier')}</div>
+            <div className="acct-list__value" style={{
+              fontFamily: serif_,
+              color: isElevated ? '#7c3aed' : auth.tier === 'premium' ? '#2a7a2a' : swatch['#6B5340'], // FIXES 7, i-4: the plan's name in the house ink (it was the gold, 2.2 to 1)
               textTransform: 'uppercase',
             }}>
               {isElevated ? t('account.fullAccess') : getTierDisplayName(auth.tier)}
             </div>
           </div>
-          {!isElevated && auth.tier !== 'premium' && (
-            <div style={{
-              padding: `${SP.sm}px ${SP.md}px`,
-              background: 'rgba(124,58,237,0.06)',
-              borderTop: '1px solid rgba(124,58,237,0.20)',
-              fontSize: proseFontSize(FS.xs, mobile), color: swatch['#3A2F18'], lineHeight: 1.5,
-            }}>
-              {/* SB3 (the seventeenth chair's ruling T-35): two sentences, the mark (W-146) ending
-                  the one that names only closed things while either of its doors is closed. */}
-              <b style={{ color: swatch['#7C3AED'] }}>Cartographer unlocks:</b> unlimited saves and unlimited
-              PDF/JSON export. It also unlocks neighbours and custom content.
-              <UnderDevelopmentMark doors={[DOOR.REALM, DOOR.CUSTOM_CONTENT]} />
-            </div>
-          )}
         </div>
 
-        {/* Credits card — grows "try Narrate" footer when balance is 0. */}
-        <div style={{
-          flex: '1 1 180px',
-          background: 'rgba(124,58,237,0.06)',
-          border: '1px solid rgba(124,58,237,0.15)',
-          overflow: 'hidden',
-        }}>
-          <div style={{ padding: SP.lg, textAlign: 'center' }}>
-            <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: SP.xs }}>
-              {t('account.cardCredits')}
-            </div>
-            <div style={{ fontSize: FS.xxl, fontWeight: 700, color: swatch['#7C3AED'] }}>
+        {/* The credits' row: the free-narration note when the balance is 0 and the free narration is unused.
+            PLAIN REST 1 (the owner's point 15): the promise of the free first narration stays, and prints only with it. */}
+        <div className="acct-list__row">
+          <div className="acct-list__head">
+            <div className="acct-list__label">{t('account.cardCredits')}</div>
+            <div className="acct-list__value" style={{ color: swatch['#7C3AED'] }}>
               {isElevated ? '\u221E' : creditBalance}
             </div>
           </div>
-          {!isElevated && creditBalance === 0 && (
-            <div style={{
-              padding: `${SP.sm}px ${SP.md}px`,
-              background: 'rgba(124,58,237,0.10)',
-              borderTop: '1px solid rgba(124,58,237,0.25)',
-              fontSize: proseFontSize(FS.xs, mobile), color: swatch['#3A2F18'], lineHeight: 1.5,
-            }}>
-              <b style={{ color: swatch['#7C3AED'] }}>Try Narrate.</b> Turn a settlement's data
-              into table-ready prose.
-              {freeNarrationUnused && <>{' '}<span style={{ color: swatch['#2A7A2A'], fontWeight: 700 }}>Your first narration is free.</span></>}
+          {!isElevated && creditBalance === 0 && freeNarrationUnused && (
+            <div className="acct-list__note" style={{ color: swatch['#3A2F18'] }}>
+              <span style={{ color: swatch['#2A7A2A'], fontWeight: 700 }}>Your first narration is free.</span>
             </div>
           )}
         </div>
 
-        {/* Saves card — grows "one save left" / "saves full" footer. */}
-        <div style={{
-          flex: '1 1 180px',
-          background: 'rgba(42,122,42,0.06)',
-          border: '1px solid rgba(42,122,42,0.15)',
-          overflow: 'hidden',
-        }}>
-          <div style={{ padding: SP.lg, textAlign: 'center' }}>
-            <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: SP.xs }}>
-              {t('account.cardSaves')}
-            </div>
-            <div style={{ fontSize: FS.xxl, fontWeight: 700, color: swatch['#2A7A2A'] }}>
+        {/* The saves' row: the "one save left" / "saves full" note. */}
+        <div className="acct-list__row">
+          <div className="acct-list__head">
+            <div className="acct-list__label">{t('account.cardSaves')}</div>
+            <div className="acct-list__value" style={{ color: swatch['#2A7A2A'] }}>
               {activeSaves} / {maxSaves === Infinity ? '\u221E' : maxSaves}
             </div>
-            {inactiveSaves > 0 && (
-              <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, marginTop: SP.xs }}>
-                {inactiveSaves} inactive retained
-              </div>
-            )}
           </div>
+          {inactiveSaves > 0 && (
+            <div className="acct-list__note" style={{ color: MUTED }}>
+              {inactiveSaves} inactive retained
+            </div>
+          )}
           {!isElevated && maxSaves !== Infinity && activeSaves >= maxSaves - 1 && (
-            <div style={{
-              padding: `${SP.sm}px ${SP.md}px`,
-              background: 'rgba(208,128,32,0.10)',
-              borderTop: '1px solid rgba(208,128,32,0.30)',
-              fontSize: proseFontSize(FS.xs, mobile), color: swatch['#3A2F18'], lineHeight: 1.5,
-            }}>
+            <div className="acct-list__note" style={{ color: swatch['#3A2F18'] }}>
               <b style={{ color: AMBER }}>
-                {activeSaves >= maxSaves ? 'Saves full.' : 'One save left.'}
+                {activeSaves >= maxSaves ? 'Library full.' : 'Room for one more.'}
               </b>{' '}
               {/* "cloud sync" struck (TIER-PARITY-FIX V6's rule, routed to SW-9): free saves are server
                   rows too (migrations 014/024/033), so sync is no Cartographer difference. */}
@@ -209,17 +161,19 @@ export default function AccountSubscriptionSection({
             onClick={handleManageBilling}
             disabled={portalBusy || !isConfigured}
           >
-            {portalBusy ? 'Opening portal...' : 'Manage subscription'}
+            {portalBusy ? 'Opening billing…' : 'Manage subscription'}
           </Button>
         </div>
       )}
 
-      {/* Purchase credits (inline) */}
-      {!isElevated && (
+      {/* Purchase credits (inline). THE OWNER (2026-12-18): while the launch controls are hidden (lib/launchGate.js ::
+          launchControlsShown) the three packs open nothing, so the block whole, heading and intro with it, is not drawn
+          (the chair's ruling of 00:08 UTC on 2026-12-19, row 6). */}
+      {!isElevated && launchControlsShown() && (
         <div style={{ marginTop: SP.lg }}>
           <div style={{
             display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: SP.md,
-            fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: SECOND,
+            fontSize: FS['14'], fontWeight: 700, color: SECOND,
             textTransform: 'uppercase', letterSpacing: '0.06em',
           }}>
             {t('account.purchaseCreditsLabel')}
@@ -229,7 +183,7 @@ export default function AccountSubscriptionSection({
             <div style={{
               padding: `${SP.sm}px ${SP.md}px`, marginBottom: SP.md,
               background: swatch.dangerBg, border: '1px solid #e8b0b0',
-              fontSize: FS.sm, color: swatch.danger,
+              fontSize: FS['14'], color: swatch.danger,
             }}>
               {purchaseError}
             </div>
@@ -266,13 +220,13 @@ export default function AccountSubscriptionSection({
                     <span style={{
                       position: 'absolute', top: -8, right: -4,
                       padding: '2px 6px', background: accent,
-                      color: swatch.white, fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800,
+                      color: swatch.white, fontSize: FS['14'], fontWeight: 800,
                     }}>{p.discount}</span>
                   )}
                   <span style={{ fontSize: FS.lg, fontWeight: 700, ...(purchasesAreOpen ? { color: INK } : launchSkin.shimmer) }}>{p.credits}</span>
-                  <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: purchasesAreOpen ? MUTED : launchSkin.ink }}>credits</span>
-                  <span style={{ fontSize: FS.md, fontWeight: 700, color: purchasesAreOpen ? accent : launchSkin.ink }}>{p.price}</span>
-                  <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: purchasesAreOpen ? MUTED : launchSkin.ink }}>{purchasing === key ? 'Redirecting...' : p.perCredit + '/ea'}</span>
+                  <span style={{ fontSize: FS['14'], color: purchasesAreOpen ? MUTED : launchSkin.ink }}>credits</span>
+                  <span style={{ fontSize: FS['14'], fontWeight: 700, color: purchasesAreOpen ? accent : launchSkin.ink }}>{p.price}</span>
+                  <span style={{ fontSize: FS['14'], color: purchasesAreOpen ? MUTED : launchSkin.ink }}>{purchasing === key ? 'Opening checkout…' : p.perCredit + ' each'}</span>
                   {/* The pill wraps inside the tile with narrower side padding, so three
                       tiles still share a 375px phone row; narrower screens wrap the row. */}
                   {!purchasesAreOpen && (

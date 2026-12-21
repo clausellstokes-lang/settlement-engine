@@ -79,7 +79,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
           style={{ ...type.body, fontSize: pt['9.5'] }}
         />
         <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 2 }}>
-          Judged at the first survey; not re-run since.
+          Judged at the first survey.
         </Text>
       </Callout>
 

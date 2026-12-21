@@ -17,6 +17,9 @@
  * and decorative chips are plain spans (§3.8); <section aria-labelledby> + h2.
  */
 
+import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
+// Home's own outline (CURES LOOK 4, (h1)(a)): each cream scene's sheet dissolves along it (siteLate.css, its section).
+import '../../styles/wash/wash-home.css';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
@@ -24,11 +27,13 @@ import { purchasesOpen } from '../../lib/launchGate.js';
 import WelcomeJourneyBackdrop from './WelcomeJourneyBackdrop.jsx';
 import { fontFamily, radius } from '../../design/tokens.js';
 import {
-  INK, SECOND, BODY, MUTED, GOLD, GOLD_TXT, GOLD_BG,
-  PARCH, PARCH_100, BORDER,
-  FS, SP, R, ELEV, sans, serif_,
+  INK, SECOND, BODY, GOLD, GOLD_TXT,
+  PARCH, PARCH_100, BORDER, CARD,
+  FS, SP, sans, serif_,
 } from '../theme.js';
 import { tl } from '../../copy/landing.js';
+import { t } from '../../copy/index.js';
+import { DEFAULT_DAILY_FULL_CAP } from '../../lib/anonGenCounter.js';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the third stop sells
 // the Realm and custom content, so it wears the two words while either door is closed, and its
 // "See Cartographer" control and its caption are withheld while the Realm's door is closed.
@@ -39,8 +44,8 @@ import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 /** The doors the third stop and the closer's Cartographer line sell. */
 const REALM_STOP_DOORS = Object.freeze([DOOR.REALM, DOOR.CUSTOM_CONTENT]);
-/** The closer strip's tier whose first sentence sells a closed thing, and where it ends. */
-const CLOSED_TIER_SENTENCE = Object.freeze({ Cartographer: 'custom content.' });
+/** The closer strip's tier whose line names a closed thing, and where the name ends (the mark follows it). */
+const CLOSED_TIER_SENTENCE = Object.freeze({ Cartographer: 'The Realm:' });
 // Config-sourced tier facts (brief §4 / ruling #6): the closer tier strip
 // interpolates these instead of hand-typing the numbers, so a catalog change
 // (anon size ceiling, free save cap) can never drift from what the strip shows.
@@ -68,74 +73,100 @@ import { isConfigured as galleryBackendConfigured } from '../../lib/supabase.js'
 // single-sourced without making the landing pay for the create page's closure.
 const FoundingWorlds = lazy(() => import('../generate/FoundingWorlds.jsx'));
 import {
-  MiniDossierCard, VoiceCards, VoiceNarrateButton, AdvanceTimeCard, RealmMapCard, SCENE, cardStyle,
+  MiniDossierCard, VoiceCards, VoiceNarrateButton, AdvanceTimeCard, RealmMapCard, SCENE, SAMPLE_SIZE_WORD,
 } from './LandingArtifacts.jsx';
 import { settlementCardImage, tierStockImage } from '../../domain/display/tierStockImage.js';
 
 const MONO = fontFamily.mono;
+// The house's secondary ink (#6B5340, src/styles/organicVars.css), for ink type on paper plates.
+const SECONDARY_INK = 'var(--oc-ink-secondary)';
 const CONTENT_MAX = 1080; // spec §4 content column
 
-// Cream parchment on a photographic hero (>0.88 alpha) — the panel that holds
-// text on the painted (01/04) sections so prose never sits on the painting (§5).
-const PANEL_BG = 'rgba(255,251,245,0.9)';
+// THE SCENE'S ONE SHEET (CURES LOOK 4, (h1)(a)): the text stands on the scene's sheet of paper (`.sf-home-sheet`,
+// siteLate.css), never on a plate of its own: no card, frame, fill or shadow inside a sheet.
+const SHEET = 'sf-home-sheet';
 
 // ── Shared style fragments ───────────────────────────────────────────────────
 const h2Style = (isMobile) => ({ margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['26'] : FS['34'], fontWeight: 600, lineHeight: 1.15, color: INK });
 const proseStyle = { margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: FS.xl, lineHeight: 1.65, color: BODY };
-const panelStyle = { background: PANEL_BG, border: `1px solid ${BORDER}`, borderRadius: R.lg, boxShadow: ELEV[1], padding: '28px 30px' };
+const panelStyle = {};
+// ORDER 7 (the chair, on the sample's second pass): each sentence of a two-sentence heading
+// starts its own line, and a sentence that wraps is balanced, so no word stands alone on a
+// last line. Typesetting only: the first part keeps its trailing space, so the heading's text
+// is the copy key's to the character (site-page landing step 7, 2026-12-08). `blocks`: each
+// sentence its own balanced block (a sentence that wraps); without it, one line break. The
+// closing heading is not set this way: the owner's veto of 2026-12-09 gave the closing stop
+// back today's drawing (6fbd84e61), its heading one text node with the base's style.
+const BALANCED = { textWrap: 'balance' };
+const SENTENCE = { display: 'block', textWrap: 'balance' };
+function sentenceLines(text, blocks = false) {
+  const s = String(text);
+  const m = /[.!?](\s+)\S/.exec(s);
+  if (!m) return s;
+  const cut = m.index + 1 + m[1].length;
+  if (blocks) return <><span style={SENTENCE}>{s.slice(0, cut)}</span><span style={SENTENCE}>{s.slice(cut)}</span></>;
+  return <>{s.slice(0, cut)}<br />{s.slice(cut)}</>;
+}
+// The closer's link to the plans: a control, so sentence case (T-49 point 3 (c); the strict pass, ruled line 40).
 const capsLink = {
-  fontFamily: sans, fontSize: FS.sm, fontWeight: 800, letterSpacing: '0.04em',
-  textTransform: 'uppercase', color: GOLD_TXT,
+  fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: GOLD_TXT,
 };
 
 // ⛔ ONE ASK AT THE TOP, ONE AT THE END (owner, 2026-09-19). The two "Read on" links that
 // carried the reader between stops were cut as signposts (RULED-1 L7, 2026-12-08): the
 // section label below each stop already says where the reader is. Forging, pricing and the
 // gallery stay reachable: the hero and closer CTAs, the brief card's "Forge this exact town",
-// `voice.pricingLink`, `closer.fullPricing`, and each commons row's own 'Open' button.
+// the hero's `voice.pricingLink` (beside the free line since 2026-12-08), `closer.fullPricing`,
+// and each commons row's own 'Open' button.
 
 // The track minimum is capped at the column's own width: on a 390px phone the stop's
 // content box is 366px, and a bare 380px minimum pushed the page 2px sideways.
 const twoColGrid = (gap = 28) => ({ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(380px, 100%), 1fr))', gap, alignItems: 'center' });
 
 // ── The salt-road waypoint spine (spec §4) ───────────────────────────────────
+// `dark` is the closer's marker alone, and it keeps the base's drawing (6fbd84e61): the round
+// pill on the dark ground, its round dot and its fading road segment. The owner struck the
+// square marker on the closer on 2026-12-09; the four stops before it keep theirs.
 function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }} aria-hidden="true">
-      <div style={{
+    // The road's line, its dot and the stop's labels are hidden from speech; the door's mark is not (the strict pass,
+    // unit A, row D2: it is the one line of the stop that says the Realm is closed).
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div aria-hidden="true" style={{
         width: 1, height: 56,
-        background: dark
-          ? 'linear-gradient(rgba(244,234,208,0), rgba(244,234,208,0.55))'
-          : 'linear-gradient(rgba(74,59,34,0), rgba(74,59,34,0.5))',
+        background: dark ? 'linear-gradient(rgba(244,234,208,0), rgba(244,234,208,0.55))' : BORDER,
       }} />
-      <div style={{
-        width: 11, height: 11, borderRadius: radius.button, background: GOLD,
-        border: dark ? '2px solid rgba(251,245,230,0.9)' : '2px solid rgba(255,251,245,1)',
-        boxShadow: ELEV[1], margin: `${SP.sm}px 0`,
+      <div aria-hidden="true" style={{
+        width: 11, height: 11, background: GOLD,
+        border: dark ? '2px solid rgba(251,245,230,0.9)' : `2px solid ${CARD}`,
+        ...(dark ? { borderRadius: radius.button } : null), // the road's points round, without their shadow (LOOK SITE 1 unit 4; the chair's ruling of 02:56 UTC on 2026-12-16)
+        margin: `${SP.sm}px 0`,
       }} />
+      {/* The stop's label and its gold mark are words in spaced capitals, never pills (LOOK SITE 1, unit 4). */}
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', justifyContent: 'center' }}>
-        <span style={{
-          fontFamily: MONO, fontSize: FS.xs, letterSpacing: '0.12em', textTransform: 'uppercase',
-          color: dark ? 'rgba(244,234,208,0.85)' : SECOND,
-          background: dark ? 'transparent' : 'rgba(255,251,245,0.9)',
-          border: dark ? '1px solid rgba(244,234,208,0.35)' : `1px solid ${BORDER}`,
-          borderRadius: radius.button, padding: '4px 14px', whiteSpace: 'nowrap', lineHeight: 1.4,
+        <span aria-hidden="true" style={{
+          fontFamily: MONO, fontSize: FS['14'], letterSpacing: '0.12em', textTransform: 'uppercase',
+          ...(dark
+            ? { color: 'rgba(244,234,208,0.85)', background: 'transparent', border: '1px solid rgba(244,234,208,0.35)' }
+            : { color: BODY }), // a word, not a plate (LOOK SITE 1 unit 4; restored over the merge, the chair's ruling of 02:56 UTC)
+          padding: '4px 14px', whiteSpace: 'nowrap', lineHeight: 1.4,
         }}>
           {pill}
         </span>
         {goldPill && (
-          <span style={{
-            fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.08em',
-            textTransform: 'uppercase', color: GOLD_TXT, background: GOLD_BG,
-            border: `1px solid ${GOLD}`, borderRadius: radius.button, padding: '4px 12px',
-            whiteSpace: 'nowrap', lineHeight: 1.4,
+          // The Cartographer mark is words, no pill (CURES LOOK 4, (h1)(d)): spaced capitals, 12 px, weight 700, the secondary ink.
+          <span aria-hidden="true" data-label-words="" style={{
+            fontFamily: sans, fontSize: FS.sm, fontWeight: 700, letterSpacing: '0.1em',
+            textTransform: 'uppercase', color: 'var(--oc-ink-secondary)',
+            padding: '4px 0', whiteSpace: 'nowrap', lineHeight: 1.4,
           }}>
             {goldPill}
           </span>
         )}
-        {/* The mark at the waypoint's own face, at the chrome floor (12 px). */}
+        {/* The mark at the waypoint's own face, at 14 px: it is a phrase, not a small capitals label (the
+            strict pass's floor of letters, part two, row F1; it was 12). */}
         {markDoors && (
-          <span style={{ fontFamily: MONO, fontSize: FS.sm, lineHeight: 1.4 }}>
+          <span style={{ fontFamily: MONO, fontSize: FS['14'], lineHeight: 1.4 }}>
             <UnderDevelopmentMark doors={markDoors} ground={dark ? 'dark' : 'light'} />
           </span>
         )}
@@ -144,23 +175,31 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
   );
 }
 
+/**
+ * The forge stop's limit (CURES LOOK 4, (h1)(h), the chair's words of 12:18 UTC on 2026-12-16): the day's allowance by the
+ * same source as the hero's free line (`hero.ctaSubline`), its number the counter's own cap of full forges (never typed) and
+ * its noun the registry's two town forms.
+ */
+export function forgeCeiling() {
+  return tl('forge.ceiling', {
+    n: DEFAULT_DAILY_FULL_CAP,
+    towns: t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany'),
+  });
+}
+
 // Section wrappers ------------------------------------------------------------
 /** The empty band below a stop's content, before the next travel leg. */
 const sectionTail = (isMobile) => (isMobile ? SP.xxl * 2 : 84);
 const sectionPad = (isMobile) => ({ padding: isMobile ? `0 ${SP.md}px ${sectionTail(true)}px` : `0 ${SP.xxl}px ${sectionTail(false)}px` });
 // THE FADED TAIL (owner orders 2026-09-17, "Fix the small visual defects"). The header
 // is transparent over the page, so every translucent-cream stop scrolls under it, and
-// while a stop's empty bottom band passes beneath the arrow it read as a plain cream
-// strip between the shaft and the painted film. The strip was that band, not a space
-// kept for the feather (measured: at 1440x900 and scroll 2400 the layer under the
-// shaft is #forge's bottom padding, and the film begins where #forge ends). So the
-// band fades out: the cream dissolves into the film over the tail's own height, which
-// holds no content, and the painting meets the shaft at every scroll position. Masks
-// read only alpha, so the gradient's colour is a token (the ArrowPaint idiom).
-const creamTailFade = (isMobile) => {
-  const fade = `linear-gradient(${INK} calc(100% - ${sectionTail(isMobile)}px), transparent)`;
-  return { WebkitMaskImage: fade, maskImage: fade };
-};
+// while a stop's empty bottom band passed beneath the arrow it read as a plain cream
+// strip between the shaft and the painted film. THE FOG (LANDING FOG 1, the owner's order
+// of 2026-12-19): the veil is no longer the scene's own ground but its fog bank, painted
+// past the scene's box (siteLate.css, THE LANDING'S FOG), whose foot thins from the tail's
+// top into the film through the scene's generated outline, so no flat strip stands under
+// the shaft at any scroll position. The wrapper only hands the tail's height to that sheet.
+const creamTail = (isMobile) => ({ '--sf-tail': `${sectionTail(isMobile)}px` });
 
 // ── 01 · Forge — the Instant Draft artifact (InstantDraftCard) was removed per
 // owner order (2026-07-22): the Cnocby sample-draft card (MiniDossierCard) now
@@ -287,6 +326,19 @@ function FoundingWorldsReserve({ testId }) {
 // `capital` alias the ladder does not carry) into
 // src/domain/display/tierStockImage.js, which the other three now read too.
 
+// The copy line's box: the column the heading stands in, the prose's own face.
+const COPY_LINE_STYLE = { ...proseStyle, maxWidth: 640, margin: '0 auto', textAlign: 'center' };
+
+/**
+ * A row's votes in the Gallery's own words and figure (gallery/galleryUtils.js voteCountLabel: no lower than 0,
+ * "1 vote" for one). Not imported: that module would bring the Gallery's culture tables into this chunk.
+ * @param {number | null | undefined} value the row's net votes
+ */
+function voteWords(value) {
+  const n = Math.max(0, Number(value) || 0);
+  return n === 1 ? tl('commons.voteOne') : tl('commons.votes', { n });
+}
+
 function GalleryCards({ onNavigate }) {
   const [tiles, setTiles] = useState(null); // null = the fetch has not settled yet
   useEffect(() => {
@@ -316,7 +368,13 @@ function GalleryCards({ onNavigate }) {
   if (tiles === null) {
     return EXPECT_THIN_GALLERY
       ? <FoundingWorldsReserve testId="commons-awaiting-gallery" />
-      : <div data-testid="commons-awaiting-gallery" data-reserve="rows" aria-hidden="true" style={{ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, minHeight: COMMONS_ROW_H }} />;
+      : (
+        // The rows' reserve holds the copy line's footprint too (unread: hidden and out of the tree's speech).
+        <div data-testid="commons-awaiting-gallery" data-reserve="rows" aria-hidden="true">
+          <p style={{ ...COPY_LINE_STYLE, visibility: 'hidden' }}>{tl('commons.body')}</p>
+          <div style={{ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, minHeight: COMMONS_ROW_H }} />
+        </div>
+      );
   }
 
   const real = tiles.slice(0, COMMONS_SLOTS);
@@ -326,27 +384,32 @@ function GalleryCards({ onNavigate }) {
   if (real.length < COMMONS_MIN_REAL) {
     return (
       <Suspense fallback={<FoundingWorldsReserve />}>
-        <FoundingWorlds onNavigate={onNavigate} />
+        <FoundingWorlds onNavigate={onNavigate} face="landing" />
       </Suspense>
     );
   }
 
+  // ⛔ THE COPY LINE PRINTS OVER THE PUBLISHED ROWS ALONE (X-3 4 (a) (i), 2026-12-15): copying into
+  // the Library is Cartographer's act on a published row; the curated strip's button forges a new
+  // draft for anyone, so over it no paragraph stands.
   return (
+    <>
+    <p data-testid="commons-copy-line" style={COPY_LINE_STYLE}>{tl('commons.body')}</p>
     <div style={{
       maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, display: 'grid',
       gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 18,
     }}>
       {real.map((tile) => (
-        <div key={tile.slug} style={{ ...cardStyle, boxShadow: ELEV[1], overflow: 'hidden' }}>
+        <div key={tile.slug} style={{ overflow: 'hidden' }}>
           <div style={{
             position: 'relative', height: 150,
             backgroundImage: `url('${settlementCardImage(tile.imageUrl, tile.tier) || tierStockImage('village')}')`,
             backgroundSize: 'cover', backgroundPosition: 'center',
           }}>
             <span style={{
-              position: 'absolute', top: 10, right: 10, fontFamily: sans, fontSize: FS.xs, fontWeight: 800,
+              position: 'absolute', top: 10, right: 10, fontFamily: sans, fontSize: FS['14'], fontWeight: 800,
               letterSpacing: '0.05em', textTransform: 'uppercase', color: PARCH_100,
-              background: 'rgba(27,20,8,0.6)', borderRadius: R.sm, padding: '2px 8px',
+              background: 'rgba(27,20,8,0.6)', padding: '2px 8px',
             }}>{tile.tier}</span>
             <span style={{
               position: 'absolute', left: 0, right: 0, bottom: 0, padding: '26px 14px 10px',
@@ -355,20 +418,22 @@ function GalleryCards({ onNavigate }) {
             }}>{tile.name}</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, padding: '7px 14px', minHeight: 52 }}>
-            <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: MUTED }}>
-              {tl('commons.votes', { n: tile.netVotes ?? 0 })}
+            <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECONDARY_INK }}>
+              {voteWords(tile.netVotes)}
             </span>
-            <span style={{ marginLeft: 'auto', fontFamily: sans, fontSize: FS.sm, fontWeight: 800, color: SECOND }}>
-              {tile.population ?? ''}
+            {/* The figure carries its label, as the sample's card prints it (the strict pass, unit A, row E6). */}
+            <span style={{ marginLeft: 'auto', fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: SECOND }}>
+              {tile.population == null ? '' : tl('brief.population', { n: Number(tile.population).toLocaleString('en-US') })}
             </span>
             {/* Real tile → a real route (§3.8): the gallery detail view. */}
-            <Button variant="secondary" size="sm" onClick={() => onNavigate('gallery', { params: { slug: tile.slug } })}>
-              {tl('commons.open')}
+            <Button variant="secondary" size="sm" style={{ fontSize: FS['14'] }} onClick={() => onNavigate('gallery', { params: { slug: tile.slug } })}>
+              {tl('commons.open', { name: tile.name })}
             </Button>
           </div>
         </div>
       ))}
     </div>
+    </>
   );
 }
 
@@ -398,8 +463,8 @@ function FounderSeatLine() {
   const remaining = seats?.remaining;
   return (
     <div style={{
-      marginTop: SP.sm, fontFamily: sans, fontSize: FS.xs, fontWeight: 800,
-      letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(224,192,128,1)',
+      marginTop: SP.sm, fontFamily: sans, fontSize: FS['14'], fontWeight: 800,
+      letterSpacing: '0.06em', textTransform: 'uppercase', color: GOLD_TXT,
     }}>
       {typeof remaining === 'number'
         ? `${cap - remaining} of ${cap} chairs held`
@@ -427,6 +492,8 @@ function withTierMark(name, body) {
   const end = CLOSED_TIER_SENTENCE[name];
   const at = end ? body.indexOf(end) : -1;
   if (at < 0) return body;
+  // With every door it names open the mark draws nothing, so the name ends its line plainly.
+  if (!REALM_STOP_DOORS.some((door) => doorClosed(door))) return body.replace(end, end.replace(/:$/, '.'));
   const cut = at + end.length;
   return (
     <>
@@ -444,7 +511,9 @@ function TierStrip() {
   // config/pricing.js's `isInvitationOnly` (car 06d04c7c4), which composed in with the
   // consist — so the strip and the pricing page now read ONE predicate rather than two
   // spellings of the same question, which is what the inline copy was a placeholder for.
-  const tiers = (tl('closer.tiers') || []).filter((tier) => !isInvitationOnly(tier));
+  // A tier marked `onHome: false` (the Surveyor, by the owner's word of 2026-12-16) is not shown here either: the TIER'S OWN
+  // property again, never its spelling. Pricing keeps it.
+  const tiers = (tl('closer.tiers') || []).filter((tier) => !isInvitationOnly(tier) && tier.onHome !== false);
   return (
     <div style={{
       // Owner order (2026-07-22): a TWO-BY-TWO grid (Wanderer + Cartographer on
@@ -458,34 +527,35 @@ function TierStrip() {
     }}>
       {tiers.map((tier) => (
         <div key={tier.name} style={{
-          background: tier.aiWall ? 'rgba(123,79,207,0.10)' : 'rgba(251,245,230,0.08)',
-          // Surveyor is walled in the violet AI channel (ruling #3); Cartographer
-          // keeps the gold accent; the rest read as quiet parchment.
-          border: tier.aiWall ? '1px solid rgba(123,79,207,0.5)'
-            : tier.accent ? '1px solid rgba(224,192,128,0.55)'
-            : '1px solid rgba(244,234,208,0.25)',
-          borderRadius: R.lg, padding: '18px 20px',
+          // ON THE DARK WITH NO FRAMES (CURES LOOK 4, (h1)(g)): no plate and no frame; a light-gold hairline between the two
+          // plans shown, Cartographer's (the accent) at its left. (The Surveyor's top hairline left with its plan, hidden from
+          // Home by the owner's word of 2026-12-16: no rule is drawn for a plan not shown.) The type keeps its rebuilt sizes.
+          ...(tier.accent ? { borderLeft: '1px solid var(--oc-field-entry)' } : null),
+          padding: '18px 20px',
         }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, marginBottom: 6, flexWrap: 'wrap' }}>
             <span style={{ fontFamily: serif_, fontSize: FS.xxl, fontWeight: 600, color: PARCH }}>{tier.name}</span>
-            {/* Per-segment badge colour: the AI-channel band renders violet; a
+            {/* Only the free plan carries a word here ("Free"); "Premium" and "AI" left with ruled lines 38 and 39.
+                Per-segment badge colour: the AI-channel band renders violet; a
                 'Premium' segment always renders gold; everything else follows
                 the tier's accent. Founder reads "By invitation" and is therefore
                 deliberately NOT gold: it is not a purchasable premium segment. */}
-            <span style={{
-              fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase',
-            }}>
-              {String(tier.badge).split(' · ').map((seg, i) => (
-                <span key={seg}>
-                  {i > 0 && <span style={{ color: 'rgba(244,234,208,0.7)' }}>{' · '}</span>}
-                  <span style={{ color: tier.aiWall ? 'rgba(180,150,235,1)'
-                    : (tier.accent || /^premium$/i.test(seg)) ? 'rgba(224,192,128,1)'
-                    : 'rgba(244,234,208,0.7)' }}>{seg}</span>
-                </span>
-              ))}
-            </span>
+            {tier.badge ? (
+              <span style={{
+                fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase',
+              }}>
+                {String(tier.badge).split(' · ').map((seg, i) => (
+                  <span key={seg}>
+                    {i > 0 && <span style={{ color: 'rgba(244,234,208,0.7)' }}>{' · '}</span>}
+                    <span style={{ color: tier.aiWall ? 'rgba(180,150,235,1)'
+                      : (tier.accent || /^premium$/i.test(seg)) ? 'rgba(224,192,128,1)'
+                      : 'rgba(244,234,208,0.7)' }}>{seg}</span>
+                  </span>
+                ))}
+              </span>
+            ) : null}
           </div>
-          <div style={{ fontFamily: sans, fontSize: FS.md, fontWeight: 600, lineHeight: 1.55, color: 'rgba(251,245,230,0.85)' }}>
+          <div style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 600, lineHeight: 1.55, color: 'rgba(251,245,230,0.85)' }}>
             {withTierMark(tier.name, fillTierBody(tier.body))}
           </div>
           {tier.seatLive && <FounderSeatLine />}
@@ -499,9 +569,9 @@ function TierStrip() {
 // The below-fold CTAs all route to real product surfaces (Forge → generate,
 // See Cartographer / pricing links → pricing, Browse the gallery → gallery), so
 // no onSignIn is needed here — the auth CTA lives only in the hero.
-export default function LandingBelowFold({ isMobile, onNavigate }) {
+export default function LandingBelowFold({ isMobile, onNavigate, signedIn = false }) {
   const pad = sectionPad(isMobile);
-  const tail = creamTailFade(isMobile);
+  const tail = creamTail(isMobile);
   // Pre-launch lockout (lib/launchGate.js): See Cartographer is the landing's one
   // purchase CTA, so it renders disabled with the pill until purchases open. The
   // pricing links are information and stay live.
@@ -515,7 +585,8 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
       {/* THE FILM (Slice C2): the fixed travel-and-stop growth film, behind the
           stops (zIndex 0). The stops + legs below sit at zIndex 1 over it. */}
       <WelcomeJourneyBackdrop rootRef={rootRef} />
-      <div ref={rootRef} style={{ position: 'relative', zIndex: 1 }}>
+      {/* `page-wash` and `data-wash` give the scenes' sheets Home's own outline (wash-home.css; no view's ground). */}
+      <div ref={rootRef} className="page-wash" data-wash="home" style={{ position: 'relative', zIndex: 1 }}>
         {/* leg 1 · desk → thorp */}
         <div className="sf-welcome-leg" data-welcome-leg="0" aria-hidden="true" />
         {/* ══ 01 · Forge + the sample draft. Translucent cream
@@ -528,13 +599,11 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
         style={{ ...pad, ...tail }}
       >
         <Waypoint pill={tl('forge.waypoint')} />
-        <div style={twoColGrid(28)}>
+        <div className={SHEET}>
+        <div style={{ ...twoColGrid(28), marginTop: 0 }}>
           <div style={panelStyle}>
-            <h2 id="sf-forge-title" style={h2Style(isMobile)}>{tl('forge.h2')}</h2>
-            <p style={proseStyle}>{tl('forge.body')}</p>
-            <p style={{ ...proseStyle, fontStyle: 'italic', fontSize: FS['16'], color: SECOND, marginBottom: SP.xl }}>
-              {tl('forge.axiom')}
-            </p>
+            <h2 id="sf-forge-title" style={{ ...h2Style(isMobile), ...BALANCED }}>{sentenceLines(tl('forge.h2'), true)}</h2>
+            <p style={{ ...proseStyle, marginBottom: SP.xl }}>{tl('forge.body')}</p>
             {/* THE ANON SIZE CEILING (§363.1). It sits with "No account needed",
                 which is the promise it qualifies: that line is true, and this is
                 the one sentence that says what the free door actually opens onto.
@@ -544,18 +613,20 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
                 top, one at the end), so the promise and its disclosure now stand
                 as one block — which is what they always were. Always visible: no
                 cap, no state, no hover, same understated idiom as §03's aiNote. */}
-            <p style={{ margin: 0, fontFamily: sans, fontSize: FS.sm, fontWeight: 800, color: SECOND }}>
-              {tl('forge.micro')}
-            </p>
-            <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECOND }}>
-              {tl('forge.ceiling')}
-            </p>
+            {/* "No account needed" left this stop with ruled line 11: the hero says it once. The limit is a
+                visitor's, said before it is met; a member never meets it, so it is not drawn for one (part two, M3). */}
+            {signedIn ? null : (
+              <p style={{ margin: 0, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
+                {forgeCeiling()}
+              </p>
+            )}
           </div>
           {/* Owner order (2026-07-22): the Instant Draft widget slot now hosts the
               Cnocby sample-draft card (MiniDossierCard), relocated from §02. The
               drawn-town map sub-block that used to sit below moved into §02, which
               is now "The visual". */}
           <MiniDossierCard onNavigate={onNavigate} />
+        </div>
         </div>
       </section>
 
@@ -581,16 +652,15 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
         id="voice"
         aria-labelledby="sf-voice-title"
         className="sf-landing-scene-cream"
-        // The bottom hairline fades out with the tail (THE FADED TAIL, above).
-        style={{ ...pad, ...tail, borderTop: `1px solid ${BORDER}`, borderBottom: `1px solid ${BORDER}` }}
+        // The two hairlines keep their pixel and draw nothing: the head is fog, not a line (THE FADED TAIL, above).
+        style={{ ...pad, ...tail, borderTop: '1px solid transparent', borderBottom: '1px solid transparent' }}
       >
         <Waypoint pill={tl('voice.waypoint')} />
-        <div style={{ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0` }}>
+        <div className={SHEET}>
           <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
-            <h2 id="sf-voice-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('voice.h2')}</h2>
-            <p style={{ ...proseStyle, margin: 0 }}>{tl('voice.body')}</p>
-            {/* AI disclosure: upfront, deliberately understated (owner). */}
-            <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECOND }}>
+            <h2 id="sf-voice-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('voice.h2', { size: SAMPLE_SIZE_WORD })}</h2>
+            {/* AI disclosure: upfront, deliberately understated (owner). Its words are held for the owner (ruled line 20). */}
+            <p style={{ margin: 0, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
               {tl('voice.aiNote')}
             </p>
           </div>
@@ -604,14 +674,6 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
                 beside its sibling ForgeExactButton, which already carries this chunk's
                 store and notice imports, so this section gains no module of its own. */}
             <VoiceNarrateButton onNavigate={onNavigate} />
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => onNavigate('pricing')}
-              style={{ ...capsLink }}
-            >
-              {tl('voice.pricingLink')}
-            </Button>
           </div>
         </div>
       </section>
@@ -626,14 +688,12 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
         style={{ ...pad, ...tail }}
       >
         <Waypoint pill={tl('realm.waypoint')} goldPill={tl('realm.waypointPill')} markDoors={REALM_STOP_DOORS} />
-        <div style={twoColGrid(28)}>
+        <div className={SHEET}>
+        <div style={{ ...twoColGrid(28), marginTop: 0 }}>
           <div style={panelStyle}>
-            <h2 id="sf-realm-title" style={h2Style(isMobile)}>{tl('realm.h2')}</h2>
-            {(doorClosed(DOOR.REALM) || doorClosed(DOOR.CUSTOM_CONTENT)) && (
-              <p style={proseStyle}><UnderDevelopmentMark doors={REALM_STOP_DOORS} block /></p>
-            )}
-            <p style={proseStyle}>{tl('realm.body1')}</p>
-            <p style={{ ...proseStyle, marginBottom: SP.xl }}>{tl('realm.body2')}</p>
+            <h2 id="sf-realm-title" style={{ ...h2Style(isMobile), ...BALANCED }}>{sentenceLines(tl('realm.h2'), true)}</h2>
+            {/* The mark stands once, at the waypoint (ruled line 22); the panel's second mark is gone. */}
+            <p style={{ ...proseStyle, marginBottom: SP.xl }}>{tl('realm.body1')}</p>
             {/* ⛔ THIS ASK IS DELIBERATELY STILL HERE, AND THE LANE REFUSED TO
                 REMOVE IT. The approved draft cut the three MIDDLE section asks to
                 read-on links (one ask at the top, one at the end), and the other
@@ -654,13 +714,14 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
                   {tl('realm.cta')}
                   {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
                 </Button>
-                <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECOND }}>{tl('realm.micro')}</span>
+                <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>{tl('realm.micro')}</span>
               </div>
             )}
           </div>
           <AdvanceTimeCard />
         </div>
         <RealmMapCard />
+        </div>
       </section>
 
         {/* leg 5 · town → city. With the map artifact folded into §02, this
@@ -671,10 +732,9 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
       {/* ══ 05 · The commons — translucent cream (item 10) ══ */}
       <section id="commons" aria-labelledby="sf-commons-title" className="sf-landing-scene-cream" style={{ ...pad, ...tail }}>
         <Waypoint pill={tl('commons.waypoint')} />
-        <div style={{ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0` }}>
+        <div className={SHEET}>
           <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
             <h2 id="sf-commons-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('commons.h2')}</h2>
-            <p style={{ ...proseStyle, margin: 0 }}>{tl('commons.body')}</p>
           </div>
           <GalleryCards onNavigate={onNavigate} />
         </div>
@@ -701,7 +761,7 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
             fontWeight: 600, lineHeight: 1.15, color: PARCH,
           }}>{tl('closer.h2')}</h2>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <Button variant="primary" size="lg" onClick={() => onNavigate('generate')}>{tl('closer.cta')}</Button>
+            <Button variant="primary" size="lg" style={{ fontSize: FS['14'] }} onClick={() => onNavigate('generate')}>{tl(signedIn ? 'hero.ctaMember' : 'closer.cta')}</Button>
           </div>
         </div>
         <TierStrip />

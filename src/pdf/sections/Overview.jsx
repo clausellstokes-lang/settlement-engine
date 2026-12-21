@@ -28,11 +28,12 @@ import { BarMeter } from '../primitives/BarMeter.jsx';
 import { Callout } from '../primitives/Callout.jsx';
 import { type, palette, space, pt, swatch } from '../theme.js';
 import {
-  cap, smart, label, noteText, hookText, finite, safePct, humanize, safe,
+  cap, foodFigure, label, noteText, hookText, finite, safePct, humanize, safe,
   prominentPair, prominentType,
 } from '../lib/format.js';
 import { statusCase } from '../../domain/display/labelCase.js';
 import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 import { proseToPlainText } from '../primitives/ProseText.jsx';
 import { StateProse } from '../primitives/StateProse.jsx';
 import { factsOf } from '../../domain/facts/factsOf.js';
@@ -362,7 +363,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
                   items={o.geography.terrainAdvantages}
                   tone="good"
                   emptyText="None"
-                  itemRender={(it) => resourceDisplayName(it)}
+                  itemRender={(it) => goodNamePrinted(resourceDisplayName(it))}
                 />
               </View>
             }
@@ -373,7 +374,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
                   items={o.geography.terrainCriticals}
                   tone="bad"
                   emptyText="None"
-                  itemRender={(it) => resourceDisplayName(it)}
+                  itemRender={(it) => goodNamePrinted(resourceDisplayName(it))}
                 />
               </View>
             }
@@ -384,7 +385,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
                   items={o.geography.nearbyResources?.slice(0, 6) || []}
                   tone="muted"
                   emptyText="None recorded"
-                  itemRender={(it) => resourceDisplayName(it)}
+                  itemRender={(it) => goodNamePrinted(resourceDisplayName(it))}
                 />
               </View>
             }
@@ -529,14 +530,14 @@ function FoodBalanceBar({ fb, settlement = null }) {
           <View style={{ flex: 1, height: 4, backgroundColor: swatch['#F0E8D8'], borderRadius: 1 }}>
             <View style={{ width: `${prodPct}%`, height: '100%', backgroundColor: palette.good }} />
           </View>
-          <Text style={{ ...type.caption, fontSize: pt['7.5'], marginLeft: 4 }}>{smart(prod)}</Text>
+          <Text style={{ ...type.caption, fontSize: pt['7.5'], marginLeft: 4 }}>{foodFigure(prod)}</Text>
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <Text style={{ ...type.caption, fontSize: pt['7.5'], width: 40 }}>Needed</Text>
           <View style={{ flex: 1, height: 4, backgroundColor: swatch['#F0E8D8'], borderRadius: 1 }}>
             <View style={{ width: `${needPct}%`, height: '100%', backgroundColor: palette.bad }} />
           </View>
-          <Text style={{ ...type.caption, fontSize: pt['7.5'], marginLeft: 4 }}>{smart(need)}</Text>
+          <Text style={{ ...type.caption, fontSize: pt['7.5'], marginLeft: 4 }}>{foodFigure(need)}</Text>
         </View>
       </View>
       ) : (
@@ -544,19 +545,19 @@ function FoodBalanceBar({ fb, settlement = null }) {
       )}
       {fb?.deficit > 0 && (
         <Text style={{ ...type.caption, color: palette.bad, fontSize: pt['8'], marginTop: 1 }}>
-          Deficit: {smart(fb.deficit)}
+          Deficit: {foodFigure(fb.deficit)}
           {fb.coveragePct != null ? ` · imports cover ${fb.coveragePct}% of gap` : ''}
           {/* ODQ §934.20 — the magical channel, on the same line as the trade one, so
               the chapter's deficit and its coverage add up. Appended as its own node:
               the coverage clause above is frozen byte-for-byte by the prose-numerics
               baseline, and this clause carries no numeral of its own — the offset
               prints through `smart`, the lb/day idiom the Deficit figure already uses. */}
-          {fb.magicOffset != null ? ` · ${churchLineShown(fb.magicChannel, settlement)} provision covers ${smart(fb.magicOffset)}` : ''}
+          {fb.magicOffset != null ? ` · ${churchLineShown(fb.magicChannel, settlement)} provision covers ${foodFigure(fb.magicOffset)}` : ''}
         </Text>
       )}
       {fb?.surplus > 0 && (
         <Text style={{ ...type.caption, color: palette.good, fontSize: pt['8'], marginTop: 1 }}>
-          Surplus: {smart(fb.surplus)}
+          Surplus: {foodFigure(fb.surplus)}
         </Text>
       )}
     </View>

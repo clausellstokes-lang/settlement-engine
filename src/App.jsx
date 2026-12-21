@@ -22,29 +22,31 @@
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { X } from 'lucide-react';
 import useIsMobile from './hooks/useIsMobile';
-import { chromeFontSize } from './design/proseScale.js';
+import { PRESSED_FLOOR } from './design/proseScale.js';
 import useCustomContentCloudSync from './hooks/useCustomContentCloudSync.js';
 import useChromeInsets from './hooks/useChromeInsets.js';
 import { useStore } from './store/index.js';
 import { initOutbox } from './store/campaignSliceShared.js';
 import { useRoute, navigate, replacePath } from './hooks/useRoute.js';
 import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
-import { allowsFloatingFeedback, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
+import { allowsFloatingFeedback, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { applyDocumentHead, setViewStateTitle } from './lib/seo.js';
 import {
-  GOLD, GOLD_BG, INK, INK_DEEP, PARCH_100, BORDER, BODY, sans, SP, R, FS, swatch, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
+  GOLD, INK, INK_DEEP, PARCH_100, BORDER, BODY, sans, SP, R, FS, swatch, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
   ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR, HEADER_H, aboveBottomNav,
 } from './components/theme.js';
 import { resolveViewBackground, paintsPageBackground } from './config/pageBackgrounds.js';
+import { paperOffsets } from './design/paperNumber.js';
 import NavFlowArrow from './components/nav/NavFlowArrow.jsx';
 import ArrowHeader from './components/nav/ArrowHeader.jsx';
 import { FULL_MIN_VIEWPORT } from './components/nav/arrowGeometry.js';
 import LegalRibbonRow from './components/footer/LegalRibbonRow.jsx';
 import FeatureErrorBoundary from './components/FeatureErrorBoundary.jsx';
 import Button from './components/primitives/Button.jsx';
+import PageFailed from './components/PageFailed.jsx';
 import { purchasesOpen } from './lib/launchGate.js';
 import { DOOR, doorClosed } from './lib/underDevelopment.js';
-import IconButton from './components/primitives/IconButton.jsx';
+import IconButton, { IconBlotContext } from './components/primitives/IconButton.jsx';
 // The route→component registry + shared Loading live in AppViews (extracted so
 // the shell stays legible; the view table has one home).
 import { AppViews, Loading } from './AppViews.jsx';
@@ -59,15 +61,6 @@ const PurchaseModal = lazy(() => import('./components/PurchaseModal.jsx'));
 const CampaignSyncBanner = lazy(() => import('./components/CampaignSyncBanner.jsx'));
 const SessionEvictedBanner = lazy(() => import('./components/SessionEvictedBanner.jsx'));
 
-// The post-generate coach hosts the guidance registry's single wizard-postgen
-// whisper (the "what's next" moves). It is mounted INSIDE <main>, keyed by the route
-// (ODQ §934.29: a pop-up belongs to its page of origin — leaving unmounts it, returning
-// mounts it fresh, and only the explicit close retires it). Lazy keeps it off first
-// paint (byte budget) and, just as importantly, keeps the guidance registry — a
-// zero-import lazy leaf — out of the entry closure, which is why the shell cannot hold
-// the origin table itself and the host asks the registry instead.
-const PostGenCoach = lazy(() => import('./components/PostGenCoach.jsx'));
-
 // The two DEV panels are always-mounted but NOT first-paint critical (they
 // render null in production). Lazy so their code + icon references stay off the
 // entry's static closure (first-paint byte budget — tests/build/vendorPdfLazy.test.js).
@@ -75,7 +68,6 @@ const DevFlagPanel   = lazy(() => import('./components/dev/DevFlagPanel.jsx'));
 const DevEmailBanner = lazy(() => import('./components/dev/DevEmailBanner.jsx'));
 // Active pricing-moment card — inline, not a modal. Renders when a moment fires;
 // cooldown enforced by the moments library so it can't hammer the user.
-const PricingMomentCard = lazy(() => import('./components/pricing/PricingMomentCard.jsx'));
 // Global floating feedback affordance (files a support ticket, tagged with the
 // active generation-id spine). Always mounted, self-gating on `visible`, so lazy
 // keeps its code + icons off the entry's first-paint closure.
@@ -104,20 +96,13 @@ const EditModeShell = lazy(() => import('./components/edit/EditModeShell.jsx'));
 // the divider is the same ink as the edge above it and the raw-colour budget is unmoved.
 const BAR_RULE = '1px solid rgba(160,118,42,0.25)';
 
-// Is there a persisted Supabase session token on this device? A member returning
-// to the bare root should wait for their session to restore (so they aren't
-// flashed the marketing landing before being routed to /create); a logged-out
-// visitor with no token can be routed immediately. supabase-js stores its token
-// under `sb-<project-ref>-auth-token`, so we scan for that shape rather than
-// depend on a client export.
-function hasStoredSession() {
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && k.startsWith('sb-') && k.includes('-auth-token')) return true;
-    }
-  } catch { /* private mode → treat as no stored session */ }
-  return false;
+// THE PHONE BAR'S SEAT (L28, Y-17 point 2 (c)): every seat of the bar below 1024 px, the back-to-top seat with them, is
+// drawn by this one component, so the bar spends one raw button where it spent two. The seats keep the bar's ruled
+// look (CURES LOOK 1, unit (22) item 1): the house Button adds its own press motion and classes, so it is not used
+// here. The markup is the same as when each seat wrote its own element: `type` first, then the seat's own props in
+// the order it passes them; tests/components/navFlowArrows.test.jsx pins it.
+function PhoneBarSeat({ children, ...seat }) {
+  return <button type="button" {...seat}>{children}</button>;
 }
 
 // ⛔ THE ERROR BOX TITLES THE TAB (P30, the sixteenth chair's site-defects lane A,
@@ -125,7 +110,7 @@ function hasStoredSession() {
 // title, as if the page were there. The box names itself by its own heading through
 // lib/seo.js setViewStateTitle, and gives the title back when it goes;
 // tests/components/routeErrorTitleContract.test.jsx.
-const ROUTE_ERROR_HEADING = 'This page couldn’t be loaded';
+const ROUTE_ERROR_HEADING = 'This page could not be shown';
 function RouteErrorTitle({ view }) {
   useEffect(() => { setViewStateTitle(view, ROUTE_ERROR_HEADING); return () => setViewStateTitle(view, null); }, [view]);
   return null;
@@ -139,9 +124,13 @@ export default function App() {
   // Path-based routing. `useRoute` resolves window.location → { view, … } and
   // re-renders on Back/Forward + programmatic navigation. `setView` aliases the
   // imperative navigator so existing setView(viewId) call sites keep working —
-  // they just push a path now. `legacy`/`notFound` drive the URL-upgrade effect
-  // below; `params` carries route segments (e.g. /settlements/:id).
-  const { view, params, legacy, notFound } = useRoute();
+  // they just push a path now. `legacy` drives the URL-upgrade effect below;
+  // `params` carries route segments (e.g. /settlements/:id).
+  // THE PAGE NOT FOUND (NOT FOUND 1, unit (n1); the owner's word of 2026-12-16): an address the router has no page for
+  // keeps its address and is the view NOT_FOUND_VIEW to the whole shell (its page, its head, its painting; no place lit).
+  const route = useRoute();
+  const { params, legacy, notFound } = route;
+  const view = notFound ? NOT_FOUND_VIEW : route.view;
   const setView = navigate;
   // A11y: move focus to <main> on every view change so keyboard / screen-reader
   // users aren't stranded at the top of the DOM after navigating (WCAG 2.4.3).
@@ -152,6 +141,8 @@ export default function App() {
   // variables; it pins only where the full arrow shows (the bottom bar holds the edge below).
   const { footerRef } = useChromeInsets(!narrow);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  // A FAILED PAGE STANDS ON ABOUT'S GROUND (NOT FOUND 1, unit (n4) (i)): set while the route's boundary shows its sheet.
+  const [routeFailed, setRouteFailed] = useState(false);
   const [showScrollBottom, setShowScrollBottom] = useState(false);
   // Auth-modal visibility lives on the store's uiSlice (restoration #16) so the
   // signup/unlock PricingMomentCard can open sign-in, not the buy-credits wall.
@@ -160,6 +151,7 @@ export default function App() {
 
   const authTier = useStore(s => s.auth.tier);
   const displayName = useStore(s => s.auth.displayName);
+  const avatarUrl = useStore(s => s.auth.avatarUrl);
   const authUserId = useStore(s => s.auth.user?.id || null);
   const authLoading = useStore(s => s.auth.loading);
   const isElevated = useStore(s => s.isElevated());
@@ -199,16 +191,13 @@ export default function App() {
   const editorMode = useStore(s => s.userPrefs?.editorMode);
 
   // ── Bare-root front door ──────────────────────────────────────────────────
-  // The bare root (settlementforge.com) canonicalizes for EVERYONE, but not to
-  // the same place: logged-out visitors go to /home (the marketing Welcome), and
-  // signed-in members go straight to /create (their workspace) — decision 7's
-  // member-redirect, so a returning member never lands on marketing. Deep links
-  // elsewhere are respected; only the bare root is rewritten. The guard waits for
-  // a stored session to restore so a member never flashes the landing first.
+  // THE BARE ROOT GOES TO /home FOR EVERYONE (NOT FOUND 1, unit (n3)), by the owner's word of 2026-12-16 at about
+  // 12:01 UTC: "Oh and can you make it do that [the site's bare address] redirects to /home". It replaces decision 7's
+  // member redirect, which sent a signed-in member to /create, and with it the wait for a stored session to restore,
+  // which existed only to choose between the two. Deep links elsewhere are respected; only the bare root is
+  // rewritten. The effect still re-runs on the auth signals, so the checkout return's deferral below lets go once its
+  // handler has consumed the query.
   useEffect(() => {
-    // No stored token at all ⇒ definitely logged out ⇒ route immediately (no wait,
-    // no landing-then-app flash). Otherwise wait for the saved session to restore.
-    if (hasStoredSession() && authLoading) return;
     try {
       // Defer the bare-root redirect while a Stripe checkout return is in flight.
       // The return URL is the bare origin '/?checkout=success&session_id=…', and
@@ -219,7 +208,7 @@ export default function App() {
       // params, after which a later run of this effect redirects normally.
       if (window.location.search.includes('checkout=')) return;
       if (window.location.pathname === '/' || window.location.pathname === '') {
-        replacePath(authTier === 'anon' ? '/home' : '/create');
+        replacePath('/home');
       }
     } catch { /* private mode → fall through to the default */ }
   }, [authLoading, authTier, view]);
@@ -302,22 +291,26 @@ export default function App() {
           // from the ?checkout=success URL alone). checkCheckoutResult() already
           // consumed the URL params, so a remount can never double-fire.
           stripeLib.trackCheckoutSuccess(result.product);
+          // STRICT J 1 (the chair's ruling of 05:36 UTC on 2026-12-16): a founder's chair is given, never bought, so no
+          // purchase lands on a founder's line and none is printed.
           const msg = result.product === 'premium'
-            ? 'Cartographer activated.'
+            ? 'You are on Cartographer.'
             : result.product === 'founder_lifetime'
-              ? 'Welcome aboard, Founder.'
+              ? null
               : 'Credits added.';
-          setCheckoutToast({ text: msg, persistent: false });
-          setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 4000);
+          if (msg) {
+            setCheckoutToast({ text: msg, persistent: false });
+            setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 4000);
+          }
         } else if (outcome.outcome === OUTCOME.PROCESSING) {
           const ref = (result.sessionId || '').slice(0, 12);
           setCheckoutToast({
-            text: `Payment received. Your purchase is still processing. Refresh in a minute${ref ? ` (ref ${ref})` : ''}.`,
+            text: `Payment received; the purchase is not confirmed yet. Reload later${ref ? ` (ref ${ref})` : ''}.`,
             persistent: true,
           });
         } else {
           setCheckoutToast({
-            text: 'We couldn’t confirm this purchase. If you were charged, contact support with your Stripe receipt.',
+            text: 'This purchase could not be confirmed. If you were charged, send your Stripe receipt through “Feedback & support”.',
             persistent: true,
           });
         }
@@ -330,7 +323,7 @@ export default function App() {
         if (!cancelled && restorable?.settlement && !useStore.getState().settlement) {
           useStore.getState().setSettlement(restorable.settlement);
           navigate('generate', { replace: true });
-          setCheckoutToast({ text: 'Restored the dossier you were about to buy.', persistent: false });
+          setCheckoutToast({ text: 'The settlement you were about to buy is back.', persistent: false });
           setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 5000);
         }
       }
@@ -449,14 +442,14 @@ export default function App() {
   }, [view]);
 
   // ── Canonical-URL upgrade ──────────────────────────────────────────────────
-  // Silently rewrite legacy ?view= links and unknown paths to their canonical
-  // path (replaceState, no scroll). Non-view query params (gallery slug, flag
+  // Silently rewrite legacy ?view= links to their canonical path (replaceState,
+  // no scroll); an unknown path keeps its address as typed (NOT FOUND 1, unit (n1)). Non-view query params (gallery slug, flag
   // overrides) are preserved. The bare root ('/') is DELIBERATELY left to the
   // front-door effect above, which owns it — so which rewrite wins is not a
   // function of effect declaration order.
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (!legacy && !notFound) return;
+    if (!legacy) return;
     const sp = new URLSearchParams(window.location.search);
     sp.delete('view');
     const preserved = sp.toString();
@@ -464,7 +457,7 @@ export default function App() {
     if (canonical !== window.location.pathname + window.location.search) {
       replacePath(canonical);
     }
-  }, [view, legacy, notFound]);
+  }, [view, legacy]);
 
   // ── Document head (title + description + canonical + OG + robots) ───────────
   // Per-route refinement over the static index.html defaults. Compendium keeps
@@ -483,7 +476,7 @@ export default function App() {
   // `viewToPath` is the router's own mapping, so no second notion of routing is
   // invented here; a directly-loaded route agrees from its very first render and
   // is never delayed.
-  const routeSettled = typeof location === 'undefined' || location.pathname.startsWith(viewToPath(view));
+  const routeSettled = typeof location === 'undefined' || notFound || location.pathname.startsWith(viewToPath(view));
 
   // ── Active-view background preload ─────────────────────────────────────────
   // The .page-bg painting is a fixed CSS background, so the browser only
@@ -602,7 +595,11 @@ export default function App() {
 
   // Per-view painted background. On the Create page a generation flow blows up the
   // chosen settlement scene; see src/config/pageBackgrounds.js + index.css.
-  const pageBg = resolveViewBackground({ view: SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement, params, search: typeof window !== 'undefined' ? window.location.search : '' });
+  const pageBg = resolveViewBackground({ view: routeFailed ? NOT_FOUND_VIEW : SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement, params, search: typeof window !== 'undefined' ? window.location.search : '' });
+  // EVERY PAGE'S SHEET ITS OWN EDGE (PAPER 1, unit P2; src/styles/siteWash.css): a page on the wash takes its number from its
+  // address, which shifts each of the four strips of edge along its side, so no two pages show the same edge and the same page
+  // the same edge every time.
+  const paper = pageBg.ground === 'wash' && typeof window !== 'undefined' ? paperOffsets(window.location.pathname) : null;
 
   return (
     <>
@@ -624,13 +621,13 @@ export default function App() {
           // THE WASH (config/pageBackgrounds.js VIEW_GROUNDS; styles/siteWash.css): a listed view's wrapper carries
           // `page-wash`, its outline's name and its sheet's width; every other view's wrapper is today's (null: no attribute).
           pageBg.ground === 'wash' ? 'page-wash' : '',
-        ].filter(Boolean).join(' ')} data-wash={pageBg.washName} data-sheet={pageBg.width}
+        ].filter(Boolean).join(' ')} data-wash={pageBg.washName} data-sheet={pageBg.width} data-paper={paper ? '' : undefined}
         // From 640 to 1023 px the fixed bottom bar holds the viewport's bottom edge above an
         // in-flow footer, so the page ends BOTTOM_NAV_H lower (0px from 1024 up; phones keep
         // their own main and footer clearances).
         // `none` until the route settles (routeSettled above): `.page-bg` already
         // falls back to none, so the gradient still paints and only the IMAGE waits.
-        style={{ '--page-bg': routeSettled ? pageBg.url : 'none', position: 'relative', minHeight: '100vh', display: 'flex', flexDirection: 'column', paddingBottom: isMobile ? undefined : BOTTOM_NAV_H }}
+        style={{ ...(paper && { '--paper-ol': `${paper.l}px`, '--paper-or': `${paper.r}px`, '--paper-ot': `${paper.t}px`, '--paper-ob': `${paper.b}px` }), '--page-bg': routeSettled ? pageBg.url : 'none', position: 'relative', minHeight: '100vh', display: 'flex', flexDirection: 'column', paddingBottom: isMobile ? undefined : BOTTOM_NAV_H }}
       >
 
         {/* ── The header: the owner's arrow painting (components/nav/ArrowHeader.jsx),
@@ -641,7 +638,7 @@ export default function App() {
           onNavClick={handleNavClick}
           onHome={() => setView('home')}
           account={{
-            isAnon: authTier === 'anon', displayName, isElevated, creditBalance,
+            isAnon: authTier === 'anon', displayName, avatarUrl, isElevated, creditBalance,
             showUpgrade: authTier === 'free', upgradeLocked: !purchasesOpen(),
             onSignIn: () => setAuthModalOpen(true),
             onAccount: () => setView('account'), onMessages: () => navigate('account', { search: '?section=messages' }),
@@ -675,9 +672,8 @@ export default function App() {
               // the flow chevrons carry the same reading without a rule.
               const opensReference = isMobile && i === referenceFrom;
               return (
-                <button
+                <PhoneBarSeat
                   key={id}
-                  type="button"
                   onClick={() => handleNavClick(id)}
                   aria-current={active ? 'page' : undefined}
                   style={{
@@ -700,11 +696,15 @@ export default function App() {
                     alignItems: 'center', justifyContent: 'center', gap: SP.xs,
                     minHeight: 44,
                     padding: `${SP.sm + 2}px 2px`,
-                    background: active ? GOLD_BG : 'transparent',
+                    // THE CURRENT SEAT IS MARKED BY ITS WORD ALONE (FIXES 1, row v-3, the gold wash and top rule taken off; then the
+                    // chair's ruling of 16:01 UTC on 2026-12-19, FIXES 3, unit (L), (B): on a seat this narrow no blot can carry the
+                    // whole word on its full ink, so the seat draws no fill, no box, no rule and no blot at any width; its word stands
+                    // in the gold ink, bold, as merge 18 drew it). The line is kept transparent, so nothing moves.
+                    background: 'transparent',
                     // LONGHANDS ONLY (design/edgedBox.js's law, ODQ §934.22 item 4a): the
                     // retired `border: 'none'` sat beside a varying `borderTop`, and the
                     // left edge now varies too. Four sides, each written once.
-                    borderTop: active ? `2px solid ${GOLD}` : '2px solid transparent',
+                    borderTop: '2px solid transparent',
                     borderRight: 'none',
                     borderBottom: 'none',
                     borderLeft: opensReference ? BAR_RULE : 'none',
@@ -717,13 +717,17 @@ export default function App() {
                     // The floor law (design/proseScale.js) had only ever been applied inside
                     // the dossier. Desktop is untouched: chromeFontSize is the identity above
                     // the breakpoint.
-                    fontSize: chromeFontSize(FS.xxs, isMobile), fontWeight: active ? 700 : 500,
+                    // THE WORDS' FLOOR (CURES LOOK 1, unit (12)): a seat is a pressed word, at 14 px (it stood at 12 on a phone, 10 above it).
+                    fontSize: PRESSED_FLOOR, fontWeight: active ? 700 : 500,
                     fontFamily: sans,
                     // The 0.02em tracking exists to open up 10px capitals. At the 12px floor
                     // it is no longer earning its width, and the widest label (COMPENDIUM, ten
                     // characters in a fifth of a 391px page) needs every pixel of the cell
                     // before the ellipsis below takes it. Dropped on the phone only.
-                    letterSpacing: isMobile ? 'normal' : '0.02em', textTransform: 'uppercase',
+                    // THE HEADER'S LETTER CASE (CURES LOOK 1, unit (8); X-8 point 6 (8)): the words as the header and the
+                    // route table write them ("Create", "Library"), no capitals set by style. The recorded widths of
+                    // tests/lint/phoneBarOrder.walker.test.js were taken in capitals, which are wider: an upper bound.
+                    letterSpacing: isMobile ? 'normal' : '0.02em',
                   }}
                 >
                   <span style={{ lineHeight: 1, maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</span>
@@ -732,9 +736,16 @@ export default function App() {
                       Realm is not a seat, so only the first draws and the hairline above
                       says where the working pair ends. */}
                   <NavFlowArrow from={id} to={mobileNav[i + 1]?.id} active={active} />
-                </button>
+                </PhoneBarSeat>
               );
             })}
+            {/* THE BACK-TO-TOP ARROW, ON A PHONE, IS THE BAR'S LAST SEAT (CURES LOOK 1, unit (22) item 1; the chair's order of
+                01:18 UTC on 2026-12-16: at 390 the floating arrow lies over no words of the page). A phone has no margin for a
+                floating control, so while the arrow shows it stands here, clear of the text; its words and its press are the
+                floating arrow's own. Measured: at 360 the five seats and this one fit with no seat cut. ITS ROOM IS KEPT AT ALL TIMES (the chair, 02:41
+                UTC): no seat moves; the arrow fades within it, hidden from sight, press and reading order while it does not show (a11y.css
+                collapses the fade under reduced motion). */}
+            {isMobile && <PhoneBarSeat onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} title="Back to top" aria-label="Scroll to top" style={{ flex: 'none', width: 44, minHeight: 44, padding: 0, background: 'transparent', border: 'none', borderTop: '2px solid transparent', color: GOLD, fontSize: FS['16'], fontFamily: sans, cursor: 'pointer', opacity: showScrollTop ? 1 : 0, visibility: showScrollTop ? 'visible' : 'hidden', transition: 'opacity 0.2s, visibility 0.2s' }}>↑</PhoneBarSeat>}
           </nav>
         )}
 
@@ -750,6 +761,10 @@ export default function App() {
         <main id="main-content" ref={mainRef} tabIndex={-1} className="app-route-main" style={{
           flex: 1, outline: 'none',
           paddingTop: (view === 'home' || SIGNIN_ADDRESS_MODE[view]) ? `${isMobile ? SP.md : SP.lg}px` : `calc(${ARROW_HANG} + ${isMobile ? SP.md : SP.lg}px)`,
+          // THE PAGE'S HEADROOM (CURES LOOK B 1, unit (33); the owner's word of 2026-12-16): the room a settlement's page
+          // keeps above its dark bar, the same expression as the padding above, handed to the sheet so that a page laying
+          // its paper on a painting starts that paper as far below the header (styles/siteWash.css, this seat's section).
+          '--sf-page-room': `calc(${ARROW_HANG} + ${isMobile ? SP.md : SP.lg}px)`,
           paddingRight: `${isMobile ? SP.md : SP.xxl}px`,
           // ⭐ THE PHONE'S LAST ELEMENT IS REACHABLE (the owner, 2026-09-19: "note how the
           // See Cartographer and the button for instant generate settlements are cut off
@@ -760,8 +775,9 @@ export default function App() {
           // that reserve and the bar's own measured height plus its safe-area inset, so it
           // can never be smaller than the chrome it clears and never shrinks from today.
           paddingBottom: isMobile ? `max(${CHROME.mainPadMobile}px, ${BOTTOM_NAV_H})` : `${SP.lg}px`,
-          // Under the wash main has no padding of its own: styles/siteWash.css owns the room around the page.
-          paddingLeft: `${isMobile ? SP.md : SP.xxl}px`, ...(pageBg.ground === 'wash' && { paddingTop: undefined, paddingRight: undefined, paddingBottom: undefined, paddingLeft: undefined }),
+          // Under the wash main has no padding of its own: styles/siteWash.css owns the room around the page; on a
+          // settlement's page (the sheet `dossier`) main keeps its own, so the dossier's box does not move.
+          paddingLeft: `${isMobile ? SP.md : SP.xxl}px`, ...(pageBg.ground === 'wash' && pageBg.width !== 'dossier' && { paddingTop: undefined, paddingRight: undefined, paddingBottom: undefined, paddingLeft: undefined }),
         }}>
           {/* A lazy chunk-load failure (stale deploy, dropped connection) throws
               from inside Suspense. Without a boundary here that throw escapes to the
@@ -773,24 +789,11 @@ export default function App() {
             kind="react.render.route"
             resetKeys={[view]}
             fallback={(error, retry) => (
-              <div
-                role="alert"
-                style={{ margin: SP.md, padding: SP.lg, border: `1px solid ${swatch.danger}`, borderRadius: R.lg, background: swatch.dangerBg, color: swatch.danger, fontSize: FS.sm, fontFamily: sans }}
-              >
+              // THE SHEET OF A PAGE THAT FAILED (NOT FOUND 1, unit (n4) (i)): the reading sheet below the header strip, its
+              // gold Reload and its sepia Try again (components/PageFailed.jsx); each press and the tab's title as before.
+              <PageFailed onRetry={retry} onShown={setRouteFailed}>
                 <RouteErrorTitle view={view} />
-                <div style={{ fontWeight: 700, marginBottom: SP.xs }}>{ROUTE_ERROR_HEADING}.</div>
-                <div style={{ marginBottom: SP.sm, color: swatch.mutedBrown }}>
-                  This can happen after an update. Reload the page, or try again.
-                </div>
-                <div style={{ display: 'flex', gap: SP.sm }}>
-                  <Button variant="danger" size="sm" onClick={() => window.location.reload()} style={{ minHeight: 44 }}>
-                    Reload
-                  </Button>
-                  <Button variant="ghost" size="sm" onClick={retry} style={{ minHeight: 44 }}>
-                    Try again
-                  </Button>
-                </div>
-              </div>
+              </PageFailed>
             )}
           >
             <Suspense fallback={<Loading />}>
@@ -804,14 +807,8 @@ export default function App() {
                 authLoading={authLoading}
                 params={params}
               />
-              {/* ⭐ THE PAGE'S OWN HINT (ODQ §934.29). The post-generate coach is a fixed,
-                  movable corner card on the desktop (the owner, 2026-10-30) and lives in
-                  the page's content flow on phones, so there it sits inside what the reader
-                  is scrolling rather than over the bottom bar. `key={view}` makes the scoping STRUCTURAL: navigating away really
-                  unmounts it (its step position goes with it) and returning mounts it
-                  fresh, re-reading the dismissal. Which pages it may appear on is the
-                  registry's to say, not the shell's — the host asks. */}
-              <PostGenCoach key={view} />
+              {/* THE CARD OF NEXT STEPS IS GONE (the owner's word of 2026-12-15: "remove that pop up entirely"); a made
+                  draft's actions stand in the dossier's bookmarks (tests/components/noNextStepsCard.test.jsx). */}
             </Suspense>
           </FeatureErrorBoundary>
         </main>
@@ -837,7 +834,9 @@ export default function App() {
             and under the sticky header (z 50). Its tuck is 0px. The band reaches
             the bottom-anchored layers through aboveFooter (useChromeInsets). */}
         <footer ref={footerRef} style={{
-          background: `linear-gradient(to right, ${INK}, ${INK_DEEP})`,
+          // THE STRIP'S HEAD FADES on a page that stands on the picture (DOSSIER GROUND 5; styles/siteWash.css): the
+          // sheet draws this ground upward past the strip, dissolving, and over the line across its head.
+          '--dark-strip-ground': `linear-gradient(to right, ${INK}, ${INK_DEEP})`, background: `linear-gradient(to right, ${INK}, ${INK_DEEP})`,
           borderTop: '1px solid rgba(160,118,42,0.25)',
           padding: isMobile ? `${SP.lg}px ${SP.xl}px 88px` : `${SP.lg}px ${SP.xxl}px`, position: narrow ? 'relative' : 'sticky', bottom: FOOTER_TUCKED_BOTTOM, zIndex: narrow ? 2 : 50,
         }}>
@@ -846,15 +845,15 @@ export default function App() {
       </div>
 
       {/* ── Scroll-to-top / scroll-to-bottom stack ────────────── */}
-      {(showScrollTop || showScrollBottom) && (() => {
+      {((showScrollTop && !isMobile) || (showScrollBottom && !isMobile)) && (() => {
         const btn = {
           // 44×44 to meet the mobile touch-target floor (e2e mobile-pointer-targets).
-          width: 44, height: 44, minHeight: 44, borderRadius: R.lg,
-          background: 'rgba(28,20,9,0.82)',
-          border: '1px solid rgba(160,118,42,0.5)',
-          color: GOLD, fontSize: FS['16'],
-          boxShadow: '0 2px 12px rgba(0,0,0,0.4)',
-          backdropFilter: 'blur(4px)',
+          width: 44, height: 44, minHeight: 44,
+          // A BLOT IN THE HOUSE'S HAND (CURES LOOK B 3, the consistency pass; the chair's order of 17:57 UTC on 2026-12-16; it
+          // was CURES LOOK 1's small black blot in the tight outline, which at 44 px read as a dark square): the shared button's
+          // own ordinary action, the sepia ink in the house's calm outline, its arrow in the ink's paired words, its hover the
+          // house's; no ink, outline or colour of its own. Before the blot's late sheet arrives it is the shared button's box.
+          fontSize: FS['16'],
           transition: 'opacity 0.2s',
         };
         return (
@@ -862,7 +861,7 @@ export default function App() {
             position: 'fixed', bottom: aboveFooter(isMobile ? bottomClearance(CHROME.fabLift + 56) : aboveBottomNav(SP.lg + 56)), right: SP.lg, zIndex: 200,
             display: 'flex', flexDirection: 'column', gap: 8,
           }}>
-            {showScrollTop && (
+            {showScrollTop && !isMobile && (
               <Button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                 title="Back to top" aria-label="Scroll to top" style={btn}>↑</Button>
             )}
@@ -885,10 +884,10 @@ export default function App() {
           the AccountMenu's actions, an already-authed open is a no-op. */}
       {(authModalOpen || SIGNIN_ADDRESS_MODE[view]) && authTier === 'anon' && (
         <Suspense fallback={null}>
-          <AuthModal
+          <IconBlotContext.Provider value={false}><AuthModal
             onClose={() => setAuthModalOpen(false)}
             address={SIGNIN_ADDRESS_MODE[view] ? view : null}
-          />
+          /></IconBlotContext.Provider>
         </Suspense>
       )}
 
@@ -1030,14 +1029,9 @@ export default function App() {
         </Suspense>
       )}
 
-      {/* Active pricing moment card. Renders null when no moment is active.
-          Suppressed on the Pricing view: an upgrade nudge floating over the page
-          that already IS the upgrade surface is redundant chrome. */}
-      {view !== 'pricing' && (
-        <Suspense fallback={null}>
-          <PricingMomentCard />
-        </Suspense>
-      )}
+      {/* THE CARTOGRAPHER CARD IS NOT SHOWN (the owner's word of 2026-12-16, "Remove the cartographer card completely";
+          CURES LOOK B 1, unit (24)): no moment mounts components/pricing/PricingMomentCard.jsx. Each moment's own notice
+          stands where it is (the save's own line when the Library is full, the gate's own purchase dialog). */}
     </>
   );
 }

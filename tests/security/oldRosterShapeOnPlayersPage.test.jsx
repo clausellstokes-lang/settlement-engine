@@ -66,9 +66,19 @@ function printed(Tab, rec) {
   const props = Tab === PowerTab ? { powerStructure: rec.powerStructure, settlement: rec, narrativeNote: null } : { settlement: rec };
   const { container, unmount } = render(<Tab {...props} publicDossier playerView />);
   const text = container.textContent || '';
-  const labels = [...container.querySelectorAll('[aria-label]')].map((n) => n.getAttribute('aria-label')).join('\n');
-  // each roster row's figure: the right-aligned figure cell of PowerStrata.jsx :: FactionRow
-  const rowFigures = [...container.querySelectorAll('span')].filter((n) => n.style.minWidth === '24px' && n.style.textAlign === 'right').map((n) => n.textContent);
+  // the spoken shares: every spoken name, and the old distribution bar's segment labels read in the rebuilt Power tab's own
+  // form of the same thing (TABS SWITCH F 1, T-25 point 2 (b); the bar is not drawn, E-66 point 4): each roster row's printed
+  // name and its printed share, in the bar's words (`<name>: <share> percent (power <share>)`, or the name alone where no
+  // share prints, as the bar spoke a share not known)
+  const rowLabels = [...container.querySelectorAll('.lk-power-row')].map((row) => {
+    const name = row.querySelector('.lk-entry__name')?.textContent || '';
+    const share = row.querySelector('.lk-power-share')?.textContent || '';
+    return share ? `${name}: ${share} percent (power ${share})` : name;
+  });
+  const labels = [...[...container.querySelectorAll('[aria-label]')].map((n) => n.getAttribute('aria-label')), ...rowLabels].join('\n');
+  // each roster row's figure: the rebuilt Power tab's share cell (TABS SWITCH F 1, T-25 point 2 (b); was the right-aligned
+  // figure cell of PowerStrata.jsx :: FactionRow, found by its inline style)
+  const rowFigures = [...container.querySelectorAll('.lk-power-row .lk-power-share')].map((n) => n.textContent);
   unmount();
   return { text, labels, rowFigures };
 }
@@ -94,13 +104,13 @@ describe('a save of the old roster shape on the players\' page, as served', () =
   it('a share that is not known prints no figure: no "0 percent", no "power 0", no row figure, no heading of shares', () => {
     for (const t of TOWNS) {
       const { text, labels } = printed(PowerTab, t.page);
-      expect(text, `${t.seed}: anchored, the roster prints`).toContain(`The Powers (${t.page.powerStructure.factions.length})`);
+      expect(text, `${t.seed}: anchored, the roster prints`).toContain(`The powers (${t.page.powerStructure.factions.length})`); // the rebuilt head, in the kit's sentence case (T-25 point 2 (b))
       expect(labels, `${t.seed}: anchored, the bar's labels are read`).toContain(t.page.powerStructure.factions[0].name);
       // anchored: the line above shows the bar's labels name the roster's first power
       expect(labels, t.seed).not.toMatch(/\b0 percent|\(power 0\)/);
       const { rowFigures } = printed(PowerTab, t.page);
       expect(rowFigures, `${t.seed}: every row's figure cell, empty`).toEqual(t.page.powerStructure.factions.map(() => ''));
-      // anchored: the heading "The Powers (N)" is asserted present at the top of this loop
+      // anchored: the heading "The powers (N)" is asserted present at the top of this loop
       expect(text, t.seed).not.toContain(PRINTED_FIGURE_WORDS.powersTitleTail);
     }
   });

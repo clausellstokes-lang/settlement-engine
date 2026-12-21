@@ -1,5 +1,5 @@
 /**
- * CurateMode.jsx — "Curate for visitors" (RULINGS-CROSS X-21 (e), X-21b, X-21e; W2-VEIL-B).
+ * CurateMode.jsx — "Choose what’s hidden" (RULINGS-CROSS X-21 (e), X-21b, X-21e; W2-VEIL-B).
  *
  * The dossier redrawn as a visitor sees it, section by section in the dossier's tab order:
  * each section's groupings, its field-class master switches ("Secrets: hidden for
@@ -27,7 +27,7 @@ import { t } from '../../copy/index.js';
 
 /** The words an eye's state reads as. */
 function stateWords(hidden, defaultHidden) {
-  if (hidden) return defaultHidden ? 'Hidden from visitors, by default' : 'Hidden from visitors, by you';
+  if (hidden) return defaultHidden ? 'Hidden from readers, by default' : 'Hidden from readers, by you';
   return defaultHidden ? 'Shown, by you' : '';
 }
 
@@ -97,8 +97,8 @@ function SectionBlock({ section, preview, onToggle, mobile }) {
   const [open, setOpen] = useState(false);
   if (!section.groupings.length && !section.switches.length && !section.cards.length) return null;
   return (
-    <section aria-label={section.label} style={{ display: 'grid', gap: SP.xs, paddingTop: SP.sm, borderTop: `1px solid ${BORDER2}` }}>
-      <h4 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.sm, mobile), fontWeight: 900 }}>{section.label}</h4>
+    <section aria-label={sectionPrinted(section.label)} style={{ display: 'grid', gap: SP.xs, paddingTop: SP.sm, borderTop: `1px solid ${BORDER2}` }}>
+      <h4 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.sm, mobile), fontWeight: 900 }}>{sectionPrinted(section.label)}</h4>
       {section.groupings.map(g => (
         <Row key={g.address} eye={g} title={g.label} text="" preview={preview} onToggle={onToggle} mobile={mobile} />
       ))}
@@ -133,12 +133,12 @@ export default function CurateMode({ payload, deltas, onDone, onCancel }) {
   const toggle = (address) => setDraft(d => toggleVeilDelta(d, address, model.defaults));
 
   return (
-    <div role="region" aria-label="Curate for visitors" style={{
+    <div role="region" aria-label="Choose what’s hidden" style={{
       width: '100%', display: 'grid', gap: SP.sm, padding: SP.sm,
       border: `1px solid ${BORDER2}`, background: CARD_ALT, marginTop: SP.xs,
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
-        <strong style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.sm, mobile) }}>Curate for visitors</strong>
+        <strong style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.sm, mobile) }}>Choose what’s hidden</strong>
         <span aria-live="polite" style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>
           {model.count === 1 ? '1 item hidden' : `${model.count} items hidden`}
         </span>
@@ -149,7 +149,7 @@ export default function CurateMode({ payload, deltas, onDone, onCancel }) {
         <Button variant="ghost" size="sm" onClick={onCancel}>Cancel</Button>
       </div>
       <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
-        Names, roles and categories always show. A criminal or clandestine house is the exception: it can be hidden whole.
+        Names, roles and categories always show. A criminal or clandestine institution and a relationship of debt or leverage start hidden; you can show either.
       </p>
       <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
         {t('gallery.hidingIsNotProtection')}
@@ -160,3 +160,6 @@ export default function CurateMode({ payload, deltas, onDone, onCancel }) {
     </div>
   );
 }
+/** SPELLING 3 (K), the chair's ruling on the count (01:49 UTC on 2026-12-20): the readers' veil's section label prints British
+ * here, outside the veil's own file; the veil's label, its id and every address stay. @param {string} label @returns {string} */
+function sectionPrinted(label) { return label === 'Rumors & News' ? 'Rumours & News' : label; }

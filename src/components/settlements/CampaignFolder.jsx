@@ -1,5 +1,6 @@
+import { t } from '../../copy/index.js';
 import { useState, useRef, useEffect, lazy, Suspense } from 'react';
-import {ChevronDown, ChevronRight, Edit3, Check, X, Map as MapIcon, FileText, FolderOpen, ScrollText, BookOpen} from 'lucide-react';
+import {ChevronDown, ChevronUp, Edit3, Check, X, Map as MapIcon, FileText, FolderOpen, ScrollText, BookOpen} from 'lucide-react';
 
 // Campaign PDF export pulls in jsPDF (~200KB) plus the campaign layout.
 // Lazy-load on user action so the Settlements first paint stays light —
@@ -17,12 +18,14 @@ const generateWorldBook = (campaign, saves, ...rest) =>
 // V-17 THE CAMPAIGN IMPORT — the paste/upload → review → commit surface. Lazy so
 // its schema wall + review UI stay off the Settlements first paint.
 const CampaignImportPanel = lazy(() => import('./CampaignImportPanel.jsx'));
-import { GOLD, INK, MUTED, SECOND, BORDER, CARD, RED, RED_BG, sans, serif_, FS, PROSE_MAX, swatch } from '../theme.js';
+import { GOLD, INK, MUTED, SECOND, BORDER, CARD, RED, RED_BG, sans, serif_, FS } from '../theme.js';
 import { isCampaignActive } from '../../lib/campaigns.js';
 import { useStore } from '../../store/index.js';
 import { resolveFaithUnlocked } from '../settlementDetail/resolveExportSeam.js';
 import Button from '../primitives/Button.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
+import { exportsOpenFor, selectExportStaff } from '../primitives/exportLaunchGate.js';
+import { launchControlsShown } from '../../lib/launchGate.js';
 import IconButton from '../primitives/IconButton.jsx';
 import DeleteConfirmation from '../DeleteConfirmation';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -41,8 +44,9 @@ const SR_ONLY = { position:'absolute', width:1, height:1, padding:0, margin:-1, 
 const HIDDEN_TH = { padding:0, border:0, height:0, lineHeight:0 };
 
 /** One row in the "Books and export" disclosure — a label over a one-line
- *  description, so each export door's purpose reads on the surface instead of in
- *  a code comment. A ghost menuitem Button (native focus + keyboard). */
+ *  description where the row has one (Import has none: its label is its word), so
+ *  each export door's purpose reads on the surface instead of in a code comment. A
+ *  ghost menuitem Button (native focus + keyboard). */
 function ExportItem({ Icon, label, desc, disabled, onClick, launch = false, ...rest }) {
   const mobile = useIsMobile();
   // `launch` (LaunchGatedExport, X-53): the row wears the launch skin, so its words take the
@@ -60,11 +64,14 @@ function ExportItem({ Icon, label, desc, disabled, onClick, launch = false, ...r
     >
       <span style={{ display:'flex', flexDirection:'column', minWidth:0 }}>
         <span style={{ fontSize:FS.sm, color:launch ? undefined : INK, fontWeight:600 }}>{label}</span>
-        <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:launch ? undefined : MUTED, fontWeight:400 }}>{desc}</span>
+        {desc && <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:launch ? undefined : MUTED, fontWeight:400 }}>{desc}</span>}
       </span>
     </Button>
   );
 }
+// The row draws the launch skin when its teaser hands it `launch`, so the teaser does not draw it while the launch controls are
+// hidden (primitives/LaunchGatedExport.jsx; the owner's word of 2026-12-18).
+ExportItem.launchSkinned = true;
 
 // ── Campaign Folder ──────────────────────────────────────────────────────────
 export function CampaignFolder({
@@ -107,12 +114,18 @@ export function CampaignFolder({
     return match?.name || match?.settlement?.name || String(id);
   };
   const isMobile = useIsMobile();
+  const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) a campaign is listed and opened, not changed
   // The faith premium seam at realm scope. The SAME predicate resolveExportSeam
   // threads into the settlement exports (tier premium, or elevated), passed to both
   // realm exporters so a lapsed or downgraded session binds a book with no pantheon
   // and no deity-named arc. Both exporters default it to false, so this read is the
   // unlock, never the gate.
   const faithUnlocked = useStore(resolveFaithUnlocked);
+  // THE OWNER (2026-12-18): while the launch controls are hidden (lib/launchGate.js :: launchControlsShown) the three export
+  // rows of "Books and export" are not drawn for a viewer whose exports are closed; a menu left with one row is not drawn, and
+  // its one row ("Import notes") stands in its place (the chair's ruling of 00:08 UTC on 2026-12-19, row 4).
+  const exportStaff = useStore(selectExportStaff);
+  const menuOfOne = !launchControlsShown() && !exportsOpenFor({ staff: exportStaff });
   const [editing, setEditing] = useState(false);
   const [editDraft, setEditDraft] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -140,7 +153,7 @@ export function CampaignFolder({
       track(EVENTS.PDF_EXPORT_CLICKED, { scope: 'campaign' });
       await generateWorldBook(campaign, settlements, { mode, faithUnlocked });
     } catch (err) {
-      setWbError(err?.message ? `World Book failed: ${err.message}` : 'World Book export failed. Please try again.');
+      setWbError(t('errors.worldBookFail'));
     } finally {
       setWbBusy(false);
     }
@@ -159,7 +172,7 @@ export function CampaignFolder({
       track(EVENTS.PDF_EXPORT_CLICKED, { scope: 'campaign' });
       await generateCampaignPDF(campaign, settlements, { faithUnlocked });
     } catch (err) {
-      setPdfError(err?.message ? `PDF export failed: ${err.message}` : 'PDF export failed. Please try again.');
+      setPdfError(t('errors.libraryPdfFail'));
     } finally {
       setPdfBusy(false);
     }
@@ -193,8 +206,8 @@ export function CampaignFolder({
       : null;
     return (
       <div style={{
-        display:'flex', alignItems:'center', gap:8, padding:'12px 14px',
-        background:swatch['#EEE9DF'], border:'1px solid #c9c0b2',
+        display:'flex', alignItems:'center', gap:8, padding:'12px 0',
+        borderTop:`1px solid ${BORDER}`,
         opacity:0.72, color:MUTED, fontFamily:sans,
       }}>
         <FolderOpen size={14}/>
@@ -213,30 +226,37 @@ export function CampaignFolder({
   // rounded explicitly to match the parent so the cream background doesn't
   // poke outside the rounded outer border.
   return (
-    <div style={{ background:'rgba(255,251,245,0.96)', border:`1px solid ${BORDER}` }}>
+    // THE LIBRARY'S SHEET (LIBRARY SHEET 1, L9): the folder stands on the paper, no frame and no ground; its head is a
+    // line of the register between two hairlines, and it folds by the site's mark at the head's right end.
+    <div>
       {/* Campaign header. On mobile the row wraps (flexWrap) so the campaign name
           isn't crushed by the trailing controls (Books and export / Rename /
-          Delete): the name claims a full-width line and the control cluster
-          reflows below it. Desktop keeps the single non-wrapping row. */}
-      <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap: isMobile ? 'wrap' : undefined, padding:'10px 12px', background:swatch['#F5EDE0'], borderBottom: collapsed ? 'none' : `1px solid ${BORDER}`, borderTopLeftRadius:8, borderTopRightRadius:8, borderBottomLeftRadius: collapsed ? 8 : 0, borderBottomRightRadius: collapsed ? 8 : 0 }}>
-        <IconButton Icon={collapsed ? ChevronRight : ChevronDown} label={collapsed ? 'Expand campaign' : 'Collapse campaign'} onClick={() => toggleCollapsed(campaign.id)} tone="ghost" size="md"/>
+          Delete): the folder's mark, the name and the count stand on the first
+          line (the name wraps within its own column, never inside a word), the
+          control cluster reflows below it, and the fold's control stands at the
+          head's right end (LOOK PANELS 8's phone purpose; LIBRARY SHEET 1's row).
+          Desktop keeps the single non-wrapping row. */}
+      <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap: isMobile ? 'wrap' : undefined, padding:'10px 0', borderTop:`1px solid ${BORDER}`, borderBottom:`1px solid ${BORDER}` }}>
         <FolderOpen size={14} color={GOLD}/>
         {editing ? (
           <div style={{ flex:1, display:'flex', alignItems:'center', gap:4 }}>
             <input value={editDraft} onChange={e => setEditDraft(e.target.value)} aria-label="Campaign name"
               onKeyDown={e => { if (e.key === 'Enter') { onRenameCampaign(campaign.id, editDraft); setEditing(false); } if (e.key === 'Escape') setEditing(false); }}
               // eslint-disable-next-line jsx-a11y/no-autofocus -- inline rename field appears on user action; focus lets them type the new name immediately
-              style={{ flex:1, padding:'2px 6px', border:`1px solid ${GOLD}`, fontSize:FS.sm, fontFamily:sans, outline:'none' }} autoFocus/>
+              style={{ flex:1, padding:'2px 2px', border:'none', borderBottom:`1px solid ${GOLD}`, background:'transparent', fontSize:FS.sm, fontFamily:sans, outline:'none' }} autoFocus/>
             <IconButton Icon={Check} label="Save name" onClick={() => { onRenameCampaign(campaign.id, editDraft); setEditing(false); }} tone="ghost" size="sm"/>
             <IconButton Icon={X} label="Cancel rename" onClick={() => setEditing(false)} tone="danger" size="sm"/>
           </div>
         ) : (
-          <span style={{ flex:1, minWidth: isMobile ? '60%' : undefined, fontSize:FS.md, fontWeight:700, color:INK, fontFamily:serif_ }}>{realmNameOf(campaign)}</span>
+          <span style={{ flex:1, fontSize:FS.md, fontWeight:700, color:INK, fontFamily:serif_ }}>{realmNameOf(campaign)}</span>
         )}
         <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:MUTED, fontFamily:sans }}>{settlements.length} settlement{settlements.length !== 1 ? 's' : ''}</span>
         {campaign.mapState && <MapIcon size={11} color={GOLD} title="Map saved"/>}
         {!editing && (
-          <div style={{ display:'flex', gap:2, alignItems:'center' }}>
+          // On a phone the row wraps and the actions stand alone on the second line, after the fold, which keeps the first
+          // line's right end beside the count (LOOK PANELS 8's pin: at 360 the actions and the fold together outran the
+          // row and the fold fell to a third line).
+          <div style={{ display:'flex', gap:2, alignItems:'center', order: isMobile ? 1 : undefined }}>
             {/* Books and export — one disclosure folds the four sibling export/
                 import doors (World Book / Player Book / Campaign PDF / Import).
                 Each row carries a one-line description so the differences read on
@@ -244,57 +264,73 @@ export function CampaignFolder({
                 works on an empty campaign); the busy label mirrors an in-flight
                 export. The old red variant=danger on PDF is gone with it, so red
                 means destructive-only again on this header (Delete keeps it). */}
-            <div ref={exportMenuRef} style={{ position:'relative' }}>
+            {menuOfOne && phone ? null : menuOfOne ? (
               <Button
                 variant="secondary"
                 size="sm"
-                icon={<BookOpen size={10}/>}
-                aria-haspopup="menu"
-                aria-expanded={exportOpen}
-                onClick={(e) => { e.stopPropagation(); setExportOpen(o => !o); }}>
-                {wbBusy ? 'Binding…' : pdfBusy ? 'Exporting…' : 'Books and export'} <span aria-hidden="true">{exportOpen ? '▴' : '▾'}</span>
+                icon={<ScrollText size={10}/>}
+                onClick={(e) => { e.stopPropagation(); setImportOpen(true); }}>
+                Import notes
               </Button>
-              {exportOpen && (
-                <div role="menu" style={{ position:'absolute', right:0, top:'100%', marginTop:4, zIndex:20, background:CARD, border:`1px solid ${BORDER}`, minWidth:240, padding:4, display:'flex', flexDirection:'column', gap:1, textAlign:'left' }}>
-                  {/* The three exports are the launch teaser for every non-staff account
-                      before launch (X-53); Import stays live. */}
-                  <LaunchGatedExport block>
-                    <ExportItem
-                      Icon={BookOpen}
-                      label={wbBusy ? 'Binding…' : 'World Book'}
-                      desc="the full record, for the DM"
-                      disabled={settlements.length === 0 || wbBusy}
-                      onClick={(e) => { setExportOpen(false); handleWorldBook('dm')(e); }} />
-                  </LaunchGatedExport>
-                  <LaunchGatedExport block>
-                    <ExportItem
-                      Icon={BookOpen}
-                      label="Player Book"
-                      desc="safe to hand across the table"
-                      disabled={settlements.length === 0 || wbBusy}
-                      onClick={(e) => { setExportOpen(false); handleWorldBook('player')(e); }} />
-                  </LaunchGatedExport>
-                  <LaunchGatedExport block>
-                    <ExportItem
-                      Icon={FileText}
-                      label={pdfBusy ? 'Exporting…' : 'Campaign PDF'}
-                      desc="a printable dossier"
-                      disabled={settlements.length === 0 || pdfBusy}
-                      onClick={(e) => { setExportOpen(false); handleExportPdf(e); }} />
-                  </LaunchGatedExport>
-                  <ExportItem
-                    Icon={ScrollText}
-                    label="Import"
-                    desc="bring an existing chronicle in"
-                    disabled={false}
-                    onClick={(e) => { e.stopPropagation(); setExportOpen(false); setImportOpen(true); }} />
-                </div>
-              )}
-            </div>
-            <IconButton Icon={Edit3} label="Rename campaign" onClick={() => { setEditing(true); setEditDraft(realmNameOf(campaign)); }} tone="ghost" size="sm"/>
-            <IconButton Icon={X} label="Delete campaign" onClick={() => setConfirmDelete(!confirmDelete)} tone="danger" size="sm" pressed={confirmDelete}/>
+            ) : (
+              <div ref={exportMenuRef} style={{ position:'relative' }}>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  icon={<BookOpen size={10}/>}
+                  aria-haspopup="menu"
+                  aria-expanded={exportOpen}
+                  onClick={(e) => { e.stopPropagation(); setExportOpen(o => !o); }}>
+                  {wbBusy ? 'Binding…' : pdfBusy ? 'Exporting…' : 'Books and export'} <span aria-hidden="true">{exportOpen ? '▾' : '▴'}</span>
+                </Button>
+                {exportOpen && (
+                  <div role="menu" style={{ position:'absolute', right:0, top:'100%', marginTop:4, zIndex:20, background:CARD, border:`1px solid ${BORDER}`, minWidth:240, padding:4, display:'flex', flexDirection:'column', gap:1, textAlign:'left' }}>
+                    {/* The three exports are the launch teaser for every non-staff account
+                        before launch (X-53); Import stays live. */}
+                    <LaunchGatedExport block>
+                      <ExportItem
+                        Icon={BookOpen}
+                        label={wbBusy ? 'Binding…' : 'World book'}
+                        desc="the full record, for the DM"
+                        disabled={settlements.length === 0 || wbBusy}
+                        onClick={(e) => { setExportOpen(false); handleWorldBook('dm')(e); }} />
+                    </LaunchGatedExport>
+                    <LaunchGatedExport block>
+                      <ExportItem
+                        Icon={BookOpen}
+                        label="Player book"
+                        desc="for the players"
+                        disabled={settlements.length === 0 || wbBusy}
+                        onClick={(e) => { setExportOpen(false); handleWorldBook('player')(e); }} />
+                    </LaunchGatedExport>
+                    <LaunchGatedExport block>
+                      <ExportItem
+                        Icon={FileText}
+                        label={pdfBusy ? 'Exporting…' : 'Campaign PDF'}
+                        desc="a printable dossier"
+                        disabled={settlements.length === 0 || pdfBusy}
+                        onClick={(e) => { setExportOpen(false); handleExportPdf(e); }} />
+                    </LaunchGatedExport>
+                    {!phone && <ExportItem
+                      Icon={ScrollText}
+                      label="Import notes"
+                      disabled={false}
+                      onClick={(e) => { e.stopPropagation(); setExportOpen(false); setImportOpen(true); }} />}
+                  </div>
+                )}
+              </div>
+            )}
+            {!phone && <IconButton Icon={Edit3} label="Rename campaign" onClick={() => { setEditing(true); setEditDraft(realmNameOf(campaign)); }} tone="ghost" size="sm"/>}
+            {!phone && <IconButton Icon={X} label="Delete campaign" onClick={() => setConfirmDelete(!confirmDelete)} tone="danger" size="sm" pressed={confirmDelete}/>}
           </div>
         )}
+        {/* THE FOLD (L9): the same control, its word and its spoken name as before, at the head's right end with the
+            site's mark after its word (open: the down-pointing triangle; folded: the up-pointing one). */}
+        <span style={{ marginLeft:'auto', display:'inline-flex' }}>
+          <IconButton Icon={collapsed ? ChevronUp : ChevronDown} label={collapsed ? 'Expand campaign' : 'Collapse campaign'}
+            word={`${collapsed ? 'Expand' : 'Collapse'} ${collapsed ? '▴' : '▾'}`} aria-expanded={!collapsed}
+            onClick={() => toggleCollapsed(campaign.id)} tone="ghost" size="md"/>
+        </span>
       </div>
 
       {/* Export error — inline alert so a failed export is never silent. One alert
@@ -321,6 +357,7 @@ export function CampaignFolder({
           details={`Its ${settlements.length} ${settlements.length === 1 ? 'settlement stays' : 'settlements stay'} in your Library, unassigned. The rest of the campaign is deleted with it${campaign.mapState ? ', its saved map included' : ''}. This cannot be undone.`}
           onConfirm={() => { onDeleteCampaign(campaign.id); setConfirmDelete(false); }}
           onCancel={() => setConfirmDelete(false)}
+          confirmLabel="Delete" cancelLabel="Keep"
         />
       )}
 
@@ -349,10 +386,13 @@ export function CampaignFolder({
         <div style={{ padding:'6px 8px 8px' }}>
           {settlements.length === 0 ? (
             <div style={{ padding:'10px 8px', fontSize:chromeFontSize(FS.xs, mobile), color:MUTED, textAlign:'center', fontStyle:'italic' }}>
-              No settlements in this campaign yet. Use the arrow button to move settlements here.
+              No settlements in this campaign. Add one from a settlement's Actions.
             </div>
           ) : (
-          <div style={{ overflowX:'auto', maxWidth:PROSE_MAX }}>
+          // L3: the folder's register spans the sheet as the unassigned one does, so its hairlines meet the same edge.
+          // `relative` (CURES LOOK 1, unit (11)): the heads' and the caption's screen-reader-only words are placed absolutely, and
+          // without a placed box inside this scroll wrapper they stood past it and widened a phone's page (455 px at 390)
+          <div style={{ overflowX:'auto', position:'relative' }}>
             <table style={{ width:'100%', borderCollapse:'collapse' }}>
               <caption style={SR_ONLY}>Settlements in {realmNameOf(campaign)}</caption>
               {/* Column heads are stated for screen readers but kept visually

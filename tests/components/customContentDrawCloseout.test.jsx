@@ -54,10 +54,10 @@ describe('the wizard close-out while the custom content page is closed', () => {
   it('closed: a stored patron is not named, and the summary reads as procedural', () => {
     const config = seed({ primaryDeityRef: REF });
     const frozen = JSON.stringify(config);
-    render(<WizardCloseout />);
+    const { container } = render(<WizardCloseout />);
     expect(screen.queryByText(/Oru of the Ford/)).toBeNull();
     expect(screen.queryByText(/patron/)).toBeNull();
-    expect(screen.getByText('Nothing set')).toBeTruthy();
+    expect(container.querySelector('.cr-closeout-focal'), 'procedural: no focal line (STRICT C, row A53)').toBeNull();
     expect(JSON.stringify(data.config)).toBe(frozen);
     expect(data.config).toBe(config);
   });
@@ -75,8 +75,8 @@ describe('the wizard close-out while the custom content page is closed', () => {
     expect(screen.getByText('Placed in The Marches · patron Oru of the Ford')).toBeTruthy();
     cleanup();
     seed({ primaryDeityRef: REF });
-    render(<WizardCloseout />);
+    const { container } = render(<WizardCloseout />);
     expect(screen.getByText('Placed in patron Oru of the Ford')).toBeTruthy();
-    expect(screen.queryByText('Nothing set')).toBeNull();
+    expect(container.querySelector('.cr-closeout-focal'), 'not procedural: the focal line is drawn').not.toBeNull();
   });
 });

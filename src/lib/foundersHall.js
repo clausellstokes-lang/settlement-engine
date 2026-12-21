@@ -97,7 +97,8 @@ export function chairNumeral(chair) {
 }
 
 /**
- * The seating line, in the covenant's register: "Seated MMXXVI". Year only —
+ * The seating line, in the covenant's register: "Since MMXXVI" (the strict pass, unit H, rows 62 and 65: the
+ * First Hundred's one form for a date of joining). Year only:
  * the honor is dated to its year, not minuted like a receipt.
  *
  * @param {string|null|undefined} iso
@@ -108,7 +109,7 @@ export function seatedLabel(iso) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
   const year = romanNumeral(d.getUTCFullYear());
-  return year ? `Seated ${year}` : null;
+  return year ? `Since ${year}` : null;
 }
 
 // ── Role rings (§2: roles and chairs COEXIST) ───────────────────────────────
@@ -354,24 +355,24 @@ export const HALL_LETTER_MAX = 1500;
 /**
  * THE PROMPTS (§5b), written in the covenant's register and framed around what
  * a founder IS, never what a founder GETS. Authored here so the letter surface
- * and its pins read the same words.
+ * and its pins read the same words. A prompt's `help` line is optional.
+ * @type {ReadonlyArray<Readonly<{ key: string, label: string, help?: string }>>}
  */
 export const HALL_LETTER_PROMPTS = Object.freeze([
   Object.freeze({
     key: 'why',
-    label: 'Why do you wish to be a founder?',
-    help: 'A founder is a patron whose name the Hall keeps for as long as SettlementForge runs.',
+    label: 'Why do you want to be a founder?',
+    help: 'The Hall keeps a founder\'s name for as long as SettlementForge runs.',
   }),
   Object.freeze({
     key: 'meaning',
     label: 'What would holding a chair mean to you?',
-    help: 'Write it as a letter. There is nothing to apply for and nothing to qualify on.',
   }),
 ]);
 
 /** The pre-typed subject that carries the request tag into the one support queue. */
 export const HALL_REQUEST_TAG = 'founders_request';
-export const HALL_REQUEST_SUBJECT = "Founders' Hall: a request for a chair";
+export const HALL_REQUEST_SUBJECT = 'Founders’ Hall: a request for a chair';
 
 /**
  * THE CIVILITY SEAM — the ONE place the Hall consults the guard.

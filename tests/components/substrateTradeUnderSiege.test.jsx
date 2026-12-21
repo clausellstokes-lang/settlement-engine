@@ -42,7 +42,8 @@ beforeAll(async () => {
     const { container } = render(<SubstrateTab settlement={s} />);
     const nodes = textNodes(container);
     const siege = (Array.isArray(s.stress) ? s.stress : [s.stress]).find((x) => x?.type === 'under_siege');
-    ROWS.push({ seed, siege, word: nodes[nodes.indexOf('Trade connectivity') + 1] });
+    // the label with the owner's colon (LOOK SUMMARY 2)
+    ROWS.push({ seed, siege, word: nodes[nodes.indexOf('Trade connectivity:') + 1] });
     cleanup();
   }
 }, 300000);

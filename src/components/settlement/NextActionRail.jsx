@@ -30,7 +30,7 @@
 
 import { useState } from 'react';
 import {
-  Save, BookMarked, Zap, Sparkles, FileText, MapPin, Edit3, Drama, Share2, Lock,
+  Save, BookMarked, Zap, Sparkles, FileText, MapPin, Edit3, Drama, Lock,
 } from 'lucide-react';
 import { useStore } from '../../store/index.js';
 import { getAiCost, getTierDisplayName } from '../../config/pricing.js';
@@ -41,6 +41,7 @@ import { resolveExportAccess } from '../BuyThisDossier.jsx';
 import { t } from '../../copy/index.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+import { CANONIZE_LINE_SHOWN } from '../../config/bookmarkLines.js';
 
 /**
  * @param {Object} props
@@ -151,6 +152,8 @@ export function computeItems({
   // that branch on it can. The current ladder reads phase/event/narrated facts;
   // settlement is kept available for future phase-aware rungs.
   void settlement;
+  // The share control's one word names the panel whole in every state (FRAME WORDS 1, W11); its listed state is the form's.
+  void galleryPublished;
   const items = [];
   // The Realm (map chains) is gated to the Cartographer subscription tier
   // (authSlice TIER_GATE: mapChains is premium-only). We surface the required
@@ -178,7 +181,8 @@ export function computeItems({
       onClick: handlers.onSave,
     });
   } else if (phase === 'draft' && handlers.onCanonize) {
-    items.push({
+    // HIDDEN WHILE ITS SWITCH IS CLOSED (config/bookmarkLines.js; EDIT PAGE 6, (A1)): the rung is not drawn; nothing else moves.
+    if (CANONIZE_LINE_SHOWN) items.push({
       id: 'canonize', primary: true, Icon: BookMarked,
       label: t('detail.canonizeCta'),
       hint:  t('detail.canonizeHint'),
@@ -212,8 +216,8 @@ export function computeItems({
   if (handlers.onSessionMode) {
     items.push({
       id: 'session', Icon: Drama,
-      label: 'Session Mode',
-      hint:  'A distraction-free run-of-play view for the table.',
+      label: 'Session mode',
+      hint:  'Shows this dossier for play at the table.',
       onClick: handlers.onSessionMode,
     });
   }
@@ -223,14 +227,12 @@ export function computeItems({
   if (handlers.onEdit) {
     const editItem = {
       id: 'edit', Icon: canEdit ? Edit3 : Lock,
-      label: canEdit
-        ? (phase === 'canon' ? 'Edit (correction)' : 'Edit Dossier')
-        : 'Edit (Cartographer)',
+      label: 'Full editor',
       hint:  canEdit
         ? (phase === 'canon'
-            ? 'Authorial correction outside the timeline.'
-            : 'Edit dossier prose. Edited NPCs survive a reroll.')
-        : 'Manual editing is a Cartographer feature. Click to upgrade.',
+            ? 'A correction outside the timeline.'
+            : 'Edited NPCs are kept when NPCs are regenerated.')
+        : 'Cartographer',
       onClick: handlers.onEdit,
     };
     // Only the non-subscriber "Edit (Cartographer)" upsell is a purchase.
@@ -271,16 +273,9 @@ export function computeItems({
   // Export Image — WITHHELD (the owner, 2026-09-19): the share card belongs to the map it
   // was drawn for, and that map is still being made. The handler plumbing stays so the
   // rung returns by restoring this block; nothing renders until then.
-  // Share to Gallery — publish / manage the public listing (relocated from the
-  // header). Label mirrors the old button (published → manage the listing).
-  if (handlers.onShare) {
-    items.push({
-      id: 'share', Icon: Share2,
-      label: galleryPublished ? 'Edit Gallery Listing' : 'Share to Gallery',
-      hint:  'Publish this dossier to the public gallery, or manage its listing.',
-      onClick: handlers.onShare,
-    });
-  }
+  // "Share" LEFT THE READING PAGES (EDIT TABS 6, unit (c); the owner's standard (viii) of 2026-12-19): the share line stands only
+  // in the bookmark of the Community tab's Sharing page (gallery/MakerSharing.jsx); a maker reaches Sharing through the Community
+  // tab. The handler plumbing (`onShare`) stays.
   // Once the settlement is in the Realm, the gold primary above is no longer the
   // realm rung, so offer "Open the Realm" as an anytime secondary to return to it.
   if (phase === 'canon' && simulated && realmOpen && handlers.onPlaceOnMap) {

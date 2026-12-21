@@ -46,6 +46,10 @@ import { cleanup, render, screen } from '@testing-library/react';
 
 import { NAV, NAV_FLOW } from '../../src/lib/routes.js';
 import NavFlowArrow from '../../src/components/nav/NavFlowArrow.jsx';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { commentsOnly } from '../helpers/codeOnlySource.js';
+import { GOLD } from '../../src/components/theme.js';
 
 const H = vi.hoisted(() => ({
   route: { view: 'generate', params: {}, legacy: false, notFound: false },
@@ -158,7 +162,7 @@ beforeEach(() => {
   H.isMobile = false;
   H.narrow = null;
   H.storeState = makeState();
-  window.history.replaceState(null, '', '/create');
+  window.history.replaceState(null, '', '/forge');
 });
 
 afterEach(() => {
@@ -167,7 +171,7 @@ afterEach(() => {
 });
 
 describe('the flow declaration is nav metadata, owned by routes.js', () => {
-  test('NAV_FLOW names Create → Library → Realm and nothing else', () => {
+  test('NAV_FLOW names Forge → Library → Realm and nothing else', () => {
     expect(NAV_FLOW).toEqual({ generate: 'settlements', settlements: 'realm' });
   });
 
@@ -189,7 +193,7 @@ describe('the painted header (1024 px and up): the words are the nav, and no flo
     // and not about a header that failed to render its regions.
     const labels = [...container.querySelectorAll('header nav button')].map((b) => b.textContent.trim());
     expect(labels).toEqual(NAV.map((n) => n.label));
-    expect(labels.slice(0, 3)).toEqual(['Create', 'Library', 'Realm']);
+    expect(labels.slice(0, 3)).toEqual(['Forge', 'Library', 'Realm']);
     expect(container.querySelector('header nav').getAttribute('aria-label')).toBe('Primary');
 
     // The retired ribbon's journey marks left with it (the fletched band and the seam
@@ -220,7 +224,7 @@ describe('the bottom bar (below 1024 px): two compositions, one flow declaration
 
   test('the surviving chevron hangs off the tab that FEEDS, not the one that receives', () => {
     render(<App />);
-    expect(screen.getByTestId('nav-flow-generate-settlements').closest('button').textContent.trim()).toBe('Create');
+    expect(screen.getByTestId('nav-flow-generate-settlements').closest('button').textContent.trim()).toBe('Forge');
   });
 
   test('the chevron is decorative — aria-hidden, no focus stop, no pointer surface', () => {
@@ -254,7 +258,7 @@ describe('the bottom bar (below 1024 px): two compositions, one flow declaration
     expect(onActive).not.toBe(onResting);
   });
 
-  test('the TABLET bar draws the whole core flow: Create → Library → Realm, and nothing past it', () => {
+  test('the TABLET bar draws the whole core flow: Forge → Library → Realm, and nothing past it', () => {
     // 640 to 1023 px: the painted words have left the header but the Realm is still a
     // destination (§934.26: "it can be viewed on a tablet"), so the flow reads whole.
     H.isMobile = false;
@@ -267,8 +271,8 @@ describe('the bottom bar (below 1024 px): two compositions, one flow declaration
     const labels = [...container.querySelectorAll('button')]
       .filter((b) => !b.closest('nav[aria-label="Footer"]'))
       .map((b) => b.textContent.trim())
-      .filter((txt) => ['Create', 'Library', 'Gallery', 'Compendium', 'About', 'Realm'].includes(txt));
-    expect(labels).toEqual(['Create', 'Library', 'Realm', 'Compendium', 'Gallery', 'About']);
+      .filter((txt) => ['Forge', 'Library', 'Gallery', 'Compendium', 'About', 'Realm'].includes(txt));
+    expect(labels).toEqual(['Forge', 'Library', 'Realm', 'Compendium', 'Gallery', 'About']);
 
     // Both flow chevrons draw — the saved settlement's journey reads whole.
     expect(screen.getByTestId('nav-flow-generate-settlements')).toBeTruthy();
@@ -288,8 +292,8 @@ describe('the bottom bar (below 1024 px): two compositions, one flow declaration
     const labels = [...container.querySelectorAll('button')]
       .filter((b) => !b.closest('nav[aria-label="Footer"]'))
       .map((b) => b.textContent.trim())
-      .filter((txt) => ['Create', 'Library', 'Gallery', 'Compendium', 'About', 'Realm'].includes(txt));
-    expect(labels).toEqual(['Create', 'Library', 'Compendium', 'Gallery', 'About']);
+      .filter((txt) => ['Forge', 'Library', 'Gallery', 'Compendium', 'About', 'Realm'].includes(txt));
+    expect(labels).toEqual(['Forge', 'Library', 'Compendium', 'Gallery', 'About']);
 
     // ⭐ THE GUARD IS THE POINT. NAV_FLOW still says Library feeds Realm; Realm is simply
     // not the cell rendered next here, so the chevron that would teach a false step is
@@ -310,10 +314,12 @@ describe('the bottom bar (below 1024 px): two compositions, one flow declaration
     // border longhands (the shorthand/longhand law), so `style.borderLeft` is non-empty on
     // all five and jsdom normalises the 'none' ones to its own spelling. What separates the
     // ruled cell is the BAR RULE itself — a 1px line — so that is what is matched.
-    const seats = (root) => [...root.querySelectorAll('nav[aria-label="Primary"] button')];
+    // the five destinations (CURES LOOK 1, unit (22) item 1: the back-to-top arrow is the phone bar's sixth, last seat)
+    const seats = (root) => [...root.querySelectorAll('nav[aria-label="Primary"] button:not([aria-label="Scroll to top"])')];
     const isRuled = (b) => /\b1px\s+solid\b/.test(b.style.borderLeft || '');
     const phone = render(<App />);
     expect(seats(phone.container).length, 'presence control: the phone bar drew its seats').toBe(5);
+    expect(phone.container.querySelector('nav[aria-label="Primary"] button:last-child').getAttribute('aria-label'), 'the arrow\'s seat stands last').toBe('Scroll to top');
     expect(seats(phone.container).map(isRuled), 'exactly one hairline, and it opens the reference run')
       .toEqual([false, false, true, false, false]);
     expect(seats(phone.container).filter(isRuled).map((b) => b.textContent.trim())).toEqual(['Compendium']);
@@ -363,7 +369,7 @@ describe('ABOUT APPEARS ONCE PER SURFACE (§934.26 addendum)', () => {
     H.isMobile = true;
     const { container } = render(<App />);
     // Positive control: the phone bar drew its five seats.
-    expect(container.querySelectorAll('nav[aria-label="Primary"] button')).toHaveLength(5);
+    expect(container.querySelectorAll('nav[aria-label="Primary"] button:not([aria-label="Scroll to top"])')).toHaveLength(5);
 
     const abouts = aboutControls(container);
     expect(abouts).toHaveLength(1);
@@ -431,5 +437,79 @@ describe('every chrome button speaks its name (§767.3(i) prevention)', () => {
 
   test('desktop chrome renders no anonymous button', () => {
     assertNoAnonymousButton(false);
+  });
+});
+
+/**
+ * THE PHONE BAR'S SEATS ARE ONE COMPONENT (L28, Y-17 point 2 (c)). The back-to-top seat (CURES LOOK 1, unit (22)
+ * item 1) wrote a second raw button beside the five destinations and pushed the raw-button debt over its ceiling
+ * (tests/lint/rawButtonBaseline.test.js). The cure draws every seat through App.jsx's PhoneBarSeat, one raw button,
+ * and leaves the bar's markup as it was: measured, the phone and tablet bars' rendered markup is byte-equal before
+ * and after. These arms hold the two halves: the one component, and each seat's element and attributes in order.
+ */
+describe("THE PHONE BAR'S SEATS ARE ONE COMPONENT (L28)", () => {
+  test('App.jsx writes one raw button, and it is PhoneBarSeat\'s', () => {
+    const code = commentsOnly(readFileSync(join(process.cwd(), 'src/App.jsx'), 'utf8'));
+    const hits = code.match(/<button[\s/>]/g) || [];
+    expect(hits, 'raw buttons in App.jsx').toHaveLength(1);
+    const seat = code.match(/function PhoneBarSeat\([^)]*\)\s*\{[^}]*\}/);
+    expect(seat, 'the seat component is declared').not.toBeNull();
+    expect(seat[0]).toMatch(/<button[\s/>]/);
+  });
+
+  test('each seat is a bare button with its attributes in the order it always had', () => {
+    const attrs = (b) => [...b.attributes].map((a) => a.name);
+    H.isMobile = true;
+    const phone = render(<App />);
+    const seats = [...phone.container.querySelectorAll('nav[aria-label="Primary"] > *')];
+    expect(seats.map((b) => b.tagName), 'six seats, each a button').toEqual(Array(6).fill('BUTTON'));
+    // the route is /forge: the first seat is the page's own, so it alone carries aria-current. FIXES 1's row v-3 gave it the
+    // site's blot class; the chair's ruling of 16:01 UTC on 2026-12-19 (FIXES 3, unit (L), (B)) marks the current seat by its
+    // word alone, so the class is gone again and the pin stands as it stood at merge 18; the others are as they always were
+    expect(seats.slice(0, 5).map(attrs)).toEqual([
+      ['type', 'aria-current', 'style'],
+      ['type', 'style'], ['type', 'style'], ['type', 'style'], ['type', 'style'],
+    ]);
+    expect(attrs(seats[5]), 'the arrow\'s seat').toEqual(['type', 'title', 'aria-label', 'style']);
+    expect(seats.every((b) => b.getAttribute('type') === 'button')).toBe(true);
+    phone.unmount();
+
+    H.isMobile = false;
+    H.narrow = true;
+    const tablet = render(<App />);
+    const tabletSeats = [...tablet.container.querySelectorAll('nav[aria-label="Primary"] > *')];
+    expect(tabletSeats.map((b) => b.tagName), 'six destinations and no arrow on the tablet').toEqual(Array(6).fill('BUTTON'));
+    expect(tabletSeats.map(attrs).slice(1)).toEqual(Array(5).fill(['type', 'style']));
+  });
+
+  // THE CURRENT SEAT IS MARKED BY ITS WORD ALONE. FIXES 1 drew it as the site's gold blot (row v-3) and kept the blot inside its
+  // seat (the chair's word of 15:14 UTC on 2026-12-19); FIXES 3 measured (unit (L), the chair's word of 15:51 UTC) that on the
+  // phone's seats no blot, the tight outline included, carries every letter of the word on its full ink. RE-AIMED BY THE CHAIR'S
+  // RULING OF 16:01 UTC ON 2026-12-19, (B): at every width the bar is drawn, the current seat draws no fill, no box, no straight
+  // rule and no blot; its word stands in the gold ink, bold, as merge 18 drew it; its chevron takes the gold as before.
+  test('the current seat is marked by its gold word alone: no fill, no rule, no blot', () => {
+    const asColour = (c) => { const probe = document.createElement('i'); probe.style.color = c; return probe.style.color; };
+    for (const [isMobile, narrow] of [[true, null], [false, true]]) {
+      H.isMobile = isMobile;
+      H.narrow = narrow;
+      const bar = render(<App />);
+      const seat = bar.container.querySelector('nav[aria-label="Primary"] [aria-current="page"]');
+      expect(seat, 'the page\'s own seat').toBeTruthy();
+      expect(seat.className, 'no blot').not.toMatch(/sf-blot/);
+      expect(seat.style.getPropertyValue('--blot-ink'), 'no blot ink').toBe('');
+      expect(['', 'transparent', 'rgba(0, 0, 0, 0)']).toContain(seat.style.backgroundColor);
+      expect(seat.style.backgroundImage || 'none', 'no fill').toBe('none');
+      for (const side of ['Top', 'Right', 'Bottom']) {
+        const c = seat.style[`border${side}Color`], w = seat.style[`border${side}Style`];
+        expect(c === 'transparent' || w === 'none' || w === '', `no ${side.toLowerCase()} rule`).toBe(true);
+      }
+      expect(seat.style.color, 'the word in the gold ink').toBe(asColour(GOLD));
+      expect(seat.style.fontWeight, 'bold').toBe('700');
+      const chevron = seat.querySelector('[data-testid^="nav-flow-"]');
+      expect(chevron, 'the current seat leaves into its neighbour').toBeTruthy();
+      expect(chevron.style.borderTopColor, 'its chevron in the gold').toBe(asColour(GOLD));
+      bar.unmount();
+    }
+    H.narrow = null;
   });
 });

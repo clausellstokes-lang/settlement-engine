@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
     reportGalleryDossier: vi.fn(),
     GALLERY_SORT_OPTIONS: [
       ['relevant', 'Most relevant'],
-      ['top_voted', 'Top voted'],
+      ['top_voted', 'Most liked'],
     ],
   },
   storeState: {
@@ -44,13 +44,22 @@ vi.mock('../../src/store/index.js', () => {
 });
 vi.mock('../../src/hooks/useRoute.js', () => mocks.nav);
 vi.mock('../../src/components/PublicDossierView.jsx', () => ({
-  default: ({ dossier }) => <div data-testid="public-dossier">{dossier?.settlement?.name}</div>,
+  // RE-AIMED (CURES AFTER 13, (8), the chair's ruling of 09:09 UTC on 2026-12-19): since 3d3b80d515 (GALLERY VISITOR 1 unit 1) the
+  // visitor's actions stand in the dossier's box, reached through `rail`; this stub draws the box's Report line beside the name
+  // (was: the name alone, the old card above the dossier carrying "Report settlement").
+  default: ({ dossier, rail }) => (
+    <div data-testid="public-dossier">
+      {dossier?.settlement?.name}
+      {rail?.visit?.acts?.find((a) => a.id === 'gv-report')?.node}
+    </div>
+  ),
 }));
 
 describe('GalleryPage', () => {
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
+    vi.unstubAllEnvs();
     mocks.storeState.auth = { user: { id: 'user-1' } };
   });
 
@@ -95,24 +104,37 @@ describe('GalleryPage', () => {
     render(<GalleryPage onNavigate={vi.fn()} />);
 
     expect(await screen.findByText('Bramblefen')).toBeTruthy();
-    expect(screen.getByText('Filters')).toBeTruthy();
+    // RE-KEYED (SITE-PAGE GALLERY 2): the desk's filters are a column named "Filters" (the sample's), where a
+    // bordered box printed the heading "Filters".
+    expect(screen.getByRole('complementary', { name: 'Filters' })).toBeTruthy();
     expect(screen.getByText('A wetland market town.')).toBeTruthy();
-    // The vote box says what it counts (P24, 2026-12-06): this pinned its bare "4".
-    expect(screen.getAllByText('4 votes').length).toBeGreaterThan(0);
+    // The vote box says what it counts (P24, 2026-12-06): this pinned its bare "4", then "4 votes". RE-AIMED
+    // (SITE-PAGE GALLERY 11 unit (e), X-4 point 2 (j)): the card prints the up triangle and the figure; what it counts
+    // is in its spoken name, unchanged.
+    // the like's mark is the thumbs-up, drawn (CURES LOOK B 1, unit (32)): the figure alone is text
+    expect(screen.getByRole('button', { name: /^Like .+ \(4 likes\)$/ }) /* RE-AIMED (STRICT D, D82): names its settlement */.textContent).toBe('4');
 
     fireEvent.click(screen.getByText('Bramblefen'));
     await waitFor(() => {
       expect(mocks.nav.navigate).toHaveBeenCalledWith('gallery', { params: { slug: 'bramblefen' } });
       expect(mocks.galleryApi.fetchPublicDossier).toHaveBeenCalledWith('bramblefen');
-      expect(screen.getByText('Back to gallery')).toBeTruthy();
+      // RE-AIMED (CURES AFTER 13, (8)): since 3d3b80d515 (GALLERY VISITOR 1 unit 1) the first card with its "Back to the Gallery"
+      // is gone whole (X-4 point 2 (i) to (k)); the visitor's page stands; was: getByText('Back to the Gallery') (STRICT D's re-aim of
+      // 'Back to gallery').
+      expect(screen.getByTestId('public-dossier')).toBeTruthy();
     });
   });
 
   // RESTORATION #10 — the shared Page frame + PageHeader identity and the
   // Segmented view switch were dropped at the composite (the tabs went
   // identity-less). This pins that the index carries the page title, the
-  // secondary "Forge your own" CTA, and the labelled 3-tab switch.
-  test('carries the shared page identity: header, forge CTA, and the tab switch', async () => {
+  // labelled 3-tab switch. RE-AIMED (GALLERY VISITOR 1, unit (45); the owner's word of 2026-12-16, "Also remove the forge
+  // your own in the gallery page"): the head carries NO "Forge your own"; was: it carried one.
+  test('carries the shared page identity: header, no forge CTA, and the tab switch', async () => {
+    // THE GALLERY'S TABS SWITCH (src/lib/launchGate.js galleryMapsCampaignsShown; the owner, 2026-12-19: "Oh in the gallery hide
+    // the maps and campaigns tab for the time being"): this case holds the tabs as drawn when the build shows them, its
+    // assertions as they were; tests/components/galleryTabsSwitch.test.jsx holds the hidden branch (the build as it is).
+    vi.stubEnv('VITE_GALLERY_MAPS_CAMPAIGNS_SHOWN', 'true');
     // A non-empty gallery so the empty-state's own forge invitation stays hidden
     // and the ONE forge CTA on screen is the shared page header's (the identity
     // under test). A duplicate here would mean GalleryList kept its old header.
@@ -126,7 +148,7 @@ describe('GalleryPage', () => {
     await screen.findByText('Xtown');
     // Exactly one page title (the shared PageHeader), not two.
     expect(screen.getByRole('heading', { name: 'Gallery' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /forge your own/i })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /forge your own/i })).toBeNull();
 
     const group = screen.getByRole('group', { name: 'Gallery view' });
     expect(group).toBeTruthy();
@@ -159,16 +181,23 @@ describe('GalleryPage', () => {
   });
 
   // The empty-gallery whisper's dismiss control was a <Button> with neither
-  // children nor an icon. Icons are suppressed everywhere but the Realm map
-  // (IconsContext), so even an `icon` prop would have left an empty labelled
-  // box: the affordance has to be the unicode TEXT twin.
-  test('the empty-gallery whisper carries a visible dismiss mark, not an empty box', async () => {
+  // children nor an icon, then a unicode cross alone. The new look (T-42 point 4
+  // (c); T-45 point 2 (d)): an icon-alone control prints a word, the shortest
+  // plain word its spoken name begins with, and the spoken name is unchanged by
+  // one letter. So the control prints "Dismiss" and is still named
+  // "Dismiss the gallery invitation".
+  test('the empty-gallery whisper carries a visible dismiss word, not an empty box or a cross', async () => {
     mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [], total: 0, hasMore: false });
 
     render(<GalleryPage onNavigate={vi.fn()} />);
 
     const dismiss = await screen.findByRole('button', { name: 'Dismiss the gallery invitation' });
-    expect(dismiss.textContent.trim()).toBe('×');
+    // LOOK PANELS 4, P4-1: the visible mark is the word, the first of its spoken name.
+    expect(dismiss.textContent.trim()).toBe('Dismiss');
+    // P1 (the chair's ruling, SITE-PAGE GALLERY 9, on the proof in shareToGalleryPublicWords.test.jsx): the empty
+    // Gallery's one line is the product's own "No settlements yet."; the sentence about what a share shows leaves.
+    expect(screen.getByText(en.gallery.emptyTitle)).toBeTruthy();
+    expect(screen.queryByText(en.gallery.emptyBody)).toBeNull();
   });
 
   test('upvotes through the gallery API when signed in', async () => {
@@ -182,10 +211,10 @@ describe('GalleryPage', () => {
     render(<GalleryPage />);
 
     await screen.findByText('Bramblefen');
-    fireEvent.click(screen.getByTitle('Upvote'));
+    fireEvent.click(screen.getByTitle('Like'));
     await waitFor(() => {
       expect(mocks.galleryApi.toggleGalleryVote).toHaveBeenCalledWith('settlement-1');
-      expect(screen.getByTitle('Remove upvote')).toBeTruthy();
+      expect(screen.getByTitle('Remove like')).toBeTruthy();
     });
   });
 
@@ -215,14 +244,16 @@ describe('GalleryPage', () => {
     render(<GalleryPage />);
 
     fireEvent.click(await screen.findByText('Bramblefen'));
-    await screen.findByText('Back to gallery');
-    fireEvent.click(screen.getByTitle('Report settlement'));
+    // RE-AIMED (CURES AFTER 13, (8)): since 3d3b80d515 (GALLERY VISITOR 1 unit 1) Report is the box's line "Report"; was:
+    // findByText('Back to the Gallery') then getByTitle('Report settlement') on the old card.
+    await screen.findByTestId('public-dossier');
+    fireEvent.click(await screen.findByRole('button', { name: 'Report' }));
     fireEvent.change(screen.getByLabelText('Notes'), { target: { value: 'Needs review' } });
     fireEvent.click(screen.getByRole('button', { name: /send report/i }));
 
     await waitFor(() => {
       expect(mocks.galleryApi.reportGalleryDossier).toHaveBeenCalledWith('settlement-1', 'unsafe_content', 'Needs review');
-      expect(screen.getByText('Report sent to the moderation queue.')).toBeTruthy();
+      expect(screen.getByText('Report sent.')).toBeTruthy();
     });
   });
 });

@@ -111,7 +111,7 @@ describe('/set-new-password stands on the grammar, its form and its notice (red 
       // Anchor: the form drew its two password fields and its gold action.
       const fields = container.querySelectorAll('input[type="password"]');
       expect(fields.length).toBe(2);
-      const submit = [...container.querySelectorAll('button')].find((b) => b.textContent === 'Set new password');
+      const submit = [...container.querySelectorAll('button')].find((b) => b.textContent === 'Set password');
       expect(submit).toBeTruthy();
       expect(plateBreaches(container)).toEqual([]);
 
@@ -132,7 +132,7 @@ describe('/verify-email stands on the grammar, each phase (red before its rebuil
     // [the phase, the auth state that draws it, the words that anchor it]
     ['confirming', { loading: true, tier: 'anon', user: null }, 'Confirming your email…'],
     ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Email confirmed.'],
-    ['expired', { loading: false, tier: 'anon', user: null }, 'This confirmation link is invalid or has expired.'],
+    ['expired', { loading: false, tier: 'anon', user: null }, 'This link did not confirm your email. It may have expired or already been used.'],
   ];
   const at = (auth) => useStore.setState((s) => ({ auth: { ...s.auth, ...auth } }));
 
@@ -146,7 +146,7 @@ describe('/verify-email stands on the grammar, each phase (red before its rebuil
       expect(root.classList.contains('sg'), `root is <${root.tagName.toLowerCase()} class="${root.className}">`).toBe(true);
       const sheet = root.querySelector('.sg-sheet');
       expect(sheet && sheet.classList.contains('sg-sheet--reading'), 'no reading sheet under the root').toBe(true);
-      expect(sheet.querySelector('h1')?.textContent).toBe('Verify your email');
+      expect(sheet.querySelector('h1')?.textContent).toBe('Confirm your email');
     } finally {
       useStore.setState({ auth: saved });
     }
@@ -172,10 +172,10 @@ describe('/verify-email stands on the grammar, each phase (red before its rebuil
 describe('/confirm-email stands on the grammar, each phase (red before its rebuild, green after)', () => {
   const PHASES = [
     // [the phase, the auth state that draws it, its h1, the words that anchor it]
-    ['confirming', { loading: true, tier: 'anon', user: null }, 'Verify your email', 'Confirming…'],
+    ['confirming', { loading: true, tier: 'anon', user: null }, 'Confirm your email', 'Confirming your email…'],
     ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Email confirmed',
       'Email confirmed. You can close this tab.'],
-    ['failed', { loading: false, tier: 'anon', user: null }, 'Verify your email', 'We could not confirm this link.'],
+    ['failed', { loading: false, tier: 'anon', user: null }, 'Confirm your email', 'This link did not confirm your email. It may have expired or already been used.'],
   ];
   const at = (auth) => useStore.setState((s) => ({ auth: { ...s.auth, ...auth } }));
 
@@ -235,7 +235,7 @@ describe('the sign-in pop-up: its frame the dialog\'s, its panel on the grammar 
     const dialog = getByRole('dialog');
     expect(dialog.style.maxWidth).toBe('420px');
     const title = dialog.querySelector('#auth-modal-title');
-    expect(title?.textContent).toBe('Welcome back');
+    expect(title?.textContent).toBe('Sign in');
     expect(/gradient/.test(title.parentElement.style.background), 'the band is not the dialog\'s').toBe(true);
     expect(title.parentElement.querySelector('button[aria-label="Close"]')).toBeTruthy();
     const { wrapper } = panelOf(dialog);
@@ -243,7 +243,7 @@ describe('the sign-in pop-up: its frame the dialog\'s, its panel on the grammar 
     expect(wrapper.classList.contains('sg-signin-modal'), `wrapper is class="${wrapper.className}"`).toBe(true);
     expect(wrapper.contains(title), 'the band moved inside the panel').toBe(false);
     // the tabs are still the dialog's own, drawn as today
-    expect(wrapper.querySelector('button[aria-pressed="true"]')?.textContent).toBe('Sign In');
+    expect(wrapper.querySelector('button[aria-pressed="true"]')?.textContent).toBe('Sign in');
   });
 
   // SITE-PAGE SIGNIN 10, step 1 (the measure's plan, unit F): the bound at every width. On a short desk window the
@@ -264,14 +264,14 @@ describe('the sign-in pop-up: its frame the dialog\'s, its panel on the grammar 
   it('opened in create account or forgot password, it shows that form under that heading', () => {
     const first = render(<AuthModal onClose={() => {}} initialMode="signup" />);
     let dialog = first.getByRole('dialog');
-    const press = (name) => [...dialog.querySelectorAll('button')].find((b) => b.textContent === name);
+    const press = (name) => [...dialog.querySelectorAll('button')].find((b) => b.textContent === name && !b.hasAttribute('aria-pressed')); // an action, not a tab (the tabs read in sentence case too)
     expect(dialog.querySelectorAll('input[type="password"]').length, 'create account draws two password fields').toBe(2);
     expect(press('Create account'), 'create account draws its gold action').toBeTruthy();
-    expect(dialog.querySelector('#auth-modal-title')?.textContent).toBe('Create your account');
+    expect(dialog.querySelector('#auth-modal-title')?.textContent).toBe('Create account');
     cleanup();
     dialog = render(<AuthModal onClose={() => {}} initialMode="reset" />).getByRole('dialog');
     expect(press('Continue'), 'forgot password draws its first step').toBeTruthy();
-    expect(dialog.querySelector('#auth-modal-title')?.textContent).toBe('Reset your password');
+    expect(dialog.querySelector('#auth-modal-title')?.textContent).toBe('Reset password');
   });
 
   it('a notice (a guarded page sent the visitor) prints its line above the form; none prints nothing', () => {
@@ -296,7 +296,7 @@ describe('the sign-in pop-up: its frame the dialog\'s, its panel on the grammar 
       const dialog = render(<AuthModal onClose={onClose} onAuthed={onAuthed} />).getByRole('dialog');
       fireEvent.change(dialog.querySelector('input[type="email"]'), { target: { value: 'nobody@example.invalid' } });
       fireEvent.change(dialog.querySelector('input[type="password"]'), { target: { value: 'made-up' } });
-      await act(async () => { fireEvent.click([...dialog.querySelectorAll('button')].find((b) => b.textContent === 'Sign in')); });
+      await act(async () => { fireEvent.click([...dialog.querySelectorAll('button')].find((b) => b.textContent === 'Sign in' && !b.hasAttribute('aria-pressed'))); });
       expect(authSignIn).toHaveBeenCalledTimes(1);
       expect(onAuthed).toHaveBeenCalledTimes(1);
       expect(onClose).toHaveBeenCalledTimes(0);
@@ -306,21 +306,21 @@ describe('the sign-in pop-up: its frame the dialog\'s, its panel on the grammar 
   it('the panel carries no band, card, corner, shadow, gradient or inline size: sign in, create account, reset', () => {
     const { getByRole } = render(<AuthModal onClose={() => {}} />);
     const dialog = getByRole('dialog');
-    const press = (name) => [...dialog.querySelectorAll('button')].find((b) => b.textContent === name);
+    const press = (name) => [...dialog.querySelectorAll('button')].find((b) => b.textContent === name && !b.hasAttribute('aria-pressed')); const tab = (name) => [...dialog.querySelectorAll('button[aria-pressed]')].find((b) => b.textContent === name);
     // Anchor: the sign-in form drew its email field and the gold action.
     expect(dialog.querySelector('input[type="email"]')).toBeTruthy();
     expect(press('Sign in')).toBeTruthy();
     expect(panelOf(dialog).plate, 'no `.sg` wrapper in the dialog').toBeTruthy();
     expect(plateBreaches(panelOf(dialog).plate)).toEqual([]);
 
-    fireEvent.click(press('Create Account'));
+    fireEvent.click(tab('Create account'));
     // Anchor: the sign-up form drew two password fields and its gold action.
     expect(dialog.querySelectorAll('input[type="password"]').length).toBe(2);
     expect(press('Create account')).toBeTruthy();
     expect(plateBreaches(panelOf(dialog).plate)).toEqual([]);
 
-    fireEvent.click(press('Sign In'));
-    fireEvent.click(press('Forgot password?'));
+    fireEvent.click(tab('Sign in'));
+    fireEvent.click(press('Reset password'));
     // Anchor: the reset flow's email step drew its field and its action.
     expect(dialog.querySelector('input[type="email"]')).toBeTruthy();
     expect(press('Continue')).toBeTruthy();
@@ -352,9 +352,9 @@ describe('the sign-in pop-up: its frame the dialog\'s, its panel on the grammar 
       expect(answer).toBeTruthy();
       expect(plateBreaches(panelOf(dialog).plate)).toEqual([]);
 
-      expect(press('Verify answer')).toBeTruthy();
+      expect(press('Check answer')).toBeTruthy();
       fireEvent.change(answer, { target: { value: 'x' } });
-      await act(async () => { fireEvent.click(press('Verify answer')); });
+      await act(async () => { fireEvent.click(press('Check answer')); });
       // Anchor: the close drew its notice.
       expect(dialog.querySelector('.sg-signin-modal [role="status"]')).toBeTruthy();
       expect(plateBreaches(panelOf(dialog).plate)).toEqual([]);
@@ -403,7 +403,7 @@ describe("the family's actions at the grammar's floor of 14 px (red before SIGNI
     for (const [mode, anchor] of [['signin', 'Sign in'], ['signup', 'Create account']]) {
       const { getByRole, unmount } = render(<AuthModal onClose={() => {}} initialMode={mode} />);
       const dialog = getByRole('dialog');
-      expect(actionsOf(dialog.querySelector('.sg-signin-modal')).some((b) => b.textContent === anchor), `the pop-up, ${mode}`).toBe(true);
+      expect(actionsOf(dialog.querySelector('.sg-signin-modal')).some((b) => b.textContent === anchor && !b.hasAttribute('aria-pressed')), `the pop-up, ${mode}`).toBe(true);
       expect(smallActions(popUpPlate(dialog)), `the pop-up, ${mode}`).toEqual([]);
       unmount();
     }
@@ -425,16 +425,16 @@ describe("the family's actions at the grammar's floor of 14 px (red before SIGNI
       expect(smallActions(popUpPlate(dialog)), 'email step').toEqual([]);
       fireEvent.change(dialog.querySelector('input[type="email"]'), { target: { value: 'nobody@example.invalid' } });
       await act(async () => { fireEvent.click(press(dialog, 'Continue')); });
-      expect(press(dialog, 'Verify answer'), 'question').toBeTruthy();
+      expect(press(dialog, 'Check answer'), 'question').toBeTruthy();
       expect(smallActions(popUpPlate(dialog)), 'question').toEqual([]);
       fireEvent.change(dialog.querySelector('input[type="text"]'), { target: { value: 'x' } });
-      await act(async () => { fireEvent.click(press(dialog, 'Verify answer')); });
-      expect(press(dialog, 'Back to sign in'), 'sent').toBeTruthy();
+      await act(async () => { fireEvent.click(press(dialog, 'Check answer')); });
+      expect(press(dialog, 'Sign in'), 'sent').toBeTruthy();
       expect(smallActions(popUpPlate(dialog)), 'sent').toEqual([]);
       reset.unmount();
 
       const setNew = render(<SetNewPasswordPage />);
-      expect(press(setNew.container, 'Set new password'), 'form').toBeTruthy();
+      expect(press(setNew.container, 'Set password'), 'form').toBeTruthy();
       expect(smallActions(setNew.container), 'form').toEqual([]);
       setNew.unmount();
     } finally {
@@ -448,8 +448,8 @@ describe("the family's actions at the grammar's floor of 14 px (red before SIGNI
     const at = (auth) => useStore.setState((s) => ({ auth: { ...s.auth, ...auth } }));
     try {
       for (const [phase, auth, verifyAnchor, confirmAnchor] of [
-        ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Continue', 'Close this tab'],
-        ['not confirmed', { loading: false, tier: 'anon', user: null }, 'Go to sign in', 'Go to sign in'],
+        ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Go to Forge', 'Close this tab'],
+        ['not confirmed', { loading: false, tier: 'anon', user: null }, 'Sign in', 'Sign in'],
       ]) {
         at(auth);
         for (const [name, el, anchor] of [['/verify-email', <VerifyEmailPage />, verifyAnchor], ['/confirm-email', <ConfirmEmailPage />, confirmAnchor]]) {

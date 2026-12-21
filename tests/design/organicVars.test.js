@@ -15,13 +15,19 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { varsFileContent, VARS_FILE } from '../../scripts/gen-organic-vars.mjs';
+import { varsFileContent, VARS_FILE, lateVarsFileContent, LATE_VARS_FILE } from '../../scripts/gen-organic-vars.mjs';
 import { INK } from '../../src/design/organic/ink.js';
 import { legacy, semantic, color } from '../../src/design/tokens.js';
 
 describe('the materials bridge', () => {
   it('organicVars.css is a fresh projection of the JS tokens', () => {
     expect(readFileSync(VARS_FILE, 'utf-8')).toBe(varsFileContent());
+  });
+
+  it('blot-inks.css (the late inks, BLOT 1) is a fresh projection, and only the late blot sheet reads it', () => {
+    expect(readFileSync(LATE_VARS_FILE, 'utf-8')).toBe(lateVarsFileContent());
+    expect(readFileSync(resolve(process.cwd(), 'src', 'styles', 'blot.css'), 'utf-8')).toContain("@import './blot-inks.css';");
+    expect(readFileSync(VARS_FILE, 'utf-8')).not.toContain('--oc-btn-blotgrey');
   });
 
   it('the ink ramp maps 1:1 onto the shipped ink tokens (the bridge identity)', () => {

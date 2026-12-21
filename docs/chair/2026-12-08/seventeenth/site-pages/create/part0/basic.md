@@ -158,7 +158,7 @@ is not the builder's; `siteWash.css` owns the room under the wash (App.jsx:764).
 1. ON THE FORM there is no settlement, so a press on Basic, Advanced or the crumb risks no draft: Basic/Advanced call
    `setWizardMode(id)` (ChangeModeBar.jsx:49, only when the id differs), the crumb `setWizardMode(null)`; the form's values
    live in the store's `config` and survive the switch (arm: set a field, switch, switch back, the value holds).
-2. WITH A DRAFT ON SCREEN ("Or start a new settlement", GenerateWizard.jsx:659): a press on a mode goes through
+2. WITH A DRAFT ON SCREEN ("Or start a new settlement", GenerateWizard.jsx:628): a press on a mode goes through
    `requestExit(mode)`: signed in and unsaved, the dialog "Leave this draft?" opens and nothing changes until
    "Discard and start new"; Cancel changes nothing; saved or a visitor: at once. (Held by
    `tests/ui/createModeAsksBeforeDiscard.test.jsx`, four arms.)

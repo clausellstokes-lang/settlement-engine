@@ -61,12 +61,14 @@ const opts = (s) => ({
   seed: String(pickKeyOf(s, s?._seed ?? s?.id ?? '')), audience: 'dm', tierNoun: tierNounFor(s?.tier),
 });
 
-/** Open a collapsed `Section` by its title, so its children reach the DOM. */
+/** Open a collapsed section by its title (the kit's section fold, its head in the kit's sentence case: LOOK SYSTEMS 3).
+ * RE-AIMED BY CURES AFTER 12 (unit C7, Z-15 point 5): a settlement's section does not fold, so the section is found by its head's
+ * line and asserted to stand with its body; there is nothing to open. */
 function openSection(container, title) {
-  const button = [...container.querySelectorAll('button')]
-    .find((b) => (b.textContent || '').includes(title));
-  expect(button, `no collapsible section titled ${title}`).toBeTruthy();
-  fireEvent.click(button);
+  const fold = [...container.querySelectorAll('.lk-secfold')]
+    .find((d) => (d.querySelector(':scope > .lk-secfold__summary')?.textContent || '').toLowerCase().includes(title.toLowerCase()));
+  expect(fold, `no section titled ${title}`).toBeTruthy();
+  expect(fold.querySelector(':scope > .lk-secfold__body'), `the section ${title} stands with its body`).toBeTruthy();
 }
 
 let port;
@@ -101,8 +103,8 @@ describe('DS-DEF-6 at defense.supportingCapabilities — a real draw, not a lite
     expect(container.textContent).toContain(expected);
     // The producer's own capability rows are UNTOUCHED beside it, less the stored-food row.
     const caps = deriveSupportingCapabilities(port);
-    expectAbsentWithAnchor(caps.map((c) => c.label), 'Logistics & Supply', 'Naval Defense', 'the producer rows less the stored-food row');
-    expect(container.textContent).toContain(caps.find((c) => c.label === 'Naval Defense').note);
+    expectAbsentWithAnchor(caps.map((c) => c.label), 'Logistics & Supply', 'Naval Defence', 'the producer rows less the stored-food row');
+    expect(container.textContent).toContain(caps.find((c) => c.label === 'Naval Defence').note);
     expect(container.textContent).toContain('Legal Infrastructure');
     // UX consolidation (T2-23): Economic Backing left the rows; Economic Survival owns it.
     expect(container.textContent).not.toContain('Economic Backing'); // anchored: toContain('Legal Infrastructure') on this render
@@ -143,8 +145,8 @@ describe('DS-DEF-6 at defense.supportingCapabilities — a real draw, not a lite
     // The gate removes ONLY the corpus prose — the producer's rows and notes still render
     // for the anonymous viewer, which is what makes it a gate and not a blank.
     const caps = deriveSupportingCapabilities(port);
-    expect(pubText).toContain(caps.find((c) => c.label === 'Naval Defense').note);
-    expect(pubText).toContain('Naval Defense');
+    expect(pubText).toContain(caps.find((c) => c.label === 'Naval Defence').note);
+    expect(pubText).toContain('Naval Defence');
   });
 });
 
@@ -164,7 +166,7 @@ describe('DS-DEF-9 at viability.magicDependency — the registry\'s first cross-
     expect(container.querySelectorAll('[data-facet]')).toHaveLength(6);
     cleanup();
     const outlook = render(e(ViabilityTab, { settlement: port, narrativeNote: null })).container.textContent;
-    expect(outlook).toContain('Judged at the first survey; not re-run since.');
+    expect(outlook).toContain('Judged at the first survey.');
     expect(outlook).not.toContain(expected); // anchored: the vintage label is asserted on this render
   });
 
@@ -309,13 +311,10 @@ describe('DS-DEF-2 at defense.threatAssessment — each sentence under ITS OWN b
  * T2-20..T2-23; RUBRIC R2, R6; RULINGS-CROSS X-8). Every absence is anchored on the same render.
  */
 describe('UX consolidation — Defense (T2-20..T2-23)', () => {
-  // Opens each fold only when it is shut (a Section's header shows ▼ shut, ▲ open), because the
+  // Opens each fold only when it is shut (the kit's section fold, open or not), because the
   // criminal fold opens itself on an elevated town and a blind click would shut it.
-  const openIfShut = (container, title) => {
-    const button = [...container.querySelectorAll('button')].find((b) => (b.textContent || '').includes(title));
-    expect(button, `no collapsible section titled ${title}`).toBeTruthy();
-    if (button.textContent.includes('▼')) fireEvent.click(button);
-  };
+  // RE-AIMED BY CURES AFTER 12 (unit C7): every section stands open; the helper finds it and asserts its body stands.
+  const openIfShut = (container, title) => openSection(container, title);
   const dmText = (s) => {
     const { container } = render(e(DefenseTab, { settlement: s, narrativeNote: null }));
     openIfShut(container, 'Criminal Architecture');
@@ -421,12 +420,13 @@ describe('T2-24 — magic does not function: no arcane provision, no magic-depen
     const liveText = render(e(DefenseTab, { settlement: live, narrativeNote: null })).container.textContent;
     cleanup();
     const { container } = render(e(DefenseTab, { settlement: s, narrativeNote: null }));
-    expectPresentThenAbsent(liveText, container.textContent, 'Arcane defense', 'the arcane force group where magic does not function');
-    const toggle = [...container.querySelectorAll('button')].find((b) => /Armed Forces & Fortifications/.test(b.textContent));
-    expect(toggle.textContent).toContain('Armed Forces & Fortifications');
+    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+    expectPresentThenAbsent(liveText, container.textContent, 'Arcane defence', 'the arcane force group where magic does not function');
+    const toggle = [...container.querySelectorAll('.lk-secfold__summary')].find((b) => /Armed forces & fortifications/.test(b.textContent)); // the head's line (C7: no summary)
+    expect(toggle.textContent).toContain('Armed forces & fortifications');
     expect(toggle.textContent).not.toMatch(/\d+ arcane/); // anchored: the forces header is on this render
     expect(container.textContent, 'the forces body opens by default').toContain('Standing forces');
-    expect(container.textContent).not.toContain('Arcane defense'); // anchored: the open forces body is on this render
+    expect(container.textContent).not.toContain('Arcane defence'); // anchored: the open forces body is on this render
   });
 
   test('a live-magic world still draws DS-DEF-9 (the gate is the dial, not a blanket silence)', () => {
@@ -464,7 +464,7 @@ describe('F11 / X-2 — Defense prints no plot-hook text', () => {
 describe('DefenseTab — a veiled criminal architecture says nothing (W2-VEIL-B)', () => {
   const CRIME_RE = /Criminal structure:|No organized criminal infrastructure|Underworld:|Active criminal operations|Active crime patterns/;
   const openCriminal = (view) => {
-    const head = view.queryAllByText('Criminal Architecture & Public Order')[0];
+    const head = view.queryAllByText('Criminal architecture & public order')[0];
     if (head && !CRIME_RE.test(view.container.textContent)) fireEvent.click(head);
   };
   test('the public copy reads the block; the veiled copy of the same town does not (port and inland)', () => {
@@ -480,7 +480,7 @@ describe('DefenseTab — a veiled criminal architecture says nothing (W2-VEIL-B)
       openCriminal(view);
       // anchored: isVeiled proved the veil applied three lines above, and openCriminal proved the block mounted
       expect(view.container.textContent).not.toMatch(CRIME_RE);
-      expect(view.container.textContent).toContain('Criminal Architecture & Public Order');
+      expect(view.container.textContent).toContain('Criminal architecture & public order');
       cleanup();
     }
   });

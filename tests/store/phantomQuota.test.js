@@ -227,7 +227,7 @@ describe('EM-F1b — the surfaces that state the count', () => {
     // The at-cap state is carried in text, not colour alone: by the ruled label (RULED-7 H3 cut the tail "· at cap"),
     // which differs from the label one save under the cap.
     expect(label, 'and the remaining-count sentence beside it is the honest one, the ruled label at the cap')
-      .toBe('0 of 3 saves left on Wanderer.');
+      .toBe('No room for more saved settlements on Wanderer.');
     expect(label, 'the ruled label prints no "at cap"').not.toMatch(/at cap/); // anchored: the toBe above pins this label whole
     // T-40: a word a person hears is a word of the page, and it is the printed one.
     expect(bar.getAttribute('aria-valuetext'), 'at the cap the spoken text is the printed label').toBe(label);
@@ -307,9 +307,6 @@ describe('EM-F1b — the discriminant, the roster and the boundary', () => {
       + ' EM-F1c added the last three: the slot pre-flights that used to count a raw length')
       .toEqual([
         'src/components/AccountPage.jsx',
-        // The card's full-library step and the save button's full-library line (the nineteenth chair's ruling of
-        // 2026-12-14, 01:13 UTC): each measures the library against maxSaves() through this counter.
-        'src/components/PostGenCoach.jsx',
         'src/components/SettlementsPanel.jsx',
         'src/components/account/AccountDataPrivacySection.jsx',
         'src/lib/saves.js',

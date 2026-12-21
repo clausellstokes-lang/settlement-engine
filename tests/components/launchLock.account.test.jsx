@@ -16,7 +16,7 @@
  *     ONE-WAY: an account whose stored auto-reload is already on can still switch it OFF
  *     and save that, because turning it off authorises no charge;
  *   - AccountSeatTransferPanel: the nominee's "Accept: email me a code" and
- *     "Verify & pay $99";
+ *     "Verify and pay $99";
  *   - RedeemBlock: "Choose a purchase".
  * The open (post-launch) behavior of the same controls stays pinned by their own suites,
  * which mock the gate open (accountSubscriptionSectionCta, accountAutoReload,
@@ -28,6 +28,7 @@
  * cannot stand in for the gate: every other disabling condition is false in each render.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
@@ -260,7 +261,7 @@ describe('launch lock: AccountSeatTransferPanel (the incoming nominee)', () => {
     expect(mocks.nomineeAcceptStart).not.toHaveBeenCalled();
   });
 
-  test('"Verify & pay $99" is disabled with the pill inside it even with a code typed, and a click pays nothing', async () => {
+  test('"Verify and pay $99" is disabled with the pill inside it even with a code typed, and a click pays nothing', async () => {
     mocks.fetchTransferStatus.mockResolvedValue({
       available: true,
       cases: [{ viewer_role: 'incoming', state: 'nominee_verified', seat_id: 7, case_id: 'case-1' }],
@@ -268,7 +269,7 @@ describe('launch lock: AccountSeatTransferPanel (the incoming nominee)', () => {
     render(<AccountSeatTransferPanel auth={{ user: { id: 'u1' }, isFounder: false }} />);
     // A code is typed and nothing is busy, so the gate is the only reason it is disabled.
     fireEvent.change(await screen.findByLabelText('Verification code'), { target: { value: '123456' } });
-    const pay = screen.getByRole('button', { name: /Verify & pay \$99/ });
+    const pay = screen.getByRole('button', { name: /Verify and pay \$99/ });
     expectLockedWithPill(pay);
     fireEvent.click(pay);
     await settle();

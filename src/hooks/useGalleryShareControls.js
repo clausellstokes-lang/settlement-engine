@@ -1,59 +1,36 @@
 /**
- * useGalleryShareControls — the share state and writes behind "Manage gallery"
- * (RULINGS-CROSS X-21, X-24, X-24b; W2-VEIL-B). ShareToGallery owns the form state it shares
+ * useGalleryShareControls: the share state and writes behind Snapshot or Live and "Hidden from readers"
+ * (RULINGS-CROSS X-21, X-24; W2-VEIL-B; SHARE MODEL, S2 (b)). ShareToGallery owns the form state it shares
  * with the gallery details (memberOverrides, importable, busy, error) and hands the setters in;
- * this hook owns the mode, the Manage and Curate panels, and the four share writes: a mode
- * change, a snapshot refresh, curate Done, and Remove from gallery.
+ * this hook owns the mode, the Curate panel, and three share writes: a mode change, a snapshot refresh and
+ * curate Done. The old remove path (unpublish, then clear the hides, the import switch and the mode) is gone:
+ * "Stop sharing" ends a share and clears no other choice (migration 222, G8 and G9).
  */
 
 import { useMemo, useState } from 'react';
-import { unpublishSettlement, updateGalleryMetadata } from '../lib/gallery.js';
+import { updateGalleryMetadata } from '../lib/gallery.js';
+import { SHARE_SETTINGS as W, shareErrorWords } from '../copy/shareSettings.js';
 import {
   readShareVeil, writeShareVeil, readShareMode, galleryPayloadFor, curateModelFor, clampHeldSnapshot, VEIL_MODES,
 } from '../domain/display/galleryVeil.js';
 
 export default function useGalleryShareControls({
   saveId, settlement, shareDm, savedShareDm = false, memberOverrides, setMemberOverrides, importable, setImportable,
-  isPublic, setIsPublic, updateSavedSettlement, onSaved, setBusy, setError, galleryMemberOverrides,
+  isPublic, watching = false, updateSavedSettlement, onSaved, setBusy, setError, galleryMemberOverrides,
 }) {
   // X-24: snapshot (the default) or live. Read from the share's mode record.
   const [mode, setMode] = useState(() => readShareMode(galleryMemberOverrides).mode || VEIL_MODES[0]);
-  const [manageOpen, setManageOpen] = useState(false);
   const [curating, setCurating] = useState(false);
   const veil = useMemo(() => readShareVeil(memberOverrides), [memberOverrides]);
   const share = useMemo(() => readShareMode(memberOverrides), [memberOverrides]);
-  // The visitor's copy (before the veil) and the curate model: computed only while Manage is
-  // open, since the projection walks the whole settlement.
+  // The visitor's copy (before the veil) and the curate model: computed only while "Hidden from readers" is
+  // drawn (`watching`), since the projection walks the whole settlement.
   const visitorCopy = useMemo(() => (
-    manageOpen && settlement ? galleryPayloadFor(settlement, { shareDm, memberOverrides }) : null
-  ), [manageOpen, settlement, shareDm, memberOverrides]);
+    watching && settlement ? galleryPayloadFor(settlement, { shareDm, memberOverrides }) : null
+  ), [watching, settlement, shareDm, memberOverrides]);
   const veilModel = useMemo(() => (
     visitorCopy && veil.marked ? curateModelFor(visitorCopy, veil.deltas) : null
   ), [visitorCopy, veil]);
-  // X-24b REMOVE FROM GALLERY: unpublish, then clear the veil, the mode and every per-member
-  // entry (the veil's card-level half) and turn import off, so a later export starts clean
-  // from the defaults. The button reverts to "Export to gallery".
-  async function handleRemove() {
-    setBusy(true); setError(null);
-    try {
-      await unpublishSettlement(saveId);
-      await updateGalleryMetadata(saveId, { memberOverrides: {}, importable: false });
-      setIsPublic(false);
-      setManageOpen(false);
-      setCurating(false);
-      setMemberOverrides({});
-      setImportable(false);
-      setMode(VEIL_MODES[0]);
-      try {
-        updateSavedSettlement?.(saveId, { is_public: false, gallery_member_overrides: {}, gallery_importable: false });
-      } catch { /* non-fatal */ }
-    } catch (e) {
-      setError(e.message || 'Remove from gallery failed');
-    } finally {
-      setBusy(false);
-    }
-  }
-
   /**
    * The mode record a write carries: the mode, now, and (snapshot) the frozen copy.
    * 6e (the ledger-leak cure): the copy is frozen by the switch the ROW HOLDS, `savedShareDm`,
@@ -82,7 +59,7 @@ export default function useGalleryShareControls({
       } catch { /* non-fatal */ }
       onSaved?.();
     } catch (e) {
-      setError(e.message || 'Gallery details could not be saved');
+      setError(shareErrorWords(e, W.saveFailed));
     } finally {
       setBusy(false);
     }
@@ -109,7 +86,7 @@ export default function useGalleryShareControls({
   }
 
   return {
-    mode, manageOpen, setManageOpen, curating, setCurating, veil, share, visitorCopy, veilModel,
-    modeRecord, handleMode, handleRefreshSnapshot, handleCurateDone, handleRemove,
+    mode, curating, setCurating, veil, share, visitorCopy, veilModel,
+    modeRecord, handleMode, handleRefreshSnapshot, handleCurateDone,
   };
 }

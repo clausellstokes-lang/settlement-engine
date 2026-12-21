@@ -52,6 +52,7 @@ const textOf = (t) => {
     if (shut.length === 0) break;
     shut.forEach((b) => fireEvent.click(b));
   }
+  view.container.querySelectorAll('.lk-account__note').forEach((n) => n.before(' ')); // THE SWITCH (T-19): the account sets a row's note as its own block; read as one line
   const out = view.container.textContent || '';
   view.unmount();
   return out;
@@ -61,14 +62,14 @@ afterEach(cleanup);
 
 /** [seed, what must NOT print, what prints instead (null: the block is silent by design: the record holds no illicit money)] */
 const NOT = /** @type {const} */ ([
-  ['r2r-hamlet-0', /Shadow Economy:/, null], // a besieged hamlet, capture 4, income harvest alone
-  ['r2r-thorp-8', /Shadow Economy:/, null], // capture 8, no criminal income, no criminal house
-  ['r2r-metropolis-15', /Shadow Economy:/, null], // capture 10, the floor's edge: no criminal income on the record
-  ['r2r-city-0', /Shadow Economy: \d+% capture/, /Shadow Economy: 16% of trade unrecorded/], // the row says what it counts
+  ['r2r-hamlet-0', /Shadow economy:/, null], // a besieged hamlet, capture 4, income harvest alone
+  ['r2r-thorp-8', /Shadow economy:/, null], // capture 8, no criminal income, no criminal house
+  ['r2r-metropolis-15', /Shadow economy:/, null], // capture 10, the floor's edge: no criminal income on the record
+  ['r2r-city-0', /Shadow economy: \d+% capture/, /Shadow economy: 16% of trade unrecorded/], // the row says what it counts
 ]);
 /** [seed, what must still print] */
 const KEEP = /** @type {const} */ ([
-  ['r2r-city-0', 'Off-book'], // the block above the floor keeps its figure
+  ['r2r-city-0', 'Shadow economy: 16% of trade unrecorded'], // the block above the floor keeps its figure; THE SWITCH (T-34 point 8 (c)): re-aimed from 'Off-book' to the rebuilt ledger's one statement of the share, in its head
 ]);
 
 describe('TAIL-DISPLAY-ECON-5 (X30): the shadow economy prints where the record holds illicit money', () => {
@@ -77,11 +78,11 @@ describe('TAIL-DISPLAY-ECON-5 (X30): the shadow economy prints where the record 
       try {
         const text = textOf(town(seed));
         // the liveness anchor first: the row's new words, or (a silent block) the Economic Flows section beside it, in the same text
-        if (instead === null) expect(text, 'the tab printed: its Economic Flows section stands').toContain('Economic Flows');
+        if (instead === null) expect(text, 'the tab printed: its Economic Flows section stands').toContain('Economic flows'); // THE SWITCH (T-19): the head in the kit's sentence case
         else expect(text, `${seed}: ${instead} prints instead`).toMatch(instead);
         // anchored: the positive just above reads this same text (the row's new words, or the Economic Flows section)
         expect(text, `${seed}: ${gone} does not print`).not.toMatch(gone);
-        if (instead === null) expectAbsentWithAnchor(text, 'Off-book', 'Economic Flows', 'the block is silent: no capture chip either');
+        if (instead === null) expectAbsentWithAnchor(text, 'Off-book', 'Economic flows', 'the block is silent: no capture chip either');
       } finally { cleanup(); }
     }), 'every NOT row: the line does not print, and the block is silent or prints what it counts');
   }, 60000);

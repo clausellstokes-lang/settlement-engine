@@ -10,3 +10,21 @@
     margin-right: calc(-1 * (var(--space-8) + var(--space-2)));
   }
 }
+
+/* THE FIVE STEPS' DRAWING STANDS ON THE PAPER (LOOK SITE 5, the chair's T-46 point 3 (e)): the loop's plate is drawn
+   bare, its ring keeping no border and no fill of its own, at every width. The tick's plate is not touched. Held by
+   tests/components/lookSiteFiveSteps.test.jsx. */
+.sg .sg-plate-ring.sg-plate-ring--bare { border: 0; background: none; }
+/* ── CURES LOOK 4 ── (j) THE SCHEMATICS AT A PHONE'S OWN PROPORTIONS (the twenty-first chair's order of 13:31 UTC on 2026-12-16):
+   each schematic carries a desk drawing and a phone drawing (howto/aboutSchematics.jsx); at 600 px and under the phone's, stacked
+   top to bottom on a narrow viewBox so its words render at 14 px or more on a 390 screen; above it the desk's, unchanged. */
+.sg .sf-schem .sf-schem__desk { display: block; }
+.sg .sf-schem .sf-schem__phone { display: none; }
+@media (max-width: 600px) {
+  .sg .sf-schem .sf-schem__desk { display: none; }
+  .sg .sf-schem .sf-schem__phone { display: block; }
+}
+/* THE FLOORS (FIXES 1, rows i-33, i-47 and i-48; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): on
+   About, a page read at 16, the plates' captions and the seal's motto at 16 px at every width; size only. */
+.sg .sg-plate.sg-plate--sheet figcaption { font-size: 16px; }
+.sg .sg-prose .oc-colophon__motto { font-size: 16px; }

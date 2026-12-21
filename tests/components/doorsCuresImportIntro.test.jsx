@@ -3,7 +3,7 @@
  * doorsCuresImportIntro.test.jsx: THE ACCOUNT IMPORT'S INTRODUCTION, A SENTENCE THAT NAMED A
  * CLOSED THING (src/lib/underDevelopment.js; the seventeenth chair's prompt to DOORS 24, unit 2).
  *
- * Guaranteed: while custom content is closed, the introduction under "Import my data" on the
+ * Guaranteed: while custom content is closed, the introduction under "Import data" on the
  * Account page's "Data and privacy" section names only what the import takes, settlements and
  * campaigns, and does not name custom content; its second sentence stands. With the door
  * opened by the one helper (tests/helpers/openDoors.js), the introduction is the base's
@@ -57,14 +57,14 @@ import { DOOR } from '../../src/lib/underDevelopment.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const AUTH = { user: { id: 'u1', email: 'me@example.test' } };
-const INTRO_OPEN = 'Bring settlements, campaigns, and private custom content in from an export file.';
-const INTRO_CLOSED = 'Bring settlements and campaigns in from an export file.';
-const SECOND = 'Imported records are added to this account. Nothing you have is overwritten.';
+const INTRO_OPEN = 'Add settlements, campaigns, and private custom content from an export file.';
+const INTRO_CLOSED = 'Add settlements and campaigns from an export file.';
+const SECOND = 'Nothing you have is overwritten.';
 
-/** The introduction: the paragraph under the heading "Import my data". */
+/** The introduction: the paragraph under the heading "Import data". */
 function introduction() {
   render(<AccountDataPrivacySection auth={AUTH} settlementCount={1} campaignCount={0} />);
-  const p = screen.getByText('Import my data').nextElementSibling;
+  const p = screen.getByText('Import data').nextElementSibling;
   expect(p?.tagName).toBe('P');
   return p.textContent.replace(/\s+/g, ' ').trim();
 }

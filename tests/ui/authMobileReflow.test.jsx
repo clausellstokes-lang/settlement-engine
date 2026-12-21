@@ -172,8 +172,8 @@ describe('AuthPanel — raw segmented tab strip tap floor', () => {
     const AuthPanel = await loadPanel();
     render(<AuthPanel initialMode="signin" onAuthed={() => {}} />);
 
-    const signIn = screen.getByRole('button', { name: 'Sign In', pressed: true });
-    const createAcct = screen.getByRole('button', { name: 'Create Account', pressed: false });
+    const signIn = screen.getByRole('button', { name: 'Sign in', pressed: true });
+    const createAcct = screen.getByRole('button', { name: 'Create account', pressed: false });
     expect(signIn.style.minHeight).toBe('44px');
     expect(createAcct.style.minHeight).toBe('44px');
   });
@@ -183,7 +183,7 @@ describe('AuthPanel — raw segmented tab strip tap floor', () => {
     const AuthPanel = await loadPanel();
     render(<AuthPanel initialMode="signin" onAuthed={() => {}} />);
 
-    const signIn = screen.getByRole('button', { name: 'Sign In', pressed: true });
+    const signIn = screen.getByRole('button', { name: 'Sign in', pressed: true });
     expect(signIn.style.minHeight).toBe('');
   });
 });

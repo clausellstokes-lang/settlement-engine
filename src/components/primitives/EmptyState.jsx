@@ -21,6 +21,7 @@
  */
 import Button from './Button.jsx';
 import { INK, BODY, BORDER, CARD, FS, SP, sans } from '../theme.js';
+import { useIconsOn } from './IconsContext.js';
 
 /**
  * @param {object}   props
@@ -38,25 +39,35 @@ import { INK, BODY, BORDER, CARD, FS, SP, sans } from '../theme.js';
  * its one CTA. Re-adding a glyph here would need a lucide import at the call
  * site, which tests/lint/lucideTotality.test.js reds as a new offender.
  */
+//
+// THE NEW LOOK (LOOK PANELS 6, unit 2): outside the map the empty state is a note on the paper: no ground, no edge, no
+// inset at the sides; the heading in the deepest ink and the body in the body's ink, read from the root
+// (`organicVars.css`, which the first paint loads). Inside the map's gate (the map's own news panel mounts it) the old
+// plate stands, byte for byte. Sizes, weights, the role, the name, the words and the action unchanged. Pinned in
+// tests/components/lookPanelsEmptyState.test.jsx.
 export default function EmptyState({ heading, body, action, align = 'start' }) {
   const items = align === 'center' ? 'center' : 'flex-start';
+  const mapForm = useIconsOn();
   return (
     <div
       role="note"
       aria-label={heading}
-      style={{
+      style={mapForm ? {
         display: 'flex', flexDirection: 'column', alignItems: items, gap: SP.sm,
         padding: `${SP.lg}px ${SP.md}px`, textAlign: align,
         background: CARD, border: `1px solid ${BORDER}`,
+      } : {
+        display: 'flex', flexDirection: 'column', alignItems: items, gap: SP.sm,
+        padding: `${SP.lg}px 0`, textAlign: align,
       }}
     >
       {heading && (
-        <div style={{ color: INK, fontFamily: sans, fontSize: FS.md, fontWeight: 800, lineHeight: 1.4 }}>
+        <div style={{ color: mapForm ? INK : 'var(--oc-ink-deepest)', fontFamily: sans, fontSize: FS.md, fontWeight: 800, lineHeight: 1.4 }}>
           {heading}
         </div>
       )}
       {body && (
-        <div style={{ color: BODY, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.5, maxWidth: 460 }}>
+        <div style={{ color: mapForm ? BODY : 'var(--oc-ink-body)', fontFamily: sans, fontSize: FS.sm, lineHeight: 1.5, maxWidth: 460 }}>
           {body}
         </div>
       )}

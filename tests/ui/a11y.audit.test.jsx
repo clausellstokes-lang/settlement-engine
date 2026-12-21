@@ -243,10 +243,9 @@ describe('A+ design-a11y.5 — icon-only buttons carry an accessible name', () =
     for (const b of buttons) {
       expect(accName(b), `a button rendered with no accessible name: ${b.outerHTML.slice(0, 90)}`).not.toBe('');
     }
-    // The top-right close carries no text label; its name must resolve via
-    // aria-label. Icons-off renders an aria-hidden "×" glyph in the slot, so the
-    // glyph is hidden from assistive tech and the accessible name still comes
-    // from the label — assert no NON-hidden text contributes to the name.
+    // The top-right close's name must resolve via aria-label. LOOK PANELS 2 (T-42 point 4 (c), (d)): icons-off, the close
+    // prints the word its spoken name begins with ("Close"; it was an aria-hidden "×"), so the visible text is held in
+    // the accessible name and never differs from it.
     const close = buttons.find((b) => b.getAttribute('aria-label') === 'Close');
     expect(close, 'expected a label-only close button labeled "Close"').toBeTruthy();
     const closeVisibleText = Array.from(close.childNodes)
@@ -254,7 +253,8 @@ describe('A+ design-a11y.5 — icon-only buttons carry an accessible name', () =
       .map((n) => n.textContent)
       .join('')
       .trim();
-    expect(closeVisibleText).toBe(''); // name comes from the label, not visible text
+    expect(closeVisibleText).toBe('Close');
+    expect(close.getAttribute('aria-label').startsWith(closeVisibleText), 'the visible word is held in the spoken name').toBe(true);
   });
 });
 

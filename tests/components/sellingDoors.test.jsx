@@ -11,6 +11,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), launchControlsShown: () => true })); // the launch-locked controls drawn (the owner's word of 2026-12-18; CURES AFTER 17, (33))
 
 const H = vi.hoisted(() => ({ open: null }));
 
@@ -34,7 +35,7 @@ import { getPublicTiers } from '../../src/config/pricing.js';
 import { tx, t } from '../../src/copy/index.js';
 import { tl } from '../../src/copy/landing.js';
 import { tp } from '../../src/copy/pricingPage.js';
-import { TierCard } from '../../src/components/pricing/PricingTierCards.jsx';
+import { PlanLines, PlanTagline } from '../../src/components/pricing/PricingTierCards.jsx';
 import { ComparisonTable, TaskMenu, PricingFaq, CLOSED_LADDER_ROWS, CLOSED_TASKS, CLOSED_FAQ_SENTENCES } from '../../src/components/pricing/PricingBands.jsx';
 import { FREE_SAVE_LIMIT } from '../../src/config/tierFacts.js';
 import { RETENTION_MONTHS } from '../../src/config/entitlementLadder.js';
@@ -66,38 +67,39 @@ describe('closedLines: the map follows the copy', () => {
     expect(Object.keys(CLOSED_LINES).filter((line) => !rendered.includes(line))).toEqual([]);
   });
   test('every rendered selling line that names a closed thing is keyed', () => {
-    const CLOSED = /advance time|war layer|pantheon|chronicle|custom content|living (simulation|regions)|run the region|region run/i;
+    const CLOSED = /advance time|war layer|wars that resolve|pantheon|chronicle|custom content|living (simulation|regions)|run the region|region run/i;
     expect(rendered.filter((line) => CLOSED.test(line) && !CLOSED_LINES[line])).toEqual([]);
   });
 });
 
 describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
+  // RE-POINTED (SITE-PAGE PRICING 3, layout L): the cards are gone; a card's pitch line now stands under the plan's
+  // name in the plan table's head (PlanTagline) and the bullets nothing else states stand in its column (PlanLines).
+  // The bullets the ladder now states ("Advance time and run the region for years", "Custom content", and in the
+  // variant "Advance time and the region runs for years") are printed by the ladder's rows, marked there: rows 37/38.
+  const Plan = (props) => <><PlanTagline tierKey="cartographer" {...props} /><PlanLines tierKey="cartographer" {...props} /></>;
   test('door closed: every closed bullet and pitch line wears the mark; the open ones do not', () => {
-    render(<TierCard tier={CARTO()} ctaLabel="Subscribe" ctaKind="purchase" onCta={() => {}} />);
+    render(<Plan />);
     expect(markedLines()).toEqual([
-      'Advance time and run the region for years',
-      'The self-ending war layer + the living pantheon',
-      'Custom content',
+      'Wars that resolve themselves, and a living pantheon',
     ]);
     expect(screen.getByText('Import settlements from the Gallery').querySelector('[data-under-development-mark]')).toBeNull();
     cleanup();
-    render(<TierCard tier={CARTO()} ctaLabel="Subscribe" ctaKind="purchase" onCta={() => {}} simulationVariant />);
+    render(<Plan simulationVariant />);
     expect(markedLines()).toEqual([
-      'Generate a town in seconds, then run the region for years.',
-      'Advance time and the region runs for years',
-      'The self-ending war layer: sieges, coalitions, conquest',
+      'For a DM running a region for years.',
+      'Wars that resolve themselves: sieges, coalitions, conquest',
       'The living pantheon: deities contest converts and rise',
       'A chronicle that writes itself',
-      'Custom content',
     ]);
     cleanup();
-    render(<TierCard tier={CARTO()} ctaLabel="Subscribe" ctaKind="purchase" onCta={() => {}} audienceLine={t('pricingPitch.cartographer.lineNew')} />);
+    render(<Plan audienceLine={t('pricingPitch.cartographer.lineNew')} />);
     expect(markedLines()[0]).toBe(t('pricingPitch.cartographer.lineNew'));
   });
 
   test('doors opened by the double: no mark, every line as it reads', () => {
     ALL_OPEN();
-    render(<TierCard tier={CARTO()} ctaLabel="Subscribe" ctaKind="purchase" onCta={() => {}} simulationVariant />);
+    render(<Plan simulationVariant />);
     expect(marks()).toEqual([]);
     expect(screen.getByText('A chronicle that writes itself')).toBeTruthy();
   });
@@ -106,8 +108,13 @@ describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
 describe('rows 37/38 — the comparison rows and the task menu (PricingBands.jsx)', () => {
   const labelled = (ids) => ids.map((id) => tp(`band4.rows.${id}`));
   test('door closed: the three rows and the two tasks wear the mark', () => {
+    // RE-POINTED (SITE-PAGE PRICING 3, layout L): the plan table now also hosts the service line under the
+    // Simulation group (row 36's line, moved there; its mark is held by row 36's test), so the rows are read
+    // without that note. "custom-content" and "living-realm" also state two former card bullets (rows 33/35).
     render(<ComparisonTable />);
-    expect(markedLines()).toEqual(labelled(['custom-content', 'living-realm', 'map-chains']));
+    const rowsOnly = document.createElement('div');
+    document.querySelectorAll('table tr:not(.pr-note)').forEach((tr) => rowsOnly.appendChild(tr.cloneNode(true)));
+    expect(markedLines(rowsOnly)).toEqual(labelled(['custom-content', 'living-realm', 'map-chains']));
     expect(Object.keys(CLOSED_LADDER_ROWS).sort()).toEqual(['custom-content', 'living-realm', 'map-chains']);
     cleanup();
     render(<TaskMenu />);
@@ -128,8 +135,8 @@ describe("the FAQ's answer on cancelling (PricingBands.jsx; T-4 (d), then RULED-
   // sentence the Realm's door used to withhold, in every state of the doors, so the answer is one text everywhere and
   // CLOSED_FAQ_SENTENCES holds none (its mechanism kept for the next sentence that says a closed thing runs).
   const FILLED = (s) => s.replace('{freeSaves}', String(FREE_SAVE_LIMIT)).replace('{retentionMonths}', String(RETENTION_MONTHS));
-  const TODAY = FILLED('When a subscription ends, every save is frozen, and you can reactivate up to {freeSaves} of them. The rest can be exported or deleted for {retentionMonths} months and are then removed. A settlement whose PDF you bought is kept.');
-  const Q = 'What happens to my worlds if I cancel?';
+  const TODAY = FILLED('Your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported for {retentionMonths} months, then are removed. A settlement whose PDF you bought is kept.');
+  const Q = 'What happens to my settlements if I cancel?';
   const answerOf = (q) => [...document.querySelectorAll('details')].find((d) => d.querySelector('summary')?.textContent === q)?.querySelector('p');
   /** Every other answer, as the copy fills it: the cure touches none of them. */
   const othersRead = () => {
@@ -149,7 +156,7 @@ describe("the FAQ's answer on cancelling (PricingBands.jsx; T-4 (d), then RULED-
     render(<PricingFaq />);
     expect(answerOf(Q).textContent).toBe(TODAY);
     // A sentence naming the living simulation that came back into this answer with the Realm closed reds here.
-    expectAbsentWithAnchor(answerOf(Q).textContent, 'living simulation', 'then removed.', 'the FAQ answer, Realm closed');
+    expectAbsentWithAnchor(answerOf(Q).textContent, 'living simulation', 'then are removed.', 'the FAQ answer, Realm closed');
     expect(marks()).toEqual([]);
     othersRead();
   });
@@ -176,7 +183,7 @@ describe("row 34 — the visitor's teaser (AnonTierTeaser.jsx)", () => {
     render(<AnonTierTeaser onSignIn={() => {}} />);
     expect(markedLines().map((l) => l.replace(/^·\s*/, ''))).toEqual([
       'Advance time and run the region for years',
-      'The self-ending war layer + the living pantheon',
+      'Wars that resolve themselves, and a living pantheon',
     ]);
   });
   test('doors opened by the double: no mark', () => {
@@ -187,7 +194,8 @@ describe("row 34 — the visitor's teaser (AnonTierTeaser.jsx)", () => {
 });
 
 describe('row 30 — the save meter (SaveQuotaMeter.jsx)', () => {
-  test('either door closed: the simulation pitch is withheld; the meter, its words and Upgrade stay', () => {
+  // RE-AIMED (CURES LOOK B 3, unit (61)): the meter and its words stay; Upgrade, before launch, is not drawn at all.
+  test('either door closed: the simulation pitch is withheld; the meter and its words stay; no Upgrade before launch', () => {
     for (const open of [null, [DOOR.REALM], [DOOR.CUSTOM_CONTENT]]) {
       H.open = open;
       const onUpgrade = vi.fn();
@@ -195,8 +203,8 @@ describe('row 30 — the save meter (SaveQuotaMeter.jsx)', () => {
       expect(screen.queryByTestId('premium-pitch')).toBeNull();
       expect(screen.queryByText(PREMIUM_PITCH)).toBeNull();
       expect(screen.getByTestId('quota-bar')).toBeTruthy();
-      expect(screen.getByTestId('quota-label').textContent).toMatch(/0 of 3 saves/);
-      expect(screen.getByRole('button', { name: /Upgrade/ })).toBeTruthy();
+      expect(screen.getByTestId('quota-label').textContent).toMatch(/No room for more saved settlements/);
+      expect(screen.queryByRole('button', { name: /Upgrade/ })).toBeNull();
       cleanup();
     }
   });
@@ -212,15 +220,15 @@ describe("the save meter's Cartographer line (SaveQuotaMeter.jsx)", () => {
     for (const open of [null, [DOOR.CUSTOM_CONTENT]]) {
       H.open = open;
       render(<SaveQuotaMeter tier="premium" used={12} max={Infinity} />);
-      expect(screen.getByTestId('quota-label').textContent).toBe('Unlimited saves');
-      expectAbsentWithAnchor(document.body.textContent, 'living world', 'Unlimited saves', 'the meter, Realm closed');
+      expect(screen.getByTestId('quota-label').textContent).toBe('Unlimited saved settlements');
+      expectAbsentWithAnchor(document.body.textContent, 'living world', 'Unlimited saved settlements', 'the meter, Realm closed');
       cleanup();
     }
   });
   test("the Realm's door opened by the double: the clause returns", () => {
     H.open = [DOOR.REALM];
     render(<SaveQuotaMeter tier="premium" used={12} max={Infinity} />);
-    expect(screen.getByTestId('quota-label').textContent).toBe('Unlimited saves · the living world is unlocked.');
+    expect(screen.getByTestId('quota-label').textContent).toBe('Unlimited saved settlements · the living world is unlocked.');
   });
 });
 
@@ -242,26 +250,34 @@ describe('row 31 — the dossier ladder (DossierLadderModal.jsx)', () => {
 });
 
 describe("rows 40/41 — the landing's third stop and the closer strip (LandingBelowFold.jsx)", () => {
-  test('doors closed: marks at the waypoint, under the heading and on the closer line; See Cartographer withheld', () => {
+  // RE-AIMED (the strict pass, unit A, ruled line 22, the chair's word): the third stop wears its mark ONCE, at the
+  // waypoint, beside "THE REALM / CARTOGRAPHER"; the second mark under the heading is gone. The closer's Cartographer
+  // line is rewritten (ruled line 38) and still ends on the Realm with its mark. Was: "marks at the waypoint, under
+  // the heading and on the closer line" (realm 2, page 3).
+  test('doors closed: marks at the waypoint and on the closer line; See Cartographer withheld', () => {
     const onNavigate = vi.fn();
     render(<LandingBelowFold isMobile={false} onNavigate={onNavigate} />);
     const realm = document.getElementById('realm');
     const closer = document.getElementById('closer');
-    expect(marks(realm)).toHaveLength(2);
-    expect(marks(realm)[1].style.display).toBe('block');
+    expect(marks(realm)).toHaveLength(1);
+    // RE-AIMED (the strict pass, unit A, row D2): the mark is heard, so it stands outside the road's hidden marker;
+    // it still stands in the waypoint's label row, beside "THE REALM / CARTOGRAPHER". Was: its hidden marker's text.
+    expect(marks(realm)[0].closest('[aria-hidden="true"]')).toBeNull();
+    expect(marks(realm)[0].parentElement.parentElement.textContent).toMatch(/^The RealmCartographer/);
+    expect(document.getElementById('sf-realm-title').parentElement.querySelectorAll('[data-under-development-mark]')).toHaveLength(0);
     expect(screen.queryByRole('button', { name: new RegExp(tl('realm.cta')) })).toBeNull();
     expect(screen.queryByText(tl('realm.micro'))).toBeNull();
     const [line] = marks(closer);
     expect(marks(closer)).toHaveLength(1);
     expect(line.style.color).toBe('rgb(217, 181, 102)');
-    expect(line.parentElement.textContent).toBe('Unlimited saves, unlimited exports, and gallery import. The living simulation: the Realm, wars that end themselves, and custom content.Under development');
+    expect(line.parentElement.textContent).toBe('Unlimited saved settlements and exports. Copy from the Gallery. The Realm:Under development');
     expect(line.nextSibling).toBeNull();
-    expect(marks().length).toBe(3);
+    expect(marks().length).toBe(2);
   });
   test('the Realm opened, custom content still closed: marks stay, See Cartographer returns', () => {
     H.open = [DOOR.REALM];
     render(<LandingBelowFold isMobile={false} onNavigate={() => {}} />);
-    expect(marks().length).toBe(3);
+    expect(marks().length).toBe(2);
     expect(screen.getByRole('button', { name: new RegExp(tl('realm.cta')) })).toBeTruthy();
     expect(screen.getByText(tl('realm.micro'))).toBeTruthy();
   });
@@ -270,6 +286,8 @@ describe("rows 40/41 — the landing's third stop and the closer strip (LandingB
     const onNavigate = vi.fn();
     render(<LandingBelowFold isMobile={false} onNavigate={onNavigate} />);
     expect(marks()).toEqual([]);
+    // With every door open the closer's Cartographer line ends plainly (the strict pass, unit A).
+    expect(screen.getByText('Unlimited saved settlements and exports. Copy from the Gallery. The Realm.')).toBeTruthy();
     const cta = screen.getByRole('button', { name: new RegExp(tl('realm.cta')) });
     expect(screen.getByText(tl('realm.micro'))).toBeTruthy();
     fireEvent.click(cta);
@@ -280,12 +298,12 @@ describe("row 39 — the price page's search description (seo.js)", () => {
   test('door closed: the clause that sells the Realm is withheld', async () => {
     vi.resetModules();
     const { VIEW_DESCRIPTIONS } = await import('../../src/lib/seo.js');
-    expect(VIEW_DESCRIPTIONS.pricing).toBe('SettlementForge pricing. Forge and save settlements free, or unlock AI narration.');
+    expect(VIEW_DESCRIPTIONS.pricing).toBe("Plans and prices: forge and save settlements free; Cartographer and the Surveyor's AI tasks are paid.");
   });
   test('door opened by the double: the description as it read', async () => {
     H.open = [DOOR.REALM];
     vi.resetModules();
     const { VIEW_DESCRIPTIONS } = await import('../../src/lib/seo.js');
-    expect(VIEW_DESCRIPTIONS.pricing).toBe('SettlementForge pricing. Forge and save settlements free, or unlock the Realm, AI narration, and cross-settlement simulation.');
+    expect(VIEW_DESCRIPTIONS.pricing).toBe('Plans and prices: forge and save settlements free; Cartographer, the Realm and AI tasks are paid.');
   });
 });

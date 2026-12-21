@@ -82,7 +82,7 @@ const tradeHouses = (T, key) => T.cards.filter((c) => TRADES[key].test(c.name) &
 /** Each person: { name, house, title, lines:[{ kind, i, text, body }] } read off the NPC tab. */
 export function readPersons(T) {
   const L = T.tabs['World/NPCs'] || [];
-  const tops = []; L.forEach((l, i) => { if (l === '▲' && i > 0) tops.push(i); });
+  const tops = []; L.forEach((l, i) => { if (/^[▲▾]$/.test(l) && i > 0) tops.push(i); });
   return tops.map((k, n) => {
     const end = n + 1 < tops.length ? tops[n + 1] - 1 : L.length;
     const role = L[k + 1] || '';

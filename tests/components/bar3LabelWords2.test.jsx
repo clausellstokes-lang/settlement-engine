@@ -64,7 +64,8 @@ const magicRows = (t) => {
 /** @param {any} t @returns {string[]} the Foundations rows, label and word run together as the page prints them */
 const foundations = (t) => {
   const { container, unmount } = render(<SubstrateTab settlement={t} />);
-  const rows = [...container.querySelectorAll('[data-substrate-row]')].map((n) => n.textContent || '');
+  // the label without the owner's colon the new look prints after it, then the word (LOOK SUMMARY 2)
+  const rows = [...container.querySelectorAll('[data-substrate-row]')].map((n) => `${(n.firstChild?.textContent || '').replace(/:$/, '')}${n.lastChild?.textContent || ''}`);
   unmount();
   return rows;
 };
@@ -78,11 +79,11 @@ const RELIANCE_NAMES = [
 ];
 // [seed, the facet that must not print, the facet that prints instead]
 const ACCEPTANCE = [
-  ['r2r-village-13', 'Religious acceptancehostile', "Religious acceptanceHostile outside the faith's own houses"],
-  ['r2r-town-44', 'Religious acceptancehostile', "Religious acceptanceHostile outside the faith's own houses"],
-  ['r2r-town-1', 'Religious acceptancewary', "Religious acceptanceWary outside the faith's own houses"],
+  ['r2r-village-13', 'Religious acceptance:hostile', "Religious acceptance:Hostile outside the faith's own houses"],
+  ['r2r-town-44', 'Religious acceptance:hostile', "Religious acceptance:Hostile outside the faith's own houses"],
+  ['r2r-town-1', 'Religious acceptance:wary', "Religious acceptance:Wary outside the faith's own houses"],
 ];
-const ACCEPTANCE_KEEP = [['r2r-village-3', 'Religious acceptancehostile'], ['r2r-city-36', 'Religious acceptancehostile']]; // no religious supplier
+const ACCEPTANCE_KEEP = [['r2r-village-3', 'Religious acceptance:hostile'], ['r2r-city-36', 'Religious acceptance:hostile']]; // no religious supplier
 // [seed, chain id, the state that must not print, the state that prints instead]
 const SIEGE_CHAINS = [
   ['r2r-metropolis-14', 'smuggling', 'entrepot', 'impaired'],

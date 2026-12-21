@@ -63,7 +63,7 @@ describe('FoundingWorlds', () => {
     for (const s of SAMPLE_SETTLEMENTS) {
       expect(screen.getByText(s.name)).toBeTruthy();
     }
-    expect(screen.getAllByRole('button', { name: /^Visit /i })).toHaveLength(SAMPLE_SETTLEMENTS.length);
+    expect(screen.getAllByRole('button', { name: /^Forge your own /i })).toHaveLength(SAMPLE_SETTLEMENTS.length);
   });
 
   test('forking a sample drives the library fork path with the user-suffixed seed', async () => {
@@ -75,7 +75,7 @@ describe('FoundingWorlds', () => {
     const first = SAMPLE_SETTLEMENTS[0];
 
     render(<FoundingWorlds onNavigate={onNavigate} />);
-    const forkButtons = screen.getAllByRole('button', { name: /^Visit /i });
+    const forkButtons = screen.getAllByRole('button', { name: /^Forge your own /i });
     fireEvent.click(forkButtons[0]);
 
     // No auth.user in the mock, so the door resolves the suffix through
@@ -101,4 +101,49 @@ describe('FoundingWorlds', () => {
       .toHaveBeenCalledWith(seed, { intent: GENERATION_INTENT_SAMPLE_FORK, at: REFUSAL_SURFACES.FOUNDING_WORLDS }));
     await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('generate'));
   });
+});
+
+describe('FoundingWorlds: the Visit face (site-page landing step 4, 2026-12-08)', () => {
+  // RE-AIMED (CURES AFTER 18, unit (R18)): the blot's ink is read from `--blot-ink`; the box's own fill is empty at
+  // first paint by `f06cdb496a` (BLOT EACH 1 (B1), the owner's words of 2026-12-19: no button shows its box).
+  const faces = () => screen.getAllByRole('button', { name: /^Forge your own / }).map((b) => b.style.getPropertyValue('--blot-ink'));
+  test('/create (no prop): the three Visit buttons stay the gold primary', async () => {
+    installMatchMedia();
+    const FoundingWorlds = await load();
+    render(<FoundingWorlds onNavigate={() => {}} />);
+    // the main action's ink by its token (CURES LOOK B 1, unit (18))
+    expect(faces()).toEqual(Array(3).fill('var(--oc-btn-blotgold)'));
+  });
+  test('the landing (face="landing"): the three wear the plain face', async () => {
+    installMatchMedia();
+    const FoundingWorlds = await load();
+    render(<FoundingWorlds onNavigate={() => {}} face="landing" />);
+    expect(faces()).toEqual(['var(--oc-btn-blotsepia)', 'var(--oc-btn-blotsepia)', 'var(--oc-btn-blotsepia)']); // THE INK BLOTS (LOOK BUTTONS 1): the plain face's ink
+  });
+});
+
+// THE CHAIR'S RULING ON ROW 33 OF THE STRICT PASS'S UNIT A (2026-12-15): THE CONTROL NAMES ITS ACT. Each card's one
+// button forges a NEW draft from the sample's settings under the presser's own seed (forkSeedFor), named as the sample
+// (its `customName`), so it reads "Forge your own <name>" on both faces, its spoken name equal to its printed words.
+describe('FoundingWorlds: "Forge your own <name>" names the act (the strict pass, unit A, row 33)', () => {
+  for (const face of ['create', 'landing']) {
+    test(`${face}: each button reads "Forge your own <name>" and forges a new draft under the presser's seed, named as the sample`, async () => {
+      installMatchMedia();
+      actions.updateConfig.mockClear();
+      actions.generateSettlement.mockClear();
+      const FoundingWorlds = await load();
+      const { SAMPLE_SETTLEMENTS, forkSeedFor } = await import('../../src/data/sampleSettlements.js');
+      const { forkIdentity } = await import('../../src/lib/anonForkSalt.js');
+      render(<FoundingWorlds onNavigate={() => {}} face={face} />);
+      const buttons = screen.getAllByRole('button', { name: /^Forge your own / });
+      expect(buttons.map((b) => b.textContent)).toEqual(SAMPLE_SETTLEMENTS.map((s) => `Forge your own ${s.name}`));
+      expect(screen.queryAllByRole('button', { name: /^Visit / })).toHaveLength(0);
+      const sample = SAMPLE_SETTLEMENTS[0];
+      fireEvent.click(screen.getByRole('button', { name: `Forge your own ${sample.name}` }));
+      const seed = forkSeedFor(sample, forkIdentity(undefined));
+      expect(seed).not.toBe(sample.config.seed);
+      await waitFor(() => expect(actions.generateSettlement).toHaveBeenCalledWith(seed, expect.anything()));
+      expect(actions.updateConfig.mock.calls.at(-1)[0].customName).toBe(sample.name);
+    });
+  }
 });

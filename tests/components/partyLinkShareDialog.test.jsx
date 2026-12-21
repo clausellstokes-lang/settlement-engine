@@ -1,17 +1,18 @@
 /**
  * @vitest-environment jsdom
  *
- * tests/components/partyLinkShareDialog.test.jsx — the share dialog's party link
- * (SW-B7a).
+ * tests/components/partyLinkShareDialog.test.jsx: the share dialog's private link (SW-B7a; SHARE MODEL, S2 (b)).
  *
- * (e) The unlisted button's copy says what the link does: the same link for the
- *     settlement's life, its changes shown through it, Rotate for a new one.
- * (g) Both at once: the link is independent of the listing — sharing a listed town
- *     by link keeps it listed, a listed-and-linked town shows both controls, and
- *     the copy says a town may be listed and linked at once.
+ * (e) The private link's caption says what the link does: the same link until a new one is made, the settlement's
+ *     changes shown through it, and what players do not see.
+ * (g) ONE WAY AT A TIME (repeals SW-B7 row (g), "both at once", by the owner's words of 2026-12-16 and the chair's
+ *     ruling (a)): a Private link town draws the link's controls and none of Public's; a Public town switched to a
+ *     Private link is told it leaves the Gallery, shares by `share_settlement_unlisted` (which ends Public), and
+ *     is cached as not Public; no line says a town may be both.
  */
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
+import { applyButton, choose } from '../helpers/shareChoice.js';
 
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 const storeState = { auth: { user: { id: 'u1' } }, savedSettlements: [], campaigns: [], updateSavedSettlement: vi.fn() };
@@ -24,6 +25,7 @@ vi.mock('../../src/lib/gallery.js', () => Object.assign(gallery, {
   shareSettlementUnlisted: vi.fn(async () => 'u'.repeat(42)),
   rotateSettlementUnlistedSlug: vi.fn(async () => 'r'.repeat(42)),
   revokeSettlementUnlisted: vi.fn(async () => {}),
+  stopSharingSettlement: vi.fn(async () => {}),
 }));
 
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
@@ -36,50 +38,57 @@ async function renderDialog(props) {
   return render(<ShareToGallery saveId="s1" settlement={SETTLEMENT} campaignState={CANON} {...props} />);
 }
 
-describe('the share dialog — the party link (row (e))', () => {
-  test('the unlisted button says the link lasts the settlement\'s life, shows its changes, and Rotate makes a new one', async () => {
+describe('the share dialog: the private link (row (e))', () => {
+  test('not shared: choosing "Private link" and "Share" makes the link; its controls and caption follow; no line says both', async () => {
     await renderDialog({ isPublic: false });
-    expect(screen.getByRole('button', { name: /unlisted link/i }).getAttribute('title')).toMatch(/private link for your players/i);
-    const copy = screen.getByText(/An unlisted link is for your players/);
-    expect(copy.textContent).toMatch(/stays the same for as long as this settlement exists/);
-    expect(copy.textContent).toMatch(/always shows your latest changes/);
-    expect(copy.textContent).toMatch(/Rotate it to get a new link/);
-  });
-});
-
-describe('the share dialog — listed and linked at once (row (g))', () => {
-  test('share unlisted keeps the listing: the Public controls stand beside the party link', async () => {
-    await renderDialog({ isPublic: true, publicSlug: 'highkeep01' });
-    fireEvent.click(screen.getByRole('button', { name: /unlisted link/i }));
-    await waitFor(() => expect(screen.getByRole('button', { name: /copy party link/i })).toBeTruthy());
+    expect(screen.queryByRole('radio', { name: 'Stop sharing' })).toBeNull();
+    choose('Private link');
+    expect(screen.queryByRole('button', { name: /^copy link$/i })).toBeNull();
+    fireEvent.click(applyButton('Share'));
+    await waitFor(() => expect(screen.getByRole('button', { name: /^copy link$/i })).toBeTruthy());
     expect(gallery.shareSettlementUnlisted).toHaveBeenCalledWith('s1');
-    expect(screen.getByText('Public')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /^copy link$/i })).toBeTruthy();
-    const patch = storeState.updateSavedSettlement.mock.calls.at(-1)[1];
-    expect(patch).toEqual({ visibility: 'unlisted', unlisted_slug: 'u'.repeat(42) });
-    expect('is_public' in patch).toBe(false);
-  });
-
-  test('a listed-and-linked town shows both controls on mount; a private linked town keeps Export', async () => {
-    await renderDialog({ isPublic: true, publicSlug: 'highkeep01', visibility: 'unlisted', unlistedSlug: 'u'.repeat(42) });
-    expect(screen.getByText('Public')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /copy party link/i })).toBeTruthy();
-    expect(screen.getByText(/listed in the gallery and have an unlisted link at the same time/)).toBeTruthy();
-    cleanup();
-    await renderDialog({ isPublic: false, unlistedSlug: 'u'.repeat(42) });
-    expect(screen.getByRole('button', { name: /export to gallery/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /copy party link/i })).toBeTruthy();
-    expect(screen.getByText(/listed in the gallery and have an unlisted link at the same time/)).toBeTruthy();
+    expect(gallery.publishSettlement).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: /^new link$/i })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: 'Stop sharing' })).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/An unlisted link is for your players|Rotate it to get a new link|at the same time/);
   });
 });
 
-describe("the party link's bar caption (row (g), the chair's ruling)", () => {
-  test('says what the link does now: exact link, lasts the settlement, listing leaves it alone, Rotate and Stop', async () => {
-    await renderDialog({ isPublic: true, publicSlug: 'highkeep01', unlistedSlug: 'u'.repeat(42) });
-    const caption = screen.getByText(/Only people with this exact link can open it/);
-    expect(caption.textContent).toMatch(/stays the same for as long as this\s+settlement exists/);
-    expect(caption.textContent).toMatch(/Listing it in the gallery\s+neither ends nor changes it/);
-    expect(caption.textContent).toMatch(/Rotate it for a new link; Stop sharing ends it/);
-    expect(caption.textContent).not.toMatch(/never appears in the public gallery/); // anchored: the caption is asserted above to carry the new copy's three clauses
+describe('the share dialog: one way at a time (row (g), as ruled on 2026-12-16)', () => {
+  test('a Public town switched to a private link: the note, the switch by share_settlement_unlisted, cached as not Public', async () => {
+    await renderDialog({ isPublic: true, publicSlug: 'highkeep01' });
+    expect(screen.getByRole('radio', { name: 'Public' }).checked).toBe(true);
+    choose('Private link');
+    // RE-AIMED to the ruled line (row 37 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
+    expect(screen.getByText('It leaves the Gallery, and its Gallery address stops working.')).toBeTruthy();
+    fireEvent.click(applyButton('Switch to private link'));
+    await waitFor(() => expect(screen.getByRole('button', { name: /^new link$/i })).toBeTruthy());
+    expect(gallery.shareSettlementUnlisted).toHaveBeenCalledWith('s1');
+    expect(gallery.unpublishSettlement).not.toHaveBeenCalled();
+    const patch = storeState.updateSavedSettlement.mock.calls.at(-1)[1];
+    expect(patch).toEqual({ is_public: false, visibility: 'unlisted', unlisted_slug: 'u'.repeat(42), gallery_share_narrated: false });
+    expect(screen.queryByText(/Your email stays private\./)).toBeNull();
+    expect(screen.queryByText(/at the same time/)).toBeNull();
+  });
+
+  test('a private link town draws the link and none of Public; switching to Public says the link will open the public page', async () => {
+    await renderDialog({ isPublic: false, unlistedSlug: 'u'.repeat(42) });
+    expect(screen.getByRole('radio', { name: 'Private link' }).checked).toBe(true);
+    expect(screen.getAllByRole('button', { name: /^copy link$/i })).toHaveLength(1);
+    expect(screen.queryByRole('checkbox', { name: 'Reveal DM-private content' })).toBeNull();
+    choose('Public');
+    expect(screen.getByText('Your private link will open the public page.')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^new link$/i })).toBeNull();
+    expect(applyButton('Switch to Public')).toBeTruthy();
+    expect(screen.queryByText(/at the same time/)).toBeNull();
+  });
+});
+
+describe("the private link's caption (row 35, the chair's ruling)", () => {
+  test('says what the link does now: it lasts until a new link is made, it shows the changes, and what players do not see', async () => {
+    await renderDialog({ isPublic: false, unlistedSlug: 'u'.repeat(42) });
+    const caption = screen.getByText(/It stays the same until you make a new link/);
+    expect(caption.textContent.replace(/\s+/g, ' ').trim()).toBe('It stays the same until you make a new link, and it shows the settlement as of your last update. Players who open this link do not see what the settlement hides by default, such as criminal institutions.');
+    expect(caption.textContent).not.toMatch(/exact link|neither ends|Rotate|never appears in the public gallery/); // anchored: the caption is asserted whole above
   });
 });

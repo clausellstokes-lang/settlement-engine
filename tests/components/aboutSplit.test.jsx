@@ -24,20 +24,25 @@
  * it from the manifest under test would prove only that a list equals itself.
  */
 import { describe, it, expect, afterEach, vi } from 'vitest';
+// RE-AIMED (CURES AFTER 16, (32b); the chair's ruling of 14:43 UTC on 2026-12-19): the mechanism band's paragraph that names the
+// Compendium's Operations, its count and its link is drawn only while the Compendium draws that section
+// (lib/compendiumOperationsGate.js compendiumOperationsShown), hidden as the build stands; its HIDDEN branch is held by
+// tests/ui/compendiumOperationsHidden.test.jsx. This file reads the section drawn (the switch set on before the modules load);
+// every assertion is as it was.
+vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
 import { render, cleanup } from '@testing-library/react';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import {
   ABOUT_UNITS, ABOUT_WHAT_VIEW, ABOUT_GUIDE_VIEW, LEGACY_ABOUT_TABS,
-  anchorFor, destinationForLegacyTab, destinationForLegacySearch, unitsForView,
+  anchorFor, destinationForLegacyTab, destinationForLegacySearch, unitsForView, isPublished, publishedUnitsForView,
 } from '../../src/lib/aboutMapping.js';
 import { ROUTES, NAV, isKnownView, viewToPath, redirectForView } from '../../src/lib/routes.js';
 import { ANCHOR_OFFSET, ARROW_CLEAR, SP } from '../../src/components/theme.js';
 // The guide's hand-keyed nav blurb table. Imported (rather than DOM-sniffed) because
 // the pin below has to see its KEY SET, which no rendered subtitle can show: a missing
 // key renders an empty string, not a hole a DOM assertion can name.
-import { SECTION_BLURBS } from '../../src/components/HowToUse.jsx';
 
 const read = (p) => readFileSync(resolve(process.cwd(), p), 'utf-8');
 
@@ -52,6 +57,50 @@ vi.mock('../../src/store/index.js', () => {
   useStore.getState = () => storeState;
   return { useStore };
 });
+
+// THE SHARED PAGE HEADER, COUNTED WHERE IT RENDERS (SITE-PAGE GALLERY 6, 2026-12-09, the reader AMENDS CHECK 1, row
+// 2.2). primitives/PageHeader writes no class or attribute of its own, so the rendered tree cannot name it. Every
+// module that imports it gets this wrapper instead: the real header, unchanged in the page, and one count per render.
+const probe = vi.hoisted(() => ({ pageHeaderRenders: 0 }));
+vi.mock('../../src/components/primitives/PageHeader.jsx', async (importOriginal) => {
+  const real = (await importOriginal()).default;
+  const { createElement } = await import('react');
+  function PageHeader(props) {
+    probe.pageHeaderRenders += 1;
+    return createElement(real, props);
+  }
+  return { default: PageHeader };
+});
+
+// THE PHONE STATE (SITE-PAGE GALLERY 7, 2026-12-09, the reader AMENDS CHECK 2, row 2.2). jsdom has no media query,
+// so `useIsMobile` reads false and only the desk state renders. Every module that imports the hook gets this switch:
+// the real hook, unchanged, while `phone.on` is false (every other arm of this file); true while the Gallery's head
+// arm renders the phone state.
+const phone = vi.hoisted(() => ({ on: false }));
+vi.mock('../../src/hooks/useIsMobile.js', async (importOriginal) => {
+  const mod = await importOriginal();
+  return { ...mod, default: (...args) => (phone.on ? true : mod.default(...args)) };
+});
+
+// THE GALLERY LIST'S OWN FILES: the page file, then every file of src/components/gallery/ the list reaches by its own
+// relative imports, walked from GalleryList.jsx, so a file the list comes to import is held the day it lands.
+const GALLERY_PAGE = 'src/components/GalleryPage.jsx';
+function galleryListFiles() {
+  const dir = 'src/components/gallery/';
+  const files = [GALLERY_PAGE];
+  const todo = [`${dir}GalleryList.jsx`];
+  while (todo.length) {
+    const f = todo.shift();
+    if (files.includes(f)) continue;
+    files.push(f);
+    // AMENDED (SITE-PAGE GALLERY 7): an import in either quote (or a backtick), with or without its extension.
+    for (const [, name] of read(f).matchAll(/(?:from|import)\s*\(?\s*['"`]\.\/([^'"`]+)['"`]/g)) {
+      const hit = [name, `${name}.jsx`, `${name}.js`].map((n) => `${dir}${n}`).find((c) => /\.jsx?$/.test(c) && existsSync(resolve(process.cwd(), c)));
+      if (hit) todo.push(hit);
+    }
+  }
+  return files;
+}
 
 // ── The independent census of the PRE-SPLIT About page ───────────────────────
 // Collapsible 1 "What this is" → AboutManifesto's six bands, in render order.
@@ -166,7 +215,8 @@ describe('About split — pin 2: anchor survival', () => {
       const dest = destinationForLegacySearch(`?tab=${tab}`);
       const unit = ABOUT_UNITS.find((u) => u.legacyTab === tab);
       expect(dest.view, `?tab=${tab} page`).toBe(unit.view);
-      expect(dest.hash, `?tab=${tab} anchor`).toBe(`#${unit.anchor}`);
+      // PLAIN LAST 3 (the chair's ruling (iii)): a link to an anchor behind a shut door lands on its page, not the anchor.
+      expect(dest.hash, `?tab=${tab} anchor`).toBe(isPublished(unit.id) ? `#${unit.anchor}` : '');
     }
   });
 
@@ -212,6 +262,7 @@ describe('About split — pin 2: anchor survival', () => {
     const { container } = await renderGuide();
     for (const [id, [view, anchor]] of Object.entries(PUBLISHED_ANCHORS)) {
       if (view !== ABOUT_GUIDE_VIEW) continue;
+      if (!isPublished(id)) continue; // PLAIN LAST 3 (the chair's ruling (iii)): an anchor behind a shut door is not published
       expect(container.querySelector(`#${anchor}`), `${id}: missing section #${anchor}`).toBeTruthy();
     }
   });
@@ -300,7 +351,7 @@ describe('About split — pin 3: header parity (ONE header writer)', () => {
   // joining the grammar the other four already share.
   const PAGE_FAMILIES = [
     'src/components/CompendiumPanel.jsx',
-    'src/components/GalleryPage.jsx',
+    // RE-KEYED (SITE-PAGE GALLERY 2, 2026-12-08): GalleryPage left this list for the site grammar's head (below).
     'src/components/SettlementsPanel.jsx',
     // AboutWhatThisIs.jsx (What this Is) left this list with SITE-PAGE ABOUT: GRAMMAR_HEAD_PAGES below holds it.
     // HowToUse.jsx (the Guide) left this list by the seventeenth chair's ruling 3: it is composed in the site
@@ -310,6 +361,72 @@ describe('About split — pin 3: header parity (ONE header writer)', () => {
   // primitives/Page and PageHeader, as the legal frame did). What this Is is held instead to the
   // grammar's head, the one writer of its h1: `.sg-head` with exactly one <h1>, no PageHeader beside it.
   const GRAMMAR_HEAD_PAGES = ['src/components/about/AboutWhatThisIs.jsx'];
+
+  // RE-CAST BY RENDER (SITE-PAGE GALLERY 5, 2026-12-09, the chair's ruling on the reader's finding 2.2): the Gallery's
+  // list is composed in the grammar, so it is held to the chair's head ruling as What this Is is (below): the list
+  // renders one h1, inside the page's head, and no other; and it renders no shared page header.
+  // AMENDED (SITE-PAGE GALLERY 6, 2026-12-09, the reader AMENDS CHECK 1, row 2.2): the old arm's "ONE head" is back,
+  // counted in the render; and the negative holds for the shared page header IMPORTED OR RENDERED anywhere in the
+  // list. BY THE RENDERED TREE where it can be: `probe` counts every render of the header, from any file, in the page
+  // as rendered here. BY SOURCE where it must be: one render shows one state (the desk, the Settlements tab, no
+  // results), so a header imported for a state not reached here (the phone, an empty or failed list) is read in the
+  // source of every file of the list's own (`galleryListFiles`, above).
+  // AMENDED AGAIN (SITE-PAGE GALLERY 7, 2026-12-09, the reader AMENDS CHECK 2, row 2.2): (i) the count is read in
+  // EVERY state the list has, the desk and the phone (`phone`, above), so a second head written on a phone alone is
+  // red; (ii) the source negative reads the shared header's module path in ANY writing (either quote, a backtick, a
+  // comment, with or without the extension, under any local name: the import is what is forbidden) and `<PageHeader`;
+  // it reads at least all the old arm read (`/primitives\/PageHeader\.jsx|<PageHeader\b/`, any quote), and the arm
+  // proves it on the old arm's forms and the lost one before it reads the files.
+  it('the Gallery: ONE grammar head, one h1 in it and no other h1, in the desk state and the phone state, and no shared page header imported or rendered anywhere in the list, in any writing', async () => {
+    const RealOrProbe = (await import('../../src/components/primitives/PageHeader.jsx')).default;
+    probe.pageHeaderRenders = 0;
+    render(<RealOrProbe title="probe" />);
+    expect(probe.pageHeaderRenders, 'the probe counts a render of the shared page header').toBe(1);
+    cleanup();
+    const Page = (await import('../../src/components/GalleryPage.jsx')).default;
+    const STATES = [
+      { name: 'desk', on: false, mark: 'aside.gx-side' },
+      { name: 'phone', on: true, mark: 'details.gx-phonefilters' },
+    ];
+    for (const state of STATES) {
+      phone.on = state.on;
+      probe.pageHeaderRenders = 0;
+      try {
+        const { container } = render(<Page onNavigate={() => {}} />);
+        expect(container.querySelector(state.mark), `the ${state.name} state is the one rendered`).toBeTruthy();
+        const heads = container.querySelectorAll('.sg-head');
+        expect(heads, `the page writes ONE grammar head (${state.name})`).toHaveLength(1);
+        expect(heads[0].querySelectorAll('h1'), `.sg-head holds exactly one h1 (${state.name})`).toHaveLength(1);
+        expect(container.querySelector('.gx-results'), `the list itself is rendered (${state.name})`).toBeTruthy();
+        expect(container.querySelectorAll('h1'), `the page renders no other h1 (${state.name})`).toHaveLength(1);
+        expect(probe.pageHeaderRenders, `the list renders no shared page header, from any file (${state.name})`).toBe(0);
+      } finally {
+        phone.on = false;
+        cleanup();
+      }
+    }
+    const src = read(GALLERY_PAGE);
+    expect(src, 'GalleryPage renders the grammar\'s head').toMatch(/className="sg-head"/);
+    const SHARED_HEADER = /primitives\/PageHeader\b|<PageHeader\b/;
+    for (const form of [
+      "import PageHeader from '../primitives/PageHeader.jsx';",
+      'import PageHeader from "../primitives/PageHeader.jsx";',
+      'import Masthead from "./primitives/PageHeader.jsx";',
+      'import Masthead from `./primitives/PageHeader`;',
+      "const M = lazy(() => import('./primitives/PageHeader'));",
+      '// primitives/PageHeader.jsx',
+      '<PageHeader title="x" />',
+    ]) expect(form, 'the negative reads the shared header in this writing').toMatch(SHARED_HEADER);
+    const files = galleryListFiles();
+    expect(files, 'the walk reaches the page, the list and its filters').toEqual(expect.arrayContaining([
+      GALLERY_PAGE, 'src/components/gallery/GalleryList.jsx', 'src/components/gallery/GallerySidebar.jsx',
+    ]));
+    for (const f of files) {
+      const text = read(f);
+      expect(text.length, `${f} is read`).toBeGreaterThan(0);
+      expect(text, `${f} neither imports nor renders the shared page header, in any writing`).not.toMatch(SHARED_HEADER); // anchored: the walk is asserted to reach the list's files just above, each file is read non-empty, and SHARED_HEADER is proved on every form it must read
+    }
+  });
 
   it('every page family consumes primitives/PageHeader', () => {
     for (const f of PAGE_FAMILIES) {
@@ -450,7 +567,8 @@ describe('About split — §3 the in-page section nav (the MAY, ruled BUILD)', (
   it('the guide lists EVERY one of its sections, in reading order, and no others', async () => {
     const { container } = await renderGuide();
     const hrefs = [...container.querySelectorAll('nav a')].map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(unitsForView(ABOUT_GUIDE_VIEW).map((u) => `#${u.anchor}`));
+    // PLAIN LAST 3 (the chair's ruling (iii)): the list of published anchors reads the doors' record.
+    expect(hrefs).toEqual(publishedUnitsForView(ABOUT_GUIDE_VIEW).map((u) => `#${u.anchor}`));
   });
 
   /**
@@ -468,7 +586,7 @@ describe('About split — §3 the in-page section nav (the MAY, ruled BUILD)', (
       links.length,
       'LIVENESS ANCHOR: the guide rendered no section-nav links at all, so every'
       + ' per-link assertion below would pass over an empty list.',
-    ).toBe(unitsForView(ABOUT_GUIDE_VIEW).length);
+    ).toBe(publishedUnitsForView(ABOUT_GUIDE_VIEW).length);
     return links;
   };
 
@@ -495,44 +613,26 @@ describe('About split — §3 the in-page section nav (the MAY, ruled BUILD)', (
   });
 
   /**
-   * THE SENTENCE RUNG IS A TOTALITY — the hand-keyed-side-table hole.
-   *
-   * The nav card's second line is `SECTION_BLURBS[u.id]`, where `u` comes from the
-   * manifest but the TABLE does not: it is hand-keyed in HowToUse.jsx with nothing
-   * binding the two key sets. A missing key is therefore not a throw and not even a
-   * visible break — React renders `undefined` as nothing, so the card keeps its
-   * heading and silently loses its sentence, which is the legibility law's middle
-   * rung (glance → sentence → table) going dark on one section.
-   *
-   * This is not hypothetical: an executed negative control deleted the `ref` line and
-   * ALL 29 pins in this file stayed green while the Reference card rendered an empty
-   * subtitle. Both directions are asserted — a missing key is a dark card, an EXTRA
-   * key is a blurb written for a section this page does not render (the state a
-   * renamed or re-homed unit leaves behind).
+   * THE ROW IS THE SECTION'S NAME ALONE (STRICT I 1, the strict pass, 2026-12-16; the reader's C3 and W1). The index's
+   * second line, `SECTION_BLURBS`, is gone: each section's heading is now a task that reads alone, and the line beside
+   * it said the heading again. The two pins that held that table moved with it: the link's whole text is its section's
+   * heading, for every published unit, and the row carries no second line. navLinks() proves the rows exist first.
    */
-  it('the blurb table is keyed EXACTLY by the guide\'s manifest units (both directions)', () => {
-    const expected = unitsForView(ABOUT_GUIDE_VIEW).map((u) => u.id);
-    expect([...Object.keys(SECTION_BLURBS)].sort(), 'SECTION_BLURBS key set').toEqual([...expected].sort());
-    for (const id of expected) {
-      expect(SECTION_BLURBS[id], `blurb for "${id}" must be real prose`).toMatch(/\S/);
+  it('each index row is its section\'s heading, exactly, for every unit of the guide\'s manifest', async () => {
+    const { container } = await renderGuide();
+    const byAnchor = new Map(publishedUnitsForView(ABOUT_GUIDE_VIEW).map((u) => [u.anchor, u]));
+    for (const a of navLinks(container)) {
+      const unit = byAnchor.get(a.getAttribute('href').slice(1));
+      expect(unit, `index row ${a.getAttribute('href')} is not a manifest unit`).toBeTruthy();
+      expect(a.textContent, `#${unit.anchor} index row`).toBe(unit.heading);
     }
   });
 
-  it('every nav card RENDERS its sentence rung, and it is the one the table holds', async () => {
-    // The DOM half of the pin above: the table can be complete and still not reach
-    // the card (a dropped prop, a re-keyed lookup). navLinks() proves the cards exist
-    // before any of this is asked of them.
+  it('no index row carries a second line (the row is the name alone)', async () => {
     const { container } = await renderGuide();
-    const byAnchor = new Map(unitsForView(ABOUT_GUIDE_VIEW).map((u) => [u.anchor, u]));
     for (const a of navLinks(container)) {
-      const anchor = a.getAttribute('href').slice(1);
-      const unit = byAnchor.get(anchor);
-      expect(unit, `nav card #${anchor} is not a manifest unit`).toBeTruthy();
-      // children[1] is the card's subtitle line (children[0] is the serif label).
-      const sentence = a.children[1];
-      expect(sentence, `#${anchor} card has no second line to carry a sentence`).toBeTruthy();
-      expect(sentence.textContent, `#${anchor} renders an EMPTY sentence rung`).toMatch(/\S/);
-      expect(sentence.textContent, `#${anchor} sentence`).toBe(SECTION_BLURBS[unit.id]);
+      expect(a.children.length, `${a.getAttribute('href')} carries a second line`).toBe(0);
+      expect(a.parentElement.textContent, `${a.getAttribute('href')} row`).toBe(a.textContent);
     }
   });
 
@@ -554,7 +654,7 @@ describe('About split — §3 the in-page section nav (the MAY, ruled BUILD)', (
     const { container } = await renderGuide();
     expect(ANCHOR_OFFSET, 'the token must stay DERIVED, not respelled')
       .toBe(`calc(${ARROW_CLEAR} + ${SP.xxl}px)`);
-    for (const u of unitsForView(ABOUT_GUIDE_VIEW)) {
+    for (const u of publishedUnitsForView(ABOUT_GUIDE_VIEW)) {
       const el = container.querySelector(`#${u.anchor}`);
       expect(el.style.scrollMarginTop, `#${u.anchor} scroll margin`).toBe(ANCHOR_OFFSET);
     }
@@ -611,7 +711,7 @@ describe('About split — the anchor landing, on the OTHER page', () => {
     // itself, so a future edit that hardcodes 84 on one side reds here even while
     // both per-page pins above stay green.
     const guide = (await renderGuide()).container;
-    const guideMargins = unitsForView(ABOUT_GUIDE_VIEW)
+    const guideMargins = publishedUnitsForView(ABOUT_GUIDE_VIEW)
       .map((u) => guide.querySelector(`#${u.anchor}`).style.scrollMarginTop);
     cleanup();
     const what = (await renderWhatThisIs()).container;
@@ -639,16 +739,22 @@ describe('About split — the trust pages the About family opens', () => {
     expect(hrefs).not.toContain('/bounty');  // anchored: the registry link is asserted present in the same list just above
   });
 
-  it('the Practical Guide links the DM Screen and names canon in the living-world section', async () => {
+  // RE-AIMED (CURES LOOK B 3, unit (63); the chair's ruling of 11:18 UTC on 2026-12-16): the DM Screen is hidden for release,
+  // its address leading to the Library (lib/routes.js redirectForView), so the Guide no longer links it.
+  it('the Practical Guide links no hidden DM Screen and names canon in the living-world section', async () => {
     const { container } = await renderGuide();
     expect(container.textContent.length, 'the guide rendered almost nothing').toBeGreaterThan(400);
     const hrefs = [...container.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
-    expect(hrefs, 'the DM Screen has no door from the guide').toContain('/screen');
+    expect(hrefs.length, 'the guide rendered no links at all').toBeGreaterThan(0);
+    expect(hrefs, 'the guide links the hidden DM Screen').not.toContain('/screen');  // anchored: the guide's links are asserted present just above
 
     // The guide described the Realm, the chronicle and advancing time without ever
     // naming the act that puts a settlement there. The sentence lives in the
     // section the act unlocks, so it is asserted inside THAT section, not the page.
     const living = container.querySelector(`#${anchorFor('living')}`);
+    // PLAIN LAST 3 (the chair's ruling (iii)): while the Realm is shut the section is not drawn; its canon sentence is
+    // asserted with the door opened (tests/components/doorsGuideHowToUse.test.jsx).
+    if (!isPublished('living')) { expect(living, 'the living world is drawn behind a shut door').toBeNull(); return; }
     expect(living, 'the living-world section is gone').toBeTruthy();
     expect(living.textContent).toMatch(/canon/);
     expect(living.textContent).toMatch(/Library/);

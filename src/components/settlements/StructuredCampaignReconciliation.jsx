@@ -50,6 +50,9 @@ import {
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
+/** The import's own limit in megabytes, read from the one constant (N-107 point 5). */
+const MAX_IMPORT_MEGABYTES = Math.round(MAX_IMPORT_BYTES / (1024 * 1024));
+
 function readFileText(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -156,9 +159,9 @@ export default function StructuredCampaignReconciliation({
           recovery,
         );
         nextSession = restored.session;
-        notice = `${restored.restoredProposalIds.length} saved decision${
+        notice = `${restored.restoredProposalIds.length} earlier choice${
           restored.restoredProposalIds.length === 1 ? '' : 's'
-        } restored from private recovery.`;
+        } restored from this device.`;
         const summary = reconciliationDecisionSummary(nextSession);
         if (summary.undecided === 0 && recovery.reviewedDrafts.length > 0) {
           const preview = previewImportReconciliation(nextSession);
@@ -172,7 +175,7 @@ export default function StructuredCampaignReconciliation({
               nextReceipt = recovery.receipt;
               nextPhase = 'result';
             } else if (recovery.receipt) {
-              notice += ' The saved receipt belongs to an older membership plan, so it was not attached to this new review.';
+              notice += ' The saved result is for other choices, so it is not shown.';
             }
           }
         }
@@ -367,7 +370,7 @@ export default function StructuredCampaignReconciliation({
         <>
           <div>
             <h3 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.md }}>
-              Reconcile a SettlementForge export
+              Add settlements from an export file
             </h3>
             <p style={{
               margin: `${SP.xs}px 0 0`,
@@ -376,8 +379,7 @@ export default function StructuredCampaignReconciliation({
               fontSize: proseFontSize(FS.xs, mobile),
               lineHeight: 1.5,
             }}>
-              Compare settlements from an earlier export with this campaign. The file is
-              reviewed locally first; nothing is created, replaced, or attached on upload.
+              The file is read on this device.
             </p>
           </div>
           <Button
@@ -387,19 +389,18 @@ export default function StructuredCampaignReconciliation({
             onClick={() => fileRef.current?.click()}
             disabled={busy}
           >
-            {busy ? 'Reading export…' : 'Choose SettlementForge export'}
+            {busy ? 'Reading the file…' : 'Choose an export file'}
           </Button>
           <input
             ref={fileRef}
             type="file"
             accept=".json,application/json"
-            aria-label="SettlementForge export file"
+            aria-label="Export file"
             onChange={onFile}
             style={{ position: 'absolute', width: 1, height: 1, opacity: 0 }}
           />
           <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile) }}>
-            Structured SettlementForge JSON only, up to 5 MB. Campaign prose is preserved
-            as authored content and is never inferred into events or simulation facts.
+            An export file, up to {MAX_IMPORT_MEGABYTES} MB. Campaign notes in it do not become events or facts.
           </p>
         </>
       )}
@@ -407,10 +408,10 @@ export default function StructuredCampaignReconciliation({
       {phase === 'source' && ingest && (
         <>
           <h3 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.md }}>
-            Choose the source campaign
+            Choose a campaign from the file
           </h3>
           <select
-            aria-label="Source campaign"
+            aria-label="Campaign in the file"
             value={sourceCampaignId}
             onChange={event => setSourceCampaignId(event.target.value)}
             style={reconciliationFieldStyle(mobile)}
@@ -430,7 +431,7 @@ export default function StructuredCampaignReconciliation({
             disabled={!sourceCampaignId || busy}
             onClick={() => admitSource(ingest, sourceCampaignId)}
           >
-            Compare this campaign
+            Compare
           </Button>
         </>
       )}
@@ -439,7 +440,7 @@ export default function StructuredCampaignReconciliation({
         <>
           <div role="status" style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>
             {decisionSummary.total - decisionSummary.undecided} of {decisionSummary.total}
-            {' '}settlements decided. Every row needs an explicit choice.
+            {' '}settlements chosen.
           </div>
           <ul style={{ margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
             {session.proposals.map(proposal => (
@@ -458,18 +459,18 @@ export default function StructuredCampaignReconciliation({
           </ul>
           {session.proposals.length === 0 && (
             <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile) }}>
-              No readable settlement records were found in the selected source scope.
+              No settlements could be read from the file.
             </p>
           )}
           {session.unsupported.length > 0 && (
             <details style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>
               <summary>
                 {session.unsupported.length} item
-                {session.unsupported.length === 1 ? '' : 's'} not applied by this pass
+                {session.unsupported.length === 1 ? '' : 's'} not added
               </summary>
               <ul>
                 {session.unsupported.map(issue => (
-                  <li key={issue.issueId}>{issue.message}</li>
+                  <li key={issue.issueId}>Not added: {issue.message}</li>
                 ))}
               </ul>
             </details>
@@ -481,7 +482,7 @@ export default function StructuredCampaignReconciliation({
             disabled={decisionSummary.undecided > 0}
             onClick={buildPreview}
           >
-            Preview exact changes
+            Preview changes
           </Button>
         </>
       )}
@@ -490,18 +491,8 @@ export default function StructuredCampaignReconciliation({
         <>
           <div>
             <h3 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.md }}>
-              Review the reconciliation plan
+              Changes to apply
             </h3>
-            <p style={{
-              margin: `${SP.xs}px 0 0`,
-              color: BODY,
-              fontFamily: sans,
-              fontSize: proseFontSize(FS.xs, mobile),
-              lineHeight: 1.5,
-            }}>
-              This is a bounded plan from your structured choices, not a simulation.
-              No changes have been written yet.
-            </p>
           </div>
           <ImportPreviewFacts preview={session.preview} />
           <ImportMembershipTransfers session={session} />
@@ -516,9 +507,8 @@ export default function StructuredCampaignReconciliation({
               lineHeight: 1.45,
             }}>
               {typeof executeDraft !== 'function'
-                ? 'Applying structured reconciliation is not available in this build because the command adapter is not installed.'
-                : 'Sign in to apply this owner-scoped reconciliation.'}
-              {' '}Your campaign has not changed.
+                ? 'These changes cannot be applied.'
+                : 'Sign in to apply these changes.'}
             </div>
           )}
           <Button
@@ -531,8 +521,8 @@ export default function StructuredCampaignReconciliation({
             {busy
               ? 'Applying…'
               : session.stage === 'applied'
-                ? 'Reconciliation already applied'
-                : 'Apply this reconciliation'}
+                ? 'Already applied'
+                : 'Apply changes'}
           </Button>
         </>
       )}
@@ -541,18 +531,16 @@ export default function StructuredCampaignReconciliation({
         <>
           <FileJson size={20} color={receipt.ok ? GREEN : GOLD} aria-hidden="true" />
           <h3 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.md }}>
-            {receipt.ok ? 'Reconciliation applied' : 'Reconciliation needs attention'}
+            {receipt.ok ? 'Changes applied' : 'Some changes were not applied or could not be checked'}
           </h3>
           <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile) }}>
             {receipt.commandReceipts.filter(item => item.ok).length} of
-            {' '}{receipt.commandReceipts.length} command drafts completed. The receipt
-            retains every completed and pending draft for safe recovery.
+            {' '}{receipt.commandReceipts.length} changes applied.
           </p>
           {session && ownerId && (
             <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile) }}>
-              A bounded private recovery record is saved on this device. It contains
-              decisions and redacted command receipts, not the uploaded settlement
-              content. Reopening still requires the same export file.
+              Your choices and their results are kept on this device, but not the file&apos;s
+              settlements. To open them again, choose the same file.
             </p>
           )}
           {journalSummary && !journalSummary.unavailable && (
@@ -562,9 +550,9 @@ export default function StructuredCampaignReconciliation({
               fontFamily: sans,
               fontSize: proseFontSize(FS.xs, mobile),
             }}>
-              Durable journal: {journalSummary.applied} applied,
-              {' '}{journalSummary.unresolved} unresolved,
-              {' '}{journalSummary.found} found for this recovered plan.
+              On your account: {journalSummary.applied} applied,
+              {' '}{journalSummary.unresolved} unconfirmed,
+              {' '}{journalSummary.found} recorded.
             </p>
           )}
           {journalSummary?.unavailable && (
@@ -574,7 +562,7 @@ export default function StructuredCampaignReconciliation({
               fontFamily: sans,
               fontSize: proseFontSize(FS.xs, mobile),
             }}>
-              The durable journal could not be checked. No command was retried.
+              The changes on your account could not be checked. Nothing was tried again.
             </p>
           )}
           {retryableFailures > 0 && (
@@ -585,8 +573,7 @@ export default function StructuredCampaignReconciliation({
               disabled={busy}
               onClick={() => applyPreview(false)}
             >
-              Retry {retryableFailures} known failure
-              {retryableFailures === 1 ? '' : 's'}
+              Try again
             </Button>
           )}
           {reconcilableFailures > 0 && (
@@ -597,7 +584,7 @@ export default function StructuredCampaignReconciliation({
               disabled={busy || !canApply}
               onClick={() => applyPreview(true)}
             >
-              Check {reconcilableFailures} durable outcome
+              Check {reconcilableFailures} unconfirmed change
               {reconcilableFailures === 1 ? '' : 's'}
             </Button>
           )}
@@ -609,7 +596,7 @@ export default function StructuredCampaignReconciliation({
               disabled={busy}
               onClick={downloadRecoveryReceipt}
             >
-              Download private recovery receipt
+              Download your choices
             </Button>
           )}
         </>

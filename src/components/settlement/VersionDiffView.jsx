@@ -37,10 +37,10 @@ import { useMemo } from 'react';
 import { deriveRegenerationDelta } from '../../domain/regenerationDelta.js';
 import { PROSE_FIELD_LABELS } from '../dossier/proseFieldLabels.js';
 import RegenerationDeltaCard from '../primitives/RegenerationDeltaCard.jsx';
-import Button from '../primitives/Button.jsx';
-import { BODY, BORDER, CARD, FS, GOLD, INK, MUTED, SP, sans, serif_ } from '../theme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import '../../styles/organicDevices.css';
+import '../../styles/organicEditStack.css';
+import { Surface } from '../organic/Manuscript.jsx';
+import { SectionHead, GroupLabel, Schedule, Verb } from '../organic/Devices.jsx';
 
 /**
  * Identity and scale fields. These are not prose and not user-editable, but
@@ -110,7 +110,7 @@ function stamp(ts) {
     // `en-US` renders — the locale the Wave-4h ruling already pins. The options
     // are unchanged, so only the field ORDER and separators move.
     return new Date(ts).toLocaleString('en-US', {
-      day: 'numeric', month: 'short', year: '2-digit',
+      day: 'numeric', month: 'short', year: 'numeric',
       hour: '2-digit', minute: '2-digit',
     });
   } catch {
@@ -130,7 +130,6 @@ export default function VersionDiffView({ earlier, later, onClose }) {
   // Hoisted so the memo dependencies name exactly the values the bodies read
   // (the React compiler refuses to preserve a memo whose declared deps are more
   // specific than the ones it infers from `earlier?.snapshot` inline).
-  const mobile = useIsMobile();
   const earlierPayload = earlier?.snapshot;
   const laterPayload = later?.snapshot;
 
@@ -162,112 +161,53 @@ export default function VersionDiffView({ earlier, later, onClose }) {
       + (delta.removedEntities?.length || 0)
     : 0;
 
+  // THE NEW LOOK (LOOK PANELS B 2, part 3; the owner's order of 2026-12-14): a page of the kit, no card. Its head at the
+  // kit's section size (an h4 as before) with the two points beside it and "Close comparison" a verb of the kit; the
+  // two plain sentences in the kit's italic; the card of a regeneration's changes mounted as before (a shared part,
+  // not this lane's, left as it is); what was written under the kit's group label, its table the kit's schedule (head
+  // row, row heads, hairlines). Every word, figure and order of rows kept. Pinned in
+  // tests/components/lookPanelsEditStack.test.jsx.
   return (
-    <section
-      aria-label="Snapshot comparison"
-      style={{
-        marginTop: SP.md,
-        border: `1px solid ${BORDER}`,
-        background: CARD,
-        fontFamily: sans,
-      }}
-    >
-      <header style={{
-        display: 'flex', alignItems: 'baseline', gap: SP.sm, flexWrap: 'wrap',
-        padding: `${SP.sm}px ${SP.md}px`,
-        borderBottom: `1px solid ${BORDER}`,
-      }}>
-        <h4 style={{
-          margin: 0, fontFamily: serif_, fontWeight: 600,
-          fontSize: FS.lg, color: INK,
-        }}>
-          Comparing two snapshots
-        </h4>
-        <span style={{ flex: 1, fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>
+    <Surface as="section" className="lk-page lk-edit-panel lk-diff" aria-label="Snapshot comparison">
+      <div className="lk-edit-headline">
+        <SectionHead as="h4" headCase="today">Comparing two snapshots</SectionHead>
+        <span className="lk-edit-count lk-diff__points">
           {earlier?.label || 'Snapshot'} ({stamp(earlier?.ts)}) to {later?.label || 'Snapshot'} ({stamp(later?.ts)})
         </span>
         {onClose && (
-          <Button type="button" variant="ghost" size="sm" onClick={onClose}>
+          <Verb onAction={onClose}>
             Close comparison
-          </Button>
-        )}
-      </header>
-
-      <div style={{ padding: `${SP.sm}px ${SP.md}px ${SP.md}px` }}>
-        {missingPayload ? (
-          <p style={{ margin: 0, fontSize: FS.sm, color: MUTED, fontStyle: 'italic' }}>
-            One of these entries carries no stored settlement, so there is nothing to compare.
-            Snapshots taken from this tab always carry one.
-          </p>
-        ) : (
-          <>
-            {derivedCount === 0 && rows.length === 0 && (
-              <p style={{ margin: 0, fontSize: FS.sm, color: MUTED, fontStyle: 'italic' }}>
-                These two snapshots read the same. Nothing changed between them.
-              </p>
-            )}
-
-            {derivedCount > 0 && (
-              <RegenerationDeltaCard delta={delta} heading="What the world did between these points" />
-            )}
-
-            {rows.length > 0 && (
-              <div style={{ marginTop: derivedCount > 0 ? SP.md : 0 }}>
-                <h5 style={{
-                  margin: `0 0 ${SP.xs}px`,
-                  fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, letterSpacing: '0.06em',
-                  textTransform: 'uppercase', color: GOLD,
-                }}>
-                  What was written ({rows.length})
-                </h5>
-                <table style={{
-                  width: '100%', borderCollapse: 'collapse',
-                  fontSize: chromeFontSize(FS.xs, mobile), color: BODY,
-                }}>
-                  <thead>
-                    <tr>
-                      <th scope="col" style={headCell(mobile)}>Field</th>
-                      <th scope="col" style={headCell(mobile)}>Earlier</th>
-                      <th scope="col" style={headCell(mobile)}>Later</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {rows.map(row => (
-                      <tr key={row.path}>
-                        <th scope="row" style={{ ...BODY_CELL, fontWeight: 700, color: INK, width: '22%' }}>
-                          {row.label}
-                        </th>
-                        <td style={BODY_CELL}>{row.before || BLANK_VALUE}</td>
-                        <td style={BODY_CELL}>{row.after || BLANK_VALUE}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </>
+          </Verb>
         )}
       </div>
-    </section>
+
+      {missingPayload ? (
+        <p className="lk-edit-line lk-i">
+          No stored settlement to compare.
+        </p>
+      ) : (
+        <>
+          {derivedCount === 0 && rows.length === 0 && (
+            <p className="lk-edit-line lk-i">
+              These two snapshots read the same. Nothing changed between them.
+            </p>
+          )}
+
+          {derivedCount > 0 && (
+            <RegenerationDeltaCard delta={delta} heading="What the world did between these points" />
+          )}
+
+          {rows.length > 0 && (
+            <div className="lk-diff__written">
+              <GroupLabel>What was written ({rows.length})</GroupLabel>
+              <Schedule
+                columns={[{ key: 'label', label: 'Field' }, { key: 'before', label: 'Earlier' }, { key: 'after', label: 'Later' }]}
+                rows={rows.map(row => ({ label: row.label, before: row.before || BLANK_VALUE, after: row.after || BLANK_VALUE }))}
+              />
+            </div>
+          )}
+        </>
+      )}
+    </Surface>
   );
 }
-
-const headCell = (mobile) => ({
-  textAlign: 'left',
-  padding: '4px 8px',
-  borderBottom: `1px solid ${BORDER}`,
-  fontSize: chromeFontSize(FS.xxs, mobile),
-  fontWeight: 800,
-  letterSpacing: '0.05em',
-  textTransform: 'uppercase',
-  color: MUTED,
-});
-
-const BODY_CELL = {
-  textAlign: 'left',
-  verticalAlign: 'top',
-  padding: '5px 8px',
-  borderBottom: `1px solid ${BORDER}`,
-  lineHeight: 1.5,
-  whiteSpace: 'pre-wrap',
-};

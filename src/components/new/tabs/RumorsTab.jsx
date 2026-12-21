@@ -18,12 +18,23 @@
  * from the wider realm", split on whether the telling's subjects include this
  * settlement. Lazy chunk (OutputContainer lazy-imports this file) — zero
  * first-paint bytes. Fiction-not-internals copy throughout.
+ *
+ * SET IN THE KIT'S DEVICES (LOOK WORLD B 3, 2026-12-15; the owner's order of 2026-12-14, "new look please"). Rebuilt in
+ * place: its props, its export, its read of the store, its gate (`includeGroundTruth`) and its derivations are as they
+ * were, and its callers are as they were; it prints the words it printed, in the old order. THE FORMS: the page the kit's
+ * page; the town's own rumors a section head and one entry a rumor, the maker's fold the kit's fold; the realm's two
+ * columns two group labels with their counts, each rumor an entry (its freshness and distance run in after the
+ * headline, a major rumor the entry's one rubric rule), its DM truth the kit's fold, shut as before; an empty column's
+ * line a quiet line with no box. The launch teaser keeps its words and its launch skin (the pill, the mark) as they
+ * are, its paragraph's own gap kept.
  */
 
 import { useMemo } from 'react';
 import { useStore } from '../../../store/index.js';
-import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
-import useIsMobile from '../../../hooks/useIsMobile.js';
+import '../../../styles/organicDevices.css';
+import '../../../styles/organicWarFaith.css';
+import { Surface } from '../../organic/Manuscript.jsx';
+import { SectionHead, Entry, GroupLabel, Fold } from '../../organic/Devices.jsx';
 import AvailableAtLaunchPill from '../../primitives/AvailableAtLaunchPill.jsx';
 import UnderDevelopmentMark from '../../UnderDevelopmentMark.jsx';
 import { DOOR, doorClosed } from '../../../lib/underDevelopment.js';
@@ -31,7 +42,6 @@ import {
   settlementRumors,
   activatedDeityNamesFrom,
 } from '../../../domain/display/settlementRumors.js';
-import { BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, INK, MUTED, SECOND, sans } from '../../theme.js';
 
 const CONFIDENCE_LABEL = {
   certain: 'Known here firsthand',
@@ -42,77 +52,61 @@ const CONFIDENCE_LABEL = {
 
 const FRESHNESS_LABEL = { fresh: 'fresh', recent: 'recent', old: 'old news' };
 
+/** One of the realm's rumors: the kit's entry, its freshness and distance run in after the headline, a major rumor the
+ *  entry's one rubric rule; its detail and its confidence beneath; the DM truth the kit's fold, shut as before. */
 function RumorCard({ rumor, nameFor }) {
-  const mobile = useIsMobile();
   const major = rumor.significance === 'major';
   const truth = rumor.truth || null;
   return (
-    <article style={{
-      border: `1px solid ${major ? GOLD : BORDER}`,
-      background: CARD,
-      padding: '10px 12px',
-    }}>
-      <div style={{ display: 'flex', gap: 8, alignItems: 'baseline', flexWrap: 'wrap' }}>
-        <h4 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 900, overflowWrap: 'anywhere' }}>
-          {rumor.headline}
-        </h4>
-        <span style={{ marginLeft: 'auto', color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, whiteSpace: 'nowrap' }}>
-          {FRESHNESS_LABEL[rumor.freshness] || rumor.freshness} · {rumor.distance}
-        </span>
-      </div>
+    <Entry className="lk-rumors-entry" crisis={major} name={rumor.headline}
+      particulars={<>{FRESHNESS_LABEL[rumor.freshness] || rumor.freshness} · {rumor.distance}</>}>
       {rumor.detail && (
-        <p style={{ margin: '5px 0 0', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
+        <p className="lk-rumors-detail">
           {rumor.detail}
         </p>
       )}
-      <div style={{ marginTop: 6, color: SECOND, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 750 }}>
+      <p className="lk-rumors-note">
         {CONFIDENCE_LABEL[rumor.confidence] || rumor.confidence}
         {rumor.agoTicks > 0 && ` · heard ${rumor.agoTicks} ${rumor.agoTicks === 1 ? 'week' : 'weeks'} ago`}
-      </div>
+      </p>
       {truth && (
-        <details style={{ marginTop: 8, border: `1px solid ${BORDER2}`, background: CARD_ALT, overflow: 'hidden' }}>
-          <summary style={{ cursor: 'pointer', padding: '5px 9px', color: GOLD, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900 }}>
-            DM truth
-          </summary>
-          <div style={{ padding: '7px 9px', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.5 }}>
-            {truth.trueHeadline && <div><strong style={{ color: INK }}>What happened:</strong> {truth.trueHeadline}</div>}
+        <div className="lk-rumors-truth">
+          <Fold summary="DM truth">
+            {truth.trueHeadline && <div><strong className="lk-rumors-strong">What happened:</strong> {truth.trueHeadline}</div>}
             <div>
-              <strong style={{ color: INK }}>The road it took:</strong>{' '}
+              <strong className="lk-rumors-strong">The road it took:</strong>{' '}
               {[truth.provenance.originId, ...truth.provenance.relayIds].map(nameFor).join(' → ')}
               {` (${truth.hopCount} ${truth.hopCount === 1 ? 'hop' : 'hops'})`}
             </div>
             <div>
-              <strong style={{ color: INK }}>Independent tellings:</strong> {truth.independentSources}
+              <strong className="lk-rumors-strong">Independent tellings:</strong> {truth.independentSources}
             </div>
             {truth.divergence.length > 0 && (
-              <div style={{ color: SECOND }}>
-                <strong style={{ color: INK }}>Where they are wrong:</strong> {truth.divergence.join('; ')}
+              <div className="lk-rumors-quiet">
+                <strong className="lk-rumors-strong">Where they are wrong:</strong> {truth.divergence.join('; ')}
               </div>
             )}
             {truth.divergence.length === 0 && (
-              <div style={{ color: SECOND }}>The tale arrived true.</div>
+              <div className="lk-rumors-quiet">The tale arrived true.</div>
             )}
-          </div>
-        </details>
+          </Fold>
+        </div>
       )}
-    </article>
+    </Entry>
   );
 }
 
+/** One of the realm's two columns: the kit's group label with its count, then its rumors, or its quiet line. */
 function Column({ title, rumors, emptyText, nameFor }) {
-  const mobile = useIsMobile();
   return (
-    <div style={{ minWidth: 0 }}>
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 8 }}>
-        <h3 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 900 }}>{title}</h3>
-        <span style={{ marginLeft: 'auto', color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800 }}>{rumors.length}</span>
-      </div>
+    <div className="lk-rumors-group">
+      <GroupLabel count={rumors.length}>{title}</GroupLabel>
       {rumors.length === 0 ? (
-        <div style={{ border: `1px dashed ${BORDER}`, padding: 14, color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), background: CARD_ALT }}>
+        <p className="lk-rumors-none">
           {emptyText}
-        </div>
+        </p>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div>
           {rumors.map(rumor => <RumorCard key={rumor.id} rumor={rumor} nameFor={nameFor} />)}
         </div>
       )}
@@ -124,7 +118,6 @@ function Column({ title, rumors, emptyText, nameFor }) {
  * @param {{ settlement: any, saveId?: string|null, playerView?: boolean, publicDossier?: boolean }} props
  */
 export default function RumorsTab({ settlement, saveId = null, playerView = false, publicDossier = false }) {
-  const mobile = useIsMobile();
   const sid = saveId != null ? String(saveId)
     : (settlement?.id != null ? String(settlement.id) : null);
 
@@ -182,33 +175,30 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
   // no gap for the pill. Opened, the pill is drawn and the mark is not.
   // THE PLAIN SURFACE (N-110 point 5 (b)): the tab's own sentence about the realm's news goes on every face; the mark
   // stands alone. THE TOWN'S OWN RUMORS stand above the realm's part on the maker's own page alone.
+  // IN THE KIT (LOOK WORLD B 3): the teaser has no card of its own; THE LAUNCH SKIN (the pill, the mark) IS KEPT AS IT
+  // IS, each its own part, untouched, and the paragraph keeps its own gap as it stood.
   if (!view) {
     const realmClosed = doorClosed(DOOR.REALM);
     return (
-      <div data-testid="rumors-tab" style={{ padding: '12px 14px', fontFamily: sans }}>
+      <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
         {includeGroundTruth && <TownRumors settlement={settlement} />}
-        <div data-testid="rumors-teaser" style={{ background: CARD, border: `1px solid ${BORDER}`, padding: '14px 16px' }}>
+        <div data-testid="rumors-teaser" className="lk-rumors-teaser">
           {!realmClosed && <AvailableAtLaunchPill />}
-          <p style={{ margin: realmClosed ? 0 : '8px 0 0', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.sm, mobile), lineHeight: 1.6 }}>
+          <p className="lk-rumors-teaser__words" style={{ margin: realmClosed ? 0 : '8px 0 0' }}>
             <UnderDevelopmentMark doors={DOOR.REALM} />
           </p>
         </div>
-      </div>
+      </Surface>
     );
   }
 
   return (
-    <div data-testid="rumors-tab" style={{ padding: '12px 14px', fontFamily: sans }}>
+    <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
       {includeGroundTruth && <TownRumors settlement={settlement} />}
-      <p style={{ margin: '0 0 12px', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
+      <p className="lk-rumors-line">
         What {settlement?.name || 'this settlement'} has heard, as it believes it.
       </p>
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-        gap: 14,
-        alignItems: 'start',
-      }}>
+      <div className="lk-rumors-realm">
         <Column
           title="Concerning this settlement"
           rumors={view.mine}
@@ -222,38 +212,31 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
           nameFor={nameFor}
         />
       </div>
-    </div>
+    </Surface>
   );
 }
 
 /**
  * THE TOWN'S OWN RUMORS (RUMORS 1, N-108 point 2): one card a rumor, drawn as the realm's card is: the telling, where it
  * is heard, and the maker's fold. Rendered on the maker's own page alone (the caller's `includeGroundTruth`): no reader's
- * page gains a rumor, its kind or what is so.
+ * page gains a rumor, its kind or what is so. IN THE KIT (LOOK WORLD B 3): one entry a rumor, its telling the entry's
+ * name, where it is heard its description, the maker's fold the kit's fold (no border and no ground of its own, as the
+ * chair's ruling of 04:02 UTC on 2026-12-14 already held it).
  * @param {{ words: ReadonlyArray<import('../../../domain/rumors/rumorWords.js').RumorWords> }} props
  */
 function TownRumorCard({ words }) {
-  const mobile = useIsMobile();
   return (
-    <article data-testid="town-rumor" style={{ border: `1px solid ${BORDER}`, background: CARD, padding: '10px 12px' }}>
-      <h4 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 900, overflowWrap: 'anywhere' }}>
-        {words.telling}
-      </h4>
-      <p style={{ margin: '5px 0 0', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
+    <Entry testId="town-rumor" className="lk-rumors-entry" name={words.telling}>
+      <p className="lk-rumors-detail">
         {words.heard}
       </p>
-      {/* the chair's ruling of 04:02 UTC on 2026-12-14: the fold keeps no border and no ground of its own, and its summary
-          and body are set in the size of the line above it */}
-      <details style={{ marginTop: 6 }}>
-        <summary style={{ cursor: 'pointer', color: GOLD, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), fontWeight: 900 }}>
-          DM truth
-        </summary>
-        <div style={{ paddingTop: 4, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
-          <div><strong style={{ color: INK }}>{words.kind}.</strong> {words.so}</div>
-          <div style={{ color: SECOND }}>{`${words.card.tab}: ${words.card.name}`}</div>
-        </div>
-      </details>
-    </article>
+      <div className="lk-rumors-truth">
+        <Fold summary="DM truth">
+          <div><strong className="lk-rumors-strong">{words.kind}.</strong> {words.so}</div>
+          <div className="lk-rumors-quiet">{`${words.card.tab}: ${words.card.name}`}</div>
+        </Fold>
+      </div>
+    </Entry>
   );
 }
 
@@ -262,11 +245,11 @@ function TownRumors({ settlement }) {
   const words = useMemo(() => townRumorWordsOf(settlement), [settlement]);
   if (!words.length) return null;
   return (
-    <section data-testid="town-rumors" style={{ marginBottom: 14 }}>
-      <h3 style={{ margin: '0 0 8px', color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 900 }}>
-        {`Rumors in ${settlement?.name || 'this settlement'}`}
-      </h3>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <section data-testid="town-rumors" className="lk-rumors-block">
+      <SectionHead id="rumors-town" headCase="today">
+        {`Rumours in ${settlement?.name || 'this settlement'}`}
+      </SectionHead>
+      <div>
         {words.map(w => <TownRumorCard key={w.id} words={w} />)}
       </div>
     </section>

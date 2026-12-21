@@ -12,7 +12,6 @@ import {
   SP, FS, swatch, SLATE, SLATE_BG, FORM_MAX,
 } from '../theme.js';
 import DSButton from '../primitives/Button.jsx';
-import IconButton from '../primitives/IconButton.jsx';
 import Page from '../primitives/Page.jsx';
 import { t } from '../../copy/index.js';
 import { navigate } from '../../hooks/useRoute.js';
@@ -167,14 +166,19 @@ export function Input({ type = 'text', placeholder, value, onChange, onKeyDown, 
     <div style={{ position: 'relative' }}>
       {field}
       <div style={{ position: 'absolute', top: '50%', right: SP.xs, transform: 'translateY(-50%)' }}>
-        <IconButton
-          glyph={reveal ? '◉' : '◎'}
-          label={reveal ? t('auth.password.hide') : t('auth.password.show')}
-          tone="ghost"
-          size="xl"
-          pressed={reveal}
+        {/* The reveal prints the first word of its spoken name (LOOK SITE 2, the chair's ruling). */}
+        <DSButton
+          variant="ghost"
+          size="sm"
+          aria-label={reveal ? t('auth.password.hide') : t('auth.password.show')}
+          aria-pressed={reveal}
           onClick={() => setReveal(r => !r)}
-        />
+          // On the field's own ground in every state (LOOK SITE 3, the seating's find TWO): the shared button's hover
+          // rule reads this ground first, so no tile is laid under the word, under the pointer or after a tap.
+          style={{ minHeight: 44, minWidth: 44, '--sf-btn-hover-bg': 'transparent' }}
+        >
+          {reveal ? 'Hide' : 'Show'}
+        </DSButton>
       </div>
     </div>
   );
@@ -343,7 +347,7 @@ export function AuthPageShell({ title, subtitle, children, footer }) {
           routes render full-bleed (App suppresses the persistent nav on these
           surfaces), so without a home affordance here the only exits would be the
           browser Back button and the inter-mode footer links. The wordmark is a
-          real anchor to /create (crawlable, middle-click-friendly) whose onClick
+          real anchor to /forge (crawlable, middle-click-friendly) whose onClick
           preventDefaults into the SPA navigator — the same pattern the footer
           FooterLinks use. */}
       <div style={{

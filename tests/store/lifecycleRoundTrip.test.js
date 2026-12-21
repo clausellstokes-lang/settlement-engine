@@ -264,6 +264,7 @@ const SAVE_ENVELOPE_LOCAL_KEYS = Object.freeze([
  *  (union of the .select() strings in src/lib/saves.js). */
 const SETTLEMENTS_DB_READ_COLUMNS = Object.freeze([
   'access_state', 'ai_data', 'campaign_state', 'config', 'created_at', 'data',
+  'dossier_edits', // EDIT MODE (225): the maker's own read carries the edits (EDIT KIT 1; registered by EDIT KIT 2)
   'gallery_description', 'gallery_image_alt', 'gallery_image_url',
   'gallery_importable', 'gallery_member_overrides', 'gallery_share_dm',
   'gallery_share_narrated', 'gallery_tags', 'gallery_title', 'id',
@@ -1117,7 +1118,7 @@ describe('E-C settings substrate — partialize blob ↔ rehydrate merge round-t
       // stale-key arm at the end of this family, which is why moving the bag in either
       // direction is safe rather than a cohort fork. VAR-3 (T11) added
       // `instantKnobPins` — a current-shape blob carries it whole.
-      displayPrefs: { realmMagicChoice: 'yes', instantKnobPins: { realmSize: false, tone: false, mapKind: false } },
+      displayPrefs: { realmMagicChoice: 'yes', instantKnobPins: { realmSize: false, tone: false, mapKind: false }, bookmarksSide: 'left' }, // FIRST SCREEN 2 (T-26 point 3): the bookmarks' side
       advanceAutoResolve: true,
       // The anonymous-draft envelope is UNCONDITIONAL in the projection — always
       // present, null when there is no draft to keep — so a current-shape blob
@@ -1882,7 +1883,7 @@ describe('E-C settings substrate — partialize blob ↔ rehydrate merge round-t
     store.getState().setRealmMagicChoice('no');
     // The persist hop, exactly as the store performs it: partialize → JSON → merge.
     const blob = JSON.parse(JSON.stringify(partializeOf(store.getState())));
-    expect(blob.displayPrefs).toEqual({ realmMagicChoice: 'no', instantKnobPins: { realmSize: false, tone: false, mapKind: false } });
+    expect(blob.displayPrefs).toEqual({ realmMagicChoice: 'no', instantKnobPins: { realmSize: false, tone: false, mapKind: false }, bookmarksSide: 'left' });
     const merged = mergePersistedState(blob, currentStub());
     expect(merged.displayPrefs.realmMagicChoice).toBe('no');
   });

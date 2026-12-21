@@ -32,7 +32,7 @@ const EMPTY = { campaigns: [], savedSettlements: [], settlement: null, aiSettlem
 const groups = (/** @type {Element} */ c) => [...c.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
 const subs = (/** @type {Element} */ c) => [...c.querySelectorAll('[aria-label="Dossier tabs"] [role="tab"]')];
 const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 250)); });
-const norm = (/** @type {string} */ h) => h.replace(/[:«»]r[0-9a-z]+[:«»]/g, '·id·');
+const norm = (/** @type {string} */ h) => h.replace(/[:«»]r[0-9a-z]+[:«»]|_r_[0-9a-z]+_/g, '·id·');
 
 /** The page's lines and attributes, every group and tab, and the scrolls asked, as one string. @param {Element} container */
 async function walked(container) {
@@ -116,8 +116,8 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
       const index = buildDossierEntityIndex(dossierOf(true).settlement);
       /** @type {Array<[string, any, (c: Element, name: string) => Element|null|undefined]>} */
       const KINDS = [
-        ['npc', power, (c, name) => c.querySelector(`[id="${index.npcs.find((/** @type {any} */ n) => n.label === name || n.currentName === name)?.anchor}"] button[aria-expanded="true"]`)],
-        ['faction', person, (c, name) => c.querySelector(`[aria-label="${name} details"][aria-expanded="true"]`)],
+        ['npc', power, (c, name) => c.querySelector(`[id="${index.npcs.find((/** @type {any} */ n) => n.label === name || n.currentName === name)?.anchor}"] > details[open]`)],
+        ['faction', person, (c, name) => c.querySelector(`details[open] > summary[aria-label="${name} details"]`)],
       ];
       for (const [kind, other, open] of KINDS) {
         act(() => { useStore.setState({ ...EMPTY, ...held(other) }); });
@@ -146,8 +146,8 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
 
   test("the maker's own page (the control): a focus target in the store opens the person's card and the power's row", async () => {
     for (const [entry, open] of /** @type {Array<[() => any, (c: Element) => Element|null|undefined]>} */ ([
-      [() => person, (c) => c.querySelector(`[id="${person.anchor}"]`)?.querySelector('button[aria-expanded="true"]')],
-      [() => power, (c) => c.querySelector(`[aria-label="${power.label} details"][aria-expanded="true"]`)],
+      [() => person, (c) => c.querySelector(`[id="${person.anchor}"]`)?.querySelector(':scope > details[open]')],
+      [() => power, (c) => c.querySelector(`details[open] > summary[aria-label="${power.label} details"]`)],
     ])) {
       act(() => { useStore.setState({ ...EMPTY, ...held(entry()) }); });
       const { container, unmount } = render(<OutputContainer settlement={town} readOnly saveId={SID} />);

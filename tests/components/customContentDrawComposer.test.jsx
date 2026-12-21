@@ -78,6 +78,12 @@ vi.mock('../../src/store/index.js', () => ({ useStore: (selector) => selector(st
 import EventComposer from '../../src/components/settlement/EventComposer.jsx';
 import { EventComposerTargetField } from '../../src/components/settlement/eventComposer/EventComposerTargetField.jsx';
 
+// THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
+// button and page"): this file holds what is drawn when the build shows that page, its assertions as they were; the hidden
+// branch is held by tests/ui/compendiumCustomHidden.test.jsx and tests/components/eventComposerAuthorDeityHidden.test.jsx.
+beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); });
+afterEach(() => { vi.unstubAllEnvs(); });
+
 // The catalog's category pills: the row that holds its pressed 'All' pill.
 const filterPills = () => [...screen.getByRole('button', { name: 'All', pressed: true }).parentElement.children]
   .map((b) => b.textContent);
@@ -127,7 +133,7 @@ describe('the event composer while the custom content page is closed', () => {
     cleanup();
     render(<EventComposer />);
     pickType('APPLY_STRESSOR');
-    fireEvent.click(screen.getByText(/Add from catalog/));
+    fireEvent.click(screen.getByText(/Add from catalogue/));
     expect(filterPills()).toEqual(['All', 'Settlement', 'Campaign']);
   });
 
@@ -164,11 +170,12 @@ describe('the event composer while the custom content page is closed', () => {
     expect(o.stressors).toEqual(['The Grey Murrain']);
     cleanup();
     expect(fieldText('ADD_FACTION')).toContain('Every catalogued power is already present. Author a new one in your Compendium and it appears here.');
-    expect(fieldText('APPLY_STRESSOR')).toContain('Pick from the full catalog (incl. custom)');
+    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+    expect(fieldText('APPLY_STRESSOR')).toContain('Pick from the full catalogue (incl. custom)');
     cleanup();
     render(<EventComposer />);
     pickType('APPLY_STRESSOR');
-    fireEvent.click(screen.getByText(/Add from catalog/));
+    fireEvent.click(screen.getByText(/Add from catalogue/));
     expect(filterPills()).toEqual(['All', 'Settlement', 'Campaign', 'Custom']);
   });
 });

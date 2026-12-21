@@ -1,0 +1,116 @@
+[
+ {
+  "tab": "history",
+  "width": 1440,
+  "before": 1829,
+  "beforeFolded": [],
+  "beforeSections": 3,
+  "after": 1829,
+  "afterFolded": [],
+  "afterSections": 3
+ },
+ {
+  "tab": "history",
+  "width": 390,
+  "before": 2293,
+  "beforeFolded": [],
+  "beforeSections": 3,
+  "after": 2293,
+  "afterFolded": [],
+  "afterSections": 3
+ },
+ {
+  "tab": "economics",
+  "width": 1440,
+  "before": 2366,
+  "beforeFolded": [
+   "Economic flows (3 active)"
+  ],
+  "beforeSections": 4,
+  "after": 2845,
+  "afterFolded": [],
+  "afterSections": 4
+ },
+ {
+  "tab": "economics",
+  "width": 390,
+  "before": 3042,
+  "beforeFolded": [
+   "Economic flows (3 active)"
+  ],
+  "beforeSections": 4,
+  "after": 3536,
+  "afterFolded": [],
+  "afterSections": 4
+ },
+ {
+  "tab": "defense",
+  "width": 1440,
+  "before": 2491,
+  "beforeFolded": [
+   "Criminal architecture & public order",
+   "Supporting capabilities"
+  ],
+  "beforeSections": 3,
+  "after": 2934,
+  "afterFolded": [],
+  "afterSections": 3
+ },
+ {
+  "tab": "defense",
+  "width": 390,
+  "before": 3004,
+  "beforeFolded": [
+   "Criminal architecture & public order",
+   "Supporting capabilities"
+  ],
+  "beforeSections": 3,
+  "after": 3528,
+  "afterFolded": [],
+  "afterSections": 3
+ },
+ {
+  "tab": "resources",
+  "width": 1440,
+  "before": 1798,
+  "beforeFolded": [
+   "Export potential"
+  ],
+  "beforeSections": 3,
+  "after": 1880,
+  "afterFolded": [],
+  "afterSections": 3
+ },
+ {
+  "tab": "resources",
+  "width": 390,
+  "before": 2332,
+  "beforeFolded": [
+   "Export potential"
+  ],
+  "beforeSections": 3,
+  "after": 2431,
+  "afterFolded": [],
+  "afterSections": 3
+ },
+ {
+  "tab": "viability",
+  "width": 1440,
+  "before": 1024,
+  "beforeFolded": [],
+  "beforeSections": 0,
+  "after": 1024,
+  "afterFolded": [],
+  "afterSections": 0
+ },
+ {
+  "tab": "viability",
+  "width": 390,
+  "before": 1162,
+  "beforeFolded": [],
+  "beforeSections": 0,
+  "after": 1162,
+  "afterFolded": [],
+  "afterSections": 0
+ }
+]

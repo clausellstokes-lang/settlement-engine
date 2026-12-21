@@ -7,8 +7,8 @@
  * blank brass plate and no room for the old cluster of header controls. So the account lives
  * on the plate (components/AccountMenu.jsx) and credits, Upgrade and Admin moved into its
  * menu, which completes the WAI-ARIA menu-button pattern in the same change:
- *   (a) signed out: the plate is one button named "Sign In", on a parchment slip;
- *   (b) signed in: the plate's name is "Account menu" plus its visible name (WCAG 2.5.3);
+ *   (a) signed out: the plate is one button named "Sign in", on a parchment slip;
+ *   (b) signed in: the plate's name is its visible name, then "Account menu" (WCAG 2.5.3; FIXES 2, census row iii-63);
  *   (c) the credits row names the balance ("..., N credits remaining") and routes to pricing;
  *   (d) Upgrade shows for the free tier only: locked with the launch pill while purchases are
  *       closed (aria-disabled, so the arrow keys still reach it, and a click or Enter does
@@ -27,7 +27,7 @@
  *       menu, which the plate labels; rows are out of the Tab order;
  *   (g) the slip: a signed-in name as written (no capitals, no letter-spacing), its type
  *       stepped down to SLIP_FLOOR before any ellipsis, the full name in a title and the
- *       plate's name; "Sign In" keeps its capitals, carries them as its OWN aria-label,
+ *       plate's name; "Sign in" is written as printed (CURES LOOK 3, (27)), carries its words as its OWN aria-label,
  *       and on a phone sits inside a 44 x 44 plate while the painted slip stays put
  *       (ODQ §934.26 — the slip's sub-floor type is a registered exception, executed in
  *       tests/components/publicChromeFloor.census.test.js);
@@ -36,6 +36,7 @@
  */
 import React from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
@@ -68,17 +69,17 @@ function renderPlate(props = {}) {
   const view = render(
     <AccountMenu layout={layout} isAnon={false} displayName="Alice" creditBalance={7} unreadCount={0} {...calls} {...props} />,
   );
-  return { ...view, calls, plate: screen.getByRole('button', { name: /^Account menu/ }) };
+  return { ...view, calls, plate: screen.getByRole('button', { name: /(^|, )Account menu/ }) }; // FIXES 2, census row iii-63 (the twenty-third chair, Z-24 point 7): the spoken name begins with the printed name
 }
 
 const rowNames = () => screen.getAllByRole('menuitem').map((row) => row.getAttribute('aria-label') || row.textContent);
 
 describe('(a) and (b) the plate and its names', () => {
-  test('signed out: one button named "Sign In", its text on the parchment slip', () => {
+  test('signed out: one button named "Sign in", its text on the parchment slip', () => {
     const onSignIn = vi.fn();
     const { container } = render(<AccountMenu layout={layout} isAnon onSignIn={onSignIn} />);
-    const signIn = screen.getByRole('button', { name: 'Sign In' });
-    expect(signIn.textContent).toBe('Sign In');
+    const signIn = screen.getByRole('button', { name: 'Sign in' });
+    expect(signIn.textContent).toBe('Sign in');
     expect(container.querySelectorAll('button').length).toBe(1);
     fireEvent.click(signIn);
     expect(onSignIn).toHaveBeenCalledTimes(1);
@@ -94,8 +95,8 @@ describe('(a) and (b) the plate and its names', () => {
     // it is IDENTICAL to the visible text and WCAG 2.5.3 (Label in Name) still holds —
     // a lower-cased label would have been a second spelling of the same control.
     render(<AccountMenu layout={layout} isAnon onSignIn={vi.fn()} />);
-    const signIn = screen.getByRole('button', { name: 'Sign In' });
-    expect(signIn.getAttribute('aria-label')).toBe('Sign In');
+    const signIn = screen.getByRole('button', { name: 'Sign in' });
+    expect(signIn.getAttribute('aria-label')).toBe('Sign in');
     expect(signIn.getAttribute('aria-label')).toBe(signIn.textContent);
   });
 
@@ -111,7 +112,11 @@ describe('(a) and (b) the plate and its names', () => {
     expect(Number.parseFloat(box.style.height)).toBe(44);
     // The PAINTED slip keeps the painting's own box inside that target — the control grew,
     // the painting did not.
-    const slip = screen.getByRole('button', { name: 'Sign In' }).firstElementChild;
+    // RE-AIMED (CURES LOOK B 3, the plate's words at 12 px, the chair's 18:26 UTC): where "Sign in" does not stand at 12 px the
+    // circle stands before the slip, so the slip is found by its own box, not as the control's first child.
+    const signInButton = screen.getByRole('button', { name: 'Sign in' });
+    const slip = [...signInButton.children].find((c) => c.style.width === `${phone.hits.slip.w}px`);
+    expect(slip, 'the painted slip is drawn').toBeTruthy();
     expect(slip.style.width).toBe(`${phone.hits.slip.w}px`);
     expect(slip.style.pointerEvents).toBe('none');
     unmount();
@@ -124,7 +129,7 @@ describe('(a) and (b) the plate and its names', () => {
 
   test('signed in: the plate\'s name contains its visible name, and it declares a menu', () => {
     const { plate } = renderPlate();
-    expect(plate.getAttribute('aria-label')).toBe('Account menu, Alice');
+    expect(plate.getAttribute('aria-label')).toBe('Alice, Account menu'); // FIXES 2, census row iii-63 (the twenty-third chair, Z-24 point 7): the spoken name begins with the printed name
     expect(plate.getAttribute('aria-label')).toContain(plate.textContent);
     expect(plate.getAttribute('aria-haspopup')).toBe('menu');
     expect(plate.getAttribute('aria-expanded')).toBe('false');
@@ -151,7 +156,7 @@ describe('(c) the credits row', () => {
   test('names the balance and routes to pricing', () => {
     const { plate, calls } = renderPlate({ creditBalance: 12 });
     fireEvent.click(plate);
-    const credits = screen.getByRole('menuitem', { name: 'Manage subscription & credits, 12 credits remaining' });
+    const credits = screen.getByRole('menuitem', { name: 'Plan & credits, 12 credits left' });
     expect(credits.textContent).toContain('12 credits');
     fireEvent.click(credits);
     expect(calls.onManageSubscription).toHaveBeenCalledTimes(1);
@@ -162,7 +167,7 @@ describe('(c) the credits row', () => {
   test('a balance of one is singular', () => {
     const { plate } = renderPlate({ creditBalance: 1 });
     fireEvent.click(plate);
-    const credits = screen.getByRole('menuitem', { name: 'Manage subscription & credits, 1 credit remaining' });
+    const credits = screen.getByRole('menuitem', { name: 'Plan & credits, 1 credit left' });
     expect(credits.textContent).toContain('1 credit');
     expectAbsentWithAnchor(credits.textContent, '1 credits', '1 credit', 'RULED-9 AM6: the row prints its balance, in the singular');
   });
@@ -202,16 +207,16 @@ describe('(d) Upgrade: free tier only, and launch-locked', () => {
     const { plate } = renderPlate({ showUpgrade: false });
     fireEvent.click(plate);
     const names = rowNames();
-    expect(names).toEqual(['Account', 'Messages', 'Manage subscription & credits, 7 credits remaining']);
+    expect(names).toEqual(['Account', 'Messages', 'Plan & credits, 7 credits left']); // FIXES 2, census row iii-52 (Z-24 point 7): the spoken name holds the printed balance
   });
 });
 
 describe('(e) Developer Admin Panel: staff accounts only', () => {
-  const ROW = 'Developer Admin Panel';
+  const ROW = 'Admin panel';
 
   test('shows for a staff account, last, under the old tab\'s name, and routes to admin', () => {
     const { plate, calls } = renderPlate({ isElevated: true, displayName: null });
-    expect(plate.getAttribute('aria-label')).toBe('Account menu, Developer');
+    expect(plate.getAttribute('aria-label')).toBe('Account menu'); // STRICT J 1, row 10: "Account" for both (the chair, 04:17 UTC)
     fireEvent.click(plate);
     expect(rowNames().at(-1)).toBe(ROW);
     fireEvent.click(screen.getByRole('menuitem', { name: ROW }));
@@ -274,7 +279,7 @@ describe('(f) the menu-button keys', () => {
     expect(document.activeElement.textContent).toBe('Account');
     fireEvent.keyDown(document.activeElement, { key: 'Escape' });
     fireEvent.keyDown(plate, { key: 'ArrowUp' });
-    expect(document.activeElement.textContent).toBe('Developer Admin Panel');
+    expect(document.activeElement.textContent).toBe('Admin panel');
   });
 
   test('arrows wrap, Home and End jump, and the locked Upgrade row is a stop that says it is locked', () => {
@@ -283,21 +288,21 @@ describe('(f) the menu-button keys', () => {
     const focused = () => document.activeElement.getAttribute('aria-label') || document.activeElement.textContent;
     const menu = screen.getByRole('menu');
     fireEvent.keyDown(menu, { key: 'End' });
-    expect(focused()).toBe('Developer Admin Panel');
+    expect(focused()).toBe('Admin panel');
     fireEvent.keyDown(menu, { key: 'ArrowUp' });
     // The locked Upgrade row is discoverable (WAI-ARIA APG): focus lands on it and it reads
     // its pill, and Enter on it does nothing.
     expect(focused()).toBe(`Upgrade${AVAILABLE_AT_LAUNCH}`);
     expect(document.activeElement.getAttribute('aria-disabled')).toBe('true');
     fireEvent.keyDown(menu, { key: 'ArrowUp' });
-    expect(focused()).toBe('Manage subscription & credits, 7 credits remaining');
+    expect(focused()).toBe('Plan & credits, 7 credits left'); // FIXES 2, census row iii-52 (Z-24 point 7): the spoken name holds the printed balance
     fireEvent.keyDown(menu, { key: 'ArrowDown' });
     fireEvent.keyDown(menu, { key: 'ArrowDown' });
-    expect(focused()).toBe('Developer Admin Panel');
+    expect(focused()).toBe('Admin panel');
     fireEvent.keyDown(menu, { key: 'ArrowDown' });
     expect(focused(), 'ArrowDown wraps to the first row').toBe('Account');
     fireEvent.keyDown(menu, { key: 'ArrowUp' });
-    expect(focused(), 'ArrowUp wraps to the last row').toBe('Developer Admin Panel');
+    expect(focused(), 'ArrowUp wraps to the last row').toBe('Admin panel');
     fireEvent.keyDown(menu, { key: 'Home' });
     expect(focused()).toBe('Account');
   });
@@ -368,31 +373,39 @@ describe('(g) the slip shows the signed-in name, readable', () => {
     expect(name.textContent).toBe('Aldric Thornby');
     expect(name.title).toBe('Aldric Thornby');
     expect([name.style.textTransform, name.style.letterSpacing]).toEqual(['none', 'normal']);
-    expect(plate.getAttribute('aria-label')).toBe('Account menu, Aldric Thornby');
-    // Signed out keeps its capitals.
+    expect(plate.getAttribute('aria-label')).toBe('Aldric Thornby, Account menu'); // FIXES 2, census row iii-63 (the twenty-third chair, Z-24 point 7): the spoken name begins with the printed name
+    // Signed out is written as it is printed, no capitals (CURES LOOK 3, unit (27); the chair's words of 10:18 UTC on 2026-12-16).
     cleanup();
     render(<AccountMenu layout={layout} isAnon onSignIn={() => {}} />);
-    const signIn = screen.getByRole('button', { name: 'Sign In' }).firstElementChild;
-    expect(signIn.style.textTransform).toBe('uppercase');
+    const signIn = screen.getByRole('button', { name: 'Sign in' }).firstElementChild;
+    expect(signIn.style.textTransform).toBe('none');
+    expect(signIn.textContent).toBe('Sign in');
   });
 
-  test('a name wider than the slip steps its type down before any ellipsis, and a name that fits keeps the full size', () => {
+  // RE-AIMED (CURES LOOK B 3; the chair's order of 18:08 UTC and his ruling of 18:26 UTC, on the owner's sight of the drawing):
+  // the plate's words never stand under 12 px. A name that stands whole at 12 px in the slip is shown at 12 px; one that does not
+  // (measured) gives its place to the member's circle, the name kept in the plate's spoken name. It was: the name stepped down to
+  // 9 px, then to the 8 px floor with an ellipsis.
+  test('a name that fits the slip at 12 px is shown at 12 px; one that does not gives its place to the member\'s circle; never under 12 px', () => {
     const phone = layoutArrow({ clientWidth: 390, full: false });
     const restore = fakeLayout(41);
     try {
-      // 8 letters: 8 x 0.55 x 10 = 44 px at the phone's 10 px, over 41; 9.0 px fits (40).
+      // 8 letters: 8 x 0.55 x 12 = 53 px at 12 px, over 41: the circle, the name hidden, the spoken name whole.
       const eight = renderPlate({ layout: phone, displayName: 'Wanderer' });
-      expect(nameSpan(eight.plate).style.fontSize).toBe('9px');
+      expect(eight.container.querySelector('[data-sf-plate-circle]'), 'the member\'s circle').toBeTruthy();
+      expect(nameSpan(eight.plate).style.fontSize).toBe('12px');
+      expect(nameSpan(eight.plate).parentElement.style.visibility).toBe('hidden');
+      expect(eight.plate.getAttribute('aria-label')).toBe('Wanderer, Account menu'); // FIXES 2, census row iii-63 (the twenty-third chair, Z-24 point 7): the spoken name begins with the printed name
       cleanup();
-      // 5 letters fit at full size.
+      // 5 letters: 33 px at 12 px, under 41: the name at 12 px, no circle.
       const five = renderPlate({ layout: phone, displayName: 'Aldra' });
-      expect(nameSpan(five.plate).style.fontSize).toBe('10px');
+      expect(nameSpan(five.plate).style.fontSize).toBe('12px');
+      expect(five.container.querySelector('[data-sf-plate-circle]')).toBeNull();
       cleanup();
-      // 14 letters stop at the floor and take the ellipsis there.
+      // 14 letters: the circle, never an ellipsis under the floor.
       const fourteen = renderPlate({ layout: phone, displayName: 'Aldric Thornby' });
-      const name = nameSpan(fourteen.plate);
-      expect(name.style.fontSize).toBe(`${SLIP_FLOOR}px`);
-      expect(name.style.textOverflow).toBe('ellipsis');
+      expect(fourteen.container.querySelector('[data-sf-plate-circle]')).toBeTruthy();
+      expect(parseFloat(nameSpan(fourteen.plate).style.fontSize)).toBeGreaterThanOrEqual(12);
       expect(SLIP_FLOOR).toBe(8);
     } finally {
       restore();

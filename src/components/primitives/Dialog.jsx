@@ -7,8 +7,16 @@ import {
 import Button from './Button.jsx';
 import { useDialogFocusTrap } from './useDialogFocusTrap.js';
 import { useIconsOn } from './IconsContext.js';
+import DialogClose from './DialogClose.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+
+// THE KEYS THE NEW FORM AND THE MAP'S OLD FORM SHARE, written once (the first paint's cure, T-48 point 5 (c)): each
+// style below spreads them in the place they stood, so the map's old form keeps every key, value and order it had.
+const PLATE = { width: 'min(100%, 460px)', maxHeight: 'min(90vh, 680px)', overflow: 'auto' };
+const HEAD = { display: 'flex', alignItems: 'flex-start', gap: SP.md, padding: `${SP.lg}px ${SP.lg}px ${SP.md}px` };
+const CHOICE_TAIL = { color: INK, textAlign: 'left', cursor: 'pointer', fontFamily: sans };
+const FIELD_TAIL = { color: INK, fontFamily: sans, fontSize: FS.sm, outline: 'none' };
 
 function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
   // Shared focus trap: focus-in on open, Tab cycling, Escape-to-cancel, and
@@ -17,6 +25,10 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
   // mid-typing.
   const dialogRef = useDialogFocusTrap(open, onCancel);
 
+  // THE NEW LOOK (LOOK PANELS 2, part 2): outside the map the plate is the page's paper over the dimmed page, its edge
+  // and its head's rule the root's hairline, its head unfilled and without a mark, its close the shared door, which
+  // prints "Close". THE MAP KEEPS ITS OLD FORM: inside the icons' gate (only the map's subtree opens it) every line below
+  // draws as it did. Pinned in tests/components/lookPanelsDialog.test.jsx.
   const iconsOn = useIconsOn();
   if (!open) return null;
   const iconColor = tone === 'danger' ? RED : tone === 'warning' ? AMBER : GOLD;
@@ -48,10 +60,12 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        style={{
-          width: 'min(100%, 460px)',
-          maxHeight: 'min(90vh, 680px)',
-          overflow: 'auto',
+        style={!iconsOn ? {
+          ...PLATE,
+          border: '1px solid var(--oc-ink-hairline)',
+          background: CARD,
+        } : {
+          ...PLATE,
           border: `1px solid ${BORDER}`,
           // The plate is rule-framed, not rounded, and holds no z-axis — depth is
           // the warm-dim ground, never elevation (organic craft §3/§6). The radius
@@ -62,11 +76,11 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
           boxShadow: 'none',
         }}
       >
-        <header style={{
-          display: 'flex',
-          alignItems: 'flex-start',
-          gap: SP.md,
-          padding: `${SP.lg}px ${SP.lg}px ${SP.md}px`,
+        <header style={!iconsOn ? {
+          ...HEAD,
+          borderBottom: '1px solid var(--oc-ink-hairline)',
+        } : {
+          ...HEAD,
           borderBottom: `1px solid ${BORDER}`,
           background: CARD_ALT,
         }}>
@@ -109,6 +123,7 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
               </p>
             )}
           </div>
+          {!iconsOn ? <DialogClose onClose={onCancel} /> : (
           <button
             type="button"
             aria-label="Close"
@@ -126,6 +141,7 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
               ? <X size={16} />
               : <span aria-hidden="true" style={{ fontSize: FS.xl, lineHeight: 1, fontWeight: 700 }}>×</span>}
           </button>
+          )}
         </header>
         <div style={{ padding: SP.lg }}>
           {children}
@@ -186,6 +202,7 @@ export function ChoiceDialog({
   onCancel,
 }) {
   const mobile = useIsMobile();
+  const iconsOn = useIconsOn();
   return (
     <Shell open={open} title={title} body={body} tone={tone} onCancel={onCancel}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
@@ -196,17 +213,23 @@ export function ChoiceDialog({
             // eslint-disable-next-line jsx-a11y/no-autofocus -- intentional: the recommended answer takes focus when the question opens
             autoFocus={defaultChoiceId != null && choice.id === defaultChoiceId}
             onClick={() => onChoose?.(choice.id)}
-            style={{
+            // THE NEW LOOK: outside the map a choice is an entry ruled off from the next, no fill and no corner.
+            style={!iconsOn ? {
+              display: 'block',
+              width: '100%',
+              padding: `${SP.md}px 0`,
+              border: 'none',
+              borderBottom: '1px solid var(--oc-ink-hairline)',
+              background: 'none',
+              ...CHOICE_TAIL,
+            } : {
               display: 'block',
               width: '100%',
               padding: SP.md,
               border: `1px solid ${BORDER}`,
               borderRadius: R.lg,
               background: CARD_ALT,
-              color: INK,
-              textAlign: 'left',
-              cursor: 'pointer',
-              fontFamily: sans,
+              ...CHOICE_TAIL,
             }}
           >
             <div style={{ fontSize: FS.sm, fontWeight: 900 }}>{choice.label}</div>
@@ -238,6 +261,7 @@ export function TextInputDialog({
 }) {
   const mobile = useIsMobile();
   const inputId = useId();
+  const iconsOn = useIconsOn();
   return (
     <Shell open={open} title={title} body={body} tone="default" onCancel={onCancel}>
       <form
@@ -262,16 +286,21 @@ export function TextInputDialog({
           aria-label={label || title}
           // eslint-disable-next-line jsx-a11y/no-autofocus -- intentional: focus the prompt field when the modal opens
           autoFocus
-          style={{
+          // THE NEW LOOK: outside the map the field is a ruled slip on the paper, no fill and no corner.
+          style={!iconsOn ? {
+            minHeight: 38,
+            padding: `${SP.sm}px 0`,
+            border: 'none',
+            borderBottom: '1px solid var(--oc-ink-hairline)',
+            background: 'none',
+            ...FIELD_TAIL,
+          } : {
             minHeight: 38,
             padding: `${SP.sm}px ${SP.md}px`,
             border: `1px solid ${BORDER}`,
             borderRadius: R.md,
             background: CARD_ALT,
-            color: INK,
-            fontFamily: sans,
-            fontSize: FS.sm,
-            outline: 'none',
+            ...FIELD_TAIL,
           }}
         />
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: SP.sm, flexWrap: 'wrap' }}>

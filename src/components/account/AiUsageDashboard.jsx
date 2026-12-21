@@ -9,10 +9,8 @@
  * the truth.
  */
 import { useEffect, useState } from 'react';
-import { INK, BODY, MUTED, BORDER, GOLD, GOLD_BG, CARD_ALT, SP, FS, sans } from '../theme.js';
+import { INK, BODY, MUTED, BORDER, GOLD, GOLD_BG, SP, FS, sans } from '../theme.js';
 import { getUsageEvents, getPriceEstimates, estimateUsd } from '../../lib/surveyorByok.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
 const fmtInt = (n) => (Number(n) || 0).toLocaleString('en-US');
 const fmtUsd = (n) => `$${(Number(n) || 0).toFixed(2)}`;
@@ -52,32 +50,30 @@ export function aggregateUsage(events) {
 }
 
 function Kpi({ label, value, sub }) {
-  const mobile = useIsMobile();
   return (
-    <div style={{ flex: '1 1 120px', minWidth: 0, padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`, background: CARD_ALT }}>
-      <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>{label}</div>
+    // ACCOUNT SHEET 1: a figure on the paper under a hairline, no box and no ground.
+    <div style={{ flex: '1 1 120px', minWidth: 0, padding: `${SP.sm}px 0`, borderTop: '1px solid var(--oc-ink-hairline)' }}>
+      <div style={{ fontSize: FS['14'], color: MUTED, fontFamily: sans }}>{label}</div>
       <div style={{ fontSize: FS.lg, fontWeight: 800, color: INK, fontFamily: sans }}>{value}</div>
-      {sub && <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>{sub}</div>}
+      {sub && <div style={{ fontSize: FS['14'], color: MUTED }}>{sub}</div>}
     </div>
   );
 }
 
 function BarRow({ label, tokens, max }) {
-  const mobile = useIsMobile();
   const pct = max > 0 ? Math.round((tokens / max) * 100) : 0;
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm }}>
-      <div style={{ width: 120, fontSize: FS.sm, color: BODY, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</div>
+      <div style={{ width: 120, fontSize: FS['14'], color: BODY, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</div>
       <div style={{ flex: 1, height: 10, background: BORDER, overflow: 'hidden' }}>
         <div style={{ width: `${pct}%`, height: '100%', background: GOLD }} />
       </div>
-      <div style={{ width: 72, textAlign: 'right', fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontVariantNumeric: 'tabular-nums' }}>{fmtInt(tokens)}</div>
+      <div style={{ width: 72, textAlign: 'right', fontSize: FS['14'], color: MUTED, fontVariantNumeric: 'tabular-nums' }}>{fmtInt(tokens)}</div>
     </div>
   );
 }
 
 export default function AiUsageDashboard({ provider = 'anthropic' }) {
-  const mobile = useIsMobile();
   const [events, setEvents] = useState(null);
   const [prices, setPrices] = useState({});
   const [error, setError] = useState(null);
@@ -86,11 +82,11 @@ export default function AiUsageDashboard({ provider = 'anthropic' }) {
     let alive = true;
     Promise.all([getUsageEvents(30), getPriceEstimates()])
       .then(([ev, pr]) => { if (alive) { setEvents(ev); setPrices(pr); } })
-      .catch((e) => { if (alive) { setEvents([]); setError(e.message || 'Your usage did not load. The figures below are empty.'); } });
+      .catch((e) => { if (alive) { setEvents([]); setError(e.message || 'Your usage did not load. Reload the page.'); } });
     return () => { alive = false; };
   }, []);
 
-  if (events === null) return <div style={{ fontSize: FS.sm, color: BODY }}>Loading usage…</div>;
+  if (events === null) return <div style={{ fontSize: FS['14'], color: BODY }}>Loading usage…</div>;
 
   const agg = aggregateUsage(events);
   const usd = estimateUsd(events, prices, provider);
@@ -100,18 +96,18 @@ export default function AiUsageDashboard({ provider = 'anthropic' }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
-      {error && <div role="alert" style={{ fontSize: FS.sm, color: MUTED }}>{error}</div>}
+      {error && <div role="alert" style={{ fontSize: FS['14'], color: MUTED }}>{error}</div>}
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.sm }}>
         <Kpi label="Tokens (30 days)" value={fmtInt(agg.totalTokens)} />
-        <Kpi label="Est. cost (30 days)" value={fmtUsd(usd)} sub="estimate" />
+        <Kpi label="Cost estimate (30 days)" value={fmtUsd(usd)} sub="estimate" />
         <Kpi label="Requests" value={fmtInt(agg.requests)} />
         <Kpi label="Active days" value={fmtInt(agg.activeDays)} />
       </div>
 
       {/* Tokens by day (last 14) */}
       <div>
-        <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK, marginBottom: SP.xs }}>Tokens by day</div>
+        <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK, marginBottom: SP.xs }}>Tokens by day</div>
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 56 }}>
           {agg.byDay.map((d) => (
             <div key={d.day} aria-label={`${d.day}: ${fmtInt(d.tokens)} tokens`}
@@ -123,7 +119,7 @@ export default function AiUsageDashboard({ provider = 'anthropic' }) {
       {/* By task */}
       {agg.byTask.length > 0 && (
         <div>
-          <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK, marginBottom: SP.xs }}>By task</div>
+          <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK, marginBottom: SP.xs }}>By task</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
             {agg.byTask.map((t) => <BarRow key={t.key} label={t.key} tokens={t.tokens} max={taskMax} />)}
           </div>
@@ -133,16 +129,15 @@ export default function AiUsageDashboard({ provider = 'anthropic' }) {
       {/* By model */}
       {agg.byModel.length > 0 && (
         <div>
-          <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK, marginBottom: SP.xs }}>By model</div>
+          <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK, marginBottom: SP.xs }}>By model</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
             {agg.byModel.map((m) => <BarRow key={m.key} label={m.key} tokens={m.tokens} max={modelMax} />)}
           </div>
         </div>
       )}
 
-      <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5, background: GOLD_BG, border: `1px solid ${BORDER}`, padding: `${SP.sm}px ${SP.md}px` }}>
-        Costs are <strong>estimates</strong> from a price table. Your provider’s console shows what you
-        were charged.
+      <div style={{ fontSize: FS['14'], color: MUTED, lineHeight: 1.5, background: GOLD_BG, border: `1px solid ${BORDER}`, padding: `${SP.sm}px ${SP.md}px` }}>
+        Costs are <strong>estimates</strong>. Your provider’s account shows what you were charged.
       </div>
     </div>
   );

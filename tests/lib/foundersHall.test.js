@@ -45,7 +45,7 @@ describe('numerals', () => {
   });
 
   test('the seating line is the year in the covenant’s own tense', () => {
-    expect(seatedLabel('2026-03-14T00:00:00.000Z')).toBe('Seated MMXXVI');
+    expect(seatedLabel('2026-03-14T00:00:00.000Z')).toBe('Since MMXXVI');
     expect(romanNumeral(1999)).toBe('MCMXCIX');
     expect(seatedLabel(null)).toBeNull();
     expect(seatedLabel('not a date')).toBeNull();
@@ -294,7 +294,7 @@ describe('THE NEGATIVE PINS — the ones that pin hardest', () => {
   });
 
   test('the request subject carries the tag the admin panel filters on', () => {
-    expect(HALL_REQUEST_SUBJECT).toBe("Founders' Hall: a request for a chair");
+    expect(HALL_REQUEST_SUBJECT).toBe('Founders’ Hall: a request for a chair'); // FIXES 2, class (iv) (the chair, 14:53 UTC): the curly form in every place
   });
 
   // ── NON-VACUITY CONTROLS ──────────────────────────────────────────────────

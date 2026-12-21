@@ -20,6 +20,7 @@
  * existing suites use.
  */
 import { describe, it, expect, vi, beforeEach, afterEach, onTestFinished } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { render, screen, cleanup, within } from '@testing-library/react';
 
 // ── Shared mocks ─────────────────────────────────────────────────────────────
@@ -62,7 +63,6 @@ vi.mock('../../src/components/gallery/GalleryImage.jsx', () => ({ default: () =>
 vi.mock('../../src/components/gallery/GalleryReactionChips.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/gallery/GalleryReportDialog.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/gallery/VoteButton.jsx', () => ({ default: () => null }));
-vi.mock('../../src/components/gallery/AlivenessBadge.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/ShareToGallery.jsx', () => ({ default: () => null }));
 
 import { purchasesOpen } from '../../src/lib/launchGate.js';
@@ -86,6 +86,15 @@ function expectLockedWithPill(button) {
   expect(button.querySelector('[data-launch-pill]')?.textContent).toBe(PILL);
 }
 
+/** A launch-locked verb of the kit: disabled, and "Available at launch" said beside it as its description. */
+function expectLockedVerbWithNote(button) {
+  expect(button.tagName).toBe('BUTTON');
+  expect(button.disabled).toBe(true);
+  const described = (button.getAttribute('aria-describedby') || '').split(' ').filter(Boolean)
+    .map((id) => document.getElementById(id)?.textContent);
+  expect(described).toContain(PILL);
+}
+
 /** A non-purchase control stays live and wears no pill. */
 function expectLiveWithoutPill(button) {
   expect(button.tagName).toBe('BUTTON');
@@ -103,7 +112,12 @@ describe('launch lock: the build under test is closed', () => {
 });
 
 describe('launch lock: upsell CTAs are disabled and wear the pill while purchases are closed', () => {
+  // The custom content door is shut in this build, and while it is the card wears the
+  // door's two words and no launch pill (ONE DOOR, ONE MARK, N-136 point 2 (c);
+  // tests/components/oneDoorOneMark.test.jsx). These two pins carry the card's launch lock
+  // with that door opened by the one helper, as FaithSection's does.
   it('CustomContentUpsell: "Upgrade to Premium" (signed-in free user)', () => {
+    DOORS_OPEN.names = ['custom-content'];
     setStore({ setPurchaseModalOpen: vi.fn() });
     render(<CustomContentUpsell existingCount={0} isAnon={false} />);
     expectLockedWithPill(screen.getByText('Upgrade to Premium', { selector: 'button' }));
@@ -114,6 +128,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
   // account is not a purchase and stays live, while the tier door is the same
   // conversion CTA every sibling renders and closes until launch.
   it('CustomContentUpsell: the anonymous tier door is locked, its Sign in is not', () => {
+    DOORS_OPEN.names = ['custom-content'];
     setStore({ setPurchaseModalOpen: vi.fn() });
     render(<CustomContentUpsell existingCount={0} isAnon />);
     expectLockedWithPill(screen.getByText('See Cartographer', { selector: 'button' }));
@@ -252,7 +267,9 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
     });
     render(<FaithSection settlement={{ config: {} }} />);
     expect(screen.getByTestId('faith-teaser')).toBeTruthy();
-    expectLockedWithPill(screen.getByText(/^Awaken the pantheon/, { selector: 'button' }));
+    // RE-AIMED BY FORM (LOOK WORLD B 1, 2026-12-15): the panel is in the kit, and its CTA is the kit's verb, which says
+    // "Available at launch" in words beside it as its description (Devices.jsx :: Verb `note`) rather than wearing the pill.
+    expectLockedVerbWithNote(screen.getByRole('button', { name: /^Awaken the pantheon/ }));
   });
 
   it('GalleryDetail: the non-premium "Import (premium)" step is locked, the premium Import is not', () => {

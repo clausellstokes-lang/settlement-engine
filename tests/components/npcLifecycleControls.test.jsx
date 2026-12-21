@@ -67,6 +67,17 @@ beforeEach(() => {
   };
 });
 
+/**
+ * Open every person's card whose name matches (TABS SWITCH A 1, FORM, T-19 point 2 (c)): the rebuilt card is the kit's fold,
+ * opened by its summary, where the old card was a button.
+ * @param {RegExp} name
+ */
+function openCards(name) {
+  const cards = [...document.querySelectorAll('.lk-people-person')].filter((el) => name.test(el.querySelector('.lk-entry__name')?.textContent || ''));
+  expect(cards.length, `a card for ${name}`).toBeGreaterThan(0);
+  for (const card of cards) fireEvent.click(card.querySelector('summary'));
+}
+
 describe('NPC lifecycle actions', () => {
   test('hostage decisions remain available outside edit mode and queue a reviewable edit', () => {
     const npc = {
@@ -208,7 +219,7 @@ describe('NPC facet presentation', () => {
         canAuthorNpc
       />,
     );
-    fireEvent.click(screen.getByRole('button', { name: /Mara/i }));
+    openCards(/Mara/i);
 
     expect(screen.getByText(/Harbourmistress · Military archetype/)).toBeTruthy();
     expect(screen.getAllByText(/Restore order/).length).toBeGreaterThan(0);
@@ -234,7 +245,7 @@ describe('NPC facet presentation', () => {
         canAuthorNpc
       />,
     );
-    fireEvent.click(screen.getByRole('button', { name: /Mara/i }));
+    openCards(/Mara/i);
     fireEvent.click(screen.getByRole('button', { name: /inspect person/i }));
 
     expect(mocks.focusEntity).toHaveBeenCalledWith('npc-1');
@@ -268,7 +279,7 @@ describe('NPC facet presentation', () => {
         canAuthorNpc
       />,
     );
-    fireEvent.click(screen.getByRole('button', { name: /Mara/i }));
+    openCards(/Mara/i);
     fireEvent.click(screen.getByRole('button', { name: 'Secret for Mara' }));
     const editor = screen.getByRole('textbox', { name: 'Secret for Mara' });
     fireEvent.change(editor, { target: { value: 'She controls both ferries.' } });
@@ -313,9 +324,7 @@ describe('NPC facet presentation', () => {
         canAuthorNpc
       />,
     );
-    for (const card of screen.getAllByRole('button', { name: /Mara/i })) {
-      fireEvent.click(card);
-    }
+    openCards(/Mara/i);
 
     const secrets = screen.getAllByLabelText('Secret for Mara');
     expect(secrets).toHaveLength(2);

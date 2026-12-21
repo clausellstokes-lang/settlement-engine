@@ -62,7 +62,8 @@ import { highQuarrelPairsOf } from '../../src/components/new/tabs/power/PowerStr
 import { dmPowerViewOf } from '../../src/domain/people/patronage.js';
 import { orderByName } from '../../src/design/organic/lookOrder.js';
 import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
-import PowerRegister from '../../src/components/organic/proving/PowerRegister.jsx';
+import PowerRegister from '../../src/components/new/tabs/PowerTab.jsx'; // the register is the Power tab since TABS SWITCH F 1
+import { rosterShownOf, ladderShownOf, panelShownOf } from '../../src/components/new/tabs/powerView.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../src/components/dossier/useNavigateToEntity.js';
 import {
@@ -642,89 +643,8 @@ const NOT_RUN = [
   { what: 'a narrative note', why: 'the host hands null on every face (OutputContainer :: case \'power\'), as for Services' },
 ];
 
-describe('THE PATTERN\'S GUARD on the two fixture towns and the hand-built cases: every state of the table, every arm', () => {
-  const now = {}; const held = {};
-  beforeAll(async () => {
-    await ready();
-    for (const t of FIXTURE_TOWNS) now[t.seed] = await tableOf(born(t.settType, t.seed));
-    for (const [kind, { town, build, holds }] of Object.entries(HAND_BUILT)) {
-      const T = town();
-      build(T);
-      held[kind] = holds(T);
-      now[`hand-built: ${kind}`] = await tableOf(T);
-    }
-  }, 2400000);
-  test('every pending item and every named line names what, why and what it waits on', () => {
-    for (const p of PENDING) for (const k of ['what', 'why', 'waits']) expect(String(p[k]).length, `${p.what}: ${k}`).toBeGreaterThan(10);
-    for (const n of [...FIGURE_LINES.map((x) => ({ what: x.what, why: x.ruling })), ...NOT_RUN]) for (const k of ['what', 'why']) expect(String(n[k]).length, `${n.what}: ${k}`).toBeGreaterThan(10);
-  });
-  test('every state the module names is run on each town, and each page holds every arm', () => {
-    expect(Object.entries(held).filter(([, ok]) => !ok).map(([k]) => k), 'NON-VACUITY: each hand-built town carries its kind').toEqual([]);
-    for (const [at, res] of Object.entries(now)) {
-      const states = new Set(Object.keys(res).map((k) => k.split(' / ')[0]));
-      expect([...states], at).toEqual(FACE_STATES.map((s) => s.name));
-    }
-    // NON-VACUITY: the city's owner page prints its seat and its roster, its web, its score and its bar; a players' page
-    // reads its attributes; the ladder's town prints its rungs and its churn
-    const owner = now['look-city']['the owner\'s page / the owner\'s own dossier'];
-    expect(owner.seat).toBeGreaterThan(1);
-    expect(owner.roster).toBeGreaterThan(3);
-    expect(owner.kinds).toBeGreaterThan(1);
-    expect(owner.unprinted.score).toBe(1);
-    expect(owner.unprinted.bar).toBeGreaterThan(3);
-    expect(owner.unprinted.glyphs).toBeGreaterThan(3);
-    expect(now['look-city']['players at rest, stamped / link'].attributes).toBeGreaterThan(100);
-    const ladder = now['hand-built: a ladder']['the owner\'s page / the owner\'s own dossier'];
-    expect(ladder.rungs).toBeGreaterThan(1);
-    expect(ladder.unprinted.standing).toBe(ladder.rungs);
-    expect(ladder.unprinted.churn).toBe(1);
-    expect(Object.entries(now).flatMap(([at, res]) => faultsOf(res, at))).toEqual([]);
-  });
-});
-
-describe.each(CORPUS_SIZES)('THE PATTERN\'S GUARD on the corpus: the table\'s %s births, every state of the table', (size) => {
-  const now = {};
-  beforeAll(async () => {
-    await ready();
-    for (let i = 0; i < TABLE_BIRTHS; i++) now[`power-${size}-${i}`] = await tableOf(born(size, `power-${size}-${i}`));
-  }, 2400000);
-  test('no fault on any page of the table', () => {
-    expect(Object.keys(now)).toHaveLength(TABLE_BIRTHS);
-    if (size === 'hamlet') expect(born('hamlet', 'power-hamlet-2').powerStructure.factions.some((f) => f.legitimacyCrisis), 'NON-VACUITY: a power in a legitimacy crisis').toBe(true);
-    expect(Object.entries(now).flatMap(([at, res]) => faultsOf(res, at))).toEqual([]);
-  });
-});
-
-// ── (j) THE TWO STATES ON ALL SIXTY ──────────────────────────────────────────────────────────────────────────────────
-async function twoStatesOf(T, state) {
-  const { project, props, voices } = STATES[state];
-  const rec = project(T);
-  const out = {};
-  for (const [side, El] of [['live', PowerTab], ['twin', PowerRegister]]) {
-    const view = await mount(page(El, rec, props), rec, voices);
-    const first = readPage(view.container, side, true, rec);
-    await openEverything(view.container, side);
-    out[side] = { first, open: readPage(view.container, side, false, rec) };
-    cleanup();
-  }
-  const players = state !== 'owner';
-  return [...wordFaults('first paint', out.live.first, out.twin.first, players), ...wordFaults('every fold open', out.live.open, out.twin.open, players)];
-}
-describe.each(CORPUS_SIZES)('(j) THE TWO STATES on the corpus: ten %s births, the owner\'s page and the players\' page at rest', (size) => {
-  const now = {};
-  beforeAll(async () => {
-    await ready();
-    for (let i = 0; i < CORPUS_PER_SIZE; i++) {
-      const seed = `power-${size}-${i}`;
-      const T = born(size, seed);
-      for (const state of Object.keys(STATES)) now[`${seed} / ${state}`] = await twoStatesOf(T, state);
-    }
-  }, 1200000);
-  test('no difference outside the pending list', () => {
-    expect(Object.keys(now)).toHaveLength(CORPUS_PER_SIZE * 2);
-    expect(Object.entries(now).flatMap(([at, f]) => f.slice(0, 4).map((x) => `${at}: ${x}`))).toEqual([]);
-  });
-});
+// THE PATTERN'S GUARD AND (j) THE TWO STATES, the arms that compared the register with the old Power tab, LEFT WITH THE OLD
+// TAB at its switch (TABS SWITCH F 1, T-19 point 2 (c)): the old tab's own tests hold the register from then on.
 
 // ── (f) THE TWINS ────────────────────────────────────────────────────────────────────────────────────────────────────
 /** dossierHouseTwins.test.jsx :: twinOf, verbatim. */
@@ -1058,5 +978,28 @@ describe('(k) THE CONTROLS\' NAMES: each fold\'s words name its power; the jump 
     expect(now['look-city / owner'].toggles, 'NON-VACUITY: the city\'s cards and rows fold').toBeGreaterThan(3);
     expect(now['look-city / owner'].jumps, 'NON-VACUITY: the city\'s powers jump').toBeGreaterThan(1);
     expect(Object.entries(now).flatMap(([at, r]) => r.misses.map((m) => `${at}: ${m}`))).toEqual([]);
+  });
+});
+
+/**
+ * (l) THE PRINTED NAME SORTS (JOIN CURES 11, unit 2; N-143 point 4 (c)): the roster and the owner's panel's fronts print each
+ * house through the door (InstitutionLink; `institutionHouseLabelShownIn`), so each sorts by the name it prints, as the
+ * houses behind a power do since JOIN CURES 10's unit 2. A town of the Arabic-inspired culture, where the door prints
+ * "Grove Circle" for the Druid Circle and "Foreign merchants' hall" for the International trade center: the stored labels
+ * and the printed names sort the two the other way round. The ladder's powers follow the roster as it stands on the page.
+ */
+describe('(l) THE PRINTED NAME SORTS: the roster, the ladder and the owner\'s fronts by the name the door prints', () => {
+  const record = { config: { culture: 'arabic' } };
+  test('the roster at equal shares, and the ladder after it, by the printed name', () => {
+    const roster = [{ name: 'Druid Circle', faction: { power: 5 } }, { name: 'International trade center', faction: { power: 5 } }];
+    const shown = rosterShownOf(roster, record);
+    expect(shown.map((x) => x.row.name)).toEqual(['International trade center', 'Druid Circle']);
+    expect(shown.map((x) => x.at)).toEqual([1, 0]);
+    const ladder = ladderShownOf([{ f: { faction: 'Druid Circle' } }, { f: { faction: 'International trade center' } }], shown);
+    expect(ladder.map((r) => r.f.faction)).toEqual(['International trade center', 'Druid Circle']);
+  });
+  test('the owner\'s fronts by the printed name of the house', () => {
+    const view = { rulingThree: [], answers: [], boosts: [], fronts: [{ house: 'Druid Circle', name: 'Ada' }, { house: 'International trade center', name: 'Bel' }] };
+    expect(panelShownOf(view, record).fronts.map((f) => f.house)).toEqual(['International trade center', 'Druid Circle']);
   });
 });

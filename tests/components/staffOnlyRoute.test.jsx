@@ -65,7 +65,8 @@ describe('the staff-only refusal', () => {
     // which left the visitor no way onward. One link to Create now ends the notice
     // (tests/ui/staffRefusalOnwardContract.test.jsx); it sells nothing, which the
     // words loop below still holds.
-    expect(screen.queryAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/create']);
+    // RE-AIMED (CURES AFTER 7): STRICT L 1 unit (F): the Forge page's address is /forge (/create its alias)
+    expect(screen.queryAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/forge']);
     const words = screen.getByRole('alert').textContent.toLowerCase();
     for (const sell of ['upgrade', 'pricing', 'subscribe', 'cartographer', '$']) {
       // anchored: `words` is the rendered alert's own text (getByRole('alert') above throws when absent).

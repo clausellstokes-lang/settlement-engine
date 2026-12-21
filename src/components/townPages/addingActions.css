@@ -1,0 +1,8 @@
+/* townPages/addingActions.css: AT A PHONE'S WIDTH NO ADDING ACTION IS DRAWN (TOWN SECOND 2, R1 (d); the owner's order of about
+   05:19 UTC on 2026-12-20: at a phone's width a town is read, not changed). The bookmark's adding actions carry the hook
+   `data-town-add` (organic/DossierRail.jsx, handed by AddMark.jsx `addingActOf`); at 600 px and under their lines are not drawn,
+   in the box and in the docked row's menu alike. What is drawn changes; what is allowed does not. A sheet of this lane's own, so
+   that the bookmark's sheet keeps its one width. */
+@media (max-width: 600px) {
+  .lk-dr__act:has([data-town-add]) { display: none; }
+}

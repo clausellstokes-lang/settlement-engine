@@ -33,6 +33,7 @@ vi.mock('../../src/lib/launchGate.js', () => ({
   purchasesOpen: () => gate.open,
   PURCHASES_CLOSED_CODE: 'purchases_not_open',
   purchasesClosedError: () => new Error('closed'),
+  launchControlsShown: () => true, // the launch-locked controls drawn (the owner's word of 2026-12-18)
 }));
 vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true, supabase: null }));
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
@@ -85,25 +86,25 @@ const CONTROLS = {
     render(<table><tbody><SettlementCard s={save} allModifiers={new Map()} onView={() => {}} deleteId={null} setDeleteId={() => {}} deleteConfirmed={() => {}} campaigns={[]} addToCampaign={() => {}} removeFromCampaign={() => {}} currentCampaignId={null} regionalCounts={{}} onReactivate={() => {}} canReactivate reactivatingId={null} onCanonize={() => {}} nameFor={String} onCreateCampaign={() => {}} onNavigate={() => {}} canManageCampaigns /></tbody></table>);
     return { control: screen.getByRole('button', { name: /^Export PDF/ }), label: 'Export PDF', fired: () => track.mock.calls.length };
   },
-  'BulkActionBar :: Export JSON': () => {
+  'BulkActionBar :: Export': () => {
     const exportBulk = vi.fn();
     render(<BulkActionBar bulk={{ selectedIds: new Set(['a']), exportBulk, addToCampaignBulk: vi.fn(), canonizeBulk: vi.fn(), setDeleteConfirm: vi.fn(), clear: vi.fn(), confirmDelete: vi.fn(), deleteConfirm: false, exportError: null }} campaigns={[]} canManageCampaigns={false} />);
-    return { control: screen.getByRole('button', { name: /^Export JSON/ }), label: 'Export JSON', fired: () => exportBulk.mock.calls.length };
+    return { control: screen.getByRole('button', { name: /^Export$/ }), label: 'Export', fired: () => exportBulk.mock.calls.length };
   },
-  ...Object.fromEntries(['World Book', 'Player Book', 'Campaign PDF'].map((name) => [`CampaignFolder :: ${name}`, () => {
+  ...Object.fromEntries(['World book', 'Player book', 'Campaign PDF'].map((name) => [`CampaignFolder :: ${name}`, () => {
     render(<CampaignFolder campaign={{ id: 'c1', name: 'Realm', collapsed: true }} settlements={[{ id: 's1', name: 'A', settlement: SETTLEMENT }]} canManageCampaigns toggleCollapsed={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: /Books and export/ }));
     return { control: screen.getByRole('menuitem', { name: new RegExp(`^${name}`) }), label: name, fired: () => track.mock.calls.length };
   }])),
-  'SettlementDetailActions :: Export Dossier': () => {
+  'SettlementDetailActions :: Export dossier': () => {
     const onOpenExportSheet = vi.fn();
     render(<SettlementDetailActions settlement={SETTLEMENT} saveId="s1" canEdit editMode toggleEditMode={() => {}} exportAllowed exporting={false} onOpenExportSheet={onOpenExportSheet} />);
-    return { control: screen.getByRole('button', { name: /^Export Dossier/ }), label: 'Export Dossier', fired: () => onOpenExportSheet.mock.calls.length };
+    return { control: screen.getByRole('button', { name: /^Export dossier/ }), label: 'Export dossier', fired: () => onOpenExportSheet.mock.calls.length };
   },
   'NextActionRail :: Export rung': () => {
     const onExport = vi.fn();
     render(<NextActionRail settlement={SETTLEMENT} save={{ id: 's1' }} handlers={{ onExport }} canEdit />);
-    return { control: screen.getByRole('button', { name: /^Export Dossier/ }), label: 'Export Dossier', fired: () => onExport.mock.calls.length };
+    return { control: screen.getByRole('button', { name: /^Export dossier/ }), label: 'Export dossier', fired: () => onExport.mock.calls.length };
   },
   'ExportDraftButton :: Export PDF': () => {
     render(<ExportDraftButton />);

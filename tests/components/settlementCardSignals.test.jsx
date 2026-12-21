@@ -14,6 +14,7 @@ import { render, screen, cleanup, fireEvent, within } from '@testing-library/rea
 import { SettlementCard } from '../../src/components/settlements/SettlementCard.jsx';
 import { useStore } from '../../src/store/index.js';
 import { preloadCampaignRuntimeForStore } from '../../src/store/campaignRuntimeBridge.js';
+vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), launchControlsShown: () => true })); // the launch-locked controls drawn (the owner's word of 2026-12-18; CURES AFTER 17, (33))
 
 // SettlementCard reads campaign actions (getSettlementDeletionBlock,
 // getCampaignMutationBlock, getCampaignMembershipBlock) DURING RENDER. Since the
@@ -153,7 +154,7 @@ describe('SettlementCard — AUDIT-2.2 frozen-card read-only export', () => {
 describe('SettlementCard — the menu offers no Advance Time (owner, 2026-11-10)', () => {
   it('standalone card: the menu keeps Add-to-campaign and offers no advance', () => {
     render(<SettlementCard s={peacefulSave} {...baseProps} currentCampaignId={null} campaigns={[{ id: 'c1', name: 'Camp One' }]} />);
-    fireEvent.click(screen.getByLabelText('More actions'));
+    fireEvent.click(screen.getByLabelText(/^Actions for /));
     expect(screen.getByText('Add to Camp One')).toBeTruthy();
     expect(screen.queryByText('Advance Time')).toBeNull();
     expect(screen.queryByText(/advance its world/i)).toBeNull();
@@ -161,7 +162,7 @@ describe('SettlementCard — the menu offers no Advance Time (owner, 2026-11-10)
 
   it('campaign card: the menu keeps Remove-from-campaign and offers no advance', () => {
     render(<SettlementCard s={peacefulSave} {...baseProps} currentCampaignId="camp-1" />);
-    fireEvent.click(screen.getByLabelText('More actions'));
+    fireEvent.click(screen.getByLabelText(/^Actions for /));
     expect(screen.getByText('Remove from campaign')).toBeTruthy();
     expect(screen.queryByText('Advance Time')).toBeNull();
   });

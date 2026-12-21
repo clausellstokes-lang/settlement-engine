@@ -1,0 +1,19 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicTraditions.css: THE TRADITIONS TAB'S OWN CLASSES (LOOK WORLD A 2, 2026-12-15):
+   src/components/new/tabs/TraditionsTab.jsx, beside the devices' sheet (organicDevices.css).
+   New selectors only, every one under the prefix .lk-traditions-; the five sizes of writing
+   only (--lk-t1..t5); no colour of its own. Not eager: the tab's own lazy chunk imports it.
+   The forms are the History tab's (organicHistory.css): entries under the page's first line.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* The page's one framing line and its empty state: reading lines held to the measure. */
+.lk-traditions-page .lk-traditions-intro { font-size: var(--lk-t3); line-height: 1.6; color: var(--_ink-body); margin: 0 0 0.6rem; max-width: var(--lk-measure); }
+.lk-traditions-page .lk-traditions-empty { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-body); margin: 0.4rem 0; }
+
+/* The first entry under the framing line carries no hairline (the line is the head). */
+.lk-traditions-page .lk-traditions-list > .lk-entry:first-child { border-top: 0; padding-top: 0.2rem; }
+
+/* A rite's calendar line: a detail line under its name; its provenance one size smaller, italic. */
+.lk-traditions-rite .lk-traditions-when { font-size: var(--lk-t4); color: var(--_ink-secondary); }
+.lk-traditions-rite .lk-entry__desc > * + * { margin-top: 0.3rem; }
+.lk-traditions-rite .lk-traditions-provenance { font-size: var(--lk-t4); color: var(--_ink-secondary); }

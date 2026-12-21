@@ -20,18 +20,19 @@
  */
 
 import { useState } from 'react';
-import { sans, FS, SP, R, swatch, BORDER, PARCH, INK, MUTED, BODY } from '../theme.js';
+import { sans, FS, SP, BORDER, PARCH, INK, MUTED, BODY, swatch } from '../theme.js';
 import { isCanonSave, savePhase } from '../../domain/campaign/canon.js';
 import { isPhantomSave } from '../../domain/edit/phantoms.js';
 import { settlementSignals, needsAttention, healthPip } from '../settlements/livingWorldSignals.js';
 import { isDestroyedRow } from '../map/heraldRegister.js';
 import Button from '../primitives/Button.jsx';
-import IconButton from '../primitives/IconButton.jsx';
 import Segmented from '../primitives/Segmented.jsx';
 import BottomSheet from '../primitives/BottomSheet.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+// The search field draws no clear mark of the browser's own: the word "Clear" alone clears (LOOK SITE 3).
+import '../../styles/libraryToolbar.css';
 
 /**
  * THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (d)): a filter that can match
@@ -190,11 +191,24 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
   return out;
 }
 
+/**
+ * The Library search's temporary text (FIXES 8, (L)): "Search your", the count as it is printed, and ONE example, the name of the first
+ * row the list prints (the field finds it by its own rule: a row's name). The face that also searches people and powers says so after the
+ * count. With none saved the field says only what it searches, and no example.
+ * @param {{ totalCount: number, example?: string, withPeople?: boolean }} p
+ */
+export function libraryFieldWords({ totalCount, example = '', withPeople = false }) {
+  if (!totalCount) return 'Search your Library';
+  const words = `Search your ${totalCount} settlement${totalCount === 1 ? '' : 's'}${withPeople ? ', NPCs and powers' : ''}`;
+  return example ? `${words}, e.g. ${example}` : words;
+}
+
 export default function LibraryToolbar({
   query, setQuery,
   sort, setSort,
   filters, setFilters,
   totalCount,
+  example = '',
   visibleCount,
   selectMode = false,
   onToggleSelectMode,
@@ -218,6 +232,14 @@ export default function LibraryToolbar({
   // canonOnly/draftOnly are surfaced on the front-line All|Drafts|Canon segment,
   // so they no longer count toward the disclosure's hidden-filter badge.
   const withheld = withheldFilterKeys();
+  // THE SEARCH'S LABEL (STRICT F 1, rows 34 to 37; T-49 point 3 (g)): a visible label that stays when the field is typed
+  // in, in the kit's small capitals; it is the field's spoken name. The placeholder keeps the count, the minimal face's only
+  // statement of it (U23, U50), and its face's reach.
+  const searchLabelId = mobile ? 'library-search-label-mobile' : 'library-search-label';
+  const searchLabel = (
+    // THE FLOORS (FIXES 1, row i-25; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the label's ink to the house's #6B5340, ink only.
+    <span id={searchLabelId} style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: swatch['#6B5340'], textTransform: 'uppercase', letterSpacing: '0.06em', flexBasis: '100%' }}>Search</span>
+  );
   const activeFilterCount = Object.entries(filters || {})
     .filter(([k, v]) => k !== 'canonOnly' && k !== 'draftOnly' && !withheld.has(k) && !!v).length;
 
@@ -227,10 +249,10 @@ export default function LibraryToolbar({
   const phaseSegment = (
     <Segmented
       size="sm"
-      ariaLabel="Filter settlements by phase"
+      ariaLabel="Filter by status"
       options={[
         { id: 'all', label: 'All' },
-        { id: 'drafts', label: 'Drafts' },
+        { id: 'drafts', label: 'Saved' },
         { id: 'canon', label: 'Canon' },
       ]}
       value={phaseValue}
@@ -243,13 +265,13 @@ export default function LibraryToolbar({
   // chip can never drift between the two surfaces.
   const secondaryFilters = (
     <>
-      <Button size="sm" variant={filters?.hasPendingEdits ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasPendingEdits} onClick={() => toggleFilter('hasPendingEdits')} title="Show settlements edited since they were canonized.">Pending edits</Button>
+      <Button size="sm" variant={filters?.hasPendingEdits ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasPendingEdits} onClick={() => toggleFilter('hasPendingEdits')}>Pending edits</Button>
       {/* Structure */}
-      <Button size="sm" variant={filters?.hasNeighbours ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasNeighbours} onClick={() => toggleFilter('hasNeighbours')} title="Show settlements linked to a neighbour.">Has neighbours</Button>
+      <Button size="sm" variant={filters?.hasNeighbours ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasNeighbours} onClick={() => toggleFilter('hasNeighbours')}>Has neighbours</Button>
       {/* Living world */}
       {!withheld.has('atWar') && <Button size="sm" variant={filters?.atWar ? 'danger' : 'secondary'} aria-pressed={!!filters?.atWar} onClick={() => toggleFilter('atWar')} title="Show settlements under siege or besieging a neighbour.">At war</Button>}
       {!withheld.has('hasDeity') && <Button size="sm" variant={filters?.hasDeity ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasDeity} onClick={() => toggleFilter('hasDeity')} title="Show settlements with a patron deity.">Has deity</Button>}
-      <Button size="sm" variant={filters?.inCrisis ? 'danger' : 'secondary'} aria-pressed={!!filters?.inCrisis} onClick={() => toggleFilter('inCrisis')} title="Show settlements in a vulnerable or critical health band.">In crisis</Button>
+      <Button size="sm" variant={filters?.inCrisis ? 'danger' : 'secondary'} aria-pressed={!!filters?.inCrisis} onClick={() => toggleFilter('inCrisis')}>In crisis</Button>
 
       {/* The in-Filters Campaign selector was removed (legibility wave, 2026-07-22):
           campaign folders already slice the list, so it was a second door to the
@@ -261,6 +283,10 @@ export default function LibraryToolbar({
     </>
   );
 
+  // THE SEARCH FIELD STANDS ON THE PAPER'S TOKEN (LOOK SITE 3; the chair's T-43 point 6 (a)), as the sign-in's own
+  // fields do, on all three faces below; its hairline is kept. THE SORT BOX BESIDE IT takes the same ground on its two
+  // faces (LOOK SITE 4; the chair's T-46 point 6 (b)).
+
   // ── Minimal face ──────────────────────────────────────────────────────────
   // Below 5 saves the full six-control face is overkill for finding one town, so
   // the parent renders Search alone (minimal). Sort / phase / Filters / Select
@@ -270,25 +296,27 @@ export default function LibraryToolbar({
   if (minimal) {
     return (
       <div style={{
-        padding: SP.sm, background: PARCH,
-        display: 'flex', alignItems: 'center', gap: SP.xs,
+        padding: `${SP.sm}px 0`,
+        display: 'flex', alignItems: 'center', gap: SP.xs, flexWrap: 'wrap',
         fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
       }}>
-        <div style={{
+        {searchLabel}
+        <div className="lib-search" style={{
           flex: 1, minWidth: 0, minHeight: 44, boxSizing: 'border-box',
-          display: 'flex', alignItems: 'center', gap: SP.xs, padding: '8px',
-          background: swatch.white, border: `1px solid ${BORDER}`, borderRadius: R.sm,
+          display: 'flex', alignItems: 'center', gap: SP.xs, padding: '8px 2px',
+          borderBottom: `1px solid ${BORDER}`,
         }}>
           <input
             type="search"
+            className="sf-library-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search settlements, NPCs, and powers"
-            placeholder={`Search ${totalCount} settlement${totalCount === 1 ? '' : 's'}…`}
+            aria-labelledby={searchLabelId}
+            placeholder={libraryFieldWords({ totalCount, example })}
             style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontFamily: sans, fontSize: FS.sm, color: INK }}
           />
           {query && (
-            <IconButton glyph="×" label="Clear search" tone="ghost" size="sm" onClick={() => setQuery('')} />
+            <Button variant="ghost" size="sm" aria-label="Clear search" onClick={() => setQuery('')}>Clear</Button>
           )}
         </div>
       </div>
@@ -306,31 +334,29 @@ export default function LibraryToolbar({
   if (isMobile) {
     return (
       <div style={{
-        padding: SP.sm,
-        background: PARCH,
-        borderRadius: R.sm,
+        padding: `${SP.sm}px 0`,
         display: 'flex', flexDirection: 'column', gap: SP.sm,
         fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
       }}>
         {/* Search — full width on its own line so the input isn't squeezed. */}
-        <div style={{
+        {searchLabel}
+        <div className="lib-search" style={{
           minHeight: 44, boxSizing: 'border-box',
           display: 'flex', alignItems: 'center', gap: SP.xs,
-          padding: '8px',
-          background: swatch.white,
-          border: `1px solid ${BORDER}`,
-          borderRadius: R.sm,
+          padding: '8px 2px',
+          borderBottom: `1px solid ${BORDER}`,
         }}>
           <input
             type="search"
+            className="sf-library-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search settlements, NPCs, and powers"
-            placeholder={`Search ${totalCount} settlement${totalCount === 1 ? '' : 's'}…`}
+            aria-labelledby={searchLabelId}
+            placeholder={libraryFieldWords({ totalCount, example })}
             style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontFamily: sans, fontSize: FS.sm, color: INK }}
           />
           {query && (
-            <IconButton glyph="×" label="Clear search" tone="ghost" size="sm" onClick={() => setQuery('')} />
+            <Button variant="ghost" size="sm" aria-label="Clear search" onClick={() => setQuery('')}>Clear</Button>
           )}
         </div>
 
@@ -341,9 +367,8 @@ export default function LibraryToolbar({
             display: 'inline-flex', alignItems: 'center', gap: SP.xs,
             minHeight: 44, boxSizing: 'border-box',
             padding: '8px',
-            background: swatch.white,
+            background: PARCH,
             border: `1px solid ${BORDER}`,
-            borderRadius: R.sm,
             cursor: 'pointer',
           }}>
             <span style={{ color: MUTED, fontWeight: 700 }}>Sort:</span>
@@ -364,14 +389,14 @@ export default function LibraryToolbar({
               secondary filters; the phase lens is shown but not counted (matches
               the desktop badge rule). */}
           <BottomSheet
-            title="Filter settlements"
+            title="Filters"
             triggerLabel="Filters"
             count={activeFilterCount}
             triggerVariant={activeFilterCount > 0 ? 'gold' : 'secondary'}
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md, fontFamily: sans, fontSize: FS.sm, color: INK }}>
               <div>
-                <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: MUTED, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: SP.xs }}>Phase</div>
+                <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: MUTED, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: SP.xs }}>Status</div>
                 {phaseSegment}
               </div>
               <div
@@ -413,27 +438,25 @@ export default function LibraryToolbar({
       // Tint-only strip (no perimeter border) — matches the demoted, borderless
       // SaveQuotaMeter so the framing band recedes under blur and the town cards
       // below survive as the focal layer. The inner inputs carry their own borders.
-      padding: SP.sm,
-      background: PARCH,
-      borderRadius: R.sm,
+      padding: `${SP.sm}px 0`,
       display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap',
       fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
     }}>
       {/* Search */}
-      <div style={{
+      {searchLabel}
+      <div className="lib-search" style={{
         flex: 1, minWidth: 180, minHeight: 44, boxSizing: 'border-box',
         display: 'flex', alignItems: 'center', gap: SP.xs,
-        padding: '8px',
-        background: swatch.white,
-        border: `1px solid ${BORDER}`,
-        borderRadius: R.sm,
+        padding: '8px 2px',
+        borderBottom: `1px solid ${BORDER}`,
       }}>
         <input
           type="search"
+          className="sf-library-search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          aria-label="Search settlements, NPCs, and powers"
-          placeholder={`Search ${totalCount} settlement${totalCount === 1 ? '' : 's'}, NPCs and powers…`}
+          aria-labelledby={searchLabelId}
+          placeholder={libraryFieldWords({ totalCount, example, withPeople: true })}
           style={{
             flex: 1, border: 'none', outline: 'none',
             background: 'transparent', fontFamily: sans,
@@ -441,13 +464,7 @@ export default function LibraryToolbar({
           }}
         />
         {query && (
-          <IconButton
-            glyph="×"
-            label="Clear search"
-            tone="ghost"
-            size="sm"
-            onClick={() => setQuery('')}
-          />
+          <Button variant="ghost" size="sm" aria-label="Clear search" onClick={() => setQuery('')}>Clear</Button>
         )}
       </div>
 
@@ -456,9 +473,8 @@ export default function LibraryToolbar({
         display: 'inline-flex', alignItems: 'center', gap: SP.xs,
         minHeight: 44, boxSizing: 'border-box',
         padding: '8px',
-        background: swatch.white,
+        background: PARCH,
         border: `1px solid ${BORDER}`,
-        borderRadius: R.sm,
         cursor: 'pointer',
       }}>
         <span style={{ color: MUTED, fontWeight: 700 }}>Sort:</span>
@@ -485,10 +501,10 @@ export default function LibraryToolbar({
           disclosure below. */}
       <Segmented
         size="sm"
-        ariaLabel="Filter settlements by phase"
+        ariaLabel="Filter by status"
         options={[
           { id: 'all', label: 'All' },
-          { id: 'drafts', label: 'Drafts' },
+          { id: 'drafts', label: 'Saved' },
           { id: 'canon', label: 'Canon' },
         ]}
         value={phaseValue}
@@ -505,7 +521,7 @@ export default function LibraryToolbar({
         aria-controls="library-filter-panel"
         onClick={() => setFiltersOpen(o => !o)}
       >
-        Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''} {filtersOpen ? '▴' : '▾'}
+        Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''} {filtersOpen ? '▾' : '▴'}
       </Button>
 
       {/* Select (bulk multi-select) toggle */}

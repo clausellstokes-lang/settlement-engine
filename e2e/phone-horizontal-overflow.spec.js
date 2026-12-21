@@ -67,6 +67,13 @@
 import { expect, test } from '@playwright/test';
 import { staticUrls } from '../scripts/generate-sitemap.mjs';
 import { BOTTOM_NAV_ATTR } from '../src/lib/chromeInsets.js';
+import { ABOUT_UNITS } from '../src/lib/aboutMapping.js';
+import { surveyorButtonShownInBuild } from './support/launchControls.js';
+
+// THE OWNER (2026-12-19): "Hide the ask the surveyor button for now" (src/lib/launchGate.js surveyorButtonShown). The
+// Surveyor's cases below run their old bodies, letter for letter, where the build shows the tab; where it hides it, the one
+// case at the file's end holds that no tab is drawn. The branch is read from the build's own settings.
+const SURVEYOR_SHOWN = surveyorButtonShownInBuild();
 
 /** The narrowest common phone. Narrower than the 391px the walk used, deliberately. */
 test.use({ viewport: { width: 375, height: 812 } });
@@ -177,8 +184,9 @@ test.describe('phone layout — no horizontal overflow at 375px', () => {
     expect(ROUTES.length, 'the public route enumeration is empty — has ROUTES or the '
       + 'sitemap generator moved?').toBeGreaterThanOrEqual(8);
     expect(ROUTES, 'the landing page is not in the sweep').toContain('/');
+    // RE-AIMED (CURES BROWSER 1): Create's page is /forge since STRICT L 1 unit (F) (the owner's word of 2026-12-16).
     expect(ROUTES, 'the Create page — where the overflow was found — is not in the sweep')
-      .toContain('/create');
+      .toContain('/forge');
   });
 
   for (const route of ROUTES) {
@@ -404,7 +412,7 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     // this arm exists for is not on it yet. The page's own <h1> is waited for first so the
     // skeleton's absence cannot be read off a document the panel has not mounted into.
     await expect(page.getByRole('heading', { name: 'Library', exact: true })).toBeVisible();
-    await expect(page.getByRole('status', { name: 'Loading saves' })).toHaveCount(0);
+    await expect(page.getByRole('status', { name: 'Loading saved settlements' })).toHaveCount(0);
     const m = await unreachable(page);
     expect(m.barFound, 'the bottom bar carries no hook, so this measurement means nothing').toBe(true);
     expect(m.reachedEnd, reachEndReport('/settlements', m)).toBe(true);
@@ -481,6 +489,10 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     const clean = await unreachable(page);
     expect(clean.reachedEnd, reachEndReport('/', clean)).toBe(true);
     expect(clean.under, 'presence control: the landing is clean before the plant').toEqual([]);
+    expect(await page.evaluate((attr) => {
+      const a = document.querySelector(`[${attr}] [aria-label="Scroll to top"]`);
+      return !!a && getComputedStyle(a).visibility === 'hidden';
+    }, BOTTOM_NAV_ATTR), 'presence control: at the landing\'s own end the bar\'s "Scroll to top" seat stands hidden').toBe(true);
 
     const cleanHeight = clean.reachHeight;
     // A SEPARATE TASK from the plant below, so the scroll event this queues is dispatched
@@ -525,6 +537,11 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     });
 
     const planted = await unreachable(page);
+    // the bar's own "Scroll to top" seat, hidden at the landing's own end and shown at the grown page's end (below)
+    const arrowShown = await page.evaluate((attr) => {
+      const a = document.querySelector(`[${attr}] [aria-label="Scroll to top"]`);
+      return !!a && getComputedStyle(a).visibility === 'visible';
+    }, BOTTOM_NAV_ATTR);
     expect(planted.reachedEnd, reachEndReport('/ (with a late-growing block planted)', planted))
       .toBe(true);
     expect(
@@ -540,15 +557,582 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     expect(planted.under[0].name).toBe('PLANTED under the bar, after the growth');
     expect(planted.under[0].past, 'the plant sits under the bar by the bar\'s own height')
       .toBe(planted.barHeight);
+    // RE-AIMED (CURES BROWSER 1): on a phone the "Scroll to top" arrow is the bottom bar's last seat (CURES LOOK 1, unit (22)
+    // item 1, the chair's order of 01:18 UTC on 2026-12-16), so it is no longer one of the page's own controls; its arrival
+    // at the grown page's end is read from the bar's seat instead, which App.jsx shows at `y > 400`.
     expect(
       planted.pageControls,
-      'the page\'s own controls should be the clean landing plus the two plants plus exactly '
-      + 'one more. The third is the product\'s own "Scroll to top" affordance: App.jsx shows '
-      + 'it at `y > 400`, and the landing\'s own end is 281px, so it is absent from the clean '
-      + 'measurement and present once the plant has grown the page past three thousand. Its '
-      + 'arrival is itself evidence that the loop came to rest at the GROWN page\'s end and '
-      + 'not at the landing\'s own. A count of +2 here means the growth never happened; '
+      'the page\'s own controls should be the clean landing plus the two plants, and no more: '
       + 'anything larger means the page gained a control this control does not know about.',
-    ).toBe(clean.pageControls + 3);
+    ).toBe(clean.pageControls + 2);
+    expect(
+      arrowShown,
+      'the bar\'s "Scroll to top" seat shows at `y > 400` and the landing\'s own end is 281px, so it is hidden at the '
+      + 'clean measurement and shown once the plant has grown the page past three thousand. Its arrival is itself '
+      + 'evidence that the loop came to rest at the GROWN page\'s end and not at the landing\'s own.',
+    ).toBe(true);
   });
+});
+
+/**
+ * P41 (site defects E, 2026-12-08): ON A PHONE, A TAP ON THE CHAT'S SEND CONTROL REACHES
+ * THE SEND CONTROL. The Surveyor chat's composer is a sheet on the phone's bottom edge
+ * (src/styles/surveyorChat.css, .sf-door-panel--sheet), and its one send glyph is drawn
+ * only below 640 px. Measured at the base 36da4bddd: the sheet sat at `bottom: 0`, z 60,
+ * UNDER the fixed bottom bar (z 100), so a tap at the glyph's centre met the bar's Gallery
+ * seat on every route. The door renders only for a Surveyor-entitled session, so this case
+ * seeds the suite's mock session (role admin, an elevated role the door admits); the sweep
+ * above runs anonymous and never sees the chat.
+ */
+test.describe('phone layout: the Surveyor chat\'s send control takes its own tap at 390px', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  if (SURVEYOR_SHOWN) test('P41: the element at the send control\'s centre and inset corners is the send control', async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-staff-p41', email: 'staff-p41@example.test', user_metadata: {} },
+          session: { access_token: 'mock-token' },
+          tier: 'premium',
+          role: 'admin',
+          displayName: 'Staff',
+          isFounder: false,
+          needsVerification: false,
+          emailNotifications: true,
+        }));
+      } catch { /* private mode */ }
+    });
+    await page.goto('/create');
+    await settle(page, '/create');
+    await page.getByRole('button', { name: 'Ask the Surveyor', exact: true }).click();
+    const box = page.getByRole('textbox', { name: 'Ask the Surveyor about this page, or tell it what to make' });
+    await expect(box).toBeVisible();
+
+    const read = () => page.evaluate((attr) => {
+      const send = document.querySelector('.sf-door-chat-composer button[aria-label="Send"]');
+      if (!send) return { found: false };
+      const r = send.getBoundingClientRect();
+      const at = (x, y) => {
+        const el = document.elementFromPoint(x, y);
+        if (el && (el === send || send.contains(el))) return 'send';
+        const ctl = el && (el.closest('button, a, [role="button"]') || el);
+        return ctl ? `${ctl.tagName.toLowerCase()} "${(ctl.getAttribute('aria-label') || ctl.textContent || '').trim().slice(0, 30)}"` : 'nothing';
+      };
+      return {
+        found: true,
+        barFound: !!document.querySelector(`[${attr}]`),
+        hits: {
+          centre: at(r.left + r.width / 2, r.top + r.height / 2),
+          topLeft: at(r.left + 2, r.top + 2),
+          topRight: at(r.right - 2, r.top + 2),
+          bottomLeft: at(r.left + 2, r.bottom - 2),
+          bottomRight: at(r.right - 2, r.bottom - 2),
+        },
+      };
+    }, BOTTOM_NAV_ATTR);
+    const OWN = { centre: 'send', topLeft: 'send', topRight: 'send', bottomLeft: 'send', bottomRight: 'send' };
+
+    // At rest (empty; the glyph is drawn, disabled) and with text typed (the tap that sends).
+    const rest = await read();
+    expect(rest.found, 'the phone composer drew no send control').toBe(true);
+    expect(rest.barFound, `the bottom bar carries no ${BOTTOM_NAV_ATTR} hook: nothing here could cover the glyph, so the case means nothing`).toBe(true);
+    expect(rest.hits, 'at rest, another control takes a tap on the send glyph').toEqual(OWN);
+    await box.fill('Who rules here?');
+    const typed = await read();
+    expect(typed.hits, 'with text typed, another control takes a tap on the send glyph').toEqual(OWN);
+  });
+
+  /**
+   * P41b (site defects F, 2026-12-09): WITH THE KEYBOARD UP THE SHEET STANDS ON THE
+   * KEYBOARD'S EDGE, NOT THE BAR'S HEIGHT ABOVE IT. The shell writes the keyboard's lift
+   * as the inline `--sf-door-kbd-inset` on the sheet (SurveyorTextIntentShell.jsx, from
+   * visualViewport) and the sheet rule spends it as padding; P41 stood the sheet's box on
+   * the bar, and the bar lies under a keyboard, so the two added: measured at e96f83bc6,
+   * the grown log's composer row stood 62 px above a simulated keyboard where it stood 17
+   * at P41's parent. A headless browser draws no keyboard, so the lift is set here exactly
+   * as the shell sets it; the keyboard's upper edge is then `innerHeight - lift`.
+   */
+  if (SURVEYOR_SHOWN) test('P41b: with a keyboard lift the grown log stands on the keyboard\'s edge (the greater of bar and lift, not their sum)', async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-staff-p41b', email: 'staff-p41b@example.test', user_metadata: {} },
+          session: { access_token: 'mock-token' },
+          tier: 'premium',
+          role: 'admin',
+          displayName: 'Staff',
+          isFounder: false,
+          needsVerification: false,
+          emailNotifications: true,
+        }));
+      } catch { /* private mode */ }
+    });
+    await page.goto('/create');
+    await settle(page, '/create');
+    await page.getByRole('button', { name: 'Ask the Surveyor', exact: true }).click();
+    const box = page.getByRole('textbox', { name: 'Ask the Surveyor about this page, or tell it what to make' });
+    await box.fill('Who rules here?');
+    await page.locator('.sf-door-chat-composer button[aria-label="Send"]').click();
+    await expect(page.locator('.sf-door-panel--chat.sf-door-panel--sheet')).toBeVisible();
+
+    const at = (lift) => page.evaluate(({ lift, attr }) => {
+      const sheet = document.querySelector('.sf-door-panel--chat.sf-door-panel--sheet');
+      sheet.style.setProperty('--sf-door-kbd-inset', `${lift}px`);
+      const foot = sheet.querySelector('.sf-door-chat-composer').getBoundingClientRect().bottom;
+      const bar = document.querySelector(`[${attr}]`);
+      return { foot, barTop: bar ? bar.getBoundingClientRect().top : null, kbdTop: window.innerHeight - lift };
+    }, { lift, attr: BOTTOM_NAV_ATTR });
+
+    const rest = await at(0);
+    expect(rest.barTop, `the bottom bar carries no ${BOTTOM_NAV_ATTR} hook: there is no bar for the lift to add to, so the case means nothing`).not.toBeNull();
+    expect(rest.foot, 'P41: with no keyboard the composer row stands on the bar, never under it').toBeLessThanOrEqual(rest.barTop);
+    const standOff = rest.barTop - rest.foot;
+    const short = await at(30);
+    expect(short.foot, 'a lift shorter than the bar leaves the row on the bar').toBe(rest.foot);
+    for (const lift of [150, 300]) {
+      const kbd = await at(lift);
+      expect(kbd.kbdTop - kbd.foot, `at a ${lift}px keyboard the row stands as far above the keyboard as it stands above the bar with none (${standOff}px); the bar's height must not be added`).toBe(standOff);
+    }
+    await at(0);
+  });
+
+  /**
+   * P43 (site defects G, 2026-12-09): WITH THE KEYBOARD UP, THE FIRST-OPEN ROW STANDS ABOVE
+   * THE KEYBOARD'S EDGE, AS THE GROWN LOG'S DOES. The first-open composer is the same sheet
+   * (`sf-door-composer` with `sf-door-panel--sheet` on a phone), but its own `padding: 8px`
+   * came later than the sheet's lifted padding at equal specificity and won: measured at
+   * d417ad267 its row's foot stood at 790 at every lift, so 96 px under a 150 px keyboard
+   * and 246 px under a 300 px one. The lift is set here exactly as the shell sets it.
+   */
+  if (SURVEYOR_SHOWN) test('P43: with a keyboard lift the first-open composer row stands on the keyboard\'s edge (the greater of bar and lift, not their sum)', async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-staff-p43', email: 'staff-p43@example.test', user_metadata: {} },
+          session: { access_token: 'mock-token' },
+          tier: 'premium',
+          role: 'admin',
+          displayName: 'Staff',
+          isFounder: false,
+          needsVerification: false,
+          emailNotifications: true,
+        }));
+      } catch { /* private mode */ }
+    });
+    await page.goto('/create');
+    await settle(page, '/create');
+    await page.getByRole('button', { name: 'Ask the Surveyor', exact: true }).click();
+    const first = page.locator('.sf-door-panel.sf-door-composer.sf-door-panel--sheet');
+    await expect(first, 'the first open on a phone is the composer sheet, before any send').toBeVisible();
+
+    const at = (lift) => page.evaluate(({ lift, attr }) => {
+      const sheet = document.querySelector('.sf-door-panel.sf-door-composer.sf-door-panel--sheet');
+      sheet.style.setProperty('--sf-door-kbd-inset', `${lift}px`);
+      const foot = sheet.querySelector('.sf-door-chat-composer').getBoundingClientRect().bottom;
+      const bar = document.querySelector(`[${attr}]`);
+      return { foot, barTop: bar ? bar.getBoundingClientRect().top : null, kbdTop: window.innerHeight - lift };
+    }, { lift, attr: BOTTOM_NAV_ATTR });
+
+    const rest = await at(0);
+    expect(rest.barTop, `the bottom bar carries no ${BOTTOM_NAV_ATTR} hook: there is no bar for the lift to add to, so the case means nothing`).not.toBeNull();
+    expect(rest.foot, 'P41: with no keyboard the first-open row stands on the bar, never under it').toBeLessThanOrEqual(rest.barTop);
+    const standOff = rest.barTop - rest.foot;
+    const short = await at(30);
+    expect(short.foot, 'a lift shorter than the bar leaves the first-open row on the bar').toBe(rest.foot);
+    for (const lift of [150, 300]) {
+      const kbd = await at(lift);
+      expect(kbd.kbdTop - kbd.foot, `at a ${lift}px keyboard the first-open row stands as far above the keyboard as it stands above the bar with none (${standOff}px), never under it`).toBe(standOff);
+    }
+    await at(0);
+  });
+});
+
+/**
+ * P44 (site defects H, 2026-12-09): ON A PHONE, A CHAT OPENED BY TOUCH CAN BE CLOSED BY
+ * TOUCH. Measured at 45f34448d: the first-open chat (the composer sheet, before any send)
+ * drew one control, Send, and closed by Escape alone (useDialogDismiss listens to keydown,
+ * and no outside press closes it at any width), so on a phone only an attached keyboard
+ * could close it. The grown log's own close, "Close the Surveyor", is drawn there too on a
+ * phone; it runs the same close, which keeps the typed draft, as Escape does at a desk.
+ * Touch taps (hasTouch), the suite's mock session (role admin).
+ */
+test.describe('phone layout: the Surveyor chat closes by touch at 390px', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  if (SURVEYOR_SHOWN) test('P44: the chat opened by touch closes by touch, and the page beneath takes a tap again', async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-staff-p44', email: 'staff-p44@example.test', user_metadata: {} },
+          session: { access_token: 'mock-token' },
+          tier: 'premium',
+          role: 'admin',
+          displayName: 'Staff',
+          isFounder: false,
+          needsVerification: false,
+          emailNotifications: true,
+        }));
+      } catch { /* private mode */ }
+    });
+    await page.goto('/create');
+    await settle(page, '/create');
+    const tab = page.getByRole('button', { name: 'Ask the Surveyor', exact: true });
+    await tab.tap();
+    const first = page.locator('.sf-door-panel.sf-door-composer.sf-door-panel--sheet');
+    await expect(first, 'the first open on a phone is the composer sheet, before any send').toBeVisible();
+    const box = page.getByRole('textbox', { name: 'Ask the Surveyor about this page, or tell it what to make' });
+    await box.fill('half a thought');
+    const sheet = await first.boundingBox();
+
+    const close = page.getByRole('button', { name: 'Close the Surveyor', exact: true });
+    await expect(close, 'the first-open chat on a phone draws no control that closes it').toBeVisible();
+    const size = await close.boundingBox();
+    expect(Math.min(size.width, size.height), 'the close is under the 44 px touch floor').toBeGreaterThanOrEqual(44);
+    await close.tap();
+    await expect(page.getByRole('dialog', { name: 'The Surveyor' }), 'a tap on the close left the chat open').toHaveCount(0);
+
+    // The page beneath takes a tap again: where the sheet stood is the page's own ground,
+    // and the tab (inert while tucked) opens the chat again, the typed draft kept.
+    const beneath = await page.evaluate(({ x, y }) => {
+      const el = document.elementFromPoint(x, y);
+      return !!el && !el.closest('[role="dialog"], .sf-door-chat-card');
+    }, { x: sheet.x + sheet.width / 2, y: sheet.y + sheet.height / 2 });
+    expect(beneath, 'where the sheet stood, the door still takes the tap').toBe(true);
+    await tab.tap();
+    await expect(first, 'the tab, tapped after the close, did not open the chat again').toBeVisible();
+    await expect(box, 'the close lost the typed draft (a desk\'s Escape keeps it)').toHaveValue('half a thought');
+  });
+});
+
+/**
+ * P42 (site defects H, 2026-12-09): ON A PHONE THE SURVEYOR'S TAB SHOWS WHAT IT IS. Its
+ * only child is its label, "Ask the Surveyor", a flag shown on hover or keyboard focus (the
+ * C13 ruling, for the desk); a phone has no hover, so measured at 45f34448d the tab was an
+ * empty pale box at every route, its words never shown, and at rest it lay over the corners
+ * of two cards of /about/guide at 390x844. On a phone (useIsMobile, below 640 px) the label
+ * now sits inside the tab, the tab rests where it covers no page control at rest, and while
+ * the first-open chat tucks it (inert, a tap passes through) it is not drawn.
+ */
+test.describe('phone layout: the Surveyor tab shows its own words at 390px', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  if (SURVEYOR_SHOWN) test('P42: at rest the tab shows its label inside itself, tucked it is not drawn, and it covers no card of the guide', async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-staff-p42', email: 'staff-p42@example.test', user_metadata: {} },
+          session: { access_token: 'mock-token' },
+          tier: 'premium',
+          role: 'admin',
+          displayName: 'Staff',
+          isFounder: false,
+          needsVerification: false,
+          emailNotifications: true,
+        }));
+      } catch { /* private mode */ }
+    });
+    const readTab = () => page.evaluate(() => {
+      const tab = document.querySelector('button.sf-door-tab');
+      if (!tab) return null;
+      const label = tab.querySelector('.sf-door-label');
+      const t = tab.getBoundingClientRect();
+      const l = label.getBoundingClientRect();
+      const at = document.elementFromPoint(t.left + t.width / 2, t.top + t.height / 2);
+      return {
+        drawn: getComputedStyle(tab).visibility !== 'hidden' && getComputedStyle(tab).opacity !== '0',
+        labelOpacity: getComputedStyle(label).opacity,
+        labelInside: l.left >= t.left && l.right <= t.right && l.top >= t.top && l.bottom <= t.bottom && l.width > 0,
+        height: t.height,
+        centreIsTab: !!at && (at === tab || tab.contains(at)),
+      };
+    });
+
+    await page.goto('/create');
+    await settle(page, '/create');
+    const rest = await readTab();
+    expect(rest, 'the door drew no tab for an admitted session').not.toBeNull();
+    expect(rest.labelOpacity, 'at rest on a phone the tab\'s label is not shown: an empty box').toBe('1');
+    expect(rest.labelInside, 'the label spills out of the tab\'s own box').toBe(true);
+    expect(rest.height, 'the tab is under the 44 px touch floor').toBeGreaterThanOrEqual(44);
+    expect(rest.centreIsTab, 'at rest a tap at the tab\'s centre does not reach the tab').toBe(true);
+
+    await page.getByRole('button', { name: 'Ask the Surveyor', exact: true }).tap();
+    await expect(page.locator('.sf-door-panel.sf-door-composer.sf-door-panel--sheet')).toBeVisible();
+    const tucked = await readTab();
+    expect(tucked.drawn, 'tucked under the first-open chat the tab takes no tap, so it must not be drawn').toBe(false);
+    expect(tucked.centreIsTab, 'tucked, a tap at the tab\'s place reaches a dead box').toBe(false);
+
+    // The guide's cards measured under the tab at rest: each card's four inset corners are its own.
+    await page.goto('/about/guide');
+    await settle(page, '/about/guide');
+    // RE-AIMED (CURES BROWSER 1): the two index links read the units' headings since STRICT I 1 (the Guide built by its
+    // table; "Quick start" and "Power user" became "Forge your first settlement" and "Shape a settlement").
+    const CARD_NAMES = ['quick', 'power'].map((id) => ABOUT_UNITS.find((u) => u.id === id).heading);
+    const cards = await page.evaluate((names) => {
+      const out = {};
+      for (const a of document.querySelectorAll('a')) {
+        const name = (a.textContent || '').trim();
+        const key = names.find((k) => name.startsWith(k));
+        if (!key || out[key]) continue;
+        const r = a.getBoundingClientRect();
+        const own = (x, y) => { const el = document.elementFromPoint(x, y); return !!el && (el === a || a.contains(el)); };
+        out[key] = [own(r.left + 2, r.top + 2), own(r.right - 2, r.top + 2), own(r.left + 2, r.bottom - 2), own(r.right - 2, r.bottom - 2)];
+      }
+      return out;
+    }, CARD_NAMES);
+    expect(Object.keys(cards).sort(), 'the guide no longer draws the two cards the tab lay over').toEqual([...CARD_NAMES].sort());
+    for (const [key, corners] of Object.entries(cards)) {
+      expect(corners, `a corner of the guide's "${key}" card is under the tab`).toEqual([true, true, true, true]);
+    }
+  });
+});
+
+/**
+ * P42-B (site defects J, 2026-12-14): ON A PHONE THE SURVEYOR'S TAB MEETS NO CONTROL OF ANY
+ * PAGE, AND NO PAGE'S CONTROL MOVES FOR IT. Measured by SITE-DEFECTS I (the lane's map,
+ * `docs/chair/2026-12-08/seventeenth/site-defects-e/tools/sd-free-map.cjs`): at rest the tab,
+ * on the left edge under the header, lay over a page's own Back on every compendium section
+ * and entry, the gallery's hubs, a made settlement and a saved one, so a tap on Back opened the
+ * chat. No place on the left edge is free on every page; the chosen form (B) hangs the tab from
+ * the header's foot, 150 px from the left. A CONTROL is the map's own selector; MEETS is any
+ * overlap of area above 0 between whole boxes, the tab's own box excepted. A TAP is a touch at
+ * the control's centre, as a person's thumb lands.
+ */
+for (const [w, h] of [[390, 844], [430, 932], [360, 640]]) {
+  test.describe(`phone layout: the Surveyor tab meets no page's control at ${w}x${h}`, () => {
+    test.use({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true });
+
+    if (SURVEYOR_SHOWN) test(`P42-B: at ${w}x${h} the tab meets no control, a page's Back goes back, and the tab opens the chat`, async ({ page }) => {
+      test.setTimeout(240_000);
+      await page.addInitScript(() => {
+        try {
+          localStorage.setItem('settlement_mock_auth', JSON.stringify({
+            user: { id: 'mock-staff-p42b', email: 'staff-p42b@example.test', user_metadata: {} },
+            session: { access_token: 'mock-token' },
+            tier: 'premium',
+            role: 'admin',
+            displayName: 'Staff',
+            isFounder: false,
+            needsVerification: false,
+            emailNotifications: true,
+          }));
+        } catch { /* private mode */ }
+      });
+      const rest = async () => {
+        await page.waitForLoadState('networkidle').catch(() => {});
+        await page.evaluate(async () => {
+          window.scrollTo(0, 0);
+          if (document.fonts?.ready) await document.fonts.ready;
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        });
+        await page.waitForTimeout(300);
+      };
+      // The tab's box and every visible control it meets (the map's selector and its test of meeting).
+      const meets = () => page.evaluate(() => {
+        const tab = document.querySelector('button.sf-door-tab');
+        if (!tab) return null;
+        const t = tab.getBoundingClientRect();
+        const SEL = 'a[href], button, input, select, textarea, summary, [role="button"], [role="link"], [role="tab"], [role="checkbox"], [role="switch"], [role="menuitem"], [tabindex]:not([tabindex="-1"])';
+        const shown = (el) => { const cs = getComputedStyle(el); return cs.visibility !== 'hidden' && cs.display !== 'none' && parseFloat(cs.opacity) > 0; };
+        return [...document.querySelectorAll(SEL)].filter((el) => {
+          if (el === tab || tab.contains(el)) return false;
+          const r = el.getBoundingClientRect();
+          if (r.width < 1 || r.height < 1 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return false;
+          return shown(el) && Math.min(r.right, t.right) - Math.max(r.left, t.left) > 0 && Math.min(r.bottom, t.bottom) - Math.max(r.top, t.top) > 0;
+        }).map((el) => `${el.tagName.toLowerCase()} "${(el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30)}"`);
+      });
+      // The centre of a visible control whose words are exactly `name`, in the top of the page.
+      const centreOf = (name) => page.evaluate((nm) => {
+        const el = [...document.querySelectorAll('a[href], button, [role="button"]')].find((e) => {
+          const r = e.getBoundingClientRect();
+          return r.width > 0 && r.top < 300 && (e.getAttribute('aria-label') || e.textContent || '').trim() === nm;
+        });
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      }, name);
+      const chat = page.getByRole('dialog', { name: 'The Surveyor' });
+
+      // Each page: the tab meets nothing; a tap on the tab opens the chat, which closes by touch.
+      // Every fault of every page is gathered, so a red names each kind of page it holds.
+      const faults = [];
+      const check = async (label) => {
+        await rest();
+        const met = await meets();
+        expect(met, `${label}: the door drew no tab for an admitted session`).not.toBeNull();
+        if (met.length) faults.push(`${label}: at rest the Surveyor's tab meets ${met.join(', ')}`);
+        const tab = await page.locator('button.sf-door-tab').boundingBox();
+        await page.touchscreen.tap(tab.x + tab.width / 2, tab.y + tab.height / 2);
+        await expect(chat, `${label}: a tap on the tab did not open the chat`).toHaveCount(1);
+        await page.getByRole('button', { name: 'Close the Surveyor', exact: true }).tap();
+        await expect(chat, `${label}: the chat did not close`).toHaveCount(0);
+        await rest();
+      };
+      // A tap on the page's own Back goes back: the chat stays shut and the page leaves.
+      const tapBack = async (label, name) => {
+        const at = await centreOf(name);
+        expect(at, `${label}: the page drew no "${name}"`).not.toBeNull();
+        const before = page.url();
+        await page.touchscreen.tap(at.x, at.y);
+        await page.waitForTimeout(600);
+        if (await chat.count()) {
+          faults.push(`${label}: a tap on the page's "${name}" opened the chat`);
+          await page.getByRole('button', { name: 'Close the Surveyor', exact: true }).tap();
+          await expect(chat).toHaveCount(0);
+        }
+        await rest();
+        const gone = (await centreOf(name)) === null;
+        if (page.url() === before && !gone) faults.push(`${label}: a tap on "${name}" did not go back`);
+      };
+
+      // 1. A compendium section, reached by a tap in /compendium.
+      await page.goto('/compendium');
+      await rest();
+      await page.locator('a[href="/compendium/tiers"]').first().click();
+      await check('a compendium section');
+      // RE-AIMED (CURES BROWSER 1): the Compendium's way back reads "Back to the Compendium" (STRICT E 1)
+      await tapBack('a compendium section', 'Back to the Compendium');
+      // 2. A compendium entry, opened by its address as a link is followed.
+      await page.goto('/compendium/tier-thorp');
+      await check('a compendium entry');
+      await tapBack('a compendium entry', 'Back to the Compendium');
+      // 3. A gallery hub.
+      await page.goto('/gallery/at-war');
+      await check('a gallery hub');
+      await tapBack('a gallery hub', 'Back to the Gallery'); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D89
+      // 4. A settlement just made.
+      await page.goto('/create');
+      await rest();
+      await page.getByRole('button', { name: /Generate a|Forge a|Begin a settlement/i }).first().click();
+      // THE SAVE STANDS AMONG THE BOOKMARKS' ACTIONS (DRAFT ACTIONS 1, T-35 point 2 (c)): under the docked row's "Actions" here.
+      await page.locator('.lk-dr__verbs--draft').waitFor({ state: 'attached', timeout: 60_000 });
+      await page.keyboard.press('Escape').catch(() => {});
+      await check('a made settlement');
+      if (await page.locator('.lk-dr-row__more').isVisible()) await page.locator('.lk-dr-row__more > summary').click();
+      await page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ }).click();
+      await page.getByRole('button', { name: /Saved to Library/ }).waitFor({ timeout: 15_000 });
+      await rest();
+      // RE-AIMED (CURES BROWSER 1): a made draft's bar draws no "Back" (DRAFT ACTIONS 8, S4; its way back to the form is the
+      // box's "Change settings"; e2e/draft-bar-name-first.spec.js): nothing of the page for the tab to cover there
+      expect(await centreOf('Back'), 'a made settlement: the bar draws no way back').toBeNull();
+      // 5. A saved settlement opened from the Library.
+      const saved = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}).name);
+      expect(saved, 'anti-vacuity: the settlement was saved').toBeTruthy();
+      await page.goto('/settlements');
+      await rest();
+      await page.getByText(saved, { exact: false }).first().click();
+      // the saved page's way back is the site's own "Library" (the bar draws none since the owner's words of 2026-12-15, X-2 point 3 (a))
+      await page.locator('.lk-db').waitFor({ timeout: 15_000 });
+      await check('a saved settlement');
+      // a saved page draws no Back of its own any more (the site's header holds "Library"): nothing of the page for the tab to cover
+      expect(await centreOf('\u2039 Library'), 'a saved settlement: the bar draws no way back').toBeNull();
+      // 6 and 7. Two pages the tab never met.
+      await page.goto('/create');
+      await check('/create');
+      await page.goto('/about/guide');
+      await check('/about/guide');
+      expect(faults, 'on a phone the Surveyor\'s tab meets a page\'s own control').toEqual([]);
+    });
+  });
+}
+
+/**
+ * SIM-FOCUS (site defects J, 2026-12-14): THE FOCUS COMES BACK TO "HOW THIS WAS SIMULATED" WHEN
+ * ITS PANEL SHUTS. Measured on every face that draws the control (the draft's toolbar, the
+ * Gallery's page, a players' link; the owner's saved dossier draws none), at 1440 and 390: the
+ * keyboard reaches it where the eye reads it (just before "Search this dossier"), a press puts
+ * the focus in its panel, and the panel's close hands it back. One face did not: on a phone the
+ * draft keeps the control in its "More draft actions" menu (WizardOutputToolbar.jsx), whose
+ * Escape listener on the document shut the menu with the panel, so the control was gone and the
+ * focus fell to the page's body. Red at c12f558f45.
+ */
+// RE-AIMED (CURES BROWSER 1): the control, its panel and its tooltip read "How it was made" since PLAIN DOSSIER 1 unit 2, row D1
+// (it read "How this was simulated").
+test.describe('phone layout: the draft\'s "How it was made" keeps the focus at 390px', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('SIM-FOCUS: from the draft\'s menu the keyboard opens the panel, and Escape or its close hands the focus back', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-gm-sim', email: 'gm-sim@example.test', user_metadata: {} },
+          session: { access_token: 'mock-token' },
+          tier: 'premium',
+          role: 'user',
+          displayName: 'Cartographer',
+          isFounder: false,
+          needsVerification: false,
+          emailNotifications: true,
+        }));
+      } catch { /* private mode */ }
+    });
+    await page.goto('/create');
+    await settle(page, '/create');
+    await page.getByRole('button', { name: /^(Forge|Generate) a / }).first().click();
+    await page.getByPlaceholder('Search this dossier').first().waitFor({ timeout: 60_000 });
+    const focused = () => page.evaluate(() => {
+      const a = document.activeElement;
+      return a === document.body ? 'the page\'s body' : (a?.getAttribute('aria-label') || a?.textContent || '').trim();
+    });
+    const panel = page.getByRole('dialog', { name: 'How it was made' });
+    // RE-AIMED (CURES BROWSER 1): on a phone the draft's actions stand in the docked row's "Actions" menu, the box's own
+    // lines in the box's order (DRAFT ACTIONS 7 S3, X-4 point 2 (c); src/components/organic/DossierRail.jsx), where the
+    // toolbar's "More draft actions" menu held them. The keyboard opens it and walks its lines to the control.
+    const menu = page.locator('.lk-dr-row__menu');
+    const opener = page.locator('.lk-dr-row__more > summary');
+
+    await opener.focus();
+    await page.keyboard.press('Enter');
+    await expect(menu).toBeVisible();
+    // The control is drawn lazily; the walk begins once it stands in the menu.
+    await expect(menu.getByRole('button', { name: 'How it was made' })).toBeVisible();
+    const lines = await menu.locator('button, a[href]').count();
+    for (let i = 0; i < lines && (await focused()) !== 'How it was made'; i += 1) await page.keyboard.press('Tab');
+    expect(await focused(), 'the keyboard does not reach the control from the menu').toBe('How it was made');
+
+    for (const shut of ['Escape', 'its close']) {
+      await page.keyboard.press('Enter');
+      await expect(panel, 'a press on the control did not open its panel').toHaveCount(1);
+      expect(await page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]')), 'the focus did not enter the panel').toBe(true);
+      if (shut === 'Escape') await page.keyboard.press('Escape');
+      else await panel.getByRole('button', { name: 'Close', exact: true }).press('Enter');
+      await expect(panel, `${shut} did not shut the panel`).toHaveCount(0);
+      expect(await focused(), `when the panel shut by ${shut} the focus did not come back to the control`).toBe('How it was made');
+    }
+  });
+});
+
+/**
+ * THE SURVEYOR'S TAB, HIDDEN (the owner, 2026-12-19: "Hide the ask the surveyor button for now"; the chair's unit C6). While
+ * the build hides it, a session the door admits (the mock staff session the cases above seed) meets no "Ask the Surveyor"
+ * tab at 390 or at the desk, and no chat can be opened.
+ */
+if (!SURVEYOR_SHOWN) test.describe('the Surveyor tab is not drawn while the build hides it', () => {
+  for (const [w, h] of [[390, 844], [1440, 900]]) {
+    test(`at ${w}x${h} an admitted session meets no Surveyor tab`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.addInitScript(() => {
+        try {
+          localStorage.setItem('settlement_mock_auth', JSON.stringify({
+            user: { id: 'mock-staff-c6', email: 'staff-c6@example.test', user_metadata: {} },
+            session: { access_token: 'mock-token' },
+            tier: 'premium',
+            role: 'admin',
+            displayName: 'Staff',
+            isFounder: false,
+            needsVerification: false,
+            emailNotifications: true,
+          }));
+        } catch { /* private mode */ }
+      });
+      await page.goto('/create');
+      await settle(page, '/create');
+      await expect(page.locator('header')).toBeVisible();
+      await page.waitForTimeout(1500);
+      await expect(page.getByRole('button', { name: 'Ask the Surveyor', exact: true })).toHaveCount(0);
+      await expect(page.locator('button.sf-door-tab')).toHaveCount(0);
+      await expect(page.getByRole('textbox', { name: 'Ask the Surveyor about this page, or tell it what to make' })).toHaveCount(0);
+    });
+  }
 });

@@ -35,12 +35,13 @@ const NAMED = Object.freeze({
   'src/generators/economy/viability.js': 'writes a stored sentence at birth; nothing stored moves; read at print by unit 4 (CN-5)',
   'src/generators/people/goals.js': 'writes a stored sentence at birth (a goal); nothing stored moves; read at print by unit 4 (CN-5)',
   'src/generators/resourceGenerator.js': 'writes a stored sentence at birth; nothing stored moves; read at print by unit 4 (CN-5)',
+  'src/domain/townEdit/institutionChoices.js': 'the maker\'s pick list: its search looks a catalogue name up (`searchHolds`) and prints no word of it; the page prints each row through the door (CURES AFTER 20, row 8)',
   'src/domain/display/galleryVeil.js': 'lists a house\'s printed forms for a veil (reads `houseNameFormsOf`); prints nothing',
   'src/domain/display/playersFeedAtRest.js': 'lists a house\'s printed forms for a veil (reads `houseNameFormsOf`); prints nothing',
   'src/domain/coherence/pageCensusFindings.js': 'a census finding that tests a display name for a count range; prints no house\'s name',
   'src/components/new/SupplyChainsPanel.jsx': 'its `ChainRow` is the Compendium\'s chain renderer alone (no town in view); the dossier\'s chain facts print through `chainHouses.js`',
-  'src/components/organic/proving/EconomicsLedger.jsx': 'the look\'s twin, the look\'s lanes\' to write (FOR THE JOIN)',
-  'src/components/organic/proving/ResourcesLedger.jsx': 'the look\'s twin, the look\'s lanes\' to write (FOR THE JOIN)',
+  // src/components/organic/proving/ResourcesLedger.jsx LEFT (2026-12-14, TABS SWITCH A 2): the ledger took the Resources tab's path,
+  // and its "Needs" line reads the door as the old card did; the file reads the door and is classed by the scan itself.
   // NAMES BUILD 4 (batch `src/domain/display` (c); N-33 point 3 (d): a matcher is NAMED with why)
   'src/domain/display/impairedListShown.js': 'a MATCHER: finds a roster house by the name the stored siege line (`viability.js`, written at birth) carries; the names it prints are that stored sentence\'s, read at print by unit 4 (CN-5)',
   // NAMES BUILD 5 (batch `src/domain/dossier`; N-33 point 3 (d): a service's label that is no house's name is NAMED with why)
@@ -48,6 +49,11 @@ const NAMED = Object.freeze({
   // NAMES BUILD 6 (batch `src/pdf/sections` (b))
   'src/pdf/sections/SupplyChainFlow.jsx': 'its nodes print the houses `chainHousesOf` names, which reads the door handed the card\'s town (NAMES BUILD 4, batch `src/domain/display` (a)); the seam at the node reads that printed name; held by `tests/pdf/houseNamesPrintBatchB.test.jsx`',
   'src/pdf/sections/EconomicsTrade.jsx': 'prints no house\'s name: its two `chainHousesOf` calls hand an empty roster, so they name no house, and its seam reads a custom chain\'s flow of goods',
+  // NAMES ROWS BUILD 7, unit 3 (the meeting with the join, merge 24; signed by the chair in START-NAMES-ROWS-BUILD-7 point 3
+  // for a file that prints no house's name): the new look's two views that only ORDER. Their pages print through the door
+  // (held by `tests/components/houseNamesProvingBatch.test.jsx`). JOIN CURES 11, unit 2: `powerView.js` left this list; every
+  // sort key of it reads the door, as its register prints (held by `tests/ui/powerRegisterProves.test.jsx` (l)).
+  'src/components/new/tabs/institutionsView.js': 'prints no house\'s name: the seam is the sort key of a house\'s services (A to Z); the roll prints each service through the door',
 });
 
 /** The print sites not yet moved to the door; this list only shrinks. */
@@ -57,7 +63,7 @@ const PENDING = Object.freeze([
 /** THE PENDING FIGURE, exact: lowered by each batch that moves a file. */
 /**
  * PRINT SITES BEYOND THE SEAM: a file that prints a house's name WITHOUT the label seam, so the import scan cannot see it.
- * Each joins by the chair's word (08:19 UTC on 2026-12-13, on `MagicTab.jsx:176`: "Every site that prints a house's name
+ * Each joins by the chair's word (08:19 UTC on 2026-12-13, on the magic tab's house line in `MagicTab.jsx`: "Every site that prints a house's name
  * goes through the door"), each with its site; it counts in the pending figure and leaves when it reads the door.
  */
 const PENDING_BEYOND = Object.freeze({
@@ -140,17 +146,21 @@ describe('unit 2: the seam read through the door (`institutionDisplayNameShown.j
   const { institutionDisplayName, institutionHouseLabel } = await import('../../../src/domain/display/institutionDisplayName.js');
   const RECORDS = { south_asian: { config: { culture: 'south_asian' } }, blend: { config: { culture: 'mixed' } }, germanic: { config: { culture: 'germanic' } }, none: {} };
 
-  test('the one row the table holds: "Druid Circle" prints "Grove Circle" in a town of the five and a blend, as stored in the six and with no culture', () => {
+  // RE-AIMED 2026-12-14 by NAMES ROWS B 1 (COMMON point 16 (a), N-96): the Germanic-inspired "Druid Circle" row is built (N-39 point 3 (e)), so a town of it prints "Grove Circle": the pin moved by exactly its ruled cell.
+  test('the one row the table holds: "Druid Circle" prints "Grove Circle" in a town of the five, a blend and a culture of the six whose row is built, as stored with no culture', () => {
     for (const read of [institutionHouseLabelShownIn, institutionDisplayNameShownIn]) {
       expect(read('Druid Circle', RECORDS.south_asian)).toBe('Grove Circle');
       expect(read({ name: 'Druid Circle' }, RECORDS.blend)).toBe('Grove Circle');
-      expect(read('Druid Circle', RECORDS.germanic)).toBe('Druid Circle');
+      expect(read('Druid Circle', RECORDS.germanic)).toBe('Grove Circle');
       expect(read('Druid Circle', RECORDS.none)).toBe('Druid Circle');
     }
   });
 
   test('a house with no row prints exactly what the seam prints today, in every culture: the label, or the display name with its brackets', () => {
-    for (const name of ['Merchant guilds (15-40)', 'Parish churches (2-5)', 'Inn (multiple)', 'Cathedral (10,000+ only)', 'Stormwatch Keep']) {
+    // 2026-12-13, NAMES ROWS BUILD 3, by the chair's ruling N-38 (on N-36 point 2 (c)): the sample 'Parish churches (2-5)'
+    // swapped for 'Carpenters (5-15)', since the ruled row of N-36 point 2 (c) gives that rung a row in the South-Asian-inspired.
+    // The case's property is unchanged; only its sample. A sample a ruled row makes stale is swapped by that row's builder.
+    for (const name of ['Merchant guilds (15-40)', 'Carpenters (5-15)', 'Inn (multiple)', 'Cathedral (10,000+ only)', 'Stormwatch Keep']) {
       for (const record of Object.values(RECORDS)) {
         expect(institutionHouseLabelShownIn(name, record)).toBe(institutionHouseLabel(name));
         expect(institutionDisplayNameShownIn(name, record)).toBe(institutionDisplayName(name));
@@ -161,7 +171,7 @@ describe('unit 2: the seam read through the door (`institutionDisplayNameShown.j
   test('a site that printed the stored name raw (NAMES BUILD 2): the door\'s cell where held, else the stored name exactly, brackets and all', () => {
     expect(institutionStoredNameShownIn('Druid Circle', RECORDS.south_asian)).toBe('Grove Circle');
     expect(institutionStoredNameShownIn('Druid Circle', RECORDS.blend)).toBe('Grove Circle');
-    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.germanic)).toBe('Druid Circle');
+    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.germanic)).toBe('Grove Circle'); // RE-AIMED 2026-12-14 by NAMES ROWS B 1 (COMMON point 16 (a), N-96): the Germanic-inspired "Druid Circle" row is built (N-39 point 3 (e)), so a town of it prints "Grove Circle": the pin moved by exactly its ruled cell.
     expect(institutionStoredNameShownIn('Druid Circle', RECORDS.none)).toBe('Druid Circle');
     for (const name of ['Merchant guilds (15-40)', 'Gates (if walled)', 'Smuggling Network', 'Stormwatch Keep']) {
       for (const record of Object.values(RECORDS)) expect(institutionStoredNameShownIn(name, record)).toBe(name);

@@ -59,6 +59,8 @@ export const PDF_VARIANTS = {
       historyFounding: true,
       viabilityAssessment: true,
       relationships: true,
+      // THE TOWN'S OWN RUMORS (N-145 point 5 (a); PRINTED MEASURE 1): where the person cards stand, the chapter stands.
+      rumors: true,
       aiAppendix: 'if-narrated',
     },
   },
@@ -95,6 +97,8 @@ export const PDF_VARIANTS = {
       historyFounding: true,
       viabilityAssessment: true,
       relationships: true,
+      // THE TOWN'S OWN RUMORS (N-145 point 5 (a); PRINTED MEASURE 1): where the person cards stand, the chapter stands.
+      rumors: true,
       aiAppendix: 'if-narrated',
     },
   },
@@ -125,6 +129,8 @@ export const PDF_VARIANTS = {
       historyFounding: false,
       viabilityAssessment: false,
       relationships: false,
+      // THE TOWN'S OWN RUMORS (N-145 point 5 (a); PRINTED MEASURE 1): where the person cards stand, the chapter stands.
+      rumors: false,
       aiAppendix: false,
     },
   },
@@ -161,6 +167,8 @@ export const PDF_VARIANTS = {
       historyFounding: false,
       viabilityAssessment: false,
       relationships: true,
+      // THE TOWN'S OWN RUMORS (N-145 point 5 (a); PRINTED MEASURE 1): where the person cards stand, the chapter stands.
+      rumors: false,
       aiAppendix: false,
     },
   },

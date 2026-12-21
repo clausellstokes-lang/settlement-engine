@@ -12,15 +12,24 @@
  *
  * Controlled: OutputContainer owns the query (its tab setter clears it, so opening any tab ends
  * the search). Lazy, like the palette's body: the container imports this file through
- * React.lazy. It imports no icon library (the icons-off law): the clear control is the text
- * glyph IconButton already speaks.
+ * React.lazy. It imports no icon library (the icons-off law).
+ *
+ * THE NEW LOOK (LOOK CHROME 1, 2026-12-14): the field is the kit's ruled slip (`lk-search`) on a page of the kit, as
+ * the rebuilt Services tab keeps its own; the clear control is the house Button with its box unset, its mark drawn by
+ * the sheet (organicChrome.css), named "Clear search" as before.
  */
-import { FS, INK, BORDER, CARD, PARCH_100, SP, sans } from '../theme.js';
-import IconButton from '../primitives/IconButton.jsx';
+import '../../styles/organicDevices.css';
+import '../../styles/organicChrome.css';
+import { Surface } from '../organic/Manuscript.jsx';
+import Button from '../primitives/Button.jsx';
 import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
 import { useDossierEntities } from './DossierEntityContext.jsx';
 import { searchDossier, isSearchActive, SEARCH_RESULTS_ID } from '../../domain/dossier/dossierSearch.js';
 import { printRecordOf } from '../../domain/display/printRecord.js';
+
+/** A control as plain marks (the rebuilt Services tab's AS_WORDS): a box round a mark is a pill. */
+const AS_WORDS = Object.freeze({ border: undefined, padding: undefined, minHeight: undefined, fontSize: undefined,
+  fontWeight: undefined, fontFamily: undefined, color: undefined, transition: undefined });
 
 /**
  * @param {{
@@ -62,23 +71,21 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
   };
 
   return (
-    <div role="search" style={{ display: 'flex', alignItems: 'center', gap: SP.xs, padding: `${SP.xs}px ${SP.sm}px`, background: PARCH_100 }}>
+    <Surface role="search" className="lk-page lk-chrome-search" data-look-page="">
       <input
         type="text"
+        className="lk-search"
         value={query}
         onChange={(e) => onQueryChange(e.target.value)}
         onKeyDown={onKeyDown}
         role="searchbox"
         aria-label="Search this dossier"
         aria-controls={SEARCH_RESULTS_ID}
-        placeholder="Search this dossier"
+        placeholder="Search this dossier, e.g. forger" // the owner's words of about 05:29 and 05:38 UTC on 2026-12-20 (AA-9 point 3): an example until the reader types
         autoComplete="off"
-        style={{
-          flex: 1, minWidth: 0, boxSizing: 'border-box', border: `1px solid ${BORDER}`, background: CARD,
-          padding: `${SP.xs}px ${SP.sm}px`, fontFamily: sans, fontSize: FS.sm, color: INK, outline: 'none',
-        }}
       />
-      {query && <IconButton glyph="×" label="Clear search" onClick={() => onQueryChange('')} tone="ghost" size="sm" />}
-    </div>
+      {query && <Button type="button" variant="ghost" className="lk-chrome-clear" style={AS_WORDS} aria-label="Clear search"
+        title="Clear search" onClick={() => onQueryChange('')} />}
+    </Surface>
   );
 }

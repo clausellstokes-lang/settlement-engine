@@ -24,7 +24,7 @@
 import { useId } from 'react';
 import Button from '../primitives/Button.jsx';
 import { INK } from '../theme.js';
-import { crChipStyle } from './crChip.js';
+import { crInkChip } from './crChip.js';
 
 export const MODE_OPTIONS = [
   { id: 'basic', label: 'Basic' },
@@ -37,26 +37,26 @@ export function ChangeModeBar({ mode, onChangeMode }) {
   return (
     <div className="cr-modes">
       {/* Breadcrumb root: the back affordance is reframed as a clickable
-          "Create" crumb. Its handler is unchanged (onChangeMode(null)); the
+          "Forge" crumb. Its handler is unchanged (onChangeMode(null)); the
           aria-label keeps the back semantics for screen readers. */}
       <Button
         variant="ghost"
         size="md"
         onClick={() => onChangeMode(null)}
-        aria-label="Back to Create"
+        aria-label="Back to Forge"
         style={{ padding: 0, color: INK, fontWeight: 600 }}
       >
-        Create
+        Forge
       </Button>
       <span>·</span>
       <span id={nameId}>Designer mode</span>
-      <div role="group" aria-labelledby={nameId} className="cr-modes-group">
+      <div data-blot-set role="group" aria-labelledby={nameId} className="cr-modes-group">
         {MODE_OPTIONS.map((o) => (
           <Button
             key={o.id}
             aria-pressed={value === o.id}
             onClick={() => { if (o.id !== value) onChangeMode(o.id); }}
-            style={crChipStyle(value === o.id)}
+            {...crInkChip(value === o.id)}
           >
             {o.label}
           </Button>

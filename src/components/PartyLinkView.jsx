@@ -25,7 +25,8 @@ import GalleryReportDialog from './gallery/GalleryReportDialog.jsx';
 
 const PublicDossierView = React.lazy(() => import('./PublicDossierView.jsx'));
 
-export default function PartyLinkView({ dossier, auth, onReport, reportBusy, statusLine = null }) {
+// `preview` (EDIT PAGE 6, unit (V)): the maker's preview of this page: its one action and the bar's word handed on, no report.
+export default function PartyLinkView({ dossier, auth, onReport, reportBusy, statusLine = null, preview = null }) {
   const mobile = useIsMobile();
   const title = dossier?.name || dossier?.settlement?.name || t('gallery.untitled');
   const author = typeof dossier?.authorName === 'string' && dossier.authorName.trim() ? dossier.authorName.trim() : null;
@@ -40,17 +41,19 @@ export default function PartyLinkView({ dossier, auth, onReport, reportBusy, sta
         </h1>
         <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700 }}>
           {author ? `Shared with the players by ${author}. ` : 'Shared with the players. '}
-          This link is private; the town is not listed in the gallery through it.
+          This link is private; the settlement is not listed in the gallery through it.
         </p>
       </header>
       <section style={{ minWidth: 0 }}>
         <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the dossier…</p>}>
-          <PublicDossierView dossier={playerDossier} showHeader={false} />
+          <PublicDossierView dossier={playerDossier} showHeader={false} {...(preview ? { rail: { visit: { acts: preview.acts, band: true } }, barWord: preview.barWord } : null)} />
         </React.Suspense>
       </section>
-      <footer style={{ display: 'flex', justifyContent: 'flex-end' }}>
-        <GalleryReportDialog dossier={dossier} auth={auth} disabled={reportBusy} onReport={onReport} />
-      </footer>
+      {!preview && (
+        <footer style={{ display: 'flex', justifyContent: 'flex-end' }}>
+          <GalleryReportDialog dossier={dossier} auth={auth} disabled={reportBusy} onReport={onReport} />
+        </footer>
+      )}
     </div>
   );
 }

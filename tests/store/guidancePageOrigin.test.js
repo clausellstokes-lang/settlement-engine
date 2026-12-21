@@ -45,11 +45,15 @@ import {
 } from '../../src/lib/guidance.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
-/** The post-generate coach: the whisper the owner's order was raised about. */
-const SUBJECT = 'wizard_next_steps';
-const HOME = 'generate';
+/**
+ * The empty Gallery's invitation. RE-AIMED (NEXT STEPS 2): the order was raised about the post-generate coach, whose
+ * whisper (`wizard_next_steps`, on /create) left with the card of next steps by the owner's word of 2026-12-15; the
+ * Gallery's is the one unbidden whisper of a page that stands, so the four clauses are walked on it.
+ */
+const SUBJECT = 'gallery_empty_invitation';
+const HOME = 'gallery';
 
-/** A newborn who has just forged a world, with the real dismissal store consulted. */
+/** A newborn reader, with the real dismissal store consulted. */
 const reader = () => ({
   isDismissed: isGuidanceDismissed,
   firstAvailable: () => true,
@@ -65,26 +69,31 @@ describe('a hint belongs to its page of origin (ODQ §934.29)', () => {
     try { localStorage.clear(); } catch { /* private mode — the helpers swallow it */ }
   });
 
-  it('1. LEAVE — the coach shows on /create and follows the reader to NO other page', () => {
+  it('1. LEAVE: the hint shows on the Gallery and follows the reader to NO other page', () => {
     expect(shownOn(HOME)).toBe(SUBJECT);
     const elsewhere = GUIDANCE_ORIGINS.filter((r) => r !== HOME);
     expect(elsewhere.length, 'the product has other pages to leave to').toBeGreaterThan(3);
+    // The Library carries no whisper at all since its note left it (the chair's N-136 point 2
+    // (f)): nothing there can anchor an absence, so it is held empty, which is stronger.
+    expect(whispersForRoute('settlements'), 'the Library carries no whisper').toEqual([]);
     for (const route of elsewhere) {
-      expectAbsentWithAnchor(
-        whispersForRoute(route).map((w) => w.id),
-        SUBJECT,
-        whispersForRoute(route)[0]?.id,
-        `the coach must not be on the ${route} page at all`,
-      );
-      expect(shownOn(route), `the coach rendered on ${route}`).not.toBe(SUBJECT);
+      if (route !== 'settlements') {
+        expectAbsentWithAnchor(
+          whispersForRoute(route).map((w) => w.id),
+          SUBJECT,
+          whispersForRoute(route)[0]?.id,
+          `the hint must not be on the ${route} page at all`,
+        );
+      }
+      expect(shownOn(route), `the hint rendered on ${route}`).not.toBe(SUBJECT);
     }
   });
 
-  it('2. RETURN — coming back to /create brings it back; the excursion retired nothing', () => {
+  it('2. RETURN: coming back to the Gallery brings it back; the excursion retired nothing', () => {
     expect(shownOn(HOME)).toBe(SUBJECT);
-    expect(shownOn('gallery')).not.toBe(SUBJECT);
+    expect(shownOn('generate')).not.toBe(SUBJECT);
     expect(shownOn('settlements')).not.toBe(SUBJECT);
-    expect(shownOn(HOME), 'the coach did not come back to the page it belongs to').toBe(SUBJECT);
+    expect(shownOn(HOME), 'the hint did not come back to the page it belongs to').toBe(SUBJECT);
     expect(isGuidanceDismissed(SUBJECT), 'navigating away must not count as a dismissal').toBe(false);
   });
 
@@ -94,7 +103,7 @@ describe('a hint belongs to its page of origin (ODQ §934.29)', () => {
     expect(shownOn(HOME)).not.toBe(SUBJECT);
     // …and after a round trip away and back, which is precisely when "it came back" would
     // be the bug rather than the feature.
-    expect(shownOn('gallery')).not.toBe(SUBJECT);
+    expect(shownOn('generate')).not.toBe(SUBJECT);
     expect(shownOn(HOME)).not.toBe(SUBJECT);
   });
 
@@ -146,10 +155,9 @@ describe('the page budget across the lifecycle — one at a time, in order', () 
     try { localStorage.clear(); } catch { /* no-op */ }
   });
 
-  it('a signed-in newborn is shown the coach FIRST, then nothing', () => {
-    // The first-dossier teaching band that outranked the coach (60 to 50) is removed (site
-    // defects T, 2026-12-06): a first dossier opens with no teaching card, so the coach is
-    // the highest-priority unbidden whisper on /create for a signed-in newborn.
+  it('a signed-in newborn is shown the hint FIRST, then nothing', () => {
+    // RE-AIMED (NEXT STEPS 2): the Gallery's invitation is the one unbidden whisper of its page, as the coach was of
+    // /create's.
     const ctx = {
       isDismissed: isGuidanceDismissed,
       firstAvailable: () => true,
@@ -158,8 +166,7 @@ describe('the page budget across the lifecycle — one at a time, in order', () 
     };
     expect(selectPageWhisper(HOME, ctx)?.id).toBe(SUBJECT);
     markGuidanceDismissed(SUBJECT);
-    // The three preserved coach steps that came next left as dead copy (the nineteenth chair's ruling (r)): once the
-    // coach is closed the page shows nothing, and it never showed two things at once.
+    // Once the hint is closed the page shows nothing, and it never showed two things at once.
     expect(selectPageWhisper(HOME, ctx)).toBeNull();
   });
 });

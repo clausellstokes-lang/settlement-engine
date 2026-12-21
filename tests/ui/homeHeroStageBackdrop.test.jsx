@@ -18,6 +18,7 @@ import { render, cleanup, fireEvent } from '@testing-library/react';
 vi.mock('../../src/components/home/WelcomeBackCard.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/AnonTierTeaser.jsx', () => ({ default: () => null }));
 vi.mock('../../src/lib/anonGenCounter.js', () => ({
+  DEFAULT_DAILY_FULL_CAP: 1, // the counter's own cap, read by the hero's free line since CURES LOOK 3, unit (27)
   anonAtCap: () => false,
   anonFullRemaining: () => 1,
   anonRerollRemaining: () => 2,
@@ -42,14 +43,24 @@ import HomeHero from '../../src/components/HomeHero.jsx';
 const backdrop = (c) => c.querySelector('img.sf-gauge-backdrop');
 
 describe('HomeHero — the stage backdrop is interaction-gated (LCP safety)', () => {
-  afterEach(cleanup);
+  afterEach(() => { cleanup(); storeState.auth = { tier: 'anon', displayName: null }; });
 
   it('renders NO backdrop image before any gauge interaction', () => {
     const { container } = render(<HomeHero onSignIn={() => {}} onNavigate={() => {}} />);
     expect(backdrop(container)).toBeNull();
   });
 
+  // MOVED BY CURES LOOK 3, unit (27): a signed-out visitor has no size to pick (the owner's word of 2026-12-16), so the
+  // still is proven on the signed-in ladder, and a signed-out first screen draws none.
+  it('a signed-out first screen has no size to pick and draws no still', () => {
+    storeState.auth = { tier: 'anon', displayName: null };
+    const { container } = render(<HomeHero onSignIn={() => {}} onNavigate={() => {}} />);
+    expect(container.querySelector('[data-settlement-size]')).toBeNull();
+    expect(backdrop(container)).toBeNull();
+  });
+
   it('renders the chosen tier still only AFTER a station is picked', () => {
+    storeState.auth = { tier: 'free', displayName: null };
     const { container } = render(<HomeHero onSignIn={() => {}} onNavigate={() => {}} />);
     expect(backdrop(container)).toBeNull();
 

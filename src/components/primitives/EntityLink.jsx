@@ -88,7 +88,7 @@ export default function EntityLink({ id, type, fallback = '', verbatim = false, 
     <button
       type="button"
       data-entity-type={entry.type || type}
-      aria-label={`Go to ${destination}`}
+      aria-label={`Go to ${label}`}
       onClick={activate}
       onKeyDown={onKeyDown}
       style={{
@@ -98,7 +98,8 @@ export default function EntityLink({ id, type, fallback = '', verbatim = false, 
         border: 'none',
         background: 'none',
         font: 'inherit',
-        fontSize: 'inherit',
+        // FIXES 7, i-30 to i-32: never under 12 px (a door inside a smaller line stood at 11); where the line is 12 or more, as it was.
+        fontSize: 'max(1em, 12px)',
         color: swatch['#A0762A'],
         fontWeight: 700,
         textDecoration: 'underline',

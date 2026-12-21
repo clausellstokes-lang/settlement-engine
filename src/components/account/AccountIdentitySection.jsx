@@ -40,7 +40,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import ImageCropper from '../gallery/ImageCropper.jsx';
 import Button from '../primitives/Button.jsx';
-import PublicAvatar from '../primitives/PublicAvatar.jsx';
 import { supabase } from '../../lib/supabase.js';
 import { useStore } from '../../store/index.js';
 // Every user-facing failure below speaks through the copy register, not through a
@@ -51,9 +50,7 @@ import {
   validateAvatarDimensions, validateAvatarFile,
 } from '../../lib/avatarUpload.js';
 import { AVATAR_RUNGS } from '../../lib/publicIdentity.js';
-import { BORDER, CARD_ALT, MUTED, RED, SECOND, SP, FS, sans } from '../theme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { BORDER, CARD_ALT, MUTED, RED, SECOND, SP, FS, sans, swatch } from '../theme.js';
 
 /**
  * The crop hands back a LOSSLESS PNG square; the rungs are then encoded to WebP
@@ -63,9 +60,7 @@ import { chromeFontSize } from '../../design/proseScale.js';
 const CROP_INTERMEDIATE_TYPE = 'image/png';
 
 export default function AccountIdentitySection() {
-  const mobile = useIsMobile();
   const avatarUrl = useStore((s) => s.auth?.avatarUrl || '');
-  const displayName = useStore((s) => s.auth?.displayName || '');
   const setAvatarUrl = useStore((s) => s.setAvatarUrl);
 
   const inputRef = useRef(null);
@@ -185,7 +180,6 @@ export default function AccountIdentitySection() {
   // PublicAvatar renders nothing without consent, the preview passes optedIn:true
   // explicitly — this is the user looking at their own identity, not a public
   // surface publishing it.
-  const previewIdentity = { displayName, imageUrl: avatarUrl, optedIn: true };
 
   if (editUrl) {
     return (
@@ -214,16 +208,13 @@ export default function AccountIdentitySection() {
       <FieldLabel>Profile image</FieldLabel>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.lg, flexWrap: 'wrap' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: SP.md }}>
-          <PublicAvatar identity={previewIdentity} rung="standard" size={72} ring="plain" eager />
-          <PublicAvatar identity={previewIdentity} rung="micro" ring="plain" eager />
-        </div>
+        {/* one initial circle on the Account, the profile's own (AccountProfileSection.jsx). */}
         <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap' }}>
           <Button
             variant="ghost" size="sm"
             disabled={busy} onClick={() => inputRef.current?.click()}
           >
-            {avatarUrl ? 'Replace' : 'Upload an image'}
+            {avatarUrl ? 'Replace' : 'Upload image'}
           </Button>
           {avatarUrl && (
             <Button
@@ -236,19 +227,20 @@ export default function AccountIdentitySection() {
         </div>
       </div>
 
-      <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
+      {/* THE FLOORS (FIXES 1, row i-15; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the three quiet lines below to the house's #6B5340, ink only. */}
+      <span style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans }}>
         {/* "512 pixels square" rather than "512×512": the × form reads as a MULTIPLIER
             in prose, which is the exact shape the prose-numerics ratchet refuses, and
             the humanized sentence carries the same requirement in plainer words. The
             number still comes off AVATAR_RUNGS so it cannot drift from the ladder. */}
         PNG, JPEG, or WebP, at least {AVATAR_RUNGS.standard} pixels square.
-        You’ll crop it to a circle. Cropping happens on your device. The original
+        Cropping happens on your device. The original
         file, and anything your camera recorded in it, stays in this browser.
       </span>
 
       {!avatarUrl && (
-        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
-          Without an image you keep your initial.
+        <span style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans }}>
+          Without an image, your initial shows.
         </span>
       )}
 
@@ -256,33 +248,31 @@ export default function AccountIdentitySection() {
 
       <input
         ref={inputRef} type="file" accept="image/png,image/jpeg,image/webp"
-        onChange={onPick} aria-label="Choose a profile image file"
+        onChange={onPick} aria-label="Choose profile image"
         style={{ display: 'none' }}
       />
 
       {/* ID7 (ruled by message): the switch and its sentence are cut; the column and every stored value stay. */}
-      <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, marginTop: SP.xs }}>
-        Your public name appears on what you publish to the Gallery. Your image is shown only on this page.
+      <span style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans, marginTop: SP.xs }}>
+        Your public name appears on what you publish to the Gallery, and your image beside it on the settlements you publish.
       </span>
     </div>
   );
 }
 
 function FieldLabel({ children }) {
-  const mobile = useIsMobile();
   return (
-    <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: SECOND, fontFamily: sans }}>
+    <span style={{ fontSize: FS['14'], fontWeight: 700, color: SECOND, fontFamily: sans }}>
       {children}
     </span>
   );
 }
 
 function ErrorLine({ text }) {
-  const mobile = useIsMobile();
   return (
     <span role="alert" style={{
       display: 'inline-flex', alignItems: 'center', gap: 4,
-      color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile),
+      color: RED, fontFamily: sans, fontSize: FS['14'],
       border: `1px solid ${BORDER}`, background: CARD_ALT, padding: `4px ${SP.sm}px`,
     }}>
       {text}

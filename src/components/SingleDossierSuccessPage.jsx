@@ -29,17 +29,22 @@ import {
   clearPendingDossier,
 } from '../lib/pendingDossier.js';
 import { verifySingleDossierPurchase } from '../lib/stripe.js';
+import { useStore } from '../store/index.js';
 import { SINGLE_DOSSIER } from '../config/pricing.js';
 import { FREE_SAVE_LIMIT } from '../config/tierFacts.js';
 import { supportMailto } from '../copy/support.js';
+import { t } from '../copy/index.js';
 import { Funnel, EVENTS, track } from '../lib/analytics.js';
 import { setViewStateTitle } from '../lib/seo.js';
 import { flag } from '../lib/flags.js';
-import { GOLD, INK, BORDER, CARD, sans, serif_, SP, FS, swatch, GREEN, RED } from './theme.js';
+import { GOLD, INK, BORDER, sans, serif_, SP, FS, swatch, GREEN, RED } from './theme.js';
 import Button from './primitives/Button.jsx';
 import CaptchaGate from './perimeter/CaptchaGate.jsx';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
+import '../styles/siteGrammar.css';
+import '../styles/siteWash.css';
+import '../styles/wash/wash-create.css';
 
 const MUTED = swatch['#6B5340'];
 const BODY  = swatch['#4A3B22'];
@@ -49,6 +54,22 @@ const BODY  = swatch['#4A3B22'];
 // the server never blocks a paid buyer on a missing token — so the deadline only
 // bounds how long we wait for the stronger call, never whether delivery happens.
 const CAPTCHA_TOKEN_DEADLINE_MS = 4000;
+
+/**
+ * THE HOUSE'S SHEET (CURES LOOK B 3, unit (57)): every state of the page stands on the site grammar's reading sheet, on
+ * the wash its view is listed for (config/pageBackgrounds.js VIEW_GROUNDS), as the house's other sheets stand: no box,
+ * no corner, no white ground; the title in the sheets' face (`.sg h1`); the actions the shared Button's blots, the one
+ * main action gold. Every word, link and line keeps its place.
+ */
+function Sheet({ children }) {
+  return (
+    <div className="sg">
+      {/* ONE MOMENT, ONE THING TO DO (the consistency pass, rule (B), the chair's 18:10 UTC): words and buttons centred together,
+          each button its own width. */}
+      <div className="sg-sheet sg-sheet--reading" style={{ fontFamily: sans, color: INK, textAlign: 'center' }}>{children}</div>
+    </div>
+  );
+}
 
 /** Resolve the returning purchase: URL (session_id + dt) first, then the stash. */
 function resolveReturn() {
@@ -74,6 +95,7 @@ function resolveReturn() {
 export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }) {
   // Resolved once on mount — the URL params are stable for this landing.
   const mobile = useIsMobile();
+  const isSignedIn = useStore((st) => Boolean(st.auth?.user?.id));
   const [ret] = useState(resolveReturn);
   const { sessionId, token } = ret;
 
@@ -187,7 +209,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
       await generateSettlementPDF(settlement, { isAnonymous: false });
     } catch (e) {
       console.error('[SingleDossierSuccess] PDF generation failed:', e);
-      setDownloadError(e.message || 'Could not generate the PDF.');
+      setDownloadError(t('errors.libraryPdfFail'));
     } finally {
       setDownloading(false);
     }
@@ -215,8 +237,8 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
   // THE TAB SAYS WHAT THE PAGE SAYS (P6, 2026-12-06): it read "Purchase Complete"
   // over "We couldn’t verify this dossier". Each state's own heading is its title.
   const stateTitle = {
-    failed: 'We couldn’t verify this dossier',
-    retryable: 'Still confirming your purchase',
+    failed: 'This purchase could not be confirmed',
+    retryable: 'The payment is not confirmed yet',
     checking: 'Confirming your purchase',
     verified: 'Your dossier is ready',
   }[verification.status];
@@ -241,127 +263,93 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
   // ── Terminal failure (mismatch / unrecoverable) → support card ────────────
   if (verification.status === 'failed') {
     return (
-      <div style={{
-        maxWidth: 560, margin: `${SP.xxl}px auto`,
-        padding: `${SP.xxl}px ${SP.xl}px`,
-        background: CARD, border: `1px solid ${BORDER}`,
-        fontFamily: sans, color: INK, textAlign: 'center',
-      }}>
-        <AlertCircle size={32} color={GOLD} style={{ margin: '0 auto' }} />
-        <h1 style={{
-          margin: `${SP.md}px 0 0`, fontFamily: serif_, fontSize: FS.xxl, color: INK,
-        }}>
-          We couldn’t verify this dossier
+      <Sheet>
+        <AlertCircle size={32} color={GOLD} />
+        <h1 style={{ margin: `${SP.md}px 0 0` }}>
+          This purchase could not be confirmed
         </h1>
+        {/* The page prints its own line by state, never an error's raw text (the strict pass, unit B, rows 186, 190). */}
         <p style={{
           margin: `${SP.sm}px auto 0`, maxWidth: 420,
-          fontSize: FS.md, color: BODY, lineHeight: 1.55,
+          fontSize: FS['16'], color: BODY, lineHeight: 1.55,
         }}>
-          {verification.error || 'This device no longer has the original settlement checkout details.'}
-          {' '}Check your Stripe receipt for the session ID and send it to support
-          so the purchase can be recovered safely.
+          Send support the session ID from your payment receipt.
         </p>
-        <a
-          href={supportMailto('Single dossier recovery')}
-          style={{
-            display: 'inline-block', marginTop: SP.lg,
-            padding: `${SP.sm + 2}px ${SP.lg}px`,
-            // Ink-on-gold (the house AA badge pairing), square-cut instrument.
-            background: GOLD, color: INK,
-            border: 'none',
-            fontFamily: sans, fontSize: FS.md, fontWeight: 700,
-            textDecoration: 'none',
-          }}
-        >
-          Email support
-        </a>
-      </div>
+        {/* The one main action, a link still: the grammar's gold blot (`.sg-btn--main`, as the Founders' letter draws
+            its link), in the main button's gold on the paper (`--oc-btn-blotgold`, unit (18)). */}
+        <p style={{ margin: `${SP.lg}px 0 0` }}>
+          <a
+            href={supportMailto('Single dossier recovery')}
+            className="sg-btn sg-btn--main"
+            style={{ '--blot-ink': 'var(--oc-btn-blotgold)', color: 'var(--oc-btn-blotgoldink)' }}
+          >
+            Email support
+          </a>
+        </p>
+        {/* The way back (the strict pass, unit B, row 192): the Library for a reader signed in, Create for a visitor. */}
+        <p style={{ margin: `${SP.md}px 0 0` }}>
+          {isSignedIn ? (
+            <a href="/settlements" style={{ color: INK, fontWeight: 700, fontFamily: sans, fontSize: FS.md }}>Go to Library</a>
+          ) : (
+            <Button variant="secondary" size="md" onClick={handleGenerateAnother}>Forge a settlement</Button>
+          )}
+        </p>
+      </Sheet>
     );
   }
 
   // ── Transient failure → Retry (stash preserved) ───────────────────────────
   if (verification.status === 'retryable') {
     return (
-      <div style={{
-        maxWidth: 560, margin: `${SP.xxl}px auto`,
-        padding: `${SP.xxl}px ${SP.xl}px`,
-        background: CARD, border: `1px solid ${BORDER}`,
-        fontFamily: sans, color: INK, textAlign: 'center',
-      }}>
-        <AlertCircle size={32} color={GOLD} style={{ margin: '0 auto' }} />
-        <h1 style={{ margin: `${SP.md}px 0 0`, fontFamily: serif_, fontSize: FS.xxl, color: INK }}>
-          Still confirming your purchase
+      <Sheet>
+        <AlertCircle size={32} color={GOLD} />
+        <h1 style={{ margin: `${SP.md}px 0 0` }}>
+          The payment is not confirmed yet
         </h1>
-        <p style={{
-          margin: `${SP.sm}px auto ${SP.lg}px`, maxWidth: 420,
-          fontSize: FS.md, color: BODY, lineHeight: 1.55,
-        }}>
-          {verification.error || 'We hit a temporary snag confirming the payment.'}
-          {' '}Your dossier is safe. This usually clears in a few seconds.
-        </p>
+        <div style={{ marginTop: SP.lg }}>
         <Button variant="primary" size="lg" icon={<RefreshCw size={16} />} onClick={retryVerify}>
           Try again
         </Button>
+        </div>
         <p style={{ margin: `${SP.md}px auto 0`, maxWidth: 420, fontSize: proseFontSize(FS.xs, mobile), color: MUTED }}>
-          Still stuck? <a href={supportMailto('Single dossier recovery')} style={{ color: GOLD, fontWeight: 600 }}>Email support</a>.
+          If this keeps failing, <a href={supportMailto('Single dossier recovery')} style={{ fontWeight: 600 }}>email support</a>.
         </p>
-      </div>
+      </Sheet>
     );
   }
 
-  const settlementName = settlement?.name || 'your settlement';
+  const settlementName = settlement?.name || 'Your settlement';
 
   if (verification.status === 'checking') {
     return (
-      <div style={{
-        maxWidth: 560, margin: `${SP.xxl}px auto`, padding: `${SP.xxl}px ${SP.xl}px`,
-        background: CARD, border: `1px solid ${BORDER}`,
-        fontFamily: sans, color: INK, textAlign: 'center',
-      }}>
-        <h1 style={{ margin: 0, fontFamily: serif_, fontSize: FS.xxl }}>Confirming your purchase</h1>
-        <p style={{ margin: `${SP.sm}px 0 0`, color: BODY }}>Checking the paid Stripe session before preparing the PDF.</p>
+      <Sheet>
+        <h1 style={{ margin: 0 }}>Confirming your purchase</h1>
         {/* Wave-D human verification (INERT until activated). Managed/invisible;
             mints a best-effort token for the verify call and releases the M11
             initial-verify gate. This is post-payment, so the server never blocks
             delivery on a missing token — renders nothing while the
             perimeterCaptcha flag is off. */}
         <CaptchaGate action="verify" onToken={handleCaptchaToken} />
-      </div>
+      </Sheet>
     );
   }
 
   return (
-    <div style={{
-      // The receipt artifact — a plate on the warm parchment ground; the frame
-      // is a hairline rule, not a rounded shadow-card (depth is ink, not lift).
-      maxWidth: 640, margin: `${SP.xxl}px auto`,
-      padding: `${SP.xxl}px ${SP.xl}px`,
-      background: `linear-gradient(180deg, #FBF5E6 0%, #F4EAD0 100%)`,
-      border: `1px solid ${BORDER}`,
-      fontFamily: sans, color: INK, textAlign: 'center',
-    }}>
-      <div style={{
-        width: 56, height: 56,
-        background: GREEN, color: swatch.white,
-        display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-        margin: '0 auto',
-      }}>
-        <Check size={28} />
-      </div>
+    // The receipt on the house's sheet (unit (57)): no box and no gradient of its own; the wash is the paper.
+    <Sheet>
+      {/* The success mark: the check in the success ink, a mark on the paper, no square tile under it. */}
+      <Check size={32} color={GREEN} aria-hidden="true" />
 
-      <h1 style={{
-        margin: `${SP.lg}px 0 0`, fontFamily: serif_,
-        fontSize: FS['28'], fontWeight: 600, color: INK,
-      }}>
+      <h1 style={{ margin: `${SP.lg}px 0 0` }}>
         Your dossier is ready
       </h1>
       <p style={{
         margin: `${SP.sm}px auto 0`, maxWidth: 460,
-        fontFamily: serif_, fontStyle: 'italic',
+        fontFamily: "'Lora', Georgia, serif", fontStyle: 'italic',
         fontSize: FS.lg, color: BODY, lineHeight: 1.55,
       }}>
-        Thanks for backing the work. <strong style={{ fontStyle: 'normal' }}>{settlementName}</strong>{' '}
-        is yours. The download should begin automatically.
+        <strong style={{ fontStyle: 'normal' }}>{settlementName}</strong>{' '}
+        is yours, and its PDF is downloading.
       </p>
 
       {/* Download actions */}
@@ -392,13 +380,13 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         {/* The ruled record block — the receipt artifact: item · price · date,
             framed by rules (no box). The price stays config-fed. */}
         <div style={{
-          margin: `${SP.md}px auto 0`, maxWidth: 340,
+          margin: `${SP.md}px auto 0`, width: '100%', maxWidth: 340,
           borderTop: `1px solid ${BORDER}`, borderBottom: `1px solid ${BORDER}`,
           padding: `${SP.sm}px 0`, textAlign: 'left',
           display: 'grid', gap: 4, fontFamily: sans,
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.sm }}>
-            <span style={{ fontSize: FS.sm, color: BODY }}>Single dossier</span>
+            <span style={{ fontSize: FS.sm, color: BODY }}>The settlement bundle</span>
             <span style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>{SINGLE_DOSSIER.priceLabel}</span>
           </div>
           <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>
@@ -413,22 +401,20 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         </p>
       </div>
 
-      {/* Sign-up upsell */}
+      {/* Sign-up upsell: on the paper under a hairline, no card (the style guide: no cards) */}
       <div style={{
-        marginTop: SP.xxl, padding: `${SP.lg}px ${SP.xl}px`,
-        background: CARD, border: `1px solid ${BORDER}`,
+        marginTop: SP.xxl, paddingTop: SP.lg,
+        borderTop: `1px solid ${BORDER}`,
       }}>
-        <h2 style={{
-          margin: 0, fontFamily: serif_, fontSize: FS.xl, color: INK,
-        }}>
-          Want to keep building?
+        <h2 style={{ margin: 0 }}>
+          Save the settlements you forge
         </h2>
         <p style={{
           margin: `${SP.sm}px auto 0`, maxWidth: 440,
           fontSize: FS.sm, color: BODY, lineHeight: 1.5,
         }}>
-          A free Wanderer account saves {FREE_SAVE_LIMIT} dossiers and remembers
-          your settings across devices. No card required.
+          A free account keeps {FREE_SAVE_LIMIT} saved settlements and your settings on
+          every device. No card is needed.
         </p>
         <div style={{
           marginTop: SP.md, display: 'flex', gap: SP.sm, justifyContent: 'center', flexWrap: 'wrap',
@@ -460,6 +446,6 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
       }}>
         SettlementForge
       </div>
-    </div>
+    </Sheet>
   );
 }

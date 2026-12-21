@@ -145,11 +145,14 @@ describe('BAR7-ECON item 3 (8i.resource): no "Fully exploited" over a ground who
   test('each town: the ground prints the chain cards\' word, not the healthy tick', () => {
     expectNoSeedFailures(collectSeedFailures(GROUNDS, ([seed, ground]) => {
       const { container, unmount } = render(<ResourcesTab settlement={town(seed)} />);
-      const full = [...container.querySelectorAll('[data-testid="resource-full-under-siege"]')].map((d) => d.textContent || '');
-      const text = container.textContent || '';
+      // RE-AIMED AT THE SWITCH (TABS SWITCH A 2, T-19 point 2 (c)): the kit's entry, its grade's word then its name; a
+      // Full card under the siege is the entry whose word is none of the four grades' own words
+      const entries = [...container.querySelectorAll('.lk-entry')].map((e) => ({ word: e.querySelector('.lk-word')?.textContent || '', name: e.querySelector('.lk-entry__name')?.textContent || '' }));
+      const full = entries.filter((e) => !['Unexploited', 'Partial', 'Fully exploited', 'Failed this year'].includes(e.word)).map((e) => `${e.word}${e.name}`);
+      const text = entries.map((e) => `${e.word}${e.name}`);
       unmount();
       expect(full.some((t) => t.includes(ground)), `${seed}: the ${ground} card takes the siege's word`).toBe(true);
-      expect(text.includes(`✓ Fully exploited${ground}`), `${seed}: no healthy tick over ${ground}`).toBe(false);
+      expect(text.includes(`Fully exploited${ground}`), `${seed}: no healthy tick over ${ground}`).toBe(false);
     }), 'item 3: every ground');
   }, 600000);
 });

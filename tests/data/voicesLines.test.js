@@ -9,6 +9,7 @@
 import { describe, expect, it } from 'vitest';
 import { SAID_LINES } from '../../src/data/voices/saidLines.js';
 import { LIAR_LINES } from '../../src/data/voices/liarLines.js';
+import { RUMOR_LINES } from '../../src/data/rumors/rumorLines.js';
 import { assertDeclarable } from '../../src/domain/facts/factVocabulary.js';
 import { CARD_WORDS } from '../../src/domain/voices/cardWords.js';
 import { CELL_READING, CHANGED_WORDS, CLASS_ANSWERS, NEEDS_ATOM, routeOf, NOUN_DECLARATION, SPEAKER_KEY, TEMPERS, needsTermsOf, liarGroupOf, nounDeclarationOf } from '../../scripts/gen-voices-lines.mjs';
@@ -18,9 +19,9 @@ const liar = Object.entries(LIAR_LINES).flatMap(([group, rows]) => rows.map((row
 
 describe('the said lines (the first load, 197 lines, and the second writers\' 65, 48, 5 and A3\'s 6, B3\'s 5, and the chair\'s 2, appended: 328 in 54 pools; and PEOPLE VOICES 1\'s 235 in 47 pools of a person\'s card: 563 in 101; and PEOPLE VOICES 2\'s 225 in 45 pools of the place and 30 in 6 of the hearth: 818 in 152)', () => {
   it('holds every line of the writer once, filed by its kind and state', () => {
-    expect(said).toHaveLength(197 + 65 + 48 + 5 + 6 + 5 + 2 + 235 + 225 + 30 + 30); /* RUMORS 1: the whisper's 30 in 6 pools (`docs/chair/2026-12-13/nineteenth/rumors/R2-whisper-lines.tsv`) */ // PEOPLE VOICES 2: what a person likes and cannot stand of the place, and the hearth (`docs/chair/2026-12-13/nineteenth/people-voices-2/P2-place-lines.tsv`, `P2-hearth-lines.tsv`); PEOPLE VOICES 1: the twelve grounds' lines, the roots' 50 and the memory's 15 among them (`docs/chair/2026-12-13/nineteenth/people-voices/P1-person-lines.tsv`); and writer A's five for the infiltrated crisis's own pool (V-3 (A)); A3's six, B3's five; the chair's crisis.rising.6 (V-9 (3)) and inn-ordinary.9 (V-9 (4))
-    expect(Object.keys(SAID_LINES)).toHaveLength(54 + 47 + 45 + 6 + 6);
-    expect(new Set(said.map(({ row }) => row.id)).size).toBe(328 + 235 + 225 + 30 + 30);
+    expect(said).toHaveLength(197 + 65 + 48 + 5 + 6 + 5 + 2 + 235 + 225 + 30 + 30 + 10); /* PEOPLE VOICES 3: the hearth's two named pools, 10 lines (`P2-hearth-lines.tsv`) */ /* RUMORS 1: the whisper's 30 in 6 pools (`docs/chair/2026-12-13/nineteenth/rumors/R2-whisper-lines.tsv`) */ // PEOPLE VOICES 2: what a person likes and cannot stand of the place, and the hearth (`docs/chair/2026-12-13/nineteenth/people-voices-2/P2-place-lines.tsv`, `P2-hearth-lines.tsv`); PEOPLE VOICES 1: the twelve grounds' lines, the roots' 50 and the memory's 15 among them (`docs/chair/2026-12-13/nineteenth/people-voices/P1-person-lines.tsv`); and writer A's five for the infiltrated crisis's own pool (V-3 (A)); A3's six, B3's five; the chair's crisis.rising.6 (V-9 (3)) and inn-ordinary.9 (V-9 (4))
+    expect(Object.keys(SAID_LINES)).toHaveLength(54 + 47 + 45 + 6 + 6 + 2);
+    expect(new Set(said.map(({ row }) => row.id)).size).toBe(328 + 235 + 225 + 30 + 30 + 10);
     const ABBR = { inst: 'institution', trad: 'tradition' };
     for (const { pool, row } of said) {
       const [, kind, state] = /^SAID\.(\w+)\.([\w-]+)\.\d+$/.exec(row.id) || [];
@@ -117,6 +118,45 @@ describe('the said lines (the first load, 197 lines, and the second writers\' 65
     // W "until the {good} comes" and D "Waiting on {good}." wait on a delivery; C "going elsewhere, for a better price" is buying
     for (const t of ['welcoming', 'cautious', 'dismissive']) expect(v[t].cardNot, t).toEqual(['digs or grows its own']);
     expect(v.transactional.cardNot, 'T names no delivery: "Without {good}, the work is worse and sells for less."').toBeUndefined();
+  });
+
+  // PEOPLE VOICES 3, unit 2: a name slot prints the name the door gives, and a power's or a house's name carries its own
+  // article ("the Town Council"), so no article stands before a name slot, nor an article and one word ("A strong {power}"
+  // printed "A strong the Town Council"), nor an adjective before a slot that a power's or a house's name fills. Held over
+  // every line a person says of their own card (the converter's tables, the whisper's among them, and the power's face).
+  it('prints no article twice: nothing of an article\'s or an adjective\'s stands before a name slot (the converter\'s tables)', () => {
+    const NAME = '\\{(?:power|seat|house|ruler|other|partner)\\}';
+    const ARTICLE_BEFORE = new RegExp(`\\b(?:a|an|the)\\s+(?:[\\w'-]+\\s+)?${NAME}`, 'i');
+    const ADJECTIVE_BEFORE_ARTICLED = /\b(?:strong|great|mighty|proud|rich|poor|old|young|good|dear|little|small|big|new)\s+\{(?:power|seat|house)\}/i;
+    const own = said.filter(({ row }) => row.speaker.length === 1 && row.speaker[0] === 'own-person');
+    expect(own.length).toBeGreaterThan(0);
+    const found = own.flatMap(({ row }) => TEMPERS.filter((t) => ARTICLE_BEFORE.test(row.versions[t].text) || ADJECTIVE_BEFORE_ARTICLED.test(row.versions[t].text)).map((t) => `${row.id} ${t}`));
+    expect(found).toEqual([]);
+  });
+
+  // PEOPLE VOICES 6 (N-125 point 9): a power's or a house's name is singular or plural as the town holds it ("the Town
+  // Council", "the Merchant Guilds"), so NOTHING AGREES WITH ITS SLOT IN NUMBER: no such slot stands as a subject before a
+  // verb of the short list, or "it"/"its" later in its clause; and none takes a contraction or a possessive ("{seat}'s"),
+  // wherever it stands. A slot after a preposition is no subject ("a word from {power} goes"). Held over every said line,
+  // the liar's and the rumors'.
+  it('agrees nothing in number with a power\'s or a house\'s name: no "{power} has", "{seat}\'s" or "{power} ... its"', () => {
+    const SLOT = /\{(?:power|seat|otherPower|rightPower|house|wrongHouse|where|place)\}/g;
+    const PREP = /\b(?:of|from|to|with|by|at|for|about|near|under|behind|through|around|round|between|like|on|in|into|over|against|without|than)\s+$/i;
+    const VERB = "(?:is|isn't|was|wasn't|has|hasn't|does|doesn't|wants|keeps|holds|runs|needs|likes|makes|gets|gives|counts|matters|carries|looks|goes|earns|asks|plans|pays|seems|says|answers)";
+    const AGREES = new RegExp(`^(?:(?:\\s+(?:still|also|only|always|never|just|now|even|already))?\\s+${VERB}\\b|[^,;:.?!]*\\bits?\\b)`, 'i');
+    const texts = [
+      ...said.flatMap(({ row }) => TEMPERS.map((t) => [`${row.id} ${t}`, row.versions[t].text])),
+      ...liar.flatMap(({ row }) => [...TEMPERS.map((t) => [`${row.id} ${t}`, row.versions[t].text]), [`${row.id} inTruth`, row.inTruth]]),
+      ...Object.values(RUMOR_LINES).flatMap((rows) => rows.map((r) => [r.id, r.text])),
+    ];
+    const HAS_SLOT = new RegExp(SLOT.source);
+    const slotted = texts.filter(([, text]) => HAS_SLOT.test(text));
+    expect(slotted.length).toBeGreaterThan(150);
+    const found = slotted.filter(([, text]) => [...text.matchAll(SLOT)].some((m) => {
+      const after = text.slice(m.index + m[0].length);
+      return after.startsWith("'s") || (!PREP.test(text.slice(0, m.index)) && AGREES.test(after));
+    }));
+    expect(found).toEqual([]);
   });
 
   it('reads the writer\'s needs cell: a word, its gloss, and the tempers that need it', () => {

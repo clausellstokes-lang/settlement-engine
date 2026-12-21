@@ -18,8 +18,6 @@ import { useStore } from '../../store/index.js';
 import {
   INK, SECOND, BODY, BORDER, sans, SP, FS, swatch } from '../theme.js';
 import Section from './AccountSection.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 const PDF_STYLES = [
@@ -31,7 +29,7 @@ const PDF_STYLES = [
 function selectStyle() {
   return {
     padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`,
-    fontSize: FS.sm, fontFamily: sans, color: INK, background: swatch.white,
+    fontSize: FS['14'], fontFamily: sans, color: INK, background: swatch.white,
   };
 }
 
@@ -41,7 +39,6 @@ function selectStyle() {
 // so the click/tap target reaches ~44px and the text is programmatically tied
 // to its control (mirrors VisibilityToggle in AccountDataPrivacySection).
 function PrefRow({ label, desc, htmlFor, children }) {
-  const mobile = useIsMobile();
   const Wrapper = htmlFor ? 'label' : 'div';
   const wrapperProps = htmlFor
     ? { htmlFor, style: { display: 'flex', gap: SP.md, alignItems: 'flex-start', padding: `${SP.md}px 0`, cursor: 'pointer' } }
@@ -49,10 +46,10 @@ function PrefRow({ label, desc, htmlFor, children }) {
   return (
     <Wrapper {...wrapperProps}>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>
+        <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
           {label}
         </div>
-        {desc && <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, marginTop: 2, lineHeight: 1.45 }}>{desc}</div>}
+        {desc && <div style={{ fontSize: FS['14'], color: BODY, marginTop: 2, lineHeight: 1.45 }}>{desc}</div>}
       </div>
       <div style={{ flexShrink: 0 }}>{children}</div>
     </Wrapper>
@@ -60,20 +57,18 @@ function PrefRow({ label, desc, htmlFor, children }) {
 }
 
 export default function AccountPreferencesSection() {
-  const mobile = useIsMobile();
   const prefs = useStore(s => s.productPrefs) || {};
   const setProductPref = useStore(s => s.setProductPref);
 
   return (
     <Section title="Product Preferences">
-      <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `0 0 ${SP.sm}px`, lineHeight: 1.5, fontFamily: sans }}>
+      <p style={{ fontSize: FS['14'], color: BODY, margin: `0 0 ${SP.sm}px`, lineHeight: 1.5, fontFamily: sans }}>
         Defaults for new settlements, campaigns, and exports. These do not change anything you have already made.
       </p>
 
       {/* AI polish default */}
       <PrefRow
         label="Narrate new settlements by default (uses credits)"
-        desc="Pre-check the narrated prose pass on the generator."
         htmlFor="pref-ai-polish"
       >
         <input
@@ -119,7 +114,7 @@ export default function AccountPreferencesSection() {
         />
       </PrefRow>}
 
-      <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: SECOND, marginTop: SP.md }}>
+      <div style={{ fontSize: FS['14'], color: SECOND, marginTop: SP.md }}>
         Preferences save automatically.
       </div>
     </Section>

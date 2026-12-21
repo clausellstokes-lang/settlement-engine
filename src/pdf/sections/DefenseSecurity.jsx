@@ -34,7 +34,7 @@ const FORCE_GROUPS = [
   { key: 'standing', label: 'STANDING FORCES', accent: palette.bad },
   { key: 'contracted', label: 'CONTRACTED FORCES', accent: palette.gold },
   { key: 'charter', label: 'MONSTER RESPONSE (CHARTER)', accent: palette.cool },
-  { key: 'arcane', label: 'ARCANE DEFENSE', accent: palette.ai },
+  { key: 'arcane', label: 'ARCANE DEFENCE', accent: palette.ai },
 ];
 
 export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
@@ -47,7 +47,7 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
         eyebrow="10"
-        title="Defense & Security"
+        title="Defence & Security"
         accent={narrativeMode ? palette.ai : palette.gold}
       />
 

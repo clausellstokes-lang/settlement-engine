@@ -17,7 +17,7 @@
  */
 import { useState, useMemo } from 'react';
 import { useStore } from '../../store/index.js';
-import { sans, FS, SP, R, INK, SLATE, SLATE_BG, MUTED, CARD, AMBER_DEEP, RED } from '../theme.js';
+import { sans, FS, SP, INK, SLATE, SLATE_BG, MUTED, CARD, AMBER_DEEP, RED } from '../theme.js';
 import {
   TABLE_EVENT_KINDS, MAGNITUDE_BAND_IDS, OBLIGATION_TYPES, KIND_SPEC,
   validateTableEvent, buildTableEffect, exposureTargets,
@@ -73,8 +73,9 @@ const OBLIGATION_LABELS = {
 const KIND_OPTIONS = TABLE_EVENT_KINDS.map((id) => ({ id, label: KIND_LABELS[id] }));
 const BAND_OPTIONS = MAGNITUDE_BAND_IDS.map((id) => ({ id, label: BAND_LABELS[id] }));
 
+// The page's own fields stand square, the look's law (LOOK SITE 4, find (a)); their hairline and ground are kept.
 const selectStyle = {
-  width: '100%', padding: `${SP.sm}px ${SP.md}px`, borderRadius: R.md,
+  width: '100%', padding: `${SP.sm}px ${SP.md}px`,
   border: `1px solid ${SLATE_BG}`, background: CARD, color: INK,
   fontSize: FS.sm, fontFamily: sans,
 };
@@ -133,9 +134,9 @@ export default function TableLedgerPanel() {
   async function commitTableEvents() {
     const result = await commit({ intentIds: tableEventIds });
     if (result?.status === 'partial') {
-      setNote(`${result.applied.length} entries reached the world; ${result.failed.length} remain for review.`);
+      setNote(`${result.applied.length} entries reached the world; ${result.failed.length} could not be applied. Try again.`);
     } else if (result?.status === 'failed') {
-      setNote('Those entries could not be applied. They remain here for review.');
+      setNote('Those entries could not be applied. Try again.');
     } else {
       setNote('');
     }
@@ -158,6 +159,11 @@ export default function TableLedgerPanel() {
   }
 
   const incidentNeedsCanon = kind === 'incident' && phase !== 'canon';
+  // AN ERROR WITH ITS REMEDY IS TRUE FOR THE READER WHO READS IT (the chair, 2026-12-14, the first screens' row 18):
+  // "Canonize" is the first act only of a reader whose settlement is saved. The panel reads no account, so it cannot
+  // tell a visitor (sign in first) from a signed-in reader with an unsaved draft (save first): the line is shown
+  // only where it is true, on a saved settlement.
+  const savedHere = typeof ownerKey === 'string' && ownerKey.startsWith('save:');
   const targetChosen = !spec.needsTarget || !!targetRef;
   const canRecord = targetChosen && !incidentNeedsCanon;
 
@@ -168,21 +174,17 @@ export default function TableLedgerPanel() {
       ...(spec.needsTarget ? { targets: { ref: targetRef, label: (targetOptions.find((o) => o.ref === targetRef) || {}).label } } : {}),
     };
     const { ok, errors, record: rec } = validateTableEvent(input);
-    if (!ok) { setNote(errors[0] || 'That entry could not be recorded.'); return; }
+    if (!ok) { setNote(errors[0] || 'That entry could not be recorded. Try again.'); return; }
     const queued = await queueEdit(
       'table-event',
       { directive: buildTableEffect(rec), record: rec },
     );
-    if (!queued) { setNote('That entry could not be queued.'); return; }
+    if (!queued) { setNote('That entry could not be queued. Try again.'); return; }
     setFlavor(''); setTargetRef(''); setNote('');
   }
 
   return (
-    <Card title="The Session Ledger">
-      <p style={{ fontFamily: sans, fontSize: FS.sm, color: MUTED, margin: `0 0 ${SP.md}px` }}>
-        Record what happened at your table. Your own words are kept with each entry.
-      </p>
-
+    <Card title="Session ledger">
       <div style={{ marginBottom: SP.md }}>
         <span style={labelStyle(mobile)}>What happened</span>
         {/* A select, not the Segmented pill row: the vocabulary is eight kinds
@@ -212,7 +214,7 @@ export default function TableLedgerPanel() {
       {spec.needsMagnitude && (
         <div style={{ marginBottom: SP.md }}>
           <span style={labelStyle(mobile)}>How much</span>
-          <Segmented options={BAND_OPTIONS} value={band} onChange={setBand} ariaLabel="Magnitude" />
+          <Segmented options={BAND_OPTIONS} value={band} onChange={setBand} ariaLabel="How much" />
         </div>
       )}
 
@@ -224,11 +226,11 @@ export default function TableLedgerPanel() {
           style={{ ...selectStyle, resize: 'vertical', minHeight: 44 }}
         />
         <p style={{ fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: MUTED, margin: `${SP.xs}px 0 0` }}>
-          Kept verbatim on the receipt. Flavor only: the engine does not read it.
+          Your words are kept as written; they do not change the effect.
         </p>
       </div>
 
-      {incidentNeedsCanon && (
+      {incidentNeedsCanon && savedHere && (
         <p style={{ fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: AMBER_DEEP, margin: `0 0 ${SP.sm}px` }}>
           Canonize this settlement to write a chronicle line.
         </p>

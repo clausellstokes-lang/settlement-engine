@@ -28,15 +28,14 @@ import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import {
-  GOLD_BG, GOLD_TXT, INK, BODY, SECOND, BORDER, sans, SP, FS, swatch, AMBER_DEEP } from '../theme.js';
+  GOLD_TXT, INK, BODY, SECOND, BORDER, sans, SP, FS, swatch, AMBER_DEEP } from '../theme.js';
 import { TINT_GOLD, TINT_VIOLET } from './accountTheme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
 // Matches the "Purchase Credits" block-label idiom in the parent section.
-const blockLabel = (mobile) => ({
+const blockLabel = (_mobile) => ({
   display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: SP.md,
-  fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: SECOND,
+  fontSize: FS['14'], fontWeight: 700, color: SECOND,
   textTransform: 'uppercase', letterSpacing: '0.06em',
 });
 
@@ -77,10 +76,10 @@ export function ReferralCard({ auth }) {
     <div style={{ marginTop: SP.lg }}>
       <div style={blockLabel(mobile)}>{t('account.referralLabel')}</div>
       <div style={{
-        background: GOLD_BG, padding: SP.lg,
+        // ACCOUNT SHEET 1: on the paper, no gold ground.
         display: 'flex', flexDirection: 'column', gap: SP.sm,
       }}>
-        <span style={{ fontSize: FS.sm, color: BODY, lineHeight: 1.55, fontFamily: sans }}>
+        <span style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.55, fontFamily: sans }}>
           {auth.isFounder ? t('account.referralBodyFounder') : t('account.referralBody')}
         </span>
         {accountNumber ? (
@@ -94,7 +93,7 @@ export function ReferralCard({ auth }) {
                 background: TINT_GOLD, color: GOLD_TXT,
                 border: `1px solid ${BORDER}`,
                 fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-                fontSize: FS.sm, fontWeight: 700, letterSpacing: '0.04em',
+                fontSize: FS['14'], fontWeight: 700, letterSpacing: '0.04em',
               }}
             >
               {accountNumber}
@@ -110,7 +109,7 @@ export function ReferralCard({ auth }) {
             </Button>
           </div>
         ) : (
-          <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: SECOND }}>{t('account.referralNoId')}</span>
+          <span style={{ fontSize: FS['14'], color: SECOND }}>{t('account.referralNoId')}</span>
         )}
       </div>
     </div>
@@ -193,9 +192,6 @@ export function RedeemBlock({ onNavigatePricing }) {
         background: TINT_VIOLET, padding: SP.lg,
         display: 'flex', flexDirection: 'column', gap: SP.sm,
       }}>
-        <span style={{ fontSize: proseFontSize(FS.xs, mobile), color: SECOND, lineHeight: 1.5 }}>
-          {t('account.redeemHint')}
-        </span>
         <form onSubmit={apply} style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', alignItems: 'center' }}>
           <input
             aria-label={t('account.redeemLabel')}
@@ -208,7 +204,7 @@ export function RedeemBlock({ onNavigatePricing }) {
               flex: '1 1 180px', minWidth: 180, minHeight: 44,
               padding: `${SP.sm}px ${SP.md}px`,
               border: `1px solid ${BORDER}`,
-              fontSize: FS.sm, fontFamily: sans, color: INK,
+              fontSize: FS['14'], fontFamily: sans, color: INK,
             }}
           />
           <Button
@@ -226,7 +222,7 @@ export function RedeemBlock({ onNavigatePricing }) {
           <div
             role="status"
             style={{
-              fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5, fontFamily: sans,
+              fontSize: FS['14'], lineHeight: 1.5, fontFamily: sans,
               color: note.tone === 'ok' ? swatch['#2A7A2A'] : AMBER_DEEP,
             }}
           >

@@ -6,6 +6,7 @@
  * status shows, save errors surface, and a signed-out visitor sees nothing.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 const mocks = vi.hoisted(() => ({
@@ -68,7 +69,7 @@ describe('AccountAutoReloadPanel', () => {
   test('shows the open-attempt verification line for a requires_action attempt', async () => {
     mocks.fetchStatus.mockResolvedValue({ thisMonthSpentCents: 459, openAttempt: { state: 'requires_action', creditsDelta: 23, amountCents: 459 } });
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    expect(await screen.findByText(/needs card verification/i)).toBeTruthy();
+    expect(await screen.findByText(/needs your card confirmed/i)).toBeTruthy();
     expect(screen.getByText(/\$4\.59 of/i)).toBeTruthy();
   });
 

@@ -6,10 +6,11 @@
  * its own surface, not a mode listed here.
  */
 
+import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { GOLD, GOLD_BG, INK, MUTED, SECOND, BORDER2, CARD, serif_, SP, FS, ELEV } from '../theme.js';
 import { backgroundImageUrl, MODE_BACKGROUNDS } from '../../config/pageBackgrounds.js';
 
-export function ModeSelector({ mode, onModeChange, large = false }) {
+export function ModeSelector({ mode, onModeChange, large = false, plain = false }) {
   // The wizard exposes two named generation modes:
   //   - Basic    (formerly "Quick"): one-screen config + Generate.
   //     The hero's instant generation routes here under the hood so
@@ -25,6 +26,10 @@ export function ModeSelector({ mode, onModeChange, large = false }) {
     { id: 'advanced', label: 'Advanced', desc: 'Every dial: institutions, services, trade.' },
   ];
 
+  // `plain` (Create's first screen on the paper; the owner's ruling of 2026-12-09, SITE-PAGE CREATE FIRST 4): each
+  // mode is the product's plain button face as the grammar draws a plain action (`sg-btn sg-btn--plain`, square, no
+  // shadow), its name in the strong ink and its line under it in the secondary ink. What each button does is unchanged.
+  const plainOn = plain && !large;
   return (
     <div style={{
       display: 'flex',
@@ -53,8 +58,16 @@ export function ModeSelector({ mode, onModeChange, large = false }) {
             aria-pressed={active}
             aria-label={label}
             onClick={() => onModeChange(id)}
-            className={`sf-mode-card${large ? ` mode-card-bg${active ? ' is-active' : ''}` : ''}`}
-            style={{
+            className={plainOn ? 'sg-btn sg-btn--plain' : `sf-mode-card${large ? ` mode-card-bg${active ? ' is-active' : ''}` : ''}`}
+            style={plainOn ? {
+              flex: '1 1 150px',
+              maxWidth: 260,
+              minHeight: 44,
+              padding: `${SP.xl - 2}px ${SP.lg}px`,
+              flexDirection: 'column',
+              whiteSpace: 'normal',
+              textAlign: 'center',
+            } : {
               flex: large ? '1 1 280px' : '1 1 150px',
               maxWidth: large ? 360 : 260,
               minHeight: 44,
@@ -97,11 +110,11 @@ export function ModeSelector({ mode, onModeChange, large = false }) {
               fontSize: large ? FS.xxl : FS.lg,
               fontWeight: 700,
               fontFamily: serif_,
-              color: active ? INK : (large ? INK : SECOND),
+              color: plainOn ? 'var(--oc-ink-strong)' : active ? INK : (large ? INK : SECOND),
             }}>
               {label}
             </div>
-            <div style={{ fontSize: large ? FS.md : FS.sm, color: MUTED, marginTop: SP.xs }}>{desc}</div>
+            <div style={{ fontSize: large ? FS.md : FS.sm, color: plainOn ? 'var(--oc-ink-secondary)' : MUTED, marginTop: SP.xs }}>{desc}</div>
           </button>
         );
       })}

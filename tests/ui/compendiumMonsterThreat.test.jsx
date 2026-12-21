@@ -24,7 +24,8 @@ import { TiersTab } from '../../src/components/compendium/CatalogTabs.jsx';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const CANONICAL_ARMS = ['heartland', 'frontier', 'plagued'];
-const DISPLAY_NAMES = ['Safe Heartland', 'Active Frontier', 'Embattled Region'];
+// STRICT E 2 (ruled 17:46 UTC): Create's words now, letter for letter (old 'Safe Heartland', 'Active Frontier', 'Embattled Region').
+const DISPLAY_NAMES = ['Safe heartland', 'Active frontier', 'Embattled region'];
 
 afterEach(cleanup);
 
@@ -40,21 +41,39 @@ describe('compendium monster threat — bound to the producer, no phantom rungs'
   });
 
   test('the Tiers tab renders the three display names and no phantom Dangerous rung', () => {
+    const cfg0 = readFileSync(join(ROOT, 'src/components/ConfigurationPanel.jsx'), 'utf8');
     const { container } = render(<TiersTab />);
     const text = container.textContent || '';
     for (const name of DISPLAY_NAMES) {
       expect(text.includes(name), `Tiers tab missing threat display name "${name}"`).toBe(true);
     }
-    // The threat section names all three canonical arms in its intro.
-    for (const arm of CANONICAL_ARMS) expect(text.toLowerCase().includes(arm), `intro missing "${arm}"`).toBe(true);
+    // STRICT E 2 (row 77, moved with its string): the note no longer names the three keys
+    // (old: "The regional threat, set when a settlement is forged. It has three arms (heartland,
+    // frontier, plagued)."; new: "Chosen in Create under Regional Threat, or rolled when a settlement is forged."). The binding the
+    // keys carried is held tighter instead: each display name the tab prints is, letter for letter,
+    // the label Create's control gives its arm.
+    expect(text.includes('Chosen in Forge under Regional threat, or rolled when a settlement is forged.')).toBe(true);
+    expect(cfg0.includes('<Lbl topic="monster-threat">Regional threat</Lbl>'), 'the note names the control as Forge prints it').toBe(true);
+    const cfg = readFileSync(join(ROOT, 'src/components/ConfigurationPanel.jsx'), 'utf8');
+    CANONICAL_ARMS.forEach((arm, i) => {
+      expect(cfg.includes(`<option value="${arm}">${DISPLAY_NAMES[i]}</option>`), `Create's "${arm}" is not labelled "${DISPLAY_NAMES[i]}"`).toBe(true);
+    });
   });
 
   test('no archetype condition references a phantom threat arm', () => {
+    // STRICT E 2 (moved with its strings): a condition names a threat as Create prints it (old:
+    // "threat: plagued"; new: "Embattled Region"). No condition carries a key form, and every threat
+    // word a condition holds is one of the three display names.
+    let named = 0;
     for (const a of CD.archetypes.entries) {
-      const m = /threat:\s*([a-z]+)/.exec(a.cond || '');
-      if (m) {
-        expect(CANONICAL_ARMS.includes(m[1]), `archetype "${a.name}" cond uses phantom threat "${m[1]}"`).toBe(true);
+      const cond = a.cond || '';
+      expect(/threat:/.test(cond), `archetype "${a.name}" cond keeps a key form`).toBe(false);
+      expect(/\b(dangerous|safe)\b(?! heartland)/i.test(cond), `archetype "${a.name}" cond uses a phantom threat`).toBe(false);
+      for (const name of DISPLAY_NAMES) if (cond.includes(name)) named += 1;
+      for (const word of ['Heartland', 'Frontier', 'Embattled', 'Plagued']) {
+        if (cond.toLowerCase().includes(word.toLowerCase())) expect(DISPLAY_NAMES.some((n) => cond.includes(n)), `archetype "${a.name}" cond names a threat outside the three`).toBe(true);
       }
     }
+    expect(named).toBe(6);
   });
 });
