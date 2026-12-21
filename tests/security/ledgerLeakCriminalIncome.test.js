@@ -45,7 +45,7 @@ const asPrinted = (row) => ({ ...row, weight: undefined });
 /** A row without its figure (FIGURES: a players' page prints each row's share of the rows it prints). */
 const figureless = (row) => ({ ...asPrinted(row), percentage: undefined });
 /** The shares the players' page prints on the found towns, as measured on the figures lane (they sum to 100). */
-const SHARES_8279 = [31, 19, 14, 13, 9, 8, 6];
+const SHARES_8279 = [31, 20, 14, 14, 9, 6, 6];
 const SHARES_R2_11 = [24, 14, 9, 8, 7, 6, 5, 5, 5, 5, 5, 4, 3];
 const crimRow = (doc) => (doc?.economicState?.incomeSources || []).find(r => r && r.isCriminal) || null;
 const sources = (doc) => (doc?.economicState?.incomeSources || []).map(r => r.source);
