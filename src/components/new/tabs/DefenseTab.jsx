@@ -1,8 +1,8 @@
-import React, { useState } from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import React from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { safetyLineSaidOnce } from '../../../domain/display/guardLineUnderTheLaw.js';
 import '../../../styles/organicDevices.css'; import '../../../styles/organicSystems.css'; // THE NEW LOOK (LOOK SYSTEMS 3): the kit's sheet and the lane's own
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionHead, SectionFold, Entry, GroupLabel, Rating, ClerksWord } from '../../organic/Devices.jsx';
+import { SectionHead, SectionFold, Entry, GroupLabel, Rating, ClerksWord, Unfolded } from '../../organic/Devices.jsx';
 
 import {buildThreatAssessment, disasterReadinessScore} from '../../../domain/display/threatAssessment.js';
 import { safetyShownOf, safetyAudienceOf } from '../../../domain/display/safetyShown.js'; // PAGE-1 SAFETY (F3a): the label, and the owner's line beside it
@@ -187,7 +187,6 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   // omitted prop is a reader; every other use of the two flags keeps its default of false, exactly as the signature gave it.
   const publicDossier = publicDossierPassed === undefined ? false : publicDossierPassed;
   const playerView = playerViewPassed === undefined ? false : playerViewPassed;
-  const [expandedThreat, setExpandedThreat] = useState(null);
   // The Armed Forces section's own open state is the kit's section fold's now (open on first paint, as before); the old
   // tab's phone floor (useIsMobile with proseFontSize) left with its inline sizes: the kit's sheet sets the type on a phone.
   if (!r) return null;
@@ -414,33 +413,25 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
           {threats.map(({label,assess},i)=>{
             const sc = threatScores[label]||0;
             const badge = statusCase(scoreBand(sc));
-            const isExp = expandedThreat===i;
             const rowLine = threatSentenceFor(label);
             // The bar is the kit's rating: its word the band, its rule filled to the score (the census's register row).
             const rating = { word: badge, level: sc };
             return (
-              // THE ROW IS THE KIT'S FOLD, AS THE REBUILT POWER TAB'S REGISTER ROWS ARE: its summary the row's entry (the
-              // label, the band and its rule, DS-DEF-2's line under it), its body the assessment and the funding note,
-              // printed only while it is open. One row opens at a time, as the old rows did; the summary carries the old
-              // control's spoken name (the label and the band), so the line under it does not become the control's name.
+              // THE ROW, ALWAYS OPEN (NO FOLDS F9; the owner's words of 2026-12-21, "Remember there are no collapsible in the
+              // dossier."): the row's entry (the label, the band and its rule, DS-DEF-2's line under it), then the assessment
+              // and the funding note.
               <div key={i} className="lk-defense-at">
-                <details className="lk-fold" open={isExp}>
-                  <summary className="lk-fold__summary" aria-label={`${label} ${badge}`}
-                    onClick={(e)=>{e.preventDefault();setExpandedThreat(isExp?null:i);}}>
+                <Unfolded summary={
                     <Entry name={label} particulars={<Rating {...rating}/>}>
                       {/* DS-DEF-2 for THIS row, in the town's own voice, under the bar it is about.
                           A row whose pool the corpus is silent about shows nothing here (R-DST-K);
                           the bar, its band word and its assessment are untouched either way. */}
                       {rowLine&&<SystemsLines lines={[rowLine]} settlementName={r.name} tier={r.tier} className="lk-i"/>}
                     </Entry>
-                  </summary>
-                  <div className="lk-fold__body">
-                    {isExp&&<>
-                      <p className="lk-prose">{assess}</p>
-                      {fundingNotes[label]&&<p className="lk-detail lk-i lk-secondary">{fundingNotes[label]}</p>}
-                    </>}
-                  </div>
-                </details>
+                }>
+                  <p className="lk-prose">{assess}</p>
+                  {fundingNotes[label]&&<p className="lk-detail lk-i lk-secondary">{fundingNotes[label]}</p>}
+                </Unfolded>
               </div>
             );
           })}
