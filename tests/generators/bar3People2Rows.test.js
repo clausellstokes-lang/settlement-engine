@@ -44,7 +44,10 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
 ]);
 /** KEEP: [town, a true line that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([
-  ['r2r-village-29', 'Lofn Halfdarson once paid a fine that would have ruined Thorstein Ljotsson'], // the debtor's own secret agrees
+  // RE-AIMED BY THE NEW KINDS (TIES 3, the owner's order of 2026-12-21): r2r-village-29's debt is now dealt Patron and
+  // Client; no r2r-village of 600 prints the fine line where the debtor's secret agrees, so the claim moves to the lowest
+  // r2r-village whose debt line the debtor's own secret agrees with (was Lofn Halfdarson and Thorstein Ljotsson)
+  ['r2r-village-23', 'Hemavati Chatterjee nursed Hemant Kapur through a winter fever when no one else would come.'], // the debtor's own secret agrees
   // BAR3-CLOSE-SWEEP-A (2026-11-15): the same famine secret in the places branch's b7bf413a7 words (H1), P4's sentence name
   ['r2r-village-24', 'decisions taken by the Elder Council'], // a name with no slash is its own sentence name; NAMES-2 (CN1): the article (NAMES-1 moved the text; this pin was left)
 ]);
