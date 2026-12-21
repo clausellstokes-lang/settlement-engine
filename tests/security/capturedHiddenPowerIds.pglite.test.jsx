@@ -140,9 +140,12 @@ describe('(a) a captured hidden power on every road, by the real writers', () =>
         for (const form of minted) expectAbsentWithAnchor(text, form, road === 'link' ? openCard : UNSEEN, `${h} on ${road}: ${form}`);
       }
       // every reference still joins: the history line's id and the news line's id name the same new faction id
-      const hist = roads.gallery.data.history.historicalEvents.find((e) => e.campaignEventId);
+      // RE-AIMED (the chair's named change (3)(a) of 2026-12-21): read on the same captured town served with its capture card left
+      // open (227 sends no card the maker closes); the check itself unchanged
+      const open = (await serve(rec, { eventLog: news })).roads;
+      const hist = open.gallery.data.history.historicalEvents.find((e) => e.campaignEventId);
       expect(hist.campaignEventId).toBe(`campaign.faction_capture.${saveId}:${UNSEEN}.3`);
-      expect(roads.gallery.chronicle.map((e) => e.id)).toContain(`wizard_news.3.faction_capture.${saveId}:${UNSEEN}`);
+      expect(open.gallery.chronicle.map((e) => e.id)).toContain(`wizard_news.3.faction_capture.${saveId}:${UNSEEN}`);
     }
   }, 600_000);
 });
