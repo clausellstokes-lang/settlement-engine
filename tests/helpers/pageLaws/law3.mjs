@@ -90,9 +90,9 @@ export function law3(T, town) {
   }
 
   // L3.failedFood: a failed food source among the commodities available / produced locally
-  const failedIdx = res.findIndex((l) => /^✗ Failed this year · /.test(l));
+  const failedIdx = res.findIndex((l) => /^Failed this year · /.test(l));
   if (failedIdx >= 0) {
-    const f = res[failedIdx].replace(/^✗ Failed this year · /, '').trim().toLowerCase();
+    const f = res[failedIdx].replace(/^Failed this year · /, '').trim().toLowerCase();
     const re = FAILED_FOOD[f] || new RegExp(`\\b${f}\\b`, 'i');
     const ag = { tab: 'Systems/Resources', i: failedIdx, line: res[failedIdx] };
     const ca = res.findIndex((l) => l === 'Commodities available');

@@ -47,7 +47,7 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
         eyebrow="10"
-        title="Defence & Security"
+        title="Defence & security"
         accent={narrativeMode ? palette.ai : palette.gold}
       />
 

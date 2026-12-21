@@ -41,7 +41,7 @@ export default function PartyLinkView({ dossier, auth, onReport, reportBusy, sta
         </h1>
         <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700 }}>
           {author ? `Shared with the players by ${author}. ` : 'Shared with the players. '}
-          This link is private; the settlement is not listed in the gallery through it.
+          This private link is not listed in the Gallery.
         </p>
       </header>
       <section style={{ minWidth: 0 }}>

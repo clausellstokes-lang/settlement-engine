@@ -63,7 +63,7 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
         eyebrow="17"
-        title="History & Founding"
+        title="History & founding"
         accent={narrativeMode ? palette.ai : palette.gold}
         sub={h.age != null ? `${h.age} ${h.age === 1 ? 'year' : 'years'} old` : null}
       />
@@ -298,7 +298,7 @@ function TensionRow({ tension, idx, voices = null, cardId = '' }) {
       </View>
       {tension.parties?.length > 0 && (
         <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginBottom: 2 }}>
-          Parties: {tension.parties.map(p => label(p) || humanize(String(p))).join('  vs  ')}
+          Parties: {tension.parties.map(p => label(p) || humanize(String(p))).join(' against ')}
         </Text>
       )}
       {tension.description && (

@@ -120,7 +120,7 @@ describe('ROW — no roster row carries a padlock (owner order 2026-09-17)', () 
       const rowControls = [...row.querySelectorAll('.lk-verb')];
       const names = [...row.querySelectorAll('.lk-verb__hint')].map((n) => n.textContent || '');
       // THE ANCHOR is the pin, which lives in the same row header the padlock sat in.
-      const pinTitle = names.find((t) => t.startsWith('Pin this NPC'));
+      const pinTitle = names.find((t) => t.startsWith('The AI leaves a pinned NPC unchanged.'));
       expect(pinTitle, 'the pin affordance is still on the row').toBeTruthy();
       expect(rowControls.length, `a second row control is back under ${JSON.stringify(locks)}`).toBe(1);
       for (const retired of RETIRED_LOCK_WORDS) {

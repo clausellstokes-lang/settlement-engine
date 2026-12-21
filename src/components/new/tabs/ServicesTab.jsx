@@ -167,7 +167,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
       }
     }
   }), [services]);
-  if (!hasServices) return <Surface as="article" className="lk-page lk-services-page"><p className="lk-services-line">Forge a settlement to see available services.</p></Surface>;
+  if (!hasServices) return <Surface as="article" className="lk-page lk-services-page"><p className="lk-services-line">No services recorded.</p></Surface>;
 
   const { b, sets } = entries;
   const rowAudience = publicDossier ? 'reader' : 'owner';
@@ -180,7 +180,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
       <div ref={root}>
         <NarrativeNote note={narrativeNote} />
         <div className="lk-services-head">
-          {b.hasCustom && <span className="lk-services-hint">custom content</span>}
+          {b.hasCustom && <span className="lk-services-hint">Custom content</span>}
         </div>
         {b.ordinaryLine && <p className="lk-services-line lk-i" data-testid="services-ordinary-times">{b.ordinaryLine}</p>}
         <>

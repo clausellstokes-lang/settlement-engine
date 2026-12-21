@@ -5,7 +5,7 @@
  * exploitationGroupsShown`) printed the famine's failed source in the Full group, and the PDF's chain table and the
  * Foundry journal ("| Fish | full | — | — |") read the same rows: 15 of the census's 44 famine towns at cb4ae58f0. The row
  * reads the record's failed source (`economicState.foodSecurity.foodRecord.failedSource`, `famineFailedResourceOf`) and is
- * shown FAILED on every surface: the tab's card "✗ Failed this year", the PDF's group "Failed this year", the
+ * shown FAILED on every surface: the tab's card "Failed this year", the PDF's group "Failed this year", the
  * journal's "| Fish | failed |". Kept: the same resource "Fully exploited" in a town with no famine, and a famine town's
  * other full rows. Births of the census's own seeds (CENSUS-3 seedcfg.mjs :: cfgFor); every cured pair red at the base.
  */
@@ -81,7 +81,7 @@ describe('V2: the food a famine failed is shown failed, on the tab and on every 
         const placed = Object.entries(g).flatMap(([stage, group]) => group.map((x) => `${stage}|${String(x.card.rawResource)}`));
         expectAbsentWithAnchor(placed, `full|${res}`, `failed|${res}`, `${seed}: the exploitation groups`);
         expect(g.failed.map((x) => String(x.card.rawResource)), `${seed}: ${res} is in the failed group`).toContain(res);
-        expect(tabText(town), `${seed}: the tab prints "Failed this year" for ${res}`).toContain(`✗ Failed this year${cell}`);
+        expect(tabText(town), `${seed}: the tab prints "Failed this year" for ${res}`).toContain(`Failed this year${cell}`);
         const { pdf, journal } = exportsOf(town);
         expectAbsentWithAnchor(pdf, `${res}|full`, `${res}|failed`, `${seed}: the PDF chain rows`);
         expect(pdf, `${seed}: the PDF prints ${res} failed`).toContain(`${res}|failed`);

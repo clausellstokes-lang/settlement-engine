@@ -63,8 +63,8 @@ import SessionMode from '../../src/components/session/SessionMode.jsx';
 import { ECONOMY_FRESHNESS_SENTENCES, economyFreshnessNote } from '../../src/domain/display/economyFreshness.js';
 
 // W1 ECO second seat (2026-11-07): re-keyed, not loosened, with the sentence's rewrite under the owner's style law.
-const ECON_NOTE = /^Something has changed in this town since these tallies were taken, and it may not show in them yet\.$/;
-const SVC_NOTE = /^Something has changed in this town since this list of houses and services was drawn up, and it may not show on it yet\.$/;
+const ECON_NOTE = /^An event has changed this town since these figures were counted\. They may not show it yet\.$/; // RE-AIMED (WORDS 2, group B)
+const SVC_NOTE = /^An event has changed this town since this list was drawn up\. It may not show it yet\.$/;
 
 function entry(source, changeType) {
   return { at: null, source, changeType, changeLabel: null, preservedWorldConditionIds: [] };
@@ -277,8 +277,8 @@ describe('the freshness note speaks the settlement\'s own tier noun (SW-9, the a
   it('a thorp reads "this thorp", a town keeps the constant byte-for-byte', () => {
     const thorp = { ...makeSettlement(STALE_TRAIL), tier: 'thorp' };
     expect(economyFreshnessNote(thorp, 'tallies'))
-      .toBe('Something has changed in this thorp since these tallies were taken, and it may not show in them yet.');
-    expect(economyFreshnessNote(thorp, 'catalog')).toContain('in this thorp since');
+      .toBe('An event has changed this thorp since these figures were counted. They may not show it yet.');
+    expect(economyFreshnessNote(thorp, 'catalog')).toContain('changed this thorp since'); // RE-AIMED (WORDS 2, group B)
     expect(economyFreshnessNote(makeSettlement(STALE_TRAIL), 'tallies')).toBe(ECONOMY_FRESHNESS_SENTENCES.tallies);
   });
 });

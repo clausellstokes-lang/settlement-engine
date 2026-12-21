@@ -249,7 +249,7 @@ const FABRIC_LABEL = 'The fabric of the settlement';
 export function InstitutionsTab({ settlement, canAuthor = false, publicDossier = false, playerView = false }) {
   const { entries, houses, fabric, fabricRoll, ctx } = useMemo(() => housesPageOf(settlement, { publicDossier, playerView, canAuthor }), [settlement, publicDossier, playerView, canAuthor]);
   const { marks } = ctx;
-  if (!entries.length) return <Surface as="article" className="lk-page lk-houses-page"><p className="lk-houses-line">No institutions are recorded for this settlement.</p></Surface>;
+  if (!entries.length) return <Surface as="article" className="lk-page lk-houses-page"><p className="lk-houses-line">No institutions recorded.</p></Surface>;
   return (
     <Surface as="article" className="lk-page lk-houses-page">
       <div className="lk-houses-head"><AddMark kind="institution" label={TOWN_PAGE_WORDS.addInstitution} /></div>

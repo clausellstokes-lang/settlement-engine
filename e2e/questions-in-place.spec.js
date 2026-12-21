@@ -72,13 +72,13 @@ for (const viewport of [DESK, TABLET]) {
     let where = await actions(page);
     await where.getByRole('button', { name: 'Cancel', exact: true }).click();
     const q = await askedInPlace(page, where);
-    expect(await said(q)).toBe('Leave this edit? This edit is not saved and will be lost. Keep editing Discard and go back');
+    expect(await said(q)).toBe('Leave this edit? This edit is not saved and will be lost. Keep editing Discard edit');
     await expect(q.getByRole('button', { name: 'Keep editing' })).toBeFocused();
     await q.getByRole('button', { name: 'Keep editing' }).click();
     await expect(page.locator('[data-edit-kit-page]')).toBeVisible();
     where = await actions(page);
     await where.getByRole('button', { name: 'Cancel', exact: true }).click();
-    await (await askedInPlace(page, where)).getByRole('button', { name: 'Discard and go back' }).click();
+    await (await askedInPlace(page, where)).getByRole('button', { name: 'Discard edit' }).click();
     await expect(page.locator('[data-edit-kit-page]')).toHaveCount(0);
   });
 

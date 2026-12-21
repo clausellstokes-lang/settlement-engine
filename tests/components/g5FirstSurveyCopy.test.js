@@ -57,8 +57,9 @@ describe('G5 first-survey framing — ViabilityTab (Outlook)', () => {
   // headers no longer carry their own "· First Survey" suffix.
   test('the page carries ONE vintage label, and the coaching caption is gone', () => {
     const src = read(VIABILITY_TAB);
-    expect(src).toMatch(/Judged at the first survey\./);
-    expect(src.match(/first survey/gi) || [], 'the vintage is said once in this file').toHaveLength(1);
+    // RE-AIMED (WORDS 2, the chair's ruling on the sameness census): the label is read from its one home, copy/sectionHelp.js
+    expect(src).toMatch(/import \{ FIRST_SURVEY_SENTENCE \} from '\.\.\/\.\.\/\.\.\/copy\/sectionHelp\.js';/);
+    expect(src.match(/= FIRST_SURVEY_SENTENCE;/g) || [], 'the vintage is read once in this file').toHaveLength(1);
     // Negative: the coaching sentences stay dead.
     expect(src).not.toMatch(/This tab checks whether/); // anchored: the toMatch on the vintage label above reads this same source
     expect(src).not.toMatch(/economically optimised/); // anchored: same source as the toMatch above
@@ -86,9 +87,9 @@ describe('G5 first-survey framing — OverviewTab', () => {
     // whose second sentence is the shared vintage constant the document's chapter prints too.
     const src = read(OVERVIEW_TAB);
     expect(src).toMatch(/pill=\{SECTION_HELP\.systemsHealth\}/); // re-aimed (LOOK SUMMARY 1): the head of the kit's section fold carries its "?" as `pill`
-    expect(src).not.toMatch(/>As judged at the first survey/); // anchored: the help prop is asserted on this same source one line above
+    expect(src).not.toMatch(/>Judged at the first survey/); // anchored: the help prop is asserted on this same source one line above
     const copy = read('src/copy/sectionHelp.js');
-    expect(copy).toMatch(/As judged at the first survey · Food Security is re-judged as your campaign goes on\./);
+    expect(copy).toMatch(/Judged at the first survey · Food Security is re-judged as your campaign goes on\./); // RE-AIMED (WORDS 2, group B)
     expect(src).not.toMatch(/See Viability tab/); // anchored: the same source carries the help prop matched above
   });
 

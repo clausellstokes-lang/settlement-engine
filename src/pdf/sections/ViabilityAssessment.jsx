@@ -16,6 +16,7 @@ import {
 } from '../primitives/Dense.jsx';
 import { viabilityHeadline, viabilityTone } from '../lib/headlines.js';
 import { Pill } from '../primitives/Pill.jsx';
+import { FIRST_SURVEY_SENTENCE } from '../../copy/sectionHelp.js';
 import { Callout } from '../primitives/Callout.jsx';
 import { EditableText, EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt, swatch } from '../theme.js';
@@ -54,7 +55,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
         eyebrow="11"
-        title="Viability Assessment"
+        title="Outlook"
         accent={narrativeMode ? palette.ai : palette.gold}
         sub={verdict.label}
       />
@@ -79,7 +80,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
           style={{ ...type.body, fontSize: pt['9.5'] }}
         />
         <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 2 }}>
-          Judged at the first survey.
+          {FIRST_SURVEY_SENTENCE}
         </Text>
       </Callout>
 

@@ -54,9 +54,9 @@ const PARTS_DOT = <><span className="lk-people-dot">{' ·'}</span>{' '}</>;
 export const groupAddressOf = (label) => `people-group-${slugify(label)}`;
 
 /** The live tally's title and the pin's two titles, word for word. */
-const TALLY_TITLE = 'Pinned NPCs are protected from AI rewrites. Their goal and secret won\'t be rewritten.';
-const PINNED_TITLE = 'Pinned. The AI will not rewrite this NPC.';
-const UNPINNED_TITLE = 'Pin this NPC so the AI leaves it unchanged.';
+const TALLY_TITLE = 'The AI leaves pinned NPCs unchanged.';
+const PINNED_TITLE = 'The AI leaves this NPC unchanged.';
+const UNPINNED_TITLE = 'The AI leaves a pinned NPC unchanged.';
 
 /**
  * ProseParagraph.jsx :: MentionText, mirrored with the look's link form (E-28 point 6), as the Institutions twin's
@@ -244,7 +244,7 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedI
     return (
       <Surface as="article" className="lk-page lk-people-page">
         <AddMark kind="person" label={TOWN_PAGE_WORDS.addPerson} />{/* TOWN PAGES 4: the plus, for the maker alone (AddMark.jsx) */}
-        <p className="lk-people-empty">No key NPCs are recorded for this settlement.</p>
+        <p className="lk-people-empty">No key NPCs recorded.</p>
         {unaffiliates}
       </Surface>
     );

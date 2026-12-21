@@ -24,7 +24,7 @@ import { magicWorksAt } from '../worldPulse/magicWorksAt.js';
 import { deriveMagicReliance } from '../magicReliance.js';
 
 /** The dossier row labels that grade or describe magic. */
-const MAGIC_GRADE_LABEL = /Magical Capability|Magical stability|Reliance on magic|(?:Economic|Military|Medical|Infrastructure) role: /;
+const MAGIC_GRADE_LABEL = /Magical capability|Magical stability|Reliance on magic|(?:Economic|Military|Medical|Infrastructure) role: /;
 
 /** @typedef {{ code: string, message: string, excerpt: string }} MagicWordsFinding */
 

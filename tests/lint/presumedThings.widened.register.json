@@ -427,8 +427,8 @@
    [
     "house: library",
     "family",
-    "Clone the public-safe version into your library",
-    "d648fdfb4431425e"
+    "Adds the version readers see to your Library.",
+    "bfababa3972a2573"
    ]
   ],
   "src/components/gallery/MapShareEditor.jsx": [
@@ -969,14 +969,6 @@
     "word",
     "This place leans on its spellcasters: some of what it eats or makes, or some of the trouble it keeps at bay, depends on ",
     "e2581ae22f168324"
-   ]
-  ],
-  "src/components/new/tabs/ServicesTab.jsx": [
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "Forge a settlement to see available services.",
-    "bffce3c33dfc5808"
    ]
   ],
   "src/components/new/tabs/ViabilityTab.jsx": [

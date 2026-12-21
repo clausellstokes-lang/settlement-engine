@@ -84,9 +84,9 @@ describe('ruling 1 — where magic does not work, no magic-grade row prints', ()
     for (const { seed, settlement } of OFF) {
       const { overview, foundations, magic } = renderedText(settlement);
       // The rows around the magic rows still render: the sections are live.
-      if (!overview.includes('Economic Resilience') || !foundations.includes('Social trust')
+      if (!overview.includes('Economic resilience') || !foundations.includes('Social trust')
         || !magic.includes('Magic does not function in this world')) dark.push(seed);
-      if (/Magical Capability|Reliance on magic/.test(overview)
+      if (/Magical capability|Reliance on magic/.test(overview)
         || /Magical stability|Reliance on magic/.test(foundations)
         || /role: |Reliance on magic/.test(magic)) graded.push(seed);
     }
@@ -185,7 +185,7 @@ describe('the standalone coherence check', () => {
     }
     expect(flagged).toEqual([]);
     const { settlement } = OFF[0];
-    const planted = magicWordsFindings(settlement, 'Systems Health Economic ResilienceWeak Magical CapabilityCritical');
+    const planted = magicWordsFindings(settlement, 'Systems Health Economic resilienceWeak Magical capabilityCritical');
     expect(planted.length).toBeGreaterThanOrEqual(1);
     expect(planted[0].code).toBe('MAGIC-GRADE-WHERE-MAGIC-FAILS');
   });

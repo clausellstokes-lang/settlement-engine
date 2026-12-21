@@ -435,7 +435,7 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
     const lean = joined(Overview({ settlement, vm, historyPrinted: false }));
     for (const d of descs) expect(lean, 'campaign_state: the Overview is the home').toContain(d);
     const full = joined(Overview({ settlement, vm, historyPrinted: true }));
-    expect(full).toContain('Each tension in full: History & Founding (17).');
+    expect(full).toContain('Each tension in full: History & founding (17).');
     for (const d of descs) expect(full).not.toContain(d); // anchored: the pointer to History is asserted one line above
   });
 

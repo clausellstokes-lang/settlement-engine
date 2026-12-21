@@ -91,6 +91,6 @@ describe('Versions in the kit\'s devices, in each of its states', () => {
     flagMock.mockReturnValue(false);
     const { container } = render(<VersionsTab save={saved()} />);
     expectKitPage(container);
-    expect(container.querySelector('p.lk-versions-line')?.textContent).toMatch(/Flip the flag to preview\.$/);
+    expect(container.querySelector('p.lk-versions-line')?.textContent).toBe('Under development'); // RE-AIMED (WORDS 2, group B)
   });
 });

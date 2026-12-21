@@ -37,8 +37,8 @@ export const SHARING = Object.freeze({
   copied: SHARE_SETTINGS.copied,
   hideAll: 'Hide all secrets',
   hideAllLine: 'Keeps every secret off the shared page. To show one, open its eye.',
-  yes: 'Yes',
-  no: 'No',
+  yes: 'On',
+  no: 'Off',
   galleryTitle: 'Gallery title',
   title: 'Title',
   summary: SHARE_SETTINGS.summary,
@@ -48,7 +48,7 @@ export const SHARING = Object.freeze({
   changes: 'Your shared page does not show your latest changes.',
   /** U5-C, in the status line's place while the town's served copy was taken before the new rules (the chair's words, held,
    *  approved under the owner's deferral; the owner's to strike), on the way chosen. */
-  fromBeforePublic: 'This page was shared before the sharing rules changed. It shows what it showed then, until you update it. Your next update hides every secret. To keep one showing, open its eye first. To keep them all, set Hide all secrets to No.',
+  fromBeforePublic: 'This page was shared before the sharing rules changed. It shows what it showed then, until you update it. Your next update hides every secret. To keep one showing, open its eye first. To keep them all, set Hide all secrets to Off.',
   fromBeforePrivate: 'This page was shared before the sharing rules changed. It shows what it showed then, until you update it.',
   /** The design's point (3): "Preview as reader" stays. A press that shows and hides the preview below the form. */
   preview: 'Preview as reader',

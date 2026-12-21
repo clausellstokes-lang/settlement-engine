@@ -164,7 +164,7 @@ describe('the empty state on a generated settlement with no ties (SW-9, STYLE-RU
     const thorp = { name: 'Hobb', tier: 'thorp', population: 40, npcs: [], relationships: [], neighbourNetwork: [], conflicts: [] };
     const { getByTestId, container } = render(React.createElement(RelationshipsTab, { settlement: thorp }));
     expect(getByTestId('relationships-empty').textContent.trim())
-      .toBe('No neighbours, ties between people or conflicts are recorded for this settlement.');
+      .toBe('No neighbours, ties between people or conflicts recorded.');
     expectAbsentWithAnchor(container.textContent || '', 'Generate a settlement', 'No neighbours, ties between people', 'the old instruction left');
   });
 });

@@ -88,7 +88,7 @@ describe("the Relationships tab in the kit's devices, on every face", () => {
         expect(t.querySelector('.lk-word')?.textContent, 'its kind the clerk\'s word').toBeTruthy();
         expect(t.querySelector('[data-sf-chrome]')?.textContent, 'its role line keeps its hook').toBeTruthy();
       }
-      expect(container.querySelector('button[aria-label="Toggle relationship between Oren Vask and Ilsa Morrow"][aria-expanded="false"]'), 'the tie\'s own open control, its spoken name unchanged').toBeTruthy();
+      expect(container.querySelector('button[aria-label="Oren Vask and Ilsa Morrow"][aria-expanded="false"]'), 'the tie\'s own open control, its spoken name unchanged').toBeTruthy();
       expect(container.querySelectorAll('section.lk-entry.lk-relationships-neighbour button[aria-expanded="false"]'), 'the neighbour\'s own open control').toHaveLength(1);
       expect(container.querySelectorAll('section.lk-entry.lk-relationships-contact'), 'the contact an entry').toHaveLength(1);
       expect(container.querySelectorAll('section.lk-entry.lk-relationships-engagement'), 'the engagement an entry').toHaveLength(1);

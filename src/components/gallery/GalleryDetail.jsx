@@ -182,7 +182,7 @@ export default function GalleryDetail({
     // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views stands beside the day it was shared, in its letters:
     // the count the lower sheet printed, from the same field, in the same words.
     // (53): and the count of comments, which opens the Community tab at its comments
-    end: [dossier.publishedAt ? `Shared ${formatDate(dossier.publishedAt)}` : null, (Number(dossier.viewCount) === 1 ? '1 view' : `${formatNumber(dossier.viewCount)} views`),
+    end: [dossier.publishedAt ? `Shared ${formatDate(dossier.publishedAt)}` : null, `${formatNumber(dossier.viewCount)} views`,
       { key: 'comments', words: commentCount === 1 ? '1 comment' : `${formatNumber(commentCount)} comments`, tab: 'community_comments' }].filter(Boolean),
     // (53) THE MAKER: "by", the public name and the picture, where the listed read serves a name the maker chose to show (lib/gallery.js,
     // by publicIdentityOf alone); else nothing, and the day, the views and the comments stand alone
@@ -213,7 +213,7 @@ export default function GalleryDetail({
   // is not drawn until purchases open, and comes back by itself when they do (read from purchasesOpen() alone).
   const first = !purchasesAreOpen ? null : importEligible && isPremium
     ? { id: 'gv-import', words: imported ? 'Imported' : 'Import', onAction: () => onImport?.(dossier), busy: !!importBusy, disabled: !!imported,
-      quiet: !!imported, hint: imported ? null : 'Clone the public-safe version into your library' }
+      quiet: !!imported, hint: imported ? null : 'Adds the version readers see to your Library.' }
     : importEligible
       ? { id: 'gv-import', words: 'Import (premium)', onAction: () => onNavigate?.('pricing'),
         hint: 'Cartographer can import settlements.' }
@@ -224,7 +224,7 @@ export default function GalleryDetail({
         : null;
   const votes = Math.max(0, Number(dossier.netVotes) || 0);
   const voted = !!dossier.voteState?.voted;
-  const voteName = signedIn ? (voted ? 'Remove like' : 'Like') : 'Sign in to like';
+  const voteName = signedIn ? (voted ? 'Remove like' : 'Like') : 'Like, sign in to like';
   const visit = {
     acts: [
       ...(first ? [first] : []),

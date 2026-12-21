@@ -349,7 +349,7 @@ function terrainOf(townId) { return { city: 'forest', thorp: 'coastal' }[townId]
 function cap(w) { return String(w).replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toUpperCase()); }
 function hostOf(townId, face, titled) {
   const r = TOWNS[townId].record;
-  if (face === 'players') return { title: r.name, words: 'Shared with the players by A game master. This link is private; the settlement is not listed in the gallery through it.' };
+  if (face === 'players') return { title: r.name, words: 'Shared with the players by A game master. This private link is not listed in the Gallery.' };
   // R5 (c) (E-54 point 4 (d)): with the look's bar under it the tier and the population are the bar's; the listing's line
   // keeps what the bar does not say, the terrain and the day it was shared, in the host's own words and case.
   const meta = [resolveSettlementTerrain(r) || terrainOf(townId), `shared ${formatDate('2026-11-01T10:00:00Z')}`].filter(Boolean).map(cap);
