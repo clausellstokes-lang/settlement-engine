@@ -348,7 +348,7 @@ function CompendiumLink({ tab, label, desc }) {
 // seat has a line and no line names a seat the header does not have.
 export const NAV_DESCRIPTIONS = Object.freeze({
   generate: 'Forge a settlement. Signed in, choose Basic or Advanced.', // TABLE-2 row 26, ruled 13:15 UTC
-  settlements: 'Your saved settlements. With Cartographer, group them into campaigns, link them as neighbours, edit, rename and export without limit.',
+  settlements: 'Your saved settlements. With Cartographer, group them into campaigns and export without limit.',
   // The chair's ruling S4 (2026-11-10): the Realm hub (World Map + Pulse + Chronicle + Pantheon), held by routes.js.
   realm: 'The world map, with the region’s Pulse, Chronicle and Pantheon beside it.',
   compendium: 'How a settlement is forged, what it is made of, and how it runs.',
