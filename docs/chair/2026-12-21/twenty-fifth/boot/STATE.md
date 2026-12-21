@@ -128,6 +128,12 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) DONE AS FAR AS IT GOES WITHOU
   - FIGURES at 68f48c01 (unchanged by (c)): closure raw 1,227,156 (budget 1,175,492; RED, 51,664 over); gzip 389,163 (373,999; RED); Brotli 326,522 (313,994; RED). (Raw was 1,227,065 at BOOT 1's s1i: +91 from (b)'s sheet imports, the entry's list of lazy sheets.)
   - PROPOSED SMALLEST ANSWER (the chair's): the store's event actions become async with every caller awaiting (EventComposer, Timeline, DestroySettlementControl, the deity and pending-edit writers): a change of behaviour, so not built.
 
+- (d) STOP 3, 26c8ae27 (vite.config.js): MEASURE (scratch build, the emitted graph at 7b549d09): 149 modules in the engine chunk; 31 have an importer in another chunk; 16 of those import nothing that lands in the engine (leaves), each pinned to `engine-leaf-<name>`: generators/economy/incomeLineSiblings, economy/finishedGoodsDemand, economy/nativeEconomicInputs, people/poolMap, people/dealingLinesOfTown, services/institutionServices, stressNarrative, generationContext, pipeline, demandProfile, recordBatteryFindings, institutionToggleReader, tradeCommodity, threatDefensePolicy; lib/proseSeams; domain/supply/depositWithholding. The 15 non-leaves (goals, npcStructure, narrativeGenerator, npcGenerator, castPowers, structuralValidator, generateSettlementPipeline, representatives, serviceClassifier, rareSecrets, ties, stressGenerator, factionLeaderSecret, weightPass, powerGenerator) import into the engine: not pinned.
+  - engine chunk 962,011 -> 906,138 (ceiling 909,928): GREEN. Chunks that statically import the engine 51 -> 5 (GenerateWizard, TownAddingPage, composeInstantWorld, generationRequest, instantWorldBody): a real cut, not a ledger move. localPipeline keeps dynamic imports only.
+  - smoke:boot PASS (650/650, no cycle). first paint raw 1,227,156 -> 1,226,988; gzip 389,163 -> 389,061; Brotli 326,522 -> 326,415 (all RED, see (c)).
+  - tests run by name (VERIFY_DIST=1), every tests/build file and every test naming vite.config.js or manualChunks (110): 16 files red: BOOT 1's 11 at c97bd625 less firstPaintNonJs (green since (b)), and dossierStateProseProjection.contract, generationForkCensus, observedShapeReaders.walker, siteCoherenceRatchet, testRatchet, dmLayerGoldenIsolation, each red with the same cases on the base vite.config.js and none reading the build. vendorPdfLazy: 3 red (raw, gzip, Brotli); its engine case green.
+  - (d) DONE.
+
 ## RED ON THE BASE (before any change), the tests run
 - smoke:boot (above). tests/build/bootSmoke.test.js: 1 failed.
 - tests/build/vendorPdfLazy.test.js: 10 failed (engine absent from closure; FIX-B2 chunks absent; engine size; raw, gzip, Brotli budgets; chains-half tables; goods roster; two prose-leaf rows). After: 8 failed, each also red on the base (engine-absent and FIX-B2-absent turn green).
@@ -155,8 +161,7 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) DONE AS FAR AS IT GOES WITHOU
 ## RESUME PLAN
 1. git fetch origin lane/boot-2026-12-21; check it out; npm ci; npm run build; npm run smoke:boot (expect PASS).
 2. Order (seat BOOT 2): (a) done; (b) STOP 2 done (19,684 of 19,800).
-3. (c) STOPPED (no lane qualifies; eager list above). (d) NEXT.
-4. (c) STOP 1 (ii): ONLY an event lane whose action every caller already awaits loads at action time, its chunk also fetched at idle once the first page has painted; a synchronously used action stays eager, listed with bytes. Measure; if over: stop, figure and eager list.
-5. (d) STOP 3: engine modules with consumers OUTSIDE the engine (FIX-B2 method), each such leaf pinned out; if 909,928 not reached: stop, the gap.
-6. Measure: VERIFY_DIST=1 tests/build/firstPaintNonJs.test.js, vendorPdfLazy.test.js; scratch chunk dump (a vite config spreading vite.config.js with a generateBundle plugin, never committed).
-7. Then ONE line to the chair: list done, the tip, the figures against their pins.
+3. (c) STOPPED (no lane qualifies; eager list above). (d) DONE (906,138 of 909,928). THE LIST IS DONE.
+4. LEFT RED: the first-paint budgets (raw 1,226,988 / 1,175,492; gzip 389,061 / 373,999; Brotli 326,415 / 313,994), held by the store's synchronous event lanes: the chair's ruling on (c)'s proposal.
+5. Measure: VERIFY_DIST=1 tests/build/firstPaintNonJs.test.js, vendorPdfLazy.test.js; scratch chunk dump (a vite config spreading vite.config.js with a generateBundle plugin, never committed).
+6. The one line to the chair is sent (list done, tip, figures). Nothing beyond the order is built.
