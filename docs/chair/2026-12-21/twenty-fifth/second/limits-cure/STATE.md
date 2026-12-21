@@ -14,6 +14,8 @@ Seated 2026-12-21 at 17:39 UTC (page SEAT-HIDING-3.txt). Every particular goes t
 - (2)(a) the chair's named change, 62e0e6de8: ledgerLeakSql "every anon answer is bare ..." and "LL-6 ...", each expected
   record less exactly the two figures the door cuts (measured: nothing else differs); compare exact; a plant serving one cut
   figure reds both; taken out. HELD for READER 1.
+  WHY THE MOVE IS EXACT: the page prints neither figure on any share (the twin's projection ends in its printed-figures step
+  on every share, Reveal DM included: printedFigures.js BORN_POWER_FIGURES and BORN_INCOME_FIGURES).
 - (2)(b) the chair's named change, 8abb75a30: capturedHiddenPowerIds first case, the players' link's liveness anchor on the
   depth of an event card the maker leaves open; other roads and every exclusion unchanged; a plant (that card closed too) reds
   it; taken out. HELD for READER 1. THE CASE STAYS RED at its next line (see RED AND WHY): a STOP sent to the chair 17:58 UTC.
