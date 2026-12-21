@@ -79,6 +79,11 @@
  * FIRST HUNDRED (2026-12-21), by hand, by the grants migration 230 states (the chair's named order): first_hundred_roll()
  * ANYONE (granted to anon and authenticated by name: the open /first-hundred page reads it). ANYONE +1. (MAKERS 1, the chair's
  * named change of 2026-12-21: set_first_hundred_shown(boolean) left 230 with the switch; its USER row left with it.)
+ * CHAIN 3 (2026-12-21), by hand, by the chair's ruling, by the grants migration 228 states: press_dossier_eyes(uuid,text[],boolean)
+ * USER (granted to authenticated by name, revoked from public and anon; the maker alone, checked inside), also in SIGNED_IN_ONLY.
+ * The function 228 re-states keeps its row. USER +1. S1: _card_ids_held(jsonb), _hides_carried(jsonb,jsonb,text[]) and
+ * _eye_press(uuid,text[],boolean) NOBODY (revoked from public, anon and authenticated by name; they run only inside 228's
+ * definer functions and trigger); _dossier_carry_cards() TRIGGER. The eye door 228 re-states keeps its row. NOBODY +3, TRIGGER +1.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -86,6 +91,7 @@ export const KEPT_OPEN_REASONS = Object.freeze({
 
 export const SIGNED_IN_ONLY = Object.freeze({
   "_gallery_world_snapshot_is_safe(jsonb)": "the invoker guard of saved_maps calls it as the writing user; 217 revokes it from anon and public",
+  "press_dossier_eyes(uuid,text[],boolean)": "one press of several eyes: the maker alone, signed in; 228 revokes it from anon and public",
   "preview_shared_page(uuid,text)": "Preview as reader: the maker alone, signed in; 225 revokes it from anon and public",
   "save_dossier_part(uuid,text,jsonb)": "one part's words saved: the maker alone, signed in; 225 revokes it from anon and public",
   "set_curated(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
@@ -109,6 +115,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_campaign_patch_content_binding(jsonb,jsonb,jsonb,timestamp with time zone)": 'NOBODY',
   "_campaign_reviewed_supply_chain_history_references_valid(uuid,jsonb)": 'NOBODY',
   "_campaign_reviewed_supply_chain_references_valid(uuid,jsonb)": 'NOBODY',
+  "_card_ids_held(jsonb)": 'NOBODY', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "_catalog_names()": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_civility_stem_hits(text)": 'ANYONE',
   "_civility_token_hits(text)": 'ANYONE',
@@ -152,12 +159,14 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_deity_chart_axes_valid(jsonb)": 'ANYONE',
   "_dossier_edits_check()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_dossier_edits_guard()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_dossier_carry_cards()": 'TRIGGER', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "_dossier_people_kept()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_edit_field_path(jsonb,text,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_edit_item_mark(text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_edit_part_at(jsonb,text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_edit_part_fields(text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_eye_after(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_eye_press(uuid,text[],boolean)": 'NOBODY', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "_founder_transfer_cron_should_dispatch(jsonb)": 'SERVER',
   "_founder_transfer_dial(text,integer)": 'SERVER',
   "_gallery_apply_member_overrides(jsonb,jsonb,jsonb,boolean,boolean,boolean)": 'NOBODY',
@@ -217,6 +226,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gc_dim_sql(text)": 'NOBODY',
   "_gone_houses(settlements)": 'NOBODY', // 225 ((5), EDIT MODE 16)
   "_guard_server_owned_columns()": 'TRIGGER',
+  "_hides_carried(jsonb,jsonb,text[])": 'NOBODY', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "_hideable_house(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_house_runs(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_import_campaign_members(jsonb)": 'NOBODY',
@@ -227,6 +237,8 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_make_unlisted_slug()": 'ANYONE',
   "_name_order_key(text)": 'NOBODY', // 225 (F2-B, EDIT MODE 11)
   "_page_fold(text)": 'NOBODY', // 225 (the chronicle widened, EDIT MODE 14)
+  "_page_door_cut(jsonb,settlements)": 'NOBODY', // 226 (the page's door, held on the hosted side)
+  "_page_door_cut(jsonb,text[],boolean,text[])": 'NOBODY', // 226
   "_page_house_forms(jsonb)": 'NOBODY', // 225 ((B), EDIT MODE 15)
   "_party_link_served(settlements)": 'NOBODY',
   "_party_live_base(settlements)": 'NOBODY',
@@ -262,6 +274,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_shared_row(settlements,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_shared_veil_frozen(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_shared_veil_now(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_shared_veil_whole(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 226 (225's _shared_veil_now, for the import read)
   "_surveyor_byok_secret()": 'NOBODY',
   "_trunc_unit(text)": 'NOBODY',
   "_veil_address_ok(text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
@@ -470,6 +483,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "pick_recovery_question(text)": 'SERVER',
   "pin_gallery_comment(uuid)": 'USER',
   "post_ticket_reply(uuid,uuid,text,text)": 'SERVER',
+  "press_dossier_eyes(uuid,text[],boolean)": 'USER', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "preview_shared_page(uuid,text)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "process_account_deletions(uuid,integer,integer)": 'SERVER',
   "profile_has_premium_access(uuid)": 'ANYONE',

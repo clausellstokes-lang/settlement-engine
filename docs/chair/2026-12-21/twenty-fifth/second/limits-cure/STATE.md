@@ -1,0 +1,173 @@
+# HIDING 2 (a builder of the twenty-fifth chair, SECURITY CLASS; takes up this lane at 47f8dd26ef)
+
+Seated 2026-12-21 at 12:55 UTC. Every particular goes to the chair by message alone.
+
+## RED ON THE BASE, BEFORE ANY CHANGE (47f8dd26ef)
+- tests/security/partyLiveVersion.pglite.test.js: PRESENCE alone (1 of 35), as named below.
+- tests/security/ledgerLeakSql.pglite.test.js: green (8 of 8).
+
+## DONE
+- (a) R226-3: the two cases the tried cure reds are traced and sent to the chair (13:10 UTC): both in
+  tests/security/ledgerLeakSql.pglite.test.js ("every anon answer is bare ..." and "LL-6 ..."). The cure takes from what
+  they pin only figures the readers' page drops on every share; nothing a reader with the right is owed. The cure is NOT
+  committed: it waits on the chair's word on those two existing cases (a STOP for that unit).
+- (b) the related files under tests/security by name, on 226 as it stands, each file ALONE with one worker (52 files that
+  name a served read, a helper 226 states, the chain's served fixture, or the grants register): 51 green; 1 red, the
+  PRESENCE pin named below. No worker exited: the earlier missing file was the memory limit of three workers.
+- (b) the measure over the 36 towns under every eye, on 226 as it stands: WHOLE (16:06 UTC). The field and eyes of the
+  veil lens measure (36 towns, seeds by tier, the criminal priority raised in odd towns; every hideable class eye, every
+  grouping, every person's card at once, every house's card at once and each house alone; 1702 town-eyes), each read on
+  the Gallery, the players' link and a shared map's member beside the page's own record of the same row: 5106 reads; in
+  none does the served record hold a leaf the page drops. THE CONTROL: the same measure on one town with 226 taken out
+  of the chain finds served leaves the page drops in all 138 of its reads; 226 restored unchanged. The measure was a
+  git-excluded scratch file, deleted.
+
+- (e) THE CHAIN'S SECOND FILE BEGUN: supabase/migrations/227_readers_page_door_second.sql (NEW, written 2026-12-21,
+  applied nowhere; no older file touched).
+  - S4, its second part (the database's half), CURED, 7a89ca954: a card's eye closed at the card's own id holds under every
+    id the readers' page draws the card by, on the listed read and the players' read. New case file
+    tests/security/cardEyeEveryDrawnId.pglite.test.jsx (two cases): red on the lane before 227, green with it; each road red
+    alone under its own plant, the plants taken out. 227 restates _shared_veil_now and _party_link_served (226's) and adds
+    no function. A STANDING CASE WENT RED (a STOP for this unit, sent to the chair): see RED AND WHY.
+  - S8, CURED, 87f5fc84c: a card's eye closed after a rename is saved and before the next press holds on the shared page,
+    on the listed read and the players' read. 227 restates 225's _shared_row: the laid row carries the town as saved,
+    read by the cut alone and never served. New case file tests/security/cardEyeBeforePress.pglite.test.jsx (two cases):
+    red before, green with it; each road red alone under its own plant, the plants taken out.
+  - 2ff774445: the pass over the drawn ids runs only where a card is closed. tests/security/servedReadCost.pglite.test.js
+    (green on the base) went red with 227 at 87f5fc84c, two cases, by the hidden names read once more a read; green again
+    with this, the case unchanged. No answer moves by it (with no closed card the pass cut nothing).
+  - the related files under tests/security by name again on 227 (54, each alone, one worker; begun at 87f5fc84c): 51
+    green; red: partyLiveVersion PRESENCE (named), capturedHiddenPowerIds first case (the STOP), servedReadCost (at
+    87f5fc84c; green alone at 2ff774445). No worker exited.
+
+## RED AND WHY (HIDING 2)
+- tests/security/partyLiveVersion.pglite.test.js PRESENCE: as below; (c) moves it.
+- tests/security/capturedHiddenPowerIds.pglite.test.jsx, its first case: green on the base, RED with 227's S4 cure, at its
+  liveness anchor on the players' link (not at its exclusion): the anchor stood on a card the fixture's maker closes,
+  which 227 no longer sends. A STOP sent to the chair with a proposed re-aim; not touched.
+- red on the base and the same with 227, not mine and not in my order (each pins the chain's head or count, which 226
+  already moved; with 227 the same line would name 227): tests/docs/docCounts.test.js (one case),
+  tests/docs/deployRunbookFreshness.test.js (one), tests/docs/architectureFreshness.test.js (two),
+  tests/ops/migrationRehearsal.test.js (the wave manifest ends before the head),
+  tests/lint/netCurrentExtractorAnchor.walker.test.js (one; six entries on the base, none of mine).
+
+## OWED
+- (a)'s cure, then (c) the PRESENCE pin and (d) the head: wait on the chair's word on the two cases of (a).
+- (e), the rest: label 11, the chain's halves of (ix) and (xii), the chronicle cut and its looser forms, a shown power's
+  row, the push line on a house, F1 (the powers' gate): their particulars were asked of the chair (13:15 UTC).
+- NOT BUILT in 227: a shared map's member, the import read and the retiring frozen page are read as 226 reads them.
+
+## RESUME PLAN (HIDING 2, closed at its context line; supersedes LIMITS CURE 1's below)
+1. Read the seating file SEAT-HIDING-2.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; ask the chair for the particulars.
+2. (a) R226-3's cure (226 restates _shared_veil_frozen, each return ending in the listed read's cut): held off the lane until the
+   chair rules on the two ledgerLeakSql cases; then commit it alone, and the chair re-aims those two.
+3. Then (c): the PRESENCE pin of partyLiveVersion names the chain's newest file that states _party_link_served (now 227), its
+   claim unchanged, a commit of its own (ask the chair: its order named 226 before 227 restated that function).
+4. Then (d): 226's head read again against the file, read by read.
+4b. The chair holds two STOPs unanswered at this seat's close: (a)'s two ledgerLeakSql cases; capturedHiddenPowerIds's anchor.
+5. (e) next rows, each red first with a new pglite case and a plant per road: label 11, (ix), (xii), the chronicle cut and its
+   looser forms, a shown power's row, the push line on a house, F1. Their particulars come from the chair by message.
+6. Run the related security files by name, each alone, one worker (the list: files naming a served read or 226/227's helpers).
+7. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, with the hook. No pull request. No supabase command.
+
+# LIMITS CURE 1 (the previous seat, as it closed)
+
+# LIMITS CURE 1: STATE (a builder of the second chair, SECURITY CLASS; lane/limits-cure-2026-12-21)
+
+Cut at lane/fifth-join-2026-12-13, b81a15f603f7691cc4eb125c435e0a33ce4bf1f5. Every particular went to the second chair by
+message alone.
+
+## BUILT
+- UNIT (i), one commit (the three cures share one cut and cannot be parted): e2cbce6c5.
+  - supabase/migrations/226_readers_page_door_parity.sql: NEW, written 2026-12-21, applied nowhere. No older file touched.
+  - tests/security/servedPageDoorParity.pglite.test.jsx: NEW, four cases (P1, P2, P3, P4), each red on the base, green
+    with 226, each of P1 to P3 red again under its own plant (P4 red under each), the plants taken out.
+- UNIT (iii), THE HOLLOW CASE: c97c306be (tests/security/ledgerLeakCriminalIncome.test.js, one check, by the first
+  chair's word; proved able to fail on scratch copies; green).
+- THE ONE UNIT MORE (a person's card closed by its address: twin and chain serve alike; client twin only): 7ab73f13b.
+  src/domain/display/closedPeopleCut.js (NEW; galleryVeil.js is at its line limit), one call in galleryVeil.js ::
+  projectShareVeil; tests/security/closedPersonCardTwin.test.js (NEW, red first, a plant). 29 files that name the twin
+  and closed people run by name: green.
+- THE CHAIR'S READER ON 226, by label (the chair holds the particulars), each cure red first, its own commit, a plant:
+  - R226-1, CURED, 977081933: the players' read ends in the cut with no exemption of the listed read.
+  - R226-2 (i), DECLARED in the head: on the listed and the players' read a copy not pressed under the new rules
+    keeps the two groupings' stamped prose until its maker presses. (ii), CURED, 379a4a3f7: a shared map's member is
+    sent none of it, pressed or not.
+  - R226-3, DECLARED in the head, NOT CURED: a second record the listed read may send inside the maker's hides is
+    served as 225 serves it. FOR THE OWNER, A COUNT (not run; no hosted database is touched by this seat): the listed
+    rows whose copy holds such a second record and whose share's mode reads it. A cure moves standing cases of
+    tests/security/ledgerLeakSql.pglite.test.js (two went red when it was tried): a STOP for the chair's word.
+  - R226-4, CURED, cc03cf26e: a person on a power's roster is cut as a person of the town is, on all three reads.
+  - R226-5, DECLARED in the head: the players' live stamp no longer moves on a write that changes only what the cut
+    removes.
+  - R226-6, CURED, 91435b354 and the new cases of tests/security/servedPageDoorReads.pglite.test.jsx (D1 to D4): guards
+    town by town; each grouping's prose reds alone under its plant; the import read pinned uncut.
+  - R226-7, MENDED: this STATE.
+  - the head of 226 rewritten to what the file does: b92a62297.
+  - the reader's note on the mended ledger case (a row holding both keys): NOT MEASURED.
+- UNIT (ii): not begun; taken from this seat by the second chair at 06:02 UTC.
+
+## RED AND WHY
+- tests/security/partyLiveVersion.pglite.test.js, "PRESENCE", one line: it pins the last file that states
+  _party_link_served to 225; R226-1's cure states it again in 226. Green on the base. A STOP sent to the second chair
+  at 07:19 UTC on 2026-12-21; RULED (b) by the first chair: it stays red, named here, no re-aim.
+
+## RUN BY NAME (with 226 as it stands at the close)
+- the new cases (servedPageDoorParity P1 to P4, servedPageDoorReads D1 to D4, closedPersonCardTwin): green.
+- 101 files under tests/security by name: green but the case above and two reds known before this lane (a hidden
+  house's income figure; the census's pinned total). A worker was killed by the machine's memory limit in each long
+  run (three workers): no file is at fault, but one file's result is missing from each run; run it with two workers.
+- not finished: the old measure over the 36 towns under every eye, on 226 (begun at 07:24 UTC, stopped at the
+  line).
+
+## NOT FOUND
+- none.
+
+## NOT BUILT
+- the import read is not cut: it serves what it served (it has no page door).
+- the retiring frozen page a copy from before 225 may hold is not cut: standing cases pin it as 225 serves it.
+- a copy from before 225: a person an entry reveals whole keeps a standing as served today; the stamped prose of a
+  grouping leaves only where the hosted cut already takes the grouping's rows.
+- a roster under a power (members) is not cut: no generator writes one.
+- a share figure the page takes again over its printed rows is not taken again on the hosted side.
+
+## FOR STRIKING
+- tests/security/functionGrantClasses.js (a register, not a case; in e2cbce6c5 with 226, pushed before the ruling
+  that asked a commit of its own): three rows added, NOBODY, for the three new
+  helper signatures of 226; old: no row; new: a row each. A new function with no row reds the grants census.
+
+## SIGNED BY THE SEAT
+- none.
+
+## TESTS RE-AIMED
+- tests/security/closeHead214.pglite.test.js (1894d3788, that file alone; the first chair's ruling (a)): the helper
+  pageHolds; old: the page's veil before its printed figures; new: the same less a power row's raw figure and an
+  income row's weight; cause: 226 no longer serves them.
+
+## CHOICES NOT BUILT
+- one cut placed inside the sanitizer's root instead: it would reach the import read and could not see the veil's work.
+
+## RESUME PLAN
+0. 226 is written and applied nowhere; the chair's reader found R226-1 to R226-7 (the chair holds the particulars); each is cured red-first on this lane before the file joins, and the head's claims are rewritten to what the file then does
+   STANDING AT THE CLOSE: cured R226-1, R226-2 (ii), R226-4, R226-6, R226-7; declared R226-2 (i), R226-5; R226-3
+   declared and NOT cured (BUILT says why). ONE STANDING CASE STAYS RED BY THE FIRST CHAIR'S RULING (b), no re-aim:
+   the PRESENCE pin of tests/security/partyLiveVersion.pglite.test.js (RED AND WHY), for the reader of the finished
+   file. THE FILE MUST BE READ AGAIN BY A CHAIR AND A FRESH READER BEFORE IT JOINS. Below, by label only:
+   - the measure under every eye re-run on 226;
+   - the unnamed standing file whose worker exited, named and run alone (the memory limit: run with two workers).
+1. Read the seating message (ask the second chair for it and for the particulars of unit (i), sent by message alone).
+2. Read COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; this STATE.
+3. Unit (i) and the one unit more stand whole on this lane; the first chair reads them and seats a second reader.
+   The ties eye leaves a person's standing on the card's floor, as designed.
+4. Not twinned in the one unit more: the other homes of a closed person (a tie's end, a role's holder), which the
+   hosted side also cuts. If a reader finds a town where served and page differ: the old measure's method
+   (lane/limits-2026-12-21 STATE), rebuilt git-excluded under tests/security, deleted before each push.
+5. OWED ON UNIT (i), first: the old measure over the 36 towns under every eye, on 226 (not re-run; the four cases
+   cover 6 towns, 3 roads, at rest and 2 eyes); and the 99 related standing files under tests/security by name again
+   (one file's worker exited and the log does not name it; the four heaviest run alone on 226: green).
+6. NOT BUILT, the chain's second file, by label only: label 11 (THE POWERS' WANTS); the chain's half of (ix) and of
+   (xii); THE CHRONICLE CUT and the chronicle's looser forms; (a) a shown power's row; (b) the push line on a house.
+7. Open none of them without the second chair's word; each red first, with new cases, a plant each.
+8. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, with the hook, never forced. No pull
+   request. No supabase command. Nothing deployed.
+9. This seat closed at 07:50 UTC on 2026-12-21 by the first chair's clock.
