@@ -1,7 +1,7 @@
 # WORDS 2 (lane/words-b-2026-12-21): STATE
 
 Base: d11b07462b409c46026431d2bb60310ca32ff3ce (tip of lane/fifth-join-2026-12-13). Chair: session_01FbPLbfh7dQQL1Kuspv9seL.
-Updated: 2026-12-21 (UTC), after group B2.
+Updated: 2026-12-21 (UTC), after groups C and D.
 
 ## BUILT
 - Group A, plain: 6597eeb0.
@@ -13,6 +13,9 @@ Updated: 2026-12-21 (UTC), after group B2.
 - Merge of join 23 (lane/fifth-join-2026-12-13 at ff5f629e): ff65fe63. In GalleryDetail.jsx, GalleryComments.jsx, GalleryReportDialog.jsx, useGalleryPageState.js and tests doorsCuresShareLink, underDevelopmentDoors, galleryDetailRestore, galleryNotOpenPage the join's side stands whole: group B's lines there (583ca2c8, 68ddcf1b) are undone by the chair's hold.
 - Group B2, plain: 8bac15d1 (GalleryComments.jsx counter "{n}/2000"; the failures, six through en.js errors.commentsLoadFail, commentPostFail, commentDeleteFail, commentLikeFail; useGalleryPageState.js "Your like could not be saved.", "Reaction could not be saved.", "Report could not be sent.").
 - Group B2, held: d380bff9 (GalleryDetail.jsx "Clone the public-safe version into your library"; GalleryComments.jsx "This comment was removed by moderation." and "This permanently removes the comment from the public discussion."). For the chair and a second reader.
+- The sameness census cured in the source (the chair's ruling): 59b9aef9. ViabilityTab.jsx FIRST_SURVEY_LABEL and pdf/sections/ViabilityAssessment.jsx read copy/sectionHelp.js FIRST_SURVEY_SENTENCE.
+- Group C, plain: c1cc8e11. Group C, held: 18b09d57 (sharing.js "set Hide all secrets to No.", yes "Yes", no "No"; shareSettings.js newLink "New link").
+- Group D, plain: 77370138. Group D, held: bd288079 (GalleryDetail.jsx "Sign in to like"; shareSettings.js "Shown in its Community tab.").
 
 ## ALREADY GONE
 - WizardOutputToolbar.jsx "Forge again", "Forging(ellipsis)", "The same settings, a new draft. The current draft is discarded.", "Start over", "Back to the start of Forge. The current draft is discarded.": `ForgeAgain`, `NewDraft` imported by nothing; left.
@@ -21,6 +24,8 @@ Updated: 2026-12-21 (UTC), after group B2.
 - plotHooks.js "Defense": built in group A (6597eeb0).
 - GalleryReportDialog.jsx "Reports are reviewed by developer/admin accounts.": not on the join's page.
 - GalleryReportDialog.jsx "Sending...", GalleryComments.jsx "Posting...": the join prints them with the ellipsis already.
+- SettlementDossierHero.jsx "Loading...": moved by group B to "Opening the dossier(ellipsis)"; group D's "Loading(ellipsis)" not built over it.
+- NPCsTab.jsx institution doors (EntityLink.jsx): already spoken "Go to {printed}".
 - Not built by the chair's ruling: "Opening settlement...", the two lines of a settlement that does not open, "Your gallery listing": the join's words stand.
 - npcComponents.jsx "Pin this NPC so the AI leaves it unchanged.", "Pinned. The AI will not rewrite this NPC.", "Toggle relationship between": mounted by nothing in the app (tests/ui/dossierEntityLink.test.jsx renders it); left.
 
@@ -29,6 +34,19 @@ Updated: 2026-12-21 (UTC), after group B2.
 
 ## NOT FOUND
 - None.
+
+## WAITS FOR THE CHAIR (security pins)
+- OverviewTab.jsx quill "Edit The settlement": tests/security/editTabsOverview.test.jsx:110 selects it. Not built.
+- EditingPage.jsx and townPages.js "Discard and go back": tests/security/townPagesPersonOneDoor.test.jsx:157 finds it. Not built.
+- tests/security/editTabsOverview.test.jsx:111 "Hide Council vs Guild": red on the lane since 583ca2c8 (the conflict head's "vs" is its eye's spoken name). Ruling asked.
+- tests/components/aboutCurrent.test.jsx: the Guide's tab list (HowToUse.jsx, another lane's file) holds the old tab labels. Ruling asked.
+
+## WAITS FOR THE TOWN LANE
+- townPages.js "This name is already used in {Town}. Pick another." and "{Power} cannot be renamed yet because of how its details are shared.": not on the base.
+- "Edit Constraint", "The Powers": not on the base.
+
+## FOR THE ONE PASS
+- A spoken name holding an apostrophe ("Go to Harbour master's office"): the site has no shared function that curls one; none written.
 
 ## NOT BUILT
 - None.
@@ -62,6 +80,11 @@ Updated: 2026-12-21 (UTC), after group B2.
 - GalleryComments.jsx counter: old "{n}/2000" -> new "{n} / 2,000", the count with a thousands comma.
 - useGalleryPageState.js: old "Reaction could not be saved." -> new "Your reaction was not saved. Try again."
 - GalleryComments.jsx: the report's and the pin's failures, which the ratchet does not read, stay literals in their new words; the throws' fallbacks (never printed) are left.
+- EditingPage.jsx spoken name: a heading read mid-sentence by headingMidSentence (words small, an abbreviation such as "NPCs" kept); a name field's words untouched. Parts by heading: Founding, Major Historical Events, Current Tensions, NPC Relationships, The settlement, Settlement Origin, Key NPCs.
+- PartMarks.jsx: a `spoken` label beside a heading's label, given to Settlement Origin alone ("Edit settlement origin"); "Hide {label}" unchanged.
+- townPages.js addPerson "Add an NPC" also names the plus mark beside the NPCs head (the same key).
+- InstitutionLink.jsx: spoken "Go to {printed}" (it had the hover alone); samples/look/LookPeople.jsx's house link the same.
+- shareSettings.js descriptionNote cut: ShareToGallery.jsx's Description field read the same key and prints no note now.
 - Not moved, not on a settlement's page: foundry/journalPages.js chapter names; PDF Relationships.jsx and Overview.jsx conflict titles joined by " vs " (the order named the "Parties:" lines); EconomicsTab.jsx head "Food Security".
 
 ## CHOICES NOT BUILT
@@ -107,14 +130,17 @@ Updated: 2026-12-21 (UTC), after group B2.
 - tests/ui/editModeVerbsInTheBox.test.jsx (1: the host).
 - tests/lint/presumptionClasses.walker.test.js (2: other files' lines).
 - tests/ui/lookChromeIndexTabs.test.jsx (4: inline drawing); tests/copy/defencePrinted.test.jsx (1: NEW1).
-- On join 23 too: tests/components/launchLock.upsells.test.jsx (Import (premium)); tests/ui/partyLinkView.test.jsx (the listed page's vote); presumedThings.walker's stale row for ChangeModeBar.jsx.
+- Group C: tests/ui/townPagesAddingSearch, townPagesPersonQuill, townPagesAddingActions, e2e/town-adding-actions.spec.js, tests/components/institutionsInverted; held: shareSettingsWords, shareSettingsPanel, makerSharingFromBefore, makerSharingLive.
+- Group D: tests/ui/institutionLink, institutionLinkTabs.integration, tests/components/powerTabSupport (the button by "Go to {name}"); held: shareSettingsPanel, shareSettingsWords, makerSharingLive (the cut note), tests/design/galleryCountWords (the like's label).
+- The census cure: g5FirstSurveyCopy, g5FirstSurveyPdfTwins (the source pins to the import).
+- On join 23 too: tests/components/phoneChromeFloor.census.test.js (2), tests/generators/upkeepVocation.test.jsx, tests/lint/institutionLabelSeam.census.test.js, tests/lint/proseNumerics.test.js (3), tests/security/houseDescReadCensus.test.js (the census's pinned total); tests/components/launchLock.upsells.test.jsx (Import (premium)); tests/ui/partyLinkView.test.jsx (the listed page's vote); presumedThings.walker's stale row for ChangeModeBar.jsx.
 - Group B list: magicMeasuresApart (1), tailDisplayCivicBatch2 (1), supplyLineWord (1), economyReadModelCoverage (1), presumedThings.walker (3), restoredSubsections (1: Coaching inn), lookPatternGuard (2), peopleRollProves (1), galleryCommentsTombstone (1: the kebab).
-- RED BY THE ORDER, RULING ASKED: tests/lint/samenessCensus.walker.test.js "no line of any pool under src/ is in the set": the Systems health pill's new words equal ViabilityTab.jsx FIRST_SURVEY_LABEL and pdf ViabilityAssessment.jsx's caption. Not re-aimed.
+- tests/lint/samenessCensus.walker.test.js: cured by 59b9aef9, green.
 
 ## RESUME PLAN
 1. git fetch origin lane/words-b-2026-12-21 lane/fifth-join-2026-12-13; work on lane/words-b-2026-12-21.
 2. Read COMMON-TWENTY-FIFTH.md (record branch lane/chair-2026-11-08), the seating message's rules, and this file.
 3. Before a group: take the tip the chair names by a plain merge.
-4. Next: the chair's group C (Edit mode), then D. The sameness census red waits for the chair's ruling.
+4. Next: merge the join tip the chair names (Gallery files: the join's side whole, then B2's rows again on it if the join lacks them); the rulings on the three security pins and aboutCurrent. Groups A to D are built.
 5. Each group: plain rows in one commit, held rows in a second; name rows here by file and old words only.
 6. Run the tests that name the changed words; push by HEAD:refs/heads/lane/words-b-2026-12-21; one line to the chair.
