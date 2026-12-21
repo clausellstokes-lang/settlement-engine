@@ -10,7 +10,8 @@
  *     so a card's hide follows the card through every rename, under every name the card is shown by; over EVERY rename step of the working copy, each with its own town before and after.
  *   - A CARD HIDE at a moved key's old id is carried: the card's address is closed through the eye's one door at every id the card has
  *     after the step (its true id, and the id it is drawn under for visitors); a hide carried by one rename step stays carried
- *     through every later step.
+ *     through every later step, and the addresses asked closed are the ones the carried cards have in the town the Save writes: an
+ *     address a hide stood at only between two steps is closed nowhere. The hide at the old address is not taken away here.
  *   - REFUSED: a step that leaves a list of cards with another length, or a card with no id on either side (it cannot be read whole);
  *     any other writing at an old id (a field writing in any state; a shown card writing); a SHOWN writing (card or field) at a
  *     moved key's new id. A hide at the new id is no reason to refuse: landing on a hide shows nothing more.
@@ -119,8 +120,12 @@ export function writingsOf(overrides) {
  */
 export function renameSaveCheck(overrides, baseTown, steps) {
   const writings = writingsOf(overrides);
-  /** @type {string[]} */
-  const close = [];
+  // THE ADDRESSES TO CLOSE ARE THE ONES THE CARRIED CARDS HAVE IN THE TOWN THE SAVE WRITES: an address a carried hide stood at only
+  // between two steps is closed nowhere (no saved town ever held a card there)
+  /** @type {Map<string, number>} */
+  const standing = new Map(); // a card address to the count of carried hides standing at it
+  /** @type {Set<Writing>} */
+  const virtual = new Set(); // the carried hides that still stand where a step laid them
   let before = baseTown;
   for (const step of Array.isArray(steps) ? steps : []) {
     const after = step?.town?.settlement ?? before;
@@ -144,10 +149,13 @@ export function renameSaveCheck(overrides, baseTown, steps) {
           if (olds.has(w.id) && !news.has(w.id)) {
             if (w.type === 'card' && w.hidden) {
               // CLOSED AT EVERY ID THE CARD HAS AFTER THE STEP: its true id, and the id it is drawn under for visitors
+              if (virtual.delete(w)) standing.set(w.address, (standing.get(w.address) ?? 1) - 1);
               for (const id of news) {
                 const address = `card:${m.kind}:${id}`;
-                close.push(address);
-                carried.push({ ...w, address, id });
+                standing.set(address, (standing.get(address) ?? 0) + 1);
+                const next = { ...w, address, id };
+                virtual.add(next);
+                carried.push(next);
               }
             } else return { refuse: named };
           } else if (news.has(w.id) && !olds.has(w.id) && !w.hidden) return { refuse: named };
@@ -157,5 +165,5 @@ export function renameSaveCheck(overrides, baseTown, steps) {
     }
     before = after;
   }
-  return { refuse: null, close: [...new Set(close)] };
+  return { refuse: null, close: [...standing].filter(([, n]) => n > 0).map(([address]) => address) };
 }
