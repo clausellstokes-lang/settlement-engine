@@ -108,6 +108,24 @@ describe('the Slavic-inspired blocks (ROWS-1b; ROWS-1 (iii))', () => {
     expect(lists.settlementPrefixes.filter((/** @type {string} */ n) => n === 'Crna')).toHaveLength(1);
     expect(lists.settlementPrefixes.filter((/** @type {string} */ n) => n === 'Belo'), 'Belo, already held').toHaveLength(1);
   });
+  it('a town\'s name from its own block (NAMES 5): an East town\'s halves are East or of both, a South town\'s South or of both', () => {
+    const SOUTH = ['Veliko', 'Tiho', 'Veli', 'Breg', 'Plavi', 'Crna', 'ovo', 'gora', 'brod', 'sad'];
+    const EAST = ['Vysoko', 'Cherno', 'Krasno', 'gorod', 'sk', 'ets', 'ichi', 'ino', 'tsy', 'ev', 'in', 'ozero', 'luki', 'pole'];
+    const row = /** @type {any} */ (NAME_FORM_ROWS.slavic);
+    const seen = { east: 0, south: 0 };
+    for (let n = 0; n < 60; n += 1) {
+      const seed = `names5-slavic-town-${n}`;
+      const block = /** @type {'east' | 'south'} */ (Object.keys(row.blocks).find((k) => row.blocks[k].pools === maker.rowOfTown(row, seed)?.pools));
+      const town = generateSettlementPipeline({ settType: ['village', 'town', 'city'][n % 3], culture: 'slavic' }, null, { seed, customContent: {} });
+      const splits = lists.settlementPrefixes.flatMap((/** @type {string} */ a) => lists.settlementSuffixes.filter((/** @type {string} */ b) => `${a}${b}` === town.name).map((/** @type {string} */ b) => [a, b]));
+      expect(splits.length, town.name).toBeGreaterThan(0);
+      const other = block === 'east' ? SOUTH : EAST;
+      expect(splits.some(([a, b]) => !other.includes(a) && !other.includes(b)), `${seed} (${block}): ${town.name}`).toBe(true);
+      seen[block] += 1;
+    }
+    expect(seen.east).toBeGreaterThan(20);
+    expect(seen.south).toBeGreaterThan(5);
+  }, 180000);
   it('the mark of a generation: the East block\'s "Molodoy" on a man, the South block none; no English mark is drawn', () => {
     const blocks = /** @type {Record<string, any>} */ (NAME_FORM_ROWS.slavic.blocks);
     const birthOf = (/** @type {string} */ block) => { for (let i = 0; i < 500; i += 1) if (maker.rowOfTown(NAME_FORM_ROWS.slavic, `slav-${i}`)?.pools === blocks[block].pools) return `slav-${i}`; throw new Error(block); };

@@ -188,6 +188,17 @@ export const SLAVIC_SOUTH_FATHERS = Object.freeze([
 ]);
 
 /** The pools of the Slavic-inspired row (`NameFormRow.pools`), by block. */
+/**
+ * A TOWN'S NAME FROM ITS OWN BLOCK (NAMES 5; ROWS-1 (v)'s tags, ROWS-1b's for NAMES 3's new halves): each half of the culture's
+ * lists that is one block's alone; a half of both blocks, or of no block known, is named by neither and stands in both.
+ */
+export const SLAVIC_TOWN_HALF_BLOCKS = Object.freeze({
+  Veliko: 'south', Tiho: 'south', Veli: 'south', Breg: 'south', Plavi: 'south', Crna: 'south', ovo: 'south', gora: 'south', brod: 'south',
+  sad: 'south',
+  Vysoko: 'east', Cherno: 'east', Krasno: 'east', gorod: 'east', sk: 'east', ets: 'east', ichi: 'east', ino: 'east', tsy: 'east', ev: 'east',
+  in: 'east', ozero: 'east', luki: 'east', pole: 'east',
+});
+
 export const SLAVIC_POOLS = Object.freeze({
   blocks: Object.freeze({
     east: Object.freeze({ givens: Object.freeze({ male: EAST_MEN, female: EAST_WOMEN }) }),
@@ -207,4 +218,5 @@ export const SLAVIC_POOLS = Object.freeze({
   houseParticle: '',
   seatPrefixes: SLAVIC_SEAT_PREFIXES,
   seatEndings: SLAVIC_SEAT_ENDINGS,
+  townHalves: SLAVIC_TOWN_HALF_BLOCKS,
 });

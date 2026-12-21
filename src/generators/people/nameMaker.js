@@ -814,14 +814,33 @@ export function originPlacesOf(culture, cast, rows = NAME_FORM_ROWS) {
 
 /**
  * THE HALVES OF THE TOWN'S OWN BLOCK (NAMES 5): the block read from what the town already stores, its people's names (no seed is
- * handed to the town's name): the Mesoamerican-inspired row's block whose names most of the cast bears; that block's halves of the
- * lists by the row's tags, a half of no block known in both. Null where no block is read or the block has no halves of its own.
+ * handed to the town's name): the Mesoamerican-inspired row's block whose names most of the cast bears, or the Slavic-inspired
+ * row's block whose own given names most of the cast bears; that block's halves of the lists by the row's tags, a half of no
+ * block known in both. Null where no block is read or the block has no halves of its own.
  * @param {ReadonlyArray<string>} prefixes @param {ReadonlyArray<string>} suffixes @param {string} culture
  * @param {Iterable<{ name?: unknown } | null | undefined> | null | undefined} cast @param {Readonly<Record<string, NameFormRow>>} rows
  * @returns {{ prefixes: ReadonlyArray<string>, suffixes: ReadonlyArray<string> } | null}
  */
 function townHalvesOf(prefixes, suffixes, culture, cast, rows) {
-  const p = rows[culture]?.pools;
+  const row = rows[culture];
+  if (row?.blocks && cast) { // the Slavic-inspired: the block whose own given names (none of another block's) most of the cast bears
+    const blocks = Object.entries(row.blocks);
+    const tags = blocks[0]?.[1].pools.townHalves;
+    if (!tags) return null;
+    const own = blocks.map(([key, b]) => [key, new Set([...b.pools.givens.male, ...b.pools.givens.female].filter((g) => blocks.every(([k, o]) => k === key || ![...o.pools.givens.male, ...o.pools.givens.female].includes(g))))]);
+    /** @type {Record<string, number>} */ const count = {};
+    for (const card of cast) {
+      const given = readNameParts(String(card?.name || '').replace(/\s+\([^()]*\)$/, '')).given;
+      for (const [key, set] of own) if (/** @type {Set<string>} */ (set).has(given)) count[/** @type {string} */ (key)] = (count[/** @type {string} */ (key)] || 0) + 1;
+    }
+    const ranked = Object.entries(count).sort((a, b) => b[1] - a[1]);
+    if (!ranked.length || (ranked[1] && ranked[1][1] === ranked[0][1])) return null;
+    const block = ranked[0][0];
+    const ofBlock = (/** @type {string} */ h) => !tags[h] || tags[h] === block;
+    const halves = { prefixes: prefixes.filter(ofBlock), suffixes: suffixes.filter(ofBlock) };
+    return halves.prefixes.length && halves.suffixes.length ? halves : null;
+  }
+  const p = row?.pools;
   if (!p?.townHalves || !p.maya || !cast) return null;
   const n = p.nahua;
   const tzin = (/** @type {string} */ g) => n.tzin.declared[g] || (n.tzin.asStored.includes(g) ? g : `${g.replace(/(tli|tl|li)$/, '')}${n.tzin.ending}`);
