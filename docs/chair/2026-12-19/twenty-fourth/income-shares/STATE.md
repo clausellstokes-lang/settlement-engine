@@ -1,4 +1,4 @@
-# INCOME SHARES: STATE (seat 2 at work; seat 1 closed)
+# INCOME SHARES: STATE (seat 2 CLOSED by the chair's stop of 02:52 UTC on 2026-12-21; seat 1 closed)
 
 ## INCOME SHARES 2 (the successor; seated 19:34 UTC on 2026-12-20 at `873d17b539976398802f711226aeddb95b0b80d5`)
 
@@ -29,6 +29,29 @@ The golden master is NOT re-recorded on this lane (once, on the combined copy). 
   only where those inputs with the rows the reckoner was handed give the stored label back (else left as made).
   (3) THE THEOCRATIC FLAG (`settleTheocraticFlag` of `safetyLineTruth.js`, called, not changed): asked again with the
   final rows and the final powers; one way, true to false alone. No settler's call stands in a file of POWER LAW 3's.
+  THE SETTLERS' REDS ARE NOT SORTED: only the 32 case files that name what they settle were run at the settlers' tip;
+  two files red there that were green at unit 3: `tests/generators/tailDefeconBatch3Lines.test.js` (1 case) and
+  `tests/domain/bar3DefeconLines.test.js` (1 case). Not read, not sorted against the base; the chair's stop came first.
+
+## UNIT 3'S RED LIST, SORTED (as sent to the chair at about 02:45 UTC on 2026-12-21; NOT RULED)
+
+All 4,679 case files run by name at `be2f686d` (the call, no settlers) in 8 shards: 238 files red. Each run again at the
+tip (238 still red, none a flake) and at the base `c360db52` (no call): 232 red on the base with the same failing cases.
+Red by the call, each a stored figure or a case that moves by the ordered rule (none re-aimed; the chair names each):
+
+| File (cases red by the call) | Held now | Would hold |
+|---|---|---|
+| tests/generators/weightPass.test.js (i), (ii), (iv) | rows = weighTown's; open road letter for letter; imports two files | rows = the reckoner's; the rows move; + economy/incomeShares.js (and, with the settlers, three more) |
+| tests/generators/incomeShares.test.js, "a line ... goes" | the besieged sample has a gone line | the sample is made already reckoned: gone = [] |
+| tests/domain/corpusEcoTailGuards.test.js (3) | r2r-city-18 Market Taxes 19 (no leader); r2r-metropolis-27 Market 20 beside the criminal 20; r2s-famine-town-6 Market 19 | 22; 19 (the criminal row leads); 20 |
+| tests/components/displayEconRelianceFoodWords.test.jsx (2) | r2s-famine-town-1 Grain Sales 4%, Entrepot Trade 13%; r2r-city-6 Iron & Metalwork 5% | 6%, 12%; 3% |
+| tests/foundry/journalMarksCrisisRows.test.js (2 more than the base) | r2s-famine-town-1 Grain Sales 4%, Toll Revenue 15% | 6%, 13% |
+
+One file under tests/security/ moves a pinned list of printed shares; every withholding assertion still passes;
+particulars by message to the chair.
+
+The golden master is red on the base (the same failing case); the call moves more of its rows (seat 1 counted 357 of
+525). It is re-recorded once, on the combined copy, never on this lane.
 
 
 Seat: INCOME SHARES 1, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL). Lane
@@ -81,20 +104,30 @@ M-INC (f) and (j): measured, by message. The lean: among the powers that stand o
 - The three towns' pictures are the chair's: keep `scripts/three-towns.mjs` runnable (it reads the retired prototype;
   point it at the leaf if it is run again).
 
-## RESUME PLAN (for a successor on another account, from nothing)
+## RESUME PLAN (for a successor on another account, from nothing; current at seat 2's close)
 
-1. `git fetch origin lane/income-shares-2026-12-20 && git checkout lane/income-shares-2026-12-20`; `npm ci`.
-2. Read the start file, the COMMON files and this STATE; read the chair's file (AA entries after 16:04 UTC on
-   2026-12-20 that name INCOME SHARES) for anything newer.
-3. Make the corpus outside the tree (about 9 minutes; written when the loop ends):
-   `node docs/chair/2026-12-19/twenty-fourth/income-shares/scripts/corpus.mjs /tmp/inc/corpus.jsonl 300 50`, then
-   `node docs/chair/2026-12-19/twenty-fourth/income-shares/scripts/leaf-check.mjs /tmp/inc/corpus.jsonl`
-   (expect twiceNotOnce 0, leanLargestPrinted 3, middleOver3 only Timber Trade in towns at -4).
-4. Next: the history count (by message) DONE (seat 2, (a)); UNIT 3's call DONE (seat 2, (b)): its red list sorted
-   (every case file by name, with the call and without), sent in one message; then the settlers,
-   then unit 4 when the chair names the sha. Push each alone with this STATE current; one line to the chair after each
-   push. The history count runs again by
-   `node docs/chair/2026-12-19/twenty-fourth/income-shares/scripts/history-count.mjs 300 50` (about 12 minutes).
+1. `git fetch origin lane/income-shares-2026-12-20 && git checkout lane/income-shares-2026-12-20`; `npm ci`. The tip
+   holds: (a) the history count (0 of 86 leads denied, by message), (b) unit 3 `be2f686d`, (c) the three settlers
+   `e6a38838`, `19c8c7be`, `d58b8c81`.
+2. Read the start files, the COMMON files and this STATE; read the chair's file (AA entries after 02:52 UTC on
+   2026-12-21 that name INCOME SHARES) for anything newer. The chair said at its stop that unit 3's list goes to the
+   next account WITH A SECOND READER, and that it ruled nothing on it.
+3. UNIT 3'S LIST AND ITS READING: the table above, read by a second reader; the chair names each re-aim (the file and
+   why); each re-aim in a commit of its own that changes it alone (the owner signed everything at 19:28:49 UTC on
+   2026-12-20). Nothing under tests/security/ or supabase/ is written by this lane: the security row goes by message.
+4. THE SETTLERS: sort their reds as unit 3's were (every case file by name with the settlers and without them; use
+   `./node_modules/.bin/vitest run` with the files named, never `npx`, which folds 4,679 names into one string and
+   fails; 8 shards take about 3.5 hours on 4 cores; a background job is cut at 2 hours, so run shards in parts). Two
+   are known red (above). If a settler's guard reads wrongly, cure it in its own commit.
+5. THE CORPUS (the owner's order of 13:45 UTC on 2026-12-20): NOT RUN. Run `scripts/corpus.mjs` from the base tree
+   (the lane without the call) and from the tip, then compare by tier: the middle town's move on each line, the towns
+   whose largest line changes, lines lost and gained, every town adding to 100, laid twice equal to laid once, and the
+   settlers' moves. Seat 2 wrote a compare script but did not push it (the stop came first): write it again.
+6. UNIT 4, EDIT MODE: waits for the chair to name the town lane's sha with the step's end where the reckoner is called
+   (after the ruler's place pass, `src/domain/townEdit/door.js :: stepEnd`, its comment); MEASURE FIRST as THE RULING
+   says; then only the one change in `weightSeam.js` the ruling names, in its own commit.
+7. THE SIGNING AND THE MERGE: the lane joins a merge only at a sha the chair reads whole and names. When named, take
+   the combined tip `2f669b08` by a plain merge (no squash; a meeting is a STOP), and re-run the red list there.
 
 ## FOR THE CHAIR (asked in the measure's message)
 
