@@ -98,6 +98,10 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) DONE AS FAR AS IT GOES WITHOU
 - STOP 2, THE RENDER-BLOCKING CSS (22,963 against 19,800): the one sheet is the five global sheets the eager graph imports (styles/a11y.css 20,458, index.css 15,862, styles/organic.css 8,446, styles/organicVars.css 3,443, styles/inkMark.css 2,629, before minifying). Under the budget only by deferring rules a first paint draws: a change of what a page shows at its first paint. PROPOSED: the owner names rules that may load late (a second, non-blocking sheet), or rules on the budget.
 - STOP 3, THE ENGINE CHUNK (962,011 against 909,928): the engine is generation code; moving modules out only to shrink the measured chunk is the ledger move vite.config.js records as refused ("THE CURE IS THE PLACEMENT, NEVER THE CEILING"). PROPOSED: a measure of engine modules with consumers OUTSIDE the engine (the FIX-B2 method), each such leaf pinned out; if that cannot reach 909,928, the ruling is the chair's.
 
+- s1i (STOP 1 (i), the chair's ruling of 14:44 UTC): new leaf src/domain/supply/listNameGoods.js holds TRAILING_MARKS and goodsOfListName letter for letter; supplyLaws.js re-exports both (every importer unchanged); listEntryGoods.js reads the leaf, so supplyLaws.js, supplyAccount.js and data/supplyRecipes.js leave first paint.
+  - closure raw 1,260,378 -> 1,227,065; gzip 395,292 -> 389,113; Brotli 331,471 -> 326,402 (all RED: 51,573 / 15,114 / 12,408 over). data chunk 256,382 -> 223,069.
+  - smoke:boot PASS. Green by name: supplyLaws, supplyPrintedNames, listEntryGoodsKeyed, believedMarketsTr3, priceListNames, importsReadKeyed, tradeLinks, supplyTablesLazy, engineChunkLazy. vendorPdfLazy: the same 5 cases red as at e3 (its goods-roster case stops at the missing weightWorking.js row, so the rows after it are not read by it).
+
 ## RED ON THE BASE (before any change), the tests run
 - smoke:boot (above). tests/build/bootSmoke.test.js: 1 failed.
 - tests/build/vendorPdfLazy.test.js: 10 failed (engine absent from closure; FIX-B2 chunks absent; engine size; raw, gzip, Brotli budgets; chains-half tables; goods roster; two prose-leaf rows). After: 8 failed, each also red on the base (engine-absent and FIX-B2-absent turn green).
@@ -126,7 +130,7 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) DONE AS FAR AS IT GOES WITHOU
 1. git fetch origin lane/boot-2026-12-21; check it out; npm ci; npm run build; npm run smoke:boot (expect PASS).
 2. (a) to (d) done; (e) e1, e2, e3 done; STOP 1, 2, 3 above.
 3. THE CHAIR'S RULINGS OF 14:44 UTC (in substance): no budget moves, ever; one change a commit; smoke:boot PASS and figures old beside new after each. ORDER: STOP 1 (i), STOP 2, STOP 1 (ii), STOP 3; one line to the chair at each stop or at the end, with the tip.
-4. STOP 1 (i): listEntryGoods.js reads goodsOfListName and TRAILING_MARKS from a leaf; supplyRecipes.js leaves first paint. Measure.
+4. STOP 1 (i): DONE (s1i above).
 5. STOP 2 (CSS): rules ONLY a lazily loaded page draws move out of the global sheets into a sheet that page's own module imports; rules nothing in src uses go (each proved by a search, in STATE); rules any eagerly drawn page uses stay. Measure; if still over: stop, the figure and the remaining rules by sheet.
 6. STOP 1 (ii): ONLY an event lane whose action every caller already awaits loads at action time (like settlementGenerateAction.js), and its chunk is also fetched at idle time once the first page has painted. A synchronously used action stays eager: list those with their bytes. Measure; if still over: stop, the figure and the eager list.
 7. STOP 3 (engine): measure engine modules with consumers OUTSIDE the engine (the FIX-B2 method); pin each such leaf out; if 909,928 is not reached: stop, write the gap.
