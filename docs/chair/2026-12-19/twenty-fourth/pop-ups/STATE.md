@@ -13,22 +13,40 @@ Seat now: POP-UPS 8 (its section is the first below). Before it: POP-UPS 7. Befo
   - `c992de32` UNIT (6), G1: "Go to" leaves. `App.jsx` imports and mounts no `CommandPaletteHost`: Ctrl or Cmd and K open
     nothing on any page. `CommandPalette.jsx` and `CommandPaletteHost.jsx` stay, undrawn (the cleanup list). NEW
     `tests/ui/goToLeaves.test.js` (2), red 2 of 2 on the base. `ad864f1a`, `51299045` its re-aims.
+  - `fd98d6d6` THE SMALL LIST (5): `tests/components/createBasicCensus.test.jsx`'s four phone cases re-aimed (below).
+  - `e08020f6` THE SMALL LIST (4): `tests/ui/dossierRailLive.test.jsx`'s help-mark case tidied (below).
+  - `16c25772` THE SMALL LIST (1), HELD LINE ALONE (sign-in; named to the chair): the house button's hover title "Saves once you
+    sign in." restored, letter for letter, on the visitor's house button (`generate/SaveToLibraryButton.jsx`, default control);
+    the line form carries none. NEW `tests/components/saveToLibraryHouseTitle.test.jsx` (3), red 1 of 3 on the base.
+- NOT BUILT, REFUTED BY MEASURE: UNIT (d), THE SAVE LIMIT (sent to the chair). A probe on the real store: signed in, tier free,
+  3 of 3 saves: `canSave()` is true (`TIER_GATE[tier].maxSaves > 0`), so the press takes the save path, never the sign-in door;
+  the server's refusal prints `errors.libraryFull` letter for letter under the control (role alert, the danger ink); the
+  sign-in stays shut. The door is reached only with no session. PROPOSED: build nothing, unless the chair asks the sentence in
+  the quiet ink before the press (a HELD commit).
 - STOPPED: UNIT (4) P1, BEFORE CODE (sent to the chair 13:27 UTC). `tests/security/houseDescEyeClosed.test.jsx` cases 3 and 4
   press each `button[aria-haspopup="dialog"]` and read the dialog beside it (its h2, "header p", its Close): any page in the
   tab's place reds both. PROPOSED SMALLEST ANSWER: the page drawn by `primitives/InstitutionCard.jsx` in the tab's place (same
   derive, same audience, same heading and line, no Close; the census of `houseDescReadCensus` kept), "Back" its one action in the
   bookmark; the chair re-aims the two cases' `openPopover` to the page and its Back, every assertion and count kept.
-- RUN GREEN BY NAME after G1: goToLeaves, commandPaletteLazy, CommandPaletteHost, paperEdge. BROWSER (one file each, the
+- RUN GREEN BY NAME after G1: goToLeaves, commandPaletteLazy, CommandPaletteHost, paperEdge. After the small list:
+  createBasicCensus, dossierRailLive, saveToLibraryHouseTitle, draftActionsInTheBox, saveToLibrarySlip,
+  saveToLibraryFullLibrary, saveToLibraryMintV2, createWorkflowRail, draftRowLeaves. BROWSER (one file each, the
   scratch config): search-temp-text-fits 6 of 6; signin-escape-and-new-password 10 of 10 (its own server at 5174, as the
   repository's config sets it).
 - THE TESTS RE-AIMED (file: old; new; cause G1):
   - `tests/build/commandPaletteLazy.test.js`: App imports the host; App imports no host.
   - `e2e/search-temp-text-fits.spec.js`: the palette's field read after Control+K; no such field and no dialog after it.
+  - `tests/components/createBasicCensus.test.jsx` (the phone's four cases; cause PHONE VIEW 1, the phone draws no Basic form):
+    30 and 36 rows; no select, no row of the stored census, the six sizes. 8 selects; 0. The labels printed; none. The
+    analytics double gains `Funnel.homepageView` (the phone draws the home hero, which calls it).
+  - `tests/ui/dossierRailLive.test.jsx` (tidy, no check loosened): the title and branch read a help mark no line draws; each
+    line asserted to draw no mark, no tooltip, no "About"; the count equality kept with no mark; `HELD` left with its reader.
 - FOR STRIKING: OLD Ctrl or Cmd and K opened "Go to" on a torn sheet; NEW the key does nothing.
+  OLD the visitor's house-button Save had no hover title; NEW "Saves once you sign in." (its title before 430b0e65).
 - CHOICES NOT BUILT: none.
-- RESUME PLAN (POP-UPS 8): (1) fetch the lane; its tip carries this file. (2) UNIT (6) IS WHOLE. (3) UNIT (4) waits for the
-  chair's ruling above. (4) NEXT: the small list (1), (4), (5) of POP-UPS 5; then THE SAVE LIMIT (seat message (d)); then MONEY
-  last. (5) Browser: `npm run dev -- --mode e2e --port 5173` and a scratch config at the root (`executablePath`
+- RESUME PLAN (POP-UPS 8): (1) fetch the lane; its tip carries this file. (2) UNIT (6) AND THE SMALL LIST ARE WHOLE. (3) UNIT
+  (4) and UNIT (d) wait for the chair's rulings above. (4) NEXT: MONEY last ($1 to $5 live, the measure's table "(8) MONEY"),
+  each pop-up word for word in a commit of its own, its old place, new place and words to the chair as built. (5) Browser: `npm run dev -- --mode e2e --port 5173` and a scratch config at the root (`executablePath`
   `/opt/pw-browsers/chromium`, trace off, never committed); a spec on 5174 needs the configured server's three variables
   from `playwright.config.js`.
 
