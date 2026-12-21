@@ -1,13 +1,15 @@
 # FIX 3 (after FIX 2, FIX 1): STATE of lane/fix-after-2026-12-21
 
-## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 22:16 UTC)
+## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 22:28 UTC)
 Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 7 built with it, the seat page ruling.
 
 ### RESUME PLAN (FIX 3)
 1. Read SEAT-FIX-3.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; work at this lane's tip.
 2. (b) DONE, six commits (BUILT below); the chair's (b1) crop at 390, old above new: power-caption-390-old-above-new.png here
    (a saved town on the dev server, e2e mode; old by the old rule injected: 12.0167px, new 14.0334px; scratch spec, not kept).
-3. (e1) ON LANE pop-ups, left. (e2) TRACED, neither re-aim nor cure: a proposal sent (below).
+3. (e1) ON LANE pop-ups, left. (e2) DONE by the chair's ruling (5edd93b534): the probe on a made settlement's page; SEEN IN THE
+   BROWSER on this lane: the reveal stand-in painted over the phone footer's Terms link at 375, the desk band over it at 1280;
+   the whole spec 21 of 21; a plant (an isolated main on the dossier sheet) reds the case, taken out. No true fault.
 4. (e3) bisect on git-archive exports in scratch (export the sha, symlink node_modules, run the file with -t "A3|A4|A7",
    about 1 min a red probe, 9 min a green one; `git bisect start --no-checkout` in a shared clone): A8 DONE (2 re-aims);
    A3, A4, A7: the first pins re-aimed (3 commits); run by name, the three arms are STILL RED on figures they masked (TABLE):
@@ -23,8 +25,7 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
    function; the public revoke dropped from a signed-in-only function; an unknown class), each taken out. A row red on
    today's base: REPORTED to the chair by name, never changed. A commit of its own, HELD for READER 1.
 
-8. LEFT, NO TRUE FAULT BUILDABLE HERE: (e2) pinned-footer waits on the chair's ruling (the proposal below); the masked
-   figures wait for the merged copy (TABLE); the guard's base reds wait on the chair's reading (sent by message). The list is done.
+8. CLOSED: every unit built or ruled; the masked figures wait for the merged copy (TABLE); (7) and (e2) wait for READER 1.
 
 ### FIX 3 BUILT, by sha (dossierPhoneFloorAllViews 4 of 4 green by name; routeSheetFloors 4 of 4)
 - 010d4ac73d (b)(1)(2)(6) the walk: short forms measured by their own lines; dm_notes and chronicle short panels on the
