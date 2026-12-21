@@ -2,7 +2,7 @@
 
 Lane: lane/long-pages-2026-12-21. Base: lane/fifth-join-2026-12-13 at 9dfdb81e176e7555b9c8b749e53b877ba3c72d84 (join 27).
 Seat: LONG PAGES 1. Order: build every row of SHEET.md, in its order, a commit a row; HELD rows alone, "HELD" in the title.
-Updated: 2026-12-21 15:00 UTC.
+Updated: 2026-12-21 15:25 UTC.
 
 ## BUILT, by sha
 - 29e2fbe9 SHEET.md and this STATE.
@@ -28,7 +28,8 @@ Updated: 2026-12-21 15:00 UTC.
 - 1a400f54 P1 HELD.
 - 8e9f11c1 P2 HELD.
 - 07cf1b11 F1.
-- EVERY ROW BUILT. Next: the six pictures.
+- EVERY ROW BUILT.
+- The pictures: pictures/<page>-OLD.jpg (base 9dfdb81e) and pictures/<page>-NEW.jpg (lane), 390 wide, device scale 2, full length; pages home, about, guide, founders-hall, first-hundred, roadmap, pricing. Served by the dev server in e2e mode (the production build of both copies stops on load with a TDZ error, not this lane's).
 
 ## RED ON THE BASE (before any change; 76 named files, 13 red)
 - tests/build/vendorPdfLazy.test.js (2 cases)
@@ -57,6 +58,8 @@ Updated: 2026-12-21 15:00 UTC.
 - none yet
 
 ## FOR STRIKING
+- The pictures are JPEG (quality 85), not PNG: 13 MB in place of 65 MB in a public repository.
+- At a phone's width the home page draws its hero alone (HomeLanding mounts the lower stops off-phone only), so H1, H2 and H3 do not show in the home pictures.
 - G6: the sheet calls the Remove Curse line a step; it was a note under the steps and stays a note, the last line of its new part.
 - G10: "New ticket" is quoted through the Guide's Q part, as every control it names.
 
@@ -81,8 +84,5 @@ Updated: 2026-12-21 15:00 UTC.
 - none yet
 
 ## RESUME PLAN
-1. Fetch lane/long-pages-2026-12-21; read SHEET.md and this STATE; npm ci.
-2. Every row is built (see BUILT). What is left: the pictures.
-3. Build the base (9dfdb81e) and the lane tip each into its own scratch copy (vite build), serve each by vite preview.
-4. For each of the six pages (/, /about/what-this-is, /about/guide, the Founders' Hall and the First Hundred, /roadmap, /pricing): one full-page picture at 390 wide, device scale 2, OLD (base) and NEW (lane).
-5. Commit them under this folder (pictures/), push, send the chair their paths in one message.
+1. Nothing is left of the order: every row and the pictures are pushed.
+2. A successor reads the chair's rulings, if any come, and builds only those.
