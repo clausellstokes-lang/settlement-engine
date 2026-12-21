@@ -9,6 +9,7 @@
  * LIMIT: the read then the write is not one step; a hide set between them can still be lost (no atomic cure is ordered).
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { produce } from 'immer';
 import { cleanup, render, screen, fireEvent, waitFor, renderHook, act } from '@testing-library/react';
 
 /** @type {any[]} */ const sent = [];
@@ -38,7 +39,7 @@ vi.mock('../../src/domain/display/veilRegeneration.js', () => ({ carryVeilAcross
 
 const { default: useGalleryShareControls } = await import('../../src/hooks/useGalleryShareControls.js');
 const { default: ShareToGallery } = await import('../../src/components/ShareToGallery.jsx');
-const { carryShareVeil } = await import('../../src/store/settlementRenameHelpers.js');
+const { carryShareVeil, renameFactionImpl } = await import('../../src/store/settlementRenameHelpers.js');
 const { carryShareVeilAfterRegen } = await import('../../src/store/settlementSliceHelpers.js');
 const { useStore } = await import('../../src/store/index.js');
 const { writeShareVeil, readShareVeil } = await import('../../src/domain/display/galleryVeil.js');
@@ -117,6 +118,18 @@ describe('the share dialog\'s first export (ShareToGallery\'s publish)', () => {
   });
 });
 
+/** A small store holding one open town with a power, its people and its share overrides. @param {any} overrides */
+const storeOf = (overrides) => {
+  const persist = vi.fn();
+  /** @type {any} */ let state;
+  const set = (/** @type {(d: any) => void} */ fn) => { state = produce(state, fn); };
+  state = { phase: 'draft', activeSaveId: 'zq-row', campaigns: [], locks: {}, persistActiveSaveEdit: persist,
+    settlement: { name: 'Ashby', npcs: [{ id: 'npc_1', name: 'Mara' }], powerStructure: { factions: [{ faction: 'Zq Old', name: 'Zq Old' }] } },
+    savedSettlements: [{ id: 'zq-row', gallery_member_overrides: overrides }],
+    updateSavedSettlement: (/** @type {string} */ id, /** @type {any} */ patch) => set((d) => { Object.assign(d.savedSettlements[0], patch); }) };
+  return { get: () => state, set, persist };
+};
+
 describe('the carries across a rename and a regeneration', () => {
   /** @param {any} spy */
   const getOf = (spy) => () => ({ settlement: { name: 'Ashby' }, activeSaveId: 'zq-row', updateSavedSettlement: spy,
@@ -127,10 +140,15 @@ describe('the carries across a rename and a regeneration', () => {
     expect(hidden(written()[0], SECRET)).toBe(true);
     expect(hidden(written()[0], OTHER)).toBe(true);
   });
-  test('the rename\'s carry: a refused read writes nothing to the row', async () => {
+  // MOVED TO THE NEW RULE (H1, the chair's order): was "a refused read writes nothing to the row" (the record sent, the row not
+  // written); now neither is.
+  test('the rename: a refused read sends no record and writes nothing to the row', async () => {
     H.failRead = true;
-    await carryShareVeil(getOf(vi.fn()), 'zq-row', writeShareVeil({}, []), {});
+    const t = storeOf(writeShareVeil({}, []));
+    const out = await renameFactionImpl(t.get, t.set, 0, 'Zq New');
     await new Promise((r) => setTimeout(r, 100));
+    expect(out.changed).toBe(false);
+    expect(t.persist).not.toHaveBeenCalled();
     expect(written()).toEqual([]);
   });
   test('the regeneration\'s carry keeps the row\'s hide beside the carried one', async () => {
