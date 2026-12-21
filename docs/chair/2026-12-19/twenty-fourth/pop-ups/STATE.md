@@ -66,11 +66,31 @@ Seat now: POP-UPS 10 (its section is the first below). Before it: POP-UPS 9. Bef
   by the smallest thing). OLD the checkout line's Dismiss dark on the landing's dark head; NEW in the light ink.
 - CHOICES NOT BUILT: the exempt ceiling in operationRegistry.js left at 70 (a "no more than"; the list is 69). The
   pricing moment kept before the pricing page on the Faith upsell (its words kept).
-- RESUME PLAN (POP-UPS 10): (1) fetch the lane; its tip carries this file. (2) (e), (f1), (f2), (f3) BUILT. (3) NEXT: the
-  (e) PICTURES at 390 (OLD `d4af42d9`, NEW the tip): the pricing page a press leads to, and the credits-short place
-  ("Insufficient credits", "View plans"); then (g) the gallery's Report form in place, red first, a commit of its own;
-  then (h) the closing count, read only; then STATE and one line to the chair. Pictures: `git archive <sha> | tar -x`,
-  link node_modules, `npx vite --mode e2e --port <n>`, a mock account (`settlement_mock_auth`), 390 by 844, scale 2.
+- `6dce9a2f` (g) THE GALLERY'S REPORT FORM (`gallery/GalleryComments.jsx`): it was drawn absolute over the page in its own
+  box (right, top 100 percent, z 6, card ground, edge, 260 wide); it now unfolds under the comment, after its foot, in the
+  page's flow, with no box, in the reply line's own form (`gv-comments__write gv-comments__write--reply`); its state moved
+  to a part of its own (ReportForm), the comment's open form held by the list (as the reply line and the delete
+  confirmation are). Words, Escape, Cancel, Send report, the failure line unchanged. NEW
+  `tests/ui/galleryReportUnfoldsInPlace.test.jsx` (4), red 2 of 4 on the base (the placement cases, desk and phone),
+  green after. Gallery comment tests green, but galleryCommentsTombstone's kebab case, red the same on the base (it seeks a
+  "comment options" menu the page no longer draws). No re-aim.
+- (e) PICTURES (`money-pictures/`, 390 by 844, scale 2): e1-old (`d4af42d9`, a free mock account, local seam, /create, the
+  part opened by its store flag: purchases are closed in this build, so no buy press is live) and e1-new (the tip, the
+  pricing page a press now leads to, /pricing). e2-old and e2-new: the credits-short place, on the configured seam with
+  its Supabase routes stubbed, signed out, a town forged on /create and the store's aiError set to "Insufficient credits
+  (need 2, have 0)" (OLD also the flag, as aiSlice did): OLD the part at the page's head over the town; NEW the line alone.
+  NOT TRACED: "View plans" is not drawn beside the line in either picture (signed out; the same on both). STALE: the
+  pictures are of this lane's copies, not the combined copy.
+- (h) THE CLOSING COUNT at the tip (read only): dialog-bearing files (aria-modal, role dialog, BottomSheet, PortablePopup,
+  ConfirmDialog, TextInputDialog, Modal) 40 at the tip, the same 40 at `d4af42d9` (the part was in the page's flow since
+  $1). LIVE DIALOGS, SCRIMS, MODALS: 1, the sign-in (`AuthModal.jsx`). The purchase part, counted live through its openers
+  until (e), is gone; the gallery's Report form is in the flow. Staff-only and dark ones as POP-UPS 9's count writes them.
+  The menus (account menu, Compendium search list, the dossier's phone Actions menu, the at-name list, the card and bulk
+  menus) stay as they are (the chair's order).
+- RESUME PLAN (POP-UPS 10): (1) fetch the lane; its tip carries this file. (2) THE ORDER'S LIST IS DONE: (e), (f1), (f2),
+  (f3), (g), (h). (3) OPEN: the chair's ruling on the STOP cases above (the proposed answer: drop the part's import, re-aim
+  each part case to the part's file absent, sibling cases untouched, one commit); the removal `a4192a08` HELD for a
+  second reader. Nothing else is left to build.
 
 ## POP-UPS 9 (begun 14:05 UTC on 2026-12-21)
 
