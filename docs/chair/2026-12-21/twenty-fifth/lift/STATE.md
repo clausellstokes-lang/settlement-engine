@@ -13,7 +13,7 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
 - tests/components/silentFamilyRenders.test.jsx: red (as LIFT 1 listed)
 - tests/ui/dossierWordsHold.test.jsx: 1 of 3 red (line 194; the file runs about 15 minutes)
 - 22 other files naming the tab or the door marks: green
-### R1: HELD, A STOP (told to the chair 17:33 UTC)
+### R1: A STOP told to the chair 17:33 UTC; RULED YES (see the RESUME PLAN)
 - tests/security/hideAllTakesRumours.pglite.test.jsx line 102 moved alone to ['save', 'switch', 'update_shared_page'] cannot
   go green under any code: lines 103 to 105 read writes[0] as the switch and writes[1].patch.data as the save, by position.
 - PROPOSED SMALLEST ANSWER: lines 103 and 104 read writes[1] (the switch), line 105 reads writes[0].patch.data (the save);
@@ -205,7 +205,15 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
 
 ## RESUME PLAN (LIFT 2, current at each push)
 1. Read SEAT-LIFT-2.txt and COMMON-TWENTY-FIFTH on the record lane, then the LIFT 2 section at the head of this file.
-2. R1: HELD until the chair rules the proposed answer (lines 103-105 by role); then R's pickHideAll saves first by L1c's path.
+2. R1: RULED YES by the chair (its messages of 17:14 and 17:51 UTC, received about 18:55): lines 102 to 105 of
+   tests/security/hideAllTakesRumours.pglite.test.jsx move together (102 ['save','switch','update_shared_page']; 103-104 read
+   writes[1], the switch; 105 reads writes[0].patch.data, the save); a commit of its own naming the ruling, red on today's
+   code; then R's pickHideAll saves first with the next overrides (L1c's path), its own commit, HELD.
+2b. AFTER S, R5, E2, for READER 3 (who read L1c: no leak, nothing loosened, one fault in words), each red first, own commit,
+   a plant, HELD: L1d src/hooks/useGalleryShareControls.js handleCurateDone, the press's catch says SHARING.updateFailed (not
+   the save's line) and, where the dialog draws a status, SHARING.changes; its case in tests/hooks/galleryShareClosingEye.test.jsx.
+   L1e: before every write of the overrides, read the row as it stands and keep the hides this page did not open; STOP, one
+   line to the chair, if a road needs a server function. Then run tests/ui/dossierWordsHold alone, with time; write it here.
 3. U: DONE (2b71edcd62, re-aims 3c74cc8b3c).
 4. S: next. The Sharing page's rumours group goes; the same CurateRow and eye on the maker's Rumours tab in Edit (kit owner and
    editing, not at a phone's width), by useRumorLiftPress (pickLift moved whole). Red first: tests/ui/rumorsTabLiftEye.test.jsx.
