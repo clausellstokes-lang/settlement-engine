@@ -2,7 +2,8 @@
  * generators/economy/criminalPower.js: THE ROAD, THE BRAKES AND THE READING, AS PURE RULES (CRIME 2; the design the
  * owner approved, the chair's record AB-5 point 4, as the chair's rulings R1 and R2 change it; the owner's words of
  * 2026-12-21, 07:02 UTC: "Rather than subtract make it a multiplier by percentages of what crime power remains.").
- * READ BY NOTHING YET.
+ * The road is laid on the record by `weightPass.js :: layCriminalPower` (step (iii)); the brakes and the reading are read
+ * by nothing yet.
  *
  * The fixed order: the capture (`criminalCapture.js`) buys points on the road; the watch and the faith each leave a
  * share of them; what remains is read on the nought to 100 scale; that reading cuts order by a share.
@@ -13,6 +14,10 @@
  * Pure: no draw, no store, no write.
  */
 import { detExp } from '../../kernel/detMath.js';
+import { CRIMINAL_POWER_TUNING } from '../../data/criminalPowerTuning.js';
+import { prosperityRank } from '../../data/constants.js';
+import { criminalCaptureOf } from './criminalCapture.js';
+import { criminalTakeOf } from './incomeShares.js';
 
 /**
  * @typedef {{ dial: number, ceilBase: number, ceilStep: number, watchFloor: number, watchSpan: number, brokenChain: number,
@@ -79,4 +84,17 @@ export function crimeReadingOf(town, t) {
  */
 export function orderAfterCrimeOf(order, crime, t) {
   return order * (1 - (t.orderCut * crime) / 100);
+}
+
+/**
+ * THE ROAD ON A SETTLED RECORD (CRIME 3, step (iii); the chair's ruling R6: a reader of the settled record). The capture
+ * (the take the working criminal houses earn, whether or not a line prints, and the lawful houses' backed part) buys
+ * points of the hundred on the road, the ceiling raised by the prosperity rung alone. A crisis alone lifts nothing.
+ * @param {any} town @param {import('./criminalPower.js').CriminalPowerNumbers} [t]
+ * @returns {{ capture: number, own: number, backed: number, points: number, power: string | null }}
+ */
+export function criminalRoadOf(town, t = CRIMINAL_POWER_TUNING) {
+  const c = criminalCaptureOf(town, { take: criminalTakeOf(town) });
+  const rank = Math.max(0, prosperityRank(town?.economicState?.prosperity));
+  return { capture: c.capture, own: c.own, backed: c.backed, points: crimePointsBoughtOf(c.capture, rank, t), power: c.power };
 }

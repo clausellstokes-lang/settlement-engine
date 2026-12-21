@@ -28,6 +28,7 @@ import { TITHES_RENTS_LINE, TITHES_RENTS_PLAIN_LINE } from './economy/incomeLine
 import { deriveEconomicComplexity } from './economy/prosperity.js';
 import { settleTheocraticFlag } from './safetyLineTruth.js';
 import { chooseOrPin } from './pipeline.js';
+import { criminalRoadOf } from './economy/criminalPower.js';
 
 const NOT_HELD = Symbol('weightPass:not-held');
 /** @param {unknown} a @param {unknown} b */
@@ -92,6 +93,7 @@ export function weighFinalRecord(settlement, forgeWithoutForced, pins = null) {
   }
   const entry = settlement.economicState.incomeSources;
   layIncomeShares(settlement);
+  if (!held) layCriminalPower(settlement); // CRIME 3, step (iii): the road, after the income lines it reads
   if (settlement.economicState.incomeSources !== entry) {
     settleTithesLine(settlement);
     settleComplexityLabel(settlement, entry);
@@ -159,5 +161,36 @@ export function layIncomeShares(settlement) {
     .map((l) => ({ ...l, percentage: /** @type {[number, number]} */ (at.get(String(l.source)))[0] }))
     .sort((a, b) => /** @type {[number, number]} */ (at.get(String(a.source)))[1] - /** @type {[number, number]} */ (at.get(String(b.source)))[1]);
   settlement.economicState = { ...eco, incomeSources: laid };
+  return settlement;
+}
+
+/**
+ * THE ROAD ON THE HUNDRED (CRIME 3, step (iii); the design of AB-5 point 4 (b), (d)): the criminal power that does not
+ * hold the seat holds the points its money buys (`criminalRoadOf`), in whole points; the other powers that stand openly
+ * share the rest of what they held in their own proportions (largest remainder, ties by their order), so the hundred
+ * stays whole and nothing is counted twice. A hidden power keeps its figure. Where nothing moves, nothing is written.
+ * @param {any} settlement
+ */
+export function layCriminalPower(settlement) {
+  const ps = settlement?.powerStructure;
+  const factions = /** @type {any[]} */ (ps?.factions || []);
+  const road = criminalRoadOf(settlement);
+  const at = factions.findIndex((f) => road.power != null && String(f?.faction) === road.power && f?.isGoverning !== true);
+  if (at < 0 || factions[at]?.hidden === true) return settlement;
+  const open = factions.map((f, i) => ({ f, i })).filter(({ f, i }) => i !== at && f?.hidden !== true);
+  const pool = open.reduce((a, { f }) => a + (Number(f.power) || 0), 0) + (Number(factions[at].power) || 0);
+  const power = Math.min(pool, Math.round(road.points));
+  const rest = pool - power;
+  const olds = open.reduce((a, { f }) => a + (Number(f.power) || 0), 0);
+  const raw = open.map(({ f }) => (olds > 0 ? ((Number(f.power) || 0) * rest) / olds : 0));
+  const whole = raw.map(Math.floor);
+  let left = rest - whole.reduce((a, v) => a + v, 0);
+  const order = raw.map((v, k) => ({ k, r: v - whole[k] })).sort((a, b) => b.r - a.r || a.k - b.k);
+  for (const { k } of order) { if (left <= 0) break; whole[k] += 1; left -= 1; }
+  const next = factions.slice();
+  next[at] = { ...factions[at], power };
+  open.forEach(({ f, i }, k) => { next[i] = { ...f, power: whole[k] }; });
+  if (same(factions.map((f) => f.power), next.map((f) => f.power))) return settlement;
+  settlement.powerStructure = { ...ps, factions: next };
   return settlement;
 }

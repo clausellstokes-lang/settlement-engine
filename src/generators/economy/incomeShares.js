@@ -28,6 +28,7 @@ import { liveInstitutions } from '../../domain/institutions/institutionRoster.js
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { houseBacksOf } from '../../domain/dossier/powerSupport.js';
 import { countsOpenly } from '../../domain/factions/rulerPlace.js';
+import { isCriminalInstitution } from '../../domain/corruption.js';
 import { shareIncomeRows } from './incomeLineSiblings.js';
 import { detLn } from '../../kernel/detMath.js';
 import { detPow } from '../../kernel/detPow.js';
@@ -269,4 +270,20 @@ export function reckonIncomeShares(town, given = {}) {
   shareIncomeRows(list, held);
   list.sort((a, b) => b.percentage - a.percentage || byLine(a, b));
   return { rows: list.map((x) => ({ source: x.source, percentage: x.percentage })), gone: lines.filter((l) => l.gone).map((l) => l.source) };
+}
+
+/**
+ * THE TAKE (CRIME 3; the design of AB-5 point 4 (c)): what the working criminal houses earn, reckoned as any working
+ * house's line is: the opening (the shadow figure the record holds) as the line's full strength, times the pool of the
+ * live criminal houses (each counted by its size against the town and by how far it works), NEVER ABOVE THE OPENING,
+ * whether or not a line prints. Read from the record only. Whole points. Read by the road (`criminalPower.js ::
+ * criminalRoadOf`); the reckoner does not yet hold the row at it (step (ii) 2, held: the notes' patch).
+ * @param {any} town @param {typeof INCOME_SHARE_SETTINGS} [s]
+ */
+export function criminalTakeOf(town, s = INCOME_SHARE_SETTINGS) {
+  const opening = Math.max(0, Math.min(100, Number(town?.economicState?.safetyProfile?.blackMarketCapture) || 0));
+  const tier = String(town?.tier || '');
+  const count = liveInstitutions(town).filter((i) => isCriminalInstitution(/** @type {any} */ (i)))
+    .reduce((a, i) => a + sizeCount(String(i.name), tier, s) * houseStateFactor(i, town), 0);
+  return Math.round(Math.min(opening, opening * poolCurve(count, s)));
 }
