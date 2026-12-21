@@ -1,4 +1,4 @@
-# NAMES WIRE: STATE (NAME POOLS 2 holds this lane)
+# NAMES WIRE: STATE (NAMES WIRE 2 holds this lane since 20:30 UTC on 2026-12-21; NAME POOLS 2 before)
 
 Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (the chair's wiring order of about 16:50 UTC, 2026-12-21). WIRE.md and wire/ copied from lane/name-pools-2026-12-21 at 2288a7de.
 
@@ -13,6 +13,7 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 - 9d0ee1f3: WIRE.md and wire/ copied and re-checked.
 - bf6b709c, c8f841aa, a47bc2a2, 918d6dee: NAMING_DATA town-name halves (22 lists), women (10), men (10), family names (9).
 - d3cdfcaf, c666a200, f0cf6341, 2865e947, aee98bd3, b49ba7cc, 9b4f769d, 5d6a7f2e, 792f7d93, 3989844f: the pools of the Germanic, Norse, Celtic (Gaelic and Welsh), Slavic, Latin, Greek, Arabic, South Asian, Steppe and Nahua.
+- UNIT (0), NAMES WIRE 2 (the chair's check of 17:01 UTC): the Welsh list wired from WELSH.md GATHERED letter for letter: wire/WELSH_MEN.txt (72), wire/WELSH_WOMEN.txt (57); WELSH_MEN and WELSH_WOMEN in nameFormPoolsCeltic.js; CELTIC_POOLS.givens male = GAELIC_MEN + WELSH_MEN (318), female = GAELIC_WOMEN + WELSH_WOMEN (225); CELTIC_BRITTONIC.givens = WELSH_MEN + WELSH_WOMEN + the 58 wired before (187). Yves out of every Celtic given list (ruling of 13:03 UTC; Brittonic givens Welsh only). Red first in namesWired (2 cases), then green (136). By name: nameRowsCeltic and namesOwnLanguage fail the same cases before and after (nameRowsCeltic: one case went green); tonightConcreteFirst red before and after, not this lane's change. Sha: d9ec6f79.
 - Each commit red first: its lists added to WIRED in tests/generators/people/namesWired.test.js, red, appended, green.
 - COUNTS PER LIST: as WIRE.md's table, rows to add and size after, but NAMING_DATA.greek.maleNames adds 277 (size after 366) and NAMING_DATA.south_asian.settlementSuffixes adds 102 (size after 132): 12,394 rows wired over 95 lists (SLAVIC_FOUNDER_HOUSES follows SLAVIC_NICKNAMES). Breton 35 and Cornish 10 apart, not wired.
 
@@ -69,9 +70,15 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 - The Welsh list (WELSH.md GATHERED on names-1: men 72, women 57) is NOT wired as its own list on this lane: its names were left out of wire/CELTIC_BRITTONIC.givens.txt as "already gathered". TO DO, red first in namesWired, a commit of its own: wire GATHERED as the Welsh list (Brittonic givens Welsh only; Breton and Cornish apart).
 - East-Asian women: wired as gathered (NAMING_DATA.east_asian.femaleNames, 293 rows); short lists stay short.
 
+## FOR STRIKING (NAMES WIRE 2)
+
+- The 58 Brittonic givens wired before (Lowri ... Mihangel, WELSH.md's NOT CHECKED list) stand in CELTIC_BRITTONIC.givens only and are drawn by no pool, as before: old beside new, unchanged. Proposed smallest: leave as is.
+- Gwyn (a Welsh man) is also the Welsh epithet Gwyn ('the Fair'): 'Gwyn Gwyn' can be drawn. Wired letter for letter as the owner saw it.
+- Yves stays in NAMING_DATA.celtic.maleNames (not drawn by the Celtic row, which has its own givens): unchanged.
+
 ## RESUME PLAN
 
-1. Fetch lane/names-wire-2026-12-21; read the chair's wiring order (WIRE.md heads it), this file, WIRE.md.
-2. Wire one list family a commit, red first: add the family's identifiers to WIRED in tests/generators/people/namesWired.test.js, see it red, append each list's wire file in order, see it green.
-3. DONE: the named run on tip and base (above). NEXT: cure or re-aim the files listed red on the tip and green on the base, kind by kind as listed, a commit a kind; a row that breaks a pool's own rule comes out of that pool (the rule stands); name to the chair any figure the owner's order moved that is not a plain count.
-4. Push each whole step by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never the names lane, never forced, no pull request.
+1. Fetch lane/names-wire-2026-12-21; read the seat page SEAT-NAMES-WIRE-2.txt on lane/chair-2026-11-08, this file, WIRE.md.
+2. DONE: unit (0), the Welsh list. NEXT: the seat page's point 3 in order: (i) a list's size pinned; (ii) the pool copies of the given names; (iii) grounds; (iv) rows that break a pool's form rule come out, named here; (v) drawn names pinned by seed; (vi) the Celtic great kindred share; (vii) namesOffered alone; (viii) the named run again over the 153 files.
+3. A commit a kind, red first where it is behaviour; re-aims listed above with file, old, new, cause.
+4. Push each whole step by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never forced, no pull request.
