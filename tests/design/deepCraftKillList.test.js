@@ -320,7 +320,7 @@ const CEILINGS = Object.freeze({
   // rgba inks with them; boxShadow holds 49. Nothing lifted, rounded or tinted added.
   // LOWERED AGAIN BY CURES REDS 2 (the chair's ruling of 02:56 UTC on 2026-12-16, Home's collision): the landing closer's
   // marker left its shadow and its label its rounded corner; borderRadius 45->44, boxShadow 49->48. Nothing added.
-  borderRadius: 44,     // the rounded-card tell — plates are rule-framed, not rounded
+  borderRadius: 37,     // 44->37 by FIX 1: the eight unsets left the count and DieMark.jsx's was the one over (45 counted). The rounded-card tell — plates are rule-framed, not rounded
                         // (82->64, SITE-PAGE LANDING 3 step 3, 2026-12-08: the landing's
                         // journey cards, chips, pills, labels and tier strip squared; win locked)
                         // (75->58, LOOK SITE 1 unit 4, 2026-12-15: Home's demonstrations, seventeen corners struck in
@@ -386,7 +386,10 @@ const PATTERNS = Object.freeze({
   // otherwise round — it is anti-SaaS flatness, the opposite of what this
   // ratchet hunts — so zero-values are exempt from the count. First instance:
   // PowerStrata's holds-power marker flattening the Button primitive.
-  borderRadius: /borderRadius(?!:\s*['"`]?0['"`]?\s*[,}\s])/,
+  // RE-AIMED (FIX 1, 2026-12-21): an explicit UNSET (borderRadius: undefined, the house Button's inline marks taken off so
+  // the kit's sheet alone draws the control: Devices.jsx, ActionLine.jsx, DieMark.jsx and five more) rounds nothing, so it
+  // is exempt as zero is. Was: counted (8 lines), and DieMark.jsx's new unset read as a rounded card (45 > 44).
+  borderRadius: /borderRadius(?!:\s*(['"`]?0['"`]?|undefined)\s*[,}\s])/,
   boxShadow: /boxShadow/,
   rgbaLiterals: /rgba\(/,
   // THE RENAME COMPLETED (fold batch 2, 2026-07-19): with all six branches
