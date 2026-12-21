@@ -143,6 +143,7 @@ describe('the Power tab\'s quill and the town\'s powers page', () => {
     fireEvent.click(saveOf(container));
     await waitFor(() => expect(page.querySelector('[data-town-refusal]')).not.toBeNull());
     expect(page.querySelector('[data-town-refusal]').getAttribute('data-town-refusal')).toBe('name_held_carried');
+    expect(page.querySelector('[data-town-refusal]').textContent).toBe('This name is already used in Orderby. Choose another.');
     expect(watch.calls).toEqual([]);
     expect(JSON.stringify(saved())).toBe(before);
   });
