@@ -42,8 +42,10 @@ const EV = P.NAHUA_EVERYONE; const HB = P.NAHUA_HIGH_BORN;
 const ALL = [...EV.male, ...EV.female, ...HB.male, ...HB.female];
 
 describe('the Mesoamerican-inspired pools: everyone\'s and the high-born\'s (T-2 point 8 (b))', () => {
-  it('the ruled counts: everyone\'s 27 men and 16 women, the high-born\'s 26 men and 13 women; men 53, women 29', () => {
-    expect([EV.male.length, EV.female.length, HB.male.length, HB.female.length]).toEqual([27, 16, 26, 13]);
+  // RE-AIMED 2026-12-21 by NAMES WIRE 2 (the owner's order to quadruple the pools; WIRE-STATE kind (i)): each count moves by exactly the
+  // rows wired: everyone's 27 to 108 men and 16 to 64 women, the high-born's 26 to 104 men and 13 to 50 women.
+  it('the ruled counts: everyone\'s 108 men and 64 women, the high-born\'s 104 men and 50 women; men 212, women 114', () => {
+    expect([EV.male.length, EV.female.length, HB.male.length, HB.female.length]).toEqual([108, 64, 104, 50]);
   });
   it('each pool holds its own kind: no name twice; no name in both everyone\'s and the high-born\'s; the day sign "Xochitl" alone both a man\'s and a woman\'s', () => {
     for (const pool of [EV.male, EV.female, HB.male, HB.female, P.DAY_NUMBERS, P.DAY_SIGNS]) expect(new Set(pool).size).toBe(pool.length);
