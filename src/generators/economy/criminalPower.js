@@ -12,6 +12,8 @@
 import { CRIMINAL_POWER_TUNING } from '../../data/criminalPowerTuning.js';
 import { crimeReadingAt } from './crimeReading.js';
 import { defenceOrderBeforeCrimeOf } from '../defenseGenerator.js';
+import { getInstFlags } from '../priorityHelpers.js';
+import { CRIME_READER_FROM_OWN_PART } from '../../data/criminalPowerTuning.js';
 
 export { crimePointsBoughtOf, watchLeavesOf, faithLeavesOf, crimeReadingOf, orderAfterCrimeOf, criminalRoadOf, crimeReadingAt } from './crimeReading.js';
 
@@ -30,4 +32,20 @@ export { crimePointsBoughtOf, watchLeavesOf, faithLeavesOf, crimeReadingOf, orde
  */
 export function criminalBrakesOf(town, opts = {}, t = CRIMINAL_POWER_TUNING) {
   return crimeReadingAt(town, defenceOrderBeforeCrimeOf(town), opts, t);
+}
+
+/**
+ * THE RUNGS' SAFETY RATIO (CRIME 4, step (vi); the design of AB-5 point 4 (b), (f): the five rungs are kept and read from
+ * the new sum, in one fixed order: order, crime, order after crime, the safety word and the rungs). On a settled record
+ * (its opening, the shadow figure, stands): the military over THE NEW CRIME READING (the brakes', from the criminal
+ * houses' own part by R5's switch), floored at 8 as the power step's own ratio is. On a record with no opening yet (the
+ * seam before the economy is settled), or with no roster: null, and the climate rung reads the power step's own ratio
+ * (`rulingStructure.js :: captureClimateOf`). Draw-free.
+ * @param {any} settlement @returns {number | null}
+ */
+export function captureSafetyRatioOf(settlement) {
+  if (!Number.isFinite(Number(settlement?.economicState?.safetyProfile?.blackMarketCapture))) return null;
+  const flags = getInstFlags(settlement?.config || {}, settlement?.institutions || []);
+  if (!flags?.inst) return null;
+  return flags.militaryEffective / Math.max(8, criminalBrakesOf(settlement, { part: CRIME_READER_FROM_OWN_PART ? 'own' : 'all' }).crime);
 }

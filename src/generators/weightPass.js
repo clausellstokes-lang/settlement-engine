@@ -111,6 +111,13 @@ export function weighFinalRecord(settlement, forgeWithoutForced, pins = null) {
     const dp = generateDefenseProfile(settlement, keepOfRecord(settlement.economicState));
     if (JSON.stringify(dp) !== JSON.stringify(settlement.defenseProfile)) settlement.defenseProfile = dp;
   }
+  // CRIME 4, step (vi): the rungs last, in the one fixed order: the hall's capture state derived again by its ONE writer
+  // over the weighed record (the rungs read the new crime reading, which the income rows and defence can move without
+  // moving the powers); not under a held power structure; where nothing moves, nothing is written
+  if (!held && settlement.powerStructure) {
+    const hall = withHallCapture(settlement, /** @type {any[]} */ (settlement.npcs || []), { rederive: true });
+    if (JSON.stringify(hall) !== JSON.stringify(settlement.powerStructure)) settlement.powerStructure = hall;
+  }
   return settlement;
 }
 
