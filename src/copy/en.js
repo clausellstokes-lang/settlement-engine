@@ -1124,7 +1124,7 @@ export const en = Object.freeze({
     // T3 (error-copy burn-down): the last raw component error literals routed
     // through the register so every failure speaks in one voice and the i18n
     // door stays open. Detail still goes to console; the user reads house voice.
-    dossierSection:      'This section of the dossier could not be displayed.',
+    dossierSection:      'This section of the dossier did not load.',
     exportFail:          '{kind} export failed: {detail}',
     libraryLoadFail:     'The Library could not be loaded. Check your connection, then reload.',
     reactivateNeedsSlot: 'You have 3 active settlements, the limit. Delete one, then reactivate this one.',
