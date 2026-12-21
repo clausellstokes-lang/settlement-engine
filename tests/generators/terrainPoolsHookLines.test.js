@@ -62,11 +62,13 @@ describe('soak1k-921, a town in the hills on a road', () => {
     // draws a wet line with a twin — the economy loyalty hook (NPC_FACTION_LOYALTY's "lost at sea" cargo, its twin "lost
     // on the road") — read on soak1k-33, a town in the mountains on a road (landlocked), the first landlocked town of the
     // 1,000 at the car's tip whose cast draws it: no wet line, and the hook printed is the dry twin.
-    const t = birth(33).settlement;
+    // HOOKS 1 (2026-12-21): re-keyed soak1k-33 -> soak1k-17 (a metropolis in the mountains at a crossroads, landlocked): the hook lists doubled, a roll lands by
+    // its size, and 33's cast no longer draws the cargo.
+    const t = birth(17).settlement;
     expect(waterAccessKind(t.config?.terrainType, t.config?.tradeRouteAccess)).toBe('none');
     const tLines = (t.npcs || []).flatMap((n) => [n?.goal?.short, n?.goal?.long, ...(n?.plotHooks || [])]).filter((x) => typeof x === 'string');
     expect(tLines.filter((x) => WET_HOOK_WORD.test(x))).toEqual([]);
     const wetCargo = 'A valuable cargo was reported lost at sea. The manifest has reappeared in a market two settlements away.';
-    expect(tLines.filter((x) => x.includes(twinOf(wetCargo))).length, 'soak1k-33: the loyalty hook keeps its beat, the cargo, dry').toBeGreaterThan(0);
+    expect(tLines.filter((x) => x.includes(twinOf(wetCargo))).length, 'soak1k-17: the loyalty hook keeps its beat, the cargo, dry').toBeGreaterThan(0);
   });
 });

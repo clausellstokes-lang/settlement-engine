@@ -14,7 +14,7 @@ import {
 import { nativeSemanticName } from '../domain/content/customContentSemanticAuthority.js';
 import { getUpgradeOpportunities, mandatedRoleCandidate } from './economicGenerator.js';
 import { random as _rng, pick as ctxPick, getActiveRng } from '../kernel/rngContext.js';
-import { drawUnique } from './hookVariety.js';
+import { drawUnique, dealtOnce } from './hookVariety.js';
 import { themeOfText, UNTYPED } from '../domain/hookThemes.js';
 import { disambiguateNPCDisplayNames } from './npcDisplayNames.js';
 import { resolveGenerationWorldLaw } from './generationContext.js';
@@ -100,7 +100,7 @@ export const generateSingleNPC = ( // exported for people/representatives.js (th
     worldLaw,
   });
   const religion = generateReligionType(hookRegistry);
-  const appearance = generateNPCAppearance(category, birthFactsOf({ institutions, config, tier, powerStructure: { government: config._government } }, worldLaw)); // CENSUS-1i unit 6: the goal draw's facts (R-V), handed to the wants
+  const appearance = generateNPCAppearance(category, birthFactsOf({ institutions, config, tier, powerStructure: { government: config._government } }, worldLaw), hookRegistry); // CENSUS-1i unit 6: the goal draw's facts (R-V), handed to the wants
   // ALLEGIANCE-CAR4 (the design §2, A9): the goal is no longer drawn at birth — the families bind ranks, ties, the
   // allegiance and rivals that do not exist here; people/goals.js :: dealGoals deals every card's goal at the seam's end.
   // institutions drives generateFactionLeader's secret-type weighting (criminal/
@@ -335,10 +335,10 @@ export const generateReligionType = (reg) => {
 };
 
 // generateNPCAppearance
-const generateNPCAppearance = (r = 'other', facts = null) => ({
+const generateNPCAppearance = (r = 'other', facts = null, reg = null) => ({
   age: pickFromArray(NPC_AGE_DATA[pickFromArray(['young', 'middle', 'mature', 'elder'])]),
   build: pickFromArray(NPC_BUILDS),
-  feature: pickFromArray(NPC_FEATURES),
+  feature: dealtOnce(NPC_FEATURES, pickFromArray(NPC_FEATURES), reg?.features, `${getActiveRng()?.seed ?? ''}::npcData:NPC_FEATURES`), // NO REPEAT INSIDE A TOWN (2026-12-21): a feature the town holds is dealt again by a key, draw-free
   clothes: lineText(drawDeclared(NPC_WANTS[r] || NPC_WANTS.other, { draw: pickFromArray, facts, key: `${getActiveRng()?.seed ?? ''}::npcData:NPC_WANTS`, poolId: 'npcData:NPC_WANTS', surface: 'npcs', drawKind: 'R', keepRefused: true }).line), // CENSUS-1i unit 6: CENSUS-4f's three declaring wants enforced (one roll over the FULL pool, then resolve; R-C)
 });
 
@@ -1118,7 +1118,7 @@ export const generateNPCs = (
   // neutral — measured 0 of 32 seeds shifting their total roll count.
   // `goals` and `secrets` join it for REVIEW-INTAKE-4: a figure's goal or secret is never a text
   // another figure of this roster already carries (drawRefusingHeld; no extra roll).
-  const hookRegistry = { titles: new Set(), themes: new Set(), tells: new Set(), speech: new Set(), goals: new Set(), secrets: new Set() };
+  const hookRegistry = { titles: new Set(), themes: new Set(), tells: new Set(), speech: new Set(), features: new Set(), goals: new Set(), secrets: new Set() };
   // R6 (soak 1000 rung 1, kind 4): a Guard Captain captains a standing force on the place's own
   // record, not the tier's (domain/defense/defenseFacts.js :: defenceRoleGate).
   const candidates = getUpgradeOpportunities(institutions, tier, weights)
