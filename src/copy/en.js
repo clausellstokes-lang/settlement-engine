@@ -935,6 +935,18 @@ export const en = Object.freeze({
   // ── Account page ─────────────────────────────────────────────────────────
   account: {
     setDisplayName:        'Set display name',
+    // The public name's own form (MEND 2 (M); the chair's words, HELD). Each press's spoken name starts with its printed word.
+    publicName: 'Public name',
+    publicNameChange: 'Change public name',
+    publicNameSave: 'Save public name',
+    publicNameCancel: 'Cancel the change',
+    publicNameRule: '3 to 24 letters, numbers or underscores. Links to your page under the old name stop working.',
+    publicNameRefusal: {
+      taken: 'That name is taken. Choose another.',
+      notAllowed: 'That name cannot be used. Choose another.',
+      rule: 'Use 3 to 24 letters, numbers or underscores.',
+      failed: 'The name was not changed. Try again.',
+    },
     subscriptionHeading:   'Subscription',
     profileHeading:        'Profile',
     cardCurrentTier:       'Plan',
