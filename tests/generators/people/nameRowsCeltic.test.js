@@ -16,7 +16,11 @@ import { readNameParts } from '../../../src/data/people/nameParts.js';
 import { familyNameOf } from '../../../src/domain/voices/roots.js';
 
 /** The ruling's words, written here and not read from the data. */
-const GREAT = ["O'Brien", 'MacCarthy', "O'Connor", "O'Neill", "O'Sullivan", "O'Flaherty", "O'Mahony", 'MacNamara'];
+const GREAT = ["O'Brien", 'MacCarthy', "O'Connor", "O'Neill", "O'Sullivan", "O'Flaherty", "O'Mahony", 'MacNamara',
+  // RE-AIMED 2026-12-21 by NAMES WIRE 3: 8 to 32, by exactly the 24 rows wired, in their order (the owner's order to quadruple the pools)
+  "O'Rourke", 'MacDermot', "O'Dowd", "O'Toole", 'MacMurrough', "O'Kennedy", "O'Carroll", "O'Driscoll", "O'Grady", "O'Callaghan",
+  "O'Donovan", "O'Donoghue", 'MacGillycuddy', "O'Shea", "O'Connell", 'MacMahon', "O'Molloy", "O'Kearney", "O'Hagan", "O'Donnelly",
+  "O'Devlin", "O'Gormley", 'MacCawell', 'MacDonlevy'];
 const HELD_OUT = ['Liam', 'Seamus', 'Connor', 'Nuada', 'Hugh', 'Saoirse', 'Aisling', 'Morrigan', 'Tailtiu', 'Clíodhna', 'Fiona'];
 const make = (/** @type {Record<string, any>} */ over) => maker.makeName({ culture: 'celtic', gender: 'male', given: 'Cormac', second: 'Today', value: 0.5, id: 'npc_x', tier: 'town', ...over });
 const value = (/** @type {number} */ i) => ((i * 7919) % 10007) / 10007;
