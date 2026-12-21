@@ -1,5 +1,16 @@
 # RUMOURS EDIT LANE STATE (lane/rumours-edit-2026-12-21)
 
+## RUMOURS EDIT 2 (taken up at 4c44c66305, about 23:00 UTC on 2026-12-21)
+- THE THREE REDS OF (3)'S RUN ARE THE BASE'S: run by name at 4634dfc17b in a tree of its own, the same four cases are red
+  there: dossierPhoneFloorAllViews 2 of 3, economyReadModelCoverage.walker 1 (EXACT SET), and
+  tests/security/printedFiguresOnPlayersPage 1 (the named limit F5-H). NO STOP. None re-aimed.
+- CONDITION (a) PROVED BY A RUN: tests/store/rumourEditsKept.test.js ADDED, green 3 of 3: the account's save, the row
+  written, and a fresh read on another device (the list's and the one row's); a save made offline, the outbox's payload, the
+  page reloaded, the replay and the row; the device's own library, saved and reloaded. Red 2 of 3 with `dmNotes` cut from
+  the cloud write (a plant in lib/saves.js, taken out); the third road does not pass that line. No source file changed.
+- THE RELOAD: the browser's persisted projection (persistProjection.js) holds no saved row; a reload reads the row again
+  (saves.list) and replays the outbox. So the outbox and the row are the whole of it.
+
 Seat: RUMOURS EDIT 1, twenty-fifth chair (seats/SEAT-RUMOURS-EDIT-1.txt). Order: the quill on the Rumours tab and its page
 (the owner's words of about 21:07 UTC on 2026-12-21). Base: lane/lift-2026-12-21 at the first tip whose STATE records O1
 and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
@@ -133,14 +144,6 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
   empty card line, in the quill's one small commit to RumorsTab.jsx. Go on with (2) and (3)."
 - (22:52 UTC) the hand-over to RUMOURS EDIT 2 on the owner's order (every seat onto the newest model).
 
-## CONDITION (a)'S SAVE ROADS: WHAT IS PROVED AND WHAT IS NOT
-- Proved: the stored row keeps the whole store (the security file reads the row's data back from the chain); the working
-  copy's Save writes it to the store's row (tests/ui/townRumoursPage.test.jsx, with persistSaveUpdate mocked).
-- NOT YET PROVED BY A RUN: the outbox op's payload (persistSaveUpdate with the service configured), saves.update's `data`
-  (lib/saves.js line about 840, `withPublicProse(partial.settlement, ...)`), the reload (persistProjection of
-  savedSettlements). Owed: one case file under tests/store/ that drives the real lib/saves.js with supabase mocked and
-  the outbox on.
-
 ## TRAPS MET
 - The push hook lints the WORKING TREE (eslint src/ tests/ scripts/): an untracked half-written file fails the push. Write
   new src or test files only while no push runs.
@@ -196,10 +199,8 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
   and no card. Proposed smallest: in the quill's one commit to RumorsTab.jsx, the fold leaves out the kind and the card line
   where they are empty.
 
-## RESUME PLAN (RUMOURS EDIT 2)
-1. Read this STATE, the seat page SEAT-RUMOURS-EDIT-1.txt and COMMON-TWENTY-FIFTH.md; tip of the lane is the hand-over.
-2. Trace the three reds of (3)'s run (above) on the base tree; a red of printedFiguresOnPlayersPage not on the base is a STOP.
-3. Run (3)'s named files to the end (137 files plus the new security file) and record; then name (3)'s commit to the chair
-   as HELD for READER 2, in one line.
-4. Write the owed case of condition (a) (the outbox, saves.update's data, the reload) under tests/store/.
-5. (4) the pictures, as NOT BUILT describes; then the one-line word to the chair with the tip.
+## RESUME PLAN
+1. (3)'s named run to its end (the 137 files naming publicProseCompose, rumorWords or liftedRumor, and the new security
+   file) at 4c44c66305 in a tree of its own: AT WORK; record its reds here, each run by name on the base.
+2. One line to the chair: (3)'s commit a594282398 is HELD for READER 2 (a second reader has it already).
+3. (4) the pictures, as NOT BUILT describes; then the one-line word to the chair with the tip.
