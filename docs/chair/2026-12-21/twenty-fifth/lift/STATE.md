@@ -19,6 +19,13 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
 - PROPOSED SMALLEST ANSWER: lines 103 and 104 read writes[1] (the switch), line 105 reads writes[0].patch.data (the save);
   each check's value unchanged. Then R's code (MakerSharing.jsx :: pickHideAll) saves first with the next overrides, by
   L1c's path. Nothing built until ruled.
+- R1 BUILT: 4511039f4d the arm's lines 102-105 (old ['switch','save','update_shared_page'], switch writes[0], save writes[1];
+  new ['save','switch','update_shared_page'], switch writes[1], save writes[0]), red on today's code. 81dedf07d9 R's cure (HELD):
+  MakerSharing.jsx :: pickHideAll saves first with the next overrides, then the switch's one update, then the press; a refused
+  save writes nothing (the write-back gone; withLiftOf no longer imported there). Arm 4 of 4; the plant (the save from the
+  row's old overrides) reds it, taken out. ec079e5973 RE-AIMED tests/ui/makerSharingRumorLift.test.jsx, its "Hide all secrets"
+  refused case (old: two writes, the take-back then the write-back; new: no write, the rumours stay shown, the alert, no press).
+  The 13 files naming MakerSharing green.
 ### U ("Remove under development from rumors tab")
 - the cure: src/components/new/tabs/RumorsTab.jsx, the teaser drawn only while the Realm's door is open (as it stood).
   Door registry, the mark, every other mark untouched.
@@ -236,5 +243,5 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
 4. S: DONE (3a76d68bbd HELD for READER 2, 70679dfcea, 72ac881f15). Was: The Sharing page's rumours group goes; the same CurateRow and eye on the maker's Rumours tab in Edit (kit owner and
    editing, not at a phone's width), by useRumorLiftPress (pickLift moved whole). Red first: tests/ui/rumorsTabLiftEye.test.jsx.
    Re-aim tests/ui/makerSharingRumorLift.test.jsx: the group's cases to its absence; the press cases mounted on the tab.
-5. NEXT: R1 (ruled yes), then R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
+5. R1 DONE. NEXT: R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
 6. Base reds: the LIFT 2 section's list. Run by name; heavy files in the background.
