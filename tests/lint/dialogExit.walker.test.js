@@ -138,8 +138,9 @@ describe('every pop-up has a door (ODQ §934.31)', () => {
     // 25 -> 24 on 2026-12-21 (POP-UPS 7, K2): the export sheet renders no dialog now (a part of the page's flow).
     // 24 -> 23 on 2026-12-21 (POP-UPS 7, K1): feedback and support is a page, no dialog.
     // 23 -> 22 on 2026-12-21 (POP-UPS 8, MONEY $3): "Available at launch" unfolds under its control, no dialog.
+    // 22 -> 21 on 2026-12-21 (POP-UPS 9, P1): a house's profile is a page in the tab's place, no dialog.
     expect(DIALOGS.length, 'no rendered dialog was found — the role attribute shape changed')
-      .toBeGreaterThanOrEqual(22);
+      .toBeGreaterThanOrEqual(21);
   });
 
   it('every rendered dialog has a close control whose name says "Close"', () => {
