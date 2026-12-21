@@ -51,6 +51,17 @@ export function legitimacyBandAt(score) {
 }
 
 /**
+ * A BREAKDOWN WITHOUT ITS PLACE ROW. The one way a caller outside this file takes the row out: this file alone names the row's
+ * key in a breakdown, as it alone writes the row (tests/domain/legitimacyPlacePrecondition.test.js).
+ * @param {Record<string, any>} breakdown
+ * @returns {Record<string, any>}
+ */
+export function withoutPlaceRow(breakdown) {
+  const { [PLACE_BREAKDOWN_KEY]: _held, ...rest } = breakdown;
+  return rest;
+}
+
+/**
  * The settled record with its legitimacy cut by the ruler's place (a new record where anything changes; the same
  * object where nothing does).
  * @template {{ powerStructure?: any }} T

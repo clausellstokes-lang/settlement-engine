@@ -29,7 +29,7 @@ import { isLiveInstitution } from '../institutions/institutionRoster.js';
 import { keepOneDominant, powerLabelOf } from '../factions/powerBands.js';
 import { nameOf } from '../rulingPower.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js'; // TOWN SECOND 7: a step's own renames, read through
-import { PLACE_BREAKDOWN_KEY, withRulerPlaceCut } from '../factions/legitimacyPlace.js';
+import { PLACE_BREAKDOWN_KEY, withRulerPlaceCut, withoutPlaceRow } from '../factions/legitimacyPlace.js';
 
 /** THE COUPLING: a house's part of the town's support moves the shares point for point. The owner may say softer or stronger. */
 export const BACKS_COUPLING = 1;
@@ -199,8 +199,7 @@ function freshScore(before, after) {
   if (!now || !was || now === was || now.score === was.score) return after;
   const breakdown = now.breakdown && typeof now.breakdown === 'object' ? now.breakdown : null;
   if (!breakdown || !Object.hasOwn(breakdown, PLACE_BREAKDOWN_KEY)) return after;
-  const { [PLACE_BREAKDOWN_KEY]: _carried, ...rest } = breakdown;
-  return /** @type {T} */ ({ ...after, powerStructure: { ...after.powerStructure, publicLegitimacy: { ...now, breakdown: rest } } });
+  return /** @type {T} */ ({ ...after, powerStructure: { ...after.powerStructure, publicLegitimacy: { ...now, breakdown: withoutPlaceRow(breakdown) } } });
 }
 
 /**
