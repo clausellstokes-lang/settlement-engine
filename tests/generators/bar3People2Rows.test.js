@@ -39,7 +39,8 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // RE-AIMED BY THE NEW KINDS (TIES 3, the chair's ruling of 14:24 UTC on 2026-12-21): r2s-mass_migration-thorp-2's debt is
   // now dealt another kind, and no r2s-mass_migration-thorp of 800 holds an exchanged debt; the witness moves to the lowest
   // exchanged debt of r2r-village (Ljubica Kovalev's own secret says she owes Hristina Popov; was Ivana Sidorov and Kateryna Kozlov)
-  ['r2r-village-35', 'Hristina Popov owes Ljubica Kovalev a great deal', 'Ljubica Kovalev owes Hristina Popov a great deal'],
+  // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the same pair, its debt now drawn at another index
+  ['r2r-village-35', 'Hristina Popov owes Ljubica Kovalev a large sum in coin', 'Ljubica Kovalev owes Hristina Popov a large sum in coin'],
   // BAR3-CLOSE-SWEEP-A (2026-11-15): re-keyed at the joined line (98363cb84) where two declared cures meet: the places
   // branch's b7bf413a7 (H1, BAR3-PLACES-HANDBACK: "made worse by decisions taken by {faction}") rewords the famine secret,
   // the people branch's a2f332ec (P4) fills its {faction} slot with the power's sentence name; both show here
@@ -50,7 +51,8 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // RE-AIMED BY THE NEW KINDS (TIES 3, the owner's order of 2026-12-21): r2r-village-29's debt is now dealt Patron and
   // Client; no r2r-village of 600 prints the fine line where the debtor's secret agrees, so the claim moves to the lowest
   // r2r-village whose debt line the debtor's own secret agrees with (was Lofn Halfdarson and Thorstein Ljotsson)
-  ['r2r-village-23', 'Hemavati Chatterjee nursed Hemant Kapur through a winter fever when no one else would come.'], // the debtor's own secret agrees
+  // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the same pair, its debt now drawn at another index
+  ['r2r-village-23', 'Hemavati Chatterjee once spoke up for Hemant Kapur when it cost her something to do it.'], // the debtor's own secret agrees
   // BAR3-CLOSE-SWEEP-A (2026-11-15): the same famine secret in the places branch's b7bf413a7 words (H1), P4's sentence name
   ['r2r-village-24', 'decisions taken by the Elder Council'], // a name with no slash is its own sentence name; NAMES-2 (CN1): the article (NAMES-1 moved the text; this pin was left)
 ]);
