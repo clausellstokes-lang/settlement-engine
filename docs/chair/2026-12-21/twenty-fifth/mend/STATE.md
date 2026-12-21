@@ -4,18 +4,18 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 
 ## THE LIST
 
-- (A) any saved settlement can be listed: BUILT (migration 229, the re-aim of logMask). HELD READER 2.
-- (B) the Summary on its card: BUILT. HELD READER 2. Picture `B.jpg`.
-- (C) a forced service's words: BUILT.
-- (D) Basic shows no archetype while the priorities are random: BUILT.
-- (E) the campaign chosen on the Forge page: BUILT.
+- (A) any saved settlement can be listed: BUILT (migration 229, the re-aim of logMask). HELD, READER 4: `bc8789f46b`, `02e6658762`, `a0cf3447d1`.
+- (B) the Summary on its card: BUILT. HELD, READER 4: `b3663e93b9`, `4c8a0c2605`. Picture `B.jpg`.
+- (C) a forced service's words: BUILT, `5180e81391`. Picture `C.jpg` (the form is not drawn at 390).
+- (D) Basic shows no archetype while the priorities are random: BUILT, `0eea8cd4de`. Picture `D.jpg` (not drawn at 390).
+- (E) the campaign chosen on the Forge page: BUILT, `ec16a38d2b`, `27bc088ac0`. Picture `E.jpg`, with (F7). Tried whole in a browser: forged, saved, joined, once.
 - (F), the chair's message of 22:54 UTC on 2026-12-21, all BUILT, a case in each, red without its cure:
   - (F1) signed out, `src/components/FeedbackWidget.jsx` draws no form: the site's support address (`src/copy/support.js`; the page
-    itself printed none) and "Sign in to send a message here." HELD. Picture `F1.jpg`.
+    itself printed none) and "Sign in to send a message here." HELD, READER 4: `90a3586e70`, `7117edabaa`. Picture `F1.jpg`.
   - (F2) `src/components/editKit/EditingPage.jsx`: the sign is printed; the case reads every component, no other holds the fault.
   - (F3) the Library's search also reads the size's printed name.
-  - (F4) a frozen campaign's date in the site's own form.
-  - (F5) one list, "Exports". The fold's own title still reads "Exports and imports" (asked of the chair).
+  - (F4) a frozen campaign's date in the site's own form. Picture `F8.jpg`.
+  - (F5) one list, "Exports". Picture `F5.jpg`, with (F6). The fold's own title still reads "Exports and imports" (asked of the chair).
   - (F6) the panel offers what the chosen theme allows. MEASURED: the generator did NOT refuse a force (9 towns of 12 under the
     first theme carried it), so `src/generators/steps/resolveConfig.js` drops a force of a catalogue's good the theme refuses.
   - (F7) while the deity's door is closed: "Choose the campaign this settlement joins."
@@ -84,6 +84,10 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 - `tests/fixtures/sectionSearchBase.json`: town's exports 16 to 15; `tests/components/toggleGridBulkControls.test.jsx`: the same good (F6).
 - `tests/components/createFormFrame.test.jsx`: the help line of "Place in region" (F7).
 - `tests/components/launchControlsHidden.library.test.jsx`: its cases read the Realm's door open (F8).
+- `tests/design/galleryListGuards.test.jsx`, `tests/components/galleryListErrorSurface.test.jsx`: the listing's own calls, the summaries
+  answered beside them (B).
+- `tests/components/createFormFrame.test.jsx` (Basic) and `tests/components/createBasicCensus.expected.json`: "Balanced" not pressed on
+  arrival, pressed once chosen (D). `tests/components/lookPanelsCreateFoldMark.test.jsx`: Trade's list heads 2 to 1 (F5).
 - `tests/components/feedbackWidget.test.jsx` (signed out: no form), `tests/ui/dialogExit.test.jsx` (read signed in) (F1).
 
 ## RED ON THIS LANE ALONE, GREEN AT THE JOIN
@@ -105,6 +109,10 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 
 - `tests/components/createAdvancedCensus.test.jsx` (both), `tests/components/campaignFolderAdvanceInterval.test.jsx`,
   `tests/ui/libraryLivingSurface.test.jsx` (one): the same four on the base.
+- Of the page files run by name, compared case by case with the base: the same reds there in deepCraftKillList,
+  createFirstOneControl, createFirstScreen.guards, createFormFrame, layeredConfigurationPanel,
+  terrainReaderRouting, presumptionClasses, campaignRuntimeCallerCoverage, evictedSaveRenewalOrder, createBasicCensus.
+- `tests/ops/migrationRehearsal.test.js`: red on the base (its manifest ends at 217); here it stops first at the gap from 225 to 229.
 - `tests/lint/moduleScopeCwdRatchet.test.js` A4: `tests/build` holds 30, banked at 29; no file of this lane stands there.
 - `tests/lint/netCurrentExtractorAnchor.walker.test.js`: six files of other seats under `tests/security`; none of this lane's.
 - `tests/lint/testRatchet.test.js`, the owner-gated row's grant: red in this shallow checkout.
@@ -120,5 +128,6 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 ## RESUME PLAN
 
 1. Read the seat page, COMMON-TWENTY-FIFTH.md and this file.
-2. The first unit of THE LIST not marked BUILT is next; one commit a unit, STATE with it, pushed at once.
-3. At the end: STATE current, one line to the chair.
+2. The whole list is built and pushed. What is left: READER 4's findings on (A), (B) and (F1), and the chair's word on the fold's
+   title in (F5) and on the Guide's two entries.
+3. At the join: AT THE JOIN above, and the one line under (B).
