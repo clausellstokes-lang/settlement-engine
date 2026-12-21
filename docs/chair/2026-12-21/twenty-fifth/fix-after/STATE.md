@@ -1,6 +1,6 @@
 # FIX 3 (after FIX 2, FIX 1): STATE of lane/fix-after-2026-12-21
 
-## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 22:28 UTC)
+## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 22:48 UTC; FIX 3 closed at its context line)
 Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 7 built with it, the seat page ruling.
 
 ### RESUME PLAN (FIX 3)
@@ -25,7 +25,16 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
    function; the public revoke dropped from a signed-in-only function; an unknown class), each taken out. A row red on
    today's base: REPORTED to the chair by name, never changed. A commit of its own, HELD for READER 1.
 
-8. CLOSED: every unit built or ruled; the masked figures wait for the merged copy (TABLE); (7) and (e2) wait for READER 1.
+8. READER 1 (22:48 UTC): the guard d5819be8e8 with 2cc1fea50a STANDS (carry the two together). NOT BUILT, FIX 3 at its
+   context line; for a successor, by the chair's message of 22:48 UTC (the chair holds its words; ask it for them whole):
+   (8) supabase/migrations/232_register_classes_made_true.sql (the chair names this file and gives supabase/ for it alone):
+       a. list_ticket_thread(uuid), b. has_role(uuid, text[]), c. account_is_active(uuid), d. profile_has_premium_access(uuid),
+       e. _gallery_public_tile_rows() and its like: each as the chair's message words it, each function's LAST body on the
+       chain read first; with it, in the same commit, the register rows whose class changes and the pinned USER set made
+       again, lower (count and digest); a new file under tests/security on the hosted chain as the message words it. Red first.
+   (9) one commit: the USER case also holds the count of ANYONE rows; the TRIGGER case calls every row of its class.
+   Both HELD for READER 1. Neutral words only in every commit, head, title and this file (the chair's rule).
+   The masked figures wait for the merged copy (TABLE); (e2) built.
 
 ### FIX 3 BUILT, by sha (dossierPhoneFloorAllViews 4 of 4 green by name; routeSheetFloors 4 of 4)
 - 010d4ac73d (b)(1)(2)(6) the walk: short forms measured by their own lines; dm_notes and chronicle short panels on the
