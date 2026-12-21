@@ -267,8 +267,7 @@ export default function AboutManifesto() {
         <p>
           SettlementForge is built to be checked. The{' '}
           <A href="/compendium">Compendium</A> lists what a settlement is forged from. If a fact
-          in a settlement has no cause you can follow, send what you were looking at through Support, or <A href={supportMailto('A fact with no cause')}>email support</A>. The terms
-          of a purchase are on the <A href="/pricing">pricing page</A>.
+          in a settlement has no cause you can follow, send what you were looking at through Support, or <A href={supportMailto('A fact with no cause')}>email support</A>.
         </p>
         <ForgeExactDemo />
         {/* The promised credits roll — dormant until a founder opts in (170). */}
