@@ -12,7 +12,13 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
    about 1 min a red probe, 9 min a green one; `git bisect start --no-checkout` in a shared clone): A8 DONE (2 re-aims);
    A3 and A7 in a989e4d4cb..1909b5325d, A4 in 1909b5325d..72b016e335.
 6. (f) MEASURED (table below), one line sent.
-5. NOT MINE: vendorPdfLazy, playerFilesAtRest (f), the stored reference towns, tests/security.
+5. NOT MINE: vendorPdfLazy, playerFilesAtRest (f), the stored reference towns, tests/security (but 7).
+7. ADDED BY THE CHAIR (message of about 19:20 UTC), AFTER the bisects: THE REGISTER GUARD,
+   tests/security/hostedDefaultGrants.pglite.test.js: ADD cases, none changed: (1) every register row's class is one of the
+   six known; (2) each class's roles checked on the real grants with hosted defaults, anon and authenticated both, as the
+   class means them. Red first by four plants (a USER row anon can run; authenticated's grant dropped from an ANYONE
+   function; the public revoke dropped from a signed-in-only function; an unknown class), each taken out. A row red on
+   today's base: REPORTED to the chair by name, never changed. A commit of its own, HELD for READER 1.
 
 ### FIX 3 BUILT, by sha (dossierPhoneFloorAllViews 4 of 4 green by name; routeSheetFloors 4 of 4)
 - 010d4ac73d (b)(1)(2)(6) the walk: short forms measured by their own lines; dm_notes and chronicle short panels on the
