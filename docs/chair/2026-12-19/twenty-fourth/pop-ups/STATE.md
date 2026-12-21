@@ -60,12 +60,28 @@ Seat now: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL
   saveToLibraryImportFailure; terrainReaderRouting (2); terrainReadSingleSource; dossierFrameSwitch (2); partyLinkView;
   editModeVerbsInTheBox the host case; the walker's EXACT SET (`townPages/TownAddingPage.jsx`); vendorPdfLazy against a build:
   the engine chunk's size, the three first-paint budgets, the goods roster (`domain/townEdit/weightWorking.js`).
-- RESUME PLAN FOR A SUCCESSOR, IN ORDER: (1) fetch the lane; its tip carries this file. (2) UNIT (e): see N6 ("Import notes",
-  the Library's campaign folder) in a browser at 1440 and 820, two lines to the chair; a fault is a commit of its own.
-  (3) UNIT (f): the units (7), (5), (4), (6) as "WHERE IT STOOD AT POP-UPS 1'S CLOSE" rules them (the ruling of 19:43 UTC) and
-  the measure's table lists them. (4) UNIT (g), MONEY, unit (8), LAST: each money pop-up word for word in a commit of its own;
-  its old place, new place and words to the chair BEFORE it is pushed as done. (5) The browser set-up: a scratch config at the
-  repository's root pointing at `/opt/pw-browsers/chromium`, traces off, a dev server started by hand (`--mode e2e`).
+- UNIT (e), N6 SEEN (07:00 UTC, a paid maker, a new campaign in the Library): at 1440 and 820 "Import notes" unfolds right
+  under the campaign's head in the page's flow, the list under it pushed down; no dimmed page, no dialog, no frame, fill or
+  shadow; nothing passes the window; Close and Escape inside fold it, the mark back on the opener. At 390 no opener. No fault.
+  SEEN, AS BUILT, NOT CHANGED: after the press the focus stays on the opener and Escape pressed there folds nothing.
+- POP-UPS 5 CLOSES AT ITS LINE (written 07:10 UTC). NOT BUILT: units (f) and (g), nothing of them begun.
+- UNIT (7)'S MEASURE, for the successor (read, nothing built):
+  - S2 `CampaignSyncBanner.jsx` (fixed under the header) and S4 `SessionEvictedBanner.jsx` (fixed at the top): both mounted in
+    `App.jsx:612`, before the page's frame. S3 `StaleDeployNotice.jsx` (fixed at the bottom, torn edge): mounted in
+    `src/main.jsx:184`, OUTSIDE App, eager on purpose (a stale tab loads no lazy chunk); `FeatureErrorBoundary.jsx:97` draws
+    nothing where it is shown. S1 the slip "Saved to the Library as (name)." is one of `App.jsx`'s fixed layers (lines 942 to 1001).
+  - Under the wash `main` has no padding of its own (`styles/siteWash.css`): "the top of the main column" differs by sheet.
+  - Pins: tests/ui/campaignSyncChip, sessionEvictedBannerOneSentence, evictedSaveRenewalOrder; tests/components/
+    staleDeployNotice, appShellResilience, featureErrorBoundary, routeErrorTitleContract, realmDoorPitch; tests/store/
+    sessionEvictionWorkKept; tests/lint/bottomAnchoredChrome.walker, guidanceOrigin.walker, lucideTotality; tests/copy/
+    wordsBuildC.pins; tests/build/vendorPdfLazy (the first-paint budgets, over today). S4 speaks of the sign-in: a held line.
+- RESUME PLAN FOR A SUCCESSOR, IN ORDER: (1) fetch the lane; its tip carries this file. (2) UNIT (f): the units (7), (5), (4),
+  (6) as "WHERE IT STOOD AT POP-UPS 1'S CLOSE" rules them (the ruling of 19:43 UTC: the sync, stale-deploy and signed-out
+  notices a line in the page's flow at the top of the main column; the two Filters sheets a row that unfolds at a phone's
+  width) and the measure's table lists them; unit (7) from the measure above, S4's words letter for letter. (3) UNIT (g),
+  MONEY, unit (8), LAST: each money pop-up word for word in a commit of its own; its old place, new place and words to the
+  chair BEFORE it is pushed as done. (4) The browser set-up: a scratch config at the repository's root pointing at
+  `/opt/pw-browsers/chromium`, traces off, a dev server started by hand (`npm run dev -- --mode e2e --port 5173`).
 
 ## POP-UPS 4 (begun 04:51 UTC on 2026-12-21)
 
