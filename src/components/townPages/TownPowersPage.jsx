@@ -11,7 +11,7 @@ import { TYPED_NAME_MAX } from '../../domain/townEdit/typedWords.js';
 import { powerNameHeldBy } from '../../domain/powerNameHeld.js';
 import { saves } from '../../lib/saves.js';
 import { isCanonSave } from '../../domain/campaign/canon.js';
-import { saveWriteWaiting } from '../../store/campaignSliceShared.js';
+import { retryOutboxPersist, saveWriteWaiting } from '../../store/campaignSliceShared.js';
 import { renameSaveCheck, writingsOf } from './renameHides.js';
 import { writeShareVeil } from '../../domain/display/galleryVeil.js';
 import { closeCardEyes } from '../editKit/editKitState.js';
@@ -162,7 +162,7 @@ export default function TownPowersPage({ saveId, onClose }) {
     // THE SAVED ROW, READ FRESH AT EVERY PRESS (TOWN SECOND 8, unit 7 (c)): the one row as it stands now, before the check and before
     // any eye is written; a read that fails or finds no row refuses the Save in place, the working copy kept. Its hides are the
     // ones judged and carried, never the ones this page was opened with, and are laid on the store's row once the check has passed.
-    const fresh = await saves.read(saveId).catch(() => null);
+    let fresh = await saves.read(saveId).catch(() => null);
     if (!fresh || typeof fresh !== 'object') { stop({ code: 'save_failed' }); return; }
     // A TOWN THE SAVED ROW SHOWS CANON IS NOT CHANGED HERE, though this device's copy of the row does not show it yet: refused in
     // place, before the check, with nothing written and the working copy kept
@@ -175,7 +175,19 @@ export default function TownPowersPage({ saveId, onClose }) {
     // A ROW THAT DIFFERS WHILE A WRITE OF THIS TOWN FROM THIS DEVICE HAS NOT LANDED is not a change made somewhere else: could not save
     const edit = get()[TOWN_EDIT_KEY];
     const wanted = edit?.steps?.length ? edit.steps[edit.steps.length - 1].town?.settlement ?? null : null;
-    if (!sameRecord(fresh.settlement ?? null, edit?.base?.settlement ?? base) && !(wanted && sameRecord(unstamped(fresh.settlement ?? null), unstamped(wanted)))) {
+    const holds = (/** @type {any} */ r) => sameRecord(unstamped(r.settlement ?? null), unstamped(edit?.base?.settlement ?? base))
+      || !!(wanted && sameRecord(unstamped(r.settlement ?? null), unstamped(wanted)));
+    // A WRITE OF THIS TOWN FROM THIS DEVICE THAT WAITS IS TRIED AGAIN FIRST (the chair's ruling, M2): where nothing of it waits after
+    // the try, the row is read again and the press judged on it as it stands
+    if (!holds(fresh) && saveWriteWaiting(saveId)) {
+      await retryOutboxPersist();
+      if (!saveWriteWaiting(saveId)) {
+        fresh = await saves.read(saveId).catch(() => null);
+        if (!fresh || typeof fresh !== 'object') { stop({ code: 'save_failed' }); return; }
+        if (isCanonSave(fresh)) { stop({ code: 'canon_locked' }); return; }
+      }
+    }
+    if (!holds(fresh)) {
       stop({ code: saveWriteWaiting(saveId) ? 'save_failed' : 'saved_town_moved' });
       return;
     }

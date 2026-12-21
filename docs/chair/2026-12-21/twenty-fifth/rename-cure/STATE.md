@@ -2,7 +2,8 @@
 
 Lists alone. Every finding is named by its label alone (S1 to S10, N1 to N5); its substance is in the chair's private
 messages and nowhere in this repository. Each row says what is guaranteed, never how or where a withheld thing could
-be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (12:52 UTC on 2026-12-21).
+be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (12:52 UTC on 2026-12-21). RENAME 3 took it up at
+ad46957d89 (14:50 UTC on 2026-12-21).
 
 ## BASE
 
@@ -61,7 +62,7 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 | label | state |
 | --- | --- |
 | M1 | d56854f8: a waiting write of another column of the save is not called a write of the town. Case added to tests/store/townEditSaveFails, red first. 6 named files, 29 cases green |
-| M2 | NOT BEGUN, RULED YES by the chair: a Save first retries the parked earlier write of the town, then judges the press; red first, a commit of its own |
+| M2 | RENAME 3, the commit that carries this row: a Save whose fresh row differs while a write of the town from this device waits first tries the waiting writes again; where nothing of the town waits after the try, the row is read again and the press judged on it (the stamp aside on both sides). Case: tests/ui/townPowersSaveRetries (2, the real outbox, a server double that stamps the record; the first red on ad46957d, the anchor green). 10 named powers files, 66 cases green |
 | M3 | 2440635a: the lay-back after a failed Save leaves a change another writer made to the library's row (or the open town) meanwhile. Case added to tests/store/townEditSaveFails, red first. 18 named files (the shared Save, the three live pages and their two files under tests/security), 69 cases green |
 | M4 | run after a build at 2440635a: tests/build/vendorPdfLazy 5 red (the engine and anchored-leaf chunks in the entry closure, a chains-half table, a consumer's flag, a prose leaf), the SAME 5 red on a build of the base 92efa587; its byte cases and tests/build/firstPaintNonJs, townEditSessionLazy green; the entry closure's chunks of the same sizes on both builds. Not this lane's; nothing changed |
 
@@ -90,6 +91,10 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 - N2 adds to the store: campaignSliceShared.js :: waitingSaveUpdate, and withdrawSaveUpdate takes the earlier write to
   put back
 - S4: no name is refused; the carry closes every id of the card instead (src/components/townPages/renameHides.js)
+- M2 (src/components/townPages/TownPowersPage.jsx onSave): the retry is the outbox's existing Retry (retryOutboxPersist), which tries
+  every waiting write of the device, not this town's alone; old, the press refused at once; new, retried first, then judged
+- M2: the fresh row is held to the working copy's base with the server's stamp aside on both sides (old, compared whole); without it a
+  retried write that the server stamped reads as a town moved elsewhere (a probe reds the case)
 
 ## THE TESTS RE-AIMED
 
@@ -112,12 +117,11 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 
 ## RESUME PLAN
 
-1. POWERS_PAGE_OPEN stays false; e2e/town-powers-rename.spec.js stays red while it is closed.
-2. Pushed and green by name: N2, N3 (and its re-aim), N1, N5, N4 (its held line alone in 8e3cc3f5), S2, S1's page-side
-   parts, S4's second part, M1, M3, M4 (shas in the tables). RENAME 2 closed at its context line after S1.
-3. LEFT: M2 alone, ruled (its row). Where: TownPowersPage.jsx onSave, the branch that refuses when the fresh row differs
-   while saveWriteWaiting is true; first try the waiting write again (campaignSliceShared.js :: retryOutboxPersist, or the
-   outbox's drain for that save), then read the row again and judge the press. Case first in tests/ui/townPowersSaveFails
-   (its double: a waiting write that lands on retry), red on the tip; the three live pages' 16 files run by name after.
-4. Owed for the chair's reading: the held lines (N4's, S1's field carry), FOR STRIKING, the re-aims.
-5. Then one line to the chair: the lane whole, with the tip.
+1. POWERS_PAGE_OPEN stays false; e2e/town-powers-rename.spec.js stays red while it is closed. "Thieves' Guild" keeps its name.
+2. Pushed and green by name: N1 to N5, S2, S1's page-side parts, S4's second part, M1, M2, M3, M4 (shas in the tables).
+3. NEXT (RENAME 3's order (c)): run by name every case naming the renaming page, the three live pages sharing its Save (adding, backs,
+   person) and every file under tests/security; write each red here as the base's or the lane's. A lane red under tests/security:
+   STOP, tell the chair.
+4. townPowersSmallTruths' first case stays as RENAME 2 left it (above).
+5. Owed for the chair's reading: the held lines (N4's, S1's field carry), FOR STRIKING, the re-aims.
+6. Then one line to the chair: (a) to (c) pushed; the chair seats a fresh reader for the lane whole.
