@@ -350,6 +350,7 @@ export const THEME_OF_REL_ARCHETYPE = Object.freeze({
   shared_calling: 'betrayal',
   shared_allegiance: 'divided_loyalty',
   precedence_rivals: 'rivalry',
+  long_acquaintance: 'old_wound',
 });
 
 /** Built once at module init: folded key → theme. @type {Map<string, string>} */

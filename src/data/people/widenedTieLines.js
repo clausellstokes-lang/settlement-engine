@@ -141,6 +141,31 @@ export const WIDENED_TIE_LINES = Object.freeze({
       (r, s) => `Someone outside their side has offered ${s.name} help in getting past ${r.name}. ${s.name} has not said no.`,
     ]),
   }),
+  // K6 (as drawn)
+  long_acquaintance: Object.freeze({
+    label: 'Long Acquaintance',
+    type: 'respect',
+    desc: Object.freeze([
+      (r, s) => `${r.name} and ${s.name} are of an age and have known each other longer than either has known most people here.`,
+      (r, s) => `${r.name} and ${s.name} came up at the same time and have watched each other's fortunes ever since, without envy on most days.`,
+      (r, s) => `${r.name} and ${s.name} can sit an hour together without speaking. Few others would be let off so lightly by either.`,
+      (r, s) => `${r.name} knows what ${s.name} was like before ${s.name} had anything to lose, and ${s.name} knows the same of ${r.name}.`,
+      (r, s) => `${r.name} and ${s.name} have been friends long enough to have quarrelled and mended it more than once.`,
+      (r, s) => `${r.name} and ${s.name} drink together when the week is done and talk about anything but work.`,
+      (r, s) => `${r.name} would lend ${s.name} money without asking why, and ${s.name} would do the same for ${r.name}.`,
+      (r, s) => `${r.name} and ${s.name} have little in common now except the years, and that has been enough.`,
+    ]),
+    tension: Object.freeze([
+      (r, s) => `${r.name} has changed of late, and ${s.name} is the only one who has known ${r.name} long enough to see it.`,
+      (r, s) => `${s.name}'s fortunes have lately run ahead of ${r.name}'s, and this is not one of those days.`,
+      (r, s) => `${s.name} has something to say to ${r.name} that will end the easy silences, and keeps putting it off.`,
+      (r, s) => `${r.name} told a story about the old days in company last week. ${s.name} did not laugh.`,
+      (r, s) => `${r.name} and ${s.name} have quarrelled again, and this time neither has gone round to mend it.`,
+      (r, s) => `Work has come between ${r.name} and ${s.name} this month, and the talk has got shorter.`,
+      (r, s) => `${s.name} has asked ${r.name} for a loan, and for the first time ${r.name} wants to ask why.`,
+      (r, s) => `${r.name} has been keeping new company that ${s.name} does not care for, and ${s.name} has said so once.`,
+    ]),
+  }),
 });
 
 /**
@@ -152,7 +177,7 @@ export const TIE_WIDENS = Object.freeze({
   mentor_legacy: Object.freeze(['patron_favour', 'elder_counsel']),
   old_debt: Object.freeze(['patron_favour']),
   mutual_leverage: Object.freeze(['shared_allegiance']),
-  wary_alliance: Object.freeze(['shared_calling', 'shared_allegiance']),
-  genuine_respect: Object.freeze(['elder_counsel', 'shared_calling']),
+  wary_alliance: Object.freeze(['shared_calling', 'shared_allegiance', 'long_acquaintance']),
+  genuine_respect: Object.freeze(['elder_counsel', 'long_acquaintance', 'shared_calling']),
   peer_rivalry: Object.freeze(['precedence_rivals']),
 });

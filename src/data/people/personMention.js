@@ -59,12 +59,12 @@ const CLAUSE_OPENERS = Object.freeze(new Set(['and', 'but', 'so', 'yet', 'or', '
  * (`npcData.js` ties, `goalFamilies.js` wants), classed by hand. SUBJECT: a finite verb, or the adverb before one (the
  * mention is that clause's subject). OBJECT: a word that is not the mention's own verb, or a stop mark (`OBJECT_STOP_MARK`).
  */
-export const SUBJECT_FOLLOWERS = Object.freeze(new Set(['acts', 'asked', 'asks', 'calls', 'can', 'cannot', 'controls', 'could',
-  'decides', 'did', 'distrusts', 'does', 'earns', 'gets', 'has', 'holds', 'is', 'keeps', 'knows', 'makes', 'means', 'moves',
-  'names', 'needs', 'never', 'once', 'owes', 'pays', 'rarely', 'refused', 'remembers', 'sees', 'sends', 'stands', 'still',
-  'stops', 'survives', 'uses', 'vouches', 'wants', 'was', 'will']));
-export const OBJECT_FOLLOWERS = Object.freeze(new Set(['about', 'and', 'everything', 'friends', 'gone', 'in', 'money',
-  'questions', 'something', 'standing', 'that', 'to', 'too', 'two', 'without']));
+export const SUBJECT_FOLLOWERS = Object.freeze(new Set(['acts', 'asked', 'asks', 'calls', 'can', 'cannot', 'controls',
+  'could', 'decides', 'did', 'distrusts', 'does', 'earns', 'gets', 'had', 'has', 'holds', 'is', 'keeps', 'knows',
+  'makes', 'means', 'moves', 'names', 'needs', 'never', 'once', 'owes', 'pays', 'rarely', 'refused', 'remembers',
+  'sees', 'sends', 'stands', 'still', 'stops', 'survives', 'uses', 'vouches', 'wants', 'was', 'will']));
+export const OBJECT_FOLLOWERS = Object.freeze(new Set(['about', 'and', 'everything', 'friends', 'gone', 'in', 'long',
+  'money', 'questions', 'something', 'standing', 'that', 'to', 'too', 'two', 'without']));
 /**
  * The stop marks after a later mention ("ruin her."), the object (PRONOUN-2, CLOSE-5): the six (, . ; : ! ?) as ONE regex
  * literal beside `OBJECT_FOLLOWERS`'s words, read where that Set is read, so the copy's voice count reads no '!' (as

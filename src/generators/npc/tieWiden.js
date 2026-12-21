@@ -66,6 +66,10 @@ export const WIDENED_TIE_FACTS = Object.freeze({
     holds: (/** @type {Card} */ a, /** @type {Card} */ b) => ranksOneApart(a, b) !== null,
     leads: (/** @type {Card} */ a, /** @type {Card} */ b) => { const r = ranksOneApart(a, b); return r !== null && r[0] < r[1]; },
   }),
+  // K6: their ages stand within five years (each card's age words); written as drawn
+  long_acquaintance: Object.freeze({
+    holds: (/** @type {Card} */ a, /** @type {Card} */ b) => Math.abs(ageOf(a) - ageOf(b)) <= 5,
+  }),
 });
 
 const TABLE = /** @type {Record<string, any>} */ (STRESS_ECONOMIC_EFFECTS);
