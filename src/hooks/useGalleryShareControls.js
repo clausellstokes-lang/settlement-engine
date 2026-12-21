@@ -10,6 +10,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { updateGalleryMetadata } from '../lib/gallery.js';
 import { SHARE_SETTINGS as W, shareErrorWords } from '../copy/shareSettings.js';
+import { SHARING } from '../copy/sharing.js';
 import {
   readShareVeil, writeShareVeil, readShareMode, galleryPayloadFor, clampHeldSnapshot, VEIL_MODES,
 } from '../domain/display/galleryVeil.js';
@@ -117,8 +118,9 @@ export default function useGalleryShareControls({
     setBusy(true);
     try {
       await updateSharedPage(saveId);
-    } catch (e) {
-      setError(shareErrorWords(e, W.saveFailed));
+    } catch {
+      // L1d (READER 3): the save and the row both landed; a refused press says the press's own line (the dialog draws no status)
+      setError(SHARING.updateFailed);
     } finally {
       setBusy(false);
     }
