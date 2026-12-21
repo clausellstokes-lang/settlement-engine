@@ -13,6 +13,8 @@ MERGES (plain, in order)
 
 - 16e23c60a lane/town-second-2026-12-20 at 7235712 (the rename's cures; clean; editKitPage now all green)
 
+- 7013415fe lane/income-shares-2026-12-20 at 39fd936 (the weight seam; clean)
+
 RED AND WHY (all red on a lane parent, none the merge's own)
 - tests/security/editKitPage.test.jsx G-P11 one door for a part's Save: red on town-second (known)
 - (cured by the later income merge) tests/generators/incomeShares.test.js "a line whose houses stand and none of them works goes": red on income-shares
