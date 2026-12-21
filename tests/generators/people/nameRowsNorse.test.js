@@ -92,7 +92,8 @@ describe("the Norse-inspired row's own rules", () => {
     // sits at the row's figure (was more than 0.01 and less than 0.05, when the women bore none)
     expect(skaldShare).toBeGreaterThan(0.035); expect(skaldShare).toBeLessThan(0.065);
     // RE-AIMED (NAMES 4): was / the (Skald|Easterner|Westerner|Southerner|Islander)$/
-    for (const r of potter) expect(r.name).toMatch(/ (skald|inn (austroeni|vestroeni|sudroeni|eyverski)|in (austroena|vestroena|sudroena|eyverska))$/);
+    // RE-AIMED 2026-12-21 by NAMES WIRE 2: the men's origins 4 to 14, by exactly the 12 wired less the 2 held out (kind (iv))
+    for (const r of potter) expect(r.name).toMatch(/ (skald|inn (austroeni|vestroeni|sudroeni|eyverski|danski|norraeni|gauzki|juzki|friski|sudreyski|faereyski|gotneski|egdski|raudsenzki)|in (austroena|vestroena|sudroena|eyverska))$/);
     for (const r of many(3000, () => ({ title: 'the smith', veiled: true }))) expect(r.name).not.toMatch(/the Smith/);
   });
   it('a woman bears "the Skald" as a man does, and as rarely (N-132 point 2 (c), amending N-25 point 4 (e)); no "the Poetess"', () => {
