@@ -243,9 +243,9 @@ describe('CONSOLIDATION — one count, one faction label, no tie fold', () => {
     const { toPublicSafe } = await import('../../src/domain/display/publicSafe.js');
     const secret = 'Skims the toll box every market day.';
     const town = townOf([{ ...roster()[0], secret: { what: secret } }, roster()[1]]);
+    // RE-AIMED (NO FOLDS F5): on a desk the card is the kit's open form, read with no press
     const openAlda = (container) => {
-      const row = personOf(container, 'Alda Reeve').querySelector('summary');
-      fireEvent.click(row);
+      expect(personOf(container, 'Alda Reeve').querySelector(':scope > .lk-fold--open'), 'the card stands open').toBeTruthy();
       return container.textContent;
     };
     const dmText = openAlda(mountNpcs({ npcs: town.npcs, settlement: town, canAuthorNpc: false }).container);
