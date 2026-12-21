@@ -79,8 +79,8 @@ describe("(ii) the review's specimens, by text (each anchor computed from the DM
     expect(estrangedPowersOf(publicVeiledRecordOf(owner), governing).filter((e) => e.tie === 'corrupted' || e.tie === 'capture')).toEqual([]);
   });
 
-  it("soak1k-3 (equilibrium) and soak1k-113 (none): the criminal lens ships no capture sentence, though the DM view draws one (even 'none' reveals the state)", () => {
-    for (const [i, state] of [[3, 'equilibrium'], [113, 'none']]) {
+  it("soak1k-3 (adversarial) and soak1k-113 (none): the criminal lens ships no capture sentence, though the DM view draws one (even 'none' reveals the state)", () => {
+    for (const [i, state] of [[3, 'adversarial'], [113, 'none']]) { // RE-AIMED (the crime lane, SEAT-CRIME-4 (b)(2)): soak1k-3 was equilibrium; the rung read from the new sum
       const owner = town(i);
       expect(owner.powerStructure.criminalCaptureState, `soak1k-${i}`).toBe(state);
       const dmLine = dmCriminal(owner).capture?.sentence;
