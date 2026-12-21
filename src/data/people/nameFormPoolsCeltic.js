@@ -21,7 +21,24 @@ const GAELIC_MEN = Object.freeze(['Cael', 'Declan', 'Finn', 'Mael Coluim', 'Nial
   'Loegaire', 'Mael Muire', 'Niamhan', 'Odran', 'Amalgaid', 'Ragallach', 'Scandlan', 'Tigernach', 'Amairgin', 'Baethgalach', 'Coirpre',
   'Daig', 'Eanan', 'Flann', 'Gilla Crist', 'Muirchertach', 'Nechtan', 'Congalach', 'Senchan', 'Toirdelbach', 'Ualgarg',
   'Aed', 'Cathal', 'Conchobar', 'Cormac', 'Murchad', 'Tuathal', 'Feidlimid', 'Flaithbertach', 'Conall', 'Cinaed', 'Mac Bethad',
-  'Lulach', 'Crinan', 'Muiredach', 'Colman', 'Cellach']);
+  'Lulach', 'Crinan', 'Muiredach', 'Colman', 'Cellach',
+  'Aodh', 'Ardghal', 'Bearach', 'Cathaoir', 'Ceallach', 'Cearbhall', 'Cian', 'Cianan', 'Cillin', 'Cionaodh', 'Colm', 'Conan',
+  'Conn', 'Daire', 'Daithi', 'Damhan', 'Darach', 'Deasun', 'Dubhan', 'Eanna', 'Eimhin', 'Eoin', 'Fachtna', 'Faolan',
+  'Feardorcha', 'Fearghal', 'Feidhlim', 'Fionnan', 'Fionntan', 'Flannan', 'Gearoid', 'Labhras', 'Lachtna', 'Leachlainn',
+  'Lochlainn', 'Loman', 'Lonan', 'Maghnus', 'Mathuin', 'Meallan', 'Muiris', 'Nioclas', 'Piaras', 'Pilib', 'Raghnall', 'Reamonn',
+  'Riagan', 'Rioghan', 'Risteard', 'Roibeard', 'Ruadhan', 'Ruairc', 'Seachnall', 'Seafra', 'Seaghdha', 'Seanan', 'Searlas',
+  'Siothrun', 'Stiofan', 'Tadhgan', 'Tiarnan', 'Tomas', 'Uilleag', 'Ailill', 'Cathan', 'Cathassach', 'Cellachan', 'Cennetig',
+  'Cuan', 'Cuimin', 'Dalach', 'Donndubhan', 'Dubgall', 'Dubthach', 'Echthigern', 'Flaithri', 'Gallcobar', 'Lugaid', 'Maedoc',
+  'Riacan', 'Rigan', 'Suibne', 'Tressach', 'Aibhne', 'Ailin', 'Anluan', 'Anmchadh', 'Calbhach', 'Art', 'Beacan', 'Bearchan',
+  'Breasal', 'Brochadh', 'Buadhach', 'Carthach', 'Cathbharr', 'Coilean', 'Colla', 'Coman', 'Comhdhan', 'Conaire', 'Connlaodh',
+  'Criomhthann', 'Crochan', 'Cronan', 'Cuchoigcriche', 'Cuchonnacht', 'Cumhaighe', 'Cumheadha', 'Donn', 'Donnan', 'Dubhaltach',
+  'Dubhdaleithe', 'Dubhdara', 'Earcan', 'Earnan', 'Eigneachan', 'Eirnin', 'Failbhe', 'Fearadhach', 'Fearganainm', 'Fiacha',
+  'Finghin', 'Fionan', 'Fitheal', 'Glaisne', 'Laisrian', 'Laoighseach', 'Maeliosa', 'Maoilir', 'Maolbheannachta', 'Maolmordha',
+  'Maolruadhain', 'Muirgheas', 'Naos', 'Neasan', 'Niallan', 'Saerbhreathach', 'Seadna', 'Siadhal', 'Tomaltach', 'Uaithne',
+  'Cu Uladh', 'Giolla Bhearaigh', 'Giolla Dhe', 'Giolla Easpuig', 'Giolla Iosa', 'Giolla na Naomh', 'Caolan', 'Caomhan',
+  'Ailean', 'Ailpean', 'Amhlaidh', 'Beathan', 'Cailean', 'Calum', 'Coinneach', 'Fearchar', 'Fionnlagh', 'Gilleasbaig', 'Goraidh',
+  'Griogair', 'Iagan', 'Lachlann', 'Maoilios', 'Raibeart', 'Tasgall', 'Tearlach', 'Torcall', 'Uisdean', 'Deorsa', 'Eanraig',
+  'Eideard', 'Frang', 'Seoc', 'Sachairi']);
 
 /**
  * THE GAELS' WOMEN'S GIVEN NAMES: the list's own, in the convention; of the six the research names as goddesses or women of the
@@ -33,7 +50,17 @@ const GAELIC_WOMEN = Object.freeze(['Brigit', 'Ciar', 'Derdriu', 'Grainne', 'Nia
   'Derbiled', 'Etain', 'Liadain', 'Muirenn', 'Ronnat', 'Sadb', 'Be Binn', 'Crede', 'Mugain', 'Aine', 'Dairine', 'Lasair',
   'Saidhbhin', 'Uathach', 'Mongfind', 'Cesair', 'Scathach',
   'Be Fail', 'Gormlaith', 'Derbforgaill', 'Mor', 'Derbail', 'Muirgel', 'Lann', 'Samthann', 'Cacht', 'Duinsech', 'Dunlaith',
-  'Tuathflaith', 'Dub Choblaig', 'Uallach', 'Uasal', 'Bethoc', 'Gruoch', 'Sarnat', 'Caintigern', 'Slaine', 'Fedelm', 'Cobflaith']);
+  'Tuathflaith', 'Dub Choblaig', 'Uallach', 'Uasal', 'Bethoc', 'Gruoch', 'Sarnat', 'Caintigern', 'Slaine', 'Fedelm', 'Cobflaith',
+  'Aednat', 'Aibinn', 'Odarnat', 'Oebfinn', 'Rathnat', 'Sithmaith', 'Tuileflaith', 'Luigsech', 'Mairenn', 'Muadnat', 'Caelfind',
+  'Bean Mhidhe', 'Maire', 'Caitriona', 'Aghna', 'Blath', 'Earnait', 'Faoiltighearna', 'Fiadhnait', 'Mealla', 'Moncha', 'Murainn',
+  'Oilbhe', 'Sabha', 'Bean Mhumhan', 'Abaigeal', 'Aibhilin', 'Aimiliona', 'Allsun', 'Annabla', 'Annstas', 'Eileanoir', 'Eimile',
+  'Eistir', 'Labhaoise', 'Mairsil', 'Maible', 'Maitilde', 'Marta', 'Agata', 'Proinnseas', 'Seosaimhthin', 'Sisile', 'Sosanna',
+  'Steise', 'Barrdhubh', 'Dearbhfhorghaill', 'Fineamhain', 'Finiuin', 'Flannait', 'Meibhin', 'Beatrais', 'Caireann', 'Cristin',
+  'Cristiona', 'Eibhleann', 'Eile', 'Michealin', 'Poilin', 'Rionann', 'Stiofainin', 'Cobhlaith', 'Dubhchobhlaigh', 'Forbflaith',
+  'Traoine', 'Aignes', 'Riobhca', 'Rut', 'Naoimi', 'Seacailin', 'Muinice', 'Ailidh', 'Anna', 'Bluinse', 'Lil', 'Mada',
+  'Maighdlin', 'Muraod', 'Aithche', 'Alaidh', 'Annag', 'Barabal', 'Beathag', 'Beileag', 'Beitris', 'Cairistiona', 'Ciorstaidh',
+  'Deoiridh', 'Ealasaid', 'Eilidh', 'Fionnghal', 'Frangag', 'Lileas', 'Liusaidh', 'Marsaili', 'Morag', 'Muireall', 'Murdag',
+  'Nandag', 'Oighrig', 'Raghnaid', 'Seonag', 'Seonaid', 'Sileas', 'Sineag', 'Tearlag', 'Teasag']);
 
 /**
  * THE WELSH AND THE BRETON NAMED (N-27 point 3 (b)): such a person bears the father's name with "ap" (a woman "ferch") or an
@@ -41,13 +68,20 @@ const GAELIC_WOMEN = Object.freeze(['Brigit', 'Ciar', 'Derdriu', 'Grainne', 'Nia
  * gives (N-123 point 6 (b)): the report's authored Welsh block of about twenty is NAMED, NOT BUILT.
  */
 export const CELTIC_BRITTONIC = Object.freeze({
-  givens: Object.freeze(['Owain', 'Gwalchmai', 'Gwrtheyrn', 'Yves', 'Rhiannon', 'Olwen']),
-  fathers: Object.freeze(['Owain', 'Gwalchmai', 'Gwrtheyrn']),
+  givens: Object.freeze(['Owain', 'Gwalchmai', 'Gwrtheyrn', 'Yves', 'Rhiannon', 'Olwen',
+  'Lowri', 'Aled', 'Alun', 'Alwyn', 'Arwel', 'Arwyn', 'Berwyn', 'Brynmor', 'Caerwyn', 'Carwyn', 'Cledwyn', 'Colwyn', 'Cynfelyn',
+  'Dafydd', 'Dilwyn', 'Eifion', 'Emlyn', 'Emrys', 'Emyr', 'Eurig', 'Gethin', 'Glyn', 'Goronwy', 'Gruffudd', 'Guto', 'Gwilym',
+  'Gwynfor', 'Harri', 'Hefin', 'Idris', 'Idwal', 'Iestyn', 'Ifan', 'Iolo', 'Islwyn', 'Maldwyn', 'Meirion', 'Meredydd', 'Merfyn',
+  'Mostyn', 'Rheinallt', 'Rhisiart', 'Rhodri', 'Rhydian', 'Siarl', 'Sion', 'Steffan', 'Talfryn', 'Tegid', 'Tomos', 'Trefor',
+  'Tudur', 'Wyn', 'Iolyn', 'Pedr', 'Sieffre', 'Meical', 'Mihangel']),
+  fathers: Object.freeze(['Owain', 'Gwalchmai', 'Gwrtheyrn',
+  'Madog', 'Gruffydd', 'Iorwerth', 'Einion', 'Hywel', 'Cadwgan', 'Meurig', 'Rhys', 'Ieuan']),
   particle: 'ap',
   womanParticle: 'ferch',
   noForms: Object.freeze(['kindred', 'lordsKin', 'tradeInherited', 'house']),
   /** C5 in Welsh (NAMES 4; ROWS-1 (iii)), in the order of the Gaels' below; the four with no Welsh form of the age found stay as they are */
-  nicknames: Object.freeze(['Goch', 'Ddu', 'Gwyn', 'Bach', 'Hir', 'Llwyd', 'the Brown', 'the Strong', 'the Quiet', 'the Swift', 'Hael', 'Doeth']),
+  nicknames: Object.freeze(['Goch', 'Ddu', 'Gwyn', 'Bach', 'Hir', 'Llwyd', 'the Brown', 'the Strong', 'the Quiet', 'the Swift', 'Hael', 'Doeth',
+  'Moel', 'Chwith', 'Mawr', 'Du', 'Cryg', 'Hen', 'Cethin', 'Bongam', 'Cwtta', 'Melyn', 'Pengrych', 'Pen']),
   nicknamesWomen: Object.freeze(['Goch', 'Ddu', 'Wen', 'Fach', 'Hir', 'Llwyd', 'the Brown', 'the Strong', 'the Quiet', 'the Swift', 'Hael', 'Ddoeth']),
 });
 
@@ -57,20 +91,30 @@ export const CELTIC_BRITTONIC = Object.freeze({
  * Norman-Irish, the Lowland and the later Scottish kindreds are not this row's.
  */
 export const CELTIC_KINDREDS = Object.freeze(["O'Kelly", "O'Quinn", "O'Byrne", "O'Reilly", "O'Daly", "O'Farrell", "O'Hennessy",
-  "O'Lynch", "O'Dwyer", "O'Gorman", "O'Halloran", "O'Leary", "O'Meara", "O'Riordan", 'MacCormack']);
+  "O'Lynch", "O'Dwyer", "O'Gorman", "O'Halloran", "O'Leary", "O'Meara", "O'Riordan", 'MacCormack',
+  "O'Hara", "O'Keeffe", 'MacGrath', 'MacKenna', 'MacLoughlin', 'MacManus', 'MacCabe', 'MacCann', 'MacEvoy', 'MacGovern',
+  'MacHugh', 'MacNally', 'MacGee', 'MacGuinness', 'MacAuley', 'MacDonagh', 'MacGuigan', "O'Flynn", "O'Boyle", "O'Flanagan",
+  "O'Malley", "O'Lafferty", "O'Hanlon", "O'Hart", "O'Moran", "O'Mullan", "O'Gara", "O'Fogarty", "O'Concannon", "O'Hanly",
+  "O'Hehir", "O'Muldoon", "O'Garvey", "O'Healy", "O'Fahy", "O'Hurley", "O'Meagher", "O'Donegan", "O'Coffey", "O'Connellan",
+  "O'Hegarty", "O'Cronin", "O'Dowling", "O'Duggan", "O'Kelleher"]);
 
 /**
  * C6, A GREAT KINDRED (the noble's, a great kindred's younger child's, and by descent the town's lord's poorer kin's, N-18 point 5
  * (b)): the list's ruling kindreds of the age; O'Donnell, MacDonald and MacLachlan are of a later age (N-27 point 3 (g)).
  */
 export const CELTIC_GREAT_KINDREDS = Object.freeze(["O'Brien", 'MacCarthy', "O'Connor", "O'Neill", "O'Sullivan", "O'Flaherty",
-  "O'Mahony", 'MacNamara']);
+  "O'Mahony", 'MacNamara',
+  "O'Rourke", 'MacDermot', "O'Dowd", "O'Toole", 'MacMurrough', "O'Kennedy", "O'Carroll", "O'Driscoll", "O'Grady", "O'Callaghan",
+  "O'Donovan", "O'Donoghue", 'MacGillycuddy', "O'Shea", "O'Connell", 'MacMahon', "O'Molloy", "O'Kearney", "O'Hagan",
+  "O'Donnelly", "O'Devlin", "O'Gormley", 'MacCawell', 'MacDonlevy']);
 
 /**
  * C4, A CRAFT'S KINDRED, THE CRAFTSMAN'S CHILD'S (N-27 point 3 (c)): never the card's own trade; the learned kindreds hereditary.
  * Authored by the report and ruled by name.
  */
-export const CELTIC_CRAFT_KINDREDS = Object.freeze(['MacGowan', 'MacIntyre', 'MacWard', 'MacTaggart', 'MacPherson']);
+export const CELTIC_CRAFT_KINDREDS = Object.freeze(['MacGowan', 'MacIntyre', 'MacWard', 'MacTaggart', 'MacPherson',
+  'MacEgan', "O'Davoren", "O'Lee", 'MacFirbis', "O'Clery", "O'Duigenan", "O'Donnellan", 'MacBrody', 'MacClancy', "O'Hickey",
+  "O'Mulconry", "O'Shiel", "O'Curneen", "O'Higgin", 'MacNamee']);
 
 /**
  * C4, THE CARD'S OWN TRADE AS A BYNAME IN PLAIN ENGLISH (N-27 point 3 (c): "Donnchadh the Smith"), by the face's title; each word
@@ -92,7 +136,10 @@ export const CELTIC_TRADE_OF = Object.freeze({
  * the Little, the Tall, the Grey, the Brown, the Strong, the Quiet, the Swift, the Generous, the Wise). Each stands after the
  * given name with no particle, declared whole to the reader (`nameForms.js`).
  */
-export const CELTIC_EPITHETS = Object.freeze(['Ruadh', 'Dubh', 'Fionn', 'Beag', 'Fada', 'Liath', 'Donn', 'Farranta', 'Tostach', 'Luath', 'Fial', 'Eagnaidh']);
+export const CELTIC_EPITHETS = Object.freeze(['Ruadh', 'Dubh', 'Fionn', 'Beag', 'Fada', 'Liath', 'Donn', 'Farranta', 'Tostach', 'Luath', 'Fial', 'Eagnaidh',
+  'Maol', 'Ciotach', 'Cam', 'Mor', 'Caoch', 'Garbh', 'Ballach', 'Crosach', 'Riabhach', 'Reamhar', 'Og', 'Bearnach', 'Cernach',
+  'Gruamdha', 'Greannach', 'Sucach', 'Sotal', 'an Einigh', 'Craibhdheach', 'Alainn', 'na Tuaighe', 'an Chobhlaigh',
+  'an Iarrainn', 'na nAmus', 'an Dunaidh', 'an Mhachaire', 'Clannach']);
 export const CELTIC_EPITHETS_WOMEN = Object.freeze(['Ruadh', 'Dhubh', 'Fhionn', 'Bheag', 'Fhada', 'Liath', 'Dhonn', 'Fharranta', 'Thostach', 'Luath', 'Fhial', 'Eagnaidh']);
 
 /** The pools of the Celtic-inspired row (`NameFormRow.pools`). It forms no place: no origin, and a house is a great kindred. */
