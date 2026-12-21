@@ -49,4 +49,12 @@ describe('a glossary word (guidance/SurveyorGlossary.jsx) unfolds its note in pl
     expect(screen.queryByText(glossaryEntryFor('capture-capture').definition)).toBeNull();
     expect(document.activeElement).toBe(word);
   });
+  test('Escape pressed inside another field leaves the mark in that field (it is not a layer)', () => {
+    render(<div><SurveyorGlossary id="capture-capture">Capture</SurveyorGlossary><input aria-label="Another field" /></div>);
+    fireEvent.click(screen.getByRole('button', { name: /what is/i }));
+    const other = screen.getByLabelText('Another field');
+    other.focus();
+    fireEvent.keyDown(other, { key: 'Escape' });
+    expect(document.activeElement, 'the mark stays in the field').toBe(other);
+  });
 });
