@@ -51,7 +51,9 @@ const MOVED = /** @type {Array<[string, string, string, string]>} */ ([
   ['pdfcure-thorp-82', 'thorp', 'Transit trade', 'The economy is struggling; the food supply is under pressure.'],
   // the page's mark rides with the good: it passes through, it is not made here
   ['pdfcure-hamlet-21', 'hamlet', 'Furs and pelts', 'The economy is comfortable; the food supply is under pressure. Its leading export is furs and pelts (transit).'],
-  ['pdfcure-metropolis-77', 'metropolis', 'Toll revenue', 'The economy is comfortable; the food supply is secure. Its leading export is healing waters (bottled).'],
+  // RE-AIMED (FIX 1): the food clause moved "secure" -> "under pressure" at join 27 (9dfdb81e1, the powers and the economy,
+  // the owner's ordered rule); the export clause, this unit's subject, is the same
+  ['pdfcure-metropolis-77', 'metropolis', 'Toll revenue', 'The economy is comfortable; the food supply is under pressure. Its leading export is healing waters (bottled).'],
 ]);
 
 describe('MS-1 ROUTES 2: the leading export is the first export the page prints', () => {
