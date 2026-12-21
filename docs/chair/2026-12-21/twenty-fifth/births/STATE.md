@@ -160,8 +160,23 @@ message, in order; then one line to the chair.
 - the cure of the untaught house link (RED AND WHY, R); re-anchoring the old-label witnesses; teaching the two scans a
   whole name; any wording of the new names.
 
+## THE CHAIR'S RULINGS ON (d) (message queued 14:34 UTC), the work now in hand
+- R: BUILD the house-link cure (`institutionProfile.js :: resolveInstitutionByName` retries with `bornNameOf`), red first;
+  teach `rulerKin.js:65` the simpler names, a case added, red first.
+- d2, THE WORDS: a born town's sentences as AB-5 gives: the roster's name with "the" ("the Merchants", "the Nobility",
+  "the Military"); "Religion" with no article and a singular verb; a plural name with a plural verb ("the Merchants
+  gain"). One table of the simpler names (article, number) read by each template naming a base power; a town stored
+  before prints as today. Red first: powerVerbAgreement's empty negative re-aimed to the plural names. The three checks
+  the data left empty each get a witness.
+- D: YES. A figure pin moves to the tip's value; a property case is re-anchored on a seed that shows it. EXCEPT
+  generationForkCensus A6: the two new external hash callers named and registered in the src registry (56), own commit.
+- O old labels: re-point each to a town stored before (existing, or built inside the test as stored); placeNotTierGuilds
+  reads through `bornNameOf`.
+- O scans: whole-name matching, on condition a plant (a plain sentence naming an off-roster power by its simpler name)
+  still reds each; STATE gives the false hits before and after.
+
 ## RESUME PLAN
 1. Fetch `lane/births-2026-12-21`; read this file, the seating message, `COMMON-TWENTY-FIFTH.md`.
-2. Units (a) to (f) are built (BUILT above). The list is done; the one line to the chair is sent.
-3. Held for the chair's word: the reds under RED AND WHY (D, O, R), each with its proposed smallest answer.
-4. On a word: each answer a commit of its own, run by name, STATE current, push.
+2. Units (a) to (f) are built. Now the rulings above, in this order: R; d2; then run the held reds again on that tip;
+   then D, O labels, O scans. Each a commit of its own, STATE current, push.
+3. Then one line to the chair that the rulings are done, with the tip.
