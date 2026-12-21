@@ -1,6 +1,6 @@
 # RENAME 1: STATE (lane/rename-cure-2026-12-21)
 
-Written 08:41 UTC on 2026-12-21. Lists alone. The findings (S1 to S10) were sent by the chair's second message and are
+Written 08:51 UTC on 2026-12-21. Lists alone. The findings (S1 to S10) were sent by the chair's second message and are
 named here by label only.
 
 ## BASE
@@ -13,14 +13,17 @@ named here by label only.
 - none: tests/ui/townPowersHides, townPowersPage, townPowersFreshRow, renameHidesChain, renameHidesWhole,
   powersPageClosed, tests/security/renameRoadsHiddenName, servedPowerRowKeys: 8 files, 73 cases run, 73 green
 - none: tests/ui/renameHidesServed.pglite (one worker): 4 cases run, 4 green
+- tests/build/vendorPdfLazy.test.js: 2 red on the base and the same 2 on the lane (the goods roster names
+  src/domain/townEdit/weightWorking.js; a chains-half table in first paint); not mine, not touched; 32 skipped there
+  (they need a build)
 - e2e/town-powers-rename.spec.js: red while the page is closed (ruled; not run here, not skipped)
 
 ## BY LABEL
 
 | label | state |
 | --- | --- |
-| S4 | settled by a run at 08:37 UTC (tests/ui/renameCarryServed.pglite, on the chain, both roads, after a press): on the base the guarantee did NOT hold (1 of 2 cases red); cured on the page's side in this commit (the carry closes the card at every id it has after the step); 2 of 2 green after. The particulars were the chair's own message |
-| S2 | not begun |
+| S4 | b7944a98ab: settled by a run at 08:37 UTC (tests/ui/renameCarryServed.pglite, on the chain, both roads, after a press): on the base the guarantee did NOT hold (1 of 2 cases red); cured on the page's side in this commit (the carry closes the card at every id it has after the step); 2 of 2 green after. The particulars were the chair's own message |
+| S2 | cured in this commit: a failed record write leaves nothing of the record behind (the library's row, the open town and the working copy's mark laid back; the waiting write withdrawn from the outbox), the next press writes afresh; a saved row that already holds the record this copy writes is not refused; a row that differs while a write of this device has not landed answers the could-not-save sentence. Cases: tests/store/townEditSaveFails (5), tests/ui/townPowersSaveFails (4), red first |
 | S3 | not begun |
 | S7 | not begun |
 | S6 | not begun |
@@ -43,7 +46,11 @@ named here by label only.
 
 ## FOR STRIKING
 
-- none
+- S2 changes the working copy's Save for every town page that shares it (src/store/townEditSession.js :: saveTownEdit):
+  old, a failed write stayed in the library's row and in the outbox; new, it is laid back and withdrawn. The pinned case
+  "a failed write keeps the working copy, and Save can be pressed again" stands green, unchanged
+- S2 adds to the store: outbox.js :: withdraw, campaignSliceShared.js :: withdrawSaveUpdate and saveWriteWaiting (both
+  files ride first paint: the byte ratchet of tests/build was NOT run here, it needs a build; for the chair's whole run)
 
 ## THE TESTS RE-AIMED
 

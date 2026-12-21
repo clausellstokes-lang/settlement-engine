@@ -10,6 +10,7 @@ import { orderByName } from '../../design/organic/lookOrder.js';
 import { TYPED_NAME_MAX } from '../../domain/townEdit/typedWords.js';
 import { powerNameHeldBy } from '../../domain/powerNameHeld.js';
 import { saves } from '../../lib/saves.js';
+import { saveWriteWaiting } from '../../store/campaignSliceShared.js';
 import { renameSaveCheck } from './renameHides.js';
 import { closeCardEyes } from '../editKit/editKitState.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
@@ -114,8 +115,14 @@ export default function TownPowersPage({ saveId, onClose }) {
     // THE SAVED TOWN MUST STILL BE THE ONE THIS WORKING COPY WAS OPENED ON: the fresh row's record against the working copy's base (the
     // record alone, its keys in any order; the two clocks of a row are not compared); a town that has moved refuses the Save in
     // place, before the check, with nothing written and the working copy kept
+    // THE SAVED ROW MAY ALSO HOLD THE VERY RECORD THIS WORKING COPY WRITES (a write the server took, its answer lost): no town has moved.
+    // A ROW THAT DIFFERS WHILE A WRITE OF THIS TOWN FROM THIS DEVICE HAS NOT LANDED is not a change made somewhere else: could not save
     const edit = get()[TOWN_EDIT_KEY];
-    if (!sameRecord(fresh.settlement ?? null, edit?.base?.settlement ?? base)) { stop({ code: 'saved_town_moved' }); return; }
+    const wanted = edit?.steps?.length ? edit.steps[edit.steps.length - 1].town?.settlement ?? null : null;
+    if (!sameRecord(fresh.settlement ?? null, edit?.base?.settlement ?? base) && !(wanted && sameRecord(fresh.settlement ?? null, wanted))) {
+      stop({ code: saveWriteWaiting(saveId) ? 'save_failed' : 'saved_town_moved' });
+      return;
+    }
     const writings = fresh.gallery_member_overrides ?? null;
     get().updateSavedSettlement?.(saveId, { gallery_member_overrides: writings });
     // THE CHECK, ON EVERY PRESS (the chair's rulings of 21:02 and 21:13 UTC): over every rename step the working copy holds, the step kept

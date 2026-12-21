@@ -13,6 +13,8 @@ import { campaigns as campaignService, isCampaignActive } from '../lib/campaigns
 import {
   enqueue as outboxEnqueue,
   enqueueBarrier,
+  withdraw as outboxWithdraw,
+  peekOps,
   attemptOps,
   resolveBarrier,
   drainReady,
@@ -426,6 +428,24 @@ export function persistSaveUpdate(saveId, partial) {
   return attemptOps([op], outboxRunner)
     .then(results => !!(results[0] && results[0].ok))
     .catch(() => false);
+}
+
+/**
+ * Take back a save update whose first attempt failed (`persistSaveUpdate` answered false): the waiting op of the same
+ * columns is withdrawn from the outbox, so it does not land later. For a caller that tells its user nothing was saved.
+ * @param {string|number} saveId @param {Record<string, unknown>} partial @returns {number} the ops withdrawn
+ */
+export function withdrawSaveUpdate(saveId, partial) {
+  if (!saveId || !partial || !savesService.isConfigured) return 0;
+  return outboxWithdraw(/** @type {string} */ (saveId), kindForPartial(partial));
+}
+
+/**
+ * Whether a write of this save from this device has not landed yet (an op of it waits in the outbox).
+ * @param {string|number} saveId @returns {boolean}
+ */
+export function saveWriteWaiting(saveId) {
+  return peekOps().some(op => op.kind !== OP_KIND_BARRIER && String(op.saveId) === String(saveId));
 }
 
 // ── World-pulse member-save flush: parallelism + differential persistence ────
