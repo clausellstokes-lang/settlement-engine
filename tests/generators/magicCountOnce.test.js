@@ -37,7 +37,6 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { defencePartsOf, defenceExactOf, defenceWillHoldOf } from '../../src/generators/defenseGenerator.js';
 import { crimeReadingAt } from '../../src/generators/economy/crimeReading.js';
 import { CRIMINAL_POWER_TUNING as CT, CRIME_READER_FROM_OWN_PART } from '../../src/data/criminalPowerTuning.js';
-import { DEFENCE_TUNING as DW } from '../../src/data/defenceWeights.js';
 
 /**
  * THE HOUSES THAT STAND IN TWO ROLES (measured on the reader's 330 births at the W1 tree,
@@ -208,8 +207,8 @@ describe('count once, on the design\'s own law (ruling W1)', () => {
       const { parts } = defenceWillHoldOf(s);
       const orderBefore = Math.min(100, Math.max(0, parts.reduce((a, q) => a + (q.id === 'crime' ? 0 : (q.dims.int || 0)), 0)));
       const b = crimeReadingAt(s, orderBefore, { part: CRIME_READER_FROM_OWN_PART ? 'own' : 'all' });
-      const types = (s.stress ? [s.stress].flat() : []).map((/** @type {any} */ x) => x?.type);
-      const crime = Math.min(100, types.filter((k) => k && Object.hasOwn(DW.crises, k) && Object.hasOwn(DW.crises[k], 'crime')).reduce((a, k) => a * DW.crises[k].crime, b.crime));
+      // RE-AIMED (CRIME 5, step (v), the chair's ruling (B); the owner's words of 06:59 and 07:02 UTC): no crisis factor.
+      const crime = b.crime;
       const want = -(orderBefore * CT.orderCut * crime) / 100;
       const part = parts.find((q) => q.id === 'crime');
       expect(part?.dims.int ?? 0, seed).toBeCloseTo(want, 9);
