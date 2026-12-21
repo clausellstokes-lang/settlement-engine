@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { criminalCaptureOf } from '../../src/generators/economy/criminalCapture.js';
 import { criminalTakeOf } from '../../src/generators/economy/incomeShares.js';
-import { crimePointsBoughtOf } from '../../src/generators/economy/criminalPower.js';
+import { crimePointsBoughtOf, criminalBrakesOf } from '../../src/generators/economy/criminalPower.js';
 import { CRIMINAL_POWER_TUNING as T } from '../../src/data/criminalPowerTuning.js';
 import { prosperityRank } from '../../src/data/constants.js';
 import { criminalPowersOf } from '../../src/domain/people/allegiance.js';
@@ -27,7 +27,10 @@ describe('the road: the criminal power holds what its money buys', () => {
       const crim = criminalPowersOf(s).find((p) => p.isGoverning !== true);
       if (!crim) return;
       const f = factions.find((x) => x.faction === crim.faction);
-      const want = Math.round(crimePointsBoughtOf(criminalCaptureOf(s, { take: criminalTakeOf(s) }).capture, Math.max(0, prosperityRank(s.economicState.prosperity)), T));
+      // step (iv) b: the points that remain after the brakes, from the criminal houses' own part (R5's switch)
+      const own = criminalCaptureOf(s, { take: criminalTakeOf(s) }).own;
+      expect(crimePointsBoughtOf(own, Math.max(0, prosperityRank(s.economicState.prosperity)), T)).toBeGreaterThanOrEqual(criminalBrakesOf(s, { part: 'own' }).points);
+      const want = Math.round(criminalBrakesOf(s, { part: 'own' }).points);
       expect(f.power).toBe(want);
       expect(factions.reduce((a, x) => a + x.power, 0)).toBe(100);
       for (const x of factions) expect(x.power).toBeGreaterThanOrEqual(0);

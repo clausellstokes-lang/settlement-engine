@@ -21,6 +21,8 @@
 
 - STEP (iv) a (CRIME 3), THE BRAKES AS A READER OF THE SETTLED RECORD (no write): criminalPower.js :: criminalBrakesOf (order before crime from defence's parts without its crime part; the watch on it, the guard's backed part not cutting, the garrison chain halving the cut; the faith; points; the reading by R1 and R2; order after by a share; R5's `{ part: 'own' }`). tests/generators/criminalBrakes.test.js (5; red for want of the reader, green after). It gives the third measure's figures on the three towns: crime 23.1 / 48.6 / 87.9, order 25 / 60 / 52.
 
+- STEP (iv) b (CRIME 3), THE CRIMINAL POWER'S SHARE AFTER THE BRAKES: weightPass.js :: layCriminalPower lays round(criminalBrakesOf(town, own part).points); R5'S ONE SWITCH is src/data/criminalPowerTuning.js :: CRIME_READER_FROM_OWN_PART (true). tests/generators/criminalRoad.test.js re-aimed to the rule (own part, after the brakes; the bought points never below what remains). weightPass (i) and (iv) re-aimed in commits of their own.
+
 ## THE CHAIR'S RULINGS SINCE THE MEASURE (each told to the owner as theirs to strike)
 - R1, NO HARD TOP: the 0 to 100 crime reading is 100 x (1 - e^(-points / K)); K the one number, set so the middle town with a criminal house keeps today's middle reading. The besieged city must not read 100.
 - R2, THE MAKER'S CRIME DIAL KEEPS ITS FORCE (pri.criminal): where no working criminal house stands, crime's strength is S x the dial's reading through the new brakes, never below the floor of 2. S is ONE named constant: "none" 0, "as today" 0.55, the chair's setting "a little" 0.25.
@@ -90,6 +92,8 @@
 ## SIGNED BY THE SEAT / TESTS RE-AIMED
 - tests/generators/tailDefecon5RecordCures.test.js, R2 rows, by step (ii) 1 (the opening no longer carries the crisis multiplier): r2s-slave_revolt-metropolis-3 46 -> 39; KEEP r2r-village-21 13 -> 11; KEEP r2s-indebted-hamlet-2 20 -> 15. Commit of its own.
 - tests/generators/weightPass.test.js (i), by step (iii) (the road laid after the weigher): CUT_OFF's powers, weighTown's figures but City-State Council 24 -> 23 and Thieves' Guild 6 -> 7. Commit of its own.
+- tests/generators/weightPass.test.js (i), by step (iv) b (the points after the brakes, own part): City-State Council 23 -> 25, Military/Guard 14 -> 15, Thieves' Guild 7 -> 4. Commit of its own.
+- tests/generators/weightPass.test.js (iv), signed by the seat, step (iv) b: the imports gain '../data/criminalPowerTuning.js'. Commit of its own.
 - tests/generators/weightPass.test.js (iv), signed by the seat (a list pin moved by exactly the import the change adds): the pass's imports gain './economy/criminalPower.js'. Commit of its own.
 
 ## NOT FOUND
@@ -100,12 +104,15 @@
 - The criminal power is the criminal powers that do not hold the seat (domain/people/allegiance.js :: criminalPowersOf).
 - The take handed in replaces the stored criminal share; until step (ii) the stored share (the shadow figure) is what is counted.
 
+## FOR A RULING (proposed answer built; the chair's to strike)
+- R5 READ WIDE: the Powers page serves the criminal power's share to a reader, so (iv) b lays that share from the criminal houses' own part (the switch), not the whole capture; the design's "one sum feeds the Powers page" holds for the maker's eyes only, which nothing draws yet. At birth the two are equal (R4: no backed part).
+
 ## CHOICES NOT BUILT
 - A take that is a part of the opening even where every criminal house works (today's pool lets a few houses take it whole).
 - A floor of crime in a town with no criminal house above 2.
 
 ## RESUME PLAN
-0. CRIME 3's order (seats/SEAT-CRIME-3.txt on the record branch): (a) the third measure, DONE; R3's file DONE; (ii) 1 DONE; (ii) 2 HELD (patch, above) awaiting the chair; (ii) 3 after it; (iii) DONE; (iv) a DONE; NEXT (iv) b: layCriminalPower lays the points AFTER the brakes (criminalBrakesOf.points) and re-aims weightPass (i); then (iv) c: defence's crime part (defenseGenerator.js near 418) as a share cut reading a crime figure the weight pass lays on the record (order, crime, order after, the safety ratio and word), behind R5's one named switch (the reader's figures from the own part), with a case ADDED under tests/security, red first, with a plant; then (v) to (vii).
+0. CRIME 3's order (seats/SEAT-CRIME-3.txt on the record branch): (a) the third measure, DONE; R3's file DONE; (ii) 1 DONE; (ii) 2 HELD (patch, above) awaiting the chair; (ii) 3 after it; (iii) DONE; (iv) a DONE; (iv) b DONE; NEXT (iv) c: defence's crime part (defenseGenerator.js near 418) as a share cut reading a crime figure the weight pass lays on the record (order, crime, order after, the safety ratio and word), behind R5's one named switch (the reader's figures from the own part), with a case ADDED under tests/security, red first, with a plant; then (v) to (vii).
 1. Read the seating message (the chair's record), COMMON-TWENTY-FIFTH, AB-5 point 4, then MEASURE.md here.
 2. Rows of the measure are remade by: node docs/chair/2026-12-21/twenty-fifth/crime/measure.mjs run <file outside the tree> 100 14 (two minutes), then `second <file>` (it re-writes only the section THE SECOND MEASURE and what follows it) or `second <file> third` (it re-writes only THE THIRD MEASURE). Do NOT run `report`: it re-writes the whole of MEASURE.md.
 3. DONE: the security measure of (e), above. Remade by: node docs/chair/2026-12-21/twenty-fifth/crime/served.mjs 40.

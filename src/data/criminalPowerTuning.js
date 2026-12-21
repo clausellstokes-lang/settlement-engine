@@ -27,3 +27,11 @@ export const CRIMINAL_POWER_TUNING = Object.freeze({
   /** the owner's to strike: the reading never falls below this floor */
   floor: 2,
 });
+
+/**
+ * R5'S ONE SWITCH (the chair's ruling, a held matter; the owner's to strike): every figure the making lays on the record
+ * that a reader's page is served (the criminal power's share, the order score, the safety word) is reckoned from the
+ * criminal houses' own part of the capture alone, so none moves with a lawful house's share to the criminal power; the
+ * backed part reaches the maker's eyes only. False would count the backed part too.
+ */
+export const CRIME_READER_FROM_OWN_PART = true;
