@@ -43,8 +43,9 @@ export const landing = {
     // second button ("Sign in", which the header offers), the pointer to prices and the cue to scroll are gone.
     sub:       'Each comes with its economy, its people and the quarrel it is having this week.',
     cta:       'Forge your first settlement',
-    // A member may have forged one already: the same act in the one list's words (part two, row M1).
-    ctaMember: 'Forge a settlement',
+    // Signed in, the button says where it goes (the owner's words of 2026-12-21: "For signed in accounts the landing
+    // page button should say \"Go to Forge\""). It opens the Forge page and forges nothing by itself.
+    ctaMember: 'Go to Forge',
     reassure:  'Free. No account needed.',
   },
 

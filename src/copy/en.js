@@ -212,10 +212,13 @@ export const en = Object.freeze({
       register: 'Create an account',
     },
     button: {
-      working:        'Working...',
+      // Each press's wait names its step.
+      findingAccount: 'Finding the account…',
+      checkingAnswer: 'Checking the answer…',
+      settingPassword: 'Setting password…',
       // Row 140 of the apple pass (the chair's ruling of 12:18 UTC on 2026-12-19): each press's wait names its step.
-      signingIn:      'Signing in...',
-      creatingAcct:   'Creating account...',
+      signingIn:      'Signing in…',
+      creatingAcct:   'Creating account…',
       sending:        'Sending…',
       emailLink:      'Email me a sign-in link',
       createAcct:     'Create account',
@@ -232,8 +235,8 @@ export const en = Object.freeze({
     recovery: {
       lookupCta:     'Continue',
       noAccount:     'No account was found for that email. Check the spelling, or create an account.',
-      noQuestion:    'This account has no security question, so it cannot be reset this way. Ask for a sign-in link instead.',
-      questionProse: 'Answer your security question to confirm this account is yours.',
+      noQuestion:    'This account has no recovery questions, so it cannot be reset this way. Ask for a sign-in link instead.',
+      questionProse: 'Answer your recovery question to confirm this account is yours.',
       answerLabel:   'Answer',
       verifyCta:     'Check answer',
       sent:          'Check your email for a reset link.',
@@ -281,7 +284,6 @@ export const en = Object.freeze({
     // contractions (auth/security copy).
     security: {
       heading:     'Security questions',
-      prose:       'One of these is asked if you forget your password.',
       question1:   'First question',
       question2:   'Second question',
       answer1:      'First answer',
@@ -309,7 +311,7 @@ export const en = Object.freeze({
         replace:     'Replace questions',
         cancel:      'Cancel',
         save:        'Save questions',
-        saving:      'Saving',
+        saving:      'Saving…',
         saved:       'Your recovery questions are saved.',
         saveError:   'Your recovery questions were not saved. Try again.',
       },
@@ -320,7 +322,7 @@ export const en = Object.freeze({
     confirm: {
       title:       'Email confirmed',
       confirming:  'Confirming your email…',
-      confirmed:   'Email confirmed. You can close this tab. Your original window is signing you in.',
+      confirmed:   'Email confirmed. Your original window is signing you in.',
       closeTab:    'Close this tab',
       failed:      'This link did not confirm your email. It may have expired or already been used.',
       goSignIn:    'Sign in',
@@ -741,7 +743,7 @@ export const en = Object.freeze({
     inlineHint:   '{cost} credits',
     // Regenerate verbs (migrated from copy/strings.js `ai.*`).
     regenerateCta:  'Narrate again',
-    regenerateHint: '{cost} credits · replaces the current prose',
+    regenerateHint: '{cost} credits · replaces the prose',
   },
 
   // ── THE ONE DOOR (C13) — the single Surveyor entry + the proposal register ─
@@ -938,7 +940,7 @@ export const en = Object.freeze({
     cardSaves:             'Saved settlements',
     fullAccess:            'Full access',
     purchaseCreditsLabel:  'Buy credits',
-    purchaseErrorTitle:    'Purchase could not start. Try again or refresh the page.',
+    purchaseErrorTitle:    'Checkout could not start. Try again.',
     // Referral card (107). The founder variant swaps the reward: a free month
     // is worthless against a lifetime seat, so founders earn credits instead.
     referralLabel:         'Refer a friend',
@@ -1073,13 +1075,13 @@ export const en = Object.freeze({
     referralUnknown:       'No account has that ID. The referral was not recorded.',
     referralAlready:       'A referral is already recorded on this account.',
     referralCap:           'That account has reached its referral limit. The referral was not recorded.',
-    referralInactive:      'Referrals need an active account, so this one was not recorded.',
+    referralInactive:      'This account is not active, so the referral was not recorded.',
     referralFailed:        'The referral could not be recorded. Checkout is unaffected.',
   },
 
   // ── Errors (user-facing only — internal logs stay in console) ────────────
   errors: {
-    saveFailed:   'Couldn’t save. Your work is still on screen. Try once more.',
+    saveFailed:   'Not saved. Your work is still on screen. Try again.',
     libraryFull:  'The Library is full. Delete a saved settlement or change your plan.',
     loadFailed:   'That dossier could not be loaded. Reload the page.',
     generateFail: 'Try again.',
@@ -1113,7 +1115,7 @@ export const en = Object.freeze({
     galleryLoadFail: 'The Gallery could not be loaded.',
     signInToVote:   'Sign in to like.',
     voteSaveFail:   'Your like could not be saved.',
-    pdfExportFail:  'PDF export failed: {detail}',
+    pdfExportFail:  'The PDF was not made. Try again.',
     // T3 (error-copy burn-down): the last raw component error literals routed
     // through the register so every failure speaks in one voice and the i18n
     // door stays open. Detail still goes to console; the user reads house voice.
@@ -1178,12 +1180,12 @@ export const en = Object.freeze({
     // literals and reddened the error-copy ratchet. The WORDING here is the
     // wording that shipped, character for character — this is a plumbing move
     // onto t(), deliberately NOT a copy revision, so nothing a user reads shifts.
-    avatarReadFail:      'Could not read that image.',
-    avatarUploadSignIn:  'You must be signed in to upload a profile image.',
-    avatarSaveFail:      'Could not save your profile image.',
+    avatarReadFail:      'That image could not be read. Choose another.',
+    avatarUploadSignIn:  'Sign in to upload a profile image.',
+    avatarSaveFail:      'The profile image was not saved. Try again.',
     avatarUploadFail:    'The image did not upload. Try again.',
-    avatarRemoveSignIn:  'You must be signed in to change your profile image.',
-    avatarRemoveFail:    'Could not remove your profile image.',
+    avatarRemoveSignIn:  'Sign in to change the profile image.',
+    avatarRemoveFail:    'The profile image was not removed. Try again.',
     notesSaveFail:       'Those notes could not be saved. Your text is still here. Try again.',
     snapshotRestoreUnavailable: 'Snapshot restore is unavailable.',
     snapshotRestoreFail: 'Snapshot could not be restored.',
@@ -1266,7 +1268,7 @@ export const en = Object.freeze({
   // ── Save / signup / cap surfaces (P101 / X-3) ────────────────────────────
   save: {
     button:        'Save',
-    primary:       'Save Draft',
+    primary:       'Save to Library',
     // THE NOUN FOLLOWS THE TIER (ODQ §934.22 item 3). This key had NO consumer and said
     // something different from the live button beside it, which is how a village came to be
     // asked to save a 'town'. One string now, filled from the settlement's own tier.
@@ -1320,7 +1322,7 @@ export const en = Object.freeze({
       preplay:       'Preplay',
       event_pending: 'Pending',
       narrated:      'Narrated',
-      raw:           'Raw',
+      raw:           'Simulated',
     },
     tooltips: {
       draft:    'Editable, not yet part of your campaign world.',

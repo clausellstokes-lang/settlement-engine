@@ -16,7 +16,7 @@ import { isConfigured } from '../lib/supabase.js';
 import { purchasesOpen } from '../lib/launchGate.js';
 import { getPendingRedeemCode, setPendingRedeemCode, clearPendingRedeemCode } from '../lib/referralRedeem.js';
 import { useReferralIntent } from '../hooks/useReferralIntent.js';
-import { getTierDisplayName, getActivePacks, TIERS } from '../config/pricing.js';
+import { getActivePacks } from '../config/pricing.js';
 import { t } from '../copy/index.js';
 import { GOLD, INK, INK_DEEP, MUTED, SECOND, BORDER, CARD, sans, serif_, SP, FS, swatch } from './theme.js';
 import Button from './primitives/Button.jsx';
@@ -35,15 +35,8 @@ const SHEET_CLOSE = Object.freeze({ color: GOLD, fontWeight: 700, textDecoration
 export default function PurchaseModal({ onClose }) {
   const mobile = useIsMobile();
   const creditBalance = useStore(s => s.creditBalance);
-  const authTier      = useStore(s => s.auth.tier);
   const isElevated    = useStore(s => s.isElevated());
   const isSignedIn    = useStore(s => Boolean(s.auth?.user?.id));
-  // ⛔ THE HYDRATION GATE (LD-6 item 2, second half). `authTier` reads 'anon'/
-  // 'free' until the session resolves, so the premium upsell below would offer a
-  // SECOND subscription to an already-paying Cartographer who opened this modal
-  // mid-hydration. The credit-pack tiles are deliberately NOT gated: a pack is
-  // not a subscription and buying one at any tier is correct.
-  const authLoading   = useStore(s => Boolean(s.auth?.loading));
   // THE LAUNCH GATE (lib/launchGate.js): every purchase control below renders
   // disabled and wears the "Available at launch" pill until the build opens it.
   const purchasesAreOpen = purchasesOpen();
@@ -113,15 +106,6 @@ export default function PurchaseModal({ onClose }) {
     key: pack.key,
     tier: pack.tier,
   }));
-  // NO SAVING IS TYPED BY HAND (T-49 point 7 (b), the strict pass, unit B, row 165): a pack's saving is worked here
-  // from the two prices the dialog prints, its own and the smallest pack's, per credit, and rounded down.
-  const starterPack = PRODUCTS[creditPacks[0]?.key];
-  const savingOf = (p) => {
-    if (!starterPack || !p || p === starterPack) return null;
-    const perCredit = (x) => Number(String(x.price).replace(/[^0-9.]/g, '')) / x.credits;
-    const pct = Math.floor((1 - perCredit(p) / perCredit(starterPack)) * 100);
-    return pct > 0 ? `${pct}% off` : null;
-  };
 
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- backdrop click-to-close; keyboard dismissal (Escape) is handled by useDialogFocusTrap.
@@ -180,7 +164,7 @@ export default function PurchaseModal({ onClose }) {
           }}>
             <span style={{ fontSize: FS.sm, color: SECOND, fontFamily: sans }}>Balance</span>
             <span style={{ fontSize: FS.xl, fontWeight: 700, color: GOLD, fontFamily: sans }}>
-              {isElevated ? '\u221E Unlimited' : `${creditBalance} credits`}
+              {isElevated ? 'Unlimited' : `${creditBalance} credits`}
             </span>
           </div>
 
@@ -212,8 +196,7 @@ export default function PurchaseModal({ onClose }) {
               textAlign: 'center', fontSize: FS.sm, color: MUTED,
               fontStyle: 'italic', padding: `${SP.md}px 0`,
             }}>
-              Payments are not available in local mode.
-              Configure Supabase + Stripe to enable purchases.
+              Payments are unavailable in local mode: Supabase and Stripe are not configured.
             </div>
           )}
 
@@ -230,7 +213,6 @@ export default function PurchaseModal({ onClose }) {
             {creditPacks.map(({ key, tier }) => {
               const p = PRODUCTS[key];
               if (!p) return null;
-              const saving = savingOf(p);
               const isBest = tier === 'best';
               const isValue = tier === 'value';
               const borderColor = isBest ? '#2a7a2a' : isValue ? GOLD : BORDER;
@@ -256,18 +238,6 @@ export default function PurchaseModal({ onClose }) {
                     position: 'relative',
                   }}
                 >
-                  {/* Discount badge */}
-                  {saving && (
-                    <div style={{
-                      position: 'absolute', top: -10, right: -4,
-                      padding: '2px 8px',
-                      background: accentColor, color: swatch.white,
-                      fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, letterSpacing: '0.02em',
-                    }}>
-                      {saving}
-                    </div>
-                  )}
-
                   <div style={{ fontSize: FS.lg, fontWeight: 700, color: INK }}>{p.credits}</div>
                   <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, textTransform: 'uppercase' }}>Credits</div>
                   <div style={{ fontSize: FS.xl, fontWeight: 700, color: accentColor }}>{p.price}</div>
@@ -306,9 +276,8 @@ export default function PurchaseModal({ onClose }) {
               />
               <span style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5 }}>
                 {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginRight: 6 }} />}
-                Save my card for automatic reloads. When your balance runs low, this card is
-                charged to bring it back to your target. Off by default. Turn it off in your
-                Account at any time.
+                Save my card for automatic reloads. When the balance runs low, this card is
+                charged to bring it back to the target. Turn it off in the Account at any time.
               </span>
             </label>
           )}
@@ -328,31 +297,6 @@ export default function PurchaseModal({ onClose }) {
           {/* Referral intent (107) — renders nothing unless the reader is
               signed in, unpaid, and never referred. */}
           <ReferralIntentField referral={referral} idPrefix="purchase-modal" />
-
-          {/* Free users: a soft upsell to the subscription (which includes a
-              monthly credit allowance) instead of repeat credit top-ups. */}
-          {authTier !== 'premium' && !isElevated && (
-            <div style={{ fontSize: FS.sm, color: SECOND, textAlign: 'center', lineHeight: 1.55 }}>
-              Buying credits often?{' '}
-              <button
-                type="button"
-                onClick={() => handlePurchase('premium')}
-                // THE HYDRATION GATE: blocked while the tier is still unknown,
-                // under its OWN label — the 'Redirecting…' swap belongs to a real
-                // in-flight checkout and would be a lie here.
-                disabled={!purchasesAreOpen || loading || !isConfigured || authLoading}
-                style={{
-                  background: 'none', border: 'none', padding: 0,
-                  color: GOLD, fontWeight: 700, cursor: loading ? 'wait' : (purchasesAreOpen ? 'pointer' : 'not-allowed'),
-                  textDecoration: 'underline', fontFamily: sans, fontSize: 'inherit',
-                }}
-              >
-                {loading === 'premium' ? 'Opening checkout…' : `Subscribe to ${getTierDisplayName('premium')}`}
-                {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
-              </button>
-              {' '}for {TIERS.cartographer.monthlyCredits} credits a month.
-            </div>
-          )}
 
           {/* Wave-D human verification (INERT until activated). Managed/invisible:
               silent for humans, so it adds no visible step; renders nothing while

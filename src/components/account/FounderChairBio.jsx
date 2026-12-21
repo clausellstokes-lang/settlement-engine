@@ -104,7 +104,7 @@ export default function FounderChairBio({ civilityGuard = HALL_CIVILITY_GUARD })
       >
         Your line in the Founders&rsquo; Hall
         <span style={{ fontSize: FS['14'], fontWeight: 400, color: MUTED, fontFamily: sans }}>
-          Optional. It appears on your chair&rsquo;s plate, under the same display consent
+          It appears on your chair&rsquo;s plate, under the same display consent
           as your name.
         </span>
         <textarea

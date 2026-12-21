@@ -9,12 +9,12 @@
  * (see clearSecondIfColliding). The answers are hashed server-side after a
  * session exists — this component never touches the network or the hash.
  *
- * Voice/a11y: a calm prose intro from the copy registry, every control labelled
+ * Voice/a11y: no intro line, every control labelled
  * (the <select> via aria-label, the answer Input via its placeholder→aria-label
  * bridge), no raw button elements, theme tokens only.
  */
 import { SECURITY_QUESTIONS } from '../../data/securityQuestions.js';
-import { SECOND, FS, SP } from '../theme.js';
+import { SP } from '../theme.js';
 import { t } from '../../copy/index.js';
 import { Input, Select } from './authUI.jsx';
 
@@ -29,10 +29,6 @@ export default function SecurityQuestionsFields({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
-      <p style={{ fontSize: FS.sm, color: SECOND, margin: 0, lineHeight: 1.5 }}>
-        {t('auth.security.prose')}
-      </p>
-
       {/* First question + its answer. */}
       <Select value={q1} onChange={setQ1} ariaLabel={t('auth.security.question1')}>
         <option value="" disabled>{t('auth.security.choosePrompt')}</option>

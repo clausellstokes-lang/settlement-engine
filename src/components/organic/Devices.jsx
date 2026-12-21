@@ -437,7 +437,7 @@ export function IndexTabs({ groups, active, tabs, activeTab, launch = [], onGrou
           onGroup ? () => onGroup(g.id) : undefined, g.label))}
       </div>
       {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- roving tabIndex lives on the child tabs (WAI-ARIA tabs pattern, as the live strips); the tablist forwards the arrow keys but is not itself a focus stop */}
-      <div data-blot-set className="lk-tabs__subs" role="tablist" aria-label="Dossier tabs" ref={subsRef}
+      <div data-blot-set className="lk-tabs__subs" role="tablist" aria-label="Dossier pages" ref={subsRef}
         onKeyDown={onTab ? onTabKeys(tabs.map((t) => t.id), activeTab, onTab, tabId) : undefined}>
         {tabs.map((t) => tab(t.id, t.id === activeTab, subClass(t), tabId(t.id), onTab ? () => onTab(t.id) : undefined,
           t.label, `${idPrefix}-panel-${t.id}`))}

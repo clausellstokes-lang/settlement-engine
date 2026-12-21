@@ -148,7 +148,7 @@ export function ThePowers({ settlement, powers, factionSupport, showCoupChip = t
   return (
     <Section title={seatListTitle(powers)} collapsible defaultOpen accent="#8b6a1a">
       <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: MUTED, marginBottom: 8, lineHeight: 1.4 }}>
-        Who holds and who contests the seat. Open a power to see the institutions behind it.
+        Who holds and who contests the seat.
       </div>
       <div style={{ border: `1px solid ${SEAM}` }}>
         {powers.map((p, i) => {

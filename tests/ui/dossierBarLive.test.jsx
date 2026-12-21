@@ -242,7 +242,7 @@ const VERB_CLASSES = new Set(['oc-m-press', 'sf-btn']);
 const ownerConstant = (name, value, tag) => constant(name, value, tag)
   || (name === 'class' && tag === 'BUTTON' && value.split(' ').every((c) => c.startsWith('lk-') || VERB_CLASSES.has(c)))
   || (name === 'aria-pressed' && tag === 'BUTTON' && /^(true|false)$/.test(value)) // the choice's pressed word
-  || (name === 'role' && value === 'group') || (name === 'aria-label' && CHOICE_WORDS.includes(value)); // its one group, named by the view shown
+  || (name === 'role' && value === 'group') || (name === 'aria-label' && value === 'Text shown'); // its one group, named "Text shown" (RE-AIMED, WORDS 2, group A row 2)
 /** A copy of a page with the elements matched taken out, in order: the words left are read from it. */
 const less = (c, sels) => { const copy = c.cloneNode(true); for (const sel of sels) copy.querySelectorAll(sel).forEach((e) => e.remove()); return copy; };
 const flat = (els) => els.flatMap((e) => wordsOf(e));
@@ -343,7 +343,7 @@ async function ownerFaults(rec, over = {}) {
   faults.push(...attributeFaults(carriedBy(live), part, ownerConstant));
   faults.push(...readFaults(lt.fields, pt.fields));
   const controls = controlsOf(part).length;
-  const want = (band ? 1 : 0) + (live.querySelector('[aria-label="Edit settlement name"]') ? 1 : 0) + (toggled ? 2 : 0);
+  const want = (band ? 1 : 0) + (live.querySelector('[aria-label="Rename settlement"]') ? 1 : 0) + (toggled ? 2 : 0);
   if (controls !== want) faults.push(`the part offers ${controls} controls, the live head ${want} of the bar's (${controlsOf(part).join(' | ')})`);
   for (const ol of part.querySelectorAll('ol')) for (const c of controlsOf(ol)) faults.push(`a step offers a control: ${c}`);
   cleanup();
@@ -519,7 +519,7 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
     fireEvent.click(verb(c, CHOICE_WORDS[1]));
     expect(f.onShow.mock.calls).toEqual([[true], [false]]);
     const group = c.querySelector('.lk-db__choice');
-    expect([group.getAttribute('role'), group.getAttribute('aria-label')]).toEqual(['group', CHOICE_WORDS[1]]); // named by the view shown
+    expect([group.getAttribute('role'), group.getAttribute('aria-label')]).toEqual(['group', 'Text shown']); // RE-AIMED (WORDS 2, group A row 2): the group is named "Text shown"
     expect([verb(c, CHOICE_WORDS[0]).getAttribute('aria-pressed'), verb(c, CHOICE_WORDS[1]).getAttribute('aria-pressed')]).toEqual(['false', 'true']);
     expect([f.onRename, f.onPaid].map((s) => s.mock.calls.length)).toEqual([0, 0]);
     cleanup();
@@ -527,7 +527,7 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
   test('A RENAME IN FLIGHT: the field the live bar opens, the same; its commit hands the same name to the same callback', async () => {
     const run = async (el, spy) => {
       const c = (await mount(el)).container;
-      fireEvent.click(c.querySelector('[aria-label="Edit settlement name"]'));
+      fireEvent.click(c.querySelector('[aria-label="Rename settlement"]'));
       const input = c.querySelector('input');
       const open = input && [input.getAttribute('type'), input.getAttribute('aria-label'), input.value];
       fireEvent.change(input, { target: { value: 'Newbridge' } });
@@ -540,7 +540,7 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
     const live = await run(<LiveOwner settlement={city} o={lf} />, lf.onRename);
     const P = await loadPart();
     const mine = await run(ownerPart(P, city, pf), pf.onRename);
-    expect(live.open).toEqual(['text', 'Edit settlement name', city.name]);
+    expect(live.open).toEqual(['text', 'Rename settlement', city.name]);
     expect(mine).toEqual(live);
     expect(mine.calls).toEqual([['Newbridge']]);
   }, 600000);
@@ -584,7 +584,7 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
         expect([cs.visibility, cs.position, cs.width, cs.overflow], `${kind}, ${state}`).toEqual(['hidden', 'absolute', '0px', 'hidden']);
         // the name still says that it can be edited: the text cursor and its spoken name; under the pointer the primitive's own
         // underline (its colour is the primitive's, not the look's: named for the owner)
-        expect([trigger.style.cursor, trigger.getAttribute('aria-label')], `${kind}, ${state}`).toEqual(['text', 'Edit settlement name']);
+        expect([trigger.style.cursor, trigger.getAttribute('aria-label')], `${kind}, ${state}`).toEqual(['text', 'Rename settlement']);
         if (state === 'under the pointer') expect(trigger.style.borderBottomColor, kind).not.toBe('transparent');
         // under the keyboard's focus the browser's ring, as everywhere in the app: no rule of the part's sheet takes it away (E-83)
         // (the trigger's outline read with the part's sheet laid and again without it: the sheet changes none of it)
@@ -612,7 +612,7 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
     expect(shown(mine)).toBe(visitor.textContent);
     expect(mine.className).toBe(visitor.className); // the same rule draws both
     const trigger = mine.querySelector('[role="button"]');
-    expect(trigger.getAttribute('aria-label')).toBe('Edit settlement name');
+    expect(trigger.getAttribute('aria-label')).toBe('Rename settlement');
     // the type is the name's own: the primitive's trigger declares none of its own
     // anchored: the line above proves trigger is the name's edit control
     expect(trigger.getAttribute('style')).not.toMatch(/(^|;\s*)(font[\w-]*|color|line-height|letter-spacing|text-transform|text-decoration[\w-]*)\s*:/);

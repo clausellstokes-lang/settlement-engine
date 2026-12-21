@@ -940,7 +940,7 @@ describe('Campaign Context surface copy (NotesTab)', () => {
   });
 
   it('the surface is named Campaign Context, not AI Notes', () => {
-    expect(src).toMatch(/Campaign Context/);
+    expect(src).toMatch(/>Campaign context</); // RE-AIMED (WORDS 2, group A row 101)
     expect(src).not.toMatch(/AI Notes/);
   });
 

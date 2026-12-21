@@ -42,7 +42,7 @@ describe('the page after checkout titles itself by its state (P6)', () => {
     window.history.replaceState(null, '', '/checkout/success?session_id=cs_test&dt=tok');
     render(<AsApp />);
     const heading = screen.getByRole('heading', { level: 1 }).textContent;
-    expect(heading).toBe('Confirming your purchase');
+    expect(heading).toBe('Confirming your purchase…');
     expect(document.title).toBe(`${heading} · SettlementForge`);
   });
 });

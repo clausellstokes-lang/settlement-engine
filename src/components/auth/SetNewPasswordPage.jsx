@@ -171,7 +171,7 @@ export default function SetNewPasswordPage() {
           />
           <p className="sg-actions">
             <Button variant="primary" size="lg" onClick={handleSubmit} disabled={loading}>
-              {loading ? t('auth.button.working') : t('auth.setNew.submit')}
+              {loading ? t('auth.button.settingPassword') : t('auth.setNew.submit')}
             </Button>
           </p>
         </div>

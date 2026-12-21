@@ -61,7 +61,7 @@ describe('ExportDraftButton — export-ladder gate', () => {
     useStore.__set({ isElevated: () => false, canExport: () => false });
     const { container } = render(<ExportDraftButton />);
     expect(container.textContent).toBe('');
-    expect(screen.queryByText('Export PDF')).toBeNull();
+    expect(screen.queryByText('Export dossier')).toBeNull();
   });
 
   it('renders nothing when there is no settlement', () => {
@@ -70,16 +70,16 @@ describe('ExportDraftButton — export-ladder gate', () => {
     expect(container.textContent).toBe('');
   });
 
-  it('renders Export PDF for an export-capable tier', () => {
+  it('renders Export dossier for an export-capable tier', () => {
     useStore.__set({ canExport: () => true });
     render(<ExportDraftButton />);
-    expect(screen.getByText('Export PDF')).toBeTruthy();
+    expect(screen.getByText('Export dossier')).toBeTruthy();
   });
 
-  it('renders Export PDF for an elevated role', () => {
+  it('renders Export dossier for an elevated role', () => {
     useStore.__set({ isElevated: () => true, canExport: () => false });
     render(<ExportDraftButton />);
-    expect(screen.getByText('Export PDF')).toBeTruthy();
+    expect(screen.getByText('Export dossier')).toBeTruthy();
   });
 });
 
@@ -92,7 +92,7 @@ describe('R3-5 (e): the draft\'s export plans its quotes with the DM\'s rites in
     useStore.__set({ isElevated: () => true, canExport: () => true, customContent: { traditions: CUSTOM }, phase: 'draft',
       aiSettlement: null, aiDailyLife: null, systemState: null, eventLog: [], markExported: vi.fn() });
     render(<ExportDraftButton />);
-    fireEvent.click(screen.getByText('Export PDF'));
+    fireEvent.click(screen.getByText('Export dossier'));
     fireEvent.click(await screen.findByTestId('mock-export-trigger'));
     await waitFor(() => expect(generateSettlementPDF).toHaveBeenCalledTimes(1));
     const [settlementArg, options] = generateSettlementPDF.mock.calls[0];

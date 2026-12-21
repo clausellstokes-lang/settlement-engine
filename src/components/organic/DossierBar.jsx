@@ -77,7 +77,7 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
   const name = nameEditable ? (
     <EditableInline
       value={settlement.name || ''}
-      ariaLabel="Edit settlement name"
+      ariaLabel="Rename settlement"
       trackEvent={EVENTS.EDIT_PENDING_QUEUED}
       provenance={{ kind: 'rename-settlement', entityId: saveId || 'unsaved' }}
       onCommit={commitRename}
@@ -113,7 +113,7 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
             {named && <div className="lk-db__name">{name}</div>}
             {named && seal}
             {choice && (
-              <span className="lk-db__choice" role="group" aria-label={t(`state.badges.${showing}`)}>
+              <span className="lk-db__choice" role="group" aria-label="Text shown">
                 {['narrated', 'raw'].map((v) => (
                   <Verb key={v} onAction={() => setShowNarrative?.(v === 'narrated')} pressed={v === showing} disabled={regenerating}>{t(`state.badges.${v}`)}</Verb>
                 ))}
@@ -135,10 +135,10 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
           {dot(stressObj && (seen.pop || route || seen.threat || (visit && visit.facts?.length > 0)))}
           {stressObj && (visit ? <span>{sheetWord(stressObj.label)}</span> : <ClerksWord>{stressObj.label}</ClerksWord>)}
           {/* the narrative's state where it stands; "Raw" is printed no more (the owner's word: "Remove the raw in the black") */}
-          {band && !choice && narrated && <span title="Narrative added">{t('state.badges.narrated')}</span>}
+          {band && !choice && narrated && <span>{t('state.badges.narrated')}</span>}
           {band && chip}
           {band && editedCount > 0 && (
-            <span title="This dossier contains hand-edited prose. Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written.">{`Edited · ${editedCount}`}</span>
+            <span title="Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written.">{`${editedCount} hand edit${editedCount === 1 ? '' : 's'}`}</span>
           )}
         </div>
       </div>

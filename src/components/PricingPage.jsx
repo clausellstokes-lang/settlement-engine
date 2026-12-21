@@ -270,7 +270,6 @@ export default function PricingPage({ onNavigate }) {
         {checkoutError && (
           // One state, one way onward: the failure in the notice, its retry beneath (P10).
           <div className="sg-notice" role="alert">
-            <p className="sg-label">Checkout</p>
             <p>{checkoutError}</p>
             {lastAttempt && (
               <p className="sg-actions">
@@ -353,7 +352,7 @@ export default function PricingPage({ onNavigate }) {
           <p className="pr-terms">{tp('band3.packs.note')}</p>
           {!isConfigured && (
             <div className="sg-notice pr-after">
-              <p>Payments are not available in local mode. Configure Supabase + Stripe to enable purchases.</p>
+              <p>Payments are unavailable in local mode: Supabase and Stripe are not configured.</p>
             </div>
           )}
         </section>

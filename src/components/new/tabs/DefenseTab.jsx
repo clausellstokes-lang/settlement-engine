@@ -404,7 +404,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
       {/* ── THREAT ASSESSMENT ────────────────────────────────────────────── */}
       <section className="lk-block lk-defense-threat">
         <SectionHead id="defense-threat">Threat Assessment</SectionHead>
-        <div className="lk-defense-caption">{`Each bar shows how ready the settlement is for that threat, as judged at the first survey${doorClosed(DOOR.REALM) ? '' : '; Disasters & Famine is re-judged as your campaign goes on'}. A longer bar is safer.`}</div>
+        <div className="lk-defense-caption">{`How ready the settlement is for each threat, as judged at the first survey${doorClosed(DOOR.REALM) ? '' : '; Disasters & Famine is re-judged as your campaign goes on'}.`}</div>
         {/* ⛔ NO SENTENCE STACK ABOVE THE BARS (owner finding 3, 2026-09-18). DS-DEF-2's five
             readiness sentences used to print here as five paragraphs, one per row, ABOVE the
             rows they describe — so a reader had to pair sentence to bar by counting, and all

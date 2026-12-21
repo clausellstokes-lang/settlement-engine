@@ -106,9 +106,9 @@ const CONTROLS = {
     render(<NextActionRail settlement={SETTLEMENT} save={{ id: 's1' }} handlers={{ onExport }} canEdit />);
     return { control: screen.getByRole('button', { name: /^Export dossier/ }), label: 'Export dossier', fired: () => onExport.mock.calls.length };
   },
-  'ExportDraftButton :: Export PDF': () => {
+  'ExportDraftButton :: Export dossier': () => {
     render(<ExportDraftButton />);
-    return { control: screen.getByRole('button', { name: /^Export PDF/ }), label: 'Export PDF', fired: () => sheetOpened.count };
+    return { control: screen.getByRole('button', { name: /^Export dossier/ }), label: 'Export dossier', fired: () => sheetOpened.count };
   },
 };
 

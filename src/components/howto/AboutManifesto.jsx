@@ -126,10 +126,6 @@ export default function AboutManifesto() {
           settlement.
         </p>
         <p>
-          The settlement meets every condition you set at once, so it holds together when players
-          push on it.
-        </p>
-        <p>
           When a settlement lacks what a player looks for, the gap is part of the settlement. A frontier
           settlement has no one to lift a curse, because no institution there provides one. So the
           party asks who knows someone who does, how far they must travel, and what that help would
@@ -160,23 +156,23 @@ export default function AboutManifesto() {
           <UnderDevelopmentMark doors={DOOR.CUSTOM_CONTENT} />
         </p>
         <p>
-          It is also somewhere to go. A city here is quarter after quarter of working institutions: the
+          It is also somewhere to go. A city here is full of working institutions: the
           mill, the forge, the church, the watch, each with a named person who wants something. Ask
           where the smith&rsquo;s iron comes from, or who holds power and who opposes them, and there
           is an answer. Whichever way your players push, something is already there, so you can say
           yes without checking your notes.
         </p>
         <p>
-          Hand them the settlement itself. A private link opens the players&rsquo; page: the
-          settlement as a visitor knows it, its trade, its services, who governs, the faces worth
-          knowing. Your secrets are left out, and so is anything you choose to hide. The link stays
-          the same for the life of the settlement.
+          Hand your players the settlement. A private link opens their page: the settlement as a
+          visitor knows it, with its trade, its services, who governs and the faces worth knowing.
+          Your secrets are left out, and so is anything you hide. The link stays the same until you
+          make a new one.
         </p>
       </Band>
 
       {/* ── BAND 4 · THE MECHANISM (tick diagram BEFORE the text) ──────────── */}
       <Band id={anchorFor('mechanism')} title="How a settlement is forged">
-        <Plate caption="Your conditions and what came before go in; the same start always forges the same settlement.">
+        <Plate caption="Your conditions and what came before go in; the same start forges the same settlement.">
           <TickDiagram />
         </Plate>
         {/* Drawn only while the Compendium draws its Operations section (lib/compendiumOperationsGate.js; CURES AFTER 16, (32b),
@@ -210,7 +206,7 @@ export default function AboutManifesto() {
           the same settlement shows a viability warning. The dossier shows which supply chains are real
           and which are propped up by magic or trade.
         </Mechanism>
-        <Mechanism title="Prosperity is earned, not set">
+        <Mechanism title="Prosperity is earned">
           It comes from exports and their value, the number of income sources, trade access, how
           complete the supply chains are, safety, and the stresses in play. A comfortable settlement
           can rest on a fragile base. The dossier names which of these hold its prosperity up and which
@@ -256,13 +252,10 @@ export default function AboutManifesto() {
       <Band id={anchorFor('ai')} title="Where the AI fits">
         {/* The strict pass, unit H, rows 41 to 43, ruled by the chair. */}
         <p>
-          AI writes the narration. You can remove it at any time.
+          AI writes the narration from the settlement&rsquo;s dossier. You can remove it at any time.
         </p>
         <p>
           The Surveyor answers from the settlement&rsquo;s own facts.
-        </p>
-        <p>
-          The AI writes from the settlement&rsquo;s own dossier.
         </p>
       </Band>
 
@@ -271,8 +264,7 @@ export default function AboutManifesto() {
         <p>
           SettlementForge is built to be checked. The{' '}
           <A href="/compendium">Compendium</A> lists what a settlement is forged from. If a fact
-          in a settlement has no cause you can follow, send what you were looking at through Feedback
-          &amp; support, or <A href={supportMailto('A fact with no cause')}>email support</A>. The terms
+          in a settlement has no cause you can follow, send what you were looking at through Support, or <A href={supportMailto('A fact with no cause')}>email support</A>. The terms
           of a purchase are on the <A href="/pricing">pricing page</A>.
         </p>
         <ForgeExactDemo />

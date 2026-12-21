@@ -58,9 +58,9 @@ async function walk(page, fn) {
   for (const sec of sections) {
     await page.getByRole('tablist', { name: 'Dossier sections' }).getByRole('tab', { name: sec, exact: true }).click();
     await page.waitForTimeout(250);
-    const tabs = await page.getByRole('tablist', { name: 'Dossier tabs' }).getByRole('tab').allTextContents().catch(() => []);
+    const tabs = await page.getByRole('tablist', { name: 'Dossier pages' }).getByRole('tab').allTextContents().catch(() => []);
     for (const tab of (tabs.length ? tabs : [null])) {
-      if (tab) await page.getByRole('tablist', { name: 'Dossier tabs' }).getByRole('tab', { name: tab, exact: true }).click();
+      if (tab) await page.getByRole('tablist', { name: 'Dossier pages' }).getByRole('tab', { name: tab, exact: true }).click();
       await page.waitForTimeout(300);
       await page.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; });
       await page.waitForTimeout(120);
@@ -121,7 +121,7 @@ test.describe('at a phone\'s width a saved town is read and not changed', () => 
         for (const n of await changing(page, snap)) {
           if (/^data-town-add=/.test(n)) seen.plus += 1;
           else if (/'s secret$/.test(n)) seen.secret += 1;
-          else if (n === 'Edit settlement name') seen.rename += 1;
+          else if (n === 'Rename settlement') seen.rename += 1;
           else if (/^(Hide|Show) /.test(n)) seen.eye += 1;
           else if (/^Edit /.test(n)) seen.quill += 1;
         }
@@ -148,7 +148,7 @@ test.describe('at a phone\'s width a fresh town is not rolled again', () => {
       await expect(page.getByRole('button', { name: /Saved to Library/ }).first()).toBeAttached({ timeout: 15_000 });
       const drawn = async (sec, tab, name) => {
         await page.getByRole('tablist', { name: 'Dossier sections' }).getByRole('tab', { name: sec, exact: true }).click();
-        await page.getByRole('tablist', { name: 'Dossier tabs' }).getByRole('tab', { name: tab, exact: true }).click();
+        await page.getByRole('tablist', { name: 'Dossier pages' }).getByRole('tab', { name: tab, exact: true }).click();
         await page.waitForTimeout(300);
         await page.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; });
         return page.getByRole('button', { name, exact: true }).count();

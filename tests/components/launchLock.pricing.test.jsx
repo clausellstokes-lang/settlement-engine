@@ -252,12 +252,13 @@ describe('launch lock: PurchaseModal', () => {
     expect(within(label).getByText(AVAILABLE_AT_LAUNCH)).toBeTruthy();
   });
 
-  test('the upgrade-to-Cartographer upsell is disabled and wears the pill', () => {
+  // Re-aimed by the words pass of 2026-12-21 (group A): the upsell was cut from the dialog, so no subscription can be
+  // started from it before launch or after.
+  test('the dialog draws no upgrade-to-Cartographer upsell', () => {
     render(<PurchaseModal onClose={() => {}} />);
-    const upsell = screen.getByRole('button', { name: /subscribe to/i });
-    expect(upsell.disabled, 'a subscription can still be started from the modal before launch').toBe(true);
-    expect(within(upsell).getByText(AVAILABLE_AT_LAUNCH)).toBeTruthy();
-    fireEvent.click(upsell);
+    // anchored: the dialog drew its credit packs, so the absence below is not read on an empty page.
+    expect(screen.getAllByRole('button', { name: /^Buy \d+ credits/i }).length).toBeGreaterThan(0);
+    expect(screen.queryByRole('button', { name: /subscribe to/i }), 'a subscription can still be started from the modal').toBeNull();
     expect(mocks.startCheckout).toHaveBeenCalledTimes(0);
   });
 });

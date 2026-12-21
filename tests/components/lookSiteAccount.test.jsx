@@ -70,9 +70,9 @@ describe('the consent switches stand square and keep what they do', () => {
       expect(sw.getAttribute('aria-label')).toBeTruthy();
       expect(['true', 'false']).toContain(sw.getAttribute('aria-checked'));
     }
-    const research = screen.getByRole('switch', { name: 'Generator research' });
+    const research = screen.getByRole('switch', { name: 'Forge research' });
     const before = research.getAttribute('aria-checked');
     fireEvent.click(research);
-    expect(screen.getByRole('switch', { name: 'Generator research' }).getAttribute('aria-checked')).not.toBe(before);
+    expect(screen.getByRole('switch', { name: 'Forge research' }).getAttribute('aria-checked')).not.toBe(before);
   });
 });

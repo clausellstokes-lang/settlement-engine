@@ -108,11 +108,11 @@ describe('closed: the Realm is offered nowhere as a next step', () => {
   test('rows 2, 3: the rail offers neither Realm step; the next rung is primary by its own order', () => {
     const { container } = render(<NextActionRail settlement={{}} save={{ id: 's1' }} handlers={railHandlers()} simulated={false} canEdit />);
     expect(labels().some((l) => l.includes(SEND))).toBe(false);
-    expect(container.textContent).toContain('Apply your first event');
+    expect(container.textContent).toContain('Apply an event');
     cleanup();
     render(<NextActionRail settlement={{}} save={{ id: 's1' }} handlers={railHandlers()} simulated canEdit />);
     expect(labels().some((l) => l.includes(OPEN))).toBe(false);
-    expect(labels().some((l) => l.includes('Apply your first event'))).toBe(true);
+    expect(labels().some((l) => l.includes('Apply an event'))).toBe(true);
   });
 
   test("rows 2, 3: the rail's handlers carry no way into the Realm", () => {
@@ -182,11 +182,11 @@ describe('opened by the helper: each returns as before', () => {
     render(<NextActionRail settlement={{}} save={{ id: 's1' }} handlers={h} simulated={false} canEdit />);
     const send = [...document.querySelectorAll('button')].find((b) => b.textContent.includes(SEND));
     expect(send).toBeTruthy();
-    expect(labels().some((l) => l.includes('Apply your first event'))).toBe(false);
+    expect(labels().some((l) => l.includes('Apply an event'))).toBe(false);
     cleanup();
     render(<NextActionRail settlement={{}} save={{ id: 's1' }} handlers={h} simulated canEdit />);
     expect(labels().some((l) => l.includes(OPEN))).toBe(true);
-    expect(labels().some((l) => l.includes('Apply your first event'))).toBe(true);
+    expect(labels().some((l) => l.includes('Apply an event'))).toBe(true);
   });
 
   test("rows 2, 3: the rail's handlers lead into the Realm", () => {

@@ -108,7 +108,7 @@ export const PLOT_HOOK_SOURCE_PAGES = Object.freeze([
   Object.freeze({ id: 'history', label: 'History' }),
   Object.freeze({ id: 'traditions', label: 'Traditions' }),
   Object.freeze({ id: 'viability', label: 'Outlook' }),
-  Object.freeze({ id: 'defense', label: 'Defense' }),
+  Object.freeze({ id: 'defense', label: 'Defence' }),
 ]);
 
 /** @type {Readonly<Record<string, string>>} */

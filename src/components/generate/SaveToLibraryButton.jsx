@@ -154,7 +154,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
             * and the fallback is the product's own word rather than a guessed rung. */}
           {/* IN THE BOX the line reads as the signed-in save reads (the owner's words of 2026-12-15, X-4 point 2 (c)); the house
             * button, where any other host draws it, keeps the door's own words. */}
-          {saving ? 'Preparing your save…' : Control === Button
+          {saving ? 'Preparing to save…' : Control === Button
             ? t('save.signupButton', { tierNoun: tierNounFor(settlement?.tier) || 'settlement' })
             : 'Save to Library'}
         </Control>
@@ -176,7 +176,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
         disabled={saving || saved || (activeSaveId != null && Control !== Button)}
         quiet={Control !== Button && !saving && (saved || activeSaveId != null) ? true : undefined}
       >
-        {saved || (activeSaveId != null && Control !== Button && !saving) ? 'Saved to Library' : saving ? 'Saving...' : 'Save to Library'}
+        {saved || (activeSaveId != null && Control !== Button && !saving) ? 'Saved to Library' : saving ? 'Saving…' : 'Save to Library'}
       </Control>
       {saveError && (
         <div role="alert" style={{ color: swatch.danger, fontSize: FS.sm, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>

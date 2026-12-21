@@ -25,7 +25,8 @@ const BAR_GROUND = `linear-gradient(to right, ${INK}, ${INK_DEEP})`;
 // THE LOOK'S TOKENS FOR THE NAME AND ITS LINE (the page's eager variables, styles/organicVars.css): the reading and label sizes,
 // the bar's gold and its quiet ink (the mock's `--lk-bar-gold` and `--lk-bar-quiet` carry the same two tones).
 const LOOK_READING = 'var(--oc-type-body)';
-const LOOK_LABEL = 'var(--oc-type-uiS)';
+// CENSUS 3, the floors (row i-20): the line at 14 px on a phone too; from 640 the token is 14 already, so no wider width moves.
+const LOOK_LABEL = 'max(var(--oc-type-uiS), 0.875rem)';
 const LOOK_BAR_GOLD = 'var(--oc-field-entry)';
 const LOOK_BAR_QUIET = 'var(--oc-field-secondary)';
 
@@ -108,7 +109,7 @@ export function WizardOutputToolbar({
             fontSize: LOOK_READING, fontWeight: 700, fontFamily: serif_, lineHeight: 1.2, minWidth: 0,
             color: LOOK_BAR_GOLD, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
           }}>
-            {settlement.name || 'Untitled Settlement'}
+            {settlement.name || 'Untitled settlement'}
           </div>
           <span data-draft-seal="" aria-hidden="true" style={{ display: 'inline-flex', flex: 'none', lineHeight: 0 }}
             dangerouslySetInnerHTML={{ __html: emblem(settlement.name || 'settlement', { mode: 'field', size: 38 }) }} />

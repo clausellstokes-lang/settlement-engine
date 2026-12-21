@@ -65,6 +65,6 @@ describe('a full library is said as a full library', () => {
     mocks.state.savedSettlements = [row(1)];
     mocks.save.mockRejectedValueOnce(new Error('network down'));
     press();
-    expect((await screen.findByRole('alert')).textContent).toBe('Couldn’t save. Your work is still on screen. Try once more.');
+    expect((await screen.findByRole('alert')).textContent).toBe('Not saved. Your work is still on screen. Try again.'); // RE-AIMED (WORDS 2, group A row 36)
   });
 });

@@ -112,11 +112,11 @@ test.describe('A READER CAN WHEEL DOWN A SETTLEMENT\'S PAGE', () => {
     await page.goto(`/settlements/${encodeURIComponent(id)}`);
     await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });
     await openTab(page, 'systems', 'institutions');
-    const row = page.locator('[role="tablist"][aria-label="Dossier tabs"]');
+    const row = page.locator('[role="tablist"][aria-label="Dossier pages"]');
     const last = row.locator('[role="tab"]').last();
     const lastId = await last.getAttribute('id');
     const inRow = (tabId) => page.evaluate((tid) => {
-      const r = document.querySelector('[role="tablist"][aria-label="Dossier tabs"]').getBoundingClientRect();
+      const r = document.querySelector('[role="tablist"][aria-label="Dossier pages"]').getBoundingClientRect();
       const t = document.getElementById(tid).getBoundingClientRect();
       return t.left >= r.left - 1 && t.right <= r.right + 1;
     }, tabId);
@@ -146,7 +146,7 @@ async function walkEveryTab(page, face) {
   const finds = [];
   for (const gid of groupIds) {
     await page.locator(`#${gid}`).click();
-    const tabIds = await page.locator('[role="tablist"][aria-label="Dossier tabs"] [role="tab"]').evaluateAll((els) => els.map((e) => e.id));
+    const tabIds = await page.locator('[role="tablist"][aria-label="Dossier pages"] [role="tab"]').evaluateAll((els) => els.map((e) => e.id));
     for (const tid of tabIds) {
       await page.locator(`#${tid}`).click();
       await expect(page.locator(`#${tid}`)).toHaveAttribute('aria-selected', 'true');

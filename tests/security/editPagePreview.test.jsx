@@ -106,7 +106,7 @@ describe('(a) nothing of the maker\'s own save in the document while the preview
 
 /** THE CENSUS: what each control of the preview is, or null where it is none of the kinds a reader's page offers to read. */
 function kindOf(el) {
-  if (el.matches('[role="tab"]')) return el.closest('[role="tablist"]')?.getAttribute('aria-label') === 'Dossier tabs' ? 'sub tab' : 'tab';
+  if (el.matches('[role="tab"]')) return el.closest('[role="tablist"]')?.getAttribute('aria-label') === 'Dossier pages' ? 'sub tab' : 'tab';
   if ((el.textContent || '').trim() === EXIT_PREVIEW && el.matches('button.lk-act__press')) return 'exit';
   if (el.matches('summary.lk-secfold__summary') && el.closest('aside.lk-dr, .lk-dr-row') && /^(Actions|Jump to)$/.test((el.textContent || '').trim())) return 'bookmark fold';
   if ((el.closest('.lk-sl-list') && el.matches('a[href^="#"], button')) || (el.closest('.lk-sl-jump') && el.matches('select'))) return 'section link';

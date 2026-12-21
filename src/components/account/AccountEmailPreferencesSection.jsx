@@ -162,7 +162,7 @@ export default function AccountEmailPreferencesSection() {
         )}
 
         {visiblePrefs === null && !visibleError ? (
-          <div style={{ fontSize: FS['14'], color: BODY }}>Loading…</div>
+          <div style={{ fontSize: FS['14'], color: BODY }}>Loading email preferences…</div>
         ) : visiblePrefs ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
             {EMAIL_CATEGORIES.map(cat => (
