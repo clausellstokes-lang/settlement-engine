@@ -3,7 +3,7 @@
  *
  * A quiet thank-you to the first hundred people to sign in to SettlementForge. It renders
  * ONLY the server's roll (migration 230, first_hundred_roll, read through
- * src/lib/firstHundredRoll.js): the holders who chose to be shown, by their public name and
+ * src/lib/firstHundredRoll.js): every active holder with a public name (MAKERS 1, (Q): no switch), by their public name and
  * image, in order of joining, and the count of places held (HUNDRED 1, the owner's order of
  * 2026-12-21). With no one shown it shows the "still being written" state, where the
  * invitation is the content; if the read fails it says so and draws neither roll nor count.
@@ -130,8 +130,7 @@ export default function FirstHundredPage({ onNavigate }) {
         <hr className="sg-rule" />
         <div className="sg-prose">
           <p>
-            Names and images appear only when a member chooses to be shown, by their public name,
-            never by their account.{roll && <> Places remaining: {remaining}.</>}
+            Members appear by their public name and picture, never by their account.{roll && <> Places remaining: {remaining}.</>}
           </p>
         </div>
       </div>

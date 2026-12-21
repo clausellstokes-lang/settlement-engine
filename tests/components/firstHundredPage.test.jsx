@@ -109,7 +109,8 @@ describe('the First Hundred page, from the server\'s roll', () => {
 
   test('the count of places remaining is the server\'s', async () => {
     const { container } = await renderPage();
-    expect(container.textContent).toContain('Names and images appear only when a member chooses to be shown, by their public name, never by their account. Places remaining: 96.');
+    // RE-AIMED (MAKERS 1, (Q), the chair's word: the closing line's sentence, the owner's no-switch roll)
+    expect(container.textContent).toContain('Members appear by their public name and picture, never by their account. Places remaining: 96.');
   });
 
   test('a failed read: neither the roll nor the count, and the page says the roll did not load', async () => {
