@@ -1175,12 +1175,12 @@ describe('THE PHONE FLOORS — every dossier view', () => {
       + `moved token in the commit message.\n`,
     ).toEqual(DESKTOP_BASELINE);
 
-    // The floors are a PHONE rule, so the desktop walk must still be finding the
-    // dossier's own smaller steps. Derived from the pin above rather than asserted
+    // THE DESK FLOOR OF 14 (CURES LOOK 1 (12)): the desk now renders no line below 14px either. RE-AIMED (FIX 3, SEAT-FIX-3
+    // (b)(4)): "sub14 above 0" -> "sub14 equal to 0", the stronger anchor. Derived from the pin above rather than asserted
     // loosely, so the two can never disagree about the same run.
     const sub14 = Object.values(perView).reduce((n, v) => n + v.sub14, 0);
-    expect(sub14, 'desktop renders NO line below 14px — the floors have stopped being a phone rule')
-      .toBeGreaterThan(0);
+    expect(sub14, 'the desk renders a line below 14px: the desk floor of 14 (CURES LOOK 1 (12)) is broken')
+      .toBe(0);
   }, 240_000);
 
   // ADDED (FIX 2, the chair's answer (b)): THE SHARED PAGE, `readOnly` with no save, at phone width, on its own floor of views.
