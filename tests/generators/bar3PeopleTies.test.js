@@ -47,7 +47,11 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
 /** KEEP: [town, a true line that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([
   ['r2r-hamlet-42', "Ai Li has asked Rong Liu for a vote against the head shepherd's own interests."], // the voter is seated; NAMES-1 (CN2): the role
-  ['r2r-hamlet-26', 'Anastasia Borisov and Egor Petrov sit on opposite sides of most questions and vote together'], // one power in common
+  // RE-PICKED BY THE PREMISE (TIES 2, the chair's ruling of 06:13 UTC on 2026-12-21 under the owner's order of that day: the
+  // tie roll's two forced tests lean, they no longer force): r2r-hamlet-26's tie is rolled another kind. r2r-hamlet-69 is the
+  // lowest r2r-hamlet of 200 that prints the vote line (was r2r-hamlet-26, Anastasia Borisov and Egor Petrov). The claim is
+  // the same: the pair holds one power in common, so the vote line stands.
+  ['r2r-hamlet-69', 'Sempronia Caesar and Cassia Severus sit on opposite sides of most questions and vote together'], // one power in common
   ['r2r-hamlet-5', 'Panteleimon Akropolites voted against Dionysios Chomatenos on a small matter last week.'], // one power in common
   // RE-PICKED BY THE PREMISE (the flip, 2026-11-23, CLOSE-5 F-SEAT, CLOSE-5's ruling: a PREMISE): r2r-town-14's mentor tie
   // draws its pool's #5 lit, so no trade line stands there; r2r-town-34 is the lowest r2r-town of 200 lit holding the case by
@@ -55,7 +59,10 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // shared: `npcData.js :: pairTradeKnown`, `pairSharesTrade`), never the line's words (was r2r-town-14, Hassan al-Basri and Badr ibn Khaldun)
   // RE-KEYED BY THE WRITTEN ORDER (PDF-CURE AR-24, 3079fdeecc): the same tie and the same trade line, written elder first
   // (Hildegard Goldstein, late forties, taught Norbert Meyer, mid-twenties; was "Norbert Meyer took Hildegard Goldstein …")
-  ['r2r-town-34', 'Hildegard Goldstein took Norbert Meyer in as an apprentice and taught them the trade'], // the pair shares a trade
+  // RE-PICKED BY THE PREMISE (TIES 2, the same ruling): r2r-town-34's tie is rolled another kind. r2r-town-2 is the lowest
+  // r2r-town of 200 that prints the trade line, a mentor tie at the same index written elder first (Xenodoche Lekapenos, early
+  // fifties, and Akakisa Argyros, mid-twenties; was r2r-town-34, Hildegard Goldstein and Norbert Meyer)
+  ['r2r-town-2', 'Xenodoche Lekapenos took Akakisa Argyros in as an apprentice and taught them the trade'], // the pair shares a trade
 ]);
 
 /** @type {Record<string, string>} */
