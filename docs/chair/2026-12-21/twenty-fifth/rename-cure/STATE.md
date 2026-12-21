@@ -42,12 +42,17 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 | --- | --- | --- |
 | N2 | 1 | 11409670:  a write of the town made earlier on this device that waits to land still lands after a Save that fails. Case: tests/store/townEditSaveKeepsEarlier (2, red first, the real outbox). The three live pages' 16 named files: 62 cases green |
 | N3 | 2 | a5265c71, re-aim d351a621: a Save whose record the server holds is told as saved, on the three live pages and the powers page alike; one it does not hold is not; a row that holds the record this device wrote is not called changed somewhere else. Cases: tests/store/townEditSaveLanded (3, red first; a server double that stamps the record), tests/ui/townPowersSaveFails (its double now stamps the record, by the chair's ruling; one case added, red first). 25 named files, 118 cases green, the old lost-answer case aside, then re-aimed: 5 of 5 green |
-| N4 | 3 | not begun |
-| N1 | 4 | not begun |
+| N4 | 3 | BLOCKED on a ruling (below, QUESTIONS); N1 and N5 worked meanwhile |
+| N1 | 4 | the commit that carries this row: a carried hide is closed at every id its card has after the rename, where cards meet under one true id. Case: tests/ui/renameHidesMeetingCards (2, red first; a plant reds it again, taken out). 17 named files (104 cases) and the two chain cases (6, one worker) green |
 | N5 | 5 | not begun |
 | S2 | 6 | not begun |
 | S1 | 7 | not begun |
 | S4, second part | 8 | not begun (the page's side only) |
+
+## QUESTIONS, BY LABEL
+
+- N4: its cure needs a sentence of its own, and the order gives no words. PROPOSED (code hides_owed): "Saved. A hidden
+  power is not yet hidden under its new name. Press Save to finish." Sent to the chair; N4 is built whole on the answer
 
 ## NOT THIS LANE'S (they wait on a database file)
 
@@ -61,6 +66,7 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
   failed write stayed in the library's row and in the outbox; new, it is laid back and withdrawn
 - S2 adds to the store: outbox.js :: withdraw, campaignSliceShared.js :: withdrawSaveUpdate and saveWriteWaiting (first
   paint files; the byte ratchet was not run here)
+- N1 adds src/domain/display/unseenCaptureIds.js :: servedCardIdSetsOf (servedCardIdsOf unchanged)
 - N3: the shared Save reads the saved row once after a failed write (src/store/townEditSession.js); old, told not saved;
   new, told saved where the row holds the record
 - N2 adds to the store: campaignSliceShared.js :: waitingSaveUpdate, and withdrawSaveUpdate takes the earlier write to

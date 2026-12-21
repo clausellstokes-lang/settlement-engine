@@ -9,7 +9,7 @@
  *     under another record too) matched by position (a rename renames in place); a card counts as moved where its true id OR the id it is drawn under for visitors changes,
  *     so a card's hide follows the card through every rename, under every name the card is shown by; over EVERY rename step of the working copy, each with its own town before and after.
  *   - A CARD HIDE at a moved key's old id is carried: the card's address is closed through the eye's one door at every id the card has
- *     after the step (its true id, and the id it is drawn under for visitors); a hide carried by one rename step stays carried
+ *     after the step (its true id, and every id the cards of that true id are drawn under for visitors); a hide carried by one rename step stays carried
  *     through every later step, and the addresses asked closed are the ones the carried cards have in the town the Save writes: an
  *     address a hide stood at only between two steps is closed nowhere. The hide at the old address is not taken away here.
  *   - REFUSED: a step that leaves a list of cards with another length, or a card with no id on either side (it cannot be read whole);
@@ -18,11 +18,11 @@
  */
 import { CARD_KINDS, parseVeilAddress, readShareVeil } from '../../domain/display/galleryVeil.js';
 import { nameOf } from '../../domain/rulingPower.js';
-import { servedCardIdsOf } from '../../domain/display/unseenCaptureIds.js';
+import { servedCardIdSetsOf } from '../../domain/display/unseenCaptureIds.js';
 
 export const RENAME_STEP = 'rename-powers';
 
-/** @typedef {{ kind: string, oldId: string, newId: string, oldDrawn: string, newDrawn: string }} Move */
+/** @typedef {{ kind: string, oldId: string, newId: string, oldDrawn: string[], newDrawn: string[] }} Move */
 /** @typedef {{ address: string, type: 'card' | 'field', kind: string, id: string, hidden: boolean }} Writing */
 
 /** Every record of a list, by its path in the raw record. @param {unknown} root @param {readonly string[]} path @returns {any[]} */
@@ -60,9 +60,12 @@ export function stepMoves(before, after) {
   let whole = true;
   /** @type {Map<string, Set<string>>} */
   const ids = new Map();
-  // the ids each card is drawn under for visitors, where they are not its true ids (THE ONE RULE's own pairs; unit 7 (b))
-  const drawnBefore = servedCardIdsOf(before);
-  const drawnAfter = servedCardIdsOf(after);
+  // the ids each card is drawn under for visitors, where they are not its true ids (THE ONE RULE's own pairs; unit 7 (b)): every id
+  // the cards of one true id are drawn under, so that cards which meet under one true id are each named (N1)
+  const drawnBefore = servedCardIdSetsOf(before);
+  const drawnAfter = servedCardIdSetsOf(after);
+  /** @param {Map<string, Set<string>>} drawn @param {string} kind @param {string} id @returns {string[]} */
+  const drawnOf = (drawn, kind, id) => [...(drawn.get(`${kind}:${id}`) ?? [id])].sort();
   for (const [kind, spec] of Object.entries(CARD_KINDS)) {
     for (const path of spec.lists) {
       const wasLists = listsAt(before, path);
@@ -76,12 +79,16 @@ export function stepMoves(before, after) {
           const oldId = spec.idOf(was[i]);
           const newId = spec.idOf(now[i]);
           if (!oldId || !newId) { whole = false; continue; }
-          const oldDrawn = drawnBefore.get(`${kind}:${oldId}`) ?? oldId;
-          const newDrawn = drawnAfter.get(`${kind}:${newId}`) ?? newId;
+          const oldDrawn = drawnOf(drawnBefore, kind, oldId);
+          const newDrawn = drawnOf(drawnAfter, kind, newId);
           if (!ids.has(kind)) ids.set(kind, new Set());
-          ids.get(kind)?.add(newId).add(newDrawn);
+          const own = ids.get(kind);
+          own?.add(newId);
+          for (const d of newDrawn) own?.add(d);
           // one move for each card: two cards under one old id that part are two moves
-          if (oldId !== newId || oldDrawn !== newDrawn) out.set(`${kind}\u0000${oldId}\u0000${oldDrawn}\u0000${newId}\u0000${newDrawn}`, { kind, oldId, newId, oldDrawn, newDrawn });
+          if (oldId !== newId || oldDrawn.join('\u0001') !== newDrawn.join('\u0001')) {
+            out.set(`${kind}\u0000${oldId}\u0000${oldDrawn.join('\u0001')}\u0000${newId}\u0000${newDrawn.join('\u0001')}`, { kind, oldId, newId, oldDrawn, newDrawn });
+          }
         }
       }
     }
@@ -148,8 +155,8 @@ export function renameSaveCheck(overrides, baseTown, steps) {
       if (!whole) return { refuse: power };
       for (const m of moves) {
         const named = m.kind === 'faction' ? String(nameOf(listAt(before, ['powerStructure', 'factions']).find((f) => CARD_KINDS.faction.idOf(f) === m.oldId)) || power) : power;
-        const olds = new Set([m.oldId, m.oldDrawn]);
-        const news = new Set([m.newId, m.newDrawn]);
+        const olds = new Set([m.oldId, ...m.oldDrawn]);
+        const news = new Set([m.newId, ...m.newDrawn]);
         for (const w of writings) {
           if (w.kind !== m.kind) continue;
           if (olds.has(w.id) && !news.has(w.id)) {
