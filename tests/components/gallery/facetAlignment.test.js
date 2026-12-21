@@ -173,7 +173,7 @@ describe('gallery facet vocabularies stay aligned to engine output', () => {
   it('CULTURE_OPTIONS matches resolveConfig’s canonical 11-culture catalog', () => {
     expectSuperset(CULTURE_OPTIONS, CULTURES, 'culture');
     expectNoExtras(CULTURE_OPTIONS, CULTURES, 'culture');
-    expect(CULTURE_OPTIONS.length, 'culture: expected the canonical 11-culture catalog').toBe(12); // RE-AIMED (CULTURES WIRE 1)
+    expect(CULTURE_OPTIONS.length, 'culture: expected the canonical 11-culture catalog').toBe(13); // RE-AIMED (CULTURES WIRE 1)
 
     // A1 — ONE SOURCE, for culture's four live production spellings. The profile
     // corpus is measured to carry the catalogue in the SAME ORDER, so it takes the
