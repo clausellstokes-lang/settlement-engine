@@ -68,14 +68,17 @@ beforeEach(() => {
 });
 
 /**
- * Open every person's card whose name matches (TABS SWITCH A 1, FORM, T-19 point 2 (c)): the rebuilt card is the kit's fold,
- * opened by its summary, where the old card was a button.
+ * Every person's card whose name matches, read open (RE-AIMED, NO FOLDS F5, the chair's ruling on the owner's words of about 21:42 UTC
+ * on 2026-12-21): on a desk the card is the kit's open form and is pressed nowhere; the phone's press is the case below.
  * @param {RegExp} name
  */
 function openCards(name) {
   const cards = [...document.querySelectorAll('.lk-people-person')].filter((el) => name.test(el.querySelector('.lk-entry__name')?.textContent || ''));
   expect(cards.length, `a card for ${name}`).toBeGreaterThan(0);
-  for (const card of cards) fireEvent.click(card.querySelector('summary'));
+  for (const card of cards) {
+    expect(card.querySelector(':scope > .lk-fold--open'), `the card for ${name} stands open`).toBeTruthy();
+    expect(card.querySelector('summary'), `no press on the card for ${name}`).toBeNull();
+  }
 }
 
 describe('NPC lifecycle actions', () => {
