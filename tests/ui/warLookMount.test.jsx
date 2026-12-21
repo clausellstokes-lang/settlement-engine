@@ -115,7 +115,7 @@ describe('the War tab in the kit\'s devices, on every face', () => {
     expect(container.querySelectorAll('[data-testid="war-wars"] .lk-entry'), 'each war an entry').toHaveLength(1);
     expect(container.querySelector('.lk-entry[data-testid="war-unit"]'), 'the unit an entry').toBeTruthy();
     expect(container.querySelectorAll('[data-testid="treaty-block"] .lk-entry'), 'each treaty an entry').toHaveLength(1);
-    expect(container.querySelector('details.lk-fold [data-testid="war-unit-truth"]'), 'the DM truth the kit\'s fold').toBeTruthy();
+    expect(container.querySelector('.lk-fold.lk-fold--open:not(details) [data-testid="war-unit-truth"]'), 'the DM truth the kit\'s fold, opened (no folds: the owner\'s words of 2026-12-21)').toBeTruthy();
     expect(container.querySelectorAll('svg'), 'no drawn icon').toHaveLength(0);
     expect(ownBoxes(container).map((el) => el.getAttribute('style')), 'no box of the old tab').toEqual([]);
   });
