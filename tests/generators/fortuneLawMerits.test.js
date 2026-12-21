@@ -10,7 +10,11 @@
  *       and a law-1 birth's trace and rail equal the version-1 birth's, byte for byte.
  *   (f) BORN, forced — births under law 2 whose stored band is `legitimacyBandFor(score)` and play-time `reBand`'s
  *       tuple (reached through `advanceTime`, for every score 0..100); `breakdown.merits` is the rule's points for the
- *       merits `meritsOf` names (absent when 0); no score below the birth's own (the base).
+ *       merits `meritsOf` names (absent when 0); no score below the birth's own (the base). ON THE SCORE BEFORE THE CUT
+ *       OF THE RULER'S RANK (AA-20 point 10): the birth's own score is the fortune terms' sum (50 plus prosperity,
+ *       safety, defence and food, clamped); the merits are earned on it and added to it; the cut of the ruler's rank is
+ *       taken last, so the score before the cut is the stored score with its `place` row given back, and "no score below
+ *       the birth's own" is read there.
  *       RESTATED BESIDE THE CUT OF THE RULER'S RANK (POWER LAW; the chair's ruling of 19:34 UTC on 2026-12-20, by the
  *       owner's signing of 19:28 UTC; every assertion kept): the rank rule cuts the score after the merits' tail
  *       (`domain/factions/legitimacyPlace.js`), and the merits are earned on the birth's own score before that cut
@@ -187,6 +191,26 @@ describe('U5a (f) — BORN under law 2: the stored band, the points, never below
     }), 'every merited town of the arm');
   });
 
+  it('hxd-metropolis-91, pinned from the fortune terms: born 46, merited to 56, its ruler second, cut 3, stored 53 (Tolerated)', () => {
+    const town = LAW2.find((x) => x.seed === 'hxd-metropolis-91')?.town;
+    const pl = town.powerStructure.publicLegitimacy;
+    const { prosperity, safety, defense, food, merits, [PLACE_BREAKDOWN_KEY]: place } = pl.breakdown;
+    expect({ prosperity, safety, defense, food }).toEqual({ prosperity: 8, safety: -12, defense: 0, food: 0 });
+    const born = Math.max(0, Math.min(100, 50 + prosperity + safety + defense + food));
+    expect(born).toBe(46);
+    expect(meritsOf(town)).toEqual(['weathered']);
+    expect(merits).toBe(STANDING.meritPoints * meritsOf(town).length);
+    expect(born + merits).toBe(56);
+    expect(beforeCutOf(pl)).toBe(born + merits);
+    expect(rulerPlaceOf(town)).toBe(2);
+    expect(place).toBe(-legitimacyCutForPlace(2));
+    expect(place).toBe(-3);
+    expect(pl.score).toBe(53);
+    expect(pl.score).toBe(born + merits + place);
+    expect(pl.label).toBe(legitimacyBandFor(53).label);
+    expect(pl.label).toBe('Tolerated');
+  });
+
   it('play-time `reBand` stamps the same tuple as the birth for every score 0..100 (reached through advanceTime)', () => {
     const base = moved()[0].town;
     /** @type {Map<number, any>} */
@@ -354,10 +378,11 @@ describe('U7 — LASTING, the second merit: a place that has lasted, through the
   const seams = { bandFor: legitimacyBandFor, recapture: withCaptureRelations, restand: settleStandingToLegitimacy };
   /** the lasting age of the size the record carries (`tier` alone), from the law's table */
   const lastingAgeOf = (/** @type {any} */ town) => STANDING.lastingAgeBySize[town.tier];
-  /** does the record pass the merits' gates, on the birth's own score? */
+  /** does the record pass the merits' gates, on the birth's own score (the stored score less `merits`, its `place` row
+   *  given back: AA-20 point 10)? */
   const gated = (/** @type {any} */ town) => {
     const pl = town.powerStructure.publicLegitimacy;
-    return pl.score - (pl.breakdown?.merits ?? 0) >= LEGITIMACY_CUTS.tolerated && !rulerTroubled(town);
+    return pl.score - (pl.breakdown?.merits ?? 0) - (pl.breakdown?.[PLACE_BREAKDOWN_KEY] ?? 0) >= LEGITIMACY_CUTS.tolerated && !rulerTroubled(town);
   };
   const lasting = () => LAW2.filter(({ town }) => meritsOf(town).includes('lasting'));
   /** a legitimacy of the birth's shape at a score, all four terms 0 */
