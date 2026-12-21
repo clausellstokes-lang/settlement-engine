@@ -79,6 +79,21 @@ Seat now: POP-UPS 8 (its section is the first below). Before it: POP-UPS 7. Befo
 - CHOICES NOT BUILT: none.
 - POP-UPS 8 CLOSES AT ITS LINE (written 13:57 UTC on 2026-12-21). NOT BUILT: UNIT (4) (stopped, the chair's ruling asked); UNIT
   (d) (refuted, the chair's word asked); MONEY $2, $1, $5 (nothing begun in code; $1 and $5 not yet measured whole).
+- THE CHAIR'S RULINGS, READ AFTER THE CLOSE (sent 13:28, 13:38 and 13:53 UTC), FOR THE NEXT SEAT:
+  - P1 RULED YES (13:28): the profile page drawn in the tab's place by `primitives/InstitutionCard.jsx` (same derive, same
+    audience, same h2 and line, no Close); its way back the one action in the bookmark, in the words the site already uses for
+    its other way-back actions (search; invent none; name them here); the trigger claims no pop-up (no aria-haspopup). THEN, in a
+    commit of its own after the page's, THE CHAIR'S NAMED RE-AIM of `tests/security/houseDescEyeClosed.test.jsx` cases 3 and 4
+    only: the popover helper becomes press the trigger inside its host, read the page's h2 and its line, press the way back;
+    every assertion and count kept; each case also asserts the pages read equal the triggers pressed and are above zero; a case's
+    name may change "popover" to "profile page" and nothing more. `houseDescReadCensus.test.js` untouched and green; no other file
+    under tests/security. Red first, green after; name here every case that pins what a reader's page shows, before and after,
+    under every audience. HELD for a second reader.
+  - (d) RULED (13:38): build NOTHING, not the quiet-ink sentence either.
+  - MONEY PICTURES (13:53): $3 read by the chair and standing, HELD. For each money pop-up built: an OLD and a NEW picture at
+    390 by 844, scale 2, by the lane's dev server (OLD on `dd6e4167`, NEW on the commit), the pop-up open, committed under
+    `docs/chair/2026-12-19/twenty-fourth/pop-ups/money-pictures/` as `m3-old.png`, `m3-new.png` and so on; a dark one: say so
+    here and take none. OWED: m3 and m4 (not taken by POP-UPS 8).
 - RESUME PLAN (POP-UPS 8): (1) fetch the lane; its tip carries this file. (2) UNIT (6) AND THE SMALL LIST ARE WHOLE. (3) UNIT
   (4) and UNIT (d) wait for the chair's rulings above. (4) MONEY: $3 AND $4 BUILT. NEXT $2 (the founder's
   plate, `founders/ChairDrawer.jsx`, live on /founders: a right-side panel on a scrim; proposed: unfolds under the plates' list
