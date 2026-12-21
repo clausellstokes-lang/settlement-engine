@@ -101,7 +101,8 @@ describe('a given name of two words is read whole in a later mention (the ninete
       const gender = i % 2 ? 'female' : 'male';
       const { name } = makeName({ culture: 'celtic', gender, given: 'Cormac', second: 'Today', value: ((i * 7919) % 10007) / 10007, id: `npc_${i}`, tier: 'city', title: ['the potter', 'the guild master', 'the smith'][i % 3] });
       const parts = readNameParts(name);
-      if (/\s/.test(parts.given) && parts.second && !parts.particle) born.push({ name, given: parts.given, family: parts.second.split(' ').at(-1) });
+      // RE-AIMED (NAMES 4): an epithet in Irish stands with no particle and reads as a byname (`reads`), so the premise names the kindred's second part alone (was: no particle)
+      if (/\s/.test(parts.given) && parts.second && !parts.particle && !parts.reads) born.push({ name, given: parts.given, family: parts.second.split(' ').at(-1) });
     }
     expect(born.length).toBeGreaterThan(10);
     for (const { name, given, family } of born) {
