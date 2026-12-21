@@ -62,12 +62,15 @@ const P2_TOWNS = Object.freeze([
 const WARM_COLD_TOWNS = Object.freeze([
   // RE-AIMED 2026-12-14 by NAME FORMS C 4: the same two cards by id (npc_peat_cutter, npc_lord_s_steward) under the Steppe-inspired row (was
   // "Otgonbayar Ongut|Üljeytü Merkit"); the pair's two names in the case's own sorted order by NAME FORMS C 5 (C 4 wrote "Qabul|Möge the Clever")
-  ['r2r-hamlet-15', 'Möge the Clever|Qabul'],
-  ['r2r-village-11', 'Ekaterina Kozlov|Nikoleta Komarov'],
+  // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same two cards; was "Möge the Clever|Qabul"
+  ['r2r-hamlet-15', 'Ambaqai|Moge Bayan'],
+  // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one pair of a warm tie (a devoted mentorship) and a second in its temper; was "Ekaterina Kozlov|Nikoleta Komarov"
+  ['r2r-village-11', 'Radmila daughter of Todor|Teodora daughter of Goran'],
   // the lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): the town's ties moved and the base's pair (Dáirine
   // Flaherty|Emmet O'Meara) holds none lit; the town's one pair of two ties lit is this one, a lifelong teacher's (warm) first
   // and a formal teacher's second (the first's temper)
-  ['r2s-infiltrated-town-0', "Emmet O'Sullivan|Tailtiu Fitzgerald"],
+  // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one pair of two ties, the same lifelong and formal teacher's; was "Emmet O'Sullivan|Tailtiu Fitzgerald"
+  ['r2s-infiltrated-town-0', 'Ciaran Luath|Samthann Fharranta'],
 ]);
 
 /** The read's rows: [town, the text that must not print (ties, secrets, presentations), what prints in its place] */
@@ -80,33 +83,42 @@ const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // npc_carpenter_part_time) under their new names; beside the same devoted mentorship their second tie is still a respect's, and the
   // name-keyed draw gives it another line of that kind; the same refused words, and the line its place now prints (was: "There is no
   // arrangement between Alaa ibn Khalid and Latifa al-Amin, only a long record of kept words; ...")
-  ['C18833', 'bar0-hamlet-calm-rand-23', 'Lubna bint Kamil lost a fortune and has not spoken to Maymuna al-Najjar since.', "Maymuna al-Najjar and Lubna bint Kamil have each watched the other do good work. They argue, but each trusts the other's judgment in their own field."],
+  // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same two cards, their second tie a respect's still, another line of it (was Lubna bint Kamil and
+  // Maymuna al-Najjar, "... have each watched the other do good work. ..."; red since NAMES 4 renamed them)
+  ['C18833', 'bar0-hamlet-calm-rand-23', 'Radiya bint Jubayr lost a fortune and has not spoken to Zuhal al-Thaqafiyya since.', 'Zuhal al-Thaqafiyya and Radiya bint Jubayr have stood on opposite sides of three disputes and praised each other after every one.'],
   // a successor drawn only where the place can pass (TI1): the index resolves to another of the pool's own lines
   // BAR4-CLOSE-SWEEP (2026-11-16, the chair's PD1): the pair keeps its drawn index 7 (as before the round) and prints the successor line's TWIN
   // (`mentor_legacy.desc#7`, where the two share no place); at f19c3b28b the gate had re-drawn it to desc#4's twin ("…spent seven years…")
   // the lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): the town's ties moved, and the pair's mentor tie draws
   // mentor_legacy #0 lit (was #7's twin, "Bing Shimizu once told a full room that Wei Kimura was the best pupil they had taught.")
-  ['C41801', 'bar0-town-occupied-rand-22', 'Bing Shimizu named Wei Kimura as successor in front of witnesses.', "Bing Shimizu made Wei Kimura's career, and he rarely says so."],
+  // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same two cards (npc_tanner_established, npc_carpenters_5_15); their mentor tie draws
+  // mentor_legacy #2 by their new names (was Bing Shimizu and Wei Kimura, "Bing Shimizu made Wei Kimura's career, and he rarely says so.")
+  ['C41801', 'bar0-town-occupied-rand-22', 'Caihong Min named Isamu Jin as successor in front of witnesses.', 'Caihong Min taught Isamu Jin everything, including how to get the better of her.'],
   ['C4412', 'bar0-city-under_siege+famine-rand-22', 'Bought the vineyard by lending its old owner money', 'Came by the business by lending its old owner money'],
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS C 3, the Arabic-inspired row): the same town and the same magistrate
   // (npc_courthouse); the name-keyed draw moved the line off his tie with the mine captain, and his tie with the stable master now
   // draws it (gov_econ_dependence, the same line), so the refused claim and its twin stand there (was Bashir al-Jabbar on Imad al-Andalusi)
-  ['C37293', 'bar0-town-calm-rand-22', "Anwar ibn Bashir governs on Faris al-Jabali's credit.", "Anwar ibn Bashir holds office on Faris al-Jabali's credit."],
+  // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same two cards (npc_courthouse, npc_stable_district), the same line; was Anwar ibn Bashir on Faris al-Jabali
+  ['C37293', 'bar0-town-calm-rand-22', "Ishaq ibn Nabil governs on Waheed al-Jabali's credit.", "Ishaq ibn Nabil holds office on Waheed al-Jabali's credit."],
   ['C23720', 'bar0-metropolis-calm-rand-21', 'a good ear on the waterfront.', 'a good ear at the berths.'],
 ]);
 /** The read's honorific rows: [row, town, the woman, the refused word, her word] */
 const HONORIFICS = /** @type {Array<[string, string, string, string, string]>} */ ([
-  ['C2708', 'bar0-city-under_siege+famine-rand-22', 'Umm Marwan Wafa', 'Landlord', 'Landlady'], // RE-PINNED 2026-12-14 (NAME FORMS C 3): the same card, npc_inns_and_taverns_district; was Khulood al-Misri
-  ['C18802', 'bar0-hamlet-calm-rand-23', 'Lubna bint Kamil', 'Landlord', 'Landlady'], // RE-PINNED 2026-12-14 (NAME FORMS C 3): the same card, npc_wayside_inn; was Latifa al-Amin
+  ['C2708', 'bar0-city-under_siege+famine-rand-22', 'Umm Mahmud Sabiha', 'Landlord', 'Landlady'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card, was Umm Marwan Wafa; RE-PINNED 2026-12-14 (NAME FORMS C 3): the same card, npc_inns_and_taverns_district; was Khulood al-Misri
+  ['C18802', 'bar0-hamlet-calm-rand-23', 'Radiya bint Jubayr', 'Landlord', 'Landlady'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card, was Lubna bint Kamil; RE-PINNED 2026-12-14 (NAME FORMS C 3): the same card, npc_wayside_inn; was Latifa al-Amin
 ]);
 /** KEEP: a successor's line that is true (the namer heads a power the named sits in: the place is the head's seat) still prints */
 const KEEP = /** @type {Array<[string, string]>} */ ([
-  ['r2r-hamlet-18', 'Rian Fitzgerald named Sadhbh Doherty as successor in front of witnesses.'],
+  // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools), RE-PICKED BY THE PREMISE: the lowest r2r hamlet of 0 to 399 whose namer (rank 1) heads a power the named sits in
+  // (the Free Elder Council); was r2r-hamlet-18, Rian Fitzgerald and Sadhbh Doherty
+  ['r2r-hamlet-55', 'Shota Kwon named Daiki Gao as successor in front of witnesses.'],
   // PDF-CURE AR-24k (the chair's ruling, 2026-12-04): r2r-village-16's namer was the YOUNGER of the pair, the class AR-24
   // (3079fdeecc) cures: its mentor line is now written elder first, so its successor line gives its twin. The witness moved
   // to r2r-village-41, where the namer is the elder (late sixties, the named late thirties) and heads the Elder Council the
   // named sits in.
-  ['r2r-village-41', 'Wen Tang named Haruka Wang as successor in front of witnesses.'],
+  // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools), RE-PICKED BY THE PREMISE: the lowest r2r village of 0 to 399 where it holds (she heads the Elected Reeve's power,
+  // the named sits in it); was r2r-village-41, Wen Tang and Haruka Wang
+  ['r2r-village-113', 'Athenais daughter of Nearchos named Phainippe daughter of Artemidoros as successor in front of witnesses.'],
 ]);
 
 /** @type {Record<string, any>} */
