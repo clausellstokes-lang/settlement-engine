@@ -75,6 +75,22 @@ Seat now: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL
     staleDeployNotice, appShellResilience, featureErrorBoundary, routeErrorTitleContract, realmDoorPitch; tests/store/
     sessionEvictionWorkKept; tests/lint/bottomAnchoredChrome.walker, guidanceOrigin.walker, lucideTotality; tests/copy/
     wordsBuildC.pins; tests/build/vendorPdfLazy (the first-paint budgets, over today). S4 speaks of the sign-in: a held line.
+- THE CHAIR'S MESSAGES OF 06:09, 06:36 AND 06:47 UTC REACHED THE SEAT AT 07:07 UTC (after its close was sent). DONE ON THEM:
+  the three phone guards the words lane left behind, the new words beside the old (`e2e/phone-reads-pages.spec.js` lines 75
+  and 128: "On", "Off", "Make new link"; `e2e/phone-reads.spec.js` line 30: "Make new link"). RUN: phone-reads-pages 17 of 17;
+  phone-reads 3 of 6 (the two roll cases red as before; "at 390 ... the reading equals 601's" red on this run with 601's
+  reading of Services empty, green on the run before: not traced to the added word).
+- FOR THE NEXT SEAT, FROM THE SECOND READER'S REPORT (the chair's message of 06:36 UTC; none built):
+  - (1) `SaveToLibraryButton.jsx` lost its hover title in the house-button form too. No page mounts that form today: its one
+    mount is `organic/DraftActions.jsx` (the line form).
+  - (2) MONEY, unit (8), shown to the owner first: the visitor's branch of the buying control still draws a tooltip span
+    "One-time, no account needed." in either form (`BuyThisDossier.jsx`).
+  - (3) MONEY, unit (8), shown to the owner before buying opens: the comment by the buying button quotes the owner's word of
+    2026-11-09 (no price on the button); the line form now prints "$2.99" as its quiet word when buying opens.
+  - (4) `tests/ui/dossierRailLive.test.jsx` near line 724: a title about the help mark and lines no longer reached: tidy,
+    no check loosened.
+  - (5) `tests/components/createBasicCensus.test.jsx`: four phone cases red on the pushed copy (the phone draws no form): re-aim.
+- MONEY, unit (8), NOT BEGUN (the chair's word): each pop-up's old place and words are the measure's table "(8) MONEY" below.
 - RESUME PLAN FOR A SUCCESSOR, IN ORDER: (1) fetch the lane; its tip carries this file. (2) UNIT (f): the units (7), (5), (4),
   (6) as "WHERE IT STOOD AT POP-UPS 1'S CLOSE" rules them (the ruling of 19:43 UTC: the sync, stale-deploy and signed-out
   notices a line in the page's flow at the top of the main column; the two Filters sheets a row that unfolds at a phone's
