@@ -47,6 +47,12 @@ const ordered = (v) => (Array.isArray(v) ? v.map(ordered)
   : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, ordered(/** @type {any} */ (v)[k])])) : v);
 /** Whether two records are the same record. @param {unknown} a @param {unknown} b */
 const sameRecord = (a, b) => a === b || JSON.stringify(ordered(a)) === JSON.stringify(ordered(b));
+/** A record without the public prose stamp the server writes beside each record it takes. @param {any} v */
+const unstamped = (v) => {
+  if (!v || typeof v !== 'object' || Array.isArray(v) || !Object.hasOwn(v, 'publicProse')) return v;
+  const { publicProse: _stamp, ...rest } = v;
+  return rest;
+};
 
 /** @param {{ kind: string, saveId: string | number, onClose: () => void }} props */
 export default function TownPowersPage({ saveId, onClose }) {
@@ -155,11 +161,12 @@ export default function TownPowersPage({ saveId, onClose }) {
     // THE SAVED TOWN MUST STILL BE THE ONE THIS WORKING COPY WAS OPENED ON: the fresh row's record against the working copy's base (the
     // record alone, its keys in any order; the two clocks of a row are not compared); a town that has moved refuses the Save in
     // place, before the check, with nothing written and the working copy kept
-    // THE SAVED ROW MAY ALSO HOLD THE VERY RECORD THIS WORKING COPY WRITES (a write the server took, its answer lost): no town has moved.
+    // THE SAVED ROW MAY ALSO HOLD THE VERY RECORD THIS WORKING COPY WRITES (a write the server took, its answer lost; the stamp the
+    // server writes beside it aside): no town has moved.
     // A ROW THAT DIFFERS WHILE A WRITE OF THIS TOWN FROM THIS DEVICE HAS NOT LANDED is not a change made somewhere else: could not save
     const edit = get()[TOWN_EDIT_KEY];
     const wanted = edit?.steps?.length ? edit.steps[edit.steps.length - 1].town?.settlement ?? null : null;
-    if (!sameRecord(fresh.settlement ?? null, edit?.base?.settlement ?? base) && !(wanted && sameRecord(fresh.settlement ?? null, wanted))) {
+    if (!sameRecord(fresh.settlement ?? null, edit?.base?.settlement ?? base) && !(wanted && sameRecord(unstamped(fresh.settlement ?? null), unstamped(wanted)))) {
       stop({ code: saveWriteWaiting(saveId) ? 'save_failed' : 'saved_town_moved' });
       return;
     }

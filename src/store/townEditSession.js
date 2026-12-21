@@ -37,6 +37,8 @@
  */
 import { isCanonSave } from '../domain/campaign/canon.js';
 import { persistSaveUpdate, waitingSaveUpdate, withdrawSaveUpdate } from './campaignSliceShared.js';
+import { adoptPublicProseAck } from './settlementSlice.js';
+import { saves } from '../lib/saves.js';
 
 /** The store key of the working copy. Absent (or null) is "no town edit open". */
 export const TOWN_EDIT_KEY = 'townEdit';
@@ -262,6 +264,32 @@ function stillTheSavedTown(row, base) {
   return JSON.stringify(row.settlement) === JSON.stringify(base.settlement);
 }
 
+/** A record with every object's keys in one order. @param {unknown} v @returns {unknown} */
+const ordered = (v) => (Array.isArray(v) ? v.map(ordered)
+  : isRecord(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, ordered(v[k])])) : v);
+/** A record without its public prose stamp (the stamp the server writes beside each record it takes). @param {unknown} v */
+const unstamped = (v) => {
+  if (!isRecord(v) || !Object.hasOwn(v, 'publicProse')) return v;
+  const { publicProse: _stamp, ...rest } = v;
+  return rest;
+};
+
+/**
+ * The saved row's record as the server holds it, where it is the record this Save wrote (the stamp aside); null where the
+ * row cannot be read or holds another record.
+ * @param {string|number} id @param {Record<string, any>} written @returns {Promise<Record<string, any>|null>}
+ */
+async function savedRecordOf(id, written) {
+  try {
+    const row = typeof saves?.read === 'function' ? await saves.read(id) : null;
+    const held = row && isRecord(row.settlement) ? row.settlement : null;
+    if (!held) return null;
+    return JSON.stringify(ordered(unstamped(held))) === JSON.stringify(ordered(unstamped(written))) ? held : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * "Save": one write of the town through the library's writer for a saved row, while the saved town is still
  * the one the working copy began from. After a save the edit is closed and `left` lists what the steps left
@@ -270,7 +298,9 @@ function stillTheSavedTown(row, base) {
  * LEAVES NOTHING OF THE WRITE BEHIND: the library's cached row and the open town are laid back as they stood,
  * the mark of the saved town is laid back, and the waiting write is withdrawn from the store's outbox, so
  * nothing lands later without a press; "Save" pressed again writes afresh. A write of the record made earlier on this
- * device that still waited to land is put back in the outbox and lands as it would have.
+ * device that still waited to land is put back in the outbox and lands as it would have. A write whose answer
+ * failed is first asked of the saved row, read once: where the row holds the record this Save wrote (the public
+ * prose stamp aside), the write has landed and the Save is told as saved.
  * @param {() => any} get
  * @param {(fn: (draft: any) => void) => void} set
  * @returns {Promise<{ok: true, written: boolean, left: LeftLine[]} | {ok: false, code: string}>}
@@ -307,7 +337,15 @@ export async function saveTownEdit(get, set) {
   const earlier = waitingSaveUpdate(row.id, { settlement });
   const ok = await persistSaveUpdate(row.id, { settlement });
   const left = leftOfSteps(edit.steps);
-  if (!ok) {
+  // THE ROW READ ONCE AFTER A FAILED WRITE: a record the server holds (its public prose stamp aside) has landed, whatever the
+  // write's answer said, and is told as saved; a row that cannot be read, or that holds another record, is not
+  const landed = ok ? null : await savedRecordOf(row.id, settlement);
+  if (landed) {
+    withdrawSaveUpdate(row.id, { settlement });
+    adoptPublicProseAck(set, get, { id: String(row.id), settlement, aiSettlement: undefined,
+      publicProse: { data: isRecord(landed.publicProse) ? landed.publicProse : null, ai: null } });
+  }
+  if (!ok && !landed) {
     withdrawSaveUpdate(row.id, { settlement }, earlier);
     write(row.id, { settlement: row.settlement, timestamp: row.timestamp });
     set((draft) => {

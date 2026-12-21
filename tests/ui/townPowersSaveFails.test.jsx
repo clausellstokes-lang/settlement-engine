@@ -9,13 +9,14 @@ import React from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, waitFor, within } from '@testing-library/react';
 
-const server = vi.hoisted(() => ({ calls: [], hides: null, town: null, failWrites: 0, lostAnswers: 0, waiting: false }));
+const server = vi.hoisted(() => ({ calls: [], hides: null, town: null, failWrites: 0, lostAnswers: 0, waiting: false, failReadAt: 0 }));
 vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
 vi.mock('../../src/store/campaignSliceShared.js', async (importOriginal) => ({ ...(await importOriginal()),
   saveWriteWaiting: () => server.waiting,
   persistSaveUpdate: async (_id, partial) => {
     if (server.failWrites > 0) { server.failWrites -= 1; server.calls.push(['record-failed']); return false; }
-    server.town = JSON.parse(JSON.stringify(partial.settlement));
+    // the server stamps each record it takes with its public prose, as the real one does
+    server.town = { ...JSON.parse(JSON.stringify(partial.settlement)), publicProse: { stamped: partial.settlement.powerStructure?.factions?.length ?? 0 } };
     if (server.lostAnswers > 0) { server.lostAnswers -= 1; server.calls.push(['record-failed']); return false; }
     server.calls.push(['record']);
     return true;
@@ -24,6 +25,7 @@ vi.mock('../../src/lib/saves.js', async (importOriginal) => {
   const real = await importOriginal();
   return { ...real, saves: { ...real.saves, read: async (id) => {
     server.calls.push(['read', String(id)]);
+    if (server.failReadAt > 0 && server.calls.filter(([k]) => k === 'read').length === server.failReadAt) throw new Error('offline');
     const { useStore } = await import('../../src/store/index.js');
     const row = useStore.getState().savedSettlements.find((r) => String(r.id) === String(id));
     return row ? { ...row, settlement: JSON.parse(JSON.stringify(server.town)), gallery_member_overrides: server.hides } : null;
@@ -94,7 +96,7 @@ async function renameAndSave(container, pairs) {
 }
 const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 100)); });
 
-beforeEach(() => { server.calls.length = 0; server.hides = null; server.town = null; server.failWrites = 0; server.lostAnswers = 0; server.waiting = false; });
+beforeEach(() => { server.calls.length = 0; server.hides = null; server.town = null; server.failWrites = 0; server.lostAnswers = 0; server.waiting = false; server.failReadAt = 0; });
 afterEach(() => { cleanup(); act(() => { useStore.setState({ settlement: null, savedSettlements: [], activeSaveId: null, [TOWN_EDIT_KEY]: null }); }); });
 
 const names = (town) => town.powerStructure.factions.map((f) => nameOf(f));
@@ -132,6 +134,24 @@ describe('the Save of a rename when the record\'s write fails, and the press aft
     await waitFor(() => expect(kinds()).toContain('record'));
     await settle();
     expect(pageOf(container)?.querySelector('[data-town-refusal]') ?? null).toBeNull();
+    expect(names(row().settlement)).toContain('Qx Bloc');
+  });
+
+  test('a write the server took though its answer was lost, the row unread after it: the next press is not refused and writes', async () => {
+    const town = clone(MADE);
+    const power = rivals(town)[0];
+    seat(town, null, null);
+    server.lostAnswers = 1;
+    // the press's own read of the row answers; the one after the failed write does not
+    server.failReadAt = 2;
+    const container = draw();
+    await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
+    await waitFor(() => expect(pageOf(container).querySelector('[data-town-save-fault="save_failed"]')).not.toBeNull());
+    press(container);
+    await waitFor(() => expect(kinds()).toContain('record'));
+    await settle();
+    expect(pageOf(container)?.querySelector('[data-town-refusal]') ?? null).toBeNull();
+    expect(names(server.town)).toContain('Qx Bloc');
     expect(names(row().settlement)).toContain('Qx Bloc');
   });
 
