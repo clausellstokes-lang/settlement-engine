@@ -1,6 +1,6 @@
 # TIES 3: STATE (lane/ties-2026-12-21; TIES 1 closed at 76cb48c0, TIES 2 at 22c46d07; cut from lane/fifth-join-2026-12-13 at b81a15f60)
 
-Written 2026-12-21 13:10 UTC by TIES 3.
+Written 2026-12-21 13:40 UTC by TIES 3.
 
 ## BUILT, BY SHA
 - TIES 1: the sheet 1e60230e; the cap and the no-twice rule d9198110; update rows U1 to U8 and U10 3f7b2ea8;
@@ -18,10 +18,13 @@ Written 2026-12-21 13:10 UTC by TIES 3.
   draw cases, people/ties, sizeBaseline).
 - TIES 3: K5 Rivals for Precedence 629bd5ed; K6 Long Acquaintance 0312b96f; K7 Counsel of Conscience ad615e16.
   Same structural set (14 files) green at each; green on the base 22c46d07 too before any change.
+- TIES 3: the NEW case tests/security/tieKindsHiddenAtRest.test.js dd80dbe7 (red: H1, H2, H4); K8 Money on
+  Account 8670770f; K9 A Secret Between Them ef3d2444 (the case green). Plants, uncommitted, each taken out: K8's
+  type to rival, then K9's type to ally: each reds H1, H2, H3. HELD: K8 and K9 join only after the chair and a
+  second reader read them.
 
 ## NOT BUILT YET
-- K8 Money on Account, K9 A Secret Between Them, and their NEW case under tests/security: not begun. No file
-  under tests/security is added or changed on this lane.
+- No existing file under tests/security is changed on this lane; one is added (above).
 - (c) the 23 stored-town files: not separated from the base's own.
 - U9: withheld, as ruled.
 
@@ -44,21 +47,26 @@ Written 2026-12-21 13:10 UTC by TIES 3.
 
 ## FOR STRIKING
 - NEW-LINES.md part D (four lines) and part E (the lean of three).
-- K8, old: exactly one of the two is of the economy, the debtor named first by exchange; new (to build): the
+- K8, old: exactly one of the two is of the economy, the debtor named first by exchange; new (built): the
   tie runs FROM the one who is not of the economy TO the one who is, since every reader of a debt reads
   the tie's first end as the one who owes.
-- K9, old: the pairs in the sheet's order; new (to build): its sixth pair stands first (the store's rule: from
+- K8, old: "no secret says that one owes the other"; new (built): the creditor's secret holds none of the words
+  owe, owes, owed, owing, debt, debts.
+- K9, old: the pairs in the sheet's order; new (built): its sixth pair stands first (the store's rule: from
   the fourth line on, both people are named; that pair's second line names one).
+- K9, old: "the one held carries a secret"; new (built): holds where either card carries one; the one without
+  one is named first; where both carry one, as drawn.
 - The new lines carry no colour mark: the colour ledger is a census's, not this seat's.
-- Themes (no theme on the sheet), old: none; new: K5 rivalry, K6 old_wound, K7 faith_crisis.
+- Themes (no theme on the sheet), old: none; new: K5 rivalry, K6 old_wound, K7 faith_crisis, K8 hidden_debt,
+  K9 blackmail.
 - K5, the sheet says "ranks one step apart": ranks are 1 to 3, 1 the highest; a null rank never counts; where two
   powers are shared, the first in the first card's order with ranks one apart decides who leads.
 
 ## SIGNED BY THE SEAT
-- tests/generators/narrativeQualityCorpus.test.js: 18 kinds to 25 (three pins), one a kind, in each kind's commit.
+- tests/generators/narrativeQualityCorpus.test.js: 18 kinds to 27 (three pins), one a kind, in each kind's commit.
 - tests/lint/personMentionCase.walker.test.js: two THEY_OTHER rows (K3 tension 6, K4 tension 3), met 8 to 10.
 - src/data/people/personMention.js: followers classed for the new lines: sees, friends, "where ... would" (K1);
-  and (K4); had, long (K6); seldom, takes, trusts, wishes, must, alone (K7).
+  and (K4); had, long (K6); seldom, takes, trusts, wishes, must, alone (K7); values (K8); lies (K9).
 
 ## TESTS RE-AIMED
 - TIES 1's list stands (STATE at 76cb48c0).
@@ -71,15 +79,13 @@ Written 2026-12-21 13:10 UTC by TIES 3.
 - a named, registered dial for the lean: the tuning register is the owner's; the figure stands in the roll.
 
 ## RESUME PLAN
-1. K5, K6, K7: DONE (629bd5ed, 0312b96f, ad615e16).
-2. K8, K9: FIRST a NEW case file under tests/security, red: the players' record of a town at rest serves
-   neither kind's tie, the maker's showing serves it, each kind's type is of the hidden class. Then the kinds
-   as FOR STRIKING says; followers: values (K8), lies (K9). Then a plant on a scratch copy reds the case; the
-   plant taken out. HELD: the chair reads both with a second reader before they join.
-3. Then the witness re-aims and the pool register (RED, MINE), each file in a commit of its own: for each
-   witness, the lowest town of its own seed family that still holds the claim.
-4. Then (c): TIES 1's 23 stored-town files run on b81a15f60; the cap's named apart from the base's; re-aims by
+1. K5 to K9 and the security case: DONE (see BUILT). K8, K9 HELD for the chair's second reader.
+2. NEXT: the witness re-aims and the pool register (RED, MINE), each file in a commit of its own: run each
+   witness file by name; for each failing claim, the lowest town of its own seed family that still holds it.
+3. Then (c): TIES 1's 23 stored-town files run on b81a15f60; the cap's named apart from the base's; re-aims by
    name. The stored reference towns are NOT recorded again. U9 stays withheld.
-5. To drop a kind: take its key out of TIE_WIDENS (it is then never dealt), or revert its commit, newest first.
-6. Tests by name through sh scripts/gate-tail.sh; push by git push origin HEAD:refs/heads/lane/ties-2026-12-21;
-   no pull request. The 14-file structural set is listed in the K5 to K7 commits' runs (tie widen/lean/cap, ...).
+4. To drop a kind: take its key out of TIE_WIDENS (it is then never dealt), or revert its commit, newest first.
+5. Tests by name through sh scripts/gate-tail.sh; push by git push origin HEAD:refs/heads/lane/ties-2026-12-21;
+   no pull request. The structural set: tieKindWiden, tieKindLean, tieKindCap, people/ties, noCrossedTieOrGoal,
+   narrativeQualityCorpus, personMentionCase.walker, personMention, roleClass, hookThemeTotality.walker,
+   colourMarks4h, tieProseDeclared, handlerTieLines, sizeBaseline; and tests/security/tieKindsHiddenAtRest.
