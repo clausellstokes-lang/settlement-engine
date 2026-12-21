@@ -90,3 +90,40 @@ describe('S8b: a card\'s eye closed between a save and the next press holds what
     }
   }, PGLITE_BOOT_TIMEOUT_MS);
 });
+
+const COUNCIL = 'The council meets weekly.';
+const THESIS = 'Saltford trades in salt and rope.';
+const KEYED = (t) => ({ ...t, powerStructure: { factions: t.powerStructure.factions.map((f, i) => ({ ...f, id: `power_${i}` })) } });
+/** A row pressed, then saved as `saved` with `eyesOf(saved)` and no press since; its two roads read. */
+async function pressedThenSaved(pressed, change, eyesOf) {
+  const r = await served.roads(pressed, []);
+  const slug = r.gallery.public_slug;
+  const saved = change(clone(pressed));
+  await served.q('update public.settlements set data = $2::jsonb, gallery_member_overrides = $3::jsonb where public_slug = $1',
+    [slug, JSON.stringify(saved), JSON.stringify(writeShareVeil({}, eyesOf(saved)))]);
+  return read(slug);
+}
+const clone = (x) => JSON.parse(JSON.stringify(x));
+// the save swaps the two powers' names; each card keeps its stored id (where it has one) and its own words
+const SWAP = (t) => { const [council, guild] = t.powerStructure.factions; return { ...t, powerStructure: { factions: [{ ...council, faction: OLD }, { ...guild, faction: 'Town Council' }] } }; };
+const eyeSecond = (t) => [{ address: `card:faction:${CARD_KINDS.faction.idOf(t.powerStructure.factions[1])}`, hidden: true }];
+
+describe('S8b-1: a closed card found by its stored key first; with none, by its own id only where its kind is unchanged', () => {
+  for (const [label, keyed] of [['with stored keys', KEYED], ['WITHOUT stored keys', (t) => t]]) {
+    it(`two powers swap names in one save, ${label}: the closed card withheld on both roads`, async () => {
+      const shut = await pressedThenSaved(keyed(TOWN(OLD)), SWAP, eyeSecond);
+      for (const r of [0, 1]) {
+        expect(shut[r], `${label}, road ${r ? 'link' : 'gallery'}: the town is served`).toContain(THESIS);
+        expect(shut[r], `${label}, road ${r ? 'link' : 'gallery'}: the closed card`).not.toContain(GUILD);
+      }
+    }, PGLITE_BOOT_TIMEOUT_MS);
+  }
+  it('an open card of the kind has its words edited, no rename: the kind withheld until the next press (the ruled cost)', async () => {
+    const edit = (t) => ({ ...t, powerStructure: { factions: [{ ...t.powerStructure.factions[0], desc: 'The council meets daily.' }, t.powerStructure.factions[1]] } });
+    const shut = await pressedThenSaved(TOWN(OLD), edit, eyeSecond);
+    for (const r of [0, 1]) {
+      expect(shut[r], `road ${r ? 'link' : 'gallery'}: the town is served`).toContain(THESIS);
+      for (const line of [GUILD, COUNCIL]) expect(shut[r], `road ${r ? 'link' : 'gallery'}: ${line}`).not.toContain(line);
+    }
+  }, PGLITE_BOOT_TIMEOUT_MS);
+});
