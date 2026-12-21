@@ -70,3 +70,30 @@ message alone; three tables were sent.
 7. Lens measure (2) is point 1 of the veil lens measure's RESUME PLAN as it stands; then its point 2.
 8. Batch 0 is another seat's (lane/veil-forward-2026-12-21); bring nothing forward here.
 9. This lane carries STATE alone. This seat closed at its line.
+
+# LIMITS MEASURE 3 (the successor by pointer; SECURITY CLASS; measures, cures nothing)
+
+Written 2026-12-21 05:42 UTC. Measured on the combined copy b81a15f603; leads whose code is not in the combined copy were
+measured where it stands (lane/powers-economy-2026-12-21 at fed27035b0), and so marked. Every particular went to the second
+chair by message alone.
+
+## TABLE 1, THE PRIVATE LEADS: SENT (labels and one word each)
+| label | word |
+| --- | --- |
+| P1 | DOES NOT HOLD, three rows |
+| P2 | HOLDS (owed; a kept stop) |
+| (ix) | DOES NOT HOLD (measured off the combined copy) |
+| (xii) | DOES NOT HOLD (measured off the combined copy) |
+| (iv) | HOLDS (the guarantee kept) |
+| (vi), and BACKS (3) | HOLDS as led |
+| (vii), (xiv) | DOES NOT HOLD (measured off the combined copy) |
+| (viii) | HOLDS (the guarantee kept) |
+| (x) | NOT FOUND by its name |
+| (xi) | NOT MEASURED |
+| (xiii) | THE OWNER'S, named only |
+| A CAPTURED SEAT, four channels | NOT MEASURED |
+| BACKS (i) | KEPT, one note sent |
+| BACKS (ii) | NOT MEASURED |
+| BACKS (1) | HOLDS but for one form |
+| THE BASE NAMES, the chronicle | KEPT for the house's forms; DOES NOT HOLD for a shorter form |
+| THE BASE NAMES, the ledger's check | HOLLOW, confirmed |
