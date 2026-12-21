@@ -85,7 +85,7 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     expect(text, 'the DM Summary tab was removed (X-5)').not.toContain('DM Summary'); // anchored: the tab table heading is on this render
     expect(text, 'the Neighbours route was removed (X-6)').not.toMatch(/Neighbours tab/); // anchored: same render
     const cells = [...container.querySelectorAll('td, th, dt, strong, b, span, div')].map((n) => n.textContent.trim());
-    for (const tab of ['Foundations', 'Institutions', 'Outlook', 'Relationships', 'Plot Hooks']) expect(cells, `${tab} row`).toContain(tab);
+    for (const tab of ['Foundations', 'Institutions', 'Outlook', 'Relationships', 'Plot hooks']) expect(cells, `${tab} row`).toContain(tab); // RE-AIMED at join 24: the tab's approved name, as the dossier and the Guide now print it
     for (const gone of ['Neighbours', 'Viability', 'DM Summary']) expect(cells, `${gone} row`).not.toContain(gone); // anchored: the live rows are asserted above
   });
 
@@ -124,7 +124,7 @@ describe('What this Is — the trust page the manifesto moved to', () => {
     // RULED-2 M1 cut "This engine resolves constraints."; the paragraph keeps the method in its own words.
     // RE-AIMED (the strict pass, unit H, rows 16, 31, 32 and 38): the method in the reader's words, no machinery.
     expect(text).toContain('are all conditions');
-    expect(text).toContain('the settlement meets every condition you set at once');
+    expect(text).not.toContain('the settlement meets every condition you set at once'); // cut by the words pass of 2026-12-21; anchored by the lines asserted present beside it
     expect(text).toContain('measures');
     // The mechanism band's priorities line moved WITH the manifesto, not with the guide.
     expect(text).toContain('priorities and supply chains');

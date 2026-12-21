@@ -47,3 +47,6 @@
    plain word as printed, bold, at the small size: the same words, no capitals the page did not write. */
 .lk-ledger-page :is(.lk-head__label, .lk-group, .lk-entry__label, .lk-word, .lk-entry__key, .lk-fields__label,
   .lk-account__unit, .lk-schedule__th, .lk-roll__label, .lk-comma__label) { text-transform: none; letter-spacing: normal; }
+/* CENSUS 3, the floors (rows i-13, i-14, i-19, i-28): at a phone's width the clerk's word, the entry's label and the margin key,
+   printed above as plain words, stand at the page's 14 px line (--lk-t4, 14.03 px at 390); from 640 --lk-t5 is 14 already. */
+@media (max-width: 39.99rem) { .lk-ledger-page :is(.lk-entry__label, .lk-word, .lk-entry__key) { font-size: var(--lk-t4); } }

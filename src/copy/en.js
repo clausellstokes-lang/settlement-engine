@@ -212,10 +212,13 @@ export const en = Object.freeze({
       register: 'Create an account',
     },
     button: {
-      working:        'Working...',
+      // Each press's wait names its step.
+      findingAccount: 'Finding the account…',
+      checkingAnswer: 'Checking the answer…',
+      settingPassword: 'Setting password…',
       // Row 140 of the apple pass (the chair's ruling of 12:18 UTC on 2026-12-19): each press's wait names its step.
-      signingIn:      'Signing in...',
-      creatingAcct:   'Creating account...',
+      signingIn:      'Signing in…',
+      creatingAcct:   'Creating account…',
       sending:        'Sending…',
       emailLink:      'Email me a sign-in link',
       createAcct:     'Create account',
@@ -232,8 +235,8 @@ export const en = Object.freeze({
     recovery: {
       lookupCta:     'Continue',
       noAccount:     'No account was found for that email. Check the spelling, or create an account.',
-      noQuestion:    'This account has no security question, so it cannot be reset this way. Ask for a sign-in link instead.',
-      questionProse: 'Answer your security question to confirm this account is yours.',
+      noQuestion:    'This account has no recovery questions, so it cannot be reset this way. Ask for a sign-in link instead.',
+      questionProse: 'Answer your recovery question to confirm this account is yours.',
       answerLabel:   'Answer',
       verifyCta:     'Check answer',
       sent:          'Check your email for a reset link.',
@@ -281,7 +284,6 @@ export const en = Object.freeze({
     // contractions (auth/security copy).
     security: {
       heading:     'Security questions',
-      prose:       'One of these is asked if you forget your password.',
       question1:   'First question',
       question2:   'Second question',
       answer1:      'First answer',
@@ -309,7 +311,7 @@ export const en = Object.freeze({
         replace:     'Replace questions',
         cancel:      'Cancel',
         save:        'Save questions',
-        saving:      'Saving',
+        saving:      'Saving…',
         saved:       'Your recovery questions are saved.',
         saveError:   'Your recovery questions were not saved. Try again.',
       },
@@ -320,7 +322,7 @@ export const en = Object.freeze({
     confirm: {
       title:       'Email confirmed',
       confirming:  'Confirming your email…',
-      confirmed:   'Email confirmed. You can close this tab. Your original window is signing you in.',
+      confirmed:   'Email confirmed. Your original window is signing you in.',
       closeTab:    'Close this tab',
       failed:      'This link did not confirm your email. It may have expired or already been used.',
       goSignIn:    'Sign in',
@@ -938,7 +940,7 @@ export const en = Object.freeze({
     cardSaves:             'Saved settlements',
     fullAccess:            'Full access',
     purchaseCreditsLabel:  'Buy credits',
-    purchaseErrorTitle:    'Purchase could not start. Try again or refresh the page.',
+    purchaseErrorTitle:    'Checkout could not start. Try again.',
     // Referral card (107). The founder variant swaps the reward: a free month
     // is worthless against a lifetime seat, so founders earn credits instead.
     referralLabel:         'Refer a friend',
@@ -1073,7 +1075,7 @@ export const en = Object.freeze({
     referralUnknown:       'No account has that ID. The referral was not recorded.',
     referralAlready:       'A referral is already recorded on this account.',
     referralCap:           'That account has reached its referral limit. The referral was not recorded.',
-    referralInactive:      'Referrals need an active account, so this one was not recorded.',
+    referralInactive:      'This account is not active, so the referral was not recorded.',
     referralFailed:        'The referral could not be recorded. Checkout is unaffected.',
   },
 
@@ -1183,12 +1185,12 @@ export const en = Object.freeze({
     // literals and reddened the error-copy ratchet. The WORDING here is the
     // wording that shipped, character for character — this is a plumbing move
     // onto t(), deliberately NOT a copy revision, so nothing a user reads shifts.
-    avatarReadFail:      'Could not read that image.',
-    avatarUploadSignIn:  'You must be signed in to upload a profile image.',
-    avatarSaveFail:      'Could not save your profile image.',
+    avatarReadFail:      'That image could not be read. Choose another.',
+    avatarUploadSignIn:  'Sign in to upload a profile image.',
+    avatarSaveFail:      'The profile image was not saved. Try again.',
     avatarUploadFail:    'The image did not upload. Try again.',
-    avatarRemoveSignIn:  'You must be signed in to change your profile image.',
-    avatarRemoveFail:    'Could not remove your profile image.',
+    avatarRemoveSignIn:  'Sign in to change the profile image.',
+    avatarRemoveFail:    'The profile image was not removed. Try again.',
     notesSaveFail:       'Those notes could not be saved. Your text is still here. Try again.',
     snapshotRestoreUnavailable: 'Snapshot restore is unavailable.',
     snapshotRestoreFail: 'Snapshot could not be restored.',

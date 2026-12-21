@@ -149,7 +149,7 @@ function GaugeStation({ value, label, active, onClick, onHover, alone = false })
 // town and designer mode to the same level remove the set the design yourself and remove the line in between them"): a
 // control drawn on the forge's own row, after it, centred with it; when it is given the hero draws no rule at its foot
 // (the rule between the two buttons goes). Every other caller passes nothing and is drawn as before.
-export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = null }) {
+export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = null, forgeAtOnce = false }) {
   // ABOVE EVERY EARLY RETURN, once for the component (the phone-floor census asserts
   // the flag is really bound at each site that reads it).
   const mobile = useIsMobile();
@@ -307,6 +307,17 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
       setGenerating(false);
     }
   };
+
+  // THE HOME PAGE'S ONE PRESS (the owner, 2026-12-21: "the home page's button forges at once. One press, not two."): the Forge
+  // page hands the intent down once; it is answered here, by this same door, once, and only for a visitor with no account
+  // (handleBegin itself refuses at the day's cap and while a forge runs). No second way to forge.
+  const answeredForgeAtOnce = useRef(false);
+  useEffect(() => {
+    if (!forgeAtOnce || answeredForgeAtOnce.current) return;
+    answeredForgeAtOnce.current = true;
+    if (isAnon) void handleBegin();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [forgeAtOnce]);
 
   return (
     <>

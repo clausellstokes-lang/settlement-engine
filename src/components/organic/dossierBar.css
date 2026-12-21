@@ -32,13 +32,13 @@
 .lk-db__id { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
 .lk-db__name { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; line-height: 1.2; color: var(--lk-db-gold); overflow-wrap: anywhere; }
 .lk-db__name .editable-pencil { position: absolute; width: 0; overflow: hidden; visibility: hidden; }
-.lk-db__facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-db-quiet); }
+.lk-db__facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; font-family: var(--_sans); font-size: max(var(--lk-t5), 0.875rem); color: var(--lk-db-quiet); }
 .lk-db__tier { font-weight: 700; text-transform: capitalize; }
 .lk-db .lk-word { color: var(--lk-db-gold); }
 .lk-db .lk-verb { color: var(--lk-db-ink); }
 .lk-db .lk-verb__text { text-decoration-color: var(--lk-db-quiet); }
 .lk-db__id--wide { flex: 1 1 auto; }
-.lk-db__end { flex: none; align-self: center; display: inline-flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-db-quiet); } /* a Gallery visitor's page: the day it was shared and the count of views */
+.lk-db__end { flex: none; align-self: center; display: inline-flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; font-family: var(--_sans); font-size: max(var(--lk-t5), 0.875rem); color: var(--lk-db-quiet); } /* a Gallery visitor's page: the day it was shared and the count of views */
 /* A GALLERY VISITOR'S BAR (V3, the chair's order of 01:07 UTC on 2026-12-16): its dots are marks of the bar's own (`.lk-db__dot`,
    organic/DossierBar.jsx); at 390 the day and the count, on a line of their own, begin at the facts' own left edge (the row's gap
    parts them from the facts at the desk; no margin of their own). */
@@ -69,3 +69,5 @@
 .lk-db__id--row .lk-db__nameline { display: contents; }
 .lk-db__id--row .lk-db__choice { order: 1; }
 .lk-db__updated { flex: none; }
+/* CENSUS 3, the floors (rows i-16, i-24, i-29, i-30): the facts and the end of the bar at 14 px on a phone too
+   (max(--lk-t5, 14 px) above; from 640 the token is 14 already, so no wider width moves). */

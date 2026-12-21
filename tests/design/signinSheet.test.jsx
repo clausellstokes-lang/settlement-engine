@@ -174,7 +174,7 @@ describe('/confirm-email stands on the grammar, each phase (red before its rebui
     // [the phase, the auth state that draws it, its h1, the words that anchor it]
     ['confirming', { loading: true, tier: 'anon', user: null }, 'Confirm your email', 'Confirming your email…'],
     ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Email confirmed',
-      'Email confirmed. You can close this tab.'],
+      'Email confirmed. Your original window is signing you in.'],
     ['failed', { loading: false, tier: 'anon', user: null }, 'Confirm your email', 'This link did not confirm your email. It may have expired or already been used.'],
   ];
   const at = (auth) => useStore.setState((s) => ({ auth: { ...s.auth, ...auth } }));

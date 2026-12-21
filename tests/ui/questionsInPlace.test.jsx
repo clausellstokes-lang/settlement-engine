@@ -275,6 +275,21 @@ describe('the pins owed from the second reading (cures 1, 2 and 8)', () => {
     expect(document.activeElement, 'the mark on its first answer').toBe(within(q).getByRole('button', { name: 'Keep editing' }));
   });
 
+  test('12: in the docked row, "Keep editing" answered: the mark back in the field and the row\'s menu shut', async () => {
+    sheet = document.createElement('style');
+    sheet.textContent = '.lk-dr { display: none; }'; // the box does not stand: the docked row is the page's actions (below 80rem)
+    document.head.appendChild(sheet);
+    const { field } = await openFlood();
+    const menu = document.querySelector('details.lk-dr-row__more');
+    field('Description').focus();
+    await back();
+    expect(menu.open, 'the held move opened the menu').toBe(true);
+    await press(document.activeElement);
+    await act(async () => { await new Promise((r) => setTimeout(r, 30)); });
+    expect(document.activeElement, 'the mark back in the field').toBe(field('Description'));
+    expect(menu.open, 'the row\'s menu shut after the answer').toBe(false);
+  });
+
   test('MOUNT: a page discarded while its save runs, a fresh page for the next part: the late save closes nothing', async () => {
     let finish;
     await openFlood(vi.fn(() => new Promise((r) => { finish = r; })));

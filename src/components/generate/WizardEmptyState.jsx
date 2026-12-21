@@ -30,6 +30,7 @@ export function WizardEmptyState({
   onSignIn,
   onNavigate,
   onPaper = false,
+  forgeAtOnce = false,
 }) {
   // The signed-in Create landing is ONE card now (owner order 2026-07-22): the
   // "Welcome back" instant-generator and the "Want full control?" mode picker were
@@ -94,10 +95,10 @@ export function WizardEmptyState({
           }}
         >
           {onPaper ? (
-            <HomeHero onSignIn={onSignIn} onNavigate={onNavigate} bare beside={designerButton} />
+            <HomeHero onSignIn={onSignIn} onNavigate={onNavigate} forgeAtOnce={forgeAtOnce} bare beside={designerButton} />
           ) : (
             <>
-              <HomeHero onSignIn={onSignIn} onNavigate={onNavigate} bare />
+              <HomeHero onSignIn={onSignIn} onNavigate={onNavigate} forgeAtOnce={forgeAtOnce} bare />
               {/* The divider — the SAME GOLD as the Generate button (the GOLD token,
                   never a new hex). */}
               <hr aria-hidden="true" style={{ border: 0, borderTop: `2px solid ${GOLD}`, maxWidth: 480, margin: `${SP.xl}px auto` }} />
@@ -106,7 +107,7 @@ export function WizardEmptyState({
           )}
         </section>
       ) : showHomeHero ? (
-        <HomeHero onSignIn={onSignIn} onNavigate={onNavigate} bare={onPaper} />
+        <HomeHero onSignIn={onSignIn} onNavigate={onNavigate} forgeAtOnce={forgeAtOnce} bare={onPaper} />
       ) : (
         // The same plate as the configuration's opening block (GenerateWizard): no
         // header text bare on the painted page.

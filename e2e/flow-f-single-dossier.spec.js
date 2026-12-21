@@ -90,7 +90,7 @@ test.describe('Tier 3.7 Flow F — single-dossier recovery', () => {
 
     // Verified success state. Generous timeout: the success page is a lazy
     // chunk, so a cold dev server under parallel load pays a one-time compile.
-    await expect(page.getByRole('heading', { name: /Your dossier is ready/i })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: /The dossier is ready/i })).toBeVisible({ timeout: 30_000 });
     // Server settlement preferred (not the stash's "Stashed Hollow").
     await expect(page.getByText('Ironford', { exact: false })).toBeVisible();
     await expect(page.getByText('Stashed Hollow')).toHaveCount(0);
@@ -143,7 +143,7 @@ test.describe('Tier 3.7 Flow F — single-dossier recovery', () => {
 
     // Retry → success. The dossier resolves from the preserved stash.
     await retry.click();
-    await expect(page.getByRole('heading', { name: /Your dossier is ready/i })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: /The dossier is ready/i })).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText('Stashed Hollow', { exact: false })).toBeVisible();
     // ⚠ THE SAME THREE-STATE LABEL AS THE ARM ABOVE, AND THIS COPY ONLY EVER HAD TWO OF
     // THEM. SingleDossierSuccessPage.jsx renders `downloading ? 'Preparing PDF…' :

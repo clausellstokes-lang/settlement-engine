@@ -647,8 +647,8 @@ export default function AccountDataPrivacySection({
           ) : !deleteOpen ? (
             <>
               <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
-                This asks for your account to be closed. After a short grace period your sign-in, email address
-                and display name are removed; Support can stop it before then. Your saved work and what you have
+                This asks for your account to be closed. After a short grace period, your sign-in, email address
+                and display name are removed. Support can stop it before then. Your saved work and what you have
                 shared are not deleted: do that first. The{' '}
                 <a
                   href={viewToPath('privacy')}

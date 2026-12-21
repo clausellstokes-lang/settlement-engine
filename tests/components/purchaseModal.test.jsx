@@ -78,11 +78,13 @@ describe('PurchaseModal', () => {
   describe('the hydration gate', () => {
     afterEach(() => { mocks.storeState.auth.loading = false; });
 
-    test('HYDRATING: the premium upsell is blocked, under its own label', () => {
+    // Re-aimed by the words pass of 2026-12-21 (group A): the dialog's upsell line and its link were cut, so no
+    // subscription can be started from it in any state; subscribing stays on the plans page and in the Account.
+    test('HYDRATING: the dialog offers no subscription at all', () => {
       mocks.storeState.auth.loading = true;
       render(<PurchaseModal onClose={() => {}} />);
-      const upsell = screen.getByRole('button', { name: /subscribe to/i });
-      expect(upsell.disabled, 'a tier-unknown buyer can still start a second subscription').toBe(true);
+      expect(screen.queryByRole('button', { name: /subscribe to/i }), 'a tier-unknown buyer can still start a second subscription').toBeNull();
+      expect(screen.queryByText(/Buying credits often/i)).toBeNull();
       expect(screen.queryByText(/Redirecting/i)).toBeNull();
     });
 
@@ -97,14 +99,16 @@ describe('PurchaseModal', () => {
       }
     });
 
-    test('NON-VACUITY: auth.loading is the ONLY difference between blocked and live', () => {
+    test('NON-VACUITY: hydrating or not, the packs are drawn and no subscription is offered', () => {
       mocks.storeState.auth.loading = true;
       const { unmount } = render(<PurchaseModal onClose={() => {}} />);
-      expect(screen.getByRole('button', { name: /subscribe to/i }).disabled).toBe(true);
+      expect(screen.queryByRole('button', { name: /subscribe to/i })).toBeNull();
+      expect(screen.getAllByRole('button', { name: /Buy \d+ credits/i }).length).toBeGreaterThan(0);
       unmount();
       mocks.storeState.auth.loading = false;
       render(<PurchaseModal onClose={() => {}} />);
-      expect(screen.getByRole('button', { name: /subscribe to/i }).disabled).toBe(false);
+      expect(screen.queryByRole('button', { name: /subscribe to/i })).toBeNull();
+      expect(screen.getAllByRole('button', { name: /Buy \d+ credits/i }).length).toBeGreaterThan(0);
     });
   });
 });

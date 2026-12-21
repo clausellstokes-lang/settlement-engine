@@ -31,7 +31,7 @@ vi.mock('../../src/store/index.js', () => {
 // and 24), accepted; were 'The simulator derives the dossier; ... the next turn.' and 'A seed, your constraints and the prior state
 // feed one deterministic tick.'
 const LOOP_CAPTION = 'Your conditions forge the dossier; the dossier draws the maps; AI writes the narration from it; play sets the next conditions.';
-const TICK_CAPTION = 'Your conditions and what came before go in; the same start always forges the same settlement.';
+const TICK_CAPTION = 'Your conditions and what came before go in; the same start forges the same settlement.';
 
 async function plates() {
   const About = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
