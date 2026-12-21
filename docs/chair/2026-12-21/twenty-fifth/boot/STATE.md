@@ -1,7 +1,7 @@
 # BOOT lane STATE (lane/boot-2026-12-21)
 
 Seat: BOOT 1. Base: lane/fifth-join-2026-12-13 at 9dfdb81e176e7555b9c8b749e53b877ba3c72d84 (join 27).
-Written 13:52 UTC 2026-12-21. THE LIST IS DONE.
+Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) IN HAND (the chair's order of 13:53 UTC).
 
 ## ORDER (the seating message, point 3)
 - (a) reproduce on the base: build, smoke:boot, the cycle read whole.
@@ -79,6 +79,12 @@ Written 13:52 UTC 2026-12-21. THE LIST IS DONE.
 - WHAT RUNS IT: npm run check -> verify:dist (every tests/build file, VERIFY_DIST=1). The pre-push hook runs npm run check for every push that is not all lane/* refs, and CI's check job runs it. The pre-push hook on a lane/* push does NOT run it (typecheck:ratchet, typecheck:domain:strict, lint only). So: the hook (non-lane pushes) and a named test; no test added.
 - THE HARNESS GAP CURED (scripts/boot-smoke.mjs): jsdom's window inherits addEventListener, removeEventListener and dispatchEvent, so the harness never put them on the global scope a browser gives; lib/blotReach.js calls addEventListener at its top level and the blotLate chunk "threw" in the harness only. Defined them bound to the window, as the file's own header asks ("fix the environment instead"). The new harness on the BASE dist still fails: the 12-cycle, the shell, 164/633 initialised (proved).
 
+## (e) THE FIRST-PAINT BUDGETS, THE CSS AND THE ENGINE CHUNK (the chair, 13:53 UTC): no budget moves; one change a commit
+- e1 (vite.config.js): domain/userEditLines.js pinned to engine-core (a zero-import leaf; the eager store reads it synchronously since SERVED 1 G5, 67e93327). The ONE static path from main.jsx to coherence-lazy was main.jsx -> store/index.js -> store/settlementSlice.js -> domain/userEditLines.js (measured on the module graph; the "index -> spatial" edges were a chunk-name clash with domain/spatial/index.js's own chunk).
+  - closure raw 3,840,526 -> 1,363,223 (budget 1,175,492; RED); gzip 1,085,828 -> 427,008 (373,999; RED); Brotli 880,364 -> 357,021 (313,994; RED); chunks 12 -> 8.
+  - engine chunk 961,986 -> 961,991 (909,928; RED). CSS 22,963 (19,800; RED).
+  - turned green: engineChunkLazy (33/33), cultureProfilesLazy (5/5), vendorPdfLazy's two prose-leaf rows. smoke:boot PASS.
+
 ## RED ON THE BASE (before any change), the tests run
 - smoke:boot (above). tests/build/bootSmoke.test.js: 1 failed.
 - tests/build/vendorPdfLazy.test.js: 10 failed (engine absent from closure; FIX-B2 chunks absent; engine size; raw, gzip, Brotli budgets; chains-half tables; goods roster; two prose-leaf rows). After: 8 failed, each also red on the base (engine-absent and FIX-B2-absent turn green).
@@ -105,5 +111,6 @@ Written 13:52 UTC 2026-12-21. THE LIST IS DONE.
 
 ## RESUME PLAN
 1. git fetch origin lane/boot-2026-12-21; check it out; npm ci; npm run build; npm run smoke:boot (expect PASS).
-2. (a), (b), (c), (d) are built and pushed; the comparison of the build tests is in RED ON THE BASE.
-3. Nothing of the order is open. Wait for the chair; build nothing else.
+2. (a) to (d) done. (e) the chair's order of 13:53 UTC, word for word in substance: bring the first-paint closure (raw, gzip, Brotli), the render-blocking CSS and the engine chunk under their pinned budgets by the smallest changes that keep every page's behaviour (lazy imports where the entry pulls what first paint does not need; the chunk lists of vite.config); NO budget moves; one change a commit; after each, smoke:boot PASS and figures old beside new here; a budget that cannot be met without changing a page: stop that one, write why and the smallest answer, go on; then one line with the tip.
+3. Done in (e): e1. Next: the closure's remaining excess (measure what entry, engine-core, data carry that first paint does not need), then the CSS, then the engine chunk.
+4. Measure with the scratch closure walk (scripts/boot-smoke.mjs exports) and VERIFY_DIST=1 tests/build/vendorPdfLazy.test.js, firstPaintNonJs.test.js.

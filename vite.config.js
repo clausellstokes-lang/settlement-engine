@@ -1338,6 +1338,12 @@ export default defineConfig({
           // (tests/build/engineChunkLazy.test.js); pinned rather than orphaned (FP-G11). Its outward edges run
           // to engine-core / data / kernel only (lazy -> eager, the safe direction); engine-core imports none of
           // them (the closed set), so no chunk cycle forms (bootSmoke.test.js re-proves it per build).
+          // BOOT 1 (e): userEditLines.js is a zero-import leaf that the EAGER store now reads synchronously
+          // (store/settlementSlice.js :: backsLineNamesHidden, SERVED 1 G5), so pinned to coherence-lazy it made the
+          // entry statically import coherence-lazy, and data-lazy behind it. In engine-core it is a sink: its lazy
+          // readers reach it lazy -> eager, and engine-core gains no edge. MUST stay before the coherence-lazy rule.
+          if (id.includes('/src/domain/userEditLines.js'))
+            return 'engine-core';
           if (FIRSTPAINT2_LAZY_DOMAIN.some((frag) => id.includes(frag)))
             return 'coherence-lazy';
 
