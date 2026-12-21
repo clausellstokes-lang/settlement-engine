@@ -688,7 +688,9 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     .filter(Boolean);
 
   // ── Shadow economy estimate ───────────────────────────────────────────────
-  const baseShadowPercent = Math.round(Math.max(0, (flags.criminalEffective - 25) / 3));
+  // CRIME 3, step (ii) (the design of AB-5 point 4 (c), (f)): THE OPENING is read from crime BEFORE any crisis
+  // multiplier; a crisis reaches it by the lifts below alone (one table).
+  const baseShadowPercent = Math.round(Math.max(0, (Math.min(100, Math.max(0, flags.criminalPreStress)) - 25) / 3));
 
   // Stress conditions add to shadow economy — scaled by tier
   // Small settlements have no meaningful organised economy to capture

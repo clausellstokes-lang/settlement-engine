@@ -28,6 +28,11 @@ import { TITHES_RENTS_LINE, TITHES_RENTS_PLAIN_LINE } from './economy/incomeLine
 import { deriveEconomicComplexity } from './economy/prosperity.js';
 import { settleTheocraticFlag } from './safetyLineTruth.js';
 import { chooseOrPin } from './pipeline.js';
+import { criminalBrakesOf } from './economy/criminalPower.js';
+import { CRIME_READER_FROM_OWN_PART } from '../data/criminalPowerTuning.js';
+import { withHallCapture } from './narrativeGenerator.js';
+import { generateDefenseProfile } from './defenseGenerator.js';
+import { keepOfRecord } from '../domain/facts/keep.js';
 
 const NOT_HELD = Symbol('weightPass:not-held');
 /** @param {unknown} a @param {unknown} b */
@@ -92,11 +97,36 @@ export function weighFinalRecord(settlement, forgeWithoutForced, pins = null) {
   }
   const entry = settlement.economicState.incomeSources;
   layIncomeShares(settlement);
+  if (!held) layCriminalPower(settlement); // CRIME 3, step (iii): the road, after the income lines it reads
   if (settlement.economicState.incomeSources !== entry) {
     settleTithesLine(settlement);
     settleComplexityLabel(settlement, entry);
     const theocratic = settleTheocraticFlag(settlement.economicState, settlement.powerStructure?.factions); // the third settler: one way, true to false alone
     if (theocratic !== settlement.economicState) settlement.economicState = theocratic;
+  }
+  layDefenceAndRungs(settlement, held);
+  return settlement;
+}
+
+/**
+ * DEFENCE AND THE RUNGS, LAID AGAIN OVER A SETTLED RECORD, in place (CRIME 4, steps (iv) c and (vi); moved here whole by
+ * CRIME 5, step (vii), so the making and the town editor's step's end lay them by one function).
+ * @param {any} settlement @param {boolean} held the power structure is held (its pin): the rungs are not derived again
+ */
+export function layDefenceAndRungs(settlement, held) {
+  // CRIME 4, step (iv) c (R6): defence's crime part reads the crime reading from the settled record (the income rows, the
+  // powers, prosperity), so the profile is laid again over the weighed record by its one writer; where nothing moves,
+  // nothing is written
+  if (settlement.defenseProfile) {
+    const dp = generateDefenseProfile(settlement, keepOfRecord(settlement.economicState));
+    if (JSON.stringify(dp) !== JSON.stringify(settlement.defenseProfile)) settlement.defenseProfile = dp;
+  }
+  // CRIME 4, step (vi): the rungs last, in the one fixed order: the hall's capture state derived again by its ONE writer
+  // over the weighed record (the rungs read the new crime reading, which the income rows and defence can move without
+  // moving the powers); not under a held power structure; where nothing moves, nothing is written
+  if (!held && settlement.powerStructure) {
+    const hall = withHallCapture(settlement, /** @type {any[]} */ (settlement.npcs || []), { rederive: true });
+    if (JSON.stringify(hall) !== JSON.stringify(settlement.powerStructure)) settlement.powerStructure = hall;
   }
   return settlement;
 }
@@ -159,5 +189,49 @@ export function layIncomeShares(settlement) {
     .map((l) => ({ ...l, percentage: /** @type {[number, number]} */ (at.get(String(l.source)))[0] }))
     .sort((a, b) => /** @type {[number, number]} */ (at.get(String(a.source)))[1] - /** @type {[number, number]} */ (at.get(String(b.source)))[1]);
   settlement.economicState = { ...eco, incomeSources: laid };
+  return settlement;
+}
+
+/**
+ * THE ROAD ON THE HUNDRED (CRIME 3, steps (iii) and (iv) b; the design of AB-5 point 4 (b), (d)): the criminal power
+ * that does not hold the seat holds the points its money buys that remain after the brakes (`criminalBrakesOf`, the
+ * criminal houses' own part by R5's switch), in whole points; the other powers that stand openly
+ * share the rest of what they held in their own proportions (largest remainder, ties by their order), so the hundred
+ * stays whole and nothing is counted twice. A hidden power keeps its figure. Where nothing moves, nothing is written.
+ * @param {any} settlement
+ */
+export function layCriminalPower(settlement) {
+  const ps = settlement?.powerStructure;
+  const factions = /** @type {any[]} */ (ps?.factions || []);
+  // CRIME 3, step (iv) b: the points that remain after the brakes, from the criminal houses' own part (R5's switch)
+  const road = criminalBrakesOf(settlement, { part: CRIME_READER_FROM_OWN_PART ? 'own' : 'all' });
+  if (road.power == null) return settlement;
+  // every criminal power that does not hold the seat and stands openly shares the points, in its present proportion
+  // (a gap of the order closed with the smallest thing: the design names one criminal power; FOR STRIKING)
+  const isCrim = (/** @type {any} */ f) => f?.isGoverning !== true && f?.hidden !== true && (f?.category === 'criminal' || String(f?.faction) === road.power);
+  const crims = factions.map((f, i) => ({ f, i })).filter(({ f }) => isCrim(f));
+  if (!crims.length) return settlement;
+  const open = factions.map((f, i) => ({ f, i })).filter(({ f }) => !isCrim(f) && f?.hidden !== true);
+  const sumOf = (/** @type {Array<{ f: any }>} */ list) => list.reduce((a, { f }) => a + (Number(f.power) || 0), 0);
+  const pool = sumOf(open) + sumOf(crims);
+  const power = Math.min(pool, Math.round(road.points));
+  /** whole shares of `total` in the proportions of `list`'s powers (largest remainder, ties by their order) */
+  const shareOut = (/** @type {Array<{ f: any }>} */ list, /** @type {number} */ total) => {
+    const olds = sumOf(list);
+    const raw = list.map(({ f }) => (olds > 0 ? ((Number(f.power) || 0) * total) / olds : total / list.length));
+    const whole = raw.map(Math.floor);
+    let left = total - whole.reduce((a, v) => a + v, 0);
+    const order = raw.map((v, k) => ({ k, r: v - whole[k] })).sort((a, b) => b.r - a.r || a.k - b.k);
+    for (const { k } of order) { if (left <= 0) break; whole[k] += 1; left -= 1; }
+    return whole;
+  };
+  const next = factions.slice();
+  shareOut(crims, power).forEach((v, k) => { next[crims[k].i] = { ...crims[k].f, power: v }; });
+  shareOut(open, pool - power).forEach((v, k) => { next[open[k].i] = { ...open[k].f, power: v }; });
+  if (same(factions.map((f) => f.power), next.map((f) => f.power))) return settlement;
+  settlement.powerStructure = { ...ps, factions: next };
+  // the rungs last, in the one fixed order (R6): the hall's capture state derived again over the laid powers by its ONE
+  // writer, as the section regeneration derives it (`withHallCapture`, `rederive`)
+  settlement.powerStructure = withHallCapture(settlement, /** @type {any[]} */ (settlement.npcs || []), { rederive: true });
   return settlement;
 }

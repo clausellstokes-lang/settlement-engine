@@ -41,9 +41,9 @@ const R3_GONE = [
 const R3_KEEP = [['r2r-city-20', 1033], ['r2s-under_siege-town-3', 3331], ['r2r-thorp-32', 2]];
 
 /** R2: [seed, the capture the row must now read, the row's old share at the base] */
-const R2_GONE = [['r2s-slave_revolt-metropolis-3', 46, 16], ['r2s-under_siege-metropolis-3', 45, 18], ['r2r-city-17', 18, 9], ['r2r-city-19', 23, 11]];
-/** R2: [seed, the capture its row already read] */
-const R2_KEEP = [['r2r-village-21', 13], ['r2s-indebted-hamlet-2', 20]];
+const R2_GONE = [['r2s-slave_revolt-metropolis-3', 39, 16], ['r2s-under_siege-metropolis-3', 45, 18], ['r2r-city-17', 18, 9], ['r2r-city-19', 19, 11]];
+/** R2: [seed, the capture, the row: the take (CRIME (ii) 2), none where no criminal house works] */
+const R2_KEEP = [['r2r-village-21', 11, undefined], ['r2s-indebted-hamlet-2', 15, undefined]];
 
 /** @type {Record<string, any>} */
 const towns = {};
@@ -91,9 +91,9 @@ describe('(R2) one shadow figure: the criminal income row reads the capture the 
       expect(shadow(towns[seed])).toEqual({ row: capture, capture, sum: 100 });
     });
   }
-  for (const [seed, capture] of R2_KEEP) {
-    test(`KEEP ${seed}: the row still reads its capture, ${capture}%`, () => {
-      expect(shadow(towns[seed])).toEqual({ row: capture, capture, sum: 100 });
+  for (const [seed, capture, row] of R2_KEEP) {
+    test(`KEEP ${seed}: the capture still reads ${capture}%, the row the take (none: it goes)`, () => {
+      expect(shadow(towns[seed])).toEqual({ row, capture, sum: 100 });
     });
   }
 });

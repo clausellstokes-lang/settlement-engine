@@ -782,13 +782,13 @@ function safetyRatioOf(instFlags) {
  * THE CLIMATE RUNG (ALLEGIANCE-CAR2, the design §3.4): the strengths-only classifier (factionDynamics.js ::
  * computeCriminalCaptureState) over a settlement's CURRENT powers, institutions and config; draw-free. The
  * seam hands it to domain/people/hallCapture.js :: hallCaptureOf, which caps it at 'equilibrium'.
- * @param {{ config?: any, institutions?: any[], powerStructure?: { factions?: any[] } }} settlement
+ * @param {{ config?: any, institutions?: any[], powerStructure?: { factions?: any[] } }} settlement @param {number | null} [safetyRatio] CRIME 4 (vi): the caller's ratio
  * @returns {'none'|'adversarial'|'equilibrium'|'corrupted'|'capture'}
  */
-export function captureClimateOf(settlement) {
+export function captureClimateOf(settlement, safetyRatio = null) {
   const instFlags = getInstFlags(settlement?.config || {}, settlement?.institutions || []);
   const factions = Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [];
-  return computeCriminalCaptureState(factions, safetyRatioOf(instFlags), instFlags.inst || {});
+  return computeCriminalCaptureState(factions, safetyRatio ?? safetyRatioOf(instFlags), instFlags.inst || {});
 }
 
 /** The sets this step can answer (R-Q): every set whose atoms are settled before the power step. */

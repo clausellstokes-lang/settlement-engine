@@ -35,7 +35,7 @@ import {
 import { landMemberships, rankPowers } from './people/castPowers.js'; import { boundReflexives } from '../data/people/personMention.js'; import { dealingLinesOfTown } from './people/dealingLinesOfTown.js'; // E8b (WORDS-1, G20): the bound card lines' reflexive, resolved once the cards are final; E13b (G39): each pair's dealing lines in turn
 import { assignHandlers, dealAllegiances, leaveAllegianceReceipts } from '../domain/people/allegiance.js';
 import { hallCaptureOf, writeHallCapture } from '../domain/people/hallCapture.js';
-import { captureClimateOf } from './power/rulingStructure.js';
+import { captureClimateOf } from './power/rulingStructure.js'; import { captureSafetyRatioOf } from './economy/criminalPower.js'; // CRIME 4, step (vi): the rungs read the new sum
 import { withCaptureRelations } from './factionDynamics.js';
 import { cardInstitutionVeilOf } from '../domain/people/cardPowers.js';
 import { drawTies } from './people/ties.js';
@@ -930,7 +930,7 @@ export const generateArrivalScene = settlement => composeArrivalScene(settlement
  * @returns {*} the new power structure
  */
 export const withHallCapture = (settlement, npcs, opts = {}) => {
-  const hall = hallCaptureOf(settlement, { npcs, climate: captureClimateOf(settlement) });
+  const hall = hallCaptureOf(settlement, { npcs, climate: captureClimateOf(settlement, captureSafetyRatioOf(settlement)) });
   // the capture rows of the relation matrix READ the one state (the chair's ruling on car 2's STOP 3)
   return withCaptureRelations(writeHallCapture(settlement.powerStructure, hall, opts), hall.state);
 };

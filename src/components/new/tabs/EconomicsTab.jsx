@@ -3,7 +3,7 @@ import Button from '../../primitives/Button.jsx';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicEconomicsLedger.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionFold, FieldList, Account, Roll, MarkKey, ClerksWord, Entry, GroupLabel, Fold, CommaLine } from '../../organic/Devices.jsx';
+import { SectionFold, FieldList, Account, Roll, MarkKey, Entry, GroupLabel, Fold, CommaLine } from '../../organic/Devices.jsx';
 import { DEVICE_CHOICES, TRANSIT_KEYS } from '../../../design/organic/deviceChoices.js'; import { orderByName } from '../../../design/organic/lookOrder.js';
 import { tokenCase } from '../labelLadder.js';
 import { useStore } from '../../../store/index.js';
@@ -322,7 +322,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
           <Account unit="%" totalForm={LEDGER_CHOICES.total}
             rows={eco.incomeSources.map((src) => {
               const shownDesc = incomeDescShown(s, src, ordinaryIncomeLineOf);
-              return { name: <>{src.isCriminal && <><ClerksWord>Criminal</ClerksWord> </>}{churchLineShown(incomeDisplayName(src), s)}</>, note: shownDesc || null, figure: String(src.percentage) };
+              return { name: churchLineShown(incomeDisplayName(src), s), note: shownDesc || null, figure: String(src.percentage) };
             })}
             closing={revenuesOffTheLists(s).length > 0 ? <>Also earned, with no share recorded: {orderByName(revenuesOffTheLists(s), (r) => r.text).map((r, i) => <span key={r.text}>{i > 0 ? ' ' : ''}<strong>{r.text}</strong>, {r.desc}</span>)}</> : null} />
         </SectionFold>

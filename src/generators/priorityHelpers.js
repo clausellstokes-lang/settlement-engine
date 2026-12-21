@@ -332,20 +332,9 @@ export const getInstFlags = (config = {}, institutions = []) => {
     (s(RELIGIOUS_CONVERSION) ? 0.92 : 1) *
     (s('slave_revolt')         ? 0.72 : 1);
 
-  // ── Stress → crime amplification multipliers ─────────────────────────────
-  // Most crises drive crime up; occupation suppresses visible crime (it's underground).
-  const crimeStressMult =
-    (s('famine')               ? 1.35 : 1) *
-    (s('under_siege')          ? 1.25 : 1) *
-    (s('plague_onset')         ? 1.20 : 1) *
-    (s('occupied')             ? 0.60 : 1) *
-    (s('recently_betrayed')    ? 1.15 : 1) *
-    (s('indebted')             ? 1.20 : 1) *
-    (s('insurgency')           ? 1.25 : 1) *
-    (s('mass_migration')       ? 1.18 : 1) *
-    (s('wartime')              ? 1.20 : 1) *
-    (s(RELIGIOUS_CONVERSION) ? 1.22 : 1) *
-    (s('slave_revolt')         ? 1.30 : 1);
+  // ── Stress → crime: NO MULTIPLIER (CRIME 5, step (v); the chair's ruling (B) to CRIME 4, under the owner's words of
+  // 2026-12-21, 06:59 and 07:02 UTC): a crisis reaches crime by the opening's lift alone (`safetyProfile.js`), never by a
+  // multiplier on the crime strength; defence's crisis table keeps its `crime` column as data only.
 
   // ── Stress → military capability multipliers ──────────────────────────────
   // Occupation transfers command; succession void creates confusion; wartime boosts readiness.
@@ -381,15 +370,15 @@ export const getInstFlags = (config = {}, institutions = []) => {
   const religionSuppressCrime = Math.max(0.72, 1 - (pri.religion - 50) / 290);
   const criminalInstMult      = inst.hasCriminalInst ? 1.0 : 0.55;
 
-  // The crime reading BEFORE the stress multiplier (COHERENCE-UPKEEP-6, the chair's ruling 3 on REVIEW-UPKEEP-2):
-  // defence's Crime part reads this, and each crisis's effect on crime is a row of defence's one crisis table.
+  // The crime reading BEFORE any crisis (COHERENCE-UPKEEP-6, the chair's ruling 3 on REVIEW-UPKEEP-2); since step (v) of
+  // the crime lane it is also the strength every reader reads (no crisis multiplies it).
   const criminalPreStress =
     pri.criminal      *
     militarySuppressCrime *
     economyModCrime   *
     religionSuppressCrime *
     criminalInstMult;
-  const criminalEffective = Math.max(2, clamp(criminalPreStress * crimeStressMult));
+  const criminalEffective = Math.max(2, clamp(criminalPreStress));
 
   // ── Military effective score (0–100) ─────────────────────────────────────
   // Garrison quality scales with economic investment; high crime degrades effectiveness.

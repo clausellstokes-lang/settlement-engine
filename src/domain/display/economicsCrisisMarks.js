@@ -16,6 +16,7 @@
  * randomness, no clock, no write.
  */
 import { stoppingCrisesOf, rowStoppedBy, crisisMarkText, crisisOfMarkKind, markedDescription, ordinaryTimesLine, STOPPED_WORD, incomeShortOf, shortMarkText, rowMarkText, crisisNounOf, rowShortOf } from './crisisStoppedRow.js';
+import { isCriminalLine, criminalLineWords } from './incomeDisplayName.js'; // CRIME 7: the criminal line carries no house's mark or words
 import { liveHouseOf } from '../facts/presence.js'; // BAR3-LABELS-2 L3: the roster house a chain's catalogue house answers to
 import { serviceRowsOf } from '../dossier/entityLinks.js'; // BAR5-CHAINS CC1: the service rows as the Services and Institutions tabs read them
 
@@ -180,6 +181,7 @@ export function flowCrisisMarks(town, records, shown) {
  * @returns {string | null} the mark's kind, else null
  */
 export function incomeKindShown(town, src, crises = stoppingCrisesOf(town)) {
+  if (isCriminalLine(src)) return null; // CRIME 7: the "Underground Economy" is no one house's, so no house's mark
   const kind = rowStoppedBy(town, 'income', src, crises);
   if (kind !== null || !src || !tradeStoppedHere(town)) return kind;
   const title = folded(src.source);
@@ -242,7 +244,7 @@ export function incomeDescShown(town, src, ordinaryOf = null) {
   // live in the generator, which this layer does not import, `tests/build/domainGeneratorsBoundary.test.js`)
   // LEFT-CHAIN L7: the caller is told whether the share's working houses stand idle beside a mine at work (`forgeIdleHere`)
   const ordinary = mark === null && ordinaryOf ? ordinaryOf(src?.desc, town, { forgeIdle: forgeIdleHere(town, src) }) : null;
-  return churchLineShown(markedDescription(mark, ordinary ?? src?.desc), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : ordinary ?? src?.desc), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
 }
 
 /** The metal share's title (`crisisDependence.js :: INCOME_TRADE_HOUSES`). */
