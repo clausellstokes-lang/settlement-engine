@@ -26,26 +26,34 @@ Seated 2026-12-21 at 17:39 UTC (page SEAT-HIDING-3.txt). Every particular goes t
   house's push line; no carried figure; Reveal DM not built from the list. New case tests/security/shownPowerRowDoor.pglite.test.js
   (three cases, the list pinned): red on the lane before on each road; each of three branches red alone under its plant;
   taken out. HELD for READER 1. OWED AT THE JOIN: the parity check of the chain's list against the twin's.
-- (1) S8b, the chronicle cut and its looser forms, label 11: waiting on the chair's particulars by message (SECOND MESSAGE
-  not received by 18:17 UTC); each begun after them.
+- the chair's named order (1), 3b22f9d39: functionGrantClasses, two NOBODY rows for F1's helpers (real grants: revoked from
+  public, anon, authenticated); census 53 of 53; a plant (one revoke taken out) reds it on the real grants. HELD with F1.
+- the chair's ruling (2), c694f16c2: 227's head names the import read under F1 (comments alone).
+- the chair's named change (3)(a), 5c81abe8e: capturedHiddenPowerIds, the join check read on the same captured town served
+  with its capture card left open; the check unchanged; 8 of 8; a plant reds it. HELD for READER 1.
+- the chair's private measure (3)(b): done, sent by message 18:26 UTC.
+- (1) S8b, the chronicle cut, label 11: the particulars received about 18:15 UTC; S8b next.
 
 ## RED AND WHY (HIDING 3)
-- tests/security/capturedHiddenPowerIds.pglite.test.jsx, first case: after the named anchor move it reds at "every reference
-  still joins" (the Gallery's history line of the capture, which the maker closes, is no longer served with 227; green with 227
-  set aside). A STOP, sent; proposed: read the join from a road that still serves it, or a capture card left open.
-- tests/security/hostedDefaultGrants.pglite.test.js "every function in public has a row": RED with 86dfc7ae3 (the two new
-  helpers have no row in functionGrantClasses.js). A STOP sent 18:16 UTC; proposed: two NOBODY rows, a commit of its own.
+- capturedHiddenPowerIds first case: was red at its join line; GREEN at 5c81abe8e (the chair's ruling).
+- hostedDefaultGrants "every function in public has a row": red with 86dfc7ae3; GREEN at 3b22f9d39 (the chair's order).
 - the docs and ops pins HIDING 2 named (the chain's head or count): not mine, unchanged.
 
 ## QUESTIONS (HIDING 3)
-- F1 and the import read: not cut (it reads without the page's door). Proposed smallest answer: leave it, named in 227's head.
+- F1 and the import read: RULED, left; named in 227's head (c694f16c2).
 
 ## RESUME PLAN (HIDING 3; supersedes HIDING 2's below)
 1. Seat page SEAT-HIDING-3.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; the particulars by message from the chair.
-2. DONE: (2)(a) cure and re-aim, (2)(b) anchor (case still red: stop), (2)(c), (2)(d), (3) F1 (census red: stop).
+1b. THE CHAIR'S RULINGS (received about 18:15 UTC): (1) F1's two helpers get rows in functionGrantClasses.js under the chair's
+   named order, each with the class its real grants give after 227 (NOBODY only if 227 revokes execute from public, anon and
+   authenticated); passes on the real grants; a commit of its own; HELD with F1. (2) the import read is left; one line in 227's
+   head (the chair's words). (3)(a) capturedHiddenPowerIds: the join check moves to a capture card the maker leaves open, the
+   check unchanged; a commit of its own; a plant. (3)(b) a private measure, by message only. (4) the particulars received:
+   S8b (two shapes, a stable key, fail closed by kind, never by position; both roads; a plant per road); the chronicle cut by
+   an exact list of forms, chain and twin; label 11: one line to the chair, then STOP.
+2. DONE: (2)(a)-(d); (3) F1 with its grants rows; the import line; the capture join; the private measure.
 3. OPEN, each on the chair's particulars: (1) S8b (two shapes, listed and players' read, fail closed by kind; HELD; build to
    READER 1's case); (3) the chronicle cut and its looser forms, chain and twin; label 11 LAST (one line to the chair first).
-4. On the chair's word: the two grants rows (NOBODY) for F1's helpers; the capture case's join line.
 5. Then (4): related tests/security files by name, each alone, one worker; the reds by name here.
 6. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, hook on. No pull request. No supabase command.
 
