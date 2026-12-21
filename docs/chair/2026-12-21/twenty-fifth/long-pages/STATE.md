@@ -29,7 +29,7 @@ Updated: 2026-12-21 15:25 UTC.
 - 8e9f11c1 P2 HELD.
 - 07cf1b11 F1.
 - EVERY ROW BUILT.
-- The pictures: pictures/<page>-OLD.jpg (base 9dfdb81e) and pictures/<page>-NEW.jpg (lane), 390 wide, device scale 2, full length; pages home, about, guide, founders-hall, first-hundred, roadmap, pricing. Served by the dev server in e2e mode (the production build of both copies stops on load with a TDZ error, not this lane's).
+- The pictures (each pair OLD and NEW taken by the development server of its own tree, as the chair ordered at 13:08 UTC): pictures/<page>-OLD.jpg (base 9dfdb81e) and pictures/<page>-NEW.jpg (lane), 390 wide, device scale 2, full length; pages home, about, guide, founders-hall, first-hundred, roadmap, pricing. Served by the dev server in e2e mode (the production build of both copies stops on load with a TDZ error, not this lane's).
 
 ## RED ON THE BASE (before any change; 76 named files, 13 red)
 - tests/build/vendorPdfLazy.test.js (2 cases)
@@ -75,7 +75,7 @@ Updated: 2026-12-21 15:25 UTC.
 - tests/copy/wordsBuildC.pins.test.js (PLAIN-REST-1 2811); 'A place here is a thank-you. It grants no chair and no licence.'; 'A place here is a thank-you to the first hundred people to make a home in SettlementForge.'; F1
 - tests/ui/aboutManifesto.test.jsx, tests/copy/wordsBuildC.pins.test.js (PLAIN-REST-1 3596); "The Surveyor answers..."; "The Surveyor is the AI you ask about a settlement. It answers..."; A4
 
-## THE CHAIR'S NAMED CHANGES (re-aims, ruling of 13:59 UTC)
+## UNDER THE OWNER'S SIGNING (19:28:49 UTC, 2026-12-20): THE CHAIR'S NAMED RE-AIMS, ruling of 13:58 UTC
 - b508fd66 tests/components/handbookClaimsParity.test.js; roster toContain each of seven; not.toContain each of seven; G1
 - b508fd66 tests/components/handbookClaimsParity.test.js (3 anchors); "A link adds each settlement to the other"; "Forced institutions stay, and excluded ones stay out, when the settlement is forged again."; G1
 - b508fd66 tests/ui/howToUseLivingWorld.test.jsx:114-115 (anchor, toContain); "gives both npc contacts and conflicts that suit the relationship"; the same Forced line, lower case; G1
