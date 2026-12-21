@@ -17,17 +17,25 @@ Seat now: POP-UPS 7 (its section is the first below). Before it: POP-UPS 6. Befo
   - `91d87560` UNIT (5), K4: the Library's phone Filters press unfolds a row under itself in the flow (status lens and chips);
     a second press folds it. No sheet, scrim or dialog. Desk and tablet untouched; `primitives/BottomSheet.jsx` kept (the staff
     card editor's). NEW `tests/ui/libraryFiltersInPlace.test.jsx` (1), red on the base. `96ddad0f` its re-aims.
+  - `1c64640e` UNIT (5), K3: the cascade preview (`dossier/CascadePreviewPanel.jsx`) is a named part under the pending changes'
+    line: no fixed layer, blurred dim, side panel, dialog or Close mark; words, Apply and Cancel unchanged; mark to its heading;
+    Escape inside answers Cancel. NEW `tests/ui/cascadePreviewInPlace.test.jsx` (2), red on the base. `05ad0d05` its re-aims.
 - NOT FOUND LIVE: K5 (`gallery/GalleryFilterShell.jsx`'s sheet) is mounted only by `GalleryMapsSidebar.jsx`, drawn only on the
   Gallery's Maps and Campaigns tabs (doors closed). The Gallery's settlements list already folds its Filters in place. Left as it
   stands (the chair's ruling of 19:43 UTC: the dark ones are left).
 - RED ON THE BASE, NOT BY THIS LANE: `tests/ui/partyLinkView.test.jsx` (the same cases before and after K6);
   `tests/components/primitives/editorHalo.test.jsx` (2: the BottomSheet renders, a file this lane did not touch);
   `tests/components/phoneChromeFloor.census.test.js` (2, as POP-UPS 5 lists; its /settlements row not re-recorded here);
+  `tests/components/settlementWorkbenchMount.test.jsx` (1 or 2 by the run: the lazy mount's wait times out; it mocks the
+  cascade panel whole, so K3 cannot reach it); deepCraftKillList's rgbaLiterals now 109 (K3 took out the dim's one rgba;
+  the pin, 111, was already red at 110 on the base: not re-recorded).
   deepCraftKillList borderRadius 45 over 44 and rgbaLiterals 110 under 111 (as POP-UPS 6 lists).
 - RUN GREEN BY NAME after K6: galleryReportDialogLine, uiMiscHardening, galleryPage, warningsOnPaper, dialogExit.walker,
   uiA11yContract.walker, bottomAnchoredChrome.walker, reportInPlace. After K4: libraryMobile, mobilePrimitives,
   lookPanelsBottomSheet, lucideTotality, doorsCuresLibraryFilters, lookPanelsFoldMarks, wordsBuildC.pins, libraryToolbar,
-  lookSiteLibraryFinds, libraryFiltersInPlace.
+  lookSiteLibraryFinds, libraryFiltersInPlace. After K3: cascadePreviewOnPaper, cascadePreviewHonesty, cascadePreviewLinkedSaves,
+  dossierMobileGate, pendingChangesBarRefusal, pendingChangesBarScope, pendingNoticeOnPaper, dialogExit.walker,
+  uiA11yContract.walker, cascadePreviewInPlace.
 - NOT RUN: no browser case for K6.
 - THE TESTS RE-AIMED (file: old; new; cause K6):
   - `tests/components/uiMiscHardening.test.jsx`: role dialog, aria-modal "true", Escape on the window; role form, no aria-modal,
@@ -35,13 +43,17 @@ Seat now: POP-UPS 7 (its section is the first below). Before it: POP-UPS 6. Befo
   - `tests/components/galleryReportDialogLine.test.jsx`: role dialog; role form.
   - `tests/components/libraryMobile.test.jsx` (K4): aria-haspopup "dialog"; none, aria-expanded "false". A dialog after the
     press; no dialog.
+  - `tests/ui/cascadePreviewOnPaper.test.jsx` (1) and `tests/ui/cascadePreviewHonesty.test.jsx` (3) (K3): role dialog; role
+    region named "Cascade preview".
 - FOR STRIKING: OLD the report a plate on a dimmed page with a title bar and a Close mark; NEW a form in the page's flow under the
   press, its title and fields as before, no Close mark (Cancel does it).
   OLD the phone's Library Filters a sheet from the window's foot with a title and Close; NEW a row under the press, no title, no
   Close (a second press folds it).
+  OLD the cascade preview a side panel over a blurred dim with a Close mark; NEW a part under the pending changes' line, its
+  heading, lines, Apply and Cancel as before, no Close mark (Cancel does it).
 - CHOICES NOT BUILT: none.
-- RESUME PLAN (POP-UPS 7): (1) fetch the lane; its tip carries this file. (2) UNIT (5) next: K3 (cascade preview), K2 (export),
-  K1 (feedback: a page). K6 and K4 built; K5 dark. (3) Then (4) P1 HELD, (6) G1, the small list
+- RESUME PLAN (POP-UPS 7): (1) fetch the lane; its tip carries this file. (2) UNIT (5) next: K2 (export), K1 (feedback: a page).
+  K6, K4, K3 built; K5 dark. (3) Then (4) P1 HELD, (6) G1, the small list
   (1), (4), (5) of POP-UPS 5, MONEY last (each to the chair first). (4) Browser set-up as POP-UPS 5's.
 
 ## POP-UPS 6 (begun 08:35 UTC on 2026-12-21)
