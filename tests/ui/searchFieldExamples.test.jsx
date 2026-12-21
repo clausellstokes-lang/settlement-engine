@@ -78,10 +78,10 @@ describe('(L) the Library\'s search', () => {
 
 describe('(D) the Designer\'s one search', () => {
   it('prints its words as they were and then ", e.g. blacksmith"; its spoken name stays the words it had', () => {
-    const { container } = render(<StripSearch search="" setSearch={() => {}} placeholder="Search institutions, services and goods" example={DESIGNER_SEARCH_EXAMPLE} />);
+    const { container } = render(<StripSearch search="" setSearch={() => {}} placeholder="Search this section" example={DESIGNER_SEARCH_EXAMPLE} />);
     const input = container.querySelector('input');
-    expect(input.getAttribute('placeholder')).toBe('Search institutions, services and goods, e.g. blacksmith');
-    expect(input.getAttribute('aria-label')).toBe('Search institutions, services and goods');
+    expect(input.getAttribute('placeholder')).toBe('Search this section: blacksmith');
+    expect(input.getAttribute('aria-label')).toBe('Search this section');
   });
   it('without an example the strip\'s other fields read as they did', () => {
     const { container } = render(<StripSearch search="" setSearch={() => {}} />);

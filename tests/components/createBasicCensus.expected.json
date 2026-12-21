@@ -176,13 +176,13 @@
    "name": "Terrain",
    "options": [
     "From the trade route",
-    "Plains / farmland",
-    "Forest / woodland",
+    "Farmland",
+    "Forest",
     "Rolling hills",
     "River valley",
     "Coastal",
     "Mountain",
-    "Desert / arid"
+    "Desert"
    ],
    "value": "From the trade route"
   },
@@ -444,13 +444,13 @@
    "name": "Terrain",
    "options": [
     "From the trade route",
-    "Plains / farmland",
-    "Forest / woodland",
+    "Farmland",
+    "Forest",
     "Rolling hills",
     "River valley",
     "Coastal",
     "Mountain",
-    "Desert / arid"
+    "Desert"
    ],
    "value": "From the trade route"
   },

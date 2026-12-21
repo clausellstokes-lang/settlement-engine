@@ -305,7 +305,7 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
           <label htmlFor="useCustomContent" style={{display:'flex',alignItems:'center',gap:8,cursor:'pointer',padding:'8px 10px',marginBottom:12,border:`1px solid ${on?swatch.magic:BORDER2}`,background:on?'rgba(124,58,237,0.06)':CARD}}>
             <input id="useCustomContent" aria-label="Use my custom content" type="checkbox" checked={on} onChange={e=>updateConfig({useCustomContent:e.target.checked})} style={{accentColor:swatch.magic,width:15,height:15,flexShrink:0}}/>
             <span style={{fontSize:FS.sm,fontWeight:700,color:on?swatch.magic:SECOND,fontFamily:sans}}>Use my custom content</span>
-            <span style={{fontSize:FS.xxs,color:MUTED,marginLeft:'auto',textAlign:'right',lineHeight:1.3}}>{customCount} item{customCount===1?'':'s'} · institutions, services, resources, trade, powers, stressors &amp; chains</span>
+            <span style={{fontSize:FS.xxs,color:MUTED,marginLeft:'auto',textAlign:'right',lineHeight:1.3}}>{customCount} item{customCount===1?'':'s'}: institutions, services, resources, trade, powers, stresses and chains</span>
           </label>
         </Wide>);
       })()}
@@ -357,13 +357,13 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
         <div className={F}><Lbl topic="terrain">Terrain</Lbl>
           <Sel ariaLabel="Terrain" value={config.terrainOverride||'auto'} onChange={e=>updateConfig({terrainOverride:e.target.value})}>
             <option value="auto">From the trade route</option>
-            <option value="plains">Plains / farmland</option>
-            <option value="forest">Forest / woodland</option>
+            <option value="plains">Farmland</option>
+            <option value="forest">Forest</option>
             <option value="hills">Rolling hills</option>
             <option value="riverside">River valley</option>
             <option value="coastal">Coastal</option>
             <option value="mountain">Mountain</option>
-            <option value="desert">Desert / arid</option>
+            <option value="desert">Desert</option>
           </Sel>
         </div>
       </Cells>

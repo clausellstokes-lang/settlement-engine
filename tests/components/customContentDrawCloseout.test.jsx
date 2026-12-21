@@ -72,7 +72,7 @@ describe('the wizard close-out while the custom content page is closed', () => {
     doors.open = true;
     seed({ primaryDeityRef: REF, targetCampaignId: 'c1' });
     render(<WizardCloseout />);
-    expect(screen.getByText('Placed in The Marches · patron Oru of the Ford')).toBeTruthy();
+    expect(screen.getByText('Placed in The Marches, patron Oru of the Ford')).toBeTruthy();
     cleanup();
     seed({ primaryDeityRef: REF });
     const { container } = render(<WizardCloseout />);

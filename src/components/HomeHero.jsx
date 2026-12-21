@@ -323,7 +323,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
         />
       )}
     <section
-      aria-label="Make a settlement"
+      aria-label="Forge a settlement"
       style={{
         // Deep Craft material: a FLAT parchment plate (hairline rule, no rounded
         // corners or drop shadow) framed at LANDING_MAX (master's composition).

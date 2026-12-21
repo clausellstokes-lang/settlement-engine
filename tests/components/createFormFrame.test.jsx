@@ -409,7 +409,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       const strip = body.querySelector('.cr-strip');
       const pressedBefore = [...body.querySelectorAll('[aria-pressed]')].length;
       fireEvent.click([...strip.querySelectorAll('button')].find((b) => b.textContent === 'Expand all'));
-      const heads = [...body.querySelectorAll('button[aria-expanded]')].filter((b) => / services, (collapse|expand)$/.test(b.getAttribute('aria-label') || ''));
+      const heads = [...body.querySelectorAll('button[aria-expanded]')].filter((b) => / services$/.test(b.getAttribute('aria-label') || ''));
       expect(heads.length, 'every house a head').toBeGreaterThan(5);
       expect(heads.filter((b) => b.getAttribute('aria-expanded') !== 'true' || !b.textContent.endsWith('▾')).length, 'open: aria-expanded and its mark').toBe(0);
       const rows = [...body.querySelectorAll('[role="button"].svc-card-row')];
@@ -577,7 +577,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
           useStore.setState({ campaigns: [{ id: 'c1', name: 'The Marches' }], institutionToggles: { a: { require: true }, b: { forceExclude: true } } });
           useStore.getState().updateConfig({ priorityEconomy: 80, targetCampaignId: 'c1' });
         });
-        expect(closeout().querySelector('.cr-closeout-focal')?.textContent).toBe('Economy-led, 1 forced · 1 excludedPlaced in The Marches');
+        expect(closeout().querySelector('.cr-closeout-focal')?.textContent).toBe('Led by economy, 1 forced, 1 excludedPlaced in The Marches');
         drawsNothing(closeout(), 'the close-out, steered');
         // steered by a foundation alone
         act(() => {

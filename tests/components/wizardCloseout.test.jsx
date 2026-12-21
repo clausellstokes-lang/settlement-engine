@@ -70,7 +70,7 @@ describe('WizardCloseout — W-2 close-out card', () => {
     useStore.__set({ config: { priorityEconomy: 80, priorityMagic: 70 } });
     render(<WizardCloseout />);
     // Emphasis is now the focal "<x>-led" delta, not a quiet "Priorities:" line.
-    expect(screen.getByText(/Economy · Magic-led/)).toBeTruthy();
+    expect(screen.getByText(/Led by economy and magic/)).toBeTruthy();
     // …and "Nothing set" no longer shows, since the config deviated.
     expect(screen.queryByText(/nothing set/i)).toBeNull();
   });
@@ -88,7 +88,7 @@ describe('WizardCloseout — W-2 close-out card', () => {
     });
     render(<WizardCloseout />);
     // Bank + iron forced; Temple excluded — surfaced as the delta, not buried.
-    expect(screen.getByText(/2 forced · 1 excluded/)).toBeTruthy();
+    expect(screen.getByText(/2 forced, 1 excluded/)).toBeTruthy();
     expect(screen.queryByText(/fully procedural/i)).toBeNull();
   });
 });
