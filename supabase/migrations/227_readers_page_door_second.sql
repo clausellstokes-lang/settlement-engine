@@ -38,6 +38,10 @@
 --   form 225 reads, matched as 225 matches its forms: (i) the house's name with every apostrophe dropped; (ii) the house's slug
 --   printed as words. No other form. The twin: src/domain/display/galleryVeil.js :: veilChronicle. It only removes.
 --
+--   (FORMS, the second reader's nit) A HIDDEN HOUSE WHOSE NAME IS EMPTY IS CUT BY ITS LABEL'S SLUG: 225's _closed_house_forms is
+--   restated letter for letter but its slug, which reads the label where the name is empty, as the twin does
+--   (src/domain/display/chronicleHouseForms.js). Every read of the one gathering takes it. It only removes.
+--
 -- -- WHAT THIS DOES NOT DO
 --   S4 and S8: a shared map's member, the import read and the retiring frozen page are read as 226 reads them.
 --   C1: a settlement's lifecycle line is not matched (its news id is not made from its history line).
@@ -46,7 +50,7 @@
 --   No table, column or stored row is touched, and no reader's grant.
 --
 -- @rollback: re-run 226's _shared_veil_now, _party_link_served and _page_door_cut(jsonb, text[], boolean, text[]), and 225's
--- _shared_row, and 225's _closed_chronicle_cut; then drop function public._without_push_lines(jsonb, text[]),
+-- _shared_row, and 225's _closed_chronicle_cut and _closed_house_forms; then drop function public._without_push_lines(jsonb, text[]),
 -- public._reader_power_keys().
 -- -----------------------------------------------------------------------------
 
@@ -462,3 +466,50 @@ begin
 end;
 $$;
 revoke all on function public._closed_chronicle_cut(jsonb, jsonb, text[]) from public, anon, authenticated;
+
+-- -- 6. (FORMS, the second reader's nit) 225's _closed_house_forms, letter for letter but its slug: the name, else the label where
+-- the name is empty (as the twin), each run of what is not a letter A to Z or a figure one underscore, trimmed, lowered. It only
+-- removes: a house with a name keeps every form it had.
+create or replace function public._closed_house_forms(rec jsonb, closed text[])
+returns table (home text, form text, t text)
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  with h as (
+    select case when jsonb_typeof(i0.v) = 'array' then 'nested' else 'roster' end as home, i.v
+      from jsonb_array_elements(case when jsonb_typeof(rec -> 'institutions') = 'array' then rec -> 'institutions' else '[]'::jsonb end) as i0(v)
+     cross join lateral jsonb_array_elements(case when jsonb_typeof(i0.v) = 'array' then i0.v else jsonb_build_array(i0.v) end) as i(v)
+    union all
+    select 'defense', i.v
+      from jsonb_each(case when jsonb_typeof(rec #> '{defenseProfile,institutions}') = 'object' then rec #> '{defenseProfile,institutions}' else '{}'::jsonb end) as b
+     cross join lateral jsonb_array_elements(case when jsonb_typeof(b.value) = 'array' then b.value else '[]'::jsonb end) as i(v)
+    -- (5) (EDIT MODE 16) a house removed from the town, kept for the veil alone, as if it stood
+    union all
+    select 'gone', i.v
+      from jsonb_array_elements(case when jsonb_typeof(rec -> 'goneInstitutions') = 'array' then rec -> 'goneInstitutions' else '[]'::jsonb end) as i(v)
+  ), c as (
+    select h.home, h.v,
+           case when jsonb_typeof(h.v -> 'name') = 'string' then h.v ->> 'name' end as nm,
+           case when jsonb_typeof(h.v -> 'label') = 'string' then h.v ->> 'label' end as lb,
+           case when jsonb_typeof(h.v -> 'id') = 'string' then h.v ->> 'id' end as id
+      from h
+     where jsonb_typeof(h.v) = 'object'
+       and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', h.v), '')) = any(closed)
+       and ('institution:' || coalesce(public._gallery_veil_card_id('institution', h.v), '')) = any(closed)
+  )
+  select c.home, 'lname', lower(btrim(coalesce(c.nm, ''))) from c
+  union all
+  select c.home, 'slug', lower(btrim(regexp_replace(coalesce(nullif(c.nm, ''), c.lb, ''), '[^a-zA-Z0-9]+', '_', 'g'), '_')) from c
+  union all
+  select c.home, 'crime', x.sp from c cross join lateral unnest(public._crime_house_spellings(c.v)) as x(sp)
+  union all
+  select c.home, 'print', p.t
+    from c
+   cross join lateral unnest(array[c.nm, regexp_replace(c.nm, '\s*\([^)]*\)\s*$', ''), c.id]) as b(x)
+   cross join lateral (values (regexp_replace(b.x, '^.*\.', ''))) as l(last)
+   cross join lateral (values (replace(translate(left(l.last, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') || substr(l.last, 2), '_', ' '))) as r(pr)
+   cross join lateral unnest(array[b.x, btrim(r.pr), regexp_replace(r.pr, '^\s+|\s+$', '', 'g')]) as p(t)
+   where b.x is not null;
+$$;
+revoke all on function public._closed_house_forms(jsonb, text[]) from public, anon, authenticated;
