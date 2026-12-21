@@ -1,6 +1,6 @@
 # STATE: HOOKS 1 (lane/hooks-2026-12-21, cut from lane/fifth-join-2026-12-13 at b81a15f6)
 
-Written 2026-12-21 06:59 UTC.
+Written 2026-12-21 07:23 UTC.
 
 BUILT
 - (a) MEASURE: sent to the chair by message. Features 28, dealt with replacement, 16 of 24 towns held one twice. Tells 30 and speech 30, already no repeat until used up. Hooks, 0 of 24 towns.
@@ -9,10 +9,13 @@ BUILT
 - (c) part two, FIRST TWO LISTS: the sheet at 6c30ccfa (other 40 new, economy 24 new, each with its beat). WIRED IN THE TIP COMMIT ALONE (src/data/npcData.js NPC_FACTION_LOYALTY.other 80, .economy 48; src/domain/hookThemes.js one row a line). Every new line passes hookTruthViolations on the 24 towns (0 refusals). The two reds listed under RED stand from 49b15c19 on.
 - (c) part two, the six other lists: on the sheet and WIRED (833c9c0d government 48; f82a113e criminal 36, military 48, magic 16, religious 36, small_settlement 36). All eight lists of NPC_FACTION_LOYALTY are doubled: 174 lines to 348. Every new line passes hookTruthViolations on the 24 towns. A new military or religious line presumes the command or the office (it is not named in the TRUE_OF_ANY_HOLDER sets), so it is refused to a holder outside its list, as the list's old lines are.
 - On the 24 towns at the tip: no hook twice in any town; a feature, tell or speech twice only past its store's size; the by-title lists now feed no one (no list runs dry).
+- THE SECOND SHEET, NOT WIRED (03b37d0e, 142f9165): features +34, tells +30, speech +30, each store to ninety; the other hook list +40 to 120.
+- AGAINST THE CHAIR'S RULINGS, said to the chair: its messages of 06:20 to 06:53 UTC reached this seat in one batch after a4fb8652 was pushed. So the six lists after other and economy were wired though the chair had ruled no more wiring (833c9c0d, f82a113e), the stores stand doubled and not at ninety, and the re-aims are a file a commit, not one commit. Nothing was undone; the chair rules whether the six lists come out (plain revert commits, no force).
+
 RED AND WHY
-- BY THE WIRING OF THE HOOK LISTS (from 49b15c19; a roll lands by the list's size), two left, both green on the base:
-  - tests/lint/poolDominance.walker.test.js, no ceiling sits loose: NPC_FACTION_LOYALTY top1 0.15 over its measure 0.1070, top5 0.3109 over 0.2307. The cure is the tighten door of scripts/census/pool-dominance.mjs, which is the chair's door: not run here.
-  - tests/domain/facts/finalRecordCensus.test.js, NOT VACUOUS: the sample town V:dp-town-107 no longer stores the hook 'Three guards have gone missing' (the other three anchors hold). It needs another sample town that stores a hook the record refuses: not found yet.
+- tests/domain/facts/finalRecordCensus.test.js, NOT VACUOUS: LEFT RED by the chair's ruling, not weakened. The sample town V:dp-town-107 no longer stores the hook 'Three guards have gone missing' (the other three anchors hold). A NEW SAMPLE TOWN MUST HOLD: a stored person's hook that the final record refuses (the old one: a line that presumes guards in a town of no standing force), found by the test's own findings() over a birth of the plan's shape (the SAMPLE rows and plan ids are in the test's head).
+- NOT CHECKED: whether a NOT row of tests/generators/tailTies4Batch1.test.js or tailTiesBatch2.test.js went vacuous (the line gone because the roll moved, not because the fact refuses it). Check: on the base, list which NOT rows printed the line before the fact's cure; on the tip, confirm the seed's roll still lands on the line when the declaration is taken off on a scratch copy.
+- tests/lint/poolDominance.walker.test.js: GREEN by name (17 of 17) on the tightened row; see SIGNED, below.
 - tests/lint/samenessHideable.walker.test.js TOTALITY (src/data/rumors/rumorLines.js RUMOR_LINES unregistered): red on the base too, not this lane's.
 - tests/generators/hookThemeDraws.test.js pin:no-hook-is-lost (2123 for 2144): red on the base too, not this lane's.
 - tests/lint/boundCardLinesReaders.walker.test.js (names src/domain/townEdit/personAttribute.js) and tests/lint/oneSpelling.walker.test.js (3 cases): red on the base too, not this lane's.
@@ -37,14 +40,15 @@ TESTS RE-AIMED (each file in a commit of its own, twice: after the first two lis
 - tests/generators/terrainPoolsHookLines.test.js (c7c6b9f4, 5a511b13): the landlocked witness soak1k-33 to soak1k-17.
 - NOT CHECKED: whether a NOT row of the two tailTies files went vacuous by the same move (the line gone for the roll's sake, not the fact's).
 
-SIGNED BY THE SEAT
-- none
+SIGNED, NAMED BY THE CHAIR (06:53 UTC: 'the dominance ceilings of the loyalty hooks' store move with the store's ordered growth')
+- scripts/census/pool-dominance.register.json, the row ledger:npcData:NPC_FACTION_LOYALTY alone: top1 0.15 to 0.0288, top5 0.3109 to 0.1207, lines 40 to 80, the figures the tighten door wrote (the higher of its two corpora). The door also lowered 67 other rows; those were put back as they were, since the chair named this store alone.
 
-RESUME PLAN
-1. Read the seating message's units (a) to (d) in the chair's file, the chair's common page, and this STATE.
-2. The two reds under RED AND WHY: ask the chair for the tighten door on poolDominance; find a sample town for finalRecordCensus (its SAMPLE rows and plan ids are in the test's head).
-3. A line the owner strikes on the sheet: take it out of its array in src/data/npcData.js; for a feature, tell or speech also its ledger row under docs/census/declarations (renumber ids, lower pool.lines); for a hook also its row in src/domain/hookThemes.js. A struck hook line moves seed witnesses: run the five files under TESTS RE-AIMED and re-aim the same way (a seed that still shows the case), each file in a commit of its own. TIES 1 writes other parts of npcData.js: touch the named arrays alone.
-4. If the chair rules the by-title lists owed: sheet first, then src/data/personHooksByTitle.js.
-5. Count the stored reference files that move by (b) and (c); list them here; record none.
-6. (d) only after the chair rules on the measure; a new case file under tests/security, red first, with a plant.
+RESUME PLAN (the chair's order of 06:36 UTC; this lane goes whole to the next account and has not joined)
+0. Read the chair's seating message for HOOKS 1, its common page, the chair's rulings of 06:20 to 06:53 UTC on 2026-12-21 (ask the chair of the day for them), and this STATE. Ask first whether the six lists wired against the ruling stay.
+1. THE SECOND SHEET TO NINETY: written whole on NEW-LINES.md (features 34, tells 30, speech 30), none wired, none still to write. Wire ONCE, after the owner's strike, all lists together: the three arrays in src/data/npcData.js and their ledgers under docs/census/declarations (rows, pool.lines).
+2. THE HOOKS' LISTS AS RULED: other to 120 (80 wired, 40 more on the sheet, not wired); economy and government to 48 each (wired). Wired beyond the ruling: criminal 36, military 48, magic 16, religious 36, small_settlement 36. Not doubled: the by-title lists (src/data/personHooksByTitle.js, 45 titles, 182 lines), dealt only when a list runs dry. A new hook line needs its beat row in src/domain/hookThemes.js. Every wiring moves the seed witnesses: one pass of re-aims after the last wiring, over the five files under TESTS RE-AIMED, and the tighten door again for the loyalty row.
+3. (d) THE NAMED HOOK, NOT BUILT. The chair's design: a named hook is stored as a goal is (the finished text and the same target record); it names a PERSON or a POWER only (a house has no rename road); the hooks join the rename surfaces for person and power; it is hidden as a goal is. One hook in three, chosen by a key, never a new draw. Red first, a plant on a scratch copy, a NEW case file under tests/security. ONE MEASURE IS OWED TO THE CHAIR BEFORE (d), named in the chair's private notes.
+4. STORED TOWNS THAT MOVE: not counted. (b) moves the feature of any stored town that held one twice; every larger store moves every stored person's feature, tell, speech and hook. The stored reference towns are recorded again ONCE, through the signed door, after hooks, ties and names are all wired; on no lane before.
+5. THE EDGE BUNDLE (supabase/functions/_shared/engineBundle.js) still holds the old stores; it is not rebuilt on a lane.
+6. PINS, in order: finalRecordCensus's sample town (RED AND WHY, first line); the tailTies NOT rows' vacuity check; then the re-aims of item 2.
 7. Push by: git push origin HEAD:refs/heads/lane/hooks-2026-12-21. No pull request, ever.
