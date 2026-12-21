@@ -23,7 +23,7 @@ import { useEffect, useRef, useState } from 'react';
 import ImageCropper from './ImageCropper.jsx';
 import Button from '../primitives/Button.jsx';
 import { validateImageFile, uploadGalleryCover } from '../../lib/imageUpload.js';
-import { BORDER, BORDER2, CARD, CARD_ALT, INK, BODY, GOLD, MUTED, RED, sans, FS, SP } from '../theme.js';
+import { BORDER2, CARD_ALT, BODY, MUTED, RED, sans, FS, SP } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
@@ -140,16 +140,23 @@ export default function CoverImageField({ value = '', onChange, ownerId, settlem
         role="button"
         tabIndex={0}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inputRef.current?.click(); } }}
+        // LOOK 1, row L3 (the census's owner sheet: the drop zone's dashed line and pale fill): the house's blot in the
+        // secondary action's sepia ink (styles/blot.css draws the patch), its line and its fill off, as Button draws a blot;
+        // while a file is dragged over it the ink deepens the step a pointer's hover gives.
+        className="sf-blot"
         style={{
           display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6,
           padding: `${SP.md}px ${SP.sm}px`, minHeight: 96, textAlign: 'center',
-          border: `1.5px dashed ${dragOver ? GOLD : BORDER}`,
-          background: dragOver ? CARD_ALT : CARD, color: BODY, cursor: 'pointer',
-          fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), transition: 'border-color 120ms, background 120ms',
+          border: '1px solid var(--blot-line, transparent)',
+          background: 'var(--blot-fill, transparent)',
+          '--blot-ink': dragOver ? 'color-mix(in srgb, var(--oc-btn-blotsepia), #1c1409 8%)' : 'var(--oc-btn-blotsepia)',
+          '--blot-words': 'var(--oc-btn-blotsepiaink)',
+          color: `var(--blot-on, ${BODY})`, cursor: 'pointer',
+          fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile),
         }}
       >
-        <span style={{ color: INK, fontWeight: 800 }}>Choose an image</span>
-        <span style={{ color: MUTED }}>JPEG, PNG, WebP or GIF, up to 8&nbsp;MB.</span>
+        <span style={{ color: 'inherit', fontWeight: 800 }}>Choose an image</span>
+        <span style={{ color: 'inherit' }}>JPEG, PNG, WebP or GIF, up to 8&nbsp;MB.</span>
       </div>
       {error && <ErrorLine text={error} />}
       <input ref={inputRef} type="file" accept="image/*" onChange={onPick} aria-label="Choose a cover image file" style={{ display: 'none' }} />
