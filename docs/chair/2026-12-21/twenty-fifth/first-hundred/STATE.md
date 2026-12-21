@@ -32,8 +32,9 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
   on base and lane); `tests/build/vendorPdfLazy.test.js` 5 of 59 without dist verification, 3 budget cases with it.
 - `phoneChromeFloor.census`: after (c) its tree count reads 605 where the base read 604 (one more file, the same
   failure, its floor 613); otherwise identical to base.
-- Red by (e), owed as the (f) re-aims (their own commit): `tests/design/firstHundredGrammar.test.jsx` 2 of 10 (it mocks
-  the hand list), `tests/config/firstHundred.test.js` 1 of 5 (it pins the hand list empty).
+- Red by (e), cured by the (f) re-aims (their own commit): `tests/design/firstHundredGrammar.test.jsx` was 2 of 10 red
+  (it mocked the hand list), now 10/10; `tests/config/firstHundred.test.js` was 1 of 5 red (it pinned the hand list
+  empty), now 5/5.
 - Red on base before any change: `profileColumnGrants.pglite` 6/6 green, `hostedDefaultGrants.pglite` 53/53 green.
 - STOP (d), sent to the chair: with 228, `tests/security/profileColumnGrants.pglite.test.js` reds (1: the new column
   `first_hundred_shown` has no class) and `tests/security/hostedDefaultGrants.pglite.test.js` reds (31: the two new
@@ -68,11 +69,19 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
 ## TESTS RE-AIMED
 - `tests/copy/wordsBuildC.pins.test.js` row 2811: NEW '...the first hundred people to make a home in SettlementForge.'
   -> '...the first hundred people to sign in to SettlementForge.'; cause: the order's (e) sentence; in the (e) commit.
+- (f) re-aims, one commit (sha in RESUME PLAN line 4), cause: the hand list left the config for the server's rows:
+  - `tests/config/firstHundred.test.js` 'ships EMPTY': `FIRST_HUNDRED` is [] -> the config has no `FIRST_HUNDRED`, and
+    `listedHonorees()` with no rows is [] (added beside it); count 0 and remaining 100 unchanged.
+  - `tests/design/firstHundredGrammar.test.jsx`: the states were the config's mocked list -> the server's read mocked
+    at the client, as a signed-in visitor, the page awaited; named rows 'Ada of the MarchesMapped the first river
+    delta.Since 2026' / 'Brannoc' -> 'Ada of the MarchesA' / 'BrannocB' (the name and its letter circle; the server
+    serves no note or year); (c)'s style walk sets aside the shared avatar primitive's root as it sets aside the shared
+    Button (the word walk unchanged).
 
 ## RESUME PLAN
 1. (d) pushed `9b9a9d9a73`: migration 228 + security file, HELD; STOP on the two registry cases until the chair names the rows.
 2. (e) pushed `41c445c008`, HELD.
-3. (c) pushed (the commit after `41c445c008`), HELD.
-4. Next (f) re-aims of `tests/config/firstHundred.test.js` and others, a commit of their own.
-5. Then (g) pictures at 390 px, OLD beside NEW.
+3. (c) pushed `e23e0197e4`, HELD.
+4. (f) re-aims pushed (the commit after `e23e0197e4`).
+5. Next (g) pictures at 390 px, OLD beside NEW.
 6. If the chair names the registry rows: one commit, `tests/security/functionGrantClasses.js` + `profileColumnGrants`.
