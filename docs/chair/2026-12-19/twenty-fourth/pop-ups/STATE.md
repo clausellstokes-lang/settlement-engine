@@ -77,6 +77,8 @@ Seat now: POP-UPS 8 (its section is the first below). Before it: POP-UPS 7. Befo
   control's spoken description and the title of what a press unfolds.
   OLD the visitor's house-button Save had no hover title; NEW "Saves once you sign in." (its title before 430b0e65).
 - CHOICES NOT BUILT: none.
+- POP-UPS 8 CLOSES AT ITS LINE (written 13:57 UTC on 2026-12-21). NOT BUILT: UNIT (4) (stopped, the chair's ruling asked); UNIT
+  (d) (refuted, the chair's word asked); MONEY $2, $1, $5 (nothing begun in code; $1 and $5 not yet measured whole).
 - RESUME PLAN (POP-UPS 8): (1) fetch the lane; its tip carries this file. (2) UNIT (6) AND THE SMALL LIST ARE WHOLE. (3) UNIT
   (4) and UNIT (d) wait for the chair's rulings above. (4) MONEY: $3 AND $4 BUILT. NEXT $2 (the founder's
   plate, `founders/ChairDrawer.jsx`, live on /founders: a right-side panel on a scrim; proposed: unfolds under the plates' list
