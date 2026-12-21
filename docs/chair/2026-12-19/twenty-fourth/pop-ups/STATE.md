@@ -81,7 +81,12 @@ Seat now: POP-UPS 9 (its section is the first below). Before it: POP-UPS 8. Befo
   - `tests/security/houseDescEyeClosed.test.jsx` (the chair's named re-aim): the helper reads the page and presses Back;
     `tally` asserts a page for every trigger pressed (equal, above zero); names "popover" to "profile page" in cases 3
     and 4. BEYOND THE LETTER, NAMED TO THE CHAIR: `triggersIn` finds `button[data-institution-link]` (it found
-    aria-haspopup "dialog", gone with the pop-up).
+    aria-haspopup "dialog", gone with the pop-up). THE CHAIR'S RULING (15:30 UTC): it STANDS, on the condition that the mark
+    flags exactly the triggers the attribute flagged. COUNTED (the case's 66 births, the players' page, each face): BASE
+    `9d62aaf1`, `button[aria-haspopup="dialog"]`; TIP `dd757d85`, `button[data-institution-link]`: eye closed, at rest and
+    eye open each: Services tab 4010 and 4010; Power tab 2191 and 2191; inside the opened power details 0 and 0. At the
+    tip `button[aria-haspopup="dialog"]` counts 0 on every face. The census red (21 against 19) is FIX 1's named re-aim:
+    left (the chair's word).
 - RED ON THE BASE (`9d62aaf1`), NOT BY THIS LANE, the same after P1: `tests/security/houseDescReadCensus.test.js` (the
   pinned total: 21 counted, 19 pinned; sent to the chair); dossierPhoneFloorAllViews (2); phoneChromeFloor.census (3);
   peopleRollProves (1, the counter); upkeepVocation (1); deepCraftKillList (borderRadius, rgbaLiterals);
