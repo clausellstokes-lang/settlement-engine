@@ -52,7 +52,7 @@ export default function AccountPublicName() {
               onChange={(e) => setTyped(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && save()}
               style={{
-                flex: 1, minWidth: 0, padding: `${SP.xs}px ${SP.sm}px`, border: `1px solid ${GOLD}`,
+                flex: '1 1 0', width: 0, minWidth: 0, padding: `${SP.xs}px ${SP.sm}px`, border: `1px solid ${GOLD}`,
                 fontSize: FS.lg, fontFamily: serif_, fontWeight: 600, outline: 'none',
               }}
               // eslint-disable-next-line jsx-a11y/no-autofocus -- focus the inline name editor when it opens, as the display name's does
