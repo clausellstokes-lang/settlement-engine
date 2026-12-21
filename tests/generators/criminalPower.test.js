@@ -76,3 +76,11 @@ describe('crime cuts order by a share of what remains, never by taking points', 
     expect(orderAfterCrimeOf(80, 0, T)).toBe(80);
   });
 });
+
+describe('R3: every number of the build stands in ONE file of named constants, each the owner\'s to strike', () => {
+  it('the one file holds the measured numbers the rules are tested on', async () => {
+    const { CRIMINAL_POWER_TUNING } = await import('../../src/data/criminalPowerTuning.js');
+    expect(CRIMINAL_POWER_TUNING).toEqual(T);
+    expect(Object.isFrozen(CRIMINAL_POWER_TUNING)).toBe(true);
+  });
+});
