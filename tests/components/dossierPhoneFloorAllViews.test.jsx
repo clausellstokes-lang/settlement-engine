@@ -1112,12 +1112,16 @@ describe('THE PHONE FLOORS — every dossier view', () => {
     // first exists because a single-valued accordion pushed a row shut, and the
     // roster tabs are full of them. An empty record means the second half of the
     // walk did nothing and the coverage is back to being a click order.
+    // RE-AIMED (FIX 3): `> 0` -> `=== 0`, the same line's new value. The Power tab was switched in place to the register
+    // (76976ceea8, TABS SWITCH F 1, T-19 point 2): its powers and roster are folds drawn as <details>, whose content stands in
+    // the document open or shut, so no single-valued accordion is left on the dossier. A single-valued accordion that returns
+    // reds this line, and the walk's second pass, which stands, is to be proved again on it.
     const openedOneAtATime = Object.values(routes).reduce((n, r) => n + r.length, 0);
     expect(
       openedOneAtATime,
-      `the walk opened nothing one-at-a-time across ${visited.length} views — `
-      + 'either no accordion is single-valued any more, or the second pass stopped working',
-    ).toBeGreaterThan(0);
+      `the walk opened ${openedOneAtATime} row(s) one-at-a-time across ${visited.length} views; the dossier holds no `
+      + 'single-valued accordion since the Power tab became the register (76976ceea8): re-prove the second pass on the one that returned',
+    ).toBe(0);
 
     // ── THE DECLARED-CHROME MARKER, BOUNDED ──────────────────────────────────
     expect(
