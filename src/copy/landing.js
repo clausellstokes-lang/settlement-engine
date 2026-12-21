@@ -64,7 +64,7 @@ export const landing = {
     // 2026-10-31 derives a quarrel again, voice.receipts.conflict, which §02 names.
     // Re-grounded 2026-11-04 at the rung-1 landing: the travellers' inn gave way to a blacksmith
     // lifted by the nearby resources and terrain. An OWNER VETO POINT.)
-    body:  'The rest follows from the place: where the road runs, who holds power, what was cut down and never grew back. Or set it all yourself.',
+    body:  'The rest follows from the place: where the road runs, who holds power, what was cut down and never grew back.',
     // ⛔ THE SECTION-LEVEL ASK IS GONE (owner, 2026-09-19, taking the draft's
     // recommendation): ONE ask at the top and ONE at the end. `cta` ("Forge a
     // settlement") is DELETED rather than left unrendered — an unused copy key
