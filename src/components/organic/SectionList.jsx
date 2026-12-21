@@ -1,3 +1,4 @@
+import '../../styles/a11yLazy.css';
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Surface } from './Manuscript.jsx';
 import './sectionList.css';

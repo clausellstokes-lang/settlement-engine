@@ -89,6 +89,7 @@
  * there in full; a door that re-rendered itself from a promise would be exactly the state
  * this file does not hold.
  */
+import '../../styles/a11yLazy.css';
 import { useState } from 'react';
 
 import '../../styles/organicDevices.css';

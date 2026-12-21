@@ -1,3 +1,4 @@
+import '../../styles/a11yLazy.css';
 import Button from '../primitives/Button.jsx';
 
 /**

@@ -18,6 +18,7 @@
  * recorded JUDGMENT, not an omission.
  */
 
+import '../../styles/organicMotion.css';
 import { useMemo, useState } from 'react';
 import {
   BookOpen, ChevronLeft, ChevronRight, GitBranch, Landmark, MapPin, ScrollText,

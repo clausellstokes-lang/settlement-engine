@@ -1,3 +1,4 @@
+import '../../styles/organicMotion.css';
 import '../../styles/organicKit.css'; // the kit's sheet, loaded with the kit (CURES REDS 2, unit 6)
 import { houseDevice, HOUSE_MOTTO } from '../../design/organic/logo.js';
 import { emblem } from '../../design/organic/ornament/compose.js';

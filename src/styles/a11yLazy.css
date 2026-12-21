@@ -1,0 +1,14 @@
+/* a11yLazy.css: rules of a11y.css that only lazily loaded pages draw, cut whole and in their order out of a11y.css
+   (BOOT 2, STOP 2: the render-blocking sheet). Each module that draws one of these classes imports this sheet, so it
+   loads with that page's chunk. */
+
+/* From LINK REACH 1 (a11y.css): a CHOSEN control keeps its own colour under the pointer. */
+.lk-verb[aria-pressed='true'] { --sf-link-ink: var(--_ink); }
+.lk-db__choice .lk-verb[aria-pressed='true'] { --sf-link-ink: var(--lk-db-gold); }
+.lk-sl-list a[aria-current] { --sf-link-ink: var(--_ink); }
+
+/* ── CURES LOOK B 1 ─────────────────────────────────────────────────────────────────────────────────────────────────
+ * (18) THE MAIN BUTTON'S GOLD: on the paper the main action's blot takes the deeper gold (`--oc-btn-blotgold`,
+ * design/organic/instruments.js); on a painting or a dark ground (the landing's first screen and its dark closing
+ * scene, the dark field, a settlement's dark bar) it keeps today's gold. Its words stay dark on both. */
+.sf-landing-hero, .sf-landing-scene-dark, .oc-field, .lk-db { --oc-btn-blotgold: var(--oc-btn-primary); }

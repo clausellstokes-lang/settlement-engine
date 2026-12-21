@@ -17,6 +17,7 @@
  * and decorative chips are plain spans (§3.8); <section aria-labelledby> + h2.
  */
 
+import '../../styles/a11yLazy.css';
 import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 // Home's own outline (CURES LOOK 4, (h1)(a)): each cream scene's sheet dissolves along it (siteLate.css, its section).
 import '../../styles/wash/wash-home.css';

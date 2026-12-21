@@ -1,3 +1,4 @@
+import '../../styles/organicMotion.css';
 import { useMemo, useState } from 'react';
 
 import { t } from '../../copy/index.js';
