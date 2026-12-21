@@ -130,7 +130,8 @@ describe('TAIL-TIES-2 batch 1', () => {
     expectNoSeedFailures(passed, 'no passed threat is drawn while one stands, and the alliance still stands');
     // RE-AIMED BY THE NEW KINDS (TIES 3): r2r-thorp-13's alliance is now dealt Shared Allegiance; r2r-thorp-8 is the lowest
     // r2r-thorp of 200 that prints the calm alliance's line (no threat stands there)
-    expect(ties(town('r2r-thorp-8')).some((t) => tieText(t).includes('joined against a threat that has since passed')), 'r2r-thorp-8').toBe(true);
+    // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): r2r-thorp-106 is now the lowest r2r-thorp of 200 that prints the calm line (was r2r-thorp-8)
+    expect(ties(town('r2r-thorp-106')).some((t) => tieText(t).includes('joined against a threat that has since passed')), 'r2r-thorp-106').toBe(true);
     const outside = collectSeedFailures(['r2s-under_siege-city-0', 'r2s-under_siege-metropolis-0', 'r2s-plague_onset-city-0', 'r2r-thorp-45'], (seed) => {
       expect(hooks(town(seed)).filter((h) => h.includes('someone from outside the settlement') || h.includes('toward a visitor from outside')), seed).toEqual([]);
     });
