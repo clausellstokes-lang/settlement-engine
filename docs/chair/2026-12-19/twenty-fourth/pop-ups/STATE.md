@@ -25,6 +25,10 @@ Seat now: POP-UPS 8 (its section is the first below). Before it: POP-UPS 7. Befo
     the part's presses end in the part, as the ground's did (a host menu stays open). NEW `tests/components/
     launchGatedInPlace.test.jsx` (3), red on the base. Re-aims `cd62154c`, `6f133803`, `60d2775a`, `35c9a404`, and the file
     of `launchGatedExport` (below).
+  - `ff3f05f2` MONEY $4, HELD ALONE (named to the chair): the "Available at launch" pill (`primitives/LaunchGatedExport.jsx`)
+    is drawn on no hover or focus; its words stay the control's description (aria-describedby), letter for letter, drawn for
+    no eye, and stand in plain sight in the part $3 unfolds. Its red case: the $4 describe of `launchGatedInPlace`. `6707b344`
+    its re-aim.
 - NOT BUILT, REFUTED BY MEASURE: UNIT (d), THE SAVE LIMIT (sent to the chair). A probe on the real store: signed in, tier free,
   3 of 3 saves: `canSave()` is true (`TIER_GATE[tier].maxSaves > 0`), so the press takes the save path, never the sign-in door;
   the server's refusal prints `errors.libraryFull` letter for letter under the control (role alert, the danger ink); the
@@ -62,17 +66,23 @@ Seat now: POP-UPS 8 (its section is the first below). Before it: POP-UPS 7. Befo
     `exportGalleryException`, `launchLock.dossier`, `e2e/flow-d-export.spec.js`: the dialog so named; the region so named.
     `tests/components/primitives/editorHalo.test.jsx` A6: EDITOR_GROUND's files lose AvailableAtLaunchDialog.jsx.
     `tests/lint/dialogExit.walker.test.js` floor 23; 22. SIGNED BY THE SEAT.
+  - MONEY $4: `tests/components/launchGatedExport.test.jsx` two cases: the pill shown (display block) on hover and on focus;
+    drawn for no eye (clipped, no tooltip role, no layer) on hover, leave, focus and blur.
   - `tests/ui/dossierRailLive.test.jsx` (tidy, no check loosened): the title and branch read a help mark no line draws; each
     line asserted to draw no mark, no tooltip, no "About"; the count equality kept with no mark; `HELD` left with its reader.
 - FOR STRIKING: OLD Ctrl or Cmd and K opened "Go to" on a torn sheet; NEW the key does nothing.
   OLD a gated control's press opened "Available at launch" on a dimmed page with a title bar, a Close mark and OK; NEW the
   same title, sentence and OK unfold under the control in the page's flow, no Close mark.
+  OLD a gated control's hover or focus drew the "Available at launch" pill under it; NEW nothing is drawn; the words are the
+  control's spoken description and the title of what a press unfolds.
   OLD the visitor's house-button Save had no hover title; NEW "Saves once you sign in." (its title before 430b0e65).
 - CHOICES NOT BUILT: none.
 - RESUME PLAN (POP-UPS 8): (1) fetch the lane; its tip carries this file. (2) UNIT (6) AND THE SMALL LIST ARE WHOLE. (3) UNIT
-  (4) and UNIT (d) wait for the chair's rulings above. (4) MONEY: $3 BUILT. NEXT $4 (the hover pill, `LaunchGatedExport.jsx`;
-  its red case is written: the $4 describe of `launchGatedInPlace`, kept out of $3's commit), then measure $1, $2, $5 (live or
-  dark), each word for word in a commit of its own, its old place, new place and words to the chair as built. (5) Browser: `npm run dev -- --mode e2e --port 5173` and a scratch config at the root (`executablePath`
+  (4) and UNIT (d) wait for the chair's rulings above. (4) MONEY: $3 AND $4 BUILT. NEXT $2 (the founder's
+  plate, `founders/ChairDrawer.jsx`, live on /founders: a right-side panel on a scrim; proposed: unfolds under the plates' list
+  in the flow, its words and its "Close" kept, the scrim's spoken "Close this founder's plate" gone with the scrim), then
+  measure $1 (`PurchaseModal.jsx`: its openers read `purchasesOpen`) and $5 (App.jsx's checkout notices), each word for word in
+  a commit of its own, its old place, new place and words to the chair as built. (5) Browser: `npm run dev -- --mode e2e --port 5173` and a scratch config at the root (`executablePath`
   `/opt/pw-browsers/chromium`, trace off, never committed); a spec on 5174 needs the configured server's three variables
   from `playwright.config.js`.
 
