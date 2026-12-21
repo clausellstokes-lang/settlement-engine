@@ -9,7 +9,6 @@ import {getCompatibleResources} from '../generators/terrainHelpers';
 import { GOLD, INK, MUTED, SECOND, BODY, BORDER2, CARD, sans, FS, swatch } from './theme.js';
 import { useStore } from '../store/index.js';
 import { ANON_SIZES, SIZE_LABEL, SIZE_LADDER } from '../config/tierFacts.js';
-import HelpPopover from './compendium/HelpPopover.jsx';
 import Button from './primitives/Button.jsx';
 import Disclosure from './primitives/Disclosure.jsx';
 import { useRealmMagicDefault } from './generate/useRealmMagicDefault.js';
@@ -66,14 +65,12 @@ const popRange = (tier) => {
 // src/styles/createForms.css). The words, the "?" marks and their spoken names, every handler and value stay. Today's
 // path (Advanced at a desk) is drawn exactly as before.
 const SheetPath=createContext(false);
-function Lbl({children,topic}){
+function Lbl({children}){
   const sheet=useContext(SheetPath);
-  if(sheet)return<div className="sg-field-label"><span>{children}</span>{topic&&<HelpPopover topic={topic} name={children}/>}</div>;
+  if(sheet)return<div className="sg-field-label"><span>{children}</span></div>;
   const base={fontSize:FS.xs,fontWeight:700,color:SECOND,letterSpacing:'0.05em',textTransform:'uppercase',marginBottom:4};
-  // P126 / CP-1: optional inline Compendium help. HelpPopover self-gates
-  // on flag('compendiumInlineHelp') and renders null when off, so the
-  // label is byte-identical until the flag is flipped on.
-  if(topic)return<div style={{...base,display:'flex',alignItems:'center',gap:5}}><span>{children}</span><HelpPopover topic={topic} name={children}/></div>;
+  // No "?" beside a label (the owner's order of 2026-12-21: "Remove the ? And their associated text"): a `topic` a caller
+  // hands is not read.
   return<div style={base}>{children}</div>;
 }
 function Sel({value,onChange,children,ariaLabel}){if(useContext(SheetPath))return<select aria-label={ariaLabel} value={value} onChange={onChange}>{children}</select>;return<select aria-label={ariaLabel} value={value} onChange={onChange} style={{width:'100%',padding:'5px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.sm,background:CARD,fontFamily:sans,color:INK,cursor:'pointer'}}>{children}</select>;}

@@ -2,8 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicServicesBill.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { Entry, InfoPill, SectionFold, ClerksWord } from '../../organic/Devices.jsx';
-import { SECTION_HELP } from '../../../copy/sectionHelp.js';
+import { Entry, SectionFold, ClerksWord } from '../../organic/Devices.jsx';
 import { tokenCase } from '../labelLadder.js';
 import { Ts } from '../tabConstants';
 import { useStore } from '../../../store/index.js';
@@ -181,7 +180,6 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
       <div ref={root}>
         <NarrativeNote note={narrativeNote} />
         <div className="lk-services-head">
-          <InfoPill text={SECTION_HELP.services} />
           {b.hasCustom && <span className="lk-services-hint">custom content</span>}
         </div>
         {b.ordinaryLine && <p className="lk-services-line lk-i" data-testid="services-ordinary-times">{b.ordinaryLine}</p>}

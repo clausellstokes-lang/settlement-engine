@@ -14,7 +14,6 @@
  */
 
 import { FS, sans } from '../theme.js';
-import SurveyorGlossary from '../guidance/SurveyorGlossary.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
@@ -24,11 +23,8 @@ import { chromeFontSize } from '../../design/proseScale.js';
 export default function HealthPip({ pip }) {
   const mobile = useIsMobile();
   if (!pip) return null;
-  // W-GUIDE-2 §6: the band word is a "what am I reading?" glossary affordance
-  // (stability-band term). This replaces the native title= teaching tooltip —
-  // one migration off the shrink-only title= census — with the uniform in-place
-  // glossary card. Honesty-gated: if the band has no glossary entry, the word
-  // renders as plain text.
+  // The band's word is plain text: its "?" and the glossary note it opened left the site (the owner's order of 2026-12-21,
+  // "Remove the ? And their associated text"). No title, no hover note stands in their place.
   return (
     <span
       data-testid="health-pip"
@@ -38,7 +34,7 @@ export default function HealthPip({ pip }) {
         fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, fontFamily: sans, color: pip.color,
       }}
     >
-      <SurveyorGlossary id={`stability-${String(pip.band).toLowerCase()}`}>{pip.band}</SurveyorGlossary>
+      {pip.band}
     </span>
   );
 }

@@ -29,7 +29,6 @@ import '../../../styles/organicDevices.css';
 import '../../../styles/organicFoundations.css';
 import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionHead, GroupLabel, labelWords } from '../../organic/Devices.jsx';
-import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 import { statusCase, tokenCase } from '../labelLadder.js';
 import { useMemo } from 'react';
 import { causalBandWord, deriveCausalState, variablePolarity } from '../../../domain/causalState.js'; import { foundationRowsWithheld } from '../../../domain/display/foundationInputShown.js'; // AR-3
@@ -199,7 +198,7 @@ export default function SubstrateTab({ settlement, reader = false }) {
           conditions, which is why a row can disagree with its home page's first-survey reading)
           and the "Under pressure" callout is CUT: it restated the rows sorted worst-first right
           below it (999/1000). The sixteen rows are the engine view and stay (R7). */}
-      <SectionHead id="substrate-foundations" pill={SECTION_HELP.foundations}>
+      <SectionHead id="substrate-foundations">
         <span data-testid="substrate-title">Foundations</span>
       </SectionHead>
       <p className="lk-foundations-sub lk-detail">What is holding, what is strained</p>

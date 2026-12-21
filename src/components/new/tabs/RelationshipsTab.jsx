@@ -1,4 +1,3 @@
-import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 import React, { useState, useMemo } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicRelationships.css';
@@ -262,7 +261,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
     <Surface as="article" className="lk-page lk-relationships-page">
 
       {/* Neighbour Network */}
-      {neighbours.length>0&&<SectionFold id="relationships-neighbours" head={`Neighbour Network (${neighbours.length})`} pill={SECTION_HELP.relationships}>
+      {neighbours.length>0&&<SectionFold id="relationships-neighbours" head={`Neighbour Network (${neighbours.length})`}>
         {neighbours.map((link,i)=><NeighbourEntry key={link.id||i} link={link} settlement={r}/>)}
       </SectionFold>}
 

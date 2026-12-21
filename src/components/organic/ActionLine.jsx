@@ -56,6 +56,7 @@ const AS_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, just
   color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
   boxShadow: undefined, transition: undefined, whiteSpace: undefined });
 const cx = (...a) => a.filter(Boolean).join(' ');
+const HELD = /\b(Cartographer|sign(?:ed)? in|sign-in|credits?|account)\b/i;
 const NO_STORE = () => () => {};
 const RUNNING = () => true;
 const TYPESET = () => false;
@@ -99,7 +100,10 @@ export function ActionLine({ words, hint = null, state = null, launch = false, q
   const lineRef = useRef(/** @type {HTMLSpanElement | null} */ (null));
   const split = priceOf(hint);
   const said = launch ? AT_LAUNCH : (state ?? split.price);
-  const mark = launch || quiet ? null : split.hint;
+  // NO "?" (the owner's order of 2026-12-21: "Remove the ? And their associated text"): a line's explanation is drawn no more. HELD
+  // FOR THE CHAIR'S RULING, drawn as before until it comes: an explanation that names a plan, a sign-in or credits, where it may
+  // be the only statement of what the press needs.
+  const mark = launch || quiet || typeof split.hint !== 'string' || !HELD.test(split.hint) ? null : split.hint;
   const by = [described, said ? stateId : null].filter(Boolean).join(' ') || undefined;
   // THE QUIET WORD'S SECOND LINE, the last resort: measured as the line's room changes; a mark of the part's own (`data-two`), so a
   // render of the line does not take it away. A LINE WITH NO QUIET WORD that one line cannot hold (`data-wrap`) stands on two lines

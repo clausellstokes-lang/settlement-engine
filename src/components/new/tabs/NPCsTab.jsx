@@ -3,7 +3,6 @@ import '../../../styles/organicDevices.css';
 import '../../../styles/organicPeopleRoll.css';
 import { Surface } from '../../organic/Manuscript.jsx';
 import { ClerksWord, Fold, GroupLabel, SectionHead, Verb, labelWords } from '../../organic/Devices.jsx';
-import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 import { useStore } from '../../../store/index.js';
 import { flag } from '../../../lib/flags.js';
 import CardVoice, { CardRoots } from '../../primitives/CardVoice.jsx';
@@ -255,7 +254,7 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedI
       <div ref={root}>
         <NarrativeNote note={narrativeNote} />
         <div className="lk-people-head">
-          <SectionHead pill={SECTION_HELP.npcs}>{`${npcs.length} Key NPCs`}</SectionHead><AddMark kind="person" label={TOWN_PAGE_WORDS.addPerson} />
+          <SectionHead>{`${npcs.length} Key NPCs`}</SectionHead><AddMark kind="person" label={TOWN_PAGE_WORDS.addPerson} />
           {pinnedCount > 0 && <span className="lk-people-tally" title={TALLY_TITLE}><ClerksWord>{pinnedCount} pinned</ClerksWord></span>}
           {onRerollNPCs && <DieMark label="Regenerate NPCs" onPress={onRerollNPCs} />}
         </div>

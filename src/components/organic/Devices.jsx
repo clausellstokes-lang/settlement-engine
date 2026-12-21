@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import Rule from './Rule.jsx';
 import Button from '../primitives/Button.jsx';
 import { slugify } from '../../kernel/slugify.js';
@@ -43,14 +43,14 @@ export function SheetHead({ name, particulars: given = [], parts = null, order =
 }
 
 /**
- * A section's head at the head size, with its "?" pill beside it when the live page prints one (the pills stay). A head
- * given as a string is spelled by `headCase` (deviceChoices :: headIn).
+ * A section's head at the head size. No "?" stands beside it (the owner's order of 2026-12-21: "Remove the ? And their
+ * associated text"): a `pill` handed by an older caller is not read. A head given as a string is spelled by `headCase`
+ * (deviceChoices :: headIn).
  */
-export function SectionHead({ children, pill = null, as: Tag = 'h2', id, headCase = DEVICE_CHOICES.headCase }) {
+export function SectionHead({ children, as: Tag = 'h2', id, headCase = DEVICE_CHOICES.headCase }) {
   return (
     <div className="lk-sechead">
       <Tag className="lk-sechead__text" id={id}>{typeof children === 'string' ? headIn(children, headCase) : children}</Tag>
-      {pill && <InfoPill text={pill} />}
     </div>
   );
 }
@@ -76,39 +76,10 @@ export function pillTipPlace(pill, tip, view, gap = 6, edge = 8) {
  * The house's Button with every inline mark of its box unset (the flows' filter words do the same, EconomicsLedger.jsx ::
  * AS_WORDS), so that the kit's sheet alone draws the "?" and the button draws nothing of its own.
  */
-const NO_STORE = () => () => {};
-const RUNNING = () => true;
-const TYPESET = () => false;
 const AS_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
   minHeight: undefined, padding: undefined, border: undefined, borderRadius: undefined, '--sf-btn-bg': undefined,
   color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
   boxShadow: undefined, transition: undefined, whiteSpace: undefined });
-
-/**
- * The circled "?" pill, kept by the owner's ruling (X-42): the circle painted, the plain words under it. THE WORDS UNFOLD IN PLACE
- * (POP-UPS 3, N2; the owner's order of 13:01 UTC on 2026-12-20, "the only pop up in the whole site is now just the sign in", and
- * the plan's line (3)): a real button (the house's) the keyboard reaches; a press unfolds the words right after the "?", in the
- * page's own flow, no layer and no box; pressed again, or Escape on the "?" or inside the words, they fold and the writing mark is
- * on the "?". Hover and focus open nothing and a press outside folds nothing (a note in the page's flow would move the page under
- * the pointer). It is not a layer: Escape pressed in another field does nothing to it. The words are its description, open or
- * closed. Nothing is stored. Typeset without a script (the sample pages), the sheet shows the words on hover as before.
- */
-export function InfoPill({ text }) {
-  const [open, setOpen] = useState(false);
-  const running = useSyncExternalStore(NO_STORE, RUNNING, TYPESET); // true where the device runs, false when typeset
-  const ref = useRef(null);
-  const pressRef = useRef(null);
-  const id = `info-pill-${slugify(text, { max: 48 })}`;
-  useEffect(() => foldOnEscape(open, ref, pressRef, () => setOpen(false)), [open]);
-
-  return (
-    <span ref={ref} className={cx('lk-pill', running && 'lk-pill--running', open && 'lk-pill--open')}>
-      <Button ref={pressRef} className="lk-pill__press" style={AS_DRAWN} aria-label="What this shows" aria-describedby={id} aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}><span className="lk-pill__q">?</span></Button>
-      <span className="lk-pill__tip" id={id} role="tooltip">{text}</span>
-    </span>
-  );
-}
 
 /**
  * Escape folds an unfolded "?" when pressed on it or inside its words, the writing mark on the "?"; pressed elsewhere (another
@@ -545,17 +516,16 @@ export function Fold({ summary, children, open = false }) {
 /**
  * A SECTION OF A SETTLEMENT'S PAGE (F2, the proving Economics tab, 2026-12-05). IT DOES NOT FOLD (CURES AFTER 12, unit C7; the
  * owner's words of 2026-12-19: "sections in the dossier itself are collapsible. They should not be. Remove those."; Z-15 point
- * 5): a plain heading at the head size, the "?" pill beside it when the page prints one, over a body that always stands. The
+ * 5): a plain heading at the head size (no "?" beside it: the owner's order of 2026-12-21), over a body that always stands. The
  * head is no control and draws no fold's mark. The head's line and the body keep their class names (`lk-secfold__summary`,
  * `lk-secfold__body`) so that a sheet placing a mark in the head's line still matches, and the heading keeps its id (the
  * bookmark's section links go to it). An `open` handed by a tab is no longer read: every section stands open.
  */
-export function SectionFold({ head, pill = null, id, headCase = DEVICE_CHOICES.headCase, children }) {
+export function SectionFold({ head, id, headCase = DEVICE_CHOICES.headCase, children }) {
   return (
     <div className="lk-secfold">
       <div className="lk-sechead lk-secfold__summary">
         <h2 className="lk-sechead__text" id={id}>{typeof head === 'string' ? headIn(head, headCase) : head}</h2>
-        {pill && <InfoPill text={pill} />}
       </div>
       <div className="lk-secfold__body">{children}</div>
     </div>
