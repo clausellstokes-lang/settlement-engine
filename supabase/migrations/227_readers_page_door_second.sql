@@ -34,6 +34,10 @@
 --   served. 225's _closed_chronicle_cut is restated word for word after it. The twin: src/domain/display/closedEventNews.js.
 --   It only removes.
 --
+--   (FORMS) THE CHRONICLE CUT READS TWO MORE FORMS OF A HIDDEN HOUSE'S NAME (the chair's ruling of 2026-12-21), besides every
+--   form 225 reads, matched as 225 matches its forms: (i) the house's name with every apostrophe dropped; (ii) the house's slug
+--   printed as words. No other form. The twin: src/domain/display/galleryVeil.js :: veilChronicle. It only removes.
+--
 -- -- WHAT THIS DOES NOT DO
 --   S4 and S8: a shared map's member, the import read and the retiring frozen page are read as 226 reads them.
 --   C1: a settlement's lifecycle line is not matched (its news id is not made from its history line).
@@ -436,11 +440,16 @@ begin
                 from jsonb_array_elements(chron) with ordinality as e(v, n)
                where not (jsonb_typeof(e.v) = 'object' and jsonb_typeof(e.v -> 'id') = 'string' and (e.v ->> 'id') = any(news)));
   end if;
-  select coalesce(array_agg(distinct public._page_fold(f.t)), '{}'::text[]) into names
+  -- (FORMS) each form 225 reads, and from the same rows: (i) the name with every apostrophe dropped; (ii) the slug as words
+  select coalesce(array_agg(distinct public._page_fold(v.t)), '{}'::text[]) into names
     from jsonb_array_elements(case jsonb_typeof(rec) when 'array' then rec when 'object' then jsonb_build_array(rec) else '[]'::jsonb end) as r(j)
    cross join lateral public._closed_house_forms(r.j, closed) as f
+   cross join lateral (values (f.t),
+                              (case when f.form = 'lname' then translate(f.t, '''' || chr(8217), '') end),
+                              (case when f.form = 'slug' then replace(f.t, '_', ' ') end)) as v(t)
    where jsonb_typeof(r.j) = 'object' and f.t is not null and btrim(f.t) <> ''
-     and (f.form <> 'slug' or char_length(f.t) >= 3);
+     and (f.form <> 'slug' or char_length(f.t) >= 3)
+     and v.t is not null and btrim(v.t) <> '';
   if cardinality(names) = 0 then
     return chron;
   end if;
