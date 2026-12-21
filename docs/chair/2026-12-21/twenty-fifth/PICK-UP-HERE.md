@@ -80,3 +80,11 @@ by itself; the next chair rules on each step.
    lane's tip is in AB-6 point 5. AB-6 point 4 corrects AB-5: join 26's security run was not whole, and the cases that
    did not run have run since. THE ORDER OF WORK is AB-6 point 9; it replaces AB-5 point 18. The owner holds the
    sheets unstruck (AB-5 point 3, AB-6 point 6) and the private hand-over for the next account.
+
+9. (08:36 UTC on 2026-12-21, AB-7) THE OWNER ORDERED AT 08:24 AND 08:27 UTC: no more merges, build everything to
+   completion, no builder stopped before the one global stop. READ AB-7 FIRST, then AB-6, then AB-5. THE COMBINED COPY
+   STAYS at `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). SIX SEATS BUILD ON THEIR OWN LANES (AB-7 point 3:
+   the criminal power, the pop-ups left, the renames' Save, ties, hooks, names); each lane's STATE at its tip is its
+   hand-over, and its tip is read from the remote. Point 8's "every seat is closed" no longer holds. NOTHING JOINS
+   until the owner says the building is done; what is held for a chair's reading first is AB-7 point 5.
+

@@ -1091,3 +1091,66 @@ otherwise.
     NAMES to whole. (6) THE CONTENT WORK on the owner's strike of the sheets, the name lists checked against their
     sources first. (7) THEN, ONCE: the stored reference towns recorded again through the signed door, the whole suite
     once, the fix-afterwards lists. THE PRIVATE HAND-OVER for the next account is with the owner.
+
+
+- **AB-7 THE OWNER'S ORDERS OF 08:24 AND 08:27 UTC: NO MORE MERGES, BUILD EVERYTHING TO COMPLETION, NO BUILDER STOPS
+  BEFORE THE ONE GLOBAL STOP; SIX BUILDERS ARE AT WORK AGAIN, EACH ON ITS OWN LANE; AB-6'S "EVERY SEAT IS CLOSED" NO
+  LONGER HOLDS** (written 08:36 UTC on 2026-12-21)
+  - 1. THE OWNER'S WORDS SINCE AB-6, all on 2026-12-21, letter for letter.
+    - (a) At 08:21 UTC: "What are we working on in detail right now?". Answered: no builder at work since about 07:45
+      UTC; the record and the private hand-over made; where each piece stands.
+    - (b) At 08:24 UTC, AN ORDER: "Why did you stop all the builders? I would actually say stop all the merges and
+      focus on building everything to completion.". Answered: the chair had stopped them for the account's allowance,
+      the owner's stop line standing at 98, and had stopped too many: its error, told as such.
+    - (c) At 08:27 UTC, AN ORDER: "Don't stop any. I don't know why but the only stop is a global stop at 98 to
+      prepare for the next account. For now build everything.".
+  - 2. HOW THE CHAIR READS THEM, told to the owner for striking. (1) NO JOIN into the combined copy until the building
+    is done or the owner says otherwise; the combined copy stays at join 27
+    (`9dfdb81e176e7555b9c8b749e53b877ba3c72d84`). (2) Builders build on their own lanes, each list to completion,
+    waiting for no ruling between units: a question that blocks one unit is written in the lane's STATE with the
+    seat's proposed smallest answer, and the seat goes on. (3) No builder is stopped before the one global stop at the
+    owner's line. THE CHAIR BEGINS THAT STOP ONE POINT BEFORE THE LINE, the meter showing whole points alone, so that
+    every builder is stopped by the line and the record can still be pushed: told to the owner. (4) THE STOP COMES AS
+    AN INTERRUPT WITH NO WARNING: every seat pushes each whole step at once and keeps its STATE and RESUME PLAN
+    current with every push; no closing message is asked for; no seat sends a line for a push (the chair reads the
+    tips from the remote). (5) The one pass for a consistent look and language waits for the finished site. (6) What
+    the owner strikes later of a thing built on a lane leaves by a small commit: the content sheets they hold unstruck
+    are wired on their lanes in commits of their own, droppable; NOTHING OF A SHEET JOINS BEFORE THEIR STRIKE, as
+    before.
+  - 3. THE SIX SEATS, at work from about 08:33 UTC.
+    - (a) CRIME 1, a new seat: `lane/crime-2026-12-21`, made at join 27. THE CRIMINAL DESIGN of AB-5 point 4: the
+      measure first over the corpus (its table and three towns old beside new sent to the chair for the owner), then
+      the build in the design's fixed order, the dial in one named constant, the owner's to strike. Its page:
+      `seats/SEAT-CRIME-1.txt`.
+    - (b) POP-UPS 6, a new seat: `lane/pop-ups-2026-12-20`, brought forward to join 27. The units left by the lane's
+      RESUME PLAN: the slips and notices, the tools, the institution's profile, "Go to", then the money pop-ups last,
+      each word for word in a commit of its own and each sent to the chair for the owner before it ever joins. Its
+      page: `seats/SEAT-POP-UPS-6.txt`.
+    - (c) RENAME 1, a new seat: `lane/rename-cure-2026-12-21`, made at join 27, taking `lane/powers-served-2026-12-21`
+      at `94fc769debc8a43a0a211ec71afd3a21d8482c70` by a plain merge first (two cures no chair has read). THE RENAMES'
+      SAVE CURED, label by label (S1 to S9 of AB-5 point 5 (f), and one more of an earlier seat, S10), each red first.
+      The page STAYS CLOSED on the lane: opening it is a chair's, in a commit of its own, after a fresh reader. The
+      particulars reached the seat by message only. Its page: `seats/SEAT-RENAME-1.txt` (filed with one parenthesis of
+      its point 5 left out).
+    - (d) TIES 1, resumed on `lane/ties-2026-12-21` at `76cb48c0750632443f671858f0372dffa25585db`: the root ruled at
+      06:13 UTC (the two forced tests give way to the weighted table); the nine new kinds with their security case red
+      first; the stored-town files red with the cap on separated from the base's by name. U9 stays withheld.
+    - (e) HOOKS 1, resumed on `lane/hooks-2026-12-21` at `750ab87291f9e0335a9098c19641a9b05be2cd20`: the second sheets
+      wired, each in a commit of its own; its named reds placed; then the hook that names someone of the town (the
+      owner: "Some but not all"), its design and one measure first, its security class proved red first. THE CHAIR
+      READS THAT UNIT WITH A SECOND READER BEFORE IT EVER JOINS.
+    - (f) NAMES 3, resumed on `lane/names-1-2026-12-20` at `a293684f12dd5d96e744523b6819a8c0f47df022`: its unit left
+      unbuilt, then the peoples not yet wired, a people a commit, from the lists the owner saw on 2026-12-20. THE
+      LARGER POOLS ARE NOT WIRED (AB-6 point 6 (c)).
+  - 4. NOT AT WORK, for a next chair: the births under the simpler names; the lift; the database file 226 and the
+    second chain file; the cultures (the owner's word); the long pages (the owner's strike); the one pass (after the
+    building); then once, the stored reference towns recorded again through the signed door, the whole suite, the
+    fix-afterwards lists (AB-5 point 15, AB-6 point 8).
+  - 5. FOR THE NEXT CHAIR. AB-6 point 9 stands as the order of work, with these changes: NO JOIN until the owner says
+    the building is done; each lane's STATE, at its tip, is its hand-over (the six lanes of point 3 are read from the
+    remote: their tips move until the stop); what each seat built after this entry is in its STATE and nowhere else
+    unless a later entry of this file says so. HELD FOR A CHAIR'S READING WITH A SECOND READER BEFORE ANY JOIN:
+    everything on the rename-cure lane; the named hook; the two new kinds of tie hidden from players; the profile's
+    move where a shared page draws it; the signed-out notice's move; every money pop-up; every step of the criminal
+    build that changes what a reader is served.
+
