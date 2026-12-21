@@ -1,7 +1,7 @@
 /* actionLine.css: ONE ACTION AS ONE LINE (organic/ActionLine.jsx; DRAFT ACTIONS 7, S3). DRAWN AS A SECTION LINK IS (the list's own
    sheet, `.lk-sl-list a`; the chair's ruling of 20:46 UTC on 2026-12-15): the sans at --lk-t5, line height 1.35, 0.3rem above and
    below; no underline at rest; under the pointer and on the keyboard's focus the links' own underline (the hairline colour, the
-   0.16em offset); a price or state after the words in the quiet ink; the page's own help mark after that.
+   0.16em offset); a price or state after the words in the quiet ink.
    ONE LINE AT REST. THE WORDS ARE NEVER CUT (the chair's ruling of 20:17 UTC on 2026-12-15): where the line cannot hold all of
    itself the part marks it `data-two` and ONLY ITS QUIET WORD goes to a second line under the words, at the links' pitch. No new
    colour. */
@@ -25,15 +25,16 @@
 .lk-act__state {
   flex: none; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: normal; line-height: 1.35; color: var(--_ink-secondary);
 }
-.lk-act > .lk-act__help { flex: none; }
-/* AN UNFOLDED "?" (POP-UPS 3, N3): the line wraps and the words take a row of their own under it, in the flow. */
-.lk-act:has(> .lk-pill--open) { flex-wrap: wrap; }
-.lk-act > .lk-act__help.lk-pill--open { flex: 1 1 100%; }
-/* THE LAST RESORT: the quiet word on a second line under the words (a running action's progress words likewise); the mark stays
-   after the words; the second line at the links' pitch (its own 0.3rem above and below, as a link's). */
+/* THE ONE REASON PRINTED IN PLAIN SIGHT (the chair's ruling of 2026-12-21): under the line, in its quiet ink, in the flow. */
+.lk-act:has(> .lk-act__reason) { flex-wrap: wrap; }
+.lk-act > .lk-act__reason {
+  order: 3; flex: 1 1 100%; padding: 0 0 0.3rem; white-space: normal; font-family: var(--_sans); font-size: var(--lk-t5);
+  font-weight: normal; line-height: 1.35; color: var(--_ink-secondary);
+}
+/* THE LAST RESORT: the quiet word on a second line under the words (a running action's progress words likewise); the second
+   line at the links' pitch (its own 0.3rem above and below, as a link's). */
 .lk-act[data-two] { flex-wrap: wrap; }
-.lk-act[data-two] > .lk-act__help { order: 1; }
 .lk-act[data-two] > .lk-act__state { order: 2; flex-basis: 100%; padding: 0.3rem 0; white-space: normal; }
 /* A LINE WITH NO QUIET WORD that one line cannot hold (the part marks it `data-wrap`): its words stand on two lines of whole words,
-   never cut, the mark after them (the chair's ruling Z-8 point 8 (i) on 2026-12-18; at the box's full width every line holds one). */
+   never cut (the chair's ruling Z-8 point 8 (i) on 2026-12-18; at the box's full width every line holds one). */
 .lk-act[data-wrap] > .lk-act__press { flex: 0 1 auto; min-width: 0; white-space: normal; overflow-wrap: normal; }

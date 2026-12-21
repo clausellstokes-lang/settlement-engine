@@ -93,7 +93,9 @@ describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own 
   });
   test('THE EDIT TOGGLE\'S OWN GATE: no right to edit before launch, "Edit dossier" locked with the launch note; after launch it opens the pricing', () => {
     const locked = editModeActs(base({ canEdit: false }), [])[0];
-    expect(locked).toMatchObject({ words: 'Full editor', disabled: true, launch: true, hint: 'Cartographer' });
+    // RE-AIMED (2026-12-21, POP-UPS 5; the chair's ruling on the five held marks): OLD the word "Cartographer" the line's hint (behind its "?"); NEW the line's quiet word (`state`), letter for letter, and no hint.
+    expect(locked).toMatchObject({ words: 'Full editor', disabled: true, launch: true, state: 'Cartographer' });
+    expect(locked.hint).toBeUndefined();
     const v = base({ canEdit: false, purchasesAreOpen: true });
     const open = editModeActs(v, [])[0];
     expect(open).toMatchObject({ disabled: false, launch: false });

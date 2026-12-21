@@ -136,14 +136,17 @@ const railVerbs = (c) => [...c.querySelectorAll('.lk-dr__actions .lk-act__press'
  */
 const asLine = (r) => {
   if (/Available at launch/.test(r.says)) return { words: r.words, state: 'At launch', help: null, disabled: r.disabled };
+  // RE-AIMED (2026-12-21, POP-UPS 5; the chair's ruling on the five held marks): "Full editor" without the right to edit says its one word, the plan's name, as the line's quiet word. Was: that word behind the line's "?".
+  if (r.says === PLAN_WORD) return { words: r.words, state: PLAN_WORD, help: null, disabled: r.disabled };
   const m = /^(\d[\d,]* credits?)(?: (.+))?$/.exec(r.says);
   return m ? { words: r.words, state: m[1], help: held(m[2] ?? null), disabled: r.disabled } : { words: r.words, state: null, help: held(r.says || null), disabled: r.disabled };
 };
-// RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): what a live row says beyond its price is drawn behind a "?" only where it names a plan, a sign-in, credits or an account (held for a ruling, compared as before); any other explanation is drawn nowhere in the box (`goneOf`). Was: every explanation stood behind its line's "?".
+// RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"), and again (POP-UPS 5; the chair's ruling on the five held marks): what a live row says beyond its price is drawn behind no "?"; every explanation is drawn nowhere in the box (`goneOf`), but the plan's one word, which is the line's quiet word. Was (POP-UPS 4): an explanation naming a plan, a sign-in, credits or an account stood behind its "?".
+const PLAN_WORD = 'Cartographer';
 const HELD = /\b(Cartographer|sign(?:ed)? in|sign-in|credits?|account)\b/i;
-const held = (hint) => (hint && HELD.test(hint) ? hint : null);
+const held = (_hint) => null;
 const goneOf = (r) => {
-  if (/Available at launch/.test(r.says)) return null;
+  if (/Available at launch/.test(r.says) || r.says === PLAN_WORD) return null;
   const m = /^(\d[\d,]* credits?)(?: (.+))?$/.exec(r.says);
   const hint = m ? (m[2] ?? null) : (r.says || null);
   return hint && !held(hint) ? hint : null;

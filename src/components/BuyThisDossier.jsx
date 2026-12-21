@@ -244,9 +244,12 @@ function BuyThisDossierControl({ settlement, saveId = null, onSignIn, onSaveFirs
             onFocus={() => setCaptionHover(true)}
             onBlur={() => setCaptionHover(false)}
             style={{ minHeight: 44, ...lockedButtonStyle }}
-            title={isConfigured
-              ? `Buy this dossier as a PDF for ${SINGLE_DOSSIER.priceLabel}. No account required.`
-              : 'Payments are not configured in this environment.'}
+            {...(Control === Button
+              ? { title: isConfigured
+                ? `Buy this dossier as a PDF for ${SINGLE_DOSSIER.priceLabel}. No account required.`
+                : 'Payments are not configured in this environment.' }
+              // AS A LINE (the chair's ruling of 2026-12-21): the price is the line's quiet word; no sentence, no mark.
+              : { state: isConfigured ? SINGLE_DOSSIER.priceLabel : undefined })}
           >
             {/* The owner (2026-11-09): no price on the button; the pill alone says
                 "Available at launch". The price stays in the title and on the ladder's
@@ -283,11 +286,12 @@ function BuyThisDossierControl({ settlement, saveId = null, onSignIn, onSaveFirs
     if (besideTheSave && canSave) return null;
     // IN THE BOX AT THE SAVE LIMIT (the chair's ruling of 20:17 UTC on 2026-12-15, DRAFT ACTIONS 7): a line that is a sentence is not a
     // line. The line is "Export" in the unavailable look with the state word "Save first"; the save-limit sentence stands whole, word
-    // for word, behind its "?". Its press is the same (`runSaveFirst`). Every other host draws the control below.
+    // for word, printed under the line in its quiet ink (the chair's ruling of 2026-12-21: no "?", no hover; it is the only place
+    // the reason and the way out are said). Its press is the same (`runSaveFirst`). Every other host draws the control below.
     if (besideTheSave) {
       return (
         <div style={wrapStyle}>
-          <Control type="button" busy={busy} onClick={runSaveFirst} unavailable state="Save first" title={t('dossierExport.saveFirst.atCap')}>
+          <Control type="button" busy={busy} onClick={runSaveFirst} unavailable state="Save first" reason={t('dossierExport.saveFirst.atCap')}>
             Export
           </Control>
           {error && <span style={errStyle(mobile)}>{error}</span>}

@@ -215,8 +215,7 @@ export default function GalleryDetail({
     ? { id: 'gv-import', words: imported ? 'Imported' : 'Import', onAction: () => onImport?.(dossier), busy: !!importBusy, disabled: !!imported,
       quiet: !!imported, hint: imported ? null : 'Adds the version readers see to your Library.' }
     : importEligible
-      ? { id: 'gv-import', words: 'Import (premium)', onAction: () => onNavigate?.('pricing'),
-        hint: 'Cartographer can import settlements.' }
+      ? { id: 'gv-import', words: 'Import (premium)', onAction: () => onNavigate?.('pricing') }
       : dossier.importable && !signedIn && !ownedSave
         ? { id: 'gv-import', words: 'Import', onAction: signIn }
         // No import path, NO FIRST LINE: the owner's word of about 05:40 UTC on 2026-12-16 ("No:" to this page keeping a "Forge

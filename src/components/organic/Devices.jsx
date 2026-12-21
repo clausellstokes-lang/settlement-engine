@@ -81,24 +81,6 @@ const AS_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, just
   color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
   boxShadow: undefined, transition: undefined, whiteSpace: undefined });
 
-/**
- * Escape folds an unfolded "?" when pressed on it or inside its words, the writing mark on the "?"; pressed elsewhere (another
- * field), nothing (POP-UPS 3: it is not a layer). Shared by the section heads' "?" and an action line's (ActionLine.jsx).
- * @param {boolean} open @param {{ current: any }} ref @param {{ current: any }} pressRef @param {() => void} fold
- */
-export function foldOnEscape(open, ref, pressRef, fold) {
-  if (!open || typeof document === 'undefined') return undefined;
-  const onKey = (/** @type {KeyboardEvent} */ e) => {
-    if (e.key !== 'Escape') return;
-    const t = e.target;
-    if (t instanceof Element && t !== document.body && !ref.current?.contains(t)) return;
-    fold();
-    pressRef.current?.focus?.();
-  };
-  document.addEventListener('keydown', onKey);
-  return () => document.removeEventListener('keydown', onKey);
-}
-
 /** 2 · THE GROUP LABEL. Small capitals between two hairlines; a count, when the page prints one, after it. */
 export function GroupLabel({ children, count = null }) {
   return (

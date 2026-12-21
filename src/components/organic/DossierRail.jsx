@@ -387,8 +387,11 @@ export default function DossierRail({ name, names = null, children, settlement, 
     const running = aiLoading ? (aiRegenerating ? 'regenerate' : 'polish') : null;
     acts = items.map((it, i) => {
       const busy = it.id === running;
+      // "Full editor" WITHOUT THE RIGHT TO EDIT (the chair's ruling of 2026-12-21): its one word, the plan's name, is the line's
+      // quiet word, letter for letter; a line locked for launch (its hint a node) keeps its at-launch word alone.
+      const plan = it.id === 'edit' && !canEdit && typeof it.hint === 'string' ? it.hint : null;
       return { id: it.id, words: it.label, onAction: it.onClick, main: i === first, disabled: !!it.disabled, busy,
-        hint: busy && displayProgress ? displayProgress : (it.hint ?? null), gate: !!it.exportGate };
+        hint: plan ? null : busy && displayProgress ? displayProgress : (it.hint ?? null), ...(plan ? { state: plan } : null), gate: !!it.exportGate };
     });
     // EDIT MODE'S LINE "Edit" LEFT THE BOOKMARK (EDIT TABS 6, unit (b); the owner's standard (vii)): on the maker's own saved
     // page Edit mode is always on (editKit/editKitState.js), so no line turns it on or off.

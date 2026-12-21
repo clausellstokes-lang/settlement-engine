@@ -22,7 +22,7 @@ export function editModeActs(v, narrative) {
   const acts = [{
     id: 'edit-stop', main: true, launch: locked, disabled: locked,
     words: !v.canEdit ? 'Full editor' : 'Stop editing',
-    hint: v.canEdit ? undefined : 'Cartographer',
+    state: v.canEdit ? undefined : 'Cartographer',
     onAction: () => { if (v.canEdit) { v.toggleEditMode(); } else if (v.setPurchaseModalOpen) { v.setPurchaseModalOpen(true); } },
   }, ...narrative];
   // "Full editor" HIDDEN WHILE ITS SWITCH IS CLOSED (config/bookmarkLines.js; EDIT PAGE 6, (A2)); "Stop Editing" is always drawn.
