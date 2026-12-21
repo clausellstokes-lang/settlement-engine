@@ -15,21 +15,29 @@
  * Pure: no randomness, no clock, no write.
  * @enforced-by tests/domain/voices/voicesWhisper.test.js
  */
-import { fnv1a32, mix32 } from '../../kernel/proseHash.js';
 import { RUMORS_TUNING } from './rumorsTuning.js';
-import { townRumorsOf, rumorFactsOf } from './townRumors.js';
+import { townRumorsOf, rumorFactsOf, rumorDrawOf } from './townRumors.js';
 import { townRumorWordsOf } from './rumorWords.js';
 import { FAVOUR_OF, TIE_GROUP, spokenNameOf } from '../voices/personGrounds.js';
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 import { cardHouseOf } from '../people/cardPowers.js';
 
+/**
+ * The whisper's pool for a dead wrong rumor's matter (RUMORS REDESIGN 1): a debt is whispered as one dodged; a dead wrong
+ * rumor of a matter with no whisper's pool (a secret kept, bad blood between two) is no whisper.
+ * @type {Readonly<Record<string, string>>}
+ */
+const WHISPER_POOL = Object.freeze({ 'short-weight': 'short-weight', debt: 'debt-dodged', 'night-goods': 'night-goods', 'favour-bought': 'favour-bought', sweetheart: 'sweetheart' });
+
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
-/** @param {string} key @returns {number} a draw in [0, 1) */
-const drawOf = (key) => mix32(fnv1a32(key)) / 4294967296;
+/** @param {unknown} v @returns {Record<string, unknown> | null} a stored object (not a list), else null */
+const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Record<string, unknown>} */ (v) : null);
+/** @param {unknown} v @returns {Record<string, unknown>[]} the stored objects of a stored list; an entry that is no object is read as nothing */
+const recordsOf = (v) => (Array.isArray(v) ? v : []).map(rec).filter((x) => x !== null);
 
 /**
- * @param {Record<string, any>} s @param {Record<string, any> | null | undefined} npc
+ * @param {Record<string, unknown>} s @param {Record<string, unknown> | null | undefined} npc
  * @returns {{ ground: 'whisper', pool: string, fill: Record<string, string>, tie: string, rumor: string, note: string | null } | null}
  */
 export function whisperGroundOf(s, npc) {
@@ -37,32 +45,34 @@ export function whisperGroundOf(s, npc) {
   if (!id || !s) return null;
   const facts = rumorFactsOf(s);
   if (facts.seatHeads.has(id) || !facts.people.has(id)) return null;
-  if (drawOf(`${facts.key}::rumors.whisper.holds::${id}`) >= RUMORS_TUNING.whisperOdds) return null;
+  if (rumorDrawOf(facts, `rumors.whisper.holds::${id}`) >= RUMORS_TUNING.whisperOdds) return null;
   const order = powerOrderOf(s);
   const powerOf = (/** @type {unknown} */ who) => str(firstRankMembershipOf(facts.people.get(str(who)), order)?.power);
   const mine = powerOf(id);
   const house = str(cardHouseOf(/** @type {never} */ (npc)));
-  const ties = /** @type {Record<string, any>[]} */ (Array.isArray(s.relationships) ? s.relationships : []);
-  const rels = /** @type {Record<string, any>[]} */ (Array.isArray(s.powerStructure?.factionRelationships) ? s.powerStructure.factionRelationships : []);
-  const coldTie = (/** @type {string} */ other) => ties.some((t) => TIE_GROUP[str(t?.type)] === 'rival'
+  const ties = recordsOf(s.relationships);
+  const rels = recordsOf(rec(s.powerStructure)?.factionRelationships);
+  const coldTie = (/** @type {string} */ other) => ties.some((t) => TIE_GROUP[str(t.type)] === 'rival'
     && ((str(t.from) === id && str(t.to) === other) || (str(t.to) === id && str(t.from) === other)));
   const coldPower = (/** @type {string} */ other) => {
     const theirs = powerOf(other);
-    return !!mine && !!theirs && mine !== theirs && rels.some((r) => Array.isArray(r?.pair) && FAVOUR_OF[str(r.type)] === 'cold' && r.pair.includes(mine) && r.pair.includes(theirs));
+    return !!mine && !!theirs && mine !== theirs && rels.some((r) => Array.isArray(r.pair) && FAVOUR_OF[str(r.type)] === 'cold' && r.pair.includes(mine) && r.pair.includes(theirs));
   };
-  const options = townRumorsOf(s).filter((r) => r.kind === 'false' || r.matter === 'bond').filter((r) => {
+  const options = townRumorsOf(s).filter((r) => (r.kind === 'false' && Object.hasOwn(WHISPER_POOL, r.matter)) || r.matter === 'bond').filter((r) => {
+    if ([r.target, r.person, r.other].map(str).includes(id)) return false;
     const named = (r.kind === 'false' ? [r.target] : [r.person, r.other]).map(str);
-    if (named.includes(id)) return false;
     return named.some((o) => coldTie(o) || coldPower(o)) || (!!house && str(r.place?.name) === house);
   });
   if (!options.length) return null;
-  const r = options.reduce((best, x) => (drawOf(`${facts.key}::rumors.whisper.which::${id}::${x.id}`) > drawOf(`${facts.key}::rumors.whisper.which::${id}::${best.id}`) ? x : best));
+  const r = options.reduce((best, x) => (rumorDrawOf(facts, `rumors.whisper.which::${id}::${x.id}`) > rumorDrawOf(facts, `rumors.whisper.which::${id}::${best.id}`) ? x : best));
   if (r.kind === 'false') {
     const other = spokenNameOf(facts.people.get(str(r.target)));
-    // the tab's own "what is so", in the form the card prints it ("In truth, <note>."): its first letter lowered, its stop off
+    // the tab's own "what is so", in the form the card prints it ("In truth, <note>."): its first letter lowered, its stop off;
+    // a line that opens with the one named keeps the name as it is spoken (RUMORS REDESIGN 2: "{target} owes nobody.")
     const so = str(townRumorWordsOf(s).find((w) => w.id === r.id)?.so);
-    const note = so ? `${so.charAt(0).toLowerCase()}${so.slice(1).replace(/\.$/, '')}` : null;
-    return other ? { ground: 'whisper', pool: `person.whisper-${r.matter}`, fill: { other }, tie: `whisper:${r.id}`, rumor: r.id, note } : null;
+    const first = other && so.startsWith(other) ? so.charAt(0) : so.charAt(0).toLowerCase();
+    const note = so ? `${first}${so.slice(1).replace(/\.$/, '')}` : null;
+    return other ? { ground: 'whisper', pool: `person.whisper-${WHISPER_POOL[r.matter]}`, fill: { other }, tie: `whisper:${r.id}`, rumor: r.id, note } : null;
   }
   const other = spokenNameOf(facts.people.get(str(r.person)));
   const partner = spokenNameOf(facts.people.get(str(r.other)));

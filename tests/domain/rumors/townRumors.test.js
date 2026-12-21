@@ -14,6 +14,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { townRumorsOf, deadWrongDrawOf, rumorAdmitted, rumorFactsOf, rumorMattersOf, FALSE_MATTERS, RARE_SOURCES } from '../../../src/domain/rumors/townRumors.js';
 import { RUMORS_TUNING } from '../../../src/domain/rumors/rumorsTuning.js';
 import { secretIsPast } from '../../../src/domain/voices/roots.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { CRIMINAL_KINDS } from '../../../src/domain/voices/houseFamily.js';
 
 const TIERS = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
@@ -41,21 +42,21 @@ function deepFreeze(v) {
 
 describe('the town\'s own rumors: the set', () => {
   it('the same town holds the same set, whatever object carries it', () => {
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const a = townRumorsOf(s);
       expect(townRumorsOf(clone(s)), seed).toEqual(a);
       expect(townRumorsOf(s), seed).toBe(a);
-    }
+    }), 'the same town holds the same set');
   });
 
   it('the count follows the size, and a town of a hamlet or more holds at least two', () => {
-    for (const { seed, tier, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, tier, s }) => {
       const n = townRumorsOf(s).length;
       const most = RUMORS_TUNING.countByTier[/** @type {keyof typeof RUMORS_TUNING.countByTier} */ (tier)];
       expect(n, `${seed}: ${n}`).toBeLessThanOrEqual(most);
       if (tier !== 'thorp') expect(n, `${seed}: ${n}`).toBeGreaterThanOrEqual(2);
       if (['town', 'city', 'metropolis'].includes(tier)) expect(n, `${seed}: ${n}`).toBe(most);
-    }
+    }), 'the count follows the size');
   });
 
   it('the mix by kind stays within its bounds over the births', () => {
@@ -71,7 +72,7 @@ describe('the town\'s own rumors: the set', () => {
   });
 
   it('every rumor passes the limits: a false one names no violent matter and never the seat\'s head', () => {
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const facts = rumorFactsOf(s);
       for (const r of townRumorsOf(s)) {
         expect(rumorAdmitted(r, facts), `${seed} ${r.id}`).toBe(true);
@@ -81,7 +82,7 @@ describe('the town\'s own rumors: the set', () => {
         }
         if (r.kind === 'half' && r.wrongIs === 'person') expect(facts.seatHeads.has(r.wrong), `${seed} ${r.id}`).toBe(false);
       }
-    }
+    }), 'every rumor passes the limits');
   });
 
   it('PLANTS: each limit refuses a rumor planted to break it', () => {
@@ -96,7 +97,7 @@ describe('the town\'s own rumors: the set', () => {
     expect(rumorAdmitted(aFalse, facts)).toBe(true);
     expect(rumorAdmitted({ ...aFalse, target: head }, facts), 'a false rumor of the seat\'s head').toBe(false);
     expect(rumorAdmitted({ ...aFalse, matter: 'crime.killing' }, facts), 'a false rumor of a violent matter').toBe(false);
-    expect(rumorAdmitted({ ...aFalse, matter: 'secret' }, facts), 'a false rumor off the short list').toBe(false);
+    expect(rumorAdmitted({ ...aFalse, matter: 'crime.smuggling' }, facts), 'a false rumor off the short list').toBe(false);
     expect(rumorAdmitted({ ...aHalf, wrong: head }, facts), 'a half right rumor that accuses the seat\'s head').toBe(false);
     expect(rumorAdmitted({ ...aHalf, matter: 'crime.killing' }, facts), 'a half right rumor that accuses one of a violent matter').toBe(false);
     for (const catalogId of ['kidnapping_ring', 'human_trafficking_network', 'outlaw_shelter', 'slave_market', 'slave_market_district']) {
@@ -107,18 +108,18 @@ describe('the town\'s own rumors: the set', () => {
   });
 
   it('no rumor is drawn from a house of crime with no kind, nor from a catalogue entry that holds slave or enslaved', () => {
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const kindless = new Set((s.institutions || []).filter((/** @type {any} */ i) => i.category === 'Criminal' && !Object.hasOwn(CRIMINAL_KINDS, String(i.catalogId || ''))).map((/** @type {any} */ i) => i.catalogId));
       for (const r of townRumorsOf(s)) {
         const text = JSON.stringify(r);
         expect(/slave|enslaved/i.test(text), `${seed} ${r.id}`).toBe(false);
         for (const id of kindless) expect(text.includes(`"${id}"`), `${seed} ${r.id} ${id}`).toBe(false);
       }
-    }
+    }), 'no rumor is drawn from a kindless house of crime or a slave entry');
   });
 
   it('a true rumor\'s matter is in the record, and no rumor holds a secret\'s text', () => {
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const byId = new Map(s.npcs.map((/** @type {any} */ n) => [n.id, n]));
       const secrets = s.npcs.flatMap((/** @type {any} */ n) => (n.secret && typeof n.secret === 'object' ? [n.secret.what, n.secret.stakes] : [n.secret])).filter((/** @type {any} */ t) => typeof t === 'string' && t.length > 12);
       for (const r of townRumorsOf(s)) {
@@ -137,14 +138,16 @@ describe('the town\'s own rumors: the set', () => {
         if (r.matter === 'trouble') expect((s.stress?.cast?.stakes || []).some((/** @type {any} */ k) => k.factionId === r.power && k.stake === 'gains'), where).toBe(true);
         if (r.matter === 'want') expect(s.economicState.factionWants, where).toContain(r.want);
       }
-    }
+    }), 'a true rumor\'s matter is in the record, and no rumor holds a secret\'s text');
   });
 
   it('a dead wrong rumor\'s target is drawn before the truth is read: the draw stands when the truth is planted away', () => {
     let seen = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const draw = deadWrongDrawOf(s);
-      const targets = townRumorsOf(s).filter((r) => r.kind === 'false').map((r) => r.target);
+      // each dead wrong rumor takes the draw's next place; one of the town's powers names no person (RUMORS REDESIGN 2)
+      const falses = townRumorsOf(s).filter((r) => r.kind === 'false');
+      const targets = falses.map((r, k) => (r.target ? r.target : draw[k]));
       expect(draw.slice(0, targets.length), seed).toEqual(targets);
       // the plant: every secret that is not of a past taken away, every debt turned round
       const planted = clone(s);
@@ -152,23 +155,24 @@ describe('the town\'s own rumors: the set', () => {
       for (const t of planted.relationships) if (t.type === 'debtor_creditor') [t.from, t.to] = [t.to, t.from];
       expect(deadWrongDrawOf(planted), seed).toEqual(draw);
       seen += targets.length;
-    }
+    }), 'a dead wrong rumor\'s target is drawn before the truth is read');
     expect(seen).toBeGreaterThan(10);
   });
 
   it('the note of a dead wrong rumor reads the truth: something in it where the record holds a matter of the one named', () => {
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       for (const r of townRumorsOf(s).filter((x) => x.kind === 'false')) {
+        if (!r.target) { expect(r.so, `${seed} ${r.id}: a rumor of the town's powers holds no person's note`).toBeNull(); continue; }
         const npc = s.npcs.find((/** @type {any} */ n) => n.id === r.target);
         const debtor = s.relationships.some((/** @type {any} */ t) => t.type === 'debtor_creditor' && t.from === r.target);
         expect(r.so, `${seed} ${r.id}`).toBe(npc.secret || debtor ? 'something' : 'nothing');
       }
-    }
+    }), 'the note of a dead wrong rumor reads the truth');
   });
 
   it('a town\'s rumors lead with what few towns hold (N-112 point 1 (e)): no true rumor of a secret while a rare source stands unused', () => {
     let secrets = 0;
-    for (const { seed, tier, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, tier, s }) => {
       const matters = rumorMattersOf(s);
       const count = RUMORS_TUNING.countByTier[/** @type {keyof typeof RUMORS_TUNING.countByTier} */ (tier)];
       const cap = Math.max(1, Math.ceil(count * RUMORS_TUNING.sourceShare));
@@ -181,7 +185,7 @@ describe('the town\'s own rumors: the set', () => {
           expect(before, `${seed} ${r.id}: ${src}`).toBeGreaterThanOrEqual(Math.min(matters[src].length, cap));
         }
       });
-    }
+    }), 'a town\'s rumors lead with what few towns hold');
     expect(secrets).toBeGreaterThan(0);
   });
 
@@ -193,7 +197,7 @@ describe('the town\'s own rumors: the set', () => {
     ]);
     for (const [how, ruin] of RUINS) {
       let ruined = 0; let told = 0;
-      for (const { seed, s } of born) {
+      expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
         const named = new Set(townRumorsOf(s).flatMap(refsOf));
         const kindless = (/** @type {any} */ i) => i.category === 'Criminal' && !Object.hasOwn(CRIMINAL_KINDS, String(i.catalogId || ''));
         const r = clone(s);
@@ -204,18 +208,18 @@ describe('the town\'s own rumors: the set', () => {
           told += 1;
         }
         expect([...rumorFactsOf(r).excludedPeople].sort(), `${seed} (${how})`).toEqual([...rumorFactsOf(s).excludedPeople].sort());
-      }
+      }), `a rumor names no house the roster's filter takes out (${how})`);
       expect(ruined, how).toBeGreaterThan(0);
       expect(told, how).toBeGreaterThan(0);
     }
   });
 
   it('nothing is written to the record', () => {
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const before = JSON.stringify(s);
       const frozen = deepFreeze(clone(s));
       expect(() => townRumorsOf(frozen), seed).not.toThrow();
       expect(JSON.stringify(s), seed).toBe(before);
-    }
+    }), 'nothing is written to the record');
   });
 });
