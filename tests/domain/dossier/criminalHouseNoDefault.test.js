@@ -17,6 +17,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/dens
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { deriveFactionSupport, houseBacksOf, institutionBackers } from '../../../src/domain/dossier/powerSupport.js';
 import { isCriminalInstitution } from '../../../src/domain/corruption.js';
+import { PART_OWED } from '../../../src/data/backingBase.js';
 import { governingFactionOf, nameOf } from '../../../src/domain/rulingPower.js';
 
 /** The reviewer's seeds in the app's shape (render.rw3.jsx :: cfgFor). @param {string} seed */
@@ -30,7 +31,7 @@ const DEFAULT_WORDS = 'Under the ruling power, with no power of its own kind her
 
 describe('COHERENCE-POWERS-7 · a criminal house is never under the ruling power by default', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  it('rw3-city-infiltrated-1 (#636): no criminal house stands under Noble Governorship; the ruler keeps its other default houses', () => {
+  it('rw3-city-infiltrated-1 (#636): no criminal house stands under Noble Governorship; the ruler keeps its other houses of no power\'s kind, by the part owed', () => {
     const s = born('rw3-city-infiltrated-1');
     const ruler = nameOf(governingFactionOf(s));
     expect(ruler).toBe('Noble Governorship');
@@ -43,7 +44,11 @@ describe('COHERENCE-POWERS-7 · a criminal house is never under the ruling power
       expect(s.institutions.some((i) => i.name === name), `premise: ${name} is on the roster`).toBe(true);
       expect(backers.get(name) || [], `${name} backs no one`).not.toContain(ruler); // anchored: the backers map is asserted live above and the house on the roster on the line before
     }
-    expect(under.some((e) => e.why === DEFAULT_WORDS), 'a house of no power\'s kind still answers to the seat').toBe(true);
+    // POWER LAW (the base of support; the chair's naming of 2026-12-21, by the owner's signing): under rule from above every
+    // house owes the seat a part (PART_OWED.above), so a house of no power's kind answers to the seat BY THE PART OWED, laid
+    // on its row, and no longer by the default (the Charcoal burner: row craft 1, no craft power here, backs the ruler 0.05)
+    expect([...houseBacksOf(s).values()].some((list) => list.length === 1 && list[0].faction === ruler && list[0].basis === 'aligned'
+      && list[0].share === PART_OWED.above.far), 'a house of no power\'s kind still answers to the seat').toBe(true);
   }, 60_000);
   it('every seed: every criminal house lands on a criminal power or on no one, never the seat by default', () => {
     expectNoSeedFailures(collectSeedFailures(['rw3-city-calm-1', 'rw3-city-wartime-1', 'rw3-metropolis-calm-1', 'rw3-metropolis-politically_fractured-1'], (seed) => {
