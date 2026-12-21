@@ -28,10 +28,18 @@ Seated 2026-12-21 at 12:55 UTC. Every particular goes to the chair by message al
     id the readers' page draws the card by, on the listed read and the players' read. New case file
     tests/security/cardEyeEveryDrawnId.pglite.test.jsx (two cases): red on the lane before 227, green with it; each road red
     alone under its own plant, the plants taken out. 227 restates _shared_veil_now and _party_link_served (226's) and adds
-    no function. The related files under tests/security by name again on 227: RUNNING.
+    no function. A STANDING CASE WENT RED (a STOP for this unit, sent to the chair): see RED AND WHY.
+  - S8, CURED, 87f5fc84c: a card's eye closed after a rename is saved and before the next press holds on the shared page,
+    on the listed read and the players' read. 227 restates 225's _shared_row: the laid row carries the town as saved,
+    read by the cut alone and never served. New case file tests/security/cardEyeBeforePress.pglite.test.jsx (two cases):
+    red before, green with it; each road red alone under its own plant, the plants taken out.
+  - the related files under tests/security by name again on 227 at 87f5fc84c (54, each alone): RUNNING.
 
 ## RED AND WHY (HIDING 2)
 - tests/security/partyLiveVersion.pglite.test.js PRESENCE: as below; (c) moves it.
+- tests/security/capturedHiddenPowerIds.pglite.test.jsx, its first case: green on the base, RED with 227's S4 cure, at its
+  liveness anchor on the players' link (not at its exclusion): the anchor stood on a card the fixture's maker closes,
+  which 227 no longer sends. A STOP sent to the chair with a proposed re-aim; not touched.
 - red on the base and the same with 227, not mine and not in my order (each pins the chain's head or count, which 226
   already moved; with 227 the same line would name 227): tests/docs/docCounts.test.js (one case),
   tests/docs/deployRunbookFreshness.test.js (one), tests/docs/architectureFreshness.test.js (two),
@@ -41,9 +49,20 @@ Seated 2026-12-21 at 12:55 UTC. Every particular goes to the chair by message al
 ## OWED
 - (a)'s cure, then (c) the PRESENCE pin and (d) the head: wait on the chair's word on the two cases of (a).
 - (e), the rest: label 11, the chain's halves of (ix) and (xii), the chronicle cut and its looser forms, a shown power's
-  row, the push line on a house, F1 (the powers' gate): their particulars were asked of the chair (13:15 UTC). S8 held,
-  next.
+  row, the push line on a house, F1 (the powers' gate): their particulars were asked of the chair (13:15 UTC).
 - NOT BUILT in 227: a shared map's member, the import read and the retiring frozen page are read as 226 reads them.
+
+## RESUME PLAN (HIDING 2; supersedes LIMITS CURE 1's below)
+1. Read the seating file SEAT-HIDING-2.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; ask the chair for the particulars.
+2. (a) R226-3's cure (226 restates _shared_veil_frozen, each return ending in the listed read's cut): held off the lane until the
+   chair rules on the two ledgerLeakSql cases; then commit it alone, and the chair re-aims those two.
+3. Then (c): the PRESENCE pin of partyLiveVersion names the chain's newest file that states _party_link_served (now 227), its
+   claim unchanged, a commit of its own (ask the chair: its order named 226 before 227 restated that function).
+4. Then (d): 226's head read again against the file, read by read.
+5. (e) next rows, each red first with a new pglite case and a plant per road: label 11, (ix), (xii), the chronicle cut and its
+   looser forms, a shown power's row, the push line on a house, F1. Their particulars come from the chair by message.
+6. Run the related security files by name, each alone, one worker (the list: files naming a served read or 226/227's helpers).
+7. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, with the hook. No pull request. No supabase command.
 
 # LIMITS CURE 1 (the previous seat, as it closed)
 
