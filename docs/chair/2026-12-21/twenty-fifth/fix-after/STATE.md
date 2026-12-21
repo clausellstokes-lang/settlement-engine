@@ -1,4 +1,60 @@
-# FIX 2 (after FIX 1): STATE of lane/fix-after-2026-12-21
+# FIX 3 (after FIX 2, FIX 1): STATE of lane/fix-after-2026-12-21
+
+## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 17:17 UTC)
+Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 7 built with it, the seat page ruling.
+
+### RESUME PLAN (FIX 3)
+1. Read SEAT-FIX-3.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; work at this lane's tip.
+2. (b) DONE, six commits (BUILT below). Not done: the chair's earlier (b1) crop at 390 (old above new), not in SEAT-FIX-3.
+3. (e1) ON LANE pop-ups, left. (e2) TRACED, neither re-aim nor cure: a proposal sent (below).
+4. (e3) bisect on git-archive exports in scratch (export the sha, symlink node_modules, run the file with -t "A3|A4|A7",
+   about 1 min a red probe, 9 min a green one; `git bisect start --no-checkout` in a shared clone): A8 traced, re-aim next;
+   A3 and A7 in a989e4d4cb..1909b5325d, A4 in 1909b5325d..72b016e335.
+6. THEN the chair's earlier (f) (FIX 2 point 7): the measure of six files, a table here, one line.
+5. NOT MINE: vendorPdfLazy, playerFilesAtRest (f), the stored reference towns, tests/security.
+
+### FIX 3 BUILT, by sha (dossierPhoneFloorAllViews 4 of 4 green by name; routeSheetFloors 4 of 4)
+- 010d4ac73d (b)(1)(2)(6) the walk: short forms measured by their own lines; dm_notes and chronicle short panels on the
+  maker's walk; Rumours' mark named.
+- 220d4700b4 RE-AIM: the one-at-a-time check > 0 -> === 0 (found red once the panel waits passed: the Power tab became
+  the register at 76976ceea8, TABS SWITCH F 1; its folds are <details>, no single-valued accordion is left).
+- b551b02952 (b)(3) CURE, src: .lk-power-caption under 640px reads --lk-t4 (12.02px -> 14.03px at 390); red first by the
+  walk (two caption lines, Systems/Power, both pages).
+- e8565da0fd (b)(4) RE-AIM: the desk anchor sub14 > 0 -> === 0.
+- 01a9b3b613 (b)(5) MOBILE_BASELINE re-recorded; e12c93f349 (b)(5) DESKTOP_BASELINE re-recorded; old and new per view in
+  each note. No view's count under its floor rose (sub14 falls or holds everywhere; sub12 0; desk sub14 0).
+
+### FIX 3 ANSWERS (written before each build)
+- (b)(1) a short form's panel is measured by its own text lines (the innermost elements carrying text), whatever their
+  length; each must resolve its size, else it FAILS as unresolved.
+- (b)(2) SHORT_PANELS gains `dm_notes` (the maker's walk only: heading and Save notes, a fixture with no notes) and
+  `chronicle` stands on the maker's walk (no events: a fresh unsaved city); each a named fixture fact in the file.
+- (b)(3) the Power caption: no lane at work raises it (every remote lane/*-2026-12-2* read from the combined copy by
+  PowerTab.jsx and organicPowerRegister.css: only merges of the combined copy and pop-ups 9's profile page touch them,
+  none the caption). CURE: organicPowerRegister.css, under 640px the caption takes --lk-t4 (uiL, 14.03px at 390); the
+  desk (640 and up, uiS 14px) does not move.
+- (b)(4) desk anchor: `sub14 > 0` to `sub14 === 0` (the desk floor of 14, CURES LOOK 1 (12)), a commit of its own.
+- (b)(6) Rumours on the shared walk: its one line, the 17-character mark, is a short form, named (RumorsTab.jsx untouched).
+- (e1) e2e/draft-actions-box.spec.js (5): ON LANE pop-ups (K2, cff58ef4: the export sheet in the flow where mounted, no
+  fixed layer); left; runs again after the join.
+- (e2) e2e/pinned-footer.spec.js (1), FOUND BY READING (not run in a browser by FIX 3): main#main-content's isolated layer is
+  src/styles/siteWash.css:49 (`isolation: isolate` on `.page-wash:not([data-sheet="dossier"]) main#main-content`, every
+  width; added 0e723c7391, SITE-GROUND 1 part 2, to hold the wash's paper (main::before, z -1) inside main). The case mounts
+  its reveal stand-in inside main on /terms, which is on the wash (VIEW_GROUNDS terms, reading), so the stand-in is held
+  under the footer (relative, z 2, outside main). The real reveal renders only with a made settlement
+  (GenerateWizard.jsx:551), whose page is `settlement`, the dossier sheet (pageBackgrounds.js viewPage), where main is not
+  isolated: by reading, the site still covers the phone footer there. NEITHER a re-aim (the line's new value on /terms would
+  assert the footer over the reveal, the opposite of the case's point 7) NOR a site cure. PROPOSED SMALLEST ANSWER: the
+  probe mounts its stand-in on a page whose main is not isolated, as the real reveal's (a made settlement's page, data-sheet
+  dossier), the expectations unchanged; or the chair rules the reveal's own layer drawn at the body. Sent; not built.
+- (e3) A3, A4, A7: at 1909b5325d A3 (328) and A7 ([695, 284, 2795]) ALREADY red, A4 green; at a989e4d4cb all three green
+  (probe 538 s). So A3 and A7 moved in a989e4d4cb..1909b5325d, A4 in 1909b5325d..72b016e335: bisect those.
+- (e3) A8 [26, 32] -> [24, 32], bisected first-parent 89f9858405..9dfdb81e17 (an A8-only probe per commit, 12 s):
+  26 -> 25 at efcb252b1e (fifth join 15: lane/staple-build-2026-12-12 at fe0d2ea972; parent b595eb48f1 reads 26);
+  25 -> 24 at b20888c25e (Join 27: the powers and the economy, "the ruler's place cuts legitimacy"; parent 9bee5aa375 reads 25).
+
+
+## FIX 2 (closed at its context line)
 
 Seat: FIX 2, seated by the twenty-fifth chair (SEAT-FIX-2.txt on the record branch). Base: this lane at aa0c7a0bcf (FIX 1's
 close 6f7e030df5 and one STATE commit). Order: the chair's answers (a) to (e) of SEAT-FIX-2 point 3, in that order; where
@@ -171,6 +227,9 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
   dossierFrameSwitch.
 
 ## RE-AIMS (file: old; new; cause)
+- FIX 3 dossierPhoneFloorAllViews one-at-a-time: > 0; === 0; the Power tab switched to the register (76976ceea8).
+- FIX 3 dossierPhoneFloorAllViews desk anchor: sub14 > 0; === 0; the desk floor of 14 (CURES LOOK 1 (12)), SEAT-FIX-3 (b)(4).
+- FIX 3 dossierPhoneFloorAllViews MOBILE_BASELINE and DESKTOP_BASELINE: re-recorded to the new walk, old and new in the notes.
 - FIX 2 e2e/box-action-lines: the saved page's first action line waited on, and "Share" its positive control; the bookmark
   stands with no action line (purchases closed); "Share" left the reading pages (EDIT TABS 6 unit (c), e9741f017d).
 - FIX 2 houseDescReadCensus total: 19; 21; the chair's named re-aim, rows TownAddingPage and institutionsView (HELD).
@@ -270,6 +329,8 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
   stale title (not found by name).
 
 ## FOR STRIKING
+- FIX 3 (b): the walk's one-at-a-time check re-aimed > 0 -> === 0 (not named in SEAT-FIX-3; the same line's new value,
+  traced to 76976ceea8). FIX 3 (b)(3): the caption's phone size is --lk-t4, the sheet's own reading size (old --lk-t5).
 - FIX 2 (b): routeSheetFloors' reader functions moved, unchanged, to tests/helpers/sheetReader.js (old: inside the test,
   not exported; new: one helper both import). The added check reports floors before silent views. Rumours' short form
   is not applied on the maker's walk (R7 rules it for a walk that is not the maker's page).
