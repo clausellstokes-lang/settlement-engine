@@ -662,12 +662,12 @@ export const en = Object.freeze({
           tagline:  'For a DM running a region for years.',
           features: [
             'Advance time and the region runs for years',
+            'Campaigns',
+            'Import settlements from the Gallery',
             'Wars that resolve themselves: sieges, coalitions, conquest',
             'The living pantheon: deities contest converts and rise',
-            'Campaigns',
-            'A chronicle that writes itself',
             'Custom content',
-            'Import settlements from the Gallery',
+            'A chronicle that writes itself',
             'Unlimited saves',   // secondary bullet — storage stays
             'Unlimited PDF and JSON export of every settlement',
             '30 narrative credits every month, then pay-per-use packs',

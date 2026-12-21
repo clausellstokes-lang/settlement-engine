@@ -99,7 +99,7 @@ export const SAMPLE_SETTLEMENTS = Object.freeze([
     // in 15, and no dial pins a faction or a conflict; "rain-grey" was colour no field
     // holds. What every fork carries: the docks and the harbour master (20/20), and the
     // Merchant Guilds and the Religious Authorities both as powers (19/20, 97/100).
-    teaser:  'A harbor town with docks and a harbor master, where the merchant guilds and the religious authorities both hold power.',
+    teaser:  'A harbour town with docks and a harbour master, where the merchant guilds and the religious authorities both hold power.',
     tags:    ['Coastal trade', 'Merchant guilds', 'Religious authority'],
     config: {
       settType:         'town',

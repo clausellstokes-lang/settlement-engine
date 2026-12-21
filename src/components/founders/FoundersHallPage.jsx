@@ -51,6 +51,7 @@ import {
   HALL_CHAIR_COUNT, buildHallRoll, hallCount, showsRequestControl,
 } from '../../lib/foundersHall.js';
 import { viewToPath } from '../../lib/routes.js';
+import { firstHundredShown } from '../../lib/launchGate.js';
 import HouseDevice from '../brand/HouseDevice.jsx';
 
 /** The glance line. Held and open come from ONE count object — they cannot drift. */
@@ -146,18 +147,22 @@ export default function FoundersHallPage({ onNavigate }) {
               Hall said nothing back, so the honor roll had no inbound link anywhere
               outside lib/routes.js. The two rolls are INDEPENDENT (§8), and the line
               says so rather than implying a ladder from one to the other. */}
-          <hr className="sg-rule" />
-          <div className="sg-prose">
-            <p>
-              <a
-                href={viewToPath('first-hundred')}
-                onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('first-hundred'); } }}
-              >
-                The First Hundred
-              </a>{' '}
-              is a separate roll, and not for sale.
-            </p>
-          </div>
+          {firstHundredShown() && (
+            <>
+              <hr className="sg-rule" />
+              <div className="sg-prose">
+                <p>
+                  <a
+                    href={viewToPath('first-hundred')}
+                    onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('first-hundred'); } }}
+                  >
+                    The First Hundred
+                  </a>{' '}
+                  is a separate roll, and not for sale.
+                </p>
+              </div>
+            </>
+          )}
         </div>
       </div>
 

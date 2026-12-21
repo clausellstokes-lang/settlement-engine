@@ -111,8 +111,8 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     // STRICT I 1 (its table, row 32): the machinery's "compete for institutional probability" became the plain claim.
     expect(text).toContain('make institutions of that kind more likely');
     // The Tip on a Rival, a Patron and a Cold War was cut (the chair, 11:22 UTC, 2026-12-14): what a link makes stands.
-    expectAbsentWithAnchor(text, 'cold war seeds clandestine intelligence powers', 'gives both npc contacts and conflicts that suit the relationship', 'the Tip cut, what a link makes stands');
-    expect(text).toContain('gives both npc contacts and conflicts that suit the relationship.'); // STRICT I 1: "type" struck (row 47)
+    expectAbsentWithAnchor(text, 'cold war seeds clandestine intelligence powers', 'forced institutions stay, and excluded ones stay out, when the settlement is forged again.', 'the Tip cut and the part gone (G1), a line of the same section stands');
+    expect(text).toContain('forced institutions stay, and excluded ones stay out, when the settlement is forged again.'); // re-aimed at G1 (the chair, 13:59 UTC, 2026-12-21)
   });
 });
 

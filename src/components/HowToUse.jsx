@@ -179,7 +179,6 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Overview': 'src/components/OutputContainer.jsx',
   'NPCs': 'src/components/OutputContainer.jsx',
   'Power': 'src/components/OutputContainer.jsx',
-  'Relationships': 'src/components/OutputContainer.jsx',
   'Save to Library': 'src/components/generate/SaveToLibraryButton.jsx',
   'Export PDF': 'src/components/settlements/SettlementCard.jsx',
   'Institutions': 'src/components/generate/LayeredConfigurationPanel.jsx',
@@ -189,8 +188,6 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Custom': 'src/components/generate/CharacterPresetCard.jsx',
   'Nearby resources': 'src/components/ConfigurationPanel.jsx',
   'Stress': 'src/components/ConfigurationPanel.jsx',
-  'Link a Neighbouring Settlement': 'src/components/SettlementDetail.jsx',
-  'Edit Names': 'src/components/settlementDetail/SettlementDetailEditNames.jsx',
   'Filters': 'src/components/library/LibraryToolbar.jsx',
   'Pending edits': 'src/components/library/LibraryToolbar.jsx',
   'Has neighbours': 'src/components/library/LibraryToolbar.jsx',
@@ -215,6 +212,7 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Sign out everywhere': 'src/components/account/AccountSecuritySection.jsx',
   'Subscription': 'src/components/account/AccountNav.jsx',
   'Save and verify': 'src/components/account/AccountAiKeysSection.jsx',
+  'New ticket': 'src/components/account/AccountTickets.jsx',
 });
 
 function QuickStart() {
@@ -231,12 +229,11 @@ function QuickStart() {
       <Step>Open <Q>Forge</Q> and press <Q>Forge a settlement</Q>. Without an account, you get {DEFAULT_DAILY_FULL_CAP} {t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany')} a day, kept in this browser.</Step>
       <Step>Signed in, choose any size first, or press <Q>Designer mode</Q> to set the details yourself.</Step>
       <Step>In the designer, choose a <Q>Size</Q>, a <Q>Trade route</Q> and a <Q>Terrain</Q>, then press <Q>Forge a settlement</Q>.</Step>
-      <Step>Before the session, read the <Q>Overview</Q>, <Q>NPCs</Q> and <Q>Power</Q> tabs.</Step>
       <Step>Press <Q>Save to Library</Q>.</Step>
       {/* Row 34, RULED by the chair's message of 05:49 UTC on 2026-12-16: the price from the constant the page reads, never typed. */}
-      <Step>In the {LIBRARY}, press <Q>Export PDF</Q> on the saved settlement. Cartographer exports any saved settlement; on Wanderer, {SINGLE_DOSSIER_PRICE} unlocks all exports for that settlement.</Step>
+      <Step>In the {LIBRARY}, press <Q>Export PDF</Q> on the saved settlement. Cartographer exports any saved settlement; on Wanderer, {SINGLE_DOSSIER_PRICE} buys that settlement’s dossier as a PDF.</Step>
+      <Step>Before the session, read the <Q>Overview</Q>, <Q>NPCs</Q> and <Q>Power</Q> tabs.</Step>
       </ol>
-      <Tip>For a settlement with a service such as Remove Curse, find the institution that provides it in the Compendium. Then, in <Q>Advanced</Q>, force it under <Q>Institutions</Q>.</Tip>
     </>
   );
 }
@@ -271,26 +268,22 @@ function PowerUser() {
         <Tip>Each stress changes which institutions are likely, what NPCs want, power tensions and safety. Several stresses can apply at once.</Tip>
         <Tip>Forced institutions stay, and excluded ones stay out, when the settlement is forged again.</Tip>
         <Tip>A forced institution is placed unless the world’s rules refuse it. Forced below its usual size, it keeps its own description, and the settlement’s other text might not mention it. Two forced institutions that usually exclude each other both stay.</Tip>
+        <Tip>For a settlement with a service such as Remove Curse, find the institution that provides it in the Compendium. Then, in <Q>Advanced</Q>, force it under <Q>Institutions</Q>.</Tip>
       </div>
 
       <div className="guide-group">
-        <SubHead>Link settlements as neighbours</SubHead>
+        <SubHead>Change a saved settlement</SubHead>
         <ol className="guide-steps">
-        <Step>In the {LIBRARY}, open a saved settlement and press <Q>Link a Neighbouring Settlement</Q>.</Step>
-        <Step>Choose another saved settlement.</Step>
-        <Step>Choose a relationship: Trade Partner, Allied, Patron, Client, Rival, Cold War or Hostile.</Step>
-        <Step>Open either settlement&rsquo;s <Q>Relationships</Q> tab to see the link, its NPC contacts and its conflicts.</Step>
+        <Step>Open a saved settlement from the {LIBRARY}.</Step>
+        <Step>Press the quill beside a part, change it, then press <Q>Save</Q>.</Step>
         </ol>
-        {/* The chair's ruling of 11:22 UTC, 2026-12-14: what a link makes, read in SettlementsPanel's handleLink alone. */}
-        <Tip>A link adds each settlement to the other&rsquo;s neighbours at once, and gives both NPC contacts and conflicts that suit the relationship.</Tip>
       </div>
 
       <div className="guide-group">
-        <SubHead>Group settlements and rename people and powers</SubHead>
+        <SubHead>Group settlements</SubHead>
         <ol className="guide-steps">
         <Step>With Cartographer, create a campaign in the {LIBRARY} and move saved settlements into it.</Step>
         <Step>Export a campaign as one PDF from its folder.</Step>
-        <Step>With Cartographer, rename any NPC or power under <Q>Edit Names</Q> on a saved settlement. The new name reaches every linked neighbour.</Step>
         {/* The World Map's step runs through the Realm (lib/underDevelopment.js): it returns with that door, its words as they were. */}
         {!doorClosed(DOOR.REALM) && <Step><strong>World Map</strong>. Drag any saved settlement onto the embedded fantasy map to place it geographically. Click a placed burg to see its linked settlement data. Toggle relationships and supply-chain overlays from the map toolbar.</Step>}
         </ol>
@@ -342,7 +335,7 @@ function CompendiumLink({ tab, label, desc }) {
 // seat has a line and no line names a seat the header does not have.
 export const NAV_DESCRIPTIONS = Object.freeze({
   generate: 'Forge a settlement. Signed in, choose Basic or Advanced.', // TABLE-2 row 26, ruled 13:15 UTC
-  settlements: 'Your saved settlements. With Cartographer, group them into campaigns, link them as neighbours, edit, rename and export without limit.',
+  settlements: 'Your saved settlements. With Cartographer, group them into campaigns and export without limit.',
   // The chair's ruling S4 (2026-11-10): the Realm hub (World Map + Pulse + Chronicle + Pantheon), held by routes.js.
   realm: 'The world map, with the region’s Pulse, Chronicle and Pantheon beside it.',
   compendium: 'How a settlement is forged, what it is made of, and how it runs.',
@@ -461,14 +454,14 @@ function Reference() {
     // PLAIN REST 1 (ruling n): the matter of the instructions that left the Account page stands here instead. Each
     // row's label is the Account's own tab for it (T-49 point 4 (d)).
     { heading: 'Manage your account', rows: [
-      ['Security', <>Any provider linked there signs you in, and the sign-in screen can also email you a link. If you lose a device, <Q>Sign out everywhere</Q> signs you out on every device.</>],
+      ['Security', <>Any provider you link signs you in, and the sign-in screen can also email you a link. If you lose a device, <Q>Sign out everywhere</Q> signs you out on every device.</>],
       ['Recovery questions', 'Set two questions. If you forget your password, answer one to reset it.'],
       ['Email preferences', 'Choose which of the optional emails you receive.'],
       ['Redeem code', <>Under <Q>Subscription</Q>, enter a code to check it before you choose a purchase. An accepted code goes with that purchase to checkout.</>],
       ['Profile image', 'An image you upload is cropped to a circle.'],
       // TABLE-2 row 21, ruled at 10:19 UTC, its words the field's own (AccountModelPreferenceField.jsx).
       ['Data and privacy', <>Choose your <Q>AI model</Q>, then press <Q>Save</Q>.</>],
-      ['Support', 'Ask anything not answered there in a new ticket.'],
+      ['Support', <>Press <Q>New ticket</Q> to ask anything its answers do not cover.</>],
       // PLAIN REST 1, unit 8 (ruling n): the matter of the key hint's tail ("You can still save and verify it.").
       ['AI provider and keys', <>A key that does not start with sk-ant- can still be saved. <Q>Save and verify</Q> checks it.</>],
     ]},
@@ -481,8 +474,19 @@ function Reference() {
       ['Supply chains','In Layers, turn on Supply chains to draw the routes between exporters and importers among your saved settlements. Cartographer only.'],
     ]}]),
   ];
+  // THE LONG PAGES' ROW G7 (2026-12-21): the site's pages, a dossier, the Library and the Gallery first; the Compendium
+  // after them; the account last.
+  const account = sections.findIndex((s) => s.heading === 'Manage your account');
+  const drawSection = (s) => (
+    <Fragment key={s.heading}>
+      {s.lead && <SubHead>{s.lead}</SubHead>}
+      {s.leadLine && <p>{s.leadLine}</p>}
+      <RefSection heading={s.heading} caps={s.caps} rows={s.rows} mark={s.mark} />
+    </Fragment>
+  );
   return (
     <>
+      {sections.slice(0, account).map(drawSection)}
       {/* Reference lookups delegate to the Compendium — the live catalog spine. */}
       <div className="guide-group">
         <SubHead>Look it up in the Compendium</SubHead>
@@ -499,13 +503,7 @@ function Reference() {
           </p>
         )}
       </div>
-      {sections.map((s) => (
-        <Fragment key={s.heading}>
-          {s.lead && <SubHead>{s.lead}</SubHead>}
-          {s.leadLine && <p>{s.leadLine}</p>}
-          <RefSection heading={s.heading} caps={s.caps} rows={s.rows} mark={s.mark} />
-        </Fragment>
-      ))}
+      {sections.slice(account).map(drawSection)}
     </>
   );
 }

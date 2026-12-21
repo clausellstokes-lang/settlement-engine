@@ -89,6 +89,28 @@ export function galleryMapsCampaignsShown(env = import.meta.env) {
 }
 
 /**
+ * Whether the First Hundred is drawn, linked or named in this build at `now`. THE OWNER (2026-12-21): "First 100 will
+ * only show for the first six months". The build may carry VITE_LAUNCHED_ON, a date written year-month-day (read as
+ * midnight UTC). With no such value, or one that is not a real date in that form, it shows (a missing or misspelled
+ * value never hides it). With a real date it shows while `now` is before that date plus six calendar months (the same
+ * day of the month, or that month's last day where it has no such day; UTC), and not from that moment on. Outside a
+ * Vite build (the prerender and the sitemap, run by node) the build's own environment is read from `process.env`.
+ * @param {unknown} [env] the build env, import.meta.env by default (a seam for tests)
+ * @param {number | Date} [now] the present moment, Date.now() by default (a seam for tests)
+ * @returns {boolean}
+ */
+export function firstHundredShown(env = import.meta.env ?? globalThis.process?.env, now = Date.now()) {
+  const flags = /** @type {{ VITE_LAUNCHED_ON?: unknown } | null | undefined} */ (env);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof flags?.VITE_LAUNCHED_ON === 'string' ? flags.VITE_LAUNCHED_ON : '');
+  if (!m) return true;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]) - 1, Number(m[3])];
+  const day = new Date(Date.UTC(y, mo, d));
+  if (day.getUTCFullYear() !== y || day.getUTCMonth() !== mo || day.getUTCDate() !== d) return true;
+  const last = new Date(Date.UTC(y, mo + 7, 0)).getUTCDate();
+  return Number(now) < Date.UTC(y, mo + 6, Math.min(d, last));
+}
+
+/**
  * The refusal startCheckout throws while purchases are closed.
  * @returns {Error & { code: string }}
  */

@@ -26,9 +26,13 @@ import {
   ABOUT_WHAT_VIEW, destinationForLegacyTab, destinationForLegacySearch,
 } from './aboutMapping.js';
 import { COMPENDIUM_SECTION_SLUGS } from './compendiumSections.js';
+import { firstHundredShown } from './launchGate.js';
 
 const SITE_NAME = 'SettlementForge';
 const DEFAULT_VIEW = 'generate';
+
+/** THE FIRST HUNDRED'S WINDOW (HUNDRED 2; lib/launchGate.js): once it is over its address is an unknown address. */
+const windowClosed = (view) => view === 'first-hundred' && !firstHundredShown();
 
 /**
  * THE PAGE NOT FOUND (NOT FOUND 1, unit (n1); the owner's word of 2026-12-16). Not a route: no address names it, so it is
@@ -387,7 +391,7 @@ export function resolveLocation(location) {
   const legacy = url.searchParams.get('view');
   if (legacy) {
     const v = normalizeLegacyView(legacy);
-    if (isKnownView(v)) {
+    if (isKnownView(v) && !windowClosed(v)) {
       const params = {};
       const slug = url.searchParams.get('slug');
       if (slug) params.slug = slug;
@@ -411,7 +415,7 @@ export function resolveLocation(location) {
   if (renamed && PATH_TO_ROUTE[renamed]) return { view: PATH_TO_ROUTE[renamed].view, params: {}, legacy: true };
 
   const exact = PATH_TO_ROUTE[path];
-  if (exact) {
+  if (exact && !windowClosed(exact.view)) {
     const params = {};
     // Account subsections are real deep links: preserve their query state so
     // Back/Forward and links from email/client chrome resolve to one panel.

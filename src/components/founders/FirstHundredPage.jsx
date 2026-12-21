@@ -1,10 +1,13 @@
 /**
  * founders/FirstHundredPage.jsx — /first-hundred. THE FIRST HUNDRED honor roll.
  *
- * A quiet thank-you to the first hundred people to make a home in SettlementForge. It
- * renders ONLY the committed, opted-in roll (src/config/firstHundred.js), which ships
- * empty. With no names it shows the dignified "still being written" state, where the
- * invitation is the content. It has NO mechanics: nothing here grants anything.
+ * A quiet thank-you to the first hundred people to sign in to SettlementForge. It renders
+ * ONLY the server's roll (migration 230, first_hundred_roll, read through
+ * src/lib/firstHundredRoll.js): every active holder with a public name (MAKERS 1, (Q): no switch), by their public name and
+ * image, in order of joining, and the count of places held (HUNDRED 1, the owner's order of
+ * 2026-12-21). With no one shown it shows the "still being written" state, where the
+ * invitation is the content; if the read fails it says so and draws neither roll nor count.
+ * It has NO mechanics: nothing here grants anything.
  *
  * DISTINCT FROM /founders. That page is THE FOUNDERS' HALL — thirty numbered chairs,
  * all by invitation and none ever sold, each bound to one founder permanently
@@ -13,9 +16,9 @@
  * early members, and the two rolls are INDEPENDENT (§8) — a person may be on either,
  * both, or neither. A short line links between them so no one mistakes one for the other.
  *
- * ZERO EAGER. Lazy route (AppViews registers it via lazy()); the roll is a pure config
- * import, and the grammar's stylesheets are imported here, so they arrive with this page's
- * chunk. Nothing here touches the first-paint graph.
+ * ZERO EAGER. Lazy route (AppViews registers it via lazy()); the roll's read is imported here,
+ * and the grammar's stylesheets too, so they arrive with this page's chunk. Nothing here
+ * touches the first-paint graph.
  *
  * COMPOSED IN THE SITE GRAMMAR (`src/styles/siteGrammar.css`, under `.sg`) on the ground
  * called the wash (`src/styles/siteWash.css`; the view is listed in `VIEW_GROUNDS` with its
@@ -31,28 +34,40 @@
 import '../../styles/siteGrammar.css';
 import '../../styles/siteWash.css';
 import '../../styles/wash/wash-first-hundred.css';
+import { useEffect, useState } from 'react';
 import Button from '../primitives/Button.jsx';
+import PublicAvatar from '../primitives/PublicAvatar.jsx';
 import { viewToPath } from '../../lib/routes.js';
-import {
-  FIRST_HUNDRED, FIRST_HUNDRED_CAP, listedHonorees, firstHundredRemaining,
-} from '../../config/firstHundred.js';
+import { useStore } from '../../store/index.js';
+import { readFirstHundredRoll } from '../../lib/firstHundredRoll.js';
+import { FIRST_HUNDRED_CAP, firstHundredRemaining } from '../../config/firstHundred.js';
 
-/** One row of the ruled list: the name (and its note, when one was given), and the year it began. */
+/** One row of the ruled list: the public name, and the image beside it (the standard rung, the letter circle when none). */
 function Honoree({ honoree }) {
   return (
     <li>
       <div>
         <div>{honoree.name}</div>
-        {honoree.note && <div>{honoree.note}</div>}
       </div>
-      {honoree.since && <span className="sg-num">Since {honoree.since}</span>}
+      <PublicAvatar identity={honoree.identity} rung="standard" />
     </li>
   );
 }
 
 export default function FirstHundredPage({ onNavigate }) {
-  const honorees = listedHonorees(FIRST_HUNDRED);
-  const remaining = firstHundredRemaining(FIRST_HUNDRED);
+  // Signed in or not, and the sign-in opened as the top bar opens it (App.jsx: setAuthModalOpen(true)).
+  const signedIn = useStore((s) => s.auth?.tier) !== 'anon';
+  const setAuthModalOpen = useStore((s) => s.setAuthModalOpen);
+  // undefined while the read is out; null when it failed; else the server's roll.
+  const [roll, setRoll] = useState(/** @type {import('../../lib/firstHundredRoll.js').FirstHundredRoll | null | undefined} */ (undefined));
+  useEffect(() => {
+    let alive = true;
+    readFirstHundredRoll().then((r) => { if (alive) setRoll(r); });
+    return () => { alive = false; };
+  }, []);
+
+  const honorees = roll ? roll.shown : [];
+  const remaining = roll ? firstHundredRemaining(roll.taken) : 0;
 
   return (
     <div className="sg">
@@ -64,8 +79,8 @@ export default function FirstHundredPage({ onNavigate }) {
         {/* The dedication. Plain register, no sell. Gratitude, not a leaderboard. */}
         <div className="sg-prose">
           <p>
-            A place here is a thank-you. It grants no chair and no licence. When the roll is full, it
-            closes.
+            A place here is a thank-you to the first hundred people to sign in to SettlementForge.
+            It grants no chair and no licence. When the roll is full, it closes.
           </p>
           <p>
             The founder chairs are separate:{' '}
@@ -80,7 +95,11 @@ export default function FirstHundredPage({ onNavigate }) {
         </div>
 
         <hr className="sg-rule" />
-        {honorees.length > 0 ? (
+        {roll === null ? (
+          <div className="sg-notice sg-prose">
+            <p>The roll did not load.</p>
+          </div>
+        ) : roll === undefined ? null : honorees.length > 0 ? (
           <>
             <div aria-live="polite" className="sg-roll-group">
               {`${honorees.length} of ${FIRST_HUNDRED_CAP} named`}
@@ -95,9 +114,15 @@ export default function FirstHundredPage({ onNavigate }) {
           <div className="sg-notice sg-prose">
             <p>No one is named yet.</p>
             <div className="sg-actions">
-              <Button variant="primary" size="lg" onClick={() => onNavigate && onNavigate('generate')}>
-                Forge your first settlement
-              </Button>
+              {signedIn ? (
+                <Button variant="primary" size="lg" onClick={() => onNavigate && onNavigate('generate')}>
+                  Forge your first settlement
+                </Button>
+              ) : (
+                <Button variant="primary" size="lg" onClick={() => setAuthModalOpen(true)}>
+                  Sign in
+                </Button>
+              )}
             </div>
           </div>
         )}
@@ -105,8 +130,7 @@ export default function FirstHundredPage({ onNavigate }) {
         <hr className="sg-rule" />
         <div className="sg-prose">
           <p>
-            Names appear only when a member chooses to be named, by the display name they chose,
-            never by their account. Places remaining: {remaining}.
+            Members appear by their public name, never by their account.{roll && <> Places remaining: {remaining}.</>}
           </p>
         </div>
       </div>

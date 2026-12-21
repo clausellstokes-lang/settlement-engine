@@ -71,8 +71,8 @@ describe('About manifesto — the trust page', () => {
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { container } = render(<AboutPage />);
     const text = container.textContent;
-    expect(text).toContain('AI writes the narration from the settlement’s dossier. You can remove it at any time.');
-    expect(text).toContain('The Surveyor answers from the settlement’s own facts.');
+    expect(text).toContain('AI writes the narration from the settlement’s dossier. You can remove it.');
+    expect(text).toContain('The Surveyor is the AI you ask about a settlement. It answers from the settlement’s own facts.');
     expect(text).not.toContain('The AI writes from the settlement’s own dossier.'); // cut by the words pass of 2026-12-21; the band's other lines are asserted present beside it
     expect(text).not.toContain('proposes');  // anchored: the band's three lines are asserted present just above
     // Links to the op registry as the proof surface.
