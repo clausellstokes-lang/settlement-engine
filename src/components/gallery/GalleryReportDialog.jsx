@@ -176,7 +176,7 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
                 />
               </label>
               <div style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.45 }}>
-                Reports are reviewed by developer/admin accounts.
+                Reports go to the site's team.
               </div>
               {error && (
                 // The tinted error box becomes a rubric-ruled note (errors as

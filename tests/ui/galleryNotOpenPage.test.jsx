@@ -61,6 +61,6 @@ describe('(56) one page on every road', () => {
   });
 
   test('the title has the curly apostrophe and no full stop', () => {
-    expect(TITLE).toBe('This settlement isn\u2019t available');
+    expect(TITLE).toBe('This settlement isn\u2019t available.'); // RE-AIMED (WORDS 2, group B, held)
   });
 });

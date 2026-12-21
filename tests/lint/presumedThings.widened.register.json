@@ -408,8 +408,8 @@
    [
     "house: library",
     "family",
-    "Clone the public-safe version into your library",
-    "d648fdfb4431425e"
+    "Adds the version readers see to your Library.",
+    "bfababa3972a2573"
    ]
   ],
   "src/components/gallery/MapShareEditor.jsx": [
