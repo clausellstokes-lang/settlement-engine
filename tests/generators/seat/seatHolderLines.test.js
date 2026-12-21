@@ -177,10 +177,12 @@ describe('U6 (2): a lit holder apart is the office, never under it', () => {
     const row = (/** @type {any} */ s) => s.powerStructure.factionRelationships.find((/** @type {any} */ r) => r.pair.includes('Merchant oligarchy') && r.pair.includes('Merchants'));
     const holder = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchants');
     expect(after.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning).faction, 'the form').toBe('Merchant oligarchy');
-    expect(row(after).narrative, 'W1 on the form<->holder row').toBe('Whoever comes before the Merchant oligarchy comes before the Merchant Guilds.');
+    // // births (d) re-deal (2026-12-21, the chair's ruling D): the W line is a variant keyed on the holder's name, born now under the simpler name, so the same seed draws another line of the same pool; was "Whoever comes before the Merchant oligarchy comes before the Merchant Guilds."
+    expect(row(after).narrative, 'W1 on the form<->holder row').toBe('The Merchant oligarchy is the office here, and the Merchants hold it.');
     // anchored: the pre-U6 row said the holder works under the form's rules
     expectPresentThenAbsent(row(before).narrative, row(after).narrative, 'work under the rules', 'the form<->holder row');
-    expect(holder(after).desc, 'W3 on the holder row').toContain('They are the ones who sit in the Merchant oligarchy, and its word is theirs.');
+    // // births (d) re-deal (2026-12-21, the chair's ruling D): the W line is a variant keyed on the holder's name, born now under the simpler name, so the same seed draws another line of the same pool; was "They are the ones who sit in the Merchant oligarchy, and its word is theirs."
+    expect(holder(after).desc, 'W3 on the holder row').toContain('They sit in the Merchant oligarchy themselves, and its rulings are their own.');
     // anchored: the pre-U6 holder row stood in the form's shadow
     expectPresentThenAbsent(holder(before).desc, holder(after).desc, 'They operate in the shadow of', 'the holder row');
   });
@@ -193,7 +195,8 @@ describe('U6 (2): a lit holder apart is the office, never under it', () => {
     const after = born('town', 'u6t-town-22');
     const holder = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchants');
     expect(holder(after).desc.startsWith('Established merchant community; fund civic works. '), 'the claim keeps its first clause, closed').toBe(true);
-    expect(holder(after).desc, 'W3 on the holder row').toContain('They hold the Guild Council, and nothing it decides is decided without them.');
+    // // births (d) re-deal (2026-12-21, the chair's ruling D): the W line is a variant keyed on the holder's name, born now under the simpler name, so the same seed draws another line of the same pool; was "They hold the Guild Council, and nothing it decides is decided without them."
+    expect(holder(after).desc, 'W3 on the holder row').toContain('They govern through the Guild Council, and what it orders is their order.');
     // anchored: the pre-U6 holder row asked for access to the seat it holds
     expectPresentThenAbsent(holder(before).desc, holder(after).desc, 'and expect council access in return.', 'the holder row\'s claim');
   });
@@ -266,7 +269,8 @@ describe('U6 (6): THE FINAL-RECORD PASS (E65): the holder known only on the fina
     const row = (/** @type {any} */ s) => s.powerStructure.factionRelationships.find((/** @type {any} */ r) => r.pair.includes('Elder Council') && r.pair.includes('Merchants'));
     const holder = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchants');
     expect(row(after).narrative, 'W1, then the conflicts\' clause on the rewritten row')
-      .toBe("The Elder Council's seats are filled by the Merchant Guilds. Even so, the two are now at odds over blame for a costly failure last season.");
+      // // births (d) re-deal (2026-12-21, the chair's ruling D): the W line is a variant keyed on the holder's name, born now under the simpler name, so the same seed draws another line of the same pool; was "The Elder Council's seats are filled by the Merchant Guilds. Even so, ..."
+      .toBe('The Merchants sit in the Elder Council and make its rulings. Even so, the two are now at odds over blame for a costly failure last season.');
     // anchored: the pre-U6 row had the seat need the holder's taxes and loans
     expectPresentThenAbsent(row(before).narrative, row(after).narrative, 'needs the taxes and loans', 'the R2 form<->holder row');
     expect(holder(after).desc, 'W3 on the R2 holder').toBe('Established merchant community; fund civic works. They sit in the Elder Council themselves, and its rulings are their own.');
@@ -285,7 +289,8 @@ describe('U6 (6): THE FINAL-RECORD PASS (E65): the holder known only on the fina
     const after = born('village', 'u6p-village-18');
     const holder = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Military');
     expect(after.powerStructure.factions.indexOf(holder(after)), 'the holder stands at rank 2').toBe(2);
-    expect(holder(after).desc, 'W3 at rank 2').toContain("They are the ones who sit in the Headman's Authority, and its word is theirs.");
+    // // births (d) re-deal (2026-12-21, the chair's ruling D): the W line is a variant keyed on the holder's name, born now under the simpler name, so the same seed draws another line of the same pool; was "They are the ones who sit in the Headman's Authority, and its word is theirs."
+    expect(holder(after).desc, 'W3 at rank 2').toContain("They sit in the Headman's Authority themselves, and its rulings are their own.");
     // anchored: the pre-U6 rank-2 holder was "always at the table"
     expectPresentThenAbsent(holder(before).desc, holder(after).desc, 'They are always at the table, but cannot set their own terms.', 'the rank-2 holder');
   });
