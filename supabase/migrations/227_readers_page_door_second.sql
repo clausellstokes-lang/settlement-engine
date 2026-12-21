@@ -13,8 +13,11 @@
 --   not run it, so a read's work is as 226's. It only removes.
 --   (S8) A CARD'S EYE CLOSED AFTER A RENAME IS SAVED AND BEFORE THE NEXT PRESS HOLDS ON THE SHARED PAGE, on the same two reads:
 --   the laid row (_shared_row) carries the town as saved now beside the copy, read by the cut alone and never served; each closed
---   card of the saved town is closed too at the place the copy holds it (the same kind's cards matched in place, where the copy
---   and the saved town hold as many), before the reading above. It only removes.
+--   card of the saved town is closed too as the copy holds it, before the reading above. It only removes.
+--   (S8b) WHATEVER ELSE THE SAME SAVE CHANGES among cards of the kind: a closed card of the saved town that the copy holds by its
+--   own id is closed there already; else the copy's card of the same stored key is closed; where no stored key matches, every
+--   card of that kind the copy holds is closed on that read (it fails closed, and may withhold an open card of the kind until the
+--   next press). Never by a card's place in its list. It only removes.
 --
 --   (F1, the rows (ix) and (xii): the database's half of the powers' gate) ON EVERY ROAD 226's cut closes (the listed read and
 --   its frozen page, the players' read, a shared map's member): a shown power's row is served from the same listed keys as the
@@ -49,16 +52,25 @@ as $$
                 else w.j end, s)
     from (select public._shared_veil_whole(served, stored, record, s) as j offset 0) as w
    cross join lateral (select public._closed_cards(s) as closed offset 0) as k
-   -- 227 (S8): each closed card of the saved town also at the place the pressed copy holds it
+   -- 227 (S8, S8b): each closed card of the saved town also as the pressed copy holds it
    cross join lateral (select k.closed, k.closed || (select coalesce(array_agg(distinct a.kind || ':' || b.id), '{}'::text[])
                    from (select v.kind, public._gallery_veil_card_id(v.kind, v.card) as id,
-                                row_number() over (partition by v.kind order by v.n) as r, count(*) over (partition by v.kind) as t
-                           from public._gallery_veil_cards(s.shared_copy -> '$now_data') with ordinality as v(kind, card, n)) as a
+                                nullif(btrim(case when jsonb_typeof(v.card -> 'id') in ('string', 'number') then v.card ->> 'id' end), '') as key
+                           from public._gallery_veil_cards(s.shared_copy -> '$now_data') as v(kind, card)) as a
                    join (select v.kind, public._gallery_veil_card_id(v.kind, v.card) as id,
-                                row_number() over (partition by v.kind order by v.n) as r, count(*) over (partition by v.kind) as t
-                           from public._gallery_veil_cards(s.data) with ordinality as v(kind, card, n)) as b
-                     on b.kind = a.kind and b.r = a.r and b.t = a.t
-                  where (a.kind || ':' || a.id) = any(k.closed) and b.id is not null and b.id is distinct from a.id) as every offset 0) as c
+                                nullif(btrim(case when jsonb_typeof(v.card -> 'id') in ('string', 'number') then v.card ->> 'id' end), '') as key
+                           from public._gallery_veil_cards(s.data) as v(kind, card)) as b
+                     on b.kind = a.kind
+                  where (a.kind || ':' || a.id) = any(k.closed) and b.id is not null and b.id is distinct from a.id
+                    -- (S8b) a closed card the copy holds by its own id is closed already; else the copy's card of the same stored
+                    -- key; and where no stored key matches, every card of its kind the copy holds (it fails closed); never by place
+                    and not exists (select 1 from public._gallery_veil_cards(s.data) as o(kind, card)
+                                     where o.kind = a.kind and public._gallery_veil_card_id(o.kind, o.card) = a.id)
+                    and (b.key = a.key
+                         or not exists (select 1 from public._gallery_veil_cards(s.data) as o(kind, card)
+                                         where o.kind = a.kind and a.key is not null
+                                           and nullif(btrim(case when jsonb_typeof(o.card -> 'id') in ('string', 'number') then o.card ->> 'id' end), '') = a.key))
+                ) as every offset 0) as c
    cross join lateral (
      select coalesce(array(
               select distinct substr(x.d ->> 'address', 6)
@@ -118,16 +130,25 @@ as $$
     offset 0) whole
   -- 227 (S4, its second part): each closed card at the ids the page draws it by
   cross join lateral (select public._closed_cards(s) as closed offset 0) as k
-  -- 227 (S8): each closed card of the saved town also at the place the pressed copy holds it
+  -- 227 (S8, S8b): each closed card of the saved town also as the pressed copy holds it
   cross join lateral (select k.closed, k.closed || (select coalesce(array_agg(distinct a.kind || ':' || b.id), '{}'::text[])
                    from (select v.kind, public._gallery_veil_card_id(v.kind, v.card) as id,
-                                row_number() over (partition by v.kind order by v.n) as r, count(*) over (partition by v.kind) as t
-                           from public._gallery_veil_cards(s.shared_copy -> '$now_data') with ordinality as v(kind, card, n)) as a
+                                nullif(btrim(case when jsonb_typeof(v.card -> 'id') in ('string', 'number') then v.card ->> 'id' end), '') as key
+                           from public._gallery_veil_cards(s.shared_copy -> '$now_data') as v(kind, card)) as a
                    join (select v.kind, public._gallery_veil_card_id(v.kind, v.card) as id,
-                                row_number() over (partition by v.kind order by v.n) as r, count(*) over (partition by v.kind) as t
-                           from public._gallery_veil_cards(s.data) with ordinality as v(kind, card, n)) as b
-                     on b.kind = a.kind and b.r = a.r and b.t = a.t
-                  where (a.kind || ':' || a.id) = any(k.closed) and b.id is not null and b.id is distinct from a.id) as every offset 0) as c
+                                nullif(btrim(case when jsonb_typeof(v.card -> 'id') in ('string', 'number') then v.card ->> 'id' end), '') as key
+                           from public._gallery_veil_cards(s.data) as v(kind, card)) as b
+                     on b.kind = a.kind
+                  where (a.kind || ':' || a.id) = any(k.closed) and b.id is not null and b.id is distinct from a.id
+                    -- (S8b) a closed card the copy holds by its own id is closed already; else the copy's card of the same stored
+                    -- key; and where no stored key matches, every card of its kind the copy holds (it fails closed); never by place
+                    and not exists (select 1 from public._gallery_veil_cards(s.data) as o(kind, card)
+                                     where o.kind = a.kind and public._gallery_veil_card_id(o.kind, o.card) = a.id)
+                    and (b.key = a.key
+                         or not exists (select 1 from public._gallery_veil_cards(s.data) as o(kind, card)
+                                         where o.kind = a.kind and a.key is not null
+                                           and nullif(btrim(case when jsonb_typeof(o.card -> 'id') in ('string', 'number') then o.card ->> 'id' end), '') = a.key))
+                ) as every offset 0) as c
   cross join lateral (
     select coalesce(array(
              select distinct substr(x.d ->> 'address', 6)
