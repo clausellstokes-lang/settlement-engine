@@ -7,6 +7,7 @@ MERGES (plain, in order)
 
 - ea1ce91af lane/words-b-2026-12-21 at fc53a5d (three meetings: TownBacksPage.jsx, townPages.js, viewModel.js; words lane's words kept letter for letter, town lane's sliders, projection, names kept)
 - ebb25c86a lane/income-shares-2026-12-20 (clean; weightPass and incomeShares green)
+- 54a7eed80 lane/power-law-2026-12-20 at 7bafecc (clean; the readers taught the simpler names)
 
 RED AND WHY (all red on a lane parent, none the merge's own)
 - tests/security/editKitPage.test.jsx G-P11 one door for a part's Save: red on town-second (known)
