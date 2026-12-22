@@ -8,7 +8,7 @@
  * THE HUB SET (enumerated from the existing facet machinery):
  *   • terrain kinds  — /gallery/terrain/:kind   (TERRAIN_OPTIONS, 7)
  *   • tiers          — /gallery/tier/:tier      (TIER_OPTIONS, 6)
- *   • at war         — /gallery/at-war          (the gallery_facet_at_war facet)
+ *   • at war         — /gallery/at-war          (the gallery_facet_at_war facet; only while the Realm's door is open)
  *   (the 'most alive' collection, /gallery/most-alive, is gone: it ranked by the living world's figure, which no Gallery view
  *   prints (the owner's word of 2026-12-16, "Also remove the living world # from each gallery view and settlement view"; GALLERY VISITOR 1, (51)); its address keeps its route and reaches the hub page's unknown-collection notice)
  * = 15 hubs. The option arrays are imported from the CANONICAL vocabulary
@@ -26,6 +26,7 @@
  * Pure data. No React, no DOM — importable by the node-side generator.
  */
 
+import { DOOR, doorClosed } from './underDevelopment.js';
 import { TERRAIN_LABELS, TERRAIN_OPTIONS, TIER_OPTIONS } from '../components/gallery/galleryUtils.js';
 // THE ONE READER OF A SIZE'S WORD (components/new/design.js TIER_LABELS): a size's collection is
 // named by its word, never by casing its stored id, which can only give "Thorp" (the chair's
@@ -69,14 +70,16 @@ export const GALLERY_HUBS = Object.freeze([
     blurb: `D&D settlements of ${(TIER_LABELS[tier] || tier).toLowerCase()} size, shared by their DMs.`,
     query: Object.freeze({ filters: Object.freeze({ tier: Object.freeze([tier]) }) }),
   })),
-  Object.freeze({
+  // AT WAR IS THE REALM'S (the second pass, row 1045): only the Realm brings war, so the collection stands while the Realm's
+  // door is open and by nothing else; while it is shut its address names no hub and it is in no list for search engines.
+  ...(doorClosed(DOOR.REALM) ? [] : [Object.freeze({
     id: 'at-war',
     path: '/gallery/at-war',
     title: 'Settlements at war',
     link: 'Settlements at war',
     blurb: 'D&D settlements whose campaign was at war when they were shared.',
     query: Object.freeze({ filters: Object.freeze({ atWar: true }) }),
-  }),
+  })]),
 ]);
 
 /** path → hub lookup (frozen). */

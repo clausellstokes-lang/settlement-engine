@@ -2,7 +2,7 @@
  * galleryHubs.test.js — the facet-hub manifest + routing (GALLERY-2 phase 2).
  *
  * Pins:
- *   • the manifest: 15 hubs (7 terrains + 6 tiers + at-war + most-alive),
+ *   • the manifest: 13 hubs (7 terrains + 6 tiers; at-war with the Realm's door),
  *     derived from the CANONICAL vocabularies (no fork), frozen, unique paths,
  *     each with a locked query the server honors.
  *   • routing: every hub path resolves to the gallery view with the right hub
@@ -19,11 +19,12 @@ import { NOINDEX_VIEWS, RETIRED_VIEWS } from '../../scripts/generate-sitemap.mjs
 
 describe('the hub manifest', () => {
   // RE-AIMED (51), the owner's word of 2026-12-16: was "+ the two boolean hubs (15 total)" with most-alive among them.
-  it('is exactly the canonical vocabularies + the one boolean hub, at-war (14 total)', () => {
-    expect(GALLERY_HUBS).toHaveLength(TERRAIN_OPTIONS.length + TIER_OPTIONS.length + 1);
+  // RE-AIMED (the second pass, row 1045): at-war stands with the Realm's door alone (tests/lib/galleryAtWarDoor.test.js); was 14 with it.
+  it('is exactly the canonical vocabularies while the Realm is closed (13 total)', () => {
+    expect(GALLERY_HUBS).toHaveLength(TERRAIN_OPTIONS.length + TIER_OPTIONS.length);
     for (const kind of TERRAIN_OPTIONS) expect(HUB_BY_PATH[`/gallery/terrain/${kind}`]).toBeTruthy();
     for (const tier of TIER_OPTIONS) expect(HUB_BY_PATH[`/gallery/tier/${tier}`]).toBeTruthy();
-    expect(HUB_BY_PATH['/gallery/at-war']).toBeTruthy();
+    expect(HUB_BY_PATH['/gallery/at-war']).toBeUndefined();
     expect(HUB_BY_PATH['/gallery/most-alive']).toBeUndefined();
   });
 
@@ -37,7 +38,6 @@ describe('the hub manifest', () => {
       expect(hub.blurb.length).toBeGreaterThan(20);
       expect(hub.query.filters || hub.query.sort).toBeTruthy();
     }
-    expect(HUB_BY_PATH['/gallery/at-war'].query.filters).toEqual({ atWar: true });
   });
 });
 
@@ -54,10 +54,11 @@ describe('hub routing (the PARAM_ROUTES ordering trap)', () => {
 
   // RE-AIMED (51), the owner's word of 2026-12-16: /gallery/most-alive keeps its route as a hub address (never a dossier slug) and resolves to NO hub,
   // so it reaches the hub page's unknown-collection notice.
-  it('/gallery/at-war and /gallery/most-alive are HUB ADDRESSES, never dossier slugs; most-alive names no hub', () => {
+  it('/gallery/at-war and /gallery/most-alive are HUB ADDRESSES, never dossier slugs; neither names a hub today', () => {
     expect(resolveLocation('/gallery/at-war').params).toEqual({ hub: { facet: 'at-war' } });
     expect(resolveLocation('/gallery/most-alive').params).toEqual({ hub: { facet: 'most-alive' } });
     expect(resolveHub({ facet: 'most-alive' })).toBeNull();
+    expect(resolveHub({ facet: 'at-war' })).toBeNull();
   });
 
   it('a real dossier slug still resolves as a slug', () => {
