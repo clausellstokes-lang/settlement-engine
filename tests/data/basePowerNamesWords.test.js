@@ -1,7 +1,7 @@
 /**
  * tests/data/basePowerNamesWords.test.js: THE SIMPLER NAMES IN A SENTENCE (the chair's ruling of 2026-12-21). A town born
  * now reads its base powers as: the name with "the" ("the Merchants", "the Military", "the Nobility", "the Manor"), but
- * "Religion" with no article; a plural name with a plural verb ("the Merchants gain", "the Mages have"), a singular name
+ * "Religion" with no article; a plural name with a plural verb ("the Merchants gain", "the Artisans are"), a singular name
  * with a singular one ("Religion tells people", "the Military loses most"). ONE table beside the names
  * (`data/basePowerNames.js :: BASE_POWER_WORDS`) gives each its article and number; every door that names a base power in a
  * sentence reads it. A town stored before keeps its old names, and each old name's forms print exactly as before.
@@ -21,7 +21,7 @@ const NEW = {
   Merchants: ['the Merchants', 'The Merchants', true],
   Artisans: ['the Artisans', 'The Artisans', true],
   Military: ['the Military', 'The Military', false],
-  Mages: ['the Mages', 'The Mages', true],
+  Arcane: ['the Arcane', 'The Arcane', false],
   Nobility: ['the Nobility', 'The Nobility', false],
   Gentry: ['the Gentry', 'The Gentry', false],
   Manor: ['the Manor', 'The Manor', false],
@@ -95,13 +95,13 @@ describe('a town born now: each simpler name through the doors', () => {
     expect(powerHeadline(power('Elder Council', 'Military'))).toMatch(/^Elder Council holds the seat, but more weight lies with the Military\b/);
     expect(powerHeadline(power('Elder Council', 'Religion'))).toMatch(/^Elder Council holds the seat, but more weight lies with Religion\b/);
     expect(powerHeadline(power('Merchants', 'Nobility'))).toMatch(/^The Merchants hold the seat, but more weight lies with the Nobility\b/);
-    expect(powerHeadline({ factions: [{ name: 'Mages', isGoverning: true, power: 10 }] })).toMatch(/^The Mages govern\b/);
+    expect(powerHeadline({ factions: [{ name: 'Arcane', isGoverning: true, power: 10 }] })).toMatch(/^The Arcane governs\b/);
   });
 
   test('a crisis stake row: "the Merchants gain", "the Military loses", "the Artisans are already at odds"', () => {
     const word = (/** @type {string} */ name, /** @type {any} */ stake) => CRISIS_PAGE_COPY.stake[stakeWordOf(name, stake)];
     expect(`${powerNameInSentence('Merchants', true)} ${word('Merchants', 'gains')}`).toBe('The Merchants gain');
-    expect(`${powerNameInSentence('Mages', true)} ${word('Mages', 'loses')}`).toBe('The Mages lose');
+    expect(`${powerNameInSentence('Arcane', true)} ${word('Arcane', 'loses')}`).toBe('The Arcane loses');
     expect(`${powerNameInSentence('Military', true)} ${word('Military', 'loses')}`).toBe('The Military loses');
     expect(`${powerNameInSentence('Religion', true)} ${word('Religion', 'gains')}`).toBe('Religion gains');
     expect(word('Artisans', 'split')).toBe('split');

@@ -42,16 +42,16 @@ describe('the owner\'s standing case: a Wizard Queen who works no magic', () => 
     let found = null;
     for (let i = 0; i < 40 && !found; i += 1) {
       const town = generateSettlementPipeline({ settType: 'city', tradeRouteAccess: 'road', magicExists: true, priorityMagic: 95 }, null, { seed: `wizard-queen-${i}`, customContent: {} });
-      if (town.powerStructure.factions.some((f) => f.faction === 'Mages')) found = town;
+      if (town.powerStructure.factions.some((f) => f.faction === 'Arcane')) found = town;
     }
-    expect(found, 'a city with the Mages among its powers').not.toBeNull();
-    // her: a merchant's widow, no magic in role, title, house or goal; the Mages' first
-    const widow = { id: 'widow', name: 'Mira Vane', sex: 'female', role: 'Merchant', title: "a merchant's widow", goal: { short: 'to see her children fed' }, memberships: [{ power: 'Mages', rank: 1, share: 1 }] };
-    const others = found.npcs.filter((n) => !(n.memberships || []).some((m) => m.power === 'Mages' && m.rank === 1));
+    expect(found, 'a city with the Arcane among its powers').not.toBeNull();
+    // her: a merchant's widow, no magic in role, title, house or goal; the Arcane's first
+    const widow = { id: 'widow', name: 'Mira Vane', sex: 'female', role: 'Merchant', title: "a merchant's widow", goal: { short: 'to see her children fed' }, memberships: [{ power: 'Arcane', rank: 1, share: 1 }] };
+    const others = found.npcs.filter((n) => !(n.memberships || []).some((m) => m.power === 'Arcane' && m.rank === 1));
     const plain = { ...found, npcs: [widow, ...others] };
-    const seated = seatedTown(plain, { power: 'Mages', kind: 'arcane', way: 'crown', sex: 'female' });
+    const seated = seatedTown(plain, { power: 'Arcane', kind: 'arcane', way: 'crown', sex: 'female' });
     expect(rulerTitleOf(seated)).toBe('Wizard Queen');
-    expect(governmentHeadOf(seated)).toMatchObject({ government: 'Wizard Queen', seat: 'Mages', ruler: 'Mira Vane, Wizard Queen' });
+    expect(governmentHeadOf(seated)).toMatchObject({ government: 'Wizard Queen', seat: 'Arcane', ruler: 'Mira Vane, Wizard Queen' });
     expect(seated.npcs[0]).toEqual(widow);
     expect(practising(seated)).toEqual(practising(plain));
     expect(practising(seated).includes('widow')).toBe(false);

@@ -140,8 +140,8 @@ export function withPowerSentenceNames(text) {
  */
 export function pluralPowerName(name) {
   const raw = typeof name === 'string' ? name.trim() : '';
-  // the chair's ruling of 2026-12-21: a simpler base name takes the number its table gives ("the Merchants", "the Mages"
-  // plural; "Religion", "the Military" singular)
+  // the chair's ruling of 2026-12-21: a simpler base name takes the number its table gives ("the Merchants", "the Artisans"
+  // plural; "Religion", "the Military", "the Arcane" singular)
   const base = basePowerWordsOf(raw);
   if (base) return base.plural;
   const bloc = blocPlural(raw);
