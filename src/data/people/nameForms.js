@@ -224,9 +224,10 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
       Object.freeze({ words: 'son of', reads: 'father', plain: true }),
       Object.freeze({ words: 'daughter of', reads: 'father', plain: true }),
     ]),
-    leading: Object.freeze(['Sarki', 'Oba', 'Baale', 'Bashorun', 'Ajele']),
-    bynames: Object.freeze(['Akanni', 'Adigun', 'Ajadi', 'Ariyo', 'Ajani', 'Ajala', 'Adio', 'Ajoke', 'Adunni', 'Abebi', 'Abeke', 'Ajike',
-      'Asake', 'Abike', 'Arike', 'Akanke', 'Ayoka', 'Atunke', 'Alake', 'Apeke', 'Amoke', 'Agbeke', 'Anike']),
+    leading: Object.freeze(['Sarki', 'Ọba', 'Baalẹ', 'Bashọrun', 'Ajẹlẹ']),
+    bynames: Object.freeze(['Akanni', 'Adigun', 'Ajadi', 'Ariyọ', 'Ajani', 'Ajala', 'Adio', 'Ajọkẹ', 'Adunni', 'Abẹbi', 'Abẹkẹ', 'Ajikẹ',
+      'Ashakẹ', 'Abikẹ', 'Arikẹ', 'Akankẹ', 'Ayọka', 'Atunkẹ', 'Alakẹ', 'Apekẹ', 'Amọkẹ', 'Agbekẹ', 'Anikẹ',
+      'Asake']), // R92: 'Asake' stays read for a name stored before the accents (now 'Ashakẹ')
   }),
   // CULTURES WIRE 1: the East-African-inspired highland people: the father's in plain English; the ruler's and the
   // commander's titles before the name; the given names of two words, read as one (ROWS east, 1)
