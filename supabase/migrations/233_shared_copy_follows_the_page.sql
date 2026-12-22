@@ -920,6 +920,14 @@ begin
          where not coalesce(jsonb_typeof(r.v) = 'object' and (r.v -> 'isCriminal') = 'true'::jsonb, false)));
     end if;
   end if;
+  -- 233: the defence's vulnerabilities, by the page's own pattern (defenseDisplay.js :: DEFENSE_VULNERABILITY_RE), where that box alone is closed
+  if 'block:defense.vulnerabilities' = any(closed) and jsonb_typeof(out -> 'structuralViolations') = 'array' then
+    out := jsonb_set(out, '{structuralViolations}', (
+      select coalesce(jsonb_agg(r.v order by r.n), '[]'::jsonb)
+        from jsonb_array_elements(out -> 'structuralViolations') with ordinality as r(v, n)
+       where not coalesce(jsonb_typeof(r.v) = 'object' and jsonb_typeof(r.v -> 'reason') = 'string'
+                          and (r.v ->> 'reason') ~* 'fort|milit|wall|garrison|defense|guard|structural|survival', false)));
+  end if;
   if 'block:housekeeping.structuralIssues' = any(closed) then
     out := out - 'structuralViolations' - 'structuralSuggestions';
   end if;

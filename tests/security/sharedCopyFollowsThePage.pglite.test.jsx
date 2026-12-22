@@ -209,6 +209,7 @@ describe('a tab or a box the maker closed is closed for every reader, whatever t
 
   it('the Plot hooks tab, secrets let out: no read sends a hook or a part of a crisis, at once and with no press; opened, they are sent again', async () => {
     const record = asLists(town('insurgency', 2), town('famine', 2));
+    record.config.hookDensity = 'many'; // a setting of the town, of the record's floor: it stands whatever its key holds
     const id = await share(record, { hideAll: false });
     const open = plain((await listed(id)).data);
     expect(hookKeysOf(open).length, 'let out').toBeGreaterThan(20);
@@ -223,17 +224,20 @@ describe('a tab or a box the maker closed is closed for every reader, whatever t
     GROUPING_REMOVERS['tab:plot_hooks'](open);
     for (const e of HOMES.flatMap((home) => entriesOf(open, home))) if (e._userEdits && !Object.keys(e._userEdits).length) delete e._userEdits; // no empty list of marks is served
     expect(read.data, 'the record let out, less what the page takes for the tab').toEqual(open);
+    expect(read.data.config.hookDensity, 'a setting of the town').toBe('many');
     expect(read.data.npcs.some((n) => n.secret), 'the people\'s secrets stay let out').toBe(true);
     expect(pageText(await fetchPublicDossier(null, { answer: read }))).not.toMatch(/Plot hooks/i);
     await close(id, 'tab:plot_hooks', false);
     expect(hookKeysOf((await listed(id)).data).length, 'opened again').toBeGreaterThan(20);
   });
   it('a box, on a copy from before 225, either way of the switch: what the page drops for it, the server does not send', async () => {
-    const BOXES = ['services.criminal', 'defense.criminalStructure', 'power.criminalUnderside', 'housekeeping.structuralIssues', 'housekeeping.coherenceNotes', 'housekeeping.receipt'].map((k) => `block:${k}`);
+    const BOXES = ['services.criminal', 'defense.criminalStructure', 'defense.vulnerabilities', 'power.criminalUnderside', 'housekeeping.structuralIssues', 'housekeeping.coherenceNotes', 'housekeeping.receipt'].map((k) => `block:${k}`);
     const leavesOf = (v, p = '', out = new Set()) => { if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leavesOf(x, `${p}.${Array.isArray(v) ? '' : k}`, out); else out.add(`${p}=${JSON.stringify(v)}`); return out; };
     for (const hideAll of [true, false]) {
       const record = plain(generateSettlementPipeline({ settType: 'city', stressTypes: ['wartime'], priorityCriminal: 80 }, null, { seed: 'closed-boxes', customContent: {} }));
       record.coherenceNotes = ['A note of the engine.'];
+      const [WEAK, OTHER] = [{ reason: 'The North WALL stands half built.', severity: 'warning' }, { reason: 'The mill has no miller.', severity: 'warning' }];
+      record.structuralViolations = [WEAK, OTHER]; // one that the page counts among the defence's vulnerabilities, and one that it does not
       record.structuralSuggestions = [{ type: 'missing_link', message: 'A suggestion of the engine.' }];
       const id = await share(record, { hideAll });
       await db.exec('alter table public.settlements disable trigger user');
@@ -248,6 +252,7 @@ describe('a tab or a box the maker closed is closed for every reader, whatever t
         const gone = [...was].filter((x) => !page.has(x));
         if (address !== 'block:housekeeping.receipt' || !hideAll) expect(gone.length, `${address}: the box holds something`).toBeGreaterThan(0);
         expect(gone.filter((x) => is.has(x)), `${address}, Hide all secrets at ${hideAll ? 'Yes' : 'No'}`).toEqual([]);
+        if (address === 'block:defense.vulnerabilities') expect((await listed(id)).data.structuralViolations, 'the other row stays').toEqual([OTHER]);
       }
     }
   }, PGLITE_BOOT_TIMEOUT_MS);
