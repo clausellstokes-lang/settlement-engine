@@ -1,7 +1,7 @@
 # FIX 8: STATE of lane/fix-lists-8-2026-12-22
 
 Seat: FIX 8, a builder of the second chair, under the twenty-fifth chair (SEAT-FIX-8.txt). Base: e7f18fd251 (lane/server-base-2026-12-22).
-Files: 244, 250, 252. All of it is HELD for READER 1 (252: READER 4 beside it).
+Files: 244, 250, 252, 256, 257, and 228 to 242 by the chair's word. All of it is HELD for READER 1 (252: READER 4 beside it).
 
 ## BUILT
 - 244_limits.sql, each unit a commit, red on the base and green with its line; limits.pglite.test.js.
@@ -39,12 +39,21 @@ Files: 244, 250, 252. All of it is HELD for READER 1 (252: READER 4 beside it).
   a16f4c2899 (D3, the chair's word) a transfer ends only where its giver still holds the seat; the seat is held while that is asked.
 - 252 with sessions at once on a scratch Postgres 16: one buyer's two calls, a transfer's end beside its buyer's own purchase in both orders, and ends,
   purchases, reversals and refunds of nine transfers together: one seat to a person, and no session stops another.
+- 256_staffs_doors.sql, HELD for READER 4 and READER 1: the staff's doors ask for the second key and leave a line; staffsDoors.pglite.test.js
+  (87 cases, thirteen sign-ins at every door; 63 red without it).
+  f5c7426b73 requests and tickets.
+  b5a802a952 credits and roles.
+  299d90be9d the older table.
+  0cc47b4c15 the account and the sign-in.
+  d45deb6c83 the line each leaves.
+  43015e5f22 a letter to every account goes once.
 - (250) 20,000 ordinary events of eight kinds: the night's count and every report answer the same rows before and after.
 - Every line of the three files has a plant that reds its case, taken out.
 - f9a6d5071b and the merge after it: the server ground (7db15a069c, 071a692849). No clash; none of its files states a function of 244, 250 or 252.
 
 ## WAITING
-- What a reader sends back. Every unit ordered is built.
+- Ordered, in this order: the reversal's stopped payout (252); the carry of a hide (228); 257_small_cures.sql, READER 1's four.
+- What a reader sends back.
 - 232 to 242 are this lane's from now on (FIX 5 is closed), each cure a commit of its own.
 
 ## RED AND WHY
@@ -65,9 +74,11 @@ Files: 244, 250, 252. All of it is HELD for READER 1 (252: READER 4 beside it).
 - 1087ec4523 hostedDefaultGrants, the list to 212: one row more, bump_map_import(text).
 - a95d852974 hostedDefaultGrants, the visitor's USER set: 54 to 53, digest 00d084a9ef11.
 - 767faa2bad referralFunnelTelemetry, the migrations that write the referral tables: 244_limits.sql beside 107 (red from d88ca31e81 to it).
+- 38843cf85e migration213AccessClosures, three functions and one rule fewer for a client.
+- f9130a5c21 hostedDefaultGrants, two functions and one rule fewer for a client, ANYONE 60 to 58.
 
 ## SIGNED BY THE SEAT
-- tests/lint/.migration-searchpath-baseline.json: two rows out (reactivate_free_settlement, update_external_name), as the guard asks.
+- tests/lint/.migration-searchpath-baseline.json: two rows out (reactivate_free_settlement, update_external_name), and five by 256, as the guard asks.
 - functionGrantClasses.js: bump_map_import(text) USER to SERVER (the chair's word).
 
 ## CHOICES NOT BUILT
@@ -76,4 +87,4 @@ Files: 244, 250, 252. All of it is HELD for READER 1 (252: READER 4 beside it).
 ## RESUME PLAN
 1. Read SEAT-FIX-8.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; work at this lane's tip.
 2. The words of A, B and C are in the second chair's and READER 1's messages; ask the second chair for them again.
-3. Every unit is built and pushed; cure what READER 1 and READER 4 find, in 232 to 242 as well, each in a commit of its own.
+3. Next: the three units under WAITING; cure what READER 1 and READER 4 find, in 232 to 242 as well, each in a commit of its own.
