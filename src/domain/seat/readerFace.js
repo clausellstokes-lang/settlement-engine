@@ -26,6 +26,7 @@ import { CARD_KINDS } from '../display/galleryVeil.js';
 import { veiledCardIdFor } from '../people/cardVeil.js';
 import { veilCardId, veilCardsOf } from '../display/unseenCaptureIds.js';
 import { deepClone } from '../clone.js';
+import { slugify } from '../../kernel/slugify.js';
 import { governmentNameOf } from './governmentRecord.js';
 import { ruledByTheGrid } from './seatLaw.js';
 
@@ -1009,7 +1010,7 @@ export function seatCut(record, deltas) {
 export const leftOfNames = (h) => (h.row.hidden === true ? [...h.own, ...listOf(h.row.formerNames).map(str).filter((n) => h.names.includes(n))] : []);
 
 /** The id a power's card is addressed by (lib/entities.js :: factionIdFromName). @param {string} name */
-const cardIdOf = (name) => `faction.${name.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase()}`;
+const cardIdOf = (name) => `faction.${slugify(name, { sep: '_', asciiLower: true })}`;
 
 /**
  * WHERE THE CARDS OF THE RECORD STAND ON THE FACE: each card's true address ('<kind>:<id>') to every address its cards are told at. A card

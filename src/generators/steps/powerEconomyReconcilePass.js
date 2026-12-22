@@ -22,6 +22,7 @@
 import { chooseOrPin, registerStep } from '../pipeline.js';
 import { createPRNG } from '../../kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../../kernel/rngContext.js';
+import { slugify } from '../../kernel/slugify.js';
 import { institutionalCatalog } from '../../data/institutionalCatalog.js';
 import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
 import { decisionOf } from '../../domain/seat/governmentRecord.js';
@@ -99,7 +100,7 @@ function governTheBirth(ctx, pins) {
   if (swap) {
     for (const [name, result] of [[swap.leaves, 'gave_way'], [swap.comes, 'speaks_for_the_government']]) {
       if (name) recordTrace(ctx, {
-        targetType: 'institution', targetId: `institution.${name.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase()}`,
+        targetType: 'institution', targetId: `institution.${slugify(name, { sep: '_', asciiLower: true })}`,
         step: 'powerEconomyReconcilePass', result,
         causes: [{ source: 'powerStructure.seat', effect: 'the house that fits', reason: 'A government house stands only where its own words agree with the government.' }],
       });
