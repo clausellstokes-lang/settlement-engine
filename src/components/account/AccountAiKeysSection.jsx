@@ -14,7 +14,7 @@
  */
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { useAccountSurveyorGate } from './useAccountSurveyorGate.js';
-import { INK, BODY, MUTED, BORDER, GOLD, GREEN, RED, AMBER, CARD_ALT, SP, R, FS, sans, swatch } from '../theme.js';
+import { INK, BODY, MUTED, BORDER, GOLD, RED, AMBER, CARD_ALT, SP, R, FS, sans, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import {
   keyPrefixHint, getByokStatus, setByokKey, clearByokKey, verifyByokKey, probeByokKey,
@@ -33,7 +33,7 @@ const TASK_CLASSES = [
 /** Perceivable status chip for each health state. */
 function healthMeta(health) {
   switch (health) {
-    case 'healthy':       return { label: 'Healthy', color: GREEN, bg: 'transparent' };
+    case 'healthy':       return { label: 'Healthy', color: INK, bg: 'transparent' };
     case 'out_of_credit': return { label: 'Out of credit', color: AMBER, bg: 'transparent' };
     case 'invalid':       return { label: 'Invalid or expired', color: RED, bg: 'transparent' };
     case 'rate_limited':  return { label: 'Too many requests', color: AMBER, bg: 'transparent' };
@@ -216,7 +216,7 @@ export default function AccountAiKeysSection() {
         {/* ── Key-health status ───────────────────────────────────────────────── */}
         {statusRow?.has_key && (
           <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap', padding: `${SP.sm + 1}px ${SP.md + 1}px` }}>
-            <span style={{ padding: `2px ${SP.sm}px`, borderRadius: R.pill || R.md, fontSize: FS['14'], fontWeight: 700, color: hm.color, background: hm.bg, border: `1px solid ${hm.color}` }}>{hm.label}</span>
+            <span style={{ padding: `2px ${SP.sm}px`, borderRadius: R.pill || R.md, fontSize: FS['14'], fontWeight: 700, color: hm.color, background: hm.bg, border: `1px solid ${health === 'healthy' ? 'transparent' : hm.color}` }}>{hm.label}</span>
             <span style={{ fontSize: FS['14'], color: MUTED }}>Last verified: {fmtDate(statusRow?.last_verified_at)}</span>
             <div style={{ marginLeft: 'auto', display: 'flex', gap: SP.sm }}>
               <Button variant="ghost" size="sm" disabled={busy === 'verify'} onClick={handleVerify}>{busy === 'verify' ? 'Verifying…' : 'Verify'}</Button>

@@ -28,7 +28,7 @@ import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import {
-  GOLD_TXT, INK, BODY, SECOND, BORDER, sans, SP, FS, swatch, AMBER_DEEP } from '../theme.js';
+  GOLD_TXT, INK, BODY, SECOND, BORDER, sans, SP, FS, AMBER_DEEP } from '../theme.js';
 import { TINT_GOLD, TINT_VIOLET } from './accountTheme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 
@@ -223,7 +223,7 @@ export function RedeemBlock({ onNavigatePricing }) {
             role="status"
             style={{
               fontSize: FS['14'], lineHeight: 1.5, fontFamily: sans,
-              color: note.tone === 'ok' ? swatch['#2A7A2A'] : AMBER_DEEP,
+              color: note.tone === 'ok' ? BODY : AMBER_DEEP,
             }}
           >
             {note.text}

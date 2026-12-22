@@ -14,7 +14,7 @@ import Button from '../primitives/Button.jsx';
 // AMBER is this tree's house warning color (design token `warning` = amber-500);
 // it stands in for the incoming tree's AMBER_DEEP (amber-700), which this
 // tree's palette does not mint. The note is small inline text, never a fill.
-import { INK, SECOND, BORDER, sans, SP, FS, swatch, AMBER } from '../theme.js';
+import { INK, SECOND, BORDER, sans, SP, FS, AMBER } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
@@ -82,7 +82,7 @@ export default function ReferralIntentField({ referral, idPrefix = 'purchase' })
           role="status"
           style={{
             fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5, fontFamily: sans,
-            color: note.tone === 'ok' ? swatch['#2A7A2A'] : AMBER,
+            color: note.tone === 'ok' ? INK : AMBER,
           }}
         >
           {note.text}

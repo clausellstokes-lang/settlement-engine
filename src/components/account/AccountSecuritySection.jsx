@@ -59,7 +59,7 @@ function ErrorBanner({ children }) {
 
 function OkBanner({ children }) {
   return (
-    <div style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.successBg, border: '1px solid #b0d8b0', fontSize: FS['14'], color: swatch.success }}>
+    <div style={{ padding: `${SP.sm}px ${SP.md}px`, fontSize: FS['14'], color: BODY }}>
       {children}
     </div>
   );
@@ -289,7 +289,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                     <span style={{ flex: isMobile ? '1 1 100%' : 1, fontSize: FS['14'], color: INK, fontWeight: 600 }}>{label}</span>
                     {linked ? (
                       <>
-                        <span style={{ fontSize: FS['14'], color: swatch.success, fontWeight: 700 }}>
+                        <span style={{ fontSize: FS['14'], color: INK, fontWeight: 700 }}>
                           Linked
                         </span>
                         <Button

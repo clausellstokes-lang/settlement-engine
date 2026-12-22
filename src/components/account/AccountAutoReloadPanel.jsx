@@ -186,7 +186,7 @@ export default function AccountAutoReloadPanel({ auth }) {
               {saving ? 'Saving…' : 'Save auto-reload'}
               {saveLocked && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
             </Button>
-            {saved && <span role="status" style={{ fontSize: FS['14'], color: swatch.success }}>Saved.</span>}
+            {saved && <span role="status" style={{ fontSize: FS['14'], color: BODY }}>Saved.</span>}
           </div>
         </div>
       )}

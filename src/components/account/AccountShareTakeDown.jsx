@@ -217,7 +217,7 @@ export default function AccountShareTakeDown({ userId }) {
           ))}
         </ul>
       )}
-      <div role="status" aria-live="polite" style={{ fontSize: small, color: swatch.success, marginTop: done ? SP.sm : 0 }}>
+      <div role="status" aria-live="polite" style={{ fontSize: small, color: BODY, marginTop: done ? SP.sm : 0 }}>
         {done}
       </div>
     </div>
