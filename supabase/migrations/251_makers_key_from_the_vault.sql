@@ -10,11 +10,12 @@
 -- WHERE A KEY WAS ALREADY SAVED under the setting's word, the entry is given that same word: a key opens only with the word it was sealed
 -- with. With any other word the key is refused with an error, never answered as no key, and its maker saves it again.
 --
--- It restates _surveyor_byok_secret() from 139, its last body, with the lines marked 251 alone; its grants and its search path stand.
+-- It restates _surveyor_byok_secret() from 139, its last body, with the lines marked 251 alone; its search path stands. No role executes it: it runs
+-- inside surveyor_byok_set and surveyor_byok_get alone.
 -- Where no vault stands, or the vault holds no such entry, the setting is read. Where the vault stands and cannot be read, it refuses.
 -- No word and no key is written into a message.
 --
--- @rollback: restate _surveyor_byok_secret from 139. No data moves; a key saved under the entry's word then opens only when the setting
+-- @rollback: restate _surveyor_byok_secret from 139; grant execute on it to service_role. No data moves; a key saved under the entry's word then opens only when the setting
 --   holds that word.
 -- ----------------------------------------------------------------------------
 
@@ -44,3 +45,5 @@ begin
   return v;
 end;
 $$;
+
+revoke execute on function public._surveyor_byok_secret() from service_role;

@@ -104,11 +104,12 @@ describe('251: the word that seals a maker\'s own key', () => {
     quiet();
   });
 
-  it('no page and no visitor can ask for the word or for the key', async () => {
+  it('no role can ask for the word; the key is opened for the server alone', async () => {
     await entry(VAULT_WORD);
     expect(await save()).toBe(true);
+    for (const role of ['anon', 'authenticated', 'service_role']) expect(await as(role, 'select public._surveyor_byok_secret()'), role).toMatch(/^refused: permission denied/);
+    expect(await open()).toMatchObject({ key: KEY });
     for (const role of ['anon', 'authenticated']) {
-      expect(await as(role, 'select public._surveyor_byok_secret()')).toMatch(/^refused: permission denied/);
       expect(await as(role, "select public.surveyor_byok_get($1, 'anthropic')", [MAKER])).toMatch(/^refused: permission denied/);
     }
     quiet();
