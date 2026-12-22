@@ -1,0 +1,136 @@
+/**
+ * tests/domain/worldPulse/newHolderRollsOnce.test.js: THE SEAT PASSES IN THE REALM (GOVERNMENT ONE 12).
+ *   (a) the mark and the office's part move; no council comes back among the powers, no row is renamed, no tie says who is behind a seat;
+ *   (b) the new holder rolls its way once, on a stream of its own (R-14): the same change gives the same government, stored;
+ *   (c) an occupation makes the Occupiers a power and their authority a government; when it ends the seat goes back to the power, the
+ *       way and the title it had, with no roll;
+ *   (d) a crisis that ends takes its government away and gives the standing one back.
+ * Each on a saved town folded at its door and on a town whose seat the ranking decided.
+ */
+import { describe, expect, test } from 'vitest';
+import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { transferRulingPower } from '../../../src/domain/rulingPower.js';
+import { legitimateRemnantOf } from '../../../src/domain/rulingPowerSeat.js';
+import { crisisResolve } from '../../../src/domain/crisisLifecycle.js';
+import { installOccupationAuthority, liftOccupationAuthority, OCCUPATION_LIFT_KIND } from '../../../src/domain/worldPulse/applyWorldPulseOccupationAuthority.js';
+import { governmentNameOf, seatPowerOf, withCrisis } from '../../../src/domain/seat/governmentRecord.js';
+import { OCCUPIERS } from '../../../src/domain/seat/changeOfRuler.js';
+import { GOVERNMENT_BOXES, OLD_GOVERNMENT_NAMES } from '../../../src/data/governmentGrid.js';
+import { foldedOf, seatedAs } from '../../helpers/seatedTown.js';
+
+const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+/** @type {any[]} */
+const RAW = TIERS.flatMap((settType) => [0, 1, 2].map((n) => generateSettlementPipeline({ settType }, null, { seed: `new-holder-${settType}-${n}`, customContent: {} })));
+/** @type {Array<[string, any]>} */
+const TOWNS = RAW.flatMap((t, i) => {
+  const strongest = [...t.powerStructure.factions].filter((/** @type {any} */ f) => !f.isGoverning && f.category !== 'criminal').sort((a, b) => b.power - a.power)[0];
+  return /** @type {Array<[string, any]>} */ ([[`${t.tier} ${i} folded`, foldedOf(t)], [`${t.tier} ${i} born`, seatedAs(t, strongest && t.tier !== 'thorp' ? { power: strongest.faction, way: 'council' } : {})]]);
+});
+const rowsOf = (/** @type {any} */ s) => s.powerStructure.factions;
+const challengerOf = (/** @type {any} */ s) => rowsOf(s).filter((/** @type {any} */ f) => !f.isGoverning && f.category !== 'criminal' && f.power > 0).sort((/** @type {any} */ a, /** @type {any} */ b) => b.power - a.power)[0]?.faction;
+const GOVERNMENTS = new Set([...GOVERNMENT_BOXES.flatMap((b) => [b.name, b.femaleName]), ...OLD_GOVERNMENT_NAMES].filter(Boolean));
+
+/** The law of the record (plan 1.1): one marked row, the government the name of no row, the whole a hundred, every tie between two powers. @param {any} s */
+function lawOf(s) {
+  const ps = s.powerStructure;
+  const names = rowsOf(s).map((/** @type {any} */ f) => f.faction);
+  expect(rowsOf(s).filter((/** @type {any} */ f) => f.isGoverning).length).toBe(1);
+  expect(ps.governingName).toBe(seatPowerOf(s));
+  expect(names).not.toContain(ps.government);
+  expect(names.filter((/** @type {string} */ n) => GOVERNMENTS.has(n))).toEqual([]);
+  expect(new Set(names).size).toBe(names.length);
+  expect(rowsOf(s).reduce((/** @type {number} */ sum, /** @type {any} */ f) => sum + f.power, 0)).toBe(100);
+  for (const rel of ps.factionRelationships || []) {
+    expect(rel.pair[0]).not.toBe(rel.pair[1]);
+    expect(String(rel.narrative)).not.toContain('is the power behind the');
+  }
+}
+
+const COUPS = TOWNS.filter(([, s]) => challengerOf(s));
+
+describe('(a) and (b) the seat passes to another power', () => {
+  test('the corpus holds towns of both roads', () => {
+    expect(COUPS.filter(([label]) => label.endsWith('folded')).length).toBeGreaterThan(9);
+    expect(COUPS.filter(([label]) => label.endsWith('born')).length).toBeGreaterThan(9);
+  });
+
+  test.each(COUPS)('%s', (_label, s) => {
+    const winner = challengerOf(s);
+    const deposed = seatPowerOf(s);
+    const stored = JSON.stringify(s);
+    const once = transferRulingPower(s, winner, { cause: 'coup', tick: 7 });
+    expect(once.error).toBe(null);
+    const next = /** @type {any} */ (once.settlement);
+    lawOf(next);
+    expect(seatPowerOf(next)).toBe(winner);
+    expect(rowsOf(next).map((/** @type {any} */ f) => f.faction).sort()).toEqual(rowsOf(s).map((/** @type {any} */ f) => f.faction).sort());
+    expect(rowsOf(next).some((/** @type {any} */ f) => f.faction === deposed)).toBe(true);
+    expect(next.powerStructure.seat.why).toBe(null);
+    expect(next.powerStructure.seat.from).toBe(s.powerStructure.seat.from);
+    expect(next.powerStructure.seat.vacant).toBe(false);
+    expect(next.powerStructure.previousGovernments.at(-1)).toMatchObject({ label: governmentNameOf(s), power: deposed, cause: 'coup', tick: 7 });
+    // the roll: named by the change, so the same change gives the same bytes, and nothing of the record it was handed moves
+    expect(JSON.stringify(transferRulingPower(s, winner, { cause: 'coup', tick: 7 }).settlement)).toBe(JSON.stringify(next));
+    expect(JSON.stringify(s)).toBe(stored);
+    // the power in the seat takes nothing from itself
+    expect(transferRulingPower(next, winner, { cause: 'coup', tick: 8 }).error).toBe('already_governing');
+  });
+
+  test('another moment is another roll: over many changes a power rules in more ways than one', () => {
+    const [, s] = /** @type {[string, any]} */ (COUPS.find(([label]) => label.startsWith('city')));
+    const ways = new Set(Array.from({ length: 24 }, (_, tick) => /** @type {any} */ (transferRulingPower(s, challengerOf(s), { cause: 'coup', tick }).settlement).powerStructure.seat.way));
+    expect(ways.size).toBeGreaterThan(1);
+  });
+
+  test('a town may be given back to its own people, though no row stood for them', () => {
+    const s = /** @type {any} */ (TOWNS.find(([label, t]) => label.startsWith('town') && !rowsOf(t).some((/** @type {any} */ f) => f.faction === 'Officials'))?.[1]);
+    const next = /** @type {any} */ (transferRulingPower(s, 'Officials', { cause: 'election', tick: 3 }).settlement);
+    lawOf(next);
+    expect(seatPowerOf(next)).toBe('Officials');
+    expect(rowsOf(next).find((/** @type {any} */ f) => f.isGoverning).category).toBe('government');
+  });
+});
+
+describe('(c) an occupation', () => {
+  test.each(TOWNS)('%s', (_label, s) => {
+    const seated = installOccupationAuthority(s, 'Ironhold occupation authority');
+    const conquered = /** @type {any} */ (transferRulingPower(seated, 'Ironhold occupation authority', { cause: 'conquest', tick: 4 }));
+    expect(conquered.error).toBe(null);
+    const taken = conquered.settlement;
+    lawOf(taken);
+    expect(seatPowerOf(taken)).toBe(OCCUPIERS);
+    expect(governmentNameOf(taken)).toBe('Occupation Authority');
+    expect(taken.powerStructure.seat.standing).toMatchObject({ power: seatPowerOf(s), kind: s.powerStructure.seat.kind });
+    expect(legitimateRemnantOf(taken)?.faction).toBe(seatPowerOf(s));
+    // a second conqueror finds them there; the town still goes back to its own
+    const again = /** @type {any} */ (transferRulingPower(installOccupationAuthority(taken, 'Redfen occupation authority'), 'Redfen occupation authority', { cause: 'conquest', tick: 6 })).settlement;
+    expect(again.powerStructure.seat.standing.power).toBe(seatPowerOf(s));
+    expect(rowsOf(again).filter((/** @type {any} */ f) => f.faction === OCCUPIERS).length).toBe(1);
+
+    const lifted = liftOccupationAuthority(taken, { occupationLift: OCCUPATION_LIFT_KIND });
+    const back = /** @type {any} */ (transferRulingPower(lifted, String(legitimateRemnantOf(lifted)?.faction), { cause: 'appointment', tick: 9 })).settlement;
+    lawOf(back);
+    const seat = back.powerStructure.seat;
+    const was = s.powerStructure.seat;
+    expect([seatPowerOf(back), governmentNameOf(back), seat.way, seat.title, seat.kind, seat.standing]).toEqual([seatPowerOf(s), governmentNameOf(s), was.way, was.title, was.kind, null]);
+    expect(seat.officePart).toBeCloseTo(was.officePart, 6);
+    expect(rowsOf(back).some((/** @type {any} */ f) => f.faction === OCCUPIERS)).toBe(false);
+  });
+});
+
+describe('(d) a crisis that ends', () => {
+  const council = (/** @type {number} */ part) => ({ kind: 'under_siege', part, government: { way: 'council', box: null, name: 'War Council', title: null, desc: null, modifier: null, modifiers: [], verdicts: null } });
+  test.each(TOWNS)('%s', (_label, town) => {
+    const s = { ...town, stress: [{ type: 'under_siege', label: 'Under siege' }], stressors: undefined, stresses: undefined };
+    const besieged = { ...s, powerStructure: withCrisis(s.powerStructure, /** @type {any} */ (council(0.2))) };
+    expect(governmentNameOf(besieged)).toBe('War Council');
+    const over = /** @type {any} */ (crisisResolve({ settlement: besieged, event: /** @type {any} */ ({ id: 'e1', type: 'RESOLVE_STRESSOR', targetId: 'under_siege', payload: { stressorType: 'under_siege' } }) })).settlement;
+    lawOf(over);
+    expect([governmentNameOf(over), over.powerStructure.seat.crisis, over.powerStructure.seat.way]).toEqual([governmentNameOf(s), null, s.powerStructure.seat.way]);
+    expect(over.powerStructure.seat.officePart).toBeCloseTo(s.powerStructure.seat.officePart, 6);
+    // while another siege of the same kind stands the council sits on
+    const two = { ...besieged, stress: [...besieged.stress, { type: 'wartime' }] };
+    const war = /** @type {any} */ (crisisResolve({ settlement: two, event: /** @type {any} */ ({ id: 'e2', type: 'RESOLVE_STRESSOR', targetId: 'wartime', payload: { stressorType: 'wartime' } }) })).settlement;
+    expect(governmentNameOf(war)).toBe('War Council');
+  });
+});

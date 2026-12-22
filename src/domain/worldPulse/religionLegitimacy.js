@@ -47,7 +47,7 @@ import { settlementMartialConductLean } from './martialReadiness.js';
 // rulingPower/factionArchetypes are EAGER modules and this is a lazy worldPulse leaf, so
 // the import runs in the safe lazy → eager direction and adds 0 first-paint bytes.
 import { governingFactionOf } from '../rulingPower.js';
-import { seatFormOf } from '../seat/seatRead.js';
+import { seatFormOf, weighedRecordOf } from '../seat/seatRead.js';
 import { faithOf } from '../seat/formPatterns.js';
 import { factionArchetype } from '../factionArchetypes.js';
 import { npcInFaction, ladderFactionKey } from './npcLadderState.js';
@@ -306,7 +306,9 @@ export function rulerLens(settlement) {
   // npcAlignmentScore: −1 (evil) .. +1 (good) → 0..1 position; blend with archetype lean.
   const npcAlign = lead ? (npcAlignmentScore(lead) + 1) / 2 : lean.align;
   const align = clamp01(0.5 * lean.align + 0.5 * npcAlign);
-  const power = clamp01(0.45 + 0.55 * Math.max(Number(ruler?.power) / 100 || 0, leadPow > 0 ? leadPow : 0));
+  const weighed = weighedRecordOf(settlement); // a saved seat's share is the one it had
+  const seatRow = weighed === settlement ? ruler : governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (/** @type {unknown} */ (weighed)));
+  const power = clamp01(0.45 + 0.55 * Math.max(Number(seatRow?.power) / 100 || 0, leadPow > 0 ? leadPow : 0));
   const climate = /** @type {any} */ (readCorruptionClimate(settlement) || {});
   const crime = clamp01(Number(climate.crime) || 0);
   // COMPROMISE CHAIN: ambient crime + criminal institutions + a flawed power-holder +

@@ -32,6 +32,8 @@
  * the stateful deployment record carried on each resolved deployment.
  */
 
+import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
+import { seatOfRecord } from '../seat/seatRead.js';
 import { resolveCoupVerdict } from '../rulingPowerCoup.js';
 import { foreignSeatCoupAdj } from '../rulingPowerSeat.js';
 import { irregularShareFactor } from './irregularForce.js';
@@ -586,7 +588,7 @@ export function deploymentReturnOutcomes({ resolvedDeployments = [], snapshot, g
         targetSaveId: homeId,
         severity: clamp(0.45, 1, 0.6),
         headline: `${winner.name} seizes power in ${homeName}`,
-        summary: `${homeName}'s army marched home and the ${String(incumbentName).toLowerCase()} could not hold it. ${winner.name} now commands the government.`,
+        summary: `${homeName}'s army marched home and ${seatOfRecord(item.settlement) ? powerNameWithArticle(incumbentName) : `the ${String(incumbentName).toLowerCase()}`} could not hold it. ${winner.name} now commands the government.`,
         reasons: [
           verdict.reason,
           `The host came home ${returnMusterWordFor(ratio)}, and a grip that had looked ${seatGripWordFor(verdict.pHold)} did not survive its arrival.`,

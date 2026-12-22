@@ -52,6 +52,11 @@ import { powerKindOf, storedFormOf, withoutGoverningVerdictsOf } from './facts/p
 import { seatsByHolder } from './seat/seatLaw.js';
 import { isOldPowerShape, keepOneDominant, powerLabelOf } from './factions/powerBands.js'; // ENGINE-CURE 20: the one band table (a pure leaf)
 import { settleClergyAfterTransfer } from './factions/clergyLines.js'; // ENGINE-CURE 20: the births' clergy settler (a pure leaf)
+import { governmentNameOf, weighedRows } from './seat/governmentRecord.js';
+import { seatOfRecord } from './seat/seatRead.js';
+import { namedPowerOf, OCCUPIERS, rolesAfterTheSeat, seatPassedTo } from './seat/changeOfRuler.js';
+import { capitalGovernmentName } from '../data/governmentNameAliases.js';
+import { powerNameWithArticle } from '../data/people/powerSentenceName.js';
 import { sharesOfPrinted } from './display/wholeShares.js'; // ENGINE-CURE 21: the players' relabel's rule (a pure leaf, no imports)
 // The old table's name, kept for its readers (the titles lane's test, U2-CURE2): the one table's
 // derived view, re-exported, never declared here.
@@ -104,7 +109,7 @@ const A = FACTION_ARCHETYPES;
  * @property {string} [government]
  * @property {{score?: number, label?: string, govMultiplier?: number}} [publicLegitimacy]
  * @property {FactionRelationshipEdge[]} [factionRelationships]
- * @property {Array<{label: string, cause: string, tick: number | null}>} [previousGovernments]
+ * @property {Array<{label: string, power?: string, cause: string, tick: number | null}>} [previousGovernments]  `power`: who ruled by it
  * @property {string} [stability]
  * @property {string} [recentConflict]
  */
@@ -255,7 +260,8 @@ export function authorityTransferEpochFor(settlement) {
     const tick = Number(row.tick);
     return [String(row.cause || ''), Number.isFinite(tick) && row.tick != null ? Math.floor(tick) : null];
   });
-  const factions = Array.isArray(ps.factions) ? ps.factions : [];
+  // a folded record is read in the order its rows had: the place is half of the mark, and the fold is no change of ruler
+  const factions = /** @type {RulingFaction[]} */ (weighedRows(/** @type {import('./seat/governmentRecord.js').SeatedSettlement} */ (/** @type {unknown} */ (settlement))));
   const lineage = factions.map((faction, index) => {
     const modifiers = Array.isArray(faction?.modifiers) ? faction.modifiers : [];
     const ascensions = modifiers.reduce((count, marker) => (
@@ -279,6 +285,11 @@ export function authorityTransferEpochFor(settlement) {
  * @returns {string[]}
  */
 export function previousGovernmentLabelsOf(settlement) {
+  // where the government is no power a ladder is a power's, never a past government's: only the names this power carried itself answer
+  if (seatOfRecord(settlement)) {
+    const former = /** @type {{ formerNames?: unknown } | null} */ (governingFactionOf(settlement))?.formerNames;
+    return Array.isArray(former) ? former.filter(name => typeof name === 'string' && name).reverse() : [];
+  }
   const history = settlement?.powerStructure?.previousGovernments;
   if (!Array.isArray(history) || !history.length) return [];
   const labels = [];
@@ -477,6 +488,86 @@ function keepsForm(winner, form, circumstances, incumbent = null) {
   return Array.isArray(held) && held.includes(circumstance);
 }
 
+/** The gain of the power that takes a saved settlement's seat, in points of its own weight. Where the ranking decided the seat the mark
+ *  moves and no figure does (the chair's rule of the seat). */
+const ASCENDANT_GAIN = 6;
+
+/**
+ * THE CHANGE OF RULER on a record whose government stands apart from its powers (`seat/changeOfRuler.js`): the door's own work on it,
+ * legitimacy, stability, the grudges of the losers, the lineage and the line that tells it.
+ * @param {RulingPowerSettlement} settlement @param {RulingFaction} governing @param {string} newPowerName
+ * @param {{ cause: keyof typeof LEGITIMACY_SEEDS, tick: number | null, losers: string[], opts: { demoteIncumbent?: boolean, facts?: object | (() => object) | null } }} at
+ * @returns {{ settlement: Object, transfer: Object|null, error: string|null }}
+ */
+function passSeat(settlement, governing, newPowerName, { cause, tick, losers, opts }) {
+  const town = /** @type {import('./seat/changeOfRuler.js').SeatedTown} */ (/** @type {unknown} */ (settlement));
+  const ps = /** @type {PowerStructure} */ (settlement.powerStructure);
+  // a conqueror's authority is a government; the power it brings is the Occupiers (`installOccupationAuthority` seeds them)
+  const row = namedPowerOf(town, newPowerName) ?? (cause === 'conquest' ? namedPowerOf(town, OCCUPIERS) : null);
+  if (!row) return { settlement, transfer: null, error: 'faction_not_found' };
+  const winner = nameOf(/** @type {RulingFaction} */ (/** @type {unknown} */ (row)));
+  const fromPower = nameOf(governing);
+  // a town may be conquered from its conqueror; any other power already in the seat takes nothing
+  if (winner === fromPower && !(cause === 'conquest' && winner === OCCUPIERS)) return { settlement, transfer: null, error: 'already_governing' };
+  const demoted = demotesIncumbent(settlement, cause, opts.demoteIncumbent);
+  const old = /** @type {{ title?: string | null }} */ (seatOfRecord(settlement));
+  const fromGovernment = governmentNameOf(town);
+  const passed = winner === fromPower ? /** @type {PowerStructure} */ (ps)
+    : /** @type {PowerStructure} */ (/** @type {unknown} */ (seatPassedTo(town, { winner, cause, tick, gain: seatOfRecord(settlement)?.from === 'born' ? 0 : ASCENDANT_GAIN, fallen: demoted ? DEPOSED_MODIFIER : null })));
+  const toGovernment = governmentNameOf({ powerStructure: /** @type {import('./seat/governmentRecord.js').SeatedPowerStructure} */ (/** @type {unknown} */ (passed)) });
+
+  // the clergy's two lines are read as the births end, on the rows whose word moved, and leave the card of the power in the seat
+  const before = new Map((ps.factions || []).map(f => [nameOf(f), /** @type {{ powerLabel?: unknown }} */ (f)?.powerLabel]));
+  const factions = (passed.factions || []).map(f => ({ ...f }));
+  const holder = factions.find(f => f.isGoverning);
+  settleClergyAfterTransfer(factions, new Set(factions.filter(f => f === holder || before.get(nameOf(f)) !== /** @type {{ powerLabel?: unknown }} */ (f).powerLabel)), holder);
+
+  const oldLegitimacy = ps.publicLegitimacy || null;
+  const oldScore = num(oldLegitimacy?.score, 50);
+  const seed = LEGITIMACY_SEEDS[cause];
+  const publicLegitimacy = rebandLegitimacy(oldLegitimacy, Math.max(seed.min, Math.min(seed.max, seed.base + (50 - oldScore) * seed.oldPull)));
+
+  const ties = passed.factionRelationships || [];
+  /** @type {FactionRelationshipEdge[]} */
+  const grudges = [];
+  for (const loser of losers) {
+    if (!loser || loser === winner || [...ties, ...grudges].some(rel => Array.isArray(rel?.pair) && rel.pair.includes(winner) && rel.pair.includes(loser))) continue;
+    grudges.push({
+      pair: [winner, loser], type: 'competitive', direction: 'escalating',
+      narrative: `${loser} moved for the seat and lost. The new order has not forgotten, and neither have they.`,
+    });
+  }
+
+  const [from, to] = [fromGovernment, toGovernment].map(name => powerNameWithArticle(capitalGovernmentName(name)));
+  const now = toGovernment === fromGovernment ? `The government is still ${to}.` : `The government is now ${to}.`;
+  const npcs = rolesAfterTheSeat(/** @type {{ npcs?: unknown }} */ (settlement).npcs, { power: fromPower, title: old.title ?? null });
+  return {
+    settlement: {
+      ...settlement,
+      ...(npcs === undefined ? {} : { npcs }),
+      powerStructure: {
+        ...passed,
+        factions,
+        previousGovernments: [...(ps.previousGovernments || []), { label: fromGovernment, power: fromPower, cause, tick }].slice(-MAX_PREVIOUS_GOVERNMENTS),
+        publicLegitimacy,
+        factionRelationships: [...ties, ...grudges],
+        stability: resolveSibling(STABILITY_BY_CAUSE[cause], RULING_POWER_SIBLINGS, { facts: opts.facts ?? null, poolId: 'rulingPower:STABILITY_BY_CAUSE', surface: 'power', drawKind: 'T' }),
+        recentConflict: cause === 'coup'
+          ? `${powerNameWithArticle(winner, true)} overthrew ${from}. ${now}`
+          : `Power passed to ${powerNameWithArticle(winner)} by ${cause}. ${now}`,
+      },
+    },
+    transfer: {
+      fromGovernment, toGovernment, fromPower, authorityName: winner,
+      authorityArchetype: /** @type {{ kind?: string }} */ (seatOfRecord({ powerStructure: passed })).kind,
+      cause, tick, incumbent: { name: fromGovernment, demoted },
+      legitimacyBefore: { score: oldScore, label: oldLegitimacy?.label || null },
+      legitimacyAfter: { score: publicLegitimacy.score, label: publicLegitimacy.label },
+    },
+    error: null,
+  };
+}
+
 /**
  * Transfer the governing seat to a new authoritative power.
  *
@@ -547,6 +638,8 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
   const factions = Array.isArray(ps?.factions) ? ps.factions : [];
   const governing = governingFactionOf(settlement);
   if (!governing) return { settlement, transfer: null, error: 'no_governing_faction' };
+  // THE GOVERNMENT IS NO POWER (GOVERNMENT ONE 12): where the record holds it apart, the mark moves and no row is made or renamed
+  if (seatOfRecord(settlement)) return passSeat(settlement, governing, newPowerName, { cause, tick, losers, opts });
 
   const target = String(newPowerName || '').trim().toLowerCase();
   const winner = factions.find(f => f !== governing && nameOf(f).toLowerCase() === target);

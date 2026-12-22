@@ -116,6 +116,7 @@ function declined(step, reason) {
  *   tier?: string,
  *   config?: Record<string, unknown>,
  *   powerStructure?: {factions?: Array<Record<string, unknown>>}|null,
+ *   powersCounted?: number,
  *   candidatePowers?: Array<Record<string, unknown>>,
  * }} input
  * @returns {{step: string, reason: string|null,
@@ -129,7 +130,8 @@ export function planDensityCadence(input) {
   const tier = tierKey(input?.tier);
   const envelope = factionEnvelopeForTier(tier);
   const seats = Array.isArray(input?.powerStructure?.factions) ? input.powerStructure.factions : [];
-  const count = seats.length;
+  // how many powers stand as the bands count them (`seat/seatRead.js :: powersCounted`); a caller that names none counts the rows
+  const count = input?.powersCounted ?? seats.length;
 
   // ── R7: THICKEN toward the new band ────────────────────────────────────────
   if (count < envelope.min) {

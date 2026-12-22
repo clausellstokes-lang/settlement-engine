@@ -26,6 +26,7 @@ import { holderOf } from './seat/holderOfSeat.js';
 import { contestKindOf } from './seat/seatTable.js';
 import { SEAT_CONTEST_LIT, SEAT_CIRCUMSTANCE_TUNING, circumstanceFactorOf, seatCircumstancesOf } from './seat/seatCircumstances.js';
 import { seatPowerOf } from './seat/governmentRecord.js';
+import { officeInTheContestOf } from './seat/officeInTheContest.js';
 import { printedRuleNameOf, seatOfRecord, weighedRecordOf } from './seat/seatRead.js';
 
 /** @typedef {import('./rulingPower.js').RulingPowerSettlement} RulingPowerSettlement */
@@ -133,7 +134,9 @@ export function coupContenders(settlement) {
     .slice(0, 3).map(({ at: _at, ...c }) => c); // the born position ranks the field and is never returned
 
   const incFactor = ladderEffectivePowerFactor(/** @type {{ npcLadder?: unknown }} */ (/** @type {unknown} */ (settlement)), governing);
-  const incumbentPower = incFactor === 1 ? num(governing?.power) : round2(num(governing?.power) * incFactor);
+  // where the ranking decided the seat the figure is the power's own, and the office stands beside it here alone (`seat/officeInTheContest.js`)
+  const office = seat?.from === 'born' ? officeInTheContestOf(settlement) : 0;
+  const incumbentPower = (incFactor === 1 ? num(governing?.power) : round2(num(governing?.power) * incFactor)) + office;
   const amplifiedWeight = round2(incumbentPower * govMultiplier);
   const gated = challengers.length < 3
     || amplifiedWeight >= challengers[challengers.length - 1].weight;

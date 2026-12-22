@@ -12,13 +12,15 @@
  *   printedRuleNameOf(record, rowName)  the same name as a sentence prints it, in its capitals (R-15)
  *   seatPowerStandsApart(record)         whether the power in the seat is a power beside its office: true of every place decided by the
  *                             ranking; of a saved place only where the power had a row of its own beside the old council
+ *   powersCounted(record)     how many powers stand, as the cuts of a size count them
+ *   withPowerMoved(ps, row, points)      a power's own weight moved, its office left with the points it had
  *   weighedRecordOf(record)   the record a FIGURE is reckoned from: a saved place as it was born, the office parted from the power
  *                             again (`governmentRecord.js :: weighedRows`); every other record itself, by reference
  *
  * Pure: no roll, no clock, no write.
  * @enforced-by tests/domain/seat/seatRead.test.js
  */
-import { governmentNameOf, weighedRows } from './governmentRecord.js';
+import { governmentNameOf, weighedRows, withOwnMoved } from './governmentRecord.js';
 import { storedFormOf } from '../facts/powerKind.js';
 import { capitalGovernmentName } from '../../data/governmentNameAliases.js';
 
@@ -62,6 +64,27 @@ export function printedRuleNameOf(record, rowName) {
 export function seatPowerStandsApart(record) {
   const seat = seatOfRecord(record);
   return !!seat && (seat.from !== 'folded' || !!seat.born?.own);
+}
+
+/**
+ * How many powers stand, as the cuts of a size count them: they were set when the office stood as a power beside the one that held it.
+ * A saved place is counted as it was born; where one row holds both, the office is counted with it.
+ * @param {unknown} record @returns {number}
+ */
+export function powersCounted(record) {
+  return weighedRows(/** @type {SeatedSettlement} */ (record)).length + (seatOfRecord(record)?.from === 'born' ? 1 : 0);
+}
+
+/**
+ * A power's own weight moved by `points`: on the row in the seat the office keeps the points it had (`governmentRecord.js ::
+ * withOwnMoved`); on every other row, and on an unfolded record, the row's figure moves.
+ * @template {object} P @param {P} ps the power structure @param {object} row @param {number} points @returns {P}
+ */
+export function withPowerMoved(ps, row, points) {
+  const held = /** @type {import('./governmentRecord.js').SeatedPowerStructure} */ (ps);
+  const f = /** @type {import('./governmentRecord.js').PowerRow} */ (row);
+  if (held.seat && f.isGoverning === true) return /** @type {P} */ (withOwnMoved(held, points));
+  return /** @type {P} */ ({ ...held, factions: (held.factions || []).map((each) => (each === f ? { ...each, power: Math.round((Number(each.power) || 0) + points) } : each)) });
 }
 
 /** A folded record's view, by the power structure it was made from: a figure asked twice is reckoned once. @type {WeakMap<object, { of: object, view: object }>} */

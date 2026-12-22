@@ -51,14 +51,17 @@ export function foldedOf(town) {
   return withKeysOf({ ...town, powerStructure: laid }, nameOf(council), power);
 }
 
-/** @param {any} town @param {{ power?: string, kind?: string, way?: string, verdicts?: any, share?: number, sex?: any, officePart?: number }} at */
-export function seatedAs(town, { power = plainHolderOf(town.tier), kind, way = 'council', verdicts = null, share = 0, sex = null, officePart = 0.5 } = {}) {
+/** @param {any} town @param {{ power?: string, kind?: string, way?: string, verdicts?: any, share?: number, sex?: any }} at */
+export function seatedAs(town, { power = plainHolderOf(town.tier), kind, way = 'council', verdicts = null, share = 0, sex = null } = {}) {
   const council = /** @type {any} */ (governingFactionOf(town));
   const row = town.powerStructure.factions.find((/** @type {any} */ f) => nameOf(f) === power);
   const seatKind = kind || (row ? factionArchetype(row) : 'government');
   const government = { ...governmentIn(boxFor({ kind: seatKind, tier: town.tier, way, share }), { sex }), verdicts };
-  const laid = layGovernment(town.powerStructure, /** @type {any} */ ({
-    ...government, from: 'born', power, kind: seatKind, sex, officePart, crisis: null, standing: null,
+  // the old council's row goes: a figure is the power's own, and a plain holder with no row takes the council's points as its weight
+  const rows = town.powerStructure.factions.filter((/** @type {any} */ f) => f !== council);
+  const ps = { ...town.powerStructure, governingName: null, factions: row ? rows : [{ ...council, faction: power, isGoverning: false, category: 'government' }, ...rows] };
+  const laid = layGovernment(ps, /** @type {any} */ ({
+    ...government, from: 'born', power, kind: seatKind, sex, officePart: 0, crisis: null, standing: null,
     folk: governmentIn(folkBoxFor({ tier: town.tier, way })), why: { seat: null, way: [] }, vacant: false, captureState: null,
   }));
   return withKeysOf({ ...town, powerStructure: laid }, nameOf(council), power);

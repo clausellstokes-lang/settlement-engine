@@ -214,7 +214,7 @@ function npcInfluenceRank(n) {
 /** @param {Settlement} [settlement] @returns {LeadershipRead} */
 function readLeadership(settlement) {
   const ps = settlement?.powerStructure;
-  const government = settlement?.config?.government || printedRuleNameOf(settlement, () => ps?.government || '') || null;
+  const government = settlement?.config?.government || printedRuleNameOf(settlement, () => String(ps?.government || '')) || null;
   const factions = Array.isArray(ps?.factions) ? ps.factions : [];
   const gov = factions.find((f) => f?.isGoverning) || null;
   const npcs = Array.isArray(settlement?.npcs) ? settlement.npcs : [];
