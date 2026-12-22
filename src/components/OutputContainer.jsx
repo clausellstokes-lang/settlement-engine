@@ -825,7 +825,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // tests/components/creditsRecoveryOpensNoFreeNarrative.test.jsx). While purchases
   // are closed DossierSessionNotices keeps the CTA disabled with its launch pill.
   // DossierSessionNotices owns the empty-band gating. (B1.)
-  const aiErrorIsCredits = !!aiError && /credit/i.test(String(aiError));
+  // A shortage alone: a narration that broke off speaks of its credits too, and they are not bought again (MEND 2 (Q)).
+  const aiErrorIsCredits = !!aiError && /(?:not enough|insufficient) credits/i.test(String(aiError));
   const openCreditsMoment = () => {
     navigate('pricing');
   };

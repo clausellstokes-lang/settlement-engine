@@ -31,7 +31,7 @@
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
-import { shouldRefundDailyLifeRun, shouldRefundOnFailure } from './refundPolicy.ts';
+import { shouldRefundOnFailure } from './refundPolicy.ts';
 import { repeatRefusal, requestFingerprint } from './requestFingerprint.ts';
 // Deterministic entity-link post-processor: wraps known entity names found in
 // refined free-form prose with id-bearing tokens the client tokenizer parses.
@@ -528,6 +528,13 @@ function getCorsHeaders(req?: Request) {
 const PER_ATTEMPT_TIMEOUT_MS = 30_000; // single provider fetch
 const TOTAL_BUDGET_MS = 55_000;        // whole call across retries (< edge wall-clock)
 
+// THE WHOLE RUN'S OWN DEADLINE, counted from the request's arrival: under the browser's
+// ceiling (src/lib/ai.js) and the platform's limit, with room for one retry's wait. When it
+// is reached the parts left count as failed and the run ends with its closing line.
+const RUN_DEADLINE_MS = 130_000;
+// A small line while the run works, so that a long model call is not taken for a dead one.
+const STILL_WORKING_MS = 10_000;
+
 // Reject an oversized body up front (mirrors generate-chronicle / ingest-events).
 // The cap bounds abuse/DoS, NOT the provider token bill: the prompt is built from
 // a COMPACT summarizeSettlement() (a few KB regardless of settlement size), so a
@@ -951,8 +958,12 @@ export async function handleGenerateNarrative(
   deps: {
     userClient?: (authHeader: string) => ReturnType<typeof createClient>;
     adminClient?: () => ReturnType<typeof createClient>;
+    /** The run's own two times, for the execution tests; production passes neither. */
+    runDeadlineMs?: number;
+    stillWorkingMs?: number;
   } = {},
 ): Promise<Response> {
+  const runStartedAt = Date.now();
   const makeUserClient = deps.userClient ?? defaultUserClient;
   const makeAdminClient = deps.adminClient ?? defaultAdminClient;
   const corsHeaders = getCorsHeaders(req);
@@ -1121,16 +1132,19 @@ export async function handleGenerateNarrative(
     // `freeReleased` latch makes a second call a no-op; the DB's release RPC is also
     // idempotent (guarded on IS NOT NULL), so this can never resurrect an unheld claim.
     // Best-effort: a release failure is logged for alerting but never fails the stream.
-    const releaseFreeNarrative = async (): Promise<void> => {
-      if (freeReleased || !usedFreeNarrative) return;
+    // Returns whether the claim was given back.
+    const releaseFreeNarrative = async (): Promise<boolean> => {
+      if (freeReleased || !usedFreeNarrative) return false;
       freeReleased = true;
       try {
         const { error } = await supabaseAdmin.rpc('release_free_narrative', { p_user: user.id });
         if (error) {
           logError('generate-narrative', user.id, error.message, { stage: 'free-release' });
         }
+        return !error;
       } catch (e) {
         logError('generate-narrative', user.id, e, { stage: 'free-release' });
+        return false;
       }
     };
 
@@ -1482,7 +1496,11 @@ export async function handleGenerateNarrative(
 
     // Streaming NDJSON response
     const encoder = new TextEncoder();
+    // The reader has gone: the request's own signal, or the body cancelled.
+    let bodyCancelled = false;
+    const readerGone = () => bodyCancelled || clientAbortSignal?.aborted === true;
     const stream = new ReadableStream({
+      cancel() { bodyCancelled = true; },
       async start(controller) {
         // How many CONTENT lines (a field's value, or the final result) the stream accepted. Counted
         // only after the write succeeds: a refund needs nothing delivered.
@@ -1501,6 +1519,8 @@ export async function handleGenerateNarrative(
         };
         // The handler refunds (or releases) at most once per run.
         let refundAttempted = false;
+        // Whether that one refund (or release) landed: the only thing the stream ever says.
+        let refundLanded = false;
 
         const refund = async () => {
           // MONEY-SAFETY (migration 119): refund/release ONLY for a charge or free
@@ -1515,13 +1535,13 @@ export async function handleGenerateNarrative(
           refundAttempted = true;
           // FREE NARRATIVE (migration 118): a claimed free run has no spend to refund —
           // instead RELEASE the claim so the user keeps their free taste. Handled here,
-          // under the SAME shouldRefundOnFailure gating as a paid refund, so a PARTIAL
-          // success (thesis ok, a polish pass fails) does NOT release (refund() isn't
+          // under the SAME shouldRefundOnFailure gating as a paid refund, so a run most
+          // of which was written does NOT release (refund() isn't
           // called there) — the user got value. Returns BEFORE the no-spend_id error
           // path below so a legitimate free run never logs the "spend path bypassed"
           // line. Idempotent + latched against double-release.
           if (usedFreeNarrative) {
-            await releaseFreeNarrative();
+            refundLanded = await releaseFreeNarrative();
             return;
           }
           // Tier 9.9 audit plan #4 — dropped the legacy fallback. The
@@ -1559,6 +1579,8 @@ export async function handleGenerateNarrative(
                 reason: refundErr.message,
                 supportNote: 'The credits were not refunded automatically. Contact support with this spend_id.',
               });
+            } else {
+              refundLanded = true;
             }
           } catch (refundErr) {
             logError('generate-narrative', user.id, refundErr, {
@@ -1567,18 +1589,29 @@ export async function handleGenerateNarrative(
           }
         };
 
-        // The `refunded` flag the client shows the user on a failure. TRUE only
-        // when this attempt actually charged/claimed and refund() would restore it
-        // — i.e. NOT elevated (never charged) AND NOT a duplicate regen (the prior
-        // attempt paid; nothing was refunded THIS attempt). Mirrors refund()'s own
-        // gates so the message never claims a refund that didn't happen (119).
-        const refundedFlag = chargedThisAttempt && !isElevated;
-
-        // A run that succeeded but delivered nothing (the client went before any content reached it) is
-        // refunded, through the same once-only refund.
-        const refundIfNothingDelivered = async () => {
-          if (contentDelivered === 0) await refund();
+        // WHAT A STOPPED RUN COSTS: refundPolicy.ts alone decides, by what the server saw. Returns
+        // whether the credits (or the free claim) went back on THIS attempt: never true for an elevated
+        // account, a duplicate run, or a refund that did not land.
+        const settle = async (run: { ended: boolean; made: number; failed: number }): Promise<boolean> => {
+          if (shouldRefundOnFailure({ delivered: contentDelivered, readerGone: readerGone(), ...run })) await refund();
+          return refundLanded;
         };
+        // The text as it stands, carried by the failure line if the run breaks off after some of it was made.
+        let textSoFar: unknown = undefined;
+        // The run gave its result: nothing that fails afterwards is a run that broke off.
+        let resultSent = false;
+
+        // The run stops for the reader's going or for its own deadline, whichever comes first.
+        const runStop = new AbortController();
+        const stopForReader = () => runStop.abort();
+        if (clientAbortSignal?.aborted) runStop.abort();
+        else clientAbortSignal?.addEventListener('abort', stopForReader, { once: true });
+        const runDeadline = setTimeout(
+          () => runStop.abort(new DOMException('The run reached its deadline.', 'TimeoutError')),
+          Math.max(0, (deps.runDeadlineMs ?? RUN_DEADLINE_MS) - (Date.now() - runStartedAt)),
+        );
+        const runSignal = runStop.signal;
+        const stillWorking = setInterval(() => send({ status: 'working' }), deps.stillWorkingMs ?? STILL_WORKING_MS);
 
         try {
           // ── DAILY LIFE: 5 parallel Opus paragraphs ────────────────────────
@@ -1591,13 +1624,13 @@ export async function handleGenerateNarrative(
             await Promise.all(entries.map(async ([fieldName, cfg]) => {
               try {
                 const prompt = buildDailyLifePrompt(cfg.instruction, summary, confirmedAiGuidance, confirmedRelationshipMemoryContext, confirmedChronicleContext);
-                const value = await callModel(prompt, cfg.max_tokens, 'dailyLife', selectedModelPreference, type, usageTelemetry, pricingConfig, clientAbortSignal);
-                // An empty/whitespace beat is a failure, not blank success. In the
-                // standalone dailyLife type the beats are all-or-nothing (refund on
-                // any failure), so treat an empty beat like a thrown provider error:
+                const value = await callModel(prompt, cfg.max_tokens, 'dailyLife', selectedModelPreference, type, usageTelemetry, pricingConfig, runSignal);
+                // An empty/whitespace beat is a failure, not blank success, so treat
+                // it like a thrown provider error:
                 // record it and DON'T write blank prose as a completed paragraph.
                 if (!value.trim()) throw new Error('Empty daily-life beat');
                 results[fieldName] = value;
+                textSoFar = results;
                 send({ field: fieldName, value });
               } catch (e) {
                 if (!firstError) firstError = e as Error;
@@ -1607,27 +1640,28 @@ export async function handleGenerateNarrative(
             }));
 
             if (firstError) {
-              // dailyLife has no thesis, and each paragraph was streamed as it finished:
-              // the run refunds only when NOTHING was delivered. A paragraph the user
-              // already received is kept and charged (shouldRefundDailyLifeRun).
-              const refundsThisRun = shouldRefundDailyLifeRun(contentDelivered);
-              if (refundsThisRun) await refund();
+              // Each paragraph was streamed as it finished, so the run ended with some of
+              // its parts made: refundPolicy.ts counts them.
+              const made = Object.keys(results).length;
+              const refunded = await settle({ ended: true, made, failed: entries.length - made });
               const aiUsage = aggregateAiUsage(usageTelemetry);
               console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
               logError('generate-narrative', user.id, `narration failed: ${(firstError as Error).message}`, { stage: 'stream' });
-              send({ error: 'Narration failed.', refunded: refundsThisRun && refundedFlag, aiUsage });
+              send({ error: 'Narration failed.', refunded, aiUsage, ...(made > 0 ? { result: results } : null) });
             } else {
               const aiUsage = aggregateAiUsage(usageTelemetry);
               console.info('[generate-narrative] ai_usage', JSON.stringify(aiUsage));
+              const refunded = await settle({ ended: true, made: entries.length, failed: 0 });
               scheduleAutoReload(supabaseAdmin, user.id);
               send({
                 done: true,
                 result: results,
                 creditsRemaining: postSpendBalance,
+                refunded,
                 type,
                 aiUsage,
               });
-              await refundIfNothingDelivered();
+              resultSent = true;
             }
             close();
             return;
@@ -1668,18 +1702,18 @@ export async function handleGenerateNarrative(
                 type,
                 usageTelemetry,
                 pricingConfig,
-                clientAbortSignal,
+                runSignal,
               );
               // Empty/whitespace thesis = thesis-stage failure (see narrative path):
               // route into the refund path rather than writing aiClone.thesis='' with
               // done:true and billing the full 5-credit progression spend for blank output.
               if (!thesis.trim()) throw new Error('Empty thesis');
             } catch (e) {
-              if (shouldRefundOnFailure('thesis')) await refund();
+              const refunded = await settle({ ended: false, made: 0, failed: 0 });
               const aiUsage = aggregateAiUsage(usageTelemetry);
               console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
               logError('generate-narrative', user.id, `progression thesis failed: ${(e as Error).message}`, { stage: 'stream' });
-              send({ error: 'Progression thesis failed. No new credits were charged.', refunded: refundedFlag, aiUsage });
+              send({ error: 'Progression thesis failed. No new credits were charged.', refunded, aiUsage });
               close();
               return;
             }
@@ -1690,6 +1724,7 @@ export async function handleGenerateNarrative(
             const aiClone = deepClone(settlement);
             overlayPriorRefinedProse(aiClone, priorNarrative);
             aiClone.thesis = thesis;
+            textSoFar = aiClone;
             send({ field: 'thesis', value: thesis });
 
             // Phase 2: run affected passes with priorValue threading.
@@ -1706,6 +1741,7 @@ export async function handleGenerateNarrative(
                   skippedFields.push(key);
                   return;
                 }
+                runSignal.throwIfAborted(); // the deadline or the reader's going: a part left is not begun
                 const priorValue = spec.extract(priorNarrative, passCtx);
                 const prompt = buildRefinementPrompt(
                   spec.instruction,
@@ -1717,7 +1753,7 @@ export async function handleGenerateNarrative(
                   dynamicPreservation,
                   confirmedAiGuidance,
                 );
-                const raw = await callModel(prompt, spec.max_tokens, 'refinement', selectedModelPreference, type, usageTelemetry, pricingConfig, clientAbortSignal);
+                const raw = await callModel(prompt, spec.max_tokens, 'refinement', selectedModelPreference, type, usageTelemetry, pricingConfig, runSignal);
                 const parsed = safeJsonParse(raw);
 
                 // Silent-shape-mismatch detection (see narrative loop above).
@@ -1756,11 +1792,14 @@ export async function handleGenerateNarrative(
 
             const aiUsage = aggregateAiUsage(usageTelemetry);
             console.info('[generate-narrative] ai_usage', JSON.stringify(aiUsage));
+            // The thesis is a part too, and it was made.
+            const refunded = await settle({ ended: true, made: 1 + succeededFields.length, failed: failedFields.length });
             scheduleAutoReload(supabaseAdmin, user.id);
             send({
               done: true,
               result: aiClone,
               creditsRemaining: postSpendBalance,
+              refunded,
               type,
               changeType,
               partialFailure: failedFields.length > 0,
@@ -1769,7 +1808,7 @@ export async function handleGenerateNarrative(
               skippedFields,
               aiUsage,
             });
-            await refundIfNothingDelivered();
+            resultSent = true;
             // Advisory AI-invention signal (logging-only) — same contract as the narrative
             // path: AFTER send({done}), wrapped so it can never throw into the refund catch-all.
             try {
@@ -1799,26 +1838,27 @@ export async function handleGenerateNarrative(
               type,
               usageTelemetry,
               pricingConfig,
-              clientAbortSignal,
+              runSignal,
             );
             // An empty/whitespace thesis is a THESIS-STAGE FAILURE, not a success:
             // the provider call was billed but yielded no usable identity. Throwing
             // here routes it into the SAME refund path as a thrown provider error
-            // (shouldRefundOnFailure('thesis') → full refund) instead of persisting
+            // (nothing delivered → full refund) instead of persisting
             // aiClone.thesis='' with done:true and charging the full spend for blank
             // output. Mirrors generate-chronicle's `if (!prose) throw 'Empty chronicle'`.
             if (!thesis.trim()) throw new Error('Empty thesis');
           } catch (e) {
-            if (shouldRefundOnFailure('thesis')) await refund();
+            const refunded = await settle({ ended: false, made: 0, failed: 0 });
             const aiUsage = aggregateAiUsage(usageTelemetry);
             console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
-            send({ error: 'The narrative could not be written. Try again.', refunded: refundedFlag, aiUsage });
+            send({ error: 'The narrative could not be written. Try again.', refunded, aiUsage });
             close();
             return;
           }
 
           const aiClone = deepClone(settlement);
           aiClone.thesis = thesis;
+          textSoFar = aiClone;
           send({ field: 'thesis', value: thesis });
 
           // Phase 2: run all refinement passes in parallel
@@ -1839,9 +1879,10 @@ export async function handleGenerateNarrative(
                 skippedFields.push(key);
                 return;
               }
+              runSignal.throwIfAborted(); // the deadline or the reader's going: a part left is not begun
 
               const prompt = buildRefinementPrompt(spec.instruction, thesis, summary, payload, undefined, undefined, dynamicPreservation, confirmedAiGuidance);
-              const raw = await callModel(prompt, spec.max_tokens, 'refinement', selectedModelPreference, type, usageTelemetry, pricingConfig, clientAbortSignal);
+              const raw = await callModel(prompt, spec.max_tokens, 'refinement', selectedModelPreference, type, usageTelemetry, pricingConfig, runSignal);
               const parsed = safeJsonParse(raw);
 
               // Silent-shape-mismatch detection: snapshot the field before apply,
@@ -1890,11 +1931,15 @@ export async function handleGenerateNarrative(
 
           const aiUsage = aggregateAiUsage(usageTelemetry);
           console.info('[generate-narrative] ai_usage', JSON.stringify(aiUsage));
+          // The thesis is a part too, and it was made.
+          const refunded = await settle({ ended: true, made: 1 + succeededFields.length, failed: failedFields.length });
           scheduleAutoReload(supabaseAdmin, user.id);
           send({
             done: true,
             result: aiClone,
             creditsRemaining: postSpendBalance,
+            // True when most of the parts could not be written and the credits went back.
+            refunded,
             // Additive (migration 118): true when THIS run was the account's free
             // narrative (nothing spent). The client may surface "your free narrative"
             // messaging; absent/false for every paid run, so the wire shape is
@@ -1907,7 +1952,7 @@ export async function handleGenerateNarrative(
             skippedFields,
             aiUsage,
           });
-          await refundIfNothingDelivered();
+          resultSent = true;
           // Advisory AI-invention signal (logging-only; disable with AI_INVENTION_SIGNAL=off).
           // AFTER send({done}) and wrapped so it can NEVER throw into the stream's catch-all
           // refund() below — a throw here would spuriously refund a successful paid run.
@@ -1919,17 +1964,19 @@ export async function handleGenerateNarrative(
           } catch { /* advisory only — must never affect generation or the money path */ }
           close();
         } catch (err) {
-          // A failure refunds only when nothing was delivered: content the user already
-          // received is kept and charged.
-          const refundsHere = contentDelivered === 0;
-          if (refundsHere) await refund();
+          // The run broke off (unless its result had already gone out): the text as it stands goes
+          // with the failure line, and refundPolicy.ts decides the credits.
+          const refunded = resultSent ? refundLanded : await settle({ ended: false, made: 0, failed: 0 });
           const msg = err instanceof Error ? err.message : 'Unknown error';
           console.error('[generate-narrative] stream error:', msg);
           const aiUsage = aggregateAiUsage(usageTelemetry);
           console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
-          send({ error: msg, refunded: refundsHere && refundedFlag, aiUsage });
+          if (!resultSent) send({ error: msg, refunded, aiUsage, ...(textSoFar !== undefined ? { result: textSoFar } : null) });
           close();
         } finally {
+          clearTimeout(runDeadline);
+          clearInterval(stillWorking);
+          clientAbortSignal?.removeEventListener('abort', stopForReader);
           // COGS metering: persist EVERY provider call (success or failure) into
           // ai_usage_events via the service-role admin client. This runs once
           // per generation regardless of which terminal branch fired, and is

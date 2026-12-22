@@ -279,6 +279,8 @@ const lockedForLaunch = (a) => !!a.disabled && !!a.hint && typeof a.hint === 'ob
 const NARRATE_IDS = new Set(['polish', 'edit-generate']);
 /** Every line that asks for a narration: the first, and the narration again. */
 const NARRATION_IDS = new Set([...NARRATE_IDS, 'regenerate', 'edit-regenerate']);
+/** What leaving costs, under the running narration's own line in the quiet ink (MEND 2 (Q); refundPolicy.ts, rule 2). */
+const NARRATION_RUNS = 'If you leave this page before it is done, its credits are spent.';
 
 /**
  * WHAT CANNOT BE USED YET IS HIDDEN, NOT SHOWN WITH A HINT (CURES LOOK 4, unit (k); the owner's word of about 17:43 UTC on
@@ -313,6 +315,7 @@ function Verbs({ acts, place, asks = true }) {
           id: place === 'rail' ? a.id : `${a.id}-${place}`, onClick: a.onAction, words: a.words,
           hint: launch || a.busy ? null : a.hint, state: a.busy ? a.hint : (a.state ?? null), running: !!a.busy, launch,
           disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed, quiet: !!a.quiet, 'aria-label': a.label,
+          reason: a.busy && NARRATION_IDS.has(a.id) ? NARRATION_RUNS : null,
           'data-town-add': a.townAdd, // an adding action's hook (TOWN SECOND 2, R1 (c)); absent on every other line
         };
         return (
