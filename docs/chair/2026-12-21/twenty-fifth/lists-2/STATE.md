@@ -9,7 +9,11 @@ Lane `lane/lists-2-2026-12-22`, cut from cb1d721e76. The order: the table `secon
 
 - Part 6 cd27acae06; Part 7 5b705fc8be and a3b1a5d7c5; Part 8 b2c068145a; Part 9 946c945bee; Part 10 28461c22a5; Part 11 with W3 7c8dc46cc7; Part 12 13732d2de4; Part 13 df250b458f; Part 14 b9f221d1ec; Part 15 229eb59153; Part 16 c6848fe739; Part 17 d76de9144e; Part 18 4e4f802f52. One case a part: tests/ui/listsInOrder.test.jsx, its records frozen, so a sort of a record throws.
 
+- Part 4 88245d8d6f; Part 19 bb8f0cfdb1 (row 89 apart, under Held). W4: a settlement's page prints Defence already, through `printedGroupingOf`; nothing was left to build there.
+- Pictures, old above new at 1280, the city of Hrafnvik (its three neighbours written in by hand for the picture): pictures/forge-form-lists, economics-flows, relationships.
+
 ## Held
+- 3145002dba, for the reader of sharing: row 89, the boxes of a section A to Z inside each kind; only the maker sees the list, no address and no hide changes.
 - 59ad008e11, for READER 4, by the chair's name: row 46 with tests/security/editTabsRelationships.test.jsx, "a tie whose description and tension are all deleted". The tie is found by its two people, Alda Reeve and Bran Smith (Alda Reeve stands in two ties, so that name alone finds the other), and the case first expects the tie and its fold.
 
 ## Not built
@@ -24,6 +28,10 @@ Lane `lane/lists-2-2026-12-22`, cut from cb1d721e76. The order: the table `secon
 - The Forge's institutions inside a class follow the same helper as the services' houses: "Craft guilds (5-15)", "(30-80)", "(100-150+)", where it was "(100-150+)", "(30-80)", "(5-15)".
 - Row 22's Crime, Economy, Magic, Military, Religion; "Your choices" says what leads by strength, as before.
 
+- On the rename page and under Sharing's "Per-member visibility" each power's name stands over its people (row 90), in the small label each page already has; before, one run with no label.
+- Export's two choices: "With narrative", "Without narrative"; row 470's Narrated, Simulated keep that order.
+- The kinds of a tie between neighbours stand in the same order in the event form too (EventComposerLinkNeighbourField.jsx), from one list.
+
 ## Red on the base cb1d721e76 and left
 - tests/ui/institutionPageInPlace.test.jsx, the Power tab, "Go to Merchant Guilds"
 - tests/ui/servicesBillProves.test.jsx, (h), 119 where 121 is read
@@ -32,6 +40,8 @@ Lane `lane/lists-2-2026-12-22`, cut from cb1d721e76. The order: the table `secon
 - With 099177960f merged, before Part 3: createFormFrame (Place in Region, the purchase window), forcedHouseNotes (THE PICKER), generatorPresentationTranslation (canonical band), layeredConfigurationPanel (the seed's ceiling), lookPanelsCreateFoldMark (Trade's two lists), proseNumerics (three cases, 172 where 165 are held). The stored requests of createAdvancedCensus (run by hand alone) hold older words and are left.
 - magicMeasuresApart (28 where 29 is read), tailCrisisK26 (one of seven towns), tailHistoryBatch2 (two cases), oneSpelling.walker (three), styleShorthandLonghand.walker (the walk is live), peopleRollProves (f), (g), (h), institutionsRollProves (e).
 
+- personRenameRefusalLine (three cases), phoneChromeFloor.census (three; the same four figures as before this lane), sectionLabelsBritish (the PDF).
+
 ## Re-aimed
 - In the merge: tests/ui/noFoldOnASettlementsPage.test.jsx, a house's name is known by data-institution-link and opens a page (was: aria-haspopup, a dialog); tests/ui/townPagesYesNo.test.jsx, the question in Cancel's place is answered "Keep editing" before the next press; two figures measured on the merged tree: deepCraftKillList rgbaLiterals 104, rawColorLiteral BUDGET 840; the no-folds re-aims of dossierWordsHold and servicesBillProves (their reader of aria-haspopup) fall away, the base's reader stands.
 - Part 3, the order alone: createAdvancedCensus.expected.json and createBasicCensus.expected.json (made again; the opened form of Advanced was red on the merged tree, its houses and resources named by the older words, and takes the printed ones), createFormFrame (the five sliders), foundationsChoices (three lists and the four themes), formSaysWhatForgeDoes (compared by compareNames; one case more, the exports by kind), sectionSearch (takes the first service that stands allowed). Two figures of the merge: rgbaLiterals 103, BUDGET 839.
@@ -39,5 +49,4 @@ Lane `lane/lists-2-2026-12-22`, cut from cb1d721e76. The order: the table `secon
 - nameListColumns.walker: a list drawn by an order helper is read as the list it orders, so none leaves the census; four rows of Defence became two.
 
 ## Resume plan
-1. Part 4, then Part 19 (row 89 is HELD for the reader of sharing), then W4 looked over.
-2. Three pictures for the owner at 1280, old above new: the Forge form's lists, Economics, Relationships.
+The list is built whole and the seat closes. What waits is not this seat's: the two held commits for their readers; W3 and row 58 in print (LISTS 3); Part 5 (the governments' builders); row 79 on a shared page, the chair's word. At the join: the words lanes rename labels in the lists this lane sorts; every sort reads the printed label, so both sides stand.
