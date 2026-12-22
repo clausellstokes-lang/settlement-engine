@@ -80,7 +80,7 @@ describe('unit 4: a stored sentence\'s houses through the door\'s twin', () => {
   test.each(CASES)('the print\'s Viability chapter, in a town of culture %s, reads the door (%s)', (culture, door) => {
     const vm = { viability: { verdict: 'viable', issues: [{ title: 'Siege', severity: 'critical', description: SIEGE, institution: 'Druid Circle' }], warnings: [] } };
     const text = textOf(ViabilityAssessment({ settlement: townOf(culture), narrativeMode: false, vm: /** @type {never} */ (vm), stateProse: null }));
-    expect(text).toContain('Druid Circle');
+    expect(text).toContain(door ? 'ZZ Druid Circle' : 'Druid circle');
     expect(text.includes('ZZ Druid Circle')).toBe(door);
     expect(text.includes('ZZ Taverns')).toBe(door);
   });
@@ -88,7 +88,7 @@ describe('unit 4: a stored sentence\'s houses through the door\'s twin', () => {
   test.each(CASES)('the print\'s history tensions, in a town of culture %s, read the door (%s)', (culture, door) => {
     const vm = { history: { tensions: [{ title: 'Grain', description: TENSION, hooks: [] }], events: [] } };
     const text = textOf(HistoryFounding({ settlement: townOf(culture), narrativeMode: false, vm: /** @type {never} */ (vm), stateProse: null }));
-    expect(text).toContain('Druid Circle');
+    expect(text).toContain(door ? 'ZZ Druid Circle' : 'Druid circle');
     expect(text.includes('ZZ Druid Circle')).toBe(door);
   });
 
@@ -103,7 +103,7 @@ describe('unit 4: a stored sentence\'s houses through the door\'s twin', () => {
     const held = { ...town, institutions: [...(town.institutions || []), ...HOUSES] };
     const pages = buildJournalPages(/** @type {never} */ (vm), { variant: 'canon_dossier', settlement: /** @type {never} */ (held) });
     const md = pages.filter((p) => p.name === 'Power' || p.name === 'Viability Assessment').map((p) => String(p.markdown)).join('\n');
-    expect(md).toContain('Druid Circle');
+    expect(md).toContain(door ? 'ZZ Druid Circle' : 'Druid circle');
     expect((md.match(/ZZ Druid Circle/g) || []).length).toBe(door ? 2 : 0);
   });
 
@@ -111,7 +111,7 @@ describe('unit 4: a stored sentence\'s houses through the door\'s twin', () => {
     const { container } = render(<ViabilityTab settlement={/** @type {never} */ (townOf(culture))} />);
     for (const b of [...container.querySelectorAll('[aria-expanded="false"]')]) fireEvent.click(b);
     const text = container.textContent || '';
-    expect(text).toContain('Druid Circle');
+    expect(text).toContain(door ? 'ZZ Druid Circle' : 'Druid circle');
     expect(text.includes('ZZ Druid Circle')).toBe(door);
   });
 });

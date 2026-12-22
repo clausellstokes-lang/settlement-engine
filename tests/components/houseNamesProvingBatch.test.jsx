@@ -42,8 +42,8 @@ const townOf = (culture) => ({
 });
 /** [culture, the word printed, the word never printed] */
 const CASES = /** @type {const} */ ([
-  ['latin', 'Grove Circle', 'Druid Circle'], ['south_asian', 'Grove Circle', 'Druid Circle'], ['mixed', 'Grove Circle', 'Druid Circle'],
-  ['celtic', 'Druid Circle', 'Grove Circle'], [null, 'Druid Circle', 'Grove Circle'],
+  ['latin', 'Grove circle', 'Druid circle'], ['south_asian', 'Grove circle', 'Druid circle'], ['mixed', 'Grove circle', 'Druid circle'],
+  ['celtic', 'Druid circle', 'Grove circle'], [null, 'Druid circle', 'Grove circle'],
 ]);
 /** @param {string} text @param {string} word */
 const count = (text, word) => text.split(word).length - 1;

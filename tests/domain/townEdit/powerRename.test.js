@@ -137,7 +137,7 @@ describe('rename-powers: the refusals, the record untouched', () => {
     expect(code([[R, 'Qa\u200bBloc']])).toBe('bad_name');
     expect(rename(town, [[R, 'x'.repeat(TYPED_NAME_MAX + 1)]])).toEqual({ ok: false, code: 'name_too_long', detail: TYPED_NAME_MAX });
     expect(code([[R, TERMS[0]]])).toBe('name_refused');
-    expect(code([[R, '   ']])).toBe('not_an_option');
+    expect(code([[R, '   ']])).toBe('name_empty');
     expect(code([[R, ` ${R} `]])).toBe('not_an_option');
   });
 

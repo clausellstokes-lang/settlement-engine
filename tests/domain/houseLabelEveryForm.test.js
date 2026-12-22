@@ -77,7 +77,7 @@ describe('the house label: every parenthetical form the catalogue holds', () => 
   test("ruling (m): the catalogue's grades are read without them; the house's own descriptions stay", () => {
     expect(institutionHouseLabel('Fence (word of mouth)')).toBe('Fence');
     expect(institutionHouseLabel('Sawmill (commercial)')).toBe('Sawmill');
-    expect(institutionHouseLabel("Thieves' guild (powerful)")).toBe("Thieves' guild");
+    expect(institutionHouseLabel("Thieves' guild (powerful)")).toBe('Thieves’ guild');
     expect(institutionHouseLabel('Healer (divine, 1st level)')).toBe('Healer');
     // keep-guards: the in-world qualifiers the brief and the leaf hold as part of the name
     expect(institutionHouseLabel('Mint (official)')).toBe('Mint (official)');

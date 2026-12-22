@@ -71,7 +71,7 @@ describe('unit 2, src/pdf/sections (b): a house\'s name through the door, in the
 
   test.each(CASES)('the Services chapter\'s pill for a service with no name, in a town of culture %s, names its house through the door (%s)', (culture, door) => {
     const text = textOf(Services({ settlement: townOf(culture), narrativeMode: false, vm: /** @type {never} */ ({ services: { tier: 'town' } }), stateProse: null }));
-    expect(text).toContain('Druid Circle');
+    expect(text).toContain(door ? 'ZZ Druid Circle' : 'Druid circle');
     expect(text.includes('ZZ Druid Circle')).toBe(door);
   });
 

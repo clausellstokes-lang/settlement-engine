@@ -75,7 +75,7 @@ const RELIANCE_NAMES = [
   ['r2r-thorp-34', ' · for food (magical provision)'],
   ['r2r-hamlet-27', ' · for Alchemy & Reagents'],
   ['r2s-under_siege-town-0', ' · for Hunting & Trapping and food (divine provision)'],
-  ['r2r-metropolis-1', ' · for Bowyer & fletcher, Timber & Lumber and Spellcasting Services'],
+  ['r2r-metropolis-1', ' · for Bowyer & fletcher, Timber and Spellcasting Services'],
 ];
 // [seed, the facet that must not print, the facet that prints instead]
 const ACCEPTANCE = [

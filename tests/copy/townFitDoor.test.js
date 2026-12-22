@@ -26,7 +26,7 @@ const { reasonSentence, takesInSentence } = await import('../../src/copy/townFit
 
 const CTX = { townName: 'Brindle', townSize: 'town', population: 3200, institution: 'Tavern' };
 const REASONS = [
-  { code: 'size-below', smallest: 'city' },
+  { code: 'not-in-catalogue' },
   { code: 'needs-institution', anyOf: ['Tavern', 'Market'] },
   { code: 'excluded-by', institutions: ['Tavern'] },
   { code: 'group-seat-held', holder: 'Tavern' },

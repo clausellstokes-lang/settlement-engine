@@ -97,12 +97,12 @@ describe('the page\'s sliders', () => {
     const sliders = [...page.querySelectorAll('[data-town-choice]')];
     expect(sliders.map((s) => s.getAttribute('data-town-choice'))).toEqual(['Merchant Council', 'Temple of Dawn', 'Town Council']);
     expect(values(page)).toEqual([50, 0, 50]);
-    expect(readings(page)).toEqual(['50', '0', '50']);
+    expect(readings(page)).toEqual(['50%', '0%', '50%']);
     // the native control: whole points from nought to a hundred, a point per arrow key; its spoken name the power, its value the share
     for (const s of page.querySelectorAll('input[type="range"]')) {
       expect([s.getAttribute('min'), s.getAttribute('max'), s.getAttribute('step')]).toEqual(['0', '100', '1']);
     }
-    expect(within(page).getByRole('slider', { name: 'Town Council' }).getAttribute('aria-valuetext')).toBe('50');
+    expect(within(page).getByRole('slider', { name: 'Town Council' }).getAttribute('aria-valuetext')).toBe('50%');
     expect(page.querySelectorAll('button[aria-pressed]').length).toBe(0); // the pressed blots left: the slider is the one control
   });
 
