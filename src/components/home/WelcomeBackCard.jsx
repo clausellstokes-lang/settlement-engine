@@ -54,24 +54,23 @@ export default function WelcomeBackCard({ onOpen }) {
       maxWidth: 520, margin: `${SP.lg}px auto`,
       fontFamily: sans,
     }}>
-      <div style={{ padding: SP.lg, position: 'relative' }}>
+      {/* The two controls stand on the paper in one line, Open first and Close at its far end (NEW WORDS 2, row 10):
+          Close hung in the corner of the box that went, and on a phone it lay under Open. */}
+      <div style={{ padding: SP.lg, display: 'flex', gap: SP.sm, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+        <Button
+          type="button"
+          variant="primary"
+          size="md"
+          onClick={handleOpen}
+        >
+          {t('hero.welcomeBack.openCta', { settlementName }) || `Open ${settlementName}`}
+        </Button>
         <Button
           variant="ghost" size="sm"
           onClick={() => { markGuidanceDismissed(WHISPER_ID); setDismissed(true); }}
-          style={{ position: 'absolute', top: SP.sm, right: SP.sm }}
         >
           Close
         </Button>
-        <div style={{ display: 'flex', gap: SP.sm, marginTop: SP.md, flexWrap: 'wrap' }}>
-          <Button
-            type="button"
-            variant="primary"
-            size="md"
-            onClick={handleOpen}
-          >
-            {t('hero.welcomeBack.openCta', { settlementName }) || `Open ${settlementName}`}
-          </Button>
-        </div>
       </div>
     </div>
   );
