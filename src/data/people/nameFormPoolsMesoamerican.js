@@ -181,18 +181,22 @@ export const MAYA_LINEAGES = Object.freeze([
  * A TOWN'S NAME FROM ITS OWN BLOCK (NAMES 5; ROWS-1 (v)'s tags, ROWS-1b's three first halves): each half of the culture's lists
  * that is one block's alone, Nahua-inspired or Maya-inspired. A half ROWS-1 (v) reads as of no block known ("Chal", "Kulub",
  * "chihua", "ac", "tzal") is named by neither and stands in both. The day-name block has no halves of its own: its town reads
- * the whole lists, as today.
+ * the whole lists, as today. First halves and second halves stand in two lists, so that "Ek" and "ek" are never one list's
+ * two keys (`npm run validate:data`); the export joins them.
  */
-export const TOWN_HALF_BLOCKS = Object.freeze({
+const TOWN_FIRST_HALVES = {
   Teoti: 'nahua', Xochi: 'nahua', Tlal: 'nahua', Teno: 'nahua',
   Itza: 'maya', Chich: 'maya', Ox: 'maya', Coba: 'maya', Sak: 'maya', Tulum: 'maya', Uxmal: 'maya', Tzul: 'maya', Yaxch: 'maya', Kaan: 'maya',
   Muul: 'maya', Dzib: 'maya', Peten: 'maya', Uaym: 'maya', Becan: 'maya', Oxte: 'maya', Kabah: 'maya', Edzna: 'maya', Izam: 'maya',
   Quirig: 'maya', Copan: 'maya', Tikal: 'maya', Uaxac: 'maya', Ek: 'maya',
+};
+const TOWN_SECOND_HALVES = {
   titlan: 'nahua', calco: 'nahua', tlan: 'nahua', huacan: 'nahua', tepec: 'nahua', tzin: 'nahua', co: 'nahua', pan: 'nahua', coatl: 'nahua',
   xochitl: 'nahua', huitz: 'nahua', atl: 'nahua', oatl: 'nahua',
   ucan: 'maya', balam: 'maya', ha: 'maya', kin: 'maya', ich: 'maya', mal: 'maya', ek: 'maya', tun: 'maya', che: 'maya', itza: 'maya',
   peten: 'maya', coba: 'maya', mul: 'maya', ahau: 'maya',
-});
+};
+export const TOWN_HALF_BLOCKS = Object.freeze({ ...TOWN_FIRST_HALVES, ...TOWN_SECOND_HALVES });
 
 /** THE POOLS AS THE ROW READS THEM, by block. "-tzin": a lord's or a lady's name of the Nahua-inspired block (N-19 point 8 (e)). */
 export const MESOAMERICAN_POOLS = Object.freeze({
