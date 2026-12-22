@@ -133,11 +133,11 @@ export const ROWS = [
   // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
   // RE-AIMED (the second pass, sheet 8, row 772): the question's line moved to its one helper, which both presses call,
   // and the bulk press says the neighbour sentence only where a chosen settlement has a link.
-  ['BY-MESSAGE', 'C17', 'src/components/settlements/SettlementCard.jsx', 'Deleting it will remove those relationships from linked settlements.', 'details={deleteDetails([s])}'],
+  ['BY-MESSAGE', 'C17', 'src/components/settlements/SettlementCard.jsx', 'Deleting it will remove those relationships from linked settlements.', 'details={deleteDetails([s], bought === true)}'],
   ['BY-MESSAGE', 'C17', 'src/components/settlements/SettlementCard.jsx', "'This settlement will be gone for good.", null],
   ['BY-MESSAGE', 'C17', 'src/components/settlements/deleteQuestion.js', 'Deleting it will remove those relationships', 'lost.push(`Its ${linked[0]} neighbour links go with it.`)'],
   ['BY-MESSAGE', 'C17', 'src/components/settlements/deleteQuestion.js', 'gone for good', "'This cannot be undone.'"],
-  ['BY-MESSAGE', 'B6', 'src/components/settlements/BulkActionBar.jsx', 'These settlements will be gone for good', 'details={deleteDetails(bulk.selectedSaves)}'],
+  ['BY-MESSAGE', 'B6', 'src/components/settlements/BulkActionBar.jsx', 'These settlements will be gone for good', 'details={deleteDetails(bulk.selectedSaves, bought === true)}'],
   ['BY-MESSAGE', 'B6', 'src/components/settlements/deleteQuestion.js', 'These settlements will be gone for good', "lost.push('Their neighbour links go with them.')"],
   // L11 (ruled by message): the clerk's affordance is withheld; the panel renders it only behind the constant.
   ['BY-MESSAGE', 'L11', 'src/components/tableLedger/TableLedgerPanel.jsx', '        <TableClerkAffordance\n', '{TABLE_CLERK_OFFERED && <TableClerkAffordance'],

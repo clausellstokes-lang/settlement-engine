@@ -6,10 +6,11 @@
  *
  * Drives directly off the useLibraryBulkSelect hook the parent owns. Add-to-campaign
  * / Canonize are premium-campaign actions, so they self-hide when
- * `canManageCampaigns` is false. No store reads, no rng.
+ * `canManageCampaigns` is false. Its one store read is whether the one chosen settlement's PDF was bought; no rng.
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useStore } from '../../store/index.js';
 import { FolderOpen, BookMarked, Download, Trash2, X } from 'lucide-react';
 import Button from '../primitives/Button.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
@@ -56,6 +57,12 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
   const isMobile = useIsMobile();
   const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) no town is moved or canonized
   const selectedCount = bulk.selectedIds.size;
+  // One chosen settlement is asked about as the single press asks it: was its PDF bought (row 780)?
+  const onlyId = bulk.deleteConfirm && selectedCount === 1 ? bulk.selectedSaves[0]?.id : null;
+  const bought = useStore(state => (onlyId ? state.dossierEntitlements?.[onlyId] : undefined));
+  useEffect(() => {
+    if (onlyId && bought === undefined) useStore.getState().refreshDossierEntitlement?.(onlyId);
+  }, [onlyId, bought]);
   const disabled = selectedCount === 0;
   const isCampaignTargetBlocked = campaignId =>
     !!bulk.getAddToCampaignBlock?.(campaignId);
@@ -190,7 +197,7 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
       {bulk.deleteConfirm && (
         <DeleteConfirmation
           entityName={`${selectedCount} settlement${selectedCount === 1 ? '' : 's'}`}
-          details={deleteDetails(bulk.selectedSaves)}
+          details={deleteDetails(bulk.selectedSaves, bought === true)}
           quoted={false} confirmLabel="Delete" cancelLabel="Keep"
           onConfirm={bulk.confirmDelete}
           onCancel={() => bulk.setDeleteConfirm(false)}

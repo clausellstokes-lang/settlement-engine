@@ -35,3 +35,9 @@ describe('a shared settlement (row 779)', () => {
     expect(deleteDetails([listed, listed, bare])).toBe('2 of them are in the Gallery: their pages, likes and comments are deleted too. This cannot be undone.');
   });
 });
+
+describe('a bought PDF (row 780)', () => {
+  test('one settlement says its download goes too', () => {
+    expect(deleteDetails([bare], true)).toBe('Your right to download its PDF goes with it. This cannot be undone.');
+  });
+});

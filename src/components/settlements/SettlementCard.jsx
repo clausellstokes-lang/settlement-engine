@@ -116,9 +116,11 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   // server has answered that this one was not; until then, and for a bought one, the line says only that it is frozen.
   const retentionUntil = frozenUntil(s.retentionExpiresAt);
   const bought = useStore(state => state.dossierEntitlements?.[s.id]);
+  // Asked for a frozen row's line and, when its delete question opens, for what the delete would take.
+  const askBought = (planInactive && !!retentionUntil) || deleteId === s.id;
   useEffect(() => {
-    if (planInactive && retentionUntil && bought === undefined) useStore.getState().refreshDossierEntitlement?.(s.id);
-  }, [planInactive, retentionUntil, bought, s.id]);
+    if (askBought && bought === undefined) useStore.getState().refreshDossierEntitlement?.(s.id);
+  }, [askBought, bought, s.id]);
   // The saved-on line: prefer the durable `timestamp` (Supabase updated_at), fall
   // back to the numeric `savedAt` epoch that the local save path always stamps.
   const savedWhen = ts(s.timestamp ?? s.savedAt);
@@ -751,7 +753,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           <td colSpan={colCount} style={{ padding:`0 ${SP.md}px`, borderTop: LEDGER_CELL.borderTop }}>
             <DeleteConfirmation
               entityName={s.name}
-              details={deleteDetails([s])}
+              details={deleteDetails([s], bought === true)}
               confirmLabel="Delete" cancelLabel="Keep"
               onConfirm={() => deleteConfirmed(s.id)}
               onCancel={() => setDeleteId(null)}
