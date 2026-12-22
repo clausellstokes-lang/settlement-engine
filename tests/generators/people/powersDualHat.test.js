@@ -56,6 +56,10 @@ const onlyTheOffice = (s) => !(s.institutions || []).some((h) => !isFabricInstit
   && typeof faceOfInstitution(h) === 'string' && faceOfInstitution(h) !== FACE_SEAT && familyOfInstitution(h)?.shelf !== 'Government'
   && kindOf({ institution: { kind: 'house', key: h.name } }) !== 'office');
 
+/** A CROWN COMES FROM NO HOUSE (the chair's ruling of 14:31 UTC on 2026-12-22, by the owner's word: one born into the role does "not come from
+ *  an institution but rather is born a royal with that title"): the grid's own verdict on who rules. @param {Record<string, any>} s @returns {boolean} */
+const bornToTheCrown = (s) => s.powerStructure?.seat?.verdicts?.ruler === 'lord';
+
 /** @param {Record<string, any>} card @returns {string} 'office' or the house's kind */
 function kindOf(card) {
   const inst = card?.institution;
@@ -98,7 +102,7 @@ describe('COHERENCE-POWERS guard — the dual hat', () => {
   it('the leader has a house of the town unless the government appoints', () => {
     const misses = [];
     for (const b of births) {
-      if (APPOINTED.includes(b.ruler) || b.arch === 'criminal' || onlyTheOffice(b.s)) continue;
+      if (APPOINTED.includes(b.ruler) || bornToTheCrown(b.s) || b.arch === 'criminal' || onlyTheOffice(b.s)) continue;
       const leader = b.three[0];
       if (!leader) misses.push(`${b.seed}: ${b.ruler} has no leader`);
       else if (kindOf(leader) === 'office') misses.push(`${b.seed}: ${b.ruler} is led by the office ${leader.name}`);
@@ -118,7 +122,9 @@ describe('COHERENCE-POWERS guard — the dual hat', () => {
   });
 
   it('a ruler of a kind has a house of its kind in the town', () => {
-    const misses = births.filter((b) => KINDS.includes(b.arch) && !(b.s.npcs || []).some((card) => kindOf(card) === b.arch))
+    // the same ruling: a hamlet's Manor is the lord's own household, and no other house of its kind is asked of the hamlet
+    const manor = (/** @type {any} */ b) => b.s.tier === 'hamlet' && b.ruler === 'Manor';
+    const misses = births.filter((b) => KINDS.includes(b.arch) && !manor(b) && !(b.s.npcs || []).some((card) => kindOf(card) === b.arch))
       .map((b) => `${b.seed}: ${b.ruler} (${b.arch}) has no house of its kind`);
     expect(misses).toEqual([]);
   });
