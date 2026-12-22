@@ -197,13 +197,20 @@ describe('I-10 — no hidden allegiance, handler tie, pursuit goal or hidden boo
     const { toPublicSafe } = await import('../../src/domain/display/publicSafe.js');
     const { dmPowerViewOf } = await import('../../src/domain/people/patronage.js');
     const { birth, ensureLaws } = await import('../../scripts/audit/soak-review/corpus.mjs');
+    const { powerNameWithArticle } = await import('../../src/data/people/powerSentenceName.js');
+    const { createElement } = await import('react');
+    const { renderToStaticMarkup } = await import('react-dom/server');
+    const { default: PowerTab } = await import('../../src/components/new/tabs/PowerTab.jsx');
     await ensureLaws();
     const towns = [...records, birth(785).settlement];
+    let answering = 0;
+    /** an agent's line on the DM's part of the page, in both its forms: the power's name bare, and with its article @param {any} f */
+    const answersOf = (f) => [`answers to ${f.answersTo.guild}`, `answers to ${powerNameWithArticle(f.answersTo.guild)}`];
     /** @param {any} v */
     const dmStrings = (v) => (v ? [
       ...v.boosts.filter((b) => b.hidden).map((b) => b.line),
       ...v.rulingThree.flatMap((f) => f.lends.filter((l) => l.kind === 'hidden').map((l) => l.line)),
-      ...v.rulingThree.filter((f) => f.answersTo).map((f) => `answers to ${f.answersTo.guild}`),
+      ...v.rulingThree.filter((f) => f.answersTo).flatMap(answersOf),
       ...(v.rulingThree.some((f) => f.answersTo) ? [v.hall.line] : []),
     ] : []);
     let hiddenBoosts = 0;
@@ -218,6 +225,13 @@ describe('I-10 — no hidden allegiance, handler tie, pursuit goal or hidden boo
       const pub = [JSON.stringify(toPublicSafe(rec)), JSON.stringify(await sanitize(rec))];
       // anchored: the control just below plants these strings on a public row and counts them on both projections
       for (const x of secrets) for (const text of pub) expect(text, x).not.toContain(x);
+      // the control: the maker's own page of the same settlement says it in one of the two forms, so this arm cannot go empty
+      const agents = view ? view.rulingThree.filter((f) => f.answersTo) : [];
+      if (agents.length) {
+        const own = renderToStaticMarkup(createElement(PowerTab, { powerStructure: rec.powerStructure, settlement: rec })).replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
+        for (const f of agents) expect(answersOf(f).some((x) => own.includes(x)), `${answersOf(f)[0]}: the maker's own page`).toBe(true);
+        answering += agents.length;
+      }
       // the control: the same strings planted on a public row are counted on both projections
       if (secrets.length) {
         const planted = JSON.parse(before);
@@ -228,6 +242,7 @@ describe('I-10 — no hidden allegiance, handler tie, pursuit goal or hidden boo
     }
     expect(hiddenBoosts, 'a hidden boost is among the towns (anti-vacuity)').toBeGreaterThan(0);
     expect(checked).toBeGreaterThan(0);
+    expect(answering, 'a town whose ruling three answers to a criminal power').toBeGreaterThan(0);
   }, PGLITE_BOOT_TIMEOUT_MS);
 
   // ALLEGIANCE-CAR4 (2026-11-09; the design §6.4, I-10 extended): THE GENERATOR'S OWN PURSUIT GOALS. A9 deals WARRANT and
