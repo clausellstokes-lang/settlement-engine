@@ -117,7 +117,7 @@ vi.mock('../../src/components/GenerateWizard.jsx', () => ({
 }));
 
 import App from '../../src/App.jsx';
-import { markPaidReturn, paidReturnStands } from '../../src/lib/dossierEntitlements.js';
+import { checkAgain, endPaidReturn, notePaidFor, paidReturn, paidReturnCovers } from '../../src/lib/paidReturn.js';
 import { clearPendingDossier, readPendingDossierByToken, stashPendingDossier } from '../../src/lib/pendingDossier.js';
 
 
@@ -127,6 +127,7 @@ const LINE = 'Your dossier PDF is unlocked. It stays yours while this settlement
 const back = (mark) => window.history.replaceState(null, '', `/create?checkout=success&product=single_dossier&session_id=cs_test_1${mark ? `&dt=${mark}` : ''}`);
 const WAITS = 'Confirming your purchase…';
 const ON_ITS_WAY = 'Payment received, not yet confirmed. Reload later (ref cs_test_1).';
+const SUPPORT = 'This purchase could not be confirmed. If you were charged, send your Stripe receipt through Support.';
 const seat = (signedIn) => {
   const clearDossierEntitlements = vi.fn();
   H.storeState = makeState({ clearDossierEntitlements, refreshDossierEntitlement: vi.fn(() => Promise.resolve(true)), auth: signedIn
@@ -135,7 +136,7 @@ const seat = (signedIn) => {
   return clearDossierEntitlements;
 };
 
-beforeEach(() => { navigate.mockClear(); Object.assign(P, { lands: 1, asks: [], verified: true, go: null }); markPaidReturn(false); clearPendingDossier(); H.GenerateImpl = () => <div data-testid="generate-view">create</div>; });
+beforeEach(() => { navigate.mockClear(); Object.assign(P, { lands: 1, asks: [], verified: true, go: null }); endPaidReturn(); notePaidFor(null); clearPendingDossier(); H.GenerateImpl = () => <div data-testid="generate-view">create</div>; });
 afterEach(() => { cleanup(); clearPendingDossier(); window.history.replaceState(null, '', '/'); });
 
 const stashes = (old) => (old ? stashPendingDossier({ name: 'Zq Old Town' }, OLD) : null);
@@ -154,13 +155,13 @@ describe('the right is written a little after the return', () => {
       await waitFor(() => expect(P.asks.length).toBe(n));
       expect(screen.getByText(WAITS)).toBeTruthy();
       expect(screen.queryByText(LINE)).toBeNull(); // anchored: the waiting words above
-      expect(paidReturnStands(), 'no answer of "no" is kept meanwhile').toBe(true);
+      expect(paidReturn(), 'the mark stands meanwhile').toMatchObject({ sessionId: 'cs_test_1', over: false, says: WAITS });
     }
     await ask();
     expect(await screen.findByText(LINE)).toBeTruthy();
     expect(P.asks).toEqual(['cs_test_1', 'cs_test_1', 'cs_test_1']);
     expect(H.storeState.refreshDossierEntitlement, 'that settlement\'s right is read from the server').toHaveBeenCalledWith('s1');
-    expect(paidReturnStands()).toBe(false);
+    expect(paidReturn()).toBeNull();
   });
 
   test('it never lands: the words for a payment still on its way, and the mark stands', async () => {
@@ -171,7 +172,46 @@ describe('the right is written a little after the return', () => {
     expect(await screen.findByText(ON_ITS_WAY)).toBeTruthy();
     expect(screen.queryByText(LINE)).toBeNull(); // anchored: the words above
     expect(P.asks.length).toBe(5);
-    expect(paidReturnStands()).toBe(true);
+    expect(paidReturn()).toMatchObject({ over: true, says: ON_ITS_WAY });
+  });
+
+  test('checked again, and it is there', async () => {
+    P.lands = 6;
+    seat(true); back(null);
+    render(<App />);
+    for (let n = 0; n < 5; n += 1) await ask();
+    expect(await screen.findByText(ON_ITS_WAY)).toBeTruthy();
+    act(() => { checkAgain(); });
+    expect(await screen.findByText(WAITS)).toBeTruthy();
+    await ask();
+    expect(await screen.findByText(LINE)).toBeTruthy();
+    expect(paidReturn()).toBeNull();
+  });
+
+  test('the reload its own words ask for keeps the mark and waits once more; then Support is the way', async () => {
+    P.lands = 99;
+    notePaidFor('s1');
+    seat(true); back(null);
+    const { unmount } = render(<App />);
+    for (let n = 0; n < 5; n += 1) await ask();
+    expect(await screen.findByText(ON_ITS_WAY)).toBeTruthy();
+    expect([paidReturnCovers('s1'), paidReturnCovers('s2')], 'over the settlement paid for alone').toEqual([true, false]);
+    expect(JSON.parse(window.sessionStorage.getItem('sf_paid_return'))).toMatchObject({ sessionId: 'cs_test_1', saveId: 's1', runs: 1 });
+    unmount();
+    render(<App />); // the address carries no mark any more
+    expect(await screen.findByText(WAITS)).toBeTruthy();
+    for (let n = 0; n < 5; n += 1) await ask();
+    expect(await screen.findByText(SUPPORT)).toBeTruthy();
+    expect(window.sessionStorage.getItem('sf_paid_return'), 'the next load is an ordinary one').toBeNull();
+  });
+
+  test('the server says nothing was paid: its words, and the mark ends', async () => {
+    P.verified = false;
+    seat(true); back(null);
+    render(<App />);
+    expect(await screen.findByText(SUPPORT)).toBeTruthy();
+    expect(paidReturn()).toBeNull();
+    expect(P.asks).toEqual([]);
   });
 
   test('written, but the PDF\'s own right does not say yes: the line is not said', async () => {

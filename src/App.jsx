@@ -47,6 +47,7 @@ import Button from './components/primitives/Button.jsx';
 import PageFailed from './components/PageFailed.jsx';
 import { purchasesOpen } from './lib/launchGate.js';
 import { DOOR, doorClosed } from './lib/underDevelopment.js';
+import { onCheckAgain, paidReturn, startPaidReturn } from './lib/paidReturn.js';
 import IconButton, { IconBlotContext } from './components/primitives/IconButton.jsx';
 // The route→component registry + shared Loading live in AppViews (extracted so
 // the shell stays legible; the view table has one home).
@@ -116,6 +117,14 @@ function RouteErrorTitle({ view }) {
   useEffect(() => { setViewStateTitle(view, ROUTE_ERROR_HEADING); return () => setViewStateTitle(view, null); }, [view]);
   return null;
 }
+
+// THE CHECKOUT'S WORDS, one of each for every purchase: while it waits, when the wait has run out, and where Support is the way.
+const WAITING = 'Confirming your purchase…';
+const notYetConfirmed = (sessionId) => {
+  const ref = (sessionId || '').slice(0, 12);
+  return `Payment received, not yet confirmed. Reload later${ref ? ` (ref ${ref})` : ''}.`;
+};
+const UNCONFIRMED = 'This purchase could not be confirmed. If you were charged, send your Stripe receipt through Support.';
 
 export default function App() {
   const isMobile = useIsMobile();
@@ -231,11 +240,17 @@ export default function App() {
       const primed = await fetchCreditBalance().catch(() => 0);
       if (!cancelled) setCreditBalance(primed);
 
+      // A saved settlement's PDF waits for its right in lib/awaitPaidPdf.js, with this page's words (MEND 1 (L2), (O)).
+      const awaitPdf = () => import('./lib/awaitPaidPdf.js').then(({ awaitPaidPdf }) => awaitPaidPdf({
+        verifySession: (sid) => stripeLib.verifyCheckoutSession(sid), store: useStore, toast: setCheckoutToast, stopped: () => cancelled,
+        words: { waiting: WAITING, notYetConfirmed, unconfirmed: UNCONFIRMED, unlocked: 'Your dossier PDF is unlocked. It stays yours while this settlement is saved.' },
+      }));
+      if (!cancelled) onCheckAgain(awaitPdf);
+
+      if (!result && paidReturn() && !cancelled) await awaitPdf(); // the reload its own words ask for
       if (!result) return;
 
       if (result.status === 'success') {
-        let fetchDossierRight; // a saved settlement's PDF alone
-        let markPaidReturn;
         if (result.product === 'single_dossier') {
           const { attachPendingDossierCheckout } = await import('./lib/pendingDossier.js');
           // Two single_dossier checkouts land on the SAME return URL. The ANON
@@ -250,83 +265,66 @@ export default function App() {
             // No token → a SIGNED-IN buyer of a SAVED dossier bought a
             // DURABLE right (108), granted server-side by the webhook keyed to the
             // saveId they picked, a little after this return (MEND 1 (L2)). Drop the
-            // durable-rights read cache, keep no "no" meanwhile, and wait below for
-            // the right as for any payment: this session's own row, then the right
-            // the PDF is opened with. No landing page, no navigation.
-            const rights = await import('./lib/dossierEntitlements.js');
-            markPaidReturn = rights.markPaidReturn;
-            markPaidReturn(true);
+            // durable-rights read cache and wait for the right as for any payment
+            // (awaitPdf, above). No landing page, no navigation.
+            startPaidReturn(result.sessionId, WAITING);
             useStore.getState().clearDossierEntitlements?.();
-            fetchDossierRight = async () => {
-              const saveId = await rights.fetchPaidDossierSaveId(result.sessionId);
-              return !!saveId && useStore.getState().refreshDossierEntitlement(saveId);
-            };
-          } else {
-            // Bind Stripe's session to THIS purchase's token (the dt param) so
-            // concurrent purchases never cross-contaminate (F21). Forward
-            // session_id + dt to the landing page so it can verify precisely its own
-            // paid session — even on a different device where no stash exists.
-            attachPendingDossierCheckout(result.sessionId, result.dossierToken || null);
-            // Arm the same-device retro-claim voucher with the paid session id (108),
-            // so a later sign-up + save of this settlement can silently attach the
-            // durable export right. Best-effort; a missing voucher just means the
-            // anonymous one-shot stays a one-shot.
-            try {
-              const { attachDossierClaimSession } = await import('./lib/dossierClaimStash.js');
-              attachDossierClaimSession(result.sessionId);
-            } catch { /* non-fatal */ }
-            const search = [
-              result.sessionId ? `session_id=${encodeURIComponent(result.sessionId)}` : '',
-              result.dossierToken ? `dt=${encodeURIComponent(result.dossierToken)}` : '',
-            ].filter(Boolean).join('&');
-            navigate('dossier-success', { replace: true, search: search ? `?${search}` : '' });
+            await awaitPdf();
             return;
           }
+          // Bind Stripe's session to THIS purchase's token (the dt param) so
+          // concurrent purchases never cross-contaminate (F21). Forward
+          // session_id + dt to the landing page so it can verify precisely its own
+          // paid session — even on a different device where no stash exists.
+          attachPendingDossierCheckout(result.sessionId, result.dossierToken || null);
+          // Arm the same-device retro-claim voucher with the paid session id (108),
+          // so a later sign-up + save of this settlement can silently attach the
+          // durable export right. Best-effort; a missing voucher just means the
+          // anonymous one-shot stays a one-shot.
+          try {
+            const { attachDossierClaimSession } = await import('./lib/dossierClaimStash.js');
+            attachDossierClaimSession(result.sessionId);
+          } catch { /* non-fatal */ }
+          const search = [
+            result.sessionId ? `session_id=${encodeURIComponent(result.sessionId)}` : '',
+            result.dossierToken ? `dt=${encodeURIComponent(result.dossierToken)}` : '',
+          ].filter(Boolean).join('&');
+          navigate('dossier-success', { replace: true, search: search ? `?${search}` : '' });
+          return;
         }
 
         // Account-bound product: reconcile the entitlement instead of the URL.
-        if (!cancelled) setCheckoutToast({ text: 'Confirming your purchase…', persistent: true });
+        if (!cancelled) setCheckoutToast({ text: WAITING, persistent: true });
         const { reconcileCheckout, OUTCOME } = await import('./lib/checkoutReconcile.js');
         const outcome = await reconcileCheckout(result, {
           verifySession: (sid) => stripeLib.verifyCheckoutSession(sid),
           fetchCreditBalance: stripeLib.fetchCreditBalance,
           fetchTier: stripeLib.fetchProfileTier,
-          fetchDossierRight,
           baselineBalance: primed,
           onCreditBalance: (bal) => { if (!cancelled) setCreditBalance(bal); },
-          onEntitlement: fetchDossierRight ? undefined : () => initAuth(),   // land the fresh tier/credits in the store
+          onEntitlement: () => initAuth(),   // land the fresh tier/credits in the store
         });
-        if (outcome.outcome !== OUTCOME.PROCESSING) markPaidReturn?.(false);
         if (cancelled) return;
         if (outcome.outcome === OUTCOME.SUCCESS) {
           // Paid-conversion funnel: fire ONLY on a server-verified success (never
           // from the ?checkout=success URL alone). checkCheckoutResult() already
           // consumed the URL params, so a remount can never double-fire.
-          if (!fetchDossierRight) stripeLib.trackCheckoutSuccess(result.product);
+          stripeLib.trackCheckoutSuccess(result.product);
           // STRICT J 1 (the chair's ruling of 05:36 UTC on 2026-12-16): a founder's chair is given, never bought, so no
           // purchase lands on a founder's line and none is printed.
           const msg = result.product === 'premium'
             ? 'You are on Cartographer.'
             : result.product === 'founder_lifetime'
               ? null
-              : fetchDossierRight
-                ? 'Your dossier PDF is unlocked. It stays yours while this settlement is saved.'
-                : 'Credits added.';
+              : 'Credits added.';
           if (msg) {
             setCheckoutToast({ text: msg, persistent: false });
             setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 4000);
           }
         } else if (outcome.outcome === OUTCOME.PROCESSING) {
-          const ref = (result.sessionId || '').slice(0, 12);
-          setCheckoutToast({
-            text: `Payment received, not yet confirmed. Reload later${ref ? ` (ref ${ref})` : ''}.`,
-            persistent: true,
-          });
+          setCheckoutToast({ text: notYetConfirmed(result.sessionId), persistent: true });
         } else {
-          setCheckoutToast({
-            text: 'This purchase could not be confirmed. If you were charged, send your Stripe receipt through Support.',
-            persistent: true,
-          });
+          setCheckoutToast({ text: UNCONFIRMED, persistent: true });
         }
       } else if (result.status === 'cancelled') {
         // Restore-on-cancel (F21): the buyer bailed out of Stripe. Their in-flight
