@@ -1,41 +1,57 @@
 Legal
 Terms of service
-The agreement between you and SettlementForge when you use the service.
+The agreement between you and SettlementForge when you use the service: what each owes the other.
 Last updated 2 August 2026. Version 2, a draft not yet reviewed by a lawyer.
 The service
-SettlementForge is a tool for game masters that generates tabletop-RPG settlements from a constraint-based simulation and, optionally, runs them forward as a living world. Settlements are simulated from constraints. An optional Narrative Layer uses language synthesis, and it grounds itself in the simulator output.
+SettlementForge is a tool for game masters. It forges settlements for tabletop role-playing games, each simulated from conditions such as its size and terrain.
+Two parts are optional. One is narration: AI writes it from what the simulator made. The other is the Realm, where time passes and your settlements change with it; it is under development.
 Your account
-You can generate settlements without an account. Saving them requires one, and so do some other features. When you register, you confirm your email address and may set recovery questions. You are responsible for keeping your login and recovery answers secure and for activity under your account. Tell us promptly if you believe your account has been accessed without your permission.
-Communications from SettlementForge
-We may place service communications in the Messages section of your account and send them to your account email when they concern security, policy changes, moderation, billing, or the operation of your account. These are not marketing messages. Product announcements always appear in Account Messages and are emailed only when you have explicitly opted in to Product updates; announcement email includes an unsubscribe path. We do not track opens of these emails.
-Acceptable use
-Please do not:
+You can forge settlements without an account. Saving them takes one, and so do some other features. When you create an account, you confirm your email address. You may set recovery questions later, in your account, in case you forget your password.
+You are responsible for keeping your sign-in details and recovery answers secure, and for what is done under your account. If you believe someone has got into it without your permission, tell us promptly.
+Messages from us
+We may write to you about security, changes of policy, moderation, billing or the running of your account. We may do so under “Messages” in your account and at its email address. These are not marketing messages.
+Product announcements always appear under “Messages” as well. They are emailed only if you have turned on “Product updates” yourself, and every such email has a link to unsubscribe.
+We do not track whether you open either kind of email. Emails about signing in are a third kind, and the Privacy policy says what they may record.
+What you make
+The settlements, campaigns and dossiers you make are yours to use at your table and in your own projects.
+On your Account page, under “Data and privacy”, you can export your saved work as one file, and import such a file within your plan’s limits. There you can also delete your saved work.
+What you share
+When you choose to share a settlement or a map to the Gallery, others can see the shared version. You also give us permission to display it within the service.
+What you share leaves out a settlement’s seed, the code it was forged from, and its private settings. The Guide says how you choose what else readers see.
+You can take a settlement down with “Stop sharing”, on its own page under “Community”, “Sharing”. A shared map or campaign is taken down on your Account page.
+What is not allowed
+You may not:
+Put anything in the Gallery that is illegal or hateful, or that you do not have the right to share.
 Use the service to break the law or infringe someone else’s rights.
-Attempt to scrape, overload, reverse-engineer, or bypass the service’s access controls or rate limits.
-Upload or publish content to the shared gallery that is illegal, hateful, or that you do not have the right to share.
+Attempt to scrape, overload, reverse-engineer or bypass the service’s access controls or rate limits.
 Resell or redistribute access to the service as your own.
-Your content
-The settlements, campaigns, and dossiers you create are yours to use at your table and in your own projects. When you choose to publish a settlement or map to the public gallery, you make that shared version visible to others and grant us permission to display it within the service. Shared surfaces show a sanitized, public projection: the generation seed and private configuration are not shown on them. You can unpublish gallery content from your account.
-From the Data and privacy section of your Account page you can export your saved work as one file, import such a file within your plan’s limits, and delete saved work. You can also ask there for your account to be deleted; the Privacy page sets out what that removes and what is kept.
-Subscriptions and purchases
-Paid plans, one-time purchases, and narrative credits are described on the Pricing page, which is the source of truth for what each option includes and costs. Payments are processed by Stripe. How cancellations and refunds work is set out in the Refunds and cancellation section below.
-Founder chairs
-There are 30 chairs in the Founders’ Hall, and there will never be more. A chair is given, never sold: it has no price and no checkout path, and it cannot be purchased at any price. Chairs are offered by invitation, to people who carried SettlementForge before it could carry itself; you can ask for one by letter in the Hall.
-A chair does not change hands. It cannot be bought, traded, inherited, or transferred. It is held by one person, permanently, and it does not move with a sale, an account, or an estate. A chair is a place in the credits, not property and not an investment, and we neither describe nor price it as one.
-A founder holds everything the Cartographer tier runs, for as long as SettlementForge runs. There is no renewal, no tier to climb back up, and nothing to keep paying for. The chair is an entitlement held by a person; it is not the same thing as your account, and your saved worlds, your narrative credits, and your personal data remain yours as set out above. If we ever need to change how chairs work, substantive changes bump the version stamped at the top of this page.
+Plans and purchases
+The Pricing page describes the paid plans, the one-time purchases and the credits that narration spends. For what each of them includes and costs, that page is the one that counts. Payments are processed by Stripe.
+If you turn on “Auto-reload” in your account, your saved card is charged for more credits whenever your balance falls below the amount you set, within your monthly cap, until you turn it off.
 Refunds and cancellation
-Narrative credits. The optional Narrative Layer spends credits per generation. If a narration fails, its credit is returned automatically. You are only charged for narrations you actually receive. Your first narration is free: the server grants it without spending a credit.
-The single dossier PDF. A single dossier is a one-time purchase of a settlement’s PDF. After purchase the PDF is delivered on the success page, and it stays yours to re-download for as long as that settlement is saved. If you delete the settlement, the download right for it is forfeited. If a purchase is charged but the PDF never delivers, contact support and we will make it right.
-Cartographer subscription. The Cartographer plan is billed monthly through Stripe. You can cancel at any time from your account. When you cancel, your access continues to the end of the billing period you have already paid for, and you are not charged again. We do not generally refund partial months, except where consumer law in your jurisdiction requires it.
-Founder Lifetime. There is nothing to refund: a Founder chair is given and is not for sale (see Founder chairs above). If you believe you were charged for one, contact support with your Stripe receipt and we will review it.
-How to request a refund. Reaching us:
-Contact support from the email associated with your account.
-Include your Stripe receipt or the reference shown on the checkout confirmation.
-Tell us what happened. Charges for something you never received, such as an undelivered PDF or a failed narration that did not auto-refund, are corrected.
-Billing or refund question? Reach us at our support inbox.
-Availability and changes
-SettlementForge is an independently run project provided on a best-effort basis. We may add, change, or remove features, and we may update these terms as the product evolves. Substantive changes bump the version stamped at the top of this page. Continued use after a change means you accept the updated terms.
-Disclaimer and liability
-The service is provided as is, without warranties of any kind. To the extent permitted by law, SettlementForge is not liable for indirect or consequential losses arising from your use of the service. Nothing here limits rights you have under mandatory consumer law in your jurisdiction.
-Contact
-Questions about these terms? Reach us at our support inbox.
+If you are charged for something you never received, we correct the charge. To ask about billing, or for a refund, email Support. For a refund, write from your account’s email address, include your Stripe receipt or the reference shown on the checkout confirmation, and tell us what happened.
+When a payment is refunded, or your bank takes it back, the credits that came with it go back too. If you have already spent them, they come out of the next credits you get.
+Cancelling your plan
+The Cartographer plan is billed monthly, and you can cancel it at any time from your account, under “Subscription”. Your access then continues to the end of the billing period you have already paid for, and you are not charged again. We do not generally refund part of a month, except where consumer law in your jurisdiction requires it.
+The Privacy policy says what becomes of your saved work after that.
+Narration
+Your first narration is free; each one after it spends credits, and you are only charged for narrations you actually receive. If a narration fails, its credit is returned automatically, and you keep any text that had already arrived.
+There are two exceptions. The credit is spent if you leave the page while it runs, or if the narration reached its end with at least half of it written. If a credit that should come back does not, write to Support and we will correct the charge.
+Dossier PDF
+One settlement’s dossier as a PDF is a one-time purchase. After payment you download it from the page you return to. If you are charged and the PDF never arrives, write to Support and we will make it right.
+The PDF stays yours to download again for as long as that settlement is saved. If you delete the settlement, your right to download its PDF goes with it.
+Founder chairs
+A founder holds a chair in the Founders’ Hall, and has all the Cartographer plan’s features for as long as SettlementForge runs. The plan’s monthly credits do not come with a chair. There is no renewal, no plan that can lapse, and nothing to keep paying for.
+There are 30 chairs, and there will never be more. They are offered by invitation, to people who carried SettlementForge before it could carry itself. You can ask for one by letter in the Hall.
+A chair is given, never sold. It has no price and no checkout, so there is nothing to refund. If you believe you were charged for one, send Support your Stripe receipt and we will review it.
+A chair is held by one person, permanently. It cannot be bought, traded, inherited or transferred, and it does not move with a sale, an account or an estate.
+Each chair is a place in the Founders’ credits, the roll of their names. It is not property and not an investment, and we neither describe nor price it as one.
+A chair is an entitlement held by a person, and not the same thing as your account. Your saved work, your narration credits and your personal data remain yours, as set out in these terms.
+What may change
+We may add, change or remove features, and we may update these terms as the service changes. A change of substance, to how chairs work or to anything else here, raises the version number at the top of this page. If you go on using the service after a change, you accept the updated terms.
+Our liability and your rights
+SettlementForge is an independently run project, provided on a best-effort basis. The service is provided as is, without warranties of any kind.
+As far as the law allows, SettlementForge is not liable for indirect or consequential losses arising from your use of the service. Nothing here limits the rights you have under mandatory consumer law in your jurisdiction.
+Questions and leaving
+If you have a question about these terms, email Support.
+If you want to leave, ask on your Account page, under “Data and privacy”, for your account to be deleted. The Privacy policy says what that removes and what is kept.
