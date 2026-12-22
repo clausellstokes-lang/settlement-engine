@@ -93,6 +93,8 @@ export const ADDED_PERSON_PREFIX = 'npc_added_';
 export const COUNTERS_KEY = 'townEditCounters';
 /** How many times a drawn name another person carries is drawn again before the change is refused. */
 const NAME_TRIES = 8;
+/** How often a card with a secret takes a way of dealing that the secret gives (`narrativeGenerator.js :: buildPoliticalNarrative`, as it rolls). */
+const SECRET_SHOWS = 0.4;
 
 /** The root of an added person's own streams: the town's seed, forked 'town-edit', 'person' and the new id. @param {unknown} seed @param {string} id */
 const personStream = (seed, id) => createPRNG(String(seed)).fork('town-edit').fork('person').fork(id);
@@ -237,7 +239,7 @@ export function addDrawnPerson(settlement, change) {
       const summary = { ...genSettSummary(settlement), facts: () => factsOf(settlement) };
       const crimeLevel = generateCrimeLevel(c, people.length, summary, [...people, c], /** @type {null} */ (/** @type {unknown} */ (new Set(heldSecrets)))); // the writer's `held` is typed by its default (null); it reads a Set
       const secret = crimeLevel || c.secret;
-      if (secret && random01(0.4)) {
+      if (secret && random01(SECRET_SHOWS)) {
         const heldLines = new Set(people.map((p) => text(rec(p.presentation).behaviour)).filter(Boolean));
         const stressVariant = getStressHistory(secret, /** @type {null} */ (/** @type {unknown} */ (heldLines)));
         if (stressVariant) c.presentation = stressVariant;

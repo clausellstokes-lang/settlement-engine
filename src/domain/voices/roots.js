@@ -51,6 +51,8 @@ export const ROOTS_TUNING = Object.freeze({
   oldOfStayed: 0.5,
   /** a bearer of a noble power: the share that is of old family where the town is old enough */
   oldOfNoble: 0.85,
+  /** however many the size and the route give, no more than this share of the families came */
+  cameAtMost: 0.9,
   /** of the families that came, the weights of why (posted only where a member holds a power that posts) */
   why: Object.freeze({ work: 0.35, 'fresh-start': 0.25, 'after-someone': 0.15, posted: 0.15, trouble: 0.1 }),
 });
@@ -141,7 +143,7 @@ function composeRoots(s) {
   const how = water === 'maritime' ? 'sea' : water === 'river' ? 'river' : 'road';
   const age = Number(s.history?.age);
   const townYears = Number.isFinite(age) && age > 0 ? Math.floor(age) : null;
-  const cameShare = Math.min(0.9, (Object.hasOwn(T.cameByTier, tier) ? T.cameByTier[/** @type {keyof typeof T.cameByTier} */ (tier)] : 0.4)
+  const cameShare = Math.min(T.cameAtMost, (Object.hasOwn(T.cameByTier, tier) ? T.cameByTier[/** @type {keyof typeof T.cameByTier} */ (tier)] : T.cameByTier.town)
     * (Object.hasOwn(T.routeFactor, route) ? T.routeFactor[/** @type {keyof typeof T.routeFactor} */ (route)] : 1));
   const kinds = new Map(((Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : [])).map((/** @type {any} */ f) => [str(f?.faction) || str(f?.name), str(f?.category).toLowerCase()]));
   const order = powerOrderOf(s);

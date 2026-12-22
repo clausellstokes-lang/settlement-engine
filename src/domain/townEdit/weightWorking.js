@@ -83,6 +83,9 @@ export function conditionsOf(town) {
   };
 }
 
+/** What a plague and an occupation leave of a house that depends on trade (`townWeight.js :: WEIGHT_SETTINGS` reads them here). */
+export const STATE_FACTORS = Object.freeze({ plague: 0.5, occupied: 0.5 });
+
 /**
  * @typedef {Object} WorkingSettings
  * @property {number} poorRoadFactor
@@ -117,8 +120,8 @@ export function workingOf(name, at, settings) {
   const held = [];
   if (at.siege) held.push([settings.siegeFactor ?? 0, 'siege']);
   if (at.roadPoor) held.push([settings.poorRoadFactor, 'road-poor']);
-  if (at.plague) held.push([settings.plagueFactor ?? 0.5, 'plague']);
-  if (at.occupied) held.push([settings.occupiedFactor ?? 0.5, 'occupied']);
+  if (at.plague) held.push([settings.plagueFactor ?? STATE_FACTORS.plague, 'plague']);
+  if (at.occupied) held.push([settings.occupiedFactor ?? STATE_FACTORS.occupied, 'occupied']);
   if (!held.length) return { working: 1, reason: `${depends}-trade-open` };
   const [working, state] = held.reduce((low, h) => (h[0] < low[0] ? h : low));
   return { working, reason: `${depends}-${state}` };

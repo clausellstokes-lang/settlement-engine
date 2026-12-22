@@ -37,6 +37,9 @@ import { detPow } from '../../kernel/detPow.js';
 import { weighedRecord } from '../../domain/seat/governmentRecord.js'; // GOVERNMENT ONE 11
 import { SMUGGLING_TUNING } from '../../data/criminalPowerTuning.js';
 
+/** A row lifted to the floor is laid this much above it, so that the rounding does not take it under again. */
+const ABOVE_FLOOR = 1.02;
+
 /** THE ONE TABLE OF SETTINGS, each the owner's to change by a word (the chair's ruling of 16:04 UTC, point 1). */
 export const INCOME_SHARE_SETTINGS = Object.freeze({
   /** a house below the town by k sizes counts `belowStep` to the k */
@@ -258,7 +261,7 @@ export function reckonIncomeShares(town, given = {}) {
     for (const x of reckoned) {
       const share = (x.w / tot) * H;
       const cap = Math.max(s.ceiling, x.full);
-      if (share < s.floor) { x.w = (s.floor / H) * tot * 1.02; changed = true; }
+      if (share < s.floor) { x.w = (s.floor / H) * tot * ABOVE_FLOOR; changed = true; }
       else if (x.full < s.nearlyOnly && share > cap + 1e-9) { x.w = (cap / H) * tot; changed = true; }
     }
     if (!changed) break;

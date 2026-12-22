@@ -29,7 +29,7 @@ import { institutionLadderEvicts } from '../../data/institutionLadders.js';
 import { factionArchetype } from '../factionArchetypes.js';
 import { PROSPERITY_LABELS } from '../prosperityRank.js';
 import { sizesFromTown } from './weightSizes.js';
-import { conditionsOf, workingOf } from './weightWorking.js';
+import { STATE_FACTORS, conditionsOf, workingOf } from './weightWorking.js';
 import { INCOME_LINE_HOUSES } from './weightIncomeLines.js';
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
 
@@ -58,8 +58,8 @@ export const WEIGHT_SETTINGS = Object.freeze({
   ceiling: 150,
   poorRoadFactor: 0.5,
   siegeFactor: 0,
-  plagueFactor: 0.5,
-  occupiedFactor: 0.5,
+  plagueFactor: STATE_FACTORS.plague,
+  occupiedFactor: STATE_FACTORS.occupied,
   passersNeedRoad: true,
   lackingKind: 'own',
   politicalWeight: true,

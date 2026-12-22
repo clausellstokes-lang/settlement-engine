@@ -518,6 +518,58 @@
         "OFFICE_SCALE"
       ],
       "note": "STRUCTURAL, indexed not a dial. OFFICE_SCALE, what the office is weighed at while the crisis is reckoned, so that its factor reads to the thousandth. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/seat/wayOfRuling.js",
+      "exports": [
+        "MAKEUP_BOUNDS",
+        "PAST_FADES",
+        "WOMAN_RULES"
+      ],
+      "note": "MAKEUP_BOUNDS, the bounds of the powers' makeup: far ahead, near equal, many small; whyThisGovernment.js reads the same three; PAST_FADES, how much of a leaning of the past is left after a hundred years, and after two hundred and fifty; WOMAN_RULES, of two forms of one box, how often the ruler is a woman. Unsuffixed, so the _TUNING glob cannot see them. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:41 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/townEdit/addPerson.js",
+      "exports": [
+        "SECRET_SHOWS"
+      ],
+      "note": "SECRET_SHOWS, how often a card with a secret takes a way of dealing that the secret gives, mirrored from the forge. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:41 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/townEdit/weightWorking.js",
+      "exports": [
+        "STATE_FACTORS"
+      ],
+      "note": "STATE_FACTORS, what a plague and an occupation leave of a house that depends on trade; WEIGHT_SETTINGS reads them here. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:41 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/dossier/powerSupport.js",
+      "exports": [
+        "OFFICE_SHARE"
+      ],
+      "note": "OFFICE_SHARE, the share of its backing that a house of every trade owes whoever governs. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:41 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/generators/economy/incomeShares.js",
+      "exports": [
+        "ABOVE_FLOOR"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. ABOVE_FLOOR, a row lifted to the floor is laid this much above it, so that the rounding does not take it under again. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:41 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/generators/people/nameMaker.js",
+      "exports": [
+        "ELDER_HONOUR",
+        "CONSORT_CLAN",
+        "WOMAN_OFFERED"
+      ],
+      "note": "ELDER_HONOUR, of an elder or a headman of the country, how often the name of honour stands; CONSORT_CLAN, of a noble woman, how often her clan is a consort clan; WOMAN_OFFERED, of the names offered for a person with no sex on the card, how often a woman's. Unsuffixed, so the _TUNING glob cannot see them. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:41 UTC; no value changed."
     }
   ],
   "moduleSide": [
@@ -627,10 +679,11 @@
         "why.fresh-start": "probability",
         "why.after-someone": "probability",
         "why.posted": "probability",
-        "why.trouble": "probability"
+        "why.trouble": "probability",
+        "cameAtMost": "share"
       },
       "band": null,
-      "note": "PEOPLE VOICES 1, unit 1 (commit e2bdda29d, 2026-12-13: \"the measure; a person's roots by way (A)\"; the owner's words of 2026-12-13, ruled N-95 point 2 and N-96 point 2): a person's roots, drawn at view time (nothing stored, no birth moved). The table's own stated purpose: \"THE MIX'S TUNING, the owner's to sign: the share of FAMILIES that came, by tier, and the route's factor on it\": cameByTier, the share of families that came, by tier; routeFactor, the route's factor on it; oldOfStayed, of the families that did not come, the share of old families where the town is old enough; oldOfNoble, of a bearer of a noble power, the share of old family; why, of the families that came, the weights of why. Banked by CURES AFTER 8 (L43, the chair's word of 22:09 UTC on 2026-12-18), no value changed; registered DRAFT, signed by none, the owner's to sign."
+      "note": "PEOPLE VOICES 1, unit 1 (commit e2bdda29d, 2026-12-13: \"the measure; a person's roots by way (A)\"; the owner's words of 2026-12-13, ruled N-95 point 2 and N-96 point 2): a person's roots, drawn at view time (nothing stored, no birth moved). The table's own stated purpose: \"THE MIX'S TUNING, the owner's to sign: the share of FAMILIES that came, by tier, and the route's factor on it\": cameByTier, the share of families that came, by tier; routeFactor, the route's factor on it; oldOfStayed, of the families that did not come, the share of old families where the town is old enough; oldOfNoble, of a bearer of a noble power, the share of old family; why, of the families that came, the weights of why. Banked by CURES AFTER 8 (L43, the chair's word of 22:09 UTC on 2026-12-18), no value changed; registered DRAFT, signed by none, the owner's to sign. cameAtMost (0.9, a bound that stood bare in the drawing, named by DIAL 1 on 2026-12-22, no value changed): however many the size and the route give, no more than this share of the families came."
     },
     "src/data/informationBrokerageTuning.js#INFORMATION_BROKERAGE_TUNING": {
       "role": null,
@@ -4051,6 +4104,110 @@
       },
       "band": null,
       "note": "A cornered market (SIEGE 1; the owner's word of 02:36 UTC on 2026-12-22): what a smuggling house counts under a siege, and on a road cut off. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/seat/wayOfRuling.js#MAKEUP_BOUNDS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "farAhead": "share",
+        "nearEqual": "share",
+        "manySmall": "share"
+      },
+      "band": null,
+      "note": "The bounds of the powers' makeup: far ahead, near equal, many small; whyThisGovernment.js reads the same three. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:41 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/seat/wayOfRuling.js#PAST_FADES": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "long": "multiplier",
+        "longer": "multiplier"
+      },
+      "band": null,
+      "note": "How much of a leaning of the past is left after a hundred years, and after two hundred and fifty. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:41 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/seat/wayOfRuling.js#WOMAN_RULES": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "probability"
+      },
+      "band": null,
+      "note": "Of two forms of one box, how often the ruler is a woman. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:41 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/townEdit/addPerson.js#SECRET_SHOWS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "probability"
+      },
+      "band": null,
+      "note": "How often a card with a secret takes a way of dealing that the secret gives, mirrored from the forge. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:41 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/townEdit/weightWorking.js#STATE_FACTORS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "plague": "multiplier",
+        "occupied": "multiplier"
+      },
+      "band": null,
+      "note": "What a plague and an occupation leave of a house that depends on trade; WEIGHT_SETTINGS reads them here. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:41 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/dossier/powerSupport.js#OFFICE_SHARE": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "share"
+      },
+      "band": null,
+      "note": "The share of its backing that a house of every trade owes whoever governs. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:41 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/generators/economy/incomeShares.js#ABOVE_FLOOR": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "multiplier"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. A row lifted to the floor is laid this much above it, so that the rounding does not take it under again. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:41 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/generators/people/nameMaker.js#ELDER_HONOUR": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "probability"
+      },
+      "band": null,
+      "note": "Of an elder or a headman of the country, how often the name of honour stands. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:41 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/generators/people/nameMaker.js#CONSORT_CLAN": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "probability"
+      },
+      "band": null,
+      "note": "Of a noble woman, how often her clan is a consort clan. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:41 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/generators/people/nameMaker.js#WOMAN_OFFERED": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "probability"
+      },
+      "band": null,
+      "note": "Of the names offered for a person with no sex on the card, how often a woman's. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:41 UTC on the tuning), no value changed, signed by none, the owner's to sign."
     }
   },
   "roles": {

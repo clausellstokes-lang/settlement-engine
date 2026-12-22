@@ -48,6 +48,13 @@ function mixed(text) {
   h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
   return h >>> 0;
 }
+/** Of an elder or a headman of the country, how often the name of honour stands (four in ten). */
+const ELDER_HONOUR = 0.4;
+/** Of a noble woman, how often her clan is a consort clan and not her house's own (half). */
+const CONSORT_CLAN = 0.5;
+/** Of the names offered for a person with no sex on the card, how often a woman's. */
+const WOMAN_OFFERED = 0.5;
+
 /** THE BIRTH A SEAT IS KEYED BY (N-43, find 2): the record's seed as text, or null where none is handed. @param {unknown} birth */
 const birthKey = (birth) => (birth == null || birth === '' ? null : String(birth));
 /** @template T @param {ReadonlyArray<T>} list @param {number} at @returns {T} */
@@ -620,7 +627,7 @@ function arabicName(row, input, standing, tier, rows) {
   // THE NAME OF HONOUR: four in ten of an elder or headman; else the table's share, doubled for a woman (N-20 point 3 (c)), however
   // the forms a card may not bear moved; the rest in proportion
   const total = Object.values(weights).reduce((a, b) => a + b, 0);
-  const kunya = /\b(elder|eldest|headman)\b/.test(title) && standing === 'country' ? 0.4 : (female ? 2 : 1) * ((weightsOf(row, standing, tier).kunya || 0) / table);
+  const kunya = /\b(elder|eldest|headman)\b/.test(title) && standing === 'country' ? ELDER_HONOUR : (female ? 2 : 1) * ((weightsOf(row, standing, tier).kunya || 0) / table);
   if (weights.kunya) { for (const k of Object.keys(weights)) weights[k] *= (1 - kunya) / (1 - weights.kunya / total); weights.kunya = total * kunya; }
   const entries = Object.entries(weights).filter(([, v]) => v > 0);
   const sum = entries.reduce((a, [, v]) => a + v, 0);
@@ -719,7 +726,7 @@ function steppeName(row, input, standing, tier, rows) {
     else if (form === 'sovereign') name = `${given} ${p.goldenKin}`;
     else {
       // the noble woman: half her house's great clan, half a consort clan of her own (N-20 point 4 (d))
-      const consort = female && standing === 'noble' && at('consort') < 0.5 ? p.consortClans.filter((/** @type {string} */ c) => c !== house) : [];
+      const consort = female && standing === 'noble' && at('consort') < CONSORT_CLAN ? p.consortClans.filter((/** @type {string} */ c) => c !== house) : [];
       name = `${given} of the ${consort.length ? pick(consort, 'consort') : house}`;
     }
     if (p.refused.includes(name)) continue;
@@ -966,7 +973,7 @@ export function nameIsOffered(name, person, rows = NAME_FORM_ROWS) {
 export function drawOfferedName(person, key, rows = NAME_FORM_ROWS) {
   const salt = `${birthKey(person.birth) ?? ''}|${key}`;
   const at = (/** @type {string} */ label) => mixed(`${label}|${salt}`) / 4294967296;
-  const sex = person.gender === 'female' ? 'female' : person.gender ? 'male' : at('sex') < 0.5 ? 'female' : 'male';
+  const sex = person.gender === 'female' ? 'female' : person.gender ? 'male' : at('sex') < WOMAN_OFFERED ? 'female' : 'male';
   const { drawn } = person;
   if (!drawn[sex].length || (!drawn.seconds.length && !rows[person.culture])) return null; // a culture whose names hold no second list (the African-inspired) is named by its row
   const value = at('second');

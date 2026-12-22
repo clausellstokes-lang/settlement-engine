@@ -59,7 +59,7 @@ export function namedAs(settlement, card) {
   const culture = String(rec(settlement.config).culture || 'germanic');
   const usable = Object.keys(data).filter((k) => Array.isArray(data[k].maleNames) && Array.isArray(data[k].femaleNames) && Array.isArray(data[k].surnames));
   const cultures = culture === 'mixed' ? usable : [data[culture] ? culture : 'germanic'];
-  const share = SURNAME_SHARE[String(settlement.tier)] || 0.6;
+  const share = SURNAME_SHARE[String(settlement.tier)] || SURNAME_SHARE.town;
   const house = rec(card.institution); // the title the person was born under and the house or the power they stand for, as the card stores them
   return cultures.map((c) => {
     const d = data[c];

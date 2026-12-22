@@ -17,7 +17,7 @@
 import { SUPPLY_GOODS } from '../../data/supplyGoods.js';
 import { GOOD_BUCKETS } from '../../data/goodBuckets.js';
 import { goodsOfListName, TRAILING_MARKS } from './listNameGoods.js';
-import { normalizeGood } from '../region/goodsCatalog.js';
+import { goodCriticality, normalizeGood } from '../region/goodsCatalog.js';
 
 /** @typedef {import('../region/goodsCatalog.js').GoodInput} GoodInput */
 /** @typedef {NonNullable<ReturnType<typeof normalizeGood>>} EntryGood */
@@ -32,7 +32,8 @@ function ownGoodOfKey(k) {
   const bucket = Object.prototype.hasOwnProperty.call(GOOD_BUCKETS, k) ? GOOD_BUCKETS[/** @type {keyof typeof GOOD_BUCKETS} */ (k)].bucket : 'other';
   return /** @type {EntryGood} */ (/** @type {unknown} */ ({
     id: `${OWN_GOOD_ID_PREFIX}${k}`, label: good.name, sourceLabel: good.name, kind: bucket === 'service' ? 'service' : 'good',
-    category: bucket, criticality: 0.35, aliases: [],
+    category: bucket, criticality: goodCriticality(null), // as the catalogue reads a good it does not know
+    aliases: [],
   }));
 }
 
