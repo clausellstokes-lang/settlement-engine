@@ -90,7 +90,7 @@ Lane `lane/accents-2026-12-22`, cut from `65a2563e34`. The towns for the owner: 
 - tests/generators/people: councilSeatsOfTheKind 3, handlerPoolAdmits 2, oneWordNameTaken 1, representatives 1, seatHolderCard 2.
 - tests/generators/power: bar2PeoplePowers 4.
 - tests/lint: finalLinesPrintGate.walker 1, institutionLabelSeam.census 1, lucideTotality 1, negativeAssertionAnchor.walker 3,
-  observedShapeReaders.walker 6, presumedThings.walker 4, proseNumerics 3, seedLoopTotality.walker 2, slugifyIdiomBaseline 1.
+  observedShapeReaders.walker 6, poolDominance.walker 2 (pools of lines), presumedThings.walker 4, proseNumerics 3, seedLoopTotality.walker 2, slugifyIdiomBaseline 1.
 - tests/pdf: restoredSubsections 1.
 - tests/store: personRenameAiCopy 3, personRenameAiCopyBar 2, personRenameAiCopyHomes 24, personRenameAiCopyServerBar 2,
   personRenameGrid 4, personRenameGuard 5, personRenameGuardWide 25, personRenameHeldForms 20, townRenameReachesCampaign 2.
