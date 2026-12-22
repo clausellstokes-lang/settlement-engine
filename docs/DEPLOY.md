@@ -489,9 +489,18 @@ drift from config. It bootstraps the deletion/refund workers and their shared
 secrets before `db push`, waits for both routes to answer their non-mutating
 method probe, activates and verifies both migration-seeded dispatcher rows
 immediately afterward, then readiness-probes the migration-181 lease RPC before
-creating or deploying the Stripe webhook. To deploy by hand, preserve that ordering
-and mirror what the script derives — the sixteen self-authenticating functions get
-`--no-verify-jwt`, the seventeen authenticated ones get no flag:
+creating or deploying the Stripe webhook.
+
+**On the project that already runs the site, answer 3 at its second question.** That
+deploys the functions and leaves the prices, the payment endpoint and the secrets as
+they are. Answer 2 makes new prices (the amounts of `src/config/pricing.js`), a new
+payment endpoint and the payment secrets: for a project set up from nothing, and once
+on the day purchases open, with the live payment key. A secret left blank there stays
+as it is set; the older endpoint is then taken away by hand.
+
+To deploy by hand, preserve that ordering
+and mirror what the script derives — the eighteen self-authenticating functions get
+`--no-verify-jwt`, the sixteen authenticated ones get no flag:
 
 ```bash
 # verify_jwt = false (self-authenticating — signature, shared secret, or anon path):

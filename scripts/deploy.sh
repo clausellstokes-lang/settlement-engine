@@ -250,9 +250,11 @@ supabase_cli projects list 2>/dev/null || warn "Could not list projects"
 echo ""
 echo "  Options:"
 echo "    1) Create a new project"
-echo "    2) Link to an existing project"
+echo "    2) Set up an existing project, or open its purchases: new prices and payment endpoint"
+echo "    3) Update the project that runs the site: its prices, payment endpoint and secrets stay"
 echo ""
-read -rp "  Choice [1/2]: " PROJ_CHOICE
+read -rp "  Choice [1/2/3]: " PROJ_CHOICE
+[[ "$PROJ_CHOICE" =~ ^[123]$ ]] || fail "Answer 1, 2 or 3"
 
 if [[ "$PROJ_CHOICE" == "1" ]]; then
   read -rp "  Project name [settlementforge]: " PROJ_NAME
@@ -325,13 +327,16 @@ ok "API keys retrieved"
 # database rows in the same run. Existing secrets are reused on a re-deploy.
 
 info "Step 4: Bootstrapping durable external-work workers..."
-echo ""
-echo "  Get your Stripe secret key from:"
-echo "  https://dashboard.stripe.com/apikeys"
-echo ""
-read -rsp "  Stripe secret key (sk_...): " STRIPE_SK
-echo ""
-[[ -z "$STRIPE_SK" ]] && fail "Stripe key required"
+STRIPE_SK=""
+if [[ "$PROJ_CHOICE" != "3" ]]; then
+  echo ""
+  echo "  Get your Stripe secret key from:"
+  echo "  https://dashboard.stripe.com/apikeys"
+  echo ""
+  read -rsp "  Stripe secret key (sk_...): " STRIPE_SK
+  echo ""
+  [[ -z "$STRIPE_SK" ]] && fail "Stripe key required"
+fi
 
 if ! EXISTING_ACCOUNT_DELETION_SECRET="$(
   read_dispatcher_secret "account_deletion_cron"
@@ -348,11 +353,14 @@ PAYMENT_REFUND_CRON_SECRET="${PAYMENT_REFUND_CRON_SECRET:-$EXISTING_PAYMENT_REFU
 ACCOUNT_DELETION_CRON_SECRET="${ACCOUNT_DELETION_CRON_SECRET:-$(openssl rand -hex 32)}"
 PAYMENT_REFUND_CRON_SECRET="${PAYMENT_REFUND_CRON_SECRET:-$(openssl rand -hex 32)}"
 
-supabase_cli secrets set \
-  --project-ref "$PROJECT_REF" \
-  STRIPE_SECRET_KEY="$STRIPE_SK" \
-  ACCOUNT_DELETION_CRON_SECRET="$ACCOUNT_DELETION_CRON_SECRET" \
+WORKER_SECRETS=(
+  ACCOUNT_DELETION_CRON_SECRET="$ACCOUNT_DELETION_CRON_SECRET"
   PAYMENT_REFUND_CRON_SECRET="$PAYMENT_REFUND_CRON_SECRET"
+)
+if [[ -n "$STRIPE_SK" ]]; then
+  WORKER_SECRETS+=(STRIPE_SECRET_KEY="$STRIPE_SK")
+fi
+supabase_cli secrets set --project-ref "$PROJECT_REF" "${WORKER_SECRETS[@]}"
 ok "Durable-worker secrets configured"
 
 deploy_function "account-deletion-worker"
@@ -407,43 +415,45 @@ for fn_dir in "$PROJECT_DIR"/supabase/functions/*/; do
   deploy_function "$fn"
 done
 
+# A PROJECT THAT ALREADY RUNS THE SITE ENDS HERE (choice 3). Steps 8 to 11 would lay new prices, a
+# second payment endpoint and new secrets over the ones in use; its own stay as they are. Only the
+# payment function is left, last as below.
+if [[ "$PROJ_CHOICE" == "3" ]]; then
+  deploy_function "stripe-webhook"
+  echo ""
+  ok "Deployment complete. Prices, payment endpoint and secrets were left as they were."
+  exit 0
+fi
+
 # ── Step 8: Stripe setup ───────────────────────────────────────────────────
 
 info "Step 8: Stripe product and price setup"
 
-# Create products and prices via Stripe API
+# Create products and prices via Stripe API. The amounts are the ones the site shows
+# (src/config/pricing.js); tests/docs/deployRunbookFreshness.test.js holds the two equal.
 info "Creating Stripe products..."
+create_price() {
+  local product="$1" name="$2" cents="$3"
+  shift 3
+  curl -s https://api.stripe.com/v1/prices \
+    -u "$STRIPE_SK:" \
+    -d "unit_amount=$cents" \
+    -d "currency=usd" \
+    -d "product_data[name]=$name" \
+    -d "product_data[metadata][product]=$product" "$@" \
+    | grep -o '"id": *"price_[^"]*"' | head -1 | cut -d'"' -f4
+}
 
-# 10 Credits Pack
-CREDITS_10=$(curl -s https://api.stripe.com/v1/prices \
-  -u "$STRIPE_SK:" \
-  -d "unit_amount=299" \
-  -d "currency=usd" \
-  -d "product_data[name]=10 Narrative Credits" \
-  -d "product_data[metadata][product]=credits_10" \
-  | grep -o '"id": *"price_[^"]*"' | head -1 | cut -d'"' -f4)
-ok "10-credit pack: $CREDITS_10"
-
-# 50 Credits Pack
-CREDITS_50=$(curl -s https://api.stripe.com/v1/prices \
-  -u "$STRIPE_SK:" \
-  -d "unit_amount=999" \
-  -d "currency=usd" \
-  -d "product_data[name]=50 Narrative Credits" \
-  -d "product_data[metadata][product]=credits_50" \
-  | grep -o '"id": *"price_[^"]*"' | head -1 | cut -d'"' -f4)
-ok "50-credit pack: $CREDITS_50"
-
-# Premium Subscription
-PREMIUM=$(curl -s https://api.stripe.com/v1/prices \
-  -u "$STRIPE_SK:" \
-  -d "unit_amount=499" \
-  -d "currency=usd" \
-  -d "recurring[interval]=month" \
-  -d "product_data[name]=SettlementForge Premium" \
-  -d "product_data[metadata][product]=premium" \
-  | grep -o '"id": *"price_[^"]*"' | head -1 | cut -d'"' -f4)
-ok "Premium subscription: $PREMIUM"
+CREDITS_25=$(create_price credits_25 "25 Narrative Credits" 499)
+ok "25-credit pack: $CREDITS_25"
+CREDITS_60=$(create_price credits_60 "60 Narrative Credits" 999)
+ok "60-credit pack: $CREDITS_60"
+CREDITS_150=$(create_price credits_150 "150 Narrative Credits" 1999)
+ok "150-credit pack: $CREDITS_150"
+SINGLE_DOSSIER=$(create_price single_dossier "Single dossier" 299)
+ok "Single dossier: $SINGLE_DOSSIER"
+PREMIUM=$(create_price premium "SettlementForge Cartographer" 599 -d "recurring[interval]=month")
+ok "Cartographer subscription: $PREMIUM"
 
 # ── Step 9: Create Stripe webhook ──────────────────────────────────────────
 
@@ -496,7 +506,12 @@ fi
 
 info "Step 10: Setting remaining edge function secrets..."
 
-read -rsp "  Anthropic API key (sk-ant-...): " ANTHROPIC_KEY
+# A secret left blank stays as it is set: this step also runs on the project that runs the site,
+# on the day its purchases open.
+SET_SECRETS="$(supabase_cli secrets list --project-ref "$PROJECT_REF" 2>/dev/null || echo "")"
+is_set() { [[ "$SET_SECRETS" == *"$1"* ]]; }
+
+read -rsp "  Anthropic API key (sk-ant-...) [blank keeps the one that is set]: " ANTHROPIC_KEY
 echo ""
 
 # Determine client URL
@@ -513,11 +528,18 @@ read -rp "  Resend from-address (RESEND_FROM_EMAIL) [skip]: " RESEND_FROM
 supabase_cli secrets set \
   --project-ref "$PROJECT_REF" \
   STRIPE_WEBHOOK_SECRET="$WEBHOOK_SECRET" \
-  STRIPE_PRICE_CREDITS_10="$CREDITS_10" \
-  STRIPE_PRICE_CREDITS_50="$CREDITS_50" \
+  STRIPE_PRICE_CREDITS_25="$CREDITS_25" \
+  STRIPE_PRICE_CREDITS_60="$CREDITS_60" \
+  STRIPE_PRICE_CREDITS_150="$CREDITS_150" \
+  STRIPE_PRICE_SINGLE_DOSSIER="$SINGLE_DOSSIER" \
   STRIPE_PRICE_PREMIUM="$PREMIUM" \
-  ANTHROPIC_API_KEY="$ANTHROPIC_KEY" \
   CLIENT_URL="$CLIENT_URL"
+
+if [ -n "$ANTHROPIC_KEY" ]; then
+  supabase_cli secrets set --project-ref "$PROJECT_REF" ANTHROPIC_API_KEY="$ANTHROPIC_KEY"
+elif ! is_set ANTHROPIC_API_KEY; then
+  warn "No Anthropic API key is set: narrations stay off until ANTHROPIC_API_KEY is"
+fi
 
 if [ -n "$RESEND_KEY" ]; then
   supabase_cli secrets set --project-ref "$PROJECT_REF" \
@@ -527,14 +549,18 @@ fi
 
 # Analytics intelligence layer secrets. ANALYTICS_HASH_PEPPER peppers the device-
 # token hash so a DB dump alone can't correlate tokens to actors; EXPORT_SHARED_
-# SECRET gates the analytics-export function. Auto-generate strong random values
-# when not supplied.
-read -rp "  Analytics device-hash pepper (ANALYTICS_HASH_PEPPER) [auto-generate]: " ANALYTICS_PEPPER
-ANALYTICS_PEPPER="${ANALYTICS_PEPPER:-$(openssl rand -hex 32)}"
-read -rp "  Research export secret (EXPORT_SHARED_SECRET) [auto-generate]: " EXPORT_SECRET
-EXPORT_SECRET="${EXPORT_SECRET:-$(openssl rand -hex 32)}"
-supabase_cli secrets set --project-ref "$PROJECT_REF" \
-  ANALYTICS_HASH_PEPPER="$ANALYTICS_PEPPER" EXPORT_SHARED_SECRET="$EXPORT_SECRET"
+# SECRET gates the analytics-export function. A strong random value is made where none is given and
+# none is set.
+read -rp "  Analytics device-hash pepper (ANALYTICS_HASH_PEPPER) [blank keeps or makes one]: " ANALYTICS_PEPPER
+read -rp "  Research export secret (EXPORT_SHARED_SECRET) [blank keeps or makes one]: " EXPORT_SECRET
+if [[ -n "$ANALYTICS_PEPPER" ]] || ! is_set ANALYTICS_HASH_PEPPER; then
+  supabase_cli secrets set --project-ref "$PROJECT_REF" \
+    ANALYTICS_HASH_PEPPER="${ANALYTICS_PEPPER:-$(openssl rand -hex 32)}"
+fi
+if [[ -n "$EXPORT_SECRET" ]] || ! is_set EXPORT_SHARED_SECRET; then
+  supabase_cli secrets set --project-ref "$PROJECT_REF" \
+    EXPORT_SHARED_SECRET="${EXPORT_SECRET:-$(openssl rand -hex 32)}"
+fi
 ok "Analytics secrets configured (pepper + export secret)"
 
 # OPTIONAL: also add the owner-override email (fail-closed when unset):
@@ -572,7 +598,7 @@ echo ""
 echo "  Supabase URL:    $SUPABASE_URL"
 echo "  Project ref:     $PROJECT_REF"
 echo "  Edge functions:  all in supabase/functions/ (JWT posture from config.toml)"
-echo "  Stripe products: 3 created"
+echo "  Stripe products: 5 created"
 echo "  Webhook:         $WEBHOOK_URL"
 echo ""
 echo "  Next steps:"
