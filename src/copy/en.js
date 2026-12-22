@@ -75,7 +75,7 @@ export const en = Object.freeze({
     // THE SCREEN'S WORDS RULED BY THE CHAIR ON THE OWNER'S QUESTION (CURES LOOK 3, unit (27), 10:18 UTC on 2026-12-16): the fresh
     // line names the day's allowance ({n}, the counter's own cap of full forges, never typed; the noun from v2's two town forms); the
     // note's {signin} is drawn as a link that opens the sign-in pop-up (HomeHero splits the sentence round it).
-    ctaSubline: 'No account needed: {n} {towns} a day, kept in this browser.',
+    ctaSubline: 'No account needed: {n} {towns} a day, kept in this browser for 24 hours.',
     note:       'To choose any size, {signin}.',
     noteSignin: 'sign in',
     // ── Two-voice rewrite ───────────────────────────────────────────────
@@ -577,7 +577,7 @@ export const en = Object.freeze({
         // SIMULATION; storage/saves stays as a secondary bullet.
         features: [
           'Advance time and run the region for years',
-          'Campaigns: link settlements into one Realm',
+          'Campaigns',
           'Wars that resolve themselves, and a living pantheon',
           'Custom content',
           'Import settlements from the Gallery',

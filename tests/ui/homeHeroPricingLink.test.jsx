@@ -4,7 +4,7 @@
  * REMOVAL (the chair's words of 10:18 UTC on 2026-12-16, CURES LOOK 3, unit (27), shown to the owner old beside new).
  *
  * Was: after the visitor's free line stood one link "Pricing" to the prices' page. Now the free line is one sentence with no
- * link ("No account needed: 1 town a day, kept in this browser."), and the hero's one link is the note's "Sign in"
+ * link ("No account needed: 1 town a day, kept in this browser for 24 hours."), and the hero's one link is the note's "Sign in"
  * ("Sign in to choose any size."): the house's own page link, an <a> with the sign-in page's address, a plain click opening
  * the sign-in pop-up in place and a click with a modifier key left to the browser. A member's hero prints neither.
  */
@@ -37,9 +37,9 @@ vi.mock('../../src/store/index.js', () => ({
 
 import HomeHero from '../../src/components/HomeHero.jsx';
 
-/** The visitor's free line: the one <p> that ends "kept in this browser." */
+/** The visitor's free line: the one <p> that ends "kept in this browser for 24 hours." */
 const freeLine = (container) =>
-  Array.from(container.querySelectorAll('p')).find((p) => /kept in this browser\.$/.test(p.textContent));
+  Array.from(container.querySelectorAll('p')).find((p) => /kept in this browser for 24 hours\.$/.test(p.textContent));
 
 // RE-AIMED BY CURES LOOK 3, unit (27) (the chair's words of 10:18 UTC on 2026-12-16, shown to the owner old beside new): the free
 // line is one sentence and the money row's "Pricing" leaves it; the hero's one link is now the note's "Sign in", which opens the
