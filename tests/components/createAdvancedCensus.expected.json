@@ -26272,11 +26272,6 @@
       "force": true,
       "forceExclude": false
      },
-     "goodsToggles.town_good_Enslaved persons": {
-      "allow": true,
-      "force": true,
-      "forceExclude": false
-     },
      "goodsToggles.town_good_Guild-manufactured goods": {
       "allow": true,
       "force": true,
@@ -26562,11 +26557,6 @@
       "forceExclude": true
      },
      "goodsToggles.village_good_Fresh milk and dairy": {
-      "allow": false,
-      "force": false,
-      "forceExclude": true
-     },
-     "goodsToggles.town_good_Enslaved persons": {
       "allow": false,
       "force": false,
       "forceExclude": true
@@ -53609,11 +53599,6 @@
       "force": true,
       "forceExclude": false
      },
-     "goodsToggles.town_good_Enslaved persons": {
-      "allow": true,
-      "force": true,
-      "forceExclude": false
-     },
      "goodsToggles.town_good_Guild-manufactured goods": {
       "allow": true,
       "force": true,
@@ -53899,11 +53884,6 @@
       "forceExclude": true
      },
      "goodsToggles.village_good_Fresh milk and dairy": {
-      "allow": false,
-      "force": false,
-      "forceExclude": true
-     },
-     "goodsToggles.town_good_Enslaved persons": {
       "allow": false,
       "force": false,
       "forceExclude": true
