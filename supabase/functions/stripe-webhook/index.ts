@@ -139,24 +139,31 @@ async function grantCreditsForSessionOnce(
   // per-user claim key (idempotency_key='founder:'||user); this pre-check only
   // skips a doomed RPC round-trip on the common redelivery case.
   if (oncePerUser) {
-    const { data: priorForUser } = await supabase
+    const { data: priorForUser, error: priorErr } = await supabase
       .from('credit_ledger')
       .select('id')
       .eq('source', source)
       .eq('user_id', userId)
       .limit(1)
       .maybeSingle();
+    if (priorErr) throw new Error(`Earlier ${source} lookup failed: ${priorErr.message}`);
     if (priorForUser?.id) {
       console.log(`[stripe-webhook] ${source} already granted to user ${userId} — skipping (once-per-account)`);
       return;
     }
   }
-  const { data: existing } = await supabase
+  const { data: existing, error: existingErr } = await supabase
     .from('credit_ledger')
     .select('id')
     .eq('source', source)
     .eq('metadata->>stripe_session_id', sessionId)
     .maybeSingle();
+  if (existingErr) {
+    // A redeem code's seat was taken once, before this, and no later notice takes it again: its credits are given
+    // by that. Any other grant is asked for again when the notice comes again.
+    if (source !== 'redeem_code') throw new Error(`Earlier ${source} lookup failed: ${existingErr.message}`);
+    logError('stripe-webhook', userId, existingErr.message, { stage: 'earlier_grant_lookup', source, session_id: sessionId });
+  }
   if (existing?.id) {
     console.log(`[stripe-webhook] ${source} for session ${sessionId} already granted — skipping (idempotent redelivery)`);
     return;
@@ -174,11 +181,12 @@ async function findUserIdForStripeCustomer(
   subscriptionId?: string | null,
 ) {
   if (customerId) {
-    const { data: profile } = await supabase
+    const { data: profile, error: customerErr } = await supabase
       .from('profiles')
       .select('id, is_founder, stripe_subscription_id, tier, banned_at, deleted_at, disabled_at')
       .eq('stripe_customer_id', customerId)
       .maybeSingle();
+    if (customerErr) throw new Error(`Stripe customer profile lookup failed: ${customerErr.message}`);
     if (profile?.id) {
       return {
         userId: profile.id as string,
@@ -255,9 +263,13 @@ async function findUserIdForStripeCustomer(
   const baseQuery = () => supabase
     .from('profiles')
     .select('id, is_founder, stripe_customer_id, stripe_subscription_id, tier, banned_at, deleted_at, disabled_at');
-  const { data: profile } = email.includes('*')
+  const { data: profile, error: emailErr } = email.includes('*')
     ? await baseQuery().eq('email', email).maybeSingle()
     : await baseQuery().ilike('email', email.replace(/([\\%_])/g, '\\$1')).maybeSingle();
+  // PGRST116: more than one account has the address, so it names none.
+  if (emailErr && emailErr.code !== 'PGRST116') {
+    throw new Error(`Stripe address profile lookup failed: ${emailErr.message}`);
+  }
   if (!profile?.id) return null;
   // An account that names another customer is not this customer's.
   if (customerId && profile.stripe_customer_id && profile.stripe_customer_id !== customerId) return null;
@@ -605,12 +617,13 @@ async function grantMonthlyAllowanceIfNeeded(
     if (subErr) throw new Error(`Recording subscription id failed: ${subErr.message}`);
   }
 
-  const { data: existing } = await supabase
+  const { data: existing, error: existingErr } = await supabase
     .from('credit_ledger')
     .select('id')
     .eq('source', 'monthly_allowance')
     .eq('metadata->>stripe_invoice_id', invoice.id)
     .maybeSingle();
+  if (existingErr) throw new Error(`Earlier monthly_allowance lookup failed: ${existingErr.message}`);
   if (existing?.id) return profile;
 
   const firstLine = invoice.lines?.data?.[0];
@@ -723,10 +736,11 @@ async function ensureStripeCustomerForUser(
 
   // Lost the race: re-read the winner's customer id (our created customer
   // stays an unbound Stripe record — harmless, and visible in Stripe search).
-  const { data: fresh } = await supabase.from('profiles')
+  const { data: fresh, error: freshErr } = await supabase.from('profiles')
     .select('stripe_customer_id')
     .eq('id', userId)
     .maybeSingle();
+  if (freshErr) throw new Error(`Referral customer lookup failed: ${freshErr.message}`);
   return (fresh?.stripe_customer_id as string | null) ?? customer.id;
 }
 
@@ -758,12 +772,14 @@ async function applyReferralReward(
     // grantCreditsForSessionOnce's discipline so even a re-entered reward step
     // (operator replay) cannot double-grant.
     const partyKey = `${referralId}:${party}`;
-    const { data: existing } = await supabase
+    const { data: existing, error: existingErr } = await supabase
       .from('credit_ledger')
       .select('id')
       .eq('source', 'referral_reward')
       .eq('metadata->>referral_party_key', partyKey)
       .maybeSingle();
+    // The referral was claimed once, before this, and no later notice claims it again: the reward is given by that.
+    if (existingErr) logError('stripe-webhook', userId, existingErr.message, { stage: 'earlier_grant_lookup', source: 'referral_reward', referral_id: referralId });
     if (existing?.id) {
       console.log(`[stripe-webhook] referral_reward ${partyKey} already granted — skipping`);
     } else {
@@ -1149,10 +1165,11 @@ async function removeReferralDiscountIfPresent(
   userId: string,
   couponId: string,
 ): Promise<void> {
-  const { data: profile } = await supabase.from('profiles')
+  const { data: profile, error: profileErr } = await supabase.from('profiles')
     .select('stripe_customer_id')
     .eq('id', userId)
     .maybeSingle();
+  if (profileErr) throw new Error(`Referral customer lookup failed: ${profileErr.message}`);
   const customerId = (profile?.stripe_customer_id as string | null) ?? null;
   if (!customerId) {
     // The grant recorded a coupon, so a customer existed then; a missing

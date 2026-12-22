@@ -473,3 +473,60 @@ scopedEnv.test('asked once more, and no answer: the notice is not taken for hear
   await deliver(w, p.paused);
   assertEquals([w.standing().tier, w.frozen.has(ME)], ['premium', false]);
 });
+
+// ── A question that failed is not an answer ──────────────────────────────────
+scopedEnv.test('an account that could not be looked for is not taken for none: loud, nothing moves, and the notice again does it all', async () => {
+  const w = makeWorld([{ id: ME, tier: 'premium', stripe_customer_id: NEW, stripe_subscription_id: 'sub_new' }, { ...THEIRS, stripe_customer_id: null, stripe_subscription_id: null }], { customerEmail: SHARED });
+  const stood = [w.standing(), w.standing(THEM)];
+  const of = strangers({});
+  w.refuse.add('read profiles');
+  await assertRejects(() => deliver(w, of.bill), Error, 'refused once');
+  assertEquals([w.standing(), w.standing(THEM)], stood);
+  await deliver(w, of.bill);
+  assertEquals([w.standing().credits, w.standing(THEM)], [30, stood[1]]);
+});
+
+scopedEnv.test('a customer that could not be written on its account is loud, and one that is written stays', async () => {
+  const w = makeWorld([{ id: ME }]);
+  const named = strangers({ supabase_user_id: ME }).bill;
+  w.refuse.add('write profiles');
+  await assertRejects(() => deliver(w, named), Error, 'refused once');
+  assertEquals(w.standing().credits, 0);
+  await deliver(w, named);
+  assertEquals([w.standing().customer, w.standing().credits], [NEW, 30]);
+});
+
+scopedEnv.test('an account that came to name a customer meanwhile keeps it', async () => {
+  const w = makeWorld([{ id: ME }]);
+  const row = w.tables.profiles[0];
+  // Another request writes one between the read of the account and the write on it.
+  const { from } = w.deps.adminClient();
+  w.deps.adminClient().from = (table: string) => {
+    const q = from(table);
+    const update = q.update;
+    q.update = (vals: Row) => { if (vals.stripe_customer_id) row.stripe_customer_id = 'cus_first'; return update(vals); };
+    return q;
+  };
+  await deliver(w, strangers({ supabase_user_id: ME }).bill);
+  assertEquals(w.standing().customer, 'cus_first');
+});
+
+scopedEnv.test('whether credits were already given could not be read: loud, and the notice again gives them once', async () => {
+  for (const [world, notice, credits] of [[() => makeWorld([CARTOGRAPHER]), p.billed, 30], [pack, packed, 35]] as const) {
+    const w = world();
+    if (w.code) w.code.status = 'applied';
+    w.refuse.add('read credit_ledger');
+    await assertRejects(() => deliver(w, notice), Error, 'refused once');
+    assertEquals(w.standing().credits, 0);
+    await deliver(w, notice);
+    assertEquals(w.standing().credits, w.code ? credits - 10 : credits);
+  }
+});
+
+scopedEnv.test('a redeem code whose earlier grant could not be read for is given: its seat was taken once', async () => {
+  const w = pack();
+  w.refuse.add('read credit_ledger');
+  await deliver(w, packed);
+  await deliver(w, packed);
+  assertEquals(w.standing().credits, 35);
+});

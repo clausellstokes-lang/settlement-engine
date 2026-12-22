@@ -36,6 +36,11 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   plants red, taken out.
 - unit 1, more (A) HELD: two notices at the same moment: after a write the payment service is asked once more, and its answer is laid; once, no
   more. Seven cases, red before it; four plants red, taken out.
+- unit 3, more (A) HELD: a read that fails is loud and never taken for none. Eight reads: grantCreditsForSessionOnce (two),
+  findUserIdForStripeCustomer (two), grantMonthlyAllowanceIfNeeded, ensureStripeCustomerForUser, applyReferralReward,
+  removeReferralDiscountIfPresent. Where a code's seat or a referral was already taken once, a failed read is logged and the grant is still
+  made: no later notice would make it. Two cases red before it, four more hold what stood; seven plants red, taken out. No case of its own:
+  the three reads on the referral's road.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
