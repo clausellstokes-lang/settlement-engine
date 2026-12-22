@@ -103,6 +103,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - (A) HELD: a plan whose checkout's own notice never came is taken up when it is billed or runs, by the account its subscription names (takeUpPlan,
   the checkout's own writes, now one function for both). One case, red before it; the case of a subscription that names nobody is restated
   and holds. Nine plants over these seven points red, taken out.
+- (C) HELD: a customer whose writing had no answer is taken away only where the account, asked, names another or none (create-checkout and the
+  billing portal). Two cases, red before it.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).

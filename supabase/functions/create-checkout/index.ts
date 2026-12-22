@@ -663,27 +663,31 @@ export async function handleCreateCheckout(
           .select('stripe_customer_id')
           .maybeSingle();
         if (bindError || !bound) {
-          // Do not strand an external customer that the deletion worker cannot
-          // discover because the profile binding lost the race.
-          try {
-            await stripeApi.customers.del(customer.id);
-          } catch (cleanupError) {
-            logError('create-checkout', user.id, cleanupError, {
-              stage: 'cleanup_unbound_stripe_customer',
-              stripe_customer_id: customer.id,
-            });
-          }
-          if (bindError) throw new Error(`Stripe customer binding failed: ${bindError.message}`);
-          // The account names one by now, written by another request: that one is used.
+          // Which one the account names now is asked BEFORE anything is taken away: a write whose answer was lost may
+          // stand, and another request may have written its own.
           const { data: standing, error: standingError } = await admin
             .from('profiles')
             .select('stripe_customer_id')
             .eq('id', user.id)
             .maybeSingle();
-          if (standingError || typeof standing?.stripe_customer_id !== 'string') {
-            throw new Error(`Stripe customer binding failed: ${standingError?.message ?? 'no customer stands'}`);
+          if (standingError) {
+            throw new Error(`Stripe customer binding failed, and ${customer.id} was left standing: ${standingError.message}`);
           }
-          stripeCustomerId = standing.stripe_customer_id;
+          const named = typeof standing?.stripe_customer_id === 'string' ? standing.stripe_customer_id : null;
+          if (named !== customer.id) {
+            // Do not strand an external customer that the deletion worker cannot
+            // discover because the profile binding lost the race.
+            try {
+              await stripeApi.customers.del(customer.id);
+            } catch (cleanupError) {
+              logError('create-checkout', user.id, cleanupError, {
+                stage: 'cleanup_unbound_stripe_customer',
+                stripe_customer_id: customer.id,
+              });
+            }
+          }
+          if (!named) throw new Error(`Stripe customer binding failed: ${bindError?.message ?? 'no customer stands'}`);
+          stripeCustomerId = named;
         } else {
           stripeCustomerId = customer.id;
         }

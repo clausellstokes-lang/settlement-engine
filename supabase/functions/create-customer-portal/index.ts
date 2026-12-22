@@ -146,8 +146,19 @@ export async function handleCreateCustomerPortal(
       if (bound) {
         customerId = customer.id;
       } else {
+        // Which one the account names now is asked BEFORE anything is taken away: a write whose answer was lost may
+        // stand, and another request may have written its own.
+        const { data: standing, error: standingError } = await supabaseAdmin
+          .from('profiles')
+          .select('stripe_customer_id')
+          .eq('id', user.id)
+          .maybeSingle();
+        if (standingError) {
+          throw new Error(`Stripe customer binding failed, and ${customer.id} was left standing: ${standingError.message}`);
+        }
+        const named: string | null = standing?.stripe_customer_id || null;
         // A customer made here and named by no account is taken away again.
-        if (!identityMatch) {
+        if (!identityMatch && named !== customer.id) {
           try {
             await stripeApi.customers.del(customer.id);
           } catch (cleanupError) {
@@ -157,17 +168,8 @@ export async function handleCreateCustomerPortal(
             });
           }
         }
-        if (bindError) throw new Error(`Stripe customer binding failed: ${bindError.message}`);
-        // The account names one by now, written by another request: that one is opened.
-        const { data: standing, error: standingError } = await supabaseAdmin
-          .from('profiles')
-          .select('stripe_customer_id')
-          .eq('id', user.id)
-          .maybeSingle();
-        if (standingError || !standing?.stripe_customer_id) {
-          throw new Error(`Stripe customer binding failed: ${standingError?.message ?? 'no customer stands'}`);
-        }
-        customerId = standing.stripe_customer_id;
+        if (!named) throw new Error(`Stripe customer binding failed: ${bindError?.message ?? 'no customer stands'}`);
+        customerId = named;
       }
     }
 

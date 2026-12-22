@@ -297,3 +297,25 @@ scopedEnv.test('a closed, banned or disabled account that names no customer is r
     assertEquals([stripe.created.length, stripe.portalSessions[0].customer], [0, 'cus_mine'], mark);
   }
 });
+
+scopedEnv.test('a customer whose writing had no answer is taken away only where the account, asked, names another or none', async () => {
+  for (const [names, readable, status, opened, gone] of [
+    ['cus_fresh', true, 200, 'cus_fresh', []], ['cus_first', true, 200, 'cus_first', ['cus_fresh']], [null, true, 400, undefined, ['cus_fresh']], ['cus_fresh', false, 400, undefined, []],
+  ] as Array<[string | null, boolean, number, string | undefined, string[]]>) {
+    const stripe = makeStripe();
+    const deleted: string[] = [];
+    stripe.stripeClient.customers.del = (id: string) => { deleted.push(id); return Promise.resolve({ id }); };
+    let reads = 0;
+    // deno-lint-ignore no-explicit-any
+    const client: any = { rpc: () => Promise.resolve({ data: true, error: null }), from: () => {
+      let write = false;
+      // deno-lint-ignore no-explicit-any
+      const q: any = { select: () => q, eq: () => q, is: () => q, update: () => { write = true; return q; },
+        maybeSingle: () => Promise.resolve(write ? { data: null, error: { message: 'no answer' } }
+          : ++reads === 1 ? { data: { stripe_customer_id: null }, error: null } : readable ? { data: { stripe_customer_id: names }, error: null } : { data: null, error: { message: 'no answer' } }) };
+      return q;
+    } };
+    const res = await handleCreateCustomerPortal(req({ Authorization: 'Bearer jwt' }), { stripeClient: stripe.stripeClient, userClient: makeUserClient({ id: 'u1', email: 'me@x.com' }), adminClient: () => client });
+    assertEquals([res.status, stripe.portalSessions[0]?.customer, deleted], [status, opened, gone]);
+  }
+});

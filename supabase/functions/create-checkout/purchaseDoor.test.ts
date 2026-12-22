@@ -39,6 +39,8 @@ function makeDoor(profile: Row = {}, plans: Row[] = []) {
   const hold: { customers?: Promise<void> } = {};
   /** A table that cannot be read. */
   const unread = new Set<string>();
+  /** What the write of a customer answers; the row is written before it is asked. */
+  const written: { answer?: () => { data: Row | null; error: { message: string } | null } } = {};
   /** The pages as the payment service has them; `stuck` ones cannot be ended, and `onEnd` is asked before one is. */
   const service = { pages: [] as Array<Row & { id: string }>, stuck: false, clock: 0, onEnd: (_id: string) => {} };
   const openPages = () => service.pages.filter((p) => p.status === 'open').map((p) => p.id);
@@ -50,7 +52,11 @@ function makeDoor(profile: Row = {}, plans: Row[] = []) {
       if (set) for (const r of rows) Object.assign(r, set);
       return rows.map((r) => ({ ...r }));
     };
-    const one = () => Promise.resolve({ data: run()[0] ?? null, error: null });
+    const one = () => {
+      const row = run()[0] ?? null;
+      if (set?.stripe_customer_id && written.answer) return Promise.resolve(written.answer());
+      return Promise.resolve(!set && unread.has(`${table} after the write`) && made.length ? { data: null, error: { message: 'no answer' } } : { data: row, error: null });
+    };
     const q = {
       select: () => q,
       limit: () => q,
@@ -117,7 +123,7 @@ function makeDoor(profile: Row = {}, plans: Row[] = []) {
       // deno-lint-ignore no-explicit-any
     } as any,
   );
-  return { tables, me: tables.profiles[0], made, removed, pages, asked, hold, client, press, plans, service, openPages, stripeClient, session, unread };
+  return { tables, me: tables.profiles[0], made, removed, pages, asked, hold, client, press, plans, service, openPages, stripeClient, session, unread, written };
 }
 
 scopedEnv.test('one account, one customer: two pages opened at once are the same customer\'s, and the other is taken away', async () => {
@@ -339,4 +345,24 @@ scopedEnv.test('a plan that begins to stand between the page\'s making and its h
   d.stripeClient.checkout.sessions.create = (q: Row) => { d.plans.push(plan('active')); return create(q); };
   assertEquals(await refused(await d.press({ product: 'premium' })), [409, 'already_subscribed']);
   assertEquals([d.pages.length, d.openPages()], [1, []]);
+});
+
+scopedEnv.test('a customer whose writing had no answer: the account is asked, and it is taken away only where the account names another or none', async () => {
+  const lost = () => ({ data: null, error: { message: 'no answer' } });
+  // It was written after all: it is the one that is used, and it stays.
+  const d = makeDoor();
+  d.written.answer = lost;
+  assertEquals((await d.press({ product: 'credits_25' })).status, 200);
+  assertEquals([d.pages[0].customer, d.me.stripe_customer_id, d.removed], ['cus_1', 'cus_1', []]);
+  // The account cannot be asked either: nothing is taken away, and nothing is sold.
+  const unknown = makeDoor();
+  unknown.written.answer = lost;
+  unknown.unread.add('profiles after the write');
+  assertEquals((await unknown.press({ product: 'credits_25' })).status, 400);
+  assertEquals([unknown.pages, unknown.removed], [[], []]);
+  // It names none: the new one is taken away, and nothing is sold.
+  const none = makeDoor();
+  none.written.answer = () => { none.me.stripe_customer_id = null; return lost(); };
+  assertEquals((await none.press({ product: 'credits_25' })).status, 400);
+  assertEquals([none.pages, none.removed], [[], ['cus_1']]);
 });
