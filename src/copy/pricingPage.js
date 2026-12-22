@@ -110,9 +110,9 @@ export const pricingPage = {
       },
       estimate: 'Dollar figures use the {credits}-credit pack’s price per credit.',
       // VERIFIED at the edges (creditFlow.ts runCreditedCall; generate-narrative
-      // refundPolicy.ts): a failed task refunds automatically. Partial-success
-      // nuance carried in the FAQ, not silently dropped.
-      failurePolicy: 'A task that fails refunds its credits automatically, except a daily-life narration that fails after a paragraph has reached you.',
+      // refundPolicy.ts): a failed task refunds automatically. The two
+      // exceptions are the FAQ's own, word for word, and the Terms'.
+      failurePolicy: 'A task that fails refunds its credits automatically, and you keep any text that had already arrived. They are spent if you leave the page while it runs, or if it reached its end with at least half of it written.',
       workedHeading: 'What a month costs',
       worked: [
         { persona: 'A weekly-table DM', formula: 'interpret ×4 + brief ×2', tasks: [['interpret', 4], ['brief', 2]] },
