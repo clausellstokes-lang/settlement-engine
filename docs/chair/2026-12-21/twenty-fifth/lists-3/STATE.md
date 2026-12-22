@@ -14,6 +14,8 @@ The order: `docs/chair/2026-12-21/twenty-fifth/seats/SEAT-LISTS-3.txt` and the t
 - 0bd168c3f0 part 37, rows 209, 210. be5128bef6 part 33, row 176. 53a29d4585 part 34, rows 177 to 181 and 183 to 193.
 - 2e21d6c740 HELD (what is shared; order alone, no word) part 35, rows 194, 196 to 200. 8b67e3326d part 36, rows 201 to 208.
   448b24c8da part 38, row 219. 3c8c56e8ae the re-aim of the foot of the page (part 29).
+- 01dc741075 HELD for READER 5: row 155, the security questions, on the chair's word of 04:20 UTC on 2026-12-22 (a guarded path, two lines).
+  New: tests/ui/listsSecurityQuestionsOrder (each question's id as sent; a plant that took the id by place turned it red, and is out).
 - Pictures, old above new at 1280, in `lists-3/pictures/`: the Compendium's Magic and religion page; a Library shelf sorted by Name.
 
 Every heading is sorted by what it prints, so a heading that a words lane renames finds its new place by itself.
@@ -23,8 +25,6 @@ Every heading is sorted by what it prints, so a heading that a words lane rename
 - Rows 109 and 115: they stand on lane/new-words-5; joined, `tests/ui/compendiumGrammar.test.jsx` "has an index by class" reads the eleven
   groups A to Z, and the Stress case reads the fifteen A to Z; `tests/design/compendiumSearchWords.test.jsx` reads the first of
   Adventuring.
-- ROW 155, the security questions: both boxes are drawn in `src/components/auth/SecurityQuestionsFields.jsx`, a guarded path. The smallest
-  answer: lines 28 and 35 read `orderByName(SECURITY_QUESTIONS, (q) => q.text)`. Asked of the chair at 04:2x UTC on 2026-12-22.
 - ROW 198, one list of it: the channels of a shared campaign keep their stored order. `tests/security/campaignPanelPrintsNoSaveId.test.jsx`,
   the PLANTED case, pins that order (a STOP: green on the ground, red with the sort; the sort is taken out again). The smallest answer: the
   chair lets its line 206 read military protection, trade route, war front, and `channels` in CampaignStatePanel.jsx goes through
@@ -96,5 +96,5 @@ townLeaveInPlace Q22 (the pop-up that asked and the button "Add" are both gone),
 
 ## RESUME PLAN
 
-1. The list is done: parts 20 to 38 with W1, W2, W3, but for part 22 and rows 109, 115, 155, 182 (NOT BUILT, above).
-2. Two wait on the chair's word: row 155 (a guarded path) and the channels of row 198 (a case under tests/security). Parts 29 and 35 are HELD for the chair and a second reader.
+1. The list is done: parts 20 to 38 with W1, W2, W3, but for part 22 and rows 109, 115, 182 (NOT BUILT, above).
+2. One waits on the chair's word: the channels of row 198 (a case under tests/security). Parts 29 and 35 are HELD for the chair and a second reader.
