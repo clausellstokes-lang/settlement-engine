@@ -17,13 +17,10 @@ MEASURED
 - Six forged settlements, thorp to metropolis, every text of the table reworded, then taken out, the whole share off and on: every text that was served is given in the maker's words; no forged one is left on the listed read, the import or the players' read.
 
 THE TESTS RE-AIMED, each by the chair's named ruling, a commit a line or a file
-- `galleryMapMemberCount.pglite.test.js:183`: one stand-in more. No assertion moves.
+- `galleryMapMemberCount.pglite.test.js:183`: two stand-ins more, `_own_words_placed` (259) and `_gallery_fold_case` (261). No assertion moves.
 - `editModeSharedCopy.pglite.test.js`: 197 (the notes' edit is refused), 1945 (a list of the one table; the other is refused), 1978 to 1998 (no kind: refused, and sent by no read; a power's description: given), 3858 (the shared map gives the plain edit).
 - `editTabsServerKinds.test.js`: reads the newest `_edit_parts`.
 - `readersFaceNames.pglite.test.js`, its first case, four rows (the second chair's named word): the line leaves the row (260).
-
-RED, WAITING FOR THE CHAIR'S WORD
-- `galleryMapMemberCount.pglite.test.js`: runs the maps' list alone; needs one stand-in more, `_gallery_fold_case(t text)` returning lower(t), beside `_own_words_placed` (261). No assertion moves.
 
 RED UNTIL THE PAGE'S HALF STANDS BESIDE IT
 - `editTabsServerKinds.test.js`: this lane holds the kit without QUILLS 1's rows. Beside the kit of `lane/quills-1-2026-12-22` (dba03f9ad5) it is green.
@@ -53,5 +50,5 @@ WHERE THE PAGE'S TWIN DOES LESS (`withOwnWords`, QUILLS 1): it takes out a repea
 
 RESUME PLAN
 1. READER 4 read 259 whole at d161561ab2: one fault, cured at f407334687 (`_seat_edits_cut`). The second chair lays the same cure in 254 at about 11:00 UTC: merge that tip, take `_seat_edits_cut` out of 259 and of 260's copy of `_reader_faced_row` and out of the register, and run `newWordsEveryRoad` (its case of the power in the seat proves theirs).
-2. READER 4 reads 260 and 261; cure what it finds. The stand-in above, once the chair says so.
+2. READER 4 reads 260 and 261; cure what it finds.
 3. At the end: merge the server lane's tip once more, run the three new files and `editTabsServerKinds` beside the page's half.
