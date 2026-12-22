@@ -172,12 +172,12 @@ describe('4. a card the share holds back to start with', () => {
 });
 
 describe('4. the part draws the held-back card', () => {
-  it('closed, inert, named "Hidden from readers to start with", and a press asks nothing', () => {
+  it('closed, inert, named "Hidden from readers by default", and a press asks nothing', () => {
     const toggleHide = vi.fn();
     const kit = { owner: true, editing: true, hasPart: () => false, isHidden: () => true, isEdited: () => false, failedEye: () => null,
       cardEye: () => ({ closed: true, inert: true, why: 'default' }), toggleHide, openPart: () => {} };
     render(<EditKitContext.Provider value={kit}><PartMarks address="card:institution:x" label="The Den" eye /></EditKitContext.Provider>);
-    const b = screen.getByRole('button', { name: 'Hidden from readers to start with' });
+    const b = screen.getByRole('button', { name: 'Hidden from readers by default' });
     expect(b.getAttribute('aria-disabled')).toBe('true');
     fireEvent.click(b);
     expect(toggleHide).not.toHaveBeenCalled();

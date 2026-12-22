@@ -73,7 +73,7 @@ describe('Edit mode off', () => {
       editOf: (part, field) => edits.find((e) => e.part === part && e.field.join('.') === field.join('.')) || null });
     const { container } = draw(kit);
     expect([...container.querySelectorAll('[aria-label="Hidden from readers"]')].length).toBe(1);
-    expect([...container.querySelectorAll('[aria-label="Edited: readers see your words"]')].length).toBe(1);
+    expect([...container.querySelectorAll('[aria-label="Edited by you"]')].length).toBe(1);
     expect(container.textContent).toContain('A winter of shouting.');
     expect(container.textContent).not.toContain('The ford toll was fought over for a winter.');
   });

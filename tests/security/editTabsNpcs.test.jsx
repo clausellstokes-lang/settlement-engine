@@ -193,6 +193,6 @@ describe('G-T5: a part\'s marks never leave with its words', () => {
     expect(container.textContent).toContain('Bran owes the Ford');
     expect(container.textContent).not.toContain('Bran Smith cannot leave the market for long.');
     expect(container.querySelector('script')).toBeNull();
-    expect(container.querySelectorAll('[aria-label="Edited: readers see your words"]').length).toBe(1);
+    expect(container.querySelectorAll('[aria-label="Edited by you"]').length).toBe(1);
   });
 });
