@@ -77,7 +77,7 @@ const asStoredBefore = (rec) => {
 /** @type {any} C dp-town-14 as stored before the simpler names */ let storedTown;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  town = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-14', customContent: {} });
+  town = generateSettlementPipeline({ ...birthConfig({ settType: 'town' }), _seatLawVersion: 2 }, null, { seed: 'dp-town-14', customContent: {} });
   storedTown = asStoredBefore(town);
 }, HEAVY);
 
@@ -234,7 +234,7 @@ describe('(3) the carried sentence, in the rename\'s own place', () => {
 
 describe('124e-14 (2), (3): a power born under its house\'s name cannot type that name back once renamed (the named limit)', () => {
   it('C dp-town-10 "Merchant oligarchy" (one of the 116): renamed "Zyx Quorum", the born name typed back is refused, as printed', async () => {
-    const born = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-10', customContent: {} });
+    const born = generateSettlementPipeline({ ...birthConfig({ settType: 'town' }), _seatLawVersion: 2 }, null, { seed: 'dp-town-10', customContent: {} });
     const i = born.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Merchant oligarchy');
     expect(born.institutions.map((/** @type {any} */ h) => h.name)).toContain('Merchant oligarchy');
     const st = storeWith(born);

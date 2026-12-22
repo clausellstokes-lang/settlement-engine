@@ -32,7 +32,7 @@ const SAID = 'Another power here is already called “Zyx Quorum”. Choose a di
 /** @type {any} */ let town;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  town = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-14', customContent: {} });
+  town = generateSettlementPipeline({ ...birthConfig({ settType: 'town' }), _seatLawVersion: 2 }, null, { seed: 'dp-town-14', customContent: {} });
 }, HEAVY);
 
 function storeWith(/** @type {any} */ rec) {
