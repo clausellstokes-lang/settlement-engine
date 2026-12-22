@@ -170,9 +170,9 @@ describe('every page a settlement\'s page opens', () => {
         await waitFor(() => expect(container.querySelector('[data-town-page]')).toBeTruthy());
         await waitFor(() => expect(container.querySelectorAll('[data-town-choice], textarea, input, select').length, `NOT VACUOUS: ${kind}`).toBeGreaterThanOrEqual(least));
         if (least > 1) {
-          // each choice's entry stands under its line with no press: its "Add" is drawn on every one
+          // each choice stands open with nothing before it: it is itself the press that chooses it (LISTS 1)
           const rows = [...container.querySelectorAll('[data-town-choice]')];
-          expect(rows.every((li) => li.querySelector('.tp-act button')), `${kind}: every choice offers its Add`).toBe(true);
+          expect(rows.every((b) => b.tagName === 'BUTTON' && b.getAttribute('aria-pressed') === 'false'), `${kind}: every choice offers its press`).toBe(true);
         }
         for (const f of foldsIn(container)) found.push(`${kind}: ${f}`);
         unmount();
