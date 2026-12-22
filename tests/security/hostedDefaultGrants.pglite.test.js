@@ -140,9 +140,9 @@ describe('the register guard: every class known, and both client roles held to i
     const open = fns.filter((f) => FUNCTION_CLASSES[f.sig] === 'USER' && f.anon).map((f) => f.sig).sort();
     expect(open.filter((sig) => sig in SIGNED_IN_ONLY)).toEqual([]);
     const digest = createHash('sha256').update(open.join('\n')).digest('hex');
-    expect({ count: open.length, digest }).toEqual({ count: 55, digest: 'c2603f224310fa52e21101ba4bd1730495db6163def56554c2e87a27a3ce67e4' });
+    expect({ count: open.length, digest }).toEqual({ count: 54, digest: 'ad016fae4dd3ce1b20f87c44198a2588c62205e656f8fc5bf7108ddef1ca039c' });
     // The other side of the same line: a row moved from USER to ANYONE, or added there, moves this count.
-    expect(Object.values(FUNCTION_CLASSES).filter((c) => c === 'ANYONE').length).toBe(59);
+    expect(Object.values(FUNCTION_CLASSES).filter((c) => c === 'ANYONE').length).toBe(60);
   });
   // POINT 2: a trigger function is never called directly whatever its grant: every TRIGGER row returns type trigger, and a
   // direct call raises as anon and as authenticated.

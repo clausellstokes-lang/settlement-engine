@@ -97,10 +97,13 @@
  * FIRST HUNDRED (2026-12-21), by hand, by the grants migration 230 states (the chair's named order): first_hundred_roll()
  * ANYONE (granted to anon and authenticated by name: the open /first-hundred page reads it). ANYONE +1. (MAKERS 1, the chair's
  * named change of 2026-12-21: set_first_hundred_shown(boolean) left 230 with the switch; its USER row left with it.)
+ * FIX 6 (2026-12-22), by hand, by the grants migration 243 states: _gallery_fold_near(text) and _houses_run_names(jsonb,boolean) NOBODY
+ * (each revoked from public, anon and authenticated; they run only inside the shared readers' helpers). The functions 243 re-states
+ * keep their rows. NOBODY +2.
  * OWN WORDS 1 (2026-12-22), by hand, by the grants migration 248 states: _own_words_cards(jsonb), _own_words_link(text),
- * _own_words_names_house(text,text[],text[]), _own_words_placed(jsonb,settlements,text[],text), _own_words_served(text,text[],text[],text[],boolean)
- * and _own_words_text(text) NOBODY (revoked from public, anon and authenticated; they run only inside the shared readers, as their
- * owner). The six functions 248 re-states keep their rows. NOBODY +6.
+ * _own_words_names_house(text,text[],text[]), _own_words_placed(jsonb,settlements,text[],text), _own_words_served(text,text[],text[],text[],boolean),
+ * _own_words_signs(text) and _own_words_text(text) NOBODY (revoked from public, anon and authenticated; they run only inside the shared readers, as their
+ * owner). The six functions 248 re-states keep their rows. NOBODY +7.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -206,6 +209,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_power_label(text)": 'NOBODY',
   "_gallery_public_chronicle_json(jsonb,jsonb)": 'NOBODY',
   "_gallery_fold_case(text)": 'NOBODY',
+  "_gallery_fold_near(text)": 'NOBODY', // 243
   "_gallery_mask_text(text,text[])": 'NOBODY',
   "_gallery_power_name(jsonb)": 'NOBODY',
   "_gallery_js_number_text(numeric)": 'NOBODY',
@@ -251,6 +255,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_hides_carried(jsonb,jsonb,text[])": 'NOBODY', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "_hideable_house(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_hooks_cut(jsonb,boolean)": 'NOBODY', // 233
+  "_houses_run_names(jsonb,boolean)": 'NOBODY', // 243
   "_house_runs(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_import_campaign_members(jsonb)": 'NOBODY',
   "_import_campaign_shape(jsonb)": 'NOBODY',
@@ -264,6 +269,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_own_words_link(text)": 'NOBODY', // 248
   "_own_words_names_house(text,text[],text[])": 'NOBODY', // 248
   "_own_words_placed(jsonb,settlements,text[],text)": 'NOBODY', // 248 (the maker's words in place of the forged words)
+  "_own_words_signs(text)": 'NOBODY', // 248
   "_own_words_served(text,text[],text[],text[],boolean)": 'NOBODY', // 248
   "_own_words_text(text)": 'NOBODY', // 248
   "_page_door_cut(jsonb,settlements)": 'NOBODY', // 226 (the page's door, held on the hosted side)
