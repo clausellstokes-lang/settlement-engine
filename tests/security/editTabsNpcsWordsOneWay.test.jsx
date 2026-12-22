@@ -52,6 +52,10 @@ const PLACES = Object.freeze({
   'src/components/new/npcComponents.jsx': 'kit',
   // this lane's helper: it prints nothing of its own, and hands the words to the kit's FieldWords
   'src/components/new/tabs/personFieldWords.jsx': 'helper',
+  // the maker's own editing page (REMOVING 1, (z)): it writes the words in place, its line opening with the older words where any stand
+  'src/components/townPages/TownPersonPage.jsx': 'line',
+  // it finds those older words and takes them off the row at Save; it prints nothing
+  'src/components/townPages/olderWords.js': 'helper',
 });
 
 describe('G-T7: the census of the places that print a person\'s constraint', () => {
