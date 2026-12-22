@@ -53,7 +53,7 @@
     {
       "rule": "machinery",
       "file": "src/components/account/AccountAiKeysSection.jsx",
-      "text": "Add your own provider key, and the Surveyor’s tasks run on your provider account. Your key is stored encrypted, read only on the server, and not shown again.",
+      "text": "Add your own provider key, and what you ask the Surveyor runs on your provider account. A narration does not use it. Your key is stored encrypted, read only on the server, and not shown again.",
       "count": 1,
       "keeps": "a promise about a person's data or money stands as written (START-PLAIN-REST-1 ruling (e))"
     }
