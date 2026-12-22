@@ -369,6 +369,7 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
     const phone = css.match(/@media \(max-width: 600px\) \{\s*\.sg \.sg-fields\.cx-side > div \{([^}]*)\}\s*\}/);
     expect(phone, 'the 390 rule').toBeTruthy();
     expect(phone[1]).toMatch(/grid-template-columns: 1fr;/);
+    // anchored: the same phone rule is matched three lines above, so the sheet was read
     expect(css).not.toMatch(/grid-template-columns: 112px/);
   });
 });
