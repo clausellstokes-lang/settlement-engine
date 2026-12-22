@@ -192,7 +192,8 @@ describe('U5a (f) — BORN under law 2: the stored band, the points, never below
   });
 
   it('hxd-metropolis-91, pinned from the fortune terms: born 46, merited to 56, its ruler second, cut 3, stored 53 (Tolerated)', () => {
-    const town = LAW2.find((x) => x.seed === 'hxd-metropolis-91')?.town;
+    // 2026-12-22: under the grid of governments this town's ruler stands first, so the arm takes the town as the law before it bears it
+    const town = /** @type {any} */ (generateSettlementPipeline({ ...configOf('hxd-metropolis-91', undefined, LIT), _seatLawVersion: 2 }, null, { seed: 'hxd-metropolis-91', customContent: {} }));
     const pl = town.powerStructure.publicLegitimacy;
     const { prosperity, safety, defense, food, merits, [PLACE_BREAKDOWN_KEY]: place } = pl.breakdown;
     expect({ prosperity, safety, defense, food }).toEqual({ prosperity: 8, safety: -12, defense: 0, food: 0 });
