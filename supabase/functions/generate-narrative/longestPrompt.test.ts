@@ -13,8 +13,11 @@ const scopedEnv = installScopedTestEnv({
   ANTHROPIC_API_KEY: 'sk-ant-stub',
   OPENAI_API_KEY: 'sk-openai-stub',
 });
-const { handleGenerateNarrative } = await import('./index.ts');
+const { handleGenerateNarrative, MAX_BODY_BYTES } = await import('./index.ts');
 scopedEnv.release();
+
+// The app's own generator, as the server carries it.
+const { birthConfig, generateSettlementPipeline, loadGenerationLawPayloads } = await import('../_shared/engineBundle.js');
 
 const LIMIT = 120_000;
 type Row = Record<string, unknown>;
@@ -29,7 +32,7 @@ const TOWN: Row = {
 };
 
 /** One run: the answer, what the database was asked, and the length of each prompt sent. */
-async function run(body: Row) {
+async function run(body: Row | string) {
   let finish!: () => void;
   const finished = new Promise<void>((r) => { finish = r; });
   const rpc: string[] = [];
@@ -66,7 +69,7 @@ async function run(body: Row) {
   console.info = console.error = console.warn = () => {};
   try {
     const res = await handleGenerateNarrative(
-      new Request('https://edge/generate-narrative', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer jwt' }, body: JSON.stringify(body) }),
+      new Request('https://edge/generate-narrative', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer jwt' }, body: typeof body === 'string' ? body : JSON.stringify(body) }),
       { userClient: () => user, adminClient: () => admin },
     );
     const text = await res.text();
@@ -111,4 +114,30 @@ scopedEnv.test('the limit is the prompt itself: one just under it is narrated, o
   assertEquals(under.status, 200);
   assertEquals(Math.max(...under.prompts), LIMIT - 50);
   assertEquals((await at(50_000 + rest + 50)).status, 400);
+});
+
+await loadGenerationLawPayloads();
+for (const size of ['city', 'metropolis']) {
+  scopedEnv.test(`a forged ${size} passes the door and reaches the writer, narrated and changed after its narration`, async () => {
+    for (const seed of ['a1', 'b2']) {
+      const settlement = generateSettlementPipeline(birthConfig({ settType: size }), null, { seed, customContent: {} }) as Row;
+      assertEquals(settlement.tier, size);
+      const told = await run({ type: 'narrative', settlement });
+      assertEquals([told.status, told.prompts.length > 9], [200, true]);
+      const changed = await run({ type: 'progression', settlement, changeType: 'addStressor', changeLabel: 'A siege.', priorNarrative: { ...settlement, thesis: 'Before.' } });
+      assertEquals([changed.status, changed.prompts.length > 1], [200, true]);
+      assertEquals(Math.max(...told.prompts, ...changed.prompts) < LIMIT, true);
+    }
+  });
+}
+
+scopedEnv.test('the door is measured in bytes: at its limit a request is taken, one byte over it is refused in a sentence that asks for no second try, with nothing reserved', async () => {
+  const sized = (bytes: number) => {
+    const whole = JSON.stringify({ type: 'narrative', settlement: TOWN, idempotencyKey: 'k', padding: '' });
+    return whole.replace('"padding":""', `"padding":"${'x'.repeat(bytes - whole.length)}"`);
+  };
+  assertEquals((await run(sized(MAX_BODY_BYTES))).status, 200);
+  const over = await run(sized(MAX_BODY_BYTES + 1));
+  assertEquals([over.status, JSON.parse(over.text).error], [413, 'This settlement is too long to narrate. No credits were charged.']);
+  assertEquals([over.rpc.filter((fn) => fn !== 'account_is_active' && fn !== 'consume_ai_ip_token'), over.prompts], [[], []]);
 });

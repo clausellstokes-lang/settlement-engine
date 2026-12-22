@@ -1134,7 +1134,7 @@ export async function handleGenerateNarrative(
     // counts code units) would otherwise slip past the intended byte ceiling.
     if (new TextEncoder().encode(rawBody).length > MAX_BODY_BYTES) {
       return new Response(
-        JSON.stringify({ error: 'Request body too large' }),
+        JSON.stringify({ error: TOO_LONG_TO_NARRATE }),
         { status: 413, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
       );
     }
