@@ -131,6 +131,15 @@ for (const size of ['city', 'metropolis']) {
   });
 }
 
+scopedEnv.test('a metropolis lived in for long, with long notes and a long narration, passes the door', async () => {
+  const settlement = generateSettlementPipeline(birthConfig({ settType: 'metropolis' }), null, { seed: 'a1', customContent: {} }) as Row;
+  const notes = 'What was said at the table that night. '.repeat(9_000);
+  const body = JSON.stringify({ type: 'progression', settlement: { ...settlement, dmNotes: notes }, changeType: 'addStressor', changeLabel: 'A siege.', priorNarrative: { ...settlement, thesis: 'Before.', dmNotes: notes } });
+  assertEquals(new TextEncoder().encode(body).length > 1024 * 1024, true);
+  const r = await run(body);
+  assertEquals([r.status, r.prompts.length > 1, Math.max(...r.prompts) < LIMIT], [200, true, true]);
+});
+
 scopedEnv.test('the door is measured in bytes: at its limit a request is taken, one byte over it is refused in a sentence that asks for no second try, with nothing reserved', async () => {
   const sized = (bytes: number) => {
     const whole = JSON.stringify({ type: 'narrative', settlement: TOWN, idempotencyKey: 'k', padding: '' });

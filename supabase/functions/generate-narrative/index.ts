@@ -542,13 +542,13 @@ const STILL_WORKING_MS = 10_000;
 
 // Reject an oversized body up front (mirrors generate-chronicle / ingest-events).
 // The cap bounds abuse/DoS, NOT the provider token bill: what a run sends is bounded
-// by MAX_PROMPT_CHARS, measured on the prompts themselves. 1 MiB holds the largest
+// by MAX_PROMPT_CHARS, measured on the prompts themselves. 2 MiB holds the largest
 // town the site makes, twice over (a progression carries the town and its earlier
-// narration: tests/edgeFunctions/aCityIsNarrated.test.js). Read req.text() with this
+// narration: tests/edgeFunctions/aCityIsNarrated.test.js), with years of notes beside. Read req.text() with this
 // cap before JSON.parse.
 // Exported so the execution tests size their over/under-cap payloads relative to
 // the REAL ceiling — the tests can never silently drift from the handler again.
-export const MAX_BODY_BYTES = 1024 * 1024;
+export const MAX_BODY_BYTES = 2048 * 1024;
 
 /**
  * Refinement passes affected by a progression changeType — OWN-property lookup
