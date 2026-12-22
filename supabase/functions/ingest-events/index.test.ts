@@ -329,6 +329,64 @@ scopedEnv.test('rate limiter admits when underRate=true (control): not a 429', a
   }
 });
 
+/** A body with no declared length, and how much of it was pulled. */
+function endless(url: string, headers: Record<string, string>) {
+  const seen = { pulled: 0 };
+  const body = new ReadableStream<Uint8Array>({
+    pull(c) {
+      if (seen.pulled >= 4 * 1024 * 1024) return c.close();
+      seen.pulled += 4096;
+      c.enqueue(new Uint8Array(4096).fill(32));
+    },
+  });
+  return { seen, req: new Request(url, { method: 'POST', headers, body }) };
+}
+
+scopedEnv.test('a body past 64 KB is 413 while it is read', async () => {
+  const { req, seen } = endless('https://edge/ingest-events', UA);
+  const res = await handleIngestEvents(req);
+  assertEquals(res.status, 413);
+  assertEquals((await res.json()).error, 'too_large');
+  assertEquals(seen.pulled <= 64 * 1024 + 2 * 4096, true, `read ${seen.pulled}`);
+});
+
+scopedEnv.test('no key of a count holds the address, with a device token or without one', async () => {
+  const admin = makeCountingAdmin();
+  __setSupabaseFactory(() => admin.client);
+  try {
+    assertEquals(await batchFrom('203.0.113.7'), 202);
+    const res = await handleIngestEvents(new Request('https://edge/ingest-events', {
+      method: 'POST',
+      headers: { ...UA, 'cf-connecting-ip': '203.0.113.7' },
+      body: JSON.stringify({ events: [{ event: 'homepage_view', seq: 0 }] }),
+    }));
+    assertEquals(res.status, 202);
+    const keys = admin.calls.map((c) => c.key);
+    assertEquals(keys.length, 6);
+    for (const key of keys) assertEquals(key.includes('203.0.113'), false, key);
+    assertEquals(/^ipall:[0-9a-f]{64}$/.test(keys[0]), true, keys[0]);
+    assertEquals(/^ip:[0-9a-f]{64}$/.test(keys[5]), true, keys[5]);
+  } finally {
+    __setSupabaseFactory(null);
+  }
+});
+
+scopedEnv.test('each count passes on "true" alone: an empty answer is 429 with zero writes', async () => {
+  for (const silent of ['ipall:', 'ipday:', 'u:']) {
+    const admin = makeCountingAdmin();
+    const count = admin.client.rpc;
+    admin.client.rpc = (fn: string, args: { p_key?: string }) =>
+      String(args.p_key).startsWith(silent) ? Promise.resolve({ data: null, error: null }) : count(fn, args);
+    __setSupabaseFactory(() => admin.client);
+    try {
+      assertEquals(await batchFrom('203.0.113.7'), 429, silent);
+      assertEquals(admin.upserts, [], silent);
+    } finally {
+      __setSupabaseFactory(null);
+    }
+  }
+});
+
 // ── Bot-wave velocity telemetry (item 4) ─────────────────────────────────────
 
 scopedEnv.test('recordVelocity counts within the window and prunes samples that age out', () => {
