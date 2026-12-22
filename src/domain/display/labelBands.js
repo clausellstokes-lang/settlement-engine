@@ -234,6 +234,19 @@ export const SUBSISTENCE_TWIN = 'Subsistence economy';
 const PAST_SURVIVAL = Object.freeze(['comfortable', 'prosperous', 'wealthy']);
 
 /**
+ * WHAT IS PRINTED FOR A STORED COMPLEXITY LABEL (the second pass, rows 559 and 570 to 573). The record keeps the producer's
+ * string, which the bands, the causes and the state prose are keyed on; the page prints these words in its place.
+ * @type {Readonly<Record<string, string>>}
+ */
+export const COMPLEXITY_PRINTED = Object.freeze({
+  [COMPLEXITY_LABEL.HIGHLY_DIVERSIFIED]: 'Highly diversified: many income sources, none far ahead',
+  [COMPLEXITY_LABEL.DIVERSIFIED]: 'Diversified: income from many sources',
+  [COMPLEXITY_LABEL.CONCENTRATED]: 'Concentrated: it leans on a few income sources',
+  [COMPLEXITY_LABEL.LIMITED]: 'Limited: few income sources for a place this size',
+  [COMPLEXITY_LABEL.SUBSISTENCE]: 'Subsistence: households live on what they raise and make',
+});
+
+/**
  * The complexity label as the Economics tab prints it under the Prosperity word.
  * @param {{ economicComplexity?: unknown, prosperity?: unknown } | null | undefined} eco `economicState`
  * @returns {unknown} the record's label, or its twin
@@ -241,5 +254,6 @@ const PAST_SURVIVAL = Object.freeze(['comfortable', 'prosperous', 'wealthy']);
 export function complexityLabelShown(eco) {
   const label = eco?.economicComplexity;
   const purse = typeof eco?.prosperity === 'string' ? eco.prosperity.trim().toLowerCase() : '';
-  return label === COMPLEXITY_LABEL.SUBSISTENCE && PAST_SURVIVAL.includes(purse) ? SUBSISTENCE_TWIN : label;
+  if (label === COMPLEXITY_LABEL.SUBSISTENCE && PAST_SURVIVAL.includes(purse)) return SUBSISTENCE_TWIN;
+  return typeof label === 'string' && Object.hasOwn(COMPLEXITY_PRINTED, label) ? COMPLEXITY_PRINTED[label] : label;
 }

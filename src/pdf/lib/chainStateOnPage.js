@@ -23,9 +23,9 @@ import { supplyLineWord } from '../../domain/display/supplyLineWord.js';
 export const CHAIN_STATE_WORDS = Object.freeze({
   impaired: 'Supply disrupted',
   running: 'Running',
-  entrepot: 'Entrepôt',
+  entrepot: 'Transit',
   magically_sustained: 'Magically Sustained',
-  operational: 'Operational',
+  operational: 'Running',
 });
 
 /**

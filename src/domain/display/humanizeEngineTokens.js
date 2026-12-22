@@ -223,9 +223,9 @@ const DISPLAY_LEXICON = Object.freeze({
     isolated: 'No trade route',
   }),
   supplyChainStatus: Object.freeze({
-    operational: 'Operational',
+    operational: 'Running',
     running: 'Running',
-    entrepot: 'Transhipment hub',
+    entrepot: 'Transit',
     vulnerable: 'Vulnerable',
     impaired: 'Impaired',
   }),

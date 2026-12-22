@@ -22,6 +22,7 @@
 // THE ONE markdown/HTML escaper, shared with the standalone world importer. It
 // lives under foundry-module/ because that folder IS the shipped Foundry module
 // and must stay self-contained, so the dependency runs app → module.
+import { terrainPrinted } from '../domain/display/printedNames.js';
 import { stripViabilityToken } from '../domain/display/viabilityFilter.js';
 import { escapeMarkdown } from '../../foundry-module/scripts/markdownEscape.js';
 import { PDF_VARIANTS, shouldInclude, faithChapterVisible } from '../pdf/variants.js';
@@ -43,7 +44,7 @@ import { tradeListsAsPrinted, revenuesOffTheLists, plainGoodName } from '../doma
 import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 import { resourceDisplayName } from '../domain/display/resourceDisplayName.js'; // TAIL-EXPORTS-JOURNAL batch 2 (E1): the tab's resource name
 import { foodwaysLineOf } from '../domain/foodways.js';
-import { tradePillWord } from '../domain/display/tradePillWord.js'; // SURFACES-3 item 2 (r3): the tab's pill word
+import { tradeGoodPrinted, tradePillWord } from '../domain/display/tradePillWord.js'; // SURFACES-3 item 2 (r3): the tab's pill word
 import { foodWordShown } from '../domain/display/foodWordShown.js';
 // TAIL-EXPORTS-JOURNAL-2 batch 3 (the chair's rulings E3, E12): a row that lives on what a siege, an outbreak or a famine
 // stops is marked by the tabs' one leaf, and the page says once that its rows are of ordinary times.
@@ -116,7 +117,7 @@ function overviewPage(vm, { historyPrinted = true } = {}) {
     kv('Tier', id.tier),
     kv('Population', id.population != null ? formatCount(id.population) : id.population),
     kv('Dominant race', id.dominantRace),
-    kv('Terrain', id.terrain),
+    kv('Terrain', terrainPrinted(id.terrain)),
     kv('Government', id.governmentType),
     kv('Prosperity', o.prosperity),
     inCrisisRow(o.prosperityInCrisis),
@@ -287,7 +288,7 @@ function identityPage(vm, settlement = vm.raw) {
   return md(
     kv('Layout', id.layout),
     kv('Age', id.age),
-    kv('Trade access', id.tradeAccess ? humanize(id.tradeAccess) : null),
+    kv('Trade route', id.tradeAccess ? humanize(id.tradeAccess) : null),
     kv('Governing power', id.anchor.governingName),
     // EXPORTS-B24 · B2: the PDF's notes box: the generated notes in a town or larger, held to their rows' declarations; the user's own always.
     kv('Cultural notes', cultureOnPage(settlement, id.anchor.culturalNotes).notes),
@@ -406,7 +407,7 @@ function resourcesPage(vm) {
   return md(
     lede(resourcesHeadline(r)),
     '',
-    kv('Terrain', r.terrain),
+    kv('Terrain', terrainPrinted(r.terrain)),
     kv('Strategic value', typeof r.strategicValue === 'object' ? (r.strategicValue?.label ?? r.strategicValue?.value) : r.strategicValue),
     // LEFT-PDF L19: the grounds the houses prove print under the list's own title, as the Resources tab prints them (the
     // view row's `nearbyProven`; a ground used up is in `nearbyDepleted`)
@@ -418,7 +419,7 @@ function resourcesPage(vm) {
       // E1 (TAIL-EXPORTS-JOURNAL batch 2): the resource by the name the Resources tab's card prints, through the tab's own
       // leaf (ResourcesTab.jsx :: ResourceChainCard: plainGoodName(resourceDisplayName(rawResource))), not a humanize of
       // the journal's own ("gold/silver ore", "Oasis Water" beside the tab's "Gold and silver ore", "Oasis and water rights").
-      r.chainRows.map(c => `| ${esc(goodNamePrinted(plainGoodName(resourceDisplayName(c.resource))))} | ${esc(c.status)} | ${esc(c.processing || '—')} | ${esc(c.output ? String(c.output).split(', ').map(goodNamePrinted).join(', ') : '—')} |`)) : null, // SPELLING 5 (E): the printed names read the table at the print site
+      r.chainRows.map(c => `| ${esc(goodNamePrinted(plainGoodName(resourceDisplayName(c.resource))))} | ${esc(c.status)} | ${esc(c.processing || '—')} | ${esc(c.output ? String(c.output).split(', ').map(tradeGoodPrinted).join(', ') : '—')} |`)) : null, // SPELLING 5 (E): the printed names read the table at the print site
   );
 }
 

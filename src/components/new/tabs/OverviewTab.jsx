@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { terrainPrinted } from '../../../domain/display/printedNames.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicOverview.css';
 import { crisisHookFor } from '../../../domain/crisis/crisisHooks.js';
@@ -248,7 +249,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
     <span data-testid="overview-identity-fact">population {formatCount(r.population)}</span>,
     r.config?.tradeRouteAccess ? <span data-testid="overview-identity-fact" className="lk-overview-caps">{r.config.tradeRouteAccess.replace(/_/g,' ')}</span> : null,
     hist.age ? <span data-testid="overview-identity-fact">{hist.age} years old</span> : null,
-    terrainInHead && ra.terrain ? <span>{ra.terrain}</span> : null,
+    terrainInHead && ra.terrain ? <span>{terrainPrinted(ra.terrain)}</span> : null,
   ].filter(Boolean).map((p, i) => <React.Fragment key={i}>{p}</React.Fragment>);
   const headLines = (
     <>
@@ -265,7 +266,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
       {/* THE SPATIAL LAYOUT IS CUT FROM THIS PAGE (the owner, 2026-11-01, X-37); `spatialLayout` stays in the record. */}
       {/* the town's character in the kit's curly marks (FIXES 6, (T7) (b)), as the History tab's quotation prints them */}
       {hist.historicalCharacter&&<p className="lk-head__line lk-i">{`\u201C${hist.historicalCharacter}\u201D`}</p>}
-      {!terrainInHead&&ra.terrain&&<CommaLine items={[ra.terrain]} />}
+      {!terrainInHead&&ra.terrain&&<CommaLine items={[terrainPrinted(ra.terrain)]} />}
     </>
   );
   // The Table View trigger, moved here from the removed DM Summary tab (X-5). Router-gated on the flag.

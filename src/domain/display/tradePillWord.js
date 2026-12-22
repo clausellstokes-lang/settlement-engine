@@ -12,6 +12,8 @@
  * Pure: no randomness, no clock, no write.
  */
 import { resourceDisplayName } from './resourceDisplayName.js';
+import { goodNamePrinted } from './goodNamesPrinted.js';
+import { printedName } from './printedNames.js';
 
 /**
  * @param {unknown} item the list's entry as printed (`tradeListDisplay.js :: tradeListsAsPrinted`)
@@ -19,5 +21,13 @@ import { resourceDisplayName } from './resourceDisplayName.js';
  * @returns {string} the pill's word
  */
 export function tradePillWord(item, side) {
-  return side === 'imports' ? resourceDisplayName(item) : String(item ?? '');
+  if (side !== 'imports') return tradeGoodPrinted(String(item ?? ''));
+  const word = resourceDisplayName(item);
+  // Row 566: nobody brings in a vein of ore; the good is precious metals, as the exports have it.
+  return word === 'Precious metal veins' ? 'Precious metals' : tradeGoodPrinted(word);
+}
+
+/** A good's printed name outside the two lists' own reading (an output, a local product, an export's name). @param {string} name @returns {string} */
+export function tradeGoodPrinted(name) {
+  return printedName(goodNamePrinted(name));
 }

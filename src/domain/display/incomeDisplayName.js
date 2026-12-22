@@ -16,13 +16,24 @@
 
 /** @type {Readonly<Record<string, string>>} */
 export const INCOME_DISPLAY_NAMES = Object.freeze({
-  'Church Tithes': 'Temple Tithes',
-  'Church Tithes & Rents': 'Temple Tithes & Rents',
+  'Church Tithes': 'Temple tithes',
+  'Church Tithes & Rents': 'Temple tithes & rents',
 });
+
+/** The catalogue's other income rows, in the sentence case every list of the page is in (row 575). Print only. */
+const INCOME_SENTENCE_CASE = Object.freeze(Object.fromEntries([
+  'Agricultural Rents', 'Apothecary & Alchemy', 'Arcane Economy', 'Arcane Industry', 'Banking Fees', 'Building Stone Sales',
+  'Clay Sales', 'Coal Sales', 'Court Fees & Fines', 'Enchanted Goods Premium', 'Entrepôt Trade', 'Financial Services',
+  'Gate Tolls', 'Grain Sales', 'Guild Fees', 'Guild Licensing', 'Herbalist & Apothecary', 'International Commerce',
+  'Iron & Metalwork', 'Iron Ore Sales', 'Magical Trade Revenue', 'Market Taxes', 'Military Extraction', 'Military Levy',
+  'Pilgrim Trade', 'Port Duties', 'Precious Metal Sales', 'Property Rents', 'River Tolls', 'Salt Sales',
+  'Security Contracts', 'Spellcasting Services', 'Stone Quarrying', 'Subsistence Production', 'Timber Trade',
+  'Toll Revenue', 'Wool & Textile Trade',
+].map((name) => [name, name.charAt(0) + name.slice(1).toLowerCase()])));
 
 /** THE CRIMINAL LINE'S ONE NAME, whatever criminal house fills it (CRIME 7; the owner's words of 2026-12-21: "should just be
  * named underground economy"). The row keeps the name its house gave it: the reader's hides and the treasury match that one. */
-export const CRIMINAL_LINE_NAME = 'Underground Economy';
+export const CRIMINAL_LINE_NAME = 'Underground economy';
 /** The names the making gives the criminal row (`domain/criminalIncome.js :: criminalIncomeLabel`), for a row or a name with no flag. */
 const CRIMINAL_ROW_NAMES = new Set(['Criminal Syndicate Revenue', "Thieves' Guild Revenue", 'Smuggling Network Revenue', 'Shadow Economy (untaxed)', 'Black Market Revenue']);
 /** Is this the criminal line (its flag, or a name the making gives it)? @param {unknown} rowOrName @returns {boolean} */
@@ -48,7 +59,8 @@ export function incomeDisplayName(rowOrName) {
     : (rowOrName && typeof rowOrName === 'object' ? /** @type {{ source?: unknown }} */ (rowOrName).source : null);
   if (typeof raw !== 'string' || !raw) return '';
   if (isCriminalLine(rowOrName)) return CRIMINAL_LINE_NAME;
-  return Object.hasOwn(INCOME_DISPLAY_NAMES, raw) ? INCOME_DISPLAY_NAMES[raw] : raw;
+  if (Object.hasOwn(INCOME_DISPLAY_NAMES, raw)) return INCOME_DISPLAY_NAMES[raw];
+  return Object.hasOwn(INCOME_SENTENCE_CASE, raw) ? INCOME_SENTENCE_CASE[raw] : raw;
 }
 
 export default incomeDisplayName;

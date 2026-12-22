@@ -111,7 +111,7 @@ function RumorCard({ rumor, nameFor }) {
 function Column({ title, rumors, emptyText, nameFor }) {
   return (
     <div className="lk-rumors-group">
-      <GroupLabel count={rumors.length}>{title}</GroupLabel>
+      <GroupLabel count={`(${rumors.length})`}>{title}</GroupLabel>
       {rumors.length === 0 ? (
         <p className="lk-rumors-none">
           {emptyText}

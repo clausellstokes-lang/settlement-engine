@@ -373,7 +373,9 @@ export function localProductionAsPrinted(settlement, options = {}) {
     if (bought.has(item) && !worked) return false; // (v): bought in, and the leaf does not say it is worked here
     return worked || (!!makers && ownHouses.some((n) => makers.some((w) => n.includes(w))));
   });
-  return withMagicRule(displayTradeList(kept, /** @type {Parameters<typeof factsOf>[0]} */ (settlement), { side: 'exports' }), settlement, options); // MS-1 (the chair's word "LOCAL")
+  const printed = withMagicRule(displayTradeList(kept, /** @type {Parameters<typeof factsOf>[0]} */ (settlement), { side: 'exports' }), settlement, options); // MS-1 (the chair's word "LOCAL")
+  // Row 620: one thing is named once ("Honey" beside "Honey and beeswax").
+  return printed.some((x) => x.toLowerCase() === 'honey and beeswax') ? printed.filter((x) => x.toLowerCase() !== 'honey') : printed;
 }
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { chainPrintName } from './chainPrintName.js';
@@ -1152,7 +1154,7 @@ export function foodCarriersShown(carriers, channel) {
  * @returns {string}
  */
 export function importsEmptyLineShown(fb) {
-  return Number(fb?.importCoverage) > 0 ? ONLY_FOOD_IMPORTED : 'No recorded imports.';
+  return Number(fb?.importCoverage) > 0 ? ONLY_FOOD_IMPORTED : 'No imports recorded.';
 }
 /** VETOABLE (BAR6-ECON): the twin of "No recorded imports." where the food row brings food in. */
 export const ONLY_FOOD_IMPORTED = 'Only food is brought in.';

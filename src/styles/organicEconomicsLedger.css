@@ -23,6 +23,8 @@
 .lk-ledger-lists { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem 2rem; }
 @container lkpage (min-width: 44rem) { .lk-ledger-lists { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .lk-ledger-lists .lk-roll__list { columns: 1; }
+/* Row 621: the settlement's own line under the two lists takes the space its other lines have. */
+.lk-ledger-lists ~ .lk-ledger-desk { margin-top: 1rem !important; }
 .lk-ledger-part { margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px solid var(--_hairline); }
 .lk-ledger-transit { color: var(--oc-ink-blue, #2a3a7a); }
 .lk-ledger-necessity { color: var(--_rubric); }

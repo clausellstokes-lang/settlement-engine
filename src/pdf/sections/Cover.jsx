@@ -8,6 +8,7 @@
  *
  * Editable: cover.name, cover.subtitle, cover.tagline, cover.campaign.
  */
+import { terrainPrinted } from '../../domain/display/printedNames.js';
 import { Page, View, Text, Image } from '@react-pdf/renderer';
 import { sheet, palette, type, page as pageGeo, toneBg, pt, swatch } from '../theme.js';
 import { EditableText } from '../primitives/Editable.jsx';
@@ -148,7 +149,7 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
   const name = ident.name || settlement?.name || 'Unnamed settlement';
   const tier = ident.tier || (settlement?.tier ? cap(settlement.tier) : '');
   const race = ident.dominantRace || settlement?.dominantRace || settlement?.race || '';
-  const region = ident.terrain || settlement?.terrain || settlement?.region || '';
+  const region = terrainPrinted(ident.terrain || settlement?.terrain) || settlement?.region || '';
   const subtitle = [tier, race && cap(race), region && cap(region)].filter(Boolean).join('  ·  ');
 
   // Stat strip values
