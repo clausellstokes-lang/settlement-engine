@@ -75,7 +75,8 @@ export async function fetchAutoReloadStatus() {
       .select('state, amount_cents, credits_delta, month_bucket')
       .order('created_at', { ascending: false });
     if (error || !Array.isArray(data)) { console.debug('[autoReload] status unavailable', error?.message ?? error); return null; }
-    const counted = new Set(['succeeded', 'pending', 'requires_action']);
+    // What was charged, or is being: a reload that waits for the bank's confirmation has charged nothing (row 940).
+    const counted = new Set(['succeeded', 'pending']);
     const thisMonthSpentCents = data
       .filter((r) => r.month_bucket === bucket && counted.has(r.state))
       .reduce((sum, r) => sum + (Number(r.amount_cents) || 0), 0);

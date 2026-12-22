@@ -57,6 +57,7 @@ describe('fetchAutoReloadStatus', () => {
     h.attempts = { data: [
       { state: 'pending', amount_cents: 459, credits_delta: 23, month_bucket: bucket },
       { state: 'succeeded', amount_cents: 500, credits_delta: 25, month_bucket: bucket },
+      { state: 'requires_action', amount_cents: 700, credits_delta: 35, month_bucket: bucket }, // the bank's word is waited for: not charged
       { state: 'failed', amount_cents: 300, credits_delta: 10, month_bucket: bucket },       // not counted
       { state: 'succeeded', amount_cents: 999, credits_delta: 50, month_bucket: '2000-01' }, // other month
     ], error: null };
