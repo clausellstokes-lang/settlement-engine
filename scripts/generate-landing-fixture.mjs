@@ -396,8 +396,8 @@ const STOCK_NARRATION = 'The road comes up through Cnocby, past stands of mounta
  *
  * The tag is now decided HERE, from the event's own `impactKind`, for every kind
  * the landing has a chip for. A kind this table does not name keeps its slot's
- * tag (a religious-pact betrayal is honestly both faith and betrayal, and is
- * left as its slot reads). Which beats SHIP is unchanged — the slot patterns are
+ * tag (a religious-pact betrayal is honestly both faith and betrayal: the
+ * faith slot's reads faith, the war slot's betrayal). Which beats SHIP is unchanged — the slot patterns are
  * the chair's call (the `townFirst` note above).
  * @enforced-by tests/build/landingChronicleTagCategory.test.js
  */
@@ -422,7 +422,10 @@ export const CHRONICLE_TAG_OF_IMPACT = Object.freeze({
  */
 export function chronicleTagFor(entry, slot) {
   const own = CHRONICLE_TAG_OF_IMPACT[/** @type {keyof typeof CHRONICLE_TAG_OF_IMPACT} */ (String(entry?.impactKind ?? ''))];
-  return own ? { kind: own.kind, tone: own.tone } : { kind: slot.kind, tone: slot.tone };
+  if (own) return { kind: own.kind, tone: own.tone };
+  // A broken faith pact picked by the war slot is a betrayal, not a war (NEW WORDS 2, row 5); the faith slot keeps its own.
+  if (slot.kind === 'war' && /betrayal/.test(String(entry?.impactKind ?? ''))) return { kind: 'betrayal', tone: slot.tone };
+  return { kind: slot.kind, tone: slot.tone };
 }
 
 /**
