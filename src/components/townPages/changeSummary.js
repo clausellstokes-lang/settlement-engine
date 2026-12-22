@@ -1,5 +1,5 @@
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
-import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js';
+import { institutionDisplayNameShownIn, institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 import { CARD_KINDS } from '../../domain/display/galleryVeil.js';
@@ -16,6 +16,8 @@ import { exportLine, importLine, leftPlace, partPage } from '../../copy/townPage
 export const aToZ = (words) => orderByName(words, (w) => w);
 /** An institution's name as the dossier prints it for this town (the label seam read through the door). */
 export const instName = (name, town) => institutionDisplayNameShownIn(String(name || ''), town) || String(name || '');
+/** The same as a sentence about it says it, the catalogue's figures left out ("Merchant guilds"; REMOVING 1, (u)). */
+export const houseLabel = (name, town) => institutionHouseLabelShownIn(String(name || ''), town) || String(name || '');
 /** A crisis's name as the Compendium prints it (TOWN PAGES 3). @param {string} type */
 // (T6, STEP 5) a crisis's name in sentence case, as the page's other labels; the stored label is not changed
 export const crisisName = (type) => crisisNamePrinted(String(STRESS_TYPE_MAP[/** @type {keyof typeof STRESS_TYPE_MAP} */ (type)]?.label || type || ''));
@@ -34,7 +36,7 @@ export function summary(step, before, after) {
   const entryOf = (kind, id, field) => [after, before].flatMap((town) => (Array.isArray(town?.history?.[field]) ? town.history[field] : [])).find((e) => CARD_KINDS[kind].idOf(e) === id);
   const named = (thing) => {
     switch (thing?.kind) {
-      case 'institution': return instName(thing.name, after || before);
+      case 'institution': return houseLabel(thing.name, after || before);
       case 'power': return thing.name;
       case 'person': return personName(thing.id);
       case 'export': return exportLine(String(goodNamePrinted(thing.label)));
@@ -75,7 +77,9 @@ export function summary(step, before, after) {
   /** @type {string[]} */
   const warn = [];
   for (const line of step.left) {
-    const place = leftPlace(line.cause, named(line.thing) || '', town, typeof line.where === 'string' ? line.where : '');
+    const where = typeof line.where === 'string' ? line.where : '';
+    // a part of the crisis is told by its house, which the door gives by the stored name
+    const place = leftPlace(line.cause, named(line.thing) || '', town, line.cause === 'lever_empty' ? where.replace(/:(.*)$/, (_all, house) => `:${houseLabel(house, after || before)}`) : where);
     if (!place) continue;
     if ('warn' in place) { if (!warn.includes(place.warn)) warn.push(place.warn); continue; }
     if ('changed' in place) { if (!lists.change.includes(place.changed)) lists.change.push(place.changed); continue; }

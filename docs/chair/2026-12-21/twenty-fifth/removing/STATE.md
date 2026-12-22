@@ -12,7 +12,7 @@ BUILT, the order (k) to (p) with the owner's later words of 2026-12-22:
   words along), and the commit that lays the ruler's cut of legitimacy once and never mixes shares and sums.
 CASES: `removalKeepsTheSeat` 8, `removalLeavesNoWords` 2, `townChangingPage` 5, `townPagesDelete` 3, one each in `rumourEdits` and
 `personAttributeTie`, and the re-aimed ones below.
-PICTURES at 1280, looked at: `pictures/change-institutions-1280.jpg`, `npc-delete-1280.jpg`, `rumour-1280.jpg`.
+PICTURES at 1280, looked at: `pictures/change-institutions-1280.jpg`, `rumour-1280.jpg`, and the three named under (v).
 
 THE LAST PIECE, (q) to (t), by the chair's order of 09:13 and 09:16 UTC on 2026-12-22:
 - (q) `src/domain/townEdit/removeEntry.js`: `remove-event`, `remove-tension`, `remove-tie`, `remove-quarrel`, each `{ kind, id }`, the id the
@@ -32,6 +32,21 @@ NOT AS THE LETTER of (q), each told on the page before Save:
 - A HIGH quarrel had turned the direction of the powers' note; what it was before is not on the record, so it goes back to the one its writer
   gives in a quiet year ("declining" beside a landholding power, else "stable").
 - The economy's own sentence of a shortage is the economy's, and stays where a tension that said the same goes.
+
+(u) AND (v), by the chair's order of 09:39 UTC on 2026-12-22, one commit each:
+- (u) `leftPlace` says the thing and what it lacks, with no verb ("Merchant guilds, now without an NPC"); a house by its label, without the
+  catalogue's figures (`institutionHouseLabelShownIn`; the function of the order keeps them). Four lines the order does not name take the same
+  form: `face_not_made`, `handler_house_gone`, `lever_empty`, and "{name}, still named on {pages}". The names pressed under "Add" and
+  "Remove" stay as the list prints them, since two sizes of one house share a label.
+- (v) `src/components/townPages/NameChoice.jsx`, over `AddingNames.jsx`: "Tie", "Affiliation" and "Role" are names to press in columns, one
+  chosen; the search field over more than twelve. Whom a tie stands with now is in the list, on the black blot. The line over the roles is
+  the maker's own words and no longer narrows the list; the search field does. No drop-down list is left on the two pages.
+CASES: `leftWithoutAVerb` 1; re-aimed: `townPagesNewPersonOrder`, `townPagesPersonDice`, `townPagesDelete`, `noFoldOnASettlementsPage` (its
+excuse for the drop-down list is gone). HELD FOR READER 5: `townPagesPersonOneDoor.test.jsx:182`, by the chair's word of 09:55 UTC.
+PICTURES: `npc-top-1280.jpg`, `npc-tie-to-delete-1280.jpg`, `add-npc-1280.jpg`. The NPC's page of a city is about 18,000 px tall, more than
+the browser paints in one picture at twice the density, so it is shown in two.
+NOT FINISHED: `personAttributePresentation`, `generationForkCensus`, `rulerPlaceLaw` and `editCorpusRatchet` were stopped at 15 minutes, together,
+with no result. They are not said to pass.
 
 MEASURE (`measure/measure.mjs`, 60 settlements, 293 removals; `measure/sequences.mjs`, about 960 removals in runs of seven):
 - No error, no refusal. The seat moved by a removal: before, 27 of 56 crises and 2 of 59 institutions; now only where Occupiers leave.

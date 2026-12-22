@@ -22,6 +22,7 @@ import { isLiveInstitution } from '../../domain/institutions/institutionRoster.j
 import { faceOfInstitution } from '../../data/institutionalCatalog.js';
 import DieMark from './DieMark.jsx';
 import DeleteChoice from './DeleteChoice.jsx';
+import NameChoice from './NameChoice.jsx';
 import WhatChanges, { toldOf } from './WhatChanges.jsx';
 import { tellTogether } from './useChosenSteps.js';
 import '../../styles/editKit.css';
@@ -62,6 +63,9 @@ const AS_ROW = Object.freeze({ whiteSpace: 'normal', textAlign: 'left', justifyC
 
 /** "None" for a tie, as the door takes it (townEdit/personAttribute.js :: NO_TIE; that module loads lazily, with the listers). */
 const NO_TIE = 'none';
+/** The choice of none, first in its list: a tie to nobody, no house. */
+const NOBODY = Object.freeze({ key: NO_TIE, name: W.none });
+const UNAFFILIATED = Object.freeze({ key: '', name: W.unaffiliated });
 /** The parts a page lists, each a key, the attribute, its part. */
 const PARTS = Object.freeze([
   ['name', 'name', null], ['temperament', 'temperament', 'temperament'], ['flaw', 'temperament', 'flaw'],
@@ -375,14 +379,14 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
               onPress={() => reroll(key)} disabled={off} />
           )}
         </div>
-        {key !== 'name' && (options.length > 0 || listed?.none) && (
+        {/* A TIE: the people's names to press, "None" first (REMOVING 1, (n) and (v)): the person's own tie goes and nothing takes its place. Whom
+            it stands with now, whom the lister leaves out, stands among them on the black blot */}
+        {key === 'tie' && (options.length > 0 || listed?.none) && (
+          <NameChoice first={listed?.none ? NOBODY : null} groups={[{ names: orderByName([...new Set([...(shown ? [String(shown)] : []), ...options])], words).map((option) => ({ key: option, name: String(words(option)) })) }]} chosen={shown ? String(shown) : listed?.none ? NO_TIE : null}
+            onChoose={(option) => pick('tie', option)} labelledBy={labelId} find={W.findPerson} example={W.findPerson} disabled={off} />
+        )}
+        {key !== 'name' && key !== 'tie' && options.length > 0 && (
           <ul className="tp-roll" data-blot-set="">
-            {/* A TIE'S FIRST CHOICE IS NONE (REMOVING 1, (n)): the person's own tie goes and nothing takes its place */}
-            {key === 'tie' && listed?.none && (
-              <li className="tp-item" data-town-choice={NO_TIE}>
-                <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={!shown} disabled={off} onClick={() => { if (shown) pick(key, NO_TIE); }}>{W.none}</Button>
-              </li>
-            )}
             {options.map((option) => {
               const r = rows ? rows[inOrder.indexOf(option)] : null;
               return (
@@ -419,12 +423,14 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     return orderByGroup(standing, {
       nameOf: (entry) => entry.label || institutionDisplayNameShownIn(String(entry.inst.name), base),
       groupOf: (entry) => (entry.category ? printedGroupingOf(tokenCase(entry.category)) : ''),
-    }).map(({ label, members }) => ({ group: label, entries: members }));
+    }).map(({ label, members }) => ({ word: label, names: members.map((entry) => ({ key: String(entry.inst.name), name: String(entry.label || institutionDisplayNameShownIn(String(entry.inst.name), base)) })) }));
   }, [base]);
   // THE ROLE, FILTERED TO THE HOUSE PICKED: the house's own face where the catalogue gives it one; unaffiliated, every role
   const house = institution && base ? (Array.isArray(base.institutions) ? base.institutions : []).find((i) => i && i.name === institution) || null : null;
   const houseFace = house ? faceOfInstitution(house) : null;
-  const roleOptions = houseFace ? [houseFace] : orderByName(domain?.roles || [], roleWords); // A to Z as printed (row 15); the pool it is drawn from stays
+  // A to Z as printed (row 15); the pool it is drawn from stays. The line over the names is the maker's own words, and hides none of them
+  const roleOptions = useMemo(() => (houseFace ? [houseFace] : orderByName(domain?.roles || [], roleWords)), [houseFace, domain]);
+  const roleGroups = useMemo(() => [{ names: roleOptions.map((r) => ({ key: r, name: roleWords(r) })) }], [roleOptions]);
 
   return (
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading || W.addPerson} data-town-page={fresh ? 'new-person' : 'person'}>
@@ -452,28 +458,16 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
             ))}
             {card && SECTIONS.filter(([id]) => id === 'name').map(([id, words, parts]) => section(id, words, parts.map(([key, sub]) => roll(key, sub, `tp-person-${id}-head`))))}
             {fresh && section('affiliation', W.affiliation, card ? <p className="tp-name tp-current">{institution ? instName(institution) : W.unaffiliated}</p> : (
-              <select className="lk-search" aria-labelledby="tp-person-affiliation-head" value={institution} disabled={working}
-                onChange={(e) => { setInstitution(e.target.value); setRole(''); }}>
-                <option value="">{W.unaffiliated}</option>
-                {houseGroups.map(({ group, entries }) => (
-                  <optgroup key={group || '-'} label={group}>
-                    {entries.map((entry) => <option key={entry.inst.name} value={entry.inst.name}>{entry.label || instName(entry.inst.name)}</option>)}
-                  </optgroup>
-                ))}
-              </select>
+              <NameChoice first={UNAFFILIATED} groups={houseGroups} chosen={institution} onChoose={(name) => { setInstitution(name); setRole(''); }}
+                labelledBy="tp-person-affiliation-head" find={W.findInstitution} example={W.searchInstitutions} disabled={working} />
             ))}
             {fresh && section('role', W.role, card ? <p className="tp-name tp-current">{[...(domain?.roles || []), ...(houseFace ? [houseFace] : [])].includes(String(card.role)) ? roleWords(String(card.role)) : String(card.role || '')}</p> : (
               <>
                 <div className="tp-part" data-town-part="role">
                   <textarea className="tp-line-edit" rows={1} value={role} maxLength={domain?.bound('role', domain?.roles.map(roleWords))} aria-labelledby="tp-person-role-head" disabled={working || !domain}
                     onChange={(e) => setRole(e.target.value.replace(/[\r\n]+/g, ' '))} onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
-                  <ul className="tp-roll tp-roll--roles" data-blot-set="">
-                    {roleOptions.filter((r) => !role.trim() || roleWords(r).toLowerCase().includes(role.trim().toLowerCase())).map((r) => (
-                      <li key={r} className="tp-item" data-town-choice={r}>
-                        <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={roleWords(r) === role} disabled={working} onClick={() => setRole(roleWords(r))}>{roleWords(r)}</Button>
-                      </li>
-                    ))}
-                  </ul>
+                  <NameChoice key={institution} groups={roleGroups} chosen={roleOptions.find((r) => roleWords(r) === role) ?? null} onChoose={(r) => setRole(roleWords(r))}
+                    labelledBy="tp-person-role-head" find={W.findRole} example={W.searchRoles} disabled={working} />
                 </div>
                 <p className="tp-act"><Button variant="secondary" size="sm" disabled={working || !role.trim() || !domain} onClick={add}>{W.add}</Button></p>
               </>
