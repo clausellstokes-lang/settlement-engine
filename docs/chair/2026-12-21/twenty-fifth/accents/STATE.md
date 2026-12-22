@@ -33,9 +33,10 @@ Lane `lane/accents-2026-12-22`, cut from `65a2563e34`. The towns for the owner: 
 
 - Norse: dottir, Asrid. South Asian: the ending "-devi" (the map marks it inside whole names). Arabic: Malik among the men, by the ruling.
 - Gaelic: the six, and 123 given names. The map held the culture's lists and had missed most of the maker's own Gaelic lists: 10 of the
-  men's and 17 of the women's names had a mark. A second reader should read these 123; they are the words this lane adds under `gaelic`.
+  men's and 17 of the women's names had a mark. The chair read them all on 2026-12-22 (10:08 UTC): they stand, and
+  four more are marked by that word (Noisiu, Maighdlin, Fineamhain, Meibhin). They are the words this lane adds under `gaelic`.
 - LEFT PLAIN, NOT SURE: Cuan (also the word for a harbour among the towns), Rigan, Rioghan, Seafra, Siothrun, Comhdhan, Crochan,
-  Maolruadhain, Noisiu, Cilline, Ciar, Mairenn, Muadnat, Murainn, Sabha, Eistir, Maighdlin, Meibhin, Fineamhain, Finiuin, Michealin,
+  Maolruadhain, Cilline, Ciar, Mairenn, Muadnat, Murainn, Sabha, Eistir, Finiuin, Michealin,
   Eile, Rionann, Riobhca, Naoimi, Seacailin, Steise, Luigsech, Odarnat, Ailidh, Murdag. The English forms with O' stay plain (O'Healy).
 
 ## FOR STRIKING
@@ -105,5 +106,5 @@ Lane `lane/accents-2026-12-22`, cut from `65a2563e34`. The towns for the owner: 
 ## RESUME PLAN
 
 1. All of (a) to (e) is built and pushed. Nothing is held.
-2. A second reader for the 123 Gaelic names; strike a word in `second-pass/ACCENTS.json`, in `nameFormPoolsCeltic.js` and in the fixture.
+2. The Gaelic names are read and stand. To strike a word: strike it in `second-pass/ACCENTS.json`, in `nameFormPoolsCeltic.js` and in the fixture.
 3. At the join: take this lane's ACCENTS.json over the record's; the second chair's `plainLetters.js` is the same file.

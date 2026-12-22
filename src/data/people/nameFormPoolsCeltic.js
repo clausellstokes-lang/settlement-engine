@@ -17,7 +17,7 @@
 /** THE GAELS' MEN'S GIVEN NAMES: the list's own, in the convention, then the Gaels of the second reading (N-126 point 2 (c)). */
 const GAELIC_MEN = Object.freeze(['Cael', 'Declan', 'Finn', 'Máel Coluim', 'Niall', 'Pátraic', 'Ruaidrí', 'Tadc', 'Áedán', 'Brian',
   'Domnall', 'Eógan', 'Fergus', 'Ímar', 'Lorcán', 'Rian', 'Tormod', 'Uilleam', 'Fergal', 'Ciarán', 'Diarmait', 'Garbán', 'Illann',
-  'Máel Sechnaill', 'Noisiu', 'Oisín', 'Rónán', 'Ultán', 'Óengus', 'Bairre', 'Donnchad', 'Eochaid', 'Fiachra', 'Irial', 'Cilline',
+  'Máel Sechnaill', 'Noísiu', 'Oisín', 'Rónán', 'Ultán', 'Óengus', 'Bairre', 'Donnchad', 'Eochaid', 'Fiachra', 'Irial', 'Cilline',
   'Lóegaire', 'Máel Muire', 'Niamhán', 'Odrán', 'Amalgaid', 'Ragallach', 'Scandlán', 'Tigernach', 'Amairgin', 'Baethgalach', 'Coirpre',
   'Daig', 'Éanán', 'Flann', 'Gilla Críst', 'Muirchertach', 'Nechtan', 'Congalach', 'Senchan', 'Toirdelbach', 'Ualgarg',
   'Áed', 'Cathal', 'Conchobar', 'Cormac', 'Murchad', 'Tuathal', 'Feidlimid', 'Flaithbertach', 'Conall', 'Cináed', 'Mac Bethad',
@@ -55,10 +55,10 @@ const GAELIC_WOMEN = Object.freeze(['Brigit', 'Ciar', 'Derdriu', 'Gráinne', 'N�
   'Máire', 'Caitríona', 'Aghna', 'Bláth', 'Earnait', 'Faoiltighearna', 'Fiadhnait', 'Mealla', 'Moncha', 'Murainn',
   'Oilbhe', 'Sabha', 'Abaigeal', 'Aibhilín', 'Aimilíona', 'Allsún', 'Annábla', 'Annstás', 'Eileanóir', 'Eimíle',
   'Eistir', 'Labhaoise', 'Mairsil', 'Maible', 'Maitilde', 'Marta', 'Agata', 'Proinnséas', 'Seosaimhthín', 'Sisíle', 'Sosanna',
-  'Steise', 'Barrdhubh', 'Dearbhfhorghaill', 'Fineamhain', 'Finiuin', 'Flannait', 'Meibhin', 'Beatrais', 'Caireann', 'Cristín',
+  'Steise', 'Barrdhubh', 'Dearbhfhorghaill', 'Fíneamhain', 'Finiuin', 'Flannait', 'Meibhín', 'Beatrais', 'Caireann', 'Cristín',
   'Cristíona', 'Eibhleann', 'Eile', 'Michealin', 'Póilín', 'Rionann', 'Stiofáinín', 'Cobhlaith', 'Dubhchobhlaigh', 'Forbflaith',
   'Traoine', 'Aignes', 'Riobhca', 'Rút', 'Naoimi', 'Seacailin', 'Muinice', 'Ailidh', 'Anna', 'Bluinse', 'Lil', 'Mada',
-  'Maighdlin', 'Muraod', 'Aithche', 'Alaidh', 'Annag', 'Barabal', 'Beathag', 'Beileag', 'Beitris', 'Cairistìona', 'Ciorstaidh',
+  'Maighdlín', 'Muraod', 'Aithche', 'Alaidh', 'Annag', 'Barabal', 'Beathag', 'Beileag', 'Beitris', 'Cairistìona', 'Ciorstaidh',
   'Deòiridh', 'Ealasaid', 'Eilidh', 'Fionnghal', 'Frangag', 'Lileas', 'Liùsaidh', 'Marsaili', 'Mòrag', 'Muireall', 'Murdag',
   'Nandag', 'Oighrig', 'Raghnaid', 'Seònag', 'Seònaid', 'Sìleas', 'Sìneag', 'Teàrlag', 'Teasag']);
 
