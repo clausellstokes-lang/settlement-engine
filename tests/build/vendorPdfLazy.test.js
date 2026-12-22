@@ -1272,14 +1272,14 @@ describe.runIf(distExists)('Tier 9.7 — vendor-pdf lazy load contract', () => {
     .filter(f => f.endsWith('.js'))
     .filter(f => readFileSync(join(assetsDir, f), 'utf-8').includes(sentinel));
 
-  it.skipIf(!requireDistRead || HELP_POPOVER_MOUNTED)('while HelpPopover is mounted by no file: the guidance registry sentinel is in NO chunk (the registry does not ship)', () => {
-    expect(
-      chunksCarrying('GUIDANCE_REGISTRY_LAZY_SENTINEL'),
-      'the guidance registry ships while no file mounts HelpPopover: something else reaches the retained GUIDANCE_REGISTRY object, so its lazy-leaf guard must be re-read',
-    ).toEqual([]);
-  });
-
-  it.skipIf(!requireDistRead || !HELP_POPOVER_MOUNTED)('once HelpPopover is mounted: the guidance registry sentinel is PRESENT in some lazy chunk (non-vacuity)', () => {
+  it.skipIf(!requireDistRead)('the guidance registry ships exactly when HelpPopover is mounted: its sentinel is in NO chunk while no file mounts it, and in a lazy chunk once one does', () => {
+    if (!HELP_POPOVER_MOUNTED) {
+      expect(
+        chunksCarrying('GUIDANCE_REGISTRY_LAZY_SENTINEL'),
+        'the guidance registry ships while no file mounts HelpPopover: something else reaches the retained GUIDANCE_REGISTRY object, so its lazy-leaf guard must be re-read',
+      ).toEqual([]);
+      return;
+    }
     expect(
       chunksCarrying('GUIDANCE_REGISTRY_LAZY_SENTINEL').length,
       'the guidance registry sentinel was tree-shaken out of every chunk: the lazy-leaf guard above would be vacuous. Ensure a lazy consumer reads the retained GUIDANCE_REGISTRY object (HelpPopover does, through whisperById).',
@@ -1328,17 +1328,17 @@ describe.runIf(distExists)('Tier 9.7 — vendor-pdf lazy load contract', () => {
     expect(importersOf('ActionLine').length, 'the stricter scan the worlds are read with finds them too').toBeGreaterThan(0);
   });
 
-  it.skipIf(!requireDistRead || SURVEYOR_NOTE_MOUNTED)('while SurveyorNote is mounted by no file: the guidance notes sentinel is in NO chunk (the sidecar does not ship)', () => {
-    const carriers = readdirSync(assetsDir)
-      .filter(f => f.endsWith('.js'))
-      .filter(f => readFileSync(join(assetsDir, f), 'utf-8').includes('GUIDANCE_NOTES_LAZY_SENTINEL'));
-    expect(
-      carriers,
-      'the guidance notes sidecar ships while no file mounts SurveyorNote: something else reaches guidanceNotes.js, so its lazy-leaf guard must be re-read',
-    ).toEqual([]);
-  });
-
-  it.skipIf(!requireDistRead || !SURVEYOR_NOTE_MOUNTED)('once SurveyorNote is mounted: the guidance notes sentinel is PRESENT in some lazy chunk (non-vacuity)', () => {
+  it.skipIf(!requireDistRead)('the guidance notes ship exactly when SurveyorNote is mounted: their sentinel is in NO chunk while no file mounts it, and in a lazy chunk once one does', () => {
+    if (!SURVEYOR_NOTE_MOUNTED) {
+      const carriers = readdirSync(assetsDir)
+        .filter(f => f.endsWith('.js'))
+        .filter(f => readFileSync(join(assetsDir, f), 'utf-8').includes('GUIDANCE_NOTES_LAZY_SENTINEL'));
+      expect(
+        carriers,
+        'the guidance notes sidecar ships while no file mounts SurveyorNote: something else reaches guidanceNotes.js, so its lazy-leaf guard must be re-read',
+      ).toEqual([]);
+      return;
+    }
     const carriers = readdirSync(assetsDir)
       .filter(f => f.endsWith('.js'))
       .filter(f => readFileSync(join(assetsDir, f), 'utf-8').includes('GUIDANCE_NOTES_LAZY_SENTINEL'));
@@ -1366,14 +1366,14 @@ describe.runIf(distExists)('Tier 9.7 — vendor-pdf lazy load contract', () => {
   });
 
   // RE-AIMED (2026-12-21, POP-UPS 5), split by the world as the guidance registry's above: SurveyorGlossary is mounted by no file.
-  it.skipIf(!requireDistRead || SURVEYOR_GLOSSARY_MOUNTED)('while SurveyorGlossary is mounted by no file: the glossary sentinel is in NO chunk (it does not ship)', () => {
-    expect(
-      chunksCarrying('GLOSSARY_LAZY_SENTINEL'),
-      'the glossary sentinel ships while no file mounts SurveyorGlossary: something else retains the GLOSSARY object, so its lazy-leaf guard must be re-read',
-    ).toEqual([]);
-  });
-
-  it.skipIf(!requireDistRead || !SURVEYOR_GLOSSARY_MOUNTED)('once SurveyorGlossary is mounted: the glossary sentinel is PRESENT in some lazy chunk (non-vacuity)', () => {
+  it.skipIf(!requireDistRead)('the glossary ships exactly when SurveyorGlossary is mounted: its sentinel is in NO chunk while no file mounts it, and in a lazy chunk once one does', () => {
+    if (!SURVEYOR_GLOSSARY_MOUNTED) {
+      expect(
+        chunksCarrying('GLOSSARY_LAZY_SENTINEL'),
+        'the glossary sentinel ships while no file mounts SurveyorGlossary: something else retains the GLOSSARY object, so its lazy-leaf guard must be re-read',
+      ).toEqual([]);
+      return;
+    }
     expect(
       chunksCarrying('GLOSSARY_LAZY_SENTINEL').length,
       'the glossary sentinel was tree-shaken out of every chunk — the lazy-leaf guard above would be vacuous. Ensure a lazy consumer reads the retained GLOSSARY object (SurveyorGlossary → HealthPip does).',
