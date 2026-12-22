@@ -126,8 +126,9 @@ it('PRESENCE: 215 exists, re-states get_unlisted_dossier and creates the version
   // SERVER-VEIL 13 (217, (11)): 217 re-stated the served object's overrides line; 225 re-states it through the copy
   // RE-AIMED (the chair's named change (2)(c) of 2026-12-21): 226 and then 227, the chain's newest file that states it, re-state
   // the players' read (was: 225)
-  const M227 = files.find((f) => f.startsWith('227_'));
-  expect(lastDefiner('_party_link_served')).toBe(M227);
+  // RE-AIMED, by the second chair's word of 2026-12-22: 243 re-states it with two fences (was: 227)
+  const M243 = files.find((f) => f.startsWith('243_'));
+  expect(lastDefiner('_party_link_served')).toBe(M243);
 });
 
 describe('215 on the whole chain', () => {

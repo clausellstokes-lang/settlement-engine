@@ -153,7 +153,24 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
   // RE-AIMED (10), by the chair's word of 00:22 UTC on 2026-12-22: the last definer is 233, which re-states 217's body with exactly
   // these lines added and none of 217's lost; 217 beside 214, below, as it stood
   const LAST = files.find((f) => f.startsWith('233_'));
-  expect(lastDefiner('_gallery_sanitize_public_json')).toBe(LAST);
+  // RE-AIMED, by the second chair's word of 2026-12-22: the last definer is 243, which re-states 233's body with exactly these lines
+  // in the place of 233's; 233 beside 217, below, as it stood
+  const NEWEST = files.find((f) => f.startsWith('243_'));
+  expect(lastDefiner('_gallery_sanitize_public_json')).toBe(NEWEST);
+  const [of233, of243] = [sanitizerOf(LAST), sanitizerOf(NEWEST)];
+  expect(of243.filter((l) => !of233.includes(l)).map((l) => l.trim())).toEqual([
+    "gathered jsonb[]; -- 243: a list's kept parts, laid down once",
+    '-- 243: a value that holds nothing is itself (the last line of this function), and is not asked for',
+    "sanitized := case when jsonb_typeof(child) in ('object', 'array') then public._gallery_sanitize_public_json(child, path || key) else child end;",
+    "gathered := '{}';",
+    "sanitized := case when jsonb_typeof(child) in ('object', 'array') then public._gallery_sanitize_public_json(child, path) else child end; -- 243",
+    'gathered := gathered || sanitized;',
+    'return to_jsonb(gathered);',
+  ]);
+  const taken = ['      sanitized := public._gallery_sanitize_public_json(child, path || key);', "    out := '[]'::jsonb;", '      sanitized := public._gallery_sanitize_public_json(child, path);', '        out := out || jsonb_build_array(sanitized);'];
+  expect(of233.filter((l) => !of243.includes(l)), "233's four lines").toEqual(taken);
+  expect(of243.filter((l) => of233.includes(l)), "every other line of 233's, in its place (its list's last `return out;` with the four)")
+    .toEqual(of233.filter((l, i) => !taken.includes(l) && i !== of233.lastIndexOf('    return out;')));
   const [was, is] = [sanitizerOf(RESTATER), sanitizerOf(LAST)];
   const at = is.findIndex((l, i) => l !== was[i]);
   const cut = is.length - was.length;

@@ -275,10 +275,12 @@ describe('(j) the hard names: nothing else moves', () => {
         const pageIds = new Set((await pages(cured.slug)).flatMap((p) => KINDS.flatMap((k) => veilCardsOf(p, k).map((card) => `${k}:${veilCardId(k, card)}`))));
         for (const [name, b, x] of [['gallery', base.gallery, cured.gallery], ['link', base.link, cured.link]]) {
           const strip = (v) => JSON.parse(JSON.stringify(v, (k, y) => (['public_slug', 'slug', 'published_at', 'updated_at', 'created_at'].includes(k) || (k === 'id' && typeof y === 'string' && /^[0-9a-f-]{36}$/.test(y)) ? '·' : y)));
-          const [bd, xd] = [b.gallery_member_overrides.$veil.deltas, x.gallery_member_overrides.$veil.deltas];
+          // RE-AIMED (253, the second chair's named change of 2026-12-22): a hide is served only where its card is served, with this cure
+          // or without it, so the cured hides are read beside the maker's own (was: beside the hides served without the cure)
+          const [bd, xd] = [opts.overrides.$veil.deltas, x.gallery_member_overrides.$veil.deltas].map((ds) => ds.map((d) => Object.fromEntries(Object.entries(d).sort())));
           const rest = (v) => strip({ ...v, gallery_member_overrides: { ...v.gallery_member_overrides, $veil: { ...v.gallery_member_overrides.$veil, deltas: null } } });
           expect(JSON.stringify(rest(x)), `${c.label} ${road} ${name}: all but the hides`).toBe(JSON.stringify(rest(b)));
-          // the cured hides are the base's in order, each the same, or its address moved to a card the page draws (the same
+          // the cured hides are the maker's in order, each the same, or its address moved to a card the page draws (the same
           // kind and field, from an id the page does not draw), or left out (an id the page does not draw)
           const parse = (a) => (a.startsWith('card:') ? /^card:([^:]+):([\s\S]+)$/.exec(a) : /^field:([^:]+):([\s\S]+):([^:]+)$/.exec(a));
           const undrawn = (d) => { const m = typeof d.address === 'string' && parse(d.address); return !!m && !pageIds.has(`${m[1]}:${m[2]}`); };
