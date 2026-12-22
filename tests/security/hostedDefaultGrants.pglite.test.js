@@ -296,6 +296,8 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
         '_gallery_apply_member_overrides(jsonb,jsonb,jsonb,boolean,boolean,boolean)',
         '_gallery_sanitize_public_json(jsonb,text[])',
         '_gallery_world_snapshot_is_safe(jsonb)',
+        // FIX 8: before 244 a client is handed this one (SERVER since 244)
+        'bump_map_import(text)',
         // FIX 4: before 232 the hosted default hands a client these two (NOBODY since 232)
         'has_role(uuid,text[])',
         'profile_has_premium_access(uuid)',
