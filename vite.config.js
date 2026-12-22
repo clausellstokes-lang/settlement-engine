@@ -1057,8 +1057,12 @@ export default defineConfig({
           // from main.jsx / lookups / src/kernel seeds), so nothing eager loses a byte.
           // THE CURE IS THE PLACEMENT, NEVER THE CEILING — the ceiling was already
           // raised once at §880.8 and is not the answer to a code change's own cost.
+          // SINCE THE GOVERNMENTS (2026-12-22) that probe reads otherwise: the seat's passage (seat/wayOfRuling.js), which
+          // engine-core holds, draws the way of ruling with it, so a chunk of its own was fetched by the first load as an edge out
+          // of engine-core into a lazy chunk. It rides `det-math`, the eager core its own arithmetic comes from: the same bytes,
+          // one request fewer. @enforced-by tests/architecture/engineCoreLazyEdge.test.js
           if (id.includes('/src/kernel/detPow.js'))
-            return 'det-pow';
+            return 'det-math';
 
           if (id.includes('/src/kernel/'))
             return 'kernel';
