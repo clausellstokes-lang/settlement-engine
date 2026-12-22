@@ -39,7 +39,7 @@ beforeEach(() => {
 afterEach(cleanup);
 const WAITS = 'Confirming your purchase…';
 const LATE = 'Payment received, not yet confirmed. Reload later (ref cs_1).';
-const NOT_YET = 'The payment is not confirmed yet';
+const NOT_YET = 'Your purchase is not confirmed yet'; // RE-AIMED: sheet 7, row 763
 const visit = () => render(<BuyThisDossier settlement={{ name: 'Zq Ford' }} saveId="s1" />);
 
 describe('one settlement\'s PDF is sold once', () => {
