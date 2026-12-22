@@ -16,17 +16,20 @@ function place({ tier = 'town', name = 'Merchants', kind = 'merchant', power = 4
 }
 
 describe('who holds the seat', () => {
-  test.each([
+  test('by the key the contest stored', () => { for (const [seat, over, said] of [
     ['strongest', {}, 'The Merchants rule because no other power here is as strong.'],
     ['none_stronger', {}, 'The Merchants rule because no other power here is stronger.'],
     ['old_order', {}, 'The Merchants rule because the town is used to it, and no other power here is stronger.'],
     ['bad_name', {}, 'The Merchants rule because the town lost its trust in those who held the seat before.'],
     ['good_name', { others: [['Military', 45]] }, 'The Merchants rule because the town still trusts them, though the Military is stronger.'],
+    ['old_order_over', { others: [['Religion', 45]] }, 'The Merchants rule because the town is used to it, though Religion is stronger.'],
+    ['old_order_over', {}, 'The Merchants rule because the town is used to it.'],
+    ['strongest', { others: [['Religion', 40]] }, 'The Merchants rule because no other power here is stronger.'],
     ['good_name', {}, 'The Merchants rule because the town still trusts them.'],
     ['alone', { others: [], name: 'Elders', kind: 'government', tier: 'thorp' }, 'The Elders rule because no other power stands here.'],
-  ])('%s', (seat, over, said) => {
+  ]) {
     expect(whyLineOf(place({ ...over, way: 'steward', why: { seat } }))).toMatch(new RegExp(`^${said.replace(/[.]/g, '\\.')} A steward rules here for `));
-  });
+  } });
   test('a power of one takes its own verb, and Religion no article', () => {
     expect(whyLineOf(place({ name: 'Military', kind: 'military', others: [] }))).toContain('The Military rules because');
     expect(whyLineOf(place({ name: 'Religion', kind: 'religious', others: [] }))).toContain('Religion rules because');
@@ -65,6 +68,11 @@ describe('how they rule', () => {
 });
 
 describe('a reason the record denies is not said', () => {
+  test('the strength of the ruler, where another power has grown past it', () => {
+    expect(whyLineOf(place({ others: [['Religion', 45]] }))).toBe('They rule as a council, as merchants like it.');
+    expect(whyLineOf(place({ others: [['Religion', 45]], why: { seat: 'good_name', way: [{ key: 'near_equal' }] } })))
+      .toBe('The Merchants rule because the town still trusts them, though Religion is stronger. They rule as a council because Religion is too strong to be left out.');
+  });
   const far = { way: [{ key: 'far_ahead' }] };
   test('the printed shares', () => {
     expect(whyLineOf(place({ way: 'crown', power: 60, others: [['Religion', 20]], why: far }))).toContain('because there is no one they must share it with');
@@ -86,15 +94,15 @@ describe('a reason the record denies is not said', () => {
 describe('where no line is owed', () => {
   test('a folded place, a changed seat, no seat', () => {
     const s = place();
-    expect(whyLineOf({ ...s, powerStructure: { ...s.powerStructure, seat: { ...s.powerStructure.seat, from: 'folded' } } })).toBe('');
-    expect(whyLineOf({ ...s, powerStructure: { ...s.powerStructure, seat: { ...s.powerStructure.seat, why: null } } })).toBe('');
-    expect(whyLineOf({})).toBe('');
-    expect(whyLineOf(null)).toBe('');
+    expect(whyLineOf({ ...s, powerStructure: { ...s.powerStructure, seat: { ...s.powerStructure.seat, from: 'folded' } } })).toBeNull();
+    expect(whyLineOf({ ...s, powerStructure: { ...s.powerStructure, seat: { ...s.powerStructure.seat, why: null } } })).toBeNull();
+    expect(whyLineOf({})).toBeNull();
+    expect(whyLineOf(null)).toBeNull();
   });
   test('a reader is told nothing from a record that was not faced', () => {
     const s = place({ name: 'Organized Crime', kind: 'criminal' });
-    expect(whyLineOf(s, { audience: 'reader' })).toBe('');
-    expect(whyLineOf(s)).not.toBe('');
+    expect(whyLineOf(s, { audience: 'reader' })).toBeNull();
+    expect(whyLineOf(s)).not.toBeNull();
   });
 });
 

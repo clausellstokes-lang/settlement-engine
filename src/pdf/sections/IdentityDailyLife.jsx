@@ -53,7 +53,7 @@ export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse })
     id.terrain        ? { label: 'Terrain',       value: humanize(id.terrain) } : null,
     id.layout         ? { label: 'Layout',        value: humanize(churchLineShown(id.layout, settlement)) } : null,
     id.age != null    ? { label: 'Age',           value: `${id.age} years` } : null,
-    id.governmentType ? { label: 'Government',    value: humanize(id.governmentType) } : null,
+    id.government || id.governmentType ? { label: 'Government', value: id.government || humanize(id.governmentType) } : null,
     id.tradeAccess    ? { label: 'Trade Access',  value: humanize(id.tradeAccess) } : null,
     founded           ? { label: 'Founded',       value: founded } : null,
   ].filter(Boolean);

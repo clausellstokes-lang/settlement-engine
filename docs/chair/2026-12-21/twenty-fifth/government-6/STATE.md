@@ -23,6 +23,29 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
     record denies.
   - The kinds read are those of factionArchetypes.js: noble, merchant, religious, military, arcane, craft, criminal,
     government, occupation. The crisis keys: under_siege, wartime, plague_onset, succession_void.
+  - One key more by the chair's rule of the seat: `old_order_over`. What the page's figures deny is not said: with a
+    stronger power on the page `strongest`, `none_stronger` and `old_order` say nothing, and the way's sentence stands alone.
+- D. ONE 13, the blocs and movements: `src/data/blocNames.js` (212 rows, 71 new names, the power each leans on),
+  `src/domain/seat/blocRows.js`. A place born under a law above 2 writes the new name and `of` (an archetype; the folk's
+  is `government`), and `movement: true`, on each bloc's row: the crisis powers, the neighbour's, the second claimant of a
+  niche, the Realm's risen houses, the list a maker adds from. Older places keep name and row, byte for byte.
+  - FOR GOVERNMENT 4 AND 5: `blocLeansOn(row, { occupied })` gives the power a row leans on, stored or told by an old name;
+    null for a power. Such a row takes no slider and stands under its power.
+  - A reader of an old name's words reads the new name through `bornNameOf` (`basePowerNames.js`, one line changed there).
+  - Seen with the law's number let in on a copy of my own: 150 places with every crisis forged under law 3, no throw, no old
+    name left anywhere in the record, no membership that names no row.
+- E. The print, the Foundry module, the exports. `src/domain/display/governmentHead.js :: governmentHeadOf(settlement,
+  { audience })` gives `{ government, seat, ruler, how, why }`, null for a record without `powerStructure.seat`: such a
+  record prints as it did. FOR GOVERNMENT 4: the same reading for the head of the page.
+  `blocRows.js :: blocsUnderTheirPowers(rows, seatKind, { occupied })`: the list of powers with each bloc under its power.
+  The export's entry carries `government` (the head, read off the record it serves); the standalone module prints it.
+- C. TWO 10, the titles: `src/data/cultureOfficeTitles.js :: officeTitleOfSeat(seat, sex)`, and `officeTitleIn({ ..., seat })`
+  asks it first. FOR GOVERNMENT 4 (ONE 7): hand the record's seat in; it gives a council's first member's title too. The
+  owner's standing case (the widow under "Wizard Queen") is `tests/data/titleOfTheSeat.test.js`: the count of those who work
+  magic and the head of the page; the cast's own half waits for ONE 7.
+- F, first half. ONE 15, the Compendium: "Governments" on the Powers page (each power, its ways A to Z, their names by size,
+  read from the grid by `scripts/generate-compendium-data.mjs`, none under Organized Crime), the note on the seat in the
+  chair's words, and Part 22 of `LISTS.md`: rows 102, 104 (inside each category), 105, 106, 107, 108.
 - Bytes: 150 places of laws 1 and 2 and their rerolled histories hash the same as on cb1d721e76.
 
 ## RED WITHOUT MY CHANGE (seen on cb1d721e76, left)
@@ -30,6 +53,17 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
 - tests/joins/labelJoins.test.js, "no file gains a label-join site" (veilHeldHouseLines.js)
 - tests/lint/tradeListWriters.walker.test.js, "no file writes a trade list outside the census" (goodFit.js, houseWorking.js)
 - tests/property/generatorGoldenMaster.test.js, two cases (609 keys where 525 are stored)
+- tests/generators/pipelinePinnedMode.test.js (A1, A2, A4, A5, A7); tests/generators/bar3People2Rows.test.js (9);
+  tests/domain/voices/voicePlan.test.js (2); tests/domain/powerKindKeepsOnRename.test.js (1);
+  tests/domain/traditionDescription.test.js (2); tests/data/categoryGovernance.test.js (1);
+  tests/lib/instantWorld/mundaneRealmAcceptance.test.js (1); tests/copy/voiceMechanics.test.js (1);
+  tests/lint/sovereigntyLightingContract.walker.test.js (2); tests/lint/writerReach.walker.test.js (its set-up);
+  tests/architecture/powerKindNameReads.test.js (2, of other files' rows)
+- tests/generators/powerEconomyFreshness.test.js; tests/property/statecraftExposureBand.test.js (1);
+  tests/domain/bar7OrderUnderTheLaw.test.js (3); tests/domain/powerProseNameInSentences.test.js (2);
+  tests/domain/tailCrisisBatch8.test.js (2); tests/lint/proseWiringCensus.walker.test.js (10);
+  tests/lint/finalLinesPrintGate.walker.test.js (ARM 3b); tests/ui/compendiumGrammar.test.jsx ("prints the words the pass
+  ruled", "has an index by class")
 
 ## FOR STRIKING (new sentences, old beside new)
 - The Siege, an event of history, for a place born under the law of the governments. Old: "News of approaching danger
@@ -49,15 +83,38 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
   The reasons: every line of `REASON_LINES` in `src/data/governmentWhyLines.js`.
   A crisis: "A war council governs until the siege is lifted." "... until the war is over." "A quarantine council governs
   until the sickness passes." "A regent governs until an heir is agreed."
+- "The Merchants rule because the town is used to it, though the Military is stronger." (`old_order_over`; "though ..." only
+  where the page shows a stronger power).
+- The print. Old: "GOVERNING" with the marked row's name and category; the tag "Governing"; "Governing power". New, for a
+  record with a seat: "GOVERNMENT", "THE SEAT", "RULER", a line each; under them the government's own sentence and the line
+  why; the tag "The seat"; the headline "The Merchants (Merchant Council) govern ..."; the cover "GOVERNED BY Merchant Council
+  . Merchants". The module: "Government:", "The seat:", "Ruler:", and "(the seat)" for "(governing)".
+- The Compendium. Old: "A settlement's government type is the name of the power that governs it. Rule changes hands by one of
+  these causes, ...". New: "Power and government are two things: a power holds the seat, and its government is how it rules.
+  Rule changes hands by one of these causes, ...". New, over "Governments": "The strongest power often holds the seat, but
+  not always. Whoever held it before keeps it while the people trust them, even when another power has grown stronger; that
+  costs the ruler legitimacy." Under "Kinds of power", old: "Government", "The ruling administration and its offices."; new:
+  "Elders and Officials", "The elders of a small place, the officials of a larger one."
 - Not as the map's draft: the powers stand in capitals, as every sentence of the site has them ("The Mages rule"); `bad_name`
   names no earlier holder, because the record keeps none; a wild magic "taught them not to trust one voice alone".
 
+- The 71 names of blocs and movements: `was` beside `name`, row by row, in `src/data/blocNames.js`, letter for letter those of
+  `GOVERNMENTS.json`.
+
 ## TESTS RE-AIMED
-- none
+- tests/architecture/powerKindNameReads.test.js: one row added, `src/domain/seat/blocRows.js`, 1 read: my new file.
+- tests/ui/compendiumGrammar.test.jsx, the Powers section: the order of Part 22, "Governments" added; under a search a
+  ladder now stands by its own words ("crime" no longer brings the other ladder), in the new order.
 
 ## CHOICES NOT BUILT
-- none
+- Part 22, rows 102, 103 and 104, name headings and a second list ("When priorities combine", "Crime and the hall") that
+  stand on no page of this base: the six categories of archetypes stay first, the row of buttons stays (All, then A to Z).
+- The governments of a crisis stand on no list of the Compendium: the order names the five ways alone.
 
 ## RESUME PLAN
-1. Take the lane at its tip; `npm ci`.
-2. Next: D, ONE 13 (the blocs); C, TWO 10 (needs GOVERNMENT 2's grid); E; F.
+1. Take the lane at its tip; `npm ci`. Do NOT merge GOVERNMENT 2's lane at 0798aee470 (it tracks a link named
+   node_modules); the chair names its clean tip.
+2. Left of F: the samples (`src/data/foundingSeeds.js:94-107`, `src/components/organic/samples/towns/*`,
+   `src/components/home/landingFixture.js:130`), the tools named in ONE 15, their baselines by their own scripts.
+3. When GOVERNMENT 3's face stands: read the player export and `whyLineOf(..., { audience: 'reader' })` on it once more.
+4. Then the last word to the chair.

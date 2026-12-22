@@ -100,6 +100,7 @@ import { holdsMembership, membershipsOf } from '../people/membership.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { slugify } from '../../kernel/slugify.js';
 import { advanceNpcGrowthWithFabricAndConsequenceAndLadderAndTraditionsAndRoadsAndCommonsAndAssize } from './assizeKernel.js';
+import { blocNameUnderLaw, nameBlocs } from '../seat/blocRows.js';
 
 /** The mark an emptied ruling house carries while its succession is unresolved.
  *  It is BOTH the once-per-state-change latch for the beat AND the named seam a
@@ -419,8 +420,9 @@ export function densityCandidatePowersFrom(settlement) {
   const out = [];
   for (const category of present) {
     if (seatedCategories.has(category)) continue;
-    const name = POWER_NAME_OF_CATEGORY[category];
-    if (!name || seatedKeys.has(name)) continue;
+    const plain = POWER_NAME_OF_CATEGORY[category];
+    const name = plain && blocNameUnderLaw(plain, settlement); // the governments, ONE 13
+    if (!name || seatedKeys.has(plain) || seatedKeys.has(name)) continue;
     out.push({
       key: name,
       name,
@@ -614,6 +616,7 @@ function applyCadence(fresh, ctx) {
       materializedBy: 'density_cadence',
       materializedAtTick: ctx.tick,
     };
+    nameBlocs([risen], fresh); // the governments, ONE 13: the power it leans on
     const founder = foundingMemberForEmergence({ sid: ctx.sid, tier, house, tick: ctx.tick, powerRow: risen });
     risen.memberNpcIds = [String(founder.id)];
     return {

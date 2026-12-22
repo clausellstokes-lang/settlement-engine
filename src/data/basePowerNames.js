@@ -11,10 +11,12 @@
  * as ONE old name: the twin that presumes no guard, and the city's noble name. No reader of the old names tells the two
  * noble names apart by a rule the other lacks where both are named.
  *
- * A leaf of the data layer: no import, pure, no randomness, no clock.
+ * A leaf of the data layer: its one import is the blocs' table, a leaf; pure, no randomness, no clock.
  * @enforced-by tests/data/basePowerNamesWords.test.js
  * @enforced-by tests/data/basePowerNames.test.js
  */
+
+import { blocOldName } from './blocNames.js'; // the governments, ONE 13: a bloc's new name reads as its old name
 
 /** The old name -> the name a birth writes now. */
 export const BASE_POWER_RENAMES = Object.freeze({
@@ -83,11 +85,11 @@ export function basePowerNameAtBirth(name) {
 
 /**
  * THE READERS' DOOR: a new base name as the old name its readers know (exact name only, the whole name); every other
- * value, an old name among them, as it is. A reader of a power's words reads `bornNameOf(name)` where it read `name`.
+ * value, an old name among them, as it is; a bloc's new name as its old one (`blocNames.js`, the governments, ONE 13). A reader of a power's words reads `bornNameOf(name)` where it read `name`.
  * @template T @param {T} name @returns {T | string}
  */
 export function bornNameOf(name) {
-  return typeof name === 'string' && Object.hasOwn(BORN_NAME, name) ? BORN_NAME[/** @type {keyof typeof BORN_NAME} */ (name)] : name;
+  return typeof name === 'string' && Object.hasOwn(BORN_NAME, name) ? BORN_NAME[/** @type {keyof typeof BORN_NAME} */ (name)] : blocOldName(name);
 }
 
 /**
@@ -96,7 +98,9 @@ export function bornNameOf(name) {
  */
 export function oldNamesOf(name) {
   const olds = Object.keys(BASE_POWER_RENAMES).filter((old) => BASE_POWER_RENAMES[/** @type {keyof typeof BASE_POWER_RENAMES} */ (old)] === name);
-  return olds.length ? [name, ...olds] : [name];
+  if (olds.length) return [name, ...olds];
+  const bloc = blocOldName(name);
+  return bloc === name ? [name] : [name, bloc];
 }
 
 /**

@@ -10,6 +10,7 @@ import { registerStep } from '../pipeline.js';
 import { getMirrorFactionLabel, getOpposeFactionLabel, getMundaneLoreFactionLabel } from '../neighbourGenerator.js';
 import { renormalizeFactionPower } from '../power/rulingStructure.js';
 import { recordTrace } from '../../domain/trace.js';
+import { blocNameUnderLaw, nameBlocs } from '../../domain/seat/blocRows.js';
 
 // Mirror applyLegitimacyMultipliers' label bands (factionDynamics.js) — injected
 // neighbour factions are added AFTER that pass runs (in generatePower), so they
@@ -53,7 +54,7 @@ export function labelUnderWorldLaw(kind, label, worldLaw, relType, neighbourName
 
 registerStep('neighbourFactions', {
   deps: ['generatePower', 'resolveNeighbour'],
-  reads: ['neighbourFacBias', 'neighbourProfile'], // ctx keys this step consumes that another step produces (A+ generators.3 data-flow contract)
+  reads: ['effectiveConfig', 'neighbourFacBias', 'neighbourProfile'], // ctx keys this step consumes that another step produces (A+ generators.3 data-flow contract)
   provides: [],
   mutates: ['powerStructure'], // mirrors neighbour-derived factions into powerStructure.factions in place when a neighbour is bound (A+ P1.7)
   phase: 'power',
@@ -73,10 +74,11 @@ registerStep('neighbourFactions', {
   // Mirror factions
   for (const fType of mirrorFactions) {
     if (!existingTypes.has(fType) && rng.chance(mirrorWeight)) {
-      const mirrorLabel = labelUnderWorldLaw(
+      const mirrorBorn = labelUnderWorldLaw(
         'mirror', getMirrorFactionLabel(fType, relType, neighbourProfile?.name),
         worldLaw, relType, neighbourProfile?.name, rng,
       );
+      const mirrorLabel = mirrorBorn && blocNameUnderLaw(mirrorBorn, ctx.effectiveConfig, neighbourProfile?.name);
       if (mirrorLabel) {
         const power = rng.randInt(10, 30);
         powerStructure.factions.push({
@@ -112,10 +114,11 @@ registerStep('neighbourFactions', {
   // Oppose factions
   for (const fType of opposeFactions) {
     if (!existingTypes.has(fType) && rng.chance(opposeWeight)) {
-      const opposeLabel = labelUnderWorldLaw(
+      const opposeBorn = labelUnderWorldLaw(
         'oppose', getOpposeFactionLabel(fType, relType, neighbourProfile?.name),
         worldLaw, relType, neighbourProfile?.name, rng,
       );
+      const opposeLabel = opposeBorn && blocNameUnderLaw(opposeBorn, ctx.effectiveConfig, neighbourProfile?.name);
       if (opposeLabel) {
         const power = rng.randInt(8, 26);
         powerStructure.factions.push({
@@ -154,6 +157,7 @@ registerStep('neighbourFactions', {
   // integer points summing exactly 100, then refresh each injected faction's
   // band label to match its new percentage power (rawPower keeps the raw value).
   if (powerStructure.factions.length > initialCount) {
+    nameBlocs(powerStructure.factions, ctx.effectiveConfig); // the governments, ONE 13: the power each leans on
     renormalizeFactionPower(powerStructure.factions);
     for (const f of powerStructure.factions) {
       if (f.source === 'neighbour_mirror' || f.source === 'neighbour_opposition') {
