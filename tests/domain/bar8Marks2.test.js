@@ -173,6 +173,6 @@ describe('(6) · K\'s 12f: the Magic tab names no supplier the page marks stoppe
       expect(String(alike(town(seed), (r) => deriveMagicSupplyView(r))?.supply), seed).toMatch(/^[^·]+ · Stopped by the siege\.$/);
     }), 'a stopped supplier named with its stop');
     const at = alike(town('bar0-city-under_siege+famine-rand-46'), (r) => deriveMagicSupplyView(r));
-    expect(at?.supply, 'a supplier at work').toContain("Mages' guild");
+    expect(at?.supply, 'a supplier at work').toContain('Mages’ guild');
   }, 600_000);
 });

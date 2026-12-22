@@ -119,7 +119,7 @@ describe('a place whose government is named for the one who rules', () => {
     expect(say(QUEENS)).toMatch(/^Vilbirg Weise, Heerkönigin, rules Rundreuth\. Poverty and insecurity have cost the Warrior Queen her standing\. Few in Rundreuth still accept her right to rule\. /);
     expect(say({ ...QUEENS, stress: [{ type: 'occupied' }] })).toMatch(/^Vilbirg Weise, Heerkönigin, answers to the occupiers of Rundreuth\. /);
     const seen = entry(QUEENS, queen);
-    expect([seen.shownName, seen.titled, seen.born, seen.cardDoor, seen.cardPowerTail]).toEqual(['Vilbirg Weise', 'Heerkönigin', 'born to the title', null, 'first of Military']);
+    expect([seen.shownName, seen.titled, seen.born, seen.cardDoor, seen.cardPowerTail]).toEqual(['Vilbirg Weise', 'Heerkönigin', 'born to the title', null, 'first of the Military']);
     expect(rootsOf(QUEENS).get(String(queen.id))?.kind).toBe('old-family');
   });
 
