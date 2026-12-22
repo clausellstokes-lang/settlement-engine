@@ -21,9 +21,9 @@
     "vips": "8.18.3"
   },
   "inputs": {
-    "scripts/derive-brand-marks.mjs": "74d7c8430ee1f5654d0fac70ec7edeffd05efe61abc1dd41e54db69661614ebb",
+    "scripts/derive-brand-marks.mjs": "f70908a21b8b40a5b231157d67c95b8fb1fc607229fdc6d1dfb219c5f4d403f4",
     "scripts/inject-ai-provenance.mjs": "0a903b70bec3bc4f4ad8891b3da74c3d42b42fb5f0fd1c6e9456454458c34c08",
-    "scripts/ai-media-provenance.json": "0c06580dd5ea56a8d137ccf62a95e506b36b24e217141e4d1afdf364a5c24021",
+    "scripts/ai-media-provenance.json": "beaf28b01573f17904a913d4d09d0d601134975eaaf0a3e4d3b81b2af11f5312",
     "public/brand/arrow/arrow-strip.webp": "04894de53a083a48d053a7ef6a8597e29d6432ef3420898c7ff59920c9ec9743",
     "public/fonts/Lora-Bold.ttf": "87946e964402ff5a5b1d7eeb09f9a99dda71635a2667d07a5f17af61dc03fb31",
     "public/fonts/Lora-Regular.ttf": "e23dd6917ca78f061c94c8b304c9338cff32b5bb8d00694e58bb3c4f4bdcd9e5"
