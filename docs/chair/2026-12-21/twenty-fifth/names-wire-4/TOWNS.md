@@ -28,12 +28,12 @@ Each town forged as a new settlement is, with ten of its people (a thorp and a h
 
 ## Celtic-inspired: six Welsh towns and three Gaelic
 
-- Tre Coed, a village (Welsh): Hwfa ap Hwfa; Seisyll Hen; Madog; Gwrtheyrn Hael; Llygad ap Morfran Fychan; Gwyn Hen.
-- Castell Gof, a city (Welsh): Madyn ap Heilyn; Hunydd ferch Tegwared; Tannwen ferch Hwfa; Kenvelin Bach; Caridwen Fach; Goewin ferch Arthfael; Erdudfyl the Swift; Gronw ap Kenvelin; Tangwystl ferch Hywel; Eneuawc ferch Gronw.
-- Glan Glas, a metropolis (Welsh): Cigfa ferch Heilyn; Iago ap Heilyn; Ieuaf ap Gwilim; Rodri ap Cynwrig; Lleucu ferch Ifor; Luned ferch Morgant; Bleddri Doeth; Gwyn ap Owain; Gwledyr ferch Ynyr; Caradog ap Gwogan.
-- Pen Mynach, a thorp (Welsh): Lleucu ferch Peredur; Gwir; Nest the Quiet.
+- Tre Coed, a village (Welsh): Hwfa ap Rhiryd; Seisyll Cethin; Madog; Gwrtheyrn Moel; Llygad ap Morfran Fychan; Gwyn Cethin.
+- Castell Gof, a city (Welsh): Madyn ap Heilyn; Hunydd ferch Tegwared; Tannwen ferch Hwfa; Kenvelin Bach; Caridwen Wen; Goewin ferch Arthfael; Erdudfyl Hael; Gronw ap Kenvelin; Tangwystl ferch Hywel; Eneuawc ferch Gronw.
+- Glan Glas, a metropolis (Welsh): Cigfa ferch Heilyn; Iago ap Heilyn; Ieuaf ap Gwilim; Rodri ap Cynwrig; Lleucu ferch Ifor; Luned ferch Morgant; Bleddri Chwith; Gwyn ap Owain; Gwledyr ferch Ynyr; Caradog ap Gwogan.
+- Pen Mynach, a thorp (Welsh): Lleucu ferch Peredur; Gwir; Nest Llwyd.
 - Castell Melyn, a hamlet (Welsh): Erddudnid.
-- Croes Mynach, a village (Welsh): Nest ferch Trahaearn; Cydifor ap Heilyn; Erdudfyl ferch Iago; Ifor; Eneuawc ferch Cyfnerth; Griffri ap Ieuaf; Gwogan ap Hywel; Ithel Cwtta Fychan.
+- Croes Mynach, a village (Welsh): Nest ferch Trahaearn; Cydifor ap Heilyn; Erdudfyl ferch Iago; Ifor; Eneuawc ferch Cyfnerth; Griffri ap Ieuaf; Gwogan ap Hywel; Ithel Melyn Fychan.
 - Muileann Dris, a thorp (Gaelic): Tadc Reamhar.
 - Droichead Ceibh, a hamlet (Gaelic): Fiacha O'Healy; Brian O'Fahy; Maoilios mac Bairre; Clothru; Mael Sechnaill mac Fergus.
 - Balbeith, a town (Gaelic): Blath ingen Cailean; Aimiliona Ni Dowd; Cellach mac Seaghdha; Seachnall MacManus; Breasal mac Caolan; Meibhin ingen Rigan; Forbflaith ingen Art; Brochadh mac Fionnlagh; Niamhan mac Ailill; Lochlainn mac Labhras.

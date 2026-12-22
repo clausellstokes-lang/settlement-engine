@@ -19,6 +19,11 @@ Lane `lane/names-wire-4-2026-12-22`, cut from `cb1d721e76`. The towns for the ow
 - Names counted: Chinese 115 men, 83 women, 156 family names; Japanese 263, 219, 103; Korean 65, 78, 72; Turkic 62 men, 31
   women, 21 tribes, 24 first and 12 second halves; Welsh 72 men, 57 women, 35 first and 42 second halves. No name was untagged.
 
+- The chair's word of 07:23 UTC, two points. The four English by-names leave both Welsh lists, nothing in their place; no other
+  people's own-language list holds one. No father or mother bears the person's own name, in every row that names a parent, at the
+  making and in what the editor offers; also no founder's house of the Slavic-inspired row ("Todor Todorovic"), which prints alike.
+  Only a name that met its own parent is drawn again; no other moves. One case a row: `noOwnParent.test.js`.
+
 ## FOR THE JOIN
 
 - `peopleOfTown` answers null for a row with no blocks. So the highland row gives null, not 'highland', and the
@@ -28,6 +33,8 @@ Lane `lane/names-wire-4-2026-12-22`, cut from `cb1d721e76`. The towns for the ow
 
 ## FOR STRIKING
 
+- The Norse mark "inn ungi" (the Young, N-26 point 6 (a)) is drawn no more: it stood only on a man whose father bore his own name.
+  A stored one still reads.
 - The shares: Chinese 1/2, Japanese 1/4, Korean 1/4; Mongol 7/10, Turkic 3/10; Gaelic 4/5, Welsh 1/5.
 - A Turkic person: three in ten the one name alone, else a tribe; a noble and a ruler their house's tribe.
 - A Welsh person's father is any of the 72 Welsh men (was 12): twelve fathers were too few for a whole town. A Welsh lord or
@@ -57,6 +64,8 @@ Lane `lane/names-wire-4-2026-12-22`, cut from `cb1d721e76`. The towns for the ow
 
 - 1dae2e0275 namesOffered; 7074875694 nameParts; 192a80bdcb townNameJoin; 6977c423b3 nameRowsSteppe; 1ebeda5337 nameRowsCeltic,
   namesOwnLanguage, townNameJoin.
+- The word of 07:23 UTC: nameRowsNorse and namesOwnLanguage (the Norse mark's cases now hold that no one bears it; the Welsh by-names
+  23 and 12 to 19 and 8, by exactly the four).
 - e29b86229a (East-Asian-inspired towns by name): dailyLifeMagicPractitioner, crisisStandInWords, crisisHooks,
   tailDisplayCivicBatch3, bar3PeopleTies (one row), holderTitleForms (two rows), boundCardLines (a witness added).
 - 984db56731 (Celtic-inspired towns by name): crisisHooks, crisisStandInWords, bar4PeopleKinds.
