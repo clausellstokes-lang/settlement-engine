@@ -52,8 +52,10 @@ Files: 244, 250, 252, 256, 257, and 228 to 242 by the chair's word. All of it is
   writes on a card is held to its writers' code, so that a new key goes red.
 - 2eab952eff 257_small_cures.sql (READER 1): every view is counted; a settlement whose picture's address is no web address can be saved again.
   smallCures.pglite.test.js; the views tried with twelve sessions beside the maker's own on a scratch Postgres 16.
-- 2d9f539da0 (257, more; READER 1 and READER 4) a share that is served, of an income or of a power, is a share of the rows that are served, by the page's
+- 2d9f539da0 (READER 1 and READER 4) a share that is served, of an income or of a power, is a share of the rows that are served, by the page's
   own rule, on every road and in an import; servedSharesAddUp.pglite.test.js. Two register rows NOBODY.
+  It stands at the end of 250 (moved there from 257, letter for letter), so that 254 lays its own step round it. Tried once with 254
+  after it: the shares add to 100 on every road, and 254's own 14 cases are green.
 - 5b2149de42 (256, more) 253's line in queue_operator_broadcast, which both files state.
 - (250) 20,000 ordinary events of eight kinds: the night's count and every report answer the same rows before and after.
 - Every line of the three files has a plant that reds its case, taken out.
@@ -75,7 +77,7 @@ Files: 244, 250, 252, 256, 257, and 228 to 242 by the chair's word. All of it is
 - 252, four lines beside READER 1's draft: (B2) the move is written in the transfer's record; (D) the new holder's profile is held first, as (F) holds
   it; (D2) a reversal gives the first holder the day of their own payment back; (K) the line of descent carries the name of its own seat.
 - 257: the settlements whose picture's address is emptied take that day as their last change.
-- 257: the import's road is _shared_veil_whole (226), so that function is stated again as well.
+- 250: the import's road is _shared_veil_whole (226), so that function is stated again as well.
 
 ## RE-AIMED, BY THE CHAIR'S WORD
 - b5249e7a59 surveyorProbeTierSql: a stand-in for account_is_active in its own small schema; no assertion moved.
