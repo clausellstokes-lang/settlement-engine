@@ -20,6 +20,7 @@
 --   claim_due_transfer_payout(): 163.
 --   reelect_transfer_payout(uuid, uuid): 163.
 --   claim_due_buyback_payout(): 164.
+--   sweep_seat_abandonment(): 164.
 --
 -- @rollback: restate each function from the file named beside it. No data moves.
 -- ----------------------------------------------------------------------------
@@ -645,3 +646,102 @@ $$;
 
 revoke all on function public.claim_due_buyback_payout() from public;
 grant execute on function public.claim_due_buyback_payout() to service_role;
+
+-- -- 13. a seat given back for abandonment ends its plan -------------------------------------------------------------
+create or replace function public.sweep_seat_abandonment()
+returns table(action text, seat_id smallint, user_id uuid)
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  caller_role text; v_years int; v_window int; v_count int; v_cents int; r record;
+begin
+  caller_role := coalesce(current_setting('request.jwt.claim.role', true), auth.role());
+  if caller_role <> 'service_role' then
+    raise exception 'sweep_seat_abandonment is service-role only (got: %)', caller_role;
+  end if;
+  v_years := public._seat_stewardship_dial('abandonment_dormant_years', 5);
+  v_window := public._seat_stewardship_dial('abandonment_notice_window_days', 90);
+  v_count := greatest(1, public._seat_stewardship_dial('abandonment_notice_count', 3));
+  v_cents := public._seat_buyback_cents();
+
+  -- B) CLEAR on ANY sign-in after the notice started.
+  for r in
+    update public.founder_seats fs
+      set abandonment_notice_started_at = null, abandonment_notice_count = 0, updated_at = now()
+      where fs.abandonment_notice_started_at is not null
+        and fs.holder_user_id is not null
+        and public._seat_holder_last_active(fs.holder_user_id) is not null
+        and public._seat_holder_last_active(fs.holder_user_id) > fs.abandonment_notice_started_at
+      returning fs.seat_id, fs.holder_user_id
+  loop
+    action := 'cleared'; seat_id := r.seat_id; user_id := r.holder_user_id; return next;
+  end loop;
+
+  -- C) ESCHEAT — window elapsed, no post-notice activity (B already cleared active ones).
+  for r in
+    select fs.seat_id, fs.holder_user_id,
+           case when fs.display_name_status = 'approved'
+                then nullif(btrim(coalesce(fs.display_name_optin, '')), '') end as from_name
+      from public.founder_seats fs
+     where fs.security_status = 'normal'
+       and fs.holder_user_id is not null
+       and fs.abandonment_notice_started_at is not null
+       and fs.abandonment_notice_started_at < now() - make_interval(days => v_window)
+  loop
+    insert into public.founder_seat_transfers (seat_id, from_holder, to_holder, from_display_name, note)
+      values (r.seat_id, r.holder_user_id, null, r.from_name, 'abandonment');
+    insert into public.money_events
+      (event_key, user_id, occurred_at, kind, amount_cents, currency, description, status, metadata)
+      values ('escheat:' || r.seat_id || ':' || to_char(now(), 'YYYYMMDD'), r.holder_user_id, now(),
+              'refund_note', v_cents, 'usd', 'Founder seat abandonment — claimable credit held', 'paid',
+              jsonb_build_object('claimable_cents', v_cents, 'seat_id', r.seat_id))
+      on conflict (event_key) do nothing;
+    update public.founder_seats fs
+       set holder_user_id = null, security_status = 'escheat',
+           display_name_optin = null, display_name_status = 'pending', gallery_author_slug = null,
+           held_since = null, claimed_at = null, original_purchase_at = null, acquired_via = 'purchase',
+           transfer_eligible_at = null, last_transfer_at = null, cooldown_until = null,
+           abandonment_notice_started_at = null, abandonment_notice_count = 0, updated_at = now()
+     where fs.seat_id = r.seat_id;
+    update public.profiles set is_founder = false, updated_at = now() where id = r.holder_user_id;
+    if not exists (select 1 from public.profiles where id = r.holder_user_id and stripe_subscription_id is not null) then -- 252
+      perform public.handle_premium_downgrade(r.holder_user_id);
+    end if;
+    action := 'escheated'; seat_id := r.seat_id; user_id := r.holder_user_id; return next;
+  end loop;
+
+  -- A) START a notice for a newly-past-threshold dormant holder.
+  for r in
+    update public.founder_seats fs
+      set abandonment_notice_started_at = now(), abandonment_notice_count = 1, updated_at = now()
+      where fs.security_status = 'normal'
+        and fs.holder_user_id is not null
+        and fs.abandonment_notice_started_at is null
+        and public._seat_holder_last_active(fs.holder_user_id) is not null
+        and public._seat_holder_last_active(fs.holder_user_id) < now() - make_interval(years => v_years)
+      returning fs.seat_id, fs.holder_user_id
+  loop
+    action := 'notice'; seat_id := r.seat_id; user_id := r.holder_user_id; return next;
+  end loop;
+
+  -- A2) REMINDER — pace additional notices across the window (up to notice_count).
+  for r in
+    update public.founder_seats fs
+      set abandonment_notice_count = fs.abandonment_notice_count + 1, updated_at = now()
+      where fs.abandonment_notice_started_at is not null
+        and fs.security_status = 'normal'
+        and fs.abandonment_notice_count < v_count
+        and now() >= fs.abandonment_notice_started_at
+                     + make_interval(days => (fs.abandonment_notice_count * v_window) / v_count)
+      returning fs.seat_id, fs.holder_user_id
+  loop
+    action := 'notice'; seat_id := r.seat_id; user_id := r.holder_user_id; return next;
+  end loop;
+  return;
+end;
+$$;
+
+revoke all on function public.sweep_seat_abandonment() from public;
+grant execute on function public.sweep_seat_abandonment() to service_role;

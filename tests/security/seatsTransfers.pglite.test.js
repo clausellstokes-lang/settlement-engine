@@ -313,3 +313,17 @@ describe('K: a refund', () => {
     expect(await call('release_founder_seat_on_clawback', SELLER)).toEqual({ released: false });
   });
 });
+
+describe('L: a seat given back for abandonment', () => {
+  it.each([[null, 'free'], ['sub_own', 'premium']])('the plan paid for is %s: the tier after is %s', async (own, tier) => {
+    await founder(SELLER);
+    await q('update public.profiles set stripe_subscription_id = $2 where id = $1', [SELLER, own]);
+    await q("insert into public.settlements (user_id, name, tier, data) values ($1, 'town', 'village', '{}')", [SELLER]);
+    await q("update public.founder_seats set abandonment_notice_started_at = now() - interval '91 days', abandonment_notice_count = 3 where holder_user_id = $1", [SELLER]);
+    await db.exec("set local session_replication_role = replica; update public.profiles set updated_at = now() - interval '6 years'; set local session_replication_role = origin");
+    const rows = await as(null, 'service_role', 'select action, user_id from public.sweep_seat_abandonment()', []);
+    expect(rows).toEqual([{ action: 'escheated', user_id: SELLER }]);
+    expect(await profile(SELLER)).toEqual({ is_founder: false, tier });
+    expect((await q('select access_state from public.settlements where user_id = $1', [SELLER]))[0].access_state).toBe(tier === 'free' ? 'inactive_plan' : 'active');
+  });
+});
