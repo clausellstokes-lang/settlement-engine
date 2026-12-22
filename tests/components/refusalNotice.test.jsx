@@ -101,7 +101,7 @@ async function runLane(store, seed, options) {
  * is live.
  */
 const EVERY_VAR = Object.freeze({
-  size: 'City', max: 'Town', min: 'Hamlet', page: 'Account', path: '/this-page-does-not-exist',
+  size: 'city', max: 'Town', min: 'Hamlet', page: 'Account', path: '/this-page-does-not-exist',
   what: 'in a campaign',
 });
 
@@ -161,19 +161,17 @@ describe('the lane records a reason for every gate it closes', () => {
   // ⛔ A FREE-FORM ANONYMOUS FORGE NO LONGER MEETS EITHER BOUND: the lane clamps it to a
   // Town first (the owner, 2026-10-30). The bounds still judge a SAMPLE FORK, which keeps
   // its curated size (chair ruling, 2026-10-30), so the two sentences are driven there.
-  test('TIER: a size above the ceiling is refused BEFORE the engine, naming the size and the ceiling', async () => {
+  test('TIER: a size above the ceiling is refused BEFORE the engine, naming the size and what is reached without an account', async () => {
     const store = makeStore({ settType: 'city', maxTier: 'town' });
     const result = await runLane(store, undefined, { intent: GENERATION_INTENT_SAMPLE_FORK });
     expect(result).toBeNull();
     expect(store.state.lastRefusal.reason).toBe(REFUSAL_REASONS.TIER);
-    expect(store.state.lastRefusal.vars).toMatchObject({ size: 'City', max: 'Town' });
+    expect(store.state.lastRefusal.vars).toMatchObject({ size: 'city', max: 'Town' });
     expect(engine.run).not.toHaveBeenCalled();
     // …and it renders as words a reader can act on.
     render(<RefusalNotice refusal={store.state.lastRefusal} />);
     const said = screen.getByRole('alert').textContent;
-    expect(said).toContain('City');
-    expect(said).toContain('Town');
-    expect(said).toMatch(/sign in/i);
+    expect(said).toContain('A city needs an account. Without one you can forge a town. Sign in with a free account to forge any size.');
   });
 
   test('TIER TOO SMALL: the FLOOR refusal says the opposite of the ceiling\'s', async () => {
@@ -189,15 +187,14 @@ describe('the lane records a reason for every gate it closes', () => {
     const result = await runLane(store);
     expect(result).toBeNull();
     expect(store.state.lastRefusal.reason).toBe(REFUSAL_REASONS.TIER_TOO_SMALL);
-    expect(store.state.lastRefusal.vars).toMatchObject({ size: 'Thorpe', min: 'Hamlet' });
+    expect(store.state.lastRefusal.vars).toMatchObject({ size: 'thorpe', min: 'Hamlet' });
     expect(engine.run, 'the engine ran despite the floor').not.toHaveBeenCalled();
 
     render(<RefusalNotice refusal={store.state.lastRefusal} />);
     const said = screen.getByRole('alert').textContent;
-    expect(said).toContain('Thorpe');
-    expect(said).toContain('Hamlet');
-    expect(said).toMatch(/sign in/i);
-    // `said` is proven three lines up to carry Thorpe, Hamlet and a sign-in door, so it is
+    // RE-AIMED (the second pass, row 1034): the sentence letter for letter.
+    expect(said).toContain('A thorpe needs an account. Without one you can forge a town. Sign in with a free account to forge any size.');
+    // `said` is proven one line up to carry the floor's whole sentence, so it is
     // anchored: a real sentence, and the absence below is a real absence in it.
     expect(said, 'the floor refusal still speaks the ceiling\'s sentence').not.toContain('past what this account forges');
   });

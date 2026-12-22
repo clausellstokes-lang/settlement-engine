@@ -374,44 +374,27 @@ export const en = Object.freeze({
   // have their words in `errors.*`, written for exactly them and pinned by the
   // error-copy register. Those reasons point at the existing key instead of restating
   // it; the walker follows the pointer and proves it resolves.
-  // ⛔ `{sizes}` IS SUPPLIED BY THE NOTICE, NOT BY THE GATE (the owner, 2026-09-19).
-  // Two of these sentences typed the sizes a sign-in unlocks and so carried the same
-  // stale list the hero did. primitives/RefusalNotice.jsx's `refusalCopy` injects
-  // config/tierFacts.js signInUnlocksSizes() as a DEFAULT var for every reason, so a
-  // refusal can name them without its raiser having to know the ladder — and a raiser
-  // that passes its own `sizes` still wins, because the gate's facts beat a default.
+  // ⛔ A SIZE STANDS IN SMALL LETTERS INSIDE ITS SENTENCE, and every size of the ladder takes "a" (the second pass, row
+  // 1034; store/settlementGenerateAction.js hands it so). "Any size" is what a free account reaches; the tests hold it.
   refusals: {
     dailyCap: {
       rubric: 'Daily limit reached',
-      body:   'Sign in with a free account to keep forging and to reach {sizes}.',
+      body:   'Sign in with a free account to keep forging, in any size.',
     },
-    // ⛔ "THIS ACCOUNT" WAS SAID TO A VISITOR WITH NO ACCOUNT (REVIEW-P F13). The
-    // 2026-09-20 anonymous walk forked the Black Crag sample and was told "A City is
-    // past what THIS ACCOUNT forges" — a sentence that names a thing the reader does
-    // not have, on the one surface whose next clause is an invitation to make one.
-    // `{holder}` is the same class of fact as `{size}` and `{max}`: measured at the
-    // gate, which is the only place the tier is known, and derived in ONE home
-    // (config/tierFacts.js accountHolderPhrase) so the two phrasings cannot drift.
+    // The sentence names nobody's account (REVIEW-P F13): it says what the size needs.
     tier: {
-      rubric: 'Size limit reached',
-      body:   'A {size} is past what {holder} forges; it reaches up to a {max}. Sign in with a free account to reach {sizes}.',
+      rubric: 'Size needs an account',
+      body:   'A {size} needs an account. Without one you can forge a town. Sign in with a free account to forge any size.',
     },
-    // ⛔ THE FLOOR IS NOT THE CEILING, AND THE CEILING'S SENTENCE WAS FALSE ON IT
-    // (§934.34). `isTierAllowed` refuses a RANGE; for a thorpe at an anonymous visitor
-    // the refusal came from the FLOOR and the copy raised was `tier`, which reads "A
-    // Thorpe is past what this account forges; it reaches up to a Town". Its own reason,
-    // its own sentence: what this size costs is an account, not an upgrade, and the
-    // floor is named so the reader knows where the forge starts without one.
+    // The floor's own reason (§934.34); its sentence is the ceiling's since row 1034, for it is true of both.
     tierTooSmall: {
       rubric: 'Size needs an account',
-      body:   'A {size} takes an account. Without one the forge starts at a {min}. Sign in with a free account to reach {sizes}.',
+      body:   'A {size} needs an account. Without one you can forge a town. Sign in with a free account to forge any size.',
     },
-    // The SAME "this account" defect as `tier` above, reached by the other door: this
-    // is the sentence an anonymous visitor meets when a 'random' roll lands over the
-    // ceiling, so it is cured in the same edit rather than left as the next lane's find.
+    // The size a 'random' roll landed on, over the ceiling.
     resolvedTier: {
-      rubric: 'Size limit reached',
-      body:   'The random size came out a {size}, past what {holder} forges, so it was not kept. Pick a size, or sign in with a free account to reach every size.',
+      rubric: 'Size needs an account',
+      body:   'The random size came out a {size}, and a {size} needs an account. Sign in with a free account to forge any size.',
     },
     generationFailed: {
       rubric:  'Not forged',

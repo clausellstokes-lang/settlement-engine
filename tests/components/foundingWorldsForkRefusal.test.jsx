@@ -115,7 +115,7 @@ describe("'Visit <name>' (was 'Fork this sample') — the reviewed click, under 
     // The lane refused (here: the tier gate, the one a fork is still bound by) and
     // recorded why. The surface renders it and stays put.
     store.generateSettlement = vi.fn(async () => {
-      store.lastRefusal = refusalOf(REFUSAL_REASONS.TIER, { size: 'City', max: 'Town' });
+      store.lastRefusal = refusalOf(REFUSAL_REASONS.TIER, { size: 'city', max: 'Town' });
       return null;
     });
     const { onNavigate, samples } = await mount();
@@ -126,8 +126,8 @@ describe("'Visit <name>' (was 'Fork this sample') — the reviewed click, under 
     await waitFor(() => expect(store.generateSettlement).toHaveBeenCalled());
     const alert = await screen.findByRole('alert');
     const said = alert.textContent || '';
-    expect(said, `the notice does not name the size: "${said}"`).toContain('City');
-    expect(said, `the notice does not name the ceiling: "${said}"`).toContain('Town');
+    expect(said, `the notice does not name the size: "${said}"`).toContain('A city needs an account.');
+    expect(said, `the notice does not name what is reached without one: "${said}"`).toContain('Without one you can forge a town.');
     expect(said, `the notice offers no door: "${said}"`).toMatch(/sign in/i);
     expect(onNavigate, 'a refusal navigated away from its own notice').not.toHaveBeenCalled();
   });
@@ -149,7 +149,7 @@ describe("'Visit <name>' (was 'Fork this sample') — the reviewed click, under 
   });
 
   test('a fresh click clears the previous refusal before it starts', async () => {
-    store.lastRefusal = refusalOf(REFUSAL_REASONS.TIER, { size: 'City', max: 'Town' });
+    store.lastRefusal = refusalOf(REFUSAL_REASONS.TIER, { size: 'city', max: 'Town' });
     await mount();
     expect(screen.getByRole('alert')).toBeTruthy();
     fireEvent.click(forkButtons()[0]);

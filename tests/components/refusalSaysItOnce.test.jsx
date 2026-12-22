@@ -112,7 +112,7 @@ const refusesWith = (reason, vars = null) => vi.fn(async (_seed, options) => {
   return null;
 });
 
-const CITY_VARS = { size: 'City', max: 'Town', holder: accountHolderPhrase('anon') };
+const CITY_VARS = { size: 'city', max: 'Town', holder: accountHolderPhrase('anon') };
 
 /**
  * The /create empty state's two store-fed mounts, side by side. Mounting the whole
@@ -192,33 +192,32 @@ describe('F12 — one click raises exactly one notice', () => {
 describe('F13 — the sentence names whose forge it is talking about', () => {
   test('an account-less visitor is not told about "this account"', () => {
     const said = refusalCopy(REFUSAL_REASONS.TIER, CITY_VARS).body;
-    expect(said).toContain('an account-less visit');
-    // anchored: `said` is proven on the line above to be the resolved tier sentence
-    // with the anonymous phrase in it, so the absence below is the cure rather than
-    // an empty string or a dotted key.
-    expectAbsentWithAnchor(said, 'this account', 'an account-less visit',
+    expect(said).toBe('A city needs an account. Without one you can forge a town. Sign in with a free account to forge any size.');
+    // anchored: `said` is proven on the line above to be the resolved tier sentence, so the absence below is the
+    // cure rather than an empty string or a dotted key.
+    expectAbsentWithAnchor(said, 'this account', 'A city needs an account',
       'the anonymous refusal still names an account the reader does not have');
-    // anchored: the anonymous phrase is asserted present two lines up, so the body is a resolved sentence.
+    // anchored: the whole sentence is asserted above.
     expect(said, 'the sentence left a placeholder at a reader').not.toMatch(/\{[a-z]+\}/i);
   });
 
-  test('an ACCOUNT still reads the sentence it always read', () => {
-    const said = refusalCopy(REFUSAL_REASONS.TIER, { size: 'Metropolis', max: 'Town', holder: accountHolderPhrase('free') }).body;
-    expect(said).toContain('this account');
+  test('an ACCOUNT reads the same sentence: it says what the size needs, and names nobody\'s forge (row 1034)', () => {
+    const said = refusalCopy(REFUSAL_REASONS.TIER, { size: 'metropolis', max: 'Town', holder: accountHolderPhrase('free') }).body;
+    expect(said).toBe('A metropolis needs an account. Without one you can forge a town. Sign in with a free account to forge any size.');
   });
 
   test('the OTHER door says the same true thing (the resolved-roll refusal)', () => {
-    const said = refusalCopy(REFUSAL_REASONS.RESOLVED_TIER, { size: 'City', holder: accountHolderPhrase('anon') }).body;
-    expect(said).toContain('an account-less visit');
-    // anchored: the anonymous phrase is asserted present on the line above, so the body is live.
+    const said = refusalCopy(REFUSAL_REASONS.RESOLVED_TIER, { size: 'city', holder: accountHolderPhrase('anon') }).body;
+    expect(said).toBe('The random size came out a city, and a city needs an account. Sign in with a free account to forge any size.');
+    // anchored: the whole sentence is asserted on the line above, so the body is live.
     expect(said).not.toMatch(/\{[a-z]+\}/i);
   });
 
   test('an unmeasured raiser resolves to words, never to a placeholder', () => {
     // The default var exists so a hand-built record cannot paint `{holder}` at a reader.
-    const said = refusalCopy(REFUSAL_REASONS.TIER, { size: 'City', max: 'Town' }).body;
-    expect(said).toContain('this account');
-    // anchored: the default phrase is asserted present on the line above, so no placeholder survived.
+    const said = refusalCopy(REFUSAL_REASONS.TIER, { size: 'city', max: 'Town' }).body;
+    expect(said).toContain('A city needs an account.');
+    // anchored: the sentence is asserted present on the line above, so no placeholder survived.
     expect(said).not.toMatch(/\{[a-z]+\}/i);
   });
 });
@@ -248,7 +247,7 @@ describe('WIRING — read off the source, because mounting the page would prove 
     expect(
       measuresHolder(LANE),
       'a tier refusal is recorded without the measured account phrase, so the sentence '
-      + 'falls back to "this account" and F13 is live again at that door',
+      + 'is recorded without whose forge it was, and F13 could come back at that door',
     ).toBe(true);
   });
 
