@@ -73,8 +73,8 @@ describe('gallery maps member_count — net-current execution (pglite)', () => {
     // 088: the server-side snapshot scanner + the publish_map that calls it.
     expect(SAFE_FN, 'no _gallery_world_snapshot_is_safe found').toBeTruthy();
     expect(PUBLISH_FN, 'no publish_map found').toBeTruthy();
-    // get_gallery_map must keep the 046 member-ownership IDOR guard.
-    expect(GET_FN).toMatch(/s\.user_id\s*=\s*row\.user_id/i);
+    // get_gallery_map must keep the 046 member-ownership IDOR guard, asked of the stored row (254: s0; a member is told through s).
+    expect(GET_FN).toMatch(/\bs0\.user_id\s*=\s*row\.user_id/i);
     // get_gallery_map must gate the world panel on the gallery_share_world opt-in.
     expect(GET_FN).toMatch(/case\s+when\s+row\.gallery_share_world/i);
   });
@@ -176,6 +176,11 @@ describe('gallery maps member_count — net-current execution (pglite)', () => {
       -- 225 ((5), EDIT MODE 16): the houses a removal keeps, laid for the cut alone (its own test: editModeSharedCopy.pglite.test.js)
       create or replace function public._gone_houses(s public.settlements)
         returns jsonb language sql stable as $$ select '[]'::jsonb $$;
+      -- 254: a member told by the reader's face (its own test: readersFace.pglite.test.js)
+      create or replace function public._reader_faced_row(s public.settlements, always boolean)
+        returns public.settlements language sql stable as $$ select s $$;
+      create or replace function public._reader_seat_cut(j jsonb, s public.settlements)
+        returns jsonb language sql stable as $$ select j $$;
     `);
     // publish_map (088) is SECURITY DEFINER and calls account_is_active + a slug
     // minter; stub both. account_is_active returns true (the account-gate path is
