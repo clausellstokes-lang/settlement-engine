@@ -14,7 +14,7 @@
  * house); else `rollShare` splits the box, read off the one number of the roll (`share`, 0 to 1). There is no second roll.
  *
  * A CROWN IS A TITLE AND NEVER A CLASS (the owner's word on the Wizard King): no name, title or line of a crown says,
- * implies or denies what its ruler can do.
+ * implies or denies what its ruler can do (`tests/helpers/crownRefusedWords.js`).
  *
  * A leaf of the data layer: pure, no randomness, no clock; its one import is the alias leaf.
  * @enforced-by tests/data/governmentGrid.test.js
@@ -442,6 +442,67 @@ export function folkBoxFor({ tier, way, share = 0, facts }) {
     ?? boxFor({ ...at, way: way === 'crown' ? 'office' : 'council' }));
 }
 
+/**
+ * WHAT A BOX IS, FOR THE READERS OF A GOVERNMENT, written by hand so that no reader guesses from a word:
+ * [ruler, family, order, war, law, mandate, sovereign], by power and way. `ruler` is the kind of `facts/rulerKindLabel.js`,
+ * with `officer` for the one person a trade, an army, a guild or a tower puts in the seat; `family` the title family of
+ * `governmentFamily.js`; order, war, law and mandate the classes of `domain/seat/formPatterns.js`; `sovereign`, a lord, a
+ * crown or an occupier stands over the place. Whether a body rules, whether the seat is a crown's and the household's own
+ * council follow from the way and the box.
+ * @typedef {readonly [string, string, 'lawful'|'none', 'martial'|'pacifist'|'none', 'royal'|'centre'|'none', 'royal'|'theocracy'|'none', boolean]} VerdictRow
+ * @type {Readonly<Record<Exclude<GridPower, 'crime'>, Partial<Record<Way, VerdictRow>>>>}
+ */
+const VERDICT_ROWS = Object.freeze({
+  nobility: { crown: ['lord', 'sovereign', 'lawful', 'none', 'royal', 'royal', true], office: ['lord', 'appointed', 'none', 'none', 'none', 'none', true], council: ['council', 'council', 'none', 'none', 'centre', 'none', true], assembly: ['council', 'assembly', 'none', 'none', 'centre', 'none', true], steward: ['lord', 'appointed', 'none', 'none', 'royal', 'royal', true] },
+  merchants: { crown: ['lord', 'sovereign', 'lawful', 'pacifist', 'royal', 'royal', true], office: ['officer', 'merchant', 'none', 'pacifist', 'centre', 'none', false], council: ['council', 'merchant', 'none', 'pacifist', 'centre', 'none', false], assembly: ['council', 'merchant', 'none', 'pacifist', 'centre', 'none', false], steward: ['officer', 'appointed', 'none', 'pacifist', 'centre', 'none', false] },
+  religion: { crown: ['lord', 'sovereign', 'lawful', 'none', 'royal', 'theocracy', true], office: ['priest', 'faith', 'lawful', 'none', 'none', 'theocracy', false], council: ['priest', 'faith', 'lawful', 'none', 'centre', 'theocracy', false], assembly: ['council', 'faith', 'none', 'none', 'centre', 'theocracy', false], steward: ['officer', 'appointed', 'none', 'none', 'none', 'theocracy', false] },
+  military: { crown: ['lord', 'sovereign', 'lawful', 'martial', 'royal', 'royal', true], office: ['officer', 'military', 'lawful', 'martial', 'none', 'none', false], council: ['council', 'military', 'lawful', 'martial', 'centre', 'none', false], assembly: ['council', 'military', 'none', 'martial', 'centre', 'none', false], steward: ['officer', 'appointed', 'lawful', 'martial', 'none', 'none', false] },
+  mages: { crown: ['lord', 'sovereign', 'lawful', 'none', 'royal', 'royal', true], office: ['officer', 'arcane', 'none', 'none', 'none', 'none', false], council: ['council', 'arcane', 'none', 'none', 'centre', 'none', false], assembly: ['council', 'arcane', 'none', 'none', 'centre', 'none', false], steward: ['officer', 'appointed', 'none', 'none', 'none', 'none', false] },
+  artisans: { crown: ['lord', 'sovereign', 'lawful', 'none', 'royal', 'royal', true], office: ['officer', 'guild', 'none', 'none', 'centre', 'none', false], council: ['council', 'guild', 'none', 'none', 'centre', 'none', false], assembly: ['council', 'guild', 'none', 'none', 'centre', 'none', false], steward: ['officer', 'appointed', 'none', 'none', 'centre', 'none', false] },
+  folk: { crown: ['elder', 'sovereign', 'none', 'none', 'none', 'none', false], office: ['mayor', 'headman', 'none', 'none', 'none', 'none', false], council: ['council', 'council', 'none', 'none', 'centre', 'none', false], assembly: ['council', 'assembly', 'none', 'none', 'centre', 'none', false], steward: ['lord', 'appointed', 'none', 'none', 'royal', 'royal', true] },
+  occupiers: { office: ['occupier', 'appointed', 'lawful', 'martial', 'none', 'none', true] },
+});
+/** The names of the folk whose own words say more than their way does: the ruler's kind, the title family. */
+const FOLK_NAMED = Object.freeze(/** @type {Record<string, readonly [string, string]>} */ ({
+  "Headman's Authority": ['elder', 'headman'], 'Elder Council': ['elder', 'elders'], 'Household Council': ['elder', 'elders'],
+}));
+/** The office a name is (the keys of `domain/facts/officeForms.js`). @type {Readonly<Record<string, string>>} */
+const OFFICE_OF_NAME = Object.freeze({
+  'Elder Council': 'elders', 'Household Council': 'elders', "Headman's Authority": 'headman', 'Town Mayor': 'mayor', 'City Mayor': 'mayor',
+  'Elected Overseer': 'reeve', 'Feudal Stewardship': "lord's steward", 'Elder Stewardship': "lord's steward",
+});
+
+/**
+ * @typedef {Object} GovernmentVerdicts
+ * @property {string} ruler     the kind of the one who rules
+ * @property {boolean} body     a body of more than one rules
+ * @property {string[]} office  the office keys the name holds
+ * @property {boolean} sovereign  a lord, a crown or an occupier stands over the place
+ * @property {{ row: string, family: string, crown: boolean, household: boolean, order: string, war: string, faith: { law: string, mandate: string, rule: string } }} form
+ */
+/** The verdicts of a box: Organized Crime's are the folk's but for whose row it is. @param {Readonly<GovernmentBox>} b @returns {GovernmentVerdicts} */
+export function verdictsOfBox(b) {
+  const power = b.power === 'crime' ? 'folk' : b.power;
+  const [ruler, family, order, war, law, mandate, sovereign] = /** @type {VerdictRow} */ (VERDICT_ROWS[power][b.way]);
+  const named = power === 'folk' ? FOLK_NAMED[b.name] : undefined;
+  const office = OFFICE_OF_NAME[b.name];
+  return {
+    ruler: named?.[0] ?? ruler,
+    body: b.way === 'council' || b.way === 'assembly',
+    office: office ? [office] : [],
+    sovereign,
+    form: {
+      row: KIND_OF_POWER[b.power],
+      family: named?.[1] ?? family,
+      crown: b.way === 'crown',
+      household: b.name === 'Household Council',
+      order,
+      war,
+      faith: { law, mandate, rule: mandate === 'theocracy' ? 'theocracy' : mandate === 'royal' ? 'traditional' : 'other' },
+    },
+  };
+}
+
 /** Does the box have two forms, so that the ruler's sex is dealt with it? @param {GovernmentBox|null|undefined} b @returns {boolean} */
 export const boxHasTwoForms = (b) => !!(b && (b.femaleName || b.femaleRuler));
 
@@ -461,6 +522,35 @@ export function governmentOfBox(b, { sex = null } = {}) {
     desc: b.line,
     modifier: null,
     modifiers: /** @type {string[]} */ ([]),
+    verdicts: verdictsOfBox(b),
+  };
+}
+
+/**
+ * The government of a crisis over a standing one, or null where that crisis brings none (a regency stands over a crown
+ * alone; the occupiers' own is a box of the grid). The seat, its power and the standing government are untouched.
+ * @param {ReadonlyArray<string>} kinds the types of the crises that stand @param {{ way: Way|null, verdicts: GovernmentVerdicts }} standing
+ */
+export function governmentOfCrisis(kinds, standing) {
+  const c = CRISIS_GOVERNMENTS.find((x) => kinds.includes(x.kind) && (standing.way === null ? x.way !== null : x.over.includes(standing.way)));
+  if (!c) return null;
+  const martial = c.name === 'War Council';
+  return {
+    kind: c.kind,
+    points: c.points,
+    government: {
+      way: c.way ?? standing.way,
+      box: null,
+      name: c.name,
+      title: c.ruler,
+      desc: c.line,
+      modifier: null,
+      modifiers: /** @type {string[]} */ ([]),
+      verdicts: c.way === null ? standing.verdicts : /** @type {GovernmentVerdicts} */ ({
+        ruler: 'council', body: true, office: [], sovereign: standing.verdicts.sovereign,
+        form: { row: standing.verdicts.form.row, family: 'council', crown: false, household: false, order: martial ? 'lawful' : 'none', war: martial ? 'martial' : 'none', faith: { law: 'centre', mandate: 'none', rule: 'other' } },
+      }),
+    },
   };
 }
 
