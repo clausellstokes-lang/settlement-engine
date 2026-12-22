@@ -428,8 +428,8 @@ export const FLOW_STATUS = {
   impaired:            {label:'Supply disrupted',           color:'#8b1a1a', bg:'#fdf4f4', border:'#e8c0c0'},
   vulnerable:          {color:'#8a4010', bg:'#fdf8f0', border:'#e0c090'}, // W2 (the owner's word, 2026-12-12): its chip's word is the line's cause (supplyLineWord.js)
   running:             {label:'✓ Running',           color:'#1a5a28', bg:'#f0faf4', border:'#a8d8b0'},
-  entrepot:            {label:'Entrepôt',           color:'#a0762a', bg:'#faf6ec', border:'#d8c090'},
+  entrepot:            {label:'Transit',            color:'#a0762a', bg:'#faf6ec', border:'#d8c090'},
   magically_sustained: {label:'✦ Magically sustained', color: swatch.info, bg: swatch.infoBg, border:'#a0b0d8'}, // info-blue, matches the magic tag + SupplyChainsPanel chip (ported master fix)
-  operational:         {label:'○ Operational',        color:'#6b5340', bg:'#faf8f4', border:'#e0d0b0'},
+  operational:         {label:'○ Running',            color:'#6b5340', bg:'#faf8f4', border:'#e0d0b0'},
 };
 import AddMark from '../../townPages/AddMark.jsx'; import TradeMarkFold from '../../townPages/TradeMarkFold.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 3: the trade goods' plus (the twenty-third chair's word of 09:27 UTC on 2026-12-19); at the end of the file, so no cited line moves
