@@ -80,6 +80,7 @@ export default function PricingPage({ onNavigate }) {
   // The pack whose checkout did not open: its line stands beside its own button, far down the page (row 723).
   const [packError, setPackError] = useState(null);
   const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
+  const initAuth = useStore(s => s.initAuth);
   // Remember the last attempted checkout action so the error banner can offer a
   // real "try again" path instead of being a terminal dead-end (P10).
   const [lastAttempt, setLastAttempt] = useState(null);
@@ -182,6 +183,14 @@ export default function PricingPage({ onNavigate }) {
       clearPendingRedeemCode();
       if (notice) setRedeemNotice(notice);
     } catch (e) {
+      // A PLAN STANDS ALREADY (PAGES 1, A2): the page says so, offers the billing page alone, and reads the account again.
+      if (e?.message === 'already_subscribed') {
+        setCheckoutError(tp('band1.planStands'));
+        setLastAttempt({ kind: 'planStands' });
+        setLoading(null);
+        initAuth?.();
+        return;
+      }
       // P11 — keep the raw Stripe/network text out of the UI (console only);
       // surface a domain-language message the reader can act on (P10).
       console.error('Checkout failed:', e);
@@ -208,7 +217,7 @@ export default function PricingPage({ onNavigate }) {
   // Re-run the last attempted checkout action from the error banner's retry CTA.
   function retryLastAttempt() {
     if (!lastAttempt) return;
-    if (lastAttempt.kind === 'portal') manageBilling();
+    if (lastAttempt.kind === 'portal' || lastAttempt.kind === 'planStands') manageBilling();
     else buy(lastAttempt.product);
   }
 
@@ -301,7 +310,7 @@ export default function PricingPage({ onNavigate }) {
             {lastAttempt && (
               <p className="sg-actions">
                 <Button type="button" variant="secondary" size="lg" onClick={retryLastAttempt} disabled={!!loading}>
-                  Try again
+                  {lastAttempt.kind === 'planStands' ? 'Manage subscription' : 'Try again'}
                 </Button>
               </p>
             )}

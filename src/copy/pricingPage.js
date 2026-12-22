@@ -25,6 +25,7 @@ export const pricingPage = {
     // The checkout's failure on this page; its retry stands under it (the strict pass, unit B, row 9). A pack's own
     // failure stands beside the pack's button (PricingTierCards.jsx PackRow).
     checkoutFailed: 'Checkout could not start.',
+    planStands: 'This account already has a plan.',
     portalFailed: 'The billing page did not open.',
     refunds: 'Refunds and cancellation',
   },
