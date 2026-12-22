@@ -32,7 +32,12 @@ FOLDS 1's section stands below as it was handed over; where the two differ, this
 
 ## WHO SEES WHAT
 
-- Measure under way (every tab, four faces, six towns, everything opened, base against tip); no result yet.
+- Measured: every tab, four faces (the maker's; the players' stamped and unstamped; the gallery's), six towns, 462 cells,
+  everything opened, base against this lane. 374 cells print the same characters, every People cell among them. Four tabs
+  move, by the same cause on every face: Defense and History print more (their one-at-a-time presses, on every face that
+  drew them, were never pressed by the measure; now their words stand); Relationships and Power print less (the presses'
+  spoken names left; on Power also a shared sentence's second printing).
+- No audience test was added, taken out or moved in F6 to F12: a face prints what its own press opened. No STOP met.
 
 ## RED, and why: every one is red on the base `9dfdb81e17` too, with the same cases, none re-aimed
 
@@ -68,9 +73,9 @@ FOLDS 1's section stands below as it was handed over; where the two differ, this
 
 ## RESUME PLAN (FOLDS 2)
 
-1. `git fetch origin lane/no-folds-2026-12-21 && git checkout -B lane/no-folds-2026-12-21 FETCH_HEAD`; `npm ci`.
-2. Run `tests/security/houseDescEyeClosed.test.jsx` alone (its worker was killed for memory at 3 of 4 passed).
-3. The measure under WHO SEES WHAT; then one line to the chair with the tip. Nothing else is left to build.
+The whole list is built: P3, the F5 re-aims, F6 to F12, the pictures. Nothing is left half done. A strike of the chair's is
+taken on this lane: `git fetch origin lane/no-folds-2026-12-21 && git checkout -B lane/no-folds-2026-12-21 FETCH_HEAD`;
+`npm ci`; run by name the files under TESTS RE-AIMED.
 
 # NO FOLDS: STATE (seat FOLDS 1, lane `lane/no-folds-2026-12-21`)
 
