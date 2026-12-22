@@ -5,9 +5,9 @@
  * filtered to that institution role, then to personality traits. For everything other than affiliation they can optionally
  * type."; the twenty-fourth chair's R3 and R4 of 06:05 UTC). HELD: the sections stand Name, Affiliation, Role; the name's line
  * has the die in its row (an outline, no fill, spoken "Regenerate name"), and a press writes a name the town does not carry;
- * the affiliation is a pick alone, "Unaffiliated" first, then the standing houses grouped by their printed category; the role is
- * filtered to the house picked (its own face) and every role unaffiliated, and a change of house clears it; no explaining line
- * stands under the role; a role a person holds is offered as any other (the door takes a second holder: the domain case
+ * the affiliation is a pick alone, never an entry of one's own: a standing house is found by typing its name and chosen from what is found, an empty
+ * line is "Unaffiliated" (the owner's words of 2026-12-22, about 14:20 and 19:49 UTC); a house brings its own role (its own face), and with no house
+ * every role is found; no explaining line stands under the role; a role a person holds is offered as any other (the door takes a second holder: the domain case
  * below); after Add, Name, Affiliation and Role stand before the traits.
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
@@ -31,10 +31,12 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
-import { compareNames } from '../../src/design/organic/lookOrder.js';
 import { faceOfInstitution } from '../../src/data/institutionalCatalog.js';
 import { addDrawnPerson } from '../../src/domain/townEdit/addPerson.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { institutionDisplayNameShownIn } from '../../src/domain/display/institutionDisplayNameShown.js';
+import { housesAndFabricOf } from '../../src/components/new/tabs/institutionsView.js';
+import { chooseName, foundIn, lineOf, readyOf, typeName } from '../helpers/personSheet.js';
 
 beforeAll(() => {
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
@@ -65,8 +67,10 @@ function draw(settlement) {
   );
 }
 const sectionsOf = (c) => [...c.querySelectorAll('[data-town-page] [id][data-lk-mark]')].map((s) => s.getAttribute('data-lk-mark'));
-const roleChoices = (c) => [...c.querySelectorAll('[data-town-part="role"] [data-town-choice]')].map((li) => li.getAttribute('data-town-choice'));
-const ready = (c) => waitFor(() => expect(c.querySelector('[data-town-part="role"] textarea').disabled).toBe(false), { timeout: 60_000 });
+const ready = (c) => waitFor(() => expect(lineOf(c, 'role').disabled).toBe(false), { timeout: 60_000 });
+const said = (presses) => presses.map((b) => b.textContent);
+/** A house's name as its own page prints it. */
+const nameOn = (s, inst) => { const { houses, fabric } = housesAndFabricOf(s, 'owner'); return [...houses, ...fabric].find((e) => e.inst?.name === inst.name)?.label || institutionDisplayNameShownIn(inst.name, s); };
 
 describe('a new person in the owner\'s order', () => {
   test('Name, Affiliation, Role; the die in the name\'s row writes a name the town does not carry', async () => {
@@ -92,61 +96,58 @@ describe('a new person in the owner\'s order', () => {
     expect(container.textContent).not.toMatch(/Reroll/); // anchored: this container's parts are read as Name, Affiliation and Role above
   }, 120_000);
 
-  test('the affiliation is a pick alone: "Unaffiliated" first, then the standing houses grouped by category; no ruined house', async () => {
+  // RE-AIMED (the owner's words of 2026-12-22: about 14:20 UTC, "to replace all the long list ... in every edit mode"; about 19:49, a name "must" be chosen from the list, never
+  // "half typed"): was "Unaffiliated" first and every standing house to press under its group's word. A house is found by typing its name
+  test('the affiliation is found by typing: every standing house, no ruined one; empty is "Unaffiliated"; a name left half typed asks for one of the list', async () => {
     const { s, ruined } = forge();
     const { container } = draw(s);
     await ready(container);
-    const part = container.querySelector('#tp-person-affiliation');
-    // RE-AIMED (REMOVING 1, (v); the owner's words of 2026-12-22, "I prefer not dropdowns but selections"): was a drop-down list; now names to
-    // press under their groups' words, "Unaffiliated" chosen, and the search field of the Change pages over them, which types no house
-    expect(part.querySelector('textarea, select'), 'never typed, no drop-down list').toBeNull();
-    const names = () => [...part.querySelectorAll('[data-town-choice]')];
-    expect([names()[0].textContent, names()[0].getAttribute('aria-pressed'), names().filter((b) => b.getAttribute('aria-pressed') === 'true').length]).toEqual(['Unaffiliated', 'true', 1]);
-    const groups = [...part.querySelectorAll('.tp-choice__group')];
-    expect(groups.length).toBeGreaterThan(1);
-    const headOf = (g) => g.querySelector('h4').textContent;
-    for (const g of groups) expect(headOf(g)).toMatch(/^[A-Z]/);
-    // each group once, though the fabric of the place holds it too; the groups and the houses A to Z as printed (LISTS 1, row 14)
-    const heads = groups.map(headOf);
-    expect(heads).toEqual([...new Set(heads)].sort(compareNames));
-    expect(heads).not.toContain('Defense'); // anchored: the heads are read whole just above
-    for (const g of groups) { const words = [...g.querySelectorAll('[data-town-choice]')].map((o) => o.textContent); expect(words).toEqual([...words].sort(compareNames)); }
-    const offered = groups.flatMap((g) => [...g.querySelectorAll('[data-town-choice]')]).map((o) => o.getAttribute('data-town-choice'));
-    expect(offered).not.toContain(ruined.name); // anchored: the same ids are held equal to the standing houses below
+    const line = lineOf(container, 'affiliation');
+    expect([line.value, line.placeholder]).toEqual(['', 'Unaffiliated']);
+    expect(container.querySelector('[data-town-choice], [data-town-page] select'), 'no list of the houses, no drop-down list').toBeNull();
+    expect(container.querySelector('#tp-person-affiliation .ek-hint').textContent).toBe('Type a letter to find an institution, or leave it empty.');
     const standing = s.institutions.filter((i) => i && i.name && i !== ruined && !['ruined', 'removed', 'destroyed', 'remnant'].includes(String(i.status || '').toLowerCase()));
-    expect(new Set(offered)).toEqual(new Set(standing.map((i) => i.name)));
-    // the search narrows the names to one run and chooses nothing; a press chooses one and lets the other go
-    const field = part.querySelector('input[role="searchbox"]');
-    const wanted = groups[1].querySelector('[data-town-choice]');
-    const [key, words] = [wanted.getAttribute('data-town-choice'), wanted.textContent];
-    fireEvent.change(field, { target: { value: words } });
-    expect([names()[0].getAttribute('data-town-choice'), part.querySelectorAll('h4').length]).toEqual([key, 0]);
-    fireEvent.click(names()[0]);
-    fireEvent.change(field, { target: { value: '' } });
-    expect(names().filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('data-town-choice'))).toEqual([key]);
+    expect(standing.length).toBeGreaterThan(5);
+    // all but its last letter typed finds a house by the name its own page prints; the whole of it is a choice
+    const almost = (name) => said(typeName(container, 'affiliation', name.slice(0, -1)));
+    const missed = standing.map((i) => nameOn(s, i)).filter((name) => !almost(name).includes(name));
+    expect(missed, 'each standing house is found by its name').toEqual([]);
+    expect(almost(nameOn(s, ruined))).not.toContain(nameOn(s, ruined)); // anchored: the same search finds every standing house by its name just above
+    // half typed and left: the line under it, and "Add" waits; Escape takes the letters back
+    typeName(container, 'affiliation', 'zz');
+    fireEvent.blur(line);
+    expect(container.querySelector('#tp-person-affiliation .tp-half').textContent).toBe('Choose a name from the list.');
+    fireEvent.change(lineOf(container, 'role'), { target: { value: 'Miller' } });
+    fireEvent.click([...container.querySelectorAll('[data-town-page] button')].find((b) => b.textContent === 'Add'));
+    expect(watch.store.getState().townEdit.steps, 'nothing is added').toHaveLength(0);
+    fireEvent.keyDown(line, { key: 'Escape' });
+    expect([line.value, container.querySelector('.tp-half')]).toEqual(['', null]);
+    // one chosen by a press
+    const name = nameOn(s, standing[0]);
+    fireEvent.click(typeName(container, 'affiliation', name.slice(0, -1)).find((b) => b.textContent === name));
+    expect([line.value, foundIn(container)]).toEqual([name, []]);
   }, 120_000);
 
-  test('the role is filtered to the house picked; a change of house clears it; no line explains it; a held role is offered as any other', async () => {
+  // RE-AIMED (the same words): the roles are found by typing, five of them ready; a house brings its own role, which was the one role left to press
+  test('a house brings its own role; with no house every role is found; the maker\'s own words hide none; no line explains it, a held role is offered as any other', async () => {
     const { s, ruined } = forge();
     const { container } = draw(s);
     await ready(container);
-    const all = roleChoices(container);
-    expect(all.length).toBeGreaterThan(5);
-    const said = [...container.querySelectorAll('[data-town-part="role"] [data-town-choice]')].map((li) => li.textContent);
-    expect(said, 'the roles A to Z as printed (row 15)').toEqual([...said].sort(compareNames));
-    const house = s.institutions.find((i) => i && i !== ruined && faceOfInstitution(i));
-    const choose = (name) => fireEvent.click([...container.querySelectorAll('#tp-person-affiliation [data-town-choice]')].find((b) => b.getAttribute('data-town-choice') === name));
-    const role = container.querySelector('[data-town-part="role"] textarea');
+    const role = lineOf(container, 'role');
+    expect(said(readyOf(container, 'role'))).toHaveLength(5);
     fireEvent.change(role, { target: { value: 'Mill' } });
-    expect(roleChoices(container), 'the maker\'s own words hide none of the roles').toEqual(all);
-    choose(house.name);
-    expect(role.value, 'a change of house clears the role').toBe('');
-    expect(roleChoices(container)).toEqual([faceOfInstitution(house)]);
-    expect(container.textContent).not.toMatch(/takes its rank/); // anchored: this container is found to offer the house's own role on the line above
-    for (const b of container.querySelectorAll('[data-town-part="role"] [data-town-choice]')) expect(b.disabled).toBe(false);
-    expect(container.textContent).not.toMatch(/Held by/); // anchored: this container is found to offer the house's own role above
-    choose('');
-    expect(roleChoices(container)).toEqual(all);
+    expect(said(foundIn(container))).toContain('Miller');
+    expect(said(readyOf(container, 'role')), 'the maker\'s own words hide none of the five').toHaveLength(5);
+    fireEvent.blur(role); // the maker goes on to another line
+    const house = s.institutions.find((i) => i && i !== ruined && faceOfInstitution(i));
+    chooseName(container, 'affiliation', nameOn(s, house));
+    const face = faceOfInstitution(house).replace(/^the /, '').replace(/^./, (c) => c.toUpperCase());
+    expect(role.value).toBe(face);
+    expect(container.querySelector('.ek-ready button[aria-label="Other texts"]'), 'the one role of the house').toBeNull();
+    expect(container.textContent).not.toMatch(/takes its rank|Held by/); // anchored: this container's role line is found to hold the house's own role above
+    chooseName(container, 'affiliation', '');
+    expect([lineOf(container, 'affiliation').value, role.value]).toEqual(['', '']);
+    expect(said(readyOf(container, 'role'))).toHaveLength(5);
   }, 120_000);
 
   test('after Add, Name, Affiliation and Role stand before the traits', async () => {
@@ -154,9 +155,9 @@ describe('a new person in the owner\'s order', () => {
     const { container } = draw(s);
     await ready(container);
     fireEvent.change(container.querySelector('[data-town-part="name"] textarea'), { target: { value: 'Wenna Hartley' } });
-    fireEvent.click(container.querySelector('[data-town-choice="the innkeeper"]'));
+    chooseName(container, 'role', 'Innkeeper');
     fireEvent.click([...container.querySelectorAll('[data-town-page] button')].find((b) => b.textContent === 'Add'));
-    await waitFor(() => expect(sectionsOf(container)).toEqual(['Name', 'Affiliation', 'Role', 'Temperament', 'Goal', 'Secret', 'How they deal', 'Hook', 'Tie', 'Title']), { timeout: 60_000 });
+    await waitFor(() => expect(sectionsOf(container)).toEqual(['Name', 'Affiliation', 'Role', 'Temperament', 'Goal', 'Secret', 'How they deal', 'Hook', 'Tie']), { timeout: 60_000 }); // the title is the role that stands two lines above
     expect(container.querySelector('#tp-person-affiliation').textContent).toContain('Unaffiliated');
   }, 120_000);
 });

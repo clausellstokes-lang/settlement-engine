@@ -76,6 +76,14 @@
 .ek-ready__list { list-style: none; margin: 0; padding: 0; }
 .ek-ready__item { padding: 0.25rem 0; }
 .ek-ready__item + .ek-ready__item { border-top: 1px solid var(--_hairline); }
+/* UNDER THE LINE ONE IS IN (an NPC's page): the heading a line's own small word, no wider room over it; single words side by side */
+.ek-page .ek-ready--under { margin: 0.25rem 0 0.75rem; }
+.ek-ready--under .ek-ready__head { min-block-size: 2.25rem; }
+.ek-page .ek-ready--under .ek-page__sub { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_ink-secondary); }
+.ek-ready--short .ek-ready__list { display: flex; flex-wrap: wrap; column-gap: 0.25rem; }
+.ek-ready--short .ek-ready__item, .ek-ready--short .ek-ready__item + .ek-ready__item { border-top: 0; padding: 0; }
+/* what a ready text brings beside its words (a secret's stakes), flush with them */
+.ek-page .ek-ready__note { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-secondary); margin: 0.125rem 0 0.375rem; padding-left: calc(0.5rem + 1px); }
 .ek-page__line + .ek-page__line { margin-top: 0.75rem; }
 .ek-page__lead { display: block; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_ink-secondary); }
 .ek-page__fixed { color: var(--_ink-body); margin: 0 0 0.75rem; }

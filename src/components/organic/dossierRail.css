@@ -137,6 +137,7 @@
     @supports (animation-timeline: scroll()) {
       .lk-dr { animation: lk-dr-away linear both; animation-timeline: scroll(root block); animation-range: calc(100% - 9rem) 100%; }
       .lk-dr:has(:focus-visible) { animation: none; } /* the keyboard's focus alone (T-39 point 3 (d)): a pointer's press holds nothing */
+      .lk-dr-frame[data-page-acts] .lk-dr { animation: none; } /* a page that edits, adds or changes ends with "Delete", and its "Save" stands in the box: there the box stays */
       @media (prefers-reduced-motion: reduce) { .lk-dr { animation-timing-function: steps(1, jump-end); } }
     }
 

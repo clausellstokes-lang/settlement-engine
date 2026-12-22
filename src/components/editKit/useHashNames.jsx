@@ -16,10 +16,11 @@ const LIST = 'ek-found';
  *
  * A LINE THAT CHOOSES ONE OF THE SETTLEMENT'S NAMES (townPages/NameField.jsx) finds it through the same list, with no "#": the whole line is
  * the search there (`choose`). Such a line tells whether it stands half typed (`half`); a page asks before it saves (`unfinished`), and where one
- * does, the writing mark goes to that line and nothing is saved.
+ * does, the writing mark goes to that line and nothing is saved. Where the line may hold words of one's own (`own`), what is found is only offered: the
+ * list stands while something matches, and Enter takes one only once an arrow points at it.
  *
  * @typedef {import('./hashNames.js').Found} Found
- * @typedef {{ owner: string, query: string, at: number, place: string, length: number, before: string, names: ReadonlyArray<Found>|null }} Open
+ * @typedef {{ owner: string, query: string, at: number, place: string, length: number, before: string, names: ReadonlyArray<Found>|null, own?: boolean }} Open
  *   `at`: the name an arrow points at, -1 before one does
  * @param {any} record
  */
@@ -32,7 +33,7 @@ export function useHashNames(record) {
   const own = useMemo(() => (wanted ? hashNamesOf(record) : []), [wanted, record]);
   const got = useMemo(() => (open ? foundIn(open.names || own, open.query) : null), [open, own]);
   // words that go on past a name nobody has are words again
-  const stands = !!open && !!got && (got.rows.length > 0 || !!open.names || !/\s/.test(open.query.trim()));
+  const stands = !!open && !!got && (got.rows.length > 0 || (open.names ? !open.own : !/\s/.test(open.query.trim())));
 
   // the writing mark of a plain line goes after the words that went in, once they are laid
   useLayoutEffect(() => {
@@ -65,10 +66,10 @@ export function useHashNames(record) {
     put.current = by;
     if (open?.place !== place || open.query !== now.query) setOpen({ owner, place, query: now.query, length: now.length, before: before.slice(0, -now.length), at: -1, names: null });
   };
-  /** A line that is the search itself. @param {string} owner @param {string} query @param {ReadonlyArray<Found>} names @param {(found: Found) => void} by */
-  const choose = (owner, query, names, by) => {
+  /** A line that is the search itself. @param {string} owner @param {string} query @param {ReadonlyArray<Found>} names @param {(found: Found) => void} by @param {boolean} [mine] */
+  const choose = (owner, query, names, by, mine = false) => {
     put.current = by;
-    if (query.trim()) setOpen({ owner, place: owner, query, length: query.length, before: '', at: -1, names }); else close();
+    if (query.trim()) setOpen({ owner, place: owner, query, length: query.length, before: '', at: -1, names, own: mine }); else close();
   };
   const pick = (/** @type {Found|undefined} */ found) => {
     if (!found || !open) return;
@@ -81,7 +82,7 @@ export function useHashNames(record) {
     const step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
     if (e.key === 'Escape') { shut.current = open.place; close(); }
     else if (step && got.rows.length) setOpen({ ...open, at: (Math.max(open.at, step > 0 ? -1 : 0) + step + got.rows.length) % got.rows.length });
-    else if (e.key === 'Enter' && got.rows.length) pick(got.rows[Math.max(open.at, 0)]);
+    else if (e.key === 'Enter' && got.rows.length && !(open.own && open.at < 0)) pick(got.rows[Math.max(open.at, 0)]);
     else return false;
     e.preventDefault();
     e.stopPropagation();

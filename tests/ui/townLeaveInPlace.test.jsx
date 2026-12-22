@@ -21,6 +21,7 @@ import { TownPagesOpen } from '../../src/components/townPages/townPagesOpen.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { useStore } from '../../src/store/index.js';
+import { comeTo } from '../helpers/personSheet.js';
 
 beforeAll(() => {
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
@@ -109,7 +110,7 @@ describe('Q22 to Q24: "Leave this page?" asked in place', () => {
     seed(settlement);
     const onClose = vi.fn();
     const { container } = render(<Draw settlement={settlement} kind={`person:${galleryMemberKey(person)}`} onClose={onClose} />);
-    const hooks = await waitFor(() => { const o = [...container.querySelectorAll('[data-town-part="hook"] [data-town-choice] button')]; expect(o.length).toBeGreaterThan(0); return o; }, { timeout: 60_000 });
+    const hooks = await comeTo(container, 'hook'); // RE-AIMED (the owner's words of 2026-12-22): the ready hooks stand under the hook's line once one is in it
     fireEvent.click(hooks[0]);
     await waitFor(() => expect(useStore.getState().townEdit?.steps?.length).toBe(1), { timeout: 60_000 });
     await asksInPlace(container, () => onClose.mock.calls.length > 0);
