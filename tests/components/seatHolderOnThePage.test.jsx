@@ -98,7 +98,7 @@ function pageMissesOf(s, key) {
   cleanup();
   const out = [];
   if (name && !power.includes(name)) out.push(`${key}: the Power tab does not print the seat's holder ${name}`);
-  const list = render(<NPCsTab npcs={s.npcs} settlement={s} narrativeNote={null} pinnedIds={new Set()} />).container;
+  const list = render(<NPCsTab npcs={s.npcs} settlement={s} narrativeNote={null} />).container;
   openAll(list);
   for (const card of s.npcs || []) {
     const el = list.querySelector(`[id="${entityAnchor('npc', card)}"]`);
@@ -149,7 +149,7 @@ describe('COHERENCE-POWERS-5 — the seat-holder on the rendered page (the guard
     const npcs = s.npcs.map((c) => (c.name === name && plant
       ? { ...c, ...(plant.field === 'goal' ? { goal: { ...(c.goal || {}), short: plant.line } } : { [plant.field]: plant.line }) }
       : c));
-    const list = render(<NPCsTab npcs={npcs} settlement={{ ...s, npcs }} narrativeNote={null} pinnedIds={new Set()} />).container;
+    const list = render(<NPCsTab npcs={npcs} settlement={{ ...s, npcs }} narrativeNote={null} />).container;
     openAll(list);
     const el = list.querySelector(`[id="${entityAnchor('npc', npcs.find((c) => c.name === name))}"]`);
     const sub = el ? holderStructuralLines(el).find((t) => SUBORDINATE.test(t)) : null;

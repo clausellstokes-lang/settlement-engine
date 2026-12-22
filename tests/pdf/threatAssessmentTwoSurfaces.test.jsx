@@ -13,6 +13,7 @@
  *   short; a long crisis would empty the reserves." Its guard: r2r-thorp-1, where a force stands and keeps the line.
  * Births in the app's own shape (the census's 720, SECOND-WAVE-CENSUS/births.mjs: the r2r- and r2s- arms).
  */
+import { threatLabelPrinted } from '../../src/domain/display/threatAssessment.js'; // LISTS 2, W3: the page prints the label's own words
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
@@ -63,18 +64,16 @@ const pdfRows = (town) => {
     (n) => typeof n.key === 'string' && n.key.startsWith('rd-'));
   return Object.fromEntries(rows.map((v) => { const t = leaves(v); return [t[0], t.join(' ')]; }));
 };
-/** The Defense tab's rows, each OPENED by its own header, label → the opened card's text. @param {any} town */
+/** The Defense tab's rows, label → the row's text. @param {any} town */
 const tabRows = (town) => {
   const { container } = render(<DefenseTab settlement={town} />);
   /** @type {Record<string, string>} */ const out = {};
   for (const label of LABELS) {
-    // (the rebuilt tab, LOOK SYSTEMS 3: a row's header is its fold's summary, the kit's fold as the Power tab's register rows)
-    const head = [...container.querySelectorAll('summary')].find((b) => (b.textContent || '').startsWith(label));
+    // RE-AIMED (NO FOLDS F9): a row is the kit's open form, its header and its assessment both standing, pressed nowhere
+    const head = [...container.querySelectorAll('.lk-defense-at > .lk-fold--open > .lk-fold__summary')].find((b) => (b.textContent || '').startsWith(threatLabelPrinted(label)));
     if (!head) continue;
-    fireEvent.click(head);
-    // The opened card: its header, the town's own line, and the reader's sentence (printed only while it is open).
+    // The row: its header, the town's own line, and the reader's sentence.
     out[label] = head.parentElement?.textContent || '';
-    fireEvent.click(head);
   }
   cleanup();
   return out;

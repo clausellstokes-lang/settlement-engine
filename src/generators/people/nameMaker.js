@@ -861,6 +861,40 @@ function townHalvesOf(prefixes, suffixes, culture, cast, rows) {
 }
 
 /**
+ * THE BLOCK A TOWN'S PEOPLE WILL BE NAMED BY, read from the seed it is born of, by the rules its people's names read it by
+ * (`rowOfTown`, `mesoamericanBlockOf`); null for a culture of no blocks.
+ * @param {string} culture @param {unknown} birth @param {Readonly<Record<string, NameFormRow>>} [rows] @returns {string | null}
+ */
+export function townBlockOf(culture, birth, rows = NAME_FORM_ROWS) {
+  const row = rows[culture];
+  if (row?.blocks) { const own = rowOfTown(row, birth); return Object.entries(row.blocks).find(([, b]) => b.pools === own?.pools)?.[0] ?? null; }
+  return row?.pools.maya ? (mesoamericanBlockOf(birth, rows) === 'maya' ? 'maya' : 'nahua') : null;
+}
+
+/** That block's halves of the lists, as `townHalvesOf` reads them; null where the row tags no halves. */
+function halvesOfBlock(/** @type {ReadonlyArray<string>} */ prefixes, /** @type {ReadonlyArray<string>} */ suffixes, /** @type {string} */ culture, /** @type {string | null} */ block, /** @type {Readonly<Record<string, NameFormRow>>} */ rows) {
+  const row = rows[culture];
+  const tags = (row?.blocks ? Object.values(row.blocks)[0]?.pools : row?.pools)?.townHalves;
+  if (!tags || block === null) return null;
+  const ofBlock = (/** @type {string} */ h) => !tags[h] || tags[h] === block;
+  const own = { prefixes: prefixes.filter(ofBlock), suffixes: suffixes.filter(ofBlock) };
+  return own.prefixes.length && own.suffixes.length ? own : null;
+}
+
+/**
+ * A PERSON'S NAME BESIDE A TOWN'S NAME ALREADY HELD (FORM 1 (e8), the owner's words of 00:01 UTC on 2026-12-22). A town that
+ * draws its own name yields to an origin its people bear (`townNameYielding`); a name typed or drawn on the form cannot, so
+ * the person's origin gives way: the name is made again past the town's, by the maker's own rule for a town whose name is
+ * known, and only for a person who would be from the very town. No draw.
+ * @param {NameInput & { heldTown?: unknown }} input @returns {{ name: string, form: string }}
+ */
+export function makeNameBesideTown(input) {
+  const made = makeName(input);
+  const town = typeof input.heldTown === 'string' ? input.heldTown.trim() : '';
+  return town && originPlacesOf(input.culture, [made]).has(town.toLowerCase()) ? makeName({ ...input, townName: town }) : made;
+}
+
+/**
  * THE TOWN'S NAME YIELDS (N-27 point 5 (b), N-33 point 4): the name today's two draws picked, unless a person of the cast is
  * said to come from a place of that name; then the next pair in the culture's own order (the suffix's, then the prefix's) that
  * no person is said to come from. No draw more: the caller has spent today's two, and the people keep their names.
@@ -868,12 +902,13 @@ function townHalvesOf(prefixes, suffixes, culture, cast, rows) {
  * @param {number} i @param {number} j the indices today's two draws picked
  * @param {string} culture @param {Iterable<{ name?: unknown } | null | undefined> | null | undefined} cast
  * @param {Readonly<Record<string, NameFormRow>>} [rows]
+ * @param {unknown} [birth] the seed the town will be born of, where its name is drawn before its people (the Forge form, FORM 1): with no cast to read, the block is that seed's own
  * @returns {string}
  */
-export function townNameYielding(prefixes, suffixes, i, j, culture, cast, rows = NAME_FORM_ROWS) {
+export function townNameYielding(prefixes, suffixes, i, j, culture, cast, rows = NAME_FORM_ROWS, birth = null) {
   // A TOWN'S NAME FROM ITS OWN BLOCK (NAMES 5): where the cast is named by one block of the row, the halves of that block alone,
   // today's two draws read within them; no draw more
-  const own = townHalvesOf(prefixes, suffixes, culture, cast, rows);
+  const own = cast || birth === null ? townHalvesOf(prefixes, suffixes, culture, cast, rows) : halvesOfBlock(prefixes, suffixes, culture, townBlockOf(culture, birth, rows), rows);
   if (own) { i %= own.prefixes.length; j %= own.suffixes.length; prefixes = own.prefixes; suffixes = own.suffixes; }
   // A SECOND HALF THAT IS A WORD OF ITS OWN (NAMES 4: the Arabic-inspired "Khan al-Hayr") is stored with its space; after a first
   // half that already ends in the article it stands without its own ("Bab-al-Hayr")

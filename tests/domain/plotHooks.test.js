@@ -119,8 +119,8 @@ describe('the source page of a hook (chair ruling X-2: Plot Hooks groups its car
       { category: 'tension', text: 't1' }, { category: 'npc', text: 'n2' },
     ];
     const groups = groupPlotHooksBySourcePage(hooks);
-    expect(groups.map((g) => g.page.label)).toEqual(['NPCs', 'History', 'Defence']);
-    expect(groups[0].hooks.map((h) => h.text)).toEqual(['n1', 'n2']);
+    expect(groups.map((g) => g.page.label)).toEqual(['Defence', 'History', 'NPCs']);
+    expect(groups[2].hooks.map((h) => h.text)).toEqual(['n1', 'n2']);
     expect(groupPlotHooksBySourcePage([])).toEqual([]);
   });
 });

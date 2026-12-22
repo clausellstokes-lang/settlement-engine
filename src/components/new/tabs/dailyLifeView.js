@@ -6,6 +6,7 @@
  * the censuses that classify it read them. The kit draws no colour of its own, so the facts' accents are not carried:
  * the page reads the words alone.
  */
+import { orderByName } from '../../../design/organic/lookOrder.js';
 import { EMPTY_VALUE } from '../../theme.js';
 import { DAILY_LIFE_EMPTY_SLOT_TEXT } from '../../../domain/dailyLife.js';
 
@@ -43,7 +44,7 @@ export function foodLabelOf(foodBand, ctx) {
 }
 
 /**
- * THE FOUR FACTS THAT FRAME DAILY LIFE (chair ruling D1, 2026-10-30), in the order the tab printed them: Food always;
+ * THE FOUR FACTS THAT FRAME DAILY LIFE (chair ruling D1, 2026-10-30), A to Z by the label printed (LISTS 2, Part 15): Food always;
  * Access where the context has a trade route; Culture where it has one that is not "random"; Active stress where any
  * stress stands. An empty value prints the empty marker, as the tile did.
  * @param {any} ctx the settlement's context with `hasSurplus` @param {string} foodLabel
@@ -53,8 +54,8 @@ export function anchorFactsOf(ctx, foodLabel) {
   const rows = [{ label: 'Food', value: foodLabel }];
   if (ctx.tradeRoute) rows.push({ label: 'Access', value: titleWords(ctx.tradeRoute) });
   if (ctx.culture && ctx.culture !== 'random') rows.push({ label: 'Culture', value: titleWords(ctx.culture) });
-  if (ctx.stressTypes.length > 0) rows.push({ label: 'Active stress', value: ctx.stressTypes.map(t => STRESS_LABELS[t] || t).join(', ') });
-  return rows.map(({ label, value }) => ({ label, value: value || EMPTY_VALUE }));
+  if (ctx.stressTypes.length > 0) rows.push({ label: 'Active stress', value: orderByName(ctx.stressTypes.map(t => STRESS_LABELS[t] || t), (w) => w).join(', ') });
+  return orderByName(rows, (row) => row.label).map(({ label, value }) => ({ label, value: value || EMPTY_VALUE }));
 }
 
 /** Format the structured daily life result from the edge function into prose. */

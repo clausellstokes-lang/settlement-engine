@@ -202,8 +202,8 @@ async function snapshotOf({ id, settType, seed }) {
         ownerTree: await printed(s, <InstitutionsTab settlement={s} canAuthor={false} {...owner} />, 'owner', treeOf),
       },
       people: {
-        ownerTree: await printed(s, <NPCsTab npcs={s.npcs} settlement={s} narrativeNote={null} onRerollNPCs={null} pinnedIds={[]}
-          onTogglePin={() => {}} canAuthorNpc={false} saveId={null} {...owner} />, 'owner', treeOf),
+        ownerTree: await printed(s, <NPCsTab npcs={s.npcs} settlement={s} narrativeNote={null} onRerollNPCs={null}
+          canAuthorNpc={false} saveId={null} {...owner} />, 'owner', treeOf),
       },
     },
   };

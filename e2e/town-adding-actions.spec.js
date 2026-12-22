@@ -182,9 +182,8 @@ test('at 1440 by 900 an adding page\'s warning draws no border on any side and n
   expect(await openTab(page, 'Systems', 'institutions')).toBe(true);
   await (await actions(page)).locator('[data-town-add="institution"]').click();
   await expect(page.getByRole('heading', { level: 2, name: 'Add an institution' })).toBeVisible({ timeout: 15_000 });
-  const row = page.locator('[data-town-choice]').filter({ has: page.locator('.tp-warn') }).first();
-  await row.locator('summary').click();
-  const warn = row.locator('.tp-warn');
+  // RE-AIMED (NO FOLDS, F2): the warning is said once over a group's entries that do not fit, no longer under each
+  const warn = page.locator('.tp-list .tp-warning').first();
   await expect(warn, 'positive control: a warning is drawn').toBeVisible();
   const look = await warn.evaluate((e) => {
     const s = getComputedStyle(e);
@@ -295,8 +294,8 @@ test('STEP 5 at 1440 by 900: the adding page\'s title on the paper, no triangle 
   await expect(page.getByRole('heading', { level: 2, name: 'Add an institution' })).toBeVisible({ timeout: 15_000 });
   const look = await page.evaluate(() => {
     const top = getComputedStyle(document.querySelector('.tp-page .ek-page__top'));
-    const summary = document.querySelector('.tp-page .tp-fold > summary');
-    const after = getComputedStyle(summary, '::after').content;
+    const line = document.querySelector('.tp-page .tp-open > .tp-open__line');
+    const after = getComputedStyle(line, '::after').content;
     const sheet = document.querySelector('.tp-page').getBoundingClientRect();
     const list = document.querySelector('.tp-page .tp-list').getBoundingClientRect();
     const pad = parseFloat(getComputedStyle(document.querySelector('.tp-page')).paddingRight) || 0;

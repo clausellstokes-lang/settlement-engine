@@ -854,7 +854,7 @@ export function deriveExportsFromChains(
     return true;
   });
 
-  return list.slice(0, 12);
+  return seatForcedExports(list.slice(0, 12), goodsToggles, tier); // row 321: the cut never takes a good the maker forced
 }
 
 /**
@@ -1214,3 +1214,4 @@ export function serviceGoodOfExportLabel(label) {
   if (label === AIRSHIP_FREIGHT_EXPORT) return AIRSHIP_FREIGHT_OUTPUT; // D19
   return INSTITUTIONAL_SERVICE_MAP.find((d) => d.exportLabel === label)?.output ?? null;
 }
+import { seatForcedExports } from './economy/forcedExports.js'; // at the END so no cited line moves

@@ -47,6 +47,9 @@ const WATER_TERRAIN = new Set(['coastal', 'riverside']);
 const CATALOG = /** @type {Record<string, ResourceTerrainRow & Record<string, unknown>>} */ (
   /** @type {unknown} */ (RESOURCE_DATA));
 
+/** The note on a resource of another terrain, each terrain by the name the form's list gives it. @param {string[]} terrains */
+const onlyIn = (terrains) => `Only available in ${terrains.map((t) => (t === 'riverside' ? 'river valley' : t)).join(' or ')} terrain`;
+
 /**
  * THE TERRAIN A ROW REQUIRES, AND THE WORDS FOR ITS ABSENCE (COHERENCE-AGREE-7, P4: one home for the wizard's reason
  * and the structural validator's warning). Null where the row names no terrain law or the terrain meets it; a
@@ -60,8 +63,8 @@ const CATALOG = /** @type {Record<string, ResourceTerrainRow & Record<string, un
 export const requiredTerrainRefusal = (key, terrain, { unknownRefuses = true } = {}) => {
   const required = Object.hasOwn(CATALOG, key) ? CATALOG[key].requiresTerrain : undefined;
   if (!Array.isArray(required)) return null;
-  if (terrain === null || terrain === undefined) return unknownRefuses ? `Only available in ${required.join(' or ')} terrain` : null;
-  return required.includes(String(terrain)) ? null : `Only available in ${required.join(' or ')} terrain`;
+  if (terrain === null || terrain === undefined) return unknownRefuses ? onlyIn(required) : null;
+  return required.includes(String(terrain)) ? null : onlyIn(required);
 };
 
 /**
@@ -102,27 +105,27 @@ export const getCompatibleResources = (route, terrain = null) =>
     ) {
       compatible = false;
       incompatibleReason =
-        `Only available in ${requiredTerrains.join(' or ')} terrain`;
+        onlyIn(requiredTerrains);
     } else if (resTerrain) {
       // Terrain-specific resource: only show when that terrain is selected
       if (!terrain) {
         compatible = false;
-        incompatibleReason = 'Requires ' + resTerrain + ' terrain override';
+        incompatibleReason = onlyIn([resTerrain]);
       } else if (terrain === resTerrain) {
         compatible = true;
         incompatibleReason = null;
       } else {
         compatible = false;
-        incompatibleReason = 'Only available in ' + resTerrain + ' terrain';
+        incompatibleReason = onlyIn([resTerrain]);
       }
     } else if (terrainUnlocksActual) {
       // Water resource + water terrain → compatible regardless of trade route
       compatible = !routeBlocked;  // only blocked if explicitly in forbidden (e.g. isolated)
-      incompatibleReason = routeBlocked ? (r.warning || 'Not compatible with ' + route + ' access.') : null;
+      incompatibleReason = routeBlocked ? (r.warning || 'Not available on this trade route') : null;
     } else {
       // Universal resource: use route-based compatibility
       compatible = !routeBlocked;
-      incompatibleReason = routeBlocked ? (r.warning || 'Not compatible with ' + route + ' access.') : null;
+      incompatibleReason = routeBlocked ? (r.warning || 'Not available on this trade route') : null;
     }
 
     const accessMissing = Array.isArray(r.requires) && !r.requires.includes(resourceRoute);
@@ -131,7 +134,7 @@ export const getCompatibleResources = (route, terrain = null) =>
     // person may still force it.
     const terrainRefusal = requiredTerrainRefusal(key, terrain);
     const offered = compatible && !accessMissing && terrainRefusal === null;
-    if (compatible && accessMissing) incompatibleReason = r.warning || 'Not compatible with ' + route + ' access.';
+    if (compatible && accessMissing) incompatibleReason = r.warning || 'Not available on this trade route';
     else if (compatible && terrainRefusal !== null) incompatibleReason = terrainRefusal;
     return { key, ...r, compatible, offered, incompatibleReason };
   });

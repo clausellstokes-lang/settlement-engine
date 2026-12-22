@@ -271,8 +271,8 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   // The Table View trigger, moved here from the removed DM Summary tab (X-5). Router-gated on the flag.
   const headControls = typeof onOpenTableView==='function' ? <Verb onAction={onOpenTableView}>{TONIGHT_COPY.open}</Verb> : null;
 
-  // THE SYSTEMS HEALTH REGISTER: the status tags, then the score bars, then Food Security, in the old order.
-  const healthRows = [
+  // THE SYSTEMS HEALTH REGISTER: the status tags, then the bars, each run A to Z by its labels (LISTS 2, Part 4).
+  const healthRows = [...orderByName([
     statusRowOf({ label: 'Prosperity', value: eco.prosperity, accent: PROSPERITY_COLORS[eco.prosperity], note: prosperityInCrisis }),
     statusRowOf({ label: 'Safety', value: safetyShown.band, accent: safetySeverityOf(sp.safetyLabel).color, note: safetyShown.qualifier, noteTestId: 'overview-safety-beside-law' }),
     statusRowOf({ label: 'Viability', value: via.viable===false?'Not Viable':via.viable===true?'Viable':EMPTY_VALUE, accent: via.viable===false?swatch['#8B1A1A']:via.viable===true?swatch['#1A5A28']:undefined }),
@@ -283,13 +283,14 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
     ...magicRowsGated(r, [{ key: 'magicReliance' }]).map(() => statusRowOf({
       label: 'Reliance on magic', value: magicReliance.word, accent: swatch.magic, testId: 'overview-magic-reliance', note: magicApart, noteTestId: 'overview-magic-apart',
     })),
+  ], (row) => row.label), ...orderByName([
     // Military Might and Internal Security are CUT (owner addendum X-13, 2026-10-30; X-1, R2). ONE PREDICATE, ASKED ONCE
     // (lane MAGIC, chair ruling 1): the bars are a LIST handed to the shared magic gate.
     ...magicRowsGated(r, SYSTEMS_HEALTH_ROWS).map(({ label, key }) => scoreRowOf(label, scores[key])),
     // Owner order (2026-07-22): Food Security replaces the Enforcement Ratio. THE FOOD WORD HAS ONE HOME (SURFACES-2
     // item 1): the band the Tonight sheet, Daily Life and the PDF print; the bar keeps the resilience score's magnitude.
     ...(foodWord ? [{ label: 'Food security', word: statusCase(foodWord.label), level: Math.min(100,Math.max(0,eco.foodSecurity.resilienceScore||0)) }] : []),
-  ];
+  ], (row) => row.label)];
 
   // EDIT TABS 1, unit (4): a tension's head (its eye and quill by its veil address, History's kind; its sentence through the kit,
   // so it reads one way on both tabs, G-T7) and a conflict's head (its eye alone, named by its head as this tab prints it); each
@@ -371,7 +372,8 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
               {t.factions?.length>0?<CommaLine items={t.factions}/>:null}
             </Entry>
           ))}
-          {(r.conflicts||[]).map((c,i)=>(
+          {/* worst first by the word this page prints, then A to Z by the first party */}
+          {conflictsWorstFirst(r.conflicts||[], (c)=>(c.intensity==='high'?0:1)).map((c,i)=>(
             <Entry key={`c${i}`} name={conflictHead(c)} word={c.intensity==='high'?'High':'Moderate'}>
               {c.issue?<p>{c.issue}</p>:null}
             </Entry>
@@ -454,3 +456,4 @@ import { TIER_LABELS } from '../design'; // N-134 point 2 (f): the size's one wo
 import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; import { OVERVIEW_ARRIVAL as ARRIVAL, OVERVIEW_ORIGIN as ORIGIN } from '../../../domain/editKit/kinds/overview.js'; import { headIn } from '../../../design/organic/deviceChoices.js'; import { tensionOf } from './historyView.js'; // EDIT TABS 1, unit (4): the kit on the Overview; at the end of the file, so no cited line moves
 import { NameOnlyCard, isNameOnlyCard } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves
+import { orderByName } from '../../../design/organic/lookOrder.js'; import { conflictsWorstFirst } from './relationshipsView.js'; // LISTS 2, Part 4; at the end of the file, so no cited line moves

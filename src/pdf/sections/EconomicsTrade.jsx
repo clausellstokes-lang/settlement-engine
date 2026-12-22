@@ -28,7 +28,7 @@ import {
   tradeLabelOwnership,
 } from '../../domain/content/customTradeLabelOwnership.js';
 import { statusCase } from '../../domain/display/labelCase.js';
-import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js'; // §934.22 item 1(b) — the PROC row
+import { institutionDisplayName, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js'; // §934.22 item 1(b) — the PROC row
 import { chainHousesOf } from '../../domain/display/chainHouses.js'; // R2-CODE-B item 1b (ruling R1): the PROC row's houses
 import { SupplyChainFlow } from './SupplyChainFlow.jsx';
 import { StateProse } from '../primitives/StateProse.jsx';
@@ -295,7 +295,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
             // R2-CODE-B item 1b (ruling R1): the houses by the seam's house label, each once (chainHouses.js).
             const flow = [c.resource, ...chainHousesOf(c.processingInstitutions, []).map((h) => h.name), ...(c.outputs || [])]
               .filter(Boolean)
-              .map((n) => label(institutionDisplayName(n) || n) || String(n))
+              .map((n) => label(nameMarkPrinted(institutionDisplayName(n)) || n) || String(n))
               .join(' » ');
             const activationColor = c.activationState === 'active'
               ? palette.good

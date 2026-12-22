@@ -3,7 +3,7 @@ import Button from '../../primitives/Button.jsx';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicEconomicsLedger.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionFold, FieldList, Account, Roll, MarkKey, Entry, GroupLabel, Fold, CommaLine } from '../../organic/Devices.jsx';
+import { SectionFold, FieldList, Account, Roll, MarkKey, Entry, GroupLabel, Unfolded, CommaLine } from '../../organic/Devices.jsx';
 import { DEVICE_CHOICES, TRANSIT_KEYS } from '../../../design/organic/deviceChoices.js'; import { orderByName } from '../../../design/organic/lookOrder.js';
 import { tokenCase } from '../labelLadder.js';
 import { useStore } from '../../../store/index.js';
@@ -222,8 +222,8 @@ function LedgerFlows({ eco, town, offerAudience }) {
         const needLine = chainNeedLine(chain, town, needFirst);
         const lines = [
           ...((facts.resource || facts.importedUpstream.length > 0) ? [{ label: 'From', value: [facts.resource && `${facts.resource}${facts.resourceDepleted ? ' (depleted)' : ''}`, ...facts.importedUpstream.map((imp) => `Import: ${imp}`)].filter(Boolean).join(' · ') }] : []),
-          ...(facts.institutions.length > 0 ? [{ label: 'Via', value: facts.institutions.map((inst) => `${institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town))}${inst.present ? '' : ' (missing)'}`).join(' · ') }] : []), // STAPLE BUILD 9 (N-43): a card that names no house prints no "Via" line
-          ...(outs.length > 0 ? [{ label: chainYieldRefused(chain) ? NORMALLY_YIELDS : 'Outputs', value: <CommaLine items={outs.slice(0, 3)} /> }] : []),
+          ...(facts.institutions.length > 0 ? [{ label: 'Via', value: orderByName(facts.institutions, (inst) => institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town))).map((inst) => `${institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town))}${inst.present ? '' : ' (missing)'}`).join(' · ') }] : []), // STAPLE BUILD 9 (N-43): a card that names no house prints no "Via" line
+          ...(outs.length > 0 ? [{ label: chainYieldRefused(chain) ? NORMALLY_YIELDS : 'Outputs', value: <CommaLine items={orderByName(outs.slice(0, 3), goodNamePrinted)} /> }] : []),
         ];
         const notes = [
           facts.upstreamNote && <p key="u" className="lk-i">{facts.upstreamNote}</p>,
@@ -256,7 +256,7 @@ function LedgerService({ svc, town, impairedHouses }) {
     <Entry className="lk-ledger-flow" name={svc.label}
       particulars={svc.exportable ? <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span> : null}
       word={card.state === 'impaired' ? FLOW_STATUS_WORDS.impaired : FLOW_STATUS_WORDS.operational}
-      lines={[{ label: 'Via', value: svc.institutions.map((h) => institutionHouseLabelShownIn(h, /** @type {never} */ (town))).join(' · ') }]}>
+      lines={[{ label: 'Via', value: orderByName(svc.institutions.map((h) => institutionHouseLabelShownIn(h, /** @type {never} */ (town))), (h) => h).join(' · ') }]}>
       {svc.output}
     </Entry>
   );
@@ -311,7 +311,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
 
   return (
     <Surface as="article" className="lk-page lk-ledger-page">
-      {narrativeNote && <Fold summary="Narrative" open>{narrativeNote}</Fold>}
+      {narrativeNote && <Unfolded summary="Narrative">{narrativeNote}</Unfolded>}
 
       <LedgerHead eco={{ ...eco, economicComplexity: complexityLabelShown(eco) }} settlement={s} tradeLabel={v.tradeLabel}
         headerRung={deskProse.prosperityHeader} economyRung={deskProse.prosperityRung} />
@@ -435,3 +435,4 @@ export const FLOW_STATUS = {
   operational:         {label:'○ Operational',        color:'#6b5340', bg:'#faf8f4', border:'#e0d0b0'},
 };
 import AddMark from '../../townPages/AddMark.jsx'; import TradeMarkFold from '../../townPages/TradeMarkFold.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 3: the trade goods' plus (the twenty-third chair's word of 09:27 UTC on 2026-12-19); at the end of the file, so no cited line moves
+import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js'; // LISTS 2, Part 9; at the end of the file, so no cited line moves

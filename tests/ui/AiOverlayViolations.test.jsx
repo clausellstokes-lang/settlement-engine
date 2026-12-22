@@ -10,7 +10,7 @@
  *   - groups hard vs. soft violations
  *   - shows the count summary
  *   - dismiss button fires onDismiss
- *   - collapse toggle hides the body
+ *   - nothing folds: the body stands until the notice is dismissed (NO FOLDS)
  *   - each violation row shows kind label + label + detail
  */
 
@@ -179,26 +179,40 @@ describe('AiOverlayViolations — actions', () => {
     expect(screen.queryByLabelText('Dismiss')).toBeNull();
   });
 
-  test('collapse toggle hides the body', () => {
+  test('the body stands open, with no press that hides it', () => {
     const report = makeReport({
       violations: [{ kind: 'invented_entity', field: 'f', key: 'k', label: 'Phantom NPC', detail: 'X' }],
     });
-    render(<AiOverlayViolations violations={report} />);
+    render(<AiOverlayViolations violations={report} onDismiss={() => {}} />);
     expect(screen.getByText('Phantom NPC')).toBeTruthy();
-    fireEvent.click(screen.getByText('Hide'));
-    expect(screen.queryByText('Phantom NPC')).toBeNull();
-    expect(screen.getByText('Show')).toBeTruthy();
+    // the one press is the dismiss, by its word
+    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['Dismiss']);
   });
 
-  test('collapse toggle restores the body on second click', () => {
+  test('with no dismiss handed, the body stands and no press is drawn', () => {
     const report = makeReport({
       violations: [{ kind: 'invented_entity', field: 'f', key: 'k', label: 'X', detail: 'Y' }],
     });
     render(<AiOverlayViolations violations={report} />);
-    fireEvent.click(screen.getByText('Hide'));
-    fireEvent.click(screen.getByText('Show'));
     expect(screen.getByText('X')).toBeTruthy();
-    expect(screen.getByText('Hide')).toBeTruthy();
+    expect(screen.queryAllByRole('button')).toEqual([]);
+  });
+
+  test('it stands on the paper: no ground, no box, no corner; only hairlines part its lines', () => {
+    const report = makeReport({ violations: [
+      { kind: 'invented_entity', field: 'f', key: 'k', label: 'X', detail: 'Y' },
+      { kind: 'removed_entity', field: 'f', key: 'k2', label: 'Z', detail: 'W' },
+    ] });
+    const { container } = render(<AiOverlayViolations violations={report} onDismiss={() => {}} />);
+    const drawn = [...container.querySelectorAll('[style]')];
+    expect(drawn.length, 'positive control: the notice is drawn').toBeGreaterThan(8);
+    for (const el of drawn) {
+      expect(['', 'none', 'transparent']).toContain(el.style.background);
+      expect(['', '0', '0px', '0px none']).toContain(el.style.border.replace(/ ?(medium|currentcolor)/g, '').trim());
+      expect(el.style.borderLeft + el.style.borderRight).toMatch(/^(0(px)?( none)?|medium|none| )*$/);
+      expect(el.style.borderRadius + el.style.boxShadow).toBe('');
+      if (el.style.color) expect(el.style.color).toMatch(/^var\(--oc-[a-z-]+\)$/);
+    }
   });
 });
 
@@ -211,15 +225,13 @@ describe('AiOverlayViolations — accessibility', () => {
     expect(screen.getByLabelText('AI overlay violations')).toBeTruthy();
   });
 
-  test('collapse toggle exposes aria-expanded', () => {
+  test('nothing in the notice opens or shuts', () => {
     const report = makeReport({
       violations: [{ kind: 'invented_entity', field: 'f', key: 'k', label: 'X', detail: 'Y' }],
     });
-    render(<AiOverlayViolations violations={report} />);
-    const toggle = screen.getByText('Hide');
-    expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    fireEvent.click(toggle);
-    expect(screen.getByText('Show').getAttribute('aria-expanded')).toBe('false');
+    const { container } = render(<AiOverlayViolations violations={report} onDismiss={() => {}} />);
+    expect(screen.getByRole('button', { name: 'Dismiss' })).toBeTruthy();
+    expect(container.querySelectorAll('[aria-expanded], details, summary')).toHaveLength(0);
   });
 });
 

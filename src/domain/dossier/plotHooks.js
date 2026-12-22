@@ -1,4 +1,5 @@
 import { compareCodepoint } from '../deterministicSort.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { orderByName } from '../../design/organic/lookOrder.js';
 import { hookPartyRosterOf, hookPartyViolations, hookTruthViolations, settlementHookFacts, speakHookTruthfully } from '../coherence/hookTruth.js';
 import { traditionHook } from '../traditions/prose.js';
 import { factsOf } from '../facts/factsOf.js';
@@ -134,7 +135,7 @@ export function plotHookSourcePage(hook) {
 }
 
 /**
- * The hooks grouped by source page, in PLOT_HOOK_SOURCE_PAGES order, each group keeping the
+ * The hooks grouped by source page, the pages A to Z by their labels (LISTS 2, Part 18), each group keeping the
  * collector's own order. Empty pages are absent.
  * @template {{ category?: unknown, source?: unknown }} H
  * @param {ReadonlyArray<H>} hooks
@@ -148,8 +149,8 @@ export function groupPlotHooksBySourcePage(hooks) {
     if (!byPage.has(id)) byPage.set(id, []);
     /** @type {H[]} */ (byPage.get(id)).push(hook);
   }
-  return PLOT_HOOK_SOURCE_PAGES
-    .filter((page) => byPage.has(page.id))
+  // the groups are sorted, never the table: a hook of no known page falls to its third entry by place (plotHookSourcePage)
+  return orderByName(PLOT_HOOK_SOURCE_PAGES.filter((page) => byPage.has(page.id)), (page) => page.label)
     .map((page) => ({ page, hooks: /** @type {H[]} */ (byPage.get(page.id)) }));
 }
 

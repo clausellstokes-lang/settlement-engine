@@ -10,7 +10,7 @@
  *
  *   1. The Generate CTA composes NOTHING until the question is answered.
  *   2. Each answer reaches the store action as the fourth basic knob, verbatim.
- *   3. Dismissing the question (Esc / Not yet) cancels the generation entirely —
+ *   3. Dismissing the question (Esc / Cancel) cancels the generation entirely —
  *      never a silent default, which is the defect this modal exists to prevent.
  *   4. The answer is remembered per device and pre-selected next time, and the
  *      card echoes the remembered answer so the modal never surprises.
@@ -111,7 +111,7 @@ describe('MG-1 — the question is asked before the world exists', () => {
   test('the dismissal button cancels too', async () => {
     const { instantWorld } = mount();
     fireEvent.click(screen.getByTestId('instant-world-generate'));
-    fireEvent.click(screen.getByRole('button', { name: 'Not yet' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 
     await waitFor(() => expect(question()).toBeNull());
     expect(instantWorld).not.toHaveBeenCalled();
@@ -203,7 +203,7 @@ describe('the realm form takes no seed (point 129)', () => {
     expect(screen.queryByText(/seed/i), 'the realm form prints the word seed').toBeNull();
     // anchored: the knob row that held the field still offers the reroll.
     expect(screen.getByTestId('instant-world-surprise')).toBeTruthy();
-    expect(screen.getByText('Surprise me rerolls every unpinned knob. Kept knobs hold.')).toBeTruthy();
+    expect(screen.getByText('Surprise me chooses again everything you have not kept.')).toBeTruthy();
   });
 
   test('Generate hands the action no seed: the realm mints its own', async () => {

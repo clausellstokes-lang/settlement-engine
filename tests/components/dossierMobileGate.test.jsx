@@ -110,9 +110,9 @@ describe('DefenseTab — mobile threat-row reflow', () => {
   };
 
   function threatRow(container) {
-    // The rebuilt tab (LOOK SYSTEMS 3, the new look): a threat row is the kit's fold, its summary the row's entry (the
-    // threat label, its band and the band's rule). Grab the first one.
-    return container.querySelector('.lk-defense-at > details > summary');
+    // The rebuilt tab (LOOK SYSTEMS 3, the new look): a threat row is the kit's open form (RE-AIMED, NO FOLDS F9), its line the
+    // row's entry (the threat label, its band and the band's rule). Grab the first one.
+    return container.querySelector('.lk-defense-at > .lk-fold--open > .lk-fold__summary');
   }
 
   /** The threat label: the row's entry's name, found by its role in the row rather than by index. */
@@ -133,7 +133,7 @@ describe('DefenseTab — mobile threat-row reflow', () => {
     // The label holds no fixed slot.
     const label = threatLabel(row);
     expect(label, 'the threat label must be present').toBeTruthy();
-    expect(label.textContent).toMatch(/&/); // anchored: a threat row's own label ("Beasts & Monsters"), not an empty node
+    expect(label.textContent).toMatch(/ and /); // anchored: a threat row's own label ("Beasts and monsters"), not an empty node
     expect(label.style.width).toBe('');
   });
 });

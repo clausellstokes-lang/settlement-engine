@@ -166,7 +166,15 @@ export const FORCE_WARNING = Object.freeze({
   goodCapFull: '{town} already exports twelve goods, the most a settlement is forged with.',
   // An import's warning, parallel to the export's (the chair's form of 23:11 UTC on 2026-12-18).
   forceWarningImport: '{town} would not be forged with importing this, so parts of the town may stop adding up.',
+  // NO FOLDS, unit F2 (the twenty-fifth chair's sentence of 01:57 UTC on 2026-12-22): said once over a group's entries that do not
+  // fit, of whatever kind; the pages draw this one, and none of the four above under an entry.
+  forceWarningThese: '{town} would not be forged with these, so parts of the town may stop adding up.',
 });
+
+/** THE ONE WARNING OVER A GROUP'S ENTRIES THAT DO NOT FIT. @param {string} townName @returns {string} */
+export function groupForceWarning(townName) {
+  return FORCE_WARNING.forceWarningThese.replace('{town}', townName);
+}
 
 /**
  * The warning for a town, in its hard form where the forge itself refuses the institution.

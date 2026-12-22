@@ -42,8 +42,7 @@
 .lk-defense-posture__word .lk-rating__word { font-size: var(--lk-t2); line-height: 1.2; }
 .lk-defense-desk { max-width: var(--lk-measure); margin-top: 0.5rem; }
 .lk-defense-caption { font-size: var(--lk-t5); line-height: 1.5; color: var(--_ink-secondary); font-style: italic; margin: 0.2rem 0 0.5rem; }
-/* A threat row: the kit's fold, its summary the row's entry (the rebuilt Power tab's register row, organicPowerRegister.css). */
-.lk-defense-page .lk-fold__summary > .lk-entry { display: inline-block; vertical-align: top; width: calc(100% - 1.5em); }
+/* A threat row: the row's entry, its assessment always beneath (NO FOLDS F9). */
 .lk-defense-page .lk-defense-at + .lk-defense-at { border-top: 1px solid var(--_hairline); }
 .lk-defense-page .lk-defense-at > .lk-fold { border-top: 0; }
 .lk-defense-page .lk-entry__parts .lk-rating { margin-left: 0.6em; }

@@ -17,18 +17,20 @@ import { wordsOf, everyWord } from './generate/searchWords.js';
 // A house's head on the sheet (SITE-PAGE CREATE P, unit 3): the shared group head (SITE-PAGE CREATE U, (e3), moved out
 // unchanged so Institutions' categories draw by it too).
 import { GROUP_HEAD } from './generate/groupHead.js';
+import { houseNamePrinted, serviceNamePrinted, linePrinted } from './generate/formNames.js';
+import { orderByGroup, orderByName } from '../design/organic/lookOrder.js';
 
 // Card-click cycle: allow → force → exclude → allow
 // On the sheet (SITE-PAGE CREATE P, unit 3, as Trade's goods): a row over a hairline, drawn by the classes `cr-good*`
 // (createForms.css); a service's state told by its word AND its weight (forced: heavy) or its strike (excluded), never by
 // a hue or a ground. `svc-card-row` stays: the keyboard ring and the tests read it.
 function ServiceCard({ svcName, def, toggled, onCycle, categoryLabel }) {
-  const { _allow, force, forceExclude } = toggled;
+  const { allow, force, forceExclude } = toggled;
   const isForced   = force && !forceExclude;
-  const isExcluded = forceExclude;
+  const isExcluded = forceExclude || (!force && allow === false); // left out unless pressed: excluded, as in Institutions (row 314)
   const _isAllowed  = !isForced && !isExcluded;
 
-  const labelText  = isForced ? '◆ Forced' : isExcluded ? '✕ Excluded' : '○ Allow';
+  const labelText  = isForced ? '◆ Forced' : isExcluded ? '✕ Excluded' : '○ Allowed';
   const cls = `svc-card-row ${isForced ? 'cr-good cr-good--forced' : isExcluded ? 'cr-good cr-good--excluded' : 'cr-good'}`;
 
   return (
@@ -36,13 +38,13 @@ function ServiceCard({ svcName, def, toggled, onCycle, categoryLabel }) {
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onCycle(); } }}>
       <div className="cr-good-main">
         <div className="cr-good-line">
-          <span className="cr-good-name">{svcName}</span>
+          <span className="cr-good-name">{serviceNamePrinted(svcName)}</span>
           {/* RS-20: the category the service files under, so a forced service's home is
               visible before it lands in the dossier. */}
           {categoryLabel&&<span className="cr-good-cat">{categoryLabel}</span>}
-          {def.requiredInstitution&&<span className="cr-good-needs">needs {def.requiredInstitution}</span>}
+          {def.requiredInstitution&&<span className="cr-good-needs">needs {houseNamePrinted(def.requiredInstitution)}</span>}
         </div>
-        {def.desc&&<p className="cr-good-desc">{def.desc}</p>}
+        {def.desc&&<p className="cr-good-desc">{linePrinted(def.desc)}</p>}
       </div>
       <span className="cr-good-state">{labelText}</span>
     </div>
@@ -67,13 +69,13 @@ export function instServiceMapOf(currentCatalog) {
 }
 
 // SITE-PAGE CREATE R, cures (f) and (j): a house matches when every word of the text is found, in any order, in its key or
-// in a service's name or description (searchWords.js).
+// in a service's name or description (searchWords.js); the names and lines as kept and as printed (row 320).
 export function servicesMatching(instServiceMap, search) {
   const words = wordsOf(search);
   return (
     search
-    ? Object.fromEntries(Object.entries(instServiceMap).filter(([key, {services}]) =>
-        everyWord(words, [key, ...Object.entries(services).flatMap(([n,d]) => [n, d.desc])])
+    ? Object.fromEntries(Object.entries(instServiceMap).filter(([key, {catalogNames, services}]) =>
+        everyWord(words, [key, ...catalogNames.map(houseNamePrinted), ...Object.entries(services).flatMap(([n,d]) => [n, serviceNamePrinted(n), d.desc, linePrinted(d.desc)])])
       ))
     : instServiceMap
   );
@@ -138,7 +140,7 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
 
   const getToggle = (catalogName, svcKey, svcName, def) => serviceToggleOf(servicesToggles, catalogName, svcKey, svcName, def);
 
-  // Cycle: allow → force → exclude → allow
+  // Cycle: allow → force → exclude → allow; one left out unless pressed starts at exclude
   // Toggles are keyed by the catalog key (svcKey), NOT the display institution
   // name. Multiple generated institutions can fuzzy-match the same svcKey and be
   // grouped under one row; the generator resolves each institution's override
@@ -148,7 +150,7 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
   const cycleService = (catalogName, svcKey, svcName, def) => {
     const cur = getToggle(catalogName, svcKey, svcName, def);
     let next;
-    if (cur.forceExclude)       next = { allow:true,  force:false, forceExclude:false }; // exclude → allow
+    if (cur.forceExclude || (!cur.force && !cur.allow)) next = { allow:true,  force:false, forceExclude:false }; // exclude → allow
     else if (cur.force)         next = { allow:false, force:false, forceExclude:true  }; // force   → exclude
     else                        next = { allow:true,  force:true,  forceExclude:false }; // allow   → force
     onServiceToggle(toggleKey(svcKey, svcName), next);
@@ -232,14 +234,18 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
 
       {/* Institution groups */}
       <div>
-        {Object.keys(filtered).length === 0 && search
-          ? <div className="cr-goods-none">No services match “{search}”</div>
-          : Object.entries(filtered).sort(([a],[b]) => a.localeCompare(b)).map(([svcKey, {catalogNames, services}]) => {
+        {Object.keys(filtered).length === 0
+          ? <div className="cr-goods-none">No services match.</div>
+          : orderByName(Object.entries(filtered), ([key, { catalogNames }]) => houseNamePrinted(catalogNames[0] || key)).map(([svcKey, {catalogNames, services}]) => {
               // SITE-PAGE CREATE S, cure (d): a house drawn under a text holds a match, so one that stood open stays open
               // through the key, from the key's own frame; a shut one opens a render later (openedBy), as before.
               const isOpen = search ? (handOpen[svcKey] ?? (openedBy.has(svcKey) || !!expanded[svcKey])) : !!expanded[svcKey];
               const catName = catalogNames[0] || svcKey;
-              const svcEntries = Object.entries(services);
+              // by the kind each row prints, the kinds A to Z, the services of a kind A to Z
+              const svcEntries = orderByGroup(Object.entries(services), {
+                nameOf: ([n]) => serviceNamePrinted(n),
+                groupOf: ([n]) => serviceLabel(classifyService(n, svcKey)),
+              }).flatMap((g) => g.members);
               const forcedCount = svcEntries.filter(([n,d]) => getToggle(catName,svcKey,n,d).force).length;
               const allowedCount = svcEntries.filter(([n,d]) => { const t=getToggle(catName,svcKey,n,d); return t.allow&&!t.force; }).length;
 
@@ -249,10 +255,10 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
                       lists' heads (the shared Button, drawn by the style it is handed, as the strip's chips are); open
                       or shut told by its mark and aria-expanded, never by a ground. */}
                   <Button variant="ghost" fullWidth style={GROUP_HEAD}
-                    aria-expanded={isOpen} aria-label={`${catName} services`}
+                    aria-expanded={isOpen} aria-label={`${houseNamePrinted(catName)} services`}
                     onClick={()=>(search ? setHandOpen(h=>({...h,[svcKey]:!isOpen})) : setExpanded(e=>({...e,[svcKey]:!e[svcKey]})))}>
                     <span className="cr-goods-title">
-                        <span className="cr-group-name">{catName}</span>
+                        <span className="cr-group-name">{houseNamePrinted(catName)}</span>
                       </span>
                     {/* RS-20: the forced count is said ONCE, in the right-hand cluster; the
                         duplicate badge beside the name is cut. */}
@@ -261,7 +267,6 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
                       <span>{allowedCount} allowed</span>
                       <span className="cr-goods-strong">{forcedCount} forced</span>
                     </>}
-                    <span>{svcEntries.length}</span>
                     <span>{isOpen ? '▾' : '▴'}</span>
                   </Button>
                   {isOpen && (

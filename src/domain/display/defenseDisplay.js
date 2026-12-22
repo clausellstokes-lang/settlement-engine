@@ -488,13 +488,13 @@ export function deriveDefenseReadiness(settlement) {
     // F9 unit 1: the row's one score, held to Weak under an active famine (threatAssessment.js).
     'Disasters & Famine': disasterReadinessScore(r),
   };
-  const upkept = namedForUpkeep(defenseFactsOf(r).defenceNames);
+  const upkept = namedForUpkeep([...new Set(defenseFactsOf(r).defenceNames.map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (r))).filter(Boolean))]); const patrols = !!factsOf(r).guardPresence; // NO FOLDS F9 (the note always stands on the page now): each thing named as the roster prints it, never by the catalogue's bracket; a place with no force to send out prints no line about its patrols
   return buildThreatAssessment(r).map((row) => {
     const score = scoreFor[row.label] ?? 0;
     const [gateKey, baseExpense] = READINESS_GATE_FOR[row.label] || [];
     const expense = gateKey === 'military' && upkept ? `${baseExpense} for ${upkept}` : baseExpense;
     const gate = gateKey ? gates[gateKey] : undefined;
-    const fundingNote = Number.isFinite(gate) && /** @type {number} */ (gate) < 1
+    const fundingNote = (gateKey !== 'monster' || patrols) && Number.isFinite(gate) && /** @type {number} */ (gate) < 1
       ? `Upkeep underfunded: ${expense} at ${Math.round(/** @type {number} */ (gate) * 100)}%`
       : null;
     return {

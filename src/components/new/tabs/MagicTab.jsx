@@ -13,10 +13,12 @@ import '../../../styles/organicDevices.css';
 import '../../../styles/organicSystems.css';
 import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionHead, labelWords } from '../../organic/Devices.jsx';
+import { orderByName } from '../../../design/organic/lookOrder.js';
 import NameColumns from '../../primitives/NameColumns.jsx';
 import { FACET_LABEL, magicOf, facetValueOf, facetWordOf, roleLinesOf, dependenceNotesOf } from './magicView.js';
 
-const FACET_ORDER = ['availability', 'legality', 'institutionalControl', 'cost', 'risk', 'religiousAcceptance'];
+// the six facets A to Z by the label printed (LISTS 2, Part 12)
+const FACET_ORDER = orderByName(['availability', 'legality', 'institutionalControl', 'cost', 'risk', 'religiousAcceptance'], (key) => FACET_LABEL[key]);
 
 /** One envelope facet, a row of the kit's field list: the label (with the look's colon) and its one word. */
 function Facet({ label, value }) {

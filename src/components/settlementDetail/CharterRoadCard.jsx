@@ -16,6 +16,7 @@
  * charter cannot run.
  */
 
+import { orderByName } from '../../design/organic/lookOrder.js';
 import { useMemo, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { validateUserRoute } from '../../domain/roads/userRoutes.js';
@@ -142,7 +143,7 @@ export default function CharterRoadCard({ currentSave, allSaves }) {
           }}
         >
           <option value="">Choose a settlement…</option>
-          {others.map(s => (
+          {orderByName(others, (s) => s.name).map(s => (
             <option key={s.id} value={String(s.id)}>
               {s.name}{s.tier ? ` (${s.tier})` : ''}
             </option>

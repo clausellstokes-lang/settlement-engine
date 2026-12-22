@@ -578,12 +578,10 @@
   ],
   "src/data/resourceData.js": [
    ["bank", "after-release", "Silver, gold, or copper deposits; attracts merchants and banking infrastructure", "09d73cd2d1fd589c"],
-   ["docks", "after-release", "A deep harbour requires coastal port access.", "9aab01541ba87a6f"],
    ["docks", "after-release", "Deep Natural Harbour", "d31138a5ed637ae5"],
    ["guildhall", "after-release", "Adventurers' guild hall", "a7a9600350f63dff"],
    ["market", "after-release", "High summer pasture for sheep and goats: wool, cheese, and live animals traded at seasonal markets.", "a327f87ddcd4ade4"],
-   ["mill", "after-release", "Fast-flowing sections ideal for water-powered mills; grain and textile processing", "52e8377ea20a353f"],
-   ["mill", "after-release", "Mill sites require river access.", "6861b81689ccaa75"]
+   ["mill", "after-release", "Fast-flowing sections ideal for water-powered mills; grain and textile processing", "52e8377ea20a353f"]
   ],
   "src/data/roadmapLedger.js": [
    ["temple", "after-release", "The town map keeps its history: a burned quarter stays scarred, a boom district rises, and a temple grows after a plague", "ef92a1ec955b5a5a"]

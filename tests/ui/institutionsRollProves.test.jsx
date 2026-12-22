@@ -431,7 +431,7 @@ describe('E-28 point 6: every link the roll draws reads the look\'s link form, n
         const view = await mount(<AsTheApp settlement={rec} viewer={{ playerView: props.playerView, publicDossier: props.publicDossier }}><InstitutionsRoll settlement={rec} {...props} /></AsTheApp>, rec, voices);
         // no link is exempt (E-38 point 6: the live voice draws no link): a link inside the card's quote is read as any other
         const links = [...view.container.querySelectorAll('button[data-entity-type], button[data-institution-link]')];
-        const off = links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_hairline/.test(b.style.textDecorationColor || ''));
+        const off = links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_ink-secondary/.test(b.style.textDecorationColor || ''));
         now[`${t.seed} / ${state}`] = { links: links.length, inVoice: links.filter((b) => b.closest('[data-testid="card-voice"]')).length, off: off.map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
         cleanup();
       }

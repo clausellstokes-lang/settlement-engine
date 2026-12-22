@@ -35,7 +35,8 @@
  * tier + the upsell seam (setActivePricingMoment, then the pricing page).
  */
 
-import { useMemo, useState } from 'react';
+import { orderByName } from '../../design/organic/lookOrder.js';
+import { useMemo } from 'react';
 import '../../styles/organicDevices.css';
 import '../../styles/organicWarFaith.css';
 
@@ -44,7 +45,7 @@ import { navigate } from '../../hooks/useRoute.js';
 import { triggerPricingMoment } from '../../lib/pricingMoments.js';
 import { faithPanelModel, shareBandLabel } from './faithPanelModel.js';
 import { Surface } from '../organic/Manuscript.jsx';
-import { SectionHead, GroupLabel, Entry, ClerksWord, Fold, Rating, SituationRegister, Verb, labelWords } from '../organic/Devices.jsx';
+import { SectionHead, GroupLabel, Entry, ClerksWord, Unfolded, Rating, SituationRegister, Verb, labelWords } from '../organic/Devices.jsx';
 import { AVAILABLE_AT_LAUNCH } from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
@@ -93,20 +94,12 @@ function DepthRows({ depth }) {
 
 /** The full, read-only faith panel (ACTIVE mode). */
 function ActiveFaith({ model }) {
-  const [faithOpen, setFaithOpen] = useState(false);
   const { patron, cults, effects, live, ranks, piety, unaffiliated, mandate, sinkSentence, patronFallSentence } = model;
   // THE PATRON SEAT LIVES ON THE PATRON LINE (chair ruling F1, 2026-10-30): the seat's
   // legitimacy band and the contested marker were a block of their own above this panel,
   // naming the patron a second time. Live ranks only; a static embed has no band yet.
   const patronRank = (ranks || []).find((d) => d.isPatron) || null;
   const byName = model.deepening?.byName || {};
-  // The fold's line is the panel's own control, as the live disclosure was: its press sets the panel's state, so the
-  // list is printed only while it is open, as before.
-  const onFoldPress = (e) => {
-    if (!e.target?.closest || !e.target.closest('summary')) return;
-    e.preventDefault();
-    setFaithOpen((v) => !v);
-  };
 
   return (
     <Surface as="section" data-testid="faith-section" className="lk-page lk-faith-panel">
@@ -128,24 +121,21 @@ function ActiveFaith({ model }) {
         )}
       </PanelLine>
 
-      {/* Faith-effects disclosure (the static couplings), the kit's small fold */}
+      {/* What the faith touches (the static couplings), always listed (NO FOLDS F8) */}
       {effects.length > 0 && (
-        // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- the press is the fold's own summary's (a real control the keyboard reaches; Enter and Space fire this click); the wrapper only routes it to the panel's state
-        <div className="lk-faith-touches" onClick={onFoldPress}>
-          <Fold summary={`What this faith touches (${effects.length})`} open={faithOpen}>
-            {faithOpen && (
-              <ul className="lk-faith-list">
-                {effects.map((eff, i) => <li key={i}>{eff}</li>)}
-              </ul>
-            )}
-          </Fold>
+        <div className="lk-faith-touches">
+          <Unfolded summary={`What this faith touches (${effects.length})`}>
+            <ul className="lk-faith-list">
+              {effects.map((eff, i) => <li key={i}>{eff}</li>)}
+            </ul>
+          </Unfolded>
         </div>
       )}
 
       {/* Cults */}
       {cults.length > 0 && (
         <PanelLine label="Cults">
-          {cults.map((c, i) => (
+          {orderByName(cults, (c) => c.name).map((c, i) => (
             <span key={`${c.name}-${i}`}>
               {i > 0 ? ', ' : ''}
               <span className="lk-faith-strong">{c.name}</span>
@@ -165,7 +155,7 @@ function ActiveFaith({ model }) {
             <span>{TREND_WORD[piety.trend]}</span>
           </PanelLine>
           {piety.bars.length > 0 && (
-            <SituationRegister rows={piety.bars.map((b) => ({ label: b.label, word: `${meterPct(b.value)}%`, level: meterPct(b.value) }))} />
+            <SituationRegister rows={orderByName(piety.bars, (b) => b.label).map((b) => ({ label: b.label, word: `${meterPct(b.value)}%`, level: meterPct(b.value) }))} />
           )}
           {piety.amplifier && (
             <p className="lk-faith-cause">

@@ -182,29 +182,31 @@ describe('EntityLink — verbatim (pronoun) links', () => {
   });
 });
 
-describe('PILOT round-trip: NPC faction link -> Power tab opens that faction', () => {
-  it('expands the focused faction row in PowerTab', () => {
+describe('PILOT round-trip: NPC faction link -> Power tab lands on that faction', () => {
+  it('brings the focused faction row of PowerTab, always open, into view', () => {
     const settlement = makeSettlement();
     const id = factionIdFromName('Iron Guild');
 
-    // PowerTab reads focusedEntity from the real store. The "Iron Guild" desc is
-    // hidden until its row is expanded, so its presence proves the open-one-card
-    // affordance fired for the focused faction (and not the other one).
+    // PowerTab reads focusedEntity from the real store. RE-AIMED (NO FOLDS F10): every row's words stand open, so the
+    // focus is proved by the row it scrolls to (the focused faction's, and no other).
+    const scrolled = [];
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function scrollIntoView() { scrolled.push(this.textContent); };
     render(<PowerTab powerStructure={settlement.powerStructure} settlement={settlement} narrativeNote={null} />);
 
     // THE SWITCH'S FORM (TABS SWITCH F 1, T-19 point 2 (c)): a roster row is the kit's fold, and a closed fold's body is
     // not shown: the page's shown text leaves every closed fold's body out.
     const shownText = () => { const c = document.body.cloneNode(true); for (const d of c.querySelectorAll('details:not([open]) > :not(summary)')) d.remove(); return c.textContent; };
-    // anchored: the same shown text holds this line once the faction is focused, asserted below
-    expect(shownText()).not.toContain('The metalworkers who hold the forge.');
-
-    act(() => { useStore.getState().focusEntity(id); });
-
     expect(shownText()).toContain('The metalworkers who hold the forge.');
-    // The OTHER faction stays collapsed.
-    expect(document.body.textContent, 'positive control: the other faction\'s line is in the page, folded').toContain('The dockers who run the quay.');
-    // anchored: the line above proves the other faction's line is in the page, only folded away from the shown text
-    expect(shownText()).not.toContain('The dockers who run the quay.');
+    expect(shownText()).toContain('The dockers who run the quay.');
+    expect(document.querySelector('.lk-power-page details, .lk-power-page summary'), 'no fold on the page').toBeNull();
+    expect(scrolled, 'nothing lands before the focus').toEqual([]);
+
+    try { act(() => { useStore.getState().focusEntity(id); }); } finally { Element.prototype.scrollIntoView = original; }
+
+    expect(scrolled).toHaveLength(1);
+    expect(scrolled[0]).toContain('The metalworkers who hold the forge.');
+    expect(scrolled[0]).not.toContain('The dockers who run the quay.'); // anchored: the same row's own line is asserted above
   });
 });
 
@@ -221,17 +223,14 @@ describe('X-20 (c): the focus convention on every card type (useEntityFocus)', (
       const npc = { id: 'npc_1', name: 'Mara Voss', role: 'Reeve', structuralPosition: 'Holds the reeve seat by habit.' };
       const inst = { name: 'Granary', category: 'Economy', desc: 'Grain in, grain out.' };
       const evt = { id: 'evt_fire', name: 'The Great Fire', type: 'disaster', yearsAgo: 40, description: 'Half the quay burned.', lastingEffects: ['A stone quay replaced the timber one'] };
-      function EventHost() {
-        const [open, setOpen] = React.useState(false);
-        return <HistoryEventCard evt={evt} h={{ historicalEvents: [evt] }} isExp={open} onToggle={() => setOpen((v) => !v)} />;
-      }
       render(<>
         <NPCInlineCard npc={npc} />
         <InstitutionCard inst={inst} category="Economy" label="Granary" services={[]} sets={{ impaired: new Set(), degraded: new Set(), vulnerable: new Set() }} />
-        <EventHost />
+        <HistoryEventCard evt={evt} h={{ historicalEvents: [evt] }} />
       </>);
       expect(screen.queryByText('Holds the reeve seat by habit.')).toBeNull();
-      expect(screen.queryByText('A stone quay replaced the timber one')).toBeNull();
+      // RE-AIMED (NO FOLDS F6): an event's lasting effects always stand; its focus is the scroll alone.
+      expect(screen.getByText('A stone quay replaced the timber one')).toBeTruthy();
 
       act(() => { useStore.getState().focusEntity(entityIdFor('npc', npc)); });
       expect(screen.getByText('Holds the reeve seat by habit.')).toBeTruthy();
@@ -375,18 +374,18 @@ describe('X-20 (a, b, d): every mention is a door, rendered', () => {
     expect(screen.getByRole('button', { name: 'Go to Mara Voss' })).toBeTruthy();
   });
 
-  it('a mention inside a clickable card navigates and does not toggle the card', async () => {
+  it('a mention inside a history card navigates, and the card has no press of its own', async () => {
     const { HistoryEventCard } = await import('../../src/components/new/tabs/HistoryTab.jsx');
-    const onToggle = vi.fn();
     const evt = { id: 'evt_x', name: 'The Quarrel', type: 'political', yearsAgo: 3, description: 'Mara Voss broke with the Iron Guild.', lastingEffects: ['A new bench'] };
     render(
       <Harness settlement={tieTown()} tabs={ALL_TABS} setActiveTab={vi.fn()}>
-        <HistoryEventCard evt={evt} h={{}} isExp={false} onToggle={onToggle} />
+        <HistoryEventCard evt={evt} h={{}} />
       </Harness>,
     );
     act(() => { fireEvent.click(screen.getByRole('button', { name: 'Go to Mara Voss' })); });
     fireEvent.keyDown(screen.getByRole('button', { name: 'Go to Iron Guild' }), { key: 'Enter' });
-    expect(onToggle).not.toHaveBeenCalled();
+    expect(document.querySelector('.lk-history-annal details, .lk-history-annal summary, .lk-history-annal [aria-expanded]'), 'no fold (NO FOLDS F6)').toBeNull();
+    expect(screen.getByText('A new bench')).toBeTruthy();
     expect(useStore.getState().focusedEntity?.id).toBe(factionIdFromName('Iron Guild'));
   });
 

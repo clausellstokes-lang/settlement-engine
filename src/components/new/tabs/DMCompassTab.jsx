@@ -23,6 +23,7 @@
  * show the maker's content; on both it reads the same four fields of the record as handed and prints the same words.
  */
 
+import { orderByName } from '../../../design/organic/lookOrder.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicGuidance.css';
 import { Surface } from '../../organic/Manuscript.jsx';
@@ -58,6 +59,7 @@ function CompassPanel({ compass }) {
   return (
     // The section takes the tab's own label (chair ruling, RULINGS-T1 DM Compass; R6): one name.
     <Panel id="guidance-compass" title="Guidance">
+      {/* the three groups A to Z by their labels (LISTS 2, Part 18) */}
       {hooks.length > 0 && (
         <div className="lk-guidance-group">
           <GroupLabel>Adventure hooks</GroupLabel>
@@ -67,19 +69,19 @@ function CompassPanel({ compass }) {
         </div>
       )}
 
+      {twist && (
+        <div className="lk-guidance-group">
+          <GroupLabel>If the session is dragging</GroupLabel>
+          <Line>{twist}</Line>
+        </div>
+      )}
+
       {redFlags.length > 0 && (
         <div className="lk-guidance-group">
           <GroupLabel>Red flags</GroupLabel>
           {redFlags.map((r, i) => (
             <Line key={i}>{r}</Line>
           ))}
-        </div>
-      )}
-
-      {twist && (
-        <div className="lk-guidance-group">
-          <GroupLabel>If the session is dragging</GroupLabel>
-          <Line>{twist}</Line>
         </div>
       )}
     </Panel>
@@ -101,7 +103,7 @@ function FrictionPointsPanel({ points }) {
   if (!Array.isArray(points) || !points.length) return null;
   return (
     <Panel id="guidance-friction-points" title="Friction points">
-      {points.map((p, i) => (
+      {orderByName(points, (p) => p.who).map((p, i) => (
         <Entry key={i} name={p.who}><p>{p.what}</p></Entry>
       ))}
     </Panel>
@@ -112,7 +114,7 @@ function ConnectionsMapPanel({ edges }) {
   if (!Array.isArray(edges) || !edges.length) return null;
   return (
     <Panel id="guidance-connections-map" title="Connections map">
-      {edges.map((e, i) => (
+      {orderByName(orderByName(edges, (e) => e.to), (e) => e.from).map((e, i) => (
         <p key={i} className="lk-guidance-edge">
           <span className="lk-strong">{e.from}</span>
           <span className="lk-i">{e.nature}</span>

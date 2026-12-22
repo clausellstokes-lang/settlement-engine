@@ -81,8 +81,6 @@ function freshStore() {
     setShowNarrative: vi.fn(),
     setAiError: vi.fn((v) => { storeState.aiError = v; }),
     savedSettlements: [{ id: SAVE_ID, aiData: { dossierNotes: {} }, is_public: false }],
-    pinNpc: vi.fn(),
-    unpinNpc: vi.fn(),
     queueEdit: vi.fn(),
     setActivePricingMoment: vi.fn(),
     isSettlementClockBound: () => false,

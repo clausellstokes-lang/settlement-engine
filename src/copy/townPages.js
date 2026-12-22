@@ -29,6 +29,13 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   saving: 'Saving\u2026',
   cancel: 'Cancel',
   add: 'Add',
+  // ONE QUESTION AN ENTRY (NO FOLDS, unit G; the owner's words of 2026-12-22): the question as drawn, its two answers
+  // WHAT AN ADD COSTS, once a page, under its heading (NO FOLDS, G7; the chair's words, row 1213 of the second pass)
+  addStays: 'Once saved, what you add here cannot be taken out again. To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.',
+  ask: 'Add?',
+  askAnyway: 'Add anyway?',
+  yes: 'Yes',
+  no: 'No',
   size: 'Size',
   core: 'Core',
   coreTitle: 'Always appears at this size.',
@@ -161,6 +168,9 @@ export const seatRiskLine = (word) => `Risk to the seat: ${String(word).toLowerC
 export const outranksLine = (power) => `${power} now outranks the ruler`;
 /** (6) @param {boolean} rises @param {string | null} word the new word where it changes */
 export const legitimacyLine = (rises, word) => `${rises ? PROJECTION_WORDS.legitimacyRises : PROJECTION_WORDS.legitimacyFalls}${word ? nowWord(word) : ''}`;
+
+/** THE QUESTION AS SPOKEN, with the entry's name (NO FOLDS, G1). @param {string} name @param {boolean} fits */
+export const askSpoken = (name, fits) => (fits ? `Add ${name}?` : `Add ${name} anyway?`);
 
 /** @param {string} label an export's label @returns {string} */
 export const exportLine = (label) => `Export: ${label}`;

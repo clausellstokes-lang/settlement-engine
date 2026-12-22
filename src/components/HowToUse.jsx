@@ -244,10 +244,10 @@ function PowerUser() {
       <div className="guide-group">
         <SubHead>Set what the settlement cares about</SubHead>
         <p>
-          Signed in, press <Q>Designer mode</Q> on <Q>Forge</Q>, then <Q>Advanced</Q>. There the <Q>Priorities</Q> (Economy, Military, Magic, Religion and Criminal) make institutions of
+          Signed in, press <Q>Designer mode</Q> on <Q>Forge</Q>, then <Q>Advanced</Q>. There the <Q>Priorities</Q> (Economy, Military, Magic, Religion and Crime) make institutions of
           that kind more likely. Raising one slider does not move the others.
           High Religion with low Magic triggers heresy suppression.
-          High Criminal with low Military enables shadow governance.
+          High Crime with low Military enables shadow governance.
         </p>
         <p>
           Under <Q>Archetype</Q>, each archetype sets the <Q>Priorities</Q>. <Q>Random</Q> rolls them for each
