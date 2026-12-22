@@ -9,12 +9,12 @@
  * Institutions keeps each chapter focused — Services is the player-facing
  * "what can I buy" page, Institutions is the DM-facing "who's in charge" page.
  */
-import CardVoice from '../primitives/CardVoice.jsx'; import { churchTagsShown, houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import CardVoice from '../primitives/CardVoice.jsx'; import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { institutionCardId } from '../../domain/voices/cardIds.js';
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
-  ChapterBand, ChapterHeadline, StatStrip, KeyValRow, Tag,
+  ChapterBand, ChapterHeadline, KeyValRow, Tag,
 } from '../primitives/Dense.jsx';
 import { servicesHeadline } from '../lib/headlines.js';
 import { Pill } from '../primitives/Pill.jsx';
@@ -82,23 +82,10 @@ export function Institutions({ settlement, narrativeMode, vm, voices = null }) {
         <Text style={{ ...type.italic, color: palette.second, fontSize: pt['8.5'], marginBottom: space.xs }}>{ordinaryLine}</Text>
       )}
 
-      {/* ── Health header ────────────────────────────────────── */}
-      {/* PDF-CURE AR-16 (the fifteenth chair's ruling, 2026-12-04; ACCEPT A STOP-12), THE FALLBACK: the strip printed
-          "Impaired 0 · Degraded 0 · Vulnerable 0" in every PDF (the slice's `totals` count `inst.status`, which no birth
-          writes) beside an Institutions tab that tags houses from their services' chains (`InstitutionsTab.jsx ::
-          houseStatus` over `tabHelpers.js :: computeChainSets`, src/components, which the print may not import). The
-          strip prints what it can read and withholds the three counts. */}
-      <StatStrip
-        stats={[
-          { label: 'Total', value: detailed.length },
-          { label: 'Categories', value: groups.length },
-        ]}
-      />
-
       {/* ── Empty state ──────────────────────────────────────── */}
       {detailed.length === 0 && (
         <Text style={{ ...type.body, color: palette.muted, fontStyle: 'italic' }}>
-          No institutions detailed for this settlement.
+          No institutions recorded.
         </Text>
       )}
 
@@ -139,10 +126,7 @@ function CategoryHeader({ cat, count, stats }) {
         }}
       />
       <Text style={{ ...type.label_em, color: palette.ink, fontSize: pt['9'] }}>
-        {groupPrinted(cat)}
-      </Text>
-      <Text style={{ ...type.caption, color: palette.muted, marginLeft: 5, fontSize: pt['8'] }}>
-        {count} {plural(count, 'institution')}
+        {`${groupPrinted(cat)} (${count})`}
       </Text>
       <View style={{ flex: 1 }} />
       {stats.impaired > 0 && <Tag tone="bad">{stats.impaired} hampered</Tag>}
@@ -205,8 +189,7 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
     // SW-8 RENAME-POWERS (the owner's map, B2): the source key `faction_boost` stays; its words leave the page.
     // ROUND THREE, ruling (b): the other sources ("Required", "Generated", "Cascade", "Coherence Repair")
     // are the generator's provenance, the PDF twin of the roster's "REQ": they leave the card. A house a
-    // power raised says so in words; a custom house keeps its own mark.
-    inst.source === 'faction_boost' ? { label: 'Source', value: 'Raised by a power' } : null,
+    // power raised says so in words under this row (row 1535); a custom house keeps its own mark.
     inst.founded ? {
       label: 'Established',
       value: typeof inst.founded === 'number' ? `${inst.founded}` : inst.founded,
@@ -239,18 +222,10 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
         {status !== 'healthy' && <Pill tone={tone}>{status === 'impaired' ? 'Hampered' : cap(status)}</Pill>}{/* W3 (E-130 point 3 (d)): a house's own status is an event's mark, not its supply */}
       </View>
 
-      {/* Tags */}
-      {inst.tags?.some((t) => String(t).toLowerCase() !== 'essential') && (
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 2 }}>
-          {/* PLAIN LAST 1, row E13: the catalogue's own flag `essential` (a house the catalogue requires) is a key, not a word
-              of what the house is, and is not printed; every other tag stands as a word ("Religious", "Housing"). */}
-          {churchTagsShown(inst.tags, town).filter((t) => String(t).toLowerCase() !== 'essential').slice(0, 4).map((t, i) => ( /* SOUTH ASIAN BUILD 1, U1: the bare tag "church" by the culture */
-            <Tag key={`tg-${idx}-${i}`} tone="muted">{label(t) || humanize(String(t))}</Tag>
-          ))}
-        </View>
-      )}
-
       {meta.length > 0 && <KeyValRow pairs={meta} />}
+      {inst.source === 'faction_boost' && (
+        <Text style={{ ...type.caption, color: palette.ink, fontSize: pt['8'] }}>Raised by a power</Text>
+      )}
 
       {description && (
         <Text style={{ ...type.body, fontSize: pt['8.5'], color: palette.second, marginTop: 2, lineHeight: 1.35 }}>
@@ -281,8 +256,8 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
           "unsupported number"); a single line never did, measured lane by lane. */}
       {backs.length > 0 && (
         <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second, marginTop: 2 }}>
-          <Text style={{ color: palette.muted }}>Backs </Text>
-          {orderByName(backs, (b) => String(b)).join(' · ')}
+          <Text style={{ color: palette.muted }}>Backs: </Text>
+          {orderByName(backs.map((b) => powerSentenceName(b)), (b) => b).join(', ')}
         </Text>
       )}
 
@@ -401,3 +376,4 @@ export default Institutions;
 import { servicesShownOf } from '../../domain/display/townOffers.js'; // BH: the derived rows under each house's card; at the end of the file, so no cited line moves
 import { orderByGroup, orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
 import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // LISTS W4: the stored category as printed
+import { powerSentenceName } from '../../domain/display/powerSentenceName.js'; // row 1538: a power by the name the page's Backs line prints

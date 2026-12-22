@@ -799,7 +799,7 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
 
   test('the institutions chapter says IMPAIRED, REDUCED and VULNERABLE at two registers, each correct, and not at the strip', () => {
     // ⛔ THE SAME CLASS, ONE CHAPTER WIDE. `Institutions` prints these words two ways, and RUNG 2 names its figures:
-    //   RUNG 2  the StatStrip's COLUMN NAMES — 'Total' / 'Categories', sentence case on `type.label_plain`.
+    //   RUNG 2  the StatStrip's COLUMN NAMES: the strip left the chapter (row 1539).
     //           PDF-CURE AR-16 (the fifteenth chair's ruling, 2026-12-04): the strip's 'Impaired' / 'Degraded' /
     //           'Vulnerable' count columns are WITHHELD. They counted `inst.status`, a field no birth writes, so they
     //           printed 0 / 0 / 0 beside a tab that tags houses (323 of 600 births). The three words are pinned ABSENT
@@ -847,15 +847,10 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
     const apartWords = apart.map((leaf) => rendered(leaf));
 
     expect(apartWords.length, 'the institutions chapter rendered no text at all')
-      .toBeGreaterThan(20);
-    // RUNG 2, alone: the strip's columns, once each, as words; the three status columns ABSENT (AR-16).
+      .toBeGreaterThan(15);
+    // RUNG 2: no column at all, the three status columns among them (AR-16; row 1539).
     for (const column of ['Total', 'Categories']) {
-      expect(
-        countOf(apartWords, column),
-        `the StatStrip column "${column}" is not printing exactly once as a field name`,
-      ).toBe(1);
-      const leaf = apart.find((l) => rendered(l) === column);
-      expect(leaf.transform, `the strip column "${column}" is shouting again`).not.toBe('uppercase');
+      expect(countOf(apartWords, column), `the StatStrip column "${column}" is back (row 1539)`).toBe(0);
     }
     for (const column of ['Impaired', 'Degraded', 'Vulnerable']) {
       expect(

@@ -354,11 +354,6 @@ export function defenseTone(def) {
 }
 
 // ── Services ───────────────────────────────────────────────────────────────
-const CATEGORY_WORDS = Object.freeze({
-  economy: 'trade and farming', crafts: 'crafts', religious: 'faith', government: 'government',
-  infrastructure: 'infrastructure', defense: 'defence', adventuring: 'adventuring', criminal: 'crime',
-  entertainment: 'entertainment', magic: 'magic', exotic: 'the exotic',
-});
 export function servicesHeadline(services, record = null) { // NAMES BUILD 6 (CN-4): handed the print's record, each house through the door on its STORED name
   if (!services) return null;
   const list = services.detailed || [];
@@ -379,7 +374,7 @@ export function servicesHeadline(services, record = null) { // NAMES BUILD 6 (CN
     byCat[c] = (byCat[c] || 0) + 1;
   }
   const sorted = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
-  const groups = sorted.slice(0, 2).map(([c, n]) => `${CATEGORY_WORDS[c] || humanize(c).toLowerCase()} (${n})`);
+  const groups = sorted.slice(0, 2).map(([c, n]) => `${printedGroupingOf(cap(humanize(c)))} (${n})`);
   return `${capFirst(countWord(total))} institutions; the largest groups are ${listOf(groups)}.`;
 }
 
@@ -549,3 +544,4 @@ export function relationshipsHeadline(rel) {
   if (internal.length) bits.push(`${countWord(internal.length)} tie${internal.length === 1 ? '' : 's'} among its own people`);
   return `${capFirst(listOf(bits))}.`;
 }
+import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // row 1533: a group by the word its heading prints

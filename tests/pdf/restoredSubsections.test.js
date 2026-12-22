@@ -13,6 +13,7 @@
  *   #20 SettlementPDF — campaign_state promotes Current State to causal-substrate
  *   #21 viewModel — the entity-anchor ids + lineage + magicProfile + collectPlotHooks
  */
+import { powerSentenceName } from '../../src/domain/display/powerSentenceName.js';
 import { describe, it, expect, beforeAll } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
@@ -256,12 +257,12 @@ describe('X-40 / X-45 — the PDF Institutions chapter prints the Backs line und
     const backers = institutionBackers(settlement);
     expect(backers.size, 'fixture premise: the city has backed houses').toBeGreaterThan(0);
     const on = joined(Institutions({ settlement, vm }));
-    expect(on).toContain('Backs');
+    expect(on).toContain('Backs: ');
     for (const [raw, powers] of backers) {
       // RE-KEYED (R2-CODE-B round 3, ruling (a)): the chapter prints each house by its label, the one
       // display leaf (the display name less the catalogue's count range, gate or condition).
       expect(on, `${raw} prints`).toContain(institutionHouseLabel(raw));
-      for (const p of powers) expect(on, `${raw} backs ${p}`).toContain(p);
+      for (const p of powers) expect(on, `${raw} backs ${p}`).toContain(powerSentenceName(p)); // row 1538: by the name the page's line prints
     }
   });
 });
