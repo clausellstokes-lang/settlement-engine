@@ -45,7 +45,7 @@ describe('a11y navigation is wired into App', () => {
     expect(own).toMatch(/--sf-link-ink: #e8c98a;/);
     const later = rule(read('src/styles/a11y.css'));
     expect(later).toMatch(/min-height: 44px/); // presence control: the later rule was read
-    expect(later).not.toMatch(/background|color/);
+    expect(later).not.toMatch(/background|color/); // anchored: its height is read above
   });
 });
 

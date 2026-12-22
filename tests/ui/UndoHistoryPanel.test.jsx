@@ -183,7 +183,7 @@ describe('UndoHistoryPanel — the visible walk-back', () => {
     mockState.pulseUndoStack = [entry('c1', 3, 'one_week')];
     const { container } = render(<UndoHistoryPanel campaignId="c1" onClose={onClose} />);
     expect(screen.getByRole('region', { name: 'History' })).toBeTruthy();
-    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull(); // anchored: the region above
     for (const el of container.querySelectorAll('*')) expect([el.style.position, el.style.zIndex, el.hasAttribute('aria-modal')]).toEqual(['', '', false]);
     fireEvent.click(screen.getByRole('button', { name: 'Close history' }));
     expect(onClose).toHaveBeenCalledTimes(1);

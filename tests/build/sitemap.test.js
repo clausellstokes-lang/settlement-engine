@@ -122,7 +122,7 @@ describe('public/sitemap.xml', () => {
     // The hub set = 7 terrains + 6 tiers (RE-AIMED: the second pass, row 1045, at-war stands with the Realm's door, was 14; (51), was 15). A vocabulary
     // change legitimately reshapes this — regenerate the sitemap with it.
     expect(GALLERY_HUBS).toHaveLength(13);
-    expect(committed).not.toContain('/gallery/at-war');
+    expect(committed).not.toContain('/gallery/at-war'); // anchored: every standing hub is found in the same file above
   });
 
   it('the per-slug fan-out contributes nothing when suppressed or credential-less (deterministic committed file)', async () => {

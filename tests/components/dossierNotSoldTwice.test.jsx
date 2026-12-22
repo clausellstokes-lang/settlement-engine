@@ -128,7 +128,7 @@ describe('nothing is offered until the right is read (the second pass, row 1036)
     render(<ExportUnlockDialog open saveId="s1" onClose={() => {}} />);
     expect(await screen.findByRole('heading', { name: SAID })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /continue to checkout/i })).toBeNull(); // anchored: the sentence above
-    expect(document.body.textContent).not.toContain('$');
+    expect(document.body.textContent).not.toContain('$'); // anchored: the sentence above
     expect(rights()).toEqual({ s1: null });
     cleanup();
     visit();

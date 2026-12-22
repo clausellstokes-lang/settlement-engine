@@ -29,8 +29,8 @@ describe('MONEY $5: the checkout notice is a line in the page\'s flow', () => {
     expect(line).toContain('<Notice ');
     expect(dress).toContain('className="sf-notice"');
     for (const mark of ['position', 'fixed', 'zIndex', 'gradient', 'boxShadow', 'borderRadius', 'transform', 'animation', 'background']) {
-      expect(line, mark).not.toContain(mark);
-      expect(dress, mark).not.toContain(mark);
+      expect(line, mark).not.toContain(mark); // anchored: the notice's own part is found in it above
+      expect(dress, mark).not.toContain(mark); // anchored: its class is found in it above
     }
     expect(line).toContain('{checkoutToast.text}');
   });
