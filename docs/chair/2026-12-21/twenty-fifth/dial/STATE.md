@@ -94,8 +94,8 @@ MERGE 3's closing tip.
   `coverFootApart`, `legitimacyChips`, `liveWorld`, `chainStateThreeSurfaces`), towns read under the law before (`leftPdfReadsTheTabs`,
   `seamPdfReadsTheTabs`, `tailExportsPdfBatch1`, `tailExportsPdf2Batch2`, `tailExportsPdf3Batch3`, `journalForceNoProvenance`,
   `pdfCureChainVenture`, `pdfCureGoalResourceKeys`), and `goldenViewModel`, `governmentInPrint`, `labelLadderParity`, `restoredSubsections`.
-- `pdf/headlinesStanding.walker`: 40 of 616 births say "with two other powers competing" where three cards stand. TO BE READ FIRST of these: it may
-  be the page's fault and not the test's.
+- `pdf/headlinesStanding.walker` is green again (signed by the seat): the headline counts the powers, and by the governments' ONE 13 a bloc leans on
+  its power and is not counted beside it; the case counted the blocs too.
 
 ## THE SWITCH'S TAIL
 - Hand law 2 themselves, for they name towns read under it (39 cases green again): `domain/powerKindKeepsOnRename`,
