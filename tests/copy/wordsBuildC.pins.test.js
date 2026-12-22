@@ -31,7 +31,7 @@ export const ROWS = [
   ['RULED-9', 'RT1', 'src/components/pageFailedCopy.js', '<h2>Render Error</h2>', "heading: 'This page could not be shown',"],
   ['RULED-9', 'RT3', 'src/components/pageFailedCopy.js', 'Reload the page to try again.', null],
   ['RULED-9', 'LD2', 'src/components/primitives/AvailableAtLaunchDialog.jsx', 'your settlement is saved and will be ready', "'Exports open at launch. Your saved work stays in your Library.'"],
-  ['RULED-9', 'SE1', 'src/components/SessionEvictedBanner.jsx', 'another device. Your work is saved.', 'Unsaved work stays only while this page is open.'], // re-pointed by ENGINE-CURE 8 (B3-1): the owner's new row beside SE1; STRICT J 1, row 53 (the chair, 04:17 UTC)
+  ['RULED-9', 'SE1', 'src/components/SessionEvictedBanner.jsx', 'Unsaved work stays only while this page is open.', 'To keep unsaved work, leave this page open and sign in here with your password,'], // re-pointed by ENGINE-CURE 8 (B3-1): the owner's new row beside SE1; STRICT J 1, row 53 (the chair, 04:17 UTC)
   ['RULED-9', 'CS1', 'src/components/CampaignSyncBanner.jsx', "'Saving changes…'", '`Saving ${changes(syncing)}…`'],
   ['RULED-9', 'CS2', 'src/components/CampaignSyncBanner.jsx', "'Some changes could not be saved to your account.'", 'not saved to your account. Check your connection, then try again.`'],
   ['RULED-9', 'CS3', 'src/components/CampaignSyncBanner.jsx', '`${failed} not saved`', '`${changes(failed)} '],

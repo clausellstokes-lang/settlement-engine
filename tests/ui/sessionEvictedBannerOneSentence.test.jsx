@@ -22,11 +22,10 @@ import SessionEvictedBanner from '../../src/components/SessionEvictedBanner.jsx'
 
 const SOURCE = join(import.meta.dirname, '..', '..', 'src', 'components', 'SessionEvictedBanner.jsx');
 
-// STRICT J 1, row 53, by the chair's ruling of 04:17 UTC on 2026-12-16.
+// RE-AIMED (the second pass, row 1019); was STRICT J 1, row 53.
 export const BANNER_SENTENCE = 'Signed out: your account signed in on another device. '
-  + 'Unsaved work stays only while this page is open. '
-  + 'To keep it, sign in here with your password, or open an emailed sign-in link in another tab; '
-  + 'any other way reloads the page and loses it.';
+  + 'To keep unsaved work, leave this page open and sign in here with your password, '
+  + 'or open an emailed sign-in link in another tab. Any other way loses it.';
 
 const TOWN = { name: 'Banner-Town', npcs: [] };
 const STATES = {

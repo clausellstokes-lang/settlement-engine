@@ -44,9 +44,8 @@ export default function SessionEvictedBanner() {
     >
       <span>
         Signed out: your account signed in on another device.
-        Unsaved work stays only while this page is open.
-        To keep it, sign in here with your password, or open an emailed sign-in link in another tab;
-        any other way reloads the page and loses it.
+        To keep unsaved work, leave this page open and sign in here with your password,
+        or open an emailed sign-in link in another tab. Any other way loses it.
       </span>
       <span style={{ flexShrink: 0 }}>
         <IconButton Icon={X} label="Dismiss" onClick={() => setDismissed(true)} size="md" tone={light ? 'inverse' : undefined} />
