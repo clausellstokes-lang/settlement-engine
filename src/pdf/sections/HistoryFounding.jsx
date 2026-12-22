@@ -65,7 +65,7 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
         eyebrow="17"
         title="History & founding"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={h.age != null ? `${h.age} ${h.age === 1 ? 'year' : 'years'} old` : null}
+        sub={h.age === 0 ? 'Newly founded' : h.age != null ? `${h.age} ${h.age === 1 ? 'year' : 'years'} old` : null}
       />
 
       <ChapterHeadline tone="gold">
@@ -88,12 +88,18 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
           }}
         >
           <Text style={{ ...type.label_plain, color: palette.muted, fontSize: pt['7'] }}>Settlement age</Text>
-          <Text style={{ ...type.numeric_xl, color: palette.ink, marginTop: 2, fontSize: pt['22'] }}>
-            {h.age ?? '–'}
-          </Text>
-          <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'] }}>
-            {h.age === 1 ? 'year' : 'years'}
-          </Text>
+          {h.age === 0 ? (
+            <Text style={{ ...type.caption, color: palette.ink, marginTop: 2, fontSize: pt['8'] }}>Newly founded</Text>
+          ) : (
+            <>
+              <Text style={{ ...type.numeric_xl, color: palette.ink, marginTop: 2, fontSize: pt['22'] }}>
+                {h.age ?? '–'}
+              </Text>
+              <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'] }}>
+                {h.age === 1 ? 'year' : 'years'}
+              </Text>
+            </>
+          )}
         </View>
         <View style={{ flex: 1 }}>
           <Text style={{ ...type.label_plain, color: palette.muted, fontSize: pt['7.5'], marginBottom: 2 }}>

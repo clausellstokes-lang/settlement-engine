@@ -681,7 +681,7 @@ function historySlice(active) {
     ? s.settlementReason
     : (s?.settlementReason?.primary || null);
   return {
-    age:                 h.age || null,
+    age:                 h.age ?? null, // 0 is a settlement forged as newly founded, and the chapter says so
     historicalCharacter: h.historicalCharacter || null,
     founding: {
       summary:          h?.founding?.summary || settlementReason || null,
