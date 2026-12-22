@@ -14,17 +14,17 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
 import { useStore } from '../../src/store/index.js';
 import { refusedThenAsTheLine, renameAsTheLineWhereRefused } from '../helpers/refusedRenameLegacyRoad.js'; // CUT-3 (K12-S22 (2)): a set-up act the guard now refuses, asserted refused, then the line's road
-import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { townSavedWithNamesakes } from '../helpers/townsSavedWithNamesakes.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { REFINEMENT_PASSES } from '../../supabase/functions/generate-narrative/prompts.ts';
 
 const NEW = 'Odalric Venn';
 /** @type {Record<string, any>} */ const born = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  born.town2 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
-  born.thorp5200 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-5200', customContent: {} }); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7 (N-57 point 4 (a) (3)): dp-thorp-109 under the name forms holds the shape no more
-  born.hamlet139 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} });
+  born.town2 = townSavedWithNamesakes('C', 'dp-town-2');
+  born.thorp5200 = townSavedWithNamesakes('C', 'dp-thorp-5200'); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7 (N-57 point 4 (a) (3)): dp-thorp-109 under the name forms holds the shape no more
+  born.hamlet139 = townSavedWithNamesakes('C', 'dp-hamlet-139');
 }, 120_000);
 
 /** @param {any} v */ const clone = (v) => JSON.parse(JSON.stringify(v));

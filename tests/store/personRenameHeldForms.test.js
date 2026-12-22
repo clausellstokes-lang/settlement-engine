@@ -16,12 +16,11 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
 import { useStore } from '../../src/store/index.js';
 import { refusedThenAsTheLine, renameAsTheLineWhereRefused } from '../helpers/refusedRenameLegacyRoad.js'; // CUT-3 (K12-S22 (2)): a set-up act the guard now refuses, asserted refused, then the line's road
-import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { townSavedWithNamesakes } from '../helpers/townsSavedWithNamesakes.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 
 const SAVE = 'save-k12-s2';
 const NEW = 'Odalric Venn';
-const V_CONFIG = Object.freeze({ settType: 'village', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
 /**
  * C dp-city-15 AS SAVED BEFORE THE GREEK-INSPIRED ROW (2026-12-14, NAME FORMS B 4, as N-137 point 3 (a) and N-141 point 4 (e) (1)
  * rule a premise no birth holds any more: the record's source moves, the assertions are unchanged, as `savedBeforeNorseM98` and
@@ -75,12 +74,12 @@ function savedBeforeArabicT297(t) {
 }
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  born.town2 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
-  born.town297 = savedBeforeArabicT297(generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-297', customContent: {} })); // K12-S2's first case, re-keyed (FAITH-CURE D-4), as saved before the Arabic-inspired row
-  born.city15 = savedBeforeGreekCity15(generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'dp-city-15', customContent: {} })); // K12-S5's exemption's witness (LINE-REDS), as saved before the Greek-inspired row
-  born.hamlet139 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} });
-  born.hamlet8 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-8', customContent: {} });
-  born.village99 = generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-village-99', customContent: {} }); // RE-AIMED 2026-12-14 by NAME FORMS D 2: the South-Asian-inspired row names the same card anew, by id (npc_healer_divine_1st_level; was Tukaram Kapoor)
+  born.town2 = townSavedWithNamesakes('C', 'dp-town-2');
+  born.town297 = savedBeforeArabicT297(townSavedWithNamesakes('C', 'dp-town-297')); // K12-S2's first case, re-keyed (FAITH-CURE D-4), as saved before the Arabic-inspired row
+  born.city15 = savedBeforeGreekCity15(townSavedWithNamesakes('C', 'dp-city-15')); // K12-S5's exemption's witness (LINE-REDS), as saved before the Greek-inspired row
+  born.hamlet139 = townSavedWithNamesakes('C', 'dp-hamlet-139');
+  born.hamlet8 = townSavedWithNamesakes('C', 'dp-hamlet-8');
+  born.village99 = townSavedWithNamesakes('V', 'dp-village-99'); // RE-AIMED 2026-12-14 by NAME FORMS D 2: the South-Asian-inspired row names the same card anew, by id (npc_healer_divine_1st_level; was Tukaram Kapoor)
 }, 120_000);
 
 /** @param {any} v */ const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -241,7 +240,7 @@ describe('K12-S5: a BRACKET DROPPED runs the cascade (the do-nothing rule fires 
     expect(brewerPrint(live(), brewer.id)).toBe(brewerPrint(pre, brewer.id));
   });
   it('L2 IN ONE ACT (V dp-city-143): "Rong Xu (the lady)" renamed "Rong Xu", the FULL stored name of a plain Rong Xu: the card\'s name moves and no sentence moves (the do-nothing rule)', async () => {
-    const v143 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'city' }), null, { seed: 'dp-city-143', customContent: {} });
+    const v143 = townSavedWithNamesakes('V', 'dp-city-143');
     open(v143); const pre = live();
     expect(idx(pre, 'Rong Xu (the lady)') >= 0 && idx(pre, 'Rong Xu') >= 0, 'the premise: a bracketed and a plain Rong Xu').toBe(true);
     const i = idx(pre, 'Rong Xu (the lady)');
@@ -254,7 +253,7 @@ describe('K12-S5: a BRACKET DROPPED runs the cascade (the do-nothing rule fires 
 
 describe('T2 (the chair\'s word of 12:30 UTC; READER 124d\'s landed-rules run): the TOWN\'s rename never rewrites a power\'s article form', () => {
   it('C dp-town-0: the power "Town Council" renamed "The Xiaxian Company", then the town renamed "Quillmarsh": no sentence says "the Quillmarsh Company"', async () => {
-    const town0 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-0', customContent: {} });
+    const town0 = townSavedWithNamesakes('C', 'dp-town-0');
     open(town0);
     const fi = live().powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Town Council');
     expect(fi >= 0 && live().name === 'Xiaxian', 'the premise').toBe(true);

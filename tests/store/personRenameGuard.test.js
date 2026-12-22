@@ -18,8 +18,8 @@ import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
 import { useStore } from '../../src/store/index.js';
-import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { townSavedWithNamesakes } from '../helpers/townsSavedWithNamesakes.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { npcRenameChanges, personRenameCollision } from '../../src/domain/factionRename.js';
 import { personNameRewrite } from '../../src/domain/personRename.js';
 import { otherNamesOf, printedFormsOf } from '../../src/domain/townRename.js';
@@ -28,7 +28,6 @@ import { makeOp } from '../../src/domain/edit/operations.js';
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 import { applyPlainEditToDraft, PLAIN_EDIT_REFUSALS, rootKeyFor } from '../../src/store/editSlice.js';
 
-const V_CONFIG = (settType) => ({ settType, population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
 /**
  * V dp-city-5 AS SAVED BEFORE THE LATIN-INSPIRED ROW (2026-12-14, NAME FORMS BUILD 10, by the chair's ruling of 12:17 UTC: a premise
  * no birth holds any more is kept as the record saved before the row, as N-137 point 3 ruled `savedBeforeNorseM98`; the record's
@@ -58,9 +57,9 @@ function savedBeforeLatinCity5(t) {
 /** @type {Record<string, any>} */ const born = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  born.hamlet139 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} });
-  born.town2 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
-  born.city5 = savedBeforeLatinCity5(generateSettlementPipeline(birthConfig(V_CONFIG('city')), null, { seed: 'dp-city-5', customContent: {} })); // as saved before the Latin-inspired row
+  born.hamlet139 = townSavedWithNamesakes('C', 'dp-hamlet-139');
+  born.town2 = townSavedWithNamesakes('C', 'dp-town-2');
+  born.city5 = savedBeforeLatinCity5(townSavedWithNamesakes('V', 'dp-city-5')); // as saved before the Latin-inspired row
 }, 120_000);
 
 /** @param {any} v */ const clone = (v) => JSON.parse(JSON.stringify(v));
