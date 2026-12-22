@@ -104,9 +104,10 @@ describe('the goods pills print only where the record bears them out (item 2)', 
     const bare = { ...flock(['famine']), economicState: { ...flock(['famine']).economicState, activeChains: [] } };
     expect(exportsAsPrinted(bare), 'no herd card, the grazing failed: no wool, no beasts').toEqual([]);
     // …and on the births (the reader's towns; a siege port among them, its card stopped by the siege)
+    // Re-keyed (PORTS 1, 2026-12-22): river-1 and port-1 are dealt their water's own resources and no longer export these goods; river-0 and port-26 do
     expectNoSeedFailures(collectSeedFailures(/** @type {Array<[string, string[]]>} */ ([['rr3-village-famine-rand-0', ['Raw wool', 'Livestock']],
-      ['rr3-hamlet-famine-rand-0', ['Raw wool', 'Livestock']], ['rr3w-village-famine-river-1', ['Raw wool', 'Livestock']],
-      ['rr3-town-under_siege-port-1', ['Magical services (naval route only)']]]), ([seed, gone]) => {
+      ['rr3-hamlet-famine-rand-0', ['Raw wool', 'Livestock']], ['rr3w-village-famine-river-0', ['Raw wool', 'Livestock']],
+      ['rr3-town-under_siege-port-26', ['Magical services (naval route only)']]]), ([seed, gone]) => {
       const born = birthApp(seed);
       expect(born.economicState.primaryExports, `${seed}: anchored, the record exports them`).toEqual(expect.arrayContaining(gone));
       const shown = exportsAsPrinted(born);
