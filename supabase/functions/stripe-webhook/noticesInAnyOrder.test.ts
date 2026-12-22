@@ -50,7 +50,7 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
   };
   const code = opts.code ? { ...opts.code } : null;
   /** The charge of the one payment, as the payment service has it at the minute it is asked. */
-  const charge = { id: 'ch_1', amount: 499, amount_refunded: 0, disputed: false, receipt_url: 'https://receipt.test/1' };
+  const charge = { id: 'ch_1', amount: 499, amount_refunded: 0, disputed: false, inquiry: false, receipt_url: 'https://receipt.test/1' };
   const auth: Record<string, unknown> = {};
   const heard = new Set<string>();
   const payment = { live: opts.live ?? { status: 'active', pause_collection: null } as Live, asked: [] as string[], closed: [] as string[],
@@ -167,6 +167,7 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
       del: (id: string) => { payment.closed.push(id); return Promise.resolve({ id }); },
     },
     refunds: { retrieve: (id: string) => Promise.resolve({ id, status: 'succeeded', amount: 599, currency: 'usd', payment_intent: 'pi_1', metadata: { refund_purpose: 'deleted_account_invoice', reason: 'owed' } }) },
+    disputes: { list: () => Promise.resolve({ data: charge.disputed ? [{ id: 'dp_1', status: charge.inquiry ? 'warning_needs_response' : 'needs_response' }] : [] }) },
     charges: { retrieve: () => Promise.resolve({ ...charge, invoice: opts.bill ? 'in_1' : null, payment_intent: 'pi_1' }) },
     checkout: { sessions: { list: (q: Row) => Promise.resolve({ data: opts.attempts || (opts.bill && q.subscription !== SUB) ? [] : [{ id: 'cs_1' }] }) } },
     paymentIntents: { retrieve: (id: string) => Promise.resolve({ id, latest_charge: { ...charge } }) },
@@ -904,4 +905,18 @@ scopedEnv.test('a plan bought again that is paused already when its purchase is 
   // Given back, then frozen as by any pause: the older window is gone, and the new one runs from here.
   assertEquals(done, ['restore_premium_settlements', 'handle_premium_downgrade']);
   assertEquals(shownAs(w), { ...none, subscription: SUB, shown: 'free', frozen: true });
+});
+
+scopedEnv.test('a question of a bank that moved no money takes nothing, before the payment\'s own notice or after it', async () => {
+  for (const status of ['warning_needs_response', 'warning_under_review', 'warning_closed']) {
+    for (const [, world, paid, credits] of PAYMENTS) {
+      const asked = { type: 'charge.dispute.created', object: { id: 'dp_1', charge: 'ch_1', status } };
+      for (const order of [[paid, asked], [asked, paid]]) {
+        const w = world();
+        Object.assign(w.charge, { disputed: true, inquiry: true });
+        for (const n of order) await deliver(w, n);
+        assertEquals([w.standing().credits, w.tables.money_events.map((e) => e.status)], [credits, ['paid']], status);
+      }
+    }
+  }
 });

@@ -1792,6 +1792,11 @@ async function writeMoneyEvent(
   }
 }
 
+/** A dispute that is only asked about yet (an inquiry): no money has moved. */
+function isBankQuestion(dispute: Stripe.Dispute): boolean {
+  return typeof dispute.status === 'string' && dispute.status.startsWith('warning_');
+}
+
 type ChargeStanding = {
   receiptUrl: string | null;
   chargeId: string | null;
@@ -1810,12 +1815,15 @@ async function readChargeStanding(
   const charge = pi?.latest_charge;
   if (charge && typeof charge === 'object') {
     const returned = typeof charge.amount_refunded === 'number' && charge.amount_refunded > 0;
+    const disputed = !returned && charge.disputed === true
+      && (await stripeApi.disputes.list({ payment_intent: paymentIntentId, limit: 100 })).data
+        .some((dispute: Stripe.Dispute) => !isBankQuestion(dispute));
     return {
       receiptUrl: charge.receipt_url ?? null,
       chargeId: charge.id ?? null,
       reversal: returned
         ? (charge.amount_refunded < charge.amount ? 'partial_refund' : 'full_refund')
-        : charge.disputed === true ? 'dispute' : null,
+        : disputed ? 'dispute' : null,
     };
   }
   return { receiptUrl: null, chargeId: null, reversal: null };
@@ -3464,6 +3472,11 @@ async function dispatchStripeEvent(
       // are credit GRANTS, never partial refunds, so no partial-clawback path
       // exists BY POLICY. classifyChargeReversal never throws (ambiguity reads
       // as full_refund semantics — which every class receives anyway).
+      // A bank's QUESTION (status warning_*) has moved no money: nothing is taken.
+      if (event.type === 'charge.dispute.created' && isBankQuestion(event.data.object as Stripe.Dispute)) {
+        console.log(`[stripe-webhook] ${event.type} (${event.id}) is a bank's question, no money moved: nothing is taken`);
+        break;
+      }
       const reversalClass = classifyChargeReversal(event);
       console.log(`[stripe-webhook] ${event.type} (${event.id}) classified '${reversalClass}' — routing to the full clawback lattice (all reversal classes claw back fully by policy)`);
       const keys = await resolveChargeClawbackKeys(event, stripeApi);
