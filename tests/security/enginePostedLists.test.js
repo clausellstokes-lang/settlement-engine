@@ -24,8 +24,8 @@ const { birthConfig, loadGenerationLawPayloads } = await import('../../src/domai
 const { loadEngineFunction, adminDouble } = await import('../../e2e/support/engineFunction.js');
 
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
-const NAMED = ['critical', 'primaryImports', 'primaryExports', 'tradeDependencies', 'stressTypes'];
-const LIMITS = { named: 60, words: 250, rows: 500 };
+const NAMED = { critical: 60, primaryImports: 60, primaryExports: 60, stressTypes: 60, tradeDependencies: 75, activeChains: 75 };
+const LIMITS = { ...NAMED, words: 600, rows: 700 };
 const bytes = (value) => new TextEncoder().encode(JSON.stringify(value)).length;
 const words = (n) => Array.from({ length: n }, (_, i) => `w${i}`);
 const rows = (n) => Array.from({ length: n }, (_, i) => ({ i }));
@@ -51,9 +51,9 @@ async function answer(body) {
 const regen = (lists) => answer({ op: 'regenSection', section: 'npcs', config: {}, settlement: { institutions: 5, ...lists } });
 
 /** The longest list of each kind a value carries. */
-function longest(value, name = '', out = { named: 0, words: 0, rows: 0 }) {
+function longest(value, name = '', out = Object.fromEntries(Object.keys(LIMITS).map((k) => [k, 0]))) {
   if (Array.isArray(value)) {
-    const kind = NAMED.includes(name) ? 'named' : value.some((v) => v !== null && typeof v === 'object') ? 'rows' : 'words';
+    const kind = name in NAMED ? name : value.some((v) => v !== null && typeof v === 'object') ? 'rows' : 'words';
     out[kind] = Math.max(out[kind], value.length);
     for (const v of value) longest(v, name, out);
   } else if (value !== null && typeof value === 'object') {
@@ -63,35 +63,35 @@ function longest(value, name = '', out = { named: 0, words: 0, rows: 0 }) {
 }
 
 describe('engine-generate: a posted town is measured before it is read', () => {
-  it('each named list holds sixty entries', async () => {
-    for (const name of NAMED) {
+  it('each named list holds its own number of entries', async () => {
+    for (const [name, max] of Object.entries(NAMED)) {
       for (const list of [words, rows]) {
-        expect(await regen({ deep: [{ [name]: list(61) }] }), name).toEqual({
-          status: 413, reply: { error: 'payload_too_large', maxEntries: 60 }, made: 0,
+        expect(await regen({ deep: [{ [name]: list(max + 1) }] }), name).toEqual({
+          status: 413, reply: { error: 'payload_too_large', maxEntries: max }, made: 0,
         });
-        expect((await regen({ deep: [{ [name]: list(60) }] })).status, name).toBe(422);
+        expect((await regen({ deep: [{ [name]: list(max) }] })).status, name).toBe(422);
       }
-      expect((await regen({ [name]: [words(61)] })).status, name).toBe(413);
+      expect((await regen({ [name]: [words(max + 1)] })).status, name).toBe(413);
     }
   });
 
-  it('any other list of words holds two hundred and fifty, a list of rows five hundred', async () => {
-    expect(await regen({ names: words(251) })).toEqual({ status: 413, reply: { error: 'payload_too_large', maxEntries: 250 }, made: 0 });
-    expect((await regen({ names: words(250) })).status).toBe(422);
-    expect((await regen({ names: [...words(250), null] })).status).toBe(413);
-    expect(await regen({ npcs: rows(501) })).toEqual({ status: 413, reply: { error: 'payload_too_large', maxEntries: 500 }, made: 0 });
-    expect((await regen({ npcs: rows(500) })).status).toBe(422);
+  it('any other list of words holds six hundred, a list of rows seven hundred', async () => {
+    expect(await regen({ names: words(601) })).toEqual({ status: 413, reply: { error: 'payload_too_large', maxEntries: 600 }, made: 0 });
+    expect((await regen({ names: words(600) })).status).toBe(422);
+    expect((await regen({ names: [...words(600), null] })).status).toBe(413);
+    expect(await regen({ npcs: rows(701) })).toEqual({ status: 413, reply: { error: 'payload_too_large', maxEntries: 700 }, made: 0 });
+    expect((await regen({ npcs: rows(700) })).status).toBe(422);
   });
 
   it('every metered op is held, wherever the list stands in its body', async () => {
     const config = { settType: 'thorp' };
     for (const body of [
       { seed: 's', config: { ...config, stressTypes: words(61) } },
-      { seed: 's', config: { ...config, nearbyResources: words(251) } },
-      { seed: 's', config: { ...config, _goodsToggles: { grain: words(251) } } },
-      { op: 'derive', seed: 's', config, pins: { a: { b: rows(501) } } },
+      { seed: 's', config: { ...config, nearbyResources: words(601) } },
+      { seed: 's', config: { ...config, _goodsToggles: { grain: words(601) } } },
+      { op: 'derive', seed: 's', config, pins: { a: { b: rows(701) } } },
       { op: 'regenSection', section: 'history', config: { stressTypes: words(61) }, settlement: {} },
-      { op: 'regenSection', section: 'npcs', config: {}, settlement: {}, locks: { npcs: words(251) } },
+      { op: 'regenSection', section: 'npcs', config: {}, settlement: {}, locks: { npcs: words(601) } },
     ]) {
       const { status, made } = await answer(body);
       expect({ status, made }, JSON.stringify(body).slice(0, 60)).toEqual({ status: 413, made: 0 });
@@ -100,9 +100,9 @@ describe('engine-generate: a posted town is measured before it is read', () => {
 
   it('a town of any depth is measured', async () => {
     const depth = 20_000;
-    const deep = `${'[{"a":'.repeat(depth)}[${words(251).map((w) => `"${w}"`).join(',')}]${'}]'.repeat(depth)}`;
+    const deep = `${'[{"a":'.repeat(depth)}[${words(601).map((w) => `"${w}"`).join(',')}]${'}]'.repeat(depth)}`;
     const body = `{"op":"regenSection","section":"npcs","config":{},"settlement":{"institutions":5,"deep":${deep}}}`;
-    expect(await answer(body)).toEqual({ status: 413, reply: { error: 'payload_too_large', maxEntries: 250 }, made: 0 });
+    expect(await answer(body)).toEqual({ status: 413, reply: { error: 'payload_too_large', maxEntries: 600 }, made: 0 });
   });
 });
 
@@ -123,8 +123,8 @@ async function wizardConfig(press, settType) {
 const forge = (config, seed) => JSON.parse(JSON.stringify(generateSettlementPipeline(birthConfig(config), null, { seed, customContent: {} })));
 
 describe('engine-generate: the largest towns the site forges', () => {
-  it('a town forged with everything on holds within each length, on every tier', async () => {
-    const most = { named: 0, words: 0, rows: 0 };
+  it('a town forged with everything on holds within two thirds of each length, on every tier', async () => {
+    const most = longest(null);
     for (const tier of TIER_ORDER) {
       const config = await wizardConfig('force', tier);
       const found = longest({ config, record: forge(config, 'largest') });
@@ -132,8 +132,16 @@ describe('engine-generate: the largest towns the site forges', () => {
     }
     process.stderr.write(`\n[engine-generate lists] longest forged ${JSON.stringify(most)}; held to ${JSON.stringify(LIMITS)}\n`);
     expect(most.rows, 'not vacuous').toBeGreaterThan(200);
-    for (const kind of Object.keys(LIMITS)) expect(most[kind], kind).toBeLessThanOrEqual(LIMITS[kind]);
+    for (const kind of Object.keys(LIMITS)) expect(most[kind], kind).toBeLessThanOrEqual((LIMITS[kind] * 2) / 3);
   }, 120_000);
+
+  it('a metropolis forged with everything on, sent back for its people and its history, is served', async () => {
+    const settlement = forge(await wizardConfig('force', 'metropolis'), 'largest');
+    expect(bytes(settlement)).toBeGreaterThan(1024 * 1024);
+    for (const section of ['npcs', 'history']) {
+      expect((await answer({ op: 'regenSection', section, settlement, config: settlement.config, seed: 'again' })).status, section).toBe(200);
+    }
+  }, 60_000);
 
   it('the wizard\'s own body with everything on, and a forged metropolis sent back for its people and its history, are served', async () => {
     const config = await wizardConfig('force', 'metropolis');

@@ -15,7 +15,7 @@
  * return value as `parts` (the section, `_regenSeed`, and `_preservation` when the pass made
  * one; the client destructures it off as it does locally). No `birthConfig`: a regeneration
  * re-rolls one section of an EXISTING world. The body carries the whole settlement, so it is
- * held to the 1 MiB cap `derive` is. `seed` is optional (the pass mints one when absent).
+ * held to the 2 MiB cap `derive` is. `seed` is optional (the pass mints one when absent).
  *
  * THE TWO NON-BIRTH OPS (ENGINE-4 unit 1, the flag-on gaps). `derive` is the client's own
  * main-thread call `generateSettlementPipeline(config, null, { seed, pins? })` VERBATIM: no
@@ -167,19 +167,20 @@ const MAX_BODY_BYTES = 256 * 1024;
  * hardening item after the deploy).
  * THE SAME RULE HOLDS EVERY METERED OP (the sixteenth chair's cure 2, 2026-12-06): a `derive` or
  * `regenSection` body, serialised without its record bags (RECORD_BAGS) and its config's toggle
- * bags, is held to the same 32 KB with the same reply; the record bags keep the 1 MiB cap.
+ * bags, is held to the same 32 KB with the same reply; the record bags keep the 2 MiB cap.
  */
 const GENERATE_TOGGLE_BAGS: ReadonlyArray<string> = Object.freeze([
   '_institutionToggles', '_categoryToggles', '_goodsToggles', '_servicesToggles',
 ]);
 const MAX_GENERATE_REST_BYTES = 32 * 1024;
 /**
- * `derive` carries a pins bag cut from a whole settlement record (a city's record is ~250 KB);
+ * `derive` carries a pins bag cut from a whole settlement record (a city's record is ~250 KB, a
+ * town's forged with everything on ~1.5 MB);
  * `regenSection` carries the record itself. Both are held to this cap.
  */
-const MAX_DERIVE_BODY_BYTES = 1024 * 1024;
+const MAX_DERIVE_BODY_BYTES = 2 * 1024 * 1024;
 const OPS: ReadonlyArray<string> = Object.freeze(['generate', 'derive', 'stepMeta', 'regenSection']);
-/** The ops a whole settlement record may ride (the 1 MiB cap). */
+/** The ops a whole settlement record may ride (the 2 MiB cap). */
 const RECORD_OPS: ReadonlyArray<string> = Object.freeze(['derive', 'regenSection']);
 /** Each metered op's record bags: outside the 32 KB rule, inside the whole-body cap. */
 const RECORD_BAGS: Readonly<Record<string, ReadonlyArray<string>>> = Object.freeze({
@@ -189,12 +190,15 @@ const RECORD_BAGS: Readonly<Record<string, ReadonlyArray<string>>> = Object.free
 });
 /**
  * A POSTED TOWN IS MEASURED BEFORE IT IS READ: the most entries a list of a metered body may hold.
- * The named lists hold `named`, any other list of words `words`, a list with a row in it `rows`.
+ * A named list holds its own number, any other list of words `words`, a list with a row in it
+ * `rows`. The longest list of a town the site forges is at most two thirds of each
+ * (tests/security/enginePostedLists.test.js).
  */
-const NAMED_LISTS: ReadonlyArray<string> = Object.freeze([
-  'critical', 'primaryImports', 'primaryExports', 'tradeDependencies', 'stressTypes',
-]);
-const MAX_LIST_ENTRIES = Object.freeze({ named: 60, words: 250, rows: 500 });
+const NAMED_LISTS: Readonly<Record<string, number>> = Object.freeze({
+  critical: 60, primaryImports: 60, primaryExports: 60, stressTypes: 60,
+  tradeDependencies: 75, activeChains: 75,
+});
+const MAX_LIST_ENTRIES = Object.freeze({ words: 600, rows: 700 });
 const REGEN_SECTIONS: ReadonlyArray<string> = Object.freeze(['npcs', 'history']);
 const MAX_SEED_CHARS = 256;
 
@@ -354,17 +358,18 @@ function isPlainObject(v: unknown): v is Record<string, unknown> {
  * any depth is measured.
  */
 function overlongList(body: unknown): number | null {
-  const stack: Array<{ value: unknown; named: boolean }> = [{ value: body, named: false }];
+  const stack: Array<{ value: unknown; named: number }> = [{ value: body, named: 0 }];
   for (let at = stack.pop(); at; at = stack.pop()) {
     const { value, named } = at;
     if (Array.isArray(value)) {
       const isRow = (v: unknown) => typeof v === 'object' && v !== null;
-      const max = named ? MAX_LIST_ENTRIES.named
-        : value.some(isRow) ? MAX_LIST_ENTRIES.rows : MAX_LIST_ENTRIES.words;
+      const max = named || (value.some(isRow) ? MAX_LIST_ENTRIES.rows : MAX_LIST_ENTRIES.words);
       if (value.length > max) return max;
       for (const v of value) if (isRow(v)) stack.push({ value: v, named });
     } else if (isPlainObject(value)) {
-      for (const [k, v] of Object.entries(value)) stack.push({ value: v, named: NAMED_LISTS.includes(k) });
+      for (const [k, v] of Object.entries(value)) {
+        stack.push({ value: v, named: Object.hasOwn(NAMED_LISTS, k) ? NAMED_LISTS[k] : 0 });
+      }
     }
   }
   return null;

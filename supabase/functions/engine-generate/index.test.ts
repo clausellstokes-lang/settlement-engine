@@ -429,7 +429,7 @@ scopedEnv.test('DERIVE: a body over the generate cap (256 KB) is accepted for de
   assertEquals((await gen.json()).maxBytes, 256 * 1024);
   const derive = await handleEngineGenerate(post({ op: 'derive', seed: cases.seeds[0], config: cases.config, pins: { pad } }), { adminClient: makeAdmin().adminClient });
   assert(derive.status !== 413, `derive answered ${derive.status}`);
-  const huge = await handleEngineGenerate(post({ op: 'derive', seed: 's', config: { pad: 'x'.repeat(1024 * 1024) } }), { adminClient: makeAdmin().adminClient });
+  const huge = await handleEngineGenerate(post({ op: 'derive', seed: 's', config: { pad: 'x'.repeat(2 * 1024 * 1024) } }), { adminClient: makeAdmin().adminClient });
   assertEquals(huge.status, 413);
 });
 
@@ -454,7 +454,7 @@ scopedEnv.test('GENERATE: past 32 KB, only the four toggle bags are admitted —
   assertEquals(admin.made(), 0);
 });
 
-scopedEnv.test('DERIVE and REGEN: past 32 KB outside the record and toggle bags is 413 before any client; the bags keep the 1 MiB cap', async () => {
+scopedEnv.test('DERIVE and REGEN: past 32 KB outside the record and toggle bags is 413 before any client; the bags keep the 2 MiB cap', async () => {
   const nearbyResources: string[] = [];
   while (JSON.stringify(nearbyResources).length < 40_000) nearbyResources.push(`resource-${nearbyResources.length}`);
   const bodies = [
@@ -525,7 +525,7 @@ scopedEnv.test('REGEN: three seeds — each section\'s parts are the bundle\'s o
   }
 });
 
-scopedEnv.test('REGEN: no seed — the pass mints one and reports it; a record over the generate cap rides the 1 MiB cap', async () => {
+scopedEnv.test('REGEN: no seed — the pass mints one and reports it; a record over the generate cap rides the 2 MiB cap', async () => {
   await loadGenerationLawPayloads();
   const config = birthConfig(cases.config);
   const settlement = JSON.parse(JSON.stringify(generateSettlementPipeline(config, null, { seed: cases.seeds[0] })));
@@ -537,7 +537,7 @@ scopedEnv.test('REGEN: no seed — the pass mints one and reports it; a record o
   const reply = await res.json();
   assert(typeof reply.parts._regenSeed === 'string' && reply.parts._regenSeed.length > 0, 'a minted seed');
   assert(reply.parts.history && typeof reply.parts.history === 'object');
-  const huge = await handleEngineGenerate(post({ op: 'regenSection', section: 'npcs', settlement: { pad: 'x'.repeat(1024 * 1024) }, config: {} }), { adminClient: makeAdmin().adminClient });
+  const huge = await handleEngineGenerate(post({ op: 'regenSection', section: 'npcs', settlement: { pad: 'x'.repeat(2 * 1024 * 1024) }, config: {} }), { adminClient: makeAdmin().adminClient });
   assertEquals(huge.status, 413);
 });
 
@@ -649,7 +649,7 @@ scopedEnv.test('COST LOG: a limiter that errors answers 429 every time and write
   assertEquals(admin.inserts.length, 0);
 });
 
-const WHOLE_CAP = 1024 * 1024;
+const WHOLE_CAP = 2 * 1024 * 1024;
 const PIECE = 64 * 1024;
 
 /** A request whose body is `bytes`, served in PIECE chunks, counting what the reader pulls. */
