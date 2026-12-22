@@ -568,6 +568,57 @@ export function progressionAffectedKeys(
     : [];
 }
 
+// The longest prompt a run may send, in characters; and what a reader is told above it.
+export const MAX_PROMPT_CHARS = 120_000;
+const TOO_LONG_TO_NARRATE = 'This settlement is too long to narrate. No credits were charged.';
+
+/**
+ * The length of the longest prompt this run would send, by building each of them as the run
+ * itself does. The one thing not known yet is the thesis, which the model writes within its
+ * own small limit. A part that cannot be read asks for nothing here, as in the run it fails alone.
+ */
+function longestPromptChars(run: {
+  type: string;
+  settlement: any;
+  priorNarrative: any;
+  changeType: string;
+  changeLabel: string;
+  pinnedNpcIds: string[];
+  summary: Record<string, unknown>;
+  dynamicPreservation: string;
+  aiGuidance: string;
+  relationshipMemory: Record<string, unknown> | null;
+  chronicle: Record<string, unknown> | null;
+}): number {
+  if (run.type === 'dailyLife') {
+    return Math.max(...Object.values(DAILY_LIFE_FIELDS).map((cfg) =>
+      buildDailyLifePrompt(cfg.instruction, run.summary, run.aiGuidance, run.relationshipMemory, run.chronicle).length));
+  }
+  const evolves = run.type === 'progression';
+  const first = evolves
+    ? buildProgressionThesisPrompt(
+      typeof run.priorNarrative?.thesis === 'string' ? run.priorNarrative.thesis : '',
+      run.changeLabel, run.summary, run.aiGuidance)
+    : buildThesisPrompt(run.summary, run.aiGuidance, run.chronicle);
+  const passes = evolves
+    ? progressionAffectedKeys(run.changeType).map((key) => REFINEMENT_PASSES[key]).filter(Boolean)
+    : Object.values(REFINEMENT_PASSES);
+  const passCtx: PassContext = { pinnedNpcIds: run.pinnedNpcIds };
+  return Math.max(first.length, ...passes.map((spec) => {
+    try {
+      const payload = spec.extract(run.settlement, passCtx);
+      if (isEmptyPayload(payload)) return 0;
+      const prior = evolves ? spec.extract(run.priorNarrative, passCtx) : undefined;
+      return buildRefinementPrompt(
+        spec.instruction, '', run.summary, payload,
+        isEmptyPayload(prior) ? undefined : prior,
+        evolves ? run.changeLabel : undefined,
+        run.dynamicPreservation, run.aiGuidance,
+      ).length;
+    } catch { return 0; }
+  }));
+}
+
 function withTimeout(ms: number): { signal: AbortSignal; cancel: () => void } {
   const ctrl = new AbortController();
   const id = setTimeout(() => ctrl.abort(new DOMException('The narrative did not finish. Try again.', 'TimeoutError')), ms);
@@ -1145,6 +1196,45 @@ export async function handleGenerateNarrative(
     const ipGate = await aiIpRateGuard(supabaseAdmin, guard.meta.ip, corsHeaders);
     if (ipGate) return ipGate;
 
+    // Tier 6.8 — augment the bespoke summary with the structured
+    // grounding envelope so the AI sees locked entities + user edits.
+    // Built here, before anything is reserved, counted or spent: a settlement that
+    // cannot be read, or whose prompts are too long, is refused with nothing to give back.
+    const baseSummary = augmentSummaryWithGrounding(
+      settlement as Record<string, unknown>,
+      summarizeSettlement(settlement as Record<string, unknown>),
+    );
+    let summary: Record<string, unknown> = confirmedRelationshipMemoryContext
+      ? { ...baseSummary, relationshipMemory: confirmedRelationshipMemoryContext }
+      : baseSummary;
+    // P5 war-morale grounding: a compact { resolve/hope/supply/faith/sentiment } digest the
+    // client sends ONLY under its warEconomySurfacing flag. Sanitized + fence-stripped here
+    // (untrusted input reaching the prompt); it rides the summary as an underscore grounding
+    // key (like _lockedEntities), so it reaches BOTH the thesis and daily-life prompts, which
+    // both embed the summary. Absent/empty ⇒ no `_warMorale` key ⇒ the prompt is byte-identical.
+    const warMorale = sanitizeWarMoraleContext(warMoraleContext);
+    if (warMorale) summary = { ...summary, _warMorale: warMorale };
+    // Per-call preservation block — adds settlement-specific MUST
+    // PRESERVE lines on top of the static PRESERVATION_RULES. Threaded
+    // into refinement-pass prompt building below.
+    const dynamicPreservation = preservationBlockFor(settlement);
+
+    // THE LONGEST PROMPT OF THE RUN, measured once, on the prompts themselves.
+    const longest = longestPromptChars({
+      type,
+      settlement,
+      priorNarrative,
+      changeType: typeof changeType === 'string' ? changeType : '',
+      changeLabel: typeof changeLabel === 'string' ? changeLabel : '',
+      pinnedNpcIds: normalizedPinnedNpcIds,
+      summary,
+      dynamicPreservation,
+      aiGuidance: confirmedAiGuidance,
+      relationshipMemory: confirmedRelationshipMemoryContext,
+      chronicle: confirmedChronicleContext,
+    });
+    if (longest > MAX_PROMPT_CHARS) throw new Error(TOO_LONG_TO_NARRATE);
+
     // Idempotent rollback of a claimed free narrative (migration 118). Runs ONLY where
     // the paid path would refund, and only when a free claim is actually held. The
     // `freeReleased` latch makes a second call a no-op; the DB's release RPC is also
@@ -1440,66 +1530,6 @@ export async function handleGenerateNarrative(
       }
     }
 
-    // Tier 6.8 — augment the bespoke summary with the structured
-    // grounding envelope so the AI sees locked entities + user edits.
-    // The credit spend already committed (line ~2006) but the refund closure
-    // below is only reachable once the stream starts — so wrap the pre-stream
-    // construction and refund (service-role) before re-throwing, otherwise a
-    // throw here leaves the user charged with no refund.
-    let summary: Record<string, unknown>;
-    let dynamicPreservation: string;
-    try {
-      const baseSummary = augmentSummaryWithGrounding(
-        settlement as Record<string, unknown>,
-        summarizeSettlement(settlement as Record<string, unknown>),
-      );
-      summary = confirmedRelationshipMemoryContext
-        ? { ...baseSummary, relationshipMemory: confirmedRelationshipMemoryContext }
-        : baseSummary;
-      // P5 war-morale grounding: a compact { resolve/hope/supply/faith/sentiment } digest the
-      // client sends ONLY under its warEconomySurfacing flag. Sanitized + fence-stripped here
-      // (untrusted input reaching the prompt); it rides the summary as an underscore grounding
-      // key (like _lockedEntities), so it reaches BOTH the thesis and daily-life prompts, which
-      // both embed the summary. Absent/empty ⇒ no `_warMorale` key ⇒ the prompt is byte-identical.
-      const warMorale = sanitizeWarMoraleContext(warMoraleContext);
-      if (warMorale) summary = { ...summary, _warMorale: warMorale };
-      // Per-call preservation block — adds settlement-specific MUST
-      // PRESERVE lines on top of the static PRESERVATION_RULES. Threaded
-      // into refinement-pass prompt building below.
-      dynamicPreservation = preservationBlockFor(settlement);
-    } catch (e) {
-      // MONEY-SAFETY (migration 119): only refund/release for a charge/claim made
-      // THIS attempt. On a DUPLICATE run `spendId` points at the PRIOR attempt's
-      // charge and chargedThisAttempt is false — a pre-stream failure here must NOT
-      // refund that prior charge (a user could otherwise get a refund by timing out
-      // then failing a retry). The `chargedThisAttempt` gate is what guarantees it.
-      if (chargedThisAttempt && !isElevated && spendId) {
-        // The supabase RPC builder is a thenable, not a real Promise (no `.catch`);
-        // await it and inspect `error`. A failed pre-stream refund leaves the user
-        // charged, so it's logged as a structured line for alerting.
-        try {
-          const { error: refundErr } = await supabaseAdmin.rpc('refund_credits', {
-            spend_ledger_row: spendId,
-            refund_reason: 'pre-stream setup failed',
-          });
-          if (refundErr) {
-            logError('generate-narrative', user.id, refundErr.message, {
-              stage: 'pre-stream-refund', spend_id: spendId,
-            });
-          }
-        } catch (refundErr) {
-          logError('generate-narrative', user.id, refundErr, {
-            stage: 'pre-stream-refund', spend_id: spendId,
-          });
-        }
-      }
-      // A claimed FREE narrative that fails its pre-stream setup released here too, so
-      // the user keeps the free taste (mirrors the paid refund above). No-op unless a
-      // claim is actually held THIS attempt; latched against double-release. (On a
-      // duplicate, usedFreeNarrative is false, so this is inert regardless.)
-      if (chargedThisAttempt && usedFreeNarrative) await releaseFreeNarrative();
-      throw e;
-    }
     // Optional debug spine. The summarizer is exposed for future
     // logging hooks (e.g. "what went into the prompt for save X?")
     // without changing the wire format.
