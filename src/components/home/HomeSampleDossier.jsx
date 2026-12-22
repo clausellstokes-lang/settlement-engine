@@ -19,7 +19,7 @@
  */
 
 import { useEffect } from 'react';
-import { FS, swatch, GREEN_DEEP, SLATE_DEEP, AMBER_DEEP } from '../theme.js';
+import { FS, swatch, SLATE_DEEP, AMBER_DEEP } from '../theme.js';
 import { useStore } from '../../store/index.js';
 import { t } from '../../copy/index.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
@@ -42,7 +42,7 @@ const serif = '"Crimson Text", Georgia, serif';
 // darker `-700` ink of the same hue so it clears WCAG AA 4.5:1 on its tint
 // (a11y-3 / content-1): green-700 5.40:1 · slate-700 6.40:1 · amber-700 5.39:1.
 const CALLOUTS = [
-  { key: 'newDm',         accent: GREEN,  ink: GREEN_DEEP, bg: '#E2EEDB' },
+  { key: 'newDm',         accent: GREEN,  ink: INK, bg: 'transparent' },
   { key: 'worldbuilder',  accent: SLATE,  ink: SLATE_DEEP, bg: '#E4E9EE' },
   { key: 'fridaysSession',accent: AMBER,  ink: AMBER_DEEP, bg: '#FBEAD0', italic: true },
 ];

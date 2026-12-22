@@ -173,7 +173,7 @@ export default function RegionWakeReplay({ onUpgrade, compact = false }) {
             </span>
           )}
           {view.sieges.length === 0 && view.arcs.length === 0 && (
-            <span style={chip(swatch['#4A7A3A'])}>
+            <span style={chip(INK)}>
               At peace
             </span>
           )}
