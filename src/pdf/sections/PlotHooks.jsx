@@ -33,7 +33,7 @@ const PRIORITY_TONE = {
   low: 'muted', minor: 'muted',
 };
 
-export function PlotHooks({ settlement, narrativeMode, vm, stateProse }) {
+export function PlotHooks({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const hooks = vm.hooks?.all || [];
   const tensions = vm.hooks?.tensions || [];
 
@@ -43,10 +43,9 @@ export function PlotHooks({ settlement, narrativeMode, vm, stateProse }) {
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="04"
-        title="Plot hooks & quests"
+        chapter={chapter}
+        title="Plot hooks"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={`${hooks.length} hook${hooks.length === 1 ? '' : 's'}`}
       />
 
       <ChapterHeadline tone="gold">

@@ -24,6 +24,8 @@
  * together and only a divergence reds. That is the only pin worth having over a corpus whose
  * whole purpose is to keep being written.
  */
+import { curlyMarks } from '../../src/domain/display/curlyMarks.js';
+import { type } from '../../src/pdf/theme.js';
 import { describe, test, expect, beforeAll } from 'vitest';
 import React from 'react';
 
@@ -672,9 +674,9 @@ describe('the print desk reads the screen\'s own desks', () => {
     walk(chapter);
     const joined = texts.join('\u0000');
     expect(joined, 'the faith paragraph did not reach the rendered chapter')
-      .toContain(prose.faith['faith.teaser']);
+      .toContain(curlyMarks(prose.faith['faith.teaser']));
     expect(joined, 'the daily-life paragraph regressed out of the chapter')
-      .toContain(prose.daily_life['daily_life.standingOfLiving']);
+      .toContain(curlyMarks(prose.daily_life['daily_life.standingOfLiving']));
 
   });
 
@@ -916,24 +918,20 @@ describe('SILENCE — no corpus, no Callout', () => {
     }
   });
 
-  test('NON-VACUITY: one paragraph renders exactly one Callout, kicker and all', () => {
+  test('NON-VACUITY: one paragraph renders exactly one passage under its heading, on the bare page', () => {
     const el = render({
-      stateProse: { overview: { 'overview.market': 'The village keeps to itself.' } },
-      tab: 'overview',
+      stateProse: { economics: { 'economics.foodSecurity': 'The village keeps to itself.' } },
+      tab: 'economics',
     });
     expect(React.isValidElement(el)).toBe(true);
     const callouts = React.Children.toArray(el.props.children);
     expect(callouts).toHaveLength(1);
-    expect(callouts[0].props.tone).toBe('gold');
-    // THE KICKER IS SENTENCE CASE ON THE PAGE because it is sentence case on screen (the
-    // typography lane, 2026-09-18). It is rendered as the Callout's first child rather than
-    // through the `kicker` slot, whose `type.label` would upper-case it.
+    // no box, no ground and no edge (rows 1469 and 1472)
+    for (const k of ['border', 'borderLeft', 'backgroundColor', 'padding']) expect(callouts[0].props.style).not.toHaveProperty(k);
+    // The heading is the page's own, with one capital.
     const [kickerNode, proseNode] = React.Children.toArray(callouts[0].props.children);
-    // "The place" since the chair's ruling T1-2 (2026-10-30). OWNER-WORDS-DOSSIER item 2b proposed
-    // "Trade and the houses"; the owner vetoed it (2026-11-09 03:5x, "No."), so the prior label returns.
-    expect(kickerNode.props.children).toBe('The settlement');
-    expect(kickerNode.props.style.textTransform, 'the page would shout a heading the screen speaks')
-      .toBe('none');
+    expect(kickerNode.props.children).toBe('Food security');
+    expect(type.sub.textTransform, 'the page would shout a heading the screen speaks').toBeUndefined();
     expect(proseNode.props.children).toBe('The village keeps to itself.');
     expect(proseNode.props.style.fontStyle, 'every screen call site sets italic').toBe('italic');
   });

@@ -42,7 +42,7 @@ const FOUNDING_FIELDS = [
 // render an empty header strip when the engine emits `{ summary: '' }` etc.
 const nonBlank = (v) => typeof v === 'string' ? v.trim().length > 0 : !!v;
 
-export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voices = null }) {
+export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm, stateProse, voices = null }) {
   const h = vm.history;
   // The view-model slice renames the fields (title, hooks; tensions' hooks), so it is handed to
   // the shared derivation in the record's own spelling: one function marks screen and print.
@@ -62,10 +62,9 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="17"
-        title="History & founding"
+        chapter={chapter}
+        title="History"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={h.age != null ? `${h.age} ${h.age === 1 ? 'year' : 'years'} old` : null}
       />
 
       <ChapterHeadline tone="gold">
@@ -215,7 +214,7 @@ function EventRow({ ev, idx }) {
         <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['7.5'] }}>{yearLabel}</Text>
         {/* Print has no hover title, so the mark the screen's big dot carries is spelled here. */}
         {ev.open && (
-          <Text style={{ ...type.caption, color: palette.ai, fontSize: pt['6.5'], marginTop: 2 }}>Still relevant today</Text>
+          <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 2 }}>Still relevant today</Text>
         )}
         {ev.severity && (
           <View style={{ marginTop: 3 }}>

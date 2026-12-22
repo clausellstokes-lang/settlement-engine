@@ -219,7 +219,7 @@ export function SettlementPDF({
       {/* ⛔ ONE HOME PER EXPORT (STYLE-RULINGS-2 B4, the chair's ruling (2) of 2026-11-09): a variant
           without History (campaign_state) prints the tension descriptions and the historical
           character on the Overview in full; with it, the Overview carries their labels. */}
-      {inc('overview')            && <Overview             settlement={safe} chapter={chapterOf('overview')} narrativeMode={useAi} vm={vm} stateProse={stateProse} historyNo={chapterNo('history')} />}
+      {inc('overview')            && <Overview             settlement={safe} chapter={chapterOf('overview')} narrativeMode={useAi} vm={vm} stateProse={stateProse} historyPrinted={inc('historyFounding')} historyNo={chapterNo('history')} />}
       {inc('tonightAtTheTable')   && <TonightAtTheTable    settlement={safe} chapter={chapterOf('tonight')} narrativeMode={useAi} vm={vm} />}
       {showState                  && <SystemStateSnapshot  settlement={safe} chapter={chapterOf('state')} narrativeMode={useAi} vm={vm} causalDetail={stateCausalDetail} />}
       {inc('plotHooks')           && <PlotHooks            settlement={safe} chapter={chapterOf('plotHooks')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}

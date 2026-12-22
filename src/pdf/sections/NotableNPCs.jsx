@@ -25,7 +25,7 @@ import { Pill } from '../primitives/Pill.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { label, humanize, safe } from '../lib/format.js';
 import { EntityRef, anchorTarget } from '../primitives/EntityRef.jsx';
-import { ProseText } from '../primitives/ProseText.jsx';
+import { ProseText, proseToPlainText } from '../primitives/ProseText.jsx';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { institutionHouseLabel } from '../../domain/display/institutionDisplayName.js';
 // PDF-CURE AR-25a: a stored goal's raw resource key prints as its label (the read, not the birth)
@@ -63,7 +63,7 @@ function TextRow({ label: l, value, multiline = false, labelWidth = 90, marginBo
   );
 }
 
-export function NotableNPCs({ settlement, narrativeMode, vm, voices = null, lines = null }) {
+export function NotableNPCs({ settlement, chapter = null, narrativeMode, vm, voices = null, lines = null }) {
   const all = vm.npcs.sorted.map((n) => { const t = titleShownIn(n?.title, settlement, n?.gender); const h = n?.house ? houseNameShownIn(n.house, settlement) : n?.house; return t === n?.title && h === (n?.house ? institutionHouseLabel(n.house) : n?.house) ? n : { ...n, title: t, house: h }; }); // already sorted desc by power; SOUTH ASIAN BUILD 1, U1: the title in the culture's words
   const index = vm.entityIndex; // Phase-D: id»card resolver (anchors + links)
   // Relative tiering: top 3 (or any with power ≥ 8) → major; next 4 → notable.
@@ -89,10 +89,9 @@ export function NotableNPCs({ settlement, narrativeMode, vm, voices = null, line
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="13"
-        title="Notable NPCs"
+        chapter={chapter}
+        title="NPCs"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={`${all.length} figure${all.length === 1 ? '' : 's'}`}
       />
 
       <ChapterHeadline tone="gold">
@@ -415,7 +414,7 @@ function CompactCard({ npc, index, voices = null, lines = null }) {
       {npc.motivation && (
         <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, marginTop: 2, lineHeight: 1.3 }}>
           <Text style={{ color: palette.faint }}>Motive: </Text>
-          {safe(resourceKeysInLine(npc.motivation))}
+          {safe(proseToPlainText(resourceKeysInLine(npc.motivation)))}
         </Text>
       )}
       {/* VERIFIER N6 (X-2): the compact card's two hooks print in the Plot Hooks chapter only. */}

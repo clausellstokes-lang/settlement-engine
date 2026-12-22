@@ -39,7 +39,7 @@ const STATUS_TONE = {
   impaired: 'bad', critical: 'bad',
 };
 
-export function Institutions({ settlement, narrativeMode, vm, voices = null }) {
+export function Institutions({ settlement, chapter = null, narrativeMode, vm, voices = null }) {
   const s = vm.services;
   const index = vm.entityIndex; // Phase-D id»card resolver
   const detailed = s.detailed || [];
@@ -69,10 +69,9 @@ export function Institutions({ settlement, narrativeMode, vm, voices = null }) {
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="06"
+        chapter={chapter}
         title="Institutions"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={`${detailed.length} ${plural(detailed.length, 'institution')}`}
       />
 
       <ChapterHeadline tone="gold">

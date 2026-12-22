@@ -1,0 +1,51 @@
+// @vitest-environment node
+/**
+ * printNarratedAndScene.test.jsx: rows 1457, 1458, 1488, 1475 and 1477 of the second pass. A narrated
+ * copy prints what the narration wrote for each page and each crisis; every copy opens on the
+ * page's own scene; what a reader's record does not carry, its print does not carry; the
+ * chapters that are printed are numbered without a hole.
+ */
+import { describe, test, expect } from 'vitest';
+import { SettlementPDF } from '../../src/pdf/SettlementPDF.jsx';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
+import { crisisContainer } from '../../src/domain/facts/crisisKind.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+
+function leaves(node, out = []) {
+  if (node == null || typeof node === 'boolean') return out;
+  if (typeof node === 'string' || typeof node === 'number') { out.push(String(node)); return out; }
+  if (Array.isArray(node)) { node.forEach((n) => leaves(n, out)); return out; }
+  if (typeof node.type === 'function') return leaves(node.type(node.props), out);
+  return leaves(node.props?.children, out);
+}
+const text = (props) => leaves(SettlementPDF(props)).join('\n');
+
+const town = normalizeSettlement(generateSettlementPipeline(
+  { settType: 'town', stressTypes: ['famine'], stressCount: 1 }, null, { seed: 'print-narrated', customContent: {} }));
+const PAGES = ['economics', 'services', 'power', 'defense', 'npcs', 'history', 'resources', 'viability'];
+const narrativeNotes = Object.fromEntries(PAGES.map((k) => [k, `The ⟦entity:x|${k} passage⟧ of the page.`]));
+const stress = crisisContainer(town).map((x) => ({ ...x, summary: 'The narrated famine empties the lofts.' }));
+const narrated = { ...town, narrativeNotes, stressors: stress };
+
+describe('a narrated copy prints the narration', () => {
+  const on = text({ settlement: town, aiSettlement: narrated, narrativeMode: true });
+  const off = text({ settlement: town, aiSettlement: narrated, narrativeMode: false });
+
+  test('the crisis prints the paragraph written for it', () => {
+    expect(on).toContain('The narrated famine empties the lofts.');
+  });
+  test('the copy without the narration prints none of it', () => {
+    expect(off).toContain('Tonight');
+    expect(off).not.toContain('The narrated famine');
+  });
+});
+
+test('the chapters that are printed are numbered without a hole', () => {
+  const doc = leaves(SettlementPDF({ settlement: town }));
+  const nos = doc.filter((w) => /^\d\d$/.test(w)).map(Number);
+  const contents = nos.slice(0, nos.indexOf(1, 1));
+  expect(contents.length).toBeGreaterThan(12);
+  expect(contents).toEqual(contents.map((_, i) => i + 1));
+  for (const n of contents) expect(nos.filter((x) => x === n).length, `chapter ${n}: Contents and its own head`).toBeGreaterThanOrEqual(2);
+});

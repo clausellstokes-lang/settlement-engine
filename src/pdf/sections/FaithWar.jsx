@@ -99,7 +99,7 @@ function shareBandLabel(share) {
   return 'a handful';
 }
 
-export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
+export function FaithWar({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const lw = vm?.liveWorld;
   if (!lw) return null; // dormant ⇒ byte-identical off-state.
 
@@ -150,10 +150,9 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="19"
+        chapter={chapter}
         title="Faith & war"
         accent={narrativeMode ? palette.ai : palette.bad}
-        sub={lw.hasLive ? 'live campaign state' : 'pantheon'}
       />
       <ChapterHeadline tone={lw.atWar ? 'bad' : 'gold'}>{headline}</ChapterHeadline>
 

@@ -22,7 +22,6 @@ export function Timeline({ settlement, chapter = null, narrativeMode, vm }) {
         chapter={chapter}
         title="Timeline"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={`${log.length} event${log.length === 1 ? '' : 's'}`}
       />
       <ChapterHeadline tone="gold">
         What has happened here since the campaign began.

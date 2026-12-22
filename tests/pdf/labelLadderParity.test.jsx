@@ -519,8 +519,9 @@ describe('the paid document descends the same label ladder as the screen', () =>
     ).toEqual([]);
 
     // The walker really can see a transform, or the arm above is blind rather than clean.
-    const anyUpper = leaves.filter((leaf) => leaf.transform === 'uppercase');
-    expect(anyUpper.length, 'the walker saw no uppercase style at all — it is not reading styles')
+    // The print shouts nothing now (row 1468), so the control is the plain label's own transform.
+    const seen = leaves.filter((leaf) => leaf.transform === 'none');
+    expect(seen.length, 'the walker saw no transform at all — it is not reading styles')
       .toBeGreaterThan(0);
   });
 });
@@ -675,7 +676,7 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
       // every assertion below would pass against either. The Callout's kicker is printed
       // only by the REAL verdict callout, and the tab's own caption only by the real tab.
       expect(printed, `${town}: the viability chapter printed no verdict callout at all`)
-        .toContain('VERDICT');
+        .toContain('Verdict');
       expect(
         // The tab's own vintage label since the UX consolidation (T2-11) replaced the caption.
         screened.some((w) => w.startsWith('Judged at the first survey.')),

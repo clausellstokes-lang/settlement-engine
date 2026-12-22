@@ -81,7 +81,7 @@ function NPCRow({ npc, index }) {
   );
 }
 
-export function NPCQuickRef({ settlement, narrativeMode, vm }) {
+export function NPCQuickRef({ settlement, chapter = null, sheetsNo = null, narrativeMode, vm }) {
   const all = (vm?.npcs?.sorted || []).map((n) => { const t = titleShownIn(n?.title, settlement, n?.gender); return t === n?.title ? n : { ...n, title: t }; }); // SOUTH ASIAN BUILD 1, U1: the title in the culture's words
   const index = vm?.entityIndex; // Phase-D id»card resolver
   // Two columns side-by-side, balanced
@@ -92,14 +92,13 @@ export function NPCQuickRef({ settlement, narrativeMode, vm }) {
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="12"
+        chapter={chapter}
         title="NPC quick reference"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={`${all.length} face${all.length === 1 ? '' : 's'}`}
       />
 
       <ChapterHeadline tone="gold">
-        Number: power held. Warmer colour: more power. Full sheets: chapter 13.
+        {`Number: power held. Warmer colour: more power.${sheetsNo ? ` Full sheets: chapter ${sheetsNo}.` : ''}`}
       </ChapterHeadline>
 
       {all.length === 0 && (

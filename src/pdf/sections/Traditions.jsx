@@ -82,7 +82,6 @@ export function Traditions({ settlement, chapter = null, narrativeMode, voices =
         chapter={chapter}
         title="Traditions"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub="festivals & rites"
       />
       {lit && (
         <ChapterHeadline tone="gold">

@@ -28,7 +28,7 @@ import {PROSPERITY_COLORS} from '../tabConstants';
 // is NOT re-imported — the walk-lane fold removed the Food Deficit line that used it.
 import { safetySeverityOf } from '../../../domain/display/safetySeverity.js';
 import { safetyShownOf, safetyAudienceOf } from '../../../domain/display/safetyShown.js'; // PAGE-1 SAFETY (F3a): the label, and the owner's line beside it
-import { scoreBand } from '../../../domain/display/defenseScoreBands.js';
+import { SYSTEMS_HEALTH_ROWS, scoreWordOf } from '../../../domain/display/systemsHealthShown.js';
 import { deriveMagicRelianceView, magicRowsGated } from '../../../domain/display/dossierViewModel.js';
 import { magicMeasuresApartLine } from '../../../domain/display/magicMeasuresApart.js';
 import { prosperityInCrisisLine } from '../../../domain/display/prosperityInCrisis.js';
@@ -62,26 +62,10 @@ const CRISIS_POINTER = 'Go to Crisis';
  * owner's accent decides whether it is drawn.
  */
 
-/**
- * The Systems Health bars, keyed by the `defenseProfile.scores` field each one bands. A list,
- * so the magic gate (`magicRowsGated`) reads every row; the magic row's key names magic.
- * EVERY ROW BANDS ITS OWN BAR, AND THERE IS NO EXCEPTION (review 10): the value is the score's
- * BAND WORD from the shared defenseScoreBands ladder, the bar its magnitude (R-5b item #20).
- * @type {ReadonlyArray<{ key: string, label: string }>}
- */
-const SYSTEMS_HEALTH_ROWS = Object.freeze([
-  { key: 'monster', label: 'Monster defence' },
-  { key: 'economic', label: 'Economic resilience' },
-  // ⛔ THIS ROW IS THE WORLD'S MAGIC AS THE ENGINE SCORES IT, AND THAT IS A DIFFERENT FACT
-  // FROM THE DEFENSE TAB'S ARCANE SUPPORT ROW (`scores.magical` is driven by the world magic
-  // slider over a wide presence read). Two facts carry two names, and this row grades its own bar.
-  { key: 'magical', label: 'Magical capability' },
-]);
-
 /** A score row: the band word, and the bar's fill as the rating's level (the old ScoreRow's clamp, unchanged). */
 function scoreRowOf(label, score) {
   const n = Math.min(100, Math.max(0, score || 0));
-  return { label, word: statusCase(scoreBand(n)), level: n };
+  return { label, word: scoreWordOf(score), level: n };
 }
 
 /**

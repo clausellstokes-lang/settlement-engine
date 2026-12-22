@@ -196,7 +196,7 @@ describe('#18 PowerStructure — RULE & SUCCESSION subsection (regime lineage / 
       liveWorld: { occupied: { occupier: 'The Iron Legion', sinceTick: 7 } },
     };
     const on = joined(PowerStructure({ settlement, vm: occVm }));
-    expect(on, 'a live occupation lights the OCCUPIED banner').toContain('OCCUPIED');
+    expect(on, 'a live occupation lights the OCCUPIED banner').toContain('Occupied');
     expect(on, 'naming the occupier').toContain('The Iron Legion');
   });
 
@@ -389,7 +389,7 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
       prominentRelationship: { npc1: 'Anna Weber', npc2: 'Karl Brandt', type: 'mutual leverage', tension: line },
       internal: [{ npc1Name: 'Anna Weber', npc2Name: 'Karl Brandt', typeName: 'Mutual Leverage', description: 'They work together.', tension: line }],
     } } }));
-    expect(rel).toContain('PROMINENT RELATIONSHIP');
+    expect(rel).toContain('Prominent relationship');
     expect(rel.split(line).length - 1, 'the line prints once, on its row').toBe(1);
   });
 
@@ -434,16 +434,16 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
     }
     const lean = joined(Overview({ settlement, vm, historyPrinted: false }));
     for (const d of descs) expect(lean, 'campaign_state: the Overview is the home').toContain(d);
-    const full = joined(Overview({ settlement, vm, historyPrinted: true }));
-    expect(full).toContain('Each tension in full: History & founding (17).');
+    const full = joined(Overview({ settlement, vm, historyPrinted: true, historyNo: 16 }));
+    expect(full).toContain('Each tension is described in chapter 16, History.');
     for (const d of descs) expect(full).not.toContain(d); // anchored: the pointer to History is asserted one line above
   });
 
   it('the cover prints one tier word: the free preview\'s where the export is anonymous', () => {
     const both = joined(Cover({ settlement, vm, isFounder: true, isAnonymous: true }));
     expect(both).toContain('Free preview');
-    expect(both).not.toContain('FOUNDER EDITION'); // anchored: the preview's word is asserted one line above
-    expect(joined(Cover({ settlement, vm, isFounder: true, isAnonymous: false }))).toContain('FOUNDER EDITION');
+    expect(both).not.toContain('Founder edition'); // anchored: the preview's word is asserted one line above
+    expect(joined(Cover({ settlement, vm, isFounder: true, isAnonymous: false }))).toContain('Founder edition');
   });
 
   it('the Foundry journal keeps the same homes: hooks on Plot Hooks, no coherence figures, no NPC hook text', () => {

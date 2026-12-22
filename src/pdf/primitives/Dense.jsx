@@ -54,7 +54,7 @@ export function SafeText({ children, ...props }) {
 // prints (row 1477). `eyebrow` stands for a caller with a number of its own.
 export function ChapterBand({ eyebrow, chapter, title, accent, sub }) {
   const no = chapter?.no || eyebrow;
-  return (
+  const band = (
     <View
       style={{
         marginBottom: space.sm,
@@ -80,6 +80,7 @@ export function ChapterBand({ eyebrow, chapter, title, accent, sub }) {
       )}
     </View>
   );
+  return band;
 }
 
 // ── ChapterHeadline: single-line insight that sits under the ChapterBand ────

@@ -19,7 +19,7 @@ import { Pill } from '../primitives/Pill.jsx';
 import { FIRST_SURVEY_SENTENCE } from '../../copy/sectionHelp.js';
 import { Callout } from '../primitives/Callout.jsx';
 import { EditableText, EditableProse } from '../primitives/Editable.jsx';
-import { type, palette, space, pt, swatch } from '../theme.js';
+import { type, palette, space, pt } from '../theme.js';
 import { cap, label, noteText, smart, humanize, stripZwnj, safe } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { viabilityVerdict } from '../../domain/display/viabilityVerdict.js';
@@ -33,7 +33,7 @@ const SEVERITY_TONE = {
   note: 'muted', info: 'muted', low: 'muted',
 };
 
-export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse }) {
+export function ViabilityAssessment({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const v = vm.viability;
   const verdict = viabilityVerdict(v);
   // ROUND THREE, ruling (a): a stored sentence that names a house (the siege's "N institutions
@@ -54,10 +54,9 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="11"
+        chapter={chapter}
         title="Outlook"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={verdict.label}
       />
 
       <ChapterHeadline tone={viabilityTone(v)}>
@@ -89,15 +88,11 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
         <View
           style={{
             marginBottom: space.sm,
-            padding: 6,
-            borderLeft: `2pt solid ${palette.ai}`,
-            backgroundColor: swatch['#F5F0FF'],
-            borderRadius: 2,
           }}
           wrap={false}
         >
           {/* magicDependency is generation-frozen; the chapter's one vintage label covers it (X-8). */}
-          <Text style={{ ...type.label, color: palette.ai, fontSize: pt['8'], marginBottom: 2 }}>
+          <Text style={{ ...type.label, color: palette.second, fontSize: pt['8'], marginBottom: 2 }}>
             MAGIC DEPENDENCY
           </Text>
           {/* T2-15 MERGE in print: DS-DEF-9's reading (printed with the chapter's state prose)
@@ -111,7 +106,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
           {v.activeMagicChains?.length > 0 && (
             <View style={{ marginTop: 3, flexDirection: 'row', flexWrap: 'wrap', gap: 3 }}>
               {v.activeMagicChains.map((ch, i) => (
-                <Tag key={`amc-${i}`} tone="ai">{label(ch) || humanize(String(ch))}</Tag>
+                <Tag key={`amc-${i}`} tone="muted">{label(ch) || humanize(String(ch))}</Tag>
               ))}
             </View>
           )}

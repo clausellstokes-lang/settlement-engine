@@ -31,7 +31,7 @@ import { cultureOnPage } from '../lib/cultureOnPage.js';
 import { cultureScopeLine } from '../../domain/summary/settlementQuickGuide.js'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the layout line by culture
 import { deriveDailyLifeSlot, DAILY_LIFE_EMPTY_SLOT_TEXT, DAILY_LIFE_PAGE_SLOTS } from '../../domain/dailyLife.js';
 
-export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse }) {
+export function IdentityDailyLife({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const id = vm.identity;
   const d = vm.daily;
   const a = id.anchor || {};
@@ -61,10 +61,9 @@ export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse })
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="15"
-        title="Identity & daily life"
+        chapter={chapter}
+        title="Daily life"
         accent={accent}
-        sub={id.tier || null}
       />
 
       {/* ── The mounted state prose (the screen's ProseBlock positions) ──

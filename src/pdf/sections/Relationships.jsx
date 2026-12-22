@@ -21,7 +21,7 @@ import {
 import { relationshipsHeadline } from '../lib/headlines.js';
 import { Callout } from '../primitives/Callout.jsx';
 import { EditableText, EditableProse } from '../primitives/Editable.jsx';
-import { type, palette, space, pt, swatch } from '../theme.js';
+import { type, palette, space, pt } from '../theme.js';
 import { relColor } from '../../domain/display/relationshipColors.js';
 import {
   label, hookText, humanize, prominentPair, prominentType, prominentProse,
@@ -43,7 +43,7 @@ const REL_LABELS = {
   criminal_network: 'Criminal network',
 };
 
-export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
+export function Relationships({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const r = vm.relationships;
   const hasAny =
     r.neighbours?.length > 0 ||
@@ -57,10 +57,9 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="14"
+        chapter={chapter}
         title="Relationships"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={r.neighbours?.length ? `${r.neighbours.length} neighbour${r.neighbours.length === 1 ? '' : 's'}` : null}
       />
 
       <ChapterHeadline tone="gold">
@@ -131,7 +130,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
       {r.emergentConditions?.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.ai, fontSize: pt['8'], marginBottom: 3 }}>
+          <Text style={{ ...type.label_plain, color: palette.second, fontSize: pt['8'], marginBottom: 3 }}>
             Emergent conditions
           </Text>
           {orderByName(r.emergentConditions, (c) => humanize(c.label || c.name || c.type || 'Condition')).map((c, i) => (
@@ -140,17 +139,13 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
               style={{
                 flexDirection: 'row',
                 marginBottom: 2,
-                padding: 4,
-                backgroundColor: swatch['#F5F0FF'],
-                borderLeft: `2pt solid ${palette.ai}`,
-                borderRadius: 1,
               }}
               wrap={false}
             >
-              <Text style={{ color: palette.ai, marginRight: 4, fontSize: pt['9'] }}>»</Text>
+              <Text style={{ color: palette.second, marginRight: 4, fontSize: pt['9'] }}>»</Text>
               <View style={{ flex: 1 }}>
                 <Text style={{ ...type.body, fontSize: pt['9'] }}>
-                  <Text style={{ ...type.body_em, color: palette.ai }}>
+                  <Text style={{ ...type.body_em, color: palette.second }}>
                     {humanize(c.label || c.name || c.type || 'Condition')}
                   </Text>
                   {c.description ? `  ${c.description}` : ''}

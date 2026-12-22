@@ -22,13 +22,13 @@ import { CrisisSections } from './CrisisSections.jsx';
 /** @param {{ children: string, color: string }} props */
 function Eyebrow({ children, color }) {
   return (
-    <Text style={{ ...type.label, color, fontSize: pt['9'], marginBottom: 4, textTransform: 'uppercase' }}>
+    <Text style={{ ...type.label, color, fontSize: pt['9'], marginBottom: 4 }}>
       {children}
     </Text>
   );
 }
 
-export function TonightAtTheTable({ settlement, chapter = null, narrativeMode }) {
+export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, vm = null }) {
   const sheet = composeTonightSheet(settlement);
 
   return (
@@ -106,11 +106,11 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode })
 
       {/* THE CRISIS PAGE IN PRINT (docs/DESIGN_CRISIS_TAB.md): the Crisis tab's sections, one per crisis. */}
       {/* The two facts print once, on this sheet: the crisis page drops its copy (B4). */}
-      <CrisisSections settlement={settlement} printedFacts={sheet.facts} />
+      <CrisisSections settlement={settlement} narrated={vm?.narrativeMode ? vm.active : null} printedFacts={sheet.facts} />
 
       <GoldRule />
 
-      <NotesField name="tonight.scratch" lines={6} label="SESSION SCRATCH" />
+      <NotesField name="tonight.scratch" lines={6} label="Notes for tonight" />
     </PageChrome>
   );
 }
