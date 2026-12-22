@@ -1,7 +1,7 @@
 {
  "about": "THE PRESUMPTION-CLASSES WALKER'S REGISTER (tests/lint/presumptionClasses.walker.test.js; BAR6-GUARD, the chair's ruling BG1 of 2026-11-16). TODAY'S DEBT, SHRINK-ONLY: one row a (file, class, line) that held a presumption-class word and declared nothing that answers it at the base. A row is [class, status at the base, the line's first 120 characters, literalHash(the whole line)]. Written ONLY by scripts/presumption-classes-door.mjs: --shrink removes the rows a cure leaves stale and lowers the ceiling; --bank debt-at-base banks only a line whose whole literal stood in its file at the base. A NEW line is never banked: it declares. No other seat edits this file or the walker (BG1); the round's close re-banks it through its door.",
  "base": "afa46d644",
- "ceiling": 1767,
+ "ceiling": 1765,
  "rows": {
   "src/components/dossier/EngineSections.jsx": [
    ["office","none","Besieged by a coalition (${warStatus.besiegedBy.map(nameFor).join(', ')}). The garrison is thinning under sustained assa","548678a29a9134ec"],
@@ -699,10 +699,6 @@
    ["outside","none","Intersection of multiple trade routes; every caravan must pass through here","cadc72f23c747664"],
    ["outside","none","Medicinal thermal waters drawing pilgrims and wealthy travelers. Alum and sulfur deposits nearby.","e5571db2e1e0e524"],
    ["plenty","none","Dense forest with abundant deer, boar, and smaller game; furs and meat available","78d6b3e7855dcbc4"]
-  ],
-  "src/data/roadmapLedger.js": [
-   ["outside","none","Advance time and the region keeps going. Wars start and burn themselves out, trade routes shift, faiths win converts, an","fd9db9f4a5dec733"],
-   ["size","none","The map remembers. A burned quarter stays scarred for years, a boom district visibly rises, and the temple grows two siz","0eed353b9d78474b"]
   ],
   "src/data/roadsProse.js": [
    ["office","none","Held off the ${x.dest} road by soldiers, ${x.npc} of ${x.home} was delayed a week.","38c042a174336aaa"],
