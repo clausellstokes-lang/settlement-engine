@@ -19,6 +19,16 @@ const TOWN = { npcs: [{ id: 'npc.sean', name: "Sean O'Brien", role: 'smith' }], 
 const SENTENCE = "The town's wagons go where Sean O'Brien sends them.";
 
 describe('a name with a mark in a sentence, with the real printing helper', () => {
+  test('the mark after a linked name is its apostrophe, never an opening one', () => {
+    const { container } = render(
+      <DossierEntityContext.Provider value={{ index: buildDossierEntityIndex(TOWN), scope: null, navigateToEntity: () => {} }}>
+        <p><ProseParagraph text="They know Sean O'Brien's word and the Carriers' guild's 'price'." /></p>
+      </DossierEntityContext.Provider>,
+    );
+    expect(container.querySelectorAll('a, button, [role="link"]').length).toBeGreaterThan(0);
+    expect(container.textContent).toBe('They know Sean O\u2019Brien\u2019s word and the Carriers\u2019 guild\u2019s \u2018price\u2019.');
+  });
+
   test('it is found by its stored words, printed curly, and its link goes to the person', () => {
     const index = buildDossierEntityIndex(TOWN);
     const found = linkMentions(SENTENCE, index, null, {}).filter((s) => s.type === 'link');
@@ -30,7 +40,7 @@ describe('a name with a mark in a sentence, with the real printing helper', () =
       </DossierEntityContext.Provider>,
     );
     expect(container.textContent).toBe('The town\u2019s gate. Sean O\u2019Brien');
-    const link = container.querySelector('button');
+    const link = container.querySelector('[role="link"]'); // the one inline link (primitives/InlineLink.jsx)
     expect(link.textContent).toBe('Sean O\u2019Brien');
     fireEvent.click(link);
     expect(go.mock.calls[0][0]).toBe(found[0].id);

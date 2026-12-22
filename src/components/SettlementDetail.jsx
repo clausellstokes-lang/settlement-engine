@@ -21,7 +21,7 @@ import { flag } from '../lib/flags.js'; import { SESSION_VIEW_SHOWN } from '../c
 // resolver for BOTH export formats so PDF and Foundry can never drift.
 import { resolveExportSeam } from './settlementDetail/resolveExportSeam.js'; import { shareAskedOnArrival, forgetShareAsk } from './settlementDetail/shareOnArrival.js'; import { usePreviewPage } from './settlementDetail/usePreviewPage.js'; import ReaderPreview from './gallery/ReaderPreview.jsx';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js';
-import { useStore } from '../store/index.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
+import { useStore } from '../store/index.js'; import { marksHiddenOf } from '../store/displayPrefsSlice.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 
 // W-Session — the distraction-free run-of-play takeover. Lazy like TableView:
 // the chunk loads only when the DM actually opens it (zero first-paint bytes).
@@ -275,7 +275,9 @@ export default function SettlementDetail({
     saveId, overrides: liveSaveEntry?.gallery_member_overrides,
     edits: liveSaveEntry?.dossier_edits, record: currentSettlement, updateSavedSettlement, onChanged: remember });
   // the paid full editor and Edit mode never stand together: while the full editor is open, Edit mode's marks are off
-  const editKit = React.useMemo(() => ((editMode || phone) && editKitState.editing ? { ...editKitState, editing: false } : editKitState), [editMode, phone, editKitState]);
+  // and while the maker has put the marks away ("Hide marks" in the bookmark), the page reads clean: no eye, no quill, no sign
+  const marksHidden = useStore(s => marksHiddenOf(s.displayPrefs));
+  const editKit = React.useMemo(() => ((editMode || phone || marksHidden) && editKitState.editing ? { ...editKitState, editing: false, marksHidden } : editKitState), [editMode, phone, marksHidden, editKitState]);
   // THE HOOK THAT NAMES SOMEONE OF THE TOWN (the owner, 2026-12-21; HOOKS 2): drawn here, on the maker's own page alone, from the maker's own record; never stored, never served
   const hookNames = React.useMemo(() => hookNamesOf(currentSettlement), [currentSettlement]);
   const network = currentSettlement?.neighbourNetwork || [];

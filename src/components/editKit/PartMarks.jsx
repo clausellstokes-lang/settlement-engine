@@ -18,8 +18,8 @@ import '../../styles/editKit.css';
  * in the marks' column at the right of the part's first line; on a phone they float at the right of that line and the words
  * wrap round them. The eye closes or opens the part at once; the quill opens the editing page for the part (its door, which
  * for now does nothing). A press on a mark never folds the section it stands in.
- * OUT OF EDIT MODE: only a hidden part (the closed lid) and an edited part (the gold quill) keep a mark, set right after the
- * part's words like a footnote mark.
+ * OUT OF EDIT MODE: only a hidden part (the closed lid) and an edited part (the gold quill) keep a mark, at the
+ * right edge of the line where it follows the part's words.
  * ON ANY OTHER PAGE THAN THE MAKER'S OWN: nothing at all (EditKitContext.jsx).
  *
  * A quill stands only on a part the saved record holds by its address (one part, never two); the gold quill shows where a
@@ -29,7 +29,10 @@ import '../../styles/editKit.css';
  *
  * A SINGLE TEXT'S EYE HAS AN ADDRESS OF ITS OWN (QUILLS 1, (f)), `eyeAddress`, beside the part's; a card's eye stands at the part's.
  *
- * @param {{ address: string, label: string, eye?: boolean, eyeAddress?: string, eyeSpoken?: string, quill?: boolean, field?: Array<string|number>|null, spoken?: string, called?: string }} props  `field`: the field the quill
+ * EVERY QUILL STANDS ALL THE WAY AT THE RIGHT, NEXT TO THE EYE WHERE ONE STANDS (the owner's word of about 14:05 UTC on 2026-12-22):
+ * a quill with a door of its own (whom an institution backs) is handed in as `beside` and stands in the part's own group, last.
+ *
+ * @param {{ address: string, label: string, eye?: boolean, eyeAddress?: string, eyeSpoken?: string, quill?: boolean, field?: Array<string|number>|null, spoken?: string, called?: string, beside?: React.ReactNode }} props  `field`: the field the quill
  *   opens the page at (a hook's line; an NPC's page opens at its hook); `spoken`: a heading's name as the
  *   quill says it in the middle of a sentence ("Edit the arrival scene"); a name is said as `label`; `called`:
  *   the name of the thing itself, which heads a page whose fields hold no name (calledBy.js)
@@ -46,11 +49,11 @@ export const HELD_BACK = 'Hidden from readers by default';
 /** The line an eye's failed write leaves by its part (drafted, FOR THE OWNER). */
 export const EYE_FAILED = Object.freeze({ hide: 'This was not hidden. Try again.', show: 'This was not shown. Try again.' });
 
-export default function PartMarks({ address, label, eyeAddress = address, eye = eyeAddress !== address, quill: asksQuill = false, field = null, spoken = null, eyeSpoken = label, called = field ? '' : label }) {
+export default function PartMarks({ address, label, eyeAddress = address, eye = eyeAddress !== address, quill: asksQuill = false, field = null, spoken = null, eyeSpoken = label, called = field ? '' : label, beside = null }) {
   const kit = useEditKit();
   const door = useTownPagesOpen();
   const quill = asksQuill && kit.owner && ((!!door && address.startsWith('card:npc:')) || kit.hasPart(address));
-  if (!kit.owner || (!eye && !quill)) return null;
+  if (!kit.owner || kit.marksHidden || (!eye && !quill)) return null;
   // a card the share holds back to start with: closed and inert (the chair's ruling of 01:13 UTC, point 4)
   const heldBack = eye && typeof kit.cardEye === 'function' && kit.cardEye(eyeAddress).inert;
   const hidden = eye && (heldBack || kit.isHidden(eyeAddress));
@@ -78,7 +81,7 @@ export default function PartMarks({ address, label, eyeAddress = address, eye = 
           </Button>
         )}
         {/* a lone eye stands in the eyes' own column: the quill's place stays empty (NEW WORDS 16, row 1222) */}
-        {eye && !quill && <span className="ek-room" aria-hidden="true" />}
+        {beside || (eye && !quill && <span className="ek-room" aria-hidden="true" />)}
         {/* K7: the failure line stands under the row, out of its flow, never moving what shares the row (editKit.css) */}
         {failed && <span className="ek-failed" role="status" data-edit-kit-failed={eyeAddress}>{EYE_FAILED[failed]}</span>}
       </span>

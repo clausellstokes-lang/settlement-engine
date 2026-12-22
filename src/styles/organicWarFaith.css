@@ -97,7 +97,7 @@
 .lk-rumors-page .lk-rumors-quiet { color: var(--_ink-secondary); }
 
 /* A rumor an entry: its detail one size smaller, its confidence the small quiet line, its DM truth the kit's fold. */
-.lk-rumors-page .lk-rumors-entry .lk-entry__desc > * + * { margin-top: 0.3rem; }
+.lk-rumors-page .lk-rumors-entry .lk-entry__desc > * + *:not(.ek-marks) { margin-top: 0.3rem; }
 .lk-rumors-page .lk-rumors-detail { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-body); }
 .lk-rumors-page .lk-rumors-note { font-size: var(--lk-t5); line-height: 1.5; color: var(--_ink-secondary); }
 .lk-rumors-page .lk-rumors-truth .lk-fold__summary { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); }

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useStore } from '../../store/index.js';
-import { bookmarksSideOf } from '../../store/displayPrefsSlice.js';
+import { bookmarksSideOf, marksHiddenOf } from '../../store/displayPrefsSlice.js';
 import { computeItems } from '../settlement/NextActionRail.jsx';
 import useFreeNarration from '../../hooks/useFreeNarration.js';
 import { resolveExportAccess } from '../BuyThisDossier.jsx';
@@ -12,6 +12,7 @@ import { exportsOpenFor, selectExportStaff } from '../primitives/exportLaunchGat
 import { ActionLine } from './ActionLine.jsx';
 import SectionList from './SectionList.jsx';
 import { useEditKit } from '../editKit/EditKitContext.jsx';
+import { MARKS_LINE } from '../editKit/markedPages.js';
 import DraftActions from './DraftActions.jsx';
 import { editModeActs } from './editModeVerbs.jsx';
 import { FULL_EDITOR_LINE_SHOWN } from '../../config/bookmarkLines.js';
@@ -362,12 +363,14 @@ function Verbs({ acts, place, asks = true, onPressed = null }) {
  * `isConfigured`, `getCost`) and what the host handed the head strip's verbs (`editVerbs`, organic/editModeVerbs.jsx); the act
  * that removes a narration (`onRemoveNarration`, row 463); on a made
  * draft's page, what Create hands its draft's controls (`draft`); on the maker's own saved town, the page's adding action
- * (`adding`, TOWN SECOND 2, R1), drawn last.
+ * (`adding`, TOWN SECOND 2, R1), drawn last; `own`, that a page of the town's editor stands in the tab's place; `marks`, that the
+ * page holds eyes or quills, so that the line that hides and shows them stands.
  */
-export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, onPages = null, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, editVerbs = null, onRemoveNarration = null, draft = null, visit = null, adding = null }) {
-  // no rows of pages are drawn while a part is edited or something is added, so "Jump to" then holds no "Pages" line (NEW WORDS 16, row 1208)
+export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, onPages = null, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, editVerbs = null, onRemoveNarration = null, draft = null, visit = null, adding = null, own = false, marks = false }) {
+  // no rows of pages are drawn while a part is edited or a page of the town's editor stands (`own`), so "Jump to" then holds that page's
+  // sections without the line "Pages" (NEW WORDS 16, row 1208); `adding` is a page's own line in the Actions, never that a page of the editor stands
   const kit = useEditKit();
-  const bare = !!adding || !!(kit.owner && kit.openAddress);
+  const bare = own || !!(kit.owner && kit.openAddress);
   // THE FOUR READS, by the live panel's own expressions (NextActionRail.jsx).
   const phase      = useStore(s => s.phase);
   const eventCount = useStore(s => s.eventLog?.length ?? 0);
@@ -459,6 +462,11 @@ export default function DossierRail({ name, names = null, children, settlement, 
   // THE PAGE'S ADDING ACTION (TOWN SECOND 2, R1; townPages/AddMark.jsx `addingActOf`): one more line, last and a little apart, added
   // to the actions that stand (the rungs; in Edit mode its verbs), never in their place; a page's handed actions still replace all.
   if (adding) acts = [...acts, adding];
+  // THE MARKS PUT AWAY AND BROUGHT BACK (the owner's order of 2026-12-22, about 15:18 UTC): on the maker's own page that holds them, at a desk and
+  // on a phone; the eyes, the quills and the phone's signs go from the maker's own view and come back, and nothing else changes.
+  const marksHidden = useStore(s => marksHiddenOf(s.displayPrefs));
+  const setMarks = useStore(s => s.setDossierMarks);
+  if (marks && owner && kit.owner && !editMode) acts = [...acts, { id: 'marks', words: marksHidden ? MARKS_LINE.show : MARKS_LINE.hide, onAction: () => setMarks(marksHidden ? 'shown' : 'hidden') }];
   // THE QUESTION IN THE LINE'S PLACE (POP-UPS 1, unit (2)): "Regenerate the narrative?" stands where its line stood, in its words.
   if (confirmRegen) acts = acts.map((a) => (a.id === 'regenerate' || a.id === 'edit-regenerate' ? { ...a, ask: REGEN_ASK(getAiCostForModel('narrative', modelPreference), () => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }, () => setConfirmRegen(false)) } : a));
   // no narration is removed while one is being written: what arrives would stand again
@@ -533,7 +541,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   // THE DRAFT'S LEAD opens what holds its controls: the box's actions, or the row's menu.
   const moreEl = useRef(/** @type {HTMLDetailsElement | null} */ (null));
   const showBox = useCallback(() => setFolds((f) => (f.actions ? { ...f, actions: false } : f)), []);
-  const shutMenu = useCallback(() => {
+  const closeMenu = useCallback(() => {
     const d = moreEl.current;
     if (!d) return;
     const held = d.contains(document.activeElement);
@@ -586,7 +594,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     <details className="lk-dr-row__more lk-secfold" ref={moreEl}>
       <summary className="lk-dr-row__ctl lk-secfold__summary">{ACTIONS}</summary>
       <div className="lk-dr-row__menu" role="group" aria-label={ACTIONS}>
-        {drafted ? box === false && <DraftActions draft={draft} reveal={showMenu} /> : <Verbs acts={acts} place="row" asks={box === false} onPressed={shutMenu} />}
+        {drafted ? box === false && <DraftActions draft={draft} reveal={showMenu} /> : <Verbs acts={acts} place="row" asks={box === false} onPressed={closeMenu} />}
       </div>
     </details>
   ) : null;
@@ -594,7 +602,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   return (
     <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} ref={frameEl}>
       <HandRailActs.Provider value={setHanded}>
-      <SectionList name={name} names={names} rail={rail} more={more} onPages={onPages} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier={!bare} place={draft ? 'draft' : save ? 'saved' : 'visit'}>{children}</SectionList>
+      <SectionList name={name} names={names} rail={rail} more={more} onPages={onPages} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier pages={!bare} place={draft ? 'draft' : save ? 'saved' : 'visit'}>{children}</SectionList>
       </HandRailActs.Provider>
     </div>
   );

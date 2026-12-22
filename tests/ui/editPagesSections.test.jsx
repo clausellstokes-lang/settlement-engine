@@ -34,6 +34,20 @@ const parts = (page) => {
 };
 
 describe('the bookmark on an edit or an adding page', () => {
+  test('a page with an action of its own keeps its list and "Pages"; a page of the editor and a quill\'s page list their parts alone', () => {
+    const links = (kit, props) => {
+      const { container } = render(<EditKitContext.Provider value={{ ...INERT_KIT, owner: true, editing: true, settlement: TOWN, ...kit }}>
+        <DossierRail name="Institutions" settlement={TOWN} {...props}><div className="lk-page"><section id="crafts" data-lk-mark="Crafts"><h3>Crafts</h3></section><section id="defence" data-lk-mark="Defence"><h3>Defence</h3></section></div></DossierRail></EditKitContext.Provider>);
+      const words = [...container.querySelectorAll('.lk-dr .lk-sl-list a')].map((a) => a.textContent);
+      cleanup();
+      return words;
+    };
+    const adding = { id: 'town-add-institution', words: 'Change institutions', onAction: () => {}, apart: true, townAdd: 'institution' };
+    expect(links({}, { adding })).toEqual(['Pages', 'Crafts', 'Defence']);
+    expect(links({}, { own: true })).toEqual(['Crafts', 'Defence']);
+    expect(links({ openAddress: 'card:event:e1' }, { adding })).toEqual(['Crafts', 'Defence']);
+  });
+
   test('the powers, the rumours, and a list in one run', () => {
     const at = (kind) => <TownAddingPage kind={kind} saveId="s1" onClose={() => {}} />;
     expect(parts(at('powers'))).toEqual(['Who rules', 'Government', 'Names']); cleanup();

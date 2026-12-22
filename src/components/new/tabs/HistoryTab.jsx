@@ -99,16 +99,16 @@ function TensionVoice({ id }) {
  * The tension's plot hooks live on the Plot Hooks tab (X-2).
  */
 export function TensionRow({t, settlement}) {
+  const stands = useFieldStands();
   if (isNameOnlyCard('tension', t)) return <NameOnlyCard kind="tension" card={t} className="lk-history-tension" />;
   const v = tensionOf(t, settlement);
   // the tension's part is its eye's address; a tension kept as a bare sentence has none, so it takes no mark (K4b)
   const address = cardPartAddress('tension', t);
   const desc = address && typeof t?.description === 'string' ? ['description'] : null;
   return (
-    <Entry className="lk-history-tension" name={v.label}
+    <Entry className="lk-history-tension" name={address ? <>{v.label}<PartMarks address={address} label={v.label} eye quill={!!desc} /></> : v.label}
       particulars={v.sevOne && <span className="lk-history-scale">{v.sevOne}</span>}>
-      <p>{desc ? <FieldWords part={address} field={desc}><HistoryMentions text={v.text}/></FieldWords> : <HistoryMentions text={v.text}/>}
-        {address && <PartMarks address={address} label={v.label} eye quill={!!desc} />}</p>
+      {(!desc || stands(address, desc)) && <p>{desc ? <FieldWords part={address} field={desc}><HistoryMentions text={v.text}/></FieldWords> : <HistoryMentions text={v.text}/>}</p>}
       {/* THE CARD'S ONE QUOTE (S-G1; ruling 4: the History card, never the Overview's row) */}
       {typeof t==='object'&&<TensionVoice id={tensionCardId(t)} />}
       {t.factions?.length>0&&<p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Sides')}</span> {orderByName(t.factions,(f)=>f).map((f,j)=><React.Fragment key={j}>{j>0&&' · '}<HistoryMentions text={f} structural/></React.Fragment>)}</p>}
@@ -135,16 +135,14 @@ export function HistoryEventCard({evt, h}) {
   const lead = (
     <>
       <p className="lk-entry__lead">
-        <span className="lk-entry__name">{named ? <FieldWords part={address} field={named}>{v.name}</FieldWords> : v.name}</span>
+        <span className="lk-entry__name">{named ? <FieldWords part={address} field={named}>{v.name}</FieldWords> : v.name}{address && <PartMarks address={address} label={v.name || 'event'} eye quill />}</span>
         {v.typeLabel && <> <ClerksWord>{v.typeLabel}</ClerksWord></>}
         {v.sev && <span className="lk-entry__parts"><span className="lk-history-scale">{v.sev}</span></span>}
       </p>
-      {/* A PART'S MARKS NEVER LEAVE WITH ITS WORDS (K4b): where the description's words are all deleted, its line stands
-          for the marks alone (an edit there always draws its gold quill out of Edit mode, so the line is never empty). */}
-      <div className="lk-entry__desc"><p>{descStands && (desc
+      {/* A PART'S MARKS NEVER LEAVE WITH ITS WORDS (K4b): they stand on the title's line, as every card's, level with the first row of its text. */}
+      {descStands && <div className="lk-entry__desc"><p>{desc
         ? <FieldWords part={address} field={desc}><HistoryMentions text={v.sentence} selfId={evtId}/></FieldWords>
-        : <HistoryMentions text={v.sentence} selfId={evtId}/>)}
-        {address && <PartMarks address={address} label={v.name || 'event'} eye quill />}</p></div>
+        : <HistoryMentions text={v.sentence} selfId={evtId}/>}</p></div>}
     </>
   );
   return (

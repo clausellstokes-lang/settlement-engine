@@ -7,7 +7,8 @@ import { createContext, useContext } from 'react';
  * So a shared page, the players' page and "Preview as reader" can show none, whatever tab they draw.
  *
  *   owner        the signed-in maker of the saved row is looking at it (the provider is mounted only there)
- *   editing      Edit mode is on (the bookmark's "Edit" line); leaving the page leaves it
+ *   editing      Edit mode is on (always, for the maker at a desk); off, no part can be changed from the page
+ *   marksHidden  the maker has put the marks away on this device (the bookmark's "Hide marks"): no eye, no quill and no sign is drawn
  *   isHidden     (address) => whether that part's eye is closed, read where hides are kept (the row's overrides)
  *   hasPart      (address) => whether the saved record holds exactly one part by that address (domain/editKit/partFields.js)
  *   editOf       (part, field) => the maker's edit of that field of that part, or null
@@ -30,6 +31,7 @@ import { createContext, useContext } from 'react';
 export const INERT_KIT = Object.freeze({
   owner: false,
   editing: false,
+  marksHidden: false,
   isHidden: () => false,
   hasPart: () => false,
   editOf: () => null,

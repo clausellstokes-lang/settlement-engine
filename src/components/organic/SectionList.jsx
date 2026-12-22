@@ -219,9 +219,9 @@ const headOf = (page, id) => [...page.querySelectorAll('[id]')].find((el) => el.
  * The list and the row round a tab's page. In the rail (organic/DossierRail.jsx, its only user) it is handed two more: `rail`,
  * which draws the margin round the list (handed the list, or null where none stands), and `more`, the row's control at its
  * right, whose presence makes the rail and the row stand though no list does (R9).
- * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, tail?: { href: string, words: string }|null, after?: React.ReactNode, few?: boolean, dossier?: boolean, place?: string|null, children: React.ReactNode }} props
+ * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, tail?: { href: string, words: string }|null, after?: React.ReactNode, few?: boolean, dossier?: boolean, pages?: boolean, place?: string|null, children: React.ReactNode }} props
  */
-export default function SectionList({ name, names = null, rail = null, more = null, tail = null, after = null, few = false, dossier = false, place = null, onPages = null, children }) {
+export default function SectionList({ name, names = null, rail = null, more = null, tail = null, after = null, few = false, dossier = false, pages = true, place = null, onPages = null, children }) {
   const rootRef = useRef(null);
   const pageRef = useRef(null);
   const [entries, setEntries] = useState([]);
@@ -234,7 +234,9 @@ export default function SectionList({ name, names = null, rail = null, more = nu
   // `few` (GALLERY VISITOR 1, unit (53)): a Community tab's page lists its one or two parts (the host's word; no other page hands it)
   // `dossier` (EDIT TABS 3, unit J5): a dossier page lists whatever parts it prints, however few (R9 on a dossier page)
   // J6: on a dossier page the list stands always, "Pages" alone where the page draws no other part
-  const listed = dossier || entries.length >= (few ? 1 : LIST_MIN);
+  // `pages` false (row 1208): a page with no rows of pages above it, a part's editing page or a page of the town's editor, lists its own
+  // sections alone, without the line "Pages"; the owner's words of 2026-12-22: "don't forget to include the section links In the bookmark for the edit and adding pages"
+  const listed = dossier ? pages || entries.length > 0 : entries.length >= (few ? 1 : LIST_MIN);
   const stands = listed || !!more;
   const ids = entries.map((e) => e.id);
   const idsRef = useRef(ids);
@@ -388,7 +390,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
   const list = listed ? (
     <nav className="lk-sl-list" aria-label={name}>
       <ol className="lk-sl-list__entries">
-        <li className="lk-sl-list__top"><a href={TOP_HREF} onClick={onTop}>{TOP_LABEL}</a></li>
+        {pages && <li className="lk-sl-list__top"><a href={TOP_HREF} onClick={onTop}>{TOP_LABEL}</a></li>}
         {entries.map((h, i) => (
           <li key={h.id}><a href={`#${h.id}`} aria-current={i === at ? 'location' : undefined} onClick={() => onEntry(h.id)}>{h.words}</a></li>
         ))}
@@ -407,7 +409,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
                 <span className="lk-sl-jump__label">{JUMP_LABEL}</span>
                 <span className="lk-sl-jump__field">
                   <select id={selectId} className="lk-sl-select" value={entries.length ? `#${entries[at].id}` : TOP_HREF} onChange={onChoose}>
-                    <option value={TOP_HREF}>{TOP_LABEL}</option>
+                    {pages && <option value={TOP_HREF}>{TOP_LABEL}</option>}
                     {entries.map((h) => <option key={h.id} value={`#${h.id}`}>{h.words}</option>)}
                     {tail && <option value={tail.href}>{tail.words}</option>}
                   </select>
