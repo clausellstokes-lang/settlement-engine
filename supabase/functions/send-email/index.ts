@@ -145,7 +145,7 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
     text: [
       "Hello {displayName},",
       "",
-      "Your account is back on the free plan, which keeps three saved",
+      "Your account is back on Wanderer, the free plan, which keeps three saved",
       "settlements; the others can be read but not changed. They will be",
       "deleted after {retentionUntil}.",
       "",
