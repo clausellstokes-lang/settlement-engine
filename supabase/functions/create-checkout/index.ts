@@ -576,10 +576,10 @@ export async function handleCreateCheckout(
           // one user it cannot leak to). mode_mismatch consumed NO redemption —
           // the code stays usable on the correct purchase type.
           redeemNotice = reservation?.reason === 'already_used'
-            ? 'That code has already been redeemed on this account, so this purchase continues at the regular price.'
+            ? 'This account has used that code.'
             : reservation?.reason === 'mode_mismatch'
               ? 'That code does not apply to this type of purchase, so this purchase continues at the regular price.'
-              : 'That code could not be applied, so this purchase continues at the regular price.';
+              : 'That code is not valid. Check it and try again.';
         } else {
           redemptionId = reservation.redemption_id as string;
           if (reservation.kind === 'free_month' && typeof reservation.stripe_coupon_id === 'string' && reservation.stripe_coupon_id) {

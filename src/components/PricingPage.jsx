@@ -318,9 +318,12 @@ export default function PricingPage({ onNavigate }) {
               the first screen). */}
           {isConfigured && (
             <div className="pr-riders pr-after">
-              <div className="sg-field">
-                <RedeemCodeField code={redeemCode} onChange={handleRedeemChange} idPrefix="pricing" />
-              </div>
+              {/* A code is used at a checkout and nowhere else, so its field opens with the purchases (row 748). */}
+              {purchasesAreOpen && (
+                <div className="sg-field">
+                  <RedeemCodeField code={redeemCode} onChange={handleRedeemChange} signedIn={signedIn} idPrefix="pricing" />
+                </div>
+              )}
               {redeemNotice && <p role="status" className="pr-terms">{redeemNotice}</p>}
               <div className="sg-field pr-after">
                 <ReferralIntentField referral={referral} idPrefix="pricing" />

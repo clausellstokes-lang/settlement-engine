@@ -1052,13 +1052,16 @@ export const en = Object.freeze({
     valueLabel:        'Most popular',
     perCreditTemplate: '{price}/credit',
     failureMessage:    'Checkout could not start. Try again.',
-    // Redeem-code disclosure (107). The code is advisory input; create-checkout
-    // re-validates and reserves it, and a code that does not fit comes back as
-    // a non-fatal notice while the purchase proceeds at the regular price.
+    // Redeem-code disclosure (107). The code is checked as it is entered (the
+    // read-only validator Account asks); create-checkout re-validates and
+    // reserves it, and the purchase proceeds either way.
     haveCode:          'Add a code',
     codeLabel:         'Redeem code',
     codePlaceholder:   'SFC-XXXXXXXXXXXX',
-    codeAttached:      'Checkout applies the code. If it does not apply, checkout charges the regular price.',
+    codeFreeMonth:     'Code accepted. It pays for a month of Cartographer.',
+    codeCredits:       'Code accepted. Its credits are added once you pay.',
+    codeUsed:          'This account has used that code.',
+    codeInvalid:       'That code is not valid. Check it and try again.',
     // Referral intent field (107). A rejection is a note, never a blocker.
     referredByLabel:       'Referred by someone? Their account ID',
     referredByPlaceholder: 'SF-XXXXXXX',

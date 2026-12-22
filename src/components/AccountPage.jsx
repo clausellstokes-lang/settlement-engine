@@ -54,6 +54,7 @@ import AccountBookmarksSideSection from './account/AccountBookmarksSideSection.j
 import AccountAiKeysSection from './account/AccountAiKeysSection.jsx';
 import AccountMessagesSection from './account/AccountMessagesSection.jsx';
 import { useOperatorMessages } from './account/OperatorMessagesProvider.jsx';
+import { purchasesOpen } from '../lib/launchGate.js';
 
 /**
  * The rows THE DELETE'S EDGE SCRUB moved, by OBJECT IDENTITY against the snapshot this act
@@ -468,7 +469,8 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
           <AccountSeatTransferPanel auth={auth} />
           <div>
             <ReferralCard auth={auth} />
-            <RedeemBlock onNavigatePricing={() => navigate('pricing')} />
+            {/* A code is used at a checkout and nowhere else: its field opens with the purchases (sheet 7, row 748). */}
+            {purchasesOpen() && <RedeemBlock onNavigatePricing={() => navigate('pricing')} />}
           </div>
         </div>
       )}

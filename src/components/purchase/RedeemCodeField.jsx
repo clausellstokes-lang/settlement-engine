@@ -2,33 +2,59 @@
  * RedeemCodeField.jsx — the inline "Have a code?" disclosure on the purchase
  * surfaces (PurchaseModal, PricingPage).
  *
- * Deliberately dumb: no client-side validation. The code is advisory input the
- * PARENT passes into `startCheckout(product, { redeemCode })`; create-checkout
- * re-validates and reserves it server-side, and a code that does not apply
- * comes back as a non-fatal `redeemNotice` while checkout proceeds at the
- * regular price. The Account page's redeem block (which DOES pre-validate via
- * RPC) feeds this field through the pending-code handoff.
+ * The code is checked once the typing rests, by the same read-only RPC the
+ * Account page's redeem block asks (lib/referralRedeem.js validateRedeemCode), and
+ * its answer stands under the field. The check is a courtesy: the PARENT passes the
+ * code into `startCheckout(product, { redeemCode })`, and create-checkout
+ * re-validates and reserves it. A signed-out reader's code is not checked: a code
+ * belongs to an account, and the purchase asks for the sign-in first.
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { t } from '../../copy/index.js';
+import { validateRedeemCode } from '../../lib/referralRedeem.js';
 import Button from '../primitives/Button.jsx';
 import { INK, BODY, SECOND, BORDER, sans, SP, FS } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
+/** How long the typing rests before the code is asked about. */
+const CHECK_AFTER_MS = 500;
+
+/** The line for one answer of the validator, or null where it could not be asked. */
+function lineFor(answer) {
+  if (answer.valid) return t(answer.kind === 'credits' ? 'purchase.codeCredits' : 'purchase.codeFreeMonth');
+  if (answer.reason === 'already_used') return t('purchase.codeUsed');
+  return answer.reason === 'invalid_code' ? t('purchase.codeInvalid') : null;
+}
+
 /**
  * @param {object} props
  * @param {string} props.code — controlled value, owned by the parent.
  * @param {(code: string) => void} props.onChange
+ * @param {boolean} [props.signedIn] — a signed-out reader's code is not checked.
  * @param {string} [props.idPrefix]
  */
-export default function RedeemCodeField({ code, onChange, idPrefix = 'purchase' }) {
+export default function RedeemCodeField({ code, onChange, signedIn = false, idPrefix = 'purchase' }) {
   // Opens pre-expanded when a code arrived via the Account-page handoff, so
   // the rider is visible rather than silently attached.
   const mobile = useIsMobile();
   const [open, setOpen] = useState(Boolean(code));
   const inputId = `${idPrefix}-redeem-code`;
+  // The last answer and the code it is about: a line never stands under another code.
+  const [checked, setChecked] = useState({ code: '', line: null });
+  const typed = code.trim();
+  useEffect(() => {
+    if (!typed || !signedIn) return undefined;
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      let line;
+      try { line = lineFor(await validateRedeemCode(typed)); } catch { line = t('account.redeemCheckFailed'); }
+      if (!cancelled) setChecked({ code: typed, line });
+    }, CHECK_AFTER_MS);
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [typed, signedIn]);
+  const line = signedIn && checked.code === typed ? checked.line : null;
 
   if (!open) {
     return (
@@ -73,9 +99,9 @@ export default function RedeemCodeField({ code, onChange, idPrefix = 'purchase' 
           }}
         />
       </label>
-      {Boolean(code.trim()) && (
+      {Boolean(typed) && line && (
         <div role="status" style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5, fontFamily: sans }}>
-          {t('purchase.codeAttached')}
+          {line}
         </div>
       )}
     </div>

@@ -90,6 +90,14 @@ describe('Pricing, with the switch off', () => {
     expect(document.querySelector('[data-skin="launch"]')).toBeNull();
   });
 
+  // Sheet 7, row 748: a code is used at a checkout alone, and there is none yet; the question on a referral stays.
+  test('the field for a code is not drawn before purchases open', () => {
+    render(<PricingPage onNavigate={() => {}} />);
+    expect(document.querySelector('.pr-riders'), 'the riders are drawn').toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Add a code' })).toBeNull();
+    expect(screen.queryByLabelText('Redeem code')).toBeNull();
+  });
+
   test('row 12: the packs table keeps each pack, its price and its per-credit price, with no buy cell and no buy head', () => {
     const { container } = render(<PricingPage onNavigate={() => {}} />);
     const table = container.querySelector('table.pr-packs');
