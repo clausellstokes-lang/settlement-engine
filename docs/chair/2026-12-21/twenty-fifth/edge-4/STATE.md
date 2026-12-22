@@ -9,17 +9,21 @@ Every commit below is HELD for READER 1.
 - A, `log-client-error`: 8dacc0d7a3. A page's error report is counted as the other doors count.
   `countedAddress` and `readBodyWithin` moved letter for letter from `engine-generate/index.ts` to
   `_shared/rateLimit.ts`; `engine-generate` imports them.
-- B, `auth-recovery`: the commit after it. Its counts. `tests/security/authRecoveryCounts.pglite.test.js` is new.
+- B, `auth-recovery`: 60f2d0152a. Its counts. `tests/security/authRecoveryCounts.pglite.test.js` is new.
+- C, `engine-generate`: the commit after it. A posted town is measured before it is read: 60 entries for the five named
+  lists, 250 for another list of words, 500 for a list of rows. `tests/security/enginePostedLists.test.js` is new.
+  The longest lists found in towns forged with everything on: 47, 248 and 463.
 
 ## NOT BUILT YET
 
-- C `engine-generate`; D `send-email`; E `ingest-events`; F `unsubscribe`, `health`.
+- D `send-email`; E `ingest-events`; F `unsubscribe`, `health`.
 
 ## RED AND WHY
 
-- `tests/build/engineServiceCore.test.js`: red on the base; the committed edge bundle is older than the engine's
-  source. No bundle is rebuilt on a lane.
+- `tests/build/engineServiceCore.test.js` and four cases of `tests/build/engineServiceStoreParity.test.js`: red on the
+  base; the committed edge bundle is older than the engine's source. No bundle is rebuilt on a lane.
 - `supabase/functions/send-email/index.test.ts`: three cases red on the base; they pin two mails' older words.
+- `tests/ui/forgotPasswordFlow.test.jsx`: five cases red on the base; no file of this lane is in it.
 
 ## NOT FOUND
 

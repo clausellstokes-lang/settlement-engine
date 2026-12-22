@@ -55,7 +55,8 @@
  * THE SPINE (the order is the contract):
  *   CORS preflight → method gate (POST) → bot guard (403) → body cap (413: a declared length
  *   past it before any read; any other body read only up to it) + parse (413/400)
- *   → shape (400) → a metered body's rest without its record and toggle bags (413 over 32 KB) → version pin (409 `engine_version_retired`, carrying the served
+ *   → shape (400) → a metered body's rest without its record and toggle bags (413 over 32 KB) → the
+ *   length of every list a metered body carries (413) → version pin (409 `engine_version_retired`, carrying the served
  *   version) → OPTIONAL identity (a Bearer JWT that resolves to a user; anything else is
  *   anonymous) → for a signed-in caller: single-session gate (401) and account_is_active
  *   (403; the design's spine, docs/DESIGN_ENGINE_SERVICE.md "The contract") → staff read →
@@ -186,6 +187,14 @@ const RECORD_BAGS: Readonly<Record<string, ReadonlyArray<string>>> = Object.free
   derive: Object.freeze(['pins']),
   regenSection: Object.freeze(['settlement', 'locks']),
 });
+/**
+ * A POSTED TOWN IS MEASURED BEFORE IT IS READ: the most entries a list of a metered body may hold.
+ * The named lists hold `named`, any other list of words `words`, a list with a row in it `rows`.
+ */
+const NAMED_LISTS: ReadonlyArray<string> = Object.freeze([
+  'critical', 'primaryImports', 'primaryExports', 'tradeDependencies', 'stressTypes',
+]);
+const MAX_LIST_ENTRIES = Object.freeze({ named: 60, words: 250, rows: 500 });
 const REGEN_SECTIONS: ReadonlyArray<string> = Object.freeze(['npcs', 'history']);
 const MAX_SEED_CHARS = 256;
 
@@ -339,6 +348,28 @@ function isPlainObject(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
 
+/**
+ * The limit the first over-long list of `body` is past, or null when every list holds. A list
+ * inside a named list is held as the named list is. The walk keeps its own stack, so a body of
+ * any depth is measured.
+ */
+function overlongList(body: unknown): number | null {
+  const stack: Array<{ value: unknown; named: boolean }> = [{ value: body, named: false }];
+  for (let at = stack.pop(); at; at = stack.pop()) {
+    const { value, named } = at;
+    if (Array.isArray(value)) {
+      const isRow = (v: unknown) => typeof v === 'object' && v !== null;
+      const max = named ? MAX_LIST_ENTRIES.named
+        : value.some(isRow) ? MAX_LIST_ENTRIES.rows : MAX_LIST_ENTRIES.words;
+      if (value.length > max) return max;
+      for (const v of value) if (isRow(v)) stack.push({ value: v, named });
+    } else if (isPlainObject(value)) {
+      for (const [k, v] of Object.entries(value)) stack.push({ value: v, named: NAMED_LISTS.includes(k) });
+    }
+  }
+  return null;
+}
+
 export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promise<Response> {
   const startedAt = Date.now();
   const cors = getCorsHeaders(req);
@@ -392,6 +423,8 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
     if (restBytes > MAX_GENERATE_REST_BYTES) {
       return json({ error: 'payload_too_large', maxBytes: MAX_GENERATE_REST_BYTES }, 413, cors);
     }
+    const maxEntries = overlongList(body);
+    if (maxEntries !== null) return json({ error: 'payload_too_large', maxEntries }, 413, cors);
   }
   if (op === 'regenSection') {
     if (typeof section !== 'string' || !REGEN_SECTIONS.includes(section)) {
