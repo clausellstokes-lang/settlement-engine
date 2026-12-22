@@ -238,7 +238,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
   // over "We couldn’t verify this dossier". Each state's own heading is its title.
   const stateTitle = {
     failed: 'This purchase could not be confirmed',
-    retryable: 'The payment is not confirmed yet',
+    retryable: 'Your purchase is not confirmed yet',
     checking: 'Confirming your purchase…',
     verified: 'The dossier is ready',
   }[verification.status];
@@ -273,7 +273,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           margin: `${SP.sm}px auto 0`, maxWidth: 420,
           fontSize: FS['16'], color: BODY, lineHeight: 1.55,
         }}>
-          Send support the session ID from your payment receipt.
+          If you were charged, send your Stripe receipt through Support.
         </p>
         {/* The one main action, a link still: the grammar's gold blot (`.sg-btn--main`, as the Founders' letter draws
             its link), in the main button's gold on the paper (`--oc-btn-blotgold`, unit (18)). */}
@@ -304,7 +304,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
       <Sheet>
         <AlertCircle size={32} color={GOLD} />
         <h1 style={{ margin: `${SP.md}px 0 0` }}>
-          The payment is not confirmed yet
+          Your purchase is not confirmed yet
         </h1>
         <div style={{ marginTop: SP.lg }}>
         <Button variant="primary" size="lg" icon={<RefreshCw size={16} />} onClick={retryVerify}>
