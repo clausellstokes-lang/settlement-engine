@@ -8,7 +8,7 @@
  * while shown), named as the card eyes are; nothing else is drawn for hiding. A rumour that cannot be lifted carries none.
  */
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, render, screen, waitFor, fireEvent } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, fireEvent, within } from '@testing-library/react';
 
 /** @type {any[]} */ const sent = [];
 const H = vi.hoisted(() => ({ phone: false }));
@@ -51,6 +51,8 @@ function mount(liftedIds, editing = true) {
   return render(<EditKitContext.Provider value={{ ...INERT_KIT, owner: true, editing }}><RumorsTab settlement={town} saveId="zq-row" /></EditKitContext.Provider>);
 }
 
+/** RE-AIMED (row 695): a rumour's eye is named by its act alone, so it is found in the entry its rumour stands in. @param {string} telling @param {string} name */
+const eyeBeside = async (telling, name) => within(/** @type {HTMLElement} */ ((await screen.findByText(telling)).closest('[data-testid="town-rumor"]'))).findByRole('button', { name });
 describe('O2: the eye beside each rumour', () => {
   test('in Edit at a desk\'s width: no hiding section; one eye outline in each liftable rumour, none in the others; nothing else', async () => {
     const liftable = words.filter((w) => rumorLiftable(town, w.id));
@@ -68,7 +70,7 @@ describe('O2: the eye beside each rumour', () => {
       if (!rumorLiftable(town, w.id)) { expect(eyes).toHaveLength(0); return; }
       expect(eyes).toHaveLength(1);
       const shown = w.id === liftable[0].id;
-      expect(eyes[0].getAttribute('aria-label')).toBe(`${shown ? 'Hide' : 'Show'} ${w.telling}`);
+      expect(eyes[0].getAttribute('aria-label')).toBe(shown ? 'Hide this rumour' : 'Show this rumour');
       expect(eyes[0].classList.contains('ek-mark--closed')).toBe(!shown);
       expect(eyes[0].querySelector('svg')).toBeTruthy();
     });
@@ -76,7 +78,7 @@ describe('O2: the eye beside each rumour', () => {
   test('an eye\'s press lifts the rumour by the lift\'s one press: the overrides alone are written', async () => {
     const liftable = words.filter((w) => rumorLiftable(town, w.id));
     mount([]);
-    fireEvent.click(await screen.findByRole('button', { name: `Show ${liftable[0].telling}` }));
+    fireEvent.click(await eyeBeside(liftable[0].telling, 'Show this rumour'));
     await waitFor(() => expect(sent.filter((x) => x.write === 'settlements').length).toBe(1));
     expect(sent[0].keys.filter((/** @type {string} */ k) => k !== 'gallery_updated_at')).toEqual(['gallery_member_overrides']);
   });

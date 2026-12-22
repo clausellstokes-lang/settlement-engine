@@ -55,7 +55,7 @@ export const RUMOR_LINES = deepFreeze({
   "true.crime.killing": [
     { id: "RUM.true.crime.killing.1", text: "There are people here you do not cross; at {where} nobody says their names.", marks: ["dm-only"] },
     { id: "RUM.true.crime.killing.2", text: "Some quarrels here end very quietly, and nobody at {where} asks after them.", marks: ["dm-only"] },
-    { id: "RUM.true.crime.killing.3", text: "There is work done here that nobody admits to hiring; they lower their voices at {where}.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.killing.3", text: "There is work done here that nobody admits to paying for; they lower their voices at {where}.", marks: ["dm-only"] },
     { id: "RUM.true.crime.killing.4", text: "Some debts here are settled in ways nobody at {where} talks about.", marks: ["dm-only"] },
     { id: "RUM.true.crime.killing.5", text: "Folk at {where} say someone in town can be paid to make a problem go away.", marks: ["dm-only"] },
   ],
@@ -308,10 +308,10 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.so.half.secret.1", text: "{person} holds the secret, not {wrong}." },
   ],
   "so.true.crime": [
-    { id: "RUM.so.true.crime.1", text: "The town holds {house}.", marks: ["dm-only"] },
+    { id: "RUM.so.true.crime.1", text: "It is {house}.", marks: ["dm-only"] },
   ],
   "so.half.crime": [
-    { id: "RUM.so.half.crime.1", text: "The town holds {house}; nothing ties {wrongHouse} to the crime.", marks: ["dm-only"] },
+    { id: "RUM.so.half.crime.1", text: "It is {house}; nothing ties {wrongHouse} to the crime.", marks: ["dm-only"] },
   ],
   "so.true.trouble": [
     { id: "RUM.so.true.trouble.1", text: "{trouble} profits {power}." },
@@ -341,10 +341,10 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.so.true.bond.1", text: "{person} and {other} are a pair." },
   ],
   "so.true.want": [
-    { id: "RUM.so.true.want.1", text: "The town wants {good}." },
+    { id: "RUM.so.true.want.1", text: "The powers here want {good}." },
   ],
   "so.false.something": [
-    { id: "RUM.so.false.something.1", text: "Not this. What {target} does keep is on their card." },
+    { id: "RUM.so.false.something.1", text: "What {target} has to hide is on their card." },
   ],
   "so.false.nothing": [
     { id: "RUM.so.false.nothing.1", text: "Nothing stands against {target}." },

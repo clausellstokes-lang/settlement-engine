@@ -9,7 +9,7 @@
  * the same overrides. A refused read refuses the write.
  */
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, render, fireEvent, screen, waitFor, renderHook, act } from '@testing-library/react';
+import { cleanup, render, fireEvent, screen, waitFor, renderHook, act, within } from '@testing-library/react';
 
 /** @type {any[]} */ const sent = [];
 const H = vi.hoisted(() => ({ row: /** @type {any} */ (null), failRead: false }));
@@ -78,11 +78,13 @@ function mountTab(pageCopy) {
   return render(<EditKitContext.Provider value={{ ...INERT_KIT, owner: true, editing: true }}><RumorsTab settlement={town} saveId="zq-row" /></EditKitContext.Provider>);
 }
 
+/** RE-AIMED (row 695): a rumour's eye is named by its act alone, so it is found in the entry its rumour stands in. @param {string} telling @param {string} name */
+const eyeBeside = async (telling, name) => within(/** @type {HTMLElement} */ ((await screen.findByText(telling)).closest('[data-testid="town-rumor"]'))).findByRole('button', { name });
 describe('the Rumours tab\'s eye in Edit', () => {
   test('a lift keeps a hide the row holds that this page did not know', async () => {
     H.row = writeShareVeil({}, [{ address: SECRET, hidden: true }]);
     mountTab(writeShareVeil({}, []));
-    fireEvent.click(await screen.findByRole('button', { name: `Show ${rows[0].telling}` }));
+    fireEvent.click(await eyeBeside(rows[0].telling, 'Show this rumour'));
     await waitFor(() => expect(overridesWritten().length).toBe(1));
     expect(hidden(overridesWritten()[0], SECRET)).toBe(true);
     expect([...liftedRumorIdsOf(overridesWritten()[0])]).toEqual([rows[0].id]);
@@ -90,7 +92,7 @@ describe('the Rumours tab\'s eye in Edit', () => {
   test('a take-back does not lift again a rumour the row no longer lifts; the stamp is composed from the same overrides', async () => {
     H.row = lift([rows[0].id]);
     mountTab(lift([rows[0].id, rows[1].id]));
-    fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
+    fireEvent.click(await eyeBeside(rows[0].telling, 'Hide this rumour'));
     await waitFor(() => expect(sent.some((x) => x.rpc === 'update_shared_page')).toBe(true), { timeout: 60_000 });
     expect(liftedRumorIdsOf(overridesWritten()[0]).size).toBe(0);
     const save = sent.find((x) => x.write === 'settlements' && x.keys.includes('data'));
@@ -99,7 +101,7 @@ describe('the Rumours tab\'s eye in Edit', () => {
   test('the row\'s read refused: nothing is written, the error line shows', async () => {
     H.failRead = true;
     mountTab(writeShareVeil({}, []));
-    fireEvent.click(await screen.findByRole('button', { name: `Show ${rows[0].telling}` }));
+    fireEvent.click(await eyeBeside(rows[0].telling, 'Show this rumour'));
     expect(await screen.findByRole('alert')).toBeTruthy();
     expect(sent.filter((x) => x.write === 'settlements')).toEqual([]);
   });

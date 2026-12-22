@@ -26,7 +26,7 @@ true.crime.secrets	Folk at {where} say there is a trade in other folk's business
 true.crime.secrets	Mind what you say near {where}; somebody is collecting it.	dm-only
 true.crime.killing	There are people here you do not cross; at {where} nobody says their names.	dm-only
 true.crime.killing	Some quarrels here end very quietly, and nobody at {where} asks after them.	dm-only
-true.crime.killing	There is work done here that nobody admits to hiring; they lower their voices at {where}.	dm-only
+true.crime.killing	There is work done here that nobody admits to paying for; they lower their voices at {where}.	dm-only
 true.crime.killing	Some debts here are settled in ways nobody at {where} talks about.	dm-only
 true.crime.killing	Folk at {where} say someone in town can be paid to make a problem go away.	dm-only
 true.crime.extortion	The shopkeepers near {where} pay somebody every week, and it is not the tax.	dm-only
@@ -179,8 +179,8 @@ card.power	Power
 card.trade	Economics
 so.true.secret	{person} holds a secret.
 so.half.secret	{person} holds the secret, not {wrong}.
-so.true.crime	The town holds {house}.	dm-only
-so.half.crime	The town holds {house}; nothing ties {wrongHouse} to the crime.	dm-only
+so.true.crime	It is {house}.	dm-only
+so.half.crime	It is {house}; nothing ties {wrongHouse} to the crime.	dm-only
 so.true.trouble	{trouble} profits {power}.
 so.half.trouble	{trouble} profits {rightPower} and costs {power}.
 so.true.cold-tie	{person} and {other} are at odds.
@@ -190,8 +190,8 @@ so.half.cold-power	The bad blood is between {power} and {rightPower}, not {other
 so.true.debt	{person} owes {other}.
 so.half.debt	It runs the other way: {other} owes {person}.
 so.true.bond	{person} and {other} are a pair.
-so.true.want	The town wants {good}.
-so.false.something	Not this. What {target} does keep is on their card.
+so.true.want	The powers here want {good}.
+so.false.something	What {target} has to hide is on their card.
 so.false.nothing	Nothing stands against {target}.
 so.false.debt	{target} owes nobody.
 so.false.cold-tie	{target} and {other} are not at odds.

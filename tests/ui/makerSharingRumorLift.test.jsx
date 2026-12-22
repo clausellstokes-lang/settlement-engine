@@ -91,6 +91,8 @@ const row = (overrides) => ({ id: 'zq-row', gallery_member_overrides: overrides,
   gallery_title: 'Zq', gallery_summary: '', gallery_description: '', gallery_image_url: null, is_public: true, public_slug: 'zq-slug', visibility: 'public', unlisted_slug: null });
 const memberOverridesSent = () => sent.filter((x) => x.write === 'settlements' && x.keys.includes('gallery_member_overrides'));
 
+/** RE-AIMED (row 695): a rumour's eye is named by its act alone, so it is found in the entry its rumour stands in. @param {string} telling @param {string} name */
+const eyeBeside = async (telling, name) => within(/** @type {HTMLElement} */ ((await screen.findByText(telling)).closest('[data-testid="town-rumor"]'))).findByRole('button', { name });
 describe('the lift on the Sharing page', () => {
   // RE-AIMED (S, the owner's words of 2026-12-21, "So remove the rumors and news section from share"; LIFT 2): was a group "Rumours & News", one row a liftable rumour; now no such group and no rumour row on the page
   test('draws no "Rumours & News" group, no rumour row and no state words', async () => {
@@ -106,7 +108,7 @@ describe('the lift on the Sharing page', () => {
   });
   test('an eye lifts a rumour: the overrides alone are written, one row shown; nothing saved, nothing pressed', async () => {
     mountTab(row(writeShareVeil({}, [])), town);
-    fireEvent.click(await screen.findByRole('button', { name: `Show ${rows[0].telling}` }));
+    fireEvent.click(await eyeBeside(rows[0].telling, 'Show this rumour'));
     await waitFor(() => expect(memberOverridesSent().length).toBe(1));
     expect(memberOverridesSent()[0].keys.filter((k) => k !== 'gallery_updated_at')).toEqual(['gallery_member_overrides']);
     expect(memberOverridesSent()[0].patch.gallery_member_overrides.$veil.deltas).toEqual([{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
@@ -116,7 +118,7 @@ describe('the lift on the Sharing page', () => {
   test('an eye takes a lifted rumour back: the save, then the overrides, then the press', async () => {
     const lifted = writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
     mountTab(row(lifted), town);
-    fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
+    fireEvent.click(await eyeBeside(rows[0].telling, 'Hide this rumour'));
     await waitFor(() => expect(sent.some((x) => x.rpc === 'update_shared_page')).toBe(true), { timeout: 60_000 });
     const order = sent.filter((x) => x.rpc === 'update_shared_page' || x.write === 'settlements').map((x) => x.rpc || (x.keys.includes('data') ? 'save' : 'overrides'));
     expect(order).toEqual(['save', 'overrides', 'update_shared_page']);
@@ -128,7 +130,7 @@ describe('the lift on the Sharing page', () => {
     held.overrides = lifted;
     const off = { ...row(lifted), is_public: false, public_slug: null, visibility: 'public', unlisted_slug: null };
     mountTab(off, town);
-    fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
+    fireEvent.click(await eyeBeside(rows[0].telling, 'Hide this rumour'));
     await waitFor(() => expect(sent.some((x) => x.write === 'settlements' && x.keys.includes('data'))).toBe(true), { timeout: 60_000 });
     const order = sent.filter((x) => x.rpc === 'update_shared_page' || x.write === 'settlements').map((x) => x.rpc || (x.keys.includes('data') ? 'save' : 'overrides'));
     expect(order).toEqual(['save', 'overrides']);
@@ -141,11 +143,11 @@ describe('the lift on the Sharing page', () => {
     held.overrides = lifted;
     held.failSave = true;
     mountTab(row(lifted), town);
-    fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
+    fireEvent.click(await eyeBeside(rows[0].telling, 'Hide this rumour'));
     expect(await screen.findByRole('alert', {}, { timeout: 60_000 })).toBeTruthy();
     expect(memberOverridesSent()).toEqual([]);
     expect(held.overrides).toBe(lifted);
-    expect(screen.getByRole('button', { name: `Hide ${rows[0].telling}` }), 'the eye reads shown').toBeTruthy();
+    expect(await eyeBeside(rows[0].telling, 'Hide this rumour'), 'the eye reads shown').toBeTruthy();
     expect(sent.some((x) => x.rpc === 'update_shared_page')).toBe(false);
   }, 90_000);
   test('L1c, the overrides write refused after a good save: the stamp is clean, the eye reads shown, the error line shows, nothing pressed', async () => {
@@ -153,12 +155,12 @@ describe('the lift on the Sharing page', () => {
     held.overrides = lifted;
     held.failOverrides = true;
     mountTab(row(lifted), town);
-    fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
+    fireEvent.click(await eyeBeside(rows[0].telling, 'Hide this rumour'));
     expect(await screen.findByRole('alert', {}, { timeout: 60_000 })).toBeTruthy();
     const saved = sent.find((x) => x.write === 'settlements' && x.keys.includes('data'));
     expect(JSON.stringify(saved.patch.data.publicProse?.blocks?.['town:rumors'] ?? null).includes(rows[0].telling), 'the stamp is clean').toBe(false);
     expect(held.overrides).toBe(lifted);
-    expect(screen.getByRole('button', { name: `Hide ${rows[0].telling}` }), 'the eye reads shown').toBeTruthy();
+    expect(await eyeBeside(rows[0].telling, 'Hide this rumour'), 'the eye reads shown').toBeTruthy();
     expect(sent.some((x) => x.rpc === 'update_shared_page')).toBe(false);
   }, 90_000);
   test('L1c, the press refused: the eye reads hidden, the page says the shared page does not show the latest changes', async () => {
@@ -166,9 +168,9 @@ describe('the lift on the Sharing page', () => {
     held.overrides = lifted;
     held.failPress = true;
     mountTab(row(lifted), town);
-    fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
+    fireEvent.click(await eyeBeside(rows[0].telling, 'Hide this rumour'));
     expect(await screen.findByText(SHARING.changes, {}, { timeout: 60_000 })).toBeTruthy();
-    expect(screen.getByRole('button', { name: `Show ${rows[0].telling}` }), 'the eye reads hidden').toBeTruthy();
+    expect(await eyeBeside(rows[0].telling, 'Show this rumour'), 'the eye reads hidden').toBeTruthy();
     expect(screen.getByRole('alert').textContent).toBe(SHARING.updateFailed);
   }, 90_000);
   // RE-AIMED (R1, the chair's ruling: R follows L1c's order, the save first): was the take-back written, then the lift written

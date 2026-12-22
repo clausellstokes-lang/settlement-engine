@@ -374,7 +374,7 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
     ['daily_life', 'Daily life', 'Wealth, diet, crime and safety: what it is like to live here.'],
     ['traditions', 'Traditions', 'Holidays, festivals and rites, from the founding on.'],
     ['history', 'History', 'Past events that explain how things stand now.'],
-    ['rumors', 'Rumours & news', 'What this settlement has heard of the wider realm.'],
+    ['rumors', 'Rumours', 'What this settlement has heard of the wider realm.'],
     ['war', 'War', null],
     ['faith', 'Faith', null],
   ]},

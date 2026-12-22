@@ -20,7 +20,7 @@ afterEach(cleanup);
 describe('the press in "Choose what\'s hidden"', () => {
   it('a row a liftable rumour, its telling over where it is heard, hidden by default', () => {
     render(<CurateMode payload={PAYLOAD} deltas={[]} onDone={() => {}} onCancel={() => {}} rumors={ROWS} />);
-    const section = screen.getByRole('region', { name: 'Rumours & News' });
+    const section = screen.getByRole('region', { name: 'Rumours' });
     for (const r of ROWS) {
       const row = /** @type {HTMLElement} */ (within(section).getByText(r.telling).parentElement);
       expect(within(row).getByText(r.heard)).toBeTruthy();

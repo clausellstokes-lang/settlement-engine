@@ -87,7 +87,6 @@ function RumorCard({ rumor, nameFor }) {
             <div>
               <strong className="lk-rumors-strong">The road it took:</strong>{' '}
               {[truth.provenance.originId, ...truth.provenance.relayIds].map(nameFor).join(' → ')}
-              {` (${truth.hopCount} ${truth.hopCount === 1 ? 'hop' : 'hops'})`}
             </div>
             <div>
               <strong className="lk-rumors-strong">Independent tellings:</strong> {truth.independentSources}
@@ -225,7 +224,7 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
         <Column
           title="Word from the wider realm"
           rumors={view.elsewhere}
-          emptyText="No word from the wider realm has arrived yet."
+          emptyText="No word from the wider realm has arrived."
           nameFor={nameFor}
         />
       </div>
@@ -247,7 +246,7 @@ function TownRumorCard({ words, eye = null }) {
       <p className="lk-rumors-detail">
         {words.heard}
       </p>
-      {eye && <RumourEye telling={words.telling} shown={eye.shown} onPress={eye.onPress} />}
+      {eye && <RumourEye shown={eye.shown} onPress={eye.onPress} />}
       <div className="lk-rumors-truth">
         <DmTruth>
           <div>{words.kind && <><strong className="lk-rumors-strong">{words.kind}.</strong> </>}{words.so}</div>
