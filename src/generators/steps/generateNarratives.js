@@ -116,6 +116,7 @@ registerStep('generateNarratives', {
     economicState,
     powerStructure,
     ctx.generationContext,
+    ctx.past ?? null, // the governments, TWO 4: the houses the past was read on before the government (absent: today's history)
   );
 
   // Legacy annotations
