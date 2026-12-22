@@ -67,6 +67,7 @@ import { clamp01 } from '../../kernel/math.js';
 import { POPULATION_RANGES, TIER_ORDER, TIER_STAMP_CUTS, PROSPERITY_TIERS, prosperityRank } from '../../data/constants.js';
 import { NAMING_DATA } from '../../data/namingData.js';
 import { joinTownHalves } from '../../data/people/townNameJoin.js';
+import { EAST_ASIAN_PEOPLES } from '../../data/people/nameFormPoolsEastAsian.js';
 import { activeSpatialDigest } from '../spatial/distanceRead.js';
 // THE STEADING PEN'S LEDGER HALF (chair ruling CR-WR10-I). The ledger reads, the
 // conveyance row-move and the ONE fold live in a dependency-free leaf so the WR-10
@@ -376,7 +377,10 @@ function namePools(culture) {
 export function drawSteadingName(culture, draw) {
   const pools = namePools(culture);
   const p = pools.settlementPrefixes[Math.min(pools.settlementPrefixes.length - 1, Math.floor(draw.random() * pools.settlementPrefixes.length))];
-  const s = pools.settlementSuffixes[Math.min(pools.settlementSuffixes.length - 1, Math.floor(draw.random() * pools.settlementSuffixes.length))];
+  // both halves of an East-Asian-inspired name come from one people's lists (NAMES WIRE 4), and no well known real place; the two draws stay
+  const people = culture === 'east_asian' ? Object.values(EAST_ASIAN_PEOPLES).find((x) => x.prefixes.includes(p)) : undefined;
+  const ends = people ? people.suffixes.filter((e) => !people.refusedTowns.includes(joinTownHalves(p, e))) : pools.settlementSuffixes;
+  const s = ends[Math.min(ends.length - 1, Math.floor(draw.random() * ends.length))];
   return joinTownHalves(p, s);
 }
 

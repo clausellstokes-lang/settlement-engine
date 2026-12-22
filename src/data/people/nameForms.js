@@ -1,7 +1,7 @@
 /**
  * data/people/nameForms.js: THE TABLE OF A PERSON'S NAME FORMS, BY CULTURE (NAME FORMS BUILD 1; the nineteenth chair's N-15
  * point 4, N-18 points 3 and 5, N-19 point 8, N-20; each culture's rows are NAME FORMS MEASURE 1's, as ruled). DATA ONLY: no
- * imports, no code. A culture's rows join here as data and no code changes for them.
+ * code, and no import but the one data leaf `familyFirst` reads (NAMES WIRE 4). A culture's rows join here as data and no code changes for them.
  *
  * THE PARTS THE TABLE DECLARES (this commit). A name is stored as ONE string (N-18 point 5 (g): nothing new is stored on a
  * card), and ONE reader reads its parts from that string alone (`nameParts.js`), by the closed set below:
@@ -25,15 +25,21 @@
  *     no declared name reads as before ("Grim of the Fjords").
  *   - `bynames`: A BYNAME THAT STANDS AFTER THE GIVEN NAME WITH NO PARTICLE, declared whole (NAMES 4; the twenty-fifth chair's
  *     ruling (ii) of 2026-12-21): "Thord skeggi". Read as a byname: never a family name, never a later mention's word.
+ *   - `familyFirst`: THE FAMILY NAME BEFORE THE GIVEN NAME (NAMES WIRE 4: the East-Asian-inspired peoples, "Li Wei"), which no
+ *     particle and no shape tells: each people's family names and given names, declared whole. A name of two words is read so
+ *     only where both stand in one people's lists, in that order; a stored name of the older order ("Masao Deng") reads as before.
  * `shared` holds what every culture reads: the veiled card's epithets (`generators/npcDisplayNames.js`), which today
  * already follow a name.
  */
+
+import { EAST_ASIAN_PEOPLES } from './nameFormPoolsEastAsian.js';
 
 /** @typedef {{ words: string, reads: 'father' | 'place' | 'byname' | 'house', plain?: boolean, after?: 'father' }} NameParticle */
 /**
  * @typedef {{ particles?: ReadonlyArray<NameParticle>, marks?: ReadonlyArray<string>, numbers?: boolean, compoundGiven?: ReadonlyArray<string>,
  *   dayNames?: { numbers: ReadonlyArray<string>, signs: ReadonlyArray<string> },
  *   leading?: ReadonlyArray<string>, kunya?: { words: ReadonlyArray<string>, names: ReadonlyArray<string> }, bynames?: ReadonlyArray<string>,
+ *   familyFirst?: ReadonlyArray<{ families: ReadonlyArray<string>, givens: ReadonlyArray<string> }>,
  *   kin?: { words: ReadonlyArray<string>, names: ReadonlyArray<string> } }} NameDeclarations
  */
 
@@ -205,6 +211,10 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
         'Harigan', "Sanchi'ud", "Suqai'ud", "Budu'ud", 'Kilungqud', 'Qirjin', 'Ildurgin', 'Qaranud', "Ja'uriyad",
         "Qongli'ud", 'Golden Kin']),
     }),
+  }),
+  // NAMES WIRE 4: the East-Asian-inspired peoples, the family name first; a later mention prints the whole name again
+  east_asian: Object.freeze({
+    familyFirst: Object.freeze(Object.values(EAST_ASIAN_PEOPLES).map((p) => Object.freeze({ families: p.families, givens: Object.freeze([...p.male, ...p.female]) }))),
   }),
   // CULTURES WIRE 1: the West-African-inspired peoples (the Hausa, the Yoruba): the father's in plain English; each people's title
   // before the name (ROWS west, Titles); the Yoruba praise names (oriki), which stand after the given name with no particle

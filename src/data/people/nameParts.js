@@ -21,6 +21,8 @@
  *      whole). Never a particle, a number, a mark or a father's name. A GIVEN NAME OF TWO WORDS IS READ WHOLE ("Máel
  *      Coluim", never "Máel": its first word alone is not that person's name; the nineteenth chair's N-138 point 4 (b)),
  *      known only by the declared given names of more words (rule 3), which the rows take from their own pools.
+ *   7. A NAME WITH THE FAMILY NAME FIRST ("Li Wei", NAMES WIRE 4), known only by the declared lists of one people (`familyFirst`):
+ *      the family name is the second part, the word after it the given name; no later word (it prints whole at every mention).
  * A name of today's shape ("Given Second") reads exactly as before.
  * @enforced-by tests/data/people/nameParts.test.js
  */
@@ -52,6 +54,7 @@ function closedSetsOf(table) {
   /** @type {Set<string>} */ const leads = new Set();
   /** @type {Map<string, string>} */ const kin = new Map();
   /** @type {Set<string>} */ const bynames = new Set();
+  /** @type {Array<{ families: Set<string>, givens: Set<string> }>} */ const familyFirst = [];
   for (const row of Object.values(table)) {
     for (const w of row.dayNames?.numbers || []) dayNumbers.add(w);
     for (const w of row.dayNames?.signs || []) daySigns.add(w);
@@ -61,6 +64,7 @@ function closedSetsOf(table) {
     for (const l of [...(row.leading || []), ...(row.kunya?.words || []).flatMap((w) => (row.kunya?.names || []).map((n) => `${w} ${n}`))]) leads.add(l);
     for (const w of row.kin?.words || []) for (const n of row.kin?.names || []) kin.set(`${w} ${n}`, w);
     for (const b of row.bynames || []) bynames.add(b);
+    for (const f of row.familyFirst || []) familyFirst.push({ families: new Set(f.families), givens: new Set(f.givens) });
   }
   const byLength = (/** @type {string} */ a, /** @type {string} */ b) => b.split(' ').length - a.split(' ').length || b.length - a.length;
   return {
@@ -72,6 +76,7 @@ function closedSetsOf(table) {
     leads: [...leads].sort(byLength),
     kin,
     bynames,
+    familyFirst,
   };
 }
 
@@ -105,10 +110,12 @@ export function readNameParts(name, table) {
       break;
     }
   }
+  // 7. the family name first, where one people's lists hold both words in that order (NAMES WIRE 4)
+  if (words.length === 2 && sets.familyFirst.some((f) => f.families.has(words[0]) && f.givens.has(words[1]))) return { ...out, given: words[1], second: words[0] };
   // 3. the given name, after a declared leading part where the name opens with one (N-141 point 4 (d))
-  const lead = sets.leads.find((l) => { const lw = l.split(' '); return words.length > lw.length && lw.every((w, i) => words[i] === w); });
+  const lead = sets.leads.find((l) => { if (!l.startsWith(words[0])) return false; const lw = l.split(' '); return words.length > lw.length && lw.every((w, i) => words[i] === w); });
   if (lead) { out.lead = lead; words = words.slice(lead.split(' ').length); }
-  const compound = sets.compounds.find((g) => { const gw = g.split(' '); return gw.length < words.length + 1 && gw.every((w, i) => words[i] === w); });
+  const compound = sets.compounds.find((g) => { if (!words.length || !g.startsWith(words[0])) return false; const gw = g.split(' '); return gw.length < words.length + 1 && gw.every((w, i) => words[i] === w); });
   // a day name is one given name: a declared number of one word or more, then a sign (NAMES 5: "Matlactli Once Calli")
   const dayNumber = [...sets.dayNumbers].map((n) => n.split(' ')).filter((nw) => words.length > nw.length && nw.every((w, i) => words[i] === w) && sets.daySigns.has(words[nw.length]))
     .sort((a, b) => b.length - a.length)[0];

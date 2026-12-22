@@ -17,6 +17,7 @@ import { fnv1a32 } from '../../kernel/proseHash.js';
 import { NAMING_DATA } from '../../data/namingData.js';
 import { readNameParts } from '../../data/people/nameParts.js';
 import { africanName, offerAfrican } from './africanName.js';
+import { familyFirstName, offerFamilyFirst } from './familyFirstName.js';
 import { joinTownHalves } from '../../data/people/townNameJoin.js';
 import {
   BISHOP_TITLES, HIGH_TITLES, LAND_AND_LOW_CRAFTS, NAME_FORM_ROWS, NOBLE_GOVERNING_POWERS, NOBLE_HOUSES, SERVANT_HOUSES, SOVEREIGN_HOUSES, VILLAGE_LAND,
@@ -57,13 +58,20 @@ const pickAt = (list, at) => list[Math.floor(at * list.length) % list.length];
  * @param {NameFormRow | undefined} row @param {unknown} birth @returns {NameFormRow | undefined}
  */
 export function rowOfTown(row, birth) {
-  if (!row?.blocks) return row;
-  const blocks = Object.values(row.blocks);
+  const key = peopleOfTown(row, birth);
+  if (!row?.blocks || key === null) return row;
+  const block = row.blocks[key];
+  return /** @type {NameFormRow} */ ({ ...row, forms: block.forms, standings: block.standings, alone: block.alone, pools: block.pools, marks: block.marks ?? row.marks });
+}
+
+/** The key of a town's one block, its people ('hausa', 'yoruba'); null for a row of one people. @param {NameFormRow | undefined} row @param {unknown} birth @returns {string | null} */
+export function peopleOfTown(row, birth) {
+  if (!row?.blocks) return null;
+  const blocks = Object.entries(row.blocks);
   const salt = birthKey(birth);
   let roll = salt === null ? 0 : mixed(`${row.blockLabel || 'block'}|${salt}`) / 4294967296; // a row's own label (CULTURES WIRE 1: 'people')
-  let block = blocks[0];
-  for (const b of blocks) { if (roll < b.share) { block = b; break; } roll -= b.share; }
-  return /** @type {NameFormRow} */ ({ ...row, forms: block.forms, standings: block.standings, alone: block.alone, pools: block.pools, marks: block.marks ?? row.marks });
+  for (const [key, b] of blocks) { if (roll < b.share) return key; roll -= b.share; }
+  return blocks[0][0];
 }
 
 /** THE NAME OF TODAY'S RULE: the given name and the second name the second draw picked. */
@@ -264,6 +272,7 @@ export function makeName(input, rows = NAME_FORM_ROWS, retry = 0) {
   if (row.pools.arabic) return arabicName(row, input, standing, tier, rows); // the Arabic-inspired row's own forms (NAME FORMS C 2)
   if (row.pools.steppe) return steppeName(row, input, standing, tier, rows); // the Steppe-inspired row's own forms (NAME FORMS C 4)
   if (row.pools.african) return africanName(row, input, standing, tier, { at, pickAt, taken: nameTakenInTown, fallback: todaysName }); // the African-inspired peoples' own forms (CULTURES WIRE 1)
+  if (row.pools.familyFirst) return familyFirstName(row, input, { at, pickAt, taken: nameTakenInTown, fallback: todaysName }); // the East-Asian-inspired peoples' own form (NAMES WIRE 4)
   const female = input.gender === 'female';
   // THE ROW'S OWN GIVEN NAMES (the Norse-inspired): re-picked from the people's pool by the keyed hash, no draw
   // (a row with none of its own, the Germanic-inspired: the birth's draw; re-picked from the list that draw reads only where the name is taken)
@@ -805,6 +814,7 @@ export function originPlacesOf(culture, cast, rows = NAME_FORM_ROWS) {
   const row = rows[culture];
   if (!row || !cast) return out;
   const places = new Set(formedCompounds(row.pools, 'origin').map((w) => w.toLowerCase()));
+  if (!places.size) return out; // a row that forms no place says no person comes from one
   for (const card of cast) {
     const second = readNameParts(String(card?.name || '').replace(/\s+\([^()]*\)$/, '')).second;
     if (!second) continue;
@@ -812,6 +822,17 @@ export function originPlacesOf(culture, cast, rows = NAME_FORM_ROWS) {
     for (const place of [bare.replace(/er$/, ''), bare.replace(/r$/, '')]) if (places.has(place)) out.add(place);
   }
   return out;
+}
+
+/** @type {WeakMap<object, Array<[string, Set<string>]>>} */ const OWN_GIVENS = new WeakMap();
+/** Each block's own given names, none of another block's, read once a row. @param {NonNullable<NameFormRow['blocks']>} blocks @returns {Array<[string, Set<string>]>} */
+function ownGivensOf(blocks) {
+  const held = OWN_GIVENS.get(blocks);
+  if (held) return held;
+  const all = Object.entries(blocks).map(([key, b]) => /** @type {[string, Set<string>]} */ ([key, new Set([...b.pools.givens.male, ...b.pools.givens.female])]));
+  const own = all.map(([key, set]) => /** @type {[string, Set<string>]} */ ([key, new Set([...set].filter((g) => all.every(([k, o]) => k === key || !o.has(g))))]));
+  OWN_GIVENS.set(blocks, own);
+  return own;
 }
 
 /**
@@ -829,17 +850,17 @@ function townHalvesOf(prefixes, suffixes, culture, cast, rows) {
     const blocks = Object.entries(row.blocks);
     const tags = blocks[0]?.[1].pools.townHalves;
     if (!tags) return null;
-    const own = blocks.map(([key, b]) => [key, new Set([...b.pools.givens.male, ...b.pools.givens.female].filter((g) => blocks.every(([k, o]) => k === key || ![...o.pools.givens.male, ...o.pools.givens.female].includes(g))))]);
+    const own = ownGivensOf(row.blocks);
     /** @type {Record<string, number>} */ const count = {};
     for (const card of cast) {
       const given = readNameParts(String(card?.name || '').replace(/\s+\([^()]*\)$/, '')).given;
-      for (const [key, set] of own) if (/** @type {Set<string>} */ (set).has(given)) count[/** @type {string} */ (key)] = (count[/** @type {string} */ (key)] || 0) + 1;
+      for (const [key, set] of own) if (set.has(given)) count[key] = (count[key] || 0) + 1;
     }
     const ranked = Object.entries(count).sort((a, b) => b[1] - a[1]);
     // a row of one people a town (CULTURES WIRE 1, `strictHalves`) never joins two peoples' halves: with no block read, its first
     const block = !ranked.length || (ranked[1] && ranked[1][1] === ranked[0][1]) ? (row.strictHalves ? blocks[0][0] : null) : ranked[0][0];
     if (!block) return null;
-    const ofBlock = (/** @type {string} */ h) => !tags[h] || tags[h] === block;
+    const ofBlock = (/** @type {string} */ h) => !tags[h] || [tags[h]].flat().includes(block); // a half two peoples write is tagged with both (NAMES WIRE 4)
     const halves = { prefixes: prefixes.filter(ofBlock), suffixes: suffixes.filter(ofBlock) };
     return halves.prefixes.length && halves.suffixes.length ? halves : null;
   }
@@ -926,6 +947,7 @@ export function walkOfferedNames(person, rows, add, near = () => true) {
     else if (row.pools.arabic) offerArabic(row, sex, forms, out, near);
     else if (row.pools.steppe) offerSteppe(row, sex, forms, out, near);
     else if (row.pools.african) offerAfrican(row, sex, out); // CULTURES WIRE 1
+    else if (row.pools.familyFirst) offerFamilyFirst(row, sex, out, near); // NAMES WIRE 4
     else offerByForms(row, sex, forms, standing, person.drawn[sex], out, near);
   }
 }

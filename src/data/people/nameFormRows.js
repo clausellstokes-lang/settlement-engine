@@ -28,6 +28,7 @@ import { SOUTH_ASIAN_POOLS } from './nameFormPoolsSouthAsian.js';
 import { MESOAMERICAN_POOLS } from './nameFormPoolsMesoamerican.js';
 import { ARABIC_POOLS } from './nameFormPoolsArabic.js';
 import { STEPPE_POOLS } from './nameFormPoolsSteppe.js';
+import { EAST_ASIAN_PEOPLES } from './nameFormPoolsEastAsian.js';
 import { EAST_AFRICAN_PEOPLES, WEST_AFRICAN_PEOPLES, peopleGivens } from './nameFormPoolsAfrican.js';
 
 /** The houses whose face is a SOVEREIGN (NAME FORMS MEASURE 1's standings: the ruler of a Royal seat or a Palace). */
@@ -562,10 +563,46 @@ const EAST_AFRICAN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknow
   guard: { shorterThan: 0, words: [] },
 })));
 
+/** THE EAST-ASIAN-INSPIRED FORM (NAMES WIRE 4): the family name before the given name, at every size and standing; read whole at a later mention. */
+const EAST_ASIAN_FORMS = Object.freeze({ family: Object.freeze({ kind: 'family', kin: 'second', later: 'whole', before: true }) });
+const EAST_ASIAN_STANDINGS = Object.freeze(Object.fromEntries(Object.keys(AFRICAN_STANDINGS).map((st) => [st, Object.freeze({ family: 1 })])));
+/** Each half of the culture's town names to its people, or to both peoples who write it ('ji', 'po'). */
+const EAST_ASIAN_TOWN_HALVES = Object.freeze(Object.entries(EAST_ASIAN_PEOPLES).reduce((/** @type {Record<string, string[]>} */ out, [key, p]) => {
+  for (const h of [...p.prefixes, ...p.suffixes]) out[h] = [...(out[h] || []), key];
+  return out;
+}, {}));
+const eastAsianBlock = (/** @type {'chinese' | 'japanese' | 'korean'} */ key, /** @type {number} */ share) => {
+  const { families, male, female, refusedTowns } = EAST_ASIAN_PEOPLES[key];
+  return Object.freeze({
+    share, forms: EAST_ASIAN_FORMS, standings: EAST_ASIAN_STANDINGS, alone: AFRICAN_NONE_ALONE, marks: Object.freeze([]),
+    pools: Object.freeze({ familyFirst: true, families, givens: Object.freeze({ male, female }), townHalves: EAST_ASIAN_TOWN_HALVES, refusedTowns,
+      seatPrefixes: Object.freeze([]), seatEndings: Object.freeze([]), originPrefixes: Object.freeze([]), originEndings: Object.freeze([]) }), // no seat, no origin byname
+  });
+};
+const EAST_ASIAN_BLOCKS = Object.freeze({ chinese: eastAsianBlock('chinese', 0.5), japanese: eastAsianBlock('japanese', 0.25), korean: eastAsianBlock('korean', 0.25) });
+
+/**
+ * THE EAST-ASIAN-INSPIRED ROW (NAMES WIRE 4; the owner's words of 2026-12-20, "subcultures kept together"): ONE PEOPLE A TOWN, the
+ * Chinese in half the towns, the Japanese in a quarter, the Korean in a quarter, read once a town by its birth.
+ */
+const EAST_ASIAN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+  forms: EAST_ASIAN_FORMS,
+  standings: EAST_ASIAN_STANDINGS,
+  alone: AFRICAN_NONE_ALONE,
+  womanEnding: 0,
+  marks: [],
+  numbers: { words: [], share: 0 },
+  pools: EAST_ASIAN_BLOCKS.chinese.pools,
+  guard: { shorterThan: 0, words: [] },
+  blocks: EAST_ASIAN_BLOCKS,
+  blockLabel: 'people',
+  strictHalves: true,
+})));
+
 /**
  * THE ROWS, BY CULTURE. A culture with no row here is named by today's rule (`npcGenerator.js :: pickFirst`).
  * @type {Readonly<Record<string, NameFormRow>>}
  */
 export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, norse: NORSE, latin: LATIN, celtic: CELTIC, slavic: SLAVIC, greek: GREEK,
   south_asian: SOUTH_ASIAN, mesoamerican: MESOAMERICAN, arabic: ARABIC, steppe: STEPPE, west_african: WEST_AFRICAN,
-  east_african: EAST_AFRICAN });
+  east_african: EAST_AFRICAN, east_asian: EAST_ASIAN });
