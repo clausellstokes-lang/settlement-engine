@@ -25,10 +25,9 @@
   pdfCureTradeListRoutes (1), silentFamilyRenders (1), sectionLabelsBritish (1), organicHousesTowns (2), tensionCause (1), faultsBirth (1),
   storedTitleHonorific127 (2), supplyStoryLaw (1), voicePlan (1), faultsNeed (1), terrainReaderRouting (2), partyPlacingLines (3),
   playerFilesAtRest (f) (1), powerTabSwitch (3), lookPatternGuard (2), partyLinkView (1), safetyReaderBytes (1).
-- dossierWordsHold: red here; its base run stands under THE SWEEP.
-- WAITING FOR THE CHAIR'S WORD (asked 02:25 UTC, drafted, green): cardFocusReadsThePage line 120 (the case's power half, 3 faces) and
-  playerExportFeedAtRest line 143 (a count, 14 -> 10).
-### THE SWEEP over (10), about 270 files by name, done 02:25 UTC on 2026-12-22
+- dossierWordsHold: red on the base with 1,296 rows, here with 1,311. The 15 more are (10)'s and no other: a reader's Plot hooks page,
+  five towns by three states, now empty. For its one re-record on the merged copy.
+### THE SWEEP over (10), about 270 files by name, done on 2026-12-22, its last base run read at 02:34 UTC
 - editModeSharedCopy 163 of 163, in five parts. guidanceLook, houseTabsSwitched, institutionsRollProves, institutionsTabSwitch and
   lookChromeIndexTabs: 38 of 38, with errors printed after the page is torn down (no case red).
 ### FOR THE JOIN
@@ -48,12 +47,17 @@
 - (10), a figure, by the seat, a5b463a4c6: dossierDeviceCeilings.base.json, look-city and look-thorp, players at rest, plot_hooks: the
   cell gone (the tab leaves a players' page). The record only falls.
 - (10), by the chair's word of 01:59 UTC, eae127cc24, HELD for READER 4: cardFocusReadsThePage, the person found by the name printed.
+- (10), by the chair's word of 02:25 UTC, HELD for READER 5: 05db999fd0 cardFocusReadsThePage, the power likewise; 044b216847
+  playerExportFeedAtRest, listedStrings 14 -> 10 (four stood in the crisis's parts); LISTED and found do not move.
 ### FOR STRIKING
 - A town's name with no title, and a realm's name, have no length in the site's own fields: served to 480, as a title is stored.
 ### CHOICES NOT BUILT
 - The page's own text mask (src/domain/display/publicSafe.js) still writes the phrase as 217 did; it differs from 232's only where a hidden
   name lies inside the phrase itself.
 - get_gallery_map reads a member list as before: one map's own page, not a list.
+### RESUME PLAN (FIX 4 closed on 2026-12-22, its list done)
+1. FIX 5 takes this whole tip by a plain merge on its own lane; nothing is left to build here.
+2. What the readers find in (8), (9) or (10) is cured there.
 ### FOR FIX 5 (A and (11), ruled by the chair at 00:31 UTC on 2026-12-22; on lane/fix-lists-2026-12-22, cut from b25ce6b73b)
 - WHERE 233 STANDS: one function, _gallery_sanitize_public_json, 217's body with 233's seven lines; its grants. HELD for READER 1.
 - WHAT A NEEDS: a plain merge of lane/makers-2026-12-21 at 18fa5491fe first. TRIED: one meeting, tests/security/functionGrantClasses.js
