@@ -591,8 +591,6 @@ describe('(b) THE TWINS: the ledger\'s players\' page against the town less ever
 });
 
 // ── (c) THE ARITHMETIC ───────────────────────────────────────────────────────────────────────────────────────────────
-/** How often the live tab's known Productive mismatch was met (named below, at its test). */
-const KNOWN_PRODUCTIVE = { count: 0 };
 
 /** Every count against its rows, and every printed share against the record, on one rendered ledger. */
 async function arithmeticOf(rec, props, voices) {
@@ -632,11 +630,8 @@ async function arithmeticOf(rec, props, voices) {
       const services = shown.filter((e) => { let a = e.previousElementSibling; while (a && !a.classList.contains('lk-group')) a = a.previousElementSibling; return a?.querySelector('.lk-group__text')?.textContent === 'Service economy'; }).length;
       const n = /^Service/.test(m[1]) ? services : /^All/.test(m[1]) ? shown.length : shown.length - (/^All/.test(m[1]) ? 0 : services);
       if (Number(m[2]) === n) continue;
-      // KNOWN, the live tab's own (EconomicsTab :: EconomicFlowsSection): "✓ Productive (N)" counts the RUNNING cards
-      // (`runningCount`) and its filter shows the running AND the resource-activated ones (`c.activatedByResource ||
-      // c.status === 'running'`). The ledger mirrors both and computes nothing new; the cure is the chair's to order
-      // on the live tab (one rule for the word and the filter). It may only ever show MORE than it counts.
-      if (/Productive$/.test(m[1]) && n > Number(m[2])) { KNOWN_PRODUCTIVE.count += 1; continue; }
+      // RE-AIMED 2026-12-22 (RUN 2, ed390b7f59): the word is "Running" now and its filter shows what it counts, so the one known mismatch
+      // ("Productive" counted fewer cards than it showed) is cured and its exception is gone: every filter is held.
       misses.push(`filter "${button.textContent}" shows ${n}`);
     }
   }
@@ -658,8 +653,6 @@ describe('(c) THE ARITHMETIC on the two fixture towns, both states (and the corp
   test('every count equals the rows printed under it, and every share is the record\'s (the players\' too: the FIGURES lane\'s item)', () => {
     expect(Object.keys(now).length).toBe((FIXTURE_TOWNS.length + CORPUS_PER_SIZE) * 2);
     expect(Object.entries(now).filter(([, m]) => m.length)).toEqual([]);
-    // The known live mismatch is measured, not hidden: it was met on these pages (the city births all print it).
-    expect(KNOWN_PRODUCTIVE.count).toBeGreaterThan(0);
   });
 });
 
