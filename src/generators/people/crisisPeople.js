@@ -39,6 +39,8 @@ import { drawCardHooks, mintPowerFace, onStream } from './representatives.js';
 import { governingSeatOf, lordSeatOf, seatsFor, townNameLedger } from './nameMaker.js';
 import { otherMintRowFor } from './mintTitles.js';
 import { dealingLinesOfTown } from './dealingLinesOfTown.js';
+import { drawTies } from './ties.js';
+import { seatedRulerOf } from '../../domain/seat/seatOffice.js';
 
 /** @typedef {{ title: string, role: string, category: string, titleKey: string }} Face */
 /**
@@ -75,7 +77,7 @@ const SMALL = Object.freeze(['thorp', 'hamlet']);
  * the crisis's cast. No card for the first of a power the crisis raised: that person is made already.
  * @param {any} settlement the assembled record @param {ReadonlyArray<string>} crises the types that stand, the worst first
  * @param {ReadonlyArray<any>} people everyone already made @param {string} seed the record's seed @param {boolean} [held] whether the people are held
- * @returns {Array<{ crisis: string, card: any | null, row: import('../../domain/crisis/crisisCast.js').CastRow | null }>}
+ * @returns {Array<{ crisis: string, card: any | null, row: import('../../domain/crisis/crisisCast.js').CastRow | null, ties?: any[] }>} `ties`: the new ties, with the first new card
  */
 export function peopleOfTheCrises(settlement, crises, people, seed, held = false) {
   const tier = String(settlement.tier || 'town');
@@ -145,11 +147,18 @@ export function peopleOfTheCrises(settlement, crises, people, seed, held = false
   if (!cards.length) return made;
   // each one's wants, as the cast's own are dealt; nobody already made is dealt again
   const keep = new Set(people.map((c) => String(c?.id)));
-  const ties = Array.isArray(settlement.relationships) ? settlement.relationships : [];
+  // ONE TIE EACH, as every card of the town has, on a stream of their own; a voice that leaves with its crisis has none; nobody
+  // else's moves, and one who had none because they were alone here has theirs now
+  const standing = Array.isArray(settlement.relationships) ? settlement.relationships : [];
+  const tied = new Set(standing.map((t) => t?.from));
+  const staying = new Set([...people, ...cards].flatMap((c) => (c.temporary || tied.has(c.id) ? [] : [c.id])));
+  const own = !cards.some((c) => !c.temporary) ? [] : drawTies([...people, ...cards], { config, institutions, tier: settlement.tier, government: settlement.powerStructure?.government ?? null,
+    ruler: seatedRulerOf(settlement.powerStructure), seated: settlement.powerStructure }, createPRNG(seed).fork('crisis-people'), { sources: staying });
+  const ties = [...standing, ...own];
   const dealt = dealGoals(settlement, [...people, ...cards], ties, createPRNG(seed).fork('crisis-people'), { keep });
   const wanting = new Map(refuseWantsBesideSecrets(settlement, dealt, ties, { keep }).map((c) => [String(c?.id), c]));
   const bound = cards.map((c) => boundReflexives(wanting.get(c.id) ?? c));
   // how they deal, beside everyone already made: a line of a pair somebody holds gives way to the pair's next (the town's own pass)
   const dealing = dealingLinesOfTown([...people, ...bound], seed, { keep }).slice(people.length);
-  return made.map((m) => (m.card ? { ...m, card: dealing[cards.indexOf(m.card)] } : m)); // a power nobody speaks for brings no card
+  return made.map((m) => (m.card ? { ...m, card: dealing[cards.indexOf(m.card)], ties: m.card === cards[0] ? own : [] } : m)); // a power nobody speaks for brings no card
 }

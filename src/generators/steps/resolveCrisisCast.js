@@ -150,6 +150,8 @@ registerStep('resolveCrisisCast', {
   }
   const made = brought.flatMap(({ card }) => (card ? [card] : []));
   npcs.push(...made);
+  const ties = brought.flatMap((b) => b.ties || []);
+  if (ties.length) settlement.relationships = [...(Array.isArray(settlement.relationships) ? settlement.relationships : []), ...ties];
   const added = minted.length + made.length;
   if (added && !Array.isArray(settlement.npcs)) settlement.npcs = npcs;
   // The receipt counts after the mint (see the header): its own writer, the same context.
