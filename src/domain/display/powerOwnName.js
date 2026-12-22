@@ -40,7 +40,7 @@ function baseNameOfKind(s, row) {
   switch (factionArchetype(row)) {
     case 'religious': return 'Religion';
     case 'military': return 'Military';
-    case 'arcane': return 'Mages';
+    case 'arcane': return 'Arcane';
     case 'noble': return s.tier === 'town' ? 'Gentry' : ['thorp', 'hamlet', 'village'].includes(String(s.tier)) ? 'Manor' : 'Nobility';
     case 'craft': return 'Artisans';
     // one category holds the Merchants and the Artisans: the verdict stored at a rename tells them apart, and nothing is said without it

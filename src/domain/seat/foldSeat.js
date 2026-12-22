@@ -56,7 +56,7 @@ export function plainPowerName(power, tier) {
   if (power === 'nobility') return band === 'small' ? 'Manor' : band === 'town' ? 'Gentry' : 'Nobility';
   if (power === 'occupiers') return OCCUPIERS;
   if (power === 'crime') return 'Organized Crime';
-  if (power && power !== 'folk') return /** @type {Record<string, string>} */ ({ merchants: 'Merchants', religion: 'Religion', military: 'Military', mages: 'Mages', artisans: 'Artisans' })[power] || 'Officials';
+  if (power && power !== 'folk') return /** @type {Record<string, string>} */ ({ merchants: 'Merchants', religion: 'Religion', military: 'Military', mages: 'Arcane', artisans: 'Artisans' })[power] || 'Officials';
   return band === 'small' ? 'Elders' : 'Officials';
 }
 

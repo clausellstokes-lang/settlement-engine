@@ -291,7 +291,7 @@ const POWER_STRUCTURE_NOTE = 'Power and government are two things: a power holds
 // grid (`src/data/governmentGrid.js`), never typed again. The rows are authored here only for the powers' printed names.
 const GOVERNMENTS_NOTE = 'The strongest power often holds the seat, but not always. Whoever held it before keeps it while the people trust them, even when another power has grown stronger; that costs the ruler legitimacy.';
 const GOVERNING_POWERS = {
-  nobility: 'Nobility', merchants: 'Merchants', religion: 'Religion', military: 'Military', mages: 'Mages', artisans: 'Artisans',
+  nobility: 'Nobility', merchants: 'Merchants', religion: 'Religion', military: 'Military', mages: 'Arcane', artisans: 'Artisans',
   folk: 'Elders and Officials', occupiers: 'The Occupiers',
 };
 /** Each power's ways, each with its names and the sizes they stand at. */
