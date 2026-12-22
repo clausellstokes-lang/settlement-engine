@@ -62,8 +62,8 @@ const KINDS = {
   }]),
   'the pressure line': same('part:overview.pressure', ['pressureSentence']),
   'a power': (s) => cards('faction', s.powerStructure.factions, 9).map(([a, f]) => [a, ['desc'], f, (r) => {
-    const place = standingToday(s.powerStructure, s.institutions).get(f.faction);
-    expect(POWER_DESCRIPTION_LINES[kindOfPower(f)].some((l) => r.words === (place ? `${l} ${place}` : l))).toBe(true);
+    const place = standingToday(s.powerStructure, s.institutions, f.faction);
+    expect(POWER_DESCRIPTION_LINES[kindOfPower(f, s.tier)].some((l) => r.words === (place ? `${l} ${place}` : l))).toBe(true);
     expect(f.desc.endsWith(place)).toBe(true);
   }]),
   'the recent conflict': same('part:power.conflict', ['recentConflict']),
@@ -136,4 +136,12 @@ test('the fifty-four lines: six for each of the nine kinds, no two alike, no fig
   expect(new Set(lines).size).toBe(54);
   expect(lines.filter((l) => /\d|\b(?:town|city|village|hamlet|street|market|council|guild|temple|church|garrison|watch|walls?)\b/i.test(l))).toEqual([]);
   expect(SMALL_PLACE_PRESSURES).toHaveLength(7);
+});
+
+test('a ruined house holds nothing: what is ready is read off the houses that stand', async () => {
+  const s = structuredClone(towns[9]);
+  const asked = { settlement: s, address: 'part:defense.guard', field: ['guardEffectivenessDesc'] };
+  expect((await readyTexts(asked)).texts.length).toBeGreaterThan(0);
+  for (const house of s.institutions) if (/garrison|watch|barracks|militia|citadel|court|prison|merc/i.test(house.name)) house.status = 'ruined';
+  expect((await readyTexts(asked)).texts.filter((r) => /garrison|city watch/.test(r.words))).toEqual([]);
 });

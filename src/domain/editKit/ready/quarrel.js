@@ -14,22 +14,21 @@ import { cardAt, inPlaces } from './past.js';
 import { asWords, onReadyStream, saidOver, seedOf } from './six.js';
 
 /** @param {import('./index.js').Asked} asked @returns {import('./six.js').Ready[]} */
-export function ready({ settlement, address, field }) {
+export function ready({ settlement, houses, address, field }) {
   const quarrel = cardAt(settlement.conflicts, 'conflict', address) ?? cardAt(settlement.powerStructure?.conflicts, 'conflict', address);
   if (!quarrel || !Array.isArray(quarrel.parties)) return [];
   const config = settlement.config || {};
-  const institutions = settlement.institutions || [];
   const seat = settlement.powerStructure?.seat ?? null;
   const powers = quarrelPowersOf(settlement.powerStructure?.factions, seat);
   const [a, b] = quarrel.parties.map((/** @type {unknown} */ name) => powers.find((p) => p.name === name));
   if (!a || !b) return [];
   const facts = factsOf(settlement);
-  const stressFlags = getStressFlags(config, institutions);
+  const stressFlags = getStressFlags(config, houses);
   const issueTemplates = issueTemplatesOf(config.stressTypes || (config.stressType ? [config.stressType] : []));
   const key = `${seedOf(settlement)}::ready::${address}`;
-  const instFlags = quarrelFlagsOf(config, institutions, seat);
-  const pay = guardPayOf({ institutions, defenseProfile: settlement.defenseProfile });
-  const hooksOf = (/** @type {any} */ issue) => buildConflictPlotHooks(a, b, issue, /** @type {any} */ (instFlags), stressFlags, /** @type {any} */ (facts), pay);
+  const instFlags = quarrelFlagsOf(config, houses, seat);
+  const pay = guardPayOf({ institutions: houses, defenseProfile: settlement.defenseProfile });
+  const hooksOf = (/** @type {any} */ issue) => buildConflictPlotHooks(a, b, issue, /** @type {any} */ (instFlags), stressFlags, /** @type {any} */ (facts), /** @type {any} */ (pay));
   if (field[0] === 'plotHooks') {
     const issue = issueTemplates.find((t) => t.issue === quarrel.issue);
     return issue ? asWords(field, saidOver(key, 40, () => hooksOf(issue))) : [];
@@ -38,7 +37,7 @@ export function ready({ settlement, address, field }) {
   const worldLaw = createGenerationWorldLaw(config, { tradeRoute: config.tradeRouteAccess, terrainType: config.terrainType });
   const held = new Set([...(settlement.conflicts || []), ...(settlement.powerStructure?.conflicts || [])].map((c) => c.issue));
   return issuesOpenTo(a, b, { issueTemplates, stressFlags, worldLaw }).offered
-    .filter((row) => !held.has(row.issue) && drawDeclared([row], { facts, key, poolId: 'conflicts:ISSUES', surface: 'power', draw: () => row, drawKind: 'H' }).line === row)
+    .filter((row) => !held.has(row.issue) && drawDeclared([row], { facts, key: `${seedOf(settlement)}::ready::${address}`, poolId: 'conflicts:ISSUES', surface: 'power', draw: () => row, drawKind: 'H' }).line === row)
     .map((row) => ({
       lay: [{ field: ['issue'], words: row.issue }, { field: ['stakes'], words: row.stakes, stands: true },
         ...inPlaces('plotHooks', quarrel.plotHooks, onReadyStream(`${key}::hook`, () => hooksOf(row)))],

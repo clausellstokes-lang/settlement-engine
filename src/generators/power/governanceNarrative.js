@@ -395,7 +395,7 @@ const deriveInstitutionSignals = (institutionNames, magicWorks, estate = { insti
  * its final opportunity to replace it. Like stability, this is an authored
  * precedence ladder rather than a score: the first matching condition wins.
  */
-const baselineConflictArms = ({
+const deriveBaselineConflict = ({
   stressFlags,
   institutionFlags,
   institutionSignals,
@@ -420,162 +420,105 @@ const baselineConflictArms = ({
     hasOwnChurch,
   } = institutionSignals;
 
-  /** One arm a cause, in the ladder's own order: the first that says anything is the forge's. */
-  return [
-    () => {
-      if (stressFlags.stateCrime) {
-        return hasMilitaryInstitution
-          ? 'Several households disappeared following a tax audit. The garrison commander has not been available for comment.'
-          : 'Several households stopped paying what they owe. The person collecting those payments has not been seen since.';
-      }
-      return undefined;
-    },
-    () => {
-      if (stressFlags.crimeIsGovt) {
-        return hasUrbanCommerceInstitution || hasCivicInstitution
-          ? 'The guild and the district council both claim authority over the new market. Violence has settled some of the disputes; more is expected.'
-          : 'Two of the stronger families have been resolving disputes between themselves rather than involving the elders. The rest of the community is watching nervously.';
-      }
-      return undefined;
-    },
-    () => {
-      if (stressFlags.crusaderSynthesis && theocraticSeat) { // TAIL-POWERS-3 batch 2: no commander-prelate where no church rules
-        return hasMilitaryInstitution
-          ? 'The commander-prelate has declared a heresy investigation into a rival settlement. The garrison is mobilizing.'
-          : 'The local priest has declared a neighbouring settlement heretical. Relations between the two communities have broken down entirely.';
-      }
-      return undefined;
-    },
-    () => {
-      if (stressFlags.merchantArmy) {
-        return hasUrbanCommerceInstitution && hasMilitaryInstitution
-          ? "A guild's private soldiers arrested a rival's factor. The public watch is refusing to intervene in what they call a 'merchant matter'."
-          : "One household's hired hands roughed up a rival's farmhand over a grazing dispute. Neither side will involve the elders.";
-      }
-      return undefined;
-    },
-    () => {
-      if (stressFlags.heresySuppression && theocraticSeat) { // TAIL-POWERS-3 batch 2: no church court tries anyone where no church holds weight
-        if (hasArcaneInstitution) {
-          return "A hedge wizard was dragged before the ecclesiastical court. The mages' quarter is very quiet at the moment.";
-        }
-        if (hasReligiousInstitution && hasCivicInstitution) {
-          return 'The priest has summoned someone before the church court. The village is divided on whether they deserved it.';
-        }
-        return "The priest has been asking questions about a local family's practices. The family has become very quiet.";
-      }
-      return undefined;
-    },
-    () => {
-      if (stressFlags.merchantCriminalBlur) {
-        return hasUrbanCommerceInstitution
-          ? "Two guild masters are having each other's warehouses robbed. Both deny it publicly. Both are losing patience."
-          : "Two households have been undercutting each other on market day for months. Last week someone's cart was damaged. No one saw anything.";
-      }
-      return undefined;
-    },
-    () => {
-      if (neighbourRelationship) return `Relations with ${neighbourRelationship.neighborName} have soured, and everyone here knows it.`;
-      return undefined;
-    },
-    () => {
-      if (institutionFlags.criminalEffective > 65) {
-        // POWERS-13: the merchants and the guard it names stand (a market; a force), else the communal stores
-        return hasMilitaryInstitution && hasLiveMarket
-          ? 'Several merchants have been found murdered this season, and people say the guard is doing nothing about it.'
-          : 'Someone has been stealing from the communal stores. Everyone suspects someone. No one is saying anything.';
-      }
-      return undefined;
-    },
-    () => {
-      if (hasRoyalAuthority && hasNoblePower && priorities.military > 55) {
-        if (priorities.economy < 40) {
-          return 'The crown has called in military levies from the noble houses. Two houses have complied. One has not, and has not explained why.';
-        }
-        if (priorities.military > 70) {
-          return 'A noble house has begun recruiting its own soldiers beyond its traditional levy obligation. The crown has noticed and has not yet decided what to say about it.';
-        }
-        return "The crown's last order took six weeks to get through the noble houses that were meant to pass it on. The crown and the nobles bargain over everything now, and each bargain comes harder.";
-      }
-      return undefined;
-    },
-    () => {
-      if (hasNoblePower && institutionFlags.economyOutput > 55 && hasLiveMarket) { // POWERS-13: both lines name the merchants and their market
-        return priorities.economy > 65
-          ? 'The merchant class is outbuying noble landholdings. Three estates have changed hands in the last decade. The families that lost them have not forgotten.'
-          : "A noble family is contesting a merchant's right to operate in their traditional market territory. The council is hearing the case and wishes it were not.";
-      }
-      return undefined;
-    },
-    () => {
-      if (institutionFlags.militaryEffective > 68 && !seatIsMilitary) { // TAIL-POWERS-3 batch 2: the commanders' own seat loses no ground to them
-        if (hasMilitaryInstitution && hasCourt) { // POWERS-13: the civilian courts it names stand
-          return 'The military commanders are pushing for expanded authority over civilian courts, and the council is losing ground.';
-        }
-        if (hasCivicInstitution && !hasMilitaryInstitution) {
-          return 'The village militia captain is pushing for authority over disputes that the reeve used to handle.';
-        }
-        return "The strongest armed household has started making decisions on everyone's behalf without asking.";
-      }
-      return undefined;
-    },
-    () => {
-      if (institutionFlags.religionInfluence > 68 && !seatIsReligious) { // TAIL-POWERS-3 batch 2: the church demands nothing of its own seat
-        if (hasCivicInstitution && hasOwnChurch) { // TAIL-POWERS-3 batch 2: a church of its own, not the access to another's
-          return 'The church is demanding veto power over council appointments. The council has not yet refused publicly.';
-        }
-        if (hasReligiousInstitution) {
-          return 'The church wants approval rights over market day activities. The village reeve disagrees.';
-        }
-        return 'The priest has been insisting on a say in who can marry whom and what gets planted when. Several families are unhappy.';
-      }
-      return undefined;
-    },
-    () => {
-      if (institutionFlags.economyOutput > 68) {
-        if (hasUrbanCommerceInstitution) {
-          return 'Two rival guilds are contesting control of the main trade route. Neither side will back down and the council is avoiding the question.';
-        }
-        if (hasMarketInstitution) {
-          return 'The miller and the largest farming household are in dispute over prices and access.';
-        }
-        return 'The household that sells the most at market has been throwing its weight around in community decisions.';
-      }
-      return undefined;
-    },
-    () => {
-      if (monsterThreat === 'plagued') {
-        if (hasMilitaryInstitution) {
-          return 'Monsters prowl near the outlying farms, and no one here can agree whether to raise a levy or pay others to drive them off.'; // TAIL-POWERS-4 (B02757): no raid the record lacks, no force "stretched thin" beside a Safe order
-        }
-        if (hasCivicInstitution) {
-          return 'Monster attacks on the outlying farms have not stopped. The village is debating whether to build proper defences or petition the nearest lord for help.';
-        }
-        return 'Farms nearby have been abandoned after attacks. The community cannot agree on whether to shelter in place, build defences, or leave.';
-      }
-      return undefined;
-    },
-    () => {
-      if ((hasCivicInstitution || hasUrbanCommerceInstitution) && hasLiveMarket) { // POWERS-13 (#291): the market it levies, and its merchants, stand
-        return 'The council has been debating market levies for three months. The merchants have stopped attending the sessions. Both sides are now acting as if the other has already lost.';
-      }
-      return undefined;
-    },
-    () => {
-      if (hasMarketInstitution) {
-        return 'A dispute over field rotation and grazing rights has divided the village for most of this season.';
-      }
-      return undefined;
-    },
-    () => {
-      return institutionFlags?.noGrazingQuarrel === '' ? null : (institutionFlags?.noGrazingQuarrel || 'A dispute over grazing rights and water access has run for two seasons, and the families on each side no longer speak to one another.'); // WORDS-2 E3 (RULING G9 (2) and its stop): each quarrel only where the record holds what it names; a calm place holding none stores none (data/powerSiblings.js :: noGrazingQuarrelOf)
-    },
-  ];
+  if (stressFlags.stateCrime) {
+    return hasMilitaryInstitution
+      ? 'Several households disappeared following a tax audit. The garrison commander has not been available for comment.'
+      : 'Several households stopped paying what they owe. The person collecting those payments has not been seen since.';
+  }
+  if (stressFlags.crimeIsGovt) {
+    return hasUrbanCommerceInstitution || hasCivicInstitution
+      ? 'The guild and the district council both claim authority over the new market. Violence has settled some of the disputes; more is expected.'
+      : 'Two of the stronger families have been resolving disputes between themselves rather than involving the elders. The rest of the community is watching nervously.';
+  }
+  if (stressFlags.crusaderSynthesis && theocraticSeat) { // TAIL-POWERS-3 batch 2: no commander-prelate where no church rules
+    return hasMilitaryInstitution
+      ? 'The commander-prelate has declared a heresy investigation into a rival settlement. The garrison is mobilizing.'
+      : 'The local priest has declared a neighbouring settlement heretical. Relations between the two communities have broken down entirely.';
+  }
+  if (stressFlags.merchantArmy) {
+    return hasUrbanCommerceInstitution && hasMilitaryInstitution
+      ? "A guild's private soldiers arrested a rival's factor. The public watch is refusing to intervene in what they call a 'merchant matter'."
+      : "One household's hired hands roughed up a rival's farmhand over a grazing dispute. Neither side will involve the elders.";
+  }
+  if (stressFlags.heresySuppression && theocraticSeat) { // TAIL-POWERS-3 batch 2: no church court tries anyone where no church holds weight
+    if (hasArcaneInstitution) {
+      return "A hedge wizard was dragged before the ecclesiastical court. The mages' quarter is very quiet at the moment.";
+    }
+    if (hasReligiousInstitution && hasCivicInstitution) {
+      return 'The priest has summoned someone before the church court. The village is divided on whether they deserved it.';
+    }
+    return "The priest has been asking questions about a local family's practices. The family has become very quiet.";
+  }
+  if (stressFlags.merchantCriminalBlur) {
+    return hasUrbanCommerceInstitution
+      ? "Two guild masters are having each other's warehouses robbed. Both deny it publicly. Both are losing patience."
+      : "Two households have been undercutting each other on market day for months. Last week someone's cart was damaged. No one saw anything.";
+  }
+  if (neighbourRelationship) return `Relations with ${neighbourRelationship.neighborName} have soured, and everyone here knows it.`;
+  if (institutionFlags.criminalEffective > 65) {
+    // POWERS-13: the merchants and the guard it names stand (a market; a force), else the communal stores
+    return hasMilitaryInstitution && hasLiveMarket
+      ? 'Several merchants have been found murdered this season, and people say the guard is doing nothing about it.'
+      : 'Someone has been stealing from the communal stores. Everyone suspects someone. No one is saying anything.';
+  }
+  if (hasRoyalAuthority && hasNoblePower && priorities.military > 55) {
+    if (priorities.economy < 40) {
+      return 'The crown has called in military levies from the noble houses. Two houses have complied. One has not, and has not explained why.';
+    }
+    if (priorities.military > 70) {
+      return 'A noble house has begun recruiting its own soldiers beyond its traditional levy obligation. The crown has noticed and has not yet decided what to say about it.';
+    }
+    return "The crown's last order took six weeks to get through the noble houses that were meant to pass it on. The crown and the nobles bargain over everything now, and each bargain comes harder.";
+  }
+  if (hasNoblePower && institutionFlags.economyOutput > 55 && hasLiveMarket) { // POWERS-13: both lines name the merchants and their market
+    return priorities.economy > 65
+      ? 'The merchant class is outbuying noble landholdings. Three estates have changed hands in the last decade. The families that lost them have not forgotten.'
+      : "A noble family is contesting a merchant's right to operate in their traditional market territory. The council is hearing the case and wishes it were not.";
+  }
+  if (institutionFlags.militaryEffective > 68 && !seatIsMilitary) { // TAIL-POWERS-3 batch 2: the commanders' own seat loses no ground to them
+    if (hasMilitaryInstitution && hasCourt) { // POWERS-13: the civilian courts it names stand
+      return 'The military commanders are pushing for expanded authority over civilian courts, and the council is losing ground.';
+    }
+    if (hasCivicInstitution && !hasMilitaryInstitution) {
+      return 'The village militia captain is pushing for authority over disputes that the reeve used to handle.';
+    }
+    return "The strongest armed household has started making decisions on everyone's behalf without asking.";
+  }
+  if (institutionFlags.religionInfluence > 68 && !seatIsReligious) { // TAIL-POWERS-3 batch 2: the church demands nothing of its own seat
+    if (hasCivicInstitution && hasOwnChurch) { // TAIL-POWERS-3 batch 2: a church of its own, not the access to another's
+      return 'The church is demanding veto power over council appointments. The council has not yet refused publicly.';
+    }
+    if (hasReligiousInstitution) {
+      return 'The church wants approval rights over market day activities. The village reeve disagrees.';
+    }
+    return 'The priest has been insisting on a say in who can marry whom and what gets planted when. Several families are unhappy.';
+  }
+  if (institutionFlags.economyOutput > 68) {
+    if (hasUrbanCommerceInstitution) {
+      return 'Two rival guilds are contesting control of the main trade route. Neither side will back down and the council is avoiding the question.';
+    }
+    if (hasMarketInstitution) {
+      return 'The miller and the largest farming household are in dispute over prices and access.';
+    }
+    return 'The household that sells the most at market has been throwing its weight around in community decisions.';
+  }
+  if (monsterThreat === 'plagued') {
+    if (hasMilitaryInstitution) {
+      return 'Monsters prowl near the outlying farms, and no one here can agree whether to raise a levy or pay others to drive them off.'; // TAIL-POWERS-4 (B02757): no raid the record lacks, no force "stretched thin" beside a Safe order
+    }
+    if (hasCivicInstitution) {
+      return 'Monster attacks on the outlying farms have not stopped. The village is debating whether to build proper defences or petition the nearest lord for help.';
+    }
+    return 'Farms nearby have been abandoned after attacks. The community cannot agree on whether to shelter in place, build defences, or leave.';
+  }
+  if ((hasCivicInstitution || hasUrbanCommerceInstitution) && hasLiveMarket) { // POWERS-13 (#291): the market it levies, and its merchants, stand
+    return 'The council has been debating market levies for three months. The merchants have stopped attending the sessions. Both sides are now acting as if the other has already lost.';
+  }
+  if (hasMarketInstitution) {
+    return 'A dispute over field rotation and grazing rights has divided the village for most of this season.';
+  }
+  return institutionFlags?.noGrazingQuarrel === '' ? null : (institutionFlags?.noGrazingQuarrel || 'A dispute over grazing rights and water access has run for two seasons, and the families on each side no longer speak to one another.'); // WORDS-2 E3 (RULING G9 (2) and its stop): each quarrel only where the record holds what it names; a calm place holding none stores none (data/powerSiblings.js :: noGrazingQuarrelOf)
 };
-
-/** What every arm of the ladder that holds says, in its order; null: a calm place that stores no quarrel. @returns {Array<string | null>} */
-const deriveBaselineConflicts = (/** @type {Parameters<typeof baselineConflictArms>[0]} */ inputs) => baselineConflictArms(inputs)
-  .map((arm) => arm()).filter((said) => said !== undefined);
 
 const selectPrimaryStress = (stressTypes, fallbackStressType) => {
   if (!stressTypes.length) return fallbackStressType;
@@ -736,7 +679,7 @@ export const buildGovernanceLabels = ({
   stressEntries = [],
   fallbackStressType,
   worldLaw = null, // absent, it resolves from config exactly as generatePowerStructure builds its own
-  failedFoodSource = null, defenseLabel = null, militaryGate = null, every = false, // every: all the sentences that hold too (QUILLS 2); BAR3-POWERS (C36418): the food record's failed source; POWERS-14: the record's readiness label, on the power step's replay after the defence profile
+  failedFoodSource = null, defenseLabel = null, militaryGate = null, // BAR3-POWERS (C36418): the food record's failed source; POWERS-14: the record's readiness label, on the power step's replay after the defence profile
 }) => {
   const magicWorks = resolveGenerationWorldLaw(worldLaw, config).magicFunctions();
   const hasStress = stressType => stressTypes.includes(stressType);
@@ -783,7 +726,7 @@ export const buildGovernanceLabels = ({
   const governingFactionName = seat ? seat.name :
     factions.find(faction => faction.isGoverning)?.faction || null;
 
-  const baselineConflicts = deriveBaselineConflicts({
+  const baselineConflict = deriveBaselineConflict({
     stressFlags,
     institutionFlags,
     institutionSignals,
@@ -798,7 +741,6 @@ export const buildGovernanceLabels = ({
     // (its record's `category`, factionCategories.js), not its name sniffed for "garrison"; measured equal over the 720
     seatIsMilitary: factions.find((faction) => faction.isGoverning)?.category === 'military',
   });
-  const baselineConflict = baselineConflicts[0];
 
   const primaryStress = selectPrimaryStress(
     stressTypes,
@@ -853,11 +795,5 @@ export const buildGovernanceLabels = ({
     );
   }
 
-  if (!every) return { stability, recentConflict };
-  // every sentence that is true here, for the ready texts: a crisis's own for each crisis in force, else each arm of the ladder
-  const narrated = stressTypes.filter((/** @type {string} */ t) => t !== 'infiltrated' && stressNarratives[t]);
-  const sentences = (narrated.length ? narrated.map((/** @type {string} */ t) => stressNarratives[t])
-    : baselineConflicts.filter(Boolean).map((said) => resolveSibling(said, BASELINE_CONFLICT_SIBLINGS, { facts: () => factsOf({ institutions: (institutionNames || []).map((name) => ({ name })), tier }), poolId: 'governanceNarrative:BASELINE_CONFLICT_SIBLINGS', surface: 'power', drawKind: 'T' })))
-    .map((said) => rewriteFactionPhrasing(said, institutionNames, tier, governingFactionName, magicWorks));
-  return { stability, recentConflict, sentences };
+  return { stability, recentConflict };
 };

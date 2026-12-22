@@ -13,6 +13,7 @@ import { withPresumptionLedger } from '../../facts/presumptionLedger.js';
 import { speakTierNoun } from '../../display/stateProse/stateProseKernel.js';
 import { tierNounFor } from '../../display/stateProse/weaveBlock.js';
 import { churchLineShown } from '../../display/churchLinesElsewhere.js';
+import { liveInstitutions } from '../../institutions/institutionRoster.js';
 import { recordBatteryFindings } from '../../../generators/recordBatteryFindings.js';
 
 /** @typedef {import('./index.js').ReadyText} ReadyText */
@@ -25,6 +26,9 @@ export const FIELD_LETTERS = 4000;
 
 /** @param {any} settlement @returns {string} the settlement's own seed */
 export const seedOf = (settlement) => String(settlement?._seed ?? settlement?.config?._seed ?? settlement?.id ?? settlement?.name ?? '');
+
+/** The houses a writer reads: a ruined one holds nothing any more. @param {any} settlement @returns {any[]} */
+export const housesOf = (settlement) => liveInstitutions(settlement);
 
 /**
  * The engine asked on a stream of its own; whatever stream stood before stands again, and no line is noted as printed.

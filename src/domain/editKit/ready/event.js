@@ -16,12 +16,12 @@ import { asWords, onReadyStream } from './six.js';
 const TRIES = 8;
 
 /** @param {import('./index.js').Asked} asked */
-export function ready({ settlement, address, field }) {
+export function ready({ settlement, houses, address, field }) {
   const timeline = settlement.history?.historicalEvents;
   const event = cardAt(timeline, 'event', address);
   const kinds = event && /** @type {Record<string, ReadonlyArray<string>>} */ (TIMELINE_CATEGORY_TYPES)[event.type];
   if (!kinds || !event.templateType) return [];
-  const { worldLaw, age, context, config, facts } = pastOf(settlement, 'events');
+  const { worldLaw, age, context, config, facts } = pastOf(settlement, houses, 'events');
   // an event the government's own reason names stays the event it is; so does one asked for a hook or an effect
   const own = field[0] === 'plotHooks' || field[0] === 'lastingEffects' || eventsTheSeatNames(settlement).some((/** @type {any} */ e) => e.name === event.name);
   const told = new Set(timeline.filter((/** @type {any} */ e) => e !== event).flatMap((/** @type {any} */ e) => [e.templateType, e.name]));
@@ -34,7 +34,7 @@ export function ready({ settlement, address, field }) {
       const key = `${config._seed}::ready::${address}::${template.type}::${i}`;
       const drawn = onReadyStream(key, () => collapseAtFounding(generateEventNarrative({ ...template, severity: [event.severity] }, event.yearsAgo,
         generateTradeNarrative2(event.type, context) || {}, /** @type {any} */ (key), /** @type {any} */ (facts)), template.type, age));
-      const [told1] = withSiegeEndings([{ ...drawn, templateType: template.type }], config, settlement.institutions || []);
+      const [told1] = withSiegeEndings([{ ...drawn, templateType: template.type }], config, houses);
       if (told.has(told1.name)) continue;
       if (own && (field[0] === 'plotHooks' || field[0] === 'lastingEffects')) {
         out.push(...asWords(field, /** @type {any} */ (told1)[field[0]]));

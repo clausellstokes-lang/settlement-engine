@@ -8,10 +8,10 @@ import { hasInstitution } from '../../facts/institutions.js';
 import { asWords, saidOver, seedOf } from './six.js';
 
 /** @param {import('./index.js').Asked} asked */
-export function ready({ settlement, address, field }) {
+export function ready({ settlement, houses, address, field }) {
   const config = settlement.config || {};
   const line = field.length > 1 ? Number(field[1]) : 0;
-  const roster = { hasDocks: Boolean(/** @type {any} */ (getInstFlags(config, settlement.institutions || []).inst).hasPort), hasTravellerHouse: hasInstitution({ institutions: settlement.institutions || [] }, 'tavern') };
+  const roster = { hasDocks: Boolean(/** @type {any} */ (getInstFlags(config, houses).inst).hasPort), hasTravellerHouse: hasInstitution({ institutions: houses }, 'tavern') };
   const isolationSupport = config._isolationSupport ?? settlement.isolationSupport;
   return asWords(field, saidOver(`${seedOf(settlement)}::ready::${address}`, 60, (key) => generateSettlementReason(
     settlement.tier, config.tradeRouteAccess, /** @type {any} */ (null), { ...config, _isolationSupport: isolationSupport, _seed: key },

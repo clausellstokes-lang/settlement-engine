@@ -20,12 +20,12 @@ export const lawOf = (settlement) => createGenerationContext({
 
 /**
  * The opening of a history of this settlement: its law, its words, one founding and one row of events.
- * @param {any} settlement @param {string} key the stream's own
+ * @param {any} settlement @param {any[]} houses those that stand @param {string} key the stream's own
  */
-export function pastOf(settlement, key) {
+export function pastOf(settlement, houses, key) {
   const config = configOf(settlement);
   const opened = onReadyStream(`${config._seed}::ready::${key}`, () => openingOfHistory(
-    settlement.tier, config, settlement.institutions || [], settlement.economicState, settlement.powerStructure, lawOf(settlement), null,
+    settlement.tier, config, houses, settlement.economicState, settlement.powerStructure, lawOf(settlement), null,
   ));
   return { ...opened, config, facts: () => factsOf(settlement) };
 }

@@ -1,6 +1,7 @@
 /**
- * domain/editKit/ready/recentConflict.js: THE RECENT CONFLICT (QUILLS 2, pool 4): every sentence of the ladder that is true here, and
- * under a crisis that of each crisis in force (power/governanceNarrative.js :: buildGovernanceLabels, `every`).
+ * domain/editKit/ready/recentConflict.js: THE RECENT CONFLICT (QUILLS 2, pool 4), asked of its own writer
+ * (power/governanceNarrative.js :: buildGovernanceLabels): the ladder says one sentence, the first whose cause stands, so a cause it
+ * has spoken of is passed over and it is asked again; every sentence it says rests on a cause that does stand here.
  */
 import { buildGovernanceLabels } from '../../../generators/power/governanceNarrative.js';
 import { governanceLabelRosterOf } from '../../../generators/power/governanceLabelRoster.js';
@@ -11,25 +12,41 @@ import { factsOf } from '../../facts/factsOf.js';
 import { resolveSibling } from '../../facts/drawDeclared.js';
 import { asWords, bare } from './six.js';
 
+/** The ladder's causes in its own order, each left out of what it is handed. @type {ReadonlyArray<(facts: any) => any>} */
+const PASSED_OVER = Object.freeze([
+  (f) => f,
+  (f) => ({ ...f, stressFlags: {} }),
+  (f) => ({ ...f, instFlags: { ...f.instFlags, criminalEffective: 0 } }),
+  (f) => ({ ...f, priorities: { ...f.priorities, military: 0 } }),
+  ...['militaryEffective', 'religionInfluence', 'economyOutput'].map((cause) => (/** @type {any} */ f) => ({ ...f, instFlags: { ...f.instFlags, [cause]: 0 } })),
+  (f) => ({ ...f, config: { ...f.config, monsterThreat: 'frontier' } }),
+  (f) => ({ ...f, instNames: f.instNames.filter((/** @type {string} */ name) => !/market|fair/.test(name)) }),
+]);
+
 /** @param {import('./index.js').Asked} asked */
-export function ready({ settlement, field }) {
+export function ready({ settlement, houses, field }) {
   const power = settlement.powerStructure;
   if (!Array.isArray(power?.factions)) return [];
   const config = settlement.config || {};
   const crises = [settlement.stress].flat().filter(Boolean);
-  const { sentences = [] } = buildGovernanceLabels(/** @type {any} */ ({
+  const roster = governanceLabelRosterOf(config, houses, settlement.economicState);
+  const facts = {
     factions: power.factions, config, priorities: getPriorities(config), tier: settlement.tier, neighbourRelationship: null,
     governingFaction: power.governingName ?? '', stressTypes: config.stressTypes || [], stressEntries: crises, fallbackStressType: config.stressType ?? null,
     seat: power.seat ? { name: power.seat.name ?? null, way: power.seat.way ?? null, schism: crises.find((e) => e.type === 'religious_conversion')?.schism } : null,
-    failedFoodSource: settlement.economicState?.foodSecurity?.foodRecord?.failedSource ?? null, every: true,
-    ...governanceLabelRosterOf(config, settlement.institutions || [], settlement.economicState),
-  }));
+    failedFoodSource: settlement.economicState?.foodSecurity?.foodRecord?.failedSource ?? null,
+    ...roster,
+  };
+  const saidOf = (/** @type {Record<string, unknown>} */ over) => buildGovernanceLabels(/** @type {any} */ ({ ...facts, ...over })).recentConflict;
+  // a crisis tells of itself, each in force in its turn; in a calm place the ladder is asked again with what it spoke of passed over
+  const sentences = facts.stressTypes.length ? facts.stressTypes.map((/** @type {string} */ type) => saidOf({ stressTypes: [type] }))
+    : PASSED_OVER.map((_, i) => saidOf(PASSED_OVER.slice(0, i + 1).reduce((/** @type {any} */ was, pass) => pass(was), facts)));
   const opts = { facts: () => factsOf(settlement), poolId: 'powerSiblings:CRISIS_BODY_SIBLINGS', surface: 'power', drawKind: /** @type {const} */ ('T') };
   const small = ['thorp', 'hamlet', 'village'].includes(settlement.tier);
   const sentencesOf = (/** @type {unknown} */ text) => String(text ?? '').split(/(?<=[.!?])\s+/).map(bare).filter(Boolean);
   const stands = new Set(sentencesOf(power.recentConflict));
-  return asWords(field, /** @type {string[]} */ (sentences).map((said) => String(boycottReadsRelation(said, power.factionRelationships, power.governingName))
+  return asWords(field, sentences.filter(Boolean).map((/** @type {string} */ said) => String(boycottReadsRelation(said, power.factionRelationships, power.governingName))
     .split(/(?<=[.!?])(\s+)/).map((part) => resolveSibling(part, CRISIS_BODY_SIBLINGS, opts)).join(''))
     // the same conflict told of the government that stood before is no other text; a field's quarrel is a small place's
-    .filter((said) => !sentencesOf(said).some((s) => stands.has(s)) && (small || !/\b(?:village|field rotation|two seasons)\b/.test(said))));
+    .filter((/** @type {string} */ said) => !sentencesOf(said).some((s) => stands.has(s)) && (small || !/\b(?:village|field rotation|two seasons)\b/.test(said))));
 }

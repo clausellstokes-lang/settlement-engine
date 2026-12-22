@@ -13,7 +13,7 @@ export const POWER_DESCRIPTION_LINES = Object.freeze({
     'Their word on a strange matter is asked for quickly and believed slowly, and nobody cares to be the first to laugh at it.',
     'They settle magical business among themselves. What the neighbours hear of it is a smell of burning and a promise that all is in hand.',
     'Their work is wanted, and so is a little distance from it; the neighbour who asks for a charm in the morning takes the long way round at dusk.',
-    'Learning is what they have to offer. They guard their books, try the patience of every newcomer, and give away less than they are asked for.',
+    'Learning is what they have to offer. They guard what they know, try the patience of every newcomer, and give away less than they are asked for.',
   ]),
   Artisans: Object.freeze([
     'The people who make and mend things here; they know good work when they see it, and say so when they see the other kind.',
@@ -33,19 +33,19 @@ export const POWER_DESCRIPTION_LINES = Object.freeze({
   ]),
   Merchants: Object.freeze([
     'They buy, sell and lend, and they know what most people here owe and to whom.',
-    'Prices and gossip reach them first, and what they choose to pass on tells you what they would like you to do.',
+    'Prices and news reach them first, and what they choose to pass on tells you what they would like you to do.',
     'Traders with goods to shift and debts to collect; open-handed in company, exact over the accounts.',
     'When something runs short, people look to them first for a supply of it and next for someone to blame.',
     'A handshake binds them in public and a written note binds them in private; those who deal with them learn to ask for both.',
     'Money is their argument, and they seldom raise their voices to make it. A purse left open or kept shut says enough.',
   ]),
   Military: Object.freeze([
-    'Those who carry arms on behalf of the place; people are glad of them in a bad hour and careful around them in a quiet one.',
-    'Boots, orders and weapons kept clean: their business is plain to see, and they like it to be seen.',
+    'Those who carry arms on behalf of the place; people are glad of them in a bad hour and wary of them in a quiet one.',
+    'Boots, orders and steel kept clean: their business is plain to see, and they like it to be seen.',
     'They are sent for when shouting turns to blows, and both sides stop to see which way they will look first.',
     'Discipline holds them together and sets them a little apart; they drink with their own and vouch for their own.',
-    'Most people know someone who serves with them, so praise of them is loud and complaint of them is quiet.',
-    'They judge the place by how it could be defended. Ask one of them, and you will hear at length where it could not.',
+    'Most people know someone who serves with them, so praise of them is loud and complaint of them is careful.',
+    'They measure the place by how it could be defended. Ask one of them, and you will hear at length where it could not.',
   ]),
   Nobility: Object.freeze([
     'Old blood and old claims to land; they expect the better seat, and are still usually given it.',
