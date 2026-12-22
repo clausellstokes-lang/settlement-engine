@@ -28,7 +28,7 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 
 - (J) the Library's card, the chair's message of 23:55 UTC: what a link does to a settlement and the counts of changes stand behind the
   Realm's door, as the links do; no comma before a campaign's name. BUILT. Picture `J.jpg`.
-- (K) a deleted settlement takes its cover's file with it, the chair's ruling of 23:57 UTC. BUILT. HELD: SHARE. One function carries both
+- (K) a deleted settlement takes its cover's file with it, the chair's ruling of 23:57 UTC. BUILT. READ by READER 4, STANDS: `f9eeaf6308`. SHARE. One function carries both
   of the Library's roads (one settlement, several by "Select"): `src/components/settlements/libraryDeleteHandlers.js`, with
   `coversOfDeleted` in `src/lib/galleryCovers.js`. Case, both roads: `tests/ui/deletedCoverLeaves.test.jsx`.
 - The chair's message of 23:29 UTC, three more, all BUILT. READ by READER 4, all three STAND:
@@ -37,8 +37,18 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
   - (I) a cover leaves with its share: `a5ee13575e`, its re-aim `ad90ce07c3`. SHARE.
 
 - The chair's message of 00:04 UTC on 2026-12-22, two more, BUILT:
-  - (L) one settlement's PDF is sold once, and the return waits for its right: `1036d5b9a2`. MONEY. HELD, not read yet.
+  - (L) one settlement's PDF is sold once, and the return waits for its right: `1036d5b9a2`. MONEY. READ by READER 4, STANDS.
   - (M) the card's marks behind the closed switch: the ink of its own line, no ground: `5c181f576b`. Nothing to picture, the switch is closed.
+
+- The chair's messages of 00:27 and 00:32 UTC on 2026-12-22, three more, BUILT, all MONEY, HELD, not read yet:
+  - (P) a payment is never taken for a right that was not written: `39ecc655e9`; the page's question run by its filters: `4ccdf886d0`.
+  - (N) a refunded buyer who buys again gets what they paid for, migration 235: `ef832f3b99`.
+  - (O) no second purchase while the first is still arriving: `f47f5f9b7d`. No picture: the export and its purchase are not drawn
+    before launch.
+
+## THE ORDER IN WHICH (G), (L), (N), (O), (P) GO LIVE (the chair, 00:32 UTC)
+
+1. the migrations, 235 among them; 2. the page; 3. `create-checkout`; 4. `stripe-webhook`.
 
 ## (A)
 
@@ -131,7 +141,76 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
   `tests/components/paidBuyerReturn.test.jsx`.
 - Plants, each red and taken out: the server does not refuse; the page ignores the code; a "no" is kept; the line said at once; the wait
   ends in a yes; the right not read again.
-- Two findings behind it were sent to the chair by message. NOT CHANGED.
+- Two findings behind it, both ordered since: (N) and (O).
+
+## (P)
+
+- `supabase/functions/stripe-webhook/index.ts`, `grantDossierEntitlementForSession` and its two comments alone. An error, a throw or no
+  answer is thrown on; a refusal by the rule (`save_not_found`, `already_entitled`, `refunded`) is logged as an error and answered.
+- EACH STEP BEFORE IT BEARS A SECOND RUN OF THE SAME EVENT:
+  - the signature: read only.
+  - the event's claim (181): given back when the handler throws; one not given back runs out and is taken again.
+  - the test for an unpaid session, and for a transfer's purpose: read only.
+  - `apply_redemption` (107): moves a reserved code to applied once; the second run finds none. A credits code's grant follows in the
+    first run alone, so the second gives none; its own failure was logged and not tried again before this, and is still.
+  - the account's test and the inactive account's refund are not run for this product.
+- What stands after it (the delivery's address, the money's row) is not run when it throws, and is written once by the later run.
+- Cases, red first (3): the write fails by an error, a throw, or no answer, then the same event again: one right, one money row, one
+  address, one credits grant. Refused by each rule: answered, logged once, not run again. 125 green by the edge runner.
+
+## (N)
+
+- `supabase/migrations/235_dossier_bought_again.sql`. RUN FIRST on the whole chain to 234: the second payment is declined, nothing held.
+- `tests/security/dossierBoughtAgain.pglite.test.js`, 6 cases. Plants, each red: 108's body (3 cases); a refunded payment not refused;
+  the older reference not kept.
+- `dossier_entitlements` keeps no history. The smallest place that does: `single_dossier_purchases`, 108's own ledger, where a refunded
+  reference already stands as `refunded`. The older reference goes there with its buyer and time. Needed beside the record: without it
+  the older payment's event, sent again after both were refunded, would bring the right back. Its sum and refund stand in `money_events`.
+- A second payment against a standing right is logged as an error by the webhook, as today.
+- No case under `tests/security` pins the old body.
+- Against 108's body, whole; nothing taken out:
+
+```diff
++  v_prior     public.dossier_entitlements%rowtype;
++  -- A payment that was refunded grants nothing again (235): its own redelivery, after the settlement was bought anew, finds
++  -- the reference the lines below set aside.
++  if exists (
++    select 1 from public.single_dossier_purchases
++    where stripe_session_id = btrim(p_session_id) and status = 'refunded'
++  ) then
++    return jsonb_build_object('ok', false, 'reason', 'refunded');
++  end if;
++
++  -- BOUGHT AGAIN AFTER A REFUND (235): the row whose right was taken back stands again, by the new payment's reference and
++  -- time. The older payment's reference is set aside first, as refunded. The row is locked, so of two payments one wins.
++  select * into v_prior
++    from public.dossier_entitlements
++    where user_id = p_user and save_id = p_save_id and status = 'clawed_back'
++    for update;
++  if v_prior.id is not null then
++    insert into public.single_dossier_purchases (stripe_session_id, buyer_email_lower, status, purchased_at, claimed_by)
++      values (v_prior.stripe_session_id, '', 'refunded', v_prior.created_at, p_user)
++      on conflict (stripe_session_id) do nothing;
++    update public.dossier_entitlements
++       set status = 'active', stripe_session_id = btrim(p_session_id), source = v_source,
++           created_at = now(), clawed_back_at = null
++     where id = v_prior.id;
++    return jsonb_build_object('ok', true, 'already_existed', false, 'entitlement_id', v_prior.id);
++  end if;
++
+```
+
+## (O)
+
+- `src/lib/paidReturn.js` remembers the mark (in the tab's own storage, so the reload the words ask for keeps it) and the settlement
+  paid for; `src/lib/awaitPaidPdf.js` holds the wait; the words stay in `src/App.jsx`, one of each for every purchase.
+- While it stands: the dossier's "Export" line and the question print "Confirming your purchase..." and sell nothing; once the wait has
+  run out, "The payment is not confirmed yet" (the page after checkout's own title), the words with the reference, and "Check again"
+  (the account page's own word). The other settlements are untouched.
+- It ends with the right; with the server's word that nothing was paid; at sign-out. A second wait run out (pressed, or by a reload):
+  the words that send to Support stand for the visit, still with "Check again"; the next load is an ordinary one.
+- Plants, each red: the question sells; the page sells; the mark over every settlement; no Support after two; lost on a reload; kept
+  past a sign-out.
 
 ## TESTS RE-AIMED (the owner's signing of 19:28:49 UTC on 2026-12-20)
 
@@ -156,13 +235,16 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
   arrival, pressed once chosen (D). `tests/components/lookPanelsCreateFoldMark.test.jsx`: Trade's list heads 2 to 1 (F5).
 - `tests/components/settlementCardRealmName.test.jsx`: the campaign's name with no comma before it (J).
 - `tests/lib/gallery.test.js`, two metadata cases: the first read is the covers' (I).
+- `supabase/functions/stripe-webhook/index.test.ts`, "a grant FAILURE does not break fulfilment (still acks 200)": old, answered 200; new,
+  thrown on and tried again (P), in the unit's commit, by the chair's rule of 00:32 UTC.
 - `tests/components/paidBuyerReturn.test.jsx`, the saved settlement's buyer: the waiting words first, then the same line (L).
 - `tests/components/feedbackWidget.test.jsx` (signed out: no form), `tests/ui/dialogExit.test.jsx` (read signed in) (F1).
 
 ## RED ON THIS LANE ALONE, GREEN AT THE JOIN
 
+- `tests/docs/architectureFreshness.test.js` (two, red on the base too): the count and the head move with 229 and 235.
 - `tests/docs/docCounts.test.js`: `ARCHITECTURE.md` counts 225 migrations; no lane that adds one moves it, so the join sets it once.
-- `tests/security/migrationSequenceAll.pglite.test.js`, "the chain is numerically GAPLESS": 226 to 228 stand on other lanes.
+- `tests/security/migrationSequenceAll.pglite.test.js`, "the chain is numerically GAPLESS": 226 to 228 and 230 to 234 stand on other lanes.
 
 ## RULED, NOT THIS LANE'S
 
@@ -194,7 +276,7 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 
 ## FOR STRIKING
 
-- none
+- (O) two waits, not one, before Support is the way: no other purchase has a number for it.
 
 ## NOT BUILT
 
@@ -203,5 +285,5 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 ## RESUME PLAN
 
 1. Read the seat page, COMMON-TWENTY-FIFTH.md and this file.
-2. The whole list is built and pushed. What is left: the second reader's findings on (K) and (L).
+2. The whole list is built and pushed. What is left: the second reader's findings on (N), (O) and (P).
 3. At the join: AT THE JOIN above, and the one line under (B).
