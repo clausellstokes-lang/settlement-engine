@@ -161,6 +161,17 @@ export function governanceAccountRead(settlement, options = {}) {
   return account?.text ? { text: account.account, conflict: account.conflict } : null;
 }
 
+/**
+ * The account as the Power page prints it under its head: without the plain sentence of who holds the seat, which the head's
+ * three lines say already. The seat sentence opens the paragraph; under an occupation it says more, and stays.
+ * @param {any} settlement @param {string} account @param {{ publicDossier?: boolean, playerView?: boolean }} [options]
+ */
+export function beyondTheHead(settlement, account, options = {}) {
+  const record = options.playerView && !options.publicDossier ? publicVeiledRecordOf(settlement) : settlement;
+  const said = (governanceAccountOf(record)?.seatForms || []).find((s) => account.startsWith(s));
+  return said ? account.slice(said.length).trim() : account;
+}
+
 /** The account as the save ships it (`power:governance`): its words, and whether the recent conflict is printed under them. @param {any} settlement @param {any} options */
 export function governanceAccountShipped(settlement, options) {
   const read = governanceAccountRead(settlement, options);

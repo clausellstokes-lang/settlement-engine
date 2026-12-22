@@ -26,7 +26,7 @@ import { PRINTED_FIGURE_WORDS } from '../../../data/printedFigureWords.js';
 import { linkMentions } from '../../../domain/dossier/linkMentions.js';
 import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.js';
 import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weaveBlock.js';
-import { powerDeskRead, powerDeskReadings, powerLadderRead, powerLadderRowsOf, governanceAccountRead } from '../powerDeskRead.js';
+import { powerDeskRead, powerDeskReadings, powerLadderRead, powerLadderRowsOf, governanceAccountRead, beyondTheHead } from '../powerDeskRead.js';
 import { readerChipOf, rulerRiskOf, highQuarrelPairsOf } from './power/PowerStrata.jsx';
 import { NarrativeNote } from '../NarrativeNote';
 import InstitutionLink from '../../primitives/InstitutionLink.jsx';
@@ -127,7 +127,7 @@ function TheAccount({ account, conflict }) {
   const stands = useFieldStands()(POWER_CONFLICT, ['recentConflict']);
   const marks = { address: POWER_CONFLICT, eyeAddress: 'block:power.conflict', label: 'the recent conflict', quill: true };
   return <>
-    <p className="lk-power-account" data-testid="power-governance-account"><RegisterMentions text={account} /></p>
+    {account && <p className="lk-power-account" data-testid="power-governance-account"><RegisterMentions text={account} /></p>}
     {conflict && (stands
       ? <p className="lk-power-account ek-part" data-testid="power-recent-conflict"><FieldWords part={POWER_CONFLICT} field={['recentConflict']}><RegisterMentions text={conflict} /></FieldWords><PartMarks {...marks} /></p>
       : <TakenOut heading="Recent conflict" {...marks} />)}
@@ -468,6 +468,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
   const drawnLens = drawnAtMount(LEGITIMACY_MOUNT, deskProse.legitimacyLens);
   const drawnStab = drawnAtMount(STABILITY_MOUNT, deskProse.stabilityHeader);
   const governanceAccount = governanceAccountRead(s, { publicDossier, playerView });
+  const accountShown = governanceAccount?.text ? beyondTheHead(s, governanceAccount.text, { publicDossier, playerView }) : '';
   const drawnCapture = drawnAtMount(UNDERSIDE_MOUNT, deskProse.captureReading);
   const undersideLines = [drawnAtMount(UNDERSIDE_MOUNT, deskProse.legitimacyReading), drawnCapture,
     drawnAtMount(UNDERSIDE_MOUNT, deskProse.operationReading), drawnAtMount(UNDERSIDE_MOUNT, deskProse.gmAdvisory)].map((d) => d?.sentence).filter(Boolean);
@@ -504,7 +505,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
           leg && (drawnBanner?.sentence || drawnLens?.sentence) && <RegisterLines lines={[drawnBanner?.sentence, drawnLens?.sentence]} settlementName={s?.name} tier={s?.tier} />,
           ...standing,
           drawnStab?.sentence && <RegisterLines lines={[drawnStab.sentence]} settlementName={s?.name} tier={s?.tier} />,
-          governanceAccount?.text && <TheAccount key="account" account={governanceAccount.text} conflict={governanceAccount.conflict || ''} />,
+          (accountShown || governanceAccount?.conflict) && <TheAccount key="account" account={accountShown} conflict={governanceAccount.conflict || ''} />,
         ]} />
       </div>
       <ThePowers settlement={s} powers={seatPowers} factionSupport={factionSupport} showCoupChip={!coupRiskSpoken && !noShare} reader={reader} />
