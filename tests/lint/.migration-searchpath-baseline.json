@@ -1,5 +1,4 @@
 {
-  "public._assert_service_admin_actor": "017_fix_credit_auth_integrity.sql",
   "public._audit_action": "009_profile_security.sql",
   "public.account_is_active": "057_enforce_account_status_writes.sql",
   "public.add_internal_note": "053_admin_user_management.sql",
@@ -19,8 +18,6 @@
   "public.clear_recovery_lockout_by_email": "068_recovery_lockout_selfheal.sql",
   "public.current_user_has_premium_access": "024_billing_retention_and_atomic_mutations.sql",
   "public.current_user_has_role": "050_admin_least_privilege.sql",
-  "public.current_user_is_highest": "050_admin_least_privilege.sql",
-  "public.current_user_is_support_or_higher": "050_admin_least_privilege.sql",
   "public.enforce_save_limit": "033_security_review_hardening.sql",
   "public.founder_seats_taken": "010_founder_seat_counter.sql",
   "public.gen_account_number": "075_account_identity_columns.sql",
@@ -29,7 +26,6 @@
   "public.grant_welcome_credit": "017_fix_credit_auth_integrity.sql",
   "public.handle_new_user": "075_account_identity_columns.sql",
   "public.handle_premium_downgrade": "024_billing_retention_and_atomic_mutations.sql",
-  "public.has_role": "050_admin_least_privilege.sql",
   "public.issue_warning": "053_admin_user_management.sql",
   "public.link_ticket_faq": "055_support_tickets.sql",
   "public.list_curated_dossiers": "011_gallery_curation.sql",

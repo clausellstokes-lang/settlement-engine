@@ -25,6 +25,8 @@ const SIGN_INS = {
   ...Object.fromEntries(Object.keys(PEOPLE).filter((p) => PEOPLE[p][2]).map((p) => [p, { who: p }])),
   'a stranger': { who: 'stranger' }, 'a visitor': { who: null },
 };
+const LIVE_ADMIN = ['a live admin', 'an admin without the second key'];
+const LIVE_STAFF = [...LIVE_ADMIN, 'a live support'];
 
 let chain;
 let db;
@@ -47,6 +49,20 @@ async function at(signIn, sql, params = [], keep = false) {
     return `${error.code} ${error.message}`;
   }
 }
+/** The server's own call, undone after unless kept; its answer, or its refusal. */
+async function server(sql, params = [], keep = false) {
+  await db.exec("savepoint two; set local test.uid = ''; set local request.jwt.claim.role = 'service_role'; set local role service_role;");
+  try {
+    const { rows } = await db.query(sql, params);
+    await db.exec(`reset role; ${keep ? '' : 'rollback to savepoint two;'} release savepoint two;`);
+    return rows[0]?.r ?? null;
+  } catch (error) {
+    await db.exec('rollback to savepoint two; release savepoint two; reset role;');
+    return `${error.code} ${error.message}`;
+  }
+}
+const REFUSED = /not authorized|Only admins can|permission denied|not privileged|not active/;
+const RAISED = /^[0-9A-Z]{5} /;
 
 beforeAll(async () => {
   chain = await bootHostedChain();
@@ -99,6 +115,111 @@ describe('2: credits and roles', () => {
   it.each(Object.keys(SIGN_INS))('%s gives neither from a page', async (signIn) => {
     expect(await at(signIn, 'select public.admin_grant_credits($1, 5, $2)', [id('stranger'), 'words'])).toMatch(/^42501 permission denied for function/);
     expect(await at(signIn, "select public.admin_set_role($1, 'admin')", [id('stranger')])).toMatch(/^42501 permission denied for function/);
+  });
+});
+
+/** Every table a staff rule opens, and the sign-ins that read it. */
+const TABLES = { audit_log: LIVE_STAFF, internal_notes: LIVE_STAFF, warnings: LIVE_STAFF, support_ticket_events: LIVE_STAFF, deletion_requests: LIVE_STAFF, custom_content: LIVE_ADMIN };
+/** Every staff function a page's own token may call, and the sign-ins it answers. */
+const CALLS = [
+  ['select public.admin_user_summary($1) as r', [id('owner')], LIVE_STAFF], ["select public.admin_user_full($1, 'words') as r", [id('owner')], LIVE_ADMIN],
+  ['select id from public.admin_support_messages(null, 10)', [], LIVE_STAFF], ['select id from public.admin_list_warnings($1)', [id('owner')], LIVE_STAFF],
+  ['select id from public.admin_list_internal_notes($1)', [id('owner')], LIVE_STAFF], ['select id from public.list_ticket_pool(null, 10)', [], LIVE_STAFF],
+  ['select id from public.list_ticket_thread($1)', [TICKET], LIVE_STAFF], ["select report_id from public.list_gallery_reports('open', 10)", [], LIVE_ADMIN],
+  ['select target_id from public.list_open_report_targets()', [], LIVE_ADMIN], ["select public.resolve_gallery_report($1, 'resolved', '')", [REPORT], LIVE_ADMIN],
+  ["select public.resolve_report_target('settlement', $1, 'resolved', '')", [TOWN], LIVE_ADMIN],
+  ['select public.set_curated($1, true, 1)', [TOWN], LIVE_ADMIN], ['select public.set_featured($1, true, 1)', [TOWN], LIVE_ADMIN], ['select public.set_featured_map($1, true, 1)', [MAP], LIVE_ADMIN],
+  ["select 1 as r from public.get_ai_pricing() as p where p ? 'usd'", [], LIVE_ADMIN],
+];
+
+describe('3: the account stands, and the sign-in is its own', () => {
+  it.each(Object.keys(SIGN_INS))('%s, at every table a staff rule opens', async (signIn) => {
+    for (const [table, may] of Object.entries(TABLES)) {
+      const said = await at(signIn, `select count(*)::int as n from public.${table}`);
+      const n = typeof said === 'string' ? 0 : said.rows[0].n;
+      if (may.includes(signIn)) expect(n, table).toBeGreaterThan(0); else expect(n, table).toBe(0);
+    }
+  });
+  it.each(Object.keys(SIGN_INS))('%s, at every staff function a page calls', async (signIn) => {
+    for (const [sql, params, may] of CALLS) {
+      const said = await at(signIn, sql, params);
+      if (may.includes(signIn)) expect(said.rows?.length, `${sql}: ${said}`).toBeGreaterThan(0);
+      else if (typeof said === 'string') expect(said, sql).toMatch(REFUSED);
+      else expect(said.rows, sql).toEqual([]);
+    }
+  });
+  it('an account with no session on record, and a token that names none, are asked nothing more', async () => {
+    await q('delete from public.current_account_session where user_id = $1', [id('admin')]);
+    expect((await at({ who: 'admin', session: ELSEWHERE }, 'select public.current_user_is_privileged() as r')).rows).toEqual([{ r: true }]);
+    await q('insert into public.current_account_session (user_id, session_id) values ($1, $2)', [id('admin'), HERE]);
+    expect((await at({ who: 'admin', session: '' }, 'select public.current_user_is_highest() as r')).rows).toEqual([{ r: true }]);
+    expect((await at({ who: 'admin', session: ELSEWHERE }, 'select public.current_user_is_highest() as r')).rows).toEqual([{ r: false }]);
+  });
+  it('a person reads their own request, warning and ticket whatever stands', async () => {
+    for (const table of ['deletion_requests', 'warnings', 'support_messages']) expect((await at({ who: 'owner', session: ELSEWHERE }, `select count(*)::int as n from public.${table}`)).rows[0].n, table).toBe(1);
+  });
+});
+
+const O = id('owner');
+/** Every staff function the server calls with an actor: its call, and the least role. */
+const ACTIONS = [
+  ["service_update_profile_metadata($1, $2, '{\"display_name\":\"name\"}'::jsonb, 'words')", [O], 'admin'], ["service_set_credits($1, $2, 7, 'words')", [O], 'admin'], ["service_adjust_credits($1, $2, 3, 'words')", [O], 'admin'],
+  ["issue_warning_with_message($1, $2, 'minor', 'words', 'subject', 'body')", [O], 'support'], ["add_internal_note($1, $2, 'words')", [O], 'support'],
+  ["set_account_disabled($1, $2, true, 'words')", [O], 'admin'], ["set_account_banned_with_message($1, $2, true, 'words', 'subject', 'body')", [O], 'admin'],
+  ["admin_soft_delete_settlement($1, $2, true, 'words')", [TOWN], 'admin'], ["admin_remove_gallery_item($1, $2, 'words')", [TOWN], 'admin'], ["admin_revoke_share_link($1, $2, 'words')", [TOWN], 'admin'],
+  ["admin_soft_delete_map($1, $2, true, 'words')", [MAP], 'admin'], ["admin_remove_gallery_map($1, $2, 'words')", [MAP], 'admin'], ["admin_set_content_banned($1, 'settlement', $2, true, 'words')", [TOWN], 'admin'],
+  ['admin_billing_summary($1, $2)', [O], 'support'], ['admin_diagnostic_bundle($1, $2, false, null)', [O], 'support'], ["admin_diagnostic_bundle($1, $2, true, 'words')", [O], 'admin'],
+  ['process_account_deletions($1, 7, 10)', [], 'admin'], ['claim_ticket($1, $2)', [TICKET], 'support'], ["set_ticket_status($1, $2, 'triage', 'words')", [TICKET], 'support'],
+  ["post_ticket_reply($1, $2, 'words', 'internal')", [TICKET], 'support'], ["link_ticket_faq($1, $2, 'faq')", [TICKET], 'support'],
+  ["create_operator_direct_message($1, $2, 'service', 'subject', 'body', 'custom_service')", [O], 'admin'], ["queue_operator_broadcast($1, 'service', 'subject', 'body', 'custom_service', 'all', 60)", [], 'admin'],
+];
+
+describe("7: the staff's actions through the server", () => {
+  it('a standing admin does every one, and a standing support its own', async () => {
+    for (const [call, params, least] of ACTIONS) {
+      expect(String(await server(`select to_jsonb(public.${call}) as r`, [id('admin'), ...params])), call).not.toMatch(RAISED);
+      const said = String(await server(`select to_jsonb(public.${call}) as r`, [id('support'), ...params]));
+      if (least === 'admin') expect(said, call).toMatch(REFUSED); else expect(said, call).not.toMatch(RAISED);
+    }
+  });
+  it.each([...Object.keys(PEOPLE).filter((p) => PEOPLE[p][2]), 'stranger', 'nobody'])('%s does none', async (who) => {
+    const actor = who === 'nobody' ? uid(999) : id(who);
+    for (const [call, params] of ACTIONS) expect(String(await server(`select to_jsonb(public.${call}) as r`, [actor, ...params])), call).toMatch(REFUSED);
+  });
+  it('a letter to every account asks for the second key', async () => {
+    for (const age of [null, -1, 301]) expect(await server("select public.queue_operator_broadcast($1, 'service', 's', 'b', 'custom_service', 'all', $2) as r", [id('admin'), age])).toMatch(/fresh password verification/);
+  });
+});
+
+/** The bodies that read a role from a profile, each with what it asks beside; a new one goes red here until it is read. */
+const READS_A_ROLE = {
+  'has_role(uuid,text[])': 'the account', 'current_user_is_privileged()': 'the account and the session', '_assert_service_admin_actor(uuid)': 'has_role',
+  'set_curated(uuid,boolean,integer)': 'current_user_is_privileged', 'set_featured(uuid,boolean,integer)': 'current_user_is_privileged', 'set_featured_map(uuid,boolean,integer)': 'current_user_is_privileged',
+  'create_operator_direct_message(uuid,uuid,text,text,text,text)': 'account_is_active', 'queue_operator_broadcast(uuid,text,text,text,text,text,integer)': 'account_is_active',
+  'get_ai_pricing()': 'current_user_is_privileged', 'spend_credits(text,text,text)': 'account_is_active', 'post_ticket_reply(uuid,uuid,text,text)': 'has_role and account_is_active', 'set_ticket_status(uuid,uuid,text,text)': 'has_role',
+};
+/** The rest, and why no staff right hangs on the role they read. */
+const NO_STAFF_RIGHT = {
+  'write_audit(text,uuid,text,text,text,jsonb,jsonb,boolean,boolean,boolean,uuid)': 'the label of a line',
+  'admin_diagnostic_bundle(uuid,uuid,boolean,text)': "the target's own", 'admin_user_full(uuid,text)': "the target's own", 'admin_user_summary(uuid)': "the target's own", 'reconcile_credit_balances()': "the target's own",
+  'admin_set_role(uuid,text)': 'the role it writes', 'service_update_profile_metadata(uuid,uuid,jsonb,text)': 'the role it writes',
+  'current_user_has_premium_access()': "a person's own plan", 'profile_has_premium_access(uuid)': "a person's own plan", 'enforce_save_limit()': "a person's own plan", 'first_hundred_roll()': 'who the roll leaves out',
+};
+
+describe('7: the bodies that read a role', () => {
+  it('are named here, every one, and each asks what it says', async () => {
+    const fns = await q("select p.oid::regprocedure::text as sig, p.prosrc as src from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'");
+    const plain = (src) => src.replace(/--[^\n]*/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/auth\.role\(\)/g, '').replace(/'(?:[^']|'')*'/g, "''");
+    const reads = fns.filter((f) => /\bprofiles\b/.test(plain(f.src)) && /\brole\b/.test(plain(f.src))).map((f) => f.sig).sort();
+    expect(reads).toEqual([...Object.keys(READS_A_ROLE), ...Object.keys(NO_STAFF_RIGHT)].sort());
+    const src = Object.fromEntries(fns.map((f) => [f.sig, plain(f.src)]));
+    for (const [sig, asks] of Object.entries(READS_A_ROLE)) {
+      for (const asked of asks.match(/has_role|current_user_is_privileged|account_is_active/g) ?? []) expect(src[sig], sig).toContain(`public.${asked}(`);
+      if (/the account/.test(asks)) for (const column of ['banned_at', 'disabled_at', 'deleted_at']) expect(src[sig], sig).toContain(`${column} is null`);
+      if (/the session/.test(asks)) expect(src[sig], sig).toContain('public.is_current_session()');
+    }
+    const rules = await q("select tablename || ': ' || policyname as rule from pg_policies where schemaname in ('public', 'storage') and coalesce(qual, '') || coalesce(with_check, '') ~ '\\mrole\\M'");
+    expect(rules.map((r) => r.rule)).toEqual(['profiles: Users update own profile (safe preferences only)']);
   });
 });
 
