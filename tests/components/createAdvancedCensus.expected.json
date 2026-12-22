@@ -314,7 +314,7 @@
    },
    {
     "kind": "button",
-    "name": "Help: Magic in the world?",
+    "name": "Help: Magic in the world",
     "text": "?",
     "expanded": "false"
    },
@@ -683,13 +683,13 @@
    },
    {
     "kind": "button",
-    "name": "Help: Magic in the world?",
+    "name": "Help: Magic in the world",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "choices",
-    "name": "Magic in the world?",
+    "name": "Magic in the world",
     "options": [
      "Yes",
      "No"
@@ -27629,7 +27629,7 @@
    },
    {
     "kind": "button",
-    "name": "Help: Magic in the world?",
+    "name": "Help: Magic in the world",
     "text": "?",
     "expanded": "false"
    },
@@ -28006,13 +28006,13 @@
    },
    {
     "kind": "button",
-    "name": "Help: Magic in the world?",
+    "name": "Help: Magic in the world",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "choices",
-    "name": "Magic in the world?",
+    "name": "Magic in the world",
     "options": [
      "Yes",
      "No"
