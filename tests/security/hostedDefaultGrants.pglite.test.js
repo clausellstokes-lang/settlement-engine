@@ -142,7 +142,7 @@ describe('the register guard: every class known, and both client roles held to i
     const digest = createHash('sha256').update(open.join('\n')).digest('hex');
     expect({ count: open.length, digest }).toEqual({ count: 53, digest: '00d084a9ef11f5ba982a24884ae79e450d9dbc8cc50324c5d04d0543ef28c355' });
     // The other side of the same line: a row moved from USER to ANYONE, or added there, moves this count.
-    expect(Object.values(FUNCTION_CLASSES).filter((c) => c === 'ANYONE').length).toBe(60);
+    expect(Object.values(FUNCTION_CLASSES).filter((c) => c === 'ANYONE').length).toBe(58);
   });
   // POINT 2: a trigger function is never called directly whatever its grant: every TRIGGER row returns type trigger, and a
   // direct call raises as anon and as authenticated.
@@ -296,8 +296,8 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
         '_gallery_apply_member_overrides(jsonb,jsonb,jsonb,boolean,boolean,boolean)',
         '_gallery_sanitize_public_json(jsonb,text[])',
         '_gallery_world_snapshot_is_safe(jsonb)',
-        // FIX 8: before 244 a client is handed this one (SERVER since 244)
-        'bump_map_import(text)',
+        // FIX 8: before 244 and 256 a client is handed these three (NOBODY since 256; SERVER since 244)
+        'admin_grant_credits(uuid,integer,text)', 'admin_set_role(uuid,text)', 'bump_map_import(text)',
         // FIX 4: before 232 the hosted default hands a client these two (NOBODY since 232)
         'has_role(uuid,text[])',
         'profile_has_premium_access(uuid)',
@@ -392,8 +392,8 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
     "create policy zz_or_folder on storage.objects for select using ((bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text) or true)",
     'drop policy zz_or_folder on storage.objects', 'rule storage.objects [SELECT]: zz_or_folder'));
   it('re-opened, the staff status rule on tickets re-opened to every caller under its own name: the check returns its row', () => reopened(
-    'alter policy "Elevated update support message status" on public.support_messages using (true) with check (true)',
-    'alter policy "Elevated update support message status" on public.support_messages using (public.current_user_is_support_or_higher()) with check (public.current_user_is_support_or_higher())',
+    'create policy "Elevated update support message status" on public.support_messages for update using (true) with check (true)',
+    'drop policy "Elevated update support message status" on public.support_messages',
     'rule public.support_messages [UPDATE]: Elevated update support message status'));
   it('a staff-only rule on one of those tables is not a row (every expression calls a staff test)', async () => {
     await chain.db.exec('create policy zz_staff on public.gallery_comments for update using (public.current_user_is_support_or_higher()) with check (public.current_user_is_support_or_higher())');
