@@ -345,3 +345,40 @@ scopedEnv.test('an account of the address that names no customer is still found 
   await deliver(w, strangers({}).bill);
   assertEquals([w.standing(THEM).customer, w.standing(THEM).credits], [NEW, 30]);
 });
+
+for (const [what, world, paid] of PAYMENTS) {
+  for (const [name, back] of Object.entries(RETURNS)) {
+    scopedEnv.test(`${what}, ${name}: every order of the two notices leaves the same, none of its credits and one row that says so`, async () => {
+      for (const order of orders<{ type: string; object: Row }>([paid, back])) {
+        for (const row of [order, order.flatMap((n) => [n, n]), [...order, ...order]]) {
+          for (const already of [true, false]) {
+            const w = world();
+            if (already) Object.assign(w.charge, back.stands);
+            for (const n of row) {
+              if (n === back) Object.assign(w.charge, back.stands);
+              await deliver(w, n);
+            }
+            assertEquals([w.standing().credits, w.tables.money_events.map((e) => e.status)], [0, [back.row]]);
+            // Given and taken back, each once: the account's own list tells the same in every order.
+            assertEquals(w.tables.credit_ledger.map((r) => [r.kind, r.source]).sort(), (world === pack
+              ? [['grant', 'purchase'], ['grant', 'redeem_code'], ['spend', 'purchase_clawback'], ['spend', 'purchase_clawback']]
+              : [['grant', 'auto_reload'], ['spend', 'purchase_clawback']]));
+          }
+        }
+      }
+    });
+  }
+}
+
+scopedEnv.test('how a payment stands could not be read: the notice is not taken for heard, and the next one does the whole', async () => {
+  for (const [, world, paid] of PAYMENTS) {
+    const w = world();
+    const answer = w.deps.stripeClient.paymentIntents.retrieve;
+    w.deps.stripeClient.paymentIntents.retrieve = () => Promise.reject(new Error('no answer'));
+    await assertRejects(() => deliver(w, paid), Error, 'no answer');
+    w.deps.stripeClient.paymentIntents.retrieve = answer;
+    w.charge.amount_refunded = 499;
+    await deliver(w, paid);
+    assertEquals([w.standing().credits, w.tables.money_events.map((e) => e.status)], [0, ['refunded']]);
+  }
+});

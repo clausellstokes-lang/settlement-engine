@@ -20,6 +20,9 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   file: 3 red on the base. Eight plants red, taken out.
 - unit 4 (C) HELD: an account opens thirty payment pages an hour (create-checkout, by ingest_check_rate, fail-closed). Two cases in
   purchaseDoor.test.ts, red on the base; three plants red, taken out.
+- unit 5 (A) HELD: a one-time payment is asked how it stands once it has given what it buys, and one already returned or disputed gives its
+  credits back at once; its row says so. The PDF's half stands by 235 (the ground) and is not built again. noticesInAnyOrder: seven cases
+  more, red on the base; six plants red, taken out.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).

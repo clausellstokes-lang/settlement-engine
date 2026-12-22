@@ -1676,23 +1676,60 @@ async function writeMoneyEvent(
   }
 }
 
-/** Retrieve a one-time payment's hosted receipt via payment_intent → latest_charge.
- *  One extra Stripe call on the fulfillment path; the caller isolates it so a miss
- *  leaves receipt_url NULL (honest degradation) without dropping the ledger row. */
-async function captureChargeReceipt(
+type ChargeStanding = {
+  receiptUrl: string | null;
+  chargeId: string | null;
+  /** How the payment stands at the minute it is asked; null: neither returned nor disputed. */
+  reversal: ChargeReversalClass | null;
+};
+
+/** Read a one-time payment's charge via payment_intent → latest_charge: its hosted
+ *  receipt, and whether it was returned or disputed. One Stripe call on the
+ *  fulfillment path. */
+async function readChargeStanding(
   stripeApi: typeof stripe,
   paymentIntentId: string,
-): Promise<{ receiptUrl: string | null; chargeId: string | null }> {
+): Promise<ChargeStanding> {
   const pi = await stripeApi.paymentIntents.retrieve(paymentIntentId, { expand: ['latest_charge'] });
   const charge = pi?.latest_charge;
   if (charge && typeof charge === 'object') {
-    return { receiptUrl: (charge as Stripe.Charge).receipt_url ?? null, chargeId: (charge as Stripe.Charge).id ?? null };
+    const returned = typeof charge.amount_refunded === 'number' && charge.amount_refunded > 0;
+    return {
+      receiptUrl: charge.receipt_url ?? null,
+      chargeId: charge.id ?? null,
+      reversal: returned
+        ? (charge.amount_refunded < charge.amount ? 'partial_refund' : 'full_refund')
+        : charge.disputed === true ? 'dispute' : null,
+    };
   }
-  return { receiptUrl: null, chargeId: null };
+  return { receiptUrl: null, chargeId: null, reversal: null };
+}
+
+/**
+ * IN ANY ORDER: once a one-time payment has given what it buys, the payment service
+ * is asked how it stands, and one already returned or disputed gives its credits
+ * back at once (system_clawback_credits reverses each grant once). A failure here is
+ * thrown on, and the notice comes again: every step before it bears a second run.
+ */
+async function settleOneTimePayment(
+  supabase: ReturnType<typeof adminClient>,
+  stripeApi: typeof stripe,
+  paymentIntentId: string,
+  creditKey: string,
+): Promise<ChargeStanding> {
+  const standing = await readChargeStanding(stripeApi, paymentIntentId);
+  if (standing.reversal) await clawbackCreditPackForSession(supabase, creditKey, standing.reversal);
+  return standing;
+}
+
+/** The mirrored row's status for a payment that stands reversed; nothing for one that does not (the table's 'paid'). */
+function reversedRowStatus(standing: ChargeStanding | null): { status?: 'refunded' | 'disputed' } {
+  if (!standing?.reversal) return {};
+  return { status: standing.reversal === 'dispute' ? 'disputed' : 'refunded' };
 }
 
 /** Mirror ONE checkout fulfillment into money_events (event_key sess:{id}). One-time
- *  products capture the charge receipt (payment_intent → latest_charge); subscription
+ *  products carry the charge's receipt and standing, already read by the caller; subscription
  *  starts capture the hosted invoice receipt (session.invoice). Subscriptions are
  *  mirrored HERE (the *_start row); their renewals come from invoice.paid on
  *  billing_reason='subscription_cycle', so a Checkout-created subscription — which
@@ -1704,6 +1741,7 @@ async function mirrorCheckoutMoneyEvent(
   kind: MoneyEventKind,
   userId: string | null,
   credits: number,
+  standing: ChargeStanding | null = null,
 ): Promise<void> {
   try {
     const isSubscription = kind === 'subscription_start' || kind === 'surveyor_start';
@@ -1712,15 +1750,15 @@ async function mirrorCheckoutMoneyEvent(
     const invoiceId = typeof session.invoice === 'string'
       ? session.invoice : session.invoice?.id ?? null;
 
-    let receiptUrl: string | null = null;
-    let chargeId: string | null = null;
+    let receiptUrl: string | null = standing?.receiptUrl ?? null;
+    let chargeId: string | null = standing?.chargeId ?? null;
     try {
       if (isSubscription && invoiceId) {
         const inv = await stripeApi.invoices.retrieve(invoiceId);
         receiptUrl = inv?.hosted_invoice_url ?? null;
         chargeId = typeof inv?.charge === 'string' ? inv.charge : (inv?.charge as Stripe.Charge | null)?.id ?? null;
-      } else if (!isSubscription && paymentIntentId) {
-        const cap = await captureChargeReceipt(stripeApi, paymentIntentId);
+      } else if (!isSubscription && paymentIntentId && !standing) {
+        const cap = await readChargeStanding(stripeApi, paymentIntentId);
         receiptUrl = cap.receiptUrl;
         chargeId = cap.chargeId;
       }
@@ -1743,6 +1781,7 @@ async function mirrorCheckoutMoneyEvent(
       stripe_invoice_id: invoiceId,
       stripe_payment_intent_id: paymentIntentId,
       stripe_charge_id: chargeId,
+      ...reversedRowStatus(standing),
     });
   } catch (err) {
     logError('stripe-webhook', userId, err, { stage: 'mirror_checkout_money_event', session_id: session.id, kind });
@@ -2547,8 +2586,9 @@ async function handleInactiveAccountSubscription(
  * Grant reloaded credits, complete the attempt, and mirror the money event.
  *
  * Grant/bind/complete database failures throw, releasing the event claim so
- * Stripe can redeliver. The credit grant is idempotent on the PaymentIntent key;
- * receipt and ledger mirroring remain best-effort after authoritative steps.
+ * Stripe can redeliver, and so does a failure to read how the payment stands. The
+ * credit grant is idempotent on the PaymentIntent key; the ledger mirror remains
+ * best-effort after authoritative steps.
  */
 async function handleAutoReloadSucceeded(
   supabase: ReturnType<typeof adminClient>,
@@ -2706,15 +2746,7 @@ async function handleAutoReloadSucceeded(
     }
   }
 
-  let receiptUrl: string | null = null;
-  let chargeId: string | null = null;
-  try {
-    const cap = await captureChargeReceipt(stripeApi, pi.id);
-    receiptUrl = cap.receiptUrl;
-    chargeId = cap.chargeId;
-  } catch (err) {
-    logError('stripe-webhook', userId, err, { stage: 'auto_reload_receipt', payment_intent: pi.id });
-  }
+  const standing = await settleOneTimePayment(supabase, stripeApi, pi.id, pi.id);
   await writeMoneyEvent(supabase, {
     event_key: `pi:${pi.id}`,
     user_id: userId,
@@ -2724,9 +2756,10 @@ async function handleAutoReloadSucceeded(
       : (typeof pi.amount === 'number' ? pi.amount : 0),
     currency: pi.currency ?? 'usd',
     description: describeMoneyKind('auto_reload', { credits }),
-    receipt_url: receiptUrl,
+    receipt_url: standing.receiptUrl,
     stripe_payment_intent_id: pi.id,
-    stripe_charge_id: chargeId,
+    stripe_charge_id: standing.chargeId,
+    ...reversedRowStatus(standing),
   });
 }
 
@@ -3066,6 +3099,13 @@ async function dispatchStripeEvent(
         throw new Error(`Unhandled checkout product: ${product || '(missing)'} (session=${session.id})`);
       }
 
+      // A one-time payment (a subscription's session carries no payment of its own).
+      const oneTimePaymentId = typeof session.payment_intent === 'string'
+        ? session.payment_intent : session.payment_intent?.id ?? null;
+      const standing = oneTimePaymentId
+        ? await settleOneTimePayment(supabase, stripeApi, oneTimePaymentId, session.id)
+        : null;
+
       // MONEY LEDGER MIRROR (156): one money_events row per successful fulfilment.
       // Runs only after the branches above complete — the unpaid-defer and the
       // out-of-order dead-subscription paths `break` before reaching here, so no
@@ -3078,7 +3118,7 @@ async function dispatchStripeEvent(
       else if (product === 'surveyor') mirrorKind = 'surveyor_start';
       else if (credits > 0) mirrorKind = 'credit_pack';
       if (mirrorKind) {
-        await mirrorCheckoutMoneyEvent(supabase, stripeApi, session, mirrorKind, userId ?? null, credits);
+        await mirrorCheckoutMoneyEvent(supabase, stripeApi, session, mirrorKind, userId ?? null, credits, standing);
       }
       break;
     }
