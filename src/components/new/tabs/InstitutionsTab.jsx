@@ -163,7 +163,7 @@ export function House({ entry, ctx, kind, runAddress }) {
   if (!fabric && (backs.length > 0 || authored || mayEditBacks)) {
     lines.push({ label: 'Backs', value: (
       <span className="lk-houses-links" data-testid="institution-backs">
-        {backs.map((back, i) => <React.Fragment key={back.faction}>{i > 0 && ' '}<span className="lk-houses-name"><EntityLink id={factionIdFromName(back.faction) || back.faction} type="faction" fallback={powerSentenceName(back.faction)} verbatim={powerSentenceName(back.faction) !== back.faction} style={LOOK_LINK_STYLE} /></span></React.Fragment>)}
+        {backs.map((back, i) => <React.Fragment key={back.faction}>{i > 0 && ', '}<span className="lk-houses-name"><EntityLink id={factionIdFromName(back.faction) || back.faction} type="faction" fallback={powerSentenceName(back.faction)} verbatim={powerSentenceName(back.faction) !== back.faction} style={LOOK_LINK_STYLE} /></span></React.Fragment>)}
         {backs.length === 0 && <em>nobody</em>}
         {authored && <span className="lk-houses-mark" title="Named by you">✎ YOU</span>}
         {mayEditBacks && !editingBacks && <BacksQuill label={label} house={inst} />}
@@ -176,7 +176,7 @@ export function House({ entry, ctx, kind, runAddress }) {
         {services.map((svc, j) => {
           const entity = serviceEntityOf(svc);
           const after = serviceMarkWords(svc, marks.serviceStoppedBy, marks.serviceShortBy);
-          return <React.Fragment key={`${entity.id}-${j}`}>{j > 0 && ' '}<span className="lk-houses-name"><EntityLink id={entityIdFor('service', entity)} type="service" fallback={institutionHouseLabelShownIn(svc.name, settlement)} style={LOOK_LINK_STYLE} />{after && <em>{after}</em>}</span></React.Fragment>;
+          return <React.Fragment key={`${entity.id}-${j}`}>{j > 0 && ', '}<span className="lk-houses-name"><EntityLink id={entityIdFor('service', entity)} type="service" fallback={institutionHouseLabelShownIn(svc.name, settlement)} style={LOOK_LINK_STYLE} />{after && <em>{after}</em>}</span></React.Fragment>;
         })}
       </span>
     ) });
