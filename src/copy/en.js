@@ -975,6 +975,7 @@ export const en = Object.freeze({
     referralBodyFounder:   'Give your account ID to a friend. When they enter it at their first subscription, they get a free month of Cartographer and you get 10 credits.',
     referralCopy:          'Copy account ID',
     referralCopied:        'Copied',
+    referralLoading:       'Loading your account ID…',
     referralNoId:          'Your account ID did not load. Reload the page.',
     // Redeem block (107). Unknown / expired / exhausted codes all read the
     // same line on purpose, mirroring the validator's anti-enumeration.
@@ -982,9 +983,9 @@ export const en = Object.freeze({
     redeemPlaceholder:     'SFC-XXXXXXXXXXXX',
     redeemApply:           'Apply',
     redeemChecking:        'Checking the code…',
-    redeemValid:           'Code accepted. Choose a purchase to use it.',
+    redeemValid:           'Code accepted.',
     redeemAlreadyUsed:     'This account has used that code.',
-    redeemInvalid:         'That code is not valid.',
+    redeemInvalid:         'That code is not valid. Check it and try again.',
     redeemCheckFailed:     'The code was not checked. Try again.',
     redeemUnavailable:     'Codes cannot be checked here.',
     redeemChoosePurchase:  'Choose a purchase',

@@ -80,6 +80,16 @@ describe('ReferralCard — account ID + copy', () => {
     await screen.findByText(t('account.referralCopied'));
   });
 
+  test('while the ID is on its way the page says so; only a failure says that it failed (row 913)', async () => {
+    let answer = (/** @type {string|null} */ _n) => {};
+    mocks.getAccountNumber.mockReturnValue(new Promise((r) => { answer = r; }));
+    render(<ReferralCard auth={{ isFounder: false }} />);
+    expect(screen.getByText('Loading your account ID…')).toBeTruthy();
+    answer(null);
+    expect(await screen.findByText('Your account ID did not load. Reload the page.')).toBeTruthy();
+    expect(screen.queryByText('Loading your account ID…')).toBeNull(); // anchored: the failure's line above
+  });
+
   test('non-founders read the month pitch; founders read the credits variant', async () => {
     mocks.getAccountNumber.mockResolvedValue('SF-ABC1234');
     const { unmount } = render(<ReferralCard auth={{ isFounder: false }} />);

@@ -109,7 +109,7 @@ export function ReferralCard({ auth }) {
             </Button>
           </div>
         ) : (
-          <span style={{ fontSize: FS['14'], color: SECOND }}>{t('account.referralNoId')}</span>
+          <span style={{ fontSize: FS['14'], color: SECOND }}>{t(accountNumber === null ? 'account.referralLoading' : 'account.referralNoId')}</span>
         )}
       </div>
     </div>

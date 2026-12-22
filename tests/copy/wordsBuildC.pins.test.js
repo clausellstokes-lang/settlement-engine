@@ -168,8 +168,8 @@ export const ROWS = [
   ['RULED-8', 'RF2', 'src/copy/en.js', 'you both get a month on us.', "'Give your account ID to a friend. When they enter it at their first subscription, you each get a free month of Cartographer.'"],
   ['RULED-8', 'RD1', 'src/copy/en.js', "'Redeem a Code'", "redeemLabel:           'Redeem code',"],
   ['RULED-8', 'RD2', 'src/copy/en.js', 'Enter a code and we will check it', null],
-  ['RULED-8', 'RD4', 'src/copy/en.js', 'It will be applied at checkout.', "'Code accepted. Choose a purchase to use it.'"],
-  ['RULED-8', 'RD6', 'src/copy/en.js', "'That code is not live.'", "'That code is not valid.'"],
+  ['RULED-8', 'RD4', 'src/copy/en.js', 'It will be applied at checkout.', "redeemValid:           'Code accepted.',"],
+  ['RULED-8', 'RD6', 'src/copy/en.js', "'That code is not live.'", "'That code is not valid. Check it and try again.'"],
   // RULED-8 (group 3): Messages, Support and tickets, Data, Preferences, AI and keys, the sign-out.
   ['RULED-8', 'MS2', 'src/components/account/OperatorMessagesProvider.jsx', "'Messages could not be loaded.'", "'Your messages did not load.'"],
   ['RULED-8', 'MS3', 'src/components/account/OperatorMessagesProvider.jsx', 'invalid pagination cursor', "error: 'Earlier messages did not load.' }"],
