@@ -58,8 +58,8 @@ export default function AccountSubscriptionSection({
   // pill, and the way to the credit packs is not drawn.
   // 'Manage subscription' is not gated: billing stays reachable.
   const purchasesAreOpen = purchasesOpen();
-  // A FOUNDER PAYS NOTHING, so no subscription is offered to manage unless one is still running (row 915): the profile names
-  // the one that is, and the server clears it when it ends. A reading that failed keeps the press: it is the one road to
+  // A FOUNDER PAYS NOTHING, so no subscription is offered to manage unless one is still named (row 915): what is read is whether
+  // the profile holds a subscription's id. A reading that failed keeps the press: it is the one road to
   // cancelling.
   const userId = auth?.user?.id || null;
   const isFounder = Boolean(auth?.isFounder);
