@@ -7,14 +7,17 @@
 import { describe, expect, it } from 'vitest';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
+
 describe('COHERENCE-POWERS-8 #565 · the steward\'s note reads whole', () => {
-  it('rr2s-town-plague_onset-rand-1 (the app\'s shape): "each would say it does", never "both would say themselves"', async () => {
+  it('rr2s-town-calm-rand-9 (the app\'s shape): "each would say it does", never "both would say themselves"', async () => {
     await loadGenerationLawPayloads();
-    const cfg = birthConfig({ ...DEFAULT_CONFIG, settType: 'town', selectedStressesRandom: false, selectedStresses: ['plague_onset'], _randomizePriorities: true });
-    const s = /** @type {any} */ (generateSettlementPipeline(cfg, null, { seed: 'rr2s-town-plague_onset-rand-1', customContent: {} }));
+    const cfg = birthConfig({ ...DEFAULT_CONFIG, settType: 'town', selectedStressesRandom: false, selectedStresses: [], _randomizePriorities: true });
+    const s = /** @type {any} */ (generateSettlementPipeline(cfg, null, { seed: 'rr2s-town-calm-rand-9', customContent: {} }));
     const text = JSON.stringify(s.powerStructure.factions.map((/** @type {any} */ f) => f.desc));
     expect(text).toContain('Which one actually governs depends on the day and the question; each would say it does.');
     expectAbsentWithAnchor(text, 'both would say themselves', 'each would say it does', 'the steward note reads whole');

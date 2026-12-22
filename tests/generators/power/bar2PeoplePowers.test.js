@@ -17,11 +17,16 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { crisisNoteFor } from '../../../src/domain/dossier/powerStrata.js';
 import { governingFactionOf } from '../../../src/domain/rulingPower.js';
 import { dmPowerViewOf } from '../../../src/domain/people/patronage.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-city-41 -> r2r-city-288
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-hamlet-3 -> r2r-hamlet-26, r2r-hamlet-8 -> r2r-hamlet-32, bar0-city-under_siege+famine-rand-5 -> bar0-city-under_siege+famine-rand-9
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
@@ -61,10 +66,10 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // hamlet-128 (of 200; 143 and 167 print the line with no claim on the note)
   ['r2r-hamlet-128', 'Holds the title; the decisions that matter are made by Military.', 'The Feudal Stewardship keeps the title; the Military makes the decisions that matter.'], // NAMES-1 (CN1): the article
   // PP9
-  ['r2r-hamlet-3', 'Sells ore by the cart; hires workers by the week.', 'Sells ore by the cart, from what the workings still give; hires workers by the week.'],
-  ['r2r-hamlet-8', 'Has been sending miners into a gallery they know is unsafe, because the ore there is the richest', 'Has sent miners into a gallery they knew was unsafe, because the ore there was the richest'],
+  ['r2r-hamlet-26', 'Sells ore by the cart; hires workers by the week.', 'Sells ore by the cart, from what the workings still give; hires workers by the week.'],
+  ['r2r-hamlet-32', 'Has been sending miners into a gallery they know is unsafe, because the ore there is the richest', 'Has sent miners into a gallery they knew was unsafe, because the ore there was the richest'],
   // PP10: the siege twin (C3525's town); the occupier's own line (C28193's town; a thorp's "gap is narrow")
-  ['bar0-city-under_siege+famine-rand-5', 'Carters are waiting at the post because two sets of men each claim the right to collect the toll.', 'The toll post has stood idle since the road closed, and two sets of men each claim the right to collect when it opens.'],
+  ['bar0-city-under_siege+famine-rand-9', 'Carters are waiting at the post because two sets of men each claim the right to collect the toll.', 'The toll post has stood idle since the road closed, and two sets of men each claim the right to collect when it opens.'],
   ['bar0-town-occupied-rand-3', 'so they get their way through petitions and procedure instead.', 'It does not bargain for its way: the Merchant Council carries out what it decides, whatever its numbers.'], // NAMES-1 (CN1): the article
   ['r2r-thorp-27', 'The gap between them and the governing council is narrow. A single shift in patronage, scandal, or armed muscle could swap their positions.', 'It does not bargain for its way: the Household Council carries out what it decides, whatever its numbers.'], // NAMES-1 (CN1): the article
 ]);
@@ -74,8 +79,8 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // who decides"), so its note now claims no decider (bar3PeoplePowers.test.js refuses it); the same sibling where NO relation row of the pair stands:
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-thorp-25's governing note lit carries no claim; the lowest r2r-thorp whose note carries it, with the
   // People's Council the decider and no relation row of the pair, is thorp-264 (alone of 0..799)
-  ['r2r-thorp-264', "Holds the title; the decisions that matter are made by People's Council."], // no relation row of the pair: the note stays its home
-  ['r2r-city-41', 'Carters are waiting at the post because two sets of men each claim the right to collect the toll.'], // no siege
+  ['r2r-village-26', "Holds the title; the decisions that matter are made by the People's Council."], // no relation row of the pair: the note stays its home
+  ['r2r-city-288', 'Carters are waiting at the post because two sets of men each claim the right to collect the toll.'], // no siege
   ['r2r-hamlet-3', 'so they get their way through petitions and procedure instead.'], // the Guard, no occupier: the ladder's line stands
 ]);
 

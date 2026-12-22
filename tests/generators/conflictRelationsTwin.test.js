@@ -10,8 +10,11 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** the census's 720 shape @param {string} seed */
@@ -24,7 +27,7 @@ function born(seed) {
 }
 /** [town, the pair the conflicts hold at HIGH] — the readers' rows 09930..10588 (WORKLIST-DISPLAY-CIVIC) */
 const REFUSED = /** @type {Array<[string, string, string]>} */ ([
-  ['r2s-monster_pressure-metropolis-0', 'Grand Merchant Senate', 'Military/Guard'],
+  ['r2s-monster_pressure-metropolis-22', 'City-State Council', 'Military'], // RE-PICKED BY THE PREMISE 2026-12-22 (was metropolis-0), as the two below
   // RE-PICKED BY THE PREMISE (births (d) re-deal, 2026-12-21, the chair's ruling D): a town born now names its military power
   // "Military", and the births re-deal the quarrels; each row below is the lowest of its family of 200 whose conflicts hold the
   // seat and the Military at HIGH beside a symbiotic or dependent row (was r2s-insurgency-metropolis-3, Ducal Governorship ~
@@ -33,7 +36,7 @@ const REFUSED = /** @type {Array<[string, string, string]>} */ ([
   // RE-PICKED BY THE PREMISE (the flip, 2026-11-23, CLOSE-5 F-SEAT): r2s-religious_conversion-metropolis-1's Grand Merchant
   // Oligarchy ~ Military/Guard row is drawn 'competitive' lit; metropolis-4 is the lowest of its family (of 200, lit) whose
   // conflicts hold the seat and the Military/Guard at HIGH beside a symbiotic or dependent row (the premise's own predicate)
-  ['r2s-religious_conversion-metropolis-13', 'City-State Council', 'Military'],
+  ['r2s-religious_conversion-metropolis-4', 'Grand Guild Consortium', 'Military'], // RE-PICKED BY THE PREMISE 2026-12-22 (was metropolis-13)
 ]);
 /** @type {Record<string, any>} */
 const births = {};

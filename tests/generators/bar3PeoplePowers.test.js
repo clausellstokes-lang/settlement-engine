@@ -9,9 +9,12 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { APPEARS_TO_GOVERN, crisisNoteFor } from '../../src/domain/dossier/powerStrata.js';
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** the census's 720 shape (r2r-) @param {string} seed */
@@ -36,10 +39,10 @@ const ROWS = /** @type {Array<[string, string]>} */ ([
 ]);
 /** KEEP: [town, the deciding power still named] (no relation row of the pair) */
 const KEEP = /** @type {Array<[string, string]>} */ ([
-  // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-thorp-25's governing note lit carries no claim; the lowest r2r-thorp whose note carries it, with the
-  // People's Council the decider and no relation row of the pair, is thorp-264 (alone of 0..799)
-  ['r2r-thorp-264', "People's Council"],
-  ['r2r-town-5', "People's Council"],
+  // RE-PICKED 2026-12-22: thorp-264's note carries no claim any more; the two lowest that name the People's Council the decider with no relation
+  // row of the pair. A power stands in a sentence with its article (the chair's ruling of 2026-12-21)
+  ['r2r-town-5', "the People's Council"],
+  ['r2r-village-26', "the People's Council"],
 ]);
 
 /** @type {Record<string, { note: string, raw: string }>} */

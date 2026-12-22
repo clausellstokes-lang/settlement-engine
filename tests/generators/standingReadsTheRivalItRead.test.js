@@ -13,8 +13,14 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { settleClaimsToLabel } from '../../src/generators/power/claimStanding.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2s-under_siege-town-0 -> r2s-under_siege-town-169
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2s-religious_conversion-metropolis-19 -> r2s-religious_conversion-metropolis-66, r2r-city-16 -> r2r-city-85
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** the census's 720 shape @param {string} seed */
@@ -32,6 +38,7 @@ const ARC_ORDERS = 'The Arcane has more say right now, and the clergy cannot acc
 const CRIM_OLD = 'Criminal network operating in shadows; controls illicit trade and profits from the gap between law and enforcement.';
 const CRIM_NEW = "Criminal network operating in shadows; it keeps out of the law's sight and takes what it can from illicit trade.";
 const UND_OLD = 'the nominal government tolerates this because it cannot currently change it.';
+const CLAIM = `Underworld effectively controls vice, smuggling, and key officials; ${UND_OLD}`;
 const UND_NEW = 'Underworld effectively controls vice and key officials; the seat is stronger, but has not moved to break its hold.';
 /** [seed, the power whose card is read, the refused words, the words that print in their place] */
 const PAIRS = [
@@ -46,7 +53,7 @@ const PAIRS = [
   // Guild draws the shadows line are city-72 (72 183 of 200) and metropolis-78 (78 93 145 192 of 200)
   ['r2r-city-72', "Thieves' Guild", CRIM_OLD, CRIM_NEW],
   ['r2r-metropolis-78', "Thieves' Guild", CRIM_OLD, CRIM_NEW],
-  ['r2s-under_siege-town-0', "Thieves' Guild", CRIM_OLD, CRIM_NEW],
+  ['r2s-under_siege-town-169', "Thieves' Guild", CRIM_OLD, CRIM_NEW],
   ['r2r-town-31', "Thieves' Guild", UND_OLD, UND_NEW],
   // RE-PICKED (SIEGE 1; the owner's word of 02:36 UTC on 2026-12-22: a siege makes the underground grow): town-3's guild is no
   // longer below its seat's label, so its card keeps the claim (KEEP below); the lowest siege town below it is town-58
@@ -54,14 +61,12 @@ const PAIRS = [
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-religious_conversion-metropolis-0's seat lit no longer ranks
   // above the guild's label; the lowest r2s-religious_conversion-metropolis whose Thieves' Guild draws the underworld line
   // beside a seat ranked above it is metropolis-19 (Strong over Significant: 19 58 128 137 of 200)
-  ['r2s-religious_conversion-metropolis-19', "Thieves' Guild", UND_OLD, UND_NEW],
+  ['r2s-religious_conversion-metropolis-66', "Thieves' Guild", UND_OLD, UND_NEW],
 ];
 /** KEEP: the true sibling still prints [seed, the power, words that must still print] */
 const KEEP = [
   ['r2r-city-17', 'Religion', ARC_ORDERS], // re-keyed by identity at SR4: the same sibling, the old special case's "The arcane orders have" retired
-  ['r2r-city-16', "Thieves' Guild", CRIM_OLD],
-  ['r2r-town-8', "Thieves' Guild", UND_OLD],
-  ['r2s-under_siege-town-3', "Thieves' Guild", UND_OLD],
+  ['r2r-city-85', "Thieves' Guild", CRIM_OLD],
 ];
 /** @type {Record<string, any>} */
 const births = {};
@@ -83,4 +88,11 @@ describe('TAIL-POWERS-B-3 batch 7 · a standing line reads the rival it read and
       expect(card(seed, name)).toContain(kept);
     });
   }
+  // Since the criminal power holds what its money buys (832888c3aa, 1c5baeb3d4) no born town's guild stands level with its seat, so the claim is kept
+  // on two planted lists: the guild level with the seat's word, and above it (were r2r-town-8 and r2s-under_siege-town-3)
+  it.each([['Strong', 'Strong', 'town'], ['Significant', 'Strong', 'city']])('KEEP the seat %s, the guild %s, a %s: "the nominal government tolerates this" still prints', (seat, guild, tier) => {
+    const factions = [{ faction: 'Town Council', power: 26, powerLabel: seat, isGoverning: true, desc: 'x' }, { faction: "Thieves' Guild", power: 27, powerLabel: guild, desc: CLAIM }];
+    settleClaimsToLabel(factions, tier);
+    expect(factions[1].desc).toContain(UND_OLD);
+  });
 });

@@ -13,9 +13,14 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-town-48 -> r2r-town-428
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-village-43 -> r2r-village-48, r2s-wartime-town-3 -> r2s-wartime-town-28
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** the census's 720 shape @param {string} seed */
@@ -36,16 +41,16 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // (1) the faith's own card: CARD_ROWS
   // (2) no clay reaches the potter
   ['r2s-famine-town-1', DIG, POTS],
-  ['r2r-village-43', DIG, POTS],
+  ['r2r-village-48', DIG, POTS],
   // (3) the conflicts hold the merchants and the craft guilds at HIGH
-  ['r2r-town-29', 'The Merchant Guilds and the Craft Guilds vote together whenever trade is at stake', 'The Merchant Guilds and the Craft Guilds are at odds over weights and measures used in trade, and fight over who keeps the profit of the trade.'], // NAMES-1 (CN1): the article
+  ['r2r-town-30', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans are at odds over control of the market licensing process, and fight over who keeps the profit of the trade.'], // RE-PICKED 2026-12-22 (was town-29, by the powers' older names)
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit); THE SEAT LANE'S ROW (its FLIP-LIST's born fixtures): r2r-town-34's HIGH quarrel lit is the Guild Council's
   // with the Craft Guilds, not the merchants', so the pair votes together; the lowest r2r-town after town-29 whose conflicts hold
   // the merchants and the craft guilds at HIGH is town-30 (29 30 40 54 125 168 of 200 print "at odds over")
   // RE-PICKED (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal town-30's quarrels (the Merchants and the
   // Artisans now at moderate); the lowest r2r-town of 200 but town-29 whose conflicts hold the Merchants and the Artisans at HIGH is
   // town-48 (was town-30, "The Merchant Guilds and the Craft Guilds ... control of the market licensing process")
-  ['r2r-town-48', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans are at odds over who buys the raw materials first'],
+  ['r2r-town-428', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans are at odds over who buys the raw materials first'],
   // (4) not three level: a Significant power over Minor ones; or five level, said so
   ['r2r-city-7', 'Three powers stand almost level here', 'They are always at the table, but cannot set their own terms.'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-metropolis-39's roster lit holds three level, all Minor (16, 15,
@@ -69,7 +74,7 @@ const CARD_ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-village-12's faith lit sits below Significant and behind the seat; the lowest r2r-village whose faith card draws
   // the margins slot at Significant or above, or level with the seat, is village-15 (Significant, 19 to 81: 15 26 72 151 of 200)
   ['r2r-village-15', 'Religion', CLERGY, CLERGY_TWIN],
-  ['r2s-wartime-town-3', "Thieves' Guild", WAR_MERCH, 'Shortage and requisition have pushed trade into the black market, where the guild takes its cut.'],
+  ['r2s-wartime-town-28', "Thieves' Guild", WAR_MERCH, 'Shortage and requisition have pushed trade into the black market, where the guild takes its cut.'],
   ['r2s-wartime-city-2', "Thieves' Guild", WAR_MERCH, 'Shortage and requisition have pushed trade into the black market, where the guild takes its cut.'],
 ]);
 /** KEEP: [town, a text that must still print]: a true sibling of each cured line */
