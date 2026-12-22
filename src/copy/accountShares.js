@@ -18,7 +18,7 @@ export const ACCOUNT_SHARES = Object.freeze({
   removeControl: 'Remove from the Gallery',
   endControl: 'End link',
   /** The line under each confirm question. */
-  confirmNote: 'It cannot be shared again while sharing is under development.',
+  confirmNote: 'It cannot be shared again while shared maps and campaigns are under development.',
   /** The confirm step's buttons. */
   removeConfirm: 'Remove',
   endConfirm: 'End link',
