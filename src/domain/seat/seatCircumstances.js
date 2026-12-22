@@ -42,6 +42,7 @@ import { FACTION_ARCHETYPES as A } from '../factionArchetypes.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { contestKindOf, isVeiledRow, SEAT_CIRCUMSTANCES } from './seatTable.js';
 import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored creditor verdict
+import { seatOfRecord } from './seatRead.js';
 
 /**
  * ⭐ THE ONE DIAL: the contest's kind read (CS4) and its circumstance factors (CS5), lit together. DARK. The type is the
@@ -95,7 +96,8 @@ function stressTypesOf(s) {
 function openPowersOf(s) {
   const governing = governingFactionOf(/** @type {import('../rulingPower.js').RulingPowerSettlement} */ (/** @type {unknown} */ (s)));
   return list(bag(s.powerStructure).factions)
-    .filter((f) => f && f !== governing && !isVeiledRow(f))
+    // the power in the seat is a power like the others where the government stands apart from it: guilds that rule still lead the crafts
+    .filter((f) => f && (f !== governing || !!seatOfRecord(s)) && !isVeiledRow(f))
     .map((f) => bag(f));
 }
 
@@ -104,6 +106,12 @@ const strongestOf = (open, kind) => Math.max(0, ...open.filter((f) => contestKin
 
 /** A row's modifiers. @param {Record<string, unknown>} f @returns {unknown[]} */
 const modifiersOf = (f) => list(f.modifiers);
+
+/** Whether the record says the seat is empty: its seat's own word, else the governing row's modifier. @param {Record<string, unknown>} s @param {Record<string, unknown>} governing @returns {boolean} */
+function seatStandsEmpty(s, governing) {
+  const seat = seatOfRecord(s);
+  return seat ? seat.vacant === true : modifiersOf(governing).includes('vacant');
+}
 
 /** The income sources, each `{ source, percentage }`. @param {Record<string, unknown>} s @returns {Record<string, unknown>[]} */
 const incomeOf = (s) => list(bag(s.economicState).incomeSources).map((row) => bag(row));
@@ -149,7 +157,7 @@ const READS = Object.freeze({
     const legitimacy = bag(bag(s.powerStructure).publicLegitimacy);
     const governing = bag(governingFactionOf(/** @type {import('../rulingPower.js').RulingPowerSettlement} */ (/** @type {unknown} */ (s))));
     return legitimacy.isContested === true || legitimacy.isLegitimacyCrisis === true
-      || modifiersOf(governing).includes('vacant')
+      || seatStandsEmpty(s, governing)
       || stress.has('succession_void') || stress.has('politically_fractured');
   },
   // the indebted stress, or an open power named for creditors
@@ -169,7 +177,7 @@ export function seatVacantOf(settlement) {
   if (!settlement || typeof settlement !== 'object') return false;
   const s = bag(settlement);
   const governing = bag(governingFactionOf(/** @type {import('../rulingPower.js').RulingPowerSettlement} */ (/** @type {unknown} */ (s))));
-  return modifiersOf(governing).includes('vacant') || stressTypesOf(s).has('succession_void');
+  return seatStandsEmpty(s, governing) || stressTypesOf(s).has('succession_void');
 }
 
 /**

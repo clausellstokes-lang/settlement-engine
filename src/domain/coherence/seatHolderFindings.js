@@ -42,6 +42,7 @@ import { seatTitleRankOf, isOfficeStandIn } from '../dossier/seatHolder.js';
 import { npcInFaction, ladderFactionKey } from '../worldPulse/npcLadderFactionMembership.js';
 import { rankIn } from '../people/membership.js';
 import { seatsByHolder } from '../seat/seatLaw.js';
+import { seatOfRecord } from '../seat/seatRead.js';
 import { SEAT_HOLDER_PATTERNS } from '../../data/seatHolderLines.js'; // VACANT: the holder's lines, recognised by the table's own patterns
 
 /** @typedef {import('../dossier/seatHolder.js').SeatSettlement} SeatSettlement */
@@ -59,9 +60,10 @@ import { SEAT_HOLDER_PATTERNS } from '../../data/seatHolderLines.js'; // VACANT:
  * fault a held one.
  * @param {ReadonlyArray<unknown>} factions @param {object} form the governing row
  * @param {unknown} relations the record's relation rows @param {boolean} empty the chain's `missing_seat`
+ * @param {boolean} [ranked] the record holds its government apart from the power in the seat
  * @returns {SeatFinding[]}
  */
-function holderLineFindings(factions, form, relations, empty) {
+function holderLineFindings(factions, form, relations, empty, ranked = false) {
   const standing = SEAT_HOLDER_PATTERNS[empty ? 'standing' : 'standingVacant'];
   const relation = SEAT_HOLDER_PATTERNS[empty ? 'relation' : 'relationVacant'];
   /** @param {ReadonlyArray<RegExp>} patterns @param {string} text @returns {string | null} the first line a pattern finds, its sentence's opening cut */
@@ -79,7 +81,8 @@ function holderLineFindings(factions, form, relations, empty) {
   const out = [];
   for (const entry of factions) {
     const f = entry && typeof entry === 'object' ? /** @type {Record<string, unknown>} */ (entry) : null;
-    const desc = f && f !== formRow && typeof f.desc === 'string' ? f.desc : null;
+    // where the record has a seat the marked row is the holder itself, and the holder's line stands on its card
+    const desc = f && (f !== formRow || ranked) && typeof f.desc === 'string' ? f.desc : null;
     if (!f || desc === null) continue;
     const line = found(standing, desc);
     if (line) out.push({ code, detail: `${String(f.faction || '')}: "${line}"` });
@@ -119,7 +122,7 @@ export function seatHolderFindings(settlement) {
   // VACANT: the holder's lines first, under the seat law, before the empty seat's return
   if (seatsByHolder(settlement)) {
     const relations = /** @type {{ powerStructure?: { factionRelationships?: unknown } } | null | undefined} */ (settlement)?.powerStructure?.factionRelationships;
-    findings.push(...holderLineFindings(factions, governing, relations, chain.absence?.kind === 'missing_seat'));
+    findings.push(...holderLineFindings(factions, governing, relations, chain.absence?.kind === 'missing_seat', seatOfRecord(settlement) !== null));
   }
 
   // A stand-in filed in the seat's office inside the governing faction.

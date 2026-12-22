@@ -146,7 +146,7 @@ describe('every other carry of 204 holds with a hidden name in the leaf it compa
     for (const served of [out, client(OTHER_CARRIES)]) {
       expect(served.defenseProfile.institutions.watch[0].desc).toBe(`The DM desc of the ${HIDDEN_POWER_MASK} house.`);
       expect(served.relationships[0].npc1Role).toBe(`Agent of the ${HIDDEN_POWER_MASK}`);
-      expect(served.stressors[0].castRoles).toBe(`The DM cast of the ${HIDDEN_POWER_MASK}.`);
+      expect('castRoles' in served.stressors[0]).toBe(false); // RE-AIMED (10): a crisis's parts are kept back with the plot hooks (233)
       servedWithout(OTHER_CARRIES, served, ['ORIGWORDS', 'Velvet Hand', EDITED_AT], 'the other carries');
     }
     expect(sorted(out)).toBe(sorted(client(OTHER_CARRIES)));

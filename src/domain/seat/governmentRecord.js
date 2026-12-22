@@ -195,11 +195,11 @@ const summed = (a, b) => (isNumber(a) || isNumber(b) ? (isNumber(a) ? a : 0) + (
  * Returns a NEW structure. Laying the same decision twice gives the same bytes. Never adds a law marker.
  *
  * THE SHARE of the power's row, before the whole is brought to 100:
- *   - a marked row stands that is not the power (an old record's council): the power's own figure and that row's, and the row goes;
+ *   - at a fold, a marked row stands that is not the power (an old record's council): the power's own figure and that row's, and the row goes;
  *     where the decision's own power had no row, the new row takes the old one's place;
  *   - the structure carries a `seat` already: the parts of the outgoing seat are lifted off its row, and the row in the seat now is
  *     its own weight over (1 less the decision's two parts); a power with no weight of its own takes the office's points as they are;
- *   - neither (a birth): the row's figure is the power's own, and the same division gives the whole. A power whose whole figure is
+ *   - neither (a birth): the mark moves and no row goes; the row's figure is the power's own, and the same division gives the whole. A power whose whole figure is
  *     the office's (parts of 1) stands with the figure its row was handed with.
  * @param {SeatedPowerStructure} ps the roster, with or without a marked council row
  * @param {SeatDecision} decision
@@ -212,8 +212,9 @@ export function layGovernment(ps, decision) {
   const old = ps?.seat && typeof ps.seat === 'object' ? ps.seat : null;
   const marked = markedRowOf(ps);
   const found = rows.find((row) => nameOf(row) === power) || null;
-  // an unfolded record's marked row is the government itself, unless it already is the power
-  const council = !old && marked && marked !== found ? marked : null;
+  // an unfolded record's marked row is the government itself, unless it already is the power. At a birth no government is a row: a
+  // marked row that the decision does not name is a power whose first answer did not hold, and it keeps its row and its figure
+  const council = decision.from === 'folded' && !old && marked && marked !== found ? marked : null;
   const parts = seatPart(decision);
 
   /** @type {PowerRow} */
@@ -395,6 +396,23 @@ export function withStandingBack(ps) {
     ...decision, ...back.government, power: back.power, kind: back.kind,
     sex: /** @type {'male' | 'female' | null} */ (back.sex), officePart: back.officePart, crisis: null, standing: null, why: null,
   });
+}
+
+/**
+ * Is the marked row the power itself? Yes where the record carries a seat; no on a weighed record, whose mark is the office's again,
+ * nor on a record from before the government left the list.
+ * @param {SeatedPowerStructure | null | undefined} ps @returns {boolean}
+ */
+export const markIsThePower = (ps) => !!ps?.seat && ps.seat.holder === undefined;
+
+/**
+ * What the power in the seat weighs without its office and without a crisis: its OWN weight. On any other record the marked row's figure.
+ * @param {SeatedPowerStructure | null | undefined} ps @returns {number}
+ */
+export function ownWeightOf(ps) {
+  const row = markedRowOf(ps);
+  if (!row || !isNumber(row.power)) return 0;
+  return markIsThePower(ps) ? row.power * (1 - seatPart(ps?.seat)) : row.power;
 }
 
 // ── The readers ────────────────────────────────────────────────────────────

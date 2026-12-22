@@ -587,7 +587,9 @@ export const GENERATION_LAWS = Object.freeze({
       + 'on every classified BIRTH and a new place reads its form of government, the holder of its '
       + 'seat and the person in it apart; a saved place keeps the law it was born under. This row '
       + 'read "THE DIAL IS DARK, and that is the chair\'s ruling (a) of 2026-11-20, not an omission" '
-      + 'until that day. Its module is a zero-import leaf, so the edge brings nothing behind it.',
+      + 'until that day. Its module is a zero-import leaf, so the edge brings nothing behind it. '
+      + 'VERSION 3, the grid of governments (one power in the seat, its government rolled once beside it), stands in the '
+      + 'same module behind the same dial and is not minted: the dial moves to it on the owner\'s word alone.',
   }),
   fortune: Object.freeze({
     mint: 'newSettlementFortuneLaw',

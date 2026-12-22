@@ -119,6 +119,7 @@ export const CRISIS_PAGE_COPY = Object.freeze({
  * @property {boolean} edited     the DM spoke
  * @property {CrisisPageStake[]} stakes
  * @property {CrisisPageLever[]} levers
+ * @property {boolean} castHeld  the entry holds a cast at all (a shared copy may come without one)
  * @property {Array<{ id: string, label: string, text: string }>} seeFirst
  * @property {string} ifNothingIsDone
  *
@@ -304,6 +305,7 @@ export function composeCrisisPage(settlement) {
         holderName: l.holderName,
         holderDoorId: l.holderId ? castDoorId(s, 'npc', l.holderId) : null,
       })),
+      castHeld: 'cast' in entry,
       seeFirst: (entry.cast?.playersSeeFirst || []).flatMap((id) => facts.filter((f) => f.id === id).map((f) => ({ id: f.id, label: f.label, text: f.text }))),
       ifNothingIsDone: churchLineShown(str(entry.viabilityNote), /** @type {never} */ (s)), // SOUTH ASIAN BUILD 1, U1
     };

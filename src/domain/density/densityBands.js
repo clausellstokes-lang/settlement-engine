@@ -358,6 +358,16 @@ export function bandsForTier(tier) {
   return DENSITY_BANDS[tierKey(tier)];
 }
 
+/**
+ * HOW MANY POWERS STAND (GOVERNMENT ONE 11): the table counts the government among the powers, as every list did when it was drawn up.
+ * Where the record carries a `seat` the government is no row, so the least and the most are one lower; never under one, so a thorp of
+ * one row is the Elders alone. Read here and not written into the table, whose figures are the density law's signature.
+ * @template {{ min: number, max: number }} B @param {B} band @param {unknown} seat the record's `powerStructure.seat` @returns {{ min: number, max: number }}
+ */
+export function powersBesideGovernment(band, seat) {
+  return seat ? { min: Math.max(1, band.min - 1), max: Math.max(1, band.max - 1) } : band;
+}
+
 /** The rank ceiling for a tier. @param {string|null|undefined} tier @returns {string} */
 export function rankCeilingForTier(tier) {
   return RANK_CEILING_BY_TIER[tierKey(tier)] || 'pillar';

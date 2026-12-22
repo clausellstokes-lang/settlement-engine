@@ -148,12 +148,14 @@ describe('AR-4 · the players\' chip of a veiled power reads its printed name', 
       const owner = bornAt(seed, dials);
       const page = partyPageOf(owner);
       const ruler = (page.powerStructure?.factions || []).find((f) => f.isGoverning);
-      expect(ruler && isVeiledPower(ruler), 'anchored: the ruler is a power the veil classes as veiled').toBe(true);
+      const own = (owner.powerStructure?.factions || []).find((f) => f.isGoverning);
+      expect(own && isVeiledPower(own), 'anchored: the ruler is a power the veil classes as veiled').toBe(true);
+      expect(isVeiledPower(ruler), 'ONE 4: on the players\' record the seat wears the reader\'s face').toBe(false);
       const chip = LABEL[printedNameArchetypeOf(ruler.faction)];
       expect(chip, 'anchored').toBe('Government');
-      const esc = ruler.faction.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const headOf = (text) => new RegExp(`${esc} Holds the seat(?:, (?:uncontested|contested|could lose it))?(?: · (?:Dominant|Strong|Significant|Minor|Suppressed))?(?: · (Criminal|Government))?`).exec(text);
-      const players = headOf(tabText(page, { publicDossier: true }));
+      const headOf = (text, name = own.faction) => new RegExp(`${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} Holds the seat(?:, (?:uncontested|contested|could lose it))?(?: · (?:Dominant|Strong|Significant|Minor|Suppressed))?(?: · (Criminal|Government))?`).exec(text);
+      const players = headOf(tabText(page, { publicDossier: true }), ruler.faction);
+      expect(headOf(tabText(page, { publicDossier: true })), 'ONE 4: the seat\'s own name is nowhere at the head').toBeNull(); // anchored: the head stands under the face's name, the line above
       expect(players, 'the ruler\'s head').toBeTruthy();
       expect(players[1], 'no kind').toBeUndefined(); // anchored: the head itself, the line above
       const preview = headOf(tabText(owner, { playerView: true }));

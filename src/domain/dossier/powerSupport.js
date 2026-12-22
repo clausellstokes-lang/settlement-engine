@@ -58,6 +58,7 @@ import { orderByName } from '../../design/organic/lookOrder.js'; // the editing 
 import { backingRowFor } from '../../data/institutionBacking.js'; import { baseRowOf } from '../institutions/backingBase.js'; // POWER LAW (unit 5): the base of a house's support, in layers
 import { FACE_SEAT, faceOfInstitution, familyOfInstitution, isFabricInstitution } from '../../data/institutionalCatalog.js';
 import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored craft verdict
+import { markIsThePower } from '../seat/governmentRecord.js';
 
 /**
  * The four reasons a house stands behind a power:
@@ -735,6 +736,9 @@ export function backingLedger(settlement) {
 }
 
 
+/** The share of its backing that a house of every trade owes whoever governs. */
+const OFFICE_TENTH = 0.1 + 1e-9;
+
 /**
  * Map each power faction (by display name) to the institutions that stand behind it. Returns
  * a Map keyed by the faction display name; each value is an ordered list of SupportEdge, the
@@ -758,6 +762,8 @@ export function deriveFactionSupport(settlement) {
     const key = nameOf(f);
     if (key && !byFaction.has(key)) byFaction.set(key, []);
   }
+  const seated = governingFactionOf(/** @type {any} */ (settlement));
+  const oweOfficeOnly = markIsThePower(/** @type {any} */ (settlement).powerStructure) && /** @type {any} */ (settlement).powerStructure.seat.kind !== 'government' ? alignedWhy('government') : null;
   const backs = houseBacksShownOf(settlement); // BAR6-POWERS (10f-backs): the page's reading
   for (const inst of institutions) {
     const name = String(inst?.name || '');
@@ -765,6 +771,9 @@ export function deriveFactionSupport(settlement) {
       // a share at nought backs nobody (the powers chair's ruling of 2026-12-21): the list and its count read only backs above
       // nought; a house nothing landed on still answers to the seat (the default, at no weight)
       if (!(back.share > 0) && back.basis !== 'default') continue;
+      // the tenth that every house owes whoever governs is the office's, and stood behind the old council's own row; it puts no house
+      // behind the power in the seat (the Mages' guild is not the Merchants' because the Merchants rule). No share moves.
+      if (oweOfficeOnly && back.why === oweOfficeOnly && back.share <= OFFICE_TENTH && nameOf(seated) === back.faction) continue;
       const bucket = byFaction.get(back.faction);
       if (bucket) bucket.push({ institution: inst, name, basis: back.basis, why: back.why });
     }

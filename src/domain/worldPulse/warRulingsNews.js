@@ -12,6 +12,7 @@
  * `ruler_books_compromised`, which is structurally DM-only and covert.
  */
 
+import { printedRuleNameOf, seatOfRecord } from '../seat/seatRead.js';
 import { warRulingReceipt, WAR_RULING_KINDS } from './eventProse.js';
 import { stablePart } from './stablePart.js';
 
@@ -273,7 +274,10 @@ export function warRulingNewsEntry({ evidence = null, snapshot = null, now = nul
   const factionId = privateBooks
     ? text(row.patronId || row.factionId)
     : text(row.factionId || row.installerFactionId || row.governingFactionId);
-  const faction = factionName(
+  // where the only power named is the one in the seat, the news names the government
+  const ofTheSeat = !privateBooks && !text(row.factionId || row.installerFactionId) && factionId;
+  const seated = ofTheSeat ? settlementOf(itemFor(snapshot, settlementId)) : null;
+  const faction = (seated && seatOfRecord(seated) ? printedRuleNameOf(seated, () => '') : '') || factionName(
     snapshot,
     privateBooks ? text(row.patronId || settlementId) : settlementId,
     factionId,

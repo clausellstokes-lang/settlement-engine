@@ -41,8 +41,8 @@ export function CrisisSections({ settlement, printedFacts = [] }) {
           {s.stakes.length ? <Label>{CRISIS_PAGE_COPY.stakes}</Label> : null}
           {stakes.rows.map((k) => <Line key={k.factionId}>{`${powerNameInSentence(k.factionId, true)} ${CRISIS_PAGE_COPY.stake[stakeWordOf(k.factionId, k.stake)]} · ${k.reason}`}</Line>)}
           {stakes.untouched ? <Line>{stakes.untouched}</Line> : null}
-          <Label>{CRISIS_PAGE_COPY.levers}</Label>
-          {s.levers.length ? s.levers.map((l) => <Line key={l.institution}>{l.holderName ? `${institutionHouseLabelShownIn(l.institution, settlement)}, held by ${l.holderName}.` : `${institutionHouseLabelShownIn(l.institution, settlement)}.`}</Line>) : <Line>{CRISIS_PAGE_COPY.noLevers}</Line>}
+          {s.castHeld || s.levers.length ? <Label>{CRISIS_PAGE_COPY.levers}</Label> : null}
+          {s.levers.length ? s.levers.map((l) => <Line key={l.institution}>{l.holderName ? `${institutionHouseLabelShownIn(l.institution, settlement)}, held by ${l.holderName}.` : `${institutionHouseLabelShownIn(l.institution, settlement)}.`}</Line>) : s.castHeld ? <Line>{CRISIS_PAGE_COPY.noLevers}</Line> : null}
           {seeFirst.length ? <Label>{CRISIS_PAGE_COPY.seeFirst}</Label> : null}
           {seeFirst.map((f) => <Line key={f.id}>{`${f.label}: ${f.text}`}</Line>)}
           {s.ifNothingIsDone ? <Label>{CRISIS_PAGE_COPY.ifNothing}</Label> : null}

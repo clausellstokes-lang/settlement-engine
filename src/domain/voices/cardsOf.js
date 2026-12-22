@@ -43,6 +43,7 @@ import { isHideableHouse, isVeiledPower } from '../people/cardVeil.js';
 import { isCriminalPower } from '../people/allegiance.js';
 import { seatHouseFaceOf } from '../dossier/seatHolder.js';
 import { derivePowerStrata } from '../dossier/powerStrata.js';
+import { printedRuleNameOf } from '../seat/seatRead.js';
 import { composeCrisisPage } from '../crisis/crisisPage.js';
 import { STAKE_REASONS } from '../crisis/crisisCast.js';
 import { crisisNounOf, isVentureMark, rowShortOf, rowStoppedBy, stoppingCrisesOf } from '../display/crisisStoppedRow.js';
@@ -221,7 +222,7 @@ export function cardsOf(settlement, options = {}) {
   const contendersRead = coupContenders(/** @type {never} */ (s));
   const band = contendersRead ? coupRiskLabel(contendersRead) : null;
   const seatMembers = new Set(npcs.filter((n) => [...seatNames].some((p) => holdsMembership(n, p))).map((n) => str(n.id)));
-  const fillSeat = seatName ? powerNameWithArticle(seatName, false) : '';
+  const fillSeat = seatName ? powerNameWithArticle(printedRuleNameOf(s, () => seatName), false) : ''; // the seat is the government's
   const stopping = stoppingCrisesOf(s);
   const lever = new Set(crises.flatMap((c) => [...c.levers.map((l) => str(l.institution)), ...c.cast.filter((r) => r.kind === 'institution').map((r) => str(r.id))]));
   const stakes = new Set(crises.flatMap((c) => c.stakes.map((k) => str(k.factionId))));

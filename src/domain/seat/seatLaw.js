@@ -17,7 +17,7 @@
  *      existed. While the dial sits at the default, `newSettlementSeatLaw()` returns an EMPTY
  *      object, so the create boundary spreads not one byte.
  *   2. A CLOSED MEMBERSHIP READ THAT FAILS CLOSED. Only an enabled version that is not the
- *      default selects anything; absent, garbage, a string, NaN, an unshipped v3 all read as 1.
+ *      default selects anything; absent, garbage, a string, NaN, an unshipped v4 all read as 1.
  *      ⚠ STRICTER THAN THE TEMPLATE ON ONE POINT, BY THE BRIEF: the living-content reader coerces
  *      with `Number(value)`, so the string '2' reads as 2 there; here only the NUMBER 2 does. A
  *      marker is minted as a number and nothing in the estate writes it as a string, so a string
@@ -59,15 +59,19 @@
 export const SEAT_LAW_CONFIG_KEY = '_seatLawVersion';
 
 /** The seat-law versions this build can generate under: 1 is the dormant default (absent means
- *  1), 2 is the seat law (the form, the holder and the person read apart).
+ *  1), 2 is the seat law (the form, the holder and the person read apart), 3 the law of the grid
+ *  (one power holds the seat, its government a name beside it: `data/governmentGrid.js`).
  *  @type {ReadonlyArray<number>} */
-export const SEAT_LAW_VERSIONS = Object.freeze([1, 2]);
+export const SEAT_LAW_VERSIONS = Object.freeze([1, 2, 3]);
 
 /** The default (dormant) seat-law version: today's seat, unchanged. */
 export const DEFAULT_SEAT_LAW_VERSION = SEAT_LAW_VERSIONS[0];
 
 /** The version the seat law (the holder of the seat, read apart from the form) runs under. */
 export const HOLDER_SEAT_LAW_VERSION = SEAT_LAW_VERSIONS[1];
+
+/** The version the grid of governments runs under. NOT LIT: the dial below moves on the owner's word alone. */
+export const GRID_SEAT_LAW_VERSION = SEAT_LAW_VERSIONS[2];
 
 /** ⭐ THE ONE DIAL — the seat law a NEWLY-created world mints under. AT THE DEFAULT: lighting it is
  *  U8, on the owner's word, and reverting is the same one line.
@@ -119,10 +123,17 @@ export function resolveSeatLawVersion(configOrSettlement) {
   return readSeatLawVersion(bag?.[SEAT_LAW_CONFIG_KEY]);
 }
 
-/** Was this world born under the seat law (the holder read apart from the form)?
+/** Was this world born under the seat law (the holder read apart from the form), or under a later one?
  *  @param {unknown} configOrSettlement @returns {boolean} */
 export function seatsByHolder(configOrSettlement) {
-  return resolveSeatLawVersion(configOrSettlement) === HOLDER_SEAT_LAW_VERSION;
+  return resolveSeatLawVersion(configOrSettlement) >= HOLDER_SEAT_LAW_VERSION;
+}
+
+/** Was this world born under the grid's law: one power in the seat, decided once by the ranking and by legitimacy, and one
+ *  roll for the way it rules? A MAKER asks this; a reader asks the record (`powerStructure.seat`).
+ *  @param {unknown} configOrSettlement @returns {boolean} */
+export function ruledByTheGrid(configOrSettlement) {
+  return resolveSeatLawVersion(configOrSettlement) >= GRID_SEAT_LAW_VERSION;
 }
 
 /**

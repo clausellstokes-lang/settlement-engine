@@ -201,7 +201,7 @@ export function powerHeadline(power, _identity) {
   if (!power) return null;
   const govType = power.head?.government || (power.governmentType ? humanize(power.governmentType).toLowerCase() : null); // the governments, ONE 9: a government's name keeps its capitals
   const factions = (power.factions || []).filter(f => !(power.head && f?.of)); // ONE 13: a bloc leans on a power and is not counted beside it
-  const top = factions.find(f => f?.isGoverning) || (power.head ? undefined : factions[0]);
+  const top = factions.find(f => f?.isGoverning); // GOVERNMENT ONE 11: never the first row for the seat
   const challenger = factions.filter(f => !f?.isGoverning).sort((a, b) => (b?.power || 0) - (a?.power || 0))[0];
 
   if (!govType && !top) return null;

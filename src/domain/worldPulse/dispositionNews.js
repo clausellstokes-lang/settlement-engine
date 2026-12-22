@@ -6,6 +6,7 @@
  * quiet tick, invents a slot value, prints a stock/band token, or samples RNG.
  */
 
+import { printedRuleNameOf } from '../seat/seatRead.js';
 import { dispositionReceipt } from './eventProse.js';
 import { deityPressureOf } from './dispositionProfile.js';
 import { stablePart } from './stablePart.js';
@@ -124,7 +125,7 @@ function truthfulSlots(settlement) {
   const factions = Array.isArray(power.factions) ? power.factions : [];
   const governing = factions.find((f) => f && typeof f === 'object'
     && /** @type {{isGoverning?:unknown}} */ (f).isGoverning === true);
-  const house = labelOf(power.governingName) || labelOf(governing);
+  const house = printedRuleNameOf(settlement, () => labelOf(power.governingName) || labelOf(governing) || '') || null;
   const economy = settlement.economicState && typeof settlement.economicState === 'object'
     ? /** @type {{primaryExports?:unknown[]}} */ (settlement.economicState)
     : {};

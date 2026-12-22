@@ -61,6 +61,9 @@ export function presentFactionNames(settlement) {
     const n = norm(f?.faction || f?.name);
     if (n) set.add(n);
   }
+  // the government is no power, and no power may take its name
+  const government = norm(/** @type {{ government?: string } | undefined} */ (settlement?.powerStructure)?.government);
+  if (government) set.add(government);
   return set;
 }
 

@@ -14,6 +14,7 @@ import { propagateImpairment } from '../entities/propagate.js';
 import { withActiveCondition, withoutActiveCondition, conditionIdFromArchetype } from '../activeConditions.js';
 import { crisisOnset, crisisResolve, withStressorResolved } from '../crisisLifecycle.js';
 import { transferRulingPower } from '../rulingPower.js';
+import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { WAR_STRESSOR_TYPES, INFILTRATION_STRESSOR_TYPES, INFILTRATION_TARGET_RELATIONSHIPS } from '../worldPulse/warStressorTypes.js';
 import { canonicalRelationshipLabel, relationshipDefinition } from '../relationships/canonicalRelationship.js';
@@ -751,7 +752,9 @@ function changeRulingPower(/** @type {MutEntity} */ s, /** @type {MutEntity} */ 
     causes: [{
       source: 'event',
       eventId: event.id,
-      detail: `${result.transfer.authorityName} took power by ${cause}; the government now sits as a ${result.transfer.toGovernment.toLowerCase()}.`,
+      detail: result.settlement?.powerStructure?.seat
+        ? `${powerNameWithArticle(result.transfer.authorityName, true)} took power by ${cause}; the government is now ${powerNameWithArticle(result.transfer.toGovernment)}.`
+        : `${result.transfer.authorityName} took power by ${cause}; the government now sits as a ${result.transfer.toGovernment.toLowerCase()}.`,
     }],
   });
 }

@@ -23,6 +23,7 @@
 import { allegianceOf } from '../people/allegiance.js';
 import { membershipsOf } from '../people/membership.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
+import { seatOfRecord } from '../seat/seatRead.js';
 
 /**
  * The names of the people who answer to a criminal house through their office, in cast order.
@@ -33,13 +34,24 @@ export function officialsInCriminalPayOf(record) {
   const npcs = Array.isArray(record?.npcs) ? /** @type {unknown[]} */ (record.npcs) : [];
   const governing = governingFactionOf(/** @type {import('../rulingPower.js').RulingPowerSettlement} */ (/** @type {unknown} */ (record || {})));
   const ruler = governing ? nameOf(governing) : null;
+  const sitsInGovernment = sitsInGovernmentOf(record, ruler);
   return npcs
     .filter((card) => {
       const a = allegianceOf(card);
       if (!a) return false;
-      return a.via === 'office' || (ruler !== null && membershipsOf(card).some((m) => m.power === ruler));
+      return a.via === 'office' || sitsInGovernment(card);
     })
     .map((card) => String(/** @type {{ name?: unknown }} */ (card)?.name ?? ''));
+}
+
+/**
+ * Who sits in the government: a member of the governing row; where the record has a seat the row is a whole power, and only its first
+ * three sit in the government.
+ * @param {unknown} record @param {string | null} ruler @returns {(card: unknown) => boolean}
+ */
+function sitsInGovernmentOf(record, ruler) {
+  const ranked = seatOfRecord(record) !== null;
+  return (card) => ruler !== null && membershipsOf(card).some((m) => m.power === ruler && (!ranked || Number.isInteger(m.rank)));
 }
 
 /** The cast categories whose people hold a public office (the hall's and the watch's). */
@@ -57,11 +69,12 @@ export function corruptOfficialsOf(record) {
   const npcs = Array.isArray(record?.npcs) ? /** @type {unknown[]} */ (record.npcs) : [];
   const governing = governingFactionOf(/** @type {import('../rulingPower.js').RulingPowerSettlement} */ (/** @type {unknown} */ (record || {})));
   const ruler = governing ? nameOf(governing) : null;
+  const sitsInGovernment = sitsInGovernmentOf(record, ruler);
   return npcs
     .filter((card) => {
       const c = /** @type {{ personality?: { flaw?: unknown } | null, category?: unknown }} */ (card);
       if (c?.personality?.flaw !== 'corrupt') return false;
-      return OFFICE_CATEGORIES.includes(String(c.category ?? '')) || (ruler !== null && membershipsOf(card).some((m) => m.power === ruler));
+      return OFFICE_CATEGORIES.includes(String(c.category ?? '')) || sitsInGovernment(card);
     })
     .map((card) => String(/** @type {{ name?: unknown }} */ (card)?.name ?? ''));
 }

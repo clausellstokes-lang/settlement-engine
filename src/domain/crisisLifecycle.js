@@ -45,6 +45,7 @@ import { archetypeForStressor, promoteStressorsToConditions } from './conditionP
 // drags stressorDynamics/stressorGates into first paint). See stressorsCore.js.
 import { STRESSOR_CATALOG, normalizeStressor } from './worldPulse/stressorsCore.js';
 import { GEN_TO_PULSE_TYPE, pulseTypeForStressorKey } from './stressorPicker.js';
+import { seatAfterCrisis } from './seat/changeOfRuler.js';
 
 /** @typedef {import('./types.js').Event} Event */
 /** @typedef {import('./activeConditions.js').ActiveCondition} ActiveCondition */
@@ -516,6 +517,14 @@ function windDownCrisis(s, { types, label: labelOverride, origin }) {
   // settlement no-op posture above.
   if (removed || wound) {
     next = withStressorResolved(next, [removed?.type, ...candidates]);
+  }
+  // the government the crisis raised leaves with it, and a seat an occupier held goes back (`seat/changeOfRuler.js`), with no roll
+  const ps = next.powerStructure;
+  if (ps?.seat) {
+    const standing = ['stressors', 'stress', 'stresses'].flatMap((k) => (Array.isArray(next[k]) ? next[k] : next[k] ? [next[k]] : []))
+      .map((/** @type {{ type?: unknown } | null} */ e) => String(e?.type || ''));
+    const seated = seatAfterCrisis(ps, [removed?.type, ...candidates].map((t) => String(t || '')), standing);
+    if (seated !== ps) next = { ...next, powerStructure: seated };
   }
   return { settlement: next, removed, wound };
 }

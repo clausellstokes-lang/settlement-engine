@@ -1,0 +1,250 @@
+/**
+ * tests/security/readersFace.pglite.test.js: THE READER'S FACE ON THE SERVER (migration 254), on the whole chain, as a reader reads.
+ *
+ * WHAT IS GUARANTEED: the server's face of a record is the browser's, word for word; every road a reader has serves it (the Gallery's
+ * page, its tile, the private link, the import, a shared map); the whole share is the maker's own opening and is served as it stands;
+ * and what the maker closed stays closed when the settlement's record takes its new shape.
+ */
+import { beforeAll, describe, expect, it } from 'vitest';
+import { chainDb } from './migrationChainPglite.js';
+import { forged, laid, holderFor, wayAt, seatRow } from './readersFaceTowns.js';
+import { closedSeat, readerFaceOf, readerFaceOverridesOf, readerSeat, seatBesideClosed } from '../../src/domain/seat/readerFace.js';
+import { READER_SEAT_KEYS, toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
+import { BASE_POWER_WORDS } from '../../src/data/basePowerNames.js';
+import { pluralPowerName } from '../../src/data/people/powerSentenceName.js';
+
+const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
+const OWNER = '00000000-0000-0000-0000-000000254001';
+const READER = '00000000-0000-0000-0000-000000254002';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const RED = 'The Red Hand';
+const FOLK = { way: 'office', box: 'folk.town.office', name: 'Town Mayor', title: 'Mayor', desc: 'The townsfolk choose a mayor.', modifier: null, modifiers: [], verdicts: { ruler: 'civic', body: false, office: null, form: {} } };
+/** A town laid in the new shape. */
+const TOWN = { name: 'Face Ford', tier: 'town', pressureSentence: "The Red Hand's hold is weak.", population: 1200,
+  powerStructure: { governingName: RED, government: 'HOLDER GOVERNMENT', stability: 'Stable',
+    seat: { v: 1, from: 'born', kind: 'criminal', sex: 'male', way: 'office', box: 'crime.town.office', name: 'HOLDER GOVERNMENT', title: 'HOLDER TITLE', desc: 'HOLDER WORDS', modifier: 'HOLDER MODIFIER', modifiers: [],
+      verdicts: null, officePart: 0, crisis: null, standing: null, folk: FOLK, why: { seat: 'strongest', way: [{ key: 'walls' }] }, vacant: false, captureState: 'HOLDER STATE' },
+    factions: [{ faction: 'Merchants', power: 45, category: 'economy', desc: 'Merchant words' }, { faction: RED, power: 30, category: 'criminal', isGoverning: true, desc: 'HOLDER ROW', formerNames: ['Council of Syndics'] }, { faction: 'Religion', power: 25, category: 'religious' }],
+    conflicts: [{ parties: [RED, 'Merchants'], issue: 'A well', stakes: 'Water', desc: 'The Red Hand and the Merchants are in low conflict over a well. The stakes are water.' }] },
+  npcs: [{ id: 'npc_den_1', name: 'Ada', role: 'HOLDER ROLE', title: 'HOLDER ROLE', category: 'criminal', institution: { kind: 'house', key: 'Den', title: 'HOLDER ROLE', veiled: true }, memberships: [{ power: RED, rank: 1, share: 1, veiled: true }] }],
+  history: { currentTensions: [{ name: 'Dues', factions: [RED, 'Merchants'], description: 'Dues are owed.' }] } };
+
+let q;
+let as;
+/** A settlement of the owner's, shared the way named. */
+async function shared(id, data, { way = 'gallery', overrides = {}, dm = false, tags = [], importable = false, log = null } = {}) {
+  await q(`insert into public.settlements(id, user_id, name, tier, data, gallery_member_overrides, gallery_share_dm, gallery_tags, gallery_importable, campaign_state)
+    values ($1, $2, 'T', 'town', $3::jsonb, $4::jsonb, $5, $6, $7, $8::jsonb)`, [id, OWNER, JSON.stringify(data), JSON.stringify(overrides), dm, tags, importable, log ? JSON.stringify(log) : null]);
+  const col = way === 'gallery' ? "is_public = true, public_slug = 's-' || right(id::text, 4), visibility = 'public'" : "unlisted_slug = 'u-' || right(id::text, 4), visibility = 'unlisted'";
+  await q(`update public.settlements set ${col} where id = $1`, [id]);
+}
+const id = (n) => `00000000-0000-0000-0000-00000025${String(n).padStart(4, '0')}`;
+const page = async (n) => (await as('anon', '', () => q('select * from public.get_gallery_dossier($1)', [`s-${String(n).padStart(4, '0')}`])))[0];
+const link = async (n) => (await as('anon', '', () => q('select public.get_unlisted_dossier($1) as j', [`u-${String(n).padStart(4, '0')}`])))[0].j;
+const namesHolder = (v) => /Red Hand|HOLDER|Council of Syndics|criminal/.test(JSON.stringify(v));
+
+beforeAll(async () => {
+  const { db } = await chainDb();
+  q = async (sql, args = []) => (await db.query(sql, args)).rows;
+  as = async (role, uid, fn) => {
+    await db.exec(`set test.uid = '${uid}'`);
+    await db.exec(`set role ${role}`);
+    try { return await fn(); } finally { await db.exec('reset role'); await db.exec("set test.uid = ''"); }
+  };
+  await q('grant select, insert, update, delete on public.settlements to anon, authenticated');
+  for (const u of [OWNER, READER]) {
+    await q('insert into auth.users(id) values ($1) on conflict do nothing', [u]);
+    await q('insert into public.profiles(id) values ($1) on conflict do nothing', [u]);
+  }
+  await q("update public.profiles set tier = 'premium' where id = any($1)", [[OWNER, READER]]);
+}, PGLITE_BOOT_TIMEOUT_MS);
+
+describe('254: the server\'s face is the browser\'s', () => {
+  it('forged places in both shapes: the same record, the same ids, the same hides, word for word', async () => {
+    const apart = [];
+    for (let i = 0; i < 18; i += 1) {
+      const town = forged(i);
+      const holder = holderFor(town);
+      const shapes = [town];
+      if (holder) {
+        const start = clone(town);
+        if (!holder.crime) start.powerStructure.factions.find((f) => f.faction === holder.name).hidden = true;
+        shapes.push(laid(start, holder.name, { way: wayAt(i), from: i % 2 ? 'born' : 'folded' }));
+      }
+      for (const s of shapes) {
+        const want = readerFaceOf(s);
+        const ps = want.powerStructure;
+        const browser = clone(ps.seat ? { ...want, powerStructure: { ...ps, seat: readerSeat(ps.seat, ps.factions, ps.governingName) } } : want);
+        const [{ j }] = await q('select public._reader_face_record($1::jsonb) as j', [JSON.stringify(s)]);
+        try { expect(j).toEqual(browser); } catch (e) { apart.push(`${i} ${town.tier}: ${String(e.message).slice(0, 200)}`); }
+        const slug = CARD_KINDS.faction.idOf(seatRow(s));
+        const ov = { [s.npcs[0]?.id ?? 'x']: { revealDm: false }, $veil: { v: 1, deltas: [{ address: `card:faction:${slug}`, hidden: true }, { address: `field:faction:${slug}:description`, hidden: false }, { address: 'tab:plot_hooks', hidden: true }] } };
+        const [{ o }] = await q('select public._reader_face_overrides($1::jsonb, public._reader_face($2::jsonb)) as o', [JSON.stringify(ov), JSON.stringify(s)]);
+        try { expect(o).toEqual(readerFaceOverridesOf(ov, s)); } catch (e) { apart.push(`${i} hides: ${String(e.message).slice(0, 200)}`); }
+      }
+    }
+    expect(apart).toEqual([]);
+  }, 180_000);
+
+  it('the words, the lists of keys and the closed seats are the browser\'s', async () => {
+    const names = [...Object.keys(BASE_POWER_WORDS), 'Council of Notables', 'Council of Syndics', 'Senate', "Thieves' Guild", 'Merchant Guilds', 'Religious Authorities', 'Military/Guard', 'Third Bloc (Neutrals)', 'Noble Claimant (Senior Line)', 'The Peerage', 'Town Council', 'Monster Hunters / Adventurers'];
+    for (const n of names) expect((await q('select public._reader_face_many($1) as m', [n]))[0].m, n).toBe(pluralPowerName(n));
+    for (const [n, w] of Object.entries(BASE_POWER_WORDS)) expect((await q('select public._reader_face_word($1) as w', [n]))[0].w, n).toBe(w.article ? 'articled' : 'bare');
+    const { seat } = TOWN.powerStructure;
+    const [{ a, b }] = await q("select public._reader_seat($1::jsonb, '[]'::jsonb, null) as a, public._reader_seat_closed($1::jsonb) as b", [JSON.stringify(seat)]);
+    expect(Object.keys(a).sort()).toEqual(READER_SEAT_KEYS.filter((k) => k in seat).sort());
+    expect(b).toEqual(clone(closedSeat(seat)));
+    const [{ k }] = await q('select public._gallery_veil_kinds() as k');
+    expect(k.government).toEqual({ floor: CARD_KINDS.government.floor, fields: CARD_KINDS.government.fields });
+  });
+
+  it('the reasons are the browser\'s for every key and every standing of the rows', async () => {
+    const list = (mine, others) => [{ faction: 'Religion', power: mine, category: 'religious', isGoverning: true }, ...others.map(([faction, power, more]) => ({ faction, power, category: 'economy', ...more }))];
+    const standings = [list(100, []), list(60, [['Merchants', 40]]), list(40, [['Merchants', 40], ['Mages', 20]]), list(30, [['Merchants', 50], ['Artisans', 20]]), list(30, [['Mages', 50, { hidden: true }], ['Artisans', 20]]),
+      list(30, [["Thieves' Guild", 50, { category: 'criminal' }], ['Artisans', 20]]), list(60, [['A movement', 70, { of: 'Merchants' }], ['Merchants', 20]]), list(22, [['Merchants', 21], ['Mages', 20], ['Artisans', 19], ['Military', 18]])];
+    const way = ['far_ahead', 'many_small', 'near_equal', 'academy', 'lone_tower', 'magic_disaster', 'walls'].map((key) => ({ key }));
+    const apart = [];
+    for (const [n, rows] of standings.entries()) {
+      for (const key of ['alone', 'strongest', 'none_stronger', 'old_order', 'good_name', 'old_order_over', 'bad_name', 'occupied', null]) {
+        const seat = { ...TOWN.powerStructure.seat, kind: 'religious', why: { seat: key, way } };
+        const shown = { ...TOWN.powerStructure, governingName: 'Religion', factions: rows, seat };
+        const veiled = { ...shown, factions: rows.map((f) => (f.isGoverning ? { ...f, hidden: true } : f)) };
+        const [{ a, b }] = await q("select public._reader_seat_why($1::jsonb, $2::jsonb, 'Religion', false) as a, public._reader_face_record($3::jsonb) #> '{powerStructure,seat,why}' as b",
+          [JSON.stringify(seat.why), JSON.stringify(rows), JSON.stringify({ tier: 'town', powerStructure: veiled })]);
+        try { expect(a).toEqual(readerSeat(seat, rows, 'Religion').why); } catch { apart.push(`${n} ${key} open: ${JSON.stringify(a)}`); }
+        try { expect(b).toEqual(readerFaceOf({ tier: 'town', powerStructure: veiled }).powerStructure.seat.why); } catch { apart.push(`${n} ${key} faced: ${JSON.stringify(b)}`); }
+      }
+    }
+    expect(apart).toEqual([]);
+  }, 60_000);
+});
+
+describe('254: every road a reader has', () => {
+  it('the Gallery\'s page and its tile, the tags among them', async () => {
+    await shared(id(1), TOWN, { tags: ['town', 'Council of Syndics'], log: { phase: 'canon', eventLog: [{ id: 'e1', narrativeSummary: 'The Red Hand took the seat.' }] } });
+    const row = await page(1);
+    expect(namesHolder(row), JSON.stringify(row).match(/.{60}(?:Red Hand|HOLDER|Council of Syndics|criminal).{60}/)?.[0]).toBe(false);
+    expect(row.data.powerStructure.factions.map((f) => [f.faction, f.power, f.category])).toEqual([['Merchants', 45, 'economy'], ['Officials', 30, 'government'], ['Religion', 25, 'religious']]);
+    expect(row.data.powerStructure.seat).toMatchObject({ kind: 'government', name: 'Town Mayor', title: 'Mayor', officePart: 0, why: { seat: 'old_order_over', way: [{ key: 'walls' }] } });
+    expect(row.data.powerStructure.conflicts[0].desc).toBe('The government and the Merchants are in low conflict over a well. The stakes are water.');
+    expect(row.data.npcs[0]).toMatchObject({ id: 'npc_power_officials', role: 'Mayor', memberships: [{ power: 'Officials', rank: 1 }] });
+    expect(row.data).toEqual(clone(toPublicSafe(TOWN)));
+    const [tile] = await q('select gallery_tile as t from public.settlements where id = $1', [id(1)]);
+    expect(tile.t).toMatchObject({ government_type: 'Town Mayor', tags: ['town', 'Town Mayor'] });
+  });
+
+  it('a read of a page tells the face once, however many columns the row has', async () => {
+    await q('select pg_stat_reset()');
+    await q("set track_functions = 'all'");
+    try { await page(1); } finally { await q("set track_functions = 'none'"); }
+    await q('select pg_stat_force_next_flush()');
+    const calls = await q("select calls::int as n from pg_stat_user_functions where funcname in ('_reader_faced_row', '_shared_row_as_laid')");
+    expect(calls.map((c) => c.n)).toEqual([1, 1]);
+  });
+
+  it('the private link, whatever the switch of the whole share says; the whole share is the maker\'s own opening', async () => {
+    await shared(id(2), TOWN, { way: 'link', dm: true });
+    const read = await link(2);
+    expect(namesHolder(read.dossier)).toBe(false);
+    expect(read.dossier.powerStructure.governingName).toBe('Officials');
+    await shared(id(3), TOWN, { dm: true });
+    expect((await page(3)).data.powerStructure.governingName, 'the whole share').toBe(RED);
+  });
+
+  it('the import, and a shared map\'s member', async () => {
+    await shared(id(4), TOWN, { importable: true });
+    const [got] = await as('authenticated', READER, () => q('select * from public.import_gallery_dossier($1)', ['s-0004']));
+    expect(got.data.powerStructure.governingName).toBe('Officials');
+    expect(namesHolder(got)).toBe(false);
+    await q(`insert into public.saved_maps(user_id, name, map_data, is_public, public_slug, share_kind, gallery_share_campaign)
+      values ($1, 'M', $2::jsonb, true, 'm-1', 'map_with_campaign', true)`, [OWNER, JSON.stringify({ campaign: { settlementIds: [id(3), id(4)] } })]);
+    const [{ m }] = await as('anon', '', () => q("select public.get_gallery_map('m-1') as m"));
+    expect(m.members.map((x) => x.settlement.powerStructure.governingName)).toEqual(['Officials', 'Officials']);
+    expect(namesHolder(m.members)).toBe(false);
+  });
+
+  it('a record nobody has opened since', async () => {
+    const old = { name: 'Old Ford', tier: 'city', powerStructure: { governingName: 'Council of Syndics', government: 'Council of Syndics', factions: [
+      { faction: 'Council of Syndics', power: 60, category: 'criminal', isGoverning: true, desc: 'HOLDER ROW' }, { faction: 'Merchants', power: 40, category: 'economy' }] } };
+    await shared(id(5), old);
+    const ps = (await page(5)).data.powerStructure;
+    expect(ps.factions.map((f) => [f.faction, f.category])).toEqual([['City Council', 'government'], ['Merchants', 'economy']]);
+    expect([ps.governingName, ps.government, 'seat' in ps]).toEqual(['City Council', 'City Council', false]);
+    const [tile] = await q('select gallery_tile as t from public.settlements where id = $1', [id(5)]);
+    expect(tile.t.government_type).toBe('City Council');
+  });
+
+  it('the reasons rest on the rows of the reader\'s own page', async () => {
+    const seat = { ...TOWN.powerStructure.seat, kind: 'religious', name: 'Temple Council', desc: 'Temple words', title: null, modifier: null, captureState: null, box: 'religion.town.council', why: { seat: 'good_name', way: [{ key: 'near_equal' }, { key: 'walls' }] } };
+    const s = { name: 'Above', tier: 'town', powerStructure: { governingName: 'Religion', government: 'Temple Council', seat,
+      factions: [{ faction: 'Mages', power: 50, category: 'magic', hidden: true }, { faction: 'Religion', power: 30, category: 'religious', isGoverning: true }, { faction: 'Merchants', power: 20, category: 'economy' }] } };
+    await shared(id(6), s);
+    const ps = (await page(6)).data.powerStructure;
+    expect(ps.factions.map((f) => f.faction)).toEqual(['Religion', 'Merchants']);
+    expect(ps.seat.why).toEqual({ seat: 'strongest', way: [{ key: 'walls' }] });
+    expect(ps.seat).toEqual(clone(toPublicSafe(s).powerStructure.seat));
+  });
+});
+
+describe('254: what the maker closed stays closed', () => {
+  const eye = (n, address, closed = true) => as('authenticated', OWNER, () => q('select public.set_dossier_eye($1, $2, $3)', [id(n), address, closed]));
+
+  it('a hide of the seat\'s card leaves the government its name and its title', async () => {
+    await shared(id(7), TOWN);
+    await eye(7, `card:faction:${CARD_KINDS.faction.idOf({ faction: RED })}`);
+    const row = await page(7);
+    const ps = row.data.powerStructure;
+    expect(ps.factions.find((f) => f.faction === 'Officials')).toEqual({ faction: 'Officials' });
+    expect(ps.seat).toEqual(clone(closedSeat(readerFaceOf(TOWN).powerStructure.seat)));
+    expect([ps.government, ps.seat.title]).toEqual(['Town Mayor', 'Mayor']);
+    expect(namesHolder(row)).toBe(false);
+  });
+
+  it('the government\'s own card and its two fields; another power\'s closed card takes the reasons that weigh the powers', async () => {
+    const weighed = clone(TOWN);
+    weighed.powerStructure.seat.why = { seat: 'strongest', way: [{ key: 'near_equal' }, { key: 'walls' }] };
+    weighed.powerStructure.factions[1].power = 45;
+    await shared(id(8), weighed);
+    await eye(8, 'field:government:seat:description');
+    let { seat } = (await page(8)).data.powerStructure;
+    expect(['desc', 'modifier', 'modifiers'].filter((k) => k in seat)).toEqual([]);
+    expect(seat.why).toEqual({ seat: 'old_order', way: [{ key: 'near_equal' }, { key: 'walls' }] });
+    await eye(8, 'card:government:seat');
+    ({ seat } = (await page(8)).data.powerStructure);
+    expect([seat.name, seat.title, 'desc' in seat, 'why' in seat]).toEqual(['Town Mayor', 'Mayor', false, false]);
+    await eye(8, 'card:government:seat', false);
+    await eye(8, 'field:government:seat:description', false);
+    await eye(8, 'card:faction:faction.merchants');
+    ({ seat } = (await page(8)).data.powerStructure);
+    expect(seat).toEqual(clone(seatBesideClosed(toPublicSafe(weighed).powerStructure.seat)));
+    expect(seat.why).toEqual({ seat: null, way: [{ key: 'walls' }] });
+  });
+
+  it('a hide on an old council\'s card follows the settlement into its new shape, and a hide on its words closes the government\'s', async () => {
+    const old = { name: 'Fold Ford', tier: 'town', powerStructure: { governingName: 'Town Council', government: 'Town Council',
+      factions: [{ faction: 'Town Council', power: 40, category: 'government', isGoverning: true, desc: 'COUNCIL WORDS' }, { faction: 'Military', power: 60, category: 'military', desc: 'MILITARY WORDS' }] } };
+    const opened = { name: 'Fold Ford', tier: 'town', powerStructure: { governingName: 'Military', government: 'Town Council',
+      seat: { ...TOWN.powerStructure.seat, from: 'folded', kind: 'military', name: 'Town Council', title: null, desc: 'COUNCIL WORDS', modifier: null, why: null, captureState: null },
+      factions: [{ faction: 'Military', power: 100, category: 'military', isGoverning: true, desc: 'MILITARY WORDS', formerNames: ['Town Council'] }] } };
+    const last = async (n) => Object.fromEntries((await q('select gallery_member_overrides as o from public.settlements where id = $1', [id(n)]))[0].o.$veil.deltas.map((d) => [d.address, d.hidden]));
+    await shared(id(9), old);
+    await eye(9, 'card:faction:faction.town_council');
+    await as('authenticated', OWNER, () => q('update public.settlements set data = $2::jsonb where id = $1', [id(9), JSON.stringify(opened)]));
+    expect(await last(9)).toMatchObject({ 'card:faction:faction.military': true, 'card:government:seat': true });
+    await as('authenticated', OWNER, () => q('select public.update_shared_page($1)', [id(9)]));
+    expect(JSON.stringify((await page(9)).data)).not.toMatch(/COUNCIL WORDS|MILITARY WORDS/); // anchored: the government's name is read on the next line
+    expect((await page(9)).data.powerStructure.government).toBe('Town Council');
+    await shared(id(10), old);
+    await eye(10, 'field:faction:faction.town_council:description');
+    await as('authenticated', OWNER, () => q('update public.settlements set data = $2::jsonb where id = $1', [id(10), JSON.stringify(opened)]));
+    expect(await last(10)).toMatchObject({ 'field:government:seat:description': true });
+  });
+
+  it('no reader calls any of it by itself', async () => {
+    const open = await q(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+      where n.nspname = 'public' and (p.proname like '\\_reader\\_%' or p.proname like '%\\_as\\_laid')
+        and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute'))`);
+    expect(open).toEqual([]);
+  });
+});

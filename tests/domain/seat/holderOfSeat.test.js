@@ -255,7 +255,9 @@ describe('(4) the audience', () => {
     // the served document keeps the criminal row (only a hidden row leaves): refused there too
     const served = toPublicSafe(s);
     expect(served.powerStructure.factions.map((f) => f.faction)).toContain('The Shadow Hand');
-    expect(holderOf(served, READER)).toMatchObject({ rule: 'R1', holder: null, refused: true });
+    // ONE 4: the served record wears the reader's face, so it tells of no holder that was refused
+    expect(holderOf(served, READER)).toMatchObject({ holder: null, holderName: null, refused: false });
+    expect(served.powerStructure.factions.some((f) => f.isGoverning && f.category === 'criminal')).toBe(false);
   });
 
   test('a hidden: true holder: named for the owner, refused for the reader', () => {
@@ -476,7 +478,8 @@ describe('(10) CS11: on a SERVED document, no audience but the owner\'s is told 
     // non-vacuous: the owner is told it on the record, and the served document still holds its row
     expect(holderOf(s, OWNER)).toMatchObject({ rule: 'R1', holderName: CRIMINAL });
     expect(toPublicSafe(s).powerStructure.factions.map((f) => f.faction)).toContain(CRIMINAL);
-    servedAnswersHold(s, (h, label) => expect(h, `audience ${label}`).toMatchObject({ rule: 'R1', holder: null, holderName: null, refused: true }));
+    // ONE 4: the served record wears the reader's face, so it tells of no holder that was refused
+    servedAnswersHold(s, (h, label) => expect(h, `audience ${label}`).toMatchObject({ holder: null, holderName: null, refused: false }));
   });
 
   test('(b) the last transfer\'s taker is a hidden power', () => {

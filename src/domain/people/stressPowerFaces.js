@@ -8,6 +8,7 @@ import { nameOf } from '../rulingPower.js';
 import { membersByRank } from './membership.js';
 import { dmFaceOf } from '../facts/powerKind.js';
 import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
+import { seatOfRecord } from '../seat/seatRead.js';
 
 /** The roster's own landed powers (stressFactions.js's succession_void arm lifts exactly these), never a claimant. */
 const LANDED_ROSTER = Object.freeze(['Noble Families', 'Noble Houses', 'Landed Gentry', 'Manor Household']);
@@ -37,7 +38,9 @@ export function stressTypesOf(settlement) {
 export function stressPowerRowOf(settlement, faction) {
   const f = rec(faction);
   const name = nameOfRow(f);
-  if (!name || f.isGoverning === true) return null;
+  if (!name) return null;
+  const governs = f.isGoverning === true;
+  if (governs && !seatOfRecord(settlement)) return null; // an old council; a crisis's own power that holds the seat keeps its face
   const stresses = stressTypesOf(settlement);
   // POINT 124b K3 (A4): a power the DM renamed answers by the rows its old name answered to (`facts/powerKind.js`); K3-2 (7):
   // the positions are owner-only (`kind.dmFace`), so a served record answers by the new name
@@ -47,7 +50,7 @@ export function stressPowerRowOf(settlement, faction) {
     const row = STRESS_POWER_FACES[i];
     if (!stresses.has(row.stress) || !named.has(i)) continue;
     if (row.power) return row;
-    if (row.archetype && !f.contestsNiche && f.category === row.archetype) return row;
+    if (!governs && row.archetype && !f.contestsNiche && f.category === row.archetype) return row;
   }
   return null;
 }

@@ -535,7 +535,7 @@ function rosterOf(s) {
  */
 function isOccupier(f) {
   // POINT 124b K3-2 (4): the stored verdict where the DM renamed the power (facts/powerKind.js), else the name
-  return factionArchetype(f) === A.OCCUPATION || (powerKindOf(f)?.occupier ?? /occupation|occupying|garrison\s+rule|imperial\s+presence|annex/i.test(factionName(f)));
+  return factionArchetype(f) === A.OCCUPATION || (powerKindOf(f)?.occupier ?? /occupation|occupying|garrison\s+rule|imperial\s+presence|annex|^the occupiers$/i.test(factionName(f)));
 }
 
 /**
@@ -651,7 +651,8 @@ export function deriveStakes(s, kind) {
       if (!base) continue;
       if ((base.governing && isGov) || base.archetypes.includes(arch)) { loses = true; break; }
     }
-    const losesSeat = !loses && isGov && (nature === 'social' || nature === 'engineered');
+    // an occupier that holds the seat gains by the occupation and loses nothing by it
+    const losesSeat = !loses && isGov && !occupierHere && (nature === 'social' || nature === 'engineered');
     /** @type {CastStake} */
     let stake;
     if (gains && (loses || losesSeat)) stake = { factionId: name, stake: 'split', reason: STAKE_REASONS.split };
