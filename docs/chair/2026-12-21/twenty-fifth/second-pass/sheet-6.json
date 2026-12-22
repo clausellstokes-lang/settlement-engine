@@ -1,0 +1,4458 @@
+[
+ {
+  "n": 452,
+  "id": "U07-r012",
+  "type": "fault",
+  "kind": "error",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, every page, after a narration: the notice when some parts were not narrated; each part by the name its page has (the waits of a narration take the same names, U28-r251)",
+  "old": "Partial refinement: {parts} kept raw data.",
+  "new": "Some parts were not narrated and keep their simulated text: {parts}.",
+  "why": "It names the parts by their inside keys and speaks of raw data; this says what happened, with each part by its page\u2019s own name.",
+  "files": [
+   "src/components/dossier/DossierSessionNotices.jsx:82",
+   "supabase/functions/generate-narrative/index.ts:1747 (what it sends are inside keys: each needs its page\u2019s own name)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 453,
+  "id": "U07-r013",
+  "type": "fault",
+  "kind": "error",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, Export dossier: the notice when a file could not be made",
+  "old": "{kind} export failed: {detail}",
+  "new": "The {kind} was not made. Try again.",
+  "why": "It prints the program\u2019s own error to the reader; the same failure on a new settlement already says \u201cThe PDF was not made. Try again.\u201d",
+  "files": [
+   "src/copy/en.js:1128",
+   "src/components/SettlementDetail.jsx:436",
+   "src/components/SettlementDetail.jsx:437 (\u201cFoundry\u201d becomes \u201cFoundry module\u201d, the name its choice carries, so the line never reads \u201cThe Foundry was not made\u201d)",
+   "src/copy/en.js:1134 (the Library\u2019s own line for the same, \u201cThe PDF could not be made. Try again.\u201d, takes the same words; printed at src/components/settlements/SettlementCard.jsx:187, src/components/settlements/CampaignFolder.jsx:177, src/components/SingleDossierSuccessPage.jsx:212)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 454,
+  "id": "U07-r022",
+  "type": "fault",
+  "kind": "title",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, every page of a saved settlement: the title in the browser\u2019s tab (the same change as U25-r023)",
+  "old": "Library \u00b7 SettlementForge",
+  "new": "{name} \u00b7 SettlementForge",
+  "why": "Ten open settlements all read \u201cLibrary\u201d, so no tab says which is which.",
+  "files": [
+   "src/lib/routes.js:80",
+   "src/App.jsx:465 (it writes the page\u2019s own title a moment later, so the name must be set through src/lib/seo.js:315, as other pages do)",
+   "src/components/SettlementDetail.jsx"
+  ],
+  "held": ""
+ },
+ {
+  "n": 455,
+  "id": "U07-r030",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, the bookmark: the question before a settlement is narrated again. \u201cNarration\u201d is the word of the home page, the Guide, Pricing and the Account; U28-r255 and U28-r256 take it too (\u201cThe narration is written, \u2026\u201d, \u201cThe narration is removed here, \u2026\u201d)",
+  "old": "The narrative is replaced, and this spends credits. The chronicle is kept.",
+  "new": "The narration is replaced, and this spends {n} credits. This cannot be undone.",
+  "why": "A person about to pay should read the price, and that the old narration does not come back: no page shows it again and no snapshot holds it. The Chronicle that the old line names opens with the Realm.",
+  "files": [
+   "src/components/organic/DossierRail.jsx:89 (the line that asks already knows the price)",
+   "src/components/settlement/NextActionRail.jsx:114 (the same words, drawn nowhere now)"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 456,
+  "id": "U07-r049",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, the bookmark: the price beside \u201cNarrate with AI\u201d and \u201cNarrate again\u201d",
+  "old": "5 credits",
+  "new": "{the price for the AI model chosen in the Account} credits",
+  "why": "The bookmark always quotes the standard price; a person who chose one of the faster AI models is charged 2 and reads 5.",
+  "files": [
+   "src/components/settlement/NextActionRail.jsx:245",
+   "src/components/settlement/NextActionRail.jsx:257",
+   "src/components/organic/DossierRail.jsx:374 (the right price is already at hand here)"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 457,
+  "id": "U07-r053",
+  "type": "fault",
+  "kind": "action",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A new settlement on the Forge, on a phone: the menu \u201cActions\u201d, once the settlement is saved",
+  "old": "Share",
+  "new": null,
+  "why": "A phone reads a town and does not share it. This opens the settlement\u2019s Sharing page, which on a phone offers no way to share, so the press leads nowhere.",
+  "files": [
+   "src/components/organic/DraftActions.jsx:123 (drawn at every width; it needs the phone\u2019s own check, as src/components/organic/DossierRail.jsx:409 has it)"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 458,
+  "id": "U07-r054",
+  "type": "fault",
+  "kind": "action",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A new settlement on the Forge, on a phone: the menu \u201cActions\u201d, for a plan that may export",
+  "old": "Export dossier",
+  "new": null,
+  "why": "A saved settlement no longer offers this on a phone, by the owner\u2019s order; the new settlement\u2019s own menu was missed.",
+  "files": [
+   "src/components/organic/DraftActions.jsx:134 (the same check)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 459,
+  "id": "U07-r055",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, the bar at the top: the count of edits at the end of the line, with its hover note",
+  "old": "{n} hand edits",
+  "new": null,
+  "why": "It counts only whom an institution backs and what was changed in the old editor, which has left; what a person writes with the quill is never counted, so the number is wrong. Its hover note speaks of regenerating NPCs, which a saved settlement does not offer.",
+  "files": [
+   "src/components/organic/DossierBar.jsx:140 to 142",
+   "src/components/SettlementDetail.jsx:214 (what it counts; the quill\u2019s changes are kept apart, src/components/editKit/editKitState.js:331)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 460,
+  "id": "U07-c015",
+  "type": "fault",
+  "kind": "action",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, the search results: the first line of the bookmark, \u201cPages\u201d, and the first choice of \u201cJump to\u201d on a phone, while a search stands",
+  "old": "\u201cPages\u201d is pressed and nothing is seen to happen: while the results show, the two rows of pages are hidden.",
+  "new": "\u201cPages\u201d ends the search, so that the two rows of pages stand there again.",
+  "why": "The line promises the pages and there are none to go to; the only way back is the small \u00d7 beside the field.",
+  "files": [
+   "src/components/organic/SectionList.jsx:353 to 365 (the press)",
+   "src/styles/organicChrome.css:23 (the rows are hidden while results show)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 461,
+  "id": "U07-c017",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, any page of a settlement not yet saved: the list at the head of the page after \u201cRegenerate NPCs\u201d or \u201cRegenerate history\u201d is pressed (Cartographer); the comparison of two snapshots draws the same list (its lines: U02-349 to U02-384)",
+  "old": "What changed in the rerun \u00b7 143 preserved \u00b7 +28 \u00b7 \u221228 \u00b7 28 broken. Broken dependencies: (28 hooks). Preserved canon (143): \u201cinstitution: Fish market, kept across the rerun\u201d and 142 more like it. New opportunities (28): \u201chook: \u2026, introduced by the change\u201d. 28 new entity(s). 28 entity(s) removed.",
+  "new": "What changed. \u201cNew (28)\u201d, \u201cGone (28)\u201d and, where a condition of the settlement moved, \u201cChanged (2)\u201d, each with its things by name. What stayed the same is not listed, and nothing is counted twice. \u201cDismiss\u201d stays; the fold \u201cHide\u201d goes, as no page of a settlement folds.",
+  "why": "In a town of 2,039 each new roll of the people puts more than 170 lines over the page, 143 of them to say that nothing changed, in the program\u2019s own words (\u201c28 entity(s) removed\u201d).",
+  "files": [
+   "src/components/primitives/RegenerationDeltaCard.jsx:88 (heading), 97, 138, 153 to 235 (the parts), 341, 346 to 356 (the counts)",
+   "src/domain/regenerationDelta.js:236 to 246 (the closing lines)",
+   "src/components/dossier/DossierSessionNotices.jsx (where it is drawn)",
+   "src/components/settlement/VersionDiffView.jsx:188 (the same list between two snapshots)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 462,
+  "id": "U07-c018",
+  "type": "fault",
+  "kind": "error",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, any narrated page: the notice at the head of the page when the narration departs from the settlement (its lines: U02-253 to U02-266; what it says of each thing stands in src/domain/aiOverlayVerifier.js and in no list of lines)",
+  "old": "AI overlay drift detected \u00b7 3 issues \u00b7 2 hard \u00b7 1 soft. Hard violations. Canon was directly compromised. The DM should inspect these before accepting the refined output. Invented entity: {name}. Refined npcs contains an entity not present in the original. Contradicted fact: population. Root-level fact \"population\" changed from 1586 to 1600.",
+  "new": "The narration differs from the settlement. The settlement itself has not changed; check these lines before you use the narration. Then one line for each: \u201cAdded: {name}\u201d, \u201cLeft out: {name}\u201d, \u201cRenamed: {name}, now {name}\u201d, \u201cChanged: population, 1,586 in the settlement, 1,600 in the narration\u201d, \u201cYour words replaced: {name}\u201d. \u201cDismiss\u201d stays; the fold \u201cHide\u201d goes, as no page of a settlement folds.",
+  "why": "It speaks to the people who built the check, not to a game master, and it asks for an acceptance that no press on the page takes.",
+  "files": [
+   "src/components/primitives/AiOverlayViolations.jsx:43 to 49 (the kinds), 83, 103 to 112, 133, 156, 164, 165",
+   "src/domain/aiOverlayVerifier.js:179, 192, 210, 252, 263, 300, 331, 376 (what is said of each)"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 463,
+  "id": "U07-c021",
+  "type": "added",
+  "kind": "action",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, the bookmark of a narrated settlement: in \u201cActions\u201d, after \u201cNarrate again\u201d, on a desk. The line stood there until the old editor left; its act still stands whole in the source. If the line is not wanted, the home page and About must say \u201cYou can read the settlement without it.\u201d instead",
+  "old": "",
+  "new": "Remove narration. Then the question, in the line\u2019s place as for \u201cNarrate again\u201d: Remove the narration? / The narrated text and the Guidance page are deleted; the simulated text stays. This cannot be undone. / Cancel / Remove narration",
+  "why": "The home page and About say of the narration \u201cYou can remove it.\u201d, and no page offers a way since the old editor left. An addition: if you strike it, those words leave the home page and About instead.",
+  "files": [
+   "src/copy/landing.js:156 (the promise, U01-015)",
+   "src/components/organic/DossierRail.jsx:368 to 414 (the lines, and the question in a line\u2019s place)",
+   "src/components/organic/editModeVerbs.jsx:31 (the line as it stood, \u201cRemove narrative\u201d)",
+   "src/components/SettlementDetail.jsx:323 to 332 (the act), 537 to 545 (its old question, \u201cRevert to raw view?\u201d)",
+   "src/store/aiSlice.js:914 (what it removes)"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 464,
+  "id": "U07-c024",
+  "type": "added",
+  "kind": "refusal",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A saved settlement\u2019s own address (\u2026/settlements/\u2026), opened by someone whose Library does not hold it: at the head of the Library, which opens in its place. Today nothing there speaks of the address: a visitor reads \u201cNo saved settlements. Forge your own from a sample.\u201d Say it once the sign-in is known and the list has come, the same for every address, so that it tells nobody whether the settlement exists. A frozen settlement is in the list and says so itself",
+  "old": "",
+  "new": "Signed in: This settlement is not in your Library. If someone sent you this address, ask them for its private link. / Signed out: Sign in to open this settlement. If someone sent you this address, ask them for its private link.",
+  "why": "A DM who copies the address from the browser\u2019s own bar sends the players here, and a DM who is signed out reads \u201cNo saved settlements\u201d at the address of a settlement that is safe.",
+  "files": [
+   "src/components/SettlementsPanel.jsx:453 to 457 (the address is looked up, and nothing is said when it is not found)",
+   "src/components/SettlementsPanel.jsx:800 to 811 (the head of the page)"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 465,
+  "id": "U07-r010",
+  "type": "consistency",
+  "kind": "wait",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, every page: the wait while a settlement is narrated again",
+  "old": "Regenerating\u2026",
+  "new": "Narrating\u2026",
+  "why": "The act is called Narrate wherever it is offered; to regenerate is another act, which rolls a part anew. The word shows only until the first step\u2019s own words come.",
+  "files": [
+   "src/components/OutputContainer.jsx:985"
+  ],
+  "held": ""
+ },
+ {
+  "n": 466,
+  "id": "U07-r011",
+  "type": "word",
+  "kind": "label",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, every page, once narrated: the small label over the narrated passage at the head of nine pages: Overview, Economics, Services, Power, Defence, NPCs, History, Resources and Outlook",
+  "old": "Narrative Layer",
+  "new": "Narrated",
+  "why": "The bar at the top says \u201cNarrated\u201d for the same thing; \u201clayer\u201d is a word about how the page is built.",
+  "files": [
+   "src/components/dossier/DossierNarrativeBanner.jsx:54"
+  ],
+  "held": ""
+ },
+ {
+  "n": 467,
+  "id": "U07-r014",
+  "type": "word",
+  "kind": "spoken name",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, the bar at the top: the spoken name of the name\u2019s own button",
+  "old": "Rename settlement",
+  "new": "Rename {name}",
+  "why": "The page prints the settlement\u2019s name there, but the spoken name leaves it out, so a person who speaks to the screen cannot press it by the word they see.",
+  "files": [
+   "src/components/organic/DossierBar.jsx:80"
+  ],
+  "held": ""
+ },
+ {
+  "n": 468,
+  "id": "U07-r050",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, every page: the settlement\u2019s own sentences, and three lines of the page\u2019s own: the apostrophe (the same change as U10-r036). The single marks round a word turn too: \u201cA series of \u2018accidents\u2019 targeting newcomers\u201d on Plot hooks",
+  "old": "\u201cThe Great Fire is this place's defining story, and every family here still tells its own part of it\u201d",
+  "new": "\u201cThe Great Fire is this place\u2019s defining story, and every family here still tells its own part of it\u201d",
+  "why": "The settlement\u2019s own text prints typewriter apostrophes, here inside curly quotation marks, while the rest of the site prints curly ones.",
+  "files": [
+   "src/components/new/tabs/OverviewTab.jsx:267",
+   "src/components/primitives/InstitutionLink.jsx:135 (one hover note already turns them; do it once where a settlement\u2019s text is printed, not in the stored words)",
+   "src/components/new/tabs/SubstrateTab.jsx:188",
+   "src/components/editKit/PartMarks.jsx:136",
+   "src/components/editKit/PartMarks.jsx:137"
+  ],
+  "held": ""
+ },
+ {
+  "n": 469,
+  "id": "U07-c019",
+  "type": "consistency",
+  "kind": "wait",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, every page: the spoken name of the wait while one page of a settlement comes in; the screen shows only grey bars",
+  "old": "Loading {page}\u2026",
+  "new": "Opening {page}\u2026",
+  "why": "The settlement itself opens with \u201cOpening the settlement\u2026\u201d; its pages open in the same way.",
+  "files": [
+   "src/components/OutputContainer.jsx:998"
+  ],
+  "held": ""
+ },
+ {
+  "n": 470,
+  "id": "U07-c023",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, Export dossier, for a narrated settlement: the choice of text. The title inside the PDF, \u201c(AI narrative edition)\u201d, becomes \u201c(narrated)\u201d",
+  "old": "Source: Without narrative \u00b7 With narrative",
+  "new": "Text: Narrated \u00b7 Simulated",
+  "why": "The bar at the top of the same page offers this same choice as \u201cNarrated\u201d and \u201cSimulated\u201d; here it has other names, and \u201cSource\u201d does not say what is chosen.",
+  "files": [
+   "src/components/settlement/ExportSheet.jsx:166",
+   "src/components/settlement/ExportSheet.jsx:168",
+   "src/pdf/SettlementPDF.jsx:207"
+  ],
+  "held": ""
+ },
+ {
+  "n": 471,
+  "id": "U10-r036",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement's page, all six pages: every name, sentence and quotation of the town\u2019s own text (\u201cFurrier\u2019s district\u201d, \u201cElder\u2019s Counsel\u201d, \u201cthe network\u2019s head\u201d, \u201cThere\u2019s always a game even the little ones can win.\u201d). Best cured once, where the text is printed, so that a settlement saved before is cured too; the words themselves do not change. The town\u2019s text prints the straight mark on its other pages too, and so do the entries of the Compendium: the readers of U07 and U08 ask for the same cure",
+  "old": "Rising water is the settlement's standing fear",
+  "new": "Rising water is the settlement\u2019s standing fear",
+  "why": "The straight mark stands beside curly quotation marks, often in the same line; the site\u2019s own sentences (About, the Guide, Pricing) use the curly one.",
+  "files": [
+   "src/components/new/tabs/NPCsTab.jsx:148",
+   "src/components/new/tabs/HistoryTab.jsx:110",
+   "src/components/new/tabs/RumorsTab.jsx:244-252",
+   "src/components/new/tabs/DailyLifeTab.jsx",
+   "src/components/new/tabs/TraditionsTab.jsx",
+   "src/components/new/tabs/RelationshipsTab.jsx",
+   "src/components/primitives/CardVoice.jsx",
+   "src/components/ProseParagraph.jsx"
+  ],
+  "held": ""
+ },
+ {
+  "n": 472,
+  "id": "U10-r037",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement's page, NPCs, Relationships, Daily life, History and Rumours & news: the town\u2019s own text behind these five pages (Traditions has none): goals and secrets (NPCs; the stakes of a secret print on a person\u2019s editing page and in the printed dossier), the story of a tie (Relationships), what is new (Daily life), the founding and the sides of a tension (History), one rumour (\u201cthe thieving here is organised\u201d). No picture of the five shows one: they were found in the tables. Some lines are also keys of a second table, which changes with them; a settlement saved before keeps the old spelling unless it is cured where it is printed. Some two hundred more stand in the tables of the other pages, the people\u2019s quotes on Institutions and Power and the hooks among them: Defence prints \u201corganized crime answers to one ring\u201d and \u201corganised crime treads carefully\u201d in one paragraph",
+  "old": "merchants recognising economic potential before anyone else did",
+  "new": "merchants recognizing economic potential before anyone else did",
+  "why": "The site writes such words with a z (\u201ccanonize\u201d), and the town\u2019s text writes them both ways, once in one paragraph.",
+  "files": [
+   "src/generators/narrativeGenerator.js:289",
+   "src/generators/narrativeGenerator.js:336",
+   "src/generators/narrative/foundingRowAdmits.js:59",
+   "src/generators/narrative/foundingRowAdmits.js:119",
+   "src/generators/narrative/foundingRowAdmits.js:173",
+   "src/generators/narrative/foundingRowAdmits.js:266",
+   "src/data/dailyLife/recentChanges.js:89-90",
+   "src/data/historyData.js:1243",
+   "src/data/historyData.js:1255",
+   "src/data/tensionSideMeanings.js:171",
+   "src/data/tensionSideMeanings.js:302",
+   "src/data/rumors/rumorLines.js:46",
+   "src/data/npcData.js:811",
+   "src/data/npcData.js:966",
+   "src/data/npcData.js:974",
+   "src/data/npcData.js:1036",
+   "src/data/npcData.js:1113",
+   "src/data/npcData.js:1189",
+   "src/data/npcData.js:1300",
+   "src/data/npcData.js:1308",
+   "src/data/npcData.js:1785",
+   "src/data/npcData.js:2558-2559",
+   "src/data/npcData.js:2811",
+   "src/data/people/goalFamilies.js:414",
+   "src/data/people/goalSecretRefusals.js:74",
+   "src/data/people/titleSecretsPresentations.js:118",
+   "src/data/people/titleSecretsPresentations.js:884",
+   "src/data/people/titleSecretsPresentations.js:1394",
+   "src/data/people/titleSecretsPresentations.js:1516",
+   "src/data/people/titleSecretsPresentations.js:1785",
+   "src/data/people/titleSecretsPresentations.js:1829"
+  ],
+  "held": ""
+ },
+ {
+  "n": 473,
+  "id": "U07-r029",
+  "type": "order",
+  "kind": "prose",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A new settlement on the Forge: the bar at the top, the line under the name",
+  "old": "Town \u00b7 population 1,800",
+  "new": null,
+  "why": "The first line of the page under it says the same two facts, at every width; a saved settlement\u2019s bar has lost this line for that reason, and a new one\u2019s kept it.",
+  "files": [
+   "src/components/generate/WizardOutputToolbar.jsx:121"
+  ],
+  "held": ""
+ },
+ {
+  "n": 474,
+  "id": "U07-r032",
+  "type": "look",
+  "kind": "look",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A new settlement on the Forge, and a saved settlement: the bookmark: the mark beside \u201cJump to\u201d and \u201cActions\u201d",
+  "old": "On a new settlement the small mark stands at the right end of the line; on a saved one it stands in the middle of the line, close after the word.",
+  "new": "The mark stands at the right end of the line on both pages.",
+  "why": "The same control is drawn two ways on the two pages a person sees one after the other. The room a saved page keeps for its quills and eyes reaches the bookmark too and pushes the mark in.",
+  "files": [
+   "src/styles/editKit.css:32 (the rule meant for the page\u2019s own headings; the bookmark\u2019s two lines should not take it)",
+   "src/components/organic/dossierRail.css:109"
+  ],
+  "held": ""
+ },
+ {
+  "n": 475,
+  "id": "U07-r036",
+  "type": "look",
+  "kind": "look",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, the search results: an institution found",
+  "old": "An institution\u2019s result starts 155 px further right than the headings, the powers and the people above and under it.",
+  "new": "Every result starts at the same margin.",
+  "why": "The Institutions page keeps a column there for the kind of institution; the search prints no kind, so the column stands empty.",
+  "files": [
+   "src/components/dossier/DossierSearchResults.jsx:138 to 142",
+   "src/styles/organicDevices.css:154"
+  ],
+  "held": ""
+ },
+ {
+  "n": 476,
+  "id": "U07-r039",
+  "type": "look",
+  "kind": "look",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, every page, while a settlement is narrated: the box that floats over the text (if a phone stops offering to narrate, the phone\u2019s half of this falls away)",
+  "old": "A purple box with a border floats over the page and says the same words the bookmark\u2019s line already says.",
+  "new": "On a desk, the bookmark\u2019s line alone. On a phone, where that line stands inside the closed menu \u201cActions\u201d, one line of plain text at the head of the page.",
+  "why": "It says one thing twice, and it is the only boxed thing on the page.",
+  "files": [
+   "src/components/OutputContainer.jsx:974"
+  ],
+  "held": ""
+ },
+ {
+  "n": 477,
+  "id": "U07-r051",
+  "type": "look",
+  "kind": "look",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, every page, on a phone: the row of five groups",
+  "old": "The row ends after \u201cWorld\u201d in a faint stroke; Notes and Community stand out of sight to the right.",
+  "new": "At this width the row always ends in the middle of a word, so that the fade shows there is more to the right.",
+  "why": "The edge fades to say that there is more, but at this width the row happens to end between two words, so nothing is left to fade and two of the five groups are missed.",
+  "files": [
+   "src/styles/organicDevices.css:477 (the five words\u2019 own spacing: a little closer, so that \u201cNotes\u201d shows by half)",
+   "src/styles/organicDevices.css:478 to 481 (the fade at the edge)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 478,
+  "id": "U07-c016",
+  "type": "look",
+  "kind": "look",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, the search on a phone: the ring round the search field while one types in it",
+  "old": "The row \u201cJump to\u201d covers the bottom of the ring, so the field looks cut off.",
+  "new": "The whole ring shows, as it does on a desk.",
+  "why": "A field that is cut at its foot looks broken at the moment it is used.",
+  "files": [
+   "src/styles/organicChrome.css:15 (the search\u2019s own room under it)",
+   "src/styles/siteWash.css:492 to 531 (the paper behind the row \u201cJump to\u201d)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 479,
+  "id": "U07-c022",
+  "type": "look",
+  "kind": "look",
+  "page": "Every page: the bar, the bookmark, the waits",
+  "where": "A settlement\u2019s page, once narrated: the narrated passage at the head of nine pages, and the notices of a failed or a partial narration under it. No picture shows them: no narrated page has been pictured",
+  "old": "The passage is printed at 13 px on a desk and 14 on a phone, in Georgia, under a 12 px label with a star; the notices at 12 px. The page\u2019s own text is 18 and 16 px, in Lora, and its labels are 14 px on a desk.",
+  "new": "The passage in the page\u2019s own face, at the size of its text; its label and the notices at the size of the page\u2019s labels; no star.",
+  "why": "It is the text a person paid for, and it is set smaller than all the text round it; and on Services, Economics and Resources the same star marks what is custom.",
+  "files": [
+   "src/components/dossier/DossierNarrativeBanner.jsx:48 (the star), 53 (the label), 60 and 64 (the size and the face)",
+   "src/components/dossier/DossierSessionNotices.jsx:55 and 79 (the two notices)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 480,
+  "id": "U07-r018",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Overview",
+  "where": "A settlement\u2019s page (Overview, Defence, Economics, Services), and the print: the settlement\u2019s own sentences: American spelling. The rest stands in other rows: History U10-r030 and U10-c003; what moves a person U10-c004; institutions U08-r006; services U08-r013 and U08-r014; goods and their groups U08-r048, U08-r049, U15-r001 to U15-r003; the Forge\u2019s lists U04-r047",
+  "old": "{settlement} pays wages for its defense as well as keeping its walls.",
+  "new": "{settlement} pays wages for its defence as well as keeping its walls.",
+  "why": "The site is spelled in the British way everywhere; these lines still print \u201cdefense\u201d, \u201ctravelers\u201d, \u201claborers\u201d, \u201cneighborhood\u201d, \u201cmarket center\u201d, \u201cmaneuvered\u201d, \u201carmor\u201d. Sentences and printed names only; the inside keys stay.",
+  "files": [
+   "src/data/dossierStateProse/general.generated.js:11574",
+   "src/data/dossierStateProse/defense.generated.js:341, 447, 653, 793, 1161, 5410, 5487, 5561, 5745, 6491, 6615, 6656, 7586, 9785, 9820, 9960",
+   "src/data/dossierStateProse/stressors.generated.js:548",
+   "src/data/dossierStateProse/warFaith.generated.js:725, 1297",
+   "src/domain/display/threatAssessment.js:233, 254, 284",
+   "src/domain/display/noForceLine.js:13",
+   "src/data/safetyDescLines.js:150",
+   "src/data/resourceData.js:369",
+   "src/data/dailyLife/foodCulture.js:115",
+   "src/data/cultureProfiles.js:68 to 526",
+   "src/data/officeHolderForms.js (a person\u2019s role prints \u201cHarbor Master\u201d and \u201cTraveling Merchant\u201d, as stored in src/generators/people/poolMap.js:89 and src/data/historyData.js:111, 602; roles are matched by their stored names, so cure what is printed)",
+   "src/generators/spatialGenerator.js:96",
+   "src/generators/servicesGenerator.js:27, 285",
+   "src/generators/economy/economicState.js:539",
+   "src/generators/power/conflictIssues.js:81",
+   "tests/lint/oneSpelling.register.json (the site\u2019s own list of what is still American: 616 under \u201ctown-voice\u201d)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 481,
+  "id": "U07-r024",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview: the notes on what a figure does not show: under a siege",
+  "old": "Settlement is under active siege. Trade income above reflects pre-siege operations. Current effective trade is likely zero or severely restricted.",
+  "new": "The settlement is under siege. The trade income on the Economics page dates from before it; little or no trade gets through now.",
+  "why": "No trade income stands above it on this page; the figures are on the Economics page.",
+  "files": [
+   "src/generators/narrativeGenerator.js:610"
+  ],
+  "held": ""
+ },
+ {
+  "n": 482,
+  "id": "U07-r027",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview: the line that says who governs, as it is copied and as it is spoken",
+  "old": "Governed by:Elder Council \u00b7 Stable",
+  "new": "Governed by: Elder Council \u00b7 Stable",
+  "why": "The space is only drawn, so a copied line and a spoken line run the two words together.",
+  "files": [
+   "src/components/new/tabs/OverviewTab.jsx:263"
+  ],
+  "held": ""
+ },
+ {
+  "n": 483,
+  "id": "U07-r028",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview and History: the line of facts under the name: the age",
+  "old": "1 years old",
+  "new": "1 year old",
+  "why": "A settlement can be set to be one year old, and the print already says it rightly.",
+  "files": [
+   "src/components/new/tabs/OverviewTab.jsx:250",
+   "src/components/new/tabs/HistoryTab.jsx:232"
+  ],
+  "held": ""
+ },
+ {
+  "n": 484,
+  "id": "U07-r006",
+  "type": "word",
+  "kind": "state",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview: Systems health: the lowest mark, beside Magical capability",
+  "old": "Critical",
+  "new": "Very weak",
+  "why": "\u201cMagical capability: Critical\u201d can be read as a crisis, or as magic that matters most; the page\u2019s own sentence calls this grade very weak. The one ladder also serves Monster defence, Economic resilience and the Defence page.",
+  "files": [
+   "src/components/new/tabs/OverviewTab.jsx:84",
+   "src/components/new/tabs/DefenseTab.jsx:416",
+   "src/components/new/tabs/DefenseTab.jsx:631",
+   "src/pdf/sections/DefenseSecurity.jsx:140",
+   "src/pdf/sections/DefenseSecurity.jsx:357",
+   "src/domain/compendium/bandLadders.js:212 (the Compendium\u2019s list of the same four marks)",
+   "src/domain/display/defenseScoreBands.js:71 (the inside word; change what is printed)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 485,
+  "id": "U07-r007",
+  "type": "consistency",
+  "kind": "hint",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview: Systems health: the sentence beside Reliance on magic, where the two measures part",
+  "old": "The town leans on magic for food (divine provision), but its arcane strength is weak.",
+  "new": "The town leans on magic for food (divine provision), but its magical capability is weak.",
+  "why": "The measure it speaks of stands in the same list under the name Magical capability; one measure, one name.",
+  "files": [
+   "src/domain/display/magicMeasuresApart.js:148",
+   "src/domain/display/magicMeasuresApart.js:151",
+   "src/domain/display/magicMeasuresApart.js:48 (the grade \u201cfair\u201d becomes \u201cadequate\u201d, the list\u2019s own word)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 486,
+  "id": "U07-r015",
+  "type": "word",
+  "kind": "heading",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview: the heading over what travellers see on arriving",
+  "old": "The settlement",
+  "new": "Arrival scene",
+  "why": "Every section of this page is about the settlement; this one holds only what one sees on arriving. Its quill says \u201cEdit the settlement\u201d, which promises far more, and Versions already calls the passage Arrival scene.",
+  "files": [
+   "src/components/new/tabs/OverviewTab.jsx:322",
+   "src/domain/editKit/kinds/overview.js:25",
+   "src/foundry/journalPages.js:127 (the module\u2019s heading \u201cArrival\u201d)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 487,
+  "id": "U07-r023",
+  "type": "word",
+  "kind": "heading",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview: the heading over the notes on what a figure does not show",
+  "old": "Coherence notes",
+  "new": "What the facts leave out",
+  "why": "\u201cCoherence\u201d is a builder\u2019s word; every note under it says what a stated fact does not show.",
+  "files": [
+   "src/components/new/tabs/OverviewTab.jsx:417"
+  ],
+  "held": ""
+ },
+ {
+  "n": 488,
+  "id": "U07-r026",
+  "type": "word",
+  "kind": "prose",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview: the line of facts under the name: the land (the same change as U08-r076, one name for each land: \u201cPlains\u201d becomes \u201cFarmland\u201d, \u201cHills\u201d \u201cRolling hills\u201d, \u201cRiverside\u201d \u201cRiver valley\u201d)",
+  "old": "Desert/Arid",
+  "new": "Desert",
+  "why": "The Forge\u2019s own choice, the Gallery and the settlement\u2019s sentences all say Desert; \u201cDesert/Arid\u201d is a line from a table.",
+  "files": [
+   "src/components/new/tabs/OverviewTab.jsx:251",
+   "src/components/new/tabs/OverviewTab.jsx:268",
+   "src/data/geographyData.js:624 (the inside name; print the plain one)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 489,
+  "id": "U07-r042",
+  "type": "word",
+  "kind": "prose",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview: the notes on what a figure does not show: under an occupation",
+  "old": "Settlement is under occupation. Stated stability reflects surface conditions only. Governance legitimacy and local loyalty are separate from what the occupier presents.",
+  "new": "The settlement is under occupation. Its stability is only what the occupier shows; whether the people accept the occupier is another matter.",
+  "why": "It is written like a report by a machine, and the reader is a person preparing a game.",
+  "files": [
+   "src/generators/narrativeGenerator.js:625"
+  ],
+  "held": ""
+ },
+ {
+  "n": 490,
+  "id": "U07-r043",
+  "type": "word",
+  "kind": "prose",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview: the notes on what a figure does not show: a criminal power where goods pass through",
+  "old": "{power} holds {n}% of power in this transit hub. A portion of import/export flow is likely controlled outside official channels. Stated trade figures may not reflect actual volumes.",
+  "new": "{power} holds {n}% of the power in this trading place. Part of what comes in and goes out is never declared, so more may be traded than the figures show.",
+  "why": "The same in plain words.",
+  "files": [
+   "src/generators/narrativeGenerator.js:597"
+  ],
+  "held": ""
+ },
+ {
+  "n": 491,
+  "id": "U07-r044",
+  "type": "word",
+  "kind": "prose",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview: the notes on what a figure does not show: a criminal power in a wealthy settlement",
+  "old": "{power} controls {n}% of power here. Stated prosperity reflects gross output. A meaningful share flows outside official taxation.",
+  "new": "{power} holds {n}% of the power here. The settlement is as prosperous as it looks, but a good part of its wealth is never taxed.",
+  "why": "The same in plain words.",
+  "files": [
+   "src/generators/narrativeGenerator.js:658"
+  ],
+  "held": ""
+ },
+ {
+  "n": 492,
+  "id": "U07-r045",
+  "type": "word",
+  "kind": "prose",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview: the notes on what a figure does not show: hard times long ago, growth since",
+  "old": "This settlement has a recovery narrative: significant economic hardship in its past, followed by more recent growth. Current prosperity was rebuilt, not inherited. The memory of the collapse shapes how risk and surplus are managed.",
+  "new": "This settlement fell on hard times long ago and has grown again since. What it has now was rebuilt, not inherited, and the story of the bad years still shapes what people risk and what they store.",
+  "why": "The same in plain words; \u201crecovery narrative\u201d is a planner\u2019s phrase.",
+  "files": [
+   "src/generators/narrativeGenerator.js:676"
+  ],
+  "held": ""
+ },
+ {
+  "n": 493,
+  "id": "U07-r046",
+  "type": "word",
+  "kind": "prose",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview: the notes on what a figure does not show: the faith holds the money",
+  "old": "Economic activity flows through religious institutions, but formal governance rests with {power}. Whoever controls trade and tithes has a say the official seat must reckon with.",
+  "new": "Trade and tithes pass through the hands of the faith, though the government is {power}. Whoever holds the money must be reckoned with.",
+  "why": "The same in plain words, and right whether the power\u2019s name is one or many (\u201cthe Elder Council\u201d, \u201cthe Merchants\u201d).",
+  "files": [
+   "src/generators/narrativeGenerator.js:644"
+  ],
+  "held": ""
+ },
+ {
+  "n": 494,
+  "id": "U07-r047",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview and Crisis; the Forge; the Compendium: the name of a crisis (the same change as U04-r045, which has the fifteen names in the Forge and the Compendium)",
+  "old": "Beast & Raider Threat",
+  "new": "Beast & raider threat",
+  "why": "The page that adds a crisis writes its name in sentence case; every page that shows it afterwards writes it in capitals.",
+  "files": [
+   "src/components/new/tabs/OverviewTab.jsx:337",
+   "src/domain/crisis/crisisPage.js:182",
+   "src/domain/crisis/crisisPage.js:268",
+   "src/components/organic/DossierBar.jsx:136",
+   "src/components/ConfigurationPanel.jsx:115",
+   "src/data/stressTypesMeta.js (the stored names stay; print them as src/components/townPages/TownAddingPage.jsx:53 does)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 495,
+  "id": "U07-r052",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview, History and Plot hooks: the sentences on tensions and past events, and the settlement\u2019s saying in quotation marks on Overview (the same change as U10-r028, which has the saying on History), and the hooks under History",
+  "old": "Guild and non-guild traders are fighting over who may sell what, and over a say in how the place is run",
+  "new": "Guild and non-guild traders are fighting over who may sell what, and over a say in how the place is run.",
+  "why": "Every other sentence on these pages ends with a full stop; these, and every hook under History, end with none. Half-sentences stay as they are.",
+  "files": [
+   "src/domain/dossier/plotHooks.js:572",
+   "src/domain/dossier/plotHooks.js:616",
+   "src/components/new/tabs/HistoryTab.jsx",
+   "src/components/new/tabs/OverviewTab.jsx:368 (one place that ends a sentence as it is printed; the stored words stay)",
+   "src/components/new/tabs/OverviewTab.jsx:267 (the saying: the stop inside the closing quotation mark)"
+  ],
+  "held": "",
+  "also": [
+   "U10-r028"
+  ]
+ },
+ {
+  "n": 496,
+  "id": "U07-r056",
+  "type": "consistency",
+  "kind": "state",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview, Foundations and Daily life, and the print: the mark of Food security during a famine",
+  "old": "Deficit \u2014 active famine",
+  "new": "Active famine",
+  "why": "The Compendium calls this mark Active Famine; here it carries the names of two marks at once.",
+  "files": [
+   "src/components/new/tabs/OverviewTab.jsx:291",
+   "src/components/new/tabs/SubstrateTab.jsx:106",
+   "src/components/new/tabs/DailyLifeTab.jsx:99",
+   "src/pdf/sections/IdentityDailyLife.jsx:115",
+   "src/domain/summary/tonightSheet.js:743",
+   "src/foundry/journalPages.js:392",
+   "src/data/bandLadders.js:74 (the stored name stays, the settlement\u2019s own sentences are found by it; change what is printed)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 497,
+  "id": "U07-c001",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview: the link under Notable connection",
+  "old": "Full relationship web \u2192",
+  "new": "Go to Relationships",
+  "why": "The same page already says \u201cGo to Crisis\u201d for the same act, and the page this link opens is called Relationships; nothing on it is a web.",
+  "files": [
+   "src/components/new/tabs/OverviewTab.jsx:406"
+  ],
+  "held": ""
+ },
+ {
+  "n": 498,
+  "id": "U07-c002",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview, and the print: the word after two powers in a quarrel, under Tensions & conflicts; \u201cModerate\u201d becomes \u201cModerate tension\u201d",
+  "old": "High",
+  "new": "High tension",
+  "why": "\u201cHigh\u201d alone leaves the reader to ask high what; the Relationships page marks the same quarrel \u201cHigh tension\u201d.",
+  "files": [
+   "src/components/new/tabs/OverviewTab.jsx:375",
+   "src/pdf/sections/Overview.jsx:272"
+  ],
+  "held": ""
+ },
+ {
+  "n": 499,
+  "id": "U07-c003",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview, the print and the Foundry module: the third measure under Systems health",
+  "old": "Viability: Viable",
+  "new": "Outlook: Viable",
+  "why": "The label says its own answer. The page that gives the reasons is called Outlook, and so is the printed chapter.",
+  "files": [
+   "src/components/new/tabs/OverviewTab.jsx:278",
+   "src/pdf/sections/Overview.jsx:201",
+   "src/foundry/journalPages.js:124",
+   "src/foundry/journalPages.js:610 (the page \u201cViability Assessment\u201d)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 500,
+  "id": "U07-r033",
+  "type": "look",
+  "kind": "look",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview: the quill of the first section",
+  "old": "The quill that changes the first section stands above the settlement\u2019s name, at the page\u2019s far edge, nearly 300 px over that section\u2019s heading.",
+  "new": "The quill stands on the line of the heading it changes, at the right, as every other quill does.",
+  "why": "Beside the name it reads as \u201cchange the name\u201d, which is another act. The heading holds no place for its quill, so the quill climbs to the top of the page.",
+  "files": [
+   "src/components/new/tabs/OverviewTab.jsx:322",
+   "src/styles/editKit.css:32 to 35 (the kinds of part that hold their own quill; this heading is none of them)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 501,
+  "id": "U07-r034",
+  "type": "look",
+  "kind": "look",
+  "page": "Overview",
+  "where": "A settlement\u2019s page, Overview: the large first letter of the opening passage",
+  "old": "Where the passage begins with \u201cA\u201d, the gap between the large letter and the next word is about four times a word space.",
+  "new": "One word space after the large letter, as between any two words.",
+  "why": "The gap looks like a missing word.",
+  "files": [
+   "src/styles/organicOverview.css:25"
+  ],
+  "held": ""
+ },
+ {
+  "n": 502,
+  "id": "U07-r002",
+  "type": "fault",
+  "kind": "label",
+  "page": "Foundations",
+  "where": "A settlement\u2019s page, Foundations: the name of the housing row",
+  "old": "Housing pressure",
+  "new": "Housing",
+  "why": "A high mark here means there is room for everyone, so \u201cHousing pressure: Adequate\u201d says the opposite of what it means; \u201cHousing: Adequate\u201d is true at every mark.",
+  "files": [
+   "src/components/new/tabs/SubstrateTab.jsx:58",
+   "src/domain/causalState.js:1608",
+   "src/domain/compendium/generated/compendiumData.generated.js:33 (generated from the line above)",
+   "src/pdf/sections/SystemStateSnapshot.jsx (the print makes the name from its inside key)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 503,
+  "id": "U07-r004",
+  "type": "word",
+  "kind": "state",
+  "page": "Foundations",
+  "where": "A settlement\u2019s page, Foundations: the highest mark of every row but Food. The page About lists the five marks too, and is being rewritten by others",
+  "old": "Surplus",
+  "new": "Strong",
+  "why": "\u201cLaw & order: Surplus\u201d and \u201cDefence readiness: Surplus\u201d read as a count of goods; the Overview already calls its highest mark Strong. Food keeps its own word, and Housing never reaches this mark.",
+  "files": [
+   "src/domain/causalState.js:1513",
+   "src/components/new/tabs/SubstrateTab.jsx:88",
+   "src/pdf/sections/SystemStateSnapshot.jsx",
+   "src/domain/compendium/generated/compendiumData.generated.js:40 (the list of the five marks)",
+   "src/components/compendium/RegistryHubs.jsx:145 (it prints that list)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 504,
+  "id": "U07-r005",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Foundations",
+  "where": "A settlement\u2019s page, Foundations and Daily life: the name of the food row",
+  "old": "Food",
+  "new": "Food security",
+  "why": "The Overview, the Economics page and the Compendium call this same mark Food security.",
+  "files": [
+   "src/components/new/tabs/SubstrateTab.jsx:48",
+   "src/components/new/tabs/dailyLifeView.js:53 (with its mark in sentence case, as the Overview prints it: \u201cImport-dependent\u201d)",
+   "src/components/new/tabs/dailyLifeView.js:37 to 42 (an old settlement with no mark is given words of this page\u2019s own, \u201cSevere\u201d, \u201cSerious\u201d, \u201cTightening\u201d; under this name they would say the opposite, so take the Overview\u2019s word, src/domain/display/foodWordShown.js)",
+   "src/pdf/sections/IdentityDailyLife.jsx:115",
+   "src/foundry/journalPages.js:392"
+  ],
+  "held": ""
+ },
+ {
+  "n": 505,
+  "id": "U07-c005",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Foundations",
+  "where": "A settlement\u2019s page, Foundations, and the print: the line under the sixteen rows while a crisis stands; two or more are \u201ccrises\u201d. A lasting condition that is no crisis, which only the Realm can bring, keeps \u201ccondition\u201d",
+  "old": "This reading includes the current condition: under siege.",
+  "new": "This reading includes the current crisis: under siege.",
+  "why": "What it names is a crisis, and every other page of the settlement calls it one.",
+  "files": [
+   "src/domain/display/conditionWords.js:60",
+   "src/components/new/tabs/SubstrateTab.jsx:239"
+  ],
+  "held": ""
+ },
+ {
+  "n": 506,
+  "id": "U07-r001",
+  "type": "order",
+  "kind": "heading",
+  "page": "Foundations",
+  "where": "A settlement\u2019s page, Foundations: the small heading over the sixteen rows, under the page\u2019s own heading",
+  "old": "Settlement foundations",
+  "new": null,
+  "why": "The heading two lines above already says Foundations, so this says it again.",
+  "files": [
+   "src/components/new/tabs/SubstrateTab.jsx:207"
+  ],
+  "held": ""
+ },
+ {
+  "n": 507,
+  "id": "U07-r041",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Plot hooks",
+  "where": "A settlement\u2019s page, Plot hooks: under Outlook, the names over the hooks about food and trade; the others of this list take one capital each (\u201cHoarded food\u201d, \u201cTrade monopoly\u201d, \u201cRiver control\u201d, \u201cNaval blockade\u201d, \u201cBandit raids\u201d, \u201cResource conflict\u201d, \u201cStrategic resource\u201d)",
+  "old": "Survival Crisis",
+  "new": "Food shortfall",
+  "why": "It stands over \u201cThe settlement grows less food than it eats\u201d in a town the Overview calls Viable; on another town the same hook stands under \u201cPressured\u201d, which names nothing.",
+  "files": [
+   "src/domain/dossier/plotHooks.js:592 (the name printed)",
+   "src/generators/economy/foodBalance.js:766",
+   "src/generators/economy/foodBalance.js:875 (the band\u2019s own name, \u201cPressured\u201d or \u201cImport-Dependent\u201d, handed over as the hook\u2019s name)",
+   "src/generators/economy/foodBalance.js:772, 780, 786, 792, 826, 831 (the other names)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 508,
+  "id": "U07-c007",
+  "type": "fault",
+  "kind": "label",
+  "page": "Plot hooks",
+  "where": "A settlement\u2019s page, Plot hooks, and the print: the name over a hook that grows from a tradition, under the heading Traditions (seen once time runs and a festival fails, thrives or is forbidden)",
+  "old": "Traditions",
+  "new": "{the tradition\u2019s name}",
+  "why": "The heading \u201cTraditions\u201d is said twice and the festival the hook speaks of is not named; its name is there and is thrown away.",
+  "files": [
+   "src/domain/dossier/plotHooks.js:636 (the page\u2019s heading is found by this same word, so change what is printed)",
+   "src/domain/dossier/plotHooks.js:637",
+   "src/components/new/tabs/PlotHooksTab.jsx:72"
+  ],
+  "held": ""
+ },
+ {
+  "n": 509,
+  "id": "U07-r003",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Plot hooks",
+  "where": "A settlement\u2019s page, Plot hooks: the name over a quarrel between two powers (the same change as U10-r004)",
+  "old": "Arcane Council vs Military",
+  "new": "Arcane Council against Military",
+  "why": "The Overview prints the same two powers as \u201cagainst\u201d; the Relationships page, the plot hooks and the print still say \u201cvs\u201d.",
+  "files": [
+   "src/domain/dossier/plotHooks.js:556",
+   "src/components/new/tabs/RelationshipsTab.jsx:196",
+   "src/components/new/tabs/RelationshipsTab.jsx:197",
+   "src/components/new/tabs/RelationshipsTab.jsx:293",
+   "src/components/new/tabs/RelationshipsTab.jsx:294",
+   "src/pdf/sections/Relationships.jsx:222",
+   "src/pdf/sections/Overview.jsx:282",
+   "src/foundry/journalPages.js:281",
+   "src/domain/display/stateProse/relationshipsDeskRead.js:181"
+  ],
+  "held": ""
+ },
+ {
+  "n": 510,
+  "id": "U07-r008",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Plot hooks",
+  "where": "A settlement\u2019s page, Plot hooks: the names over the hooks under History, and \u201cSafety & Crime\u201d under Defence. The names in their new words stand in U10-r023, U10-r024 and U10-r025; one list for both pages",
+  "old": "Guild Conflict",
+  "new": "Guild conflict",
+  "why": "History prints \u201cGreat flood\u201d and \u201cPopulation friction\u201d beside \u201cGuild Conflict\u201d, and Plot hooks prints the same flood as \u201cGreat Flood\u201d; one kind of name takes one way of capitals.",
+  "files": [
+   "src/domain/dossier/plotHooks.js:14 to 25 (the one list of names; \u201cGreat Flood\u201d becomes \u201cFlooding\u201d, as on the History page)",
+   "src/domain/dossier/plotHooks.js:33 (every kind without a name of its own)",
+   "src/domain/dossier/plotHooks.js:605 (\u201cSafety & Crime\u201d becomes \u201cSafety & crime\u201d)",
+   "src/components/new/tabs/historyView.js:29 to 38"
+  ],
+  "held": "",
+  "also": [
+   "U10-r024"
+  ]
+ },
+ {
+  "n": 511,
+  "id": "U07-r009",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Plot hooks",
+  "where": "A settlement\u2019s page, Plot hooks: under History, the name over an event\u2019s hooks",
+  "old": "Disaster Event",
+  "new": "The Siege",
+  "why": "The History page calls this event by its own name, The Siege; \u201cDisaster Event\u201d does not say which one, and \u201cInfiltration Fear Event\u201d says nothing at all. Where an event has no name, its kind alone: \u201cDisaster\u201d.",
+  "files": [
+   "src/domain/dossier/plotHooks.js:617"
+  ],
+  "held": ""
+ },
+ {
+  "n": 512,
+  "id": "U07-c004",
+  "type": "consistency",
+  "kind": "empty",
+  "page": "Plot hooks",
+  "where": "A settlement\u2019s page, Plot hooks, and the print: the page with no hook (the same words as the empty History, NPCs and Traditions, U10-r016)",
+  "old": "No plot hooks yet.",
+  "new": "No plot hooks recorded.",
+  "why": "History, Institutions and Services say \u201cNo \u2026 recorded.\u201d and stop; \u201cyet\u201d promises that some will come.",
+  "files": [
+   "src/components/new/tabs/PlotHooksTab.jsx:158",
+   "src/pdf/sections/PlotHooks.jsx:60 (\u201cNo plot hooks surfaced for this settlement yet.\u201d takes the same words)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 513,
+  "id": "U07-r020",
+  "type": "word",
+  "kind": "heading",
+  "page": "Guidance",
+  "where": "A settlement\u2019s page, Guidance: the heading over the ties between people, powers and institutions",
+  "old": "Connections map",
+  "new": "Connections",
+  "why": "It is a list of ties; no map is drawn, and the map of the world is another thing on this site.",
+  "files": [
+   "src/components/new/tabs/DMCompassTab.jsx:114",
+   "src/pdf/sections/AIAppendix.jsx:194"
+  ],
+  "held": ""
+ },
+ {
+  "n": 514,
+  "id": "U07-r058",
+  "type": "word",
+  "kind": "heading",
+  "page": "Guidance",
+  "where": "A settlement\u2019s page, Guidance: the heading over the sounds, sights and habits a traveller remembers",
+  "old": "Identity markers",
+  "new": "What sets it apart",
+  "why": "The words are a scholar\u2019s, for the signs of belonging to a people; what stands under them is a cracked bell, a smell, a habit of the place.",
+  "files": [
+   "src/components/new/tabs/DMCompassTab.jsx:92",
+   "src/pdf/sections/AIAppendix.jsx:116",
+   "src/foundry/journalPages.js:560"
+  ],
+  "held": ""
+ },
+ {
+  "n": 515,
+  "id": "U07-r059",
+  "type": "word",
+  "kind": "heading",
+  "page": "Guidance",
+  "where": "A settlement\u2019s page, Guidance: the heading over the small quarrels, each with its names",
+  "old": "Friction points",
+  "new": "Grievances",
+  "why": "Every line under it is one named person\u2019s or power\u2019s grievance, and the word says so; \u201cfriction points\u201d is a planner\u2019s phrase.",
+  "files": [
+   "src/components/new/tabs/DMCompassTab.jsx:103",
+   "src/pdf/sections/AIAppendix.jsx:149",
+   "src/foundry/journalPages.js:561"
+  ],
+  "held": ""
+ },
+ {
+  "n": 516,
+  "id": "U07-r060",
+  "type": "word",
+  "kind": "prose",
+  "page": "Guidance",
+  "where": "A settlement\u2019s page, Guidance: each line under the heading Connections map",
+  "old": "{name} reports to via {name} \u2192 {name}",
+  "new": "{name} reports to {name}, through {name}",
+  "why": "Each tie is a small sentence, and the arrow and the \u201cvia\u201d break it in the middle; a spoken page reads the arrow aloud.",
+  "files": [
+   "src/components/new/tabs/DMCompassTab.jsx:115 to 128"
+  ],
+  "held": ""
+ },
+ {
+  "n": 517,
+  "id": "U08-r001",
+  "type": "fault",
+  "kind": "mark",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions: a settlement shared by someone else, after the name of a house its maker added",
+  "old": "YOU (hover note: Added by you)",
+  "new": null,
+  "why": "It tells a visitor to someone else's settlement that it was the visitor who added the house.",
+  "files": [
+   "src/components/new/tabs/InstitutionsTab.jsx:189",
+   "src/components/new/tabs/InstitutionsTab.jsx:150",
+   "src/components/new/tabs/InstitutionsTab.jsx:168",
+   "src/components/new/tabs/institutionsHelpers.js:36",
+   "src/components/new/tabs/institutionsHelpers.js:55",
+   "src/components/new/tabs/institutionsView.js:80"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 518,
+  "id": "U08-r006",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions: the line under the name Bardic college; the line under Midwife",
+  "old": "Formal musical education. Amphitheater, dormitories.",
+  "new": "Formal musical education. Amphitheatre, dormitories.",
+  "why": "The site is in British spelling, and these two words were missed.",
+  "files": [
+   "src/domain/display/institutionDescBritish.js:33",
+   "src/components/new/tabs/InstitutionsTab.jsx:193",
+   "src/data/institutionalCatalog.js:857"
+  ],
+  "held": ""
+ },
+ {
+  "n": 519,
+  "id": "U08-r007",
+  "type": "fault",
+  "kind": "link",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions: a house's Services line",
+  "old": "Performer hire (plain words after two links)",
+  "new": "Performer hire (a link to its entry on Services, as the names beside it are)",
+  "why": "In the city 16 of the 149 services under the houses are plain words among links, though every one of them has its own entry on Services.",
+  "files": [
+   "src/domain/dossier/entityLinks.js:446",
+   "src/components/new/tabs/InstitutionsTab.jsx:179",
+   "src/domain/display/townOffers.js:289"
+  ],
+  "held": ""
+ },
+ {
+  "n": 520,
+  "id": "U08-c001",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions: the line under Almshouse, or under Feeding house",
+  "old": "Kept for the poor, the old, and the crippled who have no work in them, funded by temple endowment and rich patrons. It feeds and houses its residents, who repay the kindness in prayer for those who gave it.",
+  "new": "Kept for the poor, the old, and the infirm who have no work in them, funded by temple endowment and rich patrons. It feeds and houses its residents, who repay the kindness in prayer for those who gave it.",
+  "why": "\"The crippled\" is an insult to many readers today; \"the infirm\" says the same and hurts nobody.",
+  "files": [
+   "src/data/institutionDescVariants.js:745",
+   "src/data/institutionDescColour.js:276",
+   "src/domain/display/institutionDescChurchTwins.js:122",
+   "src/domain/display/institutionDescChurchTwins.js:123"
+  ],
+  "held": ""
+ },
+ {
+  "n": 521,
+  "id": "U08-c025",
+  "type": "fault",
+  "kind": "label and value",
+  "page": "Institutions",
+  "where": "A settlement's page, the page behind an institution's name (pressed under a service, or on Power): the label Processes, with its words under it",
+  "old": "Processes: Oasis and water rights into dried dates",
+  "new": null,
+  "why": "The line is the same for every house of a kind, wherever it stands: a fish market in the mountains is said to turn an oasis into dried dates.",
+  "files": [
+   "src/domain/display/institutionProfile.js:248"
+  ],
+  "held": ""
+ },
+ {
+  "n": 522,
+  "id": "U08-c026",
+  "type": "fault",
+  "kind": "label and value",
+  "page": "Institutions",
+  "where": "A settlement's page, the page behind an institution's name (pressed under a service, or on Power): the label Backed by, with a power's name under it",
+  "old": "Backed by: Merchants",
+  "new": "Backs: Elder Council",
+  "why": "Institutions says that this very house backs the Elder Council; here the word is turned round, and for one house in three another power is named.",
+  "files": [
+   "src/domain/display/institutionProfile.js:272",
+   "src/domain/display/institutionBackingFaction.js:38"
+  ],
+  "held": ""
+ },
+ {
+  "n": 523,
+  "id": "U08-c027",
+  "type": "fault",
+  "kind": "label and value",
+  "page": "Institutions",
+  "where": "A settlement's page, the page behind an institution's name (pressed under a service, or on Power): the label Services offered, with its words under it",
+  "old": "Services offered: 4 services in its catalogue",
+  "new": "Services: Weekly rite",
+  "why": "It counts every service such a house could have, not the ones it has here: it says four where the Services page lists one.",
+  "files": [
+   "src/domain/display/institutionProfile.js:280",
+   "src/domain/display/institutionProfile.js:281"
+  ],
+  "held": ""
+ },
+ {
+  "n": 524,
+  "id": "U08-c028",
+  "type": "fault",
+  "kind": "label and value",
+  "page": "Institutions",
+  "where": "A settlement's page, the page behind an institution's name (pressed under a service, or on Power): the label Gates production of, with its words under it",
+  "old": "Gates production of: Fine metalwork and jewelry, Advanced weapons and armor, Master-crafted weapons",
+  "new": "Needed to make: Fine metalwork and jewellery, Advanced weapons and armour, Master-crafted weapons",
+  "why": "\"Gates\" is a builder's word: the line means that nobody can make these goods without this house. Two of the goods are also spelled the American way.",
+  "files": [
+   "src/domain/display/institutionProfile.js:258",
+   "src/domain/display/institutionProfile.js:259"
+  ],
+  "held": ""
+ },
+ {
+  "n": 525,
+  "id": "U08-c034",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions; the Compendium, Institutions: the line under Charlatan fortune tellers",
+  "old": "Fortunes told by Deception, with no real magic in them, for a few coins each.",
+  "new": "Fortunes told by guile, with no real magic in them, for a few coins each.",
+  "why": "\"Deception\" with a capital is the name of a skill in one game's rulebook; the settlement belongs to no one game.",
+  "files": [
+   "src/data/institutionDescVariants.js:907",
+   "src/data/institutionDescVariants.js:908",
+   "src/data/institutionalCatalog.js:1661",
+   "src/data/institutionDescColour.js:333",
+   "src/data/institutionDescColour.js:334"
+  ],
+  "held": ""
+ },
+ {
+  "n": 526,
+  "id": "U08-c036",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions and Services: the line under the Town notables, in an Arabic settlement",
+  "old": "The town's notables sees to the town's common affairs. Less accountable than an elected body, but steady.",
+  "new": "The town\u2019s notables see to the town\u2019s common affairs. Less accountable than an elected body, but steady.",
+  "why": "The words put in for this culture are a plural, and the verb after them was left in the singular.",
+  "files": [
+   "src/data/houseNameLinesByCulture.js:200",
+   "src/data/houseNameLinesByCulture.js:202",
+   "src/data/houseNameLinesByCulture.js:430",
+   "src/data/houseNameLinesByCulture.js:484",
+   "src/data/houseNameLinesByCulture.js:301"
+  ],
+  "held": ""
+ },
+ {
+  "n": 527,
+  "id": "U08-c039",
+  "type": "fault",
+  "kind": "name",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions, and wherever a house is named: the name of the inn in a South Asian village",
+  "old": "Travelers' rest house",
+  "new": "Travellers\u2019 rest house",
+  "why": "The site is in British spelling, and \u201cTravellers\u2019 inn\u201d, the usual name of the same house, already is.",
+  "files": [
+   "src/data/houseNamesByCulture.js:30"
+  ],
+  "held": ""
+ },
+ {
+  "n": 528,
+  "id": "U08-r002",
+  "type": "word",
+  "kind": "mark",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions: the marks after the name of a house that you, or the simulator, added",
+  "old": "YOU \u00b7 WORLD",
+  "new": "Added by you \u00b7 Grown by the living world",
+  "why": "The key to these marks is gone and a phone shows no hover note, so each mark has to say what it means.",
+  "files": [
+   "src/components/new/tabs/institutionsHelpers.js:36",
+   "src/components/new/tabs/institutionsHelpers.js:55",
+   "src/components/new/tabs/institutionsHelpers.js:40",
+   "src/components/new/tabs/institutionsHelpers.js:41",
+   "src/components/new/tabs/InstitutionsTab.jsx:189"
+  ],
+  "held": ""
+ },
+ {
+  "n": 529,
+  "id": "U08-r003",
+  "type": "word",
+  "kind": "mark",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions: the mark after a Backs line you have set",
+  "old": "\u270e YOU (hover note: Named by you)",
+  "new": "Chosen by you",
+  "why": "The quill is the button for changing a thing, so a label should not wear it; and you did not name this power, you chose it.",
+  "files": [
+   "src/components/new/tabs/InstitutionsTab.jsx:168"
+  ],
+  "held": ""
+ },
+ {
+  "n": 530,
+  "id": "U08-r004",
+  "type": "consistency",
+  "kind": "hover note",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions: the hover note on the name of a house of your own making",
+  "old": "Your custom content",
+  "new": "Custom content",
+  "why": "Services says \"Custom content\" for the same thing, and on a shared settlement it is not the visitor's.",
+  "files": [
+   "src/components/new/tabs/InstitutionsTab.jsx:150"
+  ],
+  "held": ""
+ },
+ {
+  "n": 531,
+  "id": "U08-r005",
+  "type": "word",
+  "kind": "mark",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions: the arrow after a house's name, and its hover note",
+  "old": "\u2192 (hover note: Auto-resolved dependency)",
+  "new": null,
+  "why": "An arrow after a name tells a reader nothing, and its note is the program's own term.",
+  "files": [
+   "src/components/new/tabs/institutionsHelpers.js:58"
+  ],
+  "held": ""
+ },
+ {
+  "n": 532,
+  "id": "U08-r008",
+  "type": "consistency",
+  "kind": "label and value",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions; Economics: a list of names on one line: Backs, Services, Via",
+  "old": "Via: Barracks \u00b7 Town watch",
+  "new": "Via: Barracks, Town watch",
+  "why": "On one and the same card the houses are parted by dots and the goods by commas; on Institutions the names are parted by a bare gap, so two that are not links run together.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:225",
+   "src/components/new/tabs/EconomicsTab.jsx:259",
+   "src/components/new/tabs/InstitutionsTab.jsx:166",
+   "src/components/new/tabs/InstitutionsTab.jsx:176",
+   "src/styles/organicInstitutionsRoll.css:20"
+  ],
+  "held": ""
+ },
+ {
+  "n": 533,
+  "id": "U08-r009",
+  "type": "consistency",
+  "kind": "name",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions; Services; Resources: a name that carries a slash",
+  "old": "Small prison/stocks",
+  "new": "Small prison and stocks",
+  "why": "Almost every other name on the page says \"and\"; a slash reads like a note.",
+  "files": [
+   "src/domain/display/institutionDisplayName.js:112",
+   "src/components/new/tabs/ResourcesTab.jsx:186",
+   "src/data/resourceChains.js:99",
+   "src/domain/display/validationOnPage.js:509",
+   "src/data/resourceChains.js:111"
+  ],
+  "held": ""
+ },
+ {
+  "n": 534,
+  "id": "U08-r086",
+  "type": "consistency",
+  "kind": "name",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions, Services, Economics and Resources: names and sentences with an apostrophe",
+  "old": "Carriers' guild",
+  "new": "Carriers\u2019 guild",
+  "why": "The hover note over this link has the curly mark and the link itself the straight one; the rest of the site's words are curly.",
+  "files": [
+   "src/components/primitives/InstitutionLink.jsx:134",
+   "src/components/primitives/InstitutionLink.jsx:135",
+   "src/components/primitives/EntityLink.jsx:91",
+   "src/domain/display/institutionDisplayName.js:152",
+   "src/components/new/tabs/economicsView.js:96"
+  ],
+  "held": ""
+ },
+ {
+  "n": 535,
+  "id": "U08-c002",
+  "type": "consistency",
+  "kind": "name",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions; and wherever a house is named: the names of four houses",
+  "old": "Elder Grove Council",
+  "new": "Elder grove council",
+  "why": "Nearly 280 other houses have a capital on the first word alone; these four have one on every word.",
+  "files": [
+   "src/domain/display/institutionDisplayName.js:110",
+   "src/data/institutionServices.js:522",
+   "src/data/institutionServices.js:509",
+   "src/data/institutionServices.js:516",
+   "src/data/houseNamesByCulture.js:23"
+  ],
+  "held": ""
+ },
+ {
+  "n": 536,
+  "id": "U08-c030",
+  "type": "word",
+  "kind": "prose",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions, Services and Economics; the printed dossier; the Foundry export: the line at the top while a crisis lasts",
+  "old": "The descriptions here are of ordinary times. While the famine lasts, a row it touches is marked.",
+  "new": "The descriptions here are of ordinary times. What the famine touches is marked.",
+  "why": "There are no rows on these pages, and the shorter line says the same.",
+  "files": [
+   "src/domain/display/crisisStoppedRow.js:661",
+   "src/domain/display/crisisStoppedRow.js:662"
+  ],
+  "held": ""
+ },
+ {
+  "n": 537,
+  "id": "U08-c031",
+  "type": "word",
+  "kind": "prose",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions, Services and Economics; the printed dossier; the Foundry export: the line at the top where something is marked short",
+  "old": "A row marked short is what its house makes when supplied.",
+  "new": "A line marked short says what the house does when it is supplied.",
+  "why": "A row is not what a house makes; the line means that the words after the mark tell of better days.",
+  "files": [
+   "src/domain/display/crisisStoppedRow.js:639"
+  ],
+  "held": ""
+ },
+ {
+  "n": 538,
+  "id": "U08-c035",
+  "type": "word",
+  "kind": "prose",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions; the Compendium, Institutions: the line under Access to external mill, in a hamlet or a thorp",
+  "old": "Must travel to manor/village mill. Home grinding often illegal.",
+  "new": "The grain goes to the manor\u2019s mill or the next village\u2019s. Grinding at home is often against the law.",
+  "why": "The old line is a note with a slash in it; the other lines this house can print are sentences.",
+  "files": [
+   "src/data/institutionalCatalog.js:610",
+   "src/data/institutionalCatalog.js:662",
+   "src/data/institutionalCatalog.js:966",
+   "src/data/institutionalCatalog.js:1426"
+  ],
+  "held": ""
+ },
+ {
+  "n": 539,
+  "id": "U08-c037",
+  "type": "word",
+  "kind": "prose",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions; the Compendium, Institutions: the line under the resident priest, in a village",
+  "old": "Performs sacraments, collects tithes. Often only literate person.",
+  "new": "Performs the sacraments and collects the tithes. Often the only person here who can read.",
+  "why": "The small words are missing, so it reads like a jotted note.",
+  "files": [
+   "src/data/institutionalCatalog.js:959",
+   "src/domain/display/institutionDescChurchTwins.js:69",
+   "src/data/institutionalCatalog.js:1166",
+   "src/data/institutionalCatalog.js:1157",
+   "src/data/institutionalCatalog.js:940",
+   "src/data/institutionalCatalog.js:982",
+   "src/data/institutionalCatalog.js:1280",
+   "src/data/institutionalCatalog.js:421",
+   "src/data/institutionalCatalog.js:1687",
+   "src/data/institutionalCatalog.js:981"
+  ],
+  "held": ""
+ },
+ {
+  "n": 540,
+  "id": "U08-c038",
+  "type": "word",
+  "kind": "prose",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions: the line under a golem workforce",
+  "old": "Servants made, not born, if magic permits it.",
+  "new": "Servants made, not born.",
+  "why": "The golems are at work in this settlement, so the \"if\" is already answered.",
+  "files": [
+   "src/data/institutionDescVariants.js:1216",
+   "src/data/institutionDescVariants.js:947",
+   "src/data/institutionDescVariants.js:948",
+   "src/data/institutionDescVariants.js:712",
+   "src/data/institutionalCatalog.js:1325",
+   "src/data/institutionDescVariants.js:1136",
+   "src/data/institutionalCatalog.js:296",
+   "src/data/institutionalCatalog.js:295",
+   "src/data/institutionDescVariants.js:523",
+   "src/data/institutionDescVariants.js:307"
+  ],
+  "held": ""
+ },
+ {
+  "n": 541,
+  "id": "U08-r010",
+  "type": "look",
+  "kind": "label",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions; Services: the labels, the state words and the kinds of house",
+  "old": "BACKS: \u00b7 SERVICES: \u00b7 TRADE DEPENDENT \u00b7 INFRASTRUCTURE (spaced capitals) \u00b7 Connection: (plain)",
+  "new": "Backs: \u00b7 Services: \u00b7 Connection: \u00b7 Trade dependent \u00b7 Infrastructure (all in one plain bold, as Economics and Resources have them)",
+  "why": "The same labels and the same state words stand in spaced capitals on two tabs and in plain words on the two beside them.",
+  "files": [
+   "src/styles/organicDevices.css:125",
+   "src/styles/organicDevices.css:144",
+   "src/styles/organicDevices.css:145",
+   "src/styles/organicDevices.css:149",
+   "src/styles/organicEconomicsLedger.css:49",
+   "src/styles/organicInstitutionsRoll.css:31"
+  ],
+  "held": ""
+ },
+ {
+  "n": 542,
+  "id": "U08-r011",
+  "type": "look",
+  "kind": "label",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions: the kind of house at the left, under The fabric of the settlement",
+  "old": "INFRASTRUCTURE (wider than its column, up against the name Housing)",
+  "new": "Infrastructure (inside its column)",
+  "why": "The one long word runs past the edge the others keep and crowds the name beside it.",
+  "files": [
+   "src/styles/organicDevices.css:38"
+  ],
+  "held": ""
+ },
+ {
+  "n": 543,
+  "id": "U08-c023",
+  "type": "look",
+  "kind": "name in a line",
+  "page": "Institutions",
+  "where": "A settlement's page, Institutions, on a phone: the line Connection, under an institution",
+  "old": "\"Connection:\" stands alone at the end of a line when a long name follows it, because the name drops whole onto the next line",
+  "new": "the name begins beside its label and runs on to the next line like the words around it",
+  "why": "On about one entry in three the label stands alone and the eye has to look for the name it belongs to.",
+  "files": [
+   "src/components/primitives/EntityLink.jsx:88",
+   "src/components/new/tabs/InstitutionsTab.jsx:158"
+  ],
+  "held": ""
+ },
+ {
+  "n": 544,
+  "id": "U08-c029",
+  "type": "look",
+  "kind": "mark",
+  "page": "Institutions",
+  "where": "A settlement's page, the page behind an institution's name (pressed under a service, or on Power): before each label",
+  "old": "ECONOMY, POWER, SERVICES, DEFENCE, each in small coloured capitals in a tinted box",
+  "new": "the label alone, in the plain bold of the labels on Institutions",
+  "why": "Nothing else on a settlement's page wears a box or capitals, and the label beside it already says what the line is about.",
+  "files": [
+   "src/components/primitives/InstitutionCard.jsx:106",
+   "src/components/primitives/InstitutionCard.jsx:31"
+  ],
+  "held": ""
+ },
+ {
+  "n": 545,
+  "id": "U08-r012",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Services",
+  "where": "A settlement's page, Services: the line above the services, where a usual kind is missing",
+  "old": "Not available for a village: Goods & Crafts.",
+  "new": "Usual in a village, missing here: Goods & crafts.",
+  "why": "It reads as if no village could have them; the list is of what a village usually has and this one lacks.",
+  "files": [
+   "src/components/new/tabs/ServicesTab.jsx:190",
+   "src/components/new/tabs/ServicesTab.jsx:177",
+   "src/pdf/sections/Services.jsx:122",
+   "src/foundry/journalPages.js:311"
+  ],
+  "held": ""
+ },
+ {
+  "n": 546,
+  "id": "U08-r013",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Services",
+  "where": "A settlement's page, Services: the line under a service (40 of the 990 the site can print)",
+  "old": "Armed accompaniment for valuable shipments and vulnerable travelers.",
+  "new": "Armed accompaniment for valuable shipments and vulnerable travellers.",
+  "why": "The site is in British spelling, and one page now says both \"travellers\" and \"travelers\".",
+  "files": [
+   "src/components/new/tabs/servicesView.js:138",
+   "src/domain/display/institutionDescBritish.js:60",
+   "src/data/institutionServices.js:569",
+   "src/data/institutionServices.js:1029",
+   "src/data/institutionServices.js:1034",
+   "src/data/institutionServices.js:577",
+   "src/data/institutionServices.js:1687",
+   "src/data/institutionServices.js:829",
+   "src/generators/servicesGenerator.js:27"
+  ],
+  "held": ""
+ },
+ {
+  "n": 547,
+  "id": "U08-r014",
+  "type": "fault",
+  "kind": "name",
+  "page": "Services",
+  "where": "A settlement's page, Services: the name of a service",
+  "old": "Laborer hire",
+  "new": "Labourer hire",
+  "why": "The site is in British spelling, and these names were missed.",
+  "files": [
+   "src/domain/display/institutionDisplayName.js:131",
+   "src/data/institutionServices.js:1034",
+   "src/data/institutionServices.js:651",
+   "src/data/institutionServices.js:545",
+   "src/data/institutionServices.js:1374",
+   "src/data/institutionServices.js:1411",
+   "src/data/institutionServices.js:861",
+   "src/data/institutionServices.js:1512",
+   "src/data/institutionServices.js:973",
+   "src/data/institutionServices.js:1516",
+   "src/data/institutionServices.js:678",
+   "src/data/institutionServices.js:471",
+   "src/data/institutionServices.js:1170",
+   "src/data/institutionServices.js:1301"
+  ],
+  "held": ""
+ },
+ {
+  "n": 548,
+  "id": "U08-c014",
+  "type": "fault",
+  "kind": "heading",
+  "page": "Services",
+  "where": "A settlement's page, Services; the printed dossier, Services; Forge, Services: the heading of a group of services",
+  "old": "Healing",
+  "new": "Healing & faith",
+  "why": "In nearly half of all settlements nothing under this heading heals: a thorp's list holds Burial, Last rites and Weekly rite.",
+  "files": [
+   "src/domain/display/servicesDisplay.js:34",
+   "src/components/new/tabConstants.js:53",
+   "src/pdf/sections/Services.jsx:129",
+   "src/pdf/sections/Services.jsx:193",
+   "src/components/ServicesTogglePanel.jsx:273"
+  ],
+  "held": ""
+ },
+ {
+  "n": 549,
+  "id": "U08-c017",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Services",
+  "where": "A settlement's page, Services: the line under Vagrancy enforcement",
+  "old": "Remove vagrants from the streets. Resident in exchange for work.",
+  "new": "Take vagrants off the streets and lodge them in exchange for work.",
+  "why": "The second sentence is broken: it does not say who lives where, or why.",
+  "files": [
+   "src/data/institutionServices.js:537",
+   "src/data/institutionServices.js:760",
+   "src/data/institutionServices.js:1389",
+   "src/data/institutionServices.js:1309"
+  ],
+  "held": ""
+ },
+ {
+  "n": 550,
+  "id": "U08-c019",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Services",
+  "where": "Forge, Services; A settlement's page, Services: the line under High-level nature magic, at the Elder Grove Council",
+  "old": "Commune with Nature, Control Weather, Awaken.",
+  "new": "The land questioned, the weather turned, a beast or a tree given a mind.",
+  "why": "These are the names of three spells in one game's rulebook; the druids' other line says the same kind of thing in plain words already.",
+  "files": [
+   "src/data/institutionServices.js:525",
+   "src/data/institutionServices.js:1227"
+  ],
+  "held": ""
+ },
+ {
+  "n": 551,
+  "id": "U08-r015",
+  "type": "word",
+  "kind": "heading",
+  "page": "Services",
+  "where": "A settlement's page, Services: the heading of a group of services",
+  "old": "Transportation",
+  "new": "Transport",
+  "why": "It is the plainer word, and the British one.",
+  "files": [
+   "src/domain/display/servicesDisplay.js:35",
+   "src/domain/customCategories.js:30"
+  ],
+  "held": ""
+ },
+ {
+  "n": 552,
+  "id": "U08-r016",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Services",
+  "where": "A settlement's page, Services: the line under some services",
+  "old": "Patrol, wall-walking, gate duty",
+  "new": "Patrol, wall-walking, gate duty.",
+  "why": "Most services' lines end in a full stop, and about one in six (157 of 990) does not.",
+  "files": [
+   "src/components/new/tabs/servicesView.js:138",
+   "src/data/institutionServices.js:46",
+   "src/data/institutionServices.js:59",
+   "src/data/institutionServices.js:90",
+   "src/data/institutionServices.js:330"
+  ],
+  "held": ""
+ },
+ {
+  "n": 553,
+  "id": "U08-r017",
+  "type": "consistency",
+  "kind": "key",
+  "page": "Services",
+  "where": "A settlement's page, Services: the small words at the top right, where a service is of your own making",
+  "old": "Custom content",
+  "new": "\u2726 Custom content",
+  "why": "It is the key to the mark \u2726 on the services below, and it does not show the mark.",
+  "files": [
+   "src/components/new/tabs/ServicesTab.jsx:186",
+   "src/components/new/tabs/ServicesTab.jsx:102"
+  ],
+  "held": ""
+ },
+ {
+  "n": 554,
+  "id": "U08-c015",
+  "type": "word",
+  "kind": "heading",
+  "page": "Services",
+  "where": "A settlement's page, Services; the printed dossier, Services; Forge, Services: the heading of a group of services",
+  "old": "Legal & financial",
+  "new": "Civic & financial",
+  "why": "A third of what stands under it is neither law nor money: granaries, clean water, gates, guards and storage.",
+  "files": [
+   "src/domain/display/servicesDisplay.js:35",
+   "src/components/new/tabConstants.js:53",
+   "src/pdf/sections/Services.jsx:129",
+   "src/pdf/sections/Services.jsx:193",
+   "src/components/ServicesTogglePanel.jsx:273"
+  ],
+  "held": ""
+ },
+ {
+  "n": 555,
+  "id": "U08-c018",
+  "type": "word",
+  "kind": "prose",
+  "page": "Services",
+  "where": "A settlement's page, Services: the line under Civil disputes",
+  "old": "Settle contract/property issues",
+  "new": "Settle quarrels over contracts and property.",
+  "why": "The old line reads like a note on a form; every other line here is a sentence.",
+  "files": [
+   "src/data/institutionServices.js:114"
+  ],
+  "held": ""
+ },
+ {
+  "n": 556,
+  "id": "U08-c020",
+  "type": "word",
+  "kind": "name",
+  "page": "Services",
+  "where": "A settlement's page, Services; Forge, Services: the name of a service in every city",
+  "old": "Full religious coverage",
+  "new": "Worship in every quarter",
+  "why": "The old name is a planner's phrase; nobody in a city would call it that.",
+  "files": [
+   "src/domain/display/institutionDisplayName.js:132",
+   "src/data/institutionServices.js:1209",
+   "src/data/institutionServices.js:1213",
+   "src/data/institutionServices.js:1179",
+   "src/data/institutionServices.js:900",
+   "src/data/institutionServices.js:1210",
+   "src/data/institutionServices.js:668",
+   "src/data/institutionServices.js:673"
+  ],
+  "held": ""
+ },
+ {
+  "n": 557,
+  "id": "U08-c016",
+  "type": "order",
+  "kind": "list",
+  "page": "Services",
+  "where": "A settlement's page, Services: three services under the heading Employment",
+  "old": "Employment: Last refuge, Perimeter defence, Tax collection",
+  "new": "Civic & financial: Last refuge, Perimeter defence, Tax collection",
+  "why": "None of the three is work for hire, and their neighbours Gate control, District security and Toll collection already stand in the other group.",
+  "files": [
+   "src/generators/services/serviceCategoryTables.js:765",
+   "src/generators/services/serviceCategoryTables.js:767",
+   "src/generators/services/serviceCategoryTables.js:374"
+  ],
+  "held": ""
+ },
+ {
+  "n": 558,
+  "id": "U08-r018",
+  "type": "look",
+  "kind": "section",
+  "page": "Services",
+  "where": "A settlement's page, Services: Criminal services, the first group on the tab",
+  "old": "A black box with a red edge and red words, its heading tight against the top",
+  "new": "The same paper, ink and rule as every other group of services",
+  "why": "It is the only group of services drawn as a box, and the only one in another colour.",
+  "files": [
+   "src/styles/organicServicesBill.css:32",
+   "src/components/new/tabs/ServicesTab.jsx:200"
+  ],
+  "held": ""
+ },
+ {
+  "n": 559,
+  "id": "U08-r023",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the line under the prosperity word",
+  "old": "Concentrated \u2014 fewer revenue streams than scale suggests",
+  "new": "Concentrated: it leans on a few income sources",
+  "why": "A city with many sources, one of which brings in half of everything, gets this label too, and there the old words are untrue.",
+  "files": [
+   "src/domain/display/labelBands.js:241",
+   "src/domain/display/labelBands.js:133",
+   "src/generators/economy/prosperity.js:459",
+   "src/components/new/SummaryTab.jsx:157"
+  ],
+  "held": ""
+ },
+ {
+  "n": 560,
+  "id": "U08-r027",
+  "type": "fault",
+  "kind": "name",
+  "page": "Economics",
+  "where": "A settlement's page, Economics; Resources: the goods under Exports, Outputs, Produced locally and on Resources",
+  "old": "Advanced weapons and armor",
+  "new": "Advanced weapons and armour",
+  "why": "The same list prints \"Weapons and armour\" a few lines below, and the printed dossier already spells this good so.",
+  "files": [
+   "src/domain/display/tradePillWord.js:22",
+   "src/components/new/tabs/EconomicsTab.jsx:226",
+   "src/components/new/tabs/EconomicsTab.jsx:196",
+   "src/components/new/tabs/ResourcesTab.jsx:200",
+   "src/components/new/tabs/ResourcesTab.jsx:298",
+   "src/domain/display/goodNamesPrinted.js:20"
+  ],
+  "held": ""
+ },
+ {
+  "n": 561,
+  "id": "U08-r029",
+  "type": "fault",
+  "kind": "key",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the key under Imports",
+  "old": "* Terrain cannot produce \u00b7 Settlement necessity",
+  "new": "* Cannot be produced on this terrain \u00b7 \u2021 The settlement cannot do without it",
+  "why": "The goods a settlement cannot do without are told by red letters alone, so a reader who does not see red cannot tell which they are.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:172",
+   "src/components/new/tabs/EconomicsTab.jsx:174",
+   "src/components/new/tabs/EconomicsTab.jsx:145",
+   "src/components/new/tabs/EconomicsTab.jsx:146"
+  ],
+  "held": ""
+ },
+ {
+  "n": 562,
+  "id": "U08-r042",
+  "type": "fault",
+  "kind": "action",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a filter over Economic flows",
+  "old": "Productive (1)",
+  "new": "Running (1)",
+  "why": "The number and the list it opens are counted by two different rules, so \"Productive (1)\" can open sixteen cards; and no card says \"productive\".",
+  "files": [
+   "src/components/new/tabs/economicsView.js:144",
+   "src/components/new/tabs/economicsView.js:133",
+   "src/components/new/tabs/economicsView.js:138"
+  ],
+  "held": ""
+ },
+ {
+  "n": 563,
+  "id": "U08-r048",
+  "type": "fault",
+  "kind": "heading",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a group of cards under Economic flows",
+  "old": "Defense & security",
+  "new": "Defence & security",
+  "why": "The site is in British spelling, and the tab beside this one is named Defence.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:208",
+   "src/data/supplyChainData.js:910",
+   "src/pdf/sections/SupplyChainFlow.jsx:226",
+   "src/pdf/sections/Services.jsx:277",
+   "src/data/categoryVocabulary.js:88"
+  ],
+  "held": ""
+ },
+ {
+  "n": 564,
+  "id": "U08-r050",
+  "type": "fault",
+  "kind": "label and value",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the Via line of a card in the Service economy",
+  "old": "Via: multiple courthouses",
+  "new": "Via: Judges\u2019 courts",
+  "why": "Institutions, and another card on this tab, call the same house Judges' courts; this card prints its stored name in small letters.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:259",
+   "src/generators/computeActiveChains.js:1159",
+   "src/data/houseNamesByCulture.js:64"
+  ],
+  "held": ""
+ },
+ {
+  "n": 565,
+  "id": "U08-r058",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: after the reasons a custom chain does not work",
+  "old": "+2 more.",
+  "new": null,
+  "why": "It says there are more reasons and gives no way to read them; print them all.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:377",
+   "src/components/new/tabs/EconomicsTab.jsx:381"
+  ],
+  "held": ""
+ },
+ {
+  "n": 566,
+  "id": "U08-c003",
+  "type": "fault",
+  "kind": "name",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: an import under Trade profile",
+  "old": "Precious metal veins",
+  "new": "Precious metals",
+  "why": "Nobody brings in a vein of ore: the good is precious metals, as the list of exports has it.",
+  "files": [
+   "src/domain/display/tradePillWord.js:22",
+   "src/domain/display/resourceDisplayName.js:130",
+   "src/pdf/sections/EconomicsTrade.jsx:172",
+   "src/foundry/journalPages.js:391"
+  ],
+  "held": ""
+ },
+ {
+  "n": 567,
+  "id": "U08-c004",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the line Needed, and not brought in",
+  "old": "Needed, and not brought in: metals, mineral hot springs.",
+  "new": "Needed, and not brought in: metals.",
+  "why": "A spring cannot be brought in, and the villages told so have no bath that would need one.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:177",
+   "src/domain/display/criticalImportsShown.js:41",
+   "src/data/resourceChains.js:259"
+  ],
+  "held": ""
+ },
+ {
+  "n": 568,
+  "id": "U08-c007",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a card's sentence on what it depends on",
+  "old": "Bread and pastry and rations here depend on grain brought in.",
+  "new": "Bread, pastry and rations here depend on grain brought in.",
+  "why": "Two ands in one short list.",
+  "files": [
+   "src/domain/display/chainNeedShown.js:98"
+  ],
+  "held": ""
+ },
+ {
+  "n": 569,
+  "id": "U08-c032",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics, Institutions, Services and Overview; the table view; the session page: the small line after an event",
+  "old": "An event has changed this town since these figures were counted. They may not show it yet.",
+  "new": "An event has changed this settlement since these figures were counted. They may not show it yet.",
+  "why": "It says \"town\" on the page of a hamlet or a city too.",
+  "files": [
+   "src/domain/display/economyFreshness.js:192",
+   "src/domain/display/economyFreshness.js:193"
+  ],
+  "held": ""
+ },
+ {
+  "n": 570,
+  "id": "U08-r020",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the line under the prosperity word",
+  "old": "Subsistence \u2014 survival economy",
+  "new": "Subsistence: households live on what they raise and make",
+  "why": "\"Survival economy\" repeats the first word in jargon; the new line says what the word means.",
+  "files": [
+   "src/domain/display/labelBands.js:241",
+   "src/domain/display/labelBands.js:135",
+   "src/generators/economy/prosperity.js:474",
+   "src/components/new/SummaryTab.jsx:157"
+  ],
+  "held": ""
+ },
+ {
+  "n": 571,
+  "id": "U08-r021",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the line under the prosperity word",
+  "old": "Diversified \u2014 broad institutional economic base",
+  "new": "Diversified: income from many sources",
+  "why": "\"Broad institutional economic base\" is jargon for a plain fact.",
+  "files": [
+   "src/domain/display/labelBands.js:241",
+   "src/domain/display/labelBands.js:132",
+   "src/generators/economy/prosperity.js:458",
+   "src/components/new/SummaryTab.jsx:157"
+  ],
+  "held": ""
+ },
+ {
+  "n": 572,
+  "id": "U08-r022",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the line under the prosperity word",
+  "old": "Highly diversified \u2014 multiple major revenue streams",
+  "new": "Highly diversified: many income sources, none far ahead",
+  "why": "The new line says both things the label stands for: there are many sources, and no one of them is large.",
+  "files": [
+   "src/domain/display/labelBands.js:241",
+   "src/domain/display/labelBands.js:131",
+   "src/generators/economy/prosperity.js:456",
+   "src/components/new/SummaryTab.jsx:157"
+  ],
+  "held": ""
+ },
+ {
+  "n": 573,
+  "id": "U08-r024",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the line under the prosperity word",
+  "old": "Limited \u2014 narrow economic base for this scale",
+  "new": "Limited: few income sources for a place this size",
+  "why": "\"Narrow economic base for this scale\" is jargon for a plain fact.",
+  "files": [
+   "src/domain/display/labelBands.js:241",
+   "src/domain/display/labelBands.js:134",
+   "src/generators/economy/prosperity.js:465",
+   "src/components/new/SummaryTab.jsx:157"
+  ],
+  "held": ""
+ },
+ {
+  "n": 574,
+  "id": "U08-r025",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the label in the head of the tab",
+  "old": "Trade:",
+  "new": "Trade route:",
+  "why": "The value is a road, a river or a port, and the form that asks for it calls it Trade route.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:122",
+   "src/pdf/sections/EconomicsTrade.jsx:92",
+   "src/foundry/journalPages.js:290",
+   "src/components/ConfigurationPanel.jsx:340"
+  ],
+  "held": ""
+ },
+ {
+  "n": 575,
+  "id": "U08-r026",
+  "type": "consistency",
+  "kind": "name",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the names of the income sources",
+  "old": "Market Taxes",
+  "new": "Market taxes",
+  "why": "Every other list on a settlement's page is in sentence case; this one gives each word a capital.",
+  "files": [
+   "src/domain/display/incomeDisplayName.js:27",
+   "src/components/new/tabs/EconomicsTab.jsx:325",
+   "src/components/new/tabs/EconomicsTab.jsx:234",
+   "src/pdf/sections/EconomicsTrade.jsx:120",
+   "src/foundry/journalPages.js:394"
+  ],
+  "held": ""
+ },
+ {
+  "n": 576,
+  "id": "U08-r028",
+  "type": "word",
+  "kind": "name",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: an export under Trade profile",
+  "old": "Military services \u2014 standing army leasing, siege engineering, garrison contracts",
+  "new": "Military services (army hire, siege engineering, garrison contracts)",
+  "why": "Every other export puts its detail in brackets, and nobody says \"army leasing\".",
+  "files": [
+   "src/generators/economy/economicState.js:584",
+   "src/generators/economy/economicState.js:586",
+   "src/generators/economy/economicState.js:587",
+   "src/domain/display/tradePillWord.js:22"
+  ],
+  "held": ""
+ },
+ {
+  "n": 577,
+  "id": "U08-r030",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: under Imports or Exports, where there is nothing to list",
+  "old": "No recorded imports.",
+  "new": "No imports recorded.",
+  "why": "Every other empty list on the page has this order: No institutions recorded, No services recorded.",
+  "files": [
+   "src/domain/display/tradeListDisplay.js:1155",
+   "src/domain/display/economicsCrisisMarks.js:412",
+   "src/pdf/sections/EconomicsTrade.jsx:160"
+  ],
+  "held": ""
+ },
+ {
+  "n": 578,
+  "id": "U08-r032",
+  "type": "word",
+  "kind": "label and value",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a neighbour's line under Trade with neighbours, and the key below",
+  "old": "Oakham \u2190 grain, salt \u2192 wool (key: \u2190 imported from \u00b7 \u2192 exported to)",
+  "new": "From Oakham: grain, salt. To Oakham: wool.",
+  "why": "Two plain words do the work of two arrows and a key to them.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:187",
+   "src/components/new/tabs/EconomicsTab.jsx:188",
+   "src/components/new/tabs/EconomicsTab.jsx:191",
+   "src/pdf/sections/EconomicsTrade.jsx:219",
+   "src/pdf/sections/EconomicsTrade.jsx:214"
+  ],
+  "held": ""
+ },
+ {
+  "n": 579,
+  "id": "U08-r033",
+  "type": "word",
+  "kind": "hover note",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the hover note on a good that holds goods of your own making",
+  "old": "incl. Red cloth, Blue cloth",
+  "new": "Includes Red cloth, Blue cloth",
+  "why": "A shortening saves nothing in a hover note.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:132",
+   "src/pdf/sections/EconomicsTrade.jsx:50"
+  ],
+  "held": ""
+ },
+ {
+  "n": 580,
+  "id": "U08-r034",
+  "type": "word",
+  "kind": "mark",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: after the name of a good that holds goods of your own making",
+  "old": "\u00b7 incl. 2 \u2726",
+  "new": "\u00b7 2 custom \u2726",
+  "why": "It gives a number and does not say of what; the line beside it already says \"also custom\".",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:134",
+   "src/components/new/tabs/EconomicsTab.jsx:135"
+  ],
+  "held": ""
+ },
+ {
+  "n": 581,
+  "id": "U08-r035",
+  "type": "word",
+  "kind": "hover note",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the hover note on a good that is also in custom content",
+  "old": "Also an exact custom endpoint",
+  "new": "Also a custom good",
+  "why": "\"Endpoint\" is a programmer's word; the reader sees a good.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:132",
+   "src/pdf/sections/EconomicsTrade.jsx:57"
+  ],
+  "held": ""
+ },
+ {
+  "n": 582,
+  "id": "U08-r037",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the two lists under Market prices",
+  "old": "Sells (exports) \u00b7 Buys (imports)",
+  "new": "Exports \u00b7 Imports",
+  "why": "Each heading says one thing twice; the lists higher up the tab have the plain word alone.",
+  "files": [
+   "src/components/new/tabs/MarketPricesSection.jsx:115",
+   "src/components/new/tabs/MarketPricesSection.jsx:118"
+  ],
+  "held": ""
+ },
+ {
+  "n": 583,
+  "id": "U08-r038",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the two labels under Live trade flow",
+  "old": "Inbound: \u00b7 Outbound:",
+  "new": "Imports: \u00b7 Exports:",
+  "why": "Inbound and outbound are a second pair of names, on one tab, for goods coming in and going out.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:278"
+  ],
+  "held": ""
+ },
+ {
+  "n": 584,
+  "id": "U08-r039",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the last line under Live trade flow",
+  "old": "A drift on top of the founding trade profile, not a replacement for it.",
+  "new": null,
+  "why": "It explains how the program reckons, and \"measured now\" at the head of the section already says that this is the trade of the day.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:279"
+  ],
+  "held": ""
+ },
+ {
+  "n": 585,
+  "id": "U08-r040",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the sentence under Food security",
+  "old": "Divine provision makes up less than a fifth of what it needs.",
+  "new": "Divine provision makes up a very small part of what it needs.",
+  "why": "The figure above it is 16 of 3,600; \"less than a fifth\" makes a reader think of a great deal more.",
+  "files": [
+   "src/components/new/tabs/economicsView.js:81",
+   "src/components/new/tabs/economicsView.js:94"
+  ],
+  "held": ""
+ },
+ {
+  "n": 586,
+  "id": "U08-r041",
+  "type": "word",
+  "kind": "action",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a filter over Economic flows",
+  "old": "Issues (10)",
+  "new": "Disrupted or at risk (10)",
+  "why": "It gathers the cards that are disrupted and those that hang on something shaky; on Outlook \"Issues\" heads another list altogether.",
+  "files": [
+   "src/components/new/tabs/economicsView.js:143",
+   "src/components/new/tabs/ViabilityTab.jsx:117"
+  ],
+  "held": ""
+ },
+ {
+  "n": 587,
+  "id": "U08-r043",
+  "type": "consistency",
+  "kind": "state",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the state after a card's name",
+  "old": "Operational",
+  "new": "Running",
+  "why": "Two words for one state: both mean that the work goes on, and the Compendium's list of these states has only Running.",
+  "files": [
+   "src/components/new/tabs/economicsView.js:50",
+   "src/pdf/lib/chainStateOnPage.js:28",
+   "src/domain/display/humanizeEngineTokens.js:226"
+  ],
+  "held": ""
+ },
+ {
+  "n": 588,
+  "id": "U08-r044",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a filter, a state and a group under Economic flows",
+  "old": "Entrep\u00f4t (1)",
+  "new": "Transit (1)",
+  "why": "Exports on the same tab already say \"transit\" for goods that pass through, and many readers would have to look up \"entrep\u00f4t\".",
+  "files": [
+   "src/components/new/tabs/economicsView.js:145",
+   "src/components/new/tabs/economicsView.js:49",
+   "src/pdf/lib/chainStateOnPage.js:26",
+   "src/data/supplyChainData.js:726",
+   "src/domain/display/humanizeEngineTokens.js:228",
+   "src/domain/compendium/bandLadders.js:100",
+   "src/components/settlement/eventComposer/EventComposerSecondaryFields.jsx:60",
+   "src/pdf/sections/EconomicsTrade.jsx:194",
+   "src/pdf/sections/SupplyChainFlow.jsx:36",
+   "src/data/supplyChainData.js:745",
+   "src/data/supplyChainData.js:1417"
+  ],
+  "held": ""
+ },
+ {
+  "n": 589,
+  "id": "U08-r045",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a filter over Economic flows",
+  "old": "Services (1)",
+  "new": "Service economy (1)",
+  "why": "It opens the group headed Service economy; \"Services\" is the name of the next tab, which holds something else.",
+  "files": [
+   "src/components/new/tabs/economicsView.js:146",
+   "src/components/new/tabs/economicsView.js:199"
+  ],
+  "held": ""
+ },
+ {
+  "n": 590,
+  "id": "U08-r046",
+  "type": "consistency",
+  "kind": "state",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the state after a card's name",
+  "old": "\u2726 Magically sustained",
+  "new": "Magically sustained",
+  "why": "On every other list \u2726 marks something of your own making.",
+  "files": [
+   "src/components/new/tabs/economicsView.js:50",
+   "src/pdf/lib/chainStateOnPage.js:27",
+   "src/domain/compendium/bandLadders.js:101"
+  ],
+  "held": ""
+ },
+ {
+  "n": 591,
+  "id": "U08-r047",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Economics",
+  "where": "A settlement's page, Economics; Rumours: the heading of a group of cards",
+  "old": "Criminal economy 1",
+  "new": "Criminal economy (1)",
+  "why": "Every other number after a heading stands in brackets: Employment (5), Economic flows (15 active).",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:216",
+   "src/components/new/tabs/RumorsTab.jsx:114"
+  ],
+  "held": ""
+ },
+ {
+  "n": 592,
+  "id": "U08-r049",
+  "type": "consistency",
+  "kind": "name",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the name of a card under Economic flows",
+  "old": "Weapons & Armor",
+  "new": "Weapons & armour",
+  "why": "Names elsewhere are in sentence case and British spelling, as two of these cards already are (Black market, Bowyer & fletcher).",
+  "files": [
+   "src/domain/display/chainPrintName.js:26",
+   "src/components/new/tabs/EconomicsTab.jsx:256",
+   "src/components/new/tabs/EconomicsTab.jsx:234",
+   "src/pdf/sections/SupplyChainFlow.jsx:75",
+   "src/pdf/sections/Services.jsx:237",
+   "src/pdf/sections/EconomicsTrade.jsx:69",
+   "src/foundry/journalPages.js:370",
+   "src/components/new/tabs/magicView.js:99"
+  ],
+  "held": ""
+ },
+ {
+  "n": 593,
+  "id": "U08-r051",
+  "type": "consistency",
+  "kind": "label and value",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the line under a card in the Service economy",
+  "old": "Legal services",
+  "new": "Outputs: Legal services",
+  "why": "On every other card what comes out is labelled; here it stands bare under a name that is often the same words.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:260"
+  ],
+  "held": ""
+ },
+ {
+  "n": 594,
+  "id": "U08-r052",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a card's sentences",
+  "old": "Contributes 7{percent sign} of income",
+  "new": "Contributes 7{percent sign} of income.",
+  "why": "The sentence above it on the same card ends in a full stop.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:234",
+   "src/components/new/tabs/EconomicsTab.jsx:233",
+   "src/components/new/tabs/EconomicsTab.jsx:419"
+  ],
+  "held": ""
+ },
+ {
+  "n": 595,
+  "id": "U08-r055",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a group of cards under Economic flows",
+  "old": "Criminal economy",
+  "new": "Underground economy",
+  "why": "The income list on the same tab calls what the criminal houses earn \u201cUnderground economy\u201d; the cards that show how they earn it should carry the same name.",
+  "files": [
+   "src/data/supplyChainData.js:1392",
+   "src/components/new/tabs/EconomicsTab.jsx:208",
+   "src/pdf/sections/SupplyChainFlow.jsx:226",
+   "src/pdf/sections/Services.jsx:277"
+  ],
+  "held": ""
+ },
+ {
+  "n": 596,
+  "id": "U08-r056",
+  "type": "consistency",
+  "kind": "list",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: Criminal supply chains, under the heading Shadow economy",
+  "old": "Criminal supply chains: Black market \u00b7 Impaired, Guild crime \u00b7 Operational, Smuggling \u00b7 Transhipment hub",
+  "new": null,
+  "why": "These are the same chains the cards under Economic flows have just shown, here under other names and other states: Organised crime comes back as Guild crime.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:363",
+   "src/components/new/tabs/EconomicsTab.jsx:364",
+   "src/pdf/sections/EconomicsTrade.jsx:387",
+   "src/domain/display/humanizeEngineTokens.js:225"
+  ],
+  "held": ""
+ },
+ {
+  "n": 597,
+  "id": "U08-r057",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the heading Custom supply chains",
+  "old": "Custom supply chains (2 active \u00b7 0 unavailable)",
+  "new": "Custom supply chains (2 active)",
+  "why": "Economic flows leaves out a count of nothing; this heading prints it.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:373"
+  ],
+  "held": ""
+ },
+ {
+  "n": 598,
+  "id": "U08-r059",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a custom chain that works",
+  "old": "Every reviewed component materialized; trade endpoints are live.",
+  "new": "Every part of this chain is here, and its goods can be traded.",
+  "why": "It is good news that only a programmer could read.",
+  "files": [
+   "src/domain/content/customSupplyChainPresentation.js:27"
+  ],
+  "held": ""
+ },
+ {
+  "n": 599,
+  "id": "U08-r060",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a custom chain that is blocked",
+  "old": "This settlement is eligible, but one or more components are unavailable.",
+  "new": "Some part of this chain is missing here.",
+  "why": "Half the line says what is not the matter; the new one says what is.",
+  "files": [
+   "src/domain/content/customSupplyChainPresentation.js:34"
+  ],
+  "held": ""
+ },
+ {
+  "n": 600,
+  "id": "U08-r061",
+  "type": "word",
+  "kind": "state",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the state after a custom chain's name",
+  "old": "Ineligible",
+  "new": "Not for this size",
+  "why": "The word does not say why; the size of the settlement is always the reason.",
+  "files": [
+   "src/domain/content/customSupplyChainPresentation.js:40"
+  ],
+  "held": ""
+ },
+ {
+  "n": 601,
+  "id": "U08-r062",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a custom chain that does not suit the size of the settlement",
+  "old": "One or more reviewed components fall outside this settlement tier.",
+  "new": "Some part of this chain does not belong in a settlement of this size.",
+  "why": "\"Tier\" and \"reviewed components\" are the program's terms.",
+  "files": [
+   "src/domain/content/customSupplyChainPresentation.js:41"
+  ],
+  "held": ""
+ },
+ {
+  "n": 602,
+  "id": "U08-r063",
+  "type": "word",
+  "kind": "state",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the state after a custom chain's name",
+  "old": "Needs reevaluation",
+  "new": "Not checked",
+  "why": "It is one plain state, and nothing on the page can do the re-evaluating it asks for.",
+  "files": [
+   "src/domain/content/customSupplyChainPresentation.js:47"
+  ],
+  "held": ""
+ },
+ {
+  "n": 603,
+  "id": "U08-r064",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a custom chain on a settlement saved long ago",
+  "old": "This saved chain predates runtime activation evidence. Regenerate to evaluate it.",
+  "new": "This settlement was forged in an older version of the site, which did not check custom chains.",
+  "why": "Nobody knows what \"runtime activation evidence\" is, and the page has nothing that regenerates its economy, so the old advice cannot be followed.",
+  "files": [
+   "src/domain/content/customSupplyChainPresentation.js:48"
+  ],
+  "held": ""
+ },
+ {
+  "n": 604,
+  "id": "U08-r065",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a custom chain that does not work: the reason",
+  "old": "Dragon forge requires a Town-or-larger settlement.",
+  "new": "Dragon forge belongs in a town or larger.",
+  "why": "Three joined words and a capital in mid-sentence, for a plain fact.",
+  "files": [
+   "src/domain/content/customSupplyChainPresentation.js:84",
+   "src/domain/content/customSupplyChainPresentation.js:85",
+   "src/domain/content/customSupplyChainPresentation.js:83"
+  ],
+  "held": ""
+ },
+ {
+  "n": 605,
+  "id": "U08-r066",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a custom chain that does not work: the reason",
+  "old": "Dragon forge is outside this settlement tier.",
+  "new": "Dragon forge does not belong in a settlement of this size.",
+  "why": "\"Tier\" is the program's word for size.",
+  "files": [
+   "src/domain/content/customSupplyChainPresentation.js:86"
+  ],
+  "held": ""
+ },
+ {
+  "n": 606,
+  "id": "U08-r067",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a custom chain that does not work: the reason",
+  "old": "Dragon forge did not materialize in this generation.",
+  "new": "Dragon forge is not in this settlement.",
+  "why": "The new line says the same in half the words.",
+  "files": [
+   "src/domain/content/customSupplyChainPresentation.js:89"
+  ],
+  "held": ""
+ },
+ {
+  "n": 607,
+  "id": "U08-r068",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a custom chain that does not work: the reason",
+  "old": "Dragon forge is present by name, but this settlement cannot prove it is the reviewed definition.",
+  "new": "Something here is named Dragon forge, but it may not be the one this chain was made with.",
+  "why": "A settlement does not prove things; the reader needs to know that two things share a name.",
+  "files": [
+   "src/domain/content/customSupplyChainPresentation.js:91"
+  ],
+  "held": ""
+ },
+ {
+  "n": 608,
+  "id": "U08-r069",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a custom chain that does not work: the reason",
+  "old": "Dragon forge's reviewed definition is unavailable in this content environment.",
+  "new": "Dragon forge is not in the custom content this settlement uses.",
+  "why": "\"Content environment\" is the program's term.",
+  "files": [
+   "src/domain/content/customSupplyChainPresentation.js:95"
+  ],
+  "held": ""
+ },
+ {
+  "n": 609,
+  "id": "U08-r070",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a custom chain that does not work: the reason",
+  "old": "A required resource for Dragon forge is unavailable in this content environment.",
+  "new": "The resource Dragon forge needs is not in the custom content this settlement uses.",
+  "why": "\"Content environment\" is the program's term.",
+  "files": [
+   "src/domain/content/customSupplyChainPresentation.js:97"
+  ],
+  "held": ""
+ },
+ {
+  "n": 610,
+  "id": "U08-r071",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a custom chain that does not work: the reason",
+  "old": "Dragon forge predates exact revision review evidence. Review the chain again before it can trade.",
+  "new": "Dragon forge was reviewed in an older version of the site. Review the chain again before it can trade.",
+  "why": "The first sentence cannot be read by anyone who did not write the program.",
+  "files": [
+   "src/domain/content/customSupplyChainPresentation.js:99"
+  ],
+  "held": ""
+ },
+ {
+  "n": 611,
+  "id": "U08-r072",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a custom chain that does not work: the reason",
+  "old": "The reviewed path changed after confirmation. Review the current projection again before it can trade.",
+  "new": "This chain changed after it was reviewed. Review it again before it can trade.",
+  "why": "\"Path\" and \"projection\" are the program's terms for the chain.",
+  "files": [
+   "src/domain/content/customSupplyChainPresentation.js:101"
+  ],
+  "held": ""
+ },
+ {
+  "n": 612,
+  "id": "U08-r073",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a custom chain that does not work: the reason",
+  "old": "Dragon forge changed after this chain was reviewed. Review the current projection again before it can trade.",
+  "new": "Dragon forge changed after this chain was reviewed. Review the chain again before it can trade.",
+  "why": "\"The current projection\" is the program's term for the chain.",
+  "files": [
+   "src/domain/content/customSupplyChainPresentation.js:103"
+  ],
+  "held": ""
+ },
+ {
+  "n": 613,
+  "id": "U08-r074",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a custom chain that does not work: the reason",
+  "old": "This legacy chain has no reviewable dependency snapshot. Review it again, then regenerate.",
+  "new": "This chain was made in an older version of the site. Review it again before it can trade.",
+  "why": "\"Reviewable dependency snapshot\" says nothing to a reader.",
+  "files": [
+   "src/domain/content/customSupplyChainPresentation.js:105"
+  ],
+  "held": ""
+ },
+ {
+  "n": 614,
+  "id": "U08-r075",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a custom chain that does not work: the reason",
+  "old": "A required component is not currently available.",
+  "new": "A part of this chain is not available here.",
+  "why": "\"Component\" is not a word the rest of the page uses.",
+  "files": [
+   "src/domain/content/customSupplyChainPresentation.js:107",
+   "src/domain/content/customSupplyChainPresentation.js:78"
+  ],
+  "held": ""
+ },
+ {
+  "n": 615,
+  "id": "U08-c005",
+  "type": "consistency",
+  "kind": "label and value",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the Outputs line of four cards",
+  "old": "Outputs: Transit trade profit",
+  "new": null,
+  "why": "A profit is not something a customs house makes, and the list of exports already leaves this one out for that reason.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:226",
+   "src/domain/display/economicsCrisisMarks.js:376",
+   "src/data/supplyChainData.js:865",
+   "src/data/supplyChainData.js:887",
+   "src/data/supplyChainData.js:900",
+   "src/pdf/sections/SupplyChainFlow.jsx:160"
+  ],
+  "held": ""
+ },
+ {
+  "n": 616,
+  "id": "U08-c006",
+  "type": "word",
+  "kind": "prose",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: a card's sentence on magic",
+  "old": "Arcane quickening of growth provides minor food supplement",
+  "new": "Arcane quickening of growth adds a little to the food.",
+  "why": "It is a note with its small words left out; the sentences around it are whole.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:233",
+   "src/generators/chainMagicSubstitution.js:68",
+   "src/domain/display/magicProvisionShown.js:43"
+  ],
+  "held": ""
+ },
+ {
+  "n": 617,
+  "id": "U08-c011",
+  "type": "word",
+  "kind": "state",
+  "page": "Economics",
+  "where": "A settlement's page, Economics; Institutions; Services; the Compendium: the state after a card's name",
+  "old": "Feeder missing",
+  "new": "No supplier",
+  "why": "A \"feeder\" is the simulator's word; the state means that nobody makes or brings in the good this work needs.",
+  "files": [
+   "src/domain/display/supplyLineWord.js:32",
+   "src/domain/display/supplyLineWord.js:31",
+   "src/domain/compendium/bandLadders.js:93",
+   "src/domain/compendium/bandLadders.js:94"
+  ],
+  "held": ""
+ },
+ {
+  "n": 618,
+  "id": "U08-c012",
+  "type": "word",
+  "kind": "label and value",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the Outputs line of Smuggling & contraband",
+  "old": "Import/export bypass",
+  "new": "Goods moved past customs",
+  "why": "The old words are a planner's term with a slash; the new ones say what a smuggler sells.",
+  "files": [
+   "src/domain/display/goodNamesPrinted.js:20",
+   "src/data/supplyChainData.js:1413"
+  ],
+  "held": ""
+ },
+ {
+  "n": 619,
+  "id": "U08-c022",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Economics",
+  "where": "A settlement's page, Economics; the printed dossier, Economics: the heading over the cards of chains, and its link in the list of sections",
+  "old": "Economic flows (17 active)",
+  "new": "Supply chains (17 active)",
+  "why": "The same cards are called supply chains in the printed dossier's Services chapter and in the Foundry export, and \"Custom supply chains\" stands on this very page.",
+  "files": [
+   "src/components/new/tabs/EconomicsTab.jsx:406",
+   "src/pdf/sections/EconomicsTrade.jsx:256"
+  ],
+  "held": ""
+ },
+ {
+  "n": 620,
+  "id": "U08-c024",
+  "type": "consistency",
+  "kind": "list",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: the list Produced locally",
+  "old": "Honey, Honey and beeswax",
+  "new": "Honey and beeswax",
+  "why": "The list names one thing twice.",
+  "files": [
+   "src/domain/display/tradeListDisplay.js:338"
+  ],
+  "held": ""
+ },
+ {
+  "n": 621,
+  "id": "U08-r031",
+  "type": "look",
+  "kind": "spacing",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: below the two trade lists",
+  "old": "The settlement's own line sits tight against the last line of the lists",
+  "new": "The same space above it as the settlement\u2019s other lines have",
+  "why": "Two texts of different kinds run together there, and nowhere else on the tab.",
+  "files": [
+   "src/styles/organicEconomicsLedger.css:20"
+  ],
+  "held": ""
+ },
+ {
+  "n": 622,
+  "id": "U08-r036",
+  "type": "look",
+  "kind": "section",
+  "page": "Economics",
+  "where": "A settlement's page, Economics: Market prices, in a campaign whose world has moved",
+  "old": "Market Prices (a bordered, folding card with tinted chips)",
+  "new": "Market prices (a section on the bare page, as its neighbours are)",
+  "why": "It is the last old card on the tab, with its own typeface, its own arrow and a heading that capitals both words.",
+  "files": [
+   "src/components/new/tabs/MarketPricesSection.jsx:103",
+   "src/components/new/tabs/MarketPricesSection.jsx:47",
+   "src/components/new/tabs/MarketPricesSection.jsx:31",
+   "src/components/new/tabs/MarketPricesSection.jsx:115",
+   "src/components/new/Primitives.jsx:103"
+  ],
+  "held": ""
+ },
+ {
+  "n": 623,
+  "id": "U08-r077",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Resources",
+  "where": "A settlement's page, Resources: the line of goods under a resource",
+  "old": "Camel herds \u2192 hides \u2192 wool \u2192 transport capacity",
+  "new": "Camel herds \u2192 hides, wool, transport capacity",
+  "why": "The arrows say that hides are made into wool and wool into transport; all three come from the herds.",
+  "files": [
+   "src/components/new/tabs/ResourcesTab.jsx:190",
+   "src/components/new/tabs/ResourcesTab.jsx:200",
+   "src/components/new/tabs/ResourcesTab.jsx:210"
+  ],
+  "held": ""
+ },
+ {
+  "n": 624,
+  "id": "U08-r082",
+  "type": "fault",
+  "kind": "list",
+  "page": "Resources",
+  "where": "A settlement's page, Resources: Commodities available",
+  "old": "Ancient Grove, Animal hides, Camel Herds, Dairy, Honey, Iron, Iron Ore Deposits, Livestock, Marshlands, Medicinal herbs, Metalwork, Peat, Wool",
+  "new": "Animal hides, Dairy, Honey, Iron, Livestock, Medicinal herbs, Metalwork, Peat, Wool",
+  "why": "A marsh and a grove are not commodities, and both stand in the list just above; one settlement in four also lists \"Luxury\" and \"Trade access\" as goods.",
+  "files": [
+   "src/components/new/tabs/ResourcesTab.jsx:284",
+   "src/domain/display/commoditiesShown.js:79",
+   "src/pdf/sections/ResourcesProduction.jsx:199",
+   "src/generators/computeActiveChains.js:1070"
+  ],
+  "held": ""
+ },
+ {
+  "n": 625,
+  "id": "U08-c008",
+  "type": "fault",
+  "kind": "name",
+  "page": "Resources",
+  "where": "A settlement's page, Resources: the Needs line, and the lines under Gaps & opportunities",
+  "old": "Needs: Jewelers' guild",
+  "new": "Needs: Jewellers\u2019 guild",
+  "why": "The site is in British spelling, and Institutions already says Jeweller.",
+  "files": [
+   "src/domain/display/institutionDisplayName.js:131",
+   "src/components/new/tabs/ResourcesTab.jsx:203",
+   "src/domain/display/validationOnPage.js:500",
+   "src/data/resourceChains.js:173"
+  ],
+  "held": ""
+ },
+ {
+  "n": 626,
+  "id": "U08-c010",
+  "type": "added",
+  "kind": "label",
+  "page": "Resources",
+  "where": "A settlement's page, Resources: Nearby resources, over the names that stand under no label",
+  "old": "",
+  "new": "Also nearby",
+  "why": "Depleted and Abundant each have a label; these names stand above both with none, and a reader cannot tell what they are.",
+  "files": [
+   "src/components/new/tabs/ResourcesTab.jsx:280",
+   "src/pdf/sections/ResourcesProduction.jsx:179"
+  ],
+  "held": ""
+ },
+ {
+  "n": 627,
+  "id": "U08-r076",
+  "type": "consistency",
+  "kind": "label and value",
+  "page": "Resources",
+  "where": "A settlement's page, Resources; Overview: the first label of the Resources tab, and the terrain at the head of the Overview",
+  "old": "Terrain: Plains",
+  "new": "Terrain: Farmland",
+  "why": "You choose Farmland in the form and read Plains on the page; the Gallery's filter says Farmland too.",
+  "files": [
+   "src/components/new/tabs/ResourcesTab.jsx:262",
+   "src/data/geographyData.js:421",
+   "src/data/geographyData.js:526",
+   "src/data/geographyData.js:129",
+   "src/data/geographyData.js:624",
+   "src/components/gallery/GalleryDetail.jsx:183",
+   "src/pdf/sections/ResourcesProduction.jsx:55",
+   "src/pdf/lib/viewModel.js:236",
+   "src/foundry/journalPages.js:409",
+   "src/components/gallery/galleryUtils.js:19",
+   "src/components/new/tabs/OverviewTab.jsx:251",
+   "src/components/new/tabs/OverviewTab.jsx:268"
+  ],
+  "held": ""
+ },
+ {
+  "n": 628,
+  "id": "U08-r078",
+  "type": "consistency",
+  "kind": "state",
+  "page": "Resources",
+  "where": "A settlement's page, Resources: the state after a resource's name",
+  "old": "Partial",
+  "new": "Partially exploited",
+  "why": "Its two neighbours are whole phrases, Fully exploited and Unexploited, and the printed dossier says Partially exploited.",
+  "files": [
+   "src/components/new/tabs/ResourcesTab.jsx:212"
+  ],
+  "held": ""
+ },
+ {
+  "n": 629,
+  "id": "U08-r079",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Resources",
+  "where": "A settlement's page, Resources: the words at the left of a resource",
+  "old": "very high value",
+  "new": "Very high value",
+  "why": "They stand alone in their column, where every other label begins with a capital.",
+  "files": [
+   "src/components/new/tabs/ResourcesTab.jsx:197"
+  ],
+  "held": ""
+ },
+ {
+  "n": 630,
+  "id": "U08-r080",
+  "type": "consistency",
+  "kind": "label and value",
+  "page": "Resources",
+  "where": "A settlement's page, Resources: the Draws on line",
+  "old": "Draws on: farmland, water source",
+  "new": "Draws on: Farmland, water source",
+  "why": "The lines after Via and Outputs on Economics begin with a capital.",
+  "files": [
+   "src/components/new/tabs/ResourcesTab.jsx:186"
+  ],
+  "held": ""
+ },
+ {
+  "n": 631,
+  "id": "U08-r081",
+  "type": "consistency",
+  "kind": "name",
+  "page": "Resources",
+  "where": "A settlement's page, Resources; Economics: the names under Nearby resources and Commodities available; the From line of some cards on Economics",
+  "old": "Iron Ore Deposits",
+  "new": "Iron ore deposits",
+  "why": "The same names are in sentence case at the top of the tab, and Economics prints several of them both ways (Alpine pastures, Alpine Pastures).",
+  "files": [
+   "src/components/new/tabs/resourcesView.js:70",
+   "src/domain/display/commoditiesShown.js:73",
+   "src/pdf/sections/ResourcesProduction.jsx:468",
+   "src/foundry/journalPages.js:637",
+   "src/components/new/tabs/EconomicsTab.jsx:224"
+  ],
+  "held": ""
+ },
+ {
+  "n": 632,
+  "id": "U08-r083",
+  "type": "consistency",
+  "kind": "name",
+  "page": "Resources",
+  "where": "A settlement's page, Resources: the name of an entry under Export potential",
+  "old": "hides, wool, transport capacity",
+  "new": "Hides, wool, transport capacity",
+  "why": "The name of an entry begins with a capital everywhere else on the page.",
+  "files": [
+   "src/components/new/tabs/ResourcesTab.jsx:298"
+  ],
+  "held": ""
+ },
+ {
+  "n": 633,
+  "id": "U08-r084",
+  "type": "word",
+  "kind": "prose",
+  "page": "Resources",
+  "where": "A settlement's page, Resources: the line under an entry of Export potential",
+  "old": "Partial processing - worked only to semi-finished goods",
+  "new": "Worked here only as far as half-finished goods.",
+  "why": "It reads like a note between programmers, and it says the same thing twice.",
+  "files": [
+   "src/components/new/tabs/ResourcesTab.jsx:298",
+   "src/generators/resourceGenerator.js:443"
+  ],
+  "held": ""
+ },
+ {
+  "n": 634,
+  "id": "U08-r085",
+  "type": "word",
+  "kind": "prose",
+  "page": "Resources",
+  "where": "A settlement's page, Resources: the line under an entry of Export potential",
+  "old": "Complete production chain in place",
+  "new": "Every step of the work is done here.",
+  "why": "The new line says what makes these goods ready to sell, in words anyone uses.",
+  "files": [
+   "src/components/new/tabs/ResourcesTab.jsx:298",
+   "src/generators/resourceGenerator.js:433"
+  ],
+  "held": ""
+ },
+ {
+  "n": 635,
+  "id": "U08-c009",
+  "type": "word",
+  "kind": "prose",
+  "page": "Resources",
+  "where": "A settlement's page, Resources: Gaps & opportunities, a house whose ground is used up",
+  "old": "The stone quarry is worked out: its own ground is depleted (Stone quarry).",
+  "new": "The stone quarry is worked out.",
+  "why": "It says one thing three times, and names the quarry twice.",
+  "files": [
+   "src/domain/display/validationOnPage.js:536"
+  ],
+  "held": ""
+ },
+ {
+  "n": 636,
+  "id": "U07-c008",
+  "type": "word",
+  "kind": "heading",
+  "page": "Crisis",
+  "where": "A settlement\u2019s page, Crisis; the print and the Foundry module: the small heading over the institutions that can end a crisis or make it worse. The line under it when there is none, \u201cNo institution here holds what this crisis turns on.\u201d, becomes \u201cNo institution here holds it.\u201d",
+  "old": "Levers",
+  "new": "What it turns on",
+  "why": "\u201cLevers\u201d is a planner\u2019s word; the page\u2019s own line under it already says what is meant.",
+  "files": [
+   "src/domain/crisis/crisisPage.js:40 (levers)",
+   "src/domain/crisis/crisisPage.js:49 (noLevers)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 637,
+  "id": "U07-c009",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Crisis",
+  "where": "A settlement\u2019s page, Crisis; the print and the Foundry module: the word before a name, under Who it touches",
+  "old": "Holds the lever:",
+  "new": "Holds the key:",
+  "why": "The hook on the same page says that the same person \u201cholds the key to it\u201d; nobody at the table speaks of a lever.",
+  "files": [
+   "src/domain/crisis/crisisCast.js:101"
+  ],
+  "held": ""
+ },
+ {
+  "n": 638,
+  "id": "U07-c010",
+  "type": "word",
+  "kind": "label",
+  "page": "Crisis",
+  "where": "A settlement\u2019s page, Crisis; the print and the Foundry module: the word before a name, under Who it touches, in a siege or a debt",
+  "old": "Would treat:",
+  "new": "Would come to terms:",
+  "why": "Beside a siege\u2019s wounded it reads as the healer; the hook on the same page already says \u201cis the one who would come to terms\u201d.",
+  "files": [
+   "src/domain/crisis/crisisCast.js:109"
+  ],
+  "held": ""
+ },
+ {
+  "n": 639,
+  "id": "U07-c011",
+  "type": "word",
+  "kind": "prose",
+  "page": "Crisis",
+  "where": "A settlement\u2019s page, Crisis: under Who it touches: the line of a part nobody has, where the crisis can do without it (Exploits it, Takes the fall, Wavers, Profits, Collaborates). The parts a crisis needs keep their line, as \u201cInstigator: an outside hand, unnamed\u201d",
+  "old": "Takes the fall: legitimacy is not contested",
+  "new": null,
+  "why": "It tells of someone who is not there and gives the program\u2019s rule as the reason; the print and the Foundry module already leave such lines out.",
+  "files": [
+   "src/components/new/tabs/CrisisTab.jsx:138",
+   "src/domain/crisis/crisisPage.js (absent)",
+   "src/domain/crisis/crisisCast.js:223 to 245 (the reasons)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 640,
+  "id": "U07-c012",
+  "type": "word",
+  "kind": "prose",
+  "page": "Crisis",
+  "where": "A settlement\u2019s page, Crisis: under Who it touches: a needed part that nobody has. The same for \u201cno house\u2019s base is hit\u201d and \u201cno occupying power on the roster\u201d; and \u201cNo one named yet.\u201d, when nobody at all is named, becomes \u201cNo one is named for it.\u201d",
+  "old": "Bears the brunt: everyone who could already holds a role that contradicts this one",
+  "new": "Bears the brunt: no one is named for it",
+  "why": "The old line is the rule by which people are chosen; the page already has these plain words for a war\u2019s profiteer.",
+  "files": [
+   "src/domain/crisis/crisisCast.js:224 (noBase)",
+   "src/domain/crisis/crisisCast.js:239 (noOccupier)",
+   "src/domain/crisis/crisisCast.js:244 (noCandidate)",
+   "src/domain/crisis/crisisPage.js:48 (nobody)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 641,
+  "id": "U07-c013",
+  "type": "word",
+  "kind": "prose",
+  "page": "Crisis",
+  "where": "A settlement\u2019s page, Crisis; the print and the Foundry module: under Stakes: why a power gains. The same for \u201cthe church gains while the seat struggles\u201d, which becomes \u201cthe seat\u2019s right to rule is in doubt\u201d; \u201cthe merchants gain while the seat is endorsed\u201d, \u201cthe people stand behind the seat\u201d; \u201ccrime gains from the disorder\u201d, \u201cdisorder is good for its trade\u201d",
+  "old": "The Military gains: the military gains in a vacuum of governance",
+  "new": "The Military gains: the people no longer follow the seat",
+  "why": "The line says twice that it gains and only then, in heavy words, why; and a power of another name prints \u201cCraft Guilds gains: the merchants gain\u201d.",
+  "files": [
+   "src/domain/crisis/crisisCast.js:249",
+   "src/domain/crisis/crisisCast.js:250",
+   "src/domain/crisis/crisisCast.js:251",
+   "src/domain/crisis/crisisCast.js:252 (saved with the settlement: turn them where they are printed, src/domain/crisis/crisisPage.js, so that older settlements are cured too)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 642,
+  "id": "U07-c014",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Crisis",
+  "where": "A settlement\u2019s page, Crisis; the bookmark; the Foundry module: the heading of each crisis, and its line in \u201cJump to\u201d",
+  "old": "Under Siege.",
+  "new": "Under siege",
+  "why": "No other heading of a settlement ends with a full stop. The capital goes by U07-r047.",
+  "files": [
+   "src/domain/crisis/crisisPage.js:185",
+   "src/components/new/tabs/CrisisTab.jsx:123",
+   "src/foundry/journalPages.js:187"
+  ],
+  "held": ""
+ },
+ {
+  "n": 643,
+  "id": "U10-c004",
+  "type": "fault",
+  "kind": "prose",
+  "page": "NPCs",
+  "where": "A settlement's page, NPCs: the sentence on a person whose corruption is at work or has come to light, on their card: some ninety lines of one set are spelled the American way (favor, colored, labor, neighbors, armory, honored, canceled, traveled, theater, defense). They are printed only once time runs in the Realm, so no picture shows one",
+  "old": "The remedies are nearly gone, so the healer saves what is left for the well-connected and gives everyone else colored water, for the same fee.",
+  "new": "The remedies are nearly gone, so the healer saves what is left for the well-connected and gives everyone else coloured water, for the same fee.",
+  "why": "The site writes British English, and the lines beside these on the card already do.",
+  "files": [
+   "src/domain/display/causeConjunctionContent.js:77",
+   "src/domain/display/causeConjunctionContent.js:138-139",
+   "src/domain/display/causeConjunctionClassContent.js",
+   "src/domain/display/causeConjunctionRole/arcane.js",
+   "src/domain/display/causeConjunctionRole/civic.js",
+   "src/domain/display/causeConjunctionRole/criminal.js",
+   "src/domain/display/causeConjunctionRole/diplomatOutsider.js",
+   "src/domain/display/causeConjunctionRole/dissident.js",
+   "src/domain/display/causeConjunctionRole/healer.js:65",
+   "src/domain/display/causeConjunctionRole/heir.js",
+   "src/domain/display/causeConjunctionRole/laborResource.js",
+   "src/domain/display/causeConjunctionRole/merchant.js",
+   "src/domain/display/causeConjunctionRole/military.js",
+   "src/domain/display/causeConjunctionRole/religious.js",
+   "src/domain/display/causeConjunctionRole/ruler.js"
+  ],
+  "held": ""
+ },
+ {
+  "n": 644,
+  "id": "U10-c005",
+  "type": "fault",
+  "kind": "prose",
+  "page": "NPCs",
+  "where": "A settlement's page, NPCs: the line on where a person is, on their card, once time runs in the Realm. \u201cOn a tradition\u201d becomes \u201cfor a tradition\u201d in the same way, and the label before the line goes: it says the same thing first and in American spelling (\u201cTraveling: On the road to \u2026\u201d, \u201cAway: Away in \u2026\u201d, \u201cHeld: Held in \u2026\u201d)",
+  "old": "Traveling: On the road to {place}, on confirming a rumour.",
+  "new": "On the road to {place}, to confirm a rumour.",
+  "why": "\u201cOn confirming\u201d is not English, and a label that its own line repeats is one word too many.",
+  "files": [
+   "src/domain/roads/whereaboutsDisplay.js:20-23",
+   "src/domain/roads/whereaboutsDisplay.js:39-40",
+   "src/domain/roads/whereaboutsDisplay.js:47-56",
+   "src/components/new/tabs/NPCsTab.jsx:177"
+  ],
+  "held": ""
+ },
+ {
+  "n": 645,
+  "id": "U10-r001",
+  "type": "word",
+  "kind": "heading",
+  "page": "NPCs",
+  "where": "A settlement's page, NPCs: the heading over the list; the page on which a person is edited carries the same words as its heading (there \u201cNPCs\u201d)",
+  "old": "82 key NPCs",
+  "new": "NPCs (82)",
+  "why": "The list holds every person in the dossier, so \u201ckey\u201d is not true, and every other heading on these pages that carries a count puts it after the name, in brackets.",
+  "files": [
+   "src/components/new/tabs/NPCsTab.jsx:257",
+   "src/domain/editKit/kinds/npcs.js:18"
+  ],
+  "held": ""
+ },
+ {
+  "n": 646,
+  "id": "U10-r002",
+  "type": "word",
+  "kind": "empty page",
+  "page": "NPCs",
+  "where": "A settlement's page, NPCs: the whole page when a settlement has no people",
+  "old": "No key NPCs recorded.",
+  "new": "No NPCs recorded.",
+  "why": "The page is called NPCs and lists them all; \u201ckey\u201d hints at others kept somewhere else, and there are none.",
+  "files": [
+   "src/components/new/tabs/NPCsTab.jsx:247"
+  ],
+  "held": ""
+ },
+ {
+  "n": 647,
+  "id": "U10-r003",
+  "type": "word",
+  "kind": "label",
+  "page": "NPCs",
+  "where": "A settlement's page, NPCs: the line under each person\u2019s name, the line Standing on a person\u2019s card, and the same two lines in the printed dossier. \u201cReligion\u201d alone takes no \u201cthe\u201d, and a name that brings its own reads \u201cthe Merchant Bloc\u201d; the site already has the one helper that knows this (src/data/people/powerSentenceName.js:64). Three places change with it: the test in peopleView.js:173 that keeps a card from saying it twice; the printed dossier\u2019s sentence that already adds the article (headlines.js:501) and would else print \u201cthe the Guard\u201d; and a person\u2019s own page, which prints \u201cFirst of Elder Council\u201d",
+  "old": "Caravanserai \u00b7 Elder, first of Elder Council",
+  "new": "Caravanserai \u00b7 Elder, first of the Elder Council",
+  "why": "In the town\u2019s sentences a power is always named with \u201cthe\u201d (\u201coverseen by the Noble Governorship\u201d), and \u201cfirst of Military\u201d reads as if a word had fallen out.",
+  "files": [
+   "src/domain/people/cardPowers.js:66",
+   "src/components/new/tabs/peopleView.js:173",
+   "src/domain/display/cardStandingRead.js:78",
+   "src/pdf/lib/headlines.js:501"
+  ],
+  "held": ""
+ },
+ {
+  "n": 648,
+  "id": "U10-c001",
+  "type": "word",
+  "kind": "heading",
+  "page": "NPCs",
+  "where": "A settlement's page, NPCs: the last group of people, on the page and in the bookmark",
+  "old": "In no power (1)",
+  "new": "Outside the powers (1)",
+  "why": "\u201cIn power\u201d is said of those who rule, so the label reads as a judgement; it only means that these people belong to none of the powers named above.",
+  "files": [
+   "src/domain/people/cardPowers.js:226"
+  ],
+  "held": ""
+ },
+ {
+  "n": 649,
+  "id": "U10-c015",
+  "type": "consistency",
+  "kind": "label",
+  "page": "NPCs",
+  "where": "A settlement's page, NPCs: a person\u2019s title, after the name. Of the twenty-two titles with a hyphen two alone go on with a small letter, this one and \u201cWeaver-master\u201d. And where the leader of the settlement also keeps a house, the title is drawn from another list and comes out as \u201cVillage elder\u201d, \u201cElder priest\u201d or \u201cBoat-headman\u201d, where everyone else is \u201cVillage Elder\u201d, \u201cElder Priest\u201d",
+  "old": "Badi al-Haddad, Smith-master",
+  "new": "Badi al-Haddad, Smith-Master",
+  "why": "The same page prints \u201cMine-Master\u201d, \u201cToll-Keeper\u201d and \u201cBath-Keeper\u201d.",
+  "files": [
+   "src/data/faceHonorifics.js:120",
+   "src/data/faceHonorifics.js:125",
+   "src/domain/people/seatKeeperDisplay.js:34-37"
+  ],
+  "held": ""
+ },
+ {
+  "n": 650,
+  "id": "U10-r044",
+  "type": "look",
+  "kind": "picture",
+  "page": "NPCs",
+  "where": "A settlement's page, NPCs: on a phone, a person with two standings",
+  "old": "\u201cmember of Military\u201d ends a line and the next begins \u201c\u00b7 member of Noble Governorship\u201d.",
+  "new": "The dot stays at the end of the first line.",
+  "why": "The dots before and after an institution already hold to the word before them; the one between two standings was missed.",
+  "files": [
+   "src/components/new/tabs/peopleView.js:119",
+   "src/components/new/tabs/NPCsTab.jsx:30",
+   "src/components/new/tabs/NPCsTab.jsx:150"
+  ],
+  "held": ""
+ },
+ {
+  "n": 651,
+  "id": "U10-r045",
+  "type": "look",
+  "kind": "picture",
+  "page": "NPCs",
+  "where": "A settlement's page, NPCs: the section \u201cWithout a place here\u201d, drawn only for a settlement in a campaign that runs its wanderers, so in no picture",
+  "old": "Each person stands in a bordered card with a stripe at its left, and the empty line in a dashed box.",
+  "new": "Plain entries under a rule, as every other person on the page.",
+  "why": "The dossier is to have no boxed cards; this section still draws them.",
+  "files": [
+   "src/components/new/tabs/UnaffiliatesSection.jsx:55-64",
+   "src/components/new/tabs/UnaffiliatesSection.jsx:134"
+  ],
+  "held": ""
+ },
+ {
+  "n": 652,
+  "id": "U10-r005",
+  "type": "fault",
+  "kind": "control",
+  "page": "Relationships",
+  "where": "A settlement's page, Relationships: the choices over the list of ties",
+  "old": "Leverage (4)",
+  "new": "Debts (4)",
+  "why": "The choice shows only debts: the eight ties the same page calls \u201cMutual leverage\u201d are not among the four it finds.",
+  "files": [
+   "src/components/new/tabs/relationshipsView.js:19"
+  ],
+  "held": ""
+ },
+ {
+  "n": 653,
+  "id": "U10-r004",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Relationships",
+  "where": "A settlement's page, Relationships: each line under Active conflicts and the spoken name of its eye; the same quarrel on Plot hooks, in the cross-settlement conflicts, in the printed dossier and in the Foundry file",
+  "old": "High tension Arcane Council vs Military \u00b7 Who speaks for the place to outsiders",
+  "new": "High tension Arcane Council against Military \u00b7 Who speaks for the place to outsiders",
+  "why": "The Overview already prints this same quarrel as \u201cArcane Council against Military\u201d; one quarrel is worded one way, and \u201cagainst\u201d is a word, not a short form.",
+  "files": [
+   "src/components/new/tabs/RelationshipsTab.jsx:196",
+   "src/components/new/tabs/RelationshipsTab.jsx:197",
+   "src/components/new/tabs/RelationshipsTab.jsx:293",
+   "src/components/new/tabs/RelationshipsTab.jsx:294",
+   "src/domain/dossier/plotHooks.js:556",
+   "src/domain/display/stateProse/relationshipsDeskRead.js:181",
+   "src/pdf/sections/Relationships.jsx:222",
+   "src/pdf/sections/Overview.jsx:282",
+   "src/foundry/journalPages.js:281"
+  ],
+  "held": ""
+ },
+ {
+  "n": 654,
+  "id": "U10-r006",
+  "type": "word",
+  "kind": "label",
+  "page": "Relationships",
+  "where": "A settlement's page, Relationships: the small line under each pair of names",
+  "old": "the lord \u00b7 convenience \u00b7 Archmage of the Council",
+  "new": "the lord \u00b7 Archmage of the Council",
+  "why": "The bare middle word cannot be read (convenience of what?), and it repeats or contradicts the kind printed above it: \u201cGenuine respect\u201d with \u201cgenuine\u201d, \u201cProfessional rivalry\u201d with \u201cpersonal\u201d.",
+  "files": [
+   "src/components/new/tabs/relationshipsView.js:123"
+  ],
+  "held": ""
+ },
+ {
+  "n": 655,
+  "id": "U10-r007",
+  "type": "word",
+  "kind": "label",
+  "page": "Relationships",
+  "where": "A settlement's page, Relationships: the mark after a tie\u2019s kind, and the count line \u201c\u25c6 3 emergent ties\u201d between two sections, which goes with it",
+  "old": "\u25c6 Emergent",
+  "new": null,
+  "why": "Nothing on the site says what an emergent tie is, so the mark and its count only raise a question.",
+  "files": [
+   "src/components/new/tabs/RelationshipsTab.jsx:170",
+   "src/components/new/tabs/RelationshipsTab.jsx:302",
+   "src/components/new/tabs/relationshipsView.js:80-82"
+  ],
+  "held": ""
+ },
+ {
+  "n": 656,
+  "id": "U10-r008",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Relationships",
+  "where": "A settlement's page, Relationships: the heading over the quarrels between two linked settlements",
+  "old": "Cross-settlement engagements (2)",
+  "new": "Cross-settlement conflicts (2)",
+  "why": "The Compendium and the printed dossier call these conflicts, and \u201cengagements\u201d could as well be weddings.",
+  "files": [
+   "src/components/new/tabs/RelationshipsTab.jsx:287"
+  ],
+  "held": ""
+ },
+ {
+  "n": 657,
+  "id": "U10-r009",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Relationships",
+  "where": "A settlement's page, Relationships: the heading over the linked settlements; the printed dossier has the same heading",
+  "old": "Neighbour network (3)",
+  "new": "Neighbours (3)",
+  "why": "The Compendium and the Library call them neighbours, and \u201cnetwork\u201d adds nothing to a list of them.",
+  "files": [
+   "src/components/new/tabs/RelationshipsTab.jsx:264",
+   "src/pdf/sections/Relationships.jsx:102"
+  ],
+  "held": ""
+ },
+ {
+  "n": 658,
+  "id": "U10-r010",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Relationships",
+  "where": "A settlement's page, Relationships: the label over the pairs of people inside one neighbour\u2019s entry",
+  "old": "NPC connections",
+  "new": "Contacts",
+  "why": "The next section of the same page calls the same pairs of people contacts.",
+  "files": [
+   "src/components/new/tabs/RelationshipsTab.jsx:116"
+  ],
+  "held": ""
+ },
+ {
+  "n": 659,
+  "id": "U10-c011",
+  "type": "consistency",
+  "kind": "empty state",
+  "page": "Relationships",
+  "where": "A settlement's page, Relationships: the page with nothing on it: one line for two, \u201cNo neighbours or ties between people recorded.\u201d and \u201cNo neighbours, ties between people or conflicts recorded.\u201d On a reader\u2019s page \u201cNo relationships shared.\u201d, as Traditions says there, because the maker may have hidden every tie. The printed dossier says \u201cThis settlement is not yet linked to any neighbours, conflicts, or shared NPCs.\u201d and takes the same line",
+  "old": "No neighbours, ties between people or conflicts recorded.",
+  "new": "No relationships recorded.",
+  "why": "It names the page and nothing else, as the empty NPCs, Traditions and History do; neighbours cannot be added while the Realm is closed.",
+  "files": [
+   "src/components/new/tabs/RelationshipsTab.jsx:344-348",
+   "src/pdf/sections/Relationships.jsx:75"
+  ],
+  "held": ""
+ },
+ {
+  "n": 660,
+  "id": "U10-c012",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Relationships",
+  "where": "A settlement's page, Relationships: the small line under each pair of names, where one of the two holds the seat: of two hundred and forty roles on the three pages pictured five alone stand without \u201cthe\u201d (\u201cElder\u201d, \u201cArchmage of the Council\u201d). With the row that cuts the middle word it reads \u201cthe priestess \u00b7 the Elder\u201d",
+  "old": "the priestess \u00b7 weak \u00b7 Elder",
+  "new": "the priestess \u00b7 weak \u00b7 the Elder",
+  "why": "Every other role on the line has \u201cthe\u201d; without it \u201cElder\u201d reads as a name.",
+  "files": [
+   "src/components/new/tabs/relationshipsView.js:121-123"
+  ],
+  "held": ""
+ },
+ {
+  "n": 661,
+  "id": "U10-r011",
+  "type": "order",
+  "kind": "heading",
+  "page": "Relationships",
+  "where": "A settlement's page, Relationships: the order of the page\u2019s sections; ties and neighbours keep their own order below",
+  "old": "NPC relationships (82), then Active conflicts (3)",
+  "new": "Active conflicts (3), then NPC relationships (82)",
+  "why": "Three live quarrels between the powers stand under eighty-two ties, at the end of a very long phone page; History already puts what is alive today before its long list.",
+  "files": [
+   "src/components/new/tabs/RelationshipsTab.jsx:305",
+   "src/components/new/tabs/RelationshipsTab.jsx:327-330"
+  ],
+  "held": ""
+ },
+ {
+  "n": 662,
+  "id": "U10-r041",
+  "type": "look",
+  "kind": "picture",
+  "page": "Relationships",
+  "where": "A settlement's page, Relationships: the first heading of the page, and Active conflicts at its foot (the foot: pics/saved-city~world~relationships@1440-07.jpg)",
+  "old": "A black rule stands over \u201cNPC relationships\u201d, where nothing comes before it, and none over \u201cActive conflicts\u201d, where 82 ties do.",
+  "new": "No rule over the first heading of the page, and one over each later heading, as on History.",
+  "why": "The rule is there to part two sections, and here it does the opposite.",
+  "files": [
+   "src/styles/organicDevices.css:69",
+   "src/styles/organicRelationships.css:10",
+   "src/components/new/tabs/RelationshipsTab.jsx:328"
+  ],
+  "held": ""
+ },
+ {
+  "n": 663,
+  "id": "U10-r042",
+  "type": "look",
+  "kind": "picture",
+  "page": "Relationships",
+  "where": "A settlement's page, Relationships: Active conflicts, for the maker",
+  "old": "The lone eye of a conflict stands in the quill\u2019s column.",
+  "new": "The eye in the eyes\u2019 column, as beside every tie above it.",
+  "why": "On one page the same mark stands in two places, and the place is what the hand learns.",
+  "files": [
+   "src/styles/editKit.css:35",
+   "src/components/new/tabs/RelationshipsTab.jsx:197"
+  ],
+  "held": ""
+ },
+ {
+  "n": 664,
+  "id": "U10-r043",
+  "type": "look",
+  "kind": "picture",
+  "page": "Relationships",
+  "where": "A settlement's page, Relationships: on a phone, a tie that is hidden from readers",
+  "old": "The closed eye falls alone to a line of its own under the second name (Khattab ibn Basim, Dana al-Qasriyya).",
+  "new": "The closed eye held to the last word of the name.",
+  "why": "Alone on its line it belongs to nothing.",
+  "files": [
+   "src/styles/editKit.css:23-25",
+   "src/components/new/tabs/RelationshipsTab.jsx:167"
+  ],
+  "held": ""
+ },
+ {
+  "n": 665,
+  "id": "U10-r014",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Daily life",
+  "where": "A settlement's page, Daily life: the paragraph on what still marks the place. One cure for every page: of the thirty names a past event can take two alone are plural, \u201cThe Plague Years\u201d and \u201cThe Heresy Trials\u201d, while every line that names an event is written for one thing (Daily life, Power, the last lines of History, its saying at the head, the people\u2019s quotes, the printed dossier: some twenty lines). The two become \u201cThe Plague\u201d and \u201cThe Heresy Trial\u201d; the event\u2019s own text tells of a sickness of a few seasons and of one trial. A settlement saved before has the old name stored: show it by the new one",
+  "old": "The Plague Years still shapes how people here go about things.",
+  "new": "The Plague still shapes how people here go about things.",
+  "why": "\u201cThe Plague Years \u2026 shapes\u201d is wrong, and so is every other line that speaks of these two events; two names put right cure them all and leave the lines as they were approved.",
+  "files": [
+   "src/data/historyData.js:1718",
+   "src/data/historyData.js:1720",
+   "src/data/dailyLife/recentChanges.js:337",
+   "src/data/dailyLife/recentChanges.js:342",
+   "src/data/fortuneMeritLines.js:31-33",
+   "src/data/dossierStateProse/general.generated.js:7033",
+   "src/generators/narrativeText.js:438-439"
+  ],
+  "held": ""
+ },
+ {
+  "n": 666,
+  "id": "U10-c013",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Daily life",
+  "where": "A settlement's page, Daily life and Rumours & news: the house a rumour is heard at, and the house people gather by (Daily life). The same slip takes \u201cthe druid Circle\u201d and \u201cthe warden\u2019s Lodge\u201d. It is cured of itself where the three names themselves go into sentence case, which two other rows ask for (Institutions, and the list of institutions to add), if they are changed in the one place every page reads",
+  "old": "A gravedigger at the elder Grove Council tells it.",
+  "new": "A gravedigger at the elder grove council tells it.",
+  "why": "Only the first letter of the name is made small, so a capital is left standing in the middle.",
+  "files": [
+   "src/domain/display/institutionSentenceNoun.js:39",
+   "src/data/dailyLife/gatheringPlaces.js"
+  ],
+  "held": ""
+ },
+ {
+  "n": 667,
+  "id": "U07-r017",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Daily life",
+  "where": "A settlement\u2019s page, Daily life: the crises named in the list at the top (the same change as U10-r013, which has every crisis\u2019s name)",
+  "old": "Active stress: Occupied, Fractured, Disease",
+  "new": "Active crisis: Under occupation, Politically fractured, Disease outbreak",
+  "why": "The Overview, the Crisis page and the page that adds a crisis use the longer names; here the same crises have other names, and \u201cstress\u201d where the site says crisis.",
+  "files": [
+   "src/components/new/tabs/dailyLifeView.js:12",
+   "src/components/new/tabs/dailyLifeView.js:56",
+   "src/data/stressTypesMeta.js:21 (the one list to read)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 668,
+  "id": "U10-r012",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Daily life",
+  "where": "A settlement's page, Daily life: the second fact at the top of the page; its value takes the Forge\u2019s capitals too (\u201cMountain pass\u201d, not \u201cMountain Pass\u201d). The printed dossier says \u201cTrade Access\u201d for the same fact and the Foundry file \u201cTrade access\u201d; Economics takes the same new label",
+  "old": "Access:",
+  "new": "Trade route:",
+  "why": "The Forge asks for it as \u201cTrade route\u201d and offers the same six answers; \u201cAccess: Road\u201d leaves you to guess access to what.",
+  "files": [
+   "src/components/new/tabs/dailyLifeView.js:54",
+   "src/components/new/tabs/dailyLifeView.js:29",
+   "src/pdf/sections/IdentityDailyLife.jsx:57",
+   "src/foundry/journalPages.js:290"
+  ],
+  "held": ""
+ },
+ {
+  "n": 669,
+  "id": "U10-r013",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Daily life",
+  "where": "A settlement's page, Daily life: the fact printed when a crisis stands. Each crisis also takes the one name the Crisis page and the adding page give it: \u201cPolitically fractured\u201d (here \u201cFractured\u201d), \u201cUnder occupation\u201d (here \u201cOccupied\u201d), \u201cIndebted to outside power\u201d (here \u201cIndebted\u201d), \u201cRecently betrayed\u201d (here \u201cBetrayed\u201d), \u201cDisease outbreak\u201d (here \u201cDisease\u201d), \u201cBeast & raider threat\u201d (here \u201cMonster Threat\u201d), \u201cReligious conversion\u201d (here \u201cReligious Crisis\u201d). Outlook\u2019s heading \u201cActive stress effects\u201d is the same word, for its own reader (ViabilityTab.jsx:127)",
+  "old": "Active stress: Under Siege",
+  "new": "Active crisis: Under siege",
+  "why": "The Overview, the Crisis page and the bookmark all call it a crisis; \u201cstress\u201d is the workshop\u2019s word, and one crisis now goes by two names.",
+  "files": [
+   "src/components/new/tabs/dailyLifeView.js:12-20",
+   "src/components/new/tabs/dailyLifeView.js:56"
+  ],
+  "held": ""
+ },
+ {
+  "n": 670,
+  "id": "U10-r015",
+  "type": "word",
+  "kind": "label",
+  "page": "Traditions",
+  "where": "A settlement's page, Traditions: the small red word after a tradition\u2019s name, where the name already says it: \u201cThe Founding Procession FOUNDING\u201d, \u201cThe Hunt Fair HUNT\u201d, \u201cThe Lesser Forge Fair FORGE\u201d. It stays where it tells something: \u201cThe Amber Contest STARS\u201d. The printed dossier does the same",
+  "old": "Founding",
+  "new": null,
+  "why": "It repeats the name beside it; History already leaves the kind of an event out where its name says it.",
+  "files": [
+   "src/domain/traditions/shownTraditions.js:105-110",
+   "src/pdf/sections/Traditions.jsx:99"
+  ],
+  "held": ""
+ },
+ {
+  "n": 671,
+  "id": "U10-r016",
+  "type": "consistency",
+  "kind": "empty page",
+  "page": "Traditions",
+  "where": "A settlement's page, Traditions: the whole page when a settlement has none",
+  "old": "No traditions recorded yet.",
+  "new": "No traditions recorded.",
+  "why": "History, Institutions, Services, Economics and Resources say \u201cNo \u2026 recorded.\u201d and stop; \u201cyet\u201d promises that some will come.",
+  "files": [
+   "src/components/new/tabs/TraditionsTab.jsx:125"
+  ],
+  "held": ""
+ },
+ {
+  "n": 672,
+  "id": "U10-c010",
+  "type": "word",
+  "kind": "label",
+  "page": "Traditions",
+  "where": "A settlement's page, Traditions: the label of the one who keeps a tradition, printed once time runs in the Realm",
+  "old": "Owner: Merchants",
+  "new": "Kept by: Merchants",
+  "why": "Nobody owns a festival; every sentence on this page says who keeps it, and on this site an owner is the person whose settlement it is.",
+  "files": [
+   "src/components/new/tabs/TraditionsTab.jsx:64"
+  ],
+  "held": ""
+ },
+ {
+  "n": 673,
+  "id": "U10-r025",
+  "type": "fault",
+  "kind": "heading",
+  "page": "History",
+  "where": "A settlement's page, History: the name of a current tension, and the same name on Plot hooks and in the printed dossier. Seven more name an event that need not have happened: \u201cGreat fire\u201d becomes \u201cFire\u201d, \u201cPlague years\u201d \u201cSickness\u201d, \u201cHeresy trial\u201d \u201cHeresy\u201d, \u201cMarket crash\u201d \u201cMarket panic\u201d, \u201cTrade collapse\u201d \u201cLoss of trade\u201d, \u201cPopular uprising\u201d \u201cPopular unrest\u201d, \u201cPilgrimage surge\u201d \u201cClaimed miracle\u201d. All eight are true of the fear and of the aftermath alike. They join the one table of names",
+  "old": "Great flood",
+  "new": "Flooding",
+  "why": "There has been no flood: the text beneath says that rising water is what people fear, and the city\u2019s list of past events holds none.",
+  "files": [
+   "src/components/new/tabs/historyView.js:28-39",
+   "src/components/new/tabs/historyView.js:64",
+   "src/domain/dossier/plotHooks.js:14-25",
+   "src/domain/dossier/plotHooks.js:570",
+   "src/pdf/sections/HistoryFounding.jsx:295"
+  ],
+  "held": ""
+ },
+ {
+  "n": 674,
+  "id": "U10-r029",
+  "type": "fault",
+  "kind": "prose",
+  "page": "History",
+  "where": "A settlement's page, History: the sentence of a current tension whose own event also stands among the past events (here The Migration, 92 years ago): it takes that event\u2019s sentence, told as over. Only the tension changes; the past event keeps its own sentence. Nearly every kind already has a sentence told in the present, used where no such event is on record (\u201cCrime is rising faster than those in charge can answer it \u2026\u201d): a current tension prints that one. This kind\u2019s says \u201cA recently arrived group\u201d, which an old event makes untrue, so it takes the line here",
+  "old": "Newcomers and long-settled residents settled into a slow, grinding antagonism that never quite boiled over",
+  "new": "Newcomers and long-settled residents have settled into a slow, grinding antagonism that has never quite boiled over",
+  "why": "It stands under \u201cCurrent tensions\u201d and is told as a thing of the past.",
+  "files": [
+   "src/domain/display/tensionDescriptionShown.js",
+   "src/generators/history/tensionByMemory.js:30-33",
+   "src/data/historyDescVariants.js:76"
+  ],
+  "held": ""
+ },
+ {
+  "n": 675,
+  "id": "U10-r030",
+  "type": "fault",
+  "kind": "prose",
+  "page": "History",
+  "where": "A settlement's page, History: the line Origin; and in the same page\u2019s events and foundings \u201crivals maneuvered quietly\u201d (manoeuvred), \u201ccommon laborers\u201d (labourers), \u201clegal maneuvering\u201d (manoeuvring), \u201ctraveling caravans\u201d (travelling), \u201ca waystation for travelers\u201d (travellers), \u201cthe neighboring kingdom\u201d (neighbouring), \u201cto audit officials afterward\u201d (afterwards). Three of the lines are also keys of a second table, which changes with them; a settlement saved before keeps the old word unless it is cured where it is printed",
+  "old": "grew as an agricultural market center",
+  "new": "grew as an agricultural market centre",
+  "why": "The site is written in British English, and the draft\u2019s own page says \u201ca centre for their regional operations\u201d in the same place.",
+  "files": [
+   "src/data/narrativeData.js:142",
+   "src/data/narrativeData.js:164",
+   "src/data/narrativeData.js:195",
+   "src/generators/narrative/foundingRowAdmits.js:151",
+   "src/generators/narrative/foundingRowAdmits.js:346",
+   "src/data/historyDescVariants.js:20",
+   "src/data/historyDescVariants.js:25",
+   "src/generators/history/historyEventStrands.js:143",
+   "src/generators/historyGenerator.js:224",
+   "src/generators/historyGenerator.js:225",
+   "src/generators/historyTemplate.js:89",
+   "src/data/historyData.js:1296",
+   "src/data/historyData.js:2023-2025"
+  ],
+  "held": ""
+ },
+ {
+  "n": 676,
+  "id": "U10-c003",
+  "type": "fault",
+  "kind": "prose",
+  "page": "History",
+  "where": "A settlement's page, History: the sentence of a past event of the kinds that are written as if they went on today: The Economic Divide, The Schism, The Scandal, The Land Dispute, and one form each of The Influx and The Interregnum. As a current tension the same sentence keeps the present",
+  "old": "The merchant class prospers while common laborers fall behind, and the bitterness spreads",
+  "new": "The merchant class prospered while common labourers fell behind, and the bitterness spread",
+  "why": "It stands beside \u201c38 years ago\u201d; every other past event is told in the past.",
+  "files": [
+   "src/data/historyDescVariants.js:24-25",
+   "src/data/historyDescVariants.js:52-53",
+   "src/data/historyDescVariants.js:56-57",
+   "src/data/historyDescVariants.js:72-73",
+   "src/data/historyData.js:1155",
+   "src/data/historyData.js:1278",
+   "src/data/historyData.js:1293",
+   "src/data/historyData.js:1377",
+   "src/data/historyData.js:1419",
+   "src/data/historyData.js:1658"
+  ],
+  "held": ""
+ },
+ {
+  "n": 677,
+  "id": "U10-r020",
+  "type": "added",
+  "kind": "label",
+  "page": "History",
+  "where": "A settlement's page, History: under the years of an event that a red rule and a bold year mark as still at work (the place the words of the row above leave free)",
+  "old": "",
+  "new": "Still relevant today",
+  "why": "Only a red rule and a bold year say it now, and the hover note that explains them cannot be read on a phone; the printed dossier already prints these words.",
+  "files": [
+   "src/components/new/tabs/HistoryTab.jsx:165-170",
+   "src/components/new/tabs/historyView.js:102",
+   "src/pdf/sections/HistoryFounding.jsx:217"
+  ],
+  "held": ""
+ },
+ {
+  "n": 678,
+  "id": "U10-r017",
+  "type": "word",
+  "kind": "label",
+  "page": "History",
+  "where": "A settlement's page, History: the last of the four facts under Founding, and the same label on its editing page. For the same fact the printed dossier says \u201cOvercoming\u201d and the Foundry file \u201cHow it was overcome\u201d: both take the new words. The reader of U07 carries \u201cHow survived\u201d into Versions and the print (lines U07-383 to U07-386): there too it is \u201cHow it survived\u201d",
+  "old": "How survived:",
+  "new": "How it survived:",
+  "why": "\u201cHow survived\u201d is not a phrase; one small word makes it one, and one fact then has one name in all three places.",
+  "files": [
+   "src/components/new/tabs/HistoryTab.jsx:222",
+   "src/domain/editKit/partFields.js:34",
+   "src/pdf/sections/HistoryFounding.jsx:37",
+   "src/foundry/journalPages.js:462"
+  ],
+  "held": ""
+ },
+ {
+  "n": 679,
+  "id": "U10-r019",
+  "type": "word",
+  "kind": "label",
+  "page": "History",
+  "where": "A settlement's page, History: the small word under the years of every event: Recent, Living memory, Last century, Ancient, Deep history",
+  "old": "Ancient",
+  "new": null,
+  "why": "The exact years are printed with it, and it is often untrue: an event 92 years old is called ancient, and one of 38 years \u201cLast century\u201d.",
+  "files": [
+   "src/components/new/tabs/HistoryTab.jsx:30",
+   "src/components/new/tabs/HistoryTab.jsx:169"
+  ],
+  "held": ""
+ },
+ {
+  "n": 680,
+  "id": "U10-r021",
+  "type": "word",
+  "kind": "heading",
+  "page": "History",
+  "where": "A settlement's page, History: the heading over the list of events, its line in the bookmark and the heading of its editing page; the printed dossier and the Foundry file say \u201cHistorical events\u201d, and take the new words too",
+  "old": "Major historical events (10)",
+  "new": "Past events (10)",
+  "why": "The list is not of major events: six of the city\u2019s ten are marked \u201cminor\u201d beside their own names.",
+  "files": [
+   "src/components/new/tabs/HistoryTab.jsx:251",
+   "src/domain/editKit/partFields.js:35",
+   "src/pdf/sections/HistoryFounding.jsx:173",
+   "src/foundry/journalPages.js:463"
+  ],
+  "held": ""
+ },
+ {
+  "n": 681,
+  "id": "U10-r022",
+  "type": "word",
+  "kind": "label",
+  "page": "History",
+  "where": "A settlement's page, History: the line of kinds under the drawn line of years",
+  "old": "Economic, Magical, Religious, Disaster, Demographic, Political",
+  "new": null,
+  "why": "It reads as the key to the points above it, but the points carry no colour and no sign, so it explains nothing; each event below names its own kind.",
+  "files": [
+   "src/components/new/tabs/HistoryTab.jsx:253",
+   "src/components/new/tabs/historyView.js:104"
+  ],
+  "held": ""
+ },
+ {
+  "n": 682,
+  "id": "U10-r023",
+  "type": "word",
+  "kind": "label",
+  "page": "History",
+  "where": "A settlement's page, History: the kind of a past event, in red beside its name and in the hover note on the line of years; its fellow \u201cInfiltration Fear\u201d becomes \u201cInfiltration\u201d. As a current tension the two keep their second word (the next row)",
+  "old": "Occupation Legacy, 260 years ago",
+  "new": "Occupation, 260 years ago",
+  "why": "The event is the occupation itself, not its legacy; the other kinds are one plain word (Political, Disaster), and beside \u201cThe Occupation\u201d the kind then falls away, as the page does already where a name says it.",
+  "files": [
+   "src/components/new/tabs/historyView.js:23",
+   "src/components/new/tabs/historyView.js:24",
+   "src/domain/dossier/plotHooks.js:43",
+   "src/domain/dossier/plotHooks.js:44",
+   "src/pdf/sections/HistoryFounding.jsx:231"
+  ],
+  "held": ""
+ },
+ {
+  "n": 683,
+  "id": "U10-r026",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "History",
+  "where": "A settlement's page, History: the head of the page: the age becomes the heading, in the place of the large name; the saying beneath it and the maker\u2019s die stay as they are",
+  "old": "Varabari / 244 years old",
+  "new": "244 years old",
+  "why": "The band right above has just printed the name; the age is what this page alone has to say, and it now stands small beneath a word already read.",
+  "files": [
+   "src/components/new/tabs/HistoryTab.jsx:232"
+  ],
+  "held": ""
+ },
+ {
+  "n": 684,
+  "id": "U10-r027",
+  "type": "consistency",
+  "kind": "label",
+  "page": "History",
+  "where": "A settlement's page, History: the last line of a current tension, here and on the Overview. The printed dossier has a label, \u201cParties: Security hardliners against Civil libertarians against \u2026\u201d, and takes the same line, there and in a quarrel between two settlements",
+  "old": "Guild members, Those who would trade outside the guild, Non-guild workers",
+  "new": "Sides: Guild members \u00b7 Those who would trade outside the guild \u00b7 Non-guild workers",
+  "why": "A bare list under a sentence does not say what these people are to it, and its commas run into the commas inside a side; \u201cparty\u201d is the players\u2019 word here, and the Power page already says \u201cSides\u201d.",
+  "files": [
+   "src/components/new/tabs/HistoryTab.jsx:114",
+   "src/components/new/tabs/OverviewTab.jsx:371",
+   "src/pdf/sections/HistoryFounding.jsx:301",
+   "src/pdf/sections/Relationships.jsx:228"
+  ],
+  "held": ""
+ },
+ {
+  "n": 685,
+  "id": "U10-r031",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "History",
+  "where": "A settlement's page, History: the sentence of a past plague",
+  "old": "The pestilence lingered 2 seasons, thinning the families it reached and pushing every institution to the edge of what it could bear",
+  "new": "The pestilence lingered two seasons, thinning the families it reached and pushing every institution to the edge of what it could bear",
+  "why": "Small numbers are written in words in the rest of the town\u2019s text (\u201cArrived by road nine years ago, for work.\u201d).",
+  "files": [
+   "src/data/historyDescVariants.js:96-97",
+   "src/data/historyData.js:1506",
+   "src/generators/history/historyEventStrands.js:168",
+   "src/generators/historyGenerator.js:220"
+  ],
+  "held": ""
+ },
+ {
+  "n": 686,
+  "id": "U10-r038",
+  "type": "look",
+  "kind": "picture",
+  "page": "History",
+  "where": "A settlement's page, History: the drawn line of years over the events, desk and phone (the phone: pics/saved-city~world~history@390-01.jpg)",
+  "old": "\u201c186y\u201d and \u201c177y\u201d print over each other, \u201c30y\u201d and \u201c26y\u201d too; on a phone nearly all ten years of the city do.",
+  "new": "Every year clear of its neighbour, set above and below the line by turns where two stand close, as the printed dossier already does.",
+  "why": "The years cannot be read.",
+  "files": [
+   "src/components/organic/Devices.jsx:474-487",
+   "src/styles/organicDevices.css:438-452",
+   "src/styles/organicHistory.css:41-42"
+  ],
+  "held": ""
+ },
+ {
+  "n": 687,
+  "id": "U10-r039",
+  "type": "look",
+  "kind": "picture",
+  "page": "History",
+  "where": "A settlement's page, History: the first word of the line of years",
+  "old": "\u201cFOUNDED\u201d starts sixteen pixels left of the page\u2019s margin (ten on a phone).",
+  "new": "\u201cFOUNDED\u201d starts at the margin, with every heading and rule above it.",
+  "why": "Every heading, rule and year around it starts at the margin.",
+  "files": [
+   "src/styles/organicDevices.css:441-446"
+  ],
+  "held": ""
+ },
+ {
+  "n": 688,
+  "id": "U10-r040",
+  "type": "look",
+  "kind": "picture",
+  "page": "History",
+  "where": "A settlement's page, History: the first entry of each list, for the maker",
+  "old": "The first eye and quill hang about eight pixels lower against their title than all the others.",
+  "new": "Every eye and quill on its own title\u2019s line.",
+  "why": "The column of marks steps out of line at the top of each list.",
+  "files": [
+   "src/styles/editKit.css:32-35"
+  ],
+  "held": ""
+ },
+ {
+  "n": 689,
+  "id": "U10-r046",
+  "type": "look",
+  "kind": "picture",
+  "page": "History",
+  "where": "A settlement's page, History and Rumours & news: on a phone, the row of pages when the chosen page is the last one in view (Rumours: pics/saved-city~world~rumours--news@390-01.jpg)",
+  "old": "The fade at the row\u2019s edge runs over the chosen page\u2019s own name.",
+  "new": "The chosen page always clear of the fade.",
+  "why": "The one name you need to read, the page you are on, is the one that fades.",
+  "files": [
+   "src/styles/organicDevices.css:460-470",
+   "src/components/organic/Devices.jsx:394"
+  ],
+  "held": ""
+ },
+ {
+  "n": 690,
+  "id": "U10-r033",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Rumours",
+  "where": "A settlement's page, Rumours & news: what the maker reads under DM truth beside a rumour of crime. The half true form becomes \u201cHalf right. It is the street gang; nothing ties the weekly market to the crime.\u201d The source file is made from a table, which changes with it (docs/chair/2026-12-14/twentieth/rumors-redesign/R1-rumor-lines.tsv:182 and 183)",
+  "old": "True. The town holds the contract killer.",
+  "new": "True. It is the contract killer.",
+  "why": "\u201cHolds\u201d reads as if the killer had been caught, and \u201cthe town\u201d is printed in a village and a city too; the new line says whose work the rumour is about.",
+  "files": [
+   "src/data/rumors/rumorLines.js:311",
+   "src/data/rumors/rumorLines.js:314"
+  ],
+  "held": ""
+ },
+ {
+  "n": 691,
+  "id": "U10-r034",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Rumours",
+  "where": "A settlement's page, Rumours & news: the same place, beside a rumour of what the powers want (the table\u2019s line 193)",
+  "old": "True. The town wants quetzal feathers and jade.",
+  "new": "True. The powers here want quetzal feathers and jade.",
+  "why": "It is printed in a village, and the record behind it is what the powers ask for, not everyone; the rumour itself says \u201cthe big folk here\u201d.",
+  "files": [
+   "src/data/rumors/rumorLines.js:344"
+  ],
+  "held": ""
+ },
+ {
+  "n": 692,
+  "id": "U10-c016",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Rumours",
+  "where": "A settlement's page, Rumours & news: one of the five things said where the place has a contract killer or its like (line 29 of the table the source file is made from)",
+  "old": "There is work done here that nobody admits to hiring; they lower their voices at the merchant guilds.",
+  "new": "There is work done here that nobody admits to paying for; they lower their voices at the merchant guilds.",
+  "why": "A person is hired; work is paid for, and the reader stops at the word.",
+  "files": [
+   "src/data/rumors/rumorLines.js:58"
+  ],
+  "held": ""
+ },
+ {
+  "n": 693,
+  "id": "U10-r032",
+  "type": "consistency",
+  "kind": "control",
+  "page": "Rumours",
+  "where": "A settlement's page, Rumours & news: the name of the page in the row of pages, on every page of the group. The list of what a share shows says \u201cRumours & News\u201d. The Guide names the page too, and says that it holds what the settlement has heard of the wider realm: a line for the Guide\u2019s own writer",
+  "old": "Rumours & news",
+  "new": "Rumours",
+  "why": "The page holds the settlement\u2019s rumours and no news, and its heading, its empty page and the printed dossier all say \u201cRumours\u201d.",
+  "files": [
+   "src/components/OutputContainer.jsx:590",
+   "src/components/gallery/CurateMode.jsx:166"
+  ],
+  "held": ""
+ },
+ {
+  "n": 694,
+  "id": "U10-r035",
+  "type": "word",
+  "kind": "prose",
+  "page": "Rumours",
+  "where": "A settlement's page, Rumours & news: the same place, beside a false rumour about a person who has something else to hide (the table\u2019s line 194)",
+  "old": "False. Not this. What Ghadir al-Sahliyya does keep is on their card.",
+  "new": "False. What Ghadir al-Sahliyya has to hide is on their card.",
+  "why": "\u201cFalse\u201d and \u201cNot this\u201d say one thing twice, and \u201cdoes keep\u201d does not say what is kept; the card holds the person\u2019s secret or debt.",
+  "files": [
+   "src/data/rumors/rumorLines.js:347"
+  ],
+  "held": ""
+ },
+ {
+  "n": 695,
+  "id": "U10-c002",
+  "type": "word",
+  "kind": "hover note",
+  "page": "Rumours",
+  "where": "A settlement's page, Rumours & news: the name of a rumour\u2019s eye, as the hover note and as it is read aloud",
+  "old": "Show There is no love lost between the Merchants and the Noble Governorship.",
+  "new": "Show this rumour",
+  "why": "A whole sentence after \u201cShow\u201d cannot be understood when it is read aloud, and the rumour stands right beside the eye; an open eye says \u201cHide this rumour\u201d.",
+  "files": [
+   "src/components/new/tabs/RumourEye.jsx:14"
+  ],
+  "held": ""
+ },
+ {
+  "n": 696,
+  "id": "U10-c008",
+  "type": "word",
+  "kind": "prose",
+  "page": "Rumours",
+  "where": "A settlement's page, Rumours & news: the way a piece of news took, under its DM truth, once the Realm is open",
+  "old": "The road it took: {place} \u2192 {place} \u2192 {place} (2 hops)",
+  "new": "The road it took: {place} \u2192 {place} \u2192 {place}",
+  "why": "\u201cHops\u201d is a word of computer networks, and the places on the line can be counted.",
+  "files": [
+   "src/components/new/tabs/RumorsTab.jsx:88-91"
+  ],
+  "held": ""
+ },
+ {
+  "n": 697,
+  "id": "U10-c009",
+  "type": "consistency",
+  "kind": "empty state",
+  "page": "Rumours",
+  "where": "A settlement's page, Rumours & news: the second of the two empty lines for news, once the Realm is open; its sister beside it reads \u201cNo word concerning this settlement has arrived.\u201d",
+  "old": "No word from the wider realm has arrived yet.",
+  "new": "No word from the wider realm has arrived.",
+  "why": "\u201cYet\u201d foretells that word will come, and the line beside it does without.",
+  "files": [
+   "src/components/new/tabs/RumorsTab.jsx:226"
+  ],
+  "held": ""
+ },
+ {
+  "n": 698,
+  "id": "U07-r031",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Notes, Versions and narration",
+  "where": "A settlement\u2019s page, AI notes: the promise under the field for the campaign\u2019s context",
+  "old": "Woven into AI narration as campaign flavour; settlement facts win where they conflict. It may appear in generated prose, including shared narration if you publish it; otherwise it stays DM-private. You confirm it before each AI run, and DM Notes are never included.",
+  "new": "Narration uses this as campaign flavour; the settlement\u2019s facts win where they conflict. It is sent with every narration while it stands here, and may show in the narration you share. DM notes are never sent.",
+  "why": "The page promises a question before each run, and none is asked: narrating sends this text at once.",
+  "files": [
+   "src/components/new/tabs/NotesTab.jsx:131",
+   "src/components/settlementDetail/useNextActionRailHandlers.js:90"
+  ],
+  "held": "consent"
+ },
+ {
+  "n": 699,
+  "id": "U07-r016",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Notes, Versions and narration",
+  "where": "A settlement\u2019s page, Versions: the names of the passages that changed between two versions",
+  "old": "Origin note",
+  "new": "Settlement origin",
+  "why": "The Overview heads these two passages Settlement origin and Notable connection; here they are \u201cOrigin note\u201d and \u201cProminent relationship\u201d, which becomes \u201cNotable connection\u201d.",
+  "files": [
+   "src/components/dossier/proseFieldLabels.js:35",
+   "src/components/dossier/proseFieldLabels.js:36"
+  ],
+  "held": ""
+ },
+ {
+  "n": 700,
+  "id": "U07-r040",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Notes, Versions and narration",
+  "where": "A settlement\u2019s page, Versions; the print: the names of the founding\u2019s passages where two versions are compared: \u201cFounding reason\u201d becomes \u201cFounding, origin\u201d; \u201cFounding challenge\u201d, \u201cFounding, early trial\u201d; \u201cHow the challenge was overcome\u201d, \u201cFounding, how it survived\u201d; \u201cFounding stress note\u201d, which speaks of the present crisis, \u201cFounding, the present crisis\u201d. The print and the module take the same names by U10-r017 and U10-r018",
+  "old": "Founding challenge",
+  "new": "Founding, early trial",
+  "why": "The History page calls these passages Origin, Early trial and How it survived; where two versions are compared they go by other names, and \u201cstress note\u201d is a builder\u2019s word.",
+  "files": [
+   "src/components/dossier/proseFieldLabels.js:38",
+   "src/components/dossier/proseFieldLabels.js:39",
+   "src/components/dossier/proseFieldLabels.js:40",
+   "src/components/dossier/proseFieldLabels.js:41",
+   "src/pdf/sections/HistoryFounding.jsx:38 (\u201cStress note\u201d becomes \u201cThe present crisis\u201d)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 701,
+  "id": "U07-r048",
+  "type": "word",
+  "kind": "label",
+  "page": "Notes, Versions and narration",
+  "where": "A settlement\u2019s page, Versions: the name of a passage of the settlement",
+  "old": "Economic drag, as first surveyed",
+  "new": "Shadow economy, as first surveyed",
+  "why": "On the Economics page this passage stands under Shadow economy; \u201ceconomic drag\u201d is a builder\u2019s word and is printed nowhere else.",
+  "files": [
+   "src/components/dossier/proseFieldLabels.js:46"
+  ],
+  "held": ""
+ },
+ {
+  "n": 702,
+  "id": "U07-c006",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Notes, Versions and narration",
+  "where": "A settlement\u2019s page, Versions: the name of a passage that changed between two versions",
+  "old": "Guard effectiveness, as first surveyed",
+  "new": "Guard assessment, as first surveyed",
+  "why": "On the Defence page this passage stands under \u201cGuard assessment\u201d; one passage, one name.",
+  "files": [
+   "src/components/dossier/proseFieldLabels.js:45"
+  ],
+  "held": ""
+ },
+ {
+  "n": 703,
+  "id": "U07-r057",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The print, the Foundry file and the Compendium",
+  "where": "The Foundry module, the page \u201cAI Appendix\u201d: what the settlement\u2019s own page prints under Guidance",
+  "old": "DM compass: {\"hooks\":[\"\u2026\"],\"redFlags\":[\"\u2026\"],\"twist\":\"\u2026\"}",
+  "new": "The three headings of the Guidance page, \u201cAdventure hooks\u201d, \u201cRed flags\u201d and \u201cIf the session is dragging\u201d, each with its lines; then who has a grievance and what it is; then the connections.",
+  "why": "The module of a narrated settlement prints program code to the reader, an empty heading \u201cFriction points\u201d, and leaves the connections out.",
+  "files": [
+   "src/foundry/journalPages.js:555 to 565",
+   "src/pdf/lib/viewModel.js:918 to 926 (the shape it is handed: each grievance is a \u201cwho\u201d and a \u201cwhat\u201d)",
+   "src/foundry/journalPages.js:558 (\u201cThesis\u201d, over the opening passage, becomes \u201cNarrated\u201d, the page\u2019s own word)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 704,
+  "id": "U07-r019",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The print, the Foundry file and the Compendium",
+  "where": "The Compendium, and the print: the names of the settlement\u2019s foundations",
+  "old": "Labor capacity",
+  "new": "Labour capacity",
+  "why": "The Foundations page says \u201cLabour capacity\u201d and \u201cDefence readiness\u201d; the Compendium prints \u201cLabor capacity\u201d and \u201cDefense readiness\u201d, and the print makes \u201cFaction power\u201d and \u201cLaw order\u201d from the inside keys.",
+  "files": [
+   "src/domain/causalState.js:1599",
+   "src/domain/causalState.js:1605 (\u201cDefense readiness\u201d becomes \u201cDefence readiness\u201d)",
+   "src/domain/compendium/generated/compendiumData.generated.js:24",
+   "src/domain/compendium/generated/compendiumData.generated.js:30",
+   "src/pdf/sections/SystemStateSnapshot.jsx (print each row by the page\u2019s own name)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 705,
+  "id": "U07-r025",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The print, the Foundry file and the Compendium",
+  "where": "The printed dossier, Overview: the heading over the present conditions",
+  "old": "What the town is living through",
+  "new": "What the settlement is living through",
+  "why": "The page on the screen says \u201cthe settlement\u201d; the print says \u201cthe town\u201d even over a village or a city.",
+  "files": [
+   "src/pdf/primitives/StateProse.jsx:81"
+  ],
+  "held": ""
+ },
+ {
+  "n": 706,
+  "id": "U07-c020",
+  "type": "consistency",
+  "kind": "state",
+  "page": "The print, the Foundry file and the Compendium",
+  "where": "The print, the Foundry module and the Compendium: the marks of Safety, Defence and Food security: \u201cImport-Dependent\u201d, \u201cWell-Defended\u201d and \u201cLightly Defended\u201d take one capital too, and the Compendium\u2019s own list of marks follows whole (\u201cActive Famine\u201d, \u201cLegitimacy Crisis\u201d); on Daily life this stands in U07-r005",
+  "old": "Very Safe",
+  "new": "Very safe",
+  "why": "The settlement\u2019s page writes each of these marks with one capital, and the print writes this one both ways, \u201cVery Safe\u201d on its cover and \u201cVery safe\u201d inside.",
+  "files": [
+   "src/pdf/sections/Cover.jsx:273 and 274 (the cover)",
+   "src/pdf/sections/IdentityDailyLife.jsx:115 (Food)",
+   "src/domain/display/threatAssessment.js:339 (the line \u201cSafety: \u2026\u201d under Internal security)",
+   "src/foundry/journalPages.js:123, 392, 434 and 435",
+   "src/domain/compendium/bandLadders.js:168 and 195",
+   "src/domain/display/labelCase.js:45 (the way the settlement\u2019s page does it)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 707,
+  "id": "U08-c013",
+  "type": "consistency",
+  "kind": "figure",
+  "page": "The print, the Foundry file and the Compendium",
+  "where": "The printed dossier, Economics: the line under the heading Shadow economy",
+  "old": "Black market capture: 15{percent sign} of economy",
+  "new": "15{percent sign} of trade unrecorded",
+  "why": "The settlement's own page says the same figure as \"15{percent sign} of trade unrecorded\", and it is a share of the trade, not of the whole economy.",
+  "files": [
+   "src/pdf/sections/EconomicsTrade.jsx:375"
+  ],
+  "held": ""
+ },
+ {
+  "n": 708,
+  "id": "U10-r018",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The print, the Foundry file and the Compendium",
+  "where": "The printed dossier and the Foundry file, History: the third of the four facts under Founding",
+  "old": "Initial challenge",
+  "new": "Early trial",
+  "why": "The page on the screen calls this same fact \u201cEarly trial\u201d.",
+  "files": [
+   "src/pdf/sections/HistoryFounding.jsx:36",
+   "src/foundry/journalPages.js:461"
+  ],
+  "held": ""
+ },
+ {
+  "n": 709,
+  "id": "U10-c006",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The print, the Foundry file and the Compendium",
+  "where": "The printed dossier, History & founding: the heading over the tensions of today",
+  "old": "Live tensions \u00b7 1",
+  "new": "Current tensions \u00b7 1",
+  "why": "The page the chapter is printed from calls them \u201cCurrent tensions\u201d.",
+  "files": [
+   "src/pdf/sections/HistoryFounding.jsx:187"
+  ],
+  "held": ""
+ },
+ {
+  "n": 710,
+  "id": "U10-c007",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The print, the Foundry file and the Compendium",
+  "where": "The printed dossier, Relationships: the heading over the ties between people",
+  "old": "Internal relationships",
+  "new": "NPC relationships",
+  "why": "The page the chapter is printed from calls them \u201cNPC relationships\u201d; \u201cinternal\u201d speaks of the settlement\u2019s record, not of its people.",
+  "files": [
+   "src/pdf/sections/Relationships.jsx:246"
+  ],
+  "held": ""
+ },
+ {
+  "n": 711,
+  "id": "U10-c014",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The print, the Foundry file and the Compendium",
+  "where": "The printed dossier, Relationships; a settlement's page, NPCs: the kind of a tie wherever it is not drawn in capitals: beside the two names in the printed dossier, and on a person\u2019s card (\u201c\u2026 holds a tie to them: Mentor and Successor\u201d). All its fellows go the same way (\u201cElder\u2019s counsel\u201d, \u201cPragmatic alliance\u201d, \u201cHeld over them\u201d). On the Relationships page it is drawn in capitals, and nothing changes there. The words are stored with a settlement: cure them where they are printed",
+  "old": "Kenji Im and Hidefumi Takada \u00b7 Genuine Respect",
+  "new": "Kenji Im and Hidefumi Takada \u00b7 Genuine respect",
+  "why": "Every other label on the site stands in sentence case.",
+  "files": [
+   "src/pdf/sections/Relationships.jsx:291-292",
+   "src/components/new/tabs/NPCsTab.jsx:185",
+   "src/components/new/tabs/RelationshipsTab.jsx:169"
+  ],
+  "held": ""
+ }
+]

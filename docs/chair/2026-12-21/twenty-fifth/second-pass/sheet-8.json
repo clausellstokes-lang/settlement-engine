@@ -1,0 +1,1907 @@
+[
+ {
+  "n": 767,
+  "id": "U05-r001",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The Library",
+  "where": "a frozen settlement: the line under its name, once a paid plan has ended",
+  "old": "Frozen until 21 Mar 2027, 14:05.",
+  "new": "Frozen. Reactivate it before 21 March 2027, or it is deleted.",
+  "why": "On that date it does not thaw: it is deleted for good, and the line reads as if one only had to wait. (A settlement whose PDF was bought is kept, and its line should say that instead.)",
+  "files": [
+   "src/components/settlements/SettlementCard.jsx:427"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 768,
+  "id": "U05-r002",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The Library",
+  "where": "a frozen campaign: the words at the right of its name, once a paid plan has ended; the line now stands under the name, as a frozen settlement\u2019s does, since a phone has no room for it at the right",
+  "old": "Frozen until 3/21/2027",
+  "new": "Frozen. Subscribe to Cartographer again before 21 March 2027, or it is deleted.",
+  "why": "The campaign is deleted on that date, not opened again, and the row says nothing of what can be done. The date is also the one on the site written the American way.",
+  "files": [
+   "src/components/settlements/CampaignFolder.jsx:207",
+   "src/components/settlements/CampaignFolder.jsx:219"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 769,
+  "id": "U05-r003",
+  "type": "fault",
+  "kind": "empty",
+  "page": "The Library",
+  "where": "a campaign: the line under its head, when a search or a filter is on and none of its settlements match",
+  "old": "No settlements in this campaign. Add one from a settlement\u2019s Actions.",
+  "new": "No settlements in this campaign match.",
+  "why": "A search makes a full campaign look empty, and tells you to add what is already there. The old line stays for a campaign that holds nothing.",
+  "files": [
+   "src/components/settlements/CampaignFolder.jsx:405",
+   "src/components/SettlementsPanel.jsx:901"
+  ],
+  "held": ""
+ },
+ {
+  "n": 770,
+  "id": "U05-r004",
+  "type": "fault",
+  "kind": "count",
+  "page": "The Library",
+  "where": "a campaign: the count beside its name, when a search or a filter is on; the count after \u201cUnassigned\u201d in the same way",
+  "old": "0 settlements",
+  "new": "0 of 4 settlements",
+  "why": "Under a search it counts what the search left, not what the campaign holds. The bar above the list already writes such a count as \u201c1 of 7\u201d.",
+  "files": [
+   "src/components/settlements/CampaignFolder.jsx:255",
+   "src/components/settlements/UnassignedLedger.jsx:36",
+   "src/components/SettlementsPanel.jsx:901"
+  ],
+  "held": ""
+ },
+ {
+  "n": 771,
+  "id": "U05-r005",
+  "type": "fault",
+  "kind": "question",
+  "page": "The Library",
+  "where": "a campaign, Delete: the lines under \u201cDelete \u201cThe river campaign\u201d?\u201d",
+  "old": "Its ${\u2026} settlements stay in your Library, unassigned. The rest of the campaign is deleted with it, its saved map included. This cannot be undone.",
+  "new": "Its ${\u2026} settlements stay in your Library. Its map and its events are deleted with it. This cannot be undone.",
+  "why": "A new campaign is asked about as \u201cIts 0 settlements stay\u201d, under a search the count is too small, and \u201cthe rest of the campaign\u201d does not say what is lost. The first sentence stands only where the campaign holds settlements, all of them counted; the second only where it has a map or events.",
+  "files": [
+   "src/components/settlements/CampaignFolder.jsx:374"
+  ],
+  "held": ""
+ },
+ {
+  "n": 772,
+  "id": "U05-r006",
+  "type": "fault",
+  "kind": "question",
+  "page": "The Library",
+  "where": "Select, Delete: the line under \u201cDelete 3 settlements?\u201d",
+  "old": "Its neighbour links go with it. This cannot be undone. / Their neighbour links go with them. This cannot be undone.",
+  "new": "This cannot be undone.",
+  "why": "It speaks of neighbour links whether or not there are any, and no page that is open today makes one. The single Delete counts them first; let this one do the same, and say the old sentence only where a chosen settlement has a link.",
+  "files": [
+   "src/components/settlements/BulkActionBar.jsx:192"
+  ],
+  "held": ""
+ },
+ {
+  "n": 773,
+  "id": "U05-r007",
+  "type": "fault",
+  "kind": "action",
+  "page": "The Library",
+  "where": "Filters: the first filter",
+  "old": "Pending edits",
+  "new": null,
+  "why": "Nothing in the Library is pending: every change is saved when it is made. The filter keeps whatever was ever changed after its first save, and nothing takes a settlement off that list again.",
+  "files": [
+   "src/components/library/LibraryToolbar.jsx:267"
+  ],
+  "held": ""
+ },
+ {
+  "n": 774,
+  "id": "U05-r010",
+  "type": "fault",
+  "kind": "action",
+  "page": "The Library",
+  "where": "when nothing matches: the button under \u201c3 saved settlements are hidden.\u201d",
+  "old": "Clear search and filters",
+  "new": "Clear search",
+  "why": "A Library with fewer than five settlements has no filters, so a Wanderer is offered something that is not there. Where a filter is on, the button says \u201cClear filters\u201d; the old words stay only where both are on.",
+  "files": [
+   "src/components/SettlementsPanel.jsx:893"
+  ],
+  "held": ""
+ },
+ {
+  "n": 775,
+  "id": "U05-c001",
+  "type": "fault",
+  "kind": "action",
+  "page": "The Library",
+  "where": "a campaign (opens at launch): Books and export, while a search or a filter is on",
+  "old": "\u201cWorld book\u201d, \u201cPlayer book\u201d and \u201cCampaign PDF\u201d hold only the settlements the search has left on the page",
+  "new": "Each of the three holds every settlement of the campaign, whatever the list shows",
+  "why": "A game master who searches and then prints gets a book with settlements missing, and nothing says so.",
+  "files": [
+   "src/components/SettlementsPanel.jsx:907",
+   "src/components/settlements/CampaignFolder.jsx:156",
+   "src/components/settlements/CampaignFolder.jsx:175"
+  ],
+  "held": ""
+ },
+ {
+  "n": 776,
+  "id": "U05-c003",
+  "type": "fault",
+  "kind": "action",
+  "page": "The Library",
+  "where": "Select (opens at launch): the press that makes a file of the chosen settlements; the file it makes must be one that \u201cImport data\u201d in the Account takes back",
+  "old": "Export",
+  "new": "Export settlements (JSON)",
+  "why": "Everywhere else \u201cExport\u201d makes a PDF. This makes a data file, and the site\u2019s own \u201cImport data\u201d answers that it is not a SettlementForge export.",
+  "files": [
+   "src/components/settlements/BulkActionBar.jsx:154",
+   "src/hooks/useLibraryBulkSelect.js:109",
+   "src/lib/accountImport.js:154"
+  ],
+  "held": ""
+ },
+ {
+  "n": 777,
+  "id": "U05-c006",
+  "type": "fault",
+  "kind": "action",
+  "page": "The Library",
+  "where": "for a visitor: the sample Black Crag (the same words as on the Forge\u2019s first screen)",
+  "old": "Forge your own Black Crag",
+  "new": "Sign in to forge Black Crag",
+  "why": "Black Crag is a city, and a visitor who presses this is always refused.",
+  "files": [
+   "src/components/settlements/SampleCard.jsx:76"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 778,
+  "id": "U05-c011",
+  "type": "fault",
+  "kind": "empty",
+  "page": "The Library",
+  "where": "a campaign: the line under its head, on a desk, when no settlement is saved at all",
+  "old": "No settlements in this campaign. Add one from a settlement\u2019s Actions.",
+  "new": "No saved settlements. Save one, then add it from its Actions.",
+  "why": "With nothing saved there is no settlement on the page, so there is no \u201cActions\u201d to press.",
+  "files": [
+   "src/components/settlements/CampaignFolder.jsx:406",
+   "src/components/SettlementsPanel.jsx:872"
+  ],
+  "held": ""
+ },
+ {
+  "n": 779,
+  "id": "U05-r017",
+  "type": "added",
+  "kind": "prose",
+  "page": "The Library",
+  "where": "the question before a shared settlement is deleted, alone or among several",
+  "old": "This cannot be undone.",
+  "new": "Its page in the Gallery is deleted too, with its likes and comments. This cannot be undone. / Its private link stops working. This cannot be undone. / ${2} of them are in the Gallery: their pages, likes and comments are deleted too. This cannot be undone.",
+  "why": "Deleting a shared settlement also deletes its public page and every like and comment on it, and today the question does not say so. The three lines are for a listed settlement, one shared by private link, and several at once.",
+  "files": [
+   "src/components/settlements/SettlementCard.jsx:746",
+   "src/components/settlements/BulkActionBar.jsx:192"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 780,
+  "id": "U05-r018",
+  "type": "added",
+  "kind": "prose",
+  "page": "The Library",
+  "where": "the question before a settlement whose PDF was bought is deleted",
+  "old": "This cannot be undone.",
+  "new": "Your right to download its PDF goes with it. This cannot be undone.",
+  "why": "The purchase belongs to that one saved settlement and is lost when it is deleted. A person should read that before pressing, not after.",
+  "files": [
+   "src/components/settlements/SettlementCard.jsx:746",
+   "src/components/settlements/BulkActionBar.jsx:192"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 781,
+  "id": "U05-r008",
+  "type": "consistency",
+  "kind": "action",
+  "page": "The Library",
+  "where": "Filters: the second filter",
+  "old": "Has neighbours",
+  "new": null,
+  "why": "No page that is open today links two settlements as neighbours. \u201cAt war\u201d and \u201cHas deity\u201d beside it already wait for the Realm; this one waits with them.",
+  "files": [
+   "src/components/library/LibraryToolbar.jsx:269"
+  ],
+  "held": ""
+ },
+ {
+  "n": 782,
+  "id": "U05-r009",
+  "type": "word",
+  "kind": "action",
+  "page": "The Library",
+  "where": "Filters: the last filter",
+  "old": "In crisis",
+  "new": "Needs attention",
+  "why": "It keeps the settlements whose Health is Vulnerable or Critical, exactly what the sort \u201cNeeds attention\u201d beside it brings to the top. A crisis is another thing on this site: it has a name, and a settlement can have one and be healthy.",
+  "files": [
+   "src/components/library/LibraryToolbar.jsx:273"
+  ],
+  "held": ""
+ },
+ {
+  "n": 783,
+  "id": "U05-r012",
+  "type": "word",
+  "kind": "empty",
+  "page": "The Library",
+  "where": "Select, Add to campaign: the menu, when there is no campaign yet",
+  "old": "No campaigns yet. Create one with New campaign.",
+  "new": "No campaigns yet. Create one with \u201cNew campaign\u201d.",
+  "why": "The button\u2019s name runs into the sentence. The marks show it is the button above the list.",
+  "files": [
+   "src/components/settlements/BulkActionBar.jsx:111"
+  ],
+  "held": ""
+ },
+ {
+  "n": 784,
+  "id": "U05-r013",
+  "type": "consistency",
+  "kind": "wait",
+  "page": "The Library",
+  "where": "opening: the wait before the list; it is only heard, and the page shows three bare rules",
+  "old": "Loading saved settlements",
+  "new": "Opening the Library\u2026",
+  "why": "Every other wait on the site opens something. Print it in the list\u2019s place too: today a reader who looks sees three lines with nothing on them and no word of why.",
+  "files": [
+   "src/components/SettlementsPanel.jsx:868"
+  ],
+  "held": ""
+ },
+ {
+  "n": 785,
+  "id": "U05-r014",
+  "type": "consistency",
+  "kind": "state line",
+  "page": "The Library",
+  "where": "a frozen settlement: the line under it when the plan\u2019s three places are taken",
+  "old": "You have 3 active settlements, the limit.",
+  "new": "You have 3 active settlements, the limit. Delete one, then reactivate this one.",
+  "why": "The grey \u201cReactivate\u201d beside it is the act the reader wants, and the line does not say how to get it back. The message after a press already ends this way.",
+  "files": [
+   "src/components/settlements/SettlementCard.jsx:441"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 786,
+  "id": "U05-r015",
+  "type": "consistency",
+  "kind": "action",
+  "page": "The Library",
+  "where": "a frozen settlement: the button after that line, before launch",
+  "old": "Upgrade (Available at launch)",
+  "new": null,
+  "why": "Until plans are sold this is a dead button with a note on it. The same button at the top of the page is not drawn until then; at launch both stand.",
+  "files": [
+   "src/components/settlements/SettlementCard.jsx:443"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 787,
+  "id": "U05-r020",
+  "type": "consistency",
+  "kind": "name",
+  "page": "The Library",
+  "where": "the Status column, and the first group under Filters",
+  "old": "Status / Saved / All, Saved, Canon",
+  "new": null,
+  "why": "Every settlement in the Library is saved, so a column of \u201cSaved\u201d and a filter for it say nothing. They are drawn only when a listed settlement is canon or destroyed; on a phone \u201cVillage, saved\u201d becomes \u201cVillage\u201d.",
+  "files": [
+   "src/components/settlements/UnassignedLedger.jsx:63",
+   "src/components/settlements/CampaignFolder.jsx:426",
+   "src/components/settlements/SettlementCard.jsx:399",
+   "src/components/settlements/SettlementCard.jsx:548",
+   "src/components/library/LibraryToolbar.jsx:249"
+  ],
+  "held": ""
+ },
+ {
+  "n": 788,
+  "id": "U05-r021",
+  "type": "word",
+  "kind": "prose",
+  "page": "The Library",
+  "where": "under each settlement\u2019s name",
+  "old": "1 Dec 2026, 12:00",
+  "new": "Updated 1 Dec 2026, 12:00",
+  "why": "A bare date does not say what happened on it. It is the day of the last change, which the settlement\u2019s own page calls \u201cLast updated\u201d. On a phone the hour is left off.",
+  "files": [
+   "src/components/settlements/SettlementCard.jsx:518"
+  ],
+  "held": ""
+ },
+ {
+  "n": 789,
+  "id": "U05-r022",
+  "type": "consistency",
+  "kind": "name",
+  "page": "The Library",
+  "where": "inside a campaign, beside each settlement\u2019s name",
+  "old": "${Zoquiucan}, ${The river campaign}",
+  "new": "${Zoquiucan}",
+  "why": "The campaign\u2019s name stands at the head of the same folder; every row under it says it again.",
+  "files": [
+   "src/components/settlements/SettlementCard.jsx:386",
+   "src/components/settlements/CampaignFolder.jsx:444"
+  ],
+  "held": ""
+ },
+ {
+  "n": 790,
+  "id": "U05-r042",
+  "type": "consistency",
+  "kind": "name",
+  "page": "The Library",
+  "where": "the name of a campaign that has none, here and in its printed books",
+  "old": "Untitled Campaign",
+  "new": "Untitled campaign",
+  "why": "The Gallery already prints \u201cUntitled campaign\u201d; names the site gives are written with one capital.",
+  "files": [
+   "src/lib/campaigns.js:446",
+   "src/lib/campaigns.js:481",
+   "src/store/campaignImportedCreation.js:29",
+   "src/utils/generateCampaignPDF.js:159",
+   "src/utils/generateWorldBook.js:276"
+  ],
+  "held": ""
+ },
+ {
+  "n": 791,
+  "id": "U05-r044",
+  "type": "word",
+  "kind": "prose",
+  "page": "The Library",
+  "where": "beside the count of saves, for a Wanderer, once the Realm opens",
+  "old": "Unlock the simulation: advance time, run campaigns, create your own gods.",
+  "new": null,
+  "why": "A working page does not sell. \u201cUpgrade\u201d stands beside it, and the Pricing page says what a plan holds.",
+  "files": [
+   "src/components/settlements/SaveQuotaMeter.jsx:36"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 792,
+  "id": "U05-r045",
+  "type": "word",
+  "kind": "prose",
+  "page": "The Library",
+  "where": "after \u201cUnlimited saved settlements\u201d, once the Realm opens",
+  "old": "Unlimited saved settlements \u00b7 the living world is unlocked.",
+  "new": "Unlimited saved settlements",
+  "why": "It tells a person who has paid that they have paid; nothing on this page follows from it.",
+  "files": [
+   "src/components/settlements/SaveQuotaMeter.jsx:100"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 793,
+  "id": "U05-c004",
+  "type": "consistency",
+  "kind": "error",
+  "page": "The Library",
+  "where": "Select (opens at launch): under the bar, when that file could not be made",
+  "old": "That export could not be created. Try again.",
+  "new": "The file was not made. Try again.",
+  "why": "Every other file that fails \u201cwas not made\u201d. One thing is said in one way.",
+  "files": [
+   "src/hooks/useLibraryBulkSelect.js:125"
+  ],
+  "held": ""
+ },
+ {
+  "n": 794,
+  "id": "U05-c007",
+  "type": "word",
+  "kind": "prose",
+  "page": "The Library",
+  "where": "a campaign (opens at launch): Books and export, under \u201cCampaign PDF\u201d",
+  "old": "a printable dossier",
+  "new": "a short overview, for the DM",
+  "why": "All three books can be printed, and a dossier is the pages of one settlement. This one holds a list of the settlements, a card for each, and their ties.",
+  "files": [
+   "src/components/settlements/CampaignFolder.jsx:315"
+  ],
+  "held": ""
+ },
+ {
+  "n": 795,
+  "id": "U05-c010",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "The Library",
+  "where": "the line under a settlement\u2019s name while a crisis stands, every crisis in the same way; it is also set upright, at the size of the date under it (today it slants, at 12 px)",
+  "old": "Under Siege",
+  "new": "Under siege",
+  "why": "The rest of the site writes the name of a crisis with one capital, and this is the only slanted line in the list.",
+  "files": [
+   "src/components/settlements/SettlementCard.jsx:279",
+   "src/components/settlements/SettlementCard.jsx:414"
+  ],
+  "held": ""
+ },
+ {
+  "n": 796,
+  "id": "U05-c013",
+  "type": "consistency",
+  "kind": "wait",
+  "page": "The Library",
+  "where": "(opens at launch): while a frozen settlement\u2019s PDF, the campaign\u2019s PDF or one of its two books is made",
+  "old": "Exporting\u2026 / Binding\u2026",
+  "new": "Making the PDF\u2026 / Making the book\u2026",
+  "why": "A settlement\u2019s own page says \u201cMaking the PDF\u2026\u201d for the same wait, and the error after it says that the PDF was not made.",
+  "files": [
+   "src/components/settlements/SettlementCard.jsx:607",
+   "src/components/settlements/CampaignFolder.jsx:289",
+   "src/components/settlements/CampaignFolder.jsx:298",
+   "src/components/settlements/CampaignFolder.jsx:314"
+  ],
+  "held": ""
+ },
+ {
+  "n": 797,
+  "id": "U05-c002",
+  "type": "order",
+  "kind": "action",
+  "page": "The Library",
+  "where": "the bar above the list, desk and phone, until the Realm opens (where a settlement is canon, the choices of Status stand in the bar itself on a phone too)",
+  "old": "Filters",
+  "new": null,
+  "why": "Without \u201cPending edits\u201d and \u201cHas neighbours\u201d, and with \u201cAt war\u201d and \u201cHas deity\u201d waiting for the Realm, one filter is left behind this press, and the sort \u201cNeeds attention\u201d already does the same.",
+  "files": [
+   "src/components/library/LibraryToolbar.jsx:396",
+   "src/components/library/LibraryToolbar.jsx:527"
+  ],
+  "held": ""
+ },
+ {
+  "n": 798,
+  "id": "U05-c012",
+  "type": "order",
+  "kind": "error",
+  "page": "The Library",
+  "where": "where an error stands after a settlement could not be deleted, reactivated or saved",
+  "old": "Each stands in a red box at the head of the page, at 12 px, however far down the press was.",
+  "new": "Each stands under the settlement it speaks of, a plain red line at 14 px with no box. Only a Library that did not load says so at the head of the page.",
+  "why": "In a long Library the head of the page is out of sight, so the person presses and sees nothing happen.",
+  "files": [
+   "src/components/SettlementsPanel.jsx:783",
+   "src/components/SettlementsPanel.jsx:791",
+   "src/components/SettlementsPanel.jsx:792"
+  ],
+  "held": ""
+ },
+ {
+  "n": 799,
+  "id": "U05-c019",
+  "type": "order",
+  "kind": "action",
+  "page": "The Library",
+  "where": "the box above the list, when fewer than five settlements are saved, desk and phone; it comes with the fifth, as the sort and \u201cSelect\u201d already do",
+  "old": "Search this Library: ${Zoquiucan}",
+  "new": null,
+  "why": "With one to four settlements every name stands in sight under the box, and a Wanderer never has more than three. There is nothing to look for.",
+  "files": [
+   "src/components/SettlementsPanel.jsx:825",
+   "src/components/library/LibraryToolbar.jsx:295",
+   "src/components/library/LibraryToolbar.jsx:314"
+  ],
+  "held": ""
+ },
+ {
+  "n": 800,
+  "id": "U05-r057",
+  "type": "look",
+  "kind": "look",
+  "page": "The Library",
+  "where": "the list under a settlement\u2019s \u201cActions\u201d",
+  "old": "A hairline stands at the top of the list with nothing above it.",
+  "new": "No line before the first choice; a line only between two groups.",
+  "why": "The line parts \u201cCanonize\u201d from the campaigns, and \u201cCanonize\u201d is no longer shown.",
+  "files": [
+   "src/components/settlements/SettlementCard.jsx:666"
+  ],
+  "held": ""
+ },
+ {
+  "n": 801,
+  "id": "U05-r058",
+  "type": "look",
+  "kind": "look",
+  "page": "The Library",
+  "where": "before a settlement is deleted, or its destruction recorded",
+  "old": "On a desk the question is 12 px and the line under it, \u201cThis cannot be undone.\u201d, 11 px, smaller than anything else on the page.",
+  "new": "Both at 14 px, as the second line is on a phone.",
+  "why": "What is lost for good is the smallest print on the page.",
+  "files": [
+   "src/components/DeleteConfirmation.jsx:28",
+   "src/components/DeleteConfirmation.jsx:31",
+   "src/components/settlements/DestroySettlementControl.jsx:103",
+   "src/components/settlements/DestroySettlementControl.jsx:106"
+  ],
+  "held": ""
+ },
+ {
+  "n": 802,
+  "id": "U05-r059",
+  "type": "look",
+  "kind": "look",
+  "page": "The Library",
+  "where": "inside an empty campaign, and the count on its line",
+  "old": "\u201cNo settlements in this campaign. \u2026\u201d in 12 px slanted pale letters, set in the middle; \u201c0 settlements\u201d in the same pale ink (contrast 3.4).",
+  "new": "The sentence upright at 14 px in the body ink, at the left where the names of settlements stand; the count in an ink of 4.5 or more.",
+  "why": "The one sentence that tells a person what to do next is the faintest on the page.",
+  "files": [
+   "src/components/settlements/CampaignFolder.jsx:404",
+   "src/components/settlements/CampaignFolder.jsx:255"
+  ],
+  "held": ""
+ },
+ {
+  "n": 803,
+  "id": "U05-r060",
+  "type": "look",
+  "kind": "look",
+  "page": "The Library",
+  "where": "under the name of a frozen settlement, and on a frozen campaign\u2019s line",
+  "old": "The line that says when it will be deleted, and the line that says why it cannot be reactivated, are the small print of the row (12 px on a desk). On a campaign the same line is 12 px in a pale ink, and the whole row is faded to 72{percent sign}.",
+  "new": "All of them at 14 px in the body ink, the date in bold; the campaign\u2019s row is not faded.",
+  "why": "These are the only places that tell a person that their work will be deleted.",
+  "files": [
+   "src/components/settlements/SettlementCard.jsx:426",
+   "src/components/settlements/SettlementCard.jsx:440",
+   "src/components/settlements/CampaignFolder.jsx:213",
+   "src/components/settlements/CampaignFolder.jsx:217"
+  ],
+  "held": ""
+ },
+ {
+  "n": 804,
+  "id": "U05-r061",
+  "type": "look",
+  "kind": "look",
+  "page": "The Library",
+  "where": "the empty Library, and a search that finds nothing, desk and phone",
+  "old": "\u201cNo saved settlements\u201d, the sentence under it and \u201cSAMPLES\u201d are set in the middle, and so are \u201cNo settlements match\u201d and its line, which is 12 px; the title, the count of saves and every sample stand at the left.",
+  "new": "All of them at the left edge, and that line at 14 px.",
+  "why": "Everything else on the page starts at one edge; these float away from it.",
+  "files": [
+   "src/components/settlements/SampleDashboard.jsx:24",
+   "src/components/settlements/SampleDashboard.jsx:33",
+   "src/components/settlements/SampleDashboard.jsx:41",
+   "src/components/SettlementsPanel.jsx:890",
+   "src/components/SettlementsPanel.jsx:891",
+   "src/components/SettlementsPanel.jsx:892"
+  ],
+  "held": ""
+ },
+ {
+  "n": 805,
+  "id": "U05-r062",
+  "type": "look",
+  "kind": "look",
+  "page": "The Library",
+  "where": "the small capitals",
+  "old": "\u201cSEARCH\u201d and \u201cSAMPLES\u201d are brown; \u201cSETTLEMENT\u201d, \u201cSIZE\u201d, \u201cSTATUS\u201d, \u201cHEALTH\u201d and \u201cUNASSIGNED (1)\u201d nearly black.",
+  "new": "One ink for all of them.",
+  "why": "Labels of one kind on one page are drawn in two colours.",
+  "files": [
+   "src/components/settlements/UnassignedLedger.jsx:9",
+   "src/components/settlements/UnassignedLedger.jsx:34",
+   "src/components/settlements/SampleDashboard.jsx:41",
+   "src/components/library/LibraryToolbar.jsx:201"
+  ],
+  "held": ""
+ },
+ {
+  "n": 806,
+  "id": "U05-r063",
+  "type": "look",
+  "kind": "look",
+  "page": "The Library",
+  "where": "the heading \u201cUnassigned (1)\u201d",
+  "old": "It stands about 22 px above the heads of the table, in the same small capitals, and 10 px to the left of them, so it reads as one more head.",
+  "new": "More room under it, and the same left edge as the names below.",
+  "why": "A heading should be told from the row it heads.",
+  "files": [
+   "src/components/settlements/UnassignedLedger.jsx:34"
+  ],
+  "held": ""
+ },
+ {
+  "n": 807,
+  "id": "U05-r064",
+  "type": "look",
+  "kind": "look",
+  "page": "The Library",
+  "where": "the acts on a campaign\u2019s line and on a settlement\u2019s line",
+  "old": "\u201cRename\u201d, \u201cDelete\u201d and \u201cCollapse\u201d are underlined at 13 px on a campaign; \u201cActions\u201d and \u201cDelete\u201d have no underline and are 14 px bold on a settlement.",
+  "new": "One form for both lines.",
+  "why": "The same Delete is drawn in two ways an inch apart.",
+  "files": [
+   "src/components/settlements/CampaignFolder.jsx:328",
+   "src/components/settlements/CampaignFolder.jsx:329",
+   "src/components/settlements/CampaignFolder.jsx:335",
+   "src/components/settlements/SettlementCard.jsx:634",
+   "src/components/settlements/SettlementCard.jsx:321"
+  ],
+  "held": ""
+ },
+ {
+  "n": 808,
+  "id": "U05-r065",
+  "type": "look",
+  "kind": "look",
+  "page": "The Library",
+  "where": "the bar above the list, once something in it is pressed",
+  "old": "\u201cIn crisis\u201d and \u201cAt war\u201d turn red when they are on; every other filter, \u201cFilters\u201d and \u201cSelect\u201d turn gold.",
+  "new": "All of them in the black of a chosen thing, as the Forge\u2019s choices wear it.",
+  "why": "On this page red means Delete, and gold is a page\u2019s main act; a filter that is on is neither.",
+  "files": [
+   "src/components/library/LibraryToolbar.jsx:267",
+   "src/components/library/LibraryToolbar.jsx:269",
+   "src/components/library/LibraryToolbar.jsx:271",
+   "src/components/library/LibraryToolbar.jsx:272",
+   "src/components/library/LibraryToolbar.jsx:273",
+   "src/components/library/LibraryToolbar.jsx:391",
+   "src/components/library/LibraryToolbar.jsx:421",
+   "src/components/library/LibraryToolbar.jsx:522",
+   "src/components/library/LibraryToolbar.jsx:534"
+  ],
+  "held": ""
+ },
+ {
+  "n": 809,
+  "id": "U05-c005",
+  "type": "look",
+  "kind": "look",
+  "page": "The Library",
+  "where": "the list under \u201cActions\u201d in a campaign, and beside a campaign\u2019s name while it is changed",
+  "old": "\u201cRemove from campaign\u201d and \u201cCancel\u201d are printed in red.",
+  "new": "Both in the ordinary ink.",
+  "why": "On this page red means that something is deleted for good. Taking a settlement out of a campaign deletes nothing, and neither does Cancel.",
+  "files": [
+   "src/components/settlements/SettlementCard.jsx:699",
+   "src/components/settlements/CampaignFolder.jsx:250"
+  ],
+  "held": ""
+ },
+ {
+  "n": 810,
+  "id": "U05-c020",
+  "type": "look",
+  "kind": "look",
+  "page": "The Library",
+  "where": "the bar that shows how many saves are used, for a Wanderer, on a desk",
+  "old": "It stands at the far right of the page, about 475 px from \u201cRoom for 2 more saved settlements on Wanderer.\u201d",
+  "new": "Right after that sentence, as it stands right under it on a phone.",
+  "why": "Nothing beside the bar says what it measures.",
+  "files": [
+   "src/components/settlements/SaveQuotaMeter.jsx:84",
+   "src/components/settlements/SaveQuotaMeter.jsx:116"
+  ],
+  "held": ""
+ },
+ {
+  "n": 811,
+  "id": "U06-r006",
+  "type": "fault",
+  "kind": "error",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: in the result, when the file holds custom content, which is still closed; it stands alone, without \u201cFull custom-content archive:\u201d before it",
+  "old": "Custom content in this export was not imported: that feature is under development. No dependent settlements or campaigns were imported. / (among what was left out) Custom content in this export was not imported: that feature is under development.",
+  "new": "Custom content was left out: it is under development.",
+  "why": "Today such a file is refused whole, its settlements and campaigns too, and \u201cno dependent settlements\u201d says that only some were left out. Once they come in (being built), one line says what did not.",
+  "files": [
+   "src/store/accountImportBody.js:79",
+   "src/store/accountImportBody.js:229",
+   "src/store/accountImportBody.js:251",
+   "src/store/accountImportBody.js:308"
+  ],
+  "held": ""
+ },
+ {
+  "n": 812,
+  "id": "U06-r008",
+  "type": "fault",
+  "kind": "error",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: when the file\u2019s custom content could not be written to the account",
+  "old": "The account-content import namespace is missing. / The custom-content archive service is unavailable. No dependent settlements or campaigns were imported. / The custom-content archive command was not confirmed. No dependent settlements or campaigns were imported. / The custom-content archive could not be imported. No dependent settlements or campaigns were imported.",
+  "new": "This file\u2019s custom content could not be imported, so nothing was. Try again.",
+  "why": "The reader gets the program\u2019s own words, and sometimes only a code. A lost connection ends here too, so trying again is worth it, and nothing comes in twice.",
+  "files": [
+   "src/lib/accountContentPortability.js:141",
+   "src/lib/accountContentPortability.js:301",
+   "src/store/accountImportBody.js:208",
+   "src/store/accountImportBody.js:238",
+   "src/store/accountImportBody.js:391",
+   "src/store/accountImportBody.js:396",
+   "src/store/accountImportBody.js:407",
+   "src/store/accountImportBody.js:412"
+  ],
+  "held": ""
+ },
+ {
+  "n": 813,
+  "id": "U06-r017",
+  "type": "fault",
+  "kind": "error",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: when the import stopped while saving the settlements",
+  "old": "Not authenticated / Import failed while saving. / ${\u2026} ${3} partially imported settlements may remain in this account.",
+  "new": "The import stopped before it finished, so nothing was imported. Try again. / The import stopped before it finished. ${3} of its settlements may still be in your Library. Delete them before you import it again.",
+  "why": "The first half is the program\u2019s own error, such as \u201cNot authenticated\u201d. When some settlements stay behind, importing the file again puts them in twice unless they are deleted first.",
+  "files": [
+   "src/store/accountImportBody.js:683",
+   "src/store/accountImportBody.js:689"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 814,
+  "id": "U06-r019",
+  "type": "fault",
+  "kind": "error",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: when the account changed while the campaigns were being imported",
+  "old": "Your account changed while the import was running. Sign back in and try again.",
+  "new": "Your account changed while the import was running. ${3} imported settlements remain in the previous account; sign back into that account to review or delete them.",
+  "why": "The file\u2019s settlements are already in the account by now. Importing the file again, as the line asks, would put every one of them in twice. The rest of the import already uses the right sentence.",
+  "files": [
+   "src/store/accountImportBody.js:805"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 815,
+  "id": "U06-r020",
+  "type": "fault",
+  "kind": "note",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: among what was left out, by a campaign\u2019s name",
+  "old": "campaign_insert_unconfirmed / Its save to your account was not confirmed.",
+  "new": "It may not have been saved. Look for it in your Library.",
+  "why": "When the save is unclear the reader is given a code, or the program\u2019s own error, instead of a sentence.",
+  "files": [
+   "src/store/accountImportBody.js:891"
+  ],
+  "held": ""
+ },
+ {
+  "n": 816,
+  "id": "U06-c001",
+  "type": "added",
+  "kind": "prose",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: among what was left out, by the name of an imported campaign, where the file holds its map or events",
+  "old": "(nothing is said)",
+  "new": "Only its name and its settlements were imported. Its map and its events were left out.",
+  "why": "The file holds the whole campaign, and the import says that the campaign came in. A person who then deletes the old account finds the map and the events gone.",
+  "files": [
+   "src/store/accountImportBody.js:791",
+   "src/store/accountImportBody.js:868",
+   "src/store/campaignImportedCreation.js:48",
+   "src/components/account/AccountDataPrivacySection.jsx:553"
+  ],
+  "held": ""
+ },
+ {
+  "n": 817,
+  "id": "U05-r056",
+  "type": "word",
+  "kind": "heading",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: over the list of what could not be taken from a file",
+  "old": "${1} notices",
+  "new": "What was left out (${1})",
+  "why": "\u201c1 notices\u201d is wrong, and \u201cnotices\u201d does not say that each line under it names something the import dropped or changed.",
+  "files": [
+   "src/components/account/AccountDataPrivacySection.jsx:531"
+  ],
+  "held": ""
+ },
+ {
+  "n": 818,
+  "id": "U06-r007",
+  "type": "word",
+  "kind": "refusal",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: in the result, when the file holds custom content and the plan does not (once custom content opens); it stands alone, without \u201cFull custom-content archive:\u201d before it",
+  "old": "Custom-content import needs premium. No dependent settlements or campaigns were imported. / (among what was left out) Custom-content import needs premium.",
+  "new": "Custom content was left out: it comes with Cartographer.",
+  "why": "No plan is called premium. And the file\u2019s settlements should come in all the same, as they will while custom content is closed: today the whole file is refused for the one part.",
+  "files": [
+   "src/store/accountImportBody.js:233",
+   "src/store/accountImportBody.js:308"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 819,
+  "id": "U06-r009",
+  "type": "word",
+  "kind": "error",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: when the custom content came in, but nothing else did",
+  "old": "The custom-content archive identity receipt is invalid. The custom-content archive was restored, but no dependent settlements or campaigns were imported.",
+  "new": "The file\u2019s custom content was imported, but its settlements and campaigns were not. Import the file again.",
+  "why": "The first half is a note for the builders. The second leaves the reader with nothing to do; importing the file again is safe, because custom content already here is matched, not doubled.",
+  "files": [
+   "src/lib/accountContentPortability.js:322",
+   "src/lib/accountContentPortability.js:413",
+   "src/store/accountImportBody.js:381"
+  ],
+  "held": ""
+ },
+ {
+  "n": 820,
+  "id": "U06-r010",
+  "type": "word",
+  "kind": "note",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: among what was left out, by a settlement\u2019s name",
+  "old": "The archive receipt did not map every settlement content identity. Its source provenance was removed. / The archive receipt did not map every living-content roster identity. Its living-content roster was removed. / The archive receipt did not map the source provenance held by ${2} of its saved snapshots. That provenance was removed from them, so reverting to one cannot restore a foreign receipt. / The archive receipt did not map the living-content roster held by ${2} of its saved snapshots. That roster was removed from them, so reverting to one cannot restore a foreign roster.",
+  "new": "The record of which custom content appears in it was left out. / The record of which custom content appears in its earlier versions was left out.",
+  "why": "Up to four notes for one settlement, in words only a builder can read. Two say it, one for the settlement and one for its earlier versions; the settlement itself comes in whole.",
+  "files": [
+   "src/lib/accountSettlementContentPortability.js:153",
+   "src/lib/accountSettlementContentPortability.js:203",
+   "src/lib/accountSettlementContentPortability.js:284",
+   "src/lib/accountSettlementContentPortability.js:340",
+   "src/store/accountImportBody.js:470",
+   "src/store/accountImportBody.js:507",
+   "src/store/accountImportBody.js:569",
+   "src/store/accountImportBody.js:577"
+  ],
+  "held": ""
+ },
+ {
+  "n": 821,
+  "id": "U06-r011",
+  "type": "word",
+  "kind": "note",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: among what was left out, by a campaign\u2019s name",
+  "old": "Its saved content environment could not be remapped: ${\u2026}. The imported campaign uses the current account environment. / Its content rollback history could not be remapped: ${\u2026}. The history was not imported. / ${\u2026} Its immutable content remains embedded in the campaign.",
+  "new": "Its own set of custom content could not be kept, so it uses your account\u2019s. / Its earlier sets of custom content could not be kept. / It keeps its own copy of the custom content it used.",
+  "why": "Each note opens with the program\u2019s own error and goes on in words no reader has met. The new ones say what the campaign now uses.",
+  "files": [
+   "src/lib/accountContentPortability.js:259",
+   "src/store/accountImportBody.js:838",
+   "src/store/accountImportBody.js:849",
+   "src/store/accountImportBody.js:857"
+  ],
+  "held": ""
+ },
+ {
+  "n": 822,
+  "id": "U06-r012",
+  "type": "word",
+  "kind": "note",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: among what was left out, by a settlement\u2019s name; the six notes in their order",
+  "old": "Its saved AI prose was not in a readable shape and was not restored. / Its saved event history was not in a readable shape and was not restored. / Its saved version history was not in a readable shape and was not restored. / Its saved campaign state was not in a readable shape; the settlement was restored as a draft. / Its saved campaign phase was not readable; the settlement was restored as a draft. / Its restored campaign data did not pass the save validator; the settlement was restored as a draft.",
+  "new": "Its AI narration could not be read, so it was left out. / Its events could not be read, so they were left out. / Its earlier versions could not be read, so they were left out. / Its campaign history could not be read, so it was left out. / (the fifth goes) / Its narration, events, and earlier versions could not be read, so they were left out.",
+  "why": "\u201cReadable shape\u201d and \u201csave validator\u201d are the program\u2019s words. \u201cDraft\u201d is the site\u2019s word for a settlement that is not saved, and this one is saved. When only its phase cannot be read, nothing else is lost, so that note goes. The last names one thing lost where three were.",
+  "files": [
+   "src/lib/accountImport.js:344",
+   "src/lib/accountImport.js:355",
+   "src/lib/accountImport.js:365",
+   "src/lib/accountImport.js:378",
+   "src/lib/accountImport.js:398",
+   "src/lib/accountImport.js:411"
+  ],
+  "held": ""
+ },
+ {
+  "n": 823,
+  "id": "U06-r015",
+  "type": "word",
+  "kind": "error",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: when the account changed before the import began",
+  "old": "Your account changed before the import could start.",
+  "new": "Your account changed before the import could start. Import the file again.",
+  "why": "It says what happened but not what to do.",
+  "files": [
+   "src/store/accountImportBody.js:171"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 824,
+  "id": "U06-r016",
+  "type": "word",
+  "kind": "note",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: among what was left out, by a settlement\u2019s name",
+  "old": "Over your library limit.",
+  "new": "The Library was full, so it was left out.",
+  "why": "The line reads as if the settlement had a limit. It says what happened to this settlement, in the words the Library itself uses when it is full.",
+  "files": [
+   "src/store/accountImportBody.js:615"
+  ],
+  "held": ""
+ },
+ {
+  "n": 825,
+  "id": "U06-r018",
+  "type": "word",
+  "kind": "note",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: among what was left out, by the name of a pack of custom content (once custom content opens)",
+  "old": "The custom-content command service is unavailable. / The custom-content command was not confirmed.",
+  "new": "It could not be imported.",
+  "why": "Both are about the program, and the second is replaced by a code whenever the program has one. The settlements in the file are already in, so \u201ctry again\u201d would be wrong here.",
+  "files": [
+   "src/store/accountImportBody.js:718",
+   "src/store/accountImportBody.js:779"
+  ],
+  "held": ""
+ },
+ {
+  "n": 826,
+  "id": "U06-r021",
+  "type": "consistency",
+  "kind": "refusal",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: among what was left out, by a campaign\u2019s name",
+  "old": "Importing campaigns needs Cartographer.",
+  "new": "Campaigns come with Cartographer.",
+  "why": "The site already says this one way, wherever a campaign needs the plan.",
+  "files": [
+   "src/store/accountImportBody.js:797"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 827,
+  "id": "U06-r022",
+  "type": "word",
+  "kind": "note",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: among what was left out, by the name of a pack of custom content (once custom content opens)",
+  "old": "The custom-content pack is invalid. / ${2} invalid entries need review; no custom content was imported.",
+  "new": "It could not be read, so it was left out. / ${2} of its items cannot be used here, so none of it was imported.",
+  "why": "The reader cannot review these entries from here, so the line should only say what happened. The first also stands in for the program\u2019s own error about the pack.",
+  "files": [
+   "src/store/accountImportBody.js:262",
+   "src/store/accountImportBody.js:290"
+  ],
+  "held": ""
+ },
+ {
+  "n": 828,
+  "id": "U06-c002",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Importing a file (Account)",
+  "where": "Account, Import data: the press under any error; it opens the choice of a file at once, as the first step\u2019s does",
+  "old": "Try another file",
+  "new": "Choose export file",
+  "why": "Several errors ask for the same file again, not another one; and the press only leads back to this other press.",
+  "files": [
+   "src/components/account/AccountDataPrivacySection.jsx:564"
+  ],
+  "held": ""
+ },
+ {
+  "n": 829,
+  "id": "U05-r055",
+  "type": "fault",
+  "kind": "error",
+  "page": "A settlement\u2019s page and the print",
+  "where": "A settlement\u2019s page, the export: when \u201cSave this settlement first\u201d does not save",
+  "old": "Not authenticated / Settlement persistence belongs to a different authenticated account.",
+  "new": "This settlement was not saved. Try again.",
+  "why": "The site has this sentence ready, but prints the program\u2019s own words in its place whenever the save fails, a lost sign-in or a dead connection included.",
+  "files": [
+   "src/components/BuyThisDossier.jsx:209",
+   "src/lib/saves.js:922",
+   "src/lib/saves.js:897"
+  ],
+  "held": ""
+ },
+ {
+  "n": 830,
+  "id": "U05-r043",
+  "type": "word",
+  "kind": "prose",
+  "page": "A settlement\u2019s page and the print",
+  "where": "The printed dossier: under the name of a settlement it was forged beside (only settlements saved before that choice closed have one)",
+  "old": "Generated as ${neutral} of this settlement.",
+  "new": null,
+  "why": "\u201cGenerated as neutral of this settlement\u201d is not a sentence, and the tie it means is printed beside the name already.",
+  "files": [
+   "src/lib/saves.js:502"
+  ],
+  "held": ""
+ },
+ {
+  "n": 831,
+  "id": "U05-r016",
+  "type": "fault",
+  "kind": "action",
+  "page": "The Compendium, your own content",
+  "where": "The Compendium, Custom content: the question before one of your own items is archived; its press is an ordinary one, not red, since nothing is deleted",
+  "old": "Delete \u201c${\u2026}\u201d? / Archive this definition so it cannot enter future generations. Existing settlement snapshots and pinned campaign versions remain intact. / Yes, delete permanently / Cancel",
+  "new": "Archive \u201c${\u2026}\u201d? / New settlements will not draw on it. Settlements that hold it keep it, and you can restore it. / Archive / Keep",
+  "why": "The press says the item is deleted for good, but it goes to the archive and can be restored. The question now names the act that happens, in plain words.",
+  "files": [
+   "src/components/DeleteConfirmation.jsx:21",
+   "src/components/DeleteConfirmation.jsx:28",
+   "src/components/compendium/CustomContent.jsx:639"
+  ],
+  "held": ""
+ },
+ {
+  "n": 832,
+  "id": "U06-r023",
+  "type": "word",
+  "kind": "error",
+  "page": "The Compendium, your own content",
+  "where": "The Compendium, Content packs (once custom content opens): when the chosen file cannot be read as a pack",
+  "old": "Not valid JSON. / Not a content pack. / Unrecognized file. Not a SettlementForge content pack. / Unsupported content-pack format version \"${\u2026}\". / ${\u2026} is missing required fields: ${\u2026}. / Pack manifest hash does not match its contents. / Invalid content pack.",
+  "new": "That file is not a content pack, or it is damaged. Choose another file.",
+  "why": "Some forty sentences, each naming a field of the file and none saying what to do. The reader can only choose another file, so one sentence serves for all of them.",
+  "files": [
+   "src/lib/contentPacks.js:119",
+   "src/lib/contentPacks.js:577",
+   "src/lib/contentPacks.js:707",
+   "src/lib/contentPacks.js:730",
+   "src/components/compendium/ContentPackBar.jsx:82"
+  ],
+  "held": ""
+ },
+ {
+  "n": 833,
+  "id": "U06-r024",
+  "type": "word",
+  "kind": "error",
+  "page": "The Compendium, your own content",
+  "where": "The Compendium, Content packs (once custom content opens): when a pack breaks one of the limits",
+  "old": "Pack exceeds the 2 MiB import limit. / Pack exceeds the ${1000}-item import limit. / Pack dependencies are not supported until dependency resolution is implemented.",
+  "new": "That file is over 2 MB, the most a content pack may be. / That pack holds more than 1,000 items, the most one pack may hold. / That pack needs another pack, so it cannot be imported.",
+  "why": "These the reader can act on, by choosing a smaller pack, so each says its own reason in plain words.",
+  "files": [
+   "src/lib/contentPacks.js:252",
+   "src/lib/contentPacks.js:565",
+   "src/lib/contentPacks.js:678"
+  ],
+  "held": ""
+ },
+ {
+  "n": 834,
+  "id": "U06-r031",
+  "type": "word",
+  "kind": "name",
+  "page": "The Compendium, your own content",
+  "where": "The Compendium, Content packs (once custom content opens): the name given to an older pack that has none",
+  "old": "Legacy custom content pack",
+  "new": "Older custom content pack",
+  "why": "\u201cLegacy\u201d is a builder\u2019s word. The name stays with the pack in the Library of whoever imports it.",
+  "files": [
+   "src/lib/contentPacks.js:507"
+  ],
+  "held": ""
+ },
+ {
+  "n": 835,
+  "id": "U05-r023",
+  "type": "fault",
+  "kind": "label",
+  "page": "Waiting for the Realm",
+  "where": "The Library (opens with the Realm): the small marks under a settlement\u2019s name",
+  "old": "${1} changes queued / ${2} applied / ${1} resolved",
+  "new": "${1} change waiting / ${2} changes applied / ${1} change resolved",
+  "why": "One change reads \u201c1 changes\u201d, and \u201c2 applied\u201d standing alone does not say what was applied. \u201cWaiting\u201d is the word the campaign\u2019s own list will use for the same state.",
+  "files": [
+   "src/components/settlements/SettlementCard.jsx:488",
+   "src/components/settlements/SettlementCard.jsx:493",
+   "src/components/settlements/SettlementCard.jsx:498"
+  ],
+  "held": ""
+ },
+ {
+  "n": 836,
+  "id": "U05-r024",
+  "type": "fault",
+  "kind": "hover note",
+  "page": "Waiting for the Realm",
+  "where": "The Library (opens with the Realm): an occupied settlement, on hovering",
+  "old": "Occupied by ${\u2026}",
+  "new": "Occupied by ${the settlement that holds it}",
+  "why": "The note prints the names of those besieging the settlement, not of the one that holds it, and once the siege is over it prints no name at all.",
+  "files": [
+   "src/components/settlements/LivingWorldSignalRow.jsx:94"
+  ],
+  "held": ""
+ },
+ {
+  "n": 837,
+  "id": "U05-r032",
+  "type": "fault",
+  "kind": "label",
+  "page": "Waiting for the Realm",
+  "where": "The Library (opens with the Realm): the strip over a campaign: its last part, and on hovering",
+  "old": "${2} settlements will change on the next Advance / Committed member changes whose regional effects apply on the next Advance.",
+  "new": "Changes in ${2} settlements reach the realm at the next advance",
+  "why": "Those settlements have changed already; what waits is the effect on the others. The line under the pointer said so only in the program\u2019s words, and goes.",
+  "files": [
+   "src/components/settlements/RealmStrip.jsx:191",
+   "src/components/settlements/RealmStrip.jsx:193"
+  ],
+  "held": ""
+ },
+ {
+  "n": 838,
+  "id": "U05-r037",
+  "type": "fault",
+  "kind": "note",
+  "page": "Waiting for the Realm",
+  "where": "The Library and the Realm (opens with the Realm): under \u201cRe-map geography\u201d, when settlements came after the mapping",
+  "old": "One settlement has been founded since this realm was mapped. Re-map to bring it into the canon. / ${Three} settlements have been founded since this realm was mapped. Re-map to bring them into the canon.",
+  "new": "One settlement has joined this realm since its geography was mapped. Re-map to include it. / ${Three} settlements have joined this realm since its geography was mapped. Re-map to include them.",
+  "why": "The settlement may have been imported or moved here, not founded; and \u201cthe canon\u201d means something else everywhere else on the site.",
+  "files": [
+   "src/domain/spatial/canonMembership.js:121",
+   "src/domain/spatial/canonMembership.js:122"
+  ],
+  "held": ""
+ },
+ {
+  "n": 839,
+  "id": "U05-r051",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Add settlements from an export file (opens with the Realm): the list under \u201c${3} items not added\u201d, below the settlements",
+  "old": "Not added: its AI narration. / Not added: its earlier versions. / Not added: the campaign's map.",
+  "new": "The campaign\u2019s map. / ${Ashford}, which could not be read.",
+  "why": "The list prints the notes of every settlement a second time, without its name, so \u201cits\u201d belongs to nobody. Those already stand by each settlement above; here belong only the campaign\u2019s own things, and a settlement that could not be read, by its name. The heading has already said \u201cnot added\u201d.",
+  "files": [
+   "src/components/settlements/StructuredCampaignReconciliation.jsx:463",
+   "src/components/settlements/StructuredCampaignReconciliation.jsx:473",
+   "src/lib/importReconciliationAdmission.js:695"
+  ],
+  "held": ""
+ },
+ {
+  "n": 840,
+  "id": "U06-r004",
+  "type": "fault",
+  "kind": "error",
+  "page": "Waiting for the Realm",
+  "where": "Account, Import data; the Library, Add settlements from an export file (opens with the Realm): when the export was made by a newer version of the site",
+  "old": "This file is from a newer version of SettlementForge. Update the app to import it.",
+  "new": "That file comes from a newer version of the site. Reload the page, then import it again.",
+  "why": "There is no app to update. The site updates itself, and an open page keeps the old one until it is reloaded.",
+  "files": [
+   "src/lib/accountImport.js:168"
+  ],
+  "held": ""
+ },
+ {
+  "n": 841,
+  "id": "U05-c008",
+  "type": "fault",
+  "kind": "error",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Import notes (opens with the Realm): after \u201cChoose a file\u201d",
+  "old": "(nothing is said: the words of the file take the place of what was typed, and a file that cannot be read does nothing at all)",
+  "new": "(the words of the file are added below what was typed) / That file could not be read. Choose another file.",
+  "why": "A person who has typed their notes and then chooses a file loses what they typed.",
+  "files": [
+   "src/components/settlements/CampaignImportPanel.jsx:183"
+  ],
+  "held": ""
+ },
+ {
+  "n": 842,
+  "id": "U05-c014",
+  "type": "fault",
+  "kind": "status",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Add settlements from an export file (opens with the Realm): after a file is chosen a second time, when no choice was made the first time",
+  "old": "${0} earlier choices restored from this device.",
+  "new": null,
+  "why": "It announces that nothing was brought back. The line stands only where there is at least one choice.",
+  "files": [
+   "src/components/settlements/StructuredCampaignReconciliation.jsx:162"
+  ],
+  "held": ""
+ },
+ {
+  "n": 843,
+  "id": "U05-c018",
+  "type": "fault",
+  "kind": "error",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Add settlements from an export file (opens with the Realm): when nothing in the file, or in the campaign chosen from it, can be read; \u201c0 of 0 settlements chosen.\u201d over it and \u201cPreview changes\u201d under it are then not drawn",
+  "old": "No settlements could be read from the file.",
+  "new": "No settlements could be read from the file. Go back and choose another.",
+  "why": "It is a dead end with a live gold press, and that press only opens an empty list of changes.",
+  "files": [
+   "src/components/settlements/StructuredCampaignReconciliation.jsx:461",
+   "src/components/settlements/StructuredCampaignReconciliation.jsx:442",
+   "src/components/settlements/StructuredCampaignReconciliation.jsx:480"
+  ],
+  "held": ""
+ },
+ {
+  "n": 844,
+  "id": "U05-r025",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Waiting for the Realm",
+  "where": "The Library (opens with the Realm): a besieged settlement, and on hovering",
+  "old": "Besieged \u00d7${3} / Besieged by a coalition: ${\u2026}",
+  "new": "Under siege by ${3} settlements / Under siege by ${Ashford, Penshaw}",
+  "why": "One attacker is \u201cUnder siege\u201d, several are \u201cBesieged \u00d73\u201d. One state has one name, the one the map prints, and a multiplication sign is not a word.",
+  "files": [
+   "src/components/settlements/LivingWorldSignalRow.jsx:103",
+   "src/components/settlements/LivingWorldSignalRow.jsx:106"
+  ],
+  "held": ""
+ },
+ {
+  "n": 845,
+  "id": "U05-r026",
+  "type": "consistency",
+  "kind": "hover note",
+  "page": "Waiting for the Realm",
+  "where": "The Library (opens with the Realm): the god\u2019s mark, on hovering",
+  "old": "Patron faith: ${\u2026}${\u2026}",
+  "new": "Patron deity: ${\u2026}${\u2026}",
+  "why": "Everywhere else, the filter \u201cHas deity\u201d on this very page included, this is the patron deity.",
+  "files": [
+   "src/components/settlements/LivingWorldSignalRow.jsx:120"
+  ],
+  "held": ""
+ },
+ {
+  "n": 846,
+  "id": "U05-r027",
+  "type": "word",
+  "kind": "label",
+  "page": "Waiting for the Realm",
+  "where": "The Library (opens with the Realm): the mark of a settlement tired of war, and on hovering",
+  "old": "${exhausted} / War-weariness: ${exhausted} (${{0 dot 42}})",
+  "new": "${Exhausted} / War weariness: ${Exhausted}",
+  "why": "The figure in brackets is the program\u2019s own scale and means nothing to a reader; the mark begins with a small letter beside others that begin with a capital.",
+  "files": [
+   "src/components/settlements/LivingWorldSignalRow.jsx:136",
+   "src/components/settlements/LivingWorldSignalRow.jsx:137"
+  ],
+  "held": ""
+ },
+ {
+  "n": 847,
+  "id": "U05-r028",
+  "type": "word",
+  "kind": "hover note",
+  "page": "Waiting for the Realm",
+  "where": "The Library (opens with the Realm): \u201cwon 2, lost 1\u201d, on hovering",
+  "old": "Realm contest record: ${2} wins, ${1} losses (net ${+1}). Counts sieges given up, defences held, towns conquered and markets taken from a rival supplier; not time at war or the dead.",
+  "new": "Victories and defeats. Sieges given up, defences held, towns conquered, and markets taken from a rival supplier.",
+  "why": "The mark already prints the two counts; \u201crealm contest record\u201d and \u201cnet +1\u201d are nobody\u2019s words. The same words as on the realm\u2019s own pages.",
+  "files": [
+   "src/components/settlements/LivingWorldSignalRow.jsx:147",
+   "src/domain/display/warStatus.js:38"
+  ],
+  "held": ""
+ },
+ {
+  "n": 848,
+  "id": "U05-r029",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Waiting for the Realm",
+  "where": "The Library (opens with the Realm): the strip over a campaign: the date in the realm",
+  "old": "${Spring} \u00b7 Year ${1} \u00b7 week ${8} of 52",
+  "new": "Week ${8} of ${spring}, year ${1}",
+  "why": "The date of a realm is written \u201cweek 8 of spring, year 1\u201d on its other pages; here a reader must count fifty-two weeks to know where in the year they stand.",
+  "files": [
+   "src/components/settlements/RealmStrip.jsx:32",
+   "src/components/settlements/RealmStrip.jsx:107",
+   "src/components/settlements/RealmStrip.jsx:157"
+  ],
+  "held": ""
+ },
+ {
+  "n": 849,
+  "id": "U05-r030",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Waiting for the Realm",
+  "where": "The Library (opens with the Realm): the strip over a campaign: the faith",
+  "old": "${Sol} \u00b7 ${major} / Dominant faith: ${Sol} (${major})",
+  "new": "Dominant faith: ${Sol}",
+  "why": "A god\u2019s name and the word \u201cmajor\u201d stand alone, and what they are is told only to someone who rests the pointer on them.",
+  "files": [
+   "src/components/settlements/RealmStrip.jsx:167"
+  ],
+  "held": ""
+ },
+ {
+  "n": 850,
+  "id": "U05-r031",
+  "type": "word",
+  "kind": "hover note",
+  "page": "Waiting for the Realm",
+  "where": "The Library (opens with the Realm): the strip over a campaign: \u201cNews this week\u201d, on hovering",
+  "old": "Wizard News recency",
+  "new": null,
+  "why": "It repeats the line under it in the program\u2019s own words.",
+  "files": [
+   "src/components/settlements/RealmStrip.jsx:174"
+  ],
+  "held": ""
+ },
+ {
+  "n": 851,
+  "id": "U05-r033",
+  "type": "consistency",
+  "kind": "control",
+  "page": "Waiting for the Realm",
+  "where": "The Library and the Realm (opens with the Realm): the three switches in a campaign",
+  "old": "Relationship drift / War layer / Faith spread",
+  "new": "Diplomacy / War / Faith spread",
+  "why": "The simulation rules name the same three switches Diplomacy, War and Faith spread. One switch, one name.",
+  "files": [
+   "src/components/settlements/LivingWorldGates.jsx:59",
+   "src/components/settlements/LivingWorldGates.jsx:65"
+  ],
+  "held": ""
+ },
+ {
+  "n": 852,
+  "id": "U05-r034",
+  "type": "consistency",
+  "kind": "control",
+  "page": "Waiting for the Realm",
+  "where": "The Library and the Realm (opens with the Realm): the \u201c?\u201d after those switches, and the panel it opens",
+  "old": "About the living-world controls / Ties between settlements evolve on their own. Off: each settlement still lives and changes internally, but the web between them holds until you act on it. / Armies march, sieges form, conquests change rulers. Off: no war fronts. / Faith crosses BETWEEN settlements: a dominant creed spreads along trade, alliance, and war ties into its neighbours. Off: each settlement still grows its own pantheon, but no creed reaches across the borders. / Map geography freezes this realm\u2019s territories, routes, and distances into canon the simulation reads. Re-map to refreeze after new placements.",
+  "new": null,
+  "why": "The other \u201c?\u201d marks and their notes have left the site; this one was missed. The simulation rules say what each switch does, beside the switch.",
+  "files": [
+   "src/components/settlements/LivingWorldGates.jsx:364",
+   "src/components/settlements/LivingWorldGates.jsx:318",
+   "src/components/settlements/LivingWorldGates.jsx:81"
+  ],
+  "held": ""
+ },
+ {
+  "n": 853,
+  "id": "U05-r035",
+  "type": "word",
+  "kind": "refusal",
+  "page": "Waiting for the Realm",
+  "where": "The Library and the Realm (opens with the Realm): under the War switch while it cannot be pressed",
+  "old": "Needs Relationship drift: wars start from the ties between settlements, and with Relationship drift off those ties never change.",
+  "new": "Needs Diplomacy: turn Diplomacy on first.",
+  "why": "The switch stands dim and only the \u201c?\u201d panel says why. The reason belongs under it, in the form the simulation rules use for War\u2019s own switches.",
+  "files": [
+   "src/components/settlements/LivingWorldGates.jsx:77",
+   "src/components/map/SimulationRulesAxes.jsx:122"
+  ],
+  "held": ""
+ },
+ {
+  "n": 854,
+  "id": "U05-r036",
+  "type": "word",
+  "kind": "note",
+  "page": "Waiting for the Realm",
+  "where": "The Library and the Realm (opens with the Realm): under \u201cRe-map geography\u201d, and that control read aloud",
+  "old": "Terrain tools were used. Geography may have changed since this realm was mapped. Re-map to refreeze. / Geography may have changed since spatial canon v${\u2026}. Re-map to refreeze / ${\u2026} Spatial canon v${\u2026} / Geography mapped, spatial canon v${\u2026}",
+  "new": "The map\u2019s terrain tools were used, so the land may have changed since its geography was mapped. Re-map to bring it up to date. / Re-map geography / Re-map geography / Geography mapped",
+  "why": "\u201cRefreeze\u201d and \u201cspatial canon v3\u201d are the program\u2019s words. A reader by ear should hear the words that are printed on the control.",
+  "files": [
+   "src/components/settlements/LivingWorldGates.jsx:89",
+   "src/components/settlements/LivingWorldGates.jsx:193",
+   "src/components/settlements/LivingWorldGates.jsx:195",
+   "src/components/settlements/LivingWorldGates.jsx:196"
+  ],
+  "held": ""
+ },
+ {
+  "n": 855,
+  "id": "U05-r038",
+  "type": "word",
+  "kind": "error",
+  "page": "Waiting for the Realm",
+  "where": "The Library and the Realm (opens with the Realm): when the geography could not be mapped",
+  "old": "Could not map geography.",
+  "new": "The geography was not mapped. Try again.",
+  "why": "It says what happened and leaves a person with nothing to do next.",
+  "files": [
+   "src/components/settlements/LivingWorldGates.jsx:166"
+  ],
+  "held": ""
+ },
+ {
+  "n": 856,
+  "id": "U05-r039",
+  "type": "word",
+  "kind": "refusal",
+  "page": "Waiting for the Realm",
+  "where": "The Library and the Realm (opens with the Realm): when the map in use was not generated",
+  "old": "Only generated maps can be mapped.",
+  "new": "Geography can be mapped on a generated map only.",
+  "why": "\u201cMaps can be mapped\u201d reads as a slip; what is mapped is the geography.",
+  "files": [
+   "src/components/settlements/LivingWorldGates.jsx:165"
+  ],
+  "held": ""
+ },
+ {
+  "n": 857,
+  "id": "U05-r040",
+  "type": "word",
+  "kind": "refusal",
+  "page": "Waiting for the Realm",
+  "where": "The Library and the Realm (opens with the Realm): when the plan does not hold it",
+  "old": "Cartographer feature locked",
+  "new": "This comes with Cartographer.",
+  "why": "A refusal names what opens it, in a sentence. \u201cComes with Cartographer\u201d is what the other pages say.",
+  "files": [
+   "src/components/settlements/LivingWorldGates.jsx:164"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 858,
+  "id": "U05-r041",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Waiting for the Realm",
+  "where": "The Library (opens with the Realm): the mark for how ready a settlement is to fight",
+  "old": "Aggressive / Pacifist",
+  "new": "Assertive / Pacific",
+  "why": "The printed dossier names the same measure Belligerent, Assertive, Even-handed, Cautious and Pacific. One measure, one set of words.",
+  "files": [
+   "src/components/settlements/livingWorldSignals.js:158",
+   "src/components/settlements/livingWorldSignals.js:159"
+  ],
+  "held": ""
+ },
+ {
+  "n": 859,
+  "id": "U05-r046",
+  "type": "word",
+  "kind": "control",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Import notes (opens with the Realm): the last part of the panel",
+  "old": "Export file / Add settlements",
+  "new": "Add settlements from an export file",
+  "why": "\u201cExport file\u201d over a press called \u201cAdd settlements\u201d reads as if the press exported something. One press says the whole act, in the words of the page it opens.",
+  "files": [
+   "src/components/settlements/CampaignImportPanel.jsx:255",
+   "src/components/settlements/CampaignImportPanel.jsx:263"
+  ],
+  "held": ""
+ },
+ {
+  "n": 860,
+  "id": "U05-r047",
+  "type": "word",
+  "kind": "note",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Import notes (opens with the Realm): beside an event the notes did not make plain, and beside one you add by hand; it goes once a choice is made (today it stays)",
+  "old": "Unsure: set it yourself",
+  "new": "Choose what happened.",
+  "why": "It does not say who is unsure or what to set, and it stands unchanged after the choice is made.",
+  "files": [
+   "src/components/settlements/CampaignImportPanel.jsx:91",
+   "src/lib/campaignImport.js:89"
+  ],
+  "held": ""
+ },
+ {
+  "n": 861,
+  "id": "U05-r048",
+  "type": "consistency",
+  "kind": "control",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Import notes (opens with the Realm): the choices under \u201cWhat happened\u201d and \u201cHow much\u201d, and the headline each event gets in the news",
+  "old": "Incident, Relief, Obligation, Exposure, Structure harmed, Structure mended, Supply lost, Supply regained / minor, moderate, major / ${Incident} at the table (${moderate}) / ${Incident} recorded from the table.",
+  "new": "A happening, A hardship eased, A burden taken on, A secret laid bare, A structure harmed, A structure mended, A supply lost, A supply regained / Slight, Marked, Grave / From your table: ${a happening} / Recorded from your table.",
+  "why": "A settlement\u2019s own table record names the same eight kinds and three sizes in plain words; here they are bare labels, and the news prints \u201cIncident at the table (moderate)\u201d.",
+  "files": [
+   "src/domain/tableEvents.js:82",
+   "src/domain/tableEvents.js:58",
+   "src/domain/tableEvents.js:350",
+   "src/domain/tableEvents.js:351",
+   "src/components/tableLedger/TableLedgerPanel.jsx:48"
+  ],
+  "held": ""
+ },
+ {
+  "n": 862,
+  "id": "U05-r049",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Import notes (opens with the Realm): the foot of each event",
+  "old": "${Incident} \u00b7 ${moderate}",
+  "new": null,
+  "why": "It repeats the two fields at the top of the same row.",
+  "files": [
+   "src/components/settlements/CampaignImportPanel.jsx:135"
+  ],
+  "held": ""
+ },
+ {
+  "n": 863,
+  "id": "U05-r050",
+  "type": "word",
+  "kind": "control",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Add settlements from an export file (opens with the Realm): after choosing a campaign in the file",
+  "old": "Compare",
+  "new": "Compare with your Library",
+  "why": "One bare word does not say what is compared with what.",
+  "files": [
+   "src/components/settlements/StructuredCampaignReconciliation.jsx:433"
+  ],
+  "held": ""
+ },
+ {
+  "n": 864,
+  "id": "U05-r052",
+  "type": "word",
+  "kind": "prose",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Add settlements from an export file (opens with the Realm): after the changes were applied",
+  "old": "Your choices and their results are kept on this device, but not the file's settlements. To open them again, choose the same file.",
+  "new": "Your choices and their results are kept on this device; the file\u2019s settlements are not. To see your choices again, choose the same file.",
+  "why": "\u201cOpen them again\u201d seems to mean the settlements, which are the one thing not kept.",
+  "files": [
+   "src/components/settlements/StructuredCampaignReconciliation.jsx:541"
+  ],
+  "held": ""
+ },
+ {
+  "n": 865,
+  "id": "U05-r053",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Add settlements from an export file (opens with the Realm): after the changes were applied",
+  "old": "On your account: ${3} applied, ${0} unconfirmed, ${3} recorded.",
+  "new": null,
+  "why": "The line above says how many changes were applied, and \u201cCheck ${1} unconfirmed change\u201d below says how many were not confirmed. \u201cRecorded\u201d is the program\u2019s own count.",
+  "files": [
+   "src/components/settlements/StructuredCampaignReconciliation.jsx:552"
+  ],
+  "held": ""
+ },
+ {
+  "n": 866,
+  "id": "U05-r054",
+  "type": "consistency",
+  "kind": "list",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Add settlements from an export file (opens with the Realm): Changes to apply",
+  "old": "New settlements ${2} / Saved settlements used ${1} / Added to this campaign ${3} / Removed from other campaigns ${0} / Settlements moved here ${0} / Already in this campaign ${0} / Skipped ${0} / Decided later ${0} / Links to other settlements not added ${0}",
+  "new": "New settlements ${2} / Saved settlements used ${1} / Added to this campaign ${3}",
+  "why": "Nine counts are always drawn and most read 0. Only the counts above 0 are changes to apply; the rest are not drawn.",
+  "files": [
+   "src/components/settlements/StructuredCampaignReconciliationParts.jsx:152"
+  ],
+  "held": ""
+ },
+ {
+  "n": 867,
+  "id": "U06-r001",
+  "type": "word",
+  "kind": "error",
+  "page": "Waiting for the Realm",
+  "where": "Account, Import data; the Library, Add settlements from an export file (opens with the Realm): when the chosen file is too large",
+  "old": "This file is too large to import safely. / That file is too large to import.",
+  "new": "That file is over 32 MB, the most that can be imported.",
+  "why": "Two sentences for one refusal, and neither says how large is too large.",
+  "files": [
+   "src/lib/accountImport.js:127",
+   "src/lib/importReconciliationAdmission.js:119",
+   "src/copy/en.js:1145"
+  ],
+  "held": ""
+ },
+ {
+  "n": 868,
+  "id": "U06-r002",
+  "type": "word",
+  "kind": "error",
+  "page": "Waiting for the Realm",
+  "where": "Account, Import data; the Library, Add settlements from an export file (opens with the Realm): when the chosen file is not one the site made",
+  "old": "This file is empty. / This file isn't valid JSON. Choose an export file downloaded from SettlementForge. / This file isn't a SettlementForge export. / This file is missing its version and may not be a SettlementForge export.",
+  "new": "That file is empty. Choose another file. / That file is not an export file. Choose another file.",
+  "why": "Three of the four sentences say one thing in the words of a file format. The site already has the plain sentence, and uses it when a file cannot be read at all.",
+  "files": [
+   "src/lib/accountImport.js:122",
+   "src/lib/accountImport.js:148",
+   "src/lib/accountImport.js:155",
+   "src/lib/accountImport.js:165"
+  ],
+  "held": ""
+ },
+ {
+  "n": 869,
+  "id": "U06-r003",
+  "type": "word",
+  "kind": "error",
+  "page": "Waiting for the Realm",
+  "where": "Account, Import data; the Library, Add settlements from an export file (opens with the Realm): when the file is an export, but damaged",
+  "old": "This file contains ambiguous duplicate fields and cannot be imported safely. / This file's contents are not in the expected shape. / That file could not be read. Try downloading a fresh export.",
+  "new": "That file could not be read. Download a fresh export and import it.",
+  "why": "The first two describe the inside of the file, and none says what to do about it. The third says it in other words than the copy of the site already does.",
+  "files": [
+   "src/lib/accountImport.js:142",
+   "src/lib/accountImport.js:180",
+   "src/lib/importReconciliationAdmission.js:178"
+  ],
+  "held": ""
+ },
+ {
+  "n": 870,
+  "id": "U06-r005",
+  "type": "word",
+  "kind": "error",
+  "page": "Waiting for the Realm",
+  "where": "Account, Import data; the Library, Add settlements from an export file (opens with the Realm): when the custom content inside the file cannot be used",
+  "old": "This file's custom content is not in the expected shape. / This file's custom-content archive is not in the expected shape. / This file carries two competing custom-content sources. / This older account-export version cannot carry a custom-content archive. / This account-export version requires the full custom-content archive format. / This file's custom-content archive is invalid: ${\u2026}",
+  "new": "This file\u2019s custom content is damaged or incomplete, so nothing was imported. Choose another file.",
+  "why": "Six sentences about formats and versions, one of them ending in the program\u2019s own error, for one thing that happened to the reader. None says that nothing was imported.",
+  "files": [
+   "src/lib/accountImport.js:197",
+   "src/lib/accountImport.js:209",
+   "src/lib/accountImport.js:215",
+   "src/lib/accountImport.js:221",
+   "src/lib/accountImport.js:227",
+   "src/lib/accountImport.js:236"
+  ],
+  "held": ""
+ },
+ {
+  "n": 871,
+  "id": "U06-r013",
+  "type": "word",
+  "kind": "note",
+  "page": "Waiting for the Realm",
+  "where": "Account, Import data; the Library, Add settlements from an export file (opens with the Realm): by the name of a settlement or campaign that could not be read",
+  "old": "Not a settlement record. / Missing settlement data. / Could not read this settlement (unsupported shape). / Not a campaign record.",
+  "new": "It could not be read, so it was left out. / (in the Library, among the items not added) ${Ashford}, which could not be read.",
+  "why": "Four ways to say one thing, each about the file and not about the settlement the reader is looking for. In the Library its name is known and not printed today.",
+  "files": [
+   "src/lib/accountImport.js:619",
+   "src/lib/accountImport.js:623",
+   "src/lib/accountImport.js:636",
+   "src/store/accountImportBody.js:809",
+   "src/lib/importReconciliationAdmission.js:695"
+  ],
+  "held": ""
+ },
+ {
+  "n": 872,
+  "id": "U06-r014",
+  "type": "consistency",
+  "kind": "name",
+  "page": "Waiting for the Realm",
+  "where": "Account, Import data; the Library, Add settlements from an export file (opens with the Realm): the name of a settlement or campaign that has none",
+  "old": "Unnamed settlement / Imported settlement / Imported campaign",
+  "new": "Untitled settlement / Untitled campaign",
+  "why": "A settlement without a name is \u201cUntitled settlement\u201d elsewhere on the site, and a nameless campaign \u201cUntitled campaign\u201d. Today it is imported as \u201cImported campaign (imported)\u201d.",
+  "files": [
+   "src/lib/accountImport.js:648",
+   "src/lib/importReconciliationAdmission.js:696",
+   "src/lib/importReconciliationAdmission.js:719",
+   "src/lib/importReconciliationAdmission.js:722",
+   "src/store/accountImportBody.js:595",
+   "src/store/accountImportBody.js:796",
+   "src/store/accountImportBody.js:809",
+   "src/store/accountImportBody.js:814"
+  ],
+  "held": ""
+ },
+ {
+  "n": 873,
+  "id": "U06-r025",
+  "type": "word",
+  "kind": "error",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Add settlements from an export file (opens with the Realm): when the file and the campaign could not be compared",
+  "old": "The ingest session is invalid. / Choose an existing target campaign. / The target campaign has no readable settlement membership list. / An existing campaign has no readable settlement membership list.",
+  "new": "That file could not be compared with this campaign. Reload the page, then try again.",
+  "why": "These are the program\u2019s words for its own trouble. Reloading the page is all the reader can do about any of them.",
+  "files": [
+   "src/lib/importReconciliationAdmission.js:605",
+   "src/lib/importReconciliationAdmission.js:619",
+   "src/lib/importReconciliationAdmission.js:769",
+   "src/lib/importReconciliationAdmission.js:796"
+  ],
+  "held": ""
+ },
+ {
+  "n": 874,
+  "id": "U06-r026",
+  "type": "word",
+  "kind": "error",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Add settlements from an export file (opens with the Realm): when the choices made for a file cannot be used",
+  "old": "The saved choices could not be read. / The saved choices are from another import.",
+  "new": "Your choices could not be read. Choose the file again. / These choices belong to another file. Choose the file again.",
+  "why": "Nothing here was saved by the reader, and neither line says what to do next.",
+  "files": [
+   "src/lib/importReconciliationExecution.js:330",
+   "src/lib/importReconciliationExecution.js:347",
+   "src/lib/importReconciliationExecution.js:361",
+   "src/lib/importReconciliationSession.js:476"
+  ],
+  "held": ""
+ },
+ {
+  "n": 875,
+  "id": "U06-r027",
+  "type": "consistency",
+  "kind": "note",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Add settlements from an export file (opens with the Realm): in the list of items not added",
+  "old": "the campaign's ${map}. / the campaign's ${world}.",
+  "new": "The campaign\u2019s ${map}. / The campaign\u2019s living world.",
+  "why": "The straight apostrophe is the only one in this list, and \u201cthe campaign\u2019s world\u201d does not say what was left out.",
+  "files": [
+   "src/lib/importReconciliationAdmission.js:394",
+   "src/lib/importReconciliationAdmission.js:402"
+  ],
+  "held": ""
+ },
+ {
+  "n": 876,
+  "id": "U06-r028",
+  "type": "consistency",
+  "kind": "note",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Add settlements from an export file (opens with the Realm): by a settlement that matches more than one saved settlement",
+  "old": "More than one saved settlement matches this one.",
+  "new": "More than one saved settlement matches this one. Choose one.",
+  "why": "The two other notes of its kind say what to do; this one does not.",
+  "files": [
+   "src/lib/importReconciliationAdmission.js:307"
+  ],
+  "held": ""
+ },
+ {
+  "n": 877,
+  "id": "U06-r029",
+  "type": "word",
+  "kind": "note",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Add settlements from an export file (opens with the Realm): after \u201cNot added:\u201d",
+  "old": "its campaign progress. A new settlement starts as a draft.",
+  "new": "its campaign progress. The new settlement starts afresh.",
+  "why": "\u201cDraft\u201d is the site\u2019s word for a settlement that is not saved, and this one is saved.",
+  "files": [
+   "src/lib/importReconciliationAdmission.js:352"
+  ],
+  "held": ""
+ },
+ {
+  "n": 878,
+  "id": "U06-r030",
+  "type": "word",
+  "kind": "error",
+  "page": "Waiting for the Realm",
+  "where": "Account, Import data; the Library, Add settlements from an export file (opens with the Realm): when the file holds more than can be imported at once",
+  "old": "This file holds too many settlements to import at once. / This file holds too many campaigns to import at once.",
+  "new": "That file holds more than 1,000 settlements, the most that can be imported at once. / That file holds more than 1,000 campaigns, the most that can be imported at once.",
+  "why": "It says how many are too many.",
+  "files": [
+   "src/lib/accountImport.js:246",
+   "src/lib/accountImport.js:249"
+  ],
+  "held": ""
+ },
+ {
+  "n": 879,
+  "id": "U05-c015",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Add settlements from an export file (opens with the Realm): the first press",
+  "old": "Choose an export file",
+  "new": "Choose export file",
+  "why": "The Account has the same press for the same file under the shorter name.",
+  "files": [
+   "src/components/settlements/StructuredCampaignReconciliation.jsx:392"
+  ],
+  "held": ""
+ },
+ {
+  "n": 880,
+  "id": "U05-c016",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Add settlements from an export file (opens with the Realm): the size, after each settlement\u2019s name",
+  "old": "village",
+  "new": "Village",
+  "why": "The rest of the Library prints a size with a capital; this is the word as the program keeps it.",
+  "files": [
+   "src/components/settlements/StructuredCampaignReconciliationParts.jsx:87"
+  ],
+  "held": ""
+ },
+ {
+  "n": 881,
+  "id": "U05-c009",
+  "type": "look",
+  "kind": "look",
+  "page": "Waiting for the Realm",
+  "where": "The Library, Import notes and Add settlements from an export file (open with the Realm): each event of the notes, each settlement of the file, the counts and the notices",
+  "old": "Each stands in a ruled box on a ground of its own; a box turns green once a choice is made.",
+  "new": "Each on the page\u2019s own paper, with a hairline between two; \u201cConfirmed\u201d, or the choice itself, says the rest.",
+  "why": "The site draws no boxed cards any more, and the green edge says what the words already say.",
+  "files": [
+   "src/components/settlements/CampaignImportPanel.jsx:72",
+   "src/components/settlements/StructuredCampaignReconciliation.jsx:357",
+   "src/components/settlements/StructuredCampaignReconciliation.jsx:501",
+   "src/components/settlements/StructuredCampaignReconciliationParts.jsx:69",
+   "src/components/settlements/StructuredCampaignReconciliationParts.jsx:167",
+   "src/components/settlements/StructuredCampaignReconciliationParts.jsx:208"
+  ],
+  "held": ""
+ },
+ {
+  "n": 882,
+  "id": "U05-c017",
+  "type": "look",
+  "kind": "look",
+  "page": "Waiting for the Realm",
+  "where": "The Library, a campaign (opens with the Realm): after the count of its settlements, where the campaign has a map",
+  "old": "A small gold map with no word beside it (its name, \u201cMap saved\u201d, is never on the page).",
+  "new": "The words, after the count: \u201c${4} settlements, map saved\u201d. No picture.",
+  "why": "Nothing on the page says what the little map means.",
+  "files": [
+   "src/components/settlements/CampaignFolder.jsx:256"
+  ],
+  "held": ""
+ }
+]

@@ -1,0 +1,947 @@
+[
+ {
+  "n": 712,
+  "id": "U23-r007",
+  "type": "fault",
+  "kind": "action",
+  "page": "Pricing",
+  "where": "under Cartographer, for a Founder",
+  "old": "Manage subscription",
+  "new": "Your chair includes this plan\u2019s features.",
+  "why": "A Founder pays for no subscription, so the button opens an empty billing page; the free plan already prints a state in this place (\u201cCurrent plan\u201d). A Founder who still has a subscription to end finds the button in Account.",
+  "files": [
+   "src/components/PricingPage.jsx:230",
+   "src/components/PricingPage.jsx:232"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 713,
+  "id": "U23-r008",
+  "type": "fault",
+  "kind": "error",
+  "page": "Pricing",
+  "where": "the notice at the top when \u201cManage subscription\u201d fails",
+  "old": "Checkout could not start.",
+  "new": "The billing page did not open.",
+  "why": "No checkout was asked for; Account has these words for the same failure, and \u201cTry again\u201d already stands under the line.",
+  "files": [
+   "src/components/PricingPage.jsx:179",
+   "src/copy/pricingPage.js:26",
+   "src/components/AccountPage.jsx:276"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 714,
+  "id": "U23-r014",
+  "type": "fault",
+  "kind": "name",
+  "page": "Pricing",
+  "where": "also the receipt and the mails to Support after checkout: the one-dossier purchase: the line under Exports, the heading under \u201cOne-time purchases\u201d, the line on the receipt, the subject of the mail",
+  "old": "The settlement bundle / Settlement bundle not confirmed",
+  "new": "Dossier PDF / Dossier PDF not confirmed",
+  "why": "What is sold for $2.99 is one PDF and nothing with it, so it is no bundle. The notice after buying says \u201cdossier PDF\u201d already, and Account\u2019s past purchases will.",
+  "files": [
+   "src/copy/pricingPage.js:74",
+   "src/copy/pricingPage.js:152",
+   "src/components/SingleDossierSuccessPage.jsx:389",
+   "src/components/SingleDossierSuccessPage.jsx:282",
+   "src/components/SingleDossierSuccessPage.jsx:315"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 715,
+  "id": "U23-r017",
+  "type": "fault",
+  "kind": "state",
+  "page": "Pricing",
+  "where": "the line in the table and the heading lower down; and \u201cCompose an autonomous run\u201d in the task table",
+  "old": "Surveyor AI tasks (no mark, in the table and over the prices)",
+  "new": "Surveyor AI tasks Under development (once beside the line in the table, once beside the heading; none on the tasks under it)",
+  "why": "The page says these tasks come with Cartographer, and nobody on any plan can reach them: their one door, \u201cAsk the Surveyor\u201d, is not drawn, and launch does not bring it back. When it opens, the realm\u2019s task and the run of time keep a mark of their own until the Realm opens.",
+  "files": [
+   "src/copy/pricingPage.js:37",
+   "src/copy/pricingPage.js:153",
+   "src/components/pricing/PricingBands.jsx:264",
+   "src/components/pricing/PricingBands.jsx:45",
+   "src/lib/launchGate.js:73",
+   "src/components/surveyor/SurveyorWorkshop.jsx:248"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 716,
+  "id": "U23-r018",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Pricing",
+  "where": "under \u201cFounder chairs\u201d",
+  "old": "Everything in Cartographer, with no renewal. 30 chairs, given by invitation.",
+  "new": "The Cartographer plan\u2019s features, with no renewal. 30 chairs, given by invitation.",
+  "why": "\u201cEverything\u201d takes in the 30 credits every month listed above, which a Founder is not promised; these are the words of the Founders\u2019 Hall itself.",
+  "files": [
+   "src/copy/pricingPage.js:62",
+   "src/components/founders/HallCovenant.jsx:31"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 717,
+  "id": "U23-r021",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Pricing",
+  "where": "under the dossier\u2019s price, the third line",
+  "old": "You buy it from a saved settlement\u2019s page, with \u201cExport dossier\u201d.",
+  "new": "You buy it from a saved settlement\u2019s page, with \u201cExport dossier\u201d, on a tablet or larger screen.",
+  "why": "A phone\u2019s settlement page has no \u201cExport dossier\u201d, so a reader on a phone is sent to a control that is not there; the last words are the ones the Realm uses.",
+  "files": [
+   "src/copy/pricingPage.js:79",
+   "src/components/organic/DossierRail.jsx:409"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 718,
+  "id": "U23-r024",
+  "type": "fault",
+  "kind": "heading and prose",
+  "page": "Pricing",
+  "where": "the heading \u201cWhat a month costs\u201d and its two lines; the new line goes under \u201cCredit packs\u201d, after \u201c\u2026or 2 on a fast model.\u201d",
+  "old": "What a month costs / A weekly-table DM: Interpret a session \u00d74 + Compose a prose brief \u00d72 = 28 credits \u2248 $5.59. / A worldbuilder between campaigns: Construct a settlement from intent \u00d72 + Ask the analyst \u00d74 = 24 credits \u2248 $4.79.",
+  "new": "Cartographer\u2019s 30 credits a month pay for 6 narrations, or 15 on a fast model.",
+  "why": "Both months are made of tasks nobody can run, one of them with no screen at all, and they show dollars for credits the plan\u2019s own 30 a month already cover.",
+  "files": [
+   "src/copy/pricingPage.js:116",
+   "src/copy/pricingPage.js:118",
+   "src/copy/pricingPage.js:119",
+   "src/copy/pricingPage.js:121",
+   "src/components/pricing/PricingBands.jsx:333",
+   "src/config/pricing.js:65",
+   "src/config/pricing.js:71",
+   "src/config/pricing.js:269"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 719,
+  "id": "U23-r028",
+  "type": "fault",
+  "kind": "label",
+  "page": "Pricing",
+  "where": "four lines of the table of tasks",
+  "old": "Compose a prose brief / Parley in character / Narrate daily life / Narrate a progression",
+  "new": null,
+  "why": "Each has a price and no screen anywhere that runs it, even with every door open.",
+  "files": [
+   "src/copy/pricingPage.js:97",
+   "src/copy/pricingPage.js:99",
+   "src/copy/pricingPage.js:107",
+   "src/copy/pricingPage.js:108",
+   "src/components/pricing/PricingBands.jsx:287",
+   "src/store/aiSlice.js:227",
+   "src/store/aiSlice.js:576"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 720,
+  "id": "U23-r031",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Pricing",
+  "where": "the last line before \u201cQuestions\u201d",
+  "old": "A task that fails refunds its credits automatically, except a daily-life narration that fails after a paragraph has reached you.",
+  "new": null,
+  "why": "It speaks of a kind of narration nobody can run, and \u201cWhat if an AI task fails?\u201d below answers the same thing.",
+  "files": [
+   "src/copy/pricingPage.js:115",
+   "src/components/pricing/PricingBands.jsx:338"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 721,
+  "id": "U23-r032",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Pricing",
+  "where": "Questions, the answer to \u201cWhat if an AI task fails?\u201d",
+  "old": "Its credits come back, except for a daily-life narration that fails after a paragraph has reached you. If a later step fails, you keep what was made.",
+  "new": "Its credits come back, and you keep any text that had already arrived. They are spent if most of it was written, or if you leave the page while it runs.",
+  "why": "The one exception it named is gone, and it left out the cases that do cost credits. It is true once the narration keeps what came and gives the credits back, which is being built now.",
+  "files": [
+   "src/copy/pricingPage.js:195",
+   "supabase/functions/generate-narrative/refundPolicy.ts:11"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 722,
+  "id": "U23-c001",
+  "type": "fault",
+  "kind": "action",
+  "page": "Pricing",
+  "where": "\u201cSubscribe\u201d, or a pack\u2019s button, pressed by a visitor who is not signed in, once purchases open",
+  "old": "Checkout could not start. / Try again",
+  "new": "(the sign-in opens over the page, at \u201cCreate account\u201d; after it, Pricing is still there)",
+  "why": "A subscription and a pack need an account, so this visitor\u2019s checkout can never start and \u201cTry again\u201d fails every time. Nothing on the page says that an account is what is missing.",
+  "files": [
+   "src/components/PricingPage.jsx:162",
+   "src/components/PricingPage.jsx:233",
+   "src/lib/stripe.js:151",
+   "src/store/uiSlice.js:79"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 723,
+  "id": "U23-c002",
+  "type": "fault",
+  "kind": "error",
+  "page": "Pricing",
+  "where": "a pack\u2019s button, when the checkout does not open (once purchases open)",
+  "old": "Checkout could not start. / Try again (at the top of the page, two or three screens above the button that was pressed)",
+  "new": "Checkout could not start. Try again. (beside the button that was pressed)",
+  "why": "The packs stand far down the page and the page does not move, so whoever presses one sees the button go grey and come back, and nothing else.",
+  "files": [
+   "src/components/PricingPage.jsx:270",
+   "src/components/PricingPage.jsx:346",
+   "src/components/pricing/PricingTierCards.jsx:96"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 724,
+  "id": "U23-c005",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Pricing",
+  "where": "A search result and a shared link: Pricing: the description under the title",
+  "old": "Plans and prices: forge and save settlements free; Cartographer and the Surveyor's AI tasks are paid.",
+  "new": "Plans and prices: forge and save settlements free; Cartographer, a dossier\u2019s PDF and credit packs are paid.",
+  "why": "It names tasks nobody can reach yet, where no mark can stand beside them, and leaves out two of the three things the page sells.",
+  "files": [
+   "src/lib/seo.js:83"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 725,
+  "id": "U23-c009",
+  "type": "fault",
+  "kind": "notice",
+  "page": "Pricing",
+  "where": "the answer under \u201cReferred by someone? Their account ID\u201d, on the live site",
+  "old": "Referral recorded. The reward follows your first payment.",
+  "new": "Referral recorded. The reward follows when you first subscribe.",
+  "why": "A credit pack or a PDF is a payment too, and brings no reward: only a first subscription does, as Account tells the friend who sent them.",
+  "files": [
+   "src/copy/en.js:1073",
+   "supabase/functions/stripe-webhook/index.ts:3174"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 726,
+  "id": "U23-c011",
+  "type": "fault",
+  "kind": "notice",
+  "page": "Pricing",
+  "where": "under \u201cRedeem code\u201d, once a code is entered (once purchases open)",
+  "old": "Checkout applies the code. If it does not apply, checkout charges the regular price. / That code could not be applied, so this purchase continues at the regular price.",
+  "new": "Code accepted. It pays for a month of Cartographer. / Code accepted. Its credits are added once you pay. / This account has used that code. / That code is not valid. Check it and try again.",
+  "why": "The second line is printed only as the page leaves for the checkout, so nobody can read that a code failed; and a code for credits never lowers the price, which the first line explains as a code that failed. Account checks the same code at once.",
+  "files": [
+   "src/components/purchase/RedeemCodeField.jsx:78",
+   "src/copy/en.js:1067",
+   "src/lib/stripe.js:203",
+   "supabase/functions/create-checkout/index.ts:578",
+   "supabase/functions/create-checkout/index.ts:588",
+   "src/lib/referralRedeem.js:57"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 727,
+  "id": "U23-r006",
+  "type": "added",
+  "kind": "state",
+  "page": "Pricing",
+  "where": "beside \u201c$5.99 a month\u201d, and once beside the heading \u201cOne-time purchases\u201d, until launch",
+  "old": "",
+  "new": "Available at launch",
+  "why": "The buttons are hidden until launch, so the page gives its prices with no way to pay and no word of why. The same three words stand beside $2.99 in the table already.",
+  "files": [
+   "src/components/pricing/PricingBands.jsx:168",
+   "src/components/pricing/PricingBands.jsx:140",
+   "src/components/PricingPage.jsx:319",
+   "src/components/primitives/AvailableAtLaunchPill.jsx:17",
+   "src/lib/launchGate.js:46"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 728,
+  "id": "U23-r016",
+  "type": "added",
+  "kind": "label",
+  "page": "Pricing",
+  "where": "the AI part of the table, a line between \u201cCredits every month\u201d and \u201cSurveyor AI tasks\u201d",
+  "old": "",
+  "new": "Narration (Wanderer: Paid in credits; Cartographer: Paid in credits)",
+  "why": "Narration is open to both plans and is missing from the comparison, so a Wanderer reads that no AI is theirs while the page sells them credits for it.",
+  "files": [
+   "src/config/entitlementLadder.js:127",
+   "src/copy/pricingPage.js:153"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 729,
+  "id": "U23-r020",
+  "type": "added",
+  "kind": "link",
+  "page": "Pricing",
+  "where": "after \u201cThe price on this page is the price at checkout, before tax. Prices are in US dollars.\u201d",
+  "old": "",
+  "new": "Refunds and cancellation",
+  "why": "The page takes money three ways and says nothing of getting it back; the Terms have a part with this heading and its own address, and this page does not lead to it.",
+  "files": [
+   "src/components/PricingPage.jsx:290",
+   "src/lib/routes.js:137",
+   "src/components/legal/TermsPage.jsx:166"
+  ],
+  "held": "legal"
+ },
+ {
+  "n": 730,
+  "id": "U23-r023",
+  "type": "added",
+  "kind": "column",
+  "page": "Pricing",
+  "where": "the table of credit packs, between \u201cPack\u201d and \u201cPer credit\u201d",
+  "old": "Pack / Per credit: 25 credits ${0 dot 20}; 60 credits ${0 dot 17}; 150 credits ${0 dot 13}",
+  "new": "Pack / Price / Per credit: 25 credits $4.99 ${0 dot 20}; 60 credits $9.99 ${0 dot 17}; 150 credits $19.99 ${0 dot 13}. Once purchases open, the button in each row says \u201cBuy\u201d.",
+  "why": "What a pack costs stood only on its button, and the buttons are hidden, so the table gives the price of one credit and never the sum that is charged. With the sum in its own column, the button need not say it again.",
+  "files": [
+   "src/components/PricingPage.jsx:337",
+   "src/components/pricing/PricingTierCards.jsx:91",
+   "src/components/pricing/PricingTierCards.jsx:108",
+   "src/config/pricing.js:48"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 731,
+  "id": "U23-r033",
+  "type": "added",
+  "kind": "prose",
+  "page": "Pricing",
+  "where": "Questions, at the end of the answer to \u201cWhat happens to my settlements if I cancel?\u201d",
+  "old": "",
+  "new": "Campaigns are frozen too. Subscribe again within 3 months and everything comes back.",
+  "why": "Campaigns are what the plan is sold for, and the answer says nothing of them. Nor does it say that the way back is open for those same 3 months.",
+  "files": [
+   "src/copy/pricingPage.js:183",
+   "supabase/migrations/024_billing_retention_and_atomic_mutations.sql:364",
+   "supabase/migrations/178_inactive_account_billing_fence.sql:323"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 732,
+  "id": "U23-r003",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Pricing",
+  "where": "under the name Cartographer",
+  "old": "For a DM running a region for years. Under development",
+  "new": "For a DM running a campaign.",
+  "why": "The plan\u2019s first words are a thing nobody can do yet; Forge already sells the same plan with this line, which is true on the day it opens and needs no mark.",
+  "files": [
+   "src/copy/en.js:662",
+   "src/copy/en.js:573",
+   "src/components/pricing/closedLines.js:32"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 733,
+  "id": "U23-r009",
+  "type": "consistency",
+  "kind": "wait",
+  "page": "Pricing",
+  "where": "the button \u201cManage subscription\u201d while the billing page opens",
+  "old": "Manage subscription (nothing changes, and it can be pressed again)",
+  "new": "Opening billing\u2026",
+  "why": "Account names this wait on the same button; here the reader sees nothing happen.",
+  "files": [
+   "src/components/PricingPage.jsx:253",
+   "src/components/PricingPage.jsx:174",
+   "src/components/pricing/PricingBands.jsx:99",
+   "src/components/account/AccountSubscriptionSection.jsx:164"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 734,
+  "id": "U23-r010",
+  "type": "consistency",
+  "kind": "state",
+  "page": "Pricing",
+  "where": "under Cartographer, for a person who has it",
+  "old": "Manage subscription (no word that this is the plan they are on)",
+  "new": "Current plan (the line above the button)",
+  "why": "A Wanderer\u2019s column says \u201cCurrent plan\u201d; a Cartographer\u2019s says it nowhere.",
+  "files": [
+   "src/components/PricingPage.jsx:207",
+   "src/components/PricingPage.jsx:232",
+   "src/components/pricing/PricingBands.jsx:84"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 735,
+  "id": "U23-r013",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Pricing",
+  "where": "the last line of the Realm part",
+  "old": "Map chains",
+  "new": "Supply chains on the map",
+  "why": "A chain on a map says nothing to someone who has not seen it; the map itself calls them supply chains.",
+  "files": [
+   "src/copy/pricingPage.js:150",
+   "src/components/map/LayersPanel.jsx:167"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 736,
+  "id": "U23-r015",
+  "type": "word",
+  "kind": "state",
+  "page": "Pricing",
+  "where": "the AI part of the table, \u201cSurveyor AI tasks\u201d, under Cartographer",
+  "old": "Per task",
+  "new": "Paid in credits",
+  "why": "\u201cSurveyor AI tasks: per task\u201d says a thing twice and leaves out what a reader asks: whether the plan pays for them.",
+  "files": [
+   "src/config/entitlementLadder.js:130"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 737,
+  "id": "U23-r019",
+  "type": "word",
+  "kind": "prose",
+  "page": "Pricing",
+  "where": "under \u201cFounder chairs\u201d, when the count cannot be read",
+  "old": "Chairs held are counted in the Hall.",
+  "new": null,
+  "why": "It tells the reader only where a missing number might be; the button under it goes to the Hall anyway.",
+  "files": [
+   "src/copy/pricingPage.js:64",
+   "src/components/pricing/PricingBands.jsx:245"
+  ],
+  "held": ""
+ },
+ {
+  "n": 738,
+  "id": "U23-r025",
+  "type": "word",
+  "kind": "prose",
+  "page": "Pricing",
+  "where": "the first line under \u201cSurveyor AI tasks\u201d",
+  "old": "Comes with Cartographer. Narration needs only credits, on any plan.",
+  "new": "The Surveyor comes with Cartographer. Narration needs only credits, on any plan.",
+  "why": "The sentence had nothing to say what comes with the plan, under a heading in the plural.",
+  "files": [
+   "src/copy/pricingPage.js:38"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 739,
+  "id": "U23-r026",
+  "type": "word",
+  "kind": "prose",
+  "page": "Pricing",
+  "where": "the second line there",
+  "old": "Bring your own key: with your own Anthropic key, Anthropic bills you for the AI, and each task still costs its credits.",
+  "new": "With your own Anthropic key, Anthropic bills you for the AI, and each task still costs its credits.",
+  "why": "\u201cYour own key\u201d was said twice in one sentence.",
+  "files": [
+   "src/copy/pricingPage.js:40"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 740,
+  "id": "U23-r027",
+  "type": "word",
+  "kind": "heading",
+  "page": "Pricing",
+  "where": "the heading over the table of tasks, and the line under it",
+  "old": "The task menu / Each task has a set price in credits.",
+  "new": "What each task costs",
+  "why": "The heading now says what the table is, and the line under it only read the table\u2019s first column aloud.",
+  "files": [
+   "src/copy/pricingPage.js:89",
+   "src/copy/pricingPage.js:90"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 741,
+  "id": "U23-r029",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Pricing",
+  "where": "the other tasks in that table",
+  "old": "Ask the analyst / Interpret a session / Compile homebrew content / Construct a settlement from intent / Construct a realm from intent / Compose an autonomous run",
+  "new": "Ask the Surveyor / Read a session recap / Draft custom content / Draft a settlement you describe / Draft a realm you describe / Draft a run of time you describe",
+  "why": "The price list must use the words of the panels it prices, and those now ask the Surveyor, read a recap, take a description and draft; \u201ccompile\u201d, \u201chomebrew\u201d and \u201cfrom intent\u201d are nobody\u2019s words at a table.",
+  "files": [
+   "src/copy/pricingPage.js:96",
+   "src/copy/pricingPage.js:98",
+   "src/copy/pricingPage.js:100",
+   "src/copy/pricingPage.js:104",
+   "src/copy/pricingPage.js:105",
+   "src/copy/pricingPage.js:109"
+  ],
+  "held": "AI"
+ },
+ {
+  "n": 742,
+  "id": "U23-r035",
+  "type": "word",
+  "kind": "prose",
+  "page": "Pricing",
+  "where": "under the name Cartographer, for a reader who keeps five or more settlements",
+  "old": "For a worldbuilder linking settlements into campaigns.",
+  "new": "For a worldbuilder gathering settlements into campaigns.",
+  "why": "Links between settlements are not open yet, and a campaign holds settlements, it does not link them.",
+  "files": [
+   "src/copy/en.js:1501"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 743,
+  "id": "U23-c003",
+  "type": "consistency",
+  "kind": "wait",
+  "page": "Pricing",
+  "where": "and a settlement\u2019s page, the question before buying its PDF: a pack\u2019s button, and \u201cContinue to checkout\u201d, while the checkout opens (once purchases open)",
+  "old": "(a pack\u2019s button only goes grey) / Redirecting\u2026",
+  "new": "Opening checkout\u2026",
+  "why": "\u201cSubscribe\u201d names this wait in these words; a pack\u2019s button says nothing, and \u201cRedirecting\u2026\u201d does not say where to.",
+  "files": [
+   "src/components/pricing/PricingTierCards.jsx:102",
+   "src/components/pricing/PricingTierCards.jsx:108",
+   "src/copy/en.js:1582",
+   "src/components/pricing/PricingBands.jsx:99"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 744,
+  "id": "U23-c007",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Pricing",
+  "where": "the Settlements part of the table",
+  "old": "Custom gods, guilds, and goods",
+  "new": "Custom content (gods, guilds, and goods)",
+  "why": "Every other page calls it custom content, and so will the list of tasks lower down this page.",
+  "files": [
+   "src/copy/pricingPage.js:146"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 745,
+  "id": "U23-c010",
+  "type": "word",
+  "kind": "error",
+  "page": "Pricing",
+  "where": "the same field, when the program could not keep the referral",
+  "old": "The referral could not be recorded. Checkout is unaffected.",
+  "new": "The referral was not recorded. Try again.",
+  "why": "The field\u2019s other answers say \u201cwas not recorded\u201d, this one names nothing to do, and before launch there is no checkout to be affected.",
+  "files": [
+   "src/copy/en.js:1079"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 746,
+  "id": "U23-r004",
+  "type": "order",
+  "kind": "list",
+  "page": "Pricing",
+  "where": "the loose list under the two prices, and \u201cGallery viewing\u201d in the table below",
+  "old": "Wanderer: Share settlements to the Gallery / Cartographer: Campaigns; Import settlements from the Gallery / in the table: Gallery viewing",
+  "new": "Rows of the table, under Settlements: Campaigns (Cartographer) / Sharing to the Gallery (both plans), in the place of \u201cGallery viewing\u201d / Importing from the Gallery (Cartographer)",
+  "why": "The page compares the plans twice, and the list sets sharing under the free plan alone, as if Cartographer lacked it; \u201cGallery viewing\u201d is open to every visitor and tells the plans apart in nothing.",
+  "files": [
+   "src/copy/en.js:656",
+   "src/copy/en.js:665",
+   "src/copy/en.js:666",
+   "src/copy/pricingPage.js:147",
+   "src/components/pricing/PricingTierCards.jsx:34",
+   "src/config/entitlementLadder.js:96"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 747,
+  "id": "U23-r005",
+  "type": "order",
+  "kind": "list",
+  "page": "Pricing",
+  "where": "the last three lines of that list, under Cartographer",
+  "old": "Wars that resolve themselves: sieges, coalitions, conquest Under development / The living pantheon: deities contest converts and rise Under development / A chronicle that writes itself Under development",
+  "new": null,
+  "why": "The Realm part of the table says the same a little lower (\u201cwars resolved, prices moved, chronicles written\u201d), so the plan opens with three things that cannot be had, said twice.",
+  "files": [
+   "src/copy/en.js:667",
+   "src/copy/en.js:668",
+   "src/copy/en.js:670",
+   "src/components/pricing/closedLines.js:28",
+   "src/components/pricing/closedLines.js:29",
+   "src/components/pricing/closedLines.js:30"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 748,
+  "id": "U23-r011",
+  "type": "order",
+  "kind": "action",
+  "page": "Pricing",
+  "where": "and Account, Subscription: the field for a code: under the prices on Pricing, and \u201cRedeem code\u201d in Account; on the live site, before launch",
+  "old": "Add a code / Redeem code",
+  "new": "Add a code / Redeem code (both drawn once purchases open)",
+  "why": "A code is used at checkout and nowhere else, and there is no checkout yet. Account answers \u201cCode accepted. Choose a purchase to use it.\u201d, offers none, and forgets the code when the tab is closed. The question about a referral can stay: that one is kept.",
+  "files": [
+   "src/components/PricingPage.jsx:296",
+   "src/components/PricingPage.jsx:299",
+   "src/components/AccountPage.jsx:471",
+   "src/components/account/ReferralRedeemBlocks.jsx:125",
+   "src/lib/referralRedeem.js:28"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 749,
+  "id": "U23-r012",
+  "type": "order",
+  "kind": "state",
+  "page": "Pricing",
+  "where": "the Realm part of the table",
+  "old": "Set a realm to living. When you come back, time has passed: wars resolved, prices moved, chronicles written. Under development / The living Realm (advance time, neighbours) Under development / Map chains Under development",
+  "new": "Realm Under development (once, beside the heading; none on the lines under it)",
+  "why": "Everything in this part waits for the same thing, and the same two words stand three times in seven lines.",
+  "files": [
+   "src/components/pricing/PricingBands.jsx:197",
+   "src/components/pricing/PricingBands.jsx:211",
+   "src/components/pricing/PricingBands.jsx:219"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 750,
+  "id": "U23-r022",
+  "type": "order",
+  "kind": "action",
+  "page": "Pricing",
+  "where": "the button under those lines, for a person signed in",
+  "old": "Forge a settlement",
+  "new": "Go to Library",
+  "why": "The line above says the PDF is bought from a saved settlement\u2019s page, and the Library is where a saved settlement is opened. A visitor has none yet and keeps today\u2019s button.",
+  "files": [
+   "src/copy/pricingPage.js:80",
+   "src/components/PricingPage.jsx:328"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 751,
+  "id": "U23-r030",
+  "type": "order",
+  "kind": "label",
+  "page": "Pricing",
+  "where": "the table of tasks, \u201cNarrate a settlement\u201d",
+  "old": "Narrate a settlement 5 \u2248 $1.00",
+  "new": null,
+  "why": "Its price already stands under \u201cCredit packs\u201d, and here it sits among tasks that need Cartographer and are not open, while narration is open to any plan with credits.",
+  "files": [
+   "src/copy/pricingPage.js:106",
+   "src/components/pricing/PricingBands.jsx:288"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 752,
+  "id": "U23-r034",
+  "type": "order",
+  "kind": "action and answer",
+  "page": "Pricing",
+  "where": "Questions, the second and the third",
+  "old": "Do credits expire? No, not those bought in a pack. Monthly Cartographer credits end with their billing period. / Can I buy a Founder chair? No. The Founders\u2019 Hall gives its 30 chairs by invitation. Ask for one by letter in the Hall.",
+  "new": null,
+  "why": "The note under the packs and the lines under \u201cFounder chairs\u201d say both already, on this page and nearly in these words.",
+  "files": [
+   "src/copy/pricingPage.js:186",
+   "src/copy/pricingPage.js:187",
+   "src/copy/pricingPage.js:190",
+   "src/copy/pricingPage.js:191"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 753,
+  "id": "U23-r039",
+  "type": "look",
+  "kind": "look",
+  "page": "Pricing",
+  "where": "the table of plans, desk and phone",
+  "old": "Under Wanderer, short rules stand at heights of their own: under the button, under \u201cShare settlements to the Gallery\u201d, and on a phone under \u201cFree\u201d too; and in every row a rule parts the name from its ticks",
+  "new": "One rule under each row, at one height across both plans; none between a name and its ticks",
+  "why": "A tick reads as belonging to the line below it, and the left column looks broken.",
+  "files": [
+   "src/styles/pricingPage.css:95",
+   "src/styles/pricingPage.css:97",
+   "src/styles/pricingPage.css:101"
+  ],
+  "held": ""
+ },
+ {
+  "n": 754,
+  "id": "U23-r040",
+  "type": "look",
+  "kind": "look",
+  "page": "Pricing",
+  "where": "the table of plans, on a phone",
+  "old": "Cartographer\u2019s name and ticks begin 8 px to the right of its first line, its price and its list",
+  "new": "One left edge for the whole column",
+  "why": "The column has two edges and looks as if it had slipped.",
+  "files": [
+   "src/styles/pricingPage.css:62",
+   "src/styles/pricingPage.css:71"
+  ],
+  "held": ""
+ },
+ {
+  "n": 755,
+  "id": "U23-r041",
+  "type": "look",
+  "kind": "look",
+  "page": "Pricing",
+  "where": "\u201cUnder development\u201d and \u201cAvailable at launch\u201d, wherever they fall on a line of their own (mostly a phone)",
+  "old": "The words begin 6 to 8 px to the right of the line they belong to",
+  "new": "They begin at the line\u2019s own left edge when they wrap; the small gap stays when they follow the words",
+  "why": "They look like the start of a new, indented thing.",
+  "files": [
+   "src/components/UnderDevelopmentMark.jsx:51",
+   "src/components/pricing/PricingBands.jsx:140",
+   "src/components/pricing/PricingTierCards.jsx:75"
+  ],
+  "held": ""
+ },
+ {
+  "n": 756,
+  "id": "U23-r042",
+  "type": "look",
+  "kind": "look",
+  "page": "Pricing",
+  "where": "\u201cAvailable at launch\u201d beside $2.99",
+  "old": "Bold upright letters at 12 px beside a 16 px price, where \u201cUnder development\u201d is in italics at the size of its line",
+  "new": "Drawn as \u201cUnder development\u201d is: italic, at the size of the line, in the same gold",
+  "why": "Two marks that say the same kind of thing, \u201cnot yet\u201d, look like two unrelated things, and one of them is small print.",
+  "files": [
+   "src/components/primitives/AvailableAtLaunchPill.jsx:24",
+   "src/components/UnderDevelopmentMark.jsx:38",
+   "src/components/pricing/PricingBands.jsx:140"
+  ],
+  "held": ""
+ },
+ {
+  "n": 757,
+  "id": "U23-r037",
+  "type": "fault",
+  "kind": "error",
+  "page": "Buying a settlement\u2019s PDF",
+  "where": "A settlement\u2019s page, the question before buying its PDF: under the button that was pressed, when the checkout does not open",
+  "old": "Checkout failed / No checkout URL returned / You must be signed in to purchase / Checkout could not start. Please try again.",
+  "new": "Checkout could not start. Try again.",
+  "why": "The question prints the program\u2019s own message first, and its own good line only when there is none. That line loses its \u201cPlease\u201d.",
+  "files": [
+   "src/components/dossier/ExportUnlockDialog.jsx:54",
+   "src/copy/en.js:1583",
+   "src/lib/stripe.js:153",
+   "src/lib/stripe.js:197",
+   "src/lib/stripe.js:200"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 758,
+  "id": "CH-r001",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Buying a settlement\u2019s PDF",
+  "where": "A settlement\u2019s page, the question before buying: the heading and the line under it",
+  "old": "Unlock all exports for this settlement \u00b7 $2.99 / A one-time purchase unlocks every export for this settlement: the dossier PDF, the town-map images (SVG/PNG/JPEG/WebP), the single-map PDF, and the VTT token map. Yours to re-download for as long as it stays in your library.",
+  "new": "Unlock this settlement\u2019s dossier PDF \u00b7 $2.99 / One payment unlocks this settlement\u2019s dossier as a PDF. Download it again whenever you like, for as long as the settlement stays in your Library.",
+  "why": "The site has no town map and makes none of those map files; the payment opens the PDF and nothing else, as the Terms and Pricing say.",
+  "files": [
+   "src/copy/en.js:1579"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 759,
+  "id": "CH-r002",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Buying a settlement\u2019s PDF",
+  "where": "A settlement\u2019s page, the question before buying: the button that asks it",
+  "old": "Unlock exports",
+  "new": "Unlock the dossier PDF",
+  "why": "The button names what it opens, in the words of the notice that follows (\u201cYour dossier PDF is unlocked.\u201d).",
+  "files": [
+   "src/copy/en.js:1578"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 760,
+  "id": "U23-r001",
+  "type": "fault",
+  "kind": "heading and line",
+  "page": "After a checkout",
+  "where": "The page after checkout: what a signed-in person is told after paying for one saved settlement\u2019s PDF; the new line stands on that settlement\u2019s own page, until they leave it",
+  "old": "This purchase could not be confirmed / Send support the session ID from your payment receipt.",
+  "new": "Your dossier PDF is unlocked. Download it with \u201cExport dossier\u201d.",
+  "why": "They have paid and the PDF is theirs, yet each of them is told that the purchase failed. The notice meant for them is never reached, and it would stand for four seconds on the front page, where no settlement is in sight.",
+  "files": [
+   "src/App.jsx:243",
+   "src/App.jsx:251",
+   "supabase/functions/create-checkout/index.ts:363",
+   "supabase/functions/create-checkout/index.ts:606",
+   "src/components/dossier/ExportUnlockDialog.jsx:51",
+   "src/components/SingleDossierSuccessPage.jsx:141"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 761,
+  "id": "U23-r002",
+  "type": "fault",
+  "kind": "error",
+  "page": "After a checkout",
+  "where": "The page after checkout: the line under \u201cThis purchase could not be confirmed\u201d",
+  "old": "Send support the session ID from your payment receipt.",
+  "new": "If you were charged, send your Stripe receipt through Support.",
+  "why": "A receipt carries no session ID and this page shows none, so the reader is sent to look for a thing that is not there; the site already has this sentence for the same case.",
+  "files": [
+   "src/components/SingleDossierSuccessPage.jsx:276",
+   "src/App.jsx:312"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 762,
+  "id": "U23-c004",
+  "type": "fault",
+  "kind": "notice",
+  "page": "After a checkout",
+  "where": "Any page, after a checkout is left unpaid: where a signed-in person comes back to, and the notice there",
+  "old": "(the front page, and no word)",
+  "new": "The purchase was cancelled. (on the page it was started from: Pricing, or the settlement\u2019s own page)",
+  "why": "Whoever turns back at the checkout is put on the front page and told nothing, so they cannot tell whether they bought something, and have to find their own way back.",
+  "files": [
+   "supabase/functions/create-checkout/index.ts:608",
+   "src/App.jsx:316"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 763,
+  "id": "U23-c006",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "After a checkout",
+  "where": "The page after checkout: the heading, and the tab\u2019s title, when the check has to be tried again",
+  "old": "The payment is not confirmed yet",
+  "new": "Your purchase is not confirmed yet",
+  "why": "The headings before and after it on this page speak of the purchase, and the notice for the same case on every other page will say it in these words.",
+  "files": [
+   "src/components/SingleDossierSuccessPage.jsx:241",
+   "src/components/SingleDossierSuccessPage.jsx:307"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 764,
+  "id": "U23-r043",
+  "type": "look",
+  "kind": "look",
+  "page": "After a checkout",
+  "where": "The page after checkout: the two acts under \u201cThis purchase could not be confirmed\u201d",
+  "old": "\u201cEmail support\u201d and \u201cForge a settlement\u201d stand so close that their ink nearly touches; for a person signed in the second act, \u201cGo to Library\u201d, is a bold line of text and no button",
+  "new": "The gap the site\u2019s other buttons keep between them, and the same plain button for both readers",
+  "why": "Two blots run together, and one reader gets a button where the other gets a word.",
+  "files": [
+   "src/components/SingleDossierSuccessPage.jsx:280",
+   "src/components/SingleDossierSuccessPage.jsx:290",
+   "src/components/SingleDossierSuccessPage.jsx:292"
+  ],
+  "held": ""
+ },
+ {
+  "n": 765,
+  "id": "U23-c008",
+  "type": "look",
+  "kind": "look",
+  "page": "Account, Subscription",
+  "where": "for someone who has left Cartographer and still holds five or more settlements: the part \u201cThe Founders\u2019 Hall\u201d",
+  "old": "A dark box with a gold edge and a shadow, a second box inside it, and a bar that fills under \u201c{n} of 30 chairs held.\u201d",
+  "new": "The same words on the paper, under a hairline, with the site\u2019s own button; no box and no bar",
+  "why": "The rest of Account stands on the paper between hairlines, and this is a dark poster in the middle of it. The count already says in words what the bar draws.",
+  "files": [
+   "src/components/pricing/FounderTile.jsx:111",
+   "src/components/pricing/FounderTile.jsx:138",
+   "src/components/pricing/FounderTile.jsx:145",
+   "src/components/pricing/FounderTile.jsx:156"
+  ],
+  "held": ""
+ },
+ {
+  "n": 766,
+  "id": "U23-r036",
+  "type": "order",
+  "kind": "list",
+  "page": "Forge, for a visitor who has used the day\u2019s forge",
+  "where": "the first and the third of the three lines under Cartographer",
+  "old": "\u00b7 Advance time and run the region for years Under development / \u00b7 Wars that resolve themselves, and a living pantheon Under development",
+  "new": "\u00b7 Unlimited saved settlements / \u00b7 30 credits every month",
+  "why": "The plan is sold to a newcomer with things nobody can have yet. These two open at launch, in the words of the Pricing table; the line between them, \u201cCampaigns\u201d, stands in a row of its own.",
+  "files": [
+   "src/copy/en.js:579",
+   "src/copy/en.js:581",
+   "src/components/AnonTierTeaser.jsx:78",
+   "src/components/pricing/PricingTierCards.jsx:35",
+   "src/components/pricing/closedLines.js:23",
+   "src/components/pricing/closedLines.js:24"
+  ],
+  "held": "plans"
+ }
+]

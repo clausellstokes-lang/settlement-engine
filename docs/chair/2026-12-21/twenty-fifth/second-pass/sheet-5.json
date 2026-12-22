@@ -1,0 +1,1420 @@
+[
+ {
+  "n": 369,
+  "id": "U15-r025",
+  "type": "word",
+  "kind": "string",
+  "page": "Every page that changes a settlement",
+  "where": "the one line on the page of a settlement that holds custom content",
+  "old": "This settlement holds custom content, so nothing can be added here.",
+  "new": "This settlement holds custom content, so it cannot be changed here.",
+  "why": "The same line stands on a person\u2019s page and on the page of whom an institution backs, where nothing is being added.",
+  "files": [
+   "src/copy/townPages.js:51",
+   "src/copy/townPages.js:228"
+  ],
+  "held": ""
+ },
+ {
+  "n": 370,
+  "id": "U15-r030",
+  "type": "consistency",
+  "kind": "template",
+  "page": "Every page that changes a settlement",
+  "where": "three reasons in the opened entries",
+  "old": "Outside ${\u2026}'s themes. / ${\u2026}'s crises were chosen when it was forged. / One of ${\u2026}'s institutions may import it.",
+  "new": "Outside ${\u2026}\u2019s themes. / ${\u2026}\u2019s crises were chosen when it was forged. / One of ${\u2026}\u2019s institutions may import it.",
+  "why": "The site\u2019s own form is the curly apostrophe; these three still have the straight one.",
+  "files": [
+   "src/copy/townFit.js:122",
+   "src/copy/townFit.js:202",
+   "src/copy/townFit.js:204",
+   "src/copy/townFit.js:252",
+   "src/copy/townFit.js:302",
+   "src/copy/townFit.js:317"
+  ],
+  "held": ""
+ },
+ {
+  "n": 371,
+  "id": "U15-r001",
+  "type": "fault",
+  "kind": "heading",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution; Add an NPC: the heading of the group and its line in the bookmark; the group in the Affiliation list",
+  "old": "Defense",
+  "new": "Defence",
+  "why": "The Compendium\u2019s own list of institutions already prints Defence; this page alone has the American spelling.",
+  "files": [
+   "src/components/townPages/TownAddingPage.jsx:386",
+   "src/components/townPages/TownAddingPage.jsx:387",
+   "src/components/townPages/TownPersonPage.jsx:379"
+  ],
+  "held": ""
+ },
+ {
+  "n": 372,
+  "id": "U15-r012",
+  "type": "fault",
+  "kind": "template",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution: a reason in the opened entry",
+  "old": "${\u2026} nearby ${\u2026} it out.",
+  "new": "The land nearby rules it out: ${\u2026}.",
+  "why": "It prints Marshlands nearby rules it out; the new line is right for one name or two, with the names in lower case.",
+  "files": [
+   "src/copy/townFit.js:114",
+   "src/copy/townFit.js:115",
+   "src/copy/townFit.js:116"
+  ],
+  "held": ""
+ },
+ {
+  "n": 373,
+  "id": "U15-r017",
+  "type": "fault",
+  "kind": "template",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution: What changes, under Left as it was",
+  "old": "${\u2026} still stands, with no members. / ${\u2026} stays and is not taken in. / ${\u2026} still has no person of its own.",
+  "new": "${\u2026}: still standing, with no members. / ${\u2026}: not taken in. / ${\u2026}: still no NPC.",
+  "why": "The same plural names break these: Taverns still has no person of its own.",
+  "files": [
+   "src/copy/townPages.js:169",
+   "src/copy/townPages.js:171",
+   "src/copy/townPages.js:175"
+  ],
+  "held": ""
+ },
+ {
+  "n": 374,
+  "id": "U15-c001",
+  "type": "fault",
+  "kind": "template",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution: What changes, under Left as it was",
+  "old": "${\u2026} is still listed in a power that no longer stands. (once for each person: 54 times in a city that is given a small council)",
+  "new": "Still listed in ${\u2026}, a power that is gone: ${\u2026} NPCs.",
+  "why": "One new institution can fill the page with the same sentence, and it never says which power is gone.",
+  "files": [
+   "src/copy/townPages.js:170",
+   "src/components/townPages/TownAddingPage.jsx:137",
+   "src/domain/townEdit/houseAdd.js:225"
+  ],
+  "held": ""
+ },
+ {
+  "n": 375,
+  "id": "U15-c007",
+  "type": "fault",
+  "kind": "template",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution: the first reason in the opened entry of an institution for a larger size that asks for no number of people itself",
+  "old": "${\u2026} is for a ${\u2026}: ${\u2026} people or more. ${\u2026} is a ${\u2026} of ${\u2026}. (Market square is for a town: 300 people or more. Husey is a village of 360.)",
+  "new": "For a ${\u2026}. ${\u2026} is a ${\u2026} of ${\u2026}.",
+  "why": "The sizes overlap: half of all thorpes and a quarter of villages already have the people the line asks for, so it contradicts itself; where an institution asks for a number of its own, the number stays.",
+  "files": [
+   "src/copy/townFit.js:100",
+   "src/copy/townFit.js:101",
+   "src/copy/townFit.js:102"
+  ],
+  "held": ""
+ },
+ {
+  "n": 376,
+  "id": "U15-c026",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution; the Compendium: Services, in the opened entry of sixteen institutions",
+  "old": "Labor hire / Laborer hire / Labor placement / Heavy labor / Skilled labor matching / Emergency defense / Perimeter defense / Apprenticeship programs / Lumber milling / Organised games / Price stabilisation / Seasonal specialties / Cordage (specialty) / Specialty markets / Specialty repairs",
+  "new": "Labour hire / Labourer hire / Labour placement / Heavy labour / Skilled labour matching / Emergency defence / Perimeter defence / Apprenticeship programmes / Timber milling / Organized games / Price stabilization / Seasonal specialities / Cordage (speciality) / Speciality markets / Speciality repairs",
+  "why": "The settlement\u2019s own Services page prints such names through a table of the site\u2019s spellings; this entry does not read it.",
+  "files": [
+   "src/components/townPages/TownAddingPage.jsx:83",
+   "src/components/compendium/CatalogTabs.jsx:434",
+   "src/components/compendium/CatalogTabs.jsx:449",
+   "src/domain/display/institutionDisplayName.js:131"
+  ],
+  "held": ""
+ },
+ {
+  "n": 377,
+  "id": "U15-c028",
+  "type": "fault",
+  "kind": "template",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution: a reason in the opened entry, where another institution stands in its place",
+  "old": "Only one of its kind stands in a settlement, and ${\u2026} has ${\u2026}.",
+  "new": "${\u2026} has ${\u2026} instead.",
+  "why": "It is said of a monastic house where a house of worship stands, though towns and cities are often forged with both.",
+  "files": [
+   "src/copy/townFit.js:119"
+  ],
+  "held": ""
+ },
+ {
+  "n": 378,
+  "id": "U15-c030",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution: What changes, where the new institution takes in a smaller one (six of the 123 tried in the city pictured; for the Mages\u2019 guild eight things stand in both lists)",
+  "old": "Added: Export: Spellcasting (minor), Export: Magical identification, The Merchant Bloc / Removed: Export: Spellcasting (minor), Export: Magical identification, The Merchant Bloc",
+  "new": null,
+  "why": "Each of these stands the same before and after, yet the page says that it was both added and removed.",
+  "files": [
+   "src/components/townPages/TownAddingPage.jsx:125",
+   "src/domain/townEdit/houseAdd.js:315"
+  ],
+  "held": ""
+ },
+ {
+  "n": 379,
+  "id": "U15-c009",
+  "type": "added",
+  "kind": "string",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution; Add a crisis; Add a trade good: under What changes, once a choice is made",
+  "old": "",
+  "new": "Save adds this one. Choosing another replaces it.",
+  "why": "Each Add quietly drops the one before it, so a maker who adds three and saves gets only the last.",
+  "files": [
+   "src/components/townPages/TownAddingPage.jsx:269",
+   "src/components/townPages/TownAddingPage.jsx:431",
+   "src/copy/townPages.js:36"
+  ],
+  "held": ""
+ },
+ {
+  "n": 380,
+  "id": "U15-c021",
+  "type": "added",
+  "kind": "string",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution; Add a trade good: under the search field, when the words typed name something the settlement already has",
+  "old": "",
+  "new": "${\u2026} already has ${\u2026}.",
+  "why": "A maker who searches for farmland where farmland stands is told that nothing matches, because the list leaves out what the settlement has.",
+  "files": [
+   "src/components/townPages/TownAddingPage.jsx:231",
+   "src/components/townPages/TownAddingPage.jsx:239",
+   "src/domain/townEdit/institutionChoices.js:73",
+   "src/copy/townPages.js:78"
+  ],
+  "held": ""
+ },
+ {
+  "n": 381,
+  "id": "U15-r018",
+  "type": "word",
+  "kind": "template",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution: the first reason in the opened entry of an institution that does not fit",
+  "old": "${\u2026} is for a ${\u2026}. / ${\u2026} is for a ${\u2026} or larger. / ${\u2026} is for a ${\u2026} up to a ${\u2026}. / ${\u2026} needs ${\u2026} people. ${\u2026} has ${\u2026}.",
+  "new": "For a ${\u2026}. / For a ${\u2026} or larger. / For a ${\u2026} or a ${\u2026}. / For a ${\u2026}, a ${\u2026} or a ${\u2026}. / Needs ${\u2026} people. ${\u2026} has ${\u2026}.",
+  "why": "The name stands just above, and a plural name breaks the sentence (Merchant guilds is for a town); the other reasons begin without the name.",
+  "files": [
+   "src/copy/townFit.js:74",
+   "src/copy/townFit.js:75",
+   "src/copy/townFit.js:76",
+   "src/copy/townFit.js:102",
+   "src/copy/townFit.js:104",
+   "src/copy/townFit.js:105"
+  ],
+  "held": ""
+ },
+ {
+  "n": 382,
+  "id": "U15-r019",
+  "type": "word",
+  "kind": "template",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution: the small note under each name whose size is not the settlement\u2019s (for a village, 209 of the 273 names)",
+  "old": "Larger than a ${\u2026}. / Smaller than a ${\u2026}.",
+  "new": "For a larger settlement. / For a smaller settlement.",
+  "why": "Town watch, Larger than a village reads as if the watch were larger than a village; the note is about the settlement it is for.",
+  "files": [
+   "src/copy/townFit.js:142",
+   "src/components/townPages/TownAddingPage.jsx:392",
+   "src/components/townPages/TownAddingPage.jsx:401"
+  ],
+  "held": ""
+ },
+ {
+  "n": 383,
+  "id": "U15-r020",
+  "type": "word",
+  "kind": "string",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution; Add a crisis: the red warning above Add anyway",
+  "old": "{town} would not be forged with it, so parts of the town may stop adding up. / {town} is never forged with it, even when it is forced, so parts of the town may stop adding up. / {town} would not be forged with this crisis, so parts of the town may stop adding up.",
+  "new": "{town} would not be forged with it, so parts of the settlement may stop adding up. / {town} is never forged with it, even when it is forced, so parts of the settlement may stop adding up. / {town} would not be forged with this crisis, so parts of the settlement may stop adding up.",
+  "why": "A thorpe, a village and a city are not towns; the site\u2019s word for all of them is settlement.",
+  "files": [
+   "src/copy/townFit.js:159",
+   "src/copy/townFit.js:160",
+   "src/copy/townFit.js:162"
+  ],
+  "held": ""
+ },
+ {
+  "n": 384,
+  "id": "U15-r028",
+  "type": "word",
+  "kind": "string",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution; Add a trade good: under the search field, when no row matches",
+  "old": "Nothing found.",
+  "new": "No institution matches this search. Clear it to see the list. / No trade good matches this search. Clear it to see the list.",
+  "why": "The Compendium already says the first over the same list, and it tells the reader the way back.",
+  "files": [
+   "src/copy/townPages.js:78",
+   "src/components/townPages/TownAddingPage.jsx:239",
+   "src/components/compendium/CatalogTabs.jsx:545"
+  ],
+  "held": ""
+ },
+ {
+  "n": 385,
+  "id": "U15-r029",
+  "type": "word",
+  "kind": "hover note",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution; the Compendium: the note on the mark Core",
+  "old": "Always appears at this size.",
+  "new": "Always appears at its size.",
+  "why": "The mark stands almost only on institutions of another size, so this size reads as the settlement\u2019s own; the Compendium\u2019s sentence already says at its size.",
+  "files": [
+   "src/copy/townPages.js:34",
+   "src/components/compendium/CatalogTabs.jsx:555"
+  ],
+  "held": ""
+ },
+ {
+  "n": 386,
+  "id": "U15-c022",
+  "type": "word",
+  "kind": "template",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution: a reason in the opened entry of three institutions",
+  "old": "Needs ${\u2026} land.",
+  "new": "Needs ${\u2026}.",
+  "why": "It prints Needs plains or hills land; without the last word all three read well: Needs forest, Needs desert, Needs plains or hills.",
+  "files": [
+   "src/copy/townFit.js:113"
+  ],
+  "held": ""
+ },
+ {
+  "n": 387,
+  "id": "U15-c023",
+  "type": "word",
+  "kind": "template",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution: the reasons in the opened entry, where two of them say one thing",
+  "old": "Only one of its kind stands in a settlement, and ${\u2026} has Daily markets. (above: ${\u2026} already has its larger form, Daily markets.) / Not forged on this route. (under: Needs a port or river route.) / Not found on a road route. (above: Needs the sea.) / The land here cannot support it. (under: Needs forest land.)",
+  "new": null,
+  "why": "Each says again what the line beside it says; the page already keeps one line for one fact where a number of people is asked for twice.",
+  "files": [
+   "src/components/townPages/TownAddingPage.jsx:65",
+   "src/copy/townFit.js:112",
+   "src/copy/townFit.js:119",
+   "src/copy/townFit.js:124",
+   "src/copy/townFit.js:126"
+  ],
+  "held": ""
+ },
+ {
+  "n": 388,
+  "id": "U15-c024",
+  "type": "word",
+  "kind": "action",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution; the settlement\u2019s Institutions, Services and Economics pages; the Compendium: eight names in the lists",
+  "old": "Multiple adventurers' guilds / Multiple garrisons / Multiple market squares / Multiple water sources / Multiple monasteries / Multiple courthouses / Multiple court buildings / Multiple theatres",
+  "new": "Adventurers\u2019 guilds / Garrisons / Market squares / Water sources / Monasteries / Courthouses / Court buildings / Theatres",
+  "why": "The plural already says there are several; Multiple is a count from the catalogue, as Inn (multiple) was before the settlement\u2019s own page began to print Inns.",
+  "files": [
+   "src/domain/display/institutionDisplayName.js:193",
+   "src/domain/display/institutionDisplayName.js:120",
+   "src/data/institutionalCatalog.js:1404"
+  ],
+  "held": ""
+ },
+ {
+  "n": 389,
+  "id": "U15-c029",
+  "type": "word",
+  "kind": "template",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution: a reason in the opened entry, in an isolated settlement (about seventeen institutions say it there)",
+  "old": "Not found on an isolated route. / Needs a road, isolated or crossroads route.",
+  "new": "Not found in an isolated settlement. / Needs a road or crossroads route, or none.",
+  "why": "An isolated settlement has no route; the lines about trade goods already say an isolated village.",
+  "files": [
+   "src/copy/townFit.js:37",
+   "src/copy/townFit.js:108",
+   "src/copy/townFit.js:112"
+  ],
+  "held": ""
+ },
+ {
+  "n": 390,
+  "id": "U15-r031",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution; the settlement\u2019s Institutions page; the Compendium: the name of the village\u2019s alehouse",
+  "old": "Ale house",
+  "new": "Alehouse",
+  "why": "A hamlet\u2019s is Alehouse and a village\u2019s Ale house, two spellings of one word a few rows apart; the size beside each tells them apart.",
+  "files": [
+   "src/domain/display/institutionDisplayName.js:193",
+   "src/data/institutionalCatalog.js:365"
+  ],
+  "held": ""
+ },
+ {
+  "n": 391,
+  "id": "U15-r032",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution; the Compendium: the names in the list (21 of them), in Takes in, in the reasons and in What changes; the words in brackets that describe a house, such as part-time, stay",
+  "old": "Taverns (5-20) / Inn (multiple) / Merchant guilds (3-8) / Craft guilds (30-80) / Dwellings (1-8) / Housing (75-650 households) / Sawmill (commercial) / Fence (word of mouth) / Thieves' guild (powerful) / Healer (divine, 1st level) / Message network (high magic)",
+  "new": "Taverns / Inns / Merchant guilds / Craft guilds / Dwellings / Housing / Sawmill / Fence / Thieves\u2019 guild / Healer / Message network",
+  "why": "The brackets sort the catalogue; once added, the settlement\u2019s own pages print the name without them, so one institution has two names.",
+  "files": [
+   "src/components/townPages/TownAddingPage.jsx:50",
+   "src/copy/townFit.js:23",
+   "src/components/compendium/CatalogTabs.jsx:553",
+   "src/domain/display/institutionDisplayName.js:212"
+  ],
+  "held": ""
+ },
+ {
+  "n": 392,
+  "id": "U15-r033",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution; the settlement\u2019s Institutions page; the Compendium: four names in the lists",
+  "old": "Elder Grove Council / Grove Circle / Druid Circle / Warden's Lodge",
+  "new": "Elder grove council / Grove circle / Druid circle / Warden\u2019s lodge",
+  "why": "Warden\u2019s Lodge stands seven rows under Veteran\u2019s lodge; every other institution has one capital.",
+  "files": [
+   "src/data/institutionalCatalog.js:1015",
+   "src/data/institutionalCatalog.js:1314",
+   "src/data/houseNamesByCulture.js:23",
+   "src/domain/display/institutionDisplayName.js:193"
+  ],
+  "held": ""
+ },
+ {
+  "n": 393,
+  "id": "U15-r034",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution; the settlement\u2019s Institutions page; the Compendium: five names in the lists",
+  "old": "Docks/port facilities / Weavers/Textile workers / Colosseum/arena / Small prison/stocks / Palace/government complex",
+  "new": "Docks and wharves / Weavers and textile workers / Great arena / Small prison and stocks / Palace and government complex",
+  "why": "A slash is a note to oneself, not a name; the first and the third are names the site already prints for some cultures.",
+  "files": [
+   "src/domain/display/institutionDisplayName.js:112",
+   "src/data/institutionalCatalog.js:481",
+   "src/data/institutionalCatalog.js:765",
+   "src/data/institutionalCatalog.js:1182",
+   "src/data/institutionalCatalog.js:1200",
+   "src/data/institutionalCatalog.js:1654",
+   "src/data/houseNamesByCulture.js:96",
+   "src/data/houseNamesByCulture.js:98"
+  ],
+  "held": ""
+ },
+ {
+  "n": 394,
+  "id": "U15-r035",
+  "type": "consistency",
+  "kind": "spoken name",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution: what a screen reader hears for each row",
+  "old": "Subsistence farmingCoreSmaller than a village. Size: Thorpe to hamlet",
+  "new": "Subsistence farming, core. For a smaller settlement. Size: Thorpe to hamlet",
+  "why": "The name and the mark run together as one word when read aloud (farmingCore); the rows of crises and trade goods already have a clean spoken name.",
+  "files": [
+   "src/components/townPages/TownAddingPage.jsx:398",
+   "src/components/townPages/TownAddingPage.jsx:400"
+  ],
+  "held": ""
+ },
+ {
+  "n": 395,
+  "id": "U15-c014",
+  "type": "consistency",
+  "kind": "template",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution; Add a crisis; Add a trade good; Add an NPC: What changes, under Added and Removed",
+  "old": "Religion / Military",
+  "new": "Power: Religion / Power: Military",
+  "why": "A power stands there bare, so Famine seems to add religion and remove the military; goods beside it already say Export and Import.",
+  "files": [
+   "src/components/townPages/TownAddingPage.jsx:101",
+   "src/copy/townPages.js:150"
+  ],
+  "held": ""
+ },
+ {
+  "n": 396,
+  "id": "U15-c015",
+  "type": "consistency",
+  "kind": "template",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution; Add a crisis: What changes, under Added, for the person who comes with it",
+  "old": "Ah Itzam Huchim",
+  "new": "Ah Itzam Huchim, Fishmonger",
+  "why": "A name alone does not say who has come; Add an NPC already prints the name and the role.",
+  "files": [
+   "src/components/townPages/TownAddingPage.jsx:102",
+   "src/copy/townPages.js:122"
+  ],
+  "held": ""
+ },
+ {
+  "n": 397,
+  "id": "U15-c025",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution; the settlement\u2019s Institutions page; the Compendium: one name in the lists",
+  "old": "Access to external mill",
+  "new": "Access to a mill",
+  "why": "Its neighbour is Access to a temple; external is a planner\u2019s word, and access already says that the mill stands elsewhere.",
+  "files": [
+   "src/domain/display/institutionDisplayName.js:112",
+   "src/data/institutionalCatalog.js:610",
+   "src/data/institutionalCatalog.js:611"
+  ],
+  "held": ""
+ },
+ {
+  "n": 398,
+  "id": "U15-c027",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution; the Compendium: Flows into, in the opened entry of eighteen institutions: each good once, and each with a capital",
+  "old": "Pottery and ceramics, Barrels and containers, Fired brick, Roof tiles, Drainage pipes, pottery, bricks / Refined iron ingots, Pig iron, Cast iron goods, tools, weapons, armor, nails, cookware, wire, decorative items, jewelry, coins, religious items",
+  "new": "Pottery and ceramics, Barrels and containers, Fired brick, Roof tiles, Drainage pipes / Refined iron ingots, Pig iron, Cast iron goods, Tools, Weapons, Armour, Nails, Cookware, Wire, Decorative items, Jewellery, Coins, Religious items",
+  "why": "A second list is joined on in small letters: some of it says again what stands before it, and armor and jewelry are American.",
+  "files": [
+   "src/domain/compendium/institutionFacts.js:63",
+   "src/components/townPages/TownAddingPage.jsx:84",
+   "src/components/compendium/CatalogTabs.jsx:435",
+   "src/components/compendium/CatalogTabs.jsx:450"
+  ],
+  "held": ""
+ },
+ {
+  "n": 399,
+  "id": "U15-c031",
+  "type": "consistency",
+  "kind": "template",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution: three lines about a larger or a smaller form, only where both print one name (four to eight rows in a town or larger, once U15-r031, U15-r032 and U15-c024 are built)",
+  "old": "${\u2026} already has its larger form, Merchant guilds (15-40). / Takes in Merchant guilds (3-8). / Added: Merchant guilds (15-40). Removed: Merchant guilds (3-8).",
+  "new": "${\u2026} already has its larger form. / Takes in the smaller one. / Added: Merchant guilds, for a city. Removed: Merchant guilds, for a town.",
+  "why": "Once the numbers go, two sizes of one institution print alike, and each of these lines would name the very thing it stands under.",
+  "files": [
+   "src/copy/townFit.js:129",
+   "src/copy/townFit.js:147",
+   "src/components/townPages/TownAddingPage.jsx:100"
+  ],
+  "held": ""
+ },
+ {
+  "n": 400,
+  "id": "U15-c019",
+  "type": "order",
+  "kind": "heading",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution; Add a crisis; the Compendium; Forge, Designer mode: the eleven groups of institutions (on the page, in the bookmark, in the Compendium); the fifteen crises (here, in the Compendium, on the page that forges)",
+  "old": "Economy, Crafts, Religious, Government, Infrastructure and six more / Under siege, Famine, Under occupation, Politically fractured and eleven more",
+  "new": "The same groups and the same crises, A to Z",
+  "why": "The settlement\u2019s own Institutions page lists the same groups A to Z, and nothing says what order the crises follow; the institutions inside a group keep their order by size.",
+  "files": [
+   "src/domain/townEdit/institutionChoices.js:89",
+   "src/components/townPages/TownAddingPage.jsx:386",
+   "src/domain/townEdit/crisisChoices.js:31",
+   "src/components/townPages/TownAddingPage.jsx:352",
+   "src/components/compendium/CatalogTabs.jsx:512",
+   "src/components/compendium/CatalogTabs.jsx:312",
+   "src/components/ConfigurationPanel.jsx:100"
+  ],
+  "held": ""
+ },
+ {
+  "n": 401,
+  "id": "U15-r048",
+  "type": "look",
+  "kind": "look",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution: the word SIZE above the right-hand column of each group",
+  "old": "SIZE ends 24 px short of the edge its values stand on",
+  "new": "SIZE ends on the same edge as its values",
+  "why": "It is the only thing in the column that is out of line, once in each of eleven groups.",
+  "files": [
+   "src/components/townPages/townPages.css:23"
+  ],
+  "held": ""
+ },
+ {
+  "n": 402,
+  "id": "U15-r052",
+  "type": "look",
+  "kind": "look",
+  "page": "Add an institution",
+  "where": "A settlement's page, Add an institution: the mark Core",
+  "old": "Core is explained only when the pointer rests on it",
+  "new": "The same sentence stands in the opened entry of a Core institution, under its description",
+  "why": "A keyboard, a touch screen and a reader in a hurry never meet the note.",
+  "files": [
+   "src/components/townPages/TownAddingPage.jsx:400",
+   "src/components/townPages/TownAddingPage.jsx:406"
+  ],
+  "held": ""
+ },
+ {
+  "n": 403,
+  "id": "U15-r005",
+  "type": "fault",
+  "kind": "string",
+  "page": "Add a crisis",
+  "where": "A settlement's page, Add a crisis; Add a trade good: the last line of What changes, under Left as it was",
+  "old": "One more thing stays as it was.",
+  "new": null,
+  "why": "It stands under every added crisis and export, names nothing, and says one thing where there are often several.",
+  "files": [
+   "src/copy/townPages.js:179",
+   "src/components/townPages/TownAddingPage.jsx:138"
+  ],
+  "held": ""
+ },
+ {
+  "n": 404,
+  "id": "U15-c012",
+  "type": "fault",
+  "kind": "template",
+  "page": "Add a crisis",
+  "where": "A settlement's page, Add a crisis: a reason in the opened entry, where two crises stand already",
+  "old": "${\u2026} already has ${\u2026} crises, the most a settlement is forged with.",
+  "new": "${\u2026} already has ${\u2026} crises, the most that come by chance.",
+  "why": "A maker can choose any number of them when forging a settlement, and five then stand.",
+  "files": [
+   "src/copy/townFit.js:203"
+  ],
+  "held": ""
+ },
+ {
+  "n": 405,
+  "id": "U15-r006",
+  "type": "added",
+  "kind": "string",
+  "page": "Add a crisis",
+  "where": "A settlement's page, Add a crisis; Add a trade good; a new name: under Left as it was, each only when it was left, and never when the same page stands under Changed",
+  "old": "",
+  "new": "NPCs / History / Income sources / Some words still use the old name.",
+  "why": "With the empty line gone, these say what really stayed: a crisis leaves the NPCs and the history, an export leaves the income, a new name leaves some words.",
+  "files": [
+   "src/copy/townPages.js:161",
+   "src/domain/townEdit/houseCrisis.js:387",
+   "src/domain/townEdit/houseCrisis.js:388",
+   "src/domain/townEdit/houseGoods.js:195",
+   "src/domain/townEdit/houseGoods.js:196",
+   "src/domain/townEdit/personAttribute.js:489",
+   "src/domain/townEdit/powerRename.js:100"
+  ],
+  "held": ""
+ },
+ {
+  "n": 406,
+  "id": "U15-r002",
+  "type": "fault",
+  "kind": "label",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good: the label of the group under Exports; the settlement\u2019s Economics page and its print say the same",
+  "old": "Defense & Security",
+  "new": "Defence & security",
+  "why": "The American spelling stands directly above the trade good Defence services.",
+  "files": [
+   "src/components/townPages/TownAddingPage.jsx:341",
+   "src/components/new/tabs/EconomicsTab.jsx:208",
+   "src/pdf/sections/SupplyChainFlow.jsx:226",
+   "src/pdf/sections/Services.jsx:277",
+   "src/data/supplyChainData.js:910"
+  ],
+  "held": ""
+ },
+ {
+  "n": 407,
+  "id": "U15-r003",
+  "type": "fault",
+  "kind": "action",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good: the names in both lists, their search, What changes, and Flows into on Add an institution",
+  "old": "Advanced weapons and armor / Fine metalwork and jewelry / Draft horses / Draft camels / Draft animals / Sulfur / Sulfur and alum / Sulfur and brimstone",
+  "new": "Advanced weapons and armour / Fine metalwork and jewellery / Draught horses / Draught camels / Draught animals / Sulphur / Sulphur and alum / Sulphur and brimstone",
+  "why": "The page that forges a settlement and the print already say these in British spelling; here they are still American.",
+  "files": [
+   "src/components/townPages/TownAddingPage.jsx:84",
+   "src/components/townPages/TownAddingPage.jsx:103",
+   "src/components/townPages/TownAddingPage.jsx:104",
+   "src/components/townPages/TownAddingPage.jsx:162",
+   "src/components/townPages/TownAddingPage.jsx:228",
+   "src/components/townPages/TownAddingPage.jsx:229",
+   "src/components/townPages/TownAddingPage.jsx:431",
+   "src/copy/townFit.js:273",
+   "src/copy/townFit.js:316",
+   "src/components/new/tabs/EconomicsTab.jsx:142",
+   "src/components/compendium/CatalogTabs.jsx:435",
+   "src/components/compendium/CatalogTabs.jsx:450",
+   "src/domain/display/goodNamesPrinted.js:20"
+  ],
+  "held": ""
+ },
+ {
+  "n": 408,
+  "id": "U15-r004",
+  "type": "fault",
+  "kind": "action",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good: the lists under Exports and Imports",
+  "old": "Market taxes / Trade access fees / Strategic control / Poor relief / Civil disputes / Criminal trials / Public proclamations / Quarantine / Sanctuary / Safe houses (and about fifty more of the same kind; goods that can be carried, such as Honey and beeswax or Broadsheets, stay)",
+  "new": null,
+  "why": "Nobody sends out or brings in a tax or a trial: the simulator never exports them, and each opens on a refusal.",
+  "files": [
+   "src/domain/townEdit/goodFit.js:56",
+   "src/domain/townEdit/goodFit.js:235",
+   "src/domain/townEdit/houseGoods.js:116",
+   "src/components/townPages/TownAddingPage.jsx:339",
+   "src/components/townPages/TownAddingPage.jsx:344"
+  ],
+  "held": ""
+ },
+ {
+  "n": 409,
+  "id": "U15-r013",
+  "type": "fault",
+  "kind": "template",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good: a reason in the opened entry",
+  "old": "Needs ${\u2026} nearby.",
+  "new": "No ${\u2026} nearby.",
+  "why": "Many of the names are singular, so it prints Needs stone quarry nearby; the new line is right for one and for many.",
+  "files": [
+   "src/copy/townFit.js:253"
+  ],
+  "held": ""
+ },
+ {
+  "n": 410,
+  "id": "U15-r022",
+  "type": "fault",
+  "kind": "template",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good: three reasons in the opened entry of an export; said once where two of them stand together",
+  "old": "Its trade is not at work in ${\u2026}. / No institution in ${\u2026} makes it. / Its trade in ${\u2026} exports two goods, and this is not one of them.",
+  "new": "${\u2026} does not produce it for export.",
+  "why": "All three are often untrue: a town with a tanner and a cobblers\u2019 guild is told that no institution makes Leather goods, and a city with a hospital that the trade of Medical treatment is not at work.",
+  "files": [
+   "src/copy/townFit.js:256",
+   "src/copy/townFit.js:258",
+   "src/copy/townFit.js:259"
+  ],
+  "held": ""
+ },
+ {
+  "n": 411,
+  "id": "U15-c002",
+  "type": "fault",
+  "kind": "string",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good: the first line in every opened export, in most towns and cities",
+  "old": "{town} already exports twelve goods, the most a settlement is forged with.",
+  "new": null,
+  "why": "It is untrue: the city pictured exports eighteen and some are forged with twenty-two; an added good always stands, so the line has nothing to say.",
+  "files": [
+   "src/copy/townFit.js:166",
+   "src/copy/townFit.js:272",
+   "src/domain/townEdit/goodFit.js:214",
+   "src/components/townPages/TownAddingPage.jsx:164"
+  ],
+  "held": ""
+ },
+ {
+  "n": 412,
+  "id": "U15-c003",
+  "type": "fault",
+  "kind": "template",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good: a reason in the opened entry of goods that are not food",
+  "old": "${\u2026} eats all the food it grows. (under Teleportation, Iron ore, Belts and straps, Quarried stone, Trained falcons)",
+  "new": "${\u2026} does not produce it for export.",
+  "why": "A good its trade does not make is told that the food is eaten; the line is right for food alone.",
+  "files": [
+   "src/domain/townEdit/goodFit.js:198",
+   "src/copy/townFit.js:257",
+   "src/copy/townFit.js:258"
+  ],
+  "held": ""
+ },
+ {
+  "n": 413,
+  "id": "U15-c004",
+  "type": "fault",
+  "kind": "template",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good: a note in the opened entry",
+  "old": "Counted under ${\u2026}, which ${\u2026} already exports. / Counted under ${\u2026}, which ${\u2026} already imports.",
+  "new": "${\u2026} already exports a good of the same kind: ${\u2026}. / ${\u2026} already imports a good of the same kind: ${\u2026}.",
+  "why": "Once added, the good stands in the list under its own name and is counted under nothing.",
+  "files": [
+   "src/copy/townFit.js:273",
+   "src/copy/townFit.js:316"
+  ],
+  "held": ""
+ },
+ {
+  "n": 414,
+  "id": "U15-c005",
+  "type": "fault",
+  "kind": "action",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good: the list under Imports",
+  "old": "Grain export / Bulk food exports / Date export",
+  "new": null,
+  "why": "Three exports stand in the list of imports, and choosing one prints Import: Grain export.",
+  "files": [
+   "src/domain/townEdit/houseGoods.js:116",
+   "src/components/townPages/TownAddingPage.jsx:344"
+  ],
+  "held": ""
+ },
+ {
+  "n": 415,
+  "id": "U15-c006",
+  "type": "fault",
+  "kind": "action",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good; Economics: the list under Exports, What changes, and the settlement\u2019s own Exports",
+  "old": "Exotic imports",
+  "new": "Exotic goods",
+  "why": "An export cannot be called an import; What changes would say Export: Exotic imports.",
+  "files": [
+   "src/data/supplyChainData.js:887",
+   "src/domain/display/goodNamesPrinted.js:20",
+   "src/components/townPages/TownAddingPage.jsx:103"
+  ],
+  "held": ""
+ },
+ {
+  "n": 416,
+  "id": "U15-c008",
+  "type": "fault",
+  "kind": "template",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good: the opened entry of an export of a kind the settlement already imports (21 of the 237 goods in the city pictured), in place of the warning and Add anyway",
+  "old": "{town} would not be forged with exporting this, so parts of the town may stop adding up. / Add anyway / One more thing stays as it was.",
+  "new": "${\u2026} imports ${\u2026}, so it cannot export this.",
+  "why": "The maker presses Add anyway and Save, the good never enters the exports, and nothing says why.",
+  "files": [
+   "src/domain/townEdit/goodFit.js:160",
+   "src/copy/townFit.js:245",
+   "src/domain/townEdit/houseGoods.js:196",
+   "src/components/townPages/TownAddingPage.jsx:168",
+   "src/generators/economy/customTradeEndpointIntegration.js:143"
+  ],
+  "held": ""
+ },
+ {
+  "n": 417,
+  "id": "U15-c010",
+  "type": "fault",
+  "kind": "template",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good: a reason or a note in the opened entry of an export, in a settlement under siege or occupied",
+  "old": "${\u2026} is under siege: nothing leaves it. / Under siege, ${\u2026} exports at most three goods, by sea. / Under occupation, ${\u2026} exports at most five goods, taxed.",
+  "new": "${\u2026} is under siege: little or nothing leaves it. / ${\u2026} is under siege: little leaves it, and only by sea. / ${\u2026} is under occupation: it exports less, and some of it is taxed.",
+  "why": "The figures are untrue: a city under siege still sends out legal and arcane services, and an occupied one exported thirteen goods, eight of them untaxed.",
+  "files": [
+   "src/copy/townFit.js:251",
+   "src/copy/townFit.js:274",
+   "src/copy/townFit.js:275"
+  ],
+  "held": ""
+ },
+ {
+  "n": 418,
+  "id": "U15-c011",
+  "type": "fault",
+  "kind": "template",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good: a reason in the opened entry of an import, in an isolated thorpe, hamlet or village",
+  "old": "${\u2026} is an isolated ${\u2026}: it imports nothing.",
+  "new": "${\u2026} is an isolated ${\u2026}: it imports little or nothing.",
+  "why": "A third of the isolated settlements forged for this check do import something, incense and candles for one.",
+  "files": [
+   "src/copy/townFit.js:301"
+  ],
+  "held": ""
+ },
+ {
+  "n": 419,
+  "id": "U15-c013",
+  "type": "fault",
+  "kind": "template",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good: a reason in the opened entry of most imports (221 of the 258 in the city pictured)",
+  "old": "Nothing in ${\u2026} needs it.",
+  "new": "${\u2026} does not need to import it.",
+  "why": "It is said of bread and iron in a city that bakes and smelts its own; the new line is true there and where nobody wants the good.",
+  "files": [
+   "src/copy/townFit.js:303"
+  ],
+  "held": ""
+ },
+ {
+  "n": 420,
+  "id": "U15-r021",
+  "type": "word",
+  "kind": "string",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good: the red warning above Add anyway",
+  "old": "{town} would not be forged with exporting this, so parts of the town may stop adding up. / {town} would not be forged with importing this, so parts of the town may stop adding up.",
+  "new": "{town} would not be forged with this export, so parts of the settlement may stop adding up. / {town} would not be forged with this import, so parts of the settlement may stop adding up.",
+  "why": "Forged with exporting this is not English a person would say; the crisis line already says forged with this crisis.",
+  "files": [
+   "src/copy/townFit.js:164",
+   "src/copy/townFit.js:168"
+  ],
+  "held": ""
+ },
+ {
+  "n": 421,
+  "id": "U15-c017",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good: the label of two groups under Exports",
+  "old": "Trade & Entrep\u00f4t / Criminal Economy",
+  "new": "Trade & transit / Underground economy",
+  "why": "The cards on the Economics page take these names; the same group should not carry another one here.",
+  "files": [
+   "src/components/townPages/TownAddingPage.jsx:341",
+   "src/data/supplyChainData.js:726",
+   "src/data/supplyChainData.js:1392"
+  ],
+  "held": ""
+ },
+ {
+  "n": 422,
+  "id": "U15-c020",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good; Economics: the lists under Exports and Imports, the settlement\u2019s own Exports, and the name of a card on Economics",
+  "old": "Milled lumber (three rows from Milled timber) / Timber & Lumber",
+  "new": "Milled timber (one row for both) / Timber",
+  "why": "One good stands twice in the list under two words, and lumber is the American one.",
+  "files": [
+   "src/domain/display/goodNamesPrinted.js:20",
+   "src/data/supplyChainData.js:250",
+   "src/data/supplyChainData.js:262",
+   "src/data/resourceData.js:53"
+  ],
+  "held": ""
+ },
+ {
+  "n": 423,
+  "id": "U15-r045",
+  "type": "order",
+  "kind": "action",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good: the groups under Exports, the goods in each group, and the goods under Imports",
+  "old": "Food Security, Raw Materials & Fuel, Manufacturing & Crafts, Trade & Entrep\u00f4t and seven more; the goods in the order they were written",
+  "new": "The groups A to Z, and the goods A to Z in each group and under Imports",
+  "why": "The Economics page already prints the same groups A to Z; here 241 exports and 260 imports follow no order a reader can use.",
+  "files": [
+   "src/components/townPages/TownAddingPage.jsx:339",
+   "src/components/townPages/TownAddingPage.jsx:344",
+   "src/domain/townEdit/goodFit.js:92"
+  ],
+  "held": ""
+ },
+ {
+  "n": 424,
+  "id": "U15-r049",
+  "type": "look",
+  "kind": "look",
+  "page": "Add a trade good",
+  "where": "A settlement's page, Add a trade good; Add an institution: the name of each group",
+  "old": "The name of a group stands about 10 px under the last row of the group before it, and 30 to 50 px above its own first row",
+  "new": "More room above the name than below it",
+  "why": "Each name reads as the foot of the group before it, not as the head of its own.",
+  "files": [
+   "src/components/townPages/townPages.css:55",
+   "src/components/townPages/townPages.css:56",
+   "src/components/townPages/TownAddingPage.jsx:341",
+   "src/components/townPages/TownAddingPage.jsx:387"
+  ],
+  "held": ""
+ },
+ {
+  "n": 425,
+  "id": "U15-r043",
+  "type": "added",
+  "kind": "field placeholder",
+  "page": "Add an NPC",
+  "where": "A settlement's page, Add an NPC: the empty line under Role, as its temporary text",
+  "old": "",
+  "new": "Choose a role or write your own",
+  "why": "The line is empty and unmarked, and nothing says that a role may be written as well as chosen, nor why Add stays off.",
+  "files": [
+   "src/components/townPages/TownPersonPage.jsx:428",
+   "src/copy/townPages.js:69"
+  ],
+  "held": ""
+ },
+ {
+  "n": 426,
+  "id": "U15-r026",
+  "type": "word",
+  "kind": "template",
+  "page": "Add an NPC",
+  "where": "A settlement's page, Add an NPC; A person's page; The powers (renaming, opens later): the refusal of a new name that a person already has",
+  "old": "Someone in ${\u2026} already has this name.",
+  "new": "Someone in ${\u2026} already has this name. Choose another.",
+  "why": "The other lines for a name that is taken end by saying what to do.",
+  "files": [
+   "src/copy/townPages.js:196",
+   "src/copy/townPages.js:203"
+  ],
+  "held": ""
+ },
+ {
+  "n": 427,
+  "id": "U15-c016",
+  "type": "word",
+  "kind": "string",
+  "page": "Add an NPC",
+  "where": "A settlement's page, Add an NPC; A person's page; The powers (renaming, opens later): the refusal of a name or a line that holds a hidden character, most often after a paste",
+  "old": "This name has a character that cannot be used. / This has a character that cannot be used.",
+  "new": "This name has a character that does not show. Type the name again. / This has a character that does not show. Type it again.",
+  "why": "Only characters that cannot be seen are refused, so the reader looks for a fault that is not on the screen.",
+  "files": [
+   "src/copy/townPages.js:198",
+   "src/copy/townPages.js:212"
+  ],
+  "held": ""
+ },
+ {
+  "n": 428,
+  "id": "U15-r044",
+  "type": "order",
+  "kind": "action",
+  "page": "Add an NPC",
+  "where": "A settlement's page, Add an NPC: the list under Role",
+  "old": "Fishmonger, Master fishmonger, Head shepherd, Dairy farmer, Beekeeper and 186 more, in the order the simulator keeps them",
+  "new": "The same roles, A to Z",
+  "why": "Nobody can find a role among 191 when nothing on the page says what order they follow.",
+  "files": [
+   "src/domain/townEdit/addPerson.js:107",
+   "src/components/townPages/TownPersonPage.jsx:388",
+   "src/components/townPages/TownPersonPage.jsx:431"
+  ],
+  "held": ""
+ },
+ {
+  "n": 429,
+  "id": "U15-r050",
+  "type": "look",
+  "kind": "look",
+  "page": "Add an NPC",
+  "where": "A settlement's page, Add an NPC: the list under Role",
+  "old": "Nine of the 191 roles show, in a box that scrolls with no sign that it does, and Add touches its last row",
+  "new": "The list fades at its foot while there is more below it, with room before Add",
+  "why": "A reader sees nine roles and takes them for all there are.",
+  "files": [
+   "src/components/townPages/townPages.css:101",
+   "src/components/townPages/TownPersonPage.jsx:430",
+   "src/components/townPages/TownPersonPage.jsx:438"
+  ],
+  "held": ""
+ },
+ {
+  "n": 430,
+  "id": "U15-r008",
+  "type": "fault",
+  "kind": "string",
+  "page": "A person\u2019s page",
+  "where": "A person's page; Add an NPC: the line that stands when the page itself does not load",
+  "old": "This was not changed. Try again.",
+  "new": "This page could not be shown. Reload the page.",
+  "why": "The reader changed nothing and has nothing to try again; these are the site\u2019s own words for a page that fails.",
+  "files": [
+   "src/components/townPages/TownPersonPage.jsx:141",
+   "src/components/townPages/TownPersonPage.jsx:398",
+   "src/copy/townPages.js:236"
+  ],
+  "held": ""
+ },
+ {
+  "n": 431,
+  "id": "U15-r009",
+  "type": "fault",
+  "kind": "string",
+  "page": "A person\u2019s page",
+  "where": "A person's page: after Save or a new name, when an institution, a quarter or the settlement already has the name",
+  "old": "This was not changed. Try again.",
+  "new": "This name is already used in ${\u2026}. Choose another.",
+  "why": "Trying the same name again fails every time; the line for a power\u2019s name already says why and what to do.",
+  "files": [
+   "src/domain/townEdit/personAttribute.js:440",
+   "src/copy/townPages.js:204",
+   "src/copy/townPages.js:236"
+  ],
+  "held": ""
+ },
+ {
+  "n": 432,
+  "id": "U15-r010",
+  "type": "fault",
+  "kind": "template",
+  "page": "A person\u2019s page",
+  "where": "A person's page; The powers (renaming, opens later): the refusal of a new name that a power already has",
+  "old": "Another power in ${\u2026} already has this name.",
+  "new": "A power in ${\u2026} already has this name. Choose another.",
+  "why": "A person\u2019s new name gets this line too, and a person is not another power; the act is missing as well.",
+  "files": [
+   "src/copy/townPages.js:202",
+   "src/domain/townEdit/personAttribute.js:440"
+  ],
+  "held": ""
+ },
+ {
+  "n": 433,
+  "id": "U15-r011",
+  "type": "fault",
+  "kind": "string",
+  "page": "A person\u2019s page",
+  "where": "A person's page; The powers (renaming, opens later): when the name is left empty",
+  "old": "This no longer fits. Choose another.",
+  "new": "Enter a name.",
+  "why": "An empty name is told that it no longer fits, as if a choice had been made.",
+  "files": [
+   "src/domain/townEdit/personAttribute.js:426",
+   "src/domain/townEdit/powerRename.js:57",
+   "src/copy/townPages.js:200"
+  ],
+  "held": ""
+ },
+ {
+  "n": 434,
+  "id": "U15-r014",
+  "type": "fault",
+  "kind": "heading",
+  "page": "A person\u2019s page",
+  "where": "A person's page: the section: its heading, its line in the bookmark, its field, its die, and the two notes under each choice",
+  "old": "Presentation",
+  "new": "How they deal",
+  "why": "What is chosen or typed under Presentation, and the word Disposition beside it, show on no page and in no print; only the line How they deal does, so the section should offer those lines under that name.",
+  "files": [
+   "src/copy/townPages.js:61",
+   "src/copy/townPages.js:62",
+   "src/components/townPages/TownPersonPage.jsx:85",
+   "src/components/townPages/TownPersonPage.jsx:348",
+   "src/components/townPages/TownPersonPage.jsx:349",
+   "src/components/new/npcComponents.jsx:350"
+  ],
+  "held": ""
+ },
+ {
+  "n": 435,
+  "id": "U15-r015",
+  "type": "fault",
+  "kind": "heading",
+  "page": "A person\u2019s page",
+  "where": "A person's page: the headings Standing, Title and Tie, for a person who has none",
+  "old": "Title (and Standing, and Tie), with nothing beneath",
+  "new": null,
+  "why": "Each heading is drawn even when there is nothing to say under it; it should stand only with its words.",
+  "files": [
+   "src/components/townPages/TownPersonPage.jsx:442",
+   "src/components/townPages/TownPersonPage.jsx:443",
+   "src/components/townPages/TownPersonPage.jsx:335"
+  ],
+  "held": ""
+ },
+ {
+  "n": 436,
+  "id": "U15-r053",
+  "type": "fault",
+  "kind": "prose",
+  "page": "A person\u2019s page",
+  "where": "A person's page: the line under Standing (and the line under Title should begin with a capital too)",
+  "old": "the stronger power here",
+  "new": "First of the Elder Council, the stronger power here",
+  "why": "The words were cut to fit a card that already says whom the person leads; alone on this page they call the person a power.",
+  "files": [
+   "src/components/townPages/TownPersonPage.jsx:292",
+   "src/components/townPages/TownPersonPage.jsx:442",
+   "src/components/townPages/TownPersonPage.jsx:443",
+   "src/domain/display/cardStandingRead.js:76",
+   "src/components/new/tabs/peopleView.js:173"
+  ],
+  "held": ""
+ },
+ {
+  "n": 437,
+  "id": "U15-r027",
+  "type": "word",
+  "kind": "action",
+  "page": "A person\u2019s page",
+  "where": "A person's page: the button under the heading Constraint",
+  "old": "Edit Constraint",
+  "new": "Edit constraint",
+  "why": "Every other button on the site has one capital.",
+  "files": [
+   "src/copy/townPages.js:118",
+   "src/components/townPages/TownPersonPage.jsx:368"
+  ],
+  "held": ""
+ },
+ {
+  "n": 438,
+  "id": "U15-r046",
+  "type": "order",
+  "kind": "action",
+  "page": "A person\u2019s page",
+  "where": "A person's page: the lists under Temperament and Flaw",
+  "old": "44 temperaments and 30 flaws, in no order",
+  "new": "The same words, A to Z",
+  "why": "They are single words, read like a list of names; in no order each must be read to find one.",
+  "files": [
+   "src/components/townPages/TownPersonPage.jsx:343",
+   "src/domain/townEdit/personAttribute.js:499"
+  ],
+  "held": ""
+ },
+ {
+  "n": 439,
+  "id": "U15-r051",
+  "type": "look",
+  "kind": "look",
+  "page": "A person\u2019s page",
+  "where": "A person's page; Add an NPC: the choices, beside those on the other adding pages",
+  "old": "Choices are large serif names on the left edge on three pages, and small bold sans words set in by 9 px on these two, with their second line back on the edge",
+  "new": "One face, one size and one left edge for every choice",
+  "why": "One kind of thing to choose is drawn in two ways.",
+  "files": [
+   "src/components/townPages/TownPersonPage.jsx:347",
+   "src/components/townPages/TownPersonPage.jsx:433",
+   "src/components/townPages/townPages.css:29"
+  ],
+  "held": ""
+ },
+ {
+  "n": 440,
+  "id": "U15-r007",
+  "type": "fault",
+  "kind": "string",
+  "page": "Who an institution backs",
+  "where": "the line that stands when the institution is gone",
+  "old": "This was not changed. Try again.",
+  "new": "This institution is no longer in ${\u2026}.",
+  "why": "Nothing was tried, so nothing failed; the institution has left the settlement, as the lines for a person and a power already say.",
+  "files": [
+   "src/components/townPages/TownBacksPage.jsx:129",
+   "src/components/townPages/TownBacksPage.jsx:153",
+   "src/copy/townPages.js:199",
+   "src/copy/townPages.js:236"
+  ],
+  "held": ""
+ },
+ {
+  "n": 441,
+  "id": "U15-r016",
+  "type": "fault",
+  "kind": "template",
+  "page": "Who an institution backs",
+  "where": "What changes",
+  "old": "${\u2026} now contends for the seat / ${\u2026} could now contend for the seat / ${\u2026} no longer contends for the seat / ${\u2026} now outranks the ruler",
+  "new": "${\u2026}: now a contender for the seat / ${\u2026}: could now contend for the seat / ${\u2026}: no longer a contender for the seat / ${\u2026}: now above the ruler",
+  "why": "Many powers have plural names, so it prints Merchants now contends for the seat; the line for influence already begins with the name and a colon.",
+  "files": [
+   "src/copy/townPages.js:140",
+   "src/copy/townPages.js:141",
+   "src/copy/townPages.js:145"
+  ],
+  "held": ""
+ },
+ {
+  "n": 442,
+  "id": "U15-r023",
+  "type": "word",
+  "kind": "string",
+  "page": "Who an institution backs",
+  "where": "What changes, when a move changes no reading",
+  "old": "Nothing changes in the town's powers.",
+  "new": "Nothing changes among the powers.",
+  "why": "The settlement is often not a town, and its powers are not the town\u2019s own.",
+  "files": [
+   "src/copy/townPages.js:129"
+  ],
+  "held": ""
+ },
+ {
+  "n": 443,
+  "id": "U15-r024",
+  "type": "word",
+  "kind": "template",
+  "page": "Who an institution backs",
+  "where": "What changes",
+  "old": "Risk to the seat: ${\u2026}",
+  "new": "The seat: now ${\u2026}",
+  "why": "The words that follow are critical, contested, holding and uncontested, and Risk to the seat: uncontested contradicts itself; the lines beside it say now as well.",
+  "files": [
+   "src/copy/townPages.js:143"
+  ],
+  "held": ""
+ },
+ {
+  "n": 444,
+  "id": "U15-c018",
+  "type": "word",
+  "kind": "value",
+  "page": "Who an institution backs",
+  "where": "the figure after each slider, and what a screen reader hears",
+  "old": "45",
+  "new": "45{percent sign}",
+  "why": "The figures are shares that always add up to a hundred; bare, they do not say why the others move when one is moved.",
+  "files": [
+   "src/components/townPages/TownBacksPage.jsx:162",
+   "src/components/townPages/TownBacksPage.jsx:164"
+  ],
+  "held": ""
+ },
+ {
+  "n": 445,
+  "id": "U15-r047",
+  "type": "look",
+  "kind": "look",
+  "page": "Who an institution backs",
+  "where": "the sliders, at the first move",
+  "old": "Each slider shrinks from about 650 to 290 px, and the figures jump left, the moment one is moved",
+  "new": "The column at the right keeps its place from the start, so nothing moves",
+  "why": "The slider slips from under the hand that is moving it.",
+  "files": [
+   "src/components/townPages/townPages.css:10",
+   "src/components/townPages/townPages.css:11",
+   "src/components/townPages/townPages.css:119"
+  ],
+  "held": ""
+ },
+ {
+  "n": 446,
+  "id": "U15-r040",
+  "type": "word",
+  "kind": "string",
+  "page": "The powers\u2019 names (opens later)",
+  "where": "The powers (renaming, opens later): the question asked while a hide is not finished",
+  "old": "Leave before the hide is finished?",
+  "new": "Leave before the power is hidden?",
+  "why": "The hide is a word of the workshop; the reader hid a power.",
+  "files": [
+   "src/copy/townPages.js:47"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 447,
+  "id": "U15-r041",
+  "type": "word",
+  "kind": "string",
+  "page": "The powers\u2019 names (opens later)",
+  "where": "The powers (renaming, opens later): under that question",
+  "old": "Your town is saved, but the power you hid is not yet hidden under its new name.",
+  "new": "Your settlement is saved, but the power you hid is not yet hidden under its new name.",
+  "why": "The site\u2019s word is settlement; the rest of the line is right.",
+  "files": [
+   "src/copy/townPages.js:48"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 448,
+  "id": "U15-r042",
+  "type": "word",
+  "kind": "template",
+  "page": "The powers\u2019 names (opens later)",
+  "where": "The powers (renaming, opens later): the refusal beside the names",
+  "old": "${\u2026} cannot be renamed yet because of how its details are shared.",
+  "new": "${\u2026} cannot be renamed while one of its details is hidden or shown on its own.",
+  "why": "How its details are shared tells the reader nothing to act on; the new line says which choice stands in the way.",
+  "files": [
+   "src/copy/townPages.js:206",
+   "src/components/townPages/renameHides.js:16"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 449,
+  "id": "U15-r036",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The powers\u2019 names (opens later)",
+  "where": "The powers (renaming, opens later): the heading of the page",
+  "old": "The Powers",
+  "new": "The powers",
+  "why": "The Power page prints The powers, and every heading has one capital.",
+  "files": [
+   "src/copy/townPages.js:37",
+   "src/components/townPages/TownPowersPage.jsx:236"
+  ],
+  "held": ""
+ },
+ {
+  "n": 450,
+  "id": "U15-r037",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The powers\u2019 names (opens later)",
+  "where": "The powers (renaming, opens later): the question asked on Cancel when a name was changed",
+  "old": "Leave this edit? (in a pop-up)",
+  "new": "Leave this edit? (asked in the bookmark, in place of Cancel)",
+  "why": "Every other page of this family asks it in place; this one still covers the page with a pop-up.",
+  "files": [
+   "src/components/townPages/TownPowersPage.jsx:258",
+   "src/components/townPages/TownAddingPage.jsx:309"
+  ],
+  "held": ""
+ },
+ {
+  "n": 451,
+  "id": "U15-r038",
+  "type": "consistency",
+  "kind": "string",
+  "page": "The powers\u2019 names (opens later)",
+  "where": "The powers (renaming, opens later): the line that refuses a name, when several names were changed at once",
+  "old": "This name cannot be used. Choose another. (at the side, naming no power)",
+  "new": "This name cannot be used. Choose another. (under the field it belongs to)",
+  "why": "With several names changed, the reader cannot tell which one was refused; the old name is gone from the field as well.",
+  "files": [
+   "src/components/townPages/TownPowersPage.jsx:149",
+   "src/components/townPages/TownPowersPage.jsx:155",
+   "src/components/townPages/TownPowersPage.jsx:254"
+  ],
+  "held": ""
+ }
+]
