@@ -66,3 +66,30 @@ describe('a tie: the same two people, the same sort, the same words', () => {
     expect(carryVeilAcrossRegeneration(shut, tie(), tie({ type: 'rival', to: 'c' }), { preserved: [] })).toBe(shut);
   });
 });
+
+describe('R39: every part of a house, a power and a quarrel', () => {
+  const quarrel = (/** @type {any} */ x = {}) => ({ parties: ['Guard', 'Guild'], issue: 'the weir', stakes: 'The water.', description: 'It is old.', ...x });
+  const town = (/** @type {any} */ h = {}, /** @type {any} */ p = {}, /** @type {any} */ q = {}, /** @type {any} */ s = {}) => ({ npcs: [], institutions: [{ name: 'The Mill', desc: 'It grinds.', ...h }],
+    availableServices: { food: [{ name: 'Flour', institution: 'The Mill', ...s }] }, powerStructure: { factions: [{ faction: 'Guard', desc: 'They watch.', ...p }], conflicts: [quarrel(q)] } });
+  const [M, G, Q] = [CARD_KINDS.institution.idOf({ name: 'The Mill' }), CARD_KINDS.faction.idOf({ faction: 'Guard' }), CARD_KINDS.conflict.idOf(quarrel())];
+  test.each([
+    ['a house\'s description', `field:institution:${M}:description`, [{ desc: 'It ground.' }]],
+    ['a house\'s services', `field:institution:${M}:services`, [{}, {}, {}, { desc: 'Coarse.' }]],
+    ['a power\'s description', `field:faction:${G}:description`, [{}, { desc: 'They slept.' }]],
+    ['a power\'s goals', `field:faction:${G}:goals`, [{}, { goals: ['the gate'] }]],
+    ['a quarrel\'s stakes', `field:conflict:${Q}:stakes`, [{}, {}, { stakes: 'The bank.' }]],
+    ['a whole quarrel', `card:conflict:${Q}`, [{}, {}, { description: 'It is new.' }]],
+  ])('%s: a showing stands while it says the same, and goes where it does not', (_what, address, args) => {
+    const o = of({ [address]: false });
+    expect(keepSameWords(o, town(), town())).toBe(o);
+    expect(told(keepSameWords(o, town(), town(...args)))).toEqual({});
+  });
+  test('a power put back under another key is read against itself', () => {
+    const at = (/** @type {string} */ faction, /** @type {string} */ desc) => ({ powerStructure: { factions: [{ faction, desc }] } });
+    const [n, d] = ['New', 'Old'].map((faction) => CARD_KINDS.faction.idOf({ faction }));
+    const o = of({ [`field:faction:${n}:description`]: false, [`field:faction:${d}:description`]: false });
+    const moved = new Map([[`faction\u0000${n}`, [d]]]);
+    expect(keepSameWords(o, at('New', 'a'), at('Old', 'a'), undefined, moved)).toBe(o);
+    expect(told(keepSameWords(o, at('New', 'a'), at('Old', 'b'), undefined, moved))).toEqual({});
+  });
+});

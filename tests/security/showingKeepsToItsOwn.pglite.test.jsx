@@ -10,7 +10,7 @@
  *   (4) every part of a person, not the secret alone, is shown for that person and for no later holder of their place;
  *   (5) a showing of a tie stands for its two people and what the tie says, and one of a rumour for the words it was made on, across a regeneration and
  *       a restore alike;
- *   (6) a showing of a thing of the town's history, or of a house's people, stands for the words it was made on;
+ *   (6) a showing of a thing of the town's history, or of a house, a power or a quarrel, stands for the words it was made on;
  * and the guards of the close: a row it cannot see, a town made canon meanwhile, the failure line of an earlier try,
  * and a re-roll that ends with no record sent.
  */
@@ -401,6 +401,52 @@ describe('(6) a showing stands for the words it was made on', () => {
     const back = eventAt((await t.page()).data, id);
     expect(back.name).toBe(eventAt(town, id).name);
     expect(back.description).toBeFalsy();
+  }, 120_000);
+
+  it('a tension closed for all and opened for one: the same name retold is not served', async () => {
+    const { generateSettlementPipeline, regenHistoryPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
+    const tensionAt = (/** @type {any} */ rec, /** @type {string} */ id) => (rec.history.currentTensions || []).find((/** @type {any} */ e) => CARD_KINDS.tension.idOf(e) === id);
+    /** @type {any} */ let rec; /** @type {any} */ let next;
+    for (let i = 0; !next && i < 60; i += 1) {
+      rec = clone(generateSettlementPipeline(CFG, null, { seed: `zq-feud-${i}`, customContent: {} }));
+      const after = clone(regenHistoryPipeline(clone(rec), rec.config));
+      next = after.history.currentTensions.find((/** @type {any} */ e) => { const was = tensionAt(rec, CARD_KINDS.tension.idOf(e)); return was?.description && e.description && was.description !== e.description; });
+    }
+    expect(next, 'the draw holds such a tension').toBeTruthy();
+    const id = CARD_KINDS.tension.idOf(next);
+    const t = await shared(of({ 'class:tension:description': true, [`field:tension:${id}:description`]: false }), { rec });
+    expect(tensionAt((await t.page()).data, id).description, 'the control').toBe(tensionAt(rec, id).description);
+    await t.store.getState().regenSection('history');
+    await settled();
+    expect(tensionAt(t.store.getState().settlement, id).description).toBe(next.description);
+    const page = (await t.page()).data;
+    expect(tensionAt(page, id)).toBeTruthy();
+    expect(tensionAt(page, id).description).toBeFalsy();
+  }, 120_000);
+
+  // R39: a restore brings back a thing's older words under a showing made on its newer ones
+  const QUARREL = { parties: ['The Tanners', 'The Millers'], issue: 'the weir', stakes: 'The water.', description: 'A quarrel over water.' };
+  it.each([
+    ['a house', 'institution', 'description', (/** @type {any} */ rec) => rec.institutions[0], 'desc'],
+    ['a power', 'faction', 'description', (/** @type {any} */ rec) => rec.powerStructure.factions[0], 'desc'],
+    ['a quarrel', 'conflict', 'stakes', (/** @type {any} */ rec) => rec.conflicts[0], 'stakes'],
+  ])('a snapshot restored: %s that says other words is not served, one that says the same is', async (_what, kind, field, pick, home) => {
+    for (const same of [false, true]) {
+      const older = { ...clone(town), conflicts: [clone(QUARREL)] };
+      pick(older)[home] = 'Zq old words.';
+      const rec = clone(older);
+      rec.population += 1;
+      if (!same) pick(rec)[home] = 'Zq new words.';
+      const id = CARD_KINDS[kind].idOf(pick(rec));
+      const t = await shared(of({ [`class:${kind}:${field}`]: true, [`field:${kind}:${id}:${field}`]: false }), { rec });
+      expect(JSON.stringify((await t.page()).data), 'the control').toContain(same ? 'Zq old words.' : 'Zq new words.');
+      t.store.setState((/** @type {any} */ d) => { d.savedSettlements[0].versionHistory = [{ id: 'snap-1', ts: 1, label: 'Before', settlement: older }]; });
+      expect((await t.store.getState().revertToSnapshot({ saveId: t.id, snapshotId: 'snap-1' })).ok).toBe(true);
+      await settled();
+      const page = await t.page();
+      expect(page.data.population).toBe(older.population);
+      expect(JSON.stringify(page.data).includes('Zq old words.')).toBe(same);
+    }
   }, 120_000);
 
   it('the people of a house, closed for all and opened for one: the next people\'s place in it is not served', async () => {

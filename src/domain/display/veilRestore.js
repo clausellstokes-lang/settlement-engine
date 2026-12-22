@@ -84,8 +84,9 @@ function keysBack(before, after, deltas) {
  */
 export function carryVeilAcrossRestore(overrides, before, after) {
   const { deltas } = readShareVeil(overrides);
-  const carried = deltas.length ? carryWritingsTo(overrides, keysBack(before, after, deltas), { showings: false }) : overrides;
+  const moved = deltas.length ? keysBack(before, after, deltas) : new Map();
+  const carried = carryWritingsTo(overrides, moved, { showings: false });
   const [was, now] = [peopleByName(before), peopleByName(after)];
   const preserved = [...now].filter(([name]) => was.has(name)).map(([name, id]) => ({ id, fromId: /** @type {string} */ (was.get(name)) }));
-  return carryVeilAcrossRegeneration(carried, before, after, { preserved });
+  return carryVeilAcrossRegeneration(carried, before, after, { preserved }, moved);
 }
