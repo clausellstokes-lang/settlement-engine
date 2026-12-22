@@ -1663,10 +1663,8 @@ begin
                      -- 225 (EDIT MODE 13): the chronicle drops each line naming a house the cut removes, by the page's own rule
                      then public._closed_chronicle_cut(public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', s.data), s.data, public._closed_cards(s)) else '[]'::jsonb end
     )) into v_members
-    from public.settlements s0
-    -- 254: a member is read through the reader's face; a shared map's member is never the whole share
-    cross join lateral public._reader_faced_row(s0, true) s
-    cross join lateral (select s0.campaign_state as state) as member_state
+    -- 254: the members are picked first, and each is read through the reader's face; a shared map's member is never the whole share
+    from (select s0 as r from public.settlements s0
     where s0.id::text in (
       select jsonb_array_elements_text(coalesce(v_camp->'settlementIds', '[]'::jsonb))
     )
@@ -1676,7 +1674,10 @@ begin
       -- owner could list another user's settlement UUIDs and leak their dossiers.
       and s0.user_id = row.user_id
       and s0.access_state = 'active'
-      and s0.moderation_banned_at is null and s0.admin_deleted_at is null; -- 253
+      and s0.moderation_banned_at is null and s0.admin_deleted_at is null -- 253
+    offset 0) as m
+    cross join lateral public._reader_faced_row(m.r, true) s
+    cross join lateral (select (m.r).campaign_state as state) as member_state;
 
     return jsonb_build_object(
       'slug', row.public_slug, 'name', row.name, 'kind', row.share_kind,

@@ -187,6 +187,25 @@ describe('254: every road a reader has', () => {
     expect(namesHolder(m.members)).toBe(false);
   });
 
+  it('a shared map asks for the faces of its own members alone', async () => {
+    for (let n = 40; n < 80; n += 1) await q("insert into public.settlements(id, user_id, name, tier, data) values ($1, $2, $3, 'town', $4::jsonb)", [id(n), OWNER, n < 42 ? 'Member' : 'Another', JSON.stringify(TOWN)]);
+    await q('analyze public.settlements');
+    await q(`insert into public.saved_maps(user_id, name, map_data, is_public, public_slug, share_kind, gallery_share_campaign) values ($1, 'M', $2::jsonb, true, 'm-few', 'map_with_campaign', true)`,
+      [OWNER, JSON.stringify({ campaign: { settlementIds: [id(40), id(41)], mapState: {} } })]);
+    await q('begin');
+    try {
+      await q('create sequence public.faces_asked');
+      await q('grant all on sequence public.faces_asked to public');
+      await q('alter function public._reader_faced_row(public.settlements, boolean) rename to _reader_faced_row_itself');
+      await q(`create function public._reader_faced_row(s public.settlements, always boolean) returns public.settlements language plpgsql stable set search_path = public, pg_temp
+        as $f$ begin perform nextval('public.faces_asked'); return public._reader_faced_row_itself(s, always); end $f$`);
+      await q('set local join_collapse_limit = 1'); // whatever order the planner would choose
+      const [{ m }] = await q("select public.get_gallery_map('m-few') as m");
+      expect(m.members.map((x) => x.name)).toEqual(['Member', 'Member']);
+      expect(Number((await q('select last_value as n from public.faces_asked'))[0].n)).toBe(2);
+    } finally { await q('rollback'); }
+  });
+
   it('a record nobody has opened since', async () => {
     const old = { name: 'Old Ford', tier: 'city', powerStructure: { governingName: 'Council of Syndics', government: 'Council of Syndics', factions: [
       { faction: 'Council of Syndics', power: 60, category: 'criminal', isGoverning: true, desc: 'HOLDER ROW' }, { faction: 'Merchants', power: 40, category: 'economy' }] } };
