@@ -52,16 +52,16 @@ Lane `lane/run-2-2026-12-22`, cut from c9cd959862. The run read: 51131506143. Pa
 | d9c5e6e7c0 | Resources (1708234ed5): an entry with no goods prints its resource once, so its body holds nothing |
 
 ## HELD, for the chair's reading
+- "HELD": the reader's face reads the seat's origin (readerFace.js and migration 254 together).
 - "HELD (sign-in words)": the Surveyor's line for a refused session equals the notice, rows 1019 and 1823.
 
-## LEFT RED, with the reason (24 cases of this part: 12 to be ruled or waiting, 8 of the whole records, 4 of the chair's)
+## LEFT RED, with the reason (19 cases of this part: 7 to be ruled or waiting, 8 of the whole records, 4 of the chair's)
 - DIAL 1's: homeLanding, the two cases of the exact forge (the landing's stored settlement); townEdit's corpus is not of this part.
-- The whole records of the older pages, to be made again once after the lanes meet: organicHousesTowns (LOOK_HOUSES_TOWNS=1), organicPeopleTowns
+- The whole records of the older pages, which DIAL 1 records in its one pass (the chair's word): organicHousesTowns (LOOK_HOUSES_TOWNS=1), organicPeopleTowns
   (LOOK_PEOPLE_TOWNS=1), then organicSamples (UPDATE_ORGANIC_SAMPLES=1); dossierWordsHold (DOSSIER_WORDS_RECORD=1; its head says it may be retired
   after the redesign); safetyReaderBytes (SAFETY_READER_BYTES_RECORD=1; it holds sums alone, so its rule is read by hand first).
 - The chair's: townPagesReadyHand, townPowersSaveFails, townRumoursPage, townPagesChanged, townPagesAddingActions (time).
-- everyNameIsALink, "village": a terrain's word at the head and a trade in a byline would join STAYS_BARE. Asked.
-- publicProseEquality, five cases: sent to the chair by message.
+- publicProseEquality, daily_life on soak1k-3 ("the office of Merchant Governor"): RUN 1 builds the one cure.
 - governmentNameTwinPage127, two cases: another name for the same government draws other rumours; the draw is in src/domain/rumors, the chair's.
 - pdfCureIncomeMixServed, the named limit's "internal" part: no settlement of today words that sentence two ways (1,500 looked at). Two named
   sentences in place of three?
@@ -76,7 +76,6 @@ and the chair's own files were left out of it. Type ratchet, strict domain and l
 
 ## FOR STRIKING
 - editorHalo: a third named token on the captures (the blot and the words' floor); its head says a chair signs these.
-- voiceMechanics: eight stored keys with a long dash joined the named list, each with its reason.
 - defenseDisplay: "with bribed officials" (row 1119) is "with any official it can bribe".
 - Resources: an export's reason stands under the first entry it is true of, and not again.
 - Relationships at a phone's width: the two roles under a tie at 14 px. Search results: the heads of the groups keep the 44 px press height.
@@ -84,6 +83,18 @@ and the chair's own files were left out of it. Type ratchet, strict domain and l
 
 ## NOT DONE
 - No page was looked at in a browser: the drawing cures are held by the sheet guards alone.
+
+## RULED BY THE CHAIR
+- The eight stored keys with a long dash stand on voiceMechanics' named list. A terrain at the Overview's head and a trade in a History byline stay bare
+  (bareNamesWalk; written into two rows that stood, since that list may not grow by a row).
+
+## FILES THAT NEVER RAN
+All 114 ran. None is left.
+
+## WHAT TO TRY FIRST ON WHAT IS LEFT
+- governmentNameTwinPage127: find where src/domain/rumors draws from the government's name, and draw from the seat's box in its place.
+- pdfCureIncomeMixServed: two named sentences in place of three. phoneChromeFloor: the floor at the measured 1,058. Both wait for a word.
+- homeLanding: green when DIAL 1's landing settlement is taken.
 
 ## RESUME PLAN
 1. Read LEFT RED; the chair's answers come first.
