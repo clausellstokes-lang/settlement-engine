@@ -31,10 +31,14 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 - (K) a deleted settlement takes its cover's file with it, the chair's ruling of 23:57 UTC. BUILT. HELD: SHARE. One function carries both
   of the Library's roads (one settlement, several by "Select"): `src/components/settlements/libraryDeleteHandlers.js`, with
   `coversOfDeleted` in `src/lib/galleryCovers.js`. Case, both roads: `tests/ui/deletedCoverLeaves.test.jsx`.
-- The chair's message of 23:29 UTC, three more, all BUILT and HELD:
+- The chair's message of 23:29 UTC, three more, all BUILT. READ by READER 4, all three STAND:
   - (G) the paid buyer's return: `8b67f98d23`. MONEY.
   - (H) what one bought PDF opens: `4f76fe2366`. PLANS.
   - (I) a cover leaves with its share: `a5ee13575e`, its re-aim `ad90ce07c3`. SHARE.
+
+- The chair's message of 00:04 UTC on 2026-12-22, two more, BUILT:
+  - (L) one settlement's PDF is sold once, and the return waits for its right: `1036d5b9a2`. MONEY. HELD, not read yet.
+  - (M) the card's marks behind the closed switch: the ink of its own line, no ground: `5c181f576b`. Nothing to picture, the switch is closed.
 
 ## (A)
 
@@ -114,6 +118,21 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 - `src/components/gallery/MakerSharing.jsx` is also changed on the lift and rumours-edit lanes: tried, both merge clean.
 - NOT BUILT: a settlement moved from Public to a private link keeps its cover, on the maker's row and in its file.
 
+## (L)
+
+- (L1) `supabase/functions/create-checkout/index.ts`: after the settlement is found to be the buyer's own, the right the PDF is opened
+  with (`has_dossier_entitlement`, 108) is read as that buyer. Held: 409, `already_entitled`, before any payment session. Unreadable:
+  nothing is sold. `src/components/dossier/ExportUnlockDialog.jsx`, told so, reads the right again and closes; the page offers the PDF.
+- (L2) `src/App.jsx` sends this return through the wait every other purchase has (`src/lib/checkoutReconcile.js`), with its words. A yes
+  is this payment's own row (`src/lib/dossierEntitlements.js`), then the right the PDF is opened with. While the mark stands
+  `src/store/authSlice.js` keeps no "no"; where the wait ends without a yes the mark stands for the visit.
+- The page and the function may be deployed in either order.
+- Cases: `supabase/functions/create-checkout/index.test.ts` (39 green by the edge runner), `tests/components/dossierNotSoldTwice.test.jsx`,
+  `tests/components/paidBuyerReturn.test.jsx`.
+- Plants, each red and taken out: the server does not refuse; the page ignores the code; a "no" is kept; the line said at once; the wait
+  ends in a yes; the right not read again.
+- Two findings behind it were sent to the chair by message. NOT CHANGED.
+
 ## TESTS RE-AIMED (the owner's signing of 19:28:49 UTC on 2026-12-20)
 
 - `tests/security/logMask.pglite.test.js`, "216 carries 105's condition": reads the last `publish_settlement` before 229; old, the
@@ -137,6 +156,7 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
   arrival, pressed once chosen (D). `tests/components/lookPanelsCreateFoldMark.test.jsx`: Trade's list heads 2 to 1 (F5).
 - `tests/components/settlementCardRealmName.test.jsx`: the campaign's name with no comma before it (J).
 - `tests/lib/gallery.test.js`, two metadata cases: the first read is the covers' (I).
+- `tests/components/paidBuyerReturn.test.jsx`, the saved settlement's buyer: the waiting words first, then the same line (L).
 - `tests/components/feedbackWidget.test.jsx` (signed out: no form), `tests/ui/dialogExit.test.jsx` (read signed in) (F1).
 
 ## RED ON THIS LANE ALONE, GREEN AT THE JOIN
@@ -181,5 +201,5 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 ## RESUME PLAN
 
 1. Read the seat page, COMMON-TWENTY-FIFTH.md and this file.
-2. The whole list is built and pushed. What is left: the second reader's findings on (G), (H), (I) and (K).
+2. The whole list is built and pushed. What is left: the second reader's findings on (K) and (L).
 3. At the join: AT THE JOIN above, and the one line under (B).
