@@ -39,7 +39,7 @@ afterEach(cleanup);
 
 const PROPS = {
   isElevated: false, creditBalance: 0, activeSaves: 0, inactiveSaves: 0, maxSaves: 3, portalBusy: false,
-  handleManageBilling: vi.fn(), purchaseError: null, purchasing: null, handlePurchase: vi.fn(), onNavigatePricing: vi.fn(),
+  handleManageBilling: vi.fn(), billingError: null, onNavigatePricing: vi.fn(),
 };
 const CLAUSE = 'Your first narration is free.';
 

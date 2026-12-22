@@ -69,8 +69,7 @@ const SUBSCRIPTION_PROPS = {
   inactiveSaves: 0,
   maxSaves: 3,
   portalBusy: false,
-  purchaseError: null,
-  purchasing: null,
+  billingError: null,
 };
 
 beforeEach(() => {
@@ -96,13 +95,12 @@ describe('the Account, with the switch off', () => {
         {...SUBSCRIPTION_PROPS}
         auth={{ tier: 'free', loading: false }}
         isElevated={false}
-        handlePurchase={vi.fn()}
         handleManageBilling={vi.fn()}
         onNavigatePricing={vi.fn()}
       />,
     );
     expect(screen.queryByRole('button', { name: /See Cartographer/i })).toBeNull();
-    expect(screen.queryByText(t('account.purchaseCreditsLabel'))).toBeNull();
+    expect(screen.queryByText(t('account.seeCreditPacks'))).toBeNull();
     for (const p of Object.values(getActivePacks())) expect(screen.queryByText(p.price), p.key).toBeNull();
     expect(document.querySelector('[data-skin="launch"]')).toBeNull();
     expect(document.querySelector('[data-launch-pill]')).toBeNull();

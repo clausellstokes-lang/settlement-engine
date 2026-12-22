@@ -97,7 +97,7 @@ const MARK = 'Under development';
 const CLOSED_THINGS = ['auspic', 'letter'];
 const SUB_PROPS = {
   creditBalance: 0, activeSaves: 1, inactiveSaves: 0, maxSaves: 3, portalBusy: false,
-  handleManageBilling: vi.fn(), purchaseError: null, purchasing: null, handlePurchase: vi.fn(),
+  handleManageBilling: vi.fn(), billingError: null,
   auth: { tier: 'free' }, isElevated: false, onNavigatePricing: vi.fn(),
 };
 const ids = () => ['letter', 'auspice', 'ledger', 'temper'].filter((id) => screen.queryByTestId(id));

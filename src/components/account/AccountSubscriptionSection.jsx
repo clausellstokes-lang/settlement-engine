@@ -1,6 +1,6 @@
 /**
  * AccountSubscriptionSection.jsx — Subscription, credits, saves, billing
- * portal, inline credit-pack purchase, and the Founder tile for the Account
+ * portal, the way to the credit packs, and the Founder tile for the Account
  * page.
  *
  * Extracted verbatim from AccountPage.jsx during decomposition. Purely
@@ -8,14 +8,14 @@
  * and arrive via props.
  */
 import { lazy as _lazy, Suspense as _Suspense, useEffect, useState } from 'react';
-import { getTierDisplayName, getActivePacks } from '../../config/pricing.js';
+import { getTierDisplayName } from '../../config/pricing.js';
 import { isConfigured, supabase } from '../../lib/supabase.js';
 import { t } from '../../copy/index.js';
-import { GOLD, INK, MUTED, SECOND, CARD, sans, serif_, SP, FS, swatch, AMBER, launchSkin } from '../theme.js';
+import { BODY, MUTED, serif_, SP, FS, swatch, AMBER } from '../theme.js';
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
-import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
+import { purchasesOpen } from '../../lib/launchGate.js';
 import { useFounderTileEligible } from '../../hooks/useFounderTileEligible.js';
 // P116 / X-8 — Founder Lifetime tile, audience-gated to worldbuilder
 // behavior. Self-gates inside; renders null for non-worldbuilder users.
@@ -30,9 +30,7 @@ export default function AccountSubscriptionSection({
   maxSaves,
   portalBusy,
   handleManageBilling,
-  purchaseError,
-  purchasing,
-  handlePurchase,
+  billingError,
   onNavigatePricing,
 }) {
   // The account's record did not load, and no earlier reading of it stands: which plan this is, is not known (row 950).
@@ -45,7 +43,7 @@ export default function AccountSubscriptionSection({
   // known. Two things are deliberately NOT gated: the 'Manage subscription'
   // button (a subscriber must always be able to reach billing, and it is already
   // correct-by-default here — it renders only for a KNOWN premium tier, never
-  // for an unknown one), and the inline credit-pack tiles (a pack is not a
+  // for an unknown one), and the way to the credit packs (a pack is not a
   // subscription).
   const authLoading = Boolean(auth?.loading);
   // P8 — one primary per region. When the audience-earned Founder tile is
@@ -53,8 +51,8 @@ export default function AccountSubscriptionSection({
   // section; the generic upgrade CTA below then drops to secondary so exactly
   // one focal click survives (Founder is the higher-intent action).
   const founderTileShowing = useFounderTileEligible();
-  // THE LAUNCH GATE (lib/launchGate.js). Until launch the upgrade CTA and the
-  // credit-pack tiles render disabled and wear the "Available at launch" pill.
+  // THE LAUNCH GATE (lib/launchGate.js). Until launch the upgrade CTA renders disabled and wears the "Available at launch"
+  // pill, and the way to the credit packs is not drawn.
   // 'Manage subscription' is not gated: billing stays reachable.
   const purchasesAreOpen = purchasesOpen();
   // RULED-8 SB4: "Your first narration is free." prints only while the account's free narration is unused, read
@@ -113,6 +111,12 @@ export default function AccountSubscriptionSection({
               <span style={{ color: swatch['#2A7A2A'], fontWeight: 700 }}>Your first narration is free.</span>
             </div>
           )}
+          {/* Packs are sold on the Pricing page and nowhere else: one press leads there, once purchases open (row 968). */}
+          {!isElevated && purchasesAreOpen && (
+            <div className="acct-list__note">
+              <Button variant="secondary" size="md" onClick={onNavigatePricing}>{t('account.seeCreditPacks')}</Button>
+            </div>
+          )}
         </div>
 
         {/* The saves' row: the "one save left" / "saves full" note. */}
@@ -169,71 +173,11 @@ export default function AccountSubscriptionSection({
           >
             {portalBusy ? 'Opening billing…' : 'Manage subscription'}
           </Button>
-        </div>
-      )}
-
-      {/* Purchase credits (inline). THE OWNER (2026-12-18): while the launch controls are hidden (lib/launchGate.js ::
-          launchControlsShown) the three packs open nothing, so the block whole, heading and intro with it, is not drawn
-          (the chair's ruling of 00:08 UTC on 2026-12-19, row 6). */}
-      {!isElevated && launchControlsShown() && (
-        <div style={{ marginTop: SP.lg }}>
-          <div style={{
-            display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: SP.md,
-            fontSize: FS['14'], fontWeight: 700, color: SECOND,
-            textTransform: 'uppercase', letterSpacing: '0.06em',
-          }}>
-            {t('account.purchaseCreditsLabel')}
-          </div>
-
-          {purchaseError && (
-            <div style={{
-              padding: `${SP.sm}px ${SP.md}px`, marginBottom: SP.md,
-              background: swatch.dangerBg, border: '1px solid #e8b0b0',
-              fontSize: FS['14'], color: swatch.danger,
-            }}>
-              {purchaseError}
-            </div>
+          {billingError && (
+            <div role="alert" style={{ marginTop: SP.sm, fontSize: FS['14'], color: swatch.danger }}>{billingError}</div>
           )}
-
-          <div style={{ display: 'flex', gap: SP.sm, ...(purchasesAreOpen ? null : { flexWrap: 'wrap' }) }}>
-            {/* P125 / AC-2 — Read packs from getActivePacks() so the
-                `packsRepriced` flag wins. Hardcoded list was bypassing
-                the flag and showing legacy 5/15/40 even when the new
-                25/60/150 catalog was active. The pack record carries
-                its own `tier` ('starter' | 'value' | 'best') — use
-                that for accent color so a future repricing doesn't
-                need a UI update. */}
-            {Object.values(getActivePacks()).map(p => {
-              const key = p.key;
-              const accent = p.tier === 'best'
-                ? '#2a7a2a'
-                : p.tier === 'value' ? GOLD : SECOND;
-              return (
-                <button key={key} type="button" onClick={() => handlePurchase(key)}
-                  disabled={!purchasesAreOpen || purchasing || !isConfigured}
-                  data-skin={purchasesAreOpen ? undefined : 'launch'}
-                  // THE LAUNCH SKIN (X-39): a raw purchase tile wears the regal ground and the
-                  // gold inks while locked, as every Button carrying the pill does.
-                  style={{
-                    flex: 1, padding: `${SP.md}px ${SP.sm}px`,
-                    background: purchasesAreOpen ? CARD : launchSkin.ground,
-                    border: purchasesAreOpen ? `2px solid ${accent}20` : `1px solid ${launchSkin.border}`,
-                    cursor: purchasesAreOpen ? 'pointer' : 'not-allowed', fontFamily: sans,
-                    display: 'flex', flexDirection: 'column', alignItems: 'center', gap: SP.xs,
-                    opacity: purchasing ? 0.6 : 1, position: 'relative',
-                  }}>
-                  <span style={{ fontSize: FS.lg, fontWeight: 700, ...(purchasesAreOpen ? { color: INK } : launchSkin.shimmer) }}>{p.credits}</span>
-                  <span style={{ fontSize: FS['14'], color: purchasesAreOpen ? MUTED : launchSkin.ink }}>credits</span>
-                  <span style={{ fontSize: FS['14'], fontWeight: 700, color: purchasesAreOpen ? accent : launchSkin.ink }}>{p.price}</span>
-                  <span style={{ fontSize: FS['14'], color: purchasesAreOpen ? MUTED : launchSkin.ink }}>{purchasing === key ? 'Opening checkout…' : p.perCredit + ' a credit'}</span>
-                  {/* The pill wraps inside the tile with narrower side padding, so three
-                      tiles still share a 375px phone row; narrower screens wrap the row. */}
-                  {!purchasesAreOpen && (
-                    <AvailableAtLaunchPill style={{ whiteSpace: 'normal', textAlign: 'center', justifyContent: 'center', padding: '2px 4px' }} />
-                  )}
-                </button>
-              );
-            })}
+          <div style={{ marginTop: SP.sm, fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>
+            On the billing page you can see your next charge, change your card or cancel.
           </div>
         </div>
       )}

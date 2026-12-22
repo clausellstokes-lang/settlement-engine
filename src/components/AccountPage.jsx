@@ -24,8 +24,7 @@ import { checkCivility } from '../lib/civility.js';
 import { t } from '../copy/index.js';
 import { setViewStateTitle } from '../lib/seo.js';
 import { saves as savesService } from '../lib/saves.js';
-import { startCheckout, startCustomerPortal } from '../lib/stripe.js';
-import { getPendingRedeemCode, clearPendingRedeemCode } from '../lib/referralRedeem.js';
+import { startCustomerPortal } from '../lib/stripe.js';
 import { DEFAULT_MODEL_PREFERENCE } from '../config/pricing.js';
 import { activeSaveCount, inactiveRetentionCount } from '../lib/saveAccess.js';
 import { MUTED, sans, FS } from './theme.js';
@@ -172,9 +171,8 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   const [profileSaved, setProfileSaved] = useState(false);
   const [profileError, setProfileError] = useState(null);
 
-  // Purchase state
-  const [purchasing, setPurchasing] = useState(null);
-  const [purchaseError, setPurchaseError] = useState(null);
+  // The billing page
+  const [billingError, setBillingError] = useState(null);
   const [portalBusy, setPortalBusy] = useState(false);
 
   if (!profileSaving && profileDraft.sourceKey !== profileSourceKey) {
@@ -275,30 +273,14 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   };
 
   const handleManageBilling = async () => {
-    setPurchaseError(null);
+    setBillingError(null);
     setPortalBusy(true);
     try {
       await startCustomerPortal();
     } catch (e) {
-      setPurchaseError(e.message || 'The billing page did not open. Try again, or write to Support.');
+      console.error('The billing page did not open:', e);
+      setBillingError('The billing page did not open. Try again, or write to Support.');
       setPortalBusy(false);
-    }
-  };
-
-  const handlePurchase = async (product) => {
-    setPurchaseError(null);
-    setPurchasing(product);
-    try {
-      // The Redeem block sits directly below these pack buttons, so an accepted
-      // code must ride along here too, not only via Pricing. The server decides
-      // whether it fits; a mismatch just proceeds at the regular price.
-      await startCheckout(product, { redeemCode: getPendingRedeemCode() });
-      // Consumed (reserved or declined server-side) — drop the stash so it
-      // cannot resurface on a later, unrelated purchase.
-      clearPendingRedeemCode();
-    } catch (e) {
-      setPurchaseError(e.message);
-      setPurchasing(null);
     }
   };
 
@@ -465,9 +447,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
             maxSaves={maxSaves}
             portalBusy={portalBusy}
             handleManageBilling={handleManageBilling}
-            purchaseError={purchaseError}
-            purchasing={purchasing}
-            handlePurchase={handlePurchase}
+            billingError={billingError}
             onNavigatePricing={() => navigate('pricing')}
           />
           <AccountPurchaseHistoryPanel auth={auth} />

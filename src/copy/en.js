@@ -967,8 +967,7 @@ export const en = Object.freeze({
     cardCredits:           'Credits',
     cardSaves:             'Saved settlements',
     fullAccess:            'Full access',
-    purchaseCreditsLabel:  'Buy credits',
-    purchaseErrorTitle:    'Checkout could not start. Try again.',
+    seeCreditPacks:        'See credit packs',
     // Referral card (107). The founder variant swaps the reward: a free month
     // is worthless against a lifetime seat, so founders earn credits instead.
     referralLabel:         'Refer a friend',
