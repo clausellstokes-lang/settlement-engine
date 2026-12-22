@@ -24,10 +24,10 @@ export const PLAN_REFUSALS = Object.freeze([
 
 /** What each refusal class prints (row 1825): the person's own key, cap or pause, and a stage switched off. */
 export const CLASS_SENTENCES = Object.freeze({
-  out_of_credit: 'Your provider key has no balance left. Add to it with your provider, or remove the key in Account to use credits.',
-  invalid: 'Your provider refused your key. Paste a current one in Account, or remove it to use credits.',
-  rate_limited: 'Your provider is limiting requests. Try again later, or remove the key in Account to use credits.',
-  down: 'Your provider is unavailable. Try again later, or remove the key in Account to use credits.',
+  out_of_credit: 'Your provider key has no balance left. Add to it with your provider, or remove the key in Account to go on without it.',
+  invalid: 'Your provider refused your key. Paste a current one in Account, or remove it to go on without it.',
+  rate_limited: 'Your provider is limiting requests. Try again later, or remove the key in Account to go on without it.',
+  down: 'Your provider is unavailable. Try again later, or remove the key in Account to go on without it.',
   cap: 'You have reached a usage cap you set. Raise it in Account, under “AI provider and keys”, or wait until it starts again.',
   paused: 'You paused the Surveyor. Turn it back on in Account, under “AI provider and keys”.',
   stage_disabled: 'This stage is paused for now. Try again later.',

@@ -187,7 +187,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     }));
     render(<AccountAiKeysSection />);
     fireEvent.click(await screen.findByRole('button', { name: /run the check/i }));
-    await waitFor(() => screen.getByText('Your provider key has no balance left. Add to it with your provider, or remove the key in Account to use credits.'));
+    await waitFor(() => screen.getByText('Your provider key has no balance left. Add to it with your provider, or remove the key in Account to go on without it.'));
     expect(screen.queryByText('Journeyman')).toBeNull();
     expect(screen.queryByText('Scout')).toBeNull();
   });
@@ -200,7 +200,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     }));
     render(<AccountAiKeysSection />);
     fireEvent.click(await screen.findByRole('button', { name: /^Verify$/i }));
-    await waitFor(() => screen.getByText('Your provider refused your key. Paste a current one in Account, or remove it to use credits.'));
+    await waitFor(() => screen.getByText('Your provider refused your key. Paste a current one in Account, or remove it to go on without it.'));
     expect(screen.queryByText(/rejected as invalid/)).toBeNull();
   });
 });
