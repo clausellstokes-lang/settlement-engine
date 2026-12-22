@@ -7,7 +7,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { readyTexts } from '../../../src/domain/editKit/ready/index.js';
-import { bare, printedIn } from '../../../src/domain/editKit/ready/six.js';
+import { bare, printedIn, sixOf } from '../../../src/domain/editKit/ready/six.js';
 import { kindOfPower } from '../../../src/domain/editKit/ready/power.js';
 import { cardPartAddress } from '../../../src/domain/editKit/partFields.js';
 import { fnv1a32 } from '../../../src/kernel/proseHash.js';
@@ -156,4 +156,16 @@ test('a ruined house holds nothing: what is ready is read off the houses that st
   expect((await readyTexts(asked)).texts.length).toBeGreaterThan(0);
   for (const house of s.institutions) if (/garrison|watch|barracks|militia|citadel|court|prison|merc/i.test(house.name)) house.status = 'ruined';
   expect((await readyTexts(asked)).texts.filter((r) => /garrison|city watch/.test(r.words))).toEqual([]);
+});
+
+test('six that differ: where the first six by the settlement\'s order repeat a sentence and later ones do not, the six share none', () => {
+  const s = { ...towns[4] };
+  const own = ['Larks rise over barley.', 'Smoke leans east.', 'Geese cross low.', 'Rain stands in ruts.', 'Mist holds until noon.', 'Boys race hoops.'];
+  const shared = ['Bracken', 'Heather', 'Clover', 'Thistle', 'Nettle', 'Sorrel', 'Yarrow', 'Tansy', 'Burdock', 'Foxglove'].map((plant) => `Old carts creak past. ${plant} grows beside every gate.`);
+  const rows = [...shared, ...own.map((line, i) => `${line} ${['Dogs', 'Cats', 'Hens', 'Goats', 'Ducks', 'Mules'][i]} doze nearby.`)].map((words) => ({ lay: [{ field: ['words'], words }], words }));
+  for (let i = 0; i < 6; i += 1) {
+    const six = sixOf({ settlement: s, address: `part:trial.${i}`, field: ['words'] }, rows, 0).texts.map((r) => r.words);
+    const sentences = six.flatMap((words) => words.split(/(?<=\.)\s/));
+    expect([six.length, sentences.length, new Set(sentences).size]).toEqual([6, 12, 12]);
+  }
 });
