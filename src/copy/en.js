@@ -1096,6 +1096,7 @@ export const en = Object.freeze({
     realmSlots:        'There aren’t enough free save slots for a realm this size. Clear a few, then try again.',
     realmBuild:        'The realm didn’t come together this time. Try once more.',
     mapExport:         'The map could not be exported. Try again.',
+    mapShareFail:      'The map could not be made ready to share. Try again.',
     prefSave:          'That preference was not saved. Try again.',
     galleryCollection: 'This collection could not be shown.',
     galleryDossier:    'This settlement could not be shown.',

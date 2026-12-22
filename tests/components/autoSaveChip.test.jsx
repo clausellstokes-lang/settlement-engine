@@ -78,6 +78,8 @@ describe('AutoSaveChip', () => {
     });
     render(<AutoSaveChip />);
     expect(screen.getByText(/Saved 5 min ago/)).toBeTruthy();
+    // Row 1669: the site's own date, day first.
+    expect(screen.getByRole('status').getAttribute('title')).toMatch(/^Last saved on \d{1,2} [A-Z][a-z]{2,3} \d{4}, \d{2}:\d{2}$/);
   });
 
   it('resolves a numeric campaign row from the string id emitted by the picker', () => {
