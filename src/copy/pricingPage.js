@@ -22,8 +22,11 @@ export const pricingPage = {
   band1: {
     // The no-hidden-fees line (Stripe pattern), rendered under the header.
     noHiddenFees: 'The price on this page is the price at checkout, before tax. Prices are in US dollars.',
-    // The checkout's failure on this page; its retry stands under it (the strict pass, unit B, row 9).
+    // The checkout's failure on this page; its retry stands under it (the strict pass, unit B, row 9). A pack's own
+    // failure stands beside the pack's button (PricingTierCards.jsx PackRow).
     checkoutFailed: 'Checkout could not start.',
+    portalFailed: 'The billing page did not open.',
+    refunds: 'Refunds and cancellation',
   },
 
   // ── Band 2 — subscriptions ────────────────────────────────────────────────
@@ -80,7 +83,7 @@ export const pricingPage = {
     packs: {
       heading: 'Credit packs',
       // The packs table's column heads (the sample's; `buy` for a screen reader only).
-      heads: { pack: 'Pack', each: 'Per credit', buy: 'Buy' },
+      heads: { pack: 'Pack', price: 'Price', each: 'Per credit', buy: 'Buy' },
       // What the plan's own monthly credits buy, its three figures from config (PricingPage.jsx).
       monthly: 'Cartographer’s {credits} credits a month pay for {narrations} narrations, or {fast} on a fast model.',
       note: 'Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with.',
@@ -148,6 +151,11 @@ export const pricingPage = {
     narrativeCreditsRow: 'Credits every month',
     // Under the subscribing plan's button: the Terms' own two halves (TermsPage, Cartographer subscription).
     billing: 'Billed monthly. Cancel at any time; access continues to the end of the period paid for.',
+    currentPlan: 'Current plan',
+    // In the button's place for a Founder, who pays for no subscription.
+    founderPlan: 'Your chair includes this plan’s features.',
+    openingCheckout: 'Opening checkout…',
+    openingBilling: 'Opening billing…',
     included: 'Included',
     notIncluded: 'Not included',
     // ⛔ SURVEYOR SITS IN THE TIER ROW AND HAD NO COLUMN HERE, so a reader who

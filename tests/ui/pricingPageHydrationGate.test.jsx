@@ -27,7 +27,7 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render, cleanup, screen } from '@testing-library/react';
+import { act, fireEvent, render, cleanup, screen } from '@testing-library/react';
 
 beforeEach(() => { window.localStorage.clear(); window.history.replaceState({}, '', '/'); });
 
@@ -73,6 +73,7 @@ afterEach(() => {
   storeState.auth = { ...HYDRATED_FREE };
 });
 
+import { startCheckout, startCustomerPortal } from '../../src/lib/stripe.js';
 import PricingPage from '../../src/components/PricingPage.jsx';
 
 /** Render the page with one auth shape, leaving every other prop alone. */
@@ -119,6 +120,28 @@ describe('PricingPage — the anti-double-subscribe hydration gate (LD-6 item 2)
     renderWithAuth({ tier: 'premium', loading: false });
     const manage = screen.getByRole('button', { name: MANAGE });
     expect(manage.disabled).toBe(false);
+    expect(screen.queryByRole('button', { name: SUBSCRIBE })).toBeNull();
+  });
+
+  // Sheet 7, rows 712, 713, 733, 734: the plan's own state, the wait and the failure of its billing page.
+  it('a Cartographer reads "Current plan" above the button; the wait and the failure speak of billing', async () => {
+    let fail;
+    startCustomerPortal.mockImplementationOnce(() => new Promise((_ok, no) => { fail = no; }));
+    renderWithAuth({ tier: 'premium' });
+    const manage = screen.getByRole('button', { name: MANAGE });
+    expect(manage.previousElementSibling.textContent).toBe('Current plan');
+    fireEvent.click(manage);
+    const wait = await screen.findByRole('button', { name: 'Opening billing…' });
+    expect(wait.disabled).toBe(true);
+    await act(async () => { fail(new Error('raw words')); });
+    expect(screen.getByRole('alert').textContent).toBe('The billing page did not open.Try again');
+    expect(screen.getByRole('button', { name: MANAGE }).disabled).toBe(false);
+  });
+
+  it('a Founder reads that the chair includes the plan, and meets no billing button', () => {
+    renderWithAuth({ tier: 'premium', isFounder: true });
+    expect(screen.getByText('Your chair includes this plan’s features.').tagName).toBe('P');
+    expect(screen.queryByRole('button', { name: MANAGE })).toBeNull();
     expect(screen.queryByRole('button', { name: SUBSCRIBE })).toBeNull();
   });
 

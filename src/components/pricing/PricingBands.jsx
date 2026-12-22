@@ -23,7 +23,7 @@ import { FOUNDER_SEAT_CAP } from '../../lib/founderSeats.js';
 import { purchasesOpen, surveyorButtonShown } from '../../lib/launchGate.js';
 import { tp } from '../../copy/pricingPage.js';
 import { t, tierPriceSlot } from '../../copy/index.js';
-import { GOLD_SOFT } from '../theme.js';
+import { GOLD_SOFT, SP } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a row that sells a
@@ -89,7 +89,8 @@ function PlanButton({ cta, gold, loading, ctaDisabled, notConfigured }) {
   // THE LAUNCH GATE (lib/launchGate.js), narrowed to the CHECKOUT action: only a 'purchase' CTA
   // (Cartographer's Subscribe) is closed until launch; 'manage', 'current' and 'navigate' stay live.
   const launchLocked = !purchasesOpen() && cta.kind === 'purchase';
-  return (
+  const busyWords = tp(cta.kind === 'manage' ? 'band4.openingBilling' : 'band4.openingCheckout');
+  const button = (
     <Button
       type="button"
       onClick={cta.onCta}
@@ -97,10 +98,10 @@ function PlanButton({ cta, gold, loading, ctaDisabled, notConfigured }) {
       variant={gold ? 'primary' : 'secondary'}
       size="lg"
       fullWidth
-      style={{ minHeight: 44, ...(launchLocked ? { flexWrap: 'wrap' } : null) }}
+      style={{ minHeight: 44, ...(cta.state ? { marginTop: SP.sm } : null), ...(launchLocked ? { flexWrap: 'wrap' } : null) }}
       aria-disabled={notConfigured || undefined}
     >
-      {loading ? 'Opening checkout…' : cta.label}
+      {loading ? busyWords : cta.label}
       {/* CURES LOOK 1, unit (5) (X-8 point 6 (5)): no pale box; the words on a line of their own under the label,
           small light letters on the purple. The launch skin is otherwise unchanged. */}
       {launchLocked && (
@@ -110,6 +111,8 @@ function PlanButton({ cta, gold, loading, ctaDisabled, notConfigured }) {
       )}
     </Button>
   );
+  // The plan the reader is on says so above its button (row 734).
+  return cta.state ? <><p className="pr-terms">{cta.state}</p>{button}</> : button;
 }
 
 // THE PLAN TABLE (sample 2, rulings 1 to 5): the two plans as columns; their names and prices; their

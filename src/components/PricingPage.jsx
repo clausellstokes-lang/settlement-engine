@@ -187,7 +187,7 @@ export default function PricingPage({ onNavigate }) {
       await startCustomerPortal();
     } catch (e) {
       console.error('Billing portal failed:', e);
-      setCheckoutError(tp('band1.checkoutFailed'));
+      setCheckoutError(tp('band1.portalFailed'));
       setLoading(null);
     }
   }
@@ -215,7 +215,7 @@ export default function PricingPage({ onNavigate }) {
       // of which the fallback's kind==='purchase' filter nor the primary Button
       // variant will treat as the loud conversion action.
       return {
-        label: onWanderer ? 'Current plan' : t('pricing.tiers.wanderer.cta'),
+        label: onWanderer ? tp('band4.currentPlan') : t('pricing.tiers.wanderer.cta'),
         onCta: () => onNavigate?.('generate'),
         kind: onWanderer ? 'current' : 'navigate',
       };
@@ -237,12 +237,15 @@ export default function PricingPage({ onNavigate }) {
         kind: isFounder ? 'current' : 'navigate',
       };
     }
-    // Cartographer (premium)
+    // Cartographer (premium). A Founder pays for no subscription, so the billing page would open empty: a state, not a
+    // button. One who still has a subscription to end finds the button in Account.
+    if (isFounder) return { label: tp('band4.founderPlan'), onCta: () => {}, kind: 'current' };
     const currentPaid = authTier === 'premium' || isElevated;
     return {
       label: currentPaid ? 'Manage subscription' : t('pricing.tiers.cartographer.cta'),
       onCta: currentPaid ? manageBilling : () => buy('premium'),
       kind: currentPaid ? 'manage' : 'purchase',
+      state: currentPaid ? tp('band4.currentPlan') : null,
     };
   }
 
@@ -261,7 +264,7 @@ export default function PricingPage({ onNavigate }) {
         : cta.kind === 'navigate' && tier.key === 'wanderer',
       // Wanderer has no in-flight checkout product (its CTA only navigates): a sentinel that
       // buy()/manageBilling() never pass to setLoading.
-      loading: loading === (tier.key === 'cartographer' ? 'premium' : 'wanderer'),
+      loading: loading === (tier.key !== 'cartographer' ? 'wanderer' : cta.kind === 'manage' ? 'portal' : 'premium'),
       // THE HYDRATION GATE, narrowed to the CHECKOUT action only.
       ctaDisabled: Boolean(authLoading) && cta.kind === 'purchase',
       // A paid plan while payments are not configured (PlanButton in pricing/PricingBands.jsx).
