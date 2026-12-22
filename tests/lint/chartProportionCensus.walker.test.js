@@ -250,7 +250,7 @@ const CHART_CENSUS = Object.freeze([
     id: 'pdf-defense-threat-row',
     path: 'src/pdf/sections/DefenseSecurity.jsx', dim: 'width',
     drawn: '`${Math.max(0, Math.min(100, row.score))}%`',
-    figure: 'statusCase(row.status)',
+    figure: 'scoreWordPrinted(row.status)', // re-read at the join, 2026-12-22, as the screen's row above
     // The chapter reads a VIEW-MODEL row, so the link is two hops: the body slice binds
     // `threatReadiness` to the shared display reader, and that reader mints `status` from
     // the very `score` this bar is drawn from. `through` pins the middle hop, so neither
