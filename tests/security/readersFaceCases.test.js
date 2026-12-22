@@ -24,6 +24,11 @@ const town = (holder, rows, seat, more = {}) => ({ name: 'Face Ford', tier: 'tow
     { id: 'npc_tower_2', name: 'Bo', role: 'Adept', title: 'the adept', category: 'magic', institution: { kind: 'house', key: 'Tower', title: 'the adept', veiled: false }, memberships: [{ power: holder, rank: 2, share: 1, veiled: true }, { power: 'Merchants', rank: 1, share: 1, veiled: false }] }],
   relationships: [{ id: 't1', from: 'npc_tower_1', to: 'npc_tower_2', type: 'rivals', npc1Role: 'Archmage', npc2Role: 'Adept' }],
   institutions: [{ name: 'Tower', category: 'magic', factionSource: holder }], ...more });
+/** A town born under the grid's law, its seat held by a power the maker hides, and the ruler's card as such a birth writes it. */
+const ruled = (card, seat = {}, holder = 'Merchants') => town(holder, [[holder, 60, 'economy', { hidden: true }], ['Artisans', 40, 'economy']], seatOf('merchant', seat), { config: { _seatLawVersion: 3 },
+  npcs: [{ name: 'Ada', memberships: [{ power: holder, rank: 1, share: 1, veiled: true }], ...card },
+    { id: 'npc_inn', name: 'Bo', role: 'the innkeeper', title: 'the innkeeper', category: 'other', institution: { kind: 'house', key: 'Inn', title: 'the innkeeper', veiled: false }, memberships: [] }],
+  relationships: [{ id: 't1', from: card.id, to: 'npc_inn', type: 'rivals', npc1Role: card.role, npc2Role: 'the innkeeper' }] });
 const RED = 'The Red Hand';
 const second = () => town(RED, [['Merchants', 45, 'economy'], [RED, 30, 'criminal'], ['Religion', 25, 'religious']], seatOf('criminal'));
 const both = (s) => [['the players\' record', toPublicSafe(s)], ['the readings\' record', publicVeiledRecordOf(s)]];
@@ -49,6 +54,16 @@ describe('the reader\'s face: the seat\'s place', () => {
     expect(r.npcs[1].memberships).toEqual([{ power: 'Merchants', rank: 1, share: 1, veiled: false }]);
     expect(r.relationships[0]).toMatchObject({ from: 'npc_power_officials', npc1Role: 'Mayor' });
     expect(r.institutions[0].factionSource).toBe('Officials');
+  });
+
+  it('the ruler of a place born under the grid\'s law stands in the house they live by, by their own work or by the folk\'s title', () => {
+    const miller = { id: 'npc_mill', category: 'other', title: 'the miller', institution: { kind: 'house', key: 'Mill', family: 'Mills (2-5)', title: 'the miller', veiled: false } };
+    const council = { way: 'council', name: 'Holder Council', title: null, folk: { ...FOLK, way: 'council', name: 'Town Council', title: null, first: 'First Councillor' } };
+    for (const [seat, role, told] of [[{ way: 'office', title: 'Governor' }, 'Governor', 'Mayor'], [council, 'the miller', 'the miller']]) {
+      const r = toPublicSafe(ruled({ ...miller, role }, seat));
+      expect(r.npcs[0], role).toMatchObject({ ...miller, role: told, memberships: [{ power: 'Officials', rank: 1, veiled: false }] });
+      expect(r.relationships[0], role).toMatchObject({ from: 'npc_mill', npc1Role: told, npc2Role: 'the innkeeper' });
+    }
   });
 
   it('the reasons rest on the rows of the reader\'s own page', () => {

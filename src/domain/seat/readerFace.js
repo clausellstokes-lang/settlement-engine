@@ -25,13 +25,14 @@ import { CARD_KINDS } from '../display/galleryVeil.js';
 import { veilCardId, veilCardsOf } from '../display/unseenCaptureIds.js';
 import { deepClone } from '../clone.js';
 import { governmentNameOf } from './governmentRecord.js';
+import { ruledByTheGrid } from './seatLaw.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {{ way: string|null, box: string|null, name: string, title: string|null, desc: string|null, modifier: string|null, modifiers: string[], verdicts: unknown }} Folk */
 /** @typedef {{ needle: string, exact: boolean, many: boolean, turn: boolean, said?: boolean }} Form `said`: an ordinary word read in any casing, after its "the" alone */
 /**
  * @typedef {{ row: Rec, born: boolean, seat: Rec|null, crime: boolean, own: string[], names: string[], forms: Form[], folk: Folk,
- *   power: string, office: string, one: string, many: string }} Holder
+ *   power: string, office: string, one: string, many: string, grid?: boolean }} Holder `grid`: the cards are written as the grid's law writes them
  */
 
 /** The sizes whose folk are the Elders. */
@@ -355,8 +356,15 @@ const TRADE_TITLE = /\bguildmaster\b|\bkingpin\b|\bcrime\b|\bthie(?:f|ves)\b/i;
 function keepsHouse(card, h) {
   const house = card.institution;
   if (!h.born || !isRec(house) || house.kind !== 'house' || house.veiled === true) return false;
+  if (h.grid) return ![card.title, card.role, house.title].some((v) => TRADE_TITLE.test(str(v)));
   const bare = (/** @type {unknown} */ v) => foldCase(str(v)).replace(/^the /, '');
   return str(card.category) === 'government' || bare(card.title) !== bare(card.role);
+}
+
+/** The ruler's role on the face: under the grid's law the title an office gave is the folk's title, and a person's own work stands (generators/people/castPowers.js). @param {Rec} card @param {Holder} h @returns {unknown} */
+function roleFaced(card, h) {
+  if (!h.grid || !keepsHouse(card, h)) return h.office;
+  return textOr(card.role) !== null && card.role === h.seat?.title ? h.folk.title ?? card.title ?? null : card.role ?? null;
 }
 
 /** A person's card on the face, before its words are faced. @param {unknown} card @param {Holder} h @param {Rec|null} ruler */
@@ -365,7 +373,7 @@ function cardFaced(card, h, ruler) {
   const mine = (/** @type {unknown} */ m) => isRec(m) && isHoldersName(str(m.power), h);
   if (card === ruler) {
     /** @type {Rec} */
-    const out = { ...card, role: h.office };
+    const out = { ...card, role: roleFaced(card, h) };
     const at = listOf(card.memberships).findIndex(mine);
     out.memberships = listOf(card.memberships).filter((m, i) => i === at || !mine(m)).map((m) => (mine(m) ? { .../** @type {Rec} */ (m), power: h.power, rank: 1, veiled: false } : m));
     if (keepsHouse(card, h)) {
@@ -567,15 +575,18 @@ function economyFaced(es, h, tier) {
 const servicesFaced = (av) => (isRec(av)
   ? Object.fromEntries(Object.entries(av).map(([k, rows]) => [k, Array.isArray(rows) ? rows.filter((r) => !(isRec(r) && r.institution === SERVICE_MARK)) : rows])) : av);
 
-/** The ruler's ties as the face has them. @param {unknown} ties @param {Holder} h @param {string} rulerId @returns {unknown} */
-function tiesFaced(ties, h, rulerId) {
-  if (!Array.isArray(ties) || !rulerId) return ties;
+/** The ruler's ties as the face has them. @param {unknown} ties @param {Holder} h @param {Rec|null} ruler @returns {unknown} */
+function tiesFaced(ties, h, ruler) {
+  const rulerId = ruler ? str(ruler.id) : '';
+  if (!Array.isArray(ties) || !ruler || !rulerId) return ties;
+  const role = roleFaced(ruler, h);
+  const told = !h.grid || role !== (ruler.role ?? null);
   return ties.filter((t) => !(isRec(t) && (t.from === rulerId || t.to === rulerId)
     && TRADE_WORDS.test([t.type, t.typeName, t.archetypeKey, t.description, t.tension].map(str).join(' ').replaceAll('_', ' ')))).map((t) => {
     if (!isRec(t)) return t;
     const out = { ...t };
-    if (t.from === rulerId && Object.hasOwn(t, 'npc1Role')) out.npc1Role = h.office;
-    if (t.to === rulerId && Object.hasOwn(t, 'npc2Role')) out.npc2Role = h.office;
+    if (told && t.from === rulerId && Object.hasOwn(t, 'npc1Role')) out.npc1Role = role;
+    if (told && t.to === rulerId && Object.hasOwn(t, 'npc2Role')) out.npc2Role = role;
     return out;
   });
 }
@@ -636,6 +647,7 @@ export function faceOf(settlement, held = null) {
   const h = veiledHolderOf(settlement, held);
   if (!h) return null;
   const s = /** @type {Rec} */ (settlement);
+  h.grid = h.born && ruledByTheGrid(s);
   const ruler = rulerOf(s, h);
   const ids = idsFaced(s, h, ruler);
   /** @type {Rec} */
@@ -654,7 +666,7 @@ export function faceOf(settlement, held = null) {
     if (Object.hasOwn(history, 'legacyAnnotations')) history.legacyAnnotations = legacyFaced(history.legacyAnnotations, h, listOf(/** @type {Rec} */ (s.powerStructure).factions));
     out.history = history;
   }
-  if (Array.isArray(s.relationships)) out.relationships = tiesFaced(s.relationships, h, ruler ? str(ruler.id) : '');
+  if (Array.isArray(s.relationships)) out.relationships = tiesFaced(s.relationships, h, ruler);
   const told = withoutSelf(/** @type {Rec} */ (faced(out, h, ids, { root: true })));
   return { record: hallsPlain(told), ids, holder: h };
 }
