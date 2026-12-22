@@ -103,14 +103,17 @@ export function openOwnWords(settlement) {
 
 /** The fields a card's id is made of where it has none of its own: a rewritten one keeps the id its forged words gave it. */
 const NAMING = new Set(['name', 'issue']);
+/** The fields a quarrel's composed account (`desc`) is made of. */
+const NAMING_OR_AT_STAKE = new Set(['issue', 'stakes']);
 
 /** Whether a line of the Overview says a tie's words again: letter for letter, or after an opening sentence. @param {unknown} line @param {unknown} tie @returns {boolean} */
 export const saysAgain = (line, tie) => typeof line === 'string' && typeof tie === 'string' && !!tie.trim() && line.trim().endsWith(tie.trim());
 
 /**
  * The record with each edit laid at its own field, in every home of its part; a field whose words the maker took out is left out,
- * a list's line with its place. A tie whose words are the maker's own no longer lends its forged line to the two lines of the
- * Overview that say it again.
+ * a list's line with its place. A text whose words are the maker's own no longer lends its forged line to those that say it again
+ * (the connection's and the pressure line of the Overview, the recent conflict, the same line of another tension or event), a quarrel's
+ * composed account goes with its issue or its stakes, and the timeline takes a renamed event's name; the server does the same.
  * @template T
  * @param {T} record @param {unknown} edits the row's `dossier_edits` @returns {T}
  */
@@ -143,9 +146,10 @@ export function withOwnWords(record, edits) {
     const [key, line] = f.e.field;
     const kind = PART_KINDS[f.part.kind];
     if (words) own.add(words);
-    if (kind.card === 'relationship') lines.add(f.forged.trim());
+    if (!HOOK_FIELDS.has(String(key)) && f.forged.trim().split(/\s+/).length >= 4) lines.add(f.forged.trim());
     for (const place of f.part.places) {
       const item = at(out, /** @type {string[]} */ (place));
+      if (kind.card === 'conflict' && NAMING_OR_AT_STAKE.has(String(key))) delete item.desc;
       if (typeof item === 'string') { layLine(at(out, /** @type {string[]} */ (place.slice(0, -1))), Number(place[place.length - 1]), words); continue; }
       if (f.e.field.length === 2) { layLine(item[key], Number(line), words); continue; }
       if (kind.card && NAMING.has(String(key)) && !(typeof item.id === 'string' && item.id)) item.id = f.e.part.slice(`card:${kind.card}:`.length);
@@ -164,7 +168,14 @@ export function withOwnWords(record, edits) {
   const printed = banner && typeof banner === 'object' ? KEYS.map((k) => banner[k]).find((v) => typeof v === 'string' && v.trim()) : null;
   if (said(printed)) for (const k of KEYS) delete banner[k];
   const rec = /** @type {any} */ (out);
-  if (said(rec.pressureSentence) && !own.has(rec.pressureSentence)) delete rec.pressureSentence;
+  const leaves = (/** @type {any} */ of, /** @type {string} */ key) => { if (of && said(of[key]) && !own.has(of[key])) delete of[key]; };
+  leaves(rec, 'pressureSentence');
+  leaves(rec.powerStructure, 'recentConflict');
+  for (const list of [rec.history?.currentTensions, rec.history?.historicalEvents]) for (const c of Array.isArray(list) ? list : []) if (lines.has(String(c?.description || '').trim())) leaves(c, 'description');
+  for (const f of found) {
+    if (!f || f.part.kind !== 'event' || f.e.field[0] !== 'name') continue;
+    for (const row of Array.isArray(rec.history?.eventsTimeline) ? rec.history.eventsTimeline : []) if (row?.name === f.forged) row.name = ownWordsText(f.e.html) ?? row.name;
+  }
   if (own.size) rec[MAKERS_WORDS] = [...own];
   return out;
 }

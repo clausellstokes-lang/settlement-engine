@@ -19,8 +19,9 @@ import { useEntityFocus } from '../../dossier/useEntityFocus.js';
 import { eventOf, paragraphOf, tensionOf, timelineOf } from './historyView.js';
 // EDIT MODE ON THE MAKER'S OWN PAGE (EDIT KIT 1, unit K4, the pattern): each part's marks and each field's words through the kit;
 // inert on every other page (editKit/EditKitContext.jsx).
-import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx';
+import PartMarks, { FieldWords, TakenOut, useFieldStands } from '../../editKit/PartMarks.jsx';
 import { PART_KINDS, cardPartAddress } from '../../../domain/editKit/partFields.js';
+import { HISTORY_CHARACTER, CHARACTER_MARKS } from '../../../domain/editKit/kinds/overview.js';
 import { headIn, DEVICE_CHOICES } from '../../../design/organic/deviceChoices.js';
 
 /** The founding's address: a single part, a fixed name with no position in it (domain/editKit/partFields.js). */
@@ -215,7 +216,9 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
       {/* ── THE HEAD: the town's name, its age, its character. The "Keep this history" padlock is gone (owner order
           2026-09-17, "remove the other padlocks"); the Reroll it wrapped stays, for a viewer who may roll. */}
       <SheetHead name={r.name} particulars={[`${age} years old`]}
-        lines={historicalCharacter&&<p className="lk-head__line lk-i lk-history-character">{'\u201C'}<HistoryMentions text={historicalCharacter}/>{'\u201D'}</p>}
+        lines={historicalCharacter&&(stands(HISTORY_CHARACTER, ['historicalCharacter'])
+          ? <p className="lk-head__line lk-i lk-history-character ek-part">{'\u201C'}<FieldWords part={HISTORY_CHARACTER} field={['historicalCharacter']}><HistoryMentions text={historicalCharacter}/></FieldWords>{'\u201D'}<PartMarks {...CHARACTER_MARKS} /></p>
+          : <TakenOut heading="Character" {...CHARACTER_MARKS} />)}
         controls={onReroll && <DieMark label="Regenerate history" onPress={onReroll} />} />
 
       {/* ── CURRENT TENSIONS (most DM-relevant: first) */}
@@ -224,7 +227,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
       </SectionFold>}
 
       {/* ── FOUNDING */}
-      {founding&&<SectionFold id="history-founding" head={<>{headIn('Founding', DEVICE_CHOICES.headCase)}<PartMarks address={FOUNDING} label="Founding" quill /></>}>
+      {founding&&<SectionFold id="history-founding" head={<>{headIn('Founding', DEVICE_CHOICES.headCase)}<PartMarks address={FOUNDING} label="Founding" eyeAddress="block:history.founding" eyeSpoken="the founding" quill /></>}>
         {foundingRows.length>0&&<FieldList rows={foundingRows} />}
         {founding.stressNote&&stands(FOUNDING, ['stressNote'])&&<p className="lk-i lk-history-prose"><FieldWords part={FOUNDING} field={['stressNote']}>{founding.stressNote}</FieldWords></p>}
         {/* ── DS-GEN-14 (history.founded): the one sentence of texture, coupled to the founding facts it explains

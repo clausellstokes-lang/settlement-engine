@@ -121,14 +121,16 @@ function WhoRuns({ parts }) {
 
 /**
  * The account of who governs, and the recent conflict that closes it, in a paragraph of its own (QUILLS 1, (e)): printed when it is
- * printed today, with its eye and its quill. Words the maker took out leave no line behind them: their marks go to the account's.
+ * printed today, with its eye and its quill.
  */
 function TheAccount({ account, conflict }) {
   const stands = useFieldStands()(POWER_CONFLICT, ['recentConflict']);
-  const marks = conflict ? <PartMarks address={POWER_CONFLICT} eyeAddress="block:power.conflict" label="the recent conflict" quill /> : null;
+  const marks = { address: POWER_CONFLICT, eyeAddress: 'block:power.conflict', label: 'the recent conflict', quill: true };
   return <>
-    <p className={stands ? 'lk-power-account' : 'lk-power-account ek-part'} data-testid="power-governance-account">{account}{!stands && marks}</p>
-    {conflict && stands && <p className="lk-power-account ek-part" data-testid="power-recent-conflict"><FieldWords part={POWER_CONFLICT} field={['recentConflict']}>{conflict}</FieldWords>{marks}</p>}
+    <p className="lk-power-account" data-testid="power-governance-account">{account}</p>
+    {conflict && (stands
+      ? <p className="lk-power-account ek-part" data-testid="power-recent-conflict"><FieldWords part={POWER_CONFLICT} field={['recentConflict']}>{conflict}</FieldWords><PartMarks {...marks} /></p>
+      : <TakenOut heading="Recent conflict" {...marks} />)}
   </>;
 }
 
@@ -521,5 +523,5 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
 
 export default React.memo(PowerTab);
 
-import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useOwnEdit, isTakenOut } from '../../editKit/ownEdit.js'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress, itemPartAddress } from '../../../domain/editKit/partFields.js'; import { POWER_CONFLICT } from '../../../domain/editKit/kinds/power.js'; import { POWER_TIES_EYE } from '../../../domain/editKit/textEyes.js'; import { headIn } from '../../../design/organic/deviceChoices.js'; // EDIT TABS 1, unit (3): each power's eye through the kit; at the end of the file, so no cited line moves
+import PartMarks, { FieldWords, TakenOut, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useOwnEdit, isTakenOut } from '../../editKit/ownEdit.js'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress, itemPartAddress } from '../../../domain/editKit/partFields.js'; import { POWER_CONFLICT } from '../../../domain/editKit/kinds/power.js'; import { POWER_TIES_EYE } from '../../../domain/editKit/textEyes.js'; import { headIn } from '../../../design/organic/deviceChoices.js'; // EDIT TABS 1, unit (3): each power's eye through the kit; at the end of the file, so no cited line moves
 import { NameOnlyCard, isNameOnlyCard, powerCardNamed } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves

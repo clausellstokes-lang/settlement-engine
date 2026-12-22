@@ -1,6 +1,7 @@
 import { useEditKit } from './EditKitContext.jsx';
 import { useOwnWords } from './OwnWordsContext.jsx';
 import { sameField } from '../../domain/editKit/editEntry.js';
+import { partFields } from '../../domain/editKit/partFields.js';
 
 /**
  * editKit/ownEdit.js: WHETHER A FIELD HOLDS THE MAKER'S OWN WORDS, AND WHERE THEY COME FROM, in one place: the kit's one drawer of
@@ -25,6 +26,17 @@ export function editFor(kit, own, part, field) {
   if (typeof part !== 'string' || !Array.isArray(field)) return null;
   if (kit.owner) return kit.hasPart(part) ? kit.editOf(part, field) : null;
   return own.find((e) => e.part === part && sameField(e.field, field)) ?? null;
+}
+
+/**
+ * Whether a forged text says again a text the maker reworded or took out, and so is left out with it, as on a readers' page: it is
+ * in the record and not in the record the maker's words were laid in. A line of a list is never asked.
+ * @param {ReturnType<typeof useEditKit>} kit @param {unknown} part @param {unknown} field
+ */
+export function leftWith(kit, part, field) {
+  if (!kit.owner || !kit.laid || typeof part !== 'string' || !Array.isArray(field) || field.length !== 1) return false;
+  const held = (/** @type {unknown} */ record) => partFields(record, part).some((f) => sameField(f.field, field));
+  return held(kit.record) && !held(kit.laid);
 }
 
 /** The maker's words on a field, for a caller that must know of them before it draws: the edit, or null. */

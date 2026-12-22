@@ -173,15 +173,15 @@ export function TieEntry({ rel, settlement, reader }) {
  * Hooks page (X-2).
  */
 export function ConflictEntry({ conflict: c }) {
-  // THE CONFLICT'S PART (EDIT TABS 1): an eye by the veil's own address (`card:conflict:<veil id>`), no quill: its stakes are a word
-  // the engine picks, its sentence is printed elsewhere and not here, its parties and issue are its identity.
+  // THE CONFLICT'S PART: its eye by the veil's own address (`card:conflict:<veil id>`), and its quill (QUILLS 1): its issue, its stakes, its hooks.
+  const stands = useFieldStands();
   const address = cardPartAddress('conflict', c);
   return (
     <Entry className="lk-relationships-conflict"
-      name={<><ClerksWord>{conflictWordOf(c)}</ClerksWord>{' '}<MentionText text={c.parties?.[0]} structural/> vs <MentionText text={c.parties?.[1]} structural/>{c.issue ? ` · ${c.issue}` : ''}
-        {address && <PartMarks address={address} label={`${conflictWordOf(c)} ${c.parties?.[0]} vs ${c.parties?.[1]}${c.issue ? ` · ${c.issue}` : ''}`} eye />}</>}>
+      name={<><ClerksWord>{conflictWordOf(c)}</ClerksWord>{' '}<MentionText text={c.parties?.[0]} structural/> vs <MentionText text={c.parties?.[1]} structural/>{c.issue && stands(address, ['issue']) ? <>{' · '}<FieldWords part={address} field={['issue']}>{c.issue}</FieldWords></> : ''}
+        {address && <PartMarks address={address} label={`${conflictWordOf(c)} ${c.parties?.[0]} vs ${c.parties?.[1]}${c.issue ? ` · ${c.issue}` : ''}`} eye quill={!!c.issue || !!c.stakes} />}</>}>
       {!c.issue && (c.desc || c.description) && <p><MentionText text={c.desc || c.description}/></p>}
-      {c.stakes && <p className="lk-entry__line"><span className="lk-entry__label">At stake:</span> <MentionText text={c.stakes}/></p>}
+      {c.stakes && stands(address, ['stakes']) && <p className="lk-entry__line"><span className="lk-entry__label">At stake:</span> <FieldWords part={address} field={['stakes']}><MentionText text={c.stakes}/></FieldWords></p>}
     </Entry>
   );
 }

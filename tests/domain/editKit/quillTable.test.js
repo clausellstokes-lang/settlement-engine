@@ -101,6 +101,28 @@ describe("a maker's words are printed as written", () => {
   });
 });
 
+describe('what says a reworded text again follows it', () => {
+  it('the composed account of a quarrel leaves, the same line of another card leaves, the timeline takes a new name', () => {
+    const t = structuredClone(towns[1]);
+    const [event] = t.history.historicalEvents;
+    const quarrel = listedPartAddress('quarrel', t.conflicts[0]);
+    t.history.currentTensions[0].description = event.description;
+    const out = withOwnWords(t, [edit(listedPartAddress('event', event), ['description'], 'WRITTEN'), edit(listedPartAddress('event', event), ['name'], 'The High Water'), edit(quarrel, ['stakes'], 'The mill')]);
+    expect(t.history.eventsTimeline.some((x) => x.name === event.name), 'the control').toBe(true);
+    expect(out.history.eventsTimeline.map((x) => x.name)).toContain('The High Water');
+    expect('description' in out.history.currentTensions[0]).toBe(false);
+    expect([typeof t.conflicts[0].desc, 'desc' in out.conflicts[0]]).toEqual(['string', false]);
+  });
+
+  it("a quarrel of a crisis's cause prints one drawn hook in place of its two fixed ones, as every quarrel does", () => {
+    const t = { name: 'Quillmere', tier: 'town', powerStructure: { factions: [{ faction: 'Merchants' }, { faction: 'Military' }] },
+      conflicts: [{ parties: ['Merchants', 'Military'], issue: 'The gate toll', plotHooks: ['A neutral figure is being pressured by both the Merchants and the Military to take a side before the next council session.', 'A letter has turned up showing that someone outside both powers paid for the last clash between them.'] }] };
+    const said = collectPlotHooks(t).map((h) => h.text);
+    expect(said).toHaveLength(1);
+    expect(t.conflicts[0].plotHooks).not.toContain(said[0]);
+  });
+});
+
 describe('the readers\' door', () => {
   it('an item and a line of a list open with their words by the address the page draws them at', () => {
     const mark = '\ue004';

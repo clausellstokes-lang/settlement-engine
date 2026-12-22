@@ -5,6 +5,7 @@ import { galleryMemberKey } from '../../domain/display/publicSafe.js';
 import { servedCardIdSetsOf, veilCardsOf } from '../../domain/display/unseenCaptureIds.js';
 import { readEdits, sameField } from '../../domain/editKit/editEntry.js';
 import { partAt } from '../../domain/editKit/partFields.js';
+import { withOwnWords } from '../../domain/editKit/ownWords.js';
 import { isTextEye, textEyeStands } from '../../domain/editKit/textEyes.js';
 import { saveDossierPart, setDossierEye, writeSwitchToRow } from '../../lib/dossierEdits.js';
 import { isSaveActive } from '../../lib/saveAccess.js';
@@ -316,7 +317,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
   // an eye whose write failed: its part and the act that failed; it leaves at the next press of any of the kit's marks
   const [failed, setFailed] = useState(/** @type {{ address: string, act: 'hide'|'show' } | null} */ (null));
   // THE EDITING PAGE (K5): the address of the part open on it, on this page and for this viewer alone
-  const [open, setOpen] = useState(/** @type {{ key: string, address: string } | null} */ (null));
+  const [open, setOpen] = useState(/** @type {{ key: string, address: string, field?: Array<string|number>|null } | null} */ (null));
   const openAddress = open && open.key === key ? open.address : null;
   const shown = held && held.base === overrides ? held.value : overrides;
   const closed = useMemo(() => closedCardAddresses(shown), [shown]);
@@ -331,6 +332,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     ? { closed: true, inert: true, why: /** @type {'default'} */ ('default') }
     : { closed: closed.has(address), inert: false, why: null }), [heldBack, closed]);
   const list = useMemo(() => readEdits(edits), [edits]);
+  const laid = useMemo(() => (owner && record && list.length ? withOwnWords(record, edits) : null), [owner, record, list, edits]);
   const parts = useCallback((/** @type {string} */ address) => partAt(record, address) !== null, [record]);
 
   const toggleHide = useCallback(async (address) => {
@@ -417,10 +419,12 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     toggleHide,
     record: owner ? record : null,
     openAddress: owner && editing ? openAddress : null,
-    openPart: (address) => { setFailed(null); if (owner && typeof address === 'string' && parts(address)) setOpen({ key, address }); },
+    laid,
+    openField: open?.field ?? null,
+    openPart: (address, field = null) => { setFailed(null); if (owner && typeof address === 'string' && parts(address)) setOpen({ key, address, field }); },
     closePart: () => setOpen(null),
     savePart,
     // kept in the kit's frozen shape; with Edit mode always on for the maker it turns nothing on or off (unit (b))
     toggleEditing: () => { setFailed(null); setOpen(null); },
-  }), [owner, editing, key, cardEye, parts, list, failed, toggleHide, record, openAddress, savePart, shown, sharing]);
+  }), [owner, editing, key, cardEye, parts, list, failed, toggleHide, record, laid, open, openAddress, savePart, shown, sharing]);
 }

@@ -2,7 +2,8 @@ import { useEditKit } from './EditKitContext.jsx'; import { useOwnWords } from '
 import { OpenEye, ClosedLid, Quill } from './editMarks.jsx';
 import { noteRiseFrom } from './editKitMotion.js';
 import MakerWords from './MakerWords.jsx';
-import { editFor, visible } from './ownEdit.js';
+import { editFor, leftWith, visible } from './ownEdit.js';
+import { noteSection } from '../townPages/openAtSection.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import Button from '../primitives/Button.jsx';
 import { useTownPagesOpen } from '../townPages/townPagesOpen.js'; // TOWN PAGES 4: the adding pages' door (a person's quill opens the person's page)
@@ -27,7 +28,8 @@ import '../../styles/editKit.css';
  *
  * A SINGLE TEXT'S EYE HAS AN ADDRESS OF ITS OWN (QUILLS 1, (f)), `eyeAddress`, beside the part's; a card's eye stands at the part's.
  *
- * @param {{ address: string, label: string, eye?: boolean, eyeAddress?: string, eyeSpoken?: string, quill?: boolean, spoken?: string }} props  `spoken`: a heading's name as the
+ * @param {{ address: string, label: string, eye?: boolean, eyeAddress?: string, eyeSpoken?: string, quill?: boolean, field?: Array<string|number>|null, spoken?: string }} props  `field`: the field the quill
+ *   opens the page at (a hook's line; an NPC's page opens at its hook); `spoken`: a heading's name as the
  *   quill says it in the middle of a sentence ("Edit the settlement"); a name is said as `label`
  */
 /** The house's Button with its own box unset, so the kit's sheet alone draws a mark (as Devices.jsx draws its verbs). */
@@ -42,7 +44,7 @@ export const HELD_BACK = 'Hidden from readers to start with';
 /** The line an eye's failed write leaves by its part (drafted, FOR THE OWNER). */
 export const EYE_FAILED = Object.freeze({ hide: 'This was not hidden. Try again.', show: 'This was not shown. Try again.' });
 
-export default function PartMarks({ address, label, eyeAddress = address, eye = eyeAddress !== address, quill: asksQuill = false, spoken = null, eyeSpoken = label }) {
+export default function PartMarks({ address, label, eyeAddress = address, eye = eyeAddress !== address, quill: asksQuill = false, field = null, spoken = null, eyeSpoken = label }) {
   const kit = useEditKit();
   const door = useTownPagesOpen();
   const quill = asksQuill && kit.owner && ((!!door && address.startsWith('card:npc:')) || kit.hasPart(address));
@@ -69,7 +71,7 @@ export default function PartMarks({ address, label, eyeAddress = address, eye = 
         {quill && (
           <Button variant="ghost" style={MARK_DRAWN} className={['ek-mark', 'ek-mark--quill', edited && 'ek-mark--gold'].filter(Boolean).join(' ')}
             aria-label={quillName} title={quillName}
-            onClick={(e) => { hold(e); noteRiseFrom(e.currentTarget.getBoundingClientRect?.().top ?? null); if (door && address.startsWith('card:npc:')) door.open(`person:${address.slice('card:npc:'.length)}`); else kit.openPart(address); }}>
+            onClick={(e) => { hold(e); noteRiseFrom(e.currentTarget.getBoundingClientRect?.().top ?? null); if (door && address.startsWith('card:npc:')) { if (field?.[0] === 'plotHooks') noteSection('hook'); door.open(`person:${address.slice('card:npc:'.length)}`); } else if (field) kit.openPart(address, field); else kit.openPart(address); }}>
             <Quill />
           </Button>
         )}
@@ -86,6 +88,16 @@ export default function PartMarks({ address, label, eyeAddress = address, eye = 
       {edited && <span className="ek-mark ek-mark--gold" role="img" aria-label="Edited: readers see your words" title="Edited: readers see your words"><Quill /></span>}
     </span>
   );
+}
+
+/**
+ * WORDS THE MAKER TOOK OUT LEAVE THEIR NAME BEHIND ON THE MAKER'S OWN PAGE, IN EDIT MODE ALONE (QUILLS 1): a single text with no heading
+ * of its own keeps the name its editing page has, with its marks at the right, so that they never stand alone and the words can come back.
+ * @param {{ heading: string } & Parameters<typeof PartMarks>[0]} props
+ */
+export function TakenOut({ heading, ...marks }) {
+  const { editing } = useEditKit();
+  return editing ? <p className="ek-part ek-taken"><span className="lk-entry__label">{heading}</span><PartMarks {...marks} /></p> : null;
 }
 
 /** The fixed sets (the design's point (2); 225's guard holds the same three). */
@@ -106,7 +118,7 @@ export function FieldWords({ part, field, children = null, as: Tag = 'span', sel
   const kit = useEditKit();
   const own = useOwnWords();
   const edit = editFor(kit, own, part, field);
-  if (!edit) return <>{children}</>;
+  if (!edit) return leftWith(kit, part, field) ? null : <>{children}</>;
   if (!visible(edit.html)) return null;
   const pick = (set, v, d) => (set.includes(v) ? v : d);
   const cls = ['ek-words', `ek-font-${pick(FONTS, edit.font, 'lora')}`, `ek-size-${pick(SIZES, edit.size, 'body')}`,
@@ -123,7 +135,7 @@ export function useFieldStands() {
   const own = useOwnWords();
   return (/** @type {string} */ part, /** @type {Array<string|number>} */ field) => {
     const edit = editFor(kit, own, part, field);
-    return !edit || !!visible(edit.html);
+    return edit ? !!visible(edit.html) : !leftWith(kit, part, field);
   };
 }
 

@@ -23,6 +23,9 @@ export const OVERVIEW_ORIGIN = 'part:overview.origin';
 export const OVERVIEW_PRESSURE = 'part:overview.pressure';
 export const HISTORY_CHARACTER = 'part:history.character';
 
+/** The marks of the line in quotes at the head, the same on both pages that print it. */
+export const CHARACTER_MARKS = Object.freeze({ address: HISTORY_CHARACTER, eyeAddress: 'block:history.character', label: 'the line in quotes', quill: true });
+
 /** @type {Readonly<Record<string, import('../partFields.js').PartKind>>} */
 export const OVERVIEW_KINDS = Object.freeze({
   arrival: { address: OVERVIEW_ARRIVAL, home: [], heading: 'The settlement', fields: [['arrivalScene', null]] },

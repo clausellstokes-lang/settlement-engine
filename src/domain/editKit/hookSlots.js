@@ -2,7 +2,8 @@
  * domain/editKit/hookSlots.js: EVERY PLACE A HOOK'S LINE STANDS IN A RECORD (QUILLS 1). A tension and an event of one kind can hold
  * the same line, and so can two people; the maker's act on a line holds wherever the line stands. Each place: the part it belongs
  * to by its address, its field, its words, and the list and the place in it. An NPC's hook is written on the NPC's page: its place
- * is found here so that a line it shares with another card follows. Pure.
+ * is found here so that a line it shares with another card follows. `hookPlace` turns the collector's own naming of a line's place
+ * (domain/dossier/plotHooks.js) into the part and the field a quill opens. Pure.
  */
 import { cardPartAddress, listedPartAddress, ITEM_LINE } from './partFields.js';
 
@@ -43,4 +44,25 @@ export function hookSlots(record) {
     if (typeof words === 'string' && words.trim()) out.push({ kind: 'defense', index, part: listedPartAddress('defenseHook', words), field: [ITEM_LINE], words, list: defence, at: index });
   });
   return out;
+}
+
+/** Where the collector finds each kind of hook's thing. @type {Readonly<Record<string, string[]>>} */
+const HOMES = Object.freeze({ npc: ['npcs'], quarrel: ['conflicts'], tension: ['history', 'currentTensions'], event: ['history', 'historicalEvents'],
+  outlook: ['economicViability', 'plotHooks'], defense: ['economicState', 'safetyProfile', 'plotHooks'] });
+
+/**
+ * The part and the field of a hook's line by the collector's place; null where the thing has no address.
+ * @param {unknown} record @param {{ kind: string, index: number, line: number }} at
+ * @returns {{ part: string, field: Array<string|number>, words: string }|null}
+ */
+export function hookPlace(record, at) {
+  const item = listAt(record, HOMES[at.kind])[at.index];
+  if (at.kind === 'outlook' || at.kind === 'defense') {
+    const kind = at.kind === 'outlook' ? 'outlookHook' : 'defenseHook';
+    const part = listedPartAddress(kind, item);
+    return part ? { part, field: [at.kind === 'outlook' ? 'hook' : ITEM_LINE], words: at.kind === 'outlook' ? item.hook : item } : null;
+  }
+  const part = item ? cardPartAddress(at.kind === 'quarrel' ? 'conflict' : at.kind, item) : null;
+  const words = item?.plotHooks?.[at.line];
+  return part && typeof words === 'string' ? { part, field: ['plotHooks', at.line], words } : null;
 }

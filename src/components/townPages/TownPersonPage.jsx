@@ -21,6 +21,7 @@ import { tokenCase } from '../../domain/display/labelCase.js';
 import { isLiveInstitution } from '../../domain/institutions/institutionRoster.js';
 import { faceOfInstitution } from '../../data/institutionalCatalog.js';
 import DieMark from './DieMark.jsx';
+import { takeSection } from './openAtSection.js';
 import DeleteChoice from './DeleteChoice.jsx';
 import WhatChanges, { toldOf } from './WhatChanges.jsx';
 import { tellTogether } from './useChosenSteps.js';
@@ -163,6 +164,13 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     }
     return out;
   }, [domain, shownTown, card]);
+
+  // OPENED AT A SECTION (QUILLS 1): the quill of a hook on Plot Hooks brings the page's Hook into view, once, when the page's parts stand
+  const partsStand = Object.keys(lists).length > 0;
+  useEffect(() => {
+    const at = partsStand ? takeSection() : null;
+    if (at) document.getElementById(`tp-person-${at}`)?.scrollIntoView?.({ block: 'start' });
+  }, [partsStand]);
 
   const close = useCallback(() => { closedRef.current = true; cancelTownEdit(get, set); onClose(); }, [onClose]);
   // THE LEAVE GUARD: while a step is taken and not saved, the site's own navigation asks once
