@@ -6,7 +6,8 @@
 --
 -- AUTHORED, NEVER APPLIED BY A BUILDER: the owner applies it by their own hands, after 226 to 241.
 --
---   sync_profile_email(): 064's body. A closed account's name and address stay removed; a change of address is still followed.
+--   sync_profile_email(): 064's body. A closed account's name and address stay removed; a picture or a name its owner removed stays
+--     removed; a first link still fills an empty one, and a change of address is still followed.
 --   _gallery_text_limits(): 222's body. An empty Summary is kept as empty text.
 --   _dossier_edits_check(): 225's body. An edit keeps its link; an entry the row already holds is not judged again.
 --
@@ -14,7 +15,7 @@
 --   profiles cleared below stay cleared.
 -- ----------------------------------------------------------------------------
 
--- -- 1. a closed account's name and address stay removed --------------------------------------------------
+-- -- 1. a closed account's name and address stay removed; a picture its owner removed stays removed -------
 create or replace function public.sync_profile_email()
 returns trigger
 language plpgsql
@@ -22,17 +23,18 @@ security definer
 set search_path = public, pg_temp
 as $$
 begin
+  -- 242: an empty name or picture is filled where the sign-in brings one for the first time, never by a later write of the same sign-in
   update public.profiles
      set email = new.email,
          display_name = coalesce(
            public.profiles.display_name,
-           new.raw_user_meta_data->>'full_name',
-           new.raw_user_meta_data->>'name'
+           case when coalesce(old.raw_user_meta_data->>'full_name', old.raw_user_meta_data->>'name') is null
+                then coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name') end
          ),
          avatar_url = coalesce(
            public.profiles.avatar_url,
-           new.raw_user_meta_data->>'avatar_url',
-           new.raw_user_meta_data->>'picture'
+           case when coalesce(old.raw_user_meta_data->>'avatar_url', old.raw_user_meta_data->>'picture') is null
+                then coalesce(new.raw_user_meta_data->>'avatar_url', new.raw_user_meta_data->>'picture') end
          ),
          updated_at = now()
    where id = new.id and deleted_at is null; -- 242: never on a closed account

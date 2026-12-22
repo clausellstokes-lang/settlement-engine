@@ -3,8 +3,8 @@
  * keptAsWrittenAndAsRemoved.pglite.test.js: migration 242, on the WHOLE chain as the hosted platform runs it
  * (tests/security/hostedDefaultHarness.js), each write the one the page itself makes.
  *
- *   1. A closed account's name and address stay removed, whatever the sign-in
- *      service writes afterwards.
+ *   1. A closed account's name and address stay removed, and a picture its owner removed stays removed, whatever the sign-in
+ *      service writes afterwards; a first link still fills an empty name and picture, and a change of address is followed.
  *   2. An empty Summary is kept as empty text, and the town can be shared with it; the two limits stand.
  *   3. An edit keeps its link, as the page's own cleaner writes it; markup the Description does not allow is refused.
  *   4. An entry the row already holds is not judged again; new words on a field that holds none are refused.
@@ -24,7 +24,7 @@ import { updateGalleryMetadata } from '../../src/lib/gallery.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
 const uid = (n) => `24200000-0000-4000-8000-${String(n).padStart(12, '0')}`;
-const [MAKER, CLOSED] = [1, 2].map(uid);
+const [MAKER, CLOSED, REMOVED, LATER, STOPPED] = [1, 2, 3, 4, 5].map(uid);
 let chain;
 let db;
 const q = async (sql, params = []) => (await db.query(sql, params)).rows;
@@ -35,6 +35,7 @@ const as = async (role, id, sql, params) => {
 const maker = (sql, params) => as('authenticated', MAKER, sql, params);
 const said = (promise) => promise.then(() => 'taken', (e) => String(e.message));
 const profileOf = async (id) => (await q('select display_name as name, email, avatar_url as picture from public.profiles where id = $1', [id]))[0];
+const signIn = (id, words) => q('update auth.users set raw_user_meta_data = raw_user_meta_data || $2::jsonb where id = $1', [id, JSON.stringify(words)]);
 const GOOGLE = { full_name: 'Ann Example', picture: 'https://pictures.example/ann.jpg' };
 let n = 0;
 const TOWN = { name: 'Quillmere', tier: 'village', arrivalScene: 'A gate of green oak.', settlementReason: ['A ford on the salt road.'],
@@ -62,7 +63,9 @@ beforeAll(async () => {
   chain = await bootHostedChain();
   db = chain.db;
   await db.exec(`insert into auth.users (id, email, raw_user_meta_data) values
-      ('${MAKER}', 'maker@example.test', '{}'), ('${CLOSED}', 'closed@example.test', '${JSON.stringify(GOOGLE)}');
+      ('${MAKER}', 'maker@example.test', '{}'), ('${CLOSED}', 'closed@example.test', '${JSON.stringify(GOOGLE)}'),
+      ('${REMOVED}', 'removed@example.test', '${JSON.stringify(GOOGLE)}'), ('${LATER}', 'later@example.test', '{}'),
+      ('${STOPPED}', 'stopped@example.test', '${JSON.stringify(GOOGLE)}');
     update public.profiles set tier = 'premium' where id = '${MAKER}';`);
 }, PGLITE_BOOT_TIMEOUT_MS);
 afterAll(async () => { await db?.close(); });
@@ -90,7 +93,24 @@ describe('what a person removed stays removed', () => {
     await db.exec(once[0]);
     expect(await profileOf(CLOSED)).toMatchObject({ name: null, email: null });
     expect(await q('select id, display_name, email from public.profiles where deleted_at is null order by id')).toEqual(open);
-    expect(open.length).toBeGreaterThan(0);
+    expect(open.length).toBeGreaterThan(3);
+  });
+  it('a picture its owner removed: neither a new name nor the same sign-in again brings it back', async () => {
+    expect((await profileOf(REMOVED)).picture).toBe(GOOGLE.picture);
+    await as('authenticated', REMOVED, 'update public.profiles set avatar_url = null where id = $1', [REMOVED]);
+    await signIn(REMOVED, { display_name: 'Ann of the Hill' });
+    await signIn(REMOVED, GOOGLE);
+    expect((await profileOf(REMOVED)).picture).toBe(null);
+  });
+  it('a first link still fills an empty name and picture; a change of address is followed, a stopped account\'s too', async () => {
+    expect(await profileOf(LATER)).toMatchObject({ name: null, picture: null });
+    await signIn(LATER, GOOGLE);
+    expect(await profileOf(LATER)).toMatchObject({ name: GOOGLE.full_name, picture: GOOGLE.picture });
+    await q('update public.profiles set disabled_at = now() where id = $1', [STOPPED]);
+    for (const id of [LATER, STOPPED]) {
+      await q("update auth.users set email = 'new-' || email where id = $1", [id]);
+      expect((await profileOf(id)).email).toMatch(/^new-/);
+    }
   });
 });
 
