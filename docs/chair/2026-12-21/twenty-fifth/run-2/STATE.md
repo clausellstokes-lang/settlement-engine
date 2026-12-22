@@ -71,7 +71,7 @@ Lane `lane/run-2-2026-12-22`, cut from c9cd959862. The run read: 51131506143. Pa
   (RUN 5); searchResultsAsPage, readersFaceHides, economyReadModelCoverage, styleShorthandLonghand, nameListColumns (RUN 4).
 
 ## THE LAST RUN, by name
-234 files (this part's and the readers of every source changed), 3,100 cases green, 32 red: all named above but one, cured since. The whole records
+234 files (this part's and the readers of every source changed), 2,610 cases green, 32 red: all named above but one, cured since. The whole records
 and the chair's own files were left out of it. Type ratchet, strict domain and lint: green at the push.
 
 ## FOR STRIKING
