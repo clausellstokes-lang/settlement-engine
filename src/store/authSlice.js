@@ -423,11 +423,14 @@ export const createAuthSlice = (set, get) => ({
 
   /** Refresh the cached durable-right flag for one saved settlement from the
    *  server (has_dossier_entitlement). Fire-and-forget-safe: never throws, and
-   *  a transient failure caches false (fail-closed). Resolves to the boolean. */
+   *  a transient failure caches false (fail-closed). Resolves to the boolean.
+   *  While a paid return waits for its right a "no" is not kept (MEND 1 (L2)). */
   refreshDossierEntitlement: async (saveId) => {
     if (!saveId) return false;
-    const { fetchHasDossierEntitlement } = await import('../lib/dossierEntitlements.js');
+    const { fetchHasDossierEntitlement, paidReturnStands } = await import('../lib/dossierEntitlements.js');
+    const waited = paidReturnStands();
     const held = await fetchHasDossierEntitlement(saveId);
+    if (!held && (waited || paidReturnStands())) return false;
     set(state => { state.dossierEntitlements[saveId] = held; });
     return held;
   },

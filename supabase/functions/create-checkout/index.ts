@@ -479,6 +479,17 @@ export async function handleCreateCheckout(
         });
         throw new Error('Invalid save reference');
       }
+      // ONE SETTLEMENT'S PDF IS SOLD ONCE (MEND 1 (L1)): the same right the PDF is opened with (108's
+      // has_dossier_entitlement, read as this very buyer). Held already: refused by its own code. Unreadable: nothing is sold.
+      const { data: held, error: heldErr } = await userClient(authHeader as string)
+        .rpc('has_dossier_entitlement', { p_save_id: save.id });
+      if (heldErr) {
+        logError('create-checkout', user.id, heldErr.message, { stage: 'read_dossier_right', save_id: saveId });
+        throw new Error('Export right lookup failed');
+      }
+      if (held === true) {
+        return new Response(JSON.stringify({ error: 'already_entitled' }), { status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+      }
       verifiedSaveId = save.id as string;
     }
 

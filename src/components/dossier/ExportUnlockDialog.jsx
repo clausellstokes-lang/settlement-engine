@@ -6,6 +6,7 @@ import { createDossierCheckoutToken } from '../../lib/pendingDossier.js';
 import { SINGLE_DOSSIER } from '../../config/pricing.js';
 import { isConfigured } from '../../lib/supabase.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
+import { useStore } from '../../store/index.js';
 import { t } from '../../copy/index.js';
 import { FS, RED, sans } from '../theme.js';
 
@@ -37,6 +38,7 @@ import { FS, RED, sans } from '../theme.js';
 export default function ExportUnlockDialog({ open, saveId, onClose }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
+  const refreshDossierEntitlement = useStore(s => s.refreshDossierEntitlement);
   // Pre-launch lockout (lib/launchGate.js): "Continue to checkout" renders disabled
   // and wears the Available at launch pill until purchases open. The pitch and
   // Not now stay as they are.
@@ -51,7 +53,11 @@ export default function ExportUnlockDialog({ open, saveId, onClose }) {
       await startCheckout('single_dossier', { checkoutToken: createDossierCheckoutToken(), saveId });
       // startCheckout redirects on success; control only returns here on failure.
     } catch (e) {
-      setError(e?.message || t('dossierExport.buySaved.error'));
+      // BOUGHT ALREADY (MEND 1 (L1)): the server sells one settlement's PDF once. The right is read again; held, the
+      // question closes and the page offers the PDF.
+      const bought = e?.message === 'already_entitled';
+      if (bought && await refreshDossierEntitlement?.(saveId)) { setBusy(false); onClose?.(); return; }
+      setError((!bought && e?.message) || t('dossierExport.buySaved.error'));
       setBusy(false);
     }
   };

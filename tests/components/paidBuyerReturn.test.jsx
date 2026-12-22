@@ -5,12 +5,14 @@
  * twenty-fifth chair's order of 23:29 UTC on 2026-12-21). create-checkout puts the no-account mark (dt) on the return address only
  * where no saved settlement was verified (supabase/functions/create-checkout/index.test.ts); the page reads that mark alone, so an
  * old stash of an earlier purchase says nothing. The no-account road is as before, for one who signed in during the payment too.
+ * Unit (L2), the chair's order of 00:04 UTC on 2026-12-22: the line is said only once the server says the right is written; until then the
+ * page's own waiting words, and where it never comes its own words for a payment still on its way.
  * (The shell's stand-ins are appShellResilience.test.jsx's.)
  */
 
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 
 // vi.mock factories are hoisted above all top-level `const`s, so every value a
 // factory closes over must itself be hoisted. `H` is the shared mutable ref bag
@@ -96,7 +98,16 @@ vi.mock('../../src/store/campaignRuntimeView.js', async () => {
 });
 
 // the return address is read by the real reader (lib/stripe.js :: checkCheckoutResult); no balance is asked of a server
-vi.mock('../../src/lib/stripe.js', async (importOriginal) => ({ ...(await importOriginal()), fetchCreditBalance: () => Promise.resolve(0) }));
+const P = vi.hoisted(() => ({ lands: 1, asks: [], verified: true }));
+vi.mock('../../src/lib/stripe.js', async (importOriginal) => ({ ...(await importOriginal()), fetchCreditBalance: () => Promise.resolve(0),
+  verifyCheckoutSession: () => Promise.resolve({ verified: P.verified, product: 'single_dossier' }) }));
+// the right this very payment wrote (dossierEntitlements.js): it is there from the P.lands-th question on; no real wait between them
+vi.mock('../../src/lib/dossierEntitlements.js', async (importOriginal) => ({ ...(await importOriginal()),
+  fetchPaidDossierSaveId: (sid) => { P.asks.push(sid); return Promise.resolve(P.asks.length >= P.lands ? 's1' : null); } }));
+vi.mock('../../src/lib/checkoutReconcile.js', async (importOriginal) => {
+  const real = await importOriginal();
+  return { ...real, reconcileCheckout: (r, d) => real.reconcileCheckout(r, { ...d, sleep: () => new Promise((go) => { P.go = go; }) }) };
+});
 vi.mock('../../src/lib/creditLedger.js', () => ({ fetchCreditBalanceFromLedger: () => Promise.resolve(0) }));
 
 // ── Lazy view stubs ────────────────────────────────────────────────────────
@@ -106,6 +117,7 @@ vi.mock('../../src/components/GenerateWizard.jsx', () => ({
 }));
 
 import App from '../../src/App.jsx';
+import { markPaidReturn, paidReturnStands } from '../../src/lib/dossierEntitlements.js';
 import { clearPendingDossier, readPendingDossierByToken, stashPendingDossier } from '../../src/lib/pendingDossier.js';
 
 
@@ -113,19 +125,64 @@ const OLD = 'o'.repeat(40);
 const MINE = 'm'.repeat(40);
 const LINE = 'Your dossier PDF is unlocked. It stays yours while this settlement is saved.';
 const back = (mark) => window.history.replaceState(null, '', `/create?checkout=success&product=single_dossier&session_id=cs_test_1${mark ? `&dt=${mark}` : ''}`);
+const WAITS = 'Confirming your purchase…';
+const ON_ITS_WAY = 'Payment received, not yet confirmed. Reload later (ref cs_test_1).';
 const seat = (signedIn) => {
   const clearDossierEntitlements = vi.fn();
-  H.storeState = makeState({ clearDossierEntitlements, auth: signedIn
+  H.storeState = makeState({ clearDossierEntitlements, refreshDossierEntitlement: vi.fn(() => Promise.resolve(true)), auth: signedIn
     ? { tier: 'free', displayName: 'Zq', role: 'user', user: { id: 'u1' }, loading: false }
     : { tier: 'anon', displayName: null, role: null, user: null, loading: false } });
   return clearDossierEntitlements;
 };
 
-beforeEach(() => { navigate.mockClear(); clearPendingDossier(); H.GenerateImpl = () => <div data-testid="generate-view">create</div>; });
+beforeEach(() => { navigate.mockClear(); Object.assign(P, { lands: 1, asks: [], verified: true, go: null }); markPaidReturn(false); clearPendingDossier(); H.GenerateImpl = () => <div data-testid="generate-view">create</div>; });
 afterEach(() => { cleanup(); clearPendingDossier(); window.history.replaceState(null, '', '/'); });
 
 const stashes = (old) => (old ? stashPendingDossier({ name: 'Zq Old Town' }, OLD) : null);
 const landed = () => navigate.mock.calls.filter(([view]) => view === 'dossier-success');
+
+/** Let the page put its next question to the server. */
+const ask = async () => { await waitFor(() => expect(P.go).toBeTruthy()); const go = P.go; P.go = null; await act(async () => { go(); await Promise.resolve(); }); };
+
+describe('the right is written a little after the return', () => {
+  test('it lands late: the waiting words until the server says so, then the line', async () => {
+    P.lands = 3;
+    seat(true); back(null);
+    render(<App />);
+    for (const n of [1, 2]) {
+      await ask();
+      await waitFor(() => expect(P.asks.length).toBe(n));
+      expect(screen.getByText(WAITS)).toBeTruthy();
+      expect(screen.queryByText(LINE)).toBeNull(); // anchored: the waiting words above
+      expect(paidReturnStands(), 'no answer of "no" is kept meanwhile').toBe(true);
+    }
+    await ask();
+    expect(await screen.findByText(LINE)).toBeTruthy();
+    expect(P.asks).toEqual(['cs_test_1', 'cs_test_1', 'cs_test_1']);
+    expect(H.storeState.refreshDossierEntitlement, 'that settlement\'s right is read from the server').toHaveBeenCalledWith('s1');
+    expect(paidReturnStands()).toBe(false);
+  });
+
+  test('it never lands: the words for a payment still on its way, and the mark stands', async () => {
+    P.lands = 99;
+    seat(true); back(null);
+    render(<App />);
+    for (let n = 0; n < 5; n += 1) await ask();
+    expect(await screen.findByText(ON_ITS_WAY)).toBeTruthy();
+    expect(screen.queryByText(LINE)).toBeNull(); // anchored: the words above
+    expect(P.asks.length).toBe(5);
+    expect(paidReturnStands()).toBe(true);
+  });
+
+  test('written, but the PDF\'s own right does not say yes: the line is not said', async () => {
+    seat(true); back(null);
+    H.storeState.refreshDossierEntitlement = vi.fn(() => Promise.resolve(false));
+    render(<App />);
+    for (let n = 0; n < 5; n += 1) await ask();
+    expect(await screen.findByText(ON_ITS_WAY)).toBeTruthy();
+    expect(screen.queryByText(LINE)).toBeNull(); // anchored: the words above
+  });
+});
 
 describe('the return from paying for one dossier', () => {
   test.each([['no old stash', false], ['an old stash of an earlier purchase', true]])('a saved settlement\'s buyer, %s: the line written for them, no landing page', async (_n, old) => {
@@ -133,6 +190,8 @@ describe('the return from paying for one dossier', () => {
     const cleared = seat(true);
     back(null);
     render(<App />);
+    expect(await screen.findByText(WAITS)).toBeTruthy();
+    await ask();
     expect(await screen.findByText(LINE)).toBeTruthy();
     expect(cleared, 'the right is asked for again').toHaveBeenCalled();
     expect(landed()).toEqual([]);

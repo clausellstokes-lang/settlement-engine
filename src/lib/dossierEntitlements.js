@@ -52,3 +52,28 @@ export async function fetchHasDossierEntitlement(saveId) {
     return false;
   }
 }
+
+/**
+ * A PAID RETURN THAT WAITS FOR ITS RIGHT (MEND 1 (L2)). The right is written by the payment service's own message, a
+ * little after the buyer is back. While the mark stands an answer of "no" is not kept for the visit (store/authSlice.js),
+ * so the next look asks again. App.jsx sets it at the return and takes it off once the right is held or the purchase is
+ * refused; where the wait ends without a yes it stands for the visit.
+ */
+let paidReturn = false;
+export const paidReturnStands = () => paidReturn;
+/** @param {boolean} stands */
+export function markPaidReturn(stands) { paidReturn = stands; }
+
+/**
+ * The saved settlement whose durable right this very payment wrote, or null while it is not written. The caller's own rows
+ * alone (108's owner-read policy). It throws where the read fails: a failed read is not a "no".
+ * @param {string|null|undefined} sessionId
+ * @returns {Promise<string|null>}
+ */
+export async function fetchPaidDossierSaveId(sessionId) {
+  if (!isConfigured || !sessionId) return null;
+  const { data, error } = await supabase.from('dossier_entitlements').select('save_id')
+    .eq('stripe_session_id', sessionId).eq('status', 'active').maybeSingle();
+  if (error) throw error;
+  return data?.save_id ?? null;
+}
