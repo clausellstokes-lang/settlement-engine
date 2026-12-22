@@ -147,7 +147,7 @@ describe('the town\'s own rumors, in words', () => {
         const so = String(words.get(r.id)?.so);
         const where = `${seed} ${r.id} ${r.matter}`;
         if (Object.hasOwn(LINES, r.matter)) expect(so, where).toBe(LINES[r.matter](r, n, p, t));
-        else expect([`Not this. What ${n(r.target)} does keep is on their card.`, `Nothing stands against ${n(r.target)}.`], where).toContain(so);
+        else expect([`What ${n(r.target)} has to hide is on their card.`, `Nothing stands against ${n(r.target)}.`], where).toContain(so);
         seen[Object.hasOwn(LINES, r.matter) ? r.matter : 'other'] = (seen[Object.hasOwn(LINES, r.matter) ? r.matter : 'other'] || 0) + 1;
       }
     }), 'the maker\'s line under a dead wrong rumor');

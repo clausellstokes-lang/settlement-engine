@@ -34,7 +34,7 @@ import { normalizeNpcTraits } from '../../../domain/dossier/entityLinks.js';
 import { describeCompromiseConjunction } from '../../../domain/display/causeConjunctionContent.js';
 import { npcGoalShownOf, npcInteriority } from '../../../domain/display/npcInteriorityRead.js';
 import { cardFirstOfWeights } from '../../../domain/display/cardStandingRead.js';
-import { whereaboutsLine, whereaboutsBadge } from '../../../domain/roads/whereaboutsDisplay.js';
+import { whereaboutsLine } from '../../../domain/roads/whereaboutsDisplay.js';
 import { cardTieLines } from '../../../domain/relationships/cardTies.js';
 import {
   cardPowerParts, governingNameOf, cardOfficeOf, caretakerFormOf, groupCardsByFirstPower,
@@ -45,6 +45,7 @@ import { seatKeeperOf } from '../../../domain/people/seatKeeper.js';
 import { shownHonorificOf } from '../../../domain/people/seatKeeperDisplay.js';
 import { allegianceOf, handlerNameableOf } from '../../../domain/people/allegiance.js';
 import { officeAsHeld } from '../../../data/officeHolderForms.js';
+import { powerNameWithArticle } from '../../../data/people/powerSentenceName.js';
 import { NPC_GOALS, NPC_ROLE_ARCHETYPES, npcFacetOf } from '../../../domain/npc/npcBank.js';
 import { humanizeNpcFacet } from '../NpcLifecycleControls.jsx';
 import { dealingShown, houseMarkShown } from '../npcComponents.jsx';
@@ -128,7 +129,6 @@ export function powerTailOf(card, governing, keeper) {
 export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, editMode }) {
   const wLine = whereaboutsLine(npc.whereabouts, placeNameOf(placeNames));
   const tieLines = town ? cardTieLines(town.relationships, npc?.id) : [];
-  const wBadge = whereaboutsBadge(npc.whereabouts);
   const npcId = durableIdOf(npc);
   const editIndex = () => (town ? uniqueIndexOf(town.npcs, npcId) : -1);
   const authorEditMode = canAuthorNpc && editMode;
@@ -170,7 +170,7 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
   // more than one (E-83 ruling 3), and is dropped when nothing is left; Disposition is dropped where it equals Temperament.
   const lead = [nativeRole, showRoleArchetype ? `${roleArchetype} archetype` : '', cardDoor ? cardDoor.name : '', cardPowerTail, houseMark || '', honorific || ''].join(' ');
   const standingWords = orderByName(firstOf, (p) => p.power)
-    .map((p) => (lead.includes(`first of ${p.power}`) ? (p.weightHere || '') : p.weightHere ? `first of ${p.power}, ${p.weightHere}` : `first of ${p.power}`))
+    .map((p) => { const said = `first of ${powerNameWithArticle(p.power)}`; return lead.includes(said) ? (p.weightHere || '') : p.weightHere ? `${said}, ${p.weightHere}` : said; })
     .filter(Boolean).join('; ');
   const temper = publicTraits.find((t) => `${t.label}: ${t.value}`.startsWith('Temperament'));
   const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
@@ -183,7 +183,7 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
   ];
 
   return {
-    npcId, wLine, wBadge, ties, authorEditMode, canEditSecret, editIndex, secretText, secretIsEdited, secretOriginal,
+    npcId, wLine, ties, authorEditMode, canEditSecret, editIndex, secretText, secretIsEdited, secretOriginal,
     roleArchetype, showRoleArchetype, cardDoor, cardPowerTail, cardLineTail, honorific, nativeRole, hasSubline, wants,
     standingWords, dispositionShown, dealing, houseMark, publicTraits, compromiseLc, allegiance, allegianceGuild, allegianceHandler,
   };

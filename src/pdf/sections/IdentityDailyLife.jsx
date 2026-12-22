@@ -14,7 +14,7 @@
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
-import { tokenCase } from '../../domain/display/labelCase.js';
+import { statusCase, tokenCase } from '../../domain/display/labelCase.js';
 import {
   ChapterBand, KeyValRow, HairRule, Tag,
 } from '../primitives/Dense.jsx';
@@ -54,7 +54,7 @@ export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse })
     id.layout         ? { label: 'Layout',        value: humanize(churchLineShown(id.layout, settlement)) } : null,
     id.age != null    ? { label: 'Age',           value: `${id.age} years` } : null,
     id.governmentType ? { label: 'Government',    value: humanize(id.governmentType) } : null,
-    id.tradeAccess    ? { label: 'Trade Access',  value: humanize(id.tradeAccess) } : null,
+    id.tradeAccess    ? { label: 'Trade route',   value: humanize(id.tradeAccess) } : null,
     founded           ? { label: 'Founded',       value: founded } : null,
   ].filter(Boolean);
 
@@ -112,7 +112,7 @@ export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse })
               // (domain/display/foodWordShown.js), or no Food row. Its own second vocabulary (Deficit,
               // Surplus, Balanced off the view's daily figures) is gone: it said "Surplus" beside this
               // document's own Tonight "Secure" (729 of 772 births).
-              foodWord ? { label: 'Food', value: foodWord.label } : null,
+              foodWord ? { label: 'Food', value: statusCase(foodWord.label) } : null,
               /* ⛔ THE `MAGIC` CHIP IS GONE, AND IT IS A DELETION RATHER THAN A REPAIR.
                  It printed `humanize(a.magicalCapability)`, and `defenseProfile.magicalCapability`
                  HAS NO WRITER: `generateDefenseProfile` returns scores/readiness/institutions/

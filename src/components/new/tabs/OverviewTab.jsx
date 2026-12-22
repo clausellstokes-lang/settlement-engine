@@ -369,7 +369,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
         <SectionFold head="Tensions & Conflicts" id="overview-tensions">
           {hist.currentTensions?.map((t,i)=>isNameOnlyCard('tension', t) ? <NameOnlyCard key={`t${i}`} kind="tension" card={t} /> : (
             <Entry key={`t${i}`} name={tensionHead(t)}>
-              {t.factions?.length>0?<CommaLine items={t.factions}/>:null}
+              {t.factions?.length>0?<p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Sides')}</span> {t.factions.join(' · ')}</p>:null}
             </Entry>
           ))}
           {/* worst first by the word this page prints, then A to Z by the first party */}

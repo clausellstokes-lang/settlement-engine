@@ -11847,9 +11847,9 @@
    ],
    [
     "garrison",
-    "root",
-    "The garrison is hollowed out and cannot do its work, so this {role} contracts the gap to people who ask for favors inste",
-    "dd56f878e288bcfa"
+    "after-base: spelling-2026-12",
+    "The garrison is hollowed out and cannot do its work, so this {role} contracts the gap to people who ask for favours inst",
+    "6eea77c5fee4406a"
    ],
    [
     "garrison",
@@ -11991,9 +11991,9 @@
    ],
    [
     "occupation",
-    "word",
-    "The old reason has gone, but the occupier is here now, and their favor sustains the arrangement in its place.",
-    "90faf9b848824e18"
+    "after-base: spelling-2026-12",
+    "The old reason has gone, but the occupier is here now, and their favour sustains the arrangement in its place.",
+    "4347b7218d0086a3"
    ],
    [
     "occupation",
@@ -12155,9 +12155,9 @@
    ],
    [
     "clergy",
-    "family",
+    "after-base: spelling-2026-12",
     "The priest's sermons follow the doctrine and sound sincere, but the devotion behind them goes to a dark patron, who pays",
-    "f106157ccce53803"
+    "4894e26f9d129918"
    ],
    [
     "clergy",
@@ -12349,9 +12349,9 @@
    ],
    [
     "occupation",
-    "word",
-    "The occupier needs eyes, and the adept is the best scryer in town. The adept watches the neighbors for the occupier and ",
-    "c47461bd6bf6d17c"
+    "after-base: spelling-2026-12",
+    "The occupier needs eyes, and the adept is the best scryer in town. The adept watches the neighbours for the occupier and",
+    "2f5b0215a9abb89f"
    ],
    [
     "occupation",
@@ -12361,9 +12361,9 @@
    ],
    [
     "occupation",
-    "word",
-    "The adept's first reason is gone, but now the occupier's leave is what lets the adept practice, and the scrying pays for",
-    "7f8a61a2cc5523b2"
+    "after-base: spelling-2026-12",
+    "The adept's first reason is gone, but now the occupier's leave is what lets the adept practise, and the scrying pays for",
+    "4b277b89fe2518b4"
    ],
    [
     "occupation",
@@ -12519,21 +12519,21 @@
    ],
    [
     "garrison",
-    "root",
-    "The garrison was refilled and the shelved judgments came down; the official executed every one, beginning with the paid-",
-    "4883474712672d06"
+    "after-base: spelling-2026-12",
+    "The garrison was refilled and the shelved judgements came down; the official executed every one, beginning with the paid",
+    "ec868179654ff4c5"
    ],
    [
     "court",
-    "root",
-    "With enforcement restored, the official came clean; the theater was confessed, and the fees refunded on the courthouse s",
-    "d33792a31f467a6b"
+    "after-base: spelling-2026-12",
+    "With enforcement restored, the official came clean; the theatre was confessed, and the fees refunded on the courthouse s",
+    "d4c5ed12b48dd824"
    ],
    [
     "garrison",
-    "root",
-    "The garrison is back to strength, but the official still takes money from the guilty to leave their judgments unenforced",
-    "43a28327c870ce1f"
+    "after-base: spelling-2026-12",
+    "The garrison is back to strength, but the official still takes money from the guilty to leave their judgements unenforce",
+    "5945c801606b5267"
    ],
    [
     "garrison",
@@ -12597,9 +12597,9 @@
    ],
    [
     "temple",
-    "root",
-    "The rival faith needs deeds, licenses and registrations, and the official hurries them through. Temple land changes hand",
-    "4514c0cff88e6be0"
+    "after-base: spelling-2026-12",
+    "The rival faith needs deeds, licences and registrations, and the official hurries them through. Temple land changes hand",
+    "5ef11a567e72cf67"
    ],
    [
     "temple",
@@ -12690,12 +12690,6 @@
     "family",
     "Whoever paid the official before is gone, but now the supply lines are cut, and the official forges papers for whoever b",
     "3d26f05e35cc5c82"
-   ],
-   [
-    "house: theater",
-    "family",
-    "With enforcement restored, the official came clean; the theater was confessed, and the fees refunded on the courthouse s",
-    "d33792a31f467a6b"
    ],
    [
     "clergy",
@@ -12905,9 +12899,9 @@
    ],
    [
     "occupation",
-    "word",
-    "The occupier is gone, but the boss still keeps an informer's habits: careful lists of neighbors, careful silences.",
-    "c7e944fcd3af6cd2"
+    "after-base: spelling-2026-12",
+    "The occupier is gone, but the boss still keeps an informer's habits: careful lists of neighbours, careful silences.",
+    "2486f21a9c7698bd"
    ],
    [
     "occupation",
@@ -13207,9 +13201,9 @@
    ],
    [
     "temple",
-    "root",
-    "Abroad, the clergy scandal is only a rumor, and the envoy keeps it that way: dispatches are cut, questions are sent the ",
-    "8714f84a07cf759f"
+    "after-base: spelling-2026-12",
+    "Abroad, the clergy scandal is only a rumour, and the envoy keeps it that way: dispatches are cut, questions are sent the",
+    "b12877889117682e"
    ],
    [
     "temple",
@@ -13261,9 +13255,9 @@
    ],
    [
     "occupation",
-    "word",
-    "With the occupation ended, the envoy came clean; the pre-approved theater was confessed, and the reported petitioners so",
-    "c62b634d6c849222"
+    "after-base: spelling-2026-12",
+    "With the occupation ended, the envoy came clean; the pre-approved theatre was confessed, and the reported petitioners so",
+    "01e52605dae3063a"
    ],
    [
     "occupation",
@@ -13273,9 +13267,9 @@
    ],
    [
     "occupation",
-    "word",
-    "It is out that the envoy bought the occupier's favor with empty complaints and the names of those who asked for help.",
-    "efb8568d3437657d"
+    "after-base: spelling-2026-12",
+    "It is out that the envoy bought the occupier's favour with empty complaints and the names of those who asked for help.",
+    "e8e833d10fbdc3a8"
    ],
    [
     "occupation",
@@ -13290,22 +13284,10 @@
     "65c352ec7535dccf"
    ],
    [
-    "house: theater",
-    "family",
-    "With the occupation ended, the envoy came clean; the pre-approved theater was confessed, and the reported petitioners so",
-    "c62b634d6c849222"
-   ],
-   [
-    "house: theater",
-    "family",
-    "It is public that the envoy's protests were theater by agreement, and the petitioners who were reported for asking help ",
-    "7b3d4d6705fa48c3"
-   ],
-   [
     "clergy",
-    "family",
-    "Abroad, the clergy scandal is only a rumor, and the envoy keeps it that way: dispatches are cut, questions are sent the ",
-    "8714f84a07cf759f"
+    "after-base: spelling-2026-12",
+    "Abroad, the clergy scandal is only a rumour, and the envoy keeps it that way: dispatches are cut, questions are sent the",
+    "b12877889117682e"
    ],
    [
     "clergy",
@@ -13843,9 +13825,9 @@
    ],
    [
     "garrison",
-    "root",
-    "The garrison was refilled and the claimant paid the blades off in honest coin, canceling every promised favor with witne",
-    "c69a04372bf39e59"
+    "after-base: spelling-2026-12",
+    "The garrison was refilled and the claimant paid the blades off in honest coin, cancelling every promised favour with wit",
+    "9f71a672c36489fe"
    ],
    [
     "garrison",
@@ -13903,9 +13885,9 @@
    ],
    [
     "war",
-    "root",
+    "after-base: spelling-2026-12",
     "Whoever held the claimant's letters before is gone, but now the war presses in, and whoever holds the letters expects th",
-    "8f5c16a38dfe4b73"
+    "fcb43274374c02fe"
    ],
    [
     "temple",
@@ -14283,21 +14265,21 @@
    ],
    [
     "occupation",
-    "word",
-    "The occupier requisitions labor by the head, and the foreman draws up the list of who is taken and who is spared, and ch",
-    "db9e0d0c68eb6405"
+    "after-base: spelling-2026-12",
+    "The occupier requisitions labour by the head, and the foreman draws up the list of who is taken and who is spared, and c",
+    "0b838627b38c41a4"
    ],
    [
     "occupation",
-    "word",
-    "The labor drafts come through the yard, and the foreman has made them a business; the occupier gets its count, and the c",
-    "4e7c125a95fa9c2b"
+    "after-base: spelling-2026-12",
+    "The labour drafts come through the yard, and the foreman has made them a business; the occupier gets its count, and the ",
+    "94ef4567b1ba333a"
    ],
    [
     "occupation",
-    "word",
-    "The foreman's first reason is gone, but now the occupier drafts labor through the yard, and families pay the foreman to ",
-    "450ecf9a1d150630"
+    "after-base: spelling-2026-12",
+    "The foreman's first reason is gone, but now the occupier drafts labour through the yard, and families pay the foreman to",
+    "2691f9ca63540631"
    ],
    [
     "occupation",
@@ -14331,9 +14313,9 @@
    ],
    [
     "occupation",
-    "word",
-    "Whoever paid the foreman before is gone, but now the occupier drafts the labor, and its officials take the heads from th",
-    "8c8fba573c4b3aa5"
+    "after-base: spelling-2026-12",
+    "Whoever paid the foreman before is gone, but now the occupier drafts the labour, and its officials take the heads from t",
+    "3912b6a04620e631"
    ],
    [
     "openTrade",
@@ -14477,9 +14459,9 @@
    ],
    [
     "market",
-    "root",
-    "A dark patron rewards sharp dealing, and every cornered market and every broken rival brings the guildmaster its favor.",
-    "6537431501b2f1a4"
+    "after-base: spelling-2026-12",
+    "A dark patron rewards sharp dealing, and every cornered market and every broken rival brings the guildmaster its favour.",
+    "d5a619fcba053a58"
    ],
    [
     "market",
@@ -14585,15 +14567,15 @@
    ],
    [
     "occupation",
-    "word",
-    "Commerce under occupation runs on licenses, and the guildmaster collects them like debts; what the guildmaster gives the",
-    "52f2e23e6f799b3c"
+    "after-base: spelling-2026-12",
+    "Commerce under occupation runs on licences, and the guildmaster collects them like debts; what the guildmaster gives the",
+    "6aac794067dd84fe"
    ],
    [
     "occupation",
-    "word",
-    "The guildmaster's first reason is gone, but now the occupier issues the licenses, and the guildmaster's reports on rival",
-    "bd0e3cacd115ed6a"
+    "after-base: spelling-2026-12",
+    "The guildmaster's first reason is gone, but now the occupier issues the licences, and the guildmaster's reports on rival",
+    "9b453ff7aee7b1ce"
    ],
    [
     "occupation",
@@ -14603,15 +14585,15 @@
    ],
    [
     "occupation",
-    "word",
-    "With the occupation ended, the guildmaster came clean; the licenses were burned and the guild elected whether to keep hi",
-    "8e3146cef538d4ee"
+    "after-base: spelling-2026-12",
+    "With the occupation ended, the guildmaster came clean; the licences were burned and the guild elected whether to keep hi",
+    "8ff911912ac0535b"
    ],
    [
     "occupation",
-    "word",
-    "The occupier is gone, but the guildmaster still trades on the positions the occupier's licenses built, ahead of every ri",
-    "537aff6ff9e8f549"
+    "after-base: spelling-2026-12",
+    "The occupier is gone, but the guildmaster still trades on the positions the occupier's licences built, ahead of every ri",
+    "cf865b5e36a8c6a6"
    ],
    [
     "occupation",
@@ -14621,9 +14603,9 @@
    ],
    [
     "occupation",
-    "word",
+    "after-base: spelling-2026-12",
     "Whoever paid the guildmaster before is gone, but now the occupier rules, and its officials renewed the guildmaster's lic",
-    "9e3051c2d9eb529b"
+    "ba09848d2cb8f0d5"
    ],
    [
     "house: warehouse",
@@ -14731,9 +14713,9 @@
    ],
    [
     "militia",
-    "root",
-    "The stores are empty and the captain decides what is left in the armory; requisitions move for coin, and the militia dri",
-    "fa90d3beb887b6b4"
+    "after-base: spelling-2026-12",
+    "The stores are empty and the captain decides what is left in the armoury; requisitions move for coin, and the militia dr",
+    "53be558bd56516a3"
    ],
    [
     "garrison",
@@ -15007,9 +14989,9 @@
    ],
    [
     "occupation",
-    "word",
-    "The captain's first reason is gone; now the occupier's favor keeps the captain in command, and their protection is the p",
-    "6dd3a0002e2d9e00"
+    "after-base: spelling-2026-12",
+    "The captain's first reason is gone; now the occupier's favour keeps the captain in command, and their protection is the ",
+    "bfd8af0143669ec8"
    ],
    [
     "occupation",
@@ -15061,33 +15043,33 @@
    ],
    [
     "armoury",
-    "family",
-    "The stores are empty and the captain decides what is left in the armory; requisitions move for coin, and the militia dri",
-    "fa90d3beb887b6b4"
+    "after-base: spelling-2026-12",
+    "The stores are empty and the captain decides what is left in the armoury; requisitions move for coin, and the militia dr",
+    "53be558bd56516a3"
    ],
    [
     "armoury",
-    "family",
-    "With the reserves gone, nothing leaves the armory without the captain's signature, and the captain charges for it.",
-    "a5fb9cb64dfa0e3f"
+    "after-base: spelling-2026-12",
+    "With the reserves gone, nothing leaves the armoury without the captain's signature, and the captain charges for it.",
+    "b4d63def75c367be"
    ],
    [
     "armoury",
-    "family",
-    "The stores were refilled and the captain stopped selling access to them; the armory door opens by rank again, not by pur",
-    "7cb826f4a23bf750"
+    "after-base: spelling-2026-12",
+    "The stores were refilled and the captain stopped selling access to them; the armoury door opens by rank again, not by pu",
+    "6a326285cdf60e0c"
    ],
    [
     "armoury",
-    "family",
-    "It is known now that the captain sold armory requisitions while the stores ran dry, and the militiamen who drilled with ",
-    "ede505bb9c6c5f81"
+    "after-base: spelling-2026-12",
+    "It is known now that the captain sold armoury requisitions while the stores ran dry, and the militiamen who drilled with",
+    "2170faa5266c1ab7"
    ],
    [
     "armoury",
-    "family",
+    "after-base: spelling-2026-12",
     "Whoever bought from the captain before is gone, but now the stores are empty, and the captain sells what is left in the ",
-    "caf48865ad79de3e"
+    "c3d3360179e18fb8"
    ],
    [
     "openTrade",
@@ -15219,9 +15201,9 @@
    ],
    [
     "temple",
-    "root",
-    "With the stores replenished, the priest came clean; the favored rations were confessed at service, and the temple fasted",
-    "163e975fb49856df"
+    "after-base: spelling-2026-12",
+    "With the stores replenished, the priest came clean; the favoured rations were confessed at service, and the temple faste",
+    "a1e833d0cece327e"
    ],
    [
     "temple",
@@ -15573,9 +15555,9 @@
    ],
    [
     "clergy",
-    "family",
-    "Incense, oil, candles and wine no longer come by road, so the priest buys them from smugglers and owes them favors.",
-    "82c5bbdfc65b1689"
+    "after-base: spelling-2026-12",
+    "Incense, oil, candles and wine no longer come by road, so the priest buys them from smugglers and owes them favours.",
+    "535701239ed3d83c"
    ],
    [
     "clergy",
@@ -15627,9 +15609,9 @@
    ],
    [
     "clergy",
-    "family",
-    "Charity has run dry, and what little is left goes by the priest's favor; a place on the priest's list has a price.",
-    "c83805faa1958e07"
+    "after-base: spelling-2026-12",
+    "Charity has run dry, and what little is left goes by the priest's favour; a place on the priest's list has a price.",
+    "da958da3cc224eb5"
    ],
    [
     "clergy",
@@ -15645,9 +15627,9 @@
    ],
    [
     "clergy",
-    "family",
-    "With the stores replenished, the priest came clean; the favored rations were confessed at service, and the temple fasted",
-    "163e975fb49856df"
+    "after-base: spelling-2026-12",
+    "With the stores replenished, the priest came clean; the favoured rations were confessed at service, and the temple faste",
+    "a1e833d0cece327e"
    ],
    [
     "clergy",
@@ -15675,9 +15657,9 @@
    ],
    [
     "clergy",
-    "family",
-    "Whoever held the priest before is gone, but now the alms have run dry, and the priest hands out what is left by favor.",
-    "48be2669163cc5f7"
+    "after-base: spelling-2026-12",
+    "Whoever held the priest before is gone, but now the alms have run dry, and the priest hands out what is left by favour.",
+    "a49a577a049e849f"
    ],
    [
     "house: smuggling",
@@ -16005,9 +15987,9 @@
    ],
    [
     "clergy",
-    "family",
-    "The priest's first reason is gone, but now a dark patron rewards the deed, and its favor keeps the priest at it.",
-    "94e3d4c2f00f64bc"
+    "after-base: spelling-2026-12",
+    "The priest's first reason is gone, but now a dark patron rewards the deed, and its favour keeps the priest at it.",
+    "3b96c7455e227921"
    ],
    [
     "clergy",
@@ -16035,9 +16017,9 @@
    ],
    [
     "clergy",
-    "family",
+    "after-base: spelling-2026-12",
     "It is out that the priest served the power the priest preached against, and the congregation is asking what each rite re",
-    "3921eabad74613c0"
+    "521e83fb8530bccc"
    ],
    [
     "clergy",
@@ -16445,9 +16427,9 @@
    ],
    [
     "war",
-    "root",
-    "Under the war's pressure the ruler taxes for defense and spends for the seat; the difference is buried in the emergency.",
-    "a21ff9a6a0905259"
+    "after-base: spelling-2026-12",
+    "Under the war's pressure the ruler taxes for defence and spends for the seat; the difference is buried in the emergency.",
+    "0937a6b1c8fcfb3f"
    ],
    [
     "war",
@@ -16457,9 +16439,9 @@
    ],
    [
     "war",
-    "root",
-    "The war receded and the ruler published the defense accounts entire; the missing course of the wall was rebuilt from the",
-    "06bd96a6bf76397a"
+    "after-base: spelling-2026-12",
+    "The war receded and the ruler published the defence accounts entire; the missing course of the wall was rebuilt from the",
+    "da18f3aa424550b0"
    ],
    [
     "war",
@@ -16475,9 +16457,9 @@
    ],
    [
     "war",
-    "root",
-    "The defense accounts are public now and they come up short: the ruler spent the war levies on the seat, and the town can",
-    "a9888a6747e0948f"
+    "after-base: spelling-2026-12",
+    "The defence accounts are public now and they come up short: the ruler spent the war levies on the seat, and the town can",
+    "f02b7357ee40ec82"
    ],
    [
     "walls",
@@ -16499,9 +16481,9 @@
    ],
    [
     "temple",
-    "root",
-    "The rival faith is buying policy, and the ruler is selling it: edicts tilt toward the converts, and their temple's petit",
-    "dda352420092d308"
+    "after-base: spelling-2026-12",
+    "The rival faith is buying policy, and the ruler is selling it: edicts tilt towards the converts, and their temple's peti",
+    "9cfa2d61e4815463"
    ],
    [
     "temple",

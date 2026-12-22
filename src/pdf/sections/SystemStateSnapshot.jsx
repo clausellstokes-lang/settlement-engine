@@ -22,7 +22,7 @@ import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline, HairRule } from '../primitives/Dense.jsx';
 import { type, palette, space, pt, swatch } from '../theme.js';
 import { BAND_COLOR, BAND_HINT, dimensionScaleNote } from '../../domain/state/bands.js';
-import { causalBandWord, deriveCausalState, SYSTEM_VARIABLES } from '../../domain/causalState.js';
+import { causalBandWord, deriveCausalState, SYSTEM_VARIABLES, VARIABLE_LABEL } from '../../domain/causalState.js';
 import { activeConditionWords, conditionsSentence } from '../../domain/display/conditionWords.js';
 import { foundationBandShown } from '../../domain/display/foundationBandShown.js';
 import { humanize } from '../lib/format.js';
@@ -137,7 +137,7 @@ function CausalSubstrate({ settlement, vm }) {
         return (
           <View key={row.name} style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 2 }}>
             <Text style={{ ...type.body, fontSize: pt['8'], color: palette.ink, width: 150 }}>
-              {humanize(row.name)}
+              {VARIABLE_LABEL[row.name] || humanize(row.name)}
             </Text>
             {/* The POLARITY-CORRECT word, not the raw band. A lower-is-better
                 variable bands off the inverted score, so criminal_opportunity at

@@ -10,8 +10,19 @@
 .lk-relationships-page .lk-relationships-section { margin: 0 0 1rem; }
 .lk-relationships-page .lk-secfold + .lk-secfold,
 .lk-relationships-page .lk-secfold + .lk-relationships-section,
-.lk-relationships-page .lk-relationships-section + .lk-secfold,
-.lk-relationships-page .lk-relationships-emergent + .lk-secfold { margin-top: 0.6rem; }
+.lk-relationships-page .lk-relationships-section + .lk-secfold { margin-top: 0.6rem; }
+/* The rule parts two sections: none over the page's first heading, one over each later one, as on History. */
+.lk-relationships-page > .lk-secfold:first-child { border-top: 0; }
+
+/* In Edit mode a lone eye (a conflict's, a tie's with no words) stands in the eyes' column, one quill's width in from the
+   edge, as beside every part that carries both marks. */
+.lk-relationships-page .ek-marks--edit:not(:has(.ek-mark--quill)) { right: calc(2.75rem + 10px); }
+
+
+/* A hidden tie's closed eye (out of Edit mode) holds to the second name: the two wrap as one, and a name wider than the line
+   folds inside its own room with the eye still beside it. */
+.lk-relationships-page .lk-relationships-second:has(> .ek-marks--after) { display: inline-block; max-width: 100%; white-space: nowrap; }
+.lk-relationships-page .lk-relationships-second:has(> .ek-marks--after) > :first-child { max-width: calc(100% - 1.4em); white-space: normal; }
 
 /* An entry's open control (a neighbour's lead, a tie's role line): a real button with every mark of its own box undone,
    its words in the entry's own type; the kit's fold's mark drawn after it, never printed. */
@@ -44,13 +55,6 @@
 /* The filters: the kit's verbs in a row, the label before them. */
 .lk-relationships-page .lk-relationships-filters { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1rem; margin: 0 0 0.4rem; }
 .lk-relationships-page .lk-relationships-filters .lk-entry__label { margin-right: -0.4rem; }
-
-/* The emergent ties' count, once: a label line between the sections. */
-.lk-relationships-page .lk-relationships-emergent {
-  font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--_ink-secondary); margin: 0.6rem 0 0;
-}
-.lk-relationships-page .lk-relationships-mark { margin-left: 0; margin-right: 0.15em; }
 
 /* The neighbour mirror's lines, and the empty state: reading lines held to the measure. */
 .lk-relationships-page .lk-relationships-mirror { max-width: var(--lk-measure); margin: 0 0 0.45rem; }

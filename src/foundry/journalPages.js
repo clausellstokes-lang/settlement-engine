@@ -22,6 +22,8 @@
 // THE ONE markdown/HTML escaper, shared with the standalone world importer. It
 // lives under foundry-module/ because that folder IS the shipped Foundry module
 // and must stay self-contained, so the dependency runs app → module.
+import { statusCase } from '../domain/display/labelCase.js';
+import { eventKindNameOf, tensionNameOf } from '../domain/display/historyKindNames.js';
 import { stripViabilityToken } from '../domain/display/viabilityFilter.js';
 import { escapeMarkdown } from '../../foundry-module/scripts/markdownEscape.js';
 import { PDF_VARIANTS, shouldInclude, faithChapterVisible } from '../pdf/variants.js';
@@ -120,7 +122,7 @@ function overviewPage(vm, { historyPrinted = true } = {}) {
     kv('Government', id.governmentType),
     kv('Prosperity', o.prosperity),
     inCrisisRow(o.prosperityInCrisis),
-    kv('Safety', o.safety),
+    kv('Safety', statusCase(o.safety)),
     kv('Viability', o.viabilityVerdict ? humanize(o.viabilityVerdict) : null),
     o.stress.length ? md('', '## Active crises', o.stress.map(x =>
       `- **${esc(x.label || 'Crisis')}**: ${esc(x.summary || '')}${x.hook ? ` *Hook: ${esc(x.hook)}*` : ''}`)) : null,
@@ -276,9 +278,9 @@ function powerPage(vm, houses = [], settlement = vm.raw) {
       `- **${esc(f.name)}**${f.isGoverning ? ' *(governing)*' : ''}${f.description ? `: ${esc(f.description)}` : ''}`)) : null,
     p.tensions.length ? md('', '## Tensions', p.tensions.map(tn =>
       // The tension's key in words ("Resource scarcity"), no severity range ("minor / major").
-      `- **${esc(tn.label ? cap(humanize(tn.label)) : 'Tension')}**${tn.description ? `: ${esc(houseLabelsInTextShownIn(tn.description, houses, settlement))}` : ''}`)) : null,
+      `- **${esc(tn.label ? tensionNameOf(tn.label) : 'Tension')}**${tn.description ? `: ${esc(houseLabelsInTextShownIn(tn.description, houses, settlement))}` : ''}`)) : null,
     p.conflicts.length ? md('', '## Conflicts', p.conflicts.map(c =>
-      `- **${esc((c.parties || []).join(' vs '))}**${c.intensity ? ` (${esc(c.intensity)})` : ''}${c.issue ? `: ${esc(c.issue)}` : ''}${c.stakes ? ` Stakes: ${esc(c.stakes)}` : ''}`)) : null,
+      `- **${esc((c.parties || []).join(' against '))}**${c.intensity ? ` (${esc(c.intensity)})` : ''}${c.issue ? `: ${esc(c.issue)}` : ''}${c.stakes ? ` Stakes: ${esc(c.stakes)}` : ''}`)) : null,
   );
 }
 
@@ -287,7 +289,7 @@ function identityPage(vm, settlement = vm.raw) {
   return md(
     kv('Layout', id.layout),
     kv('Age', id.age),
-    kv('Trade access', id.tradeAccess ? humanize(id.tradeAccess) : null),
+    kv('Trade route', id.tradeAccess ? humanize(id.tradeAccess) : null),
     kv('Governing power', id.anchor.governingName),
     // EXPORTS-B24 · B2: the PDF's notes box: the generated notes in a town or larger, held to their rows' declarations; the user's own always.
     kv('Cultural notes', cultureOnPage(settlement, id.anchor.culturalNotes).notes),
@@ -389,7 +391,7 @@ function economicsPage(vm, settlement = vm.raw) { // W2-C-LEAVES-8: the settleme
     // F11 / CENSUS-3b unit 3: the journal reads the SCREEN's lists (one display reader).
     kv('Exports', trade.exports.map(x => tradePillWord(x, 'exports')).filter(Boolean).join(', ')),
     kv('Imports', trade.imports.map(x => tradePillWord(x, 'imports')).filter(Boolean).join(', ')),
-    kv('Food', foodWordShown(settlement)?.label), // SURFACES-3 item 1: the food word's one home, or no row (its own Surplus/Balanced/Deficit went)
+    kv('Food', statusCase(foodWordShown(settlement)?.label)), // SURFACES-3 item 1: the food word's one home, or no row (its own Surplus/Balanced/Deficit went)
     (e.incomeSources || []).length ? md('', '## Income', e.incomeSources.map((s, i) =>
       `- ${esc(label(incomeDisplayName(s)) || incomeDisplayName(s))}${incomeWord[i] ? ` (${esc(incomeWord[i])})` : ''}: ${esc(Math.round(s.percentage))}%`)) : null,
     // CENSUS-3c (R-P 2): the revenues that left the trade lists, where the record holds their fact.
@@ -431,8 +433,8 @@ function defensePage(vm, settlement = vm.raw) {
   return md(
     lede(defenseHeadline(d, vm.identity, settlement)),
     '',
-    kv('Readiness', d.readiness?.label),
-    kv('Safety', d.safetyLabel),
+    kv('Readiness', statusCase(d.readiness?.label)),
+    kv('Safety', statusCase(d.safetyLabel)),
     d.militaryStress ? kv('Military status', d.militaryStress.label || humanize(d.militaryStress.type)) : null,
     forces.length ? md('', '## Armed forces', forces.map(f =>
       // ⛔ NO PROVENANCE TAG (R2-CODE-B-13, the reader's M10): the force's `source` ('required', 'generated',
@@ -458,10 +460,10 @@ function historyPage(vm) {
     kv('Founded by', f.foundedBy),
     kv('Origin', f.origin),
     f.summary ? md('', esc(f.summary)) : null,
-    f.initialChallenge ? kv('Initial challenge', f.initialChallenge) : null,
-    f.overcoming ? kv('How it was overcome', f.overcoming) : null,
-    (h.events || []).length ? md('', '## Historical events', h.events.map(e =>
-      `- **${esc(e.title || humanize(e.type || 'Event'))}**${e.yearsAgo != null ? ` *(${esc(e.yearsAgo)} years ago)*` : ''}${e.description ? `: ${esc(e.description)}` : ''}`)) : null,
+    f.initialChallenge ? kv('Early trial', f.initialChallenge) : null,
+    f.overcoming ? kv('How it survived', f.overcoming) : null,
+    (h.events || []).length ? md('', '## Past events', h.events.map(e =>
+      `- **${esc(e.title || eventKindNameOf(e.type) || 'Event')}**${e.yearsAgo != null ? ` *(${esc(e.yearsAgo)} years ago)*` : ''}${e.description ? `: ${esc(e.description)}` : ''}`)) : null,
   );
 }
 
@@ -552,15 +554,38 @@ function faithWarPage(vm) {
   ) || null;
 }
 
+/** The compass under the Guidance page's own three headings, each only where it holds a line. @param {any} compass */
+function compassParts(compass) {
+  if (typeof compass === 'string') return compass.trim() ? [md('', '## Guidance', esc(compass))] : [];
+  const words = (/** @type {unknown} */ list) => (Array.isArray(list) ? list : [list]).filter((x) => typeof x === 'string' && x.trim());
+  return [['Adventure hooks', words(compass?.hooks)], ['Red flags', words(compass?.redFlags)], ['If the session is dragging', words(compass?.twist)]]
+    .filter(([, lines]) => lines.length).map(([head, lines]) => md('', `## ${head}`, /** @type {string[]} */ (lines).map(bullet)));
+}
+
+/** A grievance: who has it, then what it is. @param {any} x @returns {string | null} */
+function grievanceLine(x) {
+  if (typeof x === 'string') return x.trim() ? bullet(x) : null;
+  if (!x?.who && !x?.what) return null;
+  return `- ${[x.who && `**${esc(x.who)}**`, x.what && esc(x.what)].filter(Boolean).join(': ')}`;
+}
+
+/** A connection as the Guidance page prints it: who, how, through whom, to whom. @param {any} e @returns {string | null} */
+function edgeLine(e) {
+  if (!e?.from || !e?.to) return null;
+  return `- ${[`**${esc(e.from)}**`, e.nature && `*${esc(e.nature)}*`, e.via && `via ${esc(e.via)}`, `→ **${esc(e.to)}**`].filter(Boolean).join(' ')}`;
+}
+
 function aiAppendixPage(vm) {
   const a = vm.aiAppendix;
   if (!a) return null;
+  const friction = (a.frictionPoints || []).map(grievanceLine).filter(Boolean);
+  const edges = (a.connectionsMap || []).map(edgeLine).filter(Boolean);
   return md(
-    a.thesis ? md('## Thesis', esc(a.thesis)) : null,
+    a.thesis ? md('## Narrated', esc(a.thesis)) : null,
     (a.identityMarkers || []).length ? md('', '## Identity markers', a.identityMarkers.map(bullet)) : null,
-    (a.frictionPoints || []).length ? md('', '## Friction points', a.frictionPoints.map(x =>
-      bullet(typeof x === 'string' ? x : (x?.label || x?.description || '')))) : null,
-    a.dmCompass ? md('', '## DM compass', esc(typeof a.dmCompass === 'string' ? a.dmCompass : JSON.stringify(a.dmCompass))) : null,
+    ...compassParts(a.dmCompass),
+    friction.length ? md('', '## Friction points', friction) : null,
+    edges.length ? md('', '## Connections map', edges) : null,
   ) || null;
 }
 

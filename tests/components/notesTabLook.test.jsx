@@ -89,8 +89,8 @@ describe('THE NOTES TAB IS DRAWN IN THE KIT', () => {
     expect(block.classList.contains('lk-slate')).toBe(true);
     const words = block.querySelector('.lk-notes-text');
     // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
-    expect(words.textContent).toMatch(/^Woven into AI narration as campaign flavour; settlement facts win where they conflict\./);
-    expect(words.textContent).toMatch(/You confirm it before each AI run, and DM Notes are never included\.$/);
+    expect(words.textContent).toMatch(/^Narration uses this as campaign flavour; the settlement’s facts win where they conflict\. It is sent with every narration while it stands here,/);
+    expect(words.textContent).toMatch(/may show in the narration you share\. DM notes are never sent\.$/);
   });
 });
 

@@ -1764,14 +1764,6 @@
     "town-voice"
    ]
   ],
-  "src/data/namingData.js": [
-   [
-    "honor",
-    "22ea092e7643557e",
-    1,
-    "town-voice"
-   ]
-  ],
   "src/data/narrativeData.js": [
    [
     "center",
@@ -2215,12 +2207,6 @@
    ],
    [
     "defense",
-    "3b76ff26c4d9cf4a",
-    1,
-    "unread"
-   ],
-   [
-    "defense",
     "5b49a777d78b9214",
     1,
     "unread"
@@ -2234,12 +2220,6 @@
    [
     "defense",
     "8414084ea8703ca7",
-    1,
-    "unread"
-   ],
-   [
-    "labor",
-    "d51c3a26c2e5912f",
     1,
     "unread"
    ],
@@ -2815,12 +2795,6 @@
    ],
    [
     "defense",
-    "3b76ff26c4d9cf4a",
-    1,
-    "unread"
-   ],
-   [
-    "defense",
     "65c2a6877efe194f",
     1,
     "unread"
@@ -2900,12 +2874,6 @@
    [
     "labor",
     "7e5b77dec43f7bcb",
-    1,
-    "unread"
-   ],
-   [
-    "labor",
-    "d51c3a26c2e5912f",
     1,
     "unread"
    ],
@@ -3048,646 +3016,6 @@
     "6d3b491cc4b3b8c9",
     1,
     "unread"
-   ]
-  ],
-  "src/domain/display/causeConjunctionClassContent.js": [
-   [
-    "favor",
-    "011dd8c2dcaa0baa",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "20c478b04cddb362",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "4c63bdb984fbde92",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "9095be262f35ad8d",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "90faf9b848824e18",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "9095be262f35ad8d",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "dd56f878e288bcfa",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "e6125f102d2732d2",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/domain/display/causeConjunctionContent.js": [
-   [
-    "colored",
-    "4df167c70dcb6f8f",
-    1,
-    "town-voice"
-   ],
-   [
-    "colored",
-    "ef1a62d524fb847a",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "f106157ccce53803",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/domain/display/causeConjunctionRole/arcane.js": [
-   [
-    "cataloged",
-    "8c54ba65e17da669",
-    1,
-    "town-voice"
-   ],
-   [
-    "neighbors",
-    "c47461bd6bf6d17c",
-    1,
-    "town-voice"
-   ],
-   [
-    "practicing",
-    "c47461bd6bf6d17c",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/domain/display/causeConjunctionRole/civic.js": [
-   [
-    "favor",
-    "a3f90f62d6e93790",
-    1,
-    "town-voice"
-   ],
-   [
-    "judgments",
-    "274f8321b7385847",
-    1,
-    "town-voice"
-   ],
-   [
-    "judgments",
-    "43a28327c870ce1f",
-    1,
-    "town-voice"
-   ],
-   [
-    "judgments",
-    "4883474712672d06",
-    1,
-    "town-voice"
-   ],
-   [
-    "judgments",
-    "c6e0cc7b3280cf55",
-    1,
-    "town-voice"
-   ],
-   [
-    "theater",
-    "d33792a31f467a6b",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/domain/display/causeConjunctionRole/criminal.js": [
-   [
-    "favor",
-    "4bff29499d956b15",
-    1,
-    "town-voice"
-   ],
-   [
-    "neighbors",
-    "17bfa2d960edb26a",
-    1,
-    "town-voice"
-   ],
-   [
-    "neighbors",
-    "c7e944fcd3af6cd2",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/domain/display/causeConjunctionRole/diplomatOutsider.js": [
-   [
-    "favor",
-    "032327d580373ec9",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "221a69b3c678b0d7",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "2c016cedf081cc8a",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "efb8568d3437657d",
-    1,
-    "town-voice"
-   ],
-   [
-    "honored",
-    "929890e441c2f90c",
-    1,
-    "town-voice"
-   ],
-   [
-    "rumor",
-    "8714f84a07cf759f",
-    1,
-    "town-voice"
-   ],
-   [
-    "theater",
-    "7b3d4d6705fa48c3",
-    1,
-    "town-voice"
-   ],
-   [
-    "theater",
-    "c62b634d6c849222",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/domain/display/causeConjunctionRole/dissident.js": [
-   [
-    "favor",
-    "b54ba25ed966122e",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "fabc58b3b6d5cfc2",
-    1,
-    "town-voice"
-   ],
-   [
-    "neighbors",
-    "87a22a31c389f7b9",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/domain/display/causeConjunctionRole/healer.js": [
-   [
-    "colored",
-    "061cce693fdf1b6a",
-    1,
-    "town-voice"
-   ],
-   [
-    "colored",
-    "1a8df04eccd1e52b",
-    1,
-    "town-voice"
-   ],
-   [
-    "colored",
-    "b697c9ccf2dc53e2",
-    1,
-    "town-voice"
-   ],
-   [
-    "colored",
-    "dc1491bae42a9305",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "b5c982e0fa27b3c4",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "ed76d80181ba69ea",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "fb32a8ba2de66fbe",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "70a7b91b3f6aaf5f",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "b3a1c73f30454b83",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "c18da5d068721141",
-    1,
-    "town-voice"
-   ],
-   [
-    "unraveling",
-    "d486a56c449fcba1",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/domain/display/causeConjunctionRole/heir.js": [
-   [
-    "canceling",
-    "c69a04372bf39e59",
-    1,
-    "town-voice"
-   ],
-   [
-    "colors",
-    "2c1ce6aecfe34f62",
-    1,
-    "town-voice"
-   ],
-   [
-    "colors",
-    "71204dd2ff5a3f81",
-    1,
-    "town-voice"
-   ],
-   [
-    "colors",
-    "80193335aff9db3f",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "4100f0c30b72236e",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "776263be102f0dbe",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "8fa103043a2b5df9",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "ab788961e9f424d4",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "c69a04372bf39e59",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "046ad2f3a887cbb7",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "3e4221c815922d15",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "6ed6e5ee4552f12d",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "7731a050bd5c8114",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "a1795e97eaaecda7",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "cc75ff1c0e845355",
-    1,
-    "town-voice"
-   ],
-   [
-    "honored",
-    "8f5c16a38dfe4b73",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/domain/display/causeConjunctionRole/laborResource.js": [
-   [
-    "canceled",
-    "98ef74582cce2ef3",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "e5235a4dbee2bab7",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "eb1c98975ece0258",
-    1,
-    "town-voice"
-   ],
-   [
-    "labor",
-    "169209961e3a131c",
-    1,
-    "town-voice"
-   ],
-   [
-    "labor",
-    "450ecf9a1d150630",
-    1,
-    "town-voice"
-   ],
-   [
-    "labor",
-    "4e7c125a95fa9c2b",
-    1,
-    "town-voice"
-   ],
-   [
-    "labor",
-    "8c8fba573c4b3aa5",
-    1,
-    "town-voice"
-   ],
-   [
-    "labor",
-    "db9e0d0c68eb6405",
-    1,
-    "town-voice"
-   ],
-   [
-    "traveled",
-    "773b7f9c8c6feedf",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/domain/display/causeConjunctionRole/merchant.js": [
-   [
-    "favor",
-    "6537431501b2f1a4",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "b93309fc44f06413",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/domain/display/causeConjunctionRole/military.js": [
-   [
-    "armory",
-    "7cb826f4a23bf750",
-    1,
-    "town-voice"
-   ],
-   [
-    "armory",
-    "a5fb9cb64dfa0e3f",
-    1,
-    "town-voice"
-   ],
-   [
-    "armory",
-    "caf48865ad79de3e",
-    1,
-    "town-voice"
-   ],
-   [
-    "armory",
-    "ede505bb9c6c5f81",
-    1,
-    "town-voice"
-   ],
-   [
-    "armory",
-    "fa90d3beb887b6b4",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
-    "649bd619cb5503ef",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "3b22a43f5bbc9f42",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "4d43b29b54700b3a",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "6dd3a0002e2d9e00",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "9ab6eab8da07bd5f",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "9c07e0dfda7aa3eb",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "120a18f02f9a53d6",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "785c8118d2feb79c",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/domain/display/causeConjunctionRole/religious.js": [
-   [
-    "favor",
-    "48be2669163cc5f7",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "94e3d4c2f00f64bc",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "c83805faa1958e07",
-    1,
-    "town-voice"
-   ],
-   [
-    "favored",
-    "163e975fb49856df",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "82c5bbdfc65b1689",
-    1,
-    "town-voice"
-   ],
-   [
-    "honored",
-    "3921eabad74613c0",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/domain/display/causeConjunctionRole/ruler.js": [
-   [
-    "canceled",
-    "b9e20f2b812cf695",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
-    "06bd96a6bf76397a",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
-    "a21ff9a6a0905259",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
-    "a9888a6747e0948f",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "2ed4e4b69fd042b9",
-    1,
-    "town-voice"
-   ],
-   [
-    "favor",
-    "eca8dfc7019ca0eb",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "2acd28719ea4cde1",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "93f4fe6856245843",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "b41b49bee92391de",
-    1,
-    "town-voice"
-   ],
-   [
-    "favors",
-    "cadc766528b5d9d1",
-    1,
-    "town-voice"
-   ],
-   [
-    "judgment",
-    "f9c1e8a4c50a161c",
-    1,
-    "town-voice"
    ]
   ],
   "src/domain/display/deityEffects.js": [
@@ -4256,14 +3584,6 @@
     "unread"
    ]
   ],
-  "src/domain/dossier/plotHooks.js": [
-   [
-    "defense",
-    "6d3b491cc4b3b8c9",
-    1,
-    "unread"
-   ]
-  ],
   "src/domain/edit/fieldDeclarations.js": [
    [
     "flavor",
@@ -4325,18 +3645,6 @@
    ]
   ],
   "src/domain/explanation.js": [
-   [
-    "defense",
-    "3b76ff26c4d9cf4a",
-    1,
-    "unread"
-   ],
-   [
-    "labor",
-    "d51c3a26c2e5912f",
-    1,
-    "unread"
-   ],
    [
     "neighboring",
     "9d256e0e8d8960ff",
@@ -4622,14 +3930,6 @@
     "unread"
    ]
   ],
-  "src/domain/rumors/rumorWords.js": [
-   [
-    "rumors",
-    "4e90f2c466d8ff70",
-    2,
-    "unread"
-   ]
-  ],
   "src/domain/rumors/townRumors.js": [
    [
     "rumor",
@@ -4864,14 +4164,6 @@
    [
     "judgment",
     "da3d00f62d7dde33",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/domain/worldPulse/factionCompetition.js": [
-   [
-    "maneuvering",
-    "c2fc08953c01e2a4",
     1,
     "town-voice"
    ]
@@ -5792,19 +5084,11 @@
     "unread"
    ]
   ],
-  "src/pdf/lib/viewModel.js": [
-   [
-    "defense",
-    "6d3b491cc4b3b8c9",
-    1,
-    "unread"
-   ]
-  ],
   "src/pdf/sections/IdentityDailyLife.jsx": [
    [
     "defense",
     "6d3b491cc4b3b8c9",
-    2,
+    1,
     "unread"
    ]
   ],

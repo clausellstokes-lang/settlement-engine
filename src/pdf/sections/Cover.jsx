@@ -8,6 +8,7 @@
  *
  * Editable: cover.name, cover.subtitle, cover.tagline, cover.campaign.
  */
+import { statusCase } from '../../domain/display/labelCase.js';
 import { Page, View, Text, Image } from '@react-pdf/renderer';
 import { sheet, palette, type, page as pageGeo, toneBg, pt, swatch } from '../theme.js';
 import { EditableText } from '../primitives/Editable.jsx';
@@ -270,8 +271,8 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
           {safety && (
             <StatCell
               label="Safety"
-              value={cap(safety)}
-              sub={defenseLabel ? `Defence: ${defenseLabel}` : null}
+              value={String(statusCase(safety))}
+              sub={defenseLabel ? `Defence: ${statusCase(defenseLabel)}` : null}
               tone={safetyTone}
             />
           )}

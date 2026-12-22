@@ -18,7 +18,7 @@ import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import { orderByName } from '../../../design/organic/lookOrder.js';
 import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js';
 import {
-  REL_TYPES, relationshipsPageOf, filteredTiesOf, typeFilterCountOf, emergentWordsOf, contactWordOf, engagementWordOf,
+  REL_TYPES, relationshipsPageOf, filteredTiesOf, typeFilterCountOf, contactWordOf, engagementWordOf,
   neighbourWordsOf, connectionLinesOf, tieRoleLineOf, tieHasBody, conflictWordOf,
   byKindThenName, conflictsWorstFirst,
 } from './relationshipsView.js';
@@ -106,7 +106,7 @@ export function NeighbourEntry({ link, settlement }) {
           <NeighbourFact label="Tensions" words={link.tensions} selfId={neighbourId} />
           <NeighbourFact label="Opportunities" words={link.opportunities} selfId={neighbourId} />
           {link.npcConnections?.length > 0 && <div className="lk-relationships-list">
-            <p className="lk-entry__label">NPC connections</p>
+            <p className="lk-entry__label">Contacts</p>
             {orderByName(link.npcConnections, (conn) => conn.primaryNPCName).map((conn, i) => {
               const lines = connectionLinesOf(conn, link, settlement);
               // The primary side is a LOCAL NPC -> link to its card (rename-safe). neighbourNPCName stays plain (foreign).
@@ -159,8 +159,7 @@ export function TieEntry({ rel, settlement, reader }) {
   const marks = address ? <PartMarks address={address} label={`${rel.npc1Name} and ${rel.npc2Name}`} eye quill={editable} /> : null;
   return (
     <Entry className="lk-relationships-tie" name={<>{editing && marks}{person(rel.from, rel.npc1Name)}</>} word={rel.typeName || rel.type}
-      particulars={<>{person(rel.to, rel.npc2Name)}{rel.flagDriven && <> <ClerksWord><span className="lk-mark lk-relationships-mark">◆</span> Emergent</ClerksWord></>}
-        {!editing && marks}</>}>
+      particulars={<span className="lk-relationships-second">{person(rel.to, rel.npc2Name)}{!editing && marks}</span>}>
       <p data-sf-chrome="" className="lk-relationships-roles">{roleLine}</p>
       {hasBody && <div className="lk-relationships-fold">
         {described && <p><FieldWords part={address} field={['description']}><MentionText text={churchLineShown(rel.description, settlement)}/></FieldWords></p>}
@@ -181,8 +180,8 @@ export function ConflictEntry({ conflict: c }) {
   const address = cardPartAddress('conflict', c);
   return (
     <Entry className="lk-relationships-conflict"
-      name={<><ClerksWord>{conflictWordOf(c)}</ClerksWord>{' '}<MentionText text={c.parties?.[0]} structural/> vs <MentionText text={c.parties?.[1]} structural/>{c.issue ? ` · ${c.issue}` : ''}
-        {address && <PartMarks address={address} label={`${conflictWordOf(c)} ${c.parties?.[0]} vs ${c.parties?.[1]}${c.issue ? ` · ${c.issue}` : ''}`} eye />}</>}>
+      name={<><ClerksWord>{conflictWordOf(c)}</ClerksWord>{' '}<MentionText text={c.parties?.[0]} structural/> against <MentionText text={c.parties?.[1]} structural/>{c.issue ? ` · ${c.issue}` : ''}
+        {address && <PartMarks address={address} label={`${conflictWordOf(c)} ${c.parties?.[0]} against ${c.parties?.[1]}${c.issue ? ` · ${c.issue}` : ''}`} eye />}</>}>
       {!c.issue && (c.desc || c.description) && <p><MentionText text={c.desc || c.description}/></p>}
       {c.stakes && <p className="lk-entry__line"><span className="lk-entry__label">At stake:</span> <MentionText text={c.stakes}/></p>}
     </Entry>
@@ -241,15 +240,22 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
 
   if (!r) return null;
 
-  const { rels, npcContacts, conflicts, flagDriven, allSettlements, npcSettlement, hasAny, conflictsElsewhere } = entries.page;
+  const { rels, npcContacts, conflicts, allSettlements, npcSettlement, hasAny } = entries.page;
   const filteredRels = filteredTiesOf(rels, npcSettlement, typeFilter, fromFilter);
   const reader = playerView || publicDossier;
 
   return (
     <Surface as="article" className="lk-page lk-relationships-page">
 
-      {/* Neighbour Network */}
-      {neighbours.length>0&&<SectionFold id="relationships-neighbours" head={`Neighbour Network (${neighbours.length})`}>
+      {/* What is alive today stands before the long lists, as on History. */}
+      {/* Active Conflicts (a section that never folded) */}
+      {conflicts.length>0&&<section className="lk-relationships-section">
+        <SectionHead id="relationships-conflicts">{`Active Conflicts (${conflicts.length})`}</SectionHead>
+        {conflictsWorstFirst(conflicts).map((c,i)=><ConflictEntry key={i} conflict={c}/>)}
+      </section>}
+
+      {/* Neighbours */}
+      {neighbours.length>0&&<SectionFold id="relationships-neighbours" head={`Neighbours (${neighbours.length})`}>
         {byKindThenName(neighbours,{kindOf:l=>neighbourWordsOf(l).label,nameOf:l=>l.neighbourName||l.name}).map((link,i)=><NeighbourEntry key={link.id||i} link={link} settlement={r}/>)}
       </SectionFold>}
 
@@ -271,23 +277,20 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
         ))}
       </SectionFold>}
 
-      {/* Cross-Settlement Engagements */}
-      {crossConflicts.length>0&&<SectionFold id="relationships-engagements" head={`Cross-Settlement Engagements (${crossConflicts.length})`}>
+      {/* Cross-Settlement Conflicts */}
+      {crossConflicts.length>0&&<SectionFold id="relationships-engagements" head={`Cross-settlement conflicts (${crossConflicts.length})`}>
         {byKindThenName(crossConflicts,{kindOf:engagementWordOf,nameOf:c=>c.type==='faction_engagement'?c.factionName:c.npcName}).map((c,i)=>{
           const isFaction = c.type==='faction_engagement';
           return (
             <Entry key={i} className="lk-relationships-engagement" todayStripe={relColor(c.relType)} word={engagementWordOf(c)}
               name={isFaction
-                ? <><MentionText text={c.factionName} structural /> <span className="lk-entry__parts">vs</span> {c.partnerFactionName} <span className="lk-entry__parts lk-i">(<MentionText text={c.partnerSettlement} structural />)</span></>
-                : <><MentionText text={c.npcName} structural /> <span className="lk-entry__parts">({copiedRoleAsHeld(r?.npcs,{id:c.npcId,name:c.npcName},c.npcRole)})</span> <span className="lk-entry__parts">vs</span> {c.partnerName} <span className="lk-entry__parts">({copiedRoleAsHeld(partnerPeople(c.partnerSettlement),{name:c.partnerName},c.partnerRole)}, <MentionText text={c.partnerSettlement} structural />)</span></>}>
+                ? <><MentionText text={c.factionName} structural /> <span className="lk-entry__parts">against</span> {c.partnerFactionName} <span className="lk-entry__parts lk-i">(<MentionText text={c.partnerSettlement} structural />)</span></>
+                : <><MentionText text={c.npcName} structural /> <span className="lk-entry__parts">({copiedRoleAsHeld(r?.npcs,{id:c.npcId,name:c.npcName},c.npcRole)})</span> <span className="lk-entry__parts">against</span> {c.partnerName} <span className="lk-entry__parts">({copiedRoleAsHeld(partnerPeople(c.partnerSettlement),{name:c.partnerName},c.partnerRole)}, <MentionText text={c.partnerSettlement} structural />)</span></>}>
               {c.description&&<p><MentionText text={c.description} /></p>}
             </Entry>
           );
         })}
       </SectionFold>}
-
-      {/* Emergent ties: the count, once (chair ruling R5). Each such entry carries its own ◆ word. */}
-      {flagDriven.length>0&&<p data-testid="relationships-emergent" className="lk-relationships-emergent"><span className="lk-mark lk-relationships-mark">◆</span> {emergentWordsOf(flagDriven)}</p>}
 
       {/* NPC Relationships */}
       {rels.length>0&&<SectionFold id="relationships-ties" head={`NPC Relationships (${rels.length})`}>
@@ -311,12 +314,6 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
       {/* GS-2 (ODQ §934.101): the "Factions" section is CUT. Its groups were tie-components
           wearing minted names; the power factions are the factions now, the NPCs tab owns
           membership, and the conflicts below name power factions directly. */}
-      {/* Active Conflicts (a section that never folded) */}
-      {conflicts.length>0&&<section className="lk-relationships-section">
-        <SectionHead id="relationships-conflicts">{`Active Conflicts (${conflicts.length})`}</SectionHead>
-        {conflictsWorstFirst(conflicts).map((c,i)=><ConflictEntry key={i} conflict={c}/>)}
-      </section>}
-
       {/* The neighbour mirror reads the campaign's own ledger, so it is campaign-only and closes
           the page (the block law, X-16 rung 6). */}
       {mirrorLines.length>0&&<SectionFold id="relationships-mirror" head={NEIGHBOUR_MIRROR_HEADING}>
@@ -328,12 +325,9 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
 
       {/* The empty state says what the record holds, not an instruction to generate: it printed
           "Generate a settlement to see relationship data." on a generated thorp (STYLE-RULINGS-2
-          B10(b); SW-9). `hasAny` reads exactly the three lists the line names. */}
-      {!hasAny&&<p data-testid="relationships-empty" className="lk-i lk-relationships-empty">
-        {conflictsElsewhere
-          ? 'No neighbours or ties between people recorded.'
-          : 'No neighbours, ties between people or conflicts recorded.'}
-      </p>}
+          B10(b); SW-9). One line names the page and nothing else; a reader's page says what was shared, for the maker may
+          have hidden every tie. */}
+      {!hasAny&&<p data-testid="relationships-empty" className="lk-i lk-relationships-empty">{reader?'No relationships shared.':'No relationships recorded.'}</p>}
     </Surface>
   );
 }

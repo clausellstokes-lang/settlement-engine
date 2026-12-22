@@ -1166,15 +1166,12 @@ describe('the history chapter', () => {
     expect(eventTypePoolKey(undefined)).toBeNull();
   });
 
-  it('the recency ladder is HistoryTab\'s OWN ladder, and both sides of every cut are driven', () => {
-    // The mirror is asserted against the component's literal, so the desk cannot band a year
-    // differently from the label the tab prints beside the same event row.
+  it('the recency ladder has one home, this desk, and both sides of every cut are driven', () => {
+    // RE-AIMED (row 679): the tab printed the ladder's word beside each event and held a copy of it; it prints the years alone
+    // now, so the desk's ladder is the one there is and the page holds no second copy to disagree with.
     const body = src('src/components/new/tabs/HistoryTab.jsx');
-    mustExtract(
-      body,
-      "yrs<=10?'Recent':yrs<=30?'Living memory':yrs<=80?'Last century':yrs<=200?'Ancient':'Deep history'",
-      'the recency ladder in HistoryTab.jsx',
-    );
+    mustExtract(body, 'v.when', 'the years an event prints in HistoryTab.jsx');
+    for (const word of ['Living memory', 'Last century', 'Deep history']) expect(body.includes(word), `HistoryTab.jsx holds "${word}"`).toBe(false);
     for (const [years, label] of /** @type {ReadonlyArray<[number, string]>} */ ([
       [0, 'Recent'], [10, 'Recent'], [11, 'Living memory'], [30, 'Living memory'],
       [31, 'Last century'], [80, 'Last century'], [81, 'Ancient'], [200, 'Ancient'],

@@ -25,7 +25,7 @@ export const RULER_ROLE_CONTENT = {
       'With the coffers refilled, the ruler came clean; what the shortfall had excused was ended, and the sold charters were called in.',
     ],
     historicized: [
-      'The treasury has recovered, but the ruler still sells favors under the seal to whoever pays.',
+      'The treasury has recovered, but the ruler still sells favours under the seal to whoever pays.',
     ],
     'exposed-public': [
       'It is public that the ruler sold offices against the empty treasury, and every appointee now wears a price tag in the town\'s eyes.',
@@ -46,7 +46,7 @@ export const RULER_ROLE_CONTENT = {
     ],
     reformed: [
       'The supply lines were restored and the ruler dissolved the emergency monopolies; the contracts went back to open bidding, tribute refused.',
-      'With the wagons running again, the ruler came clean and canceled the donor contracts; the emergency that dressed them up was over.',
+      'With the wagons running again, the ruler came clean and cancelled the donor contracts; the emergency that dressed them up was over.',
     ],
     historicized: [
       'The supply lines are mended, but the ruler still sells the emergency monopolies to whoever pays tribute.',
@@ -63,7 +63,7 @@ export const RULER_ROLE_CONTENT = {
   depleted: {
     attributed: [
       'The reserve is empty and the ruler decides who eats from what remains; the distribution lists read like a register of loyalty.',
-      'The stores are nearly empty, and the ruler hands out what is left in trade for favors.',
+      'The stores are nearly empty, and the ruler hands out what is left in trade for favours.',
     ],
     're-caused': [
       "The ruler's first reason is gone, but now the reserve is empty, and every ration the ruler grants is paid back in loyalty.",
@@ -81,7 +81,7 @@ export const RULER_ROLE_CONTENT = {
       "Households that went hungry while the reserve ran dry can see from the ruler's own lists that the loyal ate first.",
     ],
     're-adjudicated': [
-      'Whoever paid the ruler before is gone, but now the reserve is empty, and the ruler hands out rations for favors.',
+      'Whoever paid the ruler before is gone, but now the reserve is empty, and the ruler hands out rations for favours.',
     ],
   },
   'trade-strangled': {
@@ -159,13 +159,13 @@ export const RULER_ROLE_CONTENT = {
   'siege-scarred': {
     attributed: [
       "The war levies flow through the ruler's hands, and not all of them flow out; the walls are one course lower than the accounts say.",
-      "Under the war's pressure the ruler taxes for defense and spends for the seat; the difference is buried in the emergency.",
+      "Under the war's pressure the ruler taxes for defence and spends for the seat; the difference is buried in the emergency.",
     ],
     're-caused': [
       "The ruler's first reason is gone, but now the war presses in, and the ruler skims the emergency levies.",
     ],
     reformed: [
-      "The war receded and the ruler published the defense accounts entire; the missing course of the wall was rebuilt from the seat's own purse.",
+      "The war receded and the ruler published the defence accounts entire; the missing course of the wall was rebuilt from the seat's own purse.",
       'With the pressure lifted, the ruler came clean about the levies; what the emergency had hidden was repaid in the open.',
     ],
     historicized: [
@@ -173,7 +173,7 @@ export const RULER_ROLE_CONTENT = {
     ],
     'exposed-public': [
       'It is out that the ruler skimmed the war levies, and the town is measuring its walls against what it paid for them.',
-      'The defense accounts are public now and they come up short: the ruler spent the war levies on the seat, and the town can see it.',
+      'The defence accounts are public now and they come up short: the ruler spent the war levies on the seat, and the town can see it.',
       'Families who paid the war levies are looking at the walls and the seat, and they can see where the money went.',
     ],
     're-adjudicated': [
@@ -206,22 +206,22 @@ export const RULER_ROLE_CONTENT = {
   },
   'conduct-drift': {
     attributed: [
-      'A dark patron stands behind the ruler and repays each unjust decree with favor and protection.',
+      'A dark patron stands behind the ruler and repays each unjust decree with favour and protection.',
       "The ruler's cruelties have a sponsor: a dark patron that pays in power for each one.",
     ],
     're-caused': [
-      "The ruler's first reason is gone, but a dark patron that rewards cruelty has taken its place, and its favor now props up the seat.",
+      "The ruler's first reason is gone, but a dark patron that rewards cruelty has taken its place, and its favour now props up the seat.",
     ],
     reformed: [
       "The patron's shadow passed and the ruler set the cruelty down; unsponsored, the decrees read as plainly as crimes, and were repealed.",
-      'With the rewarding patron gone, the ruler came clean; the seat renounced the favors and the deeds that had earned them together.',
+      'With the rewarding patron gone, the ruler came clean; the seat renounced the favours and the deeds that had earned them together.',
     ],
     historicized: [
       'The patron is gone, but the ruler still issues decrees as cruel as the ones it paid for.',
     ],
     'exposed-public': [
       "It is public that the ruler's oppressions were offerings to a dark patron, and the town is naming each decree it endured as one.",
-      'It is out that the ruler served a dark patron that paid for cruelty, and every judgment from the seat is being heard again.',
+      'It is out that the ruler served a dark patron that paid for cruelty, and every judgement from the seat is being heard again.',
       "Everyone who suffered under the ruler's decrees is bringing them back to be heard, now that a dark patron is known to have paid.",
     ],
     're-adjudicated': [
@@ -230,8 +230,8 @@ export const RULER_ROLE_CONTENT = {
   },
   'conversion-pressure': {
     attributed: [
-      "The rival faith is buying policy, and the ruler is selling it: edicts tilt toward the converts, and their temple's petitions never wait.",
-      "The rival mission's purse reaches the seat, and the seat leans; land, licenses, and rulings drift their way one signature at a time.",
+      "The rival faith is buying policy, and the ruler is selling it: edicts tilt towards the converts, and their temple's petitions never wait.",
+      "The rival mission's purse reaches the seat, and the seat leans; land, licences, and rulings drift their way one signature at a time.",
     ],
     're-caused': [
       "The ruler's first reason is gone, but now the rival faith's money keeps the edicts leaning its way.",
@@ -241,7 +241,7 @@ export const RULER_ROLE_CONTENT = {
       'When the conversion pressure broke, the ruler came clean; the patronage was returned and the leaning rulings reversed.',
     ],
     historicized: [
-      'The rival faith gave up the town, but the ruler still bends edicts toward its converts.',
+      'The rival faith gave up the town, but the ruler still bends edicts towards its converts.',
     ],
     'exposed-public': [
       'It is out that the rival faith paid the seat for its edicts, and both congregations are re-reading every ruling of the tenure.',

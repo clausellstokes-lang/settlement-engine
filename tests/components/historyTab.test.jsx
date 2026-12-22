@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 /**
- * historyTab.test.jsx — Major Historical Events card honesty pins.
+ * historyTab.test.jsx — Past events card honesty pins.
  *
  * The card used to render `description.slice(0,55) + '…'` as its ONLY body
  * and never rendered `evt.name` at all — virtually every event (descriptions
@@ -46,10 +46,10 @@ afterEach(cleanup);
 // The events fold is OPEN on first paint since the timeline became its header (chair ruling
 // H6, 2026-10-30), so no click is needed; this asserts the fold's title is there instead.
 function openMajorEvents(count = 1) {
-  expect(screen.getByText(headIn(`Major Historical Events (${count})`))).toBeTruthy();
+  expect(screen.getByText(headIn(`Past Events (${count})`))).toBeTruthy();
 }
 
-describe('HistoryTab Major Historical Events card', () => {
+describe('HistoryTab Past events card', () => {
   it('renders the event name as the title and the >55-char description in full', () => {
     expect(LONG_DESC.length).toBeGreaterThan(55);
     render(<HistoryTab settlement={settlementWith([{
@@ -150,7 +150,7 @@ describe('HistoryTab — the consolidated page', () => {
   it('the header carries no count span, and no Recent Events slice renders', () => {
     const { container } = render(<HistoryTab settlement={town()} recentEvents={recent} />);
     const text = container.textContent;
-    const anchor = headIn('Major Historical Events (2)');
+    const anchor = headIn('Past Events (2)');
     expect(text).toContain(anchor);
     expect(text).toContain(headIn('Current Tensions (1)'));
     expectAbsentWithAnchor(text, 'historical events ·', anchor, 'H1 count span');
@@ -165,12 +165,14 @@ describe('HistoryTab — the consolidated page', () => {
     expect(container.querySelectorAll('[data-testid="history-timeline"]')).toHaveLength(1);
     const text = container.textContent;
     const follows = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-    expect(follows(screen.getByText(headIn('Major Historical Events (2)')), timeline)).toBe(true);
+    expect(follows(screen.getByText(headIn('Past Events (2)')), timeline)).toBe(true);
     expect(follows(timeline, screen.getByText('The Iron Dispute'))).toBe(true);
     // The big dot says "still relevant" in its own title; the legend mark and the banner are gone.
     expect(timeline.querySelector('[title*="still relevant today"]')).toBeTruthy();
     expectAbsentWithAnchor(text, 'Still relevant today ()', 'The Iron Dispute', 'H6 legend defect');
-    expectAbsentWithAnchor(text, 'Still relevant today', 'The Iron Dispute', 'H9 anchored banner');
+    // RE-AIMED (row 677): the words stand once, under the years of the one event still at work, never as a banner
+    expect(text.split('Still relevant today').length - 1).toBe(1);
+    expect(container.querySelector('[data-open-thread="true"] .lk-entry__key').textContent).toBe('38 years agoStill relevant today');
   });
 
   it('Founding is open on first paint, and tensions and events carry no plot hooks', () => {
@@ -291,8 +293,9 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
   });
   const SAWMILL = { critical: ['timber', 'stone'], reasons: { timber: 'Required by Sawmill but not available in Plains terrain', stone: 'Plains terrain cannot produce this locally' } };
   it('both stored forms print the good by name, and the record keeps its words', () => {
+    // RE-AIMED (row 674): a tension of today is told in the present, whichever form the record holds
     for (const [stored, shown] of [
-      [PAST, 'A critical resource, timber, became scarce, causing hoarding and price gouging'],
+      [PAST, 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked'],
       [LIVE, 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked'],
     ]) {
       const s = townWith(stored, SAWMILL);
@@ -311,7 +314,7 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
   });
   it('where the record names no short good, the stored words print as they are', () => {
     render(<HistoryTab settlement={townWith(PAST, null)} />);
-    expect(screen.getByText(PAST)).toBeTruthy();
+    expect(screen.getByText(LIVE)).toBeTruthy(); // RE-AIMED (row 674): told in the present
   });
   // RULING 122-A-2 (the independent reader, by rendering): in eleven towns of V the named good was grain while the same page's
   // stores line (`summary/tonightSheet.js :: foodStoresWords`) printed a full granary of grain. Where that reader reports a store

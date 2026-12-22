@@ -37,6 +37,7 @@
  *
  * Pure: no React, no store, no writes. Lazy by construction (only the search view imports it).
  */
+import { tensionNameOf } from '../display/historyKindNames.js';
 import { buildDossierEntityIndex, neighbourIdFor, slugifyEntity } from './entityLinks.js';
 import { isLiveInstitution } from '../institutions/institutionRoster.js';
 import { collectPlotHooks } from './plotHooks.js';
@@ -393,7 +394,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     if (!tension) return;
     push({
       type: 'tension', key: `tension:${i}`, tab: 'history', id: null,
-      names: [tokenWords(tension.type)],
+      names: [tensionNameOf(tension.type), tokenWords(tension.type)],
       text: [tension.description],
       prominence: 0,
       raw: tension, meta: {},

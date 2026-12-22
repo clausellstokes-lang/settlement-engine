@@ -112,7 +112,7 @@ describe('G-T2: every tie and conflict carries its eye, a tie with words its qui
     for (const el of container.querySelectorAll('[data-edit-kit-part]')) expect(el.closest('.lk-entry__lead')).not.toBeNull();
     expect(container.querySelector('[aria-label="Hide Alda Reeve and Bran Smith"]')).not.toBeNull();
     // the conflict named by its own head as the tab prints it (the chair's word of 21:16 UTC, point 5)
-    expect(container.querySelector('[aria-label="Hide Moderate tension Council vs Guild · Who sets the ford toll"]')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Hide Moderate tension Council against Guild · Who sets the ford toll"]')).not.toBeNull();
   });
   it('in Edit mode a tie\'s marks stand first in its lead line (a phone floats them at the right of its FIRST line); out of it, last', () => {
     const on = draw(kitOf({ editing: true }));

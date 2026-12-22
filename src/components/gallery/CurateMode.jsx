@@ -164,4 +164,4 @@ export default function CurateMode({ payload, deltas, onDone, onCancel, rumors =
 }
 /** SPELLING 3 (K), the chair's ruling on the count (01:49 UTC on 2026-12-20): the readers' veil's section label prints British
  * here, outside the veil's own file; the veil's label, its id and every address stay. @param {string} label @returns {string} */
-function sectionPrinted(label) { return label === 'Rumors & News' ? 'Rumours & News' : label; }
+function sectionPrinted(label) { return label === 'Rumors & News' ? 'Rumours' : label; }

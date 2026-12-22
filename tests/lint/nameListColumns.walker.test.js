@@ -196,8 +196,6 @@ const RULED = Object.freeze({
     'inline-run of a tension\'s parties, one comma line.',
   // THE OVERVIEW IN THE NEW LOOK (LOOK SUMMARY 1, 2026-12-14): the tensions are the kit's entries, and the woven
   // paragraphs' words run with their links in one line.
-  'src/components/new/tabs/OverviewTab.jsx :: hist.currentTensions?':
-    'prose (a tension entry): its sentence as the lead, then the parties in one comma line.',
   'src/components/new/tabs/OverviewTab.jsx :: segments':
     'inline-run (one woven paragraph): its words and its entity links run inline (OverviewMentions, as MentionText).',
   // THE CHRONICLE IN THE KIT'S DEVICES (LOOK NOTES B 1, 2026-12-15): two sites its look's forms add.

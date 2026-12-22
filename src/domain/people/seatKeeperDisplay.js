@@ -13,6 +13,13 @@ import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 
 /** @typedef {import('../rulingPower.js').RulingPowerSettlement} RulingPowerSettlement */
 /** @typedef {import('./seatKeeper.js').KeeperCard} KeeperCard */
 
+/**
+ * A house's own words as a title is written, as every other honorific's are ("Village Elder", "Boat-Headman", "Master of the
+ * Hunt"): each word and each part of a hyphened word opens on a capital, the small joining words but the first left small.
+ * @param {string} words @returns {string}
+ */
+const titleInCapitals = (words) => words.replace(/[^\s-]+/g, (word, at) => (at > 0 && /^(of|the|and|to|in|for)$/.test(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)));
+
 /** @param {unknown} settlement @returns {string | null} */
 // R2: the caretaker's word reads the seat's form through seatKeeper.js :: governmentOf (the stored `household` first)
 
@@ -30,10 +37,10 @@ export function shownHonorificOf(card, settlement, place = settlement) {
   const honorific = cardHonorificOf(card, place);
   // COHERENCE-POWERS-3 (F10): the dual-hat leader's card composes the two hats as the seat row does ("the boat-headman
   // and Elder"): where its house's honorific is itself an office's title ("Headman"), the row prints the house's own
-  // words ("Boat-headman"), never a second office beside the one held
+  // words ("Boat-Headman"), never a second office beside the one held
   if (honorific && cardOfficeOf(card) && OFFICE_WORDS.includes(honorific)) {
     const title = String(/** @type {KeeperCard | null} */ (card)?.title || '').replace(/^(the|a|an)\s+/i, '').trim();
-    if (title) return title.charAt(0).toUpperCase() + title.slice(1);
+    if (title) return titleInCapitals(title);
   }
   return honorific;
 }

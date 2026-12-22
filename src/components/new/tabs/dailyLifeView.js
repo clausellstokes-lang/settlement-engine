@@ -8,17 +8,12 @@
  */
 import { orderByName } from '../../../design/organic/lookOrder.js';
 import { EMPTY_VALUE } from '../../theme.js';
+import { STRESS_TYPE_META } from '../../../data/stressTypesMeta.js';
+import { statusCase, tokenCase } from '../../../domain/display/labelCase.js';
 import { DAILY_LIFE_EMPTY_SLOT_TEXT } from '../../../domain/dailyLife.js';
 
-export const STRESS_LABELS = {
-  under_siege:'Under Siege', famine:'Famine', occupied:'Occupied',
-  politically_fractured:'Fractured', indebted:'Indebted',
-  recently_betrayed:'Betrayed', infiltrated:'Infiltrated',
-  plague_onset:'Disease', succession_void:'Succession Void',
-  monster_pressure:'Monster Threat', insurgency:'Insurgency',
-  religious_conversion:'Religious Crisis', slave_revolt:'Slave Revolt',
-  wartime:'Wartime', mass_migration:'Mass Migration',
-};
+/** A crisis by its one name (data/stressTypesMeta.js), as the Crisis page and the page that adds one print it. @param {string} type */
+export const crisisNameOf = (type) => (Object.hasOwn(STRESS_TYPE_META, type) ? statusCase(STRESS_TYPE_META[type].label) : tokenCase(type));
 
 /** @param {unknown} text @returns {string} a slot's sentence, '' where it is empty or the empty marker */
 export const printable = (text) => {
@@ -26,7 +21,7 @@ export const printable = (text) => {
   return sentence && sentence !== DAILY_LIFE_EMPTY_SLOT_TEXT ? sentence : '';
 };
 
-/** A token's words, each capitalised, as the Access and Culture facts printed them. @param {string} token */
+/** A token's words, each capitalised, as the Culture fact prints them. @param {string} token */
 const titleWords = (token) => token.replace(/_/g,' ').split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
 
 /**
@@ -45,16 +40,16 @@ export function foodLabelOf(foodBand, ctx) {
 
 /**
  * THE FOUR FACTS THAT FRAME DAILY LIFE (chair ruling D1, 2026-10-30), A to Z by the label printed (LISTS 2, Part 15): Food always;
- * Access where the context has a trade route; Culture where it has one that is not "random"; Active stress where any
- * stress stands. An empty value prints the empty marker, as the tile did.
+ * the trade route, in the Forge's words, where the context has one; Culture where it has one that is not "random"; the
+ * crises that stand, where any does. An empty value prints the empty marker, as the tile did.
  * @param {any} ctx the settlement's context with `hasSurplus` @param {string} foodLabel
  * @returns {Array<{ label: string, value: string }>}
  */
 export function anchorFactsOf(ctx, foodLabel) {
   const rows = [{ label: 'Food', value: foodLabel }];
-  if (ctx.tradeRoute) rows.push({ label: 'Access', value: titleWords(ctx.tradeRoute) });
+  if (ctx.tradeRoute) rows.push({ label: 'Trade route', value: String(tokenCase(ctx.tradeRoute)) });
   if (ctx.culture && ctx.culture !== 'random') rows.push({ label: 'Culture', value: titleWords(ctx.culture) });
-  if (ctx.stressTypes.length > 0) rows.push({ label: 'Active stress', value: orderByName(ctx.stressTypes.map(t => STRESS_LABELS[t] || t), (w) => w).join(', ') });
+  if (ctx.stressTypes.length > 0) rows.push({ label: 'Active crisis', value: orderByName(ctx.stressTypes.map(crisisNameOf), (w) => w).join(', ') });
   return orderByName(rows, (row) => row.label).map(({ label, value }) => ({ label, value: value || EMPTY_VALUE }));
 }
 

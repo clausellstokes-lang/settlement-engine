@@ -10,40 +10,7 @@ import { retainHooks, retentionKey, editedHookTextKeys } from './hookRetention.j
 import { crisisHooksOf, leverAndLoserOf } from '../crisis/crisisHooks.js';
 import { effectiveCastOf } from '../crisis/crisisCast.js';
 import { firstPowerOf as cardFirstPowerOf, powerOrderOf } from '../people/cardPowers.js';
-import { humanizeToken } from '../display/humanizeEngineTokens.js';
-
-const TENSION_LABELS = Object.freeze({
-  crime_wave: 'Crime Wave',
-  economic_disparity: 'Economic Disparity',
-  guild_conflict: 'Guild Conflict',
-  infiltration_fear: 'Infiltration Fear',
-  leadership_vacuum: 'Leadership Vacuum',
-  magical_controversy: 'Magical Controversy',
-  occupation_legacy: 'Occupation Legacy',
-  outside_debt: 'External Debt',
-  resource_scarcity: 'Resource Scarcity',
-  succession_crisis: 'Succession Crisis',
-});
-
-/**
- * A tension type the label map does not hold, titled in words: `corruption_scandal` →
- * `Corruption Scandal`. '' for a non-string or an empty key.
- * @param {unknown} token @returns {string}
- */
-function titleOfToken(token) {
-  return humanizeToken(token).replace(/\b[a-z]/g, (c) => c.toUpperCase());
-}
-
-const EVENT_LABELS = Object.freeze({
-  disaster: 'Disaster',
-  political: 'Political',
-  economic: 'Economic',
-  religious: 'Religious',
-  magical: 'Magical',
-  demographic: 'Demographic',
-  exile_return: 'Occupation Legacy',
-  occupation_infiltration: 'Infiltration Fear',
-});
+import { EVENT_KIND_NAMES, tensionNameOf } from '../display/historyKindNames.js';
 
 export const PLOT_HOOK_CATEGORIES = Object.freeze({
   npc: { color: '#2a3a7a', label: 'NPCs' },
@@ -554,7 +521,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
       : [...drawConflictHook(conflict), ...specific];
     texts.forEach((hook) => push(hooks, {
       text: hook,
-      source: (conflict.parties || []).join(' vs ') || 'Conflict',
+      source: (conflict.parties || []).join(' against ') || 'Conflict',
       role: conflict.issue || '',
       sub: `${intensity} tension`,
       category: 'faction',
@@ -567,8 +534,8 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   });
 
   (settlement.history?.currentTensions || []).forEach((tension) => {
-    // SW-6 CRISIS-SURFACES (B3): a type the map lacks is titled in words, never its raw key ("corruption_scandal").
-    const label = TENSION_LABELS[/** @type {keyof typeof TENSION_LABELS} */ (tension.type)] || titleOfToken(tension.type) || 'Tension';
+    // SW-6 CRISIS-SURFACES (B3): a type the table lacks is said in words, never its raw key ("corruption_scandal").
+    const label = tensionNameOf(tension.type) || 'Tension';
     (tension.plotHooks || []).forEach((hook) => push(hooks, {
       text: plotHookText(hook),
       source: label,
@@ -612,7 +579,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   }));
 
   (settlement.history?.historicalEvents || []).forEach((event) => {
-    const label = EVENT_LABELS[/** @type {keyof typeof EVENT_LABELS} */ (event.type)] || EVENT_LABELS.political;
+    const label = EVENT_KIND_NAMES[String(event.type)] || EVENT_KIND_NAMES.political;
     (event.plotHooks || []).forEach((hook) => push(hooks, {
       text: onFinal(plotHookText(hook), { kind: 'event', type: event.type }),
       source: `${label} Event`,

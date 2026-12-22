@@ -487,9 +487,9 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
     const before = {
       trade: ['Merchant Republic', 'Trade Crossroads', 'Theocratic Economy', 'Holy Sanctuary', 'Merchant'],
       military: ['Military Fortress', 'Secular Brutalism', 'State Crime', 'Crusader Synthesis', 'Magic Militarized', 'Military', 'Ordered'],
-      crime: ['State Crime', 'Crime Fills Vacuum', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy Crisis', 'None', 'Adversarial', 'Equilibrium', 'Corrupted', 'Capture', 'Criminal', 'Unstable'],
+      crime: ['State Crime', 'Crime Fills Vacuum', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis', 'None', 'Adversarial', 'Equilibrium', 'Corrupted', 'Capture', 'Criminal', 'Unstable'],
       coup: ['Coup'],
-      legitimacy: ['Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy Crisis', 'None', 'Adversarial', 'Equilibrium', 'Corrupted', 'Capture'],
+      legitimacy: ['Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis', 'None', 'Adversarial', 'Equilibrium', 'Corrupted', 'Capture'],
       faith: ['Arcane Academy', 'Mage Theocracy', 'Religious'],
     };
     const c = page();
@@ -623,12 +623,12 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
 
   it('under a search, shows exactly the rows the page showed before its rebuild, its counts equal to its rows', () => {
     const before = {
-      siege: ['Under siege', 'Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],
+      siege: ['Under siege', 'Very safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],
       food: ['Under siege', 'Famine', 'Mass migration', 'Surplus', 'Adequate', 'Strained', 'Critical', 'Collapsed', 'Absent'],
       trade: ['Under siege', 'Beast & raider threat', 'Religious conversion', 'Wartime'],
-      safety: ['Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],
+      safety: ['Very safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],
       war: ['Wartime', 'Surplus', 'Adequate', 'Strained', 'Critical', 'Collapsed', 'Absent', 'Minor', 'Moderate', 'Severe', 'Strong', 'Adequate', 'Weak', 'Critical'],
-      crisis: ['Stable', 'Strained', 'Vulnerable', 'Critical', 'Minor', 'Moderate', 'Severe', 'Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],
+      crisis: ['Stable', 'Strained', 'Vulnerable', 'Critical', 'Minor', 'Moderate', 'Severe', 'Very safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],
     };
     const c = page();
     const field = c.querySelector('input.cx-search');
