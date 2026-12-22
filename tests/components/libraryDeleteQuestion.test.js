@@ -34,6 +34,15 @@ describe('a shared settlement (row 779)', () => {
   test('one shared by private link: the link stops', () => {
     expect(deleteDetails([priv])).toBe('Its private link stops working. This cannot be undone.');
   });
+  test('several, one of each', () => {
+    expect(deleteDetails([listed, bare])).toBe('1 of them is in the Gallery: its page, likes and comments are deleted too. This cannot be undone.');
+    expect(deleteDetails([priv, bare])).toBe('1 of them has a private link, which stops working. This cannot be undone.');
+    expect(deleteDetails([priv, priv])).toBe('2 of them have private links, which stop working. This cannot be undone.');
+  });
+  test('the order: neighbour links, the Gallery, private links, the PDF, then the last sentence', () => {
+    const linkedListed = { ...listed, ...linked(1) };
+    expect(details([linkedListed, priv], [false, null])).toBe('Their neighbour links go with them. 1 of them is in the Gallery: its page, likes and comments are deleted too. 1 of them has a private link, which stops working. If you bought the PDF of one of them, your right to download it goes too. This cannot be undone.');
+  });
   test('several: how many are in the Gallery', () => {
     expect(deleteDetails([listed, listed, bare])).toBe('2 of them are in the Gallery: their pages, likes and comments are deleted too. This cannot be undone.');
   });

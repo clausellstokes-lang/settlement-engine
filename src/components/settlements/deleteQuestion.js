@@ -1,4 +1,5 @@
 const isListed = (save) => Boolean(save?.is_public && save?.public_slug);
+const isPrivate = (save) => !isListed(save) && save?.visibility === 'unlisted' && Boolean(save?.unlisted_slug);
 
 /**
  * The line under "Delete ...?" in the Library, for one settlement or several: it names only what these settlements
@@ -18,11 +19,15 @@ export function deleteDetails(saves, bought = []) {
   }
   // A shared one (row 779): its Gallery page, or its private link, goes with it.
   const listed = saves.filter(isListed).length;
+  const linkedByHand = saves.filter(isPrivate).length;
   if (saves.length === 1) {
     if (listed) lost.push('Its page in the Gallery is deleted too, with its likes and comments.');
-    else if (saves[0]?.visibility === 'unlisted' && saves[0]?.unlisted_slug) lost.push('Its private link stops working.');
-  } else if (listed > 1) {
-    lost.push(`${listed} of them are in the Gallery: their pages, likes and comments are deleted too.`);
+    else if (linkedByHand) lost.push('Its private link stops working.');
+  } else {
+    if (listed === 1) lost.push('1 of them is in the Gallery: its page, likes and comments are deleted too.');
+    else if (listed) lost.push(`${listed} of them are in the Gallery: their pages, likes and comments are deleted too.`);
+    if (linkedByHand === 1) lost.push('1 of them has a private link, which stops working.');
+    else if (linkedByHand) lost.push(`${linkedByHand} of them have private links, which stop working.`);
   }
   // The bought right belongs to the one saved settlement and goes with it (row 780; migration 108's cascade).
   // Only a known "no" for every one says nothing: a reading that failed, or is on its way, is not a "no".
