@@ -248,7 +248,8 @@ export default function AccountIdentitySection() {
 
       {/* ID7 (ruled by message): the switch and its sentence are cut; the column and every stored value stay. */}
       <span style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans, marginTop: SP.xs }}>
-        Your public name appears on what you publish to the Gallery, and your image beside it on the settlements you publish.
+        Anyone can see your public name: on your page in the Gallery, on what you share and on your comments. Your
+        image stands beside it on the settlements you share in the Gallery.
       </span>
     </div>
   );

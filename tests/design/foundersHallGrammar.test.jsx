@@ -105,7 +105,7 @@ const CLAUSES = [
   'The Hall has 30 chairs. They are given by invitation and are not for sale. Each is held by one founder.',
   // RE-AIMED (the strict pass, unit H, rows 74 and 75, ruled by the chair at 06:33 UTC on 2026-12-16).
   'As a founder, you have the Cartographer plan’s features, with no renewal.',
-  'You are shown only by the display name you choose.',
+  'You are shown only by the public name you choose.',
 ];
 
 describe.each([
