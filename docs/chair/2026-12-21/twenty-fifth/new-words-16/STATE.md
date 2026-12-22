@@ -12,6 +12,7 @@ Rows: sheet-10.json (record branch), 1154-1181, 1200-1206, 1208-1212, 1214-1222,
 | 1200 to 1206 | 53517390a0, 359ddc3325 (colour count, that file alone) |
 | 1208 to 1210, 1212, 1214, 1215, 1218 to 1222 | ac253c38f1 |
 | 1225, 1226, 1227 to 1236, 1238 to 1242 | a1542c5d9d |
+| 1215 (the off tools unboxed) | f36042d40d |
 | 1237 (HELD) | 1611b34f91 |
 | 1211, 1217 (HELD) | 1d50abd336 |
 
@@ -38,6 +39,7 @@ Rows: sheet-10.json (record branch), 1154-1181, 1200-1206, 1208-1212, 1214-1222,
 - tests/lint/observedShapeReaders.walker.test.js: 6 cases.
 
 ## For striking
+- 1181: at a phone's width no restore is offered (today's rule), so the 390 picture shows the lists alone.
 - 1167: "Restored" stands where "Restore this snapshot" stood, for 1.8 seconds, as "Saved" does on the notes.
 - 1172, 1156: a snapshot stored as "Manual snapshot" keeps that name; a copy taken before restoring it reads "Before restoring a snapshot".
 - 1154: the unsaved notes are kept in a small lazy store of their own (src/store/notesDraft.js), not in the main store.
@@ -60,4 +62,4 @@ Rows: sheet-10.json (record branch), 1154-1181, 1200-1206, 1208-1212, 1214-1222,
 
 ## Resume plan
 1. Read the seat page, COMMON-TWENTY-FIFTH and this file.
-2. Every row but 1216 is built. Next: the pictures of the look rows 1160, 1161, 1179, 1180, 1181, 1206, 1220, 1221, 1222, 1242 (1440 and 390, old beside new), under this folder; then the closing line to the chair.
+2. Every row but 1216 is built and the look rows are pictured (looks/, old beside new at 1440 and 390). If the chair names editTabsNpcs's quill-name line, build 1216: the quill name in PartMarks.jsx gains ". Edited by you." where the part is edited.
