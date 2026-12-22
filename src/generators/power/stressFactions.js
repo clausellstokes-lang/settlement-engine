@@ -63,7 +63,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
       ((bornNameOf(N.faction).toLowerCase().includes('military') || bornNameOf(N.faction).toLowerCase().includes('guard')) &&
         (N.power = Math.round(N.power * 2)),
         N.isGoverning && (N.power = Math.round(N.power * 1.5)),
-        (bornNameOf(N.faction).toLowerCase().includes('merchant') || bornNameOf(N.faction).toLowerCase().includes('guild')) &&
+        (bornNameOf(N.faction).toLowerCase().includes('merchant') || bornNameOf(N.faction).toLowerCase().includes('guild')) && !isCriminalOrThievesPower(N) && // SIEGE 1: 'guild' matched the Thieves' Guild; a siege halves trade, not crime
           (N.power = Math.round(N.power * 0.5)));
     }),
     factions.push({
