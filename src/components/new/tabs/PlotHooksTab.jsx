@@ -26,7 +26,7 @@ import PartMarks, { FieldWords } from '../../editKit/PartMarks.jsx';
 import { editFor, isTakenOut } from '../../editKit/ownEdit.js';
 import { useEditKit } from '../../editKit/EditKitContext.jsx';
 import { useOwnWords } from '../../editKit/OwnWordsContext.jsx';
-import { hookPlace, hookSlots } from '../../../domain/editKit/hookSlots.js';
+import { hookHome, hookPlace, hookSlots } from '../../../domain/editKit/hookSlots.js';
 import { ownWordsText } from '../../../domain/editKit/ownWords.js';
 
 /**
@@ -190,12 +190,12 @@ function ownHooksOf(record, editAt) {
 
 /** A hook of the Outlook or of Defence whose words the maker took out keeps its name and its quill on the maker's own page: no other page leads back to it. */
 function takenOutOf(record, own) {
-  const of = (/** @type {'outlook'|'defense'} */ kind, /** @type {unknown} */ list, /** @type {(item: any) => object} */ rest) => (Array.isArray(list) ? list : []).flatMap((item, index) => {
+  const of = (/** @type {'outlook'|'defense'} */ kind, /** @type {(item: any) => object} */ rest) => hookHome(record, kind).flatMap((item, index) => {
     const at = { kind, index, line: 0 };
     return own(at)?.gone ? [{ ...rest(item), text: '', gone: true, parties: [], priority: 0, place: hookPlace(record, at) }] : [];
   });
-  return [...of('outlook', record?.economicViability?.plotHooks, (item) => ({ source: item?.category || 'Economy', category: 'economics' })),
-    ...of('defense', record?.economicState?.safetyProfile?.plotHooks, () => ({ source: 'Safety & Crime', category: 'safety' }))];
+  return [...of('outlook', (item) => ({ source: item?.category || 'Economy', category: 'economics' })),
+    ...of('defense', () => ({ source: 'Safety & Crime', category: 'safety' }))];
 }
 
 export default function PlotHooksTab({ settlement, publicDossier = false }) {

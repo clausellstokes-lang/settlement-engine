@@ -86,4 +86,8 @@ RED, NOT SORTED (none traced to this lane's code; the first is the chair's rulin
 - `design/organicHousesTowns` (2): the sample towns are frozen, and houses, services, people and powers differ from a fresh birth. The key
   `publicProse` may differ by this lane too (the account's `conflict`).
 - `architecture/powerKindNameReads` (2), `build/engineChunkLazy` (1).
+- `security/printedFiguresOnPlayersPage` (3): the twin is told apart by a power's stored name, and a page now prints the government by its public
+  one, so the case takes the government's own row for a withheld one; the third names three files of other lanes. Told to the chair.
+- `components/pdfCureIncomeMixServed` (4): cases on named births. `lint/economyReadModelCoverage` (`changeSummary.js`, `heldNames.js`),
+  `lint/institutionLabelSeam` (`TownPersonPage.jsx`), `lint/nameListColumns` (2, `InstitutionsTab.jsx`), `lint/rawColorLiteral` (836, was 840).
 - A run of 363 files that name what this lane changed was still going when this was written; what it adds goes to the chair by message.
