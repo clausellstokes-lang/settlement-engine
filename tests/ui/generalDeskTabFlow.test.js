@@ -837,7 +837,7 @@ describe('THE VIABILITY VERDICT DRAWS — and is silent for a free viewer', () =
     // The word moved with the lift: both surfaces now read domain/display/viabilityVerdict.js,
     // which speaks the verdict at rung 3 ('Not viable') instead of the tab's old private shout.
     expect(pub).toContain('Not viable');
-    expect(pub).toContain('2 critical');
+    expect(pub).toContain('Critical issues (2)'); // sheet 10, row 1147: the list's head states the count
   });
 
   test('the ROUTER threads publicDossier to the viability tab', () => {

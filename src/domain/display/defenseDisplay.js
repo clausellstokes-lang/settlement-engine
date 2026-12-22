@@ -11,6 +11,7 @@
  * as variables.
  */
 
+import { choiceShown } from './outlookShown.js';
 import { organizedShown } from './defenceWordsShown.js';
 import { buildThreatAssessment, disasterReadinessScore, healerSubject } from './threatAssessment.js';
 import { HELD_STORES_WORDS, defenseFactsOf, foodEnduranceOf } from '../defense/defenseFacts.js';
@@ -132,7 +133,8 @@ export function deriveDefenseVulnerabilities(settlement) {
   return rows.filter((row) => (
     typeof row?.reason === 'string'
     && DEFENSE_VULNERABILITY_RE.test(row.reason)
-  )).map((row) => { // BAR6-CRIME (6d-paid, C203044): "forces are present and paid" reads the force that keeps order
+  )).map((found) => { // BAR6-CRIME (6d-paid, C203044): "forces are present and paid" reads the force that keeps order
+    const row = found.severity === 'by_design' ? /** @type {{ reason?: unknown, severity?: unknown }} */ (choiceShown(found)) : found; // sheet 10, row 1139
     const reason = fundingReasonAsPrinted(String(row.reason), settlement);
     return reason === row.reason ? row : { ...row, reason };
   });

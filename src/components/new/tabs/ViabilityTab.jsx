@@ -2,8 +2,7 @@ import React, { useMemo } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicSystems.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { Entry, SectionFold, ClerksWord, Rating, labelWords } from '../../organic/Devices.jsx';
-import { tokenCase } from '../labelLadder.js';
+import { Entry, SectionFold, Rating, labelWords } from '../../organic/Devices.jsx';
 import { trimViabilitySummary } from '../../../domain/display/viabilityFilter.js';
 import { useStore } from '../../../store/index.js';
 import { FIRST_SURVEY_SENTENCE } from '../../../copy/sectionHelp.js';
@@ -16,13 +15,13 @@ import { generalDeskLines } from '../generalDeskRead.js';
 // here, read through its gated reader (shared with the public prose composer, SW-B7b).
 import { isolationDeskRead } from '../viabilityDeskRead.js';
 import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.js';
-import { summaryOf, outlookOf, issueTextOf, stressTextOf, warningOf, warningTextOf } from './viabilityView.js';
+import { summaryOf, outlookOf } from './viabilityView.js';
 
 /**
  * tabs/ViabilityTab.jsx: THE OUTLOOK, the Systems group's verdict, REBUILT IN PLACE IN THE NEW LOOK (LOOK SYSTEMS 1, the
  * twentieth chair, 2026-12-14; LOOK-ALL-COMMON). The same path, the same name, the same exports and the same props; its
  * derivations moved unchanged into `viabilityView.js` beside it, and every word it printed drawn with the kit's devices:
- * the verdict a rating word with the critical count its clerk's word, the summary, the page's one vintage label and the
+ * the verdict a rating word, the summary, the page's one vintage label and the
  * desk's paragraph beneath; the supply-in-isolation card an entry; each list a section fold (open or shut on first paint
  * as before) whose head the frame's list reads, each row an entry with its category in the margin.
  */
@@ -37,21 +36,18 @@ const ISOLATION_SUPPORT_MOUNT = 'viability.isolationSupport';
 // paid document trims exactly what the tab trims.
 export { trimViabilitySummary };
 
-/** An issue's suggested fixes, each after its arrow, under the label where the row printed one. */
-function Fixes({ fixes, label = null }) {
+/** An issue's suggested fixes, each after its arrow, under their label (the maker's page alone: sheet 10, row 1148). */
+function Fixes({ fixes }) {
   if (!(fixes?.length > 0)) return null;
   return (
     <div className="lk-outlook-fixes">
-      {label && <p className="lk-entry__label">{label}</p>}
+      <p className="lk-entry__label">Suggested fixes</p>
       {fixes.map((fix, j) => (
         <p key={j} className="lk-outlook-fix"><span className="lk-outlook-fix__mark">→</span><span>{fix}</span></p>
       ))}
     </div>
   );
 }
-
-/** A row's category, the margin word (the kit's accent form b), where the row has one. @param {any} category */
-const kindOf = (category) => (category ? tokenCase(category) : undefined);
 
 export function ViabilityTab({settlement:s, narrativeNote, publicDossier = false, playerView = false}) {
   // THE STAFF SEAM (the WarTab / RumorsTab spelling): the generator's own checks render for an
@@ -65,9 +61,9 @@ export function ViabilityTab({settlement:s, narrativeNote, publicDossier = false
     () => generalDeskLines(s, {publicDossier, playerView, publicSite: 'general:viability', tier: s?.tier}).viability,
     [s, publicDossier, playerView],
   );
-  if (!s?.economicViability) return <Surface as="article" className="lk-page lk-outlook-page"><p className="lk-outlook-line lk-i">No coherence data available. Forge a settlement first.</p></Surface>;
+  if (!s?.economicViability) return <Surface as="article" className="lk-page lk-outlook-page"><p className="lk-outlook-line lk-i">No outlook recorded.</p></Surface>;
   const v = s.economicViability;
-  const metrics = v.metrics || {};
+  const makers = !publicDossier && !playerView; // the fixes are the maker's to act on
   // DS-DEF-12: whether a place with no dependable road, river or port can keep itself supplied.
   // Silent on a connected town and on a free viewer's dossier (§885.3); a shared page prints the
   // lens the owner's player view drew, shipped at the save; unstamped, SILENT (viabilityDeskRead.js).
@@ -80,14 +76,13 @@ export function ViabilityTab({settlement:s, narrativeNote, publicDossier = false
     <Surface as="article" className="lk-page lk-outlook-page">
       <NarrativeNote note={narrativeNote} />
 
-      {/* ── THE VERDICT: the word, the critical count beside it, the summary, the page's one vintage label
+      {/* ── THE VERDICT: the word, the summary, the page's one vintage label
           (owner-queue #28; RULINGS-CROSS X-8, T2-11), and DS-GEN-11's one lens (viability.verdict, T2-13). ── */}
       <div className="lk-outlook-verdict">
         <p className="lk-outlook-verdict__word">
           {/* The word alone: the shared leaf's tick or cross is a drawn mark, which the look does not print (the owner: no
               icon that is not a logo; the kit has no mark of its own for a verdict; T-34 point 3 (d)). */}
           <Rating word={verdict.label} />
-          {metrics.criticalIssueCount>0&&<> <ClerksWord>{metrics.criticalIssueCount} critical</ClerksWord></>}
         </p>
         {summaryClean&&<p className="lk-prose">{summaryClean}</p>}
         <p data-testid="viability-vintage" className="lk-detail lk-secondary">{FIRST_SURVEY_LABEL}</p>
@@ -96,7 +91,7 @@ export function ViabilityTab({settlement:s, narrativeNote, publicDossier = false
 
       {/* ── SUPPLY IN ISOLATION (DS-DEF-12, viability.isolationSupport) ── */}
       {isolationLine&&<div data-testid="viability-isolation-support">
-        <Entry name="Supply in isolation"><p>{isolationLine}</p></Entry>
+        <Entry name="Living without a trade route"><p>{isolationLine}</p></Entry>
       </div>}
 
       {/* The generation receipt lives on the Versions tab (T2-14); the "Structural Crises" block is cut from the DM
@@ -105,10 +100,11 @@ export function ViabilityTab({settlement:s, narrativeNote, publicDossier = false
       {/* ── CRITICAL ISSUES ── */}
       {criticalIssues.length>0&&<SectionFold head={`Critical Issues (${criticalIssues.length})`} id="viability-critical">
         {criticalIssues.map((issue,i)=>(
-          <Entry key={i} name={issue.title} kind={kindOf(issue.category)}>
-            <p>{issueTextOf(issue, s)}</p>
+          <Entry key={i} name={issue.title}>
+            <p>{issue.description}</p>
             {issue.priorityNote&&firstNoteAt.get(issue.priorityNote)===i&&<p className="lk-i">{issue.priorityNote}</p>}
-            <Fixes fixes={issue.suggestedFixes} label="Suggested fixes" />
+            {issue.impact&&<p className="lk-i"><span className="lk-entry__label">{labelWords('Impact')}</span> {issue.impact}</p>}
+            {makers&&<Fixes fixes={issue.suggestedFixes} />}
           </Entry>
         ))}
       </SectionFold>}
@@ -116,39 +112,38 @@ export function ViabilityTab({settlement:s, narrativeNote, publicDossier = false
       {/* ── OTHER ISSUES ── */}
       {otherIssues.length>0&&<SectionFold head={`Issues (${otherIssues.length})`} id="viability-issues">
         {otherIssues.map((issue,i)=>(
-          <Entry key={i} name={issue.title} kind={kindOf(issue.category)}>
-            <p>{issueTextOf(issue, s)}</p>
-            <Fixes fixes={issue.suggestedFixes} />
+          <Entry key={i} name={issue.title}>
+            <p>{issue.description}</p>
+            {issue.impact&&<p className="lk-i"><span className="lk-entry__label">{labelWords('Impact')}</span> {issue.impact}</p>}
+            {makers&&<Fixes fixes={issue.suggestedFixes} />}
           </Entry>
         ))}
       </SectionFold>}
 
       {/* ── ACTIVE STRESS EFFECTS ── */}
-      {stressConsequences.length>0&&<SectionFold head={`Active Stress Effects (${stressConsequences.length})`} id="viability-stress">
+      {stressConsequences.length>0&&<SectionFold head={`Crisis effects (${stressConsequences.length})`} id="viability-stress">
         {stressConsequences.map((item,i)=>(
-          <Entry key={i} name={item.title}><p>{stressTextOf(item, s)}</p></Entry>
+          <Entry key={i} name={item.title}><p>{item.description}</p></Entry>
         ))}
       </SectionFold>}
 
       {/* ── BY-DESIGN CONTRADICTIONS (shut, after the open facts: X-16 rung 5) ── */}
-      {byDesignIssues.length>0&&<SectionFold head={`By-Design Contradictions (${byDesignIssues.length})`} open={false} id="viability-by-design">
+      {byDesignIssues.length>0&&<SectionFold head={`Unusual by choice (${byDesignIssues.length})`} open={false} id="viability-by-design">
         {byDesignIssues.map((v2,i)=>(
           <Entry key={i} name={v2.institution}>
             <p>{v2.reason}</p>
-            {v2.suggestedFixes?.[0] && <p className="lk-i lk-secondary">{v2.suggestedFixes[0]}</p>}
           </Entry>
         ))}
       </SectionFold>}
 
       {filteredWarnings.length>0&&<SectionFold head={`Warnings (${filteredWarnings.length})`} open={false} id="viability-warnings">
-        {filteredWarnings.map((w,i)=>{
-          const wobj = warningOf(w);
-          return <Entry key={i} name={wobj.title} kind={kindOf(wobj.category)}>
-            {wobj.description&&<p>{warningTextOf(wobj, s)}</p>}
+        {filteredWarnings.map((wobj,i)=>(
+          <Entry key={i} name={wobj.title}>
+            {wobj.description&&<p>{wobj.description}</p>}
             {wobj.impact&&<p className="lk-i"><span className="lk-entry__label">{labelWords('Impact')}</span> {wobj.impact}</p>}
-            <Fixes fixes={wobj.suggestedFixes} />
-          </Entry>;
-        })}
+            {makers&&<Fixes fixes={wobj.suggestedFixes} />}
+          </Entry>
+        ))}
       </SectionFold>}
 
       {/* ── THE STAFF PANEL (READER-R1 ruling 1): the generator's own checks, verbatim, for an elevated (developer /

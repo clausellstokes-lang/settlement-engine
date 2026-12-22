@@ -17,6 +17,7 @@ import { isViabilityItem, trimViabilitySummary } from '../../../domain/display/v
 import { byDesignItemsOf, criticalIssuesOf, stressEffectsOf, viabilityIssueText, staffValidationRows } from '../../../domain/display/validationOnPage.js';
 import { houseLabelsInTextShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 import { stressEffectsShown } from '../../../domain/display/impairedListShown.js';
+import { choiceShown, outlookItemShown } from '../../../domain/display/outlookShown.js';
 import { viabilityVerdictRead } from '../viabilityDeskRead.js';
 
 // ── 1 · the verdict's body (ViabilityTab :: vmViability, summaryClean) ──
@@ -39,15 +40,14 @@ export function summaryOf(s, v, publicDossier) {
  */
 export function outlookOf(s, v, showStaffChecks) {
   // A CRITICAL stress consequence is in the Critical Issues list; only the non-critical ones are listed apart.
-  const stressConsequences = stressEffectsShown(stressEffectsOf(v), s);
+  const stressConsequences = stressEffectsShown(stressEffectsOf(v), s).map((i) => outlookItemShown(i, stressTextOf(i, s)));
   // The generator's checks print only on the staff panel (READER-R1 ruling 1).
   const staffRows = showStaffChecks ? staffValidationRows(s) : [];
-  const byDesignIssues = byDesignItemsOf(v, s);
+  const byDesignIssues = byDesignItemsOf(v, s).map(choiceShown);
   // ONE COUNT, ONE HOME: the record's critical issues.
   const criticalIssues = [...criticalIssuesOf(v)].sort((a,b)=>(a.title||'').localeCompare(b.title||''));
   // Two critical stress rows can share one priority note; the note prints once, under the first (X-50).
   const firstNoteAt = new Map();
-  criticalIssues.forEach((issue, i) => { if (issue.priorityNote && !firstNoteAt.has(issue.priorityNote)) firstNoteAt.set(issue.priorityNote, i); });
   // The ONE shared adjudicator (isViabilityItem), so the tab and the PDF's viabilitySlice cannot drift (pdf-6).
   const filteredWarnings = (v.warnings||[]).filter(isViabilityItem);
   const otherIssues    = [...(v.issues||[]).filter(i =>
@@ -55,9 +55,14 @@ export function outlookOf(s, v, showStaffChecks) {
     i.type !== 'stress_consequence' &&
     isViabilityItem(i)
   )].sort((a,b)=>(a.title||'').localeCompare(b.title||''));
+  // Sheet 10, rows 1139 to 1153: every row is said through the one reader of the stored lines, after the sort.
+  const critical = criticalIssues.map((i) => outlookItemShown(i, issueTextOf(i, s)));
+  critical.forEach((issue, i) => { if (issue.priorityNote && !firstNoteAt.has(issue.priorityNote)) firstNoteAt.set(issue.priorityNote, i); });
+  const others = otherIssues.map((i) => outlookItemShown(i, issueTextOf(i, s)));
+  const warnings = filteredWarnings.map((w) => outlookItemShown(warningOf(w), warningOf(w).description ? warningTextOf(warningOf(w), s) : ''));
   // ONE VERDICT, BOTH SURFACES: the shared leaf owns the word, the tone and the glyph.
   const verdict = viabilityVerdict(v);
-  return { stressConsequences, staffRows, byDesignIssues, criticalIssues, firstNoteAt, filteredWarnings, otherIssues, verdict };
+  return { stressConsequences, staffRows, byDesignIssues, criticalIssues: critical, firstNoteAt, filteredWarnings: warnings, otherIssues: others, verdict };
 }
 
 // ── 3 · a row's printed words ──

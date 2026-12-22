@@ -149,7 +149,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
           <Text style={{ ...type.label, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
-            BY-DESIGN CONTRADICTIONS
+            UNUSUAL BY CHOICE
           </Text>
           {/* T2-16: the coaching intro is cut in print as on screen. */}
           {contradictions.map((c, i) => (
@@ -225,7 +225,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
           <Text style={{ ...type.label, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
-            ACTIVE STRESS EFFECTS
+            CRISIS EFFECTS
           </Text>
           <BulletList
             items={stressCons}
