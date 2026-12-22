@@ -1348,6 +1348,7 @@ export async function handleAdminActions(
             reversible: true,
           });
         }
+        if (report.saveError) return adminFail(report.saveError, 500);
 
         // The audit summaries are for the log, not the client — strip them.
         const { auditBefore: _b, auditAfter: _a, ...clientReport } = report;

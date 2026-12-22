@@ -720,7 +720,10 @@ export interface ResyncDeps {
 }
 
 export interface ResyncReport {
-  success: true;
+  /** True on a dryRun, and on a run whose rows were saved. */
+  success: boolean;
+  /** Why the run's rows were not saved; null where they were, and on a dryRun. */
+  saveError: string | null;
   dryRun: boolean;
   updatedAt: string;
   priceChanges: MergeResult["priceChanges"];
@@ -736,7 +739,7 @@ export interface ResyncReport {
    * apply path and on a cron run with applyCreditCosts=true; false when the caller
    * suppressed the credit-cost write (cron applyCreditCosts=false) — in that case
    * creditChanges above are recommendations only, nothing was charged differently.
-   * Also false on a dryRun (nothing is written at all).
+   * Also false on a dryRun (nothing is written at all) and where the save failed.
    */
   creditChangesApplied: boolean;
   /** Compact before/after summaries for the audit row (counts + changed entries). */
@@ -869,7 +872,7 @@ export async function runPricingResync(deps: ResyncDeps): Promise<ResyncReport> 
   // + estRun but omit ai_credit_costs from the upsert, so the charge never moves on
   // its own — the calibration below is reported as a recommendation, not applied.
   const applyCreditCosts = deps.applyCreditCosts !== false;
-  const creditChangesApplied = !deps.dryRun && applyCreditCosts;
+  let saveError: string | null = null;
   if (!deps.dryRun) {
     const rows: Array<Record<string, unknown>> = [
       { key: "ai_price_book", value: merge.book, updated_by: deps.actorUserId },
@@ -882,11 +885,15 @@ export async function runPricingResync(deps: ResyncDeps): Promise<ResyncReport> 
         rows,
         { onConflict: "key" },
       );
-      if (upsertErr) warnings.push(`config upsert failed: ${upsertErr.message}`);
+      if (upsertErr) saveError = `config upsert failed: ${upsertErr.message}`;
     } catch (e) {
-      warnings.push(`config upsert threw: ${e instanceof Error ? e.message : String(e)}`);
+      saveError = `config upsert threw: ${e instanceof Error ? e.message : String(e)}`;
     }
+    if (saveError) warnings.push(saveError);
   }
+  // The rows are saved in one statement: all of them, or none.
+  const saved = !deps.dryRun && saveError === null;
+  const creditChangesApplied = saved && applyCreditCosts;
 
   // ── 8. Assemble the report + the COMPACT audit before/after. ──
   const auditBefore = {
@@ -910,6 +917,7 @@ export async function runPricingResync(deps: ResyncDeps): Promise<ResyncReport> 
   const auditAfter = {
     priceBook: {
       updatedAt: now,
+      applied: saved,
       priceChangeCount: merge.priceChanges.length,
       changed: Object.fromEntries(
         merge.priceChanges.map((c) => [`${c.profile}.${c.field}`, c.new]),
@@ -931,7 +939,8 @@ export async function runPricingResync(deps: ResyncDeps): Promise<ResyncReport> 
   };
 
   return {
-    success: true,
+    success: saveError === null,
+    saveError,
     dryRun: deps.dryRun,
     updatedAt: now,
     priceChanges: merge.priceChanges,
