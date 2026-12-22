@@ -1034,7 +1034,8 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   const stabilitySlots = { settlement: town, faction: governing };
   // the verb and the pronoun after a power's name take its number ("the Elders keep it only because the office is still their own"):
   // the lines were written when the slot held one government's name
-  const numbered = (/** @type {Parameters<typeof headed>[0]} */ line) => headed(withBornPowerLine(line, [power.governingName, readings.contenders?.challengers?.[0]?.name], POWER_NUMBER_SEAMS));
+  /** @template {{text?: unknown}|null} L @param {L} line @returns {L} */
+  const numbered = (line) => headed(withBornPowerLine(line, [power.governingName, readings.contenders?.challengers?.[0]?.name], POWER_NUMBER_SEAMS));
 
   // ⭐ ROUTED THROUGH THE COMPOSER (SEAM car 3e), all six block helpers below. The spine key
   // is this desk's own key function and every bag is unchanged; the candidates leaf offers
