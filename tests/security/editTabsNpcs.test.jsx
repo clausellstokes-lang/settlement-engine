@@ -112,7 +112,7 @@ describe('G-T2: in Edit mode every person carries its eye, its quill where it ha
     for (const el of container.querySelectorAll('[data-edit-kit-part^="card:"]')) expect(el.closest('.lk-entry__lead')).not.toBeNull();
   });
   it('the kind: a person is a card of the veil\'s `npc`, found in the town\'s roster alone; its one field the constraint', () => {
-    expect(PART_KINDS.person).toEqual({ card: 'npc', lists: [['npcs']], heading: 'Key NPCs',
+    expect(PART_KINDS.person).toEqual({ card: 'npc', lists: [['npcs']], heading: 'NPCs',
       fields: [['activeConstraint', 'Constraint']] });
     expect(cardPartAddress('npc', town.npcs[3])).toBe('card:npc:npc.dunn_hollow');
     expect(partFields(town, ADDRESSES[0]).map((f) => f.field.join('.'))).toEqual(['activeConstraint']);
