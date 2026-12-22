@@ -304,14 +304,9 @@ export default function ConstructionPanel({ initialPrompt = '', initialScope }) 
           )}
 
           {canRevise && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-              <Button variant="ai" size="sm" busy={loading} disabled={loading} onClick={revise}>
-                Revise (delta-only)
-              </Button>
-              <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
-                Pass {round + 1} of {MAX_REVISE_ROUNDS}: sends only the {deviations.length} deviation{deviations.length === 1 ? '' : 's'} + the current config, no re-grounding.
-              </span>
-            </div>
+            <Button variant="ai" size="sm" busy={loading} disabled={loading} onClick={revise}>
+              Revise · {cost} {cost === 1 ? 'credit' : 'credits'}
+            </Button>
           )}
           {!canRevise && deviations.length > 0 && (
             <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>Revise budget spent. Commit as-is or refine your prompt.</span>

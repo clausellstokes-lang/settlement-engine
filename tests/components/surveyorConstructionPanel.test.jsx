@@ -30,6 +30,7 @@ vi.mock('../../src/domain/state/deriveSystemState.js', () => ({
 vi.mock('../../src/lib/saves.js', () => ({ saves: { save: (...a) => saveRef.fn(...a) } }));
 
 import ConstructionPanel from '../../src/components/surveyor/ConstructionPanel.jsx';
+import { getSurveyorAiCost } from '../../src/config/pricing.js';
 
 // raw config with one good key + one bogus key (dropped at the wall); constraints that will
 // deviate from the controlled state (resilience target high but actual low; volatility target
@@ -87,7 +88,7 @@ describe('ConstructionPanel', () => {
     await waitFor(() => screen.getByTestId('construct-config'));
     fireEvent.click(screen.getByRole('button', { name: /^forge and compare$/i }));
     await waitFor(() => screen.getByTestId('construct-deviations'));
-    fireEvent.click(screen.getByRole('button', { name: /revise \(delta-only\)/i }));
+    fireEvent.click(screen.getByRole('button', { name: `Revise · ${getSurveyorAiCost('constructSettlement')} credits` }));
     await waitFor(() => expect(reviseRef.fn).toHaveBeenCalled());
     const arg = reviseRef.fn.mock.calls[0][0];
     expect(arg.payload._noSlices).toBe(true);
