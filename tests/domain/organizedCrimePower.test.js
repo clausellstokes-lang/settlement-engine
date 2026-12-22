@@ -13,6 +13,8 @@ import { criminalStructureKeyOf } from '../../src/domain/facts/criminalStructure
 import { kindFromName } from '../../src/domain/facts/powerKind.js';
 import { criminalPowersOf } from '../../src/domain/people/allegiance.js';
 import { applyGuildToSettlement, isGuildRow } from '../../src/domain/worldPulse/thievesGuild.js';
+import { chainPrintName } from '../../src/domain/display/chainPrintName.js';
+import { SUPPLY_CHAIN_NEEDS } from '../../src/data/supplyChainData.js';
 import { inferFactionCategory } from '../../src/generators/power/factionCategories.js';
 
 const OLD = "Thieves' Guild";
@@ -75,4 +77,11 @@ describe('a thieves\' guild is a house', () => {
     expect(said(town(OLD))).toBe(LINE);
     expect(crimeHasThievesGuild(crimeSignalOf({ seats: [row(NEW)], estate: [] }), NEW)).toBe(false);
   });
+});
+
+test('the supply chain keeps the label it was stored with, and the page prints the power\'s spelling', () => {
+  const chain = /** @type {any} */ (Object.values(SUPPLY_CHAIN_NEEDS).flatMap((/** @type {any} */ need) => need.chains || []).find((/** @type {any} */ c) => c.id === 'guild_crime'));
+  expect(chain.label).toBe('Organised Crime');
+  expect(chainPrintName(chain, town(NEW)).label).toBe(NEW);
+  expect(chainPrintName({ label: 'Gaming' }, town(NEW)).label).toBe('Gaming');
 });

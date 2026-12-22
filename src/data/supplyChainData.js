@@ -1443,7 +1443,7 @@ export const SUPPLY_CHAIN_NEEDS = {
       },
       {
         id: 'guild_crime',
-        label: 'Organized Crime',
+        label: 'Organised Crime',
         resource: null,
         rawInputs: [],
         // The powerful guild first generates at city, one tier above this town

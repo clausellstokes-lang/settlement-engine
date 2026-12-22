@@ -17,6 +17,7 @@ import { inferFactionCategory } from './factionCategories.js';
 import { drawCouncilOfAKind } from './rulerKin.js'; // COHERENCE-POWERS 2B
 import { officeRowOf, seatTheRoster } from './seatedRoster.js'; // the grid's law (seat law 3): one power in the seat
 import { provisionalDefenseLabelOf } from './provisionalDefense.js';
+import { rollsRegisterVii } from '../../domain/density/densityLaw.js';
 import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
 import { applyStressEventFactions } from './stressFactions.js';
 import { annotateFactionStanding } from './factionStanding.js';
@@ -686,7 +687,7 @@ export const generatePowerStructure = (
     tier, resolveFortuneLawVersion(config), // FORTUNE-1 U3 (FS2): standing read against the size under the law the world was born under (one line: F31's ceiling)
   );
   applyStressEventFactions(factions, hasStress, governingFaction, hasNobleInst, config, institutions, stressEntries || []);
-  const seated = grid ? seatTheRoster(factions, { tier, seat, institutions: nativeInstitutions, governmentHouse: govBody !== null, legitimacy: publicLegitimacy.govMultiplier, crisis: stressTypes, magic: generationWorldLaw.magicFunctions() ? priorities.magic : 0 }) : null;
+  const seated = grid ? seatTheRoster(factions, { tier, seat, settled: rollsRegisterVii(config), institutions: nativeInstitutions, governmentHouse: govBody !== null, legitimacy: publicLegitimacy.govMultiplier, crisis: stressTypes, magic: generationWorldLaw.magicFunctions() ? priorities.magic : 0 }) : null;
   if (seated) projection.told?.(seated);
   if (!grid) for (const f of factions) if (f.isGoverning) f.desc = occupiedSeatLine(f.faction, () => birthFactsOf({ institutions: nativeInstitutions, config: { ...config, stressTypes }, tier })) || f.desc; // TAIL-POWERS-2 P4: under an occupation the seat's line is its twin
   const standingForce = forceWordsOf(defenseFactsOf({ institutions: nativeInstitutions })); normalizeAndAnnotateFactions(factions, standingForce, { annotate: false }); // F1: the standing lines name the force that stands; SW-B1 (P51): annotated below, after the last power write
@@ -704,7 +705,7 @@ export const generatePowerStructure = (
     priorities,
     tier,
     governingFaction,
-    seat: grid ? { name: seat?.name ?? null, way: seat?.way ?? null } : null,
+    seat: grid ? { name: seat?.name ?? null, way: seat?.way ?? null, schism: stressEntries?.find((e) => e.type === 'religious_conversion')?.schism } : null,
     hasNobleInstitution: hasNobleInst,
     stressTypes,
     stressEntries: stressEntries || [],

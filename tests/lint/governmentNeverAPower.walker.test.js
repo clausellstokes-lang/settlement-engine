@@ -131,7 +131,7 @@ const LISTS = {
   'the Power page\'s strata': (s) => { const { powers, roster } = derivePowerStrata(s, { audience: 'owner' }); return [...powers, ...roster].map((each) => each.name); },
   'the list of the renaming page and the sliders': (s) => listedPowersOf(s).map((each) => (typeof each === 'string' ? each : nameOf(each) || nameOf(each?.faction))),
   'the links': (s) => buildDossierEntityIndex(s).factions.map((each) => each.label),
-  'the search': (s) => enumerateDossierObjects(s, { owner: true }).objects.filter((each) => /^(?:faction|power)$/.test(each.type)).flatMap((each) => each.names),
+  'the search': (s) => enumerateDossierObjects(s, { owner: true }).objects.filter((each) => /^(?:faction|power)$/.test(each.type)).map((each) => String(each.names[0])), // the name printed; the seat's entry is found by its government's name too
   'the profiles': (s) => deriveAllFactionProfiles(s).map((each) => each.name),
   'the web and the quarrels': (s) => [...(s.powerStructure.factionRelationships || []).flatMap((tie) => tie.pair), ...(s.conflicts || []).flatMap((each) => each.parties || [])],
   'the print': (s) => (buildViewModel({ settlement: s, phase: 'draft' }).power?.factions || []).map(nameOf),

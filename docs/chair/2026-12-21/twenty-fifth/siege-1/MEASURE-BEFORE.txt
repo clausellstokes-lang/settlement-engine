@@ -1,0 +1,21 @@
+places 240; read 240; failed 0
+| size | places | opening p/s | take p/s | agents p/s |
+|---|---|---|---|---|
+| thorp | 40 | 7 / 9 | 0 / 0 | 0 / 0 |
+| hamlet | 40 | 7 / 11 | 0 / 0 | 0 / 0 |
+| village | 40 | 7 / 15 | 0 / 0 | 0 / 0 |
+| town | 40 | 8 / 22 | 8 / 0 | 1 / 1 |
+| city | 40 | 12 / 32 | 12 / 32 | 3 / 5 |
+| metropolis | 40 | 20 / 40 | 20 / 40 | 5 / 8 |
+FAILS (1) the take falls: 7 of 240  siege1-town-30(20>0) siege1-town-39(25>0) siege1-city-20(8>0) siege1-town-10(20>0) siege1-town-16(8>0) siege1-town-37(12>0) siege1-town-11(25>0)
+FAILS (1) the take does not grow though the opening does: 7 of 112  siege1-town-30(20>0) siege1-town-39(25>0) siege1-city-20(8>0) siege1-town-10(20>0) siege1-town-16(8>0) siege1-town-37(12>0) siege1-town-11(25>0)
+FAILS (2) a smuggling house earns nothing under a siege: 6 of 71  siege1-town-30(Smuggling operation) siege1-city-20(Smuggling network) siege1-town-10(Smuggling operation) siege1-town-16(Smuggling operation) siege1-town-37(Smuggling operation) siege1-town-11(Smuggling operation)
+FAILS (2) the smuggling houses earn less than in peace: 6 of 71  siege1-town-30(10.0>0.0) siege1-city-20(8.0>0.0) siege1-town-10(10.0>0.0) siege1-town-16(8.0>0.0) siege1-town-37(12.0>0.0) siege1-town-11(25.0>0.0)
+FAILS (2) smugglers of peace not on the roster: 3 of 74  siege1-city-23(Smuggling network) siege1-town-19(Smuggling operation) siege1-city-19(Smuggling network)
+holds (3) a smuggling chain stopped: 0 of 240
+holds (4) the criminal power leaves: 0 of 110
+FAILS (4) its share falls: 6 of 103  siege1-town-30(10>0) siege1-town-39(14>0) siege1-city-20(4>0) siege1-town-10(12>0) siege1-town-37(8>0) siege1-town-11(13>0)
+FAILS (5) the rung falls: 2 of 240  siege1-town-39(adversarial>none) siege1-town-10(equilibrium>none)
+FAILS (6) the people in their pay fall: 2 of 240  siege1-town-39(1>0) siege1-city-23(2>1)
+FAILS (cut off) a smuggling house earns nothing: 6 of 76  siege1-town-36(isolated) siege1-city-5(isolated) siege1-city-32(isolated) siege1-town-25(isolated) siege1-hamlet-13(isolated) siege1-city-13(isolated)
+peace, all records: d56e3269de86902c

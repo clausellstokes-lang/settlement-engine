@@ -73,12 +73,14 @@ export function cardPowerParts(card, powerOrder = []) {
  * keeper of an empty seat its caretaker's form (COHERENCE-POWERS-3, F7: "Acting Reeve, first of Elected Reeve").
  * @param {unknown} card @param {string[]} [powerOrder] @param {string | null} [governing] the governing power's name
  * @param {boolean} [keeper] the card keeps the governing power's seat while it stands empty (seatKeeper.js :: seatKeeperOf)
+ * @param {{ title?: string | null, keeperForm?: string } | null} [seated] what the record's seat gives this card (GOVERNMENT ONE 7: seat/seatOffice.js
+ *   :: seatTitleOnCard, seatKeeper.js :: seatedKeeperForm); a title that the card does not hold is printed from here and is never on it
  * @returns {string}
  */
-export function cardPowerLine(card, powerOrder = [], governing = null, keeper = false) {
+export function cardPowerLine(card, powerOrder = [], governing = null, keeper = false, seated = null) {
   const held = officeAsHeld(card, cardOfficeOf(card)); // CULTURE-TRUE 127 (127-33): the office as its holder holds it (print)
   // COHERENCE-POWERS-3 (F7): the keeper of an empty seat holds its office in the caretaker's form
-  const office = held && keeper ? caretakerFormOf(held, governing) : held;
+  const office = (keeper ? seated?.keeperForm : seated?.title) || (held && keeper ? caretakerFormOf(held, governing) : held);
   const parts = cardPowerParts(card, powerOrder);
   const seat = office && governing ? parts.find((p) => p.power === governing && p.rank === 1) : null;
   // the office leads the line: the seat, then the card's other standings in their order

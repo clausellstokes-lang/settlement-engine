@@ -1699,6 +1699,9 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
       "riskLabel: Holding": [
         {
           "angle": "ledger",
+          "marks": [
+            "no seat outranked"
+          ],
           "text": "{faction} outweighs everyone at {settlement} who wants its place, and the whole town knows who they are. {faction} holds on, but has to watch them.",
           "slots": [
             "faction",
@@ -1730,6 +1733,9 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
+          "marks": [
+            "no seat outranked"
+          ],
           "text": "A visitor at {settlement} hears more than one name spoken about the hall, and the one with the most weight behind it is {faction}.",
           "slots": [
             "settlement",
@@ -1748,6 +1754,9 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "threshold",
+          "marks": [
+            "no seat outranked"
+          ],
           "text": "Should a rival at {settlement} come to outweigh {faction}, the hall would be contested; none does.",
           "slots": [
             "settlement",

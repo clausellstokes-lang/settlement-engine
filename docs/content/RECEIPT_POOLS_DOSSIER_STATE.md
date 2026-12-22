@@ -2407,12 +2407,12 @@ did not die.
 6. `[ledger · succession settled · unrest]` In a season of fighting, having no rival at {settlement} is small comfort to the {seat}: what threatens it now is the fighting itself.
 
 **`riskLabel: Holding`** {colour}
-1. `[ledger]` {faction} outweighs everyone at {settlement} who wants its place, and the whole town knows who they are. {faction} holds on, but has to watch them.
+1. `[ledger · no seat outranked]` {faction} outweighs everyone at {settlement} who wants its place, and the whole town knows who they are. {faction} holds on, but has to watch them.
 2. `[street]` {settlement} has people who would take the hall if they could. For now they cannot, and everyone involved knows it.
 3. `[unfolding · no crisis: occupied · no seat outranked]` The {seat} at {settlement} holds because no rival yet outweighs {faction}, and the weighing is done again every season.
-4. `[visitor]` A visitor at {settlement} hears more than one name spoken about the hall, and the one with the most weight behind it is {faction}.
+4. `[visitor · no seat outranked]` A visitor at {settlement} hears more than one name spoken about the hall, and the one with the most weight behind it is {faction}.
 5. `[counterforce]` Nobody at {settlement} has moved against {faction}, because nobody who wants the hall is heavy enough to take it.
-6. `[threshold]` Should a rival at {settlement} come to outweigh {faction}, the hall would be contested; none does.
+6. `[threshold · no seat outranked]` Should a rival at {settlement} come to outweigh {faction}, the hall would be contested; none does.
 
 **`riskLabel: Contested`** {colour}
 1. `[ledger]` {counterpart} could now take the hall from {faction} at {settlement}; {faction} keeps it only because the office is still its own.

@@ -26,7 +26,7 @@ describe('who holds the seat', () => {
     ['old_order_over', {}, 'The Merchants rule because the town is used to it.'],
     ['strongest', { others: [['Religion', 40]] }, 'The Merchants rule because no other power here is stronger.'],
     ['good_name', {}, 'The Merchants rule because the town still trusts them.'],
-    ['alone', { others: [], name: 'Elders', kind: 'government', tier: 'thorp' }, 'The Elders rule because no other power stands here.'],
+    ['alone', { others: [], name: 'Elders', kind: 'government', tier: 'thorp' }, 'The Elders rule because no other power here could take the seat.'],
   ]) {
     expect(whyLineOf(place({ ...over, way: 'steward', why: { seat } }))).toMatch(new RegExp(`^${said.replace(/[.]/g, '\\.')} A steward rules here for `));
   } });
@@ -78,7 +78,10 @@ describe('a reason the record denies is not said', () => {
     expect(whyLineOf(place({ way: 'crown', power: 60, others: [['Religion', 20]], why: far }))).toContain('because there is no one they must share it with');
     expect(whyLineOf(place({ way: 'crown', power: 40, others: [['Religion', 30]], why: far }))).toMatch(/One family keeps the seat\.$/);
   });
-  test('no other power stands here, only where none does', () => {
+  test('no other power here could take the seat: only where none is listed, and true beside a bloc, which is no power', () => {
+    const elders = place({ tier: 'thorp', name: 'Elders', kind: 'government', power: 30, others: [], why: { seat: 'alone' } });
+    elders.powerStructure.factions.push({ faction: 'The Independent Bloc', power: 70, of: 'government', movement: true });
+    expect(whyLineOf(elders)).toMatch(/^The Elders rule because no other power here could take the seat\./);
     expect(whyLineOf(place({ why: { seat: 'alone' } }))).toMatch(/^The Merchants rule because no other power here is as strong\./);
     expect(whyLineOf(place({ others: [['Religion', 46]], why: { seat: 'alone' } }))).toBe('They rule as a council, as merchants like it.');
   });

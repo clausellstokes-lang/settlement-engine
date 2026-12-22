@@ -52,7 +52,7 @@ export function seatedAs(town, { power = plainHolderOf(town.tier), kind, way = '
   return withKeysOf({ ...town, powerStructure: laid }, nameOf(council), power);
 }
 
-/** A town as it stands, a government of the grid laid on it by the one leaf, its people as they are: for the tests of what prints it. */
+/** A town forged under the standing law with a government laid on it, for the tests of what prints it. */
 /** @param {any} town @param {{ power: string, kind: string, way: string, sex?: string|null, why?: any, crisis?: any, officePart?: number }} seat @returns {any} */
 export function seatedTown(town, { power, kind, way, sex = null, why = null, crisis = null, officePart = 0.4 }) {
   const tier = town.tier;
@@ -63,5 +63,9 @@ export function seatedTown(town, { power, kind, way, sex = null, why = null, cri
     ...governmentOfBox(box, { sex }), verdicts, from: 'born', power, kind, sex, officePart, crisis, standing: null,
     folk: { ...governmentOfBox(folkBoxFor({ tier, way })), verdicts }, why, vacant: false, captureState: null,
   };
-  return { ...town, powerStructure: layGovernment(town.powerStructure, seat) };
+  // the old council's row goes: at a birth no government is a row, and the leaf takes one off at a fold alone
+  const council = town.powerStructure.factions.find((/** @type {any} */ row) => row.isGoverning && nameOf(row) !== power);
+  const stands = town.powerStructure.factions.some((/** @type {any} */ row) => nameOf(row) === power);
+  const factions = town.powerStructure.factions.flatMap((/** @type {any} */ row) => (row !== council ? [row] : stands ? [] : [{ ...row, faction: power, isGoverning: false }]));
+  return { ...town, powerStructure: layGovernment({ ...town.powerStructure, factions, governingName: null }, seat) };
 }
