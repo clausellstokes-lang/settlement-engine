@@ -22,7 +22,7 @@ import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES, reasonSentence, sizeNot
 import { TOWN_PAGE_WORDS as W, partPage, exportLine, importLine, leftPlace, refusalLine, alreadyHasLine, powerGoneLine, powerLine, newPersonLine } from '../../copy/townPages.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { printedGroupingOf } from '../../data/categoryVocabulary.js';
-import { goodListed } from '../../domain/townEdit/goodsListed.js';
+import { goodListed, heldGoods } from '../../domain/townEdit/goodsListed.js';
 import { institutionSizes } from '../../domain/townEdit/institutionSizes.js';
 import { reconcileTradeLists } from '../../domain/region/goodsCatalog.js';
 import '../../styles/editKit.css';
@@ -273,11 +273,11 @@ function AddingPage({ kind, saveId, onClose }) {
   const goods = useMemo(() => {
     if (!base || custom || kind !== 'trade') return null;
     // THE LISTS (rows 408, 414 and 422): what can be carried, each good once
-    const held = (key) => (Array.isArray(base.economicState?.[key]) ? base.economicState[key] : []);
-    const imports = importChoices().filter((label) => goodListed(label, 'import', held('primaryImports')))
+    const held = heldGoods(base);
+    const imports = importChoices().filter((label) => goodListed(label, 'import', held.imports))
       .map((label) => ({ label, fit: importFit(base, label) })).filter((r) => !r.fit.reasons.some((x) => x.code === 'already-held'));
     const exports = goodChoices(base).groups
-      .map((g) => ({ ...g, rows: g.rows.filter((r) => goodListed(r.label, 'export', held('primaryExports'))) })).filter((g) => g.rows.length);
+      .map((g) => ({ ...g, rows: g.rows.filter((r) => goodListed(r.label, 'export', held.exports)) })).filter((g) => g.rows.length);
     return { exports, imports };
   }, [base, custom, kind]);
   const heading = kind === 'crisis' ? W.addCrisis : kind === 'trade' ? W.addTrade : W.addInstitution;
@@ -294,7 +294,7 @@ function AddingPage({ kind, saveId, onClose }) {
     if (!base || (kind !== 'institution' && kind !== 'trade')) return null;
     const names = kind === 'institution'
       ? (Array.isArray(base.institutions) ? base.institutions : []).map((i) => instName(i?.name, base))
-      : [...(base.economicState?.primaryExports || []), ...(base.economicState?.primaryImports || [])].map((g) => String(goodNamePrinted(g)));
+      : [...heldGoods(base).exports, ...heldGoods(base).imports].map((g) => String(goodNamePrinted(g)));
     return heldNamed(query, names);
   }, [base, kind, query]);
   const searchField = kind === 'institution' || kind === 'trade' ? (
@@ -399,7 +399,7 @@ function AddingPage({ kind, saveId, onClose }) {
               {searchField}
               {[['export', W.exports, 'tp-exports'], ['import', W.imports, 'tp-imports']].map(([side, words, id]) => {
                 const ctx = { townName: town, townSize: String(base?.tier || ''), population: typeof base?.population === 'number' ? base.population : null };
-                const rowOf = (row) => <GoodRow key={row.label} row={row} side={/** @type {'export' | 'import'} */ (side)} town={town} ctx={ctx} imports={base?.economicState?.primaryImports || []} picked={picked} working={working} onTake={take} />;
+                const rowOf = (row) => <GoodRow key={row.label} row={row} side={/** @type {'export' | 'import'} */ (side)} town={town} ctx={ctx} imports={heldGoods(base).imports} picked={picked} working={working} onTake={take} />;
                 const found = foundGoods ? foundGoods[side === 'export' ? 'exports' : 'imports'] : null;
                 if (found && !found.length) return null;
                 return (

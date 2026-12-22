@@ -18,7 +18,7 @@
  * @enforced-by tests/domain/display/houseNameCallers.scan.test.js
  */
 import { houseNameShownIn } from './churchLinesElsewhere.js';
-import { institutionDisplayName, institutionHouseLabel, houseLabelsInText } from './institutionDisplayName.js';
+import { institutionDisplayName, institutionHouseLabel, houseLabelsInText, HOUSE_LABEL_WORDS } from './institutionDisplayName.js';
 
 export { institutionDisplayName, institutionHouseLabel, houseLabelsInText };
 
@@ -41,7 +41,10 @@ export function institutionHouseLabelShownIn(instOrName, record) {
  */
 export function institutionDisplayNameShownIn(instOrName, record) {
   const shown = houseNameShownIn(instOrName, record);
-  return shown !== institutionHouseLabel(instOrName) ? shown : institutionDisplayName(instOrName);
+  if (shown !== institutionHouseLabel(instOrName)) return shown;
+  const display = institutionDisplayName(instOrName);
+  // a name with no bracket takes the house's new words here too, so one house has one name (rows 388 to 393)
+  return Object.hasOwn(HOUSE_LABEL_WORDS, display) ? HOUSE_LABEL_WORDS[display] : display;
 }
 
 /**

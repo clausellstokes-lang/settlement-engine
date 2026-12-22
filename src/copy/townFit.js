@@ -125,7 +125,8 @@ export function reasonSentence(reason, ctx) {
     case 'deposit-withholds': return 'Needs a deposit the land lacks.';
     case 'planar-needs-circle': return 'Needs a teleportation circle.';
     case 'absorbed-by': {
-      const larger = reason.larger.map((n) => inst(n, ctx.record)).filter((n) => n !== name);
+      // only ANOTHER record that prints this one's name is left unnamed (row 399)
+      const larger = reason.larger.filter((n) => n === ctx.institution || inst(n, ctx.record) !== name).map((n) => inst(n, ctx.record));
       return larger.length ? `${ctx.townName} already has its larger form, ${joinWords(larger)}.` : `${ctx.townName} already has its larger form.`;
     }
     case 'not-in-catalogue': return `${name} is not in the Compendium.`;
@@ -147,7 +148,7 @@ export function sizeNote(steps) {
  * @param {string} [own] the institution these stand under: a smaller form that prints its name is "the smaller one" (row 399) @returns {string | null} */
 export function takesInSentence(names, record, own) {
   const under = own ? inst(own, record) : '';
-  return names.length ? `Takes in ${joinWords(names.map((n) => (inst(n, record) === under ? 'the smaller one' : inst(n, record))))}.` : null;
+  return names.length ? `Takes in ${joinWords(names.map((n) => (n !== own && inst(n, record) === under ? 'the smaller one' : inst(n, record))))}.` : null;
 }
 
 /** THE PRESS beside the warning (the pages' builder's; named here so the words agree). */

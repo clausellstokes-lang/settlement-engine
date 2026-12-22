@@ -130,8 +130,14 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   'Dream Parlor':               'Dream Parlour',
   'Gray market goods':          'Grey market goods',
   'Apprenticeship programs':    'Apprenticeship programmes',
-  // the second pass's row 376: the rest of the services' names the adding page and the Compendium printed American
-  'Labor hire':                 'Labour hire',
+});
+
+/**
+ * THE SERVICES' BRITISH SPELLINGS (the second pass's row 376), beside the institutions' relabels above: a service's name is
+ * printed through the same seam. Two of them print the very word another service is stored under ("Labour hire",
+ * "Heavy labour"), which the row orders. @type {Readonly<Record<string, string>>}
+ */
+export const SERVICE_SPELLINGS = Object.freeze({
   'Laborer hire':               'Labourer hire',
   'Labor placement':            'Labour placement',
   'Heavy labor':                'Heavy labour',
@@ -149,7 +155,7 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
 
 /** Case-insensitive index, mirroring `identityForInstitution`'s tolerance. */
 const DISPLAY_BY_LOWER = new Map(
-  Object.entries(INSTITUTION_DISPLAY_NAMES).map(([key, label]) => [key.toLowerCase(), label]),
+  Object.entries({ ...INSTITUTION_DISPLAY_NAMES, ...SERVICE_SPELLINGS }).map(([key, label]) => [key.toLowerCase(), label]),
 );
 
 /**
@@ -295,7 +301,8 @@ export function houseLabelsInText(text, houses) {
     }
   }
   for (const [spelled, label] of [...swaps].sort((a, b) => b[0].length - a[0].length)) {
-    if (out.includes(spelled)) out = out.split(spelled).join(label);
+    // standing whole, so a longer word that only contains a name is not that house
+    if (out.includes(spelled)) out = out.replace(new RegExp(`(?<![\\p{L}\\p{N}])${spelled.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'gu'), () => label);
   }
   return out;
 }

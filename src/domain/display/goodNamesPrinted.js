@@ -27,7 +27,12 @@ export const GOOD_NAMES_PRINTED = Object.freeze({
   'Sulfur and alum': 'Sulphur and alum',
   'Sulfur and brimstone': 'Sulphur and brimstone',
   'woolen cloth': 'woollen cloth',
-  // an export is not called an import, and one good has one word (the second pass's rows 415 and 422)
+});
+
+/** A good printed under another word, not another spelling (the second pass's rows 415 and 422): an export is not called an
+ * import, and one good has one word. */
+/** @type {Readonly<Record<string, string>>} */
+export const GOOD_NAMES_REWORDED = Object.freeze({
   'Exotic imports': 'Exotic goods',
   'Milled lumber': 'Milled timber',
 });
@@ -39,4 +44,5 @@ export const GOOD_NAMES_PRINTED = Object.freeze({
  * @returns {T | string}
  */
 export const goodNamePrinted = (name) =>
-  typeof name === 'string' && Object.hasOwn(GOOD_NAMES_PRINTED, name) ? GOOD_NAMES_PRINTED[name] : name;
+  typeof name !== 'string' ? name : Object.hasOwn(GOOD_NAMES_PRINTED, name) ? GOOD_NAMES_PRINTED[name]
+    : Object.hasOwn(GOOD_NAMES_REWORDED, name) ? GOOD_NAMES_REWORDED[name] : name;
