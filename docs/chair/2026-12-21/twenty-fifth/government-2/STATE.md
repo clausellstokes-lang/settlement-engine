@@ -63,10 +63,15 @@ Lane `lane/government-2-2026-12-22`, base cb1d721e76. The making of a government
   register), by the chair's word that the one full run sorts them.
 
 ## NOT BUILT
+- Three files the plan names have no file of their own: `seatHeldThroughReplays` and `occupiersOneGovernment` are cases of
+  `seatDecidedAfterTheLastEconomy.test.js`, `crimeWearsTheFolksNames` of `governmentGrid.test.js`. `property/governmentMeasure` is the rig
+  itself, which ends in 1 on a fault; it is no test of the suite.
 - `GENERATOR_VERSION` is not raised with TWO 2: no birth moves while the dial is at 2, and the stamp is in every birth's bytes.
   It rises with the dial (TWO 12).
 
 ## FOR STRIKING
+- The reason `alone`, by the chair's word (GOVERNMENT 6's file, changed here for the one lane to take). Old: "The Elders rule because no other power
+  stands here." New: "The Elders rule because no other power here could take the seat." Its pin moved with it.
 - What the power in the seat is, on its own card, new for a place born under law 3 (`HOLDER_LINES`, `power/seatedRoster.js`):
   Nobility "Hereditary landowners; the land, the rents and the last word are all theirs."; Military "Those who bear arms for the
   place also decide for it; what its defence needs comes first."; Mages "Magic is what everyone here needs and few can do; those
@@ -96,6 +101,8 @@ Lane `lane/government-2-2026-12-22`, base cb1d721e76. The making of a government
 - The Elders or Officials hold it, defaults without a crisis: thorp 100, hamlet 85, village 82, town 52, city 32, metropolis 43 of a hundred.
 - Why: alone 36.4, strongest 29.0, old_order_over 11.1, bad_name 9.7, good_name 5.7, old_order 4.0, occupied 3.9, none_stronger 0.2.
 - Six Wizard crowns, all at magic 81 or higher. A house gave way in 27.9 of a hundred. No power alone beside a listed one.
+- R-16 in an aimed pool (magic 81 to 100, the other sliders low; 748 villages, 747 towns): a Wizard Lady is born in a village at magic 97 and in a
+  town at magic 98; the Mages hold 19 of the 114 towns and 1 of the 7 villages where they stand on the list, in all five ways of a town.
 - Boxes no place reached, by size (51; the 5,760 on `lane/governments-2026-12-22` say the last word):
   nobility city assembly: Nobles' Assembly
   merchants hamlet office: Merchant Warden
@@ -153,4 +160,4 @@ Lane `lane/government-2-2026-12-22`, base cb1d721e76. The making of a government
 1. The 5,760 places, once, on `lane/governments-2026-12-22` when it stands (the chair's word), with the check that every government turns up:
    `for p in 0 1 2 3; node scripts/audit/government-measure.mjs --part $p --of 4 --places 5760 --out F$p &`, then `--read F0 F1 F2 F3`.
    A box still unreached there is listed here.
-2. TWO 12, the dial to 3, is the owner's. 3. A `BLOC` beside a ruler who rules `alone`: asked of the chair, blocks nothing.
+2. TWO 12, the dial to 3, is the owner's.

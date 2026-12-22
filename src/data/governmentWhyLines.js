@@ -15,7 +15,7 @@
 
 /** Who holds the seat, by the key the contest stores. @type {Readonly<Record<string, string>>} */
 export const SEAT_WHY_LINES = Object.freeze({
-  alone: '{power} {rules} because no other power stands here.',
+  alone: '{power} {rules} because no other power here could take the seat.',
   strongest: '{power} {rules} because no other power here is as strong.',
   none_stronger: '{power} {rules} because no other power here is stronger.',
   old_order: '{power} {rules} because the {place} is used to it, and no other power here is stronger.',
