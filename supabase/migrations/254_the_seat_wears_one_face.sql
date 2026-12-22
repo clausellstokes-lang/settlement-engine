@@ -230,6 +230,24 @@ as $$
 $$;
 revoke all on function public._reader_face_parts(jsonb) from public, anon, authenticated;
 
+-- An id's parts told anew, part by part (idTold). `parts`: _reader_face_parts, worked out once by the caller; `slug`: the part the power is told by.
+create or replace function public._reader_face_id_told(i text, parts text[], slug text, crime boolean)
+returns text
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  p text;
+begin
+  foreach p in array parts loop
+    i := regexp_replace(i, '(^|[._:])' || p || '(?=$|[._:])' || case when crime then '' else '(?!_(?:guild|district|quarter|hall)(?:$|[._:]))' end, '\1' || slug, 'g'); -- a house that bears the name keeps its id
+  end loop;
+  return i;
+end;
+$$;
+revoke all on function public._reader_face_id_told(text, text[], text, boolean) from public, anon, authenticated;
+
 -- Whether a whole text is one of the names read here.
 create or replace function public._reader_face_named(t text, h jsonb)
 returns boolean
@@ -295,7 +313,8 @@ declare
   names text[];
   was text; -- what a sentence calls the one in the seat, and what it calls the folk's (titlesOf)
   told text;
-  honest boolean; -- the maker hides an honest power: "the" and its name, an ordinary word, is the name in any casing (faceText)
+  honest boolean;
+  by_hand boolean; -- the maker hides the power by their own hand: "the" and its name, an ordinary word, is the name in any casing (faceText)
 begin
   if jsonb_typeof(rec) is distinct from 'object' or jsonb_typeof(ps) is distinct from 'object' or jsonb_typeof(ps -> 'factions') is distinct from 'array' then
     return null;
@@ -360,6 +379,7 @@ begin
        group by u.n) as x
      where x.n <> '' and x.n <> power and x.n <> folk ->> 'name' order by x.o);
   honest := not (crime or (shared and (beside -> 'crime') = 'true'::jsonb));
+  by_hand := coalesce((r -> 'hidden') = 'true'::jsonb, false) or coalesce(shared and (beside #> '{row,hidden}') = 'true'::jsonb, false);
   was := coalesce(case when btrim(public._reader_face_str(seat -> 'title')) <> '' then seat ->> 'title' end, case when btrim(public._reader_face_str(seat -> 'first')) <> '' then seat ->> 'first' end);
   told := coalesce(folk ->> 'title', folk ->> 'first', case when small then 'First Elder' else 'First Councillor' end);
   return jsonb_build_object('row', r, 'seat', seat, 'crisis', kept, 'crime', not honest, 'own', own, 'names', to_jsonb(names), 'folk', folk, 'power', power,
@@ -379,7 +399,7 @@ begin
                        cross join lateral (select n.nm as needle, 1 as i
                                            union all select upper(n.nm), 2 where k.exact
                                            -- the people of the power Arcane are the mages
-                                           union all select regexp_replace(regexp_replace(public._gallery_fold_case(n.nm), '^the ', ''), '^arcane$', 'mages'), 5 where k.exact and honest
+                                           union all select regexp_replace(regexp_replace(public._gallery_fold_case(n.nm), '^the ', ''), '^arcane$', 'mages'), 5 where k.exact and (honest or by_hand)
                                            union all select replace(n.nm, '_', ' '), 3 where not k.exact
                                            union all select replace(l.w, '_', ' '), 4
                                              from (select case when left(p.w, 1) ~ '[a-z]' then upper(left(p.w, 1)) || substr(p.w, 2) else p.w end as w
@@ -474,31 +494,25 @@ as $$
 declare
   housed boolean;
   every text[];
-  a_houses text := case when (h -> 'crime') = 'true'::jsonb then '' else '(?!_(?:guild|district|quarter|hall)(?:$|[._:]))' end; -- a house that bears the name keeps its id
-  parts text[];
+  parts text[] := public._reader_face_parts(h);
   slug text := public._gallery_stable_part(h ->> 'power');
   taken text[];
   out jsonb := '{}'::jsonb;
   i text;
   nxt text;
   free text;
-  p text;
   n integer;
 begin
   housed := coalesce((select public._reader_face_housed(c.v, h) from jsonb_array_elements(case when jsonb_typeof(rec -> 'npcs') = 'array' then rec -> 'npcs' else '[]'::jsonb end) with ordinality as c(v, n)
                        where jsonb_typeof(c.v) = 'object' and (c.v -> 'id') = to_jsonb(ruler_id) order by c.n limit 1), false);
   every := array(select distinct q.v #>> '{}' from (select jsonb_path_query(rec, 'strict $.**.id') as v union all select jsonb_path_query(rec, 'strict $.**.campaignEventId')) as q
                   where jsonb_typeof(q.v) = 'string' and (q.v #>> '{}') <> '');
-  parts := public._reader_face_parts(h);
   taken := every;
   foreach i in array array(select u.id from unnest(every) as u(id) order by (u.id = ruler_id) desc, u.id collate "C") loop
     if i = ruler_id and not housed then
       nxt := case when (h -> 'grid') = 'true'::jsonb then 'npc_seat' else 'npc_power_' || slug end;
     elsif i ~ '^(?:npc|faction\.)|faction_capture' then
-      nxt := i;
-      foreach p in array parts loop
-        nxt := regexp_replace(nxt, '(^|[._:])' || p || '(?=$|[._:])' || a_houses, '\1' || slug, 'g');
-      end loop;
+      nxt := public._reader_face_id_told(i, parts, slug, (h -> 'crime') = 'true'::jsonb);
     else
       nxt := i;
     end if;
@@ -557,7 +571,7 @@ begin
       from walk w
      cross join lateral (select w.v #>> '{}' as t) as x
      where jsonb_typeof(w.v) = 'string'
-       and (ids ? x.t or strpos(x.t, U&'\27e6') > 0 or exists (select 1 from unnest(needles) as n(f)
+       and (ids ? x.t or strpos(x.t, U&'\27e6') > 0 or w.k in ('id', 'campaignEventId') and strpos(x.t, 'faction_capture') > 0 or exists (select 1 from unnest(needles) as n(f)
                                     -- Basic Latin alone folds as lower() does, and sooner
                                     where strpos(case when x.t ~ '[^\x01-\x7f]' then public._gallery_fold_case(x.t) else lower(x.t collate "C") end, n.f) > 0))
   loop
@@ -572,7 +586,8 @@ begin
                   when house or k = 'institution' then case when public._reader_face_word(btrim(t)) is not null then t else h #>> '{folk,name}' end
                   else h ->> 'power' end;
     elsif k in ('id', 'campaignEventId') then
-      continue;
+      continue when strpos(t, 'faction_capture') = 0;
+      nxt := public._reader_face_id_told(t, public._reader_face_parts(h), public._gallery_stable_part(h ->> 'power'), (h -> 'crime') = 'true'::jsonb); -- a capture's id the record does not hold (the log's) is told by its parts
     else
       nxt := public._reader_face_text(public._reader_face_links(t, h, ids), h, any_case and not house);
     end if;
@@ -974,7 +989,7 @@ begin
   if (h -> 'born') = 'true'::jsonb then
     wears := wears || jsonb_build_object('desc', concat_ws(' ', 'Ordinary residents trusted with the common business; they rule for no lord, guild or temple.',
       substring(public._reader_face_str(r -> 'desc') from '(?:[A-Z][a-z]+ powers stand almost level here, and no one leads; every [a-z ]+ has to be bargained for\.|They are always at the table, but cannot set their own terms\.|Close enough to the two above that their support is worth buying; they play [^.;]+ against each other when they can\.|They have a say on only a few matters; on everything else they side with whoever will deal with them that week\.)')));
-  elsif jsonb_typeof(folk -> 'desc') = 'string' then wears := wears || jsonb_build_object('desc', folk -> 'desc'); end if;
+  elsif seat is not null then wears := wears || '{"desc": ""}'::jsonb; end if; -- a folded place's row of the folk has no words of its own; the government's stand on the government
   if jsonb_typeof(folk -> 'modifier') = 'string' then wears := wears || jsonb_build_object('modifier', folk -> 'modifier'); end if;
   mods := folk -> 'modifiers';
   if jsonb_typeof(r -> 'modifiers') = 'array' and not mods @> '["vacant"]'::jsonb then
@@ -1279,7 +1294,8 @@ begin
      where (d.ok and (d.v -> 'hidden') = 'false'::jsonb
             and (exists (select 1 from closed as c where c.b = s.b or c.b = 'card:' || s.at or s.b = 'card:' || s.at and starts_with(c.b, 'field:' || s.at || ':'))
                  or public._reader_face_anothers(stands, s.card, s.at))) is not true
-       and (not (face -> 'told' ? s.at) and not (s.b = 'card:' || s.at and (d.v -> 'hidden') = 'true'::jsonb)) is not true)));
+       -- a card of the record that no record sent tells; an address that names none of its cards (one it is drawn by) stands
+       and (stands ? s.card and not (face -> 'told' ? s.at) and not (s.b = 'card:' || s.at and (d.v -> 'hidden') = 'true'::jsonb)) is not true)));
 end;
 $$;
 
@@ -1310,7 +1326,7 @@ revoke all on function public._reader_face_overrides(jsonb, jsonb) from public, 
 
 -- THE MAKER'S OWN WORDS (248) ARE TOLD AS THE RECORD IS. Words that name the power in the seat are given as the face tells them, in plain words,
 -- and so are words whose link's address names it; words that name nobody stay as they are written. An entry stands on its card where the face
--- tells that card, and is laid nowhere where the face does not tell it, or tells two for one.
+-- tells that card, and is laid nowhere where the face does not tell it, or tells two for one, or on the card of the power in the seat itself.
 create or replace function public._reader_face_edits(edits jsonb, face jsonb)
 returns jsonb
 language plpgsql
@@ -1321,7 +1337,7 @@ declare
   h jsonb := face -> 'holder';
   size jsonb := jsonb_build_object('tier', face #> '{record,tier}', 'config', jsonb_build_object('tier', face #> '{record,config,tier}'));
   names text[] := '{}'; -- the power's names, the signs of each plain, and each as an address writes it
-  own text[] := case when (h -> 'crime') = 'false'::jsonb then public._gallery_mask_forms(array[h ->> 'own']) end; -- and the name its maker hides, as every hidden power's is masked
+  own text[] := case when (h -> 'crime') = 'false'::jsonb or (h #> '{row,hidden}') = 'true'::jsonb then public._gallery_mask_forms(array[h ->> 'own']) end; -- and the name its maker hides, as every hidden power's is masked
   out jsonb := '[]'::jsonb;
   e jsonb;
   stands jsonb;
@@ -1340,6 +1356,8 @@ begin
   for e in select x.v from jsonb_array_elements(edits) with ordinality as x(v, n) order by x.n loop
     if jsonb_typeof(e) = 'object' then
       if (e ->> 'part') like 'card:%' then
+        -- what the maker wrote of the power in the seat is laid nowhere: its card is told as the folk's
+        continue when jsonb_typeof(h) = 'object' and (e ->> 'part') = 'card:faction:' || public._gallery_veil_card_id('faction', h -> 'row');
         stands := face #> array['stands', substr(e ->> 'part', 6)];
         continue when jsonb_typeof(stands) is distinct from 'array' or jsonb_array_length(stands) <> 1;
         e := jsonb_set(e, '{part}', to_jsonb('card:' || (stands ->> 0)));
@@ -1387,6 +1405,7 @@ declare
   rec jsonb;
   at integer;
   k text;
+  own text[];
   cards boolean; -- whether a hide, or an entry of the maker's words, names a card
 begin
   if not always and coalesce(s.gallery_share_dm, false) then return s; end if;
@@ -1410,7 +1429,7 @@ begin
   end if;
   -- the narrated copies, each beside the settlement it was told from
   if jsonb_typeof(copy #> '{ai_data,aiSettlement}') = 'object' then
-    rec := copy #> '{ai_data,aiSettlement}';
+    rec := public._gallery_unseen_powers(copy #> '{ai_data,aiSettlement}', copy -> 'data'); -- a power kept back there is kept back here, whoever ruled when it was told
     f := public._reader_face(rec, copy -> 'data', cards);
     was := was || rec;
     faces := faces || coalesce(f, 'null'::jsonb);
@@ -1423,7 +1442,7 @@ begin
     end if;
   end if;
   if jsonb_typeof(s.ai_data -> 'aiSettlement') = 'object' and (s.ai_data) is distinct from (copy -> 'ai_data') then
-    rec := s.ai_data -> 'aiSettlement';
+    rec := public._gallery_unseen_powers(s.ai_data -> 'aiSettlement', s.data);
     f := public._reader_face(rec, s.data, cards);
     was := was || rec;
     faces := faces || coalesce(f, 'null'::jsonb);
@@ -1439,10 +1458,11 @@ begin
   end loop;
   foreach f in array faces loop
     continue when jsonb_typeof(f -> 'holder') is distinct from 'object';
-    if jsonb_typeof(log) = 'object' then log := public._reader_face_strings(log, f -> 'holder', f -> 'ids', true); end if;
+    own := case when (f #> '{holder,crime}') = 'true'::jsonb and (f #> '{holder,row,hidden}') = 'true'::jsonb then public._gallery_mask_forms(array[f #>> '{holder,own}']) end; -- what is left of the name of a crime kept back by hand
+    if jsonb_typeof(log) = 'object' then log := public._gallery_mask_strings(public._reader_face_strings(log, f -> 'holder', f -> 'ids', true), own); end if;
     if jsonb_typeof(copy) = 'object' then
       if jsonb_typeof(copy -> 'campaign_state') = 'object' then
-        copy := jsonb_set(copy, '{campaign_state}', public._reader_face_strings(copy -> 'campaign_state', f -> 'holder', f -> 'ids', true));
+        copy := jsonb_set(copy, '{campaign_state}', public._gallery_mask_strings(public._reader_face_strings(copy -> 'campaign_state', f -> 'holder', f -> 'ids', true), own));
       end if;
       -- the tags
       if jsonb_typeof(copy -> 'gallery_tags') = 'array' then
@@ -1453,6 +1473,7 @@ begin
   end loop;
   -- a retiring frozen page inside the hides
   if jsonb_typeof(ov #> '{$veil,snapshot}') = 'object' then
+    ov := jsonb_set(ov, '{$veil,snapshot}', public._gallery_unseen_powers(ov #> '{$veil,snapshot}', rec));
     f := public._reader_face(ov #> '{$veil,snapshot}', rec, cards);
     was := was || (ov #> '{$veil,snapshot}');
     faces := faces || coalesce(f, 'null'::jsonb);
@@ -1460,7 +1481,7 @@ begin
     ov := jsonb_set(ov, '{$veil,snapshot}', public._reader_face_told(ov #> '{$veil,snapshot}', f));
   end if;
   if jsonb_typeof(copy #> '{gallery_member_overrides,$veil,snapshot}') = 'object' then
-    copy := jsonb_set(copy, '{gallery_member_overrides,$veil,snapshot}', public._reader_face_record(copy #> '{gallery_member_overrides,$veil,snapshot}', rec));
+    copy := jsonb_set(copy, '{gallery_member_overrides,$veil,snapshot}', public._reader_face_record(public._gallery_unseen_powers(copy #> '{gallery_member_overrides,$veil,snapshot}', rec), rec));
   end if;
   -- the hides
   if cards and exists (select 1 from unnest(faces) as x(v) where jsonb_typeof(x.v) = 'object') then
