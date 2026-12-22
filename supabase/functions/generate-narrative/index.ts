@@ -54,6 +54,7 @@ import { aiIpRateGuard } from '../_shared/rateLimit.ts';
 import { logError } from '../_shared/logError.ts';
 import { isSessionSuperseded, deviceLabelFromRequest } from '../_shared/sessionGate.ts';
 import { scheduleAutoReload } from '../_shared/autoReload.ts';
+import { runDetached } from '../_shared/edgeLifetime.ts';
 
 import { safeJsonParse, deepClone, getByPath, applyMutated, isEmptyPayload } from './jsonUtils.ts';
 import { CACHE_BREAKPOINT, buildAnthropicUserContent, stripCacheBreakpoint } from './promptCache.ts';
@@ -540,16 +541,14 @@ const creditsShortWords = (cost: number, balance: unknown) => `You need ${cost} 
 const STILL_WORKING_MS = 10_000;
 
 // Reject an oversized body up front (mirrors generate-chronicle / ingest-events).
-// The cap bounds abuse/DoS, NOT the provider token bill: the prompt is built from
-// a COMPACT summarizeSettlement() (a few KB regardless of settlement size), so a
-// larger body does not scale the token cost. The old 64KB ceiling was too tight —
-// a rich/canonized settlement (many NPCs/institutions + campaign chronicle; the
-// client already strips its capped versionHistory snapshots) legitimately exceeds
-// it and 413'd. 256KB comfortably fits any real settlement while still rejecting a
-// pathological payload. Read req.text() with this cap before JSON.parse.
+// The cap bounds abuse/DoS, NOT the provider token bill: what a run sends is bounded
+// by MAX_PROMPT_CHARS, measured on the prompts themselves. 2 MiB holds the largest
+// town the site makes, twice over (a progression carries the town and its earlier
+// narration: tests/edgeFunctions/aCityIsNarrated.test.js), with years of notes beside. Read req.text() with this
+// cap before JSON.parse.
 // Exported so the execution tests size their over/under-cap payloads relative to
 // the REAL ceiling — the tests can never silently drift from the handler again.
-export const MAX_BODY_BYTES = 256 * 1024;
+export const MAX_BODY_BYTES = 2048 * 1024;
 
 /**
  * Refinement passes affected by a progression changeType — OWN-property lookup
@@ -566,6 +565,57 @@ export function progressionAffectedKeys(
   return Object.hasOwn(PROGRESSION_AFFECTED_FIELDS, changeType)
     ? PROGRESSION_AFFECTED_FIELDS[changeType]
     : [];
+}
+
+// The longest prompt a run may send, in characters; and what a reader is told above it.
+export const MAX_PROMPT_CHARS = 120_000;
+const TOO_LONG_TO_NARRATE = 'This settlement is too long to narrate. No credits were charged.';
+
+/**
+ * The length of the longest prompt this run would send, by building each of them as the run
+ * itself does. The one thing not known yet is the thesis, which the model writes within its
+ * own small limit. A part that cannot be read asks for nothing here, as in the run it fails alone.
+ */
+function longestPromptChars(run: {
+  type: string;
+  settlement: any;
+  priorNarrative: any;
+  changeType: string;
+  changeLabel: string;
+  pinnedNpcIds: string[];
+  summary: Record<string, unknown>;
+  dynamicPreservation: string;
+  aiGuidance: string;
+  relationshipMemory: Record<string, unknown> | null;
+  chronicle: Record<string, unknown> | null;
+}): number {
+  if (run.type === 'dailyLife') {
+    return Math.max(...Object.values(DAILY_LIFE_FIELDS).map((cfg) =>
+      buildDailyLifePrompt(cfg.instruction, run.summary, run.aiGuidance, run.relationshipMemory, run.chronicle).length));
+  }
+  const evolves = run.type === 'progression';
+  const first = evolves
+    ? buildProgressionThesisPrompt(
+      typeof run.priorNarrative?.thesis === 'string' ? run.priorNarrative.thesis : '',
+      run.changeLabel, run.summary, run.aiGuidance)
+    : buildThesisPrompt(run.summary, run.aiGuidance, run.chronicle);
+  const passes = evolves
+    ? progressionAffectedKeys(run.changeType).map((key) => REFINEMENT_PASSES[key]).filter(Boolean)
+    : Object.values(REFINEMENT_PASSES);
+  const passCtx: PassContext = { pinnedNpcIds: run.pinnedNpcIds };
+  return Math.max(first.length, ...passes.map((spec) => {
+    try {
+      const payload = spec.extract(run.settlement, passCtx);
+      if (isEmptyPayload(payload)) return 0;
+      const prior = evolves ? spec.extract(run.priorNarrative, passCtx) : undefined;
+      return buildRefinementPrompt(
+        spec.instruction, '', run.summary, payload,
+        isEmptyPayload(prior) ? undefined : prior,
+        evolves ? run.changeLabel : undefined,
+        run.dynamicPreservation, run.aiGuidance,
+      ).length;
+    } catch { return 0; }
+  }));
 }
 
 function withTimeout(ms: number): { signal: AbortSignal; cancel: () => void } {
@@ -589,6 +639,16 @@ function combineSignals(timeoutSignal: AbortSignal, external?: AbortSignal | nul
   const anyFn = (AbortSignal as unknown as { any?: (s: AbortSignal[]) => AbortSignal }).any;
   if (typeof anyFn === 'function') return anyFn([timeoutSignal, external]);
   return timeoutSignal;
+}
+
+/** Wait `ms`, or reject as soon as `signal` stops the run. */
+function waitUnlessStopped(ms: number, signal?: AbortSignal | null): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) return reject(signal.reason);
+    const stop = () => { clearTimeout(id); reject(signal!.reason); };
+    const id = setTimeout(() => { signal?.removeEventListener('abort', stop); resolve(); }, ms);
+    signal?.addEventListener('abort', stop, { once: true });
+  });
 }
 
 async function fetchAiWithRetry(url: string, init: RequestInit, maxRetries = 4, reqSignal?: AbortSignal | null): Promise<Response> {
@@ -622,7 +682,7 @@ async function fetchAiWithRetry(url: string, init: RequestInit, maxRetries = 4, 
     try { await res.text(); } catch { /* drain the body so the socket frees */ }
     // Don't start a retry we can't finish within the overall budget.
     if (Date.now() + backoffMs >= deadline) break;
-    await new Promise(resolve => setTimeout(resolve, backoffMs));
+    await waitUnlessStopped(backoffMs, reqSignal);
     res = await fetchOnce();
   }
   return res;
@@ -650,6 +710,9 @@ async function runWithConcurrency<T>(items: T[], limit: number, worker: (item: T
 // present (estimated:false) and falls back to a len/4 floor only when the
 // provider omits them (estimated:true). Anthropic and OpenAI are EQUAL
 // first-class peers here — neither is "primary"; selection happens in callModel.
+
+// What a reasoning model may write unseen, beside the answer (callOpenAI says why).
+const REASONING_HEADROOM_TOKENS = 2_000;
 
 type NormalizedUsage = {
   inputTokens: number;
@@ -726,7 +789,6 @@ async function callOpenAI(prompt: string, maxTokens: number, model: string, reqS
   // output and return status:'incomplete' with an empty output_text (a billed-but-
   // blank run — the money bug finding #2 guards). Non-reasoning models (gpt-4.1)
   // ignore the reasoning field and the extra headroom is harmless slack.
-  const REASONING_HEADROOM_TOKENS = 2_000;
   const res = await fetchAiWithRetry('https://api.openai.com/v1/responses', {
     method: 'POST',
     headers: {
@@ -769,7 +831,8 @@ async function callOpenAI(prompt: string, maxTokens: number, model: string, reqS
     const reason = typeof json?.incomplete_details?.reason === 'string'
       ? json.incomplete_details.reason
       : 'unknown';
-    throw new Error(`OpenAI response incomplete (${reason})`);
+    // It was written and is paid for: what the provider reports of it goes with the error.
+    throw Object.assign(new Error(`OpenAI response incomplete (${reason})`), { usage: normalizeProviderUsage(json?.usage, prompt, text) });
   }
   return { text, usage: normalizeProviderUsage(json?.usage, prompt, text) };
 }
@@ -837,6 +900,25 @@ function isProviderDownError(e: unknown): boolean {
   return false;
 }
 
+/**
+ * What a call that gave no answer is counted at. A provider that reported its use is believed. A call cut short on its
+ * way (the reader gone, the time out) may have been written whole: it is counted at the most it can have cost, no more
+ * tokens in than its bytes, no more out than it was allowed. One that was refused, or never reached a provider, is
+ * counted at the words sent.
+ */
+function usageWithoutAnswer(err: unknown, provider: Provider, prompt: string, maxTokens: number): NormalizedUsage {
+  const e = err as { name?: string; usage?: NormalizedUsage } | null;
+  if (e?.usage) return e.usage;
+  if (e?.name === 'AbortError' || e?.name === 'TimeoutError') {
+    return {
+      inputTokens: new TextEncoder().encode(stripCacheBreakpoint(prompt)).length,
+      outputTokens: maxTokens + (provider === 'openai' ? REASONING_HEADROOM_TOKENS : 0),
+      estimated: true,
+    };
+  }
+  return { inputTokens: estimateTokens(prompt), outputTokens: 0, estimated: true };
+}
+
 /** Dispatch a single completion to the provider for `preference`+`phase`. The
  *  optional reqSignal (opt2) is threaded into the provider fetch so a client
  *  disconnect aborts the in-flight model call. */
@@ -870,12 +952,12 @@ async function callModel(
   pricing?: PricingConfig,
   reqSignal?: AbortSignal | null,
 ): Promise<string> {
-  const record = (preference: ModelPreference, started: number, result: CompletionResult | null, ok: boolean, fellBack: boolean) => {
+  const record = (preference: ModelPreference, started: number, result: CompletionResult | null, ok: boolean, fellBack: boolean, err?: unknown) => {
     if (!usageTelemetry) return;
     const profileKey = normalizeModelPreference(preference);
     const profile = MODEL_PROFILES[profileKey] || MODEL_PROFILES[DEFAULT_MODEL_PREFERENCE];
     const model = profile[phase];
-    const usage = result?.usage ?? { inputTokens: estimateTokens(prompt), outputTokens: 0, estimated: true };
+    const usage = result?.usage ?? usageWithoutAnswer(err, profile.provider, prompt, maxTokens);
     // Price the metered COGS at the calibrated ai_price_book rate for this profile
     // when config is present, else the historical substring bucket (unchanged).
     const priceOverride = pricing
@@ -900,6 +982,9 @@ async function callModel(
     });
   };
 
+  // A run that has stopped asks nobody, and counts no call that did not go out.
+  reqSignal?.throwIfAborted();
+
   // ── Primary: the SELECTED preference (peer, not a default) ──
   const startedPrimary = Date.now();
   try {
@@ -907,11 +992,12 @@ async function callModel(
     record(modelPreference, startedPrimary, result, true, false);
     return result.text;
   } catch (primaryErr) {
-    record(modelPreference, startedPrimary, null, false, false);
+    record(modelPreference, startedPrimary, null, false, false, primaryErr);
 
     // ── Safety-net peer fallback: ONLY on a provider-down class error ──
+    // Never once the run has stopped: the peer serves a reader who is there.
     const peer = PEER_FALLBACK_PREFERENCE[modelPreference];
-    if (!peer || !isProviderDownError(primaryErr)) throw primaryErr;
+    if (!peer || reqSignal?.aborted || !isProviderDownError(primaryErr)) throw primaryErr;
 
     const startedPeer = Date.now();
     try {
@@ -919,7 +1005,7 @@ async function callModel(
       record(peer, startedPeer, result, true, true);
       return result.text;
     } catch (peerErr) {
-      record(peer, startedPeer, null, false, true);
+      record(peer, startedPeer, null, false, true, peerErr);
       // Surface the ORIGINAL error: the user's selected provider is what
       // failed; the peer was a best-effort rescue.
       throw primaryErr;
@@ -1048,7 +1134,7 @@ export async function handleGenerateNarrative(
     // counts code units) would otherwise slip past the intended byte ceiling.
     if (new TextEncoder().encode(rawBody).length > MAX_BODY_BYTES) {
       return new Response(
-        JSON.stringify({ error: 'Request body too large' }),
+        JSON.stringify({ error: TOO_LONG_TO_NARRATE }),
         { status: 413, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
       );
     }
@@ -1131,6 +1217,45 @@ export async function handleGenerateNarrative(
     const ipGate = await aiIpRateGuard(supabaseAdmin, guard.meta.ip, corsHeaders);
     if (ipGate) return ipGate;
 
+    // Tier 6.8 — augment the bespoke summary with the structured
+    // grounding envelope so the AI sees locked entities + user edits.
+    // Built here, before anything is reserved, counted or spent: a settlement that
+    // cannot be read, or whose prompts are too long, is refused with nothing to give back.
+    const baseSummary = augmentSummaryWithGrounding(
+      settlement as Record<string, unknown>,
+      summarizeSettlement(settlement as Record<string, unknown>),
+    );
+    let summary: Record<string, unknown> = confirmedRelationshipMemoryContext
+      ? { ...baseSummary, relationshipMemory: confirmedRelationshipMemoryContext }
+      : baseSummary;
+    // P5 war-morale grounding: a compact { resolve/hope/supply/faith/sentiment } digest the
+    // client sends ONLY under its warEconomySurfacing flag. Sanitized + fence-stripped here
+    // (untrusted input reaching the prompt); it rides the summary as an underscore grounding
+    // key (like _lockedEntities), so it reaches BOTH the thesis and daily-life prompts, which
+    // both embed the summary. Absent/empty ⇒ no `_warMorale` key ⇒ the prompt is byte-identical.
+    const warMorale = sanitizeWarMoraleContext(warMoraleContext);
+    if (warMorale) summary = { ...summary, _warMorale: warMorale };
+    // Per-call preservation block — adds settlement-specific MUST
+    // PRESERVE lines on top of the static PRESERVATION_RULES. Threaded
+    // into refinement-pass prompt building below.
+    const dynamicPreservation = preservationBlockFor(settlement);
+
+    // THE LONGEST PROMPT OF THE RUN, measured once, on the prompts themselves.
+    const longest = longestPromptChars({
+      type,
+      settlement,
+      priorNarrative,
+      changeType: typeof changeType === 'string' ? changeType : '',
+      changeLabel: typeof changeLabel === 'string' ? changeLabel : '',
+      pinnedNpcIds: normalizedPinnedNpcIds,
+      summary,
+      dynamicPreservation,
+      aiGuidance: confirmedAiGuidance,
+      relationshipMemory: confirmedRelationshipMemoryContext,
+      chronicle: confirmedChronicleContext,
+    });
+    if (longest > MAX_PROMPT_CHARS) throw new Error(TOO_LONG_TO_NARRATE);
+
     // Idempotent rollback of a claimed free narrative (migration 118). Runs ONLY where
     // the paid path would refund, and only when a free claim is actually held. The
     // `freeReleased` latch makes a second call a no-op; the DB's release RPC is also
@@ -1184,10 +1309,10 @@ export async function handleGenerateNarrative(
 
     // ── SAFETY 1: hard spend cap — FAIL CLOSED (kill-switch), RACE-SAFE ──
     // Checked BEFORE spend_credits so a capped-out window never debits the user
-    // (nothing to refund). This is a GLOBAL cap (reserve_ai_spend sums spend
-    // across all users and takes no per-user budget) and applies to EVERYONE,
-    // including elevated operators — an unbounded provider bill is the
-    // catastrophic failure mode, so even an admin cannot bypass it.
+    // (nothing to refund). reserve_ai_spend holds TWO caps: the site's, the sum of
+    // all users' spend, and the account's own day (migration 247). Both apply to
+    // EVERYONE, including elevated operators — an unbounded provider bill is the
+    // catastrophic failure mode, so even an admin cannot bypass them.
     //
     // We RESERVE (not just read) an estimated cost against the cap: the COGS row
     // is only written in the stream's `finally`, so N concurrent runs that all
@@ -1208,6 +1333,10 @@ export async function handleGenerateNarrative(
     if (!capAllowed) {
       // Graceful degrade: a clean "temporarily unavailable", not a crash. No
       // credits were charged (this is before the spend), so nothing to refund.
+      // The account's own day says so in its own words (migration 247).
+      if ((capResult as { reason?: string } | null)?.reason === 'account_day') {
+        throw new Error('You have reached today’s limit for narration. Try again tomorrow.');
+      }
       throw new Error('Narration is unavailable for now. No credits were charged. Try again later.');
     }
     // The reservation id to settle in the `finally` once the real COGS lands, or
@@ -1395,6 +1524,15 @@ export async function handleGenerateNarrative(
       if (!result.ok) {
         // Most common reason: insufficient_funds. Surface the balance so
         // the client UI can show "need N more credits" cleanly.
+        // Nothing was charged and nothing will be made of it, so its key is free for the
+        // next press. Best-effort: a key that stays is refused until its time runs out.
+        if (confirmedIdempotencyKey) {
+          try {
+            const { error: freeErr } = await supabaseAdmin.from('ai_request_claims').delete()
+              .eq('user_id', user.id).eq('request_key', confirmedIdempotencyKey).is('spend_id', null);
+            if (freeErr) logError('generate-narrative', user.id, freeErr.message, { stage: 'idempotency' });
+          } catch (e) { logError('generate-narrative', user.id, e, { stage: 'idempotency' }); }
+        }
         throw new Error(creditsShortWords(cost, result.balance));
       }
       isElevated = Boolean(result.elevated);
@@ -1426,66 +1564,6 @@ export async function handleGenerateNarrative(
       }
     }
 
-    // Tier 6.8 — augment the bespoke summary with the structured
-    // grounding envelope so the AI sees locked entities + user edits.
-    // The credit spend already committed (line ~2006) but the refund closure
-    // below is only reachable once the stream starts — so wrap the pre-stream
-    // construction and refund (service-role) before re-throwing, otherwise a
-    // throw here leaves the user charged with no refund.
-    let summary: Record<string, unknown>;
-    let dynamicPreservation: string;
-    try {
-      const baseSummary = augmentSummaryWithGrounding(
-        settlement as Record<string, unknown>,
-        summarizeSettlement(settlement as Record<string, unknown>),
-      );
-      summary = confirmedRelationshipMemoryContext
-        ? { ...baseSummary, relationshipMemory: confirmedRelationshipMemoryContext }
-        : baseSummary;
-      // P5 war-morale grounding: a compact { resolve/hope/supply/faith/sentiment } digest the
-      // client sends ONLY under its warEconomySurfacing flag. Sanitized + fence-stripped here
-      // (untrusted input reaching the prompt); it rides the summary as an underscore grounding
-      // key (like _lockedEntities), so it reaches BOTH the thesis and daily-life prompts, which
-      // both embed the summary. Absent/empty ⇒ no `_warMorale` key ⇒ the prompt is byte-identical.
-      const warMorale = sanitizeWarMoraleContext(warMoraleContext);
-      if (warMorale) summary = { ...summary, _warMorale: warMorale };
-      // Per-call preservation block — adds settlement-specific MUST
-      // PRESERVE lines on top of the static PRESERVATION_RULES. Threaded
-      // into refinement-pass prompt building below.
-      dynamicPreservation = preservationBlockFor(settlement);
-    } catch (e) {
-      // MONEY-SAFETY (migration 119): only refund/release for a charge/claim made
-      // THIS attempt. On a DUPLICATE run `spendId` points at the PRIOR attempt's
-      // charge and chargedThisAttempt is false — a pre-stream failure here must NOT
-      // refund that prior charge (a user could otherwise get a refund by timing out
-      // then failing a retry). The `chargedThisAttempt` gate is what guarantees it.
-      if (chargedThisAttempt && !isElevated && spendId) {
-        // The supabase RPC builder is a thenable, not a real Promise (no `.catch`);
-        // await it and inspect `error`. A failed pre-stream refund leaves the user
-        // charged, so it's logged as a structured line for alerting.
-        try {
-          const { error: refundErr } = await supabaseAdmin.rpc('refund_credits', {
-            spend_ledger_row: spendId,
-            refund_reason: 'pre-stream setup failed',
-          });
-          if (refundErr) {
-            logError('generate-narrative', user.id, refundErr.message, {
-              stage: 'pre-stream-refund', spend_id: spendId,
-            });
-          }
-        } catch (refundErr) {
-          logError('generate-narrative', user.id, refundErr, {
-            stage: 'pre-stream-refund', spend_id: spendId,
-          });
-        }
-      }
-      // A claimed FREE narrative that fails its pre-stream setup released here too, so
-      // the user keeps the free taste (mirrors the paid refund above). No-op unless a
-      // claim is actually held THIS attempt; latched against double-release. (On a
-      // duplicate, usedFreeNarrative is false, so this is inert regardless.)
-      if (chargedThisAttempt && usedFreeNarrative) await releaseFreeNarrative();
-      throw e;
-    }
     // Optional debug spine. The summarizer is exposed for future
     // logging hooks (e.g. "what went into the prompt for save X?")
     // without changing the wire format.
@@ -1500,11 +1578,18 @@ export async function handleGenerateNarrative(
 
     // Streaming NDJSON response
     const encoder = new TextEncoder();
-    // The reader has gone: the request's own signal, or the body cancelled.
+    // The reader has gone: the request's own signal, or the body cancelled. Either one stops the run.
     let bodyCancelled = false;
     const readerGone = () => bodyCancelled || clientAbortSignal?.aborted === true;
+    const runStop = new AbortController();
+    // The run outlives its reader by its last steps: what it cost is written and its reservation given back.
+    let runEnded!: () => void;
+    runDetached(new Promise<void>((resolve) => { runEnded = resolve; }), 'generate-narrative');
     const stream = new ReadableStream({
-      cancel() { bodyCancelled = true; },
+      cancel() {
+        bodyCancelled = true;
+        runStop.abort();
+      },
       async start(controller) {
         // How many CONTENT lines (a field's value, or the final result) the stream accepted. Counted
         // only after the write succeeds: a refund needs nothing delivered.
@@ -1559,6 +1644,23 @@ export async function handleGenerateNarrative(
             console.error('[generate-narrative] refund requested but no spend_id captured — RPC spend path must have been bypassed');
             return;
           }
+          // Loud failure. The user got partial value (the spend
+          // happened) and the refund didn't land — a support
+          // ticket is the right resolution, not a silent racy
+          // direct write that could compound the inconsistency. The
+          // structured line makes the stuck refund greppable + alertable.
+          // The reader is told so however the refund failed, and never in the program's own words.
+          const refundDidNotLand = (why: unknown) => {
+            logError('generate-narrative', user.id, why, {
+              stage: 'refund', spend_id: spendId,
+            });
+            send({
+              refund: 'failed',
+              spend_id: spendId,
+              reason: 'The refund did not land.',
+              supportNote: 'The credits were not refunded automatically. Contact support with this spend_id.',
+            });
+          };
           try {
             // Refund via the SERVICE-ROLE client: refund_credits is granted only
             // to service_role (migration 033) so a user can't self-refund a
@@ -1569,27 +1671,12 @@ export async function handleGenerateNarrative(
               refund_reason: 'generation failed mid-stream',
             });
             if (refundErr) {
-              // Loud failure. The user got partial value (the spend
-              // happened) and the refund didn't land — a support
-              // ticket is the right resolution, not a silent racy
-              // direct write that could compound the inconsistency. The
-              // structured line makes the stuck refund greppable + alertable.
-              logError('generate-narrative', user.id, refundErr.message, {
-                stage: 'refund', spend_id: spendId,
-              });
-              send({
-                refund: 'failed',
-                spend_id: spendId,
-                reason: refundErr.message,
-                supportNote: 'The credits were not refunded automatically. Contact support with this spend_id.',
-              });
+              refundDidNotLand(refundErr.message);
             } else {
               refundLanded = true;
             }
           } catch (refundErr) {
-            logError('generate-narrative', user.id, refundErr, {
-              stage: 'refund', spend_id: spendId,
-            });
+            refundDidNotLand(refundErr);
           }
         };
 
@@ -1606,7 +1693,6 @@ export async function handleGenerateNarrative(
         let resultSent = false;
 
         // The run stops for the reader's going or for its own deadline, whichever comes first.
-        const runStop = new AbortController();
         const stopForReader = () => runStop.abort();
         if (clientAbortSignal?.aborted) runStop.abort();
         else clientAbortSignal?.addEventListener('abort', stopForReader, { once: true });
@@ -1717,7 +1803,7 @@ export async function handleGenerateNarrative(
               const aiUsage = aggregateAiUsage(usageTelemetry);
               console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
               logError('generate-narrative', user.id, `progression thesis failed: ${(e as Error).message}`, { stage: 'stream' });
-              send({ error: 'Progression thesis failed. No new credits were charged.', refunded, aiUsage });
+              send({ error: refunded ? 'Progression thesis failed. No new credits were charged.' : NOT_NARRATED, refunded, aiUsage });
               close();
               return;
             }
@@ -2023,6 +2109,7 @@ export async function handleGenerateNarrative(
               logError('generate-narrative', user.id, `release_ai_spend_reservation errored: ${relErr.message}`, { stage: 'spend-cap' });
             }
           }
+          runEnded();
         }
       },
     });

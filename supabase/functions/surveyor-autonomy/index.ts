@@ -41,6 +41,7 @@ import {
   classifyProviderError, classifyProviderThrow, healthFromClass, refusalForClass,
 } from '../ai-analyst/providerErrors.ts';
 import type { RefusalClass, ProviderErrorClass } from '../ai-analyst/providerErrors.ts';
+import { ownKeyAnswered } from '../_shared/ownKeyHealth.ts';
 import { isStageEnabled, killSwitchRefusal } from '../_shared/surveyorStage.ts';
 import { splitForAnthropic } from '../_shared/anthropicCache.ts';
 // THE CONSTRAINED-OUTPUT SEAM (wave L-WIRE): the surface's output schema rides the request
@@ -55,7 +56,7 @@ import { thinkingBudgetForTierClass } from '../ai-analyst/modelResolver.ts';
 // sentences and shown to the model that sat the exam. Empty for a managed key, an unprobed
 // key, or a clean sweep, and the profile arrives on the SAME RPC that decrypted the key.
 import { renderCoachingFor } from '../_shared/modelCoaching.ts';
-import { overTokenBudget } from '../_shared/promptEfficiency.ts';
+import { cachedInputTokens, countedInputTokens, creditsNotReturned, groundingTooLong, OWN_DAY_FULL, overTokenBudget, sentSliceIds } from '../_shared/promptEfficiency.ts';
 import {
   coerceAutonomyVocabulary, buildAutonomyPrompt, compileAutonomy,
   autonomyLogRecord, autonomyCompositionSummary,
@@ -175,6 +176,7 @@ export async function handleSurveyorAutonomy(
     if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) return json({ error: 'too_large' }, 413, cors);
     let body: any = null;
     try { body = raw ? JSON.parse(raw) : null; } catch { return json({ error: 'invalid_json' }, 400, cors); }
+    if (groundingTooLong(body)) return json({ error: 'too_large' }, 413, cors);
     const intent = typeof body?.intent === 'string' ? body.intent : '';
     if (!intent.trim()) return json({ error: 'Missing autonomy request' }, 400, cors);
     const anchorLabel = typeof body?.anchorLabel === 'string' ? body.anchorLabel : '';
@@ -205,6 +207,9 @@ export async function handleSurveyorAutonomy(
     let capturedMusings: Array<{ text: string }> = [];
     let capturedRider: EnrichmentRider | null = null;
     let capturedRefused = false;
+    let ownDayFull = false;                            // the account's own day had no room (migration 247)
+    let calledAt = 0;                                  // when the writer was first asked
+    let refundFailed = false;                          // the credits were spent and could not be given back
     // THE PER-CALL TOKEN LEDGER (wave L-6). Owned here, mutated by the repair loop, so a
     // provider error on a later round cannot erase an earlier round's tokens from the
     // COGS row below. With zero repair rounds it holds exactly one round's numbers.
@@ -215,13 +220,15 @@ export async function handleSurveyorAutonomy(
     let capturedModelPref: string | null = null;
     let capturedModel = AUTONOMY_MODEL;
     let capturedWarn = false;
+    let fromCache = 0;                                 // of what went in, what the provider's cache held
     let capturedOverBudget = false;                    // §7 token-budget anomaly flag
 
     const estTokens = (s: string) => Math.max(1, Math.ceil(String(s || '').length / 4));
 
     const applyProviderError = async (cls: ProviderErrorClass) => {
-      const refusal = refusalForClass(cls);
-      capturedRefusalClass = refusal.class; capturedRefusalMessage = refusal.message; capturedRefusalDoors = refusal.doors;
+      // What a provider says of a key is told only of a key of the maker's own; of ours, that the request failed.
+      const refusal = refusalForClass(providerKey.byok ? cls : 'other');
+      capturedRefusalClass = cls; capturedRefusalMessage = refusal.message; capturedRefusalDoors = refusal.doors;
       const health = healthFromClass(cls);
       if (providerKey.byok && health) {
         try {
@@ -242,7 +249,7 @@ export async function handleSurveyorAutonomy(
           await supabaseAdmin.rpc('write_ai_operation_log', {
             p_user: user.id, p_feature: AUTONOMY_FEATURE, p_audience: 'dm',
             p_prompt_hash: fnv1a32(intent), p_answer_hash: null,
-            p_retrieval_slice_ids: [...bundle.ids], p_retrieval_sources: bundle.sources,
+            p_retrieval_slice_ids: sentSliceIds(bundle, SLICE_BUDGET.maxSlices), p_retrieval_sources: bundle.sources,
             p_model: AUTONOMY_MODEL, p_model_version: `anthropic-${ANTHROPIC_VERSION}`, p_provider: AUTONOMY_PROVIDER,
             p_byok: providerKey.byok, p_citation_coverage: null, p_claim_count: null,
             p_refused: true, p_spend_id: null, p_meta_probe: metaProbe, p_canary: canary, p_refusal_class: refusal.class,
@@ -269,8 +276,9 @@ export async function handleSurveyorAutonomy(
 
     const outcome = await runCreditedCall({
       async reserve() {
-        const { data, error } = await supabaseAdmin.rpc('reserve_ai_spend', { p_user: user.id, p_estimate: AUTONOMY_SPEND_ESTIMATE_USD });
+        const { data, error } = await supabaseAdmin.rpc('reserve_ai_spend', { p_user: user.id, p_estimate: AUTONOMY_SPEND_ESTIMATE_USD * (repairRounds + 1) });
         if (error) logError('surveyor-autonomy', user.id, `reserve_ai_spend errored: ${error.message}`, { stage: 'spend-cap' });
+        ownDayFull = (data as { reason?: string } | null)?.reason === 'account_day';
         return { allowed: (data as { allowed?: boolean } | null)?.allowed === true, reservationId: (data as { reservation_id?: string | null } | null)?.reservation_id ?? null };
       },
       async rateLimit() {
@@ -286,6 +294,7 @@ export async function handleSurveyorAutonomy(
         return { ok: !!res?.ok, spendId: capturedSpendId, elevated: !!res?.elevated, balance: res?.balance ?? null, reason: res?.reason ?? null };
       },
       async callModel() {
+        calledAt = Date.now();
         capturedPrompt = buildAutonomyPrompt(intent, vocab, bundle, anchorLabel, canary, standingInstructions, SLICE_BUDGET, renderCoachingFor({
           profile: providerKey.probeProfile, probeModel: providerKey.probeModel,
           capturedModel, surface: 'autonomy',
@@ -315,8 +324,10 @@ export async function handleSurveyorAutonomy(
             throw new Error(`Anthropic ${resp.status}`);
           }
           const data = await resp.json();
+          await ownKeyAnswered(supabaseAdmin, supabaseUser, { userId: user.id, provider: AUTONOMY_PROVIDER, byok: providerKey.byok }, (note) => logError('surveyor-autonomy', user.id, note, { stage: 'health' }));
+          fromCache += cachedInputTokens(data?.usage);
           const usage = {
-            input: typeof data?.usage?.input_tokens === 'number' ? data.usage.input_tokens : null,
+            input: countedInputTokens(data?.usage),
             output: typeof data?.usage?.output_tokens === 'number' ? data.usage.output_tokens : null,
           };
           // A provider REFUSAL is not a validation failure: the model declined, and
@@ -356,8 +367,8 @@ export async function handleSurveyorAutonomy(
       },
       async refund(spendId, reason, elevated) {
         if (!spendId || elevated) return;
-        try { const { error } = await supabaseAdmin.rpc('refund_credits', { spend_ledger_row: spendId, refund_reason: reason }); if (error) logError('surveyor-autonomy', user.id, error.message, { stage: 'refund', spend_id: spendId }); }
-        catch (e) { logError('surveyor-autonomy', user.id, e, { stage: 'refund', spend_id: spendId }); }
+        try { const { error } = await supabaseAdmin.rpc('refund_credits', { spend_ledger_row: spendId, refund_reason: reason }); if (error) { refundFailed = true; logError('surveyor-autonomy', user.id, error.message, { stage: 'refund', spend_id: spendId }); } }
+        catch (e) { refundFailed = true; logError('surveyor-autonomy', user.id, e, { stage: 'refund', spend_id: spendId }); }
       },
       async release(id) { if (!id) return; try { await supabaseAdmin.rpc('release_ai_spend_reservation', { p_id: id }); } catch (e) { logError('surveyor-autonomy', user.id, `release failed: ${e instanceof Error ? e.message : String(e)}`, { stage: 'spend-cap' }); } },
       async meter(ok) {
@@ -366,14 +377,15 @@ export async function handleSurveyorAutonomy(
           // the round, so these are the pre-wave numbers exactly.
           const inTok = repairUsage.inputTokens ?? Math.max(repairUsage.promptEstTokens, estTokens(capturedPrompt));
           const outTok = repairUsage.outputTokens ?? Math.max(repairUsage.answerEstTokens, estTokens(capturedAnswerText));
-          capturedOverBudget = overTokenBudget(inTok + outTok, TOKEN_BUDGET);
-          if (capturedOverBudget) logError('surveyor-autonomy', user.id, `token budget exceeded: ${inTok + outTok} > ${TOKEN_BUDGET}`, { stage: 'budget' });
-          const costUsd = providerKey.byok ? 0 : Number((((inTok / 1_000_000) * 5) + ((outTok / 1_000_000) * 25)).toFixed(6));
+          // The part read from the cache is asked for at every call: the row counts it, the flag does not.
+          capturedOverBudget = overTokenBudget(inTok - fromCache + outTok, TOKEN_BUDGET);
+          if (capturedOverBudget) logError('surveyor-autonomy', user.id, `token budget exceeded: ${inTok - fromCache + outTok} > ${TOKEN_BUDGET}`, { stage: 'budget' });
+          const costUsd = providerKey.byok ? 0 : Number((((inTok / 1_000_000) * 3) + ((outTok / 1_000_000) * 15)).toFixed(6));
           const { error } = await supabaseAdmin.from('ai_usage_events').insert({
             user_id: user.id, feature: AUTONOMY_FEATURE, phase: null, provider: AUTONOMY_PROVIDER,
             model: capturedModel, model_preference: capturedModelPref, input_tokens: inTok, output_tokens: outTok,
             tokens_estimated: repairUsage.inputTokens == null || repairUsage.outputTokens == null,
-            estimated_cost_usd: costUsd, ok, fellback: false, duration_ms: 0, spend_id: capturedSpendId,
+            estimated_cost_usd: costUsd, ok, fellback: false, duration_ms: Date.now() - calledAt, spend_id: capturedSpendId,
           });
           if (error) logError('surveyor-autonomy', user.id, `ai_usage_events insert failed: ${error.message}`, { stage: 'metering' });
         } catch (e) { logError('surveyor-autonomy', user.id, e, { stage: 'metering' }); }
@@ -389,7 +401,7 @@ export async function handleSurveyorAutonomy(
       const { error } = await supabaseAdmin.rpc('write_ai_operation_log', {
         p_user: user.id, p_feature: AUTONOMY_FEATURE, p_audience: rec.audience,
         p_prompt_hash: rec.prompt_hash, p_answer_hash: outcome.outcome === 'ok' ? rec.answer_hash : null,
-        p_retrieval_slice_ids: rec.retrieval_slice_ids, p_retrieval_sources: rec.retrieval_sources,
+        p_retrieval_slice_ids: sentSliceIds(bundle, SLICE_BUDGET.maxSlices), p_retrieval_sources: rec.retrieval_sources,
         p_model: rec.model, p_model_version: rec.model_version, p_provider: AUTONOMY_PROVIDER,
         p_byok: providerKey.byok, p_citation_coverage: null,
         p_claim_count: rec.op_count,
@@ -444,18 +456,19 @@ export async function handleSurveyorAutonomy(
     } catch (e) { logError('surveyor-autonomy', user.id, e, { stage: 'rider' }); }
 
     switch (outcome.outcome) {
-      case 'cap': return json({ error: 'The autonomy composer is temporarily unavailable (daily capacity reached). No credits were charged.' }, 503, cors);
+      case 'cap': if (ownDayFull) return json({ error: OWN_DAY_FULL }, 429, cors);
+        return json({ error: 'The autonomy composer is temporarily unavailable (daily capacity reached). No credits were charged.' }, 503, cors);
       case 'rate_limited': return json({ error: "You have reached today's AI limit. Please try again tomorrow. No credits were charged." }, 429, cors);
       case 'insufficient': return json({ error: outcome.reason === 'spend_failed' ? 'Credit spend failed — no credits were charged.' : 'Insufficient credits', balance: outcome.balance }, 402, cors);
       case 'model_failed':
         return json({
-          error: capturedRefused
+          error: refundFailed ? creditsNotReturned(capturedSpendId) : capturedRefused
             ? 'The autonomy composer declined this request.'
             : (capturedRefusalMessage || 'Composition failed. Your credits were refunded.'),
           refused: capturedRefused,
-          refunded: outcome.refunded,
-          refusalClass: capturedRefusalClass,
-          doors: capturedRefusalDoors,
+          refunded: outcome.refunded && !refundFailed,
+          refusalClass: providerKey.byok || !capturedRefusalClass ? capturedRefusalClass : 'other',
+          doors: refundFailed ? [] : capturedRefusalDoors,   // the page says "Nothing was charged." beside any door
         }, 502, cors);
       case 'ok':
         scheduleAutoReload(supabaseAdmin, user.id);
