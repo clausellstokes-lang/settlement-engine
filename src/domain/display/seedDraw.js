@@ -7,7 +7,7 @@
  * WHAT HOLDS: a draw whose outcome a reader's page may withhold stands on the record's stored seed, which the served record
  * does not carry; a record that holds no seed gives no such draw. From all the outcomes a reader sees on one record, no
  * outcome the page withholds can be told by a search smaller than the seed's own. Nothing new is stored.
- * @enforced-by tests/security/peopleLinesSite.test.jsx
+ * @enforced-by tests/domain/rumors/rumorsKeyReach.test.js
  */
 import { sha256Hex } from '../content/contentFingerprint.js';
 
