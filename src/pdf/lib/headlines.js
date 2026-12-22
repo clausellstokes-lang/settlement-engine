@@ -15,7 +15,8 @@ import { stripViabilityToken, trimViabilitySummary } from '../../domain/display/
 import { institutionDisplayName, institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a house through the door
 import { isArcaneSupportRow } from '../../domain/display/defenseDisplay.js'; // AR-23: the Arcane Support row's one reader
 import { plotHookSourcePage } from '../../domain/dossier/plotHooks.js';
-import { withPowerSentenceNames, powerSentenceName } from '../../domain/display/powerSentenceName.js';
+import { withPowerSentenceNames, powerNameInSentence } from '../../domain/display/powerSentenceName.js';
+import { basePowerWordsOf } from '../../data/basePowerNames.js';
 import { nameHoldsRole } from '../../domain/people/nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { pickRendezvous } from '../../kernel/proseHash.js'; import { pickKeyOf } from '../../domain/display/pickKey.js';
 
@@ -210,11 +211,14 @@ export function powerHeadline(power, _identity) {
   // TAIL-EXPORTS-PDF batch 1 (ruling E2): a power named in the sentence takes its prose form (powerSentenceName.js), and
   // A POWER'S STANDING IN A SENTENCE READS THE POWER'S OWN STRENGTH: where the strongest rival outweighs the governing
   // power, the line says so ("holds the seat, but more weight lies with …"), never "pressing close behind".
-  const topName = top?.name ? powerSentenceName(top.name) : null;
-  const chName = challenger?.name ? powerSentenceName(challenger.name) : null;
+  // The chair's ruling of 2026-12-21: a simpler base name takes its sentence form and its number from the one table
+  // ("The Merchants hold the seat, but more weight lies with the Military"); every other name prints as before.
+  const topName = top?.name ? powerNameInSentence(top.name, true) : null;
+  const chName = challenger?.name ? powerNameInSentence(challenger.name) : null;
+  const topMany = !!basePowerWordsOf(top?.name)?.plural;
   const outweighed = !!(topName && chName && challenger?.power && top?.power && challenger.power > top.power);
-  if (topName && outweighed) bits.push(`${topName}${govType ? ` (${govType.toLowerCase()})` : ''} holds the seat, but more weight lies with ${chName}`);
-  else if (topName) bits.push(`${topName}${govType ? ` (${govType.toLowerCase()})` : ''} governs`);
+  if (topName && outweighed) bits.push(`${topName}${govType ? ` (${govType.toLowerCase()})` : ''} ${topMany ? 'hold' : 'holds'} the seat, but more weight lies with ${chName}`);
+  else if (topName) bits.push(`${topName}${govType ? ` (${govType.toLowerCase()})` : ''} ${topMany ? 'govern' : 'governs'}`);
   else if (govType) bits.push(`${govType} rule`);
   // The ', with …' continuation weaves onto a LEAD clause — only add it when a lead
   // exists, or a nameless governing faction with no governmentType (no lead pushed)

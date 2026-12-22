@@ -401,6 +401,10 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 .lk-fold__summary::after { content: '▴'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); margin-left: 0.5em; }
 .lk-fold[open] > .lk-fold__summary::after { content: '▾'; }
 .lk-fold__body { padding: 0 0 0.7rem; }
+/* A fold opened (NO FOLDS 1): no control, no mark, no border; the words always shown. */
+.lk-fold.lk-fold--open { border-top: 0; }
+.lk-fold--open > .lk-fold__summary { cursor: auto; margin: 0; }
+.lk-fold--open > .lk-fold__summary::after { content: none; }
 
 
 /* The index tabs on a phone: the four groups share one row; the sub-tabs run on one line that scrolls. */

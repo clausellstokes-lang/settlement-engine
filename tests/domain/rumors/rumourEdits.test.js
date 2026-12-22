@@ -1,0 +1,140 @@
+/**
+ * tests/domain/rumors/rumourEdits.test.js: THE MAKER'S CHOICES ON THE TOWN'S RUMOURS (RUMOURS EDIT 1, unit (1); the owner's words of
+ * about 21:07 UTC on 2026-12-21: "add the quill to the rumors page as well so DMs can edit content or choose from the pool and which
+ * NPCs are included"). One step through the one door, `edit-rumours`, stores the page's choices under the record's `dmNotes.rumours`
+ * (the chair's ruling of 2026-12-21): a rumour's words, its line, the people it names, where it is heard, an added rumour, the maker's
+ * truth; laid over the made set at view time; the made set itself unchanged; a rumour whose chosen person has left the town goes
+ * back to the one the town made.
+ */
+import { describe, expect, test, beforeAll } from 'vitest';
+import { applyTownChange } from '../../../src/domain/townEdit/door.js';
+import { townRumorsOf, rumorFactsOf } from '../../../src/domain/rumors/townRumors.js';
+import { townRumorWordsOf, rumorFrameOf } from '../../../src/domain/rumors/rumorWords.js';
+import { RUMOR_LINES } from '../../../src/data/rumors/rumorLines.js';
+import { EDIT_RUMOURS, rumourEditsOf, OWN_RUMOUR_PREFIX } from '../../../src/domain/rumors/rumourEdits.js';
+import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
+
+/** @type {any} */ let town;
+beforeAll(async () => {
+  const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
+  const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
+  await dens.loadGenerationLawPayloads();
+  town = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town', culture: 'germanic' }), null, { seed: 'rr-germanic-town-5', customContent: {} });
+}, 180_000);
+
+const ROW = (/** @type {any} */ s) => ({ id: 'r1', name: s.name, settlement: s });
+const edit = (/** @type {any} */ s, /** @type {any} */ rumours) => applyTownChange(ROW(s), { kind: EDIT_RUMOURS, rumours });
+const wordsOf = (/** @type {any} */ s, /** @type {string} */ id) => townRumorWordsOf(s).find((w) => w.id === id);
+const nameOf = (/** @type {any} */ s, /** @type {string} */ id) => String(s.npcs.find((n) => n.id === id)?.name || '');
+/** Two people the set may name: one who holds a secret, one who holds none. */
+const peopleOf = (/** @type {any} */ s) => {
+  const ids = [...rumorFactsOf(s).people.keys()];
+  const people = rumorFactsOf(s).people;
+  return { kept: ids.find((id) => people.get(id)?.secret), clear: ids.find((id) => !people.get(id)?.secret), all: ids };
+};
+
+describe('edit-rumours, through the one door', () => {
+  test('the maker\'s words on a made rumour: stored under dmNotes.rumours, laid over at view time, the made set unchanged', () => {
+    const made = townRumorsOf(town);
+    expect(made.length).toBeGreaterThan(2);
+    const id = made[0].id;
+    const out = /** @type {any} */ (edit(town, { edits: { [id]: { words: 'The miller waters the flour.', truth: 'He does not; his rival says so.' } } }));
+    expect(out.ok).toBe(true);
+    const next = out.town.settlement;
+    expect(next.dmNotes.rumours.edits[id]).toEqual({ words: 'The miller waters the flour.', truth: 'He does not; his rival says so.' });
+    expect(wordsOf(next, id)?.telling).toBe('The miller waters the flour.');
+    expect(wordsOf(next, id)?.so).toBe('He does not; his rival says so.');
+    expect(JSON.stringify(townRumorsOf(next))).toBe(JSON.stringify(made));
+    expect(townRumorWordsOf(next).map((w) => w.id)).toEqual(townRumorWordsOf(town).map((w) => w.id));
+    expect(town.dmNotes).toBeUndefined();
+  });
+
+  test('the die: another line of the same rumour\'s pool, its names as the town tells them', () => {
+    const r = townRumorsOf(town)[0];
+    const frame = /** @type {any} */ (rumorFrameOf(town, r));
+    const lines = RUMOR_LINES[frame.pool];
+    const before = /** @type {any} */ (wordsOf(town, r.id)).telling;
+    const at = lines.findIndex((_, i) => {
+      const s = /** @type {any} */ (edit(town, { edits: { [r.id]: { line: i } } })).town.settlement;
+      return wordsOf(s, r.id)?.telling !== before;
+    });
+    expect(at).toBeGreaterThanOrEqual(0);
+    const s = /** @type {any} */ (edit(town, { edits: { [r.id]: { line: at } } })).town.settlement;
+    const told = /** @type {any} */ (wordsOf(s, r.id)).telling;
+    const shape = new RegExp(`^${lines[at].text.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[^}]*\}/g, '.+')}$`, 'i');
+    expect(told).toMatch(shape);
+    expect(/** @type {any} */ (wordsOf(s, r.id)).so).toBe(/** @type {any} */ (wordsOf(town, r.id)).so);
+  });
+
+  test('where it is heard: one of the houses the town holds, by its name', () => {
+    const r = townRumorsOf(town)[0];
+    const house = town.institutions.find((/** @type {any} */ i) => i?.name && /inn|tavern|market/i.test(String(i.name))) || town.institutions[0];
+    const s = /** @type {any} */ (edit(town, { edits: { [r.id]: { place: house.name } } })).town.settlement;
+    expect(/** @type {any} */ (wordsOf(s, r.id)).heard).not.toBe(/** @type {any} */ (wordsOf(town, r.id)).heard);
+    expect(/** @type {any} */ (edit(town, { edits: { [r.id]: { place: 'No Such House Here' } } })).code).toBe('unknown_house');
+  });
+
+  test('an added rumour from the pool: the people chosen, its truth read from the record for them', () => {
+    const tied = /** @type {any} */ (townRumorsOf(town).find((r) => r.matter === 'cold-tie'));
+    expect(tied).toBeTruthy();
+    const rival = (/** @type {string} */ a, /** @type {string} */ b) => town.relationships.some((/** @type {any} */ t) => [t.from, t.to].includes(a) && [t.from, t.to].includes(b));
+    const loose = peopleOf(town).all.find((id) => id !== tied.person && !rival(tied.person, id));
+    const add = (/** @type {string} */ other) => /** @type {any} */ (edit(town, { added: [{ id: `${OWN_RUMOUR_PREFIX}1`, pool: 'tell.cold-tie', line: 0, people: { person: tied.person, other } }] })).town.settlement;
+    const w1 = /** @type {any} */ (wordsOf(add(tied.other), `${OWN_RUMOUR_PREFIX}1`));
+    expect(w1.telling).toContain(nameOf(town, tied.person).split(' ')[0]);
+    expect(w1.kind).toBe('True');
+    expect(w1.so).toMatch(/ are at odds\.$/);
+    const w2 = /** @type {any} */ (wordsOf(add(/** @type {string} */ (loose)), `${OWN_RUMOUR_PREFIX}1`));
+    expect(w2.kind).toBe('False');
+    expect(w2.so).toMatch(/ are not at odds\.$/);
+  });
+
+  test('an added rumour in the maker\'s own words, with the maker\'s truth', () => {
+    const s = /** @type {any} */ (edit(town, { added: [{ id: `${OWN_RUMOUR_PREFIX}1`, words: 'A wolf was seen at the ford.', truth: 'A dog, in truth.' }] })).town.settlement;
+    const w = /** @type {any} */ (wordsOf(s, `${OWN_RUMOUR_PREFIX}1`));
+    expect(w.telling).toBe('A wolf was seen at the ford.');
+    expect(w.so).toBe('A dog, in truth.');
+    expect(townRumorsOf(s).some((r) => r.id === `${OWN_RUMOUR_PREFIX}1`)).toBe(false);
+  });
+
+  test('a rumour whose chosen person has left the town goes back to the one the town made', () => {
+    const r = townRumorsOf(town).find((x) => x.person || x.target);
+    expect(r).toBeTruthy();
+    const { all } = peopleOf(town);
+    const slot = /** @type {any} */ (r).target ? 'target' : 'person';
+    const pick = all.find((id) => id !== (/** @type {any} */ (r)[slot]) && id !== (/** @type {any} */ (r)).wrong);
+    const frame = /** @type {any} */ (rumorFrameOf(town, /** @type {any} */ (r)));
+    const lineSlots = new Set(RUMOR_LINES[frame.pool].flatMap((l) => [...l.text.matchAll(/\{([^}]*)\}/g)].map((m) => m[1])));
+    const useSlot = lineSlots.has('target') ? 'target' : 'person';
+    const s = /** @type {any} */ (edit(town, { edits: { [/** @type {any} */ (r).id]: { people: { [useSlot]: pick } } } })).town.settlement;
+    expect(/** @type {any} */ (wordsOf(s, /** @type {any} */ (r).id)).telling).not.toBe(/** @type {any} */ (wordsOf(town, /** @type {any} */ (r).id)).telling);
+    const gone = { ...s, npcs: s.npcs.map((/** @type {any} */ n) => (n.id === pick ? { ...n, status: 'dead' } : n)) };
+    const made = { ...town, npcs: gone.npcs };
+    expect(/** @type {any} */ (wordsOf(gone, /** @type {any} */ (r).id))?.telling).toBe(/** @type {any} */ (wordsOf(made, /** @type {any} */ (r).id))?.telling);
+  });
+
+  test('refusals: a rumour, a person, a line or a pool it does not know; words with a line break; nothing written', () => {
+    const r = /** @type {any} */ (townRumorsOf(town).find((x) => x.matter === 'debt'));
+    expect(/** @type {any} */ (edit(town, { edits: { 'rumor.999.nope': { words: 'x' } } })).code).toBe('unknown_rumour');
+    expect(/** @type {any} */ (edit(town, { edits: { [r.id]: { people: { person: 'npc-nobody' } } } })).code).toBe('unknown_person');
+    expect(/** @type {any} */ (edit(town, { edits: { [r.id]: { line: 99 } } })).code).toBe('bad_line');
+    expect(/** @type {any} */ (edit(town, { added: [{ id: `${OWN_RUMOUR_PREFIX}1`, pool: 'true.crime.theft', line: 0 }] })).code).toBe('bad_pool');
+    expect(/** @type {any} */ (edit(town, { edits: { [r.id]: { words: 'one\ntwo' } } })).code).toBe('bad_words');
+    expect(/** @type {any} */ (edit(town, 'nothing')).ok).toBe(false);
+    expect(town.dmNotes).toBeUndefined();
+  });
+
+  test('a stored overlay that is no overlay is read as none', () => {
+    expect(rumourEditsOf({ dmNotes: 'a string' })).toEqual({ edits: {}, added: [] });
+    expect(rumourEditsOf({ dmNotes: { rumours: { edits: [1], added: 'x' } } })).toEqual({ edits: {}, added: [] });
+    const s = { ...town, dmNotes: { rumours: { edits: { [townRumorsOf(town)[0].id]: { line: 'nine' } } } } };
+    expect(townRumorWordsOf(s).map((w) => w.telling)).toEqual(townRumorWordsOf(town).map((w) => w.telling));
+  });
+
+  test('the overlay rides under dmNotes, which a reader\'s copy drops (the default projection and the client\'s full mode)', () => {
+    const r = townRumorsOf(town)[0];
+    const s = /** @type {any} */ (edit(town, { edits: { [r.id]: { truth: 'ZQ-MAKERS-TRUTH' } } })).town.settlement;
+    expect(JSON.stringify(toPublicSafe(s))).not.toContain('ZQ-MAKERS-TRUTH');
+    expect(JSON.stringify(toPublicSafe(s, { full: true }))).not.toContain('ZQ-MAKERS-TRUTH');
+  });
+});

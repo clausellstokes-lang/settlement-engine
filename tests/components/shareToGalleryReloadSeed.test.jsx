@@ -60,6 +60,8 @@ describe('ShareToGallery — reload round-trip preserves the gallery opt-ins', (
     vi.doMock('../../src/lib/supabase.js', () => {
       const chain = {
         select: () => chain,
+        // L1e: the row read before a write of the overrides; no row seen here, nothing to keep
+        eq: () => chain, limit: () => Promise.resolve({ data: [], error: null }),
         order: () => Promise.resolve({
           data: [{
             id: 'sb-1', name: 'Rivermouth', tier: 'town',
@@ -130,6 +132,8 @@ describe('ShareToGallery — reload preserves UNLISTED (party-link) state', () =
     vi.doMock('../../src/lib/supabase.js', () => {
       const chain = {
         select: () => chain,
+        // L1e: the row read before a write of the overrides; no row seen here, nothing to keep
+        eq: () => chain, limit: () => Promise.resolve({ data: [], error: null }),
         order: () => Promise.resolve({
           data: [{
             id: 'sb-u', name: 'Hollowmere', tier: 'village',

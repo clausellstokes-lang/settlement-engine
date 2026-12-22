@@ -47,7 +47,7 @@ describe('A2 the towns, born in the census shape', () => {
       expect(hooks(born(seed)).some((h) => text.test(h)), `${seed}: the hook does not print`).toBe(false);
     }), 'guard town: the hook does not print');
   });
-  it('a town with a market keeps the merchant hook (r2r-town-1)', () => {
-    expect(hooks(born('r2r-town-1')).some((h) => MERCHANT.test(h))).toBe(true);
+  it('a town with a market keeps the merchant hook (r2r-town-5)', () => { // HOOKS 1 (2026-12-21): re-aimed, the economy list doubled and a roll lands by its size (was r2r-town-1)
+    expect(hooks(born('r2r-town-5')).some((h) => MERCHANT.test(h))).toBe(true);
   });
 });

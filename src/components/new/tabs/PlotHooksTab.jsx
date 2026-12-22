@@ -17,6 +17,7 @@ import { collectPlotHooksShown } from '../../../domain/dossier/storedHookShown.j
 import { nameOrTokenCase } from '../labelLadder.js';
 import { linkMentions } from '../../../domain/dossier/linkMentions.js';
 import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
+import { useHookNames } from '../../dossier/HookNamesContext.jsx';
 import EntityLink from '../../primitives/EntityLink.jsx';
 import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import { Surface } from '../../organic/Manuscript.jsx';
@@ -130,8 +131,26 @@ export function PlotHookSourceCard({ source, hooks }) {
   );
 }
 
+/**
+ * THE HOOK THAT NAMES SOMEONE OF THE TOWN (the owner, 2026-12-21: "Some but not all"; HOOKS 2). On the maker's own page
+ * alone (`HookNamesContext.jsx`: its one provider), a person's hook the naming answers is printed in its named form;
+ * the record keeps the un-named line. A reader's page has no provider, and takes no name even inside one.
+ * @template {{ text?: unknown, category?: unknown, parties?: ReadonlyArray<{ id?: unknown }> }} H
+ * @param {H[]} hooks @param {null | ((personId: unknown, line: unknown) => string | null)} names
+ * @returns {H[]}
+ */
+function withNames(hooks, names) {
+  if (typeof names !== 'function') return hooks;
+  return hooks.map((hook) => {
+    const named = hook?.category === 'npc' ? names(hook.parties?.[0]?.id, hook.text) : null;
+    return typeof named === 'string' ? { ...hook, text: named } : hook;
+  });
+}
+
 export default function PlotHooksTab({ settlement, publicDossier = false }) {
-  const groups = useMemo(() => groupPlotHooksBySourcePage(publicDossier === true ? collectPlotHooks(settlement || {}) : collectPlotHooksShown(settlement || {})), [settlement, publicDossier]); // SURVEY S-A: the owner's page re-answers stored hooks; a reader's prints them as stored
+  const hookNames = useHookNames();
+  const names = publicDossier === true ? null : hookNames;
+  const groups = useMemo(() => groupPlotHooksBySourcePage(publicDossier === true ? collectPlotHooks(settlement || {}) : withNames(collectPlotHooksShown(settlement || {}), names)), [settlement, publicDossier, names]); // SURVEY S-A: the owner's page re-answers stored hooks; a reader's prints them as stored
 
   if (!groups.length) {
     return (

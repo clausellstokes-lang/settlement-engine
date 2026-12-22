@@ -3,6 +3,7 @@
 
 import { pickVariant } from '../kernel/proseHash.js';
 import { HANDLER_TIE_LINES } from './people/handlerTieLines.js';
+import { WIDENED_TIE_LINES } from './people/widenedTieLines.js'; // TIES 2: the new kinds of tie
 import { reflexiveOf, secondMentions } from './people/personMention.js';
 import { sharesPower } from '../domain/facts/sharedPower.js';
 import { pairSharesPlaceOf } from '../domain/facts/pairPlace.js'; // BAR4-CLOSE-SWEEP (the chair's PD1, PD1b): `shared place`'s one reader, for the successor line's twin
@@ -38,6 +39,68 @@ export const MANNERISMS = [
   'traces patterns on flat surfaces absentmindedly',
   'flinches slightly at raised voices even when calm',
   'makes deliberate, theatrical eye contact to assert dominance',
+  // HOOKS 1 (the owner's order of 2026-12-21: larger stores): the store doubled.
+  'counts things under their breath: steps, coins, people in the room',
+  'straightens whatever is crooked on a table before sitting down',
+  'cracks their knuckles one at a time before any difficult talk',
+  "looks at a speaker's hands, not their face",
+  "finishes other people's sentences, usually wrongly",
+  'keeps one hand in a pocket, turning something over',
+  'nods while disagreeing',
+  'tugs an earlobe when weighing an offer',
+  'waits for others to enter a room first',
+  'bites the inside of their cheek when holding something back',
+  'folds any scrap of paper to hand into smaller and smaller squares',
+  'winds a loose thread round one finger while listening',
+  'rubs the bridge of their nose before giving bad news',
+  'always walks on the same side of a companion',
+  'clears their throat before every lie, and before a good many truths',
+  'sits on the edge of a chair, as if about to leave',
+  'wipes their palms on their clothes before shaking hands',
+  'glances at the sky whenever they step outdoors',
+  'names the day and the hour when recalling anything',
+  'picks at a sleeve seam when kept waiting',
+  'goes very quiet just before losing their temper',
+  'smiles with the mouth only',
+  'turns a cup a quarter-turn before each sip',
+  'touches the doorframe on the way in and on the way out',
+  'scratches the back of their neck when praised',
+  'leans in too close when making a point',
+  'whistles the same four notes without noticing',
+  'studies their own fingernails when someone else is being blamed',
+  'stands with arms folded and their weight on one leg',
+  'keeps their voice level and lets their hands do the shouting',
+  // HOOKS 1 (the chair's ruling of 2026-12-21: the store to ninety, a metropolis holds up to 85 people); the second sheet, droppable by revert.
+  'taps the side of their nose when they think they know something',
+  'pulls at a sleeve cuff until it frays',
+  'yawns when nervous, not when tired',
+  'chews on a twig, a straw or the end of a cord',
+  'shuts their eyes to listen',
+  'touches wood, or iron, whenever luck is mentioned',
+  'presses two fingers to their brow when the talk turns to money',
+  'stands a half-step further off than is comfortable',
+  'picks up whatever is nearest and puts it down somewhere else',
+  'breathes out through the nose instead of laughing',
+  'says nothing until they have sat down',
+  "watches people's feet as they leave",
+  'rubs thumb and forefinger together when a price is named',
+  'goes on nodding a little after the other person has stopped speaking',
+  'tidies their own clothes before giving an order or an opinion',
+  'points with the whole hand, never one finger',
+  'keeps the sun, or the lamp, behind them when they can',
+  'hides a smile behind a hand',
+  'shifts from foot to foot when made to wait',
+  'raises one eyebrow and leaves it there until answered',
+  'sniffs before disagreeing',
+  'looks at the ceiling when remembering and at the floor when inventing',
+  'offers their left hand first and corrects it',
+  'stops whatever their hands are doing when a certain name is spoken',
+  'wets their lips before asking for anything',
+  'hooks a thumb in their belt when they feel sure of themselves',
+  'laughs a beat late, after checking who else is laughing',
+  'turns their back to think and turns round again with the answer',
+  'keeps glancing at the same empty chair',
+  'bows their head a fraction to anyone older',
 ];
 
 export const SPEECH_PATTERNS = [
@@ -73,6 +136,68 @@ export const SPEECH_PATTERNS = [
   'Wields professional titles with surgical precision. Rank omitted is rank denied',
   "Says 'as you know' before telling people things they do not know",
   'Ends disagreements by restating the other position, slightly wrong',
+  // HOOKS 1 (the owner's order of 2026-12-21: larger stores): the store doubled.
+  'Starts every answer with a long breath, as if the question were heavy',
+  'Speaks in lists of three, whether or not there are three things',
+  "Opens with 'Well now' and closes with 'and there it is'",
+  'Lowers their voice for names, any names',
+  "Never says 'no': says 'not yet' or 'we shall see'",
+  'Finishes a thought, then says it again in plainer words',
+  'Asks the same question twice, a little differently, to see if the answer holds',
+  'Talks through a mouthful whenever there is food to hand',
+  'Leaves sentences for others to finish',
+  'Gives the particulars of everything: who stood where, which way the door opened',
+  'Speaks slowly and loudly to strangers, as if they were hard of hearing',
+  'Laughs before the end of their own stories',
+  'Uses old sayings, and gets half of them slightly wrong',
+  "Says 'to be plain' before being anything but",
+  'Speaks of the weather first, always, however urgent the business',
+  "Agrees at length before adding the one word that undoes it: 'but'",
+  'Counts off points on their fingers as they speak',
+  'Keeps to the shortest words that will do the work',
+  'Speaks of absent people as if they might be listening',
+  "Corrects others' small errors of fact, gently and without fail",
+  'Answers after a silence long enough to make the asker doubt the question',
+  'Rounds every sum upward and every distance down',
+  'Mutters the second half of a sentence to themselves',
+  'Thanks people a little too often',
+  'Speaks to children and to the powerful in exactly the same tone',
+  'Turns orders into requests and requests into favours',
+  'Remembers what was said, word for word, and quotes it back',
+  'Swallows the ends of words when tired',
+  "Says a person's name often when speaking to them, like a hand on the arm",
+  'Breaks off to greet whoever passes, then picks up at the same word',
+  // HOOKS 1 (the chair's ruling of 2026-12-21: the store to ninety, a metropolis holds up to 85 people); the second sheet, droppable by revert.
+  'Begins in the middle of a thought, as if the listener had been there for the start',
+  "Talks about themselves as 'one': 'one does what one can'",
+  "Never uses a name where 'that one' or 'your friend' will do",
+  "Gives every opinion as something 'people say'",
+  'Speaks in a flat voice that makes jokes and threats sound the same',
+  'Sings the ends of sentences upward when pleased',
+  'Has one long word they are proud of and use too often',
+  "Says 'mark me' before anything they want remembered",
+  'Clips every greeting to a single syllable',
+  'Explains by comparison to animals: this one a fox, that one an ox',
+  'Drawls, and will not be hurried',
+  'Speaks through their teeth when holding their temper',
+  "Lets a sentence run on with 'and' until the breath gives out",
+  'Says the price, the number or the date first and the reason after',
+  "Asks 'do you follow?' and does not wait to find out",
+  "Hums agreement all through another person's speech",
+  'Uses the old, long forms of place names and titles',
+  "Makes promises in the negative: 'I'll not see you short'",
+  'Raises their voice only for good news',
+  'Reports conversations in full, doing both voices',
+  "Ends most statements with 'so there's that'",
+  "Calls every object 'she'",
+  'Puts the most important thing last, almost as an afterthought',
+  'Chooses the politest word available and makes it sound like an insult',
+  'Whistles between words when thinking',
+  'Talks to animals and tools in the same tone as to people',
+  'Gives thanks and apologies in a mutter, complaints clearly',
+  'Names the hour when they mean to stop talking, and keeps to it',
+  "Says 'truly?' to everything, as if nothing had ever been true before",
+  'Speaks in the present tense about things long past',
 ];
 
 // Personality-trait pools (positive / negative / neutral adjectives). The NPC
@@ -380,6 +505,70 @@ export const NPC_FEATURES = [
   'a sealed letter always tucked in their belt',
   'a cloak clasped with an unusual brooch',
   'eyes that never stop moving',
+  // HOOKS 1 (the owner's order of 2026-12-21: larger stores): the store doubled.
+  'a chipped front tooth',
+  'a nose broken once and set badly',
+  'a pale burn scar across the back of one hand',
+  'freckles thick across the nose and cheeks',
+  'a gap between the front teeth',
+  'one ear notched at the rim',
+  'eyebrows that meet in the middle',
+  'a mole high on one cheek',
+  'hands that are never quite still',
+  'a deep crease between the brows',
+  'eyes set a little too close together',
+  'a squint, as if always facing the sun',
+  'a missing little finger',
+  'a voice roughened as if by old smoke',
+  'a thumbnail gone black from an old blow',
+  'a pockmarked face',
+  'a crooked smile that favours one side',
+  'bitten fingernails',
+  'a faded tattoo on one forearm',
+  'ears that stick out',
+  'a stiff shoulder they roll when they think no one is looking',
+  'a white scar under the chin',
+  'very pale eyes',
+  'a dimple in one cheek only',
+  'a slow blink that makes them look half asleep',
+  'a small silver ring in one ear',
+  'a knotted cord worn at the wrist',
+  'a walking stick they lean on more than they admit',
+  // HOOKS 1 (the chair's ruling of 2026-12-21: the store to ninety, a metropolis holds up to 85 people); the second sheet, droppable by revert.
+  'a streak of white in otherwise dark hair',
+  'a split lip long since healed crooked',
+  'a tooth they worry with their tongue',
+  'one shoulder carried higher than the other',
+  'a nose that whistles faintly when they breathe',
+  'thick wrists',
+  'a neck that cracks when they turn their head',
+  'a birthmark the colour of wine at the throat',
+  'a gaze that settles a little to one side of whoever they face',
+  'reddened knuckles',
+  'deep-set eyes under a heavy brow',
+  'a pale patch on one cheek',
+  'a thin white line across the bridge of the nose',
+  'one eyelid that droops',
+  'hair tied back so tightly it pulls at the brow',
+  'a chin they lift when spoken to',
+  'a rash of small burns up one forearm',
+  'a wide mouth, quick to move',
+  'a little finger that will not straighten',
+  'a habit of blinking hard, as if clearing dust',
+  'a frown line on one side only',
+  'a tongue that shows between the teeth when they concentrate',
+  'nails cut very short and very clean',
+  'an ear pierced twice with nothing in it',
+  'a broad, flat thumb',
+  'a hoarse laugh',
+  'lips that move slightly when they read or count',
+  'a long neck',
+  'a smell of woodsmoke that follows them',
+  'a tuft of hair that will not lie flat',
+  'a head held a little to one side, as if listening',
+  'a thread tied round one finger',
+  'a wart beside the nose',
+  'a grip that is firmer than it needs to be',
 ];
 
 // CONTENT-GT-FINAL (Charge 3): each category 4→8 — the survey's thinnest cells. The
@@ -1195,6 +1384,31 @@ export const NPC_FACTION_LOYALTY = {
     // BAR5-THINGS (LAW 4 "the patron"; REVIEW-BAR-5 C30295): a post owed to a patron only where the town keeps posts someone is
     // named to (`appointed post`): never on a household head nobody named
     { text: 'They owe their post to a patron who has started asking for repayment in favours they cannot grant openly.', needs: ['appointed post'] },
+    // HOOKS 1 (the owner's order of 2026-12-21: larger stores): the list doubled.
+    'A decision they gave in haste has been quoted back to them as precedent, by someone they would never have given it to.',
+    'They have been asked to witness a boundary, and both sides have offered them the same gift.',
+    'Someone has been answering letters in their name, politely and well, and they have only just found out.',
+    'A complaint against them has been withdrawn without a word, and they do not know who persuaded the complainant.',
+    "They hold a paper that proves a neighbour's claim and ruins a friend's, and both know it is in their keeping.",
+    'An old favour they did for a family is being called a bribe by people who were not there.',
+    'They counted what was held in common and signed the tally, and it has since been found short.',
+    'Two people have each been told, by someone, that they were promised the same strip of ground.',
+    'They were asked to keep a name off a list, did so, and have now been asked who told them to.',
+    'Someone repeated to them, word for word, a judgement they have not yet given.',
+    'They have learned that a fine they levied was paid by someone other than the person fined, and nobody will say why.',
+    'The person who held their duty before them has begun giving advice to those who dislike their answers.',
+    'They turned away a petitioner last year who has since prospered, and their own requests must now go through that person.',
+    'A dispute they settled by splitting the difference has left both sides certain they were bought.',
+    'They have been thanked, warmly and in public, for a kindness they did not do and would not have done.',
+    'Their name was added to a document after they signed beneath a shorter one.',
+    'They agreed to look the other way once, for a good reason, and the same person is back with a worse one.',
+    'They are the only one left who remembers how an old agreement was really made, and two parties now need them to remember it differently.',
+    'They gave their word on behalf of others without asking them, and the others have just found out what was promised.',
+    'Someone they punished fairly has become well liked, and the story of the punishment is being retold without the reason.',
+    'They have been offered a higher place by people who would need them to stay silent about how the last holder left it.',
+    'A child of an important family did something that cannot be overlooked, and they are the one who saw it.',
+    'They let a small wrong stand to keep the peace, and it has grown into a custom.',
+    'Every side in a quarrel has named them as the one person it would trust to judge, which they do not take as praise.',
   ],
   military: [
     { text: 'Three guards have gone missing in the same district on night patrol. The report filed says they deserted.', needs: ['guardPresence', 'population: ≥ middling'] }, // TAIL-TIES, the chair's ruling (T3): a district, as the government line's (ruling (f))
@@ -1221,6 +1435,31 @@ export const NPC_FACTION_LOYALTY = {
     'One of their best people has asked to be released, and will not say what they are afraid of.',
     'Tracks they were told to ignore lead from the edge of the fields to a camp nobody has reported.',
     'They lost a wager to someone who now wants payment as a closed eye on one particular night.',
+    // HOOKS 1 (the owner's order of 2026-12-21: larger stores): the list doubled.
+    'One of the people under their command salutes an officer who is not there, every morning, and the others have stopped laughing.',
+    'They were promised relief at their post by a date that has passed twice, and the messages have stopped explaining.',
+    'A blade issued under their hand was found where a killing was done, and its mark is in their own book.',
+    'Someone under their command wrote home about what they saw on a certain night, and the letter has been read aloud in the wrong house.',
+    'They gave a password to nine people, and a tenth used it.',
+    'An order reached them a day late, and the day mattered; the messenger insists it was handed over on time.',
+    'They have been asked to speak well of an officer they know to be a coward, and the asking came with a promotion.',
+    'Two of their people swear they saw lights where nobody should be, and a third, who was closer, swears there was nothing.',
+    'They trained someone who now commands people on the other side of a quarrel, and who knows exactly how they think.',
+    'The best of the people under their command cannot read, has hidden it for years, and has just been handed written orders.',
+    'They owe their life to someone they have since been told to arrest.',
+    'A family whose son died under their command sends them a gift on the same day every year, and this year sent a question instead.',
+    'They have counted the people under their command three times this week and reached three different numbers.',
+    "Someone has been drilling young men in a field at dusk, well, and without anyone's leave.",
+    'They punished one of their own harshly to make an example, and have since learned the charge was false.',
+    'A map they drew from memory for their superiors has turned up, copied, in the hands of a carter.',
+    'Their people have started obeying their second a breath faster than they obey them.',
+    'They were told to stand down on a night when something happened, and have never been told who gave the word.',
+    'A veteran under their command has begun to refuse one particular duty, calmly, and will take any punishment rather than explain.',
+    'They accepted a horse as a gift from a man who has since been named in a matter they must look into.',
+    'The rations for their people are a little better than they should be, and they have decided not to ask why.',
+    'Someone has been generous to the people under their command and asks them only about the weather and the hours they keep.',
+    'They have been offered a better command by letter, from a name they cannot find in any list.',
+    'One of their people came back from leave with money, a new scar, and a story that changes with the listener.',
   ],
   religious: [
     'A parishioner confessed something to them three months ago. The information is dangerous. They cannot act on it.',
@@ -1241,6 +1480,25 @@ export const NPC_FACTION_LOYALTY = {
     'A child in their care claims to hear the god speak, and the child has been right three times.',
     'They have stopped believing, have told no one, and still lead the prayers every week.',
     'Someone has been reading the private letters kept in their care, and two of those letters were confessions.',
+    // HOOKS 1 (the owner's order of 2026-12-21: larger stores): the list doubled.
+    'A grave in their keeping has been opened and closed again with great care, and nothing they can find is missing.',
+    'They gave a blessing over a venture that has since ruined three families, and the families have asked what it was worth.',
+    'Someone attends every rite, stands at the back, and leaves before the end; nobody in the congregation knows the face.',
+    'A dying person gave them a thing to pass on and a name to pass it to, and the name belongs to no one living here.',
+    "They have been asked to say whether a child's birth was lawful, and the true answer disinherits the child.",
+    'Two elders of the congregation read the same teaching in opposite ways, and each has asked them to rebuke the other.',
+    'The alms they hand out have been turning up for sale.',
+    'They preached against a sin last month, in general terms, and four people have since come to ask how they knew.',
+    'A rite they have performed for years was taught to them wrongly, and they have just learned what that means for everyone it was said over.',
+    'They were offered a greater charge elsewhere and refused it, and the congregation wants to know what keeps them here.',
+    'A penitent keeps confessing to something that has not happened yet.',
+    'The oldest book in their keeping has a page cut out, cleanly, and the cut is new.',
+    'They buried someone nameless with full rites, and a name, a different one each time, keeps being left on the grave.',
+    'A generous giver wants one thing in return for a new roof: that a certain family be turned away at the door.',
+    'They comforted a widow more warmly than was wise, and the congregation has started counting their visits.',
+    'Someone has been answering the prayers left with them in writing, in a hand that is not theirs, and the answers have been good advice.',
+    'They are certain a recent death was not natural, and the family has asked them, kindly, to say the usual words and no more.',
+    'A rival teacher of the same faith has offered to debate them in public, and they are not sure they would win.',
   ],
   economy: [
     { text: "A shipment they weren't expecting arrived and is now in their warehouse. They don't know who sent it or what to do.", excludes: ['crisis: under_siege', 'route: isolated'] }, // TAIL-TIES, the chair's ruling (T3): goods arrive only by an open route (no siege; not isolated)
@@ -1267,6 +1525,31 @@ export const NPC_FACTION_LOYALTY = {
     'They have quietly stopped paying a supplier who cannot afford to take them to law.',
     'A crate came to them by mistake, and the people who meant to receive it have started asking around for it.',
     'Their apprentice has been offered a partnership by a rival, on condition that the apprentice brings the recipes.',
+    // HOOKS 1 (the owner's order of 2026-12-21: larger stores): the list doubled.
+    "A customer has returned a piece of their work with a complaint that describes someone else's faults exactly.",
+    'They have found that an old account in their books was settled twice, and the second payer has never asked for it back.',
+    'Their prices have been matched to the coin by a rival for a month, as if someone were reading their slate each night.',
+    'A buyer who always haggled has begun paying whatever is asked, and looking over one shoulder while doing it.',
+    'They took on a hand out of pity, and the hand knows the trade better than they do and will not say where it was learned.',
+    'Someone has offered to buy their whole business at a fair price, on condition that they never ask who the buyer is.',
+    "Their name stands on a bond for a partner's venture, and the partner has begun selling off the tools.",
+    'An old customer has left them a debt in a will instead of a payment, and the heirs expect them to collect it from someone dangerous.',
+    'They have been asked to price a thing they are certain was stolen, by someone they cannot afford to refuse.',
+    'Two of their oldest customers have fallen out, and each has said they will take their custom elsewhere if the other is served.',
+    "They undersold a rival to ruin last year, and the rival's child has just asked them for work.",
+    'A sum is missing from their strongbox, and the only other key is held by the person they trust most.',
+    'They have made something flawed for someone important, and it has not failed yet.',
+    'Their best worker has asked for wages in advance three times this season and has begun to flinch at callers.',
+    "A tally they keep for a neighbour's trade shows the neighbour is failing, and the neighbour has just asked them for a loan.",
+    'They were paid in coin that turned out false, and they have already spent half of it.',
+    'A rival has started praising their goods to everyone, loudly, and they cannot work out what it is costing them.',
+    'They hold a pledge against a loan, and the pledge is worth far more than the borrower seems to know.',
+    'An order has come to them that only they could fill, for a thing no honest buyer would want made.',
+    "Their old master's heir says the business was only ever lent to them, and has a paper.",
+    'Someone has been paying their workers a little extra to say what is made, for whom, and when.',
+    'They gave credit to half the street through a hard season, and the street has quietly agreed that nobody will be the first to pay.',
+    'A customer died owing nothing and left them everything, and the family wants to know what they did to earn it.',
+    'They have been keeping two lists of prices, one for friends, and both have been left where anyone could read them.',
   ],
   criminal: [
     { text: "One of their people is talking to the guard. They don't know which one yet. They're watching.", needs: ['guardPresence'] }, // CENSUS-3e: the ledger's declaration
@@ -1287,6 +1570,25 @@ export const NPC_FACTION_LOYALTY = {
     'A rival crew has offered peace, and the offer arrived on the same day one of their people went missing.',
     'Someone in their own crew has been skimming, and the sum matches exactly what a rival is now spending.',
     'A family they once ruined has a son who has just come of age, and he has started asking where they sleep.',
+    // HOOKS 1 (the owner's order of 2026-12-21: larger stores): the list doubled.
+    'A lock they have opened a dozen times had been changed, and whoever changed it left the old one on their own table.',
+    'Someone has been paying their informants more for silence than they pay for talk.',
+    'They moved a thing for a client without asking what it was, and three people have since asked them what it was.',
+    'One of their people has found a conscience, or says so, and has started giving things back.',
+    'A mark they chose at random turned out to know their name and where the takings are kept.',
+    'They have been offered a pardon in exchange for one name, and the name is someone they love.',
+    'The hiding place only they knew has been emptied and swept, and a single coin left in the middle of the floor.',
+    'An old partner is about again after years away, has made no contact, and has been seen twice near where they sleep.',
+    'They took a small job as a favour, and the person robbed has not reported it, which frightens them more than a hue and cry.',
+    'Someone is doing their kind of work on their ground, better, and leaving them a share they did not ask for.',
+    'A youngster they brought in has started keeping a tally of everything, in writing, and says it is only to learn.',
+    'They were paid to frighten someone who did not frighten, and who has since sent them a polite invitation.',
+    'A false name they retired years ago has started running up debts again.',
+    'The person who taught them the trade is dying and wants to confess everything, with names.',
+    "They have been buying a certain official's silence for years, and have just learned the official was never in a position to speak.",
+    'A buyer has paid them double for a thing that is worthless, and they cannot work out what they have really sold.',
+    'Two of their people have fallen in love, and each has separately asked to be let go.',
+    'They keep a second set of friends who think them honest, and one of those friends has just been asked to look into them.',
   ],
   magic: [
     "An experiment failed in a way that shouldn't be possible. The results have been sealed. They're still thinking.",
@@ -1297,6 +1599,15 @@ export const NPC_FACTION_LOYALTY = {
     { text: 'The ward on their vaults was not broken but bypassed, which only someone who knew how it was made could do.', needs: ['magic'] }, // CENSUS-3e: the ledger's declaration
     { text: 'They have two competing theories about what is happening to magic in this region. Both are alarming.', needs: ['magic'] }, // CENSUS-3e: the ledger's declaration
     'Someone has been making inquiries about their past research. Not the published work, the unpublished work.',
+    // HOOKS 1 (the owner's order of 2026-12-21: larger stores): the list doubled.
+    'A book they lent came back with notes in the margin, in their own hand, that they do not remember writing.',
+    'Their assistant has started finishing their work at night, correctly, and by a method they never taught.',
+    'A measurement they have taken every day for years has begun to drift, and only inside their own rooms.',
+    'Someone has paid in advance for an answer to a question they are afraid to look into.',
+    'A rival has published a result they reached first and told no one about.',
+    'They destroyed their notes on one line of inquiry, and someone they have never met has written to ask how it is going.',
+    'An instrument they built to answer to one thing has started answering to a person instead.',
+    'They were asked to confirm that something is harmless, said so, and are no longer sure.',
   ],
   other: [
     "They overheard two people they know settle a bribe, and do not know whom to tell.",
@@ -1339,6 +1650,88 @@ export const NPC_FACTION_LOYALTY = {
     'Their savings were hidden in a place only one other person knew, and the savings are gone.',
     "A neighbour's quarrel with them has gone before the people who settle disputes, and the hearing is next week.",
     'Someone close to them has been ill in a way nobody can name, and recovers whenever one particular visitor stays away.',
+    // HOOKS 1 (the owner's order of 2026-12-21: larger stores): the list doubled.
+    'A key they have never seen before has appeared on their own ring, and it fits a door they pass every day.',
+    'A grave they tend for the family has fresh flowers on it every week, and nobody in the family is leaving them.',
+    'They were paid to carry a message and forgot it for a week, and the person it was meant for has since been hurt.',
+    'Someone has been sleeping under their roof when they are out, and leaves the place cleaner than they found it.',
+    'A debt they paid off years ago has been presented again, with a paper that carries their own mark.',
+    "They were named in a dead neighbour's last words, and nobody will tell them what was said.",
+    'A friend has asked them to swear to something they did not see, and has offered nothing for it, which worries them more.',
+    'They have been left out of a gathering everyone they know was asked to, and no one will say whose doing it was.',
+    'Something of theirs was returned by someone who should not have known whose it was.',
+    "They buried something for a friend years ago, and the friend's heir has come asking where.",
+    'A rumour about them is going round, and the detail in it is one only they and one other person knew.',
+    'Their name has been put forward for a duty they never asked for, by someone who wishes them ill.',
+    "They stood surety for a neighbour's loan, and the neighbour has stopped meeting their eye.",
+    'A dog that is not theirs waits at their door each morning, and its owner has not been seen for days.',
+    'They have been asked to choose between two old friends who no longer speak, and both have set the same day.',
+    'A small sum is left on their step every month, and they have started to depend on it without knowing whose it is.',
+    'Someone has been telling people that they owe a favour, and is collecting on it around the place.',
+    'They recognized a face from a bad time in their past, and the face recognized them.',
+    'A promise of marriage made for them as a child has been remembered by the other family.',
+    "A neighbour's animals have sickened, and theirs is the only name anyone is saying.",
+    'They have found the same small mark chalked on three doors, and their own is one of them.',
+    'A relative they quarrelled with has died and left them one thing: a locked box and no key.',
+    'They agreed to keep a secret before they heard it, and now wish they had asked first.',
+    'A gift arrives for them at every turn of the season, each finer than the last, and never a name with it.',
+    'They were the last to see a neighbour who has not come home, and they have told the story three slightly different ways.',
+    'A thing they sold in good faith has turned out to be worth a great deal, and the buyer has stopped greeting them.',
+    'Their mark is on a paper they do not remember signing, and the paper gives away something that is theirs.',
+    'Two people who hate each other have each started being kind to them in the same week.',
+    'They have noticed that every house they visit loses something small soon after, and others have noticed too.',
+    'A child was left in their doorway with a note that names them and nothing else.',
+    'They owe their life to someone who has now asked for one thing in return, and it is not a small thing.',
+    'Somebody has been mending their fence and sweeping their step by night, and they do not find it kind.',
+    "They gave evidence in a quarrel years ago, and the loser's family has moved in across the way.",
+    'A thing they threw away has been brought back to them twice, wrapped, by someone who does not knock.',
+    'They have learned by accident what a neighbour is truly worth, and the neighbour has learned that they know.',
+    'A friend who seemed to be dying told them where something is hidden, and the friend has since recovered.',
+    "They hold the only key to a neighbour's strongbox, and the neighbour has died without saying who should have it.",
+    'Someone has been copying the way they dress and speak, and has started calling on the people they know.',
+    'They kept quiet when someone else took the blame for a thing they did, and that person has just come to ask them why.',
+    'A wager they made as a joke has been won by the other party, who is not treating it as a joke.',
+    // HOOKS 1 (the chair's ruling of 2026-12-21: the list to 120); the second sheet, droppable by revert.
+    'They promised a dying friend to look after someone, and that someone has turned out to have enemies.',
+    'A neighbour has been wearing something that was buried with a member of their family.',
+    'They have been given the wrong change, in their favour, by the same person three times running.',
+    'Their roof was mended while they were away, and the bill has gone to someone they have never heard of.',
+    'A song about them is being sung where they cannot quite hear the words.',
+    'They share a name with someone who has done something unforgivable, and people have stopped asking which one they are.',
+    'An old sweetheart has moved into the same street, married, and nods to them as to a stranger.',
+    'They were given a fine thing in thanks, and have since seen its twin on someone who says theirs was stolen.',
+    'Only one other person still alive knows what they did years ago, and that person has started drinking.',
+    'They were chosen to hold the stakes in a wager, and one of the parties has died.',
+    'They have been asked to stand sponsor to a child whose father nobody will name.',
+    'Someone who did them a good turn asked only for their name in return, and has been using it.',
+    "They wrote two letters in one evening and are fairly sure they sealed each in the other's cover.",
+    'A thing they said in drink has become a promise in the mouths of those who heard it.',
+    'They cannot find the paper that proves the roof over their head is theirs, and someone has politely asked to see it.',
+    "A neighbour's child follows them everywhere and has started repeating what they say at home.",
+    'They have been left a share in something by a person they wronged, and cannot tell whether it is forgiveness.',
+    'Someone they turned away from their door on a bad night was found dead in the morning.',
+    'They have paid a small sum every month for years for a reason nobody remembers, and the collector has just stopped coming.',
+    'Two people have come to them separately to ask whether the other can be trusted.',
+    'A youth they once caught stealing and let go has grown up and come to thank them, a little too publicly.',
+    'They buried a keepsake in the wrong place years ago, and someone is about to dig there.',
+    'The friend who always loses to them at dice has started winning, and smiling.',
+    'They have been asked to speak at a burial for someone they could not stand.',
+    'A new neighbour knows the inside of their house too well for a first visit.',
+    'They overpaid a debt by mistake, and the lender insists the sum was exact.',
+    "They have been asked to keep a neighbour's savings safe from the neighbour's own family.",
+    'Something they made or mended has been used to hurt someone.',
+    "They know who has been stealing from a neighbour, and it is the neighbour's own child.",
+    'A bargain they struck on a handshake is remembered differently by the other hand.',
+    'They have been sent the bill for a funeral they did not order, for a person they do not know.',
+    'Someone sits where they used to sit, and nobody has told them why.',
+    'They were taught a remedy by their grandmother, and the last person they gave it to has not woken.',
+    'A neighbour they nursed through an illness has left without thanks and has been speaking ill of the care.',
+    'They kept a lost thing in hope of a reward, and now no reward is offered and the owner is in real need.',
+    'An old enemy has asked, through a friend, to be forgiven before dying, and wants an answer today.',
+    'A meal they cooked for a gathering made no one ill but one, and that one is important.',
+    'They are the only witness to a kindness that the doer wants kept secret and the receiver wants known.',
+    'People have begun asking their advice on a matter they know nothing about, because of something a friend said of them.',
+    'They took the blame for something small long ago, and it is now being counted as the first of several.',
   ],
   small_settlement: [
     { text: 'Everyone in the settlement is behaving slightly differently toward a visitor from outside. Not unfriendly, careful.', excludes: ['crisis: under_siege', 'crisis: plague_onset'] }, // TAIL-TIES-2 (the inheritor of (T7)'s walk; the chair's ruling (T3)): an outsider comes only where the roads are open
@@ -1359,6 +1752,25 @@ export const NPC_FACTION_LOYALTY = {
     { text: 'An outsider has offered to buy the best field for twice what it is worth, and the owner is tempted.', excludes: ['crisis: under_siege', 'crisis: plague_onset'] }, // TAIL-TIES-2 (the inheritor of (T7)'s walk; the chair's ruling (T3)): an outsider comes only where the roads are open
     'The oldest family has started keeping its children indoors after dark, and will not say what they saw.',
     'A letter came for a neighbour who has been dead for years, and the seal on it is one nobody here knows.',
+    // HOOKS 1 (the owner's order of 2026-12-21: larger stores): the list doubled.
+    'The bell that calls people in was rung last night, and everyone was already home.',
+    'One house keeps a place laid at table for someone, and the family gives a different name each time they are asked.',
+    'Every household has been missing one small thing since the last feast, and nobody wants to be the first to accuse.',
+    'A stone with a name cut in it was turned up in digging, and the name is that of someone still alive.',
+    'The two oldest neighbours have not spoken in forty years, and one has just sent the other a gift.',
+    'Somebody has been mending things by night, a gate, a roof, a broken step, and nobody will own to it.',
+    'The dogs here all bark at one doorway and nowhere else.',
+    'A sum collected for the common need has been counted by three people, who reached three totals.',
+    'The best house has stood empty since its family left, and a light was seen in it this week.',
+    'Children here have a counting rhyme that names a neighbour, and the neighbour wants to know who taught it to them.',
+    'Everyone agrees there was a fire once, and no two people agree on which house it was.',
+    'One household has stopped coming to gatherings, sends its share on time, and has hung its shutters with cloth.',
+    'Someone has been leaving a share of everything at one door, and the people behind that door say they never asked.',
+    'A marriage everyone expected has been called off, and both families are being very polite about it.',
+    'The oldest tree on the boundary was felled in the night, and it stood on the line between two holdings.',
+    'Someone has paid what one family owed to every neighbour at once, and the family is frightened rather than pleased.',
+    'A grave marker has been moved a few paces, neatly, and the ground under its old place has been dug.',
+    'People here have begun barring their doors, which they never did, and nobody will say what started it.',
   ],
 };
 
@@ -1888,7 +2300,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
     tension: pairProse('t', [
       { line: (r, s) =>
         `The contract is up for renewal. ${s.name} has been approached by a competitor. ${r.name} doesn't know yet.`, colour: true },
-      { line: (r, s) => `${s.name}'s men have started asking what exactly they are guarding. ${r.name} prefers them incurious.`, colour: true },
+      { line: (r, s) => `${s.name}'s people have started asking what exactly they are guarding. ${r.name} prefers them incurious.`, colour: true },
       { line: (r, s) => `The last shipment was short, and ${r.name} and ${s.name} each privately blame the other. The next one will settle the question.`, colour: true },
       { line: (r, s) =>
         `${r.name} has cut ${s.name}'s fee by a fifth. ${s.name}'s people still guard the wagons, but more slowly.`, colour: true },
@@ -1911,7 +2323,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s, f) =>
         `${r.name} blesses whatever ${s.name}'s ${f.body} enforces, and nobody dares ask which of the two has the final word.`, colour: true },
       { line: (r, s, f) =>
-        `${r.name} preaches the cause and ${s.name} raises the men. The shrine's coffers pay for the ${f.body}'s swords.`, needs: ["institution: temple"] },
+        `${r.name} preaches the cause and ${s.name} raises the fighters. The shrine's coffers pay for the ${f.body}'s swords.`, needs: ["institution: temple"] },
       { line: (r, s, f) =>
         `${s.name}'s ${f.members} take their oaths before ${r.name}'s altar. To ${r.name}'s faithful, ${s.name}'s orders carry the weight of scripture.`, colour: true },
       { line: (r, s) =>
@@ -1928,7 +2340,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s, f) =>
         `${r.name} has declared a holy day on which no ${f.member} may bear arms. ${s.name} has a patrol scheduled for it.`, colour: true },
       { line: (r, s) =>
-        `${s.name}'s men have started praying at a different shrine. ${r.name} counts the empty places at every service.`, needs: ["institution: temple"] },
+        `${s.name}'s people have started praying at a different shrine. ${r.name} counts the empty places at every service.`, needs: ["institution: temple"] },
       { line: (r, s) =>
         `${r.name} wants an armed march against a rival sect. ${s.name} has counted the cost in men and wants to wait a year.`, colour: true },
       (r, s, f) =>
@@ -1962,7 +2374,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) => `A visiting cleric has asked to audit the shrine's books. ${s.name} has offered to handle it.`, needs: ["institution: temple"] },
       { line: (r, s) => `${r.name} has started keeping a second set of records. Confession, of a kind.`, colour: true },
       { line: (r, s) =>
-        `A member of ${r.name}'s congregation saw ${s.name}'s men carrying crates out of the shrine at night, and has asked ${r.name} about it twice.`, needs: ["institution: temple"] },
+        `A member of ${r.name}'s congregation saw ${s.name}'s people carrying crates out of the shrine at night, and has asked ${r.name} about it twice.`, needs: ["institution: temple"] },
       { line: (r, s) =>
         `${s.name} wants to store weapons beneath ${r.name}'s altar. ${r.name} has refused once and been asked again.`, colour: true },
       { line: (r, s) =>
@@ -2149,9 +2561,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
         // BAR4-CLOSE-SWEEP (the chair's PD1, 2026-11-16): ITS TWIN where the pair shares no place (as desc 3, 4, 6 carry theirs), so the
         // pool keeps its eight lines for every pair; the twin names no successor (`successor` is the line's, never the twin's)
         twin: (r, s) => `${r.name} once told a full room that ${s.name} was the best pupil they had taught. ${r.name} has not said it since.` },
-    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} still gives ${s.name} advice now and then, unasked, and ${s.name} still hears out every word of it.`, colour: true },
+    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} taught ${s.name} patience, which ${r.name} never managed to learn.`, colour: true },
     ]),
@@ -2167,9 +2579,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} has asked ${s.name} for a loan. It is the first time a debt between teacher and student has run that way.`, colour: true },
       { line: (r, s) => `${s.name} has begun teaching ${r.name}'s methods as ${s.name}'s own.`, colour: true },
-    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} has stopped answering ${r.name}'s advice, though ${s.name} still follows most of it.`, colour: true },
+    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} means to take a pupil this year and has not yet asked ${r.name}'s blessing.`, colour: true },
     ]),
@@ -2196,9 +2608,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} and ${s.name} sit on opposite sides of most questions and vote together on the few that touch their shared interests.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 'both', // BAR3-PEOPLE (P5, C27108): a vote is cast only from a seat; its twin where the roster gives none
         twin: (r, s) => `${r.name} and ${s.name} take opposite sides of most questions and stand together on the few that touch their shared interests.` },
-    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} cannot finish what they have started without ${s.name}'s help, and ${s.name} cannot finish theirs without ${r.name}'s. Neither lets the other forget it.`, colour: true },
+    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} needs ${s.name}'s goodwill this year, and ${s.name} will need ${r.name}'s the next. Both of them have counted the years.`, colour: true },
       { line: (r, s) =>
@@ -2225,9 +2637,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
       // opposite sides of most questions …", true everywhere), and the pair closure has no town facts to write a twin by: measured,
       // it silenced the description in 49 towns of the fresh 300 and moved the tie. The copy's keeper is no office.
       { line: (r, s) => `${s.name} has written down what ${r.name} owes and left a sealed copy with a third party.`, colour: true },
-    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} wants the arrangement with ${s.name} written down and witnessed. ${s.name} would rather keep it a matter of word.`, colour: true },
+    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name}'s year of need has come early, and ${s.name} has not yet decided how generous to be.`, colour: true },
       { line: (r, s) =>
@@ -2257,9 +2669,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
         `${r.name} and ${s.name} signed a pact after their last quarrel cost them both. They keep to its terms exactly.`, colour: true },
       { line: (r, s) =>
         `${r.name} and ${s.name} are allies with separate interests. They meet to coordinate and leave by different doors.`, colour: true },
-    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} and ${s.name} want the same thing for the settlement, for different reasons, and keep their reasons to themselves.`, colour: true },
+    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} and ${s.name} are allies on one matter only, agreed in plain terms, and never stretch it to anything else.`, colour: true },
     ]),
@@ -2277,9 +2689,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
         `${r.name} and ${s.name} both want the same office, and the alliance cannot survive one of them winning it.`, colour: true },
       { line: (r, s) =>
         `${s.name} has asked ${r.name} to back a candidate ${r.name} distrusts. Refusing would cost the alliance its majority.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },
-    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} has asked ${r.name} for those reasons at last, and ${r.name} has not decided how much to say.`, colour: true },
+    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} has asked ${r.name} to stretch the alliance to a second matter. ${r.name} has not said yes or no.`, colour: true },
     ]),
@@ -2328,7 +2740,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} owes ${s.name} for an old kindness. Neither mentions it, and both know exactly how much is still owed.`, colour: true },
       { line: (r, s) =>
-        `${s.name} paid ${r.name}'s bail eleven years ago and has never mentioned it. ${r.name} mentions it to no one.`, colour: true },
+        `${s.name} once paid a fine that would have ruined ${r.name} and has never mentioned it. ${r.name} mentions it to no one.`, colour: true },
       { line: (r, s) =>
         `${r.name} owes ${s.name} a large sum in coin, borrowed in a bad year and repaid in small amounts ever since.`, colour: true },
       { line: (r, s) =>
@@ -2337,9 +2749,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${s.name} nursed ${r.name} through a winter fever when no one else would come. ${r.name} still owes the debt and still knows it.`, colour: true },
       { line: (r, s) => `${r.name} borrowed ${s.name}'s good name to win a post. ${s.name} has never asked for it back.`, colour: true },
-    ], null, true, [ // BAR3-PEOPLE-2 (C35097): debtor first; the pair's one debt; GOALS-1 (GR3): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} once spoke up for ${r.name} when it cost ${s.name} something to do it. ${r.name} has never been asked for anything in return.`, colour: true },
+    ], null, true, [ // BAR3-PEOPLE-2 (C35097): debtor first; the pair's one debt; GOALS-1 (GR3): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} stood surety for ${r.name} once, and ${r.name} has kept every term since so that ${s.name} would never have to pay.`, colour: true },
     ]),
@@ -2357,9 +2769,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) => `${r.name} has refused ${s.name} a small favour for the first time in years.`, colour: true },
       // BAR3-PEOPLE (P1, C31676 C44190): the creditor may hold the seat (a monarch, a governor): no ruin is claimed
       { line: (r, s) => `${s.name} has begun to count the debt ${r.name} owes among ${s.name}'s assets, and has had it written down before witnesses.`, colour: true },
-    ], null, true, [ // BAR3-PEOPLE-2 (C35097): debtor first; the pair's one debt; GOALS-1 (GR3): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} has asked ${r.name} to speak up for someone else, as ${s.name} once spoke up for ${r.name}.`, colour: true },
+    ], null, true, [ // BAR3-PEOPLE-2 (C35097): debtor first; the pair's one debt; GOALS-1 (GR3): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name}'s surety for ${r.name} still stands, and ${s.name} would like to be released from it.`, colour: true },
     ]),
@@ -2375,10 +2787,10 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} and ${s.name} are family, but in business they deal with each other as if they were not related.`, colour: true },
       { line: (r, s) =>
-        `${r.name} married into ${s.name}'s family. ${s.name} opposed the match and still calls ${r.name} by surname.`, colour: true },
+        `${r.name} married into ${s.name}'s family. ${s.name} opposed the match and ${readNameParts(r.name).second || /^\{\w+\}$/.test(String(r.name)) ? `still calls ${r.name} by surname` : `has never once called ${r.name} kin`}.`, colour: true }, // NAME FORMS BUILD 2: "by surname" only of a name with a second part (a ledger's slot token, "{A}", reads as the declared line)
       { line: (r, s) =>
-        `${r.name} and ${s.name} are cousins on opposite sides of the settlement's politics. Their grandmother still seats them together.`, colour: true },
-      { line: (r, s) => `${s.name} is ${r.name}'s half-sibling, raised in the same house and left out of the same will.`, colour: true },
+        `${r.name} and ${s.name} are cousins on opposite sides of the settlement's politics. The family still seats them together.`, colour: true },
+      { line: (r, s) => `${s.name} is ${r.name}'s half-sibling, and the two were left out of the same will.`, colour: true },
       { line: (r, s) =>
         `${r.name} and ${s.name} are in-laws. They are polite at family dinners and avoid each other everywhere else.`, colour: true },
       { line: (r, s) =>
@@ -2410,7 +2822,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `The quarrel between ${r.name} and ${s.name} is old enough that no one else remembers the cause. They remember. They have simply stopped explaining.`, colour: true, trust: 'none' },
       { line: (r, s) => // BAR4-PEOPLE (P1, C18833; the chair's TI1): a silence needs the two to carry no other tie (5 towns of the 720)
-        `${r.name} testified against ${s.name} in a case ten years ago. ${s.name} lost a fortune and has not spoken to ${r.name} since.`, contact: 'none', needs: ['lone tie'], trust: 'none' },
+        `${r.name} once testified against ${s.name} in a case. ${s.name} lost a fortune and has not spoken to ${r.name} since.`, contact: 'none', needs: ['lone tie'], trust: 'none' },
       { line: (r, s) =>
         `${s.name} took the post ${r.name} had been promised. ${r.name} has treated ${s.name} as an enemy from that day.`, colour: true, trust: 'none' },
       { line: (r, s) =>
@@ -2432,6 +2844,15 @@ export const STRESS_ECONOMIC_EFFECTS = {
     ]),
     type: 'enemy',
   },
+  // TIES 2 (the owner's order of 2026-12-21, "Update and expand ties and quarrels"): THE NEW KINDS, joined here so every
+  // reader of the store (the draw's key, the re-render, the walkers) reads them as it reads the standing kinds. Their
+  // lines are data/people/widenedTieLines.js; a rolled kind widens into one by generators/npc/tieWiden.js, never by the roll.
+  ...Object.fromEntries(Object.entries(WIDENED_TIE_LINES).map(([key, row]) => [key, {
+    label: row.label,
+    desc: pairProse('d', row.desc),
+    tension: pairProse('t', row.tension),
+    type: row.type,
+  }])),
 };
 
 // THE HANDLER TIE'S ARCHETYPES (the allegiance train, car 1, ALLEGIANCE-CAR1, 2026-11-08; the design §1.5): an
@@ -2707,3 +3128,4 @@ export const CRIMINAL_SECRET_HOLDER_TAGS = Object.freeze({
   // the holder has a business partner
   "Their business partner died of natural causes that weren't entirely natural": Object.freeze(['trade', 'merchant', 'criminal', 'other']),
 });
+import { readNameParts } from './people/nameParts.js'; // NAME FORMS BUILD 2: the tie line's "by surname" reads the name's parts; at the end, so no cited line moves

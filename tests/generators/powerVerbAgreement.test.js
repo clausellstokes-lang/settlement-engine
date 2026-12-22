@@ -64,8 +64,9 @@ describe('the fractured town\'s pressure sentence (narrativeText.js, drawn in na
     const row = PRESSURE_SENTENCES.politically_fractured({ name: 'Ashford', topFaction: 'Merchant Guilds', govFaction: 'Elder Council' })
       .map(textOf).find((t) => /has no effective government/.test(t)) || '';
     expect(row).toContain('; the Merchant Guilds controls one district'); // the template, untouched (its ledger and census read it)
-    expect(born['r2s-politically_fractured-town-1'].pressureSentence).toContain('; the Religious Authorities control one district and the institutions inside it, a rival controls another,');
-    expect(born['r2s-politically_fractured-city-1'].pressureSentence).toContain('; the Merchant Guilds control one district and the institutions inside it, a rival controls another,');
+    // the chair's ruling of 2026-12-21: "Religion" takes no article in a sentence (data/basePowerNames.js :: BASE_POWER_WORDS)
+    expect(born['r2s-politically_fractured-town-1'].pressureSentence).toContain('; Religion controls one district and the institutions inside it, a rival controls another,');
+    expect(born['r2s-politically_fractured-city-1'].pressureSentence).toContain('; the Merchants control one district and the institutions inside it, a rival controls another,');
   });
 });
 
@@ -73,7 +74,9 @@ describe('a secret, as born (stressInstitutionEffects.js, filled in npcGenerator
   it('"information that the Merchant Guilds consider proprietary" (the town the census measured)', () => {
     const secrets = (born['r2s-indebted-town-1'].npcs || []).map((/** @type {any} */ n) => String(n?.secret?.what ?? '')).filter((t) => /proprietary/.test(t));
     expect(secrets.length, 'the measured secret is still drawn in this town').toBeGreaterThan(0);
-    expect(secrets.filter((t) => /Guilds considers/.test(t))).toEqual([]);
-    expect(secrets.some((t) => /information that the Merchant Guilds consider proprietary/.test(t))).toBe(true);
+    // re-aimed (2026-12-21): a town born now names the plural powers by their simpler names, so the negative reads the
+    // plural names it can print, old and new: never "the Merchants considers"
+    expect(secrets.filter((t) => /\b(?:Guilds|Merchants|Artisans|Mages) considers\b/.test(t))).toEqual([]);
+    expect(secrets.some((t) => /information that the Merchants consider proprietary/.test(t))).toBe(true);
   });
 });

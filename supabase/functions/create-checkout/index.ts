@@ -365,7 +365,7 @@ export async function handleCreateCheckout(
     // saved settlement at checkout, the durable-rights entitlement (108) binds
     // to it. It is verified for ownership below and stashed in the session
     // metadata; the webhook grants the right on the paid session.
-    const { product, checkoutToken, redeemCode, saveId, settlement, savePaymentMethod, captchaToken } = await req.json();
+    const { product, checkoutToken, redeemCode, saveId, settlement, savePaymentMethod, captchaToken, startedFrom } = await req.json();
     // The abolished set is consulted BEFORE the catalog, so the refusal is
     // explicit rather than incidental: it survives someone re-adding a price row.
     if (ABOLISHED_PRODUCTS.has(product)) {
@@ -629,11 +629,14 @@ export async function handleCreateCheckout(
           // caller has already BOUGHT with reads differently (truthful to the
           // one user it cannot leak to). mode_mismatch consumed NO redemption —
           // the code stays usable on the correct purchase type.
-          redeemNotice = reservation?.reason === 'already_used'
-            ? 'That code has already been redeemed on this account, so this purchase continues at the regular price.'
+          // A reservation that could not be read says nothing about the code.
+          redeemNotice = reserveErr
+            ? 'The code was not checked. Try again.'
+            : reservation?.reason === 'already_used'
+            ? 'This account has used that code.'
             : reservation?.reason === 'mode_mismatch'
               ? 'That code does not apply to this type of purchase, so this purchase continues at the regular price.'
-              : 'That code could not be applied, so this purchase continues at the regular price.';
+              : 'That code is not valid. Check it and try again.';
         } else {
           redemptionId = reservation.redemption_id as string;
           if (reservation.kind === 'free_month' && typeof reservation.stripe_coupon_id === 'string' && reservation.stripe_coupon_id) {
@@ -675,6 +678,20 @@ export async function handleCreateCheckout(
         save_id: verifiedSaveId ?? '',
       },
     };
+    // A SIGNED-IN BUYER COMES BACK TO THE PAGE THE CHECKOUT WAS OPENED FROM (sheet 7, rows 760, 762): the settlement's own
+    // page for its PDF, paid or turned back; Pricing, or Account's own list, for a plan or a pack turned back. The page is
+    // one of these three, chosen here: nothing of the caller's text rides the address. A buyer without an account keeps the
+    // addresses above.
+    if (user && (!isAnonymousProduct || verifiedSaveId)) {
+      const site = clientUrl.replace(/\/+$/, '');
+      const page = verifiedSaveId
+        ? `${site}/settlements/${encodeURIComponent(verifiedSaveId)}?`
+        : startedFrom === 'account' ? `${site}/account?section=subscription&` : `${site}/pricing?`;
+      if (verifiedSaveId) {
+        sessionParams.success_url = `${page}checkout=success&product=${product}&session_id={CHECKOUT_SESSION_ID}`;
+      }
+      sessionParams.cancel_url = `${page}checkout=cancelled&product=${product}`;
+    }
     if (stripeCustomerId) {
       sessionParams.customer = stripeCustomerId;
     } else if (user?.email) {

@@ -43,7 +43,7 @@ const READER = /** @type {Array<[string, string, string, string]>} */ ([
   ['r2r-metropolis-43', 'The Guild Alliance', 'Suppressed', 'Established merchant community; fund civic works and expect access to the hall in return.'],
 ]);
 /** the control: a claim in its hall form beside a word that fell and does not deny it (Strong to Significant) */
-const KEEP = /** @type {[string, string, string, string]} */ (['r2r-metropolis-31', 'Military/Guard', 'Significant', 'Standing army with genuine political weight; command appointments are patronage, and the hall knows it.']);
+const KEEP = /** @type {[string, string, string, string]} */ (['r2r-metropolis-31', 'Military', 'Significant', 'Standing army with genuine political weight; command appointments are patronage, and the hall knows it.']);
 
 /** @type {Record<string, any>} */
 const towns = {};

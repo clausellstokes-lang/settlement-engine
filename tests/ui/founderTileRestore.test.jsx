@@ -69,18 +69,25 @@ beforeEach(() => { fetchFounderSeatsRemaining.mockReset(); startCheckout.mockRes
 afterEach(cleanup);
 
 describe('FounderTile — P7 chair meter (#15)', () => {
-  test('renders the live chairs-HELD count AND a filled meter at the held fraction', async () => {
+  // RE-AIMED (sheet 7, row 765): the count says in words what the meter drew; the bar and the boxes are gone.
+  test('renders the live chairs-HELD count in words, on the paper: no bar, no ground, no shadow', async () => {
     // 18 of 30 unheld ⇒ 12 held ⇒ 40% filled. The count reads in the Hall's own
     // vocabulary: a chair is held, never "remaining" for sale.
     fetchFounderSeatsRemaining.mockResolvedValue(18);
     const { container } = render(<FounderTile />);
     await screen.findByText(new RegExp(`12 of ${FOUNDER_SEAT_CAP} chairs held`));
-    // The meter is a two-channel companion to the count: aria-hidden track + fill.
-    const track = container.querySelector('[aria-hidden="true"]');
-    expect(track).not.toBeNull();
-    const fill = track.querySelector('div');
-    expect(fill).not.toBeNull();
-    expect(fill.style.width).toBe('40%');
+    const all = [...container.querySelectorAll('*')];
+    expect(all.length).toBeGreaterThan(4);
+    expect(container.querySelector('[aria-hidden="true"]')).toBeNull();
+    expect(all.filter((el) => /background|box-shadow|border-radius|border:/.test(el.getAttribute('style') || ''))).toEqual([]);
+    // the list above ends in a hairline; the part draws its own once the purchase controls stand between them
+    expect(container.firstElementChild.style.borderTop).toBe('');
+    cleanup();
+    vi.stubEnv('VITE_LAUNCH_CONTROLS_SHOWN', 'true');
+    const shown = render(<FounderTile />);
+    expect(shown.container.firstElementChild.style.borderTop).toContain('var(--oc-ink-hairline)');
+    vi.unstubAllEnvs();
+    expect((await screen.findByRole('link', { name: 'Request a chair' })).className).toBe('sg-btn sg-btn--plain');
   });
 
   test('says nothing about seats remaining, one-time payment, or a price', async () => {

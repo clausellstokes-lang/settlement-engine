@@ -8,7 +8,7 @@ import { fetchPaidDossierSaveId } from './dossierEntitlements.js';
 import { WAITS_BEFORE_SUPPORT, endPaidReturn, paidReturn, tellPaidReturn } from './paidReturn.js';
 
 /**
- * @param {{ verifySession: (sessionId: string) => Promise<any>, store: any, toast: (t: { text: string, persistent: boolean }|null) => void,
+ * @param {{ verifySession: (sessionId: string) => Promise<any>, store: any, toast: (t: { text: string, persistent: boolean, onPage?: string }|null) => void,
  *   stopped: () => boolean, words: { waiting: string, notYetConfirmed: (sessionId: string|null) => string, unconfirmed: string, unlocked: string } }} deps
  */
 export async function awaitPaidPdf({ verifySession, store, toast, stopped, words }) {
@@ -37,6 +37,6 @@ export async function awaitPaidPdf({ verifySession, store, toast, stopped, words
   }
   endPaidReturn();
   if (outcome === OUTCOME.FAILED) { toast({ text: words.unconfirmed, persistent: true }); return; }
-  toast({ text: words.unlocked, persistent: false });
-  setTimeout(() => { if (!stopped()) toast(null); }, 4000);
+  // no clock on it: it stands until they leave the page it was said on (sheet 7 of the second pass, row 760)
+  toast({ text: words.unlocked, persistent: false, onPage: window.location.pathname });
 }

@@ -1,0 +1,23 @@
+PEOPLE yoruba; seed "sample-west-0"; culture west_african; tier town
+TOWN: Ile-pupa
+  Taye Adio (the watch captain)
+  Motunrayo Adunni (Alderman)
+  Talabi Asake (the smelt master)
+  Akinleye Ajani (the dean)
+  Talabi Ajike (the grove elder)
+  Talabi Abike (the granary reeve)
+  Abeni Arike (the warehouse factor)
+  Ajayi Adio (the tavern keeper)
+  Abeni Abebi (the house boss)
+  Adisa Adigun (the bowyer)
+  Ojo Ariyo (the senior craft-guild master)
+  Taiwo Atunke (the innkeeper)
+LINES: label West-African-inspired; scope: Walled towns of earth, their compounds and markets, under a ruler and a council of titled officers.
+  built: Rooms of earth, round and square, gather around the open yard of each household's compound.
+  civic: The titled officers advise the throne and, when they must, stand against it.
+  exchange: Kola travels north from the forest, and salt, cloth, and copper come south in return.
+  food: What it puts on the table itself is the day's catch.
+  sacred: The past is kept in words spoken aloud, and those who keep a family's words are honoured guests.
+  defence: Bowmen muster from the quarters, and horsemen ride out where the open country allows.
+  social: Praise names spoken aloud carry a person's standing and the deeds of their family.
+  detail: compound walls of red earth enclose shaded yards

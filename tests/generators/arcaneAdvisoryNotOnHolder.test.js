@@ -39,17 +39,17 @@ describe('AR-13: the power that holds the seat is not told it stands outside it'
     expect(town.name).toBe('Novoichi');
     const chain = rulingChainOf(town, { audience: 'owner' });
     expect(chain.power?.name).toBe('Arcane Council');
-    expect(chain.faction?.name).toBe('Arcane Orders');
+    expect(chain.faction?.name).toBe('Mages');
   });
 
   it('the holder\'s card carries no advisory line, and still speaks', () => {
-    const holder = town.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Arcane Orders');
+    const holder = town.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Mages');
     const desc = String(holder?.desc || '');
     expect(desc.length, 'anti-vacuity: the card has a description').toBeGreaterThan(0);
-    expect(ADVISORY_LINES.filter((l) => desc.includes(l)), `Arcane Orders: ${desc}`).toEqual([]);
+    expect(ADVISORY_LINES.filter((l) => desc.includes(l)), `Mages: ${desc}`).toEqual([]);
   });
 
   it('the holder is read for the audience that prints it: the players\' page names the same holder', () => {
-    expect(rulingChainOf(town, { audience: 'reader' }).faction?.name).toBe('Arcane Orders');
+    expect(rulingChainOf(town, { audience: 'reader' }).faction?.name).toBe('Mages');
   });
 });

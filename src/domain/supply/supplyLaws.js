@@ -20,29 +20,17 @@
  * packs (`SUPPLY_FACTION_WANTS`) names its want's first good, the one wanted; a label that wants nothing is law 12's, refused
  * under its own label (`label: 'wantRefused'`). Pure; nothing of it is a gate over the corpus.
  */
-import { SUPPLY_GOODS, CARRIED_KINDS, supplyGoodsOfName, SUPPLY_FACTION_WANTS } from '../../data/supplyGoods.js';
+import { SUPPLY_GOODS, CARRIED_KINDS, SUPPLY_FACTION_WANTS } from '../../data/supplyGoods.js';
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { SUPPLY_TABLES } from './supplyAccount.js';
-
-/** The marks the code appends to a good's name in a trailing bracket (SUPPLY 1's STATE, G1 (c)), struck before a name is resolved. */
-export const TRAILING_MARKS = Object.freeze(['barrel', 'sheaf', 'bottled', 'basic', 'minor', 'bulk', 'bulk contract', 'transit', 'naval route only', 'taxed by occupation', 'a little, beside its own harvest', 'weapons']);
+import { TRAILING_MARKS, goodsOfListName } from './listNameGoods.js';
+// The two names a printed list reads live in their own leaf (BOOT 1, STOP 1 (i)); exported here as before.
+export { TRAILING_MARKS, goodsOfListName };
 
 /** @param {unknown} v @returns {any[]} */
 const arr = (v) => (Array.isArray(v) ? v : []);
 /** @param {string} x @param {string} y */
 const byCode = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
-
-/**
- * The goods a printed name means, or null: whole first, then with a code's trailing mark struck.
- * @param {string} name @returns {readonly string[] | null}
- */
-export function goodsOfListName(name) {
-  const whole = supplyGoodsOfName(name);
-  if (whole) return whole;
-  const m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(String(name));
-  if (m && TRAILING_MARKS.includes(m[2].trim().toLowerCase())) return supplyGoodsOfName(m[1]);
-  return null;
-}
 
 /** @param {any} record @param {'primaryImports' | 'primaryExports'} field */
 function listOf(record, field) {

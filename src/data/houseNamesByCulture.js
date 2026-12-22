@@ -16,8 +16,11 @@
  * @enforced-by tests/domain/display/houseNamesSeam.test.js
  * @type {Readonly<Record<string, Readonly<Record<string, string>>>>}
  */
+// CULTURES WIRE 1 (the chair's ruling (b)): the West-African-inspired culture's faith's houses print the plain cells (a shrine
+// and its plural); the Grove Circle is every culture's plain cell. No house of its peoples' own word was admitted. The
+// East-African-inspired culture the same, and its highland people's two words: Katama (the royal seat), Gebeya (the market square).
 export const HOUSE_NAMES_BY_CULTURE = Object.freeze({
-  'Druid Circle': Object.freeze({ plain: 'Grove Circle', arabic: 'Grove Circle', east_asian: 'Grove Circle', mesoamerican: 'Grove Circle', south_asian: 'Grove Circle', steppe: 'Grove Circle', latin: 'Grove Circle', germanic: 'Grove Circle', slavic: 'Grove Circle', greek: 'Grove Circle', norse: 'Grove Circle' }),
+  'Druid Circle': Object.freeze({ plain: 'Grove Circle', arabic: 'Grove Circle', east_asian: 'Grove Circle', mesoamerican: 'Grove Circle', south_asian: 'Grove Circle', steppe: 'Grove Circle', latin: 'Grove Circle', germanic: 'Grove Circle', slavic: 'Grove Circle', greek: 'Grove Circle', norse: 'Grove Circle', west_african: 'Grove Circle', east_african: 'Grove Circle' }),
   'Daily markets': Object.freeze({ south_asian: 'Daily bazaars' }),
   'District markets (5-10)': Object.freeze({ south_asian: 'District bazaars' }),
   'Annual fair': Object.freeze({ east_asian: 'Temple fair', south_asian: 'Temple fair' }),
@@ -25,8 +28,8 @@ export const HOUSE_NAMES_BY_CULTURE = Object.freeze({
   'International trade center': Object.freeze({ east_asian: 'Office of foreign trade', south_asian: 'Foreign merchants\' exchange', arabic: 'Foreign merchants\' hall', mesoamerican: 'Merchants\' house', steppe: 'Foreign merchants\' hall', latin: 'Emporium', slavic: 'Merchants\' court', greek: 'Emporium', norse: 'Trading hall', celtic: 'Strangers\' market' }),
   'Wayside inn': Object.freeze({ south_asian: 'Wayside rest house', celtic: 'Wayside hostel' }),
   'Travelers\' inn': Object.freeze({ south_asian: 'Travelers\' rest house', celtic: 'Hostel' }),
-  'Access to parish church': Object.freeze({ east_asian: 'Access to a temple', south_asian: 'Access to a temple', arabic: 'Access to a prayer hall', mesoamerican: 'Access to a temple' }),
-  'Parish church': Object.freeze({ east_asian: 'Temple', south_asian: 'Temple', arabic: 'Prayer hall', mesoamerican: 'Temple', latin: 'Temple', greek: 'Temple', norse: 'Temple', celtic: 'Sacred enclosure' }),
+  'Access to parish church': Object.freeze({ east_asian: 'Access to a temple', south_asian: 'Access to a temple', arabic: 'Access to a prayer hall', mesoamerican: 'Access to a temple', west_african: 'Access to a shrine', east_african: 'Access to a shrine' }),
+  'Parish church': Object.freeze({ east_asian: 'Temple', south_asian: 'Temple', arabic: 'Prayer hall', mesoamerican: 'Temple', latin: 'Temple', greek: 'Temple', norse: 'Temple', celtic: 'Sacred enclosure', west_african: 'Shrine', east_african: 'Shrine' }),
   'Almshouse': Object.freeze({ south_asian: 'Feeding house' }),
   'Mayor and council': Object.freeze({ east_asian: 'Council of ward heads', south_asian: 'Council of five', latin: 'Magistrates and council', germanic: 'Burgomaster and council', greek: 'Magistrates and council', norse: 'Chieftain and assembly', celtic: 'Council of the kindreds' }),
   'Multiple water sources': Object.freeze({ south_asian: 'Wells and tanks' }),
@@ -40,9 +43,9 @@ export const HOUSE_NAMES_BY_CULTURE = Object.freeze({
   'Brothel (red light district)': Object.freeze({ east_asian: 'Brothel (pleasure quarter)', south_asian: 'Brothel (courtesans\' quarter)', arabic: 'Brothel quarter', mesoamerican: 'Brothel quarter', steppe: 'Brothel quarter', latin: 'Brothels', germanic: 'Brothels', slavic: 'Brothels', greek: 'Brothels', norse: 'Brothels', celtic: 'Brothels' }),
   'Advanced water infrastructure': Object.freeze({ south_asian: 'Stepwells and great tanks', arabic: 'Great waterworks', mesoamerican: 'Great waterworks', steppe: 'Great waterworks', latin: 'Aqueducts', germanic: 'Waterworks', slavic: 'Waterworks', greek: 'Aqueducts and cisterns', norse: 'Town wells', celtic: 'Town wells' }),
   'Inns and taverns (district)': Object.freeze({ east_asian: 'Inns and wine houses (district)' }),
-  'Parish churches (2-5)': Object.freeze({ east_asian: 'Temples', south_asian: 'Temples', arabic: 'Prayer halls', mesoamerican: 'Temples', latin: 'Temples', greek: 'Temples', norse: 'Temples', celtic: 'Sacred enclosures' }),
-  'Parish churches (10-30)': Object.freeze({ east_asian: 'Temples', south_asian: 'Temples', arabic: 'Prayer halls', mesoamerican: 'Temples' }),
-  'Parish churches (50-100+)': Object.freeze({ east_asian: 'Temples', south_asian: 'Temples', arabic: 'Prayer halls', mesoamerican: 'Temples', latin: 'Temples', greek: 'Temples', norse: 'Temples', celtic: 'Sacred enclosures' }),
+  'Parish churches (2-5)': Object.freeze({ east_asian: 'Temples', south_asian: 'Temples', arabic: 'Prayer halls', mesoamerican: 'Temples', latin: 'Temples', greek: 'Temples', norse: 'Temples', celtic: 'Sacred enclosures', west_african: 'Shrines', east_african: 'Shrines' }),
+  'Parish churches (10-30)': Object.freeze({ east_asian: 'Temples', south_asian: 'Temples', arabic: 'Prayer halls', mesoamerican: 'Temples', west_african: 'Shrines', east_african: 'Shrines' }),
+  'Parish churches (50-100+)': Object.freeze({ east_asian: 'Temples', south_asian: 'Temples', arabic: 'Prayer halls', mesoamerican: 'Temples', latin: 'Temples', greek: 'Temples', norse: 'Temples', celtic: 'Sacred enclosures', west_african: 'Shrines', east_african: 'Shrines' }),
   'Weekly market': Object.freeze({ east_asian: 'Five-day market' }),
   'Taverns (5-20)': Object.freeze({ east_asian: 'Wine houses' }),
   'Caravanserai': Object.freeze({ east_asian: 'Merchants\' hostel', germanic: 'Merchants\' inn' }),
@@ -53,7 +56,7 @@ export const HOUSE_NAMES_BY_CULTURE = Object.freeze({
   'Lord\'s appointee': Object.freeze({ east_asian: 'County office', arabic: 'Emir\'s appointee', steppe: 'Khan\'s appointee', germanic: 'Lord\'s bailiff', norse: 'Jarl\'s appointee' }),
   'Noble governor': Object.freeze({ east_asian: 'Prefecture', arabic: 'Sultan\'s governor', steppe: 'Khan\'s governor', norse: 'King\'s jarl' }),
   'Town council': Object.freeze({ east_asian: 'Council of elders', arabic: 'Town notables', mesoamerican: 'Ward heads\' council', steppe: 'Clan council' }),
-  'Royal seat': Object.freeze({ east_asian: 'Palace city', steppe: 'Khan\'s court', slavic: 'Sovereign\'s court', norse: 'King\'s hall' }),
+  'Royal seat': Object.freeze({ east_asian: 'Palace city', steppe: 'Khan\'s court', slavic: 'Sovereign\'s court', norse: 'King\'s hall', east_african: 'Katama' }),
   'Palace/government complex': Object.freeze({ east_asian: 'Imperial city', arabic: 'Palace', mesoamerican: 'Palace', steppe: 'Palace', latin: 'Palace', germanic: 'Palace and chancery', slavic: 'Palace', greek: 'Palace', norse: 'Great hall', celtic: 'Great hall' }),
   'Town hall': Object.freeze({ arabic: 'Governor\'s hall', mesoamerican: 'Council house', steppe: 'Overseer\'s hall', latin: 'Council hall', norse: 'Assembly ground', celtic: 'Assembly green' }),
   'City hall': Object.freeze({ arabic: 'Governor\'s palace', mesoamerican: 'Great council house', steppe: 'Governor\'s hall', latin: 'Great council hall', norse: 'Assembly hall', celtic: 'Assembly hall' }),
@@ -72,7 +75,7 @@ export const HOUSE_NAMES_BY_CULTURE = Object.freeze({
   'Monastery or friary': Object.freeze({ mesoamerican: 'Priests\' school' }),
   'Multiple monasteries': Object.freeze({ mesoamerican: 'Priests\' schools' }),
   'Major monasteries (5-10)': Object.freeze({ mesoamerican: 'Major priests\' schools' }),
-  'Market square': Object.freeze({ latin: 'Forum', greek: 'Agora' }),
+  'Market square': Object.freeze({ latin: 'Forum', greek: 'Agora', east_african: 'Gebeya' }),
   'Multiple market squares': Object.freeze({ latin: 'Forums', greek: 'Agoras' }),
   'Alehouse': Object.freeze({ latin: 'Wine house', greek: 'Wine house' }),
   'Ale house': Object.freeze({ latin: 'Wine house', greek: 'Wine house' }),

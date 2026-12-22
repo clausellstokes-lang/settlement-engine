@@ -32,13 +32,13 @@ describe('a hide carried by one rename step stays carried through every later st
   const base = clone(MADE);
   const A = nameOf(base.powerStructure.factions.find((f) => !f.isGoverning && !f.hidden));
 
-  test('a power\'s card: A to B, then B to C, closes B and C', () => {
+  test('a power\'s card: A to B, then B to C, closes C, the name the Save writes, and not B', () => {
     const r = renameSaveCheck(writeShareVeil(null, [{ address: card(A), hidden: true }]), base, chain(base, [A, 'Qb Bloc', 'Qc Bloc']));
     expect(r.refuse).toBe(null);
-    expect(r.close).toEqual([card('Qb Bloc'), card('Qc Bloc')]);
+    expect(r.close).toEqual([card('Qc Bloc')]);
   });
 
-  test('a quarrel\'s card: A to B, then B to C, closes the quarrel\'s address after each step', () => {
+  test('a quarrel\'s card: A to B, then B to C, closes the quarrel\'s address in the town the Save writes, and not the one between', () => {
     const town = clone(base);
     const other = nameOf(town.powerStructure.factions.find((f) => nameOf(f) !== A && !f.hidden));
     town.conflicts = [{ parties: [A, other], issue: 'the weir', description: 'A quarrel over the weir.' }];
@@ -46,19 +46,18 @@ describe('a hide carried by one rename step stays carried through every later st
     const ids = [town, ...steps.map((s) => s.town.settlement)].map((t) => `card:conflict:${CARD_KINDS.conflict.idOf(t.conflicts[0])}`);
     const r = renameSaveCheck(writeShareVeil(null, [{ address: ids[0], hidden: true }]), town, steps);
     expect(r.refuse).toBe(null);
-    expect(r.close).toContain(ids[1]);
-    expect(r.close).toContain(ids[2]);
+    expect(r.close).toEqual([ids[2]]);
   });
 
-  test('A to B to C to D closes B, C and D', () => {
+  test('A to B to C to D closes D alone', () => {
     const r = renameSaveCheck(writeShareVeil(null, [{ address: card(A), hidden: true }]), base, chain(base, [A, 'Qb Bloc', 'Qc Bloc', 'Qd Bloc']));
-    expect(r.close).toEqual([card('Qb Bloc'), card('Qc Bloc'), card('Qd Bloc')]);
+    expect(r.close).toEqual([card('Qd Bloc')]);
   });
 
-  test('A to B, then B to A, still saves: B closed, A already closed', () => {
+  test('A to B, then B to A, still saves: B closed nowhere, A already closed', () => {
     const r = renameSaveCheck(writeShareVeil(null, [{ address: card(A), hidden: true }]), base, chain(base, [A, 'Qb Bloc', A]));
     expect(r.refuse).toBe(null);
-    expect(r.close).toEqual([card('Qb Bloc'), card(A)]);
+    expect(r.close).toEqual([card(A)]);
   });
 
   test('one step holding B to C and A to B, only A hidden: B\'s address alone is closed (a step sees only the writings before it)', () => {

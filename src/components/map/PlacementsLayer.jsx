@@ -11,6 +11,7 @@
  * still works between icons.
  */
 
+import '../../styles/organicMotion.css';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../../store';
 import TierIcon, { tierFor } from './TierIcon.jsx';

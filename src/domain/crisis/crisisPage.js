@@ -29,7 +29,8 @@ import { tierNounFor } from '../display/stateProse/weaveBlock.js';
 import { migrationDirectionOf } from './migrationDirection.js';
 import { governingFactionOf } from '../rulingPower.js';
 import { pluralPowerName } from '../display/governanceAccount.js';
-import { powerSentenceName } from '../display/powerSentenceName.js';
+import { powerNameInSentence } from '../display/powerSentenceName.js';
+import { basePowerWordsOf } from '../../data/basePowerNames.js';
 
 /** The page's one copy constant, on every surface that prints it. */
 export const CRISIS_PAGE_COPY = Object.freeze({
@@ -65,6 +66,8 @@ export const CRISIS_PAGE_COPY = Object.freeze({
   // answer for it (`stakeShown`). The record's stakes are untouched: the page reads them.
   stake: Object.freeze({
     gains: 'gains', loses: 'loses', split: 'split',
+    // the chair's ruling of 2026-12-21: a plural simpler base name ("the Merchants") takes the plural verb (`stakeWordOf`)
+    gainsMany: 'gain', losesMany: 'lose',
     untouched: 'has no stake yet', untouchedMany: 'have no stake yet',
     atOdds: 'is already at odds', atOddsMany: 'are already at odds',
     answers: 'must answer for it',
@@ -183,7 +186,19 @@ function eventLine(label, entry, noun) {
   return speakTierNoun(`${parts.join(', ')}.`, noun);
 }
 
-/** @typedef {'gains' | 'loses' | 'split' | 'untouched' | 'untouchedMany' | 'atOdds' | 'atOddsMany' | 'answers'} StakeShown */
+/** @typedef {'gains' | 'gainsMany' | 'loses' | 'losesMany' | 'split' | 'untouched' | 'untouchedMany' | 'atOdds' | 'atOddsMany' | 'answers'} StakeShown */
+
+/**
+ * A shown stake as its row's verb, where a surface prints the row (the chair's ruling of 2026-12-21): a plural simpler base
+ * name ("Merchants", "Artisans", "Mages", by the one table `data/basePowerNames.js :: BASE_POWER_WORDS`) takes the plural
+ * verb ("the Merchants gain"); every other name, an old base name among them, the page's own word as before. The page's
+ * `stake` itself is untouched (its readers key on the record's word).
+ * @template {string} S @param {unknown} name @param {S} stake @returns {S | 'gainsMany' | 'losesMany'}
+ */
+export function stakeWordOf(name, stake) {
+  if (basePowerWordsOf(name)?.plural !== true) return stake;
+  return stake === 'gains' ? 'gainsMany' : stake === 'loses' ? 'losesMany' : stake;
+}
 
 /**
  * The others a power is in an open quarrel with, by the record's own quarrels (`powerStructure.conflicts`, the settled
@@ -197,7 +212,7 @@ function quarrelsOf(s, name) {
   for (const c of Array.isArray(rows) ? rows : []) {
     const parties = Array.isArray(c?.parties) ? c.parties.map(str) : [];
     if (!parties.includes(name)) continue;
-    for (const p of parties) if (p && p !== name && !out.includes(powerSentenceName(p))) out.push(powerSentenceName(p));
+    for (const p of parties) if (p && p !== name && !out.includes(powerNameInSentence(p))) out.push(powerNameInSentence(p)); // a simpler base name in its sentence form (the chair's ruling of 2026-12-21)
   }
   return out;
 }

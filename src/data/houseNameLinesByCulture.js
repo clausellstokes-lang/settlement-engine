@@ -1089,4 +1089,22 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\ban original operatic work\b/g, 'a new lay'),
     twin(/\bAn original operatic work\b/g, 'A new lay'),
   ]),
+  // CULTURES WIRE 1: the West-African-inspired culture's renamed houses (the faith's, printed "Shrine"), their lines
+  west_african: Object.freeze([
+    // Parish churches (2-5)
+    twin(/\bcentralised or distributed congregation records\b/g, 'centralised or distributed shrine records'),
+    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed shrine records'),
+    // Parish churches (50-100+)
+    twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own shrine'),
+    twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own shrine'),
+  ]),
+  // CULTURES WIRE 1: the East-African-inspired culture's faith's houses, the same lines
+  east_african: Object.freeze([
+    // Parish churches (2-5)
+    twin(/\bcentralised or distributed congregation records\b/g, 'centralised or distributed shrine records'),
+    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed shrine records'),
+    // Parish churches (50-100+)
+    twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own shrine'),
+    twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own shrine'),
+  ]),
 });

@@ -40,6 +40,11 @@
  * expected to move under owner-signed tuning; the structure is not.
  */
 
+// BOOT 2 (the chair's ruling on STOP 1 (ii)): the legality read and the reads it rests on stand in their own leaf, letter
+// for letter, re-exported here for every importer.
+import { BROKERAGE_SERVICE_KEYS, text, brokerageServiceKeys, isInformationBrokerage, brokerageLegalityOf } from './brokerageLegality.js';
+export { BROKERAGE_SERVICE_KEYS, brokerageServiceKeys, isInformationBrokerage, brokerageLegalityOf };
+
 // ── Closed vocabularies (design §3, §4) ──────────────────────────────────────
 
 /**
@@ -52,21 +57,6 @@ export const INFORMATION_CHANNELS = Object.freeze([
   'trade', 'war', 'politics', 'faith', 'crime', 'persons',
 ]);
 
-/**
- * The closed capability vocabulary a brokerage catalog entry declares in `serviceKeys`.
- * Effects are service-key-driven and never name-driven, so this list, not a regex over
- * institution names, is what a later slice switches on.
- *
- *   info_calibration  the passive reliability grading a brokerage settlement gains
- *   info_query        the paid per-question sharp-truth service
- *   info_feed         the standing patron contract (major forms only)
- *   info_plant        commissioning a lie through the house (illegal major only)
- *
- * @type {readonly string[]}
- */
-export const BROKERAGE_SERVICE_KEYS = Object.freeze([
-  'info_calibration', 'info_query', 'info_feed', 'info_plant',
-]);
 
 /** The two institutional families. @type {readonly string[]} */
 export const BROKERAGE_LEGALITIES = Object.freeze(['legal', 'illegal']);
@@ -82,8 +72,6 @@ export const BROKERAGE_FORMS = Object.freeze(['minor', 'major']);
  */
 const MAJOR_FORM_SERVICE_KEY = 'info_feed';
 
-/** The tag that marks a catalog entry as a brokerage rather than a rumour source. */
-const BROKERAGE_TAG = 'brokerage';
 
 // ── The authored tuning table (PROPOSED) ─────────────────────────────────────
 
@@ -203,10 +191,6 @@ export const RUMOR_SOURCE_INSTITUTIONS = Object.freeze({
 
 // ── Total, fail-closed accessors ─────────────────────────────────────────────
 
-/** @param {unknown} v @returns {string} */
-function text(v) {
-  return typeof v === 'string' ? v : String(v == null ? '' : v);
-}
 
 /**
  * The authored competence of a house in one channel, or 0 when any of the three axes is
@@ -229,29 +213,6 @@ export function brokerageChannelCompetence(legality, form, channel) {
   return typeof value === 'number' && Number.isFinite(value) ? value : 0;
 }
 
-/**
- * The closed service keys an institution actually declares, in the canonical order of
- * BROKERAGE_SERVICE_KEYS. Anything outside the closed set is dropped, so a custom
- * definition cannot invent a capability by spelling one.
- *
- * @param {{ serviceKeys?: unknown }|null|undefined} institution
- * @returns {readonly string[]}
- */
-export function brokerageServiceKeys(institution) {
-  const raw = institution && typeof institution === 'object' ? institution.serviceKeys : null;
-  if (!Array.isArray(raw)) return Object.freeze([]);
-  const declared = new Set(raw.map(text));
-  return Object.freeze(BROKERAGE_SERVICE_KEYS.filter((key) => declared.has(key)));
-}
-
-/**
- * True when the institution declares at least one closed brokerage service key. This, not
- * the name and not the tag, is the predicate every later effect switches on.
- * @param {{ serviceKeys?: unknown }|null|undefined} institution @returns {boolean}
- */
-export function isInformationBrokerage(institution) {
-  return brokerageServiceKeys(institution).length > 0;
-}
 
 /**
  * 'major' when the house declares the standing-feed key, 'minor' when it declares any
@@ -264,19 +225,6 @@ export function brokerageFormOf(institution) {
   return keys.includes(MAJOR_FORM_SERVICE_KEY) ? 'major' : 'minor';
 }
 
-/**
- * 'legal' or 'illegal' for a brokerage, null for anything else. Read off the governed
- * catalog tags: a brokerage carrying the criminal tag is an illegal house, otherwise it is
- * a licensed one.
- * @param {{ serviceKeys?: unknown, tags?: unknown }|null|undefined} institution
- * @returns {string|null}
- */
-export function brokerageLegalityOf(institution) {
-  if (!isInformationBrokerage(institution)) return null;
-  const tags = institution && Array.isArray(institution.tags) ? institution.tags.map(text) : [];
-  if (!tags.includes(BROKERAGE_TAG)) return null;
-  return tags.includes('criminal') ? 'illegal' : 'legal';
-}
 
 /**
  * The rumour lane of a NATIVE institution name, or null.

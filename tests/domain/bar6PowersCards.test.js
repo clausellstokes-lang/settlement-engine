@@ -92,7 +92,10 @@ const FIRED_MEMBERS = Object.freeze([
 ]);
 
 /** the wide read's C102099: the ruler's own seat (Guild consortium) printed backing the ruler and its high rival at afa46d644 */
-const SEAT_TOWN = 'bar0-metropolis-calm-rand-28';
+// RE-ANCHORED (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal -28's quarrels (its seat's house still
+// backs the Merchants, but the ruler's quarrel with them is now moderate); bar0-metropolis-calm-rand-8 is the lowest of its family
+// of 200 whose seat's house backs a power the ruler holds at a HIGH quarrel (the Merchants beside the Grand Merchant Oligarchy)
+const SEAT_TOWN = 'bar0-metropolis-calm-rand-8';
 /** @type {Record<string, any>} */
 const towns = {};
 beforeAll(async () => {
@@ -160,15 +163,15 @@ describe('BAR6-POWERS · the chair\'s ruling IT1: the page reads the seat\'s bac
     const raw = houseBacksOf(town).get(seat).map((/** @type {any} */ b) => b.faction);
     // the lit birth's value (THE FLIP, 2026-11-23, both birth laws lit): the seat's house lit backs the ruler and Merchant Guilds,
     // the ruler's HIGH quarrel (was Craft Guilds); the same town, the same case
-    expect(raw).toContain('Merchant Guilds');
+    expect(raw).toContain('Merchants');
     expect(houseBacksShownOf(town).get(seat).map((b) => b.faction)).toEqual([ruler]);
   });
   it('(KEEP, the chair\'s narrowing of 2026-11-16) a second power the ruler has NO high quarrel with stays on the seat\'s line', () => {
     const town = structuredClone(towns[SEAT_TOWN]); const seat = /** @type {string} */ (seatHouseName(town.institutions));
     // the lit birth's value (THE FLIP, 2026-11-23, both birth laws lit): the high rival is Merchant Guilds (was Craft Guilds)
-    town.powerStructure.conflicts = (town.powerStructure.conflicts || []).filter((/** @type {any} */ c) => !(c.parties || []).includes('Merchant Guilds'));
+    town.powerStructure.conflicts = (town.powerStructure.conflicts || []).filter((/** @type {any} */ c) => !(c.parties || []).includes('Merchants'));
     expect(houseBacksShownOf(town).get(seat)).toEqual(houseBacksOf(town).get(seat));
-    expect(houseBacksShownOf(town).get(seat).map((b) => b.faction)).toContain('Merchant Guilds');
+    expect(houseBacksShownOf(town).get(seat).map((b) => b.faction)).toContain('Merchants');
   });
   it('(the chair\'s ruling PL1) the power desk is drawn at print only: no generator imports it', () => {
     const importers = execSync("git grep -l -E \"from '[^']*(powerStateProse|dossierStateProse/power\\.generated|powerDeskRead|dossierMounts|printProse)\\.js'\" -- src/generators || true", { encoding: 'utf8' }).trim();

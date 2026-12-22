@@ -47,9 +47,9 @@ describe('AR-13b: the holder is said to sit in the form only where one of its me
   it('Novoichi: Arcane Orders holds the seat, none of its members sits on the council, and its card claims no sitting', () => {
     expect(town.name).toBe('Novoichi');
     const apart = seatHolderApartOf(town.powerStructure.factions, town, town);
-    expect(apart?.holder.faction).toBe('Arcane Orders');
+    expect(apart?.holder.faction).toBe('Mages');
     const council = new Set(membersByRank(town.npcs, apart.form.faction));
-    expect(membersByRank(town.npcs, 'Arcane Orders').some((c) => council.has(c))).toBe(false);
+    expect(membersByRank(town.npcs, 'Mages').some((c) => council.has(c))).toBe(false);
     const desc = String(apart.holder.desc || '');
     expect(SEAT_HOLDER_PATTERNS.standing.some((re) => re.test(desc)), `anti-vacuity, a standing line: ${desc}`).toBe(true);
     expect(SITTING.filter((re) => re.test(desc)).length, desc).toBe(0);

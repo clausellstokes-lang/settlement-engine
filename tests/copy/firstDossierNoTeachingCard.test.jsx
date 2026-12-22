@@ -90,7 +90,7 @@ describe('a new account\'s first dossier prints no teaching card', () => {
   it('the cards\' words are gone from the copy file', () => {
     const copyText = JSON.stringify(en);
     const left = CARD_WORDS.filter((w) => copyText.includes(w));
-    expect(copyText).toContain('This section of the dossier could not be displayed.'); // the anchor: the copy file is the one the dossier reads (`OutputContainer.jsx`: t('errors.dossierSection'))
+    expect(copyText).toContain('This section of the dossier did not load.'); // the anchor: the copy file is the one the dossier reads (`OutputContainer.jsx`: t('errors.dossierSection'))
     expect(left).toEqual([]);
     expectAbsentWithAnchor(Object.keys(en), 'firstDossierCallouts', 'common',
       'the teaching cards\' copy block is still in the copy file');

@@ -187,7 +187,7 @@ export function powerNameHeldBy(settlement, oldName, newName, copy) {
   const name = text(newName);
   const own = text(oldName);
   if (!name || name === own || !settlement || typeof settlement !== 'object') return null;
-  const s = /** @type {TownLike} */ (settlement);
+  const s = /** @type {TownLike} */ (settlement); if (readsAsHiddenPowerName(s, own, name)) return { kind: 'power', name }; // a name that reads as a hidden power's is another power's name, in every form, on every road
   for (const row of list(s.powerStructure?.factions)) {
     if (powerLabel(row) === name) return { kind: 'power', name }; // the power's own rows never hold it: name !== own above
   }
@@ -241,3 +241,4 @@ export function withoutNamesHeld(groups, settlement, copy) {
   return groups.map((g) => ({ ...g, options: g.options.filter((o) => !powerNameHeldBy(settlement, '', o.name, copy)) }))
     .filter((g) => g.options.length > 0);
 }
+import { readsAsHiddenPowerName } from './powerNameHidden.js'; // the one reading of a hidden power's name, a leaf of its own (at the end of the file, so no cited line moves)

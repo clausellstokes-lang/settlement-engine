@@ -39,7 +39,7 @@ beforeEach(() => {
 afterEach(cleanup);
 const WAITS = 'Confirming your purchase…';
 const LATE = 'Payment received, not yet confirmed. Reload later (ref cs_1).';
-const NOT_YET = 'The payment is not confirmed yet';
+const NOT_YET = 'Your purchase is not confirmed yet'; // RE-AIMED: sheet 7, row 763
 const visit = () => render(<BuyThisDossier settlement={{ name: 'Zq Ford' }} saveId="s1" />);
 
 describe('one settlement\'s PDF is sold once', () => {
@@ -67,11 +67,13 @@ describe('one settlement\'s PDF is sold once', () => {
     await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
   });
 
-  it('any other refusal is printed as before', async () => {
-    N.refusal = 'Zq other refusal';
+  // RE-AIMED (sheet 7, row 757): any other refusal prints the page's own line; the program's message never reaches the reader.
+  it.each(['Zq other refusal', 'No checkout URL returned', 'You must be signed in to purchase'])('any other refusal, "%s": the page\'s line, never the program\'s', async (refusal) => {
+    N.refusal = refusal;
     render(<ExportUnlockDialog open saveId="s1" onClose={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: /continue to checkout/i }));
-    expect(await screen.findByText('Zq other refusal')).toBeTruthy();
+    expect(await screen.findByText('Checkout could not start. Try again.')).toBeTruthy();
+    expect(document.body.textContent).not.toContain(refusal); // anchored: the page's line above
     expect(N.asks).toBe(0);
   });
 });

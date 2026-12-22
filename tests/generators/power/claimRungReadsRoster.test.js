@@ -90,6 +90,6 @@ describe('POWERS-11 · the guard towns (the census\'s 720 shape)', () => {
     const t40 = born('town', 'r2r-town-40').powerStructure.factions;
     expect(String(t40.find((f) => f.faction === "Thieves' Guild")?.desc)).toMatch(/^Criminal network operating in shadows/);
     const t25 = born('town', 'r2r-town-25').powerStructure.factions;
-    expect(String(t25.find((f) => f.faction === 'Merchant Guilds')?.desc)).toMatch(/^Merchants with local reach; a consistent civic presence, though other powers set the course here\./);
+    expect(String(t25.find((f) => f.faction === 'Merchants')?.desc)).toMatch(/^Merchants with local reach; a consistent civic presence, though other powers set the course here\./);
   }, 120_000);
 });

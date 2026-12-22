@@ -88,7 +88,7 @@ describe('Save', () => {
     await openFlood({ saveEdits });
     type(field('Description'), 'Kept words.');
     await act(async () => { fireEvent.click(pressOf('Save')); });
-    expect(screen.getByRole('status').textContent).toBe('Could not save this. Try again.');
+    expect(screen.getByRole('status').textContent).toBe('This was not saved. Try again.');
     expect(field('Description').textContent).toBe('Kept words.');
     expect(screen.getByRole('region', { name: 'Editing The Long Flood' })).toBeTruthy();
   });

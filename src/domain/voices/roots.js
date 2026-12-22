@@ -101,8 +101,8 @@ export function secretIsPast(npc) {
   return PAST_SECRET.test(text);
 }
 
-/** @param {string} name @returns {string} the family's name: the name's last word, a bracket set aside */
-export const familyNameOf = (name) => { const words = name.replace(/\s*\(.*\)\s*$/, '').split(/\s+/).filter(Boolean); return words.length > 1 ? words[words.length - 1] : ''; };
+/** @param {string} name @returns {string} the family's name, READ THROUGH THE ONE READER OF A NAME'S PARTS (NAME FORMS BUILD 6, the nineteenth chair's ruling of 2026-12-14): the qualifier, the mark and the number set aside; a house's or a father's form gives its second part; a place's or a byname's particle, one name alone and a description give none; else the second part's last word, as today */
+export const familyNameOf = (name) => { const p = readNameParts(name); return p.description || !p.second || p.reads === 'place' || p.reads === 'byname' ? '' : p.reads ? p.second : p.second.split(/\s+/).at(-1) || ''; };
 
 /**
  * @typedef {object} Roots
@@ -235,3 +235,4 @@ export function rootsLineOf(settlement, npc) {
   const key = str(settlement.id) || str(settlement._seed) || str(settlement.name);
   return forms[Math.floor(drawOf(`${key}::voices.roots.line::${str(npc.id)}`) * forms.length)](r);
 }
+import { readNameParts } from '../../data/people/nameParts.js'; // NAME FORMS BUILD 6: familyNameOf reads a name's parts through the one reader; at the end of the file, so no cited line moves

@@ -43,6 +43,7 @@
  * never imports settlementSlice, so there is no cycle.
  */
 import { cloneJson, persistSaveUpdate } from './settlementSliceHelpers.js'; import { renameTownInRecord, renameTownInCampaign, campaignOtherNames, renameTownInEventLog, townNameRewrite } from '../domain/townRename.js'; // point 124 K2; 124c K2-12, (A)
+import { saves as savesService } from '../lib/saves.js';
 import { persistCampaignState } from './campaignSliceShared.js'; // point 124c K2-12: the campaign row, saved in the same act
 
 // NO STATIC IMPORT OF ../domain/factionRename.js — see the FIRST-PAINT note on
@@ -374,20 +375,18 @@ export function canonizeSavedSettlementImpl(get, set, id) {
 /**
  * K4 (point 124b, the chair's ruling K4): carry the share veil's stored hides across a rename. A power's card id is minted
  * from its name, so the rename re-keyed it and a hide made before it stopped hiding (K4-MEASURE). The carried overrides
- * (`domain/display/veilRename.js`: the new key added, the old kept) are written by the app's own two writes, as the curate
- * screen writes them (`hooks/useGalleryShareControls.js :: persistShare`): the store's row, then the owner's row in the
- * cloud. The cloud write is not awaited by the rename; a refusal is reported in the console, and the store holds the
- * carried hides, which the next share write sends.
- * @param {Function} get @param {unknown} saveId @param {unknown} overrides @param {unknown} before
+ * (`domain/display/veilRename.js`: the new key added, the old kept) are written after the record by the app's own two writes:
+ * the store's row, then the owner's row in the cloud, not awaited (`shareVeilFirst.js :: writeCarried`). H1 (LIFT 3): with a
+ * cloud the hides went first, under both names, and `first` holds what was written and what is carried.
+ * @param {Function} get @param {any} saveId @param {unknown} overrides @param {unknown} before
+ * @param {{ closed: unknown, carried: unknown } | null} [first]
  */
-async function carryShareVeil(get, saveId, overrides, before) {
+export async function carryShareVeil(get, saveId, overrides, before, first = null) {
   const { carryVeilAcrossRename } = await import('../domain/display/veilRename.js');
-  const next = carryVeilAcrossRename(overrides, before, get().settlement);
+  const next = first ? first.carried : carryVeilAcrossRename(overrides, before, get().settlement);
   if (next === overrides) return;
-  get().updateSavedSettlement?.(saveId, { gallery_member_overrides: next });
-  import('../lib/gallery.js')
-    .then(({ updateGalleryMetadata }) => updateGalleryMetadata(saveId, { memberOverrides: next }))
-    .catch((e) => { if (!/not configured/i.test(String(e?.message || ''))) console.warn('[rename] the share veil\'s carried hides were not written to the cloud:', e?.message || e); });
+  const { writeCarried } = await import('./shareVeilFirst.js');
+  writeCarried(/** @type {() => any} */ (get), saveId, first ? first.closed : overrides, next, { cloud: savesService.isConfigured, tag: 'rename' });
 }
 
 export async function renameFactionImpl(get, set, factionIndex, newName) {
@@ -419,6 +418,21 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
   // the active save holds share overrides, so they can be carried to the new key below
   const veilSave = (get().savedSettlements || []).find(s => s && s.id != null && String(s.id) === String(get().activeSaveId ?? '') && s.gallery_member_overrides);
   const veilBefore = veilSave ? cloneJson(get().settlement) : null;
+  // H1 (LIFT 3): THE HIDE GOES FIRST, UNDER BOTH NAMES. The rename is worked on a copy, its carried hides written to the row and
+  // awaited; refused, the whole rename is refused and nothing has moved. No overrides, or no cloud: no read and no wait.
+  /** @type {{ closed: unknown, carried: unknown } | null} */
+  let veilFirst = null;
+  if (veilSave && veilBefore && savesService.isConfigured) {
+    const [{ closeShareFirst }, { carryVeilAcrossRename }] = await Promise.all([import('./shareVeilFirst.js'), import('../domain/display/veilRename.js')]);
+    const asked = get().settlement;
+    const renamed = cloneJson(asked);
+    applyFactionRenameToSettlement(renamed, oldName, trimmed, { storeKind: true, keepFormer: true });
+    const first = await closeShareFirst(veilSave.id, veilSave.gallery_member_overrides, (o) => carryVeilAcrossRename(o, veilBefore, renamed));
+    // the town may have moved while the row was written (another town opened, an edit, a canonization): the rename is refused
+    const now = get();
+    if (!first.ok || now.settlement !== asked || String(now.activeSaveId ?? '') !== String(veilSave.id) || now.phase === 'canon') return idle;
+    veilFirst = first;
+  }
   /** @type {string[]} */
   let touched = [];
   // RAW save ids, not stringified: applyCosmeticRename matches with `===`, so a
@@ -452,7 +466,7 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
   if (!touched.length) return idle;
 
   get().persistActiveSaveEdit?.();
-  if (veilSave && veilBefore) await carryShareVeil(get, veilSave.id, veilSave.gallery_member_overrides, veilBefore);
+  if (veilSave && veilBefore) await carryShareVeil(get, veilSave.id, veilSave.gallery_member_overrides, veilBefore, veilFirst);
   // Read the finalized rows back out of the store rather than closing over the
   // Immer drafts: a draft is revoked the moment its producer returns, so
   // cloning one here would throw.

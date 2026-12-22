@@ -40,7 +40,7 @@ export const PAGE_WORDS = Object.freeze({
   leaveBody: 'This edit is not saved and will be lost.',
   keep: 'Keep editing',
   discard: 'Discard edit',
-  refused: 'Could not save this. Try again.',
+  refused: 'This was not saved. Try again.',
 });
 const FACE_NAMES = Object.freeze({ lora: 'Lora', nunito: 'Nunito' });
 /** A heading read in the middle of a sentence ("Editing the settlement"): each word in small letters, an abbreviation (two capitals

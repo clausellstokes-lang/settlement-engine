@@ -26,6 +26,7 @@ import { ownerSetNameOf, renameTownInRecord } from '../../src/domain/townRename.
 import { personBareNameRewrite, personNameRewrite } from '../../src/domain/personRename.js';
 import { applySettlementLifecycleOutcomeToSettlement } from '../../src/domain/worldPulse/settlementLifecycleFirstClass.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { savedBeforeSteppeV21 } from '../helpers/savedBeforeSteppeV21.js';
 
 const HEAVY = 120_000;
 const NEW = 'Odalric Venn';
@@ -40,27 +41,83 @@ const V_CONFIG = Object.freeze({ settType: 'city', population: 1500, tradeRouteA
  * card whose surname's possessive prints later in a line that names it): dp-city 0-599, dp-town 0-199 and dp-metropolis 0-199
  * at V_CONFIG; r2r-city 0-299, r2r-town 0-299 and r2r-metropolis 0-149 at the reader's dials (five hits, each another person
  * of the same surname). Before D-4 dp-city 0-149 held only dp-city-78.
+ * THE NAMES TOO (2026-12-14, NAME FORMS D 4, in the form N-137 point 3 (a) signed for `savedBeforeNorseM98` below): the
+ * Mesoamerican-inspired row names every card of Uxmalucan anew and draws no whole name twice, so no bracket stands; a town saved
+ * before D-4 is saved before the row too, and holds the three cards' names below (the birth at ff2447b81: the same ids) and the
+ * tie's two name keys.
  * @param {any} t @returns {any}
  */
 function savedBeforeD4V78(t) {
+  const named = { npc_power_noble_families: 'Dzuna Moo', npc_merchant_guilds_15_40: 'Chac Chel Koh (the senior guild master)', npc_brewery: 'Chac Chel Koh (the brewer)' };
+  for (const c of t.npcs) if (c.id in named) c.name = named[/** @type {keyof typeof named} */ (c.id)];
   const tie = t.relationships.find((/** @type {any} */ r) => r.id === 'tie_npc_power_noble_families' && r.from === 'npc_power_noble_families' && r.to === 'npc_merchant_guilds_15_40');
   Object.assign(tie, {
+    npc1Name: 'Dzuna Moo',
+    npc2Name: 'Chac Chel Koh (the senior guild master)',
     description: 'Dzuna Moo once told a full room that Chac Chel Koh (the senior guild master) was the best pupil they had taught. Dzuna Moo has not said it since.',
     tension: "Chac Chel Koh (the senior guild master) has begun teaching Dzuna Moo's methods as Koh's own.",
     proseVariant: 7,
   });
   return t;
 }
+/**
+ * K12-S3's C dp-metropolis-98 AS SAVED BEFORE THE NORSE-INSPIRED ROW (2026-12-14, NAME FORMS BUILD 9, SIGNED BY THE CHAIR on its
+ * STOP: the record's source moves, the assertion is unchanged, as `savedBeforeD4V78` above). The row draws no whole name twice
+ * in a town, so the exchange master and the miller no longer share a name and no bracket stands; a town saved before the row
+ * (the birth at 2b07f17df) holds the three cards' names and tie_npc_stone_quarry's lines below (the same ids, type and variant).
+ * NO BORN CARRIER of the case exists on the tree: no plan-C birth of metropolis 0 to 199, city 0 to 599 or town 0 to 199 holds a
+ * bracketed name's first mention in its stripped possessive with a later surname.
+ * @param {any} t @returns {any}
+ */
+function savedBeforeNorseM98(t) {
+  const named = { npc_international_trade_center: 'Hildigunn Illugason (the exchange master)', npc_mills_2_5: 'Hildigunn Illugason (the miller)', npc_stone_quarry: 'Alfhild Svensson' };
+  for (const c of t.npcs) if (c.id in named) c.name = named[/** @type {keyof typeof named} */ (c.id)];
+  const tie = t.relationships.find((/** @type {any} */ r) => r.id === 'tie_npc_stone_quarry' && r.from === 'npc_stone_quarry' && r.to === 'npc_international_trade_center');
+  Object.assign(tie, {
+    description: 'Hildigunn Illugason (the exchange master) stood surety for Alfhild Svensson once, and the quarry master has kept every term since so that Illugason would never have to pay.',
+    tension: "Hildigunn Illugason the exchange master's surety for Alfhild Svensson still stands, and Illugason would like to be released from it.",
+    npc1Name: 'Alfhild Svensson',
+    npc2Name: 'Hildigunn Illugason (the exchange master)',
+  });
+  return t;
+}
+/**
+ * K12's V dp-village-99 AS SAVED BEFORE THE SOUTH-ASIAN-INSPIRED ROW (2026-12-14, NAME FORMS D 2, in the form N-137 point 3 (a)
+ * signed for `savedBeforeNorseM98` above: the record's source moves, the assertion is unchanged). The row draws no whole name
+ * twice in a town, so the militia captain and the boat-headman no longer share a base and no bracket stands; a town saved before
+ * the row (the birth at aea99e6b2) holds the two cards' names and the healer's keyed goal below (the same ids and intent). NO
+ * BORN CARRIER of the case exists on the tree: no plan-V village of 0 to 199 holds two people of one base with a goal keyed by id
+ * to one of them that names the bare base.
+ * @param {any} t @returns {any}
+ */
+function savedBeforeSouthAsianV99(t) {
+  const named = { npc_citizen_militia: 'Pradeep Kapur (the militia captain)', npc_fisher_s_landing: 'Pradeep Kapur (the boat-headman)' };
+  for (const c of t.npcs) if (c.id in named) c.name = named[/** @type {keyof typeof named} */ (c.id)];
+  const healer = t.npcs.find((/** @type {any} */ c) => c.id === 'npc_healer_divine_1st_level');
+  healer.goal.long = 'Clear the debt to Pradeep Kapur without anyone ever learning there was one.';
+  return t;
+}
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  born.V = generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-city-21', customContent: {} });
+  // AS SAVED BEFORE THE STEPPE-INSPIRED ROW (2026-12-14, NAME FORMS C 5; N-137 point 3 (a)): the row draws no whole name twice in a
+  // town, so the seat holder's bracket no longer stands; the record's source moves, the assertions are unchanged
+  born.V = savedBeforeSteppeV21(generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-city-21', customContent: {} }));
   born.C = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
   born.V99 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-99', customContent: {} }); // the bare base (the chair's BUILD, 03:09)
+  born.V99S = savedBeforeSouthAsianV99(generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-99', customContent: {} })); // K12's measured case, as saved before the South-Asian-inspired row
   born.V98 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-98', customContent: {} }); // K12-S1 (READER 124d's stopper)
-  born.C109 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-109', customContent: {} }); // K12-S3 (READER 124d's F2)
-  born.C87 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-87', customContent: {} }); // K12-S3
+  born.T5200 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-5200', customContent: {} }); // K12-S3 (READER 124d's F2). RE-AIMED 2026-12-14 by NAME FORMS BUILD 7 (N-57 point 4 (a) (3)): the name forms left no dp-thorp of 0 to 999 holding the shape; dp-thorp-5200 holds it under the forms as built (dp-thorp-1163 does too, in a culture whose row is not yet built, so it is passed over)
+  // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS BUILD 9): under the Norse-inspired row (N-132 point 1) dp-thorp-87 prints no
+  // "a hold on <surname> too" (its pair's tie draws another line), nor does any plan-C thorp of 0 to 599 (two print the line, each
+  // with a pronoun); dp-metropolis-10 is the lowest plan-C metropolis whose line takes the surname as the later mention (was
+  // dp-thorp-87, Eirik Ragnarsson). RE-PICKED BY THE PREMISE AGAIN (2026-12-14, NAME FORMS MEET 1, the second lane met, N-96 (a)
+  // and (b)): under the Slavic-inspired row dp-metropolis-10 prints the line no more; on the merged tree no plan-C metropolis or city
+  // of 0 to 199 of a wired row prints it with a surname; dp-city-71 is the lowest plan-C carrier of a culture no name forms' lane
+  // wires whose surname no other card bears (metropolis 80, 90, 100, 122 and city 31 are of rows the third and the fourth lanes
+  // wire, and would move at their meetings; in metropolis 146 two more cards bear "Qian") (was dp-metropolis-10, Boleslav Ilić)
+  born.C_C71 = generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'dp-city-71', customContent: {} }); // K12-S3
   born.V78 = savedBeforeD4V78(generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'city' }), null, { seed: 'dp-city-78', customContent: {} })); // K12-S3 (a bracketed later possessive), as saved before D-4
-  born.C_M98 = generateSettlementPipeline(birthConfig({ settType: 'metropolis' }), null, { seed: 'dp-metropolis-98', customContent: {} }); // K12-S3 (a first mention in the stripped possessive)
+  born.C_M98 = savedBeforeNorseM98(generateSettlementPipeline(birthConfig({ settType: 'metropolis' }), null, { seed: 'dp-metropolis-98', customContent: {} })); // K12-S3 (a first mention in the stripped possessive), as saved before the Norse-inspired row
 }, HEAVY);
 
 /** @param {unknown} v @returns {string[]} */
@@ -304,7 +361,7 @@ describe('K12: THE BARE BASE IN A KEYED GOAL (the chair\'s ruling of 03:09 UTC o
     expect(getOriginalValue(rec.npcs[2], 'goal.long')).toBe(`Clear the debt to ${NEW} without anyone ever learning there was one.`);
   });
   it('V dp-village-99 (the measured case): the militia captain\'s keyed goal moves; the boat-headman\'s keyed goals do not; back byte for byte', () => {
-    const s = born.V99; const who = 'Pradeep Kapur (the militia captain)';
+    const s = born.V99S; const who = 'Pradeep Kapur (the militia captain)'; // as saved before the South-Asian-inspired row (NAME FORMS D 2)
     const person = s.npcs.find((/** @type {any} */ n) => n.name === who);
     expect(person && s.npcs.some((/** @type {any} */ n) => n.name === 'Pradeep Kapur (the boat-headman)'), 'the premise: two people of one base').toBeTruthy();
     /** @param {any} r @param {(id: string) => boolean} pick */
@@ -388,7 +445,10 @@ describe('K12-S1: A NEW NAME THAT HOLDS THE OLD ONE writes each form of the old 
         }
       }
     }
-    expect(renames, 'the premise: the reader\'s 36 renames').toBe(36);
+    // RE-PINNED 2026-12-14 by NAME FORMS D 2 (N-96 (a)): the South-Asian-inspired row names dp-village-99's two Pradeep Kapurs anew
+    // with no bracket, so both join the class: "Gopal from Padmaagam" (the boat-headman) and "Mohan son of Ravi" (the militia
+    // captain), four shapes each (was 36)
+    expect(renames, 'the premise: the reader\'s 44 renames').toBe(44);
     expect(faults).toEqual([]);
   });
   it('THE CLASS on a BRACKETED old name with a keyed goal (the bare base, the stripped possessive, the full name in one text): each shape written once, and back byte for byte', () => {
@@ -464,41 +524,41 @@ describe('K12-S3: THE GENERATOR\'s LATER MENTION FOLLOWS THE RENAME (the thirtee
   // (`data/people/personMention.js :: secondMentions`). Where the generator's own function reproduces the sentence from the
   // full name, the later mention takes the form that function gives the NEW name; anywhere else the sentence is left to the rule.
   /** @param {any} s @param {string} needle */ const lineWith = (s, needle) => strings(s).find((t) => t.includes(needle));
-  it('C dp-thorp-109: "... Gregor Weber\'s seal ...; Weber needs ..." follows: "... Odalric Venn\'s seal ...; Venn needs ..."; back byte for byte', () => {
-    const s = born.C109; const line = lineWith(s, '; Weber needs the fence');
+  it('C dp-thorp-5200: "... Megingoz Clemens\'s seal ...; Clemens needs ..." follows: "... Odalric Venn\'s seal ...; Venn needs ..."; back byte for byte', () => {
+    const s = born.T5200; const line = lineWith(s, '; Clemens needs the fence');
     expect(line, 'the premise: the later mention').toBeTruthy();
-    const rec = clone(s); applyNpcRenameToSettlement(rec, 'Gregor Weber', NEW);
-    expect(lineWith(rec, 'needs the fence')).toBe(String(line).replace('Gregor Weber\'s', `${NEW}'s`).replace('; Weber needs', '; Venn needs'));
-    applyNpcRenameToSettlement(rec, NEW, 'Gregor Weber');
+    const rec = clone(s); applyNpcRenameToSettlement(rec, 'Megingoz Clemens', NEW);
+    expect(lineWith(rec, 'needs the fence')).toBe(String(line).replace('Megingoz Clemens\'s', `${NEW}'s`).replace('; Clemens needs', '; Venn needs'));
+    applyNpcRenameToSettlement(rec, NEW, 'Megingoz Clemens');
     expect(JSON.stringify(rec), 'and back, byte for byte').toBe(JSON.stringify(s));
   });
   it('K12-S10 (READER 124d\'s N9): a later mention OUTSIDE an edge (the pressure sentence, the prominent tie) follows by the sentence rule; back byte for byte', () => {
     // The reader counted 36 later mentions in those homes on its sample (31 in the prominent tie, 5 in the pressure sentence); since
-    // K12-S6 every other tested one rode an edge's rule. C dp-thorp-109's own sentence, set in the two homes that hold no id.
-    const s = born.C109; const line = String(lineWith(s, '; Weber needs the fence'));
+    // K12-S6 every other tested one rode an edge's rule. C dp-thorp-5200's own sentence, set in the two homes that hold no id.
+    const s = born.T5200; const line = String(lineWith(s, '; Clemens needs the fence'));
     const rec0 = clone(s); rec0.relationships = []; rec0.pressureSentence = line;
-    rec0.prominentRelationship = { npc1: 'Gregor Weber', npc2: 'Someone Else', full: line, phrasing: line, tension: line };
-    const rec = clone(rec0); applyNpcRenameToSettlement(rec, 'Gregor Weber', NEW);
-    const want = line.replace('Gregor Weber\'s', `${NEW}'s`).replace('; Weber needs', '; Venn needs');
+    rec0.prominentRelationship = { npc1: 'Megingoz Clemens', npc2: 'Someone Else', full: line, phrasing: line, tension: line };
+    const rec = clone(rec0); applyNpcRenameToSettlement(rec, 'Megingoz Clemens', NEW);
+    const want = line.replace('Megingoz Clemens\'s', `${NEW}'s`).replace('; Clemens needs', '; Venn needs');
     expect(rec.pressureSentence, 'the pressure sentence').toBe(want);
     expect([rec.prominentRelationship.full, rec.prominentRelationship.phrasing, rec.prominentRelationship.tension], 'the prominent tie').toEqual([want, want, want]);
-    applyNpcRenameToSettlement(rec, NEW, 'Gregor Weber');
+    applyNpcRenameToSettlement(rec, NEW, 'Megingoz Clemens');
     expect(JSON.stringify(rec), 'and back, byte for byte').toBe(JSON.stringify(rec0));
   });
-  it('C dp-thorp-87: "... a hold on Ragnarsson too." follows the rename to "... a hold on Venn too."; back byte for byte', () => {
-    const s = born.C87; const line = lineWith(s, 'a hold on Ragnarsson too');
+  it('C dp-city-71: "... a hold on Chen too." follows the rename to "... a hold on Venn too."; back byte for byte', () => {
+    const s = born.C_C71; const line = lineWith(s, 'a hold on Chen too');
     expect(line, 'the premise').toBeTruthy();
-    const rec = clone(s); applyNpcRenameToSettlement(rec, 'Eirik Ragnarsson', NEW);
-    expect(strings(rec).filter((t) => /\bRagnarsson\b/.test(t) && !/Eirik Ragnarsson/.test(t)), 'no later mention of the old name').toEqual([]);
+    const rec = clone(s); applyNpcRenameToSettlement(rec, 'Ruihua Chen', NEW);
+    expect(strings(rec).filter((t) => /(?<![\p{L}'’-])Chen(?![\p{L}'’-])/u.test(t) && !/Ruihua Chen/.test(t)), 'no later mention of the old name').toEqual([]);
     expect(lineWith(rec, 'a hold on Venn too'), 'the new surname').toBeTruthy();
-    applyNpcRenameToSettlement(rec, NEW, 'Eirik Ragnarsson');
+    applyNpcRenameToSettlement(rec, NEW, 'Ruihua Chen');
     expect(JSON.stringify(rec)).toBe(JSON.stringify(s));
   });
   it('a ONE-WORD new name: the later mention is the name in full (the generator has no shorter word), and back byte for byte', () => {
-    const s = born.C109; const rec = clone(s);
-    applyNpcRenameToSettlement(rec, 'Gregor Weber', 'Bjorn');
-    expect(lineWith(rec, 'needs the fence')).toBe(String(lineWith(s, '; Weber needs the fence')).replace('Gregor Weber\'s', 'Bjorn\'s').replace('; Weber needs', '; Bjorn needs'));
-    applyNpcRenameToSettlement(rec, 'Bjorn', 'Gregor Weber');
+    const s = born.T5200; const rec = clone(s);
+    applyNpcRenameToSettlement(rec, 'Megingoz Clemens', 'Bjorn');
+    expect(lineWith(rec, 'needs the fence')).toBe(String(lineWith(s, '; Clemens needs the fence')).replace('Megingoz Clemens\'s', 'Bjorn\'s').replace('; Clemens needs', '; Bjorn needs'));
+    applyNpcRenameToSettlement(rec, 'Bjorn', 'Megingoz Clemens');
     expect(JSON.stringify(rec)).toBe(JSON.stringify(s));
   });
   it('V dp-city-78: a BRACKETED name\'s later possessive ("as Koh\'s own") follows, and back byte for byte (the full name, never its stripped possessive, rides to the generator)', () => {

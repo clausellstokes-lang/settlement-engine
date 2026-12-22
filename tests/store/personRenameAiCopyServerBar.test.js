@@ -164,10 +164,36 @@ async function corpus(plan) {
   }
 }
 
+/**
+ * V dp-city-5 AS SAVED BEFORE THE LATIN-INSPIRED ROW (2026-12-14, NAME FORMS BUILD 10, by the chair's ruling of 12:17 UTC: a premise
+ * no birth holds any more is kept as the record saved before the row, as N-137 point 3 ruled `savedBeforeNorseM98`; the record's
+ * source moves, the assertions are unchanged). The row draws no whole name twice in a town, so the grove elder bears no bracket;
+ * a town saved before the row (the birth at `a62be841be2e`) holds the four cards' names and the grove elder's two ties' lines
+ * below (the same ids, types and ends).
+ * @param {any} t @returns {any}
+ */
+function savedBeforeLatinCity5(t) {
+  const named = { npc_elder_grove_council: 'Messalina Ravilla (the grove elder)', npc_veiled_a75712c890571338: 'Messalina Ravilla the Younger', npc_mercenary_quarter: 'Gratus Rutilius', npc_veiled_b7c180a9c1161677: 'Lucia Celer' };
+  for (const c of t.npcs) if (c.id in named) c.name = named[/** @type {keyof typeof named} */ (c.id)];
+  const lines = {
+    tie_npc_elder_grove_council: {
+      description: 'Gratus Rutilius took Messalina Ravilla (the grove elder) under their wing early and taught them the customs, the clients, and the names worth knowing.',
+      tension: 'Messalina Ravilla (the grove elder) has taken on a client Gratus Rutilius turned away on principle.',
+      npc1Name: 'Messalina Ravilla (the grove elder)', npc2Name: 'Gratus Rutilius',
+    },
+    tie_npc_veiled_b7c180a9c1161677: {
+      description: "Lucia Celer's money goes into Messalina Ravilla the grove elder's alms box and comes out clean, and nobody checks the grove elder's accounts.",
+      tension: "A visiting cleric has asked to audit the shrine's books. Lucia Celer has offered to handle it.",
+      npc1Name: 'Lucia Celer', npc2Name: 'Messalina Ravilla (the grove elder)',
+    },
+  };
+  for (const r of t.relationships) if (r.id in lines) Object.assign(r, lines[/** @type {keyof typeof lines} */ (r.id)]);
+  return t;
+}
 describe('K12-S14\'s addendum: V dp-city-5, a name reference is never walked as prose (no bracket appended inside it)', () => {
   it('"Messalina Ravilla (the grove elder)": the bracket dropped, then put back: the copy the server built comes back byte for byte, its references included', async () => {
     await loadGenerationLawPayloads();
-    const born = birth('V', 'dp-city-5'); const copy0 = narrate(born); const WHO = 'Messalina Ravilla (the grove elder)';
+    const born = savedBeforeLatinCity5(birth('V', 'dp-city-5')); const copy0 = narrate(born); const WHO = 'Messalina Ravilla (the grove elder)'; // as saved before the Latin-inspired row
     const i = born.npcs.findIndex((/** @type {any} */ n) => n.name === WHO);
     expect(i >= 0 && leaves(copy0).some(([q, t]) => NAME_REFERENCE.test(gen(q)) && t === WHO), 'the premise: a reference names her').toBe(true);
     open(born, copy0); await renameAsTheLineWhereRefused(useStore, i, 'Messalina Ravilla'); await settle(); await renameAsTheLineWhereRefused(useStore, i, WHO); await settle();
@@ -180,8 +206,33 @@ describe('K12-S14: THE BAR ON COPIES THE SERVER\'s OWN PASSES BUILT', () => {
   it('plan C: every bracketed person, four acts each', async () => { await corpus('C'); }, 1_800_000);
   it('plan V: every bracketed person, four acts each', async () => { await corpus('V'); }, 1_800_000);
   it('(1) every name-reference leaf that named the person names him as the record\'s card does, where no entity the rename leaves in place held the old name', () => {
-    expect(ROWS.people, 'the 263 (anti-vacuity: both corpora ran)').toBe(263);
-    expect(ROWS.refsAtNarration, 'the name-reference leaves that named the person at narration (anti-vacuity; the passes hand the model the first six to eight people)').toBe(63);
+    // RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): 263 -> 245 bracketed people. THE CAUSE: the
+    // Germanic-inspired name forms (N-43 (a)) draw no whole name twice in a town, so fewer people need a bracket.
+    // RE-PINNED 2026-12-14 (NAME FORMS BUILD 9; the nineteenth chair's N-132 point 2 (a), signed for every row on either lane, here as in
+    // the sister file): 245 -> 190 bracketed people, the Norse-inspired row's name forms drawing no whole name twice in a town.
+    // RE-PINNED 2026-12-14 (NAME FORMS BUILD 10; N-132 point 2 (a), signed for every row on either lane): 190 -> 178 bracketed
+    // people, the Latin-inspired row's name forms drawing no whole name twice in a town.
+    // RE-PINNED 2026-12-14 (NAME FORMS MEET 1, the second lane met; N-132 point 2 (a), signed for every row on either lane): 178 -> 122
+    // bracketed people on the merged tree, the Celtic-, the Slavic- and the Greek-inspired rows' name forms beside the three above.
+    // RE-PINNED 2026-12-14 (NAME FORMS MEET 2, the fourth lane met; the twentieth chair's T-20 point 3 (a)): 122 -> 76 bracketed
+    // people on the merged tree, the South-Asian- and the Mesoamerican-inspired rows' name forms beside the six above.
+    // SET 2026-12-15 (NAME FORMS MEET 3, the last meeting, the third lane met; the twentieth chair's ruling of 05:45 UTC amending T-20
+    // point 3 (b) by name): 76 -> 20 bracketed people on the merged tree, the Arabic- and the Steppe-inspired rows' name forms beside
+    // the eight above; the 20 are the East-Asian-inspired towns'.
+    expect(ROWS.people, 'the 20 (anti-vacuity: both corpora ran)').toBe(20);
+    expect(ROWS.refsAtNarration, 'the name-reference leaves that named the person at narration (anti-vacuity; the passes hand the model the first six to eight people)').toBe(10);
+    // SET 2026-12-15 (NAME FORMS MEET 3, the last meeting; the chair's ruling of 05:45 UTC, the references counted again): 21 -> 10, the
+    // references to the 56 fewer bracketed people (the third lane's rows).
+    // RE-PINNED 2026-12-14 (NAME FORMS MEET 2, the fourth lane met; T-20 point 3 (a) read with the count above, as MEET 1 read it;
+    // named for the chair's veto): 40 -> 21, the references to the 46 fewer bracketed people (the fourth lane's rows).
+    // RE-PINNED 2026-12-14 (NAME FORMS MEET 1, the second lane met; N-132 point 2 (a) read with the count above, as BUILD 9 and 10
+    // read it; named for the chair's veto): 43 -> 40, the references to the 56 fewer bracketed people (the second lane's rows).
+    // RE-PINNED 2026-12-14 (NAME FORMS BUILD 10; N-132 point 2 (a) read with the count above, as BUILD 9 read it; named for the
+    // chair's veto): 49 -> 43, the references to the 12 fewer bracketed people (the Latin-inspired row's name forms).
+    // RE-PINNED 2026-12-14 (NAME FORMS BUILD 9; N-132 point 2 (a) read with the count above, as BUILD 5 read N-43 point 4 (h); named for the
+    // chair's veto): 57 -> 49, the references to the 55 fewer bracketed people (the Norse-inspired row's name forms).
+    // RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; N-43 point 4 (h), within bounds, a count alone): 63 -> 57, the references to the 18
+    // fewer bracketed people above (the Germanic-inspired name forms, N-43 (a)); every reference still follows or is left as counted.
     // JOIN B (the fourteenth chair's ruling JB-6, 2026-12-02): 62 -> 63 by measurement on the joined tree. The 63rd is V dp-town-11
     // `.connectionsMap[7].from` "Christophoros Comnenus (the master baker)", new in point 127's re-dealt birth of that town; it
     // follows the rename like the other 62.
@@ -194,9 +245,9 @@ describe('K12-S14: THE BAR ON COPIES THE SERVER\'s OWN PASSES BUILT', () => {
     expect(ROWS.oldInAReference, 'in a name reference, after the free name, the drop, the drop then a free name').toEqual([]);
     expect(ROWS.doubled, 'a doubled bracket').toEqual([]);
   });
-  it('(4) the put-back: the copy the server built comes back byte for byte for 262 of 263; the one is V dp-city-143, where the drop made TWINS (K12-S33 (8): renamed apart by id, a reference by name alone names the twin still and stays)', () => {
+  it('(4) the put-back: the copy the server built comes back byte for byte for 244 of 245; the one is V dp-city-143, where the drop made TWINS (K12-S33 (8): renamed apart by id, a reference by name alone names the twin still and stays)', () => {
     expect(ROWS.backNot, 'not byte for byte').toEqual(['V dp-city-143 Rong Xu (the lady)']);
-    expect(ROWS.backByteForByte).toBe(262);
+    expect(ROWS.backByteForByte).toBe(19); // SET 2026-12-15 (NAME FORMS MEET 3, the last meeting; the chair's ruling of 05:45 UTC): 75 -> 19, as the 76 -> 20 above. RE-PINNED 2026-12-14 (NAME FORMS MEET 2, the fourth lane met; T-20 point 3 (a)): 121 -> 75, as the 122 -> 76 above. RE-PINNED 2026-12-14 (NAME FORMS MEET 1, the second lane met; N-132 point 2 (a)): 177 -> 121, as the 178 -> 122 above. RE-PINNED 2026-12-14 (NAME FORMS BUILD 10; N-132 point 2 (a)): 189 -> 177, as the 190 -> 178 above. RE-PINNED 2026-12-14 (NAME FORMS BUILD 9; N-132 point 2 (a)): 244 -> 189, as the 245 -> 190 above, the same one not back. RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): 262 -> 244, as the 263 -> 245 above
   });
   it('(2) every leaf the copy shares with the record says what the record says (the mark and the id tokens out), after each act', () => {
     expect(SHARED).toEqual({});

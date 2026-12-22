@@ -6,23 +6,19 @@
  */
 import { EMPTY_VALUE } from '../theme.js';
 import { tokenCase } from '../new/labelLadder.js';
+import { formatDate } from '../gallery/galleryUtils.js';
 
 /** Default label for a manual snapshot the user did not name. */
 export const DEFAULT_SNAPSHOT_LABEL = 'Manual snapshot';
 
 export function formatTs(ts) {
   if (!ts) return EMPTY_VALUE;
-  try {
-    // §69.2 / J-TC21-4: `en-GB` was one of THREE outliers against 24 explicit
-    // `en-US` renders, the locale the Wave-4h ruling already pins. The options
-    // are unchanged, so only the field ORDER and separators move.
-    return new Date(ts).toLocaleString('en-US', {
-      day: 'numeric', month: 'short', year: 'numeric',
-      hour: '2-digit', minute: '2-digit',
-    });
-  } catch {
-    return String(ts);
-  }
+  // A date with its time (the chair's ruling of 14:24 UTC on 2026-12-21, LOOK 2): the site's day form, then the
+  // 24-hour time, "12 Dec 2026, 15:45".
+  const d = new Date(ts);
+  if (Number.isNaN(d.getTime())) return String(ts);
+  const two = (n) => String(n).padStart(2, '0');
+  return `${formatDate(d)}, ${two(d.getHours())}:${two(d.getMinutes())}`;
 }
 
 // Rung-3 tags on a timeline ENTRY, not the timeline's axis words: sentence case. The engine keys are untouched.

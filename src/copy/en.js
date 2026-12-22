@@ -471,7 +471,7 @@ export const en = Object.freeze({
     // settlement is unchanged (the lane writes nothing before the reply is in hand).
     rerollFailed: {
       rubric: 'Reroll failed',
-      body:   'The forge could not regenerate that section, so the settlement is unchanged. Try once more.',
+      body:   'That section was not regenerated, so the settlement is unchanged. Try again.',
     },
     // No price: the admin panel is not sold, so this sentence must not read as an
     // upgrade prompt. It says whose page it is; StaffOnlyPage ends it with one link
@@ -575,15 +575,14 @@ export const en = Object.freeze({
         // NOTE: size is FREE (free accounts reach metropolis), so "capital size"
         // is no longer a premium bullet. The premium product is the living
         // SIMULATION; storage/saves stays as a secondary bullet.
+        // The first three are the lines a visitor reads on Forge (AnonTierTeaser.jsx).
         features: [
-          'Advance time and run the region for years',
+          'Unlimited saved settlements',
           'Campaigns: link settlements into one Realm',
-          'Wars that resolve themselves, and a living pantheon',
+          '30 credits every month',
           'Custom content',
           'Import settlements from the Gallery',
-          'Unlimited saves',
           'Unlimited PDF and JSON export of every settlement',
-          '30 narrative credits every month, then pay-per-use packs',
         ],
       },
       // ⛔ A CHAIR IS GIVEN, NEVER SOLD (DESIGN_FOUNDERS_HALL §1/§5, ODQ §118).
@@ -632,7 +631,7 @@ export const en = Object.freeze({
     },
     creditPacks: {
       heading:  'Narrative Credit Packs',
-      subhead:  'A settlement’s narration costs 5 credits, or 2 on a fast model. Larger packs cost less per credit.',
+      subhead:  'A settlement’s narration costs 5 credits, or 2 on a fast model. {monthly} Larger packs cost less per credit.',
       pack:     '{credits} credits',
       perEach:  '{price}',
       best:     'Best value',
@@ -653,21 +652,15 @@ export const en = Object.freeze({
           features: [
             'Forge any size, from thorpe to metropolis, free',
             '3 saved settlements',
-            'Share settlements to the Gallery',
             'Keep any dossier’s PDF for $2.99, yours to re-download',
             'Pay-per-use narrative refinement (credit packs)',
           ],
         },
         cartographer: {
-          tagline:  'For a DM running a region for years.',
+          tagline:  'For a DM running a campaign.',
           features: [
             'Advance time and the region runs for years',
-            'Campaigns',
-            'Import settlements from the Gallery',
-            'Wars that resolve themselves: sieges, coalitions, conquest',
-            'The living pantheon: deities contest converts and rise',
             'Custom content',
-            'A chronicle that writes itself',
             'Unlimited saves',   // secondary bullet — storage stays
             'Unlimited PDF and JSON export of every settlement',
             '30 narrative credits every month, then pay-per-use packs',
@@ -1072,25 +1065,28 @@ export const en = Object.freeze({
     valueLabel:        'Most popular',
     perCreditTemplate: '{price}/credit',
     failureMessage:    'Checkout could not start. Try again.',
-    // Redeem-code disclosure (107). The code is advisory input; create-checkout
-    // re-validates and reserves it, and a code that does not fit comes back as
-    // a non-fatal notice while the purchase proceeds at the regular price.
+    // Redeem-code disclosure (107). The code is checked as it is entered (the
+    // read-only validator Account asks); create-checkout re-validates and
+    // reserves it, and the purchase proceeds either way.
     haveCode:          'Add a code',
     codeLabel:         'Redeem code',
     codePlaceholder:   'SFC-XXXXXXXXXXXX',
-    codeAttached:      'Checkout applies the code. If it does not apply, checkout charges the regular price.',
+    codeFreeMonth:     'Code accepted. It pays for a month of Cartographer.',
+    codeCredits:       'Code accepted. Its credits are added once you pay.',
+    codeUsed:          'This account has used that code.',
+    codeInvalid:       'That code is not valid. Check it and try again.',
     // Referral intent field (107). A rejection is a note, never a blocker.
     referredByLabel:       'Referred by someone? Their account ID',
     referredByPlaceholder: 'SF-XXXXXXX',
     referredByRecord:      'Record referral',
     referredByRecording:   'Recording…',
-    referralRecorded:      'Referral recorded. The reward follows your first payment.',
+    referralRecorded:      'Referral recorded. The reward follows your first paid month of Cartographer.',
     referralSelf:          'That is your own account ID. The referral was not recorded.',
     referralUnknown:       'No account has that ID. The referral was not recorded.',
     referralAlready:       'A referral is already recorded on this account.',
     referralCap:           'That account has reached its referral limit. The referral was not recorded.',
     referralInactive:      'This account is not active, so the referral was not recorded.',
-    referralFailed:        'The referral could not be recorded. Checkout is unaffected.',
+    referralFailed:        'The referral was not recorded. Try again.',
   },
 
   // ── Errors (user-facing only — internal logs stay in console) ────────────
@@ -1138,7 +1134,7 @@ export const en = Object.freeze({
     // T3 (error-copy burn-down): the last raw component error literals routed
     // through the register so every failure speaks in one voice and the i18n
     // door stays open. Detail still goes to console; the user reads house voice.
-    dossierSection:      'This section of the dossier could not be displayed.',
+    dossierSection:      'This section of the dossier did not load.',
     exportFail:          '{kind} export failed: {detail}',
     libraryLoadFail:     'The Library could not be loaded. Check your connection, then reload.',
     reactivateNeedsSlot: 'You have 3 active settlements, the limit. Delete one, then reactivate this one.',
@@ -1205,11 +1201,11 @@ export const en = Object.freeze({
     avatarUploadFail:    'The image did not upload. Try again.',
     avatarRemoveSignIn:  'Sign in to change the profile image.',
     avatarRemoveFail:    'The profile image was not removed. Try again.',
-    notesSaveFail:       'Those notes could not be saved. Your text is still here. Try again.',
+    notesSaveFail:       'Those notes were not saved. Your text is still here. Try again.',
     snapshotRestoreUnavailable: 'Snapshot restore is unavailable.',
-    snapshotRestoreFail: 'Snapshot could not be restored.',
+    snapshotRestoreFail: 'The snapshot was not restored. Try again.',
     snapshotRecordUnavailable: 'Taking a snapshot is unavailable.',
-    snapshotRecordFail: 'That snapshot could not be recorded. Nothing changed.',
+    snapshotRecordFail: 'That snapshot was not recorded. Nothing changed. Try again.',
     timelineUndoBlocked: 'The latest mechanical timeline entry cannot be undone.',
     timelineUndoUnavailable: 'No undoable timeline event is available.',
     customContentSampleFail: 'The sample settlement could not be forged. Nothing was saved.',
@@ -1515,7 +1511,7 @@ export const en = Object.freeze({
     cartographer: {
       lineNew:          'When you’re ready for a campaign instead of an evening: advance time and watch the region run.',
       lineIntermediate: 'For a DM who runs a town a week.',
-      lineWorldbuilder: 'For a worldbuilder linking settlements into campaigns.',
+      lineWorldbuilder: 'For a worldbuilder gathering settlements into campaigns.',
     },
     founder: {
       lineNew:          'For DMs who already know they’ll build campaigns. A chair is asked for, not bought.',
@@ -1584,20 +1580,19 @@ export const en = Object.freeze({
   // grace we never promise up front, since it depends on browser storage).
   dossierExport: {
     // Free account, dossier SAVED, no durable right yet. One purchase unlocks the
-    // whole per-settlement EXPORT BUNDLE (owner ruling): the dossier PDF + every
-    // map export for this settlement.
+    // settlement's dossier PDF, and nothing beside it.
     buySaved: {
       // The button's own words (the owner, 2026-11-09: "remove the for 2.99"): no price on
       // the button. The price stays where a buyer sees it before paying: the dialog title.
-      cta:      'Unlock exports',
-      dialogTitle: 'Unlock all exports for this settlement · {price}',
-      subline:  'A one-time purchase unlocks every export for this settlement: the dossier PDF, the town-map images (SVG/PNG/JPEG/WebP), the single-map PDF, and the VTT token map. Yours to re-download for as long as it stays in your library.',
+      cta:      'Unlock the dossier PDF',
+      dialogTitle: 'Unlock this settlement’s dossier PDF · {price}',
+      subline:  'One payment unlocks this settlement’s dossier as a PDF. Download it again whenever you like, for as long as the settlement stays in your Library.',
       // The unlock pitch is a POPUP now (owner order 2026-07-22): `checkout` is
       // the popup's confirm CTA, `dismiss` its plain close.
       checkout: 'Continue to checkout',
       dismiss:  'Not now',
-      busy:     'Redirecting…',
-      error:    'Checkout could not start. Please try again.',
+      busy:     'Opening checkout…',
+      error:    'Checkout could not start. Try again.',
     },
     // Free account, dossier NOT saved yet. Export rights attach to a save, so the
     // honest path is to save first.
@@ -1608,7 +1603,7 @@ export const en = Object.freeze({
       // dossier; the button label carries the meaning. `atCap` is a save-limit
       // warning, not an export pitch, so it stays.
       atCap:    'Your free account is at its save limit. Free a slot, or move to Cartographer for unlimited exports.',
-      error:    'Could not save this settlement. Please try again.',
+      error:    'This settlement was not saved. Try again.',
     },
     // Anonymous pre-checkout ladder popup.
     ladder: {

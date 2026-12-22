@@ -524,6 +524,22 @@ export function enqueue({ saveId, kind, payload, fingerprint, differential = fal
   return op;
 }
 
+/**
+ * Withdraw the waiting ops of one save and one kind for the active owner: a caller whose first attempt failed, and who
+ * has told its user that nothing was saved, takes its own intent back so no retry lands it later. An op mid-attempt
+ * cannot be recalled and is left. Returns how many were withdrawn.
+ * @param {string} saveId @param {string} kind @returns {number}
+ */
+export function withdraw(saveId, kind) {
+  const gone = _ops.filter(op => op.kind === kind && String(op.saveId) === String(saveId) && op.status !== 'inflight' && op.ownerId === _activeOwnerId);
+  if (!gone.length) return 0;
+  const drop = new Set(gone);
+  _ops = _ops.filter(op => !drop.has(op));
+  for (const op of gone) if (op.payloadKey && !_ops.some(o => o.payloadKey === op.payloadKey)) delete _payloads[op.payloadKey];
+  commit();
+  return gone.length;
+}
+
 /** Enqueue a barrier op (the members-before-snapshot ordering boundary). */
 export function enqueueBarrier(saveId = '*') {
   const op = /** @type {PersistenceOp} */ ({

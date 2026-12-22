@@ -14,6 +14,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { faithReadingOf, faithLinesOf } from '../../src/domain/dossier/faithReading.js';
+import { withPowerArticle } from '../../src/data/people/powerSentenceName.js';
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** The census's own cfgFor (r2r-<size>-<i>, r2s-<crisis>-<size>-<i>). */
@@ -59,8 +60,11 @@ describe('M12: the religious contender that outweighs the governor holds the rea
     let third = 0;
     for (const { seed, f, gov, other, lines } of rows) {
       if (!f || f.governs || f.power < 30 || gov < 0) continue;
-      const real = lines.includes(`Real political weight rests with the ${f.name}.`);
-      const voice = lines.some((l) => l.startsWith('A voice in ') && l.endsWith(`belongs to the ${f.name}.`));
+      // RE-AIMED 2026-12-21 (the chair's ruling): the faith's name as the line's door sets it, "the" before it but none before
+      // the simpler name "Religion" (data/people/powerSentenceName.js :: withPowerArticle)
+      const said = withPowerArticle(`the ${f.name}`, f.name);
+      const real = lines.includes(`Real political weight rests with ${said}.`);
+      const voice = lines.some((l) => l.startsWith('A voice in ') && l.endsWith(`belongs to ${said}.`));
       if (f.power > other) { outweighs += 1; if (!real || voice) wrong.push([seed, 'outweighs', f.power, gov, lines]); }
       else { held += 1; if (f.power > gov) third += 1; if (real || !voice) wrong.push([seed, 'held', f.power, gov, other, lines]); }
     }

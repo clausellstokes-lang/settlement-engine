@@ -49,6 +49,8 @@ import { keepOf, keepOfRecord, fundedGate } from '../domain/facts/keep.js';
 import { DEFENCE_TUNING as W, DEFENCE_WORDS, WATCH_IN_STEAD } from '../data/defenceWeights.js';
 import { houseRungsOf, jobRungAtTier } from '../domain/institutions/houseScale.js';
 import { isFabricInstitution } from '../data/institutionalCatalog.js';
+import { crimeReadingAt, orderAfterCrimeOf } from './economy/crimeReading.js';
+import { CRIMINAL_POWER_TUNING, CRIME_READER_FROM_OWN_PART } from '../data/criminalPowerTuning.js';
 
 // ─── getDefenseInstitutions ───────────────────────────────────────────────────
 /**
@@ -237,14 +239,6 @@ const computeDefenseScores = (settlement, keep, instead = null) => {
   const magicExists = config.magicExists !== false;
   const magPri = magicOn ? pri.magic : 0;
   const relPri = pri.religion;
-  // Crime: the reading before the stress multiplier, then each crisis in force by its table row's `crime`
-  // (COHERENCE-UPKEEP-6, the chair's ruling 3: every effect of a crisis on a defence score is a row of the one
-  // crisis table; wartime has none). Floor and scale as the reading's own: 2 at least, 100 at most.
-  /** @type {Array<[string, { crime: number }]>} */
-  const crimeRows = /** @type {any} */ (Object.entries(W.crises).filter(([k, row]) => stressSet.has(k) && Object.hasOwn(row, 'crime')));
-  const crimeOf = (/** @type {Array<[string, any]>} */ list) => Math.max(2, Math.min(100, list.reduce((a, [, row]) => a * row.crime, flags.criminalPreStress)));
-  const crimEff = Math.round(crimeOf(crimeRows));
-  const crimBase = Math.round(crimeOf([]));
   const names = defenseTraditionNamesOf(housedOf(institutions));
   const G = W.traditionGates;
   const t = {
@@ -413,14 +407,14 @@ const computeDefenseScores = (settlement, keep, instead = null) => {
   if (route === 'crossroads') add('GROUND', 'crossroads', W.crossroads);
   add('GROUND', 'folk', { mon: Object.hasOwn(W.threat.folk, threat) ? W.threat.folk[threat] : 0 });
   if (threat === 'plagued') add('GROUND', 'plaguedCountry', { mon: W.threat.plaguedCountry });
-  // AGAINST: crime works against order.
-  if (crimEff) {
-    add('AGAINST', 'crime', { int: -Math.round(crimEff * W.crime.int) });
-    // The record shows each crisis's share of what it added to crime (its row's `crime` above one).
-    const added = Math.round(crimEff * W.crime.int) - Math.round(crimBase * W.crime.int);
-    const weight = crimeRows.reduce((a, [, row]) => a + Math.abs(row.crime - 1), 0);
-    if (added && weight) parts[parts.length - 1].crisis = Object.fromEntries(crimeRows.map(([k, row]) => [k, added * Math.abs(row.crime - 1) / weight]));
-  }
+  // AGAINST: crime works against order. CRIME 4, step (iv) c: A SHARE CUT, laid in its place here and reckoned after every
+  // rule below (it touches order alone, and no rule reads it): what remains of crime (the reading of the brakes, from the
+  // criminal houses' own part by R5's switch; `crimeReadingAt`, read from the record wherever this profile is derived
+  // again) cuts order before crime by a share. No crisis row is laid on it (CRIME 5, step (v), the chair's ruling (B): a
+  // crisis reaches crime by the opening's lift alone; the crisis table's `crime` column is kept as data only).
+  /** @type {any} */
+  const crimePart = instead ? null : { group: 'AGAINST', id: 'crime', raw: {}, dims: {} };
+  if (crimePart) parts.push(crimePart);
   // Terrain strengthens what is built and stands (its military points).
   if (terrain !== 1) {
     const base = parts.filter((p) => p.group === 'BUILT' || p.group === 'STANDS').reduce((a, p) => a + Math.max(0, p.dims.mil || 0), 0);
@@ -540,6 +534,19 @@ const computeDefenseScores = (settlement, keep, instead = null) => {
       }
     }
   }
+  // CRIME 4, step (iv) c: the crime part, last: order before crime is the order score without it, after every rule.
+  let orderBefore = 0;
+  if (crimePart) {
+    orderBefore = Math.min(100, Math.max(0, parts.reduce((a, q) => a + (q === crimePart ? 0 : (q.dims.int || 0)), 0)));
+    const reading = crimeReadingAt(settlement, orderBefore, { part: CRIME_READER_FROM_OWN_PART ? 'own' : 'all' });
+    const cut = orderBefore - orderAfterCrimeOf(orderBefore, reading.crime, CRIMINAL_POWER_TUNING);
+    if (cut > 0) {
+      crimePart.raw = { int: -cut };
+      crimePart.dims = { int: -cut };
+      crimePart.points = sumOf(crimePart.dims) / n;
+      crimePart.listed = crimePart.points;
+    } else for (let k = parts.length - 1; k >= 0; k -= 1) if (parts[k] === crimePart) parts.splice(k, 1);
+  }
   /** @type {Record<string, number>} */
   const dims = {};
   for (const q of parts) for (const [d, v] of Object.entries(q.dims)) if (!(d === 'mag' && !magicExists)) dims[d] = (dims[d] || 0) + v;
@@ -565,7 +572,7 @@ const computeDefenseScores = (settlement, keep, instead = null) => {
   const total = Math.min(100, Math.max(0, raw));
 
   return { parts, crises, n, dims, full, size, danger, raw, total, willHeld, willHold, sustainsHeld, wallsFull, wallsPart,
-    t, inst, hasStanding, hired, law, chains, magicExists, tradMon };
+    t, inst, hasStanding, hired, law, chains, magicExists, tradMon, orderBefore };
 };
 
 /** One line of the list, as the record stores it. @param {string} id @param {string} group */
@@ -733,6 +740,16 @@ export function defenceWillHoldOf(settlement, upkeep) {
   const s = /** @type {any} */ (settlement);
   const r = computeDefenseScores(s, upkeep ?? keepOfRecord(s.economicState));
   return { n: r.n, willHold: r.willHold, parts: r.parts.map((p) => ({ id: p.id, group: p.group, dims: { ...p.dims } })) };
+}
+
+/**
+ * ORDER BEFORE CRIME (CRIME 4, step (iv) c): the order score without its crime part, after every rule, nought to 100, as
+ * defence derives it from the record; the order the brakes read (`criminalPower.js :: criminalBrakesOf`). Nothing stores
+ * or prints this. Pure in the record. @param {Object} settlement @param {{ bought: number, funded: number }} [upkeep]
+ */
+export function defenceOrderBeforeCrimeOf(settlement, upkeep) {
+  const s = /** @type {any} */ (settlement);
+  return computeDefenseScores(s, upkeep ?? keepOfRecord(s.economicState)).orderBefore;
 }
 
 /**

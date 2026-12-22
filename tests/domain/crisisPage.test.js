@@ -137,9 +137,9 @@ describe('R1: the Crisis page never prints the next-in-line note of a stored cas
   it('C dp-village-5: the brunt\'s row reads "its people tend the sick", and the record keeps the note', () => {
     const s = generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'dp-village-5', customContent: {} });
     const stored = entriesOf(s).flatMap((e) => e.cast.roles).filter((r) => r.reason.endsWith(`; ${CAST_REASONS.nextInLine}`));
-    expect(stored.map((r) => `${r.role} ${r.name}`)).toEqual(['brunt Religious Authorities']);
+    expect(stored.map((r) => `${r.role} ${r.name}`)).toEqual(['brunt Religion']);
     const rows = composeCrisisPage(s).flatMap((x) => x.cast);
     expect(rows.filter((r) => r.reason.includes(CAST_REASONS.nextInLine))).toEqual([]);
-    expect(rows.find((r) => r.role === 'brunt' && r.name === 'Religious Authorities')?.reason).toBe('its people tend the sick');
+    expect(rows.find((r) => r.role === 'brunt' && r.name === 'Religion')?.reason).toBe('its people tend the sick');
   });
 });

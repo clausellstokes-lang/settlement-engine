@@ -34,7 +34,7 @@ import { useStore } from '../../../store/index.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicWarFaith.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionHead, Entry, GroupLabel, Fold } from '../../organic/Devices.jsx';
+import { SectionHead, Entry, GroupLabel } from '../../organic/Devices.jsx';
 import AvailableAtLaunchPill from '../../primitives/AvailableAtLaunchPill.jsx';
 import UnderDevelopmentMark from '../../UnderDevelopmentMark.jsx';
 import { DOOR, doorClosed } from '../../../lib/underDevelopment.js';
@@ -51,6 +51,17 @@ const CONFIDENCE_LABEL = {
 };
 
 const FRESHNESS_LABEL = { fresh: 'fresh', recent: 'recent', old: 'old news' };
+
+/** O1 (the owner's words of 2026-12-21: "Remember there are no collapsible in the dossier."): a rumour's DM truth stands open
+ *  under it, its "DM truth" a quiet label and never a toggle; no box, no border. @param {{ children: React.ReactNode }} props */
+function DmTruth({ children }) {
+  return (
+    <>
+      <div className="lk-rumors-truth__label" data-dm-truth-label="">DM truth</div>
+      <div className="lk-rumors-truth__body">{children}</div>
+    </>
+  );
+}
 
 /** One of the realm's rumors: the kit's entry, its freshness and distance run in after the headline, a major rumor the
  *  entry's one rubric rule; its detail and its confidence beneath; the DM truth the kit's fold, shut as before. */
@@ -71,7 +82,7 @@ function RumorCard({ rumor, nameFor }) {
       </p>
       {truth && (
         <div className="lk-rumors-truth">
-          <Fold summary="DM truth">
+          <DmTruth>
             {truth.trueHeadline && <div><strong className="lk-rumors-strong">What happened:</strong> {truth.trueHeadline}</div>}
             <div>
               <strong className="lk-rumors-strong">The road it took:</strong>{' '}
@@ -89,7 +100,7 @@ function RumorCard({ rumor, nameFor }) {
             {truth.divergence.length === 0 && (
               <div className="lk-rumors-quiet">The tale arrived true.</div>
             )}
-          </Fold>
+          </DmTruth>
         </div>
       )}
     </Entry>
@@ -177,24 +188,30 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
   // stands alone. THE TOWN'S OWN RUMORS stand above the realm's part on the maker's own page alone.
   // IN THE KIT (LOOK WORLD B 3): the teaser has no card of its own; THE LAUNCH SKIN (the pill, the mark) IS KEPT AS IT
   // IS, each its own part, untouched, and the paragraph keeps its own gap as it stood.
+  // U (the owner's words of 2026-12-21, "Remove under development from rumors tab"): while the Realm is closed the teaser
+  // that held the mark is not drawn at all; reopened, it is drawn as it stood.
   if (!view) {
     const realmClosed = doorClosed(DOOR.REALM);
     return (
       <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
-        {includeGroundTruth && <TownRumors settlement={settlement} />}
-        <div data-testid="rumors-teaser" className="lk-rumors-teaser">
+        {includeGroundTruth && <RumoursQuill />}
+        {includeGroundTruth ? <TownRumors settlement={settlement} saveId={sid} /> : <LiftedRumors settlement={settlement} />}
+        {!realmClosed &&<div data-testid="rumors-teaser" className="lk-rumors-teaser">
           {!realmClosed && <AvailableAtLaunchPill />}
           <p className="lk-rumors-teaser__words" style={{ margin: realmClosed ? 0 : '8px 0 0' }}>
             <UnderDevelopmentMark doors={DOOR.REALM} />
           </p>
-        </div>
+        </div>}
       </Surface>
     );
   }
 
   return (
     <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
-      {includeGroundTruth && <TownRumors settlement={settlement} />}
+      {includeGroundTruth && <RumoursQuill />}
+      {includeGroundTruth
+        ? <TownRumors settlement={settlement} saveId={sid} realmWords={view.mine.length + view.elsewhere.length} />
+        : <LiftedRumors settlement={settlement} />}
       <p className="lk-rumors-line">
         What {settlement?.name || 'this settlement'} has heard, as it believes it.
       </p>
@@ -224,36 +241,105 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
  * chair's ruling of 04:02 UTC on 2026-12-14 already held it).
  * @param {{ words: ReadonlyArray<import('../../../domain/rumors/rumorWords.js').RumorWords> }} props
  */
-function TownRumorCard({ words }) {
+function TownRumorCard({ words, eye = null }) {
   return (
     <Entry testId="town-rumor" className="lk-rumors-entry" name={words.telling}>
       <p className="lk-rumors-detail">
         {words.heard}
       </p>
+      {eye && <RumourEye telling={words.telling} shown={eye.shown} onPress={eye.onPress} />}
       <div className="lk-rumors-truth">
-        <Fold summary="DM truth">
-          <div><strong className="lk-rumors-strong">{words.kind}.</strong> {words.so}</div>
-          <div className="lk-rumors-quiet">{`${words.card.tab}: ${words.card.name}`}</div>
-        </Fold>
+        <DmTruth>
+          <div>{words.kind && <><strong className="lk-rumors-strong">{words.kind}.</strong> </>}{words.so}</div>
+          {words.card.tab && <div className="lk-rumors-quiet">{`${words.card.tab}: ${words.card.name}`}</div>}
+        </DmTruth>
       </div>
     </Entry>
   );
 }
 
-/** @param {{ settlement: any }} props */
-function TownRumors({ settlement }) {
+/** E2: "No rumours at present." only where the tab shows no rumour at all (`realmWords`: the campaign ledger's words shown).
+ * @param {{ settlement: any, saveId?: string | null, realmWords?: number }} props */
+function TownRumors({ settlement, saveId = null, realmWords = 0 }) {
   const words = useMemo(() => townRumorWordsOf(settlement), [settlement]);
-  if (!words.length) return null;
+  const lift = useLiftEyes(saveId);
+  if (!words.length) return realmWords > 0 ? null : <NoRumours />;
   return (
     <section data-testid="town-rumors" className="lk-rumors-block">
       <SectionHead id="rumors-town" headCase="today">
         {`Rumours in ${settlement?.name || 'this settlement'}`}
       </SectionHead>
       <div>
-        {words.map(w => <TownRumorCard key={w.id} words={w} />)}
+        {words.map(w => <TownRumorCard key={w.id} words={w} eye={lift.eyeOf(w.id)} />)}
       </div>
+      {lift.stale && <p className="lk-rumors-line" role="status">{SHARING.changes}</p>}
+      {lift.error && <p className="lk-rumors-line" role="alert">{lift.error}</p>}
     </section>
   );
 }
 
 import { townRumorWordsOf } from '../../../domain/rumors/rumorWords.js'; // RUMORS 1: at the end of the file, so no cited line moves
+import { publicProseOf } from '../../../domain/display/publicProse.js'; // THE LIFT: at the end of the file, so no cited line moves
+
+/**
+ * THE LIFT (N-145): on a reader's face, the rumours the maker lifted, read off the stamp's one site of the record the page
+ * is handed (`town:rumors`), and from nowhere else: one entry a rumour, its telling the entry's name and where it is heard
+ * its description, under the maker's own head. No kind, no truth, no fold. None lifted, nothing drawn.
+ * @param {{ settlement: any }} props
+ */
+function LiftedRumors({ settlement }) {
+  const site = publicProseOf(settlement, 'town:rumors');
+  const rows = (Array.isArray(site) ? site : []).filter((r) => r && typeof r.telling === 'string' && r.telling && typeof r.heard === 'string');
+  if (!rows.length) return <NoRumours />;
+  return (
+    <section data-testid="town-rumors" className="lk-rumors-block">
+      <SectionHead id="rumors-town" headCase="today">
+        {`Rumours in ${settlement?.name || 'this settlement'}`}
+      </SectionHead>
+      <div>
+        {rows.map((r) => (
+          <Entry key={r.telling} testId="town-rumor" className="lk-rumors-entry" name={r.telling}>
+            <p className="lk-rumors-detail">{r.heard}</p>
+          </Entry>
+        ))}
+      </div>
+    </section>
+  );
+}
+import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js';
+
+/** NO RUMOURS AT PRESENT (the owner's words of 2026-12-21), as the crisis page with no crisis: one line in the body's own type
+ *  and ink, no head; on a reader's face the same whether the town holds none or none is lifted. */
+function NoRumours() {
+  return <p className="lk-rumors-line">{TOWN_PAGE_WORDS.noRumours}</p>;
+}
+import { useEditKit } from '../../editKit/EditKitContext.jsx';
+import useIsMobile from '../../../hooks/useIsMobile.js';
+import useLiftableRumorRows from '../../../hooks/useLiftableRumorRows.js';
+import useRumorLiftPress from '../../../hooks/useRumorLiftPress.js';
+import { liftedRumorIdsOf, RUMOR_ADDRESS_PREFIX } from '../../../domain/display/rumorLift.js';
+import { SHARING } from '../../../copy/sharing.js';
+import RumourEye from './RumourEye.jsx';
+import RumoursQuill from '../../townPages/RumoursQuill.jsx'; // RUMOURS EDIT 1: the one quill at the tab's head
+
+/**
+ * THE LIFT'S EYES ON THE MAKER'S OWN PAGE (S; O2, the owner's words of 2026-12-21: "Also remove the hide section in the picture.
+ * Each hide button should be the eye outline."): in Edit, above a phone's width, a liftable rumour carries its own eye beside it
+ * (RumourEye), pressed by the lift's one press (useRumorLiftPress) on the save's own stored record, never the copy the tab is
+ * shown (READER 2's fault, the chair's ruling). Out of Edit, or with no saved row, no eye.
+ * @param {string | null} saveId
+ */
+function useLiftEyes(saveId) {
+  const kit = useEditKit();
+  const phone = useIsMobile(601);
+  const save = useStore((s) => (s.savedSettlements || []).find((x) => saveId != null && String(x?.id) === String(saveId)) || null);
+  const stored = save?.settlement && typeof save.settlement === 'object' ? save.settlement : null;
+  const on = !!kit.owner && !!kit.editing && !phone && !!save && !!stored;
+  const rows = useLiftableRumorRows(stored, on);
+  const { pick, error, stale } = useRumorLiftPress({ saveId, save, settlement: stored });
+  const liftable = new Set(on ? rows.map((r) => r.id) : []);
+  const lifted = liftedRumorIdsOf(save?.gallery_member_overrides);
+  /** @param {string} id */
+  const eyeOf = (id) => (liftable.has(id) ? { shown: lifted.has(id), onPress: () => pick(`${RUMOR_ADDRESS_PREFIX}${id}`) } : null);
+  return { eyeOf, error: on ? error : null, stale: on && stale };
+}

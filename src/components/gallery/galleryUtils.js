@@ -1,6 +1,6 @@
 // The world-fact option sets have one home (EM-P3); the gallery reads them
 // through their stable DOMAIN address rather than spelling them again here.
-import { TERRAINS, CULTURES as CANONICAL_CULTURES } from '../../domain/worldFactOptions.js';
+import { TERRAINS, CHOSEN_CULTURES as CANONICAL_CULTURES } from '../../domain/worldFactOptions.js'; // CULTURES WIRE 1: the chosen list (the eleven, then the new)
 import { CULTURE_PROFILES } from '../../domain/cultureProfiles.js';
 import { formatCount } from '../../domain/formatNumber.js';
 
@@ -32,7 +32,7 @@ export const CULTURE_LABELS = Object.freeze(Object.fromEntries(
 export const MAGIC_OPTIONS = ['none', 'low', 'medium', 'high'];
 /** The magic levels as a tick prints and speaks them (STRICT D, D43: the spoken name is the printed word). */
 export const MAGIC_LABELS = Object.freeze({ none: 'None', low: 'Low', medium: 'Medium', high: 'High' });
-// The canonical 11-culture catalog the generator rolls from.
+// The cultures a maker may choose: the eleven the generator rolls from, then the new (CULTURES WIRE 1).
 export const CULTURE_OPTIONS = [...CANONICAL_CULTURES];
 // economicState.prosperity vocabulary (generateEconomicNarrative LABELS).
 export const PROSPERITY_OPTIONS = ['Struggling', 'Poor', 'Moderate', 'Comfortable', 'Prosperous', 'Wealthy'];

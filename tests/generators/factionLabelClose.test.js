@@ -10,7 +10,11 @@ import { describe, expect, it } from 'vitest';
 import { resolveFactionLabelsAtClose } from '../../src/generators/power/factionLabelClose.js';
 import { withPresumptionLedger } from '../../src/domain/facts/presumptionLedger.js';
 import { presumptionFindings } from '../../src/domain/facts/presumptionCheck.js';
-import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
+import { factsOf } from '../../src/domain/facts/factsOf.js';
+import { readFileSync } from 'node:fs';
+
+/** The towns stored before the simpler names (read-only). */
+const STORED_TOWNS = JSON.parse(readFileSync(new URL('../fixtures/base-power-names/towns-born-before.json', import.meta.url), 'utf8'));
 
 const fixture = (/** @type {any[]} */ institutions) => ({
   tier: 'town',
@@ -50,10 +54,15 @@ describe('R-AW: the Military/Guard label resolves at the birth\'s close (CENSUS-
     expect(JSON.stringify(s)).toBe(before);
   });
 
-  it('(d) soak1k-110 (no guardPresence on the final record) carries the twin and never the label', async () => {
-    await ensureLaws();
-    const born = withPresumptionLedger(() => birth(110));
+  // RE-POINTED 2026-12-21 (the chair's ruling of 17:4x on the five reds; the owner's order of the simpler names): no
+  // birth holds the label or its twin now (soak1k-110 writes "Military"), so the check reads the town born before with no
+  // guard on its final record (c24-village-0 of tests/fixtures/base-power-names/towns-born-before.json), opened as stored.
+  // A stored town keeps no birth ledger: the ledger is what opening it draws.
+  it('(d) c24-village-0, born before (no guardPresence on the final record), carries the twin and never the label', () => {
+    const stored = STORED_TOWNS.find((/** @type {any} */ t) => t.label === 'village c24-village-0');
+    const born = withPresumptionLedger(() => ({ settlement: structuredClone(stored.settlement) }));
     const s = born.result.settlement;
+    expect(factsOf(s).guardPresence, 'anchored: no guard stands on the stored record').toBeFalsy();
     const { simulationTrace, ...rest } = s; // the generation receipt keeps the old name (NON_CASCADED_SURFACES)
     void simulationTrace;
     const text = JSON.stringify(rest);

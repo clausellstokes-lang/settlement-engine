@@ -285,8 +285,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // ts-stamped). Consumed by the CROSS-SETTLEMENT FOCUS effect below to land a
   // realm-link navigation on the right tab + card once this dossier mounts.
   const focusedEntity = useStore(s => s.focusedEntity);
-  const pinNpc = useStore(s => s.pinNpc);
-  const unpinNpc = useStore(s => s.unpinNpc);
   // P131 / E-1 — inline-edit pipe. queueEdit goes into the
   // PendingChangesBar's drawer where the cascade preview lives.
   const queueEdit = useStore(s => s.queueEdit);
@@ -429,20 +427,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // generation (no prose yet) proceeds straight through.
   const runNarrativeLayer = () => (aiIsFullSettlement ? setPendingRegenerate(true) : requestAiAction('narrative'));
   const confirmRegenerate = () => { setPendingRegenerate(false); requestAiAction('narrative'); };
-
-  // Pin props for the NPCs tab — only surface when we have a real save to
-  // persist onto AND we're not in read-only mode. `pinnedIds` is a Set of
-  // normalized pin keys so NPCInlineCard can do O(1) lookups and the backend
-  // filter's key format matches.
-  const pinnedIds = React.useMemo(() => {
-    const arr = liveSaveEntry?.aiData?.pinnedNpcs;
-    return Array.isArray(arr) ? new Set(arr.map(String)) : new Set();
-  }, [liveSaveEntry?.aiData?.pinnedNpcs]);
-  const onTogglePin = (!readOnly && !playerView && saveId) ? ((npcId) => {
-    const key = String(npcId);
-    if (pinnedIds.has(key)) unpinNpc(saveId, key);
-    else pinNpc(saveId, key);
-  }) : null;
 
   // DM Compass tab is visible only when the narrative layer has produced at
   // least one of its four fields (AI-3a). Unnarrated saves don't need the tab.
@@ -772,8 +756,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       case 'rumors':     return <RumorsTab settlement={s} saveId={saveId} playerView={playerView} publicDossier={publicDossier} />;
       case 'defense':    return <DefenseTab settlement={s} narrativeNote={null}  publicDossier={publicDossier} playerView={playerView} />;
       case 'npcs':       return <NPCsTab npcs={s.npcs} settlement={s} narrativeNote={null}
-        onRerollNPCs={npcAuthoringAllowed && onRegenerate ? () => onRegenerate('npcs') : null} pinnedIds={pinnedIds}
-        onTogglePin={onTogglePin} canAuthorNpc={npcAuthoringAllowed}
+        onRerollNPCs={npcAuthoringAllowed && onRegenerate ? () => onRegenerate('npcs') : null}
+        canAuthorNpc={npcAuthoringAllowed}
         saveId={saveId} playerView={playerView} publicDossier={publicDossier} />;
       // THE REGENERATION BOUNDARY (the owner, 2026-11-09: regenerating a SECTION of a generated
       // settlement is post-generation editing, law (1)): the History reroll takes the NPC
@@ -1028,7 +1012,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
                 <VoicesAudience value={voicesAudience}>
                 {searchQuery.trim() ? (
                   <DossierSearchResults settlement={activeSettlement} query={searchQuery} tabs={allTabs} publicDossier={publicDossier} playerView={playerView}
-                    npcProps={{ pinnedIds, onTogglePin, canAuthorNpc: npcAuthoringAllowed }} onOpenTab={setActiveTab}>{renderTab()}</DossierSearchResults>
+                    npcProps={{ canAuthorNpc: npcAuthoringAllowed }} onOpenTab={setActiveTab}>{renderTab()}</DossierSearchResults>
                 ) : addingKind ? <TownAddingPage kind={addingKind} saveId={saveId} onClose={() => setTownAdding(null)} /> : <TownPagesOpen.Provider value={townDoor}>{renderTab()}</TownPagesOpen.Provider>}
                 </VoicesAudience>
               </div>

@@ -685,7 +685,7 @@
     },
     {
       "id": "econ_mil_contract.tension#1",
-      "text": "{B}'s men have started asking what exactly they are guarding. {A} prefers them incurious.",
+      "text": "{B}'s people have started asking what exactly they are guarding. {A} prefers them incurious.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -779,7 +779,7 @@
     },
     {
       "id": "rel_mil_crusader.desc#3",
-      "text": "{A} preaches the cause and {B} raises the men. The shrine's coffers pay for the garrison's swords.",
+      "text": "{A} preaches the cause and {B} raises the fighters. The shrine's coffers pay for the garrison's swords.",
       "needs": [
         "institution: temple"
       ],
@@ -853,7 +853,7 @@
     },
     {
       "id": "rel_mil_crusader.tension#4",
-      "text": "{B}'s men have started praying at a different shrine. {A} counts the empty places at every service.",
+      "text": "{B}'s people have started praying at a different shrine. {A} counts the empty places at every service.",
       "needs": [
         "institution: temple"
       ],
@@ -987,7 +987,7 @@
     },
     {
       "id": "rel_crim_fraud.tension#3",
-      "text": "A member of {A}'s congregation saw {B}'s men carrying crates out of the shrine at night, and has asked {A} about it twice.",
+      "text": "A member of {A}'s congregation saw {B}'s people carrying crates out of the shrine at night, and has asked {A} about it twice.",
       "needs": [
         "institution: temple"
       ],
@@ -2440,7 +2440,7 @@
     },
     {
       "id": "old_debt.desc#3",
-      "text": "{B} paid {A}'s bail eleven years ago and has never mentioned it. {A} mentions it to no one.",
+      "text": "{B} once paid a fine that would have ruined {A} and has never mentioned it. {A} mentions it to no one.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2626,7 +2626,7 @@
     },
     {
       "id": "family_complication.desc#4",
-      "text": "{A} and {B} are cousins on opposite sides of the settlement's politics. Their grandmother still seats them together.",
+      "text": "{A} and {B} are cousins on opposite sides of the settlement's politics. The family still seats them together.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2634,7 +2634,7 @@
     },
     {
       "id": "family_complication.desc#5",
-      "text": "{B} is {A}'s half-sibling, raised in the same house and left out of the same will.",
+      "text": "{B} is {A}'s half-sibling, and the two were left out of the same will.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2756,7 +2756,7 @@
     },
     {
       "id": "bitter_history.desc#3",
-      "text": "{A} testified against {B} in a case ten years ago. {B} lost a fortune and has not spoken to {A} since.",
+      "text": "{A} once testified against {B} in a case. {B} lost a fortune and has not spoken to {A} since.",
       "needs": [
         "lone tie"
       ],

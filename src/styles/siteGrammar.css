@@ -253,7 +253,7 @@
 
 /* ------------------------------------------------------------------ 10. THE PLATE -- */
 .sg .sg-plate { margin: 0; max-width: var(--sg-read); }
-.sg .sg-plate-ring { border: 1px solid var(--oc-ink-hairline); padding: var(--space-1); background: var(--parchment-step-card); } /* the house border ring */
+.sg .sg-plate-ring { border: 0; padding: var(--space-1); background: none; } /* the ring keeps its room; no line and no fill: no paper has a straight edge (LOOK 1, row L4) */
 .sg .sg-plate img { display: block; width: 100%; height: auto; }
 .sg .sg-plate figcaption { margin: var(--space-2) 0 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--oc-ink-body); }
 

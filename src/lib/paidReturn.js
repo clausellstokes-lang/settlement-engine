@@ -55,7 +55,7 @@ const listen = (fn) => { heard.add(fn); return () => { heard.delete(fn); }; };
 export const usePaidReturn = (saveId) => useSyncExternalStore(listen, () => (paidReturnCovers(saveId) ? mark : null));
 
 /** One line for the place the purchase stood in. @param {PaidReturn} m */
-export const paidReturnLine = (m) => (m.over ? 'The payment is not confirmed yet' : m.says);
+export const paidReturnLine = (m) => (m.over ? 'Your purchase is not confirmed yet' : m.says);
 
 let asker = null;
 /** App.jsx hands its own wait. */

@@ -45,6 +45,8 @@ import GalleryMemberVisibility from './GalleryMemberVisibility.jsx';
 import HiddenFromReaders, { GalleryModeRow } from './gallery/ManageGallery.jsx';
 import Button from './primitives/Button.jsx';
 import { readShareVeil, writeShareVeil, clampHeldSnapshot } from '../domain/display/galleryVeil.js';
+import { keepRowHides } from '../domain/display/rumorLift.js';
+import { readRowOverrides } from '../lib/saves.js';
 import useGalleryShareControls from '../hooks/useGalleryShareControls.js';
 import { BORDER, CARD, sans, SP, FS, GREEN, RED, INK, swatch } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
@@ -191,7 +193,7 @@ export default function ShareToGallery({
   // way it is shared, once shared.
   const watching = way !== 'none' && choice === way;
   const {
-    mode, curating, setCurating, veil, share, visitorCopy, veilModel,
+    mode, curating, setCurating, veil, share, visitorCopy, veilModel, rumorRows,
     modeRecord, handleMode, handleRefreshSnapshot, handleCurateDone,
   } = useGalleryShareControls({
     saveId, settlement, shareDm, savedShareDm: Boolean(galleryShareDm), memberOverrides, setMemberOverrides, importable, setImportable,
@@ -315,7 +317,10 @@ export default function ShareToGallery({
       // THE FIRST EXPORT: the veil marker with the deltas already held (none after a removal),
       // so the one default set applies; the chosen mode; a live page is view only.
       // 6e: the export saves the switch in this same write, so it freezes by the switch it saves.
-      const exportOverrides = writeShareVeil(memberOverrides, readShareVeil(memberOverrides).deltas, modeRecord(mode, shareDm));
+      const pageOverrides = writeShareVeil(memberOverrides, readShareVeil(memberOverrides).deltas, modeRecord(mode, shareDm));
+      // L1f (READER 3): the row read as it stands; the hides it holds that this export did not open are kept; refused, nothing
+      const rowNow = await readRowOverrides(saveId);
+      const exportOverrides = rowNow === undefined ? pageOverrides : keepRowHides(rowNow, memberOverrides, pageOverrides);
       const exportImportable = mode === 'live' ? false : importable;
       const newSlug = await publishSettlement(saveId, { ...metadata, memberOverrides: exportOverrides, importable: exportImportable });
       setMemberOverrides(exportOverrides);
@@ -572,7 +577,7 @@ export default function ShareToGallery({
           {Array.from(summary).length} / {SUMMARY_LIMIT}
         </span>
       </Field>
-      <Field label={W.description} hint={W.descriptionNote}>
+      <Field label={W.description}>
         <GalleryDescriptionEditor value={description} onChange={setDescription} />
       </Field>
       <Field label="Cover image">
@@ -693,7 +698,7 @@ export default function ShareToGallery({
       {aiOverlayNote}
       {watching && (
         <HiddenFromReaders veil={veil} veilModel={veilModel} visitorCopy={visitorCopy}
-          curating={curating} setCurating={setCurating} onCurateDone={handleCurateDone} />
+          curating={curating} setCurating={setCurating} onCurateDone={handleCurateDone} rumors={rumorRows} />
       )}
     </div>
   );

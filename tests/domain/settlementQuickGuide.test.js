@@ -145,7 +145,7 @@ describe('composeSettlementQuickGuide', () => {
     // so the only scope allowed to reach the no-scope fallback is not reachable from
     // here, and every row that IS here must carry a phrase.
     expect(unphrased, 'every authored profile key needs a row in SCOPE_PHRASE').toEqual([]);
-    expect(Object.keys(CULTURE_PROFILES)).toHaveLength(11);
+    expect(Object.keys(CULTURE_PROFILES)).toHaveLength(13); // RE-AIMED (CULTURES WIRE 1)
 
     // The four ADJECTIVE STACKS - the shape a mechanical term-lift turned into a
     // dangling modifier ("built around a timber-and-stone and guild-and-estate").
@@ -204,7 +204,9 @@ describe('composeSettlementQuickGuide', () => {
     // "waterworks and gardens" round its plaza, not "markets" (2 marketless towns). Both paraphrases were re-read:
     // each is declared on its own (the Greek harbour needs navigable, with its inland twin; the Mesoamerican
     // market-and-waterworks needs market, with its twin), so neither presumes and neither moved.
-    const SCOPE_TEXT_DIGEST = '05b9e6d78861';
+    // 05b9e6d78861 -> 88e0e1bf1cd4 at CULTURES WIRE 1 (2026-12-21): the West-African-inspired scope added (the chair's ruling (c)).
+    // 88e0e1bf1cd4 -> abdc5f6d8e0a at CULTURES WIRE 1: the East-African-inspired scope added.
+    const SCOPE_TEXT_DIGEST = 'abdc5f6d8e0a';
     const scopesInKeyOrder = Object.values(CULTURE_PROFILES).map((profile) => profile.scope);
     const digest = (parts) => createHash('sha256').update(parts.join('\n')).digest('hex').slice(0, 12);
 
@@ -215,7 +217,7 @@ describe('composeSettlementQuickGuide', () => {
 
     // ANCHOR: the digest answers to the TEXT, so a constant or empty hash cannot satisfy
     // the pin above for the wrong reason.
-    expect(scopesInKeyOrder).toHaveLength(11);
+    expect(scopesInKeyOrder).toHaveLength(13); // RE-AIMED (CULTURES WIRE 1)
     expect(digest([...scopesInKeyOrder.slice(0, 10), `${scopesInKeyOrder[10]} `]))
       .not.toBe(SCOPE_TEXT_DIGEST);
   });
@@ -261,7 +263,7 @@ describe('composeSettlementQuickGuide', () => {
     expect(Object.entries(CULTURE_PROFILES).map(([, p]) => `${lead(p.label)} ${p.label}`)).toEqual([
       'a Germanic-inspired', 'a Latin-inspired', 'a Celtic-inspired', 'an Arabic-inspired',
       'a Norse-inspired', 'a Slavic-inspired', 'an East-Asian-inspired',
-      'a Mesoamerican-inspired', 'a South-Asian-inspired', 'a Steppe-inspired', 'a Greek-inspired',
+      'a Mesoamerican-inspired', 'a South-Asian-inspired', 'a Steppe-inspired', 'a Greek-inspired', 'a West-African-inspired', 'an East-African-inspired', // RE-AIMED (CULTURES WIRE 1)
     ]);
 
     // ⛔ THE FALLBACK IS WHERE THE NAIVE RULE WAS WRONG. A written vowel that opens

@@ -14,8 +14,8 @@ import { FS, RED, sans } from '../theme.js';
 /**
  * ExportUnlockDialog — the single-dossier export-unlock pitch shown as a POPUP
  * (owner order 2026-07-22) rather than an always-visible card. A free/unentitled
- * owner reaches it by CLICKING an export/unlock action; the same "Unlock all
- * exports for this settlement · $2.99" title + explainer paragraph live here now,
+ * owner reaches it by CLICKING an export/unlock action; the same "Unlock this
+ * settlement’s dossier PDF · $2.99" title + explainer paragraph live here now,
  * so the pitch never sits as a static block on the surface. Entitled users never
  * see it — their export runs directly.
  *
@@ -60,9 +60,10 @@ export default function ExportUnlockDialog({ open, saveId, onClose }) {
     } catch (e) {
       // BOUGHT ALREADY (MEND 1 (L1)): the server sells one settlement's PDF once. The right is read again; held, the
       // question closes and the page offers the PDF.
-      const bought = e?.message === 'already_entitled';
-      if (bought && await refreshDossierEntitlement?.(saveId)) { setBusy(false); return; } // held: closed below
-      setError((!bought && e?.message) || t('dossierExport.buySaved.error'));
+      if (e?.message === 'already_entitled' && await refreshDossierEntitlement?.(saveId)) { setBusy(false); return; } // held: closed below
+      // The program's own message stays in the console; the buyer reads the page's line (sheet 7, row 757).
+      console.error('Checkout failed:', e);
+      setError(t('dossierExport.buySaved.error'));
       setBusy(false);
     }
   };

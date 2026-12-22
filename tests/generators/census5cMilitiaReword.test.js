@@ -23,7 +23,7 @@ const RESIDENTS = "Armed patrol of able-bodied residents; the settlement's prima
 function militaryDesc(priorityMilitary, institutions) {
   const config = { priorityMilitary, priorityEconomy: 50, tradeRouteAccess: 'road' };
   const result = generatePowerStructure('village', { prosperity: 'Moderate' }, null, config, institutions);
-  return (result.factions || []).find((f) => f.faction === 'Military/Guard')?.desc;
+  return (result.factions || []).find((f) => f.faction === 'Military')?.desc;
 }
 
 const ROSTERS = Object.freeze([[{ name: 'Village militia', category: 'Defense' }], [{ name: 'Shrine', category: 'Religious' }]]);

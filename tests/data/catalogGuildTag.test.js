@@ -81,7 +81,7 @@ describe('the three villages of CENSUS-4c unit 1', () => {
     const { settlement: s } = birth(452);
     expect((s.npcs || []).length, 'the village is crewed').toBeGreaterThan(0);
     expect((s.npcs || []).map((n) => n.role)).not.toContain('Guild Master'); // anchored: the line above proves the roster is crewed
-    expect((s.powerStructure?.factions || []).map((f) => f.faction)).toContain('Merchant Guilds');
+    expect((s.powerStructure?.factions || []).map((f) => f.faction)).toContain('Merchants');
     expect(factsOf(s).guild).toBe(true);
   }, 120000);
 });

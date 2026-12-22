@@ -23,6 +23,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { STRESS_TYPE_MAP } from '../../../src/data/stressTypes.js';
+import { isSimplerName, longerNamesOf, wholeNameStands } from '../../helpers/namesInSentences.mjs';
 
 /** The browser's dials (the charters' §0.4). */
 const DIALS = Object.freeze({
@@ -63,22 +64,53 @@ beforeAll(async () => {
   });
 }, 240_000);
 
+/**
+ * The printed strings of a birth that name a power that left. A name is read as its letters; one of the eight simpler
+ * base names (a common word: "Military", "Religion", "Merchants") only where it stands as a whole name
+ * (`tests/helpers/namesInSentences.mjs :: wholeNameStands`: on word bounds, not inside a longer name the town shows,
+ * not the plain word with a sentence's capital), so "Military Council", "Mages' guild", "Religion & Civic" and
+ * "Merchants from distant regions." are not read as the power (births (d), the chair's ruling on the O scans).
+ * @param {{ seed: string, s: Record<string, any>, gone: string[] }} birth @returns {string[]}
+ */
+const missesOf = ({ seed, s, gone }) => {
+  const misses = [];
+  if (!gone.length) return misses;
+  const longer = longerNamesOf(s, gone);
+  const names = (v, name) => (isSimplerName(name) ? wholeNameStands(v, name, longer[name]).length > 0 : v.includes(name));
+  const walk = (v, p) => {
+    if (typeof v === 'string') {
+      const at = p.replace(/\[\d+\]/g, '[]');
+      if (NOT_READ.test(at)) return;
+      for (const name of gone) if (names(v, name)) misses.push(`${seed} ${at}: names ${name}`);
+    } else if (v && typeof v === 'object') for (const k of Object.keys(v)) walk(v[k], `${p}${Array.isArray(v) ? `[${k}]` : `.${k}`}`);
+  };
+  walk(s, '');
+  return misses;
+};
+
 describe('COHERENCE-POWERS-3 F2 — every text that names a power reads the final roster', () => {
   it('no printed string names a power the final roster does not hold', () => {
-    const misses = [];
-    for (const { seed, s, gone } of births) {
-      if (!gone.length) continue;
-      const walk = (v, p) => {
-        if (typeof v === 'string') {
-          const at = p.replace(/\[\d+\]/g, '[]');
-          if (NOT_READ.test(at)) return;
-          for (const name of gone) if (v.includes(name)) misses.push(`${seed} ${at}: names ${name}`);
-        } else if (v && typeof v === 'object') for (const k of Object.keys(v)) walk(v[k], `${p}${Array.isArray(v) ? `[${k}]` : `.${k}`}`);
-      };
-      walk(s, '');
-    }
+    const misses = births.flatMap(missesOf);
     expect(births.length).toBe(corpus.length);
     expect(misses).toEqual([]);
+  });
+
+  it('the PLANT: a plain sentence, a sentence\'s head and a chip naming a power that left by its simpler name are each caught', () => {
+    // births (d), the chair's condition on the O scans: each simpler name that left a birth of the corpus, planted into
+    // that birth as a sentence ("from the Merchants"; "Religion", which takes no "the", bare), at a sentence's head
+    // ("The Merchants" / "Religion"), and as a chip (the name alone), is named by the scan
+    const left = new Map();
+    for (const b of births) for (const name of b.gone) if (isSimplerName(name) && !left.has(name)) left.set(name, b);
+    expect([...left.keys()].sort()).toEqual(['Artisans', 'Gentry', 'Mages', 'Manor', 'Merchants', 'Military', 'Nobility', 'Religion']);
+    for (const [name, b] of left) {
+      const said = name === 'Religion' ? name : `the ${name}`;
+      const head = name === 'Religion' ? name : `The ${name}`;
+      const planted = { ...b.s, plantSentence: `Take one piece of business from ${said} and bring it home.`, plantHead: `${head} keeps the seat. Nobody disputes it.`, plantChip: [name] };
+      const found = missesOf({ ...b, s: planted, gone: [name] });
+      expect(found, name).toEqual(expect.arrayContaining([
+        `${b.seed} .plantSentence: names ${name}`, `${b.seed} .plantHead: names ${name}`, `${b.seed} .plantChip[]: names ${name}`,
+      ]));
+    }
   });
 
   it('no standing sentence counts powers the page does not show', () => {

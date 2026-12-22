@@ -6,6 +6,7 @@
  */
 import { checkCivility } from '../../lib/civility.js';
 import { NAMING_DATA } from '../../data/namingData.js';
+import { namesOfferedFor } from '../../generators/people/nameMaker.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @param {unknown} v @returns {Rec} */
@@ -45,8 +46,10 @@ export function typedWords(raw, bound) {
 const SURNAME_SHARE = Object.freeze(/** @type {Record<string, number>} */ ({ thorp: 0.12, hamlet: 0.2, village: 0.35, town: 0.6, city: 0.8, metropolis: 1 }));
 
 /**
- * THE NAME'S POOL: the names the simulator draws a person's from (`npcGenerator.js :: pickFirst`): the culture's given
- * names for the person's gender with the culture's family names as the town's size slices them; a 'mixed' town's every
+ * THE NAME'S POOL: what the editor may offer for a person, by the rules of a name's making in their one home
+ * (`generators/people/nameMaker.js :: namesOfferedFor`): every name those rules can make for a person of the town's own
+ * block and the person's gender; for a culture with no row there, the names the simulator draws (`npcGenerator.js ::
+ * drawName`): the culture's given names with its family names as the town's size slices them; a 'mixed' town's every
  * culture (the simulator picks one by a draw). Drawing nothing. @param {Rec} settlement @param {Rec} card @returns {string[]}
  */
 export function namePoolOf(settlement, card) {
@@ -55,16 +58,12 @@ export function namePoolOf(settlement, card) {
   const usable = Object.keys(data).filter((k) => Array.isArray(data[k].maleNames) && Array.isArray(data[k].femaleNames) && Array.isArray(data[k].surnames));
   const cultures = culture === 'mixed' ? usable : [data[culture] ? culture : 'germanic'];
   const share = SURNAME_SHARE[String(settlement.tier)] || 0.6;
-  /** @type {Set<string>} */
-  const out = new Set();
-  for (const c of cultures) {
+  const house = rec(card.institution); // the title the person was born under and the house or the power they stand for, as the card stores them
+  // a person with no gender (a person added blank, addPerson.js (PB)) is offered both lists of given names
+  const pools = cultures.map((c) => {
     const d = data[c];
-    // a person with no gender (a person added blank, addPerson.js (PB)) draws from both lists of given names
-    const given = (card.gender === 'female' ? d.femaleNames : card.gender === 'male' || card.gender ? d.maleNames : [...(d.maleNames || []), ...(d.femaleNames || [])]) || [];
     const all = d.surnames || [];
-    const family = all.slice(0, Math.max(3, Math.round(all.length * share)));
-    for (const g of given) for (const f of family) out.add(`${g} ${f}`);
-  }
-  return [...out];
+    return namesOfferedFor({ culture: c, gender: card.gender, birth: settlement._seed, title: house.title ?? card.title, tier: settlement.tier, houseKey: house.kind === 'house' ? house.key : null, veiled: house.veiled, noble: house.kind === 'power', drawn: { male: d.maleNames || [], female: d.femaleNames || [], seconds: all.slice(0, Math.max(3, Math.round(all.length * share))) } });
+  });
+  return pools.length === 1 ? [...pools[0]] : [...new Set(pools.flat())];
 }
-

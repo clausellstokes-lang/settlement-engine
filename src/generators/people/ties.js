@@ -41,8 +41,10 @@ import { birthFactsOf } from '../../domain/facts/factsOf.js';
 import { pairSharesPlaceOf } from './pairPlace.js';
 import { sharesPower } from '../../domain/facts/sharedPower.js';
 import { tieArchetype } from '../npc/tieKind.js';
+import { widenedTie } from '../npc/tieWiden.js';
 import { styledTitleOf } from '../../data/faceHonorifics.js';
 import { FACES_127 } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35): 127's faces, one keyed list
+import { fnv1a32 } from '../../kernel/proseHash.js';
 /** A tie's STORED copy of a person's role (127-35): a 127 face's role as stored (the face word, the line's; the print door prints
  *  her form from her stored title), any other styled as before. @param {{ role?: unknown, gender?: unknown }} card @returns {any} */
 export const tieRoleOf = (card) => (Object.hasOwn(FACES_127, String(card.role)) ? card.role : styledTitleOf(card.role, card.gender));
@@ -65,6 +67,20 @@ export const RELATIONSHIP_STRENGTHS = Object.freeze({
   political: ['convenience', 'stable', 'unbreakable'],
   respect: ['grudging', 'genuine', 'deep'],
 });
+
+/**
+ * TIES 1 (the owner's order of 2026-12-21, "Update and expand ties and quarrels"; unit (c)): NO KIND OF TIE TAKES MORE
+ * THAN A QUARTER OF A TOWN'S TIES. The measure: a pair whose power stands four or more apart was always dealt Mentor
+ * and Successor or Outstanding Debt, and a pair with one pragmatic card always Mutual Leverage, so one kind held a third
+ * of a town and more (8 of 19 towns of four ties or more on the owner's 24). The most one kind (its printed label) may
+ * hold is a quarter of the ties this draw deals, rounded down, never less than one.
+ * @param {number} ties the ties one draw deals @returns {number}
+ */
+export const tieKindCapOf = (ties) => Math.max(1, Math.floor((Number(ties) || 0) / 4));
+/** The kinds a tie past the cap is re-picked among: the roll's own weighted table, the kinds any pair can hold. */
+const CAP_REPICK_KEYS = Object.freeze(['wary_alliance', 'mutual_leverage', 'genuine_respect', 'peer_rivalry', 'old_debt', 'bitter_history', 'family_complication', 'mentor_legacy']);
+/** How many keyed tries a re-pick takes before it reads the kinds in their order from the last try's place. */
+const CAP_REPICK_TRIES = 8;
 
 /** The stress archetypes that mark a tie `flagDriven` (as the retired writer marked them). */
 const FLAG_DRIVEN = new Set([
@@ -176,7 +192,7 @@ export function drawTies(cards, place, rng, only = {}) {
       const vector = handler ? allegianceOf(from)?.vector : null;
       const archetype = handler
         ? handlerArchetypeFor(String(vector), vector === 'fear' ? fork.pick(HANDLER_LEVERAGE_KINDS) : undefined)
-        : tieArchetype(computeRelTension(from, to, stressFlags, instFlags), from, to); // CENSUS-4 R3: the tie rule, resolved after the roll (MERGE-CAR)
+        : widenedTie(tieArchetype(computeRelTension(from, to, stressFlags, instFlags), from, to), from, to, /** @type {{ seed?: unknown }} */ (rng).seed); // CENSUS-4 R3: the tie rule, resolved after the roll (MERGE-CAR); TIES 2: then the kind may widen, by a key
       const pool = RELATIONSHIP_STRENGTHS[archetype.type] || RELATIONSHIP_STRENGTHS.respect;
       const strength = pool[Math.floor(_rng() * pool.length)];
       return { from, to, archetype, strength, handler };
@@ -187,10 +203,48 @@ export function drawTies(cards, place, rng, only = {}) {
   const firstTemper = new Map();
   /** @type {Map<object, Map<string, string>>} each kind's first tie of a pair, as `<from id>><to id>` (its written order) */
   const firstOrder = new Map();
+  // TIES 1 (unit (c)): THE CAP, read in this pass because a pair's second tie takes its kind here (`inTemperOf`). A tie
+  // whose kind already holds its quarter is re-picked BY A KEY (the stream's seed, the directed pair, the try), never by
+  // a draw: among the kinds any pair can hold, the first that the tie rule allows these two roles, that stands in the
+  // temper of the pair's first tie and that has room. Its strength keeps the rolled rung. So no draw moves, and a town
+  // inside the rule is dealt exactly as before. A handler's tie is counted and never re-picked (its kind is the vector
+  // on the card). A draw for a few cards of a standing town (`only.sources`: an added card, the late appender) is not
+  // capped: the town's other ties are not this draw's to count, and a saved town is not touched.
+  const cap = only?.sources ? Infinity : tieKindCapOf(drafts.length);
+  /** @type {Map<string, number>} each kind's ties so far, by its printed label */
+  const heldByKind = new Map();
+  const seed = String(/** @type {{ seed?: unknown }} */ (rng).seed ?? '');
+  /** @param {Record<string, any>} from @param {Record<string, any>} to @param {any} drawn @param {string} strength @param {'warm' | 'cold' | null | undefined} first */
+  const underCap = (from, to, drawn, strength, first) => {
+    const rung = Math.max(0, (RELATIONSHIP_STRENGTHS[/** @type {keyof typeof RELATIONSHIP_STRENGTHS} */ (drawn?.type)] || []).indexOf(strength));
+    /** @param {string} kindKey */
+    const admitted = (kindKey) => {
+      const kind = /** @type {Record<string, any>} */ (STRESS_ECONOMIC_EFFECTS)[kindKey];
+      if ((heldByKind.get(kind.label) || 0) >= cap || tieArchetype(kind, from, to) !== kind) return null;
+      const at = (RELATIONSHIP_STRENGTHS[/** @type {keyof typeof RELATIONSHIP_STRENGTHS} */ (kind.type)] || RELATIONSHIP_STRENGTHS.respect)[rung];
+      const tempered = first === undefined ? { archetype: kind, strength: at } : inTemperOf(first, kind, at);
+      return tempered.archetype === kind ? tempered : null;
+    };
+    let at = 0;
+    for (let attempt = 0; attempt < CAP_REPICK_TRIES; attempt += 1) {
+      at = fnv1a32(`${seed}::${String(from.id)}>${String(to.id)}::tie-kind::${attempt}`) % CAP_REPICK_KEYS.length;
+      const found = admitted(CAP_REPICK_KEYS[at]);
+      if (found) return found;
+    }
+    for (let step = 1; step <= CAP_REPICK_KEYS.length; step += 1) {
+      const found = admitted(CAP_REPICK_KEYS[(at + step) % CAP_REPICK_KEYS.length]);
+      if (found) return found;
+    }
+    return { archetype: drawn, strength }; // no kind has room for these two: the drawn kind stands
+  };
   return drafts.map((draft) => {
     const { from, to, handler } = draft;
     const key = pairKeyOf(from, to);
-    const { archetype, strength } = firstTemper.has(key) && !handler ? inTemperOf(firstTemper.get(key) ?? null, draft.archetype, draft.strength) : draft;
+    const tempered = firstTemper.has(key) && !handler ? inTemperOf(firstTemper.get(key) ?? null, draft.archetype, draft.strength) : draft;
+    const { archetype, strength } = !handler && (heldByKind.get(tempered.archetype?.label) || 0) >= cap
+      ? underCap(from, to, tempered.archetype, tempered.strength, firstTemper.has(key) ? firstTemper.get(key) ?? null : undefined)
+      : tempered;
+    heldByKind.set(archetype?.label, (heldByKind.get(archetype?.label) || 0) + 1);
     const orders = firstOrder.get(archetype) || new Map();
     firstOrder.set(archetype, orders);
     writing.order = orders.get(key) === `${String(to.id)}>${String(from.id)}` ? [to, from] : [from, to];

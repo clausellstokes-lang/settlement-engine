@@ -51,10 +51,10 @@ describe('the share settings, word for word', () => {
       cancel: 'Cancel',
       editShare: 'Edit share',
       editShareHint: 'Change how it’s shared, or stop sharing.',
-      shareFailed: 'Could not share it. Try again.',
-      saveFailed: 'Could not save. Try again.',
+      shareFailed: 'It was not shared. Try again.',
+      saveFailed: 'It was not saved. Try again.',
       linkFailed: 'Could not make the private link. Try again.',
-      stopFailed: 'Could not stop sharing. Try again.',
+      stopFailed: 'Sharing was not stopped. Try again.',
       newLinkFailed: 'Could not make a new link. Try again.',
       summaryTooLong: 'The summary is over 160 characters.',
       descriptionTooLong: 'The description is over 4,000 characters.',
@@ -86,8 +86,8 @@ describe('the words a failed share write shows', () => {
     expect(shareErrorWords(new Error('This link belongs to another settlement'), SHARE_SETTINGS.linkFailed))
       .toBe('Could not make the private link. Try again.');
     expect(shareErrorWords(new Error('Not found or not owned by caller'), SHARE_SETTINGS.stopFailed))
-      .toBe('Could not stop sharing. Try again.');
-    expect(shareErrorWords(undefined, SHARE_SETTINGS.shareFailed)).toBe('Could not share it. Try again.');
+      .toBe('Sharing was not stopped. Try again.');
+    expect(shareErrorWords(undefined, SHARE_SETTINGS.shareFailed)).toBe('It was not shared. Try again.');
   });
 });
 

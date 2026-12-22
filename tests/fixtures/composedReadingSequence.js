@@ -120,7 +120,9 @@ function harvestBareStrings(node, out, depth = 0) {
  * Compose N towns through all six desks.
  * @param {number} n
  * @param {{materialisePolitics?: boolean, settType?: string, seedPrefix?: string,
- *   audience?: string}} [options]
+ *   audience?: string, from?: number}} [options]
+ *   `from` is the index of the draw's first town (default 0): a caller that names one town by its identity
+ *   (`${seedPrefix}-${from}`) composes it alone with n = 1.
  *   `audience` is the face the desks compose at. It defaults to `dm` — the value every
  *   caller before MEASURE car 3 got implicitly — and exists so the two faces can be
  *   compared, which is the arm cure 2's own defect would have passed.
@@ -140,7 +142,8 @@ export function composedReadingSequence(n, options = {}) {
   /** @type {Record<string, number>} */
   const deskThrows = {};
   let towns = 0;
-  for (let i = 0; i < n; i += 1) {
+  const from = Number.isInteger(options.from) && Number(options.from) >= 0 ? Number(options.from) : 0;
+  for (let i = from; i < from + n; i += 1) {
     const settlement = generateSettlementPipeline(
       {
         settType, culture: 'germanic', terrain: 'grassland', tradeRouteAccess: 'road',

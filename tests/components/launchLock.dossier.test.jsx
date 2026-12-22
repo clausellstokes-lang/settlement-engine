@@ -130,16 +130,16 @@ describe('launch lock (dossier): BuyThisDossier', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('the signed-in "Unlock exports" button is disabled, wears the pill, and a click opens no popup', () => {
+  it('the signed-in "Unlock the dossier PDF" button is disabled, wears the pill, and a click opens no popup', () => {
     storeRef.current = freeOwnerStore();
     render(<BuyThisDossier settlement={{ name: 'Testburg', tier: 'wanderer' }} saveId="save-1" />);
-    const unlock = screen.getByRole('button', { name: /^unlock exports/i });
+    const unlock = screen.getByRole('button', { name: /^unlock the dossier pdf/i });
     expectLockedWithPill(unlock);
-    expectLabelOnlyThenPill(unlock, 'Unlock exports');
+    expectLabelOnlyThenPill(unlock, 'Unlock the dossier PDF');
     // No hover title: one that only repeated the label goes (FRAME WORDS 1, W1), so no price and no second "Available at launch".
     expect(unlock.getAttribute('title')).toBeNull();
     fireEvent.click(unlock);
-    expect(screen.queryByText(/A one-time purchase unlocks every export/i)).toBeNull();
+    expect(screen.queryByText(/One payment unlocks this settlement’s dossier as a PDF/i)).toBeNull();
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
@@ -147,13 +147,13 @@ describe('launch lock (dossier): BuyThisDossier', () => {
     storeRef.current = freeOwnerStore();
     mobile.value = true;
     const { unmount } = render(<BuyThisDossier settlement={{ name: 'Testburg', tier: 'wanderer' }} saveId="save-1" />);
-    const phoneButton = screen.getByRole('button', { name: /^unlock exports/i });
+    const phoneButton = screen.getByRole('button', { name: /^unlock the dossier pdf/i });
     expectLockedWithPill(phoneButton);
     expect(phoneButton.style.flexWrap).toBe('wrap');
     unmount();
     mobile.value = false;
     render(<BuyThisDossier settlement={{ name: 'Testburg', tier: 'wanderer' }} saveId="save-1" />);
-    const desktopButton = screen.getByRole('button', { name: /^unlock exports/i });
+    const desktopButton = screen.getByRole('button', { name: /^unlock the dossier pdf/i });
     expectLockedWithPill(desktopButton);
     expect(desktopButton.style.flexWrap).toBe('');
   });
@@ -201,7 +201,7 @@ describe('launch lock (dossier): ExportUnlockDialog', () => {
 
   it('the dialog title keeps the price: the buyer sees it before paying (the button no longer does)', () => {
     render(<ExportUnlockDialog open saveId="save-1" onClose={vi.fn()} />);
-    expect(screen.getByText('Unlock all exports for this settlement · $2.99')).toBeTruthy();
+    expect(screen.getByText('Unlock this settlement’s dossier PDF · $2.99')).toBeTruthy();
   });
 });
 
@@ -314,7 +314,7 @@ describe('launch lock (dossier): SettlementDetailActions', () => {
     fireEvent.click(edit);
     expect(setPurchaseModalOpen).toHaveBeenCalledTimes(0);
     // The non-entitled export branch is BuyThisDossier's unlock button.
-    expectLockedWithPill(screen.getByRole('button', { name: /^unlock exports/i }));
+    expectLockedWithPill(screen.getByRole('button', { name: /^unlock the dossier pdf/i }));
   });
 
   it('SWITCH OFF (unit (64), hidden for release): a non-premium owner\'s detail actions keep no buy rung; the control draws nothing', () => {
@@ -323,7 +323,7 @@ describe('launch lock (dossier): SettlementDetailActions', () => {
       storeRef.current = freeOwnerStore();
       render(<SettlementDetailActions {...baseProps} canEdit={false} setPurchaseModalOpen={vi.fn()} exportAllowed={false} />);
       expect(screen.getByRole('button', { name: /^Edit \(Cartographer\)/ }), 'the actions are drawn').toBeTruthy();
-      expect(screen.queryByRole('button', { name: /^unlock exports/i })).toBeNull();
+      expect(screen.queryByRole('button', { name: /^unlock the dossier pdf/i })).toBeNull();
       cleanup();
       const { container } = render(<BuyThisDossier settlement={{ name: 'Dunham' }} saveId="save-1" />);
       expect(container.innerHTML).toBe('');

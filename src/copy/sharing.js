@@ -65,9 +65,9 @@ export const SHARING = Object.freeze({
   newLinkNote: SHARE_SETTINGS.newLinkNote,
   cancel: SHARE_SETTINGS.cancel,
   /** DRAFTED (EDIT PAGE 1), sent to the chair old beside new: the press's own error, with its remedy. */
-  updateFailed: 'Could not update the shared page. Try again.',
+  updateFailed: 'The shared page was not updated. Try again.',
   /** EDIT PAGE 6, (V9) 3 (drafted, passed by the chair at 06:40 UTC): "Preview as reader" where no answer comes. */
-  previewFailed: 'Could not open the preview. Try again.',
+  previewFailed: 'The preview did not open. Try again.',
 });
 
 /** THE PREVIEW ON THE SETTLEMENT'S OWN PAGE (EDIT PAGE 6, unit (V), (V8)): the owner's own two words, and no other. */

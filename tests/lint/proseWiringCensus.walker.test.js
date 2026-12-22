@@ -1304,8 +1304,11 @@ describe('MEASURE car 3 — the desk-read recipe, the absence readers and the `s
     // `deskReturns` took the defect from there. Fixed in the same commit or the next car
     // re-inherits it: both now build the economy desk's options through ONE function, and this
     // arm is the two-audience difference read over the FIXTURE rather than over the script.
-    const dm = composedReadingSequence(1, { audience: 'dm' });
-    const player = composedReadingSequence(1, { audience: 'player' });
+    // RE-PICKED BY IDENTITY (the crime lane, the chair's YES under SEAT-CRIME-4's ruling (b)(2)): was instr-912-car9-0, whose
+    // faces read alike since its criminal power left (equilibrium, Thieves' Guild 14 at Join 27; no criminal power and the
+    // none rung after the crime lane's step (iv) b); instr-912-car9-7 is the lowest town of the draw whose faces differ now.
+    const dm = composedReadingSequence(1, { audience: 'dm', from: 7 });
+    const player = composedReadingSequence(1, { audience: 'player', from: 7 });
     expect(dm.towns, 'one town at each face').toBe(1);
     expect(dm.deskThrows, 'and no desk threw on either').toEqual({});
     expect(player.deskThrows).toEqual({});
@@ -2033,15 +2036,19 @@ describe('SEAM car 5b — THE HOLDER CENSUS: the source of each construction (SI
   // structure is captured and which keeps a licensed state-organ record; `CLEAN_TOWN` is the
   // first whose capture reads `none` while it still keeps those records, so a rule that
   // marked everything would red here rather than passing quietly.
+  // RE-PICKED BY IDENTITY (the crime lane, the chair's YES under SEAT-CRIME-4's ruling (b)(2)): was rate-4-0 (city, norse,
+  // coastal), which left the capture arc when the criminal power came to be laid after its brakes from the criminal houses'
+  // own part (the crime lane's step (iv) b; the rung read from the new sum); rate-4-3 is the first grid town that reads
+  // 'adversarial' now, and it makes the same 16 licensed rows interested, none outside the state's organs.
   const CAPTURED_TOWN = Object.freeze({
     config: {
       settType: 'city',
       tradeRouteAccess: 'random_trade',
       monsterThreat: 'random_threat',
-      culture: 'norse',
-      terrainOverride: 'coastal',
+      culture: 'mesoamerican',
+      terrainOverride: 'desert',
     },
-    seed: 'rate-4-0',
+    seed: 'rate-4-3',
   });
   const CLEAN_TOWN = Object.freeze({
     config: {

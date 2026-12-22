@@ -19,6 +19,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   actTrade: 'Add trade good',
   // THE CRISIS PAGE WITH NO CRISIS (TOWN SECOND 2, R2; the owner's words of about 05:37 UTC on 2026-12-20)
   noCrisis: 'No crisis at present.',
+  // THE RUMOURS TAB WITH NO RUMOUR SHOWN (the owner's words of 2026-12-21), as the crisis page with no crisis
+  noRumours: 'No rumours at present.',
   exports: 'Exports',
   imports: 'Imports',
   atTable: 'At the table:',
@@ -33,6 +35,22 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   sizes: 'Sizes',
   changes: 'What changes',
   powersHeading: 'The Powers', // TOWN SECOND 7: the town's powers page, the Power tab's own head
+  // THE RUMOURS PAGE (RUMOURS EDIT 1; the owner's words of about 21:07 UTC on 2026-12-21): DRAFTS, each in the lane's STATE for striking
+  rumoursHeading: 'Rumours',
+  rumoursQuill: 'Edit the rumours',
+  actRumour: 'Add rumour',
+  rumourWords: 'Words',
+  rumourLine: 'Another line',
+  rumourNamed: 'Named',
+  rumourAlsoNamed: 'Also named',
+  rumourHeard: 'Heard at',
+  rumourTruth: 'DM truth',
+  rumourFromPool: 'From the pool',
+  rumourOwnWords: 'Your own words',
+  findRumour: 'Search the pool',
+  searchRumours: 'Search this list: debt',
+  findPerson: 'Search people',
+  rumourRemove: 'Remove',
   added: 'Added',
   changed: 'Changed',
   removed: 'Removed',
@@ -41,6 +59,11 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   leaveBody: 'This edit is not saved and will be lost.',
   keep: 'Keep editing',
   discard: 'Discard edit',
+  // LEAVING WHILE A HIDE IS STILL OWED (the chair's words of 2026-12-21, for the owner to strike): the town is saved, the hide is not
+  owedLeaveTitle: 'Leave before the hide is finished?',
+  owedLeaveBody: 'Your town is saved, but the power you hid is not yet hidden under its new name.',
+  owedStay: 'Stay',
+  owedLeave: 'Leave anyway',
   customContent: 'This settlement holds custom content, so nothing can be added here.',
   // A PERSON'S ONE PAGE (TOWN PAGES 4): the plus and the heading, the sections by name (the card's own labels where it has one)
   addPerson: 'Add an NPC',
@@ -198,6 +221,7 @@ export function refusalLine(code, town, detail) {
     case 'unknown_power': return `This power is no longer in ${town}.`;
     case 'shared_details': return `${typeof detail === 'string' && detail ? detail : 'This power'} cannot be renamed yet because of how its details are shared.`;
     case 'hides_not_carried': return 'A hidden power could not be kept hidden under its new name. Nothing was saved. Try again.';
+    case 'hides_owed': return 'Saved. A hidden power is not yet hidden under its new name. Press Save again to finish.';
     // THE MAKER'S OWN WORDS ((PT), the twenty-third chair's words passed at 17:25 UTC on 2026-12-19)
     case 'words_too_long': return `This can be at most ${typeof detail === 'number' ? detail : 30} characters.`;
     case 'words_refused': return 'These words cannot be used. Choose others.';
@@ -224,7 +248,7 @@ export function refusalLine(code, town, detail) {
     case 'no_save':
     case 'no_settlement': return 'Save this settlement to the Library first.';
     case 'save_refused':
-    case 'save_failed': return 'Could not save this. Try again.';
-    default: return 'Could not change this. Try again.';
+    case 'save_failed': return 'This was not saved. Try again.';
+    default: return 'This was not changed. Try again.';
   }
 }

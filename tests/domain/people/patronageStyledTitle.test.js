@@ -21,10 +21,14 @@ function faces(v, out = []) {
 }
 
 describe('COHERENCE-POWERS-8 · the patronage rows read the styled title', () => {
-  it('r2r-city-19: Grainne Shaughnessy, the lord of Noble Families, is "the lady" on the Power tab\'s rows', async () => {
+  // RE-ANCHORED (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal r2r-city-19's people (Grainne
+  // Shaughnessy, the lord of Noble Families, is no longer born there); r2r-city-261 is the lowest r2r-city of 300 where a woman
+  // whose face is the lord ("the lord" as the minted face's title) is named on the Power tab's rows (was r2r-city-19)
+  it('r2r-city-261: Zona Laenas, the lord of The Highborn Circle, is "the lady" on the Power tab\'s rows', async () => {
     await loadGenerationLawPayloads();
-    const s = /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: 'city' }), null, { seed: 'r2r-city-19', customContent: {} }));
-    const hers = faces(dmPowerViewOf(s)).filter((f) => f.name === 'Grainne Shaughnessy');
+    const s = /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: 'city' }), null, { seed: 'r2r-city-261', customContent: {} }));
+    expect(s.npcs.find((/** @type {any} */ c) => c.name === 'Zona Laenas')?.institution?.title, 'the premise: her face is the lord').toBe('the lord');
+    const hers = faces(dmPowerViewOf(s)).filter((f) => f.name === 'Zona Laenas');
     expect(hers.length).toBeGreaterThan(0);
     for (const f of hers) expect(f.title).toBe('the lady');
     for (const f of faces(dmPowerViewOf(s))) {

@@ -616,15 +616,19 @@ describe('relationship archetype pools hold eight variants each (GS-1)', () => {
   const B = { name: 'Bessa Morrow' };
   const masked = line => line.split(A.name).join('X').split(B.name).join('Y');
   const keys = Object.keys(STRESS_ECONOMIC_EFFECTS);
+  const HEAD_NINE = new Set(['mentor_legacy', 'mutual_leverage', 'old_debt', 'wary_alliance']);
 
-  test('all 18 archetypes, both fields, eight distinct variants', () => {
-    expect(keys).toHaveLength(18);
+  test('all 27 archetypes, both fields, eight distinct variants', () => {
+    expect(keys).toHaveLength(27);
     for (const key of keys) {
       for (const field of ['desc', 'tension']) {
         const pool = STRESS_ECONOMIC_EFFECTS[key][field];
-        expect(pool.head ?? pool.size, `${key}.${field} pool size`).toBe(8);
-        const lines = Array.from({ length: 8 }, (_, index) => masked(pool(A, B, index)));
-        expect(new Set(lines).size, `${key}.${field} has a duplicated variant`).toBe(8);
+        // THE CHAIR'S RULING (a) of 2026-12-21 on the pool register (TIES 3): these four kinds' heads grow to nine by
+        // promoting each pool's own first reserve line; every other kind keeps eight
+        const head = HEAD_NINE.has(key) ? 9 : 8;
+        expect(pool.head ?? pool.size, `${key}.${field} pool size`).toBe(head);
+        const lines = Array.from({ length: head }, (_, index) => masked(pool(A, B, index)));
+        expect(new Set(lines).size, `${key}.${field} has a duplicated variant`).toBe(head);
       }
     }
   });
@@ -647,6 +651,6 @@ describe('relationship archetype pools hold eight variants each (GS-1)', () => {
         }
       }
     }
-    expect(scanned).toBe(18 * 2 * 8);
+    expect(scanned).toBe(27 * 2 * 8);
   });
 });

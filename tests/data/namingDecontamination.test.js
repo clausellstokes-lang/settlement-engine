@@ -47,12 +47,12 @@ describe('[content-immersion-4] NAMING_DATA is decontaminated', () => {
   test('pool sizes are preserved (1-for-1 replacement — rng draw stability)', () => {
     // Sizes must match the post-fix lengths — a future add/remove that shifts draw
     // counts (and same-seed goldens) trips this.
-    expect(ea.maleNames.length).toBe(110);
-    expect(ea.femaleNames.length).toBe(84);
-    expect(ea.settlementSuffixes.length).toBe(30);
-    expect(meso.maleNames.length).toBe(81);
-    expect(meso.femaleNames.length).toBe(73);
-    expect(meso.surnames.length).toBe(67);
+    expect(ea.maleNames.length).toBe(439);
+    expect(ea.femaleNames.length).toBe(377);
+    expect(ea.settlementSuffixes.length).toBe(107);
+    expect(meso.maleNames.length).toBe(322);
+    expect(meso.femaleNames.length).toBe(278); // NAMES 5: four Maya women's entries NOT FOUND leave with none in their place (ROWS-1 (vi))
+    expect(meso.surnames.length).toBe(163);
     // the replacements themselves introduced no NEW duplicates (each appears once)
     const once = (arr, v) => arr.filter((x) => x === v).length;
     for (const [arr, v] of [

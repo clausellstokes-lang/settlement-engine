@@ -28,14 +28,20 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   ['r2r-hamlet-23', 'Every client Cassius Severus wins is one Egeria Calvus lost', 'Every friend Cassius Severus wins is one Egeria Calvus lost, and the reverse.'],
   // RE-KEYED BY IDENTITY (DEBT-1, 2026-11-17): r2r-hamlet-20's pair (Kjara Eriksson, Skadi Ragnarsson) is now drawn as allies,
   // so no rivalry line prints there at all; the same claim in a hamlet whose rival pair shares no trade: r2r-hamlet-41
-  ['r2r-hamlet-41', 'Kadan Kereit and Mönkhzul Borjigin are rivals in the same line of work.', 'Kadan Kereit and Mönkhzul Borjigin are rivals, and neither gives the other ground.'],
+  // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS C 5, the twentieth chair's start file C-5 point 2 (a)): r2r-hamlet-41 is
+  // Steppe-inspired, a row a later meeting may move; r2r-hamlet-52 is the lowest r2r-hamlet of 0 to 199 of the Germanic-, Norse-
+  // or Latin-inspired whose rival pair shares no trade and prints the twin (was r2r-hamlet-41, Kadan Kereit and Mönkhzul Borjigin)
+  ['r2r-hamlet-52', 'Rorik and Bera Pallsdottir are rivals in the same line of work.', 'Rorik and Bera Pallsdottir are rivals, and neither gives the other ground.'],
 ]);
 /** KEEP: [town, a true line that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([
-  ['r2r-village-54', 'Genji Luo and Xin Ma bid for the same contracts and sit at the same tables.'], // the pair shares a trade
+  // RE-AIMED BY THE NEW KINDS (TIES 3, the owner's order of 2026-12-21): the lowest r2r-village of 200 that prints the line
+  // now (was r2r-village-54, Genji Luo and Xin Ma)
+  ['r2r-village-148', 'Irini Kalojan and Podromissa Chrysoberges bid for the same contracts and sit at the same tables.'], // the pair shares a trade
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-town-15's rivalry lit no longer draws the shared-trade line; the lowest r2r-town whose rival pair draws it
   // is town-95 (95 125 129 144 151 171 of 200)
-  ['r2r-town-95', 'Every client Lei Tang wins is one Yang Dong lost'], // the pair shares a trade
+  // RE-AIMED BY THE NEW KINDS (TIES 3): the lowest r2r-town of 200 that prints it now is town-13 (was r2r-town-95, Lei Tang and Yang Dong)
+  ['r2r-town-13', 'Every client Qutlugh Jirgin wins is one Ughul Dörbete lost'], // the pair shares a trade
   ['r2r-hamlet-33', 'Chitragupta Acharya and Jyoti Chaudhary trained together and have competed ever since.'], // a shared past: any pair
   ['r2r-hamlet-18', "Daigh O'Connor has hired away Rian Fitzgerald's best assistant."], // the draw is not moved: the same index's tension
   ['r2r-hamlet-23', 'Cassius Severus and Egeria Calvus will both present proposals at the next council session.'], // likewise

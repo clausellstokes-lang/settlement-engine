@@ -241,7 +241,7 @@ describe('U2e: the lines and controls returned', () => {
     await act(async () => { render(<InRail><MakerSharing saveId="zq-save" save={NEW} settlement={null} auth={{ user: { id: 'zq-maker' } }} /></InRail>); });
     await press(SHARING.share);
     expect(sent).toEqual([]);
-    expect(screen.getByRole('alert').textContent).toBe('Could not share it. Try again.');
+    expect(screen.getByRole('alert').textContent).toBe('It was not shared. Try again.');
   });
 
   test('every JSX mount of the form under src/ hands it the town\'s id and its row (at least one found)', () => {
@@ -318,7 +318,7 @@ describe('U2i: "Stop sharing" and "New link" each ask their own question, in pla
   const rpcs = () => sent.filter((c) => c.rpc).map((c) => c.rpc);
   const QUESTIONS = [
     { at: SHARING.stop, kind: 'stop', call: 'stop_sharing_settlement', question: 'Stop sharing this settlement?',
-      note: 'Only you can open it until you share it again.', act: 'Stop sharing', failed: 'Could not stop sharing. Try again.' },
+      note: 'Only you can open it until you share it again.', act: 'Stop sharing', failed: 'Sharing was not stopped. Try again.' },
     { at: SHARING.newLink, kind: 'newLink', call: 'rotate_settlement_unlisted_slug', question: 'Make a new link?',
       note: 'The old link stops working for everyone who has it.', act: 'Make new link', failed: 'Could not make a new link. Try again.' },
   ];

@@ -51,9 +51,12 @@ const CREATE = Object.freeze({
   defenseScenarioConfig: null, ...RIDERS,
 });
 
+// UAXACHUITZ RE-KEYED TO THE SAME CARDS BY ID (NAME FORMS D 4, N-96 (a)): the Mesoamerican-inspired row names every card anew; each
+// name of that town in this file is the new name of the card that bore the old one at ff2447b81 (Zac Chel, Luchtan Coh, Owl Nauat,
+// Akna Tzuc, Ek Hau, Tecpatl Kakupacal, Acamapichtli Tut, Huana Coh, Atl Ox, Oc Ixim; "Iztli Cohuoh" is born on neither tree and stays)
 /** Each fixture's handlers as its record held them before D-2 (the birth at 05013bf60c), agent -> handler, by name. */
 const BEFORE_D2 = Object.freeze({
-  Uaxachuitz: { 'Zac Chel': 'Luchtan Coh', 'Iztli Cohuoh': 'Owl Nauat', 'Akna Tzuc': 'Ek Hau', 'Tecpatl Kakupacal': 'Acamapichtli Tut', 'Huana Coh': 'Owl Nauat', 'Atl Ox': 'Oc Ixim' },
+  Uaxachuitz: { 'Eleven Eagle': 'Five Grass', 'Iztli Cohuoh': 'One Eagle', 'Eleven Serpent': 'Six Vulture', 'Two Rabbit': 'Seven Eagle', 'Four Flower': 'One Eagle', 'Seven Flower': 'Five Flower' },
   Breitenholz: { 'Liutgar Gärtner': 'Herbert Schwarz', 'Aleidis Lenz': 'Adela Gärtner' },
   Vedavaram: { 'Daksha Nair': 'Mohini Desai', 'Ganga Shah': 'Leela Shastri', 'Mohini Dubey': 'Dhara Reddy', 'Saraswati Gupta': 'Omkara Trivedi', 'Dayaram Ghosh': 'Omkara Trivedi', 'Aditya Iyer': 'Dhara Reddy', 'Dhruv Jha': 'Chhaya Nair' },
 });
@@ -110,10 +113,10 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
   it('the fixtures: each network\'s leader is the stored handler of the other\'s agents; the record keeps them', () => {
     expect(uax.name).toBe('Uaxachuitz');
     const card = (/** @type {string} */ name) => uax.npcs.find((/** @type {any} */ c) => c.name === name);
-    expect(card('Luchtan Coh').memberships.some((/** @type {any} */ m) => m.power === "Thieves' Guild" && m.rank === 1)).toBe(true);
-    expect(card('Acamapichtli Tut').memberships.some((/** @type {any} */ m) => m.power === 'The Black Circle' && m.rank === 1)).toBe(true);
-    expect(card('Zac Chel').allegiance).toMatchObject({ power: 'The Black Circle', handler: String(card('Luchtan Coh').id) });
-    expect(card('Tecpatl Kakupacal').allegiance).toMatchObject({ power: "Thieves' Guild", handler: String(card('Acamapichtli Tut').id) });
+    expect(card('Five Grass').memberships.some((/** @type {any} */ m) => m.power === "Thieves' Guild" && m.rank === 1)).toBe(true);
+    expect(card('Seven Eagle').memberships.some((/** @type {any} */ m) => m.power === 'The Black Circle' && m.rank === 1)).toBe(true);
+    expect(card('Eleven Eagle').allegiance).toMatchObject({ power: 'The Black Circle', handler: String(card('Five Grass').id) });
+    expect(card('Two Rabbit').allegiance).toMatchObject({ power: "Thieves' Guild", handler: String(card('Seven Eagle').id) });
     expect(breit.name).toBe('Breitenholz');
     const adela = breit.npcs.find((/** @type {any} */ c) => c.name === 'Adela Gärtner');
     expect(adela.memberships.some((/** @type {any} */ m) => m.power === "Thieves' Guild" && m.rank === 1)).toBe(true);
@@ -123,26 +126,26 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
   it('Uaxachuitz, the view: neither leader handles the other\'s agents; The Black Circle keeps its "led by"; own people still handle', () => {
     const v = /** @type {any} */ (dmPowerViewOf(uax));
     const circle = v.answers.find((/** @type {any} */ g) => g.guild === 'The Black Circle');
-    expect(circle.boss.name).toBe('Acamapichtli Tut');
+    expect(circle.boss.name).toBe('Seven Eagle');
     expect(circle.handlers).toEqual([]);
     const guild = v.answers.find((/** @type {any} */ g) => g.guild === "Thieves' Guild");
-    expect(guild.handlers.map((/** @type {any} */ h) => h.name)).toEqual(['Owl Nauat', 'Ek Hau', 'Oc Ixim']);
-    expect(v.fronts.map((/** @type {any} */ f) => [f.name, f.handler])).toEqual([['Iztli Cohuoh', 'Owl Nauat'], ['Akna Tzuc', 'Ek Hau'], ['Huana Coh', null]]);
+    expect(guild.handlers.map((/** @type {any} */ h) => h.name)).toEqual(['One Eagle', 'Six Vulture', 'Five Flower']);
+    expect(v.fronts.map((/** @type {any} */ f) => [f.name, f.handler])).toEqual([['Iztli Cohuoh', 'One Eagle'], ['Eleven Serpent', 'Six Vulture'], ['Four Flower', null]]);
     expect(crossedPrinted(uax)).toEqual([]);
   });
 
   it('Uaxachuitz, the owner\'s page: no crossed "handled by"; the front reads whole', () => {
     const text = render(<WhoRunsThisTownPanel settlement={uax} />).container.textContent || '';
-    expectAbsentWithAnchor(text, 'handled by Luchtan Coh', 'The Black Circle · led by Acamapichtli Tut', 'the Thieves\' Guild\'s leader handles no Black Circle agent');
-    expectAbsentWithAnchor(text, 'handled by Acamapichtli Tut', 'handled by Ek Hau', 'the Black Circle\'s leader handles no Thieves\' Guild agent');
-    expectAbsentWithAnchor(text, 'fronts for The Black Circle · handled by', 'fronts for Thieves\' Guild · handled by Owl Nauat', 'the Black Circle\'s front names no crossed handler');
+    expectAbsentWithAnchor(text, 'handled by Five Grass', 'The Black Circle · led by Seven Eagle', 'the Thieves\' Guild\'s leader handles no Black Circle agent');
+    expectAbsentWithAnchor(text, 'handled by Seven Eagle', 'handled by Six Vulture', 'the Black Circle\'s leader handles no Thieves\' Guild agent');
+    expectAbsentWithAnchor(text, 'fronts for The Black Circle · handled by', 'fronts for Thieves\' Guild · handled by One Eagle', 'the Black Circle\'s front names no crossed handler');
   });
 
   it('Uaxachuitz, the PDF twin: the same rows; the front\'s line ends without a separator', () => {
     const text = pdfText(WhoRunsThisTown({ dm: /** @type {any} */ (dmPowerViewOf(uax)) }));
-    expectAbsentWithAnchor(text, 'handled by Luchtan Coh', 'The Black Circle · led by Acamapichtli Tut', 'PDF: the Thieves\' Guild\'s leader handles no Black Circle agent');
-    expectAbsentWithAnchor(text, 'handled by Acamapichtli Tut', 'handled by Ek Hau', 'PDF: the Black Circle\'s leader handles no Thieves\' Guild agent');
-    expect(text).toMatch(/· Huana Coh · fronts for The Black Circle$/m);
+    expectAbsentWithAnchor(text, 'handled by Five Grass', 'The Black Circle · led by Seven Eagle', 'PDF: the Thieves\' Guild\'s leader handles no Black Circle agent');
+    expectAbsentWithAnchor(text, 'handled by Seven Eagle', 'handled by Six Vulture', 'PDF: the Black Circle\'s leader handles no Thieves\' Guild agent');
+    expect(text).toMatch(/· Four Flower · fronts for The Black Circle$/m);
   });
 
   it('Breitenholz, the other class: the Thieves\' Guild (no agents, no group) leads no Underground line; the network\'s own still handles', () => {
@@ -154,7 +157,7 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
     expectAbsentWithAnchor(text, 'handled by Adela Gärtner', 'handled by Herbert Schwarz', 'Breitenholz: the Thieves\' Guild\'s leader handles no Underground agent');
   });
 
-  it('the ruling three\'s "through": Vedavaram withholds a rival network\'s leader; Nandahalli keeps a handler who sits in a criminal SEAT', () => {
+  it('the ruling three\'s "through": Vedavaram withholds a rival network\'s leader; Krasnotsy keeps a handler who sits in a criminal SEAT', () => {
     const born = (/** @type {number} */ i, /** @type {string} */ settType) => generateSettlementPipeline(birthConfig({ ...CREATE, settType }), null, { seed: `ar28-create-${i}`, customContent: {} });
     const veda = savedBeforeD2(born(430, 'city'));
     expect(veda.name).toBe('Vedavaram');
@@ -169,10 +172,17 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
     // the PDF twin: the third's row ends on its guild, no "through" and no separator after it (the walker splits a Text's parts by line)
     expect(pdfText(WhoRunsThisTown({ dm: /** @type {any} */ (dmPowerViewOf(veda)) }))).toContain("Third · Daksha Nair, the ferryman\n\n · answers to Thieves' Guild\n");
     cleanup();
-    const nanda = born(239, 'metropolis');
-    expect(nanda.name).toBe('Nandahalli');
-    const kept = /** @type {any} */ (dmPowerViewOf(nanda)).rulingThree.find((/** @type {any} */ f) => f.name === 'Rakesh Chakravarti');
-    expect(kept.answersTo).toEqual({ guild: "Thieves' Guild", handler: 'Dharmaraj Devdas' });
+    // RE-ANCHORED (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal Nandahalli (ar28-create-239), whose
+    // third now answers through a handler of the guild alone, no seat; ar28-create-234 (a city, Krasnotsy) is the lowest of
+    // ar28-create-0..399 (city and metropolis) whose ruling three keeps a handler who sits in the guild AND in the town's governing
+    // criminal power, the guild not the seat (was Nandahalli: Rakesh Chakravarti through Dharmaraj Devdas, of the Senate)
+    const nanda = born(234, 'city');
+    expect(nanda.name).toBe('Krasnotsy');
+    const kept = /** @type {any} */ (dmPowerViewOf(nanda)).rulingThree.find((/** @type {any} */ f) => f.name === 'Stepan Stepanov');
+    const seat = nanda.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning);
+    expect(seat.category, 'the premise: a criminal seat').toMatch(/criminal/);
+    expect(nanda.npcs.find((/** @type {any} */ c) => c.name === kept.answersTo?.handler).memberships.map((/** @type {any} */ m) => m.power), 'the premise: the handler sits in the guild and in the criminal seat').toEqual(expect.arrayContaining(['The Hidden Hand', seat.faction]));
+    expect(kept.answersTo).toEqual({ guild: 'The Hidden Hand', handler: 'Veronika Cvjetkovi\u0107' });
   }, 120000);
 
   it('the house "Backs" lines are the record\'s, unchanged by the reader', () => {

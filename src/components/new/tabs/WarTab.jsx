@@ -64,7 +64,7 @@ import { faithPanelModel } from '../../settlement/faithPanelModel.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicWarFaith.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionHead, Entry, ClerksWord, Fold } from '../../organic/Devices.jsx';
+import { SectionHead, Entry, ClerksWord, Unfolded } from '../../organic/Devices.jsx';
 import AvailableAtLaunchPill from '../../primitives/AvailableAtLaunchPill.jsx';
 import UnderDevelopmentMark from '../../UnderDevelopmentMark.jsx';
 import { DOOR, doorClosed } from '../../../lib/underDevelopment.js';
@@ -295,7 +295,7 @@ function UnitEntry({ unit, includeGroundTruth, armyStatus = null }) {
       </p>
       {includeGroundTruth && (
         <div className="lk-war-truth">
-          <Fold summary="DM truth">
+          <Unfolded summary="DM truth">
             <div data-testid="war-unit-truth">
               <p><strong className="lk-war-strong">Where it truly stands:</strong> {trueAt.name}.</p>
               {trueAt.name !== believedAt.name ? (
@@ -307,7 +307,7 @@ function UnitEntry({ unit, includeGroundTruth, armyStatus = null }) {
                 <p>The believed picture holds true.</p>
               )}
             </div>
-          </Fold>
+          </Unfolded>
         </div>
       )}
     </Entry>

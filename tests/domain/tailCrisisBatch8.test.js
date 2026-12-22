@@ -78,30 +78,30 @@ const FALSE = /** @type {Array<[string, string, string, string]>} */ ([
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-plague_onset-metropolis-3 lit stores no stake for a Quarantine
   // Council; the lowest r2s-plague_onset-metropolis not above whose Quarantine Council stores the split is metropolis-4
   ["r2s-plague_onset-metropolis-4", "plague_onset", "Quarantine Council", "chargedWithSickness"],
-  ["r2s-occupied-metropolis-1", "occupied", "Noble Houses", "termsWithOccupier"],
+  ["r2s-occupied-metropolis-1", "occupied", "Nobility", "termsWithOccupier"],
   ["r2s-politically_fractured-town-0", "politically_fractured", "The Independent Bloc", "claimsToGovern"],
   ["r2s-politically_fractured-town-3", "politically_fractured", "Third Bloc (Neutrals)", "courted"],
   ["r2s-indebted-village-0", "indebted", "Creditor's Representative", "creditorAgent"],
-  ["r2s-indebted-metropolis-3", "indebted", "Noble Houses", "someHoldDebt"],
+  ["r2s-indebted-metropolis-3", "indebted", "Nobility", "someHoldDebt"],
   ["r2s-indebted-metropolis-3", "indebted", "Crown Creditors (Noble Coalition)", "holdsDebt"],
   ["r2s-infiltrated-village-0", "infiltrated", "The Independent Bloc", "infiltrator"],
   ["r2s-succession_void-village-0", "succession_void", "The Highborn Circle", "claimsSuccession"],
-  ["r2s-succession_void-town-3", "succession_void", "Landed Gentry", "claimantsNeedIt"],
+  ["r2s-succession_void-town-3", "succession_void", "Gentry", "claimantsNeedIt"],
   ["r2s-insurgency-town-0", "insurgency", "Reform Movement", "leadsChallenge"],
-  ["r2s-slave_revolt-city-1", "slave_revolt", "Merchant Guilds", "revoltCutsLabour"],
+  ["r2s-slave_revolt-city-1", "slave_revolt", "Merchants", "revoltCutsLabour"],
   ["r2s-slave_revolt-metropolis-0", "slave_revolt", "Abolitionist Network", "aidsRevolt"],
   ["r2s-slave_revolt-metropolis-0", "slave_revolt", "The Independent Bloc", "leadsRevolt"],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-slave_revolt-metropolis-2's church lit gains while the seat
   // struggles (gainsChurch: the seat is contested); the lowest r2s-slave_revolt-metropolis whose Religious Authorities store the
   // split is metropolis-69 (69 90 115 155 158 176 of 200)
-  ["r2s-slave_revolt-metropolis-69", "slave_revolt", "Religious Authorities", "pressedToJudge"],
-  ["r2s-wartime-village-0", "wartime", "Merchant Guilds", "warCostsIt"],
+  ["r2s-slave_revolt-metropolis-69", "slave_revolt", "Religion", "pressedToJudge"],
+  ["r2s-wartime-village-0", "wartime", "Merchants", "warCostsIt"],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-wartime-city-0's church lit gains while the seat struggles; the
   // lowest r2s-wartime-city whose Religious Authorities store the split is city-6 (6 12 13 20 36 53 59 68 of 200)
-  ["r2s-wartime-city-6", "wartime", "Religious Authorities", "warNeedsIt"],
-  ["r2s-wartime-city-1", "wartime", "Merchant Guilds", "warDivides"],
+  ["r2s-wartime-city-6", "wartime", "Religion", "warNeedsIt"],
+  ["r2s-wartime-city-1", "wartime", "Merchants", "warDivides"],
   ["r2s-mass_migration-hamlet-0", "mass_migration", "Newcomers' Settlement", "speaksForNewcomers"],
-  ["r2s-mass_migration-town-1", "mass_migration", "Merchant Guilds", "guildsThreatened"],
+  ["r2s-mass_migration-town-1", "mass_migration", "Merchants", "guildsThreatened"],
 ]);
 
 describe('a power the crisis itself raised is never stored as untouched by it', () => {
@@ -114,8 +114,8 @@ describe('a power the crisis itself raised is never stored as untouched by it', 
       expect(k?.reason).not.toBe('it could side with either camp');
     });
   }
-  it('KEEPS a power the crisis did not raise as untouched (r2s-slave_revolt-metropolis-0, Arcane Orders)', () => {
-    expect(stakeOf(birth('r2s-slave_revolt-metropolis-0'), 'slave_revolt', 'Arcane Orders')?.reason).toBe('it could side with either camp');
+  it('KEEPS a power the crisis did not raise as untouched (r2s-slave_revolt-metropolis-0, Mages)', () => {
+    expect(stakeOf(birth('r2s-slave_revolt-metropolis-0'), 'slave_revolt', 'Mages')?.reason).toBe('it could side with either camp');
   });
   it('KEEPS the slave revolt\'s leadership on its K22 row (r2s-slave_revolt-town-0)', () => {
     expect(stakeOf(birth('r2s-slave_revolt-town-0'), 'slave_revolt', 'Revolt Leadership')?.reason).toBe('it leads the revolt, and rises or falls with it');
@@ -148,18 +148,18 @@ describe('a power the crisis itself raised is never stored as untouched by it', 
 describe('a power the crisis has not touched prints no stake row', () => {
   /** @type {Array<[string, string, string]>} */
   const SILENT = [
-    ['r2s-under_siege-town-2', 'under_siege', 'Landed Gentry'], ['r2s-under_siege-city-0', 'under_siege', 'Arcane Orders'],
-    ['r2s-under_siege-metropolis-0', 'under_siege', 'Noble Houses'], ['r2s-under_siege-metropolis-2', 'under_siege', 'The Highborn Circle'],
+    ['r2s-under_siege-town-2', 'under_siege', 'Gentry'], ['r2s-under_siege-city-0', 'under_siege', 'Mages'],
+    ['r2s-under_siege-metropolis-0', 'under_siege', 'Nobility'], ['r2s-under_siege-metropolis-2', 'under_siege', 'The Highborn Circle'],
     // RE-KEYED BY IDENTITY 2026-11-25, CLOSE-7 ANCHORS-4 (the tenth chair's R24q, point 117): THE CAUSE, B1(i) (R24b; green at 0ec96f13d,
     // red at 6d30700e6): r2s-famine-city-1 (Skaldhammer, desert) loses its Fish market, Toll bridge, Weavers, Chandler and Smuggling
     // network, and the re-dealt town gives Merchant Guilds its own quarrel with the seat, so the page prints "atOddsMany · in their own
     // quarrel with Merchant Guild Council" (the record still stores the untouched split): touched, the row's premise gone. Re-picked by this
     // row's own predicate (the record stores Merchant Guilds' untouched split; the famine section prints other rows and none for it), the
     // lowest r2s-famine-city after -1: city-9 (the first three: 9, 10, 15). Was r2s-famine-city-1 (the KEEP below still reads city-1's other rows).
-    ['r2s-famine-city-0', 'famine', 'The Landed Bloc'], ['r2s-famine-city-9', 'famine', 'Merchant Guilds'],
+    ['r2s-famine-city-0', 'famine', 'The Landed Bloc'], ['r2s-famine-city-9', 'famine', 'Merchants'],
     // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-indebted-city-3's Military/Guard lit stores no stake; the lowest r2s-indebted-city after -1 whose
     // Military/Guard stores the untouched split and holds no quarrel of its own is city-7 (city-0's prints its quarrel with the seat)
-    ['r2s-indebted-city-1', 'indebted', 'Military/Guard'], ['r2s-indebted-city-7', 'indebted', 'Military/Guard'],
+    ['r2s-indebted-city-1', 'indebted', 'Military'], ['r2s-indebted-city-7', 'indebted', 'Military'],
   ];
   /** @param {string} seed @param {string} kind */
   const rowsOf = async (seed, kind) => {

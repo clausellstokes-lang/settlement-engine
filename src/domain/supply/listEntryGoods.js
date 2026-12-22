@@ -16,7 +16,7 @@
  */
 import { SUPPLY_GOODS } from '../../data/supplyGoods.js';
 import { GOOD_BUCKETS } from '../../data/goodBuckets.js';
-import { goodsOfListName, TRAILING_MARKS } from './supplyLaws.js';
+import { goodsOfListName, TRAILING_MARKS } from './listNameGoods.js';
 import { normalizeGood } from '../region/goodsCatalog.js';
 
 /** @typedef {import('../region/goodsCatalog.js').GoodInput} GoodInput */

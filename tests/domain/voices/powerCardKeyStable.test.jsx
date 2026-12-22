@@ -24,7 +24,7 @@ import { resolveFactionForRename } from '../../../src/domain/factionRename.js';
 import { renameFactionImpl } from '../../../src/store/settlementRenameHelpers.js';
 import { voicePlanOf, printedQuotesOf, OWNER_AUDIENCE } from '../../../src/domain/voices/voicePlan.js';
 import { powerCardId } from '../../../src/domain/voices/cardIds.js';
-import { powerNameAfterArticle, powerSentenceName } from '../../../src/domain/display/powerSentenceName.js';
+import { powerNameAfterArticle, powerNameWithArticle, powerSentenceName } from '../../../src/domain/display/powerSentenceName.js';
 import CardVoicePdf, { printedQuoteOf } from '../../../src/pdf/primitives/CardVoice.jsx';
 import { PowerStructure } from '../../../src/pdf/sections/PowerStructure.jsx';
 import { buildViewModel } from '../../../src/pdf/lib/viewModel.js';
@@ -48,9 +48,11 @@ async function renameEvery(rec) {
   return { rec: state.settlement, pairs };
 }
 /** each new name's printed forms put back to the old one's @param {unknown} t @param {Array<[string, string]>} pairs */
+// RE-AIMED 2026-12-21 (the chair's ruling): a sentence form goes back to the old name's own sentence form (the simpler name
+// "Religion" takes no article, so "the Cobalt Compact" reads back as "Religion", never "the Religion")
 const back = (t, pairs) => {
   let s = String(t ?? '');
-  for (const [o, n] of pairs) for (const [fo, fn] of [[`the ${powerNameAfterArticle(o)}`, `the ${powerNameAfterArticle(n)}`], [`The ${powerNameAfterArticle(o)}`, `The ${powerNameAfterArticle(n)}`], [o, n], [powerSentenceName(o), powerSentenceName(n)]]) s = s.split(fn).join(fo);
+  for (const [o, n] of pairs) for (const [fo, fn] of [[powerNameWithArticle(o), `the ${powerNameAfterArticle(n)}`], [powerNameWithArticle(o, true), `The ${powerNameAfterArticle(n)}`], [o, n], [powerSentenceName(o), powerSentenceName(n)]]) s = s.split(fn).join(fo);
   return s;
 };
 /** the owner's page quotes and the printed plan, a power card under its position @param {any} rec */

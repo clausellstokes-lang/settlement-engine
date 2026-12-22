@@ -169,7 +169,7 @@ describe('THE DOOR (N-8 point 4, N-11 point 2): one table keyed by the stored na
     expect(houseNameShownIn('Druid Circle', town('mixed'))).toBe('Grove Circle');
     expect(houseNameShownIn('Merchant guilds (15-40)', town('mixed'))).toBe('Merchant guilds');
     expect(houseNameShownIn({ name: 'Druid Circle', id: 'x' }, town('south_asian'))).toBe('Grove Circle');
-    expect(HOUSE_NAMES_BY_CULTURE['Druid Circle']).toEqual({ plain: 'Grove Circle', arabic: 'Grove Circle', east_asian: 'Grove Circle', mesoamerican: 'Grove Circle', south_asian: 'Grove Circle', steppe: 'Grove Circle', ...Object.fromEntries(GROVE_BUILT_IN_SIX.map((c) => [c, 'Grove Circle'])) }); // RE-AIMED 2026-12-14, N-39 point 3 (e) (NAMES ROWS BUILD 6)
+    expect(HOUSE_NAMES_BY_CULTURE['Druid Circle']).toEqual({ plain: 'Grove Circle', arabic: 'Grove Circle', east_asian: 'Grove Circle', mesoamerican: 'Grove Circle', south_asian: 'Grove Circle', steppe: 'Grove Circle', west_african: 'Grove Circle', east_african: 'Grove Circle', ...Object.fromEntries(GROVE_BUILT_IN_SIX.map((c) => [c, 'Grove Circle'])) }); // RE-AIMED 2026-12-14, N-39 point 3 (e) (NAMES ROWS BUILD 6); RE-AIMED (CULTURES WIRE 1): the West- and East-African-inspired cells
   });
   // NARROWED 2026-12-13 by NAMES ROWS BUILD 2, as the chair's N-26 point 3 rules and signs (a case narrowed, no expected value
   // of the product moved): two rows print one name in one culture only where they are rungs of one catalogue family

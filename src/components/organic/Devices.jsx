@@ -1,3 +1,4 @@
+import '../../styles/a11yLazy.css';
 import { useLayoutEffect, useRef } from 'react';
 import Rule from './Rule.jsx';
 import Button from '../primitives/Button.jsx';
@@ -492,6 +493,23 @@ export function Fold({ summary, children, open = false }) {
       <summary className="lk-fold__summary">{summary}</summary>
       <div className="lk-fold__body">{children}</div>
     </details>
+  );
+}
+
+/**
+ * A FOLD OPENED (NO FOLDS 1; the owner's words of 2026-12-21: "Remember there are no collapsible in the dossier."): what a
+ * fold held, always shown. A summary given as words is a quiet label in the kit's form for a label (`lk-entry__label`); a
+ * summary given as an entry's line stands as that line. No control, no mark, no border; the fold's class names stay, so a
+ * sheet that places the summary or the body still matches.
+ */
+export function Unfolded({ summary, children }) {
+  return (
+    <div className="lk-fold lk-fold--open">
+      {typeof summary === 'string'
+        ? <p className="lk-fold__summary lk-entry__label">{summary}</p>
+        : <div className="lk-fold__summary">{summary}</div>}
+      <div className="lk-fold__body">{children}</div>
+    </div>
   );
 }
 

@@ -36,6 +36,7 @@ import { supportMailto } from '../copy/support.js';
 import { t } from '../copy/index.js';
 import { Funnel, EVENTS, track } from '../lib/analytics.js';
 import { setViewStateTitle } from '../lib/seo.js';
+import { viewToPath } from '../lib/routes.js';
 import { flag } from '../lib/flags.js';
 import { GOLD, INK, BORDER, sans, serif_, SP, FS, swatch, GREEN, RED } from './theme.js';
 import Button from './primitives/Button.jsx';
@@ -238,7 +239,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
   // over "We couldn’t verify this dossier". Each state's own heading is its title.
   const stateTitle = {
     failed: 'This purchase could not be confirmed',
-    retryable: 'The payment is not confirmed yet',
+    retryable: 'Your purchase is not confirmed yet',
     checking: 'Confirming your purchase…',
     verified: 'The dossier is ready',
   }[verification.status];
@@ -273,25 +274,24 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           margin: `${SP.sm}px auto 0`, maxWidth: 420,
           fontSize: FS['16'], color: BODY, lineHeight: 1.55,
         }}>
-          Send support the session ID from your payment receipt.
+          If you were charged, send your Stripe receipt through Support.
         </p>
         {/* The one main action, a link still: the grammar's gold blot (`.sg-btn--main`, as the Founders' letter draws
             its link), in the main button's gold on the paper (`--oc-btn-blotgold`, unit (18)). */}
-        <p style={{ margin: `${SP.lg}px 0 0` }}>
+        {/* The way back beside it (the strict pass, unit B, row 192): the Library for a reader signed in, Create for a visitor;
+            one plain button for both, at the gap the site's buttons keep (sheet 7, row 764). */}
+        <p className="sg-actions" style={{ marginTop: SP.lg, justifyContent: 'center', alignItems: 'center' }}>
           <a
-            href={supportMailto('Settlement bundle not confirmed')}
+            href={supportMailto('Dossier PDF not confirmed')}
             className="sg-btn sg-btn--main"
             style={{ '--blot-ink': 'var(--oc-btn-blotgold)', color: 'var(--oc-btn-blotgoldink)' }}
           >
             Email support
           </a>
-        </p>
-        {/* The way back (the strict pass, unit B, row 192): the Library for a reader signed in, Create for a visitor. */}
-        <p style={{ margin: `${SP.md}px 0 0` }}>
           {isSignedIn ? (
-            <a href="/settlements" style={{ color: INK, fontWeight: 700, fontFamily: sans, fontSize: FS.md }}>Go to Library</a>
+            <a href={viewToPath('settlements')} className="sg-btn sg-btn--plain">Go to Library</a>
           ) : (
-            <Button variant="secondary" size="md" onClick={handleGenerateAnother}>Forge a settlement</Button>
+            <Button variant="secondary" size="lg" onClick={handleGenerateAnother}>Forge a settlement</Button>
           )}
         </p>
       </Sheet>
@@ -304,7 +304,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
       <Sheet>
         <AlertCircle size={32} color={GOLD} />
         <h1 style={{ margin: `${SP.md}px 0 0` }}>
-          The payment is not confirmed yet
+          Your purchase is not confirmed yet
         </h1>
         <div style={{ marginTop: SP.lg }}>
         <Button variant="primary" size="lg" icon={<RefreshCw size={16} />} onClick={retryVerify}>
@@ -312,7 +312,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         </Button>
         </div>
         <p style={{ margin: `${SP.md}px auto 0`, maxWidth: 420, fontSize: proseFontSize(FS.xs, mobile), color: MUTED }}>
-          If this keeps failing, <a href={supportMailto('Settlement bundle not confirmed')} style={{ fontWeight: 600 }}>email support</a>.
+          If this keeps failing, <a href={supportMailto('Dossier PDF not confirmed')} style={{ fontWeight: 600 }}>email support</a>.
         </p>
       </Sheet>
     );
@@ -386,7 +386,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           display: 'grid', gap: 4, fontFamily: sans,
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.sm }}>
-            <span style={{ fontSize: FS.sm, color: BODY }}>The settlement bundle</span>
+            <span style={{ fontSize: FS.sm, color: BODY }}>Dossier PDF</span>
             <span style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>{SINGLE_DOSSIER.priceLabel}</span>
           </div>
           <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>

@@ -27,13 +27,15 @@ import { isConfigured } from '../lib/supabase.js';
 import { getPendingRedeemCode, setPendingRedeemCode, clearPendingRedeemCode } from '../lib/referralRedeem.js';
 import { useReferralIntent } from '../hooks/useReferralIntent.js';
 import useLivePricing from '../hooks/useLivePricing.js';
+import { resolveLiveAiCost, resolveLiveStandardCost } from '../config/livePricing.js';
 import {
-  getVisibleTiers, getActivePacks, isInvitationOnly, SINGLE_DOSSIER, TIERS,
+  AI_MODEL_OPTIONS, getVisibleTiers, getActivePacks, isInvitationOnly, SINGLE_DOSSIER, TIERS,
 } from '../config/pricing.js';
 import { tp } from '../copy/pricingPage.js';
 import { t } from '../copy/index.js';
 import { useCopy } from '../hooks/useCopy.js';
 import { useFlag } from '../lib/flags.js';
+import { SIGNIN_ADDRESS_MODE, viewToPath } from '../lib/routes.js';
 import { launchControlsShown, purchasesOpen } from '../lib/launchGate.js';
 // The site grammar and the wash (SITE-PAGE PRICING): imported here, so they arrive with this
 // page's chunk and never with the landing's first paint.
@@ -49,6 +51,7 @@ import '../styles/pricingPage.css';
 import Button from './primitives/Button.jsx';
 import RedeemCodeField from './purchase/RedeemCodeField.jsx';
 import ReferralIntentField from './purchase/ReferralIntentField.jsx';
+import AvailableAtLaunchMark from './pricing/AvailableAtLaunchMark.jsx';
 import { PackRow } from './pricing/PricingTierCards.jsx';
 import {
   SurveyorBand, FounderCharterBand, ComparisonTable, PricingFaq,
@@ -60,6 +63,7 @@ export default function PricingPage({ onNavigate }) {
   const isElevated = useStore(s => s.isElevated());
   const authTier   = useStore(s => s.auth.tier);
   const isFounder  = useStore(s => s.auth.isFounder);
+  const signedIn   = authTier !== 'anon';
   // ⛔ THE HYDRATION GATE (LD-6 item 2, second half). Every subscribe-vs-manage
   // decision on this page derives from the LOCAL store tier, which reads 'anon'
   // /'free' until the session resolves. Without this, an already-paying
@@ -70,6 +74,9 @@ export default function PricingPage({ onNavigate }) {
   const authLoading = useStore(s => s.auth.loading);
   const [loading, setLoading] = useState(null); // product key in flight
   const [checkoutError, setCheckoutError] = useState(null);
+  // The pack whose checkout did not open: its line stands beside its own button, far down the page (row 723).
+  const [packError, setPackError] = useState(null);
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   // Remember the last attempted checkout action so the error banner can offer a
   // real "try again" path instead of being a terminal dead-end (P10).
   const [lastAttempt, setLastAttempt] = useState(null);
@@ -90,6 +97,15 @@ export default function PricingPage({ onNavigate }) {
     if (v.trim()) setPendingRedeemCode(v.trim());
     else clearPendingRedeemCode();
   };
+
+  // What the plan's monthly credits buy, by the narration's price at the standard and at the fast rate.
+  const monthly = TIERS.cartographer.monthlyCredits;
+  const fastModel = AI_MODEL_OPTIONS.find((o) => o.costTier === 'fast')?.key;
+  const monthlyBuys = tp('band3.packs.monthly', {
+    credits: monthly,
+    narrations: Math.floor(monthly / resolveLiveStandardCost('narrative', livePricing)),
+    fast: Math.floor(monthly / resolveLiveAiCost('narrative', fastModel, livePricing)),
+  });
 
   const tiers = getVisibleTiers();
   const packs = Object.values(getActivePacks());
@@ -147,6 +163,9 @@ export default function PricingPage({ onNavigate }) {
 
   async function buy(product) {
     setCheckoutError(null);
+    setPackError(null);
+    // A plan and a pack belong to an account (lib/stripe.js startCheckout), so a visitor meets the sign-in, over this page.
+    if (!signedIn) { setAuthModalOpen(true, SIGNIN_ADDRESS_MODE.register); return; }
     setLastAttempt({ kind: 'buy', product });
     setLoading(product);
     try {
@@ -163,20 +182,22 @@ export default function PricingPage({ onNavigate }) {
       // P11 — keep the raw Stripe/network text out of the UI (console only);
       // surface a domain-language message the reader can act on (P10).
       console.error('Checkout failed:', e);
-      setCheckoutError(tp('band1.checkoutFailed'));
+      if (product === TIERS.cartographer.stripeProduct) setCheckoutError(tp('band1.checkoutFailed'));
+      else setPackError(product);
       setLoading(null);
     }
   }
 
   async function manageBilling() {
     setCheckoutError(null);
+    setPackError(null);
     setLastAttempt({ kind: 'portal' });
     setLoading('portal');
     try {
       await startCustomerPortal();
     } catch (e) {
       console.error('Billing portal failed:', e);
-      setCheckoutError(tp('band1.checkoutFailed'));
+      setCheckoutError(tp('band1.portalFailed'));
       setLoading(null);
     }
   }
@@ -204,7 +225,7 @@ export default function PricingPage({ onNavigate }) {
       // of which the fallback's kind==='purchase' filter nor the primary Button
       // variant will treat as the loud conversion action.
       return {
-        label: onWanderer ? 'Current plan' : t('pricing.tiers.wanderer.cta'),
+        label: onWanderer ? tp('band4.currentPlan') : t('pricing.tiers.wanderer.cta'),
         onCta: () => onNavigate?.('generate'),
         kind: onWanderer ? 'current' : 'navigate',
       };
@@ -226,12 +247,15 @@ export default function PricingPage({ onNavigate }) {
         kind: isFounder ? 'current' : 'navigate',
       };
     }
-    // Cartographer (premium)
+    // Cartographer (premium). A Founder pays for no subscription, so the billing page would open empty: a state, not a
+    // button. One who still has a subscription to end finds the button in Account.
+    if (isFounder) return { label: tp('band4.founderPlan'), onCta: () => {}, kind: 'current' };
     const currentPaid = authTier === 'premium' || isElevated;
     return {
       label: currentPaid ? 'Manage subscription' : t('pricing.tiers.cartographer.cta'),
       onCta: currentPaid ? manageBilling : () => buy('premium'),
       kind: currentPaid ? 'manage' : 'purchase',
+      state: currentPaid ? tp('band4.currentPlan') : null,
     };
   }
 
@@ -250,7 +274,7 @@ export default function PricingPage({ onNavigate }) {
         : cta.kind === 'navigate' && tier.key === 'wanderer',
       // Wanderer has no in-flight checkout product (its CTA only navigates): a sentinel that
       // buy()/manageBilling() never pass to setLoading.
-      loading: loading === (tier.key === 'cartographer' ? 'premium' : 'wanderer'),
+      loading: loading === (tier.key !== 'cartographer' ? 'wanderer' : cta.kind === 'manage' ? 'portal' : 'premium'),
       // THE HYDRATION GATE, narrowed to the CHECKOUT action only.
       ctaDisabled: Boolean(authLoading) && cta.kind === 'purchase',
       // A paid plan while payments are not configured (PlanButton in pricing/PricingBands.jsx).
@@ -287,7 +311,7 @@ export default function PricingPage({ onNavigate }) {
           <div className="sg-prose"><p>{tp('band4.engineNote')}</p></div>
           <ComparisonTable plans={plans} simulationVariant={simulationVariant} />
           {/* The no-hidden-fees sentence, directly under the prices it speaks of. */}
-          <div className="sg-prose pr-after"><p>{tp('band1.noHiddenFees')}</p></div>
+          <div className="sg-prose pr-after"><p>{tp('band1.noHiddenFees')} <a href={viewToPath('refunds')}>{tp('band1.refunds')}</a></p></div>
 
           {/* ── Checkout riders (107): redeem code + referral intent ── Both attach to
               whichever purchase follows; neither ever blocks checkout. Under the price
@@ -295,9 +319,12 @@ export default function PricingPage({ onNavigate }) {
               the first screen). */}
           {isConfigured && (
             <div className="pr-riders pr-after">
-              <div className="sg-field">
-                <RedeemCodeField code={redeemCode} onChange={handleRedeemChange} idPrefix="pricing" />
-              </div>
+              {/* A code is used at a checkout and nowhere else, so its field opens with the purchases (row 748). */}
+              {purchasesAreOpen && (
+                <div className="sg-field">
+                  <RedeemCodeField code={redeemCode} onChange={handleRedeemChange} signedIn={signedIn} idPrefix="pricing" />
+                </div>
+              )}
               {redeemNotice && <p role="status" className="pr-terms">{redeemNotice}</p>}
               <div className="sg-field pr-after">
                 <ReferralIntentField referral={referral} idPrefix="pricing" />
@@ -316,7 +343,7 @@ export default function PricingPage({ onNavigate }) {
         {/* THE ONE-TIME LANE: the $2.99 bundle, then the packs. */}
         <section className="sg-block" aria-labelledby="one-time-heading">
           <hr className="sg-rule" />
-          <h2 id="one-time-heading">{tp('band3.heading')}</h2>
+          <h2 id="one-time-heading">{tp('band3.heading')}<AvailableAtLaunchMark /></h2>
           <h3>{tp('band3.bundle.name')}</h3>
           <div className="sg-prose">
             <p>{tp('band3.bundle.lead', { price: SINGLE_DOSSIER.priceLabel })}</p>
@@ -324,17 +351,18 @@ export default function PricingPage({ onNavigate }) {
             <p>{tp('band3.bundle.where')}</p>
           </div>
           <p className="sg-actions pr-gap">
-            <Button variant="secondary" size="lg" style={{ minHeight: 44 }} onClick={() => onNavigate?.('generate')}>
-              {tp('band3.bundle.cta')}
+            <Button variant="secondary" size="lg" style={{ minHeight: 44 }} onClick={() => onNavigate?.(signedIn ? 'settlements' : 'generate')}>
+              {tp(signedIn ? 'band3.bundle.ctaSignedIn' : 'band3.bundle.cta')}
             </Button>
           </p>
           <h3 className="pr-h3-gap">{tp('band3.packs.heading')}</h3>
-          <div className="sg-prose"><p>{t('pricing.creditPacks.subhead')}</p></div>
+          <div className="sg-prose"><p>{t('pricing.creditPacks.subhead', { monthly: monthlyBuys })}</p></div>
           <div className="sg-table-wrap">
             <table className="sg-table pr-packs">
               <thead>
                 <tr>
                   <th scope="col">{tp('band3.packs.heads.pack')}</th>
+                  <th scope="col" className="sg-num">{tp('band3.packs.heads.price')}</th>
                   <th scope="col" className="sg-num">{tp('band3.packs.heads.each')}</th>
                   {/* The buy column's head stands only over the buy cells: hidden with them while the launch controls are
                       (lib/launchGate.js :: launchControlsShown; the chair's ruling of 00:08 UTC on 2026-12-19, row 12). */}
@@ -343,7 +371,7 @@ export default function PricingPage({ onNavigate }) {
               </thead>
               <tbody>
                 {packs.map(pack => (
-                  <PackRow key={pack.key} pack={pack} onBuy={() => buy(pack.key)} loading={loading === pack.key} />
+                  <PackRow key={pack.key} pack={pack} onBuy={() => buy(pack.key)} loading={loading === pack.key} disabled={Boolean(authLoading)} failed={packError === pack.key} />
                 ))}
               </tbody>
             </table>
@@ -358,7 +386,7 @@ export default function PricingPage({ onNavigate }) {
         </section>
 
         {/* THE SURVEYOR, with the task menu directly under it. */}
-        <SurveyorBand livePricing={livePricing} />
+        <SurveyorBand />
 
         {/* The objection-first FAQ. */}
         <PricingFaq />

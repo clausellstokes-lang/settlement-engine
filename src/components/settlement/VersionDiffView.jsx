@@ -37,6 +37,7 @@ import { useMemo } from 'react';
 import { deriveRegenerationDelta } from '../../domain/regenerationDelta.js';
 import { PROSE_FIELD_LABELS } from '../dossier/proseFieldLabels.js';
 import RegenerationDeltaCard from '../primitives/RegenerationDeltaCard.jsx';
+import { formatTs } from './versionsView.js';
 import '../../styles/organicDevices.css';
 import '../../styles/organicEditStack.css';
 import { Surface } from '../organic/Manuscript.jsx';
@@ -105,17 +106,7 @@ export function diffSnapshotFields(before, after) {
 /** Short, absolute, unambiguous. Matches the timeline's own stamp format. */
 function stamp(ts) {
   if (!ts) return '';
-  try {
-    // §69.2 / J-TC21-4: `en-GB` was one of THREE outliers against 24 explicit
-    // `en-US` renders — the locale the Wave-4h ruling already pins. The options
-    // are unchanged, so only the field ORDER and separators move.
-    return new Date(ts).toLocaleString('en-US', {
-      day: 'numeric', month: 'short', year: 'numeric',
-      hour: '2-digit', minute: '2-digit',
-    });
-  } catch {
-    return String(ts);
-  }
+  return formatTs(ts); // the Versions moment's form, "12 Dec 2026, 15:45" (the chair's ruling, LOOK 2)
 }
 
 const BLANK_VALUE = '(blank)';

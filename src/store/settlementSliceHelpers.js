@@ -22,6 +22,7 @@ import { persistCampaignState, persistSaveUpdate } from './campaignSliceShared.j
 // The app's one client-error seam. A pure leaf with no imports of its own, so
 // this edge cannot close a cycle back through the store.
 import { reportError } from '../lib/errorReporter.js';
+import { saves as savesService } from '../lib/saves.js';
 
 // A+ P0.1: persistSaveUpdate is UNIFIED. The canon settlement path (applyEvent,
 // undoLastEvent, recordSnapshot, revertToSnapshot, destroySavedSettlement) imports
@@ -604,16 +605,41 @@ export async function foldRegenIdentityAfterRegen(get, set, preservation) {
  * @param {(fn: (draft: any) => void) => void} set
  * @param {Record<string, any>} parts  the regenerated roster fields
  * @param {{ preserved?: Array<{id?: string, fromId?: string, name?: string}> }|null|undefined} preservation
- * @returns {Promise<boolean|undefined>} settles when the pin write and the
- *   world-identity fold have both landed; resolves to the pin persist's own result
+ * @returns {Promise<boolean|undefined|{ refused: true }>} settles when the pin write and the
+ *   world-identity fold have both landed; resolves to the pin persist's own result, or to
+ *   `{ refused: true }` where the share's hides could not be written first (nothing landed)
  */
 export function foldRegeneratedRoster(get, set, parts, preservation) {
   const before = get().settlement;
-  set(s => { Object.assign(s.settlement, parts); remapLocksAfterRegen(s, preservation); });
-  const pins = remapPinnedNpcsAfterRegen(get, set, preservation);
-  const identity = foldRegenIdentityAfterRegen(get, set, preservation);
-  const veil = carryShareVeilAfterRegen(get, before, preservation);
-  return Promise.all([pins, identity, veil]).then(([pinned]) => pinned);
+  const land = (/** @type {{ closed: unknown, carried: unknown } | null} */ first) => {
+    set(s => { Object.assign(s.settlement, parts); remapLocksAfterRegen(s, preservation); });
+    const pins = remapPinnedNpcsAfterRegen(get, set, preservation);
+    const identity = foldRegenIdentityAfterRegen(get, set, preservation);
+    const veil = carryShareVeilAfterRegen(get, before, preservation, first);
+    return Promise.all([pins, identity, veil]).then(([pinned]) => pinned);
+  };
+  // H1 (LIFT 3): THE HIDE GOES FIRST. Where the save holds share overrides and there is a cloud, the closed set is written to the
+  // row and awaited before anything lands; refused, nothing lands and the fold answers `{ refused: true }`. Else no read, no wait.
+  const held = heldShareOverrides(get);
+  if (!held || !savesService.isConfigured) return land(null);
+  return (async () => {
+    const [{ closeShareFirst }, { carryVeilAcrossRegeneration }] = await Promise.all([import('./shareVeilFirst.js'), import('../domain/display/veilRegeneration.js')]);
+    const first = await closeShareFirst(held.saveId, held.overrides,
+      (o) => carryVeilAcrossRegeneration(o, before, { ...before, ...parts }, /** @type {any} */ (preservation)));
+    // the town may have moved while the row was written (another town opened, an edit, a canonization): the regeneration is refused
+    const now = get();
+    if (!first.ok || now.settlement !== before || now.activeSaveId !== held.saveId || now.phase === 'canon') return { refused: true };
+    return land(first);
+  })();
+}
+
+/** The active save's share overrides, or null where it holds none. @param {() => any} get */
+function heldShareOverrides(get) {
+  const saveId = get().activeSaveId;
+  if (!saveId) return null;
+  const entry = (get().savedSettlements || []).find((/** @type {any} */ e) => String(e.id) === String(saveId));
+  const overrides = entry?.gallery_member_overrides;
+  return overrides && typeof overrides === 'object' ? { saveId, overrides } : null;
 }
 
 /**
@@ -626,29 +652,26 @@ export function foldRegeneratedRoster(get, set, parts, preservation) {
  *
  * THE WRITE, MEASURED: `persistSaveUpdate` cannot carry this column (its row write, `saves.js :: supabaseUpdate`, and the
  * outbox's column set name no `gallery_member_overrides`), so the roster and the overrides do not ride one row write. They are
- * written as the rename's carry writes them (`settlementRenameHelpers.js :: carryShareVeil`): the store's row at once, then the
+ * written as the rename's carry writes them (`shareVeilFirst.js :: writeCarried`): the store's row at once, then the
  * owner's row in the cloud through the share's own writer; a refusal is reported in the console and the store keeps the carried
- * overrides. A dynamic import, as the identity step's: the leaf pulls the veil, which is no first-paint byte.
+ * overrides. H1: with a cloud the closed set went first (`first`, handed by the fold). A dynamic import, as the identity step's: the leaf pulls the veil, which is no first-paint byte.
  *
  * Dormant by construction: no active save, no overrides, or nothing to carry, and neither the draft nor the network is touched.
  * @param {() => any} get
  * @param {unknown} before the settlement before the roster landed
  * @param {{ preserved?: Array<{id?: string, fromId?: string}> }|null|undefined} preservation
+ * @param {{ closed: unknown, carried: unknown } | null} [first]
  * @returns {Promise<boolean>} true when the overrides moved
  */
-export async function carryShareVeilAfterRegen(get, before, preservation) {
-  const saveId = get().activeSaveId;
-  if (!saveId) return false;
-  const entry = (get().savedSettlements || []).find((/** @type {any} */ e) => String(e.id) === String(saveId));
-  const overrides = entry?.gallery_member_overrides;
-  if (!overrides || typeof overrides !== 'object') return false;
+export async function carryShareVeilAfterRegen(get, before, preservation, first = null) {
+  const held = heldShareOverrides(get);
+  if (!held) return false;
+  const { saveId, overrides } = held;
   const { carryVeilAcrossRegeneration } = await import('../domain/display/veilRegeneration.js');
-  const next = carryVeilAcrossRegeneration(overrides, before, get().settlement, /** @type {any} */ (preservation));
+  const next = first ? first.carried : carryVeilAcrossRegeneration(overrides, before, get().settlement, /** @type {any} */ (preservation));
   if (next === overrides) return false;
-  get().updateSavedSettlement?.(saveId, { gallery_member_overrides: next });
-  import('../lib/gallery.js')
-    .then(({ updateGalleryMetadata }) => updateGalleryMetadata(saveId, { memberOverrides: next }))
-    .catch((e) => { if (!/not configured/i.test(String(e?.message || ''))) console.warn('[regenerate] the share\'s carried hides were not written to the cloud:', e?.message || e); });
+  const { writeCarried } = await import('./shareVeilFirst.js');
+  writeCarried(get, saveId, first ? first.closed : overrides, next, { cloud: savesService.isConfigured, tag: 'regenerate' });
   return true;
 }
 

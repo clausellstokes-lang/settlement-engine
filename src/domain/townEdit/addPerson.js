@@ -68,6 +68,7 @@ import { factsOf } from '../facts/factsOf.js';
 import { deriveTradeCommodity } from '../../generators/tradeCommodity.js';
 import { resolveGenerationWorldLaw } from '../../generators/generationContext.js';
 import { drawCardHooks, onStream } from '../../generators/people/representatives.js';
+import { nameTakenInTown, townNamesOf } from '../../generators/people/nameMaker.js';
 import { hookPoolFor, POOL_BY_TITLE, poolFor, settleTitleLines } from '../../generators/people/poolMap.js';
 import { RANKS } from '../../generators/people/castPowers.js';
 import { assignHandlers, criminalHousesOf, dealAllegiances } from '../people/allegiance.js';
@@ -112,11 +113,12 @@ export function addablePersonRoles() {
  * @param {Rec[]} people
  */
 export function heldLinesOf(people) {
-  const reg = { titles: new Set(), themes: new Set(), tells: new Set(), speech: new Set(), goals: new Set(), secrets: new Set() };
+  const reg = { titles: new Set(), themes: new Set(), tells: new Set(), speech: new Set(), features: new Set(), goals: new Set(), secrets: new Set() };
   for (const p of people) {
     const personality = rec(p.personality);
     if (text(personality.tell)) reg.tells.add(text(personality.tell));
     if (text(personality.speech)) reg.speech.add(text(personality.speech));
+    if (text(rec(p.physical).feature)) reg.features.add(text(rec(p.physical).feature));
     const secret = text(rec(p.secret).what);
     if (secret) reg.secrets.add(secret);
     const goal = rec(p.goal);
@@ -197,12 +199,15 @@ export function addDrawnPerson(settlement, change) {
   // A2 (the chair, 21:02 UTC): the town's people's "How they deal" lines held, as the forge's reroll holds the kept
   // people's (regenerationPreservation.js :: keptDealingOf), so a titled face's line is none another person holds
   const dealingHeld = new Set(people.map((p) => heldCardLine(text(rec(p.presentation).behaviour))).filter(Boolean)); // the held form (personMention.js), as a drawn line reads
+  // THE TOWN'S ONE RULE OF A TAKEN NAME (nameMaker.js :: nameTakenInTown): the whole name, or a one-word name beside the same
+  // given name; the town's names are handed to the maker at the birth, as the forge hands them, and read again at the clash
+  const town = townNamesOf(people);
   /** @returns {Rec} */
   const birth = (/** @type {number} */ attempt) => {
     const registry = heldLinesOf(people);
     const titleTown = { facts: birthFactsOf({ institutions, config, tier }, worldLaw), boundaries: resolveGenerationContentProfile(config).boundaries, held: registry.secrets };
     const card = rec(onStream(stream.fork(`face-${attempt}`), () => generateSingleNPC(
-      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, registry, worldLaw, { hook: false, title: role, heldDealing: new Set(dealingHeld) },
+      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, registry, worldLaw, { hook: false, title: role, heldDealing: new Set(dealingHeld), naming: { takenNames: town.takenNames, takenGivens: town.takenGivens, birth: settlement._seed } }, // the birth the forge hands (the record's seed): the newcomer is named by the town's own block
     )));
     settleTitleLines(card, role, /** @type {Parameters<typeof settleTitleLines>[2]} */ (/** @type {unknown} */ (titleTown)), dealingHeld); // 5c: the settle step holds the town's "How they deal" lines too
     card.id = id;
@@ -247,10 +252,11 @@ export function addDrawnPerson(settlement, change) {
   // which the first draw's hold does not see), or a secret another person holds once the merge has rewritten it, is born
   // again on the next stream; a name still taken after the last try is refused, a line or a secret still held is kept
   // (its pool is spent, as the forge repeats a line only then)
-  const clash = (/** @type {Rec} */ c) => (!typed && names.has(text(c.name))) || dealingHeld.has(heldCardLine(text(rec(c.presentation).behaviour))) || heldSecrets.has(text(rec(c.secret).what));
+  const drawnTaken = (/** @type {Rec} */ c) => names.has(text(c.name)) || nameTakenInTown(text(c.name), town.takenNames, town.takenGivens);
+  const clash = (/** @type {Rec} */ c) => (!typed && drawnTaken(c)) || dealingHeld.has(heldCardLine(text(rec(c.presentation).behaviour))) || heldSecrets.has(text(rec(c.secret).what));
   let card = enrich(birth(0), 0);
   for (let attempt = 1; clash(card) && attempt < NAME_TRIES; attempt += 1) card = enrich(birth(attempt), attempt);
-  if (!typed && names.has(text(card.name))) return { ok: false, code: 'name_taken' };
+  if (!typed && drawnTaken(card)) return { ok: false, code: 'name_taken' };
   if (typed) card.name = typed;
   // choice 14's bound (b) (the chair, 23:58 UTC): a line still held after the last try stands, and is listed
   const repeated = dealingHeld.has(heldCardLine(text(rec(card.presentation).behaviour)));
@@ -389,7 +395,8 @@ function apply(settlement, change) {
   let name = typed;
   if (!name) {
     const carried = new Set(people.map((p) => text(p.name).replace(/\s*\(.*\)$/, '').trim()));
-    const pool = namePoolOf(settlement, {}).filter((n) => !carried.has(n));
+    const town = townNamesOf(people); // the town's one rule of a taken name (nameMaker.js :: nameTakenInTown)
+    const pool = namePoolOf(settlement, {}).filter((n) => !carried.has(n) && !nameTakenInTown(n, town.takenNames, town.takenGivens));
     if (!pool.length) return { ok: false, code: 'name_taken' };
     name = pool[Math.floor(stream.fork('name').random() * pool.length)];
   }

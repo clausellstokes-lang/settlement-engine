@@ -12,9 +12,12 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { hasMarketInstitution } from '../../src/generators/economy/viability.js';
+import { bornNameOf } from '../../src/data/basePowerNames.js';
 
-/** @param {any} s @returns {string[]} */
-const guildPowers = (s) => (s.powerStructure?.factions || []).map((f) => String(f.faction)).filter((n) => /guild/i.test(n));
+/** A power's name as its readers read it (`bornNameOf`: a simpler name born now as the old name it stands for), so a
+ * born "Merchants" or "Artisans" is a guild power here as "Merchant Guilds" or "Craft Guilds" was.
+ * @param {any} s @returns {string[]} */
+const guildPowers = (s) => (s.powerStructure?.factions || []).map((f) => String(bornNameOf(f.faction))).filter((n) => /guild/i.test(n));
 
 /** @type {Record<number, any>} */
 const S = {};

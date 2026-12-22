@@ -241,7 +241,7 @@ export default function App() {
       // A saved settlement's PDF waits for its right in lib/awaitPaidPdf.js, with this page's words (MEND 1 (L2), (O)).
       const awaitPdf = () => import('./lib/awaitPaidPdf.js').then(({ awaitPaidPdf }) => awaitPaidPdf({
         verifySession: (sid) => stripeLib.verifyCheckoutSession(sid), store: useStore, toast: setCheckoutToast, stopped: () => cancelled,
-        words: { waiting: WAITING, notYetConfirmed, unconfirmed: UNCONFIRMED, unlocked: 'Your dossier PDF is unlocked. It stays yours while this settlement is saved.' },
+        words: { waiting: WAITING, notYetConfirmed, unconfirmed: UNCONFIRMED, unlocked: 'Your dossier PDF is unlocked. Download it with “Export dossier”.' },
       })).catch(() => { // the wait's own file did not load: the page says so in its words, and "Check again" can be pressed
         const mark = paidReturn();
         if (cancelled || !mark) return;
@@ -330,6 +330,11 @@ export default function App() {
         } else {
           setCheckoutToast({ text: UNCONFIRMED, persistent: true });
         }
+      } else if (result.status === 'cancelled' && result.product) {
+        // A signed-in buyer turned back: they are on the page they started from (create-checkout names the product on this
+        // address and on no other cancelled one), and it says that nothing was bought.
+        if (!cancelled) setCheckoutToast({ text: 'The purchase was cancelled.', persistent: false });
+        setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 5000);
       } else if (result.status === 'cancelled') {
         // Restore-on-cancel (F21): the buyer bailed out of Stripe. Their in-flight
         // settlement lived only in the stash across the redirect; if the editor is
@@ -346,6 +351,14 @@ export default function App() {
     });
     return () => { cancelled = true; };
   }, [initAuth, setCreditBalance]);
+
+  // A line that belongs to one page leaves with it (the paid PDF's, lib/awaitPaidPdf.js: a settlement's own page, or the page the wait ended on).
+  useEffect(() => {
+    const [on, here] = [checkoutToast?.onPage, window.location.pathname];
+    if (!on || here === on || (on !== '/' && here.startsWith(`${on}/`))) return undefined;
+    const id = setTimeout(() => setCheckoutToast(null), 0);
+    return () => clearTimeout(id);
+  }, [route, checkoutToast]);
 
   // Auto-dismiss the dossier retro-claim confirmation toast after a short read.
   useEffect(() => {

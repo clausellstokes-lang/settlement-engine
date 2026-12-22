@@ -592,7 +592,7 @@ describe('V-9 (10): where the ruling power holds the seat of another named power
   it('C dp-hamlet-64: the Feudal Stewardship (the seat the Manor Household holds) takes the seat\'s state; the steward\'s "We don\'t want the seat." is gone', () => {
     const plan = voicePlanOf(generateBorn('dp-hamlet-64', 'hamlet'), { audience: OWNER_AUDIENCE });
     const ctx = /** @type {any} */ (plan.cards).context;
-    expect([...ctx.seatNames].sort()).toEqual(['Feudal Stewardship', 'Manor Household']);
+    expect([...ctx.seatNames].sort()).toEqual(['Feudal Stewardship', 'Manor']);
     const seats = plan.cards.filter((c) => c.kind === 'power' && ctx.seatNames.has(c.power));
     expect(seats.map((c) => c.state), 'both rows hold the seat\'s one state').toEqual(['seat-secure', 'seat-secure']);
     for (const c of seats) expect(c.pools, c.label).toEqual(['power.seat-secure']);
@@ -837,7 +837,7 @@ describe('V-9 (14): a VACANT seat\'s cards are silent: no pool says no one holds
     const { governingFactionOf } = await import('../../../src/domain/rulingPower.js');
     const born = generateBorn('dp-hamlet-64', 'hamlet');
     expect([.../** @type {any} */ (voicePlanOf(born, { audience: OWNER_AUDIENCE }).cards).context.seatNames].sort(), 'born, a split seat (V-9 (10))')
-      .toEqual(['Feudal Stewardship', 'Manor Household']);
+      .toEqual(['Feudal Stewardship', 'Manor']);
     const s = structuredClone(born);
     const governing = /** @type {any} */ (governingFactionOf(s));
     governing.modifiers = [...(governing.modifiers || []), 'vacant'];

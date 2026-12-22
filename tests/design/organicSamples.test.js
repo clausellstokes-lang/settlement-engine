@@ -56,7 +56,13 @@ const DIR = resolve(process.cwd(), 'docs', 'samples', 'organic-craft');
 // THE SHEET AS ONE (CURES REDS 2, unit 6): the kit's rules left organic.css for organicKit.css, whole and in their order,
 // cut out before the motion grammar; the fixtures inline the sheet as one, so it is read back as one, byte for byte.
 const ORGANIC_CSS = (() => {
-  const app = readFileSync(resolve(process.cwd(), 'src', 'styles', 'organic.css'), 'utf-8');
+  // BOOT 2, STOP 2: the lazily drawn motion rules left organic.css for organicMotion.css, whole and in their order, in three
+  // runs around press and warm-dim; they are set back in their places, so the sheet is read back as it stood, byte for byte.
+  const own = readFileSync(resolve(process.cwd(), 'src', 'styles', 'organic.css'), 'utf-8');
+  const moved = (() => { const m = readFileSync(resolve(process.cwd(), 'src', 'styles', 'organicMotion.css'), 'utf-8'); return m.slice(m.indexOf('/* \u2500\u2500 THE MOTION GRAMMAR')); })();
+  const [p, w, r] = ['/* 5 \u00b7 press', '/* 10 \u00b7 warm-dim', '/* Reduced motion'].map((s) => own.indexOf(s));
+  const [i6, i11] = ['\n/* 6 \u00b7 slip-in', '\n/* 11 \u00b7 draft-settle'].map((s) => moved.indexOf(s));
+  const app = own.slice(0, p) + moved.slice(0, i6) + own.slice(p, w) + moved.slice(i6, i11) + own.slice(w, r) + moved.slice(i11) + own.slice(r);
   const kit = readFileSync(resolve(process.cwd(), 'src', 'styles', 'organicKit.css'), 'utf-8');
   const cut = app.indexOf('/* ── THE MOTION GRAMMAR');
   return app.slice(0, cut) + kit.slice(kit.indexOf('/* ── The surface: role vars')) + app.slice(cut);

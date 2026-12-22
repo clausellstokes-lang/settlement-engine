@@ -34,23 +34,12 @@
 import { useEffect, useState } from 'react';
 import { useFounderRecognition } from '../../hooks/useFounderTileEligible.js';
 import { FOUNDER_SEAT_CAP } from '../../lib/founderSeats.js';
+import { launchControlsShown } from '../../lib/launchGate.js';
 import { viewToPath } from '../../lib/routes.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
-import { sans, serif_, FS, SP, swatch } from '../theme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
-
-const GOLD_500 = swatch['#C9A24C'];
-const GOLD_400 = swatch['#D9B566'];
-const INK_900 = swatch['#1B1408'];
-const INK_800 = swatch['#2C2210'];
-// The faint gold wash shared by the eyebrow badge and the P7 seat meter — named
-// once so the two reuse one value (this const replaces the eyebrow's inline
-// literal, so the file's rgba line count is unchanged).
-const GOLD_WASH = 'rgba(201,162,76,0.18)';
+import { BODY, sans, FS, SP } from '../theme.js';
 
 export default function FounderTile() {
-  const mobile = useIsMobile();
   const recognition = useFounderRecognition();
   const { audience, earnedBy } = recognition;
   const [seatsRemaining, setSeatsRemaining] = useState(null);
@@ -97,76 +86,24 @@ export default function FounderTile() {
   const chairsHeld = typeof seatsRemaining === 'number'
     ? FOUNDER_SEAT_CAP - seatsRemaining
     : null;
-  // P7 — same computation as the PricingPage charter band so the meter reads
-  // identically on both surfaces (the fraction of chairs held).
-  const seatsPct = typeof seatsRemaining === 'number'
-    ? Math.min(100, Math.max(0, ((FOUNDER_SEAT_CAP - seatsRemaining) / FOUNDER_SEAT_CAP) * 100))
-    : null;
-
   function handleClick() {
     Funnel.track(EVENTS.FOUNDER_TILE_CLICKED, { seatsRemaining, audience, earnedBy });
   }
 
   return (
-    <div style={{
-      maxWidth: 380, margin: `${SP.lg}px auto`,
-      background: `linear-gradient(180deg, ${INK_900} 0%, ${INK_800} 100%)`,
-      border: `1.5px solid ${GOLD_500}`,
-      overflow: 'hidden',
-      boxShadow: '0 12px 32px rgba(27,20,8,0.40)',
-      fontFamily: sans,
-    }}>
-      <div style={{
-        padding: `${SP.md}px ${SP.lg}px ${SP.sm}px`,
-        borderBottom: `1px solid rgba(201,162,76,0.20)`,
-        textAlign: 'center',
-      }}>
-        <h2 style={{
-          margin: `${SP.sm}px 0 0`, fontFamily: serif_, fontWeight: 600,
-          fontSize: FS['22'], color: GOLD_500, letterSpacing: '-0.005em',
-        }}>
-          The Founders&rsquo; Hall
-        </h2>
-        {typeof seatsRemaining === 'number' && (
-          <div style={{ marginTop: 6, display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: swatch['#C8B098'], fontStyle: 'italic' }}>
-              {chairsHeld} of {FOUNDER_SEAT_CAP} chairs held.
-            </div>
-            {/* P7 — the accessible live count PLUS a thin filled meter
-                (aria-hidden), matching the PricingPage founder card's two-channel
-                scarcity idiom. Square-cut (flat idiom) — no rounded track. */}
-            <div aria-hidden="true" style={{ height: 4, overflow: 'hidden', background: GOLD_WASH }}>
-              <div style={{ height: '100%', background: GOLD_500, width: `${seatsPct}%` }} />
-            </div>
-          </div>
-        )}
+    // On the paper, under a hairline, as the rest of Account stands: no box and no bar; the count says in words what a bar
+    // drew (sheet 7, row 765).
+    // The hairline is the list's own bottom rule until the purchase controls are drawn between the two.
+    <div style={{ marginTop: SP.lg, ...(launchControlsShown() ? { paddingTop: SP.lg, borderTop: '1px solid var(--oc-ink-hairline)' } : null) }}>
+      <h3 className="acct-section__title" style={{ margin: 0 }}>The Founders&rsquo; Hall</h3>
+      <div style={{ marginTop: SP.sm, fontFamily: sans, fontSize: FS['14'], lineHeight: 1.55, color: BODY }}>
+        {chairsHeld !== null && <div>{chairsHeld} of {FOUNDER_SEAT_CAP} chairs held.</div>}
+        <div>A chair is a place in the credits.</div>
+        <div>{FOUNDER_SEAT_CAP} chairs, given by invitation.</div>
       </div>
-      <div style={{ padding: SP.lg }}>
-        <div style={{
-          padding: SP.md, background: 'rgba(201,162,76,0.06)',
-          border: `1px solid rgba(201,162,76,0.20)`,
-          fontSize: FS.sm, color: swatch['#C8B098'],
-          lineHeight: 1.6, fontFamily: serif_,
-        }}>
-          <div>A chair is a place in the credits.</div>
-          <div style={{ marginTop: SP.xs, color: GOLD_400 }}>
-            {FOUNDER_SEAT_CAP} chairs, given by invitation.
-          </div>
-        </div>
-        <a
-          href={viewToPath('founders')}
-          onClick={handleClick}
-          style={{
-            marginTop: SP.md, display: 'block', textAlign: 'center',
-            padding: '12px 16px', minHeight: 44, boxSizing: 'border-box',
-            background: GOLD_500, color: INK_900,
-            fontFamily: sans, fontSize: FS.md, fontWeight: 700,
-            textDecoration: 'none',
-          }}
-        >
-          Request a chair
-        </a>
-      </div>
+      <p style={{ margin: `${SP.md}px 0 0` }}>
+        <a href={viewToPath('founders')} onClick={handleClick} className="sg-btn sg-btn--plain">Request a chair</a>
+      </p>
     </div>
   );
 }

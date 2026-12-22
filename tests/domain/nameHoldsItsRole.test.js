@@ -22,6 +22,7 @@ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { npcsHeadline } from '../../src/pdf/lib/headlines.js';
 import { describeTraditions } from '../../src/domain/traditions/traditionDescription.js';
 import { descriptionSetOf } from '../../src/domain/traditions/shownTraditions.js';
+import { savedBeforeSteppeV21 } from '../helpers/savedBeforeSteppeV21.js';
 
 const HEAVY = 120_000;
 const V_CONFIG = Object.freeze({ settType: 'city', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
@@ -36,6 +37,9 @@ const TOWNS = Object.freeze({
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const [k, { seed, config }] of Object.entries(TOWNS)) born[k] = generateSettlementPipeline(birthConfig(config), null, { seed, customContent: {} });
+  // AS SAVED BEFORE THE STEPPE-INSPIRED ROW (2026-12-14, NAME FORMS C 5; N-137 point 3 (a)): the row draws no whole name twice in a
+  // town, so the seat holder's bracket no longer stands; the record's source moves, the assertions are unchanged
+  born['V dp-city-21'] = savedBeforeSteppeV21(born['V dp-city-21']);
 }, HEAVY);
 
 /** Every bracketed person of a town: their born name and the role it holds. @param {any} s */

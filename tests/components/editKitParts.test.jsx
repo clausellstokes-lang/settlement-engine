@@ -100,7 +100,7 @@ describe('an eye that fails says so', () => {
     expect(write).toHaveBeenCalledTimes(1);
     const line = container.querySelector('[data-edit-kit-failed]');
     expect(line).not.toBeNull();
-    expect(line.textContent).toBe('Could not hide this. Try again.');
+    expect(line.textContent).toBe('This was not hidden. Try again.');
     expect(line.getAttribute('role')).toBe('status');
     expect(eventCard(container, 'The Long Flood').contains(line)).toBe(true);
     // the eye shows what the row holds: still open

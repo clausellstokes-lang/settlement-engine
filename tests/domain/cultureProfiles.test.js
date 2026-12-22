@@ -29,7 +29,7 @@ const DIMENSIONS = [
 
 describe('canonical culture profiles', () => {
   it('covers all eleven selectable traditions with every promised dimension', () => {
-    expect(CULTURE_PROFILE_KEYS).toHaveLength(11);
+    expect(CULTURE_PROFILE_KEYS).toHaveLength(13); // RE-AIMED (CULTURES WIRE 1): the West- and East-African-inspired profiles added
     for (const key of CULTURE_PROFILE_KEYS) {
       const profile = CULTURE_PROFILES[key];
       expect(profile.key).toBe(key);

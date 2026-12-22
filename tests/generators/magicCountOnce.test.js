@@ -34,7 +34,9 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { defencePartsOf, defenceExactOf } from '../../src/generators/defenseGenerator.js';
+import { defencePartsOf, defenceExactOf, defenceWillHoldOf } from '../../src/generators/defenseGenerator.js';
+import { crimeReadingAt } from '../../src/generators/economy/crimeReading.js';
+import { CRIMINAL_POWER_TUNING as CT, CRIME_READER_FROM_OWN_PART } from '../../src/data/criminalPowerTuning.js';
 
 /**
  * THE HOUSES THAT STAND IN TWO ROLES (measured on the reader's 330 births at the W1 tree,
@@ -81,7 +83,10 @@ const CLASS_SEEDS = [
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 const SMALL = new Set(['thorp', 'hamlet', 'village']);
 const MAGIC_HOUSES = ["wizard's tower", "mages' guild"];
-const RULE_PARTS = new Set(['terrain', 'size', 'danger', 'wallsUnmanned', 'sustainsHeld', 'scaleTop', 'scaleBottom', 'will', 'rounding']);
+// RE-AIMED (CRIME 4, the chair's ruling (A); the owner's words of 07:02 UTC on 2026-12-21: "Rather than subtract make it a
+// multiplier by percentages of what crime power remains."): the crime part is a share of order, a rule acting on the
+// parts as terrain is, so it joins the rule parts; its value is checked against the rule's own below.
+const RULE_PARTS = new Set(['terrain', 'size', 'danger', 'wallsUnmanned', 'sustainsHeld', 'scaleTop', 'scaleBottom', 'will', 'rounding', 'crime']);
 const isRulePart = (/** @type {string} */ id) => RULE_PARTS.has(id) || id.startsWith('full:') || id.startsWith('floor:');
 const lc = (/** @type {any} */ i) => String(i?.name || '').toLowerCase();
 /** @param {any} s */
@@ -191,6 +196,25 @@ describe('count once, on the design\'s own law (ruling W1)', () => {
     }
     expect(held, 'anchored: the corpus holds magic houses beside a magic part').toBeGreaterThan(10);
     expect(bad).toEqual([]);
+  });
+
+  test('the crime part (a rule part) is the rule\'s own value: order before crime cut by the share the reading leaves', () => {
+    let seen = 0;
+    for (const { seed, s } of births) {
+      // STRICTER (CRIME 5, the chair's message on CRIME 4's late push): order before crime is recomputed here from the
+      // parts after every rule (the order points of every part but crime, nought to 100), not read from defence's own
+      // figure, so the check cannot agree with itself.
+      const { parts } = defenceWillHoldOf(s);
+      const orderBefore = Math.min(100, Math.max(0, parts.reduce((a, q) => a + (q.id === 'crime' ? 0 : (q.dims.int || 0)), 0)));
+      const b = crimeReadingAt(s, orderBefore, { part: CRIME_READER_FROM_OWN_PART ? 'own' : 'all' });
+      // RE-AIMED (CRIME 5, step (v), the chair's ruling (B); the owner's words of 06:59 and 07:02 UTC): no crisis factor.
+      const crime = b.crime;
+      const want = -(orderBefore * CT.orderCut * crime) / 100;
+      const part = parts.find((q) => q.id === 'crime');
+      expect(part?.dims.int ?? 0, seed).toBeCloseTo(want, 9);
+      if (part) seen += 1;
+    }
+    expect(seen, 'anchored: the births hold a crime part').toBeGreaterThan(10);
   });
 
   test('THE LAW, the drop arm: no house feeds one score through two parts, but a named two-job house', () => {

@@ -56,6 +56,8 @@ import useIsMobile from '../hooks/useIsMobile.js';
 import { formatDate } from './gallery/galleryUtils.js'; // the Gallery's day form, for the bar's "Last updated" (FIXES 6, (BB))
 // EDIT MODE ON THE MAKER'S OWN PAGE (EDIT KIT 1, unit K1): its one state, provided here and on no other page.
 import { EditKitContext } from './editKit/EditKitContext.jsx';
+import { HookNamesContext } from './dossier/HookNamesContext.jsx';
+import { hookNamesOf } from '../domain/dossier/hookNames.js';
 import { useEditKitState, editKitOwnerOf, sharingWayOf, secretsSwitchOf } from './editKit/editKitState.js';
 
 // §67.2: the copy that stood here carried the canonical VALUES but was missing
@@ -269,6 +271,8 @@ export default function SettlementDetail({
     edits: liveSaveEntry?.dossier_edits, record: currentSettlement, updateSavedSettlement });
   // the paid full editor and Edit mode never stand together: while the full editor is open, Edit mode's marks are off
   const editKit = React.useMemo(() => ((editMode || phone) && editKitState.editing ? { ...editKitState, editing: false } : editKitState), [editMode, phone, editKitState]);
+  // THE HOOK THAT NAMES SOMEONE OF THE TOWN (the owner, 2026-12-21; HOOKS 2): drawn here, on the maker's own page alone, from the maker's own record; never stored, never served
+  const hookNames = React.useMemo(() => hookNamesOf(currentSettlement), [currentSettlement]);
   const network = currentSettlement?.neighbourNetwork || [];
   const chronicleEntries = liveSaveEntry?.aiData?.chronicle;
 
@@ -463,7 +467,7 @@ export default function SettlementDetail({
 
     // "PREVIEW AS READER" (EDIT PAGE 6, (V1), (V2)): the reader's page of the server's answer alone; the maker's page is not drawn
     if (previewPage.preview) return <ReaderPreview way={previewPage.preview.way} dossier={previewPage.preview.dossier} onExit={previewPage.exit} />;
-    return<EditKitContext.Provider value={editKit}><div data-testid="settlement-detail" data-edit-kit={editKit.editing ? 'on' : undefined}>
+    return<EditKitContext.Provider value={editKit}><HookNamesContext.Provider value={hookNames}><div data-testid="settlement-detail" data-edit-kit={editKit.editing ? 'on' : undefined}>
       {/* Local keyframe so the export-button spinner animates even when
           OutputContainer (which also defines @keyframes spin) isn't mounted. */}
       <style>{'@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'}</style>
@@ -541,5 +545,5 @@ export default function SettlementDetail({
         onCancel={() => setConfirmRevertRaw(false)}
       />
 
-    </div></EditKitContext.Provider>;
+    </div></HookNamesContext.Provider></EditKitContext.Provider>;
 }

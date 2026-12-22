@@ -27,7 +27,7 @@ import '../../styles/editKit.css';
  *   quill says it in the middle of a sentence ("Edit the settlement"); a name is said as `label`
  */
 /** The house's Button with its own box unset, so the kit's sheet alone draws a mark (as Devices.jsx draws its verbs). */
-const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
+export const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
   minHeight: undefined, padding: undefined, border: undefined, '--sf-btn-bg': undefined,
   color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
   transition: undefined, whiteSpace: undefined });
@@ -36,7 +36,7 @@ const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, ju
 export const HELD_BACK = 'Hidden from readers to start with';
 
 /** The line an eye's failed write leaves by its part (drafted, FOR THE OWNER). */
-export const EYE_FAILED = Object.freeze({ hide: 'Could not hide this. Try again.', show: 'Could not show this. Try again.' });
+export const EYE_FAILED = Object.freeze({ hide: 'This was not hidden. Try again.', show: 'This was not shown. Try again.' });
 
 export default function PartMarks({ address, label, eye = false, quill: asksQuill = false, spoken = null }) {
   const kit = useEditKit();

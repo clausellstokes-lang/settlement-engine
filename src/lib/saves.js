@@ -286,12 +286,42 @@ async function publicProseForRow(entry) {
   if (!isRecord(settlement) && !isRecord(aiSettlement)) return null;
   try {
     const { composePublicProse } = await loadPublicProseCompose();
+    // L1c: overrides handed to the save (the next ones, before the row is written) are read in place of the row's
+    const handed = !!entry && Object.hasOwn(entry, 'memberOverrides');
+    const row = await rowHidesOf(entry?.id, !handed);
+    // R5: while the row is shared as a private link, or on the save before the press to it, no rumour is stamped
+    const privateLink = entry?.privateLink === true || row.privateLink;
+    const memberOverrides = privateLink ? null : (handed ? entry.memberOverrides : row.overrides);
     return {
-      data: isRecord(settlement) ? composePublicProse(settlement) : null,
-      ai: isRecord(aiSettlement) ? composePublicProse(aiSettlement) : null,
+      data: isRecord(settlement) ? composePublicProse(settlement, { memberOverrides }) : null,
+      ai: isRecord(aiSettlement) ? composePublicProse(aiSettlement, { memberOverrides }) : null,
     };
   } catch {
     return { data: null, ai: null };
+  }
+}
+
+/**
+ * THE LIFT (N-145): the share's stored overrides of the row being written, read before its stamp is composed, so the
+ * stamp carries the rumours the share lifts; and (R5) whether the row is shared as a private link (the way `shareWay.js`
+ * reads it), where no rumour is stamped. A new row, a row not found or a failed read gives none: no rumour is lifted.
+ * L1c: where the save is handed its overrides, the row's are not read (`withOverrides` false), its way alone.
+ * @param {unknown} id @param {boolean} [withOverrides] @returns {Promise<{ overrides: Record<string, unknown>|null, privateLink: boolean }>}
+ */
+async function rowHidesOf(id, withOverrides = true) {
+  // READER 2 on R5, the chair's ruling: FAIL CLOSED, an unread or missing way reads as a private link (no rumour stamped)
+  const none = { overrides: null, privateLink: true };
+  if (id == null || id === '' || !isConfigured || !supabase) return none;
+  try {
+    const { data, error } = await supabase.from('settlements').select(`${withOverrides ? 'gallery_member_overrides, ' : ''}is_public, public_slug, unlisted_slug`).eq('id', String(id)).limit(1);
+    const r = /** @type {any} */ (error ? null : data?.[0]);
+    if (!r) return none;
+    return {
+      overrides: withOverrides && isRecord(r.gallery_member_overrides) ? r.gallery_member_overrides : null,
+      privateLink: !(r.is_public === true && r.public_slug) && !!r.unlisted_slug,
+    };
+  } catch {
+    return none;
   }
 }
 
@@ -817,7 +847,7 @@ async function supabaseUpdate(
     expectedOwnerId,
     isSessionCurrent,
   );
-  const publicProse = await publicProseForRow(partial);
+  const publicProse = await publicProseForRow({ ...partial, id });
   const updates = {};
   if (partial.name       !== undefined) updates.name = partial.name;
   if (partial.tier       !== undefined) updates.tier = partial.tier;
@@ -1283,3 +1313,17 @@ export const saves = {
   getAdmissionDiagnostics: () => lastSaveAdmissionDiagnostics,
   isConfigured,
 };
+
+/**
+ * L1e (READER 3): the share's overrides as the row holds them now, read by the maker just before a page writes its own, so the
+ * write keeps the hides that page did not open (domain/display/rumorLift.js :: keepRowHides). A refused read refuses the write
+ * (it throws: fail closed); no row seen, or no cloud, gives undefined: nothing to keep (the write then reaches no row either).
+ * @param {string} id @returns {Promise<unknown>}
+ */
+export async function readRowOverrides(id) {
+  if (!isConfigured || !supabase) return undefined;
+  const { data, error } = await supabase.from('settlements').select('gallery_member_overrides').eq('id', String(id)).limit(1);
+  if (error) throw error;
+  if (!Array.isArray(data) || !data[0]) return undefined;
+  return data[0].gallery_member_overrides ?? null;
+}

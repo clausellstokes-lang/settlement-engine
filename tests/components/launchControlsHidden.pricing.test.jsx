@@ -90,15 +90,23 @@ describe('Pricing, with the switch off', () => {
     expect(document.querySelector('[data-skin="launch"]')).toBeNull();
   });
 
-  test('row 12: the packs table keeps each pack and its per-credit price, with no buy cell and no buy head', () => {
+  // Sheet 7, row 748: a code is used at a checkout alone, and there is none yet; the question on a referral stays.
+  test('the field for a code is not drawn before purchases open', () => {
+    render(<PricingPage onNavigate={() => {}} />);
+    expect(document.querySelector('.pr-riders'), 'the riders are drawn').toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Add a code' })).toBeNull();
+    expect(screen.queryByLabelText('Redeem code')).toBeNull();
+  });
+
+  test('row 12: the packs table keeps each pack, its price and its per-credit price, with no buy cell and no buy head', () => {
     const { container } = render(<PricingPage onNavigate={() => {}} />);
     const table = container.querySelector('table.pr-packs');
     expect(table).toBeTruthy();
     const packs = Object.values(getActivePacks());
     expect(table.querySelectorAll('tbody tr').length).toBe(packs.length);
     expect(table.querySelectorAll('td.pr-buy').length).toBe(0);
-    expect(table.querySelectorAll('thead th').length).toBe(2);
-    for (const row of table.querySelectorAll('tbody tr')) expect(row.children.length).toBe(2);
+    expect(table.querySelectorAll('thead th').length).toBe(3);
+    for (const row of table.querySelectorAll('tbody tr')) expect(row.children.length).toBe(3); // RE-AIMED (sheet 7, row 730): the price's own column
     expect(screen.queryByRole('button', { name: /^Buy /i })).toBeNull();
   });
 

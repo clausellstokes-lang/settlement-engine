@@ -11,6 +11,8 @@
  *       "Military/Guard" and a link to the host's: its copy's link follows, as its record's does; its copy's prose stays,
  *       every form; every leaf of its copy equals its record's;
  *   (b) the plain-name class ("Merchant Guilds", which the neighbour also holds): the same.
+ * A birth now writes the simpler name "Military", never the label "Military/Guard" (the chair's ruling of 2026-12-21, O
+ * labels): (a)'s two towns are C dp-town-14 and C dp-town-15 read as stored before the simpler names (`asStoredBefore`).
  */
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { create } from 'zustand';
@@ -22,6 +24,9 @@ import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 import { createAiSlice } from '../../src/store/aiSlice.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { BASE_POWER_RENAMES } from '../../src/data/basePowerNames.js';
+import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
+import { resolveFactionLabelsAtClose } from '../../src/generators/power/factionLabelClose.js';
 
 const HEAVY = 300_000;
 /** @param {unknown} v @returns {any} */ const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -39,15 +44,39 @@ const leaves = (v, p = '', out = []) => {
   return out;
 };
 
+/**
+ * A town as one stored before the simpler names (the chair's ruling of 2026-12-21, O labels): born now, then each simpler
+ * base name written back as the old name the birth wrote for it (BASE_POWER_RENAMES read in reverse; "Nobility" by the
+ * town's size; "Military" as the declared label "Military/Guard") through the converged rename cascade
+ * (`applyFactionRenameToSettlement`), so every copy of the name and its sentence form reads as the birth wrote it ("the
+ * Guard"), and the birth's close run as it ran (`resolveFactionLabelsAtClose`: the label kept where a guard stands, its
+ * twin "Military Party" where none does).
+ * @param {any} rec @returns {any}
+ */
+const asStoredBefore = (rec) => {
+  const back = Object.fromEntries(Object.entries(BASE_POWER_RENAMES)
+    .filter(([old]) => old !== 'Military Party' && old !== (rec.tier === 'metropolis' ? 'Noble Families' : 'Noble Houses'))
+    .map(([old, now]) => [now, old]));
+  const stored = clone(rec);
+  for (const now of (stored.powerStructure?.factions || []).map((/** @type {any} */ f) => String(f.faction))) {
+    if (Object.hasOwn(back, now)) applyFactionRenameToSettlement(stored, now, back[now]);
+  }
+  resolveFactionLabelsAtClose(stored);
+  return stored;
+};
+
 /** @type {any} */ let host; /** @type {any} */ let neighbour;
+/** the two towns as stored before the simpler names @type {any} */ let storedHost; /** @type {any} */ let storedNeighbour;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   host = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-14', customContent: {} });
   neighbour = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-15', customContent: {} });
+  storedHost = asStoredBefore(host);
+  storedNeighbour = asStoredBefore(neighbour);
 }, HEAVY);
 
-/** the host active, the neighbour narrated (its copy: its record with a sentence about its OWN power P), linked to the host's P @param {string} P @param {string} said */
-function twoSaves(P, said) {
+/** the host active, the neighbour narrated (its copy: its record with a sentence about its OWN power P), linked to the host's P @param {string} P @param {string} said @param {any} host @param {any} neighbour */
+function twoSaves(P, said, host, neighbour) {
   const n = clone(neighbour);
   n.interSettlementRelationships = [...(n.interSettlementRelationships || []), { partnerSettlement: host.name, factionName: P, partnerFactionName: P, type: 'trade', description: 'a planted link' }];
   const own = `${said} keeps the north gate of ${n.name}; folk say the ${said.replace(/^The /, '')} answers to no one here. Trade with ${host.name} runs through its ${P}.`;
@@ -63,12 +92,13 @@ function twoSaves(P, said) {
 }
 
 describe('a neighbour\'s AI copy takes only its keyed link', () => {
-  for (const [label, P, said, B] of [['(a)', 'Military/Guard', 'The Guard', 'Iron Watch'], ['(b)', 'Merchant Guilds', 'Merchant Guilds', 'Salt Guilds']]) {
+  for (const [label, P, said, B, stored] of /** @type {Array<[string, string, string, string, boolean]>} */ ([['(a)', 'Military/Guard', 'The Guard', 'Iron Watch', true], ['(b)', 'Merchants', 'Merchants', 'Salt Guilds', false]])) {
     it(`${label} C dp-town-14 renames "${P}" "${B}": C dp-town-15's copy keeps its own words; its link follows`, async () => {
-      const fi = host.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === P);
+      const [h, n] = stored ? [storedHost, storedNeighbour] : [host, neighbour];
+      const fi = h.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === P);
       expect(fi, `the host holds ${P}`).toBeGreaterThanOrEqual(0);
-      expect(neighbour.powerStructure.factions.map((/** @type {any} */ f) => f.faction), `the neighbour holds its own ${P}`).toContain(P);
-      const { st, aiData } = twoSaves(P, said);
+      expect(n.powerStructure.factions.map((/** @type {any} */ f) => f.faction), `the neighbour holds its own ${P}`).toContain(P);
+      const { st, aiData } = twoSaves(P, said, h, n);
       const r = await st.getState().renameFaction(fi, B); await settle();
       expect(r.modifiedSaveIds).toEqual(['N']);
       const saved = st.getState().savedSettlements.find((/** @type {any} */ s) => s.id === 'N');
