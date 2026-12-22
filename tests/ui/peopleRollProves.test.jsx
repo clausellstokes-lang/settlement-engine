@@ -715,7 +715,7 @@ describe('(h) A LINK TO A PERSON LANDS ON THAT PERSON\'S CARD: its address held 
 const LIVE_TOOLS = '[data-testid="dossier-unaffiliates"]';
 const offForm = (c) => {
   const links = [...c.querySelectorAll('button[data-entity-type], button[aria-haspopup="dialog"]')].filter((b) => !b.closest(LIVE_TOOLS));
-  return { links: links.length, off: links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_hairline/.test(b.style.textDecorationColor || '')).map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
+  return { links: links.length, off: links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_ink-secondary/.test(b.style.textDecorationColor || '')).map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
 };
 describe('(i) THE LINK\'S FORM: every link the roll draws reads the look\'s link form', () => {
   const now = {};
