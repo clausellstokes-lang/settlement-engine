@@ -6,7 +6,7 @@
  * (its one read is `HISTORICAL_EVENTS_DATA`), called once from that function's return. Draw-free: no stream
  * moves, and every birth is byte-identical (the K1 dark control).
  */
-import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
+import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js'; import { SMALL_PLACE_CRIME_WAVE } from '../../data/historyDescVariants.js';
 
 // ─── URBAN-FIX D-1: a tension's words follow what the timeline holds of its own event ────────
 // (the chair's urban ruling D, 2026-11-09; URBAN-AUDIT §4). The tension and the timeline are drawn
@@ -36,5 +36,5 @@ export function tensionByMemory(tmpl, timeline) {
   // for this town (the scarcity's lead and its top issue, the record's own evidence in the present) is kept
   const { description, ...rest } = words;
   const ownWords = HISTORICAL_EVENTS_DATA.find((e) => e.type === tension.type)?.description;
-  return { ...tension, ...rest, ...(description && tension.description === ownWords ? { description } : {}) };
+  return { ...tension, ...rest, ...(description && (tension.description === ownWords || tension.description === SMALL_PLACE_CRIME_WAVE) ? { description } : {}) };
 }

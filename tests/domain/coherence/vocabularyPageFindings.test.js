@@ -94,7 +94,7 @@ describe('F1 — the generated vocabulary', () => {
     // incomeLineSiblings.js :: ALCHEMIST_SUPPLEMENTS_LINE ("… The local alchemist supplements conventional trade.").
     ALCHEMIST_SUPPLEMENTS_LINE,
     'Funeral rites and burial. The priest manages the graveyard.',
-    'The military command has taken charge of the streets, and more harshly as the food runs down.',
+    'The military command has taken charge of the streets, and its rule grows harsher as the food runs down.',
     'Carts bring the town what its workshops need, and carry the goods away again.',
     'Iron ore deposits feed the forges here.',
   ];

@@ -17,7 +17,7 @@ import { pick, random01, randInt } from './helpers.js';
 import { random as _rng, getActiveRng } from '../kernel/rngContext.js';
 
 import { genArrivalDetail } from './narrativeGenerator.js';
-import { AGE_BY_TIER, HISTORICAL_EVENTS_DATA, EVENT_TYPE_NAMES, historyDescription, historyDescVariantsOf, tensionWording, HISTORY_QUARTER_WORDS, HISTORY_DESC_SIBLINGS, tensionHeldByTimeline, placedTensionTokens, legitimacyHeldTensions, livelihoodLead, sizedResourceEvent } from '../data/historyData.js';
+import { AGE_BY_TIER, HISTORICAL_EVENTS_DATA, EVENT_TYPE_NAMES, historyDescription, historyDescVariantsOf, tensionWording, HISTORY_QUARTER_WORDS, HISTORY_DESC_SIBLINGS, tensionHeldByTimeline, placedTensionTokens, legitimacyHeldTensions, livelihoodLead, sizedResourceEvent } from '../data/historyData.js'; import { SMALL_PLACE_CRIME_WAVE } from '../data/historyDescVariants.js';
 import { resolveGenerationWorldLaw } from './generationContext.js'; import { defenseFactsOf } from '../domain/defense/defenseFacts.js'; import { crimeSignalOf } from '../domain/crimeSignal.js'; // R6 (and F4 unit 3b): one line, so no cited line moves
 import {
   STRESS_TO_TENSION,
@@ -222,7 +222,7 @@ export const generateEventNarrative = (eventTemplate, yearsAgo, extraTokens = {}
     '{dragon_color}': pick(['red', 'black', 'green', 'white', 'blue']),
     '{authority}': pick(['the king', 'the regional duke', 'the merchant council', 'the emperor']),
     '{method}': pick(['negotiation', 'revolt', 'economic pressure', 'legal manoeuvring']),
-    '{former_ruler}': pick(['the duke', 'the baron', 'the empire', 'the neighboring kingdom']),
+    '{former_ruler}': pick(['the duke', 'the baron', 'the empire', 'the neighbouring kingdom']),
     '{family_name}': pick(['Blackwood', 'Redmont', 'Silverstone', 'Goldcrest']),
     '{new_family}': pick(['Ironheart', 'Stormwind', 'Brightblade', 'Shadowmere']),
     '{faction}': pick(['the common people', 'the merchant guilds', 'the military', 'the clergy']),
@@ -496,9 +496,9 @@ const buildHistoricalEvent = (
       if (tmpl) {
         selected.push({
           ...tmpl,
-          description: tmpl.description
-            .replace('overwhelms authorities', 'circulates openly')
-            .replace('vigilantes are forming', 'and there is no authority to stop it'),
+          // a small place has no watch or court to be overwhelmed: its own words (data/historyDescVariants.js),
+          // known to the live quarrel's reader too (history/tensionByMemory.js)
+          description: SMALL_PLACE_CRIME_WAVE,
         });
         usedTypes.add('crime_wave');
       }
@@ -778,7 +778,7 @@ const generateRelationshipEvent = (age, tier, config, context, worldLaw, hookFac
         'Fortified extraction sites established during the dispute',
       ],
       plotHooks: [
-        'Old deed to the iron rights has resurfaced in an estate sale',
+        "An old deed to the iron rights has turned up among a dead owner's papers",
         'A rival family claims their ancestor was cheated out of the original mining contract',
       ],
       severity: ['minor', 'major'],

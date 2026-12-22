@@ -177,14 +177,19 @@ describe('no-magic worlds suppress the magical_controversy tension (finding #12)
 // ── 3. crime_wave reword strings match the template (finding #11) ─────────────
 
 import { HISTORICAL_EVENTS_DATA } from '../../src/data/historyData.js';
+import { SMALL_PLACE_CRIME_WAVE } from '../../src/data/historyDescVariants.js';
+import { tensionByMemory } from '../../src/generators/history/tensionByMemory.js';
 
 describe('crime_wave small-settlement reword search strings match the template (finding #11)', () => {
   test('the crime_wave template still contains the exact phrases the reword targets', () => {
     const tmpl = HISTORICAL_EVENTS_DATA.find((e) => e.type === 'crime_wave');
     expect(tmpl, 'crime_wave template missing from HISTORICAL_EVENTS_DATA').toBeTruthy();
-    // historyGenerator rewords these two phrases for authority-less hamlets; if
-    // the template drifts, the .replace() silently becomes a no-op again.
+    // historyGenerator gives a small place its own words instead of these two phrases, which presume a watch
+    // and a court; they stand whole in one line, so a drift of the template can no longer leave them unread.
     expect(tmpl.description).toContain('overwhelmed the authorities');
     expect(tmpl.description).toContain('vigilantes began to form');
+    expect(SMALL_PLACE_CRIME_WAVE).toBe('A surge in criminal activity went on openly, and there was no one with the standing to stop it');
+    const small = tensionByMemory({ ...tmpl, description: SMALL_PLACE_CRIME_WAVE }, []);
+    expect(small.description, 'with no such event on the timeline a small place tells the live quarrel too').toBe(tmpl.byMemory.unanchored.description);
   });
 });

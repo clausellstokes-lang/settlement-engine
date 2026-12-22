@@ -86,7 +86,7 @@ export const GUARD_LAW_SIBLINGS = Object.freeze({
  * (the branch prints the clause for a charter hall alone); "holds out" says the siege without naming it (the presumed-things door reads "siege" as a thing, and a table read at print cannot declare it).
  */
 export const SIEGE_ORDER_FRAME = Object.freeze({
-  frame: /\b(The garrison|Those holding the place|The military command) (?:keeps? order|has taken charge of the streets), and more harshly as the food runs down/,
+  frame: /\b(The garrison|Those holding the place|The military command) (?:keeps? order|has taken charge of the streets), and (?:more harshly|its rule grows harsher) as the food runs down/,
   needs: Object.freeze([LAW_ANSWERS_ATOM]),
   /** @param {string} subject the writer's own subject @returns {string} */
   // the chair's read of 4275a997d (2026-11-17): the clause prints for a charter hall alone, so the twin presumes only the siege

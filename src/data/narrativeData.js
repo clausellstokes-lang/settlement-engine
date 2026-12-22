@@ -139,7 +139,7 @@ export const TERRAIN_NARRATIVE_HOOKS = {
     "grew at the intersection of two major trade routes",
     "was established as a market town where merchants could meet",
     "began as a customs post where trade roads crossed",
-    "developed from a rest stop for traveling caravans",
+    "developed from a rest stop for travelling caravans",
     "was founded when a powerful merchant family built a counting house at the junction",
     "grew from a seasonal fair that became year-round as traders chose to winter here",
   ],
@@ -161,7 +161,7 @@ export const TERRAIN_NARRATIVE_HOOKS = {
   ],
   road: [
     "grew along a major overland trade route",
-    "was established as a waystation for travelers",
+    "was established as a waystation for travellers",
     "developed at a defensible position on the road",
     "began as a toll collection point that became a permanent post",
     "was founded by a disbanded military unit that liked the ground and stayed",
@@ -192,7 +192,7 @@ export const TERRAIN_NARRATIVE_HOOKS = {
     "grew when a travelling herbalist found what they were looking for and refused to leave",
   ],
   plains: [
-    "grew as an agricultural market center",
+    "grew as an agricultural market centre",
     "was founded on rich farmland granted to a favoured noble",
     "developed where herders gathered seasonally until the gathering became permanent",
     "began as a grain storage depot for a larger city that no longer exists",

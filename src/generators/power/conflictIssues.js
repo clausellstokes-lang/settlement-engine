@@ -78,7 +78,7 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
       'A boat has lain at the quay since the water closed, and two collectors both demand the duty on its cargo.'),
     'The tax books for last season are missing, and each side says the other took them.',
   ] },
-  { issue: 'Military conscription of guild apprentices', stakes: 'Labor control', flag: null, cast: [['military', 'governing']], touches: ['economy'], touchesFirst: /\bcraft/i, needs: ['guild'], hooks: [
+  { issue: 'Military conscription of guild apprentices', stakes: 'Labour control', flag: null, cast: [['military', 'governing']], touches: ['economy'], touchesFirst: /\bcraft/i, needs: ['guild'], hooks: [
     'An apprentice named on the list has gone into hiding, and his master is being questioned.',
     'A master craftsman will pay well to have his best apprentice struck from the list.',
     'The list was drawn up overnight, and some of the names on it belong to boys who are not apprentices at all.',
