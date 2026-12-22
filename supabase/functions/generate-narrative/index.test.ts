@@ -266,6 +266,30 @@ scopedEnv.test('a thesis FAILURE refunds via the captured spend_id and does NOT 
   assertEquals((refunds[0].args as { spend_ledger_row: string }).spend_ledger_row, SPEND_ID);
 });
 
+scopedEnv.test("the total said at the start counts the parts THIS settlement asks for, never the ones with nothing to refine", async () => {
+  // No provider key here, so the run ends at its thesis; its first line has already said the total. The same two settlements'
+  // parts arrive one by one in refundPolicy.test.ts (three for the bare one, ten for the fuller one).
+  const FULLER = {
+    ...SETTLEMENT,
+    config: { terrainType: 'hills', culture: 'frontier', tradeRouteAccess: 'road' },
+    arrivalScene: 'The road climbs to a palisade.',
+    coherenceNotes: ['The mill is idle and the granary full.'],
+    history: { historicalEvents: [{ name: 'The fire', description: 'The old hall burned.' }] },
+    institutions: [{ name: 'The mill', description: "It grinds the valley's grain." }],
+    npcs: [{ id: 'n1', name: 'Ada', role: 'miller', description: 'She keeps the mill.' }],
+    powerStructure: { conflicts: [{ name: 'The water', description: 'Two farms want one stream.', stakes: 'The stream.' }] },
+  };
+  for (const [settlement, parts] of [[SETTLEMENT, 3], [FULLER, 10]] as const) {
+    const user = makeUserClient({ id: 'counts1', email: 'c@x.com' }, { ok: true, spend_id: 'row_counts', balance: 8, elevated: false });
+    const res = await handleGenerateNarrative(
+      req({ type: 'narrative', settlement }, { Authorization: 'Bearer jwt' }),
+      { userClient: user.userClient, adminClient: makeAdminClient(true).adminClient },
+    );
+    const first = JSON.parse((await drain(res)).trim().split('\n')[0]);
+    assertEquals([first.status, first.totalFields], ['started', parts]);
+  }
+});
+
 scopedEnv.test('a PRE-STREAM throw (insufficient credits) RELEASES the 086 reservation — no global-cap headroom leak', async () => {
   // The reservation is taken (reserve_ai_spend) BEFORE spend_credits. spend fails
   // (insufficient_funds → ok:false) and the handler throws BEFORE the stream opens,
