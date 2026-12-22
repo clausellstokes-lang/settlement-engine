@@ -223,6 +223,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
           result.avatarUrl,
           result.emailNotifications,
           result.modelPreference,
+          result.planUnread,
         );
       }
     } catch (e) {
@@ -262,6 +263,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
         profile?.avatarUrl ?? next.avatarUrl ?? auth.avatarUrl,
         profile?.emailNotifications ?? next.emailNotifications ?? emailNotifications,
         profile?.modelPreference ?? next.modelPreference ?? modelPreference,
+        next.planUnread,
       );
       setProfileSaved(true);
       setTimeout(() => setProfileSaved(false), 1800);

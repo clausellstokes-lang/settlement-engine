@@ -246,6 +246,7 @@ export const createAuthSlice = (set, get) => ({
     avatarUrl: null,      // optional profile avatar URL
     emailNotifications: true,
     modelPreference: DEFAULT_MODEL_PREFERENCE,
+    planUnread: false,    // the account's record did not load: the plan above is the lowest one, not the reader's
     loading: true,        // true while checking initial session
     error: null,          // last auth error message
   },
@@ -274,6 +275,7 @@ export const createAuthSlice = (set, get) => ({
     avatarUrl = null,
     emailNotifications = true,
     modelPreference = DEFAULT_MODEL_PREFERENCE,
+    planUnread = false,
   ) => {
     alignCampaignAuthBoundary(get, user, session);
     alignSavedSettlementsOwner(get, user?.id);
@@ -289,6 +291,7 @@ export const createAuthSlice = (set, get) => ({
         avatarUrl: avatarUrl || null,
         emailNotifications: emailNotifications !== false,
         modelPreference: modelPreference || DEFAULT_MODEL_PREFERENCE,
+        planUnread: Boolean(planUnread),
         loading: false,
         error: null,
       };
@@ -468,6 +471,7 @@ export const createAuthSlice = (set, get) => ({
             avatarUrl: result.avatarUrl || null,
             emailNotifications: result.emailNotifications !== false,
             modelPreference: result.modelPreference || DEFAULT_MODEL_PREFERENCE,
+            planUnread: Boolean(result.planUnread),
             loading: false, error: null,
           };
         });
@@ -500,7 +504,7 @@ export const createAuthSlice = (set, get) => ({
       authUnsubscribe();
       authUnsubscribe = null;
     }
-    authUnsubscribe = authService.onAuthChange((event, user, session, tier, role, displayName, isFounder, avatarUrl, emailNotifications, modelPreference) => {
+    authUnsubscribe = authService.onAuthChange((event, user, session, tier, role, displayName, isFounder, avatarUrl, emailNotifications, modelPreference, planUnread) => {
       if (event === 'SIGNED_OUT') {
         // B3-2 (ENGINE-CURE 9): THE EVICTION'S SIGN-OUT remembers, in memory only and BEFORE the
         // auth is cleared, which save the town on screen is (evictedSaveMemory.js). A repeated
@@ -560,6 +564,7 @@ export const createAuthSlice = (set, get) => ({
             avatarUrl: avatarUrl || null,
             emailNotifications: emailNotifications !== false,
             modelPreference: modelPreference || DEFAULT_MODEL_PREFERENCE,
+            planUnread: Boolean(planUnread),
             loading: false, error: null,
           };
           // A fresh sign-in clears any prior eviction banner (§7.3): re-auth returns
@@ -667,6 +672,7 @@ export const createAuthSlice = (set, get) => ({
             avatarUrl: result.avatarUrl || null,
             emailNotifications: result.emailNotifications !== false,
             modelPreference: result.modelPreference || DEFAULT_MODEL_PREFERENCE,
+            planUnread: Boolean(result.planUnread),
             loading: false, error: null,
           };
         });
@@ -710,6 +716,7 @@ export const createAuthSlice = (set, get) => ({
           avatarUrl: result.avatarUrl || null,
           emailNotifications: result.emailNotifications !== false,
           modelPreference: result.modelPreference || DEFAULT_MODEL_PREFERENCE,
+          planUnread: Boolean(result.planUnread),
           loading: false, error: null,
         };
       });

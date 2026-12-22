@@ -14,9 +14,12 @@ vi.mock('../../src/lib/auth.js', async (importOriginal) => {
 
 import { useStore } from '../../src/store/index.js';
 import AccountNav from '../../src/components/account/AccountNav.jsx';
+import AccountSubscriptionSection from '../../src/components/account/AccountSubscriptionSection.jsx';
+import SaveQuotaMeter from '../../src/components/settlements/SaveQuotaMeter.jsx';
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
+const PLAN = 'Your plan did not load. Reload the page.';
 const PERSON = { user: { id: 'u1', email: 'gm@example.test' }, session: { access_token: 't' }, tier: 'premium', loading: false };
 
 describe('signing out (row 949)', () => {
@@ -35,5 +38,20 @@ describe('signing out (row 949)', () => {
     render(<AccountNav section="profile" setSection={() => {}} onSignOut={() => {}} signOutFailed />);
     expect(screen.getByRole('alert').textContent).toBe('You were not signed out. Try again.');
     expect(screen.getByRole('alert').parentElement?.contains(screen.getByRole('button', { name: 'Sign out' }))).toBe(true);
+  });
+});
+
+describe('the plan that did not load (row 950)', () => {
+  test('Subscription names no plan, no limit, and sells nothing', () => {
+    render(<AccountSubscriptionSection auth={{ ...PERSON, tier: 'free', planUnread: true }} isElevated={false} creditBalance={5} activeSaves={12} inactiveSaves={0} maxSaves={3} />);
+    expect(screen.getByRole('alert').textContent).toBe(PLAN);
+    expect(document.body.textContent).toContain('12');
+    expect(document.body.textContent).not.toMatch(/Wanderer|12 \/ 3|Library full|See Cartographer/); // anchored: the section printed its own line above
+  });
+
+  test('the Library says it beside the count, with no bar and no room', () => {
+    render(<SaveQuotaMeter tier="free" used={12} max={3} planUnread />);
+    expect(screen.getByTestId('quota-label').textContent).toBe(PLAN);
+    expect(screen.queryByTestId('quota-bar')).toBeNull(); // anchored: the label above
   });
 });

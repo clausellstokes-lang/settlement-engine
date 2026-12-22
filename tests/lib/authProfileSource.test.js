@@ -106,3 +106,29 @@ describe('auth profile source of truth', () => {
     expect((await auth.getSession()).role).toBe('user');
   });
 });
+
+// NEW WORDS 13, row 950: a reading that failed was answered with the free plan, to a person who pays.
+describe('an account\'s record that does not load', () => {
+  const PAID = { error: null, data: { tier: 'premium', role: 'user', display_name: 'P', is_founder: false } };
+  const FAILED = { error: { message: 'offline' }, data: null };
+
+  it('with no earlier reading the plan is said to be unread, and nothing is unlocked', async () => {
+    await loadAuthWithProfile(FAILED);
+    expect(await auth.getSession()).toMatchObject({ planUnread: true, tier: 'free', role: 'user', isFounder: false });
+  });
+
+  it('an earlier good reading of this visit goes on standing', async () => {
+    await loadAuthWithProfile(PAID);
+    expect(await auth.getSession()).toMatchObject({ planUnread: false, tier: 'premium' });
+    stubs.single.mockResolvedValue(FAILED);
+    expect(await auth.getSession()).toMatchObject({ planUnread: false, tier: 'premium' });
+  });
+
+  it('another account never reads the earlier one\'s plan', async () => {
+    await loadAuthWithProfile(PAID);
+    await auth.getSession();
+    stubs.single.mockResolvedValue(FAILED);
+    stubs.getSession.mockResolvedValue({ error: null, data: { session: { access_token: 't', user: { id: 'user-2', email: 'b@example.com' } } } });
+    expect(await auth.getSession()).toMatchObject({ planUnread: true, tier: 'free' });
+  });
+});

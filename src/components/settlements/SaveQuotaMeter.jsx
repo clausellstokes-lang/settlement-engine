@@ -24,6 +24,7 @@
 import Button from '../primitives/Button.jsx';
 import { GOLD, GOLD_BG, INK, BODY, GOLD_TXT, FS, sans, swatch } from '../theme.js';
 import { getTierDisplayName } from '../../config/pricing.js';
+import { t } from '../../copy/index.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -41,6 +42,7 @@ export const PREMIUM_PITCH = 'Unlock the simulation: advance time, run campaigns
  *   used: number,
  *   max: number,
  *   onUpgrade?: () => void,
+ *   planUnread?: boolean,   the account's record did not load: the line says so, and names no plan and no room (row 950)
  * }} props
  */
 // THE COUNT IN WORDS (STRICT F 1, rows 14 and 16): what is left, said once, with a form of its own at the limit; the
@@ -53,7 +55,7 @@ export function roomLine(used, max, tier, bold) {
     : [bold('No room'), ` for more saved settlements on ${plan}.`];
 }
 
-export default function SaveQuotaMeter({ tier, used, max, onUpgrade }) {
+export default function SaveQuotaMeter({ tier, used, max, onUpgrade, planUnread = false }) {
   const mobile = useIsMobile();
   const isPremium = tier === 'premium' || max === Infinity;
   const isAnon = tier === 'anon';
@@ -82,7 +84,9 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade }) {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1, minWidth: 200 }}>
-        {isAnon ? (
+        {planUnread ? (
+          <span data-testid="quota-label" role="alert" style={{ color: swatch.danger, fontSize: FS['14'] }}>{t('account.planUnread')}</span>
+        ) : isAnon ? (
           // The anon line used to say only "Sign in to save … keep your
           // settlements across sessions": true, but silent about the two facts
           // that decide whether a visitor bothers — that the account is FREE and
@@ -111,7 +115,7 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade }) {
           also carried in text by the count above the bar ("0 of 3 saves left",
           which the bar's aria-valuetext speaks word for word: T-40), plus a
           hatch/border cue on the fill, so it is never color-alone. */}
-      {!isAnon && !isPremium && (
+      {!planUnread && !isAnon && !isPremium && (
         <div
           data-testid="quota-bar"
           role="progressbar"
@@ -139,7 +143,7 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade }) {
       {/* Funnel CTA: free upgrades. The pitch names the SIMULATION. A visitor with no account is shown the line above
           alone: the Library's own "Sign in" went by the owner's word of 2026-12-16 (LINK REACH 1, unit (35)), the
           header's SIGN IN standing at the top at every width. */}
-      {!isAnon && !isPremium ? (
+      {!planUnread && !isAnon && !isPremium ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           {!pitchWithheld && <span data-testid="premium-pitch" style={{
             // Tint-only token-pill (no border): a bordered chip inside the

@@ -35,7 +35,9 @@ export default function AccountSubscriptionSection({
   handlePurchase,
   onNavigatePricing,
 }) {
-  const isFree = !isElevated && auth.tier !== 'premium';
+  // The account's record did not load, and no earlier reading of it stands: which plan this is, is not known (row 950).
+  const planUnread = Boolean(auth?.planUnread) && !isElevated;
+  const isFree = !isElevated && !planUnread && auth.tier !== 'premium';
   // ⛔ THE HYDRATION GATE (LD-6 item 2, second half). `auth.tier` reads 'anon'/
   // 'free' until the session resolves, so mid-hydration a paying Cartographer is
   // shown the free-user surface. The conversion CTA below is this region's entry
@@ -83,6 +85,9 @@ export default function AccountSubscriptionSection({
         <div className="acct-list__row">
           <div className="acct-list__head">
             <div className="acct-list__label">{t('account.cardCurrentTier')}</div>
+            {planUnread ? (
+              <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger }}>{t('account.planUnread')}</div>
+            ) : (
             <div className="acct-list__value" style={{
               fontFamily: serif_,
               color: isElevated ? '#7c3aed' : auth.tier === 'premium' ? '#2a7a2a' : swatch['#6B5340'], // FIXES 7, i-4: the plan's name in the house ink (it was the gold, 2.2 to 1)
@@ -90,6 +95,7 @@ export default function AccountSubscriptionSection({
             }}>
               {isElevated ? t('account.fullAccess') : getTierDisplayName(auth.tier)}
             </div>
+            )}
           </div>
         </div>
 
@@ -114,7 +120,7 @@ export default function AccountSubscriptionSection({
           <div className="acct-list__head">
             <div className="acct-list__label">{t('account.cardSaves')}</div>
             <div className="acct-list__value" style={{ color: swatch['#2A7A2A'] }}>
-              {activeSaves} / {maxSaves === Infinity ? '\u221E' : maxSaves}
+              {activeSaves}{planUnread ? null : ` / ${maxSaves === Infinity ? '\u221E' : maxSaves}`}
             </div>
           </div>
           {inactiveSaves > 0 && (
@@ -122,7 +128,7 @@ export default function AccountSubscriptionSection({
               {inactiveSaves} inactive retained
             </div>
           )}
-          {!isElevated && maxSaves !== Infinity && activeSaves >= maxSaves - 1 && (
+          {!isElevated && !planUnread && maxSaves !== Infinity && activeSaves >= maxSaves - 1 && (
             <div className="acct-list__note" style={{ color: swatch['#3A2F18'] }}>
               <b style={{ color: AMBER }}>
                 {activeSaves >= maxSaves ? 'Library full.' : 'Room for one more.'}
