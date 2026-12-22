@@ -188,7 +188,7 @@ export const HOLDER_SOURCES = Object.freeze({
   exploitation: Object.freeze({ kind: 'market', cite: 'src/generators/resourceGenerator.js :: generateResourceAnalysis', read: true }),
 
   // ── the toll bar: the route, and what may and may not pass along it ──
-  tradeRouteAccess: Object.freeze({ kind: 'toll-bar', cite: 'src/generators/steps/resolveConfig.js:201', read: true }),
+  tradeRouteAccess: Object.freeze({ kind: 'toll-bar', cite: 'src/generators/steps/resolveConfig.js:203', read: true }),
   blockaded: Object.freeze({ kind: 'toll-bar', cite: 'src/domain/worldPulse/foodStockpile.js:422', read: true }),
   blockadeBypass: Object.freeze({ kind: 'toll-bar', cite: 'src/domain/worldPulse/foodStockpile.js:423', read: true }),
 
@@ -220,12 +220,14 @@ export const HOLDER_SOURCES = Object.freeze({
   blackMarketCapture: Object.freeze({ kind: 'watch', cite: 'src/generators/safetyProfile.js :: generateSafetyProfile', read: true }),
   criminalCaptureState: Object.freeze({ kind: 'watch', cite: 'src/domain/people/hallCapture.js :: writeHallCapture', read: true }), // ALLEGIANCE-CAR2 (J-13): re-cited to the state's ONE writer, the derivation at the coherence seam
   safetyProfile: Object.freeze({ kind: 'watch', cite: 'src/generators/economy/economicState.js :: generateEconomicState', read: true }),
+  // DIAL 1 (2026-12-22): `flags`, the safety profile's own, read by that short name since the Power page's desk hands it on (845048afbd).
+  flags: Object.freeze({ kind: 'watch', cite: 'src/generators/safetyProfile.js :: generateSafetyProfile', read: true }),
 
   // ── the court: the seat, its legitimacy, the blocs under it and the treaties it signs ──
-  govMultiplier: Object.freeze({ kind: 'court', cite: 'src/generators/factionDynamics.js:109', read: true }),
-  governanceFractured: Object.freeze({ kind: 'court', cite: 'src/generators/factionDynamics.js:115', read: true }),
-  breakdown: Object.freeze({ kind: 'court', cite: 'src/generators/factionDynamics.js:161', read: true }),
-  blocs: Object.freeze({ kind: 'court', cite: 'src/domain/worldPulse/settlementPolitics.js:993', read: true }),
+  govMultiplier: Object.freeze({ kind: 'court', cite: 'src/generators/factionDynamics.js:110', read: true }),
+  governanceFractured: Object.freeze({ kind: 'court', cite: 'src/generators/factionDynamics.js:116', read: true }),
+  breakdown: Object.freeze({ kind: 'court', cite: 'src/generators/factionDynamics.js:162', read: true }),
+  blocs: Object.freeze({ kind: 'court', cite: 'src/domain/worldPulse/settlementPolitics.js:997', read: true }),
   // LANDING-R2 (ODQ §934.105): these three rows cited rulingStructure.js BY LINE (718, 718, 814); the module's split
   // moves those lines, so they are re-addressed to the SYMBOL that holds the writes (rule 32), and stay true.
   stability: Object.freeze({ kind: 'court', cite: 'src/generators/power/rulingStructure.js :: generatePowerStructure', read: true }),
@@ -239,11 +241,11 @@ export const HOLDER_SOURCES = Object.freeze({
   unaffiliated: Object.freeze({ kind: 'parish', cite: 'src/domain/worldPulse/religionState.js:647', read: true }),
 
   // ── the elders: how long ago a thing happened ──
-  yearsAgo: Object.freeze({ kind: 'elders', cite: 'src/generators/historyGenerator.js:333', read: true }), // BAR3-CLOSE-DOORS-2 (2026-11-16): :328 -> :333 by identity (the line byte-identical, sha256 a4bc6f0c…), moved by the five lines BAR3-CLOSE-SWEEP-B letter a (5bb670f5a) added above it
+  yearsAgo: Object.freeze({ kind: 'elders', cite: 'src/generators/historyGenerator.js:334', read: true }), // BAR3-CLOSE-DOORS-2 (2026-11-16): :328 -> :333 by identity (the line byte-identical, sha256 a4bc6f0c…), moved by the five lines BAR3-CLOSE-SWEEP-B letter a (5bb670f5a) added above it
 
   // ── the road: the look of the country, which anyone travelling it can see ──
-  terrainType: Object.freeze({ kind: 'road', cite: 'src/generators/steps/resolveConfig.js:209', read: true }),
-  monsterThreat: Object.freeze({ kind: 'road', cite: 'src/generators/steps/resolveConfig.js:204', read: true }),
+  terrainType: Object.freeze({ kind: 'road', cite: 'src/generators/steps/resolveConfig.js:211', read: true }),
+  monsterThreat: Object.freeze({ kind: 'road', cite: 'src/generators/steps/resolveConfig.js:206', read: true }),
 
   // ── the office itself: the record's own audit of the record ──
   structuralViolations: Object.freeze({ kind: 'office', cite: 'src/generators/steps/assembleSettlement.js:139', read: true }),
