@@ -432,7 +432,8 @@ describe('writer-with-no-reader ratchet: the EXECUTED corpus and the closures', 
     // the finding back to the generator's own function. It stands in no counting closure, so the key is DARK still.
     expect(row.verdict).toBe('DARK');
     expect(row.readers.R).toEqual(['src/domain/editKit/ready/origin.js']);
-    expect(row.readers.N).toEqual([]);
+    expect(row.readers.N).toEqual(['src/domain/editKit/ready/origin.js']);
+    expect(row.reach).toEqual({ 'web-transitive': 'R' });
     const configKeys = live.corpus.shapes.config.keys;
     expectAbsentWithAnchor(
       configKeys.filter((key) => live.verdicts.get(`${key} on config`).verdict !== 'DARK'),
