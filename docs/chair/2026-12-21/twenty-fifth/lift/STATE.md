@@ -73,7 +73,7 @@ Order: H1, the hide goes first, with READER 3's amendment of 22:14 UTC (the last
 ### F5 BUILT (the chair's order of 00:27 UTC on 2026-12-22; HELD): a showing of a tie stands for its two people
 - dfca60681e veilRegeneration.js: a showing of a tie stands where the tie at its key joins the same two people before and after, one of a
   rumour where the rumour at its key says the same words; a hide of either stays. Cases in
-  tests/security/showingKeepsToItsOwn.pglite.test.jsx (now 22: seven on a tie, one on a rumour, one on a re-roll that ends with no
+  tests/security/showingKeepsToItsOwn.pglite.test.jsx (now 22: six on a tie, one on a rumour, one on a re-roll that ends with no
   record sent), red before the cure but the controls; each red under its own plant.
 - THE OTHER KINDS OF KEY, looked at once: a person's parts, their hooks and secret among them, H4; a tie's hooks, with the tie; a
   power, a house, a quarrel, a thing of the town's history: keyed by what they are called, not touched.
