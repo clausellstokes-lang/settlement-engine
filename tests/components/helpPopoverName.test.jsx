@@ -59,7 +59,9 @@ afterEach(() => cleanup());
 
 /** The two normalized tokens: the shared Button's corner, read square, and its words' size, read at the floor, on the base side only. */
 const square = (html) => html.replace(/border-radius: 4px; --sf-btn-bg:/g, 'border-radius: 0px; --sf-btn-bg:')
-  .replace(/font-size: 11px; font-weight: 800; cursor: pointer;/g, 'font-size: 14px; font-weight: 800; cursor: pointer;');
+  .replace(/font-size: 11px; font-weight: 800; cursor: pointer;/g, 'font-size: 14px; font-weight: 800; cursor: pointer;')
+  // A THIRD TOKEN, A LABEL'S WORDS (2026-12-22, row 307 of the second pass): "Magic in the world" asks no question.
+  .replace(/aria-label="Help: Magic in the world\?"/g, 'aria-label="Help: Magic in the world"');
 const BASE_NOW = (topic) => ({ closed: square(BASE[topic].closed), open: openRead(square(BASE[topic].open)) });
 
 describe('HelpPopover without `name`: the markup of the base closed, and open the mark, the note\'s words and its link, on every topic', () => {
