@@ -570,6 +570,31 @@
         "WOMAN_OFFERED"
       ],
       "note": "ELDER_HONOUR, of an elder or a headman of the country, how often the name of honour stands; CONSORT_CLAN, of a noble woman, how often her clan is a consort clan; WOMAN_OFFERED, of the names offered for a person with no sex on the card, how often a woman's. Unsuffixed, so the _TUNING glob cannot see them. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:41 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/display/foodAccountShown.js",
+      "exports": [
+        "GROWN_BANDS",
+        "OVER_BOUNDS"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. GROWN_BANDS, where the words for a share of the food change; magic's share reads the same first bound; OVER_BOUNDS, how far above its need a place grows, for the words a little, more, far more. Unsuffixed, so the _TUNING glob cannot see them. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:41 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/compendium/institutionFacts.js",
+      "exports": [
+        "ASKED_WITH"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. ASKED_WITH, the chance a house is asked with to see which priority lifts it, so small that no answer meets the rule's ceiling. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:41 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/display/crimeKindsShown.js",
+      "exports": [
+        "LINES_WITHIN"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. LINES_WITHIN, the letters the lines of one kind of crime run to on the page. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:41 UTC; no value changed."
     }
   ],
   "moduleSide": [
@@ -4208,6 +4233,68 @@
       },
       "band": null,
       "note": "Of the names offered for a person with no sex on the card, how often a woman's. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:41 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/display/foodAccountShown.js#GROWN_BANDS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "0.0": "share",
+        "0.1": "share",
+        "1.0": "share",
+        "1.1": "share",
+        "2.0": "share",
+        "2.1": "share",
+        "3.0": "share",
+        "3.1": "share",
+        "4.0": "share",
+        "4.1": "share",
+        "5.0": "share",
+        "5.1": "share",
+        "6.0": "share",
+        "6.1": "share",
+        "7.0": "share",
+        "7.1": "share",
+        "8.0": "share",
+        "8.1": "share",
+        "9.0": "share",
+        "9.1": "share",
+        "10.0": "share",
+        "10.1": "share"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. Where the words for a share of the food change; magic's share reads the same first bound. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:41 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/display/foodAccountShown.js#OVER_BOUNDS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "little": "share",
+        "more": "share"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. How far above its need a place grows, for the words a little, more, far more. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:41 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/compendium/institutionFacts.js#ASKED_WITH": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "probability"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. The chance a house is asked with to see which priority lifts it, so small that no answer meets the rule's ceiling. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:41 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/display/crimeKindsShown.js#LINES_WITHIN": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. The letters the lines of one kind of crime run to on the page. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:41 UTC on the tuning), no value changed, signed by none, the owner's to sign."
     }
   },
   "roles": {

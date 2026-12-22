@@ -28,7 +28,9 @@ const shareWords = (x, bands, top) => (bands.find(([under]) => x < under) || [0,
 /** @type {ReadonlyArray<readonly [number, string]>} */
 const GROWN_BANDS = Object.freeze([[0.15, 'less than a fifth'], [0.225, 'about a fifth'], [0.29, 'about a quarter'], [0.375, 'about a third'], [0.45, 'about two parts in five'], [0.55, 'about half'], [0.625, 'about three parts in five'], [0.7, 'about two parts in three'], [0.775, 'about three parts in four'], [0.85, 'about four parts in five'], [0.94, 'about nine parts in ten']]);
 /** Magic's share: the lowest band says how small it can be (row 585). @type {ReadonlyArray<readonly [number, string]>} */
-const MAGIC_BANDS = Object.freeze([[0.15, 'a very small part'], ...GROWN_BANDS.slice(1)]);
+const MAGIC_BANDS = Object.freeze([[GROWN_BANDS[0][0], 'a very small part'], ...GROWN_BANDS.slice(1)]);
+/** How far above its need a place grows: a little, more, else far more. */
+const OVER_BOUNDS = Object.freeze({ little: 0.1, more: 0.3 });
 /** @type {ReadonlyArray<readonly [number, string]>} */
 const BROUGHT_BANDS = GROWN_BANDS.map(([under, w]) => [under, w === 'about half' ? 'about half the rest' : `${w} of the rest`]);
 /** @param {number} pct @param {boolean} [famine] @param {unknown} [band] @returns {string} */
@@ -51,7 +53,7 @@ export function foodSentenceOf(s, eco, fb, fbal, foodBar, foodDeficit, foodSurpl
   if (!foodDeficit) {
     if (!foodSurplus) return `What is grown here${fb.importCoverage > 0 && carriers ? ' and brought in' : ''} covers each day's food${Math.round(Number(eco?.foodSecurity?.foodRecord?.storageMonths)) >= 3 ? '.' : ', with nothing to spare against a bad year.'}`;
     const over = fb.surplus / Math.max(1, fb.dailyNeed);
-    return `${name} grows ${over < 0.1 ? 'a little more than it eats' : over < 0.3 ? 'more than it eats' : 'far more than it eats'}${storesHeld(s) ? ', with some to put by against a bad year.' : ', though little of it is kept for a bad year.'}`;
+    return `${name} grows ${over < OVER_BOUNDS.little ? 'a little more than it eats' : over < OVER_BOUNDS.more ? 'more than it eats' : 'far more than it eats'}${storesHeld(s) ? ', with some to put by against a bad year.' : ', though little of it is kept for a bad year.'}`;
   }
   const short = shortWords(fbal.deficitPct, famineOf(s).famine || tradeStoppedHere(s), eco?.foodSecurity?.foodRecord?.band);
   if (!(fb.importCoverage > 0) || !carriers) return `No food comes into ${name} by trade.${magic} ${short}`;
