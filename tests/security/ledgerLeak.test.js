@@ -579,7 +579,7 @@ describe('6m (m2): the arms no test held (the cure\'s reader\'s survivors R29, R
     const powers = { factions: [{ faction: 'Crown', power: 50 }, { faction: 'Merchant Guilds', power: 30 }] };
     const bareBacks = { powerStructure: powers, institutions: [{ name: 'Mill', backs: 'Merchant Guilds', _userEdits: { backs: {} } }] };
     const wholeBacks = { powerStructure: powers, institutions: [{ name: 'Mill', backs: 'Merchant Guilds', _userEdits: { backs: { value: 'Merchant Guilds', originalValue: 'Crown', editedAt: 't' } } }] };
-    const want = [['Mill', [{ faction: 'Merchant Guilds', basis: 'authored', why: 'Named by you', share: 1, weight: 1 }]]];
+    const want = [['Mill', [{ faction: 'Merchant Guilds', basis: 'authored', why: 'Chosen by you', share: 1, weight: 1 }]]];
     expect([...houseBacksOf(bareBacks)]).toEqual(want);
     expect([...houseBacksOf(wholeBacks)]).toEqual(want);
     const town = { npcs: [{ id: 'n1', name: 'Ana' }], institutions: [] };
