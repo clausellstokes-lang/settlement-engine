@@ -1,8 +1,8 @@
 # MEND 2, lane/mend-two-2026-12-21 (from lane/makers-2026-12-21 at 18fa5491fe)
 
 BUILT
-- (A) ac9c42ae, re-aim f740a592: a sample's config is an argument of its one forge; the stored form is neither read nor changed. Also the Library's own samples (src/components/SettlementsPanel.jsx), the same fault.
-- (B) afe675cd, re-aim 344d07b6: "Forge this exact ..." on the home page and on About, the same road. No page changes in (A) and (B), so no picture.
+- (A) ac9c42ae, re-aims f740a592 and c9c492a5: a sample's config is an argument of its one forge; the stored form is neither read nor changed. Also the Library's own samples (src/components/SettlementsPanel.jsx), the same fault.
+- (B) afe675cd and 8efdeed9 (the content reading in its one home), re-aim 344d07b6: "Forge this exact ..." on the home page and on About, the same road. No page changes in (A) and (B), so no picture.
 - (C) 004609c4, HELD: a frozen card's Export PDF reads its one record at the press and keeps nothing; the server's own row rule allows the owner's read. The card is not drawn otherwise, so no picture.
 - (D) 94234adb, HELD: the page's refusal reads the account's own mark of the free narration; the line reads "Your first narration is free." in the price's place, on "Narrate with AI" and on "Narrate again" alike (the server gives the free one to either).
 - (E) ff70d50d, HELD: the two lines' price is the account's own model's.
@@ -23,11 +23,12 @@ RED ON THE BASE, before anything was touched
 - tests/components/createFirstScreen.guards.test.jsx: 4 (idle; with a refusal raised; the one gold action, anon and free)
 - tests/lint/observedShapeReaders.walker.test.js: 6
 - npcAuthoringScope: 16, dossierPhoneFloorAllViews: 2, libraryDetailNoApplyRegenerate: 1 (tests/components); proseNumerics: 3 (tests/lint; mine move two of its line numbers: AccountIdentitySection's row and copy/en.js's)
+- brandDerivatives, engineBundleReplay (tests/build); createFirstOneControl, pdfCureLeadingExportRoutes (tests/components); defencePrinted, voiceMechanics (tests/copy); deepCraftKillList, organicHousesTowns, organicPeopleTowns (tests/design); docCounts (tests/docs); densityCreateBoundary, economyReadModelCoverage, finalLinesPrintGate, loadingNarrationRatchet, sourceCitationIntegrity, styleLaw (tests/lint); restoredSubsections, tailExportsPdf2Batch2 (tests/pdf); playerFilesAtRest (tests/security); lifecycleRoundTrip (tests/store); dossierBarLive, dossierWordsHold, evictedSaveRenewalOrder, peopleRollProves (tests/ui): each case red here by the same name on the base, compared one by one
 - vendorPdfLazy: 2 (tests/build); sovereigntyLightingContract.walker: 2 (tests/lint); campaignRuntimeCallerCoverage: 1, savedSettlementPatchKeysWalker: 1 (tests/store); editModeVerbsInTheBox: 1, compendiumGrammar: 2 (tests/ui)
 - tests/ui/libraryLivingSurface.test.jsx: 1 ("canManageCampaigns=false", no Export drawn)
 
 RE-AIMED (the owner's signing of 19:28:49 UTC on 2026-12-20)
-- (A) createFirstScreen.guards, foundingWorlds, foundingWorldsForkRefusal, silentRefusalSurfaces (tests/components), sampleForkPriorities (tests/store): OLD the sample's config is a patch of the stored form; NEW it is the forge's argument and the form is not written.
+- (A) createFirstScreen.guards, foundingWorlds, foundingWorldsForkRefusal, silentRefusalSurfaces (tests/components), sampleForkPriorities, generateStrayConfigSeed (tests/store): OLD the sample's config is a patch of the stored form; NEW it is the forge's argument and the form is not written.
 - (B) tests/ui/aboutManifesto.test.jsx: the call carries the fixture's config.
 - (H) tests/ui/phoneLibraryBulk.test.jsx: OLD 2 presses above a phone's width, NEW 1; tests/ui/libraryLivingSurface.test.jsx: OLD Canonize present, NEW absent (both branches: tests/ui/bookmarkLinesSwitch.test.jsx).
 - (I) tests/ui/makerSharingBookmark.test.jsx: one label more in the list; tests/ui/makerSharingLive.test.jsx: no word of a plan but the import's own line.
