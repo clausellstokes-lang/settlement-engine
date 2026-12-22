@@ -9,6 +9,7 @@
 --
 -- Each function stands from its last body, with the lines marked 252:
 --   my_transfer_case_status(): 160.
+--   transfer_case_regress_awaiting_payment(text): 160.
 --
 -- @rollback: restate each function from the file named beside it. No data moves.
 -- ----------------------------------------------------------------------------
@@ -56,3 +57,32 @@ $$;
 
 revoke all on function public.my_transfer_case_status() from public;
 grant execute on function public.my_transfer_case_status() to authenticated;
+
+-- -- 2. an ended pay page puts the transfer back where it can begin again -------------------------------------------
+create or replace function public.transfer_case_regress_awaiting_payment(p_session text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare caller_role text; v_id uuid;
+begin
+  caller_role := coalesce(current_setting('request.jwt.claim.role', true), auth.role());
+  if caller_role <> 'service_role' then
+    raise exception 'transfer_case_regress_awaiting_payment is service-role only (got: %)', caller_role;
+  end if;
+  update public.founder_transfer_cases
+    set state = 'initiated', to_user = null, nominee_verified_at = null, stripe_session_id = null, updated_at = now() -- 252
+    where state = 'awaiting_payment' and stripe_session_id = p_session
+    returning id into v_id;
+  if v_id is null then
+    return jsonb_build_object('ok', false, 'reason', 'no_match');
+  end if;
+  perform public._log_founder_transfer_event(v_id, 'system', 'session_expired_regress',
+    jsonb_build_object('session', p_session));
+  return jsonb_build_object('ok', true, 'case_id', v_id);
+end;
+$$;
+
+revoke all on function public.transfer_case_regress_awaiting_payment(text) from public;
+grant execute on function public.transfer_case_regress_awaiting_payment(text) to service_role;

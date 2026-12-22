@@ -33,6 +33,7 @@ async function call(name, ...args) {
 }
 const profile = async (who) => (await q('select is_founder, tier from public.profiles where id = $1', [who]))[0];
 const seatsOf = async (who) => (await q('select seat_id from public.founder_seats where holder_user_id = $1 order by 1', [who])).map((r) => r.seat_id);
+const caseOf = async (id) => (await q('select state, payout_status, to_user from public.founder_transfer_cases where id = $1', [id]))[0];
 
 /** A founder of 400 days who may transfer. */
 async function founder(who) {
@@ -96,5 +97,17 @@ describe('A: the invitation', () => {
     expect(await seen(null)).toEqual([]);
     await call('transfer_case_abort', id, 'outgoing', 'no');
     expect(await seen(BUYER)).toEqual([]);
+  });
+});
+
+describe('B: an ended pay page', () => {
+  it('puts the transfer back where the invited person can begin again', async () => {
+    await founder(SELLER);
+    const id = await cooling(SELLER, BUYER);
+    await q("update public.founder_transfer_cases set state = 'awaiting_payment' where id = $1", [id]);
+    expect((await call('transfer_case_regress_awaiting_payment', `cs_${id}`)).ok).toBe(true);
+    expect(await caseOf(id)).toMatchObject({ state: 'initiated', to_user: null });
+    expect((await give(id, 'incoming', 'nominee_verify')).ok).toBe(true);
+    expect((await call('transfer_case_bind_nominee', id, BUYER)).ok).toBe(true);
   });
 });
