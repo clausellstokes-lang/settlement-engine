@@ -16,6 +16,11 @@ BUILT
 - (M) c97b8774 and ca9a6c2e, HELD: "Public name" in Account, Profile, over the sentence about it; read from the person's own row, changed by update_external_name alone. Links to a person take the name the server serves, so they follow at their next reading. The second commit keeps the open field inside a phone's page.
 - (N) cd1aa36d: the foot's words keep their widths; the campaign's line to write on takes what is left between them.
 - (O) LOOK ONLY, nothing changed. YES. supabase/functions/generate-narrative/index.ts, "Phase 3", lines 1884 to 1921, has the model write five paragraphs (dawn, morning, midday, evening, night; prompts.ts :: DAILY_LIFE_FIELDS, four to five sentences each, at most 600 tokens each), about 400 words a narration by estimate, and sends them in the closing message (line 1939). The page takes `result` alone (src/store/aiSlice.js :: requestNarrative) and keeps none; src/components/new/tabs/DailyLifeTab.jsx prints its own derived lines, and a saved account only where an older one exists. THE SMALLEST CUT: that block and that line.
+- (I) F1, F2: 50b6e8cc, HELD: "Off" is written at once, never waiting on the press; if the write fails the choice goes back to On and the form says so.
+- (J) 0932e2ab, HELD: supabase/config.toml asks for eight, as the pages do. (M) f7cfcb83, HELD: the sentence on old links; a name belongs to the account it was read for; a refusal after Cancel is not shown. (K) d3a3f7b4: the result's line in the page's ink.
+- (P) bfd96b33, HELD, re-aim 8dd3ad11: the narration no longer writes the five daily-life paragraphs. One commit, so one revert takes it back whole. Nothing on the page waited for the step: its list of steps never named it, and its count now ends five steps sooner. An older saved account still prints; the price in credits is not touched. THE RUN'S OWN ESTIMATE, in words: it reserved room for about 54,000 read and 21,000 written, of which the daily life was about 24,000 and 9,000; the work is now about 30,000 and 12,000. The reservation's line stands outside the named block and still reads the old sum: it errs to the safe side.
+- (Q) 106e176b, HELD, MONEY, re-aims 8488c811 and 286c5285: one function, refundPolicy.ts :: shouldRefundOnFailure, decides at every ending of all three kinds of run. The line says the credits are back only when the refund landed. The text goes with the failure line; the browser keeps and saves it on the partial result's road, and where that line never comes it lays the parts it received over a copy of the settlement. NO DEADLINE FOR A WHOLE RUN STOOD: the server's own is 130 seconds from the request (the browser gives up at 180, the platform's lower limit is 150, and one retry may wait 15); a small line goes out every 10 seconds. THE PLANT, the old rule put back: nine cases red. The browser's plant, credits always said to be back: four red.
+- (Q), WHERE THE PLATFORM ITSELF KILLS THE RUN: not covered. No code of the run is left to refund, so the credits stay spent; the reader keeps the parts received, and the page says nothing of credits. THE SMALLEST CURE: a mark written at each run's own end, and a sweep that gives back every spend older than the platform's limit that has none. It needs a migration, so it is not built.
 
 PICTURES, old above new, 1440 beside 390: D, E, F, G, H, I, J, K, L, M (.jpg here); N, old beside new. Taken on the site run here with purchases switched on; in D the free narration's mark, and in M the name and its refusal, are stand-ins, no server being at hand. In E at 390 the new picture shows (F) too.
 
@@ -35,8 +40,16 @@ RE-AIMED (the owner's signing of 19:28:49 UTC on 2026-12-20)
 - (J) tests/ui/setNewPasswordPage.test.jsx, tests/ui/authPanel.confirmPassword.test.jsx: passwords of eight characters, "six" to "eight".
 - (K) tests/store/doorsCuresAccountImport.test.js, in the unit's commit: the sentence, and an archive's file is taken.
 - (L) tests/ui/compendiumEntryCensus.test.jsx: two names by their address; tests/ui/compendiumInstitutionSearch.test.jsx: four fewer offered.
+- (P) tests/edgeFunctions/contracts.test.js: OLD the narration writes, sends, returns and counts daily-life paragraphs; NEW none of the four.
+- (Q) refundPolicy.test.ts: its cases ask the one function by what a run delivered, made and missed, no more by the name of a stage. emptyOutput.test.ts, two cases by the chair's word: OLD spent; NEW back (one of five made; broken off with the reader there). tests/ui/dossierRailLive.test.jsx: OLD nothing under a running line; NEW the line on what leaving costs.
+- (I) F1, F2: tests/ui/makerSharingImport.test.jsx, its Off cases: OLD Off waits for the press; NEW it is written at once.
 
 FOR STRIKING
+- (Q) with nothing arrived and a refund that did not land, the failure's own words stand and the line with the code follows them; OLD the page said nothing of it.
+- (Q) a break where the page cannot know of the credits: "The narration broke off. What had arrived is kept." alone.
+- (Q) "View plans" is drawn beside a shortage of credits alone; OLD beside any failure that spoke of credits.
+- (Q) a reader who leaves for another page of the site after the first part: the text is kept with its save; OLD thrown away.
+- (Q) the thesis counts as one of the parts, and it was made.
 - (A)(B) a curated forge no longer carries the on-screen draft's world conditions into itself (one word in the lane's guard): OLD carried; NEW not, else "exact" differs by what stood on the screen.
 - (B) the button no longer sets the Forge form to Basic, nor its priorities to random, nor clears the reader's imported neighbour.
 - (I) the permission is held on the form and written by the press, not kept on the row as it is chosen: the server reads that column as it stands, so a kept choice would act before the press. Left unpressed, it is gone with the page. Each press's spoken name is "Let others import a copy: On" and "...: Off".
@@ -45,12 +58,16 @@ FOR STRIKING
 - (N) the campaign's line to write on: OLD 130 points wide, NEW what is left, 80 to 100 by the date's length; the page had no room for both.
 
 CHOICES NOT BUILT
-- (J) supabase/config.toml keeps minimum_password_length = 6 (guarded, and the hosted setting is the owner's): the pages ask for eight, the server would take six.
+- (Q) a second narration that ends with most of its parts missing still takes the earlier one's place, its credits back; only a break leaves the earlier one. With the chair.
+- (Q) requestProgression keeps the earlier narration on a break but prints the server's own words: no page calls it.
+- (P) the reservation's sum (index.ts :: RESERVATION_TOKEN_BUDGET) could come down by the daily life's share.
+- (P) the page counts twelve steps and a full narration sends fifteen, so its count can pass its own total; so it was before.
 - (D) "Narrate again?" still says "this spends credits" where the free narration is unused on a settlement narrated before: rare; held words, not in the order.
 - (F) the first save's card "One free narrative" (dossier/WelcomeCreditCard.jsx) still draws its press at a phone's width; the order names the bookmark's two lines.
 - (E) StaleNarrativeModal.jsx prints the standard price too; no page draws it since the old editor left.
 - (A) a browser whose stored form an earlier sample already filled keeps that name and road until the reader changes them: nothing tells such a value from the reader's own.
 
 RESUME PLAN
-1. The list (A) to (O) is built. HELD for READER 4: (C) 004609c4, (D) 94234adb, (E) ff70d50d, (I) b0a8054b, (J) 1ed98741, (M) c97b8774 with ca9a6c2e.
-2. Left: the reader's faults, if any, and the chair's word on (O).
+1. (A) to (Q) are built. HELD and not yet read: (I) 50b6e8cc, (J) 0932e2ab, (M) f7cfcb83, (P) bfd96b33, (Q) 106e176b with 8488c811.
+2. (R), the words of a narration (about eighteen rows of the next sheet), when the chair names its file.
+3. The picture of (Q) with (R): both change the same lines.
