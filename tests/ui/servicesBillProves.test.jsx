@@ -73,7 +73,8 @@ const ready = async () => { shim(); await loadGenerationLawPayloads(); await loa
 async function openEverything(container) {
   const opened = new Set();
   for (let round = 0; round < 12; round++) {
-    const closed = [...container.querySelectorAll('[aria-expanded="false"]')].filter((el) => !opened.has(el));
+    // a provider's link opens the house's card by its aria-haspopup and carries no aria-expanded (NO FOLDS)
+    const closed = [...container.querySelectorAll('[aria-expanded="false"], [aria-haspopup="dialog"]')].filter((el) => !opened.has(el));
     if (closed.length === 0) break;
     for (const el of closed) { opened.add(el); await act(async () => { fireEvent.click(el); }); }
   }
