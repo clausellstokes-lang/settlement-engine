@@ -127,6 +127,9 @@ function unknown() {
   return { canWrite: true, state: 'unknown', since: null, daysLeft: null };
 }
 
+/** The one line for a letter that does not go, whatever the cause: never the server's own words (NEW WORDS 2, row 28). */
+const NOT_SENT = 'Your letter was not sent. Try again.';
+
 /**
  * File the letter. Signed-in only — an honor needs a bearer (§5b).
  *
@@ -135,7 +138,7 @@ function unknown() {
  */
 export async function submitChairRequest({ userId, email, answers }) {
   if (!userId) return { ok: false, error: 'Please sign in before writing.' };
-  if (!isConfigured) return { ok: false, error: 'The letterbox is unavailable right now.' };
+  if (!isConfigured) return { ok: false, error: NOT_SENT };
   try {
     const { error } = await supabase.from('support_messages').insert({
       user_id: userId,
@@ -145,9 +148,9 @@ export async function submitChairRequest({ userId, email, answers }) {
       category: 'other',
       metadata: { tag: HALL_REQUEST_TAG },
     });
-    if (error) return { ok: false, error: error.message || 'Your letter could not be sent.' };
+    if (error) return { ok: false, error: NOT_SENT };
     return { ok: true, error: null };
-  } catch (e) {
-    return { ok: false, error: e?.message || 'Your letter could not be sent.' };
+  } catch {
+    return { ok: false, error: NOT_SENT };
   }
 }

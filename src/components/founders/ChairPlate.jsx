@@ -78,7 +78,7 @@ export default function ChairPlate({ chair, onOpen }) {
         variant="ghost"
         size="lg"
         onClick={() => onOpen && onOpen(chair)}
-        aria-label={`${spoken}. Open this founder's plate.`}
+        aria-label={`${spoken}. Open this founder’s plate.`}
         style={ringTone ? { ...ROW_CONTROL, padding: `${SP.sm}px ${SP.md}px`, '--sf-btn-bg': 'var(--sem-page-bg)' } : ROW_CONTROL}
       >
         <span className="sg-hall-chair">

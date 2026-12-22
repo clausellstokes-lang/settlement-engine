@@ -286,9 +286,28 @@ describe('THE PRESENCE LAW (§5b) — both arms, one ledger fixture', () => {
     expect(screen.getByText(/The Hall is full: all 30 chairs are held\./)).toBeTruthy();
     expect(screen.queryByRole('heading', { name: 'Request a chair' })).toBeNull();
     // ABSENT, not disabled: there is no control to be found in any state.
-    const controls = screen.queryAllByRole('button', { name: /Request a chair|Sign in to write/ });
+    const controls = screen.queryAllByRole('button', { name: /Request a chair|Write your letter|Sign in to write/ });
     expect(controls).toHaveLength(0);
     expect(screen.getByText('30 of 30 chairs held')).toBeTruthy();
+  });
+});
+
+// NEW WORDS 2, row 26: a founder already holds a chair, so the page asks them for nothing.
+describe('a founder signed in is not asked to request a chair', () => {
+  test('the section is absent, its heading, its line and its button; a member with no chair still has it', async () => {
+    storeRef.current = { auth: { user: { id: 'u1', email: 'a@b.c' } }, isFounder: () => true };
+    const { container } = await renderHall([chair(1, 'Elodie')]);
+    expect(screen.getByRole('heading', { name: 'The Founders’ Covenant' })).toBeTruthy();
+    expect(container.querySelector('section[aria-label="Request a chair"]')).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Request a chair' })).toBeNull();
+    expect(screen.queryByText(/Not every letter is answered/)).toBeNull();
+    expect(container.querySelectorAll('.sg-actions').length).toBe(0);
+    // no two rules stand together where the section stood
+    expect(container.querySelector('.sg-rule + .sg-rule')).toBeNull();
+    cleanup();
+    storeRef.current = { auth: { user: { id: 'u2', email: 'b@b.c' } }, isFounder: () => false };
+    await renderHall([chair(1, 'Elodie')]);
+    expect(screen.getByRole('heading', { name: 'Request a chair' })).toBeTruthy();
   });
 });
 
@@ -302,7 +321,7 @@ describe('THE LETTERBOX (§5b) — a letter, never a purchase', () => {
   test('a signed-in visitor gets the two prompts, framed around what a founder IS', async () => {
     storeRef.current = { auth: { user: { id: 'u1', email: 'a@b.c' } }, isFounder: () => false };
     await renderHall([]);
-    fireEvent.click(screen.getByRole('button', { name: 'Request a chair' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Write your letter' }));
     expect(screen.getByLabelText('Why do you want to be a founder?')).toBeTruthy();
     expect(screen.getByLabelText('What would holding a chair mean to you?')).toBeTruthy();
     // THE FORM IS THE FILTER: it must not smell like an influencer application,
@@ -328,7 +347,7 @@ describe('THE LETTERBOX (§5b) — a letter, never a purchase', () => {
       />,
     );
     await act(async () => { await Promise.resolve(); });
-    fireEvent.click(screen.getByRole('button', { name: 'Request a chair' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Write your letter' }));
     fireEvent.click(screen.getByRole('button', { name: 'Send the letter' }));
     await waitFor(() => expect(screen.getAllByRole('alert').length).toBeGreaterThan(0));
     expect(sent).toHaveLength(0);
@@ -345,7 +364,7 @@ describe('THE LETTERBOX (§5b) — a letter, never a purchase', () => {
       />,
     );
     await waitFor(() => expect(screen.getByText('Your letter is waiting for an answer.')).toBeTruthy());
-    expect(screen.queryByRole('button', { name: 'Request a chair' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Write your letter' })).toBeNull();
   });
 
   test('EXPECTATION HONESTY: no queue position, no status tracker, no timeline', async () => {

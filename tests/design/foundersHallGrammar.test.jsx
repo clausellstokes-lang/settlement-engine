@@ -184,9 +184,9 @@ describe('the held chairs, by the owner\'s display law', () => {
     const rows = container.querySelectorAll('.sg ul.sg-roll > li');
     expect(rows.length).toBe(3);
     const names = [
-      'Chair I · Ada · Since MMXXVI. Open this founder\'s plate.',
-      'Chair IV · Brannoc · Developer · Since MMXXVI. Open this founder\'s plate.',
-      'Chair IX · held · Since MMXXVI. Open this founder\'s plate.',
+      'Chair I · Ada · Since MMXXVI. Open this founder’s plate.',
+      'Chair IV · Brannoc · Developer · Since MMXXVI. Open this founder’s plate.',
+      'Chair IX · held · Since MMXXVI. Open this founder’s plate.',
     ];
     rows.forEach((row, i) => {
       const controls = row.querySelectorAll('button');
