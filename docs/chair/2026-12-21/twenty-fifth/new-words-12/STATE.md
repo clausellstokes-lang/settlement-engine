@@ -31,6 +31,10 @@ opened there alone; on a phone the form itself is not drawn). THE LIST IS DONE: 
 
 - 366: ec4d783987 (the sentence stands in two files of the store; both moved).
 
+- 321, for READER 5: d73e91f496. READER 5 found that 8277c1d043 exported a good excluded at the size forged where a force on it was left
+  at another size. The chair's ruling: the size forged wins; another size's choice speaks only where it says nothing. The list, its counts and
+  "Your choices" say the same. Red first: three goods in the forge, one case in the list.
+
 ## ROW 321, MEASURED
 
 - Before: a forced good stood in the export list of 13 cities of 30, 13 metropolises, 24 towns, 27 villages, 29 hamlets, 30 thorpes.
@@ -68,7 +72,7 @@ opened there alone; on a phone the form itself is not drawn). THE LIST IS DONE: 
 
 - "Imports" is gone from the fold: its heading, its open state and what only it used. A choice made there stands under Exports.
 - A good says what the forge will do, whichever size it was chosen at. Measured first: the forge reads a good's choice made at any size, so one
-  force anywhere exports it, and with none an exclusion made at any size holds (an institution's exclusion holds at its own size alone).
+  force anywhere exports it unless the size forged excludes it, and with none an exclusion made at any size holds (an institution's exclusion holds at its own size alone).
   A good this size does not list, chosen at another, stands in the list with that choice, and a press takes it back.
 - Re-aimed: `sectionSearch` asks of the one list what it asked of both.
 
