@@ -21,7 +21,7 @@ import { CHOOSE_GOVERNMENT, chosenGovernmentOf, governmentChoicesOf } from '../.
 import { CHOOSE_RULER, occupiersRule, rulerChoicesOf } from '../../domain/townEdit/rulerChoose.js';
 import { applyTownChange } from '../../domain/townEdit/door.js';
 import { seatHeadOf } from '../../domain/dossier/seatHead.js';
-import { governmentOwnName, ownNameBeside, powerNameListed } from '../../domain/display/powerOwnName.js';
+import { governmentOwnLabel, ownNameLabel, powerNameListed } from '../../domain/display/powerOwnName.js';
 import { Names, Told } from './AddingNames.jsx';
 import { useTeller } from './useTeller.js';
 import { TOWN_PAGE_WORDS as W, refusalLine, comesBackLine, nowReads } from '../../copy/townPages.js';
@@ -66,8 +66,8 @@ const unstamped = (v) => {
   return rest;
 };
 
-/** The own name at a line's end, fixed, where what stands on the line is another. @param {{ own: string | null }} props */
-const OwnBeside = ({ own }) => (own ? <span className="tp-own" data-town-own="">{`(${own})`}</span> : null);
+/** The fixed label at a line's end: which power it names, whatever is typed over the line. @param {{ own: string }} props */
+const OwnLabel = ({ own }) => <span className="tp-own" data-town-own="">{own}</span>;
 /** The town as a change would leave it through the one door, the end of the step with it; null where the door refuses. @param {any} town @param {any} change */
 const throughTheDoor = (town, change) => { const done = applyTownChange({ id: town.id ?? 'preview', settlement: town }, change); return done.ok ? done.town.settlement : null; };
 /** The old and the new of each thing a choice moves, as "What changes" prints them. @param {any} was @param {any} next @param {string | null} from @param {string | null} to @returns {Array<[string, string]>} */
@@ -134,7 +134,7 @@ export default function TownPowersPage({ saveId, onClose }) {
     const c = choices.find((x) => `government:${x.id}` === key) ?? rulers.find((x) => `ruler:${x.id}` === key);
     return c ? { name: key.startsWith('ruler:') ? powerNameListed(town, c.name) : c.name, desc: c.line, needs: [], notes: [], facts: /** @type {Array<[string, string]>} */ ([]) } : null;
   }, [choices, rulers, town]);
-  const crisisName = seatedTown?.powerStructure?.seat?.crisis?.government?.name || '';
+  const crisisName = (after ?? town)?.powerStructure?.seat?.crisis?.government?.name || '';
   const ruleNow = String(printedGovernmentName(after ? governmentNameOf(after) : ruleStored) || '');
   const rule = String(printedGovernmentName(ruleStored) || '');
   const ruleMoved = !!rule && typedRule !== null && settled(typedRule) !== ruleNow;
@@ -322,31 +322,33 @@ export default function TownPowersPage({ saveId, onClose }) {
       {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p> : (
         <div className={rule ? 'tp-body tp-body--names' : 'tp-body'}>
           <div className="tp-list">
-            {rule && <section className="tp-class" data-town-ruler="">
+            {rule && <section id="tp-who-rules" data-lk-mark={W.whoRules} className="tp-class" data-town-ruler="">
               <h3 className="tp-class__head">{W.whoRules}</h3>
               {occupiersRule(town) ? <p className="tp-key" data-town-occupied="">{W.occupiersRule}</p>
                 : <div data-blot-set=""><Names entries={rulerEntries} chosen={chosenKeys} onPress={onPickRuler} says={teller.says} /></div>}
             </section>}
-            {rule && <section className="tp-class" data-town-government="">
+            {rule && <section id="tp-government" data-lk-mark={W.governmentLabel} className="tp-class" data-town-government="">
               <h3 className="tp-class__head">{W.governmentLabel}</h3>
               {crisisName && <p className="tp-key" data-town-comes-back="">{comesBackLine(String(printedGovernmentName(crisisName)))}</p>}
               <div data-blot-set=""><Names entries={entries} chosen={chosenKeys} onPress={onPick} says={teller.says} /></div>
             </section>}
+            <section id="tp-names" data-lk-mark={rule ? W.namesHeading : W.powersHeading} className="tp-class">
             {rule && <h3 className="tp-class__head">{W.namesHeading}</h3>}
             {rule && <p className="tp-changes__label">{W.governmentLabel}</p>}
             {rule && <div className="tp-part tp-namerow" data-town-government-name="">
               <textarea className="tp-line-edit" rows={1} aria-label={W.governmentLabel} maxLength={TYPED_NAME_MAX} disabled={working || owed}
                 value={typedRule ?? ruleNow} onChange={(e) => setTypedRule(e.target.value.replace(/\n/g, ''))} />
-              <OwnBeside own={governmentOwnName(after ?? town, settled(typedRule ?? ruleNow))} />
+              <OwnLabel own={governmentOwnLabel(after ?? town)} />
             </div>}
             {rule && <p className="tp-changes__label tp-part">{W.powersLabel}</p>}
             {powers.map((name) => (
               <div key={name} className="tp-part tp-namerow" data-town-power={name}>
                 <textarea className="tp-line-edit" rows={1} aria-label={name} maxLength={TYPED_NAME_MAX} disabled={working || owed}
                   value={typed[name] ?? name} onChange={(e) => setTyped({ ...typed, [name]: e.target.value.replace(/\n/g, '') })} />
-                <OwnBeside own={ownNameBeside(town, name, settled(typed[name] ?? name))} />
+                <OwnLabel own={ownNameLabel(town, name)} />
               </div>
             ))}
+            </section>
           </div>
           <aside className="tp-pick" aria-live="polite">
             {rule && <Told teller={teller} explain={explain} />}

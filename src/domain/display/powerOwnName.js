@@ -71,14 +71,13 @@ export const withOwnName = (name, own) => (own ? `${name} (${own})` : name);
 export const powerNameListed = (settlement, name, at) => withOwnName(name, ownNameOf(settlement, name, at));
 
 /**
- * The own name a power's line of names shows at its end: today's name for the power, where what stands on the line is another; null for a
- * bloc, for a power the forge gives no base name, and while the line has a name of its own.
- * @param {Rec} settlement @param {string} stored the name it goes by @param {string} typed what stands on the line @returns {string | null}
+ * The fixed label of a power's line on the page of names: its own name, whatever stands on the line; a power or a bloc the forge gives no base
+ * name goes by the name it has. @param {Rec} settlement @param {string} stored the name it goes by @returns {string}
  */
-export function ownNameBeside(settlement, stored, typed) {
-  const own = ownNameOf(settlement, stored) ?? baseNameOf(stored);
-  return own && baseNameOf(typed) !== own ? own : null;
-}
+export const ownNameLabel = (settlement, stored) => ownNameOf(settlement, stored) ?? baseNameOf(stored) ?? stored;
+
+/** The same for the government that rules. @param {Rec} settlement @returns {string} */
+export const governmentOwnLabel = (settlement) => governmentOwnName(settlement) ?? String(printedGovernmentName(governmentNameOf(settlement)) || '');
 
 /**
  * The own name of the government that rules, the box's in the ruler's form, or a crisis's; null where it has that name, or an older one the

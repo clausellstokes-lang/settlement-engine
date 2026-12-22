@@ -62,17 +62,26 @@ describe('the choice', () => {
   });
   test('while a crisis\'s council governs it is laid on the government that comes back', () => {
     const plain = seatOf('arcane', 'town', 'council');
-    const s = town({ ...plain, crisis: { ...governmentOfCrisis(['under_siege'], plain), part: 0 } });
+    const s = { ...town({ ...plain, crisis: { ...governmentOfCrisis(['under_siege'], plain), part: 0 } }), stress: [{ type: 'under_siege' }] };
     expect(change(s, 'Wizard Lord').ok).toBe(true);
     expect(s.powerStructure).toMatchObject({ government: 'War Council', seat: { name: 'Wizard Lady', way: 'crown', crisis: { government: { name: 'War Council', way: 'council' } } } });
     expect(withoutCrisis(s.powerStructure).government).toBe('Wizard Lady');
   });
+  test('a crisis that no longer stands lifts its government at the next choice', () => {
+    const plain = seatOf('arcane', 'town', 'council');
+    const s = town({ ...plain, crisis: { ...governmentOfCrisis(['under_siege'], plain), part: 0 } });
+    expect(change(s, 'Wizard Lord').ok).toBe(true);
+    expect(s.powerStructure).toMatchObject({ government: 'Wizard Lady', seat: { crisis: null } });
+  });
   test('a regency ends with the crown it stood for', () => {
     const crown = seatOf('arcane', 'town', 'crown');
-    const s = town({ ...crown, crisis: { ...governmentOfCrisis(['succession_void'], crown), part: 0 } });
+    const s = { ...town({ ...crown, crisis: { ...governmentOfCrisis(['succession_void'], crown), part: 0 } }), stress: [{ type: 'succession_void' }] };
     const council = boxFor({ kind: 'arcane', tier: 'town', way: 'council' }).name;
     expect(change(s, council).ok).toBe(true);
     expect(s.powerStructure).toMatchObject({ government: council, seat: { crisis: null } });
+    // and a crown given while the heir is still not agreed has its regent
+    expect(change(s, 'Wizard Lord').ok).toBe(true);
+    expect(s.powerStructure).toMatchObject({ government: 'Regency', seat: { name: 'Wizard Lady', crisis: { kind: 'succession_void', part: 0 } } });
   });
   test('through the one door; refused, the record untouched, for a closed box, the one that stands and a power\'s own name', () => {
     const row = { id: 'r', name: 'Keyburg', settlement: town() };

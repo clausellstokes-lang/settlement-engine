@@ -3,8 +3,8 @@
  * "the titles (culturally dependent) should reflect the government type"). Asked once, at a birth or at a maker's choice, and stored on
  * the seat; a place saved before keeps the title it has.
  *
- * THE ORDER: the people's word for the box (`cultureSeatTitles.js`, 'mages.crown'), the people's general word for the way ('*.crown'),
- * the culture's two in the same order, the culture's word of the older table
+ * THE ORDER: the people's word for the box (`cultureSeatTitles.js`, 'mages.crown'), the culture's; the people's general word for the way
+ * ('*.crown'), the culture's; the culture's word of the older table
  * (`cultureOfficeTitles.js`) for the family that is true of the box, the grid's own. So the answer is never blank, and never another
  * culture's word.
  *   A CROWN'S WORD STANDS UNDER A CROWN ALONE: the older table's `sovereign` row is asked for no other way. A city's and a metropolis's
@@ -38,7 +38,7 @@ const formOf = (cell, sex) => (cell && typeof cell === 'object' ? (sex === 'fema
 export function seatTitleOf(box, { tier, culture = null, people = null, sex = null }) {
   const sent = box.power === 'occupiers';
   const keys = [`${box.power === 'crime' ? 'folk' : box.power}.${box.way}`, ...(sent ? [] : [`*.${box.way}`])];
-  for (const who of [people, culture]) for (const key of keys) {
+  for (const key of keys) for (const who of [people, culture]) {
     const word = formOf(own(own(own(CULTURE_SEAT_TITLES, who), key), box.band), sex);
     if (word) return word;
   }

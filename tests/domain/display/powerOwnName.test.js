@@ -1,6 +1,6 @@
 /** powerOwnName.test.js: A RENAMED POWER'S OWN NAME, one case a rule: who has one on the maker's page, and who on a reader's. */
 import { describe, expect, test } from 'vitest';
-import { governmentOwnName, ownNameBeside, ownNameOfPower, powerNameListed } from '../../../src/domain/display/powerOwnName.js';
+import { governmentOwnName, governmentOwnLabel, ownNameLabel, ownNameOfPower, powerNameListed } from '../../../src/domain/display/powerOwnName.js';
 import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
 import { boxFor, governmentOfBox } from '../../../src/data/governmentGrid.js';
 
@@ -21,11 +21,11 @@ describe('on the maker\'s own pages', () => {
     expect(mine(row('The Creditors', 'economy', ['Merchants'], { of: 'merchant' })), 'a bloc').toBeNull();
     expect(mine(row('Religion of the Dawn', 'religious', ['Religion'])), 'even where the new name says its kind').toBe('Religion');
   });
-  test('a line of names tells it while what stands on it is another name', () => {
+  test('the fixed label of a line of names', () => {
     const s = town(row('Religious Authorities', 'religious'), row('The Creditors', 'economy', null, { of: 'merchant' }));
-    expect(ownNameBeside(s, 'Religious Authorities', 'Religious Authorities')).toBeNull();
-    expect(ownNameBeside(s, 'Religious Authorities', 'The Dawn Choir')).toBe('Religion');
-    expect(ownNameBeside(s, 'The Creditors', 'The Lenders')).toBeNull();
+    expect(ownNameLabel(s, 'Religious Authorities')).toBe('Religion');
+    expect(ownNameLabel(s, 'The Creditors')).toBe('The Creditors');
+    expect(ownNameLabel(town(row('The Dawn Choir', 'religious', ['Religion'])), 'The Dawn Choir')).toBe('Religion');
   });
 });
 
@@ -47,6 +47,7 @@ describe('a government', () => {
   test('the box\'s own name in the ruler\'s form; none for its own name, nor for an old one a saved place keeps', () => {
     expect(governmentOwnName(at('The Ember Throne'))).toBe('Wizard Queen');
     expect(governmentOwnName(at('Wizard Queen'))).toBeNull();
+    expect(['The Ember Throne', 'Wizard Queen'].map((n) => governmentOwnLabel(at(n)))).toEqual(['Wizard Queen', 'Wizard Queen']);
     expect(governmentOwnName(at('Merchant oligarchy', { from: 'folded', box: 'merchants.town.council' }))).toBeNull();
     expect(governmentOwnName(at('Wizard Queen', { crisis: { kind: 'under_siege', part: 0, government: { name: 'x' } } }), 'The Last Stand')).toBe('War Council');
   });

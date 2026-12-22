@@ -96,7 +96,7 @@ describe('F2 and F5: one run a group, no warning in it', () => {
       const heads = groupsOf(c).map((g) => g.querySelector('.tp-class__head')?.textContent ?? '');
       expect(heads).toEqual(sorted(heads));
       if (kind !== 'crisis') for (const h of heads) expect(kind === 'trade' ? GOOD_KINDS : CLASSES).toContain(h);
-      expect(groupsOf(c).map((g) => g.getAttribute('data-lk-mark') ?? ''), 'the bookmark lists the words printed').toEqual(heads);
+      expect(groupsOf(c).map((g) => g.getAttribute('data-lk-mark') ?? ''), 'the bookmark lists the words printed; a list in one run by the page\'s heading').toEqual(heads.map((h) => h || c.querySelector('.ek-page__heading').textContent));
       let reds = 0; let mixed = 0;
       for (const g of groupsOf(c)) {
         const all = [...g.querySelectorAll('[data-town-choice]')];

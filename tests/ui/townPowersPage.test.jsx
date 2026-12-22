@@ -256,16 +256,13 @@ describe('who rules, and by what government (R82)', () => {
     expect(saved().powerStructure).toMatchObject({ governingName: 'Religion', government: other, seat: { kind: 'religious', name: other } });
   });
 
-  test('a line says at its end which power is being renamed, once what stands on it is another name', () => {
+  test('a fixed label at the end of every line says which power it names, from the start and while it is typed over', () => {
     const { page } = open();
-    const own = (at) => page.querySelector(`${at} [data-town-own]`)?.textContent ?? null;
-    expect(own('[data-town-power="Religion"]')).toBeNull();
+    const own = () => [...page.querySelectorAll('[data-town-own]')].map((e) => e.textContent);
+    expect(own()).toEqual(['Merchant Council', 'Merchants', 'Religion']);
     fireEvent.change(within(page).getByRole('textbox', { name: 'Religion' }), { target: { value: 'The Dawn Choir' } });
-    expect(own('[data-town-power="Religion"]')).toBe('(Religion)');
-    fireEvent.change(within(page).getByRole('textbox', { name: 'Religion' }), { target: { value: 'Religion' } });
-    expect(own('[data-town-power="Religion"]')).toBeNull();
     fireEvent.change(within(page).getByRole('textbox', { name: 'Government' }), { target: { value: 'The Quorum' } });
-    expect(own('[data-town-government-name]')).toBe('(Merchant Council)');
+    expect(own()).toEqual(['Merchant Council', 'Merchants', 'Religion']);
   });
 
   test.each([[52, '52, now 49'], [41, 'Tolerated, now Contested']])('what changes tells the person who rules and the legitimacy that the ruler\'s place costs, from %i', (score, told) => {
