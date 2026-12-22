@@ -5,7 +5,7 @@
  */
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
-import { buildSeedPriceBook } from '../_shared/pricingResync.ts';
+import { buildSeedPriceBook, PROFILE_KEYS, PROFILE_MODELS } from '../_shared/pricingResync.ts';
 
 const scopedEnv = installScopedTestEnv({ SUPABASE_URL: 'https://stub.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy' });
 const { handlePricingResyncCron } = await import('./index.ts');
@@ -17,15 +17,16 @@ const KEPT: Save = () => Promise.resolve({ error: null });
 const REFUSED: Save = () => Promise.resolve({ error: { message: 'the row was not taken' } });
 const BROKEN: Save = () => Promise.reject(new Error('the line broke'));
 
-const PRICE_PAGE = '| Claude Opus 4.8 | `claude-opus-4-8` | $5.00 | $25.00 |';
-const OPUS = 'anthropic_claude_opus_4_8';
+/** The first model of the price book, and a page that sells it at the book's own first price. */
+const MODEL = PROFILE_KEYS[0];
+const PRICE_PAGE = `| ${PROFILE_MODELS[MODEL].modelId} | $5.00 | $25.00 |`;
 const SECRET = 'the-nightly-secret';
 const NIGHT = '2026-07-07T00:00:00.000Z';
 
 /** One nightly run. The stored price of one model differs from the page's, and one credit cost moves a step. */
 async function run(save: Save, applyCreditCosts = true) {
   const book = buildSeedPriceBook(NIGHT);
-  book.models[OPUS].inputPerMtok = 4;
+  book.models[MODEL].inputPerMtok = 4;
   const lastRuns: Row[] = [];
   const audits: Row[] = [];
   const client = {
@@ -42,7 +43,7 @@ async function run(save: Save, applyCreditCosts = true) {
     }),
     rpc: (fn: string, args: Row) => {
       if (fn === 'write_audit') audits.push(args);
-      const groups = [{ profile: OPUS, feature: 'narrative', runs: 40, avgInputTokens: 100_000, avgOutputTokens: 20_000, avgCostUsd: 1 }];
+      const groups = [{ profile: MODEL, feature: 'narrative', runs: 40, avgInputTokens: 100_000, avgOutputTokens: 20_000, avgCostUsd: 1 }];
       return Promise.resolve({ data: fn === 'aggregate_ai_usage_stats' ? { windowDays: 60, groups } : null, error: null });
     },
   };
