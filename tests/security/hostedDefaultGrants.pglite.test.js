@@ -140,7 +140,7 @@ describe('the register guard: every class known, and both client roles held to i
     const open = fns.filter((f) => FUNCTION_CLASSES[f.sig] === 'USER' && f.anon).map((f) => f.sig).sort();
     expect(open.filter((sig) => sig in SIGNED_IN_ONLY)).toEqual([]);
     const digest = createHash('sha256').update(open.join('\n')).digest('hex');
-    expect({ count: open.length, digest }).toEqual({ count: 58, digest: 'a3d0a5ad7d35cdc1bf24bedbf686fccb2f9cb735e6e18c0ab9d6d8ce35aae6dc' });
+    expect({ count: open.length, digest }).toEqual({ count: 55, digest: 'c2603f224310fa52e21101ba4bd1730495db6163def56554c2e87a27a3ce67e4' });
     // The other side of the same line: a row moved from USER to ANYONE, or added there, moves this count.
     expect(Object.values(FUNCTION_CLASSES).filter((c) => c === 'ANYONE').length).toBe(59);
   });
@@ -296,6 +296,9 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
         '_gallery_apply_member_overrides(jsonb,jsonb,jsonb,boolean,boolean,boolean)',
         '_gallery_sanitize_public_json(jsonb,text[])',
         '_gallery_world_snapshot_is_safe(jsonb)',
+        // FIX 4: before 232 the hosted default hands a client these two (NOBODY since 232)
+        'has_role(uuid,text[])',
+        'profile_has_premium_access(uuid)',
         'rule public.founder_seats [UPDATE]: Holder updates own founder seat',
         'rule public.gallery_comment_reports [INSERT]: Users can report gallery comments',
         'rule public.gallery_comments [INSERT]: Users can comment on public settlements',

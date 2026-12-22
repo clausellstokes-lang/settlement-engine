@@ -150,7 +150,23 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
   // kept ids and the token rewrite before the mask, its walk the mask's own lines); every other line is 214's
   const sanitizerOf = (f) => (/^create or replace function public\._gallery_sanitize_public_json\([\s\S]*?^\$\$;/m.exec(readFileSync(join(MIGRATIONS_DIR, f), 'utf8')) || [''])[0].split('\n');
   const RESTATER = files.find((f) => f.startsWith('217_'));
-  expect(lastDefiner('_gallery_sanitize_public_json')).toBe(RESTATER);
+  // RE-AIMED (10), by the chair's word of 00:22 UTC on 2026-12-22: the last definer is 233, which re-states 217's body with exactly
+  // these lines added and none of 217's lost; 217 beside 214, below, as it stood
+  const LAST = files.find((f) => f.startsWith('233_'));
+  expect(lastDefiner('_gallery_sanitize_public_json')).toBe(LAST);
+  const [was, is] = [sanitizerOf(RESTATER), sanitizerOf(LAST)];
+  const at = is.findIndex((l, i) => l !== was[i]);
+  const cut = is.length - was.length;
+  expect(is.slice(at, at + cut).map((l) => l.trim())).toEqual([
+    "-- 233: a crisis's parts are kept back with the plot hooks, at both of its homes (one entry or a list), the maker's line",
+    "-- of them and its mark included. The client twin: galleryVeil.js GROUPING_REMOVERS 'tab:plot_hooks'.",
+    "if path[1] in ('stress', 'stressors')",
+    "and ((array_length(path, 1) = 1 and key in ('cast', 'castRoles'))",
+    "or (array_length(path, 1) = 2 and path[2] = '_userEdits' and key = 'castRoles')) then",
+    'continue;',
+    'end if;',
+  ]);
+  expect([...is.slice(0, at), ...is.slice(at + cut)], "no line of 217's is lost or moved").toEqual(was);
   const [at214, at217] = [sanitizerOf(HEAD), sanitizerOf(RESTATER)];
   expect(at214.length, 'anchored: 214 defines the body').toBeGreaterThan(300);
   const kept = at217.filter((l) => at214.includes(l));

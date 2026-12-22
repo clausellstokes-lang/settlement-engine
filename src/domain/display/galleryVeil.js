@@ -69,7 +69,7 @@
  * Pure; never mutates its inputs.
  */
 
-import { galleryMemberKey, pruneUserEdits, toPublicSafe } from './publicSafe.js';
+import { dropCrisisParts, galleryMemberKey, pruneUserEdits, toPublicSafe } from './publicSafe.js';
 import { deriveDefenseVulnerabilities } from './defenseDisplay.js';
 import { entityIdFor, eventIdFor, slugifyEntity } from '../dossier/entityLinks.js';
 import { deepClone } from '../clone.js';
@@ -332,7 +332,7 @@ export const GROUPING_REMOVERS = Object.freeze({
       if (SETTLEMENT_FLOOR.includes(k)) continue;
       if (HOOK_KEY_RE.test(k)) { delete s[k]; continue; }
       s[k] = dropHookKeys(s[k]);
-    }
+    } dropCrisisParts(s); // a crisis's parts are kept back with the plot hooks (233's twin)
   },
   // X-21c: the criminal services category (classifier category `criminal`).
   'block:services.criminal': (s) => {
