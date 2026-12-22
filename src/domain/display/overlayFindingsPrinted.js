@@ -3,7 +3,7 @@
  * (domain/aiOverlayVerifier.js) names its findings by inside kinds and keys; a page prints them here, by kind and then by name, A
  * to Z, a line once. A finding that is nothing a reader can see (an inside number of the record) has no line.
  */
-import { orderByName } from '../../design/organic/lookOrder.js';
+import { orderByName } from './nameOrder.js';
 import { formatCount } from '../formatNumber.js';
 import { humanizeToken } from './humanizeEngineTokens.js';
 import { institutionHouseLabel } from './institutionDisplayName.js';

@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { compareNames, orderByGroup, orderByName } from '../../src/design/organic/lookOrder.js';
 
-const SOURCE = readFileSync(new URL('../../src/design/organic/lookOrder.js', import.meta.url), 'utf8');
+const SOURCE = readFileSync(new URL('../../src/domain/display/nameOrder.js', import.meta.url), 'utf8');
 const names = (list) => list.map((x) => x.name);
 const shape = (groups) => groups.map((g) => [g.label, g.members.map((m) => m.name)]);
 const item = (name, group) => ({ name, group });

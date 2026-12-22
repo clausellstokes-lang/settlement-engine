@@ -116,4 +116,4 @@ export function orderedRoadmap(ledger = ROADMAP_LEDGER) {
   return orderByName((Array.isArray(ledger) ? ledger : []).filter(isValidRoadmapEntry), (e) => e.title)
     .sort((a, b) => rank(b.status) - rank(a.status));
 }
-import { orderByName } from '../design/organic/lookOrder.js'; // LISTS 163; at the end of the file, so no cited line moves
+import { orderByName } from '../domain/display/nameOrder.js'; // LISTS 163; at the end of the file, so no cited line moves

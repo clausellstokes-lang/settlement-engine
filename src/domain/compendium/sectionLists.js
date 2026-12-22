@@ -6,7 +6,7 @@
  */
 import { slugify } from '../../kernel/slugify.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
-import { orderByName } from '../../design/organic/lookOrder.js';
+import { orderByName } from '../display/nameOrder.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { formatCount } from '../formatNumber.js';
 import { crisisNamePrinted } from '../display/crisisNamePrinted.js';

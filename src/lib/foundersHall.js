@@ -469,4 +469,4 @@ export function composeChairLetter(answers) {
     .map((p) => `${p.label}\n\n${String(answers?.[p.key] ?? '').trim()}`)
     .join('\n\n---\n\n');
 }
-import { compareNames } from '../design/organic/lookOrder.js'; // LISTS 29; at the end of the file, so no cited line moves
+import { compareNames } from '../domain/display/nameOrder.js'; // LISTS 29; at the end of the file, so no cited line moves

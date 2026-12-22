@@ -1,4 +1,4 @@
-import { orderByName } from '../../design/organic/lookOrder.js';
+import { orderByName } from '../display/nameOrder.js';
 const SYMMETRIC_TYPES = new Set([
   'neutral',
   'trade_partner',
