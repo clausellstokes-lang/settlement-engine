@@ -120,6 +120,15 @@ describe('engine-generate: a posted town is measured before it is read', () => {
     }
   });
 
+  it('an object that says it has a length is held as a list of that length', async () => {
+    const refused = { status: 413, reply: { error: 'payload_too_large', maxEntries: 600 }, made: 0 };
+    for (const length of [601, 10_000_000, '601', [601], { n: 601 }]) {
+      expect(await regen({ npcs: { length } }), JSON.stringify(length)).toEqual(refused);
+      expect(await answer({ op: 'derive', seed: 's', config: {}, pins: { npcs: { length } } }), `derive ${JSON.stringify(length)}`).toEqual(refused);
+    }
+    for (const length of [600, 0, 'long', null]) expect((await regen({ npcs: { length } })).status, JSON.stringify(length)).toBe(422);
+  });
+
   it('a town of any depth is measured', async () => {
     const depth = 20_000;
     const deep = `${'[{"a":'.repeat(depth)}[${words(601).map((w) => `"${w}"`).join(',')}]${'}]'.repeat(depth)}`;
