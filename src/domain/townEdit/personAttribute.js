@@ -51,7 +51,7 @@ import { genRelNarrative } from '../../generators/powerGenerator.js';
 import { generatePressureSentence } from '../../generators/narrativeGenerator.js';
 import { allegianceOf } from '../people/allegiance.js';
 import { PERSONALITY_CLUSTER_OF, TIE_TYPE_TO_GOAL_SUBKIND } from '../../data/people/goalFamilies.js';
-import { wholeNameTest } from './removePerson.js';
+import { wholeNameTest } from './wholeName.js';
 import { FORMAT_CLASS, TYPED_NAME_MAX, typedBound, typedWords, namePoolOf } from './typedWords.js';
 // the name's pool, under this module's name as before
 export { namePoolOf } from './typedWords.js';
@@ -304,7 +304,7 @@ const SECRET_BOUND = new Set(['dangerous_presents_safe', 'compromised_presents_p
  * The person's own left out. @param {Rec} settlement @param {Rec} card
  * @returns {{ pool: 'title' | 'category', holderClass: string | null, rows: SecretRow[] }}
  */
-function secretRows(settlement, card) {
+export function secretRows(settlement, card) {
   const config = rec(settlement.config);
   const institutions = list(settlement.institutions);
   const tier = String(settlement.tier || 'town');

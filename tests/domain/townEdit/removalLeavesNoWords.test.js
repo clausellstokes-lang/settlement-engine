@@ -1,0 +1,38 @@
+/**
+ * NO NAME IS LEFT HANGING (REMOVING 1, (g)): a removed siege leaves none of its goals, secrets, notes or house descriptions; the record's
+ * own battery finds nothing new; and where a removed name still stands is found, a maker's own words apart from the rest.
+ */
+import { beforeAll, expect, test } from 'vitest';
+import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { applyTownChange } from '../../../src/domain/townEdit/door.js';
+import { recordBatteryFindings } from '../../../src/generators/recordBatteryFindings.js';
+import { namesStanding } from '../../../src/domain/townEdit/namesStanding.js';
+
+beforeAll(loadGenerationLawPayloads);
+
+test('a siege removed takes its words along', () => {
+  const s = JSON.parse(JSON.stringify(generateSettlementPipeline({ ...birthConfig({ settType: 'city', selectedStresses: ['under_siege'], selectedStressesRandom: false }), _seatLawVersion: 3 }, null, { seed: 'rm-words-1', customContent: {} })));
+  expect(s.npcs.some((p) => [p.goal?.intent?.short, p.goal?.intent?.long].some((i) => i?.family === 'CRISIS'))).toBe(true);
+  const known = new Set(recordBatteryFindings(s).map((f) => JSON.stringify(f)));
+  const done = applyTownChange({ id: 'w', settlement: s }, { kind: 'remove-crisis', type: 'under_siege' });
+  expect(done.ok).toBe(true);
+  const after = done.town.settlement;
+  expect(after.npcs.filter((p) => /\bsieg|besieg/i.test(JSON.stringify([p.goal?.short, p.goal?.long, p.secret]))).map((p) => [p.goal, p.secret])).toEqual([]);
+  expect(after.npcs.filter((p) => !p.secret).map((p) => p.id)).toEqual(after.npcs.filter((p) => !s.npcs.find((q) => q.id === p.id)?.secret).map((p) => p.id));
+  expect(after.institutions.filter((i) => /cut off by the siege|while the siege|siege lasts/i.test(String(i.desc))).map((i) => i.name)).toEqual([]);
+  expect(JSON.stringify(after.coherenceNotes ?? [])).not.toMatch(/active siege/);
+  expect(after.history.historicalEvents).toEqual(s.history.historicalEvents);
+  expect(recordBatteryFindings(after).filter((f) => !known.has(JSON.stringify(f)))).toEqual([]);
+});
+
+test('where a name still stands: whole words, a longer name of a standing house aside, the maker\'s words apart', () => {
+  const town = {
+    institutions: [{ name: 'Water mill', desc: 'The Water mill grinds for all.' }],
+    npcs: [{ id: 'npc_mill', goal: { short: 'Buy the Mill back.' }, _userEdits: { hook: { value: 'Hides in the Mill.' } } }],
+    config: { note: 'Mill' }, economicState: { chains: [{ resourceKey: 'Mill' }], situationDesc: 'Iron is dear.' },
+  };
+  expect(namesStanding(town, 'Mill')).toEqual({ parts: ['npcs'], own: ['npcs'] });
+  expect(namesStanding(town, 'iron')).toEqual({ parts: [], own: [] });
+  expect(namesStanding(town, 'iron', { anyCase: true })).toEqual({ parts: ['economicState'], own: [] });
+});

@@ -23,7 +23,8 @@
  *   R-5 a crisis's cast role or lever the person held is cast again by domain/crisis/crisisCast.js :: deriveCrisisCast
  *       on the town as it now stands, that one row alone taken (`stress` and `stressors` together); a role no one can
  *       take is dropped (`role_empty`), a lever no one holds is left with no holder (`lever_empty`).
- *   R-7 the seat: where the person held it, it passes to whoever the seat's own reader now reads (`seat_passed`), or
+ *   R-7 the seat: under a crown it goes to the ruler's nearest kin of the town (crownHeir.js, REMOVING 1); else, where the
+ *       person held it, it passes to whoever the seat's own reader now reads (`seat_passed`), or
  *       stands empty with no holder and no mark (`seat_empty`): never the succession crisis's `vacant` mark.
  *   R-8 an institution whose only face they were is left so (`no_face`); a power left with no member (`no_member`).
  *   R-9 the maker's words on the removed person leave with the card and are listed (`makers_words_on_removed`); the
@@ -47,13 +48,11 @@
 import { createPRNG } from '../../kernel/prng.js';
 import { onStream } from '../../generators/people/representatives.js';
 import { drawTies } from '../../generators/people/ties.js';
-import { dealGoals, refuseWantsBesideSecrets } from '../../generators/people/goals.js';
-import { dealRareSecrets, rareRowOf } from '../../generators/people/rareSecrets.js';
-import { boundReflexives } from '../../data/people/personMention.js';
-import { generateCrimeLevel } from '../../generators/npcGenerator.js';
-import { generatePressureSentence, genSettSummary } from '../../generators/narrativeGenerator.js';
+import { goalsAnew, secretsAnew } from './wordsAnew.js';
+import { wholeNameTest } from './wholeName.js';
+import { crownPasses, governmentOfNewRuler } from './crownHeir.js';
+import { generatePressureSentence } from '../../generators/narrativeGenerator.js';
 import { genRelNarrative } from '../../generators/powerGenerator.js';
-import { factsOf } from '../facts/factsOf.js';
 import { assignHandlers } from '../people/allegiance.js';
 import { deriveCrisisCast } from '../crisis/crisisCast.js';
 import { STRESS_SEVERITY_WEIGHT } from '../../generators/stressGenerator.js';
@@ -62,13 +61,13 @@ import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { galleryMemberKey } from '../display/publicSafe.js';
 import { parseVeilAddress, VEIL_OVERRIDE_KEY } from '../display/galleryVeil.js';
 
+export { wholeNameTest };
+
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 /** @typedef {import('./delta.js').LeftLine} LeftLine */
 
 export const REMOVE_PERSON = 'remove-person';
-/** How many times a secret's writer is asked before the secret is emptied. */
-const SECRET_TRIES = 8;
 /** Keys the last walk does not read: the forge's receipts of how the town was made, and the request. */
 const UNWALKED = new Set(['simulationTrace', 'generationCoherenceReceipt', 'config']);
 
@@ -80,18 +79,6 @@ const list = (v) => (Array.isArray(v) ? v.map(rec) : []);
 const text = (v) => (typeof v === 'string' ? v : '');
 /** A person's name without a trailing note in brackets, as the town's lines name them. @param {unknown} n */
 const bareName = (n) => text(n).replace(/\s*\(.*\)$/, '').trim();
-/** @param {string} s */
-const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-/**
- * A test for a name as whole words (a letter or a digit on neither side), or null where no name can be read safely.
- * @param {string} name
- * @returns {RegExp|null}
- */
-export function wholeNameTest(name) {
-  return name.length > 1 ? new RegExp(`(?<![\\p{L}\\p{N}])${escape(name)}(?![\\p{L}\\p{N}])`, 'u') : null;
-}
-
 /** Every string under a value, with its path. @param {unknown} v @param {string} at @param {Array<[string, string]>} out */
 function strings(v, at, out) {
   if (typeof v === 'string') out.push([at, v]);
@@ -173,6 +160,8 @@ function apply(settlement, change) {
       touch(String(p.id), 'memberships', 'rank_closed');
     });
   }
+  // THE CROWN (REMOVING 1, (d)): under a crown the seat goes to the ruler's nearest kin, before the power's next first
+  if (seatBefore.id === id) for (const [who, cause] of crownPasses(settlement, id)) touch(who, 'memberships', cause);
   // R-8: a house with no one to speak for it; a power with no member
   const house = rec(gone.institution);
   if (house.kind === 'house' && text(house.key) && !people.some((p) => rec(p.institution).key === house.key)) {
@@ -221,38 +210,15 @@ function apply(settlement, change) {
   };
   const regoal = new Set(people.filter(goalNames).map((p) => String(p.id)));
   if (regoal.size) {
-    const keep = new Set(people.map((p) => String(p.id)).filter((pid) => !regoal.has(pid)));
-    const dealt = list(dealGoals(settlement, people, relationships, root.fork('goals'), { keep }));
-    const refused = list(refuseWantsBesideSecrets(settlement, dealt, relationships, { keep, receiptsOf: dealt }));
-    people = refused.map((p) => (regoal.has(String(p.id)) ? rec(boundReflexives(p)) : p));
+    goalsAnew(settlement, regoal, root.fork('goals'));
     for (const pid of regoal) touch(pid, 'goal', 'goal_named_removed');
-    settlement.npcs = people;
   }
 
   // R-1: the secrets that name the person, by their own writers
-  const resecret = people.filter((p) => p.secret && namesGone([rec(p.secret).what, rec(p.secret).stakes]));
-  const rare = resecret.filter((p) => rareRowOf(p.secret));
-  if (rare.length) {
-    const named = list(dealRareSecrets(settlement, people, relationships, { seed: String(seed), keep: new Set(people.map((p) => String(p.id))) }));
-    people = named;
-    settlement.npcs = people;
-    for (const p of rare) touch(String(p.id), 'secret', 'secret_named_removed');
-  }
-  const summary = { ...genSettSummary(settlement), facts: () => factsOf(settlement) };
-  for (const was of resecret.filter((p) => !rareRowOf(p.secret))) {
-    const at = people.findIndex((p) => p.id === was.id);
-    const card = people[at];
-    if (!namesGone([rec(card.secret).what, rec(card.secret).stakes])) continue;
-    const held = new Set(people.filter((p) => p !== card).map((p) => text(rec(p.secret).what)).filter(Boolean));
-    let secret = null;
-    for (let n = 0; n < SECRET_TRIES && !secret; n += 1) {
-      secret = onStream(root.fork('secret').fork(String(card.id)).fork(String(n)), () => generateCrimeLevel(card, at, summary, people, /** @type {never} */ (held)));
-    }
-    people[at] = { ...card, secret: secret || null };
-    touch(String(card.id), 'secret', 'secret_named_removed');
-    if (!secret) left.push({ thing: { kind: 'person', id: String(card.id) }, cause: 'secret_empty' });
-  }
-  settlement.npcs = people;
+  const secrets = secretsAnew(settlement, (secret) => namesGone([secret.what, secret.stakes]), root.fork('secret'));
+  people = list(settlement.npcs);
+  for (const pid of secrets.touched) touch(pid, 'secret', 'secret_named_removed');
+  for (const pid of secrets.emptied) left.push({ thing: { kind: 'person', id: pid }, cause: 'secret_empty' });
 
   // R-3: the prominent tie, then the pressure line (which reads it), by their writers
   /** @type {DeltaLine[]} */
@@ -316,7 +282,10 @@ function apply(settlement, change) {
   // R-7: the seat passes to whoever its own reader now reads, or stands empty with no mark
   if (seatBefore.id === id && governing) {
     const next = rec(seatCandidatesOf(settlement)[0]);
-    if (text(next.id)) left.push({ thing: { kind: 'power', name: governing }, cause: 'seat_passed', where: `${id} > ${text(next.id)}` });
+    if (text(next.id)) {
+      if (governmentOfNewRuler(settlement)) delta.push({ op: 'change', thing: { kind: 'part', name: 'powerStructure' }, cause: 'seat_passed' });
+      left.push({ thing: { kind: 'power', name: governing }, cause: 'seat_passed', where: `${id} > ${text(next.id)}` });
+    }
     else left.push({ thing: { kind: 'power', name: governing }, cause: 'seat_empty' });
   }
 

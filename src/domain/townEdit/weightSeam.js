@@ -22,6 +22,7 @@
  */
 import { weighTown } from './townWeight.js';
 import { workTown } from './houseWorking.js';
+import { heldSeatOf } from './heldSeat.js';
 import { layIncomeShares } from '../../generators/weightPass.js'; // INCOME SHARES 3, unit 4: the reckoner, laid as the making lays it
 
 /** @typedef {Record<string, any>} Rec */
@@ -40,7 +41,7 @@ const laid = (f) => f.own === true && typeof f.institution === 'string';
  * @param {Rec} settlement
  */
 export function simulatorsFigures(settlement) {
-  const worked = rec(workTown(settlement, list(settlement.institutions), { unweighed: true })); // TOWN SECOND 1: the simulator's own figures, its pass of weight not run
+  const worked = rec(workTown(settlement, list(settlement.institutions), { unweighed: true, holdSeat: heldSeatOf(settlement) })); // TOWN SECOND 1: the simulator's own figures, its pass of weight not run
   const workedPower = new Map(list(rec(worked.powerStructure).factions).map((f) => [String(f.faction), f.power]));
   const factions = list(rec(settlement.powerStructure).factions).filter((f) => !laid(f))
     .map((f) => (workedPower.has(String(f.faction)) ? { ...f, power: workedPower.get(String(f.faction)) } : f));
