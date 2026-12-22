@@ -21,7 +21,7 @@ import { Pill } from '../primitives/Pill.jsx';
 import { type, palette, space, factionColors, pt } from '../theme.js';
 import { cap, label, humanize, hookText, plural } from '../lib/format.js';
 import { anchorTarget } from '../primitives/EntityRef.jsx';
-import { institutionDisplayName, institutionHouseLabel } from '../../domain/display/institutionDisplayName.js';
+import { institutionDisplayName, institutionHouseLabel, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
 import { institutionBackers } from '../../domain/dossier/powerSupport.js';
 import { edged } from '../../design/edgedBox.js';
 // TAIL-EXPORTS-PDF-2 (rulings E3/E17): under a crisis a house or a service row that lives on what it stops is marked by
@@ -290,7 +290,7 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
           <Text style={{ ...type.label_plain, fontSize: pt['7'], color: palette.muted }}>Services</Text>
           {services.map((svc, i) => (
             <Text key={`sv-${idx}-${i}`} style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second }}>
-              <Text style={{ color: palette.ink }}>{institutionHouseLabel(svc.name)}</Text>
+              <Text style={{ color: palette.ink }}>{nameMarkPrinted(institutionHouseLabel(svc.name))}</Text>
               {((d) => (d ? `: ${d}` : ''))(markedOnPage(town, 'service', svc, svc.desc))}
             </Text>
           ))}

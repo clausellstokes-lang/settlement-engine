@@ -10,6 +10,7 @@
 import { swatch } from '../../theme.js';
 import { markWordOf } from '../tabHelpers';
 import { houseNameShownIn } from '../../../domain/display/churchLinesElsewhere.js'; // U1b (3)
+import { nameMarkPrinted } from '../../../domain/display/institutionDisplayName.js';
 import { institutionProvenanceOf } from '../../../domain/provenance/rosterProvenance.js';
 import { isFabricInstitution } from '../../../data/institutionalCatalog.js';
 import { houseBacksShownOf } from '../../../domain/dossier/powerSupport.js';
@@ -124,7 +125,7 @@ export function institutionsWithServices(settlement, { audience = 'player' } = {
         // display leaf every surface reads: no catalogue count range, household range, gate or
         // condition ("Dwellings (1-8)" reads "Dwellings"; "Inn (multiple)" reads "Inns"), the in-world
         // qualifiers kept. The raw name stays the join key (`key` above) and the React key.
-        label: houseNameShownIn(inst, settlement), // SOUTH ASIAN BUILD 2, U1b (3) (N-6): the name as this town prints it; the order and the search read it
+        label: nameMarkPrinted(houseNameShownIn(inst, settlement)), // SOUTH ASIAN BUILD 2, U1b (3) (N-6): the name as this town prints it; the order and the search read it
         services: byInstitution.get(key) || [],
         backs: backers.get(key) || [],
         // PEOPLE-6 LINKS: the house's representative (null for a house with no face)

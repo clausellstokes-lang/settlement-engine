@@ -14,7 +14,7 @@ import { formatCount } from '../../domain/formatNumber.js';
 // The reader's word for a size (P38, 2026-12-06): the generated artifact keeps the token-cased
 // 'Thorp'; what a reader sees is SIZE_LABEL's 'Thorpe', as on Create, the Gallery and the Guide.
 import { SIZE_LABEL } from '../../config/tierFacts.js';
-import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
+import { institutionDisplayName, nameMarkPrinted, foldNameMarks } from '../../domain/display/institutionDisplayName.js';
 import { institutionAnchor } from './institutionSearchEntries.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
 import { DOOR } from '../../lib/underDevelopment.js';
@@ -435,7 +435,7 @@ function printedCardText(inst) {
     ['Services', f.services && f.services.join(', ')],
     ['Flows into', f.flowsInto && f.flowsInto.join(', ')],
   ].filter(([, v]) => v).map(([label, v]) => `${label}: ${v}`);
-  return [institutionDisplayName(inst), inst.required ? 'Core' : '', inst.category || '', catalogText(inst), ...lines].join('');
+  return [foldNameMarks(institutionDisplayName(inst)), inst.required ? 'Core' : '', inst.category || '', catalogText(inst), ...lines].join('');
 }
 // A service that bears another institution's printed name is a link to that institution's row (`addressOf`).
 function InstitutionFacts({ inst, addressOf }) {
@@ -484,7 +484,7 @@ export function InstitutionsTab({ _config, search }) {
     // H7 (the owner, 2026-11-10: "the institution page should show ALL institutions"):
     // no first-48 cut and no cap on a search.
     if (!search) return pool;
-    const q = search.toLowerCase();
+    const q = foldNameMarks(search.toLowerCase());
     // §934.13 — the DISPLAYED label is searchable too, or a reader who types the words
     // printed on the card in front of them gets no results. The raw key stays searchable
     // so a DM who knows the engine's spelling still finds the entry.
@@ -496,7 +496,7 @@ export function InstitutionsTab({ _config, search }) {
   // whole, so the same narrowing is done here: a row the match above keeps is shown only when the card's text
   // (`printedCardText`) holds the string the filter reads (trimmed, case folded).
   const shown = useMemo(() => {
-    const q = String(search || '').trim().toLowerCase();
+    const q = foldNameMarks(String(search || '').trim().toLowerCase());
     if (!q) return filtered;
     return filtered.filter((i) => printedCardText(i).toLowerCase().includes(q));
   }, [filtered, search]);
@@ -551,7 +551,7 @@ export function InstitutionsTab({ _config, search }) {
           {/* id: the global search's landing anchor for this institution (H6). */}
           {k.rows.map((inst) => (
             <RollRow key={nameOf(inst)} id={institutionAnchor(nameOf(inst))}
-              name={institutionDisplayName(inst)}
+              name={nameMarkPrinted(institutionDisplayName(inst))}
               core={inst.required ? 'Core' : null}
               coreTitle="Always appears at this size."
               open={!!search}

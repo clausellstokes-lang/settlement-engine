@@ -7,9 +7,11 @@
  * @enforced-by tests/components/sectionSearch.test.jsx
  */
 
+import { foldNameMarks } from '../../domain/display/institutionDisplayName.js'; // a curled mark and a straight one are one (row 336)
+
 // The words of a text, lowercased; none for a text of spaces.
 export function wordsOf(text) {
-  return String(text || '').toLowerCase().split(/\s+/).filter(Boolean);
+  return foldNameMarks(String(text || '').toLowerCase()).split(/\s+/).filter(Boolean);
 }
 
 // The text as the search reads it: its words joined by one space ('' for a text of spaces).
@@ -19,6 +21,6 @@ export function searchText(text) {
 
 // Whether every word is found in one of the strings (an absent string is skipped).
 export function everyWord(words, strings) {
-  const low = strings.filter(Boolean).map((s) => String(s).toLowerCase());
+  const low = strings.filter(Boolean).map((s) => foldNameMarks(String(s).toLowerCase()));
   return words.every((w) => low.some((s) => s.includes(w)));
 }

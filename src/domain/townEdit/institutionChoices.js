@@ -11,7 +11,7 @@
  */
 import { getFullCatalogWithTierMeta } from '../../data/institutionLookups.js';
 import { institutionFacts } from '../compendium/institutionFacts.js';
-import { institutionDisplayName } from '../display/institutionDisplayName.js';
+import { institutionDisplayName, foldNameMarks } from '../display/institutionDisplayName.js';
 import { institutionSizes } from './institutionSizes.js';
 import { institutionFit } from './institutionFit.js';
 import { institutionAbsorbs } from './institutionAbsorbs.js';
@@ -46,9 +46,10 @@ function compendiumEntries() {
 /**
  * The page's search: a row is kept where its name, its printed name, its text, its class or a tag holds the typed
  * words (case folded), as `InstitutionsTab`'s first match reads them (CatalogTabs.jsx, the `filtered` memo).
- * @param {Record<string, any>} entry @param {string} q the typed words, case folded
+ * @param {Record<string, any>} entry @param {string} typed the typed words, case folded
  */
-function searchHolds(entry, q) {
+function searchHolds(entry, typed) {
+  const q = foldNameMarks(typed);
   return String(entry.name || '').toLowerCase().includes(q)
     || institutionDisplayName(entry).toLowerCase().includes(q)
     || String(entry.desc || '').toLowerCase().includes(q)

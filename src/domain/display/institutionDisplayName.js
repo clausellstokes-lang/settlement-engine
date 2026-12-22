@@ -146,6 +146,31 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   'Price stabilisation':        'Price stabilization',
 });
 
+/**
+ * THE NAME'S MARK, AS PRINTED (second pass, row 336). The catalogue's names carry the straight typewriter mark, and every
+ * written line of the site the curled one. A PRINT site hands the finished label here last. What is stored, compared,
+ * withheld from a reader or used as a key stays on the straight spelling, so the two seams above hand it back as before;
+ * whatever looks a printed name up reads either mark (`foldNameMarks`). A maker's own name is never changed: only a label
+ * of the catalogue is, and `tests/domain/display/nameMarkPrinted.test.js` reads the catalogue for one this list lacks.
+ */
+const LABELS_WITH_A_MARK = new Set([
+  "woodcutter's camp", "lord's overseer", "fisher's landing", "hunter's lodge", "lord's steward", "adventurers' charter hall",
+  "travellers' inn", "carriers' hiring hall", "cartographer's workshop", "veteran's lodge", "caravaneer's post", "carriers' guild",
+  "harbour master's office", "cobbler's guild", "tailor's guild", "lord's appointee", "warden's lodge", "wizard's tower",
+  "mages' guild", "furrier's district", "caravan masters' exchange", "chroniclers' exchange", "cartographer's guild",
+  "enchanter's shop", "multiple adventurers' guilds", "sage's quarter", "thieves' guild chapter", "mages' district",
+  "thieves' guild", "assassins' guild", "traveller's prayer",
+]);
+
+/** @param {string} label a label the seam gave @returns {string} the label as printed */
+export function nameMarkPrinted(label) {
+  if (typeof label !== 'string' || !label.includes("'")) return label;
+  return LABELS_WITH_A_MARK.has(label.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase()) ? label.replace(/'/g, '\u2019') : label;
+}
+
+/** Either mark read as one, for a search. @param {string} text @returns {string} */
+export const foldNameMarks = (text) => text.replace(/\u2019/g, "'");
+
 /** Case-insensitive index, mirroring `identityForInstitution`'s tolerance. */
 const DISPLAY_BY_LOWER = new Map(
   Object.entries(INSTITUTION_DISPLAY_NAMES).map(([key, label]) => [key.toLowerCase(), label]),

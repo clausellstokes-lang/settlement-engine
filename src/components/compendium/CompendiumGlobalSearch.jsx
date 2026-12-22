@@ -13,6 +13,7 @@
  * `domain/compendium/searchIndex.js`; this component is presentational.
  */
 
+import { foldNameMarks } from '../../domain/display/institutionDisplayName.js';
 import { useState, useRef, useEffect, useMemo } from 'react';
 import IconButton from '../primitives/IconButton.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -35,11 +36,11 @@ import { compendiumGlobalSearchIndex } from './institutionSearchEntries.js';
  * @param {ReadonlyArray<{ term: string, category: string }>} index
  */
 export function matchCompendium(query, index) {
-  const q = String(query || '').trim().toLowerCase();
+  const q = foldNameMarks(String(query || '').trim().toLowerCase());
   if (!q) return [];
   const hits = [];
   for (const e of index) {
-    const term = e.term.toLowerCase();
+    const term = foldNameMarks(e.term.toLowerCase());
     const at = term.indexOf(q);
     if (at !== -1) hits.push({ e, rank: 0, at });
     else if (String(e.category || '').toLowerCase().includes(q)) hits.push({ e, rank: 1, at: 0 });

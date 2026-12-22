@@ -6,7 +6,7 @@
  * @enforced-by tests/components/formSaysWhatForgeDoes.test.jsx
  */
 import { institutionalCatalog } from '../../data/institutionalCatalog.js';
-import { institutionDisplayName, institutionHouseLabel } from '../../domain/display/institutionDisplayName.js';
+import { institutionDisplayName, institutionHouseLabel, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
 import { lineBritish } from '../../domain/display/servicesLineBritish.js';
 
 /** The labels two or more rows of the catalogue share without their brackets. @type {Set<string> | null} */
@@ -28,11 +28,11 @@ function sharedLabels() {
 /** @param {string} name the stored name @returns {string} the name the form prints */
 export function houseNamePrinted(name) {
   const label = institutionHouseLabel(name);
-  return sharedLabels().has(label) ? institutionDisplayName(name) : label;
+  return nameMarkPrinted(sharedLabels().has(label) ? institutionDisplayName(name) : label);
 }
 
 /** @param {string} name a service's stored name @returns {string} the name the form prints */
-export const serviceNamePrinted = (name) => institutionDisplayName(name);
+export const serviceNamePrinted = (name) => nameMarkPrinted(institutionDisplayName(name));
 
 /** @param {unknown} line a catalogue line @returns {string} the line in the one spelling */
 export const linePrinted = (line) => lineBritish(line);
