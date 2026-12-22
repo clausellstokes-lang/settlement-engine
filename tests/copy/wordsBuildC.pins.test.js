@@ -100,8 +100,8 @@ export const ROWS = [
   ['RULED-4', 'DS4', 'src/components/settlements/CampaignImportPanel.jsx', 'never changes the mechanics', 'Kept as written and shown in the chronicle; they change nothing in play.'],
   // RULED-6: the privacy panel, the image block, the recovery prose, Preferences, deletion.
   ['RULED-6', 'P10', 'src/components/PrivacySettings.jsx', "You're helping improve the generator", 'id="research" title="Forge research"'],
-  ['RULED-6', 'P14', 'src/components/PrivacySettings.jsx', 'AI-prose research (coming later)', 'id="ai_prose" title="AI-prose research"'],
-  ['RULED-6', 'P15', 'src/components/PrivacySettings.jsx', 'Reserved for future prose-quality research.', 'desc="This switch is off and controls nothing."'],
+  ['RULED-6', 'P14', 'src/components/PrivacySettings.jsx', 'AI-prose research (coming later)', null], // row 988 (LONG PAGES 3): the switch left; was 'id="ai_prose" title="AI-prose research"'
+  ['RULED-6', 'P15', 'src/components/PrivacySettings.jsx', 'Reserved for future prose-quality research.', null], // row 988: its line left with it; was 'desc="This switch is off and controls nothing."'
   ['RULED-6', 'P16', 'src/components/PrivacySettings.jsx', 'note="Not used yet."', null],
   ['RULED-6', 'ID3', 'src/components/account/AccountIdentitySection.jsx', 'never leaves this browser', 'anything your camera recorded in it, stays in this browser.'],
   ['RULED-6', 'ID4', 'src/components/account/AccountIdentitySection.jsx', 'which is a perfectly good way to appear', null],
@@ -126,7 +126,7 @@ export const ROWS = [
   ['BY-MESSAGE', 'P13', 'src/components/PrivacySettings.jsx', 'anonymous, aggregate market research', 'desc="Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Only totals across many players are shared."'],
   ['BY-MESSAGE', 'EP7', 'src/lib/emailPreferences.js', "label: 'Referral rewards'", null],
   ['BY-MESSAGE', 'EP9', 'src/components/account/AccountEmailPreferencesSection.jsx', 'are always sent and are not affected by these settings', 'Mail about your account is sent whatever these settings say.'],
-  ['BY-MESSAGE', 'ID7', 'src/components/account/AccountIdentitySection.jsx', 'Show my name and image publicly', 'Your public name appears on what you publish to the Gallery, and your image beside it on the settlements you publish.'], // (54), the chair's (52)(e): was 'Your public name appears on what you publish to the Gallery. Your image is shown only on this page.'
+  ['BY-MESSAGE', 'ID7', 'src/components/account/AccountIdentitySection.jsx', 'Show my name and image publicly', 'Anyone can see your public name: on your page in the Gallery, on what you share and on your comments. Your\n        image stands beside it on the settlements you share in the Gallery.'], // (54), the chair's (52)(e): was 'Your public name appears on what you publish to the Gallery. Your image is shown only on this page.'
   ['BY-MESSAGE', 'TK9', 'src/components/account/AccountTickets.jsx', "{creating ? 'Creating…' : 'Create ticket'}\n          </Button>\n        </div>", 'The ticket records your browser and system.'],
   // C17 and B6 (ruled by message): the Library's delete confirms. The export sentence stays: a free account can export
   // a copy today (Account, Data and privacy, "Export data").

@@ -17,14 +17,15 @@ import { render, cleanup } from '@testing-library/react';
 
 import TermsPage from '../../src/components/legal/TermsPage.jsx';
 
-// The five refund sub-topics that must survive the move (former section
-// headings, now bold lead-in labels).
+// The five refund sub-topics that must survive the move. Three stand under h3 heads of their own;
+// how to ask for a refund opens the section, and the Founder's stands in the chairs' own section
+// (LONG PAGES 3, 2026-12-22, the owner's new text; before: five bold lead-in labels).
 const REFUND_TOPICS = [
-  'Narrative credits',
-  'The single dossier PDF',
-  'Cartographer subscription',
-  'Founder Lifetime',
-  'How to request a refund',
+  'Narration',
+  'Dossier PDF',
+  'Cancelling your plan',
+  'It has no price and no checkout, so there is nothing to refund.',
+  'To ask about billing, or for a refund',
 ];
 
 describe('TermsPage — Refunds and cancellation subsection', () => {
@@ -51,7 +52,7 @@ describe('TermsPage — Refunds and cancellation subsection', () => {
     // The verbatim refund semantics are preserved (spot-check the load-bearing
     // clauses the owner called out).
     expect(container.textContent).toContain('its credit is returned automatically');
-    expect(container.textContent).toContain('the download right for it is forfeited');
+    expect(container.textContent).toContain('If you delete the settlement, your right to download its PDF goes with it.');
     expect(container.textContent).toContain('except where consumer law in your jurisdiction requires it');
 
     // The refund-request support mailto lives inside the subsection.
@@ -59,10 +60,10 @@ describe('TermsPage — Refunds and cancellation subsection', () => {
     expect(mailto).toBeTruthy();
   });
 
-  it('billing section points at the subsection, not the retired Refunds page', () => {
+  it('the subsection stands under its own name, and nothing points at the retired Refunds page', () => {
     const { container } = render(<TermsPage />);
     const text = container.textContent;
-    expect(text).toContain('Refunds and cancellation section');
+    expect(text).toContain('Refunds and cancellation');
     expect(text).not.toContain('on the Refunds page');
   });
 });
@@ -72,19 +73,20 @@ describe('TermsPage — where ownership is exercised', () => {
 
   // RULED-5 row L1: the Portability Covenant is retired (RULED-4 1.2), so the Terms
   // "Your content" section names where export, import and deletion are done (the
-  // Account page) and where deletion's reach is set out (the Privacy page), and it
-  // links no retired address.
-  it('the content section opens the Account page and the Privacy page, not /covenant', () => {
+  // Account page). Where deletion's reach is set out (the Privacy policy) stands in the last section
+  // since LONG PAGES 3 (2026-12-22), and no section links a retired address.
+  it('the content section opens the Account page, the last one the Privacy policy, not /covenant', () => {
     const { container } = render(<TermsPage />);
     expect(container.textContent.length, 'the Terms page rendered almost nothing').toBeGreaterThan(400);
     const section = container.querySelector('#terms-content').closest('section');
     const account = section.querySelector('a[href="/account"]');
     expect(account, 'the content section has no door to the Account page').toBeTruthy();
     expect(account.textContent).toBe('Account page');
-    const privacy = section.querySelector('a[href="/privacy"]');
-    expect(privacy, 'the content section has no door to the Privacy page').toBeTruthy();
-    expect(privacy.textContent).toBe('Privacy page');
-    expect(section.querySelector('a[href="/covenant"]'), 'the Terms still link the retired covenant').toBeNull();
+    const leaving = container.querySelector('#terms-contact').closest('section');
+    const privacy = leaving.querySelector('a[href="/privacy#privacy-deletion"]');
+    expect(privacy, 'the last section has no door to the Privacy policy').toBeTruthy();
+    expect(privacy.textContent).toBe('Privacy policy');
+    expect(container.querySelector('a[href="/covenant"]'), 'the Terms still link the retired covenant').toBeNull();
   });
 });
 

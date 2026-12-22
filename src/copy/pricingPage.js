@@ -110,9 +110,9 @@ export const pricingPage = {
       },
       estimate: 'Dollar figures use the {credits}-credit pack’s price per credit.',
       // VERIFIED at the edges (creditFlow.ts runCreditedCall; generate-narrative
-      // refundPolicy.ts): a failed task refunds automatically. Partial-success
-      // nuance carried in the FAQ, not silently dropped.
-      failurePolicy: 'A task that fails refunds its credits automatically, except a daily-life narration that fails after a paragraph has reached you.',
+      // refundPolicy.ts): a failed task refunds automatically. The two
+      // exceptions are the FAQ's own, word for word, and the Terms'.
+      failurePolicy: 'A task that fails refunds its credits automatically, and you keep any text that had already arrived. They are spent if you leave the page while it runs, or if it reached its end with at least half of it written.',
       workedHeading: 'What a month costs',
       worked: [
         { persona: 'A weekly-table DM', formula: 'interpret ×4 + brief ×2', tasks: [['interpret', 4], ['brief', 2]] },
@@ -180,7 +180,7 @@ export const pricingPage = {
         q: 'What happens to my settlements if I cancel?',
         // The honest data-longevity answer (migration 023's actual semantics):
         // over-cap saves get a retention window, not silent survival.
-        a: 'Your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported for {retentionMonths} months, then are removed. A settlement whose PDF you bought is kept.',
+        a: 'Your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported for {retentionMonths} months, then are deleted. A settlement whose PDF you bought is kept.',
       },
       {
         q: 'Do credits expire?',
@@ -192,7 +192,7 @@ export const pricingPage = {
       },
       {
         q: 'What if an AI task fails?',
-        a: 'Its credits come back, except for a daily-life narration that fails after a paragraph has reached you. If a later step fails, you keep what was made.',
+        a: 'Its credits come back, and you keep any text that had already arrived. They are spent if you leave the page while it runs, or if it reached its end with at least half of it written.',
       },
       {
         q: 'Do I need a card to try it?',

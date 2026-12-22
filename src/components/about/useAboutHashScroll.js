@@ -22,6 +22,10 @@ import { useEffect } from 'react';
  * Runs once per mount, after paint (rAF), so the sections exist to be found. The
  * scroll is INSTANT, not smooth: the motion law allows a settle micro-fade at
  * most, and a long smooth scroll on arrival reads as the page running away.
+ *
+ * It lands ONCE MORE when the page's letters have arrived, for a cold page is first
+ * set in the fallback face and grows under the reader when its own comes in (/privacy
+ * by 432 px at the desk). A reader who has moved since is left where they are.
  */
 export default function useAboutHashScroll() {
   useEffect(() => {
@@ -29,12 +33,18 @@ export default function useAboutHashScroll() {
     let id = '';
     try { id = decodeURIComponent(window.location.hash.replace(/^#/, '')); } catch { id = ''; }
     if (!id) return undefined;
+    let gone = false;
     const raf = window.requestAnimationFrame(() => {
       const el = document.getElementById(id);
       // An unknown fragment is a no-op, never a throw and never a jump: an old
       // link with a fragment we retired should still show the page it names.
-      if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ block: 'start' });
+      if (!el || typeof el.scrollIntoView !== 'function') return;
+      el.scrollIntoView({ block: 'start' });
+      const landedAt = window.scrollY;
+      document.fonts?.ready?.then(() => {
+        if (!gone && window.scrollY === landedAt) el.scrollIntoView({ block: 'start' });
+      });
     });
-    return () => window.cancelAnimationFrame(raf);
+    return () => { gone = true; window.cancelAnimationFrame(raf); };
   }, []);
 }

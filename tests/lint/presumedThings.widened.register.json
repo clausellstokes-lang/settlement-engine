@@ -711,14 +711,8 @@
    [
     "market",
     "after-base: words-2026-12",
-    "Telemetry consent has four plain-language settings in Account then Privacy and data: essential product telemetry, the re",
-    "12509f06279b88a4"
-   ],
-   [
-    "market",
-    "after-base: owner-129-s14",
-    "Telemetry never includes your private campaign text, NPC secrets, or personal notes. What you save to your account is st",
-    "80a4e3c7cb63805f"
+    "“Market research” is off until you turn it on. Combined, anonymous statistics on which kinds of settlement people make, ",
+    "588712edbe277de5"
    ]
   ],
   "src/components/library/LibraryToolbar.jsx": [
