@@ -52,6 +52,9 @@ Files: 244, 250, 252, 256, 257, and 228 to 242 by the chair's word. All of it is
   writes on a card is held to its writers' code, so that a new key goes red.
 - 2eab952eff 257_small_cures.sql (READER 1): every view is counted; a settlement whose picture's address is no web address can be saved again.
   smallCures.pglite.test.js; the views tried with twelve sessions beside the maker's own on a scratch Postgres 16.
+- 2d9f539da0 (257, more; READER 1 and READER 4) a share that is served, of an income or of a power, is a share of the rows that are served, by the page's
+  own rule, on every road and in an import; servedSharesAddUp.pglite.test.js. Two register rows NOBODY.
+- 5b2149de42 (256, more) 253's line in queue_operator_broadcast, which both files state.
 - (250) 20,000 ordinary events of eight kinds: the night's count and every report answer the same rows before and after.
 - Every line of the three files has a plant that reds its case, taken out.
 - f9a6d5071b and the merge after it: the server ground (7db15a069c, 071a692849). No clash; none of its files states a function of 244, 250 or 252.
@@ -72,6 +75,7 @@ Files: 244, 250, 252, 256, 257, and 228 to 242 by the chair's word. All of it is
 - 252, four lines beside READER 1's draft: (B2) the move is written in the transfer's record; (D) the new holder's profile is held first, as (F) holds
   it; (D2) a reversal gives the first holder the day of their own payment back; (K) the line of descent carries the name of its own seat.
 - 257: the settlements whose picture's address is emptied take that day as their last change.
+- 257: the import's road is _shared_veil_whole (226), so that function is stated again as well.
 
 ## RE-AIMED, BY THE CHAIR'S WORD
 - b5249e7a59 surveyorProbeTierSql: a stand-in for account_is_active in its own small schema; no assertion moved.
@@ -81,6 +85,9 @@ Files: 244, 250, 252, 256, 257, and 228 to 242 by the chair's word. All of it is
 - 767faa2bad referralFunnelTelemetry, the migrations that write the referral tables: 244_limits.sql beside 107 (red from d88ca31e81 to it).
 - 38843cf85e migration213AccessClosures, three functions and one rule fewer for a client.
 - f9130a5c21 hostedDefaultGrants, two functions and one rule fewer for a client, ANYONE 60 to 58.
+- 0f39a39f77 profileRpcs: the account's three columns, and a stand-in for is_current_session, in its own small schema; no assertion moved.
+- 4f068e7827 sharedCopyFollowsThePage: what stays holds the shares the page deals; 913dcb099b servedHeldCopies: the expected copy with
+  its shares dealt (sent to the chair with this push).
 
 ## SIGNED BY THE SEAT
 - tests/lint/.migration-searchpath-baseline.json: two rows out (reactivate_free_settlement, update_external_name), five by 256 and one by 257, as the guard asks.
