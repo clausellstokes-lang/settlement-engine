@@ -9,7 +9,7 @@
  *   2. THE BODY STANDS IN THE GRAMMAR'S DEVICES: no element of the page carries a size, a stripe (a border),
  *      a corner, a shadow or a fill of its own. Left out: the shared primitives the page uses as they are
  *      (the product's Button, the closed-door mark).
- *   3. EVERY ANCHOR RESOLVES: each of the five parts is a `section` with its id from the mapping manifest,
+ *   3. EVERY ANCHOR RESOLVES: each of the parts is a `section` with its id from the mapping manifest,
  *      its h2 the part's name and today's scroll margin; the index at the head links each by `#id`, the
  *      link's first line the part's name.
  * Red on the base (954738e697: the page was a Page/PageHeader frame with inline sizes, stripes and fills, and its
@@ -75,7 +75,8 @@ describe('the Guide in the site grammar', () => {
   test('arm 3: each part is a section with its id, its h2 and its scroll margin; the index links each', () => {
     const { container } = render(<HowToUse />);
     const units = unitsForView(ABOUT_GUIDE_VIEW);
-    expect(units.map((u) => u.anchor)).toEqual(['quick-start', 'power-user', 'the-living-world', 'reference', 'faq']);
+    expect(units.map((u) => u.anchor)).toEqual(['quick-start', 'read-a-dossier', 'change-a-settlement', 'power-user',
+      'keep-your-settlements', 'share-a-settlement', 'at-the-table', 'the-living-world', 'reference', 'faq']);
     // PLAIN LAST 3 (the chair's ruling (iii)): the page draws the published anchors, read from the doors' record.
     for (const u of publishedUnitsForView(ABOUT_GUIDE_VIEW)) {
       const s = container.querySelector(`#${u.anchor}`);

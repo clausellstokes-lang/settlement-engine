@@ -114,7 +114,8 @@ const LEGACY_UNITS = [...LEGACY_MANIFESTO_BANDS, ...LEGACY_HANDBOOK_TABS];
 // canvas and world to explore for everyone at the table." Placed after the premise
 // and before the covenant on What this Is. Not a pre-split unit, so it carries no
 // legacy ?tab= and the legacy census above is unchanged.
-const ADDED_UNITS = ['table'];
+// 'read', 'change', 'keep', 'share', 'session': the Guide's five more — THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21).
+const ADDED_UNITS = ['table', 'read', 'change', 'keep', 'share', 'session'];
 // ── Sections RETIRED after the split, each by name with its cause ────────────
 // 'covenant' — RULED-4 (1.2, the words pass, 2026-12-06): About's covenant band goes and
 // its facts join the tick's band ('mechanism'). Its address, #the-covenant, is retired
@@ -146,7 +147,12 @@ const PUBLISHED_ANCHORS = Object.freeze({
   close: ['about-what-this-is', 'examine-it'],
   compare: ['about-what-this-is', 'how-we-compare'],
   quick: ['about-guide', 'quick-start'],
+  read: ['about-guide', 'read-a-dossier'],
+  change: ['about-guide', 'change-a-settlement'],
   power: ['about-guide', 'power-user'],
+  keep: ['about-guide', 'keep-your-settlements'],
+  share: ['about-guide', 'share-a-settlement'],
+  session: ['about-guide', 'at-the-table'],
   living: ['about-guide', 'the-living-world'],
   ref: ['about-guide', 'reference'],
   faq: ['about-guide', 'faq'],
@@ -192,7 +198,7 @@ describe('About split — pin 1: the mapping is a TOTALITY, not a vibe', () => {
     const guideIds = unitsForView(ABOUT_GUIDE_VIEW).map((u) => u.id);
     // Every manifesto band is conceptual; the operational tabs stay on the guide.
     expect(whatIds).toEqual(WHAT_THIS_IS_ORDER);
-    expect(guideIds).toEqual(['quick', 'power', 'living', 'ref', 'faq']);
+    expect(guideIds).toEqual(['quick', 'read', 'change', 'power', 'keep', 'share', 'session', 'living', 'ref', 'faq']);
     // The crossing is deliberate: "How We Compare" IS the positioning ladder,
     // which design §1 names as conceptual. If this flips, the /compare* redirects
     // and CompareSection's home must move with it.

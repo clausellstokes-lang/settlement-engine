@@ -39,11 +39,17 @@ function quotedWords(src) {
 /**
  * An entry names one source or several, each of which must print the word: a path (the word a literal of that file), or
  * `{ file, key }` (that file renders the copy key `t('<key>')`, and the key reads the word: the chair's order of 14:42 UTC on
- * 2026-12-16, after a template's string stood in the copy file while no page read it any more).
+ * 2026-12-16, after a template's string stood in the copy file while no page read it any more), or `{ file, template, key }`
+ * (that file holds the template, a word with a copy key's words at its end, in small letters, and the two together read the word).
  */
 const sourcesOf = (e) => [].concat(e);
 const fileOf = (e) => sourcesOf(e).map((x) => (typeof x === 'string' ? x : x.file));
 const rendersKey = (src, key) => new RegExp(`\\bt\\(\\s*['"\`]${key.replace(/\./g, '\\.')}['"\`]`).test(src);
+
+/** Does an entry of the two object forms print `word`? */
+const formPrints = (x, word) => (x.template
+  ? read(x.file).includes(x.template) && x.template.replace(/\$\{.*\}$/, t(x.key).toLowerCase()) === word
+  : rendersKey(read(x.file), x.key) && t(x.key) === word);
 
 /** Is `word` printed by the source `src`: a string literal of it, or JSX text that is exactly it. */
 function prints(src, word) {
@@ -93,7 +99,7 @@ describe('the Guide names every control exactly as its page prints it', () => {
       if (!entry) return !prints(read(file), word) && !registered(word, file);
       return sourcesOf(entry).some((x) => (typeof x === 'string'
         ? !prints(read(x), word) && !registered(word, x)
-        : !(rendersKey(read(x.file), x.key) && t(x.key) === word)));
+        : !formPrints(x, word)));
     })
       .map(({ word, file }) => `${word} (${file})`);
     expect(wrong, 'a word the Guide names that its file does not print').toEqual([]);

@@ -80,19 +80,30 @@ export const ABOUT_UNITS = Object.freeze(/** @type {ReadonlyArray<AboutUnit>} */
   // ── The "Keeper's Handbook" collapsible — its six tabs (the ?tab= set) ──────
   { id: 'quick', source: 'handbook', legacyTab: 'quick', view: ABOUT_GUIDE_VIEW,
     anchor: 'quick-start', heading: 'Forge your first settlement' },
+  // THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21): the Guide in the order a DM needs it; five sections more.
+  { id: 'read', source: 'added', legacyTab: '', view: ABOUT_GUIDE_VIEW,
+    anchor: 'read-a-dossier', heading: 'Read a dossier' },
+  { id: 'change', source: 'added', legacyTab: '', view: ABOUT_GUIDE_VIEW,
+    anchor: 'change-a-settlement', heading: 'Change a saved settlement' },
   { id: 'power', source: 'handbook', legacyTab: 'power', view: ABOUT_GUIDE_VIEW,
-    anchor: 'power-user', heading: 'Shape a settlement' },
+    anchor: 'power-user', heading: 'Design your next settlement' },
+  { id: 'keep', source: 'added', legacyTab: '', view: ABOUT_GUIDE_VIEW,
+    anchor: 'keep-your-settlements', heading: 'Keep your settlements in order' },
+  { id: 'share', source: 'added', legacyTab: '', view: ABOUT_GUIDE_VIEW,
+    anchor: 'share-a-settlement', heading: 'Share a settlement' },
+  { id: 'session', source: 'added', legacyTab: '', view: ABOUT_GUIDE_VIEW,
+    anchor: 'at-the-table', heading: 'Take a settlement to the table' },
   { id: 'living', source: 'handbook', legacyTab: 'living', view: ABOUT_GUIDE_VIEW,
     anchor: 'the-living-world', heading: 'The living world', door: DOOR.REALM },
   { id: 'ref', source: 'handbook', legacyTab: 'ref', view: ABOUT_GUIDE_VIEW,
-    anchor: 'reference', heading: 'Find your way around' },
+    anchor: 'reference', heading: 'Look something up' },
   // THE ONE CROSS-HALF ASSIGNMENT: "How We Compare" is the POSITIONING LADDER,
   // which design §1 names explicitly as conceptual — so it leaves the handbook
   // and lands on What this Is. Every /compare* redirect follows it there.
   { id: 'compare', source: 'handbook', legacyTab: 'compare', view: ABOUT_WHAT_VIEW,
     anchor: 'how-we-compare', heading: 'How SettlementForge compares' },
   { id: 'faq', source: 'handbook', legacyTab: 'faq', view: ABOUT_GUIDE_VIEW,
-    anchor: 'faq', heading: 'Look up plans and billing' },
+    anchor: 'faq', heading: 'Look after your account' },
 ]));
 
 /** Units belonging to a destination page, in reading order (design §3). */
