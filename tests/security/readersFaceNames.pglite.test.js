@@ -86,6 +86,18 @@ describe('254: a hidden power\'s name that is an ordinary word', () => {
     }
   });
 
+  it('a house that bears such a power\'s name keeps its own, in the list, in a sentence and in its people\'s ids', async () => {
+    const rows = ["The Mages' guild pays them, and so does the Mages' district.", 'The Mages want more.'];
+    const s = place('Mages', 'arcane', 'magic', { rows });
+    const house = { id: 'h-1', name: "Mages' guild", category: 'magic', desc: "The Mages' guild teaches." };
+    Object.assign(s, { institutions: [house], npcs: [...(s.npcs ?? []), { id: 'npc_mages_guild', name: 'Ida', role: 'the guild archmage', category: 'magic', institution: { kind: 'house', key: "Mages' guild", title: 'the guild archmage', veiled: false } }] });
+    const face = readerFaceOf(s);
+    expect(face.institutions).toEqual([house]);
+    expect(face.powerStructure.factions.slice(1).map((f) => f.desc)).toEqual([rows[0], 'The Officials want more.']);
+    expect([face.npcs.at(-1).id, face.npcs.at(-1).institution.key]).toEqual(['npc_mages_guild', "Mages' guild"]);
+    expect(await server(s)).toEqual(browser(s));
+  });
+
   it('the seat of a crime, and a power nobody hides, are told as they were', async () => {
     const rows = ["The Thieves' Guild wants more. A thieves' guild is a house, and the thieves' guild has none.", 'Organized Crime waits, and organized crime is any town\'s word.', 'The merchants have mattered here.'];
     const crime = place("Thieves' Guild", 'criminal', 'criminal', { rows, hidden: false });

@@ -86,6 +86,9 @@ const TRADE_WORDS = /\b(?:crim\w*|thie\w*|smuggl\w*|racket\w*|extort\w*|brib\w*|
 const ANY_TOWNS_WORDS = Object.freeze(['availableServices', 'legacyAnnotations', 'publicProse']);
 /** After "the" and the name in any casing: what makes it another's word (a house of the trade, a compound, people it only describes, a noun it only qualifies). */
 const NOT_THE_NAME = /^(?:-|['\u2019]s? (?:guild|district|quarter|hall)\b| (?:who|command|commanders?|decisions?|garrison|campaigns?)\b)/i;
+/** After a power's name: the word of a house that bears it. Such a house keeps its name, and its id, where the power is none of the trade ("Mages' guild"). */
+const A_HOUSES_WORD = /^['\u2019]s? (?:guild|district|quarter|hall)\b/i;
+const A_HOUSES_PART = '(?!_(?:guild|district|quarter|hall)(?:$|[._:]))';
 /** The line an old event leaves of a strong merchant power, and the one it leaves where none is strong (generators/legacyGenerator.js). */
 const LEGACY_LINE = Object.freeze(['the merchants have mattered here ever since, and their power today was built up slowly over the years.', 'the merchants lost the place they held then, and have never won it back.']);
 /** Two of the birth's stored lines. */
@@ -264,7 +267,8 @@ function faceText(text, h, anyCase = false) {
       const partOfAWord = (exact || said) && (letter.test(before.slice(-1)) || letter.test(after.slice(0, 1)));
       const partOfAName = (exact || said) && /^(?:['\u2019]s?)? [A-Z]/.test(after);
       const ordinary = said ? !/(?:^|[^A-Za-z])[Tt]he $/.test(before) || NOT_THE_NAME.test(after)
-        : exact && basePowerWordsOf(needle)?.article === true && /(?:^|[.!?]["\u201d\u2019')]?\s+)$/.test(before) && /^ [a-z]/.test(after);
+        : exact && !h.crime && A_HOUSES_WORD.test(after)
+        || exact && basePowerWordsOf(needle)?.article === true && /(?:^|[.!?]["\u201d\u2019')]?\s+)$/.test(before) && /^ [a-z]/.test(after);
       if (partOfAWord || partOfAName || ordinary) { done = before + rest.slice(at, at + needle.length); rest = after; continue; }
       const [head, tail] = written(before, after, many ? h.many : h.one, many);
       done = head;
@@ -337,7 +341,7 @@ const slugOf = (name) => stablePart(name);
 function idTold(id, h) {
   const to = slugOf(h.power);
   const parts = [...new Set(h.names.map(slugOf))].filter((p) => p.length >= 3 && p !== 'unknown' && p !== to).sort(longestFirst);
-  return parts.reduce((t, p) => t.replace(new RegExp(`(^|[._:])${p}(?=$|[._:])`, 'g'), `$1${to}`), id);
+  return parts.reduce((t, p) => t.replace(new RegExp(`(^|[._:])${p}(?=$|[._:])${h.crime ? '' : A_HOUSES_PART}`, 'g'), `$1${to}`), id);
 }
 
 /** The ids a text's links name, told as the record's are. @param {string} text @param {Holder} h @param {Map<string, string>} ids @returns {string} */

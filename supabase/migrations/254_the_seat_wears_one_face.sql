@@ -124,6 +124,8 @@ begin
       if (exact or said) and (right(before, 1) ~ '[A-Za-z0-9]' or left(after, 1) ~ '[A-Za-z0-9]' -- a part of a word
                     or after ~ '^(?:[''\u2019]s?)? [A-Z]' -- a part of a longer name
                     -- the ordinary word: at a sentence's head; and in any casing, where no "the" stands before it, or it is another's word (NOT_THE_NAME)
+                    -- a house that bears the name of a power that is none of the trade keeps its own (A_HOUSES_WORD)
+                    or exact and (h -> 'crime') is distinct from 'true'::jsonb and after ~* '^[''\u2019]s? (?:guild|district|quarter|hall)\y'
                     or exact and word = 'articled' and before ~ '(?:^|[.!?]["\u201d\u2019'')]?\s+)$' and after ~ '^ [a-z]'
                     or said and (before !~ '(?:^|[^A-Za-z])[Tt]he $' or after ~* '^(?:-|[''\u2019]s? (?:guild|district|quarter|hall)\y| (?:who|command|commanders?|decisions?|garrison|campaigns?)\y)')) then
         done := before || substr(rest, at, char_length(nm));
@@ -193,6 +195,7 @@ immutable
 set search_path = public, pg_temp
 as $$
 declare
+  a_houses text := case when (h -> 'crime') = 'true'::jsonb then '' else '(?!_(?:guild|district|quarter|hall)(?:$|[._:]))' end; -- a house that bears the name keeps its id
   out text := t;
   i text;
   nxt text;
@@ -205,7 +208,7 @@ begin
       nxt := ids ->> i;
     elsif i ~ '^(?:npc|faction\.)' then
       foreach p in array public._reader_face_parts(h) loop
-        nxt := regexp_replace(nxt, '(^|[._:])' || p || '(?=$|[._:])', '\1' || public._gallery_stable_part(h ->> 'power'), 'g');
+        nxt := regexp_replace(nxt, '(^|[._:])' || p || '(?=$|[._:])' || a_houses, '\1' || public._gallery_stable_part(h ->> 'power'), 'g');
       end loop;
     end if;
     if nxt <> i then out := replace(replace(out, U&'\27e6entity:' || i || '|', U&'\27e6entity:' || nxt || '|'), U&'\27e6pronoun:' || i || '|', U&'\27e6pronoun:' || nxt || '|'); end if;
@@ -470,6 +473,7 @@ as $$
 declare
   housed boolean;
   every text[];
+  a_houses text := case when (h -> 'crime') = 'true'::jsonb then '' else '(?!_(?:guild|district|quarter|hall)(?:$|[._:]))' end; -- a house that bears the name keeps its id
   parts text[];
   slug text := public._gallery_stable_part(h ->> 'power');
   taken text[];
@@ -492,7 +496,7 @@ begin
     elsif i ~ '^(?:npc|faction\.)|faction_capture' then
       nxt := i;
       foreach p in array parts loop
-        nxt := regexp_replace(nxt, '(^|[._:])' || p || '(?=$|[._:])', '\1' || slug, 'g');
+        nxt := regexp_replace(nxt, '(^|[._:])' || p || '(?=$|[._:])' || a_houses, '\1' || slug, 'g');
       end loop;
     else
       nxt := i;
