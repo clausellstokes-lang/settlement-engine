@@ -95,7 +95,7 @@ export function PlotHooks({ settlement, narrativeMode, vm, stateProse }) {
           <Text style={{ ...type.label, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
             UNDERLYING TENSIONS
           </Text>
-          {tensions.map((t, i) => (
+          {orderByName(tensions, (t) => humanize(t.label || t.type || 'Tension')).map((t, i) => (
             <View
               key={`ut-${i}`}
               style={{ flexDirection: 'row', marginBottom: 2, alignItems: 'flex-start' }}
@@ -202,3 +202,4 @@ function HookCard({ hook, number }) {
 }
 
 export default PlotHooks;
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

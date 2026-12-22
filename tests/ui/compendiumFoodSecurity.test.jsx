@@ -27,7 +27,7 @@ describe('compendium food security — bound to the foodGenerator labels', () =>
   });
 
   test('every rung name is a real foodGenerator label (drift guard)', () => {
-    // The Compendium's top rung is `Active Famine` and the producer's is
+    // One capital, as a settlement's page prints it (second pass, row 1292). The Compendium's top rung is `Active famine` and the producer's is
     // `Deficit — Active Famine`, so the relation the old `src.includes(name)` had by
     // accident is stated on purpose here: a rung name is a SUBSTRING of a real label.
     const produced = Object.values(FOOD_SECURITY_BANDS).map((band) => band.label.toLowerCase());
@@ -39,7 +39,7 @@ describe('compendium food security — bound to the foodGenerator labels', () =>
   test('the Economy tab renders the Food Security ladder', () => {
     const { container } = render(<EconomyTab />);
     const text = container.textContent || '';
-    expect(text.includes('Food Security')).toBe(true);
+    expect(text.includes('Food security')).toBe(true);
     for (const lvl of ladder.levels) {
       expect(text.includes(lvl.name), `Economy tab missing rung "${lvl.name}"`).toBe(true);
       expect(text.includes(lvl.reading), `Economy tab missing reading for "${lvl.name}"`).toBe(true);

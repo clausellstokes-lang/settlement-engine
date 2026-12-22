@@ -91,13 +91,13 @@ describe('H7 — the page', () => {
     const mill = container.querySelector(`#${institutionAnchor('Mill')}`);
     expect(mill.querySelector('[data-inst-fact="Flows into"]').textContent).toContain('Baked goods');
     // The size prints on the row, under the roll's one head "Size" (SITE-PAGE COMPENDIUM 4): the eye
-    // reads the size word, and the row's spoken label carries "Size" and the size ("Size Village").
+    // reads the size word, and the row's spoken label carries "Size" and the size ("Mill. Size: Village").
     const size = mill.querySelector('[data-inst-fact="Size"]');
     const seen = [...size.childNodes]
       .filter((n) => !(n.nodeType === 1 && n.classList.contains('sr-only')))
       .map((n) => n.textContent).join('');
     expect(seen).toBe('Village');
-    expect(size.textContent).toBe('Size Village');
+    expect(size.textContent).toBe('. Size: Village');
     // COMPENDIUM-INSTITUTIONS-2 a2 (the chair: "a card's description is never smaller than its
     // fact lines"): the description's size is at least every fact line's, at every width. The
     // rebuilt fold carries no inline size; the sizes are the page's own stylesheet's (SITE-PAGE

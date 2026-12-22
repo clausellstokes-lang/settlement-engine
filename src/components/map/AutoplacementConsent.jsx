@@ -21,12 +21,11 @@
  *       enumerated; it exposes no programmatic terrain write, only an editor that
  *       arms for the user's own pointer. J-D1 forbids inventing canvas mutations,
  *       so this class renders as an honest absence rather than a dead control.
- *   (c) RE-TERRAIN AS REGEN — shown ONLY on a mismatch row, never pre-selected,
- *       and stated plainly for what it is. DELIBERATELY NOT WIRED IN THIS WAVE
- *       (deliberately deferred, documented, not a bug to re-find): terrain is a
+ *   (c) RE-TERRAIN AS REGEN — NOT OFFERED AND NOT PRINTED. Terrain is a
  *       generation input, so rebuilding a settlement under the same-seed law is an
- *       owner-gated act, not something a placement pass may do on the way past.
- *       The row states the consequence and names it as a separate decision.
+ *       owner-gated act, not something a placement pass may do on the way past; no
+ *       control here does it, so no box describes it. The planner still names it in
+ *       its data (domain/realm/autoplacement.js, `options.reterrain`).
  *
  * ── MISMATCHES ARE OPT-IN, NOT OPT-OUT ──────────────────────────────────────
  * A settlement whose ground does not exist on this realm starts UNCHECKED. The
@@ -142,7 +141,8 @@ export default function AutoplacementConsent({ saves = [], onClose, announce }) 
         setPhase('ready');
         announce?.(`The realm is surveyed. ${next.proposals.length} settlements have a better place to stand.`);
       } catch (err) {
-        if (!cancelled) { setFailure(`The realm could not be surveyed: ${err?.message || err}`); setPhase('failed'); }
+        console.warn('[WorldMap] autoplace survey failed', err);
+        if (!cancelled) { setFailure('The map could not be read. Try again.'); setPhase('failed'); }
       }
     })();
     return () => { cancelled = true; };
@@ -329,17 +329,6 @@ export default function AutoplacementConsent({ saves = [], onClose, announce }) 
                           )}
                         </span>
                       </label>
-                      <div
-                        data-testid={`reterrain-${m.settlementId}`}
-                        style={{
-                          marginLeft: 24, padding: SP.xs, border: `1px solid ${BORDER}`,
-                          background: CARD_ALT, color: SECOND, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.5,
-                        }}
-                      >
-                        <strong style={{ color: INK, fontWeight: 700 }}>{m.options.reterrain.label}.</strong>{' '}
-                        {m.options.reterrain.warning}{' '}
-                        This button will not do it for you; choose it yourself.
-                      </div>
                     </div>
                   ))}
                 </>

@@ -98,7 +98,7 @@ describe('pdf-1 — PDF live-layer parity', () => {
     expect(typeof doc.terms[0].label).toBe('string');
     expect(doc.terms[0].yearsRemaining).toBe(3);
     const rendered = collectText(FaithWar({ settlement: liveSettlement(), vm: treatyVm })).join(' ');
-    expect(rendered).toMatch(/tribute\s+\(3y\)/);
+    expect(rendered).toMatch(/tribute\s+\(3 years left\)/);
   });
 
   test('belief-divergence is wired (the DM projection reaches the premium chapter)', () => {

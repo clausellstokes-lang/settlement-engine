@@ -110,7 +110,8 @@ export function useMapBridge({
       setMapReady(false);
       setBridgeReady(false);
       setMapLoading(false);
-      setMapError(configurationError || 'The terrain engine is not securely configured.');
+      console.warn('[WorldMap] map frame is not configured', configurationError);
+      setMapError('The map did not load.');
       return undefined;
     }
 
@@ -128,7 +129,8 @@ export function useMapBridge({
       setMapReady(false);
       setBridgeReady(false);
       setMapLoading(false);
-      setMapError(error instanceof Error ? error.message : String(error));
+      console.warn('[WorldMap] map bridge failed', error);
+      setMapError('The map did not load.');
       return undefined;
     }
     bridgeRef.current = bridge;
@@ -143,7 +145,7 @@ export function useMapBridge({
       if (settled) return;
       settled = true;
       setMapLoading(false);
-      setMapError("The map engine didn't load.");
+      setMapError('The map did not load.');
     }, LOAD_TIMEOUT_MS);
 
     const offReady = bridge.on('ready', (data) => {

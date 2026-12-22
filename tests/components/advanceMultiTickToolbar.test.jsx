@@ -90,6 +90,21 @@ describe('WorldMapToolbar — Stage 4 multi-tick affordances', () => {
     expect(bar.getAttribute('aria-valuemax')).toBe('48');
   });
 
+  test('row 1670: while the last advance is being undone the bar says so, never "Advancing"', () => {
+    render(
+      <WorldMapToolbar
+        {...BASE}
+        worldPulseBusy
+        multiTickOn
+        advanceSession={{ phase: 'running', ticksDone: 0, ticksTotal: 0, undoing: true }}
+        pausedAdvance={null}
+        onResumeAdvance={vi.fn()}
+      />,
+    );
+    expect(screen.getByText('Undoing the last advance…')).toBeTruthy();
+    expect(screen.queryByText(/Advancing/)).toBeNull();
+  });
+
   test('(c) a persisted paused state renders the resume chip; clicking it resumes', () => {
     const onResumeAdvance = vi.fn();
     render(
@@ -102,10 +117,9 @@ describe('WorldMapToolbar — Stage 4 multi-tick affordances', () => {
       />,
     );
     // The chip names the remaining work and is keyboard/SR operable. This lineage's RF
-    // fix-wave resumes WITH per-major recommendations (verdicts set in the World Pulse
-    // panel), so the accessible copy reads "Resume with recommendations …" rather than
+    // fix-wave resumes WITH per-major recommendations (the decisions wait in the Herald), so the accessible copy reads "Resume with recommendations …" rather than
     // the older plain "Resume advancing …".
-    const chip = screen.getByRole('button', { name: /Advance paused\. Resume with recommendations, 43 of 48 steps remaining\. Set per-major verdicts in the World Pulse panel\./ });
+    const chip = screen.getByRole('button', { name: /Advance paused\. Resume with recommendations, 43 of 48 weeks left\. To decide for yourself, open the Herald\./ });
     expect(chip).toBeTruthy();
     fireEvent.click(chip);
     expect(onResumeAdvance).toHaveBeenCalledWith({});

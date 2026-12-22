@@ -12,6 +12,8 @@ export {
   prepareSignalFrame, resolveSignal,
 } from './signalRegistry.js';
 
+export { signalName, signalOptionName, signalValueName, signalAt } from './signalNames.js';
+
 export {
   MAX_CONDITION_DEPTH, MAX_CONDITION_TESTS,
   validateStopCondition, evaluateStopCondition, describeStopCondition,

@@ -142,7 +142,7 @@ describe('switch on (VITE_GALLERY_MAPS_CAMPAIGNS_SHOWN=true)', () => {
     listOf([XTOWN]);
     render(<GalleryPage onNavigate={vi.fn()} />);
     await screen.findByText('Xtown');
-    expect(tabNames()).toEqual(['Settlements', 'Maps', 'Campaigns']);
+    expect(tabNames()).toEqual(['Settlements', 'Campaigns', 'Maps']);
     fireEvent.click(screen.getByRole('button', { name: 'Maps' }));
     expect(screen.getByTestId('maps-body')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Maps' }).getAttribute('aria-pressed')).toBe('true');

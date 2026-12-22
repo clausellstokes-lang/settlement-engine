@@ -1,37 +1,30 @@
 /**
- * domain/compendium/searchIndex.js — P139 / CP-4 global type-ahead search.
+ * domain/compendium/searchIndex.js: THE COMPENDIUM'S ONE LIST OF NAMES (second pass, rows 1243, 1244, 1249 to 1251, 1257, 1259 to 1264).
  *
- * The Compendium's per-tab search only ever filters the tab you're
- * already on. The critique (CP-4) flagged that a reader who knows the
- * word "theocracy" but not which tab it lives under has no way in — the
- * search is local, the knowledge is global.
+ * Every name a section prints is one entry here, under the name the section prints: the front page's search offers this list,
+ * the A to Z prints it, and each entry has an address of its own (/compendium/<id>) that opens the entry's page at the entry.
+ * The build (scripts/prerender-routes.mjs, scripts/generate-sitemap.mjs) reads the same list. The 282 institutions join it in
+ * `components/compendium/institutionSearchEntries.js`, which has the catalogue at hand.
  *
- * This module builds ONE flat, searchable index across every built-in
- * catalog section and exposes a pure `searchCompendium(query)` that
- * returns ranked navigation targets. Each result carries the `tab` it
- * lives on and an `anchor` hash, so the UI can switch tabs and scroll
- * the reader to the right place.
+ * MADE, NEVER TYPED: each entry is read from the list its page draws (`compendiumData.generated.js`, `sectionLists.js`), so a name
+ * another change gives a page is found under its new form by itself. tests/ui/compendiumOneList.test.jsx walks every name every open
+ * section prints: each is found by that name and opens at itself.
  *
- * The index is a NAVIGATION aid, not the display source — the tabs still
- * render their own content. That decoupling is deliberate: a slightly
- * stale index entry still routes the reader to a valid, live tab rather
- * than 404-ing. The two big arrays (archetypes, relationship types) are
- * imported from `catalogData.js`, the same source the tabs render, so
- * those stay drift-free automatically.
- *
- * Pure module — no React, no DOM, no flags. Safe to unit test in node.
+ * Pure module: no React, no DOM. Safe to unit test in node.
  */
 
 import { COMPENDIUM_DATA as CD } from './generated/compendiumData.generated.js';
+import {
+  CALAMITY_SEVERITY, CALAMITY_SEVERITY_HEAD, CALAMITY_STRIKES, CRISES, CROSS_HEAD, CROSS_SYSTEMS, EXPORTS_IMPORTS,
+  SECTION_LABELS, SIZE_READING, THREATS, TRADE_ROUTES, WORKS_HEAD, WORKS_TEXT, cap, classAnchor, landName, sizeName, sizePeople,
+} from './sectionLists.js';
 import { compareCodepoint } from '../deterministicSort.js';
-import { foldNameMarks } from '../display/institutionDisplayName.js';
-import { SIZE_LABEL } from '../../config/tierFacts.js';
+import { slugify } from '../../kernel/slugify.js';
+import { foldNameMarks } from '../display/nameMarks.js';
 import { shownOperations } from '../../lib/underDevelopmentOperations.js';
 import { compendiumOperationsShown } from '../../lib/compendiumOperationsGate.js';
 import { searchLetters } from '../../lib/searchLetters.js';
-
-/** The reader's word for a size, keyed by the tier token (P38). @type {Readonly<Record<string, string>>} */
-const TIER_WORD = SIZE_LABEL;
+import { DOOR } from '../../lib/underDevelopment.js';
 
 // Valid destination tabs — must mirror the catalog sections of lib/compendiumSections.js
 // EXACTLY (every section but My Custom Content, which is per-reader and not indexed).
@@ -47,224 +40,99 @@ export const COMPENDIUM_TABS = Object.freeze([
 
 /**
  * @typedef {Object} CompendiumEntry
- * @property {string} id
- * @property {string} term
- * @property {string} category
- * @property {string} tab
- * @property {string} anchor
- * @property {string} [keywords]
- * @property {boolean} [offered] false: the section does not print this name, so the search does not offer it (its address stands)
+ * @property {string} id        its address: /compendium/<id>
+ * @property {string} term      the name as its section prints it
+ * @property {string} category  the word beside it: what it is, the scale a level belongs to, or the section that explains it
+ * @property {string} tab       the section it stands on
+ * @property {string} anchor    the hash it is linked by: the id its row or heading carries, else the entry's own id
+ * @property {string} [part]    where its row carries no id: the id of the heading it stands under
+ * @property {string} text      its own text, as the section prints it
+ * @property {ReadonlyArray<string>} [doors]  the closed doors it waits behind, where its section prints their mark
+ * @property {ReadonlyArray<string>} [also]   other names it is known by (a house's stored and earlier printed names)
  */
 
-// A NAME IS OFFERED ONLY WHERE ITS SECTION HAS IT TO SHOW (MEND 2 (L)): a chosen name is typed into its section's own field, so
-// a name the section does not print opened an empty section. These keep their addresses and are not offered; what they were
-// about is found under the names the sections print (the prosperity ladder, the living systems). Held, for every name the search
-// can offer, by tests/ui/compendiumSearchOffersWhatStands.test.jsx.
-const NOT_PRINTED = new Set(['Prosperity Tiers', 'Advance Time', 'The Self-Ending War', 'The Living Pantheon']);
-/** @param {string} term @returns {{ offered?: false }} */
-const offeredWhere = (term) => (NOT_PRINTED.has(term) ? { offered: false } : {});
-
-// kebab-case slug for stable entry ids and anchor fallbacks.
 /** @param {unknown} s @returns {string} */
-function slug(s) {
-  return String(s || '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
-
-// ── Curated reference entries for the smaller, hardcoded sections ──────────
-// These mirror the inline arrays the Tiers / Economy / Magic / Stress
-// tabs render. They're concise on purpose — enough to match a query and
-// route the reader, not a second copy of the prose.
-
-// Tier keywords DERIVE their population range from CD.tiers (the engine
-// POPULATION_RANGES), so the old stale bands ('Thorp 20-80', 'Town 900-4000') can
-// never resurrect in the search surface. Only the qualitative keywords are authored.
-/** @type {Record<string, string>} */
-const TIER_KW = {
-  thorp: 'smallest single institution subsistence',
-  hamlet: 'local subsistence minimal trade',
-  village: 'surplus weekly market guilds begin',
-  town: 'specialization guilds form',
-  city: 'institutional diversity factional politics powers',
-  metropolis: 'largest all systems active complex factions powers',
-};
-const TIER_ENTRIES = CD.tiers.map((t) => ({
-  // The anchor is the tier's own row (P19, 2026-12-06), never the section's head.
-  // The address keeps the artifact's label (tier-thorp); the reader sees SIZE_LABEL (P38).
-  id: `tier-${slug(t.label)}`, term: TIER_WORD[t.id] || t.label, category: 'Size', tab: 'tiers', anchor: `tier-${t.id}`,
-  // The top tier is open (X-46 car 1b): '15000+', never the roll body's edge as a ceiling.
-  keywords: `${TIER_KW[t.id] || ''} ${t.id === 'metropolis' ? `${t.min}+` : `${t.min}-${t.max}`}`,
-}));
-
-const ROUTE_ENTRIES = [
-  ['Road', 'standard land access moderate trade'],
-  ['Crossroads', 'multiple road intersections high diversity'],
-  ['Port', 'sea river access maritime fishing naval'],
-  ['River', 'inland waterway bulk movement mill granary'],
-  ['Mountain Pass', 'chokepoint toll garrison'],
-  ['Isolated', 'no trade route subsistence secrets'],
-].map(([term, kw]) => ({
-  id: `route-${slug(term)}`, term, category: 'Trade route', tab: 'tiers', anchor: 'trade-routes', keywords: kw,
-}));
-
-// The engine's canonical monster-threat vocabulary is heartland/frontier/plagued
-// (config display names Safe heartland / Active frontier / Embattled region). The old
-// 'Safe'/'Dangerous' were phantom rungs; keep them only as search keywords.
-const THREAT_ENTRIES = [
-  ['Safe heartland', 'heartland safe monsters rumor civilian institutions'],
-  ['Active frontier', 'frontier active managed threat walls garrison patrols'],
-  ['Embattled region', 'plagued embattled dangerous monster plague crisis siege-like militia war'],
-].map(([term, kw]) => ({
-  id: `threat-${slug(term)}`, term, category: 'Monster threat', tab: 'tiers', anchor: 'threat', keywords: kw,
-}));
-
-const ECONOMY_ENTRIES = [
-  ['Prosperity Tiers', 'subsistence to wealthy derived output wealth'],
-  ['Priority Sliders', 'shift institutional probability economy military religion magic criminal'],
-  ['Exports and imports', 'surplus production gaps trade vulnerability dependency', 'exports-imports'],
-  ['Supply Chains', 'linked production sequences broken input degrades'],
-  ['Coherence Check', 'viability score coherent marginal not coherent economic logical sense fragile supporting prosperity'],
-].map(([term, kw, address]) => ({
-  // the address stands where the name took the section's own words
-  id: `econ-${address || slug(term)}`, term, category: 'Economy', keywords: kw,
-  // sheet 11, row 1295: the priorities stand on Powers, before the archetypes they shape; the entry keeps its id
-  ...(term === 'Priority Sliders' ? { tab: 'power', anchor: 'class-priorities' } : { tab: 'economy', anchor: 'economy' }),
-  ...offeredWhere(term),
-}));
-
-const ARCANE_ENTRIES = [
-  ['Magic as Economic Buffer', 'high magic buffer deficits substitute production'],
-  ['Magic Suppression', 'heresy religion magic goods suppressed'],
-  ['Arcane-Criminal Ecosystem', 'arcane black market criminal magic'],
-  ['Religion & Governance', 'theocracy religious fraud church'],
-  ['Magic & Faith Unified', 'mage theocracy arcane clergy governs'],
-].map(([term, kw]) => ({
-  id: `arcane-${slug(term)}`, term, category: 'Magic and religion', tab: 'arcane', anchor: 'magic', keywords: kw,
-}));
-
-const STRESS_ENTRIES = [
-  ['Famine', 'food supply failure grain exports collapse'],
-  ['Disease Outbreak', 'plague disease population loss social trust collapsed', 'plague'],
-  ['Siege', 'military encirclement imports cut defense'],
-  ['Political Fracture', 'governance contested factions powers legitimacy'],
-].map(([term, kw, address]) => ({
-  id: `stress-${address || slug(term)}`, term, category: 'Stress', tab: 'stress', anchor: 'stress', keywords: kw,
-}));
-
-const CROSS_SETTLEMENT_ENTRIES = [
-  ['NPC Contacts', 'named npcs paired category relationship'],
-  ['Cross-Settlement Conflicts', 'disputes market contests border incursions intelligence'],
-  ['Bidirectional Cascade', 'rename npc faction power propagates linked partner'],
-  ['Delink Cleanup', 'removing link removes contacts conflicts'],
-].map(([term, kw]) => ({
-  id: `xset-${slug(term)}`, term, category: 'Neighbours', tab: 'neighbour', anchor: 'neighbours', keywords: kw,
-}));
-
-// The Living World tab (aboutLiving.systems) — the premium living-simulation systems
-// the reader searches for by name ("war", "pantheon", "chronicle") without knowing the
-// tab. Concise navigation entries mirroring the four LivingWorldTab systems; anchor
-// 'living-world' (CompendiumPanel ANCHOR_MAP). (guidance-5: this tab was searchable
-// nowhere before.)
-const LIVING_ENTRIES = [
-  ['Advance Time', 'push the world forward a month living simulation region responds premium cartographer'],
-  ['The Self-Ending War', 'siege coalition war exhaustion homeostasis burns out returns to peace'],
-  ['The Living Pantheon', 'deity contest converts seats cult major faith rises alignment corruption'],
-  ['The Chronicle', 'history pulse record scrubbable what happened self-writing'],
-].map(([term, kw]) => ({
-  id: `living-${slug(term)}`, term, category: 'Living world', tab: 'living', anchor: 'living-world', keywords: kw, ...offeredWhere(term),
-}));
-
-// ── Derived entries from the shared arrays (zero-drift) ────────────────────
-
-const ARCHETYPE_ENTRIES = [
-  ...CD.archetypes.entries.map((a) => ({ ...a, id: `arch-${slug(a.name)}`, category: 'Archetype', anchor: 'archetypes' })),
-  ...CD.priorityTurns.entries.map((a) => ({ ...a, id: `turn-${slug(a.name)}`, category: 'When priorities combine', anchor: 'class-when-priorities-combine' })),
-].map((a) => ({ id: a.id, term: a.name, category: a.category, tab: 'power', anchor: a.anchor, keywords: a.desc }));
-
-const REL_ENTRIES = CD.relationships.entries.map((r) => ({
-  id: `rel-${slug(r.id)}`,
-  term: r.label,
-  category: 'Relationship',
-  tab: 'neighbour',
-  anchor: 'neighbours',
-  keywords: r.effect,
-}));
-
-// ── New registry hubs — derived from the generated artifact (zero-drift) ────
-// The premade-deity roster was removed (owner ruling 2026-07-21: no premade
-// deities; they enter a world only via custom-content authoring), so there is no
-// deity index entry — custom-deity authoring lives in the My Custom Content workspace.
-
-// The operation entry's display term is the authored, human label; the raw
-// camelCase opType stays searchable via keywords, and the anchor keeps the
-// op-<slug(opType)> form so existing deep-links survive.
-// A shut door's operations are not found (N-122 point 5 (b)); they come back with the door.
-// While the Compendium's Operations section is hidden (lib/compendiumOperationsGate.js compendiumOperationsShown; CURES AFTER 16, item (32))
-// no operation is a search hit or an entry page.
-const OPERATION_ENTRIES = (compendiumOperationsShown() ? shownOperations(CD.operations.entries) : []).map((o) => ({
-  id: `op-${slug(o.opType)}`,
-  term: o.label,
-  category: 'Operation',
-  tab: 'operations',
-  anchor: `op-${slug(o.opType)}`,
-  keywords: `${o.opType} ${o.klass} ${o.targetScope} ${o.receiptRef || ''} ${o.undoToken ? 'undo reversible' : 'one-way'}`,
-}));
-
-const SYSTEM_ENTRIES = CD.systems.map((s) => ({
-  id: `system-${slug(s.id)}`,
-  term: s.label,
-  category: 'System',
-  tab: 'living',
-  anchor: `system-${slug(s.id)}`,
-  keywords: `${s.flag} ${s.dormant ? 'dormant' : s.presets.join(' ')} simulation`,
-}));
-
-const CALAMITY_ENTRIES = CD.calamity.flavors.map((f) => ({
-  id: `calamity-${slug(f.key)}`,
-  term: f.title,
-  category: 'Calamity',
-  tab: 'calamity',
-  anchor: `calamity-${slug(f.key)}`,
-  keywords: `${f.key} disaster great calamity`,
-}));
-
-// The W6 band ladders (prosperity, priority, chain status, coherence, food security,
-// stability, strain, severity, magnitude, capture, pantheon rank, magic level/legality)
-// were unreachable via the search box. Derive one entry per ladder from CD.bandLadders
-// (registry-derived, zero-drift), so searching a rung name ('Struggling', 'Capture',
-// 'Forbidden') routes to the ladder's tab.
-const LADDER_ENTRIES = CD.bandLadders.map((l) => ({
-  id: `ladder-${slug(l.id)}`,
-  term: l.concept,
-  category: 'Concept',
-  tab: l.tab,
-  anchor: l.anchor,
-  keywords: `${l.levels.map((x) => x.name).join(' ')} ${l.blurb}`,
-}));
+const slug = (s) => slugify(String(s ?? ''));
 
 /**
- * The flat, frozen index. Order here is the stable tiebreak order when
- * two entries score equally (after term-length).
+ * @param {string} tab @param {string} id @param {string} term @param {string} category @param {string} text
+ * @param {{ anchor?: string, part?: string, doors?: ReadonlyArray<string> }} [place]
+ * @returns {CompendiumEntry}
+ */
+const entry = (tab, id, term, category, text, place = {}) => ({ id, term, category, tab, anchor: id, text, ...place });
+
+const REALM = Object.freeze([DOOR.REALM]);
+const GODS = Object.freeze([DOOR.CUSTOM_CONTENT, DOOR.REALM]);
+/** The scales of the Crises and safety page that only the Realm uses; the page prints their mark. */
+export const REALM_LADDERS = Object.freeze(['severity', 'magnitude']);
+
+/** Each scale under its heading, and each of its levels under the scale's name. */
+const LADDER_ENTRIES = CD.bandLadders.flatMap((l) => {
+  const doors = REALM_LADDERS.includes(l.id) ? { doors: REALM } : {};
+  const part = classAnchor(l.concept);
+  return [
+    entry(l.tab, `ladder-${slug(l.id)}`, l.concept, SECTION_LABELS[l.tab], l.blurb, { anchor: part, ...doors }),
+    ...l.levels.map((v) => entry(l.tab, `level-${slug(l.id)}-${slug(v.name)}`, v.name, l.concept, v.reading, { part, ...doors })),
+  ];
+});
+
+// A shut door's operations are not found (N-122 point 5 (b)); they come back with the door. While the build hides the Operations
+// section (lib/compendiumOperationsGate.js) no operation is found or has an address.
+/** The authored label, never the raw key; the anchor keeps op-<key>. Asked anew at each call, so a door that opens brings its own back. @returns {CompendiumEntry[]} */
+export const operationEntries = () => (compendiumOperationsShown() ? shownOperations(CD.operations.entries) : [])
+  .map((o) => Object.freeze(entry('operations', `op-${slug(o.opType)}`, o.label, 'Operation', o.description)));
+
+/**
+ * The flat, frozen list, section by section.
  * @type {ReadonlyArray<CompendiumEntry>}
  */
 export const COMPENDIUM_INDEX = Object.freeze(/** @type {CompendiumEntry[]} */ ([
-  ...TIER_ENTRIES,
-  ...ROUTE_ENTRIES,
-  ...THREAT_ENTRIES,
-  ...ECONOMY_ENTRIES,
-  ...ARCHETYPE_ENTRIES,
-  ...ARCANE_ENTRIES,
-  ...LIVING_ENTRIES,
-  ...SYSTEM_ENTRIES,
-  ...STRESS_ENTRIES,
-  ...REL_ENTRIES,
-  ...CROSS_SETTLEMENT_ENTRIES,
+  // Size and region. The address of a size keeps the artifact's label (tier-thorp); the reader sees SIZE_LABEL (P38).
+  ...CD.tiers.map((t) => entry('tiers', `tier-${slug(t.label)}`, sizeName(t), 'Size', `population ${sizePeople(t)}. ${SIZE_READING[t.id] || ''}`.trim(), { anchor: `tier-${t.id}` })),
+  ...TRADE_ROUTES.map(([name, text]) => entry('tiers', `route-${slug(name)}`, name, 'Trade route', text, { part: 'trade-routes' })),
+  ...THREATS.map(([name, text]) => entry('tiers', `threat-${slug(name)}`, name, 'Regional threat', text, { part: 'threat' })),
+  ...CD.terrain.map((t) => entry('tiers', `terrain-${slug(t.id)}`, landName(t), SECTION_LABELS.tiers, t.reading, { part: 'terrain' })),
+  entry('economy', 'econ-exports-imports', EXPORTS_IMPORTS[0], SECTION_LABELS.economy, EXPORTS_IMPORTS[1], { anchor: classAnchor(EXPORTS_IMPORTS[0]) }),
+  // Powers
+  ...CD.archetypes.entries.map((a) => entry('power', `arch-${slug(a.name)}`, a.name, 'Archetype', a.desc, { part: 'archetypes' })),
+  ...CD.priorityTurns.entries.map((a) => entry('power', `turn-${slug(a.name)}`, a.name, 'When priorities combine', a.desc, { part: 'class-when-priorities-combine' })),
+  ...CD.powers.rows.map((r) => entry('power', `power-${slug(r.label)}`, r.label, SECTION_LABELS.power, r.reading, { part: 'factions' })),
+  ...CD.governments.rows.map((r) => entry('power', `government-${slug(r.id)}`, r.label, SECTION_LABELS.power, CD.governments.note, { part: 'class-governments' })),
+  ...CD.governance.labels.map((r) => entry('power', `governance-${slug(r.label)}`, r.label, SECTION_LABELS.power, r.reading)),
+  ...CD.powerStructure.transferCauses.map((r) => entry('power', `transfer-${slug(r.id)}`, r.label, SECTION_LABELS.power, r.reading)),
+  ...CD.corruption.vectors.map((r) => entry('power', `corruption-${slug(r.label)}`, r.label, SECTION_LABELS.power, r.reading)),
+  // Magic and religion
+  entry('arcane', `arcane-${slug(WORKS_HEAD)}`, WORKS_HEAD, SECTION_LABELS.arcane, WORKS_TEXT, { anchor: 'magic' }),
+  ...CD.cultures.values.map((c) => entry('arcane', `culture-${slug(c.id)}`, c.label, SECTION_LABELS.arcane, CD.cultures.note, { part: 'cultures' })),
+  ...CD.faith.axes.map((a) => entry('arcane', `axis-${slug(a.id)}`, a.label, SECTION_LABELS.arcane, a.lines.join(' '), { part: 'faith', doors: GODS })),
+  // Crises and safety
+  ...CRISES.map((c) => entry('stress', `stress-${slug(c.id)}`, c.name, 'Crisis', `${c.note} At the table: ${c.table}`, { part: 'stress' })),
+  ...CD.causal.variableEntries.map((v) => entry('stress', `measure-${slug(v.id)}`, v.label, foundationsWord(), v.description, { part: classAnchor(foundationsWord()) })),
+  // The scales, each on its own section
   ...LADDER_ENTRIES,
-  ...OPERATION_ENTRIES,
-  ...CALAMITY_ENTRIES,
+  // Living world: the page prints the Realm's mark over all it holds
+  ...CD.systems.map((s) => entry('living', `system-${slug(s.id)}`, s.label, SECTION_LABELS.living, s.blurb, { doors: REALM })),
+  ...CD.pressures.entries.map((p) => entry('living', `pressure-${slug(p.id)}`, p.label, SECTION_LABELS.living, p.description, { part: 'pressures', doors: REALM })),
+  ...CD.presets.map((p) => entry('living', `preset-${slug(p.id)}`, p.label, SECTION_LABELS.living, p.summary, { doors: REALM })),
+  ...CD.lifecycle.remnants.map((r) => entry('living', `remnant-${slug(r.label)}`, r.label, SECTION_LABELS.living, r.reading, { part: 'lifecycle', doors: REALM })),
+  ...CD.npcGoals.entries.map((g) => entry('living', `goal-${slug(g.id)}`, g.label, SECTION_LABELS.living, g.reading, { part: 'npc-goals', doors: REALM })),
+  // Neighbours
+  ...CD.relationships.entries.map((r) => entry('neighbour', `rel-${slug(r.id)}`, r.label, 'Relationship', r.effect, { part: 'neighbours' })),
+  ...CROSS_SYSTEMS.map(([name, text]) => entry('neighbour', `xset-${slug(name)}`, name, SECTION_LABELS.neighbour, text, { part: classAnchor(CROSS_HEAD) })),
+  ...operationEntries(),
+  // Calamity
+  ...CD.calamity.flavors.map((f) => entry('calamity', `calamity-${slug(f.key)}`, f.title, 'Calamity', CALAMITY_STRIKES[f.key])),
+  ...CD.calamity.severityBands.map((b) => entry('calamity', `calamity-severity-${slug(b.key)}`, cap(b.key), CALAMITY_SEVERITY_HEAD, CALAMITY_SEVERITY[b.key], { part: classAnchor(CALAMITY_SEVERITY_HEAD) })),
 ].map(Object.freeze)));
+
+/** The heading the sixteen measures stand under: the scale of their marks. @returns {string} */
+function foundationsWord() {
+  return /** @type {{ concept: string }} */ (CD.bandLadders.find((l) => l.id === 'strain')).concept;
+}
+
+const BY_ANCHOR = new Map(COMPENDIUM_INDEX.flatMap((e) => [[e.anchor, e], [e.id, e]]));
+/** The entry a hash on a section's page names. @param {string} anchor @returns {CompendiumEntry | undefined} */
+export const entryAt = (anchor) => BY_ANCHOR.get(anchor);
 
 // ── Scoring ────────────────────────────────────────────────────────────────
 
@@ -276,7 +144,7 @@ export const COMPENDIUM_INDEX = Object.freeze(/** @type {CompendiumEntry[]} */ (
  */
 function scoreEntry(entry, q, tokens) {
   const term = foldNameMarks(searchLetters(entry.term)); // a name's curled mark and the typed one are one (row 336)
-  const haystack = `${term} ${searchLetters(entry.keywords)} ${searchLetters(entry.category)}`;
+  const haystack = foldNameMarks(searchLetters(`${term} ${(entry.also || []).join(' ')} ${entry.text} ${entry.category}`));
 
   if (term === q) return 100;
   if (term.startsWith(q)) return 80;

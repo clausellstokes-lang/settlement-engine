@@ -8,7 +8,7 @@ import { ShieldAlert } from 'lucide-react';
 
 import { BORDER, BORDER2, BODY, CARD, CARD_ALT, FS, GOLD, GOLD_BG, GREEN, INK, MUTED, SECOND, sans, swatch } from '../theme.js';
 import { human } from './WorldPulseData.js';
-import { newsReasonPhrases } from '../../domain/display/newsBody.js';
+import { newsReasonPhrases, notesBeyondLine } from '../../domain/display/newsBody.js';
 import Button from '../primitives/Button.jsx';
 import { AddressChain, AffectedSettlements } from './AddressChain.jsx';
 import { severityBand } from './heraldFilter.js';
@@ -102,7 +102,7 @@ export function OutcomeCard({
   const mobile = useIsMobile();
   const major = tone === 'major' || severity >= 0.7;
   const severityLabel = severityBand({ severity });
-  const reasonPhrases = newsReasonPhrases({ reasons });
+  const reasonPhrases = notesBeyondLine(newsReasonPhrases({ reasons }), summary);
   return (
     <article style={{
       border: `1px solid ${major ? GOLD : BORDER}`,

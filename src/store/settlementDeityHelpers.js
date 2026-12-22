@@ -63,8 +63,8 @@ export { deitySnapshotFrom } from '../domain/deitySnapshot.js';
 export const DEITY_WRITE_REFUSAL = Object.freeze({
   refused: true,
   code: 'custom_content_required',
-  reasons: Object.freeze(['Deities come from your custom Compendium.']),
-  unlocks: Object.freeze(['Requires premium custom content.']),
+  reasons: Object.freeze(['Deities of your own come with Cartographer.']),
+  unlocks: Object.freeze([]),
 });
 
 /**

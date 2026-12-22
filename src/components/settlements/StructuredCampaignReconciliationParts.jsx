@@ -19,6 +19,7 @@ import {
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { TIER_LABELS } from '../new/design.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 /**
  * The reconciliation form's one control style, as a function of the viewport: the
@@ -129,7 +130,7 @@ export function ImportProposalRow({
           {conflict.message}
         </p>
       ))}
-      {unsupported.map(issue => (
+      {orderByName(unsupported, issue => issue.message).map(issue => (
         <p key={issue.issueId} style={{
           margin: 0,
           color: MUTED,
@@ -211,11 +212,11 @@ export function ImportMembershipTransfers({ session }) {
         aria-label="Moving from other campaigns"
         style={{ margin: `${SP.xs}px 0 0`, paddingLeft: SP.lg }}
       >
-        {transfers.map((transfer) => {
+        {orderByName(transfers, transfer => proposals.get(transfer.proposalId)?.sourceName || transfer.saveId).map((transfer) => {
           const proposal = proposals.get(transfer.proposalId);
-          const names = transfer.fromCampaigns.map(
+          const names = orderByName(transfer.fromCampaigns.map(
             item => item.campaignName || item.campaignId,
-          );
+          ), name => name);
           return (
             <li key={`${transfer.proposalId}:${transfer.saveId}`}>
               {proposal?.sourceName || transfer.saveId} will leave

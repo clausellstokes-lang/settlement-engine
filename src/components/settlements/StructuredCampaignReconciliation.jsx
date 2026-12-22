@@ -49,6 +49,7 @@ import {
 } from './StructuredCampaignReconciliationParts.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 /** The import's own limit in megabytes, read from the one constant (N-107 point 5). */
 const MAX_IMPORT_MEGABYTES = Math.round(MAX_IMPORT_BYTES / (1024 * 1024));
@@ -416,7 +417,7 @@ export default function StructuredCampaignReconciliation({
             style={reconciliationFieldStyle(mobile)}
           >
             <option value="">Choose a campaign…</option>
-            {ingest.sourceCampaigns.map(source => (
+            {orderByName(ingest.sourceCampaigns, source => source.name).map(source => (
               <option key={source.choiceId} value={source.choiceId}>
                 {source.name} · {source.settlementIds.length} settlement
                 {source.settlementIds.length === 1 ? '' : 's'}
@@ -444,7 +445,7 @@ export default function StructuredCampaignReconciliation({
             </div>
           )}
           <ul style={{ margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
-            {session.proposals.map(proposal => (
+            {orderByName(session.proposals, proposal => proposal.sourceName).map(proposal => (
               <ImportProposalRow
                 key={proposal.proposalId}
                 proposal={proposal}
@@ -472,7 +473,7 @@ export default function StructuredCampaignReconciliation({
                 {session.unsupported.filter(issue => !issue.proposalId).length === 1 ? '' : 's'} not added
               </summary>
               <ul>
-                {session.unsupported.filter(issue => !issue.proposalId).map(issue => (
+                {orderByName(session.unsupported.filter(issue => !issue.proposalId), issue => issue.message).map(issue => (
                   <li key={issue.issueId}>{issue.message}</li>
                 ))}
               </ul>

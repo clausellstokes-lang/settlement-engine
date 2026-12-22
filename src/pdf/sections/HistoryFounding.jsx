@@ -187,8 +187,9 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
           <Text style={{ ...type.label_plain, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
             Current tensions · {h.tensions.length}
           </Text>
-          {tensions.map((t, i) => (
-            <TensionRow key={`t-${i}`} tension={t} idx={i} voices={voices} cardId={tensionCardId((settlement?.history?.currentTensions || [])[i])} />
+          {/* each with its own voice's card first, found by place in the record; then A to Z (LISTS 214) */}
+          {orderByName(tensions.map((t, i) => ({ t, cardId: tensionCardId((settlement?.history?.currentTensions || [])[i]) })), ({ t }) => humanize(t.label || 'Tension')).map(({ t, cardId }, i) => (
+            <TensionRow key={`t-${i}`} tension={t} idx={i} voices={voices} cardId={cardId} />
           ))}
         </View>
       )}
@@ -299,7 +300,7 @@ function TensionRow({ tension, idx, voices = null, cardId = '' }) {
       </View>
       {tension.parties?.length > 0 && (
         <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginBottom: 2 }}>
-          Sides: {tension.parties.map(p => label(p) || humanize(String(p))).join(' · ')}
+          Sides: {orderByName(tension.parties.map(p => label(p) || humanize(String(p))), (w) => w).join(' · ')}
         </Text>
       )}
       {tension.description && (
@@ -408,3 +409,4 @@ function isSeverityRange(s) {
   return Array.isArray(s) && new Set(s.filter(Boolean)).size > 1;
 }
 import { tensionDescriptionShown } from '../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

@@ -385,7 +385,7 @@ describe('ABOUT APPEARS ONCE PER SURFACE (§934.26 addendum)', () => {
       const labels = [...view.container.querySelectorAll('nav[aria-label="Footer"] a, nav[aria-label="Footer"] button')]
         .map((b) => b.textContent.trim());
       expect(labels, `the footer row emptied at ${mobile ? 375 : 1440}`)
-        .toEqual(['Pricing', 'Support', 'Terms', 'Privacy', 'Guide', 'Roadmap']);
+        .toEqual(['Guide', 'Pricing', 'Privacy', 'Roadmap', 'Support', 'Terms']);
       view.unmount();
     }
   });

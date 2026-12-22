@@ -320,7 +320,7 @@ export default function AdminTrendsPanel() {
         <div style={{ gridColumn: '1 / -1' }}>
           <Card title="Activity over time" control={
             <div data-blot-set style={{ display: 'flex', flexWrap: 'wrap', gap: 4, maxWidth: '70%', justifyContent: 'flex-end' }}>
-              {TREND_METRICS.map((m) => {
+              {orderByName(TREND_METRICS, (m) => m.label).map((m) => {
                 const on = activeMetrics.includes(m.key);
                 return (
                   <Button key={m.key} variant={on ? 'gold' : 'ghost'} size="sm" aria-pressed={on} onClick={() => toggleMetric(m.key)}>{m.label}</Button>
@@ -332,19 +332,19 @@ export default function AdminTrendsPanel() {
           </Card>
         </div>
 
-        <Card title="Configuration mix over time" control={<Select value={mixField} onChange={setMixField} options={CONFIG_FIELDS} />}>
+        <Card title="Configuration mix over time" control={<Select value={mixField} onChange={setMixField} options={orderByName(CONFIG_FIELDS, (f) => f.label)} />}>
           <StackedBarChart rows={data.mix?.rows || []} granularity={granularity} />
         </Card>
 
-        <Card title="Distribution (whole range)" control={<Select value={distField} onChange={setDistField} options={DIST_FIELDS} />}>
+        <Card title="Distribution (whole range)" control={<Select value={distField} onChange={setDistField} options={orderByName(DIST_FIELDS, (f) => f.label)} />}>
           <BarList rows={data.dist?.rows || []} />
         </Card>
 
         <Card title="Combination heatmap" control={
           <div style={{ display: 'flex', gap: SP.xs }}>
-            <Select value={rowField} onChange={setRowField} options={CONFIG_FIELDS} />
+            <Select value={rowField} onChange={setRowField} options={orderByName(CONFIG_FIELDS, (f) => f.label)} />
             <span style={{ color: MUTED, fontSize: chromeFontSize(FS.xs, mobile), alignSelf: 'center' }}>×</span>
-            <Select value={colField} onChange={setColField} options={CONFIG_FIELDS} />
+            <Select value={colField} onChange={setColField} options={orderByName(CONFIG_FIELDS, (f) => f.label)} />
           </div>
         }>
           <Heatmap rows={data.crosstab?.rows || []} />
@@ -489,3 +489,4 @@ function buildSignals({ summaryByMetric, dist, distField, mix, mixField }) {
 
   return out.slice(0, 6);
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 176; at the end of the file, so no cited line moves

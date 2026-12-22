@@ -135,7 +135,7 @@ export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse })
           )}
           {a.activeStress?.length > 0 && (
             <View style={{ marginTop: 3, flexDirection: 'row', flexWrap: 'wrap', gap: 3 }}>
-              {a.activeStress.map((s, i) => (
+              {orderByName(a.activeStress, (s) => humanize(String(s))).map((s, i) => (
                 <Tag key={`as-${i}`} tone="bad">{humanize(String(s))}</Tag>
               ))}
             </View>
@@ -394,3 +394,4 @@ function foundingLabel(f) {
 }
 
 export default IdentityDailyLife;
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

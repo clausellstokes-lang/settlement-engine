@@ -429,3 +429,5 @@ const THREAT_PRINTED = Object.freeze({
 });
 /** @param {string} label @returns {string} */
 export const threatLabelPrinted = (label) => THREAT_PRINTED[/** @type {keyof typeof THREAT_PRINTED} */ (label)] ?? label;
+/** The same reader, by the name the lists' lane gave it. */
+export const threatPrinted = threatLabelPrinted;

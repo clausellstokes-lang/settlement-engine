@@ -53,7 +53,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   nothingChosen: 'Nothing is chosen yet.',
   alsoAdded: 'Also added',
   size: 'Size',
-  coreTitle: 'Always appears at this size.',
+  core: 'Core',
+  coreTitle: 'Stands in almost every settlement of its size.',
   sizes: 'Sizes',
   changes: 'What changes',
   governmentLabel: 'Government', powersLabel: 'Powers', rulerLabel: 'Ruler', whoRules: 'Who rules', namesHeading: 'Names', legitimacyLabel: 'Legitimacy', occupiersRule: 'The Occupiers rule while the occupation lasts.', // GOVERNMENT ONE 8: the two groups of that page, the labels the Library's Edit Names has

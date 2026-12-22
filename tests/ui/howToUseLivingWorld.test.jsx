@@ -57,7 +57,7 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     // The guide keeps The Living World, now as a section rather than a tab, drawn while the Realm's door is open
     // (PLAIN LAST 3, the chair's ruling (iii): not drawn while it is shut).
     if (isPublished('living')) expect(headings).toContain('The living world');
-    else expectAbsentWithAnchor(headings, 'The living world', 'Shape a settlement', 'the Guide, the Realm shut');
+    else expectAbsentWithAnchor(headings, 'The living world', 'Design your next settlement', 'the Guide, the Realm shut');
     // DOC WAVE 2/2: "Under the Hood" (derivation mechanics) and "DM Philosophy"
     // were folded UP into the About manifesto (the mechanism + philosophy bands),
     // and the orphaned howto/UnderTheHoodTab.jsx was reaped. They stay gone.
@@ -109,10 +109,10 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     // The Power User section's slider + neighbour claims (the ones
     // handbookClaimsParity holds to the live engine) stayed on the guide.
     // STRICT I 1 (its table, row 32): the machinery's "compete for institutional probability" became the plain claim.
-    expect(text).toContain('make institutions of that kind more likely');
+    expect(text).toContain('makes institutions of its kind more likely');
     // The Tip on a Rival, a Patron and a Cold War was cut (the chair, 11:22 UTC, 2026-12-14): what a link makes stands.
-    expectAbsentWithAnchor(text, 'cold war seeds clandestine intelligence powers', 'forced institutions stay, and excluded ones stay out, when the settlement is forged again.', 'the Tip cut and the part gone (G1), a line of the same section stands');
-    expect(text).toContain('forced institutions stay, and excluded ones stay out, when the settlement is forged again.'); // re-aimed at G1 (the chair, 13:59 UTC, 2026-12-21)
+    expectAbsentWithAnchor(text, 'cold war seeds clandestine intelligence powers', 'a forced institution is placed whatever the size, even beside one it usually rules out.', 'the Tip cut and the part gone (G1), a line of the same section stands');
+    expect(text).toContain('a forced institution is placed whatever the size, even beside one it usually rules out.'); // re-aimed at G1 (the chair, 13:59 UTC, 2026-12-21)
   });
 });
 
@@ -123,11 +123,11 @@ describe('What this Is — the trust page the manifesto moved to', () => {
     const text = container.textContent.toLowerCase();
     // RULED-2 M1 cut "This engine resolves constraints."; the paragraph keeps the method in its own words.
     // RE-AIMED (the strict pass, unit H, rows 16, 31, 32 and 38): the method in the reader's words, no machinery.
-    expect(text).toContain('are all conditions');
+    expect(text).toContain('you set the conditions');
     expect(text).not.toContain('the settlement meets every condition you set at once'); // cut by the words pass of 2026-12-21; anchored by the lines asserted present beside it
     expect(text).toContain('measures');
     // The mechanism band's priorities line moved WITH the manifesto, not with the guide.
-    expect(text).toContain('priorities and supply chains');
+    expect(text).toContain('five priorities sway which institutions a settlement gets');
     expect(container.querySelectorAll('button[aria-expanded]').length).toBe(0);
   });
 });

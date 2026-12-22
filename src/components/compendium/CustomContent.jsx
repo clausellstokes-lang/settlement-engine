@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { INK, BODY, MUTED as MUT, SECOND as SEC, BORDER as BOR, CARD, serif_, FS, SP, swatch } from '../theme.js';
+import { INK, BODY, MUTED as MUT, SECOND as SEC, serif_, FS, SP } from '../theme.js';
+import { ENTRY, HAIRLINE, MARKS, PART, PART_HEAD, SMALL_HEAD } from './customContentLook.js';
+import { categoryPrinted, draftFromBuiltIn, entryHasName, entryKindPrinted, entryNamePrinted, optionPrinted } from './customContentPrinted.js';
 import { deityTemper } from '../../domain/worldPulse/deityAxes.js';
 import PantheonActivationStrip from './PantheonActivationStrip.jsx';
 import FactionEventBanner from './FactionEventBanner.jsx';
@@ -14,7 +16,6 @@ import { t } from '../../copy/index.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { buildRegistry } from '../../lib/customRegistry.js';
 import DeleteConfirmation from '../DeleteConfirmation';
-import { Tag } from './primitives.jsx';
 import { DependencySummary } from './Dependencies.jsx';
 import Button from '../primitives/Button.jsx';
 import { selectExportStaff } from '../primitives/exportLaunchGate.js';
@@ -30,6 +31,12 @@ import {
   ArchivedContentLibrary,
   ContentDefinitionHistory,
 } from '../contentStudio/CustomContentLifecycle.jsx';
+import {
+  readableFailure,
+  receiptIsAmbiguous,
+  receiptIsConfirmed,
+  warnReason,
+} from '../contentStudio/customContentLifecycleSupport.jsx';
 import ContentEnvironmentLifecycle from '../contentStudio/ContentEnvironmentLifecycle.jsx';
 export { default as ReadOnlyCustomContentList } from './ReadOnlyCustomContentList.jsx';
 import ReadOnlyCustomContentList from './ReadOnlyCustomContentList.jsx';
@@ -56,29 +63,14 @@ const CampaignContentBindingLifecycle = campaignLazy(() => import(
   '../contentStudio/CampaignContentBindingLifecycle.jsx'
 ));
 
-// Clone a prebuilt registry seed into an editable draft — the registry entry's
-// stable display fields mapped onto the form's draft shape (a "start from a
-// built-in" starting point the author then edits + saves as their own item).
-function seedDraftFromPrebuilt(entry) {
-  if (!entry) return {};
-  const draft = {
-    name: entry.name ? `${entry.name} (copy)` : '',
-    description: entry.desc || '',
-  };
-  if (entry.subcategory && entry.subcategory !== 'custom') draft.category = entry.subcategory;
-  if (Array.isArray(entry.tags) && entry.tags.length) draft.tags = entry.tags.join(', ');
-  if (entry.tierMin) draft.tierMin = entry.tierMin;
-  return draft;
-}
-
-
 // Buckets with a prebuilt catalog to clone from ("start from a built-in").
 const SEEDABLE = new Set(['institutions', 'services', 'resources', 'stressors', 'tradeGoods']);
 
-function commandWasConfirmed(receipt) {
-  return receipt?.ok === true
-    && receipt.status === 'applied'
-    && receipt.persistence?.state === 'confirmed';
+/** A save or an archive that did not go through: refused, or not confirmed either way (rows 1784, 1787). */
+function commandFailureMessage(receipt, refused, unconfirmed) {
+  if (!receiptIsAmbiguous(receipt)) return readableFailure(receipt, refused);
+  warnReason('custom content change not confirmed', receipt?.reason);
+  return unconfirmed;
 }
 
 export function CustomContentManager({ search, initialCat }) {
@@ -100,7 +92,7 @@ export function CustomContentManager({ search, initialCat }) {
   const canUseCustomContent = useStore(s => s.canUseCustomContent());
   const authTier = useStore(s => s.auth.tier);
   const customContentLoading = useStore(s => s.customContentLoading);
-  const customContentError = useStore(s => s.customContentError);
+  const customContentSyncFailed = useStore(s => s.customContentSyncFailed);
   // TRANSIENT: what the paid surfaces cannot draw in the last authoring command.
   const customContentCharsetRejections = useStore(
     s => s.customContentCharsetRejections,
@@ -117,10 +109,6 @@ export function CustomContentManager({ search, initialCat }) {
   const [draft, setDraft] = useState({});
   // "Start from a built-in" seed picker: surface prebuilt seeds to clone.
   const [showSeeds, setShowSeeds] = useState(false);
-  // Progressive disclosure: essentials lead; the long schema tail collapses
-  // behind an "Advanced attributes" toggle (deities show all axes flat — they
-  // ARE the essentials; see renderForm).
-  const [showAdvanced, setShowAdvanced] = useState(false);
   // Name of the item just saved (new, not edited) — drives the P9 peak/end
   // affordance so the authoring loop closes on a runnable next step ("test it").
   const [justSaved, setJustSaved] = useState(null);
@@ -274,7 +262,7 @@ export function CustomContentManager({ search, initialCat }) {
       setManualSampleReviewKey(reviewKey);
     } catch (error) {
       if (error?.name !== 'AbortError') {
-        console.error('[custom content]', error); // the program's own message is the log's, never the page's
+        warnReason('sample not forged', error);
         setManualSampleError(t('errors.customContentSampleFail'));
         setManualSampleErrorReviewKey(reviewKey);
       }
@@ -287,14 +275,14 @@ export function CustomContentManager({ search, initialCat }) {
   };
 
   const handleSave = async () => {
-    if (!manualAdmission.ok || saveBusy || !manualSampleCurrent) return;
+    if (!manualAdmission.ok || saveBusy) return;
     if (typeof applyCustomContentCommand !== 'function') {
       setCommandError(
         t('errors.customContentSaveFail'),
       );
       return;
     }
-    // This is the exact admitted entry used by the current taste gate. Metadata
+    // This is the exact admitted entry; no sample is asked for first (row 1413). Metadata
     // such as row ids stays outside authored meaning and is carried separately
     // as command compare-and-swap identity below.
     const toSave = reviewedManualEntry;
@@ -317,8 +305,12 @@ export function CustomContentManager({ search, initialCat }) {
           ? { headRevisionId: existing.revisionId }
           : {},
       });
-      if (!commandWasConfirmed(receipt)) {
-        setCommandError(t('errors.customContentChangeUnconfirmed'));
+      if (!receiptIsConfirmed(receipt)) {
+        setCommandError(commandFailureMessage(
+          receipt,
+          t('errors.customContentSaveFail'),
+          t('errors.customContentChangeUnconfirmed'),
+        ));
         return;
       }
       setEditingId(null);
@@ -329,8 +321,8 @@ export function CustomContentManager({ search, initialCat }) {
       setManualSampleReviewKey(null);
       setManualSampleErrorReviewKey(null);
       setJustSaved(draft.name.trim());
-    } catch (dropped) {
-      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
+    } catch (error) {
+      warnReason('custom content not saved', error);
       setCommandError(t('errors.customContentSaveFail'));
     } finally {
       setSaveBusy(false);
@@ -353,13 +345,17 @@ export function CustomContentManager({ search, initialCat }) {
         source: { type: 'manual', ref: null, pack: null },
         expected: item?.revisionId ? { headRevisionId: item.revisionId } : {},
       });
-      if (!commandWasConfirmed(receipt)) {
-        setCommandError(t('errors.customContentChangeUnconfirmed'));
+      if (!receiptIsConfirmed(receipt)) {
+        setCommandError(commandFailureMessage(
+          receipt,
+          t('errors.customContentArchiveFail'),
+          t('errors.customContentChangeUnconfirmed'),
+        ));
         return;
       }
       setDeleteId(null);
-    } catch (dropped) {
-      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
+    } catch (error) {
+      warnReason('custom content not archived', error);
       setCommandError(t('errors.customContentArchiveFail'));
     }
   };
@@ -374,16 +370,22 @@ export function CustomContentManager({ search, initialCat }) {
   // "Start from a built-in" — clone a prebuilt registry seed into an editable
   // draft (the author then tweaks + saves it as their own custom item).
   const cloneFromSeed = (entry) => {
-    setDraft(seedDraftFromPrebuilt(entry));
+    setDraft(draftFromBuiltIn(entry));
     setAddingNew(true);
     setEditingId(null);
     setShowSeeds(false);
   };
-  const seedEntries = (showSeeds && SEEDABLE.has(activeCat))
-    ? buildRegistry(customContent).listPrebuilt(activeCat === 'services' ? 'services' : activeCat).slice(0, 60)
+  // every entry that has a name, by the words printed: the kinds A to Z and the names in each (LISTS 204; row 1412).
+  // The search at the top of the page finds them.
+  const seedsDrawn = (showSeeds && SEEDABLE.has(activeCat))
+    ? orderByGroup(
+      buildRegistry(customContent).listPrebuilt(activeCat).filter(entry => entryHasName(entry)
+        && (!search || `${entryNamePrinted(entry)} ${entryKindPrinted(entry)}`.toLowerCase().includes(search))),
+      { nameOf: entryNamePrinted, groupOf: entryKindPrinted },
+    ).flatMap((g) => g.members)
     : [];
 
-  const singular = catDef.singular || catDef.label.slice(0,-1);
+  const singular = (catDef.singular || catDef.label.slice(0,-1)).toLowerCase();
 
   return (
     <div>
@@ -401,30 +403,27 @@ export function CustomContentManager({ search, initialCat }) {
           which bucket is active. Without it, switching to a cached bucket during
           a background sync showed no status, so a later sync error popped with no
           preceding process to end (P10). */}
-      {customContentLoading && !customContentError && (
+      {customContentLoading && !customContentSyncFailed && (
         <div role="status" style={{ display:'flex', alignItems:'center', gap:8, padding:'6px 12px', marginBottom:10, fontSize:chromeFontSize(FS.xs, mobile), color:BODY, fontStyle:'italic' }}>
           Syncing your custom content…
         </div>
       )}
 
-      {/* Sync failure — a paid synced-write surface must not fail silently.
-          Surface the error in plain language with a one-click retry. */}
-      {customContentError && (
-        <div role="alert" style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap', padding:'8px 12px', marginBottom:10, background:`${swatch.danger}10`, borderLeft:`3px solid ${swatch.danger}` }}>
+      {/* Sync failure: a paid synced-write surface must not fail silently. A failed save or archive has its own line
+          below (row 1785). */}
+      {customContentSyncFailed && (
+        <div role="alert" style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap', ...PART }}>
           <span style={{ flex:1, minWidth:180, fontSize:FS.sm, color:BODY, lineHeight:1.45 }}>
-            Your custom content could not sync: {customContentError}
+            Your custom content did not sync. Try again.
           </span>
-          <Button variant="secondary" size="sm" onClick={() => loadCustomContentFromCloud()}>Retry sync</Button>
+          <Button variant="secondary" size="sm" onClick={() => loadCustomContentFromCloud()}>Try again</Button>
         </div>
       )}
       {commandError && (
         <div
           role="alert"
           style={{
-            padding: '8px 12px',
-            marginBottom: 10,
-            background: `${swatch.danger}10`,
-            borderLeft: `3px solid ${swatch.danger}`,
+            ...PART,
             fontSize: FS.sm,
             color: BODY,
             lineHeight: 1.45,
@@ -437,23 +436,21 @@ export function CustomContentManager({ search, initialCat }) {
       {/* Two authoring lanes: settlement ingredients vs world-facing actors.
           The manifest copy names each category's real activation boundary;
           lane placement alone never implies tick-time mechanical authority. */}
-      {AUTHORING_LANES.map((lane, li) => (
+      {orderByName(AUTHORING_LANES, lane => lane.label).map((lane, li) => (
         <div key={lane.key} data-testid={`authoring-lane-${lane.key}`} style={{ marginBottom: li < AUTHORING_LANES.length - 1 ? SP.xl : SP.md }}>
-          <div style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:800, color: lane.key === 'living' ? swatch['#7A5A1A'] : INK, textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:2 }}>
+          <div style={PART_HEAD}>
             {lane.label}
           </div>
           <div style={{ fontSize:proseFontSize(FS.xs, mobile), color:BODY, lineHeight:1.4, marginBottom:6 }}>{lane.blurb}</div>
-          <div style={{ display:'flex', gap:4, flexWrap:'wrap' }}>
-            {lane.buckets.map(key => {
+          <div data-blot-set style={{ display:'flex', gap:4, flexWrap:'wrap' }}>
+            {orderByName(lane.buckets, key => CATEGORY_BY_KEY[key]?.label).map(key => {
               const c = CATEGORY_BY_KEY[key];
               if (!c) return null;
               const count = (customContent[c.key]||[]).length;
               return (
-                <button key={c.key} type="button" aria-pressed={activeCat===c.key} onClick={() => { setActiveCat(c.key); resetDraft(); }}
-                  style={{ display:'flex', alignItems:'center', gap:4, padding:'4px 10px', minHeight:44, fontSize:chromeFontSize(FS.xs, mobile), fontWeight:activeCat===c.key?700:500, cursor:'pointer', border:`1px solid ${activeCat===c.key?c.color:BOR}`, background:activeCat===c.key?`${c.color}14`:'transparent', color:activeCat===c.key?c.color:SEC }}>
-                  {c.label}
-                  {count > 0 && <span style={{ fontSize:chromeFontSize(FS.micro, mobile), fontWeight:700, background:`${c.color}20`, color:c.color, padding:'0 4px', marginLeft:2 }}>{count}</span>}
-                </button>
+                <Button key={c.key} variant="secondary" size="sm" aria-pressed={activeCat===c.key} onClick={() => { setActiveCat(c.key); resetDraft(); }}>
+                  {count > 0 ? `${c.label} ${count}` : c.label}
+                </Button>
               );
             })}
           </div>
@@ -469,40 +466,42 @@ export function CustomContentManager({ search, initialCat }) {
       {/* Supply Chains: discovered + verified, not hand-authored — its own manager. */}
       {activeCat === 'supplyChains' && <SupplyChainsManager />}
 
-      {/* Add / Start-from-a-built-in / Test-in-a-generation affordances. */}
+      {/* Add, start from a built-in one, forge a settlement. */}
       {activeCat !== 'supplyChains' && !addingNew && !editingId && (
         <div style={{ display:'flex', alignItems:'center', gap:6, flexWrap:'wrap', marginBottom:10 }}>
-          <Button variant="ai" size="sm" onClick={() => { setAddingNew(true); setDraft({}); setShowSeeds(false); setJustSaved(null); }}>
-            Add Custom {singular}
+          <Button variant="primary" size="sm" onClick={() => { setAddingNew(true); setDraft({}); setShowSeeds(false); setJustSaved(null); }}>
+            Add a custom {singular}
           </Button>
           {SEEDABLE.has(activeCat) && (
             <Button variant="secondary" size="sm" onClick={() => setShowSeeds(s => !s)} aria-pressed={showSeeds}>
-              Start from a built-in
+              Start from a built-in one
             </Button>
           )}
           {/* The forward exit from authoring, set apart as a distinct next step. */}
-          <Button variant="secondary" size="sm" onClick={() => navigate('generate')} title="Run a generation that draws on your custom content." style={{ marginLeft:'auto' }}>
-            Test in a generation
+          <Button variant="secondary" size="sm" onClick={() => navigate('generate')} style={{ marginLeft:'auto' }}>
+            Forge a settlement
           </Button>
         </div>
       )}
 
       {/* Built-in seed picker (clone a catalog entry into an editable draft). */}
-      {!addingNew && !editingId && showSeeds && seedEntries.length > 0 && (
-        <div data-testid="builtin-seed-picker" style={{ borderLeft:`3px solid ${swatch.magic}`, padding:'8px 10px', marginBottom:10, background:CARD, maxHeight:200, overflowY:'auto' }}>
-          <div style={{ fontSize:chromeFontSize(FS.xxs, mobile), fontWeight:700, color:MUT, textTransform:'uppercase', letterSpacing:'0.04em', marginBottom:6 }}>
-            Clone a built-in {catDef.label.toLowerCase().replace(/s$/,'')} as a starting point
-          </div>
-          <div style={{ display:'flex', flexDirection:'column', gap:3 }}>
-            {seedEntries.map(entry => (
-              <Button key={entry.refId} variant="ghost" size="sm" onClick={() => cloneFromSeed(entry)}
-                style={{ display:'flex', alignItems:'center', gap:6, justifyContent:'flex-start', textAlign:'left', border:`1px solid ${BOR}`, padding:'5px 8px', background:'transparent', color:INK }}>
-                <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:600, flex:1 }}>{entry.name}</span>
-                {entry.subcategory && <Tag label={entry.subcategory} color={catDef.color}/>}
-              </Button>
+      {!addingNew && !editingId && seedsDrawn.length > 0 && (
+        <div data-testid="builtin-seed-picker" style={{ ...PART, maxHeight:400, overflowY:'auto' }}>
+          <div style={SMALL_HEAD}>Choose a built-in {singular} to copy</div>
+          <div style={{ display:'flex', flexDirection:'column' }}>
+            {seedsDrawn.map(entry => (
+              <div key={entry.refId} style={{ display:'flex', alignItems:'center', gap:6, borderTop:HAIRLINE }}>
+                <Button variant="ghost" size="sm" onClick={() => cloneFromSeed(entry)} style={{ flex:1, justifyContent:'flex-start', textAlign:'left', color:INK }}>
+                  {entryNamePrinted(entry)}
+                </Button>
+                <span style={{ fontSize:chromeFontSize(FS.xs, mobile), color:SEC }}>{entryKindPrinted(entry)}</span>
+              </div>
             ))}
           </div>
         </div>
+      )}
+      {!addingNew && !editingId && showSeeds && SEEDABLE.has(activeCat) && seedsDrawn.length === 0 && (
+        <p style={{ fontSize:FS.sm, color:MUT, margin:'0 0 10px' }}>No item matches this search. Clear it to see the list.</p>
       )}
 
       {/* Add/edit form */}
@@ -521,13 +520,10 @@ export function CustomContentManager({ search, initialCat }) {
           manualInterpretation={manualInterpretation}
           manualSample={manualSampleCurrent ? manualSample : null}
           manualSampleBusy={manualSampleBusy}
-          manualSampleCurrent={manualSampleCurrent}
           manualSampleError={manualSampleErrorCurrent}
           resetDraft={resetDraft}
           saveBusy={saveBusy}
           setDraft={setDraft}
-          setShowAdvanced={setShowAdvanced}
-          showAdvanced={showAdvanced}
         />
       )}
 
@@ -535,12 +531,12 @@ export function CustomContentManager({ search, initialCat }) {
           forward action (run a generation that uses it) instead of snapping
           silently back to the list. Dismissible; hidden while authoring. */}
       {justSaved && !addingNew && !editingId && (
-        <div role="status" style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap', padding:'8px 12px', marginBottom:10, background:`${swatch.magic}0d`, borderLeft:`3px solid ${swatch.magic}` }}>
+        <div role="status" style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap', ...PART }}>
           <span style={{ flex:1, minWidth:160, fontSize:FS.sm, color:BODY, lineHeight:1.45 }}>
-            <strong>{justSaved}</strong> saved as an immutable revision. See it shape a world.
+            {justSaved} is saved.
           </span>
-          <Button variant="ai" size="sm" onClick={() => navigate('generate')}>
-            Test in a generation
+          <Button variant="primary" size="sm" onClick={() => navigate('generate')}>
+            Forge a settlement
           </Button>
           <IconButton glyph="×" label="Dismiss" tone="ghost" size="sm" onClick={() => setJustSaved(null)} />
         </div>
@@ -551,58 +547,46 @@ export function CustomContentManager({ search, initialCat }) {
         customContentLoading && items.length === 0 ? (
         <div data-testid="custom-content-loading" style={{ display:'flex', flexDirection:'column', gap:6 }}>
           {[0,1,2].map(i => (
-            <div key={i} style={{ height:44, background:`${swatch.magic}0d`, border:`1px solid ${BOR}` }}/>
+            <div key={i} style={{ height:44, borderTop:HAIRLINE }}/>
           ))}
         </div>
       ) : filtered.length === 0 ? (
         // Honest empty states: distinguish "filtered to nothing" from "truly none
         // yet", and offer a one-click out of each.
         search && items.length > 0 ? (
-          <div style={{ padding:'20px 16px', textAlign:'center' }}>
+          <div style={{ padding:'10px 0' }}>
             <div style={{ fontSize:FS.sm, color:MUT, marginBottom:10 }}>
-              No custom {catDef.label.toLowerCase()} match &ldquo;{search}&rdquo;.
+              No item matches this search. Clear it to see the list.
             </div>
           </div>
         ) : (
-          <div style={{ padding:'20px 16px', textAlign:'center' }}>
+          <div style={{ padding:'10px 0' }}>
             <div style={{ fontSize:FS.sm, color:MUT, marginBottom: SEEDABLE.has(activeCat) ? 10 : 0 }}>
-              No custom {catDef.label.toLowerCase()} yet. Use the Add button above to create one.
+              No custom {catDef.label.toLowerCase()} yet. Each one you add stands here.
             </div>
             {SEEDABLE.has(activeCat) && (
               <Button variant="secondary" size="sm" onClick={() => setShowSeeds(true)}>
-                Start from a built-in {singular.toLowerCase()}
+                Start from a built-in one
               </Button>
             )}
           </div>
         )
       ) : (
-        <div style={{ display:'flex', flexDirection:'column', gap:6 }}>
-          {filtered.map(item => (
-            <div key={item.id} style={{ border:`1px solid ${BOR}`, borderLeft:`3px solid #7c3aed`, padding:'8px 12px', background:'rgba(255,251,245,0.95)' }}>
+        <div style={{ display:'flex', flexDirection:'column' }}>
+          {orderByName(filtered, item => item.name).map(item => (
+            <div key={item.id} data-custom-item={item.id} style={ENTRY}>
               <div style={{ display:'flex', alignItems:'center', gap:6 }}>
                 <span style={{ fontFamily:serif_, fontSize:FS.md, fontWeight:700, color:INK, flex:1 }}>{item.name}</span>
-                <Tag label="Custom" color='#7c3aed'/>
-                {item.category && <Tag label={item.category} color={catDef.color}/>}
-                <IconButton glyph="✎" label="Edit item" tone="ghost" size="sm" onClick={() => handleEdit(item)} />
-                <IconButton glyph="−" label="Archive item" tone="danger" size="sm" onClick={() => setDeleteId(deleteId===item.id?null:item.id)} />
+                {item.category && <span style={{ fontSize:chromeFontSize(FS.xs, mobile), color:SEC }}>{categoryPrinted(activeCat, item.category)}</span>}
+                <IconButton glyph="✎" label={`Edit ${item.name}`} tone="ghost" size="sm" onClick={() => handleEdit(item)} />
+                <IconButton glyph="−" label={`Archive ${item.name}`} tone="danger" size="sm" onClick={() => setDeleteId(deleteId===item.id?null:item.id)} />
               </div>
               {(item.description || item.portfolio) && <div style={{ fontSize:proseFontSize(FS.xs, mobile), color:SEC, lineHeight:1.4, marginTop:4 }}>{item.description || item.portfolio}</div>}
               <CustomItemAttributes item={item} bucket={activeCat} />
-              {item.tags && <div style={{ display:'flex', gap:3, flexWrap:'wrap', marginTop:4 }}>{(typeof item.tags==='string'?item.tags.split(','):item.tags).map((t,i)=><Tag key={i} label={t.trim()} color={MUT}/>)}</div>}
-              {/* Affects pills (stressors only) */}
+              {item.tags && <div style={{ ...MARKS, fontSize:proseFontSize(FS.xs, mobile) }}>{orderByName((typeof item.tags==='string'?item.tags.split(','):item.tags).map(tag => tag.trim()).filter(Boolean), tag => tag).join(' \u00b7 ')}</div>}
+              {/* What a crisis touches */}
               {Array.isArray(item.affects) && item.affects.length > 0 && (
-                <div style={{ display:'flex', gap:3, flexWrap:'wrap', marginTop:4 }}>
-                  {item.affects.map((a, i) => (
-                    <span key={i} style={{
-                      fontSize:chromeFontSize(FS.micro, mobile), fontWeight:700, color:swatch.danger,
-                      // Translucent danger fill — was solid swatch.danger on
-                      // swatch.danger text, rendering the label invisible.
-                      background:`${swatch.danger}14`, border:'1px solid #8b1a1a44',
-                      padding:'1px 6px',
-                      textTransform:'uppercase', letterSpacing:'0.04em',
-                    }}>{a}</span>
-                  ))}
-                </div>
+                <div style={{ ...MARKS, fontSize:proseFontSize(FS.xs, mobile) }}>{orderByName(item.affects.map(a => optionPrinted('affects', a)), a => a).join(' \u00b7 ')}</div>
               )}
               {/* Dependencies summary + dangling-ref warnings */}
               {Array.isArray(catDef.dependencies) && catDef.dependencies.length > 0 && (
@@ -626,3 +610,4 @@ export function CustomContentManager({ search, initialCat }) {
     </div>
   );
 }
+import { orderByGroup, orderByName } from '../../design/organic/lookOrder.js'; // LISTS 202 to 204, 207; at the end of the file, so no cited line moves

@@ -17,6 +17,7 @@
 import { supabase, isConfigured } from './supabase.js';
 import { selectSlices } from '../domain/ai/index.js';
 import { track, EVENTS } from './analytics.js';
+import { surveyorRefusalSentence, warnRefusal } from './surveyorRefusal.js';
 
 /** Coarse band for a 0..1 quality metric (never the raw float in telemetry). */
 function qualityBand(value) {
@@ -108,18 +109,18 @@ export async function askInterview({ question, worldState = null, settlements = 
   });
 
   if (error) {
-    let message = error.message || 'The Interview request failed.';
     const status = error.context?.status ?? 0;
     let refused = false;
     let refusalClass = null;
     let doors = null;
-    try {
-      const ctx = await error.context?.json?.();
-      if (ctx?.error) message = ctx.error;
-      if (ctx?.refused === true) refused = true;
-      if (typeof ctx?.refusalClass === 'string') refusalClass = ctx.refusalClass;
-      if (Array.isArray(ctx?.doors)) doors = ctx.doors;
-    } catch { /* keep the generic message */ }
+    let ctx = null;
+    try { ctx = await error.context?.json?.(); } catch { /* no readable body: the status speaks */ }
+    if (ctx?.refused === true) refused = true;
+    if (typeof ctx?.refusalClass === 'string') refusalClass = ctx.refusalClass;
+    if (Array.isArray(ctx?.doors)) doors = ctx.doors;
+    // The program's own English is never printed; it goes to the console.
+    warnRefusal('interview', error.message, ctx?.error);
+    const message = status ? surveyorRefusalSentence(status, ctx) : 'The question was not answered. Try again.';
     track(EVENTS.SURVEYOR_ADOPTION, { surface: 'interview', verdict: 'refused' });
     return { error: message, audience: effectiveAudience, refused, refusalKind: classifyRefusal(status), refusalClass, doors };
   }

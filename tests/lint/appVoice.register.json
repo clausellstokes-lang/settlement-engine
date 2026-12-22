@@ -3,20 +3,6 @@
   "rows": [
     {
       "rule": "machinery",
-      "file": "src/components/compendium/SupplyChainsManager.jsx",
-      "text": "from your custom institutions, services, resources, and trade goods. The engine connects what each one produces to what another needs. Unmet inputs become",
-      "count": 1,
-      "keeps": "a sentence only the custom content door reaches is the doors' lane's, not built (START-PLAIN-REST-1 ruling (c))"
-    },
-    {
-      "rule": "old-verb",
-      "file": "src/components/compendium/SupplyChainsManager.jsx",
-      "text": "Reviewed definition. Runtime status is evaluated per generated settlement; this card does not claim the chain is running.",
-      "count": 1,
-      "keeps": "a sentence only the custom content door reaches is the doors' lane's, not built (START-PLAIN-REST-1 ruling (c))"
-    },
-    {
-      "rule": "machinery",
       "file": "src/components/new/tabs/ViabilityTab.jsx",
       "text": "Generator checks (staff) ({…})",
       "count": 1,

@@ -11,9 +11,8 @@
  *      IMPOSE_CULT canon events through applyEvent (registry + undo stack).
  *
  * No new event, no new mutation path — exactly the plan's "its event is already
- * plumbed + undo-clean" requirement. The other steering interventions (Declare War
- * / Force Siege / Trigger Trade War / Sue for Peace) are a documented follow-up,
- * surfaced here as a clearly-disabled "coming soon" affordance (never half-wired).
+ * plumbed + undo-clean" requirement. The orders of war and peace stand on the
+ * Decisions page under their own heading; this page speaks of faith alone.
  *
  * Premium-gated by canManageCampaigns at the Realm level; DeityAssignmentPanel adds
  * its own canUseCustomContent gate (premium write picker / lapsed read-only / free
@@ -21,18 +20,13 @@
  */
 
 import { useMemo } from 'react';
-import { Sun, Swords, ArrowRight } from 'lucide-react';
+import { Sun } from 'lucide-react';
 
 import { useStore } from '../../store/index.js';
 import DeityAssignmentPanel from '../settlement/DeityAssignmentPanel.jsx';
-import { BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, INK, SP, SECOND, sans } from '../theme.js';
+import { BODY, BORDER, CARD, FS, GOLD, INK, SP, SECOND, sans } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
-
-// components-map-4: the war/diplomacy steering verbs SHIPPED with W-COMPOSER-2 —
-// they now live in Realm Orders (the World Pulse composer). This surface points
-// the DM there instead of the stale "coming soon" that outlived the wave.
-const NOW_IN_ORDERS = ['Declare War', 'Force Siege', 'Trigger Trade War', 'Sue for Peace'];
+import { chromeFontSize } from '../../design/proseScale.js';
 
 /**
  * @param {Object} props
@@ -67,7 +61,7 @@ export default function AssignDeityFromMap({ campaign }) {
 
       {members.length === 0 ? (
         <div style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, lineHeight: 1.5 }}>
-          Add canon settlements to this campaign to assign a patron deity.
+          Add a settlement to this campaign, then give it a patron deity here.
         </div>
       ) : (
         <>
@@ -88,7 +82,7 @@ export default function AssignDeityFromMap({ campaign }) {
               }}
             >
               <option value="">Select a settlement…</option>
-              {members.map(m => (
+              {orderByName(members, m => m.name).map(m => (
                 <option key={m.id} value={String(m.id)}>{m.name}</option>
               ))}
             </select>
@@ -105,36 +99,7 @@ export default function AssignDeityFromMap({ campaign }) {
           )}
         </>
       )}
-
-      {/* ── War & diplomacy steering: SHIPPED — now in Realm Orders ────────── */}
-      <div style={{
-        border: `1px solid ${BORDER2}`, background: CARD_ALT, padding: SP.sm,
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6, color: SECOND, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 850 }}>
-          <Swords size={12} /> War &amp; diplomacy steering
-          <span style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 3, color: GOLD }}>
-            Now in Realm Orders <ArrowRight size={11} />
-          </span>
-        </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-          {NOW_IN_ORDERS.map(label => (
-            <span
-              key={label}
-              title="Available in Realm Orders (the World Pulse composer). Staged, previewed, and undoable."
-              style={{
-                padding: '3px 8px', border: `1px solid ${BORDER2}`,
-                background: CARD, color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800,
-              }}
-            >
-              {label}
-            </span>
-          ))}
-        </div>
-        <p style={{ margin: '6px 0 0', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.micro, mobile), lineHeight: 1.4 }}>
-          These orders now live in <strong>Realm Orders</strong>, in the World Pulse panel.
-          Each one staged, previewed against the forecast, and fully undoable before it lands.
-        </p>
-      </div>
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 189; at the end of the file, so no cited line moves

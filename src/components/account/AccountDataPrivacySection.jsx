@@ -48,6 +48,7 @@ import Section from './AccountSection.jsx';
 import AccountDeleteAccount from './AccountDeleteAccount.jsx';
 import AccountShareTakeDown from './AccountShareTakeDown.jsx';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 /** Why an export stopped, by a code its line is chosen by (lib/accountData.js :: exportFailureLine). */
 const stopped = (code, cause) => Object.assign(new Error(`The export stopped: ${code}.`, { cause }), { code });
@@ -500,28 +501,20 @@ export default function AccountDataPrivacySection({
                         )})
                       </summary>
                       <ul style={{ margin: `${SP.xs}px 0 0`, paddingLeft: SP.lg, fontSize: FS['14'], color: BODY }}>
-                        {(importResult.settlementsSkipped || []).map((s, i) => (
-                          <li key={`s-${i}`}>{s.name}: {s.reason}</li>
-                        ))}
-                        {(importResult.campaignsSkipped || []).map((c, i) => (
-                          <li key={`c-${i}`}>{c.name}: {c.reason}</li>
-                        ))}
-                        {namedSkips.map((entry, i) => (
-                          <li key={`cc-${i}`}>{entry.name}: {entry.reason}</li>
-                        ))}
-                        {(importResult.settlementContentWarnings || []).map((entry, i) => (
-                          <li key={`sp-${i}`}>{entry.name}: {entry.reason}</li>
-                        ))}
-                        {/* Per-field restore fallbacks (§359.10): this file is the
-                            user's own estate, so its lived history is restored —
+                        {/* ONE LIST, A TO Z BY THE LINE PRINTED (LISTS 150). Per-field restore fallbacks (§359.10) stand
+                            among them: this file is the user's own estate, so its lived history is restored —
                             a field that fails its validator falls back to the
                             reset value FOR THAT FIELD and says so here, rather
                             than the whole file being refused. */}
-                        {(importResult.settlementRestoreNotices || []).map((entry, i) => (
-                          <li key={`sr-${i}`}>{entry.name}: {entry.reason}</li>
-                        ))}
-                        {(importResult.campaignContentWarnings || []).map((entry, i) => (
-                          <li key={`cb-${i}`}>{entry.name}: {entry.reason}</li>
+                        {orderByName([
+                          ...(importResult.settlementsSkipped || []),
+                          ...(importResult.campaignsSkipped || []),
+                          ...(importResult.customContentSkipped || []),
+                          ...(importResult.settlementContentWarnings || []),
+                          ...(importResult.settlementRestoreNotices || []),
+                          ...(importResult.campaignContentWarnings || []),
+                        ], (entry) => `${entry.name}: ${entry.reason}`).map((entry, i) => (
+                          <li key={i}>{entry.name}: {entry.reason}</li>
                         ))}
                       </ul>
                     </details>

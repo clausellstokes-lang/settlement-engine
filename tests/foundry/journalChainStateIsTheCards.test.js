@@ -9,6 +9,8 @@
  * "Access to ..." row is not run here, siege or none: a River Mill card printed "✓ Running" where the only mill is
  * "Access to external mill" (r2r-hamlet-18); it prints no state, and the journal's line writes none.
  */
+import { orderByName } from '../../src/design/organic/lookOrder.js';
+import { chainPrintName } from '../../src/domain/display/chainPrintName.js';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { chainStateShown } from '../../src/domain/display/chainStateShown.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
@@ -24,12 +26,16 @@ const birth720 = (seed) => {
     monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true,
     magicExists: true, contentProfile: 'grounded', settType: m[1] }), null, { seed, customContent: {} });
 };
-/** The journal's "Supply chains" lines, in the record's order. @param {any} town @returns {string[]} */
+/** The journal's "Supply chains" lines, each at its chain's place in the record: the page prints them A to Z by name (LISTS
+ * 174), so a chain's line is found by the place its name takes there. @param {any} town @returns {string[]} */
 const chainLines = (town) => {
   const lines = (buildJournalPages(buildViewModel({ settlement: town }), { settlement: town })
     .find((p) => p.name === 'Economics & Trade')?.markdown || '').split('\n');
   const at = lines.indexOf('## Supply chains');
-  return at < 0 ? [] : lines.slice(at + 1).filter((l) => l.startsWith('- '));
+  const printed = at < 0 ? [] : lines.slice(at + 1).filter((l) => l.startsWith('- '));
+  const chains = town.economicState.activeChains;
+  const inPrint = orderByName(chains, (/** @type {any} */ c) => String(chainPrintName(c, town).label));
+  return chains.map((/** @type {any} */ c) => printed[inPrint.indexOf(c)]);
 };
 /** @param {any} town @param {string} chainId */
 const chainOf = (town, chainId) => {

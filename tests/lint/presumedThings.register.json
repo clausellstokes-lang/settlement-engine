@@ -583,9 +583,6 @@
    ["market", "after-release", "High summer pasture for sheep and goats: wool, cheese, and live animals traded at seasonal markets.", "a327f87ddcd4ade4"],
    ["mill", "after-release", "Fast-flowing sections ideal for water-powered mills; grain and textile processing", "52e8377ea20a353f"]
   ],
-  "src/data/roadmapLedger.js": [
-   ["temple", "after-release", "The town map keeps its history: a burned quarter stays scarred, a boom district rises, and a temple grows after a plague", "ef92a1ec955b5a5a"]
-  ],
   "src/data/roadsProse.js": [
    ["walls", "after-release", " is back within the walls of ", "315f8e54e068eee9"],
    ["war", "after-release", " for peace. The suit travels down the war road.", "1f7d028aceff61a3"],

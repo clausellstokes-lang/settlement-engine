@@ -68,11 +68,11 @@ function titleize(key) {
 
 /** capacityModel CAPACITY_BANDS — the strain instrument. */
 const STRAIN_DEFS = Object.freeze({
-  surplus:   'More capacity than the settlement needs. A cushion against a bad season.',
-  adequate:  'Supply meets demand. The settlement is not straining here.',
-  strained:  'Demand is outrunning supply; the margin is thin and a shock would bite.',
-  critical:  'Supply is far short of demand. This capacity is close to failing.',
-  collapsed: 'Demand dwarfs supply; the function has effectively broken down.',
+  surplus:   'It has something to spare.',
+  adequate:  'It is enough, with little to spare.',
+  strained:  'It still holds, but a shock would hurt.',
+  critical:  'It is close to failing.',
+  collapsed: 'It has failed.',
   absent:    'Neither supplied nor demanded. The capacity does not exist here at all.',
 });
 
@@ -95,16 +95,16 @@ const CAPTURE_TERMS = Object.freeze({
 
 /** affordanceManifest STRESSOR_SEVERITY_VALUES — the severity dial. */
 const SEVERITY_DEFS = Object.freeze({
-  minor:    'A light touch. The stressor nudges the settlement without upending it.',
-  moderate: 'A real strain the settlement must reckon with, short of a crisis.',
-  severe:   'A heavy blow. The stressor forces the settlement toward crisis.',
+  minor:    'A strain the settlement can carry.',
+  moderate: 'A serious crisis.',
+  severe:   'A crisis that touches every part of life.',
 });
 
 /** affordanceManifest RELIEF_MAGNITUDE_VALUES — the generosity magnitude dial. */
 const MAGNITUDE_DEFS = Object.freeze({
-  token:    'A gesture: a small share of the giver’s surplus above its own floor.',
-  measured: 'A considered gift: a meaningful share of the surplus, kept sustainable.',
-  generous: 'An open hand: most of the giver’s surplus above its floor goes out.',
+  token:    'A quarter.',
+  measured: 'Half.',
+  generous: 'Most of it.',
 });
 
 // ── The compendium deep-link map per category (?tab= + #anchor exist) ─────────

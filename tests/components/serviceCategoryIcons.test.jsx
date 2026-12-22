@@ -47,7 +47,7 @@ describe('service categories carry no icons (owner icon sweep, 2026-08-03)', () 
     // RS-14 (chair ruling 2026-10-30): the table takes its labels from the ONE source,
     // keeps only the accent of its own, and the criminal card's note is gone.
     expect(Object.fromEntries(Object.entries(Ts).map(([k, v]) => [k, v.label]))).toEqual({ ...SERVICE_LABELS });
-    expect(SERVICE_LABELS.equipment).toBe('Goods & crafts');
+    expect(SERVICE_LABELS.equipment).toBe('Goods and crafts');
     expect(Object.values(Ts).every((v) => Object.keys(v).sort().join() === 'accent,label')).toBe(true);
   });
 
@@ -82,8 +82,8 @@ describe('service categories carry no icons (owner icon sweep, 2026-08-03)', () 
     expect(PICTOGRAPH.test('⚔️')).toBe(true);
     expect(PICTOGRAPH.test('✦')).toBe(true);
     // …and does NOT catch the punctuation the labels legitimately use.
-    expect(PICTOGRAPH.test('Food & Drink')).toBe(false);
-    expect(PICTOGRAPH.test('Legal & Financial')).toBe(false);
+    expect(PICTOGRAPH.test('Food and drink')).toBe(false);
+    expect(PICTOGRAPH.test('Civic and financial')).toBe(false);
     expect(PICTOGRAPH.test('services · categories')).toBe(false);
   });
 });

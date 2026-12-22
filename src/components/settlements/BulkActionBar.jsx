@@ -21,6 +21,7 @@ import { realmNameOf } from '../../domain/display/realmName.js';
 import { CANONIZE_LINE_SHOWN } from '../../config/bookmarkLines.js';
 import { deleteDetails } from './deleteQuestion.js';
 import { useBoughtAnswers } from './useBoughtAnswers.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 /**
  * Layout wrapper that is a no-op on desktop and a wrapping flex row on mobile.
@@ -115,7 +116,7 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
               {moveOpen && !disabled && (
                 <div role="menu" style={{ position: 'absolute', left: 0, top: '100%', marginTop: 4, zIndex: 20, background: CARD, border: `1px solid ${BORDER_STRONG}`, minWidth: 160, padding: 4 }}>
                   {campaigns.length === 0 && <div style={{ padding: '5px 8px', fontSize: chromeFontSize(FS.xs, mobile), color: BODY }}>No campaigns yet. Create one with “New campaign”.</div>}
-                  {campaigns.map(c => (
+                  {orderByName(campaigns, realmNameOf).map(c => (
                     // No minHeight override: menu items inherit Button's sm floor so
                     // these (the only path to bulk add-to-campaign) aren't the
                     // smallest targets on the surface (P7).

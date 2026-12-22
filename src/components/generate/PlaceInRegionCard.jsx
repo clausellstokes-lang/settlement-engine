@@ -105,7 +105,7 @@ export default function PlaceInRegionCard() {
             onChange={e => updateConfig({ targetCampaignId: e.target.value || null })}
           >
             <option value="">None</option>
-            {campaigns.map(c => <option key={c.id} value={c.id}>{realmNameOf(c)}</option>)}
+            {orderByName(campaigns, realmNameOf).map(c => <option key={c.id} value={c.id}>{realmNameOf(c)}</option>)}
           </select>
           {campaigns.length === 0 && (
             <span className="sg-help-line">No campaigns yet. Create one in the Library.</span>
@@ -120,7 +120,7 @@ export default function PlaceInRegionCard() {
             onChange={e => updateConfig({ primaryDeityRef: e.target.value || null })}
           >
             <option value="">None</option>
-            {deities.map(d => <option key={d.refId} value={d.refId}>{d.name}</option>)}
+            {orderByName(deities, d => d.name).map(d => <option key={d.refId} value={d.refId}>{d.name}</option>)}
           </select>
           {deities.length === 0 && (
             <span className="sg-help-line">No deities yet. Create one in the Compendium.</span>
@@ -140,3 +140,4 @@ export default function PlaceInRegionCard() {
     </section>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 184; at the end of the file, so no cited line moves

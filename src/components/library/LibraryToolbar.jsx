@@ -19,6 +19,7 @@
  * whenever the user has at least one save.
  */
 
+import { foldNameMarks } from '../../domain/display/nameMarks.js';
 import { useState } from 'react';
 import { sans, FS, SP, BORDER, PARCH, INK, MUTED, BODY, SECOND } from '../theme.js';
 import { isCanonSave, savePhase } from '../../domain/campaign/canon.js';
@@ -35,6 +36,7 @@ import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 import { searchLetters } from '../../lib/searchLetters.js';
 // The search field draws no clear mark of the browser's own: the word "Clear" alone clears (LOOK SITE 3).
 import '../../styles/libraryToolbar.css';
+import { compareNames, orderByName } from '../../design/organic/lookOrder.js';
 
 /**
  * THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (d)): a filter that can match
@@ -59,7 +61,7 @@ export const SORT_OPTIONS = Object.freeze({
     Number(b.savedAt || b.campaignState?.editedAt || 0) -
     Number(a.savedAt || a.campaignState?.editedAt || 0) },
   name:   { label: 'Name',   compare: (a, b) =>
-    String(a.name || '').localeCompare(String(b.name || '')) },
+    compareNames(String(a.name || ''), String(b.name || '')) },
   tier:   { label: 'Size',   compare: (a, b) => {
     const order = { thorp: 0, hamlet: 1, village: 2, town: 3, city: 4, capital: 5, metropolis: 6 };
     return (order[a.tier] ?? 99) - (order[b.tier] ?? 99);
@@ -72,6 +74,9 @@ export const SORT_OPTIONS = Object.freeze({
     (attentionSeverity(b) - attentionSeverity(a)) ||
     (Number(b.savedAt || b.campaignState?.editedAt || 0) - Number(a.savedAt || a.campaignState?.editedAt || 0)) },
 });
+
+/** The sort box's choices as drawn: Recent (the starting choice), then A to Z by the words printed (LISTS 139). */
+const SORTS_DRAWN = [['recent', SORT_OPTIONS.recent], ...orderByName(Object.entries(SORT_OPTIONS).filter(([key]) => key !== 'recent'), ([, opt]) => opt.label)];
 
 /** Worst-band severity (0..3) for the "Needs attention" sort, off the settlement's
  *  own derived health. 0 (Stable) when absent — a healthy/sparse save sinks. */
@@ -112,7 +117,7 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
   const withheld = withheldFilterKeys();
 
   if (query && query.trim()) {
-    const q = searchLetters(query.trim());
+    const q = foldNameMarks(searchLetters(query.trim()));
     out = out.filter(s => {
       const fields = [
         s.name,
@@ -129,7 +134,7 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
           ? s.settlement.powerStructure.factions.map(f => f.faction || f.name).slice(0, 20)
           : []),
       ];
-      return fields.some(f => typeof f === 'string' && searchLetters(f).includes(q));
+      return fields.some(f => typeof f === 'string' && foldNameMarks(searchLetters(f)).includes(q));
     });
   }
 
@@ -270,11 +275,10 @@ export default function LibraryToolbar({
   // chip can never drift between the two surfaces.
   const secondaryFilters = (
     <>
-      {/* Structure */}
-      {!withheld.has('hasNeighbours') && <Button size="sm" variant="secondary" aria-pressed={!!filters?.hasNeighbours} onClick={() => toggleFilter('hasNeighbours')}>Has neighbours</Button>}
-      {/* Living world */}
+      {/* A to Z by the words printed (LISTS 141) */}
       {!withheld.has('atWar') && <Button size="sm" variant="secondary" aria-pressed={!!filters?.atWar} onClick={() => toggleFilter('atWar')} title="Show settlements under siege or besieging a neighbour.">At war</Button>}
       {!withheld.has('hasDeity') && <Button size="sm" variant="secondary" aria-pressed={!!filters?.hasDeity} onClick={() => toggleFilter('hasDeity')} title="Show settlements with a patron deity.">Has deity</Button>}
+      {!withheld.has('hasNeighbours') && <Button size="sm" variant="secondary" aria-pressed={!!filters?.hasNeighbours} onClick={() => toggleFilter('hasNeighbours')}>Has neighbours</Button>}
       <Button size="sm" variant="secondary" aria-pressed={!!filters?.inCrisis} onClick={() => toggleFilter('inCrisis')}>Needs attention</Button>
 
       {/* The in-Filters Campaign selector was removed (legibility wave, 2026-07-22):
@@ -354,7 +358,7 @@ export default function LibraryToolbar({
               onChange={(e) => setSort(e.target.value)}
               style={{ flex: 1, background: 'transparent', border: 'none', outline: 'none', fontFamily: sans, fontSize: FS.sm, color: INK, fontWeight: 600, cursor: 'pointer' }}
             >
-              {Object.entries(SORT_OPTIONS).map(([key, opt]) => (
+              {SORTS_DRAWN.map(([key, opt]) => (
                 <option key={key} value={key}>{opt.label}</option>
               ))}
             </select>
@@ -470,7 +474,7 @@ export default function LibraryToolbar({
             cursor: 'pointer',
           }}
         >
-          {Object.entries(SORT_OPTIONS).map(([key, opt]) => (
+          {SORTS_DRAWN.map(([key, opt]) => (
             <option key={key} value={key}>{opt.label}</option>
           ))}
         </select>

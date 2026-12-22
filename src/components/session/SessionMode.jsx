@@ -48,6 +48,7 @@ import FaithSection from '../settlement/FaithSection.jsx';
 import { faithPanelModel } from '../settlement/faithPanelModel.js';
 import { faithReadingOf } from '../../domain/dossier/faithReading.js';
 import { shownTraditionsOf, motifChipOf } from '../../domain/traditions/shownTraditions.js';
+import { TIER_LABELS } from '../new/design.js';
 import { CATEGORY_BY_KEY } from '../compendium/customCategoryDefs.js';
 import { Entry, Rating, SectionHead, SheetHead, Verb } from '../organic/Devices.jsx';
 import EditVerb from '../settlement/EditVerb.jsx';
@@ -115,7 +116,7 @@ function WarPanel({ war }) {
       : `Held by ${occupied.occupierName || 'an occupier'}.`]);
   }
   if (mobilization) {
-    rows.push(['Mobilizing', WATCH, `${mobilization.phrase}${mobilization.ticksToDeploy > 0 ? `, roughly ${mobilization.ticksToDeploy} ${mobilization.ticksToDeploy === 1 ? 'week' : 'weeks'} from marching.` : '.'}`]);
+    rows.push(['War readiness', WATCH, `${mobilization.phrase}${mobilization.ticksToDeploy > 0 ? `, roughly ${mobilization.ticksToDeploy} ${mobilization.ticksToDeploy === 1 ? 'week' : 'weeks'} from marching.` : '.'}`]);
   }
   if (holdings?.holds?.length) {
     rows.push(['Occupier', WATCH, `Holds ${holdings.holds.map(h => h.name).join(', ')}${holdings.stretchedThin ? ', stretched thin.' : '.'}`]);
@@ -243,9 +244,9 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
         <SheetHead
           name={settlement?.name || 'Untitled settlement'}
           particulars={[<>
-            {String(settlement?.tier || 'SETTLEMENT').toUpperCase()}
-            {settlement?.population != null && <> · {formatCount(settlement.population)} pop</>}
-            {phase === 'canon' && <> · CANON</>}
+            {TIER_LABELS[settlement?.tier] || settlement?.tier || 'Settlement'}
+            {settlement?.population != null && <> · population {formatCount(settlement.population)}</>}
+            {phase === 'canon' && <> · Canon</>}
           </>]}
         />
         <EditVerb label="Close session mode" onAction={onClose}>Close</EditVerb>

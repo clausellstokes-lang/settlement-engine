@@ -120,11 +120,10 @@ export default function TravelersLayer() {
         else if (m.phase === 'returning') { const rw = retWeeks(m.destId, m.homeId); t = 1 - progress01(tick, Number(m.legArrivalTick) - rw, Number(m.legArrivalTick)); flip = true; }
         else { t = progress01(tick, m.departTick, m.legArrivalTick); }
         const pt = pointAlongPath(pts, t); if (!pt) continue;
-        const purpose = String((m.purpose && m.purpose.kind) || 'business');
         out.push({
           id: `envoy.${mid}`, kind: 'envoys', x: pt.x, y: pt.y,
           angleDeg: flip ? pt.angleDeg + 180 : pt.angleDeg,
-          tip: `${m.npcName || 'An envoy'} of ${nameOf(m.homeId)}, ${purpose}`,
+          tip: `${m.npcName || 'An envoy'} of ${nameOf(m.homeId)}, bound for ${nameOf(flip ? m.homeId : m.destId)}`,
         });
       }
     }

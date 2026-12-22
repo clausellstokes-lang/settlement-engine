@@ -257,7 +257,8 @@ describe('the take-down on the Account page', () => {
     const imports = [...src.matchAll(/from\s+'([^']+)'/g)].map((m) => m[1]).sort();
     expect(imports).toEqual([
       // ACCOUNT SHEET 1 took out the two size helpers' imports: its small print is 14 px on every width.
-      '../../copy/accountShares.js',
+      // LISTS 200: the one sorting helper; it reads no feature, open or closed.
+      '../../copy/accountShares.js', '../../design/organic/lookOrder.js',
       '../../lib/galleryUnlisted.js', '../primitives/Button.jsx', '../theme.js', 'react',
     ]);
     // The gallery's module is taken lazily, exactly once, at the person's first confirmed removal (T-4 (a)).

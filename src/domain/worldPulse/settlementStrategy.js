@@ -803,12 +803,12 @@ function enumerateMoves({ sId, ctx, aggressiveness, peaceAggressiveness = aggres
  * ledger entry, rendered as receipt lines for the decision that consumed them.
  * Empty when the entry is null (gate dark / no case) ⇒ dormant receipts are
  * byte-identical.
- * @param {import('./warReasons.js').ReasonPairEntry | null} entry @param {string} label
+ * @param {import('./warReasons.js').ReasonPairEntry | null} entry
  * @returns {string[]}
  */
-function causalReasonLines(entry, label) {
+function causalReasonLines(entry) {
   if (!entry) return [];
-  return topReasons(entry, 3).map((r) => `${label}: ${r.type}. ${r.receipt}`);
+  return topReasons(entry, 3).map((r) => String(r.receipt));
 }
 
 /**
@@ -854,15 +854,14 @@ export function peaceSuitCandidate({ sId, name, target, snapshot, tick, worldSta
     ...terminationPeaceReasonLines(peaceEntry),
   ] : [
     `${name} can no longer pay for the war it is fighting, and that is what brings it to the table.`,
-    'Sue-for-peace pulls the existing de-escalation levers (hostile_truce / wind-down).',
-    ...causalReasonLines(peaceEntry, 'Casus pacis'),
+    ...causalReasonLines(peaceEntry),
   ];
   if (!termination && perceived !== exhaustion) {
     const timingWord = perceived > exhaustion ? 'early' : 'late';
-    const driver = chaosPull > 0 && rust > 0 ? "its patron's chaos and a rusty army"
-      : chaosPull > 0 ? "its patron's chaos" : 'a rusty army';
+    const driver = chaosPull > 0 && rust > 0 ? "Its patron's chaos and a rusty army"
+      : chaosPull > 0 ? "Its patron's chaos" : 'A rusty army';
     reasons.push(
-      `A misread of its own war-bankruptcy: ${driver} distorted the reading, so the suit came ${timingWord}.`,
+      `${driver} made it misjudge what the war was costing, and it asked for peace too ${timingWord}.`,
     );
   }
   const warRulingRead = warRulingsLit ? compactWarRulingRead(termination) : null;
@@ -990,7 +989,6 @@ function emitMove({ move, bestTargetId = null, sId, item, ctx, tick, exhaustion,
         // W-PEACE-1 §14.4: name the typed war reasons this march consumed (empty when dark).
         ...causalReasonLines(
           peaceCausalActive(worldState) && target && warCasusFor ? warCasusFor(String(sId), String(target)).entry : null,
-          'Casus belli',
         ),
       ],
       // APPEND-ONLY key order: `deployTargetId` sits AFTER `misjudgment`, so an

@@ -10,9 +10,9 @@ const readings = (ladders, id) => ladders.find((l) => l.id === id).levels.map((v
 
 describe('SPELLING 4 (G): the Compendium prints British', () => {
   for (const [name, ladders] of [['the source', buildBandLadders()], ['the generated data', COMPENDIUM_DATA.bandLadders]]) {
-    it(`${name}: the readiness ladder prints "Defence Readiness" and keeps its id`, () => {
+    it(`${name}: the readiness ladder prints "Defence" and keeps its id`, () => {
       const l = ladders.find((x) => x.id === 'defense-readiness');
-      expect(l.concept).toBe('Defence Readiness');
+      expect(l.concept).toBe('Defence');
     });
     it(`${name}: magic's legality reads "practising" and "honoured"`, () => {
       const r = readings(ladders, 'magic-legality');
@@ -21,13 +21,13 @@ describe('SPELLING 4 (G): the Compendium prints British', () => {
       expect(r.join(' ')).not.toMatch(/practicing|honored/);
     });
   }
-  it('the neighbours entries are grouped under "Neighbours", their tab and anchor unchanged', () => {
+  it('the neighbours entries are grouped under "Neighbours", their tab unchanged, each at an address of its own', () => {
     const rows = COMPENDIUM_INDEX.filter((e) => String(e.id).startsWith('xset-'));
     expect(rows.length).toBeGreaterThan(0);
     for (const e of rows) {
       expect(e.category).toBe('Neighbours');
       expect(e.tab).toBe('neighbour');
-      expect(e.anchor).toBe('neighbours');
+      expect(e.anchor).toBe(e.id);
     }
     expect(COMPENDIUM_INDEX.some((e) => e.category === 'Neighbors')).toBe(false);
   });

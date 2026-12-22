@@ -382,7 +382,7 @@ describe('the paid document descends the same label ladder as the screen', () =>
 
       // RS-14 (chair ruling 2026-10-30): ONE SPELLING PER CATEGORY. Every card title the
       // print draws is the screen's label (servicesDisplay.js :: SERVICE_LABELS) through the
-      // same ladder, and the print's old shorter words ('Magic', 'Transport', 'Legal',
+      // same ladder, and the print's old shorter words ('Magic', 'Legal',
       // 'Criminal') are gone from the chapter.
       const vm = viewModels.get(town);
       const svcLeaves = collectStyled(Services({
@@ -396,7 +396,7 @@ describe('the paid document descends the same label ladder as the screen', () =>
         expect(svcLeaves, `${town}: the print titles "${key}" with a spelling the screen does not use`)
           .toContain(tokenCase(serviceLabel(key)));
       }
-      for (const retired of ['Magic', 'Transport', 'Legal', 'Criminal']) {
+      for (const retired of ['Magic', 'Transportation', 'Legal', 'Criminal']) { // LISTS W1: "Transport" is the one word on every page; "Transportation" is the retired one
         expect(svcLeaves, `${town}: the print still uses its retired category word "${retired}"`)
           // anchored: svcLeaves is proven above to carry every present category label (more than three).
           .not.toContain(retired);

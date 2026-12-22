@@ -42,7 +42,7 @@ import { buildDossierEntityIndex, neighbourIdFor, slugifyEntity } from './entity
 import { isLiveInstitution } from '../institutions/institutionRoster.js';
 import { collectPlotHooks } from './plotHooks.js';
 import { toPublicSafe } from '../display/publicSafe.js';
-import { institutionDisplayName, nameMarkPrinted } from '../display/institutionDisplayName.js'; import { houseNameShownIn } from '../display/churchLinesElsewhere.js'; // U1b (3)
+import { institutionDisplayName, nameMarkPrinted, earlierPrintedNames } from '../display/institutionDisplayName.js'; import { houseNameShownIn } from '../display/churchLinesElsewhere.js'; // U1b (3)
 import { resourceDisplayName } from '../display/resourceDisplayName.js';
 import { relationshipsDeskLists } from '../display/stateProse/relationshipsDeskRead.js';
 import { shownTraditionsOf, descriptionSetOf } from '../traditions/shownTraditions.js';
@@ -308,7 +308,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     const services = servicesByInstitution.get(asText(inst.name)) || [];
     push({
       type: 'institution', key: `institution:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
-      names: [nameMarkPrinted(houseNameShownIn(inst, /** @type {never} */ (source))), institutionDisplayName(inst), inst.name], // SOUTH ASIAN BUILD 2, U1b (3) (N-6): the name as printed first
+      names: [nameMarkPrinted(houseNameShownIn(inst, /** @type {never} */ (source))), institutionDisplayName(inst), inst.name, ...earlierPrintedNames(asText(inst.name))], // SOUTH ASIAN BUILD 2, U1b (3) (N-6): the name as printed first
       text: [tokenWords(inst.category), inst.desc, ...services.flatMap((s) => [institutionDisplayName(s.name), s.desc])], // a service's own name, no house's (NAMES BUILD 5)
       prominence: isLiveInstitution(inst) ? services.length : -1,
       raw: inst, meta: {},

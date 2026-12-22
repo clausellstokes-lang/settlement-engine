@@ -25,16 +25,19 @@ import IconButton from '../primitives/IconButton.jsx';
 import Badge from '../primitives/Badge.jsx';
 import { useSurveyorContext } from './useSurveyorContext.js';
 import {
-  MoneyLine, RefusalNote, MusingsBlock, Eyebrow, PromptArea, ReceiptLine, ProposalSlipLine,
+  MoneyLine, RefusalNote, MusingsBlock, Eyebrow, PromptArea, ProposalSlipLine,
 } from './surveyorPanelKit.jsx';
 import {
   signalRegistryEntries, signalById,
   validateStopCondition, describeStopCondition,
-  buildNudgeOp, describeNudge,
+  buildNudgeOp, describeNudge, NUDGE_TYPES,
+  signalName, signalOptionName, signalValueName, signalAt,
   STANDING_INSTRUCTIONS_KEY, MAX_INSTRUCTIONS_CHARS,
   normalizeStandingInstructions, nextStandingInstructions,
   AUTONOMOUS_ADVANCE_CAP_WEEKS, clampAutonomousWeeks, MAX_CONDITION_TESTS,
 } from '../../domain/autonomy/index.js';
+import { catalogFor } from '../../domain/worldPulse/stressorsCore.js';
+import { displayLabel } from '../../domain/display/humanizeEngineTokens.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
@@ -43,6 +46,13 @@ const inputStyle = (mobile) => ({
   border: `1px solid ${BORDER}`, padding: `2px ${SP.xs}px`,
 });
 
+/** What was asked for, in words: a key of the program's own prints by its name. */
+function askedFor(requested) {
+  if (signalById(requested)) return signalName(requested);
+  if (NUDGE_TYPES.includes(requested)) return catalogFor(requested)?.label || displayLabel('nudge', requested);
+  return /^\w+(?:[._]\w+)+$/.test(requested) ? displayLabel('asked', requested.replace(/\./g, ' ')) : requested;
+}
+
 /** One picker-built test row → a TestNode (ids come ONLY from the registry/campaign). */
 function TestRow({ row, index, settlements, onChange, onRemove }) {
   const mobile = useIsMobile();
@@ -50,9 +60,9 @@ function TestRow({ row, index, settlements, onChange, onRemove }) {
   const set = (patch) => onChange(index, { ...row, ...patch });
   return (
     <div data-testid={`autonomy-test-${index}`} style={{ display: 'flex', alignItems: 'center', gap: SP.xs, flexWrap: 'wrap' }}>
-      <select aria-label="Signal" value={row.signalId} style={inputStyle(mobile)}
+      <select aria-label="What to watch" value={row.signalId} style={inputStyle(mobile)}
         onChange={(ev) => set({ signalId: ev.target.value, values: [], op: 'gte', value: '' })}>
-        {signalRegistryEntries().map((e) => <option key={e.id} value={e.id}>{e.id}</option>)}
+        {signalRegistryEntries().map((e) => <option key={e.id} value={e.id}>{signalOptionName(e)}</option>)}
       </select>
       {entry && entry.scope !== 'world' && (
         <select aria-label="Settlement" value={row.settlementId || ''} style={inputStyle(mobile)}
@@ -82,14 +92,14 @@ function TestRow({ row, index, settlements, onChange, onRemove }) {
         <select aria-label="Value" value={(row.values && row.values[0]) || ''} style={inputStyle(mobile)}
           onChange={(ev) => set({ values: ev.target.value ? [ev.target.value] : [] })}>
           <option value="">becomes…</option>
-          {(entry.values || []).map((v) => <option key={v} value={v}>{v}</option>)}
+          {(entry.values || []).map((v) => <option key={v} value={v}>{signalValueName(v)}</option>)}
         </select>
       )}
       {entry?.type === 'bool' && (
         <select aria-label="Is" value={String(row.is ?? true)} style={inputStyle(mobile)}
           onChange={(ev) => set({ is: ev.target.value === 'true' })}>
-          <option value="true">true</option>
-          <option value="false">false</option>
+          <option value="true">{signalValueName(true)}</option>
+          <option value="false">{signalValueName(false)}</option>
         </select>
       )}
       <IconButton glyph="×" label="Remove this test" size="sm" onClick={() => onRemove(index)} />
@@ -135,6 +145,12 @@ export default function AutonomyPanel({ initialPrompt = '' }) {
       .map((s) => ({ id: String(s.id), name: s.name || String(s.id) }));
   }, [activeCampaign, savedSettlements]);
 
+  // A nudge may name any saved settlement, so the name is read from the whole Library.
+  const settlementName = useCallback(
+    (id) => (savedSettlements || []).find((s) => String(s?.id) === String(id))?.name || '',
+    [savedSettlements],
+  );
+
   // ── standing instructions ──────────────────────────────────────────────────
   const persisted = normalizeStandingInstructions(activeCampaign?.[STANDING_INSTRUCTIONS_KEY]);
   const [draftText, setDraftText] = useState(null); // null = not editing
@@ -145,7 +161,7 @@ export default function AutonomyPanel({ initialPrompt = '' }) {
     // undefined (not null) so serialization DROPS the key entirely when cleared —
     // the campaign record returns to its pre-S7 shape (dormancy-lawful).
     updateSavedCampaign(activeCampaignId, { [STANDING_INSTRUCTIONS_KEY]: next ?? undefined });
-    setSavedNote(next ? `Saved (v${next.version}). Every compile now carries this.` : 'Cleared.');
+    setSavedNote(next ? 'Saved. The Surveyor follows these in every run you describe.' : 'Cleared.');
     setDraftText(null);
   }, [draftText, activeCampaignId, persisted, updateSavedCampaign]);
 
@@ -192,7 +208,7 @@ export default function AutonomyPanel({ initialPrompt = '' }) {
   // ── the run ────────────────────────────────────────────────────────────────
   const [running, setRunning] = useState(false);
   const [progress, setProgress] = useState(null);
-  const [run, setRun] = useState(null); // { receipt, stopped }
+  const [run, setRun] = useState(null); // { receipt, stopped, condition }
   const startRun = useCallback(async () => {
     if (!activeCampaignId || !condition || running || !(wall && wall.ok)) return;
     setRunning(true); setRun(null); setProgress(null);
@@ -210,7 +226,8 @@ export default function AutonomyPanel({ initialPrompt = '' }) {
         },
         onProgress: (p) => setProgress(p),
       });
-      setRun(out);
+      if (out.stopped?.startsWith('advance_refused:')) console.warn('[surveyor] time stopped:', out.stopped);
+      setRun({ ...out, condition });
     } catch {
       setRun({ receipt: null, stopped: 'error' });
     } finally {
@@ -238,11 +255,11 @@ export default function AutonomyPanel({ initialPrompt = '' }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
-      <Eyebrow>Standing instructions: carried by every compile</Eyebrow>
+      <Eyebrow>Standing instructions, sent with every run you describe</Eyebrow>
       {draftText == null ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: SP.xs, flexWrap: 'wrap' }}>
           <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: persisted ? BODY : MUTED, fontFamily: sans, flex: 1, minWidth: 120 }}>
-            {persisted ? `“${persisted.text}” (v${persisted.version})` : 'None set.'}
+            {persisted ? `“${persisted.text}”` : 'None set.'}
           </span>
           <Button variant="ghost" size="sm" onClick={() => { setSavedNote(''); setDraftText(persisted?.text || ''); }}>Edit</Button>
           {savedNote && <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: GREEN, fontFamily: sans }}>{savedNote}</span>}
@@ -272,7 +289,7 @@ export default function AutonomyPanel({ initialPrompt = '' }) {
         <div data-testid="autonomy-unsupported" style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           <Eyebrow>Asked for, but not supported</Eyebrow>
           {unsupported.map((u, i) => (
-            <span key={i} style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>◇ {u.requested}: {u.reason}</span>
+            <span key={i} style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>◇ {askedFor(u.requested)}</span>
           ))}
         </div>
       )}
@@ -289,7 +306,7 @@ export default function AutonomyPanel({ initialPrompt = '' }) {
               opacity: nudgeDecisions[i] === 'discard' ? 0.6 : 1,
             }}>
               <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans, flex: 1, minWidth: 140 }}>
-                {describeNudge(n)}{n.rationale ? `: ${n.rationale}` : ''}
+                {describeNudge(n, settlementName(n.originSettlementId))}{n.rationale ? `: ${n.rationale}` : ''}
               </span>
               {nudgeDecisions[i] === 'approve' && <Badge tone="gold" size="sm">injected</Badge>}
               {!nudgeDecisions[i] && (
@@ -306,11 +323,11 @@ export default function AutonomyPanel({ initialPrompt = '' }) {
       <Eyebrow>The stop condition: registered signals only</Eyebrow>
       {condition && (
         <p data-testid="autonomy-condition" style={{ margin: 0, fontSize: proseFontSize(FS.xs, mobile), color: wall?.ok ? BODY : MUTED, fontFamily: sans, lineHeight: 1.5 }}>
-          {describeStopCondition(condition)}
+          {describeStopCondition(condition, settlementName)}
         </p>
       )}
       {wall && !wall.ok && (
-        <p style={{ margin: 0, fontSize: proseFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>Not runnable yet: {wall.errors[0]}</p>
+        <p style={{ margin: 0, fontSize: proseFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>This cannot run yet. Finish each condition.</p>
       )}
       {!composed && rows.map((r, i) => (
         <TestRow key={i} row={r} index={i} settlements={settlements} onChange={changeRow} onRemove={removeRow} />
@@ -350,15 +367,14 @@ export default function AutonomyPanel({ initialPrompt = '' }) {
                   ? <><span style={{ color: GREEN }}>◆ Condition fired</span> at week {receipt.stopTick} after {receipt.weeksAdvanced} week{receipt.weeksAdvanced === 1 ? '' : 's'}.</>
                   : receipt.capped
                     ? <>◇ The cap stopped it: {receipt.weeksAdvanced} weeks advanced; the condition never fired.</>
-                    : <>◇ The world declined to advance ({run.stopped.replace('advance_refused:', '')}) after {receipt.weeksAdvanced} week{receipt.weeksAdvanced === 1 ? '' : 's'}.</>}
+                    : <>◇ Time stopped after {receipt.weeksAdvanced} week{receipt.weeksAdvanced === 1 ? '' : 's'}. Try again.</>}
               </p>
-              <p style={{ margin: 0, fontSize: proseFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, lineHeight: 1.5 }}>{receipt.conditionLabel}</p>
+              <p style={{ margin: 0, fontSize: proseFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, lineHeight: 1.5 }}>{describeStopCondition(run.condition, settlementName)}</p>
               {receipt.evaluations.map((ev, i) => (
                 <span key={i} style={{ fontSize: chromeFontSize(FS.xs, mobile), color: ev.pass ? BODY : MUTED, fontFamily: sans }}>
-                  {ev.pass ? '◆' : '◇'} {ev.signalId}{ev.settlementId ? ` @${ev.settlementId}` : ''} = {ev.value === null ? `unreadable (${ev.reason})` : String(ev.value)}
+                  {ev.pass ? '◆' : '◇'} {signalAt(ev, settlementName)} = {ev.value === null ? 'not known' : signalValueName(ev.value)}
                 </span>
               ))}
-              <ReceiptLine engineVersion={receipt.engineVersion} applied={receipt.weeksAdvanced} />
             </>
           ) : (
             <p style={{ margin: 0, fontSize: proseFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>The run failed before it could stop cleanly. The world is unchanged past its last committed week.</p>

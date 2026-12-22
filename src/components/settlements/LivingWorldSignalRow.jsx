@@ -78,8 +78,8 @@ export default function LivingWorldSignalRow({ model }) {
   // Resolve every visible besieger/occupier through the guard before it can
   // reach a title string.
   const names = {
-    besiegedBy: safeNames(model.names?.besiegedBy),
-    besiegingTargets: safeNames(model.names?.besiegingTargets),
+    besiegedBy: orderByName(safeNames(model.names?.besiegedBy), (n) => n),
+    besiegingTargets: orderByName(safeNames(model.names?.besiegingTargets), (n) => n),
     occupiedBy: model.names?.occupiedBy ? safeName(model.names.occupiedBy) : null,
   };
 
@@ -152,3 +152,4 @@ export default function LivingWorldSignalRow({ model }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 193; at the end of the file, so no cited line moves

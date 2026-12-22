@@ -50,6 +50,7 @@ import Button from '../primitives/Button.jsx';
 import { INK, BODY, MUTED, BORDER2, CARD, GOLD, sans, FS, SP } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 export const LIVING_WORLD_GATES = Object.freeze([
   Object.freeze({
@@ -68,6 +69,9 @@ export const LIVING_WORLD_GATES = Object.freeze([
     moment: 'pantheon_preview',
   }),
 ]);
+
+/** As drawn: A to Z by label (LISTS 146). */
+const GATES_DRAWN = orderByName(LIVING_WORLD_GATES, g => g.label);
 
 const DRIFT_REASON = 'Needs Diplomacy: turn Diplomacy on first.';
 // W-SEAM SEAM-1 (S1) — the divergence note. The wording is deliberately hedged:
@@ -306,7 +310,7 @@ export default function LivingWorldGates({ campaign, canWrite = false, showHint 
         <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, letterSpacing: 0.4, textTransform: 'uppercase' }}>
           Living world
         </span>
-        {LIVING_WORLD_GATES.map(gate => (
+        {GATES_DRAWN.map(gate => (
           <Gate
             key={gate.key}
             gate={gate}

@@ -34,7 +34,7 @@ export function compendiumEntryPath(id) {
  * head, so build and runtime cannot drift.
  *
  * @param {{ id: string, term: string, category: string, tab?: string,
- *   anchor?: string, keywords?: string }} entry
+ *   anchor?: string, text?: string }} entry
  * @returns {{ title: string, description: string, canonical: string,
  *   ogType: string, jsonLd: object }}
  */
@@ -46,8 +46,7 @@ export function compendiumEntryHead(entry) {
 
   // Honest, receipt-true one-liner: the term, its category, and that it renders
   // from the engine's own registries (the compendium's whole promise). The
-  // engine's own descriptor keywords ride the prerendered body summary, not the
-  // meta description, so a snippet never reads as a keyword list.
+  // entry's own text stands in the prerendered body, not the meta description.
   const lead = category
     ? `${term} (${category}) in the ${COMPENDIUM_SET_NAME}`
     : `${term} in the ${COMPENDIUM_SET_NAME}`;
@@ -128,17 +127,17 @@ export const COMPENDIUM_SECTION_META = Object.freeze({
   arcane:       { title: 'Magic and religion · Compendium · SettlementForge',
                   desc: 'How magic and religion shape a settlement: its gods, how much magic there is and whether it is lawful, heresy, theocracy, and culture.' },
   living:       { title: 'Living world · Compendium · SettlementForge',
-                  desc: 'What moves a campaign’s region over the years, from its pressures to its endgame. Under development.' },
-  stress:       { title: 'Stress and stability · Compendium · SettlementForge',
-                  desc: 'Famine, siege, plague, and every other crisis, how they compound, and how to read a settlement’s stability.' },
+                  desc: 'What happens in a campaign’s realm as time passes: the pressures on its settlements, the systems that run, and the presets that choose among them. Under development.' },
+  stress:       { title: 'Crises and safety · Compendium · SettlementForge',
+                  desc: 'Famine, siege, disease, and every other crisis a settlement can live through, and what the words for its health, safety, and defence mean.' },
   neighbour:    { title: 'Neighbours · Compendium · SettlementForge',
-                  desc: 'Trade partner, ally, patron, client, rival, cold war, hostile: how linked settlements shape each other’s economy, military, and crime.' },
+                  desc: 'How two settlements of one campaign can stand to each other, from allied to hostile, and what passes between them. Under development.' },
   institutions: { title: 'Institutions · Compendium · SettlementForge',
                   desc: 'Every institution a settlement can hold: what calls for it, what it brings, and how it ties to the others.' },
   operations:   { title: 'Operations · Compendium · SettlementForge',
                   desc: 'Every change that can be made to your settlements, campaigns, and account, with its class (canon, macro, mechanical), its scope, its receipt, and whether it can be undone.' },
   calamity:     { title: 'Calamity · Compendium · SettlementForge',
-                  desc: 'The Great Calamity: its kinds by terrain, and how severe it can be. A flood and a fire differ in the telling, not the effects.' },
+                  desc: 'What a calamity does to a settlement, the kinds it comes in, and how severe it can be. Under development.' },
   az:           { title: 'A–Z index · Compendium · SettlementForge',
                   desc: 'Every Compendium entry in one alphabetical index, each a link to its page.' },
   custom:       { title: 'Custom content · Compendium · SettlementForge',

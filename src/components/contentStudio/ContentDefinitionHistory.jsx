@@ -21,6 +21,7 @@ import {
   readableFailure,
   receiptIsConfirmed,
   StatusNotice,
+  warnReason,
 } from './customContentLifecycleSupport.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -203,9 +204,9 @@ export default function ContentDefinitionHistory({ category, item }) {
       const noun = next.length === 1 ? 'version' : 'versions';
       setStatus(`Loaded ${next.length} immutable ${noun}.`);
       return next;
-    } catch (dropped) {
-      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
+    } catch (loadError) {
       setLoaded(false);
+      warnReason('version history did not load', loadError);
       setError(t('errors.customContentHistoryLoadFail'));
       return [];
     } finally {
@@ -255,8 +256,8 @@ export default function ContentDefinitionHistory({ category, item }) {
         console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
         setError(t('errors.customContentHistoryRefreshFail'));
       }
-    } catch (dropped) {
-      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
+    } catch (rollbackError) {
+      warnReason('earlier version not restored', rollbackError);
       setError(t('errors.customContentVersionRestoreFail'));
     } finally {
       setRollbackBusy(false);

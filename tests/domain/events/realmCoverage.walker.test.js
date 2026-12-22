@@ -155,7 +155,7 @@ describe('realm coverage walker (parked shapes → realm manifest, fail-closed)'
     for (const v of realmVerbs().filter(e => e.lane === 'deferred')) {
       const p = v.predicate({ simulationRules: { warLayerEnabled: true, interventionEnabled: true } }, { settlements: [] });
       expect(p.available, `${v.verb} is deferred — its predicate must refuse`).toBe(false);
-      expect(p.reasons.join(' ')).toMatch(/deferral|deferred/i);
+      expect(p.reasons).toEqual(['Under development.']);
     }
   });
 

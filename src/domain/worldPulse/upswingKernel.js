@@ -638,7 +638,7 @@ export function advanceUpswing({ snapshot, worldState, settlementUpdates, graph,
         prosperityDeltas.set(id, (prosperityDeltas.get(id) || 0) + T.BUST_PROSPERITY_RETREAT);
         legitimacyDeltas.set(id, (legitimacyDeltas.get(id) || 0) + T.BUST_LEGITIMACY_HIT);
         nextBoom[id] = { phase: 'bust', dwell: 0, enteredTick: tick, arteries: prior.arteries, fragile: prior.fragile, throughput, prosperityAccrued: 0, lastTick: tick };
-        newsEntries.push(bustNews(id, String(item?.name || s.name || id), prior.arteries, embattled, tick, now));
+        newsEntries.push(bustNews(id, String(item?.name || s.name || id), nameOfItem(itemById.get(String(prior.arteries[0]))), embattled, tick, now));
         receipts.push({ id, kind: 'bust', severedArtery: prior.arteries[0] || null, arteries: prior.arteries, cause: embattled ? 'embattlement' : (veinGone ? 'resource_removal' : 'artery_collapse'), throughput: round4(throughput), fragile: prior.fragile });
       } else {
         // DELIBERATELY DEFERRED (r2 economy-upswing-3, verdict PARTIAL→low): a `boom_cooled`
@@ -690,7 +690,7 @@ export function advanceUpswing({ snapshot, worldState, settlementUpdates, graph,
               {
                 id: `condition.boom.${tick}`, archetype: 'boom', label: 'Boom',
                 severity: 0.4, affectedSystems: ['public_legitimacy', 'trade_connectivity'],
-                description: `A trade boom: prosperous, and quietly dependent on ${arteries.length} artery${arteries.length === 1 ? '' : 's'}${fragile ? ' (fragile: a single failure could bust it)' : ''}.`,
+                description: `Trade is booming, and rests on ${arteries.length} partner${arteries.length === 1 ? '' : 's'}.${fragile ? ' If one fails, the boom may end.' : ''}`,
               },
             ));
             nextUpdates[ui] = { ...nextUpdates[ui], settlement };
@@ -929,7 +929,7 @@ function applyProsperityDeltasToUpdates(updates, updateIndex, prosperityDeltas) 
 /** The boom-enter news (house voice, AGGREGATE). @param {string} id @param {string} name
  *  @param {string[]} arteries @param {boolean} fragile @param {number} tick @param {string|null} now */
 function boomNews(id, name, arteries, fragile, tick, now) {
-  const dep = fragile ? ' Its wealth rides on a single artery: a fragile prosperity.' : '';
+  const dep = fragile ? ' Its wealth rests on a single partner.' : '';
   return {
     id: `wizard_news.${tick}.boom.${id}`,
     tick, createdAt: now, scope: 'regional', significance: 'notable', severity: 0.4, score: 60,
@@ -943,10 +943,15 @@ function boomNews(id, name, arteries, fragile, tick, now) {
   };
 }
 
+/** A place's own name, or '' where it is gone. @param {{ name?: unknown, settlement?: unknown } | undefined} item */
+function nameOfItem(item) {
+  return String(item?.name || asObject(item?.settlement).name || '');
+}
+
 /** The bust news (house voice, AGGREGATE) — NAMES the severed artery. @param {string} id
- *  @param {string} name @param {string[]} arteries @param {boolean} embattled @param {number} tick @param {string|null} now */
-function bustNews(id, name, arteries, embattled, tick, now) {
-  const cause = embattled ? 'the roads to it have turned dangerous' : `the ${arteries[0] || 'trade'} artery has failed`;
+ *  @param {string} name @param {string} partner the lost partner's name, or '' @param {boolean} embattled @param {number} tick @param {string|null} now */
+function bustNews(id, name, partner, embattled, tick, now) {
+  const cause = embattled ? 'the roads to it have turned dangerous' : (partner ? `the trade with ${partner} has failed` : 'the trade has failed');
   return {
     id: `wizard_news.${tick}.bust.${id}`,
     tick, createdAt: now, scope: 'regional', significance: 'major', severity: 0.6, score: 70,
@@ -956,7 +961,7 @@ function bustNews(id, name, arteries, embattled, tick, now) {
     settlementIds: [id], impactIds: [], channelIds: [],
     sourceEventId: `bust.${id}.${tick}`,
     tags: ['world_pulse', 'upswing', 'bust'],
-    reasons: [pickLine(UPSWING_NEWS.bust.reasons, `${id}:${tick}:r`, { arteryClause: arteries[0] ? `: the ${arteries[0]} artery` : '' })],
+    reasons: [pickLine(UPSWING_NEWS.bust.reasons, `${id}:${tick}:r`, { arteryClause: partner ? `, ${partner} among them` : '' })],
   };
 }
 

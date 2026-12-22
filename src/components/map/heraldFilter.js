@@ -9,6 +9,7 @@
 // PURE. No store, no React. The FOCUS id itself is the store-global
 // mapSlice.selectedSettlementId, read by the shell and passed in — never duplicated.
 
+import { foldNameMarks } from '../../domain/display/nameMarks.js';
 import { primarySettlementOf } from './heraldGrammar.js';
 import { searchLetters } from '../../lib/searchLetters.js';
 
@@ -59,7 +60,7 @@ export function matchesFocus(item, focusId) {
  * @param {HeraldItem} item @param {string} query @param {Map<string,string>} nameById
  */
 export function matchesQuery(item, query, nameById = new Map()) {
-  const q = searchLetters(query).trim();
+  const q = foldNameMarks(searchLetters(query)).trim();
   if (!q) return true;
   const hay = [];
   if (item.headline) hay.push(searchLetters(item.headline));
@@ -69,7 +70,7 @@ export function matchesQuery(item, query, nameById = new Map()) {
     const nm = nameById.get(id);
     if (nm) hay.push(searchLetters(nm));
   }
-  return hay.some(h => h.includes(q));
+  return hay.some(h => foldNameMarks(h).includes(q));
 }
 
 /**

@@ -46,18 +46,24 @@ const OUTCOME_LABEL = {
   troubled: 'a troubled year', failure: 'a failure', cancelled: 'set aside',
 };
 
+/** The rites by their first week, equal weeks A to Z, those with no week last, A to Z. */
+function byWeek(recs) {
+  const weekOf = (rec) => (Number.isFinite(rec?.window?.startWeekOfYear) ? rec.window.startWeekOfYear : Infinity);
+  return orderByName(recs, (rec) => (rec && rec.name) || 'An observance').sort((a, b) => (weekOf(a) === weekOf(b) ? 0 : weekOf(a) - weekOf(b)));
+}
+
 /** The mutationLog rendered as a provenance line (design §10) — count + recent causes. */
-function provenanceLine(rec) {
+function provenanceLine(rec, nameById = null) {
   const log = Array.isArray(rec.mutationLog) ? rec.mutationLog : [];
   if (!log.length) return (rec.expression && typeof rec.expression.epithet === 'string') ? rec.expression.epithet : null;
-  const causes = log.map((e) => (e && typeof e.cause === 'string' ? e.cause : '')).filter(Boolean).slice(-3);
+  const causes = log.map((e) => mutationCausePrinted(e, (id) => nameById?.[id])).filter(Boolean).slice(-3);
   return `${log.length} ${log.length === 1 ? 'change' : 'changes'} recorded: ${causes.join('; ')}`;
 }
 
 /**
  * @param {{ settlement?: { traditions?: unknown, name?: string }, narrativeMode?: boolean, vm?: unknown, customTraditions?: unknown }} props
  */
-export function Traditions({ settlement, narrativeMode, voices = null, customTraditions = null }) {
+export function Traditions({ settlement, narrativeMode, voices = null, customTraditions = null, nameById = null }) {
   const mirror = settlement && Array.isArray(settlement.traditions) ? settlement.traditions : null;
   const lit = !!(mirror && mirror.length);
   const dmRites = !lit && Array.isArray(customTraditions) && customTraditions.length > 0 ? customTraditions : null;
@@ -79,7 +85,8 @@ export function Traditions({ settlement, narrativeMode, voices = null, customTra
         </ChapterHeadline>
       )}
 
-      {recs.map((rec, i) => {
+      {/* by the week each is kept, then A to Z; a rite with no week after them (LISTS 172, as the page) */}
+      {byWeek(recs).map((rec, i) => {
         const suppressed = !!(rec && rec.suppressedBy);
         // Owner and last outcome print only when the mirror carries them: a placeholder dash
         // is a label with no content (chair ruling 2026-10-30).
@@ -88,7 +95,7 @@ export function Traditions({ settlement, narrativeMode, voices = null, customTra
           ? (OUTCOME_LABEL[/** @type {string} */ (rec.lastOutcome)] || String(rec.lastOutcome))
           : '';
         const motifChip = motifChipOf(rec);
-        const prov = provenanceLine(rec || {});
+        const prov = provenanceLine(rec || {}, nameById);
         const described = describeTradition(rec, settlement, { audience: 'owner', set: descriptionSet });
         // a DM's rite has no window (no "Kept in"), no owner and no outcome: then the line is not printed at all
         const keptIn = rec && rec.window ? `Kept in ${describeTraditionWindow(rec.window)}.` : '';
@@ -132,3 +139,5 @@ export function Traditions({ settlement, narrativeMode, voices = null, customTra
 }
 
 export default Traditions;
+import { mutationCausePrinted } from '../../domain/traditions/shownTraditions.js';
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

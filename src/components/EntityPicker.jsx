@@ -20,24 +20,22 @@
  *   maxSuggestions  - how many suggestions to show (default 12)
  */
 
+import { foldNameMarks } from '../domain/display/nameMarks.js';
 import { useId, useMemo, useState } from 'react';
 import { X, Search, AlertTriangle } from 'lucide-react';
 import { useStore } from '../store';
-import { GOLD, INK, MUTED, SECOND, BORDER, CARD, sans, FS, swatch } from './theme.js';
+import { GOLD, INK, MUTED, SECOND, BORDER, sans, FS, swatch } from './theme.js';
 import { buildRegistry } from '../lib/customRegistry.js';
 import IconButton from './primitives/IconButton.jsx';
 import { temporaryText } from './searchTempText.js';
 import '../styles/searchTempText.css';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
-import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js';
 import { searchLetters } from '../lib/searchLetters.js';
+import { entryHasName, entryKindPrinted, entryNamePrinted } from './compendium/customContentPrinted.js';
 
-/** SPELLING 5 (E): an entry's printed name. A catalogue good's stored name prints British; a maker's own words never
- * re-spelt; the refId, the match and the stored name stay. @param {any} e */
-const shownName = (e) => (e?.source === 'custom' ? e?.name : goodNamePrinted(e?.name));
-
-const PURPLE = swatch['#7C3AED'];
+/** An entry's printed name; the refId, the match and the stored name stay, and a maker's own words are never re-spelt. */
+const shownName = entryNamePrinted;
 
 /**
  * Reader-facing identity for an unresolved registry reference.
@@ -48,9 +46,9 @@ const PURPLE = swatch['#7C3AED'];
  */
 export function missingReferenceLabel(refId) {
   const value = String(refId || '');
-  if (value.startsWith('custom:')) return 'Deleted custom item';
-  if (value.startsWith('prebuilt:')) return 'Missing catalogue item';
-  return 'Missing linked item';
+  if (value.startsWith('custom:')) return 'Archived item';
+  if (value.startsWith('prebuilt:')) return 'Missing built-in item';
+  return 'Missing item';
 }
 
 export default function EntityPicker({
@@ -93,7 +91,8 @@ export default function EntityPicker({
   // Suggestion list: anything in this category not already selected, filtered
   // by the search query.
   const suggestions = useMemo(() => {
-    const q = searchLetters(query.trim());
+    const q = foldNameMarks(searchLetters(query.trim()));
+    const holds = (text) => foldNameMarks(searchLetters(text)).includes(q);
     const seen = new Set();
     const all = cats.flatMap(c => registry.listAll(c) || []).filter(e => {
       if (seen.has(e.refId)) return false;
@@ -101,20 +100,21 @@ export default function EntityPicker({
       return true;
     });
     const filtered = all.filter(e => {
-      if (selectedSet.has(e.refId)) return false;
+      if (selectedSet.has(e.refId) || !entryHasName(e)) return false;
       if (!q) return true;
       return (
-        searchLetters(e.name || '').includes(q) ||
-        searchLetters(shownName(e)).includes(q) ||
-        searchLetters(e.subcategory || '').includes(q) ||
-        (e.tags || []).some(t => searchLetters(t || '').includes(q))
+        holds(e.name) ||
+        holds(shownName(e)) ||
+        holds(e.subcategory) ||
+        holds(entryKindPrinted(e)) ||
+        (e.tags || []).some(holds)
       );
     });
     // custom items first when no query (encourage discovery of own content)
     if (!q) {
       filtered.sort((a, b) => {
         if (a.source !== b.source) return a.source === 'custom' ? -1 : 1;
-        return (a.name || '').localeCompare(b.name || '');
+        return (shownName(a) || '').localeCompare(shownName(b) || '');
       });
     }
     return filtered.slice(0, maxSuggestions);
@@ -156,29 +156,22 @@ export default function EntityPicker({
   };
 
   return (
-    <div style={{
-      border: `1px solid ${BORDER}`,
-      background: CARD, padding: 6,
-    }}>
+    <div style={{ padding: '4px 0' }}>
       {/* Selected chips */}
       {selectedEntries.length > 0 && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginBottom: 6 }}>
           {selectedEntries.map(({ refId, entry }) => {
             const missing = !entry;
             const isCustom = entry?.source === 'custom';
-            const accent = missing ? '#8b1a1a' : (isCustom ? PURPLE : GOLD);
+            const accent = missing ? swatch.danger : INK;
             const label = shownName(entry) || missingReferenceLabel(refId);
             return (
               <span
                 key={refId}
-                title={missing
-                  ? 'This linked item no longer exists.'
-                  : `${entry.source === 'custom' ? 'Custom · ' : ''}${entry.subcategory || ''}`}
+                title={missing ? undefined : entryKindPrinted(entry) || undefined}
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: 4,
-                  padding: '2px 6px 2px 8px',
-                  background: missing ? '#fdebec' : `${accent}14`,
-                  border: `1px solid ${accent}55`,
+                  padding: '2px 8px 2px 0',
                   fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 600,
                   color: accent, fontFamily: sans,
                 }}
@@ -187,10 +180,8 @@ export default function EntityPicker({
                 <span>{label}</span>
                 {isCustom && !missing && (
                   <span style={{
-                    fontSize: chromeFontSize(FS.nano, mobile), fontWeight: 800, letterSpacing: '0.05em',
-                    background: `${PURPLE}28`, color: PURPLE,
-                    padding: '0 3px',
-                  }}>CUSTOM</span>
+                    fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 400, color: MUTED,
+                  }}>Custom</span>
                 )}
                 <IconButton
                   Icon={X}
@@ -275,17 +266,15 @@ export default function EntityPicker({
               <span style={{ fontSize: FS.sm, fontWeight: 600, color: INK, flex: 1 }}>
                 {shownName(s)}
               </span>
-              {s.subcategory && (
+              {entryKindPrinted(s) && (
                 <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>
-                  {s.subcategory}
+                  {entryKindPrinted(s)}
                 </span>
               )}
               {s.source === 'custom' && (
                 <span style={{
-                  fontSize: chromeFontSize(FS.nano, mobile), fontWeight: 800, letterSpacing: '0.05em',
-                  background: `${PURPLE}20`, color: PURPLE,
-                  padding: '1px 4px',
-                }}>CUSTOM</span>
+                  fontSize: chromeFontSize(FS.xs, mobile), color: MUTED,
+                }}>Custom</span>
               )}
             </button>
           ))}
@@ -306,14 +295,13 @@ export default function EntityPicker({
       {/* Validation summary (missing refs) */}
       {selectedEntries.some(s => !s.entry) && (
         <div style={{
-          marginTop: 6, padding: '4px 8px',
-          background: swatch['#FDEBEC'], border: '1px solid #f0c8cc',
+          marginTop: 6,
           fontSize: chromeFontSize(FS.xxs, mobile), color: swatch.danger,
           display: 'flex', alignItems: 'center', gap: 4,
         }}>
           <AlertTriangle size={10} />
           <span>
-            Some linked items are deleted or missing. Remove or replace them.
+            Some linked items are archived or missing. Remove or replace them.
           </span>
         </div>
       )}

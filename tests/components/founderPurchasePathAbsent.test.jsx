@@ -189,7 +189,7 @@ describe('the Terms page states the covenant, not a sale', () => {
     expect(text).toContain(`There are ${TIERS.founder.seatLimit} chairs`);
     expect(text).toContain('given, never sold');
     expect(text).toMatch(/by invitation/i);
-    expect(text).toContain('cannot be bought, traded, inherited, or transferred');
+    expect(text).toContain('cannot be bought, traded, inherited or transferred');
     expect(text).toContain('for as long as SettlementForge runs');
 
     // ── THE NEGATIVE ────────────────────────────────────────

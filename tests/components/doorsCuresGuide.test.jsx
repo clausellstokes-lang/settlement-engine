@@ -48,7 +48,7 @@ describe('(a) row 1: the DM Screen is hidden for release (unit (63))', () => {
       // anchored: the Guide's neighbouring Reference row is asserted present in this same render just below
       expect(container.textContent).not.toContain('Open the DM Screen');
       // the Reference's neighbouring row stands, so the absence is not an empty Guide
-      expect(container.textContent).toContain('Send the team a message from the footer.');
+      expect(container.textContent).toContain('Signed out, the Support page gives the address to write to.');
     });
   }
 

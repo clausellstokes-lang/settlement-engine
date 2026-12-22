@@ -95,7 +95,7 @@ const SCREEN_KICKER = Object.freeze({
   // EconomicsTab.jsx
   'economics.foodSecurity': 'Food Security',
   'economics.upstreamSupply': 'Upstream supply',
-  'economics.tradeFlow': 'Live Trade Flow',
+  'economics.tradeFlow': 'Live trade flow',
   // HistoryTab.jsx (`plot_hooks.framing` glances since 2026-10-30, so its kicker is gone)
   'history.identity': 'What the years have made of it',
 });
@@ -106,7 +106,7 @@ const SCREEN_KICKER = Object.freeze({
  */
 const PRINT_KICKER = Object.freeze({
   'overview.crisisBanners': 'The crisis on the books',
-  'overview.populationDirection': 'Which way the roll is going',
+  'overview.populationDirection': 'Population',
   'defense.publicOrder': 'Public order',
   'defense.armedForces': 'What the town can field',
   'viability.verdict': 'The verdict, in the town\'s own voice',

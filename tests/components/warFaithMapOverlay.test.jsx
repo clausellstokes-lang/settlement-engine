@@ -59,6 +59,8 @@ describe('WarFaithMapOverlay — glyphs', () => {
     expect(container.querySelector('.sf-deployment-arrow')).toBeTruthy();
     expect(container.querySelector('.sf-siege-ring')).toBeTruthy();
     expect(container.querySelector('.sf-coalition-badge')).toBeTruthy();
+    // Row 1681: one besieger is said as one.
+    expect(container.querySelector('.sf-siege-ring title').textContent).toBe('Under siege by 1 settlement');
   });
 
   test('occupation shading appears on a conquered node', () => {

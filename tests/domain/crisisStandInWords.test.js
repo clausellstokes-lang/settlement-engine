@@ -82,6 +82,6 @@ describe('(3) the plague hook names a stand-in without calling them a healer', (
     expect(plagueHookOf(born('r2s-plague_onset-thorp-0'))).toMatch(/^Lang Bingwen, the first to name the outbreak, has gone quiet\./); // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same card (npc_temp_healer), was Zonghan Sato; RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card (npc_temp_healer); was Jiahao Wu. No healer stands: the twin, the stand-in named
   }, 60_000);
   it('keep-guard: r2r-city-19\'s apothecary, a healer, keeps the word', () => {
-    expect(plagueHookOf(born('r2r-city-19'))).toMatch(/^Agata ingen Muiredach, the healer who identified the outbreak first, has gone quiet\./); // RE-AIMED 2026-12-22 by NAMES WIRE 4 (one people a town): the same card (npc_apothecary_district), was Bluinse ingen Muiredach; RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same line; was Una Murray
+    expect(plagueHookOf(born('r2r-city-19'))).toMatch(/^Agata ingen Muiredach, the healer who first named the outbreak, has gone quiet\./); // RE-AIMED 2026-12-22 by NAMES WIRE 4 (one people a town): the same card (npc_apothecary_district), was Bluinse ingen Muiredach; RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same line; was Una Murray
   }, 60_000);
 });

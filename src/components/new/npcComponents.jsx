@@ -1,3 +1,4 @@
+import { foldNameMarks } from '../../domain/display/nameMarks.js';
 import CardVoice, { CardRoots } from '../primitives/CardVoice.jsx'; import { cardCategoryShownOf } from '../../domain/display/cardCategoryShown.js'; // AR-4: one line, so no cited line moves
 import { personCardId } from '../../domain/voices/cardIds.js'; import { churchLineShown, houseNameShownIn, titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { Fragment, useState, useMemo } from 'react';
@@ -87,12 +88,13 @@ export function NPCCategoryGroup({
   const displayLabel = label || (category.charAt(0).toUpperCase() + category.slice(1));
   const filtered = group.filter(npc => {
     if (search) {
-      const q = searchLetters(search);
-      return searchLetters(npc.name).includes(q) ||
-             roleSearchWordsOf(npc).some((w) => searchLetters(w).includes(q)) || // 127-35 (5): the role as printed, and as stored
-             cardPowerNames(npc).some(p => searchLetters(p).includes(q)) ||
-             (cardPowerNames(npc).includes(seatPowerOf(settlement)) && governmentNamesOf(settlement).some(p => searchLetters(p).includes(q))) || // the government's name finds the people of the power in the seat
-             searchLetters(cardHouseOf(npc)).includes(q);
+      const q = foldNameMarks(searchLetters(search));
+      const holds = (text) => foldNameMarks(searchLetters(text)).includes(q);
+      return holds(npc.name) ||
+             roleSearchWordsOf(npc).some(holds) || // 127-35 (5): the role as printed, and as stored
+             cardPowerNames(npc).some(holds) ||
+             (cardPowerNames(npc).includes(seatPowerOf(settlement)) && governmentNamesOf(settlement).some(holds)) || // the government's name finds the people of the power in the seat
+             holds(cardHouseOf(npc));
     }
     return true;
   });

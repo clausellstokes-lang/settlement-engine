@@ -305,14 +305,15 @@ export function CampaignFolder({
                 {exportOpen && (
                   <div role="menu" style={{ position:'absolute', right:0, top:'100%', marginTop:4, zIndex:20, background:CARD, border:`1px solid ${BORDER}`, minWidth:240, padding:4, display:'flex', flexDirection:'column', gap:1, textAlign:'left' }}>
                     {/* The three exports are the launch teaser for every non-staff account
-                        before launch (X-53); Import stays live. */}
+                        before launch (X-53); Import stays live. The exports A to Z, then Import notes, which is none
+                        (LISTS 145). */}
                     <LaunchGatedExport block>
                       <ExportItem
-                        Icon={BookOpen}
-                        label={wbBusy ? 'Making the book…' : 'World book'}
-                        desc="the full record, for the DM"
-                        disabled={allSettlements.length === 0 || wbBusy}
-                        onClick={(e) => { setExportOpen(false); handleWorldBook('dm')(e); }} />
+                        Icon={FileText}
+                        label={pdfBusy ? 'Making the PDF…' : 'Campaign PDF'}
+                        desc="a short overview, for the DM"
+                        disabled={allSettlements.length === 0 || pdfBusy}
+                        onClick={(e) => { setExportOpen(false); handleExportPdf(e); }} />
                     </LaunchGatedExport>
                     <LaunchGatedExport block>
                       <ExportItem
@@ -324,11 +325,11 @@ export function CampaignFolder({
                     </LaunchGatedExport>
                     <LaunchGatedExport block>
                       <ExportItem
-                        Icon={FileText}
-                        label={pdfBusy ? 'Making the PDF…' : 'Campaign PDF'}
-                        desc="a short overview, for the DM"
-                        disabled={allSettlements.length === 0 || pdfBusy}
-                        onClick={(e) => { setExportOpen(false); handleExportPdf(e); }} />
+                        Icon={BookOpen}
+                        label={wbBusy ? 'Making the book…' : 'World book'}
+                        desc="the full record, for the DM"
+                        disabled={allSettlements.length === 0 || wbBusy}
+                        onClick={(e) => { setExportOpen(false); handleWorldBook('dm')(e); }} />
                     </LaunchGatedExport>
                     {!importShut && <ExportItem
                       Icon={ScrollText}

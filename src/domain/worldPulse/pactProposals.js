@@ -395,7 +395,7 @@ const byCodepoint = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
  * @type {Readonly<Record<string, string>>}
  */
 export const PACT_VETO_PROSE = Object.freeze({
-  pact_gate_dark: 'The pact grammar is not active in this campaign. It rides its own rule, and no preset lights it yet.',
+  pact_gate_dark: 'Under development.',
   invalid_term_sheet: 'There was nothing here that could be written into an instrument: a pact needs two different courts and a clause the grammar can draft.',
   no_cap_headroom: 'That court already has as many offers abroad as it can answer for. One of them must be answered first.',
   open_proposal_exists: 'Those courts already have a question standing between them, and a second will not be put until the first is answered.',

@@ -16,6 +16,7 @@ import {
 import {
   PROFILE_COERCION_LAWS,
   SIMULATION_DOMAINS,
+  describeRulesChange,
   domainState,
   validateSimulationProfile,
 } from '../../src/domain/worldPulse/simulationProfile.js';
@@ -187,5 +188,14 @@ describe('domainState — the derived tri-state over the boolean storage', () =>
     expect(domainState(rules, 'trade')).toBe('dm');
     // Flip the boolean off — the read model follows the storage.
     expect(domainState({ ...rules, tradeFlowsEnabled: false }, 'trade')).toBe('off');
+  });
+});
+
+describe('the news of a change to one of the finer switches', () => {
+  test('names the switch as the rules page names it, and says on or off', () => {
+    expect(describeRulesChange(['supplyWebWarfareEnabled'], {}, { supplyWebWarfareEnabled: true }))
+      .toBe('World law changed: Supply-line war is now on');
+    expect(describeRulesChange(['npcAgencyEnabled'], {}, { npcAgencyEnabled: false }))
+      .toBe('World law changed: NPC agency is now off');
   });
 });

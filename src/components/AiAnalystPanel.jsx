@@ -148,10 +148,13 @@ export default function AnalystReply({ result, costLine = null }) {
           ))}
         </div>
       )}
-      <span style={{ fontSize: xs, color: MUTED, fontFamily: sans }}>
-        Cited {claims.filter((c) => c.sourced).length}/{claims.length}
-        {result.byok && <span aria-label="Answered on your own provider key"> · BYOK</span>}
-      </span>
+      {/* A reply that only asks back claims nothing, so it carries no receipt line. */}
+      {claims.length > 0 && (
+        <span style={{ fontSize: xs, color: MUTED, fontFamily: sans }}>
+          {claims.filter((c) => c.sourced).length} of {claims.length} on record
+          {result.byok && <span aria-label="Answered on your own provider key"> · BYOK</span>}
+        </span>
+      )}
       {costLine && (
         <span data-testid="surveyor-cost" style={{ fontSize: xs, color: MUTED, fontFamily: sans }}>{costLine}</span>
       )}

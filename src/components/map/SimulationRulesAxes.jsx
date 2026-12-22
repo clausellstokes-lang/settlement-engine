@@ -1,5 +1,5 @@
 import { infoModeOf, politicalAutonomyOf, realmMagicIsMundane, worldProgressionOf, } from '../../domain/worldPulse/simulationRules.js';
-import { domainState } from '../../domain/worldPulse/simulationProfile.js';
+import { RULE_SWITCH_NAMES, domainState } from '../../domain/worldPulse/simulationProfile.js';
 import { BODY, BORDER2, CARD, FS, GOLD_BG, INK, MUTED, SP, sans } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -83,7 +83,7 @@ export const AXES = [
       ['omniscient', 'All-knowing', 'Everyone knows the true state of the world.', true],
       ['perfect_delayed', 'Accurate but slow', 'News is true but travels by road. A mapped realm learns of distant events late.', true],
       ['unreliable', 'Unreliable', 'News travels and twists: distance breeds rumor, error, and echo. A mapped realm hears the world as its roads tell it.', true],
-      ['full', 'Rumor and lies', 'Carriers, distortion, and silence. Arrives in a later chapter.', false],
+      ['full', 'Rumor and lies', 'Each power believes its own version of events. It comes with the Full simulation preset.', false],
     ],
   },
 ];
@@ -120,7 +120,7 @@ const DOMAIN_ROWS = [
 const DOMAIN_STATE_LABELS = { off: 'Off', dm: 'By your leave', auto: 'On its own' };
 
 const DRIFT_REASON = 'Needs Diplomacy: wars start from the ties between settlements, and with Diplomacy off those ties never change.';
-const WAR_DM_DEFERRED = 'War cannot ask your leave yet. With War off you can still narrate wars yourself; the realm simply never starts one.';
+const WAR_DM = 'To be asked about everything, set “Who decides” to “Your word only” or “Proposes to you”.';
 const SEASONS_DM = 'The seasons turn on their own; they cannot wait for your leave.';
 const DM_STATE_GLOBAL = 'Approval is realm-wide today: set “Who decides” to “Your word only” or “Proposes to you”. Per-domain approval arrives in a later chapter.';
 
@@ -165,7 +165,7 @@ export function WorldLawAxes({ draft, advanceBlocked, frozenAutonomyLaw, onSetFi
       <div style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900 }}>
         World laws
       </div>
-      {AXES.map(axis => {
+      {orderByName(AXES, axis => axis.title).map(axis => {
         const value = axisValue(draft, axis.key, spatialMapped);
         const axisLocked = axis.key === 'politicalAutonomy' && frozen;
         // Distance/Travel are engine-derived facts, never a click: the map sets them.
@@ -269,7 +269,7 @@ function RealmMagicStance({ draft }) {
           : 'Mages, arcane orders, and enchanted trade belong in this realm.'}
       </div>
       <div style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, lineHeight: 1.4, fontStyle: 'italic' }}>
-        Chosen at creation. New settlements follow it; regenerate the realm to change it.
+        Fixed when the realm began. New settlements follow it.
       </div>
     </div>
   );
@@ -294,7 +294,7 @@ export function DomainRows({ draft, advanceBlocked, onSetDomain }) {
         </div>
       </div>
       <div style={{ display: 'grid', gap: 6 }}>
-        {DOMAIN_ROWS.map(([domain, label, description]) => {
+        {orderByName(DOMAIN_ROWS, ([, label]) => label).map(([domain, label, description]) => {
           const state = domainState(draft, domain);
           const warRow = domain === 'war';
           const warBlocked = (domain === 'war' || domain === 'strategy') && draft.relationshipDynamicsEnabled !== true;
@@ -334,7 +334,7 @@ export function DomainRows({ draft, advanceBlocked, onSetDomain }) {
                   label={DOMAIN_STATE_LABELS.dm}
                   selected={state === 'dm'}
                   disabled
-                  reason={warRow ? WAR_DM_DEFERRED : domain === 'seasons' ? SEASONS_DM : DM_STATE_GLOBAL}
+                  reason={warRow ? WAR_DM : domain === 'seasons' ? SEASONS_DM : DM_STATE_GLOBAL}
                   onSelect={() => {}}
                 />
                 <OptionChip
@@ -366,15 +366,15 @@ export function DomainRows({ draft, advanceBlocked, onSetDomain }) {
 // perfect_delayed news rung). A custom config carries none of these keys ⇒ every
 // toggle reads off by default (absent ⇒ the gate's `=== true` is false).
 const ENGINE_WAVES = [
-  ['momentumEnabled', 'Momentum', 'Great undertakings gather their own momentum, and resist being lightly undone.'],
-  ['navalEnabled', 'Sea lanes', 'Fleets carry war and trade across open water.', 'map'],
-  ['interventionEnabled', 'Intervention', 'Foreign powers take sides in other realms’ succession fights.', 'war'],
-  ['settlementLifecycleEnabled', 'New & lost steadings', 'Fresh settlements are founded, and broken ones are abandoned or resettled.'],
-  ['peaceEngineEnabled', 'Causes of war and peace', 'Wars begin and end for stated reasons, and can be talked back down.', 'war'],
-  ['supplyWebWarfareEnabled', 'Supply-line war', 'Armies strangle each other’s supply lines, not only their walls.', 'war'],
-  ['upswingArcsEnabled', 'Recovery and boom', 'Ruined places rebuild, and fortunate ones flower into boom years.'],
-  ['resourceDynamicsEnabled', 'Resource discovery', 'New veins are struck, and worked-out ones run dry.'],
-  ['constructiveFlowsEnabled', 'Aid and generosity', 'Neighbours send aid, credit, and refuge when crisis strikes.'],
+  ['momentumEnabled', RULE_SWITCH_NAMES.momentumEnabled, 'Great undertakings gather their own momentum, and resist being lightly undone.'],
+  ['navalEnabled', RULE_SWITCH_NAMES.navalEnabled, 'Fleets carry war and trade across open water.', 'map'],
+  ['interventionEnabled', RULE_SWITCH_NAMES.interventionEnabled, 'Settlements take sides in each other’s succession fights.', 'war'],
+  ['settlementLifecycleEnabled', RULE_SWITCH_NAMES.settlementLifecycleEnabled, 'Fresh settlements are founded, and broken ones are abandoned or resettled.'],
+  ['peaceEngineEnabled', RULE_SWITCH_NAMES.peaceEngineEnabled, 'Wars begin and end for stated reasons, and can be talked back down.', 'war'],
+  ['supplyWebWarfareEnabled', RULE_SWITCH_NAMES.supplyWebWarfareEnabled, 'Armies strangle each other’s supply lines, not only their walls.', 'war'],
+  ['upswingArcsEnabled', RULE_SWITCH_NAMES.upswingArcsEnabled, 'Ruined places rebuild, and fortunate ones flower into boom years.'],
+  ['resourceDynamicsEnabled', RULE_SWITCH_NAMES.resourceDynamicsEnabled, 'New veins are struck, and worked-out ones run dry.'],
+  ['constructiveFlowsEnabled', RULE_SWITCH_NAMES.constructiveFlowsEnabled, 'Neighbours send aid, credit, and refuge when crisis strikes.'],
 ];
 
 const WAVE_WAR_LOCK = 'A wartime dynamic: light War first, and this wakes with it.';
@@ -403,7 +403,7 @@ export function EngineWaves({ draft, advanceBlocked, spatialMapped = false, onSe
         gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
         gap: SP.sm,
       }}>
-        {ENGINE_WAVES.map(([key, label, assumption, dep]) => {
+        {orderByName(ENGINE_WAVES, ([, label]) => label).map(([key, label, assumption, dep]) => {
           const warLocked = dep === 'war' && !warLit;
           const disabled = advanceBlocked || warLocked;
           const checked = draft[key] === true;
@@ -448,3 +448,4 @@ export function EngineWaves({ draft, advanceBlocked, spatialMapped = false, onSe
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 185, 192; at the end of the file, so no cited line moves

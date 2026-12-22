@@ -137,41 +137,19 @@ export default function LayersPanel({ onClose }) {
       {/* Layer list */}
       <div style={{ flex: 1, overflowY: 'auto', padding: SP.sm }}>
         <LayerToggle
-          label="Settlements"
-          checked={layers.placements !== false}
-          onChange={() => toggleLayer('placements')}
+          label="GM regional channels"
+          checked={layers.regionalShowGm !== false}
+          onChange={() => toggleLayer('regionalShowGm')}
         />
         <LayerToggle
-          label="Relationships"
-          checked={!!layers.relationships}
-          onChange={() => toggleLayer('relationships')}
+          label="Labels"
+          checked={!!layers.labels}
+          onChange={() => toggleLayer('labels')}
         />
-        {layers.relationships && (
-          <div style={{ marginLeft: SP.md, marginBottom: SP.sm }}>
-            {REL_TYPES.map(t => (
-              <FilterChip
-                key={t.id}
-                label={t.label}
-                color={t.color}
-                active={relFilter.has(t.id)}
-                onClick={() => toggleRelType(t.id)}
-              />
-            ))}
-          </div>
-        )}
-
         <LayerToggle
-          label="Supply chains"
-          checked={mapChainsUnlocked && !!layers.chains}
-          locked={!mapChainsUnlocked}
-          lockedHint="Supply chains unlock with Cartographer"
-          onChange={() => {
-            if (!mapChainsUnlocked) {
-              triggerPricingMoment('map_realm_teaser', useStore.getState().setActivePricingMoment, { tier: authTier });
-              return;
-            }
-            toggleLayer('chains');
-          }}
+          label="Markers"
+          checked={!!layers.markers}
+          onChange={() => toggleLayer('markers')}
         />
         <LayerToggle
           label="Regional channels"
@@ -180,7 +158,7 @@ export default function LayersPanel({ onClose }) {
         />
         {layers.regionalChannels && (
           <div style={{ marginLeft: SP.md, marginBottom: SP.sm }}>
-            {REGIONAL_CHANNEL_TYPES.map(type => (
+            {orderByName(REGIONAL_CHANNEL_TYPES, human).map(type => (
               <FilterChip
                 key={type}
                 label={human(type)}
@@ -236,38 +214,46 @@ export default function LayersPanel({ onClose }) {
           </div>
         )}
         <LayerToggle
-          label="War & faith"
-          checked={layers.warFaith !== false}
-          onChange={() => toggleLayer('warFaith')}
+          label="Relationships"
+          checked={!!layers.relationships}
+          onChange={() => toggleLayer('relationships')}
         />
-        <LayerToggle
-          label="GM regional channels"
-          checked={layers.regionalShowGm !== false}
-          onChange={() => toggleLayer('regionalShowGm')}
-        />
+        {layers.relationships && (
+          <div style={{ marginLeft: SP.md, marginBottom: SP.sm }}>
+            {orderByName(REL_TYPES, t => t.label).map(t => (
+              <FilterChip
+                key={t.id}
+                label={t.label}
+                color={t.color}
+                active={relFilter.has(t.id)}
+                onClick={() => toggleRelType(t.id)}
+              />
+            ))}
+          </div>
+        )}
         <LayerToggle
           label="Roads"
           checked={!!layers.roads}
           onChange={() => toggleLayer('roads')}
         />
         <LayerToggle
-          label="Travelers & columns"
-          checked={!!layers.travelers}
-          onChange={() => toggleLayer('travelers')}
+          label="Settlements"
+          checked={layers.placements !== false}
+          onChange={() => toggleLayer('placements')}
         />
-        {layers.travelers && (
-          <div style={{ marginLeft: SP.md, marginBottom: SP.sm }}>
-            {TRAVELER_SUBLAYERS.map(s => (
-              <FilterChip
-                key={s.id}
-                label={s.label}
-                color={s.color}
-                active={travelersFilter.has(s.id)}
-                onClick={() => toggleTravelerSub(s.id)}
-              />
-            ))}
-          </div>
-        )}
+        <LayerToggle
+          label="Supply chains"
+          checked={mapChainsUnlocked && !!layers.chains}
+          locked={!mapChainsUnlocked}
+          lockedHint="Supply chains unlock with Cartographer"
+          onChange={() => {
+            if (!mapChainsUnlocked) {
+              triggerPricingMoment('map_realm_teaser', useStore.getState().setActivePricingMoment, { tier: authTier });
+              return;
+            }
+            toggleLayer('chains');
+          }}
+        />
         {/* POLIS-4 — the territory partition lens, with its impressionism
             DECLARED in the legend (the A1.2 §9 in-legend fork). */}
         <LayerToggle
@@ -278,7 +264,7 @@ export default function LayersPanel({ onClose }) {
         {layers.territory && (
           <div style={{ marginLeft: SP.md, marginBottom: SP.sm }}>
             <span style={{ fontFamily: sans, fontSize: proseFontSize(FS.micro, mobile), color: MUTED, lineHeight: 1.4 }}>
-              A rough picture: dots show how far each settlement reaches by road,
+              Drawn once the realm’s geography is mapped. Dots show how far each settlement reaches by road,
               not exact borders. Larger places show stronger.
             </span>
           </div>
@@ -293,7 +279,7 @@ export default function LayersPanel({ onClose }) {
         {layers.travelRings && (
           <div style={{ marginLeft: SP.md, marginBottom: SP.sm, display: 'grid', gap: 2 }}>
             <span style={{ fontFamily: sans, fontSize: proseFontSize(FS.micro, mobile), color: MUTED, lineHeight: 1.4 }}>
-              From the selected settlement, by road, this season. Select a settlement to see its rings.
+              Drawn once the realm’s geography is mapped. Choose a settlement on the map to see how far the others are by road, this season.
             </span>
             {travelRingLegend().map(row => (
               <span key={row.id} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: sans, fontSize: chromeFontSize(FS.micro, mobile), color: MUTED }}>
@@ -312,14 +298,27 @@ export default function LayersPanel({ onClose }) {
           </div>
         )}
         <LayerToggle
-          label="Labels"
-          checked={!!layers.labels}
-          onChange={() => toggleLayer('labels')}
+          label="Travelers & columns"
+          checked={!!layers.travelers}
+          onChange={() => toggleLayer('travelers')}
         />
+        {layers.travelers && (
+          <div style={{ marginLeft: SP.md, marginBottom: SP.sm }}>
+            {orderByName(TRAVELER_SUBLAYERS, s => s.label).map(s => (
+              <FilterChip
+                key={s.id}
+                label={s.label}
+                color={s.color}
+                active={travelersFilter.has(s.id)}
+                onClick={() => toggleTravelerSub(s.id)}
+              />
+            ))}
+          </div>
+        )}
         <LayerToggle
-          label="Markers"
-          checked={!!layers.markers}
-          onChange={() => toggleLayer('markers')}
+          label="War & faith"
+          checked={layers.warFaith !== false}
+          onChange={() => toggleLayer('warFaith')}
         />
         <div style={{ height: 1, background: BORDER2, margin: `${SP.sm}px 0` }} />
         <div style={{
@@ -330,9 +329,9 @@ export default function LayersPanel({ onClose }) {
           Map features
         </div>
         <LayerToggle
-          label="State borders"
-          checked={!!layers.nativeStateBorders}
-          onChange={() => toggleLayer('nativeStateBorders')}
+          label="Biomes"
+          checked={!!layers.nativeBiomes}
+          onChange={() => toggleLayer('nativeBiomes')}
         />
         <LayerToggle
           label="Culture regions"
@@ -340,9 +339,9 @@ export default function LayersPanel({ onClose }) {
           onChange={() => toggleLayer('nativeCultureRegions')}
         />
         <LayerToggle
-          label="Biomes"
-          checked={!!layers.nativeBiomes}
-          onChange={() => toggleLayer('nativeBiomes')}
+          label="State borders"
+          checked={!!layers.nativeStateBorders}
+          onChange={() => toggleLayer('nativeStateBorders')}
         />
       </div>
     </div>
@@ -408,3 +407,4 @@ function FilterChip({ label, color, active, onClick }) {
     </Button>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 185 to 187; at the end of the file, so no cited line moves

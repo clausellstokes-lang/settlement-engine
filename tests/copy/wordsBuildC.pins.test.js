@@ -100,8 +100,8 @@ export const ROWS = [
   ['RULED-4', 'DS4', 'src/components/settlements/CampaignImportPanel.jsx', 'never changes the mechanics', 'Kept as written and shown in the chronicle; they change nothing in play.'],
   // RULED-6: the privacy panel, the image block, the recovery prose, Preferences, deletion.
   ['RULED-6', 'P10', 'src/components/PrivacySettings.jsx', "You're helping improve the generator", 'id="research" title="Forge research"'],
-  ['RULED-6', 'P14', 'src/components/PrivacySettings.jsx', 'AI-prose research (coming later)', 'id="ai_prose" title="AI-prose research"'],
-  ['RULED-6', 'P15', 'src/components/PrivacySettings.jsx', 'Reserved for future prose-quality research.', 'desc="This switch is off and controls nothing."'],
+  ['RULED-6', 'P14', 'src/components/PrivacySettings.jsx', 'AI-prose research (coming later)', null], // row 988 (LONG PAGES 3): the switch left; was 'id="ai_prose" title="AI-prose research"'
+  ['RULED-6', 'P15', 'src/components/PrivacySettings.jsx', 'Reserved for future prose-quality research.', null], // row 988: its line left with it; was 'desc="This switch is off and controls nothing."'
   ['RULED-6', 'P16', 'src/components/PrivacySettings.jsx', 'note="Not used yet."', null],
   ['RULED-6', 'ID3', 'src/components/account/AccountIdentitySection.jsx', 'never leaves this browser', "file, and anything your camera recorded in it, is not sent."],
   ['RULED-6', 'ID4', 'src/components/account/AccountIdentitySection.jsx', 'which is a perfectly good way to appear', null],
@@ -218,7 +218,7 @@ export const ROWS = [
   ['RULED-10', 'A19', 'src/components/surveyor/ConstructionPanel.jsx', "'Generate & compare'", "{generating ? 'Forging…' : 'Forge and compare'}"],
   ['RULED-10', 'A19', 'src/components/surveyor/ConstructionPanel.jsx', "'Generating…'", "{generating ? 'Forging…' : 'Forge and compare'}"],
   ['RULED-10', 'A20', 'src/components/surveyor/ConstructionPanel.jsx', "'Create the settlement'", "{scope === 'realm' ? 'Place the realm' : 'Save the settlement'}"],
-  ['RULED-10', 'A21', 'src/components/surveyor/ConstructionPanel.jsx', "'Created as a draft save in your library.'", "detail: saveId ? 'Saved to your Library as a draft.' : 'Could not save the settlement.'"],
+  ['RULED-10', 'A21', 'src/components/surveyor/ConstructionPanel.jsx', "'Created as a draft save in your library.'", "detail: 'Saved to your Library as a draft.'"],
   // PLAIN REST 1 (the owner's point 15, "the app does not speak of itself"; 2026-12-14): the lines above that this
   // lane ruled again, each pinned at its new state (the row above it re-aimed, this row holding the line it replaced).
   ['PLAIN-REST-1', 'RB2', 'src/App.jsx', 'This can happen after an update.', null], // cut by STRICT J 1, row 38
@@ -264,20 +264,20 @@ export const ROWS = [
   ['PLAIN-REST-1', '9147', 'src/copy/en.js', 'plenty for a campaign’s first arc', "body:     'Free tier holds 3 saves.',"],
   // PLAIN REST 1, unit 8: the About pages, the footer, the founders' pages, the roadmap, the settings a person reads.
   ['PLAIN-REST-1', '3552', 'src/components/howto/AboutManifesto.jsx', 'The same seed yields the', 'the pressures on the region. A settlement'],
-  ['PLAIN-REST-1', '3553', 'src/components/howto/AboutManifesto.jsx', 'The engine derives the dossier', 'Your conditions forge the dossier; the dossier draws the maps'],
-  ['PLAIN-REST-1', '3564', 'src/components/howto/AboutManifesto.jsx', 'Your seed, your constraints', 'Your conditions and what came before go in; the same start forges the same settlement.'],
-  ['PLAIN-REST-1', '3565', 'src/components/howto/ForgeExactDemo.jsx', 'The same seed and the same history give the same world.', '</strong> is the settlement on the home page.'],
+  ['PLAIN-REST-1', '3553', 'src/components/howto/AboutManifesto.jsx', 'The engine derives the dossier', 'You set the first. Each of the others is forged from what stands before it.'],
+  ['PLAIN-REST-1', '3564', 'src/components/howto/AboutManifesto.jsx', 'Your seed, your constraints', null],
+  ['PLAIN-REST-1', '3565', 'src/components/howto/ForgeExactDemo.jsx', 'The same seed and the same history give the same world.', 'Everyone gets the same village, the one on the home page.'],
   ['PLAIN-REST-1', '3566', 'src/components/howto/ForgeExactDemo.jsx', 'You can forge it yourself at the bottom of this page.', null],
-  ['PLAIN-REST-1', '3570', 'src/components/howto/AboutManifesto.jsx', 'operations the engine can perform', '>Operations</A> lists all'],
-  ['PLAIN-REST-1', '3574', 'src/components/howto/AboutManifesto.jsx', 'the engine finds the most', 'are all conditions. Change one and you get a different settlement.'],
-  ['PLAIN-REST-1', '3595', 'src/components/howto/AboutManifesto.jsx', 'the architecture below limits', 'AI writes the narration from the settlement&rsquo;s dossier. You can remove it.'],
-  ['PLAIN-REST-1', '3596', 'src/components/howto/AboutManifesto.jsx', 'the facts the engine already derived', 'The Surveyor is the AI you ask about a settlement. It answers from the settlement&rsquo;s own facts.'],
-  ['PLAIN-REST-1', '3601', 'src/components/howto/AboutManifesto.jsx', 'tell us what you were looking at', 'send what you were looking at through Support, or'],
-  ['PLAIN-REST-1', '3603', 'src/components/howto/AboutManifesto.jsx', 'our support inbox', '>email support</A>'],
-  ['PLAIN-REST-1', '3560', 'src/components/howto/AboutManifesto.jsx', 'Reroll the draft', 'Forge again if it does not'],
-  ['PLAIN-REST-1', '3561', 'src/components/howto/AboutManifesto.jsx', 'working houses', 'A city here is full of working institutions'],
-  ['PLAIN-REST-1', '3650', 'src/components/howto/aboutSchematics.jsx', "['Engine', 'Dossier'", "['Forge', 'Dossier', 'Maps', 'AI', 'Play']"],
-  ['PLAIN-REST-1', '1010', 'src/components/about/CompareSection.jsx', 'history inside its towns', 'each fact with the cause it came from.'],
+  ['PLAIN-REST-1', '3570', 'src/components/howto/AboutManifesto.jsx', 'operations the engine can perform', '>Operations</A> lists the'],
+  ['PLAIN-REST-1', '3574', 'src/components/howto/AboutManifesto.jsx', 'the engine finds the most', 'Change any of them and you get a different settlement.'],
+  ['PLAIN-REST-1', '3595', 'src/components/howto/AboutManifesto.jsx', 'the architecture below limits', 'From that dossier, AI writes the narration: the same town, told for the table. You can remove it.'],
+  ['PLAIN-REST-1', '3596', 'src/components/howto/AboutManifesto.jsx', 'the facts the engine already derived', 'The Surveyor is the AI you ask about a settlement. It answers from the settlement’s own facts.'],
+  ['PLAIN-REST-1', '3601', 'src/components/howto/AboutManifesto.jsx', 'tell us what you were looking at', 'and say what you were looking at.'],
+  ['PLAIN-REST-1', '3603', 'src/components/howto/AboutManifesto.jsx', 'our support inbox', '>by email</A>'],
+  ['PLAIN-REST-1', '3560', 'src/components/howto/AboutManifesto.jsx', 'Reroll the draft', 'Play the settlement you were given, or forge another'],
+  ['PLAIN-REST-1', '3561', 'src/components/howto/AboutManifesto.jsx', 'working houses', 'is a named person who wants something'],
+  ['PLAIN-REST-1', '3650', 'src/components/howto/aboutSchematics.jsx', "['Engine', 'Dossier'", "['Conditions', 'Institutions', 'Economy', 'Powers', 'People']"],
+  ['PLAIN-REST-1', '1010', 'src/components/about/CompareSection.jsx', 'history inside its towns', 'then forge the settlements here, each with its reasons.'],
   ['PLAIN-REST-1', '1011', 'src/components/about/CompareSection.jsx', '<strong>create</strong>', 'Forge them here, export them, and keep them in your wiki.'],
   ['PLAIN-REST-1', '3646', 'src/components/howto/RoadmapPage.jsx', 'what we are building', null],
   ['PLAIN-REST-1', '3647', 'src/components/howto/RoadmapPage.jsx', 'What ships, ships when it is ready.', null],

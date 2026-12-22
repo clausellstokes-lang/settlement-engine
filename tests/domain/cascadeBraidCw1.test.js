@@ -595,6 +595,7 @@ describe('CW-1: the registers the braid answers to', () => {
     }
     expect([...closure].sort()).toEqual([
       'src/domain/deterministicSort.js',
+      'src/domain/display/buildersNotes.js',
       'src/domain/display/cascadeBraid.js',
       'src/domain/display/chronicleGraph.js',
       'src/domain/display/discourseKernel.js',

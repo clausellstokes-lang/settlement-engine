@@ -497,8 +497,8 @@ describe('W-FAITH F2c · THE PROVENANCE SPLIT, EXECUTED (not merely source-scann
     name: 'Vharr', alignmentAxis: 'evil', lawAxis: 'chaotic',
     rankAxis: 'minor', temperamentAxis: 'warlike',
   });
-  const WARLIKE_LINE = 'A warlike creed raises the realm\'s aggression';
-  const PEACELIKE_LINE = 'A peacelike creed tempers the realm\'s aggression';
+  const WARLIKE_LINE = 'A warlike god makes war likelier.';
+  const PEACELIKE_LINE = 'A peaceful god makes it less likely.';
 
   test('the RAW-DRAFT path hears the authored word', () => {
     // The compendium preview is handed the editor draft, so an author who sets a
@@ -517,7 +517,7 @@ describe('W-FAITH F2c · THE PROVENANCE SPLIT, EXECUTED (not merely source-scann
     // The alignment coupling below is the LIVENESS ANCHOR for both negatives: it
     // travels the same producer on the same call, so an emptied or re-shaped
     // coupling list reds on it instead of passing these two vacuously.
-    expect(neutral).toContain('Evil-aligned worship lets corruption take root even without organized crime');
+    expect(neutral).toContain('Under an evil god, corruption can take root even without organized crime.');
     // anchored: the alignment coupling immediately above proves the list is live and correctly shaped
     expect(neutral).not.toContain(WARLIKE_LINE);
     // anchored: same list, same call — the alignment coupling above is the liveness anchor

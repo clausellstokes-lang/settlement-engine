@@ -47,8 +47,8 @@ const HERALD_BODY_SRC = resolve(ROOT, 'src/components/map/HeraldBody.jsx');
 // literals survive minification, so each is a stable fingerprint of its module.
 // Picking a sentence the OTHER modules cannot legitimately contain is the whole
 // skill of this test shape.
-const GAZETTEER_DOOR = 'Place one on the map and it enters the register.';
-const REMEMBRANCE_DOOR = 'This realm is young, and every settlement it has raised still stands.';
+const GAZETTEER_DOOR = 'No settlement belongs to this realm yet. Add one and it is listed here.';
+const REMEMBRANCE_DOOR = 'No ruins yet. Every settlement of this realm still stands.';
 // The Herald body's own fingerprint (PeacetimeNote) — minted only in HeraldBody.jsx.
 const HERALD_BODY = 'The realm is at peace. No sieges, deployments, or trade wars are live.';
 

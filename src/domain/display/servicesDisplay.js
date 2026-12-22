@@ -25,14 +25,14 @@ export const EXPECTED_SERVICES_BY_TIER = Object.freeze({
  * THE ONE SPELLING of every service-category label (RS-14, chair ruling 2026-10-30).
  * The screen (tabConstants.js :: Ts takes its labels from here), the PDF's card titles
  * and its absences callout all read this map, so one category has one name on every
- * surface. The `equipment` key is labelled "Goods & crafts" (RS-2): the bucket holds
+ * surface. The `equipment` key is labelled "Goods and crafts" (RS-2; LISTS W1): the bucket holds
  * arms, tools and gear but also raw materials, crafts, livestock sales and markets.
  * @type {Readonly<Record<string, string>>}
  */
 export const SERVICE_LABELS = Object.freeze({
-  lodging: 'Lodging', food: 'Food & drink', equipment: 'Goods & crafts',
-  magic: 'Magical services', information: 'Information', healing: 'Healing',
-  transport: 'Transportation', legal: 'Legal & financial',
+  lodging: 'Lodging', food: 'Food and drink', equipment: 'Goods and crafts',
+  magic: 'Magical services', information: 'Information', healing: 'Healing and faith',
+  transport: 'Transport', legal: 'Civic and financial',
   entertainment: 'Entertainment', employment: 'Employment', criminal: 'Criminal services',
 });
 

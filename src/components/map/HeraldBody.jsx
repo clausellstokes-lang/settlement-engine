@@ -249,7 +249,7 @@ export default function HeraldBody({
 
   if (section === 'war') {
     return (
-      <HeraldSection items={bySection.war} worldState={campaign.worldState} nameById={nameById} emptyLead={focusEmpty('No war reported since the last turning. The realm holds.')} totalCount={totalFor('war')} narrowing={narrowing}>
+      <HeraldSection items={bySection.war} worldState={campaign.worldState} nameById={nameById} emptyLead={focusEmpty('No news of war.')} totalCount={totalFor('war')} narrowing={narrowing}>
         <div style={{ display: 'grid', gap: SP.sm }}>
           <DoorLensChip section="war" />
           <LiveWarStatus campaign={campaign} nameById={nameById} />
@@ -281,7 +281,7 @@ export default function HeraldBody({
 
   if (section === 'faith') {
     return (
-      <HeraldSection items={bySection.faith} worldState={campaign.worldState} nameById={nameById} emptyLead={focusEmpty('No faith stirred since the last turning. The altars are quiet.')} totalCount={totalFor('faith')} narrowing={narrowing}>
+      <HeraldSection items={bySection.faith} worldState={campaign.worldState} nameById={nameById} emptyLead={focusEmpty('No news of faith.')} totalCount={totalFor('faith')} narrowing={narrowing}>
         <div style={{ display: 'grid', gap: SP.md }}>
           <PantheonPanel campaign={campaign} />
           <AssignDeityFromMap campaign={campaign} />
@@ -292,7 +292,7 @@ export default function HeraldBody({
 
   if (section === 'trade') {
     return (
-      <HeraldSection items={bySection.trade} worldState={campaign.worldState} nameById={nameById} emptyLead={focusEmpty('No trade shifted since the last turning. The roads run as they did.')} totalCount={totalFor('trade')} narrowing={narrowing}>
+      <HeraldSection items={bySection.trade} worldState={campaign.worldState} nameById={nameById} emptyLead={focusEmpty('No news of trade.')} totalCount={totalFor('trade')} narrowing={narrowing}>
         <TreatyPanel campaign={campaign} nameById={nameById} />
       </HeraldSection>
     );
@@ -302,13 +302,13 @@ export default function HeraldBody({
   // report surface as the other content doors. It carries no live block of its own.
   if (section === 'knowledge') {
     return (
-      <HeraldSection items={bySection.knowledge} worldState={campaign.worldState} nameById={nameById} emptyLead={focusEmpty('No word of what the courts believe since the last turning.')} totalCount={totalFor('knowledge')} narrowing={narrowing} />
+      <HeraldSection items={bySection.knowledge} worldState={campaign.worldState} nameById={nameById} emptyLead={focusEmpty('No word of what the courts believe.')} totalCount={totalFor('knowledge')} narrowing={narrowing} />
     );
   }
 
   if (section === 'events') {
     return (
-      <HeraldSection items={bySection.events} worldState={campaign.worldState} nameById={nameById} emptyLead={focusEmpty('Little else of note since the last turning.')} totalCount={totalFor('events')} narrowing={narrowing}>
+      <HeraldSection items={bySection.events} worldState={campaign.worldState} nameById={nameById} emptyLead={focusEmpty('Nothing else to report.')} totalCount={totalFor('events')} narrowing={narrowing}>
         <DoorLensChip section="events" />
       </HeraldSection>
     );

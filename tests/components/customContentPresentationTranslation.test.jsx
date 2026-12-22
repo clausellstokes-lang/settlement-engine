@@ -32,7 +32,7 @@ describe('Custom-content attributes — stored enums become authored labels', ()
       />,
     );
 
-    expect(container.textContent).toContain('Food · Produces food — raises supply');
+    expect(container.textContent).toContain('Produces food');
     expect(container.textContent).not.toMatch(/\bproduces\b(?! food)/);
   });
 
@@ -44,7 +44,7 @@ describe('Custom-content attributes — stored enums become authored labels', ()
       />,
     );
 
-    expect(container.textContent).toContain('Food · Unrecognized setting');
+    expect(container.textContent).toContain('Food: unrecognized setting');
     expect(container.textContent).not.toContain('legacy_food_mode');
   });
 });
@@ -72,7 +72,7 @@ describe('Custom-content faction prose — authored agenda and methods are shown
     expect(container.textContent).toContain('Agenda');
     expect(container.textContent).toContain('Methods');
     // The chip row still renders alongside the prose.
-    expect(container.textContent).toContain('Archetype · Thieves’ cabal');
+    expect(container.textContent).toContain('Kind of power: Thieves’ cabal');
   });
 
   it('renders prose for a faction that set no chip-bearing attribute', () => {
@@ -95,14 +95,28 @@ describe('Custom-content faction prose — authored agenda and methods are shown
   });
 });
 
+describe('the marks of an item (row 1427)', () => {
+  it('a field that says "none" prints no mark, and a mark leaves the form\'s explanation out', () => {
+    const { container } = render(
+      <CustomItemAttributes bucket="institutions" item={{ essential: true, defenseRole: 'none', foodImpact: 'none' }} />,
+    );
+    expect(container.textContent).toBe('Core');
+    cleanup();
+    const second = render(
+      <CustomItemAttributes bucket="institutions" item={{ defenseRole: 'fortification', tierMin: 'thorp', tierMax: 'town' }} />,
+    );
+    expect(second.container.textContent).toBe('Defence: fortification · Size: thorpe to town');
+  });
+});
+
 describe('Missing custom-content links — explain the failure, keep ids private', () => {
   // Each-family cure (2026-11-05, LANDING-6): one parameterless test looping over the rows,
   // each row rendered alone (cleanup between rows) and named in every failure message.
   const MISSING_LINK_ROWS = [
-    ['custom:local_7a9f', 'Deleted custom item'],
+    ['custom:local_7a9f', 'Archived item'],
     // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
-    ['prebuilt:resources:iron_deposits', 'Missing catalogue item'],
-    ['legacy.opaque_ref_44', 'Missing linked item'],
+    ['prebuilt:resources:iron_deposits', 'Missing built-in item'],
+    ['legacy.opaque_ref_44', 'Missing item'],
   ];
 
   it('EntityPicker translates custom, prebuilt and legacy missing refs without displaying them', () => {
@@ -119,7 +133,7 @@ describe('Missing custom-content links — explain the failure, keep ids private
       expect(container.textContent, refId).toContain(expectedLabel);
       expect(container.textContent, refId).not.toContain(refId);
       expect(container.querySelector(`[title="${refId}"]`), refId).toBeNull();
-      expect(screen.getByTitle('This linked item no longer exists.'), refId).toBeTruthy();
+      expect(screen.queryByTitle('This linked item no longer exists.'), refId).toBeNull(); // anchored: the label is found three lines up
       cleanup();
     }
   });
@@ -133,10 +147,10 @@ describe('Missing custom-content links — explain the failure, keep ids private
       />,
     );
 
-    expect(container.textContent).toContain('Missing catalogue item');
-    expect(container.textContent).toContain('1 linked item could not be found');
+    expect(container.textContent).toContain('Missing built-in item');
+    expect(container.textContent).toContain('Some linked items are archived or missing. Edit this item to remove or replace them.');
     expect(container.textContent).not.toContain(refId);
     expect(container.textContent).not.toMatch(/dangling reference/i);
-    expect(screen.getByTitle('This linked item no longer exists.')).toBeTruthy();
+    expect(screen.queryByTitle('This linked item no longer exists.')).toBeNull(); // anchored: the row's words are found above
   });
 });

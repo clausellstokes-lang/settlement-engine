@@ -88,10 +88,10 @@ describe('SupplyChainsManager exact review identity', () => {
     );
     render(<SupplyChainsManager />);
 
-    expect(screen.getByText(/Definition identity or meaning changed/)).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Review again' })).toBeTruthy();
+    expect(screen.getByText(/Its items have changed since you confirmed it/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Confirm' })).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Review again' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm' }));
     await waitFor(() => {
       expect(storeState.saveReviewedSupplyChain).toHaveBeenCalledTimes(1);
     });
@@ -135,9 +135,9 @@ describe('SupplyChainsManager exact review identity', () => {
     );
     render(<SupplyChainsManager />);
 
-    expect(screen.getByText(/Definition identity or meaning changed/))
+    expect(screen.getByText(/Its items have changed since you confirmed it/))
       .toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Review again' }))
+    expect(screen.getByRole('button', { name: 'Confirm' }))
       .toBeTruthy();
   });
 });

@@ -22,7 +22,7 @@ import { useMemo } from 'react';
 import { Mail, Check, Download, Sparkles } from 'lucide-react';
 import { useStore } from '../../store/index.js';
 import { composeChroniclersLetter, letterToPlainText } from '../../domain/display/chroniclersLetter.js';
-import { tickCalendarDetailLabel, tickCalendarLabel } from '../../domain/display/humanizeEngineTokens.js';
+import { humanizeFlagKey, tickCalendarDetailLabel, tickCalendarLabel } from '../../domain/display/humanizeEngineTokens.js';
 import { BODY, BORDER, BORDER2, CARD_ALT, FS, GOLD, INK, MUTED, RED, SECOND, SP, sans } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -98,7 +98,7 @@ export default function ChroniclersLetterPanel({ campaign, audience = 'dm' }) {
               <Sparkles size={10} color={GOLD} /> {letter.deepened.lead}
             </div>
             <ul style={{ margin: '3px 0 0', paddingLeft: 16, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.micro, mobile), lineHeight: 1.5 }}>
-              {letter.deepened.flags.map((f) => <li key={f}>{f}</li>)}
+              {letter.deepened.flags.map((f) => <li key={f}>{humanizeFlagKey(f)}</li>)}
             </ul>
           </div>
         )}

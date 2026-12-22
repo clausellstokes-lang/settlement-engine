@@ -1114,6 +1114,7 @@ export const en = Object.freeze({
     realmSlots:        'The Library has no room for a realm this size. Delete some settlements, then try again.',
     realmBuild:        'The realm was not built. Try again.',
     mapExport:         'The map could not be exported. Try again.',
+    mapShareFail:      'The map could not be made ready to share. Try again.',
     prefSave:          'That preference was not saved. Try again.',
     galleryCollection: 'This collection could not be shown.',
     galleryDossier:    'This settlement could not be shown.',

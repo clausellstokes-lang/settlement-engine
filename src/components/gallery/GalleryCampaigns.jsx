@@ -285,7 +285,7 @@ export default function GalleryCampaigns({ onNavigate }) {
                 {m.description && <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: SECOND, lineHeight: 1.4, maxHeight: 54, overflow: 'hidden' }}>{m.description}</div>}
                 {Array.isArray(m.tags) && m.tags.length > 0 && (
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 2 }}>
-                    {m.tags.slice(0, 4).map((t) => (
+                    {orderByName(m.tags.slice(0, 4), (t) => t).map((t) => (
                       <span key={t} style={{ fontSize: chromeFontSize(FS.pico, mobile), color: MUTED, background: PARCH, padding: '1px 5px' }}>{t}</span>
                     ))}
                   </div>
@@ -311,3 +311,4 @@ export default function GalleryCampaigns({ onNavigate }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 196; at the end of the file, so no cited line moves

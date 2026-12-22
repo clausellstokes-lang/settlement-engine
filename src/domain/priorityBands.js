@@ -13,11 +13,11 @@
  */
 
 export const PRIORITY_BANDS = Object.freeze([
-  Object.freeze({ key: 'very_low', label: 'Very Low', max: 15 }),
+  Object.freeze({ key: 'very_low', label: 'Very low', max: 15 }),
   Object.freeze({ key: 'low', label: 'Low', max: 35 }),
   Object.freeze({ key: 'medium', label: 'Medium', max: 65 }),
   Object.freeze({ key: 'high', label: 'High', max: 85 }),
-  Object.freeze({ key: 'very_high', label: 'Very High', max: Infinity }),
+  Object.freeze({ key: 'very_high', label: 'Very high', max: Infinity }),
 ]);
 
 /**

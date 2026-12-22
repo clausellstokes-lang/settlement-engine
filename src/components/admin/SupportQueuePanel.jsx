@@ -289,7 +289,7 @@ export default function SupportQueuePanel() {
                 ); }}
                 style={{ fontSize: FS.sm, padding: '4px 6px', border: `1px solid ${BORDER}` }}>
                 <option value="">–</option>
-                {FAQ_SLUGS.map((s) => <option key={s} value={s}>{FAQ_LABELS[s] || s}</option>)}
+                {orderByName(FAQ_SLUGS, (s) => FAQ_LABELS[s] || s).map((s) => <option key={s} value={s}>{FAQ_LABELS[s] || s}</option>)}
               </select>
             </label>
           </div>
@@ -330,3 +330,4 @@ export default function SupportQueuePanel() {
     </section>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 176; at the end of the file, so no cited line moves

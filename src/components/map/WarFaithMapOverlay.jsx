@@ -179,7 +179,7 @@ export default function WarFaithMapOverlay() {
               strokeLinecap="round"
               strokeDasharray={m.covert ? '2 2' : undefined}
             >
-              <title>{m.covert ? `Mobilizing (covert): ${m.phrase}` : `Mobilizing: ${m.phrase}`}</title>
+              <title>{m.covert ? `War readiness, kept secret: ${m.phrase}` : `War readiness: ${m.phrase}`}</title>
             </path>
           </g>
         </g>
@@ -201,7 +201,7 @@ export default function WarFaithMapOverlay() {
       {model.sieges.map(s => (
         <g key={s.id} className="sf-siege-ring" transform={`translate(${s.x} ${s.y})`}>
           <circle r={10} fill="none" stroke={COLOR_WAR} strokeOpacity={s.gm ? 0.6 : 0.85} strokeWidth={2} strokeDasharray={s.gm ? '4 3' : '5 3'}>
-            <title>{`Under siege: coalition of ${s.coalition}`}</title>
+            <title>{`Under siege by ${s.coalition} settlement${s.coalition === 1 ? '' : 's'}`}</title>
           </circle>
           {/* Coalition badge — the count of besiegers (a coalition of 1 still shows). */}
           <g className="sf-coalition-badge" transform="translate(9 -9)">

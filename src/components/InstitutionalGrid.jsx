@@ -140,7 +140,7 @@ function OutOfTierSection({ category, institutions, tier, toggles, onToggle, for
                   </div>
                   {instDef.desc && (
                     <div style={{ fontSize: FS.xxs, color: MUTED, marginTop: 1, lineHeight: 1.4 }}>
-                      {truncateAtWord(instDef.desc, 80)}
+                      {truncateAtWord(linePrinted(instDef.desc), 80)}
                     </div>
                   )}
                 </div>

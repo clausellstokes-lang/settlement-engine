@@ -99,7 +99,7 @@ describe('AccountSecuritySection — linked accounts', () => {
 
     const linkButtons = await screen.findAllByRole('button', { name: /^Link (Google|Discord)$/ });
     expect(linkButtons.length).toBeGreaterThan(0);
-    fireEvent.click(linkButtons[0]); // first is Google
+    fireEvent.click(linkButtons.find((b) => /Google/.test(b.textContent))); // Google by its name (LISTS 154: Discord stands first, A to Z)
     await waitFor(() => expect(linkIdentity).toHaveBeenCalledWith('google'));
   });
 

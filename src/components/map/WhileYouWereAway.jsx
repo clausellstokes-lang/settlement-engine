@@ -95,9 +95,12 @@ export default function WhileYouWereAway({ campaignId = null }) {
           <div style={{ color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 950, lineHeight: 1.2 }}>
             While you were away
           </div>
-          <div style={{ color: SECOND, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 750, marginTop: 2 }}>
-            The realm advanced {weeks} {weekWord} on its own{paused ? ', then paused for your word' : ''}.
-          </div>
+          {/* A failed catch-up keeps nothing, so it has no weeks to tell of. */}
+          {!error && (
+            <div style={{ color: SECOND, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 750, marginTop: 2 }}>
+              The realm advanced {weeks} {weekWord} on its own{paused ? ', then paused for your word' : ''}.
+            </div>
+          )}
         </div>
         <IconButton
           onClick={() => dismiss?.()}
@@ -116,12 +119,7 @@ export default function WhileYouWereAway({ campaignId = null }) {
           color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, lineHeight: 1.45,
         }}>
           <AlertTriangle size={13} style={{ marginTop: 1, flexShrink: 0 }} />
-          {/* C2 (misc): the sentence stays in the register; the raw diagnostic is
-              set apart beneath it, never spliced mid-sentence. */}
-          <span style={{ display: 'grid', gap: 3 }}>
-            <span>The catch-up stopped early, before it had covered all the time that passed. Advance the realm to resume.</span>
-            <span style={{ color: MUTED, fontWeight: 700 }}>({String(error)})</span>
-          </span>
+          <span>The realm could not catch up, so no time has passed. Reload to try again.</span>
         </div>
       ) : majors.length > 0 ? (
         <div style={{ display: 'grid', gap: 5 }}>
@@ -142,7 +140,7 @@ export default function WhileYouWereAway({ campaignId = null }) {
 
       {paused && !error && (
         <div data-testid="catchup-paused-note" style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, lineHeight: 1.4 }}>
-          A major turn surfaced and the realm paused for your word. Set your verdicts on it in the World Pulse panel, then resume the interval.
+          A major change needs your decision. Open Decisions in the Herald, then resume the advance.
         </div>
       )}
 
@@ -154,7 +152,7 @@ export default function WhileYouWereAway({ campaignId = null }) {
           run — both halves were false. */}
       {capped && !error && (
         <div style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 750, lineHeight: 1.4 }}>
-          More time had passed than a single catch-up covers. The realm lived the first {weeks} {weekWord} of it, then time leapt to today. The span between passes into history unrecorded.
+          You were away longer than a catch-up covers. The realm lived the first {weeks} {weekWord}, and the rest was skipped.
         </div>
       )}
     </div>

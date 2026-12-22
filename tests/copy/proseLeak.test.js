@@ -570,8 +570,10 @@ describe('E-E adjacency arm — the counter labels the flat scan could not see (
     // STYLE-2 SW-12 fourth seat (2026-11-09): the live-war deployment row cured to the
     // calendar's week phrase (ledger D·5) and its grant was struck — 11 -> 10 tick, 12 -> 11 files;
     // then the chronicler's letter span (ledger D·8) the same way — 10 -> 9 tick, 11 -> 10 files.
-    expect(totals.tick, 'tick allowances').toBeLessThanOrEqual(9);
+    // The Herald's words (2026-12-22, rows 1729, 1736): the auspice and the timelapse read the calendar's
+    // week phrase and their two grants were struck: 9 -> 7 tick, 10 -> 8 files.
+    expect(totals.tick, 'tick allowances').toBeLessThanOrEqual(7);
     expect(totals.week, 'week allowances').toBeLessThanOrEqual(9);
-    expect(files.length, 'files carrying an allowance').toBeLessThanOrEqual(10);
+    expect(files.length, 'files carrying an allowance').toBeLessThanOrEqual(8);
   });
 });

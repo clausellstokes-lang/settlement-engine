@@ -914,10 +914,10 @@ describe('the exact forge, on the landing and on the Guide: the frozen artifact 
       return npc ? `${n} · goal: ${npc.goal.short.replace(/\.$/, '').toLowerCase()}.` : `${n}: not among the forged town's people`;
     }),
   });
-  // The landing's button names the sample's size (the strict pass, ruled line 14); the Guide's demo keeps its own words.
+  // The landing's button names the sample's size (the strict pass, ruled line 14); the Guide's demo prints the same (the long pages, 2026-12-21).
   const SURFACE_NAMES = {
     'the landing\'s button': tl('brief.forgeExact', { size: SAMPLE_SIZE_WORD }),
-    'the Guide\'s demo': 'Forge this exact settlement',
+    'the Guide\'s demo': tl('brief.forgeExact', { size: SAMPLE_SIZE_WORD }),
   };
   const SURFACES = [
     ['the landing\'s button', async () => (await import('../../src/components/home/LandingArtifacts.jsx')).MiniDossierCard],

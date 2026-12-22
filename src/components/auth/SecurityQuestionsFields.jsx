@@ -48,14 +48,14 @@ export default function SecurityQuestionsFields({
 }) {
   // The second picker offers every question EXCEPT the one chosen first, so the
   // distinct-question invariant holds in the UI itself (the DB re-enforces it).
-  const secondOptions = SECURITY_QUESTIONS.filter(q => q.id !== q1);
+  const secondOptions = orderByName(SECURITY_QUESTIONS, q => q.text).filter(q => q.id !== q1);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
       {/* First question + its answer. */}
       <Select value={q1} onChange={setQ1} ariaLabel={t('auth.security.question1')}>
         <option value="" disabled>{t('auth.security.choosePrompt')}</option>
-        {SECURITY_QUESTIONS.map(q => (
+        {orderByName(SECURITY_QUESTIONS, q => q.text).map(q => (
           <option key={q.id} value={q.id}>{q.text}</option>
         ))}
       </Select>
@@ -82,3 +82,4 @@ export default function SecurityQuestionsFields({
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 155; at the end of the file, so no cited line moves

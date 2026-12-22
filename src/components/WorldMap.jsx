@@ -186,7 +186,7 @@ export default function WorldMap({ onNavigate } = {}) {
   // memo actually hold.
   const toastTimerRef = useRef(null);
   // `action` (label + onClick) turns an error toast into a recoverable next step
-  // (P10): e.g. "Canonize the world" routes to the canonize surface instead of
+  // (P10): e.g. "Canonize the realm" routes to the canonize surface instead of
   // dead-ending. A toast with an action lingers longer so the GM can reach it.
   const showToast = useCallback((kind, text, action = null) => {
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
@@ -233,7 +233,7 @@ export default function WorldMap({ onNavigate } = {}) {
     openInspectorAt,
     // J-D7: the gathered adjudication screen reads the realm's OWN pending docket
     // off this campaign, so the hook needs the campaign, not just its id.
-    showToast, campaign: activeCampaign,
+    showToast, campaign: activeCampaign, setAdvanceConfirm,
   });
 
   // Advance-scaling Stage 4: the paused-advance cursor for the active campaign, read
@@ -339,7 +339,7 @@ export default function WorldMap({ onNavigate } = {}) {
     } else {
       const saveRec = findEntityById(live.savedSettlements, data.id);
       if (saveRec && !isCanonSave(saveRec)) {
-        placementReject = 'Only canon settlements can be placed. Mark it Canon first.';
+        placementReject = 'Only canon settlements can be placed. Canonize it first.';
       } else if (
         Object.values(live.mapState?.placements || {}).some(placement => (
           sameEntityId(placement.settlementId, data.id)
@@ -403,6 +403,12 @@ export default function WorldMap({ onNavigate } = {}) {
   // selection — fixing "reselect doesn't reload" — while an explicit click
   // (which sets the ref first) doesn't double-load.
   const autoSyncedRef = useRef(null);
+  // The map on the screen emptied: the working state, then the frame's own placements.
+  const emptyMap = useCallback(async () => {
+    resetMapState();
+    try { if (bridgeRef.current?.isReady) await bridgeRef.current.clearAllPlacements(); } catch (e) {}
+    bumpGeometryVersion();
+  }, [resetMapState, bumpGeometryVersion]);
   const handleSelectCampaign = useCallback(async (id) => {
     const campaignId = resolveEntityId(useStore.getState().campaigns, id);
     autoSyncedRef.current = campaignId == null ? 'none' : String(campaignId);
@@ -410,11 +416,7 @@ export default function WorldMap({ onNavigate } = {}) {
     if (campaignId == null) {
       // Deselect → reset everything
       setActiveCampaign(null);
-      resetMapState();
-      if (bridge?.isReady) {
-        try { await bridge.clearAllPlacements(); } catch (e) {}
-      }
-      bumpGeometryVersion();
+      await emptyMap();
       return;
     }
 
@@ -422,11 +424,7 @@ export default function WorldMap({ onNavigate } = {}) {
     const ms = getCampaignMapState(campaignId);
     if (!ms) {
       // Fresh campaign, no map yet — wipe current placements only
-      resetMapState();
-      if (bridge?.isReady) {
-        try { await bridge.clearAllPlacements(); } catch (e) {}
-      }
-      bumpGeometryVersion();
+      await emptyMap();
       showToast('info', 'New campaign. Drag settlements onto the map');
       return;
     }
@@ -484,7 +482,7 @@ export default function WorldMap({ onNavigate } = {}) {
     // `activeCampaign` is no longer a dependency: the success toast now resolves
     // the campaign by `id` from the live store (above) instead of the closed-over
     // value, so this callback no longer reads it.
-  }, [getCampaignMapState, replaceMapState, resetMapState, setActiveCampaign, bumpGeometryVersion, showToast]);
+  }, [getCampaignMapState, replaceMapState, emptyMap, setActiveCampaign, bumpGeometryVersion, showToast]);
 
   // Empty-state activation (P1/P8): the no-campaign states get a real first click
   // (create-and-select / select-first). Hooked out to hold the size ratchet.
@@ -564,11 +562,13 @@ export default function WorldMap({ onNavigate } = {}) {
     await performSaveMap();
   }, [activeCampaignTargetId, activeCampaign, performSaveMap]);
 
-  const handleClearMapFromCampaign = useCallback(() => {
+  // The press empties the map on the screen too; else the autosave writes it back.
+  const handleClearMapFromCampaign = useCallback(async () => {
     if (activeCampaignTargetId == null) return;
     clearCampaignMap(activeCampaignTargetId);
-    showToast('info', 'Campaign map cleared');
-  }, [activeCampaignTargetId, clearCampaignMap, showToast]);
+    await emptyMap();
+    showToast('info', 'The campaign’s saved map is cleared.');
+  }, [activeCampaignTargetId, clearCampaignMap, emptyMap, showToast]);
 
   // Toolbar entry point: gate the mutation behind a scope-summary confirm
   // rather than firing immediately (P10 — consequential, only session-undoable).
@@ -603,7 +603,7 @@ export default function WorldMap({ onNavigate } = {}) {
   const handleRegenerate = useCallback(async () => {
     const bridge = bridgeRef.current;
     if (!bridge?.isReady) return;
-    let msg = 'Regenerate the world? All unsaved placements will be lost.';
+    let msg = 'A new land replaces this one. This cannot be undone.';
     if (flag('mapAutosave')) {
       // Placements/labels live under mapState; the old top-level mapPlacements/
       // mapLabels keys don't exist, so the loss-count warning never fired.
@@ -702,7 +702,8 @@ export default function WorldMap({ onNavigate } = {}) {
       });
       setShareEditorOpen(true);
     } catch (err) {
-      showToast('error', err?.message || 'Could not prepare the map for sharing.');
+      console.warn('[WorldMap] prepare map for sharing failed', err);
+      showToast('error', t('errors.mapShareFail'));
     } finally {
       setSharingMap(false);
     }
@@ -881,7 +882,7 @@ export default function WorldMap({ onNavigate } = {}) {
               // J-D7: the Herald's adjudication door is a POINTER at the gathered
               // screen, not a second work surface. onOpenGatheredDocket re-opens it.
               inspectorSize={inspectorSize} onSetSize={setInspectorSize} onOpenGatheredDocket={gatheredDocket.onOpen}
-              {...campaignActivation} advancing={advanceSession.phase === 'running'} />
+              {...campaignActivation} advancing={advanceSession.phase === 'running'} undoing={!!advanceSession.undoing} />
           </Suspense>
         )}
       </div>

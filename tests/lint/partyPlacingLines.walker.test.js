@@ -149,7 +149,7 @@ const EXEMPT = [
   ["src/domain/display/settlementRumors.js", "another sense of the word (a party to a treaty, a side, gamblers, a holder)", "a court opening its books to the party it signed with"],
   ["src/domain/worldPulse/habitForkRegistry.js", "another sense of the word (a party to a treaty, a side, gamblers, a holder)", "grade a compromised payer against whether the leverage it minted ever produced anything for the party that holds it - HBF-40\\'s question over a yielded will, word for word, so the two close together"],
   // addressed to the DM, never a line of the town (a caption, the AI desk, the tool)
-  ["src/data/roadmapLedger.js", "addressed to the DM, never a line of the town (a caption, the AI desk, the tool)", "Publish a world to the gallery as a player-safe view. The party reads the public projection; the private layer stays yours alone."],
+  ["src/data/roadmapLedger.js", "addressed to the DM, never a line of the town (a caption, the AI desk, the tool)", "Forge a settlement, read why it stands as it does, change it, and share its page with your players."],
   ["src/generators/steps/stepMetadata.js", "addressed to the DM, never a line of the town (a caption, the AI desk, the tool)", "Cast the named NPCs: rulers, power heads, plot-hook owners, and the merchant your players will ask about."],
   ["src/domain/ai/suggestedQuestions.js", "addressed to the DM, never a line of the town (a caption, the AI desk, the tool)", "What can I tell the players about ${name}?"],
   ["src/domain/ai/suggestedQuestions.js", "addressed to the DM, never a line of the town (a caption, the AI desk, the tool)", "What can I share with my players?"],

@@ -827,7 +827,7 @@ function contestBeat(sid, townName, id, phase, c, m1, m2, tick, now) {
     // Actor layer (NEWS ADDRESS LAW): the two rivals, by their canonical npc
     // pulse ids — a goal decided, never a fate.
     npcIds: [c.a.nid, c.b.nid],
-    tags: ['world_pulse', 'npc_contest', phase], reasons: [`A contested-goals resolution (${c.kind}) over ${noun}.`],
+    tags: ['world_pulse', 'npc_contest', phase], reasons: [],
   };
 }
 
@@ -845,6 +845,6 @@ function contestSupportBeat(sid, townName, nid, patronNid, phase, tick, now) {
     kind: 'applied', impactKind: 'npc_support', channelType: 'settlement',
     settlementIds: [sid], impactIds: [], channelIds: [], sourceEventId: `npc_support.${sid}.${phase}.${nid}.${patronNid}.${tick}`,
     npcIds: [nid, patronNid],     // actor layer: the supporter and their patron
-    tags: ['world_pulse', 'npc_support', phase], reasons: ['A D-4f linked support-goal outcome.'],
+    tags: ['world_pulse', 'npc_support', phase], reasons: [],
   };
 }

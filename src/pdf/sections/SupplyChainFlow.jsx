@@ -17,7 +17,6 @@ import { View, Text } from '@react-pdf/renderer';
 import { type, palette, pt } from '../theme.js';
 import { SUPPLY_CHAIN_NEEDS } from '../../data/supplyChainData.js';
 import { goodText } from '../../domain/region/goodsCatalog.js';
-import { compareCodepoint } from '../../domain/deterministicSort.js';
 import { safe } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { institutionDisplayName, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
@@ -223,7 +222,7 @@ function CategoryGroup({ needLabel, needKey, chains, instNames, town }) {
             redundant `textTransform:'uppercase'` on top of it — belt and braces around a
             word the Economics tab had already learned to speak. */}
         <Text style={{ ...type.label_plain, fontSize: pt['7.5'], color: palette.ink, flex: 1 }}>
-          {tokenCase(safe(needLabel || needKey))}
+          {tokenCase(safe(printedGroupingOf(needLabel || needKey)))}
         </Text>
         <Text style={{ ...type.caption, fontSize: pt['7'], color: palette.muted }}>
           {chains.length} chain{chains.length === 1 ? '' : 's'}
@@ -239,7 +238,7 @@ function CategoryGroup({ needLabel, needKey, chains, instNames, town }) {
 }
 
 export function SupplyChainFlow({ chains, instNames = [], tier = 'village', town = null }) {
-  const list = (chains || []).filter((c) => c && c.status !== 'unexploited').map((c) => chainCardOnPage(c, town).chain); // SURFACES-1 item 1: the tab's shown state (colour, group count, order); PDF-2 items 5, 6 (BRIEF-BAR8, 2026-11-17; vetoable by the owner): the chain the tab's card renders (`chainCardUnderSiege` over `chainAsShown`), so its state, its outputs and its houses are the card's
+  const list = orderByName((chains || []).filter((c) => c && c.status !== 'unexploited').map((c) => chainCardOnPage(c, town).chain), (c) => String(chainPrintName(c, town).label || '')); // SURFACES-1 item 1: the tab's shown state (colour, group count, order); PDF-2 items 5, 6 (BRIEF-BAR8, 2026-11-17; vetoable by the owner): the chain the tab's card renders (`chainCardUnderSiege` over `chainAsShown`), so its state, its outputs and its houses are the card's
   if (!list.length) return null;
 
   const isTownPlus = tier === 'town' || tier === 'city' || tier === 'metropolis';
@@ -251,16 +250,9 @@ export function SupplyChainFlow({ chains, instNames = [], tier = 'village', town
       if (!groups[key]) groups[key] = { needKey: key, needLabel: c.needLabel, chains: [] };
       groups[key].chains.push(c);
     });
-    const severity = (g) =>
-      g.chains.filter((c) => c.status === 'impaired' || c.status === 'broken').length * 100 +
-      g.chains.filter((c) => c.status === 'vulnerable').length * 10;
-    const sorted = Object.values(groups).sort(
-      // Determinism: the paid PDF export is same-seed constitutional, so the name
-      // tie-break must NOT use localeCompare (host ICU tables order non-ASCII labels
-      // differently across machines) — codepoint order is the cross-device-stable total
-      // order. [determinism-pdf-locale-collation]
-      (a, b) => severity(b) - severity(a) || compareCodepoint(a.needLabel, b.needLabel),
-    );
+    // As the Economics page: the needs A to Z as printed, the chains A to Z in each (LISTS 167). The helper compares by code
+    // point on a folded name, the same on every device. [determinism-pdf-locale-collation]
+    const sorted = orderByName(Object.values(groups), (g) => printedGroupingOf(g.needLabel || g.needKey));
     return (
       <View>
         <Legend words={wordsInUse(list, town)} />
@@ -332,3 +324,5 @@ function exportedAsPrinted(output, printed) {
   const name = String(output ?? '').trim().toLowerCase();
   return !!name && (printed || []).some((ex) => tradeMarkOf(goodText(ex)).label.trim().toLowerCase() === name);
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
+import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // LISTS W2: a chain's need as printed

@@ -7,6 +7,7 @@ import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import Button from '../primitives/Button.jsx';
 import InkMark from '../primitives/InkMark.jsx';
 import GalleryImage from './GalleryImage.jsx';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 /**
  * GalleryListCard: one listing on the Gallery's list (`/gallery`) and on every hub. SINCE SITE-PAGE GALLERY 12 (the
@@ -149,13 +150,14 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
     { key: 'terrain', label: item.terrain ? (TERRAIN_LABELS[item.terrain] || human(item.terrain)) : null, cased: !TERRAIN_LABELS[item.terrain] },
     { key: 'pop', label: item.population ? populationLabel(item.population) : null, cased: false },
   ].filter(m => m.label);
-  const tags = [
+  const facts = [
     item.governmentType,
     item.magicLevel && `${human(item.magicLevel)} magic`,
     item.stability,
     item.primaryResource,
-    ...(item.tags || []),
-  ].filter(Boolean).slice(0, 5);
+  ].filter(Boolean);
+  // THE CUT FIRST, then the maker's tags that are shown A to Z (LISTS 134): the tags seen stay those the maker wrote first.
+  const tags = [...facts, ...orderByName((item.tags || []).filter(Boolean).slice(0, 5 - facts.length), human)];
   const said = readersSay(item.reactions);
   return (
     <li className="gx-card">

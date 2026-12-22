@@ -119,7 +119,7 @@ export default function AdminDirectMessageDialog({ open, recipientLabel, onCance
             Template
           </label>
           <select id={templateId} aria-label="Notice template" value={template} onChange={(event) => selectTemplate(event.target.value)} style={fieldStyle}>
-            {Object.entries(DIRECT_MESSAGE_TEMPLATES).map(([key, value]) => (
+            {TEMPLATES_DRAWN.map(([key, value]) => (
               <option key={key} value={key}>{value.label}</option>
             ))}
           </select>
@@ -146,3 +146,7 @@ export default function AdminDirectMessageDialog({ open, recipientLabel, onCance
     />
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 176; at the end of the file, so no cited line moves
+
+/** The template the box opens on first, then A to Z by label. */
+const TEMPLATES_DRAWN = [['moderation_notice', DIRECT_MESSAGE_TEMPLATES.moderation_notice], ...orderByName(Object.entries(DIRECT_MESSAGE_TEMPLATES).filter(([key]) => key !== 'moderation_notice'), ([, value]) => value.label)];

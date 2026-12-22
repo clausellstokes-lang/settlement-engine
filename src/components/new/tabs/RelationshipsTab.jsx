@@ -317,7 +317,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
       {/* The neighbour mirror reads the campaign's own ledger, so it is campaign-only and closes
           the page (the block law, X-16 rung 6). */}
       {mirrorLines.length>0&&<SectionFold id="relationships-mirror" head={NEIGHBOUR_MIRROR_HEADING}>
-        {mirrorLines.map(l=><div key={l.counterpartId} className="lk-relationships-mirror">
+        {orderByName(mirrorLines,l=>l.counterpartName).map(l=><div key={l.counterpartId} className="lk-relationships-mirror">
           <p>{l.line}</p>
           {l.basis&&l.basis.length>0&&<Unfolded summary="DM truth"><p className="lk-relationships-detail">Built from {l.basis.join('; ')}.</p></Unfolded>}
         </div>)}

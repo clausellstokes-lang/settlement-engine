@@ -21,6 +21,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { RETENTION_MONTHS } from '../../src/config/entitlementLadder.js';
 
 const read = (p) => readFileSync(resolve(process.cwd(), p), 'utf-8');
 const policy = read('src/components/legal/PrivacyPage.jsx');
@@ -28,38 +29,52 @@ const settings = read('src/components/PrivacySettings.jsx');
 
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];
 
+/** The text as printed: a source line's break is one space. */
+const printed = policy.replace(/\s+/g, ' ');
+
 describe('privacy policy ↔ shipped consent model parity', () => {
   const toggleIds = [...settings.matchAll(/^\s*id="([a-z_]+)"/gm)].map((m) => m[1]);
 
   it('PrivacySettings renders the known toggle roster', () => {
-    expect(toggleIds).toEqual(['essential', 'research', 'market', 'ai_prose']);
+    expect(toggleIds).toEqual(['essential', 'research', 'market']);
   });
 
   it('the policy states the settings COUNT that PrivacySettings actually renders', () => {
     const word = NUMBER_WORDS[toggleIds.length];
-    expect(policy, `policy must say "${word} plain-language settings" — the real toggle count`)
-      .toContain(`${word} plain-language settings`);
+    const line = (w) => `${w[0].toUpperCase()}${w.slice(1)} switches on your `;
+    expect(printed, `policy must say "${line(word)}" — the real toggle count`).toContain(line(word));
     // The stale count must not linger anywhere in the policy.
     for (const stale of NUMBER_WORDS.filter((w) => w !== word)) {
-      expect(policy).not.toContain(`${stale} plain-language settings`);
+      // anchored: the true count's own sentence is asserted present just above
+      expect(printed).not.toContain(line(stale));
     }
+    // Each switch on the screen is named on the page as the screen names it.
+    const titles = [...settings.matchAll(/^\s*id="[a-z_]+" title="([^"]+)"/gm)].map((m) => m[1]);
+    expect(titles).toHaveLength(toggleIds.length);
+    for (const title of titles) expect(printed).toContain(`'“${title}” is `);
   });
 
   it('the market-research licensing tier is disclosed, with its opt-in default', () => {
     // The settings toggle says the data may be shared with the worldbuilding market or licensed to it
     // (NEW WORDS 13, row 987) — the policy must carry the same disclosure.
     expect(settings).toContain('It may be shared with the worldbuilding market or licensed to it, only as totals across many people.');
-    expect(policy).toMatch(/market-research/);
-    expect(policy).toMatch(/shared or\s+licensed/);
-    expect(policy).toMatch(/off by\s+default/);
-    expect(policy).toMatch(/We do not sell your\s+personal data/);
+    expect(printed).toContain('“Market research” is off until you turn it on.');
+    expect(printed).toContain('may then be shared with the worldbuilding market or licensed to it');
+    expect(printed).toContain('“Forge research” is off until you turn it on.');
+    expect(printed).toContain('We do not sell your personal data');
   });
 
   it('the deletion promise matches the shipped anonymise+lock soft-delete (054)', () => {
     const migration = read('supabase/migrations/054_account_deletion_processing.sql');
     expect(migration).toMatch(/anonymise/i);
     expect(migration).toMatch(/never a (hard|row) delete/i);
-    expect(policy).toMatch(/the profile is locked/);
+    expect(printed).toContain('The profile is locked');
+    // The days before it is carried out: the page's figure is the server's own default.
+    const server = read('supabase/functions/account-actions/index.ts');
+    const serverDays = /function graceDays\(\)[\s\S]*?\? raw : (\d+);/.exec(server)?.[1];
+    expect(serverDays, 'the server\'s default was not found').toBeTruthy();
+    expect(policy).toContain(`const DELETION_GRACE_DAYS = ${serverDays};`);
+    expect(printed).toContain('After {DELETION_GRACE_DAYS} days, billing stops');
     // The old overpromise ("contact us … and we will remove it") stays out.
     expect(policy).not.toMatch(/we\s+will remove it/);
   });
@@ -67,14 +82,15 @@ describe('privacy policy ↔ shipped consent model parity', () => {
   it('the three-month lapsed-plan retention window is disclosed and matches 024', () => {
     const migration = read('supabase/migrations/024_billing_retention_and_atomic_mutations.sql');
     expect(migration).toMatch(/interval '3 months'/);
-    expect(policy).toMatch(/three-month retention window/);
+    expect(RETENTION_MONTHS).toBe(3);
+    expect(printed).toContain('The rest are kept for {RETENTION_MONTHS} months');
   });
 
   it('discloses operator-message records without claiming email-open tracking', () => {
-    expect(policy).toMatch(/Operator communications/);
-    expect(policy).toMatch(/consent-history record/);
-    expect(policy).toMatch(/do not place tracking pixels in the notices and announcements we\s+email you/);
-    expect(policy).toMatch(/Message bodies never enter analytics/);
-    expect(policy).toMatch(/Deletion removes your direct\s+notices, message receipts, and consent history/);
+    expect(printed).toContain('holds our service messages');
+    expect(printed).toContain('as your consent history');
+    expect(printed).toContain('We put no tracking pixels in the notices and announcements we email you');
+    expect(printed).toContain('what a message says never enters analytics');
+    expect(printed).toContain('The notices sent to you alone, your message receipts, your consent history and the usage events tied to your account go too.');
   });
 });

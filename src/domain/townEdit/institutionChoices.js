@@ -11,7 +11,8 @@
  */
 import { getFullCatalogWithTierMeta } from '../../data/institutionLookups.js';
 import { institutionFacts } from '../compendium/institutionFacts.js';
-import { institutionDisplayName, foldNameMarks } from '../display/institutionDisplayName.js';
+import { institutionDisplayName } from '../display/institutionDisplayName.js';
+import { foldNameMarks } from '../display/nameMarks.js';
 import { institutionSizes } from './institutionSizes.js';
 import { institutionFit } from './institutionFit.js';
 import { institutionAbsorbs } from './institutionAbsorbs.js';
@@ -50,9 +51,9 @@ function compendiumEntries() {
  */
 function searchHolds(entry, typed) {
   const q = foldNameMarks(typed);
-  return String(entry.name || '').toLowerCase().includes(q)
-    || institutionDisplayName(entry).toLowerCase().includes(q)
-    || String(entry.desc || '').toLowerCase().includes(q)
+  return foldNameMarks(String(entry.name || '').toLowerCase()).includes(q)
+    || foldNameMarks(institutionDisplayName(entry).toLowerCase()).includes(q)
+    || foldNameMarks(String(entry.desc || '').toLowerCase()).includes(q)
     || String(entry.category || '').toLowerCase().includes(q)
     || (Array.isArray(entry.tags) ? entry.tags : []).some((t) => String(t || '').toLowerCase().includes(q));
 }

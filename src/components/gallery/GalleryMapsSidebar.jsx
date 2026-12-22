@@ -50,7 +50,7 @@ function TagChips({ options, value = [], onToggle }) {
   const selected = new Set(value);
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.xs }}>
-      {options.map(tag => {
+      {orderByName(options, human).map(tag => {
         const isOn = selected.has(tag);
         return (
           <Button
@@ -101,7 +101,7 @@ function MapFilterBody({ filters, tagVocabulary = [], onToggleArray, onToggleBoo
   return (
     <>
       <SidebarSection title="Backdrop" count={filters.backdrop?.length || 0}>
-        <PairChips options={BACKDROP_OPTIONS} value={filters.backdrop} onToggle={option => onToggleArray('backdrop', option)} />
+        <PairChips options={orderByName(BACKDROP_OPTIONS, ([, label]) => label)} value={filters.backdrop} onToggle={option => onToggleArray('backdrop', option)} />
       </SidebarSection>
 
       <SidebarSection title="Contents">
@@ -159,3 +159,4 @@ export default function GalleryMapsSidebar({ filters, tagVocabulary = [], onTogg
     </GalleryFilterShell>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 196; at the end of the file, so no cited line moves

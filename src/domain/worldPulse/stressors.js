@@ -296,7 +296,6 @@ function wanderDepartureOutcome(stressor, vacatedSaveId, tick) {
     headline: `${stressor.label} drifts on`,
     summary: `${stressor.label} has moved to other ground; what it starved here recovers slowly.`,
     reasons: [
-      'A wandering stressor vacated this settlement.',
       `Residual effects remain: ${stressor.residualEffects.slice(0, 3).join(', ').replace(/_/g, ' ')}.`,
     ],
     condition: {

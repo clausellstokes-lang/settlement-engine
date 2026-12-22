@@ -91,7 +91,7 @@ describe('RealmDashboard — live summary (premium)', () => {
     expect(screen.getByText('2W / 1L').getAttribute('title')).toContain('not time at war or the dead');
     // STYLE-2 SW-12 (ledger D·83, D·84): the conflict delta says "advance", and the sphere's
     // definition names no "topology"; the stat keeps its label.
-    expect(document.querySelector('[title^="A settlement that holds three or more others as tributaries, subjects, or puppets forms a sphere: an empire in all but name."]')).toBeTruthy();
+    expect(document.querySelector('[title="A settlement that holds three or more others as tributaries, subjects or puppets forms a sphere: an empire in all but name."]')).toBeTruthy();
     expect(document.querySelector('[title*="topology"]')).toBeNull();
     // The war-weariest power surfaces from warExhaustionStandings. This render
     // passes no nameById, so the name lookup misses — and the fallback must be
@@ -102,6 +102,17 @@ describe('RealmDashboard — live summary (premium)', () => {
     // No locked teaser / no pricing moment for premium.
     expect(screen.queryByTestId('realm-dashboard-locked')).toBeNull();
     expect(triggerSpy).not.toHaveBeenCalled();
+  });
+});
+
+describe('RealmDashboard — the dominant faith bears the god\'s own name', () => {
+  test('a god made by the DM is named by the settlement that keeps it, never by its key', () => {
+    const ref = 'deity:lu_a:9f3c_77b1';
+    const before = storeState.savedSettlements;
+    storeState.savedSettlements = [{ id: 's1', settlement: { config: { primaryDeitySnapshot: { name: 'Orrin of the Deep', _deityRef: ref } } } }];
+    render(<RealmDashboard campaign={{ ...simulatedCampaign, worldState: { ...simulatedCampaign.worldState, pantheon: { [ref]: { tier: 'major', seats: 2 } } } }} canManageCampaigns tier="premium" />);
+    expect(screen.getByText('Orrin of the Deep')).toBeTruthy();
+    storeState.savedSettlements = before;
   });
 });
 

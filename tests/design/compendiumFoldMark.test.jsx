@@ -70,7 +70,7 @@ describe('(1) the page\'s sheet draws the kit\'s pair at the right end of a row\
 
 describe('(2) a roll mounted: each row\'s head meets the rule that draws its mark', () => {
   afterEach(() => cleanup());
-  it('a folded row, an open row, and a row with no fact', () => {
+  it('a folded row and an open row; a row with no fact prints its text beside its name, with nothing to press (second pass, row 1296)', () => {
     const { container } = render(
       <div className="sg">
         <RollGroup id="class-x" heading="X" head="Size">
@@ -81,7 +81,9 @@ describe('(2) a roll mounted: each row\'s head meets the rule that draws its mar
       </div>,
     );
     const folds = [...container.querySelectorAll('details.cx-fold')];
-    expect(folds).toHaveLength(3);
+    expect(folds).toHaveLength(2);
+    expect(container.querySelector('#c').matches('.cx-pair')).toBe(true);
+    expect(container.querySelector('#c > .cx-body')?.textContent).toBe('c');
     const openSel = OPEN.replace('::after', '');
     for (const d of folds) {
       const s = d.querySelector(':scope > summary');
@@ -89,8 +91,8 @@ describe('(2) a roll mounted: each row\'s head meets the rule that draws its mar
       expect(d.firstElementChild).toBe(s);
       expect(s.matches(openSel)).toBe(d.open);
     }
-    expect(folds.map((d) => d.open)).toEqual([false, true, false]);
-    expect(folds[0].querySelector('summary .cx-row .cx-fact')?.textContent).toBe('Size Village');
+    expect(folds.map((d) => d.open)).toEqual([false, true]);
+    expect(folds[0].querySelector('summary .cx-row .cx-fact')?.textContent).toBe('. Size: Village');
     expect(container.querySelector('li.cx-rollhead').matches(HEAD)).toBe(true);
   });
 });

@@ -54,7 +54,7 @@ describe('compendium monster threat — bound to the producer, no phantom rungs'
     // frontier, plagued)."; new: "Chosen in Create under Regional Threat, or rolled when a settlement is forged."). The binding the
     // keys carried is held tighter instead: each display name the tab prints is, letter for letter,
     // the label Create's control gives its arm.
-    expect(text.includes('Chosen in Forge under Regional threat, or rolled when a settlement is forged.')).toBe(true);
+    expect(text.includes('How dangerous the country around a settlement is. More danger makes walls, a militia and a siege more likely.')).toBe(true);
     expect(cfg0.includes('<ChoiceGroup label="Regional threat" options={THREAT_CHOICES}'), 'the note names the control as Forge prints it').toBe(true);
     const cfg = readFileSync(join(ROOT, 'src/components/ConfigurationPanel.jsx'), 'utf8');
     CANONICAL_ARMS.forEach((arm, i) => {

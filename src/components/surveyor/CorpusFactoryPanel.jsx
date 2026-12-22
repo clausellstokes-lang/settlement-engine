@@ -122,8 +122,7 @@ export default function CorpusFactoryPanel({ initialPrompt = '' }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, fontFamily: sans, color: BODY }}>
       <p style={{ margin: 0, fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.45 }}>
-        Draft corpus prose with the Surveyor or by hand, stage it with provenance, then approve. Approved
-        candidates fold into canon only when you commit the leaf and regenerate. Your taste stays the gate.
+        Draft lines with the Surveyor or write your own, then approve the ones you want.
       </p>
 
       <div style={{ display: 'flex', gap: SP.xs, flexWrap: 'wrap' }}>
@@ -163,7 +162,7 @@ export default function CorpusFactoryPanel({ initialPrompt = '' }) {
       {list.length > 0 && (
         <div style={{ borderTop: `1px solid ${BORDER}`, paddingTop: SP.sm, display: 'flex', flexDirection: 'column', gap: SP.xs }}>
           <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-            Staging catalogue · {approvedCount}/{list.length} approved
+            Drafts · {approvedCount}/{list.length} approved
           </span>
           {list.map((c) => (
             <div key={c.id} data-testid="corpus-candidate"
@@ -177,15 +176,12 @@ export default function CorpusFactoryPanel({ initialPrompt = '' }) {
                 <IconButton glyph="−" label="Remove" size="sm" onClick={() => removeCorpusCandidate(c.id)} />
               </div>
               <p style={{ margin: 0, fontSize: FS.sm, color: BODY, lineHeight: 1.4 }}>{c.text}</p>
-              <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>
-                {c.provenance?.source} · {c.provenance?.model} · {c.provenance?.promptFamily}
-              </span>
             </div>
           ))}
 
           {/* The build-time fold: copy the canon leaf, commit it, regenerate. */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
-            <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>Fold {approvedCount} approved into canon (commit + `npm run gen:compendium-data`)</span>
+            <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>Approved lines: {approvedCount}</span>
             <Button variant="ai" size="sm" disabled={approvedCount === 0} onClick={copyLeaf}>
               {copied ? 'Copied' : 'Copy the canon leaf'}
             </Button>

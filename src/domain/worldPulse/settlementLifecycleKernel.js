@@ -419,8 +419,8 @@ export function drawSteadingName(culture, draw) {
 export function mintSteading({ parent, parentId, sats, tick, draw, nameOverride = null, resourceKey = null, provenance, digest = null, siteDraw = null, siteOverride = null }) {
   const parentTier = String(parent?.tier || 'village');
   const cap = num(/** @type {Record<string, unknown>} */ (T.SATELLITE_CAPS)[parentTier], 0);
-  if (!cap) return { refusal: 'only town-or-higher parents seed steadings' };
-  if (sats.length >= cap) return { refusal: `the ${parentTier} cap (${cap}) is reached` };
+  if (!cap) return { refusal: 'Only a town, a city or a metropolis can found a steading.' };
+  if (sats.length >= cap) return { refusal: `This ${parentTier} already has ${cap} steading${cap === 1 ? '' : 's'}, the most it can have.` };
   // Draw order is FIXED: name prefix, name suffix, founders spread.
   const name = String(nameOverride || '').trim() || drawSteadingName(parent?.culture, { random: draw });
   const founders = T.FOUNDERS_MIN + Math.floor(draw() * T.FOUNDERS_SPREAD);
@@ -429,7 +429,7 @@ export function mintSteading({ parent, parentId, sats, tick, draw, nameOverride 
   const parentMin = num(/** @type {{ min?: number }} */ ((/** @type {Record<string, unknown>} */ (POPULATION_RANGES))[parentTier] || {}).min, 0);
   const parentPop = Math.max(0, Math.round(num(parent?.population, 0)));
   const debit = Math.min(founders, Math.max(0, parentPop - parentMin));
-  if (debit < T.FOUNDERS_MIN) return { refusal: 'the parent has no population headroom above its tier floor' };
+  if (debit < T.FOUNDERS_MIN) return { refusal: 'Too few people live there to send any away.' };
   const usedOrbits = new Set(sats.map((r) => num(r.orbit, 0)));
   let orbit = 0;
   while (usedOrbits.has(orbit)) orbit += 1;
@@ -998,7 +998,6 @@ export function advanceSettlementLifecycle({ snapshot, worldState: hostWorldStat
             headline: pickLine(LIFECYCLE_NEWS.charter_pending.headline, `${parentId}:${next.id}:${tick}:h`, { name: next.name }),
             summary: pickLine(LIFECYCLE_NEWS.charter_pending.summary, `${parentId}:${next.id}:${tick}:s`, { name: next.name }),
             significance: 'notable', severity: 0.35,
-            reasons: ['Graduation to a chartered settlement is owner-ruled to fire at village scale (V2 executes pending charters).'],
           }));
         }
       } else if (!next.charterPending && backing01 < T.STARVE_BACKING_FLOOR) {
@@ -1099,7 +1098,6 @@ export function advanceSettlementLifecycle({ snapshot, worldState: hostWorldStat
             headline: pickLine(LIFECYCLE_NEWS.coalesced.headline, `${parentId}:${a.name}:${b.name}:${tick}:h`, { a: a.name, b: b.name }),
             summary: pickLine(LIFECYCLE_NEWS.coalesced.summary, `${parentId}:${a.name}:${b.name}:${tick}:s`, { a: a.name, b: b.name, pop: folded.population }),
             severity: 0.3, significance: 'notable',
-            reasons: ['A second, distinct hamlet-birth path: coalescence of a frontier, not promotion of a steading.'],
           }));
         }
       }

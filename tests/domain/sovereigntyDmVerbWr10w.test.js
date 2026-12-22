@@ -195,11 +195,11 @@ describe('WW-D — the manifest row', () => {
     expect(heraldSectionOfRecord({ impactKind: 'realm_verb_transfer_sovereignty' })).toBe('trade');
   });
 
-  it('the predicate TEACHES when dark, and when the campaign holds nothing conveyable', () => {
+  it('the predicate refuses in plain words when dark, and when the campaign holds nothing conveyable', () => {
     const dark = realmVerbFor('TRANSFER_SOVEREIGNTY').predicate({ simulationRules: {} }, CTX);
     expect(dark.available).toBe(false);
-    expect(dark.reasons.join(' ')).toMatch(/sovereignty market is not active/i);
-    expect(dark.unlocks.join(' ')).toMatch(/envoy layer/i);
+    expect(dark.reasons).toEqual(['Under development.']);
+    expect(dark.unlocks).toEqual([]);
 
     const emptyLedgers = realmVerbFor('TRANSFER_SOVEREIGNTY')
       .predicate({ simulationRules: { ...LIT } }, CTX);

@@ -122,7 +122,12 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   'Traveling hedge wizard':     'Travelling hedge wizard',
   'Traveling performers':       'Travelling performers',
   'Dream parlors (high magic)': 'Dream parlours (high magic)',
-  'International trade center': 'International trade centre',
+  'International trade center': 'Foreign merchants\' exchange', // second pass, row 1305, with the five under it
+  'Cemetery network':           'Outer cemeteries',
+  'Hospital network':           'City hospitals',
+  'Aqueduct or water system':   'Aqueduct and cisterns',
+  'Advanced water infrastructure': 'Great aqueducts',
+  'Barge and river transport company': 'Bargemen\'s company',
   'Undead labor':               'Undead labour',
   // SPELLING 3 (D), the chair's ruling on the count (01:49 UTC on 2026-12-20): four SERVICES' names, printed British through
   // the seam their rows already print through; no house bears any of the four names, the service tables keep their keys
@@ -144,6 +149,33 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   'Seasonal specialties':       'Seasonal specialities',
   'Organised games':            'Organized games',
   'Price stabilisation':        'Price stabilization',
+  // Second pass, row 1315: twenty-six services in the words of the place and not of an office
+  'Instant messaging':           'Messages in an instant',
+  'Secure communications':       'Warded messages',
+  'Rapid response':              'Swift muster',
+  'Information hub':             'News and rumour',
+  'Information network':         'News between monasteries',
+  'Educational network':         'Monastic schools',
+  'Merchant networking':         'Introductions between merchants',
+  'Investment brokering':        'Finding investors',
+  'Political lobbying':          'A voice in government',
+  'Technical consulting':        'Advice on metalwork',
+  'Weather and wind consulting': 'Advice on wind and weather',
+  'Hazardous material disposal': 'Disposal of alchemical waste',
+  'Wastewater removal':          'Drains and sewers',
+  'Fire suppression':            'Water against fires',
+  'Recruitment screening':       'Scouting for fighters',
+  'High-end retail':             'Luxury shops',
+  'Emergency dispatch':          'Express riders',
+  'Emergency extraction':        'Escape by magic',
+  'Urban grove access':          'Entry to the hidden grove',
+  'Aerial deterrence':           'Fear of the dragon',
+  'Theft coordination':          'Planned thefts',
+  'Customs bypass':              'Slipping past customs',
+  'Long-term incarceration':     'Long sentences',
+  'Full gambling services':      'Gambling of every kind',
+  'Full accommodation':          'Rooms at every price',
+  'Full spell services':         'Spells of every kind',
 });
 
 /**
@@ -194,8 +226,22 @@ export function nameMarkPrinted(label) {
   return Object.hasOwn(LABELS_WITH_A_MARK, label.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase()) ? label.replace(/'/g, '\u2019') : label;
 }
 
-/** Either mark read as one, for a search. @param {string} text @returns {string} */
-export const foldNameMarks = (text) => text.replace(/\u2019/g, "'");
+/**
+ * The names a house or a service was printed under before its label changed (second pass, row 1305): a reader who learnt the old one
+ * still finds the house by it. By the stored name; a house not named here has none.
+ * @type {Readonly<Record<string, ReadonlyArray<string>>>}
+ */
+const EARLIER_PRINTED_NAMES = Object.freeze({
+  'International trade center': Object.freeze(['International trade centre']),
+  'Cemetery network': Object.freeze(['Cemetery network']),
+  'Hospital network': Object.freeze(['Hospital network']),
+  'Aqueduct or water system': Object.freeze(['Aqueduct or water system']),
+  'Advanced water infrastructure': Object.freeze(['Advanced water infrastructure']),
+  'Barge and river transport company': Object.freeze(['Barge and river transport company']),
+});
+const NO_NAMES = Object.freeze(/** @type {string[]} */ ([]));
+/** @param {string} storedName @returns {ReadonlyArray<string>} */
+export const earlierPrintedNames = (storedName) => (Object.hasOwn(EARLIER_PRINTED_NAMES, storedName) ? EARLIER_PRINTED_NAMES[storedName] : NO_NAMES);
 
 /** Case-insensitive index, mirroring `identityForInstitution`'s tolerance. */
 const DISPLAY_BY_LOWER = new Map(

@@ -62,7 +62,9 @@ const pdfRows = (town) => {
   const vm = buildViewModel({ settlement: town });
   const rows = find(DefenseSecurity({ settlement: town, narrativeMode: false, vm, stateProse: null }),
     (n) => typeof n.key === 'string' && n.key.startsWith('rd-'));
-  return Object.fromEntries(rows.map((v) => { const t = leaves(v); return [t[0], t.join(' ')]; }));
+  // LISTS W3: a row prints its threat's printed word; the rows stay keyed by the label, as the tab's are here
+  const labelOf = new Map(LABELS.map((l) => [threatLabelPrinted(l), l]));
+  return Object.fromEntries(rows.map((v) => { const t = leaves(v); return [labelOf.get(t[0]) ?? t[0], t.join(' ')]; }));
 };
 /** The Defense tab's rows, label → the row's text. @param {any} town */
 const tabRows = (town) => {

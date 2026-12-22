@@ -374,7 +374,9 @@ export function evaluateDeityStanceLane({ pairs, deityOf, pietyMultOf, nameFor, 
       const pMult = pietyMultOf(source);
       const severity = clamp01(T.BETRAYAL_SEVERITY * Math.min(T.PIETY_CAP, pMult));
       const reasons = [
-        `${nameFor(source)} worships ${sourceDeity?.name || 'a creed'}, a creed that does not keep faith with the followers of ${targetDeity?.name || 'its partner'}.`,
+        sourceDeity?.name && sourceDeity.name === targetDeity?.name
+          ? `${nameFor(source)} follows ${sourceDeity.name}, whose faithful break their word even to one another.`
+          : `${nameFor(source)} follows ${sourceDeity?.name || 'a creed'}, whose faithful keep no promise to the followers of ${targetDeity?.name || 'its partner'}.`,
       ];
       if (pMult > 1) reasons.push(`${nameFor(source)} is a devout town, and its faithful pushed for the break.`);
       const amplifiers = pMult !== 1 ? { localMult: pMult, realmMult: 1 } : null;

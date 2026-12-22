@@ -35,6 +35,7 @@
  */
 import { deepClone } from '../clone.js';
 import { applyEvent as domainApplyEvent } from './applyEvent.js';
+import { actionLabel } from './actionLabel.js';
 import { layerAuthoredDeltas } from './eventPipeline.js';
 import { mapEventToPartyImpact } from './partyEventLinkage.js';
 import { deriveSystemState } from '../state/deriveSystemState.js';
@@ -257,13 +258,13 @@ export function queueRefusalNews(r, name, tick, now) {
   return {
     id: `wizard_news.${tick}.queue_refused.${r.queueId}`,
     tick, scope: 'settlement', significance: 'notable', score: 55,
-    headline: `${name}'s queued order was refused at the tick`,
-    summary: `The queued ${String(r.eventType || 'order').replace(/_/g, ' ').toLowerCase()} no longer holds against the world as it now stands (${r.code}${r.detail ? `: ${r.detail}` : ''}). Edit or cancel it from the docket.`,
+    headline: `A decree for ${name} was refused`,
+    summary: `“${actionLabel(r.eventType)}” no longer fits the settlement as it stands. Edit it on the settlement’s page, or cancel it under Forecast.`,
     kind: 'refused', impactKind: 'queue_refused', channelType: null, severity: 0.3,
     settlementIds: [r.saveId], impactIds: [], channelIds: [],
     sourceEventId: `queue_refused.${r.queueId}`,
     tags: ['world_pulse', 'docket', 'refused'],
-    reasons: [`Refused with code ${r.code}.`],
+    reasons: [],
     createdAt: now,
   };
 }

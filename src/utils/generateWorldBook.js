@@ -356,7 +356,7 @@ function buildChronicle(d, book, pageN) {
 }
 
 function buildDossiers(d, book, pageN) {
-  for (const dos of book.dossiers) {
+  for (const dos of orderByName(book.dossiers, (x) => x.name)) { // A to Z (LISTS 175)
     let sp = chapterHeading(d, `Dossier - ${dos.name}`, pageN); let y = sp.y; pageN = sp.pageN;
     d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(9); st(d, BROWN);
     d.text(s(`${dos.tier || 'settlement'} - ${formatCount(dos.population)} souls${dos.culture ? ` - ${dos.culture}` : ''}`), ML, y + 3); y += 8;
@@ -368,7 +368,7 @@ function buildDossiers(d, book, pageN) {
     if (dos.institutions.length) {
       d.setFont(BOOK_FAMILY, 'bold'); d.setFontSize(8); st(d, GOLD); d.text('INSTITUTIONS', ML, y + 3); y += 5;
       d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(8); st(d, BROWN);
-      for (const line of clampLines(wrap(d, dos.institutions.join(', '), CW - 6, 8), 4)) { d.text(line, ML, y + 3); y += 4; }
+      for (const line of clampLines(wrap(d, orderByName(dos.institutions, (n) => n).join(', '), CW - 6, 8), 4)) { d.text(line, ML, y + 3); y += 4; }
       y += 3;
     }
     if (dos.npcs.length) {
@@ -437,7 +437,7 @@ function buildMapChapter(d, book, pageN) {
 function buildReceiptsAppendix(d, book, pageN) {
   if (!book.receipts.length) return pageN;
   let sp = chapterHeading(d, 'Receipts - the forces between places', pageN); let y = sp.y; pageN = sp.pageN;
-  for (const r of book.receipts) {
+  for (const r of orderByName(book.receipts, (x) => x.name)) {
     const sp2 = ensureSpace(d, y, 8, book.title, pageN); y = sp2.y; pageN = sp2.pageN;
     d.setFont(BOOK_FAMILY, 'bold'); d.setFontSize(9); st(d, INK); d.text(s(r.name), ML, y + 3); y += 5;
     d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(8); st(d, BROWN);
@@ -560,3 +560,4 @@ export async function generateWorldBook(campaign, allSaves = [], opts = {}) {
 import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { searchLetters } from '../lib/searchLetters.js'; // a file's name stands in plain letters (R92)
 import { personShownOf } from '../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
+import { orderByName } from '../design/organic/lookOrder.js'; // LISTS 175, 218; at the end of the file, so no cited line moves

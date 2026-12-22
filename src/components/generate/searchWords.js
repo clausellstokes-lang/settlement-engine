@@ -8,7 +8,7 @@
  */
 import { searchLetters } from '../../lib/searchLetters.js';
 
-import { foldNameMarks } from '../../domain/display/institutionDisplayName.js'; // a curled mark and a straight one are one (row 336)
+import { foldNameMarks } from '../../domain/display/nameMarks.js'; // a curled mark and a straight one are one (row 336)
 
 // The words of a text, lowercased; none for a text of spaces.
 export function wordsOf(text) {
