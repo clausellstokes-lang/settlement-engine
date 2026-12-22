@@ -152,7 +152,7 @@ function Editing({ settlement }) {
     </EditKitContext.Provider>
   );
 }
-const DELTA = { directEffects: [{ label: 'Food', before: 'adequate', after: 'strained' }], preservedCanon: [{ type: 'npc', label: 'Mara' }] };
+const DELTA = { rippleEffects: [{ variable: 'food_security', bandBefore: 'adequate', bandAfter: 'strained' }], newEntities: [{ type: 'npc', id: 'n1', label: 'Mara' }] };
 const FINDINGS = { ok: false, summary: 'x', violations: [{ kind: 'invented_entity', field: 'f', key: 'k', label: 'A stranger', detail: 'Not in the town.' }, { kind: 'removed_entity', field: 'f', key: 'j', label: 'A lost one', detail: 'Gone.' }] };
 
 describe('every page a settlement\'s page opens', () => {

@@ -1,7 +1,8 @@
-import { FS, swatch } from '../theme.js';
+import { swatch } from '../theme.js';
 import ProseParagraph from '../ProseParagraph.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';;
+
+/** ROW 479: the passage in the page's own face at the size of its text; the label at the size of the page's labels. */
+const PASSAGE = Object.freeze({ fontSize: 'var(--oc-type-body)', color: swatch['#2D1F0E'], lineHeight: 1.55, fontFamily: "'Lora', 'Crimson Text', Georgia, serif" });
 
 // ── Banner above tab content ──────────────────────────────────────────────
 // Thesis (identity-level prose) / per-tab note (lens) banner. Extracted
@@ -16,9 +17,6 @@ export default function DossierNarrativeBanner({
   selectedTab,
   aiRegenerating,
 }) {
-          // THE PHONE PROSE FLOOR — the thesis and the per-tab note ARE the prose
-          // this banner exists to carry. Its eyebrow keeps its own step.
-          const mobile = useIsMobile();
           // Owner views read the narrative overlay (aiSettlement); a public gallery
           // dossier embeds the narrative INTO the published settlement, so read the
           // thesis / per-tab note from the rendered settlement there. Either way
@@ -44,29 +42,24 @@ export default function DossierNarrativeBanner({
                 opacity: aiRegenerating ? 0.55 : 1,
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-                <span style={{ fontSize: FS.md, flexShrink: 0, marginTop: 2, color: swatch['#5A6E82'] }}>{'\u2726'}</span>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  {/* One label vocabulary across every narrative-layer shell (the
-                      action strip, this banner, the per-tab note): "Narrated",
-                      the bar's own word, in one violet treatment. */}
-                  <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, color: swatch['#5A6E82'], textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}>
-                    Narrated
-                  </div>
-                  {/* THE KIT'S QUOTATION (organicDevices.css `.lk-quote`: indented italic, no rule at its left) */}
-                  <blockquote className="lk-quote">
-                  {showThesis
-                    ? nsrc.thesis.split(/\n\n+/).map((para, i, arr) => (
-                        <p key={i} style={{ margin: 0, marginBottom: i < arr.length - 1 ? 10 : 0, fontSize: proseFontSize(FS.md, mobile), color: swatch['#2D1F0E'], lineHeight: 1.65, fontFamily: 'Georgia, serif' }}>
-                          <ProseParagraph text={para.trim()} />
-                        </p>
-                      ))
-                    : <p style={{ margin: 0, fontSize: proseFontSize(FS.md, mobile), color: swatch['#2D1F0E'], lineHeight: 1.65, fontFamily: 'Georgia, serif' }}>
-                        <ProseParagraph text={note} />
-                      </p>}
-                  </blockquote>
-                </div>
+              {/* One label vocabulary across every narrative-layer shell (the
+                  action strip, this banner, the per-tab note): "Narrated",
+                  the bar's own word, in one violet treatment. */}
+              <div style={{ fontSize: 'var(--oc-type-uiS)', fontWeight: 800, color: swatch['#5A6E82'], textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}>
+                Narrated
               </div>
+              {/* THE KIT'S QUOTATION (organicDevices.css `.lk-quote`: indented italic, no rule at its left) */}
+              <blockquote className="lk-quote">
+              {showThesis
+                ? nsrc.thesis.split(/\n\n+/).map((para, i, arr) => (
+                    <p key={i} style={{ margin: 0, marginBottom: i < arr.length - 1 ? 10 : 0, ...PASSAGE }}>
+                      <ProseParagraph text={para.trim()} />
+                    </p>
+                  ))
+                : <p style={{ margin: 0, ...PASSAGE }}>
+                    <ProseParagraph text={note} />
+                  </p>}
+              </blockquote>
             </div>
           );
 }
