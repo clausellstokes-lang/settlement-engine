@@ -183,7 +183,7 @@ export function ConflictCard({conflict:c}) {
   // so the head carries the one new fact (the issue) and `desc` is not rendered. A record
   // with no issue (another writer, or a legacy save) still shows its description. The
   // conflict's plot hooks live on the Plot Hooks page (X-2).
-  const intStyle={high:{color:'#8b1a1a',label:'High tension'},moderate:{color:'#a0762a',label:'Moderate tension'},low:{color:'#1a5a28',label:'Low tension'}};
+  const intStyle={high:{color:'#8b1a1a',label:'High tension'},moderate:{color:'#a0762a',label:'Moderate tension'},low:{color:'#1c1409',label:'Low tension'}};
   const d=intStyle[c.intensity]||intStyle.moderate;
   return (
     <div style={{background:swatch['#FAF8F4'],border:'1px solid #e8c0c0',borderLeft:'3px solid #8b1a1a',padding:'12px 14px',marginBottom:10}}>

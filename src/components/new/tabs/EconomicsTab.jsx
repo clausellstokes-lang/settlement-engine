@@ -422,7 +422,7 @@ import { swatch } from '../../theme.js';
 export const FLOW_STATUS = {
   impaired:            {label:'Supply disrupted',           color:'#8b1a1a', bg:'#fdf4f4', border:'#e8c0c0'},
   vulnerable:          {color:'#8a4010', bg:'#fdf8f0', border:'#e0c090'}, // W2 (the owner's word, 2026-12-12): its chip's word is the line's cause (supplyLineWord.js)
-  running:             {label:'✓ Running',           color:'#1a5a28', bg:'#f0faf4', border:'#a8d8b0'},
+  running:             {label:'✓ Running',           color:'#1c1409', bg:'#faf8f4', border:'#e0d0b0'},
   entrepot:            {label:'Transit',            color:'#a0762a', bg:'#faf6ec', border:'#d8c090'},
   magically_sustained: {label:'✦ Magically sustained', color: swatch.info, bg: swatch.infoBg, border:'#a0b0d8'}, // info-blue, matches the magic tag + SupplyChainsPanel chip (ported master fix)
   operational:         {label:'○ Running',            color:'#6b5340', bg:'#faf8f4', border:'#e0d0b0'},

@@ -35,7 +35,7 @@ const MUTED  = swatch['#9C8068'];
 const CARD   = swatch['#FFFBF5'];
 
 const REASON_META = {
-  initial:     { label: 'Initial',     color: '#1a5a28', Icon: Sparkles },
+  initial:     { label: 'Initial',     color: INK, Icon: Sparkles },
   regenerate:  { label: 'Regenerate',  color: '#2a3a7a', Icon: RotateCcw },
   progression: { label: 'Progression', color: '#6a2a9a', Icon: Zap },
   revert:      { label: 'Revert',      color: '#8a5010', Icon: History },

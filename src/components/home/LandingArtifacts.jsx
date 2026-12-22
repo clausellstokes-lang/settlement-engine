@@ -237,7 +237,7 @@ export function MiniDossierCard({ onNavigate }) {
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: SP.sm, marginBottom: 3 }}>
                 <span style={{
                   fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase',
-                  color: hook.tone === 'success' ? GREEN : AMBER_DEEP,
+                  color: hook.tone === 'success' ? INK : AMBER_DEEP,
                 }}>{hook.kind}</span>
               </div>
               <span style={{ fontFamily: serif_, fontSize: FS['14'], lineHeight: 1.5, color: BODY }}>

@@ -16,6 +16,7 @@ chair's message: accents, ground, then the pushed tips of MERGE 1 and MERGE 2 as
 - MERGE 2's second half ec8de34fd7 (new-words-6, new-words-5): 486fa71d14
 - MERGE 2's second half, closed, ddb05e937c (raw-commodities, new-words-15, rumours-edit): 742ff84a73
 - MERGE 2's 199da6fe4f (new-words-3, 4): 155898e836
+- MERGE 2's e756481de1 (new-words-16, ink): the merge after 71802ae5ac
 
 ## CHOICES
 - `TownPersonPage.jsx`: the names lane's die (one name at a time) in the ground's page; the ground's mark for Undo stands before the name is written.
@@ -52,6 +53,13 @@ chair's message: accents, ground, then the pushed tips of MERGE 1 and MERGE 2 as
 - The Gallery's Maps and Campaigns: new-words-3's one list, its filters, tags, reasons and settlements A to Z (LISTS 127 to 138, 196, 198).
 - The caption over the threats says "Disasters and famine", the word the row prints on both faces (LISTS 2, W3).
 - Re-aimed to the merged print: galleryListTruths, sharedTabsTruths (A to Z), makerSharingSecondPass (the import's part), shareSettingsWords ("Town").
+
+- `NotesTab.jsx`: new-words-16's kept words (`notesDraft.js`) with Undo's last change; "Undo" of unsaved words drops them there, "Redo" puts them back.
+- The export part: the four kinds on a canon settlement alone (new-words-16), the suggested one first, then A to Z; "Text", "Narrated", "Simulated".
+- `PartMarks.jsx`: ". Edited by you." at the end of the ground's names; `historyView`, `defenseDisplay`, `SupplyChainFlow`: INK 1's ink, the later words.
+- `editKitPage.css`: the ground's upright lines (all of one height, as row 1221 asks). `deityAuthoring.js`: rows 1238 and 1408, the plan's line by row 1237.
+- The account pages: the ground's form, no green word in it. `noGreenWords`: two rows of LEAVE left with their words (SettlementCard, SupplyChainsManager).
+- `InstitutionCard.jsx` stays away (LINKS 2). `versionsTab`, `lookPanelsExportSheet`, `lookPanelsEditStack`: four pins re-aimed to the merged print.
 
 ## SEEN
 - `src/domain/seat/readerFace.js` and its twin in SQL read the next word of a longer name by a plain capital (A to Z); a marked capital is not read as one.

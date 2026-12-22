@@ -19,7 +19,7 @@
 import { useMemo, useState, useCallback } from 'react';
 import { useStore } from '../../store/index.js';
 import { getSurveyorAiCost } from '../../config/pricing.js';
-import { INK, BODY, MUTED, BORDER, CARD_ALT, GOLD, GREEN, SLATE, sans, SP, FS } from '../theme.js';
+import { INK, BODY, MUTED, BORDER, CARD_ALT, GOLD, SLATE, sans, SP, FS } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import Badge from '../primitives/Badge.jsx';
@@ -262,7 +262,7 @@ export default function AutonomyPanel({ initialPrompt = '' }) {
             {persisted ? `“${persisted.text}”` : 'None set.'}
           </span>
           <Button variant="ghost" size="sm" onClick={() => { setSavedNote(''); setDraftText(persisted?.text || ''); }}>Edit</Button>
-          {savedNote && <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: GREEN, fontFamily: sans }}>{savedNote}</span>}
+          {savedNote && <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans }}>{savedNote}</span>}
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
@@ -364,7 +364,7 @@ export default function AutonomyPanel({ initialPrompt = '' }) {
             <>
               <p style={{ margin: 0, fontSize: proseFontSize(FS.xs, mobile), color: BODY, fontFamily: sans, lineHeight: 1.5 }}>
                 {receipt.fired
-                  ? <><span style={{ color: GREEN }}>◆ Condition fired</span> at week {receipt.stopTick} after {receipt.weeksAdvanced} week{receipt.weeksAdvanced === 1 ? '' : 's'}.</>
+                  ? <><span>◆ Condition fired</span> at week {receipt.stopTick} after {receipt.weeksAdvanced} week{receipt.weeksAdvanced === 1 ? '' : 's'}.</>
                   : receipt.capped
                     ? <>◇ The cap stopped it: {receipt.weeksAdvanced} weeks advanced; the condition never fired.</>
                     : <>◇ Time stopped after {receipt.weeksAdvanced} week{receipt.weeksAdvanced === 1 ? '' : 's'}. Try again.</>}

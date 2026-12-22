@@ -1,4 +1,4 @@
-import { BODY, MUTED, BORDER, GREEN, FS, SP, sans } from '../theme.js';
+import { BODY, MUTED, BORDER, FS, SP, sans } from '../theme.js';
 import { Eyebrow } from '../surveyor/surveyorPanelKit.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -269,7 +269,7 @@ export default function ContentSampleReceipt({ sample }) {
           fontFamily: sans,
           lineHeight: 1.4,
         }}>
-          <span style={{ color: GREEN }}>◆</span>
+          <span>◆</span>
           {' Preview fixture: '}
           {byName(materializedOverrides).join(', ')}
           {' was marked mandatory and materialized only in this unsaved summary.'}

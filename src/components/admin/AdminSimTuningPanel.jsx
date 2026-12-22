@@ -40,7 +40,7 @@ import { OCCUPATION_TUNING } from '../../domain/worldPulse/occupation.js';
 import { normalizeSimulationRules } from '../../domain/worldPulse/simulationRules.js';
 import { Card, BarList, MiniTable, Empty, Select } from './AdminTrendsCharts.jsx';
 import Button from '../primitives/Button.jsx';
-import { MUTED, GREEN, RED, sans, FS, SP } from '../theme.js';
+import { MUTED, INK, RED, sans, FS, SP } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { proseFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
@@ -157,7 +157,7 @@ export default function AdminSimTuningPanel() {
       {/* ── Player-safe visibility audit result (the headline beta gate) ───── */}
       {auditResult && (
         <Card title="Player-safe visibility audit">
-          <div style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 800, color: auditResult.ok ? GREEN : RED, marginBottom: SP.sm }}>
+          <div style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 800, color: auditResult.ok ? INK : RED, marginBottom: SP.sm }}>
             {auditResult.ok ? '✓ Pass. No covert or GM state leaks to a player view.' : '✗ Fail. A covert leak was detected.'}
           </div>
           <ul style={{ margin: 0, paddingLeft: 18, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.7 }}>
@@ -176,14 +176,14 @@ export default function AdminSimTuningPanel() {
           <Card title="Balance warnings">
             <ul style={{ margin: 0, paddingLeft: 18, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.7 }}>
               {data.warnings.map((w, i) => (
-                <li key={i} style={{ color: w.level === 'warn' ? RED : w.level === 'good' ? GREEN : MUTED, fontWeight: w.level === 'warn' ? 800 : 600 }}>{w.text}</li>
+                <li key={i} style={{ color: w.level === 'warn' ? RED : w.level === 'good' ? INK : MUTED, fontWeight: w.level === 'warn' ? 800 : 600 }}>{w.text}</li>
               ))}
             </ul>
           </Card>
 
           {/* ── Dormant-subsystem verification ───────────────────────────── */}
           <Card title="Dormant-subsystem verification">
-            <div style={{ fontFamily: sans, fontSize: FS.sm, color: data.dormancy.ok ? GREEN : RED, fontWeight: 800 }}>
+            <div style={{ fontFamily: sans, fontSize: FS.sm, color: data.dormancy.ok ? INK : RED, fontWeight: 800 }}>
               {data.dormancy.warOff
                 ? (data.dormancy.ok ? '✓ War layer off and no live war ledger (byte-identical off-state holds).' : '✗ War layer off but a war ledger is present. Dormancy is violated.')
                 : 'War layer on. War ledgers are expected.'}

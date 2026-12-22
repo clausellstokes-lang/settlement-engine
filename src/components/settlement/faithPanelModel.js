@@ -163,9 +163,9 @@ function pietyModel(piety) {
   const source = realmActive ? amplifierSource(localMult, realmMult) : null;
   let amplifier = null;
   if (composite > 1.05) {
-    amplifier = { dir: 'up', mult: composite, source, sentence: `Faith runs strong here. The gods’ influence is amplified ×${composite.toFixed(2)}.` };
+    amplifier = { dir: 'up', mult: composite, source, sentence: 'Faith runs strong here, and the gods’ influence with it.' };
   } else if (composite < 0.95) {
-    amplifier = { dir: 'down', mult: composite, source, sentence: `Faith is thin here. The gods’ influence is dampened ×${composite.toFixed(2)}.` };
+    amplifier = { dir: 'down', mult: composite, source, sentence: 'Faith is thin here, and the gods’ influence with it.' };
   }
   const bars = causes
     .filter((c) => STRUCTURAL_SOURCES.has(c?.source))
@@ -233,7 +233,7 @@ export function faithPanelModel(settlement) {
   let sinkSentence = null;
   if (unaffiliated != null && unaffiliated > 0 && piety) {
     if (piety.trend === 'falling') sinkSentence = `Comfort drains the pews: ${unaffiliated}% of the town keeps no god now.`;
-    else if (piety.trend === 'rising') sinkSentence = `Crisis calls the faithful home: the unaffiliated (${unaffiliated}%) drift back to the temples.`;
+    else if (piety.trend === 'rising') sinkSentence = 'Crisis calls the faithful home: some who kept no god drift back to the temples.';
   }
 
   // WF-1E: the cause-chain line for a seat that CHANGED HANDS. profile.patronFall is the

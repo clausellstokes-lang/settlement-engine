@@ -107,8 +107,8 @@ describe('VersionDiffView — rendering', () => {
   it('renders a table row for a known-different field, in both directions', () => {
     render(<VersionDiffView earlier={earlier} later={later} />);
     expect(screen.getByText('Population')).toBeTruthy();
-    expect(screen.getByText('2000')).toBeTruthy();
-    expect(screen.getByText('2400')).toBeTruthy();
+    expect(screen.getByText('2,000')).toBeTruthy();
+    expect(screen.getByText('2,400')).toBeTruthy();
   });
 
   it('names both endpoints so the reader knows which way the comparison runs', () => {
@@ -118,7 +118,7 @@ describe('VersionDiffView — rendering', () => {
 
   it('says so plainly when two snapshots read the same', () => {
     render(<VersionDiffView earlier={earlier} later={{ ...later, snapshot: earlier.snapshot }} />);
-    expect(screen.getByText(/These two snapshots read the same/i)).toBeTruthy();
+    expect(screen.getByText(/No difference was found between these two snapshots/i)).toBeTruthy();
   });
 
   it('refuses rather than half-renders when an entry carries no payload', () => {
@@ -162,6 +162,6 @@ describe('VersionDiffView — against the REAL recordSnapshot payload shape', ()
 
     render(<VersionDiffView earlier={before} later={after} />);
     expect(screen.getByText('Population')).toBeTruthy();
-    expect(screen.getByText('1500')).toBeTruthy();
+    expect(screen.getByText('1,500')).toBeTruthy();
   });
 });

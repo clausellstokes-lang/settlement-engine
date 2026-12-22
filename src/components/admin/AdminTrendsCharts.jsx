@@ -7,7 +7,7 @@
  */
 import { useId, useMemo } from 'react';
 import {
-  INK, INK_DEEP, MUTED, SECOND, BORDER, CARD, CARD_ALT, CARD_HDR, PARCH, RED, GREEN, sans, serif_, SP, FS, swatch } from '../theme.js';
+  INK, INK_DEEP, MUTED, SECOND, BORDER, CARD, CARD_ALT, CARD_HDR, PARCH, RED, sans, serif_, SP, FS, swatch } from '../theme.js';
 import { PALETTE, fmtInt, fmtVal, fmtBucket } from './AdminTrendsShared.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -53,7 +53,7 @@ export function Card({ title, control, children }) {
 // ── KPI card ─────────────────────────────────────────────────────────────────
 export function Kpi({ label, value, avg, delta }) {
   const mobile = useIsMobile();
-  const color = delta.dir === 'up' ? swatch.success || GREEN : delta.dir === 'down' ? swatch.danger || RED : MUTED;
+  const color = delta.dir === 'up' ? INK : delta.dir === 'down' ? swatch.danger || RED : MUTED;
   const arrow = delta.dir === 'up' ? '▲' : delta.dir === 'down' ? '▼' : '·';
   return (
     <div style={{ border: `1px solid ${BORDER}`, background: CARD_ALT, padding: `${SP.sm}px ${SP.md}px`, minWidth: 116 }}>

@@ -46,7 +46,7 @@ export function chronicleSourceOf(event) {
   return event.partyCaused
     ? { word: 'Party', title: 'Caused by the party' }
     : event.source === 'manual'
-      ? { word: 'Edit', title: 'A change you authored' }
+      ? { word: 'Edit', title: 'A change you made' }
       : { word: 'World', title: 'Driven by the wider world' };
 }
 

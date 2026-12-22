@@ -35,6 +35,7 @@ import {
 import { computeAggressiveness } from '../../domain/worldPulse/disposition.js';
 import { deriveSystemState } from '../../domain/state/deriveSystemState.js';
 import { BAND_COLOR } from '../../domain/state/bands.js';
+import { INK } from '../theme.js';
 
 // Alignment glyph + color for the faith pip. The deity snapshot carries
 // `alignmentAxis` (good|evil|neutral) — we color the pip by it, matching the
@@ -43,7 +44,7 @@ import { BAND_COLOR } from '../../domain/state/bands.js';
 // the already-AA-vetted Strained band step (#8a5e10, 5.52:1 on card cream); the
 // stale #a0762a copy was the same value the bands migrated AWAY from (3.98:1).
 const ALIGNMENT_STYLE = Object.freeze({
-  good:    { color: BAND_COLOR.Stable,   glyph: '☼' },   // #1a5a28
+  good:    { color: INK,                 glyph: '☼' },
   evil:    { color: BAND_COLOR.Critical, glyph: '☽' },   // #8b1a1a
   neutral: { color: BAND_COLOR.Strained, glyph: '✦' },   // #8a5e10 (AA-vetted)
 });
@@ -156,8 +157,8 @@ export function aggressionChip(mult) {
   // Strained's 5.52:1 step), pacifist/cautious lean the Stable green.
   if (mult > 1.18) return { label: 'Belligerent', color: BAND_COLOR.Critical };  // #8b1a1a
   if (mult > 1.04) return { label: 'Assertive', color: BAND_COLOR.Strained };   // #8a5e10 (AA-vetted)
-  if (mult < 0.82) return { label: 'Pacific', color: BAND_COLOR.Stable };       // #1a5a28
-  if (mult < 0.96) return { label: 'Cautious', color: BAND_COLOR.Stable };       // #1a5a28
+  if (mult < 0.82) return { label: 'Pacific', color: INK };
+  if (mult < 0.96) return { label: 'Cautious', color: INK };
   return null; // inside the even-handed dead-band ⇒ no chip
 }
 

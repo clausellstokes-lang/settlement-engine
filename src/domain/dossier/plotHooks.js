@@ -31,7 +31,7 @@ export const PLOT_HOOK_CATEGORIES = Object.freeze({
   tension: { color: '#b8860b', label: 'Tensions' },
   economics: { color: '#a0762a', label: 'Economy' },
   safety: { color: '#5a2a8a', label: 'Safety' },
-  history: { color: '#1a4a2a', label: 'History' },
+  history: { color: '#1c1409', label: 'History' },
   // ⛔ `relationship` DELETED (PEOPLE-3 HOOKS, 2026-11-07): unemitted since chair ruling X-2
   // (2026-10-30) — a relationship's `tension` is a fact of the tie and lives on the
   // Relationships tab beside it. A stored hook that still carries the token renders under the

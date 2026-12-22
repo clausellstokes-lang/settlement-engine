@@ -74,14 +74,14 @@ describe('DeityAssignmentPanel — tier matrix', () => {
     const { container } = render(<DeityAssignmentPanel />);
     const select = screen.getByTestId('patron-deity-select');
     expect(select).toBeTruthy();
-    expect(container.textContent).toMatch(/No patron \(latent\)/);
+    expect(container.textContent).toMatch(/None/);
     expect(container.textContent).toMatch(/Aurelion/);
 
     // Assign the deity → setPrimaryDeity(refId).
     fireEvent.change(select, { target: { value: DEITY_REF } });
     expect(setPrimaryDeity).toHaveBeenCalledWith(DEITY_REF);
 
-    // "No patron (latent)" clears back to dormant → setPrimaryDeity(null).
+    // "None" clears back to dormant → setPrimaryDeity(null).
     fireEvent.change(select, { target: { value: '' } });
     expect(setPrimaryDeity).toHaveBeenCalledWith(null);
   });

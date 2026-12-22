@@ -59,9 +59,9 @@ const powerAccent = (role) => (role === 'contender' ? '#6b5340' : '#8b6a1a');
 // semantics law: never a composed phrase) — only capitalised for display. The
 // palette is the shipped Power-tab relationship palette.
 const RELATIONSHIP_META = {
-  symbiotic:   { label: 'Symbiotic',   color: '#1a5a28', bg: '#f0faf4', glyph: '⇌' },
+  symbiotic:   { label: 'Symbiotic',   color: '#1c1409', bg: '#faf8f4', glyph: '⇌' },
   dependent:   { label: 'Dependent',   color: '#1a3a6a', bg: '#f0f4fa', glyph: '↔' },
-  subordinate: { label: 'Subordinate', color: '#4a6a1a', bg: '#f4f8ec', glyph: '↓' },
+  subordinate: { label: 'Subordinate', color: '#1c1409', bg: '#faf8f4', glyph: '↓' },
   tense:       { label: 'Tense',       color: '#8a4010', bg: '#fdf6ec', glyph: '~' },
   competitive: { label: 'Competitive', color: '#8b1a1a', bg: '#fdf4f4', glyph: '×' },
   corrupted:   { label: 'Corrupted',   color: '#4a1a4a', bg: '#fdf0fc', glyph: '◆' },
@@ -76,7 +76,7 @@ const ARCHETYPE_LABEL = {
 
 const powerLabelColor = (lbl) =>
   lbl === 'Dominant'    ? '#1a3a6a' :
-  lbl === 'Strong'      ? '#1a5a28' :
+  lbl === 'Strong'      ? '#1c1409' :
   lbl === 'Significant' ? '#a0762a' :
   lbl === 'Minor'       ? '#6b5340' : '#9c8068';
 
@@ -96,7 +96,7 @@ export function rulerRiskOf(settlement) {
   if (band === 'Critical. The seat could fall') return { label: 'Critical', color: '#8b1a1a' };
   if (band === 'Contested') return { label: 'Contested', color: '#a0762a' };
   if (band === 'Holding') return { label: 'Holding', color: powerAccent('ruler') }; // the seat's own gold, the file's one tint
-  return { label: 'Uncontested', color: '#1a5a28' };
+  return { label: 'Uncontested', color: '#1c1409' };
 }
 
 const powerCardAnchorId = (name) => `power-card-${factionIdFromName(name) || 'x'}`;
@@ -420,7 +420,7 @@ export function TheWeb({ groups, conflicts = [] }) {
   const quarrels = highQuarrelPairsOf(conflicts);
 
   return (
-    <Section title={`The Web (${edgeCount})`} collapsible defaultOpen accent="#4a6a1a">
+    <Section title={`The Web (${edgeCount})`} collapsible defaultOpen accent="#6b5340">
       <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: MUTED, marginBottom: 8, lineHeight: 1.4 }}>
         How the powers stand to one another, grouped by the kind of tie.
       </div>

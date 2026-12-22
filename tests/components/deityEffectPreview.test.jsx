@@ -19,7 +19,7 @@ describe('DeityEffectPreview — renders from a draft (single source)', () => {
   it('a fully-neutral, unranked draft shows the dormancy empty state (no couplings)', () => {
     const { container } = render(<DeityEffectPreview draft={{}} />);
     expect(screen.getByTestId('deity-effect-preview')).toBeTruthy();
-    expect(container.textContent).toMatch(/No registered living-world effect/i);
+    expect(container.textContent).toMatch(/Nothing yet\. Choose its alignment, law or rank\./);
     // No engine coupling bullet.
     expect(container.querySelector('ul')).toBeNull();
   });
@@ -34,11 +34,11 @@ describe('DeityEffectPreview — renders from a draft (single source)', () => {
     expect(text).toMatch(/anchors religious authority/i);
     expect(text).toMatch(/magic legality/i);
     // Stance geometry (good ⇒ consolidated against evil).
-    expect(text).toMatch(/direct hostility toward evil rivals/i);
+    expect(text).toMatch(/turn on evil rivals/i);
     // Government synergy (lawful ⇒ props the mandate).
-    expect(text).toMatch(/props a traditional ruler/i);
+    expect(text).toMatch(/upholds a traditional ruler/i);
     // The dormancy reminder is always present.
-    expect(text).toMatch(/Dormant until you assign/i);
+    expect(text).toMatch(/None of this begins until the god is a settlement’s patron\./);
   });
 
   it('an evil · chaotic draft renders the transactional stance + mandate-undercut synergy', () => {
@@ -46,22 +46,21 @@ describe('DeityEffectPreview — renders from a draft (single source)', () => {
     const text = container.textContent;
     expect(text).toMatch(/corruption can take root/i);
     expect(text).toMatch(/people put up with more corruption/i);          // chaotic law line
-    expect(text).toMatch(/cooperate only transactionally/i); // evil stance
-    expect(text).toMatch(/Undercuts a traditional ruler/i);
+    expect(text).toMatch(/keeps a pact only while it pays/i); // evil stance
+    expect(text).toMatch(/weakens a traditional ruler/i);
   });
 
-  it('a supported domain previews conditional war pressure without claiming the deity acts', () => {
+  // Sheet 10 row 1231: the part of the simulator the domain's lines describe is switched off, so they are not drawn.
+  it('a supported domain draws no line of its own', () => {
     const { container } = render(<DeityEffectPreview draft={{ domain: 'War' }} />);
-    const text = container.textContent;
-    expect(text).toMatch(/war-domain worship lowers the settlement’s bar for war/i);
-    expect(text).toMatch(/disposition channels active/i);
-    expect(text).not.toMatch(/this god (?:acts|will)|the deity acts/i);
+    expect(container.textContent).toMatch(/Nothing yet\./);
+    expect(container.textContent).not.toMatch(/bar for war|disposition channels/i); // anchored: the line above
   });
 
   it('an arbitrary domain remains presentation-only', () => {
     const { container } = render(<DeityEffectPreview draft={{ domain: 'sun' }} />);
     expect(container.querySelector('ul')).toBeNull();
-    expect(container.textContent).toMatch(/No registered living-world effect/i);
+    expect(container.textContent).toMatch(/Nothing yet\. Choose its alignment, law or rank\./);
     expect(container.textContent).not.toMatch(/bar for war/i);
   });
 });
@@ -74,7 +73,7 @@ describe('describeDeityDraft — the pure single source', () => {
   it('a lawful-neutral draft has synergy but no moral stance', () => {
     const out = describeDeityDraft({ lawAxis: 'lawful', rankAxis: 'minor' });
     expect(out.stance).toBeNull();
-    expect(out.synergy).toMatch(/props a traditional ruler/i);
+    expect(out.synergy).toMatch(/upholds a traditional ruler/i);
     expect(out.couplings.length).toBeGreaterThan(0);
   });
 });

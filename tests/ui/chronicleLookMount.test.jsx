@@ -81,7 +81,7 @@ describe('the Chronicle in the kit\'s devices, on every face', () => {
     expect([...affects.querySelectorAll('.lk-comma__item')].map((n) => n.textContent), 'each settlement once, linked').toEqual(['Town s2', 'Town s3']);
     expect(world.querySelector('.lk-chronicle-because').textContent).toBe('Becausegrain shortage');
     expect(world.querySelector('.lk-word > [title]').getAttribute('title')).toBe('Driven by the wider world');
-    expect([...container.querySelectorAll('.lk-word > [title]')].map((w) => w.getAttribute('title'))).toEqual(expect.arrayContaining(['A change you authored', 'Caused by the party']));
+    expect([...container.querySelectorAll('.lk-word > [title]')].map((w) => w.getAttribute('title'))).toEqual(expect.arrayContaining(['A change you made', 'Caused by the party']));
   });
 
   it('a reader\'s page: the projected chronicle, drawn as handed', () => {

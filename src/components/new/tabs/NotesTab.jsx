@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useStore } from '../../../store/index.js';
+import { useNotesDraft, identityOf, draftKeyOf, saveKeyOf, keepNote, settleNotes, dropNotes, putQuestionAway } from '../../../store/notesDraft.js';
+import InPlaceQuestion from '../../primitives/InPlaceQuestion.jsx';
 import { t } from '../../../copy/index.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicNotes.css';
@@ -27,9 +29,9 @@ import { notesPairOf, rememberChange, rowOfSave } from '../../../store/lastChang
  *
  * Editing is always allowed — this tab is hidden from the public player view
  * upstream, so whoever sees it owns the settlement. Persistence needs a
- * saveId (notes attach to a saved settlement), so a freshly-generated,
- * not-yet-saved settlement shows a "save first" hint instead of silently
- * dropping the text or freezing the textbox.
+ * saved row, so a freshly-generated, not-yet-saved settlement shows the hint; what is typed there is kept in
+ * store/notesDraft.js, which the first save writes to the new row. The leave question of an unsaved note is asked in
+ * the save's place (dossier/NotesLeaveGuard.jsx raises it).
  */
 /** THE NOTES' LIMITS (CURES LOOK 3; the chair's order of 09:33 UTC on 2026-12-16): Campaign Context stops at the most the narration
  *  reads (the hosted narration takes its first 4,000 characters), its counter always shown; DM Notes stop at 100,000, the counter
@@ -38,47 +40,47 @@ export const AI_GUIDANCE_MAX = 4000;
 export const DM_NOTES_MAX = 100000;
 export const DM_NOTES_COUNT_FROM = 90000;
 function Count({ used, limit }) {
-  return <p className="lk-notes-count" aria-live="polite">{`${used.toLocaleString('en-GB')} / ${limit.toLocaleString('en-GB')}`}</p>;
+  return <p className="lk-notes-count" aria-live="polite"><span>{`${used.toLocaleString('en-GB')} / ${limit.toLocaleString('en-GB')}`}</span></p>;
 }
 
 export default function NotesTab({ saveId, notes, section }) {
   const updateDossierNotes = useStore(s => s.updateDossierNotes);
-  const notesSourceKey = `${notes?.dmNotes || ''}|${notes?.aiGuidance || ''}`;
-  const [draft, setDraft] = useState(() => ({
-    sourceKey: notesSourceKey,
-    dmNotes: notes?.dmNotes || '',
-    aiGuidance: notes?.aiGuidance || '',
-  }));
+  const settlement = useStore(s => s.settlement);
+  // A NEW SETTLEMENT ONCE SAVED (row 1154): the Forge hands no save id, so the row the draft became is read here, and only
+  // when it is this very settlement's.
+  const forged = useStore(s => (saveId || s.activeSaveId == null ? null
+    : s.savedSettlements?.find(e => String(e.id) === String(s.activeSaveId) && identityOf(e.settlement) === identityOf(s.settlement)) ?? null));
+  const rowId = saveId ?? forged?.id ?? null;
+  const stored = (saveId ? notes : forged?.aiData?.dossierNotes) || null;
+  const key = rowId != null ? saveKeyOf(rowId) : draftKeyOf(settlement);
+  // THE WORDS NOT SAVED are kept in the store, by their settlement: another tab and back loses nothing.
+  const unsaved = useNotesDraft(s => s.drafts[key]);
+  const asking = useNotesDraft(s => (s.asking?.key === key ? s.asking : null));
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState(null);
 
-  if (!saving && draft.sourceKey !== notesSourceKey) {
-    setDraft({
-      sourceKey: notesSourceKey,
-      dmNotes: notes?.dmNotes || '',
-      aiGuidance: notes?.aiGuidance || '',
-    });
-  }
-
-  const dmNotes = draft.dmNotes;
-  const aiGuidance = draft.aiGuidance;
-  const setDmNotes = (dmNotes) => setDraft(current => ({ ...current, dmNotes }));
-  const setAiGuidance = (aiGuidance) => setDraft(current => ({ ...current, aiGuidance }));
+  const dmNotes = unsaved?.dmNotes ?? stored?.dmNotes ?? '';
+  const aiGuidance = unsaved?.aiGuidance ?? stored?.aiGuidance ?? '';
+  const setDmNotes = (value) => keepNote(key, 'dmNotes', value, stored?.dmNotes || '');
+  const setAiGuidance = (value) => keepNote(key, 'aiGuidance', value, stored?.aiGuidance || '');
 
   // "UNDO" WHILE WORDS HERE ARE NOT SAVED (UNDO 1) takes back those words, never the last saved change under them; then "Redo"
   const [putAside, setPutAside] = useState(/** @type {null | { dmNotes: string, aiGuidance: string }} */ (null));
-  const typed = dmNotes !== (notes?.dmNotes || '') || aiGuidance !== (notes?.aiGuidance || '');
+  const storedDm = stored?.dmNotes || '';
+  const storedAi = stored?.aiGuidance || '';
+  const typed = dmNotes !== storedDm || aiGuidance !== storedAi;
   if (typed && putAside) setPutAside(null);
-  const undo = useMemo(() => (!saveId || (!typed && !putAside) ? null : {
+  const undo = useMemo(() => (!rowId || (!typed && !putAside) ? null : {
     undone: !typed,
     working: saving,
     press: () => {
-      const stored = { dmNotes: notes?.dmNotes || '', aiGuidance: notes?.aiGuidance || '' };
       setPutAside(typed ? { dmNotes, aiGuidance } : null);
-      setDraft(current => ({ ...current, ...(typed ? stored : putAside) }));
+      if (typed) { dropNotes(key); return; }
+      keepNote(key, 'dmNotes', putAside.dmNotes, storedDm);
+      keepNote(key, 'aiGuidance', putAside.aiGuidance, storedAi);
     },
-  }), [saveId, typed, putAside, saving, notes, dmNotes, aiGuidance]);
+  }), [rowId, key, typed, putAside, saving, storedDm, storedAi, dmNotes, aiGuidance]);
   useHandRailActions(null, undo);
 
   // section undefined → render both (legacy); otherwise the one sub-tab.
@@ -86,22 +88,17 @@ export default function NotesTab({ saveId, notes, section }) {
   const showAi = section !== 'dm';
 
   const save = async () => {
-    if (!saveId) return;
+    if (!rowId) return;
     setSaving(true);
     setSaved(false);
     setError(null);
     try {
-      const before = notesPairOf(rowOfSave(useStore.getState?.(), saveId)?.aiData?.dossierNotes ?? notes);
-      await updateDossierNotes(saveId, { dmNotes, aiGuidance });
+      const before = notesPairOf(rowOfSave(useStore.getState?.(), rowId)?.aiData?.dossierNotes ?? stored);
+      await updateDossierNotes(rowId, { dmNotes, aiGuidance });
       // the pair has landed: remembered for "Undo" (UNDO 1)
-      rememberChange(useStore.getState, (fn) => useStore.setState?.(fn), saveId, { road: 'notes', before, after: { dmNotes, aiGuidance } });
-      // Reconcile the draft's sourceKey to the values we just saved so the
-      // render-phase sync below does NOT overwrite the boxes when setSaving(false)
-      // re-renders. Without this, any keystrokes typed DURING the round-trip
-      // (draft still carries the old sourceKey) get clobbered back to the props
-      // value once saving clears. We reconcile against the text we sent, not the
-      // incoming props, so in-flight edits survive.
-      setDraft(current => ({ ...current, sourceKey: `${dmNotes}|${aiGuidance}` }));
+      rememberChange(useStore.getState, (fn) => useStore.setState?.(fn), rowId, { road: 'notes', before, after: { dmNotes, aiGuidance } });
+      // Only what stands as it was sent is settled, so keystrokes typed during the write stay, unsaved.
+      settleNotes(key, { dmNotes, aiGuidance });
       setSaved(true);
       setTimeout(() => setSaved(false), 1800);
     } catch {
@@ -141,7 +138,7 @@ export default function NotesTab({ saveId, notes, section }) {
             labelledBy="notes-ai"
             value={aiGuidance}
             onChange={e => setAiGuidance(e.target.value)}
-            placeholder="How does this settlement fit your campaign? An orc warband hold with a militarized culture; the baron here owes the party a debt…"
+            placeholder="How does this settlement fit your campaign? For example: an orc warband camps to the north, and the baron owes the party a debt."
             grow
             maxLength={AI_GUIDANCE_MAX}
           />
@@ -155,7 +152,18 @@ export default function NotesTab({ saveId, notes, section }) {
       )}
 
       <div className="lk-notes-foot">
-        {saveId ? (
+        {asking ? (
+          <InPlaceQuestion
+            key={asking.n}
+            tone="warning"
+            title="Leave these notes?"
+            body="Your changes are not saved and will be lost."
+            cancelLabel="Keep editing"
+            confirmLabel="Discard changes"
+            onCancel={putQuestionAway}
+            onConfirm={() => { dropNotes(key); putQuestionAway(); asking.go(); }}
+          />
+        ) : rowId ? (
           <>
             <Verb main onAction={save} busy={saving}>
               {saving ? 'Saving…' : saved ? 'Saved' : 'Save notes'}

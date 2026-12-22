@@ -61,8 +61,8 @@ describe('ViabilityTab routes issues through the shared adjudicator', () => {
   });
 });
 
-describe('the generation receipt lives on the Versions tab (UX consolidation, T2-14)', () => {
-  it('surfaces formal judgment support and review evidence on Versions, and no longer on Outlook', () => {
+describe('the generation receipt is on neither page (T2-14; sheet 10 row 1175)', () => {
+  it('prints no receipt on Versions and none on Outlook', () => {
     const settlement = settlementWith({
       viable: true,
       summary: 'VIABLE: test',
@@ -92,20 +92,10 @@ describe('the generation receipt lives on the Versions tab (UX consolidation, T2
       ],
     };
 
+    // Sheet 10 row 1175 (the owner's hand to strike): Versions prints no receipt; it stays on the record and in the print.
     const versions = render(<VersionsTab save={{ id: 'save-1', settlement }} />);
-    expect(screen.getByText(
-      // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
-      'Formal judgements: 1/2 supported · 1 needs review',
-    )).toBeTruthy();
-    // THE BLOCK LAW (X-16 rung 5, BUILD-W2-BLOCKLAW U6): the receipt is reference, so it
-    // follows the page's own body (the timeline, or its gate) and is never its first block.
-    const receipt = screen.getByTestId('generation-receipt');
-    expect(versions.container.firstElementChild).not.toBe(receipt);
-    expect(versions.container.lastElementChild).toBe(receipt);
-    expect(screen.getByText(
-      /Cross-system semantic agreement: Faction power is not conserved/,
-    )).toBeTruthy();
-    expect(screen.getByText('Forge receipt: needs review')).toBeTruthy();
+    expect(screen.queryByTestId('generation-receipt')).toBeNull(); // anchored: the page's heading below
+    expect(versions.container.textContent).toContain('Versions');
     cleanup();
 
     const { container } = render(<ViabilityTab settlement={settlement} />);

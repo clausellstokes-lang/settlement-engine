@@ -17,7 +17,7 @@
 import { useState, useCallback } from 'react';
 import { useStore } from '../../store/index.js';
 import { getSurveyorAiCost } from '../../config/pricing.js';
-import { BODY, MUTED, BORDER, GREEN, RED, sans, SP, FS } from '../theme.js';
+import { BODY, MUTED, BORDER, RED, sans, SP, FS } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import Segmented from '../primitives/Segmented.jsx';
 import Badge from '../primitives/Badge.jsx';
@@ -290,7 +290,7 @@ export default function ConstructionPanel({ initialPrompt = '', initialScope }) 
             <p style={{ margin: 0, fontSize: proseFontSize(FS.xs, mobile), color: MUTED }}>{generated.count} settlements composed · nothing canonized yet.</p>
           )}
           {deviations.length === 0 ? (
-            <p data-testid="construct-nodeviations" style={{ margin: 0, fontSize: FS.sm, color: GREEN }}>◆ Every constrained dimension is on target.</p>
+            <p data-testid="construct-nodeviations" style={{ margin: 0, fontSize: FS.sm, color: BODY }}>◆ Every constrained dimension is on target.</p>
           ) : (
             <div data-testid="construct-deviations" style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
               {deviations.map((d, i) => (
@@ -318,7 +318,7 @@ export default function ConstructionPanel({ initialPrompt = '', initialScope }) 
           </Button>
           {committed && (
             <div data-testid="construct-committed" style={{ fontSize: proseFontSize(FS.xs, mobile), color: committed.kind === 'error' ? RED : MUTED, fontFamily: sans, lineHeight: 1.5 }}>
-              {committed.kind !== 'error' && <span style={{ color: GREEN }}>◆ </span>}{committed.detail}
+              {committed.kind !== 'error' && <span>◆ </span>}{committed.detail}
             </div>
           )}
         </div>

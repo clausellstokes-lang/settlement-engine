@@ -519,7 +519,7 @@ function buildNPCConnections(d, campaignName, settlements, pageN) {
     d.setFont(BOOK_FAMILY,'bold'); st(d, INK);
     d.text(truncate(c.npc || '-', 22), ML + 48, y);
 
-    d.setFont(BOOK_FAMILY,'bold'); st(d, clr);
+    d.setFont(BOOK_FAMILY,'bold'); st(d, c.relType === 'trade_partner' ? INK : clr);
     d.text('>', ML + 93, y);
 
     d.setFont(BOOK_FAMILY,'bold'); st(d, INK);
@@ -722,7 +722,7 @@ function buildNetworkAppendix(d, campaignName, settlements, pageN) {
       const fillClr = isPos ? [26, 90, 40] : [139, 26, 26];
       if (val !== 0) rect(d, ML + 40, y - 2.5, 80 * pct, 2.5, fillClr);
       // Value
-      d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(7); st(d, isPos ? [26,90,40] : [139,26,26]);
+      d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(7); st(d, isPos ? INK : [139,26,26]);
       const valStr = (isPos ? '+' : '') + (val * 100).toFixed(1) + '%';
       d.text(valStr, ML + 124, y);
       y += 4;

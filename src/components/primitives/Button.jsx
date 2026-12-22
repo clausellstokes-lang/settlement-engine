@@ -6,7 +6,7 @@ import { launchControlsShown } from '../../lib/launchGate.js';
 import { chromeFontSize, PRESSED_FLOOR } from '../../design/proseScale.js';
 import {
   AMBER, AMBER_BG, AMBER_DEEP, BLUE, BLUE_BG,
-  GOLD, GOLD_SOFT, GOLD_TXT, GREEN, GREEN_BG, INK, RED, RED_BG, R, SECOND, SP,
+  GOLD, GOLD_SOFT, GOLD_TXT, INK, RED, RED_BG, R, SECOND, SP,
   SLATE, SLATE_BG, SLATE_DEEP, sans, swatch, launchSkin,
 } from '../theme.js';
 
@@ -68,9 +68,9 @@ const VARIANTS = {
     shadow: 'none',
   },
   success: {
-    bg: GREEN_BG,
-    fg: GREEN,
-    border: GREEN,
+    bg: 'var(--oc-btn-fill)',
+    fg: 'var(--oc-btn-ink)',
+    border: 'var(--oc-btn-border)',
     shadow: 'none',
   },
   warning: {

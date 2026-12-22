@@ -25,7 +25,7 @@ import {
 import { causalBandWord } from '../../domain/causalState.js';
 import { buildChronicleGrounding } from '../../domain/worldPulse/chronicle.js';
 import { tickCalendarDetailLabel } from '../../domain/display/humanizeEngineTokens.js';
-import { BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, GOLD_BG, GREEN, INK, MUTED, RED, SECOND, SP, sans } from '../theme.js';
+import { BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, GOLD_BG, INK, MUTED, RED, SECOND, SP, sans } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 
 // Advance-scaling Stage 4: interval → its real one-week tick count, so the
@@ -146,7 +146,7 @@ function DiffRow({ diff }) {
   const up = diff.change > 0;
   // Polarity: a positive change on a negative-polarity var (e.g. corruption) is bad.
   const good = diff.polarity === 'negative' ? !up : up;
-  const color = good ? GREEN : RED;
+  const color = good ? INK : RED;
   return (
     <li style={{ fontSize: proseFontSize(FS.xxs, mobile), color: BODY, marginBottom: 3, lineHeight: 1.4, listStyle: 'none' }}>
       <span style={{ color, fontWeight: 900 }}>{up ? '▲' : '▼'}</span>{' '}

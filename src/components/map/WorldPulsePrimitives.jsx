@@ -6,7 +6,7 @@
 import { useState } from 'react';
 import { ShieldAlert } from 'lucide-react';
 
-import { BORDER, BORDER2, BODY, CARD, CARD_ALT, FS, GOLD, GOLD_BG, GREEN, INK, MUTED, SECOND, sans, swatch } from '../theme.js';
+import { BORDER, BORDER2, BODY, CARD, CARD_ALT, FS, GOLD, GOLD_BG, INK, MUTED, SECOND, sans, swatch } from '../theme.js';
 import { human } from './WorldPulseData.js';
 import { newsReasonPhrases, notesBeyondLine } from '../../domain/display/newsBody.js';
 import Button from '../primitives/Button.jsx';
@@ -17,8 +17,8 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
 export function Pill({ children, tone = 'neutral' }) {
   const mobile = useIsMobile();
-  const bg = tone === 'major' ? GOLD_BG : tone === 'good' ? swatch.successBg : CARD_ALT;
-  const color = tone === 'major' ? GOLD : tone === 'good' ? GREEN : SECOND;
+  const bg = tone === 'major' ? GOLD_BG : tone === 'good' ? 'transparent' : CARD_ALT;
+  const color = tone === 'major' ? GOLD : tone === 'good' ? INK : SECOND;
   return (
     <span style={{
       display: 'inline-flex',

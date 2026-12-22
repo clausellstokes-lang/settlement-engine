@@ -37,7 +37,7 @@ import {
 } from '../../lib/importReconciliationRecovery.js';
 import { readImportCommandJournal } from '../../lib/importReconciliationCommandPersistence.js';
 import {
-  BODY, GOLD, GREEN, INK, MUTED, RED,
+  BODY, GOLD, INK, MUTED, RED,
   FS, SP, sans, serif_,
 } from '../theme.js';
 import Button from '../primitives/Button.jsx';
@@ -532,7 +532,7 @@ export default function StructuredCampaignReconciliation({
 
       {phase === 'result' && receipt && (
         <>
-          <FileJson size={20} color={receipt.ok ? GREEN : GOLD} aria-hidden="true" />
+          <FileJson size={20} color={receipt.ok ? INK : GOLD} aria-hidden="true" />
           <h3 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.md }}>
             {receipt.ok ? 'Changes applied' : 'Some changes were not applied or could not be checked'}
           </h3>

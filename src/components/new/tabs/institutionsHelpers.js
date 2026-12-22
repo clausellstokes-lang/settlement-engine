@@ -26,7 +26,7 @@ import { servicesShownOf } from '../../../domain/display/townOffers.js';
 // *ByWorldPulseOutcomeId stamps into a single answer to "who put this here". Nothing is
 // persisted: the record is derived per render. 'forced' (the player force-added it at
 // generation) wears the same YOU mark as a DM event, and the legend says so once.
-export const PROVENANCE_TONE = { you:'#2d7a44', world:'#2a6b6b', auto:'#2a3a7a', none:'#6b5340' };
+export const PROVENANCE_TONE = { you:'#1c1409', world:'#2a6b6b', auto:'#2a3a7a', none:'#6b5340' };
 
 /** `byHand`: the mark of a house its maker added, which no reader of a shared settlement is shown (row 517). @param {object} inst */
 export function institutionBadge(inst) {
