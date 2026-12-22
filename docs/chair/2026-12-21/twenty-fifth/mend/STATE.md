@@ -40,11 +40,11 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
   - (L) one settlement's PDF is sold once, and the return waits for its right: `1036d5b9a2`. MONEY. READ by READER 4, STANDS.
   - (M) the card's marks behind the closed switch: the ink of its own line, no ground: `5c181f576b`. Nothing to picture, the switch is closed.
 
-- The chair's messages of 00:27 and 00:32 UTC on 2026-12-22, three more, BUILT, all MONEY, HELD, not read yet:
+- The chair's messages of 00:27 and 00:32 UTC on 2026-12-22, three more, BUILT, all MONEY. (P), (N) and (R) READ by READER 4, STAND; (O) read, its two faults cured below:
   - (P) a payment is never taken for a right that was not written: `39ecc655e9`; the page's question run by its filters: `4ccdf886d0`.
   - (N) a refunded buyer who buys again gets what they paid for, migration 235: `ef832f3b99`.
   - (R), the chair's message of 00:56 UTC, in 235 itself: a refund that comes first leaves its mark, and a purchase made without an
-    account, claimed onto a right that was taken back, follows (N): `e065c71408`. MONEY, HELD, not read yet.
+    account, claimed onto a right that was taken back, follows (N): `e065c71408`. MONEY.
   - (O) no second purchase while the first is still arriving: `f47f5f9b7d`. No picture: the export and its purchase are not drawn
     before launch.
 
@@ -264,8 +264,17 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 - While it stands: the dossier's "Export" line and the question print "Confirming your purchase..." and sell nothing; once the wait has
   run out, "The payment is not confirmed yet" (the page after checkout's own title), the words with the reference, and "Check again"
   (the account page's own word). The other settlements are untouched.
-- It ends with the right; with the server's word that nothing was paid; at sign-out. A second wait run out (pressed, or by a reload):
-  the words that send to Support stand for the visit, still with "Check again"; the next load is an ordinary one.
+- It ends with the right; at sign-out; with the payment service's word that nothing was paid, where it never said "paid". After a second
+  wait the words send to Support, still with "Check again".
+- CURED after READER 4, `2fc71020fb`, HELD, the cure not read yet:
+  - O-1: where the payment service itself said "paid", the mark stays in the tab until the right is there or the person signs out, past
+    the second wait and every reload; where it never answered, the next load after the second wait is an ordinary one, as before. The
+    file's head no longer calls the server's refusal the guard: it refuses only a right already written.
+  - O-2: where the wait's own file does not load, the page says its words for a payment not yet confirmed and "Check again" can be pressed.
+  - Cases, red first (3), and the two asked for: the mark read back by fresh modules; "Check again" pressed after the second wait. Plants,
+    each red: gone after two waits; not read back; "Check again" dead after the second; the failed load unsaid.
+- LIMIT, left (more than a line or two): one mark at a time. A second return for another settlement writes over the first one's, whose
+  purchase is then offered as on an ordinary visit until its right is written.
 - Plants, each red: the question sells; the page sells; the mark over every settlement; no Support after two; lost on a reload; kept
   past a sign-out.
 
@@ -342,5 +351,5 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 ## RESUME PLAN
 
 1. Read the seat page, COMMON-TWENTY-FIFTH.md and this file.
-2. The whole list is built and pushed. What is left: the second reader's findings on (N), (O), (P) and (R).
+2. The whole list is built and pushed. What is left: the second reader's word on the cure of (O).
 3. At the join: AT THE JOIN above, and the one line under (B).
