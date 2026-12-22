@@ -3,6 +3,8 @@
  *
  *   foldedOf(town)            a saved town as its door hands it on: the old council's row folded into the power that held it
  *   seatedAs(town, at)        the same town with a seat the ranking decided: the power, the kind and the way the test names
+ *   seatedTown(town, seat)    the same laid on the town as it stands, its council's row folded into the power the test names, with the
+ *                             office's part, the reasons and the crisis the test gives (what prints a government asks it)
  *
  * The first is the door's own fold (`src/domain/seat/foldSeat.js`); the second lays the seat by the one writer
  * (`src/domain/seat/governmentRecord.js :: layGovernment`), and every key by name follows, as the fold's do.
@@ -50,4 +52,17 @@ export function seatedAs(town, { power = plainHolderOf(town.tier), kind, way = '
     folk: governmentIn(folkBoxFor({ tier: town.tier, way })), why: { seat: null, way: [] }, vacant: false, captureState: null,
   }));
   return withKeysOf({ ...town, powerStructure: laid }, nameOf(council), power);
+}
+
+/** @param {any} town @param {{ power: string, kind: string, way: string, sex?: string|null, why?: any, crisis?: any, officePart?: number }} seat @returns {any} */
+export function seatedTown(town, { power, kind, way, sex = null, why = null, crisis = null, officePart = 0.4 }) {
+  const tier = town.tier;
+  const verdicts = { ruler: 'other', body: way === 'council' || way === 'assembly', office: null, form: {} };
+  const box = boxFor({ kind, tier, way });
+  if (!box) throw new Error(`no box: ${kind} ${tier} ${way}`);
+  const seat = {
+    ...governmentOfBox(box, { sex }), verdicts, from: 'born', power, kind, sex, officePart, crisis, standing: null,
+    folk: { ...governmentOfBox(folkBoxFor({ tier, way })), verdicts }, why, vacant: false, captureState: null,
+  };
+  return { ...town, powerStructure: layGovernment(town.powerStructure, seat) };
 }

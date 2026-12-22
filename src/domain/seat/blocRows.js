@@ -8,6 +8,7 @@
  * Pure but for `nameBlocs`, which writes on the rows it is handed, at a birth.
  */
 import { blocNameAtBirth, blocRowOf } from '../../data/blocNames.js';
+import { factionArchetype } from '../factionArchetypes.js';
 import { HOLDER_SEAT_LAW_VERSION, resolveSeatLawVersion } from './seatLaw.js';
 
 /** @typedef {{ faction?: unknown, name?: unknown, of?: unknown, neighbourName?: unknown, isGoverning?: unknown, movement?: unknown }} BlocLike */
@@ -59,4 +60,33 @@ export function blocLeansOn(row, { occupied = false } = {}) {
   if (occupied && bloc?.occupiers) return 'occupation';
   if (typeof row.of === 'string' && row.of) return row.of;
   return bloc?.of ?? null;
+}
+
+/**
+ * The kind of a power, for the blocs that lean on it. The category `economy` is the Merchants' and the Artisans' both, so
+ * there the name decides. @param {any} row @param {unknown} seatKind the stored kind of the seat, for the marked row @returns {string}
+ */
+function kindOfPower(row, seatKind) {
+  if (row.isGoverning === true && typeof seatKind === 'string' && seatKind) return seatKind;
+  if (row.category !== 'economy') return factionArchetype(row);
+  return factionArchetype(String(row.faction ?? row.name ?? '')) === 'craft' ? 'craft' : 'merchant';
+}
+
+/**
+ * THE LIST OF POWERS WITH EACH BLOC UNDER ITS POWER: the powers in the order they are handed, each followed by the blocs
+ * and movements that lean on it, in theirs; a bloc whose power does not stand comes after them all. No row is lost.
+ * @template T @param {ReadonlyArray<T>} rows the roster's rows @param {unknown} [seatKind] `powerStructure.seat.kind`
+ * @param {{ occupied?: boolean }} [at] @returns {T[]}
+ */
+export function blocsUnderTheirPowers(rows, seatKind, at) {
+  const leaning = new Map(rows.map((row) => [row, blocLeansOn(/** @type {any} */ (row), at)]));
+  const powers = rows.filter((row) => !leaning.get(row));
+  /** @type {Set<T>} */ const placed = new Set();
+  const out = powers.flatMap((power) => {
+    const kind = kindOfPower(power, seatKind);
+    const under = rows.filter((row) => leaning.get(row) === kind && !placed.has(row));
+    under.forEach((row) => placed.add(row));
+    return [power, ...under];
+  });
+  return [...out, ...rows.filter((row) => leaning.get(row) && !placed.has(row))];
 }

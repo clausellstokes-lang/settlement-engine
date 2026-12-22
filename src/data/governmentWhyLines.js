@@ -19,13 +19,17 @@ export const SEAT_WHY_LINES = Object.freeze({
   strongest: '{power} {rules} because no other power here is as strong.',
   none_stronger: '{power} {rules} because no other power here is stronger.',
   old_order: '{power} {rules} because the {place} is used to it, and no other power here is stronger.',
+  old_order_over: '{power} {rules} because the {place} is used to it, though {rival} {are} stronger.',
   good_name: '{power} {rules} because the {place} still trusts them, though {rival} {are} stronger.',
   bad_name: '{power} {rules} because the {place} lost its trust in those who held the seat before.',
   occupied: '{power} {rules} because they took the {place} by force.',
 });
 
-/** `good_name` where the printed shares show nobody stronger. */
-export const SEAT_WHY_GOOD_NAME_PLAIN = '{power} {rules} because the {place} still trusts them.';
+/** The two keys that name a stronger power, where the printed shares show none. @type {Readonly<Record<string, string>>} */
+export const SEAT_WHY_NOBODY_STRONGER = Object.freeze({
+  good_name: '{power} {rules} because the {place} still trusts them.',
+  old_order_over: '{power} {rules} because the {place} is used to it.',
+});
 
 /** The sentence that stands first while a crisis governs, by the crisis. @type {Readonly<Record<string, string>>} */
 export const CRISIS_WHY_LINES = Object.freeze({

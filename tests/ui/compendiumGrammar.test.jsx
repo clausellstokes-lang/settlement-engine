@@ -24,6 +24,7 @@ vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
 import { render, cleanup, fireEvent } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { orderByName } from '../../src/design/organic/lookOrder.js';
 import { COMPENDIUM_DATA as CD } from '../../src/domain/compendium/generated/compendiumData.generated.js';
 import { SIZE_LABEL } from '../../src/config/tierFacts.js';
 import { formatCount } from '../../src/domain/formatNumber.js';
@@ -433,14 +434,23 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
   const page = () => render(<CompendiumPanel standalone routeSection="powers" />).container;
   const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
   const LADDERS = CD.bandLadders.filter((l) => l.tab === 'power');
-  const CATS = CD.archetypes.categories;
-  const LISTS = [
-    ['Kinds of power', CD.factionArchetypes],
-    ['Governance stability', CD.governance.labels],
-    ['How power changes hands', CD.powerStructure.transferCauses],
-    ['How corruption moves', CD.corruption.vectors],
+  const CATS = orderByName(CD.archetypes.categories, (word) => word);
+  const byLabel = (rows) => orderByName(rows, (r) => r.label);
+  // LISTS 102 to 108: the archetypes' categories, then the parts A to Z by heading; what waits on the Realm last. Every roll A to Z but
+  // the two ladders, which keep their steps, and "Other" of the kinds, which stands last.
+  const notOther = (r) => r.id !== 'other';
+  const PARTS = [
+    ...orderByName([
+      ...LADDERS.map((l) => ({ head: l.concept, notes: [l.blurb], rows: l.levels.map((v) => ({ label: v.name, reading: v.reading })) })),
+      { head: 'Governments', notes: [CD.governments.note], rows: byLabel(CD.governments.rows), governments: true },
+      { head: 'Kinds of power', rows: [...byLabel(CD.factionArchetypes.filter(notOther)), ...CD.factionArchetypes.filter((r) => !notOther(r))],
+        notes: ['A power\'s category, not its name, decides its kind. Its kind shapes how it seizes or loses power, its people\'s roles, and how it answers events.'] },
+      { head: 'Governance stability', notes: [CD.governance.note], rows: byLabel(CD.governance.labels) },
+      { head: 'How corruption moves', notes: [CD.corruption.note], rows: byLabel(CD.corruption.vectors) },
+    ], (g) => g.head),
+    { head: 'How power changes hands', notes: [CD.powerStructure.note], rows: byLabel(CD.powerStructure.transferCauses) },
   ];
-  const CLASSES = [...CATS, ...LADDERS.map((l) => l.concept), ...LISTS.map(([h]) => h)];
+  const CLASSES = [...CATS, ...PARTS.map((g) => g.head)];
   const rowsUnder = (h) => [...h.parentElement.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
 
   it('an index of its classes, a head and a roll a class, every row folding its own words; the anchors and the buttons kept', () => {
@@ -455,41 +465,48 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
     heads.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
     CATS.forEach((cat, i) => {
-      const want = CD.archetypes.entries.filter((a) => a.cat === cat);
+      const want = orderByName(CD.archetypes.entries.filter((a) => a.cat === cat), (a) => a.name);
       const rows = rowsUnder(heads[i]).map((li) => li.querySelector('details.cx-fold'));
       expect(rows.map((d) => d.querySelector('summary .cx-name').textContent), cat).toEqual(want.map((a) => a.name));
       expect(rows.map((d) => [...d.querySelectorAll('.cx-body p')].map((p) => p.textContent)), cat).toEqual(want.map((a) => [a.cond, a.desc]));
     });
-    LADDERS.forEach((l, i) => {
-      const sec = heads[CATS.length + i].parentElement;
-      expect(sec.querySelector('p')?.textContent, l.id).toBe(l.blurb);
-      expect(rowsUnder(heads[CATS.length + i]).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]), l.id)
-        .toEqual(l.levels.map((v) => [v.name, v.reading]));
+    PARTS.forEach((g, i) => {
+      const h = heads[CATS.length + i];
+      expect([...h.parentElement.querySelectorAll(':scope > p')].map((p) => p.textContent), g.head).toEqual(g.notes);
+      const rows = rowsUnder(h).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]);
+      expect(rows.map(([name]) => name), g.head).toEqual(g.rows.map((r) => r.label));
+      if (!g.governments) expect(rows.map(([, text]) => text), g.head).toEqual(g.rows.map((r) => r.reading));
     });
-    LISTS.forEach(([head, list], i) => {
-      const h = heads[CATS.length + LADDERS.length + i];
-      expect(rowsUnder(h).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]), head)
-        .toEqual(list.map((r) => [r.label, r.reading]));
-    });
-    expect(heads[CATS.length + LADDERS.length].id).toBe('factions');
-    const notes = (i) => [...heads[CATS.length + LADDERS.length + i].parentElement.querySelectorAll(':scope > p')].map((p) => p.textContent);
-    expect(notes(0)).toEqual(['A power\'s category, not its name, decides its kind. Its kind shapes how it seizes or loses power, its people\'s roles, and how it answers events.']);
-    expect(notes(1)).toEqual([CD.governance.note]);
-    expect(notes(2)).toEqual([CD.powerStructure.note]);
-    expect(notes(3)).toEqual([CD.corruption.note]);
+    expect(heads[CATS.length + PARTS.findIndex((g) => g.head === 'Kinds of power')].id).toBe('factions');
+    expect(root.querySelector('[id="power"]').parentElement.querySelector('h2').textContent).toBe('Criminal capture');
     expect(root.querySelector('.sg-prose p')?.textContent).toMatch(/^No single slider picks an archetype: one appears only when several settings lean far enough its way\./);
     expect(['All', ...CATS].every((w) => [...root.querySelectorAll('button')].some((b) => b.textContent === w)), 'the category buttons').toBe(true);
     expect(ownInlineBreaches(root)).toEqual([]);
   });
 
-  it('under a search, shows exactly the rows the page showed before its rebuild, open, its counts equal to its rows', () => {
+  it('the governments: each power with its ways A to Z and their names by size; none under Organized Crime', () => {
+    const c = page();
+    const h = [...c.querySelectorAll('section > h2')].find((x) => x.textContent === 'Governments');
+    const facts = Object.fromEntries(rowsUnder(h).map((li) => [li.querySelector('.cx-name').textContent,
+      [...li.querySelectorAll('.cx-facts > div')].map((d) => [d.querySelector('dt').textContent, d.querySelector('dd').textContent])]));
+    expect(Object.keys(facts)).toEqual(['Artisans', 'Elders and Officials', 'Mages', 'Merchants', 'Military', 'Nobility', 'The Occupiers', 'Religion']);
+    expect(facts.Mages).toEqual([
+      ['Assembly', 'Conclave of Mages (Town and larger)'], ['Council', 'Arcane Council (Village to city), Arcane Senate (Metropolis)'],
+      ['Crown', 'Wizard Lord or Wizard Lady (Village to town), Wizard King or Wizard Queen (City and larger)'],
+      ['Office', 'Mage Warden (Village), Archmage (Town and larger)'], ['Steward', 'Tower Stewardship (Village and larger)'],
+    ]);
+    expect(facts['The Occupiers']).toEqual([['Office', 'Occupation Authority (Thorpe and larger)']]);
+    expect(h.parentElement.textContent).not.toMatch(/Organi[sz]ed Crime/);
+  });
+
+  it('under a search, shows the rows that hold the word, each roll in its order, open, its counts equal to its rows', () => {
     const before = {
-      trade: ['Merchant Republic', 'Trade Crossroads', 'Theocratic Economy', 'Holy Sanctuary', 'Merchant'],
-      military: ['Military Fortress', 'Secular Brutalism', 'State Crime', 'Crusader Synthesis', 'Magic Militarized', 'Military', 'Ordered'],
-      crime: ['State Crime', 'Crime Fills Vacuum', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy Crisis', 'None', 'Adversarial', 'Equilibrium', 'Corrupted', 'Capture', 'Criminal', 'Unstable'],
+      trade: ['Merchant Republic', 'Theocratic Economy', 'Trade Crossroads', 'Holy Sanctuary', 'Merchant'],
+      military: ['Magic Militarized', 'Military Fortress', 'Secular Brutalism', 'State Crime', 'Crusader Synthesis', 'Ordered', 'Military', 'Military'],
+      crime: ['Crime Fills Vacuum', 'State Crime', 'Unstable', 'Criminal', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy Crisis'],
       coup: ['Coup'],
-      legitimacy: ['Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy Crisis', 'None', 'Adversarial', 'Equilibrium', 'Corrupted', 'Capture'],
-      faith: ['Arcane Academy', 'Mage Theocracy', 'Religious'],
+      legitimacy: ['Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy Crisis'],
+      faith: ['Arcane Academy', 'Mage Theocracy', 'Religion', 'Religious'],
     };
     const c = page();
     const field = c.querySelector('input.cx-search');

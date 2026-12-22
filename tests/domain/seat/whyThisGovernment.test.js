@@ -22,6 +22,9 @@ describe('who holds the seat', () => {
     ['old_order', {}, 'The Merchants rule because the town is used to it, and no other power here is stronger.'],
     ['bad_name', {}, 'The Merchants rule because the town lost its trust in those who held the seat before.'],
     ['good_name', { others: [['Military', 45]] }, 'The Merchants rule because the town still trusts them, though the Military is stronger.'],
+    ['old_order_over', { others: [['Religion', 45]] }, 'The Merchants rule because the town is used to it, though Religion is stronger.'],
+    ['old_order_over', {}, 'The Merchants rule because the town is used to it.'],
+    ['strongest', { others: [['Religion', 40]] }, 'The Merchants rule because no other power here is stronger.'],
     ['good_name', {}, 'The Merchants rule because the town still trusts them.'],
     ['alone', { others: [], name: 'Elders', kind: 'government', tier: 'thorp' }, 'The Elders rule because no other power stands here.'],
   ]) {
@@ -65,6 +68,11 @@ describe('how they rule', () => {
 });
 
 describe('a reason the record denies is not said', () => {
+  test('the strength of the ruler, where another power has grown past it', () => {
+    expect(whyLineOf(place({ others: [['Religion', 45]] }))).toBe('They rule as a council, as merchants like it.');
+    expect(whyLineOf(place({ others: [['Religion', 45]], why: { seat: 'good_name', way: [{ key: 'near_equal' }] } })))
+      .toBe('The Merchants rule because the town still trusts them, though Religion is stronger. They rule as a council because Religion is too strong to be left out.');
+  });
   const far = { way: [{ key: 'far_ahead' }] };
   test('the printed shares', () => {
     expect(whyLineOf(place({ way: 'crown', power: 60, others: [['Religion', 20]], why: far }))).toContain('because there is no one they must share it with');
