@@ -183,7 +183,9 @@ describe('245: the reads of a balance and of a spend', () => {
 
   beforeAll(async () => {
     await db.exec(`insert into auth.users (id, email) values ('${ASKED}', 'asked@example.test');
-      insert into public.credit_ledger (user_id, kind, amount, source, created_at) select '${ASKED}', 'grant', 40, 'purchase', timestamptz '2026-01-01' + make_interval(mins => n) from generate_series(1, 4) n;`);
+      insert into public.credit_ledger (user_id, kind, amount, source, created_at) select '${ASKED}', 'grant', 100, 'purchase', timestamptz '2026-01-01' + make_interval(mins => n) from generate_series(1, 4) n;
+      -- old spends that name no grant
+      insert into public.credit_ledger (user_id, kind, amount, source) select '${ASKED}', 'spend', 1, 'narrative' from generate_series(1, 200);`);
     for (let i = 0; i < 12; i += 1) {
       await db.exec(asAccount(ASKED));
       await db.query("select public.spend_credits('narrative')");
