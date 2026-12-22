@@ -439,7 +439,7 @@ function twinListsOf(c) {
   for (const b of blocks) lists[`the rungs of ${words(b.querySelector('.lk-group__text'))}`] = [...b.querySelectorAll('tbody tr')].map((r) => words(r.querySelector('td')));
   lists['the jumps\' descriptions'] = [...c.querySelectorAll('.lk-power-roster button.lk-verb')].map((b) => c.querySelector(`[id="${b.getAttribute('aria-describedby')}"]`)?.textContent ?? null);
   // a card's houses as the live card draws them: only from an open fold (a live card draws its detail only when opened)
-  [...c.querySelectorAll('.lk-power-seat .lk-power-at')].filter((at) => at.querySelector('.lk-power-basis') && at.querySelector('details')?.open).forEach((at, n) => {
+  [...c.querySelectorAll('.lk-power-seat .lk-power-at')].filter((at) => at.querySelector('.lk-power-basis') && at.querySelector(':scope > .lk-fold--open')).forEach((at, n) => {
     lists[`the houses behind card ${n + 1}`] = [...at.querySelectorAll('.lk-power-basis')].flatMap((g) => [...g.querySelectorAll('.lk-roll__item')].map((h) => `${words(g.querySelector('.lk-power-why'))} / ${words(h)}`));
   });
   // the owner's panel, read by the group label each part stands under
@@ -865,7 +865,6 @@ describe('(h) EVERY NAME A LINK: a link to a power lands on its own roster entry
         const misses = [];
         const scrolled = vi.spyOn(Element.prototype, 'scrollIntoView');
         for (const [i, r] of roster.entries()) {
-          for (const d of c.querySelectorAll('details')) d.open = false;
           // the roster stands in the owner's order, so a power's own entry is found by its name, once
           const owns = [...c.querySelectorAll('.lk-power-roster section.lk-entry')].filter((e) => words(e.querySelector('.lk-entry__name')) === words({ textContent: r.name }));
           const own = owns[0];
@@ -873,8 +872,8 @@ describe('(h) EVERY NAME A LINK: a link to a power lands on its own roster entry
           scrolled.mockClear();
           await act(async () => { useStore.getState().focusEntity(factionIdFromName(r.name)); });
           const landed = scrolled.mock.contexts.filter((el) => el === own || el.contains?.(own));
-          const shut = own.closest('details') && !own.closest('details').open;
-          if (scrolled.mock.calls.length !== 1 || landed.length !== 1 || shut) misses.push(`${r.name}: landed ${scrolled.mock.calls.length} time(s), ${landed.length} on its own entry${shut ? ', left shut' : ''}`);
+          const shut = !!own.closest('details'); // RE-AIMED (NO FOLDS F10): a row stands open, so no fold holds it
+          if (scrolled.mock.calls.length !== 1 || landed.length !== 1 || shut) misses.push(`${r.name}: landed ${scrolled.mock.calls.length} time(s), ${landed.length} on its own entry${shut ? ', in a fold' : ''}`);
           await act(async () => { useStore.getState().clearFocusedEntity(); });
         }
         scrolled.mockRestore();
@@ -885,7 +884,7 @@ describe('(h) EVERY NAME A LINK: a link to a power lands on its own roster entry
       }
     }
   }, 600000);
-  test('each power\'s link lands on its own roster entry once, its fold opened', () => {
+  test('each power\'s link lands on its own roster entry once, its words standing open', () => {
     expect(now['look-city / owner'].rows).toBeGreaterThan(3);
     expect(Object.entries(now).flatMap(([at, r]) => r.misses.map((m) => `${at}: ${m}`))).toEqual([]);
   });
@@ -906,7 +905,7 @@ function AsTheApp({ settlement, viewer, children }) {
 }
 const offForm = (c) => {
   const links = [...c.querySelectorAll('button[data-entity-type], button[data-institution-link]')];
-  return { links: links.length, off: links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_hairline/.test(b.style.textDecorationColor || '')).map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
+  return { links: links.length, off: links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_ink-secondary/.test(b.style.textDecorationColor || '')).map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
 };
 describe('(i) THE LINK\'S FORM: every link the register draws reads the look\'s link form', () => {
   const now = {};
@@ -933,12 +932,12 @@ describe('(i) THE LINK\'S FORM: every link the register draws reads the look\'s 
 // ── (k) THE CONTROLS' NAMES (the chair's ruling of 00:50 UTC, E-70: a control named by its words alone) ─────────────
 /**
  * The ruling's two conditions, each an arm line, on both fixture towns, the owner's page and the players' page at rest:
- * the words a reader hears for a card's toggle and a roster row's toggle (each fold's summary) contain the power's name;
+ * the line of a card and of a roster row that hold more than their line (NO FOLDS F10: the open form's own line, no toggle) contains the power's name;
  * the jump stands in its roster entry's line, which opens on the power's name, and a press on it lands once on its power's
  * card. The jump's description is the live label word for word (the chair's ruling of 00:58 UTC): held as the list "the
  * jumps' descriptions" on every page of the table and of arm (j), against the live tab's own labels.
  */
-describe('(k) THE CONTROLS\' NAMES: each fold\'s words name its power; the jump stands on its power\'s line and lands on its card', () => {
+describe('(k) THE CONTROLS\' NAMES: each open card\'s line names its power and nothing folds; the jump stands on its power\'s line and lands on its card', () => {
   const now = {};
   beforeAll(async () => {
     await ready();
@@ -950,11 +949,12 @@ describe('(k) THE CONTROLS\' NAMES: each fold\'s words name its power; the jump 
         const view = await mount(page(PowerRegister, rec, props), rec, voices);
         const c = view.container;
         const misses = []; let toggles = 0; let jumps = 0;
-        const named = (summary, name) => { toggles++; if (!words(summary).includes(name)) misses.push(`a toggle does not name ${name}: "${words(summary)}"`); };
+        if (c.querySelector('details, summary')) misses.push('a fold stands on the page');
+        const named = (summary, name) => { toggles++; if (!words(summary).includes(name)) misses.push(`a line does not name ${name}: "${words(summary)}"`); };
         // the lists stand in the owner's order: a card is its power by its address, a roster row by its name
         const rowPower = (at) => roster.find((r) => r.name === words(at.querySelector('.lk-entry__name')));
-        [...c.querySelectorAll('.lk-power-seat .lk-power-at')].forEach((at) => { const sm = at.querySelector('details > summary'); if (sm) named(sm, powers.find((p) => `power-card-${factionIdFromName(p.name) || 'x'}` === at.querySelector('section.lk-entry')?.id)?.name); });
-        [...c.querySelectorAll('.lk-power-roster .lk-power-at')].forEach((at) => { const sm = at.querySelector('details > summary'); if (sm) named(sm, rowPower(at)?.name); });
+        [...c.querySelectorAll('.lk-power-seat .lk-power-at')].forEach((at) => { const sm = at.querySelector(':scope > .lk-fold--open > .lk-fold__summary'); if (sm) named(sm, powers.find((p) => `power-card-${factionIdFromName(p.name) || 'x'}` === at.querySelector('section.lk-entry')?.id)?.name); });
+        [...c.querySelectorAll('.lk-power-roster .lk-power-at')].forEach((at) => { const sm = at.querySelector(':scope > .lk-fold--open > .lk-fold__summary'); if (sm) named(sm, rowPower(at)?.name); });
         const scrolled = vi.spyOn(Element.prototype, 'scrollIntoView');
         for (const at of c.querySelectorAll('.lk-power-roster .lk-power-at')) {
           const verb = at.querySelector('button.lk-verb');
@@ -975,8 +975,8 @@ describe('(k) THE CONTROLS\' NAMES: each fold\'s words name its power; the jump 
       }
     }
   }, 600000);
-  test('each toggle names its power; each jump stands on its power\'s line and lands on its card once', () => {
-    expect(now['look-city / owner'].toggles, 'NON-VACUITY: the city\'s cards and rows fold').toBeGreaterThan(3);
+  test('each line names its power, no fold on the page; each jump stands on its power\'s line and lands on its card once', () => {
+    expect(now['look-city / owner'].toggles, 'NON-VACUITY: the city\'s cards and rows hold more than their line').toBeGreaterThan(3);
     expect(now['look-city / owner'].jumps, 'NON-VACUITY: the city\'s powers jump').toBeGreaterThan(1);
     expect(Object.entries(now).flatMap(([at, r]) => r.misses.map((m) => `${at}: ${m}`))).toEqual([]);
   });

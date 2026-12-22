@@ -61,7 +61,7 @@ function savedBeforeD2(t) {
 const byName = (/** @type {any} */ t, /** @type {string} */ n) => t.npcs.find((/** @type {any} */ c) => c.name === n);
 /** The person card, opened, as the owner's page prints it. @param {any} t @param {any} npc */
 function cardText(t, npc) {
-  const { container } = render(<NPCInlineCard npc={npc} pinnedIds={new Set()} settlement={t} />);
+  const { container } = render(<NPCInlineCard npc={npc} settlement={t} />);
   fireEvent.click(/** @type {Element} */ (container.querySelector('button[aria-expanded]')));
   const text = container.textContent || '';
   cleanup();

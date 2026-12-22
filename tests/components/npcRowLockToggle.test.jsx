@@ -9,8 +9,9 @@
  * store holding a stored lock in each form, so a surviving branch would have
  * something to show:
  *
- *   ROW      — no roster row offers a padlock or speaks a lock sentence; the PIN, a
- *              different promise (the AI leaves the prose alone), stays beside it.
+ *   ROW      — no roster row offers a padlock or speaks a lock sentence; the PIN that stood
+ *              beside it left too (the owner's words of 22:31 UTC on 2026-12-21, "Please
+ *              remove the pins."), so a row carries no control of either kind.
  *   NPCS     — the NPCs tab has no "Keep these people" / "Allow rerolls" control and
  *              no lock sentence; its Reroll stays, enabled, and dispatches.
  *   HISTORY  — the History tab has no "Keep this history" control; its Reroll stays.
@@ -47,6 +48,9 @@ const RETIRED_LOCK_WORDS = Object.freeze([
   'Locked. Rerolls keep this history.',
 ]);
 
+/** The pin's word and its two titles, retired on 2026-12-21. */
+const RETIRED_PIN_WORDS = Object.freeze(['Pin', 'The AI leaves this NPC unchanged.', 'The AI leaves a pinned NPC unchanged.']);
+
 /** Each stored form a lock ever took, so a surviving control has state to render. */
 const STORED_LOCK_MAPS = Object.freeze([
   { npcs: ['npc_1'] },
@@ -77,8 +81,6 @@ function mountNpcs(overrides = {}) {
     npcs: town.npcs,
     settlement: town,
     narrativeNote: null,
-    pinnedIds: new Set(),
-    onTogglePin: vi.fn(),
     canAuthorNpc: true,
     onRerollNPCs: vi.fn(),
     ...overrides,
@@ -109,7 +111,7 @@ afterEach(() => {
 });
 
 describe('ROW — no roster row carries a padlock (owner order 2026-09-17)', () => {
-  test('a stored lock in either form puts no lock control on a row, while the pin stays', () => {
+  test('a stored lock in either form puts no lock control on a row, and no pin', () => {
     for (const locks of STORED_LOCK_MAPS) {
       useStore.setState({ locks });
       const { container } = mountNpcs();
@@ -119,12 +121,11 @@ describe('ROW — no roster row carries a padlock (owner order 2026-09-17)', () 
       expect(row, 'no roster row for Bran Smith').toBeTruthy();
       const rowControls = [...row.querySelectorAll('.lk-verb')];
       const names = [...row.querySelectorAll('.lk-verb__hint')].map((n) => n.textContent || '');
-      // THE ANCHOR is the pin, which lives in the same row header the padlock sat in.
-      const pinTitle = names.find((t) => t.startsWith('The AI leaves a pinned NPC unchanged.'));
-      expect(pinTitle, 'the pin affordance is still on the row').toBeTruthy();
-      expect(rowControls.length, `a second row control is back under ${JSON.stringify(locks)}`).toBe(1);
-      for (const retired of RETIRED_LOCK_WORDS) {
-        expectAbsentWithAnchor(names, retired, pinTitle, `row padlock copy under ${JSON.stringify(locks)}`);
+      // THE ANCHOR is the person's name, which lives in the same row header the padlock and the pin sat in.
+      expect(rowControls.length, `a row control is back under ${JSON.stringify(locks)}`).toBe(0);
+      expect(names, `a row control's hint is back under ${JSON.stringify(locks)}`).toEqual([]);
+      for (const retired of [...RETIRED_LOCK_WORDS, ...RETIRED_PIN_WORDS]) {
+        expectAbsentWithAnchor(row.textContent, retired, 'Bran Smith', `row padlock and pin copy under ${JSON.stringify(locks)}`);
       }
       cleanup();
     }
@@ -242,16 +243,16 @@ describe('CONSOLIDATION — one count, one faction label, no tie fold', () => {
     const { toPublicSafe } = await import('../../src/domain/display/publicSafe.js');
     const secret = 'Skims the toll box every market day.';
     const town = townOf([{ ...roster()[0], secret: { what: secret } }, roster()[1]]);
+    // RE-AIMED (NO FOLDS F5): on a desk the card is the kit's open form, read with no press
     const openAlda = (container) => {
-      const row = personOf(container, 'Alda Reeve').querySelector('summary');
-      fireEvent.click(row);
+      expect(personOf(container, 'Alda Reeve').querySelector(':scope > .lk-fold--open'), 'the card stands open').toBeTruthy();
       return container.textContent;
     };
     const dmText = openAlda(mountNpcs({ npcs: town.npcs, settlement: town, canAuthorNpc: false }).container);
     cleanup();
     const projected = toPublicSafe(town);
     const playerText = openAlda(render(
-      <NPCsTab npcs={projected.npcs} settlement={projected} pinnedIds={new Set()} playerView publicDossier />,
+      <NPCsTab npcs={projected.npcs} settlement={projected} playerView publicDossier />,
     ).container);
     expect(dmText).toContain(secret);
     expectAbsentWithAnchor(playerText, secret, 'Alda Reeve', 'the player projection of the secret');

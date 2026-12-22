@@ -160,13 +160,13 @@ describe('127-35 (5): the people list\'s search box finds her by her printed off
     const town = withPublicProse(born, composePublicProse(born));
     const her = (town.npcs || []).find((/** @type {any} */ n) => n.name === HOLDER);
     mocks.store = storeFor(town, vi.fn);
-    const shown = (/** @type {string} */ q) => { const t = render(<NPCCategoryGroup category={her.category || 'notable'} group={[her]} search={q} pinnedIds={[]} onTogglePin={vi.fn()} settlement={town} />).container.textContent || ''; cleanup(); return t.includes(HOLDER); };
+    const shown = (/** @type {string} */ q) => { const t = render(<NPCCategoryGroup category={her.category || 'notable'} group={[her]} search={q} settlement={town} />).container.textContent || ''; cleanup(); return t.includes(HOLDER); };
     expect(shown('Elder Priestess'), 'by her printed office').toBe(true);
     expect(shown('Elder Priest'), 'by the stored word').toBe(true);
     expect(shown('Lord Mayor'), 'anti-vacuity: another office hides her').toBe(false);
     // a woman dean as 127-35 births her: role the face word "the dean" (the line's), title "the senior priestess" (127's form)
     const dean = { ...her, role: 'the dean', title: 'the senior priestess', institution: { ...her.institution, title: 'the dean' }, memberships: [] };
-    const shownDean = (/** @type {string} */ q) => { const t = render(<NPCCategoryGroup category={dean.category || 'notable'} group={[dean]} search={q} pinnedIds={[]} onTogglePin={vi.fn()} settlement={town} />).container.textContent || ''; cleanup(); return t.includes(HOLDER); };
+    const shownDean = (/** @type {string} */ q) => { const t = render(<NPCCategoryGroup category={dean.category || 'notable'} group={[dean]} search={q} settlement={town} />).container.textContent || ''; cleanup(); return t.includes(HOLDER); };
     expect(shownDean('senior priestess'), 'a dean by her printed title-role').toBe(true);
     expect(shownDean('the dean'), 'a dean by the stored word').toBe(true);
     const deanHits = (/** @type {string} */ q) => (searchDossier({ ...town, npcs: town.npcs.map((/** @type {any} */ n) => (n.name === HOLDER ? dean : n)) }, q, {}, {}).groups || []).flatMap((/** @type {any} */ g) => g.objects || []).filter((/** @type {any} */ o) => o.type === 'npc' && (o.names || []).includes(HOLDER));

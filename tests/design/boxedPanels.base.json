@@ -175,10 +175,6 @@
   "count": 1,
   "reason": "behind a closed door: REALM"
  },
- "components/new/NarrativeNote.jsx": {
-  "count": 1,
-  "reason": "dead: no page draws it"
- },
  "components/new/SummaryTab.jsx": {
   "count": 7,
   "reason": "dead: no page draws it"

@@ -286,5 +286,5 @@ smokeTab('PowerTab',    PowerTab,    s => ({ powerStructure: s.powerStructure, s
   { powerStructure: null, settlement: { name: 'X' } });
 smokeTab('ServicesTab', ServicesTab, s => ({ services: s.economicState?.institutionalServices || [], settlement: s }),
   { services: [], settlement: { name: 'X' } });
-smokeTab('NPCsTab',     NPCsTab,     s => ({ npcs: s.npcs || [], settlement: s, pinnedIds: [] }),
-  { npcs: [], settlement: { name: 'X' }, pinnedIds: [] });
+smokeTab('NPCsTab',     NPCsTab,     s => ({ npcs: s.npcs || [], settlement: s }),
+  { npcs: [], settlement: { name: 'X' } });

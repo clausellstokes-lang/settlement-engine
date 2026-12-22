@@ -1,10 +1,10 @@
 import { VoicesAudienceContext, useVoicesModule } from '../../primitives/CardVoice.jsx';
 import { tensionCardId } from '../../../domain/voices/cardIds.js';
-import React, { useContext, useState, useMemo } from 'react';
+import React, { useContext, useMemo } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicHistory.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SheetHead, SectionFold, Entry, FieldList, CommaLine, ClerksWord, Fold, Timeline, Verb, labelWords } from '../../organic/Devices.jsx';
+import { SheetHead, SectionFold, Entry, FieldList, CommaLine, ClerksWord, Unfolded, Timeline, Verb, labelWords } from '../../organic/Devices.jsx';
 import { NarrativeNote } from '../NarrativeNote';
 // THE GENERAL DESK IS REACHED THROUGH ITS ONE CALLER (the mount registry's ARM 2), which
 // also owns the §885.3 public gate: corpus prose is a PAID surface and this tab is not
@@ -39,8 +39,7 @@ const recencyLabel = yrs => yrs<=10?'Recent':yrs<=30?'Living memory':yrs<=80?'La
  * each of the three blocks a section fold, open at first paint as the live folds were; a tension an entry (its kind the
  * lead-in, its one severity word beside it, its sentence, its quote, its parties a comma line); the founding a field list
  * with its two sentences beneath; an event an entry in the annals (its years and its era in the margin, its name the
- * lead-in, its kind the clerk's word, its scale beside it), its lasting effects in the kit's small fold, one open at a
- * time; an event still relevant today wears the kit's one rubric rule; the strip of years the kit's timeline, its ends
+ * lead-in, its kind the clerk's word, its scale beside it), its lasting effects always beneath it (NO FOLDS F6); an event still relevant today wears the kit's one rubric rule; the strip of years the kit's timeline, its ends
  * "Founded" and "Now", each point's age at its tick with the strip's title, its kinds' words beneath. Every link in the
  * look's form (`LOOK_LINK_STYLE`).
  *
@@ -118,11 +117,10 @@ export function TensionRow({t, settlement}) {
 
 /**
  * One historical-event card (BUILD-W2-SEARCH U2), an entry of the annals. `h` is the settlement's history (the
- * still-relevant mark reads it); the tab owns which card is open and hands each card `isExp` and `onToggle`. A card with
- * lasting effects folds them in the kit's small fold: a press on its line opens or shuts it through `onToggle`, as the
- * live card's press did, and a link inside it follows its own address.
+ * still-relevant mark reads it). A card's lasting effects always stand beneath its line (NO FOLDS F6; the owner's words of
+ * 2026-12-21, "Remember there are no collapsible in the dossier."), and a link inside it follows its own address.
  */
-export function HistoryEventCard({evt, h, isExp, onToggle}) {
+export function HistoryEventCard({evt, h}) {
   const v = eventOf(evt, h);
   const stands = useFieldStands();
   // the event's part is its eye's address (K4b: never its place in the list)
@@ -130,10 +128,9 @@ export function HistoryEventCard({evt, h, isExp, onToggle}) {
   const desc = address && typeof evt?.description === 'string' ? ['description'] : null;
   const named = address && typeof evt?.name === 'string' ? ['name'] : null;
   const descStands = !desc || stands(address, desc);
-  // X-20 (c): a link to this event opens its detail and scrolls the card to the top. The tab
-  // owns which card is open, so focus asks it through `onToggle`, and only when closed.
+  // X-20 (c): a link to this event scrolls the card to the top.
   const evtId = eventIdFor(evt);
-  const { ref: focusRef } = useEntityFocus(evtId, () => { if (!isExp && evt.lastingEffects?.length) onToggle(); });
+  const { ref: focusRef } = useEntityFocus(evtId);
   const lead = (
     <>
       <p className="lk-entry__lead">
@@ -149,19 +146,8 @@ export function HistoryEventCard({evt, h, isExp, onToggle}) {
         {address && <PartMarks address={address} label={v.name || 'event'} eye quill />}</p></div>
     </>
   );
-  // The fold's line is the card's own control: its press goes to the tab (one card open at a time), never to the
-  // browser's own toggle, so the fold shows exactly the tab's state. A press on a link inside it is the link's.
-  const onPress = (e) => {
-    if (!v.effects || !e.target?.closest) return;
-    if (e.target.closest('a, button')) return;
-    const summary = e.target.closest('summary');
-    if (!summary || summary.parentElement?.parentElement?.parentElement !== e.currentTarget) return;
-    e.preventDefault();
-    onToggle();
-  };
   return (
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- the press is the fold's own summary's (a real control the keyboard reaches; Enter and Space fire this click); the section only routes it to the tab
-    <section ref={focusRef} id={evtId ? entityAnchor('event', { id: evtId }) : undefined} onClick={onPress}
+    <section ref={focusRef} id={evtId ? entityAnchor('event', { id: evtId }) : undefined}
       className={['lk-entry', 'lk-entry--keyed', v.open && 'lk-entry--crisis', 'lk-history-annal'].filter(Boolean).join(' ')}
       data-open-thread={v.open ? 'true' : undefined}>
       <div className="lk-entry__key">
@@ -170,14 +156,14 @@ export function HistoryEventCard({evt, h, isExp, onToggle}) {
       </div>
       <div className="lk-entry__body">
         {v.effects ? (
-          <Fold summary={lead} open={!!isExp}>
-            {/* The event's plot hooks live on the Plot Hooks tab (X-2). Printed while the card is open, as before. */}
-            {isExp&&<p className="lk-entry__line">
+          <Unfolded summary={lead}>
+            {/* The event's plot hooks live on the Plot Hooks tab (X-2). */}
+            <p className="lk-entry__line">
               <span className="lk-entry__label">{labelWords('Lasting effects')}</span> {address
                 ? v.effects.map((x, j) => <React.Fragment key={j}>{j > 0 && ' · '}<FieldWords part={address} field={['lastingEffects', j]}><HistoryMentions text={x} selfId={evtId}/></FieldWords></React.Fragment>)
                 : <HistoryMentions text={v.effects.join(' · ')} selfId={evtId}/>}
-            </p>}
-          </Fold>
+            </p>
+          </Unfolded>
         ) : lead}
       </div>
     </section>
@@ -188,7 +174,6 @@ export function HistoryEventCard({evt, h, isExp, onToggle}) {
 // re-styled was the Chronicle feed's first eight rows, so it is cut and the Chronicle tab
 // is the feed's one home. The router may still pass `recentEvents`; nothing reads it.
 export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier = false, playerView = false}) {
-  const [expandedEvent, setExpandedEvent] = useState(null);
   const stands = useFieldStands();
   // DS-GEN-9 (who this town is, and the one event it is still explained by), DS-GEN-14
   // (founded once, grown since) and DS-GEN-16 (what the record still carries forward).
@@ -256,7 +241,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
           }))} />
         </div>}
         <div className="lk-history-annals">
-          {sortedEvents.map((evt,i)=>isNameOnlyCard('event', evt) ? null : <HistoryEventCard key={i} evt={evt} h={h} isExp={expandedEvent===i} onToggle={()=>setExpandedEvent(expandedEvent===i?null:i)}/>)}<NameOnlyCards kind="event" cards={historicalEvents} className="lk-history-annal" />
+          {sortedEvents.map((evt,i)=>isNameOnlyCard('event', evt) ? null : <HistoryEventCard key={i} evt={evt} h={h}/>)}<NameOnlyCards kind="event" cards={historicalEvents} className="lk-history-annal" />
         </div>
         {/* ── DS-GEN-16 (history.legacy): the recent blow in living memory and the record's
             past-to-present link, UNDER the events they name (X-16). W5 construction 2026-11-07. */}

@@ -117,8 +117,8 @@ const MOUNTS = {
   defense: (s, a) => <DefenseTab settlement={s} narrativeNote={null} {...a} />,
   magic: (s, a) => <MagicTab settlement={s} {...a} />,
   viability: (s, a) => <ViabilityTab settlement={s} narrativeNote={null} {...a} />,
-  npcs: (s, a) => <NPCsTab npcs={s.npcs} settlement={s} narrativeNote={null} onRerollNPCs={null} pinnedIds={new Set()}
-    onTogglePin={null} canAuthorNpc={false} saveId={null} {...a} />,
+  npcs: (s, a) => <NPCsTab npcs={s.npcs} settlement={s} narrativeNote={null} onRerollNPCs={null}
+    canAuthorNpc={false} saveId={null} {...a} />,
   relationships: (s, a) => <RelationshipsTab settlement={s} narrativeNote={null} saveId={null} {...a} />,
   daily_life: (s, a) => <DailyLifeTab settlement={s} aiSettlement={null} {...a} />,
   traditions: (s, a) => <TraditionsTab settlement={s} saveId={null} {...a} />,

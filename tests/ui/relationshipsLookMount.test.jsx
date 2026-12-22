@@ -5,13 +5,13 @@
  * faces (the maker's page, the player view, a shared page) the tab is a kit page: each section a head the bookmarks read
  * (an `h2.lk-sechead__text` with its address), the neighbours' head with its "?"; each neighbour, contact, engagement,
  * tie and conflict an entry; the filters the kit's verbs; and none of the old tab's own boxes (an inline edge or ground, a
- * printed fold arrow). A tie and a neighbour keep their own open control (a button that says whether it is open, the
- * tie's spoken name unchanged) and the tie's role line keeps its hook. THE BOOKMARKS READ THE HEADS BY THE FRAME'S OWN DOOR
+ * printed fold arrow). A tie and a neighbour have no open control: their words always stand (NO FOLDS F2, F3); the tie's role
+ * line keeps its hook. THE BOOKMARKS READ THE HEADS BY THE FRAME'S OWN DOOR
  * (T-34 point 3 (e), with T-36 point 7 (d)): where the page prints four heads or more the frame lists them.
  */
 import React from 'react';
 import { describe, it, expect, afterEach, beforeEach } from 'vitest';
-import { render, cleanup, fireEvent, act } from '@testing-library/react';
+import { render, cleanup, act } from '@testing-library/react';
 import { useStore } from '../../src/store/index.js';
 import { RelationshipsTab } from '../../src/components/new/tabs/RelationshipsTab.jsx';
 import { entriesIn } from '../../src/components/organic/SectionList.jsx';
@@ -88,17 +88,21 @@ describe("the Relationships tab in the kit's devices, on every face", () => {
         expect(t.querySelector('.lk-word')?.textContent, 'its kind the clerk\'s word').toBeTruthy();
         expect(t.querySelector('[data-sf-chrome]')?.textContent, 'its role line keeps its hook').toBeTruthy();
       }
-      expect(container.querySelector('button[aria-label="Oren Vask and Ilsa Morrow"][aria-expanded="false"]'), 'the tie\'s own open control, its spoken name unchanged').toBeTruthy();
-      expect(container.querySelectorAll('section.lk-entry.lk-relationships-neighbour button[aria-expanded="false"]'), 'the neighbour\'s own open control').toHaveLength(1);
+      // RE-AIMED (NO FOLDS F2, F3; the owner's words of 2026-12-21, "Remember there are no collapsible in the dossier."): OLD the tie's and
+      // the neighbour's own open controls; NEW neither has one, and the words they held stand open (asserted below with no press).
+      expect(container.querySelector('[aria-expanded], details, summary'), 'nothing on the page folds').toBeNull();
+      expect(container.querySelectorAll('section.lk-entry.lk-relationships-neighbour'), 'the neighbour an entry').toHaveLength(1);
       expect(container.querySelectorAll('section.lk-entry.lk-relationships-contact'), 'the contact an entry').toHaveLength(1);
       expect(container.querySelectorAll('section.lk-entry.lk-relationships-engagement'), 'the engagement an entry').toHaveLength(1);
       expect(container.querySelectorAll('section.lk-entry.lk-relationships-conflict'), 'the conflict an entry').toHaveLength(1);
       const filters = [...container.querySelectorAll('button[aria-pressed]')];
       expect(filters.length, 'the filters').toBeGreaterThan(0);
       for (const f of filters) expect(f.classList.contains('lk-verb'), 'each filter a kit verb').toBe(true);
-      for (const b of [...container.querySelectorAll('button[aria-expanded="false"]')]) fireEvent.click(b);
-      expect(container.textContent, 'the neighbour\'s fold opens').toContain('A second market day.');
-      expect(container.textContent, 'the tie\'s fold opens').toContain('The guild wants Ilsa gone.');
+      // THE NEIGHBOUR'S FACTS (the chair's order of 00:11 UTC on 2026-12-22): each small label opens its line, as on People
+      const facts = [...container.querySelectorAll('.lk-relationships-neighbour .lk-relationships-list > .lk-entry__line')].map((p) => p.textContent);
+      expect(facts).toEqual(['Cause: A shared market.', 'Diplomatic status: Cordial.', 'Tensions: Tolls on the ford.', 'Opportunities: A second market day.']);
+      expect(container.textContent, 'the neighbour\'s words stand').toContain('A second market day.');
+      expect(container.textContent, 'the tie\'s words stand').toContain('The guild wants Ilsa gone.');
       for (const mark of ['▲', '▼', '▸']) expectAbsentWithAnchor(container.textContent, mark, 'Old Grudge', 'no printed fold arrow or bullet');
       expect(ownBoxes(container).map((el) => el.getAttribute('style')), 'no box of the old tab').toEqual([]);
     });

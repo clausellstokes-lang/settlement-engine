@@ -32,10 +32,9 @@
  *     roll reads no field of the store's town in any state; on the owner's face a card that prints a tie read the page's
  *     own ties; on every players' face the roll's page with the owner's record in the store equals its page with the store
  *     empty, word for word, and both equal the live page with the store empty.
- * Beside it: (f) THE CARDS AND THE PIN (every card shut at first paint; the pin a word, its hint the live title of each
- * state, a press pins or unpins and neither opens nor shuts the card, absent on every page that is not the owner's; the
- * tally's title); (g) THE COUNTER and THE TELLS (tests/design/dossierDeviceCeilings.test.jsx's definitions); (h) A LINK TO
- * A PERSON OPENS THAT PERSON'S CARD, its address held once; (i) THE LINK'S FORM (E-28 point 6).
+ * Beside it: (f) NO PIN (the owner's words of 22:31 UTC on 2026-12-21, "Please remove the pins.": no Pin on a card, no
+ * title of one and no tally on any page, though the save still holds the pins it stored); (g) THE COUNTER and THE TELLS (tests/design/dossierDeviceCeilings.test.jsx's definitions); (h) A LINK TO
+ * A PERSON LANDS ON THAT PERSON'S CARD, which stands open, its address held once; (i) THE LINK'S FORM (E-28 point 6).
  */
 import React from 'react';
 import { readFileSync } from 'node:fs';
@@ -85,22 +84,18 @@ const READER_ATTRS = ['title', 'aria-label', 'aria-description', 'alt', 'placeho
 const born = (settType, seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType }), null, { seed, customContent: {} });
 
 /**
- * WHAT THE HOST HANDS THE TAB (OutputContainer.jsx :: case 'npcs', its pin props and `npcAuthoringAllowed`), by its own
- * expressions over the page's two props: the owner's own saved dossier may author and pin; a shared page is read-only.
- * `mount` adds a hand-built case's own mount (pins held, edit mode, the realm's ledger in the store).
+ * WHAT THE HOST HANDS THE TAB (OutputContainer.jsx :: case 'npcs', its `npcAuthoringAllowed`), by its own
+ * expressions over the page's two props: the owner's own saved dossier may author; a shared page is read-only.
+ * `mount` adds a hand-built case's own mount (edit mode, the realm's ledger or old pins in the store).
  */
 const SAVE_ID = 'look-people-save';
-function hostOf(props, mount = {}) {
+function hostOf(props) {
   const readOnly = !!(props.publicDossier || props.playerView);
   const npcAuthoringAllowed = !props.publicDossier && !props.playerView;
   const saveId = readOnly ? null : SAVE_ID;
-  const pins = [];
   return {
-    pins,
     host: {
       onRerollNPCs: npcAuthoringAllowed ? () => {} : null,
-      pinnedIds: new Set(mount.pinned || []),
-      onTogglePin: (!readOnly && !props.playerView && saveId) ? (key) => { pins.push(key); } : null,
       canAuthorNpc: npcAuthoringAllowed,
       saveId,
     },
@@ -267,10 +262,10 @@ const PENDING = [
     apply: (root) => { for (const by of root.querySelectorAll(`${CARD} [data-testid="card-voice-by"]`)) by.remove(); } },
   { what: '"Reroll" without its arrow', why: 'E-70 point 7 (a) and (g)', waits: 'nothing: pre-ruled by the chair',
     apply: (root) => { for (const b of root.querySelectorAll('button')) if (norm(b.textContent) === '↺ Regenerate') b.textContent = 'Reroll'; } },
-  { what: 'the pin as a word ("Pin", "Pinned"), its hint the live title of each state', why: 'E-70 point 7 (c) and (g)', waits: 'nothing: pre-ruled by the chair',
+  { what: 'no pin', why: 'the owner\'s words of 22:31 UTC on 2026-12-21, "Please remove the pins."', waits: 'nothing: the owner\'s word',
     // LOOK PEOPLE 2's correction (named in STATE): the live pin is the one inside the card's own toggle; the secret's editor in edit
     // mode is also a span with a role of button and a title, and is not a pin
-    apply: (root) => { for (const p of root.querySelectorAll(`${CARD} > button span[role="button"][title]`)) p.append(p.getAttribute('title').startsWith('Pinned') ? 'Pinned' : 'Pin'); } },
+    apply: (root) => { for (const p of root.querySelectorAll(`${CARD} > button span[role="button"][title]`)) p.remove(); } },
   { what: 'on a players\' page a card prints no ties', why: 'E-70 point 7 (f) and (g)', waits: 'nothing: pre-ruled by the chair',
     apply: (root, ctx) => { if (ctx.players) for (const t of root.querySelectorAll('[data-testid="npc-card-ties"]')) t.remove(); } },
   { what: 'the head\'s count in the kit\'s head case ("63 key figures")', why: 'E-70 point 7 (a): a letter that changes case goes on the pending list', waits: 'nothing: pre-ruled by the chair',
@@ -383,7 +378,6 @@ async function readSide(side, p, host, store, mountOf) {
   out.ownFields = c.querySelectorAll('input, textarea, .lk-people-clear').length; // the page's own filter left (02:22 UTC)
   out.openEl = c.cloneNode(true);
   out.fields = tr.fields; out.storeFields = st ? st.fields : new Set();
-  out.pins = host.pins;
   unmount();
   return out;
 }
@@ -398,8 +392,8 @@ async function tablePage(p, T, mountOf = {}) {
   const stores = storesOf(p, T);
   const live = {}; const roll = {};
   // the live page with the store empty on a players' face, with the page's own record on the owner's (E-83 ruling 2)
-  live[stores[0].name] = await readSide('live', p, hostOf(p.props, mountOf).host, stores[0], mountOf);
-  for (const store of stores) roll[store.name] = await readSide('roll', p, hostOf(p.props, mountOf).host, store, mountOf);
+  live[stores[0].name] = await readSide('live', p, hostOf(p.props).host, stores[0], mountOf);
+  for (const store of stores) roll[store.name] = await readSide('roll', p, hostOf(p.props).host, store, mountOf);
   // on a players' face the roll owes what the live page prints with the store empty, in both states (E-83 ruling 2 (b))
   const against = (s) => (p.players ? live['the store empty'] : live[s]);
   for (const s of stores.map((x) => x.name)) {
@@ -453,7 +447,7 @@ const faultsOf = (res, at) => Object.entries(res).flatMap(([k, r]) => r.faults.s
 // ── (P2) THE HAND-BUILT CASES ────────────────────────────────────────────────────────────────────────────────────────
 /**
  * THE KINDS THE LIVE TAB TREATS APART THAT NO FIXTURE OR CORPUS TOWN CARRIES (the measure's row P(5)), each through every
- * state of the table: built on the thorp (one person, with a door) unless named. A town's change, or a MOUNT's (pins held,
+ * state of the table: built on the thorp (one person, with a door) unless named. A town's change, or a MOUNT's (old pins in the save,
  * edit mode, a realm whose wanderers' door is open: what the host and the store hand the page).
  */
 const person = (T, extra) => ({ ...structuredClone(T.npcs[0]), ...extra });
@@ -469,9 +463,11 @@ function realmOf(T, withRow) {
   }
   return { campaigns: [{ id: 'camp-look', settlementIds: [SAVE_ID], worldState }], saves: [{ id: SAVE_ID, name: T.name, settlement: T }] };
 }
+/** The owner's save as one stored before the pins left: it still holds the list. */
+const savesWithPins = (T) => [{ id: SAVE_ID, name: T.name, settlement: T, aiData: { pinnedNpcs: [String(T.npcs[0].id)] } }];
 const HAND_BUILT = {
   'no key figures': { town: (T) => { T.npcs = []; } },
-  'a pinned person (the tally, the pin pressed)': { mount: (T) => ({ pinned: [String(T.npcs[0].id)] }) },
+  'a save that still holds old pins (no pin, no tally)': { mount: (T) => ({ saves: savesWithPins(T) }) },
   'an edited person (a secret the maker rewrote)': { town: (T) => { T.npcs[0] = person(T, { secret: { what: 'Keeps a second ledger.' }, _userEdits: { 'secret.what': { originalValue: 'Owes the miller.' } } }); } },
   'edit mode (the secret\'s editor and the lifecycle panel)': { mount: () => ({ editMode: true }) },
   'a person the maker wrote (no house: the title beside the name, a role line, an archetype)': { town: (T) => {
@@ -503,46 +499,36 @@ const HAND_BUILT = {
 // switch with the old tab (TABS SWITCH A 1, T-19 point 2 (c): the comparing arms leave; the old tab's own tests hold the rebuilt
 // tab from then on). The arms below read the rebuilt tab alone.
 
-const LIVE_PINNED_TITLE = 'Pinned NPCs are protected from AI rewrites. Their goal and secret won\'t be rewritten.';
-describe('(f) THE PIN: a word at the lead\'s end, its hint the live title, a press pins or unpins and neither opens nor shuts the card; the owner\'s page alone', () => {
+describe('(f) NO PIN (the owner\'s words of 22:31 UTC on 2026-12-21, "Please remove the pins."): none on a card and no tally, though the save still holds old pins', () => {
   const now = {};
   beforeAll(async () => {
     await ready();
     const T = born('city', 'look-city');
-    const first = String(T.npcs[0].id);
     for (const st of FACE_STATES.filter((s) => s.name === 'the owner\'s page' || s.name === 'players at rest, stamped')) {
       const props = st.props;
       const voices = !props.playerView && !props.publicDossier ? 'owner' : 'reader';
       const rec = st.players ? (await pagesOf(T, { vi, states: [st.name] }))[0].record : T;
-      const store = { town: st.players ? null : structuredClone(T) };
-      const h = hostOf(props, { pinned: [first] });
-      const view = await mount(page(PeopleRoll, rec, props, h.host), rec, props, voices, store);
+      const store = { town: st.players ? null : structuredClone(T), saves: savesWithPins(T) };
+      const view = await mount(page(PeopleRoll, rec, props, hostOf(props).host), rec, props, voices, store);
       const c = view.container;
-      const pins = [...c.querySelectorAll(`section.lk-entry${CARD} summary button`)].filter((b) => /^(Pin|Pinned)$/.test(norm(b.querySelector('.lk-verb__text')?.textContent)));
-      const hints = pins.map((b) => [b.closest(CARD).id, norm(b.closest('.lk-verbline')?.querySelector('.lk-verb__hint')?.textContent)]);
-      const words = pins.map((b) => norm(b.querySelector('.lk-verb__text').textContent));
-      const tally = c.querySelector(`[title="${LIVE_PINNED_TITLE}"]`)?.textContent || null;
-      const pressed = [];
-      for (const b of pins.slice(0, 3)) {
-        const d = b.closest('details');
-        const was = d.open;
-        await act(async () => { fireEvent.click(b); });
-        pressed.push({ id: b.closest(CARD).id, stayed: d.open === was });
-      }
-      now[st.name] = { hints, words, pressed, keys: [...h.pins] };
+      now[st.name] = {
+        cards: c.querySelectorAll(`section.lk-entry${CARD}`).length,
+        words: [...c.querySelectorAll('button, [role="button"], .lk-verb__text, .lk-people-tally')].map((el) => norm(el.textContent)).filter((w) => /^(Pin|Pinned|\d+ pinned)$/i.test(w)),
+        titles: [...c.querySelectorAll('[title], .lk-verb__hint')].map((el) => el.getAttribute('title') || norm(el.textContent)).filter((w) => /\bpinned\b/i.test(w)),
+        addresses: [...c.querySelectorAll('[id$="-pin"]')].map((el) => el.id),
+      };
       unmount();
     }
   }, 600000);
-  test('on the owner\'s page each card\'s pin says its state in a word, hints the live title, and a press pins without opening or shutting the card', () => {
+  test('on the owner\'s page no card carries a pin or a pin\'s title, and the head no tally', () => {
     const o = now['the owner\'s page'];
-    expect(o.words.filter((w) => w === 'Pinned')).toHaveLength(1);
-    expect(o.pressed).toHaveLength(3);
-    expect(o.pressed.filter((x) => !x.stayed), 'a press of the pin opens or shuts the card').toEqual([]);
-    expect(o.keys).toHaveLength(3);
+    expect(o.cards).toBe(63);
+    expect(o).toMatchObject({ words: [], titles: [], addresses: [] });
   });
-  test('on a players\' page no pin, and the tally as the live page prints it', () => {
+  test('on a players\' page no pin and no tally', () => {
     const p = now['players at rest, stamped'];
-    expect(p.hints).toEqual([]);
+    expect(p.cards).toBeGreaterThan(0);
+    expect(p).toMatchObject({ words: [], titles: [], addresses: [] });
   });
 });
 
@@ -684,8 +670,9 @@ describe('(g) THE COUNTER: the roll\'s devices at or below the live People tab\'
   });
 });
 
-// ── (h) A LINK TO A PERSON OPENS THAT PERSON'S CARD ──────────────────────────────────────────────────────────────────
-describe('(h) A LINK TO A PERSON OPENS THAT PERSON\'S CARD: its address held once, the link landing there and opening it', () => {
+// ── (h) A LINK TO A PERSON LANDS ON THAT PERSON'S CARD, WHICH STANDS OPEN (RE-AIMED, NO FOLDS F5: a desk's card has no press; the
+// phone's fold, opened by a press, a link or a search, is held by tests/components/peopleOpenBySize.test.jsx) ──────────────────────────────────────────────────────────────────
+describe('(h) A LINK TO A PERSON LANDS ON THAT PERSON\'S CARD: its address held once, the card standing open before the link and after it', () => {
   const now = {};
   beforeAll(async () => {
     await ready();
@@ -698,14 +685,13 @@ describe('(h) A LINK TO A PERSON OPENS THAT PERSON\'S CARD: its address held onc
         const misses = [];
         const scrolled = vi.spyOn(Element.prototype, 'scrollIntoView');
         for (const npc of p.record.npcs || []) {
-          const own = [...c.querySelectorAll(CARD)].filter((el) => el.querySelector('details') && el.querySelector('.lk-entry__name')?.textContent === npc.name);
+          const own = [...c.querySelectorAll(CARD)].filter((el) => el.querySelector(':scope > .lk-fold--open') && el.querySelector('.lk-entry__name')?.textContent === npc.name);
           if (own.length !== 1) { misses.push(`${npc.name}: ${own.length} card(s)`); continue; }
           scrolled.mockClear();
           await act(async () => { useStore.getState().focusEntity(entityIdFor('npc', npc)); });
-          if (!own[0].querySelector('details').open) misses.push(`${npc.name}: the link left the card shut`);
+          if (!own[0].querySelector(':scope > .lk-fold--open') || own[0].querySelector('details, summary')) misses.push(`${npc.name}: the card is not open, or folds`);
           if (scrolled.mock.calls.length < 1) misses.push(`${npc.name}: the link did not land`);
           await act(async () => { useStore.getState().clearFocusedEntity(); });
-          own[0].querySelector('details').open = false;
         }
         scrolled.mockRestore();
         const ids = [...c.querySelectorAll('[id]')].map((el) => el.id);
@@ -715,7 +701,7 @@ describe('(h) A LINK TO A PERSON OPENS THAT PERSON\'S CARD: its address held onc
       }
     }
   }, 600000);
-  test('each person\'s card opened by a link to them', () => {
+  test('each person\'s card stands open and a link to them lands on it', () => {
     expect(now['look-city / the owner\'s page'].people).toBe(63);
     expect(Object.entries(now).flatMap(([at, r]) => r.misses.slice(0, 5).map((m) => `${at}: ${m}`))).toEqual([]);
   });
@@ -730,7 +716,7 @@ describe('(h) A LINK TO A PERSON OPENS THAT PERSON\'S CARD: its address held onc
 const LIVE_TOOLS = '[data-testid="dossier-unaffiliates"]';
 const offForm = (c) => {
   const links = [...c.querySelectorAll('button[data-entity-type], button[data-institution-link]')].filter((b) => !b.closest(LIVE_TOOLS));
-  return { links: links.length, off: links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_hairline/.test(b.style.textDecorationColor || '')).map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
+  return { links: links.length, off: links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_ink-secondary/.test(b.style.textDecorationColor || '')).map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
 };
 describe('(i) THE LINK\'S FORM: every link the roll draws reads the look\'s link form', () => {
   const now = {};

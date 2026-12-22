@@ -103,11 +103,9 @@ function openSupportAt(width, n = 25) {
   setViewport(width);
   const s = settlementWithHouses(n);
   render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />);
-  // THE SWITCH'S FORM (TABS SWITCH F 1, T-19 point 2 (c)): the power card is the kit's fold, its summary carrying the old
-  // toggle's spoken name, its body the detail
-  const card = document.querySelector('summary[aria-label="Merchant Guilds power details"]');
-  fireEvent.click(card);
-  const detail = card?.parentElement.querySelector(':scope > .lk-fold__body');
+  // RE-AIMED (NO FOLDS F10): the power card is the kit's open form, its body the detail, pressed nowhere
+  const card = [...document.querySelectorAll('.lk-power-seat .lk-power-at')].find((el) => el.querySelector('.lk-entry__name')?.textContent === 'Merchant Guilds');
+  const detail = card?.querySelector(':scope > .lk-fold--open > .lk-fold__body');
   expect(detail, 'the power card did not open').toBeTruthy();
   return detail;
 }

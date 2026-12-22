@@ -117,7 +117,7 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
       /** @type {Array<[string, any, (c: Element, name: string) => Element|null|undefined]>} */
       const KINDS = [
         ['npc', power, (c, name) => c.querySelector(`[id="${index.npcs.find((/** @type {any} */ n) => n.label === name || n.currentName === name)?.anchor}"] > .lk-fold--open`)],
-        ['faction', person, (c, name) => c.querySelector(`details[open] > summary[aria-label="${name} details"]`)],
+        ['faction', person, (c, name) => [...c.querySelectorAll('.lk-power-roster .lk-power-at > .lk-fold--open')].find((el) => el.querySelector('.lk-entry__name')?.textContent === name)],
       ];
       for (const [kind, other, open] of KINDS) {
         act(() => { useStore.setState({ ...EMPTY, ...held(other) }); });
@@ -134,7 +134,7 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
         }
         expect(link, `anti-vacuity: the page holds a link (${kind})`).toBeTruthy();
         const name = String(/** @type {Element} */ (link).getAttribute('aria-label')).replace(/^Go to /, '');
-        expect(open(container, name), `closed before the click (${kind})`).toBeFalsy();
+        expect(open(container, name), `not drawn before the click (${kind})`).toBeFalsy();
         fireEvent.click(/** @type {Element} */ (link));
         await settle();
         await waitFor(() => expect(open(container, name), `the reader's click opens it (${kind})`).toBeTruthy(), { timeout: 10000 });
@@ -147,7 +147,7 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
   test("the maker's own page (the control): a focus target in the store opens the person's card and the power's row", async () => {
     for (const [entry, open] of /** @type {Array<[() => any, (c: Element) => Element|null|undefined]>} */ ([
       [() => person, (c) => c.querySelector(`[id="${person.anchor}"]`)?.querySelector(':scope > .lk-fold--open')],
-      [() => power, (c) => c.querySelector(`details[open] > summary[aria-label="${power.label} details"]`)],
+      [() => power, (c) => [...c.querySelectorAll('.lk-power-roster .lk-power-at > .lk-fold--open')].find((el) => el.querySelector('.lk-entry__name')?.textContent === power.label)],
     ])) {
       act(() => { useStore.setState({ ...EMPTY, ...held(entry()) }); });
       const { container, unmount } = render(<OutputContainer settlement={town} readOnly saveId={SID} />);

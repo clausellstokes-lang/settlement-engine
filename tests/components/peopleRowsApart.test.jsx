@@ -32,7 +32,7 @@ const townOf = (npcs) => ({
 const person = (id, name, influence) => ({ id, name, role: 'reeve', influence, memberships: [{ power: 'Council', rank: 1 }] });
 const headerOf = (npcs) => {
   const town = townOf(npcs);
-  const { container } = render(<NPCsTab npcs={town.npcs} settlement={town} narrativeNote={null} pinnedIds={new Set()} />);
+  const { container } = render(<NPCsTab npcs={town.npcs} settlement={town} narrativeNote={null} />);
   const tally = [...container.querySelectorAll('span')].map((s) => s.textContent).find((t) => /^\d+ (high influence|moderate)/.test(t)) ?? '';
   return { tally, text: container.textContent };
 };
@@ -59,7 +59,7 @@ describe('HEADER — no influence tally (PAGE-1 CARD, F4)', () => {
 
 describe('CHIPS — two trait chips are two things', () => {
   const openCard = (npc) => {
-    const { container } = render(<NPCInlineCard npc={npc} pinnedIds={new Set()} />);
+    const { container } = render(<NPCInlineCard npc={npc} />);
     fireEvent.click(container.querySelector('button[aria-expanded]'));
     return container.textContent;
   };

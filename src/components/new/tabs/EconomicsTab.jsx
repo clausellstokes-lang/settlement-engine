@@ -3,7 +3,7 @@ import Button from '../../primitives/Button.jsx';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicEconomicsLedger.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionFold, FieldList, Account, Roll, MarkKey, Entry, GroupLabel, Fold, CommaLine } from '../../organic/Devices.jsx';
+import { SectionFold, FieldList, Account, Roll, MarkKey, Entry, GroupLabel, Unfolded, CommaLine } from '../../organic/Devices.jsx';
 import { DEVICE_CHOICES, TRANSIT_KEYS } from '../../../design/organic/deviceChoices.js'; import { orderByName } from '../../../design/organic/lookOrder.js';
 import { tokenCase } from '../labelLadder.js';
 import { useStore } from '../../../store/index.js';
@@ -311,7 +311,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
 
   return (
     <Surface as="article" className="lk-page lk-ledger-page">
-      {narrativeNote && <Fold summary="Narrative" open>{narrativeNote}</Fold>}
+      {narrativeNote && <Unfolded summary="Narrative">{narrativeNote}</Unfolded>}
 
       <LedgerHead eco={{ ...eco, economicComplexity: complexityLabelShown(eco) }} settlement={s} tradeLabel={v.tradeLabel}
         headerRung={deskProse.prosperityHeader} economyRung={deskProse.prosperityRung} />

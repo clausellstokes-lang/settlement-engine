@@ -69,8 +69,6 @@ const storeState = {
   showNarrative: false,
   setShowNarrative: vi.fn(),
   savedSettlements: [],
-  pinNpc: vi.fn(),
-  unpinNpc: vi.fn(),
   queueEdit: vi.fn(),
   userPrefs: { tableViewOpen: false },
   setUserPref: vi.fn(),
@@ -225,7 +223,10 @@ describe('the dossier search bar: mount, results in the body, keyboard path, aud
     const people = within(results.querySelector('[data-testid="search-group-npcs"]'));
     expect(people.getByRole('button', { name: 'NPCs' })).toBeTruthy();
     expect(people.getByText('Mara Voss')).toBeTruthy();
-    expect(within(results).getByRole('button', { name: 'Mara Voss and Odo Penn' })).toBeTruthy();
+    // RE-AIMED (NO FOLDS F3): the tie was found by its press's name; its words always stand now, so it is its entry, the two names in it
+    const tie = results.querySelector('[data-testid="search-group-relationships"] .lk-relationships-tie');
+    expect(tie?.textContent).toContain('Mara Voss');
+    expect(tie?.textContent).toContain('Odo Penn');
     // The hook card's text is whole, and her name inside it is a door to her card (X-20).
     const hooks = within(results.querySelector('[data-testid="search-group-plot_hooks"]'));
     expect(hooks.getByText((_, el) => el?.tagName === 'DIV' && el.textContent === 'Mara Voss needs the ledger found before the audit.')).toBeTruthy();
@@ -240,7 +241,7 @@ describe('the dossier search bar: mount, results in the body, keyboard path, aud
     expect(container.querySelector('#sf-panel-plot_hooks')).toBeTruthy();
   });
 
-  test('X-20 (c): the object whose name the reader typed renders fully expanded where it was found; a partial name does not', async () => {
+  test('X-20 (c): a person found by the search stands open where it was found, the name typed whole or in part (a desk)', async () => {
     const { default: OutputContainer } = await import('../../src/components/OutputContainer.jsx');
     const town = searchTown();
     town.npcs[1].structuralPosition = 'Odo keeps the tally sticks.';
@@ -250,16 +251,21 @@ describe('the dossier search bar: mount, results in the body, keyboard path, aud
     const exact = await findByRole('region', { name: 'Search results for Odo Penn' }, { timeout: 15000 });
     // RE-AIMED TO THE FOLD'S STATE (the owner's word of about 02:08 UTC on 2026-12-20: a result is drawn as its page draws it,
     // and the page's entry is a fold, which keeps its words in the page when shut; the twenty-fourth chair's ruling S0b):
-    // for the exact name the entry's fold is open and the line stands inside it; for a part of a name the fold is shut.
+    // for the exact name the entry's fold is open and the line stands inside it. RE-AIMED AGAIN (NO FOLDS F5): on a desk the page's
+    // entry is the open form, so for a part of a name the line stands open too; the phone's fold, shut for a part of a name, is held by
+    // tests/components/peopleOpenBySize.test.jsx.
     const people = within(exact.querySelector('[data-testid="search-group-npcs"]'));
     const line = people.getByText('Odo keeps the tally sticks.');
-    expect(line.closest('details.lk-fold')?.open, 'the exact name: the fold open, the line inside it').toBe(true);
-    // A fresh partial query (the reader cleared the field): the entry lands shut, as on its page.
+    expect(line.closest('.lk-fold--open'), 'the exact name: the open form, the line inside it').toBeTruthy();
+    expect(line.closest('details'), 'no fold').toBeNull();
+    // A fresh partial query (the reader cleared the field): the entry lands as on its page.
     fireEvent.keyDown(field, { key: 'Escape' });
     await waitFor(() => expect(field.value).toBe(''));
     fireEvent.change(field, { target: { value: 'Odo' } });
     const partial = await findByRole('region', { name: 'Search results for Odo' }, { timeout: 15000 });
-    expect(within(partial).getByText('Odo keeps the tally sticks.').closest('details.lk-fold')?.open, 'a part of the name: the fold shut').toBe(false);
+    const part = within(partial).getByText('Odo keeps the tally sticks.');
+    expect(part.closest('.lk-fold--open'), 'a part of the name: the open form too').toBeTruthy();
+    expect(part.closest('details'), 'no fold').toBeNull();
   });
 
   test('Enter opens the best result\'s owning tab and ends the search; a group header opens its tab', async () => {
