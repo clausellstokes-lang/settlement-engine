@@ -373,11 +373,11 @@ function RelPill({ type: relType }) {
   // tokenCase, not cap(): cap() keeps the underscore, so an unlisted engine type printed
   // 'Vassal_extraction' on the page. The dead `_relLabel` twin of this line is deleted.
   const labelStr = REL_LABELS[relType] || tokenCase(relType);
-  const color = relColor(relType);
+  const color = relType === 'trade_partner' ? palette.ink : relColor(relType); // no word in green
   return (
     <View
       style={{
-        backgroundColor: hexWithAlpha(color, 0.12),
+        backgroundColor: relType === 'trade_partner' ? 'transparent' : hexWithAlpha(color, 0.12),
         paddingHorizontal: 5,
         paddingVertical: 1.5,
         borderRadius: 2,

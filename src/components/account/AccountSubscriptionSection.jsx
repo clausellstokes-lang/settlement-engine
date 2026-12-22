@@ -85,7 +85,7 @@ export default function AccountSubscriptionSection({
             <div className="acct-list__label">{t('account.cardCurrentTier')}</div>
             <div className="acct-list__value" style={{
               fontFamily: serif_,
-              color: isElevated ? '#7c3aed' : auth.tier === 'premium' ? '#2a7a2a' : swatch['#6B5340'], // FIXES 7, i-4: the plan's name in the house ink (it was the gold, 2.2 to 1)
+              color: isElevated ? '#7c3aed' : swatch['#6B5340'], // FIXES 7, i-4: the plan's name in the house ink (it was the gold, 2.2 to 1)
               textTransform: 'uppercase',
             }}>
               {isElevated ? t('account.fullAccess') : getTierDisplayName(auth.tier)}
@@ -104,7 +104,7 @@ export default function AccountSubscriptionSection({
           </div>
           {!isElevated && creditBalance === 0 && freeNarrationUnused && (
             <div className="acct-list__note" style={{ color: swatch['#3A2F18'] }}>
-              <span style={{ color: swatch['#2A7A2A'], fontWeight: 700 }}>Your first narration is free.</span>
+              <span style={{ fontWeight: 700 }}>Your first narration is free.</span>
             </div>
           )}
         </div>
@@ -113,7 +113,7 @@ export default function AccountSubscriptionSection({
         <div className="acct-list__row">
           <div className="acct-list__head">
             <div className="acct-list__label">{t('account.cardSaves')}</div>
-            <div className="acct-list__value" style={{ color: swatch['#2A7A2A'] }}>
+            <div className="acct-list__value" style={{ color: swatch['#6B5340'] }}>
               {activeSaves} / {maxSaves === Infinity ? '\u221E' : maxSaves}
             </div>
           </div>
@@ -200,7 +200,7 @@ export default function AccountSubscriptionSection({
             {Object.values(getActivePacks()).map(p => {
               const key = p.key;
               const accent = p.tier === 'best'
-                ? '#2a7a2a'
+                ? INK
                 : p.tier === 'value' ? GOLD : SECOND;
               return (
                 <button key={key} type="button" onClick={() => handlePurchase(key)}

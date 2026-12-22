@@ -9,7 +9,7 @@
  */
 import { useState } from 'react';
 import { useStore } from '../../store/index.js';
-import { sans, serif_, FS, SP, R, INK, BODY, MUTED, BORDER, CARD, GOLD_DEEP, GREEN_DEEP } from '../theme.js';
+import { sans, serif_, FS, SP, R, INK, BODY, MUTED, BORDER, CARD, GOLD_DEEP } from '../theme.js';
 import Card from '../primitives/Card.jsx';
 import Button from '../primitives/Button.jsx';
 import { TEMPERAMENTS } from '../../domain/worldPulse/temperamentPresets.js';
@@ -59,7 +59,7 @@ export default function TemperamentPicker() {
               </div>
               <p style={{ fontFamily: sans, fontSize: FS.sm, color: BODY, lineHeight: 1.6, margin: `${SP.xs}px 0 0` }}>{t.description}</p>
               {applied === t.id && (
-                <p style={{ fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: GREEN_DEEP, margin: `${SP.xs}px 0 0` }}>
+                <p style={{ fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 0` }}>
                   The age is set. The world will move to this temper from here.
                 </p>
               )}

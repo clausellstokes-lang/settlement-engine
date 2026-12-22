@@ -52,14 +52,14 @@ import { cardPartAddress } from '../../../domain/editKit/partFields.js';
  *  from the tab (BUILD-W2-SEARCH U2, no behaviour change) so the dossier search styles a tie as
  *  this tab does. */
 export const relationshipTypeStyle=(t)=>({
-  ally:{color:'#1a5a28',bg:'#f0faf2',border:'#a8d8b0'},
+  ally:{color:'#1c1409',bg:'#faf8f4',border:'#e0d0b0'},
   rival:{color:'#8b1a1a',bg:'#fdf4f4',border:'#e8c0c0'},
   enemy:{color:'#5a0a0a',bg:'#fdf0f0',border:'#e0a0a0'},
   patron_client:{color:'#a0762a',bg:'#faf8e4',border:'#e0d090'},
   political:{color:'#2a3a7a',bg:'#f0f4ff',border:'#a8b8e8'},
   respect:{color:'#1a4a6a',bg:'#f0f8ff',border:'#a8c8e8'},
   debtor_creditor:{color:'#5a2a8a',bg:'#f8f4fd',border:'#d0b8e8'},
-  mentor_student:{color:'#2a5a2a',bg:'#f4faf4',border:'#b0d8b0'},
+  mentor_student:{color:'#1c1409',bg:'#faf8f4',border:'#e0d0b0'},
   family:{color:'#6a3a1a',bg:'#faf4ee',border:'#d8b898'},
 }[t]||{color:'#1a4a6a',bg:'#f0f8ff',border:'#a8c8e8'});
 

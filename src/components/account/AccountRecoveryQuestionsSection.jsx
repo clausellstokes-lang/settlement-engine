@@ -37,7 +37,7 @@ function ErrorBanner({ children }) {
 
 function OkBanner({ children }) {
   return (
-    <div style={{ padding: `${SP.sm}px ${SP.md}px ${SP.sm}px ${SP.md + 3}px`, fontSize: FS['14'], color: swatch.success }}>
+    <div style={{ padding: `${SP.sm}px ${SP.md}px ${SP.sm}px ${SP.md + 3}px`, fontSize: FS['14'], color: BODY }}>
       {children}
     </div>
   );

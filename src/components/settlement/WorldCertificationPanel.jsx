@@ -44,7 +44,7 @@ export default function WorldCertificationPanel({ presetId: presetIdProp } = {})
   const certified = view.status === 'certified';
   const measured = view.status === 'measured';
   const statusColor = certified
-    ? swatch.success
+    ? swatch.inkMag
     : measured
       ? swatch['#8A5A1A']
       : swatch.inkMag3;
@@ -67,7 +67,7 @@ export default function WorldCertificationPanel({ presetId: presetIdProp } = {})
             // kill-list ratchets): the certified state reads green, pending neutral.
             color: statusColor,
             background: CARD_ALT,
-            border: `1px solid ${certified || measured ? statusColor : BORDER}`,
+            border: `1px solid ${certified ? 'transparent' : measured ? statusColor : BORDER}`,
           }}
           data-testid="certification-status"
         >

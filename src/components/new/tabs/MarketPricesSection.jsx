@@ -28,7 +28,7 @@ import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
 const PRICE_TAG_COLOR = {
   dear: swatch['#8B1A1A'],
   steady: swatch['#A0762A'],
-  cheap: swatch['#1A5A28'],
+  cheap: swatch.inkMag,
 };
 
 /** @param {{ id:string,label:string,phrase:string,tag:'dear'|'steady'|'cheap' }} q */
@@ -44,7 +44,7 @@ function Movement(q, mobile) {
           through its phrase alone — a STEADY chip beside "a shade above" would
           contradict itself. */}
       {q.tag !== 'steady' && (
-        <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color,background:`${color}15`,padding:'0 5px'}}>{tokenCase(q.tag)}</span>
+        <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color,background:q.tag === 'cheap' ? 'transparent' : `${color}15`,padding:'0 5px'}}>{tokenCase(q.tag)}</span>
       )}
     </div>
   );
@@ -113,7 +113,7 @@ export default function MarketPricesSection({ prices }) {
       )}
       <div style={{display:'grid',gridTemplateColumns:'1fr',gap:10}}>
         {prices.exports.length > 0 && (
-          <TradeColumn heading="Sells (exports)" color={swatch.success} quotes={prices.exports} />
+          <TradeColumn heading="Sells (exports)" color={swatch.inkMag} quotes={prices.exports} />
         )}
         {prices.imports.length > 0 && (
           <TradeColumn heading="Buys (imports)" color={swatch.danger} quotes={prices.imports} />

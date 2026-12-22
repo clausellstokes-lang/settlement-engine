@@ -62,7 +62,7 @@ export function noteAria(tone) {
 }
 
 function Note({ children, tone = 'muted' }) {
-  const color = tone === 'danger' ? swatch.danger : tone === 'success' ? swatch.success : MUTED;
+  const color = tone === 'danger' ? swatch.danger : tone === 'success' ? BODY : MUTED;
   const aria = noteAria(tone);
   return (
     <div

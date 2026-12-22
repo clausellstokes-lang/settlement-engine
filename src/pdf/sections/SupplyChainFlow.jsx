@@ -31,8 +31,8 @@ Object.values(SUPPLY_CHAIN_NEEDS || {}).forEach((cat) => {
 });
 
 const STATUS = {
-  running:             { color: '#1a5a28', bg: '#f0faf2', border: '#a8d8b0', label: 'Running' },
-  operational:         { color: '#1a5a28', bg: '#f0faf2', border: '#a8d8b0', label: 'Running' },
+  running:             { color: '#1c1409', bg: '#faf8f4', border: '#d8c8a8', label: 'Running' },
+  operational:         { color: '#1c1409', bg: '#faf8f4', border: '#d8c8a8', label: 'Running' },
   entrepot:            { color: '#a0762a', bg: '#faf6ec', border: '#d8c090', label: 'Entrepot' },
   magically_sustained: { color: '#5a2a8a', bg: '#f8f0ff', border: '#c0a0e0', label: 'Magically Sustained' },
   vulnerable:          { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070' }, // W2: its word is the line's cause (wordsInUse, below)
@@ -45,7 +45,7 @@ const NO_STATE = { color: swatch['#6B5340'], bg: swatch['#FAF8F4'], border: swat
 const getStatus = (s) => (s === '' ? NO_STATE : STATUS[s] || STATUS.vulnerable);
 
 const MISSING = { color: '#9c8068', bg: '#f8f5f0', border: '#c8b898' };
-const EXPORT = { color: '#1a5a28', bg: '#f0faf2', border: '#88c880' };
+const EXPORT = { color: '#1c1409', bg: '#faf8f4', border: '#d8c8a8' };
 const OUTPUT = { color: '#6b5340', bg: '#faf8f4', border: '#d8c8a8' };
 
 function Node({ color, bg, border, dashed, italic, children }) {

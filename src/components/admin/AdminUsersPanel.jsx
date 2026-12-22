@@ -38,7 +38,7 @@ import { TextInputDialog } from '../primitives/Dialog.jsx';
 import AdminTwoKeyDialog from './AdminTwoKeyDialog.jsx';
 import AdminDirectMessageDialog from './AdminDirectMessageDialog.jsx';
 import {
-  INK, MUTED, BODY, BORDER, BORDER2, CARD_HDR, RED, GREEN, sans, serif_, SP, FS, swatch } from '../theme.js';
+  INK, MUTED, BODY, BORDER, BORDER2, CARD_HDR, RED, sans, serif_, SP, FS, swatch } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
@@ -300,7 +300,7 @@ export default function AdminUsersPanel({ supportDesk = false } = {}) {
         <p role="alert" style={{ fontSize: FS.sm, color: RED, fontFamily: sans }}>{error}</p>
       )}
       {status && (
-        <p style={{ fontSize: FS.sm, color: GREEN, fontFamily: sans }}>{status}</p>
+        <p style={{ fontSize: FS.sm, color: BODY, fontFamily: sans }}>{status}</p>
       )}
 
       {/* Results list */}

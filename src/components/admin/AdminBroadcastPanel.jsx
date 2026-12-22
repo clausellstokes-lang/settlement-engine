@@ -7,7 +7,7 @@ import { useCallback, useEffect, useId, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import Button from '../primitives/Button.jsx';
 import AdminTwoKeyDialog from './AdminTwoKeyDialog.jsx';
-import { INK, MUTED, BODY, RED, GREEN, BORDER, BORDER2, CARD_HDR, sans, SP, FS, swatch } from '../theme.js';
+import { INK, MUTED, BODY, RED, BORDER, BORDER2, CARD_HDR, sans, SP, FS, swatch } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
@@ -184,7 +184,7 @@ export default function AdminBroadcastPanel() {
       </p>
 
       {error && <p role="alert" style={{ color: RED, fontFamily: sans, fontSize: FS.sm }}>{error}</p>}
-      {status && <p role="status" style={{ color: GREEN, fontFamily: sans, fontSize: FS.sm }}>{status}</p>}
+      {status && <p role="status" style={{ color: BODY, fontFamily: sans, fontSize: FS.sm }}>{status}</p>}
 
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: SP.lg }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>

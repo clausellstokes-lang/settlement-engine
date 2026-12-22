@@ -61,7 +61,7 @@ export function CustomItemAttributes({ item, bucket }) {
   const mobile = useIsMobile();
   const chips = [];
   if (item.essential === true) {
-    chips.push({ label: 'Essential', color: '#1a4a20' });
+    chips.push({ label: 'Essential', color: swatch.inkMag });
   }
   if (item.magical === true) {
     chips.push({ label: 'Magical', color: swatch.magic });
@@ -90,7 +90,7 @@ export function CustomItemAttributes({ item, bucket }) {
   if (item.economicWeight) {
     chips.push({
       label: enumLabel(bucket, 'economicWeight', item.economicWeight),
-      color: '#1a5a28',
+      color: swatch.inkMag,
     });
   }
   if (item.foodImpact) {

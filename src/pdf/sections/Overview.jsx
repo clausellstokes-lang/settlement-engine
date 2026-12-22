@@ -528,7 +528,7 @@ function FoodBalanceBar({ fb, settlement = null }) {
         <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 1 }}>
           <Text style={{ ...type.caption, fontSize: pt['7.5'], width: 40 }}>Produced</Text>
           <View style={{ flex: 1, height: 4, backgroundColor: swatch['#F0E8D8'], borderRadius: 1 }}>
-            <View style={{ width: `${prodPct}%`, height: '100%', backgroundColor: palette.good }} />
+            <View style={{ width: `${prodPct}%`, height: '100%', backgroundColor: palette.goodBar }} />
           </View>
           <Text style={{ ...type.caption, fontSize: pt['7.5'], marginLeft: 4 }}>{foodFigure(prod)}</Text>
         </View>

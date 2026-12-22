@@ -91,7 +91,7 @@ export default function FeedbackWidget() {
 
       {sent ? (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: SP.sm, padding: SP.md }}>
-          <Check size={28} color={swatch.success} />
+          <Check size={28} color={BODY} />
           <div style={{ fontSize: FS.sm, color: BODY, textAlign: 'center', lineHeight: 1.5 }}>
             Message sent.
           </div>

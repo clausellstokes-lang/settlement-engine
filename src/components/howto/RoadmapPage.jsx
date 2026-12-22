@@ -26,7 +26,7 @@ import '../../styles/wash/wash-roadmap.css';
 import Button from '../primitives/Button.jsx';
 import { orderedRoadmap, ROADMAP_STATUS_LABELS } from '../../data/roadmapLedger.js';
 import {
-  GOLD_BG, GREEN_DEEP, GREEN_BG, BORDER, sans, FS, swatch,
+  GOLD_BG, INK, BORDER, sans, FS, swatch,
 } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
@@ -34,7 +34,7 @@ import { chromeFontSize } from '../../design/proseScale.js';
 // THE FLOORS (FIXES 1, rows i-45 and i-25; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the
 // words of "Under development" and "Exploring" in the house's #6B5340, which reaches 4.5 to 1 on each ground; ink only.
 const STATUS_STYLE = {
-  available: { color: GREEN_DEEP, bg: GREEN_BG },
+  available: { color: INK, bg: 'transparent' },
   building: { color: swatch['#6B5340'], bg: GOLD_BG },
   exploring: { color: swatch['#6B5340'], bg: 'transparent' },
 };

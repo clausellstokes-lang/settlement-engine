@@ -29,7 +29,7 @@ const DOMAIN_STYLE = {
   economy: { fg: '#8a5a10', label: 'Economy' },
   defense: { fg: '#8b1a1a', label: 'Defence' },
   power: { fg: '#5a3a8a', label: 'Power' },
-  services: { fg: '#1a5a28', label: 'Services' },
+  services: { fg: INK, label: 'Services' },
 };
 
 /**

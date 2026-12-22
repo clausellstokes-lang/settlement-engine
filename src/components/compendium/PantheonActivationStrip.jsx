@@ -26,7 +26,7 @@
 import { useStore } from '../../store/index.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { td } from '../../copy/deityAuthoring.js';
-import { BORDER, CARD, FS, GREEN, INK, MUTED, SECOND, sans, swatch } from '../theme.js';
+import { BORDER, CARD, FS, INK, MUTED, SECOND, sans, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -75,7 +75,7 @@ function Milestone({ on, label, detail, action }) {
   const mobile = useIsMobile();
   return (
     <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, padding: '6px 0' }}>
-      <span aria-hidden="true" style={{ marginTop: 1, flexShrink: 0, fontSize: FS.sm, fontWeight: 800, lineHeight: 1.4, color: on ? GREEN : MUTED }}>
+      <span aria-hidden="true" style={{ marginTop: 1, flexShrink: 0, fontSize: FS.sm, fontWeight: 800, lineHeight: 1.4, color: on ? INK : MUTED }}>
         {on ? '✓' : '○'}
       </span>
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -127,7 +127,7 @@ export default function PantheonActivationStrip() {
           data-testid="pantheon-activation-badge"
           style={{
             fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em',
-            color: live ? GREEN : MUTED, background: `${live ? GREEN : MUTED}14`, padding: '1px 8px',
+            color: live ? INK : MUTED, background: live ? 'transparent' : `${MUTED}14`, padding: '1px 8px',
           }}
         >
           {live ? td('activation.live') : td('activation.dormant')}

@@ -473,7 +473,7 @@ function FoodBalanceBlock({ fb, settlement = null }) {
         <View style={{ flex: 1 }}>
           <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted }}>PRODUCED</Text>
           <View style={{ height: 5, backgroundColor: swatch['#F0E8D8'], borderRadius: 1, marginTop: 1 }}>
-            <View style={{ width: `${prodPct}%`, height: '100%', backgroundColor: palette.good }} />
+            <View style={{ width: `${prodPct}%`, height: '100%', backgroundColor: palette.goodBar }} />
           </View>
           <Text style={{ ...type.caption, fontSize: pt['8'], marginTop: 1 }}>{foodFigure(prod)}</Text>
         </View>

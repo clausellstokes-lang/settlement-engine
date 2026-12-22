@@ -48,7 +48,7 @@ import { readShareVeil, writeShareVeil, clampHeldSnapshot } from '../domain/disp
 import { keepRowHides } from '../domain/display/rumorLift.js';
 import { readRowOverrides } from '../lib/saves.js';
 import useGalleryShareControls from '../hooks/useGalleryShareControls.js';
-import { BORDER, CARD, sans, SP, FS, GREEN, RED, INK, swatch } from './theme.js';
+import { BORDER, CARD, sans, SP, FS, RED, INK, swatch } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 // THE NEW LOOK (LOOK PANELS 7, unit (c)): the panel stands on the paper. Its notes, its details body, its three options and
 // the "Public" mark carry no fill and no edge box; their inks are read from the root (`organicVars.css`). PRESENTATION
@@ -269,7 +269,7 @@ export default function ShareToGallery({
       fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45,
     }}>
       {shareNarrated && hasNarrative
-        ? <Globe size={12} style={{ marginTop: 1, flexShrink: 0, color: GREEN }} />
+        ? <Globe size={12} style={{ marginTop: 1, flexShrink: 0, color: 'var(--oc-ink-body)' }} />
         : <Lock size={12} style={{ marginTop: 1, flexShrink: 0, color: 'var(--oc-ink-secondary)' }} />}
       <span>
         {shareNarrated && hasNarrative

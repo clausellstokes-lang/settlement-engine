@@ -75,8 +75,9 @@ describe('a snapshot restored', () => {
     const asked = vi.fn(() => new Promise((r) => { answer = r; }));
     useStore.setState({ revertToSnapshot: /** @type {any} */ (asked) });
     render(<VersionsTab save={rowOf(OV())} />);
-    fireEvent.click(screen.getByRole('button', { name: /revert/i }));
-    const yes = screen.getAllByRole('button', { name: /^revert$/i })[0];
+    // RE-AIMED (MERGE 2): the verb and the question's press by their new words (the second pass, sheet 10, rows 1162 to 1181)
+    fireEvent.click(screen.getByRole('button', { name: 'Restore this snapshot' }));
+    const yes = screen.getByRole('button', { name: 'Restore' });
     fireEvent.click(yes); fireEvent.click(yes);
     expect(asked).toHaveBeenCalledTimes(1);
     expect(screen.queryByText(t('errors.snapshotRestoreFail'))).toBeNull(); // anchored: the same line is found below

@@ -32,7 +32,7 @@ import CoverImageField from './CoverImageField.jsx';
 import WorldSectionToggles, { WORLD_SECTIONS } from './WorldSectionToggles.jsx';
 import Button from '../primitives/Button.jsx';
 import {
-  BORDER, BORDER2, CARD, CARD_ALT, sans, SP, FS, GREEN, GREEN_BG, RED, INK, BODY, MUTED } from '../theme.js';
+  BORDER, BORDER2, CARD, CARD_ALT, sans, SP, FS, RED, INK, BODY, MUTED } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
@@ -533,7 +533,7 @@ export default function MapShareEditor({
         <span style={{
           display: 'inline-flex', alignItems: 'center', gap: 5,
           padding: '4px 9px',
-          background: GREEN_BG, color: GREEN, border: `1px solid ${GREEN}`,
+          color: INK, border: '1px solid transparent',
           fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em',
         }}>
           Public
