@@ -99,3 +99,54 @@ describe('2. a map its plan no longer covers begins no share and changes none', 
     expect(await sharedMap(slug)).toBeNull();
   });
 });
+
+describe('3. what a shared map sends', () => {
+  const place = (settlementId, x) => ({ settlementId, x, y: 2 });
+  async function realm({ importable }) {
+    const [stands, banned, down, stranger] = [await town(MAKER, { name: 'Standing', way: 'none' }), await town(MAKER, { name: 'Barred', way: 'none' }), await town(MAKER, { name: 'Lowered', way: 'none' }), await town(SECOND, { name: 'Another', way: 'none' })];
+    const mapState = { fmgSnapshot: 'THE RAW FILE', seed: '7', customBackdrop: { imageUrl: 'https://example.test/m.webp', w: 10, h: 5 },
+      placements: { 1: place(stands, 1), 2: place(banned, 2), 3: place(down, 3), 4: place(stranger, 4), 5: { x: 1, y: 1 } }, labels: [{ t: 'LABEL' }], markers: [{ t: 'MARKER' }], forests: [{ t: 'FOREST' }] };
+    const id = await map(MAKER, { data: { campaign: { settlementIds: [stands, banned, down], mapState } } });
+    const [{ slug }] = await signedIn(MAKER, "select public.publish_map($1, 'map_with_campaign', null, null, $2, null, null, null, null, null, 'The realm in short') as slug", [id, importable]);
+    await server("select public.admin_set_content_banned($1, 'settlement', $2, true)", [ADMIN, banned]);
+    await server('select public.admin_soft_delete_settlement($1, $2, true)', [ADMIN, down]);
+    return { id, slug, stands };
+  }
+  it('import off: the members that stand, their places, the picture and the summary; no raw file, label, marker or forest; the list counts the same', async () => {
+    const { id, slug, stands } = await realm({ importable: false });
+    const d = await sharedMap(slug);
+    expect(d.members.map((m) => m.old_id)).toEqual([stands]);
+    expect(d.mapState).toEqual({ fmgSnapshot: true, seed: '7', customBackdrop: { imageUrl: 'https://example.test/m.webp', w: 10, h: 5 }, placements: { 1: place(stands, 1) } });
+    expect(d.realmArcSummary).toBe('The realm in short');
+    const tiles = await visitor('select slug, member_count from public.list_gallery_maps(0, 60)');
+    expect(tiles.find((t) => t.slug === slug).member_count).toBe(1);
+    // the share narrowed to the map alone
+    await signedIn(MAKER, "select public.publish_map($1, 'map')", [id]);
+    const alone = await sharedMap(slug);
+    expect(alone.realmArcSummary).toBeNull();
+    expect(alone.backdrop).toEqual({ fmgSnapshot: true, seed: '7', customBackdrop: { imageUrl: 'https://example.test/m.webp', w: 10, h: 5 } });
+    expect(JSON.stringify(alone)).not.toMatch(/RAW FILE|LABEL|MARKER|FOREST|The realm in short/);
+  });
+  it('import on: the labels, the markers and the forests as stored; the raw file never', async () => {
+    const { slug } = await realm({ importable: true });
+    const { mapState } = await sharedMap(slug);
+    expect([mapState.labels, mapState.markers, mapState.forests]).toEqual([[{ t: 'LABEL' }], [{ t: 'MARKER' }], [{ t: 'FOREST' }]]);
+    expect(mapState.fmgSnapshot).toBe(true);
+    const [{ d }] = await signedIn(READER, 'select public.import_gallery_map($1) as d', [slug]);
+    expect(d.mapState).toEqual(mapState);
+  });
+  it("the private link of a share narrowed to the map alone sends no realm's world, section or summary", async () => {
+    const { id } = await realm({ importable: false });
+    await q(`update public.saved_maps set gallery_share_world = true, gallery_world_snapshot = '{"schemaVersion": 1, "year": 7}', gallery_world_sections = '["calendar"]' where id = $1`, [id]);
+    const [{ s }] = await signedIn(MAKER, 'select public.share_map_unlisted($1) as s', [id]);
+    const read = async () => (await visitor('select public.get_unlisted_map($1) as d', [s]))[0].d;
+    expect(await read()).toMatchObject({ world_snapshot: { schemaVersion: 1, year: 7 }, world_sections: ['calendar'], realm_arc_summary: 'The realm in short' });
+    await q("update public.saved_maps set share_kind = 'map' where id = $1", [id]);
+    expect(await read()).toMatchObject({ id, world_snapshot: null, world_sections: null, realm_arc_summary: null });
+  });
+  it('a map with no raw file says none', async () => {
+    const id = await map(MAKER, { data: { mapState: { fmgSnapshot: null, customBackdrop: { imageUrl: 'https://example.test/n.webp' } } } });
+    const [{ slug }] = await signedIn(MAKER, 'select public.publish_map($1) as slug', [id]);
+    expect((await sharedMap(slug)).backdrop).toEqual({ customBackdrop: { imageUrl: 'https://example.test/n.webp' } });
+  });
+});

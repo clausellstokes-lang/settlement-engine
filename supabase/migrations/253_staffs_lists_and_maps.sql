@@ -10,6 +10,7 @@
 --
 --   1. a map staff took down is shared by no way, and one set private keeps no link.
 --   2. a map its plan no longer covers begins no share and changes none (148's and 168's bodies).
+--   3. what a shared map sends (225's, 045's, 232's and 168's bodies).
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -261,4 +262,315 @@ begin
   end loop;
   return new_slug;
 end;
+$$;
+
+-- -- 3. what a shared map sends (225's, 045's, 232's and 168's bodies) -----------------------------------------------
+create or replace function public.get_gallery_map(p_slug text)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  row      public.saved_maps;
+  v_camp   jsonb;
+  v_members jsonb;
+begin
+  select * into row from public.saved_maps where public_slug = p_slug and is_public = true;
+  if not found then return null; end if;
+  update public.saved_maps set view_count = view_count + 1 where id = row.id;
+
+  if row.share_kind = 'map_with_campaign' and row.gallery_share_campaign then
+    v_camp := coalesce(row.map_data->'campaign', row.map_data);
+    -- Member dossiers: public-safe via the SAME sanitizers as the settlement
+    -- gallery. settlementIds that aren't cloud rows (local-only) simply drop out.
+    -- 088: also project each member's public_slug so the client can cross-link a
+    -- member to its public gallery dossier (null when that member isn't published).
+    select jsonb_agg(jsonb_build_object(
+      'old_id',      s.id::text,
+      'name',        s.name,
+      'tier',        s.tier,
+      'public_slug', case when s.is_public then s.public_slug else null end,
+      -- 217 (17; SERVER-VEIL 21, C17): the share's hides read and applied as the page reads them
+      -- (18; SERVER-VEIL 24, D2): at the addresses the page reads them by
+      -- 225 (E1 card by card): a closed card is sent by its name alone, as on every read
+      -- (5) (EDIT MODE 16) the gone houses laid for the cut alone, which takes them off
+      'settlement',  (select public._closed_cards_cut(public._gallery_veil_fields(p.j, s.data, public._gallery_veil_drawn(s.gallery_member_overrides, s.data, p.j, null), false) || jsonb_build_object('goneInstitutions', public._gone_houses(s)), public._closed_cards(s))
+                        from (select public._gallery_sanitize_public_json(s.data) as j offset 0) as p),
+      'chronicle',   case when not (state is not null
+     and coalesce(state->>'phase', '') <> 'canon'
+     and coalesce(state->>'canonizedAt', '') = ''
+     and coalesce(state->'worldState'->>'canonizedAt', '') = '')
+                     -- 225 (EDIT MODE 13): the chronicle drops each line naming a house the cut removes, by the page's own rule
+                     then public._closed_chronicle_cut(public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', s.data), s.data, public._closed_cards(s)) else '[]'::jsonb end
+    )) into v_members
+    from public.settlements s
+    cross join lateral (select s.campaign_state as state) as member_state
+    where s.id::text in (
+      select jsonb_array_elements_text(coalesce(v_camp->'settlementIds', '[]'::jsonb))
+    )
+      -- CRITICAL (IDOR guard, 046): the owner may only ever expose their OWN
+      -- settlements. settlementIds is owner-controlled free-form jsonb and this
+      -- fn is SECURITY DEFINER (bypasses settlements RLS), so without this an
+      -- owner could list another user's settlement UUIDs and leak their dossiers.
+      and s.user_id = row.user_id
+      and s.access_state = 'active'
+      and s.moderation_banned_at is null and s.admin_deleted_at is null; -- 253
+
+    return jsonb_build_object(
+      'slug', row.public_slug, 'name', row.name, 'kind', row.share_kind,
+      'description', row.gallery_description, 'tags', to_jsonb(row.gallery_tags),
+      -- 088: cover image + realm-arc summary projected for the detail header.
+      'imageUrl', row.gallery_image_url, 'imageAlt', row.gallery_image_alt,
+      'realmArcSummary', row.gallery_realm_arc_summary,
+      -- ALLOWLIST the mapState fields the importer actually consumes (backdrop +
+      -- placements + the sharer's published annotations). layers/viewport (which
+      -- include GM display filters) are deliberately dropped; worldState /
+      -- regionalGraph are siblings under v_camp and NEVER included.
+      'mapState', (
+        select jsonb_strip_nulls(jsonb_build_object(
+          'fmgSnapshot',    case when jsonb_typeof(ms->'fmgSnapshot') <> 'null' then to_jsonb(true) end, -- 253: that there is one, never the file
+          'seed',           ms->'seed',
+          'customBackdrop', ms->'customBackdrop',
+          -- 253: the places of the members this read serves, and no other
+          'placements',     case when jsonb_typeof(ms->'placements') = 'object' then (
+                              select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb) from jsonb_each(ms->'placements') as e
+                               where (e.value ->> 'settlementId') in (select x.v ->> 'old_id' from jsonb_array_elements(coalesce(v_members, '[]'::jsonb)) as x(v))) end,
+          'labels',         case when row.gallery_importable then ms->'labels' end, -- 253: with the import alone
+          'markers',        case when row.gallery_importable then ms->'markers' end,
+          'forests',        case when row.gallery_importable then ms->'forests' end
+        )) from (select v_camp->'mapState' as ms) x
+      ),
+      -- 088: the shared-world panel is the STORED, pre-sanitized publish-time
+      -- artifact (gallery_world_snapshot / _sections): projected ONLY on the
+      -- owner's gallery_share_world opt-in, and NEVER a live read of
+      -- v_camp->'worldState' / 'regionalGraph' (those stay un-projected, per 046).
+      'world', case when row.gallery_share_world then jsonb_strip_nulls(jsonb_build_object(
+        'snapshot', row.gallery_world_snapshot,
+        'sections', coalesce(row.gallery_world_sections, '[]'::jsonb)
+      )) else null end,
+      'members', coalesce(v_members, '[]'::jsonb)
+    );
+  end if;
+
+  -- Default / kind='map' = blank-canvas backdrop only (Phase 1). 088: still carry
+  -- the cover image + rich description so a plain map share has a header too.
+  return jsonb_build_object(
+    'slug', row.public_slug, 'name', row.name, 'kind', row.share_kind,
+    'description', row.gallery_description, 'tags', to_jsonb(row.gallery_tags),
+    'imageUrl', row.gallery_image_url, 'imageAlt', row.gallery_image_alt,
+    'realmArcSummary', null, -- 253: the realm's, and this share is the map alone
+    'backdrop', public._gallery_map_backdrop(row.map_data)
+  );
+end $$;
+
+-- ── 9c. L5: a locked town begins no share and changes no way of sharing; a share can always be ended ──────────────
+-- 222's and 209's bodies, each changed by the test of the town's access alone; the three that end a share take none.
+create or replace function public.publish_settlement(target_id uuid)
+returns text                                          -- the slug
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  existing_slug text;
+  new_slug      text;
+  state         jsonb;
+  taken         text;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  -- Trust-boundary gate (059): a banned/disabled/soft-deleted account cannot
+  -- publish, even with a still-valid JWT.
+  if not public.account_is_active(auth.uid()) then
+    raise exception 'account is not active';
+  end if;
+
+  -- Owner check: the row must belong to the calling user.
+  select public_slug, campaign_state into existing_slug, state
+    from public.settlements
+    where id = target_id and user_id = auth.uid() and access_state = 'active';
+  if not found then
+    raise exception 'Not found or not owned by caller';
+  end if;
+
+  -- Canon gate (018, restored by 105): a settlement with a campaign lifecycle
+  -- may only be shared once canonized. Mirrors the client's isCampaignCanonized:
+  -- NULL campaign_state = no lifecycle = publishable.
+  if state is not null
+     and coalesce(state->>'phase', '') <> 'canon'
+     and coalesce(state->>'canonizedAt', '') = ''
+     and coalesce(state->'worldState'->>'canonizedAt', '') = ''
+  then
+    raise exception 'Only canonized settlements can be shared publicly';
+  end if;
+
+  -- 222: one way at a time. A players' link is parked (it opens the public page), never ended.
+  if existing_slug is null then
+    -- Mint a fresh slug; retry on the (vanishingly rare) collision.
+    loop
+      new_slug := public._make_public_slug();
+      begin
+        update public.settlements
+          set is_public = true,
+              public_slug = new_slug,
+              published_at = now(),
+              parked_unlisted_slug = coalesce(unlisted_slug, parked_unlisted_slug),
+              unlisted_slug = null,
+              visibility = 'public'
+          where id = target_id;
+        existing_slug := new_slug;
+        exit;
+      exception when unique_violation then
+        -- 222: only a taken public slug is cured by a new one; any other collision is raised, never looped on
+        get stacked diagnostics taken = constraint_name;
+        if taken is distinct from 'settlements_public_slug_unique' then raise; end if;
+      end;
+    end loop;
+  else
+    -- Re-publish (was unshared, now sharing again): keep the existing
+    -- slug so old links continue to resolve.
+    update public.settlements
+      set is_public = true,
+          published_at = now(),
+          parked_unlisted_slug = coalesce(unlisted_slug, parked_unlisted_slug),
+          unlisted_slug = null,
+          visibility = 'public'
+      where id = target_id;
+  end if;
+
+  return existing_slug;
+end;
+$$;
+
+create or replace function public._gallery_map_backdrop(p_map_data jsonb)
+returns jsonb language sql immutable set search_path = pg_temp as $$
+  select jsonb_strip_nulls(jsonb_build_object(
+    'fmgSnapshot',    case when jsonb_typeof(ms->'fmgSnapshot') <> 'null' then to_jsonb(true) end, -- 253: that there is one, never the file
+    'seed',           ms->'seed',
+    'customBackdrop',  ms->'customBackdrop'
+  ))
+  from (select coalesce(p_map_data->'campaign'->'mapState', p_map_data->'mapState', '{}'::jsonb) as ms) s;
+$$;
+
+create or replace function public.list_gallery_maps(
+  p_page         int   default 0,
+  p_page_size    int   default 24,
+  p_sort_key     text  default 'newest',
+  p_search_query text  default '',
+  p_filters      jsonb default '{}'::jsonb
+) returns table(
+  slug text, name text, kind text, description text, tags text[],
+  backdrop_kind text, thumb_url text, published_at timestamptz,
+  view_count int, import_count int, member_count int, importable boolean,
+  author_name text, image_url text, image_alt text,
+  at_war boolean, world_age text, aliveness int
+) language sql security definer set search_path = public, pg_temp as $$
+  with base as (
+    select
+      m.public_slug,
+      left(m.name, 480) as name,
+      m.share_kind,
+      left(m.gallery_description, 8000) as gallery_description,
+      case when m.gallery_tags is null then null
+           else coalesce((select array_agg(left(u.tag, 64) order by u.n)
+                            from unnest(m.gallery_tags) with ordinality as u(tag, n) where u.n <= 20), '{}'::text[]) end as gallery_tags,
+      -- 083: an FMG map with no customBackdrop still gets a tile image when it
+      -- carries a galleryThumb (the render-inert share snapshot). Both share the
+      -- { imageUrl, w, h } shape, so the projection is identical. We resolve the
+      -- mapState envelope inline (campaign-wrapped OR bare) — the same coalesce
+      -- _gallery_map_backdrop uses — to keep the thumb fallback confined to the
+      -- LIST/tile projection and OUT of get_gallery_map's import path.
+      case when (ms->'customBackdrop'->>'imageUrl') is not null
+             or (ms->'galleryThumb'->>'imageUrl') is not null
+           then 'image' else 'fmg' end as backdrop_kind,
+      left(coalesce(
+        ms->'customBackdrop'->>'imageUrl',
+        ms->'galleryThumb'->>'imageUrl'
+      ), 1000) as thumb_url,
+      m.published_at,
+      m.view_count,
+      m.import_count,
+      coalesce(m.gallery_importable, false) as importable,
+      -- author resolved live by owner id (076).
+      ap.external_name as author_name,
+      -- 088: the owner's cover image (separate from the auto thumb_url) so a tile
+      -- can show a curated cover.
+      case when char_length(m.gallery_image_url) <= 1000 then m.gallery_image_url end as image_url,
+      left(m.gallery_image_alt, 220) as image_alt,
+      -- 149: the campaign-card facets (088/147 columns). at_war coalesces false
+      -- (a boolean posture); world_age/aliveness stay NULL when never stamped
+      -- (unknown, not "fresh"/"dead").
+      coalesce(m.gallery_facet_at_war, false) as at_war,
+      m.gallery_facet_world_age as world_age,
+      m.gallery_facet_aliveness as aliveness,
+      case
+        when m.share_kind = 'map_with_campaign' and m.gallery_share_campaign then
+          (select count(*)::int
+             from public.settlements s
+            where s.id::text in (
+                  select jsonb_array_elements_text(
+                    case when jsonb_typeof(m.map_data->'campaign'->'settlementIds') = 'array'
+                         then m.map_data->'campaign'->'settlementIds'
+                         else '[]'::jsonb end))
+              and s.user_id = m.user_id
+              and s.access_state = 'active'
+              and s.moderation_banned_at is null and s.admin_deleted_at is null) -- 253
+        else 0
+      end as member_count
+    from public.saved_maps m
+    left join public.profiles ap on ap.id = m.user_id
+    -- 083: resolve the mapState envelope ONCE per row for the backdrop fallback.
+    cross join lateral (
+      select coalesce(m.map_data->'campaign'->'mapState', m.map_data->'mapState', '{}'::jsonb) as ms
+    ) mss
+    where m.is_public = true and m.public_slug is not null
+  )
+  select
+    public_slug, name, share_kind, gallery_description, gallery_tags,
+    backdrop_kind, thumb_url, published_at, view_count, import_count,
+    member_count, importable, author_name, image_url, image_alt,
+    at_war, world_age, aliveness
+  from base
+  where
+    (coalesce(p_search_query, '') = ''
+       or name ilike '%' || p_search_query || '%'
+       or coalesce(gallery_description, '') ilike '%' || p_search_query || '%'
+       or exists (select 1 from unnest(coalesce(gallery_tags, '{}')) t where t ilike '%' || p_search_query || '%'))
+    and (p_filters->'kind' is null or jsonb_array_length(p_filters->'kind') = 0
+         or share_kind in (select jsonb_array_elements_text(p_filters->'kind')))
+    and (p_filters->'backdrop' is null or jsonb_array_length(p_filters->'backdrop') = 0
+         or backdrop_kind in (select jsonb_array_elements_text(p_filters->'backdrop')))
+    and (p_filters->'tags' is null or jsonb_array_length(p_filters->'tags') = 0
+         or exists (select 1 from unnest(coalesce(gallery_tags, '{}')) t
+                    where lower(t) in (select lower(jsonb_array_elements_text(p_filters->'tags')))))
+    and (coalesce((p_filters->>'hasSettlements')::boolean, false) = false or member_count > 0)
+    and (coalesce((p_filters->>'importable')::boolean, false) = false or importable = true)
+  order by
+    case when p_sort_key = 'most_viewed'   then view_count   end desc nulls last,
+    case when p_sort_key = 'most_imported' then import_count end desc nulls last,
+    published_at desc,
+    -- 090: TOTAL, deterministic tiebreaker. public_slug is unique (045 partial
+    -- unique index) and non-null (the WHERE above), so tied rows page stably.
+    public_slug desc
+  limit greatest(1, least(coalesce(p_page_size, 24), 60))
+  offset greatest(0, coalesce(p_page, 0)) * greatest(1, least(coalesce(p_page_size, 24), 60));
+$$;
+
+create or replace function public.get_unlisted_map(p_slug text)
+returns jsonb
+language sql stable security definer set search_path = public, pg_temp
+as $$
+  select jsonb_build_object(
+    'id', m.id,
+    'name', m.name,
+    'slug', m.unlisted_slug,
+    'unlisted', true,
+    'share_kind', m.share_kind,
+    'description', m.gallery_description,
+    'tags', m.gallery_tags,
+    'image_url', m.gallery_image_url,
+    -- 253: the realm's own, and a share of the map alone sends none
+    'world_snapshot', case when m.share_kind = 'map_with_campaign' and m.gallery_share_world then m.gallery_world_snapshot else null end,
+    'world_sections', case when m.share_kind = 'map_with_campaign' and m.gallery_share_world then m.gallery_world_sections else null end,
+    'realm_arc_summary', case when m.share_kind = 'map_with_campaign' and m.gallery_share_world then m.gallery_realm_arc_summary else null end
+  )
+  from public.saved_maps m
+  where m.unlisted_slug = p_slug and m.visibility = 'unlisted'
+  limit 1;
 $$;
