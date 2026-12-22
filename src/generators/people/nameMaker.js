@@ -120,7 +120,7 @@ function weightsOf(row, standing, tier) {
 
 /** The woman's ending "-in" on a second part ("Müller", "Müllerin"; "Lange", "Langin"). */
 export const withWomansEnding = (/** @type {string} */ second) => (/in$/.test(second) ? second : `${second.replace(/e$/, '')}in`);
-/** A kindred's daughter's form (NAME FORMS B 1, N-27 point 3 (a)): "O'Reilly", "Ni Reilly"; "MacQuarrie", "NicQuarrie". */
+/** A kindred's daughter's form (NAME FORMS B 1, N-27 point 3 (a)): "O'Reilly", "Ní Reilly"; "MacQuarrie", "NicQuarrie". */
 /**
  * THE SLAVIC-INSPIRED WOMAN'S FORM (NAME FORMS B 2, N-28 point 3 (d)): the endings' table's where it holds the word ("Petrov",
  * "Petrova"; "Vladimirovich", "Vladimirovna"); else "-sky" takes "-skaya", "-ić" stands as her brothers bear it, and "-a" follows
@@ -129,7 +129,7 @@ export const withWomansEnding = (/** @type {string} */ second) => (/in$/.test(se
  */
 export const withTableWoman = (second, pools) => pools?.womanOf?.[second]
   || (/ić$/.test(second) ? second : /sky$/.test(second) ? second.replace(/sky$/, 'skaya') : `${second}a`);
-export const withDaughtersForm = (/** @type {string} */ second) => second.replace(/^O'(?=\p{Lu})/u, 'Ni ').replace(/^Mac(?=\p{Lu})/u, 'Nic'); // NAMES 4: "Ni", in English letters
+export const withDaughtersForm = (/** @type {string} */ second) => second.replace(/^O'(?=\p{Lu})/u, 'Ní ').replace(/^Mac(?=\p{Lu})/u, 'Nic'); // "Ní", with its accent (R92)
 /** THE TOWN'S LORD'S KINDRED (NAME FORMS B 1, N-18 point 5 (b)): the governing power's seat where that power is a noble lord, else none. */
 export const lordSeatOf = (/** @type {string | null | undefined} */ governing, /** @type {string | null | undefined} */ seat) => (governing && NOBLE_GOVERNING_POWERS.includes(governing) && seat) || null;
 
@@ -323,7 +323,7 @@ export function makeName(input, rows = NAME_FORM_ROWS, retry = 0) {
     : columns.woman === 'table' ? withTableWoman(second, row.pools) : withWomansEnding(second));
   const lead = brittonic && kind === 'father' ? (female ? brittonic.womanParticle : brittonic.particle) : (female ? columns.womanParticle ?? columns.particle : columns.particle);
   const markOf = () => row.marks.find((m) => m.standings.includes(standing) && (m.sex === 'any' || m.sex === input.gender) && (!m.people || (m.people === 'brittonic') === !!brittonic)
-    && (!m.old || /sixties|seventies/.test(String(input.age || ''))) && at(`mark:${m.mark}`) < m.share);
+    && (!m.old || /sixties|seventies/.test(String(input.age || ''))) && at(`mark:${plainLetters(m.mark)}`) < m.share);
   const whole = (/** @type {string} */ second) => { const mark = markOf(); return `${given} ${second}${mark ? ` ${mark.mark}` : ''}`; };
   if (kind === 'house') {
     // a noble power's card bears its power's seat (handed); any other bearer (a knightly servant, a great house's younger

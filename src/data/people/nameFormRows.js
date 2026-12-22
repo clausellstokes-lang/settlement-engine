@@ -232,8 +232,8 @@ const CELTIC_ROW = Object.freeze({
   },
   alone: { thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 3, town: 1 / 5, city: 1 / 10, metropolis: 1 / 10 },
   womanEnding: 1,
-  // NAMES 4: "the Younger" in the bearer's own language (ROWS-1 (iii)): a Gael's "Og", a Welsh-named man's "Fychan"
-  marks: [{ mark: 'Og', share: 1 / 25, standings: ['noble', 'servant', 'high', 'bishop', 'middling', 'country'], sex: 'male', people: 'gaelic' },
+  // NAMES 4: "the Younger" in the bearer's own language (ROWS-1 (iii)): a Gael's "Óg", a Welsh-named man's "Fychan"
+  marks: [{ mark: 'Óg', share: 1 / 25, standings: ['noble', 'servant', 'high', 'bishop', 'middling', 'country'], sex: 'male', people: 'gaelic' },
     { mark: 'Fychan', share: 1 / 25, standings: ['noble', 'servant', 'high', 'bishop', 'middling', 'country'], sex: 'male', people: 'brittonic' }],
   numbers: { words: [], share: 0 },
   pools: CELTIC_POOLS,

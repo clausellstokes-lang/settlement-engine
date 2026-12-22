@@ -5444,7 +5444,7 @@ export const NAMING_DATA = {
       "Ásmar",
       "Ásmód",
       "Ásniút",
-      "Asrid",
+      "Ásríd",
       "Ásvald",
       "Ásvid",
       "Atli",

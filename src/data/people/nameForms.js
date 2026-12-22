@@ -72,11 +72,10 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
       Object.freeze({ words: 'ferch', reads: 'father' }),
       Object.freeze({ words: 'the', reads: 'byname', plain: true }),
     ]),
-    marks: Object.freeze(['Og', 'Fychan', 'the Younger']), // NAMES 4: the mark in Irish and in Welsh; the English one stays read for a stored name
+    marks: Object.freeze(['Óg', 'Fychan', 'the Younger']), // NAMES 4: the mark in Irish and in Welsh; the English one stays read for a stored name
     // NAME FORMS B 1: the Celtic-inspired row's own given names of two words, in its one convention (NAMES 4: in English letters,
     // with the accents of the lists; every declared word is also read in its plain letters, as a stored name may hold it)
-    compoundGiven: Object.freeze(['Bé Bhinn', 'Bé Binn', 'Bé Fail', 'Dub Choblaig', 'Mael Coluim', 'Mael Sechnaill', 'Mael Muire', 'Gilla Crist', 'Mac Bethad',
-      'Bé Fáil', 'Máel Coluim', 'Máel Sechnaill', 'Máel Muire', 'Gilla Críst']),
+    compoundGiven: Object.freeze(['Bé Bhinn', 'Bé Binn', 'Bé Fáil', 'Dub Choblaig', 'Máel Coluim', 'Máel Sechnaill', 'Máel Muire', 'Gilla Críst', 'Mac Bethad']),
     // NAMES 4: the epithets, which stand after the given name with no particle: the Gaels' (a man's and a woman's form), the Welsh
     bynames: Object.freeze(['Ruadh', 'Dubh', 'Dhubh', 'Fionn', 'Fhionn', 'Beag', 'Bheag', 'Fada', 'Fhada', 'Liath', 'Donn', 'Dhonn', 'Farranta', 'Fharranta', 'Tostach',
       'Thostach', 'Luath', 'Fial', 'Fhial', 'Eagnaidh', 'Goch', 'Ddu', 'Gwyn', 'Wen', 'Bach', 'Fach', 'Hir', 'Llwyd', 'Hael', 'Doeth', 'Ddoeth',
