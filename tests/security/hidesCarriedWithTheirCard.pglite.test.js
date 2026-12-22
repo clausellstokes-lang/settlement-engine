@@ -77,7 +77,10 @@ const NOT_THE_WORLDS = { name: 'its name', faction: 'its name', category: 'its o
 
 describe("the list of what the world writes, held to its writers' code", () => {
   it('names every key they lay on a card', async () => {
-    const [{ src }] = (await db.query("select prosrc as src from pg_proc where oid = 'public._hides_carried(jsonb,jsonb,text[])'::regprocedure")).rows;
+    // a later file may lay its own step round the function; the list is read where it stands
+    const holds = (await db.query("select prosrc as src from pg_proc where proname like '_hides_carried%' and prosrc ~ 'moved constant text'")).rows;
+    expect(holds.length).toBe(1);
+    const [{ src }] = holds;
     const listed = [...src.match(/moved constant text\[\] := array\[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
     const written = writtenOnCards();
     expect(written.length).toBeGreaterThan(20);
