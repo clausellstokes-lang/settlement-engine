@@ -105,7 +105,7 @@ describe('a Founding World fork keeps the card\'s five priorities', () => {
   test('both fork doors pass the sample-fork intent (the condition is reached from each)', () => {
     const read = (/** @type {string} */ rel) => codeOnly(readFileSync(join(process.cwd(), rel), 'utf8'));
     const library = read('src/components/SettlementsPanel.jsx');
-    expect(library).toMatch(/generateSettlement\(seed,\s*\{\s*intent:\s*GENERATION_INTENT_SAMPLE_FORK\s*\}\)/);
+    expect(library).toMatch(/generateSettlement\(seed,\s*\{\s*intent:\s*GENERATION_INTENT_SAMPLE_FORK,\s*config:\s*forkedConfig\s*\}\)/);
     const create = read('src/hooks/useSampleFork.js') // the act moved here from generate/FoundingWorlds.jsx (ruling 1, 2026-12-08);
     expect(create).toMatch(/generate\(seed,\s*\{\s*intent:\s*GENERATION_INTENT_SAMPLE_FORK,/);
   });

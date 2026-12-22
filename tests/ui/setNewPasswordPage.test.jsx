@@ -54,15 +54,15 @@ describe('SetNewPasswordPage', () => {
     fireEvent.change(pw, { target: { value: 'abc' } });
     fireEvent.change(confirm, { target: { value: 'abc' } });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^set password$/i })); });
-    expect(screen.getByText(/at least six characters/i)).toBeTruthy();
+    expect(screen.getByText(/at least eight characters/i)).toBeTruthy();
     expect(authUpdatePassword).not.toHaveBeenCalled();
   });
 
   it('rejects a mismatch between the two fields', async () => {
     await renderPage();
     const [pw, confirm] = fields();
-    fireEvent.change(pw, { target: { value: 'hunter2' } });
-    fireEvent.change(confirm, { target: { value: 'hunter3' } });
+    fireEvent.change(pw, { target: { value: 'hunter22' } });
+    fireEvent.change(confirm, { target: { value: 'hunter33' } });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^set password$/i })); });
     expect(screen.getByText(/do not match/i)).toBeTruthy();
     expect(authUpdatePassword).not.toHaveBeenCalled();
@@ -71,10 +71,10 @@ describe('SetNewPasswordPage', () => {
   it('updates the password and shows the success close on a valid match', async () => {
     await renderPage();
     const [pw, confirm] = fields();
-    fireEvent.change(pw, { target: { value: 'hunter2' } });
-    fireEvent.change(confirm, { target: { value: 'hunter2' } });
+    fireEvent.change(pw, { target: { value: 'hunter22' } });
+    fireEvent.change(confirm, { target: { value: 'hunter22' } });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^set password$/i })); });
-    expect(authUpdatePassword).toHaveBeenCalledWith('hunter2');
+    expect(authUpdatePassword).toHaveBeenCalledWith('hunter22');
     expect(await screen.findByText(/^password set\.$/i)).toBeTruthy();
   });
 });

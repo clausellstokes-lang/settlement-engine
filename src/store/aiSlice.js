@@ -32,6 +32,7 @@
 import { persistSaveUpdate } from './campaignSliceShared.js';
 import { settlementFingerprint } from '../lib/settlementFingerprint.js';
 import { getAiCostForModel, isFastModelPreference } from '../config/pricing.js';
+import { freeNarrationModel, readFreeNarrationUnused } from '../lib/freeNarration.js';
 import { track, EVENTS } from '../lib/analytics.js';
 // researchCapture.js is reached through import() only (captureAiPolished below), the house
 // idiom saveMoments.js / settlementRenameHelpers.js / canonLifecycleTelemetry.js already use.
@@ -299,9 +300,16 @@ export const createAiSlice = (set, get) => ({
     const cost = getAiCostForModel('narrative', modelPreference);
     const elevated = get().isElevated();
     if (!elevated && creditBalance < cost) {
-      set(state => { state.aiError = `Insufficient credits (need ${cost}, have ${state.creditBalance})`; });
-      track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: 'credits' });
-      return;
+      // THE FREE FIRST NARRATION (MEND 2 (D)): the refusal gives way while the server's own mark says the account's free
+      // one is unused and its model is a standard one. The server stays the judge: it claims it, or refuses by its price.
+      const free = freeNarrationModel(modelPreference) && await readFreeNarrationUnused(get().auth?.user?.id);
+      // The settlement changed, or another run began, while the mark was read: this press is over.
+      if (get().aiLoading || get().settlement !== settlement) return;
+      if (!free) {
+        set(state => { state.aiError = `Insufficient credits (need ${cost}, have ${state.creditBalance})`; });
+        track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: 'credits' });
+        return;
+      }
     }
 
     track(EVENTS.AI_GENERATION_STARTED, {

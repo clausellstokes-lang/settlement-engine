@@ -18,6 +18,7 @@
 import { useEffect, useState } from 'react';
 import { auth as authService } from '../../lib/auth.js';
 import { t } from '../../copy/index.js';
+import { PASSWORD_MIN_LENGTH } from '../../lib/passwordRule.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import {
@@ -134,7 +135,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
       setPwError(t('errors.pwEnterBoth'));
       return;
     }
-    if (newPw.length < 8) {
+    if (newPw.length < PASSWORD_MIN_LENGTH) {
       setPwError(t('errors.pwTooShort'));
       return;
     }

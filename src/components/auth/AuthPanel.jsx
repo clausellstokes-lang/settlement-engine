@@ -25,6 +25,7 @@ import { GOLD, GOLD_DEEP, SECOND, MUTED, BORDER, sans, SP, FS, swatch } from '..
 import { isConfigured } from '../../lib/supabase.js';
 import { getTierDisplayName } from '../../config/pricing.js';
 import { flag } from '../../lib/flags.js';
+import { PASSWORD_MIN_LENGTH } from '../../lib/passwordRule.js';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -183,7 +184,7 @@ export default function AuthPanel({
 
   const handleSignUp = async () => {
     if (!email.trim() || !password) return;
-    if (password.length < 6) { setError(t('auth.error.passwordTooShort')); return; }
+    if (password.length < PASSWORD_MIN_LENGTH) { setError(t('auth.error.passwordTooShort')); return; }
     // Confirm-password mismatch guard: a typo'd password would otherwise create
     // an account the user can never sign back into. Block submit and say so.
     if (password !== confirmPassword) { setError(t('auth.error.passwordMismatch')); return; }

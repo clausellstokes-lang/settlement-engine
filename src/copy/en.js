@@ -345,7 +345,7 @@ export const en = Object.freeze({
       // what to do, with no blame. Formal register, no contractions (auth copy).
       // The catch sites keep `e.message || t(...)` so an upstream lib message
       // still wins; only these literals moved off the handler.
-      passwordTooShort: 'Your password must be at least six characters.',
+      passwordTooShort: 'Your password must be at least eight characters.',
       emailMayExist:    'That email may already have an account. Sign in, or reset your password.',
       passwordMismatch: 'Those passwords do not match.',
       passwordRequired: 'Enter a new password.',
@@ -741,6 +741,8 @@ export const en = Object.freeze({
     // The price alone (the chair's N-136 point 2 (g)): a price is a promise; the working and the
     // reassurance that stood beside it went.
     inlineHint:   '{cost} credits',
+    // In the price's place while the account's free narration is unused (MEND 2 (D)), in the Account page's own words.
+    freeHint:     'Your first narration is free.',
     // Regenerate verbs (migrated from copy/strings.js `ai.*`).
     regenerateCta:  'Narrate again',
     regenerateHint: '{cost} credits · replaces the prose',
@@ -933,6 +935,18 @@ export const en = Object.freeze({
   // ── Account page ─────────────────────────────────────────────────────────
   account: {
     setDisplayName:        'Set display name',
+    // The public name's own form (MEND 2 (M); the chair's words, HELD). Each press's spoken name starts with its printed word.
+    publicName: 'Public name',
+    publicNameChange: 'Change public name',
+    publicNameSave: 'Save public name',
+    publicNameCancel: 'Cancel the change',
+    publicNameRule: '3 to 24 letters, numbers or underscores. Links to your page under the old name stop leading to you.',
+    publicNameRefusal: {
+      taken: 'That name is taken. Choose another.',
+      notAllowed: 'That name cannot be used. Choose another.',
+      rule: 'Use 3 to 24 letters, numbers or underscores.',
+      failed: 'The name was not changed. Try again.',
+    },
     subscriptionHeading:   'Subscription',
     profileHeading:        'Profile',
     cardCurrentTier:       'Plan',
@@ -1156,7 +1170,7 @@ export const en = Object.freeze({
     buybackStartFail:    'The buyback did not start. Try again.',
     buybackFail:         'The buyback did not finish. Try again.',
     pwEnterBoth:         'Enter your current and new password.',
-    pwTooShort:          'Your new password must be at least 8 characters.',
+    pwTooShort:          'Your password must be at least eight characters.',
     pwMismatch:          'The new passwords do not match.',
     cropPrepFail:        'Could not prepare the image for cropping.',
     cropExportFail:      'Could not export the cropped image. The source may not allow cross-origin use.',
