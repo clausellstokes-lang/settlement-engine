@@ -74,8 +74,8 @@ function RegisterMentions({ text: said, selfId = null, structural = false }) {
   if (typeof said !== 'string' || !said) return said ?? null;
   const text = thorpePrinted(said);
   const segments = linkMentions(text, index, scope, { selfId, structural });
-  if (segments.length === 1 && segments[0].type === 'text') return text;
-  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+  if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text); // the mark turns as it is printed, after the names are found
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
 }
 
 /** ProseBlock.jsx, in the kit's type: one position's lines woven into one paragraph. */
@@ -459,7 +459,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
     at.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
   }, [focusedEntity?.ts, focusIndex, toHead]);
 
-  if (!r) return <Surface as="article" className="lk-page lk-power-page"><p className="lk-power-caption">No powers recorded for this settlement.</p></Surface>;
+  if (!r) return <Surface as="article" className="lk-page lk-power-page"><p className="lk-power-caption">No powers recorded.</p></Surface>;
 
   const { factions: pf = [], stability: m, publicLegitimacy: leg, criminalCaptureState: crimCapture } = r;
   const deskReadings = publicDossier ? {} : powerDeskReadings(s, { playerView, worldState, settlementId: s?.id ?? null });
@@ -526,3 +526,4 @@ export default React.memo(PowerTab);
 import PartMarks, { FieldWords, TakenOut, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useOwnEdit, isTakenOut } from '../../editKit/ownEdit.js'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress, itemPartAddress } from '../../../domain/editKit/partFields.js'; import { POWER_CONFLICT } from '../../../domain/editKit/kinds/power.js'; import { POWER_TIES_EYE } from '../../../domain/editKit/textEyes.js'; import { headIn } from '../../../design/organic/deviceChoices.js'; // EDIT TABS 1, unit (3): each power's eye through the kit; at the end of the file, so no cited line moves
 import { NameOnlyCard, isNameOnlyCard, powerCardNamed } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
+import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
