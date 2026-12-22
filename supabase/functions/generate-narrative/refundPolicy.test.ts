@@ -279,6 +279,12 @@ scopedEnv.test("BREAKS OFF with the reader there: the credits are back once, and
   backOnce(r);
 });
 
+scopedEnv.test("a run that breaks off never sends the program's own words: its line is the reader's sentence, and no line holds them", async () => {
+  const r = await run({ breaks: true }); // the break's own words: "broke in the middle"
+  assertEquals(r.error!.error, "The settlement was not narrated. Try again.");
+  assertEquals(JSON.stringify(r.lines).includes("broke in the middle"), false);
+});
+
 scopedEnv.test("breaks off with every part made and the reader there: back all the same, once", async () => {
   const r = await run({ breaks: true });
   assertEquals(r.done, undefined);
