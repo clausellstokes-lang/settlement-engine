@@ -10,6 +10,8 @@ import { holderOf } from '../../../src/domain/seat/holderOfSeat.js';
 import { governmentNameOf, seatPowerOf, standingGovernmentOf, weighedRows } from '../../../src/domain/seat/governmentRecord.js';
 import { ALL_GOVERNMENT_NAMES, OLD_GOVERNMENT_NAMES } from '../../../src/data/governmentGrid.js';
 import { TIERS, forgedTown, storedTowns } from '../../helpers/oldSeatTowns.js';
+import { isSeatVacant } from '../../../src/domain/people/seatKeeper.js';
+import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 
 const GOVERNMENTS = new Set([...ALL_GOVERNMENT_NAMES, ...OLD_GOVERNMENT_NAMES]);
 const nameOf = (row) => row.faction || row.name;
@@ -192,5 +194,20 @@ describe('the whole save', () => {
     const undone = foldSeat({ ...opened, powerStructure: raw.powerStructure }, { twin: opened });
     expect(seatPowerOf(undone)).toBe(seatPowerOf(opened));
     expect(weighedRows(undone)).toEqual(weighedRows(opened));
+  });
+});
+
+describe("an empty ruler's seat stays empty", () => {
+  it('an old place whose governing row says "vacant" opens with its seat empty; one whose row does not opens with it held', () => {
+    for (const settType of ['village', 'town', 'city']) {
+      const old = generateSettlementPipeline({ settType, selectedStresses: ['succession_void'], selectedStressesRandom: false }, null, { seed: `empty-seat-${settType}`, customContent: {} });
+      expect(old.powerStructure.seat, 'the place is born under the law before').toBeUndefined();
+      expect(isSeatVacant(old)).toBe(true);
+      const opened = openSettlement(old);
+      expect(opened.powerStructure.seat.vacant, settType).toBe(true);
+      expect(isSeatVacant(opened), settType).toBe(true);
+      expect(text(openSettlement(opened))).toBe(text(opened));
+    }
+    expect(openSettlement(forgedTown('town', 0)).powerStructure.seat.vacant).toBe(false);
   });
 });
