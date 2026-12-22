@@ -88,7 +88,8 @@ describe('COHERENCE-POWERS-6 item 1: a noble power is faced by a noble', () => {
   });
 
   it('the face of the lord\'s own house stays where its largest loyalty lands (the governor of Noble Families, rvw-city-20)', () => {
-    const s = born('city', 'rvw-city-20');
+    // BORN UNDER LAW 2 (the chair's named ruling of 15:01 UTC on 2026-12-22): under the grid's law this city's Nobility rule, and their first is the monarch
+    const s = generateSettlementPipeline({ ...birthConfig({ ...DIALS, settType: 'city' }), _seatLawVersion: 2 }, null, { seed: 'rvw-city-20', customContent: {} });
     const first = firstOf(s, 'Nobility');
     expect(first?.title).toBe('the governor');
     expect(faceOf(firstOf(s, 'The Old Houses'))).toBe('the lord');
