@@ -170,8 +170,8 @@ function TheFactions({ settlement, roster, reader, audience, rowRefs, noShare = 
     <div className="lk-power-roster">
       <SectionFold head={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} id="power-roster">
         <PowersQuill />{/* TOWN SECOND 7, unit 6: the one quill, on the maker's own page wider than a phone */}
-        {rosterRowsOf(roster, settlement, noShare).map(({ row, at: i }, n, rows) => (
-          <PowerRow key={i} settlement={settlement} row={row} i={i} shownAbove={rows.slice(0, n).flatMap((above) => rowSentencesOf(settlement, above.row))} reader={reader} audience={audience} rowRef={(el) => { rowRefs.current[i] = el; }} noShare={noShare} onJump={jumpToPower} />
+        {rosterRowsOf(roster, settlement, noShare).map(({ row, at: i, shownAbove }) => (
+          <PowerRow key={i} settlement={settlement} row={row} i={i} shownAbove={shownAbove} reader={reader} audience={audience} rowRef={(el) => { rowRefs.current[i] = el; }} noShare={noShare} onJump={jumpToPower} />
         ))}
       </SectionFold>
     </div>
@@ -187,7 +187,7 @@ const rowWordsOf = (settlement, f) => [powerDescShownOf(settlement, f, f.desc), 
 const rowSentencesOf = (settlement, row) => (isNameOnlyCard('faction', row.faction) ? [] : rowWordsOf(settlement, row.faction || {})
   .flatMap((words) => String(words || '').split(/(?<=[.!?])\s+/)).map((words) => words.trim()).filter(Boolean));
 /** The roster's rows as the page lists them: shown in the page's order, or, where no power carries a share for the reader, as they stand. */
-export const rosterRowsOf = (roster, settlement, noShare) => (noShare ? roster.map((row, at) => ({ row, at })) : rosterShownOf(roster, settlement));
+export const rosterRowsOf = (roster, settlement, noShare) => (noShare ? roster.map((row, at) => ({ row, at })) : rosterShownOf(roster, settlement)).map((x, n, all) => ({ ...x, shownAbove: all.slice(0, n).flatMap((above) => rowSentencesOf(settlement, above.row)) })); // each row with the sentences the rows above it print, for the page and the search alike
 /** P (EDIT TABS 4): no power of the readers' roster carries a share. */
 export const noShareOf = (roster, reader) => !!reader && roster.length > 0 && !roster.some(shareKnown);
 /** The roster row's jump: to the power's own card on this page. */
@@ -204,7 +204,7 @@ const NOTHING_SHOWN = Object.freeze(/** @type {string[]} */ ([]));
  * inline row read: the row and its place (`rosterRowsOf`), its place's ref in the roster's focus refs, the jump verb's action, the share rule
  * (`noShare`), the reader and the audience; it reads Edit mode from the kit as the roster did.
  */
-export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare = false, onJump, shownAbove = NOTHING_SHOWN }) { // `shownAbove`: the sentences the rows above print; the search hands none
+export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare = false, onJump, shownAbove = NOTHING_SHOWN }) { // `shownAbove`: the sentences the rows above print on the page (rosterRowsOf), handed by the page and by the search alike
   // EDIT MODE (EDIT TABS 1, unit (3)): each power's eye by the veil's own address, in Edit mode first in its lead line (a phone
   // floats it at the right of the first line), out of it last; no quill on a power (rule (m): its name stands everywhere; its description
   // holds the catalogue's sentence and the town's own in one field, the chair's word of 19:39 UTC point 6; its share is worked out),

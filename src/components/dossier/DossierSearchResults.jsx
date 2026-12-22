@@ -161,7 +161,7 @@ const RENDERERS = Object.freeze({
       const shown = ctx.page.power.rows.find(({ row }) => factionIdFromName(row.faction?.faction || row.faction?.name || row.name) === o.id);
       if (!shown) return null;
       return {
-        settlement: ctx.page.record, row: shown.row, i: shown.at, reader: ctx.page.reader, audience: ctx.page.audience,
+        settlement: ctx.page.record, row: shown.row, i: shown.at, shownAbove: shown.shownAbove, reader: ctx.page.reader, audience: ctx.page.audience,
         noShare: ctx.page.power.noShare, onJump: (name) => ctx.navigateToEntity(factionIdFromName(name)),
       };
     },
