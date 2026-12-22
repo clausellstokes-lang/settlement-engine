@@ -109,6 +109,79 @@ const ARRIVAL_LINES = Object.freeze([
   ['A posted notice of new duties carries a seal nobody here seems willing to name.', 'People keep their purses close and watch anyone they do not know.'],
 ]);
 
+/** Each a pattern both sides read alike: one power's row speaks of another in it, by the kind of the power it speaks of (generators/power/factionStanding.js); the server's twin is `_reader_rival_notes`. */
+export const RIVAL_NOTES = Object.freeze({
+  merchant: Object.freeze([
+    'The merchants consistently outvote them on pricing and labour standards, so craft masters now win what they can by adding their own conditions to each deal\\.',
+    'Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods\\.',
+    'Ahead of the merchant guilds in current influence: an unusual position they intend to hold\\.',
+    '[^.:]+ ha(?:s|ve) more say(?: now)?: the noble families keep their titles, their land and their precedence, but the money has moved\\.',
+    'The merchants are closing the gap, and the noble families are using every law and every social tie they have to slow them down\\.',
+    'Still ahead of merchant interests in real influence, for now\\. They know the gap is narrowing and are arranging marriages accordingly\\.',
+    '[^.!?]*[Mm]erchant [Gg]uilds[^.!?]*[.!?]',
+  ]),
+  craft: Object.freeze([
+    'The craft guilds currently carry more weight than they do, and the merchants are working to change that\\.',
+    'The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through council\\.',
+    'The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not\\.',
+    '[^.!?]*[Cc]raft [Gg]uilds[^.!?]*[.!?]',
+  ]),
+  religion: Object.freeze([
+    'The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly\\.',
+    'Ahead of the religious authorities in current influence, which they hold carefully: too much visible power invites accusations that they prefer to avoid\\.',
+    'They and the religious authorities both keep people in line\\. The [^.]+ deals with bodies and the clergy with minds, and each wishes the other would keep quieter\\.',
+    '[^.!?]*[Rr]eligious [Aa]uthorities[^.!?]*[.!?]',
+  ]),
+  arcane: Object.freeze([
+    '[^.]+ ha(?:s|ve) more say right now, and the clergy cannot accept it\\.',
+    "The arcane orders are present but operate in the clergy's shadow\\. Questions of what is sanctioned magic and what is heresy remain deliberately unresolved\\.",
+    '[^.!?]*[Aa]rcane [Oo]rders[^.!?]*[.!?]',
+  ]),
+  military: Object.freeze([
+    'The [^.]+ is far stronger\\. They survive by bribing the lower ranks and making it costly to arrest the wrong people\\.',
+    'They have more real pull than the military right now: officers on their payroll, and commanders who know better than to ask questions\\.',
+    'They are roughly even with the military: the [^.]+ can arrest their people, and the guild can make every investigation costly\\.',
+    '[^.!?]*[Mm]ilitary/[Gg]uard[^.!?]*[.!?]',
+    '[^.!?]*[Mm]ilitary [Pp]arty[^.!?]*[.!?]',
+  ]),
+  steward: Object.freeze([
+    "The steward rules in the lord's name, and the household is where that right comes from, but who signs what has become a tangle\\.",
+    'The steward runs things day to day; the household gives the steward the right to\\. When a petitioner finds one of them more willing than the other, the line between them blurs\\.',
+    'They hold more direct influence than the steward appointed to govern in their name, which raises questions about why the steward exists at all\\.',
+    'The steward governs in name, but gives way to them more often than was ever intended\\.',
+    'They and the steward both claim the same authority, so petitioners go to whichever is likelier to say yes\\.',
+    'The steward and the household have worked out who does what, but they bargain it again whenever something important is at stake\\.',
+    'Which one actually governs depends on the day and the question; each would say it does\\.',
+  ]),
+  crime: Object.freeze([
+    'The guild is stronger than they are\\. They can only make arrests where it is safe to, and everyone knows it\\.',
+    'They are stronger than the guild, enough to keep it down but not to stamp it out\\.',
+    'A slow war with the guild: arrests are made, the gangs rebuild, deals are struck and quietly broken\\.',
+    'The criminal network reaches further than the merchant guilds right now\\. Some merchants are paying for protection; others have become silent partners\\.',
+    "They tolerate the guild's cut because fighting it costs more than paying it, and nobody says so aloud\\.",
+    'The criminal network is stronger than they are\\. The clergy preach against it loudly, and few people listen\\.',
+    'They denounce the guild from the pulpit; the guild gives openly to the poor and makes the denunciations look selective\\.',
+  ]),
+  nobility: Object.freeze([
+    '[^.!?]*[Nn]oble [Hh]ouses[^.!?]*[.!?]',
+    '[^.!?]*[Nn]oble [Ff]amilies[^.!?]*[.!?]',
+    '[^.!?]*[Ll]anded [Gg]entry[^.!?]*[.!?]',
+    '[^.!?]*[Mm]anor [Hh]ousehold[^.!?]*[.!?]',
+  ]),
+});
+/** The houses a power's own kind of government sits in (data/governmentGrid.js :: GOVERNMENT_HOUSES), which would tell the holder; the server's twin is `_reader_holder_houses`. @type {Readonly<Record<string, ReadonlyArray<string>>>} */
+export const HOLDERS_HOUSES = Object.freeze({
+  merchant: Object.freeze(['Merchant oligarchy']),
+  craft: Object.freeze(['Guild governance', 'Guild consortium']),
+  nobility: Object.freeze(["Lord's steward", "Lord's appointee", 'Noble governor', 'Royal seat']),
+  steward: Object.freeze(["Lord's steward", "Lord's appointee", 'Noble governor', 'Royal seat']),
+});
+const CRAFT_NAMES = /craft|artisan|artific|maker|journeym/i;
+const TRADE_NAMES = /merchant|trad|commerc|market|factor|ledger|credit|supplier|revenue|tribute|grain/i;
+const STEWARD_NAMES = /steward|appointee/i;
+/** @type {Readonly<Record<string, ReadonlyArray<string>>>} */
+const KIND_OF_CATEGORY = Object.freeze({ religious: ['religion'], military: ['military'], magic: ['arcane'], criminal: ['crime'] });
+
 /** The key a card's number is carried under while its record's face is laid (cardsFaced): no record uses it, and none a reader is given has it. */
 const CARD_NUMBER = '$card';
 
@@ -760,13 +833,76 @@ export function faceOf(settlement, held = null) {
   return { record: hallsPlain(told), ids, holder: h };
 }
 
+/** The kinds a power's row may be of: one, or, for a power of trade whose names say neither, both. @param {Rec} f @returns {ReadonlyArray<string>} */
+function rowKinds(f) {
+  const category = str(f.category).trim().toLowerCase();
+  const names = [f.faction, f.name, ...listOf(f.formerNames)].filter((n) => typeof n === 'string').join(' | ');
+  if (Object.hasOwn(KIND_OF_CATEGORY, category)) return KIND_OF_CATEGORY[category];
+  if (category === 'economy') return CRAFT_NAMES.test(names) ? ['craft'] : TRADE_NAMES.test(names) ? ['merchant'] : ['craft', 'merchant'];
+  return STEWARD_NAMES.test(names) ? ['steward'] : category === 'noble' ? ['nobility'] : [];
+}
+
+/**
+ * A power its maker hides is spoken of by no other power's line: where no power of its kind is shown, each sentence that weighs a row
+ * against it leaves the row. The same object where nothing leaves. The server's twin is `_reader_rivals_unsaid`.
+ * @param {Rec} s @param {unknown} held the settlement an older copy was told from @returns {Rec}
+ */
+function rivalsUnsaid(s, held) {
+  const rowsOf = (/** @type {unknown} */ r) => (isRec(r) && isRec(r.powerStructure) ? listOf(r.powerStructure.factions).filter(isRec) : []);
+  const rows = rowsOf(s);
+  const names = new Set([...rows, ...rowsOf(held)].filter((f) => f.hidden === true).map((f) => factionDisplayNameOf(f)));
+  if (!names.size) return s;
+  const hidden = (/** @type {Rec} */ f) => f.hidden === true || names.has(factionDisplayNameOf(f));
+  const shown = rows.filter((f) => !hidden(f)).map(rowKinds).filter((k) => k.length === 1).map((k) => k[0]);
+  const notes = [...new Set(rows.filter(hidden).flatMap(rowKinds))].filter((k) => !shown.includes(k)).flatMap((k) => /** @type {Record<string, ReadonlyArray<string>>} */ (RIVAL_NOTES)[k]);
+  if (!notes.length) return s;
+  let moved = false;
+  const told = (/** @type {string} */ was) => notes.reduce((t, note) => t.replace(new RegExp(`^${note}(?: |$)`), '').replace(new RegExp(` ${note}(?= |$)`, 'g'), ''), was);
+  const ps = /** @type {Rec} */ (s.powerStructure);
+  const factions = listOf(ps.factions).map((f) => {
+    if (!isRec(f)) return f;
+    const next = { ...f };
+    for (const k of ['desc', 'description']) { const was = f[k]; if (typeof was === 'string') next[k] = told(was); }
+    if (next.desc === f.desc && next.description === f.description) return f;
+    moved = true;
+    return next;
+  });
+  return moved ? { ...s, powerStructure: { ...ps, factions } } : s;
+}
+
+/**
+ * A faced record without the houses its hidden holder's own kind of government sits in: the lists of houses, the services they offer, the
+ * lists of names; a person of such a house is told as one of a house kept back. The server's twin is `_reader_houses_unsaid`.
+ * @param {Rec} s @param {ReadonlyArray<string>} kinds the holder's @returns {Rec}
+ */
+function housesUnsaid(s, kinds) {
+  const houses = kinds.flatMap((k) => (Object.hasOwn(HOLDERS_HOUSES, k) ? HOLDERS_HOUSES[k] : []));
+  if (!houses.length) return s;
+  const slugs = houses.map((h) => h.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, ''));
+  // a house its maker renamed is known by its catalogue's word
+  const names = new Set([...houses, ...listOf(s.institutions).flatMap((i) => (isRec(i) && typeof i.name === 'string' && slugs.includes(str(i.catalogId)) ? [i.name] : []))]);
+  const without = (/** @type {unknown} */ list, key = 'name') => (Array.isArray(list) ? list.filter((i) => !names.has(/** @type {string} */ (typeof i === 'string' ? i : isRec(i) ? i[key] : ''))) : list);
+  const each = (/** @type {unknown} */ rec, /** @type {(v: unknown) => unknown} */ fn) => (isRec(rec) ? Object.fromEntries(Object.entries(rec).map(([k, v]) => [k, fn(v)])) : rec);
+  const at = (/** @type {unknown} */ rec, /** @type {string[]} */ [key, ...rest], /** @type {(v: unknown) => unknown} */ fn) => /** @type {unknown} */ (
+    isRec(rec) && Object.hasOwn(rec, key) ? { ...rec, [key]: rest.length ? at(rec[key], rest, fn) : fn(rec[key]) } : rec);
+  /** @type {Array<[string[], (v: unknown) => unknown]>} */
+  const cuts = [[['institutions'], (v) => without(v)], [['goneInstitutions'], (v) => without(v)], [['defenseProfile', 'institutions'], (v) => each(v, (l) => without(l))],
+    [['availableServices'], (v) => each(v, (l) => without(l, 'institution'))], [['economicState', 'compound', 'inst', 'names'], (v) => without(v)],
+    [['economicState', 'safetyProfile', 'compound', 'inst', 'names'], (v) => without(v)],
+    [['npcs'], (v) => (Array.isArray(v) ? v.map((c) => (isRec(c) && isRec(c.institution) && c.institution.kind === 'house' && (names.has(str(c.institution.key)) || names.has(str(c.institution.name)))
+      ? { ...c, institution: { ...c.institution, veiled: true } } : c)) : v)]];
+  return /** @type {Rec} */ (cuts.reduce((/** @type {unknown} */ r, [path, fn]) => at(r, path, fn), s));
+}
+
 /**
  * THE READER'S FACE of a whole settlement; the same object where its seat may be read as it stands.
  * @template T @param {T} settlement @param {unknown} [held] the stored town beside an older copy of it (a narrated copy) @returns {T}
  */
 export function readerFaceOf(settlement, held = null) {
   if (!isRec(settlement)) return settlement;
-  return /** @type {T} */ (faceOf(settlement, held)?.record ?? hallsPlain(settlement));
+  const said = rivalsUnsaid(settlement, held);
+  const face = faceOf(said, held);
+  return /** @type {T} */ (face ? housesUnsaid(face.record, rowKinds(face.holder.row)) : hallsPlain(said));
 }
 
 /**

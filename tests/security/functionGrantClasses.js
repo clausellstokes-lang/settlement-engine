@@ -125,6 +125,8 @@
  * repeats one, the words that follow a power's new name, and the two functions 259 keeps under a second name (`..._as_laid`), NOBODY (each
  * revoked from public, anon and authenticated); _dossier_edits_moved() TRIGGER (revoked likewise); _own_words_cards(jsonb) is dropped. The
  * functions 259 re-states keep their rows. NOBODY +12, TRIGGER +1.
+ * FIX 9 (2026-12-22), by hand, by the grants migration 260 states: the two tables of a hidden power's lines and houses and the three functions
+ * that read them, NOBODY (revoked likewise). The functions 260 re-states keep their rows. NOBODY +5.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -353,6 +355,11 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_face_word(text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_faced_row(settlements,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_faced_row_as_laid(settlements,boolean)": 'NOBODY', // 259
+  "_reader_holder_houses()": 'NOBODY', // 260
+  "_reader_houses_unsaid(jsonb,text[])": 'NOBODY', // 260
+  "_reader_rival_notes()": 'NOBODY', // 260
+  "_reader_rivals_unsaid(jsonb,jsonb)": 'NOBODY', // 260
+  "_reader_row_kinds(jsonb)": 'NOBODY', // 260
   "_reader_power_keys()": 'NOBODY', // 227 (F1; the chair's named order of 2026-12-21: revoked from public, anon and authenticated)
   "_served_shares(jsonb)": 'NOBODY', // 250
   "_reader_seat(jsonb,jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
