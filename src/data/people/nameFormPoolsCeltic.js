@@ -213,7 +213,8 @@ export const WELSH_REFUSED_TOWNS = Object.freeze(['Llan Moch', 'Pen Moel', 'Pen 
  * the pools above: a Gaelic town holds the Gaels' names alone; a Welsh town the Welsh alone, the lord's and the ruler's too, each
  * man's father any of the Welsh men. A Welsh town forms no kindred, no house and no craft's kindred (N-27 point 3 (b)).
  */
-export const GAELIC_BLOCK_POOLS = Object.freeze({ ...CELTIC_POOLS, givens: CELTIC_POOLS.kindredGivens, brittonic: null });
+const { brittonic: _welsh, ...GAELIC_ALONE } = CELTIC_POOLS;
+export const GAELIC_BLOCK_POOLS = Object.freeze({ ...GAELIC_ALONE, givens: CELTIC_POOLS.kindredGivens });
 export const BRITTONIC_BLOCK_POOLS = Object.freeze({
   ...CELTIC_POOLS,
   givens: Object.freeze({ male: WELSH_MEN, female: WELSH_WOMEN }),
