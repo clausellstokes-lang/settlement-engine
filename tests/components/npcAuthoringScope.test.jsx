@@ -123,7 +123,9 @@ async function openMara() {
 }
 
 function expectNoNpcWriters() {
-  expect(screen.queryByRole('combobox')).toBeNull();
+  // RE-AIMED 2026-12-22 (RUN 2, R88): every page lists its sections in the bookmark, whose jump is a chooser of its own and
+  // writes nothing; every other chooser on the page is a writer's.
+  expect(screen.queryAllByRole('combobox').filter((box) => !box.classList.contains('lk-sl-select'))).toEqual([]);
   expect(screen.queryByLabelText('Secret for Mara')).toBeNull();
   expect(screen.queryByRole('button', { name: /pay the ransom/i })).toBeNull();
   expect(screen.queryByRole('button', { name: /stage a rescue/i })).toBeNull();
@@ -177,7 +179,7 @@ describe('OutputContainer NPC authoring scope', () => {
     );
 
     await openMara();
-    expect(screen.getByTestId('workbench-mode').textContent).toBe('read-only');
+    expect((await screen.findByTestId('workbench-mode', {}, { timeout: 15000 })).textContent).toBe('read-only'); // its own lazy boundary, cold here
     expectNoNpcWriters();
   });
 
