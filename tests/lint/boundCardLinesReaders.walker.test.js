@@ -33,7 +33,9 @@ const BEFORE_THE_PASS = Object.freeze({
   'src/generators/people/poolMap.js': 'settles the title lines (representatives.js :: settleTitleLines) while the cast is drawn',
 });
 /** readers that also run on a FINAL record (a regen's keepers, the tonight sheet, the findings): through the helper */
-const HELD = Object.freeze(['src/domain/coherence/crisisFactFindings.js', 'src/domain/summary/tonightSheet.js', 'src/generators/people/goals.js', 'src/generators/people/rareSecrets.js']);
+// (goneWords.js and personAttribute.js, the maker's edits, run on the final record: each match of a stored line reads the held form since 2026-12-22)
+const HELD = Object.freeze(['src/domain/coherence/crisisFactFindings.js', 'src/domain/summary/tonightSheet.js',
+  'src/domain/townEdit/goneWords.js', 'src/domain/townEdit/personAttribute.js', 'src/generators/people/goals.js', 'src/generators/people/rareSecrets.js']);
 
 /** @param {string} d @returns {string[]} */
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : /\.(?:js|jsx|mjs)$/.test(f) ? [p] : []; });

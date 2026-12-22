@@ -11,6 +11,7 @@
  */
 import { createPRNG } from '../../kernel/prng.js';
 import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js';
+import { heldCardLine } from '../../data/people/personMention.js';
 import { DESC_LATE_SIBLINGS, DESC_VARIANT_SIBLINGS } from '../../data/institutionDescVariants.js';
 import { speakTierNoun } from '../display/stateProse/stateProseKernel.js';
 import { tierNounFor } from '../display/stateProse/weaveBlock.js';
@@ -79,7 +80,7 @@ export function crisisWordsLeave(settlement, before, type, { first, second }) {
   const stream = createPRNG(String(settlement._seed ?? settlement.id)).fork('town-edit').fork('remove-crisis').fork(type);
   const { lines, left } = peopleSpeakAnew(settlement,
     (p) => [p.goal?.intent?.short, p.goal?.intent?.long].some((i) => i?.family === 'CRISIS') || (!!gone && [p.goal?.short, p.goal?.long].some((w) => gone.test(String(w ?? '')))),
-    (secret) => [secret.what, secret.stakes].some((w) => table.some((re) => re.test(String(w ?? ''))) || (!!gone && gone.test(String(w ?? '')))), stream, 'words_of_crisis');
+    (secret) => [secret.what, secret.stakes].some((w) => table.some((re) => re.test(heldCardLine(w))) || (!!gone && gone.test(String(w ?? '')))), stream, 'words_of_crisis');
 
   // the founding's one line about the crisis of today; the rest of the history is held
   const founding = settlement.history?.founding;
