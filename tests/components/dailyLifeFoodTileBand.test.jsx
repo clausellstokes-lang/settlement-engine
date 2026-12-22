@@ -36,8 +36,9 @@ afterEach(cleanup);
 
 /** The Food fact's value, as the tab prints it: the field list's "Food:" row (the tile until LOOK WORLD A 2 set the tab
  * in the kit's devices, 2026-12-15). @param {HTMLElement} c */
+// RE-AIMED (row 504): the tile's label is the Overview's, "Food security"
 const foodTile = (c) => {
-  const label = [...c.querySelectorAll('dt')].find((d) => d.textContent === 'Food:' && d.nextElementSibling);
+  const label = [...c.querySelectorAll('dt')].find((d) => d.textContent === 'Food security:' && d.nextElementSibling);
   return label?.nextElementSibling?.textContent ?? null;
 };
 
@@ -93,7 +94,7 @@ describe('ROUND THREE · the food label reads one home on the Daily Life tile an
       got[seed] = { tile: tileOf(s), tonight, gap: Number(s.economicState.foodSecurity.foodRecord.gapPct) };
     }
     expectNoSeedFailures(collectSeedFailures(SEEDS, (seed) => { expect(got[seed].tile, seed).toBe(got[seed].tonight); }), 'every tile reads its Tonight word');
-    expect(got['rr2s-city-famine-rand-1'].tile).toBe('Deficit — Active Famine');
+    expect(got['rr2s-city-famine-rand-1'].tile).toBe('Active famine');
     expect(got['rpf-thorp-occupied-13']).toMatchObject({ tile: 'Pressured', gap: 2 });
     expect(got['rpf-thorp-succession_void-13']).toMatchObject({ tile: 'Pressured', gap: 5 });
     expect(got['rpf-thorp-under_siege-13'].tile).toBe('Deficit');
