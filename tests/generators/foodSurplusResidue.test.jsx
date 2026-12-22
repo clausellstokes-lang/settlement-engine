@@ -55,8 +55,8 @@ describe('the food-surplus residue', () => {
     expect(s.economicState.foodSecurity.foodRecord.growsMoreThanEats).toBe(false);
     const { container } = render(<SubstrateTab settlement={s} />);
     const text = textLines(container);
-    expect(text).toMatch(/^Food:$/m); // the row is on the tab (its label with the owner's colon, LOOK SUMMARY 2)
-    expect(text).not.toMatch(/^Food:\nSurplus$/m); // anchored: the line above pins the Food row on the tab, and the next pins its Adequate grade
+    expect(text).toMatch(/^Food security:$/m); // the row is on the tab (its label with the owner's colon, LOOK SUMMARY 2)
+    expect(text).not.toMatch(/^Food security:\nSurplus$/m); // anchored: the line above pins the Food row on the tab, and the next pins its Adequate grade
     // RE-KEYED BY IDENTITY (R3-TABS, round three's cut #494/#1317, the chair's ruling (c)): the Food row
     // now prints the food record's own word, the Overview's (`economicState.foodSecurity.label`), so this
     // food-short place reads its record's "Secure" where the causal ladder's capped "Adequate" stood. The
@@ -66,6 +66,6 @@ describe('the food-surplus residue', () => {
     // it eats and leaves a share of its need unmet, reads the band's "Pressured" where its stored "Secure" stood.
     expect(s.economicState.foodSecurity.label).toBe('Secure');
     expect(s.economicState.foodSecurity.foodRecord.gapPct).toBeGreaterThan(0);
-    expect(text).toMatch(/^Food:\nPressured$/m);
+    expect(text).toMatch(/^Food security:\nPressured$/m);
   });
 });
