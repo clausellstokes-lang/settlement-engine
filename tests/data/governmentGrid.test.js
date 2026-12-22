@@ -5,12 +5,15 @@
 import { describe, expect, test } from 'vitest';
 import {
   ALL_GOVERNMENT_NAMES, CLOSED_BOXES, CRISIS_GOVERNMENTS, GOVERNMENT_BOXES, GOVERNMENT_HOUSES, KIND_OF_POWER, OLD_GOVERNMENT_NAMES, WAYS,
-  WAY_ROWS, WAY_ROWS_BY_HAND, boxFor, boxHasTwoForms, boxOfOldName, folkBoxFor, governmentOfBox, gridBandOf, printedGovernmentName, wayRowOf,
+  WAY_ROWS, WAY_ROWS_BY_HAND, boxFor, boxHasTwoForms, boxOfOldName, folkBoxFor, governmentOfBox, gridBandOf, printedGovernmentName, verdictsOfBox, wayRowOf, governmentOfCrisis,
 } from '../../src/data/governmentGrid.js';
 import { BASE_POWER_WORDS } from '../../src/data/basePowerNames.js';
 import { FACTION_DESCRIPTORS, FACTION_DESCRIPTORS_EXTRA } from '../../src/data/powerData.js';
 import { FACTION_ARCHETYPES } from '../../src/domain/factionArchetypes.js';
 import { GOVERNMENT_FAMILY } from '../../src/data/governmentFamily.js';
+import { CROWN_REFUSED_WORDS } from '../helpers/crownRefusedWords.js';
+import { RULER_KINDS } from '../../src/domain/facts/rulerKindLabel.js';
+import { OFFICE_KEYS } from '../../src/domain/facts/officeForms.js';
 import { institutionalCatalog } from '../../src/data/institutionalCatalog.js';
 
 const POWERS = Object.keys(KIND_OF_POWER);
@@ -173,4 +176,56 @@ describe('the record and the old names', () => {
     expect(CRISIS_GOVERNMENTS.map((c) => [c.kind, c.name, c.over.length])).toEqual([
       ['under_siege', 'War Council', 5], ['wartime', 'War Council', 5], ['plague_onset', 'Quarantine Council', 5], ['succession_void', 'Regency', 1]]);
   });
+});
+
+describe('the verdicts of a box', () => {
+  test('every box says who rules, whether a body does, whose it is and how it is read; both sexes of a pair the same', () => {
+    const families = new Set([...Object.values(GOVERNMENT_FAMILY), 'sovereign']);
+    for (const b of GOVERNMENT_BOXES) {
+      const v = verdictsOfBox(b);
+      const at = (x) => [b.key, b.name, x];
+      expect(at([...RULER_KINDS, 'officer'].includes(v.ruler))).toEqual(at(true));
+      expect(at(v.body)).toEqual(at(b.way === 'council' || b.way === 'assembly'));
+      expect(at(v.form.row)).toEqual(at(KIND_OF_POWER[b.power]));
+      expect(at(families.has(v.form.family))).toEqual(at(true));
+      expect(at(v.form.crown)).toEqual(at(b.way === 'crown'));
+      for (const o of v.office) expect(OFFICE_KEYS).toContain(o);
+      if (boxHasTwoForms(b)) expect(governmentOfBox(b, { sex: 'female' }).verdicts).toEqual(governmentOfBox(b, { sex: 'male' }).verdicts);
+    }
+    // one person under one kind of ruler, a body under another, and never a lord made of a merchant's warden
+    expect(verdictsOfBox(boxFor({ kind: 'merchant', tier: 'village', way: 'office' })).ruler).toBe('officer');
+    expect(verdictsOfBox(boxFor({ kind: 'religious', tier: 'town', way: 'office' })).ruler).toBe('priest');
+    expect(verdictsOfBox(boxFor({ kind: 'arcane', tier: 'town', way: 'crown' }))).toMatchObject({ ruler: 'lord', body: false, form: { row: 'arcane', family: 'sovereign' } });
+  });
+
+  test('Organized Crime\'s verdicts are the folk\'s but for whose row it is', () => {
+    for (const b of GOVERNMENT_BOXES.filter((x) => x.power === 'crime')) {
+      const folk = GOVERNMENT_BOXES.find((x) => x.power === 'folk' && x.name === b.name && x.band === b.band);
+      const { form: own, ...rest } = verdictsOfBox(b);
+      const { form: theirs, ...others } = verdictsOfBox(folk);
+      expect(rest).toEqual(others);
+      expect({ ...own, row: 'government' }).toEqual(theirs);
+    }
+  });
+
+  test('a crisis\'s government: siege before plague, a regency over a crown alone, the standing one untouched', () => {
+    const standing = governmentOfBox(boxFor({ kind: 'arcane', tier: 'city', way: 'crown' }), { sex: 'male' });
+    const town = governmentOfBox(boxFor({ kind: 'government', tier: 'town', way: 'council' }));
+    expect(governmentOfCrisis(['plague_onset', 'under_siege'], standing)?.government.name).toBe('War Council');
+    expect(governmentOfCrisis(['succession_void'], standing)?.government).toMatchObject({ way: 'crown', name: 'Regency', title: 'Regent', verdicts: standing.verdicts });
+    expect(governmentOfCrisis(['succession_void'], town)).toBeNull();
+    expect(governmentOfCrisis(['famine', 'slave_revolt'], standing)).toBeNull();
+    expect(governmentOfCrisis(['plague_onset'], town)).toMatchObject({ kind: 'plague_onset', government: { name: 'Quarantine Council', title: null } });
+  });
+});
+
+test('A CROWN IS A TITLE AND NEVER A CLASS: no name, title or line of one says, implies or denies what its ruler can do', () => {
+  for (const b of GOVERNMENT_BOXES.filter((x) => x.way === 'crown')) {
+    const said = [b.name, b.femaleName, b.ruler, b.femaleRuler, b.line].filter(Boolean).join(' ');
+    for (const word of CROWN_REFUSED_WORDS) expect([b.key, word.source, word.test(said)]).toEqual([b.key, word.source, false]);
+  }
+  // the list bites the sentences it was made for
+  for (const bad of ['The ruler casts spells.', 'Spells or no spells, one mage rules.', 'Whether or not they can cast a spell.', 'The king prays for the town.', 'A queen who fights.', 'He trades in silk.', 'There is one tower here, and one master in it.']) {
+    expect([bad, CROWN_REFUSED_WORDS.some((w) => w.test(bad))]).toEqual([bad, true]);
+  }
 });

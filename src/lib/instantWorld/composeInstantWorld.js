@@ -74,6 +74,7 @@ import { extractReducedFingerprint, stableStringify } from '../structuralFingerp
 import { deriveWorldPlan, normalizeBasicConfig } from '../../domain/instantWorld/worldPlan.js';
 import { materializeGenesisRelations, genesisRelationsSection } from '../../domain/instantWorld/genesisDiplomacy.js';
 import { runComposerSteps } from './composerPipeline.js';
+import { foldSeat } from '../../domain/openSettlement.js'; // GOVERNMENT ONE 3
 
 const SCHEMA_VERSION = 2;
 // Bounded, seed-derived coherence retries. A minted settlement that trips the
@@ -189,7 +190,7 @@ function mintSettlement(engine, site, contentRuntime, memberConfig) {
     const { blocking } = validateDossier(settlement);
     if (!blocking || blocking.length === 0) break;
   }
-  return { settlement, seed: usedSeed, retries };
+  return { settlement: foldSeat(settlement), seed: usedSeed, retries };
 }
 
 /**

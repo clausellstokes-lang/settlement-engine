@@ -40,6 +40,7 @@
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { allegianceOf, criminalPowersOf, isCriminalPower } from './allegiance.js';
 import { CAPTURE_LINES } from '../../data/people/dmPowerLines.js';
+import { printedRuleNameOf, seatPowerStandsApart } from '../seat/seatRead.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {'none' | 'adversarial' | 'equilibrium' | 'corrupted' | 'capture'} CaptureRung */
@@ -109,7 +110,9 @@ export function hallCaptureOf(settlement, opts = {}) {
   }
   const agentScore = agents.reduce((sum, a) => sum + (Number(T.weight[a.rank]) || 0), 0);
   const lordAgent = agents.some((a) => a.rank === 1);
-  const underworld = nameOf(criminalPowersOf(s).find((p) => nameOf(p) !== ruler)) || null;
+  // the underworld that could hold the hall: a criminal power beside the government, the one in the seat by its own weight among them
+  const seatIsOwn = seatPowerStandsApart(s);
+  const underworld = nameOf(criminalPowersOf(s).find((p) => seatIsOwn || nameOf(p) !== ruler)) || null;
   // COHERENCE-POWERS (the chair's ruling of 2026-11-12, cure (a)): capture is allowed WHERE A CRIMINAL POWER STANDS (the
   // design §3.4); an agent lord with no organisation in the town to hold the hall is at most corrupted (a lord who is bought)
   /** @type {CaptureRung} */
@@ -120,7 +123,8 @@ export function hallCaptureOf(settlement, opts = {}) {
   const climateIn = opts.climate !== undefined ? opts.climate : rec(s.powerStructure).criminalCaptureState;
   const climateRung = CAPTURE_LADDER[Math.min(indexOf(climateIn), T.climateCap)];
   const state = CAPTURE_LADDER[Math.max(indexOf(agentRung), indexOf(climateRung))];
-  const facts = { ruler: ruler || 'the ruling power', agents, rulerCriminal, underworld };
+  // the hall is the government's, so the line names the government
+  const facts = { ruler: printedRuleNameOf(s, () => ruler || '') || 'the ruling power', agents, rulerCriminal, underworld };
   return { state, agentRung, climateRung, agentScore, agents, ruler, rulerCriminal, underworld, receipt: hallReceipt(state, facts) };
 }
 
@@ -160,7 +164,11 @@ export function writeHallCapture(powerStructure, hall, opts = {}) {
   const state = hall.state;
   const seed = ['equilibrium', 'corrupted', 'capture'].includes(state);
   const prior = opts.rederive === true ? str(ps.criminalCaptureState) : '';
-  const factions = Array.isArray(ps.factions)
+  // where the record has a seat the hall's state is the seat's, never the power's: "the Military is captured" is not what it says
+  const seat = /** @type {Rec | null} */ (ps.seat && typeof ps.seat === 'object' ? ps.seat : null);
+  const held = seat && !(prior && seat.captureState === prior) ? seat.captureState ?? null : null;
+  const captureState = held ?? (seed ? state : null);
+  const factions = !seat && Array.isArray(ps.factions)
     ? ps.factions.map((f) => {
       const born = rec(f);
       // the writer's own birth seed, on a re-derivation: lifted, so the rule below stamps it afresh (or leaves none)
@@ -170,7 +178,7 @@ export function writeHallCapture(powerStructure, hall, opts = {}) {
       return insertAfter(row, 'powerLabel', { captureState: state });
     })
     : ps.factions;
-  return insertAfter({ ...ps, factions }, 'factionRelationships', { criminalCaptureState: state });
+  return insertAfter(seat ? { ...ps, ...(captureState === seat.captureState ? {} : { seat: { ...seat, captureState } }) } : { ...ps, factions }, 'factionRelationships', { criminalCaptureState: state });
 }
 
 /**

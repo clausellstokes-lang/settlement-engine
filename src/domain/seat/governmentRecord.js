@@ -11,9 +11,12 @@
  * THE KIND IS THE SEAT's. `seat.kind` is an archetype of `factionArchetypes.js`. It is never written over the row's `category`,
  * which is another list (the Mages carry `magic`, the Merchants and the Artisans `economy`) and which other readers ask by its word.
  *
- * A FOLDED RECORD (`from: 'folded'`) was saved while the government still stood as a row. That row is kept as it was born on
- * `seat.born`, which no page prints and no reader is served, so that `weighedRows` can hand the old rows to whoever reckons a
- * figure: opening a saved place moves none.
+ * A FOLDED RECORD (`from: 'folded'`) was saved while the government still stood as a row. The rows the fold took off the list are
+ * kept as they were born on `seat.born`, which no page prints and no reader is served, so that `weighedRows` can hand the old rows
+ * to whoever reckons a figure: opening a saved place moves none.
+ *
+ * THE POWER IN THE SEAT NEED NOT BE THE STRONGEST. The seat is the row that carries the mark, in whatever place it stands; nothing
+ * here reads the first row for it, sorts the list, or lifts the holder. The office's part may be small, and may be nothing.
  *
  * Pure: no roll, no clock, no store, nothing from `src/generators`.
  *
@@ -59,14 +62,27 @@ import { isOldPowerShape, keepOneDominant, powerLabelOf } from '../factions/powe
 /** @typedef {Government & SeatFacts & { power: string }} SeatDecision  `power`: the row in the seat; where none stands it is made */
 
 /**
- * The row a government stood as before the fold, and the seat's own row beside it.
+ * A row the fold took off the list, as it was born.
+ * @typedef {Object} BornRow
+ * @property {'office' | 'crisis'} by    the government's own row, or a crisis council's (its points are the crisis's part)
+ * @property {number} at                the row's place in the list
+ * @property {PowerRow} row             the row, whole but for the mark; the office's row bears the name the government has now
+ * @property {string} [on]              the row that bears its points, where that is not the seat's (an office that held itself, under an occupation)
+ */
+/**
+ * What a folded record keeps of the list it was born with.
  * @typedef {Object} BornSeat
- * @property {number} at                the old row's place in the list
- * @property {PowerRow} row             the old row, whole but for its name (the government's name is `powerStructure.government`)
- * @property {{ power?: unknown, powerLabel?: unknown, rawPower?: unknown } | null} own  the power's own row; null where the office held itself
+ * @property {BornRow[]} rows           in the order of their places
+ * @property {PowerRow | null} own      what the seat's own row was before the fold (its figures, its word); null where the office held itself
+ * @property {number} [sum]             the old list's sum, where it was not a hundred
+ * @property {Record<string, { at: unknown, power: unknown, powerLabel?: unknown }>} [others]  every power whose figure or word the
+ *   laying moved: the figure it was laid with (`at`), and what it was born with
+ * @property {{ governingName?: unknown, government?: unknown }} [names]  the two names as they were born, where one was not the row's
+ * @property {unknown[]} [quarrels]     the quarrels of the government with its own power, which the fold dropped (a figure counts them)
+ * @property {unknown[]} [townQuarrels] the same of the settlement's own list
  */
 
-/** @typedef {Government & SeatFacts & { v: 1, born?: BornSeat }} SeatRecord */
+/** @typedef {Government & SeatFacts & { v: 1, born?: BornSeat, holder?: string | null }} SeatRecord  `holder`: on a weighed record alone */
 
 /**
  * @typedef {Object} PowerRow
@@ -178,11 +194,11 @@ const summed = (a, b) => (isNumber(a) || isNumber(b) ? (isNumber(a) ? a : 0) + (
  * Returns a NEW structure. Laying the same decision twice gives the same bytes. Never adds a law marker.
  *
  * THE SHARE of the power's row, before the whole is brought to 100:
- *   - a marked row stands that is not the power (an old record's council): the power's own figure and that row's, and the row goes;
+ *   - at a fold, a marked row stands that is not the power (an old record's council): the power's own figure and that row's, and the row goes;
  *     where the decision's own power had no row, the new row takes the old one's place;
  *   - the structure carries a `seat` already: the parts of the outgoing seat are lifted off its row, and the row in the seat now is
  *     its own weight over (1 less the decision's two parts); a power with no weight of its own takes the office's points as they are;
- *   - neither (a birth): the row's figure is the power's own, and the same division gives the whole. A power whose whole figure is
+ *   - neither (a birth): the mark moves and no row goes; the row's figure is the power's own, and the same division gives the whole. A power whose whole figure is
  *     the office's (parts of 1) stands with the figure its row was handed with.
  * @param {SeatedPowerStructure} ps the roster, with or without a marked council row
  * @param {SeatDecision} decision
@@ -190,13 +206,14 @@ const summed = (a, b) => (isNumber(a) || isNumber(b) ? (isNumber(a) ? a : 0) + (
  */
 export function layGovernment(ps, decision) {
   const { power, ...facts } = decision;
-  const { v: _v, born: _born, ...said } = /** @type {Partial<SeatRecord>} */ (facts);
+  const { v: _v, born: handed, ...said } = /** @type {Partial<SeatRecord>} */ (facts);
   const rows = rowsOf(ps);
   const old = ps?.seat && typeof ps.seat === 'object' ? ps.seat : null;
   const marked = markedRowOf(ps);
   const found = rows.find((row) => nameOf(row) === power) || null;
-  // an unfolded record's marked row is the government itself, unless it already is the power
-  const council = !old && marked && marked !== found ? marked : null;
+  // an unfolded record's marked row is the government itself, unless it already is the power. At a birth no government is a row: a
+  // marked row that the decision does not name is a power whose first answer did not hold, and it keeps its row and its figure
+  const council = decision.from === 'folded' && !old && marked && marked !== found ? marked : null;
   const parts = seatPart(decision);
 
   /** @type {PowerRow} */
@@ -247,7 +264,8 @@ export function layGovernment(ps, decision) {
   const shares = isOldPowerShape(bare) ? null : sharesOfPrinted(bare, 'power');
   const factions = shares ? worded(bare.map((row, i) => (row.power === shares[i] ? row : { ...row, power: shares[i] }))) : bare;
 
-  const born = said.from === 'folded' ? bornOf({ council, own: found, at: council ? rows.indexOf(council) : -1, old, moved: marked !== found, kind: decision.kind }) : null;
+  const kept = said.from !== 'folded' ? null : handed || bornOf({ council, own: found, at: council ? rows.indexOf(council) : -1, old, moved: marked !== found, decision });
+  const born = kept && !old ? { ...kept, ...laidBeside(bare, factions, laid) } : kept;
   const from = council ? nameOf(council) : '';
   return {
     ...ps,
@@ -261,21 +279,47 @@ export function layGovernment(ps, decision) {
 }
 
 /**
- * The old row kept beside a folded seat: taken at the fold, carried after it. When the seat later passes to another power, the row
- * it is weighed as takes that power's kind for its category, as a change of ruler wrote it before the fold.
- * @param {{ council: PowerRow | null, own: PowerRow | null, at: number, old: SeatRecord | null, moved: boolean, kind: string }} at
+ * What the laying moved of the list it was handed: its sum where that was not a hundred, and each row whose figure or word is another.
+ * @param {PowerRow[]} before @param {PowerRow[]} after @param {PowerRow} seat the row in the seat, which `own` tells
+ * @returns {Pick<BornSeat, 'sum' | 'others'>}
+ */
+function laidBeside(before, after, seat) {
+  const sum = clean(before.reduce((all, row) => all + (isNumber(row.power) ? row.power : 0), 0));
+  /** @type {NonNullable<BornSeat['others']>} */
+  const others = {};
+  before.forEach((row, i) => {
+    const moved = row.power !== after[i].power;
+    if (row === seat ? moved : moved || row.powerLabel !== after[i].powerLabel) {
+      others[nameOf(row)] = { at: after[i].power, power: row.power, ...(row !== seat && 'powerLabel' in row ? { powerLabel: row.powerLabel } : {}) };
+    }
+  });
+  return { ...(sum === 100 || !sum || after === before ? {} : { sum }), ...(Object.keys(others).length ? { others } : {}) };
+}
+
+/** What the seat's own row was before a fold: its figures and its word. @param {PowerRow} row @returns {PowerRow} */
+export const bornFiguresOf = (row) => Object.fromEntries(['power', 'powerLabel', 'rawPower'].filter((key) => key in row).map((key) => [key, /** @type {Record<string, unknown>} */ (row)[key]]));
+
+/** A row as it stands on `seat.born`: without the mark and the words that go with it. @param {PowerRow} row @returns {PowerRow} */
+export const bornRowOf = (row) => without(row, ['isGoverning', ...SEAT_WORDS]);
+
+/**
+ * The old rows kept beside a folded seat: taken at the fold, carried after it. When the seat later passes to another power, the row
+ * the government is weighed as takes that power's kind for its category, as a change of ruler wrote it before the fold. A crisis's
+ * row goes with the crisis.
+ * @param {{ council: PowerRow | null, own: PowerRow | null, at: number, old: SeatRecord | null, moved: boolean, decision: SeatDecision }} at
  * @returns {BornSeat | null}
  */
-function bornOf({ council, own, at, old, moved, kind }) {
-  if (council) {
-    return {
-      at,
-      row: without(council, ['faction', 'name', 'isGoverning', ...SEAT_WORDS]),
-      own: own ? { power: own.power, ...('powerLabel' in own ? { powerLabel: own.powerLabel } : {}), ...('rawPower' in own ? { rawPower: own.rawPower } : {}) } : null,
-    };
-  }
+function bornOf({ council, own, at, old, moved, decision }) {
+  if (council) return { rows: [{ by: 'office', at, row: bornRowOf(council) }], own: own ? bornFiguresOf(own) : null };
   if (!old?.born) return null;
-  return moved ? { ...old.born, row: { ...old.born.row, category: kind }, own: {} } : old.born;
+  const rows = decision.crisis ? old.born.rows : old.born.rows.filter((each) => each.by !== 'crisis');
+  if (!moved) return { ...old.born, rows };
+  const back = old.standing?.power === decision.power;
+  return {
+    ...old.born,
+    rows: back ? rows : rows.map((each) => (each.by === 'office' ? { ...each, row: { ...each.row, category: decision.kind } } : each)),
+    own: seatPart(decision) >= 1 ? null : {},
+  };
 }
 
 /**
@@ -353,6 +397,23 @@ export function withStandingBack(ps) {
   });
 }
 
+/**
+ * Is the marked row the power itself? Yes where the record carries a seat; no on a weighed record, whose mark is the office's again,
+ * nor on a record from before the government left the list.
+ * @param {SeatedPowerStructure | null | undefined} ps @returns {boolean}
+ */
+export const markIsThePower = (ps) => !!ps?.seat && ps.seat.holder === undefined;
+
+/**
+ * What the power in the seat weighs without its office and without a crisis: its OWN weight. On any other record the marked row's figure.
+ * @param {SeatedPowerStructure | null | undefined} ps @returns {number}
+ */
+export function ownWeightOf(ps) {
+  const row = markedRowOf(ps);
+  if (!row || !isNumber(row.power)) return 0;
+  return markIsThePower(ps) ? row.power * (1 - seatPart(ps?.seat)) : row.power;
+}
+
 // ── The readers ────────────────────────────────────────────────────────────
 
 /** @param {SeatedSettlement | null | undefined} s @returns {SeatRecord | null} */
@@ -380,9 +441,12 @@ export function wayOf(s) {
   return seat?.crisis?.government?.way || seat?.way || null;
 }
 
-/** The name of the power in the seat; '' where no row is marked. @param {SeatedSettlement | null | undefined} s @returns {string} */
+/**
+ * The name of the power in the seat, by the mark and by nothing else: never the first row, never the strongest. '' where none is marked.
+ * @param {SeatedSettlement | null | undefined} s @returns {string}
+ */
 export function seatPowerOf(s) {
-  return nameOf(markedRowOf(s?.powerStructure));
+  return nameOf(rowsOf(s?.powerStructure).find((row) => row.isGoverning === true));
 }
 
 /** The ruler's title. A crisis leaves it be: only a regent brings a new one. @param {SeatedSettlement | null | undefined} s @returns {string | null} */
@@ -408,27 +472,85 @@ export function weighedRows(s) {
   const born = seat?.from === 'folded' ? seat.born : null;
   const row = markedRowOf(ps);
   if (!seat || !born || !row) return rows;
-  const named = { faction: governmentNameOf(s) };
+  /** What the laying moved of a row, where the row still stands as it was laid. @param {PowerRow} each */
+  const kept = (each) => { const held = born.others?.[nameOf(each)]; return held && held.at === each.power ? held : null; };
+  /** A row's figure on the scale the list was born with. @param {PowerRow} each @returns {unknown} */
+  const figure = (each) => {
+    if (!isNumber(each.power)) return each.power;
+    const held = kept(each);
+    return held ? held.power : born.sum ? Math.round((each.power * born.sum) / 100) : each.power;
+  };
+  /** The row with this figure: its word as born where the figure is the one it was born with. @param {PowerRow} each @param {unknown} power */
+  const at = (each, power) => (each.power === power ? each
+    : { ...each, power, ...('powerLabel' in each && isNumber(power) ? { powerLabel: powerLabelOf(power) } : {}) });
+
+  const office = born.rows.find((each) => each.by === 'office');
+  // an older shape: the government was a word beside the powers already, and the mark is the power's own
+  if (!office) return rows.map((each) => { const held = kept(each); return held ? without({ ...each, ...held }, ['at']) : at(each, figure(each)); });
+  const crises = born.rows.filter((each) => each.by === 'crisis');
+  const whole = figure(row);
+  const points = isNumber(whole);
+  const pressed = points && crises.length ? Math.round(whole * part(seat.crisis?.part)) : 0;
+  const bearer = office.on ? rows.find((each) => nameOf(each) === office.on) : null;
+  const held = !points ? 0 : bearer ? Number(figure(bearer)) || 0 : born.own ? Math.round(whole * seatPart(seat)) - pressed : whole - pressed;
+  const crisisSum = crises.reduce((sum, each) => sum + (isNumber(each.row.power) ? each.row.power : 0), 0);
+  let left = pressed;
+  /** @param {BornRow} each @param {number} i @returns {unknown} */
+  const crisisFigure = (each, i) => {
+    if (!isNumber(each.row.power)) return each.row.power;
+    const share = i === crises.length - 1 ? left : Math.round((pressed * each.row.power) / (crisisSum || 1));
+    left -= share;
+    return share;
+  };
+
   const words = Object.fromEntries(SEAT_WORDS.filter((key) => key in row).map((key) => [key, /** @type {Record<string, unknown>} */ (row)[key]]));
-  if (!isNumber(row.power)) {
-    const kept = { ...named, ...born.row, isGoverning: true, ...words };
-    return placed(rows.flatMap((each) => (each !== row ? [each] : born.own ? [{ ...without(row, ['isGoverning', ...SEAT_WORDS]), ...born.own }] : [])), kept, born.at);
-  }
-  const office = born.own ? Math.round(row.power * seatPart(seat)) : row.power;
-  const own = row.power - office;
-  const unmoved = office === born.row.power && (!born.own || own === born.own.power);
-  /** @param {PowerRow} each @param {number} power @returns {PowerRow} */
-  const at = (each, power) => ({ ...each, power, ...('powerLabel' in each && !unmoved ? { powerLabel: powerLabelOf(power) } : {}) });
-  const council = { ...named, ...at(born.row, office), isGoverning: true, ...words };
-  return placed(rows.flatMap((each) => {
-    if (each !== row) return [each];
+  const name = seat.crisis || seat.standing ? String(standingGovernmentOf(s)?.name) : governmentNameOf(s);
+  const parted = rows.flatMap((each) => {
+    if (each === bearer) return [];
+    if (each !== row) { const held = kept(each); return [held ? without({ ...each, ...held }, ['at']) : at(each, figure(each))]; }
     if (!born.own) return [];
-    return [at({ ...without(row, ['isGoverning', ...SEAT_WORDS]), ...born.own }, own)];
-  }), council, born.at);
+    const own = { ...bornRowOf(row), ...born.own };
+    return [points ? at(own, whole - (bearer ? 0 : held) - pressed) : own];
+  });
+  /** @type {BornRow[]} */
+  const back = [
+    { ...office, row: { ...(points ? at(office.row, held) : office.row), ...named(office.row, name), isGoverning: true, ...words } },
+    ...crises.map((each, i) => ({ ...each, row: at(each.row, crisisFigure(each, i)) })),
+  ].sort((a, b) => a.at - b.at);
+  for (const each of back) parted.splice(Math.max(0, Math.min(parted.length, each.at)), 0, each.row);
+  return parted;
 }
 
-/** @param {PowerRow[]} rows @param {PowerRow} row @param {number} at @returns {PowerRow[]} */
-function placed(rows, row, at) {
-  const place = Math.max(0, Math.min(rows.length, at));
-  return [...rows.slice(0, place), row, ...rows.slice(place)];
+/** A row's name keys, set to a name. @param {PowerRow} row @param {string} name @returns {PowerRow} */
+const named = (row, name) => ({ faction: name, ...('name' in row ? { name } : {}) });
+
+/**
+ * THE RECORD A FIGURE IS RECKONED FROM: a folded place with its weighed rows, its quarrels and its governing name as they were born, for
+ * a reader that takes the whole settlement. `seat.holder` says whose row the seat's power is there, since the mark is the office's.
+ * Every other record is handed back as it is, the same object. No page prints it.
+ * @template T @param {T} s @returns {T}
+ */
+export function weighedRecord(s) {
+  const settlement = /** @type {SeatedSettlement | null | undefined} */ (s);
+  const seat = seatOf(settlement);
+  const born = seat?.from === 'folded' ? seat.born : null;
+  const ps = settlement?.powerStructure;
+  if (!seat || !born || !ps) return s;
+  const factions = weighedRows(settlement);
+  const office = nameOf(factions.find((row) => row.isGoverning));
+  const { born: _born, ...facts } = seat;
+  // under an occupation the town was weighed with its own holder in the seat, and the occupiers among the powers beside it
+  const beneath = seat.standing;
+  const holder = beneath ? (part(beneath.officePart) < 1 ? beneath.power : null) : born.own ? String(born.own.faction || nameOf(markedRowOf(ps))) : null;
+  const { governingName: _g, government: _w, ...rest } = ps;
+  const quarrels = /** @type {{ conflicts?: unknown[] }} */ (settlement).conflicts;
+  return /** @type {T} */ (/** @type {unknown} */ ({
+    ...settlement,
+    ...(born.townQuarrels?.length ? { conflicts: [...(quarrels || []), ...born.townQuarrels] } : {}),
+    powerStructure: {
+      ...rest, factions, ...(born.names || { governingName: office, government: office }),
+      ...(born.quarrels?.length ? { conflicts: [...(ps.conflicts || []), ...born.quarrels] } : {}),
+      seat: { ...facts, ...(beneath ? { kind: beneath.kind } : {}), holder },
+    },
+  }));
 }

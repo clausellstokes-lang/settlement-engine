@@ -474,7 +474,7 @@ function powersNamed(source, re, key) {
   const factions = /** @type {{ powerStructure?: { factions?: unknown } | null }} */ (source)?.powerStructure?.factions;
   return (Array.isArray(factions) ? factions : [])
     .map((/** @type {{ faction?: unknown, powerLabel?: unknown } | null} */ f) => ({ name: cleanText(f?.faction), standing: cleanText(f?.powerLabel), stored: powerKindOf(f)?.[key] }))
-    .filter((f) => !!f.name && (f.stored ?? (re.test(bornNameOf(f.name)) && !CRIMINAL_POWER.test(f.name)))); // POWER LAW 5: a base power's new name reads as its old name
+    .filter((f) => !!f.name && (f.stored ?? (re.test(bornNameOf(f.name)) && !CRIMINAL_POWER.test(bornNameOf(f.name))))); // POWER LAW 5: a base power's new name reads as its old name
 }
 
 /**

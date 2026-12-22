@@ -414,7 +414,8 @@ function factionInstitutionStrength(faction, instId, instArchetype = null) {
   // so institution→faction impairment propagation actually fires on generated
   // settlements (which never write the explicit link lists). Explicit links above
   // always win — this only runs when none matched.
-  if (instArchetype && factionArchetype(faction) === instArchetype) return 0.4;
+  // a civic house stands behind whoever holds the seat, whatever kind of power that is
+  if (instArchetype && (factionArchetype(faction) === instArchetype || (instArchetype === 'government' && /** @type {{ isGoverning?: unknown }} */ (faction).isGoverning === true))) return 0.4;
   return 0;
 }
 

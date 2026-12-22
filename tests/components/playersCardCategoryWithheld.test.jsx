@@ -141,7 +141,8 @@ describe('AR-4 · the players\' chip of a veiled power reads its printed name', 
     cleanup();
     return text;
   };
-  // THE SWITCH'S FORM (TABS SWITCH F 1, T-19 point 2 (c)): the rebuilt card reads the power's name, then its word, then its chip
+  // THE SWITCH'S FORM (TABS SWITCH F 1, T-19 point 2 (c)): the rebuilt card reads the power's name, then its mark, its strength, and last its
+  // kind where the name does not say it (POWER-KINDS.md): Government is never printed, so on a reader's page a veiled ruler is given no kind at all
   for (const [seed, dials] of CRIM) {
     it(`${seed} (${dials.settType}): the ruler's chip on the players' page and the owner's preview is its printed name's; the owner's page as before`, () => {
       const owner = bornAt(seed, dials);
@@ -152,11 +153,15 @@ describe('AR-4 · the players\' chip of a veiled power reads its printed name', 
       expect(isVeiledPower(ruler), 'ONE 4: on the players\' record the seat wears the reader\'s face').toBe(false);
       const chip = LABEL[printedNameArchetypeOf(ruler.faction)];
       expect(chip, 'anchored').toBe('Government');
-      const players = tabText(page, { publicDossier: true });
-      expect(players).toContain(`${ruler.faction} Ruler${chip}`);
-      expect(players).not.toContain(`${ruler.faction} RulerCriminal`); // anchored: the same text holds the ruler's row with its printed name's chip (the line above)
-      expect(tabText(owner, { playerView: true }), 'the owner\'s preview').toContain(`${own.faction} Ruler${chip}`);
-      expect(tabText(owner, {}), 'the owner\'s page').toContain(`${own.faction} RulerCriminal`);
+      const headOf = (text, name = own.faction) => new RegExp(`${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} Holds the seat(?:, (?:uncontested|contested|could lose it))?(?: · (?:Dominant|Strong|Significant|Minor|Suppressed))?(?: · (Criminal|Government))?`).exec(text);
+      const players = headOf(tabText(page, { publicDossier: true }), ruler.faction);
+      expect(headOf(tabText(page, { publicDossier: true })), 'ONE 4: the seat\'s own name is nowhere at the head').toBeNull(); // anchored: the head stands under the face's name, the line above
+      expect(players, 'the ruler\'s head').toBeTruthy();
+      expect(players[1], 'no kind').toBeUndefined(); // anchored: the head itself, the line above
+      const preview = headOf(tabText(owner, { playerView: true }));
+      expect(preview, 'the owner\'s preview').toBeTruthy();
+      expect(preview[1], 'the owner\'s preview: no kind').toBeUndefined(); // anchored: the head itself, the line above
+      expect(headOf(tabText(owner, {}))?.[1], 'the owner\'s page').toBe('Criminal');
     }, 60_000);
   }
   for (const [seed, dials] of CRIM.slice(0, 2)) {

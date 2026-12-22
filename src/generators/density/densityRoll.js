@@ -38,6 +38,7 @@ import {
   RIVAL_ROLL,
   VACANCY_WEIGHTS,
   bandsForTier,
+  powersBesideGovernment,
   tierKey,
 } from '../../domain/density/densityBands.js';
 import {
@@ -244,7 +245,7 @@ export function rollRival(rng, ordered) {
  * @param {DensityPower[]} ordered
  * @param {number} factionCount
  * @param {number} doubledNiches
- * @param {{rivalBonusSeat?: number, seatCeiling?: number, crisisSeatKey?: string|null}} [limits]
+ * @param {{rivalBonusSeat?: number, seatCeiling?: number, crisisSeatKey?: string|null, governmentStandsBeside?: boolean}} [limits]
  * @returns {{seated: DensityPower[], doubled: string[], rival: ReturnType<typeof rollRival>, bonusSeatTaken: boolean}}
  */
 export function chooseSeats(rng, ordered, factionCount, doubledNiches, limits = {}) {
@@ -267,7 +268,9 @@ export function chooseSeats(rng, ordered, factionCount, doubledNiches, limits = 
   // the total inside the believability envelope; the first end-to-end run
   // minted 11 houses at a metropolis whose envelope tops out at 10, because the
   // mints were added AFTER the count instead of taken out of it.
-  const doubledBudget = Math.max(0, Math.min(doubledNiches, cap - 1));
+  // GOVERNMENT ONE 11: every niche to be doubled needs a power of its own beside the seat's. With the count one lower a city of four
+  // would hold back two seats for two niches and have one power to double, and stand under its least number.
+  const doubledBudget = Math.max(0, Math.min(doubledNiches, cap - 1, limits.governmentStandsBeside ? Math.floor((cap - 1) / 2) : cap - 1));
   const distinctSeats = Math.max(1, cap - doubledBudget);
 
   /** @type {DensityPower[]} */
@@ -491,6 +494,7 @@ export function rollRoster(rng, tier, size, vacancyMult, options = {}) {
  *   seatAll?: boolean,
  *   massOverride?: number|null,
  *   crisisSeatKeys?: string[],
+ *   governmentStandsBeside?: boolean,
  * }} input
  *
  * `crisisSeatKeys` (COHERENCE-POWERS-3, the chair's rulings (1) and (2) of 2026-11-12): the powers a crisis seats
@@ -525,7 +529,7 @@ export function rollDensityPlan(input) {
   // X-46 car 4: the population's place inside its band is one more term of the same tilt.
   // It moves only WHERE in the band the draws land — never their number or order.
   const tilt = particularTilt(particulars) + populationTilt(tier, input.population);
-  const rolledFactionCount = rollInBand(sizing, bands.factions, tilt);
+  const rolledFactionCount = rollInBand(sizing, powersBesideGovernment(bands.factions, input.governmentStandsBeside), tilt); // GOVERNMENT ONE 11
   const rolledMass = rollInBand(sizing, bands.mass, tilt);
   const concentration = CONCENTRATION.min
     + sizing.random() * Math.max(0, CONCENTRATION.max - CONCENTRATION.min);
@@ -575,6 +579,7 @@ export function rollDensityPlan(input) {
       rivalBonusSeat: seatAll ? 0 : (bands.rivalBonusSeat || 0),
       seatCeiling: factionCeiling,
       crisisSeatKey: crisisSeat ? crisisSeat.key : null,
+      governmentStandsBeside: Boolean(input.governmentStandsBeside),
     },
   );
   const rulingKey = (seated.find(p => p.isGoverning) || seated[0] || null)?.key || null;

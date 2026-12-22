@@ -37,7 +37,8 @@ import { Ts } from '../new/tabConstants.js';
 import { Person, peoplePageOf } from '../new/tabs/NPCsTab.jsx';
 import { House, housesPageOf, rollOf } from '../new/tabs/InstitutionsTab.jsx';
 import { serviceChainDepthMap, Service, serviceEntriesOf } from '../new/tabs/ServicesTab.jsx';
-import { PowerRow, rosterRowsOf, noShareOf } from '../new/tabs/PowerTab.jsx';
+import { PowerRow, rosterRowsOf, noShareOf, seatPowersOf } from '../new/tabs/PowerTab.jsx';
+import { seatListNamed } from '../new/tabs/powerView.js';
 import InstitutionPageHost from '../primitives/InstitutionPageHost.jsx';
 import { NeighbourEntry, TieEntry, ConflictEntry, relationshipsEntriesOf } from '../new/tabs/RelationshipsTab.jsx';
 import { HistoryEventCard, TensionRow } from '../new/tabs/HistoryTab.jsx';
@@ -74,7 +75,7 @@ function renderContext(settlement) {
  * @param {{ publicDossier: boolean, playerView: boolean }} viewer
  */
 function pageContext(record, { publicDossier, playerView, canAuthor = false }) {
-  const { roster } = derivePowerStrata(record);
+  const { powers, roster } = derivePowerStrata(record);
   const noShare = noShareOf(roster, publicDossier || playerView);
   return {
     record,
@@ -83,7 +84,7 @@ function pageContext(record, { publicDossier, playerView, canAuthor = false }) {
     relationships: relationshipsEntriesOf(record),
     reader: publicDossier || playerView,
     ledger: ledgerEntriesOf(record),
-    power: { rows: rosterRowsOf(roster, record, noShare), noShare },
+    power: { rows: rosterRowsOf(roster, record), noShare, seatHead: seatListNamed(seatPowersOf(powers, noShare)) },
     houses: houseRollsOf(housesPageOf(record, { publicDossier, playerView, canAuthor })),
     people: peoplePageOf(record?.npcs, record, { publicDossier, playerView }),
   };
@@ -163,7 +164,7 @@ const RENDERERS = Object.freeze({
       if (!shown) return null;
       return {
         settlement: ctx.page.record, row: shown.row, i: shown.at, shownAbove: shown.shownAbove, reader: ctx.page.reader, audience: ctx.page.audience,
-        noShare: ctx.page.power.noShare, onJump: (name) => ctx.navigateToEntity(factionIdFromName(name)),
+        noShare: ctx.page.power.noShare, seatHead: ctx.page.power.seatHead, onJump: (name) => ctx.navigateToEntity(factionIdFromName(name)),
       };
     },
   },

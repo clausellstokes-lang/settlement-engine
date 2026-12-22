@@ -102,10 +102,10 @@ export function pointWords(n) {
  * @returns {string}
  */
 export function rulingHeadOf(count, ruler) {
-  if (count >= 3) return `The ruling three of ${ruler}`;
-  if (count === 2) return `The ruling two of ${ruler}`;
-  if (count === 1) return `Who leads ${ruler}`;
-  return `No one stands at the head of ${ruler}`;
+  if (count >= 3) return `The ruling three of ${the(ruler)}`;
+  if (count === 2) return `The ruling two of ${the(ruler)}`;
+  if (count === 1) return `Who leads ${the(ruler)}`;
+  return `No one stands at the head of ${the(ruler)}`;
 }
 
 /** The ruling three's places in rank words. @param {1 | 2 | 3} rank */

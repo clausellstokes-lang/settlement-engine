@@ -14,6 +14,7 @@ import { render, cleanup } from '@testing-library/react';
 import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { dmPowerViewOf } from '../../src/domain/people/patronage.js';
+import { powerNameWithArticle } from '../../src/data/people/powerSentenceName.js';
 
 afterEach(cleanup);
 
@@ -47,7 +48,7 @@ describe('who really runs this town — the DM layer only', () => {
     const panel = c.querySelector('[data-testid="who-runs-this-town"]');
     expect(panel).toBeTruthy();
     const text = panel?.textContent || '';
-    for (const h of ['The ruling three of', 'Who answers to whom', 'The hall', 'The boosts']) expect(text).toContain(h);
+    for (const h of ['The ruling three of', 'Who answers to whom', 'The hall and the criminals', 'Borrowed strength']) expect(text).toContain(h);
     // the title names the settlement by its own tier (the soak's coh:tier-noun: never "town" for a metropolis)
     expect(s.tier).toBe('metropolis');
     expect(text).toContain('Who really runs this metropolis');
@@ -65,7 +66,7 @@ describe('who really runs this town — the DM layer only', () => {
     const v = dmPowerViewOf(s);
     const secrets = [
       ...v.boosts.filter((b) => b.hidden).map((b) => b.line),
-      ...v.rulingThree.filter((f) => f.answersTo).map((f) => `answers to ${f.answersTo.guild}`),
+      ...v.rulingThree.filter((f) => f.answersTo).map((f) => `answers to ${powerNameWithArticle(f.answersTo.guild)}`),
       'Who really runs this',
     ];
     expect(secrets.length, 'the premise whole: a hidden boost and an answering face beside the title').toBeGreaterThanOrEqual(3);

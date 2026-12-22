@@ -20,6 +20,7 @@
  * @enforced-by tests/domain/dailyLifeOffice.test.js
  */
 import { governingFactionOf, nameOf } from '../rulingPower.js';
+import { ruleNameOf, rulingVerdictsOf } from '../seat/seatRead.js';
 import { formKindOf } from '../seat/seatTable.js';
 import { powerKindOf } from './powerKind.js'; // POINT 124b K3-3: the governing row's stored office keys
 
@@ -61,7 +62,8 @@ export function officeKeysOfForm(form) {
 
 /**
  * THE ONE READER: key -> does the office hold (all false where no unhidden governing row stands). The governing row's
- * STORED office keys answer where the DM renamed it (`facts/powerKind.js :: powerKindOf(g).office`, POINT 124b K3-3: the
+ * office is the GOVERNMENT's, never the power's: where the record has a seat its stored word answers, else the government's name. On an
+ * unfolded record the row's STORED office keys answer where the DM renamed it (`facts/powerKind.js :: powerKindOf(g).office`, POINT 124b K3-3: the
  * keys the old name held), else its name's.
  * @param {unknown} record a settlement record, or its shared document
  * @returns {Readonly<Record<string, boolean>>}
@@ -69,7 +71,7 @@ export function officeKeysOfForm(form) {
 export function officesOf(record) {
   const g = governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (record && typeof record === 'object' ? record : null));
   const live = g && /** @type {{ hidden?: unknown }} */ (g).hidden !== true ? g : null;
-  const stored = live ? powerKindOf(live)?.office : undefined;
-  const held = new Set(!live ? [] : Array.isArray(stored) ? stored : officeKeysOfForm(nameOf(live)));
+  const stored = live ? rulingVerdictsOf(record)?.office ?? powerKindOf(live)?.office : undefined;
+  const held = new Set(!live ? [] : Array.isArray(stored) ? stored : officeKeysOfForm(ruleNameOf(record, () => nameOf(live))));
   return Object.freeze(Object.fromEntries(OFFICE_KEYS.map((k) => [k, held.has(k)])));
 }

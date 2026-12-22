@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   decisionOf, governmentNameOf, layGovernment, rulerTitleOf, seatPowerOf, seatVacantOf, standingGovernmentOf, wayOf, weighedRows,
-  withCrisis, withOwnMoved, withStandingBack, withoutCrisis,
+  weighedRecord, withCrisis, withOwnMoved, withStandingBack, withoutCrisis,
 } from '../../../src/domain/seat/governmentRecord.js';
 
 const copy = (value) => JSON.parse(JSON.stringify(value));
@@ -214,5 +214,68 @@ describe('weighedRows: a saved place is weighed as it was born', () => {
     expect(weighedRows(s).map((each) => [each.faction, each.power, each.category])).toEqual([
       ['Military', 41, 'military'], ['Merchant Council', 38, 'merchant'], ['Merchants', 12, 'economy'], ['Mages', 9, 'magic'],
     ]);
+  });
+});
+
+describe('the power in the seat need not be the strongest', () => {
+  const rows = (names) => names.map(([name, power, category]) => row(name, power, category, 'Significant'));
+  const seatedAt = (place) => {
+    const factions = rows([['Mages', 40, 'magic'], ['Military', 30, 'military'], ['Merchants', 18, 'economy'], ['Religion', 12, 'religious']]);
+    factions[place].isGoverning = true;
+    return { factions, governingName: factions[place].faction, government: null };
+  };
+  const holds = (place, officePart) => decision({
+    power: ['Mages', 'Military', 'Merchants'][place], kind: ['arcane', 'military', 'merchant'][place], name: 'Merchant Council', officePart,
+  });
+
+  it.each([[1, 0], [1, 0.05], [2, 0], [2, 0.05], [2, 0.25]])('a holder in place %i with an office of %f keeps its place, its mark and its part', (place, officePart) => {
+    const ps = layGovernment(seatedAt(place), holds(place, officePart));
+    const s = { powerStructure: ps };
+    const power = ['Mages', 'Military', 'Merchants'][place];
+    expect(ps.factions.map((each) => each.faction)).toEqual(['Mages', 'Military', 'Merchants', 'Religion']);
+    expect(seatPowerOf(s)).toBe(power);
+    expect(ps.factions.findIndex((each) => each.isGoverning)).toBe(place);
+    expect(sum(ps)).toBe(100);
+    if (officePart === 0) expect(ps.factions.map((each) => each.power)).toEqual([40, 30, 18, 12]);
+    expect(ps.seat.officePart).toBe(officePart);
+    expect(JSON.stringify(layGovernment(ps, holds(place, officePart)))).toBe(JSON.stringify(ps));
+    // weighed as it stands: a holder that is not first is not lifted
+    expect(weighedRows(s)).toEqual(ps.factions);
+    // the power's own weight moves; the row stays in its place, and no other row moves
+    const moved = withOwnMoved(ps, 40);
+    expect(moved.factions.map((each) => each.faction)).toEqual(['Mages', 'Military', 'Merchants', 'Religion']);
+    expect(moved.factions[place].power).toBe(ps.factions[place].power + 40);
+    expect(moved.factions.filter((_each, i) => i !== place)).toEqual(ps.factions.filter((_each, i) => i !== place));
+    expect(moved.seat.officePart * moved.factions[place].power).toBeCloseTo(officePart * ps.factions[place].power, 9);
+  });
+
+  it.each([[1, 7], [2, 0], [2, 9]])('a folded holder in place %i beside a council of %i is weighed in the order it was born with', (place, office) => {
+    const old = seatedAt(place);
+    delete old.factions[place].isGoverning;
+    old.factions[0].power -= office;
+    old.factions.push({ ...row('Merchant Council', office, 'government', 'Suppressed'), isGoverning: true });
+    old.governingName = 'Merchant Council';
+    old.government = 'Merchant Council';
+    const own = old.factions[place].power;
+    const ps = layGovernment(old, { ...holds(place, office / (own + office)), from: 'folded', why: null });
+    expect(ps.factions.map((each) => each.faction)).toEqual(['Mages', 'Military', 'Merchants', 'Religion']);
+    expect(seatPowerOf({ powerStructure: ps })).toBe(old.factions[place].faction);
+    expect(ps.factions[place].power).toBe(own + office);
+    expect(weighedRows({ powerStructure: ps })).toEqual(old.factions);
+    expect(weighedRecord({ powerStructure: ps }).powerStructure.governingName).toBe('Merchant Council');
+  });
+
+  it('at a birth the decision may name another power than the first answer: the mark moves, no row goes and no figure moves', () => {
+    const first = seatedAt(0);
+    const ps = layGovernment(first, holds(2, 0));
+    expect(ps.factions.map((each) => [each.faction, each.power, !!each.isGoverning])).toEqual([['Mages', 40, false], ['Military', 30, false], ['Merchants', 18, true], ['Religion', 12, false]]);
+    expect(ps.governingName).toBe('Merchants');
+    expect(ps.seat.born).toBe(undefined);
+  });
+
+  it('no mark, no seat: neither the first row nor the strongest is read for one', () => {
+    const { factions } = seatedAt(0);
+    delete factions[0].isGoverning;
+    expect(seatPowerOf({ powerStructure: { factions, governingName: 'Mages' } })).toBe('');
   });
 });

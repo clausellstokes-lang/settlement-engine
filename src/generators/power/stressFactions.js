@@ -10,6 +10,7 @@ import { defenseFactsOf, forceWordsOf } from '../../domain/defense/defenseFacts.
 import { FACTION_DESCRIPTORS, FACTION_DESCRIPTORS_EXTRA, FACTION_NAME_SIBLINGS } from '../../data/powerData.js';
 import { noteDeclared } from '../../domain/facts/drawDeclared.js'; // CENSUS-1f
 import { migrationDirectionOfConfig } from '../../domain/migrationDirection.js'; // WIRING-W0 (R-W7 e)
+import { nameBlocs } from '../../domain/seat/blocRows.js';
 import { isCriminalOrThievesPower } from '../../domain/crimeSignal.js'; // TAIL-CLOSE-SRC-4
 
 /** A roster name compared loosely: case and a leading article set aside. */
@@ -63,7 +64,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
       ((bornNameOf(N.faction).toLowerCase().includes('military') || bornNameOf(N.faction).toLowerCase().includes('guard')) &&
         (N.power = Math.round(N.power * 2)),
         N.isGoverning && (N.power = Math.round(N.power * 1.5)),
-        (bornNameOf(N.faction).toLowerCase().includes('merchant') || bornNameOf(N.faction).toLowerCase().includes('guild')) &&
+        (bornNameOf(N.faction).toLowerCase().includes('merchant') || bornNameOf(N.faction).toLowerCase().includes('guild')) && !isCriminalOrThievesPower(N) && // SIEGE 1: 'guild' matched the Thieves' Guild; a siege halves trade, not crime
           (N.power = Math.round(N.power * 0.5)));
     }),
     factions.push({
@@ -362,7 +363,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
                 return he.isGoverning;
               }) || {}
             ).faction || null,
-          ye = N ? N.length % 3 : Math.floor(_rng() * 3);
+          ye = _stressEntries.find((e) => e?.type === 'religious_conversion')?.schism ?? (N ? N.length % 3 : Math.floor(_rng() * 3)); // the grid's law: the pick of its own stream, stored on the entry
         (factions.forEach(function (he) {
           ((bornNameOf(he.faction).toLowerCase().includes('religious') ||
             governmentMatchName(he.faction).toLowerCase().includes('church') ||
@@ -451,6 +452,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
             desc: 'Free citizens, clergy, and outside agitators who have been supporting the revolt covertly: shelter, information, supplies. Their involvement is not yet public.',
           }));
       })());
+  nameBlocs(factions, config); // the governments, ONE 13: a bloc's name and the power it leans on, for a place born under the law
 };
 
 /**

@@ -126,7 +126,7 @@ describe('powerStrata — THE WEB grouping from real relationships', () => {
 
     expect(t1).toBe(t2);
     // The Web actually rendered with at least one typed kind label.
-    expect(t1).toMatch(/The web/); // the rebuilt tab's head, in the kit's sentence case (TABS SWITCH F 1)
+    expect(t1).toMatch(/Ties between the powers/); // the rebuilt tab's head, in the kit's sentence case (TABS SWITCH F 1)
   });
 });
 
@@ -160,9 +160,9 @@ describe('powerStrata — the holds-power marker links to the power card (in-tab
     // RULERS). D6 (WORDS-1, the tenth chair's G7): this fixture's web makes the Merchant Guilds the Town Council's
     // DEPENDENT, so its marker reads "Could contest the seat" (a contender the web does not bind reads "Contests the seat").
     // THE SWITCH'S FORM (TABS SWITCH F 1): the old marker's label is the rebuilt jump's description, word for word; no glyph
-    const marker = screen.getByRole('button', { description: /Merchant Guilds could contest the seat/i });
-    expect(marker.textContent).toBe('Could contest the seat');
-    expect(screen.getByRole('button', { description: /Town Council holds power/i }).textContent).toBe('Holds power');
+    const marker = screen.getByRole('button', { description: 'Go to Merchant Guilds in The seat and its contenders' });
+    expect(marker.textContent).toBe('Could contend');
+    expect(screen.getByRole('button', { description: 'Go to Town Council in The seat and its contenders' }).textContent).toBe('Holds the seat');
     expect(marker.tagName).toBe('BUTTON');
     // Its target power card exists in the DOM (the anchor the marker scrolls to).
     const anchorId = `power-card-${factionIdFromName('Merchant Guilds')}`;

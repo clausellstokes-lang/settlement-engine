@@ -17,6 +17,7 @@ import {
   cloneJson, persistSaveUpdate, cappedVersionHistory, pickleCampaignState,
   snapshotSettlement, snapshotTargetMissingRefusal,
 } from './settlementSliceHelpers.js';
+import { foldNow } from '../lib/settlementDoor.js'; // GOVERNMENT ONE 3: a stored settlement comes in folded
 
 /** @typedef {(recipe:(state:any) => void) => void} StoreSet */
 /** @typedef {() => any} StoreGet */
@@ -130,7 +131,7 @@ export function revertToSnapshotAction(set, get, { saveId, snapshotId } = {}) {
     if (targetSaveId) {
       const idx = s.savedSettlements.findIndex(e => String(e.id) === String(targetSaveId));
       if (idx === -1) return;
-      s.savedSettlements[idx].settlement = cloneJson(target.settlement);
+      s.savedSettlements[idx].settlement = cloneJson(foldNow(target.settlement));
       persistedSettlement = cloneJson(s.savedSettlements[idx].settlement);
       persistedHistory = cloneJson(s.savedSettlements[idx].versionHistory || []);
     }
@@ -142,7 +143,7 @@ export function revertToSnapshotAction(set, get, { saveId, snapshotId } = {}) {
     // snapshot survives and re-revert works. This is the F16 non-destructive
     // fix: the draft revert used to overwrite the whole object (timeline and
     // all) with the target's stale embedded history.
-    s.settlement = snapshotSettlement(target.settlement);
+    s.settlement = snapshotSettlement(foldNow(target.settlement));
     // state-lifecycle-2: re-derive systemState from the RESTORED settlement and
     // stamp editedAt. Without this the live state rail / timeline deltas / event
     // previews (which take state.systemState as input) reflected the reverted-AWAY

@@ -41,6 +41,7 @@ const bareWant = (v) => (typeof v === 'string' ? v : '').replace(/\s+/g, ' ').tr
 import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js'; import { heldCardLine } from '../../data/people/personMention.js'; // E8b: a crisis secret matched as drawn
 import { migrationDirectionOf } from '../crisis/migrationDirection.js';
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
+import { printedRuleNameOf } from '../seat/seatRead.js';
 
 /** @typedef {{ quote: string, detail: string }} CrisisFactFinding */
 /**
@@ -143,7 +144,7 @@ export function famineStoresFindings(settlement, text) {
 // ── migration-direction ──────────────────────────────────────────────────────────────────
 
 /** A sentence telling this place's people leaving. */
-const EXODUS = /\b(?:families|households|people) (?:left|have left|are leaving|leaving)\b|\bThe departure is\b|\bDeparture Committee\b|\bemigration crisis\b|\bthose who fled\b|\bnumbers here are falling\b/i;
+const EXODUS = /\b(?:families|households|people) (?:left|have left|are leaving|leaving)\b|\bThe departure is\b|\bDeparture Committee\b|\bThe Emigrants\b|\bemigration crisis\b|\bthose who fled\b|\bnumbers here are falling\b/i;
 /** A sentence telling people arriving. */
 const INFLUX = /\bnew arrivals\b|\bnewcomers?\b|\breceiving more people\b|\btaking in more people\b|\bhave arrived\b|\barrived this year\b/i;
 
@@ -248,9 +249,11 @@ export function crisisCastSenseFindings(settlement, surfaces = {}) {
     }
   }
   // plotter_governs on the page: the governing house named as the one meeting against itself.
-  if (govName) {
+  // a page names the government or the power in the seat; on an unfolded record the two are one name
+  const seatNames = [govName, printedRuleNameOf(settlement, () => govName)].filter(Boolean);
+  if (seatNames.length) {
     for (const [surface, text] of Object.entries(surfaces || {})) {
-      const hit = sentencesOf(str(text)).find((x) => x.startsWith(govName) && MEETING_AGAINST.test(x));
+      const hit = sentencesOf(str(text)).find((x) => seatNames.some((name) => x.startsWith(name)) && MEETING_AGAINST.test(x));
       if (hit) out.push({ surface, quote: hit, detail: 'plotter_governs: the governing house meets against the governing house' });
     }
   }

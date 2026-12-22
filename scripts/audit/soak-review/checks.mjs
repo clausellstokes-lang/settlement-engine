@@ -398,7 +398,7 @@ export function captureWithoutAgentFindings(s) {
   const ranks = (s?.npcs || []).filter((n) => allegianceOf(n))
     .map((n) => (n.memberships || []).find((m) => m?.power === ruler && [1, 2, 3].includes(m?.rank))?.rank)
     .filter(Boolean);
-  const rulerCriminal = !!gov && (String(gov.category || '').toLowerCase() === 'criminal' || /thie/i.test(ruler));
+  const rulerCriminal = !!gov && (s.powerStructure.seat?.kind === 'criminal' || String(gov.category || '').toLowerCase() === 'criminal' || /thie/i.test(ruler));
   if (state === 'capture' && !ranks.includes(1)) return [{ state, detail: `a 'capture' hall whose lord (${ruler}) is no agent` }];
   if (!ranks.length && !rulerCriminal) return [{ state, detail: `a '${state}' hall with no agent in ${ruler}'s ruling three and no criminal governing power` }];
   return [];

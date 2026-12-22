@@ -81,6 +81,7 @@ import { generateSiegeCapability } from './narrative/siegeCapability.js';
 import { buildStressProfile, historySiegeNarrative } from './narrative/historyCoherence.js';
 import { resolveGenerationWorldLaw } from './generationContext.js';
 import { deriveHistoryChallengeRoute } from './history/historyRouteContext.js'; import { sharesSentence } from '../domain/display/sharedSentence.js'; // CENSUS-4 (factsOf: imported on line 26 by CENSUS-1c); BIRTH-1 D2b: the one sentence test, the Overview's own (one line, so no cited line moves)
+import { governmentNameOf } from '../domain/seat/governmentRecord.js'; // GOVERNMENT ONE 11
 
 // Keep the established public import path while the implementation lives with
 // the other extracted narrative policies.
@@ -132,7 +133,9 @@ export const genSettSummary = settlement => { // TOWN PEOPLE 2 (T9): exported so
   const primaryStress = resolvePrimaryStress(stresses);
 
   const factions = powerStructure.factions || [];
+  // GOVERNMENT ONE 11: what rules is the government's name; on a record without a seat, the marked row's, as it was
   const govFaction =
+    (powerStructure?.seat && governmentNameOf({ powerStructure })) ||
     factions.find(f => f.isGoverning)?.faction ||
     (tier === 'thorp'
       ? 'the household heads'
@@ -474,7 +477,9 @@ const genPressureDetail = settlement => {
   const commodity = deriveTradeCommodity(economicState);
 
   const factions = powerStructure?.factions || [];
+  // GOVERNMENT ONE 11: what rules is the government's name; on a record without a seat, the marked row's, as it was
   const govFaction =
+    (powerStructure?.seat && governmentNameOf({ powerStructure })) ||
     factions.find(f => f.isGoverning)?.faction ||
     (tier === 'thorp'
       ? 'the household heads'
@@ -582,9 +587,9 @@ const genCoherence = settlement => {
 
   const crimeFaction = factions.find(
     f =>
-      f.faction?.toLowerCase().includes('thieve') ||
-      f.faction?.toLowerCase().includes('criminal') ||
-      f.faction?.toLowerCase().includes('underworld'),
+      bornNameOf(f.faction)?.toLowerCase().includes('thieve') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('criminal') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('underworld'),
   );
   const govFaction = factions.find(f => f.isGoverning);
 
@@ -630,7 +635,7 @@ const genCoherence = settlement => {
   // no line reads wording): the generator's own flag, stored on the record (`safetyProfile.flags`), not the
   // situation sentence it once wrote — that sentence is suppressed for an isolated place, the flag is not.
   const churchControlsEcon = economicState.safetyProfile?.flags?.theocraticEconomy === true;
-  const govIsSecular =
+  const govIsSecular = powerStructure.seat ? powerStructure.seat.kind !== 'religious' :
     govFaction &&
     !governmentMatchName(govFaction.faction).toLowerCase().includes('church') &&
     !governmentMatchName(govFaction.faction).toLowerCase().includes('temple') &&
@@ -641,7 +646,7 @@ const genCoherence = settlement => {
       type: 'power_economic',
       severity: 'notable',
       tab: 'power',
-      note: `Economic activity flows through religious institutions, but formal governance rests with ${powerNameWithArticle(govFaction.faction)}. Whoever controls trade and tithes has a say the official seat must reckon with.`, // BAR3-PLACES (C18651, 2026-11-15): no power over the seat claimed (a Strong governorship beside a Minor clergy printed it)
+      note: `Economic activity flows through religious institutions, but formal governance rests with ${powerNameWithArticle(governmentNameOf({ powerStructure }))}. Whoever controls trade and tithes has a say the official seat must reckon with.`, // BAR3-PLACES (C18651, 2026-11-15): no power over the seat claimed (a Strong governorship beside a Minor clergy printed it)
     });
   }
 

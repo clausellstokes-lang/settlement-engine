@@ -4,6 +4,7 @@
 // THE DECOMPOSITION WAVE (war tranche, file 4); every body here is byte-identical to its
 // pre-split declaration. NOTE for tests/lint/ruinFilterRoster.walker.test.js: the single
 // `.institutions` name-lookup the walker catalogues for the apply pass now lives HERE.
+import { withPowerMoved } from '../seat/seatRead.js';
 import { stablePart } from '../region/index.js';
 import { INSTITUTION_SUPPRESSION_SEVERITY } from './factionCompetition.js';
 import { transferRulingPower } from '../rulingPower.js';
@@ -61,13 +62,7 @@ function bumpRosterFactionPower(settlement, name, amount) {
   const factions = ps && Array.isArray(ps.factions) ? ps.factions : [];
   const fac = entityByName(factions, name);
   if (!ps || !fac) return settlement;
-  return {
-    ...settlement,
-    powerStructure: {
-      ...ps,
-      factions: factions.map((f) => (f === fac ? { ...f, power: Math.round(rosterNum(f.power) + amount) } : f)),
-    },
-  };
+  return { ...settlement, powerStructure: withPowerMoved(ps, fac, amount) };
 }
 
 /** Bounded roster power TRANSFER from `loseName` to `gainName` (faction_power_shift):
@@ -81,17 +76,10 @@ function shiftRosterFactionPower(settlement, gainName, loseName, amount) {
   if (!ps || !gain || !lose || gain === lose) return settlement;
   const moved = Math.min(amount, Math.max(0, rosterNum(lose.power)));
   if (moved <= 0) return settlement;
-  return {
-    ...settlement,
-    powerStructure: {
-      ...ps,
-      factions: factions.map((f) => {
-        if (f === gain) return { ...f, power: Math.round(rosterNum(f.power) + moved) };
-        if (f === lose) return { ...f, power: Math.round(rosterNum(f.power) - moved) };
-        return f;
-      }),
-    },
-  };
+  // the two rows by name: the first move hands on a new roster
+  const risen = withPowerMoved(ps, gain, moved);
+  const loser = entityByName(Array.isArray(risen.factions) ? risen.factions : [], loseName);
+  return { ...settlement, powerStructure: loser ? withPowerMoved(risen, loser, -moved) : risen };
 }
 
 /**

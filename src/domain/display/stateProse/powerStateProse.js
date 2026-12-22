@@ -85,6 +85,8 @@ import { powerNameAfterArticle, powerNameWithArticle, powerSentenceName } from '
 import { wallsAnswered } from '../../defense/defenseFacts.js';
 import { crisisAnswered } from '../../crisis/crisisFacts.js';
 import { factsAnswered } from '../../facts/factsAnswered.js';
+import { weighedRows } from '../../seat/governmentRecord.js';
+import { printedRuleNameOf, seatOfRecord } from '../../seat/seatRead.js';
 import { corpusAdmittingCrimeLines, crimeLineFactsOf } from './crimeLineDisqualifiers.js';
 
 /**
@@ -998,7 +1000,8 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   // The canonical "who governs" name, never a hand-rolled second spelling of it.
   const governing = powerFill(power.governingName);
   // {seat} follows its pool's own article: the same name with its own "The" struck (powerSeatFill)
-  const governingSeat = powerSeatFill(power.governingName);
+  // and the seat is the GOVERNMENT, where the record holds it apart from the power in it: "The {seat} is {faction}'s"
+  const governingSeat = powerSeatFill(printedRuleNameOf(settlement, () => text(power.governingName)));
 
   // ⚠ TWO BAGS, BECAUSE {seat} CARRIES TWO INCOMPATIBLE ROLES ACROSS THESE BLOCKS, AND ONE
   // FILL CANNOT SATISFY BOTH. In DS-POW-1 every {seat} seam is the governing BODY — "The
@@ -1114,7 +1117,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   const glance = text(legitimacy.label);
 
   const stabilityKey = stabilityPoolKey(power.stability);
-  const stabilityLens = stabilityLensPoolKey(power.recentConflict, power.factions);
+  const stabilityLens = stabilityLensPoolKey(power.recentConflict, weighedRows(/** @type {import('../../seat/governmentRecord.js').SeatedSettlement} */ (settlement))); // a saved place's band as it was born
 
   // DS-POW-6. The ledger is the canonical reader for "is there a reading at all"; the
   // breakdown is the generator's own signed contributions; the operations are the safety
@@ -1137,7 +1140,8 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   // own mark) is said FIRST by the ruling chain above ("The seat · Stands empty; the succession is unsettled",
   // powerStrata :: rulingChainOf). Every risk pool speaks of a HOLDER ("keeps the hall", "the {seat} is exposed"), and
   // an empty seat has none, so the block is silent there rather than contradict the chain an inch above it.
-  const riskKey = seatVacantOf(power.factions) ? null : riskPoolKey(readings.riskLabel);
+  const seat = seatOfRecord(settlement);
+  const riskKey = (seat ? seat.vacant === true : seatVacantOf(power.factions)) ? null : riskPoolKey(readings.riskLabel);
   const holdKey = legitimacyHoldPoolKey(legitimacy.govMultiplier);
   const challenger = powerFill(readings.contenders?.challengers?.[0]?.name);
 

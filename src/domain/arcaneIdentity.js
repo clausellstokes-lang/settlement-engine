@@ -55,6 +55,7 @@
  */
 
 import { FACTION_DESCRIPTORS, FACTION_DESCRIPTORS_EXTRA } from '../data/powerData.js';
+import { blocOldName } from '../data/blocNames.js';
 import { stripNegatedMagic, textAssertsFunctionalMagic } from './magicAssertionText.js';
 
 /**
@@ -131,7 +132,7 @@ const FACTION_NAME_KEYS_BY_LENGTH = [...FACTION_CATEGORY_BY_NAME.keys()]
  * @returns {string|null} an authored FACTION_DESCRIPTORS category key, or null
  */
 export function factionCatalogCategory(name) {
-  const key = normName(name);
+  const key = normName(blocOldName(typeof name === 'string' ? name.trim() : name)); // the governments, ONE 13: a bloc's new name is filed as its old one
   if (!key) return null;
   const exact = FACTION_CATEGORY_BY_NAME.get(key);
   if (exact) return exact;

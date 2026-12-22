@@ -43,6 +43,7 @@
  * the source registries' own declaration order.
  */
 
+import { GOVERNMENT_BOXES, WAYS } from '../src/data/governmentGrid.js';
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -227,7 +228,7 @@ const AUTONOMY_LABELS = {
 // stability base-label vocabulary (authored from governanceNarrative's parentheticals;
 // stresses override the base label with a compound form, stated in the note).
 const FACTION_ARCHETYPE_READINGS = {
-  government: 'The ruling administration and its offices.',
+  government: 'The elders of a small place, the officials of a larger one.',
   noble:      'Landed or hereditary elites.',
   military:   'The garrison, guard, or standing force.',
   merchant:   'Trade houses, guilds, and commercial interests.',
@@ -285,7 +286,32 @@ const TRANSFER_CAUSE_READINGS = {
   conquest:    'Imposed by an outside conqueror.',
   appointment: 'Installed by a higher authority.',
 };
-const POWER_STRUCTURE_NOTE = 'A settlement\'s government type is the name of the power that governs it. Rule changes hands by one of these causes, which the chronicle stamps on each regime change.';
+const POWER_STRUCTURE_NOTE = 'Power and government are two things: a power holds the seat, and its government is how it rules. Rule changes hands by one of these causes, which the chronicle stamps on each regime change.';
+// The governments (ONE 15): each power that can hold the seat, with its ways of ruling and their names by size, read from the
+// grid (`src/data/governmentGrid.js`), never typed again. The rows are authored here only for the powers' printed names.
+const GOVERNMENTS_NOTE = 'The strongest power often holds the seat, but not always. Whoever held it before keeps it while the people trust them, even when another power has grown stronger; that costs the ruler legitimacy.';
+const GOVERNING_POWERS = {
+  nobility: 'Nobility', merchants: 'Merchants', religion: 'Religion', military: 'Military', mages: 'Mages', artisans: 'Artisans',
+  folk: 'Elders and Officials', occupiers: 'The Occupiers',
+};
+/** Each power's ways, each with its names and the sizes they stand at. */
+function governmentRows() {
+  return Object.entries(GOVERNING_POWERS).map(([id, label]) => ({
+    id,
+    label,
+    ways: WAYS.map((way) => {
+      const names = new Map();
+      for (const box of GOVERNMENT_BOXES.filter((b) => b.power === id && b.way === way)) {
+        const name = box.femaleName ? `${box.name} or ${box.femaleName}` : box.name;
+        names.set(name, [...(names.get(name) || []), ...box.tiers]);
+      }
+      return { way: titleCase(way), names: [...names].map(([name, tiers]) => {
+        const at = TIER_ORDER.filter((tier) => tiers.includes(tier));
+        return { name, smallest: at[0], largest: at[at.length - 1] };
+      }) };
+    }).filter((w) => w.names.length),
+  }));
+}
 const CORRUPTION_VECTORS = [
   { label: 'Greed',              reading: 'Bought with wealth.' },
   { label: 'Hunger for status',  reading: 'Lured with rank and honor.' },
@@ -519,7 +545,7 @@ export function buildCompendiumDataObject() {
     // Power family (Wave I): the 13 faction archetypes (from FACTION_ARCHETYPES + authored
     // readings) and the governance-stability base-label vocabulary. The legitimacy ladder
     // rides CD.bandLadders (tab:'power').
-    factionArchetypes: Object.values(FACTION_ARCHETYPES).map((id) => ({ id, label: titleCase(id), reading: FACTION_ARCHETYPE_READINGS[id] })),
+    factionArchetypes: Object.values(FACTION_ARCHETYPES).map((id) => ({ id, label: id === 'government' ? GOVERNING_POWERS.folk : titleCase(id), reading: FACTION_ARCHETYPE_READINGS[id] })),
     governance: { labels: GOVERNANCE_LABELS.map((g) => ({ ...g })), note: GOVERNANCE_NOTE },
 
     // Living-World completions (Wave L): settlement birth/death + NPC goal vocabulary.
@@ -531,6 +557,7 @@ export function buildCompendiumDataObject() {
       transferCauses: RULING_POWER_CAUSES.map((id) => ({ id, label: titleCase(id), reading: TRANSFER_CAUSE_READINGS[id] })),
       note: POWER_STRUCTURE_NOTE,
     },
+    governments: { rows: governmentRows(), note: GOVERNMENTS_NOTE },
     corruption: { vectors: CORRUPTION_VECTORS.map((x) => ({ ...x })), note: CORRUPTION_NOTE },
 
     // Calamity: by owner ruling the mechanics are ONE unified bucket ("The Great

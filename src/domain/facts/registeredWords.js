@@ -260,7 +260,7 @@ function statedCount(words, sentence) {
 }
 
 /** @param {WordRecord | null | undefined} record @returns {number} the powers the record holds (`powerStructure.factions`) */
-const powerCount = (record) => (Array.isArray(record?.powerStructure?.factions) ? record.powerStructure.factions.length : 0);
+const powerCount = (record) => weighedRows(/** @type {import('../seat/governmentRecord.js').SeatedSettlement | null | undefined} */ (record)).length; // a saved place's sentences counted the office as a power
 
 /** The houses a count of houses reads, each by the thing whose words name it. */
 const COUNTED_HOUSES = /** @type {Readonly<Record<string, string>>} */ (Object.freeze({
@@ -422,7 +422,7 @@ const NEW_WORDS_OPEN = /** @type {Record<string, RegisteredWord>} */ ({
     words: /\b(?:stand|stands|are) almost level\b/i,
     atoms: [],
     absent: (_f, _names, record) => {
-      /** @type {ReadonlyArray<{ power?: unknown }>} */ const factions = Array.isArray(record?.powerStructure?.factions) ? record.powerStructure.factions : [];
+      const factions = weighedRows(/** @type {import('../seat/governmentRecord.js').SeatedSettlement | null | undefined} */ (record));
       const p = factions.map((x) => Number(x?.power)).filter(Number.isFinite).sort((a, b) => b - a);
       return p.length >= 3 && p[0] - p[2] > 10;
     },
@@ -438,8 +438,8 @@ for (const w of Object.values(NEW_WORDS_OPEN)) if (w.kind === 'state') w.pageWit
 const NOT_HERE = /^access to\b|\bexternal\b|^dwellings\b|^housing\b/i;
 
 /** The powers' names (`powerStructure.factions[].faction`). @param {WordRecord | null | undefined} record @returns {string[]} */
-const powerNames = (record) => (Array.isArray(record?.powerStructure?.factions) ? record.powerStructure.factions : [])
-  .map((/** @type {{ faction?: unknown }} */ x) => String(x?.faction ?? '')).filter(Boolean);
+const powerNames = (record) => [...(Array.isArray(record?.powerStructure?.factions) ? record.powerStructure.factions : [])
+  .map((/** @type {{ faction?: unknown }} */ x) => String(x?.faction ?? '')), ...(seatOfRecord(record) ? [ruleNameOf(record, () => '')] : [])].filter(Boolean); // the government's name, where it is no row's
 
 /** The live roster has a row whose name matches. @param {string[]} names @param {RegExp} re */
 const rosterHas = (names, re) => names.some((n) => !NOT_HERE.test(n) && re.test(n));
@@ -923,4 +923,6 @@ export function newWordsDeniedIn(sentence) {
   return NEW_WORD_IDS.filter((id) => NEW_WORDS[id].kind === 'state' && NEW_WORDS[id].words.test(sentence) && deniesExistence(sentence, NEW_WORDS[id].words));
 }
 
+import { weighedRows } from '../seat/governmentRecord.js';
+import { ruleNameOf, seatOfRecord } from '../seat/seatRead.js';
 import { titleWordKey } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-17)
