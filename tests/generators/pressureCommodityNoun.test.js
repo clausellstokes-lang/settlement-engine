@@ -21,8 +21,10 @@ describe('the war levy names what the town has', () => {
 
 describe("the reader's indebted port, born as the app births it", () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  it('Qal\'atqala (#601): the debt line names no first word of an export', () => {
-    const s = /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, tradeRouteAccess: 'port', settType: 'town', selectedStressesRandom: false, selectedStresses: ['indebted'], _randomizePriorities: true }), null, { seed: 'rr2s-town-indebted-port-1', customContent: {} }));
+  // Re-keyed by identity (PORTS 1, 2026-12-22): #601's town, port-1, now sells salted fish first and its debt line says fish;
+  // port-96 keeps the premise, "Recovered artefacts" its first export and the debt clause printed.
+  it('an indebted port (#601): the debt line names no first word of an export', () => {
+    const s = /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, tradeRouteAccess: 'port', settType: 'town', selectedStressesRandom: false, selectedStresses: ['indebted'], _randomizePriorities: true }), null, { seed: 'rr2s-town-indebted-port-96', customContent: {} }));
     expect(s.economicState.primaryExports[0]).toBe('Recovered artefacts');
     // anchored: the next line asserts the same sentence printed its debt clause
     expect(s.pressureSentence).not.toMatch(/\bthe recovered\b/);
