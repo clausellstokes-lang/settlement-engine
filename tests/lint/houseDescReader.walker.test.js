@@ -100,7 +100,8 @@ const audienceOf = (span) => {
    */
   const SAFETY_AUDIENCES = {
     'src/components/new/tabs/DefenseTab.jsx': ['pageAudience', 'pageAudience', 'pageAudience'],
-    'src/pdf/lib/viewModelBodySlices.js': ["'owner'"],
+    // row 1508: `owner`, and `reader` for a copy the maker's veil is on (tests/pdf/crimeSaidInPrint.test.jsx holds both)
+    'src/pdf/lib/viewModelBodySlices.js': ['audience', 'audience', 'audience'],
     'src/domain/display/defenseDisplay.js': ['audience', 'options.audience'],
     'src/domain/display/guardLineUnderTheLaw.js': ['options.audience'],
   };
@@ -138,7 +139,7 @@ const audienceOf = (span) => {
     'src/components/new/dailyLifeLogic.js': { c: [1, 'a Daily Life row'] },
     'src/components/new/npcComponents.jsx': { c: [2, 'an NPC\'s tie or constraint'] },
     'src/components/new/serviceComponents.jsx': { svc: [1, 'a service row'] },
-    'src/components/new/tabs/DefenseTab.jsx': { ct: [1, 'a crime type'], i: [2, 'a force card\'s house: the presence test and the margin; the line prints through institutionDescShown'] },
+    'src/components/new/tabs/DefenseTab.jsx': { i: [2, 'a force card\'s house: the presence test and the margin; the line prints through institutionDescShown'] },
     'src/components/new/tabs/EconomicsTab.jsx': { r: [1, 'a revenue row'] },
     // THE PROVING TWIN of EconomicsTab.jsx (F2; the chair's ruling of 2026-12-05 20:57 UTC: the live tab's classification for the same read).
     'src/components/organic/proving/EconomicsLedger.jsx': { r: [1, 'a revenue row (EconomicsTab.jsx\'s read, in its proving twin)'] },

@@ -16,7 +16,7 @@
 import { criminalOpEcon } from '../../domain/criminalOpRole.js';
 import { criminalOpNote, deriveCriminalStructure, deriveSupportingCapabilities,
   deriveDefenseReadiness, deriveArmedForces, deriveGuardAssessment,
-  deriveDefenseVulnerabilities, DEFENSE_STRESS_STATUS, criminalOpMark } from '../../domain/display/defenseDisplay.js';
+  deriveDefenseVulnerabilities, DEFENSE_STRESS_STATUS, criminalOpMark, deriveSafetyLine } from '../../domain/display/defenseDisplay.js';
 import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js';
 import { isViabilityItem } from '../../domain/display/viabilityFilter.js';
 import { entityIdFor } from '../../domain/dossier/entityLinks.js';
@@ -41,6 +41,9 @@ import { chainPrintName } from '../../domain/display/chainPrintName.js';
 import { pageSaysEntrepot } from '../../domain/display/entrepotShown.js';
 import { safetyShownOf } from '../../domain/display/safetyShown.js'; // PAGE-1 SAFETY: the label's one reader
 import { criminalHouseNameShown } from '../../domain/display/criminalHouseNameShown.js'; // one house, one name
+import { safetyLineSaidOnce } from '../../domain/display/guardLineUnderTheLaw.js';
+import { crimeKindsShown } from '../../domain/display/crimeKindsShown.js';
+import { isVeiled, veilGroupingsOf } from '../../domain/display/galleryVeil.js';
 import { complexityLabelShown } from '../../domain/display/labelBands.js'; // SEAM-PDF item 3: the tab's label (the chapter and the journal read it)
 
 export function economicsSlice(active) {
@@ -187,7 +190,12 @@ export function defenseSlice(active) {
     mark: criminalOpMark(s, name),
     note: all.slice(0, i).some((prev) => criminalOpNote(prev) === criminalOpNote(name)) ? null : criminalOpNote(name),
   }));
-  const criminalStructure = deriveCriminalStructure(s);
+  // THE MAKER'S HIDING HOLDS IN PRINT (row 1508), as on the page: a copy whose criminal architecture is hidden names no
+  // structure, kind of crime or criminal power, and every line of a veiled copy is a reader's, answered on what it shows.
+  const audience = veilGroupingsOf(s).length > 0 ? 'reader' : 'owner';
+  const crimeVeiled = isVeiled(s, 'block:defense.criminalStructure');
+  const criminalStructure = crimeVeiled ? null : deriveCriminalStructure(s);
+  const safetyLine = safetyLineSaidOnce(deriveSafetyLine(s, { audience }), s, { audience });
   const criminalFaction = (s?.powerStructure?.factions || []).find(f => (f?.category || '').toLowerCase() === 'criminal') || null;
   const orderHooks = sp?.plotHooks || [];
 
@@ -197,13 +205,15 @@ export function defenseSlice(active) {
     threatReadiness,
     militaryStress,
     readiness:             dp.readiness || null,
-    guardAssessment:       deriveGuardAssessment(s, { audience: 'owner' }), // S-D-Y1-e: the owner's document (the default fails closed)
+    guardAssessment:       deriveGuardAssessment(s, { audience }), // S-D-Y1-e: the owner's document, or a veiled copy's reader
     institutions:          dp.institutions || {},
     armedForces,
     safetyLabel:           safetyShownOf(s).label,
     safetyRatio:           sp.safetyRatio,
     criminalInstitutions:  sp.criminalInstitutions || [],
     crimeTypes:            sp.crimeTypes || [],
+    safetyLine, // the page's paragraph on public order
+    crimeKinds:            crimeVeiled ? [] : crimeKindsShown(s, safetyLine), // each kind of crime with its lines, as the page prints them
     blackMarketCapture:    sp.blackMarketCapture || null,
     // foodSecurity lives on economicState (economicGenerator), not
     // economicViability; prefer the defense profile's disaster score when the
@@ -216,7 +226,7 @@ export function defenseSlice(active) {
     criminalCapture,
     criminalOps,
     criminalStructure,
-    criminalFaction,
+    criminalFaction:       crimeVeiled ? null : criminalFaction,
     orderHooks,
     // Computed from defense scores + institution presence, mirroring the web
     // Defense tab (the engine does not emit these as fields).

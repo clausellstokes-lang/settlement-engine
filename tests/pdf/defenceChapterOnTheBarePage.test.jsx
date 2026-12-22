@@ -102,11 +102,12 @@ describe('the marks and labels', () => {
   });
 
   test('the monster response without its bracket; the structure after a colon; the kinds of crime named', () => {
-    const calm = { ...vm, defense: { ...vm.defense, armedForces: { charter: [{ name: 'Adventurers\' charter hall' }] }, criminalStructure: { label: 'Diffuse Criminal Presence', note: 'A note.' }, crimeTypes: [{ type: 'Street gang activity' }, { type: 'Smuggling' }] } };
+    const calm = { ...vm, defense: { ...vm.defense, armedForces: { charter: [{ name: 'Adventurers\' charter hall' }] }, criminalStructure: { label: 'Diffuse Criminal Presence', note: 'A note.' }, crimeKinds: [{ type: 'Street gang activity', said: 'They gather by the well.' }, { type: 'smuggling', said: '' }] } };
     const said = leaves(chapter(null, calm));
     expect(said).toContain('Monster response');
     expect(said.join('')).toContain('Criminal structure: Diffuse criminal presence');
-    expect(said.join('')).toContain('Kinds of crime: Smuggling, Street gang activity');
+    const at = said.indexOf('Kinds of crime');
+    expect(said.slice(at, at + 4)).toEqual(['Kinds of crime', 'Smuggling', 'Street gang activity', 'They gather by the well.']);
     expect(said).toContain('Adventurers\u2019 charter hall');
     expect(said.join('\n')).not.toMatch(/\(charter\)/i); // anchored: the group's label is on this render, four lines up
   });

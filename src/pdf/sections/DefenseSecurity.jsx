@@ -217,9 +217,13 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
       </View>
 
       {/* ── Crime & public order ──────────────────────────────── */}
-      {(d.criminalStructure || d.criminalOps?.length > 0 || d.crimeTypes?.length > 0 || d.criminalFaction || has('crime')) && (
+      {(d.criminalStructure || d.criminalOps?.length > 0 || d.crimeKinds?.length > 0 || d.criminalFaction || d.safetyLine || has('crime')) && (
         <View>
-          <PartHeading title="Crime & public order">{prose('crime')}</PartHeading>
+          {/* How safe the streets are, in the page's paragraph, first under the heading (row 1508). */}
+          <PartHeading title="Crime & public order">
+            {d.safetyLine && <Text style={{ ...type.body, fontSize: pt['9.5'], marginBottom: 4 }}>{safe(d.safetyLine)}</Text>}
+          </PartHeading>
+          {prose('crime')}
           {/* Criminal capture prints in Power Structure (UX consolidation 2026-10-30, RULINGS-T2
               T2-20 print parity: Power owns capture, Defense owns the structure). */}
           {d.criminalStructure && (
@@ -231,11 +235,17 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
               <Text style={TEXT}>{safe(d.criminalStructure.note)}</Text>
             </View>
           )}
-          {d.crimeTypes?.length > 0 && (
-            <Text style={{ ...TEXT, marginBottom: 4 }}>
-              <Text style={{ ...type.body_em, color: palette.ink }}>Kinds of crime:</Text>
-              {` ${orderByName(d.crimeTypes.map((ct) => cap(String(label(ct) || ''))).filter(Boolean), (w) => w).join(', ')}`}
-            </Text>
+          {/* Each kind of crime with its lines, as on the page (row 1508). */}
+          {d.crimeKinds?.length > 0 && (
+            <View style={{ marginBottom: 4 }}>
+              <GroupLabel>Kinds of crime</GroupLabel>
+              {orderByName(d.crimeKinds, (kind) => cap(kind.type)).map((kind, i) => (
+                <Entry key={`crm-${i}`} first={i === 0}>
+                  <Text style={NAME}>{safe(cap(kind.type))}</Text>
+                  {kind.said ? <Text style={TEXT}>{safe(kind.said)}</Text> : null}
+                </Entry>
+              ))}
+            </View>
           )}
           {d.criminalOps?.length > 0 && (
             <View style={{ marginBottom: 4 }}>

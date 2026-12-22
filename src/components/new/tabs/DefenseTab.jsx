@@ -149,39 +149,6 @@ export const THREAT_ROW_KEY = Object.freeze({
  */
 export const STATUS_IS_THE_GRADE = Object.freeze(['Economic Backing']);
 
-/**
- * X-50: `text` without the sentences `printed` already carries verbatim — only a boilerplate
- * sentence (eight words or more, the soak battery's floor) is dropped, so a short shared phrase
- * stays where it is. `text` comes back unchanged when nothing repeats.
- * @param {unknown} text @param {unknown} printed
- * @returns {string}
- */
-export function sentencesNotIn(text, printed) {
-  const t = typeof text === 'string' ? text : '';
-  const p = typeof printed === 'string' ? printed : '';
-  if (!t || !p) return t;
-  const sentences = t.split(/(?<=[.!?])\s+/);
-  const kept = sentences.filter((x) => !(x.trim().split(/\s+/).length >= 8 && p.includes(x.trim())));
-  return kept.length === sentences.length ? t : kept.join(' ');
-}
-
-/**
- * ⛔ THE PAGE NEVER CUTS A SENTENCE IN THE MIDDLE (R3-TABS, the chair's ruling of 2026-11-13; round three's cut
- * #1274 #1389 #718 #817 #1174 #1082). The crime-pattern rows were cut with `truncateAtWord(desc, 200)` and printed
- * "The settlement's gates and walls are…" (339 of 1,657 rows on 884 births at 9e57f5023). `text` up to its last
- * whole sentence within `maxChars`; the whole text where no sentence ends within it.
- * @param {unknown} text @param {number} maxChars
- * @returns {string}
- */
-export function wholeSentencesWithin(text, maxChars) {
-  const t = typeof text === 'string' ? text.trim() : '';
-  if (t.length <= maxChars) return t;
-  const head = t.slice(0, maxChars + 1);
-  const ends = [...head.matchAll(/[.!?][\x22\x27)\]]?(?=\s|$)/g)]; // the closing quotes as \x22 \x27: a bare quote in this literal opened a string for the source scan of the mount walker
-  const last = ends[ends.length - 1];
-  return last ? t.slice(0, last.index + last[0].length) : t;
-}
-
 export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicDossierPassed, playerView: playerViewPassed}) {
   // PAGE-4 SAFETY-MOUNT (the chair's ruling of 15:58): the Safety line's audience is read from the two props AS PASSED, so an
   // omitted prop is a reader; every other use of the two flags keeps its default of false, exactly as the signature gave it.
@@ -297,7 +264,6 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
 
   // Criminal architecture data
   const crimInsts  = sp.criminalInstitutions || [];
-  const crimeTypes = sp.crimeTypes || [];
   const crimFaction = crimeVeiled ? null : r.powerStructure?.factions?.find(f=>f.category==='criminal');
   // R-5b item #20: the raw `safetyRatio` float ("ratio 1.23×") that used to sit
   // in the Internal Security banner is RETIRED here, extending the owner's
@@ -350,6 +316,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   const pageAudience = safetyAudienceOf({ publicDossier: publicDossierPassed, playerView: playerViewPassed }); // S-D-Y1-e: the one audience of the three readers below
   const guardAssessment = deriveGuardAssessment(r, { audience: pageAudience });
   const safetyLine = safetyLineSaidOnce(deriveSafetyLine(r, { audience: pageAudience }), r, { audience: pageAudience }); // BAR6-CRIME (a) (c) (d): the public-order line as printed (a DM's own line by identity); G6 #11: told once; S-D-Y1: the audience as passed
+  const crimeKinds = crimeKindsShown(r, safetyLine); // each kind of crime with its lines, as the print says them too
   // X-52 FOOD ENDURANCE (lane DEFENSE-3): the one food record read for a siege, one sentence.
   const foodEndurance = foodEnduranceLine(r);
   const defViolations = deriveDefenseVulnerabilities(r);
@@ -512,20 +479,13 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
           </div>}
 
           {/* Crime types — as enforcement challenges, not economic statistics */}
-          {crimeTypes.length>0&&<div className="lk-defense-group">
+          {crimeKinds.length>0&&<div className="lk-defense-group">
             <GroupLabel>Active crime patterns</GroupLabel>
-            {crimeTypes.map((ct,i)=>{
-              // X-50 (BOILERPLATE ONCE; the soak dry run's R2): a pattern whose description
-              // repeats a sentence the public-order paragraph above already printed (a slave
-              // revolt's "Active armed conflict between revolt participants …") keeps its name
-              // and the rest of its description; the sentence is said once, up there.
-              const desc = sentencesNotIn(churchLineShown(ct.desc, r), safetyLine); // SOUTH ASIAN BUILD 1, U1
-              return (
-                <Entry key={i} name={ct.type}>
-                  {desc&&<p>{wholeSentencesWithin(desc, 200)}</p>}
-                </Entry>
-              );
-            })}
+            {crimeKinds.map((kind,i)=>(
+              <Entry key={i} name={kind.type}>
+                {kind.said&&<p>{kind.said}</p>}
+              </Entry>
+            ))}
           </div>}
 
           {/* DS-DEF-4: the shape of the crime and how far it has reached, in the town's own
@@ -666,3 +626,5 @@ import { beastsReadinessOf } from '../../../domain/facts/beastsReadiness.js'; //
 import { institutionDescShown } from '../../../domain/display/institutionDescShown.js'; // SURVEY S-A-4: the one reader of a house's description; at the END, so no cited line moves
 import { DOOR, doorClosed } from '../../../lib/underDevelopment.js'; // DOORS 27 (X3): the threat caption's clause on re-judging is the closed Realm's; at the END, so no cited line moves
 import { criminalHouseNameShown } from '../../../domain/display/criminalHouseNameShown.js'; // one house, one name: a listed operation under its house's printed name; at the END, so no cited line moves
+import { crimeKindsShown } from '../../../domain/display/crimeKindsShown.js'; // at the END, so no cited line moves
+export { sentencesNotIn, wholeSentencesWithin } from '../../../domain/display/crimeKindsShown.js'; // moved to the leaf the print reads
