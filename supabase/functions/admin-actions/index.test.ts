@@ -924,7 +924,7 @@ function makeOperatorAdminClient(options: {
         select: (columns: string) => ({
           eq: () => ({
             single: () => Promise.resolve({
-              data: columns === 'role, email'
+              data: columns === 'role, email, banned_at, disabled_at, deleted_at'
                 ? { role: options.callerRole ?? 'admin', email: 'operator@example.com' }
                 : { email: 'target@example.com' },
               error: null,
@@ -1278,7 +1278,7 @@ function makeStatsAdminClient(options: {
     from: (_table: string) => ({
       select: (columns: string, opts?: Record<string, unknown>) => {
         selects.push({ columns, options: opts ?? null });
-        if (columns === 'role, email') {
+        if (columns === 'role, email, banned_at, disabled_at, deleted_at') {
           return {
             eq: () => ({
               single: () => Promise.resolve({ data: { role: 'admin', email: 'admin@x.com' }, error: null }),
@@ -1374,7 +1374,7 @@ function makeListUsersAdminClient(callerRole = 'support') {
   // deno-lint-ignore no-explicit-any
   const client: any = {
     from: (_table: string) => ({
-      select: (columns: string) => (columns === 'role, email'
+      select: (columns: string) => (columns === 'role, email, banned_at, disabled_at, deleted_at'
         ? { eq: () => ({ single: () => Promise.resolve({ data: { role: callerRole, email: 'caller@x.com' }, error: null }) }) }
         : { order: () => ({ limit: () => listQuery }) }),
     }),
