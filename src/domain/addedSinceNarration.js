@@ -8,7 +8,9 @@
  * edit's own working, and tests/domain/addedSinceNarration.test.js holds them to it by real edits.
  */
 
+/** @param {any} v @returns {Record<string, any>} */
 const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+/** @param {any} v @returns {any[]} */
 const list = (v) => (Array.isArray(v) ? v : []);
 
 /** The maker's additions a record carries, each as one word. @param {any} town @returns {Set<string>} */
