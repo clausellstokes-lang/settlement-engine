@@ -233,3 +233,21 @@ describe('E: a reversal', () => {
     expect((await caseOf(id)).state).toBe('finalized');
   });
 });
+
+describe('F: a purchase', () => {
+  it('holds the profile of its buyer before it looks for a seat, and answers with the same seat again', async () => {
+    const { seat_id: seat } = await call('claim_next_founder_seat', BUYER);
+    await db.exec('commit; begin;');
+    try {
+      const held = async () => (await q('select xmax::text as by from public.profiles where id = $1', [BUYER]))[0].by;
+      const before = await held();
+      expect(await call('claim_next_founder_seat', BUYER)).toEqual({ seat_id: seat, assigned: false });
+      expect(await held()).not.toBe(before);
+    } finally {
+      await db.exec('rollback; begin;');
+      await call('release_founder_seat_on_clawback', BUYER);
+      await q('delete from public.founder_seat_transfers where from_holder = $1', [BUYER]);
+      await db.exec('commit; begin;');
+    }
+  });
+});

@@ -15,6 +15,7 @@
 --   expire_stale_transfer_cases(): 160.
 --   transfer_case_finalize(uuid): 160.
 --   transfer_case_reverse(uuid, text): 160.
+--   claim_next_founder_seat(uuid): 137.
 --
 -- @rollback: restate each function from the file named beside it. No data moves.
 -- ----------------------------------------------------------------------------
@@ -391,3 +392,66 @@ $$;
 
 revoke all on function public.transfer_case_reverse(uuid, text) from public;
 grant execute on function public.transfer_case_reverse(uuid, text) to service_role;
+
+-- -- 8. the calls of one buyer are answered one after the other -----------------------------------------------------
+create or replace function public.claim_next_founder_seat(p_user uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_role text;
+  v_seat smallint;
+begin
+  v_role := coalesce(current_setting('request.jwt.claim.role', true), auth.role());
+  if v_role <> 'service_role' then
+    raise exception 'claim_next_founder_seat is service-role only (got: %)', v_role;
+  end if;
+  if p_user is null then
+    raise exception 'a user is required';
+  end if;
+
+  -- Already a holder? Return the existing seat (idempotent — never mints a second).
+  perform 1 from public.profiles where id = p_user for update; -- 252: one call after the other
+  select seat_id into v_seat from public.founder_seats where holder_user_id = p_user;
+  if v_seat is not null then
+    return jsonb_build_object('seat_id', v_seat, 'assigned', false);
+  end if;
+
+  -- Claim the lowest unclaimed seat atomically (row lock; skip locked so concurrent
+  -- purchases take distinct seats). NULL ⇒ sold out (all 30 held). The transfer
+  -- lifecycle stamps (§6.1) are set here at the ORIGINAL purchase: original_purchase_at
+  -- anchors the 12-month hold + chargeback invariant (LAW 8), and transfer_eligible_at
+  -- = held_since + 12 months is the earliest this holder may initiate a transfer.
+  update public.founder_seats
+     set holder_user_id       = p_user,
+         held_since           = now(),
+         claimed_at           = now(),
+         original_purchase_at = now(),
+         acquired_via         = 'purchase',
+         transfer_eligible_at = now() + interval '12 months',
+         updated_at           = now()
+   where seat_id = (
+     select seat_id from public.founder_seats
+      where holder_user_id is null
+        -- ESCHEAT seats (§6.8/M-10) return to the pool but are NEVER auto-resold
+        -- (Q1) — only an owner decision releases them. A 'normal' unclaimed seat is
+        -- the only auto-assignable one.
+        and security_status = 'normal'
+      order by seat_id
+      for update skip locked
+      limit 1
+   )
+  returning seat_id into v_seat;
+
+  if v_seat is null then
+    raise exception 'all 30 founder seats are claimed';
+  end if;
+
+  return jsonb_build_object('seat_id', v_seat, 'assigned', true);
+end;
+$$;
+
+revoke all on function public.claim_next_founder_seat(uuid) from public;
+grant execute on function public.claim_next_founder_seat(uuid) to service_role;
