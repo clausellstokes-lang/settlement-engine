@@ -19,7 +19,7 @@
  * gate. The set below is the single source of truth; the walker
  * (tests/edgeFunctions/adminActionTwoKeyWalker.test.js) asserts every switch case
  * in admin-actions is classified into exactly one of PROTECTED / BROADCAST /
- * MODERATION / UNGATED, so a new action can never silently escape
+ * MINT / MODERATION / UNGATED, so a new action can never silently escape
  * classification.
  *
  * This module is PURE (no Deno globals, no network, no https imports) so the edge
@@ -62,6 +62,17 @@ export const BROADCAST_ACTION_SET: ReadonlySet<string> = new Set([
 export const BROADCAST_CONFIRMATION_PHRASE = "SEND TO ALL";
 
 /**
+ * MINT: the two-key set of the actions that make a redeem code. A code names no
+ * account, so there is no id to retype: it takes an exact phrase of its own and
+ * the same fresh-password AMR proof, through the same checkTwoKey.
+ */
+export const MINT_ACTION_SET: ReadonlySet<string> = new Set([
+  "mint_redeem_code",
+]);
+
+export const MINT_CONFIRMATION_PHRASE = "MINT A CODE";
+
+/**
  * MODERATION — reversible, staff-only content moderation. These get the
  * typed-ITEM-id confirm (retype the exact settlement/map/comment id) but NOT the
  * password re-auth, so routine moderation stays workable (manager decision,
@@ -80,7 +91,7 @@ export const MODERATION_ACTION_SET: ReadonlySet<string> = new Set([
 
 /**
  * UNGATED — everything else: read-only reads AND non-destructive staff writes
- * (warnings, notes, ticket workflow, system config, mint, one-time backfill). No
+ * (warnings, notes, ticket workflow, system config, one-time backfill). No
  * extra confirm beyond the existing role gate. (The manager's third walker class
  * is named READ_ONLY; it is spelled UNGATED here because it legitimately holds
  * non-destructive WRITES too, e.g. issue_warning — accurate name, same contract.)
@@ -115,7 +126,6 @@ export const UNGATED_ACTION_SET: ReadonlySet<string> = new Set([
   "add_internal_note",
   "list_warnings",
   "list_internal_notes",
-  "mint_redeem_code",
   "ai_pricing_resync",
   "ai_pricing_cron_status",
   "ai_pricing_cron_set",
@@ -146,6 +156,11 @@ export function isProtectedAction(action: unknown): boolean {
 /** True iff `action` queues a mass delivery and needs broadcast two-key. */
 export function isBroadcastAction(action: unknown): boolean {
   return typeof action === "string" && BROADCAST_ACTION_SET.has(action);
+}
+
+/** True iff `action` makes a redeem code and needs the mint's two-key. */
+export function isMintAction(action: unknown): boolean {
+  return typeof action === "string" && MINT_ACTION_SET.has(action);
 }
 
 /** One amr entry as GoTrue mints it. */

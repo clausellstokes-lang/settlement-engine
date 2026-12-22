@@ -118,3 +118,43 @@ describe('auth.signOutEverywhere', () => {
     expect(signOut).toHaveBeenCalledWith({ scope: 'global' });
   });
 });
+
+describe('reauthenticateWithPassword: the session it makes is the account\'s current one before it answers', () => {
+  /** @type {string[]} */
+  let order;
+
+  /** The claim lands on a later tick, so an answer that does not wait for it comes first. */
+  async function loadSecurity(signInError = null) {
+    order = [];
+    vi.resetModules();
+    vi.doMock('../../src/lib/supabase.js', () => ({
+      isConfigured: true,
+      supabase: {
+        auth: {
+          getUser,
+          getSession: vi.fn().mockResolvedValue({ data: { session: null } }),
+          signInWithPassword: vi.fn(async () => { order.push('password'); return { data: {}, error: signInError }; }),
+        },
+        rpc: vi.fn(async (name) => {
+          await new Promise((done) => { setTimeout(done, 0); });
+          order.push(name);
+          return { data: true, error: null };
+        }),
+      },
+    }));
+    return import('../../src/lib/authSecurity.js');
+  }
+
+  it('claims the new session once the password is accepted, and answers after the claim', async () => {
+    const { reauthenticateWithPassword } = await loadSecurity();
+    await reauthenticateWithPassword('my-pass');
+    order.push('answered');
+    expect(order).toEqual(['password', 'claim_current_session', 'answered']);
+  });
+
+  it('claims nothing when the password is refused', async () => {
+    const { reauthenticateWithPassword } = await loadSecurity({ message: 'Invalid login credentials' });
+    await expect(reauthenticateWithPassword('not-mine')).rejects.toThrow();
+    expect(order).toEqual(['password']);
+  });
+});
