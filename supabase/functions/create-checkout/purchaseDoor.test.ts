@@ -108,3 +108,25 @@ scopedEnv.test('one account, one customer: an account that names one makes no ot
   assertEquals((await d.press({ product: 'credits_25' })).status, 200);
   assertEquals([d.made, d.me.stripe_customer_id, d.pages[0].customer], [[], 'cus_mine', 'cus_mine']);
 });
+
+scopedEnv.test('an account opens thirty payment pages an hour, whatever it buys; the next is refused and makes nothing', async () => {
+  const d = makeDoor();
+  const buys = [{ product: 'credits_25' }, { product: 'single_dossier', checkoutToken: 't'.repeat(40) }];
+  for (let i = 0; i < 30; i++) assertEquals((await d.press(buys[i % 2])).status, 200);
+  for (const buy of buys) {
+    const res = await d.press(buy);
+    assertEquals([res.status, (await res.json()).error], [429, 'Too many checkout attempts. Try again later.']);
+  }
+  assertEquals(d.pages.length, 30);
+  const counted = d.asked.filter(([fn]) => fn === 'ingest_check_rate').map(([, a]) => a);
+  assertEquals(new Set(counted.map((a) => JSON.stringify(a))), new Set([JSON.stringify({ p_key: `cco:u:${ME}`, p_max: 30, p_window_seconds: 3600 })]));
+  // A buyer without an account is held by the address's own limit, not by an account's.
+  assertEquals((await d.press(buys[1], false)).status, 200);
+});
+
+scopedEnv.test('a count that could not be read opens no page (429)', async () => {
+  const d = makeDoor();
+  d.client.rpc = () => Promise.resolve({ data: null, error: { message: 'no answer' } } as never);
+  assertEquals((await d.press({ product: 'credits_25' })).status, 429);
+  assertEquals([d.made, d.pages], [[], []]);
+});

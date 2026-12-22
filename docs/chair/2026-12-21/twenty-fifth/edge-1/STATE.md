@@ -14,10 +14,12 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   base; two plants red. All taken out.
 - d697ec4720: the merge of the server ground, 7db15a069c. No clash. Units 1 and 2 proved again on it: the ground's own text red in the same
   cases, this lane's green, every plant red.
-- unit 3 (A and C) HELD: a notice goes to the account its subscription names, and to one found by address only where the subscription names
+- 96587d5c4a, unit 3 (A and C) HELD: a notice goes to the account its subscription names, and to one found by address only where the subscription names
   none and the account names no other customer; one account, one customer, in stripe-webhook, create-checkout and create-customer-portal.
   noticesInAnyOrder: three cases more, 2 red on the base; create-checkout/purchaseDoor.test.ts, new, and two cases in the portal's own
   file: 3 red on the base. Eight plants red, taken out.
+- unit 4 (C) HELD: an account opens thirty payment pages an hour (create-checkout, by ingest_check_rate, fail-closed). Two cases in
+  purchaseDoor.test.ts, red on the base; three plants red, taken out.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
@@ -32,6 +34,7 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   when it is asked; no assertion moved. Cause: unit 1.
 - stripe-webhook/index.test.ts, makeEmailFallbackStub: the subscription, asked, names no account; create-customer-portal/index.test.ts,
   makeAdminClient: a write reaches the row where it names no customer. No assertion moved. Cause: unit 3.
+- create-checkout/index.test.ts, four stubs answer the account's count as under it. No assertion moved. Cause: unit 4.
 
 ## FOR STRIKING
 - none

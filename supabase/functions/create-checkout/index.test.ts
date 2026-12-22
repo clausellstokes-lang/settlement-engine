@@ -114,7 +114,8 @@ function makeAdminClient(
       update: () => ({ eq: () => Promise.resolve({ error: null }) }),
     }),
     rpc: (fn: string) => Promise.resolve(
-      fn === 'founder_seats_taken'
+      fn === 'ingest_check_rate' ? { data: true, error: null }
+        : fn === 'founder_seats_taken'
         ? { data: seatsTaken, error: null }
         : { data: null, error: { message: `unexpected rpc ${fn}` } },
     ),
@@ -312,6 +313,7 @@ function makeRedeemAdminClient(cfg: {
       update: () => ({ eq: () => Promise.resolve({ error: null }) }),
     }),
     rpc: (fn: string, args: Record<string, unknown> = {}) => {
+      if (fn === 'ingest_check_rate') return Promise.resolve({ data: true, error: null }); // under the account's count
       rpcCalls.push({ fn, args });
       if (fn === 'founder_seats_taken') return Promise.resolve({ data: 0, error: null });
       if (fn === 'reserve_redemption') {
@@ -450,6 +452,7 @@ function makeCodeWorld(older: 'open' | 'expired' | 'paid' | 'unpaid' | 'unreacha
     } },
   };
   const answer = (fn: string, args: Record<string, unknown>) => {
+    if (fn === 'ingest_check_rate') return true; // under the account's count
     log.push(fn);
     if (fn === 'reserve_redemption') {
       if (state.row === 'applied') return { ok: false, reason: 'already_used' };
@@ -612,7 +615,8 @@ function makeSaveAdminClient(save: { id: string; user_id: string } | null) {
       update: () => ({ eq: () => Promise.resolve({ error: null }) }),
     }),
     rpc: (fn: string) => Promise.resolve(
-      fn === 'founder_seats_taken' ? { data: 0, error: null } : { data: null, error: { message: `unexpected rpc ${fn}` } },
+      fn === 'ingest_check_rate' ? { data: true, error: null }
+        : fn === 'founder_seats_taken' ? { data: 0, error: null } : { data: null, error: { message: `unexpected rpc ${fn}` } },
     ),
   });
   return { factory, settlementLookups };

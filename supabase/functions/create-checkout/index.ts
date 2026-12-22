@@ -50,6 +50,8 @@ import { isSessionSuperseded, deviceLabelFromRequest } from '../_shared/sessionG
 import { botGuard, readRequestMeta } from '../_shared/requestMeta.ts';
 // Structured error logging for the money path (review B16 observability).
 import { logError } from '../_shared/logError.ts';
+// The account's own count of payment pages (ingest_check_rate, migration 036).
+import { checkUserIpRate } from '../_shared/rateLimit.ts';
 // One CORS allowlist for every edge function (incl. Cloudflare Pages preview).
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
 // Wave-D human verification (INERT until TURNSTILE_SECRET_KEY is set): gates the
@@ -558,6 +560,21 @@ export async function handleCreateCheckout(
         return new Response(
           JSON.stringify({ error: 'account_inactive' }),
           { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+        );
+      }
+
+      // THIRTY PAYMENT PAGES AN HOUR, AN ACCOUNT, before anything is made at the payment service. Fail-closed, as
+      // the billing portal's own count is.
+      const underRate = await checkUserIpRate(admin, {
+        prefix: 'cco',
+        userId: user.id,
+        userMax: 30,
+        userWindowSeconds: 3600,
+      });
+      if (!underRate) {
+        return new Response(
+          JSON.stringify({ error: 'Too many checkout attempts. Try again later.' }),
+          { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
         );
       }
 
