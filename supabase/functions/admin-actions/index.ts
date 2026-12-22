@@ -76,7 +76,7 @@ function corsHeadersFor(req: Request): Record<string, string> {
   return sharedCorsHeaders(req);
 }
 
-const ALLOWED_ROLES = ["user", "developer", "admin"];
+const ALLOWED_ROLES = ["user", "support", "developer", "admin"];
 const ALLOWED_TIERS = ["free", "premium"];
 const ALLOWED_METADATA_KEYS = ["role", "tier", "display_name", "is_founder"];
 // Owner-override email — configurable via the OWNER_EMAIL env var ONLY. No

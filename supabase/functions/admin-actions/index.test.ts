@@ -341,6 +341,56 @@ for (const [what, metadata, changed] of [
   });
 }
 
+// WHO MAY SET A ROLE, AND WHICH. An admin or a developer, with both keys, may set any of the four
+// roles an account can hold (050). Nobody else may set any, and no other word is a role.
+
+const ROLES_AN_ACCOUNT_CAN_HOLD = ['user', 'support', 'developer', 'admin'];
+
+/** One caller asks for one role: the status answered, and every call the database was sent. */
+async function setRole(callerRole: string, role: unknown, bothKeys = true) {
+  const stub = makeAdminClient(callerRole);
+  const res = await handleAdminActions(
+    req(
+      { action: 'update_user_metadata', userId: 'target1', metadata: { role }, ...(bothKeys ? confirmFor('target1') : {}) },
+      bothKeys ? twoKeyHeaders() : { Authorization: 'Bearer jwt' },
+    ),
+    { userClient: makeUserClient({ id: 'caller1', email: 'caller@x.com' }), adminClient: stub.adminClient },
+  );
+  return { status: res.status, rpc: stub.rpc };
+}
+
+for (const callerRole of ['admin', 'developer']) {
+  scopedEnv.test(`an account's role is set by the highest roles with both keys: ${callerRole} sets each of the four`, async () => {
+    for (const role of ROLES_AN_ACCOUNT_CAN_HOLD) {
+      const { status, rpc } = await setRole(callerRole, role);
+      assertEquals([role, status], [role, 200]);
+      assertEquals(rpc.filter((c) => c.fn !== 'write_audit'), [{
+        fn: 'service_update_profile_metadata',
+        args: { actor_user: 'caller1', target_user: 'target1', profile_patch: { role }, reason: null },
+      }]);
+    }
+  });
+}
+
+scopedEnv.test('nobody else sets any role, both keys or not, and the highest roles set none without them', async () => {
+  for (const role of ROLES_AN_ACCOUNT_CAN_HOLD) {
+    for (const callerRole of ['support', 'user', '']) {
+      for (const bothKeys of [true, false]) {
+        assertEquals([callerRole, role, bothKeys, await setRole(callerRole, role, bothKeys)], [callerRole, role, bothKeys, { status: 403, rpc: [] }]);
+      }
+    }
+    for (const callerRole of ['admin', 'developer']) {
+      assertEquals([callerRole, role, await setRole(callerRole, role, false)], [callerRole, role, { status: 403, rpc: [] }]);
+    }
+  }
+});
+
+scopedEnv.test('no other word is a role: it is refused 400 and the database is not asked', async () => {
+  for (const word of ['owner', 'Support', ' support', 'supporter', '', null, { role: 'support' }]) {
+    assertEquals([word, await setRole('admin', word)], [word, { status: 400, rpc: [] }]);
+  }
+});
+
 // THE SIX READS OF THE STAFF'S PAGES. Each is asked as the signed-in staff member: it goes
 // out through the caller's own client, made from the caller's own header, and its answer is
 // the one that client got. The service client is asked for none of them.
