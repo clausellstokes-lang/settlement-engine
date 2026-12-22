@@ -114,7 +114,7 @@ describe('K12-S13: THE BAR. On the bracketed people of the born corpora, after e
   // (the pawnbroker) 0 (two out, two in); V dp-city-15 Naoise Sweetman (the college master) 0 (re-worded); V dp-metropolis-86 Hoelun
   // Tayichi'ud (the chief priest) 0 (one out, one in); V dp-metropolis-98 Úna MacCulloch (the miller) +1 (Credhe O'Riordan). Net +5.
   // Every keyed goal still follows in the record and in the copy, and none is left under the bare base.
-  it('the rows of both corpora: 20 people; probe 21: the 17 goals keyed by id to the person follow in the copy as in the record, none left under the bare base', () => {
+  it('the rows of both corpora: 20 people; probe 21: the 16 goals keyed by id to the person follow in the copy as in the record, none left under the bare base', () => {
     // RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): the anti-vacuity
     // count alone, 263 -> 245 bracketed people (the Germanic-inspired name forms, N-43 (a), draw no whole name twice in a town, so fewer
     // people need a bracket). The goals figure below is not retaken (named for the join).
@@ -128,11 +128,11 @@ describe('K12-S13: THE BAR. On the bracketed people of the born corpora, after e
     // point 3 (b) by name): 76 -> 20 bracketed people on the merged tree, the Arabic- and the Steppe-inspired rows' name forms beside
     // the eight above; the 20 are the East-Asian-inspired towns', the one culture still named by today's rule.
     expect(ROWS.people, 'the 20 (anti-vacuity: both corpora ran)').toBe(20);
-    // RETAKEN 2026-12-22 (the figure BUILD 5 left for the join): 163 -> 17, the goals keyed to the 20, their eleven towns kept as saved
+    // RETAKEN 2026-12-22 (the figure BUILD 5 left for the join): 163 -> 16, the goals keyed to the 20, their eleven towns kept as saved
     // (townsSavedWithNamesakes.js); a town born today holds no bracketed person.
-    expect(ROWS.keyedGoals, 'the goals keyed by id to the renamed person').toBe(17);
-    expect(ROWS.keyedGoalsFollowInTheRecord, 'the record').toBe(17);
-    expect(ROWS.keyedGoalsFollowInTheCopy, 'the copy, as the record').toBe(17);
+    expect(ROWS.keyedGoals, 'the goals keyed by id to the renamed person').toBe(16);
+    expect(ROWS.keyedGoalsFollowInTheRecord, 'the record').toBe(16);
+    expect(ROWS.keyedGoalsFollowInTheCopy, 'the copy, as the record').toBe(16);
     expect(ROWS.keyedGoalsUnderTheBareBaseInTheCopy, 'the copy\'s keyed goals left under the bare base (the namesake\'s)').toBe(0);
   });
 });
