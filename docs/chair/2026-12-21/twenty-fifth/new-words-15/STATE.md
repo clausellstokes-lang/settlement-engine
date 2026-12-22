@@ -40,6 +40,9 @@ Cut from cb1d721e76 (THE GROUND, lane/links-2026-12-21). npm ci exit 0.
 | 1135 | 50257cb868 |
 | 1136 | 50257cb868 |
 | 1137 | 50257cb868 |
+| 1127 | 54b9316101 (pictures owed) |
+| 1128 | 54b9316101 (pictures owed) |
+| 1138 | 9984106333 and re-aim c5d7e6d506 (but the Outlook line) |
 
 ## Held
 
@@ -47,7 +50,11 @@ Cut from cb1d721e76 (THE GROUND, lane/links-2026-12-21). npm ci exit 0.
 
 ## Not built yet
 
-- 1127, 1128 (looks), 1138 to 1153.
+- 1138, one part: the line under the verdict on Outlook and its print. tests/security/editTabsOutlook.test.jsx:22 takes it as its positive control. Proposed: the control becomes a word the forged town still draws; then the line goes. Sent to the chair.
+- 1139 to 1153.
+- 1138's sentence in defense.generated.js is drawn by no page; nothing to change. With the Realm open, Systems health keeps "Food Security is re-judged as your campaign goes on."
+- "First-survey warnings" in src/domain/display/galleryVeil.js:1193 is a share control's name, not among row 1138's places; left.
+- DefenseTab stays in the economy census's FRAMED list, now held by its caption's new first sentence.
 
 ## Elsewhere (not my page or file; left)
 
@@ -140,6 +147,6 @@ Cut from cb1d721e76 (THE GROUND, lane/links-2026-12-21). npm ci exit 0.
 ## Resume plan
 
 1. Lane lane/new-words-15-2026-12-21; rows, words: the record branch, second-pass/sheet-10.json and OUTLOOK-LINES.md.
-2. Next: 1127 and 1128 (organicSystems.css, organicPowerRegister.css, DefenseTab labels), pictures at 1440 and 390.
-3. Then 1138 (the re-aims of the first-survey tests in a commit of their own), then 1139 to 1153 (Outlook, one reader beside viabilityIssueText).
-4. tests/components/magicTab.test.jsx is red on one "first survey" pin until the 1138 re-aim.
+2. Next: 1139 to 1153 (Outlook, one reader beside viabilityIssueText in src/domain/display/validationOnPage.js).
+3. Then pictures at 1440 and 390, old beside new, for 1127, 1128, 1136, 1137 (old: git worktree at cb1d721e76).
+4. The Outlook line of 1138 waits on the chair.
