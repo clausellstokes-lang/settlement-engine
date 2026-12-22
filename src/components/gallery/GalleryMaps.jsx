@@ -172,7 +172,7 @@ export default function GalleryMaps({ onNavigate }) {
                     <div>
                       <div style={{ fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: INK, margin: `${SP.xs}px 0` }}>Settlements ({memberList.length})</div>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.xs }}>
-                        {memberList.map((mm, i) => (
+                        {orderByName(memberList, (mm) => mm.name || 'Settlement').map((mm, i) => (
                           <span key={mm.old_id || i} style={{ fontSize: chromeFontSize(FS.xs, mobile), color: SECOND, background: PARCH, border: `1px solid ${BORDER}`, padding: `2px ${SP.sm}px` }}>
                             {mm.name || 'Settlement'}{mm.tier ? ` · ${mm.tier}` : ''}
                           </span>
@@ -257,7 +257,7 @@ export default function GalleryMaps({ onNavigate }) {
               {m.description && <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: SECOND, lineHeight: 1.4, maxHeight: 54, overflow: 'hidden' }}>{m.description}</div>}
               {Array.isArray(m.tags) && m.tags.length > 0 && (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 2 }}>
-                  {m.tags.slice(0, 4).map((t) => (
+                  {orderByName(m.tags.slice(0, 4), (t) => t).map((t) => (
                     <span key={t} style={{ fontSize: chromeFontSize(FS.pico, mobile), color: MUTED, background: PARCH, padding: '1px 5px' }}>{t}</span>
                   ))}
                 </div>
@@ -291,3 +291,4 @@ export default function GalleryMaps({ onNavigate }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 196, 198; at the end of the file, so no cited line moves

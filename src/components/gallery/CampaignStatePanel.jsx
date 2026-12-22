@@ -46,7 +46,8 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 /** Weeks in the durable year — the same calendar humanizeEngineTokens keeps. */
 const WEEKS_PER_YEAR = 52;
 
-const SECTION_KEYS = Object.freeze(['worldClock', 'dashboard', 'chronicle', 'pantheon', 'warNetwork']);
+/** A to Z by the heading each prints: Chronicle, Dashboard, Pantheon, War and network, World clock (LISTS 197). */
+const SECTION_KEYS = Object.freeze(['chronicle', 'dashboard', 'pantheon', 'warNetwork', 'worldClock']);
 
 const TIER_ORDER = ['major', 'minor', 'cult'];
 const TIER_LABEL = { major: 'Major Powers', minor: 'Minor Faiths', cult: 'Cults and Remnants' };
@@ -376,7 +377,7 @@ function PantheonSection({ pantheon }) {
 /** The siege chips: one per besieged target, naming its coalition. */
 function SiegeRow({ siege, held }) {
   const mobile = useIsMobile();
-  const coalition = namesFor(held, siege?.coalition, siege?.coalitionNames);
+  const coalition = orderByName(namesFor(held, siege?.coalition, siege?.coalitionNames), (n) => n);
   const named = coalition.length > 2
     ? `${coalition.slice(0, 2).join(', ')} +${coalition.length - 2}`
     : coalition.join(' and ');
@@ -403,12 +404,12 @@ function WarNetworkSection({ warNetwork, held }) {
       <SectionHead>War and Network</SectionHead>
       {sieges.length > 0 && (
         <div style={{ display: 'grid', gap: 5 }}>
-          {sieges.map((s, i) => <SiegeRow key={s?.targetId || i} siege={s} held={held} />)}
+          {orderByName(sieges, (s) => nameFor(held, s?.targetId, s?.targetName) || 'A settlement').map((s, i) => <SiegeRow key={s?.targetId || i} siege={s} held={held} />)}
         </div>
       )}
       {tradeWars.length > 0 && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.xs }}>
-          {tradeWars.map((w, i) => (
+          {orderByName(tradeWars, (w) => w?.commodityLabel || 'Trade war').map((w, i) => (
             <Chip key={w?.prizeId || i} title={`${nameFor(held, w?.winnerId, w?.winnerName) || 'A power'} seized ${nameFor(held, w?.buyerId, w?.buyerName) || 'a market'}`}>
               {w?.commodityLabel || 'Trade war'}
             </Chip>
@@ -417,7 +418,7 @@ function WarNetworkSection({ warNetwork, held }) {
       )}
       {channels.length > 0 && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.xs }}>
-          {channels.map((c, i) => (
+          {orderByName(channels, (c) => channelTitle(c, held)).map((c, i) => (
             <Chip key={c?.id || i} title={channelTitle(c, held)}>
               {human(c?.type)}
             </Chip>
@@ -477,7 +478,7 @@ export default function CampaignStatePanel({ snapshot, sections, memberNames = n
 
   const enabled = new Set((Array.isArray(sections) ? sections : []).map(String));
   const held = heldNames(snapshot, memberNames);
-  // Render in the canonical Inspector order, gated to the owner's enabled set.
+  // Render A to Z by heading, gated to the owner's enabled set.
   // Each renderer self-gates to null when its slice of the snapshot is empty, so
   // an enabled-but-dormant section contributes nothing.
   const rendered = SECTION_KEYS
@@ -501,3 +502,4 @@ export default function CampaignStatePanel({ snapshot, sections, memberNames = n
     </section>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 198; at the end of the file, so no cited line moves

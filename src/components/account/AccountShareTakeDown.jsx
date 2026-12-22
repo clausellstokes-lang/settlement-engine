@@ -167,7 +167,8 @@ export default function AccountShareTakeDown({ userId }) {
         </div>
       ) : (
         <ul style={{ listStyle: 'none', margin: `${SP.sm}px 0 0`, padding: 0, display: 'flex', flexDirection: 'column', gap: SP.md }}>
-          {rows.map((row) => (
+          {/* the listed ones first, A to Z by name inside each kind (LISTS 200) */}
+          {[true, false].flatMap((listed) => orderByName(rows.filter((row) => row.listed === listed), (row) => row.name)).map((row) => (
             <li key={row.id} data-share-row={row.id}>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, flexWrap: 'wrap' }}>
                 <span style={{ fontSize: FS['14'], color: INK, fontWeight: 600 }}>{row.name}</span>
@@ -223,3 +224,4 @@ export default function AccountShareTakeDown({ userId }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 200; at the end of the file, so no cited line moves

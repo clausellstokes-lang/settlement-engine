@@ -241,7 +241,7 @@ export default function CampaignWorldView({ detail }) {
         {/* THE MAP HEADER — the world surface's own tab strip (§807(c)). */}
         {(warTab || faithTab) && (
           <div data-blot-set role="tablist" aria-label="World" data-testid="campaign-map-header-tabs" style={{ display: 'flex', gap: 4, padding: 6, background: PARCH, borderBottom: `1px solid ${BORDER}` }}>
-            {[['map', 'Map'], ...(warTab ? [['war', 'War']] : []), ...(faithTab ? [['faith', 'Faith']] : [])].map(([id, label]) => (
+            {[['map', 'Map'], ...(faithTab ? [['faith', 'Faith']] : []), ...(warTab ? [['war', 'War']] : [])].map(([id, label]) => (
               <Button key={id} role="tab" aria-selected={activeHeaderTab === id}
                 variant={activeHeaderTab === id ? 'gold' : 'secondary'} size="sm"
                 onClick={() => setHeaderTab(id)}>{label}</Button>
@@ -265,7 +265,7 @@ export default function CampaignWorldView({ detail }) {
             keyboard path in image mode and the WHOLE index for a terrain share). */}
         {members.length > 0 && (
           <div data-blot-set data-testid="campaign-member-rail" style={{ padding: SP.md, display: 'flex', flexWrap: 'wrap', gap: SP.xs, borderTop: `1px solid ${BORDER2}` }}>
-            {members.map((m) => (m.settlement || m.public_slug) ? (
+            {orderByName(members, (m) => m.name || 'Settlement').map((m) => (m.settlement || m.public_slug) ? (
               <Button key={m.old_id} variant={String(m.old_id) === String(selectedId) ? 'gold' : 'ghost'} size="sm"
                 aria-pressed={String(m.old_id) === String(selectedId)}
                 aria-label={`Open the dossier for ${m.name || 'this settlement'}`}
@@ -315,3 +315,4 @@ export default function CampaignWorldView({ detail }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 198, 199; at the end of the file, so no cited line moves

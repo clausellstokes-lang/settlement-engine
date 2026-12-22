@@ -46,8 +46,9 @@ function GalleryHead() {
 
 const TABS = [
   { id: 'settlements', label: 'Settlements' },
-  { id: 'maps', label: 'Maps' },
+  // the default first, then A to Z (LISTS 194)
   { id: 'campaigns', label: 'Campaigns' },
+  { id: 'maps', label: 'Maps' },
 ];
 
 /**

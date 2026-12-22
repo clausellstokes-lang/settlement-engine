@@ -58,7 +58,7 @@ export default function WorldSectionToggles({ enabled, onToggle }) {
           All sections start on. Switch off anything you would rather keep to yourself. Private DM detail is never included.
         </span>
       </div>
-      {WORLD_SECTIONS.map(([key, label, helper]) => {
+      {orderByName(WORLD_SECTIONS, ([, label]) => label).map(([key, label, helper]) => {
         const id = `map-share-world-${key}`;
         return (
           <label
@@ -86,3 +86,4 @@ export default function WorldSectionToggles({ enabled, onToggle }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 197; at the end of the file, so no cited line moves
