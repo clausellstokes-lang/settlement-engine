@@ -3,7 +3,7 @@
  * NEVER CONTRADICTS ITS OWN EVENT.
  *
  * The landing's realm chronicle prints each beat under a chip ("faith",
- * "stressor", "trade"). The chip used to be the SLOT's name, and the trade
+ * "war", "trade"). The chip used to be the SLOT's name, and the trade
  * slot's pattern also takes crime beats, so "Thieves and racketeers are working
  * Cnocby's streets in the open." shipped under TRADE (VISIBLE-BUGS item 2,
  * 2026-11-12; seeds lf-001..040: 27 of 120 entries). The tag is now the event's
@@ -22,7 +22,10 @@ const CHIP_MAY_SIT_OVER = Object.freeze({
   trade: (k) => /trade|route|blockade|market/.test(k) && !/crime/.test(k),
   crime: (k) => /crime/.test(k),
   faith: (k) => /religio|faith|deity|conversion/.test(k),
-  stressor: (k) => /^stressor_birth_|conflict|war|siege|raider/.test(k),
+  // RE-AIMED (NEW WORDS 2, row 5): the one chip "stressor" is three plain words, each over its own events alone.
+  war: (k) => /conflict|wartime|siege/.test(k) && !/raider|betrayal/.test(k),
+  raid: (k) => /raider/.test(k),
+  betrayal: (k) => /betrayal/.test(k),
 });
 
 // lf-033 is the landing's own seed; lf-003 and lf-004 also carry a crime beat
