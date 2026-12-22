@@ -80,8 +80,8 @@ describe('the warnings on the page', () => {
     });
     const { container } = render(<DossierRail name="Institutions" settlement={settlement}><TownAddingPage kind="institution" saveId="s1" onClose={() => {}} /></DossierRail>);
     const page = await waitFor(() => { const p = container.querySelector('[data-town-page]'); expect(p).toBeTruthy(); return p; });
-    const choice = [...page.querySelectorAll('[data-town-choice]')].find((li) => li.querySelector('.tp-act button')?.textContent === 'Add');
-    fireEvent.click(choice.querySelector('.tp-act button'));
+    const choice = [...page.querySelectorAll('[data-town-choice]')].find((li) => li.querySelector('.tp-ask__words')?.textContent === 'Add?');
+    fireEvent.click(choice.querySelector('[role="radio"][data-answer="yes"]'));
     const warn = await waitFor(() => { const w = page.querySelector('.tp-pick [data-town-warn]'); expect(w).toBeTruthy(); return w; }, { timeout: 60_000 });
     expect(warn.classList.contains('tp-warn')).toBe(true);
     expect([...warn.querySelectorAll('.tp-warning')].map((p) => p.textContent)[0]).toBe(`Two institutions are too big for ${settlement.name}.`);

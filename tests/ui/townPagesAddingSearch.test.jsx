@@ -74,7 +74,10 @@ describe('"Add an institution": the field', () => {
     const { container } = draw(forge(), 'institution');
     await waitFor(() => expect(rows(container).length).toBeGreaterThan(10));
     // a row's markup with its buttons' drawn ink set aside (the blot is laid on a button once it is measured, styles/blot.css)
-    const markup = (li) => li.innerHTML.replace(/ style="[^"]*"/g, '');
+    // and, since the list's groups are told once (NO FOLDS, F), the address of the group's lines a press is described by
+    const markup = (li) => li.innerHTML.replace(/ (style|aria-describedby)="[^"]*"/g, '');
+    // the page opens on the town's own size (NO FOLDS, F1); a search looks through every size, so every size is read here first
+    fireEvent.click(container.querySelector('.tp-sizes button'));
     const before = new Map(rows(container).map((li) => [li.getAttribute('data-town-choice'), markup(li)]));
     const heads = [...container.querySelectorAll('.tp-class__head')].map((h) => h.textContent);
     type(container, 'blacksmith');

@@ -1,3 +1,131 @@
+# NO FOLDS: STATE, SEAT FOLDS 3 (lane `lane/no-folds-2026-12-21`; taken up at `74fdab301b`, 00:56 UTC on 2026-12-22)
+
+The sections of FOLDS 2 and FOLDS 1 stand below as handed over; where they differ, this one governs. The bookmark is not touched.
+
+## UNITS F AND G (the chair's orders of 01:57 and about 02:05 UTC on 2026-12-22; G on the owner's own words)
+
+- F `934aa3cc30` (its re-aims `e838d99089`): the institutions open on the town's own size, a search looks through all; in each group what
+  fits, then one warning, then what does not; what stands under every entry is said once at its list's head.
+- G `ea2cb731b1` (its re-aims `750e81ab41`): each entry asks, "Yes" and "No", "No" at first; several may be chosen; "Save" adds all of
+  them in one write.
+- G7 `3b08f60054` (row 1213 of the second pass): "Once saved, what you add here cannot be taken out again. ..." once under the heading of
+  the four adding pages, in the ordinary ink; not on a standing person's page, nor where the town refuses every add. It adds 46 px to
+  each new height below. New picture: adding-person-1280; the first screens are taken again with it.
+- `2f5ca5c1db` THE CHAIR'S NAMED CHANGE (02:13 UTC), HELD FOR READER 4: `tests/security/townPagesOneDoor.test.jsx`, two lines. 85, old
+  the entry whose `.tp-act button` reads "Add", new the entry whose `.tp-ask__words` reads "Add?". 87, old that button pressed, new the
+  radio "Yes" of the entry's radiogroup. Every assertion word for word. PLANT, run and taken out: each "Yes" also wrote the save; 2 of 2
+  red at "nothing is written before Save". No other case under `tests/security` presses the adding button: townPagesPersonOneDoor presses
+  the new person's own "Add", which stands; it is green.
+- Where things stand: `TownAddingPage.jsx` ChoiceGroup 157, SaidOnce 180, Choice 190, Ask 216, what is chosen 315, an entry's answer 334;
+  `useChosenSteps.js` (the steps, and `tellTogether`); `addingGroups.js` (fit first, said of all); `townFit.js` groupForceWarning;
+  `townPages.js` ask, askAnyway, yes, no, askSpoken. `townEditSession.js` is not touched.
+
+Heights at 1280 in px: before unit F, and now (every row open, nothing chosen):
+
+| Page | Village | City |
+|---|---|---|
+| Add an institution | 69930 to 13651 (266 rows to 57, the town's own size) | 60962 to 20336 (239 rows to 87) |
+| Add a trade good | 59750 to 32796 | 74318 to 40683 |
+| Add a crisis | 3088 to 3198 | 3228 to 3320 |
+
+Cases: `tests/ui/townPagesOpenList.test.jsx` (F, 11) and `tests/ui/townPagesYesNo.test.jsx` (G, 10): the default on the three pages; three
+chosen, the second taken out, the others kept; one write; a refusal at the press and one after another was taken out; the keyboard.
+Pictures, old (the tip before F) beside new: adding-institution at 1280 and 820, adding-trade and adding-crisis at 1280, both kinds in
+one group at 1280, one "Yes" chosen at 1280 and 820. They stand in place of unit E's adding pictures.
+
+Re-aimed: townPagesAddingSearch (reads every size first); town-adding-actions e2e (the group's one warning); townPagesWeightWarn,
+townPagesRailActions (press "Yes"). `styleLaw.walker` 1 is red for `veilHeldHouseFormerLines.js`, a file this lane does not touch.
+
+FOR STRIKING:
+1. Facts of a trade good that stand under every good (the cap) are said once too, by F3's rule.
+2. The search's results are one group: what fits stands first there also, each kind by relevance.
+3. The hard warning ("is never forged with it, even when it is forced") is drawn nowhere now; F2's one line speaks for both kinds.
+4. A smaller form chosen after its larger says "{town} already has its larger form, ...", the fit's own sentence.
+5. A refusal whose entry is not listed (another size, another search) stands beside what is chosen, with its name.
+6. "Smaller than a {size}." stands on the name's line, not under it.
+7. The entry pressed keeps its place on the screen when "What changes" opens beside the list; the old page moved to the panel.
+
+NOT BUILT: `forceWarning`, `crisisForceWarning`, `goodForceWarning` and `importForceWarning` in `townFit.js` are drawn by no page now; left, with
+their cases. On the development server a press on the trade page's 509 rows takes about a second to draw; not measured on a built copy.
+
+## BUILT, by sha
+
+- A `15bf385806` the adding page: each choice stands open, the same parts in the same order, no word added or taken out. Short facts and
+  reasons run on in a line; "Add" stands at the end of the last line. `d1c8a4316e` sets it level with that line.
+- B `b3a7c016c0` the two notices: "Show" and "Hide" gone; the overlay's findings on the paper, dismissed by "Dismiss".
+- C `e2786ba2f9` a house's name on Services and Power: it opens the house's card (a dialog, not a page) and carries no aria-expanded.
+- D `df2d3d4735` the guard, `tests/ui/noFoldOnASettlementsPage.test.jsx`, 17 cases, about 70 seconds.
+- E `pictures/`: the adding pages (taken again with F and G), notices-1280, power-1280-whole,
+  each `-old-beside-new.png`. The notices were handed to the page by the development server's store, with made-up findings.
+
+## A: THE PAGE'S HEIGHT at 1280, in px, old to new (every row open)
+
+| Page | Village | City |
+|---|---|---|
+| Add an institution | 18608 to 69930 (266 rows) | 15984 to 60962 (239 rows) |
+| Add a trade good | 23940 to 59750 (509 rows) | 23355 to 74318 (496 rows) |
+| Add a crisis | 1430 to 3088 (14 rows) | 1430 to 3228 (15 rows) |
+
+Before the sentences ran on: village 85887, 93764, 3874; city 74939, 88086, 4040.
+
+## C: THE WALK (a browser, on this lane, at 1440, 1280, 1024 and 820)
+
+Walked tab by tab: a town just forged (thorp, town, city); the saved town read (thorp, town, city) and with the store's edit bit set (town,
+city); the players' page (thorp, town); a shared page (town, city). NOT walked in the browser: edit at a thorp, the players' page of a
+city, a shared thorp; the guard draws the four faces at all three sizes. Pages, on the town: adding a house, a trade good, a crisis, a
+person; a person's; whom a house backs; a part's editing page; a house's card; the search (guild, market, watch, a); the change notice.
+The three adding pages also on the thorp. The powers' names page is closed on the site: the guard alone draws it.
+
+- The adding page's choices: OPENED. The two notices: OPENED.
+- A house's name on Services and Power: MENU (it opens a dialog; the attribute is gone).
+- The page list of the docked row at 1024 and 820 (`select.lk-sl-select`): MENU. The house a new person belongs to (a select): MENU.
+- "Jump to" and "Actions": BOOKMARK. "Export dossier" in it, on a forged town, opens a dialog: BOOKMARK.
+- The Rumours tab's "DM truth": still folds HERE; opened on `lane/rumours-edit-2026-12-21`. The guard excuses it only while
+  `RumorsTab.jsx` holds it, so the excuse ends by itself at the join.
+- `SimulationDrawer.jsx` and `PipelineRail.jsx`: drawn by no page (their band is mounted only where a page is neither read-only nor the
+  forge's), so not touched.
+- "Show more", a plus or minus sign: none.
+
+## D: RED ON THE BASE, AND THE PLANTS
+
+- On the base `74fdab301b` the guard is red on the adding pages, the notices and the houses' names.
+- Plants, all run together on a scratch tree, read on the thorp's saved town, taken out: a details with its summary (History), an
+  aria-expanded (Defence), an unnamed select (Resources), an unnamed menu (Magic), a triangle (Outlook), a plus (Daily life), "Show more"
+  (Overview). Each was named by the guard. The guard's last case keeps one of each.
+- It does not read a mark drawn by a style sheet, nor a press-made fold with no attribute, sign or word.
+
+## TESTS RE-AIMED (the owner's signing of 19:28:49 UTC on 2026-12-20), old to new
+
+- `91bc081930` e2e/town-adding-actions: a press on the row's summary, to the open line. Its two cases green.
+- `d22305b44a` AiOverlayViolations, RegenerationDeltaCard, lookPanelsRegenerationCard: Hide and Show, to the body open and "Dismiss" the
+  one press.
+- `f4d3b47868` blotNoBoxBeforeSheet: the overlay notice's row out, since its dismiss is no blot now.
+- `0ddbbd0b9b` servicesBillProves, dossierWordsHold: a house's card is pressed by its aria-haspopup. dossierWordsHold was red on the base,
+  is not recorded again and was not run by this seat.
+- Figures: `d333d4211c` raw colours 847 to 843; `6d13cdaf35` translucent washes 111 to 109 (the tree reads 108: one over is the base's).
+
+## RED, and why: each red on the base too, none re-aimed
+
+- deepCraftKillList 1 (rgbaLiterals), boxedPanels 1, negativeAssertionAnchor 2, dossierPhoneFloorAllViews 2, institutionLabelSeam 1,
+  upkeepVocation 1, sourceCitationIntegrity (its past-the-end cases).
+- versionDiffView 1 (a line's words, "nothing to compare").
+- The last run by name, 22 files that read what was changed: 213 of 216 green, the 3 red among those above. Two of them stand under
+  `tests/security` (townPagesOneDoor, houseDescEyeClosed): green, not touched.
+
+## FOR STRIKING (FOLDS 3)
+
+1. (unit A, overtaken by G) "Add" at the right end of the entry's last line.
+2. The overlay notice's soft findings: old amber, new the secondary ink.
+
+## CHOICES NOT BUILT
+
+- On the Overview the first line's quill stands beside the first notice's "Dismiss" (seen in the notices' picture, old and new alike).
+
+## RESUME PLAN (FOLDS 3)
+
+The list A to G is whole; nothing is half done. A strike is taken on this lane: fetch, check out, `npm ci`, run the guard and the files
+under TESTS RE-AIMED by name. After the join with the Rumours lane, run the guard once.
+
 # NO FOLDS: STATE, SEAT FOLDS 2 (lane `lane/no-folds-2026-12-21`; taken up at `1913b976b6`, 23:07 UTC on 2026-12-21)
 
 FOLDS 1's section stands below as it was handed over; where the two differ, this one governs.
@@ -109,6 +237,48 @@ show the pale line. UNIT L2 ("throughout") is NOT begun: this seat closes at its
 (new lane `lane/links-2026-12-21`, as the chair's message of 00:27 UTC orders it). A strike is taken on this lane:
 `git fetch origin lane/no-folds-2026-12-21 && git checkout -B lane/no-folds-2026-12-21 FETCH_HEAD`;
 `npm ci`; run by name the files under TESTS RE-AIMED.
+
+# FOR LINKS 1 (left by FOLDS 2 at the chair's order; read from the code at `2d1dd06fc4`; the walk itself was not run)
+
+THE INDEX. `src/domain/dossier/entityLinks.js:404` buildDossierEntityIndex (people, powers, institutions, resources,
+services, neighbours, events, deities). The page builds it once in `src/components/dossier/useNavigateToEntity.js:34` and the
+viewer's scope at `:86`; tabs read both by `useDossierEntities()`. A tab mounted with no provider links nothing: a test or a
+picture page must mount one, or its walk finds every name bare.
+
+THE LINKER. `src/domain/dossier/linkMentions.js`: linkMentions `:188`, mentionScopeFor `:86`, isMentionAllowed `:105`. It
+refuses, by its own rules (its head comment, lines 14 to 32):
+- a name not letter for letter the index's live name (a surname alone, another case), or touching a letter or digit;
+- a name two entries share, or an entry marked non-interactive: it never guesses;
+- resources and services outside a structured place (`structural`), being common words; the settlement's own name;
+- the card's own entity (`selfId`);
+- an object on a tab this viewer has not, or, on a players' or public page, one the public projection does not hold.
+
+THE MARK. `src/design/organic/lookLink.js`; EntityLink, RealmEntityLink and InstitutionLink take it with no style handed.
+Sentences: `MentionText` (`src/components/ProseParagraph.jsx`). Mirrors of it: RegisterMentions (PowerTab), HistoryMentions
+(HistoryTab `:54`), one in OverviewTab `:137`, PeopleMentions and PeopleProse (NPCsTab).
+
+BARE NAMES SEEN (a print site read in the code or in the pictures; not a whole list):
+- `NPCsTab.jsx:141` a person's standing in their head line ("second of Merchant Guilds"); composed in `peopleView.js:144` as
+  one string. This line is the press that folds on a phone.
+- `NPCsTab.jsx:189` and `:192` the secret: an editable field for a maker who may author, a bare span otherwise.
+- `CardVoice.jsx:122` and the bond line after it ("Married to ..."; words from `src/domain/voices/bonds.js:171`).
+- `PowerTab.jsx:278` a tie's sentence in the web; `:319`, `:349`, `:355` the maker's own panel; `:381` the ladder's line;
+  `:450` the governance account.
+- `DefenseTab.jsx:432`, `:433` the assessment and the funding note (its houses are named inside a sentence).
+- `RelationshipsTab.jsx:161` a tie's role line; `:321` the neighbour mirror's line.
+History and Overview DO call the linker, so a town where they link nothing is not explained by a missing call; the cause
+was not measured.
+
+CASES UNDER `tests/security` THAT WATCH NAMES OR LINKS: cardFocusReadsThePage, cardFocusReadsThePagePhone (each clicks the FIRST
+link of its kind it meets, so a new link can change which one) and openingTabReadsThePage; searchResultsAsPage (a found thing
+prints what its page prints: a tab's change must reach the search); relationshipsPartnerReadsThePage, editPageNameOnly,
+hiddenPowerAnyCaseOnHistoryTab, houseChosenClausesOnPlayersPage, oldRosterShapeOnPlayersPage, veilMarksOnPlayersPage.
+Not under `tests/security`, and as close: ledgerLinkForm, dossierEntityLink, peopleRollProves, powerRegisterProves,
+servicesBillProves, institutionsRollProves; tabSentencesOnce.
+
+THE MEASURE OF WHO SEES WHAT: `tests/ui/dossierWordsHold.test.jsx` in two scratch worktrees (base and tip), PER_SIZE set to 1,
+`DOSSIER_WORDS_RECORD=1`, then the two records compared; four minutes each. A link adds its spoken name ("Go to ...") to the
+characters it counts, so compare the text apart from the attributes.
 
 # NO FOLDS: STATE (seat FOLDS 1, lane `lane/no-folds-2026-12-21`)
 
