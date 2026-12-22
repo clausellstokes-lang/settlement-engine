@@ -173,6 +173,15 @@ describe('AccountSecuritySection: a failure is said, and a failed reading is nev
     log.mockRestore();
   });
 
+  it('"Sign out everywhere" that ended the other sessions and left this browser signed in says so too', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    signOutEverywhere.mockResolvedValueOnce(undefined);
+    render(<AccountSecuritySection auth={AUTH} onSignOut={vi.fn().mockResolvedValue(false)} />);
+    fireEvent.click(await screen.findByText('Sign out everywhere'));
+    expect((await screen.findByRole('alert')).textContent).toBe('You were not signed out. Try again.');
+    log.mockRestore();
+  });
+
   it('each password field keeps its name above it, and says what it takes', async () => {
     show();
     fireEvent.click(screen.getByText('Change password'));

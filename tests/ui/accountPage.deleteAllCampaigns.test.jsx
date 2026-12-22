@@ -114,7 +114,10 @@ describe('AccountPage — confirmed campaign wipe', () => {
     ));
     const props = await mountDataSection();
 
-    await expect(props.onDeleteAllCampaigns()).rejects.toThrow(/1 of 3 campaigns/);
+    await expect(props.onDeleteAllCampaigns()).rejects.toThrow('1 of 3 campaigns was not deleted. Try again.');
     expect(storeState.deleteCampaign).toHaveBeenCalledTimes(3);
+    // One was, two were (NEW WORDS 13, row 947).
+    storeState.deleteCampaign.mockImplementation(id => (id === 'c1' ? Promise.resolve({ ok: true }) : Promise.reject(new Error('cloud delete failed'))));
+    await expect(props.onDeleteAllCampaigns()).rejects.toThrow('2 of 3 campaigns were not deleted. Try again.');
   });
 });

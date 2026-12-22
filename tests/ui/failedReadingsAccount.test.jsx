@@ -4,16 +4,18 @@
  * that failed is never shown as one (rows 949, 950). The readings of the other sections are held beside their own cases.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 const signOut = vi.hoisted(() => vi.fn());
+const answers = vi.hoisted(() => ({ signIn: vi.fn(), signUp: vi.fn(), getSession: vi.fn(), onAuthChange: vi.fn(() => () => {}) }));
 vi.mock('../../src/lib/auth.js', async (importOriginal) => {
   const real = /** @type {any} */ (await importOriginal());
-  return { ...real, auth: { ...real.auth, signOut } };
+  return { ...real, auth: { ...real.auth, signOut, ...answers } };
 });
 
 import { useStore } from '../../src/store/index.js';
 import { saves as savesService } from '../../src/lib/saves.js';
+import AccountPage from '../../src/components/AccountPage.jsx';
 import AccountNav from '../../src/components/account/AccountNav.jsx';
 import AccountSubscriptionSection from '../../src/components/account/AccountSubscriptionSection.jsx';
 import SaveQuotaMeter from '../../src/components/settlements/SaveQuotaMeter.jsx';
@@ -39,6 +41,39 @@ describe('signing out (row 949)', () => {
     render(<AccountNav section="profile" setSection={() => {}} onSignOut={() => {}} signOutFailed />);
     expect(screen.getByRole('alert').textContent).toBe('You were not signed out. Try again.');
     expect(screen.getByRole('alert').parentElement?.contains(screen.getByRole('button', { name: 'Sign out' }))).toBe(true);
+  });
+});
+
+describe('Account is told that the sign-out failed (row 949)', () => {
+  test('"Sign out" pressed on the page prints the line, and the account stays on the page', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    signOut.mockRejectedValueOnce(new Error('offline'));
+    useStore.setState((s) => ({ auth: { ...s.auth, ...PERSON } }));
+    render(<AccountPage routeSection="profile" onNavigateAdmin={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Sign out' }));
+    expect(await screen.findByText('You were not signed out. Try again.')).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: 'Profile' })).toBeTruthy();
+  });
+});
+
+describe('the store carries the mark on every road (row 950)', () => {
+  const read = { user: { id: 'u1' }, session: { access_token: 't' }, tier: 'free', role: 'user' };
+  const mark = () => useStore.getState().auth.planUnread;
+  test.each([
+    ['a sign-in', async (/** @type {any} */ r) => { answers.signIn.mockResolvedValueOnce(r); await useStore.getState().authSignIn('a@b.test', 'x'); }],
+    ['an account made', async (/** @type {any} */ r) => { answers.signUp.mockResolvedValueOnce(r); await useStore.getState().authSignUp('a@b.test', 'x'); }],
+    ['a page opened', async (/** @type {any} */ r) => { answers.getSession.mockResolvedValueOnce(r); await useStore.getState().initAuth(); }],
+    ['a change of the sign-in', async (/** @type {any} */ r) => {
+      answers.getSession.mockResolvedValueOnce({ ...read, planUnread: !r.planUnread });
+      await useStore.getState().initAuth();
+      const told = /** @type {any} */ (answers.onAuthChange.mock.lastCall)?.[0];
+      told('TOKEN_REFRESHED', r.user, r.session, r.tier, r.role, 'Ann', false, null, true, null, r.planUnread);
+    }],
+  ])('%s', async (_road, go) => {
+    await go({ ...read, planUnread: true });
+    expect(mark()).toBe(true);
+    await go({ ...read, planUnread: false });
+    expect(mark()).toBe(false);
   });
 });
 
