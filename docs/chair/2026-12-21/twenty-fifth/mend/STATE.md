@@ -43,6 +43,8 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 - The chair's messages of 00:27 and 00:32 UTC on 2026-12-22, three more, BUILT, all MONEY, HELD, not read yet:
   - (P) a payment is never taken for a right that was not written: `39ecc655e9`; the page's question run by its filters: `4ccdf886d0`.
   - (N) a refunded buyer who buys again gets what they paid for, migration 235: `ef832f3b99`.
+  - (R), the chair's message of 00:56 UTC, in 235 itself: a refund that comes first leaves its mark, and a purchase made without an
+    account, claimed onto a right that was taken back, follows (N): `e065c71408`. MONEY, HELD, not read yet.
   - (O) no second purchase while the first is still arriving: `f47f5f9b7d`. No picture: the export and its purchase are not drawn
     before launch.
 
@@ -168,10 +170,15 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
   the older payment's event, sent again after both were refunded, would bring the right back. Its sum and refund stand in `money_events`.
 - A second payment against a standing right is logged as an error by the webhook, as today.
 - No case under `tests/security` pins the old body.
-- Against 108's body, whole; nothing taken out:
+- The three functions against their last bodies, whole; nothing taken out ((N) and (R)):
 
 ```diff
+# grant_dossier_entitlement, against 108
 +  v_prior     public.dossier_entitlements%rowtype;
++  -- A payment's grant and its refund never run at the same moment (235): the second waits, then sees what the first left.
++  perform pg_advisory_xact_lock(hashtextextended('dossier:' || btrim(p_session_id), 0));
++  end if;
++
 +  -- A payment that was refunded grants nothing again (235): its own redelivery, after the settlement was bought anew, finds
 +  -- the reference the lines below set aside.
 +  if exists (
@@ -196,9 +203,59 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 +           created_at = now(), clawed_back_at = null
 +     where id = v_prior.id;
 +    return jsonb_build_object('ok', true, 'already_existed', false, 'entitlement_id', v_prior.id);
+# clawback_dossier_entitlement, against 108
++
++  -- A payment's grant and its refund never run at the same moment (235): the second waits, then sees what the first left.
++  perform pg_advisory_xact_lock(hashtextextended('dossier:' || btrim(p_session_id), 0));
++    -- A REFUND THAT COMES FIRST LEAVES ITS MARK (235): neither a voucher nor a right carries this payment yet, so its
++    -- reference is written as refunded, and the grant or the record that comes after finds it.
++    if not exists (select 1 from public.dossier_entitlements where stripe_session_id = btrim(p_session_id)) then
++      insert into public.single_dossier_purchases (stripe_session_id, buyer_email_lower, status)
++        values (btrim(p_session_id), '', 'refunded')
++        on conflict (stripe_session_id) do nothing;
++    end if;
+# claim_dossier_purchase_by_session, against 109
++  v_prior     public.dossier_entitlements%rowtype;
 +  end if;
 +
++  -- BOUGHT AGAIN AFTER A REFUND (235), as the grant above: the row whose right was taken back stands again, by the voucher's
++  -- reference and time; the older payment's reference is set aside as refunded; the voucher is claimed with it. The row is
++  -- locked, so of two claims one wins, and the other finds a right that stands (GUARD 1) with its voucher whole.
++  select * into v_prior
++    from public.dossier_entitlements
++    where user_id = p_user and save_id = p_save_id and status = 'clawed_back'
++    for update;
++  if v_prior.id is not null then
++    update public.single_dossier_purchases
++       set status = 'claimed', claimed_by = p_user, claimed_at = now()
++     where stripe_session_id = v_purchase.stripe_session_id
++       and status = 'unclaimed'
++     returning stripe_session_id into v_claimed;
++    if v_claimed is null then
++      return jsonb_build_object('ok', false, 'reason', 'already_claimed');
++    end if;
++    insert into public.single_dossier_purchases (stripe_session_id, buyer_email_lower, status, purchased_at, claimed_by)
++      values (v_prior.stripe_session_id, '', 'refunded', v_prior.created_at, p_user)
++      on conflict (stripe_session_id) do nothing;
++    update public.dossier_entitlements
++       set status = 'active', stripe_session_id = v_purchase.stripe_session_id, source = 'claim',
++           created_at = now(), clawed_back_at = null
++     where id = v_prior.id;
++    return jsonb_build_object('ok', true, 'entitlement_id', v_prior.id);
 ```
+
+## (R)
+
+- Cases, red first (5 of 10): `tests/security/dossierBoughtAgain.pglite.test.js`. Refund then grant, grant then refund, each twice; a
+  purchase without an account refunded before it is recorded; claimed onto a right taken back; two claims, one voucher kept whole.
+- AT THE SAME MOMENT, run once on a real database of this machine, two connections, 235 over 108 and 109: grant with refund and claim
+  with refund, in both orders, leave no right standing for refunded money; of two claims, and of two payments, one wins; one payment
+  twice grants once. With the locks taken out the same run left the right standing and let both claims win. Not a committed case (the
+  suite runs one connection); the locks are pinned by the text.
+- Plants, each red: the refund leaves no mark; no taken-back row is raised; no lock.
+- The register `functionGrantClasses.js` needs no change; grants and search paths compared with those before 235.
+- The refund's function is asked for every refunded charge, whatever was sold, and cannot tell which: so `single_dossier_purchases` also
+  holds the references of other refunded sales, as `refunded`, with no address and no sum. No reader counts them.
 
 ## (O)
 
@@ -285,5 +342,5 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 ## RESUME PLAN
 
 1. Read the seat page, COMMON-TWENTY-FIFTH.md and this file.
-2. The whole list is built and pushed. What is left: the second reader's findings on (N), (O) and (P).
+2. The whole list is built and pushed. What is left: the second reader's findings on (N), (O), (P) and (R).
 3. At the join: AT THE JOIN above, and the one line under (B).
