@@ -32,7 +32,7 @@ import { describeTradition } from '../../../domain/traditions/traditionDescripti
 import { publicProseOf } from '../../../domain/display/publicProse.js';
 import { useStore } from '../../../store/index.js'; import { shownCustomTraditions } from '../../../lib/customContentDraw.js';
 import { MentionText } from '../../ProseParagraph.jsx';
-import { traditionRowOf } from './traditionsView.js';
+import { traditionRowOf, traditionsInOrder } from './traditionsView.js';
 
 /**
  * THE LOOK (LOOK WORLD A 2, 2026-12-15; the owner's order of 2026-12-14, "new look please"): the tab set in the kit's
@@ -105,7 +105,7 @@ export default function TraditionsTab({ settlement, publicDossier = false, playe
   // before the traditions were drawn carries none, and prints no set the owner never saw.
   const sharedRows = publicDossier ? publicProseOf(settlement, 'traditions') : null;
   const preview = publicDossier ? true : !!shown?.preview;
-  const traditions = publicDossier ? (Array.isArray(sharedRows) ? sharedRows : []) : (shown?.recs || []);
+  const traditions = publicDossier ? (Array.isArray(sharedRows) ? sharedRows : []) : traditionsInOrder(shown?.recs || []); // by week, before the plan below names a window's first; a shared page prints the rows as the save drew them
   const audience = playerView ? 'reader' : 'owner';
   // THE SET THE DESCRIPTIONS ROTATE OVER (TRAD-4 unit 10; shownTraditions.js :: descriptionSetOf): the owner's set for the
   // owner's page; in the player view the drawn set the shared page serves (CTR11), so the town reads the same on both.
