@@ -34,6 +34,7 @@
 import { useEffect, useState } from 'react';
 import { useFounderRecognition } from '../../hooks/useFounderTileEligible.js';
 import { FOUNDER_SEAT_CAP } from '../../lib/founderSeats.js';
+import { launchControlsShown } from '../../lib/launchGate.js';
 import { viewToPath } from '../../lib/routes.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
 import { BODY, sans, FS, SP } from '../theme.js';
@@ -92,7 +93,8 @@ export default function FounderTile() {
   return (
     // On the paper, under a hairline, as the rest of Account stands: no box and no bar; the count says in words what a bar
     // drew (sheet 7, row 765).
-    <div style={{ marginTop: SP.lg, paddingTop: SP.lg, borderTop: '1px solid var(--oc-ink-hairline)' }}>
+    // The hairline is the list's own bottom rule until the purchase controls are drawn between the two.
+    <div style={{ marginTop: SP.lg, ...(launchControlsShown() ? { paddingTop: SP.lg, borderTop: '1px solid var(--oc-ink-hairline)' } : null) }}>
       <h3 className="acct-section__title" style={{ margin: 0 }}>The Founders&rsquo; Hall</h3>
       <div style={{ marginTop: SP.sm, fontFamily: sans, fontSize: FS['14'], lineHeight: 1.55, color: BODY }}>
         {chairsHeld !== null && <div>{chairsHeld} of {FOUNDER_SEAT_CAP} chairs held.</div>}

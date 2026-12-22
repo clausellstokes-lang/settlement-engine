@@ -80,8 +80,14 @@ describe('FounderTile — P7 chair meter (#15)', () => {
     expect(all.length).toBeGreaterThan(4);
     expect(container.querySelector('[aria-hidden="true"]')).toBeNull();
     expect(all.filter((el) => /background|box-shadow|border-radius|border:/.test(el.getAttribute('style') || ''))).toEqual([]);
-    expect(container.firstElementChild.style.borderTop).toContain('var(--oc-ink-hairline)');
-    expect(screen.getByRole('link', { name: 'Request a chair' }).className).toBe('sg-btn sg-btn--plain');
+    // the list above ends in a hairline; the part draws its own once the purchase controls stand between them
+    expect(container.firstElementChild.style.borderTop).toBe('');
+    cleanup();
+    vi.stubEnv('VITE_LAUNCH_CONTROLS_SHOWN', 'true');
+    const shown = render(<FounderTile />);
+    expect(shown.container.firstElementChild.style.borderTop).toContain('var(--oc-ink-hairline)');
+    vi.unstubAllEnvs();
+    expect((await screen.findByRole('link', { name: 'Request a chair' })).className).toBe('sg-btn sg-btn--plain');
   });
 
   test('says nothing about seats remaining, one-time payment, or a price', async () => {
