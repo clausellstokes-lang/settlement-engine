@@ -366,8 +366,10 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
 describe('the Economy section on the Institutions page\'s pattern', () => {
   afterEach(() => cleanup());
   const page = () => render(<CompendiumPanel standalone routeSection="economy" />).container;
-  const LADDERS = CD.bandLadders.filter((l) => l.tab === 'economy');
-  const CLASSES = [...LADDERS.map((l) => l.concept), 'Exports and imports'];
+  // LISTS 100: the parts A to Z by heading; 101: the states of a supply chain A to Z, every other ladder in its steps.
+  const LADDERS = orderByName(CD.bandLadders.filter((l) => l.tab === 'economy'), (l) => l.concept)
+    .map((l) => (l.id === 'chain-status' ? { ...l, levels: orderByName(l.levels, (v) => v.name) } : l));
+  const CLASSES = orderByName([...LADDERS.map((l) => l.concept), 'Exports and imports'], (w) => w);
   const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
 
   it('stands on the reading sheet with its line as the deck, an index of its classes, a head and a roll a class', () => {
@@ -386,25 +388,25 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
     expect(heads.map((h) => h.textContent)).toEqual(CLASSES);
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
     expect([...ix.querySelectorAll('.cx-count')].map((n) => n.textContent)).toEqual(LADDERS.map((l) => String(l.levels.length)));
-    LADDERS.forEach((l, i) => {
-      const sec = heads[i].parentElement;
+    LADDERS.forEach((l) => {
+      const sec = heads.find((h) => h.textContent === l.concept).parentElement;
       expect(sec.querySelector('p')?.textContent, `${l.id} blurb`).toBe(l.blurb);
       const rows = [...sec.querySelectorAll('ul.cx-roll > li[data-filter-entry] > details.cx-fold')];
       expect(rows.map((d) => d.querySelector('summary .cx-name').textContent), l.id).toEqual(l.levels.map((v) => v.name));
       expect(rows.map((d) => d.querySelector('.cx-body').textContent), l.id).toEqual(l.levels.map((v) => v.reading));
     });
-    expect(heads[LADDERS.length].parentElement.querySelector('p')?.textContent).toMatch(/^Exports are what a settlement makes beyond its needs/);
+    expect(heads.find((h) => h.textContent === 'Exports and imports').parentElement.querySelector('p')?.textContent).toMatch(/^Exports are what a settlement makes beyond its needs/);
     expect(ownInlineBreaches(root)).toEqual([]);
   });
 
   it('under a search, shows the classes the page showed before its rebuild, each whole, its counts equal to its rows', () => {
     const before = {
-      trade: ['Prosperity', 'Chain Status', 'Coherence Check', 'Food Security', 'Exports and imports'],
+      trade: ['Chain Status', 'Coherence Check', 'Exports and imports', 'Food Security', 'Prosperity'],
       food: ['Food Security'],
-      chain: ['Prosperity', 'Chain Status', 'Exports and imports'],
-      surplus: ['Prosperity', 'Food Security'], // STRICT E row 84: the note no longer says "surplus"
+      chain: ['Chain Status', 'Exports and imports', 'Prosperity'],
+      surplus: ['Food Security', 'Prosperity'], // STRICT E row 84: the note no longer says "surplus"
       stock: ['Exports and imports'],
-      import: ['Food Security', 'Exports and imports'],
+      import: ['Exports and imports', 'Food Security'],
     };
     const c = page();
     const field = c.querySelector('input.cx-search');

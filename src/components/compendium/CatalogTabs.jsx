@@ -93,27 +93,25 @@ export function EconomyTab({ search = '' }) {
   const keeps = (printed) => !q || printed.toLowerCase().includes(q);
   const ladders = laddersFor('economy').filter((l) => keeps(ladderPrinted(l)));
   const [eiHead, eiText] = EXPORTS_IMPORTS;
-  const card = keeps(`${eiHead}${eiText}`);
+  // The parts A to Z by heading, one list for the index and the page (LISTS 100). The states of a supply chain are kinds and no
+  // scale: A to Z too (LISTS 101); every other ladder keeps its steps.
+  const parts = orderByName([
+    ...ladders.map((l) => ({ word: l.concept, text: l.blurb, levels: l.id === 'chain-status' ? orderByName(l.levels, (v) => v.name) : l.levels })),
+    ...(keeps(`${eiHead}${eiText}`) ? [{ word: eiHead, text: eiText, levels: null }] : []),
+  ], (k) => k.word);
   return <>
     <div id="economy" />
-    <SectionIndex label="Economy by class" items={[
-      ...ladders.map((l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length })),
-      ...(card ? [{ id: classAnchor(eiHead), word: eiHead, count: null }] : []),
-    ]} />
-    {ladders.map((l) => (
-      <section key={l.id}>
-        <h2 id={classAnchor(l.concept)}>{l.concept}</h2>
-        <p>{l.blurb}</p>
-        <ul className="cx-roll">
-          {l.levels.map((v) => (
-            <RollRow key={v.name} name={v.name} open={!!q}>{v.reading}</RollRow>))}
-        </ul>
+    <SectionIndex label="Economy by class" items={parts.map((k) => ({ id: classAnchor(k.word), word: k.word, count: k.levels ? k.levels.length : null }))} />
+    {parts.map((k) => (
+      <section key={k.word}>
+        <h2 id={classAnchor(k.word)}>{k.word}</h2>
+        <p>{k.text}</p>
+        {k.levels && (
+          <ul className="cx-roll">
+            {k.levels.map((v) => (
+              <RollRow key={v.name} name={v.name} open={!!q}>{v.reading}</RollRow>))}
+          </ul>)}
       </section>))}
-    {card && (
-      <section>
-        <h2 id={classAnchor(eiHead)}>{eiHead}</h2>
-        <p>{eiText}</p>
-      </section>)}
   </>;
 }
 
