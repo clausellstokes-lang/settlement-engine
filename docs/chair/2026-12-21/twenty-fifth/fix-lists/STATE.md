@@ -52,8 +52,6 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - On ca75f7ef4e, by name, the 186 files of the chain and the register: 2,498 cases green, one red, the same number gap (226 to 230 fill it at
   the join). editModeSharedCopy, run alone: 163 of 163.
 - FIX 4's base reds stand as its STATE names them (docCounts, architectureFreshness, migrationRehearsal, by the migrations' number).
-- registerClassesMadeTrue "no function that runs with its caller's rights names it ..." (account_is_active): red by 238, one row
-  (support_ticket_assign_number, after it has refused a signed-out caller); the chair's word is asked for the re-aim.
 
 ## NOT BUILT, WAITING
 - The merge of FIX 4's tip, when it has made its last re-aim; it still stood at b25ce6b73b at 02:00 UTC.
@@ -79,6 +77,7 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 ## RE-AIMED
 - hostedDefaultGrants: ANYONE 58 -> 59, in the merge, by the order (A).
 - 5b81b93ed0 creditLedgerHarness and 5bdb30baec founderTransferPayout, by the chair's word: each loads the grant's real text, no word changed.
+- 79261f344b (238), by the chair's word: registerClassesMadeTrue on account_is_active: [] to the one row support_ticket_assign_number, and the title.
 - ae108506be, by the chair's word: hiddenPowerAnyCase "THE COLUMNS OF A SERVED ROW (B1)" and registerClassesMadeTrue "every column of every
   list ...": the threat's cell alone to null; registerClassesMadeTrue "names the labels do not hold ...": 31 to 0.
 - This lane's own case of the nine labels (B2): the threat's cell to null, in (C).
