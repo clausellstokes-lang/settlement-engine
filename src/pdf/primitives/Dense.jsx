@@ -22,6 +22,7 @@ import React from 'react';
 import { View, Text } from '@react-pdf/renderer';
 import { type, palette, space, pt } from '../theme.js';
 import { EditableText, EditableProse } from './Editable.jsx';
+import { proseToPlainText } from './ProseText.jsx';
 import { stripZwnj, safe, oneCapital } from '../lib/format.js';
 
 // strip ZWNJ from anything destined for an uppercase-styled Text node
@@ -51,7 +52,8 @@ export function SafeText({ children, ...props }) {
 // ── ChapterBand: dense section opener ───────────────────────────────────────
 // `chapter` ({ no, onPage }) is what SettlementPDF hands every chapter: its number among the
 // chapters that are printed (row 1475), and the ear for the page it begins on, which Contents
-// prints (row 1477). `eyebrow` stands for a caller with a number of its own.
+// prints (row 1477). `chapter.note` is the passage a narration wrote for the page of that name
+// (row 1458). `eyebrow` stands for a caller with a number of its own.
 export function ChapterBand({ eyebrow, chapter, title, accent, sub }) {
   const no = chapter?.no || eyebrow;
   const band = (
@@ -80,7 +82,16 @@ export function ChapterBand({ eyebrow, chapter, title, accent, sub }) {
       )}
     </View>
   );
-  return band;
+  if (!chapter?.note) return band;
+  return (
+    <>
+      {band}
+      <View style={{ marginBottom: space.sm }}>
+        <Text minPresenceAhead={24} style={{ ...type.label, color: palette.ai, fontSize: pt['10'], marginBottom: 3 }}>Narrated</Text>
+        <Text style={{ ...type.prose, fontStyle: 'italic' }}>{val(proseToPlainText(chapter.note))}</Text>
+      </View>
+    </>
+  );
 }
 
 // ── ChapterHeadline: single-line insight that sits under the ChapterBand ────

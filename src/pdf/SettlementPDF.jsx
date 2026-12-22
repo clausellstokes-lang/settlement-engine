@@ -49,6 +49,9 @@ import { TownRumors } from './sections/TownRumors.jsx';
 import { buildViewModel } from './lib/viewModel.js';
 import { PDF_VARIANTS, shouldInclude, faithChapterVisible, dmRitesChapterVisible } from './variants.js';
 
+/** The chapters whose page opens on a narrated passage of its own (DossierNarrativeBanner.jsx). */
+const NOTED = new Set(['economics', 'services', 'power', 'defense', 'npcs', 'history', 'resources', 'viability']);
+
 export function SettlementPDF({
   settlement,
   aiSettlement = null,
@@ -196,7 +199,8 @@ export function SettlementPDF({
   /** What a chapter's head is handed: its number, and the ear for the page it begins on. */
   const chapterOf = (key) => {
     const entry = tocEntries.find((e) => e.key === key);
-    return entry ? { no: entry.no, title: entry.title, onPage: (n) => { if (!pageOf.has(key) || n < pageOf.get(key)) pageOf.set(key, n); } } : null;
+    const note = NOTED.has(key) && useAi ? vm.ai?.narrativeNotes?.[key] : null; // the page's own passages, on a narrated copy alone (row 1458)
+    return entry ? { no: entry.no, title: entry.title, note: typeof note === 'string' && note.trim() ? note : null, onPage: (n) => { if (!pageOf.has(key) || n < pageOf.get(key)) pageOf.set(key, n); } } : null;
   };
   // A line that names a chapter by number asks here; a chapter that is not printed has none.
   const chapterNo = (key) => Number(tocEntries.find((e) => e.key === key)?.no) || null;

@@ -32,12 +32,24 @@ describe('a narrated copy prints the narration', () => {
   const on = text({ settlement: town, aiSettlement: narrated, narrativeMode: true });
   const off = text({ settlement: town, aiSettlement: narrated, narrativeMode: false });
 
+  test('each of the eight chapters opens on its page\'s passage, once, with no marks round a name', () => {
+    for (const k of PAGES) expect(on.split(`The ${k} passage of the page.`).length - 1, k).toBe(1);
+    expect(on.split('Narrated').length - 1).toBe(PAGES.length);
+    expect(on).not.toContain('⟦');
+  });
   test('the crisis prints the paragraph written for it', () => {
     expect(on).toContain('The narrated famine empties the lofts.');
   });
   test('the copy without the narration prints none of it', () => {
     expect(off).toContain('Tonight');
+    expect(off).not.toContain('passage of the page');
     expect(off).not.toContain('The narrated famine');
+  });
+  test('a reader\'s record holds no narrated passage, so its print holds none', () => {
+    const readers = toPublicSafe(narrated);
+    const page = text({ settlement: readers, aiSettlement: readers, narrativeMode: true });
+    expect(page).toContain('Economics');
+    expect(page).not.toContain('passage of the page');
   });
 });
 
