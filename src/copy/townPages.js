@@ -28,6 +28,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   cancel: 'Cancel',
   add: 'Add',
   // ONE QUESTION AN ENTRY (NO FOLDS, unit G; the owner's words of 2026-12-22): the question as drawn, its two answers
+  // WHAT AN ADD COSTS, once a page, under its heading (NO FOLDS, G7; the chair's words, row 1213 of the second pass)
+  addStays: 'Once saved, what you add here cannot be taken out again. To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.',
   ask: 'Add?',
   askAnyway: 'Add anyway?',
   yes: 'Yes',

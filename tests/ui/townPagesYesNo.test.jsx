@@ -33,6 +33,7 @@ import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
 import { tellTogether } from '../../src/components/townPages/useChosenSteps.js';
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import { institutionAbsorbs } from '../../src/domain/townEdit/institutionAbsorbs.js';
+import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
 
 let town;
@@ -194,6 +195,30 @@ describe('the keyboard', () => {
     expect(document.activeElement).toBe(word(li(), 'no'));
     expect(chosen(c)).toEqual([]);
   }, 120_000);
+});
+
+describe('G7: an add stays', () => {
+  const LINE = 'Once saved, what you add here cannot be taken out again. To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.';
+  const page = (kind, phase) => {
+    watch.store.setState((d) => { d.savedSettlements = [{ id: 's1', name: town.name, timestamp: '2026-12-22T00:00:00.000Z', settlement: town, ...(phase ? { phase } : null) }]; d.settlement = town; d.townEdit = null; });
+    return render(<DossierRail name="A page" settlement={town}><TownAddingPage kind={kind} saveId="s1" onClose={() => {}} /></DossierRail>).container;
+  };
+  test('said once under the heading of the four adding pages, before the first field; on no page that adds nothing', async () => {
+    for (const kind of ['institution', 'trade', 'crisis', 'person']) {
+      const c = page(kind);
+      await waitFor(() => expect(c.querySelector('[data-town-page] .tp-body')).toBeTruthy());
+      expect(c.textContent.split(LINE), kind).toHaveLength(2);
+      expect(c.querySelector('.ek-page__heading').nextElementSibling.textContent, kind).toBe(LINE);
+      cleanup();
+    }
+    const edited = page(`person:${galleryMemberKey(town.npcs[0])}`);
+    await waitFor(() => expect(edited.querySelector('[data-town-page="person"]')).toBeTruthy());
+    expect(edited.querySelector('[data-town-stays]')).toBeNull();
+    cleanup();
+    const canon = page('institution', 'canon');
+    await waitFor(() => expect(canon.textContent).toContain('is canon and cannot be changed here.'));
+    expect(canon.querySelector('[data-town-stays]')).toBeNull();
+  }, 60_000);
 });
 
 describe('what several changes do together', () => {
