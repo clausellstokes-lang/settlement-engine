@@ -40,11 +40,10 @@ describe('the Compendium\'s rows of options keep every letter on the ink and wra
     expect(rows).toHaveLength(7);
     for (const [word, l, r] of rows) expect([word, l, r]).toEqual([word, '2px', '4px']);
   });
-  it('the Powers page\'s categories: 4 px a side', () => {
+  it('the Powers page has no row of options (sheet 11, row 1388): its links bring each part', () => {
     const { container } = render(<PowerTab_ search="" />);
-    const rows = sides(container);
-    expect(rows).toHaveLength(7);
-    for (const [word, l, r] of rows) expect([word, l, r]).toEqual([word, '4px', '4px']);
+    expect(container.querySelectorAll('.sg-index a').length).toBeGreaterThan(8); // anchored: the page and its links stand
+    expect(container.querySelector('.cx-filters')).toBeNull();
   });
   it('a row of seven options is held to 340 px, so it wraps four above three, no option alone on a line', () => {
     const css = readFileSync('src/styles/compendiumPage.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');

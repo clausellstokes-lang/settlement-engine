@@ -972,18 +972,6 @@
     "snippet": "` · imports cover ${fb.coveragePct}% of gap`"
   },
   {
-    "path": "src/pdf/sections/PowerStructure.jsx",
-    "line": 105,
-    "category": "floatInterpolation",
-    "snippet": "{p.criminalCapture.score}"
-  },
-  {
-    "path": "src/pdf/sections/PowerStructure.jsx",
-    "line": 239,
-    "category": "floatInterpolation",
-    "snippet": "{f.power}"
-  },
-  {
     "path": "src/pdf/sections/SystemStateSnapshot.jsx",
     "line": 151,
     "category": "floatInterpolation",

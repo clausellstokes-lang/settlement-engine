@@ -650,9 +650,11 @@ function isWordReadAsNumber(hit) {
     && row.category === hit.category && row.snippet === hit.snippet);
 }
 
-const REVIEWED_TOTAL_CEILING = 165;
+// 2026-12-22, sheet 12, rows 1505 and 1507: 165 -> 163, floatInterpolation 113 -> 111: the print's Power chapter lost the score of
+// the criminal capture and the bare figure of a power, two rows of src/pdf/sections/PowerStructure.jsx, a cure.
+const REVIEWED_TOTAL_CEILING = 163;
 const REVIEWED_CATEGORY_CEILINGS = Object.freeze({
-  floatInterpolation: 113,
+  floatInterpolation: 111,
   percentToken: 36,
   multiplier: 7,
   twoDecimalScore: 9,
@@ -1005,8 +1007,8 @@ describe('prose numerics live-tree ratchet (exact legacy identity, shrink-only)'
     const temporaryRegeneratedBaseline = JSON.parse(JSON.stringify(mutatedLive));
     expect(mutatedLive).toEqual(temporaryRegeneratedBaseline);
     expect(ceilingViolations(temporaryRegeneratedBaseline)).toEqual([
-      'total 166 exceeds reviewed ceiling 165',
-      'floatInterpolation 114 exceeds reviewed ceiling 113',
+      'total 164 exceeds reviewed ceiling 163',
+      'floatInterpolation 112 exceeds reviewed ceiling 111',
     ]);
   });
 

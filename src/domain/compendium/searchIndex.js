@@ -116,7 +116,9 @@ const ECONOMY_ENTRIES = [
   ['Supply Chains', 'linked production sequences broken input degrades'],
   ['Coherence Check', 'viability score coherent marginal not coherent economic logical sense fragile supporting prosperity'],
 ].map(([term, kw]) => ({
-  id: `econ-${slug(term)}`, term, category: 'Economy', tab: 'economy', anchor: 'economy', keywords: kw,
+  id: `econ-${slug(term)}`, term, category: 'Economy', keywords: kw,
+  // sheet 11, row 1295: the priorities stand on Powers, before the archetypes they shape; the entry keeps its id
+  ...(term === 'Priority Sliders' ? { tab: 'power', anchor: 'class-priorities' } : { tab: 'economy', anchor: 'economy' }),
 }));
 
 const ARCANE_ENTRIES = [
@@ -163,14 +165,10 @@ const LIVING_ENTRIES = [
 
 // ── Derived entries from the shared arrays (zero-drift) ────────────────────
 
-const ARCHETYPE_ENTRIES = CD.archetypes.entries.map((a) => ({
-  id: `arch-${slug(a.name)}`,
-  term: a.name,
-  category: 'Archetype',
-  tab: 'power',
-  anchor: 'archetypes',
-  keywords: `${a.cat} ${a.cond} ${a.desc}`,
-}));
+const ARCHETYPE_ENTRIES = [
+  ...CD.archetypes.entries.map((a) => ({ ...a, id: `arch-${slug(a.name)}`, category: 'Archetype', anchor: 'archetypes' })),
+  ...CD.priorityTurns.entries.map((a) => ({ ...a, id: `turn-${slug(a.name)}`, category: 'When priorities combine', anchor: 'class-when-priorities-combine' })),
+].map((a) => ({ id: a.id, term: a.name, category: a.category, tab: 'power', anchor: a.anchor, keywords: a.desc }));
 
 const REL_ENTRIES = CD.relationships.entries.map((r) => ({
   id: `rel-${slug(r.id)}`,

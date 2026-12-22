@@ -141,9 +141,33 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
 - AT THE JOIN of 4 and 6: `src/foundry/journalPages.js`, the head of `powerPage`: my three rows of the head and 4's
   `stabilityPrinted` both stand. `playersCardCategoryWithheld.test.jsx` meets between 3 and 4, not here.
 
+## THE TWO NEWEST SHEETS: SHEET 11, ROWS 1295 AND 1376 TO 1389; SHEET 12, ROWS 1502 TO 1507
+BUILT
+- 1295, 1376 to 1389, the Compendium's Powers page: Priorities first, then the parts A to Z, How power changes hands last (LISTS 3,
+  Part 22). The words stand in `src/domain/compendium/catalogData.js`, `bandLadders.js`, `glossary.js` and
+  `scripts/generate-compendium-data.mjs`; the data and `docs/glossary.md` are generated from them.
+- 1502 to 1507, the print's Power chapter: `src/pdf/lib/headlines.js`, `src/pdf/sections/PowerStructure.jsx`.
+NOT BUILT, OR OVERTAKEN
+- 1389's own order of the links: LISTS 3's Part 22 orders the parts A to Z.
+- 1384: the note of the seat stays over "Their governments", with my table of governments.
+- 1385's line on labour: row 1380 takes that kind of power out.
+- 1505's reason (a council of war's share stands with the power in the seat): the rule of the seat gives the seat no points.
+- 1507 on a record with no seat: "Government: Town Council (strong)" on one line, with no line for the seat or the ruler, for there the
+  government is still the power's own name. How the government rules and the line why stay under the head (my built words).
+- The words of the priorities themselves (row 1294) are another builder's; only the heading "Priorities" and the place are mine here.
+  At the join take that builder's words with `tab: 'power', anchor: 'class-priorities'`. The search cases in compendiumGrammar "the
+  Powers section" list what holds "military" or "crime" and may take or lose the five steps of the priorities then.
+RE-AIMED TO THE NEW WORDS (no case left out): compendiumGrammar, compendiumEntryCensus.base.json (the Powers entries alone), compendiumSearch,
+  compendiumGlobalSearch, compendiumPower, compendiumPowerExtras, compendiumBandLadders, compendiumFiltersOneLine, catalogTabsRestore,
+  compendiumMonsterThreat, governmentInPrint, headlinesStanding, restoredSubsections, statePrintParity (the governance paragraph has no
+  box), tailExportsPdfBatch1, basePowerNamesWords, legitimacyPlainWords; proseNumerics falls by two rows (165 to 163).
+RED, NOT SORTED
+- compendiumGrammar: "has an index by class" (Institutions, Defence) and "prints the words the pass ruled" (2,135 for 2,134).
+- compendiumEntryCensus: "reaches the same entries" (the Operations entries).
+- proseNumerics: "path + line + category", "the reviewed post-sweep total", "a regenerated exact baseline" (no row of the live scan is in a
+  file of these rows).
+- restoredSubsections: "every backed house prints its powers" (Coaching inn). dossierLabelCase: "the sweep saw a real page".
+
 ## RESUME PLAN
-1. Take the lane at its tip; `npm ci`. Do NOT merge GOVERNMENT 2's lane at 0798aee470 (it tracks a link named
-   node_modules); the chair names its clean tip.
-2. With that tip in: forge a hundred places under `_seatLawVersion: 3`; read `whyLineOf`, the print and the export on them.
-3. When GOVERNMENT 3's face stands: the same for the player export and `whyLineOf(..., { audience: 'reader' })`.
-4. Then the last word to the chair.
+Nothing is left on this lane. The one copy of all six lanes is `lane/governments-2026-12-22`, GOVERNMENT 1's from d79895a829 on; the rows above
+stand on this lane alone.
