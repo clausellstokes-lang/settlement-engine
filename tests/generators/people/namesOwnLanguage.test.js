@@ -186,7 +186,7 @@ describe('the Norse-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
     expect(entries.filter((e) => !PLAIN.test(e))).toEqual([]);
   });
   it('a byname is Old Norse: "inn" and the weak form for a man, "in" for a woman; the trade alone stays English; each reads back as a byname, never a family', () => {
-    expect(pools.bynames).toHaveLength(133); expect(pools.bynamesWomen).toHaveLength(39); // RE-AIMED 2026-12-21 by NAMES WIRE 2: 40 to 137, by exactly the 97 rows wired; 137 to 134, the three held out (kind (iv)); by NAMES WIRE 3, 134 to 133, the two back without their stray sign less the three with a capital held out
+    expect(pools.bynames).toHaveLength(136); expect(pools.bynamesWomen).toHaveLength(39); // RE-AIMED 2026-12-21 by NAMES WIRE 2: 40 to 137, by exactly the 97 rows wired; 137 to 134, the three held out (kind (iv)); by NAMES WIRE 3, 134 to 133, the two back without their stray sign less the three with a capital held out; 133 to 136, the three back in lower case (the chair's word)
     expect(pools.bynames.slice(0, 3)).toEqual(['inn havi', 'inn litli', 'inn kyrri']);
     expect(pools.bynamesWomen.slice(0, 3)).toEqual(['in hava', 'in litla', 'in kyrra']);
     expect(pools.bynames).toContain('skeggi'); expect(pools.bynamesWomen.join(' ')).not.toMatch(/skegg/);
@@ -216,6 +216,20 @@ describe('the Norse-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
     expect(readNameParts('Groa in sudroena')).toMatchObject({ given: 'Groa', particle: 'in', reads: 'byname', second: 'sudroena', later: ['Groa'] });
     expect(readNameParts('Thord skeggi')).toMatchObject({ given: 'Thord', reads: 'byname', second: 'skeggi', later: ['Thord'] });
     expect(readNameParts('Asmund the Merry').reads, 'a stored English byname still reads').toBe('byname');
+  });
+  it('the three wired bynames once written with a capital print after a given name in lower case, as the others do, and read back (NAMES WIRE 3, the chair\'s word of 2026-12-22)', () => {
+    const wanted = new Set(['inn englandsfari', 'inn hlymreksfari', 'skald']);
+    for (const w of wanted) expect(pools.bynames.filter((/** @type {string} */ b) => b === w), w).toHaveLength(1);
+    const seen = new Set();
+    for (const r of many(20000, () => ({ gender: 'male', title: 'the abbot' }))) {
+      if (r.form !== 'byname') continue;
+      const p = readNameParts(r.name); const tail = r.name.slice(p.given.length + 1);
+      if (!wanted.has(tail)) continue;
+      expect([p.reads, p.later], r.name).toEqual(['byname', [p.given]]);
+      expect(pools.givens.male, r.name).toContain(p.given);
+      seen.add(tail);
+    }
+    expect([...seen].sort()).toEqual([...wanted].sort());
   });
   it('the mark of a generation is "inn ungi", on a man whose father\'s name is his own; read back by the one reader', () => {
     expect(NAME_FORM_ROWS.norse.marks.map((m) => `${m.sex}:${m.mark}`)).toEqual(['male:inn ungi']);
