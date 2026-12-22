@@ -83,6 +83,9 @@
  * FIX 5 (2026-12-22), by hand, by the grants migration 234 states: _gallery_served_record(settlements) and _gallery_tile_of(settlements)
  * NOBODY (each revoked from public, anon and authenticated; they run only inside the trigger, as its owner); _gallery_tile_kept() TRIGGER
  * (revoked likewise). The functions 234 re-states keep their rows. NOBODY +2, TRIGGER +1.
+ * FIX 5 (2026-12-22), by hand, by the grants migration 237 states: _gallery_comments_standing(uuid[]) NOBODY (revoked from public, anon
+ * and authenticated; it runs only inside the comments' definer readers, as their owner). The seven functions 237 re-states keep their
+ * rows. NOBODY +1.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -175,6 +178,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_comment_nameable(uuid)": 'NOBODY',
   "_gallery_comment_notify(uuid)": 'NOBODY',
   "_gallery_comment_shown(uuid)": 'NOBODY',
+  "_gallery_comments_standing(uuid[])": 'NOBODY', // 237
   "_gallery_hidden_power_names(jsonb)": 'NOBODY',
   "_gallery_mask_forms(text[])": 'NOBODY',
   "_gallery_mask_strings(jsonb,text[])": 'NOBODY',
