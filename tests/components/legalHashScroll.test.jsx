@@ -32,4 +32,30 @@ describe('a link to a part of a legal page lands on that part', () => {
     render(<Page />);
     await waitFor(() => expect(landedOn).toEqual([id]));
   });
+
+  describe('the page grows when its letters arrive', () => {
+    let arrive;
+    beforeEach(() => {
+      Object.defineProperty(document, 'fonts', { configurable: true, value: { ready: new Promise((r) => { arrive = r; }) } });
+      window.history.replaceState(null, '', '/privacy#privacy-deletion');
+      window.scrollY = 500;
+    });
+    afterEach(() => { delete document.fonts; window.scrollY = 0; });
+
+    test('it lands once more on the part', async () => {
+      render(<PrivacyPage />);
+      await waitFor(() => expect(landedOn).toEqual(['privacy-deletion']));
+      arrive();
+      await waitFor(() => expect(landedOn).toEqual(['privacy-deletion', 'privacy-deletion']));
+    });
+
+    test('a reader who has moved on since is left where they are', async () => {
+      render(<PrivacyPage />);
+      await waitFor(() => expect(landedOn).toEqual(['privacy-deletion']));
+      window.scrollY = 900;
+      arrive();
+      await new Promise((r) => { setTimeout(r, 20); });
+      expect(landedOn).toEqual(['privacy-deletion']);
+    });
+  });
 });
