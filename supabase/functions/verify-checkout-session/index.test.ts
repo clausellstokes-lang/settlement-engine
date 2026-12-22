@@ -291,3 +291,12 @@ scopedEnv.test('a session that is not the caller\'s own is answered with nothing
     }
   }
 });
+
+scopedEnv.test('a session that is complete and not paid yet is still on its way: processing, and not verified', async () => {
+  for (const [status, payment_status, want, verified] of [['complete', 'unpaid', 'processing', false], ['open', 'unpaid', 'unpaid', false], ['expired', 'unpaid', 'unpaid', false], ['complete', 'paid', 'paid', true]]) {
+    // deno-lint-ignore no-explicit-any
+    const deps: any = { stripe: stripeReturning(session({ status, payment_status })), resolveUser: asUser('user_owner'), rateLimit: allowAll };
+    const json = await (await handleVerifyCheckoutSession(post({ sessionId: SESSION_ID }), deps)).json();
+    assertEquals([json.status, json.verified], [want, verified]);
+  }
+});

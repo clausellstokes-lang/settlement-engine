@@ -15,7 +15,8 @@
  * Contract:
  *   POST { sessionId }  (Authorization: Bearer <supabase JWT> required)
  *   200 { verified:true,  product, status }         — paid + belongs to caller
- *   200 { verified:false, product, status }         — genuine session, not paid
+ *   200 { verified:false, product, status }         — genuine session, not paid; status 'processing' where it is
+ *                                                     complete and its payment is still on its way
  *   400 — malformed request (terminal)
  *   401 — missing/invalid auth (terminal)
  *   403 — the session belongs to a DIFFERENT user (terminal)
@@ -175,7 +176,10 @@ export async function handleVerifyCheckoutSession(
   }
 
   const product = session.metadata?.product ?? null;
-  const status = session.payment_status ?? session.status ?? 'unknown';
+  // Complete and not paid yet: a payment that takes days is on its way, and is not an abandoned one.
+  const status = session.status === 'complete' && session.payment_status === 'unpaid'
+    ? 'processing'
+    : session.payment_status ?? session.status ?? 'unknown';
   const owner = session.metadata?.supabase_user_id ?? '';
 
   // The session must belong to the caller. A genuine session for a DIFFERENT
