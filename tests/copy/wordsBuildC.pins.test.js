@@ -162,7 +162,7 @@ export const ROWS = [
   // "Remove this entirely"): the "Save my card" control left with the purchase part, so the sentence that named it is
   // cut. OLD NEW: the first sentence, then "To save or change a card, buy a credit pack with "Save my card" checked.";
   // NEW: the first sentence letter for letter, and the paragraph closes on it (the cut sentence cannot stand there).
-  ['RULED-8', 'AR2', 'src/components/account/AccountAutoReloadPanel.jsx', 'or use the billing portal above', 'When your balance falls below the threshold, it is topped up to your target and your saved\n            card is charged.\n          </p>'],
+  ['RULED-8', 'AR2', 'src/components/account/AccountAutoReloadPanel.jsx', 'or use the billing portal above', "When your balance falls below the amount you set, it is topped up and your saved card is\n            charged.\n          </p>"],
   ['RULED-8', 'AR6', 'src/components/account/AccountAutoReloadPanel.jsx', 'if (alive) setForm({ ...AUTO_RELOAD_DEFAULTS', 'Your auto-reload settings did not load. Reload the page.'],
   ['RULED-8', 'RF1', 'src/copy/en.js', "'Refer a Friend'", "referralLabel:         'Refer a friend',"],
   ['RULED-8', 'RF2', 'src/copy/en.js', 'you both get a month on us.', "'Give your account ID to a friend. When they first subscribe and name it, you each get a free month of Cartographer; a Founder gets 10 credits.'"],

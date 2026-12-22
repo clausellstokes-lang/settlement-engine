@@ -50,7 +50,7 @@ export default function AccountAutoReloadPanel({ auth }) {
   const [storedEnabled, setStoredEnabled] = useState(false);
   const [form, setForm] = useState(null);        // null = loading
   const [loadFailed, setLoadFailed] = useState(false);
-  const [status, setStatus] = useState({ thisMonthSpentCents: 0, openAttempt: null });
+  const [status, setStatus] = useState(null); // null = not read: no figure is printed
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
   const [saved, setSaved] = useState(false);
@@ -100,9 +100,10 @@ export default function AccountAutoReloadPanel({ auth }) {
       setForm((f) => ({ ...f, thresholdCredits, targetCredits, capDollars: Math.round(capCents / 100) }));
       setSaved(true);
       const st = await (await import('../../lib/autoReloadClient.js')).fetchAutoReloadStatus();
-      setStatus(st);
+      if (st) setStatus(st);
     } catch (e) {
-      setError(e?.message || 'Your auto-reload settings were not saved. Try again.');
+      console.error('Auto-reload settings were not saved:', e);
+      setError('Your auto-reload settings were not saved. Try again.');
     } finally {
       setSaving(false);
     }
@@ -112,7 +113,8 @@ export default function AccountAutoReloadPanel({ auth }) {
   // THE OWNER (2026-12-18): the launch-locked controls are not drawn while the switch is off (lib/launchGate.js ::
   // launchControlsShown). Enabling is launch-locked, so the panel whole is not drawn, its fields with it (the chair's ruling of
   // 00:08 UTC on 2026-12-19, row 7), unless the stored setting is on: turning it off is never a purchase and stays possible.
-  if (!launchControlsShown() && !storedEnabled) return null;
+  // Settings that did not load are said to have not: a person whose card is being charged comes here to turn that off (row 936).
+  if (!launchControlsShown() && !storedEnabled && !loadFailed) return null;
 
   return (
     <Section title="Auto-reload">
@@ -125,8 +127,8 @@ export default function AccountAutoReloadPanel({ auth }) {
       ) : (
         <div>
           <p style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5, margin: `0 0 ${SP.sm}px` }}>
-            When your balance falls below the threshold, it is topped up to your target and your saved
-            card is charged.
+            When your balance falls below the amount you set, it is topped up and your saved card is
+            charged.
           </p>
 
           <Row
@@ -163,12 +165,12 @@ export default function AccountAutoReloadPanel({ auth }) {
           </Row>
 
           <div style={{ fontSize: FS['14'], color: MUTED, marginTop: SP.sm, lineHeight: 1.6 }}>
-            <div>This month so far: ${(status.thisMonthSpentCents / 100).toFixed(2)} of ${form.capDollars}.00</div>
-            {status.openAttempt && (
+            {status && <div>This month so far: ${(status.thisMonthSpentCents / 100).toFixed(2)} of ${form.capDollars}.00</div>}
+            {status?.openAttempt && (
               // The old side bar's meaning moves to the ink (CARDS 4; the chair's word of 11:42 UTC): the danger ink when a person must act.
               <div style={{ paddingLeft: SP.md + 3, marginTop: SP.xs, ...(status.openAttempt.state === 'requires_action' ? { color: swatch.danger } : null) }}>
                 {status.openAttempt.state === 'requires_action'
-                  ? `A reload of ${status.openAttempt.creditsDelta} credits needs your card confirmed. Buy that pack yourself to finish it.`
+                  ? `A reload of ${status.openAttempt.creditsDelta} credits did not go through, and nothing was charged: your bank asks you to confirm the payment. Buy a credit pack on the Pricing page instead.`
                   : `A reload of ${status.openAttempt.creditsDelta} credits is in progress.`}
               </div>
             )}

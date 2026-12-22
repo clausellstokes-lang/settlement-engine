@@ -126,6 +126,12 @@ describe('the Account, with the switch off', () => {
     expect(await screen.findByRole('button', { name: /Save auto-reload/ })).toBeTruthy();
   });
 
+  test('settings that did not load are said to have not, the switch off or on (NEW WORDS 13, row 936)', async () => {
+    mocks.fetchSettings.mockRejectedValue(new Error('down'));
+    render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
+    expect(await screen.findByText('Your auto-reload settings did not load. Reload the page.')).toBeTruthy();
+  });
+
   test('row 8: the nominee "Accept: email me a code" is not drawn; the statement that a transfer waits stays', async () => {
     mocks.fetchTransferStatus.mockResolvedValue({
       available: true,

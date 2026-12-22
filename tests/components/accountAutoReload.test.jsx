@@ -69,7 +69,7 @@ describe('AccountAutoReloadPanel', () => {
   test('shows the open-attempt verification line for a requires_action attempt', async () => {
     mocks.fetchStatus.mockResolvedValue({ thisMonthSpentCents: 459, openAttempt: { state: 'requires_action', creditsDelta: 23, amountCents: 459 } });
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    expect(await screen.findByText(/needs your card confirmed/i)).toBeTruthy();
+    expect(await screen.findByText('A reload of 23 credits did not go through, and nothing was charged: your bank asks you to confirm the payment. Buy a credit pack on the Pricing page instead.')).toBeTruthy();
     expect(screen.getByText(/\$4\.59 of/i)).toBeTruthy();
   });
 
@@ -79,7 +79,14 @@ describe('AccountAutoReloadPanel', () => {
     await screen.findByLabelText(/reload credits automatically/i);
     fireEvent.click(screen.getByRole('button', { name: /save auto-reload/i }));
     const alert = await screen.findByRole('alert');
-    expect(alert.textContent).toMatch(/exceed threshold/i);
+    expect(alert.textContent).toBe('Your auto-reload settings were not saved. Try again.');
+  });
+
+  test('a month that did not load prints no figure', async () => {
+    mocks.fetchStatus.mockResolvedValue(null);
+    render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
+    await screen.findByLabelText(/reload credits automatically/i);
+    expect(screen.queryByText(/This month so far/)).toBeNull(); // anchored: the form is drawn
   });
 
   test('renders nothing for a signed-out visitor', () => {

@@ -30,7 +30,7 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
 
   useEffect(() => {
     // Signed-out renders null anyway (below); don't fetch. fetchPurchaseHistory
-    // itself fails closed to empty when the backend isn't configured, so all
+    // itself answers with an empty page when the backend isn't configured, so all
     // setState happens inside the async callback (never synchronously in the
     // effect body).
     if (!signedIn) return undefined;
@@ -53,6 +53,7 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
   const showEarlier = useCallback(async () => {
     if (!nextBefore || loadingMore) return;
     setLoadingMore(true);
+    setFailed(false);
     try {
       const { fetchPurchaseHistory } = await import('../../lib/purchaseHistory.js');
       const res = await fetchPurchaseHistory({ before: nextBefore });
@@ -149,6 +150,7 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
               <Button variant="secondary" size="sm" onClick={showEarlier} disabled={loadingMore}>
                 {loadingMore ? 'Loading earlier purchases…' : 'Show earlier purchases'}
               </Button>
+              {failed && <div role="alert" style={{ marginTop: SP.sm, fontSize: FS['14'], color: swatch.danger }}>Your purchases did not load. Reload the page.</div>}
             </div>
           )}
         </div>
