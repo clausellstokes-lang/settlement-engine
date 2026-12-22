@@ -168,7 +168,7 @@ export default function RegionalGraphSummary({
             >
               <div style={{ minWidth: 0, flex: 1 }}>
                 <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: BODY, fontWeight: 700, fontFamily: sans }}>
-                  {labelForType(channel.type)}{goodsLabel(channel)}
+                  {nodeNames.get(String(channel.from)) || channel.from} → {nodeNames.get(String(channel.to)) || channel.to} · {labelForType(channel.type)}{goodsLabel(channel)}
                 </div>
                 <div style={{ fontSize: chromeFontSize(FS.micro, mobile), color: BODY, fontFamily: sans }}>
                   {Math.round((channel.confidence || 0) * 100)}% likely · {Math.round((channel.strength || 0) * 100)}% strong
@@ -266,7 +266,7 @@ export default function RegionalGraphSummary({
               <span style={{ color: BODY, fontWeight: 700 }}>
                 {nodeNames.get(String(event.sourceSettlementId)) || event.sourceSettlementName || event.sourceSettlementId}
               </span>
-              <span>{String(event.sourceEvent?.type || 'event').replace(/_/g, ' ')} · {event.impactIds?.length || 0} change{(event.impactIds?.length || 0) === 1 ? '' : 's'}</span>
+              <span>{event.sourceEvent?.type ? actionLabel(event.sourceEvent.type) : 'Event'}</span>
             </div>
           ))}
         </div>
@@ -274,3 +274,4 @@ export default function RegionalGraphSummary({
     </div>
   );
 }
+import { actionLabel } from '../../domain/events/actionLabel.js'; // row 1692; at the end of the file, so no cited line moves
