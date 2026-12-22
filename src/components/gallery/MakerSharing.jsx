@@ -506,8 +506,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           <span className="ms-label" {...head('ms-import', W.allowImport)}>{W.allowImport}</span>
           <p className="ms-hint" data-sharing-import-line="">{W.allowImportLine}</p>
           <div className="ms-picks">
-            <Button variant="secondary" size="sm" aria-label={`${W.allowImport}: ${W.yes}`} aria-pressed={importable} disabled={importPending} onClick={() => pickImport(true)}>{W.yes}</Button>
-            <Button variant="secondary" size="sm" aria-label={`${W.allowImport}: ${W.no}`} aria-pressed={!importable} disabled={importPending} onClick={() => pickImport(false)}>{W.no}</Button>
+            <Button variant="secondary" size="sm" aria-label={`${W.allowImport}: ${W.yes}`} aria-pressed={importable} disabled={importPending || busy} onClick={() => pickImport(true)}>{W.yes}</Button>
+            <Button variant="secondary" size="sm" aria-label={`${W.allowImport}: ${W.no}`} aria-pressed={!importable} disabled={importPending || busy} onClick={() => pickImport(false)}>{W.no}</Button>
           </div>
         </div>
       )}

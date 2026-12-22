@@ -8,7 +8,7 @@ import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
-const H = vi.hoisted(() => ({ phone: false, sent: /** @type {any[]} */ ([]), fail: '', refuse: false }));
+const H = vi.hoisted(() => ({ phone: false, sent: /** @type {any[]} */ ([]), fail: '', refuse: false, hold: /** @type {Promise<any> | null} */ (null) }));
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: (/** @type {number} */ bp) => H.phone && bp === 601 }));
 vi.mock('../../src/lib/supabase.js', () => {
   const from = (/** @type {string} */ table) => {
@@ -23,7 +23,7 @@ vi.mock('../../src/lib/supabase.js', () => {
     rpc: (/** @type {string} */ name) => {
       if (name === 'shared_page_status') return Promise.resolve({ data: { shared: true, way: 'gallery', up_to_date: true }, error: null });
       H.sent.push({ rpc: name });
-      return Promise.resolve(name === H.fail ? { data: null, error: { message: 'no' } } : { data: 'zq-slug', error: null }); },
+      return Promise.resolve(H.hold).then(() => name === H.fail ? { data: null, error: { message: 'no' } } : { data: 'zq-slug', error: null }); },
     auth: { getSession: () => Promise.resolve({ data: { session: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } } };
 });
 import MakerSharing from '../../src/components/gallery/MakerSharing.jsx';
@@ -42,7 +42,7 @@ const pick = (/** @type {string} */ v) => click(screen.getByRole('button', { nam
 /** What the page sent of the import permission, among the server's own presses, in order. */
 const story = () => H.sent.map((c) => c.rpc ?? (Object.hasOwn(c.patch, 'gallery_importable') ? `importable ${c.patch.gallery_importable}` : null)).filter(Boolean);
 
-beforeEach(() => { H.phone = false; H.sent = []; H.fail = ''; H.refuse = false;
+beforeEach(() => { H.phone = false; H.sent = []; H.fail = ''; H.refuse = false; H.hold = null;
   if (!window.matchMedia) window.matchMedia = /** @type {any} */ (() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })); });
 afterEach(cleanup);
 
@@ -118,6 +118,21 @@ describe('"Let others import a copy"', () => {
     await pick('On');
     await pick('Off');
     expect(H.sent).toEqual([]);
+  });
+
+  test('while the page\'s own press runs neither choice can be pressed: a quick Off is not drawn over a press that writes On', async () => {
+    let arrive = () => {};
+    H.hold = new Promise((ok) => { arrive = () => ok(null); });
+    await mount(LISTED);
+    await pick('On');
+    await click(pressOf(SHARING.update));
+    await pick('Off');
+    expect(screen.getAllByRole('button', { name: /^Let others import a copy: / }).map((b) => /** @type {any} */ (b).disabled)).toEqual([true, true]);
+    expect(pair()).toEqual([['On', 'true'], ['Off', 'false']]);
+    await act(async () => { arrive(); });
+    expect(story()).toEqual(['update_shared_page', 'importable true']);
+    expect(pair(), 'the page and the row agree').toEqual([['On', 'true'], ['Off', 'false']]);
+    expect(screen.getAllByRole('button', { name: /^Let others import a copy: / }).map((b) => /** @type {any} */ (b).disabled)).toEqual([false, false]);
   });
 
   test('shared as a private link the permission is not written, whatever was chosen under Public', async () => {
