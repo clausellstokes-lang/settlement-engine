@@ -2,7 +2,7 @@ import React from 'react';
 
 import { t } from '../../copy/index.js';
 import {
-  BLUE, BLUE_BG, BORDER, CARD, CARD_ALT, FS, GOLD, GREEN, GREEN_BG, INK, MUTED, PAGE_MAX, RED, RED_BG, SP, sans } from '../theme.js';
+  BLUE, BLUE_BG, BORDER, CARD, CARD_ALT, FS, GOLD, INK, MUTED, PAGE_MAX, RED, RED_BG, SP, sans } from '../theme.js';
 import { formatDate, formatNumber, GALLERY_RESPONSIVE_CSS, human, shareGalleryDossier, voteCountLabel } from './galleryUtils.js';
 import { useStore } from '../../store/index.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
@@ -46,7 +46,7 @@ const COMMENTS_ID = 'gallery-comments';
 function StatusMessage({ tone = 'info', children }) {
   const mobile = useIsMobile();
   const cfg = tone === 'success'
-    ? { border: GREEN, bg: GREEN_BG, color: GREEN }
+    ? { border: 'transparent', bg: 'transparent', color: INK }
     : tone === 'danger'
       ? { border: RED, bg: RED_BG, color: RED }
       : { border: BLUE, bg: BLUE_BG, color: BLUE };

@@ -168,7 +168,7 @@ export default function GalleryCampaigns({ onNavigate }) {
       {notice && (
         <div style={{
           margin: `0 0 ${SP.md}px`, padding: `${SP.sm}px ${SP.md}px`, fontSize: FS.sm,
-          background: notice.kind === 'ok' ? (swatch.successBg || GOLD_BG) : (swatch.dangerBg || GOLD_BG),
+          background: notice.kind === 'ok' ? 'transparent' : (swatch.dangerBg || GOLD_BG),
           color: notice.kind === 'ok' ? INK : (swatch.danger || RED),
           border: `1px solid ${BORDER}`,
         }}>{notice.text}</div>

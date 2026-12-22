@@ -18,7 +18,7 @@ import { fetchGalleryMaps, fetchGalleryMap } from '../../lib/gallery.js';
 import Button from '../primitives/Button.jsx';
 import EmptyState from '../primitives/EmptyState.jsx';
 import {
-  GOLD_BG, INK, INK_DEEP, MUTED, SECOND, BORDER, CARD, CARD_ALT, CARD_HDR, PARCH, sans, serif_, SP, FS, swatch } from '../theme.js';
+  INK, INK_DEEP, MUTED, SECOND, BORDER, CARD, CARD_ALT, CARD_HDR, PARCH, sans, serif_, SP, FS, swatch } from '../theme.js';
 import { GALLERY_RESPONSIVE_CSS } from './galleryUtils.js';
 import { activeMapFilterCount, deriveTagVocabulary, emptyMapFilters, MAP_SORT_OPTIONS } from './galleryMapsFilters.js';
 import GalleryMapsSidebar from './GalleryMapsSidebar.jsx';
@@ -140,7 +140,7 @@ export default function GalleryMaps({ onNavigate }) {
       {notice && (
         <div style={{
           margin: `0 0 ${SP.md}px`, padding: `${SP.sm}px ${SP.md}px`, fontSize: FS.sm,
-          background: notice.kind === 'ok' ? (swatch.successBg || GOLD_BG) : (swatch.dangerBg || '#fbeaea'),
+          background: notice.kind === 'ok' ? 'transparent' : (swatch.dangerBg || '#fbeaea'),
           color: notice.kind === 'ok' ? INK : (swatch.danger || '#9b1c1c'),
           border: `1px solid ${BORDER}`,
         }}>{notice.text}</div>
