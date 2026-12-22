@@ -89,7 +89,7 @@ const openPopover = (trigger) => {
   fireEvent.click([...page.querySelectorAll('button')].find((b) => b.textContent === 'Back'));
   return read;
 };
-const triggersIn = (el) => [...el.querySelectorAll('button[data-institution-link]')];
+const triggersIn = (el) => [...el.querySelectorAll('[role="link"][data-institution-link]')];
 /** Every house popover the players' Services tab opens, in page order. */
 const servicesPopovers = (page) => {
   const { container, unmount } = render(<ServicesTab services={page.availableServices} settlement={page} narrativeNote={null} publicDossier />);
