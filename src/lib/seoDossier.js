@@ -13,11 +13,17 @@
  */
 import { ORIGIN, SITE_NAME, upsertMeta, upsertJsonLd, setSocialImage, galleryCardImage } from './seo.js';
 import { resolveSettlementTerrain, terrainOrNull } from '../domain/resolveTerrain.js';
+import { SIZE_LABEL, TERRAIN_LABELS } from '../config/tierFacts.js';
 
 /** Minimal humanizer for slug/enum values (river_valley → River Valley). */
 function humanize(v) {
   if (!v || typeof v !== 'string') return '';
   return v.replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()).trim();
+}
+
+/** A stored terrain as every page prints it (riverside → River valley). */
+function shownTerrain(v) {
+  return TERRAIN_LABELS[v] || humanize(v);
 }
 
 /**
@@ -34,7 +40,7 @@ export function setSharedDossierMeta(dossier) {
   if (!name) return;
 
   const slug = dossier.slug;
-  const tier = humanize(dossier.tier);
+  const tier = SIZE_LABEL[dossier.tier] || humanize(dossier.tier);
   // THE ONE terrain read (domain/resolveTerrain.js). The dossier-level facet stays
   // first (callers may hand one in; sanitizeDossier does not set it today), guarded
   // against the 'auto' UI sentinel the server facet column can carry.
@@ -46,7 +52,7 @@ export function setSharedDossierMeta(dossier) {
   // people." This is a CRAWLED surface (og/twitter/meta description + CreativeWork
   // JSON-LD); no prerendered document is affected (scripts/prerender-routes.mjs
   // bakes only route/hub heads, never a per-dossier one).
-  const terrain = humanize(
+  const terrain = shownTerrain(
     terrainOrNull(dossier.terrain) || resolveSettlementTerrain(dossier.settlement),
   );
   const population = Number(dossier.settlement?.population) || null;

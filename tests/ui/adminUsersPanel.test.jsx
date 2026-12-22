@@ -234,7 +234,7 @@ describe('AdminUsersPanel — A4 user-management UI', () => {
         action: 'send_operator_message',
         userId: 'user-123',
         messageClass: 'service',
-        subject: 'Your display name was reset',
+        subject: 'Your display name was changed',
         messageBody: '<img alt="tracking pixel" src=x> Plain notice',
         messageTemplate: 'display_name_reset',
       });

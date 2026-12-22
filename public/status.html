@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
-  <title>SettlementForge Status</title>
+  <title>SettlementForge status</title>
   <!--
     SettlementForge status page (R-26).
 
@@ -24,21 +24,21 @@
   -->
   <style>
     :root {
-      --ink: #23201a; --body: #4a463d; --muted-text: #7a746a;
-      --paper: #f6f2e9; --card: #fffdf8; --border: #ddd6c6; --rule: #b8945f;
-      --ok: #2f7d4f; --ok-bg: #e7f2ea;
-      --degraded: #9a6b12; --degraded-bg: #f6eeda;
-      --down: #a2352c; --down-bg: #f4e2df;
-      --maint: #3b5a80; --maint-bg: #e4ebf3;
+      --ink: #23201a; --body: #4a463d; --muted-text: #4a463d;
+      --paper: #f6f2e9; --border: #ddd6c6; --rule: #b8945f;
+      --ok: #2f7d4f;
+      --degraded: #9a6b12;
+      --down: #a2352c;
+      --maint: #3b5a80;
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --ink: #efe9dc; --body: #cec7b8; --muted-text: #9a9385;
-        --paper: #1a1814; --card: #221f19; --border: #3a352c; --rule: #b8945f;
-        --ok: #6fc38c; --ok-bg: #1e3327;
-        --degraded: #d6ab5a; --degraded-bg: #332c18;
-        --down: #e08a80; --down-bg: #35201d;
-        --maint: #8fb0d6; --maint-bg: #1d2836;
+        --paper: #1a1814; --border: #3a352c; --rule: #b8945f;
+        --ok: #6fc38c;
+        --degraded: #d6ab5a;
+        --down: #e08a80;
+        --maint: #8fb0d6;
       }
     }
     * { box-sizing: border-box; }
@@ -73,37 +73,36 @@
     ul.components { list-style: none; margin: 0; padding: 0; }
     ul.components li {
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      background: var(--card); border: 1px solid var(--border);
-      padding: 14px 16px; margin-bottom: 8px;
+      padding: 14px 0;
     }
+    ul.components li + li { border-top: 1px solid var(--border); }
     ul.components .name { color: var(--ink); font-weight: 600; }
-    ul.components .name small { display: block; color: var(--muted-text); font-weight: 400; font-size: 13px; }
+    ul.components .name small { display: block; color: var(--muted-text); font-weight: 400; font-size: 14px; }
     .pill {
       font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 2px; white-space: nowrap;
+      white-space: nowrap;
     }
-    .pill-ok { color: var(--ok); background: var(--ok-bg); }
-    .pill-degraded { color: var(--degraded); background: var(--degraded-bg); }
-    .pill-down { color: var(--down); background: var(--down-bg); }
-    .pill-maintenance { color: var(--maint); background: var(--maint-bg); }
-    .incidents { background: var(--card); border: 1px solid var(--border); padding: 16px; }
+    .pill-ok { color: var(--ink); }
+    .pill-degraded { color: var(--degraded); }
+    .pill-down { color: var(--down); }
+    .pill-maintenance { color: var(--maint); }
     .incidents .none { color: var(--muted-text); font-style: italic; margin: 0; }
     .incident { border-left: 3px solid var(--rule); padding: 0 0 0 14px; margin: 0 0 18px; }
     .incident:last-child { margin-bottom: 0; }
-    .incident .when { color: var(--muted-text); font-size: 13px; }
+    .incident .when { color: var(--muted-text); font-size: 14px; }
     .incident .head { color: var(--ink); font-weight: 700; margin: 2px 0 6px; }
     footer {
       margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule);
       color: var(--muted-text); font-size: 14px;
     }
-    footer a { color: var(--rule); }
+    footer a { color: var(--ink); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>SettlementForge Status</h1>
-      <p>The current state of the site and its services. This page is kept up to date by hand and lives apart from the app, so it stays readable even when something is not.</p>
+      <h1>SettlementForge status</h1>
+      <p>This page is kept by hand, apart from the site, so it can be read when the site cannot.</p>
     </header>
 
     <!-- OVERALL BANNER -->
@@ -116,31 +115,31 @@
     <ul class="components">
       <li>
         <span class="name">The site
-          <small>Loading the app, the library, and public pages.</small>
+          <small>Opening the site and its pages.</small>
         </span>
         <span class="pill pill-ok">Operational</span>
       </li>
       <li>
-        <span class="name">Settlement generation
-          <small>Forging a settlement from a seed.</small>
+        <span class="name">Forge
+          <small>Forging a settlement, or regenerating a part of it.</small>
         </span>
         <span class="pill pill-ok">Operational</span>
       </li>
       <li>
         <span class="name">Narration and the Surveyor
-          <small>The narrated dossier, the chronicle, and the interpreter.</small>
+          <small>Narrating a settlement, and the Surveyor’s other tasks.</small>
         </span>
         <span class="pill pill-ok">Operational</span>
       </li>
       <li>
         <span class="name">Checkout and billing
-          <small>Buying a dossier, a subscription, or a Founder seat.</small>
+          <small>Buying a settlement’s PDF, a plan, or credits.</small>
         </span>
         <span class="pill pill-ok">Operational</span>
       </li>
       <li>
-        <span class="name">Saved worlds and accounts
-          <small>Signing in, saving, and loading your library.</small>
+        <span class="name">Accounts and the Library
+          <small>Signing in, saving a settlement, and opening your Library.</small>
         </span>
         <span class="pill pill-ok">Operational</span>
       </li>
@@ -148,7 +147,7 @@
 
     <h2>Current incidents</h2>
     <section class="incidents">
-      <p class="none">No incidents reported. Everything is running normally.</p>
+      <p class="none">No incidents reported.</p>
       <!--
         INCIDENT TEMPLATE. When something breaks, remove the <p class="none"> line above
         and add one block like this (newest first). Keep the voice plain and factual.
@@ -166,10 +165,9 @@
     </section>
 
     <footer>
-      <p>Last updated: 20 July 2026.</p>
-      <p>If something is broken and this page does not yet say so, tell us at
-        <a href="mailto:support@settlementforge.com">support@settlementforge.com</a>.
-        Your same seed still builds the same world once service returns.</p>
+      <p>Last updated: 22 December 2026.</p>
+      <p>If something is broken and this page does not say so yet, write to
+        <a href="mailto:support@settlementforge.com">support@settlementforge.com</a>.</p>
     </footer>
   </div>
 </body>

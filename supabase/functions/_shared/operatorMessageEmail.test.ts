@@ -10,9 +10,23 @@ Deno.test("service operator mail is plain text and has no marketing headers", ()
   });
   assertEquals(rendered.subject, "Account notice");
   assertEquals(rendered.text.includes("<img src=x onerror=alert(1)>"), true);
-  assertEquals(rendered.text.includes("Account > Messages"), true);
+  assertEquals(rendered.text.includes("Account, under Messages"), true);
   assertEquals(rendered.headers, undefined);
 });
+Deno.test("a suspended account's mail names no page that needs a sign-in", () => {
+  const rendered = renderOperatorMessageEmail({
+    messageClass: "service",
+    subject: "Your SettlementForge account has been suspended",
+    body: "Your account has been suspended.",
+    accountUrl: "https://settlementforge.com/?view=account&section=messages",
+    accountClosed: true,
+  });
+  assertEquals(rendered.text.includes("Under Messages"), false);
+  assertEquals(rendered.text.includes("under Messages"), false);
+  assertEquals(rendered.text.includes("section=messages"), false);
+  assertEquals(rendered.text.includes("Support: https://settlementforge.com/feedback"), true);
+});
+
 Deno.test("announcement mail carries visible and RFC 8058 unsubscribe routes", () => {
   const url = "https://project.supabase.co/functions/v1/unsubscribe?token=x&category=product_updates";
   const rendered = renderOperatorMessageEmail({

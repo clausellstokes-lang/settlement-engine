@@ -225,7 +225,9 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       // nothing at all. With a refusal line already on this row, there is no
       // reason left for a save failure to be invisible.
       console.error('Failed to update name:', e);
-      setNameError(e?.message || t('errors.namingFail'));
+      // The server's words are never printed: the page has its own line for each refusal it
+      // knows (the civility guard of update_display_name), and one line for any other failure.
+      setNameError(t(/can[’']t be used/.test(e?.message || '') ? 'errors.civilityName' : 'errors.namingFail'));
     } finally {
       setNameSaving(false);
     }

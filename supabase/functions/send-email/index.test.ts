@@ -86,21 +86,21 @@ const capBody = (payload: Record<string, unknown>, recipient = 'reader@example.c
   payload,
 });
 
-scopedEnv.test('legit cap_warning (digit strings, as the client sends) dispatches with the counters rendered', async () => {
+scopedEnv.test('legit cap_warning (digit strings, as the client sends) dispatches the daily-limit mail', async () => {
   const { deps, sent } = makeDeps();
   const res = await handleSendEmail(post(capBody({ capUsed: '3', capTotal: '3' })), deps);
   assertEquals(res.status, 200);
   assertEquals((await res.json()).ok, true);
   assertEquals(sent.length, 1);
   assertEquals(sent[0].to, 'reader@example.com');
-  assertStringIncludes(sent[0].text, '(3 of 3).');
+  assertStringIncludes(sent[0].text, "You have reached today's limit without an account.");
 });
 
 scopedEnv.test('numeric counter values are accepted too', async () => {
   const { deps, sent } = makeDeps();
   const res = await handleSendEmail(post(capBody({ capUsed: 2, capTotal: 3 })), deps);
   assertEquals(res.status, 200);
-  assertStringIncludes(sent[0].text, '(2 of 3).');
+  assertStringIncludes(sent[0].text, "You have reached today's limit without an account.");
 });
 
 scopedEnv.test('free text in a placeholder is rejected 400 and nothing is dispatched', async () => {
@@ -266,7 +266,7 @@ scopedEnv.test("the sweep's own call is admitted: one warning leaves for its rec
   assertEquals((await res.json()).ok, true);
   assertEquals(sent.length, 1);
   assertEquals(sent[0].to, 'dm@example.com');
-  assertStringIncludes(sent[0].text, 'removed after 2026-07-10 unless you act');
+  assertStringIncludes(sent[0].text, 'deleted after 10 July 2026.');
   assertStringIncludes(sent[0].text, 'Hello there,');
   assertEquals(/\{\w+\}/.test(sent[0].subject + sent[0].text), false);
   // The secret's way in consumes no visitor's budget.
@@ -363,6 +363,13 @@ scopedEnv.test('the date is held to its shape: free text, a false day or any oth
   const res = await handleSendEmail(sweepPost(warningBody({})), deps);
   assertEquals(res.status, 400);
   assertEquals(sent.length, 0);
+});
+
+scopedEnv.test('the date is printed written out', async () => {
+  const { deps, sent } = makeDeps();
+  const res = await handleSendEmail(sweepPost(warningBody({ retentionUntil: '2027-01-04' })), deps);
+  assertEquals(res.status, 200);
+  assertStringIncludes(sent[0].text, 'deleted after 4 January 2027.');
 });
 
 scopedEnv.test('keys beyond the date are dropped: the greeting is never the caller\'s', async () => {

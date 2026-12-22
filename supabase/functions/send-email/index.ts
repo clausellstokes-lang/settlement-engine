@@ -62,7 +62,7 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
       "",
       "  • A free account keeps three saved settlements. Cartographer keeps any number.",
       "",
-      "  • The Surveyor's tasks cost credits. Cartographer includes credits",
+      "  • The Surveyor’s tasks cost credits. Cartographer includes credits",
       "    each month, and packs add more.",
       "",
       "SettlementForge",
@@ -145,7 +145,7 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
     text: [
       "Hello {displayName},",
       "",
-      "Your account is back on the free plan, which keeps three saved",
+      "Your account is back on Wanderer, the free plan, which keeps three saved",
       "settlements; the others can be read but not changed. They will be",
       "deleted after {retentionUntil}.",
       "",
@@ -237,6 +237,15 @@ function interpolate(str: string, vars: Record<string, unknown>): string {
   return str.replace(/\{(\w+)\}/g, (m, name) =>
     Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : m
   );
+}
+
+/** A stored date (YYYY-MM-DD) as a mail prints it: 4 January 2027. Any other value stands.
+ *  Kept in sync with src/lib/emailTemplates.js. */
+function writtenDate(value: unknown): unknown {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  return new Date(`${value}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+  });
 }
 
 // A cap-usage counter: a small non-negative integer, as a number or a digit
@@ -599,7 +608,8 @@ export async function handleSendEmail(
       : ANON_OK_TEMPLATES.has(template)
       ? anonPayload!
       : {};
-    const fullPayload = { displayName: displayName || "there", ...safePayload };
+    const fullPayload: Record<string, unknown> = { displayName: displayName || "there", ...safePayload };
+    if (fullPayload.retentionUntil !== undefined) fullPayload.retentionUntil = writtenDate(fullPayload.retentionUntil);
     const tmpl = TEMPLATES[template];
     const subject = interpolate(tmpl.subject, fullPayload);
     const text = interpolate(tmpl.text, fullPayload);

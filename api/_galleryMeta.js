@@ -25,6 +25,7 @@
  */
 
 import { resolveSettlementTerrain, terrainOrNull } from '../src/domain/resolveTerrain.js';
+import { SIZE_LABEL, TERRAIN_LABELS } from '../src/config/tierFacts.js';
 import { settlementCardImage } from '../src/domain/display/tierStockImage.js';
 
 export const ORIGIN = 'https://settlementforge.com';
@@ -51,6 +52,11 @@ export function isValidGallerySlug(slug) {
 function humanize(v) {
   if (!v || typeof v !== 'string') return '';
   return v.replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()).trim();
+}
+
+/** A stored terrain as every page prints it (riverside → River valley). */
+function shownTerrain(v) {
+  return TERRAIN_LABELS[v] || humanize(v);
 }
 
 /**
@@ -122,14 +128,14 @@ export function buildGalleryMeta(slug, dossier, opts = {}) {
     };
   }
 
-  const tier = humanize(dossier.tier);
+  const tier = SIZE_LABEL[dossier.tier] || humanize(dossier.tier);
   // THE ONE terrain read (domain/resolveTerrain.js) — the crawler-head TWIN of
   // src/lib/seoDossier.js, same expression shape (twin parity pinned in
   // tests/build/injectGalleryMeta.test.js). R-4 lane P-6 follow-up: the old
   // chain led with the never-written config.terrain and had no 'auto' guard,
   // so this crawler head could disagree with the routed client head (or print
   // "on auto terrain") for the very same shared dossier.
-  const terrain = humanize(
+  const terrain = shownTerrain(
     terrainOrNull(dossier.terrain) || resolveSettlementTerrain(dossier.settlement),
   );
   const population = Number(dossier.settlement?.population) || null;
