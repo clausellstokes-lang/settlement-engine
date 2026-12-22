@@ -42,7 +42,7 @@ function expectTheKit(page) {
   expect(page, 'the page is the kit\'s page').not.toBeNull();
   expect(page.matches('article.lk-page')).toBe(true);
   expect(headsIn(page).map((h) => h.id), 'one addressed head a panel, the frame\'s door reads them').toEqual(ADDRESSES);
-  expect(headsIn(page).map((h) => h.words)).toEqual(['Guidance', 'Identity markers', 'Friction points', 'Connections map']); // RE-AIMED (WORDS 2, group B)
+  expect(headsIn(page).map((h) => h.words)).toEqual(['Guidance', 'What sets it apart', 'Grievances', 'Connections']); // RE-AIMED (WORDS 2, group B)
   expect(page.querySelectorAll('h3.lk-group').length, 'the compass\'s three groups').toBe(3);
   expect(page.querySelectorAll('.lk-entry').length, 'a friction point is an entry').toBe(1);
   expect(oldBoxes(page), 'no old box').toEqual([]);

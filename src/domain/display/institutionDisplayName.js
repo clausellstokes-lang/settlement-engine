@@ -130,6 +130,29 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   'Dream Parlor':               'Dream Parlour',
   'Gray market goods':          'Grey market goods',
   'Apprenticeship programs':    'Apprenticeship programmes',
+  // NEW WORDS 6, row 547: the services' names the spelling had missed
+  'Laborer hire':               'Labourer hire',
+  'Labor hire':                 'Labour hire',
+  'Labor placement':            'Labour placement',
+  'Heavy labor':                'Heavy labour',
+  'Skilled labor matching':     'Skilled labour matching',
+  'Emergency defense':          'Emergency defence',
+  'Perimeter defense':          'Perimeter defence',
+  'Specialty markets':          'Speciality markets',
+  'Specialty repairs':          'Speciality repairs',
+  'Cordage (specialty)':        'Cordage (speciality)',
+  // row 556
+  'Full religious coverage':    'Worship in every quarter',
+  // row 533: a name says "and", as almost every other does
+  'Small prison/stocks':        'Small prison and stocks',
+  'Docks/port facilities':      'Docks and port facilities',
+  'Weavers/Textile workers':    'Weavers and textile workers',
+  'Palace/government complex':  'Palace and government complex',
+  'Colosseum/arena':            'Colosseum and arena',
+  // row 535: a capital on the first word alone, as every other house has
+  'Elder Grove Council':        'Elder grove council',
+  'Druid Circle':               'Druid circle',
+  "Warden's Lodge":             "Warden's lodge",
 });
 
 /** Case-insensitive index, mirroring `identityForInstitution`'s tolerance. */

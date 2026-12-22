@@ -17,6 +17,7 @@
  * Pure; lazy-only (its readers are the Crisis tab, the print chapter, the journal).
  */
 
+import { crisisNamePrinted } from '../display/crisisNamePrinted.js';
 import { castReasonShown, crisisHookFor } from './crisisHooks.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { crisisContainer } from '../facts/crisisKind.js';
 import { CRISIS_ROLE_LABEL, STAKE_REASONS, effectiveCastOf } from './crisisCast.js';
@@ -265,7 +266,7 @@ export function composeCrisisPage(settlement) {
   const speak = (text) => /** @type {T} */ (typeof text === 'string' ? speakTierNoun(text, noun) : text);
   const sections = entries.map(({ entry, index }) => {
     const type = str(entry.type);
-    const label = str(entry.label) || type;
+    const label = crisisNamePrinted(str(entry.label) || type);
     const { cast, edited } = effectiveCastOf(/** @type {Parameters<typeof effectiveCastOf>[0]} */ (s), entry);
     const nature = entry.cast?.nature || null;
     /** @type {CrisisPageSection} */

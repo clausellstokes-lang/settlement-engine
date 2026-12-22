@@ -29,6 +29,7 @@
  * whole, trimmed and in lower case) prints the stored sentence. Every other good is named as before. The import adds no
  * module to a closure that holds this leaf: the PDF render worker and Foundry's export hold the tonight sheet already.
  */
+import { withStop } from './townText.js';
 import { criticalImportRow, slashInProse } from './criticalImportRow.js'; // RULING 122-B-2 (F7): the leaf, not the desk
 import { foodStoresWords } from '../summary/tonightSheet.js';
 import { isEdited } from '../userEdits.js'; // RULING 122-A-3: the edits ledger's one reader (guardLineAsPrinted's)
@@ -66,11 +67,12 @@ const STORED = new Set([SCARCITY_STORED_PAST, SCARCITY_STORED_LIVE]);
  */
 export function tensionDescriptionShown(settlement, tension) {
   const description = /** @type {{ description?: unknown } | null | undefined} */ (tension)?.description;
-  if (typeof description !== 'string' || !STORED.has(description)) return description;
+  if (typeof description !== 'string') return description;
   // RULING 122-A-3: A DM's OWN WORDS ARE NEVER RE-ANSWERED. The description is a field the DM can edit
   // (userEdits.js :: EDITABLE_FIELDS.currentTension); one the tension's ledger marks edited prints as the DM typed it.
   if (isEdited(/** @type {Parameters<typeof isEdited>[0]} */ (tension), 'description')) return description;
+  if (!STORED.has(description)) return withStop(description); // NEW WORDS 6, row 495: a sentence ends in its stop
   const imports = /** @type {{ resourceAnalysis?: { imports?: unknown } | null } | null | undefined} */ (settlement)?.resourceAnalysis?.imports;
   const good = criticalImportRow(/** @type {Parameters<typeof criticalImportRow>[0]} */ (imports))?.good;
-  return good && !storesHold(settlement, good) ? `A critical resource, ${slashInProse(good)}, ${description.slice(LEAD.length)}` : description;
+  return withStop(good && !storesHold(settlement, good) ? `A critical resource, ${slashInProse(good)}, ${description.slice(LEAD.length)}` : description);
 }

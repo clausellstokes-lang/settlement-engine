@@ -194,7 +194,6 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
     const realmClosed = doorClosed(DOOR.REALM);
     return (
       <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
-        {includeGroundTruth && <RumoursQuill />}
         {includeGroundTruth ? <TownRumors settlement={settlement} saveId={sid} /> : <LiftedRumors settlement={settlement} />}
         {!realmClosed &&<div data-testid="rumors-teaser" className="lk-rumors-teaser">
           {!realmClosed && <AvailableAtLaunchPill />}
@@ -208,7 +207,6 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
 
   return (
     <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
-      {includeGroundTruth && <RumoursQuill />}
       {includeGroundTruth
         ? <TownRumors settlement={settlement} saveId={sid} realmWords={view.mine.length + view.elsewhere.length} />
         : <LiftedRumors settlement={settlement} />}
@@ -263,11 +261,11 @@ function TownRumorCard({ words, eye = null }) {
 function TownRumors({ settlement, saveId = null, realmWords = 0 }) {
   const words = useMemo(() => townRumorWordsOf(settlement), [settlement]);
   const lift = useLiftEyes(saveId);
-  if (!words.length) return realmWords > 0 ? null : <NoRumours />;
+  if (!words.length) return <><RumoursQuill />{realmWords > 0 ? null : <NoRumours />}</>;
   return (
     <section data-testid="town-rumors" className="lk-rumors-block">
       <SectionHead id="rumors-town" headCase="today">
-        {`Rumours in ${settlement?.name || 'this settlement'}`}
+        {`Rumours in ${settlement?.name || 'this settlement'}`}<RumoursQuill onHead />
       </SectionHead>
       <div>
         {words.map(w => <TownRumorCard key={w.id} words={w} eye={lift.eyeOf(w.id)} />)}

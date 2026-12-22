@@ -44,7 +44,8 @@ describe('Foundations is drawn in the kit\'s devices on every face', () => {
       expect(page.querySelector('.lk-pill'), 'no "?" pill').toBeNull();
       expect(container.querySelector('[role="tooltip"], [aria-label="What this shows"]'), 'no tooltip, no button of a mark').toBeNull();
       expect(head.closest('.lk-sechead').children.length, 'nothing stands in the mark\'s place').toBe(1);
-      expect(page.querySelector('h3.lk-group')?.textContent).toBe('Settlement foundations');
+      // RE-AIMED (2026-12-22, NEW WORDS 6, row 506): OLD a small heading "Settlement foundations" over the rows; NEW none, the page's own heading says it.
+      expect(page.querySelector('h3.lk-group'), 'no second heading').toBeNull();
       const rows = [...page.querySelectorAll('[data-substrate-row]')];
       expect(rows.length).toBeGreaterThan(6);
       for (const r of rows) {

@@ -273,7 +273,7 @@ describe('DMCompassTab shape (chair ruling, RULINGS-T1 DM Compass)', () => {
       connectionsMap: [{ from: 'From fixture', nature: 'owes', to: 'To fixture' }],
     } }));
     const text = container.textContent || '';
-    for (const title of ['Guidance', 'Identity markers', 'Friction points', 'Connections map']) expect(text).toContain(title); // RE-AIMED (WORDS 2, group B)
+    for (const title of ['Guidance', 'What sets it apart', 'Grievances', 'Connections']) expect(text).toContain(title); // RE-AIMED (WORDS 2, group B)
     expectAbsentWithAnchor(text, 'DM Compass', 'Guidance', 'the section kept a second name for the tab');
     expectAbsentWithAnchor(text, 'Concrete details to drop into a scene', 'Marker fixture.', 'the Identity Markers caption is back');
     expectAbsentWithAnchor(text, 'Surface them in scenes', 'What fixture.', 'the Friction Points caption is back');

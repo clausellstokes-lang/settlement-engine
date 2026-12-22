@@ -6,6 +6,8 @@
  * the censuses that classify it read them. The kit draws no colour of its own, so the facts' accents are not carried:
  * the page reads the words alone.
  */
+import { statusCase } from '../../../domain/display/labelCase.js';
+import { foodWordPrinted } from '../../../domain/display/townText.js';
 import { EMPTY_VALUE } from '../../theme.js';
 import { DAILY_LIFE_EMPTY_SLOT_TEXT } from '../../../domain/dailyLife.js';
 
@@ -29,28 +31,23 @@ export const printable = (text) => {
 const titleWords = (token) => token.replace(/_/g,' ').split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
 
 /**
- * The Food fact's word: the food label's ONE home (tonightSheet.js :: foodBandOf) where the record has a band, else the
- * tab's own percent ladder (ROUND THREE item 2b).
- * @param {{ label: string } | null | undefined} foodBand @param {{ foodDeficit: number, hasSurplus: boolean }} ctx
+ * The Food security fact's word: the one the Overview prints (`foodWordShown`: the band's own mark, or the label an old record
+ * keeps), in the same case (NEW WORDS 6, rows 496 and 504).
+ * @param {{ label: string } | null | undefined} shown
  */
-export function foodLabelOf(foodBand, ctx) {
-  return foodBand ? foodBand.label :
-    ctx.foodDeficit > 35 ? 'Severe' :
-    ctx.foodDeficit > 20 ? 'Serious' :
-    ctx.foodDeficit > 10 ? 'Strained' :
-    ctx.foodDeficit > 0  ? 'Tightening' :
-    ctx.hasSurplus ? 'Surplus' : 'Adequate';
+export function foodLabelOf(shown) {
+  return shown ? String(statusCase(foodWordPrinted(shown.label))) : '';
 }
 
 /**
- * THE FOUR FACTS THAT FRAME DAILY LIFE (chair ruling D1, 2026-10-30), in the order the tab printed them: Food always;
+ * THE FOUR FACTS THAT FRAME DAILY LIFE (chair ruling D1, 2026-10-30), in the order the tab printed them: Food security always;
  * Access where the context has a trade route; Culture where it has one that is not "random"; Active stress where any
  * stress stands. An empty value prints the empty marker, as the tile did.
  * @param {any} ctx the settlement's context with `hasSurplus` @param {string} foodLabel
  * @returns {Array<{ label: string, value: string }>}
  */
 export function anchorFactsOf(ctx, foodLabel) {
-  const rows = [{ label: 'Food', value: foodLabel }];
+  const rows = [{ label: 'Food security', value: foodLabel }];
   if (ctx.tradeRoute) rows.push({ label: 'Access', value: titleWords(ctx.tradeRoute) });
   if (ctx.culture && ctx.culture !== 'random') rows.push({ label: 'Culture', value: titleWords(ctx.culture) });
   if (ctx.stressTypes.length > 0) rows.push({ label: 'Active stress', value: ctx.stressTypes.map(t => STRESS_LABELS[t] || t).join(', ') });

@@ -9,6 +9,7 @@ import { hostDraftActions } from '../generate/draftActionsLead.js';
 import { useStore } from '../../store/index.js';
 import { isSaveActive } from '../../lib/saveAccess.js';
 import { navigate } from '../../hooks/useRoute.js';
+import useIsMobile from '../../hooks/useIsMobile.js';
 import { SHARE_ON_ARRIVAL } from '../settlementDetail/shareOnArrival.js';
 import './draftActions.css';
 
@@ -114,6 +115,7 @@ export default function DraftActions({ draft, reveal }) {
     const row = Array.isArray(s.savedSettlements) ? s.savedSettlements.find((e) => String(e?.id) === String(s.activeSaveId)) : null;
     return !row || isSaveActive(row) ? String(s.activeSaveId) : null;
   });
+  const phone = useIsMobile(601);
   const { settlement, canSave, isMobile, saveId = null, onSignIn, onNavigate } = draft;
   return (
     <ul className="lk-dr__verbs lk-dr__verbs--draft" ref={listRef}>
@@ -131,9 +133,12 @@ export default function DraftActions({ draft, reveal }) {
           <BuyThisDossier settlement={settlement} saveId={saveId} onSignIn={onSignIn} onNavigate={onNavigate} size="lg" as={BoxVerb} besideTheSave />
         </li>
       )}
-      <li className="lk-dr__act lk-dr__act--draft" data-draft-action="export">
-        <ExportDraftButton as={BoxVerb} />
-      </li>
+      {/* AT A PHONE'S WIDTH NO "Export dossier", as the saved page has it (the owner's order of 2026-12-21; organic/DossierRail.jsx) */}
+      {!phone && (
+        <li className="lk-dr__act lk-dr__act--draft" data-draft-action="export">
+          <ExportDraftButton as={BoxVerb} />
+        </li>
+      )}
     </ul>
   );
 }

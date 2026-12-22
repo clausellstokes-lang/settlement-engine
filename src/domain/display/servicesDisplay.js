@@ -31,8 +31,8 @@ export const EXPECTED_SERVICES_BY_TIER = Object.freeze({
  */
 export const SERVICE_LABELS = Object.freeze({
   lodging: 'Lodging', food: 'Food & Drink', equipment: 'Goods & Crafts',
-  magic: 'Magical Services', information: 'Information', healing: 'Healing',
-  transport: 'Transportation', legal: 'Legal & Financial',
+  magic: 'Magical Services', information: 'Information', healing: 'Healing & faith',
+  transport: 'Transport', legal: 'Civic & financial',
   entertainment: 'Entertainment', employment: 'Employment', criminal: 'Criminal Services',
 });
 

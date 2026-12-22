@@ -2,7 +2,7 @@
  * domain/editKit/kinds/overview.js: THE OVERVIEW TAB'S KINDS OF PART (EDIT TABS 1, unit (4); the kit's recipe, step (d)).
  *
  * Two single parts, each a fixed name with no position in it, found on the town's own record (`home` is the record itself):
- *   - THE SETTLEMENT (`part:overview.arrival`): the arrival scene, the town's stored sentence printed under "The settlement";
+ *   - THE SETTLEMENT (`part:overview.arrival`): the arrival scene, the town's stored sentence printed under "Arrival scene";
  *   - SETTLEMENT ORIGIN (`part:overview.origin`): why the town is here, the stored lines printed under "Settlement Origin" (a list
  *     of lines, each a field by its place inside the part; an origin kept as one sentence is the one field).
  * Each is printed in one place on a page the maker stands on (rule (m)): the Overview (the PDF is an export; the old Summary tab is

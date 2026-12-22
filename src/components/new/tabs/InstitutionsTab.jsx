@@ -129,8 +129,8 @@ function RollBacksEditor({ label, powers, selected, authored, onDone, onRevert, 
   );
 }
 
-/** One house (InstitutionsTab :: InstitutionCard) as an entry. */
-export function House({ entry, ctx, kind, runAddress }) {
+/** One house (InstitutionsTab :: InstitutionCard) as an entry. `bare`: a search result, which prints no kind and keeps no column for one (row 475). */
+export function House({ entry, ctx, kind, runAddress, bare = false }) {
   const { inst, label, services, backs = [], authored = false, face = null, connections = [], fabric = false } = entry;
   const { settlement, sets, marks, audience, canAuthor, powers, roster } = ctx;
   const card = houseCardOf(entry, { settlement, sets, crisisMark: marks.markOf(inst), audience, institutionDescription });
@@ -147,7 +147,7 @@ export function House({ entry, ctx, kind, runAddress }) {
   const houseMarks = houseAddress ? <PartMarks address={houseAddress} label={label} eye /> : null;
   const index = fabric ? -1 : roster.indexOf(inst);
   const mayEditBacks = !fabric && canAuthor && editing && backsQuill && index >= 0 && powers.length > 0; // TOWN SECOND 4, STEP 6: armed by today's Edit mode
-  const title = card.isCustom ? 'Your custom content' : card.badge.title;
+  const title = card.isCustom ? 'Custom content' : card.badge.title;
   // THE CONTACT ROW (E-5 point 6): its label as the live card prints it today, "Connection:" in the row's own words, not
   // a capitals label; it keeps its one colon, as the owner ruled (E-124 point 4 (b) names "Connection", his own word of
   // 2026-11-09, among the labels that end in one colon); so it closes the entry's body.
@@ -165,7 +165,7 @@ export function House({ entry, ctx, kind, runAddress }) {
       <span className="lk-houses-links" data-testid="institution-backs">
         {backs.map((back, i) => <React.Fragment key={back.faction}>{i > 0 && ' '}<span className="lk-houses-name"><EntityLink id={factionIdFromName(back.faction) || back.faction} type="faction" fallback={powerSentenceName(back.faction)} verbatim={powerSentenceName(back.faction) !== back.faction} style={LOOK_LINK_STYLE} /></span></React.Fragment>)}
         {backs.length === 0 && <em>nobody</em>}
-        {authored && <span className="lk-houses-mark" title="Named by you">✎ YOU</span>}
+        {authored && <span className="lk-houses-mark">Chosen by you</span>}
         {mayEditBacks && !editingBacks && <BacksQuill label={label} house={inst} />}
       </span>
     ) });
@@ -187,7 +187,7 @@ export function House({ entry, ctx, kind, runAddress }) {
         name={<>{editing && houseMarks}<span title={title}>{label}</span>{card.isCustom
           ? <span className="lk-houses-mark">✦</span>
           : (card.badge.label && <span className="lk-houses-mark" title={card.badge.title}>{card.badge.label}</span>)}{!editing && houseMarks}</>}
-        kind={runAddress ? <span id={runAddress}>{printedGroupingOf(kind)}</span> : printedGroupingOf(kind)}
+        kind={bare ? undefined : runAddress ? <span id={runAddress}>{printedGroupingOf(kind)}</span> : printedGroupingOf(kind)}
         todayStripe={card.isCustom ? GOLD_DEEP : card.badge.color}
         word={card.status ? card.status.label : null} lines={lines}>
         {card.description && <p data-testid="institution-desc"><RollMentions text={card.description} selfId={selfId} /></p>}
@@ -325,7 +325,7 @@ export function InstitutionCard({ inst, category, label, services, sets, backs =
       ...(isCustom ? { ...GOLD_TINT, borderWidth: 1, borderStyle: 'solid' } : { border: `1px solid ${badge.color}30`, borderLeft: `3px solid ${badge.color}` }),
     }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-        <span title={isCustom ? 'Your custom content' : badge.title} style={{ ...literaryTitle(FS.sm), color: swatch.inkMag }}>
+        <span title={isCustom ? 'Custom content' : badge.title} style={{ ...literaryTitle(FS.sm), color: swatch.inkMag }}>
           {label}
         </span>
         {isCustom

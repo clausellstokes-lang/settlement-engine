@@ -23,7 +23,7 @@ import { statusCase, tokenCase } from '../../domain/display/labelCase.js';
 import { safetyQualifierLed } from '../../domain/display/safetyShown.js'; // PAGE-1 SAFETY: the owner's line, led by its word
 import { cap, smart, label } from '../lib/format.js';
 import { StateProse } from '../primitives/StateProse.jsx';
-import { scoreBand } from '../../domain/display/defenseScoreBands.js';
+import { scoreWordPrinted } from '../../domain/display/townText.js'; import { scoreBand } from '../../domain/display/defenseScoreBands.js';
 import { foodEnduranceLine } from '../../domain/display/defenseDisplay.js';
 import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a force's house through the door
 // ⛔ A SECOND `statusCase` import (from `components/new/labelLadder.js`) sat on THIS line: a duplicate of line 23, and `src/pdf` may not reach into `src/components`. Removed; the line is kept so the prose-numerics ratchet's frozen path:line identities below do not shift.
@@ -144,7 +144,7 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
                 at the render rung (OverviewTab, DefenseTab) and leaves the constant alone;
                 so does this. */}
             <Text style={{ ...type.pill, fontSize: pt['7.5'], color: row.statusColor }}>
-              {statusCase(row.status)}
+              {scoreWordPrinted(row.status)}
             </Text>
           </View>
           <Text style={{ ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 }}>
@@ -354,7 +354,7 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
                   through the same two functions, so the surfaces cannot drift by a word. */}
               {sc.score != null && (
                 <Text style={{ ...type.caption, fontSize: pt['8'], color: sc.color, fontWeight: 700, marginLeft: 6 }}>
-                  {statusCase(scoreBand(Math.min(100, Math.max(0, sc.score))))}
+                  {scoreWordPrinted(scoreBand(Math.min(100, Math.max(0, sc.score))))}
                 </Text>
               )}
             </View>

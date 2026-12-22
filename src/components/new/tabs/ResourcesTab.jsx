@@ -183,7 +183,7 @@ function LedgerLines({ mount, rungs, settlementName, tier }) {
 /** ResourcesTab :: DrawsOn, as an entry's line (its `deps` only). */
 function drawsOnOf(deps) {
   const list = Array.isArray(deps) ? deps.filter((d) => typeof d === 'string' && d) : [];
-  return list.length ? [{ label: 'Draws on', value: list.join(', ') }] : [];
+  return list.length ? [{ label: 'Draws on', value: list.map((d) => d.replace(/(\w)\/(\w)/g, '$1 and $2')).join(', ') }] : [];
 }
 
 /** The flow of goods as the live card sets it: the resource, then each good after an arrow. */

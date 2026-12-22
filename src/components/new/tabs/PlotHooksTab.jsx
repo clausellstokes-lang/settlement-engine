@@ -65,7 +65,7 @@ export function PlotHookCard({ hook }) {
   return (
     <div className="lk-plothooks-card" data-testid="plot-hook-card">
       {/* `nameOrTokenCase`: this field is `npc.name` for an NPC hook and
-          `parties.join(' vs ')` for a faction one; it cases a raw token ("npc"
+          `parties.join(' against ')` for a faction one; it cases a raw token ("npc"
           reads "NPC") and leaves a generated name exactly as spelled. The name wraps,
           never clamped (ODQ §934.23: a floor inside a clamp shows less). */}
       <Entry name={<HookMentions text={nameOrTokenCase(hook.source)} structural />} todayStripe={cat.color}>
@@ -155,7 +155,7 @@ export default function PlotHooksTab({ settlement, publicDossier = false }) {
   if (!groups.length) {
     return (
       <Surface as="article" className="lk-page lk-plothooks-page">
-        <p className="lk-plothooks-none lk-i">No plot hooks yet.</p>
+        <p className="lk-plothooks-none lk-i">No plot hooks recorded.</p>
       </Surface>
     );
   }

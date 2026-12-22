@@ -331,7 +331,7 @@ function Verbs({ acts, place, asks = true }) {
  * draft's page, what Create hands its draft's controls (`draft`); on the maker's own saved town, the page's adding action
  * (`adding`, TOWN SECOND 2, R1), drawn last.
  */
-export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, editVerbs = null, draft = null, visit = null, adding = null }) {
+export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, onPages = null, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, editVerbs = null, draft = null, visit = null, adding = null }) {
   // THE FOUR READS, by the live panel's own expressions (NextActionRail.jsx).
   const phase      = useStore(s => s.phase);
   const eventCount = useStore(s => s.eventLog?.length ?? 0);
@@ -528,7 +528,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   return (
     <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} ref={frameEl}>
       <HandRailActs.Provider value={setHanded}>
-      <SectionList name={name} names={names} rail={rail} more={more} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier place={draft ? 'draft' : save ? 'saved' : 'visit'}>{children}</SectionList>
+      <SectionList name={name} names={names} rail={rail} more={more} onPages={onPages} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier place={draft ? 'draft' : save ? 'saved' : 'visit'}>{children}</SectionList>
       </HandRailActs.Provider>
     </div>
   );

@@ -209,7 +209,7 @@ const DEFENSE_READINESS_LEVELS = Object.freeze([
   { name: 'Strong',   reading: 'Readiness at or above 65. This pressure is well covered.' },
   { name: 'Adequate', reading: 'At or above 40. Covered, but with little margin.' },
   { name: 'Weak',     reading: 'At or above 20. Thinly covered; a real threat would strain it.' },
-  { name: 'Critical', reading: 'Below 20. Effectively uncovered against this pressure.' },
+  { name: 'Very weak', reading: 'Below 20. Effectively uncovered against this pressure.' },
 ]);
 
 /**

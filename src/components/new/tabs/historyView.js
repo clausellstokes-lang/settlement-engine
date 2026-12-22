@@ -5,6 +5,7 @@
  * proving/servicesView.js). The colours stay beside their words as the tab held them; the kit draws no colour of its own,
  * so the page reads the words alone.
  */
+import { TENSION_NAMES, EVENT_KIND_NAMES } from '../../../domain/dossier/tensionNames.js';
 import { SEV_COLORS, EVENT_COLORS } from '../tabConstants';
 import { tokenCase } from '../labelLadder.js';
 import { eventHasOpenThread, timelineEntryHasOpenThread } from '../../../domain/display/historyOpenThreads.js';
@@ -20,22 +21,22 @@ import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weav
 export const ALL_EC = {
   ...EVENT_COLORS,
   demographic: {color:'#1a5a28',bg:'#f0faf2',border:'#a8d8b0',label:'Demographic'},
-  exile_return: {color:'#7a4010',bg:'#faf4ec',border:'#d8c090',label:'Occupation Legacy'},
-  occupation_infiltration: {color:'#3a1a6a',bg:'#f4f0fd',border:'#c0b0e0',label:'Infiltration Fear'},
+  exile_return: {color:'#7a4010',bg:'#faf4ec',border:'#d8c090',label:EVENT_KIND_NAMES.exile_return},
+  occupation_infiltration: {color:'#3a1a6a',bg:'#f4f0fd',border:'#c0b0e0',label:EVENT_KIND_NAMES.occupation_infiltration},
 };
 
 // Tension type colors + labels
 export const TENSION_META = {
-  crime_wave:          {color:'#8b1a1a',label:'Crime Wave'},
-  economic_disparity:  {color:'#7a5010',label:'Economic Disparity'},
-  guild_conflict:      {color:'#8a4010',label:'Guild Conflict'},
-  infiltration_fear:   {color:'#3a1a6a',label:'Infiltration Fear'},
-  leadership_vacuum:   {color:'#5a5a1a',label:'Leadership Vacuum'},
-  magical_controversy: {color:'#5a2a8a',label:'Magical Controversy'},
-  occupation_legacy:   {color:'#1a2a5a',label:'Occupation Legacy'},
-  outside_debt:        {color:'#6b4010',label:'External Debt'},
-  resource_scarcity:   {color:'#7a4010',label:'Resource Scarcity'},
-  succession_crisis:   {color:'#8b1a1a',label:'Succession Crisis'},
+  crime_wave:          {color:'#8b1a1a',label:TENSION_NAMES.crime_wave},
+  economic_disparity:  {color:'#7a5010',label:TENSION_NAMES.economic_disparity},
+  guild_conflict:      {color:'#8a4010',label:TENSION_NAMES.guild_conflict},
+  infiltration_fear:   {color:'#3a1a6a',label:TENSION_NAMES.infiltration_fear},
+  leadership_vacuum:   {color:'#5a5a1a',label:TENSION_NAMES.leadership_vacuum},
+  magical_controversy: {color:'#5a2a8a',label:TENSION_NAMES.magical_controversy},
+  occupation_legacy:   {color:'#1a2a5a',label:TENSION_NAMES.occupation_legacy},
+  outside_debt:        {color:'#6b4010',label:TENSION_NAMES.outside_debt},
+  resource_scarcity:   {color:'#7a4010',label:TENSION_NAMES.resource_scarcity},
+  succession_crisis:   {color:'#8b1a1a',label:TENSION_NAMES.succession_crisis},
 };
 
 // Sort 6 (N-105 point 5): a span of years in words, "13 years ago", "1 year ago".
@@ -61,7 +62,7 @@ export const eventTitle = (evt) => {
  * word prints: nothing is chosen for the reader, neither the worst nor the least. One severity prints its word.
  */
 export function tensionOf(t, settlement) {
-  const tm = TENSION_META[t.type] || {color:'#b8860b',label:tokenCase(t.type)||'Tension'};
+  const tm = TENSION_META[t.type] || {color:'#b8860b',label:TENSION_NAMES[t.type]||tokenCase(t.type)||'Tension'};
   const sevArr = Array.isArray(t.severity)?t.severity:[t.severity].filter(Boolean);
   const sevWords = [...new Set(sevArr.filter(Boolean))];
   const sevOne = sevWords.length===1&&SEV_COLORS[sevWords[0]] ? sevWords[0] : null;

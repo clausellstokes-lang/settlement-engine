@@ -287,13 +287,13 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
       publicDossier: false, playerView: false, worldState: null,
     }));
     const text = container.textContent || '';
-    expectAbsentWithAnchor(text, 'The ground and the company it keeps', 'The settlement', 'the old site title is back');
+    expectAbsentWithAnchor(text, 'The ground and the company it keeps', 'Arrival scene', 'the old site title is back');
     // The arrival scene prints ONCE, verbatim, and before the site lines.
     expect(text.split(ARRIVAL).length - 1, 'the arrival scene prints once').toBe(1);
     const desk = generalDeskLines(town, { publicDossier: false, stresses: [] }).overview;
     const firstSite = onPage(siteClause(MARKET), desk.siteLines, town);
     expect(text.indexOf(ARRIVAL)).toBeLessThan(text.indexOf(firstSite));
-    expect(text.indexOf('The settlement')).toBeLessThan(text.indexOf(ARRIVAL));
+    expect(text.indexOf('Arrival scene')).toBeLessThan(text.indexOf(ARRIVAL));
     // Each site line is its first clause only: the aphorism after `;` or a joined clause is cut.
     expect(desk.siteLines.length, 'the site lines drew').toBe(2);
     for (const line of desk.siteLines) expect(siteClause(line), 'a site line keeps a second clause').toBe(line);
@@ -317,7 +317,7 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
       publicDossier: false, playerView: false, worldState: null,
     }));
     const place = getByTestId('overview-place');
-    expect(place.textContent, 'The place is its title and the arrival scene alone').toBe(`The settlement${ARRIVAL}`);
+    expect(place.textContent, 'The place is its title and the arrival scene alone').toBe(`Arrival scene${ARRIVAL}`);
     const desk = generalDeskLines(town, { publicDossier: false, stresses: [] }).overview;
     const firstSite = onPage(siteClause(MARKET), desk.siteLines, town);
     const block = getByTestId('overview-site-lines');
@@ -372,7 +372,7 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
     // STYLE-2 FIRST-IMPRESSIONS (A·O2, 2026-11-09): the fixture's seed picks the official frame, and
     // its roster holds no guild, so the line says what the record holds
     expect(line).toBe('Germanic-inspired: built in timber and stone, and run by its estates.');
-    expect(governs).toBe('Governed by:The Burgher Council · Stable');
+    expect(governs).toBe('Governed by: The Burgher Council · Stable');
     expect(governsRow.previousElementSibling, 'the governing row stands under the culture\'s row')
       .toBe(container.querySelector('[data-testid="overview-identity-line"]'));
     expect([governsRow.tagName, governsRow.className]).toEqual(['P', 'lk-head__line']); // the head's own line, no new size or colour
@@ -898,7 +898,7 @@ describe('THE PLOT HOOKS PAGE IS THE CARDS, GROUPED BY SOURCE PAGE (chair ruling
 
   test('F16 (R1): the empty state says what is absent and does not coach where hooks come from', () => {
     const { container } = render(e(PlotHooksTab, { settlement: { id: 'bare', name: 'Bare', history: {} }, publicDossier: false }));
-    expectAbsentWithAnchor(container.textContent || '', 'They are drawn from', 'No plot hooks yet.', 'the coaching sentence is back');
+    expectAbsentWithAnchor(container.textContent || '', 'They are drawn from', 'No plot hooks recorded.', 'the coaching sentence is back');
   });
 
   test('the ROUTER threads publicDossier to the plot-hooks tab', () => {

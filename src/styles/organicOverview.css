@@ -20,9 +20,8 @@
 /* The kind and the road's word are set as the live strip set them: each word opens on a capital. */
 .lk-overview-page .lk-overview-caps { text-transform: capitalize; }
 
-/* A scene opening on a one-letter word ("A merchant...") keeps a word-space after the raised initial (the live
-   page's --lone modifier, organic.css). The words are not touched. */
-.lk-overview-page .lk-dropcap.lk-overview-lone::first-letter { margin-right: 0.3em; }
+/* A scene opening on a one-letter word ("A merchant...") keeps one word-space after the raised initial: the initial's own
+   padding is that room, so nothing is added to it (row 501). */
 
 /* The active crisis: the one rubric rule above it, its line (the clerk's word, the crises' names, the verb). */
 .lk-overview-page .lk-overview-crisis { padding-top: 0; }

@@ -50,7 +50,7 @@ beforeAll(async () => {
 
 const RELIES = ['relied upon', 'integral'];
 const STRONG = ['adequate', 'strong'];
-const PLAIN = /** @type {Record<string, string>} */ ({ critical: 'very weak', weak: 'weak', adequate: 'fair', strong: 'strong' });
+const PLAIN = /** @type {Record<string, string>} */ ({ 'very weak': 'very weak', weak: 'weak', adequate: 'adequate', strong: 'strong' });
 
 /** @param {any} t */
 function overviewRead(t) {
@@ -92,8 +92,8 @@ describe('PAGE-1 MAGIC: where reliance and capability sit apart, the Overview sa
       if (!opposite) { if (o.line) failures.push(`${seed}: a line where the two agree: ${o.line}`); continue; }
       if (!o.line) { failures.push(`${seed}: ${o.reliance} beside ${o.capability}, and no line`); continue; }
       const want = relies
-        ? `The ${t.tier} leans on magic for ${magicTabRead(t).relyFor}, but its arcane strength is ${PLAIN[o.capability]}.`
-        : `Nothing in the ${t.tier} depends on magic, though its arcane strength is ${PLAIN[o.capability]}.`;
+        ? `The ${t.tier} leans on magic for ${magicTabRead(t).relyFor}, but its magical capability is ${PLAIN[o.capability]}.`
+        : `Nothing in the ${t.tier} depends on magic, though its magical capability is ${PLAIN[o.capability]}.`;
       if (o.line !== want) failures.push(`${seed}: "${o.line}" ≠ "${want}"`);
     }
     expect(failures).toEqual([]);

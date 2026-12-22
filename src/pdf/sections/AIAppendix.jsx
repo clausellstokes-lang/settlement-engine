@@ -113,7 +113,7 @@ export function AIAppendix({ settlement, narrativeMode, vm }) {
         {/* ── IDENTITY MARKERS ────────────────────────────────────── */}
         {hasIdentity && (
           <View style={{ marginBottom: space.lg }}>
-            <Heading level={3} color={palette.ai}>Identity markers</Heading>
+            <Heading level={3} color={palette.ai}>What sets it apart</Heading>
             <Text style={{ ...type.caption, color: palette.muted, marginBottom: 6 }}>
               Concrete sensory or physical details for first-impression descriptions.
             </Text>
@@ -146,7 +146,7 @@ export function AIAppendix({ settlement, narrativeMode, vm }) {
         {/* ── FRICTION POINTS ─────────────────────────────────────── */}
         {hasFriction && (
           <View style={{ marginBottom: space.lg }}>
-            <Heading level={3} color={palette.ai}>Friction points</Heading>
+            <Heading level={3} color={palette.ai}>Grievances</Heading>
             <Text style={{ ...type.caption, color: palette.muted, marginBottom: 6 }}>
               Small-scale interpersonal grievances with named parties. Perfect for
               opening or closing scenes.
@@ -191,7 +191,7 @@ export function AIAppendix({ settlement, narrativeMode, vm }) {
         {/* ── CONNECTIONS MAP ─────────────────────────────────────── */}
         {hasConnections && (
           <View>
-            <Heading level={3} color={palette.ai}>Connections map</Heading>
+            <Heading level={3} color={palette.ai}>Connections</Heading>
             <Text style={{ ...type.caption, color: palette.muted, marginBottom: 6 }}>
               Who knows whom, who owes whom, who answers to whom.
             </Text>
@@ -218,7 +218,7 @@ export function AIAppendix({ settlement, narrativeMode, vm }) {
                 </Text>
                 {(c.via || c.note) && (
                   <Text style={{ ...type.caption, color: palette.muted, flex: 1, marginLeft: 8 }}>
-                    {c.via ? `via ${c.via}` : c.note}
+                    {c.via ? `through ${c.via}` : c.note}
                   </Text>
                 )}
               </View>

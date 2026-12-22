@@ -48,10 +48,10 @@ export default function DossierNarrativeBanner({
                 <span style={{ fontSize: FS.md, flexShrink: 0, marginTop: 2, color: swatch['#5A6E82'] }}>{'\u2726'}</span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   {/* One label vocabulary across every narrative-layer shell (the
-                      action strip, this banner, the per-tab note): "Narrative
-                      Layer" in one violet treatment. */}
+                      action strip, this banner, the per-tab note): "Narrated",
+                      the bar's own word, in one violet treatment. */}
                   <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, color: swatch['#5A6E82'], textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}>
-                    Narrative Layer
+                    Narrated
                   </div>
                   {/* THE KIT'S QUOTATION (organicDevices.css `.lk-quote`: indented italic, no rule at its left) */}
                   <blockquote className="lk-quote">

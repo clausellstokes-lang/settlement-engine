@@ -92,12 +92,12 @@ function BillLines({ mount, rungs, settlementName, tier }) {
  * crisis stops it), whether it is criminal, the chain sets, the record (for the provider's link), its impact plan and the
  * audience. `kind` is the result's category word on the search's list (the live tab's span under the row), else none.
  */
-export function Service({ svc, isCriminal, sets, settlement, impactShown, audience, kind }) {
+export function Service({ svc, sets, settlement, impactShown, audience, kind }) {
   const entity = serviceEntityOf(svc);
   const { ref: focusRef } = useEntityFocus(entityIdFor('service', entity));
   const { displayName, desc, provider, isCustom, status, need } = rowOf(svc, sets, impactShown, settlement);
   return (
-    <div ref={focusRef} className={isCriminal ? 'lk-services-at lk-services-at--criminal' : 'lk-services-at'} data-testid="service-row">
+    <div ref={focusRef} className="lk-services-at" data-testid="service-row">
       <Entry id={entityAnchor('service', entity)} className="lk-services-entry"
         name={<>{displayName}{isCustom && <span className="lk-services-mark">✦</span>}</>}
         word={status} {...(kind !== undefined ? { kind } : {})}>
@@ -174,7 +174,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
   const rowAudience = publicDossier ? 'reader' : 'owner';
   const deskProse = economyDeskRead(settlement, { publicDossier, playerView, publicSite: 'economy:services', tier: settlement?.tier, impairedInstitution: b.impairedInstitution });
   const plan = impactPlanOf(services, b.catOrder, (cat) => !closed.has(cat), sets, b.cmp);
-  const missingWords = b.missing.map((k) => Ts[k]?.label).filter(Boolean).join(', ');
+  const missingWords = b.missing.map((k) => (Ts[k]?.label ? tokenCase(Ts[k].label) : null)).filter(Boolean).join(', ');
 
   return (
     <Surface as="article" className="lk-page lk-services-page">
@@ -183,25 +183,24 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
       <div ref={root}>
         <NarrativeNote note={narrativeNote} />
         <div className="lk-services-head">
-          {b.hasCustom && <span className="lk-services-hint">Custom content</span>}
+          {b.hasCustom && <span className="lk-services-hint">✦ Custom content</span>}
         </div>
         {b.ordinaryLine && <p className="lk-services-line lk-i" data-testid="services-ordinary-times">{b.ordinaryLine}</p>}
         <>
-          {b.missing.length > 0 && <p className="lk-services-line"><strong>Not available for a {b.tier}:</strong> {missingWords}.</p>}
+          {b.missing.length > 0 && <p className="lk-services-line"><strong>Usual in a {b.tier}, missing here:</strong> {missingWords}.</p>}
           <BillLines mount={CATALOG_MOUNT} settlementName={settlement?.name} tier={settlement?.tier} rungs={[deskProse.catalogStanding]} />
           {b.catOrder.map((cat) => {
             const list = services[cat];
             if (!list?.length) return null;
             const meta = Ts[cat] || { label: cat };
             const cs = b.catStats[cat];
-            const isCriminal = cat === 'criminal';
             const head = <>{tokenCase(meta.label)} ({cs.total}){cs.imp > 0 ? <> <ClerksWord>{cs.imp} disrupted</ClerksWord></> : cs.deg > 0 ? <> <ClerksWord>{cs.deg} reduced</ClerksWord></> : null}</>;
             return (
-              <div key={cat} data-cat={cat} className={isCriminal ? 'lk-services-cat lk-services-cat--criminal' : 'lk-services-cat'}>
+              <div key={cat} data-cat={cat} className="lk-services-cat">
                 <SectionFold head={head} id={`svc-cat-${cat}`}>
                   {[...list].sort(b.cmp).map((svc, i) => (
                     <React.Fragment key={i}>
-                      <Service svc={b.shown(svc)} isCriminal={isCriminal} sets={sets} settlement={settlement} impactShown={plan.get(svc)?.impactShown || false} audience={rowAudience} />
+                      <Service svc={b.shown(svc)} sets={sets} settlement={settlement} impactShown={plan.get(svc)?.impactShown || false} audience={rowAudience} />
                       {deskProse.impairedService && b.impairedRow && b.impairedRow.cat === cat && b.impairedRow.svc === svc && (
                         <div data-testid="services-impaired-house-line">
                           <BillLines mount={CATALOG_MOUNT} settlementName={settlement?.name} tier={settlement?.tier} rungs={[deskProse.impairedService]} />

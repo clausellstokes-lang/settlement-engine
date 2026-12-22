@@ -33,12 +33,12 @@ export function institutionBadge(inst) {
   // A DM realm order (SHIFT_TIER) reaches the roster through the world-pulse apply path,
   // but the hand on it is still the player's.
   if (created.origin === 'dm-event' || created.origin === 'dm-realm-order') {
-    return { label:'YOU', color:PROVENANCE_TONE.you, title:'Added by you' };
+    return { label:'Added by you', color:PROVENANCE_TONE.you, title:undefined };
   }
   if (created.origin === 'world-pulse') {
     return {
-      label:'WORLD', color:PROVENANCE_TONE.world,
-      title: created.reason ? `Grown by the living world. ${created.reason}` : 'Grown by the living world',
+      label:'Grown by the living world', color:PROVENANCE_TONE.world,
+      title: created.reason || undefined,
     };
   }
   // ROUND THREE, ruling (b) (the chair, 2026-11-13; ROUND-3-CUT §7 (b)): "REQ" was the generator's
@@ -52,10 +52,11 @@ export function institutionBadge(inst) {
   // A row the generator forced makes no claim of who added it, like an unstamped generated row.
   if (created.sourceTag === 'forced') {
     return inst?.forcedByToggle === true
-      ? { label:'YOU', color:PROVENANCE_TONE.you, title:'Added by you' }
+      ? { label:'Added by you', color:PROVENANCE_TONE.you, title:undefined }
       : { label:null, color:PROVENANCE_TONE.none, title:undefined };
   }
-  if (created.sourceTag === 'auto-resolved') return { label:'→', color:PROVENANCE_TONE.auto, title:'Auto-resolved dependency' };
+  // Row 531: a house another one brought with it wears no mark.
+  if (created.sourceTag === 'auto-resolved') return { label:null, color:PROVENANCE_TONE.auto, title:undefined };
   // Unstamped legacy rows stay unbadged rather than being guessed at. Custom rows are
   // skinned gold by the caller's own ✦ branch.
   return { label:null, color:PROVENANCE_TONE.none, title:undefined };

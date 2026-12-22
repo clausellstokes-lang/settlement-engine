@@ -142,7 +142,7 @@ export function OperationsHub({ search = '' }) {
 // when shown); the pressures all or none, by the text of their block (its card and every pressure), as the panel's
 // in-place filter kept or hid that block whole.
 const causalTitle = (n) => `The ${n} measures`;
-const causalBody = (n, bands) => `Beneath every settlement sit ${n} measures, each with a score, a band (${bands.join(' / ')}), and the named causes that move it. Every other system reads them. As time advances they shift together.`;
+const causalBody = (n, bands) => `Beneath every settlement sit ${n} measures, each with a score, a band (${bands.map((b) => (b === 'surplus' ? 'strong' : b)).join(' / ')}), and the named causes that move it. Every other system reads them. As time advances they shift together.`;
 const pressTitle = (n) => `The ${n} pressures`;
 const pressBody = (n) => `Above the measures sit ${n} pressures, each scored from 0 to 1 with its own reasons: the strains that push a settlement to act.`;
 const SYSTEMS_HEAD = 'The endgame systems';

@@ -44,7 +44,7 @@ import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js'; // SPEL
 import { resourceDisplayName } from '../domain/display/resourceDisplayName.js'; // TAIL-EXPORTS-JOURNAL batch 2 (E1): the tab's resource name
 import { foodwaysLineOf } from '../domain/foodways.js';
 import { tradePillWord } from '../domain/display/tradePillWord.js'; // SURFACES-3 item 2 (r3): the tab's pill word
-import { foodWordShown } from '../domain/display/foodWordShown.js';
+import { crisisNamePrinted } from '../domain/display/crisisNamePrinted.js'; import { serviceLabel } from '../domain/display/servicesDisplay.js'; import { tokenCase } from '../domain/display/labelCase.js'; import { foodWordPrinted } from '../domain/display/townText.js'; import { foodWordShown } from '../domain/display/foodWordShown.js';
 // TAIL-EXPORTS-JOURNAL-2 batch 3 (the chair's rulings E3, E12): a row that lives on what a siege, an outbreak or a famine
 // stops is marked by the tabs' one leaf, and the page says once that its rows are of ordinary times.
 import { stoppingCrisesOf, rowStoppedBy, crisisMarkText, markedDescription, ordinaryTimesLine, isVentureMark } from '../domain/display/crisisStoppedRow.js';
@@ -121,10 +121,10 @@ function overviewPage(vm, { historyPrinted = true } = {}) {
     kv('Prosperity', o.prosperity),
     inCrisisRow(o.prosperityInCrisis),
     kv('Safety', o.safety),
-    kv('Viability', o.viabilityVerdict ? humanize(o.viabilityVerdict) : null),
+    kv('Outlook', o.viabilityVerdict ? humanize(o.viabilityVerdict) : null),
     o.stress.length ? md('', '## Active crises', o.stress.map(x =>
-      `- **${esc(x.label || 'Crisis')}**: ${esc(x.summary || '')}${x.hook ? ` *Hook: ${esc(x.hook)}*` : ''}`)) : null,
-    o.arrivalScene ? md('', '## Arrival', `> ${esc(o.arrivalScene)}`) : null,
+      `- **${esc(crisisNamePrinted(x.label) || 'Crisis')}**: ${esc(x.summary || '')}${x.hook ? ` *Hook: ${esc(x.hook)}*` : ''}`)) : null,
+    o.arrivalScene ? md('', '## Arrival scene', `> ${esc(o.arrivalScene)}`) : null,
     o.pressureSentence ? md('', `*${esc(o.pressureSentence)}*`) : null,
     o.settlementReason ? md('', '## Settlement Origin', esc(o.settlementReason)) /* TAIL-EXPORTS-PDF-3 (ruling E23, the heading lent): the Overview tab's heading over the same line */ : null,
     // The historical character prints once per journal: on the History page where the variant has
@@ -278,7 +278,7 @@ function powerPage(vm, houses = [], settlement = vm.raw) {
       // The tension's key in words ("Resource scarcity"), no severity range ("minor / major").
       `- **${esc(tn.label ? cap(humanize(tn.label)) : 'Tension')}**${tn.description ? `: ${esc(houseLabelsInTextShownIn(tn.description, houses, settlement))}` : ''}`)) : null,
     p.conflicts.length ? md('', '## Conflicts', p.conflicts.map(c =>
-      `- **${esc((c.parties || []).join(' vs '))}**${c.intensity ? ` (${esc(c.intensity)})` : ''}${c.issue ? `: ${esc(c.issue)}` : ''}${c.stakes ? ` Stakes: ${esc(c.stakes)}` : ''}`)) : null,
+      `- **${esc((c.parties || []).join(' against '))}**${c.intensity ? ` (${esc(c.intensity)})` : ''}${c.issue ? `: ${esc(c.issue)}` : ''}${c.stakes ? ` Stakes: ${esc(c.stakes)}` : ''}`)) : null,
   );
 }
 
@@ -307,9 +307,9 @@ function servicesPage(vm, settlement = vm.raw) {
     lede(servicesHeadline(s, settlement)),
     // The category only: the service rows themselves are the catalogue's, and some name a food
     // source the place does not hold (coh:food-words convicted 183 of 1,000 when they were listed).
-    avail.length ? md('', '## Available services', avail.map(([k]) => bullet(cap(humanize(k))))) : null,
-    (s.notableAbsences || []).length ? md('', '## Notably absent for the tier',
-      s.notableAbsences.map(a => bullet(typeof a === 'string' ? humanize(a) : (a?.label || a?.name || '')))) : null,
+    avail.length ? md('', '## Available services', avail.map(([k]) => bullet(tokenCase(serviceLabel(k))))) : null,
+    (s.notableAbsences || []).length ? md('', `## Usual in a ${vm.identity?.tier || settlement?.tier || 'settlement'}, missing here`,
+      s.notableAbsences.map(a => bullet(typeof a === 'string' ? tokenCase(serviceLabel(a)) : tokenCase(a?.label || a?.name || '')))) : null,
   ) || null;
 }
 
@@ -389,7 +389,7 @@ function economicsPage(vm, settlement = vm.raw) { // W2-C-LEAVES-8: the settleme
     // F11 / CENSUS-3b unit 3: the journal reads the SCREEN's lists (one display reader).
     kv('Exports', trade.exports.map(x => tradePillWord(x, 'exports')).filter(Boolean).join(', ')),
     kv('Imports', trade.imports.map(x => tradePillWord(x, 'imports')).filter(Boolean).join(', ')),
-    kv('Food', foodWordShown(settlement)?.label), // SURFACES-3 item 1: the food word's one home, or no row (its own Surplus/Balanced/Deficit went)
+    kv('Food security', foodWordPrinted(foodWordShown(settlement)?.label)), // SURFACES-3 item 1: the food word's one home, or no row (its own Surplus/Balanced/Deficit went)
     (e.incomeSources || []).length ? md('', '## Income', e.incomeSources.map((s, i) =>
       `- ${esc(label(incomeDisplayName(s)) || incomeDisplayName(s))}${incomeWord[i] ? ` (${esc(incomeWord[i])})` : ''}: ${esc(Math.round(s.percentage))}%`)) : null,
     // CENSUS-3c (R-P 2): the revenues that left the trade lists, where the record holds their fact.
@@ -557,8 +557,8 @@ function aiAppendixPage(vm) {
   if (!a) return null;
   return md(
     a.thesis ? md('## Thesis', esc(a.thesis)) : null,
-    (a.identityMarkers || []).length ? md('', '## Identity markers', a.identityMarkers.map(bullet)) : null,
-    (a.frictionPoints || []).length ? md('', '## Friction points', a.frictionPoints.map(x =>
+    (a.identityMarkers || []).length ? md('', '## What sets it apart', a.identityMarkers.map(bullet)) : null,
+    (a.frictionPoints || []).length ? md('', '## Grievances', a.frictionPoints.map(x =>
       bullet(typeof x === 'string' ? x : (x?.label || x?.description || '')))) : null,
     a.dmCompass ? md('', '## DM compass', esc(typeof a.dmCompass === 'string' ? a.dmCompass : JSON.stringify(a.dmCompass))) : null,
   ) || null;
@@ -607,7 +607,7 @@ export function buildJournalPages(vm, { variant = 'canon_dossier', faithUnlocked
   if (inc('resourcesProduction')) push('Resources & Production', resourcesPage(vm));
   if (inc('defenseSecurity'))     push('Defense & Security', defensePage(vm, settlement));
   if (inc('historyFounding'))     push('History & Founding', historyPage(vm));
-  if (inc('viabilityAssessment')) push('Viability Assessment', viabilityPage(vm, settlement?.institutions, settlement));
+  if (inc('viabilityAssessment')) push('Outlook', viabilityPage(vm, settlement?.institutions, settlement));
   if (inc('relationships'))       push('Relationships & Neighbours', relationshipsPage(vm));
   if (inc('timeline'))            push('Timeline', timelinePage(vm, { faithUnlocked }));
 

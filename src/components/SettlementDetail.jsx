@@ -13,6 +13,7 @@ const generateFoundryModule = (settlement, ...rest) =>
   // SURVEY S-A-2: the module is handed the record gated on this thread (it may not reach the tables)
   Promise.all([import('../foundry/generateFoundryModule.js'), import('../domain/display/printRecord.js')])
     .then(([m, g]) => m.generateFoundryModule(g.printRecordOf(settlement, { audience: 'owner' }), ...rest));
+import { setViewStateTitle } from '../lib/seo.js';
 import { validateDossier } from '../domain/validation/consistency.js';
 import { flag } from '../lib/flags.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';
 // The shared export seam (campaign assembly + faith premium gate) — one
@@ -200,8 +201,6 @@ export default function SettlementDetail({
   // THE OLD PAID EDITOR LEFT THE SITE (EDITOR OUT 1): the page reads no flag; a stale store bit draws nothing of it here.
   const editMode             = false;
   const toggleEditMode       = useStore(s => s.toggleEditMode);
-  const isSettlementEdited   = useStore(s => s.isSettlementEdited);
-  const countSettlementEdits = useStore(s => s.countSettlementEdits);
   // The single town-rename writer (renameSettlementImpl): renames the SAVED
   // settlement by id and persists it (name column + blob). Wired to the dossier
   // header's inline rename for the saved-dossier editor (C3 / C4 Panel A handoff).
@@ -211,7 +210,6 @@ export default function SettlementDetail({
   // elevated, fail-closed) is spelled ONCE, in src/lib/viewerAuthority.js, and
   // shared with the Create-flow Workbench mount. Behaviour-identical extraction.
   const canEdit              = useStore(viewerCanAuthor);
-  const editedCount          = isSettlementEdited && isSettlementEdited() ? countSettlementEdits() : 0;
 
   // ── PDF-export access seam ─────────────────────────────────────────────────
   // Owner ruling (2026-07-13): only premium exports freely; free pays $2.99 per
@@ -273,6 +271,9 @@ export default function SettlementDetail({
   const editKit = React.useMemo(() => ((editMode || phone) && editKitState.editing ? { ...editKitState, editing: false } : editKitState), [editMode, phone, editKitState]);
   // THE HOOK THAT NAMES SOMEONE OF THE TOWN (the owner, 2026-12-21; HOOKS 2): drawn here, on the maker's own page alone, from the maker's own record; never stored, never served
   const hookNames = React.useMemo(() => hookNamesOf(currentSettlement), [currentSettlement]);
+  // Row 454: the browser's tab says which settlement is open; closed, the Library's own title stands again.
+  const openName = currentSettlement?.name || null;
+  useEffect(() => { setViewStateTitle('settlements', openName); return () => setViewStateTitle('settlements', null); }, [openName]);
   const network = currentSettlement?.neighbourNetwork || [];
   const chronicleEntries = liveSaveEntry?.aiData?.chronicle;
 
@@ -433,8 +434,7 @@ export default function SettlementDetail({
       setExportSheetOpen(false);
     } catch (err) {
       console.error(`[${kind} export] failed:`, err);
-      const msg = err?.message || String(err) || 'unknown error';
-      setPdfError(t('errors.exportFail', { kind: kind === 'foundry' ? 'Foundry' : 'PDF', detail: msg }));
+      setPdfError(t('errors.exportFail', { kind: kind === 'foundry' ? 'Foundry module' : 'PDF' }));
     } finally {
       setExporting(false);
     }
@@ -515,7 +515,7 @@ export default function SettlementDetail({
         saveId={saveId}
         authTier={authTier}
         phase={phase}
-        narrated={narrated} editedCount={editedCount} chip={<PhaseBadge chipOnly deskSize={14} />}
+        narrated={narrated} chip={<PhaseBadge chipOnly deskSize={14} />}
         // LAST UPDATED (FIXES 6, (BB)): the save's day as the Library's card reads it (the durable `timestamp`, else the numeric
         // `savedAt`), in the Gallery's form; no save or no parse prints nothing
         updated={formatDate(detail?.saveData?.timestamp ?? detail?.saveData?.savedAt) || null}
