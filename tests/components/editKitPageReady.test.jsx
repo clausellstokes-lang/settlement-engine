@@ -65,6 +65,15 @@ describe('the ready texts', () => {
   });
 });
 
+describe('the page\'s parts', () => {
+  it('the bookmark reads Words, Names, Delete, Ready texts; a single field keeps its small heading and no place there', async () => {
+    await open(FOUNDING);
+    expect([...document.querySelectorAll('[data-edit-kit-page] [id][data-lk-mark]')].map((s) => s.getAttribute('data-lk-mark'))).toEqual(['Words', 'Names', 'Delete', 'Ready texts']);
+    expect(within(document.getElementById('ek-words')).getByRole('heading', { name: 'Words' })).toBeTruthy();
+    expect([...document.querySelectorAll('#ek-words .ek-page__lead')].map((l) => l.textContent)).toContain('Origin');
+  });
+});
+
 describe('the names', () => {
   it('stand in groups A to Z; a press puts the name in at the writing mark, apart from the letters beside it', async () => {
     await open(FOUNDING);

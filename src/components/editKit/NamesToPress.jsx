@@ -62,7 +62,7 @@ export default function NamesToPress({ record, onName, disabled = false }) {
           placeholder={NAMES_WORDS.searchThis(groups[0].members[0].name)} onChange={(e) => setQuery(e.target.value)} />
       </div>
       {found === null ? groups.map((g) => (
-        <div key={g.label} className="ek-names__group"><h4 className="tp-class__head">{g.label}</h4>{run(g.members)}</div>
+        <div key={g.label} className="ek-names__group"><h4 className="tp-changes__label">{g.label}</h4>{run(g.members)}</div>
       )) : found.length ? run(found) : <p className="ek-page__note" role="status">{W.nothingFound}</p>}
     </section>
   );
