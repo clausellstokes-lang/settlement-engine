@@ -71,6 +71,7 @@ Lane `lane/names-wire-4-2026-12-22`, cut from `cb1d721e76`. The towns for the ow
   births; their rows of my cultures are re-aimed where the premise still stands.
 - tieReserveHead (5), titleKeyDoor127 (2), storedTitleHonorific127 (2), traditionDescription (2), personAttributeSecret (1),
   dossierLabelCase (1), pdfCureIncomeMixServed (4), lint/boundCardLinesReaders (1): not about names.
+- bar4SafetyKinds (1): a Greek-inspired town by its older name (Evangeopolis, born Eudion now); no Greek row was touched.
 - people/oneWordNameTaken (1): its exempt Latin pair Julia Laeva is not born in names2-one-5 now, one pair where two are pinned; red
   before the steppe and Celtic rows, and no Latin row was touched.
 - The dist checks (one build at e29b86229a): 14 files of tests/build red, among them the worker's size, 3,324,004 bytes over a
@@ -79,7 +80,6 @@ Lane `lane/names-wire-4-2026-12-22`, cut from `cb1d721e76`. The towns for the ow
 ## NOT RUN
 
 - generators/generationForkCensus: started, not ended at this writing; the names lane has it red on both sides (3).
-- bar4SafetyKinds, bar5ThingsLaw4, crisisCast: started, not ended at this writing; the names in them are made by hand.
 - The whole suite; the stored reference towns are not recorded again.
 
 ## RESUME PLAN
