@@ -130,8 +130,8 @@ describe('tierFacts ↔ TIER_GATE enforcement parity', () => {
   it('the unlock clause is composed from the facts, not typed', () => {
     expect(signInUnlocksSizes()).toBe('thorpe, hamlet, village, city, and metropolis');
     expect(signInUnlocksCustomize()).toBe(TIER_FACTS.free.preGenOptions && !TIER_FACTS.anon.preGenOptions);
-    expect(signInUnlocksClause()).toBe(`forge every size, make your own choices and save up to ${FREE_SAVE_LIMIT} drafts`);
-    expect(signInUnlocksClause()).toContain('forge every size');
+    expect(signInUnlocksClause()).toBe(`forge any size, make your own choices and save up to ${FREE_SAVE_LIMIT} settlements`);
+    expect(signInUnlocksClause()).toContain('forge any size');
     expect(signInUnlocksClause()).toContain('make your own choices');
   });
 

@@ -154,17 +154,17 @@ export function signInUnlocksCustomize() {
 
 /**
  * ⭐ THE WHOLE "WHAT SIGNING IN UNLOCKS" CLAUSE, composed from the facts and joined by
- * the estate's Oxford joiner: "thorpe, city, and metropolis, to customize, and save up
- * to 3 drafts". The three parts are separate FACTS — a size range, a capability and a
+ * the estate's Oxford joiner: "forge any size, make your own choices and save up
+ * to 3 settlements". The three parts are separate FACTS — a size range, a capability and a
  * save cap — and each drops out of the sentence on its own if the facts stop carrying
  * it, which is what stops a sentence promising something the gate refuses.
  * @returns {string}
  */
 export function signInUnlocksClause() {
   const parts = [
-    signInUnlocksSizes() ? 'forge every size' : '',
+    signInUnlocksSizes() ? 'forge any size' : '',
     signInUnlocksCustomize() ? 'make your own choices' : '',
-    TIER_FACTS.free.saveLimit > 0 ? `save up to ${TIER_FACTS.free.saveLimit} drafts` : '',
+    TIER_FACTS.free.saveLimit > 0 ? `save up to ${TIER_FACTS.free.saveLimit} settlements` : '',
   ].filter(Boolean);
   return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts.join('');
 }
