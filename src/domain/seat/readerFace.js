@@ -173,7 +173,8 @@ export function veiledHolderOf(settlement, held = null) {
   const ps = settlement.powerStructure;
   const seat = isRec(ps.seat) ? ps.seat : null;
   const rows = listOf(ps.factions).filter(isRec);
-  const row = rows.find((f) => f.isGoverning === true) ?? rows.find((f) => nameOf(f.faction ?? f.name) && factionDisplayNameOf(f) === nameOf(ps.governingName));
+  const seated = nameOf(ps.governingName);
+  const row = rows.find((f) => f.isGoverning === true) ?? rows.find((f) => nameOf(f.faction ?? f.name) && factionDisplayNameOf(f) === seated);
   if (!row) return null;
   const crimeHere = str(row.category).trim().toLowerCase() === 'criminal' || str(seat?.kind).trim().toLowerCase() === 'criminal';
   const beside = held && held !== settlement ? veiledHolderOf(held) : null;
@@ -190,7 +191,7 @@ export function veiledHolderOf(settlement, held = null) {
   const governments = seat ? [nameOf(seat.name), nameOf(ps.government)].filter((n) => n && n !== crisisName) : [];
   const former = listOf(row.formerNames).map(nameOf);
   const besideNames = shared && beside ? beside.names : [];
-  const names = [...new Set([own, nameOf(ps.governingName), ...former, ...governments, ...besideNames])].filter((n) => n && n !== power && n !== folk.name);
+  const names = [...new Set([own, seated, ...former, ...governments, ...besideNames])].filter((n) => n && n !== power && n !== folk.name);
   /** @type {Map<string, Form>} */
   const forms = new Map();
   for (const n of names) {
