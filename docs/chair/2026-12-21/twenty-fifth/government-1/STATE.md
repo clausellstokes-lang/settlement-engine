@@ -25,11 +25,11 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 - `standingGovernmentOf` under an occupation is the government the town goes back to; `rulerTitleOf` keeps the title under a crisis unless the crisis's government has one (a regent).
 
 - E, the one lane: `lane/governments-2026-12-22` holds the tips of 1 to 6. Clashes settled by the owner of the file as the plan names it; `tests/helpers/seatedTown.js` keeps this seat's side, since the leaf takes an old council's row off at a fold alone.
-- F, the four pictures, `government-1/pictures/`, old above new, at 1280, device scale 2, the whole Power page: `merchants-under-mages` (city, Mages 26, Merchants 21 in the seat), `strongest-rules` (town, the Gentry), `village` (the Elders under a Headwoman, Religion a little stronger), `wizard-queen` (city). Old: cb1d721e76 under law 2; new: the one lane under law 3; the same seed and settings. The site's foot and the developer's button are left out of the picture.
+- F, the four pictures, `government-1/pictures/`, the new page alone (the owner, about 05:32 UTC), at 1280, device scale 2, the whole Power page, forged by the one lane under law 3: `merchants-under-mages` (city, Mages 26, Merchants 21 in the seat), `strongest-rules` (town, the Gentry), `village` (the Elders under a Headwoman, Religion a little stronger), `wizard-queen` (city). The site's foot and the developer's button are left out of the picture.
 - Cured on the one lane while drawing: the tenth of its backing that every house owes whoever governs put 82 houses, the Mages' guild among them, behind the Merchants on the page (42 now, no share moves); three lines of "Rule and succession" said that the rulers weigh most where another power does; a plural power takes a plural verb in the power desk's lines ("the Elders keep it").
 
 ## STALE IN THE PICTURES
-- None known. The old pages are the ground's, so they carry none of the later lanes' words.
+- None known.
 
 ## RED, NOT SORTED
 - NOT READ: the 401 test files that name what ONE 3 and ONE 11 touched were started once and the run was stopped at its time limit with no result. Read by name and green: governmentRecord, foldSeat, savedTownKeepsItsFigures (both), laterStepsOneSeat, governmentNeverAPower.walker (its arms in three runs, never in one).
