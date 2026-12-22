@@ -35,7 +35,7 @@ export function heldSeatOf(settlement, dropped = null) {
   const decision = decisionOf(seatAfterCrisis(ps, [dropped], stand));
   // another crisis that stands may bring a council of its own, once the first one's has left
   if (!decision || decision.crisis || decision.standing || decision.from !== 'born') return decision;
-  const now = governmentOfCrisis(stand, /** @type {any} */ (decision));
+  const now = governmentOfCrisis(stand, /** @type {any} */ (decision), decision.kind);
   return now ? { ...decision, crisis: { kind: now.kind, part: 0, government: now.government } } : decision;
 }
 

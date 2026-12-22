@@ -110,10 +110,9 @@ export function layBox(settlement, box, said, why) {
   const sex = rulerSexOf(settlement);
   let ps = settlement.powerStructure;
   // A CRISIS'S GOVERNMENT IS LAID OR LIFTED BY THE CRISES THAT STAND and the power now in the seat, never by the one the seat held before
-  // (R89); a regency comes with a birth alone, and ends with the crown it stood for
+  // (R89); a crown given while the heir is not agreed has its regent
   const held = ps.seat.crisis;
-  const kinds = activeCrisisTypes(settlement).filter((type) => type !== 'succession_void' || held?.kind === type);
-  const pressed = governmentOfCrisis(kinds, governmentHere(settlement, box, sex), ps.seat.kind);
+  const pressed = governmentOfCrisis(activeCrisisTypes(settlement), governmentHere(settlement, box, sex), ps.seat.kind);
   const stays = !!held && held.kind === pressed?.kind;
   if (held && !stays) ps = withoutCrisis(ps);
   const decision = /** @type {import('../seat/governmentRecord.js').SeatDecision} */ (decisionOf(ps));
