@@ -18,7 +18,7 @@
 | 7 | 34417b6275 |
 | 8 | 8c9c4d8f84 |
 | 9 | d8eb0ddd2f |
-| 10 | 7b19bbe0b5 |
+| 10 | 7b19bbe0b5, b3e6a6965c |
 | 11 | 449dc407f8 HELD |
 | 12 | e4a313fed6 HELD |
 | 13 | 520df302a3 |
@@ -92,6 +92,8 @@
 - Row 15: the front page's own head follows ("Compendium", then the site's name), as the row says it reads.
 - Row 26: the rule before the section goes with it. A full Hall still says so to everyone.
 - Row 5: a broken faith pact picked for the war's place is tagged "betrayal"; picked for the faith's place, "faith".
+- Row 10: "Close" stood in the corner of the box; on a phone it lay under "Open {name}" (see the old picture). The two
+  stand in one line now, "Open" first.
 - Row 42: the page after a purchase loses its own tone, which was the same gold.
 
 ## CHOICES NOT BUILT
@@ -126,7 +128,9 @@ New: `tests/lib/founderChairSendRefusal.test.js` (28), `tests/ui/galleryTitleCon
   `createFirstScreen.guards` (2, the stored pages); `docCounts` (1); `contractTestAntiVacuity` (1);
   `negativeAssertionAnchor` (3); `sovereigntyLightingContract` (2); `partyLinkView` (1).
 
-PICTURES: to come (rows 8, 10, 29, 42, 43, 44).
+## PICTURES (`pictures/`, the old beside the new, or above it where the picture is wide)
+
+- Rows 8, 10, 29, 42, 43 and 44, at 1440 and at 390. Row 8 has no picture at 390: the home page draws no Realm there.
 
 ## RESUME PLAN
 
