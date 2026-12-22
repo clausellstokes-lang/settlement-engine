@@ -78,6 +78,9 @@ ExportItem.launchSkinned = true;
 export function CampaignFolder({
   campaign,
   settlements,
+  // Every settlement the campaign holds, whatever the search and filters leave in `settlements` (the list's rows).
+  allSettlements = settlements,
+  noSettlementSaved = false,
   allModifiers,
   onViewSettlement,
   deleteId,
@@ -154,7 +157,7 @@ export function CampaignFolder({
       // an intent count with no completion count. Adding that counterpart is an
       // analytics-surface change, not this repair.
       track(EVENTS.PDF_EXPORT_CLICKED, { scope: 'campaign' });
-      await generateWorldBook(campaign, settlements, { mode, faithUnlocked });
+      await generateWorldBook(campaign, allSettlements, { mode, faithUnlocked });
     } catch (err) {
       setWbError(t('errors.worldBookFail'));
     } finally {
@@ -173,7 +176,7 @@ export function CampaignFolder({
       // HERE, before the exporter's dynamic import, so a chunk that never loads
       // still counts as an export the user asked for.
       track(EVENTS.PDF_EXPORT_CLICKED, { scope: 'campaign' });
-      await generateCampaignPDF(campaign, settlements, { faithUnlocked });
+      await generateCampaignPDF(campaign, allSettlements, { faithUnlocked });
     } catch (err) {
       setPdfError(t('errors.libraryPdfFail'));
     } finally {
@@ -258,7 +261,7 @@ export function CampaignFolder({
         ) : (
           <span style={{ flex:1, fontSize:FS.md, fontWeight:700, color:INK, fontFamily:serif_ }}>{realmNameOf(campaign)}</span>
         )}
-        <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:MUTED, fontFamily:sans }}>{settlements.length} settlement{settlements.length !== 1 ? 's' : ''}</span>
+        <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:MUTED, fontFamily:sans }}>{settlements.length !== allSettlements.length ? `${settlements.length} of ` : ''}{allSettlements.length} settlement{allSettlements.length !== 1 ? 's' : ''}</span>
         {campaign.mapState && <MapIcon size={11} color={GOLD} title="Map saved"/>}
         {!editing && (
           // On a phone the row wraps and the actions stand alone on the second line, after the fold, which keeps the first
@@ -303,7 +306,7 @@ export function CampaignFolder({
                         Icon={BookOpen}
                         label={wbBusy ? 'Binding…' : 'World book'}
                         desc="the full record, for the DM"
-                        disabled={settlements.length === 0 || wbBusy}
+                        disabled={allSettlements.length === 0 || wbBusy}
                         onClick={(e) => { setExportOpen(false); handleWorldBook('dm')(e); }} />
                     </LaunchGatedExport>
                     <LaunchGatedExport block>
@@ -311,7 +314,7 @@ export function CampaignFolder({
                         Icon={BookOpen}
                         label="Player book"
                         desc="for the players"
-                        disabled={settlements.length === 0 || wbBusy}
+                        disabled={allSettlements.length === 0 || wbBusy}
                         onClick={(e) => { setExportOpen(false); handleWorldBook('player')(e); }} />
                     </LaunchGatedExport>
                     <LaunchGatedExport block>
@@ -319,7 +322,7 @@ export function CampaignFolder({
                         Icon={FileText}
                         label={pdfBusy ? 'Exporting…' : 'Campaign PDF'}
                         desc="a printable dossier"
-                        disabled={settlements.length === 0 || pdfBusy}
+                        disabled={allSettlements.length === 0 || pdfBusy}
                         onClick={(e) => { setExportOpen(false); handleExportPdf(e); }} />
                     </LaunchGatedExport>
                     {!phone && <ExportItem
@@ -377,7 +380,11 @@ export function CampaignFolder({
       {confirmDelete && (
         <DeleteConfirmation
           entityName={realmNameOf(campaign)}
-          details={`Its ${settlements.length} ${settlements.length === 1 ? 'settlement stays' : 'settlements stay'} in your Library, unassigned. The rest of the campaign is deleted with it${campaign.mapState ? ', its saved map included' : ''}. This cannot be undone.`}
+          details={[
+            allSettlements.length > 0 && `Its ${allSettlements.length} ${allSettlements.length === 1 ? 'settlement stays' : 'settlements stay'} in your Library.`,
+            (campaign.mapState || campaign.worldState || campaign.wizardNews) && 'Its map and its events are deleted with it.',
+            'This cannot be undone.',
+          ].filter(Boolean).join(' ')}
           onConfirm={() => { onDeleteCampaign(campaign.id); setConfirmDelete(false); }}
           onCancel={() => setConfirmDelete(false)}
           confirmLabel="Delete" cancelLabel="Keep"
@@ -409,7 +416,9 @@ export function CampaignFolder({
         <div style={{ padding:'6px 8px 8px' }}>
           {settlements.length === 0 ? (
             <div style={{ padding:'10px 8px', fontSize:chromeFontSize(FS.xs, mobile), color:MUTED, textAlign:'center', fontStyle:'italic' }}>
-              No settlements in this campaign. Add one from a settlement’s Actions.
+              {allSettlements.length > 0 ? 'No settlements in this campaign match.'
+                : noSettlementSaved && !phone ? 'No saved settlements. Save one, then add it from its Actions.'
+                  : 'No settlements in this campaign. Add one from a settlement’s Actions.'}
             </div>
           ) : (
           // L3: the folder's register spans the sheet as the unassigned one does, so its hairlines meet the same edge.

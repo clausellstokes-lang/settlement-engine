@@ -65,7 +65,7 @@ export const ROWS = [
   ['RULED-7', 'B5', 'src/hooks/useLibraryBulkSelect.js', 'or export settlements individually', "'That export could not be created. Try again.'"],
   ['RULED-7', 'B8', 'src/components/settlements/libraryDeleteHandlers.js', 'Give it a moment.', "'Another deletion is still updating this campaign. Try again when it finishes.'"],
   ['RULED-7', 'F6', 'src/components/settlements/CampaignFolder.jsx', 'the full record, for your eyes', 'desc="the full record, for the DM"'],
-  ['RULED-7', 'F11', 'src/components/settlements/CampaignFolder.jsx', 'They will become unassigned, not deleted.', "in your Library, unassigned. The rest of the campaign is deleted with it${campaign.mapState ? ', its saved map included' : ''}. This cannot be undone."],
+  ['RULED-7', 'F11', 'src/components/settlements/CampaignFolder.jsx', 'They will become unassigned, not deleted.', "`Its ${allSettlements.length} ${allSettlements.length === 1 ? 'settlement stays' : 'settlements stay'} in your Library.`"],
   ['RULED-7', 'D1', 'src/components/screen/DmScreen.jsx', 'eyebrow="At the table"', 'title="DM Screen"'],
   ['RULED-7', 'D3', 'src/components/screen/DmScreen.jsx', 'the two faces of the table', 'title="DM Screen"'],
   ['RULED-7', 'D5', 'src/components/screen/DmScreen.jsx', 'Nothing on the table yet', '<h3>No settlement open</h3>'],

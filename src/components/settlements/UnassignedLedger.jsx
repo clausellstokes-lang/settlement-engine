@@ -18,7 +18,7 @@ const SR_ONLY = { position:'absolute', width:1, height:1, padding:0, margin:-1, 
  * presentational leaf — every value/handler arrives via props, no store reads.
  */
 export default function UnassignedLedger({
-  saves, campaignsExist,
+  saves, campaignsExist, total = saves.length,
   allModifiers, onView, deleteId, setDeleteId, deleteConfirmed,
   campaigns, addToCampaign, removeFromCampaign,
   onReactivate, canReactivate, reactivatingId,
@@ -33,7 +33,7 @@ export default function UnassignedLedger({
           count, and the table keeps its caption for a screen reader. */}
       {campaignsExist && (
         <h2 style={{ margin:'0 0 6px', paddingLeft:4, fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:SECOND, textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:sans }}>
-          Unassigned ({saves.length})
+          Unassigned ({saves.length !== total ? `${saves.length} of ` : ''}{total})
         </h2>
       )}
       {/* The ledger — a real table (a genuinely tabular comparison surface) on a

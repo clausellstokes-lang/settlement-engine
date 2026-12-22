@@ -708,6 +708,9 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     }, filterContext);
   }, [saves, libraryQuery, librarySort, libraryFilters, filterContext]);
 
+  // The whole shelf in the list's order: what a campaign holds and what it prints, whatever the list shows.
+  const sortedShelf = useMemo(() => _applyLibraryFilters(saves, { sort: librarySort }), [saves, librarySort]);
+
   // ── Bulk multi-select (state + actions live in the extracted hook) ─────────
   const bulk = useLibraryBulkSelect({
     // The shelf's rows, never the raw array — a bulk action may only resolve a
@@ -906,8 +909,10 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
               // numeric/string ids cannot duplicate into "Unassigned".
               ? filteredSaves.filter(s => campaignIds.has(String(s.id)))
               : [];
+            const campAll = sortedShelf.filter(s => campaignIds.has(String(s.id)));
             return (
               <CampaignFolder key={campaign.id} campaign={campaign} settlements={campSaves}
+                allSettlements={campAll} noSettlementSaved={shelfSaves.length === 0}
                 allModifiers={allModifiers} onViewSettlement={onViewSettlement}
                 deleteId={deleteId} setDeleteId={setDeleteId} deleteConfirmed={deleteConfirmed}
                 campaigns={activeCampaigns} addToCampaign={addToCampaign} removeFromCampaign={removeFromCampaign}
@@ -944,6 +949,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           {unassignedSaves.length > 0 && (
             <UnassignedLedger
               saves={unassignedSaves} campaignsExist={campaigns.length > 0}
+              total={shelfSaves.filter(s => !assignedIds.has(String(s.id))).length}
               allModifiers={allModifiers} onView={onViewSettlement}
               deleteId={deleteId} setDeleteId={setDeleteId} deleteConfirmed={deleteConfirmed}
               campaigns={activeCampaigns} addToCampaign={addToCampaign} removeFromCampaign={removeFromCampaign}
