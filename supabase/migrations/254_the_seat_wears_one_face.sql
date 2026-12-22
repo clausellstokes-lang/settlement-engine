@@ -1014,7 +1014,7 @@ begin
     'government', case when jsonb_typeof(h #> '{crisis,government}') = 'object' and btrim(public._reader_face_str(h #> '{crisis,government,name}')) <> '' then h #> '{crisis,government,name}' else folk -> 'name' end);
   if seat is not null then
     ps := jsonb_set(ps, '{seat}', public._reader_seat_picked(seat, array['v'])
-      || jsonb_build_object('kind', 'government', 'sex', case folk ->> 'name' when 'Headman''s Authority' then 'male' when 'Headwoman''s Authority' then 'female' end, 'way', folk -> 'way', 'box', folk -> 'box', 'name', folk -> 'name', 'title', folk -> 'title', 'desc', folk -> 'desc',
+      || jsonb_build_object('kind', 'government', 'sex', case when (seat -> 'from') is distinct from '"folded"'::jsonb then case folk ->> 'name' when 'Headman''s Authority' then 'male' when 'Headwoman''s Authority' then 'female' end end, 'way', folk -> 'way', 'box', folk -> 'box', 'name', folk -> 'name', 'title', folk -> 'title', 'desc', folk -> 'desc',
            'modifier', folk -> 'modifier', 'modifiers', folk -> 'modifiers', 'verdicts', folk -> 'verdicts', 'officePart', case when seat ->> 'from' = 'folded' then 1 else 0 end,
            'crisis', public._reader_seat_crisis(h -> 'crisis', false, folk),
            'why', public._reader_seat_why(seat -> 'why', ps -> 'factions', power, true), 'vacant', coalesce((seat -> 'vacant') = 'true'::jsonb, false))
@@ -1502,6 +1502,7 @@ revoke all on function public._reader_faced_row(public.settlements, boolean) fro
 
 -- What a closed card takes from the government (readerFace.js :: closedSeat; the kind's two fields), on every road: the seat's card, the
 -- government's own card, and its fields, closed now or at the last press. Where any power's card is closed no reason that weighs the powers is told.
+-- A copy from before the governments holds its government as the row that is marked: the same eyes, and that row's own description, take that row's words.
 create or replace function public._reader_seat_cut(j jsonb, s public.settlements)
 returns jsonb
 language plpgsql
@@ -1512,23 +1513,43 @@ declare
   seat jsonb := j #> '{powerStructure,seat}';
   closed text[];
   shut text[];
-  gone text[] := '{}';
+  spot integer;
+  council jsonb;
+  words_of text[]; -- the old council's row's
+  words constant text[] := array['desc', 'modifier', 'modifiers'];
 begin
-  if jsonb_typeof(seat) is distinct from 'object' then return j; end if;
+  if jsonb_typeof(seat) is distinct from 'object' then
+    select f.n - 1, f.v into spot, council
+      from jsonb_array_elements(case when jsonb_typeof(j #> '{powerStructure,factions}') = 'array' then j #> '{powerStructure,factions}' else '[]'::jsonb end) with ordinality as f(v, n)
+     where jsonb_typeof(f.v) = 'object' and (f.v -> 'isGoverning') = 'true'::jsonb order by f.n limit 1;
+    words_of := words || array['description', 'crisisNote'];
+    if spot is null or not council ?| words_of then return j; end if;
+  end if;
   closed := public._closed_cards(s);
   shut := array(select l.a from unnest(array[s.gallery_member_overrides, s.shared_copy -> 'gallery_member_overrides']) as o(v)
            cross join lateral (select distinct on (x.d ->> 'address') x.d ->> 'address' as a, (x.d -> 'hidden') = 'true'::jsonb as h
                                  from jsonb_array_elements(case when jsonb_typeof(o.v #> '{$veil,deltas}') = 'array' then o.v #> '{$veil,deltas}' else '[]'::jsonb end) with ordinality as x(d, n)
                                 where jsonb_typeof(x.d) = 'object' and jsonb_typeof(x.d -> 'address') = 'string' and jsonb_typeof(x.d -> 'hidden') = 'boolean'
-                                  and (x.d ->> 'address') ~ '^(card:government:seat|field:government:seat:(description|why)|class:government:(description|why))$'
+                                  and (x.d ->> 'address') ~ '^(card:government:seat|field:government:seat:(description|why)|class:government:(description|why)|class:faction:description|field:faction:.+:description)$'
                                 order by x.d ->> 'address', x.n desc) as l where l.h);
+  if spot is not null then
+    if shut && array['card:government:seat', 'field:government:seat:description', 'class:government:description', 'class:faction:description',
+                       'field:faction:' || coalesce(public._gallery_veil_card_id('faction', council), '') || ':description']
+      -- the power that holds the seat in the settlement as it is saved now
+      or exists (select 1 from unnest(array[s.shared_copy -> '$now_data', s.data]) as r(v)
+                  where jsonb_typeof(r.v #> '{powerStructure,seat}') = 'object'
+                    and ('faction:' || public._gallery_veil_card_id('faction', jsonb_build_object('faction', r.v #> '{powerStructure,governingName}'))) = any(closed)) then
+      return jsonb_set(j, array['powerStructure', 'factions', spot::text], council - words_of);
+    end if;
+    return j;
+  end if;
   if ('faction:' || coalesce(public._gallery_veil_card_id('faction', jsonb_build_object('faction', j #> '{powerStructure,governingName}')), '')) = any(closed) then
     return jsonb_set(j, '{powerStructure,seat}', public._reader_seat_closed(seat));
   end if;
   if shut && array['card:government:seat', 'field:government:seat:description', 'class:government:description'] then
-    seat := seat - array['desc', 'modifier', 'modifiers'];
+    seat := seat - words;
     if jsonb_typeof(seat #> '{crisis,government}') = 'object' then
-      seat := jsonb_set(seat, '{crisis,government}', (seat #> '{crisis,government}') - array['desc', 'modifier', 'modifiers']);
+      seat := jsonb_set(seat, '{crisis,government}', (seat #> '{crisis,government}') - words);
     end if;
   end if;
   if shut && array['card:government:seat', 'field:government:seat:why', 'class:government:why'] then

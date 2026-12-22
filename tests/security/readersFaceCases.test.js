@@ -206,10 +206,11 @@ describe('the reader\'s face: what the maker closed, and the words beside the re
   });
 
   it('the one government of the folk\'s with two forms says the ruler\'s sex, as an honest place\'s does', () => {
-    for (const [name, sex] of [["Headman's Authority", 'male'], ["Headwoman's Authority", 'female'], ['Elder Council', null]]) {
+    for (const [name, sex] of [["Headman's Authority", 'male'], ["Headwoman's Authority", 'female'], ['Elder Council', null]]) for (const from of ['born', 'folded']) {
       const base = seatOf('criminal');
-      const r = toPublicSafe(town(RED, [[RED, 60, 'criminal'], ['Merchants', 40, 'economy']], { ...base, folk: { ...base.folk, name } }));
-      expect([r.powerStructure.seat.name, r.powerStructure.seat.sex]).toEqual([name, sex]);
+      const r = toPublicSafe(town(RED, [[RED, 60, 'criminal'], ['Merchants', 40, 'economy']], { ...base, from, folk: { ...base.folk, name } }));
+      // a seat folded from an old record says none, whoever holds it
+      expect([r.powerStructure.seat.name, r.powerStructure.seat.sex], from).toEqual([name, from === 'born' ? sex : null]);
     }
   });
 
