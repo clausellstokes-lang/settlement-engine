@@ -202,3 +202,18 @@ describe('12. a hide is served only where its card is served', () => {
     });
   }
 });
+
+describe('4. a map no reader can open is not judged again for what it stored', () => {
+  it('a map with an old stored snapshot is taken down, set private and saved; it is shared by no road, and no such snapshot is written', async () => {
+    const id = await map(MAKER, { more: { is_public: true, public_slug: 'old-snapshot' } });
+    await db.exec('alter table public.saved_maps disable trigger user;');
+    await q(`update public.saved_maps set gallery_world_snapshot = '{"schemaVersion": 0, "dmNotes": "x"}' where id = $1`, [id]);
+    await db.exec('alter table public.saved_maps enable trigger user;');
+    await server('select public.admin_soft_delete_map($1, $2, true)', [ADMIN, id]);
+    expect((await mapRow(id)).is_public).toBe(false);
+    await server('select public.admin_soft_delete_map($1, $2, false)', [ADMIN, id]);
+    await signedIn(MAKER, "update public.saved_maps set name = 'Saved' where id = $1", [id]);
+    for (const road of ['publish_map', 'share_map_unlisted']) await expect(signedIn(MAKER, `select public.${road}($1)`, [id]), road).rejects.toThrow(/World snapshot/);
+    await expect(signedIn(MAKER, `update public.saved_maps set gallery_world_snapshot = '{"schemaVersion": 1, "dmNotes": "y"}' where id = $1`, [id])).rejects.toThrow(/World snapshot/);
+  });
+});

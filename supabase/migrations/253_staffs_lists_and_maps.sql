@@ -14,6 +14,7 @@
 --   13. a revoked share ends every link (053's body).
 --   20. a ticket with no owner is nobody's own (060's body).
 --   12. a hide is served only where its card is served (225's body).
+--   4. a map no reader can open is not judged again for what it stored (091's body).
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -793,5 +794,43 @@ begin
               end as id) as a
      where not (jsonb_typeof(d.v) = 'object' and jsonb_typeof(d.v -> 'address') = 'string' and a.id is not null
                 and (a.kind || ':' || a.id) = any(closed) and not (a.kind || ':' || a.id) = any(held))));
+end;
+$$;
+
+-- -- 4. a map no reader can open is not judged again for what it stored (091's body) ---------------------------------
+create or replace function public._saved_maps_world_snapshot_guard()
+returns trigger
+language plpgsql
+set search_path = public, pg_temp
+as $$
+begin
+  -- 253: what is stored stands unjudged in a write that leaves it as it is on a map shared by no way (a take-down, a ban, a save)
+  if tg_op = 'UPDATE' and new.is_public is not true and new.unlisted_slug is null
+     and new.gallery_world_snapshot is not distinct from old.gallery_world_snapshot
+     and new.gallery_world_sections is not distinct from old.gallery_world_sections then
+    return new;
+  end if;
+  -- The stored snapshot the gallery serves to anon: it MUST be a versioned object
+  -- carrying no private key at any depth. Mirrors the publish_map (089) check so
+  -- the DIRECT owner-RLS edit path can never store what publish_map rejects.
+  if new.gallery_world_snapshot is not null then
+    if jsonb_typeof(new.gallery_world_snapshot) <> 'object'
+       or (new.gallery_world_snapshot->>'schemaVersion') is distinct from '1' then
+      raise exception 'World snapshot is malformed or has an unsupported schemaVersion (expected 1)';
+    end if;
+    if not public._gallery_world_snapshot_is_safe(new.gallery_world_snapshot) then
+      raise exception 'World snapshot contains a forbidden private key and cannot be stored';
+    end if;
+  end if;
+
+  -- The world-sections array is the second anon-served artifact, so it gets the
+  -- same depth scan. schemaVersion is snapshot-only, so sections is scanned for
+  -- forbidden keys but never version-gated (matching publish_map).
+  if new.gallery_world_sections is not null
+     and not public._gallery_world_snapshot_is_safe(new.gallery_world_sections) then
+    raise exception 'World sections contain a forbidden private key and cannot be stored';
+  end if;
+
+  return new;
 end;
 $$;
