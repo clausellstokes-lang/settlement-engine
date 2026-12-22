@@ -201,8 +201,14 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
   - IN A BROWSER (Chromium, a production build, 820 by 1180, the processor slowed six times, eight presses each, 0.9 s apart), a new person's name: WRITTEN in 15 to 51 ms Greek, 26 to 45 Germanic, 22 to 43 South Asian, 29 to 79 mixed; PAINTED in 156 to 409 ms, the rest of it the page's own ink blots and layout (profiled; no name code among the first sixteen costs). Before the cure the Greek town's presses did not finish in the 60 to 100 seconds the run was given. A phone was not tried: at its width a town is not changed.
 - CHOICES NOT BUILT: the blots' redraw at each press (0.1 to 0.3 s at a slowed processor) is the page's own and not of this order.
 
+- (e) nameParts alone: green, 38 of 38, 307 s (its raised limit stands). namesOffered: green, no limit raised.
+- (g) THE NAMED RUN, part two (the first 540 of the 1,342 less the named: 502 files, on b6cc88e7; its 66 red files again on edfe8a0b): red on the tip and green on the base: ONE file, handlerNotCrossed, its setup, cured 3f408b2d (five of its nine cases are red on edfe8a0b too and stay). 111 other cases red on the tip are red on the base by the same name: not this lane's; a case red on both for a new reason would not show here.
+- The name files, with the editor's, run again whole on the last code: green.
+- NOT RUN: chunks 10 to 23 of the 1,342 files; the whole suite; the stored reference towns (nameHeldThroughAssembly A1 and generatorGoldenMaster go red until the one re-record).
+
 ## RESUME PLAN
 
-1. NAMES WIRE 3's order is SEAT-NAMES-WIRE-3.txt on lane/chair-2026-11-08; (a), (b), (c), (d), (f), (g2) are done (above).
-2. DONE: the name die (above), read and standing; THREE-TOWNS.md, the three towns for the owner. NEXT: (g) part two, the first 540 of the 1,342 files (LC_ALL=C sort of the 73's pattern or generateSettlement) less the named ones, 502 files, tip against edfe8a0b; nameParts alone (about 8 minutes); then the one line to the chair: the list is done, the tip, three towns' names old beside new (seeds owner-celtic-1, owner-greek-1, owner-arabic-1, town, the census's dials).
-3. Run tests by name, logs read from files; push by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never forced, no pull request.
+1. THE LIST OF SEAT-NAMES-WIRE-3.txt IS DONE, with the chair's (g2) and the name die. Nothing is owed on this lane but the chair's answers below.
+2. FOR THE CHAIR OR THE OWNER: the rows held out (namesWired.heldOut.json; the three Norse rows with a capital, Euthydemidai, Og among them); the Latin, Greek and Slavic town names that the language also writes as two words.
+3. AT THE JOIN: bcea233c and b6cc88e7 together; this lane's side in addPerson.js, personAttribute.js and TownPersonPage.jsx; then the one re-record of the stored reference towns and the whole suite.
+4. Run tests by name, logs read from files; push by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never forced, no pull request.
