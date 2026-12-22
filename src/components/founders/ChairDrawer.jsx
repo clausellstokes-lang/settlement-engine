@@ -109,10 +109,6 @@ export default function ChairDrawer({ chair, onClose }) {
             This founder has not written a line for their plate.
           </p>
         )}
-
-        <p style={{ ...quietLineStyle, marginTop: 'auto' }}>
-          Nothing on this plate is shown without its holder&rsquo;s consent.
-        </p>
     </section>
   );
 }
