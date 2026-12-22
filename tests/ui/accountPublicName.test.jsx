@@ -23,7 +23,7 @@ vi.mock('../../src/store/index.js', () => {
 });
 import AccountIdentitySection from '../../src/components/account/AccountIdentitySection.jsx';
 
-const SENTENCE = 'Your public name appears on what you publish to the Gallery, and your image beside it on the settlements you publish.';
+const SENTENCE = 'Anyone can see your public name: on your page in the Gallery, on what you share and on your comments. Your image stands beside it on the settlements you share.';
 const RULE = '3 to 24 letters, numbers or underscores. Links to your page under the old name stop leading to you.';
 const SQL = readFileSync('supabase/migrations/075_account_identity_columns.sql', 'utf8');
 const button = (/** @type {RegExp} */ name) => screen.getByRole('button', { name });
