@@ -15,7 +15,8 @@
  * Contract:
  *   POST { sessionId }  (Authorization: Bearer <supabase JWT> required)
  *   200 { verified:true,  product, status }         — paid + belongs to caller
- *   200 { verified:false, product, status }         — genuine session, not paid
+ *   200 { verified:false, product, status }         — genuine session, not paid; status 'processing' where it is
+ *                                                     complete and its payment is still on its way
  *   400 — malformed request (terminal)
  *   401 — missing/invalid auth (terminal)
  *   403 — the session belongs to a DIFFERENT user (terminal)
@@ -175,18 +176,22 @@ export async function handleVerifyCheckoutSession(
   }
 
   const product = session.metadata?.product ?? null;
-  const status = session.payment_status ?? session.status ?? 'unknown';
+  // Complete and not paid yet: a payment that takes days is on its way, and is not an abandoned one.
+  const status = session.status === 'complete' && session.payment_status === 'unpaid'
+    ? 'processing'
+    : session.payment_status ?? session.status ?? 'unknown';
   const owner = session.metadata?.supabase_user_id ?? '';
 
   // The session must belong to the caller. A genuine session for a DIFFERENT
-  // user is a terminal 403 — never confirm someone else's purchase.
+  // user is a terminal 403 — never confirm someone else's purchase, and say
+  // nothing of the session.
   if (owner && owner !== user.id) {
-    return json({ verified: false, product, status, error: 'This checkout session belongs to a different account.' }, 403, headers);
+    return json({ verified: false, error: 'This checkout session belongs to a different account.' }, 403, headers);
   }
   // A session with no bound user (shouldn't happen for account products) is also
   // rejected — we can't attribute it to the caller.
   if (!owner) {
-    return json({ verified: false, product, status, error: 'This checkout session is not bound to an account.' }, 403, headers);
+    return json({ verified: false, error: 'This checkout session is not bound to an account.' }, 403, headers);
   }
 
   const paid = session.payment_status === 'paid' || session.payment_status === 'no_payment_required';

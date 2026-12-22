@@ -59,6 +59,8 @@ import {
 } from '../_shared/referralEmails.ts';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY')!, { apiVersion: '2023-10-16' });
+/** The version the calls above are pinned to, and the endpoint is made with (scripts/deploy.sh). */
+const NOTICE_API_VERSION = '2023-10-16';
 const webhookSecret = Deno.env.get('STRIPE_WEBHOOK_SECRET')!;
 const DEFAULT_PAYMENT_CURRENCY = 'usd';
 const UUID_PATTERN =
@@ -139,24 +141,26 @@ async function grantCreditsForSessionOnce(
   // per-user claim key (idempotency_key='founder:'||user); this pre-check only
   // skips a doomed RPC round-trip on the common redelivery case.
   if (oncePerUser) {
-    const { data: priorForUser } = await supabase
+    const { data: priorForUser, error: priorErr } = await supabase
       .from('credit_ledger')
       .select('id')
       .eq('source', source)
       .eq('user_id', userId)
       .limit(1)
       .maybeSingle();
+    if (priorErr) throw new Error(`Earlier ${source} lookup failed: ${priorErr.message}`);
     if (priorForUser?.id) {
       console.log(`[stripe-webhook] ${source} already granted to user ${userId} — skipping (once-per-account)`);
       return;
     }
   }
-  const { data: existing } = await supabase
+  const { data: existing, error: existingErr } = await supabase
     .from('credit_ledger')
     .select('id')
     .eq('source', source)
     .eq('metadata->>stripe_session_id', sessionId)
     .maybeSingle();
+  if (existingErr) throw new Error(`Earlier ${source} lookup failed: ${existingErr.message}`);
   if (existing?.id) {
     console.log(`[stripe-webhook] ${source} for session ${sessionId} already granted — skipping (idempotent redelivery)`);
     return;
@@ -166,16 +170,20 @@ async function grantCreditsForSessionOnce(
 
 async function findUserIdForStripeCustomer(
   supabase: ReturnType<typeof adminClient>,
+  stripeApi: typeof stripe,
   customerId: string | null,
+  /** The account the subscription names (create-checkout wrote it there), asked for only where the customer names none. */
+  namedUserId: () => Promise<string | null>,
   fallbackEmail?: string | null,
   subscriptionId?: string | null,
 ) {
   if (customerId) {
-    const { data: profile } = await supabase
+    const { data: profile, error: customerErr } = await supabase
       .from('profiles')
       .select('id, is_founder, stripe_subscription_id, tier, banned_at, deleted_at, disabled_at')
       .eq('stripe_customer_id', customerId)
       .maybeSingle();
+    if (customerErr) throw new Error(`Stripe customer profile lookup failed: ${customerErr.message}`);
     if (profile?.id) {
       return {
         userId: profile.id as string,
@@ -225,10 +233,16 @@ async function findUserIdForStripeCustomer(
     }
   }
 
+  // THE ACCOUNT THE SUBSCRIPTION NAMES, and no other: where it names one, no account is looked for by address.
+  const named = await namedUserId();
+  if (named && UUID_PATTERN.test(named)) {
+    return await findBillingProfileByVerifiedUserId(supabase, named, customerId);
+  }
+
   let email = fallbackEmail || null;
   if (!email && customerId) {
     try {
-      const customer = await stripe.customers.retrieve(customerId) as Stripe.Customer;
+      const customer = await stripeApi.customers.retrieve(customerId) as Stripe.Customer;
       email = customer.email || null;
     } catch (e) {
       // Log only the message — the raw Stripe error object can echo customer PII.
@@ -245,21 +259,22 @@ async function findUserIdForStripeCustomer(
   // case-sensitive exact equality rather than risk a wrong-profile match.
   const baseQuery = () => supabase
     .from('profiles')
-    .select('id, is_founder, stripe_subscription_id, tier, banned_at, deleted_at, disabled_at');
-  const { data: profile } = email.includes('*')
+    .select('id, is_founder, stripe_customer_id, stripe_subscription_id, tier, banned_at, deleted_at, disabled_at');
+  const { data: profile, error: emailErr } = email.includes('*')
     ? await baseQuery().eq('email', email).maybeSingle()
     : await baseQuery().ilike('email', email.replace(/([\\%_])/g, '\\$1')).maybeSingle();
+  // PGRST116: more than one account has the address, so it names none.
+  if (emailErr && emailErr.code !== 'PGRST116') {
+    throw new Error(`Stripe address profile lookup failed: ${emailErr.message}`);
+  }
   if (!profile?.id) return null;
+  // An account that names another customer is not this customer's.
+  if (customerId && profile.stripe_customer_id && profile.stripe_customer_id !== customerId) return null;
 
   const isActive = profile.banned_at == null
     && profile.deleted_at == null
     && profile.disabled_at == null;
-  if (customerId && isActive) {
-    const { error } = await supabase.from('profiles')
-      .update({ stripe_customer_id: customerId })
-      .eq('id', profile.id);
-    if (error) throw new Error(`Stripe customer binding failed: ${error.message}`);
-  }
+  if (customerId && isActive) await bindCustomerWhereNone(supabase, profile.id as string, customerId);
   return {
     userId: profile.id as string,
     isFounder: Boolean(profile.is_founder),
@@ -270,15 +285,27 @@ async function findUserIdForStripeCustomer(
   };
 }
 
+/** Writes the customer on an account that names none; one that names a customer keeps it. */
+async function bindCustomerWhereNone(
+  supabase: ReturnType<typeof adminClient>,
+  userId: string,
+  customerId: string,
+): Promise<void> {
+  const { error } = await supabase.from('profiles')
+    .update({ stripe_customer_id: customerId })
+    .eq('id', userId)
+    .is('stripe_customer_id', null);
+  if (error) throw new Error(`Stripe customer binding failed: ${error.message}`);
+}
+
 async function findBillingProfileByVerifiedUserId(
   supabase: ReturnType<typeof adminClient>,
-  userId: string | null,
-  subscriptionId: string | null,
+  userId: string,
+  customerId: string | null,
 ) {
-  if (!userId || !UUID_PATTERN.test(userId)) return null;
   const { data: profile, error } = await supabase
     .from('profiles')
-    .select('id, is_founder, stripe_subscription_id, tier, banned_at, deleted_at, disabled_at')
+    .select('id, is_founder, stripe_customer_id, stripe_subscription_id, tier, banned_at, deleted_at, disabled_at')
     .eq('id', userId)
     .maybeSingle();
   if (error) throw new Error(`Stripe metadata profile lookup failed: ${error.message}`);
@@ -286,15 +313,160 @@ async function findBillingProfileByVerifiedUserId(
   const isActive = profile.banned_at == null
     && profile.deleted_at == null
     && profile.disabled_at == null;
+  if (customerId && isActive && !profile.stripe_customer_id) {
+    await bindCustomerWhereNone(supabase, profile.id as string, customerId);
+  }
   return {
     userId: profile.id as string,
     isFounder: Boolean(profile.is_founder),
-    stripeSubscriptionId:
-      (profile.stripe_subscription_id as string | null) ?? subscriptionId,
+    // The id the account records, or null.
+    stripeSubscriptionId: (profile.stripe_subscription_id as string | null) ?? null,
     tier: (profile.tier as string | null) ?? null,
     isActive,
     deletionCleanupRequired: profile.deleted_at != null,
   };
+}
+
+/** A subscription to the Surveyor, by what it says of itself: the product create-checkout wrote on it, or its price. */
+function isSurveyorSubscription(subscription: Stripe.Subscription): boolean {
+  if (subscription.metadata?.product === 'surveyor') return true;
+  const surveyorPriceId = Deno.env.get('STRIPE_PRICE_SURVEYOR') || '';
+  return surveyorPriceId !== ''
+    && (subscription.items?.data ?? []).some((item: Stripe.SubscriptionItem) => item.price?.id === surveyorPriceId);
+}
+
+/** How a subscription stands at the payment service: it runs, it is paused, it is over, or none of these. */
+type SubscriptionStanding = 'runs' | 'paused' | 'over' | 'other';
+
+async function subscriptionStanding(
+  stripeApi: typeof stripe,
+  subscriptionId: string,
+): Promise<SubscriptionStanding> {
+  const live = await stripeApi.subscriptions.retrieve(subscriptionId);
+  if (live.status === 'canceled' || live.status === 'incomplete_expired') return 'over';
+  if (live.pause_collection != null) return 'paused';
+  return live.status === 'active' ? 'runs' : 'other';
+}
+
+/**
+ * Lays on a Cartographer's account how its subscription stands. Every write is loud. The one that a later hearing of
+ * the same notice goes by, the tier, comes last where premium is given back: while it is not written, the notice does
+ * the whole again.
+ */
+async function layStanding(
+  supabase: ReturnType<typeof adminClient>,
+  userId: string,
+  subscriptionId: string,
+  stands: 'runs' | 'paused' | 'over',
+  recordedId: string | null,
+): Promise<void> {
+  if (stands === 'runs') {
+    const { error: restoreErr } = await supabase.rpc('restore_premium_settlements', { target_user: userId });
+    if (restoreErr) throw new Error(`Resume restore failed: ${restoreErr.message}`);
+    // Auth metadata is only a UI cache. Update it after the database's atomic
+    // restore (178) has accepted the account, never before.
+    const { error: authErr } = await supabase.auth.admin.updateUserById(userId, { user_metadata: { tier: 'premium' } });
+    if (authErr) throw new Error(`Auth resume-upgrade failed: ${authErr.message}`);
+    const { error: profileErr } = await supabase.from('profiles')
+      .update({ tier: 'premium', premium_downgraded_at: null, premium_retention_expires_at: null })
+      .eq('id', userId);
+    if (profileErr) throw new Error(`Resume profile update failed: ${profileErr.message}`);
+    console.log(`[stripe-webhook] user ${userId} restored to premium: subscription ${subscriptionId} runs`);
+    return;
+  }
+  if (stands === 'paused' && !recordedId) {
+    // An account that records no id gets this one BEFORE the downgrade: the resumption goes by it. The id is KEPT
+    // while the subscription is paused.
+    const { error: recordErr } = await supabase.from('profiles')
+      .update({ stripe_subscription_id: subscriptionId })
+      .eq('id', userId)
+      .is('stripe_subscription_id', null);
+    if (recordErr) throw new Error(`Recording a paused subscription id failed: ${recordErr.message}`);
+  }
+  const { error: downgradeErr } = await supabase.rpc('handle_premium_downgrade', { target_user: userId });
+  if (downgradeErr) throw new Error(`Premium downgrade failed: ${downgradeErr.message}`);
+  const { error: authErr } = await supabase.auth.admin.updateUserById(userId, { user_metadata: { tier: 'free' } });
+  if (authErr) throw new Error(`Auth downgrade failed: ${authErr.message}`);
+  if (stands === 'over') {
+    const { error: clearErr } = await supabase.from('profiles')
+      .update({ stripe_subscription_id: null })
+      .eq('id', userId)
+      .eq('stripe_subscription_id', subscriptionId);
+    if (clearErr) throw new Error(`Clearing an ended subscription id failed: ${clearErr.message}`);
+  }
+  console.log(`[stripe-webhook] user ${userId} downgraded to free with retention window: subscription ${subscriptionId} is ${stands}`);
+}
+
+/**
+ * TWO NOTICES AT THE SAME MOMENT: after a standing is laid the payment service is asked once more, and what it answers
+ * by then is laid. Once, never again: nothing goes round. Not where the account records another subscription.
+ */
+async function askOnceMore(
+  supabase: ReturnType<typeof adminClient>,
+  stripeApi: typeof stripe,
+  userId: string,
+  subscriptionId: string,
+  laid: SubscriptionStanding,
+): Promise<void> {
+  const now = await subscriptionStanding(stripeApi, subscriptionId);
+  if (now === laid || now === 'other') return;
+  const { data: account, error } = await supabase.from('profiles')
+    .select('is_founder, tier, stripe_subscription_id')
+    .eq('id', userId)
+    .maybeSingle();
+  if (error) throw new Error(`Subscription account lookup failed: ${error.message}`);
+  if (!account || account.is_founder) return;
+  const recordedId = (account.stripe_subscription_id as string | null) ?? null;
+  if (recordedId && recordedId !== subscriptionId) return;
+  if ((account.tier === 'premium') === (now === 'runs')) return; // another notice laid it already
+  await layStanding(supabase, userId, subscriptionId, now, recordedId);
+}
+
+/**
+ * A Cartographer plan is taken up by the account that bought it: the subscription and its customer are recorded, the
+ * settlements are given back, and premium comes. One that is PAUSED ALREADY is recorded, and premium comes with its
+ * resumption; the settlements an earlier plan left frozen are given back and frozen anew, with their own window.
+ * Every write is loud, and bears a second run.
+ */
+async function takeUpPlan(
+  supabase: ReturnType<typeof adminClient>,
+  stripeApi: typeof stripe,
+  userId: string,
+  subscriptionId: string | null,
+  paused: boolean,
+  /** The checkout's own customer; left out, the one the account names stays. */
+  customerId?: string | null,
+): Promise<void> {
+  const { error: profileError } = await supabase.from('profiles').update({
+    ...(paused ? {} : { tier: 'premium', premium_downgraded_at: null, premium_retention_expires_at: null }),
+    ...(customerId === undefined ? {} : { stripe_customer_id: customerId }),
+    // Record THIS subscription so a later stale/redelivered .deleted for an
+    // OLD subscription can't downgrade this re-subscribed user (087).
+    stripe_subscription_id: subscriptionId,
+  }).eq('id', userId);
+  if (profileError) throw new Error(`Failed to update premium profile: ${profileError.message}`);
+  const { error: restoreError } = await supabase.rpc('restore_premium_settlements', { target_user: userId });
+  if (restoreError) throw new Error(`Premium restore failed: ${restoreError.message}`);
+  if (paused && subscriptionId) {
+    await layStanding(supabase, userId, subscriptionId, 'paused', subscriptionId);
+  } else {
+    const { error } = await supabase.auth.admin.updateUserById(userId, { user_metadata: { tier: 'premium' } });
+    if (error) throw new Error(`Failed to upgrade user: ${error.message}`);
+    console.log(`User ${userId} upgraded to premium (Cartographer)`);
+  }
+  if (subscriptionId) await askOnceMore(supabase, stripeApi, userId, subscriptionId, paused ? 'paused' : 'runs');
+}
+
+/**
+ * A plan whose checkout's own notice was never heard: a Cartographer subscription that names this account, where the
+ * account records none and is without premium. create-checkout wrote both names on it.
+ */
+function isUnheardPlan(
+  profile: { userId: string; isFounder: boolean; stripeSubscriptionId: string | null; tier: string | null },
+  metadata: Record<string, string> | null | undefined,
+): boolean {
+  return metadata?.supabase_user_id === profile.userId && metadata?.product === 'premium'
+    && !profile.isFounder && !profile.stripeSubscriptionId && profile.tier !== 'premium';
 }
 
 /** One row of the monthly-allowance table: a Stripe price id, what it grants, and
@@ -363,38 +535,36 @@ async function grantMonthlyAllowanceIfNeeded(
   const subscriptionId = typeof invoice.subscription === 'string'
     ? invoice.subscription
     : invoice.subscription?.id ?? null;
-  let profile = await findUserIdForStripeCustomer(
-    supabase,
-    customerId,
-    invoice.customer_email || null,
-    subscriptionId,
-  );
-  if (!profile && subscriptionId) {
-    // A first invoice can arrive before Checkout completion. The subscription
-    // itself carries server-authenticated owner metadata from create-checkout,
-    // so it can recover attribution even after deletion cleared live profile
-    // Stripe ids and before the cleanup job has checkpointed the new id.
+  // A first invoice can arrive before Checkout completion. The subscription
+  // itself carries server-authenticated owner metadata from create-checkout,
+  // so it can recover attribution even after deletion cleared live profile
+  // Stripe ids and before the cleanup job has checkpointed the new id.
+  const namedUserId = async (): Promise<string | null> => {
+    if (!subscriptionId) return null;
     const invoiceWithSubscriptionDetails = invoice as Stripe.Invoice & {
       subscription_details?: {
         metadata?: Record<string, string> | null;
       } | null;
     };
-    let metadataUserId =
+    const metadataUserId =
       invoiceWithSubscriptionDetails.subscription_details?.metadata
         ?.supabase_user_id ?? null;
-    if (!metadataUserId) {
-      const liveSubscription = await stripeApi.subscriptions.retrieve(
-        subscriptionId,
-      );
-      metadataUserId = liveSubscription.metadata?.supabase_user_id ?? null;
-    }
-    profile = await findBillingProfileByVerifiedUserId(
-      supabase,
-      metadataUserId,
+    if (metadataUserId) return metadataUserId;
+    const liveSubscription = await stripeApi.subscriptions.retrieve(
       subscriptionId,
     );
-  }
+    return liveSubscription.metadata?.supabase_user_id ?? null;
+  };
+  const profile = await findUserIdForStripeCustomer(
+    supabase,
+    stripeApi,
+    customerId,
+    namedUserId,
+    invoice.customer_email || null,
+    subscriptionId,
+  );
   if (!profile?.userId) {
+    if (!subscriptionId) return null; // a bill of no plan, to somebody who has no account here
     throw new Error(`Monthly allowance invoice ${invoice.id} has no matching profile`);
   }
   if (!profile.isActive) return profile;
@@ -479,11 +649,12 @@ async function grantMonthlyAllowanceIfNeeded(
   // invoice must not clobber the current sub back to a cancelled one and re-arm a
   // stale customer.subscription.deleted. The authoritative "current sub" write is
   // the checkout premium branch (on subscribe/re-subscribe); invoices only fill
-  // the gap once, when nothing is recorded yet.
+  // the gap once, when nothing is recorded yet, and only for an account that is
+  // premium.
   const renewalSubId = typeof invoice.subscription === 'string'
     ? invoice.subscription
     : invoice.subscription?.id || null;
-  if (renewalSubId && !profile.stripeSubscriptionId) {
+  if (renewalSubId && !profile.stripeSubscriptionId && profile.tier === 'premium') {
     const { error: subErr } = await supabase.from('profiles')
       .update({ stripe_subscription_id: renewalSubId })
       .eq('id', profile.userId)
@@ -491,12 +662,13 @@ async function grantMonthlyAllowanceIfNeeded(
     if (subErr) throw new Error(`Recording subscription id failed: ${subErr.message}`);
   }
 
-  const { data: existing } = await supabase
+  const { data: existing, error: existingErr } = await supabase
     .from('credit_ledger')
     .select('id')
     .eq('source', 'monthly_allowance')
     .eq('metadata->>stripe_invoice_id', invoice.id)
     .maybeSingle();
+  if (existingErr) throw new Error(`Earlier monthly_allowance lookup failed: ${existingErr.message}`);
   if (existing?.id) return profile;
 
   const firstLine = invoice.lines?.data?.[0];
@@ -609,10 +781,11 @@ async function ensureStripeCustomerForUser(
 
   // Lost the race: re-read the winner's customer id (our created customer
   // stays an unbound Stripe record — harmless, and visible in Stripe search).
-  const { data: fresh } = await supabase.from('profiles')
+  const { data: fresh, error: freshErr } = await supabase.from('profiles')
     .select('stripe_customer_id')
     .eq('id', userId)
     .maybeSingle();
+  if (freshErr) throw new Error(`Referral customer lookup failed: ${freshErr.message}`);
   return (fresh?.stripe_customer_id as string | null) ?? customer.id;
 }
 
@@ -629,6 +802,9 @@ async function applyReferralReward(
   party: ReferralParty,
   userId: string,
 ): Promise<ReferralRewardKind> {
+  if (!await billingAccountIsActive(supabase, userId, 'referral_reward')) {
+    throw new Error('Referral party account is not active');
+  }
   const { data: profile, error: profileErr } = await supabase.from('profiles')
     .select('id, is_founder, stripe_customer_id')
     .eq('id', userId)
@@ -644,12 +820,14 @@ async function applyReferralReward(
     // grantCreditsForSessionOnce's discipline so even a re-entered reward step
     // (operator replay) cannot double-grant.
     const partyKey = `${referralId}:${party}`;
-    const { data: existing } = await supabase
+    const { data: existing, error: existingErr } = await supabase
       .from('credit_ledger')
       .select('id')
       .eq('source', 'referral_reward')
       .eq('metadata->>referral_party_key', partyKey)
       .maybeSingle();
+    // The referral was claimed once, before this, and no later notice claims it again: the reward is given by that.
+    if (existingErr) logError('stripe-webhook', userId, existingErr.message, { stage: 'earlier_grant_lookup', source: 'referral_reward', referral_id: referralId });
     if (existing?.id) {
       console.log(`[stripe-webhook] referral_reward ${partyKey} already granted — skipping`);
     } else {
@@ -802,6 +980,7 @@ async function deductReferralCredits(
   const { data: actor, error: actorErr } = await supabase.from('profiles')
     .select('id')
     .in('role', ['developer', 'admin'])
+    .is('banned_at', null).is('disabled_at', null).is('deleted_at', null) // an account that stands
     .order('created_at', { ascending: true })
     .limit(1)
     .maybeSingle();
@@ -1006,6 +1185,7 @@ async function deductFounderCredits(
   const { data: actor, error: actorErr } = await supabase.from('profiles')
     .select('id')
     .in('role', ['developer', 'admin'])
+    .is('banned_at', null).is('disabled_at', null).is('deleted_at', null) // an account that stands
     .order('created_at', { ascending: true })
     .limit(1)
     .maybeSingle();
@@ -1035,10 +1215,11 @@ async function removeReferralDiscountIfPresent(
   userId: string,
   couponId: string,
 ): Promise<void> {
-  const { data: profile } = await supabase.from('profiles')
+  const { data: profile, error: profileErr } = await supabase.from('profiles')
     .select('stripe_customer_id')
     .eq('id', userId)
     .maybeSingle();
+  if (profileErr) throw new Error(`Referral customer lookup failed: ${profileErr.message}`);
   const customerId = (profile?.stripe_customer_id as string | null) ?? null;
   if (!customerId) {
     // The grant recorded a coupon, so a customer existed then; a missing
@@ -1113,20 +1294,27 @@ async function clawbackReferralByKey(
   return true;
 }
 
+/** A notice about a dispute: it is opened, or its money is taken. Its object is the dispute, not the charge. */
+function isDisputeNotice(event: Stripe.Event): boolean {
+  return event.type === 'charge.dispute.created' || event.type === 'charge.dispute.funds_withdrawn';
+}
+
 /**
  * Resolve the invoice/session ids a charge-level event (refund / dispute)
- * could have rewarded under. A subscription charge carries its invoice id; a
+ * could have rewarded under. A subscription charge carries its invoice id, and
+ * a plan's first one its checkout session as well; a
  * founder checkout charge carries none, so its checkout session is looked up
- * by payment_intent (the session id was the grant's claim key). Most refunds
- * touch payments that never rewarded a referral — those keys simply read
- * no_granted_referral downstream.
+ * by payment_intent (the session id was the grant's claim key). A payment with
+ * no checkout session is an automatic reload's, and its key is the payment
+ * itself. Most refunds touch payments that never rewarded a referral — those
+ * keys simply read no_granted_referral downstream.
  */
 async function resolveChargeClawbackKeys(
   event: Stripe.Event,
   stripeApi: typeof stripe,
 ): Promise<string[]> {
   let charge: Stripe.Charge | null;
-  if (event.type === 'charge.dispute.created') {
+  if (isDisputeNotice(event)) {
     const dispute = event.data.object as Stripe.Dispute;
     charge = typeof dispute.charge === 'string'
       ? await stripeApi.charges.retrieve(dispute.charge)
@@ -1137,7 +1325,15 @@ async function resolveChargeClawbackKeys(
   if (!charge) return [];
 
   const invoiceId = typeof charge.invoice === 'string' ? charge.invoice : charge.invoice?.id ?? null;
-  if (invoiceId) return [invoiceId];
+  if (invoiceId) {
+    // A plan's FIRST bill was paid through its checkout: what was given under that session is given for it too.
+    const bill = typeof charge.invoice === 'string' ? await stripeApi.invoices.retrieve(invoiceId) : charge.invoice!;
+    const subscriptionId = typeof bill.subscription === 'string' ? bill.subscription : bill.subscription?.id ?? null;
+    if (bill.billing_reason !== 'subscription_create' || !subscriptionId) return [invoiceId];
+    const first = await stripeApi.checkout.sessions.list({ subscription: subscriptionId, limit: 1 });
+    const firstId = first?.data?.[0]?.id;
+    return firstId ? [invoiceId, firstId] : [invoiceId];
+  }
 
   const paymentIntent = typeof charge.payment_intent === 'string'
     ? charge.payment_intent
@@ -1145,14 +1341,14 @@ async function resolveChargeClawbackKeys(
   if (!paymentIntent) return [];
   const sessions = await stripeApi.checkout.sessions.list({ payment_intent: paymentIntent, limit: 1 });
   const sessionId = sessions?.data?.[0]?.id;
-  return sessionId ? [sessionId] : [];
+  return [sessionId ?? paymentIntent];
 }
 
 /** The named reversal classes a charge-level event can carry (Wave 8 H20/M22). */
 export type ChargeReversalClass = 'full_refund' | 'partial_refund' | 'dispute';
 
 /**
- * Name the reversal class of a charge.refunded / charge.dispute.created event:
+ * Name the reversal class of a charge.refunded / charge.dispute.* event:
  * 'dispute' for dispute events; for refunds, amount_refunded vs amount decides
  * 'partial_refund' (walked back in part) vs 'full_refund'. Classification is
  * OBSERVATIONAL ONLY — BY POLICY (red-team CRIT-1, ruling 2026-07-26) every
@@ -1170,7 +1366,7 @@ export function classifyChargeReversal(
   charge?: Stripe.Charge | null,
 ): ChargeReversalClass {
   try {
-    if (event.type === 'charge.dispute.created') return 'dispute';
+    if (isDisputeNotice(event)) return 'dispute';
     const c = charge ?? (event.data.object as Stripe.Charge);
     const refunded = typeof c?.amount_refunded === 'number' ? c.amount_refunded : null;
     const total = typeof c?.amount === 'number' ? c.amount : null;
@@ -1187,11 +1383,9 @@ export function classifyChargeReversal(
 //
 // create-checkout reserved the seat (reserve_redemption) and stamped the
 // session id (bind_redemption_session). When the PAID session completes,
-// apply_redemption flips reserved → applied exactly once — that flip is the
-// AUTHORITATIVE claim for this money: system_grant_credits takes NO atomic
-// claim for source 'redeem_code' (024's delivery-key list), so the RPC's
-// claim-once plus the ledger pre-check in grantCreditsForSessionOnce carry
-// the idempotency, mirroring the referral_reward discipline exactly.
+// apply_redemption flips reserved → applied once, and answers the same for that
+// session again (246). The credits are given once by system_grant_credits' own
+// claim, whose key for 'redeem_code' is the session (246).
 //
 //   * kind='credits'    → grant credit_amount through the same idempotent
 //                         session-scoped path the credit packs use.
@@ -1199,12 +1393,8 @@ export function classifyChargeReversal(
 //                         the checkout session itself (server-attached by
 //                         create-checkout; never allow_promotion_codes).
 //
-// FAILURE POSTURE (mirrors the referral grant): a TRANSPORT failure on the
-// apply RPC throws (non-2xx → Stripe redelivers; nothing was claimed). A
-// credits-grant failure AFTER the claim logs instead of throwing — the
-// redelivered event would read no_reserved_redemption and never re-run the
-// grant, so the throw buys no retry; the applied redemptions row with no
-// matching credit_ledger row is the operator's remediation surface.
+// FAILURE POSTURE: a failure of the apply RPC or of the grant throws (non-2xx →
+// Stripe redelivers), and the notice, heard again, does the whole once.
 //
 // RED-TEAM NOTE: a session carrying a redeem discount can complete at $0.
 // That must fulfil the PURCHASE (the customer legitimately paid with the
@@ -1245,14 +1435,8 @@ async function applyRedemptionIfBound(
     });
     return;
   }
-  try {
-    await grantCreditsForSessionOnce(supabase, userId, creditAmount, 'redeem_code', sessionId);
-  } catch (err) {
-    // Post-claim: log, don't throw (see the failure-posture note above).
-    logError('stripe-webhook', userId, err, {
-      stage: 'redeem_grant', redemption_id: redemption.redemption_id,
-    });
-  }
+  // Thrown on, so that the notice comes again: the seat answers it the same, and the grant is made once (246).
+  await grantCreditsForSessionOnce(supabase, userId, creditAmount, 'redeem_code', sessionId);
 }
 
 // The durable single-dossier export-rights helpers (migration 108) are defined
@@ -1325,6 +1509,12 @@ export async function handleStripeWebhook(
   } catch (err) {
     logError('stripe-webhook', null, err, { stage: 'signature_verification' });
     return new Response('Invalid signature', { status: 400 });
+  }
+
+  if (event.api_version && event.api_version !== NOTICE_API_VERSION) {
+    logError('stripe-webhook', null, `notice written in version ${event.api_version}, the endpoint is to be made with ${NOTICE_API_VERSION}`, {
+      stage: 'api_version', event_type: event.type,
+    });
   }
 
   const supabase = (deps.adminClient ?? adminClient)();
@@ -1414,7 +1604,7 @@ export async function handleStripeWebhook(
 //       upsert ignoreDuplicates), so a redelivery re-inserts nothing. Stripe may
 //       return no email on a session (rare); we still record when a token hash is
 //       present — the email is audit-only, so its absence never blocks the claim
-//       voucher. A record failure never fails fulfilment of a paid one-shot download.
+//       voucher. A record failure throws, and Stripe sends the event again.
 //   * REFUND / dispute of a single_dossier charge (charge.refunded /
 //     charge.dispute.created) → clawback_dossier_entitlement reverses the durable
 //     right AND poisons the purchase voucher so it can never be retro-claimed
@@ -1472,9 +1662,8 @@ async function grantDossierEntitlementForSession(
  * the load-bearing proof for the retro claim; buyer_email_lower is recorded for
  * AUDIT / SUPPORT ONLY (no claim path reads it). Also writes amount_cents
  * (session.amount_total). Idempotent on the session id (PK) via upsert
- * ignoreDuplicates. NEVER throws: absence of a token (nothing to claim against)
- * skips the record with a warning; an insert error is logged. This is a
- * convenience ledger — its absence must never fail a paid one-shot download.
+ * ignoreDuplicates. Absence of a token (nothing to claim against) skips the record
+ * with a warning; a write that fails is thrown on.
  */
 async function recordAnonymousDossierPurchase(
   supabase: ReturnType<typeof adminClient>,
@@ -1510,14 +1699,8 @@ async function recordAnonymousDossierPurchase(
       // the paid truth; a later delivery must not flip a claimed/refunded row.
       { onConflict: 'stripe_session_id', ignoreDuplicates: true },
     );
-  if (insertErr) {
-    // A failed voucher record is not fatal: the paid download already worked, and
-    // the buyer can still retro-claim once the operator repairs the ledger.
-    logError('stripe-webhook', null, insertErr.message, {
-      stage: 'record_single_dossier_purchase', session_id: session.id,
-    });
-    return;
-  }
+  // The voucher is what this buyer can claim the purchase by: a failure is thrown on, and the event is sent again.
+  if (insertErr) throw new Error(`single_dossier_purchases record failed: ${insertErr.message}`);
   console.log(`[stripe-webhook] anonymous single_dossier purchase recorded for retro-claim: session=${session.id}`);
 }
 
@@ -1547,14 +1730,15 @@ async function clawbackDossierEntitlementForSession(
 }
 
 /**
- * CREDIT-PACK clawback (Wave 8 M2): a refunded/disputed credit-pack charge
- * reverses the FULL granted amount through the narrow system_clawback_credits
- * RPC (migration 190) — one atomic transaction that claims once per session key
- * (mirroring the grant's own delivery claim), writes the reversal ledger row,
- * and refreshes the cache. The balance MAY go negative: the debt nets against
+ * CREDIT clawback (Wave 8 M2; 246): a refunded/disputed charge reverses the FULL
+ * amount of every grant its payment made — a pack and a redeem code by the
+ * checkout session, an automatic reload by its payment, a plan's month by its
+ * bill — through the narrow
+ * system_clawback_credits RPC, one atomic transaction that reverses each grant
+ * once, writes a reversal ledger row for it, and refreshes the cache. The balance MAY go negative: the debt nets against
  * future grants (ruling 2026-07-26; goodwill flows are credit GRANTS, never
  * partial refunds). Run for EVERY candidate key like the dossier clawback —
- * a key that never granted a pack reads no_pack_grant and no-ops; a redelivery
+ * a key that never granted credits reads no_pack_grant and no-ops; a redelivery
  * reads already_clawed_back and no-ops. A transport failure THROWS so Stripe
  * redelivers: the RPC is one transaction, so an error means nothing committed
  * and the retry loses no claim (the dossier/referral posture, NOT the
@@ -1562,7 +1746,7 @@ async function clawbackDossierEntitlementForSession(
  */
 async function clawbackCreditPackForSession(
   supabase: ReturnType<typeof adminClient>,
-  sessionId: string,
+  sessionId: string, // or the payment of an automatic reload, or a bill
   reversalClass: ChargeReversalClass,
 ): Promise<void> {
   const { data: claw, error: clawErr } = await supabase.rpc('system_clawback_credits', {
@@ -1574,7 +1758,7 @@ async function clawbackCreditPackForSession(
     throw new Error(`system_clawback_credits failed: ${clawErr.message}`);
   }
   if (claw?.ok) {
-    console.log(`[stripe-webhook] credit pack clawed back on session ${sessionId}: ${claw.amount} credits reversed for user ${claw.user_id} (balance ${claw.prev} -> ${claw.next})`);
+    console.log(`[stripe-webhook] credits clawed back on ${sessionId}: ${claw.amount} credits reversed for user ${claw.user_id} (balance ${claw.prev} -> ${claw.next})`);
   }
 }
 
@@ -1630,6 +1814,11 @@ interface MoneyEventRow {
   metadata?: Record<string, unknown>;
 }
 
+/** The day a payment was made, in the payment service's seconds; today where it names none. */
+function dayOfPayment(seconds: number | null | undefined): string {
+  return new Date((seconds ?? Date.now() / 1000) * 1000).toISOString();
+}
+
 /** Upsert one money_events row, deduped on event_key (a replayed webhook re-inserts
  *  nothing). NEVER throws — a mirror-write failure is logged, not propagated. */
 async function writeMoneyEvent(
@@ -1648,23 +1837,68 @@ async function writeMoneyEvent(
   }
 }
 
-/** Retrieve a one-time payment's hosted receipt via payment_intent → latest_charge.
- *  One extra Stripe call on the fulfillment path; the caller isolates it so a miss
- *  leaves receipt_url NULL (honest degradation) without dropping the ledger row. */
-async function captureChargeReceipt(
+/** A dispute that is only asked about yet (an inquiry): no money has moved. */
+function isBankQuestion(dispute: Stripe.Dispute): boolean {
+  return typeof dispute.status === 'string' && dispute.status.startsWith('warning_');
+}
+
+type ChargeStanding = {
+  receiptUrl: string | null;
+  chargeId: string | null;
+  /** How the payment stands at the minute it is asked; null: neither returned nor disputed. */
+  reversal: ChargeReversalClass | null;
+};
+
+/** Read a one-time payment's charge via payment_intent → latest_charge: its hosted
+ *  receipt, and whether it was returned or disputed. One Stripe call on the
+ *  fulfillment path. */
+async function readChargeStanding(
   stripeApi: typeof stripe,
   paymentIntentId: string,
-): Promise<{ receiptUrl: string | null; chargeId: string | null }> {
+): Promise<ChargeStanding> {
   const pi = await stripeApi.paymentIntents.retrieve(paymentIntentId, { expand: ['latest_charge'] });
   const charge = pi?.latest_charge;
   if (charge && typeof charge === 'object') {
-    return { receiptUrl: (charge as Stripe.Charge).receipt_url ?? null, chargeId: (charge as Stripe.Charge).id ?? null };
+    const returned = typeof charge.amount_refunded === 'number' && charge.amount_refunded > 0;
+    const disputed = !returned && charge.disputed === true
+      && (await stripeApi.disputes.list({ payment_intent: paymentIntentId, limit: 100 })).data
+        .some((dispute: Stripe.Dispute) => !isBankQuestion(dispute));
+    return {
+      receiptUrl: charge.receipt_url ?? null,
+      chargeId: charge.id ?? null,
+      reversal: returned
+        ? (charge.amount_refunded < charge.amount ? 'partial_refund' : 'full_refund')
+        : disputed ? 'dispute' : null,
+    };
   }
-  return { receiptUrl: null, chargeId: null };
+  return { receiptUrl: null, chargeId: null, reversal: null };
+}
+
+/**
+ * IN ANY ORDER: once a payment has given what it buys, the payment service
+ * is asked how it stands, and one already returned or disputed gives its credits
+ * back at once (system_clawback_credits reverses each grant once). A failure here is
+ * thrown on, and the notice comes again: every step before it bears a second run.
+ */
+async function settlePayment(
+  supabase: ReturnType<typeof adminClient>,
+  stripeApi: typeof stripe,
+  paymentIntentId: string,
+  creditKey: string,
+): Promise<ChargeStanding> {
+  const standing = await readChargeStanding(stripeApi, paymentIntentId);
+  if (standing.reversal) await clawbackCreditPackForSession(supabase, creditKey, standing.reversal);
+  return standing;
+}
+
+/** The mirrored row's status for a payment that stands reversed; nothing for one that does not (the table's 'paid'). */
+function reversedRowStatus(standing: ChargeStanding | null): { status?: 'refunded' | 'disputed' } {
+  if (!standing?.reversal) return {};
+  return { status: standing.reversal === 'dispute' ? 'disputed' : 'refunded' };
 }
 
 /** Mirror ONE checkout fulfillment into money_events (event_key sess:{id}). One-time
- *  products capture the charge receipt (payment_intent → latest_charge); subscription
+ *  products carry the charge's receipt and standing, already read by the caller; subscription
  *  starts capture the hosted invoice receipt (session.invoice). Subscriptions are
  *  mirrored HERE (the *_start row); their renewals come from invoice.paid on
  *  billing_reason='subscription_cycle', so a Checkout-created subscription — which
@@ -1676,6 +1910,8 @@ async function mirrorCheckoutMoneyEvent(
   kind: MoneyEventKind,
   userId: string | null,
   credits: number,
+  standing: ChargeStanding | null = null,
+  paidAt: number | null = null,
 ): Promise<void> {
   try {
     const isSubscription = kind === 'subscription_start' || kind === 'surveyor_start';
@@ -1684,15 +1920,15 @@ async function mirrorCheckoutMoneyEvent(
     const invoiceId = typeof session.invoice === 'string'
       ? session.invoice : session.invoice?.id ?? null;
 
-    let receiptUrl: string | null = null;
-    let chargeId: string | null = null;
+    let receiptUrl: string | null = standing?.receiptUrl ?? null;
+    let chargeId: string | null = standing?.chargeId ?? null;
     try {
       if (isSubscription && invoiceId) {
         const inv = await stripeApi.invoices.retrieve(invoiceId);
         receiptUrl = inv?.hosted_invoice_url ?? null;
         chargeId = typeof inv?.charge === 'string' ? inv.charge : (inv?.charge as Stripe.Charge | null)?.id ?? null;
-      } else if (!isSubscription && paymentIntentId) {
-        const cap = await captureChargeReceipt(stripeApi, paymentIntentId);
+      } else if (!isSubscription && paymentIntentId && !standing) {
+        const cap = await readChargeStanding(stripeApi, paymentIntentId);
         receiptUrl = cap.receiptUrl;
         chargeId = cap.chargeId;
       }
@@ -1705,7 +1941,7 @@ async function mirrorCheckoutMoneyEvent(
     await writeMoneyEvent(supabase, {
       event_key: `sess:${session.id}`,
       user_id: userId,
-      occurred_at: new Date().toISOString(),
+      occurred_at: dayOfPayment(paidAt),
       kind,
       amount_cents: typeof session.amount_total === 'number' ? session.amount_total : 0,
       currency: session.currency ?? 'usd',
@@ -1715,6 +1951,7 @@ async function mirrorCheckoutMoneyEvent(
       stripe_invoice_id: invoiceId,
       stripe_payment_intent_id: paymentIntentId,
       stripe_charge_id: chargeId,
+      ...reversedRowStatus(standing),
     });
   } catch (err) {
     logError('stripe-webhook', userId, err, { stage: 'mirror_checkout_money_event', session_id: session.id, kind });
@@ -1728,12 +1965,13 @@ async function mirrorInvoiceMoneyEvent(
   invoice: Stripe.Invoice,
   userId: string,
   kind: MoneyEventKind,
+  standing: ChargeStanding | null,
 ): Promise<void> {
   try {
     await writeMoneyEvent(supabase, {
       event_key: `inv:${invoice.id}`,
       user_id: userId,
-      occurred_at: new Date().toISOString(),
+      occurred_at: dayOfPayment(invoice.status_transitions?.paid_at),
       kind,
       amount_cents: typeof invoice.amount_paid === 'number' ? invoice.amount_paid : 0,
       currency: invoice.currency ?? 'usd',
@@ -1744,6 +1982,7 @@ async function mirrorInvoiceMoneyEvent(
         ? invoice.payment_intent : invoice.payment_intent?.id ?? null,
       stripe_charge_id: typeof invoice.charge === 'string'
         ? invoice.charge : (invoice.charge as Stripe.Charge | null)?.id ?? null,
+      ...reversedRowStatus(standing),
     });
   } catch (err) {
     logError('stripe-webhook', userId, err, { stage: 'mirror_invoice_money_event', invoice_id: invoice.id, kind });
@@ -1751,7 +1990,7 @@ async function mirrorInvoiceMoneyEvent(
 }
 
 /** Flip the mirrored row's status on a refund/dispute. Keyed on the SAME candidate
- *  keys resolveChargeClawbackKeys already computes (sess:/inv: forms) — the one
+ *  keys resolveChargeClawbackKeys already computes (sess:/inv:/pi: forms) — the one
  *  sanctioned mutation on money_events. NEVER throws (a status-mirror failure must
  *  not stall the referral/dossier/founder clawbacks running alongside it). */
 async function flipMoneyEventStatus(
@@ -1761,7 +2000,7 @@ async function flipMoneyEventStatus(
 ): Promise<void> {
   if (keys.length === 0) return;
   try {
-    const eventKeys = keys.flatMap((k) => [`sess:${k}`, `inv:${k}`]);
+    const eventKeys = keys.flatMap((k) => [`sess:${k}`, `inv:${k}`, `pi:${k}`]);
     const { error } = await supabase
       .from('money_events')
       .update({ status })
@@ -1983,6 +2222,8 @@ type PaymentRefundContext = {
 
 type RecordedPaymentRefundObligation = PaymentRefundRequestIdentity & {
   status: PaymentRefundStatus;
+  /** Whom and what the obligation's own row names, where it names them. */
+  links: Pick<PaymentRefundContext, 'userId' | 'attemptId' | 'checkoutSessionId'>;
 };
 
 const PAYMENT_REFUND_STATUSES = new Set<PaymentRefundStatus>([
@@ -2039,7 +2280,14 @@ async function recordPaymentRefundObligation(
     purpose?: unknown;
     amount_cents?: unknown;
     reason?: unknown;
+    user_id?: unknown;
+    attempt_id?: unknown;
+    checkout_session_id?: unknown;
   } | null;
+  const links: RecordedPaymentRefundObligation['links'] = {};
+  if (typeof row?.user_id === 'string') links.userId = row.user_id;
+  if (typeof row?.attempt_id === 'string') links.attemptId = row.attempt_id;
+  if (typeof row?.checkout_session_id === 'string') links.checkoutSessionId = row.checkout_session_id;
   const identity: PaymentRefundRequestIdentity = {
     payment_intent_id: typeof row?.payment_intent_id === 'string'
       ? row.payment_intent_id
@@ -2056,6 +2304,7 @@ async function recordPaymentRefundObligation(
   return {
     ...identity,
     status: paymentRefundStatus(row?.status ?? status),
+    links,
   };
 }
 
@@ -2258,17 +2507,17 @@ async function handlePaymentRefundLifecycle(
     attemptId: refund.metadata?.attempt_id || null,
     checkoutSessionId: refund.metadata?.checkout_session_id || null,
   };
-  const effectiveStatus = (await recordPaymentRefundObligation(
+  const { status: effectiveStatus, links } = await recordPaymentRefundObligation(
     supabase,
     context,
     paymentRefundStatus(refund.status),
     refund.id,
     refund.failure_reason ?? null,
     new Date(event.created * 1000).toISOString(),
-  )).status;
+  );
   const eventKey = refundLedgerEventKey(purpose, paymentIntentId);
   if (effectiveStatus === 'succeeded') {
-    await mirrorSucceededPaymentRefund(supabase, context);
+    await mirrorSucceededPaymentRefund(supabase, { ...context, ...links });
   } else if (effectiveStatus === 'failed' || effectiveStatus === 'canceled') {
     await setRefundMoneyEventStatus(supabase, eventKey, 'reversed');
     logError('stripe-webhook', context.userId ?? null, 'tracked refund failed; manual reimbursement required', {
@@ -2344,6 +2593,41 @@ async function closeInactiveStripeBillingIdentity(
       if (!stripeResourceAlreadyAbsent(error)) throw error;
     }
   }
+}
+
+/**
+ * An account switched off, not deleted, whose billing was ended above, names what was ended no more; and where its plan
+ * was among it, it is without the plan. Switched on again it buys as any other. Every write is loud.
+ */
+async function forgetClosedBilling(
+  supabase: ReturnType<typeof adminClient>,
+  userId: string,
+  subscriptionId: string | null,
+  customerId: string | null,
+): Promise<void> {
+  const { data: account, error: readErr } = await supabase.from('profiles')
+    .select('tier, is_founder, stripe_customer_id, stripe_subscription_id')
+    .eq('id', userId)
+    .maybeSingle();
+  if (readErr) throw new Error(`Closed billing lookup failed: ${readErr.message}`);
+  if (!account) return;
+  // A customer taken away takes every subscription of its own with it.
+  const customerGone = customerId != null && account.stripe_customer_id === customerId;
+  const planGone = account.stripe_subscription_id != null
+    && (customerGone || account.stripe_subscription_id === subscriptionId);
+  if (!customerGone && !planGone) return;
+  // The plan first: while the ids stand, the same notice does the whole again.
+  if (planGone && account.tier === 'premium' && !account.is_founder) {
+    const { error: downgradeErr } = await supabase.rpc('handle_premium_downgrade', { target_user: userId });
+    if (downgradeErr) throw new Error(`Closed billing downgrade failed: ${downgradeErr.message}`);
+  }
+  const { error: forgetErr } = await supabase.from('profiles')
+    .update({
+      ...(customerGone ? { stripe_customer_id: null } : {}),
+      ...(planGone ? { stripe_subscription_id: null } : {}),
+    })
+    .eq('id', userId);
+  if (forgetErr) throw new Error(`Forgetting closed billing failed: ${forgetErr.message}`);
 }
 
 async function inactiveCheckoutPaymentContext(
@@ -2423,6 +2707,7 @@ async function handleInactiveAccountCheckout(
   if (refundContext) {
     await requestDurablePaymentRefund(supabase, stripeApi, refundContext);
   }
+  if (!deletionCleanupRequired) await forgetClosedBilling(supabase, userId, subscriptionId, customerId);
 }
 
 async function handleInactiveAccountInvoice(
@@ -2484,6 +2769,7 @@ async function handleInactiveAccountInvoice(
       userId,
     });
   }
+  if (!deletionCleanupRequired) await forgetClosedBilling(supabase, userId, subscriptionId, customerId);
 }
 
 async function handleInactiveAccountSubscription(
@@ -2511,6 +2797,7 @@ async function handleInactiveAccountSubscription(
     customerId,
     subscriptionAlreadyCanceled: subscription.status === 'canceled',
   });
+  if (!deletionCleanupRequired) await forgetClosedBilling(supabase, userId, subscription.id, customerId);
 }
 
 // ── Auto-reload fulfillment ──────────────────────────────────────────────────
@@ -2519,8 +2806,9 @@ async function handleInactiveAccountSubscription(
  * Grant reloaded credits, complete the attempt, and mirror the money event.
  *
  * Grant/bind/complete database failures throw, releasing the event claim so
- * Stripe can redeliver. The credit grant is idempotent on the PaymentIntent key;
- * receipt and ledger mirroring remain best-effort after authoritative steps.
+ * Stripe can redeliver, and so does a failure to read how the payment stands. The
+ * credit grant is idempotent on the PaymentIntent key; the ledger mirror remains
+ * best-effort after authoritative steps.
  */
 async function handleAutoReloadSucceeded(
   supabase: ReturnType<typeof adminClient>,
@@ -2678,27 +2966,20 @@ async function handleAutoReloadSucceeded(
     }
   }
 
-  let receiptUrl: string | null = null;
-  let chargeId: string | null = null;
-  try {
-    const cap = await captureChargeReceipt(stripeApi, pi.id);
-    receiptUrl = cap.receiptUrl;
-    chargeId = cap.chargeId;
-  } catch (err) {
-    logError('stripe-webhook', userId, err, { stage: 'auto_reload_receipt', payment_intent: pi.id });
-  }
+  const standing = await settlePayment(supabase, stripeApi, pi.id, pi.id);
   await writeMoneyEvent(supabase, {
     event_key: `pi:${pi.id}`,
     user_id: userId,
-    occurred_at: new Date().toISOString(),
+    occurred_at: dayOfPayment(pi.created),
     kind: 'auto_reload',
     amount_cents: typeof pi.amount_received === 'number' ? pi.amount_received
       : (typeof pi.amount === 'number' ? pi.amount : 0),
     currency: pi.currency ?? 'usd',
     description: describeMoneyKind('auto_reload', { credits }),
-    receipt_url: receiptUrl,
+    receipt_url: standing.receiptUrl,
     stripe_payment_intent_id: pi.id,
-    stripe_charge_id: chargeId,
+    stripe_charge_id: standing.chargeId,
+    ...reversedRowStatus(standing),
   });
 }
 
@@ -2747,12 +3028,15 @@ async function handleAutoReloadFailed(
     });
     return;
   }
+  // The bank wants the person's own word: the attempt waits for it, and is not resolved. One that has failed stays so.
+  const needsPerson = pi.last_payment_error?.code === 'authentication_required' && attempt.state !== 'failed';
+  const outcome = needsPerson ? 'requires_action' : 'failed';
   const { data: failed, error: failErr } = await supabase
     .from('credit_auto_reload_attempts')
     .update({
-      state: 'failed',
+      state: outcome,
       failure_reason: pi.last_payment_error?.code || 'payment_failed',
-      resolved_at: new Date().toISOString(),
+      ...(needsPerson ? {} : { resolved_at: new Date().toISOString() }),
     })
     .eq('id', attemptId)
     .eq('user_id', userId)
@@ -2763,7 +3047,7 @@ async function handleAutoReloadFailed(
   if (failErr) throw new Error(`Failing auto-reload attempt failed: ${failErr.message}`);
   if (!failed) {
     const current = await readAutoReloadAttempt(supabase, attemptId, 'auto_reload_fail_race');
-    if (current?.state !== 'failed' || current.stripe_payment_intent_id !== pi.id) {
+    if (current?.state !== outcome || current.stripe_payment_intent_id !== pi.id) {
       throw new Error(`Auto-reload attempt ${attemptId} changed before failure resolution`);
     }
   }
@@ -2847,7 +3131,7 @@ async function dispatchStripeEvent(
         });
         if (paidErr) throw new Error(`transfer_case_mark_paid failed: ${paidErr.message}`);
         if (paid?.ok) {
-          await mirrorCheckoutMoneyEvent(supabase, stripeApi, session, 'seat_transfer_payment', session.metadata?.supabase_user_id ?? null, 0);
+          await mirrorCheckoutMoneyEvent(supabase, stripeApi, session, 'seat_transfer_payment', session.metadata?.supabase_user_id ?? null, 0, null, event.created);
         } else {
           // FP-2 (§6.8 family 8): a wrong-state session (aborted/expired, or a stale
           // nominee session superseded by a re-minted one). The seat never moved for THIS
@@ -2871,6 +3155,7 @@ async function dispatchStripeEvent(
         // future event ever revokes. Check the subscription's LIVE status before
         // granting; a dead one is skipped (ack 200 — retrying won't revive it).
         // A throw here (network) is fine: non-2xx → Stripe redelivers.
+        let premiumPaused = false;
         const premiumSubId = typeof session.subscription === 'string'
           ? session.subscription
           : session.subscription?.id || null;
@@ -2880,25 +3165,11 @@ async function dispatchStripeEvent(
             console.log(`[stripe-webhook] session ${session.id} completed but subscription ${premiumSubId} is already ${liveSub.status} (out-of-order delete) — not upgrading user ${userId}`);
             break;
           }
+          premiumPaused = liveSub.pause_collection != null;
         }
 
-        const { error: profileError } = await supabase.from('profiles').update({
-          tier: 'premium',
-          stripe_customer_id: typeof session.customer === 'string' ? session.customer : session.customer?.id || null,
-          // Record THIS subscription so a later stale/redelivered .deleted for an
-          // OLD subscription can't downgrade this re-subscribed user (087).
-          stripe_subscription_id: premiumSubId,
-          premium_downgraded_at: null,
-          premium_retention_expires_at: null,
-        }).eq('id', userId);
-        if (profileError) throw new Error(`Failed to update premium profile: ${profileError.message}`);
-        const { error: restoreError } = await supabase.rpc('restore_premium_settlements', { target_user: userId! });
-        if (restoreError) throw new Error(`Premium restore failed: ${restoreError.message}`);
-        const { error } = await supabase.auth.admin.updateUserById(userId!, {
-          user_metadata: { tier: 'premium' },
-        });
-        if (error) throw new Error(`Failed to upgrade user: ${error.message}`);
-        console.log(`User ${userId} upgraded to premium (Cartographer)`);
+        await takeUpPlan(supabase, stripeApi, userId!, premiumSubId, premiumPaused,
+          typeof session.customer === 'string' ? session.customer : session.customer?.id || null);
       } else if (product === 'founder_lifetime') {
         // Founder Lifetime: $99 one-time. Gives Cartographer access forever +
         // the founder badge. We store tier='premium' (so all the existing
@@ -2973,16 +3244,26 @@ async function dispatchStripeEvent(
         // settlement so verify-single-dossier can read it back keyed on the session.
         // Additive to the entitlement/voucher above and applies to BOTH signed-in
         // and anonymous buyers (the stash was written for any single_dossier that
-        // carried a settlement). Idempotent on replay (same session id → same row);
-        // a bind failure is non-fatal (the client-side stash remains the fallback).
+        // carried a settlement). Idempotent on replay (same session id → same row).
+        // The paid session on the row is also THE TOKEN'S MARK: create-checkout takes
+        // no settlement for it any more. So a purchase that carried none has a row
+        // without one, and a failure here is thrown on, and the event is sent again.
         const dossierToken = session.metadata?.checkout_token;
         if (dossierToken) {
-          const { error: bindErr } = await supabase
+          const { data: bound, error: bindErr } = await supabase
             .from('dossier_purchases')
             .update({ stripe_session_id: session.id })
-            .eq('checkout_token', dossierToken);
-          if (bindErr) {
-            console.warn(`[stripe-webhook] dossier session bind failed for token: ${bindErr.message}`);
+            .eq('checkout_token', dossierToken)
+            .select('checkout_token');
+          if (bindErr) throw new Error(`dossier session bind failed for token: ${bindErr.message}`);
+          if ((bound ?? []).length === 0) {
+            const { error: markErr } = await supabase
+              .from('dossier_purchases')
+              .upsert(
+                { checkout_token: dossierToken, settlement: null, stripe_session_id: session.id },
+                { onConflict: 'checkout_token', ignoreDuplicates: true },
+              );
+            if (markErr) throw new Error(`dossier token mark failed: ${markErr.message}`);
           }
         }
         console.log(`single_dossier purchased: session=${session.id}`);
@@ -3025,6 +3306,15 @@ async function dispatchStripeEvent(
         throw new Error(`Unhandled checkout product: ${product || '(missing)'} (session=${session.id})`);
       }
 
+      // The session's own payment, or a plan's first bill's.
+      let paymentId = typeof session.payment_intent === 'string'
+        ? session.payment_intent : session.payment_intent?.id ?? null;
+      if (!paymentId && session.invoice) {
+        const bill = typeof session.invoice === 'string' ? await stripeApi.invoices.retrieve(session.invoice) : session.invoice;
+        paymentId = typeof bill.payment_intent === 'string' ? bill.payment_intent : bill.payment_intent?.id ?? null;
+      }
+      const standing = paymentId ? await settlePayment(supabase, stripeApi, paymentId, session.id) : null;
+
       // MONEY LEDGER MIRROR (156): one money_events row per successful fulfilment.
       // Runs only after the branches above complete — the unpaid-defer and the
       // out-of-order dead-subscription paths `break` before reaching here, so no
@@ -3037,7 +3327,7 @@ async function dispatchStripeEvent(
       else if (product === 'surveyor') mirrorKind = 'surveyor_start';
       else if (credits > 0) mirrorKind = 'credit_pack';
       if (mirrorKind) {
-        await mirrorCheckoutMoneyEvent(supabase, stripeApi, session, mirrorKind, userId ?? null, credits);
+        await mirrorCheckoutMoneyEvent(supabase, stripeApi, session, mirrorKind, userId || null, credits, standing, event.created);
       }
       break;
     }
@@ -3150,6 +3440,16 @@ async function dispatchStripeEvent(
         );
         break;
       }
+      const billedSubId = typeof invoice.subscription === 'string' ? invoice.subscription : invoice.subscription?.id ?? null;
+      if (profile && billedSubId && isUnheardPlan(profile, invoice.subscription_details?.metadata)) {
+        const stands = await subscriptionStanding(stripeApi, billedSubId);
+        if (stands === 'runs' || stands === 'paused') {
+          await takeUpPlan(supabase, stripeApi, profile.userId, billedSubId, stands === 'paused');
+        }
+      }
+      const billPaymentId = typeof invoice.payment_intent === 'string'
+        ? invoice.payment_intent : invoice.payment_intent?.id ?? null;
+      const standing = profile?.userId && billPaymentId ? await settlePayment(supabase, stripeApi, billPaymentId, invoice.id) : null;
       // MONEY LEDGER (156): mirror RENEWALS only (billing_reason 'subscription_
       // cycle'). The *_start row is written from the checkout session, so a
       // subscription_create invoice must NOT write a second row (a Checkout-created
@@ -3160,7 +3460,7 @@ async function dispatchStripeEvent(
         const renewalLinePriceId = invoice.lines?.data?.[0]?.price?.id ?? null;
         const renewalKind: MoneyEventKind = (surveyorPriceId && renewalLinePriceId === surveyorPriceId)
           ? 'surveyor_renewal' : 'subscription_renewal';
-        await mirrorInvoiceMoneyEvent(supabase, invoice, profile.userId, renewalKind);
+        await mirrorInvoiceMoneyEvent(supabase, invoice, profile.userId, renewalKind, standing);
       }
       // REFERRAL (107): the referee's FIRST paid subscription invoice
       // (billing_reason 'subscription_create' — renewals are 'subscription_
@@ -3185,7 +3485,8 @@ async function dispatchStripeEvent(
     // all of these events concern payments that never rewarded a referral;
     // clawback_referral answers no_granted_referral and the case no-ops.
     case 'charge.refunded':
-    case 'charge.dispute.created': {
+    case 'charge.dispute.created':
+    case 'charge.dispute.funds_withdrawn': {
       // POLICY (CRIT-1; Wave 8 H20/M22 ruling 2026-07-26): the class is named and
       // recorded so the routing is EXPLICIT, and ALL classes — full_refund,
       // partial_refund, dispute — route to the SAME full clawback lattice below.
@@ -3193,6 +3494,13 @@ async function dispatchStripeEvent(
       // are credit GRANTS, never partial refunds, so no partial-clawback path
       // exists BY POLICY. classifyChargeReversal never throws (ambiguity reads
       // as full_refund semantics — which every class receives anyway).
+      // A dispute is heard when it is opened and when its money is taken; both
+      // names run the same way, and each taking back is once by its key.
+      // A bank's QUESTION (status warning_*) has moved no money: nothing is taken.
+      if (isDisputeNotice(event) && isBankQuestion(event.data.object as Stripe.Dispute)) {
+        console.log(`[stripe-webhook] ${event.type} (${event.id}) is a bank's question, no money moved: nothing is taken`);
+        break;
+      }
       const reversalClass = classifyChargeReversal(event);
       console.log(`[stripe-webhook] ${event.type} (${event.id}) classified '${reversalClass}' — routing to the full clawback lattice (all reversal classes claw back fully by policy)`);
       const keys = await resolveChargeClawbackKeys(event, stripeApi);
@@ -3223,16 +3531,16 @@ async function dispatchStripeEvent(
         // TRANSFER clawback (§6.7): a refunded/disputed transfer charge's key is the
         // case's checkout SESSION id — reverse the transfer by its case state.
         await clawbackTransferForSession(supabase, key);
-        // CREDIT-PACK clawback (Wave 8 M2): a refunded/disputed pack charge's key
-        // is the checkout SESSION id — the same id its 'purchase' grant keyed on.
-        // Reverses the FULL granted amount (balance may go negative; the debt nets
-        // against future grants). No-ops for every key that never granted a pack.
+        // CREDIT clawback (Wave 8 M2; 246): the key is the checkout SESSION id its
+        // pack and its redeem code were granted under, an automatic reload's
+        // payment, or the bill of a plan's month. Reverses the FULL granted amount (balance may go negative; the
+        // debt nets against future grants). No-ops for every key that gave none.
         await clawbackCreditPackForSession(supabase, key, reversalClass);
       }
       // MONEY LEDGER (156): flip the mirrored row's status (refund → 'refunded',
       // dispute → 'disputed') on the SAME candidate keys. The one sanctioned
       // mutation on money_events; NEVER-throw so it can't stall the clawbacks above.
-      await flipMoneyEventStatus(supabase, keys, event.type === 'charge.dispute.created' ? 'disputed' : 'refunded');
+      await flipMoneyEventStatus(supabase, keys, isDisputeNotice(event) ? 'disputed' : 'refunded');
       break;
     }
 
@@ -3261,19 +3569,14 @@ async function dispatchStripeEvent(
       const updatedCustomerId = typeof subscription.customer === 'string'
         ? subscription.customer
         : subscription.customer?.id ?? null;
-      let updatedProfile = await findUserIdForStripeCustomer(
+      const updatedProfile = await findUserIdForStripeCustomer(
         supabase,
+        stripeApi,
         updatedCustomerId,
+        () => Promise.resolve(subscription.metadata?.supabase_user_id ?? null),
         null,
         subId,
       );
-      if (!updatedProfile) {
-        updatedProfile = await findBillingProfileByVerifiedUserId(
-          supabase,
-          subscription.metadata?.supabase_user_id ?? null,
-          subId,
-        );
-      }
       if (updatedProfile && !updatedProfile.isActive) {
         await handleInactiveAccountSubscription(
           supabase,
@@ -3289,7 +3592,7 @@ async function dispatchStripeEvent(
       const { data: surveyorRow, error: survProbeErr } = await supabase
         .from('surveyor_entitlements').select('user_id').eq('stripe_subscription_id', subId).maybeSingle();
       if (survProbeErr) throw new Error(`Surveyor sub probe failed: ${survProbeErr.message}`);
-      if (surveyorRow) {
+      if (surveyorRow || isSurveyorSubscription(subscription)) {
         console.log(`[stripe-webhook] subscription.updated ${subId} is a Surveyor sub — pause handling is Cartographer-only, ignoring`);
         break;
       }
@@ -3307,41 +3610,28 @@ async function dispatchStripeEvent(
         break;
       }
 
-      const isPaused = subscription.pause_collection != null;
-      if (isPaused) {
+      // IN ANY ORDER: whatever minute the notice is a picture of, the payment service is asked how the subscription
+      // stands now, and that is laid on the account. A throw here (network) is fine: non-2xx, and the notice comes again.
+      const { userId, tier, stripeSubscriptionId } = updatedProfile;
+      const stands = await subscriptionStanding(stripeApi, subId);
+      if (stands === 'paused' && tier === 'premium') {
         // JUDGMENT (vetoable): reuse handle_premium_downgrade rather than a new
         // pause-specific state — a paused sub IS a loss of premium access, and the
         // downgrade's 3-month retention window protects the user's assets exactly as a
         // cancellation would (a resume within the window restores cleanly). Idempotent:
         // only a currently-premium user downgrades (a redelivered pause no-ops).
-        if (updatedProfile.tier !== 'premium') {
-          console.log(`[stripe-webhook] subscription ${subId} paused but user ${updatedProfile.userId} is already not premium — no-op`);
-          break;
-        }
-        const { error: pauseDowngradeErr } = await supabase.rpc('handle_premium_downgrade', { target_user: updatedProfile.userId });
-        if (pauseDowngradeErr) throw new Error(`Premium pause-downgrade failed: ${pauseDowngradeErr.message}`);
-        const { error: pauseAuthErr } = await supabase.auth.admin.updateUserById(updatedProfile.userId, { user_metadata: { tier: 'free' } });
-        if (pauseAuthErr) throw new Error(`Auth pause-downgrade failed: ${pauseAuthErr.message}`);
-        // The recorded stripe_subscription_id is deliberately KEPT (unlike .deleted) so
-        // a later resume matches it and restores premium.
-        console.log(`[stripe-webhook] user ${updatedProfile.userId} downgraded to free while subscription ${subId} is paused`);
-      } else if (subscription.status === 'active') {
-        // Resume: restore premium ONLY if a prior pause left the user non-premium.
-        // A normal active .updated on an already-premium user is a no-op (the common
-        // case — most .updated events are routine and must not thrash the tier).
-        if (updatedProfile.tier === 'premium') break;
-        const { error: resumeProfileErr } = await supabase.from('profiles')
-          .update({ tier: 'premium', premium_downgraded_at: null, premium_retention_expires_at: null })
-          .eq('id', updatedProfile.userId);
-        if (resumeProfileErr) throw new Error(`Resume profile update failed: ${resumeProfileErr.message}`);
-        const { error: resumeRestoreErr } = await supabase.rpc('restore_premium_settlements', { target_user: updatedProfile.userId });
-        if (resumeRestoreErr) throw new Error(`Resume restore failed: ${resumeRestoreErr.message}`);
-        // Auth metadata is only a UI cache. Update it after the database's
-        // migration-178 inactive-account trigger and atomic restore have accepted
-        // the entitlement, never before.
-        const { error: resumeAuthErr } = await supabase.auth.admin.updateUserById(updatedProfile.userId, { user_metadata: { tier: 'premium' } });
-        if (resumeAuthErr) throw new Error(`Auth resume-upgrade failed: ${resumeAuthErr.message}`);
-        console.log(`[stripe-webhook] user ${updatedProfile.userId} restored to premium after subscription ${subId} resumed`);
+        await layStanding(supabase, userId, subId, stands, stripeSubscriptionId);
+        await askOnceMore(supabase, stripeApi, userId, subId, stands);
+      } else if (stands === 'runs' && tier !== 'premium' && stripeSubscriptionId === subId) {
+        // Resume: premium comes back ONLY to an account that is without it, and only by
+        // the subscription the account records; a new purchase gets its premium from its
+        // checkout's own notice.
+        await layStanding(supabase, userId, subId, stands, stripeSubscriptionId);
+        await askOnceMore(supabase, stripeApi, userId, subId, stands);
+      } else if ((stands === 'runs' || stands === 'paused') && isUnheardPlan(updatedProfile, subscription.metadata)) {
+        await takeUpPlan(supabase, stripeApi, userId, subId, stands === 'paused');
+      } else {
+        console.log(`[stripe-webhook] subscription.updated ${subId} (${stands}) moves nothing for user ${userId}`);
       }
       break;
     }
@@ -3352,19 +3642,14 @@ async function dispatchStripeEvent(
       const customerId = typeof subscription.customer === 'string'
         ? subscription.customer
         : subscription.customer?.id ?? null;
-      let profile = await findUserIdForStripeCustomer(
+      const profile = await findUserIdForStripeCustomer(
         supabase,
+        stripeApi,
         customerId,
+        () => Promise.resolve(subscription.metadata?.supabase_user_id ?? null),
         null,
         subscription.id,
       );
-      if (!profile) {
-        profile = await findBillingProfileByVerifiedUserId(
-          supabase,
-          subscription.metadata?.supabase_user_id ?? null,
-          subscription.id,
-        );
-      }
 
       // SURVEYOR DISCRIMINATION (#16, §14 — must run BEFORE the premium path). A
       // deleted subscription may be a Surveyor sub, not the Cartographer one. Probe
@@ -3386,7 +3671,7 @@ async function dispatchStripeEvent(
         );
         break;
       }
-      if (surveyorRevoked) {
+      if (surveyorRevoked || isSurveyorSubscription(subscription)) {
         console.log(`[stripe-webhook] subscription ${subscription.id} deleted → Surveyor entitlement revoked (not a Cartographer downgrade)`);
         break;
       }
@@ -3408,6 +3693,12 @@ async function dispatchStripeEvent(
         // must not re-run handle_premium_downgrade (which would re-stamp the
         // retention window each time). Only a currently-premium user downgrades.
         if (profile.tier !== 'premium') {
+          // Paused before it ended: the id kept for a resumption goes with it.
+          const { error: endedClearErr } = await supabase.from('profiles')
+            .update({ stripe_subscription_id: null })
+            .eq('id', profile.userId)
+            .eq('stripe_subscription_id', subscription.id);
+          if (endedClearErr) throw new Error(`Clearing an ended subscription id failed: ${endedClearErr.message}`);
           console.log(`User ${profile.userId} is already not premium; ignoring subscription.deleted ${subscription.id}`);
           break;
         }

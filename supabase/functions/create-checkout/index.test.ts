@@ -41,6 +41,9 @@ const { handleCreateCheckout } = await import('./index.ts');
 // back so nothing this suite supplied is visible while any OTHER suite runs.
 scopedEnv.release();
 
+/** No purchase was paid with the token: the paid purchases' record, asked by its hash. */
+const NONE = () => Promise.resolve({ data: [], error: null });
+
 /** Recording Stripe stub: captures the params handed to checkout.sessions.create. */
 function makeStripe() {
   const created: Array<Record<string, unknown>> = [];
@@ -57,12 +60,14 @@ function makeStripe() {
         return Promise.resolve({ id, deleted: true });
       },
     },
+    subscriptions: { list: () => Promise.resolve({ data: [] }) }, // no plan stands
     checkout: {
       sessions: {
         create: (params: Record<string, unknown>) => {
           created.push(params);
           return Promise.resolve({ url: 'https://stripe.test/session', id: 'cs_stub' });
         },
+        list: () => Promise.resolve({ data: [] }), // and no other page is open
       },
     },
   };
@@ -102,7 +107,7 @@ function makeAdminClient(
   // deno-lint-ignore no-explicit-any
   return (): any => ({
     from: (_t: string) => ({
-      select: () => ({ eq: () => ({ single: () => Promise.resolve({
+      select: () => ({ eq: () => ({ limit: NONE, single: () => Promise.resolve({
         data: {
           stripe_customer_id: customerId,
           banned_at: null,
@@ -114,7 +119,8 @@ function makeAdminClient(
       update: () => ({ eq: () => Promise.resolve({ error: null }) }),
     }),
     rpc: (fn: string) => Promise.resolve(
-      fn === 'founder_seats_taken'
+      fn === 'ingest_check_rate' ? { data: true, error: null }
+        : fn === 'founder_seats_taken'
         ? { data: seatsTaken, error: null }
         : { data: null, error: { message: `unexpected rpc ${fn}` } },
     ),
@@ -308,10 +314,11 @@ function makeRedeemAdminClient(cfg: {
   // deno-lint-ignore no-explicit-any
   const client: any = {
     from: (_t: string) => ({
-      select: () => ({ eq: () => ({ single: () => Promise.resolve({ data: { stripe_customer_id: 'cus_existing' }, error: null }) }) }),
+      select: () => ({ eq: () => ({ limit: NONE, single: () => Promise.resolve({ data: { stripe_customer_id: 'cus_existing' }, error: null }) }) }),
       update: () => ({ eq: () => Promise.resolve({ error: null }) }),
     }),
     rpc: (fn: string, args: Record<string, unknown> = {}) => {
+      if (fn === 'ingest_check_rate') return Promise.resolve({ data: true, error: null }); // under the account's count
       rpcCalls.push({ fn, args });
       if (fn === 'founder_seats_taken') return Promise.resolve({ data: 0, error: null });
       if (fn === 'reserve_redemption') {
@@ -430,7 +437,9 @@ function makeCodeWorld(older: 'open' | 'expired' | 'paid' | 'unpaid' | 'unreacha
   // deno-lint-ignore no-explicit-any
   const stripeClient: any = {
     customers: { create: () => Promise.resolve({ id: 'cus_new' }), del: () => Promise.resolve({}) },
+    subscriptions: { list: () => Promise.resolve({ data: [] }) }, // no plan stands
     checkout: { sessions: {
+      list: () => Promise.resolve({ data: [] }), // the older page is the code's own matter here
       create: (params: Record<string, unknown>) => {
         created.push(params);
         log.push('create');
@@ -450,6 +459,7 @@ function makeCodeWorld(older: 'open' | 'expired' | 'paid' | 'unpaid' | 'unreacha
     } },
   };
   const answer = (fn: string, args: Record<string, unknown>) => {
+    if (fn === 'ingest_check_rate') return true; // under the account's count
     log.push(fn);
     if (fn === 'reserve_redemption') {
       if (state.row === 'applied') return { ok: false, reason: 'already_used' };
@@ -472,7 +482,7 @@ function makeCodeWorld(older: 'open' | 'expired' | 'paid' | 'unpaid' | 'unreacha
   // deno-lint-ignore no-explicit-any
   const admin: any = {
     from: () => ({
-      select: () => ({ eq: () => ({ single: () => Promise.resolve({ data: { stripe_customer_id: 'cus_existing' }, error: null }) }) }),
+      select: () => ({ eq: () => ({ limit: NONE, single: () => Promise.resolve({ data: { stripe_customer_id: 'cus_existing' }, error: null }) }) }),
       update: () => ({ eq: () => Promise.resolve({ error: null }) }),
     }),
     rpc: (fn: string, args: Record<string, unknown> = {}) => Promise.resolve({ data: answer(fn, args), error: null }),
@@ -566,7 +576,7 @@ scopedEnv.test('an admin-lookup failure FAILS CLOSED (400, no session)', async (
   // deno-lint-ignore no-explicit-any
   const adminClient = (): any => ({
     from: () => ({
-      select: () => ({ eq: () => ({ single: () => Promise.resolve({ data: null, error: { message: 'profiles unavailable' } }) }) }),
+      select: () => ({ eq: () => ({ limit: NONE, single: () => Promise.resolve({ data: null, error: { message: 'profiles unavailable' } }) }) }),
       update: () => ({ eq: () => Promise.resolve({ error: { message: 'profiles unavailable' } }) }),
     }),
     rpc: () => Promise.resolve({ data: null, error: { message: 'counter unavailable' } }),
@@ -597,6 +607,7 @@ function makeSaveAdminClient(save: { id: string; user_id: string } | null) {
     from: (table: string) => ({
       select: (_cols?: string) => ({
         eq: (_col: string, val: string) => ({
+          limit: NONE,
           // profiles read → stripe_customer_id via .single()
           single: () => Promise.resolve({ data: { stripe_customer_id: 'cus_existing' }, error: null }),
           // settlements read → id + user_id via .maybeSingle()
@@ -612,7 +623,8 @@ function makeSaveAdminClient(save: { id: string; user_id: string } | null) {
       update: () => ({ eq: () => Promise.resolve({ error: null }) }),
     }),
     rpc: (fn: string) => Promise.resolve(
-      fn === 'founder_seats_taken' ? { data: 0, error: null } : { data: null, error: { message: `unexpected rpc ${fn}` } },
+      fn === 'ingest_check_rate' ? { data: true, error: null }
+        : fn === 'founder_seats_taken' ? { data: 0, error: null } : { data: null, error: { message: `unexpected rpc ${fn}` } },
     ),
   });
   return { factory, settlementLookups };
@@ -702,7 +714,7 @@ scopedEnv.test('a signed-in single_dossier WITHOUT a saveId stays valid (one-sho
   assertEquals(admin.settlementLookups.length, 0);     // no ownership read attempted
 });
 
-scopedEnv.test('an ANONYMOUS single_dossier IGNORES saveId (never reads settlements, empty save_id)', async () => {
+scopedEnv.test('an ANONYMOUS single_dossier with a saveId is refused (400): a saved settlement is its account\'s (never reads settlements)', async () => {
   const stripe = makeStripe();
   const token = 'x'.repeat(40);
   const admin = makeSaveAdminClient({ id: 'save_1', user_id: 'whoever' });
@@ -710,10 +722,8 @@ scopedEnv.test('an ANONYMOUS single_dossier IGNORES saveId (never reads settleme
     req({ product: 'single_dossier', checkoutToken: token, saveId: 'save_1' }),  // no auth → anonymous
     { stripeClient: stripe.stripeClient, userClient: makeUserClient(null), adminClient: admin.factory },
   );
-  assertEquals(res.status, 200);
-  const metadata = (stripe.created[0].metadata as Record<string, string>);
-  assertEquals(metadata.anonymous, 'true');
-  assertEquals(metadata.save_id, '');                  // anonymous never binds durable rights
+  assertEquals(res.status, 400);
+  assertEquals(stripe.created.length, 0);              // nothing is sold
   assertEquals(admin.settlementLookups.length, 0);     // anonymous never reads settlements
 });
 
@@ -733,7 +743,7 @@ function makeStashAdmin() {
         upserts.push({ row, opts });
         return Promise.resolve({ error: null });
       },
-      select: () => ({ eq: () => ({ single: () => Promise.resolve({ data: { stripe_customer_id: null }, error: null }) }) }),
+      select: () => ({ eq: () => ({ limit: NONE, single: () => Promise.resolve({ data: { stripe_customer_id: null }, error: null }) }) }),
       update: () => ({ eq: () => Promise.resolve({ error: null }) }),
     }),
     rpc: (_fn: string) => Promise.resolve({ data: 0, error: null }),
@@ -744,7 +754,7 @@ function makeStashAdmin() {
 scopedEnv.test('an OVERSIZED settlement is rejected (413) BEFORE any Stripe call or persist', async () => {
   const stripe = makeStripe();
   const admin = makeStashAdmin();
-  const huge = { blob: 'x'.repeat(520 * 1024) };   // > MAX_DOSSIER_BYTES (512KB)
+  const huge = { blob: 'x'.repeat(1040 * 1024) };   // > MAX_DOSSIER_BYTES (1024KB)
   const res = await handleCreateCheckout(
     req({ product: 'single_dossier', checkoutToken: 't'.repeat(40), settlement: huge }),
     { stripeClient: stripe.stripeClient, userClient: makeUserClient(null), adminClient: admin.adminClient },
