@@ -113,7 +113,8 @@ const TRADE = [
 ];
 // item 5: RECOVERING's v4 is struck where a corrupt official prints; kept where none
 const CRIME_POOL = 'DS-POW-6::capture pressure RECOVERING (strong security, prosperity)';
-const CRIME_STRUCK = ['r2r-metropolis-32', 'r2r-city-6', 'r2r-town-25'];
+// RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2r-city-6 has no corrupt official now; the first r2r city that has.
+const CRIME_STRUCK = ['r2r-metropolis-32', 'r2r-city-9', 'r2r-town-25'];
 const CRIME_KEEP = ['r2r-hamlet-11', 'r2r-village-49'];
 
 describe('BAR3-LABELS-2: the reliance row names its dependents; four labels say what the record holds (L1b, L1c, L3, 4, 5)', () => {
