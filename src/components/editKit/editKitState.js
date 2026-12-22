@@ -7,6 +7,8 @@ import { readEdits, sameField } from '../../domain/editKit/editEntry.js';
 import { partAt } from '../../domain/editKit/partFields.js';
 import { saveDossierPart, setDossierEye, writeSwitchToRow } from '../../lib/dossierEdits.js';
 import { isSaveActive } from '../../lib/saveAccess.js';
+import { partEntriesOf } from '../../store/lastChange.js';
+import { writtenOnce } from './writtenOnce.js';
 
 /**
  * editKit/editKitState.js: THE STATE BEHIND EditKitContext ON THE MAKER'S OWN PAGE (EDIT KIT 1, units K1 and K2).
@@ -319,7 +321,7 @@ export function editKitOwnerOf({ saveId, entry, authId, libraryOwnerId }) {
  *   `record`: the saved record, in which a part is found by its address (an edit whose part is not in it is drawn nowhere).
  */
 export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sharing = null, saveId, overrides, edits, record = null,
-  updateSavedSettlement, setEye = setDossierEye, saveEdits = saveDossierPart, setSwitch = writeSwitchToRow }) {
+  updateSavedSettlement, setEye = setDossierEye, saveEdits = saveDossierPart, setSwitch = writeSwitchToRow, onChanged }) {
   // THE SIGNED-OUT MAKER (the chair's word of 20:22 UTC): the maker of this page whose account signs out under it stays its
   // maker to the kit, so the page and every word typed stand; a press that would write opens the sign-in pop-up instead and
   // makes no call. Another account signed in is no maker.
@@ -371,6 +373,8 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
       /** @type {object | null} */
       let laid = null;
       try {
+        const due = hide ? writtenOnce(saveId, record) : null; // a settlement of an older shape, before its first eye closes
+        if (due) await due;
         let answer = /** @type {unknown} */ (shown);
         if (hide) answer = await closeCardEyes(saveId, every, shown, { setEye });
         else {
@@ -394,6 +398,8 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     // state wanted (never a toggle); the row's hides are taken from its answer, never from this page's memory
     setHeld({ base: overrides, value: secret ? secretWritten(shown, address, act === 'hide') : overridesAfterEye(shown, address) });
     try {
+      const due = act === 'hide' ? writtenOnce(saveId, record) : null; // the same
+      if (due) await due;
       const answer = await setEye(saveId, address, act === 'hide');
       setHeld({ base: overrides, value: /** @type {object} */ (answer) });
       updateSavedSettlement?.(saveId, { gallery_member_overrides: answer });
@@ -421,8 +427,10 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     if (!signedIn) { onSignIn?.(); return null; }
     const list = await saveEdits(saveId, address, entries);
     updateSavedSettlement?.(saveId, { dossier_edits: list });
+    // the words have landed: remembered for "Undo" (UNDO 1), what the part held before and what it holds now
+    onChanged?.({ road: 'part', address, before: partEntriesOf(edits, address), after: partEntriesOf(list, address) });
     return list;
-  }, [owner, signedIn, onSignIn, saveId, saveEdits, updateSavedSettlement]);
+  }, [owner, signedIn, onSignIn, saveId, saveEdits, updateSavedSettlement, edits, onChanged]);
 
   return useMemo(() => ({
     owner: !!owner,

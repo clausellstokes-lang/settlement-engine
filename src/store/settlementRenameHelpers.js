@@ -74,9 +74,10 @@ import { persistCampaignState } from './campaignSliceShared.js'; // point 124c K
  * @param {Function} set  the slice's set() (Immer producer)
  * @param {string|number} id
  * @param {string} newName
+ * @param {(landing: Promise<boolean>) => void} [told] handed the row's write as it is sent: whether it landed (UNDO 1)
  * @returns {boolean} true when a canon flavor entry was recorded.
  */
-export function renameSettlementImpl(get, set, id, newName) {
+export function renameSettlementImpl(get, set, id, newName, told) {
   const trimmed = String(newName || '').trim();
   if (!trimmed) return false;
   const now = new Date().toISOString();
@@ -182,7 +183,7 @@ export function renameSettlementImpl(get, set, id, newName) {
       if (ids.length) persistCampaignState(get(), ids.length === 1 ? ids[0] : ids);
     }).catch(() => {});
   }
-  if (persist && !get().flushSuppressPersist) persistSaveUpdate(id, persist); if (renamed?.oldName) get().applyCosmeticRename?.({ saveId: renamed.saveId, oldName: renamed.oldName, newName: trimmed, kind: 'town' });
+  if (persist && !get().flushSuppressPersist) { const landing = persistSaveUpdate(id, persist); told?.(landing); } if (renamed?.oldName) get().applyCosmeticRename?.({ saveId: renamed.saveId, oldName: renamed.oldName, newName: trimmed, kind: 'town' });
   return recorded;
 }
 

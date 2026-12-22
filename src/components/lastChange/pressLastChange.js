@@ -1,0 +1,27 @@
+import { LAST_CHANGE_KEY, lastChangeOf } from '../../store/lastChange.js';
+
+/**
+ * THE PRESS: "Undo", then "Redo". The line is not pressable while it is written; a press that could not be written leaves the change
+ * as it was and says so.
+ * @param {() => any} get @param {(fn: (draft: any) => void) => void} set @returns {Promise<void>}
+ */
+export async function pressLastChange(get, set) {
+  const change = lastChangeOf(get());
+  if (!change || change.working) return;
+  const mine = (/** @type {any} */ draft) => { const held = lastChangeOf(draft); return held?.working ? held : null; };
+  set((draft) => { const held = lastChangeOf(draft); if (held) { held.working = true; held.failed = false; } });
+  /** @type {'done' | 'failed' | 'moved'} */
+  let told = 'failed';
+  try {
+    const { layOtherSide } = await import('./takeBack.js');
+    told = await layOtherSide(get, set, change);
+  } catch { /* the chunk or a writer failed: nothing has moved */ }
+  set((draft) => {
+    const held = mine(draft);
+    if (!held) return;
+    if (told === 'moved') { draft[LAST_CHANGE_KEY] = null; return; }
+    held.working = false;
+    held.failed = told === 'failed';
+    if (told === 'done') held.undone = !held.undone;
+  });
+}
