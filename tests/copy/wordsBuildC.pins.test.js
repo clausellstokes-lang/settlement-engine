@@ -213,7 +213,7 @@ export const ROWS = [
   ['RULED-10', 'A19', 'src/components/surveyor/ConstructionPanel.jsx', "'Generate & compare'", "{generating ? 'Forging…' : 'Forge and compare'}"],
   ['RULED-10', 'A19', 'src/components/surveyor/ConstructionPanel.jsx', "'Generating…'", "{generating ? 'Forging…' : 'Forge and compare'}"],
   ['RULED-10', 'A20', 'src/components/surveyor/ConstructionPanel.jsx', "'Create the settlement'", "{scope === 'realm' ? 'Place the realm' : 'Save the settlement'}"],
-  ['RULED-10', 'A21', 'src/components/surveyor/ConstructionPanel.jsx', "'Created as a draft save in your library.'", "detail: saveId ? 'Saved to your Library as a draft.' : 'Could not save the settlement.'"],
+  ['RULED-10', 'A21', 'src/components/surveyor/ConstructionPanel.jsx', "'Created as a draft save in your library.'", "detail: 'Saved to your Library as a draft.'"],
   // PLAIN REST 1 (the owner's point 15, "the app does not speak of itself"; 2026-12-14): the lines above that this
   // lane ruled again, each pinned at its new state (the row above it re-aimed, this row holding the line it replaced).
   ['PLAIN-REST-1', 'RB2', 'src/App.jsx', 'This can happen after an update.', null], // cut by STRICT J 1, row 38

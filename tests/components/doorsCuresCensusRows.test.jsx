@@ -209,7 +209,7 @@ describe('the Realm closed: the DM Screen withholds D10, D11 and D12 and draws n
     const page = container.textContent.toLowerCase();
     const read = await everyWordWithASettlementOpen(container, TOWN_WITH_THE_WORDS, rerender);
     // What is read is live: the facts line's own words, the ledger's, its notes, the spoken names, the Player face.
-    for (const live of ['souls', 'named folk', 'session ledger', 'your words are kept as written', 'those entries could not be applied',
+    for (const live of ['population', 'npc', 'session ledger', 'your words are kept as written', 'those entries could not be applied',
       'entries reached the world', 'that entry could not be queued', 'view', 'how much', 'player view']) {
       expect(read).toContain(live);
     }

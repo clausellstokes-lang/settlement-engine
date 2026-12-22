@@ -161,7 +161,7 @@ function WarBlock({ war, nameFor, unitAbroad = false }) {
         </Line>
       )}
       {mobilization && (
-        <Line strong="Mobilization.">
+        <Line strong="War readiness.">
           {mobilization.phrase}
           {mobilization.ticksToDeploy > 0 && (
             <span className="lk-war-quiet">{` Roughly ${tickDurationLabel(mobilization.ticksToDeploy)} from marching.`}</span>
@@ -182,10 +182,10 @@ function WarBlock({ war, nameFor, unitAbroad = false }) {
         </Line>
       )}
       {exhaustionRaw > 0 && (
-        <Line strong="War-weary.">
-          {exhaustionBand}
-          {exhaustionBand === 'near peace' && <span className="lk-war-quiet">. The worst of the fighting is over; this realm leans toward peace.</span>}
-          {exhaustionBand === 'exhausted' && <span className="lk-war-quiet">. Sustained fighting is pushing it to sue for peace.</span>}
+        <Line strong="War weariness.">
+          {exhaustionBand.charAt(0).toUpperCase() + exhaustionBand.slice(1)}.
+          {exhaustionBand === 'near peace' && <span className="lk-war-quiet">{' '}The worst of the fighting is over, and the settlement leans toward peace.</span>}
+          {exhaustionBand === 'exhausted' && <span className="lk-war-quiet">{' '}Sustained fighting is pushing it to sue for peace.</span>}
         </Line>
       )}
     </section>

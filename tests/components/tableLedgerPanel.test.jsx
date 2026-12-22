@@ -39,18 +39,18 @@ function pickKind(kindId) {
   fireEvent.change(screen.getByLabelText('What happened'), { target: { value: kindId } });
 }
 
-describe('the canonize line is shown only to a reader it is true for (the first screens\' row 18)', () => {
-  const LINE = 'Canonize this settlement to write a chronicle line.';
+describe('why a happening cannot be recorded, on a saved settlement and an unsaved one (row 1818)', () => {
+  const LINE = 'A happening cannot be recorded on this settlement yet. Choose another kind.';
   test('a saved draft: the line, beside the disabled "Record it"', () => {
     STORE = { ...storeFor({ name: 'Ash' }), phase: 'draft', activeSaveId: 'save-a' };
     render(<TableLedgerPanel />);
     expect(screen.getByText(LINE)).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Record it' }).disabled).toBe(true);
   });
-  test('an unsaved draft (a visitor, or a reader who has not saved it): no line that names an act not yet theirs', () => {
+  test('an unsaved draft: the same line, for the press is as dead there', () => {
     STORE = { ...storeFor({ name: 'Ash' }), phase: 'draft' };
     render(<TableLedgerPanel />);
-    expect(screen.queryByText(LINE)).toBeNull();
+    expect(screen.getByText(LINE)).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Record it' }).disabled).toBe(true);
   });
 });

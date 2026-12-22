@@ -424,7 +424,7 @@ describe('SurveyorDoor — X-22(d): the analyst answers IN THE LOG', () => {
     expect(reply.textContent).toContain('Thornwall leads a commerce sphere.');
     // §3b TWO-VOICES survive the move: the musing register is its own block.
     expect(within(reply).getByTestId('analyst-musings').textContent).toMatch(/suggestions, not the record/i);
-    expect(reply.textContent).toMatch(/Cited 1\/1/);
+    expect(reply.textContent).toContain('1 of 1 on record');
     // no second panel: the analyst is a message, not a destination window
     expect(screen.queryByTestId('dest-workshop')).toBeNull();
   });
@@ -511,7 +511,7 @@ describe('SurveyorDoor — X-22(d): a workshop proposal is a message, accepted b
     expect(compileRef.fn).toHaveBeenCalledTimes(1);
     expect(compileRef.fn.mock.calls[0][0].sessionText).toBe(recap);
     expect([...proposal.querySelectorAll('li')].map((li) => li.getAttribute('data-op-type'))).toEqual(['npc_death', 'faction_shift']);
-    expect(proposal.textContent).toContain('(protected)');
+    expect(proposal.textContent).toContain('(Needs your word)');
     expect(proposal.textContent).toMatch(/Say yes to add them to the decree registry\./);
     expect(within(proposal).queryAllByRole('button')).toEqual([]);
     // the analyst was not asked: the router sent this to the write stage
@@ -529,7 +529,7 @@ describe('SurveyorDoor — X-22(d): a workshop proposal is a message, accepted b
     const decrees = storeRef.current.settlement.decrees;
     expect(decrees).toHaveLength(1);
     expect(decrees[0]).toMatchObject({ status: 'pending', addedBy: 'surveyor', op: { type: 'npc_death', payload: { npc: 'Mara' } } });
-    expect(screen.getByRole('log').textContent).toContain('Held back as protected: faction_shift.');
+    expect(screen.getByRole('log').textContent).toContain('Held back as protected: Faction shift.');
     // the chat only hands off: nothing was applied, the analyst was not asked
     expect(invokeRef.fn).not.toHaveBeenCalled();
   });

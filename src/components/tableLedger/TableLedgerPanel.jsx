@@ -46,8 +46,8 @@ import { TABLE_CLERK_OFFERED } from '../../lib/tableClerkOffered.js';
 // House-voice labels for the closed vocabulary (the chronicler's register).
 const KIND_LABELS = {
   incident: 'A happening',
-  'stressor-relief': 'A hardship eased',
-  obligation: 'A burden taken on',
+  'stressor-relief': 'A crisis ended',
+  obligation: 'A crisis begun',
   exposure: 'A secret laid bare',
   'structure-harm': 'A structure harmed',
   'structure-restored': 'A structure mended',
@@ -56,8 +56,8 @@ const KIND_LABELS = {
 };
 const KIND_HINTS = {
   incident: 'A moment worth remembering, recorded as a line of the settlement’s chronicle.',
-  'stressor-relief': 'The party lifted a hardship the settlement was carrying.',
-  obligation: 'The settlement now owes a debt or bears a new burden.',
+  'stressor-relief': 'The party ended a crisis in this settlement.',
+  obligation: 'The settlement is in debt, or in a new crisis.',
   exposure: 'A hidden corruption is dragged into the light.',
   'structure-harm': 'A granary burned, a bridge smashed, a hall ransacked. The place is weakened until it mends.',
   'structure-restored': 'A wounded institution was rebuilt or set right. Its latest wound is healed.',
@@ -66,8 +66,8 @@ const KIND_HINTS = {
 };
 const BAND_LABELS = { minor: 'Slight', moderate: 'Marked', major: 'Grave' };
 const OBLIGATION_LABELS = {
-  debt: 'A debt', famine: 'Famine', scarcity: 'Scarcity',
-  unrest: 'Unrest', siege: 'A siege', plague: 'Plague',
+  debt: 'Indebted to outside power', famine: 'Famine', scarcity: 'Scarcity',
+  unrest: 'Unrest', siege: 'Under siege', plague: 'Disease outbreak',
 };
 
 const KIND_OPTIONS = TABLE_EVENT_KINDS.map((id) => ({ id, label: KIND_LABELS[id] }));
@@ -113,7 +113,7 @@ export default function TableLedgerPanel() {
     if (kind === 'obligation') return OBLIGATION_TYPES.map((t) => ({ ref: t, label: OBLIGATION_LABELS[t] || t }));
     if (kind === 'stressor-relief') {
       return canonStressors(settlement)
-        .map((s) => ({ ref: String(s.type || s.name || ''), label: String(s.label || s.name || s.type || 'a hardship') }))
+        .map((s) => ({ ref: String(s.type || s.name || ''), label: String(s.label || s.name || s.type || 'a crisis') }))
         .filter((o) => o.ref);
     }
     if (kind === 'exposure') return exposureTargets(settlement);
@@ -159,11 +159,6 @@ export default function TableLedgerPanel() {
   }
 
   const incidentNeedsCanon = kind === 'incident' && phase !== 'canon';
-  // AN ERROR WITH ITS REMEDY IS TRUE FOR THE READER WHO READS IT (the chair, 2026-12-14, the first screens' row 18):
-  // "Canonize" is the first act only of a reader whose settlement is saved. The panel reads no account, so it cannot
-  // tell a visitor (sign in first) from a signed-in reader with an unsaved draft (save first): the line is shown
-  // only where it is true, on a saved settlement.
-  const savedHere = typeof ownerKey === 'string' && ownerKey.startsWith('save:');
   const targetChosen = !spec.needsTarget || !!targetRef;
   const canRecord = targetChosen && !incidentNeedsCanon;
 
@@ -230,9 +225,9 @@ export default function TableLedgerPanel() {
         </p>
       </div>
 
-      {incidentNeedsCanon && savedHere && (
+      {incidentNeedsCanon && (
         <p style={{ fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: AMBER_DEEP, margin: `0 0 ${SP.sm}px` }}>
-          Canonize this settlement to write a chronicle line.
+          A happening cannot be recorded on this settlement yet. Choose another kind.
         </p>
       )}
       {note && (
@@ -306,7 +301,7 @@ function TableClerkAffordance({ targets, onAccept }) {
     try {
       const { compileTableClerk } = await import('../../lib/tableClerk.js');
       setResult(await compileTableClerk({ text, targets }));
-    } catch { setResult({ ok: false, error: 'The clerk is unavailable right now.' }); }
+    } catch { setResult({ ok: false, error: 'The Surveyor is unavailable. Record it by hand above.' }); }
     setBusy(false);
   }
 

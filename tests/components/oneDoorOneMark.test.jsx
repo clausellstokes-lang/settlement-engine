@@ -90,7 +90,7 @@ describe('one door, one mark: the gate component of the custom content page', ()
     it(`prints the door's two words and no launch mark while its door is shut (${isAnon ? 'no account' : 'signed in, free'})`, () => {
       const { container } = render(<CustomContentUpsell existingCount={0} isAnon={isAnon} />);
       expect(container.querySelector('[data-launch-pill]')).toBeNull();
-      expectAbsentWithAnchor(container.textContent, 'Available at launch', 'Custom Compendium (Cartographer)');
+      expectAbsentWithAnchor(container.textContent, 'Available at launch', 'Custom content comes with Cartographer.');
       expect(container.querySelector('[data-under-development-mark]')?.textContent).toBe(DOOR_WORDS);
     });
   }
@@ -98,7 +98,7 @@ describe('one door, one mark: the gate component of the custom content page', ()
   it('wears the launch\'s mark on its purchase once its door is open', () => {
     DOORS_OPEN.names = [DOOR.CUSTOM_CONTENT];
     render(<CustomContentUpsell existingCount={0} isAnon={false} />);
-    const button = screen.getByText('Upgrade to Premium', { selector: 'button' });
+    const button = screen.getByText('See Cartographer', { selector: 'button' });
     expect(button.querySelector('[data-launch-pill]')?.textContent).toBe('Available at launch');
     expect(document.querySelector('[data-under-development-mark]')).toBeNull();
   });

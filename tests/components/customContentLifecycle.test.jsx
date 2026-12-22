@@ -178,8 +178,8 @@ describe('ContentDefinitionHistory', () => {
       name: /create forward revision/i,
     }));
 
-    expect((await screen.findByRole('alert')).textContent).toMatch(
-      /forward revision was not confirmed/i,
+    expect((await screen.findByRole('alert')).textContent).toBe(
+      'The forward revision was not confirmed. Try again.',
     );
     expect(screen.queryByText(/copied into a new, confirmed/i)).toBeNull();
   });
@@ -193,8 +193,8 @@ describe('ContentDefinitionHistory', () => {
     fireEvent.click(screen.getByRole('button', {
       name: /version history for the lantern guild/i,
     }));
-    expect((await screen.findByRole('alert')).textContent).toMatch(
-      /history service unavailable/i,
+    expect((await screen.findByRole('alert')).textContent).toBe(
+      'Version history could not be loaded.',
     );
     expect(screen.queryByText(/no revision history is available/i)).toBeNull();
   });
@@ -216,6 +216,7 @@ describe('ArchivedContentLibrary', () => {
 
     await act(async () => pending.resolve(ARCHIVED));
     expect(await screen.findByText('The Lantern Guild')).toBeTruthy();
+    expect(screen.getByText('Institution')).toBeTruthy();
     expect(screen.getByText(/loaded 1 archived definition/i)).toBeTruthy();
     expect(screen.getByText(/excluded from future generations/i)).toBeTruthy();
   });
@@ -262,8 +263,8 @@ describe('ArchivedContentLibrary', () => {
     fireEvent.click(screen.getByRole('button', {
       name: /^archived definitions$/i,
     }));
-    expect((await screen.findByRole('alert')).textContent).toMatch(
-      /archive service unavailable/i,
+    expect((await screen.findByRole('alert')).textContent).toBe(
+      'Archived definitions could not be loaded.',
     );
     fireEvent.click(screen.getByRole('button', { name: /retry archive load/i }));
     await waitFor(() => {

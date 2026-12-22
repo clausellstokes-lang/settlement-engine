@@ -175,7 +175,7 @@ for (const width of ['desk', 'phone']) {
       // The page's header and its way back stay.
       expect(screen.getByRole('button', { name: /back/i })).toBeTruthy();
       expect(screen.queryByLabelText('Search custom content')).toBeNull();
-      expect(screen.queryByText(/Author custom content on desktop/)).toBeNull();
+      expect(screen.queryByText(/Open on a wider screen to add or change items/)).toBeNull();
       expect(H.mounted.manager + H.mounted.readOnly).toBe(0);
     });
 

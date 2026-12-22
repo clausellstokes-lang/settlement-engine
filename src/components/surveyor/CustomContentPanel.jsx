@@ -50,12 +50,13 @@ import {
 import ContentDraftEntry from '../contentStudio/ContentDraftEntry.jsx';
 import ContentInterpretation from '../contentStudio/ContentInterpretation.jsx';
 import ContentSampleReceipt from '../contentStudio/ContentSampleReceipt.jsx';
+import { warnReason } from '../contentStudio/customContentLifecycleSupport.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
 function progressLabel(session) {
   const progress = contentDraftProgress(session);
-  return `Content Studio step ${progress.current} of ${progress.total}: ${progress.stage}`;
+  return `Step ${progress.current} of ${progress.total}: ${progress.stage}`;
 }
 
 export default function CustomContentPanel({ initialPrompt = '' }) {
@@ -150,25 +151,18 @@ export default function CustomContentPanel({ initialPrompt = '' }) {
     dispatch({ type: 'decision.changed', index, decision });
   }, []);
 
-  const inspectEffects = useCallback(() => {
-    if (!interpretation) return;
-    dispatch({ type: 'effects.viewed', interpretation });
-  }, [interpretation]);
-
+  // The press opens with the first approved entry; the entries above it are the review (row 1777).
+  const canForgeSample = anyApproved && (
+    session.stage === CONTENT_STUDIO_STAGE.INSPECT
+    || session.stage === CONTENT_STUDIO_STAGE.EFFECTS
+    || (
+      session.stage === CONTENT_STUDIO_STAGE.SAMPLE
+      && session.status === CONTENT_STUDIO_STATUS.FAILED
+    )
+  );
   const forgeSample = useCallback(async () => {
-    const canStartSample = session.stage === CONTENT_STUDIO_STAGE.EFFECTS
-      || (
-        session.stage === CONTENT_STUDIO_STAGE.SAMPLE
-        && session.status === CONTENT_STUDIO_STATUS.FAILED
-      );
-    if (
-      !draft
-      || !interpretation
-      || !session.interpretation
-      || !canStartSample
-    ) {
-      return;
-    }
+    if (!draft || !interpretation || !canForgeSample) return;
+    dispatch({ type: 'effects.viewed', interpretation });
     if (engineAbsent) {
       dispatch({ type: 'sample.started' });
       dispatch({ type: 'sample.failed', error: CONTENT_PREVIEW_ABSENT });
@@ -188,25 +182,15 @@ export default function CustomContentPanel({ initialPrompt = '' }) {
       dispatch({ type: 'sample.succeeded', sample });
     } catch (error) {
       if (error?.name === 'AbortError') return;
+      warnReason('sample not forged', error);
       dispatch({
         type: 'sample.failed',
-        error: error instanceof Error
-          ? error.message
-          : 'The sample settlement could not be forged.',
+        error: 'The sample settlement could not be forged. Reload the page, then try again.',
       });
     } finally {
       if (previewAbortRef.current === controller) previewAbortRef.current = null;
     }
-  }, [
-    draft,
-    engineAbsent,
-    interpretation,
-    previewBaseContent,
-    review,
-    session.interpretation,
-    session.stage,
-    session.status,
-  ]);
+  }, [canForgeSample, draft, engineAbsent, interpretation, previewBaseContent, review]);
 
   const reviewApproval = useCallback(() => {
     dispatch({ type: 'approval.reviewed' });
@@ -231,7 +215,7 @@ export default function CustomContentPanel({ initialPrompt = '' }) {
         ok: false,
         status: 'failed',
         persistence: { state: 'not-required' },
-        reason: 'The immutable content writer is unavailable. Nothing was changed.',
+        reason: 'content_writer_unavailable',
       };
     } else {
       try {
@@ -263,6 +247,7 @@ export default function CustomContentPanel({ initialPrompt = '' }) {
         };
       }
     }
+    if (receipt?.ok !== true) warnReason('approved entries not added', receipt?.reason);
     dispatch({ type: 'approval.received', receipt });
   }, [
     applyCustomContentCommand,
@@ -385,7 +370,6 @@ export default function CustomContentPanel({ initialPrompt = '' }) {
                   <FieldLabelBadge kind="unsupported" />
                   <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
                     {String(entry.requested ?? entry.field ?? entry.key ?? 'unknown')}
-                    {entry.reason ? `: ${entry.reason}` : ''}
                   </span>
                 </div>
               ))}
@@ -395,30 +379,11 @@ export default function CustomContentPanel({ initialPrompt = '' }) {
           <ContentInterpretation interpretation={interpretation} />
 
           <div style={{ display: 'flex', gap: SP.xs, flexWrap: 'wrap' }}>
-            <Button
-              variant="secondary"
-              size="sm"
-              disabled={!anyApproved}
-              onClick={inspectEffects}
-            >
-              Inspect effect map
-            </Button>
             <LaunchGatedExport gated={sampleGated} sentence={CONTENT_PREVIEW_ABSENT}>
             <Button
               variant="secondary"
               size="sm"
-              disabled={
-                !anyApproved
-                || !session.interpretation
-                || !(
-                  session.stage === CONTENT_STUDIO_STAGE.EFFECTS
-                  || (
-                    session.stage === CONTENT_STUDIO_STAGE.SAMPLE
-                    && session.status === CONTENT_STUDIO_STATUS.FAILED
-                  )
-                )
-                || session.status === CONTENT_STUDIO_STATUS.WORKING
-              }
+              disabled={!canForgeSample}
               busy={session.stage === CONTENT_STUDIO_STAGE.SAMPLE
                 && session.status === CONTENT_STUDIO_STATUS.WORKING}
               onClick={forgeSample}
@@ -480,13 +445,9 @@ export default function CustomContentPanel({ initialPrompt = '' }) {
               <span style={{ color: appliedConfirmed ? GREEN : MUTED }}>◆</span>{' '}
               {!appliedConfirmed
                 ? applied.status === 'reconcile-required'
-                  ? `Commit confirmation was interrupted: ${
-                    applied.reason || 'reconcile before retrying'
-                  }`
-                  : `Content was not committed: ${applied.reason || applied.status}`
+                  ? 'The change was not confirmed. Reload the page to see what was saved.'
+                  : 'Nothing was added. Try again.'
                 : `Added ${landed} immutable revision${landed === 1 ? '' : 's'} to your content`}
-              {applied.commandId && <span> · command {applied.commandId}</span>}
-              {applied.persistence?.state && <span> · {applied.persistence.state}</span>}
             </div>
           )}
         </section>

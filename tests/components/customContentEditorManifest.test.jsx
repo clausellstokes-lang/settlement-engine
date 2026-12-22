@@ -58,11 +58,11 @@ describe('manual custom-content editor manifest controls', () => {
     const { container } = renderEditor('institutions');
 
     expect(container.querySelector('#ccm-field-label-name')?.textContent)
-      .toBe('namePresentation');
+      .toBe('NamePresentation');
     expect(container.querySelector('#ccm-field-label-category')?.textContent)
-      .toBe('categoryPresentation');
+      .toBe('CategoryPresentation');
     expect(container.querySelector('#ccm-field-label-description')?.textContent)
-      .toBe('descriptionPresentation');
+      .toBe('DescriptionPresentation');
   });
 
   it('takes deity values and bounds from the canonical field contracts', () => {

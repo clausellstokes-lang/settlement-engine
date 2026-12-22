@@ -256,6 +256,8 @@ export const VIEW_GROUNDS = Object.freeze({
     hub: Object.freeze({ wash: 'compendium', width: 'working' }), // wide: a grid of tiles
     section: Object.freeze({ wash: 'compendium', width: 'reading' }), // narrow: one roll
     entry: Object.freeze({ wash: 'compendium', width: 'reading' }), // narrow: one entry
+    // the custom content page, once its door is open (row 1447): on the same paper, wide: a form and its lists
+    ...(doorClosed(DOOR.CUSTOM_CONTENT) ? {} : { custom: Object.freeze({ wash: 'compendium', width: 'working' }) }),
   }) }),
   // The Gallery's list (SITE-PAGE GALLERY 3) and its hubs (SITE-PAGE GALLERY 10, the hubs' form: the list's outline at
   // the working width); the public frame on the dossier's wash (DOSSIER GROUND 1, above). One row for both sides' pages.
@@ -424,3 +426,4 @@ function resolveTodayBackground({ view, wizardMode = null, settlement = null }) 
     isFlow: false, clean: false, paintedBelowHeader: false, scrimProfile: null,
   };
 }
+import { DOOR, doorClosed } from '../lib/underDevelopment.js'; // at the end of the file, so no cited line moves

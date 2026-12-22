@@ -19,7 +19,8 @@
 import { useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { toScreenView } from '../../domain/display/dmScreen.js';
-import { sans, serif_, FS, SP, INK, BODY, MUTED, GOLD_DEEP } from '../theme.js';
+import { sans, serif_, FS, SP, INK, BODY, MUTED } from '../theme.js';
+import { TIER_LABELS } from '../new/design.js';
 import Page from '../primitives/Page.jsx';
 import PageHeader from '../primitives/PageHeader.jsx';
 import Card from '../primitives/Card.jsx';
@@ -66,11 +67,13 @@ function DossierSummary({ view, audience }) {
     <Card title="Dossier"
       actions={audience === 'player' ? <Badge tone="info" size="sm">Player view</Badge> : null}>
       <div style={{ fontFamily: serif_, fontSize: FS.xl, color: INK, marginBottom: SP.xs }}>{name}</div>
-      <div style={{ display: 'flex', gap: SP.md, flexWrap: 'wrap', fontFamily: sans, fontSize: FS.sm, color: BODY }}>
-        {tier && <span><strong style={{ color: GOLD_DEEP }}>{tier}</strong></span>}
-        {population != null && <span>{formatCount(population)} souls</span>}
-        <span>{institutions} institutions</span>
-        <span>{npcs} named folk</span>
+      <div style={{ fontFamily: sans, fontSize: FS.sm, color: BODY }}>
+        {[
+          tier && (TIER_LABELS[tier] || tier),
+          population != null && `population ${formatCount(population)}`,
+          `${institutions} ${institutions === 1 ? 'institution' : 'institutions'}`,
+          `${npcs} ${npcs === 1 ? 'NPC' : 'NPCs'}`,
+        ].filter(Boolean).join(' \u00b7 ')}
       </div>
       {audience === 'player' && (
         <p style={{ fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: MUTED, margin: `${SP.sm}px 0 0` }}>

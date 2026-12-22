@@ -16,6 +16,11 @@ import { swatch } from '../theme.js';
 
 const GOLD = swatch['#A0762A'];
 
+/** The word on a chain's line (row 1416); the filter and the colour keep the chain's key. */
+const CHAIN_PRINTED = Object.freeze({
+  iron: 'Iron', grain: 'Grain', timber: 'Timber', textile: 'Textiles', stone: 'Stone', luxury: 'Luxury goods',
+});
+
 export default function ChainEdges() {
   // Subscribe to minimal primitives; compute derived data in useMemo so the
   // selector returns reference-stable values between renders (avoid #185).
@@ -113,7 +118,7 @@ export default function ChainEdges() {
                 textAnchor="middle"
                 pointerEvents="none"
               >
-                {chain.good}
+                {CHAIN_PRINTED[chain.good] || chain.good}
               </text>
             )}
           </g>

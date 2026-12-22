@@ -514,7 +514,7 @@ export const AFFORDANCE_MANIFEST = Object.freeze({
     type: 'SET_PRIMARY_DEITY', family: 'Faith', entityKind: 'settlement',
     predicate: (/** @type {Mut} */ s, /** @type {Mut} */ ctx) =>
       ctx?.canUseCustom === false
-        ? no(['Deities come from your custom Compendium.'], ['Requires premium custom content.'])
+        ? no(['Deities of your own come with Cartographer.'], [])
         : ok(),
   }),
   IMPOSE_CULT: entry({
@@ -522,7 +522,7 @@ export const AFFORDANCE_MANIFEST = Object.freeze({
     coversVetoCodes: ['cult_invalid', 'cult_is_patron', 'cult_no_cult_slots'],
     predicate(/** @type {Mut} */ s, /** @type {Mut} */ ctx) {
       if (ctx?.canUseCustom === false) {
-        return no(['Deities come from your custom Compendium.'], ['Requires premium custom content.']);
+        return no(['Deities of your own come with Cartographer.'], []);
       }
       // The SAME placement probe imposeCult runs, with a niche-neutral test
       // deity: refused ⇒ no cult slot exists at this tier.

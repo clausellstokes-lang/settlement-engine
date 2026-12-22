@@ -191,3 +191,18 @@ export function sharedTraditionRowsOf(settlement) {
     };
   });
 }
+
+const IMPOSED_CAUSE = /^imposed under vassalage to (.+)$/;
+
+/**
+ * One entry of a rite's stored history as the page and the print say it. The stored line on an imposed rite holds the
+ * overlord's id; what is printed is the overlord's name, or no name where none is known, never the id.
+ * @param {AnyRec|null|undefined} entry @param {(id: string) => unknown} [nameOf] @returns {string}
+ */
+export function mutationCausePrinted(entry, nameOf = () => null) {
+  const cause = typeof entry?.cause === 'string' ? entry.cause : '';
+  const imposed = IMPOSED_CAUSE.exec(cause);
+  if (!imposed) return cause;
+  const name = nameOf(imposed[1]);
+  return typeof name === 'string' && name.trim() ? `imposed by ${name}, its overlord` : 'imposed by its overlord';
+}

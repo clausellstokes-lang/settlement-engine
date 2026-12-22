@@ -222,6 +222,7 @@ describe('lazy authoring round trip and offline owner mirror', () => {
       revisionId: created.revisionId,
     });
     expect(offlineStore.getState().customContentError).toMatch(/rankAxis/);
+    expect(offlineStore.getState().customContentSyncFailed).toBe(false);
 
     const revised = await offlineStore.getState().updateCustomItem(
       'deities',

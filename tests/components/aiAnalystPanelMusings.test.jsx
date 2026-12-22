@@ -6,7 +6,7 @@
  * The pure register split (claims vs musings, register purity) is pinned in
  * tests/domain/aiAnalyst.test.js. This file pins the PRESENTATION: an analyst reply
  * renders the two registers as VISIBLY DISTINCT blocks — the cited report (answer +
- * "Cited n/m" receipts) and the uncited MUSING register, plainly marked as a suggestion
+ * "n of m on record" receipts) and the uncited MUSING register, plainly marked as a suggestion
  * and never carrying a citation.
  *
  * RETARGET (X-22, the owner, 2026-10-30): the analyst is no longer a docked panel with
@@ -46,9 +46,9 @@ describe('AnalystReply — the two-voices registers (§3b)', () => {
     expect(musings.textContent).toMatch(/suggestions, not the record/i);
     expect(musings.textContent).toContain('stage a betrayal at the next council');
 
-    // the cited report register renders separately (answer + the Cited n/m receipt line)
+    // the cited report register renders separately (answer + the "n of m on record" receipt line)
     expect(screen.getByText(/Thornwall leads a commerce sphere\./)).toBeTruthy();
-    expect(screen.getByText(/Cited 1\/1/)).toBeTruthy();
+    expect(screen.getByText('1 of 1 on record')).toBeTruthy();
     expect(screen.getByText(/Spheres of influence/)).toBeTruthy();
 
     // BY CONSTRUCTION: the musing text lives ONLY in the musing block, never inside a
@@ -64,8 +64,14 @@ describe('AnalystReply — the two-voices registers (§3b)', () => {
       audience: 'dm',
       byok: false,
     }} />);
-    expect(screen.getByText(/Cited 0\/1/)).toBeTruthy();
+    expect(screen.getByText('0 of 1 on record')).toBeTruthy();
     expect(screen.queryByTestId('analyst-musings')).toBeNull();
+  });
+
+  it('a reply that only asks back claims nothing, so it prints no count (row 1828)', () => {
+    render(<AnalystReply result={{ ...WITH_MUSINGS, answer: '', claims: [] }} />);
+    expect(screen.getByTestId('analyst-musings').textContent).toContain('stage a betrayal');
+    expect(screen.queryByText(/on record/)).toBeNull();
   });
 });
 

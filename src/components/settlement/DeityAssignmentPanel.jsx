@@ -213,8 +213,7 @@ export default function DeityAssignmentPanel() {
           <Button variant="ghost" size="sm" disabled={!purchasesAreOpen} onClick={() => navigate('pricing')} style={{ background: 'none', border: 'none', padding: 0, minHeight: 0, color: DEITY_ACCENT, fontWeight: 800, ...(purchasesAreOpen ? null : { flexWrap: 'wrap' }) }}>
             {td('assign.upsellCta')}
             {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
-          </Button>{' '}
-          {td('assign.upsellTail')}
+          </Button>
         </div>
       </div>
     );

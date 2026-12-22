@@ -11,7 +11,10 @@ describe('ContentSampleReceipt category fixtures', () => {
     render(<ContentSampleReceipt sample={{
       seed: 'receipt-fixtures',
       diff: {
-        scalarChanges: [],
+        scalarChanges: [
+          { field: 'tier', before: 'town', after: 'city' },
+          { field: 'foodStatus', before: null, after: 'balanced' },
+        ],
         materialized: {},
         addedExports: [],
       },
@@ -75,11 +78,14 @@ describe('ContentSampleReceipt category fixtures', () => {
 
     expect(screen.getByTestId('content-sample-category-fixtures')).toBeTruthy();
     expect(screen.getByText(/minimum tier village/)).toBeTruthy();
-    expect(screen.getByText(/unsaved APPLY_STRESSOR/)).toBeTruthy();
-    expect(screen.getByText(/fixture severity 0.6/)).toBeTruthy();
-    expect(screen.getByText(/affects, severity/)).toBeTruthy();
+    expect(screen.getByText('Crisis · tried in the sample:').parentElement.textContent)
+      .toBe('Crisis · tried in the sample: Whispering Rot');
+    expect(screen.getByText('Words only: Severity, What it touches')).toBeTruthy();
+    expect(screen.getByText('Words only: Founding image, Observance')).toBeTruthy();
+    expect(screen.getAllByRole('row').slice(1).map(row => row.textContent))
+      .toEqual(['Food security–Balanced', 'SizeTownCity']);
     expect(screen.getByText(/dossier observance/)).toBeTruthy();
-    expect(screen.getByText(/does not claim tick-time effects/)).toBeTruthy();
+    expect(screen.queryByText(/does not claim tick-time effects/)).toBeNull(); // anchored: the trial's own line is read above
   });
 
   it('distinguishes a materialized override from one rejected by canonical gates', () => {

@@ -21,6 +21,7 @@ import {
   readableFailure,
   receiptIsConfirmed,
   StatusNotice,
+  warnReason,
 } from './customContentLifecycleSupport.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -205,11 +206,8 @@ export default function ContentDefinitionHistory({ category, item }) {
       return next;
     } catch (loadError) {
       setLoaded(false);
-      setError(
-        loadError instanceof Error
-          ? loadError.message
-          : t('errors.customContentHistoryLoadFail'),
-      );
+      warnReason('version history did not load', loadError);
+      setError(t('errors.customContentHistoryLoadFail'));
       return [];
     } finally {
       setLoading(false);
@@ -258,11 +256,8 @@ export default function ContentDefinitionHistory({ category, item }) {
         setError(t('errors.customContentHistoryRefreshFail'));
       }
     } catch (rollbackError) {
-      setError(
-        rollbackError instanceof Error
-          ? rollbackError.message
-          : t('errors.customContentRevisionRestoreFail'),
-      );
+      warnReason('earlier version not restored', rollbackError);
+      setError(t('errors.customContentRevisionRestoreFail'));
     } finally {
       setRollbackBusy(false);
     }

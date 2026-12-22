@@ -25,12 +25,11 @@
 import { useStore } from '../../store/index.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { td } from '../../copy/deityAuthoring.js';
-import { BORDER, CARD, FS, GREEN, INK, MUTED, SECOND, sans, swatch } from '../theme.js';
+import { FS, INK, MUTED, SECOND, sans } from '../theme.js';
+import { PART, PART_HEAD } from './customContentLook.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
-
-const DEITY_ACCENT = swatch['#7C3AED'];
 
 /** True if a settlement record carries an embedded primary-deity snapshot. */
 function hasAssignedDeity(s) {
@@ -74,7 +73,7 @@ function Milestone({ on, label, detail, action }) {
   const mobile = useIsMobile();
   return (
     <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, padding: '6px 0' }}>
-      <span aria-hidden="true" style={{ marginTop: 1, flexShrink: 0, fontSize: FS.sm, fontWeight: 800, lineHeight: 1.4, color: on ? GREEN : MUTED }}>
+      <span aria-hidden="true" style={{ marginTop: 1, flexShrink: 0, fontSize: FS.sm, fontWeight: 800, lineHeight: 1.4, color: on ? INK : MUTED }}>
         {on ? '✓' : '○'}
       </span>
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -104,7 +103,7 @@ export default function PantheonActivationStrip() {
       variant="secondary"
       size="sm"
       onClick={onClick}
-      style={{ flexShrink: 0, padding: '2px 8px', minHeight: 0, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, color: DEITY_ACCENT }}
+      style={{ flexShrink: 0 }}
     >
       {label}
     </Button>
@@ -113,20 +112,16 @@ export default function PantheonActivationStrip() {
   return (
     <div
       data-testid="pantheon-activation-strip"
-      style={{
-        marginBottom: 12, padding: '10px 12px', background: CARD,
-        border: `1px solid ${BORDER}`, borderLeft: `3px solid ${DEITY_ACCENT}`,
-      }}
+      style={PART}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, color: DEITY_ACCENT, textTransform: 'uppercase', letterSpacing: '0.05em', flex: 1, fontFamily: sans }}>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 4 }}>
+        <span style={{ ...PART_HEAD, flex: 1 }}>
           {td('activation.heading')}
         </span>
         <span
           data-testid="pantheon-activation-badge"
           style={{
-            fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em',
-            color: live ? GREEN : MUTED, background: `${live ? GREEN : MUTED}14`, padding: '1px 8px',
+            fontSize: chromeFontSize(FS.xs, mobile), color: live ? INK : MUTED, fontFamily: sans,
           }}
         >
           {live ? td('activation.live') : td('activation.dormant')}
@@ -140,14 +135,14 @@ export default function PantheonActivationStrip() {
       />
       <Milestone
         on={authored}
-        label={`Authored: ${authoredCount} deit${authoredCount === 1 ? 'y' : 'ies'}`}
+        label={`Deities of your own: ${authoredCount}`}
         detail={td('activation.authoredDetail')}
       />
       <Milestone
         on={assigned}
         label={td('activation.assignedLabel')}
         detail={td('activation.assignedDetail')}
-        action={linkBtn('Assign', () => navigate('settlements'))}
+        action={linkBtn('Open the Library', () => navigate('settlements'))}
       />
       <Milestone
         on={dynamicsOn}

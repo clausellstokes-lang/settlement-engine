@@ -226,7 +226,7 @@ export function SettlementPDF({
       {inc('notableNpcs')         && <NotableNPCs          settlement={safe} narrativeMode={useAi} vm={vm} voices={voiceQuotes} lines={cardLines} />}
       {inc('relationships')       && <Relationships        settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
       {inc('identityDailyLife')   && <IdentityDailyLife    settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {showTraditions             && <Traditions           settlement={safe} narrativeMode={useAi} vm={vm} voices={voiceQuotes} customTraditions={dmRitesOnly ? customTraditions : null} />}
+      {showTraditions             && <Traditions           settlement={safe} narrativeMode={useAi} vm={vm} nameById={campaign?.nameById} voices={voiceQuotes} customTraditions={dmRitesOnly ? customTraditions : null} />}
       {inc('historyFounding')     && <HistoryFounding      settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} voices={voiceQuotes} />}
       {showRumors                 && <TownRumors           settlement={safe} narrativeMode={useAi} rumors={townRumors} head={rumorsHead} />}
       {/* ⛔ THE FAITH PROSE HAS ONE HOME PER VARIANT, and this is where that is decided,

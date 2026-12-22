@@ -90,18 +90,6 @@
     "snippet": "{percent}"
   },
   {
-    "path": "src/components/contentStudio/ContentSampleReceipt.jsx",
-    "line": 101,
-    "category": "floatInterpolation",
-    "snippet": "{fixture.result?.fixtureSeverity != null ? ` · fixture severity ${fixture.result.fixtureSeverity}` : ''}"
-  },
-  {
-    "path": "src/components/contentStudio/ContentSampleReceipt.jsx",
-    "line": 102,
-    "category": "floatInterpolation",
-    "snippet": "` · fixture severity ${fixture.result.fixtureSeverity}`"
-  },
-  {
     "path": "src/components/dossier/DossierNarrativeButtons.jsx",
     "line": 81,
     "category": "floatInterpolation",
@@ -511,13 +499,13 @@
   },
   {
     "path": "src/components/surveyor/AutonomyPanel.jsx",
-    "line": 339,
+    "line": 356,
     "category": "floatInterpolation",
     "snippet": "`Advancing… week ${progress?.week ?? 0}/${progress?.budget ?? maxWeeks}`"
   },
   {
     "path": "src/components/surveyor/AutonomyPanel.jsx",
-    "line": 339,
+    "line": 356,
     "category": "floatInterpolation",
     "snippet": "{running ? `Advancing… week ${progress?.week ?? 0}/${progress?.budget ?? maxWeeks}` : 'Advance until it fires'}"
   },

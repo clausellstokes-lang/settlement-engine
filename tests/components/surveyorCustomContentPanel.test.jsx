@@ -77,8 +77,7 @@ function fillAndDraft() {
   fireEvent.click(screen.getByRole('button', { name: /draft it/i }));
 }
 
-async function inspectAndForgeSample() {
-  fireEvent.click(screen.getByRole('button', { name: /inspect effect map/i }));
+async function forgeTheSample() {
   fireEvent.click(screen.getByRole('button', { name: /forge unsaved sample/i }));
   await screen.findByTestId('content-sample-receipt');
 }
@@ -91,7 +90,7 @@ describe('CustomContentPanel', () => {
     expect(screen.getAllByText('Conditional').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('Presentation').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('Unsupported').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByTestId('content-unsupported').textContent).toMatch(/grants flight/i);
+    expect(screen.getByTestId('content-unsupported').textContent).toMatch(/grants flight$/);
   });
 
   it('shows the S1 money moment: cost + balance, and the insufficient state when short', () => {
@@ -119,7 +118,7 @@ describe('CustomContentPanel', () => {
     fillAndDraft();
     await waitFor(() => screen.getByTestId('content-entry-0'));
     fireEvent.click(screen.getByRole('button', { name: /approve this entry/i }));
-    await inspectAndForgeSample();
+    await forgeTheSample();
     fireEvent.click(screen.getByRole('button', { name: /review approval/i }));
     fireEvent.click(await screen.findByRole('button', { name: /add approved to my content/i }));
     await waitFor(() => screen.getByTestId('content-applied'));
@@ -133,8 +132,8 @@ describe('CustomContentPanel', () => {
       source: expect.objectContaining({ type: 'surveyor' }),
     }));
     expect(addRef.fn).not.toHaveBeenCalled();
-    expect(screen.getByTestId('content-applied').textContent).toMatch(/added 1/i);
-    expect(screen.getByTestId('content-applied').textContent).toMatch(/confirmed/i);
+    // Row 1780: the sentence ends there, with no number of the act and no word for its state.
+    expect(screen.getByTestId('content-applied').textContent).toBe('◆ Added 1 immutable revision to your content');
   });
 
   it('fails closed when the immutable command writer is unavailable', async () => {
@@ -143,14 +142,13 @@ describe('CustomContentPanel', () => {
     fillAndDraft();
     await waitFor(() => screen.getByTestId('content-entry-0'));
     fireEvent.click(screen.getByRole('button', { name: /approve this entry/i }));
-    await inspectAndForgeSample();
+    await forgeTheSample();
     fireEvent.click(screen.getByRole('button', { name: /review approval/i }));
     fireEvent.click(await screen.findByRole('button', {
       name: /add approved to my content/i,
     }));
 
-    expect((await screen.findByRole('alert')).textContent)
-      .toMatch(/immutable content writer is unavailable.*nothing was changed/i);
+    expect((await screen.findByRole('alert')).textContent).toBe('◆ Nothing was added. Try again.');
     expect(addRef.fn).not.toHaveBeenCalled();
   });
 
@@ -162,16 +160,15 @@ describe('CustomContentPanel', () => {
     fillAndDraft();
     await waitFor(() => screen.getByTestId('content-entry-0'));
     fireEvent.click(screen.getByRole('button', { name: /approve this entry/i }));
-    await inspectAndForgeSample();
+    await forgeTheSample();
     fireEvent.click(screen.getByRole('button', { name: /review approval/i }));
     fireEvent.click(await screen.findByRole('button', {
       name: /add approved to my content/i,
     }));
 
     const receipt = await screen.findByRole('alert');
-    expect(receipt.textContent).toMatch(/confirmation was interrupted/i);
-    expect(receipt.textContent).toMatch(/connection closed before confirmation/i);
-    expect(screen.getByText(/step 7 of 7: receipt/i)).toBeTruthy();
+    expect(receipt.textContent).toBe('◆ The change was not confirmed. Reload the page to see what was saved.');
+    expect(screen.getByText('Step 4 of 4: add to your content')).toBeTruthy();
   });
 
   it('preserves boolean field types while editing', async () => {
@@ -179,10 +176,10 @@ describe('CustomContentPanel', () => {
     fillAndDraft();
     await waitFor(() => screen.getByTestId('content-entry-0'));
     fireEvent.click(screen.getByRole('button', { name: /edit this entry/i }));
-    const control = screen.getByRole('checkbox', { name: /edit essential/i });
+    const control = screen.getByRole('checkbox', { name: 'Core' });
     expect(control.checked).toBe(true);
     fireEvent.click(control);
-    await inspectAndForgeSample();
+    await forgeTheSample();
     fireEvent.click(screen.getByRole('button', { name: /review approval/i }));
     fireEvent.click(await screen.findByRole('button', { name: /add approved to my content/i }));
     await waitFor(() => expect(applyRef.fn).toHaveBeenCalled());
@@ -203,7 +200,6 @@ describe('CustomContentPanel', () => {
     await waitFor(() => screen.getByTestId('content-entry-0'));
     fireEvent.click(screen.getByRole('button', { name: /approve this entry/i }));
     expect(previewRef.fn).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: /inspect effect map/i }));
     fireEvent.click(screen.getByRole('button', { name: /forge unsaved sample/i }));
     const receipt = await waitFor(() => screen.getByTestId('content-sample-receipt'));
     expect(receipt.textContent).toMatch(/did not alter your library/i);
@@ -213,12 +209,27 @@ describe('CustomContentPanel', () => {
       .toBe(activeEnvironmentContent);
   });
 
+  it('opens the sample press with the first approved entry (row 1777), and says one sentence when it fails', async () => {
+    compileRef.fn = vi.fn(async () => ({ ok: true, draft: DRAFT }));
+    previewRef.fn = vi.fn(async () => { throw new Error('The sample-settlement worker failed.'); });
+    fillAndDraft();
+    await waitFor(() => screen.getByTestId('content-entry-0'));
+    const forge = screen.getByRole('button', { name: /forge unsaved sample/i });
+    expect(forge.disabled).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: /approve this entry/i }));
+    expect(forge.disabled).toBe(false);
+    fireEvent.click(forge);
+    expect((await screen.findByRole('alert')).textContent)
+      .toBe('The sample settlement could not be forged. Reload the page, then try again.');
+    expect(forge.disabled).toBe(false);
+  });
+
   it('invalidates review evidence when an accepted field changes', async () => {
     compileRef.fn = vi.fn(async () => ({ ok: true, draft: DRAFT }));
     fillAndDraft();
     await waitFor(() => screen.getByTestId('content-entry-0'));
     fireEvent.click(screen.getByRole('button', { name: /approve this entry/i }));
-    await inspectAndForgeSample();
+    await forgeTheSample();
     expect(screen.getByRole('button', { name: /review approval/i }).disabled)
       .toBe(false);
 
@@ -237,7 +248,7 @@ describe('CustomContentPanel', () => {
     fireEvent.click(screen.getByRole('button', { name: /draft it/i }));
     await waitFor(() => screen.getByTestId('content-entry-0'));
     fireEvent.click(screen.getByRole('button', { name: /approve this entry/i }));
-    await inspectAndForgeSample();
+    await forgeTheSample();
 
     storeRef.current.activeContentEnvironmentContent = {
       institutions: [{ name: 'A newly activated baseline' }],
@@ -256,13 +267,13 @@ describe('CustomContentPanel', () => {
     fillAndDraft();
     await waitFor(() => screen.getByTestId('content-entry-0'));
     fireEvent.click(screen.getByRole('button', { name: /edit this entry/i }));
-    fireEvent.change(screen.getByRole('textbox', { name: /edit name/i }), {
+    fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), {
       target: { value: '' },
     });
 
     expect(screen.getByTestId('content-invalid-reviewed').textContent)
       .toMatch(/no longer pass.*registered content schema/i);
-    expect(screen.getByRole('button', { name: /inspect effect map/i }).disabled)
+    expect(screen.getByRole('button', { name: /forge unsaved sample/i }).disabled)
       .toBe(true);
     expect(previewRef.fn).not.toHaveBeenCalled();
     expect(applyRef.fn).not.toHaveBeenCalled();

@@ -64,9 +64,9 @@ export function legitimacyBand(v) {
  */
 export function shareBandLabel(share0to100) {
   const s = num(share0to100);
-  if (s >= 75) return 'nearly the whole town';
-  if (s >= 50) return 'most of the town';
-  if (s >= 35) return 'about half the town';
+  if (s >= 75) return 'nearly everyone';
+  if (s >= 50) return 'most people';
+  if (s >= 35) return 'about half the people';
   if (s >= 15) return 'a large minority';
   if (s >= 5) return 'a small following';
   return 'a handful';

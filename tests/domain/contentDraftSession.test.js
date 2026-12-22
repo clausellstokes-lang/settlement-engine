@@ -50,9 +50,9 @@ describe('custom-content studio session', () => {
 
     expect(state.stage).toBe(CONTENT_STUDIO_STAGE.RECEIPT);
     expect(contentDraftProgress(state)).toEqual({
-      current: 7,
-      total: 7,
-      stage: 'receipt',
+      current: 4,
+      total: 4,
+      stage: 'add to your content',
       complete: true,
     });
   });

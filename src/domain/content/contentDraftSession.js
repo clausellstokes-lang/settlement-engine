@@ -30,6 +30,17 @@ export const CONTENT_STUDIO_STATUS = Object.freeze({
   FAILED: 'failed',
 });
 
+/** The four steps a person takes, by stage (row 1776): the number, and what the step is. */
+const STEP_OF_STAGE = Object.freeze({
+  [CONTENT_STUDIO_STAGE.DESCRIBE]: { current: 1, stage: 'describe it' },
+  [CONTENT_STUDIO_STAGE.INSPECT]: { current: 2, stage: 'review the entries' },
+  [CONTENT_STUDIO_STAGE.EFFECTS]: { current: 2, stage: 'review the entries' },
+  [CONTENT_STUDIO_STAGE.SAMPLE]: { current: 3, stage: 'forge a sample' },
+  [CONTENT_STUDIO_STAGE.REVISE]: { current: 3, stage: 'forge a sample' },
+  [CONTENT_STUDIO_STAGE.APPROVE]: { current: 4, stage: 'add to your content' },
+  [CONTENT_STUDIO_STAGE.RECEIPT]: { current: 4, stage: 'add to your content' },
+});
+
 const STAGES = new Set(Object.values(CONTENT_STUDIO_STAGE));
 
 /**
@@ -414,12 +425,9 @@ export function reduceContentDraftSession(state, event = {}) {
  * @param {ContentDraftSession} session
  */
 export function contentDraftProgress(session) {
-  const stages = Object.values(CONTENT_STUDIO_STAGE);
-  const index = Math.max(0, stages.indexOf(session?.stage));
   return {
-    current: index + 1,
-    total: stages.length,
-    stage: stages[index],
+    ...(STEP_OF_STAGE[session?.stage] || STEP_OF_STAGE[CONTENT_STUDIO_STAGE.DESCRIBE]),
+    total: 4,
     complete: session?.stage === CONTENT_STUDIO_STAGE.RECEIPT
       && isConfirmedApprovalReceipt(session?.receipt),
   };

@@ -53,7 +53,7 @@ import { Suspense, useCallback, useState } from 'react';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { INK, MUTED, BORDER, CARD, BODY, sans, SP, FS, FOOTER_INSET, BOTTOM_NAV_H, aboveFooter, aboveBottomNav } from '../theme.js';
 import IconButton from '../primitives/IconButton.jsx';
-import { operationLabel } from '../../store/operationRegistry.js';
+import { changeName } from '../../lib/intent/changeName.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import Segmented from '../primitives/Segmented.jsx';
 import { AnchorChip, EarlyAccessBadge } from './surveyorPanelKit.jsx';
@@ -187,9 +187,9 @@ export function ProposalMessage({ ops, costLine = null }) {
       <ul style={{ margin: 0, paddingLeft: SP.lg, fontSize: FS.sm, color: BODY, lineHeight: 1.45 }}>
         {list.map((op, i) => (
           <li key={i} data-op-type={op?.opType}>
-            {operationLabel(op?.opType)}
+            {changeName(op?.opType)}
             {Array.isArray(op?.protectedFlags) && op.protectedFlags.length > 0 && (
-              <span style={{ color: MUTED }}> (protected)</span>
+              <span style={{ color: MUTED }}> (Needs your word)</span>
             )}
           </li>
         ))}
@@ -215,7 +215,7 @@ export function acceptNote(out, ops) {
   }
   const staged = Array.isArray(out?.staged) ? out.staged.length : 0;
   const held = (Array.isArray(out?.blocked) ? out.blocked : [])
-    .map((row) => operationLabel(ops?.[row.index]?.opType))
+    .map((row) => changeName(ops?.[row.index]?.opType))
     .filter(Boolean);
   const parts = [];
   if (staged > 0) {

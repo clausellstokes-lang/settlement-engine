@@ -192,20 +192,19 @@ describe('CustomContentManager — the saved-item card', () => {
     expect(card.textContent).toContain(
       'A basalt drum where star-readers chart the drift of the northern lights.',
     );
-    expect(within(card).getByText('Custom')).toBeTruthy();
+    expect(within(card).queryByText('Custom')).toBeNull(); // anchored: the item's name is found above (row 1423)
     expect(within(card).getByText('knowledge')).toBeTruthy();
-    expect(within(card).getByText('astronomy')).toBeTruthy();
-    expect(within(card).getByText('scholarly')).toBeTruthy();
-    expect(within(card).getByRole('button', { name: /edit item/i })).toBeTruthy();
-    expect(within(card).getByRole('button', { name: /archive item/i })).toBeTruthy();
+    expect(card.textContent).toContain('astronomy · scholarly');
+    expect(within(card).getByRole('button', { name: 'Edit Astral Observatory' })).toBeTruthy();
+    expect(within(card).getByRole('button', { name: 'Archive Astral Observatory' })).toBeTruthy();
 
     // Attributes, translated. `economicWeight` and `tierMax` are admitted by
     // the institutions manifest and no other bucket here, so these labels only
     // resolve if the active bucket reached CustomItemAttributes.
-    expect(card.textContent).toContain('Authority · Arcane authority');
+    expect(card.textContent).toContain('Arcane authority');
     expect(card.textContent).toContain('Backbone of the economy');
-    expect(card.textContent).toContain('Tiers · Town–Metropolis');
-    expect(within(card).getByText('Magical')).toBeTruthy();
+    expect(card.textContent).toContain('Size: town to metropolis');
+    expect(card.textContent).toContain('Magical');
     expect(card.textContent).not.toContain('Unrecognized setting');
 
     // Forward dependency rows, resolved through the real registry: one row per
@@ -215,17 +214,17 @@ describe('CustomContentManager — the saved-item card', () => {
     ).toContain('Ground Lensware');
     const requires = within(card).getByText('Requires').parentElement;
     expect(requires.textContent).toContain('Starglass Seam');
-    expect(requires.textContent).toContain('Deleted custom item');
+    expect(requires.textContent).toContain('Archived item');
     // `subsumes` was never authored, so it contributes no row.
     expect(within(card).queryByText('Subsumes')).toBeNull();
     // The dangling ref is explained in words, never as a raw id.
-    expect(card.textContent).toContain('1 linked item could not be found.');
+    expect(card.textContent).toContain('Some linked items are archived or missing. Edit this item to remove or replace them.');
     expect(card.textContent).not.toContain('custom:local_demolished_kiln');
 
     // Reverse links — derived from other custom items pointing at this one,
     // grouped under the inverse verb. Nothing stores these.
     expect(card.textContent).toContain(
-      'Auto-linked from your other custom content',
+      'Links from your other items',
     );
     expect(
       within(card).getByText('Provides').parentElement.textContent,
@@ -235,7 +234,7 @@ describe('CustomContentManager — the saved-item card', () => {
     ).toContain('The Lamplighter Compact');
 
     // The usage echo and version-history control mount for the saved item.
-    expect(card.textContent).toContain('Eligible in town–metropolis');
+    expect(card.textContent).toContain('Fits a town to a metropolis · in no settlement yet');
     expect(
       within(card).getByRole('button', {
         name: /version history for astral observatory/i,
@@ -263,10 +262,10 @@ describe('CustomContentManager — the saved-item card', () => {
 
     // `scale` is a factions-only field: reading it as "Significant" rather than
     // "Unrecognized setting" is what proves the switched bucket reached the card.
-    expect(card.textContent).toContain('Scale · Significant');
-    expect(card.textContent).toContain('Archetype · Night guild');
-    expect(card.textContent).toContain('Authority · Civic / legal authority');
-    expect(within(card).getByText('Criminal')).toBeTruthy();
+    expect(card.textContent).toContain('Reach: significant');
+    expect(card.textContent).toContain('Kind of power: Night guild');
+    expect(card.textContent).toContain('Civic / legal authority');
+    expect(card.textContent).toContain('Criminal');
     expect(card.textContent).not.toContain('Unrecognized setting');
 
     // The two free-text faction fields render as labelled prose, not chips.
@@ -285,7 +284,7 @@ describe('CustomContentManager — the saved-item card', () => {
       within(card).getByText('Controls institutions').parentElement.textContent,
     ).toContain('Astral Observatory');
     expect(card.textContent).toContain(
-      'Auto-linked from your other custom content',
+      'Links from your other items',
     );
     expect(
       within(card).getByText('Rival of').parentElement.textContent,

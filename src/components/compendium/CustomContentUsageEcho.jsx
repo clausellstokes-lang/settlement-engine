@@ -1,24 +1,16 @@
 /**
  * Compact usage projection for an authored definition. It deliberately names
- * legacy name-only joins as inferred and never implies that simple eligibility
- * means the definition has activated.
+ * legacy name-only joins as counted by name and never implies that an item that
+ * fits a size already stands in a settlement.
  */
 
 import { useMemo } from 'react';
 import { useStore } from '../../store/index.js';
-import { BODY, MUTED, BORDER, FS, SP, sans } from '../theme.js';
+import { BODY, MUTED, FS, SP, sans } from '../theme.js';
 import { buildCustomContentUsage } from '../../domain/content/customContentUsage.js';
+import { sizesFitted } from './customContentPrinted.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { proseFontSize } from '../../design/proseScale.js';
-
-function tierLabel(eligibility) {
-  const from = eligibility?.tierMin;
-  const to = eligibility?.tierMax;
-  if (from && to) return `${from}–${to}`;
-  if (from) return `${from}+`;
-  if (to) return `up to ${to}`;
-  return 'all settlement tiers';
-}
 
 function pluralizedCount(count, singular, plural = `${singular}s`) {
   return `${count} ${count === 1 ? singular : plural}`;
@@ -27,27 +19,16 @@ function pluralizedCount(count, singular, plural = `${singular}s`) {
 function usageSummary(counts) {
   const facts = [
     counts.settlements > 0
-      ? `used in ${pluralizedCount(counts.settlements, 'settlement')}`
-      : 'not yet materialized',
+      ? `in ${pluralizedCount(counts.settlements, 'settlement')}`
+      : 'in no settlement yet',
   ];
-  if (counts.activations > 0) {
-    facts.push(`activated ${pluralizedCount(counts.activations, 'time')}`);
+  if (counts.heraldMentions > 0) {
+    facts.push(`${pluralizedCount(counts.heraldMentions, 'mention')} in the Herald and the Chronicle`);
   }
   if (counts.dependents > 0) {
-    facts.push(pluralizedCount(counts.dependents, 'dependent definition'));
+    facts.push(`${counts.dependents} other ${counts.dependents === 1 ? 'item links' : 'items link'} to it`);
   }
-  if (counts.mapStructures > 0) {
-    facts.push(pluralizedCount(counts.mapStructures, 'map structure'));
-  }
-  if (counts.heraldMentions > 0) {
-    facts.push(
-      pluralizedCount(
-        counts.heraldMentions,
-        'Herald/Chronicle mention',
-      ),
-    );
-  }
-  return facts.join(' · ');
+  return facts.join(' \u00b7 ');
 }
 
 export default function CustomContentUsageEcho({ bucket, item, customContent }) {
@@ -73,8 +54,6 @@ export default function CustomContentUsageEcho({ bucket, item, customContent }) 
       data-testid="custom-content-usage-echo"
       style={{
         marginTop: SP.xs,
-        paddingTop: SP.xs,
-        borderTop: `1px solid ${BORDER}`,
         fontFamily: sans,
         fontSize: proseFontSize(FS.micro, mobile),
         color: MUTED,
@@ -82,12 +61,12 @@ export default function CustomContentUsageEcho({ bucket, item, customContent }) 
       }}
     >
       <span style={{ color: BODY }}>
-        Eligible in {tierLabel(usage.eligibility)}
+        Fits {sizesFitted(usage.eligibility)}
       </span>
       {' · '}{summary}
       {inferred && (
         <span>
-          {' · some historical evidence is inferred by name because the stored record lacks a revision reference'}
+          {' · some of these are counted by name alone'}
         </span>
       )}
     </div>

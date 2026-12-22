@@ -31,9 +31,9 @@ test('custom content: the kinds A to Z in the pages\' words, the stored word wri
   const content = { services: [{ category: 'Zoo' }, { category: 'Alehouse games' }] };
   const { container } = render(<CategorySelect id="c" type="services" value="" customContent={content} onChange={onChange} />);
   const groups = [...container.querySelectorAll('optgroup')].map((g) => [...g.querySelectorAll('option')].map((o) => o.textContent));
-  expect(groups[0]).toEqual(['Civic and financial', 'Criminal services', 'Employment', 'Entertainment', 'Food and drink', 'Goods and crafts', 'Healing and faith', 'Information', 'Lodging', 'Magical services', 'Transport']);
+  expect(groups[0]).toEqual(['Civic & financial', 'Criminal services', 'Employment', 'Entertainment', 'Food & drink', 'Goods & crafts', 'Healing & faith', 'Information', 'Lodging', 'Magical services', 'Transport']);
   expect(groups[1]).toEqual(['Alehouse games – Custom', 'Zoo – Custom']);
-  const food = [...container.querySelectorAll('option')].find((o) => o.textContent === 'Food and drink');
+  const food = [...container.querySelectorAll('option')].find((o) => o.textContent === 'Food & drink');
   fireEvent.change(container.querySelector('select'), { target: { value: food.value } });
   expect(onChange).toHaveBeenCalledWith('Food & Drink');
   cleanup();
