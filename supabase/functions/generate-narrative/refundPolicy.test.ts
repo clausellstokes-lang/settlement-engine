@@ -169,6 +169,7 @@ type Opts = {
   body?: Record<string, unknown>;
   deps?: { runDeadlineMs?: number; stillWorkingMs?: number };
   refundFails?: boolean;
+  releaseFails?: boolean;
   /** What the admin client answers in place of its default, by the function's name. */
   answers?: Record<string, unknown>;
   /** The request's own signal. */
@@ -186,6 +187,7 @@ async function run(o: Opts = {}) {
   client.rpc = (fn: string, args: unknown) =>
     rpc(fn, args).then((r: unknown) => {
       if (o.refundFails && fn === "refund_credits") return { data: null, error: { message: "refund rpc exploded" } };
+      if (o.releaseFails && fn === "release_free_narrative") return { data: null, error: { message: "release rpc exploded" } };
       return o.answers && fn in o.answers ? { data: o.answers[fn], error: null } : r;
     });
   const real = { fetch: globalThis.fetch, info: console.info, error: console.error, warn: console.warn };
@@ -326,7 +328,10 @@ scopedEnv.test("FIVE OF TEN parts made: spent", async () => {
 
 scopedEnv.test("THE RUN'S OWN DEADLINE: the parts left count as failed and the run ends with its closing line", async () => {
   const never = new Promise<void>(() => {});
-  const r = await run({ gate: never, deps: { runDeadlineMs: 150 } });
+  // The case holds a time of its own, so that without the deadline it goes red and does not wait.
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const tooLate = new Promise<never>((_ok, no) => { timer = setTimeout(() => no(new Error("the run did not end at its deadline")), 3000); });
+  const r = await Promise.race([run({ gate: never, deps: { runDeadlineMs: 150 } }), tooLate]).finally(() => clearTimeout(timer));
   assertEquals((r.done!.failedFields as string[]).length, 9);
   assertEquals(r.done!.refunded, true);
   assertEquals((r.done!.result as Line).thesis, THESIS);
@@ -357,6 +362,14 @@ scopedEnv.test("a FREE first narration that breaks off is released by the same r
   assertEquals([releases(broke), broke.refunds.length, broke.error!.refunded], [1, 0, true]);
   const half = await run({ written: 4, answers: { claim_free_narrative: true } });
   assertEquals([releases(half), half.refunds.length, half.done!.refunded], [0, 0, false]);
+});
+
+scopedEnv.test("a FREE claim that could not be released is never said to be back", async () => {
+  const r = await run({ breaks: true, releaseFails: true, answers: { claim_free_narrative: true } });
+  assertEquals(r.admin.rpc.filter((c) => c.fn === "release_free_narrative").length, 1);
+  assertEquals(r.error!.refunded, false);
+  const few = await run({ written: 0, releaseFails: true, answers: { claim_free_narrative: true } });
+  assertEquals([few.done!.mostMissing, few.done!.refunded], [true, false]);
 });
 
 scopedEnv.test("a request already claimed charges nothing and gives nothing back", async () => {
