@@ -31,7 +31,7 @@ const SPELLINGS = Object.freeze([
   [/\brivals maneuvered quietly\b/g, 'rivals manoeuvred quietly'],
   [/\bcommon laborers\b/g, 'common labourers'],
   [/\blegal maneuvering\b/g, 'legal manoeuvring'],
-  [/\brest stop for traveling caravans\b/g, 'rest stop for travelling caravans'],
+  [/\brest stop for traveling\b/g, 'rest stop for travelling'],
   [/\bwaystation for travelers\b/g, 'waystation for travellers'],
   [/\bagricultural market center\b/g, 'agricultural market centre'],
   [/\bthe neighboring kingdom\b/g, 'the neighbouring kingdom'],

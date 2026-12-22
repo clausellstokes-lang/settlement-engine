@@ -2207,12 +2207,6 @@
    ],
    [
     "defense",
-    "3b76ff26c4d9cf4a",
-    1,
-    "unread"
-   ],
-   [
-    "defense",
     "5b49a777d78b9214",
     1,
     "unread"
@@ -2226,12 +2220,6 @@
    [
     "defense",
     "8414084ea8703ca7",
-    1,
-    "unread"
-   ],
-   [
-    "labor",
-    "d51c3a26c2e5912f",
     1,
     "unread"
    ],
@@ -2807,12 +2795,6 @@
    ],
    [
     "defense",
-    "3b76ff26c4d9cf4a",
-    1,
-    "unread"
-   ],
-   [
-    "defense",
     "65c2a6877efe194f",
     1,
     "unread"
@@ -2892,12 +2874,6 @@
    [
     "labor",
     "7e5b77dec43f7bcb",
-    1,
-    "unread"
-   ],
-   [
-    "labor",
-    "d51c3a26c2e5912f",
     1,
     "unread"
    ],
@@ -3603,18 +3579,6 @@
    ]
   ],
   "src/domain/explanation.js": [
-   [
-    "defense",
-    "3b76ff26c4d9cf4a",
-    1,
-    "unread"
-   ],
-   [
-    "labor",
-    "d51c3a26c2e5912f",
-    1,
-    "unread"
-   ],
    [
     "neighboring",
     "9d256e0e8d8960ff",

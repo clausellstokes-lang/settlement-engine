@@ -139,7 +139,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
             {c.cardLineTail && ownWords ? PARTS_DOT : ''}
             {c.cardDoor && <span className="lk-people-house"><EntityLink id={c.cardDoor.id} type={c.cardDoor.type} fallback={houseNameShownIn(c.cardDoor.name, settlement)} verbatim style={LOOK_LINK_STYLE} /></span>}
             {c.cardDoor && c.cardPowerTail ? PARTS_DOT : ''}
-            {c.cardPowerTail && <span className="lk-people-standing">{c.cardPowerTail.split(' · ').map((standing, i) => <Fragment key={standing}>{i > 0 ? PARTS_DOT : ''}{standing}</Fragment>)}</span>}
+            {c.cardPowerTail && <span className="lk-people-standing">{c.cardPowerTail.split(' · ').map((words, i) => <Fragment key={words}>{i > 0 ? PARTS_DOT : ''}{words}</Fragment>)}</span>}
           </span>
         ) : null}
         {address && <PartMarks address={address} label={npc.name || 'person'} eye quill={editable} />}

@@ -72,7 +72,7 @@ describe('the Traditions tab in the kit\'s devices, on every face', () => {
         expect(e.querySelector('.lk-entry__name')?.textContent, 'its name the lead-in').toBeTruthy();
         // RE-AIMED (row 670): a motif the name already says is not said again; one it does not say is the clerk's word
         const motif = e.querySelector('.lk-word')?.textContent || '';
-        for (const word of motif.split(' · ').filter(Boolean)) expect(e.querySelector('.lk-entry__name').textContent.toLowerCase()).not.toContain(word.toLowerCase());
+        for (const word of motif.split(' · ').filter(Boolean)) expect(e.querySelector('.lk-entry__name').textContent.toLowerCase()).not.toContain(word.toLowerCase()); // anchored: the name itself is asserted on the line above
         words.push(motif);
       }
       expect(words.filter(Boolean), 'the watch\'s stars and vigil stand as the clerk\'s word; this town\'s names say every motif they have').toEqual(face === 'mirror' ? ['Stars · Vigil'] : []);

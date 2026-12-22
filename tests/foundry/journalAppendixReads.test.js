@@ -24,7 +24,7 @@ describe('the AI Appendix of the Foundry module', () => {
     const said = String(page?.markdown ?? page?.content ?? page?.text?.markdown ?? textOf(page));
     for (const words of ['Narrated', 'Adventure hooks', 'The rope is cut.', 'Red flags', 'Nobody drinks first.', 'If the session is dragging',
       'The well was never theirs.', '**Ada and Bran**: He moved her fence.', '**Ada** *owes* via the mill → **Bran**']) expect(said).toContain(words);
-    expect(said).not.toMatch(/[{}[\]]|Thesis|DM compass/);
+    expect(said).not.toMatch(/[{}[\]]|Thesis|DM compass/); // anchored: the page's own headings and lines are asserted on this same text above
   });
   it('a simulated settlement has no such page', () => {
     expect(pages(null).some((p) => /Appendix/.test(p.name || p.title || ''))).toBe(false);
