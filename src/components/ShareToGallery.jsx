@@ -46,6 +46,7 @@ import { readShareVeil, writeShareVeil, clampHeldSnapshot } from '../domain/disp
 import { keepRowHides } from '../domain/display/rumorLift.js';
 import { readRowOverrides } from '../lib/saves.js';
 import useGalleryShareControls from '../hooks/useGalleryShareControls.js';
+import { shareAddressesOf } from '../domain/display/shareTrueAddresses.js';
 import { BORDER, CARD, sans, SP, FS, GREEN, RED, INK, swatch } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 // THE NEW LOOK (LOOK PANELS 7, unit (c)): the panel stands on the paper. Its notes, its details body, its three options and
@@ -166,9 +167,10 @@ export default function ShareToGallery({
   // inherits the settlement shareDm flag unless explicitly overridden here; we
   // store ONLY the deltas so the column stays minimal and un-overridden members
   // keep following the settlement flag as it changes.
+  // TRUE ADDRESSES (ONE 4): each entry and each hide at the address of the record's own card.
   const [memberOverrides, setMemberOverrides] = useState(() => (
     galleryMemberOverrides && typeof galleryMemberOverrides === 'object' && !Array.isArray(galleryMemberOverrides)
-      ? galleryMemberOverrides
+      ? shareAddressesOf(settlement).overrides(galleryMemberOverrides)
       : {}
   ));
   // SHARE MODEL: the way it is shared now, read from the saved state.
@@ -177,7 +179,7 @@ export default function ShareToGallery({
   // way it is shared, once shared.
   const watching = way !== 'none' && choice === way;
   const {
-    mode, curating, setCurating, veil, share, visitorCopy, veilModel, rumorRows,
+    mode, curating, setCurating, at, veil, share, visitorCopy, veilModel, rumorRows,
     modeRecord, handleMode, handleRefreshSnapshot, handleCurateDone,
   } = useGalleryShareControls({
     saveId, settlement, shareDm, savedShareDm: Boolean(galleryShareDm), memberOverrides, setMemberOverrides, importable, setImportable,
@@ -304,7 +306,7 @@ export default function ShareToGallery({
       const pageOverrides = writeShareVeil(memberOverrides, readShareVeil(memberOverrides).deltas, modeRecord(mode, shareDm));
       // L1f (READER 3): the row read as it stands; the hides it holds that this export did not open are kept; refused, nothing
       const rowNow = await readRowOverrides(saveId);
-      const exportOverrides = rowNow === undefined ? pageOverrides : keepRowHides(rowNow, memberOverrides, pageOverrides);
+      const exportOverrides = rowNow === undefined ? pageOverrides : keepRowHides(at.overrides(rowNow), memberOverrides, pageOverrides);
       const exportImportable = mode === 'live' ? false : importable;
       const newSlug = await publishSettlement(saveId, { ...metadata, memberOverrides: exportOverrides, importable: exportImportable });
       setMemberOverrides(exportOverrides);
@@ -682,7 +684,7 @@ export default function ShareToGallery({
       {aiOverlayNote}
       {watching && (
         <HiddenFromReaders veil={veil} veilModel={veilModel} visitorCopy={visitorCopy}
-          curating={curating} setCurating={setCurating} onCurateDone={handleCurateDone} rumors={rumorRows} />
+          curating={curating} setCurating={setCurating} onCurateDone={handleCurateDone} rumors={rumorRows} at={at} />
       )}
     </div>
   );
