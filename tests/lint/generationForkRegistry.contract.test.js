@@ -207,7 +207,7 @@ describe('EM-P2 — the generation fork register: totality, derivation, and Tier
   });
 
   it('A8s — Tier 2 against source: every holding pair is a Tier-1 row, and every module#symbol is declared exactly once', () => {
-    expect(GENERATION_TIER2.length, 'the declared Tier-2 rows').toBe(10);
+    expect(GENERATION_TIER2.length, 'the declared Tier-2 rows').toBe(11); // 10 -> 11 on 2026-12-22: the government's name (GOVERNMENT ONE 8)
 
     // ── GUARD THE GUARD, FIRST. Nothing below means anything until the resolver is proved.
     const steps = getStepMeta().map((entry) => entry.name);
@@ -279,7 +279,8 @@ describe('EM-P2 — the generation fork register: totality, derivation, and Tier
     // ranks (M-1b: the role is the institution's title; the status follows the rank), no longer drawn by the step.
     // 2026-11-08 ALLEGIANCE-CAR2 (the guild's push): 7 -> 6 — `npcs[].role` is `drawn` again (7/42 under the population
     // step's perturbation; src/domain/generation/generationForkRegistry.js names the cause, 7f111daa7).
+    // 2026-12-22 (GOVERNMENT ONE 8): 6 -> 7, `powerStructure.government`, computed beside `governingName`; A8e measures it.
     expect(GENERATION_TIER2.filter((row) => row.origin === 'computed').length,
-      'six rows are computed, and all ten stay editable: origin is recorded, never a gate').toBe(6);
+      'seven rows are computed, and all eleven stay editable: origin is recorded, never a gate').toBe(7);
   });
 });

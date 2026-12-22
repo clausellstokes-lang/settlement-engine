@@ -169,18 +169,21 @@ function seatSentence(s, seat, others, key, seatShare) {
 
 /** The words of the reasons that hold, joined. @param {any} s @param {WayReason[]} reasons @returns {string} */
 function reasonWords(s, reasons) {
-  const keys = reasons.map((r) => r.key);
+  const keys = new Set(reasons.map((r) => r.key));
+  const wallsAndSoldiers = keys.has('walls') && keys.has('garrison');
   /** @type {string[]} */ const said = [];
   const { seat, others } = sharesOf(s);
   const houses = liveInstitutionNames(s);
-  const wall = houses.some((/** @type {string} */ n) => /\bcitadel\b/i.test(n)) ? 'the citadel' : defenseFactsOf(s).hasPalisade ? 'the palisade' : 'the walls';
+  const citadel = houses.some((/** @type {string} */ n) => /\bcitadel\b/i.test(n));
+  const wall = citadel ? 'the citadel' : defenseFactsOf(s).hasPalisade ? 'the palisade' : 'the walls';
   for (const r of reasons) {
     const years = Number(r.years);
     const aged = (/** @type {'tyranny'|'siege_held'} */ key) => (years > LONG_AGO_YEARS ? REASON_LINES[`${key}_old`] : years === 1 ? REASON_LINES[`${key}_year`] : REASON_LINES[key]);
-    if (r.key === 'garrison' && keys.includes('walls') && said.some((w) => w.includes('one commander'))) continue;
+    const commanderSaid = said.some((w) => w.includes('one commander'));
+    if (r.key === 'garrison' && wallsAndSoldiers && commanderSaid) continue;
     let line = REASON_LINES[/** @type {keyof typeof REASON_LINES} */ (r.key)];
     if (r.key === 'tyranny' || r.key === 'siege_held') line = aged(r.key);
-    if ((r.key === 'walls' || r.key === 'garrison') && keys.includes('walls') && keys.includes('garrison')) line = REASON_LINES.walls_garrison;
+    if ((r.key === 'walls' || r.key === 'garrison') && wallsAndSoldiers) line = REASON_LINES.walls_garrison;
     if (r.key === 'monsters' && raided(s)) line = REASON_LINES.monsters_raids;
     if (r.key === 'near_equal' && (others[0]?.share ?? 0) > (seat?.share ?? 0)) line = REASON_LINES.near_equal_over;
     if (!line) continue;

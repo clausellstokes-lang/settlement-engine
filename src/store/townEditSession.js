@@ -76,7 +76,8 @@ function loadDoor() {
     doorPromise = (async () => {
       const { loadGenerationLawPayloads } = await import('../domain/density/densityCreateBoundary.js');
       await loadGenerationLawPayloads();
-      return import('../domain/townEdit/door.js');
+      const { applyTownChange } = await import('../domain/townEdit/door.js');
+      return { applyTownChange: (/** @type {any} */ town, /** @type {any} */ change) => applyTownChange(town, change) };
     })().catch((fault) => {
       doorPromise = null;
       throw fault;

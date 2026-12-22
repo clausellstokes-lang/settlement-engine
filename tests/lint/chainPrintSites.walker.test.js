@@ -91,8 +91,10 @@ const EXEMPT = Object.freeze({
   'src/components/new/SupplyChainsPanel.jsx': [4, 'the Compendium\'s ChainRow; its `chainFlowFacts` is fed the printed name by its one page caller (EconomicsTab)'],
   'src/lib/prebuiltResourceChains.js': [3, 'the Compendium\'s prebuilt chains, no town'],
   'src/components/map/ChainEdges.jsx': [1, 'regional supply paths between settlements (`chain.path`), not a town\'s chain record'],
-  'src/pdf/sections/EconomicsTrade.jsx': [3, 'its own chain reads are the custom chains\' (user-confirmed, §14); the active chains print through SupplyChainFlow, which it hands the town'],
-  'src/foundry/journalPages.js': [3, 'the Foundry journal prints the PDF view model\'s chain `name` (viewModelBodySlices, a print site: the leaf\'s label) and the exploitation rows\' resources'],
+  // 3 -> 5 and 3 -> 4 on 2026-12-22 (LISTS: every printed list A to Z): the new reads are the SORT KEYS of lists by the word printed, and
+  // the PDF's card list of the view model's own chain names (the leaf's label), for which the old row had no word.
+  'src/pdf/sections/EconomicsTrade.jsx': [5, 'the custom chains\' own names and sources (user-confirmed, §14; three lines, one the sort key) and the view model\'s chain `name` (viewModelBodySlices, a print site: the leaf\'s label; its row and its sort key)'],
+  'src/foundry/journalPages.js': [4, 'the Foundry journal prints the PDF view model\'s chain `name` (viewModelBodySlices, a print site: the leaf\'s label; its row and its sort key), sorts the exploitation rows by their resource, and lists the cults (`c`, not a chain)'],
   'src/pdf/lib/customSupplyChains.js': [2, 'the confirmed custom chains (§14), the user\'s own words'],
   'src/pdf/lib/viewModel.js': [1, 'a logic read (`isArcaneChain`: the label\'s magic words), which stays on the record by the chair\'s ruling'],
   'src/domain/display/stateProse/generalStateProse.js': [1, 'a logic read (`homeFedChain`: the resource against the worked land), which stays on the record'],
@@ -114,6 +116,9 @@ const EXEMPT = Object.freeze({
   // ⭐ defenseDisplay.js's exempt row is DELETED (TAIL-TIES-10, the chair's ruling T29 (3)): the running criminal chains moved
   // verbatim to the crime fact's leaf (facts/criminalStructureKey.js, T28), so the display no longer touches chains and the walker
   // no longer reads it; the leaf's chain read is no chain's name or source (this walker does not enrol it).
+  // 2026-12-22, two files newer than this list, each read opened:
+  'src/domain/townEdit/goodFit.js': [5, 'the goods a maker picks from: the CATALOGUE\'s chains in the abstract, their labels and resources read to group and to search the goods; `entry.label` is the good\'s own name. No town\'s chain is named: a reason carries a chain\'s id, and its sentence says the settlement does not produce the good'],
+  'src/generators/economy/incomeShares.js': [2, 'not a chain: `h.name` is a HOUSE of an income line (`chainGrade` answers the live houses of a chain by name), read to weigh the line; it prints nothing'],
   'src/generators/computeActiveChains.js': [6, 'the record\'s writer: it sets the catalogue\'s strings the chair\'s ruling keeps'],
   'src/generators/economy/economicState.js': [1, 'a logic read (`allowsGeneratedContent(label)`)'],
   'src/generators/economy/viability.js': [4, 'a logic read (the resource against the analysis\'s resource names)'],

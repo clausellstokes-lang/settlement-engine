@@ -243,8 +243,11 @@ describe('the column census, measured across the estate', () => {
     // deposit houses withheld; E-115 point 3 (g), ruled (A)) 1,837 -> 1,819; b9753626b5 (engine step 2's merge of the
     // supply tables, lists G and W, each 1,837 alone) 1,819 -> 1,822, the two composed; 7c69673d78 (STAPLE BUILD 1, U3,
     // the mill on need; merge 15 of the fifth join) 1,822 -> 1,821. The liveness anchor is unchanged in kind.
-    expect(serviceRows, 'the header claims 1,821 instantiated service rows over these thirty')
-      .toBe(1821);
+    // ⭐ RE-MEASURED 2026-12-22: 1,821 -> 1,818, ONE cause, bisected by this walk's own sum over the first parents and then inside the crime
+    // lane: c55e10c732 (crime step (v), the chair's ruling (B): a crisis reaches crime by the opening's lift alone), one row fewer in each of
+    // metropolis-1, -2 and -4, the other twenty-seven unmoved. The liveness anchor is unchanged in kind.
+    expect(serviceRows, 'the header claims 1,818 instantiated service rows over these thirty')
+      .toBe(1818);
     expect(
       carriers,
       'a generation step began writing `settlement.services`. The schema declares the field and'

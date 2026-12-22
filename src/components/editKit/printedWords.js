@@ -18,7 +18,6 @@ import { ordinaryIncomeLineOf } from '../../generators/economy/incomeLineSibling
  * the page is what they find on the editing page, and what "Put back" gives. Loaded with the editing page alone.
  */
 
-const OWNER = Object.freeze({ audience: /** @type {'owner'} */ ('owner') });
 /** How each kind's page prints a field; a field not named here is printed as the record keeps it. @type {Readonly<Record<string, (words: string, part: any, record: any) => unknown>>} */
 const SAID = Object.freeze({
   'arrival.arrivalScene': (words, _part, s) => churchLineShown(words, s),
@@ -28,8 +27,8 @@ const SAID = Object.freeze({
   'power.desc': (words, part, s) => powerDescShownOf(s, part, words),
   'recentConflict.recentConflict': (words, _part, s) => churchLineShown(words, s),
   'powerTie.narrative': (words, _part, s) => churchLineShown(tieLineShown(words), s),
-  'guard.guardEffectivenessDesc': (_words, _part, s) => deriveGuardAssessment(s, OWNER),
-  'order.safetyDesc': (_words, _part, s) => safetyLineSaidOnce(deriveSafetyLine(s, OWNER), s, OWNER),
+  'guard.guardEffectivenessDesc': (_words, _part, s) => deriveGuardAssessment(s, { audience: 'owner' }),
+  'order.safetyDesc': (_words, _part, s) => safetyLineSaidOnce(deriveSafetyLine(s, { audience: 'owner' }), s, { audience: 'owner' }),
   'crimePattern.desc': (words, _part, s) => churchLineShown(words, s),
   'income.desc': (_words, part, s) => incomeDescShown(s, part, ordinaryIncomeLineOf),
 });

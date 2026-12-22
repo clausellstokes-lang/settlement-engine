@@ -26,7 +26,8 @@ const sizeKeys = (tier, short) => (tier === 'metropolis' ? ['metropolis'] : tier
 export function ready({ settlement, houses, address, field }) {
   const config = settlement.config || {};
   const line = field.length > 1 ? Number(field[1]) : 0;
-  const roster = { hasDocks: Boolean(/** @type {any} */ (getInstFlags(config, houses).inst).hasPort), hasTravellerHouse: hasInstitution({ institutions: houses }, 'tavern') };
+  const standing = { institutions: houses };
+  const roster = { hasDocks: Boolean(/** @type {any} */ (getInstFlags(config, houses).inst).hasPort), hasTravellerHouse: hasInstitution(standing, 'tavern') };
   const isolationSupport = config._isolationSupport ?? settlement.isolationSupport;
   const food = settlement.economicViability?.metrics?.foodBalance || null;
   const said = saidOver(`${seedOf(settlement)}::ready::${address}`, 60, (key) => generateSettlementReason(

@@ -170,11 +170,8 @@ const RULED = Object.freeze({
     'card — a TownRumorCard carries one of the town\'s own rumors, where it is heard and the maker\'s fold.',
   'src/components/new/tabs/TraditionsTab.jsx :: traditions':
     'card — a TraditionRow: the motif, the window it is kept in, its owner and its last outcome.',
-  'src/components/new/tabs/UnaffiliatesSection.jsx :: rows.roaming':
-    'card — an UnaffiliateCard carries why, when and whereabouts under the name, and the '
-    + 'wanderer verb controls beneath that.',
-  'src/components/new/tabs/UnaffiliatesSection.jsx :: rows.settled':
-    'card — the same UnaffiliateCard as the roaming half above; one shape, one ruling.',
+  // UnaffiliatesSection.jsx's two rows LEFT (2026-12-22): the roaming and the settled are one list A to Z there, each row still an
+  // UnaffiliateCard (a card), which the scan no longer takes for a list of short rows.
   // BUILD-W2-SEARCH U2 (2026-10-30): the dossier search mounts each object through its own
   // renderer, so these rows were extracted into named components. The rows did not change; the
   // scan can no longer read the inline body it used to skip, so each takes its verdict here.
@@ -223,7 +220,7 @@ const RULED = Object.freeze({
     'card - a worked-resource entry, the variant for the food a famine failed: the resource alone (TAIL-DISPLAY-CIVIC-3 V2).',
   'src/components/new/tabs/ResourcesTab.jsx :: gapLines':
     'prose - each row is one gap\'s sentence in the house voice, an entry with no name.',
-  'src/components/new/tabs/ResourcesTab.jsx :: steps': // RE-KEYED, sheet 6 row 623
+  'src/components/new/tabs/ResourcesTab.jsx :: shown': // RE-KEYED, sheet 6 row 623; again 2026-12-22 (`steps` less the empty ones)
     'inline-run - the chain\'s steps run inline with arrows, the goods of a step with commas, as one flow.',
   'src/components/new/tabs/ResourcesTab.jsx :: segments':
     'inline-run - the pieces of one sentence, split where a name is a link, printed back on one line.',
@@ -247,8 +244,8 @@ const RULED = Object.freeze({
 
   // THE INSTITUTIONS TAB'S SWITCH (TABS SWITCH D 2, signed by the twentieth chair, 2026-12-15): the rebuilt roll's
   // three sites; the old stack's `houses` and `fabric` rows left with the code they named.
-  'src/components/new/tabs/InstitutionsTab.jsx :: backs':
-    'inline-run - the powers a house backs run inline after its "Backs" label on one line, a short run of names.',
+  'src/components/new/tabs/InstitutionsTab.jsx :: said': // RE-KEYED from `backs` 2026-12-22 (row 529: "Chosen by you" at its end)
+    'inline-run - the powers a house backs run inline after its "Backs" label on one line, a short run of names, then the mark of the maker\'s own choice.',
   'src/components/new/tabs/InstitutionsTab.jsx :: services':
     'inline-run - a house\'s services run inline after its "Services" label on one line, a short run of names.',
   'src/components/new/tabs/InstitutionsTab.jsx :: segments':

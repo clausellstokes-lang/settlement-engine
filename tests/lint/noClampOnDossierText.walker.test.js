@@ -238,8 +238,10 @@ describe('no clamp on dossier text (ODQ §934.23) — the product prints what it
     // 5 -> 4 by exactly the one row that left (WarTab.jsx's, LOOK WORLD B 2, 2026-12-15); 4 -> 3 by exactly the one row
     // that left (RumorsTab.jsx's, LOOK WORLD B 3, 2026-12-15); 3 -> 2 by exactly the one row that left on the other side
     // of the merge (TraditionsTab.jsx's, LOOK WORLD A 2, taken in at group B merge 3), both sides' removals composed at
-    // FIFTH JOIN B 2 group B merge 7 (for the one signing); the two that stand are real.
-    expect(NOWRAP_REGISTRY.length).toBeGreaterThanOrEqual(2);
+    // FIFTH JOIN B 2 group B merge 7 (for the one signing); 2 -> 1 (2026-12-22, a floor never followed at the join 8be9685982) by exactly the
+    // one row that left there from the other side (EconomicsTab.jsx's share run, TABS SWITCH C, eb534c4931); the one that stands is real,
+    // and ARM 2 above holds the whole list exactly.
+    expect(NOWRAP_REGISTRY.length).toBeGreaterThanOrEqual(1);
     for (const row of NOWRAP_REGISTRY) {
       expect(typeof row.holds, row.path).toBe('string');
       expect(row.holds.length, `${row.path}: say what the line holds`).toBeGreaterThan(10);

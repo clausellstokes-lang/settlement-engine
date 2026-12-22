@@ -756,7 +756,7 @@ describe('EP-0 · the three executed mutants', () => {
 describe('EP-0 · the closure record, re-run rather than transcribed', () => {
   // Each figure states the command that reproduces it. The volume published 68/37/TEN/31/"8";
   // the corrected, executable set is below and every one is asserted here.
-  test('`rngSeed` LINES in src = 74 across 32 files', () => {
+  test('`rngSeed` LINES in src = 75 across 32 files', () => {
     // grep -rn "rngSeed" src --include="*.js" --include="*.jsx" | wc -l
     // ⚠ LINES, not occurrences. The per-OCCURRENCE count (grep -o) is higher, and quoting
     // one number under the other's label is how this figure was reported as "grown by 12"
@@ -799,10 +799,13 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // it STRIPS the key from a world record (`without(worldState, ['rngSeed'])`): a strip, not a read, which is why the
     // read-site census above is unmoved. Verified per file against the fourth join's tip cdd43784ba: no other module's
     // count changed.
-    expect({ lines, files: hits.length }).toEqual({ lines: 74, files: 32 });
+    // RE-MEASURED 2026-12-22: 74/32 -> 75/32, ONE line and no file: src/generators/power/economyReconciliation.js, `withSchismPicked`
+    // (the grid's law), which reads the POWER INTENT's own `rngSeed` (the power step's stream, fixed at the birth) with '::schism' for
+    // which of the three splits a conversion brings. No world root is read, so the read-site census above is unmoved.
+    expect({ lines, files: hits.length }).toEqual({ lines: 75, files: 32 });
   });
 
-  test('`createPRNG(` sites: 38 in src/domain, 50 whole-src; `generateSeed()` 9 hits / 6 call sites', () => {
+  test('`createPRNG(` sites: 48 in src/domain, 67 whole-src; `generateSeed()` 11 hits / 8 call sites', () => {
     const count = (pred, re) => ALL_FILES.filter(pred)
       .reduce((n, f) => n + read(f).split('\n').filter((l) => re.test(l)).length, 0);
     // ── RE-RECORDED 2026-08-30 BY TE-STRIP-4 (ODQ §725/§772): a SHRINK on both halves, TWICE,
@@ -849,7 +852,12 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // JOINED 2026-12-19 BY TOWN HOUSE 5 (the plain merge of lane/town-people-2026-12-18 at 12cd8b0f; signed by the seat under N-96 (a)):
     // 38 -> 39 in src/domain and 50 -> 51 whole-src, the two sites above together, houseRemove.js and personAttribute.js, each
     // re-recorded on its own lane from 37 and 49; no other site.
-    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(39);
+    // RE-RECORDED 2026-12-22, counted file by file against 12e78ea3f0: 39 -> 48 in src/domain, nine sites, each a root of its own from a seed
+    // or a key the caller hands in, not one draw of the world's sequence consumed. seat/wayOfRuling.js, two (how a new holder rules, and the
+    // same at a birth, each stored once); townEdit, six: goneWords.js, removeEntry.js, setQuarrel.js (two), setTie.js and typedWords.js (the
+    // settlement's seed, 'town-edit' and the change's own words); editKit/ready/handful.js, one (a ready line asked on its own key, the
+    // stream that stood put back after).
+    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(48);
     // 45 → 46 on 2026-09-19: the store's size-gate draw (src/store/settlementGenerateAction.js,
     // lane 35 car 11) aims a capped account's 'random' size on its OWN stream —
     // createPRNG(`${seed}:size-gate`) — before the pipeline runs, so not one draw of the
@@ -872,7 +880,11 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // 51 -> 53 on 2026-12-22, src/domain UNMOVED (FORM 1; the owner's words of 00:01 UTC, "Name should automatically be filled in
     // upon opening"): two sites and nothing else, both in src/lib/formName.js: the root the form's name is drawn on, a chance
     // of its own, and the reading of what a seed rolls. Not one draw of the world's sequence is consumed.
-    expect(count(() => true, /createPRNG\(/)).toBe(53);
+    // 53 -> 67 on 2026-12-22: the nine of the domain figure above, and five in src/generators, each rooted in the birth's own seed:
+    // history/pastBeforeTheGovernment.js (the history's own named stream, asked early and laid back), people/crisisPeople.js (two, the people a
+    // crisis brings, forked 'crisis-people'), power/economyReconciliation.js (the schism's pick, above) and
+    // steps/powerEconomyReconcilePass.js (the economy made over by its own steps' streams, once the grid's house joined).
+    expect(count(() => true, /createPRNG\(/)).toBe(67);
     // ⚠ THE INSTRUCTIVE ONE: a bare hit count over a symbol that also appears in prose and in
     // its own definition over-reports by 60%. HITS and CALL SITES are recorded separately.
     const hits = ALL_FILES.reduce((n, f) => n + read(f).split('\n').filter((l) => l.includes('generateSeed()')).length, 0);

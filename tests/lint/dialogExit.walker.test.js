@@ -141,8 +141,10 @@ describe('every pop-up has a door (ODQ §934.31)', () => {
     // 22 -> 21 on 2026-12-21 (POP-UPS 9, P1): a house's profile is a page in the tab's place, no dialog.
     // 21 -> 20 on 2026-12-21 (POP-UPS 9, MONEY $2): the founder's plate unfolds in the Hall's flow, no dialog.
     // 20 -> 19 on 2026-12-21 (POP-UPS 9, MONEY $1): the purchase part unfolds at the page's head, no dialog.
+    // 19 -> 18 on 2026-12-22 (NEW WORDS 14, row 1076, eb1ddd60b3): the history of a realm stands in the page's flow, no dialog. The owner's
+    // rule is that only the sign-in is a pop-up, so this liveness floor follows each ordered removal down.
     expect(DIALOGS.length, 'no rendered dialog was found — the role attribute shape changed')
-      .toBeGreaterThanOrEqual(19);
+      .toBeGreaterThanOrEqual(18);
   });
 
   it('every rendered dialog has a close control whose name says "Close"', () => {

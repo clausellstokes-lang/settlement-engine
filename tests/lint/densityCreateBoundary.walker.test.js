@@ -180,6 +180,9 @@ const PAYLOAD_CONSUMER_CALLS = Object.freeze([
   'runGenerationRequest(',
   'forgeContentSample(',
   'forgeContentRuntimeComparison(',
+  // 2026-12-22: the settlement editor's one door, whose working kinds reach the pipeline (houseWorking.js :: workTown). The session
+  // names its call below the await; tests/store/townEditSessionPayloads.test.js proves the arming by running it.
+  'applyTownChange(',
 ]);
 
 const PAYLOAD_AWAIT_CALL = 'await loadGenerationLawPayloads(';
