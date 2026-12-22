@@ -41,6 +41,7 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - 2efa9e01e9: the merge of FIX 4's closed tip, adabec6dd6: its re-aims, its STATE, and the print's and the journal's levers. No clash.
 - e5531e2d5a (233, more) HELD for READER 4: a closed box closes on every copy: the defence's vulnerabilities, by the page's own pattern. Red without
   its line; one case more holds a setting of the town whose key the tab's cut must leave, its plant red.
+- 6ba6bc0661 (238, more) HELD for READER 1 and READER 4: a deleted account's usage record leaves with it. One case, red without the line.
 - READ AND STANDING, by READER 1: 237 at 21f928f347, B3 at 9fe09a26c0, 61a88c28f9, 241 with the five files. By READER 4: 61a88c28f9 but for the
   box above, be80486d65.
 
@@ -67,11 +68,10 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 ## NOT BUILT, WAITING
 - On bb74e748af, by name, the 191 files of the chain and the register: 2,541 cases green, one red, the number gap; editModeSharedCopy alone,
   163 of 163.
-- FOUR UNITS MORE, each a commit of its own, HELD, on READER 1's lines, not yet received:
+- THREE UNITS MORE, each a commit of its own, HELD, on READER 1's lines, not yet received:
   1. 233: the default set is closed on every copy. (galleryListsReadATile's cases of a copy from before 225 move with it: this seat's own.)
   2. 233: the shared copy reads its houses once; a case that counts.
-  3. 238: a closed account's usage record goes with the account.
-  4. 242, the file's name neutral, each part a commit: (a) a closed account's name and address stay removed, with one update; (b) an empty
+  3. 242, the file's name neutral, each part a commit: (a) a closed account's name and address stay removed, with one update; (b) an empty
      Summary is kept as empty text, _gallery_text_limits from 222; (c) an edit whose words hold a link is saved, and (d) an entry the row already
      holds is not judged again, _dossier_edits_check from 225; (e) a picture its maker removed stays removed; (f) the old function
      purge_expired_plan_inactive_settlements, which nothing calls, is dropped. This is row 1207 of sheet 10 as well.
@@ -111,6 +111,6 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 ## RESUME PLAN
 1. Read SEAT-FIX-5.txt, COMMON-TWENTY-FIFTH.md, this file and FIX 4's STATE; `npm ci`; work at this lane's tip.
 2. The words of B, of C's conditions and of 237 are in the chair's and READER 1's messages; ask the chair for them again.
-3. Build the four units under NOT BUILT, WAITING, on READER 1's lines; cure what READER 4 and READER 1 find, each in a commit of its own.
+3. Build the three units under NOT BUILT, WAITING, on READER 1's lines; cure what READER 4 and READER 1 find, each in a commit of its own.
 4. FIX 4's closed tip is merged.
 5. Memory: at most three heavy test processes at once; editModeSharedCopy alone.
