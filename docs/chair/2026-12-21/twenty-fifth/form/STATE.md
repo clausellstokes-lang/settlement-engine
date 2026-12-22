@@ -50,6 +50,10 @@ security/printedFiguresOnPlayersPage 1, layeredConfigurationPanel 1 (the fork ad
 createAdvancedCensus (the stored list lacks West-African-inspired and East-African-inspired; with those two put in, every
 case of both is green on this lane).
 
+Found red alike on the base and here, file by file: createFirstScreen.guards, cultureProfilesLazy, generationForkCensus,
+handlerPoolAdmits, nameHeldThroughAssembly, generatorGoldenMaster 2, vendorPdfLazy and engineChunkLazy and
+generationWorkerLazy on a build (10 in all).
+NOT RUN: createAdvancedCensus with CREATE_ADVANCED_REQUESTS=1 (about five minutes a tier; its reader is re-aimed).
 The browser cases, the same on the base and here: create-search-held (5), blot-reach (1)(2), (4) and (6).
 Counts that fall and are banked at the join: raw colours 844 on the base, 843 here.
 
