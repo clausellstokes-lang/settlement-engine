@@ -38,6 +38,7 @@ vi.mock('../../src/components/new/tabs/OverviewTab', () => ({ default: () => <di
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { CAST_EDIT_PATH, CAST_REASONS } from '../../src/domain/crisis/crisisCast.js';
 import { CRISIS_PAGE_COPY } from '../../src/domain/crisis/crisisPage.js';
+import { crisisNamePrinted } from '../../src/domain/display/crisisNamePrinted.js';
 
 function installMatchMedia(matches) {
   window.matchMedia = vi.fn((query) => ({ media: query, matches, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} }));
@@ -94,7 +95,7 @@ describe('the Crisis page', () => {
     sections.forEach((section, i) => {
       const entry = entries[i];
       const q = within(section);
-      expect(q.getByTestId('crisis-event').textContent.startsWith(entry.label)).toBe(true);
+      expect(q.getByTestId('crisis-event').textContent.startsWith(crisisNamePrinted(entry.label))).toBe(true); // RE-AIMED (row 494): the crisis's name as a page prints it
       const rows = q.queryAllByTestId('crisis-cast-row');
       // by the role printed, then by name (LISTS 2, Part 13)
       const cast = orderByGroup(entry.cast.roles, { groupOf: (r) => CRISIS_ROLE_LABEL[r.role], nameOf: (r) => r.name }).flatMap((g) => g.members);
@@ -181,7 +182,7 @@ describe('the Overview points at the Crisis tab (one home)', () => {
     const nav = vi.fn();
     const dm = render(<OverviewTab settlement={s} narrativeNote={null} onNavigateTab={nav} />);
     const pointer = dm.getByTestId('overview-crisis-pointer');
-    for (const e of s.stress) expect(pointer.textContent).toContain(e.label);
+    for (const e of s.stress) expect(pointer.textContent).toContain(crisisNamePrinted(e.label)); // RE-AIMED (row 494)
     expect(dm.container.textContent).toContain('Active crisis');
     expect(dm.container.textContent).not.toContain(s.stress[0].summary); // anchored: the pointer names this crisis above
     fireEvent.click(within(pointer).getByRole('button', { name: CRISIS_PAGE_COPY.pointer }));

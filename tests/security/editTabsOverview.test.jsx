@@ -107,13 +107,13 @@ describe('G-T2: the census of the tab\'s parts', () => {
       const el = container.querySelector(`[data-edit-kit-part="${a}"]`);
       expect(el.closest('.lk-entry__name').firstElementChild).toBe(el);
     }
-    expect(container.querySelector('[aria-label="Edit the settlement"]')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Edit the arrival scene"]')).not.toBeNull();
     expect(container.querySelector('[aria-label="Hide Council against Guild"]')).not.toBeNull();
     // the bare-sentence tension stands, with no mark
     expect(container.textContent).toContain('An old grudge between the drover families.');
   });
   it('the kinds: two single parts on the record; their fields the stored words', () => {
-    expect(PART_KINDS.arrival).toEqual({ address: ARRIVAL, home: [], heading: 'The settlement', fields: [['arrivalScene', null]] });
+    expect(PART_KINDS.arrival).toEqual({ address: ARRIVAL, home: [], heading: 'Arrival scene', fields: [['arrivalScene', null]] });
     expect(PART_KINDS.origin).toEqual({ address: ORIGIN, home: [], heading: 'Settlement Origin', fields: [['settlementReason', null]] });
     expect(partFields(town, ARRIVAL).map((f) => f.field.join('.'))).toEqual(['arrivalScene']);
     expect(partFields(town, ORIGIN).map((f) => f.field.join('.'))).toEqual(['settlementReason.0', 'settlementReason.1']);

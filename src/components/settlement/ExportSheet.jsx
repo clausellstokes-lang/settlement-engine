@@ -26,7 +26,7 @@
  * choice and control is kept. Pinned in tests/ui/exportSheetInPlace.test.jsx.
  */
 
-import { orderByGroup, orderByName } from '../../design/organic/lookOrder.js';
+import { orderByGroup } from '../../design/organic/lookOrder.js';
 import { useState, useEffect, useRef } from 'react';
 import { FS, swatch } from '../theme.js';
 import { useStore } from '../../store/index.js';
@@ -165,9 +165,9 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
 
         {hasAi && (
           <div style={{ padding: '0 12px 4px' }}>
-            <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: swatch.inkMag3, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 6 }}>Source</div>
+            <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: swatch.inkMag3, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 6 }}>Text</div>
             <div data-blot-set style={{ display: 'flex', gap: 6 }}>
-              {orderByName([{ ai: false, label: 'Without narrative' }, { ai: true, label: 'With narrative' }], (o) => o.label).map(opt => (
+              {[{ ai: true, label: 'Narrated' }, { ai: false, label: 'Simulated' }].map(opt => (
                 <Button
                   key={opt.label}
                   variant={useAi === opt.ai ? 'secondary' : 'ghost'}

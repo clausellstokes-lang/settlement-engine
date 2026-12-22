@@ -12,7 +12,11 @@
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { deriveAllActiveConditions } from '../activeConditions.js';
 import { archetypeForStressor } from '../conditionPromotion.js';
+import { STRESS_TYPE_META } from '../../data/stressTypesMeta.js';
 import { canonStressors } from '../canonicalAccessors.js';
+
+/** The names of the site's crises, as the sentence prints them (lower case). */
+const CRISIS_WORDS = new Set(Object.values(STRESS_TYPE_META).map((t) => t.label.toLowerCase()));
 
 /**
  * The names of the record's own crises that promote to one archetype (conditionPromotion.js's one mapping), in the
@@ -52,11 +56,15 @@ export function activeConditionWords(settlement) {
 }
 
 /**
- * The one sentence, or '' when there is nothing to say.
+ * The one sentence, or '' when there is nothing to say. What the site names as a crisis is called one (row 505); a lasting
+ * condition that is no crisis keeps "condition", in a sentence of its own.
  * @param {string[]} words
  * @returns {string}
  */
 export function conditionsSentence(words) {
   if (!words || words.length === 0) return '';
-  return `This reading includes the current ${words.length === 1 ? 'condition' : 'conditions'}: ${orderByName(words, (w) => w).join(', ')}.`;
+  const line = (/** @type {string[]} */ some, /** @type {string} */ one, /** @type {string} */ more) => (some.length
+    ? `This reading includes the current ${some.length === 1 ? one : more}: ${orderByName(some, (w) => w).join(', ')}.` : '');
+  return [line(words.filter((w) => CRISIS_WORDS.has(w)), 'crisis', 'crises'), line(words.filter((w) => !CRISIS_WORDS.has(w)), 'condition', 'conditions')]
+    .filter(Boolean).join(' ');
 }

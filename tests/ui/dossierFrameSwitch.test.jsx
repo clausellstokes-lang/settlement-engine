@@ -81,7 +81,7 @@ describe('THE FRAME\'S SWITCH: a settlement\'s page mounts the frame\'s parts', 
     // no second panel beside the dossier: every aside of the page is the rail
     expect(c.querySelectorAll('aside').length).toBe(c.querySelectorAll('aside.lk-dr').length);
     // the owner's face: the name is the rename; no way back is drawn (X-2 point 3 (a): the site's own "Library" is the way back)
-    expect(c.querySelector('.lk-db [aria-label="Rename settlement"]')).not.toBeNull();
+    expect(c.querySelector('.lk-db [aria-label^="Rename "]')).not.toBeNull();
     expect(verbsOf(c.querySelector('.lk-db')).filter((w) => /Library/.test(w))).toEqual([]);
   }, 120000);
 
@@ -96,21 +96,18 @@ describe('THE FRAME\'S SWITCH: a settlement\'s page mounts the frame\'s parts', 
       expect(c.querySelectorAll('.lk-db')).toHaveLength(1);
       expect(c.querySelectorAll('.lk-dr-frame')).toHaveLength(1);
       expect(c.querySelector('.lk-dr-frame [role="tabpanel"]')).not.toBeNull();
-      expect(c.querySelector('.lk-dr__verbs, .lk-dr-row__more, .lk-db__steps, [aria-label="Rename settlement"]')).toBeNull();
+      expect(c.querySelector('.lk-dr__verbs, .lk-dr-row__more, .lk-db__steps, [aria-label^="Rename "]')).toBeNull();
       expect(verbsOf(c).filter((w) => owner.has(w))).toEqual([]);
     }, 120000);
   }
 
-  test('THE OVERLAY\'S ONE CONDITION: a first narration on the maker\'s page stands over the tab\'s content with its progress words', async () => {
+  test('ROW 476 (RE-AIMED): no box stands over the tab\'s content while a first narration runs; at a desk\'s width the page prints no progress of its own', async () => {
     const c = await mount(<OutputContainer settlement={town} readOnly saveId={SAVE} suppressNarrativeCta />);
     await waitFor(() => expect(c.querySelector('[role="tabpanel"]')).not.toBeNull());
-    // anchored: the same content is asserted below to hold the progress words once the store narrates
-    expect(contentOf(c).textContent).not.toContain(PROGRESS);
     act(() => { useStore.setState({ aiLoading: true, aiRegenerating: false, aiProgress: PROGRESS }); });
     const content = contentOf(c);
-    expect(content.textContent).toContain(PROGRESS);
-    // anchored: the tab panel is awaited above and the progress words stand in the content beside it, asserted on the line above
-    expect(c.querySelector('[role="tabpanel"]').textContent).not.toContain(PROGRESS);
+    expect(content.querySelector('[role="tabpanel"]')?.textContent?.length, 'the page is drawn').toBeGreaterThan(20);
+    expect(content.textContent).not.toContain(PROGRESS); // anchored: the page's own text is read above; a phone prints it (tests/security/narrationLineReadsThePage.test.jsx)
   }, 120000);
 
   for (const [face, shareDm] of [['the player view', false], ['a shared page', true]]) {

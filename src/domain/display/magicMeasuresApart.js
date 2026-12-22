@@ -10,7 +10,7 @@
  *   • Magical Capability (the Overview's Systems Health bar, `defenseProfile.scores.magical`) is the defence's magic
  *     part alone: the magic presence (`priorityHelpers.js :: computeEffectiveMagicPresence`: the magic dial, the magic
  *     houses, the land), nothing at all in a thorp, hamlet or village where no arcane house stands.
- * So a village whose parish church heals by magic relies on magic while its arcane strength is nil, and a town under
+ * So a village whose parish church heals by magic relies on magic while its magical capability is nil, and a town under
  * a middling dial holds some magic that nothing there depends on. Both words stay; the Overview says, in one line under
  * the reliance word, what each counts where they sit on opposite sides (relied upon or integral beside Weak or
  * Critical; none or present beside Adequate or Strong: exactly the pairs two steps or more apart on B's scale).
@@ -46,7 +46,7 @@ const LEVEL_BANDS = Object.freeze(['low', 'medium', 'high']);
 /** @typedef {Parameters<typeof foodRowShown>[0]} FoodTown */
 
 /** The Overview bar's words (`defenseScoreBands.js :: scoreBand`) in the line's plain words. */
-const STRENGTH_WORD = Object.freeze({ CRITICAL: 'very weak', WEAK: 'weak', ADEQUATE: 'fair', STRONG: 'strong' });
+const STRENGTH_WORD = Object.freeze({ CRITICAL: 'very weak', WEAK: 'weak', ADEQUATE: 'adequate', STRONG: 'strong' });
 
 /**
  * WHAT THE TOWN LEANS ON MAGIC FOR, as the Magic tab's reliance line names it: each dependent chain under the name it
@@ -122,9 +122,9 @@ export function magicHeadlineScope(settlement) {
  * THE ONE LINE: where the Overview prints both "Reliance on magic" and "Magical Capability" and they sit on opposite
  * sides, what each counts, read from the record; else null.
  *   - relied upon or integral beside Weak or Critical:
- *       "The village leans on magic for Divine & Magical Healing, but its arcane strength is very weak."
+ *       "The village leans on magic for Divine & Magical Healing, but its magical capability is very weak."
  *   - none or present beside Adequate or Strong:
- *       "Nothing in the town depends on magic, though its arcane strength is fair."
+ *       "Nothing in the town depends on magic, though its magical capability is fair."
  * @param {unknown} settlement
  * @returns {string | null}
  */
@@ -146,10 +146,10 @@ export function magicMeasuresApartLine(settlement) {
     // magic), no line, as where nothing is named.
     const names = magicRelyNamesPrinted(settlement);
     if (names.length === 0) return null;
-    return `The ${place} leans on magic for ${spokenList(names)}, but its arcane strength is ${strength}.`;
+    return `The ${place} leans on magic for ${spokenList(names)}, but its magical capability is ${strength}.`;
   }
   if (!RELIES.includes(reliance.reading) && strong) {
-    return `Nothing in the ${place} depends on magic, though its arcane strength is ${strength}.`;
+    return `Nothing in the ${place} depends on magic, though its magical capability is ${strength}.`;
   }
   return null;
 }

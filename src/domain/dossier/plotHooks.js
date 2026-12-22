@@ -11,6 +11,19 @@ import { crisisHooksOf, leverAndLoserOf } from '../crisis/crisisHooks.js';
 import { effectiveCastOf } from '../crisis/crisisCast.js';
 import { firstPowerOf as cardFirstPowerOf, powerOrderOf } from '../people/cardPowers.js';
 import { EVENT_KIND_NAMES, tensionNameOf } from '../display/historyKindNames.js';
+import { withStop } from '../display/townText.js';
+
+/** THE NAMES OVER THE FOOD AND TRADE HOOKS (row 507): the stored names are the hooks' keys; two food bands' own names say nothing here. */
+const PLACE_HOOK_NAMES = Object.freeze({
+  'Survival Crisis': 'Food shortfall',
+  Pressured: 'Food shortfall',
+  'Import-Dependent': 'Food shortfall',
+});
+/** @param {unknown} category @returns {string} */
+function placeHookName(category) {
+  const name = typeof category === 'string' && category ? category : 'Economy';
+  return PLACE_HOOK_NAMES[/** @type {keyof typeof PLACE_HOOK_NAMES} */ (name)] || name[0] + name.slice(1).toLowerCase();
+}
 
 export const PLOT_HOOK_CATEGORIES = Object.freeze({
   npc: { color: '#2a3a7a', label: 'NPCs' },
@@ -91,11 +104,11 @@ const SOURCE_PAGE_OF_CATEGORY = Object.freeze({
 
 /**
  * The source page of one hook, as an entry of PLOT_HOOK_SOURCE_PAGES.
- * @param {{ category?: unknown, source?: unknown }|null|undefined} hook
+ * @param {{ category?: unknown, source?: unknown, tradition?: unknown }|null|undefined} hook
  * @returns {{ id: string, label: string }}
  */
 export function plotHookSourcePage(hook) {
-  const id = hook?.source === 'Traditions'
+  const id = hook?.tradition === true || hook?.source === 'Traditions'
     ? 'traditions'
     : (SOURCE_PAGE_OF_CATEGORY[String(hook?.category ?? '')] || 'history');
   return PLOT_HOOK_SOURCE_PAGES.find((page) => page.id === id) || PLOT_HOOK_SOURCE_PAGES[2];
@@ -140,6 +153,7 @@ export function groupPlotHooksBySourcePage(hooks) {
  * @property {'person' | 'tension' | 'history'} [class] the hook's class (PLOT_HOOK_CLASSES)
  * @property {Array<import('../coherence/hookTruth.js').HookParty>} [parties] who or what the hook is between
  * @property {Array<{ kind: string, label: unknown, id: unknown }>} [links]
+ * @property {boolean} [tradition] the hook grows from a tradition (its page is Traditions)
  * @property {string} [crisis] the crisis kind a crisis hook belongs to (absent on every other hook)
  */
 
@@ -354,6 +368,7 @@ function speakHooks(collected, facts, settlement) {
  * @property {PlotHookRaw[]} [plotHooks]
  * @property {string} [type]
  * @property {number} [yearsAgo]
+ * @property {unknown} [name]
  * @property {boolean} [anchored]
  */
 /**
@@ -537,7 +552,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
     // SW-6 CRISIS-SURFACES (B3): a type the table lacks is said in words, never its raw key ("corruption_scandal").
     const label = tensionNameOf(tension.type) || 'Tension';
     (tension.plotHooks || []).forEach((hook) => push(hooks, {
-      text: plotHookText(hook),
+      text: withStop(plotHookText(hook)),
       source: label,
       // Full description — tension prose runs ~95 chars and the role renders
       // small/muted; a hard slice left mid-word fragments ('…resist investi').
@@ -557,7 +572,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
     const h = /** @type {{ hook?: unknown, text?: unknown, category?: unknown, severity?: unknown }} */ (typeof hook === 'object' && hook ? hook : { hook });
     push(hooks, {
       text: plotHookText(h),
-      source: h.category || 'Economy',
+      source: placeHookName(h.category),
       role: '',
       sub: ['high', 'critical'].includes(/** @type {string} */ (h.severity)) ? `${h.severity} severity` : null,
       category: 'economics',
@@ -570,7 +585,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
 
   (settlement.economicState?.safetyProfile?.plotHooks || []).forEach((hook) => push(hooks, {
     text: churchLineShown(plotHookText(hook), /** @type {never} */ (settlement)), // SOUTH ASIAN BUILD 1, U1: the culture's words
-    source: 'Safety & Crime',
+    source: 'Safety & crime',
     role: '',
     category: 'safety',
     // R-P6: a tension of the place (the crime), no person
@@ -579,10 +594,10 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   }));
 
   (settlement.history?.historicalEvents || []).forEach((event) => {
-    const label = EVENT_KIND_NAMES[String(event.type)] || EVENT_KIND_NAMES.political;
+    const label = (typeof event.name === 'string' && event.name.trim()) || EVENT_KIND_NAMES[String(event.type)] || EVENT_KIND_NAMES.political;
     (event.plotHooks || []).forEach((hook) => push(hooks, {
-      text: onFinal(plotHookText(hook), { kind: 'event', type: event.type }),
-      source: `${label} Event`,
+      text: withStop(/** @type {string} */ (onFinal(plotHookText(hook), { kind: 'event', type: event.type }))),
+      source: label,
       role: event.yearsAgo ? `${event.yearsAgo}y ago` : '',
       sub: event.anchored ? 'Still affecting this settlement' : null,
       category: 'history',
@@ -601,7 +616,8 @@ export function collectPlotHooks(settlement = {}, options = {}) {
     if (!hook) return;
     push(hooks, {
       text: hook.text,
-      source: 'Traditions', // the source label marks these; they ride the existing 'tension' category
+      source: hook.source || 'Traditions', // the tradition's own name (row 508)
+      tradition: true, // the page's heading is found by this mark; they ride the existing 'tension' category
       role: hook.source, // the tradition's name
       category: 'tension',
       parties: [{ kind: 'group', name: String(hook.source || 'the rite\'s keepers') }],

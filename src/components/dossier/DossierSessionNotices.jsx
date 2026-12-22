@@ -1,12 +1,14 @@
-import { FS, SP, swatch } from '../theme.js';
+import { SP, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { AiOverlayViolations } from '../primitives/AiOverlayViolations.jsx';
 import { RegenerationDeltaCard } from '../primitives/RegenerationDeltaCard.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { narrationPartNames } from '../../domain/display/narrationPartNames.js';
 import { INK as OINK } from '../../design/organic/ink.js'; // CARDS 4: the kit's hairline above the partial refinement
+
+/** Row 479: the page's own labels' size, on a desk and on a phone. */
+const LABEL_SIZE = 'max(var(--oc-type-uiS), 0.875rem)';
 
 // Session-level notices cluster (AI error, partial-refinement, verifier
 // findings, regenerate delta) — all session-scoped, not tab-scoped, so they
@@ -27,7 +29,6 @@ export default function DossierSessionNotices({
   regenDelta,
   onDismissRegenDelta,
 }) {
-  const mobile = useIsMobile();
   const hasAiError = !!aiError;
   const hasPartialFailure = !!(showNarrative && partialFailure && partialFailure.failedFields?.length > 0);
   const hasViolations = !!(showNarrative && violations && (violations.length || violations.summary));
@@ -52,7 +53,7 @@ export default function DossierSessionNotices({
             display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap',
             // ON THE PAPER (CARDS 4, AA-9 point 4; the warning's form): no ground, no side bar; its 3 px join the left padding.
             padding: '8px 12px 8px 15px',
-            fontSize: chromeFontSize(FS.xs, mobile), color: swatch['#5A1A1A'],
+            fontSize: LABEL_SIZE, color: swatch['#5A1A1A'],
             fontFamily: 'Nunito, sans-serif',
           }}
         >
@@ -76,10 +77,10 @@ export default function DossierSessionNotices({
             // the left padding and the hairline's 1 px comes out of the top, so the words keep their place.
             padding: '5px 0 6px 13px',
             borderTop: `1px solid ${OINK.hairline}`,
-            fontSize: chromeFontSize(FS.xs, mobile), color: swatch['#8A5A20'],
+            fontSize: LABEL_SIZE, color: swatch['#8A5A20'],
             fontFamily: 'Nunito, sans-serif',
           }}
-        >{`Partial refinement: ${partialFailure.failedFields.join(', ')} kept raw data.`}</div>
+        >{`Some parts were not narrated and keep their simulated text: ${narrationPartNames(partialFailure.failedFields)}.`}</div>
       )}
       {/* Runtime verifier findings — surfaces hard violations (invented entity,
           renamed proper noun, overwritten user edit) so the DM sees the AI output

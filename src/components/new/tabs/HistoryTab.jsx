@@ -52,8 +52,8 @@ function HistoryMentions({ text, selfId = null, structural = false }) {
   const { index, scope } = useDossierEntities();
   if (typeof text !== 'string' || !text) return text ?? null;
   const segments = linkMentions(text, index, scope, { selfId, structural });
-  if (segments.length === 1 && segments[0].type === 'text') return text;
-  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+  if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
 }
 
 /** ProseBlock's one paragraph, in the look: the same weave, the same mentions, one italic paragraph. */
@@ -211,8 +211,8 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
 
       {/* ── THE HEAD: the settlement's age (the band above has just printed its name), its character. The "Keep this history" padlock is gone (owner order
           2026-09-17, "remove the other padlocks"); the Reroll it wrapped stays, for a viewer who may roll. */}
-      <SheetHead name={`${age} years old`}
-        lines={historicalCharacter&&<p className="lk-head__line lk-i lk-history-character">{'\u201C'}<HistoryMentions text={historicalCharacter}/>{'\u201D'}</p>}
+      <SheetHead name={`${age} ${Number(age) === 1 ? 'year' : 'years'} old`}
+        lines={historicalCharacter&&<p className="lk-head__line lk-i lk-history-character">{'\u201C'}<HistoryMentions text={withStop(historicalCharacter)}/>{'\u201D'}</p>}
         controls={onReroll && <DieMark label="Regenerate history" onPress={onReroll} />} />
 
       {/* ── CURRENT TENSIONS (most DM-relevant: first) */}
@@ -254,3 +254,5 @@ import { NameOnlyCard, NameOnlyCards, isNameOnlyCard, openCardsOf } from '../../
 import DieMark from '../../townPages/DieMark.jsx'; // TOWN SECOND 3, STEP 4 (iii): the die in the sheet head; at the end of the file, so no cited line moves
 import { orderByName } from '../../../design/organic/lookOrder.js'; // LISTS 2, Part 17; at the end of the file, so no cited line moves
 import { withHistoryShown } from '../../../domain/display/historyShown.js'; // the history's stored lines as every page prints them, a reader's too
+import { withStop } from '../../../domain/display/townText.js'; // row 495: the saying ends in its stop; at the end of the file, so no cited line moves
+import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves

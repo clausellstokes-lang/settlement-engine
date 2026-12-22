@@ -144,6 +144,19 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   'Seasonal specialties':       'Seasonal specialities',
   'Organised games':            'Organized games',
   'Price stabilisation':        'Price stabilization',
+  // NEW WORDS 6, row 547: the services' names the spelling had missed
+  // row 556
+  'Full religious coverage':    'Worship in every quarter',
+  // row 533: a name says "and", as almost every other does
+  'Small prison/stocks':        'Small prison and stocks',
+  'Docks/port facilities':      'Docks and port facilities',
+  'Weavers/Textile workers':    'Weavers and textile workers',
+  'Palace/government complex':  'Palace and government complex',
+  'Colosseum/arena':            'Colosseum and arena',
+  // row 535: a capital on the first word alone, as every other house has
+  'Elder Grove Council':        'Elder grove council',
+  'Druid Circle':               'Druid circle',
+  "Warden's Lodge":             "Warden's lodge",
 });
 
 /**

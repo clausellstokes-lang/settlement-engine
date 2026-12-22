@@ -167,8 +167,8 @@ function LedgerMentions({ text }) {
   const { index, scope } = useDossierEntities();
   if (typeof text !== 'string' || !text) return text ?? null;
   const segments = linkMentions(text, index, scope, { selfId: null, structural: false });
-  if (segments.length === 1 && segments[0].type === 'text') return text;
-  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+  if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
 }
 
 /** One mounted position drawn as one paragraph (EconomicsGlance :: DeskLines' props, in the kit's type). */
@@ -182,8 +182,9 @@ function LedgerLines({ mount, rungs, settlementName, tier }) {
 
 /** ResourcesTab :: DrawsOn, as an entry's line (its `deps` only). */
 function drawsOnOf(deps) {
-  const list = Array.isArray(deps) ? orderByName(deps.filter((d) => typeof d === 'string' && d), (d) => d) : [];
-  return list.length ? [{ label: 'Draws on', value: list.join(', ') }] : [];
+  const said = (/** @type {string} */ d) => d.replace(/(\w)\/(\w)/g, '$1 and $2');
+  const list = Array.isArray(deps) ? orderByName(deps.filter((d) => typeof d === 'string' && d), said) : [];
+  return list.length ? [{ label: 'Draws on', value: list.map(said).join(', ') }] : [];
 }
 
 /** The flow of goods as the live card sets it: the resource, then each good after an arrow. */
@@ -311,3 +312,4 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
 }
 
 export default React.memo(ResourcesTab);
+import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves

@@ -119,7 +119,7 @@ export function Services({ settlement, narrativeMode, vm, stateProse }) {
       {/* ── Notable absences ──────────────────────────────────── */}
       {absences.length > 0 && (
         <View style={{ marginTop: space.sm }}>
-          <Callout tone="warn" kicker="NOTABLE ABSENCES">
+          <Callout tone="warn" kicker={`Usual in a ${settlement?.tier || 'settlement'}, missing here`}>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
               {absences.map((a, i) => (
                 <Tag key={`abs-${i}`} tone="warn">

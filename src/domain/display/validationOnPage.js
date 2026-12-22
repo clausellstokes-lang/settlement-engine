@@ -487,7 +487,7 @@ export function resourceGapLines(s) {
     if (!g || typeof g !== 'object' || g.institution) continue;
     const entry = chainFor(str(g.chain));
     const spec = entry ? CHAIN_INPUTS[entry[0]] : null;
-    const raw = (spec?.raw || str(resourceDisplayName(str(g.chain)))).toLowerCase();
+    const raw = (spec?.raw || str(resourceDisplayName(str(g.chain)))).toLowerCase().replace(/(\w)\/(\w)/g, '$1 and $2');
     const reading = resourceWorkReading(s, g.chain); // R3: asked of the good the line names
     if (reading.sold) continue; // the economy sells its raw good: someone works it (P1-b: the grade reads the same fact)
     // The houses the line names as missing are read by kind: a house of the roster that is the named one's own

@@ -14,7 +14,7 @@
 
 /* An edge of the map: its parts in one wrapping line, set apart by a word-space as the live row set them apart. */
 .lk-guidance-page .lk-guidance-edge {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5em; font-size: var(--lk-t4); line-height: 1.5;
+  font-size: var(--lk-t4); line-height: 1.5;
   padding: 0.35rem 0; border-top: 1px solid var(--_hairline);
 }
 .lk-guidance-page .lk-guidance-edge:first-of-type { border-top: 0; }

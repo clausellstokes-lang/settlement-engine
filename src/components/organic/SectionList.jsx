@@ -212,7 +212,7 @@ const headOf = (page, id) => [...page.querySelectorAll('[id]')].find((el) => el.
  * right, whose presence makes the rail and the row stand though no list does (R9).
  * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, tail?: { href: string, words: string }|null, after?: React.ReactNode, few?: boolean, dossier?: boolean, place?: string|null, children: React.ReactNode }} props
  */
-export default function SectionList({ name, names = null, rail = null, more = null, tail = null, after = null, few = false, dossier = false, place = null, children }) {
+export default function SectionList({ name, names = null, rail = null, more = null, tail = null, after = null, few = false, dossier = false, place = null, onPages = null, children }) {
   const rootRef = useRef(null);
   const pageRef = useRef(null);
   const [entries, setEntries] = useState([]);
@@ -337,7 +337,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
 
   const onChoose = (e) => {
     const value = e.target.value;
-    if (value === TOP_HREF) { toTop(); return; }
+    if (value === TOP_HREF) { onPages?.(); toTop(); return; }
     if (tail && value === tail.href) { toTail(); return; }
     const id = value.slice(1);
     const k = ids.indexOf(id);
@@ -362,7 +362,8 @@ export default function SectionList({ name, names = null, rail = null, more = nu
       || document.querySelector('[role="tab"][aria-selected="true"]');
     tab?.focus({ preventScroll: true });
   };
-  const onTop = (e) => { e.preventDefault(); toTop(); };
+  // Row 460: while a search stands the pages are not drawn, so "Pages" ends the search and they stand there again.
+  const onTop = (e) => { e.preventDefault(); onPages?.(); toTop(); };
   /** The entry outside the page: its element brought into view, its focus taken where it can hold one. */
   const toTail = () => {
     st.current.pick = -1;

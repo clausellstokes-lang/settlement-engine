@@ -35,6 +35,7 @@
 
 import { useMemo } from 'react';
 import { deriveRegenerationDelta } from '../../domain/regenerationDelta.js';
+import { regenerationShownSize } from '../../domain/display/regenerationShown.js';
 import { PROSE_FIELD_LABELS } from '../dossier/proseFieldLabels.js';
 import RegenerationDeltaCard from '../primitives/RegenerationDeltaCard.jsx';
 import { formatTs } from './versionsView.js';
@@ -143,14 +144,7 @@ export default function VersionDiffView({ earlier, later, onClose }) {
   const missingPayload = !earlierPayload || !laterPayload;
   // RegenerationDeltaCard returns null on an empty delta, so "nothing to show"
   // has to be decided here rather than read off the rendered card.
-  const derivedCount = delta
-    ? (delta.directEffects?.length || 0)
-      + (delta.rippleEffects?.length || 0)
-      + (delta.capacityShifts?.length || 0)
-      + (delta.dailyLifeShifts?.length || 0)
-      + (delta.newEntities?.length || 0)
-      + (delta.removedEntities?.length || 0)
-    : 0;
+  const derivedCount = regenerationShownSize(delta);
 
   // THE NEW LOOK (LOOK PANELS B 2, part 3; the owner's order of 2026-12-14): a page of the kit, no card. Its head at the
   // kit's section size (an h4 as before) with the two points beside it and "Close comparison" a verb of the kit; the

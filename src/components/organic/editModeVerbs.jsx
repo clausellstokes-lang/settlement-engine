@@ -10,8 +10,8 @@ import { BoxVerb } from './DraftActions.jsx';
  * head strip above a saved settlement's dossier is drawn in neither mode; the verbs it carried in edit mode
  * (settlementDetail/SettlementDetailActions.jsx, and the strip's Revert to Raw) stand here as the box's actions, each with its own
  * words, condition, gate and handler as the strip drew them; its title is the kit's hint. THE RULED ORDER: Stop Editing first and
- * heaviest; the narrative's verb the box held already (`narrative`, the box's own); Revert to Raw on a narrated page (its
- * handler opens the host's own confirm); Session Mode; Export dossier (the launch teaser where export is allowed, else the one-time
+ * heaviest; the narrative's verb the box held already (`narrative`, the box's own); "Remove narration" on a narrated page (its
+ * question stands in its line's place, row 463); Session Mode; Export dossier (the launch teaser where export is allowed, else the one-time
  * purchase by its own component); Export Image stays withheld. MARK CANON (a draft) OR RESET (canon,
  * not clock-bound) stand after Revert to Raw (DRAFT ACTIONS 7, unit (c), by the grant of X-2 point 3 (d)): the phase badge's own
  * verbs, drawn as the box's lines by its prop of form, each with its own confirm, handler, gate and words; the chip stands in the bar.
@@ -28,7 +28,7 @@ export function editModeActs(v, narrative) {
   }, ...narrative];
   // "Full editor" HIDDEN WHILE ITS SWITCH IS CLOSED (config/bookmarkLines.js; EDIT PAGE 6, (A2)); "Stop Editing" is always drawn.
   if (!v.canEdit && !FULL_EDITOR_LINE_SHOWN) acts.shift();
-  if (v.narrated) acts.push({ id: 'edit-revert', words: 'Remove narrative', onAction: v.onRevertToRaw });
+  if (v.narrated && v.onRemoveNarration) acts.push({ id: 'edit-revert', words: v.removeWords, onAction: v.onRemoveNarration });
   acts.push({ id: 'edit-phase', node: <PhaseBadge verbs={BoxVerb} /> });
   if (v.sessionModeEnabled) {
     acts.push({ id: 'edit-session', words: 'Session mode', onAction: v.onOpenSession,

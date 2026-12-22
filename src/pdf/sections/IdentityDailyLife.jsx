@@ -26,7 +26,7 @@ import { StateProse } from '../primitives/StateProse.jsx';
 import { foodwaysLineOf } from '../../domain/foodways.js';
 import { factsOf } from '../../domain/facts/factsOf.js';
 import { architecturalDetailRefused, resolveCultureProfileKey } from '../../data/cultureProfiles.js';
-import { foodWordShown } from '../../domain/display/foodWordShown.js';
+import { foodWordPrinted } from '../../domain/display/townText.js'; import { foodWordShown } from '../../domain/display/foodWordShown.js';
 import { cultureOnPage } from '../lib/cultureOnPage.js';
 import { cultureScopeLine } from '../../domain/summary/settlementQuickGuide.js'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the layout line by culture
 import { deriveDailyLifeSlot, DAILY_LIFE_EMPTY_SLOT_TEXT, DAILY_LIFE_PAGE_SLOTS } from '../../domain/dailyLife.js';
@@ -112,7 +112,7 @@ export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse })
               // (domain/display/foodWordShown.js), or no Food row. Its own second vocabulary (Deficit,
               // Surplus, Balanced off the view's daily figures) is gone: it said "Surplus" beside this
               // document's own Tonight "Secure" (729 of 772 births).
-              foodWord ? { label: 'Food', value: statusCase(foodWord.label) } : null,
+              foodWord ? { label: 'Food security', value: statusCase(foodWordPrinted(foodWord.label)) } : null,
               /* ⛔ THE `MAGIC` CHIP IS GONE, AND IT IS A DELETION RATHER THAN A REPAIR.
                  It printed `humanize(a.magicalCapability)`, and `defenseProfile.magicalCapability`
                  HAS NO WRITER: `generateDefenseProfile` returns scores/readiness/institutions/

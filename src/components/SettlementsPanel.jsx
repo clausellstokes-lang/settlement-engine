@@ -57,6 +57,10 @@ import { chromeFontSize } from '../design/proseScale.js';
 
 // ── Main Panel ──────────────────────────────────────────────────────────────
 
+/** ROW 464: what the Library says at the address of a settlement it does not hold. */
+const ADDRESS_NOT_HELD = 'This settlement is not in your Library. If someone sent you this address, ask them for its private link.';
+const ADDRESS_SIGNED_OUT = 'Sign in to open this settlement. If someone sent you this address, ask them for its private link.';
+
 export default function SettlementsPanel({ onNavigate, routeId }) {
   const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) no campaign is made
   const mobile = useIsMobile(); // the title's phone size (LINK REACH 1, unit (34)); the new campaign's label (STRICT F 1)
@@ -72,6 +76,8 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   const authTier = useStore(s => s.auth.tier);
   const isElevated = useStore(s => s.isElevated());
   const authUser = useStore(s => s.auth.user);
+  const authLoading = useStore(s => !!s.auth.loading);
+  const listCame = useStore(s => s.savedSettlementsLoaded === true);
   const applyCosmeticRename = useStore(s => s.applyCosmeticRename);
   const generateSettlement = useStore(s => s.generateSettlement);
   const clearLoadedFromSave = useStore(s => s.clearLoadedFromSave);
@@ -775,6 +781,12 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     />;
   }
 
+  // ROW 464: an address the Library's own list does not hold. Said once the sign-in is known and the list has come (a list that
+  // failed says so itself), from the list alone and in the same words for every address: it tells no one whether a settlement
+  // stands there. A frozen settlement is in the list.
+  const addressNotHeld = !!routeId && !authLoading && !savesLoading && listCame
+    && !shelfSaves.some(s => String(s.id) === String(routeId));
+
   // ── List view ───────────────────────────────────────────────────────────
   // One shared trust-surface alert treatment: persistenceError and
   // reactivationError both render through this so the two error rows stay
@@ -801,6 +813,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         title="Library"
         titleStyle={{ fontFamily: "'Lora', Georgia, serif", fontSize: mobile ? FS['28'] : FS['32'], lineHeight: 1.2 }}
       />
+      {addressNotHeld && <p role="status" style={{ margin:0, fontFamily:sans, fontSize:FS.md, lineHeight:1.5, color:INK, maxWidth:PROSE_MAX }}>{authUser ? ADDRESS_NOT_HELD : ADDRESS_SIGNED_OUT}</p>}
 
       {/* Save-quota meter + funnel header (W4a) — COUNT limit, never a size cap.
           The cap (max) is the store's maxSaves() (free floor 3, premium ∞) — read,

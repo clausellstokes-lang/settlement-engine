@@ -24,7 +24,7 @@ import '../../styles/editKit.css';
  * to do, said politely to a screen reader; the line leaves at the next press of any of the kit's marks.
  *
  * @param {{ address: string, label: string, eye?: boolean, quill?: boolean, spoken?: string }} props  `spoken`: a heading's name as the
- *   quill says it in the middle of a sentence ("Edit the settlement"); a name is said as `label`
+ *   quill says it in the middle of a sentence ("Edit the arrival scene"); a name is said as `label`
  */
 /** The house's Button with its own box unset, so the kit's sheet alone draws a mark (as Devices.jsx draws its verbs). */
 export const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,

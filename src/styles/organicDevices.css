@@ -489,7 +489,11 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
    sub-tabs' row does. A row of four is as it was. */
 @media (max-width: 40rem) {
   .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) { overflow-x: auto; scrollbar-width: none; }
-  .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) > .lk-tabs__group { flex: none; padding: 0 0.9rem; letter-spacing: 0.06em; }
+  /* THE ROW ENDS IN THE MIDDLE OF A WORD (row 477), so that the fade shows there is more to the right: the room between the words
+     follows the width, so that the edge of the row stands in the middle of the fourth word on a phone and in the fifth on
+     a small tablet (the words' own widths, measured in the page's type). */
+  .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) { --group-room: clamp(0.4rem, calc((100vw - 308.7px) / 7), 1.26rem); }
+  .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) > .lk-tabs__group { flex: none; padding: 0 var(--group-room); letter-spacing: 0.06em; }
   .lk-tabs__groups[data-more-end] {
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
     mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
@@ -503,3 +507,6 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
     mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
   }
 }
+/* under 390 px, where the words are 12 px, and between a phone and a tablet (row 477, above) */
+@media (max-width: 389px) { .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) { --group-room: clamp(0.4rem, calc((100vw - 275.2px) / 7), 1.05rem); } }
+@media (min-width: 450px) and (max-width: 40rem) { .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) { --group-room: clamp(0.4rem, calc((100vw - 395.4px) / 9), 0.9rem); } }

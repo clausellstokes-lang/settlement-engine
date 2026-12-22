@@ -59,7 +59,7 @@ export function PlotHooks({ settlement, narrativeMode, vm, stateProse }) {
 
       {hooks.length === 0 && (
         <Text style={{ ...type.body, color: palette.muted, fontStyle: 'italic' }}>
-          No plot hooks surfaced for this settlement yet.
+          No plot hooks recorded.
         </Text>
       )}
 

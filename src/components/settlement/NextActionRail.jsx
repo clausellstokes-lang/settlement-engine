@@ -33,6 +33,7 @@ import {
   Save, BookMarked, Zap, Sparkles, FileText, MapPin, Edit3, Drama, Lock,
 } from 'lucide-react';
 import { useStore } from '../../store/index.js';
+import { useLiveAiCostResolver } from '../../hooks/useLivePricing.js';
 import { getAiCost, getTierDisplayName } from '../../config/pricing.js';
 import ActionRail from '../primitives/ActionRail.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
@@ -97,7 +98,10 @@ export default function NextActionRail({ settlement, save, handlers, simulated =
     ? { ...handlers, onRegenerateAi: () => setConfirmRegen(true) }
     : handlers;
 
+  // Row 456: the price of the AI model chosen in the Account, the one the narration is charged at.
+  const getCost = useLiveAiCostResolver();
   const items = computeItems({
+    priceOf: getCost,
     phase, eventCount, narrated, simulated, settlement, save, handlers: railHandlers, canEdit, galleryPublished,
     purchasesAreOpen, exportIsPurchase,
   });
@@ -111,7 +115,7 @@ export default function NextActionRail({ settlement, save, handlers, simulated =
         open={confirmRegen}
         tone="warning"
         title="Narrate again?"
-        body="The narrative is replaced, and this spends credits. The chronicle is kept."
+        body={`The narration is replaced, and this spends ${getCost('narrative')} credits. This cannot be undone.`}
         confirmLabel="Narrate again"
         onConfirm={() => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }}
         onCancel={() => setConfirmRegen(false)}
@@ -147,6 +151,7 @@ function lockForLaunch(item) {
 export function computeItems({
   phase, eventCount, narrated, simulated, settlement, save, handlers, canEdit = false, galleryPublished = false,
   purchasesAreOpen = true, exportIsPurchase = false,
+  priceOf = getAiCost,
 }) {
   // `settlement` is destructured (previously dropped as `_settlement`) so callers
   // that branch on it can. The current ladder reads phase/event/narrated facts;
@@ -242,7 +247,7 @@ export function computeItems({
     items.push({
       id: 'polish', Icon: Sparkles,
       label: t('ai.polishCta'),
-      hint:  t('ai.inlineHint', { cost: getAiCost('narrative') }),
+      hint:  t('ai.inlineHint', { cost: priceOf('narrative') }),
       onClick: handlers.onPolishAi,
     });
   }
@@ -254,7 +259,7 @@ export function computeItems({
     items.push({
       id: 'regenerate', Icon: Sparkles,
       label: t('ai.regenerateCta'),
-      hint:  t('ai.regenerateHint', { cost: getAiCost('narrative') }),
+      hint:  t('ai.regenerateHint', { cost: priceOf('narrative') }),
       onClick: handlers.onRegenerateAi,
     });
   }

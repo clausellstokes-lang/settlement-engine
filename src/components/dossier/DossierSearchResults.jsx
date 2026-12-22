@@ -147,7 +147,7 @@ const RENDERERS = Object.freeze({
       const { b, sets } = ctx.page.services;
       const row = b ? b.allServices.find((x) => x.cat === o.meta.category && sameService(x.svc, o.raw)) : null;
       if (!row) return null;
-      return { svc: b.shown(row.svc), isCriminal: row.cat === 'criminal', sets, settlement: ctx.page.record, impactShown: false, kind: Ts[row.cat]?.label };
+      return { svc: b.shown(row.svc), sets, settlement: ctx.page.record, impactShown: false, kind: Ts[row.cat]?.label };
     },
   },
   // THE RESULTS WITHOUT BOXES (SP): the Power page's own row (PowerTab.jsx :: PowerRow), found among the rows the roster

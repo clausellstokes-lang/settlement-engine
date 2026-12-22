@@ -1,5 +1,6 @@
 import { FS } from '../theme.js';
 import InlineLink from './InlineLink.jsx';
+import { townPrinted } from '../../domain/display/townPrinted.js'; // the mark turns as it is printed, after every match
 import { useDossierEntities } from '../dossier/DossierEntityContext.jsx';
 import { isMentionAllowed } from '../../domain/dossier/linkMentions.js';
 // NAMES BUILD 1, unit 2 (CN-4): a door to a house prints its name through the door, handed the record its caller hands.
@@ -64,7 +65,7 @@ export default function EntityLink({ id, type, fallback = '', verbatim = false, 
         data-entity-type={type}
         data-entity-identity={entry?.identity?.state || undefined}
       >
-        {text}
+        {townPrinted(text)}
       </span>
     ) : null;
   }
@@ -76,12 +77,12 @@ export default function EntityLink({ id, type, fallback = '', verbatim = false, 
   return (
     <InlineLink
       data-entity-type={entry.type || type}
-      aria-label={`Go to ${label}`}
+      aria-label={townPrinted(`Go to ${label}`)}
       onPress={() => navigateToEntity(id)}
       // FIXES 7, i-30 to i-32: never under 12 px (a door inside a smaller line stood at 11); where the line is 12 or more, as it was.
       style={{ fontSize: 'max(1em, 12px)', ...style }}
     >
-      {label}
+      {townPrinted(label)}
     </InlineLink>
   );
 }

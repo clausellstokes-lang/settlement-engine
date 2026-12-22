@@ -19,6 +19,11 @@
 .lk-houses-page .lk-houses-links > .lk-houses-verb { font-size: var(--lk-t4); }
 .lk-houses-page .lk-houses-hint { flex-basis: 100%; font-size: var(--lk-t5); color: var(--_ink-secondary); }
 .lk-houses-page .lk-houses-editor { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; }
+/* The labels, the state words and the kinds of house are the plain word in one bold, as Economics and Resources have them (NEW
+   WORDS 6, rows 541 and 542): no spaced capitals, so the longest kind stands inside its column. */
+.lk-houses-page :is(.lk-entry__label, .lk-word, .lk-entry__key) {
+  text-transform: none; letter-spacing: normal; }
+@media (max-width: 39.99rem) { .lk-houses-page :is(.lk-entry__label, .lk-word, .lk-entry__key) { font-size: var(--lk-t4); } }
 /* The contact row, in the row's own words (its label is not a capitals label: E-5 point 6). */
 .lk-houses-page .lk-houses-contact { margin-top: 0.2rem; color: var(--_ink-body); }
 /* Each entry stands in its own landing element (the link's focus), so the kit's rule that spares a first child its

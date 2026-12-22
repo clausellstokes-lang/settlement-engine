@@ -27,7 +27,7 @@ export const HOUSE_NAMES_BY_CULTURE = Object.freeze({
   'Major annual fairs': Object.freeze({ east_asian: 'Temple fairs', south_asian: 'Temple fairs' }),
   'International trade center': Object.freeze({ east_asian: 'Office of foreign trade', south_asian: 'Foreign merchants\' exchange', arabic: 'Foreign merchants\' hall', mesoamerican: 'Merchants\' house', steppe: 'Foreign merchants\' hall', latin: 'Emporium', slavic: 'Merchants\' court', greek: 'Emporium', norse: 'Trading hall', celtic: 'Strangers\' market' }),
   'Wayside inn': Object.freeze({ south_asian: 'Wayside rest house', celtic: 'Wayside hostel' }),
-  'Travelers\' inn': Object.freeze({ south_asian: 'Travelers\' rest house', celtic: 'Hostel' }),
+  'Travelers\' inn': Object.freeze({ south_asian: 'Travellers\' rest house', celtic: 'Hostel' }),
   'Access to parish church': Object.freeze({ east_asian: 'Access to a temple', south_asian: 'Access to a temple', arabic: 'Access to a prayer hall', mesoamerican: 'Access to a temple', west_african: 'Access to a shrine', east_african: 'Access to a shrine' }),
   'Parish church': Object.freeze({ east_asian: 'Temple', south_asian: 'Temple', arabic: 'Prayer hall', mesoamerican: 'Temple', latin: 'Temple', greek: 'Temple', norse: 'Temple', celtic: 'Sacred enclosure', west_african: 'Shrine', east_african: 'Shrine' }),
   'Almshouse': Object.freeze({ south_asian: 'Feeding house' }),

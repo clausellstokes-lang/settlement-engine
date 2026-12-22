@@ -1518,6 +1518,15 @@ export function causalBandWord(name, band) {
 }
 
 /**
+ * THE WORD THE FOUNDATIONS PRINT (NEW WORDS 6, row 503): the highest mark is "Strong" on every row, for "surplus" reads as a
+ * count of goods; food keeps its own word. The inside band stays.
+ * @param {string} name @param {string} band @returns {string}
+ */
+export function foundationWord(name, band) {
+  return band === 'surplus' && name !== 'food_security' && variablePolarity(name) !== 'lower_is_better' ? 'strong' : causalBandWord(name, band);
+}
+
+/**
  * Human-readable summary of what's wrong (or right) with the settlement
  * right now. Returns an array of single-line strings.
  * @param {CausalSettlementSource | null | undefined} settlement
@@ -1605,7 +1614,7 @@ export const VARIABLE_LABEL = Object.freeze({
   defense_readiness:       'Defence readiness',
   criminal_opportunity:    'Criminal opportunity',
   religious_authority:     'Religious authority',
-  housing_pressure:        'Housing pressure',
+  housing_pressure:        'Housing',
   infrastructure_condition: 'Infrastructure condition',
   magical_stability:       'Magical stability',
   social_trust:            'Social trust',

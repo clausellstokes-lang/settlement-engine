@@ -295,8 +295,8 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
   it('both stored forms print the good by name, and the record keeps its words', () => {
     // RE-AIMED (row 674): a tension of today is told in the present, whichever form the record holds
     for (const [stored, shown] of [
-      [PAST, 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked'],
-      [LIVE, 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked'],
+      [PAST, 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked.'],
+      [LIVE, 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked.'],
     ]) {
       const s = townWith(stored, SAWMILL);
       render(<HistoryTab settlement={s} />);
@@ -314,7 +314,7 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
   });
   it('where the record names no short good, the stored words print as they are', () => {
     render(<HistoryTab settlement={townWith(PAST, null)} />);
-    expect(screen.getByText(LIVE)).toBeTruthy(); // RE-AIMED (row 674): told in the present
+    expect(screen.getByText(`${LIVE}.`)).toBeTruthy(); // RE-AIMED (rows 674 and 495): told in the present, with its stop
   });
   // RULING 122-A-2 (the independent reader, by rendering): in eleven towns of V the named good was grain while the same page's
   // stores line (`summary/tonightSheet.js :: foodStoresWords`) printed a full granary of grain. Where that reader reports a store
@@ -330,7 +330,7 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
       expect(criticalImportRow(town.resourceAnalysis.imports)?.good).toBe('grain');
       expect(scarcityOf(town).description).toBe(LIVE);
       render(<HistoryTab settlement={town} />);
-      expect(screen.getByText(LIVE)).toBeTruthy();
+      expect(screen.getByText(`${LIVE}.`)).toBeTruthy();
       expectAbsentWithAnchor(document.body.textContent || '', 'A critical resource, grain,', LIVE, 'a good the stores hold is not named');
       expect(scarcityOf(town).description).toBe(LIVE);
     });
@@ -341,7 +341,7 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
       const stored = scarcityOf(town).description;
       expect([PAST, LIVE]).toContain(stored);
       render(<HistoryTab settlement={town} />);
-      const named = `A critical resource, grapes, ${stored.slice('A critical resource '.length)}`;
+      const named = `A critical resource, grapes, ${stored.slice('A critical resource '.length)}.`;
       expect(screen.getByText(named)).toBeTruthy();
       expectAbsentWithAnchor(document.body.textContent || '', stored, named, 'a good the stores do not hold is named');
     });
@@ -352,7 +352,7 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
     const MINT = { critical: ['gold/silver ore'], reasons: { 'gold/silver ore': 'Required by Mint but not available in Plains terrain' } };
     const s = townWith(LIVE, MINT);
     render(<HistoryTab settlement={s} />);
-    const named = 'A critical resource, gold or silver ore, is running short, and some are hoarding it while others cannot pay the prices asked';
+    const named = 'A critical resource, gold or silver ore, is running short, and some are hoarding it while others cannot pay the prices asked.';
     expect(screen.getByText(named)).toBeTruthy();
     expectAbsentWithAnchor(document.body.textContent || '', 'gold/silver ore', named, 'no slash inside the sentence');
     expect(s.resourceAnalysis.imports.critical).toEqual(['gold/silver ore']);
@@ -363,7 +363,7 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
   // userEdits.js :: isEdited, the reader guardLineAsPrinted uses). RED FIRST at 1892c3af7: the named twin replaced them.
   describe('a DM-typed scarcity sentence is printed as typed (RULING 122-A-3)', () => {
     const SAW = { critical: ['timber'], reasons: { timber: 'Required by Sawmill but not available in Plains terrain' } };
-    const NAMED = 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked';
+    const NAMED = 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked.';
     const typed = () => {
       const s = townWith('A tension the engine wrote', SAW);
       applyUserEdit(s.history.currentTensions[0], 'description', LIVE, { editedAt: '2026-11-28T00:00:00.000Z' });
@@ -402,8 +402,8 @@ describe('HistoryTab — the scarcity tension names the good the record holds sh
   // carries (HistoryFounding.jsx: it compares the SHOWN sentence).
   describe('the helper at its four other call sites (RULING 122-B-2, F6)', () => {
     const SAWMILL = { critical: ['timber'], reasons: { timber: 'Required by Sawmill but not available in Plains terrain' } };
-    const NAMED_LIVE = 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked';
-    const NAMED_PAST = 'A critical resource, timber, became scarce, causing hoarding and price gouging';
+    const NAMED_LIVE = 'A critical resource, timber, is running short, and some are hoarding it while others cannot pay the prices asked.';
+    const NAMED_PAST = 'A critical resource, timber, became scarce, causing hoarding and price gouging.';
     const town = () => townWith(LIVE, SAWMILL);
     it('the Overview tab prints the helper\'s sentence, not the stored one', async () => {
       const { OverviewTab } = await import('../../src/components/new/tabs/OverviewTab.jsx');
