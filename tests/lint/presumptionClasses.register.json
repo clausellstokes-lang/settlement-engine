@@ -1,7 +1,7 @@
 {
  "about": "THE PRESUMPTION-CLASSES WALKER'S REGISTER (tests/lint/presumptionClasses.walker.test.js; BAR6-GUARD, the chair's ruling BG1 of 2026-11-16). TODAY'S DEBT, SHRINK-ONLY: one row a (file, class, line) that held a presumption-class word and declared nothing that answers it at the base. A row is [class, status at the base, the line's first 120 characters, literalHash(the whole line)]. Written ONLY by scripts/presumption-classes-door.mjs: --shrink removes the rows a cure leaves stale and lowers the ceiling; --bank debt-at-base banks only a line whose whole literal stood in its file at the base. A NEW line is never banked: it declares. THE BASE MOVED ONCE, by the twenty-fifth chair's word of 2026-12-22, from afa46d644 to the whole copy at c9cd959862: 438 lines, after the base: whole copy, December, are debt written down, not cured, and the ceiling only falls from there. No other seat edits this file or the walker (BG1); the round's close re-banks it through its door.",
  "base": "c9cd959862",
- "ceiling": 2170,
+ "ceiling": 2167,
  "rows": {
   "src/components/PrivacySettings.jsx": [
    ["goods","none","SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to ","cbb6390a1936348d"]
@@ -349,10 +349,9 @@
   "src/data/foundingSeeds.js": [
    ["resource","none","The ore comes up clean; nothing else here does. A government survives by never looking too hard at the arrangements it r","11b18b15c0e7ca4c"],
    ["resource","none","The Rot Beneath the Ore","4bd460be8952f1ca"],
-   ["size","none","A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ","6edb86dfa1fb6769"],
-   ["sovereign","none","The Crown That Will Not Hold","a554eed0b5b4bfed"],
    ["size","none","Between the sickness and the short harvests, that seat holds a title the streets no longer honour","45e649f1270a42c2"],
-   ["size","none","Opens in a legitimacy crisis: fractured governance, a plague at its onset, and the garrison commander standing over grou","46a36b59175d29ee"]
+   ["size","none","Opens in a legitimacy crisis: fractured governance, a plague at its onset, and the garrison commander standing over grou","46a36b59175d29ee"],
+   ["sovereign","none","The Crown That Will Not Hold","a554eed0b5b4bfed"]
   ],
   "src/data/geographyData.js": [
    ["goods","none","Quality textiles and cloth","2ff70cccf5092acc"],
@@ -2519,7 +2518,6 @@
   ],
   "src/generators/power/governanceNarrative.js": [
    ["office","none",", factionCategories.js), not its name sniffed for \"garrison\"; measured equal over the 720\n    seatIsMilitary: factions.f","2b7817565cc2eb84"],
-   ["office","none"," is the normalized display label interpolated into\n * prose. They ordinarily agree, but they have distinct upstream prov","4dbea9c38c7e55b7"],
    ["office","none"," +\n      ' filed a formal protest. The protest was returned unread.',\n    // OWNER-WORDS-DOSSIER item 3b (2026-11-09): t","5d9e440d81ffffc4"],
    ["office","none","Several households disappeared following a tax audit. The garrison commander has not been available for comment.","bd3bae1f4216b53a"],
    ["office","none","The commander-prelate has declared a heresy investigation into a rival settlement. The garrison is mobilizing.","c569631ebc99e1ad"],
@@ -2532,7 +2530,6 @@
    ["sovereign","none","The crown has called in military levies from the noble houses. Two houses have complied. One has not, and has not explai","01292ea36b18660c"],
    ["sovereign","none","Monster attacks on the outlying farms have not stopped. The village is debating whether to build proper defences or peti","387f2fd177af823b"],
    ["sovereign","none","A noble house passed intelligence to a rival power. The crown knows. The house denies it. The crown cannot yet afford to","47888eee209aa763"],
-   ["sovereign","none"," is the normalized display label interpolated into\n * prose. They ordinarily agree, but they have distinct upstream prov","4dbea9c38c7e55b7"],
    ["sovereign","none"," +\n      ' filed a formal protest. The protest was returned unread.',\n    // OWNER-WORDS-DOSSIER item 3b (2026-11-09): t","5d9e440d81ffffc4"],
    ["sovereign","none","\n      : 'A farmstead a short walk from here was destroyed last night. The family is gone. No one is going to look for t","94a700051589bf2f"],
    ["sovereign","none","The crown's last order took six weeks to get through the noble houses that were meant to pass it on. The crown and the n","dbee79551cb60b28"],

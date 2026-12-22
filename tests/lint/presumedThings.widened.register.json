@@ -4344,30 +4344,6 @@
    ],
    [
     "plague",
-    "after-base: whole-copy-2026-12",
-    "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
-    "6edb86dfa1fb6769"
-   ],
-   [
-    "house: thieves' guild",
-    "after-base: whole-copy-2026-12",
-    "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
-    "6edb86dfa1fb6769"
-   ],
-   [
-    "streets",
-    "after-base: whole-copy-2026-12",
-    "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
-    "6edb86dfa1fb6769"
-   ],
-   [
-    "plague",
-    "after-base: whole-copy-2026-12",
-    "Plague is at its onset, and a quarantine council governs until it passes.",
-    "8e06bd5125d012e7"
-   ],
-   [
-    "plague",
     "word",
     "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
     "e2a7fa2ea56f7a03"
@@ -4401,30 +4377,6 @@
     "family",
     "Between the sickness and the short harvests, that seat holds a title the streets no longer honour",
     "45e649f1270a42c2"
-   ],
-   [
-    "plague",
-    "word",
-    "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
-    "6edb86dfa1fb6769"
-   ],
-   [
-    "plague",
-    "word",
-    "Plague is at its onset, and a quarantine council governs until it passes.",
-    "8e06bd5125d012e7"
-   ],
-   [
-    "house: thieves' guild",
-    "family",
-    "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
-    "6edb86dfa1fb6769"
-   ],
-   [
-    "streets",
-    "family",
-    "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
-    "6edb86dfa1fb6769"
    ]
   ],
   "src/data/geographyData.js": [
@@ -19155,14 +19107,6 @@
     "0c22f81aa5e1c02f"
    ]
   ],
-  "src/domain/display/institutionDescBritish.js": [
-   [
-    "mill",
-    "after-base: whole-copy-2026-12",
-    "The grain goes to the manor's mill or the next village's. Grinding at home is often against the law.",
-    "a5089c7f94e89873"
-   ]
-  ],
   "src/domain/display/institutionDescPlain.js": [
    [
     "clergy",
@@ -19729,12 +19673,6 @@
     "after-base: whole-copy-2026-12",
     "Small prison and stocks",
     "bafa40ae304aad84"
-   ],
-   [
-    "docks",
-    "after-base: whole-copy-2026-12",
-    "Docks and port facilities",
-    "bfa84cbefd3092de"
    ],
    [
     "house: textile worker",
