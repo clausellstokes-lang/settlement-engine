@@ -87,7 +87,7 @@ export const DISSIDENT_ROLE_CONTENT = {
   'trade-strangled': {
     attributed: [
       "The embargo's hardship feeds the movement, and the embargo's profiteers pay the agitator. The anger is real, and it is aimed at everyone except those running the blockade market.",
-      'Someone profits from the embargo, and that someone pays the agitator. The speeches attack the council, the merchants and the neighbors, and never those profiting from the blockade.',
+      'Someone profits from the embargo, and that someone pays the agitator. The speeches attack the council, the merchants and the neighbours, and never those profiting from the blockade.',
     ],
     're-caused': [
       "The agitator's first reason is gone, but now the embargo chokes the trade, and its profiteers pay to keep the crowd's anger pointed elsewhere.",
@@ -206,11 +206,11 @@ export const DISSIDENT_ROLE_CONTENT = {
   },
   'conduct-drift': {
     attributed: [
-      'A dark patron rewards the mob\'s fires, and the agitator supplies them. From the platform they are called justice, and the patron pays for each one in favor and followers.',
+      'A dark patron rewards the mob\'s fires, and the agitator supplies them. From the platform they are called justice, and the patron pays for each one in favour and followers.',
       'A patron that counts the burnings as offerings rewards the agitator, and the targets now suit the patron more than the movement\'s grievances.',
     ],
     're-caused': [
-      "The agitator's first reason is gone, but now a dark patron rewards the fires, and its favor picks the nights.",
+      "The agitator's first reason is gone, but now a dark patron rewards the fires, and its favour picks the nights.",
     ],
     reformed: [
       "The patron's shadow lifted and the agitator called off the fires; unsponsored, they read as arson, and the platform said so.",

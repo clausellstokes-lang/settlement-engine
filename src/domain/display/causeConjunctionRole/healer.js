@@ -39,17 +39,17 @@ export const HEALER_ROLE_CONTENT = {
   'chain-starved': {
     attributed: [
       'No medicine has come since the roads failed, so the healer buys from grave-robbers. The sick recover on stolen physic, and the healer owes the sellers.',
-      'Since the supply lines failed, the healer buys remedies from night traders and owes them favors in return.',
+      'Since the supply lines failed, the healer buys remedies from night traders and owes them favours in return.',
     ],
     're-caused': [
       "Whatever first drew the healer in is over, but now the supply lines have failed, and the night traders keep the sickroom shelves stocked.",
     ],
     reformed: [
-      'The medicine came back by honest roads and the healer closed the night account; the last favor owed was refused, in writing.',
-      'With the supply lines restored, the healer came clean; the sourced-by-night remedies were disclosed, and the debts settled in coin instead of favors.',
+      'The medicine came back by honest roads and the healer closed the night account; the last favour owed was refused, in writing.',
+      'With the supply lines restored, the healer came clean; the sourced-by-night remedies were disclosed, and the debts settled in coin instead of favours.',
     ],
     historicized: [
-      'The roads are open again, but the healer still buys from the night traders and owes them favors.',
+      'The roads are open again, but the healer still buys from the night traders and owes them favours.',
     ],
     'exposed-public': [
       'It is public that the healer stocked the infirmary from robbed graves, and families of the dead are going through the shelves.',
@@ -62,26 +62,26 @@ export const HEALER_ROLE_CONTENT = {
   },
   depleted: {
     attributed: [
-      'The remedies are nearly gone, so the healer saves what is left for the well-connected and gives everyone else colored water, for the same fee.',
+      'The remedies are nearly gone, so the healer saves what is left for the well-connected and gives everyone else coloured water, for the same fee.',
       'Since the medicine ran short, the healer gives real physic to those who bring something and an empty tonic to those who do not, for the same fee.',
     ],
     're-caused': [
-      "The healer's first reason is gone, but now the medicine chest runs empty, and the healer hands out what is left by favor.",
+      "The healer's first reason is gone, but now the medicine chest runs empty, and the healer hands out what is left by favour.",
     ],
     reformed: [
-      'The stores were replenished and the healer poured out the colored water in front of the queue; the true physic goes by sickness now, not standing.',
+      'The stores were replenished and the healer poured out the coloured water in front of the queue; the true physic goes by sickness now, not standing.',
       'With the chest refilled, the healer came clean; the nothing-tonics were confessed, and their buyers treated free until the debt was worked off.',
     ],
     historicized: [
       'The chest is full again, but the healer still saves the real medicine for those who bring something.',
     ],
     'exposed-public': [
-      'It is now known that the healer sold colored water to the poor and kept real medicine for friends. The bereaved are reading their bills again.',
-      'It is out: real medicine for the well-connected, colored water for everyone else, and the healer charged the same fee for both.',
+      'It is now known that the healer sold coloured water to the poor and kept real medicine for friends. The bereaved are reading their bills again.',
+      'It is out: real medicine for the well-connected, coloured water for everyone else, and the healer charged the same fee for both.',
       "The bereaved are reading their bills again, side by side with the bills of the healer's friends, for the same fee.",
     ],
     're-adjudicated': [
-      'Whoever the healer answered to before is gone, but now the medicine chest has run dry, and the rationing by favor goes on.',
+      'Whoever the healer answered to before is gone, but now the medicine chest has run dry, and the rationing by favour goes on.',
     ],
   },
   'trade-strangled': {
@@ -244,7 +244,7 @@ export const HEALER_ROLE_CONTENT = {
       'The rival faith has given up on the town, but the healer still stages the odd miracle.',
     ],
     'exposed-public': [
-      'It is public that the mission\'s miracles were the healer\'s staged cures, and every conversion that followed one is unraveling.',
+      'It is public that the mission\'s miracles were the healer\'s staged cures, and every conversion that followed one is unravelling.',
       'It is out that the recoveries were sold as signs, and the healer was paid for every convert.',
       'Converts who changed faith after a cure are learning the healer staged it and was paid for each of them.',
     ],

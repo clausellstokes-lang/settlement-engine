@@ -74,7 +74,7 @@ export const FULL_CONTENT = Object.freeze({
       'conduct-drift': {
         attributed: [
           'The priest still keeps the hours, blesses the harvest and hears confession, but serves another master. A dark patron rewards what happens after the candles are out, and the congregation does not know.',
-          "The priest's sermons follow the doctrine and sound sincere, but the devotion behind them goes to a dark patron, who pays in quiet favors for the work done after dark.",
+          "The priest's sermons follow the doctrine and sound sincere, but the devotion behind them goes to a dark patron, who pays in quiet favours for the work done after dark.",
         ],
       },
       secularization: {
@@ -135,8 +135,8 @@ export const FULL_CONTENT = Object.freeze({
     'compromised-covert': {
       depleted: {
         attributed: [
-          'The medicine chest is nearly empty, and the healer decides who gets what is left. The well-connected recover, the poor get colored water and a kind word, and some of them die.',
-          "From the door the sickroom's two shelves look the same. One holds medicine and one holds colored water, and which a patient gets depends on the size of their purse.",
+          'The medicine chest is nearly empty, and the healer decides who gets what is left. The well-connected recover, the poor get coloured water and a kind word, and some of them die.',
+          "From the door the sickroom's two shelves look the same. One holds medicine and one holds coloured water, and which a patient gets depends on the size of their purse.",
         ],
       },
     },

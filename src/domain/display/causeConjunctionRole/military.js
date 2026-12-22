@@ -21,7 +21,7 @@ export const MILITARY_ROLE_CONTENT = {
       'The captain\'s first reason is gone, but now the pay chest runs short, and the outside coin keeps coming.',
     ],
     reformed: [
-      'The pay came through and held, and the captain ended the arrangement; the last favors were repaid and the rosters run straight again.',
+      'The pay came through and held, and the captain ended the arrangement; the last favours were repaid and the rosters run straight again.',
       "With the garrison funded again, the captain closed the side ledger for good; whoever bought the watch's blindness will find it is no longer for sale.",
     ],
     historicized: [
@@ -29,7 +29,7 @@ export const MILITARY_ROLE_CONTENT = {
     ],
     'exposed-public': [
       "It is out: the captain covered the garrison's short pay with bought coin, and the town now knows which doors the watch was paid not to guard.",
-      "The captain's second paymaster is public. The shortfall was real, which is the defense; the men are asking what else went with the gate rota.",
+      "The captain's second paymaster is public. The shortfall was real, which is the defence; the men are asking what else went with the gate rota.",
       'The men of the watch know now that their short pay was made up with bought coin, and which doors they were kept from guarding for it.',
     ],
     're-adjudicated': [
@@ -39,13 +39,13 @@ export const MILITARY_ROLE_CONTENT = {
   'chain-starved': {
     attributed: [
       "The garrison's supply line failed, so the captain buys stores from smugglers and escorts their runs in payment; the quartermaster's books no longer add.",
-      'Boots, grain, bowstrings: none of it arrives by the road anymore, and the captain gets it where it can be got. The suppliers collect in favors.',
+      'Boots, grain, bowstrings: none of it arrives by the road anymore, and the captain gets it where it can be got. The suppliers collect in favours.',
     ],
     're-caused': [
       "The captain's first reason is gone, but now the supply line has failed, and the smugglers' wagons keep the garrison fed.",
     ],
     reformed: [
-      'The supply line was restored and the captain cut the smugglers off; the last favor owed them was refused at the gate.',
+      'The supply line was restored and the captain cut the smugglers off; the last favour owed them was refused at the gate.',
       "With the wagons running again, the captain went back to honest requisitions and put the quartermaster's books in order himself.",
     ],
     historicized: [
@@ -62,26 +62,26 @@ export const MILITARY_ROLE_CONTENT = {
   },
   depleted: {
     attributed: [
-      'The stores are empty and the captain decides what is left in the armory; requisitions move for coin, and the militia drills with worse steel than it should.',
-      'With the reserves gone, nothing leaves the armory without the captain\'s signature, and the captain charges for it.',
+      'The stores are empty and the captain decides what is left in the armoury; requisitions move for coin, and the militia drills with worse steel than it should.',
+      'With the reserves gone, nothing leaves the armoury without the captain\'s signature, and the captain charges for it.',
     ],
     're-caused': [
       'The captain\'s first reason is gone, but now the stores have run dry, and selling what is left pays the captain better than the garrison does.',
     ],
     reformed: [
-      'The stores were refilled and the captain stopped selling access to them; the armory door opens by rank again, not by purse.',
+      'The stores were refilled and the captain stopped selling access to them; the armoury door opens by rank again, not by purse.',
       'Replenished stores ended it. The captain came clean, and the requisition slips are worth only what they say again.',
     ],
     historicized: [
       'The stores were restocked, but the captain still charges for every signature on a requisition.',
     ],
     'exposed-public': [
-      'It is known now that the captain sold armory requisitions while the stores ran dry, and the militiamen who drilled with rust want the tally read.',
+      'It is known now that the captain sold armoury requisitions while the stores ran dry, and the militiamen who drilled with rust want the tally read.',
       'The empty stores have a scandal attached: the captain collected on every issued blade, and the town is asking where the coin went.',
       'The militiamen who drilled with rusted blades know now that the captain sold the good ones off the requisitions.',
     ],
     're-adjudicated': [
-      'Whoever bought from the captain before is gone, but now the stores are empty, and the captain sells what is left in the armory to whoever pays.',
+      'Whoever bought from the captain before is gone, but now the stores are empty, and the captain sells what is left in the armoury to whoever pays.',
     ],
   },
   'trade-strangled': {
@@ -186,7 +186,7 @@ export const MILITARY_ROLE_CONTENT = {
       'The captain kept the command under the occupation, and the price is standing: names, routes, and the occasional door left unbarred.',
     ],
     're-caused': [
-      "The captain's first reason is gone; now the occupier's favor keeps the captain in command, and their protection is the pay.",
+      "The captain's first reason is gone; now the occupier's favour keeps the captain in command, and their protection is the pay.",
     ],
     reformed: [
       'The occupier withdrew and the captain ended the accommodation; what he had passed to them marched away in their baggage, and he has answered for it since.',
@@ -206,11 +206,11 @@ export const MILITARY_ROLE_CONTENT = {
   },
   'conduct-drift': {
     attributed: [
-      "A patron power in this town rewards a hard hand, and the captain's hand has grown hard; each cruelty on duty comes back to the captain as favor.",
+      "A patron power in this town rewards a hard hand, and the captain's hand has grown hard; each cruelty on duty comes back to the captain as favour.",
       "The captain's worst work is called devotion now; a patron that prizes the deed has been paying the captain in standing and shelter.",
     ],
     're-caused': [
-      "The captain's first reason is gone, but now a patron rewards cruelty on duty, and its favor pays steadier than coin.",
+      "The captain's first reason is gone, but now a patron rewards cruelty on duty, and its favour pays steadier than coin.",
     ],
     reformed: [
       "The patron's shadow passed from the town, and the captain set the hard hand down; without a power calling it service, it was only brutality.",
@@ -225,7 +225,7 @@ export const MILITARY_ROLE_CONTENT = {
       'The people the captain beat on duty know now that a dark patron paid for every beating.',
     ],
     're-adjudicated': [
-      "Whoever paid the captain before is gone, but now the patron that rewards the deed stands over the town, and it pays for the captain's cruelty in favor.",
+      "Whoever paid the captain before is gone, but now the patron that rewards the deed stands over the town, and it pays for the captain's cruelty in favour.",
     ],
   },
   'conversion-pressure': {

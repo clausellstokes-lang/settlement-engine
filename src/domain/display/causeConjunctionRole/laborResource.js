@@ -45,7 +45,7 @@ export const LABOR_RESOURCE_ROLE_CONTENT = {
       "The foreman's first reason is gone, but now the supply lines have failed, and the paper deliveries keep the yard's accounts looking healthy.",
     ],
     reformed: [
-      'The supply lines were restored and the foreman canceled the paper deliveries; the split invoices were confessed and the fiction unwound.',
+      'The supply lines were restored and the foreman cancelled the paper deliveries; the split invoices were confessed and the fiction unwound.',
       'With materials flowing again, the foreman came clean; the billed-but-bare shelves were inventoried honestly, and the difference repaid.',
     ],
     historicized: [
@@ -182,11 +182,11 @@ export const LABOR_RESOURCE_ROLE_CONTENT = {
   },
   occupation: {
     attributed: [
-      'The occupier requisitions labor by the head, and the foreman draws up the list of who is taken and who is spared, and charges to spare a name.',
-      'The labor drafts come through the yard, and the foreman has made them a business; the occupier gets its count, and the count is composed of whoever could not pay the foreman.',
+      'The occupier requisitions labour by the head, and the foreman draws up the list of who is taken and who is spared, and charges to spare a name.',
+      'The labour drafts come through the yard, and the foreman has made them a business; the occupier gets its count, and the count is composed of whoever could not pay the foreman.',
     ],
     're-caused': [
-      "The foreman's first reason is gone, but now the occupier drafts labor through the yard, and families pay the foreman to be spared.",
+      "The foreman's first reason is gone, but now the occupier drafts labour through the yard, and families pay the foreman to be spared.",
     ],
     reformed: [
       'The occupier withdrew and the foreman confessed the draft lists to the taken and their families, and worked their plots himself.',
@@ -196,12 +196,12 @@ export const LABOR_RESOURCE_ROLE_CONTENT = {
       'The occupier is gone, but the foreman still keeps the draft lists ready, and families still pay to stay off them.',
     ],
     'exposed-public': [
-      'It is public that the labor drafts were composed by ability to pay, and the taken are home with the foreman\'s list in hand.',
+      'It is public that the labour drafts were composed by ability to pay, and the taken are home with the foreman\'s list in hand.',
       'The sparing rate is out: the foreman sold exemption from the occupier\'s drafts, and the poorest carried the count.',
       "The poorest families, who carried the occupier's labour drafts, know now that others paid the foreman to be spared.",
     ],
     're-adjudicated': [
-      "Whoever paid the foreman before is gone, but now the occupier drafts the labor, and its officials take the heads from the foreman's lists.",
+      "Whoever paid the foreman before is gone, but now the occupier drafts the labour, and its officials take the heads from the foreman's lists.",
     ],
   },
   'conduct-drift': {
@@ -210,7 +210,7 @@ export const LABOR_RESOURCE_ROLE_CONTENT = {
       'People who stand in the foreman\'s way meet with accidents, and a dark patron pays the foreman in luck and standing for each one.',
     ],
     're-caused': [
-      "The foreman's first reason is gone, but now a patron that rewards the deed has taken up the accidents, and its favor keeps them coming.",
+      "The foreman's first reason is gone, but now a patron that rewards the deed has taken up the accidents, and its favour keeps them coming.",
     ],
     reformed: [
       "The patron's shadow lifted and the accidents stopped; the foreman confessed the arranged ones and rebuilt what they had broken.",
@@ -225,12 +225,12 @@ export const LABOR_RESOURCE_ROLE_CONTENT = {
       'The workers maimed at the yard are telling what happened, now that a dark patron is known to have paid for those accidents.',
     ],
     're-adjudicated': [
-      "Whoever paid the foreman before is gone, but now a dark patron rewards the deed, and the accidents at the yard happen for its favor.",
+      "Whoever paid the foreman before is gone, but now a dark patron rewards the deed, and the accidents at the yard happen for its favour.",
     ],
   },
   'conversion-pressure': {
     attributed: [
-      'The rival faith pays a placement fee per convert hired, and the foreman hires accordingly; the crew lists tilt toward the mission\'s people, and the tilt is invoiced monthly.',
+      'The rival faith pays a placement fee per convert hired, and the foreman hires accordingly; the crew lists tilt towards the mission\'s people, and the tilt is invoiced monthly.',
       'Work is scarce, and the rival mission pays the foreman for every hire who attends its preaching; the foreman checks attendance.',
     ],
     're-caused': [
@@ -340,7 +340,7 @@ export const LABOR_RESOURCE_ROLE_CONTENT = {
       'The scandal has settled, but the foreman\'s wagons still carry crates that must not be seen.',
     ],
     'exposed-public': [
-      'It is public that the scandal\'s secrets traveled in the yard\'s wagons, and the routes are being retraced crate by crate.',
+      'It is public that the scandal\'s secrets travelled in the yard\'s wagons, and the routes are being retraced crate by crate.',
       'It is out that the foreman hauled away whatever the frightened needed gone, under manifests that never looked false.',
       "The people the scandal frightened paid to have things hauled away in the foreman's wagons, and the routes are being followed now.",
     ],
