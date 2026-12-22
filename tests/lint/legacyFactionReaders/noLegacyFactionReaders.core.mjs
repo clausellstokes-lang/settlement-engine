@@ -89,7 +89,7 @@ export const OTHER_SHAPES = Object.freeze({
   'src/domain/seat/foldSeat.js:236': 'the powers: born = powerStructure', 'src/domain/seat/foldSeat.js:290': 'the powers: born = powerStructure',
   'src/domain/seat/seatRead.js:110': 'the powers: held = the power structure handed in',
   'src/domain/worldPulse/applyWorldPulseFactionRoster.js:81': 'the powers: risen = the power structure after the first move',
-  'src/domain/seat/readerFace.js:664': 'a tension', 'src/domain/seat/readerFace.js:665': 'a tension', 'src/domain/seat/readerFace.js:802': 'a tension',
+  'src/domain/seat/readerFace.js:665': 'a tension', 'src/domain/seat/readerFace.js:666': 'a tension', 'src/domain/seat/readerFace.js:803': 'a tension',
   'src/domain/worldPulse/seatKeysFold.js:97': 'the ladder ledger', 'src/domain/worldPulse/seatKeysFold.js:103': 'the ladder ledger',
   // density plan / ladder rows that PEOPLE-1 retires with the roster (kept so the draft is exact at the base):
   'src/generators/density/applyDensityLaw.js:269': 'the density plan', 'src/generators/density/applyDensityLaw.js:375': 'a powerStructure copy',
