@@ -192,7 +192,8 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
         power: 20,
         desc: anew ? 'They hold what is left of the food, and everyone else has to come to them for it.' : 'Whoever controls the remaining food reserves holds more real power than any formal authority.',
       }),
-      factions.forEach((N) => {
+      // under the grid's law the Grain Holders carry the famine's weight, so no standing power is lifted by it (the chair, 2026-12-22)
+      anew || factions.forEach((N) => {
         bornNameOf(N.faction).toLowerCase().includes('religious') && (N.power = Math.round(N.power * 1.4));
       })),
     ke('plague_onset') &&

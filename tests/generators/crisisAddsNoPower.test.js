@@ -23,6 +23,7 @@ import renamePower from '../../src/domain/townEdit/powerRename.js';
 import { peopleOfTheCrises } from '../../src/generators/people/crisisPeople.js';
 import { LADDER, annotateFactionStanding } from '../../src/generators/power/factionStanding.js';
 import { settleCrisisRows } from '../../src/generators/power/seatedRoster.js';
+import { applyStressEventFactions } from '../../src/generators/power/stressFactions.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
 const forge = (/** @type {string} */ crisis, /** @type {string} */ settType, law = 3, n = 0) => generateSettlementPipeline(
@@ -115,6 +116,16 @@ describe('a power a crisis raises of its own (R123)', () => {
       }
     }, 120000);
   }
+
+  it('carries the weight of a famine itself: no standing power is lifted beside the Grain Holders', () => {
+    const after = (/** @type {number} */ law) => {
+      const factions = [{ faction: 'Religion', power: 30 }, { faction: 'Merchants', power: 30 }];
+      applyStressEventFactions(factions, (/** @type {string} */ type) => type === 'famine', null, null, { _seatLawVersion: law }, []);
+      return factions.map((f) => [f.faction, f.power]);
+    };
+    expect(after(3)).toEqual([['Religion', 30], ['Merchants', 30], ['The Grain Holders', 20]]);
+    expect(after(2)).toEqual([['Religion', 42], ['Merchants', 30], ['Grain Holders', 20]]);
+  });
 
   it('the rebels of a revolt and of an insurgency stand at every size too', () => {
     for (const crisis of ['slave_revolt', 'insurgency']) for (const size of SIZES) {
