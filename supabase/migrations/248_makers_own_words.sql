@@ -17,7 +17,7 @@
 --     4. A held name in the words is treated as in forged prose: a hidden power's name is masked, words that name a house held back
 --        whole are withheld whole. The names are looked for in the words as a reader reads them, their markup off; where a name shows
 --        there alone, or in a link's address, the field is withheld. The signs a keyboard writes for the apostrophe, the quote and
---        the hyphen are read as the plain ones; a house's name of two words or more is found in any letter case.
+--        the hyphen are read as the plain ones; a house's name of two words or more is found in a link's address in any letter case.
 --     5. A renamed event keeps the id its forged name gives it. Closed, it is served by its maker's name alone.
 --     6. An entry's words hold at most 40,000 characters, markup and all, and a link's address at most 2,000.
 --
@@ -108,20 +108,15 @@ as $$
 $$;
 revoke all on function public._own_words_signs(text) from public, anon, authenticated;
 
--- -- 3b. whether words name a house held back whole: 225's line rule, asked of one string, its signs plain on both sides: a form of
--- two words or more in any letter case, a form of one word by its own capitals, for it is an ordinary word too
+-- -- 3b. whether words name a house held back whole: 225's line rule, asked of one string, its signs plain on both sides
 create or replace function public._own_words_names_house(words text, hidden text[], longer text[])
 returns boolean
 language sql
 immutable
 set search_path = public, pg_temp
 as $$
-  select cardinality(hidden) > 0 and (
-    public._closed_strings_cut(to_jsonb(public._own_words_signs(words)),
-      array(select public._own_words_signs(x) from unnest(hidden) as x), array(select public._own_words_signs(x) from unnest(longer) as x)) is null
-    or public._closed_strings_cut(to_jsonb(public._gallery_fold_case(public._own_words_signs(words))),
-      array(select public._gallery_fold_case(public._own_words_signs(x)) from unnest(hidden) as x where public._own_words_signs(x) ~ '[[:alnum:]][^[:alnum:]]*[^[:alnum:]''][^[:alnum:]]*[[:alnum:]]'),
-      array(select public._gallery_fold_case(public._own_words_signs(x)) from unnest(longer) as x)) is null);
+  select cardinality(hidden) > 0 and public._closed_strings_cut(to_jsonb(public._own_words_signs(words)),
+    array(select public._own_words_signs(x) from unnest(hidden) as x), array(select public._own_words_signs(x) from unnest(longer) as x)) is null;
 $$;
 revoke all on function public._own_words_names_house(text, text[], text[]) from public, anon, authenticated;
 
@@ -137,6 +132,7 @@ declare
   eye text := public._own_words_text(html);
   names text[]; -- the hidden powers' names, and each with its signs plain
   spelt text[];
+  bare text[]; -- the forms of the houses held back, and each as an address writes it
   link text;
   a text;
   pass integer;
@@ -174,12 +170,17 @@ begin
     return public._own_words_text(h);
   end if;
   if cardinality(powers) + cardinality(hidden) > 0 then
+    bare := hidden || array(select regexp_replace(public._own_words_signs(x), '[-_+./?=&#: ]+', ' ', 'g') from unnest(hidden) as x);
     for a in select m[1] from regexp_matches(h, '<a [^>]*href="([^"]*)"', 'gi') as x(m) loop
-      -- an address writes a space by a joining mark, so a name is read there with its own marks so too
+      -- an address writes a space by a joining mark, so a name is read there with its own marks so too; and it is written in small
+      -- letters, so a house's name of two words or more is looked for there in any letter case
       link := public._own_words_signs(public._own_words_link(a));
       if link is null
          or public._gallery_mask_text(link, names || array(select regexp_replace(x, '[-_+./?=&#: ]+', ' ', 'g') from unnest(names) as x)) is distinct from link
-         or public._own_words_names_house(link, hidden || array(select regexp_replace(public._own_words_signs(x), '[-_+./?=&#: ]+', ' ', 'g') from unnest(hidden) as x), longer) then
+         or public._own_words_names_house(link, bare, longer)
+         or public._own_words_names_house(public._gallery_fold_case(link),
+              array(select public._gallery_fold_case(x) from unnest(bare) as x where public._own_words_signs(x) ~ '[[:alnum:]][^[:alnum:]]*[^[:alnum:]''][^[:alnum:]]*[[:alnum:]]'),
+              array(select public._gallery_fold_case(x) from unnest(longer) as x)) then
         return null;
       end if;
     end loop;
@@ -265,9 +266,8 @@ begin
       from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end) as i(v)
      cross join lateral unnest(public._page_house_forms(i.v)) as f(t)
      where jsonb_typeof(i.v) = 'object';
-    -- a shown house's own form, in any letter case and by any sign, is the shown house's; its longer name keeps its place
-    hidden := array(select x from unnest(hidden) as x
-                     where public._gallery_fold_case(public._own_words_signs(x)) <> all (array(select public._gallery_fold_case(public._own_words_signs(y)) from unnest(shown) as y)));
+    -- a shown house's own form, by any sign, is the shown house's; its longer name keeps its place
+    hidden := array(select x from unnest(hidden) as x where public._own_words_signs(x) <> all (array(select public._own_words_signs(y) from unnest(shown) as y)));
     shown := array(select y from unnest(shown) as y where exists (select 1 from unnest(hidden) as x
                      where char_length(y) > char_length(x) and position(public._gallery_fold_case(public._own_words_signs(x)) in public._gallery_fold_case(public._own_words_signs(y))) > 0));
   end if;

@@ -115,7 +115,7 @@ describe("row 1223: the maker's words are held back as the forged words are", ()
       [T, JSON.stringify([gone]), JSON.stringify([{ id: 'h-long', name: 'Old Lantern Cellar Inn', category: 'economy' }])]);
     const seen = new Set();
     for (const words of ['OWN the Raven Court rose.', 'OWN raven COURT rose.', 'OWN Raven Courts rose.', 'OWN raven_court rose.', 'OWN the Crow Table met.', 'OWN the raven rose.', 'OWN Raven-Court rose.',
-      'OWN beside the Lantern Cellar.', 'OWN Lantern Cellars.', 'OWN the Needle Loft.', 'OWN the Black market.', 'OWN Old Lantern Cellar Inn stood.', 'OWN Tallow Hall and the Merchant League.']) {
+      'OWN beside the Lantern Cellar.', 'OWN beside the lantern cellar.', 'OWN Lantern Cellars.', 'OWN the Needle Loft.', 'OWN the Black market.', 'OWN salt sold on the black market.', 'OWN Old Lantern Cellar Inn stood.', 'OWN Tallow Hall and the Merchant League.']) {
       const twin = await forgedTwin(words);
       expect(await written(words), words).toEqual(twin);
       seen.add(twin[0] === null ? 'withheld' : twin[0] === words ? 'as written' : 'masked');
@@ -147,21 +147,22 @@ describe("row 1223: the maker's words are held back as the forged words are", ()
     }
   });
 
-  it('a held name is found as a keyboard spells it: another apostrophe or dash, and a house of two words or more in any letter case; a house of one word by its own capitals', async () => {
-    const add = [{ id: 'h-guild', name: 'Thieves\' Guild', catalogId: 'thieves_guild_chapter', category: 'criminal' }, { id: 'h-smoke', name: 'Smoke-Eater Den', catalogId: 'black_market', category: 'criminal' }, { id: 'h-fence', name: 'Fence', catalogId: 'black_market', category: 'criminal' }];
+  it('a held name is found as a keyboard spells it, with another apostrophe or dash; a house by its own capitals, as in forged prose', async () => {
+    const add = [{ id: 'h-guild', name: 'Thieves\' Guild', catalogId: 'thieves_guild_chapter', category: 'criminal' }, { id: 'h-smoke', name: 'Smoke-Eater Den', catalogId: 'black_market', category: 'criminal' }, { id: 'h-fence', name: 'Fence', catalogId: 'black_market', category: 'criminal' }, { id: 'h-market', name: 'Black market', catalogId: 'black_market', category: 'criminal' }];
     const powers = [{ faction: 'Raven\'s Eye', power: 4, hidden: true }, { faction: 'Salt-Iron Pact', power: 3, hidden: true }];
     await w.q(`update public.settlements set data = jsonb_set(jsonb_set(data, '{institutions}', (data -> 'institutions') || $2::jsonb), '{powerStructure,factions}', (data #> '{powerStructure,factions}') || $3::jsonb) where id = $1`, [T, JSON.stringify(add), JSON.stringify(powers)]);
-    for (const html of ['OWN by the thieves\' guild.', 'OWN by the THIEVES\' GUILD.', 'OWN by the Thieves\u2019 Guild.', 'OWN by the thieves\u2018 guild.', 'OWN by the Thieves&#8217; Guild.', 'OWN by the Thieves\u02bc Guild.', 'OWN by the Thieves` Guild.', 'OWN the smoke\u2014eater den.', 'OWN the Smoke\u2013Eater Den.', 'OWN beside the lantern cellar.', 'OWN LANTERN CELLAR.', 'OWN the Fence.',
+    for (const html of ['OWN by the Thieves\' Guild.', 'OWN by the Thieves\u2019 Guild.', 'OWN by the Thieves\u2018 Guild.', 'OWN by the Thieves&#8217; Guild.', 'OWN by the Thieves\u02bc Guild.', 'OWN by the Thieves` Guild.', 'OWN the Smoke\u2014Eater Den.', 'OWN the Smoke\u2013Eater Den.', 'OWN the Fence.', 'OWN the Black market.',
       `OWN <a href="https://example.com/Thieves%E2%80%99%20Guild">x</a>`]) {
       expect(await written(html), html).toEqual(READS.map((road) => (road === 'import' && html.includes('href') ? 'OWN x' : null)));
     }
     for (const [html, words] of [['OWN the Raven\u2019s Eye watched.', 'OWN the an unseen interest watched.'], ['OWN the RAVEN\u2019S EYE watched.', 'OWN the an unseen interest watched.'], ['OWN the raven\'s eye watched.', 'OWN the an unseen interest watched.'], ['OWN the Salt\u2014Iron Pact held.', 'OWN the an unseen interest held.'],
-      ['OWN the Raven\'s Eye and the <b>raven\u2019s eye</b>.', 'OWN the an unseen interest and the an unseen interest.'], ['OWN a fence of oak \u2014 the maker\u2019s own.', 'OWN a fence of oak \u2014 the maker\u2019s own.']]) {
+      ['OWN the Raven\'s Eye and the <b>raven\u2019s eye</b>.', 'OWN the an unseen interest and the an unseen interest.'], ['OWN a fence of oak \u2014 the maker\u2019s own.', 'OWN a fence of oak \u2014 the maker\u2019s own.'],
+      ['OWN salt sold on the black market.', 'OWN salt sold on the black market.'], ['OWN beside the lantern cellar.', 'OWN beside the lantern cellar.'], ['OWN by the thieves\u2019 guild.', 'OWN by the thieves\u2019 guild.']]) {
       expect([...new Set(await written(html))], html).toEqual([words]);
     }
     expect([...new Set(await written('OWN the Raven\u2019s <b>Eye</b>.'))]).toEqual([null]);
     // and on both previews
-    const all = await served([own('reason', 'OWN by the thieves\u2019 guild.'), own('dues', 'OWN the raven\u2019s eye.')]);
+    const all = await served([own('reason', 'OWN by the Thieves\u2019 Guild.'), own('dues', 'OWN the raven\u2019s eye.')]);
     for (const road of RECORD_ROADS) {
       expect('reason' in plain(all[road]).history.founding, road).toBe(false);
       expect(plain(all[road]).history.currentTensions[0].description, road).toBe('OWN the an unseen interest.');
