@@ -21,10 +21,10 @@ AT THE JOIN
   the fixture is made anew.
 - Links to /privacy#privacy-ai, #privacy-consent and #privacy-deletion land once LONG PAGES 3's page is in.
 
-FOR THE CHAIR
-- tests/lint/presumptionClasses.walker.test.js: two new lines of src/data/roadmapLedger.js (goods, outside) and its two stale rows.
-  Its own tool banks no new line and no other seat edits that register. Proposed: the ledger joins the walker's NOT_PAGE list, as
-  the how-to pages stand there. Not done.
+RULED BY THE CHAIR (2026-12-22, 08:39 UTC), built in a commit of its own
+- src/data/roadmapLedger.js joins NOT_PAGE of the presumption-classes walker (tests/lint/presumptionClasses.shared.mjs; the count's pin
+  22 to 23). Its two old rows leave the register with it, by hand, and the ceiling falls from 1767 to 1765: the walker's own --shrink
+  would have taken another file's stale row too.
 
 RED, NOT SORTED
 - tests/copy/defencePrinted.test.jsx, the battery's NEW1 on the Overview's row.
@@ -33,7 +33,7 @@ RED, NOT SORTED
 - tests/lint/oneSpelling.walker.test.js, three cases; no row of these pages.
 - tests/lint/partyPlacingLines.walker.test.js, two cases, by src/domain/display/veilHeldHouseFormerLines.js.
 - tests/lint/presumedThings.walker.test.js: rows of other files, the strip ban, arm 2.
-- tests/lint/presumptionClasses.walker.test.js: rows of other files beside the two above.
+- tests/lint/presumptionClasses.walker.test.js: rows of other files.
 - tests/lint/sourceCitationIntegrity.walker.test.js, three cases; no citation of these pages.
 
 RE-AIMED (the cause of each: the long pages' text), in the commit of its page
@@ -57,4 +57,6 @@ FOR STRIKING
 PICTURES: pictures/, each page whole at 1280 and 390, and the drawing at both. The bar at the foot of the window is set aside in
 them, and the painting ends at one window's height, as in any picture of a whole page.
 
-RESUME PLAN: nothing is left to build. At the join, take the lines under AT THE JOIN.
+RESUME PLAN: one piece of the Guide is to come from the chair, with its exact control names, once its pages are built: the actions
+"Change institutions", "Change trade goods", "Change crises" and "Change powers", the quill's one page beside a text, and "Undo" with
+"Redo". It takes the place of the part on removing. Nothing of it is begun. At the join, take the lines under AT THE JOIN.
