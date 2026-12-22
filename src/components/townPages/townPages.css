@@ -107,7 +107,6 @@
 .tp-page[data-town-page='person'] .tp-list > .tp-class,
 .tp-page[data-town-page='new-person'] .tp-list > .tp-class,
 [data-town-rumour] > .tp-class { margin: 0 0 1.75rem; }
-.tp-page[data-town-page='new-person'] .tp-class > select.lk-search { display: block; width: 100%; max-width: 24rem; }
 /* a refused person's page: the refusal line and the Constraint section parted by the page's own section gap */
 .tp-page[data-town-page='person'] .tp-line + .tp-list { margin-top: 1.75rem; }
 
@@ -118,7 +117,10 @@
   overflow: hidden; field-sizing: content; min-height: 2rem; box-shadow: inset 0 -1px 0 var(--_hairline); }
 .tp-line-edit:focus { outline: none; box-shadow: inset 0 -2px 0 var(--_ink); }
 .tp-line-edit:disabled { color: var(--_ink-secondary); }
-.tp-roll--roles { max-height: 18rem; overflow-y: auto; }
+/* ONE NAME CHOSEN AMONG MANY (REMOVING 1, (v)): its groups apart from each other as a page's groups are, each word near its names */
+.tp-choice { margin-top: 0.75rem; }
+.tp-choice .tp-choice__group { margin-top: 1.25rem; }
+.tp-choice h4.tp-changes__label { margin: 0 0 0.25rem; }
 
 /* A NEW PERSON'S NAME AND ITS DIE IN ONE ROW (TOWN SECOND 2, STEP 3; the owner's order of 03:29 UTC on 2026-12-20: the die
    "stands in the same row as the name"): the line takes the row, the die stands at its end. */

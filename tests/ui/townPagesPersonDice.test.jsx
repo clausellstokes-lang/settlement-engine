@@ -86,10 +86,12 @@ describe('the die on a person\'s page', () => {
       // RE-AIMED (REMOVING 1, (n)): a tie's first choice is "None", and the people stand A to Z after it
       if (key === 'tie') expect(all[0].getAttribute('data-town-choice')).toBe('none');
       const items = key === 'tie' ? all.slice(1) : all;
-      const printed = items.map((li) => li.querySelector('button').textContent);
+      const printed = items.map((li) => (li.querySelector('button') ?? li).textContent); // a tie's names are the presses themselves (REMOVING 1, (v))
       expect(printed, key).toEqual([...printed].sort(compareNames));
       const listed = personAttributeOptions(s, person.id, attribute, part ? { part } : {});
-      expect(items.map((li) => li.getAttribute('data-town-choice')).sort(), `${key}: the same options`).toEqual([...(listed.options || [])].sort());
+      const kept = key === 'tie' && listed.current ? [String(listed.current)] : []; // whom the tie stands with now is among the names, alone on the black blot (REMOVING 1, (v))
+      if (key === 'tie') expect(all.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('data-town-choice'))).toEqual(kept.length ? kept : ['none']);
+      expect(items.map((li) => li.getAttribute('data-town-choice')).sort(), `${key}: the same options`).toEqual([...kept, ...(listed.options || [])].sort());
       if (items.map((li) => li.getAttribute('data-town-choice')).join('|') !== (listed.options || []).join('|')) sortedByThePage += 1;
       if (key !== 'secret') continue;
       for (const li of items) expect(li.querySelector('.tp-note')?.textContent || '').toBe(listed.rows[listed.options.indexOf(li.getAttribute('data-town-choice'))].stakes || '');

@@ -110,6 +110,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   // THE ADDING PAGES' SEARCH FIELDS (TOWN SECOND 2, STEP 2; R5 of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20): the
   // label printed above, the temporary text with ONE example that typed as it stands finds a row, and the line when none is found
   findInstitution: 'Search institutions',
+  findRole: 'Search roles',
+  searchRoles: 'Search this list: miller',
   findTrade: 'Search trade goods',
   searchInstitutions: 'Search this list: blacksmith',
   searchTrade: 'Search this list: salt',
