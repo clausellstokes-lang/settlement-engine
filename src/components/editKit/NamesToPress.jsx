@@ -3,6 +3,7 @@ import Button from '../primitives/Button.jsx';
 import { crInkChip } from '../generate/crChip.js';
 import { buildDossierEntityIndex } from '../../domain/dossier/entityLinks.js';
 import { linkMentions } from '../../domain/dossier/linkMentions.js';
+import { withPrintedNames } from './printedNames.js';
 import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { orderByGroup } from '../../design/organic/lookOrder.js';
 import { rankAddingRows } from '../townPages/addingSearch.js';
@@ -18,18 +19,18 @@ export const NAMES_WORDS = Object.freeze({
 const GROUPS = Object.freeze({ npc: 'NPCs', faction: 'Powers', institution: 'Institutions', event: 'Events', neighbour: 'Neighbours', deity: 'Deities' });
 const FACE = (() => { const { style, ...rest } = crInkChip(false); return { ...rest, style: { ...style, whiteSpace: 'normal', maxWidth: '100%' } }; })();
 
-/** Every name of the settlement the name reader makes a link of, as it is printed and as it is written. @param {any} record */
+/** Every name of the settlement the name reader makes a link of, as its page prints it. @param {any} record @returns {{ name: string, group: string }[]} */
 export function linkedNames(record) {
-  const index = /** @type {any} */ (buildDossierEntityIndex(record || {}));
+  const index = /** @type {any} */ (withPrintedNames(buildDossierEntityIndex(record || {})));
   const seen = new Set();
   return Object.values(index).filter(Array.isArray).flat().flatMap((/** @type {any} */ entry) => {
-    const name = String(entry?.currentName || '').trim();
+    const stored = String(entry?.currentName || '').trim();
+    const name = entry?.type === 'institution' ? institutionHouseLabelShownIn(stored, record) || stored : stored;
     const group = GROUPS[/** @type {keyof typeof GROUPS} */ (entry?.type)];
     if (!group || !name || seen.has(name)) return [];
     seen.add(name);
     const [only, ...rest] = linkMentions(name, index, null, {});
-    if (rest.length || only?.type !== 'link') return []; // two things of one name, or a name too short: no link would stand
-    return [{ name, group, printed: entry.type === 'institution' ? institutionHouseLabelShownIn(name, record) || name : name }];
+    return !rest.length && only?.type === 'link' ? [{ name, group }] : []; // two things of one name, or a name too short: no link would stand
   });
 }
 
@@ -42,13 +43,13 @@ export function linkedNames(record) {
 export default function NamesToPress({ record, onName, disabled = false }) {
   const [query, setQuery] = useState('');
   const names = useMemo(() => linkedNames(record), [record]);
-  const groups = useMemo(() => orderByGroup(names, { nameOf: (n) => n.printed, groupOf: (n) => n.group }), [names]);
-  const found = useMemo(() => rankAddingRows(names, query, (n) => [n.printed, n.name]), [names, query]);
+  const groups = useMemo(() => orderByGroup(names, { nameOf: (n) => n.name, groupOf: (n) => n.group }), [names]);
+  const found = useMemo(() => rankAddingRows(names, query, (n) => [n.name]), [names, query]);
   if (!names.length) return null;
   const run = (/** @type {typeof names} */ list) => (
     <div className="tp-names">
       {list.map((n) => (
-        <Button key={n.name} {...FACE} disabled={disabled} data-ek-name={n.name} onMouseDown={(e) => e.preventDefault()} onClick={() => onName(n.name)}>{n.printed}</Button>
+        <Button key={n.name} {...FACE} disabled={disabled} data-ek-name={n.name} onMouseDown={(e) => e.preventDefault()} onClick={() => onName(n.name)}>{n.name}</Button>
       ))}
     </div>
   );
@@ -58,7 +59,7 @@ export default function NamesToPress({ record, onName, disabled = false }) {
       <p className="ek-page__note">{NAMES_WORDS.note}</p>
       <div className="tp-find">
         <input aria-label={NAMES_WORDS.find} className="lk-search tp-find__input" type="text" role="searchbox" autoComplete="off" spellCheck={false} value={query}
-          placeholder={NAMES_WORDS.searchThis(groups[0].members[0].printed)} onChange={(e) => setQuery(e.target.value)} />
+          placeholder={NAMES_WORDS.searchThis(groups[0].members[0].name)} onChange={(e) => setQuery(e.target.value)} />
       </div>
       {found === null ? groups.map((g) => (
         <div key={g.label} className="ek-names__group"><h4 className="tp-class__head">{g.label}</h4>{run(g.members)}</div>

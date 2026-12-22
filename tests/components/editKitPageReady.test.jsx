@@ -17,6 +17,7 @@ import EditingPage from '../../src/components/editKit/EditingPage.jsx';
 import { FieldWords } from '../../src/components/editKit/PartMarks.jsx';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
+import { linkedNames } from '../../src/components/editKit/NamesToPress.jsx';
 import { editKitTown } from '../fixtures/editKitTown.js';
 import { InRail, pressOf } from '../security/editTabsInRail.jsx';
 
@@ -94,6 +95,17 @@ describe('the names', () => {
     expect(linked.map((b) => b.textContent)).toEqual(['Mira Vale', 'Mira Vale']);
     expect(container.textContent).toBe('Mira Vale and Bo Ash, then Mira Vale.Mira Vale Bo Ash');
     expect(container.querySelector('a').getAttribute('rel')).toContain('noopener');
+  });
+});
+
+describe('a house by the name its page prints', () => {
+  it('stands among the names so, and is a link so in the maker\'s words', () => {
+    const record = { ...town(), institutions: [{ id: 'institution.bakers', name: 'Bakers (5-15)', category: 'Economy' }] };
+    expect(linkedNames(record).filter((n) => n.group === 'Institutions')).toEqual([{ name: 'Bakers', group: 'Institutions' }]);
+    const kit = { owner: true, hasPart: () => true, editOf: () => ({ html: 'Ask the Bakers.', font: 'lora', size: 'body', ink: 'ink' }) };
+    const { container } = render(<DossierEntityContext.Provider value={{ index: buildDossierEntityIndex(record), navigateToEntity: () => {}, scope: null }}>
+      <EditKitContext.Provider value={kit}><FieldWords part="part:overview.arrival" field={['arrivalScene']} /></EditKitContext.Provider></DossierEntityContext.Provider>);
+    expect([...container.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Bakers']);
   });
 });
 
