@@ -38,7 +38,7 @@ import { castByRole, stakeLines, unprintedFacts } from '../pdf/lib/crisisPrint.j
 // TAIL-CRISIS-7 (K26): a stake row is a sentence; its power takes its name from the one leaf ("The Guard split").
 import { powerNameInSentence } from '../domain/display/powerSentenceName.js';
 // ROUND THREE, ruling (a): every house this journal prints is printed by its label, the one display leaf.
-import { houseLabelsInTextShownIn, institutionHouseLabelShownIn, institutionStoredNameShownIn } from '../domain/display/institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 5, unit 2)
+import { houseLabelsInTextShownIn, institutionHouseLabelShownIn } from '../domain/display/institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 5, unit 2)
 import { tradeListsAsPrinted, revenuesOffTheLists, plainGoodName } from '../domain/display/tradeListDisplay.js';
 import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 import { resourceDisplayName } from '../domain/display/resourceDisplayName.js'; // TAIL-EXPORTS-JOURNAL batch 2 (E1): the tab's resource name
@@ -117,7 +117,8 @@ function overviewPage(vm, { historyPrinted = true } = {}) {
   return md(
     lede(overviewHeadline(o, id)),
     '',
-    o.arrivalScene ? md('', '## Arrival', `> ${esc(o.arrivalScene)}`) : null,
+    arrivalPassage(vm, esc), // row 1488
+    '',
     kv('Tier', id.tier),
     kv('Population', id.population != null ? formatCount(id.population) : id.population),
     kv('Dominant race', id.dominantRace),
@@ -585,26 +586,29 @@ export function buildJournalPages(vm, { variant = 'canon_dossier', faithUnlocked
     if (trimmed) pages.push({ name, markdown: trimmed });
   };
 
+  // row 1458: the passage a narration wrote for a page opens the page of that name
+  const narrated = (tab, markdown) => { const said = narratedPassage(vm, tab, esc); return said ? md(said, '', markdown) : markdown; };
+
   if (inc('overview'))            push('Overview', overviewPage(vm, { historyPrinted: inc('historyFounding') }));
   if (inc('systemState'))         push(FOUNDATIONS_COPY.title, foundationsPage(vm.active || settlement));
   if (inc('tonightAtTheTable'))   push(TONIGHT_COPY.title, tonightPage(settlement));
   if (inc('tonightAtTheTable'))   push(CRISIS_PAGE_COPY.tab, crisisJournalPage(vm.narrativeMode && vm.active ? vm.active : settlement)); // row 1457: the narrated paragraph, as the settlement's page Crisis prints it
-  if (inc('npcQuickRef'))         push('NPC Quick Reference', npcQuickRefPage(vm));
+  if (inc('npcQuickRef'))         push('NPC Quick Reference', narrated('npcs', npcQuickRefPage(vm)));
   if (inc('notableNpcs')) {
     for (const n of notableNpcs(vm.npcs.sorted || [])) {
       push(`NPC — ${n.name}`, notableNpcPage(n, settlement));
     }
   }
   if (inc('plotHooks'))           push('Plot Hooks', plotHooksPage(vm));
-  if (inc('powerStructure'))      push('Power', powerPage(vm, settlement?.institutions, settlement));
+  if (inc('powerStructure'))      push('Power', narrated('power', powerPage(vm, settlement?.institutions, settlement)));
   if (inc('identityDailyLife'))   push('Identity & Daily Life', identityPage(vm, settlement));
-  if (inc('services'))            push('Services', servicesPage(vm, settlement));
+  if (inc('services'))            push('Services', narrated('services', servicesPage(vm, settlement)));
   if (inc('institutions'))        push('Institutions', institutionsPage(vm, settlement));
-  if (inc('economicsTrade'))      push('Economics & Trade', economicsPage(vm, settlement));
-  if (inc('resourcesProduction')) push('Resources & Production', resourcesPage(vm));
-  if (inc('defenseSecurity'))     push('Defense & Security', defensePage(vm, settlement));
-  if (inc('historyFounding'))     push('History & Founding', historyPage(vm));
-  if (inc('viabilityAssessment')) push('Viability Assessment', viabilityPage(vm, settlement?.institutions, settlement));
+  if (inc('economicsTrade'))      push('Economics & Trade', narrated('economics', economicsPage(vm, settlement)));
+  if (inc('resourcesProduction')) push('Resources & Production', narrated('resources', resourcesPage(vm)));
+  if (inc('defenseSecurity'))     push('Defense & Security', narrated('defense', defensePage(vm, settlement)));
+  if (inc('historyFounding'))     push('History & Founding', narrated('history', historyPage(vm)));
+  if (inc('viabilityAssessment')) push('Viability Assessment', narrated('viability', viabilityPage(vm, settlement?.institutions, settlement)));
   if (inc('relationships'))       push('Relationships & Neighbours', relationshipsPage(vm));
   if (inc('timeline'))            push('Timeline', timelinePage(vm, { faithUnlocked }));
 
@@ -662,3 +666,4 @@ import { curlyMarks } from '../domain/display/curlyMarks.js'; // row 1462
 import { thorpePrinted } from '../domain/display/thorpePrinted.js'; // row 1463
 import { tokenizeProse } from '../lib/entityRefTokenizer.js'; // row 1456
 import { criminalHouseNameShown } from '../domain/display/criminalHouseNameShown.js'; // row 1452
+import { arrivalPassage, narratedPassage } from './heldPassages.js'; // rows 1458, 1488
