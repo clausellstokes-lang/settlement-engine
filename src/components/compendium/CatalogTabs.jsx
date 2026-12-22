@@ -250,53 +250,57 @@ export function ArcaneTab({ search='' }) {
   const ladders = (anchor) => laddersFor('arcane').filter((l) => l.anchor === anchor && holds(ladderText(l)));
   const faithLadders = ladders('faith');
   const magicLadders = ladders('magic');
-  const cards = ARCANE_CARDS.filter(([title, text]) => holds(`${title}${text}`));
+  const cards = orderByName(ARCANE_CARDS, ([title]) => title).filter(([title, text]) => holds(`${title}${text}`));
   const showMagic = cards.length > 0 || holds('Magic');
-  const cultures = CD.cultures.values.filter((c) => holds(c.label));
+  // "Mixed" is none of the cultures: it stands first (LISTS 113).
+  const cultures = [...CD.cultures.values.filter((c) => c.id === 'mixed'), ...orderByName(CD.cultures.values.filter((c) => c.id !== 'mixed'), (c) => c.label)].filter((c) => holds(c.label));
   const showCultures = cultures.length > 0 || holds(`Cultures${CD.cultures.note}`);
   const open = !!q;
+  const ladderPart = (l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length, body: <LadderClass key={l.id} l={l} open={open} /> });
+  // The parts A to Z by heading, one list for the index and the page; what waits on a closed door (the gods) after them (LISTS 111).
+  const parts = [
+    ...orderByName([
+      ...magicLadders.map(ladderPart),
+      ...(showMagic ? [{ id: 'magic', word: 'Magic', count: cards.length, body: (
+        <section key="magic">
+          <h2 id="magic">Magic</h2>
+          {cards.length > 0 && (
+            <ul className="cx-roll">
+              {cards.map(([title, text]) => (
+                <RollRow key={title} name={title} open={open}><p>{text}</p></RollRow>))}
+            </ul>)}
+        </section>) }] : []),
+      ...(showCultures ? [{ id: 'cultures', word: 'Cultures', count: cultures.length, body: (
+        <section key="cultures">
+          <h2 id="cultures">Cultures</h2>
+          <p>{CD.cultures.note}</p>
+          {cultures.length > 0 && (
+            <ul className="cx-roll">
+              {cultures.map((c) => <RollRow key={c.id} name={c.label} />)}
+            </ul>)}
+        </section>) }] : []),
+    ], (k) => k.word),
+    ...orderByName([
+      /* THE DEITY AXES (owner doctrine: no premade roster; a custom
+          deity is authored on these four axes, projected from DEITY_AXIS_EFFECTS). */
+      ...(showFaith ? [{ id: 'faith', word: FAITH_HEAD, count: axes.length, body: (
+        <section key="faith">
+          <h2 id="faith">{FAITH_HEAD}</h2>
+          {/* The entry names custom-content authoring and the living pantheon, both closed (lib/underDevelopment.js): the mark at its end. */}
+          <p>{faith.authorship}<UnderDevelopmentMark doors={[DOOR.CUSTOM_CONTENT, DOOR.REALM]} /></p>
+          {axes.length > 0 && (
+            <ul className="cx-roll">
+              {axes.map((a) => (
+                <RollRow key={a.id} name={axisName(a)} open={open}>{a.lines.map((line, i) => <p key={i}>{line}</p>)}</RollRow>))}
+            </ul>)}
+          <p>{faith.temperNote}</p>
+        </section>) }] : []),
+      ...faithLadders.map(ladderPart),
+    ], (k) => k.word),
+  ];
   return <>
-    <SectionIndex label="Magic and religion by class" items={[
-      ...(showFaith ? [{ id: 'faith', word: FAITH_HEAD, count: axes.length }] : []),
-      ...faithLadders.map((l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length })),
-      ...(showMagic ? [{ id: 'magic', word: 'Magic', count: cards.length }] : []),
-      ...magicLadders.map((l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length })),
-      ...(showCultures ? [{ id: 'cultures', word: 'Cultures', count: cultures.length }] : []),
-    ]} />
-    {/* THE DEITY AXES lead the tab (owner doctrine: no premade roster; a custom
-        deity is authored on these four axes, projected from DEITY_AXIS_EFFECTS). */}
-    {showFaith && (
-      <section>
-        <h2 id="faith">{FAITH_HEAD}</h2>
-        {/* The entry names custom-content authoring and the living pantheon, both closed (lib/underDevelopment.js): the mark at its end. */}
-        <p>{faith.authorship}<UnderDevelopmentMark doors={[DOOR.CUSTOM_CONTENT, DOOR.REALM]} /></p>
-        {axes.length > 0 && (
-          <ul className="cx-roll">
-            {axes.map((a) => (
-              <RollRow key={a.id} name={axisName(a)} open={open}>{a.lines.map((line, i) => <p key={i}>{line}</p>)}</RollRow>))}
-          </ul>)}
-        <p>{faith.temperNote}</p>
-      </section>)}
-    {faithLadders.map((l) => <LadderClass key={l.id} l={l} open={open} />)}
-    {showMagic && (
-      <section>
-        <h2 id="magic">Magic</h2>
-        {cards.length > 0 && (
-          <ul className="cx-roll">
-            {cards.map(([title, text]) => (
-              <RollRow key={title} name={title} open={open}><p>{text}</p></RollRow>))}
-          </ul>)}
-      </section>)}
-    {magicLadders.map((l) => <LadderClass key={l.id} l={l} open={open} />)}
-    {showCultures && (
-      <section>
-        <h2 id="cultures">Cultures</h2>
-        <p>{CD.cultures.note}</p>
-        {cultures.length > 0 && (
-          <ul className="cx-roll">
-            {cultures.map((c) => <RollRow key={c.id} name={c.label} />)}
-          </ul>)}
-      </section>)}
+    <SectionIndex label="Magic and religion by class" items={parts.map(({ id, word, count }) => ({ id, word, count }))} />
+    {parts.map((k) => k.body)}
   </>;
 }
 
