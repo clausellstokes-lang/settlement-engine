@@ -77,7 +77,8 @@ Half of row 1412 (the cut at sixty) was already so on this ground.
 - By row 1413's order, the cases that held the save back until a sample was forged now say it is not held back:
   customContentCommitControls, customContentManualTasteGate. What else they guarded stands.
 - Figures: rawColorLiteral 840 to 813; deepCraftKillList corners 37 to 36, tints 104 to 95; boxedPanels six rows out;
-  the raw button list one out; appVoice two rows out, ceilings 21 to 19 and 22 to 20; lucideTotality one row out.
+  the raw button list one out; appVoice two rows out, ceilings 21 to 19 and 22 to 20; lucideTotality one row out;
+  houseDescReader: one row moves from CustomContent.jsx to customContentPrinted.js with its read, its count the same.
 
 ## RED, NOT SORTED (none reads a line of mine)
 
@@ -87,7 +88,7 @@ Half of row 1412 (the cut at sixty) was already so on this ground.
 - layerBoundaries (four cycles), voiceMechanics (veilHeldHouseFormerLines.js), chainPrintSites (two),
   institutionLabelSeam (TownPersonPage.jsx), lucideTotality (npcComponents.jsx), rawButtonBaseline
   (NarrativeNote.jsx), styleLaw (npcData.js), negativeAssertionAnchor (three), noClampOnDossierText (arm 2b),
-  oneSpelling (three), proseNumerics (three).
+  oneSpelling (three), proseNumerics (three), observedShapeReaders (six).
 
 ## RESUME PLAN
 

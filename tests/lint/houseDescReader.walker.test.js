@@ -133,7 +133,7 @@ const audienceOf = (span) => {
     'src/components/ServicesTogglePanel.jsx': { d: [1, 'a service definition'], def: [2, 'a service definition'] },
     'src/components/TradeDynamicsPanel.jsx': { g: [1, 'a trade good'], good: [2, 'a trade good'] },
     'src/components/compendium/CatalogTabs.jsx': { a: [2, 'a catalogue entry'], i: [1, 'a catalogue entry (the compendium search)'], inst: [2, 'a catalogue house (the compendium, no town)'], meta: [1, 'page copy'], s: [2, 'a catalogue stress or service'] },
-    'src/components/compendium/CustomContent.jsx': { entry: [1, 'a DM\'s custom definition'] },
+    'src/components/compendium/customContentPrinted.js': { entry: [1, 'a DM\'s custom definition'] },
     'src/components/generate/CharacterPresetCard.jsx': { a: [1, 'a preset'] },
     'src/components/new/dailyLifeLogic.js': { c: [1, 'a Daily Life row'] },
     'src/components/new/npcComponents.jsx': { c: [2, 'an NPC\'s tie or constraint'] },
