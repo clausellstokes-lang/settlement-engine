@@ -226,13 +226,13 @@ export function useAdvanceSession({ activeCampaignId, worldPulseInterval, openIn
         return;
       }
       if (result && result.ok === false) {
-        showToast('error', 'The realm could not continue. Try again in a moment.');
+        showToast('error', 'The advance could not continue. Try again.');
       } else {
         showToast('success', 'The realm advanced through the interval.');
       }
     } catch (err) {
       console.warn('[WorldMap] resume advance failed', err);
-      showToast('error', 'The realm could not continue. Try again in a moment.');
+      showToast('error', 'The advance could not continue. Try again.');
     } finally {
       unsubscribeProgress();
       if (!paused) setAdvanceSession(IDLE);

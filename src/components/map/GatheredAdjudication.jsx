@@ -97,9 +97,9 @@ export default function GatheredAdjudication({ open, campaign, sinceTick = null,
       const updated = await fn(campaign.id, proposalId);
       // A null return is the writer reporting a stale no-op (the row moved under
       // us). Say so; never manufacture a receipt the record does not carry.
-      if (!updated) setActionError(t('errors.proposalUpdateFail'));
+      if (!updated) setActionError(t('errors.decisionChanged'));
     } catch {
-      setActionError(t('errors.proposalUpdateFail'));
+      setActionError(t('errors.answerNotRecorded'));
     } finally {
       setBusyId(null);
     }
