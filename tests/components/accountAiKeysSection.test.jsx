@@ -4,7 +4,7 @@
  * accountAiKeysSection.test.jsx — the BYOK MANAGEMENT SURFACE presentation contract (#29).
  * The transport (../../src/lib/surveyorByok.js) is mocked so no network is touched; this
  * pins the flow: save→verify surfaces key-health + the model picker (never healthy until a
- * real verify), retention class shows per model, caps + pause persist, and the honest
+ * real verify), caps + pause persist, and the honest
  * boundary is stated in-UI. Wave L-3b adds the COMPETENCY PROBE half: the measured tier
  * reads as a chip plus one plain sentence, "never probed" stays distinct from the lowest
  * tier, an unverified key cannot be probed, and a refusal records nothing.
@@ -56,7 +56,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     expect(container.innerHTML).toBe('');
   });
 
-  it('save→verify surfaces key-health + a per-model picker with retention class', async () => {
+  it('save→verify surfaces key-health + a per-model picker, each model by its name', async () => {
     api.status = []; // no key yet
     // saving creates the vault row (has_key), mirroring surveyor_byok_set
     api.setByokKey = vi.fn(async () => {
@@ -78,11 +78,13 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     await waitFor(() => expect(api.setByokKey).toHaveBeenCalledWith('anthropic', 'sk-ant-test'));
     expect(api.verifyByokKey).toHaveBeenCalled();
 
-    // healthy chip + the model picker with the retention class shown
-    await waitFor(() => screen.getByText(/Healthy/));
+    // the verified chip + the model picker
+    await waitFor(() => screen.getByText('Verified'));
     expect(screen.getByText(/Model per task/)).toBeTruthy();
-    // both task selects carry the model option with its retention class shown
-    expect(screen.getAllByText(/retention: bounded/).length).toBeGreaterThan(0);
+    // the one task, and the model by the name a reader knows (NEW WORDS 13, rows 934, 992)
+    const pick = screen.getByRole('combobox', { name: 'Model for Ask the Surveyor' });
+    expect([...pick.options].map((o) => o.textContent)).toEqual(['Default', 'Claude Opus 4.8']);
+    expect(screen.getByText('Your provider’s own terms say how long it keeps what it is sent.')).toBeTruthy();
   });
 
   it('a paste that does not look like an Anthropic key shows a prefix HINT (not a block)', async () => {
@@ -111,10 +113,13 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
 
     // set a daily token cap and save (first of the four "uncapped" fields = daily tokens)
     const dailyTok = (await screen.findAllByPlaceholderText('No cap'))[0];
+    await waitFor(() => expect(screen.getByRole('button', { name: /save caps/i }).disabled).toBe(false));
     fireEvent.change(dailyTok, { target: { value: '5000' } });
     fireEvent.click(screen.getByRole('button', { name: /save caps/i }));
     await waitFor(() => expect(api.setSurveyorSettings).toHaveBeenCalled());
     expect(api.setSurveyorSettings.mock.calls[0][0]).toMatchObject({ daily_token_cap: 5000 });
+    expect(await screen.findByText('Saved.')).toBeTruthy();
+    expect(screen.queryByLabelText(/Warn at/)).toBeNull(); // anchored: the caps were saved (row 931)
 
     // toggle pause
     fireEvent.click(screen.getByRole('checkbox'));
@@ -126,8 +131,37 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     api.status = [];
     render(<AccountAiKeysSection />);
     // RULED-8 AK14: the line names what the caps and the pause apply to.
-    await waitFor(() => screen.getByText(/Over a cap or paused, a Surveyor task is refused/i));
+    await waitFor(() => screen.getByText(/Over a cap or paused, what you ask the Surveyor is refused/i));
     expect(screen.getByText(/nothing is charged/i)).toBeTruthy();
+  });
+
+  // NEW WORDS 13, rows 935, 942, 943, 983.
+  it('settings that did not load are said to have not, and no cap can be wiped', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const byok = await import('../../src/lib/surveyorByok.js');
+    byok.getSurveyorSettings.mockRejectedValueOnce(new Error('down'));
+    render(<AccountAiKeysSection />);
+    expect((await screen.findByRole('alert')).textContent).toBe('Your key and caps did not load. Reload the page.');
+    expect(screen.queryByRole('button', { name: /save caps/i })).toBeNull(); // anchored: the failure's line
+    expect(screen.queryByPlaceholderText('No cap')).toBeNull(); // anchored: as above
+    log.mockRestore();
+  });
+
+  it.each([
+    ['remove', 'Remove', 'clearByokKey', 'Your key was not removed. Try again.'],
+    ['verify', 'Verify', 'verifyByokKey', 'Your key was not verified. Try again.'],
+    ['caps', 'Save caps', 'setSurveyorSettings', 'Your caps were not saved. Try again.'],
+  ])('%s: a failure names what failed, whatever the program said', async (_what, name, call, line) => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    api.status = [{ provider: 'anthropic', has_key: true, health: 'unverified', last_verified_at: null, last_checked_at: null, last_error_class: null }];
+    api[call] = vi.fn(async () => { throw new Error('JWT expired'); });
+    render(<AccountAiKeysSection />);
+    expect(await screen.findByText('Press “Verify” to see the models you can choose.')).toBeTruthy();
+    expect(screen.getByLabelText('New provider key')).toBeTruthy();
+    await waitFor(() => expect(screen.getByRole('button', { name }).disabled).toBe(false));
+    fireEvent.click(screen.getByRole('button', { name }));
+    expect((await screen.findByRole('alert')).textContent).toBe(line);
+    log.mockRestore();
   });
 
   // ── THE COMPETENCY PROBE (wave L-3b) ──────────────────────────────────────
@@ -166,7 +200,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     await waitFor(() => expect(api.probeByokKey).toHaveBeenCalledWith('anthropic'));
     await waitFor(() => screen.getByText('Journeyman'));
     expect(screen.getByText(/answered two of the three sample requests correctly/i)).toBeTruthy();
-    expect(screen.getByText(/using claude-haiku-4-5/)).toBeTruthy();
+    expect(screen.getByText(/^Last checked \d{1,2} \w+ \d{4}, \d\d:\d\d, with Claude Haiku 4\.5\.$/)).toBeTruthy();
     // and the button becomes a re-run rather than an invitation
     expect(screen.getByRole('button', { name: /check again/i })).toBeTruthy();
   });

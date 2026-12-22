@@ -37,7 +37,7 @@ import '../styles/siteWash.css';
 import '../styles/wash/wash-account.css';
 import '../styles/accountSheet.css';
 import AccountNav, { ACCOUNT_SECTIONS } from './account/AccountNav.jsx';
-import { useAccountSurveyorGate } from './account/useAccountSurveyorGate.js';
+import { useAccountKeysShown } from './account/useAccountSurveyorGate.js';
 import AccountProfileSection from './account/AccountProfileSection.jsx';
 import AccountSecuritySection from './account/AccountSecuritySection.jsx';
 import AccountRecoveryQuestionsSection from './account/AccountRecoveryQuestionsSection.jsx';
@@ -96,7 +96,8 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   // The AI & keys (BYOK) surface is Surveyor-gated (owner ruling 2026-07-19):
   // the nav tab and section render only for the Surveyor-entitled/Founders/
   // elevated — Cartographer 'premium' gets no AI keys, clean and without a tease.
-  const surveyorEntitled = useAccountSurveyorGate();
+  // Beside that gate, the section waits for "Ask the Surveyor", unless a key is saved (NEW WORDS 13, row 944).
+  const keysShown = useAccountKeysShown();
   const savedSettlements = useStore(s => s.savedSettlements);
   const campaigns = useStore(s => s.campaigns);
   const maxSaves = useStore(s => s.maxSaves());
@@ -128,7 +129,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   // section loaders (Security/Recovery/Tickets) are idempotent reads, so a
   // re-entry re-runs them harmlessly.
   const requestedSectionAllowed = ACCOUNT_SECTIONS.some(row => row.id === routeSection)
-    && (routeSection !== 'ai' || surveyorEntitled);
+    && (routeSection !== 'ai' || keysShown);
   const section = requestedSectionAllowed ? routeSection : 'profile';
   const setSection = (nextSection) => {
     navigate('account', { search: `?section=${encodeURIComponent(nextSection)}`, scroll: false });
@@ -516,7 +517,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
 
       {/* AI provider & keys — the BYOK MANAGEMENT SURFACE (#29): provider/key/verify,
           per-task model choice, key-health, usage caps + pause, and the lazy meter. */}
-      {section === 'ai' && surveyorEntitled && <AccountAiKeysSection />}
+      {section === 'ai' && keysShown && <AccountAiKeysSection />}
     </>
   );
 
@@ -538,7 +539,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
             setSection={setSection}
             isElevated={isElevated}
             isSupport={isSupport}
-            showAiKeys={surveyorEntitled}
+            showAiKeys={keysShown}
             unreadCount={operatorUnreadCount}
             onNavigateAdmin={onNavigateAdmin}
             onSignOut={handleSignOut}
