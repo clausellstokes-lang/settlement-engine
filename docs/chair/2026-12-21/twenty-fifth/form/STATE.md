@@ -89,5 +89,12 @@ Counts that fall and are banked at the join: raw colours 844 on the base, 843 he
 - Random, All and None beside Nearby resources and Stress stay at the right of their head; they are tools of the list.
 - The toggle "Use my custom content" keeps its box: it is drawn only when the custom content page opens.
 
+## FOR THE JOIN
+- Rebuild the edge bundles: (e8) changes the engine (src/generators/people/nameMaker.js, npcGenerator.js, representatives.js).
+
+## RULED BY THE CHAIR (at 8894ac1397)
+- "Apply Saved Configuration" fills the drawn name in: stands. "Your choices" says nothing of the name: stands. (e8): stands.
+- The three looks under UNSURE OF THE LOOK stay as they are.
+
 ## RESUME PLAN
-The list is done. If the chair rules on a line above, it is a change to one of the files named here.
+None: the list is accepted and the lane is closed.
