@@ -353,3 +353,12 @@ describe('10. a visit moves the count and no date', () => {
     expect(await day()).toEqual([{ n: 1, old: false }, { n: 1, old: false }]);
   });
 });
+
+describe('11. three reads no page calls answer no client', () => {
+  it('neither a visitor nor a signed-in reader', async () => {
+    for (const sql of ['select * from public.list_curated_dossiers()', 'select * from public.list_founder_seats_public()', "select public.get_private_link_target('x')"]) {
+      await expect(visitor(sql), sql).rejects.toThrow(/permission denied for function/);
+      await expect(signedIn(READER, sql), sql).rejects.toThrow(/permission denied for function/);
+    }
+  });
+});
