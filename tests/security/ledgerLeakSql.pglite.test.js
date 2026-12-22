@@ -211,7 +211,7 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
         // reveal is not served, the frozen copy restores no person whole, its time as stored, no worded edit and no original word
         await retake(`${seed}-held`, SECTION_10);
         const { gallery_member_overrides: got } = await dossier(`${seed}-held`);
-        expect(sorted(got)).toBe(sorted(veiledHeld(json(clampHeldSnapshot(held, false)), held)));
+        expect(sorted(got)).toBe(sorted(lessHeldByB(veiledHeld(json(clampHeldSnapshot(held, false)), held), seed)));
         const snap = readShareMode(got).snapshot;
         expect(snap.npcs.filter(n => 'secret' in n).length).toBe('secret' in rec.npcs[0] ? 1 : 0);
         expect(readShareMode(got).at).toBe('2026-01-01T00:00:00.000Z');
