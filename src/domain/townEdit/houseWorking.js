@@ -236,6 +236,10 @@ export const UNIT_RULES = Object.freeze({
   'powerStructure.factionRelationships': 'whole',
   'economicState.incomeSources': 'whole',
   'economicState.activeChains': 'whole',
+  // three whose figures add up among themselves (REMOVING 1): a figure of the record beside one of the working is no sum
+  'powerStructure.publicLegitimacy': 'whole',
+  'economicState.foodSecurity': 'whole',
+  'economicViability.metrics.foodBalance': 'whole',
   'availableServices.*': (item) => `${String(item.institution ?? '')}|${String(item.name ?? '')}`,
   'defenseProfile.institutions.*': (item) => String(item.name ?? ''),
   'economicState.tradeDependencies': (item) => `${String(item.institution ?? '')}|${String(item.good ?? item.resource ?? item.name ?? '')}`,
