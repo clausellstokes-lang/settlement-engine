@@ -147,7 +147,7 @@ describe('InterpretApplyPanel', () => {
       .toMatch(/^decree:review:.*:3$/);
     expect([...row.querySelectorAll('[data-offer]')].map((node) => node.getAttribute('data-offer')),
       'the two offers, in the order a reader sees them').toEqual(['self', 'proceed']);
-    expect(row.textContent).toMatch(/^Seal the vault is protected/);
+    expect(row.textContent).toContain('Seal the vault was left out: it needs your word.');
     expect(row.textContent).toMatch(/edit it yourself/i);
     expect(row.textContent).toMatch(/tick to consent/i);
     // The barrier is UNWEAKENED: rendering it in the guard vocabulary judges nothing a

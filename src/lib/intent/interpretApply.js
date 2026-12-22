@@ -323,8 +323,8 @@ const CONSENT_RULE_ID = 'surveyor-consent';
 const CONSENT_GUARD_KIND = 'prerequisite';
 const CONSENT_GUARD_OFFERS = Object.freeze(['self', 'proceed']);
 
-/** The herald's voice, one sentence, content-free beyond the verb it names. */
-const CONSENT_MESSAGE = 'the table\'s own consent comes first: tick it, or edit the op by hand.';
+/** What the barrier says of a change it kept back, by the change's printed name. */
+const CONSENT_MESSAGE = 'it needs your word.';
 
 /** EM-C2's own id grammar — `<ruleId>:<entryId>:<related or ->:<facet or ->` — so a
  *  registry page cannot tell a consent guard from one the engine minted. */
@@ -396,7 +396,7 @@ export function consentGuardsFor(blocked, { reviewRef = null, ops = [] } = {}) {
       entryId,
       ruleId: CONSENT_RULE_ID,
       kind: CONSENT_GUARD_KIND,
-      message: opType ? `${changeName(opType)} is protected — ${CONSENT_MESSAGE}` : CONSENT_MESSAGE,
+      message: opType ? `${changeName(opType)} was left out: ${CONSENT_MESSAGE}` : `Left out: ${CONSENT_MESSAGE}`,
       offers: CONSENT_GUARD_OFFERS,
       fulfil: null,
       relatedEntryId: null,
