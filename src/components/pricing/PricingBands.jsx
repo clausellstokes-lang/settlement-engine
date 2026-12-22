@@ -30,13 +30,12 @@ import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 // closed thing wears the two words beside its name while its door is closed.
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
-import { PlanLines, PlanTagline } from './PricingTierCards.jsx';
+import { PlanTagline } from './PricingTierCards.jsx';
 
-/** The comparison rows (ENTITLEMENT_LADDER ids) that sell a closed thing, and its doors. */
+/** The comparison rows (ENTITLEMENT_LADDER ids) that sell a closed thing, and its doors. The Realm's part
+ *  wears its one mark beside its heading (ComparisonTable), and no line under it wears one. */
 export const CLOSED_LADDER_ROWS = Object.freeze({
   'custom-content': [DOOR.CUSTOM_CONTENT],
-  'living-realm': [DOOR.REALM],
-  'map-chains': [DOOR.REALM],
 });
 /**
  * The task menu's tasks (copy keys) that build a closed thing, and its doors. While the Surveyor itself is closed
@@ -187,19 +186,14 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
               </td>
             ))}
           </tr>
-          <tr className="pr-lines pr-stack">
-            <td className="pr-label" aria-hidden="true" />
-            {plans.map((p) => (
-              <td key={p.tier.key}>
-                <PlanLines tierKey={p.tier.key} simulationVariant={simulationVariant} />
-              </td>
-            ))}
-          </tr>
         </tbody>
         {ENTITLEMENT_LADDER.map((group) => (
           <tbody key={group.area}>
             <tr className="sg-group">
-              <th scope="rowgroup" colSpan={3}>{areas[group.area] || group.area}</th>
+              <th scope="rowgroup" colSpan={3}>
+                {areas[group.area] || group.area}
+                {group.area === 'simulation' && <UnderDevelopmentMark doors={DOOR.REALM} />}
+              </th>
             </tr>
             {group.area === 'ai' && (
               // THE PAGE'S OWN ROW, NOT A LADDER ROW (the chair's ruling (a)): the monthly allowance a card
@@ -212,9 +206,7 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
             )}
             {group.area === 'simulation' && (
               <tr className="pr-note">
-                <td colSpan={3}>
-                  {tp('band2.serviceLine')}<UnderDevelopmentMark doors={DOOR.REALM} />
-                </td>
+                <td colSpan={3}>{tp('band2.serviceLine')}</td>
               </tr>
             )}
             {group.rows.filter((row) => !LADDER_ROWS_NOT_PRINTED.includes(row.id)).map((row) => (

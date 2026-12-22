@@ -25,9 +25,6 @@ export const CLOSED_LINES = Object.freeze({
   'Custom content': D2,
   // The simulation-led variant's bullets (pricing.variant.tiers.cartographer.features).
   'Advance time and the region runs for years': D1,
-  'Wars that resolve themselves: sieges, coalitions, conquest': D1,
-  'The living pantheon: deities contest converts and rise': D1,
-  'A chronicle that writes itself': D1,
   // The pitch lines that say the realm runs (the variant's taglines; pricingPitch.*).
   'The whole living simulation. By invitation.': D1,
   'When you’re ready for a campaign instead of an evening: advance time and watch the region run.': D1,

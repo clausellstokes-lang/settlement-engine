@@ -94,6 +94,8 @@ import { ENTITLEMENT_LADDER, DEFERRED_LADDER_ROWS, VIEWING_PAYWALLS_PENDING_514 
 // zero-import data leaf, so reading it here adds no weight to this walker's closure.
 import { PDF_VARIANTS } from '../../src/pdf/variants.js';
 import { TIER_GATE } from '../../src/store/authSlice.js';
+import { createCampaignSlice } from '../../src/store/campaignSlice.js';
+import { importGallerySettlementImpl } from '../../src/store/galleryImportSettlement.js';
 import { isSurveyorTier } from '../../src/components/surveyor/surveyorGate.js';
 import { pricingPage } from '../../src/copy/pricingPage.js';
 
@@ -101,6 +103,21 @@ const read = (rel) => readFileSync(resolve(process.cwd(), rel), 'utf-8');
 
 /** Every ladder row, flattened out of its capability group. */
 const ROWS = ENTITLEMENT_LADDER.flatMap((group) => group.rows);
+
+/** createCampaign as the store runs it, for an account of the given tier: the new id, or null where it is refused. */
+function campaignMade(tier) {
+  const state = { auth: { tier, role: null, user: { id: 'u1' } }, campaigns: [], savedSettlements: [] };
+  const get = () => state;
+  const slice = createCampaignSlice((fn) => { fn(state); }, get);
+  Object.assign(state, slice, { campaigns: [] });
+  return slice.createCampaign('Zq');
+}
+
+/** What importing a Gallery settlement answers an account of the given tier: its refusal's words, or ''. */
+async function importRefusal(tier) {
+  const state = { auth: { tier, role: null, user: { id: 'u1' } }, savedSettlements: [] };
+  try { await importGallerySettlementImpl(() => state, () => {}, 'zq'); return ''; } catch (e) { return String(e?.message); }
+}
 
 /** A row CLAIMS a paywall when its two cells differ. See the header. */
 const claims = (row) => row.free !== row.cartographer;
@@ -118,6 +135,9 @@ const RESOLVERS = Object.freeze({
   'TIER_GATE.export':        () => TIER_GATE.free.export === false && TIER_GATE.premium.export === true,
   // TIER-PARITY-FIX (2026-11-09; the owner: the Surveyor is "Premium only"): the
   // surveyor-stages row became a CLAIMING row, enforced by THE Surveyor predicate, driven.
+  // Sheet 7, rows 746 and 728: the two rows that left the loose list, each DRIVEN through the store's own act.
+  'createCampaign':          () => campaignMade('free') === null && typeof campaignMade('premium') === 'string',
+  'importGallerySettlement': async () => /premium feature/.test(await importRefusal('free')) && !/premium feature/.test(await importRefusal('premium')),
   'isSurveyorTier':          () => isSurveyorTier({ tier: 'free' }) === false && isSurveyorTier({ tier: 'premium' }) === true,
 });
 
@@ -149,22 +169,22 @@ describe('rule A — every row that CLAIMS a paywall names a symbol that RESOLVE
     // RE-RECORDED AT TIER-PARITY-FIX (2026-11-09): `surveyor-stages` moved from parity to
     // claiming (the owner: the Surveyor is "Premium only"; free false, cartographer 'per task').
     expect(claiming).toEqual([
-      'saves', 'custom-content', 'living-realm', 'map-chains', 'export-bundle', 'surveyor-stages',
+      'saves', 'custom-content', 'campaigns', 'gallery-import', 'living-realm', 'map-chains', 'export-bundle', 'surveyor-stages',
     ]);
     expect(parity).toEqual([
-      'every-size', 'gallery-viewing', 'same-engine',
+      'every-size', 'gallery-sharing', 'same-engine', 'narration',
     ]);
     // GUARD THE GUARD: an empty claiming set would make every arm below vacuous.
     expect(claiming.length).toBeGreaterThan(0);
     expect(parity.length).toBeGreaterThan(0);
   });
 
-  it('each claiming row resolves to "free refused, premium granted" when the symbol is DRIVEN', () => {
+  it('each claiming row resolves to "free refused, premium granted" when the symbol is DRIVEN', async () => {
     const unresolved = [];
     for (const row of ROWS.filter(claims)) {
       const resolver = RESOLVERS[row.enforcement];
       if (!resolver) { unresolved.push(`${row.id}: enforcement '${row.enforcement}' has no resolver — the row claims a paywall no symbol enforces`); continue; }
-      if (resolver() !== true) unresolved.push(`${row.id}: '${row.enforcement}' did not refuse free and grant premium`);
+      if (await resolver() !== true) unresolved.push(`${row.id}: '${row.enforcement}' did not refuse free and grant premium`);
     }
     expect(unresolved, `\n${unresolved.join('\n')}\n`).toEqual([]);
   });
@@ -188,7 +208,9 @@ describe('rule A — every row that CLAIMS a paywall names a symbol that RESOLVE
     // empty walk: the convicting half stands on the PLANTED equal-string row above (the
     // wrong predicate convicts it, the pair does not), and the real set is asserted EMPTY by
     // membership, so a future equal-string row reds here and re-arms the real-victim arm.
-    expect(wrongPredicateVictims).toEqual([]);
+    // RE-AIMED (sheet 7, row 728): narration is that future row: the same words under both plans, so the wrong
+    // predicate convicts a real row again and the pair does not.
+    expect(wrongPredicateVictims).toEqual(['narration']);
   });
 });
 
@@ -204,12 +226,13 @@ describe('rule B — a parity row demands no gate, and the retired marker is gon
     // ⚰ Three of the four 'parity'-marked rows (map-view, provenance-hover, panorama)
     // were settlement-map display rows and left at §725/§726. `gallery-viewing` is a
     // LIVE gallery feature, not a map row, which is why it is the survivor.
-    expect(marked.map((r) => r.id)).toEqual(['gallery-viewing']);
+    expect(marked.map((r) => r.id)).toEqual(['gallery-sharing', 'narration']);
     expect(marked.length, "no row is marked 'parity' — the cell-equality loop below is vacuous")
       .toBeGreaterThan(0);
     for (const row of marked) {
-      expect(row.free, `${row.id} free`).toBe(true);
-      expect(row.cartographer, `${row.id} cartographer`).toBe(true);
+      const same = row.id === 'narration' ? 'Paid in credits' : true;
+      expect(row.free, `${row.id} free`).toBe(same);
+      expect(row.cartographer, `${row.id} cartographer`).toBe(same);
     }
   });
 
@@ -303,9 +326,9 @@ describe("rules E and F — the owner's AUTHORING axis (ODQ §514.1b)", () => {
     // ⚰ Six of the eight viewing rows left at §725/§726 — the four map display rows plus
     // change-view and fog-table. Both survivors are non-settlement-map surfaces: the
     // gallery, and the REALM map's supply-chain layer.
-    expect(byAxis.viewing).toEqual(['gallery-viewing', 'map-chains']);
+    expect(byAxis.viewing).toEqual(['map-chains']);
     expect(byAxis.account).toEqual([
-      'every-size', 'saves', 'same-engine', 'living-realm', 'export-bundle', 'surveyor-stages',
+      'every-size', 'saves', 'campaigns', 'gallery-sharing', 'gallery-import', 'same-engine', 'living-realm', 'export-bundle', 'narration', 'surveyor-stages',
     ]);
   });
 

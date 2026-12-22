@@ -653,7 +653,6 @@ export const en = Object.freeze({
           features: [
             'Forge any size, from thorpe to metropolis, free',
             '3 saved settlements',
-            'Share settlements to the Gallery',
             'Keep any dossier’s PDF for $2.99, yours to re-download',
             'Pay-per-use narrative refinement (credit packs)',
           ],
@@ -662,12 +661,7 @@ export const en = Object.freeze({
           tagline:  'For a DM running a campaign.',
           features: [
             'Advance time and the region runs for years',
-            'Campaigns',
-            'Import settlements from the Gallery',
-            'Wars that resolve themselves: sieges, coalitions, conquest',
-            'The living pantheon: deities contest converts and rise',
             'Custom content',
-            'A chronicle that writes itself',
             'Unlimited saves',   // secondary bullet — storage stays
             'Unlimited PDF and JSON export of every settlement',
             '30 narrative credits every month, then pay-per-use packs',

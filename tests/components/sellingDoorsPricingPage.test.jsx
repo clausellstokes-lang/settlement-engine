@@ -52,14 +52,18 @@ beforeEach(() => { H.open = null; });
 afterEach(() => { cleanup(); });
 
 describe("row 36 — the price page's head and service line (PricingPage.jsx)", () => {
-  test("the Realm's door closed: each line ends with the two words", () => {
+  // RE-AIMED (sheet 7, row 749): the two words stand once, beside the part's heading; the sentence under it reads plain.
+  test("the Realm's door closed: the heading ends with the two words, the sentence under it does not", () => {
     render(<PricingPage onNavigate={() => {}} />);
     const head = document.querySelector('header.sg-head');
     const service = lineOf(tp('band2.serviceLine'));
     expect([...head.children].map((el) => el.tagName)).toEqual(['H1']);
     expect(head.textContent).toBe(t('pricing.pageTitle'));
-    expect(service.textContent).toBe(`${tp('band2.serviceLine')}${WORDS}`);
-    expect(service.lastElementChild?.hasAttribute('data-under-development-mark')).toBe(true);
+    expect(service.textContent).toBe(tp('band2.serviceLine'));
+    const part = service.closest('tbody').querySelector('tr.sg-group th');
+    expect(part.textContent).toBe(`${tp('band4.areas.simulation')}${WORDS}`);
+    expect(part.lastElementChild?.hasAttribute('data-under-development-mark')).toBe(true);
+    expect(service.closest('tbody').querySelectorAll('[data-under-development-mark]')).toHaveLength(1);
   });
 
   test("the Realm's door opened by the double: no mark, both lines as they read", () => {

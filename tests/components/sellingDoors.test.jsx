@@ -35,7 +35,7 @@ import { getPublicTiers } from '../../src/config/pricing.js';
 import { tx, t } from '../../src/copy/index.js';
 import { tl } from '../../src/copy/landing.js';
 import { tp } from '../../src/copy/pricingPage.js';
-import { PlanLines, PlanTagline } from '../../src/components/pricing/PricingTierCards.jsx';
+import { PlanTagline } from '../../src/components/pricing/PricingTierCards.jsx';
 import { ComparisonTable, SurveyorBand, PricingFaq, CLOSED_LADDER_ROWS, CLOSED_TASKS, CLOSED_FAQ_SENTENCES } from '../../src/components/pricing/PricingBands.jsx';
 import { FREE_SAVE_LIMIT } from '../../src/config/tierFacts.js';
 import { RETENTION_MONTHS } from '../../src/config/entitlementLadder.js';
@@ -77,20 +77,16 @@ describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
   // name in the plan table's head (PlanTagline) and the bullets nothing else states stand in its column (PlanLines).
   // The bullets the ladder now states ("Advance time and run the region for years", "Custom content", and in the
   // variant "Advance time and the region runs for years") are printed by the ladder's rows, marked there: rows 37/38.
-  const Plan = (props) => <><PlanTagline tierKey="cartographer" {...props} /><PlanLines tierKey="cartographer" {...props} /></>;
+  // RE-AIMED (sheet 7, rows 732, 746, 747): the bullets left the page, so a plan's column holds its pitch line alone.
+  const Plan = (props) => <PlanTagline tierKey="cartographer" {...props} />;
   test('door closed: every closed bullet and pitch line wears the mark; the open ones do not', () => {
     render(<Plan />);
-    expect(markedLines()).toEqual([
-      'Wars that resolve themselves, and a living pantheon',
-    ]);
-    expect(screen.getByText('Import settlements from the Gallery').querySelector('[data-under-development-mark]')).toBeNull();
+    expect(screen.getByText('For a DM running a campaign.')).toBeTruthy();
+    expect(markedLines()).toEqual([]);
     cleanup();
     render(<Plan simulationVariant />);
-    expect(markedLines()).toEqual([
-      'Wars that resolve themselves: sieges, coalitions, conquest',
-      'The living pantheon: deities contest converts and rise',
-      'A chronicle that writes itself',
-    ]);
+    expect(screen.getByText('For a DM running a campaign.')).toBeTruthy();
+    expect(markedLines()).toEqual([]);
     cleanup();
     render(<Plan audienceLine={t('pricingPitch.cartographer.lineNew')} />);
     expect(markedLines()[0]).toBe(t('pricingPitch.cartographer.lineNew'));
@@ -98,25 +94,26 @@ describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
 
   test('doors opened by the double: no mark, every line as it reads', () => {
     ALL_OPEN();
-    render(<Plan simulationVariant />);
+    render(<Plan audienceLine={t('pricingPitch.cartographer.lineNew')} />);
     expect(marks()).toEqual([]);
-    expect(screen.getByText('A chronicle that writes itself')).toBeTruthy();
+    expect(screen.getByText(t('pricingPitch.cartographer.lineNew'))).toBeTruthy();
   });
 });
 
 describe('rows 37/38 — the comparison rows and the task menu (PricingBands.jsx)', () => {
-  const labelled = (ids) => ids.map((id) => tp(`band4.rows.${id}`));
   // RE-AIMED (sheet 7, row 715): while the Surveyor is closed its line and its heading wear the mark and no task does;
   // opened (lib/launchGate.js), the tasks behind a door of their own wear theirs, the run of time among them.
-  test('door closed: the four rows wear the mark; the tasks wear theirs once the Surveyor is open', () => {
+  // The Realm's part wears one mark, beside its heading (row 749).
+  test('door closed: custom content, the Realm heading and the Surveyor wear the mark; the tasks wear theirs once the Surveyor is open', () => {
     // RE-POINTED (SITE-PAGE PRICING 3, layout L): the plan table now also hosts the service line under the
     // Simulation group (row 36's line, moved there; its mark is held by row 36's test), so the rows are read
     // without that note. "custom-content" and "living-realm" also state two former card bullets (rows 33/35).
     render(<ComparisonTable />);
     const rowsOnly = document.createElement('div');
     document.querySelectorAll('table tr:not(.pr-note)').forEach((tr) => rowsOnly.appendChild(tr.cloneNode(true)));
-    expect(markedLines(rowsOnly)).toEqual(labelled(['custom-content', 'living-realm', 'map-chains', 'surveyor-stages']));
-    expect(Object.keys(CLOSED_LADDER_ROWS).sort()).toEqual(['custom-content', 'living-realm', 'map-chains']);
+    expect(markedLines(rowsOnly)).toEqual([tp('band4.rows.custom-content'), 'Realm', tp('band4.rows.surveyor-stages')]);
+    expect([...document.querySelectorAll('tr.pr-note [data-under-development-mark]')]).toEqual([]);
+    expect(Object.keys(CLOSED_LADDER_ROWS).sort()).toEqual(['custom-content']);
     cleanup();
     render(<SurveyorBand />);
     expect(markedLines()).toEqual([tp('band2.surveyor.name')]);

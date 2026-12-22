@@ -172,7 +172,7 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
     // RE-POINTED (SITE-PAGE PRICING 3, layout L): the ladder now shares one table with the plans' head rows (names
     // and prices, the buttons, the kept lines) and the service note; those are not ladder cells (the price slot's
     // lock is the price-slot census's), so the scan reads the ladder's own rows only.
-    const cells = [...section.querySelectorAll('tr:not(.pr-price-row):not(.pr-act-row):not(.pr-lines):not(.pr-note) td')];
+    const cells = [...section.querySelectorAll('tr:not(.pr-price-row):not(.pr-act-row):not(.pr-note) td')];
     expect(cells.length, 'the ladder rendered no cells: the scan broke').toBeGreaterThanOrEqual(12);
 
     const priced = cells.filter((td) => /[$£€]/.test(td.textContent || ''));
@@ -210,7 +210,7 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
     // (`.pr-also li`) or as the ladder row that now states it (the free card's "$2.99" line is the export row's
     // cell). The scan reads both; every assertion below is the join's, unchanged.
     const lines = [...container.querySelectorAll(
-      'table.pr-plans .pr-also li, table.pr-plans tr:not(.pr-price-row):not(.pr-act-row):not(.pr-lines):not(.pr-note) td',
+      'table.pr-plans tr:not(.pr-price-row):not(.pr-act-row):not(.pr-note) td',
     )];
     expect(lines.length, 'the tier cards rendered no lines: the scan broke').toBeGreaterThanOrEqual(8);
     const priced = lines.filter((li) => /[$£€]/.test(li.textContent || ''));
