@@ -204,7 +204,7 @@ export function SettlementPDF({
       producer="SettlementForge (react-pdf)"
       // undefined ⇒ react-pdf's own `new Date()` default, the pre-seam behaviour.
       creationDate={creationDate ? new Date(creationDate) : undefined}
-      subject={`Settlement dossier${useAi ? ' (AI narrative edition)' : ''}`}
+      subject={`Settlement dossier${useAi ? ' (narrated)' : ''}`}
     >
       {inc('cover')               && <Cover                settlement={safe} narrativeMode={useAi} vm={vm} isFounder={isFounder} isAnonymous={isAnonymous} now={now} />}
       {inc('toc')                 && <TableOfContents      settlement={safe} narrativeMode={useAi} entries={tocEntries} />}

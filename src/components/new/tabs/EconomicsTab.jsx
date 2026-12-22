@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { printedGroupingOf } from '../../../data/categoryVocabulary.js';
 import Button from '../../primitives/Button.jsx';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicEconomicsLedger.css';
@@ -94,8 +95,8 @@ function LedgerMentions({ text, structural = false }) {
   const { index, scope } = useDossierEntities();
   if (typeof text !== 'string' || !text) return text ?? null;
   const segments = linkMentions(text, index, scope, { selfId: null, structural });
-  if (segments.length === 1 && segments[0].type === 'text') return text;
-  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+  if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
 }
 
 /** One mounted position drawn as one paragraph (EconomicsGlance :: DeskLines, in the kit's type). */
@@ -205,7 +206,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
   const [flowFilter, setFlowFilter] = useState('all');
   const services = eco.institutionalServices || [];
   const instNames = (town?.institutions || []).map((i) => i?.name || '');
-  const f = flowFiltersOf({ chains: eco.activeChains, institutionalServices: services, incomeSources: eco.incomeSources || [], town, flowFilter }); const fg = flowGroupsOf(f.filtered, flowFilter === 'all' || flowFilter === 'services' ? services : [], (c) => chainPrintName(c, town).label, (c) => tokenCase(c.needLabel));
+  const f = flowFiltersOf({ chains: eco.activeChains, institutionalServices: services, incomeSources: eco.incomeSources || [], town, flowFilter }); const fg = flowGroupsOf(f.filtered, flowFilter === 'all' || flowFilter === 'services' ? services : [], (c) => chainPrintName(c, town).label, (c) => tokenCase(printedGroupingOf(c.needLabel)));
   return (
     <SectionFold head={`${LEDGER_HEADS['economics-flows']}${f.flowCount.words}`} open={f.impairedCount > 0} id="economics-flows">
       <p className="lk-ledger-filters">
@@ -438,3 +439,4 @@ export const FLOW_STATUS = {
 import AddMark from '../../townPages/AddMark.jsx'; import TradeMarkFold from '../../townPages/TradeMarkFold.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 3: the trade goods' plus (the twenty-third chair's word of 09:27 UTC on 2026-12-19); at the end of the file, so no cited line moves
 import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useOwnEdit } from '../../editKit/ownEdit.js'; import { itemPartAddress } from '../../../domain/editKit/partFields.js'; // QUILLS 1: the words under an income source; at the end of the file, so no cited line moves
 import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js'; // LISTS 2, Part 9; at the end of the file, so no cited line moves
+import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves

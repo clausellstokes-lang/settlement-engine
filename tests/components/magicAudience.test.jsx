@@ -79,7 +79,7 @@ describe('(a) the line is composed only from the document in hand', () => {
     const before = STORE.reads;
     const doc = deepFreeze(madeUp());
     const first = magicMeasuresApartLine(doc);
-    expect(first).toBe(`The village leans on magic for ${HEALING}, but its arcane strength is very weak.`);
+    expect(first).toBe(`The village leans on magic for ${HEALING}, but its magical capability is very weak.`);
     expect(magicMeasuresApartLine(doc)).toBe(first);
     expect(magicMeasuresApartLine(structuredClone(madeUp()))).toBe(first);
     expect(STORE.reads).toBe(before);
@@ -100,7 +100,7 @@ const AUDIENCES = /** @type {const} */ ([
   ['public', (/** @type {any} */ t) => toPublicSafe(t), { publicDossier: true }],
 ]);
 
-const LEANS = /^The \S+ leans on magic for (.+), but its arcane strength is [a-z ]+\.$/;
+const LEANS = /^The \S+ leans on magic for (.+), but its magical capability is [a-z ]+\.$/;
 
 /** @param {any} doc @param {Record<string, boolean>} flags */
 function namedOnOverview(doc, flags) {

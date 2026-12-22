@@ -134,11 +134,11 @@ describe('the saved page head line: not drawn in read mode, whole in edit mode (
     expect(phase.textContent).toBe('Saved');
     expect(phase.getAttribute('title'), 'the draft chip carries no hover note').toBeNull();
     // RE-AIMED (FIXES 6, (BB)): the owner's word of 2026-12-19, "Remove the raw in the black.": no "Raw" in the bar's facts; the
-    // phase mark above and the edited mark below are its positive controls
+    // phase mark above is its positive control
     expect(facts.textContent).not.toContain('Simulated'); // RE-AIMED (WORDS 2, group A row 3): the raw state's word is now "Simulated"
-    const edited = [...facts.querySelectorAll('span[title]')].find((s) => s.title.startsWith('Edited NPCs are kept when NPCs are regenerated'));
-    noBox(edited, 'the edited mark');
-    expect(edited.textContent.trim()).toBe('2 hand edits');
+    // RE-AIMED (row 459): the count of hand edits left the bar; the phase mark above is its positive control
+    expect(facts.textContent).not.toContain('hand edit');
+    expect([...facts.querySelectorAll('span[title]')].filter((s) => /^Edited NPCs/.test(s.title))).toEqual([]);
     expect(facts.querySelectorAll('svg').length, 'no icon in the line of facts').toBe(0);
   });
 
@@ -156,14 +156,14 @@ describe('the saved page head line: not drawn in read mode, whole in edit mode (
   });
 });
 
-describe('the dark bar carries the mark of hand-edited prose as one word of its facts', () => {
+describe('the dark bar says nothing of hand edits (RE-AIMED, row 459: the count left it)', () => {
   const town = { name: 'Stoneford', tier: 'village', population: 120, config: {} };
-  test('with a count, one word in the line of facts, its tip kept', async () => {
+  test('handed a count, it draws no word of it and no tip', async () => {
     const DossierBar = (await import('../../src/components/organic/DossierBar.jsx')).default;
     const v = render(<DossierBar settlement={town} stressObj={null} saveId="save-1" readOnly editedCount={2} />);
-    const word = v.getByTitle(/^Edited NPCs are kept when NPCs are regenerated/);
-    expect(word.textContent).toBe('2 hand edits');
-    expect(word.closest('.lk-db__facts'), 'in the bar\'s line of facts').not.toBeNull();
+    expect(v.container.textContent, 'positive control: the bar is drawn, with the town\'s name').toContain('Stoneford');
+    expect(v.container.textContent).not.toContain('hand edit'); // anchored: the line above read this same bar
+    expect(v.queryByTitle(/^Edited NPCs are kept/)).toBeNull();
   });
   test('without one, nothing is drawn (the prop is additive)', async () => {
     const DossierBar = (await import('../../src/components/organic/DossierBar.jsx')).default;

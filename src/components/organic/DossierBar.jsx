@@ -1,4 +1,5 @@
 import { emblem } from '../../design/organic/ornament/compose.js';
+import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { displayLabel } from '../../domain/display/humanizeEngineTokens.js';
 import { TIER_LABELS } from '../new/design';
@@ -35,7 +36,7 @@ import './dossierBar.css';
  * back and the five steps of the town's standing are drawn no more: the site's own "Library" is the way back. `stage` and
  * `onBack` are still handed by the host (cases name them) and are not read.
  * WHAT THE SAVED PAGE'S HEAD STRIP ALONE HELD (the twentieth chair's T-49 point 9 (g); DRAFT ACTIONS 4, unit 3), handed by
- * the strip's own names, `narrated` and `editedCount`, and printed on the owner's face in the strip's words with its hints: the
+ * the strip's own name, `narrated`, and printed on the owner's face in the strip's words with its hints: the
  * narrative's state where no choice of view is drawn, and the count of hand edits where there are any; and (T-51 point 1 (i); DRAFT
  * ACTIONS 5) the phase's status chip, the chip alone, handed whole by the host as `chip`. The progress of a narration and
  * edit mode's paid verbs are the rail's, never the bar's (E-70 point 4 (b) (iii)): it draws neither.
@@ -58,7 +59,7 @@ import './dossierBar.css';
 export default function DossierBar({ settlement, stressObj, hostTitle = null, readOnly = true, queueEdit = null, saveId = null,
   allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,
   aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,
-  narrated = null, editedCount = 0, chip = null, visit = null, word = null, updated = null }) {
+  narrated = null, chip = null, visit = null, word = null, updated = null }) {
   const threat = settlement.config?.monsterThreat;
   const route = settlement.config?.tradeRouteAccess;
   const nameEditable = (!readOnly && queueEdit) || (allowRename && typeof onRenameSettlement === 'function');
@@ -77,7 +78,7 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
   const name = nameEditable ? (
     <EditableInline
       value={settlement.name || ''}
-      ariaLabel="Rename settlement"
+      ariaLabel={`Rename ${settlement.name || 'settlement'}`}
       trackEvent={EVENTS.EDIT_PENDING_QUEUED}
       provenance={{ kind: 'rename-settlement', entityId: saveId || 'unsaved' }}
       onCommit={commitRename}
@@ -133,13 +134,10 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
           {dot(seen.threat && (seen.pop || route || (visit && visit.facts?.length > 0)))}
           {seen.threat && (visit ? <span>{sheetWord(threatDisplay(threat)?.label || threat)}</span> : <ClerksWord>{threatDisplay(threat)?.label || threat}</ClerksWord>)}
           {dot(stressObj && (seen.pop || route || seen.threat || (visit && visit.facts?.length > 0)))}
-          {stressObj && (visit ? <span>{sheetWord(stressObj.label)}</span> : <ClerksWord>{stressObj.label}</ClerksWord>)}
+          {stressObj && (visit ? <span>{sheetWord(stressObj.label)}</span> : <ClerksWord>{crisisNamePrinted(stressObj.label)}</ClerksWord>)}
           {/* the narrative's state where it stands; "Raw" is printed no more (the owner's word: "Remove the raw in the black") */}
           {band && !choice && narrated && <span>{t('state.badges.narrated')}</span>}
           {band && chip}
-          {band && editedCount > 0 && (
-            <span title="Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written.">{`${editedCount} hand edit${editedCount === 1 ? '' : 's'}`}</span>
-          )}
         </div>
       </div>
       {visit?.maker ? (

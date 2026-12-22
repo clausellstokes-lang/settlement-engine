@@ -91,7 +91,7 @@ function CompassPanel({ compass }) {
 function IdentityMarkersPanel({ markers }) {
   if (!Array.isArray(markers) || !markers.length) return null;
   return (
-    <Panel id="guidance-identity-markers" title="Identity markers">
+    <Panel id="guidance-identity-markers" title="What sets it apart">
       {markers.map((m, i) => (
         <Line key={i}>{m}</Line>
       ))}
@@ -102,7 +102,7 @@ function IdentityMarkersPanel({ markers }) {
 function FrictionPointsPanel({ points }) {
   if (!Array.isArray(points) || !points.length) return null;
   return (
-    <Panel id="guidance-friction-points" title="Friction points">
+    <Panel id="guidance-friction-points" title="Grievances">
       {orderByName(points, (p) => p.who).map((p, i) => (
         <Entry key={i} name={p.who}><p>{p.what}</p></Entry>
       ))}
@@ -113,19 +113,10 @@ function FrictionPointsPanel({ points }) {
 function ConnectionsMapPanel({ edges }) {
   if (!Array.isArray(edges) || !edges.length) return null;
   return (
-    <Panel id="guidance-connections-map" title="Connections map">
+    <Panel id="guidance-connections-map" title="Connections">
       {orderByName(orderByName(edges, (e) => e.to), (e) => e.from).map((e, i) => (
         <p key={i} className="lk-guidance-edge">
-          <span className="lk-strong">{e.from}</span>
-          <span className="lk-i">{e.nature}</span>
-          {e.via && (
-            <>
-              <span className="lk-secondary">via</span>
-              <span>{e.via}</span>
-            </>
-          )}
-          <span className="lk-secondary">&rarr;</span>
-          <span className="lk-strong">{e.to}</span>
+          <span className="lk-strong">{e.from}</span>{' '}<span className="lk-i">{e.nature}</span>{' '}<span className="lk-strong">{e.to}</span>{e.via && <>, through <span>{e.via}</span></>}
         </p>
       ))}
     </Panel>

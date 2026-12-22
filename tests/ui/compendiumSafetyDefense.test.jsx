@@ -8,6 +8,7 @@
  * their producers (safetyProfile labels, defenseDisplay readinessBadge) so a rename reds
  * the copy, and confirms they render on the Stress tab.
  */
+import { scoreWordPrinted } from '../../src/domain/display/townText.js';
 import { describe, test, expect, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
@@ -41,10 +42,11 @@ describe('compendium safety + defense — bound to their producers', () => {
   test('the Defense Readiness badges are the real defenseScoreBands bands', () => {
     const ladder = CD.bandLadders.find((l) => l.id === 'defense-readiness');
     expect(ladder, 'defense-readiness ladder present').toBeTruthy();
-    expect(ladder.levels.map((x) => x.name)).toEqual(['Strong', 'Adequate', 'Weak', 'Very weak']);
+    expect(ladder.levels.map((x) => x.name)).toEqual(['Strong', 'Adequate', 'Weak', 'Very weak']); // RE-AIMED (row 484)
     const src = read('src/domain/display/defenseScoreBands.js');
-    for (const { name: printed } of ladder.levels) {
-      const name = printed === 'Very weak' ? 'Critical' : printed; // the page's word for the lowest (row 1276)
+    // the badge is the inside word; the page prints it through its one printer (townText.js :: scoreWordPrinted)
+    for (const name of ['STRONG', 'ADEQUATE', 'WEAK', 'CRITICAL']) {
+      expect(ladder.levels.map((x) => x.name)).toContain(scoreWordPrinted(name));
       expect(src.includes(`'${name.toUpperCase()}'`), `defenseScoreBands no longer stamps badge "${name.toUpperCase()}"`).toBe(true);
     }
     // ...and defenseDisplay must reach it through the shared leaf, never a twin.

@@ -12,6 +12,7 @@
  * page focused: this one for player-facing transactions, the other for the
  * factional/political map of who runs what.
  */
+import { printedGroupingOf } from '../../data/categoryVocabulary.js';
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
@@ -116,7 +117,7 @@ export function Services({ settlement, narrativeMode, vm, stateProse }) {
       {/* ── Notable absences ──────────────────────────────────── */}
       {absences.length > 0 && (
         <View style={{ marginTop: space.sm }}>
-          <Callout tone="warn" kicker="NOTABLE ABSENCES">
+          <Callout tone="warn" kicker={`Usual in a ${settlement?.tier || 'settlement'}, missing here`}>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
               {absences.map((a, i) => (
                 <Tag key={`abs-${i}`} tone="warn">
@@ -333,4 +334,3 @@ import { chainOutputsOnCard } from '../../domain/display/economicsCrisisMarks.js
 import { servicesShownOf } from '../../domain/display/townOffers.js'; // BH: the derived rows the owner's document lists; at the end of the file, so no cited line moves
 import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js'; // BH: the absences read off the list the chapter prints
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
-import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // LISTS W2: a chain's need as printed

@@ -440,14 +440,12 @@ describe('(i) THE LINK\'S FORM: every link the bill draws reads the look\'s link
 });
 
 // ── THE BAND'S SHEET (E-29 point 2 (a) to (c)) ─────────────────────────────────────────────────────────────────────────
-describe('THE BAND\'S SHEET: its four colours each declared once at the head of the bill\'s sheet, and nothing rounded', () => {
+describe('THE BILL\'S SHEET (RE-AIMED, row 558): the criminal services stand on the same paper as every other group', () => {
   const sheet = readFileSync(join(ROOT, 'src/styles/organicServicesBill.css'), 'utf8');
-  test('each of the live band\'s four colours is named once, at the head, and is written nowhere else; no rounding', () => {
-    const colours = sheet.match(/#[0-9a-fA-F]{3,8}\b/g) || [];
-    expect(colours.map((x) => x.toLowerCase()).sort()).toEqual(['#1a0808', '#1a0a0a', '#4a1a1a', '#c06060']);
-    const head = sheet.slice(0, sheet.indexOf('}') + 1);
-    for (const c of ['#1a0a0a', '#4a1a1a', '#c06060', '#1a0808']) expect(head).toContain(c);
-    // anchored: the lines above prove sheet is the bill's sheet, its four colours read
+  test('no colour of its own is named, none of the band\'s four, and nothing is rounded', () => {
+    expect(sheet, 'positive control: it is the bill\'s sheet').toContain('.lk-services-page');
+    expect(sheet.match(/#[0-9a-fA-F]{3,8}\b/g) || []).toEqual([]);
+    // anchored: the first line proves sheet is the bill's sheet
     expect(sheet).not.toMatch(/border-radius:\s*(?!0[;\s}])/);
   });
 });

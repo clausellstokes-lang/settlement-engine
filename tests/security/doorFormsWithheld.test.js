@@ -42,7 +42,7 @@ describe("THE DOOR'S GUARANTEE", () => {
   };
 
   test('the fixture: the town holds the house, and the door prints its culture\'s form in each case', () => {
-    for (const c of CASES) expect(townIn(c, true).printed).toBe('Grove Circle');
+    for (const c of CASES) expect(townIn(c, true).printed).toBe('Grove circle');
   });
 
   test.each(CASES)('%s: the players\' record at rest names the withheld house by no form', (culture) => {

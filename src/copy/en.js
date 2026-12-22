@@ -1142,7 +1142,7 @@ export const en = Object.freeze({
     // through the register so every failure speaks in one voice and the i18n
     // door stays open. Detail still goes to console; the user reads house voice.
     dossierSection:      'This section of the dossier did not load.',
-    exportFail:          '{kind} export failed: {detail}',
+    exportFail:          'The {kind} was not made. Try again.',
     libraryLoadFail:     'The Library did not load. Check your connection, then reload the page.',
     reactivateNeedsSlot: 'You have 3 active settlements, the limit. Delete one, then reactivate this one.',
     reactivateSlotsFull: 'You have 3 active settlements, the limit. Delete one, then try again.',

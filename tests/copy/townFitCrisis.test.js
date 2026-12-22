@@ -14,9 +14,9 @@ describe('a sentence for every reason of a crisis', () => {
     [{ code: 'not-in-catalogue' }, ctx({ crisis: 'dragon_tax' }), 'This crisis is not in the Compendium.'],
     [{ code: 'already-held' }, ctx(), 'Eastwick already faces this crisis.'],
     [{ code: 'needs-size', townSize: 'village', needs: 'town' }, ctx(), 'Needs a town or larger. Eastwick is a village of 640.'],
-    [{ code: 'settings-chose', chosen: ['wartime'] }, ctx(), "Eastwick's crises were chosen when it was forged."],
-    [{ code: 'count-full', held: 2, most: 2 }, ctx(), 'Eastwick already has two crises, the most a settlement is forged with.'],
-    [{ code: 'theme', profile: 'grounded', topics: ['slavery'] }, ctx(), "Outside Eastwick's themes."],
+    [{ code: 'settings-chose', chosen: ['wartime'] }, ctx(), 'Eastwick’s crises were chosen when it was forged.'],
+    [{ code: 'count-full', held: 2, most: 2 }, ctx(), 'Eastwick already has two crises, the most that come by chance.'],
+    [{ code: 'theme', profile: 'grounded', topics: ['slavery'] }, ctx(), 'Outside Eastwick’s themes.'],
   ];
   it('covers every code', () => {
     expect(new Set(cases.map(([r]) => r.code))).toEqual(new Set(CRISIS_REASON_CODES));
@@ -28,7 +28,7 @@ describe('a sentence for every reason of a crisis', () => {
 
 describe('the warning beside "Add anyway" for a crisis (the chair\'s word of 22:06 UTC)', () => {
   it('reads as drafted, the town named', () => {
-    expect(crisisForceWarning('Eastwick')).toBe('Eastwick would not be forged with this crisis, so parts of the town may stop adding up.');
+    expect(crisisForceWarning('Eastwick')).toBe('Eastwick would not be forged with this crisis, so parts of the settlement may stop adding up.');
   });
 });
 

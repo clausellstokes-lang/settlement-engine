@@ -26,11 +26,10 @@
 /* room before a section's fold mark */
 .lk-secfold__summary .ek-marks--after { margin-right: 0.6rem; }
 
-/* IN EDIT MODE: the fold marks hide (the heading still folds its section); every heading's and every card's marks stand in
+/* IN EDIT MODE: a page's heading of either form (`.lk-sechead`: rows 474 and 500) holds the room, and the bookmark's own two
+   lines, which are no page's heading, do not; every heading's and every card's marks stand in
    one column at the page's right, lined up with each other. */
-[data-edit-kit="on"] .lk-secfold__summary::after { content: none; }
-[data-edit-kit="on"] .lk-sechead:has(.ek-marks),
-[data-edit-kit="on"] .lk-secfold__summary,
+[data-edit-kit="on"] .lk-sechead,
 [data-edit-kit="on"] .lk-entry,
 [data-edit-kit="on"] .ek-part { position: relative; padding-right: 6.5rem; }
 .ek-marks--edit { position: absolute; right: 0; top: 0; }
@@ -46,8 +45,7 @@
 
 /* ON A PHONE: a part's marks float at the right of its first line and the words wrap round them. */
 @container lkpage (max-width: 40rem) {
-  [data-edit-kit="on"] .lk-sechead:has(.ek-marks),
-  [data-edit-kit="on"] .lk-secfold__summary,
+  [data-edit-kit="on"] .lk-sechead,
   [data-edit-kit="on"] .lk-entry,
   [data-edit-kit="on"] .ek-part { padding-right: 0; }
   .ek-marks--edit { position: relative; float: right; margin: 0 0 0 0.5rem; }

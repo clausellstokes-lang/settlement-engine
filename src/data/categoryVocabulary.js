@@ -96,6 +96,7 @@ export const GROUPING_PRINTED = Object.freeze({
   'Religion & Civic': 'Religion and civic',
   'Trade & Entrep\u00f4t': 'Trade and transit',
   'Criminal Economy': 'Underground economy',
+  'Timber & Lumber': 'Timber',
 });
 
 /** The word a person reads for a stored grouping (or section) word. */

@@ -78,9 +78,9 @@ const NOT = /** @type {const} */ ([
 const TWIN = /** @type {const} */ ([
   ...NOT.map(([seed, , instead]) => [seed, instead]),
   ['r2r-hamlet-0', 'Toll Revenue Stopped by the siege.'], // a share the siege closes prints no description: the mark alone
-  ['r2s-under_siege-town-1', 'The descriptions here are of ordinary times. While the siege lasts, a row it touches is marked.'],
-  ['r2r-town-37', 'The descriptions here are of ordinary times. While the outbreak lasts, a row it touches is marked.'],
-  ['r2s-famine-hamlet-0', 'The descriptions here are of ordinary times. While the famine lasts, a row it touches is marked.'],
+  ['r2s-under_siege-town-1', 'The descriptions here are of ordinary times. What the siege touches is marked.'],
+  ['r2r-town-37', 'The descriptions here are of ordinary times. What the outbreak touches is marked.'],
+  ['r2s-famine-hamlet-0', 'The descriptions here are of ordinary times. What the famine touches is marked.'],
 ]);
 /** [seed, the true sibling that must still print] (green before and after) */
 const KEEP = /** @type {const} */ ([

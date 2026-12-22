@@ -11,6 +11,9 @@ chair's message: accents, ground, then the pushed tips of MERGE 1 and MERGE 2 as
 - MERGE 2's second half 59cfc91544 (ports, lists-2, links, new-words-8): c164cf8302
 - MERGE 1's 6aede78e53 (long-pages-3, 2, new-words-21, 22, 20, 18, 19): 14fecad042
 - chair-small 381a4a9d95, then 5ad548f70b
+- THE SITE DID NOT START from the accents' merge on (992e773230 to 98681a8fa3): `plainLetters.js` was read while the data chunk was being made.
+  Cured at ec0c5c5b0b (`vite.config.js`: it rides `kernel`). Opened from the build: every page named by the order, no error in the console.
+- MERGE 2's second half ec8de34fd7 (new-words-6, new-words-5)
 
 ## CHOICES
 - `TownPersonPage.jsx`: the names lane's die (one name at a time) in the ground's page; the ground's mark for Undo stands before the name is written.
@@ -35,6 +38,12 @@ chair's message: accents, ground, then the pushed tips of MERGE 1 and MERGE 2 as
 - Custom content's failures: the words of rows 1063 to 1069, the reason to the log alone (1784, 1786), 1787's "not confirmed".
 - `seoCompendium.js`: the titles of new-words-3, the descriptions of new-words-18, 19.
 - `houseDescReadCensus`: 15, both falls.
+
+- `DossierRail.jsx`, `NextActionRail.jsx` (money): the price as MEND 2 reads it (`getAiCostForModel`), in row 455's question.
+- `RegenerationDeltaCard.jsx`: row 461's card, each part A to Z (LISTS 209). `servicesDisplay.js`, `categoryVocabulary.js`: LISTS 3's "and".
+- `SettlementsPanel.jsx`: row 464's line stands in `libraryListStates.jsx` (the panel's size rule).
+- The adding pages: the ground's whole, with new-words-5's lists, needs and rules; names without the catalogue's figures, and "Merchant guilds, for a
+  city" where two sizes print alike (row 399's form); an export the settlement imports stands in red (row 416). `leftPlace` keeps the chair's (u).
 
 ## SEEN
 - `src/domain/seat/readerFace.js` and its twin in SQL read the next word of a longer name by a plain capital (A to Z); a marked capital is not read as one.

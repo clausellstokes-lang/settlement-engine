@@ -31,7 +31,13 @@ describe("the narrative's aside is written on the paper as the kit's quotation",
       publicDossier={false} rawSettlement={null} selectedTab="summary" aiRegenerating={false} />);
     const para = screen.getByText('A town that trades in salt and silence.');
     expect(para.closest('blockquote.lk-quote'), 'the kit\'s quotation').toBeTruthy();
-    expect(screen.getByText('Narrative Layer'), 'its eyebrow stays').toBeTruthy();
+    const label = screen.getByText('Narrated');
+    expect(label, 'its eyebrow stays (RE-AIMED, row 466)').toBeTruthy();
+    // row 479: the page's own face at the size of its text, the label at the size of its labels, and no star
+    expect(para.closest('p').style.fontSize).toBe('var(--oc-type-body)');
+    expect(para.closest('p').style.fontFamily).toMatch(/^['"]?Lora/);
+    expect(label.style.fontSize).toBe('var(--oc-type-uiS)');
+    expect(document.body.textContent).not.toContain('\u2726'); // anchored: the passage and its label are read above
     noPanel(para, 'thesis');
   });
 

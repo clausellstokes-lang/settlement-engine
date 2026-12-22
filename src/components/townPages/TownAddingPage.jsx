@@ -13,10 +13,11 @@ import { importChoices } from '../../domain/townEdit/houseGoods.js';
 import { importFit } from '../../domain/townEdit/importFit.js';
 import { holdsCustomContent } from '../../domain/townEdit/houseWorking.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
+import { institutionDisplayName, institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { institutionDescShown } from '../../domain/display/institutionDescShown.js';
 import { slugify } from '../../kernel/slugify.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
-import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES, reasonSentence, takesInSentence, crisisReasonSentence, goodReasonSentence, goodFactSentence, importReasonSentence, importFactSentence } from '../../copy/townFit.js';
+import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES, reasonSentence, takesInSentence, goodImportedSentence, crisisReasonSentence, goodReasonSentence, goodFactSentence, importReasonSentence, importFactSentence } from '../../copy/townFit.js';
 import { TOWN_PAGE_WORDS as W, exportLine, importLine, refusalLine, mayStopLine, goneAlready } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
@@ -29,12 +30,14 @@ import { institutionGroups, goodGroups, oneRun, saidOnce } from './addingGroups.
 import { Names, Told, RedKey } from './AddingNames.jsx';
 import { useTeller } from './useTeller.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
+import { goodListed, heldGoods } from '../../domain/townEdit/goodsListed.js';
+import { reconcileTradeLists } from '../../domain/region/goodsCatalog.js';
 import { useChosenSteps, tellTogether } from './useChosenSteps.js';
 import { rankAddingRows, servicesOfInstitution, isHeldRow } from './addingSearch.js';
 import { institutionFit } from '../../domain/townEdit/institutionFit.js';
 import { heldEntries, heldTold } from './heldNames.js'; // REMOVING 1
 import WhatChanges, { ToldPart, toldOf } from './WhatChanges.jsx';
-import { aToZ, crisisName, instName, summary } from './changeSummary.js';
+import { aToZ, crisisName, forItsSize, instName, summary } from './changeSummary.js';
 
 /**
  * townPages/TownAddingPage.jsx: AN ADDING PAGE OF EDIT MODE (TOWN PAGES 1; the town chair's seating message of 2026-12-19).
@@ -75,8 +78,15 @@ const set = (fn) => useStore.setState(fn);
  */
 export function oneLinePerFact(reasons, ctx) {
   const sizeSaysPeople = reasons.some((r) => r.code === 'size-above') && typeof ctx.needs === 'number';
+  const said = (/** @type {string} */ code) => reasons.some((r) => r.code === code);
+  const larger = reasons.filter((r) => r.code === 'absorbed-by').flatMap((r) => r.larger || []);
   return reasons.filter((r) => !(sizeSaysPeople && r.code === 'population' && r.needs === ctx.needs
-    && reasons.findIndex((x) => x.code === 'size-above') < reasons.indexOf(r)));
+    && reasons.findIndex((x) => x.code === 'size-above') < reasons.indexOf(r))
+    // AND WHERE ONE LINE ALREADY SAYS WHAT ANOTHER WOULD (row 387)
+    && !(r.code === 'group-seat-held' && larger.includes(r.holder))
+    && !(r.code === 'never-offered' && r.cause === 'route' && said('route-needed'))
+    && !(r.code === 'route-forbidden' && said('sea-needed'))
+    && !(r.code === 'land-withholds' && said('terrain-needed')));
 }
 
 /**
@@ -93,7 +103,7 @@ function factRows(choice) {
     ['Priority', f.priority ? cap(f.priority) : ''],
     // no share and no rank is printed beside these, so each run stands A to Z by the word printed
     ['Backing', f.backing ? aToZ(f.backing.map((b) => cap(b.archetype))).join(', ') : ''],
-    ['Services', f.services ? aToZ(f.services).join(', ') : ''],
+    ['Services', f.services ? aToZ(f.services.map((s) => institutionDisplayName(s))).join(', ') : ''],
     ['Flows into', f.flowsInto ? aToZ(f.flowsInto.map((good) => String(goodNamePrinted(good)))).join(', ') : ''],
   ].filter(([, value]) => value));
 }
@@ -158,28 +168,37 @@ function AddingPage({ kind, saveId, onClose }) {
   // size and the side narrow what is listed (never the settlement's own), and a search looks through every size
   const entries = useMemo(() => {
     if (!base || custom) return [];
-    const held = heldEntries(kind, base);
-    // a name that prints as one the settlement has is not offered beside it: one word stands once in its list
-    const printed = new Set(held.map((e) => `${e.side || ''}:${e.name.toLowerCase()}`));
-    const other = (rows) => rows.filter((e) => !printed.has(`${e.side || ''}:${e.name.toLowerCase()}`));
+    const held = heldEntries(kind, base).map((e) => (kind === 'institution' ? { ...e, name: instName(e.row.name, base) } : e));
+    // a name that prints as one the settlement has is not offered beside it: one word stands once in its list; another size of an
+    // institution it has, which prints alike but for the catalogue's figures, is offered (row 391)
+    const wordOf = (e) => `${e.side || ''}:${(kind === 'institution' ? institutionDisplayNameShownIn(String(e.row.name), base) || e.name : e.name).toLowerCase()}`;
+    const printed = new Set(held.map(wordOf));
+    const other = (rows) => rows.filter((e) => !printed.has(wordOf(e)));
     if (kind === 'institution') {
       const absorbed = (fit) => !fit.fits && fit.reasons.some((r) => r.code === 'absorbed-by');
       const change = (name, fit) => ({ kind: 'add-institution', name, ...(absorbed(fit) ? { keepApart: true } : null) });
       // the catalogue's names first, so that a group keeps the catalogue's word for its address
-      return [...other(institutionChoices(base).groups.flatMap((g) => g.rows.map((c) => ({ key: c.name, name: instName(c.name, base), fits: c.fit.fits, category: g.category, sizes: c.sizes?.sizes || [], row: c, change: change(c.name, c.fit),
+      const all = [...other(institutionChoices(base).groups.flatMap((g) => g.rows.map((c) => ({ key: c.name, name: instName(c.name, base), fits: c.fit.fits, category: g.category, sizes: c.sizes?.sizes || [], row: c, change: change(c.name, c.fit),
         // kept apart from its larger form only while that form stands: read again as the choice is laid, for it may just have been taken out
         ...(absorbed(c.fit) ? { anew: (now) => change(c.name, now ? institutionFit(now, c.name) : c.fit) } : null) })))), ...held];
+      const times = new Map();
+      for (const e of all) times.set(e.name, (times.get(e.name) || 0) + 1);
+      return all.map((e) => (times.get(e.name) > 1 ? { ...e, name: forItsSize(e.name, e.row.name) } : e));
     }
     if (kind === 'crisis') return [...held, ...crisisChoices(base).rows.map((c) => ({ key: c.type, name: crisisName(c.type), fits: c.fit.fits, row: c, change: { kind: 'add-crisis', type: c.type } }))];
-    const good = (of, r) => ({ key: `${of}:${r.label}`, name: String(goodNamePrinted(r.label)), fits: r.fit.fits, side: of, label: r.label, row: r, change: { kind: `add-${of}`, label: r.label } });
-    return [...held, ...other([...goodChoices(base).groups.flatMap((g) => g.rows).map((r) => good('export', r)),
-      ...importChoices().map((label) => ({ label, fit: importFit(base, label) })).filter((r) => !r.fit.reasons.some((x) => x.code === 'already-held')).map((r) => good('import', r))])];
+    // THE LISTS (rows 408, 414 and 422): what can be carried, each good once
+    const has = heldGoods(base);
+    // AN EXPORT OF WHAT THE SETTLEMENT IMPORTS never enters the exports (row 416): the column says so of its name, which stands in red
+    const barred = (of, r) => of === 'export' && !reconcileTradeLists([r.label], has.imports).length;
+    const good = (of, r) => ({ key: `${of}:${r.label}`, name: String(goodNamePrinted(r.label)), fits: r.fit.fits && !barred(of, r), barred: barred(of, r), side: of, label: r.label, row: r, change: { kind: `add-${of}`, label: r.label } });
+    return [...held, ...other([...goodChoices(base).groups.flatMap((g) => g.rows).filter((r) => goodListed(r.label, 'export', has.exports)).map((r) => good('export', r)),
+      ...importChoices().filter((label) => goodListed(label, 'import', has.imports)).map((label) => ({ label, fit: importFit(base, label) })).filter((r) => !r.fit.reasons.some((x) => x.code === 'already-held')).map((r) => good('import', r))])];
   }, [base, custom, kind]);
   const entryOf = useMemo(() => new Map(entries.map((e) => [e.key, e])), [entries]);
   const heading = HEADINGS[/** @type {keyof typeof HEADINGS} */ (kind)] || HEADINGS.institution;
   // THE SEARCH FIELD (TOWN SECOND 2, STEP 2, R5): what is listed, the best match first, black and red alike; never what may be added
   const listable = useMemo(() => (kind === 'trade' ? entries.filter((e) => e.side === side) : entries), [entries, kind, side]);
-  const found = useMemo(() => (kind === 'institution' ? rankAddingRows(listable, query, (e) => [e.name, e.row.name], (e) => servicesOfInstitution(e.row.name), (e) => isHeldRow(e.row.name))
+  const found = useMemo(() => (kind === 'institution' ? rankAddingRows(listable, query, (e) => [e.name, institutionDisplayName(e.row.name), e.row.name], (e) => servicesOfInstitution(e.row.name), (e) => isHeldRow(e.row.name))
     : kind === 'trade' ? rankAddingRows(listable, query, (e) => [e.name, e.label]) : null), [kind, listable, query]);
   /** THE GROUPS AS DRAWN (addingGroups.js): a search's one run has no word over it, nor have the crises. */
   const groups = useMemo(() => (found ? [{ id: '', word: '', entries: found }]
@@ -194,7 +213,7 @@ function AddingPage({ kind, saveId, onClose }) {
         <input id={`tp-find-${kind}`} aria-labelledby={`tp-find-${kind}-label`} className="lk-search tp-find__input" type="text" role="searchbox" autoComplete="off" spellCheck={false} value={query}
           placeholder={kind === 'trade' ? W.searchTrade : W.searchInstitutions} onChange={(e) => setQuery(e.target.value)} />
       </label>
-      {nothing && <p className="tp-line" role="status" data-town-found="none">{W.nothingFound}</p>}
+      {nothing && <p className="tp-line" role="status" data-town-found="none">{kind === 'trade' ? W.noTradeGoodFound : W.noInstitutionFound}</p>}
     </div>
   ) : null;
 
@@ -209,7 +228,8 @@ function AddingPage({ kind, saveId, onClose }) {
   // together is told when every press is worked.
   const { chosen, refused, working, press, undo } = useChosenSteps(get, set, (laid) => {
     setShown(laid.length ? toldOf(tellTogether(laid), (line) => laid.some((c) => line.op === (String(c.change.kind).startsWith('remove') ? 'remove' : 'add') && isChoice(line.thing, c.change)),
-      base, selectTownEdit(get())?.town?.settlement, summary) : null);
+      base, selectTownEdit(get())?.town?.settlement,
+      (told, before, after) => summary(told, before, after, { withRole: true, beside: laid.filter((c) => String(c.change.kind).endsWith('-institution')).map((c) => String(c.change.name)) })) : null);
   });
   const count = chosen.length;
   // BLACK IS WHAT THE SETTLEMENT WILL HAVE: its own names but those pressed out, and those pressed in
@@ -264,10 +284,10 @@ function AddingPage({ kind, saveId, onClose }) {
     if (kind === 'crisis') return { name, desc: r.note, needs: saidOnce(r.fit.reasons.map((x) => crisisReasonSentence(x, { ...townFacts, crisis: r.type }))), notes: r.hook ? [`${W.atTable} ${r.hook}`] : [], facts: [] };
     if (kind === 'trade') {
       const [reason, fact] = entry.side === 'import' ? [importReasonSentence, importFactSentence] : [goodReasonSentence, goodFactSentence];
-      return { name, needs: saidOnce(r.fit.reasons.map((x) => reason(x, townFacts))), notes: saidOnce((r.fit.facts || []).map((f) => fact(f, townFacts))), facts: [] };
+      return { name, needs: saidOnce([...r.fit.reasons.map((x) => reason(x, townFacts)), entry.barred ? goodImportedSentence(town, name) : null]), notes: saidOnce((r.fit.facts || []).map((f) => fact(f, townFacts))), facts: [] };
     }
     return { name, desc: descOf(r), needs: saidOnce(oneLinePerFact(r.fit.reasons, fitContext(r)).map((x) => reasonSentence(x, fitContext(r)))),
-      notes: saidOnce([r.required ? W.coreTitle : null, takesInSentence(r.absorbs.takesIn.filter((n) => !n.protected).map((n) => n.name), base)]), facts: factRows(r) };
+      notes: saidOnce([r.required ? W.coreTitle : null, takesInSentence(r.absorbs.takesIn.filter((n) => !n.protected).map((n) => n.name), base, r.name)]), facts: factRows(r) };
   };
 
   const blocked = openFault || (custom ? 'custom_content_held' : null);

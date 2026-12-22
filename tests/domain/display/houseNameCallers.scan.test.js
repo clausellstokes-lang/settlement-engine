@@ -154,10 +154,10 @@ describe('unit 2: the seam read through the door (`institutionDisplayNameShown.j
   // RE-AIMED 2026-12-14 by NAMES ROWS B 1 (COMMON point 16 (a), N-96): the Germanic-inspired "Druid Circle" row is built (N-39 point 3 (e)), so a town of it prints "Grove Circle": the pin moved by exactly its ruled cell.
   test('the one row the table holds: "Druid Circle" prints "Grove Circle" in a town of the five, a blend and a culture of the six whose row is built, as stored with no culture', () => {
     for (const read of [institutionHouseLabelShownIn, institutionDisplayNameShownIn]) {
-      expect(read('Druid Circle', RECORDS.south_asian)).toBe('Grove Circle');
-      expect(read({ name: 'Druid Circle' }, RECORDS.blend)).toBe('Grove Circle');
-      expect(read('Druid Circle', RECORDS.germanic)).toBe('Grove Circle');
-      expect(read('Druid Circle', RECORDS.none)).toBe('Druid Circle');
+      expect(read('Druid Circle', RECORDS.south_asian)).toBe('Grove circle');
+      expect(read({ name: 'Druid Circle' }, RECORDS.blend)).toBe('Grove circle');
+      expect(read('Druid Circle', RECORDS.germanic)).toBe('Grove circle');
+      expect(read('Druid Circle', RECORDS.none)).toBe('Druid circle');
     }
   });
 
@@ -174,9 +174,9 @@ describe('unit 2: the seam read through the door (`institutionDisplayNameShown.j
   });
 
   test('a site that printed the stored name raw (NAMES BUILD 2): the door\'s cell where held, else the stored name exactly, brackets and all', () => {
-    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.south_asian)).toBe('Grove Circle');
-    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.blend)).toBe('Grove Circle');
-    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.germanic)).toBe('Grove Circle'); // RE-AIMED 2026-12-14 by NAMES ROWS B 1 (COMMON point 16 (a), N-96): the Germanic-inspired "Druid Circle" row is built (N-39 point 3 (e)), so a town of it prints "Grove Circle": the pin moved by exactly its ruled cell.
+    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.south_asian)).toBe('Grove circle');
+    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.blend)).toBe('Grove circle');
+    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.germanic)).toBe('Grove circle'); // RE-AIMED 2026-12-14 by NAMES ROWS B 1 (COMMON point 16 (a), N-96): the Germanic-inspired "Druid Circle" row is built (N-39 point 3 (e)), so a town of it prints "Grove Circle": the pin moved by exactly its ruled cell.
     expect(institutionStoredNameShownIn('Druid Circle', RECORDS.none)).toBe('Druid Circle');
     for (const name of ['Merchant guilds (15-40)', 'Gates (if walled)', 'Smuggling Network', 'Stormwatch Keep']) {
       for (const record of Object.values(RECORDS)) expect(institutionStoredNameShownIn(name, record)).toBe(name);

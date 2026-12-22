@@ -81,7 +81,7 @@ const SYSTEMS_HEALTH_ROWS = Object.freeze([
 /** A score row: the band word, and the bar's fill as the rating's level (the old ScoreRow's clamp, unchanged). */
 function scoreRowOf(label, score) {
   const n = Math.min(100, Math.max(0, score || 0));
-  return { label, word: statusCase(scoreBand(n)), level: n };
+  return { label, word: scoreWordPrinted(scoreBand(n)), level: n };
 }
 
 /**
@@ -133,8 +133,8 @@ function OverviewMentions({ text, structural = false }) {
   const { index, scope } = useDossierEntities();
   if (typeof text !== 'string' || !text) return text ?? null;
   const segments = linkMentions(text, index, scope, { selfId: null, structural });
-  if (segments.length === 1 && segments[0].type === 'text') return text;
-  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+  if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
 }
 
 /**
@@ -259,8 +259,8 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
     <span className="lk-overview-caps">{TIER_LABELS[r.tier] || r.tier}</span>,
     <span data-testid="overview-identity-fact">population {formatCount(r.population)}</span>,
     r.config?.tradeRouteAccess ? <span data-testid="overview-identity-fact" className="lk-overview-caps">{r.config.tradeRouteAccess.replace(/_/g,' ')}</span> : null,
-    hist.age ? <span data-testid="overview-identity-fact">{hist.age} years old</span> : null,
-    terrainInHead && ra.terrain ? <span>{ra.terrain}</span> : null,
+    hist.age ? <span data-testid="overview-identity-fact">{hist.age} {Number(hist.age) === 1 ? 'year' : 'years'} old</span> : null,
+    terrainInHead && ra.terrain ? <span>{terrainPrinted(ra.terrain)}</span> : null,
   ].filter(Boolean).map((p, i) => <React.Fragment key={i}>{p}</React.Fragment>);
   const headLines = (
     <>
@@ -272,14 +272,14 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
           dot ends the line before a fold and never begins one (FIXES 6, (T7)): the dot is held to the word before it. */}
       {scopeLine&&<p data-testid="overview-identity-line" className="lk-head__line">{scopeLine}</p>}
       {governs&&<p data-testid="overview-identity-governs" className="lk-head__line">
-        <span className="lk-head__label">{labelWords('Governed by')}</span>{governs.split(' · ').map((w, i) => <React.Fragment key={i}>{i > 0 && <><span className="lk-overview-dot">{' ·'}</span>{' '}</>}<OverviewMentions text={w} /></React.Fragment>)}
+        <span className="lk-head__label">{labelWords('Governed by')}</span>{' '}{governs.split(' · ').map((w, i) => <React.Fragment key={i}>{i > 0 && <><span className="lk-overview-dot">{' ·'}</span>{' '}</>}<OverviewMentions text={w} /></React.Fragment>)}
       </p>}
       {/* THE SPATIAL LAYOUT IS CUT FROM THIS PAGE (the owner, 2026-11-01, X-37); `spatialLayout` stays in the record. */}
       {/* the town's character in the kit's curly marks (FIXES 6, (T7) (b)), as the History tab's quotation prints them */}
       {hist.historicalCharacter&&(stands(CHARACTER, ['historicalCharacter'])
-        ? <p className="lk-head__line lk-i ek-part">{'\u201C'}<FieldWords part={CHARACTER} field={['historicalCharacter']}>{hist.historicalCharacter}</FieldWords>{'\u201D'}<PartMarks {...CHARACTER_MARKS} /></p>
+        ? <p className="lk-head__line lk-i ek-part">{'\u201C'}<FieldWords part={CHARACTER} field={['historicalCharacter']}>{withStop(hist.historicalCharacter)}</FieldWords>{'\u201D'}<PartMarks {...CHARACTER_MARKS} /></p>
         : <TakenOut heading="Character" {...CHARACTER_MARKS} />)}
-      {!terrainInHead&&ra.terrain&&<CommaLine items={[ra.terrain]} />}
+      {!terrainInHead&&ra.terrain&&<CommaLine items={[terrainPrinted(ra.terrain)]} />}
     </>
   );
   // The Table View trigger, moved here from the removed DM Summary tab (X-5). Router-gated on the flag.
@@ -289,7 +289,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   const healthRows = [...orderByName([
     statusRowOf({ label: 'Prosperity', value: eco.prosperity, accent: PROSPERITY_COLORS[eco.prosperity], note: prosperityInCrisis }),
     statusRowOf({ label: 'Safety', value: safetyShown.band, accent: safetySeverityOf(sp.safetyLabel).color, note: safetyShown.qualifier, noteTestId: 'overview-safety-beside-law' }),
-    statusRowOf({ label: 'Viability', value: via.viable===false?'Not Viable':via.viable===true?'Viable':EMPTY_VALUE, accent: via.viable===false?swatch['#8B1A1A']:via.viable===true?swatch['#1A5A28']:undefined }),
+    statusRowOf({ label: 'Outlook', value: via.viable===false?'Not Viable':via.viable===true?'Viable':EMPTY_VALUE, accent: via.viable===false?swatch['#8B1A1A']:via.viable===true?swatch['#1A5A28']:undefined }),
     statusRowOf({ label: printedGroupingOf('Defense'), value: dp.readiness?.label, accent: dp.readiness?.color }),
     // RELIANCE ON MAGIC, THE ONE READING (lane MAGIC, chair ruling 2, 2026-11-03): the view model's one reading, in the
     // word the Magic tab and Foundations print; the shared magic gate removes it where magic does not work. PAGE-1 MAGIC
@@ -303,7 +303,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
     ...magicRowsGated(r, SYSTEMS_HEALTH_ROWS).map(({ label, key }) => scoreRowOf(label, scores[key])),
     // Owner order (2026-07-22): Food Security replaces the Enforcement Ratio. THE FOOD WORD HAS ONE HOME (SURFACES-2
     // item 1): the band the Tonight sheet, Daily Life and the PDF print; the bar keeps the resilience score's magnitude.
-    ...(foodWord ? [{ label: 'Food security', word: statusCase(foodWord.label), level: Math.min(100,Math.max(0,eco.foodSecurity.resilienceScore||0)) }] : []),
+    ...(foodWord ? [{ label: 'Food security', word: statusCase(foodWordPrinted(foodWord.label)), level: Math.min(100,Math.max(0,eco.foodSecurity.resilienceScore||0)) }] : []),
   ], (row) => row.label)];
 
   // EDIT TABS 1, unit (4): a tension's head (its eye and quill by its veil address, History's kind; its sentence through the kit,
@@ -313,7 +313,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
     const address = cardPartAddress('tension', t);
     const desc = address && typeof t?.description === 'string' ? ['description'] : null;
     const marks = address ? <PartMarks address={address} label={tensionOf(t, r).label} eye quill={!!desc} /> : null;
-    return <>{editing&&marks}<span className="lk-overview-plain">{desc ? (stands(address, desc) && <FieldWords part={address} field={desc}><OverviewMentions text={tensionDescriptionShown(r,t)} /></FieldWords>) : <OverviewMentions text={typeof t==='object'?tensionDescriptionShown(r,t):t} />}</span>{!editing&&marks}</>;
+    return <>{editing&&marks}<span className="lk-overview-plain">{desc ? (stands(address, desc) && <FieldWords part={address} field={desc}><OverviewMentions text={tensionDescriptionShown(r,t)} /></FieldWords>) : <OverviewMentions text={withStop(typeof t==='object'?tensionDescriptionShown(r,t):t)} />}</span>{!editing&&marks}</>;
   };
   const conflictHead = (c) => {
     const address = cardPartAddress('conflict', c);
@@ -334,7 +334,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
             after the raised initial (SW-9). ── */}
       {r.arrivalScene&&(
         <section className="lk-block" data-testid="overview-place">
-          <SectionHead id="overview-place">{<>{headIn('The settlement', DEVICE_CHOICES.headCase)}<PartMarks address={ARRIVAL} label="The settlement" spoken="the settlement" eyeAddress="block:overview.arrival" eyeSpoken="the arrival scene" quill={typeof r.arrivalScene === 'string'} /></>}</SectionHead>
+          <SectionHead id="overview-place">{<>{headIn('Arrival scene', DEVICE_CHOICES.headCase)}<PartMarks address={ARRIVAL} label="Arrival scene" spoken="the arrival scene" eyeAddress="block:overview.arrival" eyeSpoken="the arrival scene" quill={typeof r.arrivalScene === 'string'} /></>}</SectionHead>
           {stands(ARRIVAL, ['arrivalScene'])&&<div className="lk-prose">
             <p className={/^[A-Za-z]\s/.test(r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid="overview-place-arrival"><FieldWords part={ARRIVAL} field={['arrivalScene']}>{churchLineShown(r.arrivalScene, r)}</FieldWords></p>
           </div>}
@@ -349,7 +349,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
           <DeviceRule variant="rubric" />
           <p className="lk-overview-crisis-line" data-testid="overview-crisis-pointer">
             <ClerksWord>Active crisis</ClerksWord>
-            <span className="lk-overview-crisis-name"><OverviewMentions text={stresses.map(v=>v.label||v.type).filter(Boolean).join(' and ')} structural /></span>
+            <span className="lk-overview-crisis-name"><OverviewMentions text={stresses.map(v=>crisisNamePrinted(v.label||v.type)).filter(Boolean).join(' and ')} structural /></span>
             {crisisDoor&&<Verb onAction={()=>onNavigateTab('crisis')}>{CRISIS_POINTER}</Verb>}
           </p>
           {!crisisDoor&&stresses.map((v,i)=>{ const hook=crisisHookFor(r,v); return (
@@ -388,7 +388,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
           ))}
           {/* worst first by the word this page prints, then A to Z by the first party */}
           {conflictsWorstFirst(r.conflicts||[], (c)=>(c.intensity==='high'?0:1)).map((c,i)=>(
-            <Entry key={`c${i}`} name={conflictHead(c)} word={c.intensity==='high'?'High':'Moderate'}>
+            <Entry key={`c${i}`} name={conflictHead(c)} word={c.intensity==='high'?'High tension':'Moderate tension'}>
               {c.issue&&stands(cardPartAddress('conflict', c), ['issue'])?<p><FieldWords part={cardPartAddress('conflict', c)} field={['issue']}>{c.issue}</FieldWords></p>:null}
             </Entry>
           ))}
@@ -419,7 +419,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
         <section className="lk-block">
           <SectionHead id="overview-connection"><>{headIn('Notable connection', DEVICE_CHOICES.headCase)}{saidTieAt && <PartMarks address={saidTieAt} label={`${saidTie.npc1Name} and ${saidTie.npc2Name}`} eye quill />}</></SectionHead>
           <p className="lk-overview-prose lk-i"><OverviewMentions text={phrasing} /></p>
-          {onNavigateTab&&<p className="lk-overview-verbs"><Verb onAction={()=>onNavigateTab('relationships')}>Full relationship web →</Verb></p>}
+          {onNavigateTab&&<p className="lk-overview-verbs"><Verb onAction={()=>onNavigateTab('relationships')}>Go to Relationships</Verb></p>}
         </section>
       )}
 
@@ -430,12 +430,12 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
             first. DS-GEN-7's lines are CUT (T1-10, R2). ── */}
       {(r.coherenceNotes?.length||0)>0&&(
         <section className="lk-block">
-          <SectionHead id="overview-coherence">Coherence Notes</SectionHead>
+          <SectionHead id="overview-coherence">What the facts leave out</SectionHead>
           {r.coherenceNotes?.filter(n=>n.severity==='contradiction').map((note,i)=>(
-            <Entry key={`x${i}`} name={null} todayStripe={swatch['#8B3A1A']}>{note.note||Ti(note)}</Entry>
+            <Entry key={`x${i}`} name={null} todayStripe={swatch['#8B3A1A']}>{coherenceNotePrinted(note.note||Ti(note))}</Entry>
           ))}
           {r.coherenceNotes?.filter(n=>n.severity!=='contradiction').map((note,i)=>(
-            <Entry key={`n${i}`} name={null} todayStripe={swatch['#1A3A8B']}>{note.note||Ti(note)}</Entry>
+            <Entry key={`n${i}`} name={null} todayStripe={swatch['#1A3A8B']}>{coherenceNotePrinted(note.note||Ti(note))}</Entry>
           ))}
         </section>
       )}
@@ -469,5 +469,6 @@ import { tensionDescriptionShown } from '../../../domain/display/tensionDescript
 import { TIER_LABELS } from '../design'; // N-134 point 2 (f): the size's one word ("Thorpe"), as the Summary prints it; at the end of the file, so no cited line moves
 import PartMarks, { FieldWords, TakenOut, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useOwnEdit } from '../../editKit/ownEdit.js'; import { saysAgain } from '../../../domain/editKit/ownWords.js'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; import { OVERVIEW_ARRIVAL as ARRIVAL, OVERVIEW_ORIGIN as ORIGIN, OVERVIEW_PRESSURE as PRESSURE, HISTORY_CHARACTER as CHARACTER, CHARACTER_MARKS } from '../../../domain/editKit/kinds/overview.js'; import { headIn } from '../../../design/organic/deviceChoices.js'; import { tensionOf } from './historyView.js'; // EDIT TABS 1, unit (4): the kit on the Overview; at the end of the file, so no cited line moves
 import { NameOnlyCard, isNameOnlyCard } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
-import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves
+import { coherenceNotePrinted } from '../../../domain/display/coherenceNotePrinted.js'; import { terrainPrinted } from '../../../domain/display/terrainPrinted.js'; import { crisisNamePrinted } from '../../../domain/display/crisisNamePrinted.js'; import { withStop, foodWordPrinted, scoreWordPrinted } from '../../../domain/display/townText.js'; import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves
+import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { orderByName } from '../../../design/organic/lookOrder.js'; import { conflictsWorstFirst } from './relationshipsView.js'; // LISTS 2, Part 4; at the end of the file, so no cited line moves

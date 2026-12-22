@@ -63,8 +63,8 @@ function PeopleMentions({ text, selfId = null, structural = false }) {
   const { index, scope } = useDossierEntities();
   if (typeof text !== 'string' || !text) return text ?? null;
   const segments = linkMentions(text, index, scope, { selfId, structural });
-  if (segments.length === 1 && segments[0].type === 'text') return text;
-  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+  if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
 }
 
 /** ProseParagraph.jsx :: ProseParagraph, mirrored with the look's link form: a narrative token first, then the mentions. */
@@ -79,7 +79,8 @@ function PeopleProse({ text, selfId = null }) {
  * that its value follows ends in one colon, printed by the kit's labelWords and never typed into the label's words; a label
  * with nothing after it on its line (an ousted person's "Exposed" with no allegiance) takes none (E-124 point 4 (c)).
  */
-function Line({ label, children, ...rest }) {
+function Line({ label: named, children: said, ...rest }) {
+  const label = townPrinted(named); const children = curlyNode(said); // rows 471 and 472: as they are printed
   const followed = children != null && children !== false && children !== '';
   return <p className="lk-entry__line" {...rest}><span className="lk-entry__label">{followed ? labelWords(label) : label}</span> {children}</p>;
 }
@@ -282,3 +283,5 @@ import { NameOnlyCards, openCardsOf } from '../../dossier/NameOnlyCard.jsx'; // 
 import AddMark, { useTownPagesOpen } from '../../townPages/AddMark.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 4: the plus and the adding pages' door; at the end of the file, so no cited line moves
 import DieMark from '../../townPages/DieMark.jsx'; // TOWN SECOND 3, STEP 4 (ii): the die in the head row; at the end of the file, so no cited line moves
 import { orderByName } from '../../../design/organic/lookOrder.js'; import { nameOnlyCardsOf, nameOnlyOf } from '../../../domain/display/nameOnlyCard.js'; // LISTS 2, Part 6; at the end of the file, so no cited line moves
+import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
+import { curlyNode } from '../../organic/curlyNode.js';

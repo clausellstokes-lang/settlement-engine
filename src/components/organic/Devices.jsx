@@ -1,4 +1,5 @@
 import '../../styles/a11yLazy.css';
+import { curlyNode } from './curlyNode.js';
 import { Children, useLayoutEffect, useRef } from 'react';
 import { DossierSelf, useDossierEntities } from '../dossier/DossierEntityContext.jsx';
 import Rule from './Rule.jsx';
@@ -45,7 +46,7 @@ const named = (/** @type {any} */ node, structural = false) => {
 export function SheetHead({ name, particulars: given = [], parts = null, order = DEVICE_CHOICES.headOrder, lines = null,
   controls = null }) {
   const particulars = parts ? orderParticulars(parts, order) : given;
-  return (
+  return curlyNode(
     <header className="lk-head">
       <h1 className="lk-head__name">{name}</h1>
       {particulars.length > 0 && (
@@ -65,7 +66,7 @@ export function SheetHead({ name, particulars: given = [], parts = null, order =
  * (deviceChoices :: headIn).
  */
 export function SectionHead({ children, as: Tag = 'h2', id, headCase = DEVICE_CHOICES.headCase }) {
-  return (
+  return curlyNode(
     <div className="lk-sechead">
       <Tag className="lk-sechead__text" id={id}>{typeof children === 'string' ? headIn(children, headCase) : children}</Tag>
     </div>
@@ -100,7 +101,7 @@ const AS_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, just
 
 /** 2 · THE GROUP LABEL. Small capitals between two hairlines; a count, when the page prints one, after it. */
 export function GroupLabel({ children, count = null }) {
-  return (
+  return curlyNode(
     <h3 className="lk-group">
       <span className="lk-group__text">{children}</span>
       {count != null && <span className="lk-group__count">{count}</span>}
@@ -125,7 +126,7 @@ export function Entry({ id, name, href, particulars: givenParts = null, word = n
   const margin = placed ? placed.margin : givenMargin;
   const stripe = placed ? placed.stripe : givenStripe;
   const style = stripe ? { '--lk-stripe': stripe } : undefined;
-  return (
+  return curlyNode(
     <DossierSelf anchor={id}>
     <section id={id} data-testid={testId} className={cx('lk-entry', margin != null && 'lk-entry--keyed', stripe && 'lk-entry--striped',
       crisis && 'lk-entry--crisis', className)} style={style}>
@@ -167,12 +168,12 @@ export function labelWords(label) {
 
 /** 9 · THE CLERK'S WORD. A status said once, as a rubric word beside the name. */
 export function ClerksWord({ children }) {
-  return <span className="lk-word">{children}</span>;
+  return curlyNode(<span className="lk-word">{children}</span>);
 }
 
 /** 4 · THE FIELD LIST. Label at the left in rubric small capitals, value at the right, a hairline between rows. */
 export function FieldList({ rows }) {
-  return (
+  return curlyNode(
     <dl className="lk-fields">
       {rows.map((r, i) => (
         <div className="lk-fields__row" key={i}>
@@ -194,7 +195,7 @@ export function Account({ unit = null, rows, total = null, totalForm = DEVICE_CH
   caption }) {
   const totalLabel = given !== undefined ? given : totalForm === 'word' ? TOTAL_WORD : null;
   const shownTotal = totalForm === 'none' ? null : total; // the owner's 'none': no total, whatever the account is handed
-  return (
+  return curlyNode(
     <div className="lk-account">
       <table className="lk-account__table">
         {caption && <caption className="lk-visually-hidden">{caption}</caption>}
@@ -248,7 +249,7 @@ export function Schedule({ columns, rows, caption }) {
             <tr key={i}>
               {columns.map((c, j) => {
                 const Cell = j === 0 ? 'th' : 'td';
-                return (
+                return curlyNode(
                   <Cell key={c.key} scope={j === 0 ? 'row' : undefined} data-label={c.label}
                     className={cx(j === 0 ? 'lk-schedule__lead' : 'lk-schedule__td', c.num && 'lk-num')}>
                     {named(r[c.key], true)}
@@ -265,7 +266,7 @@ export function Schedule({ columns, rows, caption }) {
 
 /** 7 · THE ROLL. Short names in three, two or one columns by width, each able to carry a mark. */
 export function Roll({ items, label = null }) {
-  return (
+  return curlyNode(
     <div className="lk-roll">
       {label && <p className="lk-roll__label">{label}</p>}
       <ul className="lk-roll__list">
@@ -279,7 +280,7 @@ export function Roll({ items, label = null }) {
 
 /** 7 · THE COMMA LINE. Plain words on one line, parted by commas (the words' own punctuation is not added to them). */
 export function CommaLine({ items, label = null }) {
-  return (
+  return curlyNode(
     <p className="lk-comma">
       {label && <span className="lk-comma__label">{label}</span>}
       {items.map((it, i) => <span key={i} className="lk-comma__item">{named(it, true)}</span>)}
@@ -447,7 +448,7 @@ export function Rating({ word, level = null, measure = DEVICE_CHOICES.measure })
  * where there is one; a hairline between rows; on a phone each row stacks.
  */
 export function SituationRegister({ rows, measure = DEVICE_CHOICES.measure }) {
-  return (
+  return curlyNode(
     <table className="lk-situation">
       <tbody>
         {rows.map((r) => (
@@ -464,7 +465,7 @@ export function SituationRegister({ rows, measure = DEVICE_CHOICES.measure }) {
 
 /** THE QUOTATION: indented italic lines, no rule at its left. */
 export function Quotation({ lines }) {
-  return <blockquote className="lk-quote">{lines.map((t, k) => <p key={k}>{named(t)}</p>)}</blockquote>;
+  return curlyNode(<blockquote className="lk-quote">{lines.map((t, k) => <p key={k}>{named(t)}</p>)}</blockquote>);
 }
 
 /**
@@ -529,7 +530,7 @@ export function Timeline({ from, to, points, legend = [] }) {
   const desk = rowsOf(points, LINE.desk, from, to);
   const room = { '--lk-up-phone': Math.max(1, ...phone.map((r) => -r)) - 1, '--lk-down-phone': Math.max(1, ...phone) - 1,
     '--lk-up-desk': Math.max(1, ...desk.map((r) => -r)) - 1, '--lk-down-desk': Math.max(1, ...desk) - 1 };
-  return (
+  return curlyNode(
     <figure className="lk-timeline" style={room}>
       <div className="lk-timeline__track">
         <span className="lk-timeline__end lk-timeline__end--from">{from}</span>
@@ -560,7 +561,7 @@ export function Fold({ summary, children, open = false }) {
  * sheet that places the summary or the body still matches.
  */
 export function Unfolded({ summary, children }) {
-  return (
+  return curlyNode(
     <div className="lk-fold lk-fold--open">
       {typeof summary === 'string'
         ? <p className="lk-fold__summary lk-entry__label">{summary}</p>
@@ -579,7 +580,7 @@ export function Unfolded({ summary, children }) {
  * bookmark's section links go to it). An `open` handed by a tab is no longer read: every section stands open.
  */
 export function SectionFold({ head, id, headCase = DEVICE_CHOICES.headCase, children }) {
-  return (
+  return curlyNode(
     <div className="lk-secfold">
       <div className="lk-sechead lk-secfold__summary">
         <h2 className="lk-sechead__text" id={id}>{typeof head === 'string' ? headIn(head, headCase) : head}</h2>

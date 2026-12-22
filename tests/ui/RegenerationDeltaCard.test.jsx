@@ -5,10 +5,8 @@
  *
  * Verifies the card:
  *   - Returns null when the delta is missing / empty
- *   - Renders every populated section with the right item counts
+ *   - Says what is new, gone and changed, each by name (row 461)
  *   - Dismiss fires; nothing folds
- *   - Broken dependencies surface as a warning row
- *   - The summary lines appear when provided
  */
 
 import { describe, test, expect, afterEach, vi } from 'vitest';
@@ -46,182 +44,89 @@ describe('RegenerationDeltaCard — render gates', () => {
   });
 });
 
-describe('RegenerationDeltaCard — header + summary counts', () => {
-  test('renders the header when at least one section has content', () => {
-    const delta = makeDelta({
-      directEffects: [{ label: 'food_security', before: 'adequate', after: 'strained' }],
-    });
-    render(<RegenerationDeltaCard delta={delta} />);
-    expect(screen.getByText(/What changed in the rerun/i)).toBeTruthy();
-    expect(screen.getByText(/1 direct/i)).toBeTruthy();
+// RE-AIMED (row 461): the card says what is new, what is gone and what changed, each by name; what stayed the same is not
+// listed, nothing is counted twice, and no inside key, band or closing count is printed.
+describe('RegenerationDeltaCard: what is new, what is gone, what changed', () => {
+  const linesUnder = (container, title) => {
+    const h = [...container.querySelectorAll('h4')].find((el) => el.textContent.startsWith(`${title} (`));
+    return h ? [...h.parentElement.querySelectorAll('li')].map((li) => li.textContent) : null;
+  };
+
+  test('the header is "What changed", with no count beside it', () => {
+    render(<RegenerationDeltaCard delta={makeDelta({ newEntities: [{ type: 'npc', id: 'npc.a', label: 'Aldis Vale' }] })} />);
+    expect(screen.getByText('What changed')).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'What changed' }).querySelector('header').textContent).toBe('What changed');
   });
 
-  test('summary counts include every populated section', () => {
-    const delta = makeDelta({
-      directEffects: [{ label: 'x', before: 'a', after: 'b' }],
-      rippleEffects: [{ variable: 'y', beforeBand: 'a', afterBand: 'b' }],
-      capacityShifts: [{ capacity: 'z', beforeBand: 'a', afterBand: 'b' }],
-      newEntities: [{ type: 'hook', label: 'Bread Riot' }],
-    });
-    const { container } = render(<RegenerationDeltaCard delta={delta} />);
-    expect(container.textContent).toMatch(/1 direct/);
-    expect(container.textContent).toMatch(/1 ripple/);
-    expect(container.textContent).toMatch(/1 capacity/);
-    expect(container.textContent).toMatch(/\+1/);
-  });
-});
-
-describe('RegenerationDeltaCard — sections', () => {
-  test('Direct effects section renders the label + band change', () => {
-    const delta = makeDelta({
-      directEffects: [{ label: 'food_security', before: 'adequate', after: 'strained' }],
-    });
-    render(<RegenerationDeltaCard delta={delta} />);
-    expect(screen.getByText('food_security')).toBeTruthy();
-    expect(screen.getByText('adequate → strained')).toBeTruthy();
+  test('each part has its count and its things by name, A to Z', () => {
+    const { container } = render(<RegenerationDeltaCard delta={makeDelta({
+      newEntities: [{ type: 'npc', id: 'n2', label: 'Wat Tyle' }, { type: 'npc', id: 'n1', label: 'Aldis Vale' }, { type: 'hook', id: 'h1', label: 'The well has gone sour' }],
+      removedEntities: [{ type: 'institution', id: 'i1', label: 'Fish market' }],
+      rippleEffects: [{ variable: 'labor_capacity', bandBefore: 'adequate', bandAfter: 'strained' }, { variable: 'food_security', bandBefore: 'adequate', bandAfter: 'critical' }],
+    })} />);
+    expect([...container.querySelectorAll('h4')].map((h) => h.textContent)).toEqual(['New (3)', 'Gone (1)', 'Changed (2)']);
+    expect(linesUnder(container, 'New')).toEqual(['Aldis Vale', 'Wat Tyle', 'The well has gone sour.']);
+    expect(linesUnder(container, 'Gone')).toEqual(['Fish market']);
+    expect(linesUnder(container, 'Changed')).toEqual(['Food security', 'Labour capacity']);
   });
 
-  test('Ripple effects section uses beforeBand/afterBand', () => {
-    const delta = makeDelta({
-      rippleEffects: [{ variable: 'public_legitimacy', beforeBand: 'adequate', afterBand: 'strained' }],
-    });
-    render(<RegenerationDeltaCard delta={delta} />);
-    expect(screen.getByText('public_legitimacy')).toBeTruthy();
-    expect(screen.getByText('adequate → strained')).toBeTruthy();
+  test('what stayed the same is not listed, and does not open the card', () => {
+    const kept = [{ type: 'institution', id: 'i1', label: 'Fish market' }];
+    expect(render(<RegenerationDeltaCard delta={makeDelta({ preservedCanon: kept })} />).container.firstChild).toBeNull();
+    const { container } = render(<RegenerationDeltaCard delta={makeDelta({ preservedCanon: kept, newEntities: [{ type: 'npc', id: 'n1', label: 'Aldis Vale' }] })} />);
+    expect(container.textContent).toContain('Aldis Vale');
+    expect(container.textContent).not.toContain('Fish market'); // anchored: the same card prints the new person above
   });
 
-  test('Capacity shifts section renders', () => {
-    const delta = makeDelta({
-      capacityShifts: [{ capacity: 'labor', beforeBand: 'surplus', afterBand: 'adequate' }],
-    });
-    render(<RegenerationDeltaCard delta={delta} />);
-    expect(screen.getByText('labor')).toBeTruthy();
-    expect(screen.getByText('surplus → adequate')).toBeTruthy();
+  test('a thing that came back under the same name is neither new nor gone; a measure whose mark stood is not named', () => {
+    const { container } = render(<RegenerationDeltaCard delta={makeDelta({
+      newEntities: [{ type: 'hook', id: 'h2', label: 'The well has gone sour' }, { type: 'npc', id: 'n1', label: 'Aldis Vale' }],
+      removedEntities: [{ type: 'hook', id: 'h1', label: 'The well has gone sour' }],
+      brokenDependencies: ['h1'],
+      rippleEffects: [{ variable: 'food_security', before: 60, after: 61, bandBefore: 'adequate', bandAfter: 'adequate' }],
+    })} />);
+    expect([...container.querySelectorAll('li')].map((li) => li.textContent)).toEqual(['Aldis Vale']);
   });
 
-  test('Daily-life shifts section renders', () => {
-    const delta = makeDelta({
-      dailyLifeShifts: [{ slot: 'evening', summary: 'tavern emptier, watch on edge' }],
-    });
-    render(<RegenerationDeltaCard delta={delta} />);
-    expect(screen.getByText('evening')).toBeTruthy();
-    expect(screen.getByText('tavern emptier, watch on edge')).toBeTruthy();
-  });
-
-  test('Preserved canon section uses type + label', () => {
-    const delta = makeDelta({
-      preservedCanon: [{ type: 'npc', label: 'Aldis Vale' }],
-    });
-    render(<RegenerationDeltaCard delta={delta} />);
-    expect(screen.getByText('npc: Aldis Vale')).toBeTruthy();
-  });
-
-  test('New opportunities section picks the hook entries when newOpportunities is not provided', () => {
-    const delta = makeDelta({
-      newEntities: [
-        { type: 'hook', label: 'River dispute' },
-        { type: 'threat', label: 'Bandit pressure' },
-      ],
-    });
-    render(<RegenerationDeltaCard delta={delta} />);
-    expect(screen.getByText('hook: River dispute')).toBeTruthy();
-  });
-
-  test('New risks section picks threats/conditions/clocks when newRisks is not provided', () => {
-    const delta = makeDelta({
-      newEntities: [
-        { type: 'threat', label: 'Bandit pressure' },
-        { type: 'condition', label: 'plague' },
-        { type: 'hook', label: 'River dispute' }, // should NOT appear in risks
-      ],
-    });
-    render(<RegenerationDeltaCard delta={delta} />);
-    expect(screen.getByText('threat: Bandit pressure')).toBeTruthy();
-    expect(screen.getByText('condition: plague')).toBeTruthy();
-  });
-
-  test('explicit newOpportunities / newRisks override the newEntities fallback', () => {
-    const delta = makeDelta({
-      newEntities: [{ type: 'hook', label: 'Should NOT appear' }],
-      newOpportunities: [{ type: 'hook', label: 'Explicit hook' }],
-    });
-    render(<RegenerationDeltaCard delta={delta} />);
-    expect(screen.getByText('hook: Explicit hook')).toBeTruthy();
-    expect(screen.queryByText('hook: Should NOT appear')).toBeNull();
-  });
-});
-
-describe('RegenerationDeltaCard — broken dependencies', () => {
-  test('renders the broken-dependencies row when present', () => {
-    const delta = makeDelta({
-      brokenDependencies: ['supplyChain.iron', 'faction.silver'],
-    });
-    render(<RegenerationDeltaCard delta={delta} />);
-    expect(screen.getByText(/Broken dependencies:/)).toBeTruthy();
-    // VISIBLE-BUGS item 4 (2026-11-12): the row names the kind, never the raw id
-    // (no removedEntities label here, so each entry reads as its kind in words).
-    expect(screen.getByText(/a faction · a supply chain/)).toBeTruthy();
-  });
-
-  test('the row carries role=alert for screen readers', () => {
-    const delta = makeDelta({
-      brokenDependencies: ['x'],
-    });
-    render(<RegenerationDeltaCard delta={delta} />);
-    expect(screen.getByRole('alert').textContent).toMatch(/Broken dependencies/);
-  });
-});
-
-describe('RegenerationDeltaCard — summary footer', () => {
-  test('renders summary lines below the sections', () => {
-    const delta = makeDelta({
-      directEffects: [{ label: 'a', before: 'x', after: 'y' }],
-      summary: ['Food security dropped after losing the mill', 'Council faction lost legitimacy'],
-    });
-    render(<RegenerationDeltaCard delta={delta} />);
-    expect(screen.getByText(/Food security dropped after losing the mill/)).toBeTruthy();
-    expect(screen.getByText(/Council faction lost legitimacy/)).toBeTruthy();
-  });
-
-  test('omits the summary footer when summary array is empty', () => {
-    const delta = makeDelta({
-      directEffects: [{ label: 'a', before: 'x', after: 'y' }],
-      summary: [],
-    });
-    const { container } = render(<RegenerationDeltaCard delta={delta} />);
-    // No leading "·" bullet line.
-    expect(container.textContent).not.toMatch(/^·/);
+  test('no inside word reaches the page: no key, no kind before a name, no count of "entity(s)"', () => {
+    const { container } = render(<RegenerationDeltaCard delta={makeDelta({
+      newEntities: [{ type: 'npc', id: 'n1', label: 'Aldis Vale' }, { type: 'clock', id: 'c1', label: 'Bread Riot Clock' }],
+      rippleEffects: [{ variable: 'housing_pressure', bandBefore: 'adequate', bandAfter: 'strained' }],
+      brokenDependencies: ['hook.h1'], summary: ['1 new entity(s).'],
+    })} />);
+    const text = container.textContent;
+    expect(text).toBe('What changedNew (1)Aldis ValeChanged (1)Housing');
   });
 });
 
 describe('RegenerationDeltaCard — actions', () => {
   test('dismiss button fires onDismiss', () => {
     const onDismiss = vi.fn();
-    const delta = makeDelta({ directEffects: [{ label: 'a', before: 'x', after: 'y' }] });
+    const delta = makeDelta({ newEntities: [{ type: 'npc', id: 'n1', label: 'Aldis Vale' }] });
     render(<RegenerationDeltaCard delta={delta} onDismiss={onDismiss} />);
     fireEvent.click(screen.getByLabelText('Dismiss'));
     expect(onDismiss).toHaveBeenCalled();
   });
 
   test('dismiss button is hidden when onDismiss is not provided', () => {
-    const delta = makeDelta({ directEffects: [{ label: 'a', before: 'x', after: 'y' }] });
+    const delta = makeDelta({ newEntities: [{ type: 'npc', id: 'n1', label: 'Aldis Vale' }] });
     render(<RegenerationDeltaCard delta={delta} />);
     expect(screen.queryByLabelText('Dismiss')).toBeNull();
   });
 
   test('the body stands open, with no press that hides it', () => {
     const delta = makeDelta({
-      directEffects: [{ label: 'food', before: 'adequate', after: 'strained' }],
+      rippleEffects: [{ variable: 'food_security', bandBefore: 'adequate', bandAfter: 'strained' }],
     });
     const { container } = render(<RegenerationDeltaCard delta={delta} onDismiss={() => {}} />);
-    expect(screen.getByText('food')).toBeTruthy();
+    expect(screen.getByText('Food security')).toBeTruthy();
     expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['Dismiss']);
     expect(container.querySelectorAll('[aria-expanded], details, summary')).toHaveLength(0);
   });
 
   test('the region exposes aria-label for screen readers', () => {
-    const delta = makeDelta({ directEffects: [{ label: 'a', before: 'x', after: 'y' }] });
+    const delta = makeDelta({ newEntities: [{ type: 'npc', id: 'n1', label: 'Aldis Vale' }] });
     render(<RegenerationDeltaCard delta={delta} />);
-    expect(screen.getByLabelText('Regeneration delta summary')).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'What changed' })).toBeTruthy();
   });
 });

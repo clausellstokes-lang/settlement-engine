@@ -41,7 +41,7 @@ import {
 } from './settlements/libraryDeleteHandlers.js';
 import { renameClosesFirst, renameHidesFirst } from './settlements/libraryRenameHides.js';
 import { RowError } from './settlements/rowError.js';
-import { LibraryNoMatch, LibraryOpening } from './settlements/libraryListStates.jsx';
+import { LibraryNoMatch, LibraryOpening, AddressNotHeld } from './settlements/libraryListStates.jsx';
 import { SampleDashboard } from './settlements/SampleDashboard.jsx';
 import SaveQuotaMeter from './settlements/SaveQuotaMeter.jsx';
 import BulkActionBar from './settlements/BulkActionBar.jsx';
@@ -820,6 +820,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         title="Library"
         titleStyle={{ fontFamily: "'Lora', Georgia, serif", fontSize: mobile ? FS['28'] : FS['32'], lineHeight: 1.2 }}
       />
+      <AddressNotHeld routeId={routeId} signedIn={!!authUser} saves={shelfSaves} loading={savesLoading} />
 
       {/* Save-quota meter + funnel header (W4a) — COUNT limit, never a size cap.
           The cap (max) is the store's maxSaves() (free floor 3, premium ∞) — read,

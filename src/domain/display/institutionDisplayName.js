@@ -176,6 +176,19 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   'Full gambling services':      'Gambling of every kind',
   'Full accommodation':          'Rooms at every price',
   'Full spell services':         'Spells of every kind',
+  // NEW WORDS 6, row 547: the services' names the spelling had missed
+  // row 556
+  'Full religious coverage':    'Worship in every quarter',
+  // row 533: a name says "and", as almost every other does
+  'Small prison/stocks':        'Small prison and stocks',
+  'Docks/port facilities':      'Docks and port facilities',
+  'Weavers/Textile workers':    'Weavers and textile workers',
+  'Palace/government complex':  'Palace and government complex',
+  'Colosseum/arena':            'Colosseum and arena',
+  // row 535: a capital on the first word alone, as every other house has
+  'Elder Grove Council':        'Elder grove council',
+  'Druid Circle':               'Druid circle',
+  "Warden's Lodge":             "Warden's lodge",
 });
 
 /**
@@ -243,9 +256,31 @@ const NO_NAMES = Object.freeze(/** @type {string[]} */ ([]));
 /** @param {string} storedName @returns {ReadonlyArray<string>} */
 export const earlierPrintedNames = (storedName) => (Object.hasOwn(EARLIER_PRINTED_NAMES, storedName) ? EARLIER_PRINTED_NAMES[storedName] : NO_NAMES);
 
+/**
+ * THE SERVICES' BRITISH SPELLINGS (the second pass's row 376), beside the institutions' relabels above: a service's name is
+ * printed through the same seam. Two of them print the very word another service is stored under ("Labour hire",
+ * "Heavy labour"), which the row orders. @type {Readonly<Record<string, string>>}
+ */
+export const SERVICE_SPELLINGS = Object.freeze({
+  'Labor hire':                 'Labour hire',
+  'Laborer hire':               'Labourer hire',
+  'Labor placement':            'Labour placement',
+  'Heavy labor':                'Heavy labour',
+  'Skilled labor matching':     'Skilled labour matching',
+  'Emergency defense':          'Emergency defence',
+  'Perimeter defense':          'Perimeter defence',
+  'Lumber milling':             'Timber milling',
+  'Organised games':            'Organized games',
+  'Price stabilisation':        'Price stabilization',
+  'Seasonal specialties':       'Seasonal specialities',
+  'Cordage (specialty)':        'Cordage (speciality)',
+  'Specialty markets':          'Speciality markets',
+  'Specialty repairs':          'Speciality repairs',
+});
+
 /** Case-insensitive index, mirroring `identityForInstitution`'s tolerance. */
 const DISPLAY_BY_LOWER = new Map(
-  Object.entries(INSTITUTION_DISPLAY_NAMES).map(([key, label]) => [key.toLowerCase(), label]),
+  Object.entries({ ...INSTITUTION_DISPLAY_NAMES, ...SERVICE_SPELLINGS }).map(([key, label]) => [key.toLowerCase(), label]),
 );
 
 /**
@@ -304,6 +339,34 @@ const CATALOGUE_MACHINERY_BRACKET = /\s*\((?:\d[^)]*|high magic|if walled|word o
 export const HOUSE_LABEL_PLURALS = Object.freeze({
   'Inn (multiple)': 'Inns',
 });
+/**
+ * A HOUSE'S PRINTED NAME where the catalogue's is a count, a slash or an odd capital (the second pass's rows 388, 390 to
+ * 393 and 397). Keyed by the display label, its brackets already off; read by the house label alone, so no stored sentence
+ * a generator writes moves.
+ * @type {Readonly<Record<string, string>>}
+ */
+export const HOUSE_LABEL_WORDS = Object.freeze({
+  "Multiple adventurers' guilds": 'Adventurers\u2019 guilds',
+  'Multiple garrisons': 'Garrisons',
+  'Multiple market squares': 'Market squares',
+  'Multiple water sources': 'Water sources',
+  'Multiple monasteries': 'Monasteries',
+  'Multiple courthouses': 'Courthouses',
+  'Multiple court buildings': 'Court buildings',
+  'Multiple theatres': 'Theatres',
+  'Ale house': 'Alehouse',
+  "Thieves' guild": 'Thieves\u2019 guild',
+  'Elder Grove Council': 'Elder grove council',
+  'Grove Circle': 'Grove circle',
+  'Druid Circle': 'Druid circle',
+  "Warden's Lodge": 'Warden\u2019s lodge',
+  'Docks/port facilities': 'Docks and wharves',
+  'Weavers/Textile workers': 'Weavers and textile workers',
+  'Colosseum/arena': 'Great arena',
+  'Small prison/stocks': 'Small prison and stocks',
+  'Palace/government complex': 'Palace and government complex',
+  'Access to external mill': 'Access to a mill',
+});
 const PLURAL_BY_LOWER = new Map(
   Object.entries(HOUSE_LABEL_PLURALS).map(([key, label]) => [key.toLowerCase(), label]),
 );
@@ -321,11 +384,20 @@ const PLURAL_BY_LOWER = new Map(
  * @returns {string}
  */
 export function institutionHouseLabel(instOrName) {
+  const earlier = institutionEarlierLabel(instOrName);
+  // the key letter for letter: a power's name in other capitals is not a house's label
+  return Object.hasOwn(HOUSE_LABEL_WORDS, earlier) ? HOUSE_LABEL_WORDS[earlier] : earlier;
+}
+
+/**
+ * THE LABEL BEFORE THE NEW WORDS above: what a house was printed as, kept among the forms it is known by
+ * (`churchLinesElsewhere.js :: houseNameFormsOf`). @param {unknown} instOrName @returns {string}
+ */
+export function institutionEarlierLabel(instOrName) {
   const label = institutionDisplayName(instOrName);
   const plural = PLURAL_BY_LOWER.get(label.toLowerCase());
   if (plural) return plural;
-  const bare = label.replace(CATALOGUE_MACHINERY_BRACKET, '').trim();
-  return bare || label;
+  return label.replace(CATALOGUE_MACHINERY_BRACKET, '').trim() || label;
 }
 
 /**
@@ -354,7 +426,8 @@ export function houseLabelsInText(text, houses) {
     }
   }
   for (const [spelled, label] of [...swaps].sort((a, b) => b[0].length - a[0].length)) {
-    if (out.includes(spelled)) out = out.split(spelled).join(label);
+    // standing whole, so a longer word that only contains a name is not that house
+    if (out.includes(spelled)) out = out.replace(new RegExp(`(?<![\\p{L}\\p{N}])${spelled.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'gu'), () => label);
   }
   return out;
 }

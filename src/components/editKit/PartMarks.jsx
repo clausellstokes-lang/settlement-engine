@@ -31,7 +31,7 @@ import '../../styles/editKit.css';
  *
  * @param {{ address: string, label: string, eye?: boolean, eyeAddress?: string, eyeSpoken?: string, quill?: boolean, field?: Array<string|number>|null, spoken?: string, called?: string }} props  `field`: the field the quill
  *   opens the page at (a hook's line; an NPC's page opens at its hook); `spoken`: a heading's name as the
- *   quill says it in the middle of a sentence ("Edit the settlement"); a name is said as `label`; `called`:
+ *   quill says it in the middle of a sentence ("Edit the arrival scene"); a name is said as `label`; `called`:
  *   the name of the thing itself, which heads a page whose fields hold no name (calledBy.js)
  */
 /** The house's Button with its own box unset, so the kit's sheet alone draws a mark (as Devices.jsx draws its verbs). */

@@ -1,5 +1,6 @@
 import { useId, useMemo } from 'react';
 import {STRESS_TYPE_MAP} from '../data/stressTypes';
+import {orderByName} from '../design/organic/lookOrder.js';
 import { POPULATION_RANGES, TIER_ORDER } from '../data/constants.js';
 import {
   CULTURE_PROFILES,
@@ -17,7 +18,7 @@ import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 import { crInkChip } from './generate/crChip.js';
 import ChoiceGroup from './generate/ChoiceGroup.jsx';
 import FormNameField from './generate/FormNameField.jsx';
-import { orderByGroup, orderByName } from '../design/organic/lookOrder.js';
+import { orderByGroup } from '../design/organic/lookOrder.js';
 
 const DEFAULT_CONTENT_BOUNDARIES=Object.freeze({
   human_trafficking:false,

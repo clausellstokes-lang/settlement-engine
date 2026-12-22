@@ -105,8 +105,8 @@ function RollMentions({ text, selfId = null }) {
   const { index, scope } = useDossierEntities();
   if (typeof text !== 'string' || !text) return text ?? null;
   const segments = linkMentions(text, index, scope, { selfId, structural: false });
-  if (segments.length === 1 && segments[0].type === 'text') return text;
-  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+  if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
 }
 
 /**
@@ -132,7 +132,7 @@ function RollBacksEditor({ label, powers, selected, authored, onDone, onRevert, 
 /** One house (InstitutionsTab :: InstitutionCard) as an entry. */
 export function House({ entry, ctx, kind, runAddress }) {
   const { inst, label, services, backs = [], authored = false, face = null, connections = [], fabric = false } = entry;
-  const { settlement, sets, marks, audience, canAuthor, powers, roster } = ctx;
+  const { settlement, sets, marks, audience, shared = false, canAuthor, powers, roster } = ctx;
   const card = houseCardOf(entry, { settlement, sets, crisisMark: marks.markOf(inst), audience, institutionDescription });
   const selfId = entityIdFor('institution', inst);
   const { ref: focusRef } = useEntityFocus(selfId);
@@ -147,7 +147,7 @@ export function House({ entry, ctx, kind, runAddress }) {
   const houseMarks = houseAddress ? <PartMarks address={houseAddress} label={label} eye /> : null;
   const index = fabric ? -1 : roster.indexOf(inst);
   const mayEditBacks = !fabric && canAuthor && editing && backsQuill && index >= 0 && powers.length > 0; // TOWN SECOND 4, STEP 6: armed by today's Edit mode
-  const title = card.isCustom ? 'Your custom content' : card.badge.title;
+  const title = card.isCustom ? 'Custom content' : card.badge.title;
   // THE CONTACT ROW (E-5 point 6): its label as the live card prints it today, "Connection:" in the row's own words, not
   // a capitals label; it keeps its one colon, as the owner ruled (E-124 point 4 (b) names "Connection", his own word of
   // 2026-11-09, among the labels that end in one colon); so it closes the entry's body.
@@ -164,7 +164,7 @@ export function House({ entry, ctx, kind, runAddress }) {
     const said = [
       ...backs.map((back) => <span key={back.faction} className="lk-houses-name"><EntityLink id={factionIdFromName(back.faction) || back.faction} type="faction" fallback={powerSentenceName(back.faction)} verbatim={powerSentenceName(back.faction) !== back.faction} style={LOOK_LINK_STYLE} /></span>),
       ...(backs.length === 0 ? [<em key="nobody">nobody</em>] : []),
-      ...(authored ? [<span key="yours" className="lk-houses-mark" title="Named by you">✎ YOU</span>] : []),
+      ...(authored && !shared ? [<span key="yours" className="lk-houses-mark">Chosen by you</span>] : []),
     ];
     // THE QUILL STANDS BY THE LAST WORD of the line and wraps with it (the owner's word of about 07:44 UTC on 2026-12-22: "A quill
     // should never be in a row by itself it should always be to the right of something appropriate")
@@ -173,7 +173,7 @@ export function House({ entry, ctx, kind, runAddress }) {
     lines.push({ label: 'Backs', value: (
       <span className="lk-houses-links" data-testid="institution-backs">
           {said.map((word, i) => <React.Fragment key={word.key}>{i > 0 && i < backs.length && ', '}{word}</React.Fragment>)}
-          {last && <>{said.length > 0 && !authored && ', '}<span className="lk-houses-last">{last}{quill}</span></>}
+          {last && <>{said.length > 0 && !(authored && !shared) && ', '}<span className="lk-houses-last">{last}{quill}</span></>}
       </span>
     ) });
   }
@@ -200,9 +200,9 @@ export function House({ entry, ctx, kind, runAddress }) {
       <Entry id={entityAnchor('institution', inst)} testId="institution-card" className="lk-houses-entry"
         name={<>{editing && houseMarks}<span title={title}>{label}</span>{card.isCustom
           ? <span className="lk-houses-mark">✦</span>
-          : (card.badge.label && <span className="lk-houses-mark" title={card.badge.title}>{card.badge.label}</span>)}{!editing && houseMarks}</>}
+          : (card.badge.label && !(shared && card.badge.byHand) && <span className="lk-houses-mark" title={card.badge.title}>{card.badge.label}</span>)}{!editing && houseMarks}</>}
         kind={runAddress ? <span id={runAddress}>{printedGroupingOf(kind)}</span> : printedGroupingOf(kind)}
-        todayStripe={card.isCustom ? GOLD_DEEP : card.badge.color}
+        todayStripe={card.isCustom ? GOLD_DEEP : shared && card.badge.byHand ? PROVENANCE_TONE.none : card.badge.color}
         word={card.status ? card.status.label : null} lines={lines}>
         {card.description && <p data-testid="institution-desc"><RollMentions text={card.description} selfId={selfId} /></p>}
         <CardVoice kind="institution" id={institutionCardId(inst)} />
@@ -250,7 +250,7 @@ export function housesPageOf(settlement, { publicDossier = false, playerView = f
   // E-27 point 3 (P1): a fabric card is handed what the live tab hands it (its house, category, label and services) and no
   // contact, backing or authored mark, so a person's card naming a fabric row prints nothing.
   const fabricRoll = fabric.map(({ inst, category, label, services }) => ({ inst, category, label, services, fabric: true }));
-  return { entries, houses, fabric, fabricRoll, ctx: { settlement, sets, marks, audience: publicDossier ? 'reader' : 'owner', work: !publicDossier && !playerView, canAuthor, powers, roster } };
+  return { entries, houses, fabric, fabricRoll, ctx: { settlement, sets, marks, audience: publicDossier ? 'reader' : 'owner', work: !publicDossier && !playerView, shared: publicDossier || playerView, canAuthor, powers, roster } };
 }
 
 /** The fabric's printed label (InstitutionsTab, X-46 car 3). */
@@ -339,7 +339,7 @@ export function InstitutionCard({ inst, category, label, services, sets, backs =
       ...(isCustom ? { ...GOLD_TINT, borderWidth: 1, borderStyle: 'solid' } : { border: `1px solid ${badge.color}30`, borderLeft: `3px solid ${badge.color}` }),
     }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-        <span title={isCustom ? 'Your custom content' : badge.title} style={{ ...literaryTitle(FS.sm), color: swatch.inkMag }}>
+        <span title={isCustom ? 'Custom content' : badge.title} style={{ ...literaryTitle(FS.sm), color: swatch.inkMag }}>
           {label}
         </span>
         {isCustom
@@ -429,3 +429,4 @@ import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; // SPEL
 import BacksQuill, { useBacksQuillShown } from '../../townPages/BacksQuill.jsx'; // TOWN SECOND 4, STEP 6: the Backs line's quill opens the house's page through the town's door; at the end of the file, so no cited line moves
 import { backsLineHoldsHidden } from '../../../domain/dossier/powerSupport.js'; // TOWN SECOND 4, STEP 6: the old inline editors' write passes the hidden powers' refusal; at the end of the file, so no cited line moves
 import { goodsNeeding, defenceKindOf } from '../../../domain/display/houseWork.js'; // LINKS 2, point B; at the end of the file, so no cited line moves
+import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves

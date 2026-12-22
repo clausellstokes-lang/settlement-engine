@@ -137,7 +137,7 @@ describe('"Change powers" and the town\'s powers page', () => {
     fireEvent.click(saveOf(container));
     await waitFor(() => expect(page.querySelector('[data-town-refusal]')).not.toBeNull());
     expect(page.querySelector('[data-town-refusal]').getAttribute('data-town-refusal')).toBe('name_held_power');
-    expect(page.querySelector('[data-town-refusal]').textContent).toBe('Another power in Orderby already has this name.');
+    expect(page.querySelector('[data-town-refusal]').textContent).toBe('A power in Orderby already has this name. Choose another.');
     expect(JSON.stringify(saved())).toBe(before);
   });
 

@@ -59,7 +59,7 @@ describe('the Daily Life tab in the kit\'s devices, on every face', () => {
       const { container } = render(<DailyLifeTab settlement={town} {...props} />);
       expect(container.querySelector('article.lk-page.lk-dailylife-page'), 'the kit page').toBeTruthy();
       const labels = [...container.querySelectorAll('dl.lk-fields .lk-fields__label')].map((el) => el.textContent);
-      expect(labels[0], 'the facts a field list, Food first').toBe('Food:');
+      expect(labels[0], 'the facts a field list, Food security first (RE-AIMED, row 504)').toBe('Food security:');
       expect(container.querySelector('[data-testid="daily-life-engine"].lk-prose'), 'the page\'s lines a reading column').toBeTruthy();
       if (face === 'maker') expect(container.querySelector('.lk-prose.lk-dailylife-account'), 'the saved account a reading column').toBeTruthy();
       expect(container.querySelectorAll('h2'), 'no head the old tab did not print').toHaveLength(0);

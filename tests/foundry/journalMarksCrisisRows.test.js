@@ -34,7 +34,7 @@ const ENTITY = { '&#39;': "'", '&quot;': '"', '&lt;': '<', '&gt;': '>', '&amp;':
 /** The journal's markdown as a reader sees it: its backslash escapes and its HTML entities undone. */
 const unescape = (t) => String(t).replace(/\\([\\`*_{}[\]()#+\-.!|>~<])/g, '$1').replace(/&#39;|&quot;|&lt;|&gt;|&amp;/g, (e) => ENTITY[e]);
 
-const HEAD = (noun) => `*The descriptions here are of ordinary times. While ${noun} lasts, a row it touches is marked.*`;
+const HEAD = (noun) => `*The descriptions here are of ordinary times. What ${noun} touches is marked.*`;
 
 /** RED: [seed, page, a line that must not print (whole), the line that prints instead (whole)]. */
 const RED = [

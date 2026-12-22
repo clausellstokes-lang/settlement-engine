@@ -128,6 +128,10 @@
 .tp-namerow > .tp-line-edit { flex: 1 1 auto; min-width: 0; }
 /* the fixed label at the end of a name's line: which power it names, in the quiet ink */
 .tp-own { flex: 0 0 auto; margin: 0 0 0.5rem; font-family: var(--_serif); font-size: var(--lk-t4); color: var(--_ink-secondary); }
+/* a refused name's line, under its own field (row 451); the name and its fixed label keep their one row */
+.tp-namerow:has(> .tp-line--under) { flex-wrap: wrap; }
+.tp-namerow:has(> .tp-line--under) > .tp-line-edit { flex-basis: 0; }
+.tp-line--under { flex-basis: 100%; margin: 0; }
 
 /* THE ADDING PAGES' SEARCH FIELD (TOWN SECOND 2, STEP 2, R5): at the head of the page's list, in the dossier's own field's look
    (the kit's `.lk-search`), its label printed above; the temporary text in the site's second ink at full strength. */
@@ -151,3 +155,9 @@
 .tp-pick .ek-ready__head { margin-top: -0.6rem; }
 .tp-page .tp-list .ek-names { margin: 0 0 1.75rem; }
 .tp-page .ek-names > .ek-page__note { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-body); margin: 0 0 0.75rem; max-width: none; }
+
+/* THE COLUMN AT THE RIGHT KEEPS ITS PLACE FROM THE START on the sliders' page, so nothing moves at the first move (row 445) */
+@container lkpage (min-width: 40.0625rem) {
+  .tp-page[data-town-page='backs'] .tp-body:has(> .tp-pick:empty) { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); }
+  .tp-page[data-town-page='backs'] .tp-body > .tp-pick:empty { display: block; }
+}

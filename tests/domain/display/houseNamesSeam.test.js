@@ -35,7 +35,7 @@ describe('THE NAMES\' SEAM (N-17 point 8 (b))', () => {
     const planted = await leafWith(TABLE, { HOUSE_NAMES_BY_CULTURE: Object.freeze({ 'Druid Circle': Object.freeze({ plain: 'Planted Plain', south_asian: 'Planted Name' }) }) });
     expect(planted.houseNameShownIn('Druid Circle', town('south_asian'))).toBe('Planted Name');
     expect(planted.houseNameShownIn('Druid Circle', town('mixed'))).toBe('Planted Plain');
-    expect(planted.houseNameShownIn('Druid Circle', town('arabic'))).toBe('Druid Circle');
+    expect(planted.houseNameShownIn('Druid Circle', town('arabic'))).toBe('Druid circle');
   });
 
   test('(b) the lines a renamed house needs: read for the town\'s culture, before the church\'s phrases, in any culture with a key', async () => {

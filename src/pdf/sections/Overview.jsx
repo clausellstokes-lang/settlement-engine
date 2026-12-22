@@ -13,6 +13,7 @@
  *   - Warnings & coherence notes
  *   - Institutions panel with category distribution + counts
  */
+import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 import { View, Text } from '@react-pdf/renderer';
 // The Systems Health vintage, the byte-for-byte twin of the screen's ? pill (X-42; the G5 vintage law).
 import { SYSTEMS_HEALTH_VINTAGE } from '../../copy/sectionHelp.js';
@@ -121,7 +122,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
           </Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginBottom: 3 }}>
             {o.stress.map((s, i) => (
-              <Pill key={`p-${i}`} tone="bad">{s.label || s.icon || 'Crisis'}</Pill>
+              <Pill key={`p-${i}`} tone="bad">{crisisNamePrinted(s.label) || s.icon || 'Crisis'}</Pill>
             ))}
           </View>
           {o.stress.filter(s => s.summary || s.hook).map((s, i) => (
@@ -129,7 +130,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
               {s.summary && (
                 <View style={{ flexDirection: 'row' }}>
                   <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['9'], marginRight: 4 }}>
-                    {s.label}:
+                    {crisisNamePrinted(s.label)}:
                   </Text>
                   <Text style={{ ...type.body, fontSize: pt['9'], flex: 1 }}>{safe(s.summary)}</Text>
                 </View>
@@ -200,7 +201,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
           )}
           {o.viabilityVerdict && (
             <View>
-              <Text style={{ ...type.label, fontSize: pt['8'], color: palette.ink }}>Viability</Text>
+              <Text style={{ ...type.label, fontSize: pt['8'], color: palette.ink }}>Outlook</Text>
               <Text style={{ ...type.body, fontSize: pt['9'], color: palette[verdictTone(o.viabilityVerdict)] || palette.muted }}>
                 {cap(o.viabilityVerdict)}
               </Text>
@@ -271,7 +272,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
               wrap={false}
             >
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                {c.intensity && <Pill tone={severityTone(c.intensity)}>{humanize(c.intensity)}</Pill>}
+                {c.intensity && <Pill tone={severityTone(c.intensity)}>{`${humanize(c.intensity)} tension`}</Pill>}
                 <Text
                   style={{
                     ...type.body_em,

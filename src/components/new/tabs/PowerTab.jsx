@@ -162,7 +162,7 @@ function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader })
                 <p className="lk-power-label">Institutions behind this power ({support.length})</p>
                 {groups.map((g) => (
                   <div key={g.why} className="lk-power-basis">
-                    {g.why && <p className="lk-power-why">{g.why}</p>}
+                    {g.why && !(reader && g.edges.every((e) => e.basis === 'authored')) && <p className="lk-power-why">{g.why}</p>}{/* row 517: no reader is told what the maker chose by hand */}
                     <Roll items={g.edges.map((edge) => ({ name: <InstitutionLink name={edge.name} settlement={settlement} style={LOOK_LINK_STYLE} /> }))} />
                   </div>
                 ))}

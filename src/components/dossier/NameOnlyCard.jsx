@@ -17,7 +17,7 @@ export function NameOnlyCard({ kind, card, className = '' }) {
   return (
     <section className={['lk-entry', className].filter(Boolean).join(' ')}>
       <div className="lk-entry__body">
-        <p className="lk-entry__lead"><span className="lk-entry__name">{name}</span></p>
+        <p className="lk-entry__lead"><span className="lk-entry__name">{townPrinted(name)}</span></p>
       </div>
     </section>
   );
@@ -34,3 +34,4 @@ export function NameOnlyCards({ kind, cards, className = '', keep = () => true }
 }
 
 export default NameOnlyCard;
+import { townPrinted } from '../../domain/display/townPrinted.js';

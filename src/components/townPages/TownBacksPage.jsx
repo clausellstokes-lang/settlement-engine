@@ -165,9 +165,9 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
                 {offered.map((who, i) => (
                   <div key={who} className="cr-slider" data-town-choice={who}>
                     <span>{powerNameListed(town, who)}</span>
-                    <input type="range" aria-label={powerNameListed(town, who)} aria-valuetext={String(shown[i])} min={0} max={100} step={1} value={shown[i]}
+                    <input type="range" aria-label={powerNameListed(town, who)} aria-valuetext={`${shown[i]}%`} min={0} max={100} step={1} value={shown[i]}
                       disabled={working} onPointerUp={settle} onKeyUp={settle} onBlur={settle} onChange={(e) => move(i, Number(e.target.value))} />
-                    <span className="cr-val">{shown[i]}</span>
+                    <span className="cr-val">{shown[i]}%</span>
                   </div>
                 ))}
               </div>

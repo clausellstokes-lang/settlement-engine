@@ -11,6 +11,7 @@
  *   - history.event.<i>.lasting.<j>
  *   - history.tension.<i>.description
  */
+import { withStop } from '../../domain/display/townText.js';
 import CardVoice from '../primitives/CardVoice.jsx';
 import { tensionCardId } from '../../domain/voices/cardIds.js';
 import { View, Text } from '@react-pdf/renderer';
@@ -56,7 +57,7 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
   const threadHistory = { currentTensions: tensions.map(t => ({ description: t?.description, plotHooks: t?.hooks || [] })) };
   const events = [...(h.events || [])]
     .sort((a, b) => (a?.yearsAgo ?? 0) - (b?.yearsAgo ?? 0))
-    .map(ev => ({ ...ev, open: eventHasOpenThread({ name: ev?.title, plotHooks: ev?.hooks }, threadHistory), description: tensions.some(t => t?.description && t.description === tensionDescriptionShown(settlement, ev)) ? null : ev?.description })); // B4: a sentence a live tension carries prints there only (R6: read as the tension prints it)
+    .map(ev => ({ ...ev, open: eventHasOpenThread({ name: ev?.title, plotHooks: ev?.hooks }, threadHistory), description: tensions.some(t => t?.description && withStop(t.description) === tensionDescriptionShown(settlement, ev)) ? null : ev?.description })); // B4: a sentence a live tension carries prints there only (R6: read as the tension prints it)
   const hasFoundingDetail = FOUNDING_FIELDS.some(f => nonBlank(h.founding?.[f.key]));
   const hasFoundingSummary = nonBlank(h.founding?.summary);
 

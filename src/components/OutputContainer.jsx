@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback, lazy, Suspense } from 'react';
 import { VoicesAudience } from './primitives/CardVoice.jsx';
-import { FS, SP, swatch } from './theme.js';
+import { SP, swatch } from './theme.js';
 import { runTemplateNarrative } from '../generators/aiLayer';
 import { useStore } from '../store/index.js'; import { CREDITS_UNREAD } from '../store/creditsSlice.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 import { isConfigured } from '../lib/supabase.js';
@@ -240,7 +240,7 @@ export function collectChronicle(saveEntry, settlement, publicChronicle = null, 
   return feed;
 }
 
-export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, editedCount = 0, chip = null, barVisit = null, barWord = null, barUpdated = null }) {
+export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, chip = null, barVisit = null, barWord = null, barUpdated = null }) {
   const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const phone = useIsMobile(601); const townDoor = React.useMemo(() => (saveId != null && !playerView && editKit.owner ? { saveId, open: setTownAdding } : null), [saveId, playerView, editKit.owner]); const addingKind = townDoor && !phone ? townAdding : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
   const storeAi = useStore(s => s.aiSettlement);
   const storeSetAi = useStore(s => s.setAiSettlement);
@@ -299,6 +299,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const phase = useStore(s => s.phase);
 
   const rawSettlement = propSettlement || storeSettlement;
+  React.useMemo(() => keepAsTyped(rawSettlement), [rawSettlement]); // what the maker typed is printed as typed (domain/display/townPrinted.js)
   // AI narrative is now gated behind a saveId (AI-1): the ai_data has a
   // durable home on the saved settlement row. readOnly still controls
   // editing affordances (regen, setAi from local-dev mock) independently.
@@ -872,7 +873,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           <DossierBar settlement={settlement} stressObj={stressObj} readOnly={readOnly} queueEdit={queueEdit} saveId={saveId}
             allowRename={readOnly && !!saveId && typeof onRenameSettlement === 'function'} onRenameSettlement={onRenameSettlement}
             playerView={playerView} stage={lifecycleStage} onBack={() => navigate('settlements')} narrativeEnabled={narrativeEnabled}
-            aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} narrated={narrated} editedCount={editedCount} chip={chip} visit={barVisitLive} word={barWord} updated={barUpdated} />
+            aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} narrated={narrated} chip={chip} visit={barVisitLive} word={barWord} updated={barUpdated} />
         )}<NoticeHead />{/* the site's notices, at the head of this paper (POP-UPS 6, unit (7); components/SiteNotices.jsx) */} {editingAddress ? <Suspense fallback={null}>{/* THE EDITING PAGE INSIDE THE BOOKMARK (EDIT TABS 6, unit (a)): its Save and Cancel are the bookmark's actions */}<DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})} draft={draft}><EditingPage address={editingAddress} saveId={saveId} /></DossierRail></Suspense> : (<>{/* THE WASH (EDIT KIT 2, K5): while a part is open on the editing page, the name bar above stays and the page stands in place of all below; inert but on the maker's own page (G-P1) */}
         {/* "HOW IT WAS MADE" LEAVES THE SHARED PAGES (M-ACT (2), the owner's words of 19:48 UTC on 2026-12-20, "And remove how it
             was made"; POP-UPS 3): the read-only public dossier mounts no band of it. dossier/PublicSimulationBand.jsx stays, undrawn. */}
@@ -956,32 +957,24 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             regenDelta={storeLastRegenerationDelta}
             onDismissRegenDelta={clearLastRegenerationDelta} settlement={rawSettlement} narrated={aiLoading ? null : aiSettlement}
           />}
-          {/* Regenerate overlay — floats progress above the dimmed existing content */}
-          {(aiRegenerating || (aiLoading && !playerView && !publicDossier)) && ( /* the overlay also takes a first narration (LOOK FRAME 8) */
-            <div
-              style={{
-                position: 'absolute', top: 10, left: '50%', transform: 'translateX(-50%)',
-                zIndex: 20, background: 'rgba(74,26,122,0.95)', color: swatch['#F0D8FF'],
-                padding: '8px 16px', border: '1px solid rgba(160,100,220,0.6)',
-                fontSize: FS.sm, fontWeight: 700, fontFamily: 'Nunito, sans-serif',
-                display: 'flex', alignItems: 'center', gap: 8,
-              }}
-            >
-              <span style={{ display: 'inline-block', animation: 'spin 1.2s linear infinite' }}>{'\u2726'}</span>
-              {displayProgress || 'Regenerating\u2026'}
-            </div>
+          {/* ROW 476: on a desk the bookmark's own line says how the narration goes; at a phone's width, where that line stands inside the
+              closed menu "Actions", one line of plain text at the head of the page says it (a first narration's too) */}
+          {phone && (aiRegenerating || (aiLoading && !playerView && !publicDossier)) && (
+            <p role="status" data-narration-line="" style={{ margin: 0, padding: `${SP.sm}px ${SP.lg}px 0`, fontFamily: "'Lora', 'Crimson Text', Georgia, serif", fontSize: 'var(--oc-type-body)', lineHeight: 1.55, color: 'var(--oc-ink-body)' }}>
+              {displayProgress || 'Narrating\u2026'}
+            </p>
           )}
           {/* THE RAIL (organic/DossierRail.jsx) round the tab's page: its sections and, on the owner's page, the actions; on a made
               draft's page (Create hands `draft`) the draft's own three controls (DRAFT ACTIONS 1). */}
           <DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})}
             {...(rail?.visit ? { visit: { ...rail.visit, few: communityTabs.some((c) => c.id === selectedTab) } } : null)} draft={draft} aiLoading={aiLoading}
-            aiRegenerating={aiRegenerating} displayProgress={displayProgress} narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={getCost} adding={addingKind || phone ? null : addingActOf(selectedTab, crisisMarkShown ? townDoor : null)}>
+            aiRegenerating={aiRegenerating} displayProgress={displayProgress} onPages={() => setSearchQuery('')} narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={getCost} adding={addingKind || phone ? null : addingActOf(selectedTab, crisisMarkShown ? townDoor : null)}>
           <Suspense
             fallback={
               // Lightweight skeleton matching a tab's rough shape (a heading bar
               // + a few content bars) so a slow first-paint of a heavy lazy tab
               // reads as structured content arriving, not a stall. (B2.)
-              <div aria-busy="true" aria-label={`Loading ${allTabs.find(t => t.id === selectedTab)?.label || ''}…`} style={{ padding: SP.lg, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
+              <div aria-busy="true" aria-label={`Opening ${allTabs.find(t => t.id === selectedTab)?.label || ''}…`} style={{ padding: SP.lg, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
                 <div style={{ height: 18, width: '40%', background: swatch['#E8DCC8'] }} />
                 <div style={{ height: 10, width: '90%', background: swatch['#EDE3CC'] }} />
                 <div style={{ height: 10, width: '75%', background: swatch['#EDE3CC'] }} />
@@ -1052,3 +1045,4 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   );
 }
 import { withHistoryShown } from '../domain/display/historyShown.js'; // the history's stored lines as every page prints them; at the end of the file, so no cited line moves
+import { keepAsTyped } from '../domain/display/townPrinted.js'; // at the end of the file, so no cited line moves

@@ -36,6 +36,7 @@ import { GOOD_SOLD_TITLES, HOUSE_OF_WORK_LABEL } from '../../src/generators/econ
 import { CRIMINAL_INCOME_LABELS } from '../../src/domain/worldPulse/treasury.js';
 import { rowStoppedBy, stoppedRowMark } from '../../src/domain/display/crisisStoppedRow.js';
 import { descPrintedBritish } from '../../src/domain/display/institutionDescBritish.js';
+import { serviceLinePrinted } from '../../src/domain/display/serviceLinePrinted.js';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -87,7 +88,7 @@ const KEEP = [
 ];
 const MARKS = [SIEGE, OUTBREAK, FAMINE];
 
-const SUPPLIED = 'A row marked short is what its house makes when supplied.';
+const SUPPLIED = 'A line marked short says what the house does when it is supplied.'; // RE-AIMED (row 537)
 /** S5: (seed, tab, the description, the mark that must lead it). The worklist row each answers is named. */
 const SHORT_MARKED = [
   // RE-KEYED BY IDENTITY (BIRTH-3, 2026-11-17; the owner's supply rule, BR5 and BR8): r2s-famine-hamlet-2's dairy farmer now keeps the beasts
@@ -227,7 +228,8 @@ describe('TAIL-SERVICES S1: a row of ordinary times under a crisis is marked, on
 
   test('the keep pairs: a calm town and a row that lives on nothing the crisis stops print their description unmarked', async () => {
     const failures = [];
-    for (const [seed, tab, desc] of KEEP) {
+    for (const [seed, tab, stored] of KEEP) {
+      const desc = tab === 'services' ? serviceLinePrinted(stored) : stored; // RE-AIMED (row 546): a service's line as a page prints it
       const text = await tabText(seed, tab);
       if (!text.includes(desc)) failures.push(`${seed} ${tab}: the row does not print (${desc})`);
       for (const mark of MARKS) if (text.includes(`${mark} ${desc}`)) failures.push(`${seed} ${tab}: "${desc}" is marked "${mark}"`);

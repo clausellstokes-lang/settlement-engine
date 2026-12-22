@@ -19,6 +19,7 @@
  * to Z. A line the live tab prints on the first row that carries it (a shared impact, the impaired house's desk line) stands
  * on the first such row of this order.
  */
+import { serviceLinePrinted } from '../../../domain/display/serviceLinePrinted.js';
 import { computeChainSets, markWordOf } from '../tabHelpers';
 import { J0, Ts } from '../tabConstants';
 import { tokenCase } from '../labelLadder.js';
@@ -71,7 +72,7 @@ export function billOf(settlement, services) {
   /** @param {any} svc */
   const shown = (svc) => {
     if (!stoppedBy.get(svc) && !shortBy.get(svc)) return svc;
-    return { ...svc, desc: markedDescription(rowMarkText(settlement, 'service', svc, crises), svc.desc) };
+    return { ...svc, desc: markedDescription(rowMarkText(settlement, 'service', svc, crises), serviceLinePrinted(svc.desc)) };
   };
   const ordinaryLine = ordinaryTimesLine([...stoppedBy.values()].filter(Boolean), [...shortBy.values()]);
   const missing = orderByName((J0[tier] || []).filter((k) => !services?.[k]?.length), (k) => Ts[k]?.label ?? '');
@@ -134,7 +135,7 @@ export function impactPlanOf(services, catOrder, isOpen, sets, cmp) {
  */
 export function rowOf(svc, { impaired, degraded, vulnerable, vulnerableNeeds, depReasons }, impactShown, record) {
   const name = typeof svc === 'string' ? svc : svc?.name || '';
-  const desc = typeof svc === 'object' ? (svc.desc || '') : '';
+  const desc = typeof svc === 'object' ? serviceLinePrinted(svc.desc || '') : '';
   const inst = typeof svc === 'object' ? (svc.institution || '') : '';
   const provider = SERVICE_PROVENANCE_SENTINELS.includes(inst) ? '' : inst;
   const isCustom = typeof svc === 'object' && (svc.custom === true || svc.source === 'custom');

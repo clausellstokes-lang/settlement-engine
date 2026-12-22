@@ -20,7 +20,7 @@ import { resolveGenerationWorldLaw } from '../../generators/generationContext.js
 import { resolveNativeEconomicInputs } from '../../generators/economy/nativeEconomicInputs.js';
 import { computeFinishedGoodsDemand } from '../../generators/economy/finishedGoodsDemand.js';
 import { exactGoodId } from '../region/goodsCatalog.js';
-import { goodsHeldByFoodRecord, ownFoodGoodsHeldByFoodRecord } from '../foodSurplus.js';
+import { goodsHeldByFoodRecord, ownFoodGoodsHeldByFoodRecord, isFoodSurplusGood, isProcessedFoodGood } from '../foodSurplus.js';
 import { ALL_CATALOG_NAMES } from '../institutions/institutionCategory.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 
@@ -48,6 +48,8 @@ export const MOST_EXPORTS = 12;
 const fold = (/** @type {unknown} */ s) => String(s ?? '').toLowerCase();
 /** The words of a search, either apostrophe read as one (row 1243). */
 const searchFold = (/** @type {unknown} */ s) => foldNameMarks(fold(s));
+/** Whether a good is food, as the food record's own rules hold it. @param {string} label */
+const isFood = (label) => isFoodSurplusGood(label) || isProcessedFoodGood(label);
 
 /** @type {GoodEntry[] | null} */
 let universeMemo = null;
@@ -183,7 +185,7 @@ export function goodFit(town, label, _options = {}) {
     for (const rk of held) {
       if (sent(ask(w, { ...calm, resources: [rk] }))) { sourceFits = true; break; }
       const food = goodsHeldByFoodRecord([key], w.foodRecord).length === 0 || ownFoodGoodsHeldByFoodRecord([key], rk, w.foodRecord).length === 0;
-      if (food) { sourceReasons.push({ code: 'eats-what-it-grows' }); continue; }
+      if (food) { sourceReasons.push({ code: 'eats-what-it-grows', food: isFood(key) }); continue; }
       // A house is missing: where the resource sends nothing at all here, but would with every house, it is the house
       // that digs it; where it sends other goods, the house that finishes this one.
       const any = ask(w, { ...calm, resources: [rk] }).length > 0;
@@ -198,7 +200,7 @@ export function goodFit(town, label, _options = {}) {
       if (sent(ask(w, { ...calm, chains: [chain], resources: w.nearbyResources }))) { sourceFits = true; break; }
       if (!chain.exportable) { sourceReasons.push({ code: 'chain-not-at-work', chains: [chain.chainId] }); continue; }
       const held = ownFoodGoodsHeldByFoodRecord(goodsHeldByFoodRecord(chain.outputs || [], w.foodRecord), chain.chainId, w.foodRecord);
-      if (!held.includes(key)) { sourceReasons.push({ code: 'eats-what-it-grows' }); continue; }
+      if (!held.includes(key)) { sourceReasons.push({ code: 'eats-what-it-grows', food: isFood(key) }); continue; }
       if (held.indexOf(key) >= 2) { sourceReasons.push({ code: 'chain-sends-two', chain: chain.chainId }); continue; }
       const withAll = sent(ask(w, { ...calm, chains: [chain], resources: w.nearbyResources, institutions: [...w.institutions, ...EVERY_HOUSE] }));
       sourceReasons.push(withAll ? { code: 'no-house-finishes', chain: chain.chainId } : { code: 'chain-not-at-work', chains: [chain.chainId] });

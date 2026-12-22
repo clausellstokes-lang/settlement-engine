@@ -28,11 +28,11 @@ const OutputContainer = lazy(() => import('../OutputContainer'));
 export default function SettlementDossierHero({
   detail,
   settlement = detail?.settlement,
-  editMode, canEdit, saveId, authTier, phase, narrated, editedCount = 0, chip = null, updated = null,
+  editMode, canEdit, saveId, authTier, phase, narrated, chip = null, updated = null,
   canAuthorNpc = false,
   toggleEditMode, openExportSheet, onRenameSettlement,
   // Owner order (2026-07-22) — the header verbs relocate into the Actions rail:
-  openSessionMode, exportImage, openShare, galleryPublished = false, exportAllowed = false, editVerbs = null,
+  openSessionMode, exportImage, openShare, galleryPublished = false, exportAllowed = false, editVerbs = null, onRemoveNarration = null,
   // (55): the live saved row, whose listing gives the maker's own Community tab
   listing = null,
   // EDIT PAGE 1 (U2): a made draft's "Share" opens the Community tab's Sharing once (settlementDetail/shareOnArrival.js)
@@ -75,6 +75,7 @@ export default function SettlementDossierHero({
   // edit mode, by the handlers this hero hands it; no panel stands beside the dossier.
   const rail = saveId ? {
     save: detail.saveData || detail, handlers: railHandlers, simulated, canEdit, galleryPublished, editMode,
+    onRemoveNarration: canNarrate ? onRemoveNarration : null, // row 463
     editVerbs: editMode ? editVerbs : null, // the head strip's verbs in edit mode (organic/editModeVerbs.jsx)
     // (55, GALLERY VISITOR 1): a listed settlement's own Community tab, Description and Comments (gallery/MakerCommunity.jsx)
     ...(community ? { visit: { community, ...(arriveAt ? { arrive: arriveAt } : null) } } : null),
@@ -87,7 +88,7 @@ export default function SettlementDossierHero({
             settlement={settlement} readOnly saveId={saveId}
             canAuthorNpc={canAuthorNpc}
             suppressNarrativeCta={!editMode} onRenameSettlement={onRenameSettlement}
-            mapCanEdit={canEdit} rail={rail} narrated={narrated} editedCount={editedCount} chip={chip} barUpdated={updated}
+            mapCanEdit={canEdit} rail={rail} narrated={narrated} chip={chip} barUpdated={updated}
           />
         </Suspense>
       </DetailErrorBoundary>

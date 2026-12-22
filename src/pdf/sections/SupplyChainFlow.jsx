@@ -13,6 +13,7 @@
  * Behind the pdfVisualChains flag. Pure presentational; no data derivation
  * (consumes economicState.activeChains, the same source the web panel uses).
  */
+import { printedGroupingOf } from '../../data/categoryVocabulary.js';
 import { View, Text } from '@react-pdf/renderer';
 import { type, palette, pt } from '../theme.js';
 import { SUPPLY_CHAIN_NEEDS } from '../../data/supplyChainData.js';
@@ -325,4 +326,3 @@ function exportedAsPrinted(output, printed) {
   return !!name && (printed || []).some((ex) => tradeMarkOf(goodText(ex)).label.trim().toLowerCase() === name);
 }
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
-import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // LISTS W2: a chain's need as printed

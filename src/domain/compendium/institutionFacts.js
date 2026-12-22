@@ -27,6 +27,7 @@ import { INSTITUTION_SERVICES } from '../../data/institutionServices.js';
 import { SUPPLY_CHAIN_NEEDS } from '../../data/supplyChainData.js';
 import { RESOURCE_CHAINS } from '../../data/resourceChains.js';
 import { getBaseChance } from '../../generators/institutionProbability.js';
+import { goodNamePrinted } from '../display/goodNamesPrinted.js';
 
 /** lower-cased name -> the tier the catalogue places it at (first placement wins). */
 const TIER_BY_NAME = new Map();
@@ -83,6 +84,28 @@ function priorityLifting(name, category, tier) {
     .sort((a, b) => b.lifted - a.lifted || Number(OWN_GROUP[b.word] === category) - Number(OWN_GROUP[a.word] === category));
   return best.lifted > chance({}) ? best.word : null;
 }
+const AMERICAN = Object.freeze({ armor: 'armour', jewelry: 'jewellery' });
+/** @param {string} w */
+const stem = (w) => w.replace(/s$/, '');
+/**
+ * Each good once, and each with a capital (the second pass's row 398): a later good whose every word an earlier one already
+ * holds is left out ("pottery" after "Pottery and ceramics"), and the rest take a capital and the British spelling.
+ * @param {ReadonlyArray<string>} outs @returns {string[]}
+ */
+function flowsPrinted(outs) {
+  /** @type {string[]} */
+  const out = [];
+  /** @type {string[][]} */
+  const held = [];
+  for (const raw of outs) {
+    const good = String(goodNamePrinted(raw)).replace(/\b(armor|jewelry)\b/gi, (w) => AMERICAN[/** @type {keyof typeof AMERICAN} */ (w.toLowerCase())]);
+    const words = good.toLowerCase().split(/[^a-z\u00c0-\u024f]+/).filter(Boolean).map(stem);
+    if (held.some((other) => words.every((w) => other.includes(w)))) continue;
+    held.push(words);
+    out.push(good.charAt(0).toUpperCase() + good.slice(1));
+  }
+  return out;
+}
 
 /**
  * @typedef {Object} InstitutionFacts
@@ -113,7 +136,7 @@ export function institutionFacts(inst) {
     size: TIER_BY_NAME.get(key) || null,
     backing: backing && backing.length ? backing : null,
     services: services && services.length ? services : null,
-    flowsInto: outs && outs.length ? [...outs] : null,
+    flowsInto: outs && outs.length ? flowsPrinted(outs) : null,
     priority: inst?.required ? null : priorityLifting(name, String(inst?.category || ''), TIER_BY_NAME.get(key) || null),
   };
 }

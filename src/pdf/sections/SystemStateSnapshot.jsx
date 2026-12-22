@@ -22,7 +22,7 @@ import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline, HairRule } from '../primitives/Dense.jsx';
 import { type, palette, space, pt, swatch } from '../theme.js';
 import { BAND_COLOR, BAND_HINT, dimensionScaleNote } from '../../domain/state/bands.js';
-import { causalBandWord, deriveCausalState, SYSTEM_VARIABLES, VARIABLE_LABEL } from '../../domain/causalState.js';
+import { foundationWord, deriveCausalState, SYSTEM_VARIABLES, VARIABLE_LABEL } from '../../domain/causalState.js';
 import { activeConditionWords, conditionsSentence } from '../../domain/display/conditionWords.js';
 import { foundationBandShown } from '../../domain/display/foundationBandShown.js';
 import { humanize } from '../lib/format.js';
@@ -146,7 +146,7 @@ function CausalSubstrate({ settlement, vm }) {
                 bands as problem terms (Rampant / Acute / Elevated); the other 15
                 variables are unchanged. The colour was already correct. */}
             <Text style={{ ...type.label_em, fontSize: pt['7.5'], color, width: 60 }}>
-              {tokenCase(causalBandWord(row.name, row.band))}
+              {tokenCase(foundationWord(row.name, row.band))}
             </Text>
             <Text style={{ ...type.caption, fontSize: pt['7'], color: palette.faint, width: 22 }}>{row.score}</Text>
             {row.why && (

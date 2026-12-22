@@ -21,6 +21,7 @@
  *     — pre-shaped slices.
  */
 
+import { terrainPrinted } from '../../domain/display/terrainPrinted.js';
 import { flag } from '../../lib/flags.js';
 import { plotHookText } from '../../lib/proseSeams.js';
 import { collectPlotHooks } from '../../domain/dossier/plotHooks.js';
@@ -238,7 +239,7 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
       tierKey:      s?.tier || null,
       population:   s?.population || 0,
       dominantRace: s?.dominantRace || s?.race || null,
-      terrain:      s?.resourceAnalysis?.terrain || s?.terrain || null,
+      terrain:      terrainPrinted(s?.resourceAnalysis?.terrain || s?.terrain || null),
     },
     crisis: stress.length > 0 ? {
       active: true,
@@ -298,7 +299,7 @@ function identitySlice(s, canonical = s) {
     tierKey:        s?.tier || null,
     population:     s?.population || 0,
     dominantRace:   s?.dominantRace || s?.race || null,
-    terrain:        s?.resourceAnalysis?.terrain || s?.terrain || null,
+    terrain:        terrainPrinted(s?.resourceAnalysis?.terrain || s?.terrain || null),
     layout:         s?.spatialLayout?.layout || null,
     age:            s?.history?.age || null,
     tradeAccess:    s?.config?.tradeRouteAccess || null,

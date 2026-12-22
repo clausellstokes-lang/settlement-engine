@@ -11,6 +11,8 @@ import { galleryMemberKey } from '../../domain/display/publicSafe.js';
 import { cardPartAddress } from '../../domain/editKit/partFields.js';
 import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { personOf } from '../new/tabs/peopleView.js';
+import { cardFirstOfWeights } from '../../domain/display/cardStandingRead.js';
+import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
 import { orderByName, orderByGroup } from '../../design/organic/lookOrder.js';
 import { printedGroupingOf } from '../../data/categoryVocabulary.js';
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js';
@@ -46,8 +48,8 @@ import './townPages.css';
  * grouped as the Institutions page groups them; the role, filtered to the house picked (its own face; every role unaffiliated)
  * and further as one types, or typed; then the add, its first step, and the traits after it. A role a person already holds is
  * offered as any other: the door takes a second holder (measured: no refusal for it), and the page never refuses what the door
- * allows. The sections, by name only, are the bookmark's links: Name, Temperament, Goal, Secret, Presentation, Hook, Tie,
- * Standing, Title (the last two read-only: the engine's working); a new person's Affiliation and Role join them; where the
+ * allows. The sections, by name only, are the bookmark's links: Name, Temperament, Goal, Secret, How they deal, Hook, Tie,
+ * Standing, Title (the last two read-only: the engine's working; these three only where there is something to say under them, row 435); a new person's Affiliation and Role join them; where the
  * person holds a constraint, its section stands before the last, a part as the hook is (REMOVING 1, (z); the owner's word of 2026-12-18, all
  * of an NPC on the one page): the words written beside the record before are what its line opens with (olderWords.js). LAST, "Delete" (REMOVING 1, (l); the owner's words of about 07:56 UTC on 2026-12-22): at "Yes" the page's one step is the
  * person's removal, its other steps left out, and "No" brings them back; Save deletes. The looks, the tell and the speech are never offered. Codes are never printed (copy/townPages.js).
@@ -94,7 +96,7 @@ function emptied(card, key) {
 }
 /** Each part's heading as "What changes" names it (a part's words are never printed there). */
 const PART_HEAD = Object.freeze({ name: W.name, 'temperament:temperament': W.temperament, 'temperament:flaw': W.flaw, 'goal:short': W.goalShortPart,
-  'goal:long': W.goalLongPart, secret: W.secretHead, presentation: W.presentation, hook: W.hook, tie: W.tie, constraint: W.constraint });
+  'goal:long': W.goalLongPart, secret: W.secretHead, presentation: W.dealing, hook: W.hook, tie: W.tie, constraint: W.constraint });
 /** The secret line: drawn on the maker's own editing page alone; no reader's page and no preview draws a word of it; read by the
  * chair by message.
  * @param {any} c @returns {string} */
@@ -112,7 +114,7 @@ const SECTIONS = Object.freeze([
   ['temperament', W.temperament, [['temperament', null], ['flaw', W.flaw]]],
   ['goal', W.goalHead, [['goal-short', W.goalShort], ['goal-long', W.goalLong]]],
   ['secret', W.secretHead, [['secret', null]]],
-  ['presentation', W.presentation, [['presentation', null]]],
+  ['presentation', W.dealing, [['presentation', null]]],
   ['hook', W.hook, [['hook', null]]],
   ['tie', W.tie, [['tie', null]]],
 ]);
@@ -179,7 +181,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
       .then((boundary) => boundary.loadGenerationLawPayloads())
       .then(() => Promise.all([import('../../domain/townEdit/personAttribute.js'), import('../../domain/townEdit/addPerson.js'), import('../../domain/townEdit/typedWords.js')]))
       .then(([attributes, adding, words]) => { if (live) setDomain({ options: attributes.personAttributeOptions, roles: adding.addablePersonRoles(), nameMax: adding.TYPED_NAME_MAX, bound: adding.typedBound, drawNew: words.drawPoolName, drawName: attributes.drawNameOption }); })
-      .catch(() => { if (live) setOpenFault('door_unavailable'); });
+      .catch(() => { if (live) setOpenFault('page_unavailable'); });
     return () => { live = false; };
   }, []);
 
@@ -195,9 +197,18 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
       const all = emptied(card, key) && listed.current ? domain.options({ ...shownTown, npcs: shownTown.npcs.map((p) => (p === card ? emptied(card, key) : p)) }, card.id, attribute, part ? { part } : {}) : listed;
       const mine = new Set([...listed.options, ...(all.ok && all.options.includes(listed.current) ? [listed.current] : [])]);
       const from = all.ok && mine.size > listed.options.length ? all : listed;
-      const ready = from.options.filter((/** @type {string} */ o) => mine.has(o));
-      const stands = key === 'constraint' && older !== null ? older : listed.current;
-      out[key] = { ...listed, ready, inUse: ready.includes(stands) ? stands : null, rowOf: new Map((from.rows || []).map((/** @type {any} */ r, /** @type {number} */ i) => [from.options[i], r])) };
+      const rowOf = new Map((from.rows || []).map((/** @type {any} */ r, /** @type {number} */ i) => [from.options[i], r]));
+      let ready = from.options.filter((/** @type {string} */ o) => mine.has(o));
+      let stands = key === 'constraint' && older !== null ? older : listed.current;
+      if (key === 'presentation') {
+        // HOW THEY DEAL (row 434): read by its line, pressed by its row's own key; one choice for one printed line, the one in use before the rest
+        const lineOf = (/** @type {string} */ o) => String(rowOf.get(o)?.behaviour || '');
+        const now = String(card.presentation?.behaviour || '');
+        stands = lineOf(listed.current) === now ? listed.current : ready.find((/** @type {string} */ o) => lineOf(o) === now) ?? null;
+        const all = ready;
+        ready = all.filter((/** @type {string} */ o, /** @type {number} */ i) => lineOf(o) && (o === stands || (lineOf(o) !== now && all.findIndex((/** @type {string} */ x) => lineOf(x) === lineOf(o)) === i)));
+      }
+      out[key] = { ...listed, ready, inUse: ready.includes(stands) ? stands : null, rowOf };
     }
     return out;
   }, [domain, shownTown, card, older]);
@@ -258,7 +269,8 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   /** The six that stand go on standing when one of them, or the maker's own words, goes in. */
   const stay = (key) => { const l = lists[key]; if (l) setDealt((d) => ({ ...d, [key]: keepHand(handNow(l.ready, l.inUse, d[key]), d[key]) })); };
   /** A ready one goes in. The record's own line, under older words that stand over it, is no choice of the lister's: it goes in as it is written. */
-  const choose = (key, attribute, part, value, written = undefined) => step({ kind: 'set-person-attribute', id: card.id, attribute, ...(part ? { part } : {}), ...(lists[key]?.current === value ? { typed: value } : { value }) }, written);
+  const choose = (key, attribute, part, value, written = undefined) => step({ kind: 'set-person-attribute', id: card.id, attribute, ...(part ? { part } : {}),
+    ...(lists[key]?.current === value ? { typed: key === 'presentation' ? String(lists[key].rowOf.get(value)?.behaviour || '') : value } : { value }) }, written);
   const pick = (key, value, written = undefined) => {
     const [, attribute, part] = /** @type {any} */ (partOf(key));
     if (DEALT.has(key)) stay(key);
@@ -270,7 +282,9 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     const listed = lists[key];
     const plain = String(words).trim().replace(/ {2,}/g, ' ');
     if (key === 'name') return step({ kind: 'set-person-attribute', id: card.id, attribute, value: words }, `line:${key}`);
-    if (plain && listed && listed.options.includes(plain)) return pick(key, plain, `line:${key}`);
+    // how they deal is read by its line, and pressed by its row's own key (row 434)
+    const asKey = key === 'presentation' ? listed?.rows?.find((/** @type {any} */ r) => r.behaviour === plain)?.impression : listed?.options.includes(plain) ? plain : undefined;
+    if (plain && asKey !== undefined) return pick(key, asKey, `line:${key}`);
     if (DEALT.has(key)) stay(key);
     return step({ kind: 'set-person-attribute', id: card.id, attribute, ...(part ? { part } : {}), typed: words }, `line:${key}`);
   };
@@ -389,11 +403,14 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const heading = fresh ? W.addPerson : (card?.name || '');
   const nameOf = (id) => (Array.isArray(shownTown?.npcs) ? shownTown.npcs : []).find((p) => p && String(p.id) === String(id))?.name || '';
   const instName = (name) => institutionDisplayNameShownIn(String(name || ''), town) || String(name || '');
-  // both as the person's own card prints them: a ruler by the ruler's title, anyone else by their role; each begins with a capital
+  // ALONE ON THIS PAGE the line says whom the person leads (row 436); the title as the person's own card prints it: a ruler by the ruler's
+  // title, anyone else by their role; each begins with a capital
   const engine = useMemo(() => {
     if (!card || !shownTown) return null;
     const own = personOf(card, { page: shownTown, town: shownTown, reader: false, placeNames: null, canAuthorNpc: false, editMode: false });
-    return { standing: cap(own.standingWords || ''), title: cap(own.titled || own.nativeRole || (typeof card.title === 'string' ? card.title : '')) };
+    const standing = orderByName(cardFirstOfWeights(card, shownTown), (p) => p.power)
+      .map((p) => cap(`first of ${powerNameWithArticle(p.power)}${p.weightHere ? `, ${p.weightHere}` : ''}`)).join('; ');
+    return { standing, title: cap(own.titled || own.nativeRole || (typeof card.title === 'string' ? card.title : '')) };
   }, [card, shownTown]);
   const off = working || !!aside; // while "Delete" stands at "Yes" the rest of the page rests
 
@@ -416,14 +433,15 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   /** One part: its line (the tie: who stands now) with its die in the same row, then each option to pick. */
   const roll = (key, sub, labelId) => {
     const listed = lists[key];
-    const words = (option) => (key === 'tie' ? nameOf(option) : option);
+    const words = (option) => (key === 'tie' ? nameOf(option) : key === 'presentation' ? String(listed?.rowOf.get(option)?.behaviour || '') : option);
     // what stands now: the goal through the one door, the secret on the maker's page alone, the rest as the lister reads it
     const goalPart = GOAL_PART[/** @type {keyof typeof GOAL_PART} */ (key)];
     const shown = goalPart ? (listed && card ? String(npcGoalShownOf(shownTown, card).goal?.[goalPart] || '') || null : null)
       : key === 'secret' ? (listed && card ? secretWordsOf(card) || null : null)
       : key === 'constraint' && older !== null ? older || null
+      : key === 'presentation' ? (listed && card ? String(card.presentation?.behaviour || '') || null : null)
       : listed ? listed.current : null;
-    const standing = shown ? String(words(shown)) : '';
+    const standing = shown ? String(key === 'tie' ? words(shown) : shown) : '';
     // A TO Z BY THE LINE PRINTED (LISTS 1, rows 16 to 18), the chosen one in its place with its mark. The drawn copy alone is sorted: the
     // lister's own order is the die's, and the note under a line is found by its option, never by its place. The free names are the die's
     // alone and no list of them is drawn, so they are not sorted at each letter
@@ -431,9 +449,9 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     // whom a tie stands with now, whom the lister leaves out, stands among the rest
     const withWhom = key === 'tie' ? orderByName([...new Set([...(shown ? [String(shown)] : []), ...options])], words) : [];
     const ownId = sub ? `tp-part-${key}` : labelId;
-    const bound = key === 'name' ? domain?.nameMax : domain?.bound(LINE_OF[key], listed ? listed.options : []);
+    const bound = key === 'name' ? domain?.nameMax : domain?.bound(LINE_OF[key], key === 'presentation' ? (listed?.rows || []).map((/** @type {any} */ r) => r.behaviour) : listed ? listed.options : []);
     // the chosen blot: the option the line holds, its words unchanged
-    const chosen = (option) => key === 'tie' ? !!shown && option === shown : drafts[key] === undefined && !!shown && option === shown;
+    const chosen = (option) => key === 'tie' ? !!shown && option === shown : drafts[key] === undefined && !!shown && words(option) === shown;
     return (
       <div key={key} className="tp-part" data-town-part={key}>
         {sub && <p className="tp-changes__label" id={ownId}>{sub}</p>}
@@ -462,9 +480,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
               const r = listed?.rowOf.get(option) ?? null;
               return (
                 <li key={option} className="tp-item" data-town-choice={option}>
-                  <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={chosen(option)} disabled={off} onClick={() => { if (option !== shown) pick(key, option); else setDrafts(({ [key]: _gone, ...rest }) => rest); }}>{words(option)}</Button>
-                  {key === 'presentation' && r?.disposition && <p className="tp-note">{`${W.disposition}: ${r.disposition}`}</p>}
-                  {key === 'presentation' && r?.behaviour && <p className="tp-note">{`${W.dealing}: ${r.behaviour}`}</p>}
+                  <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={chosen(option)} disabled={off} onClick={() => { if (words(option) !== shown) pick(key, option); else setDrafts(({ [key]: _gone, ...rest }) => rest); }}>{words(option)}</Button>
                   {key === 'secret' && r?.stakes && <p className="tp-note">{r.stakes}</p>}
                 </li>
               );
@@ -526,7 +542,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
             {fresh && section('role', W.role, card ? <p className="tp-name tp-current">{[...(domain?.roles || []), ...(houseFace ? [houseFace] : [])].includes(String(card.role)) ? roleWords(String(card.role)) : String(card.role || '')}</p> : (
               <>
                 <div className="tp-part" data-town-part="role">
-                  <textarea className="tp-line-edit" rows={1} value={role} maxLength={domain?.bound('role', domain?.roles.map(roleWords))} aria-labelledby="tp-person-role-head" disabled={working || !domain}
+                  <textarea className="tp-line-edit" rows={1} value={role} placeholder={W.choosePlaceholder} maxLength={domain?.bound('role', domain?.roles.map(roleWords))} aria-labelledby="tp-person-role-head" disabled={working || !domain}
                     onBlur={settle} onChange={(e) => { mark('new-role'); setRole(e.target.value.replace(/[\r\n]+/g, ' ')); }} onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
                   <NameChoice key={institution} groups={roleGroups} chosen={roleOptions.find((r) => roleWords(r) === role) ?? null} onChoose={(r) => { mark(); setRole(roleWords(r)); }}
                     labelledBy="tp-person-role-head" find={W.findRole} example={W.searchRoles} disabled={working} />
@@ -534,9 +550,9 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
                 <p className="tp-act"><Button variant="secondary" size="sm" disabled={working || !role.trim() || !domain} onClick={add}>{W.add}</Button></p>
               </>
             ))}
-            {card && SECTIONS.filter(([id]) => id !== 'name').map(([id, words, parts]) => section(id, words, parts.map(([key, sub]) => roll(key, sub, `tp-person-${id}-head`))))}
-            {card && engine && section('standing', W.standing, engine.standing ? <p className="tp-current">{engine.standing}</p> : null)}
-            {card && engine && section('title', W.title, engine.title ? <p className="tp-current">{engine.title}</p> : null)}
+            {card && SECTIONS.filter(([id]) => id !== 'name' && (id !== 'tie' || lists.tie?.current || lists.tie?.options?.length)).map(([id, words, parts]) => section(id, words, parts.map(([key, sub]) => roll(key, sub, `tp-person-${id}-head`))))}
+            {card && engine?.standing && section('standing', W.standing, <p className="tp-current">{engine.standing}</p>)}
+            {card && engine?.title && section('title', W.title, <p className="tp-current">{engine.title}</p>)}
             {card && constrained && section('constraint', W.constraint, roll('constraint', null, 'tp-person-constraint-head'))}
             {card && !fresh && section('delete', W.deleteHead, <DeleteChoice question={deleteQuestion(String(card.name || ''))} yes={!!aside} disabled={working} onChoose={onDelete} />)}
           </div>

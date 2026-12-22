@@ -6,6 +6,7 @@
  * organic.css under .oc-* classes reading the var(--oc-*) tokens, so a component
  * carries no raw colours/sizes and field mode is a single class swap upstream.
  */
+import { curlyNode } from './curlyNode.js'; // NEW WORDS 6: a settlement's page prints the curly mark
 import '../../styles/a11yLazy.css';
 import '../../styles/organicKit.css'; // the kit's sheet, loaded with the kit (CURES REDS 2, unit 6)
 
@@ -17,7 +18,7 @@ import '../../styles/organicKit.css'; // the kit's sheet, loaded with the kit (C
  */
 export function Surface({ field = false, posture, as: Tag = 'div', className = '', children, ...rest }) {
   const cls = ['oc-surface', field ? 'oc-field' : '', className].filter(Boolean).join(' ');
-  return <Tag className={cls} data-posture={posture} {...rest}>{children}</Tag>;
+  return <Tag className={cls} data-posture={posture} {...rest}>{/\blk-page\b/.test(className) ? curlyNode(children) : children}</Tag>;
 }
 
 /** Display heading — the period voice at 24px+ (size: 'xl'|'l'|'m'|'s'). */

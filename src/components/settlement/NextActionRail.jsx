@@ -112,7 +112,7 @@ export default function NextActionRail({ settlement, save, handlers, simulated =
         open={confirmRegen}
         tone="warning"
         title="Narrate again?"
-        body="The narrative is replaced, and this spends credits. The chronicle is kept."
+        body={`The narration is replaced, and this spends ${getAiCostForModel('narrative', modelPreference)} credits. This cannot be undone.`}
         confirmLabel="Narrate again"
         onConfirm={() => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }}
         onCancel={() => setConfirmRegen(false)}

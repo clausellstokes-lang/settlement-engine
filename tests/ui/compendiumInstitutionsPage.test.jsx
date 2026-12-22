@@ -64,7 +64,7 @@ describe('H7 — the facts are read from the registries', () => {
 
   it('flows into are the outputs of the chains that process through the house', () => {
     const mill = institutionFacts({ name: 'Mill' }).flowsInto;
-    for (const g of ['Baked goods', 'Flour and meal', 'bread']) expect(mill).toContain(g);
+    for (const g of ['Baked goods', 'Flour and meal', 'Bread']) expect(mill).toContain(g);
     expect(institutionFacts({ name: 'Periodic market' }).flowsInto).toBeNull();
   });
 });

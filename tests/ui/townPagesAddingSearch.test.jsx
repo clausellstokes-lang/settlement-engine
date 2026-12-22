@@ -111,7 +111,7 @@ describe('"Add an institution": the field', () => {
     expect(names(container).some((n) => /^Bakers/.test(n))).toBe(true);
     type(container, 'zzqx');
     expect(rows(container)).toEqual([]);
-    expect(container.querySelector('[data-town-found="none"]').textContent).toBe('Nothing found.');
+    expect(container.querySelector('[data-town-found="none"]').textContent).toBe('No institution matches this search. Clear it to see the list.');
   }, 120_000);
 });
 

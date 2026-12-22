@@ -151,7 +151,7 @@ function Editing({ settlement }) {
     </EditKitContext.Provider>
   );
 }
-const DELTA = { directEffects: [{ label: 'Food', before: 'adequate', after: 'strained' }], preservedCanon: [{ type: 'npc', label: 'Mara' }] };
+const DELTA = { rippleEffects: [{ variable: 'food_security', bandBefore: 'adequate', bandAfter: 'strained' }], newEntities: [{ type: 'npc', id: 'n1', label: 'Mara' }] };
 const FINDINGS = { ok: false, summary: 'x', violations: [{ kind: 'invented_entity', field: 'f', key: 'k', label: 'A stranger', detail: 'Not in the town.' }, { kind: 'removed_entity', field: 'f', key: 'j', label: 'A lost one', detail: 'Gone.' }] };
 
 describe('every page a settlement\'s page opens', () => {
@@ -207,11 +207,11 @@ describe('every page a settlement\'s page opens', () => {
     await waitFor(() => expect(container.querySelector('[role="tab"]')).toBeTruthy());
     for (const t of [...container.querySelectorAll('[role="tab"]')]) { if (container.querySelector('#sf-tab-power')) break; fireEvent.click(t); }
     fireEvent.click(container.querySelector('#sf-tab-power'));
-    // (LISTS 1's base) a house's name opens the house's page in the tab's place (LINKS 1), no dialog: the name by its own mark
-    const link = await waitFor(() => { const b = container.querySelector('#sf-panel-power [data-institution-link]'); expect(b).toBeTruthy(); return b; }, { timeout: 20_000 });
+    // a house's name opens its entry on Institutions (LINKS 2), no page and no dialog of its own
+    const link = await waitFor(() => { const b = container.querySelector('#sf-panel-power [data-entity-type="institution"]'); expect(b).toBeTruthy(); return b; }, { timeout: 20_000 });
     fireEvent.click(link);
-    expect(document.querySelector('[data-institution-page]'), 'the house\'s page is open').toBeTruthy();
-    for (const f of foldsIn(document.body)) found.push(`a house's page: ${f}`);
+    await waitFor(() => expect(container.querySelector('#sf-panel-institutions'), 'the house\'s entry is open').toBeTruthy(), { timeout: 20_000 });
+    for (const f of foldsIn(document.body)) found.push(`a house's entry: ${f}`);
     expect(found).toEqual([]);
   }, 120_000);
 });

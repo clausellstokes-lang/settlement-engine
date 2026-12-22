@@ -191,7 +191,7 @@ describe('a hide written at a card\'s old address between the read and the recor
     fireEvent.click([...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === 'Cancel'));
     await settle();
     expect(closed).toBe(0);
-    expect(document.querySelector('[role="dialog"], [role="alertdialog"]')).not.toBeNull();
+    expect(document.querySelector('[data-question]')).not.toBeNull();
   });
 
   test('once the record has landed and a hide is still owed, leaving asks in words that say the town is saved and the hide is not', async () => {
@@ -209,10 +209,10 @@ describe('a hide written at a card\'s old address between the read and the recor
     await waitFor(() => expect(pageOf(container).querySelector('[data-town-save-fault="hides_owed"]')).not.toBeNull());
     fireEvent.click([...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === 'Cancel'));
     await settle();
-    const dialog = document.querySelector('[role="dialog"], [role="alertdialog"]');
+    const dialog = document.querySelector('[data-question]');
     expect(dialog).not.toBeNull();
-    expect(dialog.textContent).toContain('Leave before the hide is finished?');
-    expect(dialog.textContent).toContain('Your town is saved, but the power you hid is not yet hidden under its new name.');
+    expect(dialog.textContent).toContain('Leave before the power is hidden?');
+    expect(dialog.textContent).toContain('Your settlement is saved, but the power you hid is not yet hidden under its new name.');
     expect(dialog.textContent).not.toContain('Leave this edit?');
     expect(dialog.textContent).not.toContain('This edit is not saved and will be lost.');
     const buttons = [...dialog.querySelectorAll('button')].map((b) => b.textContent);

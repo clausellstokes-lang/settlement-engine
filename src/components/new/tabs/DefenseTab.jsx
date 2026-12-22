@@ -11,7 +11,7 @@ import {NarrativeNote} from '../NarrativeNote';
 import { arcaneDefenseOf, blockListsCrime, criminalOpNote, deriveDefenseReadiness, deriveSupportingCapabilities, deriveGuardAssessment, deriveDefenseVulnerabilities, deriveSafetyLine, criminalOpMark, DEFENSE_STRESS_STATUS, FOOD_STORES_DOOR, foodEnduranceLine } from '../../../domain/display/defenseDisplay.js';
 import EntityLink from '../../primitives/EntityLink.jsx';
 import { safetySeverityOf } from '../../../domain/display/safetySeverity.js';
-import { scoreBand } from '../../../domain/display/defenseScoreBands.js';
+import { scoreWordPrinted } from '../../../domain/display/townText.js'; import { scoreBand } from '../../../domain/display/defenseScoreBands.js';
 import { statusCase } from '../labelLadder.js';
 // THE DEFENSE DESK IS REACHED THROUGH ITS ONE CALLER (ARM 2), shared with the public prose
 // composer (SW-B7b): the reader owns all eight reads, each gated in its own statement.
@@ -432,7 +432,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
         <div className="lk-defense-threats">
           {threats.map(({label,assess},i)=>{
             const sc = threatScores[label]||0;
-            const badge = statusCase(scoreBand(sc));
+            const badge = scoreWordPrinted(scoreBand(sc));
             const rowLine = threatSentenceFor(label);
             // The bar is the kit's rating: its word the band, its rule filled to the score (the census's register row).
             const rating = { word: badge, level: sc };
@@ -620,7 +620,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
                cannot part again. The words, and the PDF's printed status, are unchanged
                except on 20-24, which now reads Underfunded on every surface at once. */
             const band = cap.score !== null && !STATUS_IS_THE_GRADE.includes(cap.label)
-              ? statusCase(scoreBand(cap.score)) : null;
+              ? scoreWordPrinted(scoreBand(cap.score)) : null;
             /* ⛔ AND THE NOTE IS THE OTHER PLACE THE GRADE CAN LAND. Economic Backing's
                middle band reads status "Adequate" over the note "Adequate upkeep, some
                shortfalls." — the same word twice, one line apart, which the band rule above
