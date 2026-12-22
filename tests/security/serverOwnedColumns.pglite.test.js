@@ -75,6 +75,7 @@ const COLUMN_CLASSES = Object.freeze({
     dossier_edits: 'SERVER', // 225 (EDIT MODE): the maker's edits, written by save_dossier_part alone
     shared_copy: 'SERVER', // 225 (EDIT MODE): the shared copy, written by update_shared_page alone
     shared_at: 'SERVER', // 225 (EDIT MODE): the time of the last press, written by update_shared_page alone
+    gallery_tile: 'SERVER', // 234: the tile the Gallery's lists read, written by the trigger alone
   }),
   saved_maps: Object.freeze({
     id: 'OWNER',

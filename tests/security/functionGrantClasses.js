@@ -80,6 +80,9 @@
  * ANYONE -1, NOBODY +2.
  * MAKERS (2026-12-21), by hand, by the grants migration 231 states (the chair's named order): list_gallery_by_maker_name(text,
  * bigint, timestamptz, uuid) ANYONE (revoked from public, granted to anon and authenticated by name, as 224's read). ANYONE +1.
+ * FIX 5 (2026-12-22), by hand, by the grants migration 234 states: _gallery_served_record(settlements) and _gallery_tile_of(settlements)
+ * NOBODY (each revoked from public, anon and authenticated; they run only inside the trigger, as its owner); _gallery_tile_kept() TRIGGER
+ * (revoked likewise). The functions 234 re-states keep their rows. NOBODY +2, TRIGGER +1.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -185,6 +188,9 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_entity_slug(text)": 'NOBODY',
   "_gallery_entity_text(jsonb,text[])": 'NOBODY',
   "_gallery_kept_entity_ids(jsonb)": 'NOBODY',
+  "_gallery_served_record(settlements)": 'NOBODY', // 234
+  "_gallery_tile_kept()": 'TRIGGER', // 234
+  "_gallery_tile_of(settlements)": 'NOBODY', // 234
   "_gallery_text_limits()": 'TRIGGER',
   "_gallery_unwrap_unkept_refs(text,text[])": 'NOBODY',
   "_gallery_stable_part(text)": 'NOBODY',

@@ -306,7 +306,8 @@ describe('the public lists read a long value once and never grow it', () => {
       for (const [value, served] of [['Rule of THE QUIET HAND', `Rule of ${PHRASE}`], [`${'x'.repeat(190)} The Quiet Hand`, null]]) {
         const data = lay(value);
         await record(CRESS.id, { name: 'Cresswell', ...data, powerStructure: { ...data.powerStructure, ...hiddenPowers(['The Quiet Hand']) } });
-        expect((await row('Cresswell'))[column], `${column}: ${value.length} characters`).toBe(served);
+        // 234: a label is the served record's, which holds no threat
+        expect((await row('Cresswell'))[column], `${column}: ${value.length} characters`).toBe(column === 'threat_level' ? null : served);
       }
     }
   });
