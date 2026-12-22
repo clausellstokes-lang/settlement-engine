@@ -26,12 +26,13 @@ export function useAddMarkShown(door) {
   return !!(kit.owner && door && !canon);
 }
 
-/** The page each adding action stands on, its kind and its words (R1: on that page and on no other). */
+/** The page each adding action stands on, its kind and its words (R1: on that page and on no other). Three of the pages change their kind,
+ * adding and taking out (REMOVING 1; the owner's words of about 07:56 UTC on 2026-12-22): their lines say so. */
 const ADDING_OF = Object.freeze({
-  institutions: ['institution', TOWN_PAGE_WORDS.actInstitution],
+  institutions: ['institution', TOWN_PAGE_WORDS.changeInstitutions],
   npcs: ['person', TOWN_PAGE_WORDS.actPerson],
-  crisis: ['crisis', TOWN_PAGE_WORDS.actCrisis],
-  economics: ['trade', TOWN_PAGE_WORDS.actTrade],
+  crisis: ['crisis', TOWN_PAGE_WORDS.changeCrises],
+  economics: ['trade', TOWN_PAGE_WORDS.changeTrade],
   rumors: ['rumours:add', TOWN_PAGE_WORDS.actRumour], // RUMOURS EDIT 1: "Add rumour" with the other adding actions
   // THE POWERS' PAGE (the owner's words of 08:21 UTC on 2026-12-22: "Change powers is a new one we'll add to action"): who rules, the
   // government and the powers' names; listed only while that page is open (powersPageOpen.js)
@@ -52,34 +53,6 @@ export function addingActOf(tab, door) {
   if (!of) return null;
   const [kind, words] = of;
   return { id: `town-add-${kind}`, words, onAction: () => door.open(kind), apart: true, townAdd: kind };
-}
-
-/** The page each removing action stands on: the four adding actions' own (REMOVING 1). */
-const REMOVING_OF = Object.freeze({
-  institutions: ['institution', TOWN_PAGE_WORDS.actRemoveInstitution],
-  npcs: ['person', TOWN_PAGE_WORDS.actRemovePerson],
-  crisis: ['crisis', TOWN_PAGE_WORDS.actRemoveCrisis],
-  economics: ['trade', TOWN_PAGE_WORDS.actRemoveTrade],
-});
-/** Does the settlement hold one? Read off the record alone, so that the bookmark loads nothing of the page's. @type {Readonly<Record<string, (s: any) => boolean>>} */
-const HOLDS_ONE = Object.freeze({
-  institution: (s) => (s?.institutions || []).length > 0,
-  person: (s) => (s?.npcs || []).length > 0,
-  crisis: (s) => [s?.stress].flat().some((e) => !!e?.type),
-  trade: (s) => (s?.economicState?.primaryExports || []).length + (s?.economicState?.primaryImports || []).length > 0,
-});
-
-/**
- * THE REMOVING ACTION OF A PAGE, FOR THE BOOKMARK (REMOVING 1, (a); the owner's words of 2026-12-18, "remove or add institutions,
- * crises, trade goods"): the line right under the page's adding action, where that line stands, and only where the settlement holds
- * one; not at a phone's width, by its own hook `data-town-remove`.
- * @param {string} tab the page's id @param {import('./townPagesOpen.js').TownPagesDoor | null} door @param {any} settlement the maker's own record
- */
-export function removingActOf(tab, door, settlement) {
-  const of = door ? REMOVING_OF[tab] : null;
-  if (!of || !HOLDS_ONE[of[0]](settlement)) return null;
-  const kind = `remove:${of[0]}`;
-  return { id: `town-remove-${of[0]}`, words: of[1], onAction: () => door.open(kind), townRemove: of[0] };
 }
 
 /**

@@ -1,17 +1,18 @@
-# REMOVING 1, STATE (lane/removing-2026-12-22, cut from 76fdb4ebf0)
+# REMOVING 1, STATE (lane/removing-2026-12-22, cut from 76fdb4ebf0; the governments' tip fafc0881b8 taken in by 4b964a9226)
 
-BUILT, the whole list (a) to (h):
-- 1f906e350a (d), (e), (g): `src/domain/townEdit/heldSeat.js` (a removal asks nobody who rules: the seat is held in every working),
-  `crownHeir.js` (the crown to the nearest kin; the government's name and title in the new ruler's form), `goneWords.js` and
-  `wordsAnew.js` (a crisis takes its goals, secrets, founding line, Overview note, house descriptions and trade marks along; a power
-  that left the list is named by no goal and no secret), `wholeName.js`.
-- 54efcc9d62 (a), (b), (c), (f): `TownAddingPage.jsx` is one page for both ways (kind `remove:<kind>`), `removingNames.js` hands it the
-  settlement's own names; the bookmark's line is `removingActOf` in `AddMark.jsx`; words in `src/copy/townPages.js`.
-- The commit after these: the ruler's cut of legitimacy is no longer laid twice at a step's end; powers' shares of two lists are never
-  mixed; three groups of figures are taken whole; pictures, measures and this page.
-- (h) read, not changed: Save writes the maker's own row alone; the hides are carried as they were (removePerson's R-9 case stands).
-CASES: `removalKeepsTheSeat` (d) two, (e) four and two more, `removalLeavesNoWords` two, `townRemovingPage` six (one a kind, one the phone).
-PICTURES: `pictures/remove-institution-1280.jpg`, `remove-npc-1280.jpg`, and the bookmark's two lines in `bookmark-*-1280.jpg`.
+BUILT, the order (k) to (p) with the owner's later words of 2026-12-22:
+- (k) 7bab10f2fc: "Change institutions", "Change trade goods", "Change crises" in the Actions, one page a kind that adds and takes out
+  (`TownAddingPage.jsx`, `heldNames.js`, `WhatChanges.jsx`); "Add NPC" and "Add rumour" stay; no "Remove" line anywhere.
+- (l) 614f1160dc: "Delete" is the last section of a person's page (`DeleteChoice.jsx`), "No" chosen; "Yes" shows what follows, Save deletes.
+- (m) 19692edd44, 614f1160dc, and the quills in the commit "a quill beside each rumour's eye": each rumour, forged or added, has its own
+  quill after its eye and its own page (`rumour:<id>`): its ready words, its NPCs, where it is heard, its truth, "Delete" last. The quill
+  at the head of the tab is gone. A deleted made rumour stands in `dmNotes.rumours.removed`; its showing is taken back in the same save.
+- (n) 19692edd44: "None" is the first choice of a tie; the person's own tie goes, the other's own tie stays.
+- The domain side, as before: 1f906e350a (the seat is held through every removal, the crown goes to the nearest kin, a crisis takes its
+  words along), and the commit that lays the ruler's cut of legitimacy once and never mixes shares and sums.
+CASES: `removalKeepsTheSeat` 8, `removalLeavesNoWords` 2, `townChangingPage` 5, `townPagesDelete` 3, one each in `rumourEdits` and
+`personAttributeTie`, and the re-aimed ones below.
+PICTURES at 1280, looked at: `pictures/change-institutions-1280.jpg`, `npc-delete-1280.jpg`, `rumour-1280.jpg`.
 
 MEASURE (`measure/measure.mjs`, 60 settlements, 293 removals; `measure/sequences.mjs`, about 960 removals in runs of seven):
 - No error, no refusal. The seat moved by a removal: before, 27 of 56 crises and 2 of 59 institutions; now only where Occupiers leave.
@@ -22,35 +23,42 @@ MEASURE (`measure/measure.mjs`, 60 settlements, 293 removals; `measure/sequences
   needed) and in words such as "iron tools". Each is told with its page.
 - Time of one removal, alone on this machine: city, person 0.03 s, crisis and goods up to 0.6 s, institution up to 0.9 s; metropolis,
   institution up to 1.3 s. While it works the column says "Working...".
+- After the governments' tip was taken in: 96 crises removed on 96 more settlements, none refused; the seat moves only when the Occupiers
+  leave, and no council outlives its crisis.
 
-HELD, by the chair's message after e2b7ac9a17 (the owner changed the design of removing): the four separate removing pages and their
-"Remove ..." lines in the bookmark, as they stand in 54efcc9d62; not built further, nothing deleted. The new shape is one page a kind
-that adds and removes, and "Delete" on the page of an NPC and of a rumour. The domain side stands whole and is needed.
+DECIDED HERE, each small and open to a word:
+- A rumour the share can never show has no eye; it has its quill all the same, else it could be neither edited nor deleted.
+- "Add rumour" shows the rumour being added and no longer every other rumour, since each has its own page.
+- A new person's and a new rumour's page say only "To keep a way back, take a snapshot first ...": what is added there can now be deleted.
+- A name with numbers ("Craft guilds (5-15)") is never parted inside its numbers; the people search on a rumour says "Search people".
 
-NOT AS THE LETTER, OR LEFT OPEN:
-- Where the ruler is the only one of the power (10 of 60, thorps mostly) R-7 finds nobody: the seat stays empty and the page says so.
-- "What changes" also names the government and who rules where either changes, as the page behind the quill on Power does.
-- In a settlement of custom content only people can be removed; the other three say "... so nothing can be removed here."
+LEFT AS IT IS, told:
+- Taking out an export can leave an income line that names the good (3 of 58, "Coal Sales"); the page says so before Save.
+- Some stored exports are not printed on Economics ("Wild honey"; up to 5 in a city), so they are not on the page either.
+- Where the ruler is the only one of the power (thorps mostly) the seat stays empty, and the page says so.
+- On a rumour's page who is named and where it is heard are still drop-down lists, as RUMOURS EDIT 1 built them.
+- In a settlement of custom content only people can be taken out.
 
-FOR STRIKING (new words): "Also removed"; "Working..."; "{name} is still named on {pages}."; "Your own words on {pages} still name {name}.";
-"This is no longer in {town}."; "Search this list: {a name of the list}"; the lines of `leftPlace` under WHAT A REMOVAL LEAVES.
+FOR STRIKING (new words): "Also removed"; "Rumour" (the page's heading); "NPCs" (its section); "Working..."; "{name} is still named on
+{pages}."; "Your own words on {pages} still name {name}."; the lines of `leftPlace` under WHAT A REMOVAL LEAVES.
 
 RE-AIMED, under the owner's signing of 19:28:49 UTC on 2026-12-20:
-- `houseCrisis.test.js`, remove-crisis: old, the history equal; new, equal but for the founding's line about the removed crisis (cee1df9ccb).
-- `townPagesAddingActions.test.jsx`: old, the adding line last; new, last but for the removing line under it (b05a7f8e19).
-- `townPagesYesNo.test.jsx`, the pin of the sentence of (f), in its sentence's commit (54efcc9d62).
+- `houseCrisis.test.js`, remove-crisis: the history equal, now but for the founding's line about the removed crisis (cee1df9ccb).
+- `townPagesPersonDice`: a tie's list A to Z, now "None" first and then A to Z (2a81989c55).
+- `townRumoursPage`: "Remove" on an added rumour, now "Delete", "Yes" on every one (e66ef05bfe); the one quill, now one a rumour.
+- `townPagesAddingActions`, `CrisisMark`, `TradeMark`, `OpenList`, `YesNo`, `WeightWarn`: the "Add ..." words and an empty choice, now the
+  "Change ..." words and the settlement's own names chosen (2ebcfcef84); `noFoldOnASettlementsPage`: none pressed, now the own names.
+- HELD FOR READER 5: `tests/security/townPagesPersonOneDoor.test.jsx:104`, 'Delete' at the end of the list, by the chair's word (387fc5dfdb).
+- `removalKeepsTheSeat` (my own case): the town with a council is now one whose holder raises it.
 
 RED, NOT SORTED:
-- `personAttributeSecret.test.js`: "some want is refused beside a new secret", expected more than 0, got 0.
-- `tests/security/townPagesConnectionsReaders.pglite.test.jsx`, (PC) the readers' side: no line "Connection: ..." on the Gallery page.
-  It adds people by the door and reads the served record; neither the adding of a person nor the readers' road is changed here.
-- Time run out at 20 s while other runs were at work, two cases that add a person first: `removePerson` ("R-9's pin"), `houseRemove` ("a
-  person the maker placed there"). The same add takes 0.06 s outside the test runner; the like case of `houseAdd` passed later.
+- `tests/security/townPagesConnectionsReaders.pglite.test.jsx`, (PC): red at 76fdb4ebf0 too (1 failed, 2 passed there).
+- `personAttributeSecret`: "some want is refused beside a new secret", got 0.
+- `playerFilesAtRest` (f), names `briefs/composers.js`; `finalLinesPrintGate` ARM 3b, names `DossierSearchBar.jsx`; `proseNumerics` (4), names
+  `OutputContainer.jsx` and the account pages; `noClampOnDossierText` ARM 2b; `silentFamilyRenders`; `dossierWordsHold`. None of these
+  files is changed here.
+- `seatChainHolder` (9) and `seatHatsFace127` (3): the births of their seeds; run after the governments' tip was taken in.
+- Time run out at 20 s beside other runs, and passed when given longer: `removePerson` (R-7 A3, R-9's pin), `houseRemove` ("a person the
+  maker placed there"), `houseAdd` ("a town that took an added person first").
 
-SEEN:
-- No other sentence of the site says that nothing can be removed (grep of the copy, the Guide, the pages).
-- The battery's "town" for a city stands in the culture's line on defence, from the birth.
-- An old tension of the history can still speak of a removed crisis; the history is held by rule, and the page says so.
-- The narrated copy of a settlement is not touched by any act of the town editor.
-
-RESUME PLAN: wait for the chair's full order on the new shape; nothing else is left to build. The governments' lane still stood at 76fdb4ebf0 at the end, so there was nothing of it to merge. At the join, take the lane whole; it holds no guarded path.
+RESUME PLAN: nothing is left to build. At the join take the lane whole; one guarded file is touched, named above.

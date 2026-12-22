@@ -28,9 +28,14 @@ const Name = memo(function Name({ entry, on, onPress, says }) {
     <Button {...face(on, entry.fits)} aria-pressed={on} aria-label={entry.fits ? undefined : notForgedSpoken(entry.name)}
       data-town-choice={entry.key} data-town-red={entry.fits ? undefined : ''}
       onPointerEnter={(e) => says.enter(e, key)} onPointerLeave={(e) => says.leave(e, key)} onFocus={() => says.focus(key)} onBlur={() => says.blur(key)}
-      onClick={() => { says.press(key); onPress(entry, !on); }}>{entry.name}</Button>
+      onClick={() => { says.press(key); onPress(entry, !on); }}>{inOneRow(entry.name)}</Button>
   );
 });
+
+/** A run of numbers in a name ("Craft guilds (5-15)") is never parted between two rows: word joiners hold its hyphen. @param {string} name */
+function inOneRow(name) {
+  return name.replace(/(\d)-(\d)/g, '$1\u2060-\u2060$2');
+}
 
 /**
  * The names of one group, one run.
@@ -73,7 +78,7 @@ export function Told({ teller, explain }) {
   );
 }
 
-/** The one line at the head of a page's names; only the words "in red" are in red. @param {{ town: string }} props */
+/** The one line at the head of a page's names: what stands in black, and what in red; only the words "in red" are in red. @param {{ town: string }} props */
 export function RedKey({ town }) {
-  return <p className="tp-key" data-town-red-key="">{W.redKeyBefore}<span className="tp-key__red">{W.redKeyRed}</span>{W.redKeyAfter.replace('{town}', town)}</p>;
+  return <p className="tp-key" data-town-red-key="">{W.redKeyBefore.replace('{town}', town)}<span className="tp-key__red">{W.redKeyRed}</span>{W.redKeyAfter}</p>;
 }

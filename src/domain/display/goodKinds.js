@@ -81,3 +81,22 @@ const KIND_OF = new Map(Object.entries(GOODS_OF_KIND).flatMap(([kind, names]) =>
 
 /** The kind a good stands under; the empty word for a good the table does not hold. @param {string} label a stored or a printed name @returns {string} */
 export const kindOfGood = (label) => KIND_OF.get(String(goodNamePrinted(label))) || '';
+
+/** The words by which a good the table does not name is told, asked in this order (REMOVING 1). */
+const BY_WORDS = Object.freeze([
+  ['Services', /\b(?:services|tourism|revenue|route maps|capital)\b/i],
+  ['Processed food', /\b(?:mead|ale|must|grapes)\b/i],
+  ['Luxury', /\b(?:incense|ritual|votive|libations?|vestment|silver|amber|gemstones?|luxury|bullion|sacred)\b/i],
+  ['Manufactured', /\b(?:fittings|arms|arrowheads|weapons|armou?r|rims|gear|cloth|textiles|rope|candles|paper|inks?|vessels|pottery|metalwork|tools)\b/i],
+  ['Agricultural', /\b(?:livestock|grain|herbs|forage|horses|game)\b/i],
+]);
+
+/**
+ * The kind of a good a settlement already has, whose words the forge may have written for it alone ("Iron ore (local iron mines
+ * exhausted)", "Rope and sailcloth"): by the table, then without what stands in brackets, then by its words; what is left is a material.
+ * @param {unknown} label @returns {string} one of the six, never none
+ */
+export function kindOfHeldGood(label) {
+  const words = String(label ?? '');
+  return kindOfGood(words) || kindOfGood(words.replace(/\s*\([^)]*\)\s*$/, '')) || BY_WORDS.find(([, re]) => /** @type {RegExp} */ (re).test(words))?.[0].toString() || 'Raw materials';
+}

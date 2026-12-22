@@ -63,11 +63,11 @@ const openCrisis = async (container) => {
 // crisis" is a line of the bookmark's actions, drawn wherever the door would open, WITH OR WITHOUT Edit mode; the Crisis page with no
 // crisis prints one line, "No crisis at present."). Was: one plus at the top of the Crisis page, named "Add a crisis", before the
 // first crisis; and, with no crisis, the page listed for the maker drawing the plus alone (no words). Now: the page holds no adding
-// mark and no heading of its own; with no crisis it is listed and prints the one line; the bookmark holds "Add crisis"; with Edit
+// mark and no heading of its own; with no crisis it is listed and prints the one line; the bookmark holds "Change crises"; with Edit
 // mode on and off (the row "the maker's page out of Edit mode" moved here from the readers below, by R1 (b)).
 const bookmarkAdding = () => [...document.querySelectorAll('[data-town-add]')].map((m) => [m.getAttribute('data-town-add'), m.textContent, !!m.closest('.lk-dr__verbs')]);
 describe('the crises\' adding action on the maker\'s own saved page (the bookmark\'s, no plus)', () => {
-  test.each([['maker'], ['maker-reading']])('a town with crises (%s): no plus on the Crisis page; "Add crisis" in the bookmark', async (kit) => {
+  test.each([['maker'], ['maker-reading']])('a town with crises (%s): no plus on the Crisis page; "Change crises" in the bookmark', async (kit) => {
     const { container } = await draw(crisisTown(), { kit, props: { readOnly: true, saveId: 's1' } });
     expect(await openCrisis(container)).not.toBeNull();
     const page = await screen.findByTestId('crisis-tab');
@@ -77,7 +77,7 @@ describe('the crises\' adding action on the maker\'s own saved page (the bookmar
     expect(page.textContent).not.toContain('No crisis at present.');
     const lines = bookmarkAdding();
     expect(lines.length).toBeGreaterThan(0);
-    for (const line of lines) expect(line).toEqual(['crisis', 'Add crisis', true]);
+    for (const line of lines) expect(line).toEqual(['crisis', 'Change crises', true]);
   });
   test.each([['maker'], ['maker-reading']])('a town with no crisis (%s): the Crisis page is listed and prints one line', async (kit) => {
     const calm = calmTown();
@@ -88,7 +88,7 @@ describe('the crises\' adding action on the maker\'s own saved page (the bookmar
     expect(page.querySelectorAll('[data-town-add]').length).toBe(0);
     expect(page.textContent).toBe('No crisis at present.');
     expect(page.querySelector('[data-testid="crisis-section"]')).toBeNull();
-    for (const line of bookmarkAdding()) expect(line).toEqual(['crisis', 'Add crisis', true]);
+    for (const line of bookmarkAdding()) expect(line).toEqual(['crisis', 'Change crises', true]);
   });
 });
 

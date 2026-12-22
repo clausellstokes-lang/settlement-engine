@@ -244,15 +244,23 @@ function presentationRows(settlement, card) {
   return { pool: 'category', rows };
 }
 
+/** The value that takes a person's own tie out (REMOVING 1, (n)): never a person's id, and never what a die gives. */
+export const NO_TIE = 'none';
+
+/** May a maker choose this person's tie? Not one that answers to somebody in secret, nor a power's own face. @param {Rec} settlement @param {Rec} card */
+function tieIsOpen(settlement, card) {
+  const handler = allegianceOf(card)?.handler;
+  return !((handler != null && list(settlement.npcs).some((p) => p.id != null && String(p.id) === String(handler) && p.id !== card.id)) || rec(card.institution).kind === 'power');
+}
+
 /**
  * THE TIE'S OPTIONS: the people the tie writer (`ties.js :: drawTies`) may draw as the person's target: every other person
  * of the town, the current target left out; none where the writer forces the target (an agent's tie to its handler on
  * the roster, a power's minted face's to the seat). Drawing nothing. @param {Rec} settlement @param {Rec} card @returns {string[]}
  */
 function tieOptions(settlement, card) {
+  if (!tieIsOpen(settlement, card)) return [];
   const people = list(settlement.npcs).filter((p) => p.id != null);
-  const handler = allegianceOf(card)?.handler;
-  if ((handler != null && people.some((p) => String(p.id) === String(handler) && p.id !== card.id)) || rec(card.institution).kind === 'power') return [];
   const own = rec(list(settlement.relationships).find((t) => t.id === `tie_${card.id}`));
   return people.filter((p) => p.id !== card.id && String(p.id) !== String(own.to ?? '')).map((p) => String(p.id));
 }
@@ -515,7 +523,7 @@ function currentOf(attribute, card, opts, settlement) {
  * @param {Rec} settlement the town's record @param {unknown} id @param {unknown} attribute
  * @param {{ part?: unknown }} [opts] for the goal, its part ('short' when absent, or 'long'); for the temperament, its
  *   part ('temperament' when absent, or 'flaw')
- * @returns {{ ok: true, options: string[], current: string | null, rows?: Array<PresentationRow | SecretRow>, pool?: string, holderClass?: string | null } | { ok: false, code: string }}
+ * @returns {{ ok: true, options: string[], current: string | null, rows?: Array<PresentationRow | SecretRow>, pool?: string, holderClass?: string | null, none?: boolean } | { ok: false, code: string }}
  */
 export function personAttributeOptions(settlement, id, attribute, opts = {}) {
   const word = typeof attribute === 'string' ? attribute : '';
@@ -539,7 +547,7 @@ export function personAttributeOptions(settlement, id, attribute, opts = {}) {
     const { pool, holderClass, rows } = secretRows(rec(settlement), card);
     return { ok: true, options: rows.map((r) => r.what), current: currentOf(word, card, o, rec(settlement)), rows, pool, holderClass };
   }
-  return { ok: true, options: lister(rec(settlement), card, o), current: currentOf(word, card, o, rec(settlement)) };
+  return { ok: true, options: lister(rec(settlement), card, o), current: currentOf(word, card, o, rec(settlement)), ...(word === 'tie' ? { none: tieIsOpen(rec(settlement), card) } : {}) };
 }
 
 /**
@@ -575,6 +583,9 @@ function apply(settlement, change) {
       const typed = typedName(change.value, list(settlement.npcs), rec(list(settlement.npcs).find((p) => String(p.id) === String(change.id))));
       if ('code' in typed) return 'detail' in typed ? { ok: false, code: typed.code, detail: typed.detail } : { ok: false, code: typed.code };
       value = typed.name;
+    } else if (attribute === 'tie' && value === NO_TIE) {
+      // "None": the person's own tie out, and nothing put in its place (the other's own tie back stays)
+      if (!('none' in listed && listed.none) || listed.current === null) return { ok: false, code: 'not_an_option' };
     } else if (!options.includes(value)) return { ok: false, code: 'not_an_option' };
   } else {
     if (!options.length) return { ok: false, code: 'no_option' };
@@ -718,14 +729,15 @@ function apply(settlement, change) {
     const ties = list(settlement.relationships);
     const at = ties.findIndex((t) => t.id === `tie_${id}`);
     const old = at >= 0 ? ties[at] : null;
+    const taken = value === NO_TIE;
     const target = people.find((p) => String(p.id) === value);
     const key = base.fork(change.value !== undefined ? `value-${value}` : `ask-${ask}`);
     const pair = people.filter((p) => p === card || p === target);
     const powers = rec(settlement.powerStructure);
-    const [tie] = drawTies(pair, { config: rec(settlement.config), institutions: liveInstitutions(settlement) /* T9: the standing houses alone */, tier: settlement.tier, government: powers.government ?? null, ruler: seatedRulerOf(powers), seated: powers }, key.fork('tie'), { sources: new Set([card.id]) });
-    const next = at >= 0 ? ties.map((t, k) => (k === at ? tie : t)) : [...ties, tie];
+    const [tie = null] = taken ? [] : drawTies(pair, { config: rec(settlement.config), institutions: liveInstitutions(settlement) /* T9: the standing houses alone */, tier: settlement.tier, government: powers.government ?? null, ruler: seatedRulerOf(powers), seated: powers }, key.fork('tie'), { sources: new Set([card.id]) });
+    const next = taken ? ties.filter((_, k) => k !== at) : at >= 0 ? ties.map((t, k) => (k === at ? /** @type {Rec} */ (tie) : t)) : [...ties, /** @type {Rec} */ (tie)];
     settlement.relationships = next;
-    delta.push(old ? { op: 'change', thing: { kind: 'tie', id: `tie_${id}` }, cause: 'attribute_set' } : { op: 'add', thing: { kind: 'tie', id: `tie_${id}` }, cause: 'attribute_set' });
+    delta.push(taken ? { op: 'remove', thing: { kind: 'tie', id: `tie_${id}` }, cause: 'attribute_set' } : old ? { op: 'change', thing: { kind: 'tie', id: `tie_${id}` }, cause: 'attribute_set' } : { op: 'add', thing: { kind: 'tie', id: `tie_${id}` }, cause: 'attribute_set' });
     const oldTo = old ? people.find((p) => String(p.id) === String(old.to)) : null;
     if (target) asked.push(String(target.id));
     if (oldTo) asked.push(String(oldTo.id));

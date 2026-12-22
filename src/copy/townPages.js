@@ -14,14 +14,11 @@ export const nowReads = (was, now) => (was ? `${was}, now ${now}` : now);
 
 /** The page's own words. */
 export const TOWN_PAGE_WORDS = Object.freeze({
-  addInstitution: 'Add an institution',
-  addCrisis: 'Add a crisis',
-  addTrade: 'Add a trade good',
+  changeInstitutions: 'Change institutions',
+  changeCrises: 'Change crises',
+  changeTrade: 'Change trade goods',
   // THE ADDING ACTIONS IN THE BOOKMARK (TOWN SECOND 2, R1): one line each, on its own page; the page each opens keeps its heading
-  actInstitution: 'Add institution',
   actPerson: 'Add NPC',
-  actCrisis: 'Add crisis',
-  actTrade: 'Add trade good',
   // THE POWERS' PAGE (the owner's words of 08:21 UTC on 2026-12-22): its line in the Power page's Actions and its heading
   actPowers: 'Change powers',
   // THE CRISIS PAGE WITH NO CRISIS (TOWN SECOND 2, R2; the owner's words of about 05:37 UTC on 2026-12-20)
@@ -38,17 +35,21 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   add: 'Add',
   // WHAT AN ADD COSTS, once a page, under its heading (NO FOLDS, G7; the chair's words, row 1213 of the second pass)
   addStays: 'To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.',
-  // THE REMOVING PAGES (REMOVING 1; the owner's words of 2026-12-18 and 2026-12-22): the headings, the bookmark's lines, the one line under the heading
-  removeInstitution: 'Remove an institution', removePerson: 'Remove an NPC', removeCrisis: 'Remove a crisis', removeTrade: 'Remove a trade good',
-  actRemoveInstitution: 'Remove institution', actRemovePerson: 'Remove NPC', actRemoveCrisis: 'Remove crisis', actRemoveTrade: 'Remove trade good',
-  removeStays: 'What you remove does not come back as it was. To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.',
-  removeCustomContent: 'This settlement holds custom content, so nothing can be removed here.',
+  // THE PAGES THAT CHANGE A KIND (REMOVING 1; the owner's words of about 07:56 UTC on 2026-12-22: "replace the action from add to change,
+  // and the same pages can both add and remove"): the one line under the heading; what the pressing puts in and takes out
+  changeStays: 'What you take out does not come back as it was. To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.',
+  remove: 'Remove',
   alsoRemoved: 'Also removed',
   working: 'Working\u2026',
+  // A PERSON OR A RUMOUR DELETED ON ITS OWN PAGE (REMOVING 1, (l), (m)): the question stands on the page, "No" chosen; Save does it
+  deleteHead: 'Delete',
+  deleteRumour: 'Are you sure you want to delete this rumour?',
+  yes: 'Yes',
+  no: 'No',
   // THE NAMES IN RED, said once at the head of a page's names (LISTS 1); only the middle words are in red
-  redKeyBefore: 'Names ',
+  redKeyBefore: 'What {town} has stands in black. Names ',
   redKeyRed: 'in red',
-  redKeyAfter: ' would not normally be forged in {town}.',
+  redKeyAfter: ' are not normally forged here.',
   sides: 'Exports or imports', // the spoken name of the row that picks the side of trade
   nothingChosen: 'Nothing is chosen yet.',
   alsoAdded: 'Also added',
@@ -60,7 +61,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   powersHeading: 'The Powers', // TOWN SECOND 7: the town's powers page, the Power tab's own head
   // THE RUMOURS PAGE (RUMOURS EDIT 1; the owner's words of about 21:07 UTC on 2026-12-21): DRAFTS, each in the lane's STATE for striking
   rumoursHeading: 'Rumours',
-  rumoursQuill: 'Edit the rumours',
+  rumourHeading: 'Rumour', // the page of one rumour, from the quill beside its eye (REMOVING 1, (m))
+  rumourPeople: 'NPCs',
   actRumour: 'Add rumour',
   rumourWords: 'Words',
   rumourLine: 'Another line',
@@ -73,7 +75,6 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   findRumour: 'Search the pool',
   searchRumours: 'Search this list: debt',
   findPerson: 'Search people',
-  rumourRemove: 'Remove',
   added: 'Added',
   changed: 'Changed',
   removed: 'Removed',
@@ -163,8 +164,8 @@ const runOf = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, 
 export const stillNamedLine = (name, pages) => `${name} is still named on ${runOf(pages)}.`;
 /** The same in a maker's own words, which are never touched. @param {string} name @param {string[]} pages */
 export const ownNamesLine = (name, pages) => `Your own words on ${runOf(pages)} still name ${name}.`;
-/** A search field's temporary text, with a name that finds a row (REMOVING 1). @param {string} example */
-export const searchThisList = (example) => `Search this list: ${example}`;
+/** A person's page asks it (REMOVING 1). @param {string} name */
+export const deleteQuestion = (name) => `Are you sure you want to delete ${name}?`;
 /** A choice that has left with an earlier one (REMOVING 1). @param {string} town */
 export const goneAlready = (town) => `This is no longer in ${town}.`;
 
@@ -237,6 +238,10 @@ export function leftPlace(cause, thing, town, where = '') {
     case 'history_names_removed':
     case 'income_still_names':
     case 'words_name_removed': return null;
+    // WHAT AN ADD LEAVES, told since the same page adds
+    case 'not_in_income': return { left: `${thing} brings in no income yet.` };
+    case 'folded_under': return { left: `${thing} stands under another name of the same good.` };
+    case 'beyond_cap': return { left: `${thing} does not show, because the list is full.` };
     case 'lever_lost': return { changed: 'Crisis' };
     case 'no_member': return { left: `${thing} still stands, with no members.` };
     case 'no_face': return { left: `${thing} stays, with no person of its own.` };

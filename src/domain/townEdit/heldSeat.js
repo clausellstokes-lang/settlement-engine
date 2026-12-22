@@ -33,7 +33,7 @@ export function heldSeatOf(settlement, dropped = null) {
   if (!dropped) return decisionOf(ps);
   const stand = entriesOf(settlement.stress).map((e) => String(e.type ?? '')).filter((type) => type && type !== dropped);
   const decision = decisionOf(seatAfterCrisis(ps, [dropped], stand));
-  // another crisis that stands may bring a council of its own, once the first one's has left
+  // another crisis that stands may bring a council of its own, where it is the holder's to raise, once the first one's has left
   if (!decision || decision.crisis || decision.standing || decision.from !== 'born') return decision;
   const now = governmentOfCrisis(stand, /** @type {any} */ (decision), decision.kind);
   return now ? { ...decision, crisis: { kind: now.kind, part: 0, government: now.government } } : decision;

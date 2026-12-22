@@ -9,7 +9,8 @@
 import { describe, expect, test, beforeAll } from 'vitest';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { townRumorsOf, rumorFactsOf } from '../../../src/domain/rumors/townRumors.js';
-import { townRumorWordsOf, rumorFrameOf } from '../../../src/domain/rumors/rumorWords.js';
+import { townRumorWordsOf, rumorFrameOf, rumorLiftable } from '../../../src/domain/rumors/rumorWords.js';
+import { whisperGroundOf } from '../../../src/domain/rumors/whisper.js';
 import { RUMOR_LINES } from '../../../src/data/rumors/rumorLines.js';
 import { EDIT_RUMOURS, rumourEditsOf, OWN_RUMOUR_PREFIX } from '../../../src/domain/rumors/rumourEdits.js';
 import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
@@ -64,6 +65,23 @@ describe('edit-rumours, through the one door', () => {
     const shape = new RegExp(`^${lines[at].text.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[^}]*\}/g, '.+')}$`, 'i');
     expect(told).toMatch(shape);
     expect(/** @type {any} */ (wordsOf(s, r.id)).so).toBe(/** @type {any} */ (wordsOf(town, r.id)).so);
+  });
+
+  test('a made rumour deleted (REMOVING 1): told on no page and liftable nowhere, its own edit gone with it, the made set unchanged; only a rumour the town makes', () => {
+    const [r, other] = townRumorsOf(town);
+    expect(townRumorWordsOf(town).some((w) => w.id === r.id)).toBe(true);
+    const s = /** @type {any} */ (edit(town, { edits: { [r.id]: { words: 'Gone.' }, [other.id]: { words: 'Kept.' } }, removed: [r.id] })).town.settlement;
+    expect(s.dmNotes.rumours).toEqual({ edits: { [other.id]: { words: 'Kept.' } }, added: [], removed: [r.id] });
+    expect(townRumorWordsOf(s).map((w) => w.id)).toEqual(townRumorWordsOf(town).map((w) => w.id).filter((id) => id !== r.id));
+    expect(rumorLiftable(s, r.id)).toBe(false);
+    expect(JSON.stringify(townRumorsOf(s))).toBe(JSON.stringify(townRumorsOf(town)));
+    // nobody whispers it; the reader's copy holds nothing of the listing
+    expect(s.npcs.map((n) => whisperGroundOf(s, n)?.rumor)).not.toContain(r.id);
+    expect(JSON.stringify(toPublicSafe(s))).not.toContain('"removed"');
+    // a record without the list reads as it did, and a list of nothing is not written
+    expect(rumourEditsOf(town)).toEqual({ edits: {}, added: [] });
+    expect(/** @type {any} */ (edit(s, { edits: {}, added: [], removed: [] })).town.settlement.dmNotes.rumours).toEqual({ edits: {}, added: [] });
+    expect([edit(town, { removed: ['rumor.none'] }).ok, edit(town, { removed: [r.id, r.id] }).ok]).toEqual([false, false]);
   });
 
   test('where it is heard: one of the houses the town holds, by its name', () => {
