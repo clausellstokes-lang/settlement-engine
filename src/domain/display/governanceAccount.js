@@ -26,7 +26,7 @@
  */
 import { rulingChainOf } from '../dossier/powerStrata.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { powerNameWithArticle, powerSentenceName, withPossessiveTurned } from './powerSentenceName.js';
-import { seatKeeperOf } from '../people/seatKeeper.js';
+import { seatKeeperOf } from '../people/seatKeeper.js'; import { governmentPersonOf } from '../../data/people/governmentPerson.js';
 import { drawDeclared, resolveDeclared } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 import { textOf } from '../facts/textOf.js';
@@ -37,13 +37,14 @@ import { FORTUNE_MERIT_LINES, FORTUNE_MERIT_RECENT_YEARS, FORTUNE_MERIT_TIME_WOR
 import { FORTUNE_LASTING_CENTURIES_YEARS, FORTUNE_LASTING_LINES, FORTUNE_LASTING_TIME_WORDS } from '../../data/fortuneLastingLines.js';
 
 /** THE SEAT UNDER AN OCCUPATION (TAIL-POWERS-2, P4): the twins of the seat sentences, by draw (0-2), and of the headless
- *  (3) and unnamed (4) seat; each declared on the vocabulary's crisis atom, so it prints only where the record is occupied. */
+ *  (3) and unnamed (4) seat, and of a ruler the government is named for (5); each declared on the vocabulary's crisis atom, so it prints only where the record is occupied. */
 const OCCUPIED_SEAT = Object.freeze([
   { text: '{Ruler} answers to the occupiers of {place}. {who} holds its seat.', crisis: ['occupied'] },
   { text: '{who} holds the seat of {ruler}. {Ruler} answers to the occupiers of {place}.', crisis: ['occupied'] },
   { text: '{Ruler} answers to the occupiers of {place}. Its seat is held by {whoEnd}.', crisis: ['occupied'] },
   { text: '{Ruler} answers to the occupiers of {place}. It has no head.', crisis: ['occupied'] },
   { text: '{Ruler} answers to the occupiers of {place}. No one is named to its seat.', crisis: ['occupied'] },
+  { text: '{who} answers to the occupiers of {place}.', crisis: ['occupied'] }, // 5: a government named for the person who rules
 ]);
 
 /** @param {unknown} v @returns {string} */
@@ -166,9 +167,10 @@ export function arrangementOf(seed, slot, n) {
  * @param {string} label the producer's band word @param {string[]} causes @param {string} place
  * @param {string} ruler the ruling power as prose carries it, lower-case article
  * @param {(slot: string, n: number) => number} pick
+ * @param {{ them: string, its: string }} said "it" and "its", or a person's words where the government is named for one
  * @returns {string}
  */
-function standingSentence(label, causes, place, ruler, pick) {
+function standingSentence(label, causes, place, ruler, pick, said) {
   // the verb agrees with what it names: one cause whose word is singular ("Hunger has …"), never "Weak defences is …"
   const one = causes.length === 1 && !PLURAL_CAUSE_WORDS.has(causes[0]);
   const by = capFirst(listOf(causes));
@@ -177,8 +179,8 @@ function standingSentence(label, causes, place, ruler, pick) {
     case 'Legitimacy Crisis':
       if (!causes.length) return `Few in ${place} still accept ${possessive(ruler)} right to rule.`;
       return a === 0
-        ? `${by} ${one ? 'has' : 'have'} cost ${ruler} its standing. Few in ${place} still accept its right to rule.`
-        : `Few in ${place} still accept ${possessive(ruler)} right to rule. ${by} ${one ? 'has' : 'have'} cost it its standing.`;
+        ? `${by} ${one ? 'has' : 'have'} cost ${ruler} ${said.its} standing. Few in ${place} still accept ${said.its} right to rule.`
+        : `Few in ${place} still accept ${possessive(ruler)} right to rule. ${by} ${said.them === 'it' ? `${one ? 'has' : 'have'} cost it its standing` : `${one ? 'is' : 'are'} the reason`}.`;
     case 'Contested':
       if (!causes.length) return `${capFirst(possessive(ruler))} right to rule is contested in ${place}.`;
       return a === 0
@@ -198,7 +200,7 @@ function standingSentence(label, causes, place, ruler, pick) {
       if (!causes.length) return `${place} stands behind ${ruler}.`;
       return a === 0
         ? `${by} ${one ? 'has' : 'have'} won ${ruler} the backing of ${place}.`
-        : `${place} stands behind ${ruler}. ${by} won it over.`;
+        : `${place} stands behind ${ruler}. ${by} won ${said.them} over.`;
     default:
       return '';
   }
@@ -328,6 +330,8 @@ export function governanceAccountOf(settlement, opts = {}) {
   const inSeat = seatOfRecord(s) ? seatPowerOf(/** @type {import('../seat/governmentRecord.js').SeatedSettlement} */ (/** @type {unknown} */ (s))) : governing;
   const place = text(s.name) || 'this place';
   const ruler = powerNameInProse(governing);
+  // "the Warrior Queen" is the one who rules, not a body with a seat: never "it", and the seat is one sentence with the ruler's own name
+  const person = governmentPersonOf(governing);
   const sentences = [];
   const seed = String(pickKeyOf(s, s._seed ?? s.id ?? s.name ?? ''));
   /** @param {string} slot @param {number} n */
@@ -352,8 +356,9 @@ export function governanceAccountOf(settlement, opts = {}) {
     const role = text(chain.npc.role);
     const who = role ? `${text(chain.npc.name)}, ${role},` : text(chain.npc.name);
     const whoEnd = role ? `${text(chain.npc.name)}, ${role}` : text(chain.npc.name);
-    const i = pick('seat', 3);
-    sentences.push(underOccupation(i, { ...slots, who, whoEnd }) ?? [
+    const i = person ? 0 : pick('seat', 3);
+    if (person) sentences.push(underOccupation(5, { ...slots, who }) ?? [`${who} rules ${place}.`, `${place} is ruled by ${whoEnd}.`][pick('seat', 2)]);
+    else sentences.push(underOccupation(i, { ...slots, who, whoEnd }) ?? [
       `${place} is governed by ${ruler}. ${who} holds its seat.`,
       `${who} holds the seat of ${ruler}. ${capFirst(ruler)} governs ${place}.`,
       `${capFirst(ruler)} governs ${place}. Its seat is held by ${whoEnd}.`,
@@ -371,7 +376,9 @@ export function governanceAccountOf(settlement, opts = {}) {
     // (people/seatKeeper.js :: seatKeeperOf); where one keeps the seat the power is not headless, and the tab's seat row
     // already names the keeper, so the sentence is left out rather than said twice.
     if (claimants.length) sentences.push(`${listOf(claimants)} ${claimants.length === 1 ? 'contends' : 'contend'} for it.`);
-    else if (!seatKeeperOf(s)) sentences.push(underOccupation(3, slots) ?? `${capFirst(ruler)} governs without a head.`);
+    else if (!person && !seatKeeperOf(s)) sentences.push(underOccupation(3, slots) ?? `${capFirst(ruler)} governs without a head.`);
+  } else if (person) {
+    sentences.push(`No one is named to the seat at ${place}.`);
   } else {
     sentences.push(underOccupation(4, slots) ?? `${place} is governed by ${ruler}. No one is named to its seat.`);
   }
@@ -382,7 +389,7 @@ export function governanceAccountOf(settlement, opts = {}) {
   if (label) {
     const safetyLabel = s.economicState?.safetyProfile?.safetyLabel;
     const causes = legitimacyCausesOf(/** @type {{ breakdown?: unknown }} */ (leg).breakdown, ADVERSE_BANDS.has(label), safetyLabel);
-    const standing = withPossessiveTurned(standingSentence(label, causes, place, ruler, pick), governing);
+    const standing = withPossessiveTurned(standingSentence(label, causes, place, ruler, pick, person ?? { them: 'it', its: 'its' }), governing);
     if (standing) sentences.push(standing);
     // THE MERIT'S REASON (FORTUNE U5b; the seventh chair's ruling of 22:26 UTC 2026-11-20, vetoable by the owner): where
     // the fortune law's merit credits the record (`fortuneMerits.js :: meritsOf`, the predicate the birth used), the
@@ -477,7 +484,7 @@ export function governanceAccountOf(settlement, opts = {}) {
     `${competitive.names} ${competitive.plural ? 'take' : 'takes'} the hall's orders no longer.`,
   ][pick('competitive', 2)]);
   if (tense) sentences.push([
-    `${tense.names} ${tense.plural ? 'are' : 'is'} at odds with it.`,
+    `${tense.names} ${tense.plural ? 'are' : 'is'} at odds with ${person ? person.them : 'it'}.`,
     `The hall is at odds with ${lowerFirst(tense.names)}.`,
   ][pick('tense', 2)]);
   const gravest = estranged[0]?.tie;
