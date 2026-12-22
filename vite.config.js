@@ -473,9 +473,10 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   '/src/domain/display/numberWords.js',
   '/src/domain/display/threatAssessment.js',
   '/src/domain/display/warStatus.js',
-  '/src/domain/factionRename.js', '/src/domain/seat/foldSeat.js', '/src/domain/openSettlement.js', '/src/domain/seat/formVerdicts.js', '/src/domain/powerNameMatch.js', '/src/domain/personRename.js', // 124b: formVerdicts.js rides with its one importer; 124e: powerNameMatch.js too; 124d K12-SIZE: personRename.js too (the notes at this file's foot; JOIN B, JB-1 (5): both rows on the one line)
+  '/src/domain/factionRename.js', '/src/domain/seat/foldSeat.js', '/src/domain/openSettlement.js', '/src/domain/seat/formVerdicts.js', '/src/domain/powerNameMatch.js', '/src/domain/seat/governmentNameAside.js', '/src/domain/seat/rulerTitleShown.js', '/src/domain/seat/whyThisGovernment.js', '/src/domain/personRename.js', // 124b: formVerdicts.js rides with its one importer; 124e: powerNameMatch.js too; 124d K12-SIZE: personRename.js too (the notes at this file's foot; JOIN B, JB-1 (5): both rows on the one line)
   '/src/domain/facts/bareLine.js',
-  '/src/domain/facts/crisisKind.js',
+  // facts/crisisKind.js is NOT pinned here since 2026-12-22: the seat's passage (seat/changeOfRuler.js, which the store reaches through
+  // rulingPower.js and crisisLifecycle.js) reads it, so the first load holds it and it rides engine-core with its readers.
   '/src/domain/facts/defence.js',
   '/src/domain/facts/factsOf.js',
   '/src/domain/facts/famine.js',
@@ -1590,9 +1591,11 @@ export default defineConfig({
           // module folds in. @guarded-by tests/build/voicesLinesChunk.test.js
           if (id.includes('/src/data/voices/'))
             return 'voices-lines';
-          // THE GOVERNMENTS (2026-12-22): the grid and the lines that say why are read by the forge, the page and the print,
-          // never by first paint (SOURCE_EAGER_MODULES holds no reader of theirs); the derived seeds alone reached them.
-          if (id.includes('/src/data/governmentGrid.js') || id.includes('/src/data/governmentWhyLines.js'))
+          // THE GOVERNMENTS (2026-12-22): the lines that say why are read by the forge, the page and the print, never by first
+          // paint; the derived seeds alone reached them. The grid itself (governmentGrid.js) is read by the first load, through the
+          // seat's passage (seat/changeOfRuler.js, wayOfRuling.js, seatContest.js): pinned lazy, it was the engine-core -> data-lazy
+          // edge of a ring of seven chunks and the built site did not start. It rides `data` with its readers.
+          if (id.includes('/src/data/governmentWhyLines.js'))
             return 'data-lazy';
           if (id.includes('/src/data/'))
             return isEagerData(id) ? 'data' : 'data-lazy';
