@@ -8,7 +8,7 @@
  *
  * Pure. No roll, no clock, no import.
  *
- * @typedef {{ templateType?: unknown, severity?: unknown, yearsAgo?: unknown, campaignEra?: unknown }} PastEvent
+ * @typedef {{ templateType?: unknown, name?: unknown, severity?: unknown, yearsAgo?: unknown, campaignEra?: unknown }} PastEvent
  * @typedef {'tyranny'|'siege_held'|'magic_disaster'} PastReasonKey
  * @typedef {{ key: PastReasonKey, years: number, type: string }} PastReason
  */
