@@ -57,10 +57,10 @@ _How a settlement’s overall health reads at a glance._
 
 | Term | Definition |
 | --- | --- |
-| Stable | Healthy. Shocks are absorbed without crisis. |
-| Strained | Functional but stretched. A bad season would hurt. |
+| Stable | It takes a blow without falling into crisis. |
+| Strained | It holds, but it is stretched. A bad season would hurt. |
 | Vulnerable | One real shock away from failure. |
-| Critical | Already failing. This is plot fuel. |
+| Critical | Already failing. |
 
 ## Strain bands
 
@@ -68,11 +68,11 @@ _How a single capacity (food, defense, healing, …) reads against its demand._
 
 | Term | Definition |
 | --- | --- |
-| Surplus | More capacity than the settlement needs. A cushion against a bad season. |
-| Adequate | Supply meets demand. The settlement is not straining here. |
-| Strained | Demand is outrunning supply; the margin is thin and a shock would bite. |
-| Critical | Supply is far short of demand. This capacity is close to failing. |
-| Collapsed | Demand dwarfs supply; the function has effectively broken down. |
+| Surplus | It has something to spare. |
+| Adequate | It is enough, with little to spare. |
+| Strained | It still holds, but a shock would hurt. |
+| Critical | It is close to failing. |
+| Collapsed | It has failed. |
 | Absent | Neither supplied nor demanded. The capacity does not exist here at all. |
 
 ## Capture rungs
@@ -93,9 +93,9 @@ _The weight of a stressor a DM applies._
 
 | Term | Definition |
 | --- | --- |
-| Minor | A light touch. The stressor nudges the settlement without upending it. |
-| Moderate | A real strain the settlement must reckon with, short of a crisis. |
-| Severe | A heavy blow. The stressor forces the settlement toward crisis. |
+| Minor | A strain the settlement can carry. |
+| Moderate | A serious crisis. |
+| Severe | A crisis that touches every part of life. |
 
 ## Magnitude
 
@@ -103,6 +103,6 @@ _The size of a generosity decree, as a share of the giver’s surplus._
 
 | Term | Definition |
 | --- | --- |
-| Token | A gesture: a small share of the giver’s surplus above its own floor. |
-| Measured | A considered gift: a meaningful share of the surplus, kept sustainable. |
-| Generous | An open hand: most of the giver’s surplus above its floor goes out. |
+| Token | A quarter. |
+| Measured | Half. |
+| Generous | Most of it. |

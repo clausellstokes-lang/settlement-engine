@@ -26,10 +26,11 @@ describe('compendium safety + defense — bound to their producers', () => {
   test('the Safety ladder rung names are the real safetyProfile labels', () => {
     const ladder = CD.bandLadders.find((l) => l.id === 'safety');
     expect(ladder, 'safety ladder present').toBeTruthy();
-    expect(ladder.levels.map((x) => x.name)).toEqual(['Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous']);
+    expect(ladder.levels.map((x) => x.name)).toEqual(['Very safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous']);
     const src = read('src/generators/safetyProfile.js');
     for (const { name } of ladder.levels) {
-      expect(src.includes(`'${name}'`), `safetyProfile no longer stamps "${name}"`).toBe(true);
+      const stamped = name.replace(/ [a-z]/g, (m) => m.toUpperCase()); // the engine's label; the page prints one capital (row 1275)
+      expect(src.includes(`'${stamped}'`), `safetyProfile no longer stamps "${stamped}"`).toBe(true);
     }
   });
 
@@ -41,9 +42,10 @@ describe('compendium safety + defense — bound to their producers', () => {
   test('the Defense Readiness badges are the real defenseScoreBands bands', () => {
     const ladder = CD.bandLadders.find((l) => l.id === 'defense-readiness');
     expect(ladder, 'defense-readiness ladder present').toBeTruthy();
-    expect(ladder.levels.map((x) => x.name)).toEqual(['Strong', 'Adequate', 'Weak', 'Critical']);
+    expect(ladder.levels.map((x) => x.name)).toEqual(['Strong', 'Adequate', 'Weak', 'Very weak']);
     const src = read('src/domain/display/defenseScoreBands.js');
-    for (const { name } of ladder.levels) {
+    for (const { name: printed } of ladder.levels) {
+      const name = printed === 'Very weak' ? 'Critical' : printed; // the page's word for the lowest (row 1276)
       expect(src.includes(`'${name.toUpperCase()}'`), `defenseScoreBands no longer stamps badge "${name.toUpperCase()}"`).toBe(true);
     }
     // ...and defenseDisplay must reach it through the shared leaf, never a twin.
