@@ -36,7 +36,7 @@ import {
 import { FACE_HONORIFICS, FACE_HONORIFICS_INLAND, FACE_HONORIFICS_BY_CULTURE } from '../../src/data/faceHonorifics.js';
 import { faceRows } from '../../src/data/institutionalCatalog.js';
 import { SEAT_MINT_TITLES, OTHER_MINT_ROWS } from '../../src/generators/people/mintTitles.js';
-import { SECTION_HELP, SYSTEMS_HEALTH_VINTAGE } from '../../src/copy/sectionHelp.js';
+import { SECTION_HELP, SYSTEMS_HEALTH_VINTAGE, FIRST_SURVEY_SENTENCE } from '../../src/copy/sectionHelp.js';
 
 const S = 'web:Summary/Overview';
 const POS = 'OverviewTab > Section';
@@ -324,7 +324,7 @@ describe('E13d (G35): the door does not count a role title or a fixed caption as
     const homeTitles = new Set([...Object.keys(FACE_HONORIFICS), ...Object.keys(FACE_HONORIFICS_INLAND), ...Object.values(FACE_HONORIFICS_BY_CULTURE).flatMap((t) => Object.keys(t)),
       ...faceRows().map((r) => r.face).filter((f) => typeof f === 'string'), ...Object.values(SEAT_MINT_TITLES).map(String), ...Object.values(OTHER_MINT_ROWS).map((r) => String(r.title))]);
     for (const t of roleTitles()) expect({ t, home: homeTitles.has(t) }).toEqual({ t, home: true });
-    expect([...fixedCaptions()].sort()).toEqual([...Object.values(SECTION_HELP), SYSTEMS_HEALTH_VINTAGE].sort());
+    expect([...fixedCaptions()].sort()).toEqual([...Object.values(SECTION_HELP), SYSTEMS_HEALTH_VINTAGE, FIRST_SURVEY_SENTENCE].filter(Boolean).sort());
     const fromHomes = new Set([...roleTitles().flatMap((t) => [t, t.charAt(0).toUpperCase() + t.slice(1)]), ...fixedCaptions()].flatMap((x) => sentencesOf(x.replace(/\d+/g, '0'))));
     expect([...skip].filter((x) => !fromHomes.has(x))).toEqual([]);
   });

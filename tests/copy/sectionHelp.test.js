@@ -31,14 +31,18 @@ function walk(dir, out = []) {
 describe('the ? pills say one plain thing each', () => {
   const entries = Object.entries(SECTION_HELP);
 
+  it('the Systems Health entry says nothing while the Realm is closed (sheet 10, row 1138)', () => {
+    expect(SECTION_HELP.systemsHealth).toBe('');
+  });
+
   // RE-AIMED (2026-12-21, POP-UPS 5, the chair's ruling (B) of 05:37 UTC). OLD: the nine the owner saw listed. NEW: the one
   // entry left. Cause: the words lane (WORDS 2, group B; the owner's sheet of 2026-12-21) cut the other eight from
   // copy/sectionHelp.js; the one left is the sentence the printed dossier reads (the last case of this file).
   it('holds the one entry left, the sentence the printed dossier reads, no more and no fewer', () => {
-    expect(entries.map(([k]) => k).sort()).toEqual(['systemsHealth']);
+    expect(Object.keys(SECTION_HELP).sort()).toEqual(['systemsHealth']);
   });
 
-  for (const [key, text] of entries) {
+  for (const [key, text] of entries.filter(([, t]) => t !== '')) {
     it(`${key}: at most two sentences, no digit, no em dash, nothing about the page itself`, () => {
       expect(typeof text).toBe('string');
       expect(text.trim().length).toBeGreaterThan(12);

@@ -349,7 +349,7 @@ describe('UX consolidation — Defense (T2-20..T2-23)', () => {
 
   test('T2-22/T2-23: "first survey" is said once on the page; Economic Backing and the empty-state line are gone', () => {
     const text = dmText(port);
-    expect(text.match(/first survey/gi), 'the vintage label appears once').toHaveLength(1);
+    expect(text.match(/first survey/gi), 'no page says it (sheet 10, row 1138)').toBeNull();
     expect(text).toContain('Legal infrastructure');
     expect(text).not.toContain('Economic Backing'); // anchored: toContain('Legal infrastructure') on this render
     expect(text).not.toContain('No critical defense vulnerabilities'); // anchored: same render

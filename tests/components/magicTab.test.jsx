@@ -89,7 +89,8 @@ describe('MagicTab — the dependence block arrives as the Roles framing (UX con
   test('the frozen record, its chain notes and the first-survey stamp render BELOW the role lines', () => {
     const { getByTestId, container } = render(<MagicTab settlement={dependentTown} publicDossier />);
     const block = getByTestId('magic-dependence');
-    expect(block.textContent).toContain('Reliance on magic, as judged at the first survey');
+    expect(block.textContent).toContain('Reliance on magic');
+    expect(block.textContent).not.toMatch(/first survey/i); // anchored: the block's head is asserted on the line above
     expect(block.textContent).toContain('Grain: druids keep the blight off.');
     // Public: no corpus line, so the static explanation of the frozen record stands.
     expect(block.textContent).toContain('This place leans on its spellcasters');
