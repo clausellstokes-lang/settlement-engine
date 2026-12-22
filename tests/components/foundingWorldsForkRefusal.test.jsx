@@ -142,7 +142,7 @@ describe("'Visit <name>' (was 'Fork this sample') — the reviewed click, under 
     fireEvent.click(forkButtons()[0]);
 
     const alert = await screen.findByRole('alert');
-    expect((alert.textContent || '').length, 'the notice is empty').toBeGreaterThan(20);
+    expect(alert.textContent, 'the notice is empty').toBe('Not forgedTry again.'); // the second pass, row 1031: letter for letter
     expect(onNavigate).not.toHaveBeenCalled();
     // …and no unhandled rejection: the handler catches, which it did not used to.
     await waitFor(() => expect(store.generateSettlement).toHaveBeenCalled());
