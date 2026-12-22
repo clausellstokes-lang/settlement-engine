@@ -17,7 +17,7 @@ import { AddressChain, AffectedSettlements } from './AddressChain.jsx';
 // import rides the same already-lazy chunk — zero first-paint bytes.
 import ChronicleScrollback from './ChronicleScrollback.jsx';
 import { severityBand } from './heraldFilter.js';
-import { BORDER, BORDER2, BODY, CARD, CARD_ALT, FS, GOLD, GOLD_BG, GREEN, INK, MUTED, RED, SECOND, sans, swatch } from '../theme.js';
+import { BORDER, BORDER2, BODY, CARD, CARD_ALT, FS, GOLD, GOLD_BG, INK, MUTED, RED, SECOND, sans } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
@@ -29,7 +29,7 @@ function scopeLabel(scope) {
 }
 
 function statusColor(kind, major) {
-  if (kind === 'applied' || kind === 'resolved') return GREEN;
+  if (kind === 'applied' || kind === 'resolved') return INK;
   if (kind === 'ignored' || kind === 'expired') return MUTED;
   if (major) return RED;
   return GOLD;
@@ -57,8 +57,8 @@ function partitionThreads(threads = [], mineIds = new Set()) {
 
 function MetaPill({ children, tone = 'neutral', wrap = false }) {
   const mobile = useIsMobile();
-  const bg = tone === 'major' ? GOLD_BG : tone === 'good' ? swatch.successBg : CARD_ALT;
-  const color = tone === 'major' ? GOLD : tone === 'good' ? GREEN : SECOND;
+  const bg = tone === 'major' ? GOLD_BG : tone === 'good' ? 'transparent' : CARD_ALT;
+  const color = tone === 'major' ? GOLD : tone === 'good' ? INK : SECOND;
   return (
     <span style={{
       display: 'inline-flex',

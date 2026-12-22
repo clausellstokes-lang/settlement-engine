@@ -10,7 +10,7 @@
 
 import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { t } from '../../copy/index.js';
-import { INK, BODY, MUTED, BORDER, CARD_ALT, GOLD, RED, GREEN, SLATE_DEEP, sans, serif_, SP, FS } from '../theme.js';
+import { INK, BODY, MUTED, BORDER, CARD_ALT, GOLD, RED, SLATE_DEEP, sans, serif_, SP, FS } from '../theme.js';
 import Badge from '../primitives/Badge.jsx';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -202,7 +202,7 @@ export function ReceiptLine({ engineVersion, applied }) {
   const mobile = useIsMobile();
   return (
     <div data-testid="surveyor-receipt" style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, lineHeight: 1.5 }}>
-      <span style={{ color: GREEN }}>◆</span> Reproducible: version {engineVersion || 'unknown'}
+      <span>◆</span> Reproducible: version {engineVersion || 'unknown'}
       {Number.isFinite(applied) && <span> · {applied} applied</span>}
     </div>
   );

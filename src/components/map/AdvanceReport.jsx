@@ -35,7 +35,7 @@ import {
 import { chronicleForAdvance, hasChronicle } from '../../domain/display/chronicleReadModel.js';
 import { decreesForAdvance } from '../../domain/display/decreeTracker.js';
 import {
-  AMBER, AMBER_BG, BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, GOLD_BG, GREEN,
+  AMBER, AMBER_BG, BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, GOLD_BG,
   INK, MUTED, RED, SECOND, SP, SLATE, SLATE_BG, sans,
 } from '../theme.js';
 import Button from '../primitives/Button.jsx';
@@ -53,7 +53,7 @@ const CLASS_LABEL = {
 };
 
 const STANDING_TONE = {
-  held: GREEN, absorbed: SECOND, contested: AMBER, undone: RED, null: MUTED,
+  held: INK, absorbed: SECOND, contested: AMBER, undone: RED, null: MUTED,
 };
 
 // ── Small shared cells ───────────────────────────────────────────────────────
@@ -154,7 +154,7 @@ function RelationshipChip({ row, resolveName }) {
     ? `${humanizeToken(row.fromType)} → ${humanizeToken(row.toType)}`
     : humanizeToken(row.kind);
   return (
-    <Chip tone={row.kind === 'war-declared' ? RED : row.kind === 'alliance-formed' ? GREEN : SECOND}>
+    <Chip tone={row.kind === 'war-declared' ? RED : row.kind === 'alliance-formed' ? INK : SECOND}>
       {who ? `${who}: ${shift}` : shift}
     </Chip>
   );
@@ -175,7 +175,7 @@ function DeltaLead({ delta, resolveName }) {
       <SectionTitle icon={Sparkles}>What is different</SectionTitle>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
         {population.rose.length > 0 && (
-          <Chip tone={GREEN} bg={CARD_ALT}><TrendingUp size={10} /> {population.rose.slice(0, 3).map(resolveName).join(', ')}{population.rose.length > 3 ? ` +${population.rose.length - 3}` : ''} grew</Chip>
+          <Chip tone={INK} bg={CARD_ALT}><TrendingUp size={10} /> {population.rose.slice(0, 3).map(resolveName).join(', ')}{population.rose.length > 3 ? ` +${population.rose.length - 3}` : ''} grew</Chip>
         )}
         {population.fell.length > 0 && (
           <Chip tone={RED} bg={CARD_ALT}><TrendingDown size={10} /> {population.fell.slice(0, 3).map(resolveName).join(', ')}{population.fell.length > 3 ? ` +${population.fell.length - 3}` : ''} declined</Chip>
@@ -260,7 +260,7 @@ function DeputyDiary({ diary }) {
               <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, flex: 1, minWidth: 0 }}>{v.headline}</span>
               {/* C2 (misc): reader words, not seam vocabulary — 'sealed' for a
                   ruling whose change is done, with the inference owned in-register. */}
-              <Chip tone={v.reversibility === 'consumed' ? MUTED : GREEN}>
+              <Chip tone={v.reversibility === 'consumed' ? MUTED : INK}>
                 {v.reversibility === 'consumed' ? 'sealed' : 'still amendable'}
               </Chip>
             </div>

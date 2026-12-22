@@ -12,7 +12,6 @@ import {
   MUTED,
   SECOND,
   serif_,
-  swatch,
 } from '../theme.js';
 import {
   definitionIdOf,
@@ -80,8 +79,8 @@ function RevisionRow({
   return (
     <li style={{
       padding: '7px 8px',
-      borderLeft: `3px solid ${current ? swatch.success : BORDER}`,
-      background: current ? `${swatch.success}0a` : CARD_ALT,
+      borderLeft: `3px solid ${BORDER}`,
+      background: CARD_ALT,
     }}>
       <div style={{
         display: 'flex',
@@ -94,7 +93,7 @@ function RevisionRow({
         </strong>
         {current && (
           <span style={{
-            color: swatch.success,
+            color: INK,
             fontSize: chromeFontSize(FS.micro, mobile),
             fontWeight: 800,
             letterSpacing: '0.04em',

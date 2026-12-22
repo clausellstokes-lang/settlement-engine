@@ -382,7 +382,7 @@ export default function InterpretApplyPanel({ initialPrompt = '' }) {
           {applyResult && !applyResult.error && (
             <div data-testid="apply-result" style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, lineHeight: 1.5 }}>
-                <span style={{ color: GREEN }}>◆</span> Applied {applyResult.applied?.length ?? 0}
+                <span>◆</span> Applied {applyResult.applied?.length ?? 0}
                 {applyResult.failed?.length > 0 && <span> · {applyResult.failed.length} failed</span>}
                 {applyResult.commandResults?.some((item) => item.status === 'reconcile-required') && (
                   <span> · reconciliation required</span>

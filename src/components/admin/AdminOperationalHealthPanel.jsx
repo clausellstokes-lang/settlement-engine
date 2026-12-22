@@ -18,7 +18,6 @@ import {
   CARD_HDR,
   FS,
   GOLD_TXT,
-  GREEN,
   INK,
   MUTED,
   RED,
@@ -35,7 +34,7 @@ const SOURCE_LABEL = Object.freeze({
 });
 
 const SEVERITY_COLOR = Object.freeze({
-  healthy: GREEN,
+  healthy: INK,
   warning: GOLD_TXT,
   critical: RED,
 });

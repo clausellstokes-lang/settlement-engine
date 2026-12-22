@@ -20,7 +20,7 @@ import { useMemo } from 'react';
 import { ensureRegionalGraph, isRegionalImpactAvailable } from '../../domain/region/index.js';
 import { useStore } from '../../store/index.js';
 import IconButton from '../primitives/IconButton.jsx';
-import { BORDER, BODY, CARD, FS, GOLD, GOLD_BG, INK, MUTED, SECOND, sans, swatch } from '../theme.js';
+import { BORDER, BODY, CARD, FS, GOLD, GOLD_BG, INK, MUTED, SECOND, sans } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
@@ -35,7 +35,7 @@ function goodsLabel(impact) {
 }
 
 function statusColor(status) {
-  if (status === 'applied') return swatch.success;
+  if (status === 'applied') return INK;
   if (status === 'resolved') return SECOND;
   if (status === 'ignored') return MUTED;
   return GOLD;
@@ -136,7 +136,7 @@ export default function RegionalImpactInbox({ saveId, onApplied }) {
                   gap: 8,
                   padding: '7px 8px',
                   border: `1px solid ${BORDER}`,
-                  background: impact.status === 'applied' ? swatch.successBg : GOLD_BG,
+                  background: impact.status === 'applied' ? 'transparent' : GOLD_BG,
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>

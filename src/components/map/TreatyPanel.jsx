@@ -18,7 +18,7 @@ import { ScrollText, HeartHandshake, AlertTriangle } from 'lucide-react';
 import { renderAllTreaties, treatyTrueStateChip } from '../../domain/display/treatyDocument.js';
 import { Section } from './WorldPulsePrimitives.jsx';
 import WarCausalBrief from './WarCausalBrief.jsx';
-import { INK, BODY, MUTED, SECOND, CARD, CARD_ALT, BORDER, BORDER2, RED, RED_BG, GREEN, GREEN_BG, AMBER, AMBER_BG, sans, FS, SP } from '../theme.js';
+import { INK, BODY, MUTED, SECOND, CARD, CARD_ALT, BORDER, BORDER2, RED, RED_BG, AMBER, AMBER_BG, sans, FS, SP } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
@@ -27,7 +27,7 @@ const STATE_TONE = { honored: 'good', strained: 'warn', defaulted: 'danger', exp
 const TONE_COLOR = {
   danger: { fg: RED, bg: RED_BG, border: RED },
   warn: { fg: AMBER, bg: AMBER_BG, border: AMBER },
-  good: { fg: GREEN, bg: GREEN_BG, border: GREEN },
+  good: { fg: INK, bg: 'transparent', border: 'transparent' },
   neutral: { fg: SECOND, bg: CARD_ALT, border: BORDER2 },
 };
 
@@ -111,7 +111,7 @@ function TreatyCard({ doc, nameById, worldState, includeGroundTruth }) {
 
       {doc.mediatorLine && (
         <div style={{ display: 'flex', gap: 6, alignItems: 'flex-start', color: SECOND, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.4 }}>
-          <HeartHandshake size={12} color={GREEN} style={{ flexShrink: 0, marginTop: 1 }} />
+          <HeartHandshake size={12} color={SECOND} style={{ flexShrink: 0, marginTop: 1 }} />
           <span>{doc.mediatorLine}</span>
         </div>
       )}

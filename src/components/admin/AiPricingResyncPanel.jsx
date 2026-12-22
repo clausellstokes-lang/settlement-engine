@@ -26,7 +26,7 @@ import { supabase } from '../../lib/supabase.js';
 import useLivePricing from '../../hooks/useLivePricing.js';
 import Button from '../primitives/Button.jsx';
 import {
-  INK, MUTED, BODY, BORDER2, CARD_HDR, RED, GREEN, GOLD_TXT, sans, SP, FS } from '../theme.js';
+  INK, MUTED, BODY, BORDER2, CARD_HDR, RED, GOLD_TXT, sans, SP, FS } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
@@ -169,8 +169,8 @@ export default function AiPricingResyncPanel() {
               fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, fontFamily: sans,
               textTransform: 'uppercase', letterSpacing: '0.06em',
               padding: `2px ${SP.xs}px`,
-              color: cron.enabled ? GREEN : MUTED,
-              border: `1px solid ${cron.enabled ? GREEN : BORDER2}`,
+              color: cron.enabled ? INK : MUTED,
+              border: `1px solid ${cron.enabled ? 'transparent' : BORDER2}`,
             }}>
               {cron.enabled ? 'Enabled' : 'Disabled'}
             </span>
@@ -257,7 +257,7 @@ export default function AiPricingResyncPanel() {
             <span style={{
               fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, fontFamily: sans,
               textTransform: 'uppercase', letterSpacing: '0.06em',
-              color: report.dryRun ? GOLD_TXT : GREEN,
+              color: report.dryRun ? GOLD_TXT : INK,
             }}>
               {report.dryRun ? 'Dry run (nothing written)' : 'Applied'}
             </span>
@@ -287,7 +287,7 @@ export default function AiPricingResyncPanel() {
                     <span role="cell" style={{ flex: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.profile}</span>
                     <span role="cell" style={{ flex: 1, color: MUTED }}>{c.feature}</span>
                     <span role="cell" style={{ flex: 1, textAlign: 'right', fontWeight: 600 }}>
-                      {c.old} <span style={{ color: MUTED }}>→</span> <span style={{ color: c.new > c.old ? RED : GREEN }}>{c.new}</span>
+                      {c.old} <span style={{ color: MUTED }}>→</span> <span style={{ color: c.new > c.old ? RED : BODY }}>{c.new}</span>
                     </span>
                     <span role="cell" style={{ flex: 1, textAlign: 'right', color: MUTED }}>{c.recommended ?? '–'}</span>
                     <span role="cell" style={{ flex: 1, textAlign: 'right', color: MUTED }}>{c.runs ?? '–'}</span>

@@ -32,7 +32,7 @@ import {
 import { projectContentEffects } from '../../domain/content/contentEffectProjection.js';
 import { reviewContentDraft } from '../../domain/content/contentReview.js';
 import { fingerprintContent } from '../../domain/content/contentFingerprint.js';
-import { BORDER, MUTED, GREEN, FS, SP, sans } from '../theme.js';
+import { BORDER, MUTED, INK, FS, SP, sans } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import { selectExportStaff } from '../primitives/exportLaunchGate.js';
@@ -477,7 +477,7 @@ export default function CustomContentPanel({ initialPrompt = '' }) {
               data-testid="content-applied"
               style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, lineHeight: 1.5, outline: 'none' }}
             >
-              <span style={{ color: appliedConfirmed ? GREEN : MUTED }}>◆</span>{' '}
+              <span style={{ color: appliedConfirmed ? INK : MUTED }}>◆</span>{' '}
               {!appliedConfirmed
                 ? applied.status === 'reconcile-required'
                   ? `Commit confirmation was interrupted: ${
