@@ -140,7 +140,7 @@ describe('the register guard: every class known, and both client roles held to i
     const open = fns.filter((f) => FUNCTION_CLASSES[f.sig] === 'USER' && f.anon).map((f) => f.sig).sort();
     expect(open.filter((sig) => sig in SIGNED_IN_ONLY)).toEqual([]);
     const digest = createHash('sha256').update(open.join('\n')).digest('hex');
-    expect({ count: open.length, digest }).toEqual({ count: 54, digest: 'ad016fae4dd3ce1b20f87c44198a2588c62205e656f8fc5bf7108ddef1ca039c' });
+    expect({ count: open.length, digest }).toEqual({ count: 53, digest: '00d084a9ef11f5ba982a24884ae79e450d9dbc8cc50324c5d04d0543ef28c355' });
     // The other side of the same line: a row moved from USER to ANYONE, or added there, moves this count.
     expect(Object.values(FUNCTION_CLASSES).filter((c) => c === 'ANYONE').length).toBe(60);
   });
