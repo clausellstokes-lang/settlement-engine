@@ -23,6 +23,9 @@
     record no longer holds is taken back, the row's own hides and eyes kept; a row not read is a refusal. What is owed is kept
     past the page's closing and tried again at its next Save, alone; the page says it in the chair's words. 12 cases, 11 red
     before it. The record's own save refused now also leaves Save live (it was disabled under "Try again").
+  - F2's LAST ROAD (READER 4 on 69fb849154; HELD): "rumours-edit F2, the two debts side by side", the commit after 11c125edda.
+    A take-back owed and a press owed are kept side by side; the press owed is cleared by a press that landed, or where the
+    town is no longer shared. 2 cases, both red before it (the two removals; the same with a refusal between them).
   - F3 and "Named" beside the maker's own words: 6651f55d79 (HELD). The people named there change no word; they are the "NPCs:"
     line of the DM's truth; a place may be left empty, and with none the line goes; they are what is checked. Cases red before.
   - THE CASES: f6af0acec0 (HELD), tests/security/rumourEditsServed.pglite.test.jsx, 8 of 8; the quill for a reader stands in
@@ -225,8 +228,10 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
 
 ## LIMIT
 - The press alone refused, then the browser reloaded: the page no longer remembers that the press is owed (kept in memory
-  only); the maker's own "Update shared page" sends it. A take-back owed is found again from the row by itself. Told to the chair.
+  only); the maker's own "Update shared page" sends it. A take-back owed is found again from the row by itself. RULED (chair,
+  00:16 UTC on 2026-12-22): a limit truly named, no build; the Sharing page says there that the shared page is behind.
 
 ## RESUME PLAN
 1. THE ORDER'S LIST IS BUILT, (0) to (4), with F1 to F3, the cases, "Named" and the nits.
-2. HELD for READER 4: d9253651e0, 6651f55d79, f6af0acec0. A fault found there is the only work left: red first, then the cure.
+2. READ and standing (READER 4): F1, F3, the served cases, the PDF. HELD for READER 4: F2's last road alone. A fault found there
+   is the only work left: red first, then the cure.
