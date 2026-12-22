@@ -9,6 +9,7 @@ import { rankAddingRows } from '../../src/components/townPages/addingSearch.js';
 import { everyWord, wordsOf } from '../../src/components/generate/searchWords.js';
 import { matchCompendium } from '../../src/components/compendium/CompendiumGlobalSearch.jsx';
 import { matchesQuery, sortGroupsAlphabetical } from '../../src/components/map/heraldFilter.js';
+import { humanize } from '../../src/pdf/lib/format.js';
 import { shareCardFilename } from '../../src/lib/shareImage.js';
 import { interiorExportFilename } from '../../src/domain/interior/interiorExport.js';
 import { applyLibraryFilters } from '../../src/components/library/LibraryToolbar.jsx';
@@ -54,5 +55,10 @@ describe('a name is found by its plain letters', () => {
       expect(shareCardFilename(name)).toBe(`${stem}-settlementforge.png`);
       expect(interiorExportFilename(name, 'Temple', 'svg')).toBe(`${stem}-temple-interior.svg`);
     }
+  });
+
+  it('a name of one word keeps its capitals in print: no capital after a marked letter', () => {
+    for (const name of ['Stíg', 'Dísa', 'Kümüsh', 'Lakshmī', 'Ọba', 'Öljeitü']) expect(humanize(name)).toBe(name);
+    expect(humanize('guild_master')).toBe('Guild Master');
   });
 });
