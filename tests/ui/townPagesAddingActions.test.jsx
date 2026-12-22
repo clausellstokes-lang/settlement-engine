@@ -108,7 +108,7 @@ describe('the adding action stands in the bookmark\'s "Actions", last, on its ow
       expect(container.querySelector('.ek-mark--add, [data-mark="plus"]')).toBeNull();
       fireEvent.click(lines[0]);
       await waitFor(() => expect(container.querySelector('[role="tabpanel"] [data-town-add]')).toBeNull());
-      await waitFor(() => expect(screen.getByRole('heading', { level: 2, name: kind === 'person' ? 'Add an NPC' : words })).toBeTruthy(), { timeout: 15_000 });
+      await waitFor(() => expect(screen.getByRole('heading', { level: 2, name: words })).toBeTruthy(), { timeout: 15_000 });
     });
   }
   test('a page with no adding action (the Overview) draws none', async () => {

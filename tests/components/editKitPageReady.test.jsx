@@ -1,8 +1,9 @@
 /** @vitest-environment jsdom */
 /**
  * QUILLS 1, (c) and (d): THE EDITING PAGE'S READY TEXTS, NAMES AND DELETE, through the kit's own state. The ready texts are a stand-in here
- * (their own door is QUILLS 2's); a pick lays every field it carries as the maker's own words; a name goes in where the writing mark
- * stands; "Yes" empties the fields and Save alone writes it.
+ * (their own door is QUILLS 2's); a pick lays every field it carries as the maker's own words; a name is found by "#" and goes in where the
+ * writing mark stands (the owner, 2026-12-22, about 13:56 and 14:20 UTC, in place of the list of names); "Yes" empties the fields and Save
+ * alone writes it.
  */
 import React from 'react';
 import { describe, it, expect, afterEach, vi } from 'vitest';
@@ -18,7 +19,7 @@ import PartMarks, { FieldWords } from '../../src/components/editKit/PartMarks.js
 import { cardPartAddress } from '../../src/domain/editKit/partFields.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
-import { linkedNames } from '../../src/components/editKit/NamesToPress.jsx';
+import { linkedNames } from '../../src/components/editKit/hashNames.js';
 import { editKitTown } from '../fixtures/editKitTown.js';
 import { InRail, pressOf } from '../security/editTabsInRail.jsx';
 
@@ -43,33 +44,51 @@ async function open(address, props = {}) {
 }
 const save = () => act(async () => { fireEvent.click(pressOf('Save')); });
 const column = () => document.getElementById('ek-ready');
+/** The settlement's names that stand found, at the right of the page. */
+const found = () => document.querySelector('[data-ek-found]');
+/** Words typed into a field, the writing mark after them. */
+async function type(name, words) {
+  const area = field(name);
+  await act(async () => {
+    area.textContent = words;
+    const at = document.createRange();
+    at.setStart(area.firstChild, words.length); at.collapse(true);
+    window.getSelection().removeAllRanges(); window.getSelection().addRange(at);
+    fireEvent.input(area);
+  });
+  return area;
+}
 
 describe('the ready texts', () => {
-  it('asks for the field that holds the writing mark; a pick lays every field it carries, reads "In use", and is saved as the maker\'s words', async () => {
+  it('asks for the field that holds the writing mark; the text itself is the press, a pick lays every field it carries, stands as the one in use, and is saved as the maker\'s words', async () => {
     asks.answer = ({ turn }) => ({ more: turn === 0, texts: [{ words: `A salt road ${turn}.`, lay: [{ field: ['reason'], words: `A salt road ${turn}.` }, { field: ['foundedBy'], words: 'Two <salters> & Mira Vale.' }, { field: ['nowhere'], words: 'x' }] }] });
     const { saveEdits } = await open(FOUNDING);
     await waitFor(() => expect(column().textContent).toContain('A salt road 0.'));
     expect(asks.calls[0]).toMatchObject({ address: FOUNDING, field: ['reason'], turn: 0 });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Other texts' })); });
     await waitFor(() => expect(column().textContent).toContain('A salt road 1.'));
-    await act(async () => { fireEvent.click(within(column()).getByRole('button', { name: 'Use this' })); });
+    await act(async () => { fireEvent.click(within(column()).getByRole('button', { name: 'A salt road 1.' })); });
     expect([field('Origin').textContent, field('Founded by').textContent]).toEqual(['A salt road 1.', 'Two <salters> & Mira Vale.']);
-    expect(within(column()).getByRole('button', { name: 'In use' }).getAttribute('aria-pressed')).toBe('true');
+    expect(within(column()).getByRole('button', { name: 'A salt road 1.' }).getAttribute('aria-pressed')).toBe('true');
     await save();
     expect(saveEdits.mock.calls[0][2].map((e) => [e.field, e.html])).toEqual([[['reason'], 'A salt road 1.'], [['foundedBy'], 'Two &lt;salters&gt; &amp; Mira Vale.']]);
   });
 
-  it('where there are none it says so, and draws no die', async () => {
+  it('where there are none the part leaves whole, and its die with it', async () => {
     await open(FOUNDING);
-    await waitFor(() => expect(column().textContent).toContain('There are no ready texts for this. Write your own.'));
+    await waitFor(() => expect(asks.calls).toHaveLength(1));
+    await act(async () => {});
+    expect(column()).toBeNull();
     expect(screen.queryByRole('button', { name: 'Other texts' })).toBeNull();
   });
 });
 
 describe('the page\'s parts', () => {
-  it('the bookmark reads Words, Names, Delete, Ready texts; a single field keeps its small heading and no place there', async () => {
+  it('the bookmark reads Words, Ready texts, Delete; a single field keeps its small heading and no place there', async () => {
+    asks.answer = () => ({ more: false, texts: [{ words: 'A salt road.', lay: [{ field: ['reason'], words: 'A salt road.' }] }] });
     await open(FOUNDING);
-    expect([...document.querySelectorAll('[data-edit-kit-page] [id][data-lk-mark]')].map((s) => s.getAttribute('data-lk-mark'))).toEqual(['Words', 'Names', 'Delete', 'Ready texts']);
+    await waitFor(() => expect(column().textContent).toContain('A salt road.'));
+    expect([...document.querySelectorAll('[data-edit-kit-page] [id][data-lk-mark]')].map((s) => s.getAttribute('data-lk-mark'))).toEqual(['Words', 'Ready texts', 'Delete']);
     expect(within(document.getElementById('ek-words')).getByRole('heading', { name: 'Words' })).toBeTruthy();
     expect([...document.querySelectorAll('#ek-words .ek-page__lead')].map((l) => l.textContent)).toContain('Origin');
   });
@@ -97,24 +116,35 @@ describe('the heading', () => {
 });
 
 describe('the names', () => {
-  it('stand in groups A to Z; a press puts the name in at the writing mark, apart from the letters beside it', async () => {
+  it('none stands before a "#" and a letter are typed; those that match stand under their group, none marked; a press puts the name in place of what was typed', async () => {
     await open(FOUNDING);
-    const names = document.getElementById('ek-names');
-    expect([...names.querySelectorAll('h4')].map((h) => h.textContent)).toEqual(['Events', 'Institutions', 'NPCs', 'Powers']);
-    expect([...names.querySelectorAll('[data-ek-name]')].map((b) => b.textContent)).toEqual(['The Long Flood', 'The Toll Quarrel', 'Old Mill', 'Bo Ash', 'Mira Vale', 'Merchants']);
-    await act(async () => { fireEvent.click(within(names).getByRole('button', { name: 'Mira Vale' })); });
-    expect(field('Origin').textContent).toBe('A ford on the salt road. Mira Vale');
+    expect(found()).toBeNull();
+    await type('Origin', 'A ford on the salt road, kept by #');
+    expect(found(), 'a "#" alone finds nothing').toBeNull();
+    const area = await type('Origin', 'A ford on the salt road, kept by #m');
+    expect([...found().querySelectorAll('h4')].map((h) => h.textContent)).toEqual(['Powers', 'NPCs', 'Institutions']); // as the first name of each stands A to Z
+    expect([...found().querySelectorAll('[data-ek-name]')].map((b) => b.textContent)).toEqual(['Merchants', 'Mira Vale', 'Old Mill']);
+    expect([...found().querySelectorAll('[aria-selected="true"]')], 'none is marked before one points at it').toEqual([]);
+    await act(async () => { fireEvent.click(within(found()).getByRole('option', { name: 'Mira Vale' })); });
+    expect(area.textContent).toBe('A ford on the salt road, kept by Mira Vale');
+    expect(found()).toBeNull();
   });
 
-  it('in place of the words that are marked', async () => {
+  it('Enter takes the first, or the one an arrow points at; Escape puts the list away and leaves the letters', async () => {
     await open(FOUNDING);
-    const area = field('Origin');
-    const at = document.createRange();
-    at.setStart(area.firstChild, 2); at.setEnd(area.firstChild, 6);
-    window.getSelection().removeAllRanges(); window.getSelection().addRange(at);
-    fireEvent.mouseUp(area);
-    await act(async () => { fireEvent.click(within(document.getElementById('ek-names')).getByRole('button', { name: 'Old Mill' })); });
-    expect(area.textContent).toBe('A Old Mill on the salt road.');
+    const area = await type('Origin', 'Kept by #bo');
+    await act(async () => { fireEvent.keyDown(area, { key: 'Enter' }); });
+    expect(area.textContent).toBe('Kept by Bo Ash');
+    await type('Origin', 'Kept by #m');
+    const second = found().querySelectorAll('[data-ek-name]')[1].textContent;
+    await act(async () => { fireEvent.keyDown(area, { key: 'ArrowDown' }); });
+    await act(async () => { fireEvent.keyDown(area, { key: 'ArrowDown' }); });
+    expect(found().querySelector('[aria-selected="true"]').textContent).toBe(second);
+    await act(async () => { fireEvent.keyDown(area, { key: 'Enter' }); });
+    expect(area.textContent).toBe(`Kept by ${second}`);
+    await type('Origin', 'Kept by #m');
+    await act(async () => { fireEvent.keyDown(area, { key: 'Escape' }); });
+    expect([found(), area.textContent]).toEqual([null, 'Kept by #m']);
   });
 
   it('written out they are links on the page: once a paragraph, never to the card\'s own, never inside a link of the maker\'s', () => {
@@ -147,7 +177,7 @@ describe('Delete, where the thing stays', () => {
     expect(ask().getByRole('button', { name: 'No' }).getAttribute('aria-pressed')).toBe('true');
     await act(async () => { fireEvent.click(ask().getByRole('button', { name: 'Yes' })); });
     expect([field('Origin').textContent, field('Early trial').textContent]).toEqual(['', '']);
-    expect(document.getElementById('ek-delete').textContent).toContain('These words go when you save.');
+    expect(document.getElementById('ek-delete').textContent).toContain('These words are deleted when you save.');
     await act(async () => { fireEvent.click(ask().getByRole('button', { name: 'No' })); });
     expect(field('Origin').textContent).toBe('A ford on the salt road.');
     await act(async () => { fireEvent.click(ask().getByRole('button', { name: 'Yes' })); });

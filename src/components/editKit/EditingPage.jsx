@@ -11,7 +11,7 @@ import { namesExchangedIn } from '../../domain/editKit/namesExchanged.js';
 import { ownWordsText } from '../../domain/editKit/ownWords.js';
 import { printedFields } from './printedWords.js';
 import ReadyTexts from './ReadyTexts.jsx';
-import { withPrintedNames } from './printedNames.js';
+import { withPrintedNames } from '../../domain/editKit/namesPrinted.js';
 import { buildDossierEntityIndex } from '../../domain/dossier/entityLinks.js';
 import { useHashNames, HashHint } from './useHashNames.jsx';
 import { visible } from './ownEdit.js';
@@ -58,13 +58,13 @@ export const PAGE_WORDS = Object.freeze({
   save: 'Save',
   saving: 'Saving\u2026',
   cancel: 'Cancel',
-  leaveTitle: 'Leave this edit?',
-  leaveBody: 'This edit is not saved and will be lost.',
+  leaveTitle: 'Leave this page?',
+  leaveBody: 'Your changes are not saved and will be lost.',
   keep: 'Keep editing',
-  discard: 'Discard edit',
+  discard: 'Discard changes',
   refused: 'This was not saved. Try again.',
   deleteWords: 'Are you sure you want to delete these words?',
-  wordsGo: 'These words go when you save.',
+  wordsGo: 'These words are deleted when you save.',
 });
 /** A heading read in the middle of a sentence ("Editing the settlement"): each word in small letters, an abbreviation (two capitals
  *  or more, "NPCs") kept. Only a part's heading goes through it, never a name. @param {string} heading */
@@ -252,7 +252,7 @@ export default function EditingPage({ address, saveId = null }) {
 
   const onCancel = () => { if (changed) raise(() => close()); else close(); };
   const onSave = async () => {
-    if (saving) return;
+    if (saving || (!whole?.yes && hash.unfinished())) return; // a name left half typed is chosen first: the page goes to it
     setAsking(null); // the chair's cure 2: a question standing when Save is pressed is put away, so nothing discards under a save
     setSaving(true);
     setRefused(false);

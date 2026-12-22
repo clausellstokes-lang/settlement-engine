@@ -100,14 +100,14 @@ describe('the names and their default', () => {
       expect(c.querySelectorAll('.tp-list [role="radio"]')).toHaveLength(0);
       expect([...c.querySelectorAll('[data-blot-each]')].map((e) => e.querySelectorAll('[data-town-choice]').length), 'one list, and no set whose chosen ones all turn grey').toEqual([c.querySelectorAll('[data-town-choice]').length]);
       expect(act(c, 'Save').disabled).toBe(true);
-      expect(column(c)).toBe('What changesNothing is chosen yet.');
+      expect(column(c)).toBe('What changesNothing changes yet.');
       const first = free(c)[0].getAttribute('data-town-choice');
       const stood = held.length;
       await say(c, first, true);
       expect(entry(c, first).classList.contains('sf-blot'), 'chosen: on the blot').toBe(true);
       expect(c.querySelectorAll('[data-town-choice].sf-blot')).toHaveLength(stood + 1);
       expect(column(c)).toContain('What changes');
-      expect(column(c)).not.toContain('Nothing is chosen yet.'); // anchored: the same column is found to hold its heading on the line above
+      expect(column(c)).not.toContain('Nothing changes yet.'); // anchored: the same column is found to hold its heading on the line above
     }, 120_000);
   }
 });
@@ -126,7 +126,7 @@ describe('several chosen', () => {
     const parts = () => [...c.querySelectorAll('.tp-changes .tp-changes__part')].map((p) => [p.querySelector('.tp-changes__label').textContent, p.querySelector('.tp-changes__run').textContent]);
     const before = parts();
     expect(before.length, 'NOT VACUOUS: something follows').toBeGreaterThan(0);
-    expect(before.map(([label]) => label)).toEqual(['Who rules', 'Government', 'Ruler', 'Also added', 'Also removed', 'Changed', 'Left as it was'].filter((l) => before.some(([label]) => label === l)));
+    expect(before.map(([label]) => label)).toEqual(['Who rules', 'Government', 'Ruler', 'Also added', 'Also removed', 'Pages that change', 'Left as it was'].filter((l) => before.some(([label]) => label === l)));
     for (const id of [a, b, d]) for (const [, run] of before) expect(run.split(', '), 'the page shows the choice itself').not.toContain(names[id]); // anchored: the same runs are read from the column's parts, found non-empty above
     expect(c.querySelector('[data-town-may-stop]'), 'no red name is chosen').toBeNull();
     // another size: the names are not listed, what they change still is
@@ -156,12 +156,12 @@ describe('several chosen', () => {
     expect(steps()).toHaveLength(1);
     fireEvent.click(act(c, 'Cancel'));
     expect(onClose).not.toHaveBeenCalled();
-    expect(document.body.textContent).toContain('Leave this edit?');
+    expect(document.body.textContent).toContain('Leave this page?');
     // the question stands in the place of the bookmark's Cancel (POP-UPS 9); kept, the page goes on
     fireEvent.click([...document.querySelectorAll('button')].find((x) => x.textContent === 'Keep editing'));
     await say(c, b, false);
     expect(act(c, 'Save').disabled).toBe(true);
-    expect(column(c)).toBe('What changesNothing is chosen yet.');
+    expect(column(c)).toBe('What changesNothing changes yet.');
     expect(watch.writes).toHaveLength(0);
   }, 180_000);
 
@@ -272,7 +272,7 @@ describe('the mouse and the keyboard', () => {
 
 describe('G7: an add stays', () => {
   // RE-AIMED (UNDO 1): the chair's one sentence, on every page that adds or takes out
-  const LINE = '\u201cUndo\u201d takes back one change. To keep an older way back, take a snapshot under \u201cNotes\u201d, \u201cVersions\u201d.';
+  const LINE = '\u201cUndo\u201d takes back the last change you saved. To go back further, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.';
   const page = (kind, phase) => {
     watch.store.setState((d) => { d.savedSettlements = [{ id: 's1', name: town.name, timestamp: '2026-12-22T00:00:00.000Z', settlement: town, ...(phase ? { phase } : null) }]; d.settlement = town; d.townEdit = null; });
     return render(<DossierRail name="A page" settlement={town}><TownAddingPage kind={kind} saveId="s1" onClose={() => {}} /></DossierRail>).container;

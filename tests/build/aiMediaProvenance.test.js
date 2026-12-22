@@ -145,9 +145,10 @@ const COHORT_A_COUNT = 23;
  * cropped from twelve credited stock paintings on 2026-11-10 (COMPENDIUM-HUB H13, the owner:
  * "imagery(chosen from our stock)"; sharp .keepMetadata(), each row names its source) + the 2 layers
  * of the shut rail's ribbon, the owner's picture, AI-made, credited by the committed injector on 2026-12-12 (LOOK FRAME 7,
- * unit G).
+ * unit G) + the house seal in hot wax on the forging screen, the owner's picture, made with ChatGPT (the owner's word of 2026-12-22),
+ * credited by the committed injector the same day.
  */
-const PRESENT_COUNT = 70;
+const PRESENT_COUNT = 71;
 
 /**
  * The six that never lost their marking. They are called out separately because

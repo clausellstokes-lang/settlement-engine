@@ -289,7 +289,7 @@ describe('the Rumours page', () => {
     /** What the record holds once these are removed. @param {string[]} ids */
     const expectOut = (...ids) => (own ? expect(stored().dmNotes.rumours.added.filter((/** @type {any} */ a) => ids.includes(a.id))).toEqual([])
       : expect(stored().dmNotes.rumours.removed).toEqual(ids));
-    const MAY_STILL = 'The rumour is removed, but readers may still see it. Try again.';
+    const MAY_STILL = 'The rumour is deleted, but readers may still see it. Try again.';
     const PRESS = 'The shared page was not updated. Try again.';
     const liftOf = (/** @type {string[]} */ ids) => writeShareVeil({}, ids.map((x) => ({ address: `card:rumor:${x}`, hidden: false })));
     /** @param {any} store the store's copy of the overrides @param {any} [over] */
@@ -627,7 +627,7 @@ describe('the Rumours page', () => {
     const fields = within(pageOf(again.container)).getAllByRole('textbox', { name: 'Words' });
     fireEvent.change(fields[0], { target: { value: 'Other words.' } });
     fireEvent.click(act_(again.container, 'Cancel'));
-    expect(within(/** @type {HTMLElement} */ (again.container.querySelector('.lk-dr__actions'))).getByText('Leave this edit?')).toBeTruthy();
+    expect(within(/** @type {HTMLElement} */ (again.container.querySelector('.lk-dr__actions'))).getByText('Leave this page?')).toBeTruthy();
     expect(document.querySelector('[role="dialog"], [role="alertdialog"]')).toBeNull();
     expect(pageOf(again.container)).not.toBeNull();
   });

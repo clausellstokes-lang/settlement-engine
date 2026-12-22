@@ -7,7 +7,7 @@ import { orderByName } from '../../design/organic/lookOrder.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { institutionSizes } from '../../domain/townEdit/institutionSizes.js';
 import { tensionOf } from '../new/tabs/historyView.js';
-import { exportLine, importLine, leftPlace, newPersonLine, partPage, powerGoneLine, powerLine } from '../../copy/townPages.js';
+import { exportLine, importLine, leftPlace, namedPage, newPersonLine, partPage, powerGoneLine, powerLine } from '../../copy/townPages.js';
 
 /**
  * townPages/changeSummary.js: THE DOOR'S LINES AS A PAGE PRINTS THEM (moved whole from TownAddingPage.jsx by REMOVING 1, so that the page of
@@ -57,6 +57,7 @@ export function summary(step, before, after, options = {}) {
       case 'import': return importLine(String(goodNamePrinted(thing.label)));
       case 'crisis': return crisisName(thing.type);
       case 'part': return partPage(thing.name);
+      case 'words': return namedPage(thing.name);
       case 'tie': return null;
       case 'event': return entryOf('event', thing.id, 'historicalEvents')?.name || null;
       case 'tension': { const t = entryOf('tension', thing.id, 'currentTensions'); return t ? tensionOf(t).label : null; }
@@ -95,7 +96,7 @@ export function summary(step, before, after, options = {}) {
     if (line.thing?.kind === 'tie') { ties = true; continue; }
     const changed = line.thing?.kind === 'part' || line.op === 'change';
     if (!changed && came.has(identityOf(line.thing)) && went.has(identityOf(line.thing))) continue;
-    const words = changed ? pageOf(line.thing) : line.op === 'add' || line.op === 'remove' ? comes(line.thing) : null;
+    const words = changed ? pageOf(line.cause === 'name_followed' && line.thing.kind === 'part' ? { ...line.thing, kind: 'words' } : line.thing) : line.op === 'add' || line.op === 'remove' ? comes(line.thing) : null;
     const list = lists[changed ? 'change' : line.op];
     if (words && !changed && line.thing.kind === 'institution') houses.push({ op: line.op, words, name: line.thing.name });
     if (words && list && !list.includes(words)) list.push(words);

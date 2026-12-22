@@ -39,7 +39,7 @@ import { isCanonSave } from '../domain/campaign/canon.js';
 import { persistSaveUpdate, waitingSaveUpdate, withdrawSaveUpdate } from './campaignSliceShared.js';
 import { adoptPublicProseAck } from './settlementSlice.js';
 import { saves } from '../lib/saves.js';
-import { ordered, rememberChange, unstamped } from './lastChange.js';
+import { asOneChange, ordered, rememberChange, unstamped } from './lastChange.js';
 
 /** The store key of the working copy. Absent (or null) is "no town edit open". */
 export const TOWN_EDIT_KEY = 'townEdit';
@@ -298,6 +298,20 @@ async function wordsFollowTheirPowers(get, row, settlement) {
 }
 
 /**
+ * THE NARRATION TAKES AN NPC'S OR A POWER'S NEW NAME (R119), by its own writer, as it takes the settlement's; "Undo" writes the record by the same
+ * road, so the old name comes back there too. Two that exchange their names cannot be told apart in a finished text: it keeps theirs as they were.
+ * @param {() => any} get @param {any} row the row as it stood @param {any} settlement the record written
+ */
+async function narrationFollows(get, row, settlement) {
+  if (!row.aiData?.aiSettlement && !row.aiData?.aiDailyLife) return;
+  const moved = (await import('../domain/editKit/wordsFollowNames.js')).renamedBetween(row.settlement, settlement);
+  const borne = new Set(moved.map((one) => one.oldName));
+  for (const one of moved) {
+    if (!borne.has(one.newName)) await get().applyCosmeticRename?.({ saveId: row.id, ...one, ...(one.kind === 'power' ? { power: { storeKind: true } } : {}) });
+  }
+}
+
+/**
  * THE ONE WRITE OF A SAVED SETTLEMENT'S RECORD, for "Save" and for "Undo" and "Redo" (UNDO 1): the record and a new time stamp into the
  * library's row by its writer, then the record alone durably. A write that fails, or that throws, answers `save_failed` and
  * LEAVES NOTHING OF THE WRITE BEHIND: the library's cached row and the open town are laid back as they stood, the mark of the saved town
@@ -336,7 +350,7 @@ export async function writeSavedRecord(get, set, row, settlement, also = {}) {
     adoptPublicProseAck(set, get, { id: saveId, settlement, aiSettlement: undefined,
       publicProse: { data: isRecord(landed.publicProse) ? landed.publicProse : null, ai: null } });
   }
-  if (ok || landed) { await wordsFollowTheirPowers(get, row, settlement); return { ok: true }; }
+  if (ok || landed) { await wordsFollowTheirPowers(get, row, settlement); narrationFollows(get, row, settlement).catch(() => {}); return { ok: true }; }
   withdrawSaveUpdate(row.id, { settlement }, earlier);
   // LAID BACK ONLY WHERE THIS WRITE'S RECORD STILL STANDS: a change another writer made meanwhile is left as it is
   const stands = (/** @type {unknown} */ held) => held === settlement || JSON.stringify(held) === JSON.stringify(settlement);
@@ -385,7 +399,14 @@ export async function saveTownEdit(get, set, also = {}) {
     back: (draft) => { const held = mine(draft); if (held) { held.inFlight = false; held.base = edit.base; } },
   });
   if (result.ok === false) return { ok: false, code: result.code };
-  rememberChange(get, set, edit.saveId, { road: 'record', before: row.settlement, after: settlement, steps: edit.steps.map((s) => ({ change: s.change, town: s.town })), ...(also.hides?.length ? { hides: also.hides } : {}) });
+  await asOneChange(async () => {
+    rememberChange(get, set, edit.saveId, { road: 'record', before: row.settlement, after: settlement, steps: edit.steps.map((s) => ({ change: s.change, town: s.town })), ...(also.hides?.length ? { hides: also.hides } : {}) });
+    // R119: the maker's words beside the record take the names this Save moved, as halves of the same change
+    if (Array.isArray(row.dossier_edits) && row.dossier_edits.length) {
+      await (await import('../components/editKit/namesFollow.js')).wordsFollowTheSave(get, set, row, edit.steps.map((s) => s.town.settlement));
+    }
+  });
   set((draft) => { if (mine(draft)) draft[TOWN_EDIT_KEY] = null; });
   return { ok: true, written: true, left: leftOfSteps(edit.steps) };
 }
+

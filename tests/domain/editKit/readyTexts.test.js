@@ -1,7 +1,7 @@
 /**
- * THE READY TEXTS (QUILLS 2): for every kind, on a dozen settlements of every size: five or fewer, all different, none printed already,
- * each passing its kind's own check, none longer than a field may hold; the same call twice answers the same; the settlement is read
- * and never changed.
+ * THE READY TEXTS (QUILLS 2, R114): for every kind, on a dozen settlements of every size: five for each field, all different, none printed
+ * already, each passing its kind's own check, none longer than a field may hold; the same call twice answers the same; the settlement is
+ * read and never changed.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
@@ -16,6 +16,11 @@ import { TIMELINE_CATEGORY_TYPES } from '../../../src/generators/history/history
 import { SMALL_PLACE_TIER_LINES } from '../../../src/generators/narrativeGenerator.js';
 import { BASE_ISSUES, STRESS_ISSUES } from '../../../src/generators/power/conflictIssues.js';
 import { POWER_DESCRIPTION_LINES } from '../../../src/data/powerDescriptionLines.js';
+import { EVENT_TELLING_LINES } from '../../../src/data/readyLines/eventTellings.js';
+import { ORIGIN_SIZE_LINES } from '../../../src/data/readyLines/origin.js';
+import { OTHER_POWER_LINES } from '../../../src/data/readyLines/powerOthers.js';
+import { QUARREL_KINDS } from '../../../src/data/readyLines/quarrels.js';
+import { curly } from '../../../src/domain/display/townText.js';
 import { SMALL_PLACE_PRESSURES } from '../../../src/data/smallPlacePressures.js';
 import { standingToday } from '../../../src/generators/power/rosterText.js';
 import { recordBatteryFindings } from '../../../src/generators/recordBatteryFindings.js';
@@ -38,41 +43,50 @@ beforeAll(async () => {
 const mark = (words) => (fnv1a32(words) >>> 0).toString(16).padStart(8, '0');
 const cards = (kind, list, n = 2) => (list || []).slice(0, n).map((c) => [cardPartAddress(kind, c), c]);
 const same = (address, field, check) => (s) => [[address, field, null, check]].map((x) => [...x, s]);
-const issues = [...BASE_ISSUES, ...Object.values(STRESS_ISSUES).flat()];
+const issues = [...BASE_ISSUES, ...Object.values(STRESS_ISSUES).flat(), ...Object.values(QUARREL_KINDS).flatMap((kind) => kind.lines)];
 const template = (type) => HISTORICAL_EVENTS_DATA.find((t) => t.type === type);
+/** A stored line as a ready text prints it, and every line of some tables so printed. */
+const shown = (line) => curly(speltSo(line));
+const linesOf = (...tables) => tables.flatMap((table) => Object.values(table).flat()).map((line) => shown(line.text ?? line));
+/** Every kind a timeline tells, of whatever category: the owner's word of 2026-12-22, about 13:58 UTC, "drawn from all available pools". */
+const EVENT_KINDS = [...new Set(Object.values(TIMELINE_CATEGORY_TYPES).flat())];
 
 /** Each kind: the parts of a settlement it is asked of, [address, field, the thing itself, its own check of one answer]. */
 const KINDS = {
   'a past event': (s) => cards('event', s.history.historicalEvents, 3).map(([a, e]) => [a, ['description'], e, (r) => {
     const name = r.lay.find((l) => l.field[0] === 'name').words;
-    const type = (TIMELINE_CATEGORY_TYPES[e.type] || []).find((t) => (template(t).name || EVENT_TYPE_NAMES[t]) === name);
-    expect([template(type).severity].flat()).toContain(e.severity);
-    if (name !== e.name) expectAbsentWithAnchor(s.history.historicalEvents.map((x) => x.name), name, e.name);
+    expect(r.lead).toBe(name);
+    if (name === shown(e.name) && linesOf(EVENT_TELLING_LINES).includes(r.lay[1].words)) return expect(r.lay).toHaveLength(2); // the same event told another way
+    const type = EVENT_KINDS.find((t) => shown(template(t)?.name || EVENT_TYPE_NAMES[t]) === name);
+    expect([template(type).severity || 'major'].flat()).toContain(e.severity);
+    if (name !== shown(e.name)) expect(s.history.historicalEvents.map((x) => shown(x.name))).not.toContain(name);
     expect(r.lay.filter((l) => l.field[0] === 'lastingEffects')).toHaveLength(e.lastingEffects.length);
     expect(r.lay.filter((l) => l.field[0] === 'plotHooks')).toHaveLength(e.plotHooks.length);
   }]),
   "an event's hook": (s) => cards('event', s.history.historicalEvents.filter((e) => e.plotHooks.length)).map(([a, e]) => [a, ['plotHooks', 0], e]),
   'a tension': (s) => cards('tension', s.history.currentTensions).map(([a, t]) => [a, ['description'], t]),
   "a tension's hook": (s) => cards('tension', s.history.currentTensions).map(([a, t]) => [a, ['plotHooks', 0], t]),
-  'the founding': (s) => ['reason', 'foundedBy', 'initialChallenge', 'overcoming', 'stressNote'].map((f) => ['part:history.founding', [f], null]),
+  'the founding': (s) => ['reason', 'foundedBy', 'initialChallenge', 'overcoming', 'stressNote'].filter((f) => s.history.founding[f]).map((f) => ['part:history.founding', [f], null]),
   'the line at the head': same('part:history.character', ['historicalCharacter']),
   'the arrival scene': same('part:overview.arrival', ['arrivalScene']),
   'the origin': (s) => s.settlementReason.map((_, i) => ['part:overview.origin', ['settlementReason', i], null, (r) => {
-    if (i === 1) expect(SMALL_PLACE_TIER_LINES).toContain(r.words);
+    if (i === 1) expect([...SMALL_PLACE_TIER_LINES.map(shown), ...linesOf(ORIGIN_SIZE_LINES)]).toContain(r.words);
     else expect(r.words.split(/[.;:,]/)[0].length).toBeGreaterThan(8);
   }]),
   'the pressure line': same('part:overview.pressure', ['pressureSentence']),
   'a power': (s) => cards('faction', s.powerStructure.factions, 9).map(([a, f]) => [a, ['desc'], f, (r) => {
     const place = standingToday(s.powerStructure, s.institutions, f.faction);
-    expect(POWER_DESCRIPTION_LINES[kindOfPower(f, s.tier)].some((l) => r.words === (place ? `${l} ${place}` : l))).toBe(true);
+    const kind = kindOfPower(f, s.tier);
+    expect((kind ? POWER_DESCRIPTION_LINES[kind].map(shown) : linesOf(OTHER_POWER_LINES)).some((l) => r.words === (place ? `${l} ${shown(place)}` : l))).toBe(true);
     expect(f.desc.endsWith(place)).toBe(true);
   }]),
   'the recent conflict': same('part:power.conflict', ['recentConflict']),
   'a quarrel': (s) => cards('conflict', s.conflicts).map(([a, c]) => [a, ['issue'], c, (r) => {
     const [issue, stakes, hook] = r.lay.map((l) => l.words);
-    const row = issues.find((x) => speltSo(x.issue) === issue);
-    expect(speltSo(row.stakes)).toBe(stakes);
+    const row = issues.find((x) => shown(x.issue) === issue);
+    expect(shown(row.stakes)).toBe(stakes);
     if (row.hooks?.length) expect(hook).toBeTruthy();
+    expect(shown(r.choice.take)).toBe(issue); // a pick is the conflict itself, chosen so (R121)
   }]),
   "a quarrel's hook": (s) => cards('conflict', s.conflicts).map(([a, c]) => [a, ['plotHooks', 0], c]),
   'a tie': (s) => cards('relationship', s.relationships, 3).map(([a, t]) => [a, ['description'], t, (r) => {
@@ -82,9 +96,12 @@ const KINDS = {
   'the guard': same('part:defense.guard', ['guardEffectivenessDesc']),
   'an income source': (s) => s.economicState.incomeSources.map((r) => [`item:economicState.incomeSources:${mark(r.source)}`, ['desc'], r]),
   "Defence's hook": (s) => s.economicState.safetyProfile.plotHooks.map((h) => [`item:economicState.safetyProfile.plotHooks:${mark(h)}`, ['line'], h]),
+  'a pattern of crime': (s) => s.economicState.safetyProfile.crimeTypes.map((c) => [`item:economicState.safetyProfile.crimeTypes:${mark(c.type)}`, ['desc'], c]),
+  "the outlook's hook": (s) => s.economicViability.plotHooks.map((h) => [`item:economicViability.plotHooks:${mark(h.hook)}`, ['hook'], h]),
+  'a tie between two powers': (s) => s.powerStructure.factionRelationships.map((t) => [`item:powerStructure.factionRelationships:${mark(`${t.pair[0]}|${t.pair[1]}`)}`, ['narrative'], t]),
 };
-/** Kinds that hold texts for some of the twelve and none for others may still not be empty for all of them. */
-const MAY_BE_EMPTY = ['the recent conflict'];
+/** The one tie with fewer than five: a form of rule and the power that holds it, where the seat is empty (the forge's own few lines are the only true ones). */
+const FEWER = ({ type } = {}) => type === 'subordinate';
 
 describe('each kind, on twelve settlements of every size', () => {
   test.each(Object.keys(KINDS))('%s', async (kind) => {
@@ -93,11 +110,12 @@ describe('each kind, on twelve settlements of every size', () => {
       const was = JSON.stringify(s);
       const printed = printedIn(s);
       const known = new Set(recordBatteryFindings(s).map((f) => JSON.stringify(f)));
-      for (const [address, field, , check] of KINDS[kind](s)) {
+      for (const [address, field, thing, check] of KINDS[kind](s)) {
         const first = await readyTexts({ settlement: s, address, field });
         const next = await readyTexts({ settlement: s, address, field, turn: 1 });
         expect(await readyTexts({ settlement: s, address, field })).toEqual(first);
-        expect(first.texts.length).toBeLessThanOrEqual(5);
+        if (kind === 'a tie between two powers' && FEWER(thing)) expect(first.texts.length).toBeLessThanOrEqual(5);
+        else expect([s.name, address, first.texts.length]).toEqual([s.name, address, 5]);
         expect(first.more).toBe(next.texts.length > 0);
         const all = [...first.texts, ...next.texts];
         answers += all.length;
@@ -113,7 +131,7 @@ describe('each kind, on twelve settlements of every size', () => {
       }
       expect(JSON.stringify(s)).toBe(was);
     }
-    if (!MAY_BE_EMPTY.includes(kind)) expect(answers).toBeGreaterThan(0);
+    expect(answers).toBeGreaterThan(0);
   }, 60000);
 });
 

@@ -16,7 +16,7 @@ const MAKER = {
 };
 const PAGES = [
   ['Systems', 'institutions', 'institution', 'Add institution', 'Add an institution'],
-  ['World', 'npcs', 'person', 'Add NPC', 'Add an NPC'],
+  ['World', 'npcs', 'person', 'Add NPC', 'Add NPC'],
   ['Summary', 'crisis', 'crisis', 'Add crisis', 'Add a crisis'],
   ['Systems', 'economics', 'trade', 'Add trade good', 'Add a trade good'],
 ];

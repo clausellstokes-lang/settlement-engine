@@ -18,7 +18,7 @@
 import { saves } from '../../lib/saves.js';
 import { writeSavedRecord } from '../../store/townEditSession.js';
 import { saveWriteWaiting, waitingSaveUpdate, withdrawSaveUpdate } from '../../store/campaignSliceShared.js';
-import { holdsSide, rowOfSave, stillHeld, viewerOf } from '../../store/lastChange.js';
+import { addressAt, holdsSide, rowOfSave, stillHeld, viewerOf } from '../../store/lastChange.js';
 import { RENAME_STEP, renameSaveCheck } from '../townPages/renameHides.js';
 import { carryHides, hidesAsCards } from '../townPages/carryHides.js';
 import { closeCardEyes, moveRowHalf } from '../editKit/editKitState.js';
@@ -66,10 +66,14 @@ async function layRecord(get, set, row, half, to, overrides) {
   return false;
 }
 
-/** Through the kit's door, the one caller of the words' writer (G-P11). @param {() => any} get @param {any} row @param {Half} half @param {Side} to */
+/**
+ * Through the kit's door, the one caller of the words' writer (G-P11). Words that moved with their power's name are laid at the address this side
+ * knows, and leave the other's. @param {() => any} get @param {any} row @param {Half} half @param {Side} to
+ */
 function layPart(get, row, half, to) {
   const part = /** @type {import('../../store/lastChange.js').PartHalf} */ (half);
-  return moveRowHalf(row.id, { words: [{ part: part.address, entries: part[to] }], hides: [] },
+  const [here, there] = [addressAt(part, to), addressAt(part, otherOf(to))];
+  return moveRowHalf(row.id, { words: [{ part: here, entries: part[to] }, ...(there === here ? [] : [{ part: there, entries: [] }])], hides: [] },
     { back: true, onRow: (partial) => { get().updateSavedSettlement?.(row.id, partial); } });
 }
 

@@ -156,7 +156,7 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
     fireEvent.click(hooks[0]);
     await waitFor(() => expect(watch.store.getState().townEdit?.steps?.length).toBe(1), { timeout: 60_000 });
     fireEvent.click(rail(container, 'Cancel'));
-    const discard = await waitFor(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent === 'Discard edit'); expect(b).toBeTruthy(); return b; });
+    const discard = await waitFor(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent === 'Discard changes'); expect(b).toBeTruthy(); return b; });
     fireEvent.click(discard);
     await waitFor(() => expect(onClose).toHaveBeenCalled());
     expect(watch.writes).toHaveLength(0);
@@ -244,7 +244,7 @@ describe('(PT) one line per part, on paper: a pool option is written into it, an
     fireEvent.change(lineOf('flaw'), { target: { value: 'un\u200Bseen' } });
     fireEvent.keyDown(lineOf('flaw'), { key: 'Enter' });
     await waitFor(() => expect(container.querySelector('[data-town-refusal="bad_words"]')).not.toBeNull(), { timeout: 60_000 });
-    expect(container.querySelector('[data-town-refusal="bad_words"]').textContent).toBe('This has a character that does not show. Type it again.');
+    expect(container.querySelector('[data-town-refusal="bad_words"]').textContent).toBe('These words contain an invisible character. Type them again.');
     expect(watch.writes, 'nothing is written before Save').toHaveLength(0);
   }, 180_000);
 

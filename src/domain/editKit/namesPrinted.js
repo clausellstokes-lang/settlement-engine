@@ -1,7 +1,7 @@
-import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
+import { institutionHouseLabelShownIn } from '../display/institutionDisplayNameShown.js';
 
 /**
- * editKit/printedNames.js: A HOUSE IS FOUND BY THE NAME ITS PAGE PRINTS (QUILLS 1, (b)). The name reader matches a house by the name the
+ * domain/editKit/namesPrinted.js: A HOUSE IS FOUND BY THE NAME ITS PAGE PRINTS (QUILLS 1, (b)). The name reader matches a house by the name the
  * record keeps ("Bakers (5-15)"), and a maker writes the one they read ("Bakers"). For a maker's own words the reader is handed the
  * dossier's index with each such house a second time, under its printed name and its own id; two things of one name still link to
  * neither. The index itself is not changed, and the forged prose reads as before.

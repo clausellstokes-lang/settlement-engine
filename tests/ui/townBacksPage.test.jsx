@@ -78,7 +78,7 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); act(() => { useStore.setState({ settlement: null, savedSettlements: [], activeSaveId: null, townEdit: null }); }); });
 
-const quillOf = (container) => within(container).queryByRole('button', { name: 'Edit who Granary backs' });
+const quillOf = (container) => within(container).queryByRole('button', { name: 'Edit who is backed by Granary' });
 
 describe('the Backs line\'s quill and the house\'s page', () => {
   test('guard (a), the page: the roster is offered A to Z, the power stamped hidden is not; a move is one set-backs step at Save', async () => {

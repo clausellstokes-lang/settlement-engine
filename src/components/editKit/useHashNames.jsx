@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import { hashAt, hashNamesOf, foundIn, wordsOf } from './hashNames.js';
 import { TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
@@ -15,7 +15,8 @@ const LIST = 'ek-found';
  * that one. The writing mark never leaves the field: the names are presses that do not take it.
  *
  * A LINE THAT CHOOSES ONE OF THE SETTLEMENT'S NAMES (townPages/NameField.jsx) finds it through the same list, with no "#": the whole line is
- * the search there (`choose`).
+ * the search there (`choose`). Such a line tells whether it stands half typed (`half`); a page asks before it saves (`unfinished`), and where one
+ * does, the writing mark goes to that line and nothing is saved.
  *
  * @typedef {import('./hashNames.js').Found} Found
  * @typedef {{ owner: string, query: string, at: number, place: string, length: number, before: string, names: ReadonlyArray<Found>|null }} Open
@@ -43,6 +44,17 @@ export function useHashNames(record) {
   });
 
   const close = () => setOpen(null);
+  const halves = useRef(/** @type {Set<string>} */ (new Set()));
+  /** A line that chooses a name tells whether what stands in it is no choice yet. @param {string} owner @param {boolean} yes */
+  const half = useCallback((/** @type {string} */ owner, /** @type {boolean} */ yes) => { if (yes) halves.current.add(owner); else halves.current.delete(owner); }, []);
+  /** Whether a line stands half typed: the page goes to the first of them, which says so, and saves nothing. @returns {boolean} */
+  const unfinished = useCallback(() => {
+    const [line] = [...halves.current].flatMap((id) => document.getElementById(id) ?? []);
+    if (!line) return false;
+    line.scrollIntoView?.({ block: 'center' });
+    line.focus({ preventScroll: true });
+    return true;
+  }, []);
   /** What stands before the writing mark of a field, told at each letter and each move of the mark. @param {string} owner @param {string|null} before null where
    *  words are marked @param {(found: Found, words: string, length: number) => void} by how a name goes into this field */
   const read = (owner, before, by) => {
@@ -113,7 +125,7 @@ export function useHashNames(record) {
       {got.more && <p className="ek-page__note">{W.moreNames}</p>}
     </section>
   ) : null;
-  return { list, read, choose, close, onKey, line, spoken };
+  return { list, read, choose, close, onKey, line, spoken, half, unfinished };
 }
 
 /** The one line under a page's words: how a name is found. */

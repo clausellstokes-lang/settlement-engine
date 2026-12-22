@@ -5,6 +5,7 @@
  *
  * HELD: either NPC is chosen by typing, the other's name exchanges the two; the heading, the forged words and what is saved follow; the
  * maker's own words stay with the new name in them; "Delete" and the choice stand side by side; what is refused is said and nothing is lost.
+ * A name left half typed is no choice (R122; the owner, about 19:49 UTC the same day): nothing is saved until one of the list is chosen.
  */
 import React from 'react';
 import { afterEach, beforeAll, expect, test, vi } from 'vitest';
@@ -155,3 +156,26 @@ test('"Delete" steps in front of the choice and "No" brings the choice back; wha
   await waitFor(() => expect(screen.getByText('closed')).toBeTruthy(), { timeout: 30_000 });
   expect(watch.writes).toEqual([['record', 's1', ['settlement']]]);
 }, 90_000);
+
+test('a name left half typed stays in its line, says so and is not saved; typed whole, pressed, or put back by Escape it is settled', async () => {
+  await open();
+  const half = () => document.querySelector('.tp-half')?.textContent ?? null;
+  const put = async (/** @type {string} */ words) => { await act(async () => { line('Second NPC').focus(); fireEvent.change(line('Second NPC'), { target: { value: words } }); }); };
+  await put(third.slice(0, 2));
+  expect(half()).toBe(null); // not while it is being written
+  await act(async () => { line('Second NPC').blur(); });
+  expect([line('Second NPC').value, half(), line('Second NPC').getAttribute('aria-invalid'), heading()]).toEqual([third.slice(0, 2), 'Choose a name from the list.', 'true', `${first} and ${second}`]);
+  await act(async () => { fireEvent.click(pressOf('Save')); });
+  expect([document.activeElement, screen.queryByText('closed'), watch.writes]).toEqual([line('Second NPC'), null, []]);
+  await act(async () => { fireEvent.keyDown(line('Second NPC'), { key: 'Escape' }); });
+  expect([line('Second NPC').value, half(), document.querySelector('[data-ek-found]')]).toEqual([second, null, null]);
+  await put(''); // a tie has two: an empty line is no answer
+  await act(async () => { line('Second NPC').blur(); });
+  expect([line('Second NPC').value, half()]).toEqual(['', 'Choose a name from the list.']);
+  await put(third.toLowerCase());
+  await settled();
+  expect([line('Second NPC').value, half(), heading()]).toEqual([third, null, `${first} and ${third}`]);
+  await act(async () => { fireEvent.click(pressOf('Save')); });
+  await waitFor(() => expect(screen.getByText('closed')).toBeTruthy(), { timeout: 30_000 });
+  expect(watch.writes).toEqual([['record', 's1', ['settlement']]]);
+}, 60_000);

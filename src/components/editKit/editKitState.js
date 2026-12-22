@@ -83,7 +83,7 @@ export function overridesAfterEye(overrides, address) {
   const rest = clampVeilDeltas(veil.deltas).filter((d) => d.address !== address);
   const p = parseVeilAddress(address);
   const next = closed
-    ? (p && p.kind === 'npc' ? [...rest, { address, hidden: false }] : rest)
+    ? (p && 'kind' in p && p.kind === 'npc' ? [...rest, { address, hidden: false }] : rest)
     : [...rest, { address, hidden: true }];
   return writeShareVeil(overrides, next);
 }
@@ -317,9 +317,9 @@ export function editKitOwnerOf({ saveId, entry, authId, libraryOwnerId }) {
 }
 
 /**
- * @param {{ owner: boolean, saveId: string|null, overrides: unknown, edits: unknown, record?: unknown,
+ * @param {{ owner: boolean, signedIn?: boolean, onSignIn?: () => void, sharing?: any, saveId: string|null, overrides: unknown, edits: unknown, record?: unknown,
  *   updateSavedSettlement?: (id: string, partial: object) => void, setEye?: typeof setDossierEye,
- *   saveEdits?: typeof saveDossierPart, write?: unknown }} props
+ *   saveEdits?: typeof saveDossierPart, setSwitch?: typeof writeSwitchToRow, onChanged?: (half: any) => unknown, write?: unknown }} props
  *   `write` is no longer read: the eye's one writer is the server's function (`setEye`), G-P11.
  *   `record`: the saved record, in which a part is found by its address (an edit whose part is not in it is drawn nowhere).
  */
@@ -432,7 +432,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     const list = await saveEdits(saveId, address, entries);
     updateSavedSettlement?.(saveId, { dossier_edits: list });
     // the words have landed: remembered for "Undo" (UNDO 1), what the part held before and what it holds now
-    onChanged?.({ road: 'part', address, before: partEntriesOf(edits, address), after: partEntriesOf(list, address) });
+    await Promise.resolve(onChanged?.({ road: 'part', address, before: partEntriesOf(edits, address), after: partEntriesOf(list, address) })).catch(() => {});
     return list;
   }, [owner, signedIn, onSignIn, saveId, saveEdits, updateSavedSettlement, edits, onChanged]);
 

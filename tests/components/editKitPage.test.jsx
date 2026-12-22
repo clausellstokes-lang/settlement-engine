@@ -3,7 +3,7 @@
  * editKitPage.test.jsx: EDIT KIT 2's unit K5, THE EDITING PAGE (`drawings/EDITING-PAGE.md`, Z-5, the chair's rulings of 18:46 UTC
  * on 2026-12-18). Through the kit's own state: a quill opens the page on its part alone; the fields under their leads; Save writes
  * that part's entries through the one door and returns; the circle arrow puts words back; Cancel and the leave question; a
- * refusal keeps every word; Font, Size and Color belong to the field; the writing mark on opening and on return; no eye.
+ * refusal keeps every word; the ink belongs to the field; the writing mark on opening and on return; no eye.
  */
 import React from 'react';
 import { describe, it, expect, afterEach, vi } from 'vitest';
@@ -120,17 +120,17 @@ describe('the circle arrow and the look of a field', () => {
     await act(async () => { fireEvent.click(pressOf('Save')); });
     expect(saveEdits).toHaveBeenCalledWith('s1', FLOOD, []);
   });
-  it('Font, Size and Color belong to the field that holds the writing mark', async () => {
+  // RE-AIMED (the owner's yes of about 16:01 UTC on 2026-12-22 to one row of tools): no choice of a face or a size stands any more; the ink does
+  it('the ink belongs to the field that holds the writing mark; no other look is offered, and the words are saved in the page\'s own', async () => {
     const { saveEdits } = await openFlood();
     fireEvent.focus(field('Description'));
     fireEvent.click(screen.getByRole('radio', { name: 'Sepia' }));
-    fireEvent.click(screen.getByRole('radio', { name: 'Large' }));
     expect(field('Description').className).toContain('ek-ink-sepia');
-    expect(field('Description').className).toContain('ek-size-large');
+    expect(screen.getAllByRole('radio').map((r) => r.getAttribute('aria-label') || r.textContent)).toHaveLength(4);
     expect(field('Name').className).toContain('ek-ink-ink');
     expect(screen.getByRole('radio', { name: 'Sepia' }).getAttribute('aria-checked')).toBe('true');
     await act(async () => { fireEvent.click(pressOf('Save')); });
-    expect(saveEdits.mock.calls[0][2]).toEqual([{ field: ['description'], html: 'The river stood in the streets for a month.', font: 'lora', size: 'large', ink: 'sepia' }]);
+    expect(saveEdits.mock.calls[0][2]).toEqual([{ field: ['description'], html: 'The river stood in the streets for a month.', font: 'lora', size: 'body', ink: 'sepia' }]);
   });
 });
 
@@ -141,16 +141,16 @@ describe('Cancel, Back and the leave question', () => {
     expect(container.querySelector('[data-edit-kit-page]')).toBeNull();
     expect(saveEdits).not.toHaveBeenCalled();
   });
-  it('a field changed: Cancel asks once in the drawing\'s words; "Keep editing" stays, "Discard edit" returns (RE-AIMED, WORDS 2, group C)', async () => {
+  it('a field changed: Cancel asks once in the drawing\'s words; "Keep editing" stays, "Discard changes" returns (RE-AIMED, WORDS 2, group C)', async () => {
     const { saveEdits, container } = await openFlood();
     type(field('Name'), 'Changed');
     await act(async () => { fireEvent.click(pressOf('Cancel')); });
-    expect(screen.getByText('Leave this edit?')).toBeTruthy();
-    expect(screen.getByText('This edit is not saved and will be lost.')).toBeTruthy();
+    expect(screen.getByText('Leave this page?')).toBeTruthy();
+    expect(screen.getByText('Your changes are not saved and will be lost.')).toBeTruthy();
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Keep editing' })); });
     expect(field('Name').textContent).toBe('Changed');
     await act(async () => { fireEvent.click(pressOf('Cancel')); });
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Discard edit' })); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Discard changes' })); });
     expect(container.querySelector('[data-edit-kit-page]')).toBeNull();
     expect(saveEdits).not.toHaveBeenCalled();
   });
@@ -160,10 +160,10 @@ describe('Cancel, Back and the leave question', () => {
     const before = window.location.pathname;
     await act(async () => { navigate('account'); });
     expect(window.location.pathname).toBe(before);
-    expect(screen.getByText('Leave this edit?')).toBeTruthy();
+    expect(screen.getByText('Leave this page?')).toBeTruthy();
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Keep editing' })); });
     await act(async () => { fireEvent.click(pressOf('Cancel')); });
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Discard edit' })); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Discard changes' })); });
     expect(container.querySelector('[data-edit-kit-page]')).toBeNull();
     await act(async () => { navigate('account'); });
     expect(window.location.pathname).not.toBe(before);
@@ -171,17 +171,17 @@ describe('Cancel, Back and the leave question', () => {
 });
 
 describe('the tools draw marks, not words (the chair\'s ruling of 20:48 UTC, point 2)', () => {
-  it('every tool draws a mark, the four letters in their own styles, and no visible word; each keeps its spoken name as its tooltip', async () => {
+  it('every tool draws a mark, the three letters in their own styles, and no visible word; each keeps its spoken name as its tooltip', async () => {
     await openFlood();
     fireEvent.mouseDown(screen.getByRole('button', { name: 'Add link' }));
     const tools = [...document.querySelectorAll('.ek-tools__set button, .ek-tools__link button')]; // by their two groups: a tool with a state takes no class (sheet 10 row 1215)
-    expect(tools.map((t) => t.getAttribute('aria-label'))).toEqual(['Bold', 'Italic', 'Underline', 'Heading', 'Bulleted list',
+    expect(tools.map((t) => t.getAttribute('aria-label'))).toEqual(['Bold', 'Italic', 'Underline', 'Bulleted list',
       'Numbered list', 'Add link', 'Clear formatting', 'Apply link', 'Cancel']);
     for (const t of tools) {
       expect(t.getAttribute('title')).toBe(t.getAttribute('aria-label'));
       const words = t.textContent.trim();
       if (t.querySelector('svg')) expect(words).toBe('');
-      else expect(['B', 'I', 'U', 'H']).toContain(words);
+      else expect(['B', 'I', 'U']).toContain(words);
     }
     expect(tools.filter((t) => t.querySelector('svg')).length).toBe(6);
     expect(tools[0].querySelector('b')).not.toBeNull();

@@ -2,9 +2,9 @@
 /**
  * townLeaveInPlace.test.jsx: POP-UPS 9, UNIT (d), Q22 to Q24 (the chair's order of 15:50 UTC on 2026-12-21; the owner's order of
  * 13:01:52 UTC on 2026-12-20: the sign-in is the one pop-up the site keeps). On the town's adding page (Q22), a house's Backs page
- * (Q23) and a person's page (Q24), Cancel with a step waiting asks "Leave this edit?" IN PLACE, as the editing page asks it (Q15):
- * the bookmark's Cancel line becomes the question, its words and both answers letter for letter ("This edit is not saved and will
- * be lost.", "Keep editing", "Discard edit"). No dialog. "Keep editing" puts it away and the page stands; "Discard edit" leaves.
+ * (Q23) and a person's page (Q24), Cancel with a step waiting asks "Leave this page?" IN PLACE, as the editing page asks it (Q15):
+ * the bookmark's Cancel line becomes the question, its words and both answers letter for letter ("Your changes are not saved and will
+ * be lost.", "Keep editing", "Discard changes"). No dialog. "Keep editing" puts it away and the page stands; "Discard changes" leaves.
  */
 import React, { useState } from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
@@ -42,17 +42,17 @@ const actions = (container) => container.querySelector('.lk-dr__actions');
 /** Cancel with a step waiting: the question in the bookmark's place, word for word, no dialog; Keep, then Discard. */
 async function asksInPlace(container, closed) {
   fireEvent.click(rail(container, 'Cancel'));
-  await waitFor(() => expect(actions(container).textContent).toContain('Leave this edit?'));
+  await waitFor(() => expect(actions(container).textContent).toContain('Leave this page?'));
   expect(document.querySelector('[role="dialog"]')).toBeNull();
   const q = actions(container);
-  expect(q.textContent).toContain('This edit is not saved and will be lost.');
+  expect(q.textContent).toContain('Your changes are not saved and will be lost.');
   fireEvent.click(within(q).getByRole('button', { name: 'Keep editing' }));
-  await waitFor(() => expect(actions(container).textContent).not.toContain('Leave this edit?')); // anchored: the same box is found to hold this question above, before the press
+  await waitFor(() => expect(actions(container).textContent).not.toContain('Leave this page?')); // anchored: the same box is found to hold this question above, before the press
   expect(closed()).toBe(false);
   fireEvent.click(rail(container, 'Cancel'));
-  await waitFor(() => expect(within(actions(container)).getByRole('button', { name: 'Discard edit' })).toBeTruthy());
+  await waitFor(() => expect(within(actions(container)).getByRole('button', { name: 'Discard changes' })).toBeTruthy());
   expect(document.querySelector('[role="dialog"]')).toBeNull();
-  fireEvent.click(within(actions(container)).getByRole('button', { name: 'Discard edit' }));
+  fireEvent.click(within(actions(container)).getByRole('button', { name: 'Discard changes' }));
   await waitFor(() => expect(closed()).toBe(true));
 }
 
@@ -64,7 +64,7 @@ function Draw({ settlement, kind, onClose }) {
   );
 }
 
-describe('Q22 to Q24: "Leave this edit?" asked in place', () => {
+describe('Q22 to Q24: "Leave this page?" asked in place', () => {
   test('Q22, the adding page: a pick waits; Cancel asks in the bookmark', async () => {
     const settlement = generateSettlementPipeline({ settType: 'village', terrainOverride: 'hills', tradeRouteAccess: 'river', culture: 'germanic', monsterThreat: 'moderate' }, null, { seed: 'town-pages-2', customContent: {} });
     seed(settlement);
@@ -97,7 +97,7 @@ describe('Q22 to Q24: "Leave this edit?" asked in place', () => {
       );
     }
     const { container } = render(<Live />);
-    fireEvent.click(within(container).getByRole('button', { name: 'Edit who Granary backs' }));
+    fireEvent.click(within(container).getByRole('button', { name: 'Edit who is backed by Granary' }));
     const page = container.querySelector('[data-town-page="backs"]');
     fireEvent.change(within(page).getByRole('slider', { name: 'Town Council' }), { target: { value: '40' } });
     await asksInPlace(container, () => container.querySelector('[data-town-page="backs"]') === null);

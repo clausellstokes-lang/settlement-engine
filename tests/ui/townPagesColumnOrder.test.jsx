@@ -53,7 +53,7 @@ describe('the column', () => {
   test.each(['institution', 'trade', 'crisis'])('%s: "What changes" alone at first; on a name the explanation above it, two quiet live parts', async (kind) => {
     const c = await draw(kind);
     const column = c.querySelector('.tp-pick');
-    expect(column.textContent).toBe('What changesNothing is chosen yet.');
+    expect(column.textContent).toBe('What changesNothing changes yet.');
     const name = c.querySelector('[data-town-choice]');
     fireEvent.pointerEnter(name);
     const parts = [...column.children];
@@ -61,7 +61,7 @@ describe('the column', () => {
     expect(parts.map((p) => p.getAttribute('aria-live'))).toEqual(['polite', 'polite']);
     expect(parts[0].querySelector('h3').textContent).toBe(name.textContent);
     expect(column.textContent.startsWith(name.textContent), 'the explanation is the first thing read').toBe(true);
-    expect(parts[1].textContent).toBe('What changesNothing is chosen yet.');
+    expect(parts[1].textContent).toBe('What changesNothing changes yet.');
   }, 120_000);
 
   test.each(['institution', 'trade', 'crisis'])('%s: the mouse gone from every name, the explanation goes after the wait and "What changes" stands first', async (kind) => {
@@ -84,7 +84,7 @@ describe('the column', () => {
     fireEvent.pointerLeave(y);
     wait(WAIT);
     expect(c.querySelector('.tp-told').childElementCount, 'nothing of it is left, nor its hairline').toBe(0);
-    expect(column.textContent).toBe('What changesNothing is chosen yet.');
+    expect(column.textContent).toBe('What changesNothing changes yet.');
     expect(column.scrollTop).toBe(0);
   }, 120_000);
 

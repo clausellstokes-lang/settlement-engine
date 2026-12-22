@@ -2,8 +2,9 @@
  * tests/store/townRenameKeepsEditsAndShields.test.js — POINT 124's cure (the chair's ruling K2-3, on point 124's reader's
  * landing-stopper), through the store's own actions:
  *   (A) THE DM's OWN WORDS. `arrivalScene` and `pressureSentence` are DM-editable (`userEdits.js :: EDITABLE_FIELDS.settlement`).
- *       A home the edits ledger marks edited is NOT rewritten by the town's rename: the field and the ledger's `value` stay as
- *       typed; the ledger's `originalValue` (the engine's sentence) follows the rename, so a revert prints the engine's
+ *       A home the edits ledger marks edited follows the town's rename (RE-AIMED on the owner's word of 2026-12-22, R119: every
+ *       place that says a thing's old name takes the new one): the field and the ledger's `value` keep the DM's words but for the
+ *       name; the ledger's `originalValue` (the engine's sentence) follows as before, so a revert prints the engine's
  *       sentence under the NEW name. Every edit here is made through the ledger's own writer, `applyUserEdit`.
  *   (B) THE AI NARRATIVE takes the record's cascade rules: whole word, the record's other stored names shield ("Ana Ford",
  *       "Ford Abbey"), nothing rewritten where the old name IS another stored name, and the AI copy's own name fields of
@@ -51,7 +52,7 @@ function storeWith(rec, aiData = null) {
   return store;
 }
 
-describe('(A) a home the DM edited keeps the DM\'s words; its ledger\'s original follows the rename; a revert prints the engine\'s sentence under the new name', () => {
+describe('(A) a home the DM edited keeps the DM\'s words and takes the new name; its ledger\'s original follows the rename; a revert prints the engine\'s sentence under the new name', () => {
   /** @type {any} */ let born;
   beforeAll(async () => {
     await loadGenerationLawPayloads();
@@ -75,8 +76,9 @@ describe('(A) a home the DM edited keeps the DM\'s words; its ledger\'s original
       const s = where === 'live' ? store.getState().settlement : store.getState().savedSettlements[0].settlement;
       expect(s.name, where).toBe(NEW);
       for (const path of ['arrivalScene', 'pressureSentence']) {
-        expect(s[path], `${where} ${path}: the DM's words stay as typed`).toBe(typed[path]);
-        expect(s._userEdits[path].value, `${where} ${path}: the ledger's value`).toBe(typed[path]);
+        const now = `${NEW} at dusk, as I wrote it (${path}).`;
+        expect(s[path], `${where} ${path}: the DM's words, under the new name`).toBe(now);
+        expect(s._userEdits[path].value, `${where} ${path}: the ledger's value`).toBe(now);
         expect(s._userEdits[path].originalValue, `${where} ${path}: the ledger's original follows the rename`).toBe(substituteWholeWord(engine[path], old, NEW));
       }
     }
