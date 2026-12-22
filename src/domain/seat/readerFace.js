@@ -584,6 +584,7 @@ function structureFaced(ps, h) {
   const wears = { ...(Object.hasOwn(row, 'faction') || !Object.hasOwn(row, 'name') ? { faction: power } : {}), ...(Object.hasOwn(row, 'name') ? { name: power } : {}) };
   for (const k of ['power', 'rawPower']) {
     if (typeof row[k] === 'number') wears[k] = [row, ...twins].map((f) => (isRec(f) ? f[k] : 0)).reduce((/** @type {number} */ n, x) => n + (typeof x === 'number' ? x : 0), 0);
+    else if (typeof row[k] === 'string') wears[k] = row[k]; // an old save's standing is a word (powerBands.js :: isOldPowerShape): it stays
   }
   for (const k of ['powerLabel', CARD_NUMBER]) if (Object.hasOwn(row, k)) wears[k] = row[k];
   if (h.born) wears.desc = [FOLK_LINE, OWN_STANDING.exec(str(row.desc))?.[0]].filter(Boolean).join(' ');

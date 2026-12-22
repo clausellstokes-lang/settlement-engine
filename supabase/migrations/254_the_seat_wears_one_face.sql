@@ -965,6 +965,7 @@ begin
     if jsonb_typeof(r -> k) = 'number' then
       wears := wears || jsonb_build_object(k, (r ->> k)::numeric + coalesce((select sum((f.v ->> k)::numeric) from jsonb_array_elements(ps -> 'factions') as f(v)
                  where jsonb_typeof(f.v) = 'object' and f.v <> r and public._gallery_power_name(f.v) = power and jsonb_typeof(f.v -> k) = 'number'), 0));
+    elsif jsonb_typeof(r -> k) = 'string' then wears := wears || jsonb_build_object(k, r -> k); -- an old save's standing is a word: it stays
     end if;
   end loop;
   foreach k in array array['powerLabel', '$card'] loop
