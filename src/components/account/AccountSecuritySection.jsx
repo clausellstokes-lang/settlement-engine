@@ -23,7 +23,8 @@ import { replacePath } from '../../hooks/useRoute.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import {
-  INK, SECOND, BODY, BORDER, sans, SP, FS, swatch } from '../theme.js';
+  INK, SECOND, BODY, sans, SP, FS, swatch } from '../theme.js';
+import { BLOT_CLEAR, LINE_FIELD } from './accountTheme.js';
 import Section from './AccountSection.jsx';
 import { accountDate } from '../../lib/accountDates.js';
 
@@ -35,14 +36,6 @@ const LINKABLE = [
 
 const NOT_LINKED = 'This sign-in method was not linked. Try again.';
 
-function fieldStyle() {
-  return {
-    padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`,
-    fontSize: FS['14'], fontFamily: sans, color: INK,
-    boxSizing: 'border-box', width: '100%',
-  };
-}
-
 /** A field with its name above it, where it stays, and a line under it (NEW WORDS 13, rows 893, 896, 952). */
 function PasswordField({ label, help, value, onChange, autoComplete }) {
   const id = useId();
@@ -50,7 +43,7 @@ function PasswordField({ label, help, value, onChange, autoComplete }) {
     <div>
       <span id={id} style={{ display: 'block', fontSize: FS['14'], fontWeight: 700, color: SECOND, fontFamily: sans, marginBottom: SP.xs }}>{label}</span>
       <input aria-labelledby={id} type="password" value={value} onChange={e => onChange(e.target.value)} autoComplete={autoComplete}
-        aria-describedby={help ? `${id}-help` : undefined} style={fieldStyle()} />
+        aria-describedby={help ? `${id}-help` : undefined} style={{ ...LINE_FIELD, width: '100%' }} />
       {help && <p id={`${id}-help`} style={{ margin: `${SP.xs}px 0 0`, fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>{help}</p>}
     </div>
   );
@@ -58,7 +51,7 @@ function PasswordField({ label, help, value, onChange, autoComplete }) {
 
 function ErrorBanner({ children }) {
   return (
-    <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.dangerBg, border: '1px solid #e8b0b0', fontSize: FS['14'], color: swatch.danger }}>
+    <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger }}>
       {children}
     </div>
   );
@@ -66,7 +59,7 @@ function ErrorBanner({ children }) {
 
 function OkBanner({ children }) {
   return (
-    <div style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.successBg, border: '1px solid #b0d8b0', fontSize: FS['14'], color: swatch.success }}>
+    <div style={{ fontSize: FS['14'], color: BODY }}>
       {children}
     </div>
   );
@@ -82,7 +75,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
     display: 'flex',
     flexDirection: isMobile ? 'column' : 'row',
     alignItems: isMobile ? 'flex-start' : 'center',
-    gap: SP.md,
+    gap: BLOT_CLEAR,
   };
   // ── Change password ───────────────────────────────────────────────────────
   const [pwOpen, setPwOpen] = useState(false);
@@ -299,7 +292,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                     <span style={{ flex: isMobile ? '1 1 100%' : 1, fontSize: FS['14'], color: INK, fontWeight: 600 }}>{label}</span>
                     {linked ? (
                       <>
-                        <span style={{ fontSize: FS['14'], color: swatch.success, fontWeight: 700 }}>
+                        <span style={{ fontSize: FS['14'], color: BODY, fontWeight: 700 }}>
                           Linked
                         </span>
                         <Button
@@ -321,7 +314,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
               {connectedProviders.has('email') && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, padding: `${SP.xs}px 0`, flexWrap: isMobile ? 'wrap' : 'nowrap' }}>
                   <span style={{ flex: isMobile ? '1 1 100%' : 1, fontSize: FS['14'], color: INK, fontWeight: 600 }}>{PROVIDER_LABELS.email}</span>
-                  <span style={{ fontSize: FS['14'], color: swatch.success, fontWeight: 700 }}>Linked</span>
+                  <span style={{ fontSize: FS['14'], color: BODY, fontWeight: 700 }}>Linked</span>
                 </div>
               )}
             </div>

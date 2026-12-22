@@ -13,7 +13,8 @@ import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
-import { INK, BODY, MUTED, BORDER, sans, SP, FS, swatch } from '../theme.js';
+import { INK, BODY, MUTED, BORDER, SP, FS, swatch } from '../theme.js';
+import { BLOT_CLEAR, LINE_FIELD } from './accountTheme.js';
 import { AUTO_RELOAD_DEFAULTS, AUTO_RELOAD_LIMITS } from '../../lib/autoReloadClient.js';
 
 const clampInt = (v, min, max, dflt) => {
@@ -38,7 +39,7 @@ function Row({ label, htmlFor, children }) {
   );
 }
 
-const numInputStyle = { width: 84, padding: `${SP.xs}px ${SP.sm}px`, border: `1px solid ${BORDER}`, background: 'transparent', color: INK, fontFamily: sans, fontSize: FS['14'], textAlign: 'right' };
+const numInputStyle = { ...LINE_FIELD, width: 84, textAlign: 'right' };
 
 export default function AccountAutoReloadPanel({ auth }) {
   const signedIn = Boolean(auth?.user?.id);
@@ -117,7 +118,7 @@ export default function AccountAutoReloadPanel({ auth }) {
   if (!launchControlsShown() && !storedEnabled && !loadFailed) return null;
 
   return (
-    <Section title="Auto-reload">
+    <Section part title="Auto-reload">
       {loadFailed ? (
         <div role="status" style={{ fontSize: FS['14'], color: MUTED, padding: `${SP.sm}px 0` }}>
           Your auto-reload settings did not load. Reload the page.
@@ -177,18 +178,18 @@ export default function AccountAutoReloadPanel({ auth }) {
           </div>
 
           {error && (
-            <div role="alert" style={{ paddingLeft: SP.md + 3, fontSize: FS['14'], color: swatch.danger, marginTop: SP.sm, lineHeight: 1.5 }}>
+            <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, marginTop: SP.sm, lineHeight: 1.5 }}>
               {error}
             </div>
           )}
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, marginTop: SP.md }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: BLOT_CLEAR, marginTop: SP.md }}>
             <Button variant="primary" size="sm" onClick={handleSave} disabled={saveLocked || saving}
               style={saveLocked ? { flexWrap: 'wrap' } : undefined}>
               {saving ? 'Saving…' : 'Save auto-reload'}
               {saveLocked && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
             </Button>
-            {saved && <span role="status" style={{ fontSize: FS['14'], color: swatch.success }}>Saved.</span>}
+            {saved && <span role="status" style={{ fontSize: FS['14'], color: BODY }}>Saved.</span>}
           </div>
         </div>
       )}

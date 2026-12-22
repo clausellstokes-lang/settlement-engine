@@ -10,7 +10,8 @@ import Button from '../primitives/Button.jsx';
 import { useStore } from '../../store/index.js';
 import { t } from '../../copy/index.js';
 import { changePublicName, readOwnPublicName } from '../../lib/publicName.js';
-import { GOLD, INK, SECOND, SP, FS, sans, serif_, swatch } from '../theme.js';
+import { INK, SP, FS, serif_, swatch } from '../theme.js';
+import { LINE_FIELD, PART_NAME } from './accountTheme.js';
 
 export default function AccountPublicName() {
   const userId = useStore((s) => s.auth?.user?.id || null);
@@ -44,7 +45,7 @@ export default function AccountPublicName() {
 
   return (
     <div style={{ display: 'grid', gap: SP.xs, marginTop: SP.xs }}>
-      <span style={{ fontSize: FS['14'], fontWeight: 700, color: SECOND, fontFamily: sans }}>{t('account.publicName')}</span>
+      <span style={PART_NAME}>{t('account.publicName')}</span>
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm }}>
         {editing ? (
           <>
@@ -56,8 +57,8 @@ export default function AccountPublicName() {
               onChange={(e) => setTyped(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && save()}
               style={{
-                flex: '1 1 0', width: 0, minWidth: 0, padding: `${SP.xs}px ${SP.sm}px`, border: `1px solid ${GOLD}`,
-                fontSize: FS.lg, fontFamily: serif_, fontWeight: 600, outline: 'none',
+                ...LINE_FIELD, flex: '1 1 0', width: 0, minWidth: 0,
+                fontSize: FS.lg, fontFamily: serif_, fontWeight: 600,
               }}
               // eslint-disable-next-line jsx-a11y/no-autofocus -- focus the inline name editor when it opens, as the display name's does
               autoFocus
@@ -73,10 +74,10 @@ export default function AccountPublicName() {
         )}
       </div>
       {editing && (
-        <span id="account-public-name-rule" style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans }}>{t('account.publicNameRule')}</span>
+        <span id="account-public-name-rule" style={{ fontSize: FS['14'], color: swatch['#6B5340'] }}>{t('account.publicNameRule')}</span>
       )}
       {error && (
-        <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, fontFamily: sans }}>{error}</div>
+        <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger }}>{error}</div>
       )}
     </div>
   );

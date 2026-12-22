@@ -20,7 +20,8 @@ import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
-import { INK, BODY, MUTED, BORDER, sans, SP, FS, swatch } from '../theme.js';
+import { INK, BODY, MUTED, BORDER, SP, FS, swatch } from '../theme.js';
+import { LINE_FIELD } from './accountTheme.js';
 import { t } from '../../copy/index.js';
 
 const INCOMING_ACTIONABLE = ['initiated', 'nominee_verified', 'awaiting_payment'];
@@ -40,9 +41,7 @@ function Row({ label, children }) {
 }
 
 const textInputStyle = {
-  width: 220, minHeight: 44, boxSizing: 'border-box',
-  padding: `${SP.sm}px ${SP.sm}px`, border: `1px solid ${BORDER}`,
-  background: 'transparent', color: INK, fontFamily: sans, fontSize: FS['14'],
+  ...LINE_FIELD, width: 220, minHeight: 44,
 };
 const codeInputStyle = { ...textInputStyle, width: 140, letterSpacing: '0.3em', textAlign: 'center' };
 
@@ -62,7 +61,7 @@ export function noteAria(tone) {
 }
 
 function Note({ children, tone = 'muted' }) {
-  const color = tone === 'danger' ? swatch.danger : tone === 'success' ? swatch.success : MUTED;
+  const color = tone === 'danger' ? swatch.danger : tone === 'success' ? BODY : MUTED;
   const aria = noteAria(tone);
   return (
     <div
@@ -275,7 +274,7 @@ export default function AccountSeatTransferPanel({ auth }) {
   if (!available) return buybackEligible ? <BuybackAffordance onDone={refresh} /> : null;
 
   return (
-    <Section title="Chair transfer">
+    <Section part title="Chair transfer">
         <div>
           {/* ── Incoming: a nominee with a pending invitation ── */}
           {incoming && (

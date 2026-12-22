@@ -39,7 +39,7 @@ describe('AccountPurchaseHistoryPanel', () => {
     render(<AccountPurchaseHistoryPanel auth={{ user: { id: 'u1' } }} />);
     expect(await screen.findByText('Credit pack')).toBeTruthy();
     expect(screen.getByText('Cartographer subscription')).toBeTruthy();
-    expect(screen.getByText('refunded')).toBeTruthy();
+    expect(screen.getByText('Refunded')).toBeTruthy();
     expect(screen.getByRole('table', { name: /past purchases/i })).toBeTruthy();
     const receipt = screen.getByRole('link', { name: /receipt/i });
     expect(receipt.getAttribute('href')).toBe('https://r/1');

@@ -24,7 +24,8 @@ import Button from '../primitives/Button.jsx';
 import Pill from '../primitives/Pill.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import {
-  GOLD_TXT, INK, SECOND, BODY, BORDER, BORDER2, CARD_HDR, RED, sans, FS, SP, swatch } from '../theme.js';
+  GOLD_TXT, INK, SECOND, BODY, RED, sans, FS, SP, swatch } from '../theme.js';
+import { BLOT_CLEAR, LINE_FIELD, PART_NAME } from './accountTheme.js';
 
 const CATEGORIES = ['general', 'billing', 'bug', 'account', 'gallery', 'feature', 'other'];
 const PRIORITIES = ['low', 'normal', 'high', 'urgent'];
@@ -220,19 +221,15 @@ export default function AccountTickets({ operatorMessage = null }) {
     }
   }, [active, replyBody]);
 
-  const inputStyle = {
-    width: '100%', padding: `${SP.sm + 2}px ${SP.md}px`,
-    border: `1px solid ${BORDER}`,
-    fontSize: FS['14'], fontFamily: sans, outline: 'none', boxSizing: 'border-box',
-  };
+  const inputStyle = { ...LINE_FIELD, width: '100%' };
 
   // The question Support points to, by the words it has on this page; an unknown one points nowhere (row 919).
   const linkedQuestion = active?.linked_faq ? tOptional(`accountFaq.${active.linked_faq}.q`) : null;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm }}>
-        <span style={{ fontSize: FS['14'], fontWeight: 700, color: INK, fontFamily: sans, flex: 1 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: BLOT_CLEAR }}>
+        <span style={{ ...PART_NAME, flex: 1 }}>
           Your tickets
         </span>
         {view === 'list' && (
@@ -267,10 +264,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       </div>
 
       {error && (
-        <div role="alert" style={{
-          padding: `${SP.sm}px ${SP.md}px`, background: swatch.dangerBg,
-          border: '1px solid #e8b0b0', fontSize: FS['14'], color: RED,
-        }}>
+        <div role="alert" style={{ fontSize: FS['14'], color: RED }}>
           {error}
         </div>
       )}
@@ -310,7 +304,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       {view === 'create' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
           {linkedOperatorMessageId && (
-            <div role="status" style={{ padding: `${SP.sm}px ${SP.md}px`, background: CARD_HDR, border: `1px solid ${BORDER}`, color: BODY, fontSize: FS['14'] }}>
+            <div role="status" style={{ color: BODY, fontSize: FS['14'] }}>
               This ticket is about a message from SettlementForge.
             </div>
           )}
@@ -342,11 +336,11 @@ export default function AccountTickets({ operatorMessage = null }) {
           <Named name="Link to the settlement (optional)">
             {(id) => <input aria-labelledby={id} type="text" value={settlementId} onChange={(e) => setSettlementId(e.target.value)} style={inputStyle} />}
           </Named>
-          <Button variant="primary" size="lg" fullWidth busy={creating}
+          <Button variant="primary" size="lg" busy={creating} style={{ alignSelf: 'flex-start' }}
             onClick={submitCreate} disabled={creating || !subject.trim() || !message.trim()}>
             {creating ? 'Creating your ticket…' : 'Create ticket'}
           </Button>
-          <span style={{ fontSize: FS['14'], color: BODY, fontFamily: sans }}>
+          <span style={{ fontSize: FS['14'], color: BODY }}>
             The ticket records your browser and system.
           </span>
         </div>
@@ -364,12 +358,12 @@ export default function AccountTickets({ operatorMessage = null }) {
           </div>
 
           {linkedQuestion && (
-            <div style={{ fontSize: FS['14'], color: SECOND, background: swatch['#FBF5E6'], padding: `${SP.sm}px ${SP.md}px` }}>
+            <div style={{ fontSize: FS['14'], color: SECOND }}>
               Support points to a question above: “{linkedQuestion}”
             </div>
           )}
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, maxHeight: 320, overflowY: 'auto' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', maxHeight: 320, overflowY: 'auto' }}>
             {loading ? (
               <div style={{ textAlign: 'center', padding: SP.md, color: BODY, fontSize: FS['14'] }}>Loading this ticket…</div>
             ) : events.length === 0 ? (
@@ -377,13 +371,7 @@ export default function AccountTickets({ operatorMessage = null }) {
             ) : events.map((ev) => {
               const fromAgent = ev.author_role && ev.author_role !== 'user';
               return (
-                <div key={ev.id} style={{
-                  padding: `${SP.sm}px ${SP.md}px`,
-                  background: fromAgent ? CARD_HDR : swatch.white,
-                  border: `1px solid ${BORDER2}`,
-                  alignSelf: fromAgent ? 'flex-start' : 'flex-end',
-                  maxWidth: '85%',
-                }}>
+                <div key={ev.id} style={{ padding: `${SP.sm}px 0`, borderTop: '1px solid var(--oc-ink-hairline)' }}>
                   <div style={{ fontSize: FS['14'], color: BODY, fontFamily: sans, marginBottom: 2 }}>
                     {fromAgent ? 'Support' : 'You'}
                     {ev.kind === 'status_change' ? ' · update' : ''}
@@ -394,7 +382,7 @@ export default function AccountTickets({ operatorMessage = null }) {
             })}
           </div>
 
-          <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: SP.sm, alignItems: isMobile ? 'stretch' : 'flex-end' }}>
+          <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: BLOT_CLEAR, alignItems: isMobile ? 'stretch' : 'flex-end' }}>
             <div style={{ flex: 1 }}>
               <Named name="Your reply">
                 {(id) => (

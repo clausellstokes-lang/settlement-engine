@@ -97,8 +97,7 @@ export default function AccountSubscriptionSection({
             ) : (
             <div className="acct-list__value" style={{
               fontFamily: serif_,
-              color: isElevated ? '#7c3aed' : auth.tier === 'premium' ? '#2a7a2a' : swatch['#6B5340'], // FIXES 7, i-4: the plan's name in the house ink (it was the gold, 2.2 to 1)
-              textTransform: 'uppercase',
+              color: swatch['#6B5340'], // the three values in one brown, in sentence case (NEW WORDS 13, row 1007)
             }}>
               {isElevated ? t('account.fullAccess') : getTierDisplayName(isFounder ? 'founder' : auth.tier)}
             </div>
@@ -110,7 +109,7 @@ export default function AccountSubscriptionSection({
         <div className="acct-list__row">
           <div className="acct-list__head">
             <div className="acct-list__label">{t('account.cardCredits')}</div>
-            <div className="acct-list__value" style={{ color: swatch['#7C3AED'] }}>
+            <div className="acct-list__value" style={{ color: swatch['#6B5340'] }}>
               {isElevated ? '\u221E' : creditBalance}
             </div>
           </div>
@@ -126,7 +125,7 @@ export default function AccountSubscriptionSection({
         <div className="acct-list__row">
           <div className="acct-list__head">
             <div className="acct-list__label">{t('account.cardSaves')}</div>
-            <div className="acct-list__value" style={{ color: swatch['#2A7A2A'] }}>
+            <div className="acct-list__value" style={{ color: swatch['#6B5340'] }}>
               {!savesRead ? (savesFailed ? null : 'Loading…') : <>{activeSaves}{planUnread ? null : ` / ${maxSaves === Infinity ? '\u221E' : maxSaves}`}</>}
             </div>
           </div>

@@ -51,7 +51,8 @@ import {
   validateAvatarDimensions, validateAvatarFile,
 } from '../../lib/avatarUpload.js';
 import { AVATAR_RUNGS } from '../../lib/publicIdentity.js';
-import { BORDER, CARD_ALT, MUTED, RED, SECOND, SP, FS, sans, swatch } from '../theme.js';
+import { MUTED, RED, SP, FS, swatch } from '../theme.js';
+import { GHOST_LINE, PART_NAME } from './accountTheme.js';
 
 /**
  * The crop hands back a LOSSLESS PNG square; the rungs are then encoded to WebP
@@ -215,7 +216,7 @@ export default function AccountIdentitySection() {
 
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.lg, flexWrap: 'wrap' }}>
         {/* one initial circle on the Account, the profile's own (AccountProfileSection.jsx). */}
-        <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', ...GHOST_LINE.sm }}>
           <Button
             variant="ghost" size="sm"
             disabled={busy} onClick={() => inputRef.current?.click()}
@@ -234,7 +235,7 @@ export default function AccountIdentitySection() {
       </div>
 
       {/* THE FLOORS (FIXES 1, row i-15; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the three quiet lines below to the house's #6B5340, ink only. */}
-      <span style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans }}>
+      <span style={{ fontSize: FS['14'], color: swatch['#6B5340'] }}>
         {/* "512 pixels square" rather than "512×512": the × form reads as a MULTIPLIER
             in prose, which is the exact shape the prose-numerics ratchet refuses, and
             the humanized sentence carries the same requirement in plainer words. The
@@ -254,7 +255,7 @@ export default function AccountIdentitySection() {
       {/* The public name, with its own press (MEND 2 (M)); the sentence about it stands under it. */}
       <AccountPublicName />
       {/* ID7 (ruled by message): the switch and its sentence are cut; the column and every stored value stay. */}
-      <span style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans, marginTop: SP.xs }}>
+      <span style={{ fontSize: FS['14'], color: swatch['#6B5340'], marginTop: SP.xs }}>
         Anyone can see your public name: on your page in the Gallery, on what you share and on your comments. Your
         image stands beside it on the settlements you share.
       </span>
@@ -264,7 +265,7 @@ export default function AccountIdentitySection() {
 
 function FieldLabel({ children }) {
   return (
-    <span style={{ fontSize: FS['14'], fontWeight: 700, color: SECOND, fontFamily: sans }}>
+    <span style={PART_NAME}>
       {children}
     </span>
   );
@@ -272,11 +273,7 @@ function FieldLabel({ children }) {
 
 function ErrorLine({ text }) {
   return (
-    <span role="alert" style={{
-      display: 'inline-flex', alignItems: 'center', gap: 4,
-      color: RED, fontFamily: sans, fontSize: FS['14'],
-      border: `1px solid ${BORDER}`, background: CARD_ALT, padding: `4px ${SP.sm}px`,
-    }}>
+    <span role="alert" style={{ color: RED, fontSize: FS['14'] }}>
       {text}
     </span>
   );

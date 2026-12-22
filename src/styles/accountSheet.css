@@ -72,7 +72,8 @@
 .sg.acct .acct-panel > .acct-section:first-child,
 .sg.acct .acct-panel > div:first-child > .acct-section:first-child { border-top: 0; padding-top: 0; }
 .sg.acct .acct-section__title { margin: 0 0 var(--space-4); }
-.sg.acct h3.acct-section__title { font-size: 18px; }
+/* A PART of a section with a file of its own: its name in the form of every part's name (account/accountTheme.js, PART_NAME). */
+.sg.acct .acct-part__title { margin: 0 0 var(--space-2); font-family: inherit; line-height: inherit; }
 
 /* THE SUBSCRIPTION'S LIST: a row each, a hairline between rows; the label at the left, the figure at the right, a
    row's note under it. */
@@ -83,12 +84,11 @@
   display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap;
 }
 .sg.acct .acct-list__label {
-  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700;
-  letter-spacing: 0.06em; text-transform: uppercase; color: var(--oc-ink-secondary);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--oc-ink-secondary);
 }
 .sg.acct .acct-list__value { font-family: 'Nunito', system-ui, sans-serif; font-size: 22px; font-weight: 700; line-height: 1.2; }
 .sg.acct .acct-list__note {
-  margin-top: var(--space-2); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.5;
+  margin-top: var(--space-2); font-size: 14px; line-height: 1.5;
 }
 
 /* SUPPORT'S FOLDS, the grammar's fold (primitives/Disclosure.jsx `sheet`), the site's mark at the right end: the

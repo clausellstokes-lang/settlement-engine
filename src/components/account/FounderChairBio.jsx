@@ -30,7 +30,8 @@ import { supabase } from '../../lib/supabase.js';
 import { useStore } from '../../store/index.js';
 import Button from '../primitives/Button.jsx';
 import { HALL_BIO_MIN, HALL_BIO_MAX, validateChairBio, HALL_CIVILITY_GUARD } from '../../lib/foundersHall.js';
-import { MUTED, SECOND, INK, BORDER, CARD, SP, FS, sans, serif_ } from '../theme.js';
+import { MUTED, SECOND, SP, FS, serif_ } from '../theme.js';
+import { LINE_FIELD, PART_NAME } from './accountTheme.js';
 
 /** Why a band-failed bio was refused — plainly, without moralizing or echoing. */
 function refusal(reason) {
@@ -100,10 +101,10 @@ export default function FounderChairBio({ civilityGuard = HALL_CIVILITY_GUARD })
           provably labelled. */}
       <label
         htmlFor={fieldId}
-        style={{ display: 'flex', flexDirection: 'column', gap: SP.xs, fontSize: FS['14'], fontWeight: 700, color: SECOND, fontFamily: sans }}
+        style={{ display: 'flex', flexDirection: 'column', gap: SP.xs, ...PART_NAME }}
       >
         Your line in the Founders&rsquo; Hall
-        <span style={{ fontSize: FS['14'], fontWeight: 400, color: MUTED, fontFamily: sans }}>
+        <span style={{ fontSize: FS['14'], fontWeight: 400, color: MUTED }}>
           It appears on your chair&rsquo;s plate, under the same display consent
           as your name.
         </span>
@@ -115,13 +116,11 @@ export default function FounderChairBio({ civilityGuard = HALL_CIVILITY_GUARD })
           maxLength={HALL_BIO_MAX}
           onChange={(e) => { setDraft(e.target.value); setSaved(false); }}
           style={{
-            padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`,
-            fontSize: FS['14'], fontFamily: serif_, fontWeight: 400, lineHeight: 1.6, color: INK,
-            background: CARD, resize: 'vertical',
+            ...LINE_FIELD, fontFamily: serif_, fontWeight: 400, lineHeight: 1.6, resize: 'vertical',
           }}
         />
       </label>
-      {error && <span role="alert" style={{ fontSize: FS['14'], color: SECOND, fontFamily: sans }}>{error}</span>}
+      {error && <span role="alert" style={{ fontSize: FS['14'], color: SECOND }}>{error}</span>}
       <Button
         variant="secondary"
         size="sm"

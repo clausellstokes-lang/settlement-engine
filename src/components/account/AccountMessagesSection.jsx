@@ -5,6 +5,7 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { BODY, BORDER, CARD_HDR, GOLD_SOFT, GOLD_TXT, INK, SECOND, SP, FS, swatch } from '../theme.js';
+import { BLOT_CLEAR, GHOST_LINE } from './accountTheme.js';
 import Button from '../primitives/Button.jsx';
 import Pill from '../primitives/Pill.jsx';
 import Section from './AccountSection.jsx';
@@ -39,7 +40,7 @@ export default function AccountMessagesSection({ onReply }) {
     <Section title="Messages">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
         {error && (
-          <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', color: swatch.danger, fontSize: FS['14'] }}>
+          <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: BLOT_CLEAR, flexWrap: 'wrap', color: swatch.danger, fontSize: FS['14'] }}>
             <span>{error}</span>
             <Button variant="secondary" size="sm" onClick={refresh}>Try again</Button>
           </div>
@@ -47,7 +48,7 @@ export default function AccountMessagesSection({ onReply }) {
 
         {selected ? (
           <article aria-labelledby={`operator-message-${selected.id}`} style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
-            <Button variant="ghost" size="sm" onClick={() => setSelectedId(null)} style={{ alignSelf: 'flex-start' }}>
+            <Button variant="ghost" size="sm" onClick={() => setSelectedId(null)} style={{ alignSelf: 'flex-start', ...GHOST_LINE.sm }}>
               Back to messages
             </Button>
             <div style={{ borderTop: `1px solid ${BORDER}`, paddingTop: SP.md }}>

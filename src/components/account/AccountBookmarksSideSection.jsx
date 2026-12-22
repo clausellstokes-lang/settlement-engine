@@ -22,7 +22,7 @@ export default function AccountBookmarksSideSection() {
   const phone = useIsMobile();
   if (phone) return null;
   return (
-    <Section title="Dossier bookmarks">
+    <Section part title="Dossier bookmarks">
       <fieldset style={{ border: 0, margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
         <legend style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5, padding: 0, marginBottom: SP.sm }}>Side</legend>
         {CHOICES.map(([value, words]) => (

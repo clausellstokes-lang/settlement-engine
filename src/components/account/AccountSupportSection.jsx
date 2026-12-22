@@ -12,7 +12,8 @@
  * the previous fire-and-forget contact form, which wrote a single
  * `support_messages` row with no thread / status / reply.
  */
-import { sans, SP, FS, swatch } from '../theme.js';
+import { SP } from '../theme.js';
+import { PART_NAME } from './accountTheme.js';
 import Section from './AccountSection.jsx';
 import AccountFAQ from './AccountFAQ.jsx';
 import AccountTickets from './AccountTickets.jsx';
@@ -23,8 +24,7 @@ export default function AccountSupportSection({ auth: _auth, operatorMessage = n
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg }}>
         {/* FAQ FIRST — self-resolve before opening a ticket. */}
         <div>
-          {/* THE FLOORS (FIXES 1, row i-6; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the quiet ink to the house's #6B5340, ink only. */}
-          <div style={{ fontSize: FS['14'], fontWeight: 700, color: swatch['#6B5340'], fontFamily: sans, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: SP.sm }}>
+          <div style={{ ...PART_NAME, marginBottom: SP.sm }}>
             Frequently asked questions
           </div>
           <AccountFAQ sheet />

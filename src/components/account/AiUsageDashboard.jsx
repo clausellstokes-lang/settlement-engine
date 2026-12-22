@@ -9,7 +9,7 @@
  * the truth.
  */
 import { useEffect, useState } from 'react';
-import { INK, BODY, MUTED, BORDER, GOLD, GOLD_BG, SP, FS, sans, swatch } from '../theme.js';
+import { INK, BODY, MUTED, BORDER, GOLD, SP, FS, sans, swatch } from '../theme.js';
 import { modelNameOf } from '../../config/pricing.js';
 import { tp } from '../../copy/pricingPage.js';
 import { getUsageEvents, getPriceEstimates, estimateUsd } from '../../lib/surveyorByok.js';
@@ -144,7 +144,7 @@ export default function AiUsageDashboard({ provider = 'anthropic' }) {
         </div>
       )}
 
-      <div style={{ fontSize: FS['14'], color: MUTED, lineHeight: 1.5, background: GOLD_BG, border: `1px solid ${BORDER}`, padding: `${SP.sm}px ${SP.md}px` }}>
+      <div style={{ fontSize: FS['14'], color: MUTED, lineHeight: 1.5 }}>
         Costs are <strong>estimates</strong>. Your provider’s account shows what you were charged. Narrations are counted
         here too, and are paid in credits instead.
       </div>

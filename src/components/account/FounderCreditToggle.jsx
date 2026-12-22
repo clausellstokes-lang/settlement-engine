@@ -15,7 +15,7 @@
 import { useCallback, useEffect, useId, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import { useStore } from '../../store/index.js';
-import { MUTED, SECOND, SP, FS, sans, swatch } from '../theme.js';
+import { MUTED, SECOND, SP, FS, swatch } from '../theme.js';
 
 export default function FounderCreditToggle() {
   const isFounder = useStore((s) => s.isFounder?.() ?? false);
@@ -63,17 +63,17 @@ export default function FounderCreditToggle() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-      <label htmlFor={cbId} style={{ display: 'flex', alignItems: 'center', gap: SP.sm, fontSize: FS['14'], color: SECOND, fontWeight: 700, fontFamily: sans }}>
+      <label htmlFor={cbId} style={{ display: 'flex', alignItems: 'center', gap: SP.sm, fontSize: FS['14'], color: SECOND, fontWeight: 700 }}>
         <input id={cbId} type="checkbox" checked={listed} disabled={saving}
           aria-label="List your public name in the Founders’ credits"
           onChange={(e) => onChange(e.target.checked)} />
         List your public name in the Founders’ credits
       </label>
-      <span style={{ fontSize: FS['14'], color: MUTED, fontFamily: sans, paddingLeft: 24 }}>
+      <span style={{ fontSize: FS['14'], color: MUTED, paddingLeft: 24 }}>
         The credits stand on the About page.
       </span>
       {failed && (
-        <span role="alert" style={{ fontSize: FS['14'], color: swatch.danger, fontFamily: sans, paddingLeft: 24 }}>
+        <span role="alert" style={{ fontSize: FS['14'], color: swatch.danger, paddingLeft: 24 }}>
           Your choice was not saved. Try again.
         </span>
       )}

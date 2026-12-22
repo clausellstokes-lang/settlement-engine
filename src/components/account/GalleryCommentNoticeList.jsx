@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BODY, FS, INK, SECOND, SP, swatch } from '../theme.js';
+import { PART_NAME } from './accountTheme.js';
 import Button from '../primitives/Button.jsx';
 import { viewToPath } from '../../lib/routes.js';
 import { navigate } from '../../hooks/useRoute.js';
@@ -31,7 +32,7 @@ export default function GalleryCommentNoticeList() {
   if (!notices?.length) return null;
   return (
     <section aria-labelledby="gallery-comment-notices" style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
-      <h3 id="gallery-comment-notices" style={{ color: INK, fontSize: FS.lg, margin: `${SP.md}px 0 ${SP.xs}px` }}>Replies and mentions</h3>
+      <h3 id="gallery-comment-notices" className="acct-part__title" style={PART_NAME}>Replies and mentions</h3>
       {notices.map((notice) => {
         const unread = !notice.readAt;
         return (

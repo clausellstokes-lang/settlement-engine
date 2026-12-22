@@ -14,7 +14,8 @@
  */
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { useAccountSurveyorGate } from './useAccountSurveyorGate.js';
-import { INK, BODY, MUTED, BORDER, GOLD, GREEN, RED, AMBER, CARD_ALT, SP, R, FS, sans, swatch } from '../theme.js';
+import { INK, BODY, MUTED, GOLD, RED, AMBER, CARD_ALT, SP, R, FS, sans, swatch } from '../theme.js';
+import { BLOT_CLEAR, GHOST_LINE, LINE_FIELD } from './accountTheme.js';
 import Button from '../primitives/Button.jsx';
 import {
   keyPrefixHint, getByokStatus, setByokKey, clearByokKey, verifyByokKey, probeByokKey,
@@ -46,7 +47,7 @@ const NOT_DONE = Object.freeze({
 /** Perceivable status chip for each health state. */
 function healthMeta(health) {
   switch (health) {
-    case 'healthy':       return { label: 'Verified', color: GREEN, bg: 'transparent' };
+    case 'healthy':       return { label: 'Verified', color: BODY, bg: 'transparent' };
     case 'out_of_credit': return { label: 'No balance left', color: AMBER, bg: 'transparent' };
     case 'invalid':       return { label: 'Invalid or expired', color: RED, bg: 'transparent' };
     case 'rate_limited':  return { label: 'Too many requests', color: AMBER, bg: 'transparent' };
@@ -55,7 +56,7 @@ function healthMeta(health) {
   }
 }
 
-const inputStyle = { padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`, fontSize: FS['14'], fontFamily: sans, color: INK, background: '#fff', width: '100%', boxSizing: 'border-box' };
+const inputStyle = { ...LINE_FIELD, width: '100%' };
 // THE FLOORS (FIXES 1, row i-6; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the quiet ink to the house's #6B5340, ink only.
 const labelStyle = (_mobile) => ({ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans, marginBottom: 2 });
 const fmtDate = (iso) => accountDate(iso) || '–';
@@ -215,7 +216,7 @@ export default function AccountAiKeysSection() {
           <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger }}>Your key and caps did not load. Reload the page.</div>
         ) : (<>
         {error && (
-          <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px ${SP.sm}px ${SP.md + 3}px`, fontSize: FS['14'], color: swatch.danger }}>{error}</div>
+          <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger }}>{error}</div>
         )}
 
         {/* ── Provider + key + verify ─────────────────────────────────────────── */}
@@ -228,7 +229,7 @@ export default function AccountAiKeysSection() {
 
           <div>
             <div id="ai-provider-key" style={labelStyle(mobile)}>{statusRow?.has_key ? 'New provider key' : 'Provider key'}</div>
-            <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: BLOT_CLEAR, flexWrap: 'wrap' }}>
               <input
                 type="password" autoComplete="off" spellCheck={false}
                 aria-labelledby="ai-provider-key"
@@ -246,7 +247,7 @@ export default function AccountAiKeysSection() {
 
         {/* ── Key-health status ───────────────────────────────────────────────── */}
         {statusRow?.has_key && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap', padding: `${SP.sm + 1}px ${SP.md + 1}px` }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap', padding: `${SP.sm + 1}px 0` }}>
             <span style={{ padding: `2px ${SP.sm}px`, borderRadius: R.pill || R.md, fontSize: FS['14'], fontWeight: 700, color: hm.color, background: hm.bg, border: `1px solid ${hm.color}` }}>{hm.label}</span>
             <span style={{ fontSize: FS['14'], color: MUTED }}>Last verified: {fmtDate(statusRow?.last_verified_at)}</span>
             <div style={{ marginLeft: 'auto', display: 'flex', gap: SP.sm }}>
@@ -333,7 +334,7 @@ export default function AccountAiKeysSection() {
               </div>
             ))}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: BLOT_CLEAR, flexWrap: 'wrap' }}>
             <Button variant="secondary" size="md" disabled={read !== 'read' || busy === 'caps'} onClick={handleSaveCaps}>
               {busy === 'caps' ? 'Saving…' : 'Save caps'}
             </Button>
@@ -354,7 +355,7 @@ export default function AccountAiKeysSection() {
 
         {/* ── Usage meter (lazy) ──────────────────────────────────────────────── */}
         <div>
-          <Button variant="ghost" size="sm" onClick={() => setShowUsage((v) => !v)}>
+          <Button variant="ghost" size="sm" style={GHOST_LINE.sm} onClick={() => setShowUsage((v) => !v)}>
             {showUsage ? 'Hide usage' : 'Show usage'}
           </Button>
           {showUsage && (

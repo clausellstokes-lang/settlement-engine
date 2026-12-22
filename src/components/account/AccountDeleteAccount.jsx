@@ -10,7 +10,8 @@ import { t } from '../../copy/index.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { viewToPath } from '../../lib/routes.js';
 import Button from '../primitives/Button.jsx';
-import { INK, BODY, BORDER, sans, SP, FS, swatch } from '../theme.js';
+import { BODY, SP, FS, swatch } from '../theme.js';
+import { GHOST_LINE, LINE_FIELD } from './accountTheme.js';
 
 const DELETE_PHRASE = 'DELETE';
 
@@ -52,7 +53,7 @@ export default function AccountDeleteAccount({ auth, onSignOut }) {
         Delete account
       </div>
       {deleteQueued ? (
-        <div role="status" style={{ marginTop: SP.sm, paddingLeft: SP.md + 3, fontSize: FS['14'], color: swatch.success, lineHeight: 1.5 }}>
+        <div role="status" style={{ marginTop: SP.sm, fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>
           Deletion requested. You are being signed out. Write to Support if this was a mistake.
         </div>
       ) : (
@@ -77,7 +78,7 @@ export default function AccountDeleteAccount({ auth, onSignOut }) {
             lists what is kept.
           </p>
           {!deleteOpen ? (
-            <Button variant="ghost" size="md" onClick={() => { setDeleteOpen(true); setDeleteError(null); }}>
+            <Button variant="ghost" size="md" style={GHOST_LINE.md} onClick={() => { setDeleteOpen(true); setDeleteError(null); }}>
               Delete account
             </Button>
           ) : (
@@ -94,9 +95,7 @@ export default function AccountDeleteAccount({ auth, onSignOut }) {
                 value={deletePhrase}
                 onChange={e => setDeletePhrase(e.target.value)}
                 placeholder={DELETE_PHRASE}
-                // THE HOUSE'S FIELD FORM (CARDS 4; the chair's word of 07:21 UTC, point (ii), for a boxed field inside a question): a
-                // ruled line to write on, no ground, no box; 9 px above and the 1 px rule below keep the old box's height.
-                style={{ padding: `${SP.sm + 1}px 2px ${SP.sm}px`, border: 0, borderBottom: `1px solid ${BORDER}`, background: 'transparent', fontSize: FS['14'], fontFamily: sans, color: INK }}
+                style={LINE_FIELD}
               />
               <div style={{ display: 'flex', gap: SP.sm }}>
                 <Button

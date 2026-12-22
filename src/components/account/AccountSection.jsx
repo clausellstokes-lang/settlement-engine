@@ -1,3 +1,5 @@
+import { PART_NAME } from './accountTheme.js';
+
 /**
  * AccountSection.jsx — shared card-section chrome for the Account page.
  *
@@ -22,11 +24,20 @@
 // THE PAPER SHEET (ACCOUNT SHEET 1): a section stands straight on the page's paper. No box, no frame, no ground and
 // no tinted header strip: the title takes the site grammar's section head (styles/siteGrammar.css, `.sg h2`) and a
 // hairline parts one section from the next (styles/accountSheet.css). `tone` is still accepted so no caller changes.
-export default function Section({ title, icon: _icon, tone: _tone = 'default', as = 'h2', children }) {
-  const Title = as;
+// `part` is a part of a section with a file of its own (Past purchases, Recovery questions): its name takes the form of
+// every part's name, with no line above it (NEW WORDS 13, row 1002).
+export default function Section({ title, icon: _icon, tone: _tone = 'default', part = false, children }) {
+  if (part) {
+    return (
+      <div className="acct-part">
+        <h3 className="acct-part__title" style={PART_NAME}>{title}</h3>
+        {children}
+      </div>
+    );
+  }
   return (
     <div className="acct-section">
-      <Title className="acct-section__title">{title}</Title>
+      <h2 className="acct-section__title">{title}</h2>
       <div className="acct-section__body">
         {children}
       </div>

@@ -41,8 +41,9 @@ import Button from '../primitives/Button.jsx';
 import AccountModelPreferenceField from './AccountModelPreferenceField.jsx';
 import { captureSavedSettlementsHydration } from '../../store/savedSettlementsHydration.js';
 import {
-  INK, BODY, BORDER, BORDER_STRONG, CARD, sans, SP, FS, swatch,
+  INK, BODY, SP, FS, swatch,
 } from '../theme.js';
+import { GHOST_LINE } from './accountTheme.js';
 import Section from './AccountSection.jsx';
 import AccountDeleteAccount from './AccountDeleteAccount.jsx';
 import AccountShareTakeDown from './AccountShareTakeDown.jsx';
@@ -68,25 +69,6 @@ const IMPORT_INTRO_CUSTOM_CONTENT_CLOSED = 'Add settlements and campaigns from a
 const EXPORT_LINE = 'Download your saved settlements, campaigns, received messages, and consent history as JSON. A very long history comes in a second file, which cannot be imported.';
 const EXPORT_LINE_CUSTOM_CONTENT_OPEN = EXPORT_LINE.replace('campaigns, ', 'campaigns, private custom content, ');
 
-/**
- * Style for the file-input <label> so it reads as a secondary Button without
- * being a raw button element (the label natively forwards click + Enter to its input).
- * @param {boolean} enabled whether import is permitted (tier/save gate)
- */
-const IMPORT_TRIGGER_STYLE = (enabled) => ({
-  display: 'inline-flex', alignItems: 'center', gap: 6,
-  minHeight: 40, padding: `${SP.sm}px ${SP.md}px`,
-  border: `1px solid ${BORDER_STRONG}`,
-  background: CARD, color: INK, fontFamily: sans, fontSize: FS['14'], fontWeight: 800,
-  cursor: enabled ? 'pointer' : 'not-allowed', opacity: enabled ? 1 : 0.62,
-});
-
-/** Visually-hidden but focus/operable file input (kept in the a11y tree). */
-const VISUALLY_HIDDEN_INPUT = {
-  position: 'absolute', width: 1, height: 1, padding: 0, margin: -1,
-  overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0,
-};
-
 export default function AccountDataPrivacySection({
   auth,
   settlementCount = 0,
@@ -111,6 +93,7 @@ export default function AccountDataPrivacySection({
   // is the three-state UI shell (idle → preview → result/error).
   const savedSettlements = useStore(s => s.savedSettlements);
   const savedSettlementsLoaded = useStore(s => s.savedSettlementsLoaded);
+  const importInputRef = useRef(null);
   const exportLoadRef = useRef(null);
   const exportAccountStateLoadRef = useRef(null);
   const [importStage, setImportStage] = useState('idle'); // idle | preview | result
@@ -422,23 +405,21 @@ export default function AccountDataPrivacySection({
 
           {importStage === 'idle' && (
             <>
-              {/* The native file <input> is NESTED inside its <label> (which is
-                  the visible, Button-styled trigger) and visually hidden but kept
-                  focusable + operable by keyboard. A <label> natively forwards
-                  click + Enter to its nested input, so there's no raw button
-                  element and no second interactive element — the input IS the control. */}
-              <label htmlFor="account-import-file" style={IMPORT_TRIGGER_STYLE(canSave)}>
+              {/* The press is the shared Button, drawn as "Download JSON" is; it opens the file input beside it, as the profile
+                  image's press does (NEW WORDS 13, row 1008). */}
+              <Button variant="secondary" size="md" disabled={!canSave} onClick={() => importInputRef.current?.click()}>
                 Choose export file
-                <input
-                  id="account-import-file"
-                  type="file"
-                  accept="application/json,.json"
-                  aria-label="Choose export file"
-                  disabled={!canSave}
-                  onChange={handleImportFile}
-                  style={VISUALLY_HIDDEN_INPUT}
-                />
-              </label>
+              </Button>
+              <input
+                ref={importInputRef}
+                id="account-import-file"
+                type="file"
+                accept="application/json,.json"
+                aria-label="Choose export file"
+                disabled={!canSave}
+                onChange={handleImportFile}
+                style={{ display: 'none' }}
+              />
               {!canSave && (
                 <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 0` }}>
                   This account cannot import settlements.
@@ -490,11 +471,11 @@ export default function AccountDataPrivacySection({
           {importStage === 'result' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
               {importError ? (
-                <div role="alert" style={{ paddingLeft: SP.md + 3, fontSize: FS['14'], color: swatch.danger, lineHeight: 1.5 }}>
+                <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, lineHeight: 1.5 }}>
                   {importError}
                 </div>
               ) : (
-                <div role="status" style={{ paddingLeft: SP.md + 3, fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>
+                <div role="status" style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>
                   Imported {importResult?.settlementsImported ?? 0} settlement{(importResult?.settlementsImported ?? 0) === 1 ? '' : 's'}
                   {importResult?.campaignsImported ? `, ${importResult.campaignsImported} campaign${importResult.campaignsImported === 1 ? '' : 's'}` : ''}
                   {importResult?.customContentImported ? ` and ${importResult.customContentImported} custom-content item${importResult.customContentImported === 1 ? '' : 's'}` : ''}.
@@ -546,7 +527,7 @@ export default function AccountDataPrivacySection({
                 </div>
               )}
               <div>
-                <Button variant="ghost" size="md" onClick={resetImport}>
+                <Button variant="ghost" size="md" style={GHOST_LINE.md} onClick={resetImport}>
                   {importError ? 'Try another file' : 'Done'}
                 </Button>
               </div>
@@ -613,7 +594,7 @@ export default function AccountDataPrivacySection({
               </div>
             </div>
           ) : (
-            <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', ...GHOST_LINE.md }}>
               <Button variant="ghost" size="md" disabled={settlementCount === 0} onClick={() => setConfirmWipe('settlements')}>
                 Delete all settlements ({settlementCount})
               </Button>

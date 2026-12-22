@@ -29,7 +29,7 @@ import SecurityQuestionsFields from '../auth/SecurityQuestionsFields.jsx';
 
 function ErrorBanner({ children }) {
   return (
-    <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px ${SP.sm}px ${SP.md + 3}px`, fontSize: FS['14'], color: swatch.danger }}>
+    <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger }}>
       {children}
     </div>
   );
@@ -37,7 +37,7 @@ function ErrorBanner({ children }) {
 
 function OkBanner({ children }) {
   return (
-    <div style={{ padding: `${SP.sm}px ${SP.md}px ${SP.sm}px ${SP.md + 3}px`, fontSize: FS['14'], color: swatch.success }}>
+    <div style={{ fontSize: FS['14'], color: BODY }}>
       {children}
     </div>
   );
@@ -126,7 +126,7 @@ export default function AccountRecoveryQuestionsSection() {
   };
 
   return (
-    <Section title={t('auth.security.account.heading')}>
+    <Section part title={t('auth.security.account.heading')}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
         <p style={{ fontSize: FS['14'], color: BODY, margin: 0, lineHeight: 1.5 }}>
           {t('auth.security.account.prose')}
