@@ -79,6 +79,8 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
       if (typeof setActiveSaveId === 'function') setActiveSaveId(saveId);
       // (31): the Library's own read, so the saved row reaches the store without leaving the page (store/freshSaveListRead.js).
       import('../../store/freshSaveListRead.js').then(({ readListAfterFreshSave }) => readListAfterFreshSave(saveId)).catch(() => {});
+      // The campaign chosen on the Forge page (MEND 1, unit (E)): at the first save alone, and never waited on.
+      if (activeSaveId == null) import('../../store/joinChosenCampaign.js').then(({ joinChosenCampaign }) => joinChosenCampaign({ saveId, config: payload.config, store: useStore, name: payload.name })).catch(() => {});
       setSaved(true);
       clearDraft();
       setTimeout(() => setSaved(false), 3000);

@@ -52,7 +52,8 @@ const mocks = vi.hoisted(() => ({
 // The ONE seam under test: the real gallery.js runs against this client.
 vi.mock('../../src/lib/supabase.js', () => ({
   get isConfigured() { return mocks.supa.configured; },
-  supabase: { rpc: (...args) => mocks.supa.rpc(...args), from: vi.fn() },
+  // The summaries of a page just served (MEND 1 (B)) are a decoration beside the listing these tests count: answered here, none.
+  supabase: { rpc: (...args) => (args[0] === 'get_gallery_summaries' ? Promise.resolve({ data: [], error: null }) : mocks.supa.rpc(...args)), from: vi.fn() },
   setSessionPersistence: vi.fn(),
   hasActiveRecoveryFlow: () => false,
   consumeRecoveryFlow: () => null,

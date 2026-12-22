@@ -38,6 +38,7 @@
  */
 
 import { auth as authService } from '../lib/auth.js';
+import { endPaidReturn, paidReturnCovers } from '../lib/paidReturn.js';
 import { isStaffRole, staffUnlocksPaidFeatures } from '../lib/staffEntitlements.js';
 import { DEFAULT_MODEL_PREFERENCE } from '../config/pricing.js';
 import { activateOutboxOwner } from './outbox.js';
@@ -359,6 +360,7 @@ export const createAuthSlice = (set, get) => ({
       // the same device never reads the previous account's entitlements.
       state.dossierEntitlements = {};
     });
+    endPaidReturn(); // a payment still on its way is its buyer's alone (lib/paidReturn.js)
     activateOutboxOwner(null);
     try {
       get().clearCloudCustomContent?.();
@@ -423,11 +425,14 @@ export const createAuthSlice = (set, get) => ({
 
   /** Refresh the cached durable-right flag for one saved settlement from the
    *  server (has_dossier_entitlement). Fire-and-forget-safe: never throws, and
-   *  a transient failure caches false (fail-closed). Resolves to the boolean. */
+   *  a transient failure caches false (fail-closed). Resolves to the boolean.
+   *  While a paid return waits for its right a "no" is not kept (MEND 1 (L2)). */
   refreshDossierEntitlement: async (saveId) => {
     if (!saveId) return false;
+    const waited = paidReturnCovers(saveId);
     const { fetchHasDossierEntitlement } = await import('../lib/dossierEntitlements.js');
     const held = await fetchHasDossierEntitlement(saveId);
+    if (!held && (waited || paidReturnCovers(saveId))) return false;
     set(state => { state.dossierEntitlements[saveId] = held; });
     return held;
   },

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { startCheckout } from '../../lib/stripe.js';
@@ -6,6 +6,8 @@ import { createDossierCheckoutToken } from '../../lib/pendingDossier.js';
 import { SINGLE_DOSSIER } from '../../config/pricing.js';
 import { isConfigured } from '../../lib/supabase.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
+import { checkAgain, notePaidFor, paidReturnLine, usePaidReturn } from '../../lib/paidReturn.js';
+import { useStore } from '../../store/index.js';
 import { t } from '../../copy/index.js';
 import { FS, RED, sans } from '../theme.js';
 
@@ -37,6 +39,10 @@ import { FS, RED, sans } from '../theme.js';
 export default function ExportUnlockDialog({ open, saveId, onClose }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
+  const refreshDossierEntitlement = useStore(s => s.refreshDossierEntitlement);
+  const held = useStore(s => (saveId ? s.dossierEntitlements?.[saveId] === true : false));
+  useEffect(() => { if (open && held) onClose?.(); }, [open, held, onClose]);
+  const paid = usePaidReturn(saveId);
   // Pre-launch lockout (lib/launchGate.js): "Continue to checkout" renders disabled
   // and wears the Available at launch pill until purchases open. The pitch and
   // Not now stay as they are.
@@ -48,13 +54,35 @@ export default function ExportUnlockDialog({ open, saveId, onClose }) {
     setBusy(true);
     setError(null);
     try {
+      notePaidFor(saveId);
       await startCheckout('single_dossier', { checkoutToken: createDossierCheckoutToken(), saveId });
       // startCheckout redirects on success; control only returns here on failure.
     } catch (e) {
-      setError(e?.message || t('dossierExport.buySaved.error'));
+      // BOUGHT ALREADY (MEND 1 (L1)): the server sells one settlement's PDF once. The right is read again; held, the
+      // question closes and the page offers the PDF.
+      const bought = e?.message === 'already_entitled';
+      if (bought && await refreshDossierEntitlement?.(saveId)) { setBusy(false); return; } // held: closed below
+      setError((!bought && e?.message) || t('dossierExport.buySaved.error'));
       setBusy(false);
     }
   };
+
+  // PAID ALREADY, THE RIGHT STILL ON ITS WAY (MEND 1 (O)): no purchase; the words of the wait, and the check again once it is over.
+  if (paid) {
+    return (
+      <ConfirmDialog
+        open={open && !held}
+        tone="default"
+        title={paidReturnLine(paid)}
+        body={paid.over ? paid.says : null}
+        confirmLabel="Check again"
+        cancelLabel={t('dossierExport.buySaved.dismiss')}
+        confirmDisabled={!paid.over}
+        onConfirm={checkAgain}
+        onCancel={() => onClose?.()}
+      />
+    );
+  }
 
   return (
     <ConfirmDialog

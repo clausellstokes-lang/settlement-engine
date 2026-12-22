@@ -52,3 +52,17 @@ export async function fetchHasDossierEntitlement(saveId) {
     return false;
   }
 }
+
+/**
+ * The saved settlement whose durable right this very payment wrote, or null while it is not written. The caller's own rows
+ * alone (108's owner-read policy). It throws where the read fails: a failed read is not a "no".
+ * @param {string|null|undefined} sessionId
+ * @returns {Promise<string|null>}
+ */
+export async function fetchPaidDossierSaveId(sessionId) {
+  if (!isConfigured || !sessionId) return null;
+  const { data, error } = await supabase.from('dossier_entitlements').select('save_id')
+    .eq('stripe_session_id', sessionId).eq('status', 'active').maybeSingle();
+  if (error) throw error;
+  return data?.save_id ?? null;
+}

@@ -65,6 +65,7 @@
 .sg .gx-card p { margin: 0; }
 .sg .gx-card .sg-card-meta { margin: 0; }
 .sg .gx-line { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
+.sg .gx-summary { font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body); overflow-wrap: anywhere; }
 .sg .gx-desc { font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body);
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .sg .gx-desc > * { margin: 0; }

@@ -5,6 +5,7 @@
  */
 import { supabase, isConfigured } from './supabase.js';
 import { sanitizeTile } from './gallery.js';
+import { withSummaries } from './gallerySummaries.js';
 
 /** The rows a page holds at most (the read's own page). */
 export const FROM_MAKER_PAGE = 20;
@@ -31,5 +32,5 @@ export async function fetchFromMakerAfter(slug, last) {
   if (!isConfigured || !slug || !last?.id) return [];
   const { data, error } = await supabase.rpc('list_gallery_from_maker', { source_slug: slug, ...fromMakerCursor(last) });
   if (error) return null;
-  return (data || []).map(sanitizeTile);
+  return (await withSummaries(data)).map(sanitizeTile);
 }
