@@ -5,17 +5,16 @@ import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
-import { useEditKit } from '../editKit/EditKitContext.jsx';
-import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, stepBackTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
+import { beginTownEdit, applyTownEditChange, cancelTownEdit, stepBackTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
 import { holdsCustomContent } from '../../domain/townEdit/houseWorking.js';
 import { galleryMemberKey } from '../../domain/display/publicSafe.js';
-import { cardPartAddress, partFields } from '../../domain/editKit/partFields.js';
+import { cardPartAddress } from '../../domain/editKit/partFields.js';
 import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { personOf } from '../new/tabs/peopleView.js';
 import { orderByName, orderByGroup } from '../../design/organic/lookOrder.js';
 import { printedGroupingOf } from '../../data/categoryVocabulary.js';
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js';
-import { TOWN_PAGE_WORDS as W, refusalLine, personPartLine, newPersonLine, editPartLine, deleteQuestion, searchThisList } from '../../copy/townPages.js';
+import { TOWN_PAGE_WORDS as W, refusalLine, personPartLine, newPersonLine, deleteQuestion, searchThisList } from '../../copy/townPages.js';
 import { housesAndFabricOf } from '../new/tabs/institutionsView.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { isLiveInstitution } from '../../domain/institutions/institutionRoster.js';
@@ -25,6 +24,7 @@ import { takeSection } from './openAtSection.js';
 import DeleteChoice from './DeleteChoice.jsx';
 import NameChoice from './NameChoice.jsx';
 import { dealAgain, handNow, keepHand } from './readyHand.js';
+import { olderConstraintOf, saveOverOlderWords } from './olderWords.js';
 import WhatChanges, { toldOf } from './WhatChanges.jsx';
 import { tellTogether } from './useChosenSteps.js';
 import { useLastPress } from './useLastPress.js';
@@ -48,8 +48,8 @@ import './townPages.css';
  * offered as any other: the door takes a second holder (measured: no refusal for it), and the page never refuses what the door
  * allows. The sections, by name only, are the bookmark's links: Name, Temperament, Goal, Secret, Presentation, Hook, Tie,
  * Standing, Title (the last two read-only: the engine's working); a new person's Affiliation and Role join them; where the
- * person holds a constraint, its section links to the kit's editing page for that field, as the quill did, drawn only while no
- * step waits. LAST, "Delete" (REMOVING 1, (l); the owner's words of about 07:56 UTC on 2026-12-22): at "Yes" the page's one step is the
+ * person holds a constraint, its section stands before the last, a part as the hook is (REMOVING 1, (z); the owner's word of 2026-12-18, all
+ * of an NPC on the one page): the words written beside the record before are what its line opens with (olderWords.js). LAST, "Delete" (REMOVING 1, (l); the owner's words of about 07:56 UTC on 2026-12-22): at "Yes" the page's one step is the
  * person's removal, its other steps left out, and "No" brings them back; Save deletes. The looks, the tell and the speech are never offered. Codes are never printed (copy/townPages.js).
  */
 
@@ -73,10 +73,10 @@ const UNAFFILIATED = Object.freeze({ key: '', name: W.unaffiliated });
 const PARTS = Object.freeze([
   ['name', 'name', null], ['temperament', 'temperament', 'temperament'], ['flaw', 'temperament', 'flaw'],
   ['goal-short', 'goal', 'short'], ['goal-long', 'goal', 'long'], ['secret', 'secret', null],
-  ['presentation', 'presentation', null], ['hook', 'hook', null], ['tie', 'tie', null],
+  ['presentation', 'presentation', null], ['hook', 'hook', null], ['tie', 'tie', null], ['constraint', 'constraint', null],
 ]);
 /** The parts whose ready options are sentences, dealt six at a time; and the single words, all seen at once (REMOVING 1, (w) and (x)). */
-const DEALT = new Set(['goal-short', 'goal-long', 'secret', 'presentation', 'hook']);
+const DEALT = new Set(['goal-short', 'goal-long', 'secret', 'presentation', 'hook', 'constraint']);
 const SINGLE_WORDS = new Set(['temperament', 'flaw']);
 /** The person with one part empty; null for a part whose lister leaves nothing out, or that the page asks in another way. @param {any} card @param {string} key */
 function emptied(card, key) {
@@ -88,14 +88,13 @@ function emptied(card, key) {
     case 'secret': return without(card, 'secret');
     case 'presentation': return { ...card, presentation: without(card.presentation, 'impression') };
     case 'hook': return { ...card, plotHooks: ['', ...(Array.isArray(card.plotHooks) ? card.plotHooks.slice(1) : [])] };
+    case 'constraint': return without(card, 'activeConstraint');
     default: return null;
   }
 }
-/** The refusals of a whole town (the door takes no change to it), under which the constraint's link still stands. */
-const REFUSED_TOWN = new Set(['canon_locked', 'custom_content_held']);
 /** Each part's heading as "What changes" names it (a part's words are never printed there). */
 const PART_HEAD = Object.freeze({ name: W.name, 'temperament:temperament': W.temperament, 'temperament:flaw': W.flaw, 'goal:short': W.goalShortPart,
-  'goal:long': W.goalLongPart, secret: W.secretHead, presentation: W.presentation, hook: W.hook, tie: W.tie });
+  'goal:long': W.goalLongPart, secret: W.secretHead, presentation: W.presentation, hook: W.hook, tie: W.tie, constraint: W.constraint });
 /** The secret line: drawn on the maker's own editing page alone; no reader's page and no preview draws a word of it; read by the
  * chair by message.
  * @param {any} c @returns {string} */
@@ -106,7 +105,7 @@ const GOAL_PART = Object.freeze({ 'goal-short': 'short', 'goal-long': 'long' });
 /** THE MAKER'S OWN WORDS ((PT), the owner's word of about 17:39 UTC on 2026-12-19, the twenty-third chair's ruling): every part but
  * the tie is ONE LINE, on paper with no box; a pool option chosen is written into it and its words can be changed there. Each
  * part's key in the domain's bounds (addPerson.js :: TYPED_BOUNDS). */
-const LINE_OF = Object.freeze({ temperament: 'temperament', flaw: 'flaw', 'goal-short': 'goal-short', 'goal-long': 'goal-long', secret: 'secret', presentation: 'presentation', hook: 'hook' });
+const LINE_OF = Object.freeze({ temperament: 'temperament', flaw: 'flaw', 'goal-short': 'goal-short', 'goal-long': 'goal-long', secret: 'secret', presentation: 'presentation', hook: 'hook', constraint: 'constraint' });
 /** The sections in the page's order: an id, the bookmark's words, the parts it holds and their sub-heads. */
 const SECTIONS = Object.freeze([
   ['name', W.name, [['name', null]]],
@@ -123,7 +122,6 @@ const SECTIONS = Object.freeze([
  *   summarize: (step: { delta: any[], left: any[] }, before: any, after: any) => { added: string[], changed: string[], removed: string[], left: string[], warn: string[] } }} props
  */
 export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
-  const kit = useEditKit();
   const row = useStore((s) => (Array.isArray(s.savedSettlements) ? s.savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || null);
   const held = useStore((s) => s[TOWN_EDIT_KEY] || null);
   const fresh = kind === 'person';
@@ -159,6 +157,14 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const card = useMemo(() => (personKey == null ? null
     : (Array.isArray(shownTown?.npcs) ? shownTown.npcs : []).find((p) => p && galleryMemberKey(p) === personKey) || null), [shownTown, personKey]);
 
+  // THE CONSTRAINT stands only where the saved person holds one. Until its line is changed here it shows what their card prints: the words the
+  // maker wrote beside the record, where any stand
+  const address = card ? cardPartAddress('npc', card) : null;
+  const savedCard = useMemo(() => (personKey == null ? null : (Array.isArray(base?.npcs) ? base.npcs : []).find((p) => p && galleryMemberKey(p) === personKey) || null), [base, personKey]);
+  const constrained = typeof savedCard?.activeConstraint === 'string' && !!savedCard.activeConstraint;
+  const rewritten = (aside ? aside.changes : steps.map((s) => s.change)).some((/** @type {any} */ c) => c?.attribute === 'constraint');
+  const older = useMemo(() => (constrained && !rewritten ? olderConstraintOf(row, address) : null), [constrained, rewritten, row, address]);
+
   // THE WORKING COPY: begun when the page opens, thrown away when it closes unless Save wrote it
   useEffect(() => {
     const begun = beginTownEdit(get, set, saveId);
@@ -189,10 +195,11 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
       const mine = new Set([...listed.options, ...(all.ok && all.options.includes(listed.current) ? [listed.current] : [])]);
       const from = all.ok && mine.size > listed.options.length ? all : listed;
       const ready = from.options.filter((/** @type {string} */ o) => mine.has(o));
-      out[key] = { ...listed, ready, inUse: ready.includes(listed.current) ? listed.current : null, rowOf: new Map((from.rows || []).map((/** @type {any} */ r, /** @type {number} */ i) => [from.options[i], r])) };
+      const stands = key === 'constraint' && older !== null ? older : listed.current;
+      out[key] = { ...listed, ready, inUse: ready.includes(stands) ? stands : null, rowOf: new Map((from.rows || []).map((/** @type {any} */ r, /** @type {number} */ i) => [from.options[i], r])) };
     }
     return out;
-  }, [domain, shownTown, card]);
+  }, [domain, shownTown, card, older]);
 
   // OPENED AT A SECTION (QUILLS 1): the quill of a hook on Plot Hooks brings the page's Hook into view, once, when the page's parts stand
   const partsStand = Object.keys(lists).length > 0;
@@ -249,10 +256,12 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const partOf = (key) => PARTS.find(([k]) => k === key);
   /** The six that stand go on standing when one of them, or the maker's own words, goes in. */
   const stay = (key) => { const l = lists[key]; if (l) setDealt((d) => ({ ...d, [key]: keepHand(handNow(l.ready, l.inUse, d[key]), d[key]) })); };
+  /** A ready one goes in. The record's own line, under older words that stand over it, is no choice of the lister's: it goes in as it is written. */
+  const choose = (key, attribute, part, value, written = undefined) => step({ kind: 'set-person-attribute', id: card.id, attribute, ...(part ? { part } : {}), ...(lists[key]?.current === value ? { typed: value } : { value }) }, written);
   const pick = (key, value, written = undefined) => {
     const [, attribute, part] = /** @type {any} */ (partOf(key));
     if (DEALT.has(key)) stay(key);
-    return step({ kind: 'set-person-attribute', id: card.id, attribute, ...(part ? { part } : {}), value }, written);
+    return choose(key, attribute, part, value, written);
   };
   /** THE MAKER'S WORDS on a part's line: an option's own words are that option (the engine's), other words the maker's. */
   const write = (key, words) => {
@@ -272,7 +281,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
       if (!next) return null;
       setDealt((d) => ({ ...d, [key]: next.dealt }));
       setDrafts(({ [key]: _gone, ...rest }) => rest);
-      return step({ kind: 'set-person-attribute', id: card.id, attribute, ...(part ? { part } : {}), value: next.value });
+      return choose(key, attribute, part, next.value);
     }
     const n = asks[key] || 0;
     setAsks((a) => ({ ...a, [key]: n + 1 }));
@@ -310,7 +319,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     setWorking(true);
     setSaving(true);
     setSaveFault(null);
-    const result = await saveTownEdit(get, set);
+    const result = await saveOverOlderWords(get, set, rewritten ? address : null);
     setWorking(false);
     setSaving(false);
     if (!result.ok) { setSaveFault(result.code); return; }
@@ -370,9 +379,6 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const heading = fresh ? W.addPerson : (card?.name || '');
   const nameOf = (id) => (Array.isArray(shownTown?.npcs) ? shownTown.npcs : []).find((p) => p && String(p.id) === String(id))?.name || '';
   const instName = (name) => institutionDisplayNameShownIn(String(name || ''), town) || String(name || '');
-  const address = card ? cardPartAddress('npc', card) : null;
-  // THE CARD'S ONE FIELD the quill opened (the kit's own list of the person's fields; its words printed only by the kit's page)
-  const field = card && address && base ? partFields(base, address)[0] || null : null;
   // both as the person's own card prints them: a ruler by the ruler's title, anyone else by their role; each begins with a capital
   const engine = useMemo(() => {
     if (!card || !shownTown) return null;
@@ -405,6 +411,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     const goalPart = GOAL_PART[/** @type {keyof typeof GOAL_PART} */ (key)];
     const shown = goalPart ? (listed && card ? String(npcGoalShownOf(shownTown, card).goal?.[goalPart] || '') || null : null)
       : key === 'secret' ? (listed && card ? secretWordsOf(card) || null : null)
+      : key === 'constraint' && older !== null ? older || null
       : listed ? listed.current : null;
     const standing = shown ? String(words(shown)) : '';
     // A TO Z BY THE LINE PRINTED (LISTS 1, rows 16 to 18), the chosen one in its place with its mark. The drawn copy alone is sorted: the
@@ -463,11 +470,6 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
       {body}
     </section>
   );
-  // THE CONSTRAINT (the twenty-third chair, (A)): the field the quill opened, a link to the kit's editing page as before; only while
-  // no step waits, so a step is never thrown away by leaving for that page
-  const constraintSection = card && field && field.lead && !count && kit.owner && kit.hasPart(address) ? section('constraint', field.lead, (
-    <p className="tp-act"><Button variant="secondary" size="sm" data-town-constraint="" onClick={() => kit.openPart(address)}>{editPartLine(field.lead)}</Button></p>
-  )) : null;
   // THE AFFILIATION'S PICK: the town's standing houses, grouped as the Institutions page groups them, each group once
   // though the fabric of the place holds it too, the groups and the houses A to Z (LISTS 1, row 14); "Unaffiliated" first
   const houseGroups = useMemo(() => {
@@ -494,11 +496,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>
       {blocked ? (
-        <>
-          <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p>
-          {/* A TOWN THE DOOR REFUSES (the twenty-third chair, 12:11 UTC, (3)): the constraint is still reached, as the quill reached it */}
-          {REFUSED_TOWN.has(blocked) && constraintSection && <div className="tp-list">{constraintSection}</div>}
-        </>
+        <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p>
       ) : (
         <div className="tp-body">
           <div className="tp-list">
@@ -529,7 +527,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
             {card && SECTIONS.filter(([id]) => id !== 'name').map(([id, words, parts]) => section(id, words, parts.map(([key, sub]) => roll(key, sub, `tp-person-${id}-head`))))}
             {card && engine && section('standing', W.standing, engine.standing ? <p className="tp-current">{engine.standing}</p> : null)}
             {card && engine && section('title', W.title, engine.title ? <p className="tp-current">{engine.title}</p> : null)}
-            {constraintSection}
+            {card && constrained && section('constraint', W.constraint, roll('constraint', null, 'tp-person-constraint-head'))}
             {card && !fresh && section('delete', W.deleteHead, <DeleteChoice question={deleteQuestion(String(card.name || ''))} yes={!!aside} disabled={working} onChoose={onDelete} />)}
           </div>
           <aside className="tp-pick" aria-live="polite">

@@ -23,7 +23,9 @@
  * alone by the change's `part`, 'temperament' when absent; the modifier is printed nowhere and is not offered) and
  * `name` (TOWN PEOPLE 6: the culture's pool, `namePoolOf`, or a typed name under A4 and the civility guard; every stored
  * line of the present naming the person follows, the history and the words not the simulator's held and listed). So
- * every attribute of `PERSON_ATTRIBUTES` is built. The standing and the title are the engine's working (`ENGINE_WORKED`),
+ * every attribute of `PERSON_ATTRIBUTES` is built. And `constraint` (REMOVING 1, (z)): the limit of the person's post
+ * (`activeConstraint`), among the lines the birth chooses it from (`npcStructure.js :: constraintLinesOf`), for a person who has a
+ * post; nothing else reads it, and no change of the town writes a standing person's anew. The standing and the title are the engine's working (`ENGINE_WORKED`),
  * answered `engine_worked` (TOWN PEOPLE 6, the town chair's ruling).
  *
  * REFUSALS (the maker's words, `typed`): `bad_words`, `words_too_long` (detail: the line's bound), `words_refused`, `not_an_option`
@@ -40,6 +42,7 @@ import { NPC_PERSONALITY_TRAITS, NPC_PLOT_HOOKS, NPC_PRESENTATION_MODES, crimina
 import { admitsSecretRow, withoutMarketWords } from '../../generators/npc/factionLeaderSecret.js';
 import { classOfRole } from '../roles/roleClass.js';
 import { getStressHistory } from '../../generators/npcGenerator.js';
+import { constraintLinesOf } from '../../generators/npcStructure.js';
 import { hasMarketInstitution } from '../facts/market.js';
 import { filterDeclared } from '../facts/drawDeclared.js';
 import { birthFactsOf } from '../facts/factsOf.js';
@@ -71,7 +74,7 @@ import { boundReflexives, heldCardLine, reflexiveOf } from '../../data/people/pe
 export const SET_PERSON_ATTRIBUTE = 'set-person-attribute';
 
 /** The attributes the site prints, in the simulator's order (MEASURE.md (M5)). */
-export const PERSON_ATTRIBUTES = Object.freeze(['name', 'temperament', 'secret', 'presentation', 'hook', 'tie', 'goal']);
+export const PERSON_ATTRIBUTES = Object.freeze(['name', 'temperament', 'secret', 'presentation', 'hook', 'tie', 'goal', 'constraint']);
 /**
  * What the site prints of a person that THE ENGINE WORKS OUT, never set by the editor (the town chair, 03:55 and 04:12 UTC
  * on 2026-12-19, on the owner's word: no editing of "derived calculations of the engine such as power"): the standing
@@ -87,7 +90,7 @@ export const ENGINE_WORKED = Object.freeze(['standing', 'title']);
  * from it; other words are printed as written and read by nothing downstream, under the guard a typed name passes
  * (addPerson.js :: typedWords, the line's bound never cutting an option); empty words empty the line.
  */
-export const TYPED_ATTRIBUTES = Object.freeze(['temperament', 'secret', 'presentation', 'hook', 'goal']);
+export const TYPED_ATTRIBUTES = Object.freeze(['temperament', 'secret', 'presentation', 'hook', 'goal', 'constraint']);
 /** The options that need a known role (a typed role's card has no category): not offered under a typed role. */
 const NEEDS_A_ROLE = Object.freeze(['hook', 'presentation', 'secret']);
 /** What is never offered (X-48): how a person looks, talks or fidgets. */
@@ -503,13 +506,20 @@ function renameByTheSitesWriter(settlement, card, newName) {
   return { ok: true, delta, left };
 }
 
+/**
+ * THE CONSTRAINT'S OPTIONS: the lines the birth chooses the post's limit among, in the town as it stands, the person's own left out; none
+ * for a person who has no post. @param {Rec} settlement @param {Rec} card @returns {string[]}
+ */
+const constraintOptions = (settlement, card) => (text(card.structuralPosition) ? constraintLinesOf(card, settlement).filter((line) => line !== text(card.activeConstraint)) : []);
+
 /** The listers built so far, by attribute. @type {Record<string, (settlement: Rec, card: Rec, opts?: Rec) => string[]>} */
-const LISTERS = { hook: hookOptions, goal: goalOptions, tie: tieOptions, secret: (settlement, card) => secretRows(settlement, card).rows.map((r) => r.what), presentation: (settlement, card) => presentationRows(settlement, card).rows.map((r) => r.impression), temperament: temperamentOptions, name: nameOptions };
+const LISTERS = { hook: hookOptions, goal: goalOptions, tie: tieOptions, secret: (settlement, card) => secretRows(settlement, card).rows.map((r) => r.what), presentation: (settlement, card) => presentationRows(settlement, card).rows.map((r) => r.impression), temperament: temperamentOptions, name: nameOptions, constraint: constraintOptions };
 
 /** The person's current value of an attribute. @param {string} attribute @param {Rec} card @param {Rec} opts @param {Rec} settlement @returns {string | null} */
 function currentOf(attribute, card, opts, settlement) {
   if (attribute === 'hook') return (Array.isArray(card.plotHooks) && text(card.plotHooks[0])) || null;
   if (attribute === 'goal') return text(rec(card.goal)[String(opts.part)]) || null;
+  if (attribute === 'constraint') return text(card.activeConstraint) || null;
   if (attribute === 'presentation') return text(rec(card.presentation).impression) || null;
   if (attribute === 'secret') return text(rec(card.secret).what) || null;
   if (attribute === 'name') return bareName(card.name) || null;
@@ -604,6 +614,10 @@ function apply(settlement, change) {
     // the hook the line shows (the first) replaced, the others kept (the twenty-third chair, 18:13 UTC on 2026-12-19)
     card.plotHooks = [value, ...(Array.isArray(card.plotHooks) ? card.plotHooks.slice(1) : [])];
     delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'plotHooks', cause: 'attribute_set' });
+  }
+  if (attribute === 'constraint') {
+    card.activeConstraint = value;
+    delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'activeConstraint', cause: 'attribute_set' });
   }
   if (attribute === 'presentation') {
     const row = /** @type {PresentationRow[]} */ ('rows' in listed && listed.rows ? listed.rows : []).find((r) => r.impression === value);
@@ -822,7 +836,7 @@ const lineOf = (attribute, part) => (attribute === 'temperament' ? (part === 'fl
 /**
  * THE MAKER'S WORDS WRITTEN ((PT)): each at the place its attribute's option is stored (the temperament and the flaw in the
  * personality, a goal's part in the goal with that part's intent taken away, the secret's words with nothing beside them, the
- * presentation's first line, the one hook); nothing below is dealt again. Empty words empty the place.
+ * presentation's first line, the one hook, the post's limit); nothing below is dealt again. Empty words empty the place.
  * @param {Rec} settlement @param {Rec} change @param {string} attribute @param {string} id @param {number} bound @param {string} raw
  * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string, detail?: number }}
  */
@@ -860,6 +874,9 @@ function writeTyped(settlement, change, attribute, id, bound, raw) {
     // only the hook the line shows (the first); the others kept (the twenty-third chair, 18:13 UTC on 2026-12-19)
     const rest = Array.isArray(card.plotHooks) ? card.plotHooks.slice(1) : [];
     if (words) card.plotHooks = [words, ...rest]; else if (rest.length) card.plotHooks = rest; else delete card.plotHooks;
+  } else if (attribute === 'constraint') {
+    field = 'activeConstraint';
+    if (words) card.activeConstraint = words; else delete card.activeConstraint;
   }
   return { ok: true, settlement, delta: [{ op: 'change', thing: { kind: 'person', id }, field, cause: 'attribute_typed' }], left: [] };
 }

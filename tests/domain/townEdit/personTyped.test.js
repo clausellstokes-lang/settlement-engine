@@ -93,7 +93,7 @@ describe('(PT) the maker\'s own words on a person\'s lines', () => {
       expect(typed(attribute, 'x'.repeat(bound), part).ok, line).toBe(true);
       expect(typed(attribute, 'x'.repeat(bound + 1), part), line).toEqual({ ok: false, code: 'words_too_long', detail: bound });
     }
-    expect(TYPED_BOUNDS).toEqual({ role: 40, temperament: 30, flaw: 30, 'goal-short': 160, 'goal-long': 160, secret: 200, presentation: 160, hook: 180 });
+    expect(TYPED_BOUNDS).toEqual({ role: 40, temperament: 30, flaw: 30, 'goal-short': 160, 'goal-long': 160, secret: 200, presentation: 160, hook: 180, constraint: 180 }); // RE-AIMED (REMOVING 1, (z)): the constraint's line joins them
   });
 
   test('a bound never cuts an option: the line\'s bound is the longest option offered there where that is longer', () => {

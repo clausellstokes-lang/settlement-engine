@@ -99,6 +99,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   dealing: 'How they deal',
   hook: 'Hook',
   tie: 'Tie',
+  constraint: 'Constraint',
   standing: 'Standing',
   title: 'Title',
   role: 'Role',
@@ -173,8 +174,6 @@ export const deletePartQuestion = (kind, name) => deleteQuestion(name || THIS_PA
 /** A choice that has left with an earlier one (REMOVING 1). @param {string} town */
 export const goneAlready = (town) => `This is no longer in ${town}.`;
 
-/** The constraint's link: "Edit {its heading}", the quill's form. @param {string} heading */
-export const editPartLine = (heading) => `Edit ${heading}`;
 /** A person's step in "What changes": the person's name and the part's heading. @param {string} name @param {string} part */
 export const personPartLine = (name, part) => `${name}: ${part}`;
 /** A new person in "What changes": the name and the role. @param {string} name @param {string} role */
