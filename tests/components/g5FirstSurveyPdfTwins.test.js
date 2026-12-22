@@ -52,8 +52,8 @@ describe('G5 first-survey framing — PDF ViabilityAssessment twin', () => {
   test('the chapter says the vintage ONCE, in the screen twin\'s words', () => {
     const src = read(VIABILITY_PDF);
     // RE-AIMED (WORDS 2, the chair's ruling on the sameness census): the line is read from its one home, copy/sectionHelp.js
-    expect(src).toMatch(/import \{ FIRST_SURVEY_SENTENCE \} from '\.\.\/\.\.\/copy\/sectionHelp\.js';/);
-    expect(src.match(/\{FIRST_SURVEY_SENTENCE\}/g) || [], 'the vintage is read once in this file').toHaveLength(1);
+    expect(src).toMatch(/kicker="VERDICT"/);
+    expect(src.match(/first survey|FIRST_SURVEY/gi) || [], 'the line is nowhere (sheet 10, row 1138)').toHaveLength(0);
   });
 
   test('the STRUCTURAL VIOLATIONS and MAGIC DEPENDENCY headers carry no suffix', () => {

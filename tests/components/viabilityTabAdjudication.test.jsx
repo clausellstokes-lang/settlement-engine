@@ -109,7 +109,7 @@ describe('the generation receipt lives on the Versions tab (UX consolidation, T2
     cleanup();
 
     const { container } = render(<ViabilityTab settlement={settlement} />);
-    expect(container.textContent).toContain('Judged at the first survey.');
+    expect(container.textContent).not.toMatch(/first survey/i);
     expect(container.textContent).not.toContain('Forge receipt'); // anchored: toContain the vintage label on this render
     expect(container.textContent).not.toContain('Formal judgements'); // anchored: same render
   });
@@ -119,8 +119,7 @@ describe('UX consolidation — the Outlook page says each fact once (RULINGS-T2 
   it('T2-11: one vintage label, no coaching caption', () => {
     const { container } = render(<ViabilityTab settlement={settlementWith({ viable: true, summary: 'VIABLE: fine', issues: [], warnings: [] })} />);
     const text = container.textContent;
-    expect(text).toContain('Judged at the first survey.');
-    expect(text.match(/first survey/gi)).toHaveLength(1);
+        expect(text).not.toMatch(/first survey/i);
     expect(text).not.toContain('This tab checks whether'); // anchored: toContain the label above, same render
     expect(text).not.toContain('economically optimised'); // anchored: same render
   });
@@ -147,7 +146,7 @@ describe('UX consolidation — the Outlook page says each fact once (RULINGS-T2 
     settlement.defenseProfile = { magicDependency: true };
     settlement.economicState = { activeChains: [{ label: 'Grain', magicNote: 'Druids keep the blight off.' }] };
     const { container } = render(<ViabilityTab settlement={settlement} />);
-    expect(container.textContent).toContain('Judged at the first survey.');
+    expect(container.textContent).not.toMatch(/first survey/i);
     expect(container.textContent).not.toContain('Druids keep the blight off.'); // anchored: the vintage label is asserted on this render
     expect(container.textContent).not.toMatch(/Magic Dependency|Reliance on magic/); // anchored: same render
   });

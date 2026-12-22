@@ -5,7 +5,6 @@ import { Surface } from '../../organic/Manuscript.jsx';
 import { Entry, SectionFold, Rating, labelWords } from '../../organic/Devices.jsx';
 import { trimViabilitySummary } from '../../../domain/display/viabilityFilter.js';
 import { useStore } from '../../../store/index.js';
-import { FIRST_SURVEY_SENTENCE } from '../../../copy/sectionHelp.js';
 import { SystemsLines } from './systemsLook.jsx';
 import {NarrativeNote} from '../NarrativeNote';
 // THE GENERAL DESK THROUGH ITS ONE CALLER (the registry's ARM 2), which also owns the
@@ -25,9 +24,6 @@ import { summaryOf, outlookOf } from './viabilityView.js';
  * desk's paragraph beneath; the supply-in-isolation card an entry; each list a section fold (open or shut on first paint
  * as before) whose head the frame's list reads, each row an entry with its category in the margin.
  */
-
-/** The page's one first-survey vintage label (owner-queue #28 at one site per page, X-8). */
-export const FIRST_SURVEY_LABEL = FIRST_SURVEY_SENTENCE;
 
 /** DS-DEF-12's one position on this page (W2 DEF construction C3 to C5). */
 const ISOLATION_SUPPORT_MOUNT = 'viability.isolationSupport';
@@ -76,8 +72,7 @@ export function ViabilityTab({settlement:s, narrativeNote, publicDossier = false
     <Surface as="article" className="lk-page lk-outlook-page">
       <NarrativeNote note={narrativeNote} />
 
-      {/* ── THE VERDICT: the word, the summary, the page's one vintage label
-          (owner-queue #28; RULINGS-CROSS X-8, T2-11), and DS-GEN-11's one lens (viability.verdict, T2-13). ── */}
+      {/* ── THE VERDICT: the word, the summary, and DS-GEN-11's one lens (viability.verdict, T2-13). ── */}
       <div className="lk-outlook-verdict">
         <p className="lk-outlook-verdict__word">
           {/* The word alone: the shared leaf's tick or cross is a drawn mark, which the look does not print (the owner: no
@@ -85,7 +80,6 @@ export function ViabilityTab({settlement:s, narrativeNote, publicDossier = false
           <Rating word={verdict.label} />
         </p>
         {summaryClean&&<p className="lk-prose">{summaryClean}</p>}
-        <p data-testid="viability-vintage" className="lk-detail lk-secondary">{FIRST_SURVEY_LABEL}</p>
         {verdictLines.length>0&&<SystemsLines lines={verdictLines} settlementName={s?.name} tier={s?.tier} className="lk-outlook-desk lk-i"/>}
       </div>
 

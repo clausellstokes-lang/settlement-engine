@@ -21,8 +21,6 @@ import { DOOR, doorClosed } from '../lib/underDevelopment.js';
  * it; with the Realm closed there is nothing to say, and with it open the one true clause stands: the pulse re-judges
  * Food Security (`lib/underDevelopment.js`; N-52 point 4 (a), row X4).
  */
-/** The Outlook's line under its verdict, on the page and in the PDF (row 1138 takes it off; it waits on a pinned case). */
-export const FIRST_SURVEY_SENTENCE = 'Judged at the first survey.';
 export const SYSTEMS_HEALTH_VINTAGE = doorClosed(DOOR.REALM) ? '' : 'Food Security is re-judged as your campaign goes on.';
 
 /** @type {Readonly<Record<string, string>>} */

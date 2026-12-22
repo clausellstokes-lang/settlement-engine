@@ -58,10 +58,9 @@ describe('G5 first-survey framing — ViabilityTab (Outlook)', () => {
   test('the page carries ONE vintage label, and the coaching caption is gone', () => {
     const src = read(VIABILITY_TAB);
     // RE-AIMED (WORDS 2, the chair's ruling on the sameness census): the label is read from its one home, copy/sectionHelp.js
-    expect(src).toMatch(/import \{ FIRST_SURVEY_SENTENCE \} from '\.\.\/\.\.\/\.\.\/copy\/sectionHelp\.js';/);
-    expect(src.match(/= FIRST_SURVEY_SENTENCE;/g) || [], 'the vintage is read once in this file').toHaveLength(1);
+    expect(src.match(/first survey|FIRST_SURVEY/gi) || [], 'the line is nowhere (sheet 10, row 1138)').toHaveLength(0);
     // Negative: the coaching sentences stay dead.
-    expect(src).not.toMatch(/This tab checks whether/); // anchored: the toMatch on the vintage label above reads this same source
+    expect(src).not.toMatch(/This tab checks whether/); // anchored: the source is read, and the next case matches its staff header
     expect(src).not.toMatch(/economically optimised/); // anchored: same source as the toMatch above
   });
 
@@ -112,7 +111,7 @@ describe('G5 first-survey framing — OverviewTab', () => {
     expect(src).not.toMatch(/>Suggestions</); // anchored: same source as the toMatch above
     // The one label is the pill's (copy/sectionHelp.js); the tab's own source prints the words nowhere.
     expect((src.match(/>[^<]*first survey/gi) || []).length, 'the page prints "first survey" in no label of its own').toBe(0);
-    expect((read('src/copy/sectionHelp.js').match(/first survey/gi) || []).length, 'the copy says it once, in the Outlook\'s held line').toBe(1);
+    expect((read('src/copy/sectionHelp.js').match(/first survey/gi) || []).length, 'the copy says it nowhere').toBe(0);
   });
 });
 

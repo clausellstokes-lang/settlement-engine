@@ -16,7 +16,6 @@ import {
 } from '../primitives/Dense.jsx';
 import { viabilityHeadline, viabilityTone } from '../lib/headlines.js';
 import { Pill } from '../primitives/Pill.jsx';
-import { FIRST_SURVEY_SENTENCE } from '../../copy/sectionHelp.js';
 import { Callout } from '../primitives/Callout.jsx';
 import { EditableText, EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt, swatch } from '../theme.js';
@@ -70,8 +69,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
       {/* ── Verdict callout ────────────────────────────────── */}
       {/* UX consolidation 2026-10-30 (RULINGS-T2 T2-11, T2-12; X-8), print parity with the
           Outlook tab: the summary drops the plot-hook count and the dependency clause (display
-          only, the DM-editable field keeps its name), and the chapter carries ONE vintage label
-          below; the section headers carry no "First Survey" suffix. */}
+          only, the DM-editable field keeps its name). */}
       <Callout tone={verdict.tone} kicker="VERDICT" title={verdict.label}>
         <EditableProse
           name="viability.summary"
@@ -79,9 +77,6 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
           lines={2}
           style={{ ...type.body, fontSize: pt['9.5'] }}
         />
-        <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 2 }}>
-          {FIRST_SURVEY_SENTENCE}
-        </Text>
       </Callout>
 
       {/* ── Magic dependency ───────────────────────────────── */}
