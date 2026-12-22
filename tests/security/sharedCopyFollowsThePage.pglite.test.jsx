@@ -276,7 +276,7 @@ describe('a tab or a box the maker closed is closed for every reader, whatever t
         if (hideAll) expect([...read].filter((x) => /Ash Lane/.test(x)), `${size}, Yes: the removed house`).toEqual([]);
         const whole = plain(toPublicSafe(record));
         for (const address of DEFAULT) GROUPING_REMOVERS[address](whole);
-        const kept = leavesOf(withPrintedFigures(whole), '', leavesOf(whole)); // 257: with the shares the page deals over the rows it prints
+        const kept = leavesOf(withPrintedFigures(whole), '', leavesOf(whole)); // 250: with the shares the page deals over the rows it prints
         const held = [...leavesOf(plain(toPublicSafe(record)))].filter((x) => !kept.has(x));
         expect(held.length, `${size}: the default set holds something`).toBeGreaterThan(5);
         const sent = held.filter((x) => read.has(x));

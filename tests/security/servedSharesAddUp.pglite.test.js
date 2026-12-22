@@ -1,5 +1,5 @@
 /**
- * servedSharesAddUp.pglite.test.js: migration 257, public._page_door_cut, on the WHOLE chain: a share that is served is a share of the
+ * servedSharesAddUp.pglite.test.js: migration 250, public._page_door_cut, on the WHOLE chain: a share that is served is a share of the
  * rows that are served, by the page's own rule, on every road and in an import.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
