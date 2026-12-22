@@ -151,7 +151,7 @@ const SYSTEMS_NOTE = 'A system runs when a preset\'s rules switch it on.';
 const presetsHead = (n) => `The ${n} presets`;
 const LIFECYCLE_HEAD = 'Birth and death';
 const GOALS_HEAD = 'NPC goals';
-const litLine = (s) => (s.dormant ? 'Runs in no preset' : `Runs in: ${s.presets.map(presetLabel).join(', ')}`);
+const litLine = (s) => (s.dormant ? 'Runs in no preset' : `Runs in: ${orderByName(s.presets.map(presetLabel), (n) => n).join(', ')}`);
 const presetName = (p) => `${p.label}${p.isDefault ? ' · default' : ''}`;
 const presetLine = (p) => `Intensity ${p.intensity} · autonomy ${p.autonomyLabel} · ${p.lights.length === 0 ? 'no endgame systems' : `${p.lights.length} endgame systems`}`;
 // A preset named by its key (a system's "Runs in") prints the preset's own name.
@@ -166,22 +166,92 @@ export function SystemsHub({ search = '' }) {
   const holds = (text) => !q || text.toLowerCase().includes(q);
   const open = !!q;
   const keyed = (k) => (showKeys ? k : '');
-  const vars = causal.variableEntries.filter((v) => holds(`${v.label}${keyed(v.id)}${v.description}`));
+  // Every list A to Z by the name printed (LISTS 123 to 125).
+  const vars = orderByName(causal.variableEntries, (v) => v.label).filter((v) => holds(`${v.label}${keyed(v.id)}${v.description}`));
   const showCausal = vars.length > 0 || holds(`${causalTitle(causal.variableCount)}${causalBody(causal.variableCount, causal.bands)}`);
   const pressBlock = `${pressTitle(pressures.count)}${pressBody(pressures.count)}${pressures.entries.map((p) => `${p.label}${keyed(p.id)}${p.description}`).join('')}`;
-  const press = holds(pressBlock) ? pressures.entries : [];
-  const sys = systems.filter((x) => holds(`${x.label}${keyed(x.flag)}${x.blurb}${litLine(x)}`));
+  const press = holds(pressBlock) ? orderByName(pressures.entries, (p) => p.label) : [];
+  const sys = orderByName(systems, (x) => x.label).filter((x) => holds(`${x.label}${keyed(x.flag)}${x.blurb}${litLine(x)}`));
   const showSystems = sys.length > 0 || holds(`${SYSTEMS_HEAD}${SYSTEMS_NOTE}`);
-  const pres = presets.filter((p) => holds(`${presetName(p)}${p.summary}${presetLine(p)}`));
+  const pres = orderByName(presets, (p) => p.label).filter((p) => holds(`${presetName(p)}${p.summary}${presetLine(p)}`));
   const showPresets = pres.length > 0 || holds(presetsHead(presets.length));
-  const remnants = CD.lifecycle.remnants.filter((r) => holds(`${r.label}${r.reading}`));
+  const remnants = orderByName(CD.lifecycle.remnants, (r) => r.label).filter((r) => holds(`${r.label}${r.reading}`));
   const showLifecycle = remnants.length > 0 || holds(`${LIFECYCLE_HEAD}${CD.lifecycle.satellites}`);
-  const goals = CD.npcGoals.entries.filter((g) => holds(`${g.label}. ${g.reading}`));
+  const goals = orderByName(CD.npcGoals.entries, (g) => g.label).filter((g) => holds(`${g.label}. ${g.reading}`));
   const showGoals = goals.length > 0 || holds(`${GOALS_HEAD}${CD.npcGoals.note}`);
   const causalId = classAnchor(causalTitle(causal.variableCount));
   const presetKeys = new Set(presets.map((p) => p.id));
   const presetIdByLabel = new Map(presets.map((p) => [p.label, p.id]));
   const presetAddress = (name) => { const k = presetIdByLabel.get(name) || name; return presetKeys.has(k) ? `preset-${slug(k)}` : null; };
+  // The parts A to Z by heading, one list for the index and the page (LISTS 122).
+  const parts = orderByName([
+    ...(showCausal ? [{ id: causalId, word: causalTitle(causal.variableCount), count: vars.length, body: (
+      <section key={causalId}>
+        <h2 id={causalId}>{causalTitle(causal.variableCount)}</h2>
+        <p>{causalBody(causal.variableCount, causal.bands)}</p>
+        {vars.length > 0 && (
+          <ul className="cx-roll">
+            {/* Each variable with its authored label (not a split of the snake_case id) and a plain reading of what its
+                score captures. */}
+            {vars.map((v) => (
+              <RollRow key={v.id} name={v.label} open={open}><p>{v.description}</p><KeyLine on={showKeys}>{v.id}</KeyLine></RollRow>))}
+          </ul>)}
+      </section>) }] : []),
+    ...(press.length > 0 ? [{ id: 'pressures', word: pressTitle(pressures.count), count: press.length, body: (
+      <section key="pressures">
+        <h2 id="pressures">{pressTitle(pressures.count)}</h2>
+        <p>{pressBody(pressures.count)}</p>
+        <ul className="cx-roll">
+          {press.map((p) => (
+            <RollRow key={p.id} name={p.label} open={open}><p>{p.description}</p><KeyLine on={showKeys}>{p.id}</KeyLine></RollRow>))}
+        </ul>
+      </section>) }] : []),
+    ...(showSystems ? [{ id: 'systems', word: SYSTEMS_HEAD, count: sys.length, body: (
+      <section key="systems">
+        <h2 id="systems">{SYSTEMS_HEAD}</h2>
+        <p>{SYSTEMS_NOTE}</p>
+        {sys.length > 0 && (
+          <ul className="cx-roll">
+            {sys.map((x) => (
+              <RollRow key={x.id} id={`system-${slug(x.id)}`} name={x.label} open={open}>
+                <p>{x.blurb}</p><KeyLine on={showKeys}>{x.flag}</KeyLine>
+                {/* Each preset it is lit in a link to that preset's row (`litLine`'s words, the search's text). */}
+                <p>{x.dormant ? litLine(x) : <>Runs in: <NamedList names={orderByName(x.presets.map(presetLabel), (n) => n)} addressOf={presetAddress} /></>}</p>
+              </RollRow>))}
+          </ul>)}
+      </section>) }] : []),
+    ...(showPresets ? [{ id: 'presets', word: presetsHead(presets.length), count: pres.length, body: (
+      <section key="presets">
+        <h2 id="presets">{presetsHead(presets.length)}</h2>
+        {pres.length > 0 && (
+          <ul className="cx-roll">
+            {/* The summary + the distinguishing axes (intensity, autonomy) give a DM a basis to choose among the four
+                otherwise-identical "quiet" presets. */}
+            {pres.map((p) => (
+              <RollRow key={p.id} id={`preset-${slug(p.id)}`} name={presetName(p)} open={open}>
+                <p>{p.summary}</p><p>{presetLine(p)}</p>
+              </RollRow>))}
+          </ul>)}
+      </section>) }] : []),
+    ...(showLifecycle ? [{ id: 'lifecycle', word: LIFECYCLE_HEAD, count: remnants.length, body: (
+      <section key="lifecycle">
+        <h2 id="lifecycle">{LIFECYCLE_HEAD}</h2>
+        {remnants.length > 0 && (
+          <ul className="cx-roll">
+            {remnants.map((r) => <RollRow key={r.label} name={r.label} open={open}>{r.reading}</RollRow>)}
+          </ul>)}
+        <p>{CD.lifecycle.satellites}</p>
+      </section>) }] : []),
+    ...(showGoals ? [{ id: 'npc-goals', word: GOALS_HEAD, count: goals.length, body: (
+      <section key="npc-goals">
+        <h2 id="npc-goals">{GOALS_HEAD}</h2>
+        <p>{CD.npcGoals.note}</p>
+        {goals.length > 0 && (
+          <ul className="cx-roll">
+            {goals.map((g) => <RollRow key={g.id} name={g.label} open={open}>{g.reading}</RollRow>)}
+          </ul>)}
+      </section>) }] : []),
+  ], (k) => k.word);
   return <>
     <div id="living-world" className="cx-anchor" />
     <div className="sg-prose cx-note">
@@ -193,82 +263,9 @@ export function SystemsHub({ search = '' }) {
         switches it on. The living world never changes a settlement outside a campaign.
       </p>
     </div>
-    <SectionIndex label="Living world by class" items={[
-      ...(showCausal ? [{ id: causalId, word: causalTitle(causal.variableCount), count: vars.length }] : []),
-      ...(press.length ? [{ id: 'pressures', word: pressTitle(pressures.count), count: press.length }] : []),
-      ...(showSystems ? [{ id: 'systems', word: SYSTEMS_HEAD, count: sys.length }] : []),
-      ...(showPresets ? [{ id: 'presets', word: presetsHead(presets.length), count: pres.length }] : []),
-      ...(showLifecycle ? [{ id: 'lifecycle', word: LIFECYCLE_HEAD, count: remnants.length }] : []),
-      ...(showGoals ? [{ id: 'npc-goals', word: GOALS_HEAD, count: goals.length }] : []),
-    ]} />
+    <SectionIndex label="Living world by class" items={parts.map(({ id, word, count }) => ({ id, word, count }))} />
     {/* C3, ONE ORDER (CURES AFTER 14): the keys' toggle directly above the list, after the index. */}
     <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
-    {showCausal && (
-      <section>
-        <h2 id={causalId}>{causalTitle(causal.variableCount)}</h2>
-        <p>{causalBody(causal.variableCount, causal.bands)}</p>
-        {vars.length > 0 && (
-          <ul className="cx-roll">
-            {/* Each variable with its authored label (not a split of the snake_case id) and a plain reading of what its
-                score captures. */}
-            {vars.map((v) => (
-              <RollRow key={v.id} name={v.label} open={open}><p>{v.description}</p><KeyLine on={showKeys}>{v.id}</KeyLine></RollRow>))}
-          </ul>)}
-      </section>)}
-    {press.length > 0 && (
-      <section>
-        <h2 id="pressures">{pressTitle(pressures.count)}</h2>
-        <p>{pressBody(pressures.count)}</p>
-        <ul className="cx-roll">
-          {press.map((p) => (
-            <RollRow key={p.id} name={p.label} open={open}><p>{p.description}</p><KeyLine on={showKeys}>{p.id}</KeyLine></RollRow>))}
-        </ul>
-      </section>)}
-    {showSystems && (
-      <section>
-        <h2 id="systems">{SYSTEMS_HEAD}</h2>
-        <p>{SYSTEMS_NOTE}</p>
-        {sys.length > 0 && (
-          <ul className="cx-roll">
-            {sys.map((x) => (
-              <RollRow key={x.id} id={`system-${slug(x.id)}`} name={x.label} open={open}>
-                <p>{x.blurb}</p><KeyLine on={showKeys}>{x.flag}</KeyLine>
-                {/* Each preset it is lit in a link to that preset's row (`litLine`'s words, the search's text). */}
-                <p>{x.dormant ? litLine(x) : <>Runs in: <NamedList names={x.presets.map(presetLabel)} addressOf={presetAddress} /></>}</p>
-              </RollRow>))}
-          </ul>)}
-      </section>)}
-    {showPresets && (
-      <section>
-        <h2 id="presets">{presetsHead(presets.length)}</h2>
-        {pres.length > 0 && (
-          <ul className="cx-roll">
-            {/* The summary + the distinguishing axes (intensity, autonomy) give a DM a basis to choose among the four
-                otherwise-identical "quiet" presets. */}
-            {pres.map((p) => (
-              <RollRow key={p.id} id={`preset-${slug(p.id)}`} name={presetName(p)} open={open}>
-                <p>{p.summary}</p><p>{presetLine(p)}</p>
-              </RollRow>))}
-          </ul>)}
-      </section>)}
-    {/* Settlement birth and death (the lifecycle system) + the NPC goal vocabulary. */}
-    {showLifecycle && (
-      <section>
-        <h2 id="lifecycle">{LIFECYCLE_HEAD}</h2>
-        {remnants.length > 0 && (
-          <ul className="cx-roll">
-            {remnants.map((r) => <RollRow key={r.label} name={r.label} open={open}>{r.reading}</RollRow>)}
-          </ul>)}
-        <p>{CD.lifecycle.satellites}</p>
-      </section>)}
-    {showGoals && (
-      <section>
-        <h2 id="npc-goals">{GOALS_HEAD}</h2>
-        <p>{CD.npcGoals.note}</p>
-        {goals.length > 0 && (
-          <ul className="cx-roll">
-            {goals.map((g) => <RollRow key={g.id} name={g.label} open={open}>{g.reading}</RollRow>)}
-          </ul>)}
-      </section>)}
+    {parts.map((k) => k.body)}
   </>;
 }

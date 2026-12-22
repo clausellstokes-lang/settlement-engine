@@ -870,22 +870,23 @@ describe('the Living World section on the Institutions page\'s pattern', () => {
     expect(root.querySelector('.cx-note p').textContent).toMatch(/^A settlement is forged; the living world then runs its region for years\./);
     expect(root.querySelectorAll('.cx-note p [data-under-development-mark]')).toHaveLength(1);
     const heads = [...root.querySelectorAll('section > h2')];
-    expect(heads.map((h) => h.textContent)).toEqual([
-      `The ${CD.causal.variableCount} measures`, `The ${CD.pressures.count} pressures`, 'The endgame systems',
-      `The ${CD.presets.length} presets`, 'Birth and death', 'NPC goals']);
-    expect(heads.slice(1).map((h) => h.id)).toEqual(['pressures', 'systems', 'presets', 'lifecycle', 'npc-goals']);
+    // LISTS 122: the parts A to Z by heading; 123 to 125: every list A to Z by the name printed.
+    const [MEASURES, PRESSURES, SYSTEMS, PRESETS] = [`The ${CD.causal.variableCount} measures`, `The ${CD.pressures.count} pressures`, 'The endgame systems', `The ${CD.presets.length} presets`];
+    expect(heads.map((h) => h.textContent)).toEqual(orderByName([MEASURES, PRESSURES, SYSTEMS, PRESETS, 'Birth and death', 'NPC goals'], (w) => w));
+    const by = (word) => heads.find((h) => h.textContent === word);
+    expect([PRESSURES, SYSTEMS, PRESETS, 'Birth and death', 'NPC goals'].map((w) => by(w).id)).toEqual(['pressures', 'systems', 'presets', 'lifecycle', 'npc-goals']);
     const ix = root.querySelector('nav.sg-index');
     expect(ix.getAttribute('aria-label')).toBe('Living world by class');
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
     heads.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
-    expect(names(heads[0])).toEqual(CD.causal.variableEntries.map((v) => v.label));
-    expect(names(heads[1])).toEqual(CD.pressures.entries.map((p) => p.label));
-    expect(rowsUnder(heads[2]).map((li) => li.id)).toEqual(CD.systems.map((s) => `system-${s.id.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`));
-    expect(names(heads[3])).toEqual(CD.presets.map((p) => `${p.label}${p.isDefault ? ' · default' : ''}`));
-    expect(names(heads[4])).toEqual(CD.lifecycle.remnants.map((r) => r.label));
-    expect(heads[4].parentElement.querySelector(':scope > p').textContent).toBe(CD.lifecycle.satellites);
-    expect(rowsUnder(heads[5]).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]))
-      .toEqual(CD.npcGoals.entries.map((g) => [g.label, g.reading]));
+    expect(names(by(MEASURES))).toEqual(orderByName(CD.causal.variableEntries, (v) => v.label).map((v) => v.label));
+    expect(names(by(PRESSURES))).toEqual(orderByName(CD.pressures.entries, (p) => p.label).map((p) => p.label));
+    expect(rowsUnder(by(SYSTEMS)).map((li) => li.id)).toEqual(orderByName(CD.systems, (s) => s.label).map((s) => `system-${s.id.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`));
+    expect(names(by(PRESETS))).toEqual(orderByName(CD.presets, (p) => p.label).map((p) => `${p.label}${p.isDefault ? ' · default' : ''}`));
+    expect(names(by('Birth and death'))).toEqual(orderByName(CD.lifecycle.remnants, (r) => r.label).map((r) => r.label));
+    expect(by('Birth and death').parentElement.querySelector(':scope > p').textContent).toBe(CD.lifecycle.satellites);
+    expect(rowsUnder(by('NPC goals')).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]))
+      .toEqual(orderByName(CD.npcGoals.entries, (g) => g.label).map((g) => [g.label, g.reading]));
     expect(root.querySelector('[data-key]')).toBeNull();
     fireEvent.click([...root.querySelectorAll('button')].find((b) => b.textContent === 'Show keys'));
     expect(root.querySelectorAll('[data-key]').length).toBe(CD.causal.variableEntries.length + CD.pressures.entries.length + CD.systems.length);
