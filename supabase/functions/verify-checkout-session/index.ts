@@ -179,14 +179,15 @@ export async function handleVerifyCheckoutSession(
   const owner = session.metadata?.supabase_user_id ?? '';
 
   // The session must belong to the caller. A genuine session for a DIFFERENT
-  // user is a terminal 403 — never confirm someone else's purchase.
+  // user is a terminal 403 — never confirm someone else's purchase, and say
+  // nothing of the session.
   if (owner && owner !== user.id) {
-    return json({ verified: false, product, status, error: 'This checkout session belongs to a different account.' }, 403, headers);
+    return json({ verified: false, error: 'This checkout session belongs to a different account.' }, 403, headers);
   }
   // A session with no bound user (shouldn't happen for account products) is also
   // rejected — we can't attribute it to the caller.
   if (!owner) {
-    return json({ verified: false, product, status, error: 'This checkout session is not bound to an account.' }, 403, headers);
+    return json({ verified: false, error: 'This checkout session is not bound to an account.' }, 403, headers);
   }
 
   const paid = session.payment_status === 'paid' || session.payment_status === 'no_payment_required';

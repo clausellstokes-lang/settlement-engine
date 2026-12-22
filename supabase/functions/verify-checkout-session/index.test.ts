@@ -279,3 +279,15 @@ scopedEnv.test('CORS: an ALLOWED origin is echoed with Allow-Credentials from th
     assertEquals(res.headers.get('Access-Control-Allow-Origin'), 'https://settlementforge.com');
     assertEquals(res.headers.get('Access-Control-Allow-Credentials'), 'true');
   }));
+
+scopedEnv.test('a session that is not the caller\'s own is answered with nothing of the session (403)', async () => {
+  for (const metadata of [{ product: 'premium', supabase_user_id: 'user_owner' }, { product: 'single_dossier' }]) {
+    for (const payment_status of ['paid', 'unpaid']) {
+      // deno-lint-ignore no-explicit-any
+      const deps: any = { stripe: stripeReturning(session({ metadata, payment_status })), resolveUser: asUser('someone_else'), rateLimit: allowAll };
+      const res = await handleVerifyCheckoutSession(post({ sessionId: SESSION_ID }), deps);
+      assertEquals(res.status, 403);
+      assertEquals(Object.keys(await res.json()).sort(), ['error', 'verified']);
+    }
+  }
+});

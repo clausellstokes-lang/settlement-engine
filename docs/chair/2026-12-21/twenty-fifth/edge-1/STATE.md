@@ -29,6 +29,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   page for a plan is open at a time. Six cases in purchaseDoor.test.ts, red on the base; eleven plants red, taken out.
 - unit 8 (C) HELD: a closed, banned or disabled account is made no customer by the billing portal (403 account_inactive); one that names a
   customer reaches its page as before. One case, red on the base; four plants red, taken out.
+- unit 9 (C) HELD: verify-checkout-session answers a session that is not the caller's with nothing of the session. One case, red on the base;
+  two plants red, taken out.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
