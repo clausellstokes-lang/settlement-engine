@@ -73,7 +73,62 @@ describe('Services and Exports', () => {
     expect(screen.getByText('No services match.')).toBeTruthy();
     cleanup();
     render(<TradeDynamicsPanel />); press('Expand all'); press('Forced (0)');
-    expect(screen.getAllByText('No goods match.').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('No goods match.').length).toBe(1);
+  });
+});
+
+describe('Exports, whichever size a choice was made at (312, 323)', () => {
+  const GOOD = 'Glassware';
+  const CHOICE = { forced: { allow: true, force: true, forceExclude: false }, excluded: { allow: false, force: false, forceExclude: true } };
+  const exported = (toggles, good = GOOD, seed = 'gs-1') => generateSettlementPipeline(birthConfig({ settType: 'city', _goodsToggles: toggles }), null, { seed, customContent: {} })
+    .economicState.primaryExports.some((e) => e.toLowerCase().includes(good.toLowerCase()));
+  const draw = (toggles) => {
+    seat({ settType: 'city' }, { goodsToggles: toggles });
+    const { container } = render(<><TradeDynamicsPanel /><WizardCloseout /><ResetConstraintsButton /></>);
+    press('Expand all');
+    return container;
+  };
+
+  test('the fold holds one list, headed Exports', () => {
+    expect([...draw({}).querySelectorAll('.cr-goods-head .cr-goods-label')].map((h) => h.textContent)).toEqual(['Exports']);
+  });
+
+  test('a good forced at another size is forced, counted, and taken back by the press', () => {
+    const toggles = { [`town_good_${GOOD}`]: CHOICE.forced };
+    expect([exported({}), exported(toggles)], 'the forge exports it').toEqual([false, true]);
+    const root = draw(toggles);
+    expect(stateOf(root, GOOD)).toBe('◆ Forced');
+    expect(headOf(root, 'Exports').textContent).toMatch(/1 forced/);
+    expect(root.querySelector('.cr-closeout-focal').textContent).toBe('1 forced');
+    expect(screen.getByText('1 forced or excluded')).toBeTruthy();
+    fireEvent.click(rowOf(root, GOOD));
+    expect(stateOf(root, GOOD)).toBe('✕ Excluded');
+    expect(exported(useStore.getState().goodsToggles)).toBe(false);
+    fireEvent.click(rowOf(root, GOOD));
+    expect(stateOf(root, GOOD)).toBe('○ Allowed');
+  });
+
+  test('a good this size does not list, forced at another, stands in the list and leaves it at the press', () => {
+    const toggles = { 'village_good_Agricultural surplus': CHOICE.forced };
+    expect(exported(toggles, 'Agricultural surplus')).toBe(true);
+    const root = draw(toggles);
+    expect(stateOf(root, 'Agricultural surplus')).toBe('◆ Forced from another size');
+    fireEvent.click(rowOf(root, 'Agricultural surplus'));
+    expect(rowOf(root, 'Agricultural surplus')).toBeUndefined();
+    expect(useStore.getState().goodsToggles).toEqual({});
+  });
+
+  test('an exclusion made at another size holds here too, as the forge reads it; one force outweighs it', () => {
+    const excluded = { [`town_good_${GOOD}`]: CHOICE.excluded };
+    expect(stateOf(draw(excluded), GOOD)).toBe('✕ Excluded');
+    cleanup();
+    const both = { ...excluded, [`city_good_${GOOD}`]: CHOICE.forced };
+    expect(exported(both)).toBe(true);
+    const root = draw(both);
+    expect(stateOf(root, GOOD)).toBe('◆ Forced');
+    press('Exclude all');
+    expect(stateOf(root, GOOD)).toBe('✕ Excluded');
+    expect(useStore.getState().goodsToggles[`town_good_${GOOD}`]).toBeUndefined();
   });
 });
 

@@ -16,6 +16,7 @@
 import { useMemo } from 'react';
 import { useStore } from '../../store/index.js';
 import { resolveDisplayTier } from '../../store/selectors.js';
+import { goodsCounts } from './goodsStanding.js';
 import { standingCounts } from './institutionStanding.js';
 import { buildRegistry } from '../../lib/customRegistry.js';
 import { customContentMayDraw } from '../../lib/customContentDraw.js';
@@ -102,7 +103,7 @@ function isDefaultEnum(v) {
 export function buildCloseoutSummary(config = {}, toggles = {}) {
   const inst  = standingCounts(toggles.institutionToggles, resolveDisplayTier(config));
   const svc   = countConstraints(toggles.servicesToggles,    'force');
-  const goods = countConstraints(toggles.goodsToggles,       'force');
+  const goods = goodsCounts(toggles.goodsToggles);
 
   const forced   = inst.forced   + svc.forced   + goods.forced;
   const excluded = inst.excluded + svc.excluded + goods.excluded;

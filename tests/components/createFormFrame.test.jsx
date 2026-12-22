@@ -403,7 +403,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       const pressedBefore = [...body.querySelectorAll('[aria-pressed]')].length;
       fireEvent.click([...strip.querySelectorAll('button')].find((b) => b.textContent === 'Expand all'));
       const goods = [...body.querySelectorAll('[role="button"].cr-good')];
-      expect(goods.length, 'every good, exports and imports').toBeGreaterThan(10);
+      expect(goods.length, 'every good').toBeGreaterThan(10);
       fireEvent.click(goods[0]); fireEvent.click(goods[0]); // allow > force > exclude
       fireEvent.click(goods[1]); // allow > force
       const now = [...body.querySelectorAll('[role="button"].cr-good')];
