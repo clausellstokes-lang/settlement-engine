@@ -77,8 +77,8 @@ describe('who follows a ruler who is removed', () => {
 
 describe('a crisis removed takes along what it brought', () => {
   test('its council: the government that stood behind it rules, the same power in the seat', () => {
-    for (const [crisis, council] of [['under_siege', 'War Council'], ['plague_onset', 'Quarantine Council']]) {
-      const s = forge('town', `rm-council-${crisis}`, crisis);
+    for (const [crisis, council, seed] of [['under_siege', 'War Council', 'under_siege'], ['plague_onset', 'Quarantine Council', 'plague_onset-1']]) {
+      const s = forge('town', `rm-council-${seed}`, crisis); // R89: a town of the council's own power, without a crown
       expect(s.powerStructure.government).toBe(council);
       const after = change(s, { kind: 'remove-crisis', type: crisis }).town.settlement;
       expect([marked(after), after.powerStructure.governingName]).toEqual([marked(s), s.powerStructure.governingName]);
