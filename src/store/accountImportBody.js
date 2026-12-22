@@ -33,6 +33,8 @@
  */
 
 import { saves as savesService } from '../lib/saves.js';
+import { saveDossierPart } from '../lib/dossierEdits.js';
+import { readEdits } from '../domain/editKit/editEntry.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 import { activeSaveCount } from '../lib/saveAccess.js';
 import {
@@ -589,6 +591,8 @@ export const createAccountImportSlice = (set, get) => ({
           // re-address below. It never reaches the store: only ids this batch
           // itself minted survive that pass.
           sourceSettlement: rawSettlement?.settlement,
+          // The maker's own words for its parts, restored after the row stands (row 1223).
+          sourceEdits: rawSettlement?.dossier_edits,
         });
       } else {
         const name = (
@@ -673,6 +677,25 @@ export const createAccountImportSlice = (set, get) => ({
         landed[i] = { ...current, settlement };
         assertSessionCurrent();
       }
+
+      // The maker's words (row 1223) come home by the one way in, the save of a part, each part judged by the server as the
+      // editing page's own save is. A part it does not take is said, and every other part and the settlement stand.
+      for (let i = 0; i < landed.length; i += 1) {
+        const parts = new Map();
+        for (const edit of readEdits(toImport[i].sourceEdits)) {
+          const { part, ...entry } = edit;
+          parts.set(part, [...(parts.get(part) || []), Object.fromEntries(Object.entries(entry).filter(([, v]) => v != null))]);
+        }
+        for (const [part, entries] of parts) {
+          assertSessionCurrent();
+          try {
+            landed[i] = { ...landed[i], dossier_edits: await saveDossierPart(landed[i].id, part, entries) };
+          } catch {
+            settlementRestoreNotices.push({ name: landed[i].name, reason: 'Your words for one part could not be restored.' });
+          }
+        }
+      }
+      assertSessionCurrent();
     } catch (err) {
       if (err?.code === 'auth_session_changed') {
         return accountChangedImportResult(inserted.length);

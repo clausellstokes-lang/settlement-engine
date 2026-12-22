@@ -24,6 +24,8 @@ let idSeq = 0;
 const saveMock = vi.fn(() => Promise.resolve(`fresh-${++idSeq}`));
 const deleteMock = vi.fn(() => Promise.resolve());
 const updateMock = vi.fn(() => Promise.resolve());
+const partMock = vi.fn((id, part, entries) => Promise.resolve(entries.map((e) => ({ part, ...e }))));
+vi.mock('../../src/lib/dossierEdits.js', () => ({ saveDossierPart: (...a) => partMock(...a) }));
 vi.mock('../../src/lib/saves.js', () => ({
   saves: {
     save: (...a) => saveMock(...a),
@@ -1385,5 +1387,39 @@ describe('importAccountData — the roster inside version history (DEF-4)', () =
           + 'to one cannot restore a foreign roster.',
       },
     ]);
+  });
+});
+
+describe('row 1223: the maker\'s words come home with the settlement', () => {
+  const EDITS = [
+    { part: 'part:history.founding', field: ['reason'], html: '<p>Mine</p>', font: 'nunito', size: 'body', ink: 'red' },
+    { part: 'part:overview.arrival', field: ['arrivalScene'], html: 'Mine too' },
+    { part: 'part:history.founding', field: ['foundedBy'], html: '' },
+  ];
+  const fileOf = () => {
+    const settlement = { name: 'Quill Ford', tier: 'town', arrivalScene: 'Forged.', history: { founding: { reason: 'Forged.', foundedBy: 'Forged.' } } };
+    return JSON.stringify(buildAccountExport({ auth: { user: { id: 'IMPORTER-ID' } }, campaigns: [], customContent: {},
+      savedSettlements: [{ id: 'old-1', name: 'Quill Ford', tier: 'town', settlement, dossier_edits: EDITS }] }));
+  };
+  beforeEach(() => { partMock.mockClear(); });
+
+  test('each part\'s words are saved by the save of a part, on the new row, whole', async () => {
+    const store = makeStore();
+    const result = await store.getState().importAccountData(fileOf());
+    expect(result.ok, result.error).toBe(true);
+    const id = store.getState().savedSettlements[0].id;
+    expect(partMock.mock.calls).toEqual([
+      [id, 'part:history.founding', [{ field: ['reason'], html: '<p>Mine</p>', font: 'nunito', size: 'body', ink: 'red' }, { field: ['foundedBy'], html: '' }]],
+      [id, 'part:overview.arrival', [{ field: ['arrivalScene'], html: 'Mine too' }]],
+    ]);
+  });
+
+  test('a part the server does not take is said; the settlement and the other parts stand', async () => {
+    partMock.mockImplementationOnce(() => Promise.reject(new Error('refused')));
+    const store = makeStore();
+    const result = await store.getState().importAccountData(fileOf());
+    expect(result).toMatchObject({ ok: true, settlementsImported: 1 });
+    expect(result.settlementRestoreNotices).toEqual([{ name: 'Quill Ford', reason: 'Your words for one part could not be restored.' }]);
+    expect(partMock).toHaveBeenCalledTimes(2);
   });
 });
