@@ -6,8 +6,10 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
-import { boot, PGLITE_BOOT_TIMEOUT_MS, OWNER } from './makersOwnWordsBench.js';
+import { boot, OWNER } from './makersOwnWordsBench.js';
 import { MIGRATIONS_DIR } from './migrationChainPglite.js';
+
+const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
 const ROWS = [
   ['Cnoc B\u00e1n', 'A hill town.', ['harbour']],
