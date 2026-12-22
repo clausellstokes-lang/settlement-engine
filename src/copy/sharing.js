@@ -30,13 +30,15 @@ export const SHARING = Object.freeze({
   /** The narrated switch (a town with a narration only), its label as it stood, and its lines, each where true. */
   narrated: 'Share the AI-narrated dossier',
   narratedOnWithheld: 'The page will show your AI-narrated dossier. Secrets, hooks and notes stay removed.',
-  narratedOnOpen: 'The page will show your AI-narrated dossier.',
+  narratedOnOpen: 'The page will show your AI-narrated dossier, its Guidance included.',
   /** @param {string} kinds "narrative", "daily-life" or "narrative and daily-life" */
   narratedOff: (kinds) => `The page shows the settlement as forged. Your AI ${kinds} prose stays private.`,
   copyLink: SHARE_SETTINGS.copyLink,
   copied: SHARE_SETTINGS.copied,
   hideAll: 'Hide all secrets',
   hideAllLine: 'Keeps every secret off the shared page. To show one, open its eye.',
+  /** The same line at a phone's width, where no eye is drawn (NEW WORDS 4, row 217). */
+  hideAllLinePhone: 'Keeps every secret off the shared page.',
   yes: 'On',
   no: 'Off',
   galleryTitle: 'Gallery title',
@@ -44,6 +46,8 @@ export const SHARING = Object.freeze({
   summary: SHARE_SETTINGS.summary,
   description: SHARE_SETTINGS.description,
   cover: 'Cover image',
+  /** While nothing is shared, alone on a phone's page (NEW WORDS 4, row 196). */
+  notShared: 'This settlement is not shared.',
   upToDate: 'Your shared page is up to date.',
   changes: 'Your shared page does not show your latest changes.',
   /** U5-C, in the status line's place while the town's served copy was taken before the new rules (the chair's words, held,
@@ -58,6 +62,7 @@ export const SHARING = Object.freeze({
   /** "Stop sharing" and "New link" each ask first, in place (EDIT PAGE 2, U2i; the chair's words, HELD FOR THE OWNER). */
   stopQuestion: SHARE_SETTINGS.stopQuestion,
   stopNote: SHARE_SETTINGS.choiceStopNote,
+  stopLinkNote: SHARE_SETTINGS.choiceStopLinkNote,
   newLinkQuestion: SHARE_SETTINGS.newLinkQuestion,
   newLinkNote: SHARE_SETTINGS.newLinkNote,
   cancel: SHARE_SETTINGS.cancel,

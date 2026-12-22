@@ -26,7 +26,9 @@ describe('the share settings, word for word', () => {
       choiceLinkNote: 'Not listed. Anyone with the link can open it.',
       choiceStop: 'Stop sharing',
       choiceStopNote: 'Only you can open it until you share it again.',
-      toPublicNote: 'Your private link will open the public page.',
+      // NEW WORDS 4, rows 195 and 221: the note as it is true, and the line where a private link is what ends
+      choiceStopLinkNote: 'Its private link ends for good. Only you can open it until you share it again.',
+      toPublicNote: 'Your private link stops working while the settlement is public.',
       toLinkNote: 'It leaves the Gallery, and its Gallery address stops working.',
       applyShare: 'Share',
       applySave: 'Save',

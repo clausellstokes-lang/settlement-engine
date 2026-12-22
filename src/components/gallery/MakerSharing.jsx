@@ -392,13 +392,22 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   if (phone) {
     // the Description's own paragraphs, cleaned as a reader's page cleans them (NEW WORDS 4, row 205)
     const words = sanitizeGalleryHtml(description);
+    // a settlement nobody can see says so and no more (NEW WORDS 4, row 196): what the form would begin with is not what stands
+    if (way === 'none') {
+      return (
+        <div className="ms-form" data-sharing-form="" data-sharing-read="">
+          <p className="ms-status" role="status">{W.notShared}</p>
+          {error && <p className="ms-error" role="alert">{error}</p>}
+        </div>
+      );
+    }
     const value = (/** @type {string|null} */ v) => (v ? <div className="ms-value">{v}</div> : null);
     return (
       <div className="ms-form" data-sharing-form="" data-sharing-read="">
-        {current !== null && <p className="ms-status" role="status">{current ? W.upToDate : (fromBefore ? (onPrivate ? W.fromBeforePrivate : W.fromBeforePublic) : W.changes)}</p>}
+        {current !== null && <p className="ms-status" role="status">{current ? W.upToDate : (fromBefore ? W.fromBeforePrivate : W.changes)}</p>}
         {error && <p className="ms-error" role="alert">{error}</p>}
         {way !== 'none' && asking === 'stop' && (
-          <Ask kind="stop" question={W.stopQuestion} note={W.stopNote} actWords={W.stop} onAct={stop} {...askProps} />
+          <Ask kind="stop" question={W.stopQuestion} note={way === 'private' ? W.stopLinkNote : W.stopNote} actWords={W.stop} onAct={stop} {...askProps} />
         )}
         <div className="ms-group">
           <span className="ms-label" {...head('ms-who', W.whoCanSee)}>{W.whoCanSee}</span>
@@ -420,7 +429,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           <span className="ms-label" {...head('ms-hide', W.hideAll)}>{W.hideAll}</span>
           {value(onPrivate || hideAll === true ? W.yes : (hideAll === false ? W.no : null))}
           {onPrivate && <p className="ms-hint" data-sharing-private-secrets="">{W.privateNoSecrets}</p>}
-          <p className="ms-hint" data-sharing-switch-line="">{onPrivate ? W.privateWithholds : W.hideAllLine}</p>
+          <p className="ms-hint" data-sharing-switch-line="">{onPrivate ? W.privateWithholds : (hideAll === true ? W.hideAllLinePhone : W.hideAllLine)}</p>
           <p className="ms-hint" data-sharing-hiding="">{t('gallery.hidingIsNotProtection')}</p>
         </div>
         {hasNarrative && (
@@ -449,7 +458,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       {current !== null && <p className="ms-status" role="status">{current ? W.upToDate : (fromBefore ? (onPrivate ? W.fromBeforePrivate : W.fromBeforePublic) : W.changes)}</p>}
       {error && <p className="ms-error" role="alert">{error}</p>}
       {way !== 'none' && asking === 'stop' && (
-        <Ask kind="stop" question={W.stopQuestion} note={W.stopNote} actWords={W.stop} onAct={stop} {...askProps} />
+        <Ask kind="stop" question={W.stopQuestion} note={way === 'private' ? W.stopLinkNote : W.stopNote} actWords={W.stop} onAct={stop} {...askProps} />
       )}
       <div className="ms-group" role="group" aria-labelledby="ms-who">
         <span className="ms-label" {...head('ms-who', W.whoCanSee)}>{W.whoCanSee}</span>

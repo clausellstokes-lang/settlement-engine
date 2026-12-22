@@ -14,8 +14,10 @@ export const SHARE_SETTINGS = Object.freeze({
   choiceLinkNote: 'Not listed. Anyone with the link can open it.',
   choiceStop: 'Stop sharing',
   choiceStopNote: 'Only you can open it until you share it again.',
+  /** The same line where a private link is what ends (NEW WORDS 4, row 221). */
+  choiceStopLinkNote: 'Its private link ends for good. Only you can open it until you share it again.',
   /** The notes on a switch: a private link exists and Public is chosen; Public and Private link is chosen. */
-  toPublicNote: 'Your private link will open the public page.',
+  toPublicNote: 'Your private link stops working while the settlement is public.',
   toLinkNote: 'It leaves the Gallery, and its Gallery address stops working.',
   /** The apply button, by what it will do. */
   applyShare: 'Share',
