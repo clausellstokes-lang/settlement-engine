@@ -282,6 +282,35 @@ scopedEnv.test("a batch over the hour's count does not spend the day's", async (
   }
 });
 
+scopedEnv.test('a row the table refuses is named, and the rest of its batch is stored', async () => {
+  const admin = makeLimiterAdmin({ data: true });
+  const stored: Record<string, unknown[]> = {};
+  const from = admin.client.from;
+  admin.client.from = (name: string) => ({
+    ...from(name),
+    upsert: (rows: Array<{ seq: number }>) => {
+      if (rows.some((r) => r.seq === 1)) return Promise.resolve({ error: { message: 'refused' } });
+      (stored[name] ??= []).push(...rows);
+      return Promise.resolve({ error: null });
+    },
+  });
+  __setSupabaseFactory(() => admin.client);
+  try {
+    const res = await handleIngestEvents(new Request('https://edge/ingest-events', {
+      method: 'POST',
+      headers: UA,
+      body: JSON.stringify({ deviceToken: 'dev-abc', events: [3, 1, 2].map((seq) => ({ event: 'homepage_view', seq })) }),
+    }));
+    assertEquals(res.status, 202);
+    const { accepted, rejected } = await res.json();
+    assertEquals(accepted.events, 2);
+    assertEquals(rejected, [{ seq: 1, reason: 'not_stored' }]);
+    assertEquals(stored.analytics_events.length, 2);
+  } finally {
+    __setSupabaseFactory(null);
+  }
+});
+
 scopedEnv.test('rate limiter admits when underRate=true (control): not a 429', async () => {
   const admin = makeLimiterAdmin({ data: true });
   __setSupabaseFactory(() => admin.client);

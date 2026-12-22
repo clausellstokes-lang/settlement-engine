@@ -1,6 +1,7 @@
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
 import { botGuard, edgeClientIp, readRequestMeta } from '../_shared/requestMeta.ts';
+import { logError } from '../_shared/logError.ts';
 import { countedAddress } from '../_shared/rateLimit.ts';
 import { EVENTS, EVENT_CLASS, EVENT_NAME_RE, EDIT_KINDS } from '../_shared/analyticsEventsBundle.js';
 // The ONE writer of the two actor mapping tables — first-contact claiming that
@@ -284,6 +285,21 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
   const marketOptIn = body.market === true;
   const accepted = { events: 0, edits: 0, snapshots: 0, pulseEffects: 0 };
   const rejected: Array<{ seq: unknown; reason: string }> = [];
+  /** Store a list, and answer how many rows stood: when the list is refused its rows are sent
+   *  one by one, and a row refused on its own is named in `rejected`. */
+  const keep = async (table: string, rows: Record<string, unknown>[], onConflict: string): Promise<number> => {
+    const opts = { onConflict, ignoreDuplicates: true };
+    if (!(await admin.from(table).upsert(rows, opts)).error) return rows.length;
+    let stood = 0;
+    for (const row of rows) {
+      const { error } = await admin.from(table).upsert([row], opts);
+      if (error) {
+        rejected.push({ seq: row.seq, reason: 'not_stored' });
+        logError('ingest-events', null, error.message, { table });
+      } else stood += 1;
+    }
+    return stood;
+  };
 
   // ── Events ──────────────────────────────────────────────────────────────────
   const eventRows: Record<string, unknown>[] = [];
@@ -306,8 +322,7 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
     });
   }
   if (eventRows.length) {
-    const { error } = await admin.from('analytics_events').upsert(eventRows, { onConflict: 'batch_id,seq', ignoreDuplicates: true });
-    if (!error) accepted.events = eventRows.length;
+    accepted.events = await keep('analytics_events', eventRows, 'batch_id,seq');
   }
 
   // ── Edits (research plane only) ──────────────────────────────────────────────
@@ -341,8 +356,7 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
       });
     }
     if (editRows.length) {
-      const { error } = await admin.from('edit_events').upsert(editRows, { onConflict: 'batch_id,seq', ignoreDuplicates: true });
-      if (!error) accepted.edits = editRows.length;
+      accepted.edits = await keep('edit_events', editRows, 'batch_id,seq');
     }
   }
 
@@ -382,8 +396,7 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
     });
   }
   if (snapRows.length) {
-    const { error } = await admin.from('settlement_snapshots').upsert(snapRows, { onConflict: 'settlement_uuid,capture_point,fingerprint_hash', ignoreDuplicates: true });
-    if (!error) accepted.snapshots = snapRows.length;
+    accepted.snapshots = await keep('settlement_snapshots', snapRows, 'settlement_uuid,capture_point,fingerprint_hash');
   }
 
   // ── World-pulse effect ledger (research plane only; allowlist re-validated) ──
@@ -407,8 +420,7 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
       });
     }
     if (peRows.length) {
-      const { error } = await admin.from('world_pulse_effects').upsert(peRows, { onConflict: 'batch_id,seq', ignoreDuplicates: true });
-      if (!error) accepted.pulseEffects = peRows.length;
+      accepted.pulseEffects = await keep('world_pulse_effects', peRows, 'batch_id,seq');
     }
   }
 
