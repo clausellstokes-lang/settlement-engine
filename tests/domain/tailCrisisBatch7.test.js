@@ -50,7 +50,7 @@ const FALSE = ['r2s-slave_revolt-town-0', 'r2s-slave_revolt-town-3', 'r2s-slave_
 
 describe('the revolt\'s own leadership is never untouched by the revolt', () => {
   /** The name the revolt's own power prints under since the grid's law (`data/blocNames.js`; was "Revolt Leadership"). */
-  const LEADERS = 'The Rebel Leaders';
+  const LEADERS = 'The Rebels';
   /** One FALSE row. @param {string} seed */
   const leadsTheRevolt = (seed) => {
     const k = stakeOf(birth(seed), LEADERS);

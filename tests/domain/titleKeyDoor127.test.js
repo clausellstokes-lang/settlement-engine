@@ -78,7 +78,6 @@ const EXEMPT = Object.freeze({
   'src/components/townPages/TownPersonPage.jsx': { count: 1, reason: 'the maker\'s own choice: whether the card\'s role is one of the list\'s rows (the row prints in its words, a typed one as typed)' },
   'src/domain/dossier/dossierSearch.js': { count: 2, reason: 'the search over the printed words: the words the page shows are what it must find' },
   'src/domain/seat/readerFace.js': { count: 3, reason: 'inert: TRADE_TITLE (guildmaster, kingpin, crime, thief) holds none of 127\'s words' },
-  'src/domain/townEdit/houseCrisis.js': { count: 1, reason: 'the row castPowers.js reads: ofTheLine holds "the lord" and "the monarch", no face of 127' },
   'src/domain/townEdit/personAttribute.js': { count: 1, reason: 'not a test: the title names the pool of lines the page offers (`titlePoolName`)' },
   'src/foundry/journalPages.js': { count: 1, reason: 'a title already inside the printed name is not printed twice; form and face alike' },
   'src/generators/people/nameMaker.js': { count: 1, reason: 'inert: elder, eldest, headman: "the elder priest" and "the elder priestess" alike' },
