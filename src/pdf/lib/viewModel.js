@@ -38,7 +38,7 @@ import { summarizeMagic, deriveMagicProfile } from '../../domain/magicProfile.js
 import { humanize } from './format.js';
 import { buildPdfLiveWorld } from './liveWorld.js';
 import { directionalRelationshipLabel } from '../../domain/relationships/canonicalRelationship.js';
-import { cardTieLines } from '../../domain/relationships/cardTies.js';
+import { cardTieLines, cardTieWords } from '../../domain/relationships/cardTies.js'; import { secretSentences } from '../../domain/people/secretSentence.js';
 import { relationshipEngagementCards } from '../../domain/display/stateProse/relationshipsDeskRead.js';
 import { buildDossierEntityIndex, entityIdFor, slugifyEntity } from '../../domain/dossier/entityLinks.js';
 import { factionIdFromName } from '../../lib/entities.js';
@@ -734,15 +734,13 @@ function npcsSlice(active) {
     // Engine puts goals under `goal: { short, long }`, NOT `motivation`
     const g = n?.motivation || npcGoalShownOf(s, n)?.goal; // FAITH-CURE D-3b: the goal through the one goal door
     const motivationStr = typeof g === 'string' ? g : (g && typeof g === 'object'
-      ? [g.short, g.long].filter(Boolean).join(' — ')
+      ? [g.short, g.long].filter(Boolean).join(' · ')
       : null);
     // Engine puts secrets as singular `secret: { what, stakes }` not array `secrets[]`
     const sec = n?.secrets;
     const secretsArr = Array.isArray(sec) ? sec.slice() : [];
     if (n?.secret && typeof n.secret === 'object' && n.secret.what) {
-      secretsArr.push(n.secret.stakes
-        ? `${n.secret.what}: ${n.secret.stakes}`
-        : n.secret.what);
+      secretsArr.push(secretSentences(n.secret.what, n.secret.stakes));
     }
     // Drop empty/blank entries so the SECRETS subsection vanishes when no real
     // content is present (was rendering an empty header strip otherwise).
@@ -801,6 +799,9 @@ function npcsSlice(active) {
       firstOfLine,
       blurb: n?.blurb || n?.description || null,
       personality: personalityStr,
+      // row 1544: the page's own two labels; a personality written as one line keeps its own
+      temperament: p && typeof p === 'object' ? p.dominant || null : null,
+      flaw: p && typeof p === 'object' ? p.flaw || null : null,
       motivation: motivationStr,
       // WIRING W3 C9 (R-W6): how the face deals with strangers, the birth-drawn `presentation.behaviour`.
       dealing: typeof n?.presentation?.behaviour === 'string' ? n.presentation.behaviour.trim() || null : null,
@@ -811,7 +812,8 @@ function npcsSlice(active) {
       // `relationships` field this row used to read is written by no producer (a dead arm, cut).
       relationships: cleanRelationships(tiesInOrder(cardTieLines(s?.relationships, n?.id)).map((t) => ({
         with: t.withName,
-        type: t.direction === 'own' ? t.kind : `called by${t.kind ? ` · ${t.kind}` : ''}`,
+        type: t.kind,
+        words: cardTieWords(t), // row 1540: both kinds of tie in full, as the page's card
         description: t.direction === 'own' ? t.description : '',
       }))),
     };

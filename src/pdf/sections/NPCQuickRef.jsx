@@ -2,7 +2,7 @@
  * NPCQuickRef — chapter 03. The "look it up fast" page.
  *
  * Every named NPC in the settlement, listed in a compressed two-column table
- * with name / title / faction / power. When a player asks "who's the priest at
+ * with name / title / faction / influence. When a player asks "who's the priest at
  * the temple?" the DM can scan one page rather than flipping through detailed
  * sheets. The full-sheet treatment lives in the Notable NPCs chapter.
  *
@@ -81,6 +81,18 @@ function NPCRow({ npc, index }) {
   );
 }
 
+/** The three words over one column of the table (row 1550): each column of the page has its own. */
+function ColumnHead() {
+  const word = { ...type.label_plain, color: palette.gold, fontSize: pt['7'] };
+  return (
+    <View style={{ flexDirection: 'row', paddingVertical: 3, borderBottom: `1pt solid ${palette.gold}`, marginBottom: 4 }} wrap={false}>
+      <View style={{ flex: 1.4 }}><Text style={word}>Name</Text></View>
+      <View style={{ flex: 1 }}><Text style={word}>Member of</Text></View>
+      <View style={{ width: 38, alignItems: 'flex-end' }}><Text style={word}>Influence</Text></View>
+    </View>
+  );
+}
+
 export function NPCQuickRef({ settlement, narrativeMode, vm }) {
   const all = (vm?.npcs?.sorted || []).map((n) => { const t = titleShownIn(n?.title, settlement, n?.gender); return t === n?.title ? n : { ...n, title: t }; }); // SOUTH ASIAN BUILD 1, U1: the title in the culture's words
   const index = vm?.entityIndex; // Phase-D id»card resolver
@@ -99,46 +111,26 @@ export function NPCQuickRef({ settlement, narrativeMode, vm }) {
       />
 
       <ChapterHeadline tone="gold">
-        Number: power held. Warmer colour: more power. Full sheets: chapter 13.
+        The number is each person’s influence, out of ten. The most influential have a full entry under NPCs.
       </ChapterHeadline>
 
       {all.length === 0 && (
         <Text style={{ ...type.body, color: palette.muted, fontStyle: 'italic' }}>
-          No NPCs detailed for this settlement.
+          No NPCs recorded.
         </Text>
-      )}
-
-      {/* ── Column header ─────────────────────────────────────── */}
-      {all.length > 0 && (
-        <View
-          style={{
-            flexDirection: 'row',
-            paddingVertical: 3,
-            borderBottom: `1pt solid ${palette.gold}`,
-            marginBottom: 4,
-          }}
-        >
-          <View style={{ flex: 1.4 }}>
-            <Text style={{ ...type.label, color: palette.gold, fontSize: pt['7'] }}>NAME</Text>
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text style={{ ...type.label, color: palette.gold, fontSize: pt['7'] }}>MEMBER OF · NOTES</Text>
-          </View>
-          <View style={{ width: 38, alignItems: 'flex-end' }}>
-            <Text style={{ ...type.label, color: palette.gold, fontSize: pt['7'] }}>POWER</Text>
-          </View>
-        </View>
       )}
 
       {/* ── Two-column listing ────────────────────────────────── */}
       {all.length > 0 && (
         <View style={{ flexDirection: 'row', gap: 12 }}>
           <View style={{ flex: 1 }}>
+            <ColumnHead />
             {left.map((npc, i) => (
               <NPCRow key={`l-${i}`} npc={npc} index={index} />
             ))}
           </View>
           <View style={{ flex: 1 }}>
+            {right.length > 0 && <ColumnHead />}
             {right.map((npc, i) => (
               <NPCRow key={`r-${i}`} npc={npc} index={index} />
             ))}

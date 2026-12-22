@@ -235,7 +235,7 @@ function notableNpcPage(n, record) {
     // ⛔ An NPC's hooks print on the Plot Hooks page only, under People (the PDF's VERIFIER N6 rule
     // and STYLE-0 §3's keep-on rule; STYLE-RULINGS-2 B4, 2026-11-09).
     n.relationships.length ? md('', '## Relationships', n.relationships.map(r =>
-      bullet(typeof r === 'string' ? r : `${r.with || r.target || r.name || ''}${r.type ? `: ${r.type}` : ''}${r.description ? `. ${r.description}` : ''}`)) ) : null,
+      bullet(typeof r === 'string' ? r : `${r.words}${r.description ? `. ${r.description}` : ''}`)) ) : null,
   ) || null;
 }
 
