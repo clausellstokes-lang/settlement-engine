@@ -12,6 +12,7 @@
  * SECOND-WAVE-CENSUS/births.mjs, the r2r- arm): a siege in the smallest and the largest size it reaches here, a famine,
  * an occupation, a chain with no state, and a guard town where the three already agreed.
  */
+import { orderByName } from '../../src/design/organic/lookOrder.js';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 
 vi.mock('../../src/store/index.js', () => {
@@ -93,7 +94,8 @@ const disagreements = (town) => {
   }
   const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Economics & Trade')?.markdown || '';
   const lines = (md.split('## Supply chains')[1] || '').split('\n').filter((l) => l.startsWith('- **'));
-  lines.forEach((l, i) => { const st = l.match(/^- \*\*.*?\*\*(?: \*\((.*?)\)\*)?/)?.[1] ?? ''; if (st !== tab[i].word.toLowerCase()) out.push(`journal #${i}: ${st} / ${tab[i].word}`); });
+  const inPrint = orderByName(tab, (/** @type {any} */ t) => String(t.label)); // LISTS 174: the journal's chains A to Z by the name printed, each beside its own state
+  lines.forEach((l, i) => { const st = l.match(/^- \*\*.*?\*\*(?: \*\((.*?)\)\*)?/)?.[1] ?? ''; if (st !== inPrint[i].word.toLowerCase()) out.push(`journal #${i}: ${st} / ${inPrint[i].word}`); });
   return out;
 };
 /** SURFACES-1 item 2: every output a PDF chain row or card prints that the tab's card does not (its first three), as

@@ -222,9 +222,11 @@ function buildCover(d, campaign, settlements, generatedLabel) {
   d.text('BY TIER', col1X, gy + 22);
   hline(d, col1X, gy + 24, col1X + 60, TAN, 0.3);
 
-  const tiers = Object.entries(tierCounts).sort((a,b)=>b[1]-a[1]);
+  // the five sizes with most settlements, as before, shown from Thorpe to Metropolis (LISTS 175)
+  const tiers = Object.entries(tierCounts).sort((a,b)=>b[1]-a[1]).slice(0, 5)
+    .sort(([a], [b]) => sizeStep(a) - sizeStep(b));
   let ty2 = gy + 30;
-  for (const [tier, count] of tiers.slice(0, 5)) {
+  for (const [tier, count] of tiers) {
     d.setFont(BOOK_FAMILY,'normal'); d.setFontSize(8); st(d, INK);
     d.text(`${tier.charAt(0).toUpperCase() + tier.slice(1)}`, col1X, ty2);
     d.setFont(BOOK_FAMILY,'bold');
@@ -893,6 +895,9 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   const ids = new Set((campaign.settlementIds || []).map(String));
   const settlements = (allSaves || []).filter(s => ids.has(String(s.id)));
 
+  // THE CHAPTERS LIST THEM A TO Z (LISTS 175); the map is laid out from the order they are kept in, so it does not move.
+  const listed = orderByName(settlements, s => s.name || s.settlement?.name || 'Unnamed');
+
   if (settlements.length === 0) {
     // Still emit a cover page so the user sees something.
   }
@@ -910,7 +915,7 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   // Page 2+: index
   doc.addPage();
   pageN++;
-  const r1 = buildIndex(doc, realmNameOf(campaign), settlements, pageN);
+  const r1 = buildIndex(doc, realmNameOf(campaign), listed, pageN);
   pageN = r1.pageN;
 
   // Page 3+: map
@@ -923,13 +928,13 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
 
   // Cross-settlement NPC connections
   if (settlements.length > 0) {
-    const r3 = buildNPCConnections(doc, realmNameOf(campaign), settlements, pageN);
+    const r3 = buildNPCConnections(doc, realmNameOf(campaign), listed, pageN);
     pageN = r3.pageN;
   }
 
   // Per-settlement digest
   if (settlements.length > 0) {
-    const r4 = buildDigest(doc, realmNameOf(campaign), settlements, pageN);
+    const r4 = buildDigest(doc, realmNameOf(campaign), listed, pageN);
     pageN = r4.pageN;
   }
 
@@ -948,7 +953,7 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   // flags (no-useless-assignment). `pageN` is still threaded IN — every chapter
   // needs to know which page it starts on.
   if (settlements.length > 1) {
-    buildNetworkAppendix(doc, realmNameOf(campaign), settlements, pageN);
+    buildNetworkAppendix(doc, realmNameOf(campaign), listed, pageN);
   }
 
   // ── FOOTERS: ONE WRITER, ONE PASS, AFTER THE DOCUMENT IS COMPLETE ──────────
@@ -1016,3 +1021,8 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   } catch { /* analytics never breaks export */ }
 }
 import { officeAsHeld } from '../data/officeHolderForms.js'; import { copiedRoleAsHeld } from '../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { orderByName } from '../design/organic/lookOrder.js'; // LISTS 175
+import { TIER_ORDER } from '../data/constants.js';
+
+/** A size's step from Thorpe up; a size the ladder does not hold stands after it. @param {string} tier @returns {number} */
+const sizeStep = (tier) => { const at = TIER_ORDER.indexOf(tier); return at < 0 ? TIER_ORDER.length : at; };

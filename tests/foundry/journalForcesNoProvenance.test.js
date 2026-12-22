@@ -9,6 +9,7 @@
  * journal now prints the force and its description, and no bracket. Births in the app's own shape (the census's 720,
  * SECOND-WAVE-CENSUS/births.mjs): the smallest size (an occupation, r2r-thorp-1), a siege, a famine, the largest size.
  */
+import { orderByName } from '../../src/design/organic/lookOrder.js';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages, esc } from '../../src/foundry/journalPages.js';
@@ -39,7 +40,8 @@ const forceBullets = (town) => {
 /** @param {any} town */
 const forcesOf = (town) => {
   const af = buildViewModel({ settlement: town }).defense.armedForces || {};
-  return ['fortifications', 'standing', 'contracted', 'charter', 'arcane'].flatMap((k) => af[k] || []);
+  // LISTS 174: A to Z by the name printed
+  return orderByName(['fortifications', 'standing', 'contracted', 'charter', 'arcane'].flatMap((k) => af[k] || []), (f) => institutionHouseLabel(typeof f === 'string' ? f : f.name || ''));
 };
 
 describe('the journal\'s Armed forces bullets print no provenance key (EXPORTS-B24 · B4)', () => {
