@@ -50,6 +50,18 @@ describe("the maker's words beside the reader's face of the seat", () => {
     for (const html of ['OWN by the Thieves\u2019 Guild.', 'OWN by the Thieves&#8217; Guild.', "OWN by the <b>Thieves'</b> Guild."]) expect(await written(html), html).toEqual(guild);
   });
 
+  it('a power whose name is an ordinary word is told in any casing, with its "the" and without, in the maker\'s words and in the chronicle', async () => {
+    await seat('Military');
+    for (const [html, words] of [['OWN The military have run this place since the coup.', 'OWN The Officials have run this place since the coup.'], ['OWN <b>the military</b> hold the well.', 'OWN the Officials hold the well.'],
+      ['OWN Only military decide here.', 'OWN Only an unseen interest decide here.'], ['OWN THE MILITARY RULE HERE.', 'OWN THE an unseen interest RULE HERE.'], ['OWN a quiet place.', 'OWN a quiet place.']]) {
+      expect([...new Set(await written(html))], html).toEqual([words]);
+    }
+    await w.q('update public.settlements set campaign_state = $2::jsonb where id = $1', [T, JSON.stringify({ phase: 'canon', eventLog: [{ id: 'log-1', type: 'NOTE', timestamp: '2026-01-01T00:00:00Z', narrativeSummary: 'The military took the council house by night.' }] })]);
+    await w.press();
+    const page = (await w.roads({ previews: false })).listed;
+    expect(page.chronicle.map((e) => e.narrativeSummary)).toEqual(['The Officials took the council house by night.']);
+  });
+
   it('every road tells them so, the previews too, and a link whose address names the power leaves with its words kept', async () => {
     await seat('The Red Hand');
     await w.edits([own('reason', 'OWN <b>the Red Hand</b> holds the well.'), own('founders', 'OWN <a href="https://example.com/the-red-hand">words</a>.'), own('fair', 'OWN <b>plain</b> words.')]);

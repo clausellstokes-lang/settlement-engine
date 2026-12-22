@@ -688,7 +688,7 @@ export function readerGovernmentOf(settlement) {
  * @template T @param {T} value @param {ReturnType<typeof faceOf>} face @returns {T}
  */
 export function facedBeside(value, face) {
-  return face ? /** @type {T} */ (faced(value, face.holder, face.ids)) : value;
+  return face ? /** @type {T} */ (faced(value, face.holder, face.ids, { anyCase: true })) : value;
 }
 
 /**

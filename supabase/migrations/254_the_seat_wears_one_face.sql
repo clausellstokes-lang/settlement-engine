@@ -1184,6 +1184,7 @@ declare
   h jsonb := face -> 'holder';
   size jsonb := jsonb_build_object('tier', face #> '{record,tier}', 'config', jsonb_build_object('tier', face #> '{record,config,tier}'));
   names text[] := '{}'; -- the power's names, the signs of each plain, and each as an address writes it
+  own text[] := case when (h -> 'crime') = 'false'::jsonb then public._gallery_mask_forms(array[h ->> 'own']) end; -- and the name its maker hides, as every hidden power's is masked
   out jsonb := '[]'::jsonb;
   e jsonb;
   stands jsonb;
@@ -1208,9 +1209,9 @@ begin
       end if;
       words := public._own_words_signs(public._own_words_text(e ->> 'html')); -- null where they cannot be read for sure: 248 withholds such a field
       line := regexp_replace(words, '\s+', ' ', 'g');
-      told := public._reader_face_halls(size || jsonb_build_object('said', public._reader_face_text(line, h))) ->> 'said';
+      told := public._gallery_mask_text(public._reader_face_halls(size || jsonb_build_object('said', public._reader_face_text(line, h, true))) ->> 'said', own);
       if told is distinct from line then
-        words := public._reader_face_halls(size || jsonb_build_object('said', public._reader_face_text(words, h))) ->> 'said';
+        words := public._gallery_mask_text(public._reader_face_halls(size || jsonb_build_object('said', public._reader_face_text(words, h, true))) ->> 'said', own);
         if regexp_replace(words, '\s+', ' ', 'g') is distinct from told then words := told; end if;
       elsif not exists (select 1 from regexp_matches(e ->> 'html', '<a [^>]*href="([^"]*)"', 'gi') as a(m)
                          cross join lateral (select public._own_words_signs(public._own_words_link(a.m[1])) as t offset 0) as l
@@ -1301,10 +1302,10 @@ begin
   end loop;
   foreach f in array faces loop
     continue when jsonb_typeof(f -> 'holder') is distinct from 'object';
-    if jsonb_typeof(log) = 'object' then log := public._reader_face_strings(log, f -> 'holder', f -> 'ids'); end if;
+    if jsonb_typeof(log) = 'object' then log := public._reader_face_strings(log, f -> 'holder', f -> 'ids', true); end if;
     if jsonb_typeof(copy) = 'object' then
       if jsonb_typeof(copy -> 'campaign_state') = 'object' then
-        copy := jsonb_set(copy, '{campaign_state}', public._reader_face_strings(copy -> 'campaign_state', f -> 'holder', f -> 'ids'));
+        copy := jsonb_set(copy, '{campaign_state}', public._reader_face_strings(copy -> 'campaign_state', f -> 'holder', f -> 'ids', true));
       end if;
       -- the tags
       if jsonb_typeof(copy -> 'gallery_tags') = 'array' then
