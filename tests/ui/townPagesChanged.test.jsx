@@ -29,8 +29,8 @@ describe('"Changed" names the page, not the thing', () => {
       { op: 'change', thing: { kind: 'part', name: 'economicState' }, field: 'x', cause: 'x' },
     ];
     const shown = summary({ delta, left: [] }, town, town);
-    expect(shown.added).toEqual(['Under siege', 'War Council']); // (T6, STEP 5, TOWN SECOND 3) a crisis's name in sentence case
-    expect(shown.changed).toEqual(['NPCs', 'Institutions', 'Power', 'Economics']);
+    expect(shown.added).toEqual(['Under siege', 'War Council']); // A to Z (LISTS 1, row 8); (T6, STEP 5, TOWN SECOND 3) a crisis's name in sentence case
+    expect(shown.changed).toEqual(['Economics', 'Institutions', 'NPCs', 'Power']); // A to Z as printed (LISTS 1, row 8)
     for (const name of ['Umesh Nayak', 'Sona Kaur', 'Mercenary hall', 'Council of Notables']) expect(shown.changed).not.toContain(name);
   });
 });

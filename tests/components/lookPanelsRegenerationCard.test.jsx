@@ -11,7 +11,7 @@
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
 import { RegenerationDeltaCard } from '../../src/components/primitives/RegenerationDeltaCard.jsx';
-import { expectAbsentWithAnchor, expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 afterEach(cleanup);
 
@@ -85,17 +85,16 @@ describe('the card of a regeneration\'s changes is drawn in the new look', () =>
     expect(onDismiss).toHaveBeenCalledTimes(1);
   });
 
-  test('every word, section and count is kept, in order; the fold still folds', () => {
+  test('every word, section and count is kept, in order, but the fold\'s; the notice stands open', () => {
     const { v, card } = mount();
     const text = card.textContent || '';
-    for (const words of ['What changed in the rerun', '1 direct · 1 ripple · 1 preserved · +1 · −1 · 1 broken', 'Hide',
+    for (const words of ['What changed in the rerun', '1 direct · 1 ripple · 1 preserved · +1 · −1 · 1 broken',
       'Broken dependencies:', 'The lost ledger', 'Direct effects (1)', 'food_security', 'adequate → strained',
       'Ripple effects (1)', 'Preserved canon (1)', 'npc: Mara', 'kept across the rerun', 'New risks (1)', 'threat: Raiders',
       'introduced by the change', '· One line of the derivation.']) expect(text).toContain(words);
     expect(v.getByRole('alert').textContent).toBe('Broken dependencies: The lost ledger');
-    const before = card.textContent || '';
-    fireEvent.click(v.getByRole('button', { name: 'Hide' }));
-    expectPresentThenAbsent(before, card.textContent || '', 'Direct effects', 'the fold hides the sections');
-    expect(v.getByRole('button', { name: 'Show' }).getAttribute('aria-expanded')).toBe('false');
+    // NO FOLDS: no press hides the sections; the one press is the dismiss
+    expect(v.getAllByRole('button').map((b) => b.textContent)).toEqual(['Dismiss']);
+    expect(card.querySelectorAll('[aria-expanded]')).toHaveLength(0);
   });
 });

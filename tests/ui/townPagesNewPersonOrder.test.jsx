@@ -31,6 +31,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
+import { compareNames } from '../../src/design/organic/lookOrder.js';
 import { faceOfInstitution } from '../../src/data/institutionalCatalog.js';
 import { addDrawnPerson } from '../../src/domain/townEdit/addPerson.js';
 
@@ -102,6 +103,11 @@ describe('a new person in the owner\'s order', () => {
     const groups = [...select.querySelectorAll('optgroup')];
     expect(groups.length).toBeGreaterThan(1);
     for (const g of groups) expect(g.getAttribute('label')).toMatch(/^[A-Z]/);
+    // each group once, though the fabric of the place holds it too; the groups and the houses A to Z as printed (LISTS 1, row 14)
+    const heads = groups.map((g) => g.getAttribute('label'));
+    expect(heads).toEqual([...new Set(heads)].sort(compareNames));
+    expect(heads).not.toContain('Defense'); // anchored: the heads are read whole just above
+    for (const g of groups) { const words = [...g.querySelectorAll('option')].map((o) => o.textContent); expect(words).toEqual([...words].sort(compareNames)); }
     const offered = [...select.querySelectorAll('optgroup option')].map((o) => o.value);
     expect(offered).not.toContain(ruined.name);
     const standing = s.institutions.filter((i) => i && i.name && i !== ruined && !['ruined', 'removed', 'destroyed', 'remnant'].includes(String(i.status || '').toLowerCase()));
@@ -114,6 +120,8 @@ describe('a new person in the owner\'s order', () => {
     await ready(container);
     const all = roleChoices(container);
     expect(all.length).toBeGreaterThan(5);
+    const said = [...container.querySelectorAll('[data-town-part="role"] [data-town-choice]')].map((li) => li.textContent);
+    expect(said, 'the roles A to Z as printed (row 15)').toEqual([...said].sort(compareNames));
     const house = s.institutions.find((i) => i && i !== ruined && faceOfInstitution(i));
     const select = container.querySelector('#tp-person-affiliation select');
     const role = container.querySelector('[data-town-part="role"] textarea');
