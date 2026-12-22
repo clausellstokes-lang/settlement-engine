@@ -91,12 +91,12 @@ export const FOUNDING_SEEDS = Object.freeze([
     archetype: 'besieged_holdout',
     settType: 'town',
     synopsis:
-      "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. A quarantine council sits among its powers. Between the sickness and the short harvests, the guild council holds a title the streets no longer honour, and the crisis has lifted the thieves' guild above it; that guild's master stands over ground the failing seat has stopped watching, and the one thing that could close the town's ranks against the guild is taking it in the open. The coup here is not a rumour. It is a matter of not being seen.",
+      "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. A quarantine council governs until the sickness passes. Between the sickness and the short harvests, the guild council holds a title the streets no longer honour, and the crisis has lifted the thieves' guild above it; that guild's master stands over ground the failing seat has stopped watching, and the one thing that could close the town's ranks against the guild is taking it in the open. The coup here is not a rumour. It is a matter of not being seen.",
     firstDecade:
       "Opens in a legitimacy crisis: fractured governance, a plague at its onset, and the thieves' guild's master standing over the ground a guild council, its title no longer honoured in the streets, has stopped watching.",
     receipts: Object.freeze([
       "Its legitimacy reads 'Legitimacy Crisis', with governance fractured.",
-      'Plague is at its onset, and a quarantine council sits among its powers.',
+      'Plague is at its onset, and a quarantine council governs until it passes.',
       "The thieves' guild's master heads the power the crisis lifted, on ground the failing seat has stopped watching, and can take it only unseen.",
     ]),
     links: Object.freeze([

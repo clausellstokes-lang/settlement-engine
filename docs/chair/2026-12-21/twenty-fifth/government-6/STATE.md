@@ -46,6 +46,12 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
 - F, first half. ONE 15, the Compendium: "Governments" on the Powers page (each power, its ways A to Z, their names by size,
   read from the grid by `scripts/generate-compendium-data.mjs`, none under Organized Crime), the note on the seat in the
   chair's words, and Part 22 of `LISTS.md`: rows 102, 104 (inside each category), 105, 106, 107, 108.
+- F, second half. The founding seeds' one sentence on a quarantine council (`foundingSeeds.js`); the soak's two readers of the
+  marked row read `seat.kind` first (`scripts/audit/soak-review/checks.mjs`, `features.mjs`). Read and right as they stand, since
+  after the fold `governingName` is the power and one row is marked: `behavioral-observation`, `simulate-world`, the three
+  religion soaks (towns written by hand in the old shape), `observed-shape-corpus`, the two e2e files (they list the
+  record's own rows). `renderHarness.mjs` and `readerCorpus.mjs` are GOVERNMENT 1's (ONE 3).
+- Taken in: GOVERNMENT 1 at 0fa49d2e9b, GOVERNMENT 5 at 68ee92b766.
 - Bytes: 150 places of laws 1 and 2 and their rerolled histories hash the same as on cb1d721e76.
 
 ## RED WITHOUT MY CHANGE (seen on cb1d721e76, left)
@@ -64,6 +70,9 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
   tests/domain/tailCrisisBatch8.test.js (2); tests/lint/proseWiringCensus.walker.test.js (10);
   tests/lint/finalLinesPrintGate.walker.test.js (ARM 3b); tests/ui/compendiumGrammar.test.jsx ("prints the words the pass
   ruled", "has an index by class")
+- tests/data/foundingSeeds.probe.test.js (4): the showcase "The Crown That Will Not Hold" says the thieves' guild outweighs
+  the guild council; its seed forges the guild at 13 and the council at 23. The story needs another seed.
+- `check-observed-shape-readers.mjs` and `generate-landing-fixture.mjs --check`: both stale on cb1d721e76 already.
 
 ## FOR STRIKING (new sentences, old beside new)
 - The Siege, an event of history, for a place born under the law of the governments. Old: "News of approaching danger
@@ -95,6 +104,9 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
   not always. Whoever held it before keeps it while the people trust them, even when another power has grown stronger; that
   costs the ruler legitimacy." Under "Kinds of power", old: "Government", "The ruling administration and its offices."; new:
   "Elders and Officials", "The elders of a small place, the officials of a larger one."
+- The founding seed "The Crown That Will Not Hold". Old: "A quarantine council sits among its powers."; "Plague is at its onset,
+  and a quarantine council sits among its powers." New: "A quarantine council governs until the sickness passes."; "Plague is
+  at its onset, and a quarantine council governs until it passes."
 - Not as the map's draft: the powers stand in capitals, as every sentence of the site has them ("The Mages rule"); `bad_name`
   names no earlier holder, because the record keeps none; a wild magic "taught them not to trust one voice alone".
 
@@ -107,6 +119,12 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
   ladder now stands by its own words ("crime" no longer brings the other ladder), in the new order.
 
 ## CHOICES NOT BUILT
+- NOT MADE AGAIN, because each would move once more on the day the dial goes to 3, and is best made then, once, by its own
+  script: `landingFixture.js` (with its narration), `src/components/organic/samples/towns/*`, the baselines
+  `.observed-shape-readers-baseline.json`, `.writer-reach-baseline.json`, `mutation-coverage-manifest.json`, the four server
+  bundles, and the seed of "The Crown That Will Not Hold".
+- `scripts/prose-rate-corpus.mjs:261` hands the desks `governingName` as the page does (`generalDeskRead.js:290`): it follows
+  the page on the day that one reads the government's name (GOVERNMENT 5).
 - Part 22, rows 102, 103 and 104, name headings and a second list ("When priorities combine", "Crime and the hall") that
   stand on no page of this base: the six categories of archetypes stay first, the row of buttons stays (All, then A to Z).
 - The governments of a crisis stand on no list of the Compendium: the order names the five ways alone.
@@ -114,7 +132,6 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
 ## RESUME PLAN
 1. Take the lane at its tip; `npm ci`. Do NOT merge GOVERNMENT 2's lane at 0798aee470 (it tracks a link named
    node_modules); the chair names its clean tip.
-2. Left of F: the samples (`src/data/foundingSeeds.js:94-107`, `src/components/organic/samples/towns/*`,
-   `src/components/home/landingFixture.js:130`), the tools named in ONE 15, their baselines by their own scripts.
-3. When GOVERNMENT 3's face stands: read the player export and `whyLineOf(..., { audience: 'reader' })` on it once more.
+2. With that tip in: forge a hundred places under `_seatLawVersion: 3`; read `whyLineOf`, the print and the export on them.
+3. When GOVERNMENT 3's face stands: the same for the player export and `whyLineOf(..., { audience: 'reader' })`.
 4. Then the last word to the chair.
