@@ -9,14 +9,17 @@ import { compareNames } from '../../src/design/organic/lookOrder.js';
 
 afterEach(cleanup);
 
-test('the parts A to Z by the line printed, the day as it runs', () => {
+test('the parts A to Z by the line printed', () => { // RE-AIMED at the join: row 461's card (New, Gone, Changed); the day is one line of it
   const { container } = render(<RegenerationDeltaCard delta={{
-    directEffects: [{ label: 'Walls', before: 'a', after: 'b' }, { label: 'Bread', before: 'a', after: 'b' }],
+    newEntities: [{ id: 'n1', type: 'faction', label: 'Weavers' }, { id: 'n2', type: 'npc', label: 'Bertha Holt' }],
+    removedEntities: [{ id: 'g1', type: 'faction', label: 'Tanners' }, { id: 'g2', type: 'npc', label: 'Ada Moss' }],
+    rippleEffects: [{ variable: 'labor_capacity', bandBefore: 'a', bandAfter: 'b' }],
     dailyLifeShifts: [{ slot: 'morning', summary: 'x' }, { slot: 'evening', summary: 'y' }],
   }} />);
   const of = (head) => [...[...container.querySelectorAll('section')].find((s) => s.querySelector('h4')?.textContent.startsWith(head)).querySelectorAll('li > span:first-child')].map((n) => n.textContent);
-  expect(of('Direct effects')).toEqual(['Bread', 'Walls']);
-  expect(of('Daily-life shifts')).toEqual(['morning', 'evening']);
+  expect(of('New')).toEqual(['Bertha Holt', 'Weavers']);
+  expect(of('Gone')).toEqual(['Ada Moss', 'Tanners']);
+  expect(of('Changed')).toEqual(['Daily life', 'Labour capacity']);
 });
 
 test('a house: what flows from it, A to Z', () => {

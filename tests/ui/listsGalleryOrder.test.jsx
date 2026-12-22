@@ -38,8 +38,8 @@ test('a card: the facts in their order, then the tags, cut first and then A to Z
   const item = { id: 'x', slug: 'x', name: 'Aldermoor', tier: 'town', governmentType: 'Council', magicLevel: 'low', stability: 'Stable', tags: ['zebra', 'market', 'abbey'] };
   const { container } = render(<GalleryListCard item={item} onOpen={noop} onVote={noop} />);
   const text = container.textContent;
-  const at = ['Council', 'low magic', 'Stable', 'market', 'zebra'].map((w) => text.indexOf(w));
+  const at = ['Council', 'Low magic', 'Stable', 'Market', 'Zebra'] /* each in sentence case (NEW WORDS 3, rows 98 and 109) */.map((w) => text.indexOf(w));
   expect(at.every((n) => n >= 0)).toBe(true);
   expect(at).toEqual([...at].sort((a, b) => a - b));
-  expect(text).not.toContain('abbey');
+  expect(text).not.toMatch(/abbey/i);
 });

@@ -152,9 +152,8 @@
  * R | l | identity+chains | surface | src/generators/structuralValidator.js
  * R | l | identity+chains | surface | src/lib/customRegistry.js
  * R | l | chains          | surface | src/lib/prebuiltResourceChains.js
- * R | l | chains          | direct  | src/pdf/sections/SupplyChainFlow.jsx
  *
- * THE FIVE `direct` ROWS, EACH WITH ITS REASON
+ * THE `direct` ROWS THAT NEED ONE, EACH WITH ITS REASON
  * ─────────────────────────────────────────────────────────────────────────────
  *   • `domain/region/tradeLinks.js` — the ONLY eager consumer of a chains-half
  *     table, and it is eager on purpose: FP-G4 split `finishedGoodsCategory.js`
@@ -172,13 +171,6 @@
  *     the door to a table that is not goods, and the roster would stop meaning
  *     what it says. Their rows read `chains` because the tree says so, and
  *     `direct` because the surface correctly refuses to carry that symbol.
- *   • `pdf/sections/SupplyChainFlow.jsx` — the one row decided by a MEASUREMENT
- *     rather than a rule. It was migrated, built, and reverted: routing it
- *     through the door grew `pdfRender.worker` by 3,595 B (2,342,505 →
- *     2,346,100) because that bundle carries its own copy of whatever it
- *     reaches and does not otherwise hold the chains half. Nothing else moved.
- *     It reads one table, so it keeps the one import. If a later PDF section
- *     needs the half properly, re-measure and move this row.
  *   • `components/TradeDynamicsPanel.jsx` — a landed guard names the physical
  *     module IN A SOURCE REGEX: F30's single-source-of-truth pin
  *     (`tests/components/tradeDynamicsGoodsSource.test.js`) asserts the panel
