@@ -35,10 +35,17 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
   - Seen with the law's number let in on a copy of my own: 150 places with every crisis forged under law 3, no throw, no old
     name left anywhere in the record, no membership that names no row.
 - E. The print, the Foundry module, the exports. `src/domain/display/governmentHead.js :: governmentHeadOf(settlement,
-  { audience })` gives `{ government, seat, ruler, desc, why }`, null for a record without `powerStructure.seat`: such a
+  { audience })` gives `{ government, seat, ruler, how, why }`, null for a record without `powerStructure.seat`: such a
   record prints as it did. FOR GOVERNMENT 4: the same reading for the head of the page.
   `blocRows.js :: blocsUnderTheirPowers(rows, seatKind, { occupied })`: the list of powers with each bloc under its power.
   The export's entry carries `government` (the head, read off the record it serves); the standalone module prints it.
+- C. TWO 10, the titles: `src/data/cultureOfficeTitles.js :: officeTitleOfSeat(seat, sex)`, and `officeTitleIn({ ..., seat })`
+  asks it first. FOR GOVERNMENT 4 (ONE 7): hand the record's seat in; it gives a council's first member's title too. The
+  owner's standing case (the widow under "Wizard Queen") is `tests/data/titleOfTheSeat.test.js`: the count of those who work
+  magic and the head of the page; the cast's own half waits for ONE 7.
+- F, first half. ONE 15, the Compendium: "Governments" on the Powers page (each power, its ways A to Z, their names by size,
+  read from the grid by `scripts/generate-compendium-data.mjs`, none under Organized Crime), the note on the seat in the
+  chair's words, and Part 22 of `LISTS.md`: rows 102, 104 (inside each category), 105, 106, 107, 108.
 - Bytes: 150 places of laws 1 and 2 and their rerolled histories hash the same as on cb1d721e76.
 
 ## RED WITHOUT MY CHANGE (seen on cb1d721e76, left)
@@ -52,6 +59,11 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
   tests/lib/instantWorld/mundaneRealmAcceptance.test.js (1); tests/copy/voiceMechanics.test.js (1);
   tests/lint/sovereigntyLightingContract.walker.test.js (2); tests/lint/writerReach.walker.test.js (its set-up);
   tests/architecture/powerKindNameReads.test.js (2, of other files' rows)
+- tests/generators/powerEconomyFreshness.test.js; tests/property/statecraftExposureBand.test.js (1);
+  tests/domain/bar7OrderUnderTheLaw.test.js (3); tests/domain/powerProseNameInSentences.test.js (2);
+  tests/domain/tailCrisisBatch8.test.js (2); tests/lint/proseWiringCensus.walker.test.js (10);
+  tests/lint/finalLinesPrintGate.walker.test.js (ARM 3b); tests/ui/compendiumGrammar.test.jsx ("prints the words the pass
+  ruled", "has an index by class")
 
 ## FOR STRIKING (new sentences, old beside new)
 - The Siege, an event of history, for a place born under the law of the governments. Old: "News of approaching danger
@@ -77,6 +89,12 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
   record with a seat: "GOVERNMENT", "THE SEAT", "RULER", a line each; under them the government's own sentence and the line
   why; the tag "The seat"; the headline "The Merchants (Merchant Council) govern ..."; the cover "GOVERNED BY Merchant Council
   . Merchants". The module: "Government:", "The seat:", "Ruler:", and "(the seat)" for "(governing)".
+- The Compendium. Old: "A settlement's government type is the name of the power that governs it. Rule changes hands by one of
+  these causes, ...". New: "Power and government are two things: a power holds the seat, and its government is how it rules.
+  Rule changes hands by one of these causes, ...". New, over "Governments": "The strongest power often holds the seat, but
+  not always. Whoever held it before keeps it while the people trust them, even when another power has grown stronger; that
+  costs the ruler legitimacy." Under "Kinds of power", old: "Government", "The ruling administration and its offices."; new:
+  "Elders and Officials", "The elders of a small place, the officials of a larger one."
 - Not as the map's draft: the powers stand in capitals, as every sentence of the site has them ("The Mages rule"); `bad_name`
   names no earlier holder, because the record keeps none; a wild magic "taught them not to trust one voice alone".
 
@@ -85,10 +103,18 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
 
 ## TESTS RE-AIMED
 - tests/architecture/powerKindNameReads.test.js: one row added, `src/domain/seat/blocRows.js`, 1 read: my new file.
+- tests/ui/compendiumGrammar.test.jsx, the Powers section: the order of Part 22, "Governments" added; under a search a
+  ladder now stands by its own words ("crime" no longer brings the other ladder), in the new order.
 
 ## CHOICES NOT BUILT
-- none
+- Part 22, rows 102, 103 and 104, name headings and a second list ("When priorities combine", "Crime and the hall") that
+  stand on no page of this base: the six categories of archetypes stay first, the row of buttons stays (All, then A to Z).
+- The governments of a crisis stand on no list of the Compendium: the order names the five ways alone.
 
 ## RESUME PLAN
-1. Take the lane at its tip; `npm ci`.
-2. E is built. Next: C, TWO 10 (needs GOVERNMENT 2's grid); F.
+1. Take the lane at its tip; `npm ci`. Do NOT merge GOVERNMENT 2's lane at 0798aee470 (it tracks a link named
+   node_modules); the chair names its clean tip.
+2. Left of F: the samples (`src/data/foundingSeeds.js:94-107`, `src/components/organic/samples/towns/*`,
+   `src/components/home/landingFixture.js:130`), the tools named in ONE 15, their baselines by their own scripts.
+3. When GOVERNMENT 3's face stands: read the player export and `whyLineOf(..., { audience: 'reader' })` on it once more.
+4. Then the last word to the chair.

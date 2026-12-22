@@ -19,7 +19,7 @@ import { whyLineOf } from '../seat/whyThisGovernment.js';
  * @property {string} government the government's name, in capitals; '' where the record holds none
  * @property {string} seat the power that holds the seat
  * @property {string} ruler "Mira Vane, Wizard Queen"; the line of an empty seat where nobody holds it; '' where nothing is known
- * @property {string} desc how this government rules, in its own words
+ * @property {string} how how this government rules, in its own words
  * @property {string} why the line that says why; '' where none is owed
  */
 
@@ -42,7 +42,7 @@ export function governmentHeadOf(settlement, { audience = 'owner' } = {}) {
     government: String(printedGovernmentName(governmentNameOf(settlement)) || ''),
     seat: seatPowerOf(settlement),
     ruler: person ? [person, worn].filter(Boolean).join(', ') : chain.absence?.line || '',
-    desc: typeof governs.desc === 'string' ? governs.desc : '',
+    how: typeof governs.desc === 'string' ? governs.desc : '',
     why: whyLineOf(settlement, { audience }) || '',
   };
 }

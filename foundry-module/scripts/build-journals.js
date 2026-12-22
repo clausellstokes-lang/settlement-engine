@@ -178,7 +178,7 @@ function settlementJournal(entry, realmName) {
       for (const [label, value] of [['Government', head.government], ['The seat', head.seat], ['Ruler', head.ruler]]) {
         if (value) lines.push(`**${label}:** ${esc(value)}`);
       }
-      const words = [head.desc, head.why].filter(Boolean).join(' ');
+      const words = [head.how, head.why].filter(Boolean).join(' ');
       if (words) lines.push('', esc(words));
       lines.push('');
     }

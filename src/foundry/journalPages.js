@@ -274,7 +274,7 @@ function powerPage(vm, houses = [], settlement = vm.raw) {
     kv('Stability', typeof p.stability === 'object' ? (p.stability?.label ?? p.stability?.value) : p.stability),
     // The band in words, not the score (the machinery off the reader's page; B4).
     p.legitimacy?.label ? kv('Public legitimacy', cap(p.legitimacy.label)) : null,
-    p.head?.desc || p.head?.why ? md('', esc([p.head.desc, p.head.why].filter(Boolean).join(' '))) : null,
+    p.head?.how || p.head?.why ? md('', esc([p.head.how, p.head.why].filter(Boolean).join(' '))) : null,
     p.factions.length ? md('', '## Powers', p.factions.map(f =>
       // No "power N": the score is the engine's, not the reader's (the owner's style law of 2026-11-07).
       `- **${esc(f.name)}**${f.isGoverning ? (p.head ? ' *(the seat)*' : ' *(governing)*') : ''}${f.description ? `: ${esc(f.description)}` : ''}`)) : null,

@@ -111,7 +111,7 @@ export function PowerStructure({ settlement, narrativeMode, vm, stateProse, prim
       </View>
 
       {/* How this government rules, and the line that says why (the governments, ONE 9): the words under the page's head. */}
-      {[p.head?.desc, p.head?.why].filter(Boolean).map((line) => (
+      {[p.head?.how, p.head?.why].filter(Boolean).map((line) => (
         <Text key={line} style={{ ...type.body, fontSize: pt['9.5'], color: palette.ink, marginBottom: space.sm }}>{line}</Text>
       ))}
 
