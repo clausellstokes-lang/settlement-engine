@@ -55,6 +55,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   the log. HELD. One case, red before it.
 - a purchase for a saved settlement is its account's: a session that is no longer known is refused before anything is sold (create-checkout). HELD.
   One case, red before it.
+- an account switched off, not deleted, whose plan and customer are ended at the payment service names neither any more and is without the plan
+  (forgetClosedBilling). HELD. One case, red before it.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).

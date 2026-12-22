@@ -2537,6 +2537,41 @@ async function closeInactiveStripeBillingIdentity(
   }
 }
 
+/**
+ * An account switched off, not deleted, whose billing was ended above, names what was ended no more; and where its plan
+ * was among it, it is without the plan. Switched on again it buys as any other. Every write is loud.
+ */
+async function forgetClosedBilling(
+  supabase: ReturnType<typeof adminClient>,
+  userId: string,
+  subscriptionId: string | null,
+  customerId: string | null,
+): Promise<void> {
+  const { data: account, error: readErr } = await supabase.from('profiles')
+    .select('tier, is_founder, stripe_customer_id, stripe_subscription_id')
+    .eq('id', userId)
+    .maybeSingle();
+  if (readErr) throw new Error(`Closed billing lookup failed: ${readErr.message}`);
+  if (!account) return;
+  // A customer taken away takes every subscription of its own with it.
+  const customerGone = customerId != null && account.stripe_customer_id === customerId;
+  const planGone = account.stripe_subscription_id != null
+    && (customerGone || account.stripe_subscription_id === subscriptionId);
+  if (!customerGone && !planGone) return;
+  // The plan first: while the ids stand, the same notice does the whole again.
+  if (planGone && account.tier === 'premium' && !account.is_founder) {
+    const { error: downgradeErr } = await supabase.rpc('handle_premium_downgrade', { target_user: userId });
+    if (downgradeErr) throw new Error(`Closed billing downgrade failed: ${downgradeErr.message}`);
+  }
+  const { error: forgetErr } = await supabase.from('profiles')
+    .update({
+      ...(customerGone ? { stripe_customer_id: null } : {}),
+      ...(planGone ? { stripe_subscription_id: null } : {}),
+    })
+    .eq('id', userId);
+  if (forgetErr) throw new Error(`Forgetting closed billing failed: ${forgetErr.message}`);
+}
+
 async function inactiveCheckoutPaymentContext(
   stripeApi: typeof stripe,
   session: Stripe.Checkout.Session,
@@ -2614,6 +2649,7 @@ async function handleInactiveAccountCheckout(
   if (refundContext) {
     await requestDurablePaymentRefund(supabase, stripeApi, refundContext);
   }
+  if (!deletionCleanupRequired) await forgetClosedBilling(supabase, userId, subscriptionId, customerId);
 }
 
 async function handleInactiveAccountInvoice(
@@ -2675,6 +2711,7 @@ async function handleInactiveAccountInvoice(
       userId,
     });
   }
+  if (!deletionCleanupRequired) await forgetClosedBilling(supabase, userId, subscriptionId, customerId);
 }
 
 async function handleInactiveAccountSubscription(
@@ -2702,6 +2739,7 @@ async function handleInactiveAccountSubscription(
     customerId,
     subscriptionAlreadyCanceled: subscription.status === 'canceled',
   });
+  if (!deletionCleanupRequired) await forgetClosedBilling(supabase, userId, subscription.id, customerId);
 }
 
 // ── Auto-reload fulfillment ──────────────────────────────────────────────────

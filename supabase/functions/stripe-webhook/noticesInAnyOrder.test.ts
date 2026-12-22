@@ -53,7 +53,7 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
   const charge = { id: 'ch_1', amount: 499, amount_refunded: 0, disputed: false, receipt_url: 'https://receipt.test/1' };
   const auth: Record<string, unknown> = {};
   const heard = new Set<string>();
-  const payment = { live: opts.live ?? { status: 'active', pause_collection: null } as Live, asked: [] as string[],
+  const payment = { live: opts.live ?? { status: 'active', pause_collection: null } as Live, asked: [] as string[], closed: [] as string[],
     /** Runs once, between the payment service's answer and what the handler does with it. */
     meanwhile: null as null | (() => Promise<void>) };
   /** Refused once each: an rpc by its name, 'auth', and 'read' or 'write' of a table by its name. */
@@ -88,7 +88,7 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
       },
       then: (done: (v: unknown) => unknown, no?: (e: unknown) => unknown) => Promise.resolve(refused() ? REFUSED : { data: run(), error: null }).then(done, no),
       upsert: (row: Row) => {
-        if (!tables[table].some((r) => r.event_key === row.event_key)) tables[table].push({ status: 'paid', ...row });
+        if (!(tables[table] ??= []).some((r) => row.event_key != null && r.event_key === row.event_key)) tables[table].push({ status: 'paid', ...row });
         return Promise.resolve({ data: null, error: null });
       },
     };
@@ -103,6 +103,7 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
       return { claimed: true, lease_token: 'lease' };
     },
     complete_stripe_webhook_event: () => true,
+    requeue_account_deletion_cleanup_for_late_billing: () => ({ ok: true }),
     account_is_active: (a) => { const p = person(a.p_uid); return !!p && p.deleted_at == null && p.banned_at == null && p.disabled_at == null; },
     handle_premium_downgrade: (a) => { const p = person(a.target_user); if (p && !p.is_founder) { p.tier = 'free'; frozen.add(p.id); } return { ok: true }; },
     restore_premium_settlements: (a) => { frozen.delete(a.target_user); return 1; },
@@ -156,9 +157,12 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
       payment.meanwhile = null;
       await meanwhile?.();
       return answer;
-    } },
+    }, cancel: (id: string) => { payment.closed.push(id); return Promise.resolve({ id }); } },
     invoices: { retrieve: (id: string) => Promise.resolve({ id, hosted_invoice_url: null, charge: null, ...(opts.bill ? { payment_intent: 'pi_1', billing_reason: opts.bill, subscription: SUB } : {}) }) },
-    customers: { retrieve: (id: string) => Promise.resolve({ id, email: opts.customerEmail ?? null }) },
+    customers: {
+      retrieve: (id: string) => Promise.resolve({ id, email: opts.customerEmail ?? null }),
+      del: (id: string) => { payment.closed.push(id); return Promise.resolve({ id }); },
+    },
     charges: { retrieve: () => Promise.resolve({ ...charge, invoice: opts.bill ? 'in_1' : null, payment_intent: 'pi_1' }) },
     checkout: { sessions: { list: (q: Row) => Promise.resolve({ data: opts.attempts || (opts.bill && q.subscription !== SUB) ? [] : [{ id: 'cs_1' }] }) } },
     paymentIntents: { retrieve: (id: string) => Promise.resolve({ id, latest_charge: { ...charge } }) },
@@ -583,5 +587,31 @@ scopedEnv.test('a notice in another version than the calls\' own is said once in
     await deliver(w, { ...p.billed, version }, said);
     assertEquals(said.filter((line) => line.includes('"stage":"api_version"')).length, times, String(version));
     assertEquals(w.standing().credits, 30);
+  }
+});
+
+// ── An account that is switched off while a notice comes ─────────────────────
+scopedEnv.test('an account switched off, whose plan and customer are ended there, names neither any more, and is without the plan', async () => {
+  const free = { amount_total: 0, amount_paid: 0 };
+  const notices = [p.runs, { ...p.billed, object: { ...p.billed.object, ...free, subscription_details: { metadata: { supabase_user_id: ME } } } }, { ...p.bought, object: { ...p.bought.object, ...free } }, p.over];
+  for (const notice of notices) {
+    for (const mark of ['banned_at', 'disabled_at']) {
+      const w = makeWorld([{ ...FREE, tier: 'premium', stripe_subscription_id: SUB, [mark]: '2026-07-24T00:00:00Z' }]);
+      for (let i = 0; i < 2; i++) await deliver(w, notice);
+      assertEquals([w.standing().tier, w.standing().subscription, w.standing().customer], ['free', null, null], `${notice.name} ${mark}`);
+      assertEquals(w.payment.closed.includes(CUSTOMER), true);
+    }
+  }
+  // A Founder keeps the chair, a premium that no subscription gave stays, and a deleted account is its own clean-up's.
+  const off = { banned_at: '2026-07-24T00:00:00Z' };
+  for (const [row, tier, subscription, customer] of [
+    [{ ...FOUNDER, ...off, stripe_subscription_id: SUB }, 'premium', null, null],
+    [{ ...EARLY_CARTOGRAPHER, ...off }, 'premium', null, null],
+    [{ ...CARTOGRAPHER, ...off, stripe_customer_id: 'cus_other' }, 'premium', 'sub_mine', 'cus_other'],
+    [{ ...FREE, tier: 'premium', stripe_subscription_id: SUB, deleted_at: '2026-07-24T00:00:00Z' }, 'premium', SUB, CUSTOMER],
+  ] as Array<[Row, string, string | null, string | null]>) {
+    const w = makeWorld([row]);
+    await deliver(w, p.runs);
+    assertEquals([w.standing().tier, w.standing().subscription, w.standing().customer], [tier, subscription, customer]);
   }
 });
