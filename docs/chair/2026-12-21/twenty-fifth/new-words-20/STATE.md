@@ -2,7 +2,7 @@
 
 Lane `lane/new-words-20-2026-12-21`, cut from fac3d07657. Both lists are whole: rows 1404 to 1449, 1628 to 1645 and point
 M; rows 1768 to 1829. Counts: 126 rows and point M built; not built: the server's own copies of rows 1822, 1823 and 1825
-(`supabase/`), whose sentences are turned where they are printed. Eleven held commits.
+(`supabase/`), whose sentences are turned where they are printed. Twelve held commits.
 
 ## BUILT
 
@@ -108,6 +108,7 @@ Half of row 1412 (the cut at sixty) was already so on this ground.
 | 1823, HELD sign-in | 8cfb124f34 |
 | 1825, HELD AI | 1875ed2d6b |
 | 1823, HELD sign-in, the second sentence | 0e0490c968 |
+| 1825, HELD AI, "to go on without it" in four sentences (the chair's word; no reading again) | 35cd696ff2 |
 | the words of 1445 and 1787 on two more lines | f340594d34 |
 | the mark of 1797 in the chat's list | 8570c54d7f |
 | a pin of row 1411 of the first list | f89ee9b6b6 |
