@@ -260,7 +260,7 @@ export default function EditingPage({ address }) {
           </span>
           {linkOpen && (
             <span className="ek-tools__link">
-              <input value={linkUrl} onChange={(e) => setLinkUrl(e.target.value)} aria-label="Link URL" placeholder="https://\u2026"
+              <input value={linkUrl} onChange={(e) => setLinkUrl(e.target.value)} aria-label="Link URL" placeholder={'https://\u2026'}
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); applyLink(); } if (e.key === 'Escape') setLinkOpen(false); }}
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- the link field opens to be typed in, as the Description editor's does
                 autoFocus />

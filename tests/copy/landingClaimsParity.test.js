@@ -126,7 +126,7 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     expect(listed('wanderer')).toMatch(/forge any size/);
     expect(listed('wanderer')).toMatch(/saved settlements/);
     expect(listed('wanderer')).toMatch(/share settlements to the gallery/);
-    expect(tierByName('Cartographer').body).toBe('Unlimited saved settlements and exports. Copy from the Gallery. The Realm:');
+    expect(tierByName('Cartographer').body).toBe('Unlimited saved settlements and exports. Import from the Gallery. The Realm:');
     expect(listed('cartographer')).toMatch(/unlimited saves/);
     expect(listed('cartographer')).toMatch(/unlimited pdf and json export/);
     expect(listed('cartographer')).toMatch(/import settlements from the gallery/);

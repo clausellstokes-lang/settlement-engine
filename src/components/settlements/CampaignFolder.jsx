@@ -36,6 +36,8 @@ import { regionalCountsForSave } from './helpers.js';
 import { track, EVENTS } from '../../lib/analytics.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+import { formatDate } from '../gallery/galleryUtils.js';
 
 // Screen-reader-only clip (the hidden caption + column heads) and a zero-box
 // <th> style so the folder table carries accessible column semantics without
@@ -126,6 +128,10 @@ export function CampaignFolder({
   // its one row ("Import notes") stands in its place (the chair's ruling of 00:08 UTC on 2026-12-19, row 4).
   const exportStaff = useStore(selectExportStaff);
   const menuOfOne = !launchControlsShown() && !exportsOpenFor({ staff: exportStaff });
+  // While the Realm's page is closed, what only it shows is not offered here (MEND 1 (F8)): the links between settlements and
+  // their changes (RegionalGraphSummary), and "Import notes", whose events show on no open page. Nothing of theirs is deleted.
+  const realmShut = doorClosed(DOOR.REALM);
+  const importShut = phone || realmShut;
   const [editing, setEditing] = useState(false);
   const [editDraft, setEditDraft] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -204,7 +210,7 @@ export function CampaignFolder({
 
   if (!active) {
     const retainedUntil = campaign.retentionExpiresAt
-      ? new Date(campaign.retentionExpiresAt).toLocaleDateString('en-US')
+      ? formatDate(campaign.retentionExpiresAt) // the site's day form (MEND 1 (F4))
       : null;
     return (
       <div style={{
@@ -266,7 +272,7 @@ export function CampaignFolder({
                 works on an empty campaign); the busy label mirrors an in-flight
                 export. The old red variant=danger on PDF is gone with it, so red
                 means destructive-only again on this header (Delete keeps it). */}
-            {menuOfOne && phone ? null : menuOfOne ? (
+            {menuOfOne && importShut ? null : menuOfOne ? (
               <Button
                 ref={importOpenerRef}
                 variant="secondary"
@@ -316,7 +322,7 @@ export function CampaignFolder({
                         disabled={settlements.length === 0 || pdfBusy}
                         onClick={(e) => { setExportOpen(false); handleExportPdf(e); }} />
                     </LaunchGatedExport>
-                    {!phone && <ExportItem
+                    {!importShut && <ExportItem
                       Icon={ScrollText}
                       label="Import notes"
                       disabled={false}
@@ -378,7 +384,7 @@ export function CampaignFolder({
         />
       )}
 
-      {!collapsed && (
+      {!collapsed && !realmShut && (
         <RegionalGraphSummary
           campaign={campaign}
           settlementCount={settlements.length}
@@ -403,7 +409,7 @@ export function CampaignFolder({
         <div style={{ padding:'6px 8px 8px' }}>
           {settlements.length === 0 ? (
             <div style={{ padding:'10px 8px', fontSize:chromeFontSize(FS.xs, mobile), color:MUTED, textAlign:'center', fontStyle:'italic' }}>
-              No settlements in this campaign. Add one from a settlement’s Actions.
+              {phone ? 'No settlements in this campaign.' : 'No settlements in this campaign. Add one from a settlement’s Actions.'}
             </div>
           ) : (
           // L3: the folder's register spans the sheet as the unassigned one does, so its hairlines meet the same edge.

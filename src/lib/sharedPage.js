@@ -8,6 +8,7 @@
  */
 import { supabase, isConfigured } from './supabase.js';
 import { fetchPublicDossier, fetchPartyLinkDossier } from './gallery.js';
+import { lettingCoversGo } from './galleryCovers.js';
 
 /**
  * The press: what the maker's page shows now becomes what readers are sent (less what is hidden).
@@ -17,9 +18,12 @@ import { fetchPublicDossier, fetchPartyLinkDossier } from './gallery.js';
 export async function updateSharedPage(settlementId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   if (!settlementId) throw new Error('Missing settlement id');
-  const { data, error } = await supabase.rpc('update_shared_page', { target_id: settlementId });
-  if (error) throw new Error(error.message || 'Could not update the shared page');
-  return data;
+  // the copy readers were served may hold a cover the new one does not: it leaves (MEND 1 (I))
+  return lettingCoversGo(settlementId, async () => {
+    const { data, error } = await supabase.rpc('update_shared_page', { target_id: settlementId });
+    if (error) throw new Error(error.message || 'Could not update the shared page');
+    return data;
+  });
 }
 
 /**

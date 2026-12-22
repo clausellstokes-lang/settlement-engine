@@ -1758,8 +1758,10 @@ async function sha256hexTest(s: string): Promise<string> {
  *  plus the grant/clawback RPCs. `grantResult` / `grantError` drive the grant
  *  outcome; `clawResult` drives the clawback outcome. */
 function makeDossierStub(cfg: {
-  grantResult?: Record<string, unknown>;
+  grantResult?: Record<string, unknown> | null;
   grantError?: { message: string } | null;
+  grantThrows?: boolean;                    // the road itself breaks
+  redemption?: Record<string, unknown>;     // a code bound to the session: applied once, as the database does (107)
   clawResult?: Record<string, unknown>;
 } = {}) {
   const claims = makeClaimTable('track');
@@ -1769,10 +1771,20 @@ function makeDossierStub(cfg: {
   // Delivery-stash (122) session binds: dossier_purchases.stripe_session_id set by
   // checkout_token. Records each bind so a test can assert the backfill.
   const binds: Array<{ vals: Record<string, unknown>; token: string }> = [];
+  const rights = new Set<string>();                                // one right for each payment (108)
+  const money = new Map<string, Record<string, unknown>>();        // money_events, one row for each event_key
   const client = {
     auth: { admin: { updateUserById: () => Promise.resolve({ error: null }) } },
     from: (table: string) => {
       if (table === 'processed_webhook_events') return claims.builder();
+      if (table === 'money_events') {
+        return {
+          upsert: (row: Record<string, unknown>) => {
+            if (!money.has(row.event_key as string)) money.set(row.event_key as string, row);
+            return Promise.resolve({ error: null });
+          },
+        };
+      }
       if (table === 'dossier_purchases') {
         return {
           update: (vals: Record<string, unknown>) => ({
@@ -1806,8 +1818,15 @@ function makeDossierStub(cfg: {
     rpc: (fn: string, args: Record<string, unknown>) => {
       rpc.push({ fn, args });
       if (fn === 'grant_dossier_entitlement') {
+        if (cfg.grantThrows) return Promise.reject(new Error('connection lost'));
         if (cfg.grantError) return Promise.resolve({ data: null, error: cfg.grantError });
-        return Promise.resolve({ data: cfg.grantResult ?? { ok: true, already_existed: false, entitlement_id: 'ent_1' }, error: null });
+        if (cfg.grantResult === undefined || cfg.grantResult?.ok) rights.add(args.p_session_id as string);
+        return Promise.resolve({ data: cfg.grantResult === undefined ? { ok: true, already_existed: false, entitlement_id: 'ent_1' } : cfg.grantResult, error: null });
+      }
+      if (fn === 'apply_redemption' && cfg.redemption) {
+        const once = cfg.redemption;
+        cfg.redemption = { ok: false, reason: 'no_reserved_redemption' };
+        return Promise.resolve({ data: once, error: null });
       }
       if (fn === 'clawback_dossier_entitlement') {
         // Poison the voucher (mirrors the RPC) so an idempotency assertion holds.
@@ -1819,7 +1838,7 @@ function makeDossierStub(cfg: {
       return Promise.resolve({ data: null, error: null });
     },
   };
-  return { rpc, purchases, upserts, binds, claims, adminClient: () => client };
+  return { rpc, purchases, upserts, binds, claims, rights, money, adminClient: () => client };
 }
 
 const dossierCheckoutEvent = (id: string, metadata: Record<string, string>, extra: Record<string, unknown> = {}) =>
@@ -1854,13 +1873,43 @@ scopedEnv.test('a REPLAYED signed-in dossier session does NOT double-grant (even
   assertEquals(stub.rpc.filter((c) => c.fn === 'grant_dossier_entitlement').length, 1);
 });
 
-scopedEnv.test('a grant FAILURE does not break fulfilment (single_dossier still acks 200)', async () => {
-  const stub = makeDossierStub({ grantError: { message: 'transient rpc failure' } });
-  const body = dossierCheckoutEvent('cs_dossier_grantfail', { supabase_user_id: 'u1', save_id: 'save_1' });
-  const res = await handleStripeWebhook(req(body, { 'stripe-signature': await sign(body, SECRET) }), stub);
-  assertEquals(res.status, 200);                       // fulfilment survives a durable-grant error
-  assertEquals(await res.text(), JSON.stringify({ received: true }));
-});
+// MEND 1 (P): a payment is never taken for a right that was not written. A failure of the road is thrown on, so the payment
+// service sends the same event again; a refusal by the rule is logged and answered.
+for (const [how, broken] of [
+  ['answers an error', { grantError: { message: 'transient rpc failure' } }], ['throws', { grantThrows: true }], ['answers nothing', { grantResult: null }],
+] as Array<[string, Record<string, unknown>]>) {
+  scopedEnv.test(`a right whose write ${how} is tried again: then one right, and one of everything else`, async () => {
+    // deno-lint-ignore no-explicit-any
+    const cfg: any = { ...broken, redemption: { ok: true, redemption_id: 'r1', kind: 'credits', user_id: 'u1', credit_amount: 5 } };
+    const stub = makeDossierStub(cfg);
+    const body = dossierCheckoutEvent('cs_dossier_again', { supabase_user_id: 'u1', save_id: 'save_1', checkout_token: 't'.repeat(40) }, { amount_total: 299 });
+    const send = async () => handleStripeWebhook(req(body, { 'stripe-signature': await sign(body, SECRET) }), stub);
+    await assertRejects(send);                                             // no 200: the payment service keeps it
+    assertEquals([stub.rights.size, stub.money.size, stub.binds.length], [0, 0, 0]);
+    Object.assign(cfg, { grantError: null, grantThrows: false, grantResult: undefined });
+    assertEquals((await send()).status, 200);
+    assertEquals(await (await send()).text(), '[duplicate]');              // and once written, never again
+    assertEquals([...stub.rights], ['cs_dossier_again']);
+    assertEquals([...stub.money.keys()], ['sess:cs_dossier_again']);
+    assertEquals(stub.binds.length, 1);
+    assertEquals(stub.rpc.filter((c) => c.fn === 'system_grant_credits').length, 1);
+  });
+}
+
+for (const reason of ['save_not_found', 'already_entitled', 'refunded']) {
+  scopedEnv.test(`a right refused by the rule (${reason}) is logged and answered, not tried again`, async () => {
+    const stub = makeDossierStub({ grantResult: { ok: false, reason } });
+    const body = dossierCheckoutEvent('cs_dossier_refused', { supabase_user_id: 'u1', save_id: 'save_1' });
+    const send = async () => handleStripeWebhook(req(body, { 'stripe-signature': await sign(body, SECRET) }), stub);
+    const logged: string[] = [];
+    const real = console.error;
+    console.error = (...a: unknown[]) => { logged.push(a.map(String).join(' ')); };
+    try { assertEquals((await send()).status, 200); } finally { console.error = real; }
+    assertEquals(logged.filter((l) => l.includes(reason) && l.includes('cs_dossier_refused')).length, 1);
+    assertEquals(await (await send()).text(), '[duplicate]');
+    assertEquals(stub.rpc.filter((c) => c.fn === 'grant_dossier_entitlement').length, 1);
+  });
+}
 
 scopedEnv.test('an ANONYMOUS single_dossier records the purchase (email lowercased, token hashed, amount)', async () => {
   const stub = makeDossierStub();

@@ -149,9 +149,12 @@ export default function AboutManifesto() {
         <p>
           Homebrew rarely dies for want of ideas. It dies of bookkeeping. Thirty settlements need an
           economy, people with reasons and a history for each, all remembered when the party doubles
-          back a year later. Every settlement you forge is yours. Name it. Forge again if it does not
-          fit. Keep your own notes beside it. With Cartographer, rename anyone in it, add your own
-          institutions and gods, and link your settlements as neighbours.
+          back a year later.
+        </p>
+        <p>
+          Every settlement you forge is yours. Name it, and rename anyone in it.
+          Forge again if it does not fit. Keep your own notes beside it. With Cartographer, add your
+          own institutions and gods, and link your settlements as neighbours.
           {/* The custom content page is closed (lib/underDevelopment.js): the mark at the sentence's end. */}
           <UnderDevelopmentMark doors={DOOR.CUSTOM_CONTENT} />
         </p>
@@ -184,12 +187,6 @@ export default function AboutManifesto() {
           can be undone.
         </p>
         )}
-        <p>
-          As time passes, economies, institutions and who holds power change. No named character
-          dies of it: that story is yours to tell.
-          {/* The Realm is closed (lib/underDevelopment.js): the mark at the paragraph's end. */}
-          <UnderDevelopmentMark doors={DOOR.REALM} />
-        </p>
         <Mechanism title="What you set">
           Your priorities, trade route, terrain, stresses, the institutions you force or exclude and
           your neighbours are all conditions. Change one and you get a different settlement.
@@ -240,6 +237,12 @@ export default function AboutManifesto() {
           {/* The Realm is closed (lib/underDevelopment.js): the mark at the paragraph's end. */}
           <UnderDevelopmentMark doors={DOOR.REALM} />
         </Mechanism>
+        <p>
+          As time passes, economies, institutions and who holds power change. No named character
+          dies of it: that story is yours to tell.
+          {/* The Realm is closed (lib/underDevelopment.js): the mark at the paragraph's end. */}
+          <UnderDevelopmentMark doors={DOOR.REALM} />
+        </p>
         <Mechanism title="Every change has its reason">
           Each time a campaign moves forward, it records what changed in those measures, and
           the dossier shows the reason beside each change.
@@ -252,10 +255,10 @@ export default function AboutManifesto() {
       <Band id={anchorFor('ai')} title="Where the AI fits">
         {/* The strict pass, unit H, rows 41 to 43, ruled by the chair. */}
         <p>
-          AI writes the narration from the settlement&rsquo;s dossier. You can remove it at any time.
+          AI writes the narration from the settlement&rsquo;s dossier. You can remove it.
         </p>
         <p>
-          The Surveyor answers from the settlement&rsquo;s own facts.
+          The Surveyor is the AI you ask about a settlement. It answers from the settlement&rsquo;s own facts.
         </p>
       </Band>
 
@@ -264,8 +267,7 @@ export default function AboutManifesto() {
         <p>
           SettlementForge is built to be checked. The{' '}
           <A href="/compendium">Compendium</A> lists what a settlement is forged from. If a fact
-          in a settlement has no cause you can follow, send what you were looking at through Support, or <A href={supportMailto('A fact with no cause')}>email support</A>. The terms
-          of a purchase are on the <A href="/pricing">pricing page</A>.
+          in a settlement has no cause you can follow, send what you were looking at through Support, or <A href={supportMailto('A fact with no cause')}>email support</A>.
         </p>
         <ForgeExactDemo />
         {/* The promised credits roll — dormant until a founder opts in (170). */}
