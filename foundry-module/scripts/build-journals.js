@@ -170,8 +170,19 @@ function settlementJournal(entry, realmName) {
 
   const ps = dossier.powerStructure || {};
   const factions = Array.isArray(ps.factions) ? ps.factions : (Array.isArray(dossier.factions) ? dossier.factions : []);
-  if (factions.length) {
-    const lines = ['## Factions', ''];
+  // The head of the Power page, where the export carries it: the government, the power in the seat, the ruler, and why.
+  const head = entry && typeof entry.government === 'object' && entry.government ? entry.government : null;
+  if (factions.length || head) {
+    const lines = [];
+    if (head) {
+      for (const [label, value] of [['Government', head.government], ['The seat', head.seat], ['Ruler', head.ruler]]) {
+        if (value) lines.push(`**${label}:** ${esc(value)}`);
+      }
+      const words = [head.desc, head.why].filter(Boolean).join(' ');
+      if (words) lines.push('', esc(words));
+      lines.push('');
+    }
+    lines.push('## Factions', '');
     for (const f of factions) {
       const fname = f && (f.faction || f.name);
       lines.push(`- **${esc(fname)}**${f && f.desc ? ` — ${esc(f.desc)}` : ''}`);

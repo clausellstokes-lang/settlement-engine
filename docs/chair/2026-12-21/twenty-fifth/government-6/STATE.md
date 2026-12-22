@@ -23,6 +23,8 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
     record denies.
   - The kinds read are those of factionArchetypes.js: noble, merchant, religious, military, arcane, craft, criminal,
     government, occupation. The crisis keys: under_siege, wartime, plague_onset, succession_void.
+  - One key more by the chair's rule of the seat: `old_order_over`. What the page's figures deny is not said: with a
+    stronger power on the page `strongest`, `none_stronger` and `old_order` say nothing, and the way's sentence stands alone.
 - D. ONE 13, the blocs and movements: `src/data/blocNames.js` (212 rows, 71 new names, the power each leans on),
   `src/domain/seat/blocRows.js`. A place born under a law above 2 writes the new name and `of` (an archetype; the folk's
   is `government`), and `movement: true`, on each bloc's row: the crisis powers, the neighbour's, the second claimant of a
@@ -32,6 +34,11 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
   - A reader of an old name's words reads the new name through `bornNameOf` (`basePowerNames.js`, one line changed there).
   - Seen with the law's number let in on a copy of my own: 150 places with every crisis forged under law 3, no throw, no old
     name left anywhere in the record, no membership that names no row.
+- E. The print, the Foundry module, the exports. `src/domain/display/governmentHead.js :: governmentHeadOf(settlement,
+  { audience })` gives `{ government, seat, ruler, desc, why }`, null for a record without `powerStructure.seat`: such a
+  record prints as it did. FOR GOVERNMENT 4: the same reading for the head of the page.
+  `blocRows.js :: blocsUnderTheirPowers(rows, seatKind, { occupied })`: the list of powers with each bloc under its power.
+  The export's entry carries `government` (the head, read off the record it serves); the standalone module prints it.
 - Bytes: 150 places of laws 1 and 2 and their rerolled histories hash the same as on cb1d721e76.
 
 ## RED WITHOUT MY CHANGE (seen on cb1d721e76, left)
@@ -64,6 +71,12 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
   The reasons: every line of `REASON_LINES` in `src/data/governmentWhyLines.js`.
   A crisis: "A war council governs until the siege is lifted." "... until the war is over." "A quarantine council governs
   until the sickness passes." "A regent governs until an heir is agreed."
+- "The Merchants rule because the town is used to it, though the Military is stronger." (`old_order_over`; "though ..." only
+  where the page shows a stronger power).
+- The print. Old: "GOVERNING" with the marked row's name and category; the tag "Governing"; "Governing power". New, for a
+  record with a seat: "GOVERNMENT", "THE SEAT", "RULER", a line each; under them the government's own sentence and the line
+  why; the tag "The seat"; the headline "The Merchants (Merchant Council) govern ..."; the cover "GOVERNED BY Merchant Council
+  . Merchants". The module: "Government:", "The seat:", "Ruler:", and "(the seat)" for "(governing)".
 - Not as the map's draft: the powers stand in capitals, as every sentence of the site has them ("The Mages rule"); `bad_name`
   names no earlier holder, because the record keeps none; a wild magic "taught them not to trust one voice alone".
 
@@ -78,4 +91,4 @@ ONE 9 the print, the Foundry module and the exports, ONE 15.
 
 ## RESUME PLAN
 1. Take the lane at its tip; `npm ci`.
-2. Next: C, TWO 10 (needs GOVERNMENT 2's grid); E; F.
+2. E is built. Next: C, TWO 10 (needs GOVERNMENT 2's grid); F.
