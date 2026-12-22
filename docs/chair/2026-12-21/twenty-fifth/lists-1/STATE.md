@@ -14,6 +14,10 @@ Lane `lane/lists-1-2026-12-22`, cut from cb1d721e76 with 95644cd9a0 merged in (8
 - K `pictures/`: the three pages, a town (Seeschlag, 898) and a city (Schlosssteig, 3,220), 1280 and 820, old (95644cd9a0) above new, one
   saved record for both. In the town every export is red, so both goods chosen there are red. Heights at 1280: institutions 30,748 px to about
   2,900; goods 54,395 to about 5,500; crises 4,501 to one screen or two.
+- THE OWNER'S LATER WORD ("The institution / goods or trade descriptions goes above the what changes"): the commit after 2616dde3b5. The
+  explanation begins the column, a hairline, then "What changes"; alone until a name is come to. A column scrolled by hand goes back to its
+  top for another name; a press moves nothing. Case: `tests/ui/townPagesColumnOrder.test.jsx` (new; no earlier case pinned the order).
+  Pictures `owner-*`: the city, 1280 by 1000 at a scale of 2. The `adding-*` pictures show the EARLIER order of the column.
 - Row 219 of LISTS.md does not name these pages. Row 20 (the Rumours page) is outside the order's 1 to 19: not built.
 - HELD for a second reader: db3b65f5f3, `tests/security/townPagesOneDoor.test.jsx` lines 85 and 87 alone.
 

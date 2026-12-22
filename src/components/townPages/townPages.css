@@ -57,10 +57,10 @@
   color: var(--_ink-secondary); margin: 0 0 0.25rem; }
 .tp-changes__list { list-style: none; margin: 0; padding: 0; font-size: var(--lk-t4); color: var(--_ink-body); }
 .tp-changes__list li + li { margin-top: 0.15rem; }
-/* THE COLUMN OF AN ADDING PAGE (LISTS 1): what follows from the choice, each kind one run of names; under a hairline the one
-   explanation, of the name the mouse or the focus came to last */
+/* THE COLUMN OF AN ADDING PAGE (LISTS 1): the one explanation, of the name the mouse or the focus came to last; under a
+   hairline what follows from the choice, each kind one run of names */
 .tp-changes__run { font-family: var(--_serif); font-size: var(--lk-t4); line-height: 1.5; margin: 0; color: var(--_ink-body); }
-.tp-body--names .tp-follows { padding-bottom: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--_hairline); }
+.tp-body--names .tp-told:not(:empty) { padding-bottom: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--_hairline); }
 .tp-body--names :is(.tp-follows, .tp-changes) > * + * { margin-top: 0.75rem; }
 .tp-body--names .tp-follows > .tp-changes__head + * { margin-top: 0.5rem; }
 .tp-body--names .tp-changes .tp-changes__label { margin: 0 0 0.25rem; }

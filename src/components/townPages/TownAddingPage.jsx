@@ -48,8 +48,8 @@ import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
  * forged here stands in red, in its place in the alphabet, and can be chosen as any other. Codes are never printed.
  *
  * NAMES TO PRESS, AND ONE COLUMN THAT EXPLAINS (LISTS 1; the owner's words of 02:47 to 03:38 UTC on 2026-12-22): the names stand in
- * columns, each a press (AddingNames.jsx). The column at the side tells at its top what the choices change beyond themselves (the
- * door's delta), with a refused press's reason, and under it the explanation of the one name the mouse or the focus came to last.
+ * columns, each a press (AddingNames.jsx). The column at the side begins with the explanation of the one name the mouse or the
+ * focus came to last; under it "What changes": what the choices change beyond themselves (the door's delta), a refused press's reason.
  */
 
 const SIZES = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
@@ -357,6 +357,7 @@ function AddingPage({ kind, saveId, onClose }) {
             </div>
           </div>
           <aside className="tp-pick">
+            <Told teller={teller} explain={explain} />
             <div className="tp-follows" aria-live="polite">
               <p className="tp-changes__head">{W.changes}</p>
               {Object.keys(refused).map((key) => <p key={key} className="tp-line" role="status" data-town-refusal={key}>{refused[key].name}: {refusalOf(key)}</p>)}
@@ -374,7 +375,6 @@ function AddingPage({ kind, saveId, onClose }) {
                 </div>
               )}
             </div>
-            <Told teller={teller} explain={explain} />
           </aside>
         </div>
       )}

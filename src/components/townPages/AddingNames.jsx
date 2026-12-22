@@ -1,4 +1,4 @@
-import { memo, useState, useSyncExternalStore } from 'react';
+import { memo, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Button from '../primitives/Button.jsx';
 import { crInkChip } from '../generate/crChip.js';
 import { TOWN_PAGE_WORDS as W, notForgedSpoken } from '../../copy/townPages.js';
@@ -57,14 +57,20 @@ export function Names({ entries, chosen, onPress, tell }) {
 }
 
 /**
- * THE EXPLANATION OF ONE NAME: its name, its description, for a red name what it needs that the place does not have, its facts.
+ * THE EXPLANATION OF ONE NAME, at the column's top (the owner's word of 2026-12-22: it "goes above the what changes"): its name, its description, for a red name what it needs that the place does not have, its facts. Before a name is come to it draws nothing.
+ * A column taller than the window that was scrolled by hand goes back to its top, at once, when another name is come to.
  * @param {{ teller: ReturnType<typeof useTeller>, explain: (key: string) => null | { name: string, desc?: string | null, needs: string[], notes: string[], facts: Array<[string, string]> } }} props
  */
 export function Told({ teller, explain }) {
   const key = useSyncExternalStore(teller.hear, teller.told);
+  const part = useRef(/** @type {HTMLDivElement | null} */ (null));
+  useLayoutEffect(() => {
+    const column = part.current?.closest('.tp-pick');
+    if (key && column && column.scrollTop) column.scrollTop = 0;
+  }, [key]);
   const told = key ? explain(key) : null;
   return (
-    <div className="tp-told" aria-live="polite" data-town-told={told ? key : undefined}>
+    <div ref={part} className="tp-told" aria-live="polite" data-town-told={told ? key : undefined}>
       {told && (
         <>
           <h3 className="tp-pick__head">{told.name}</h3>
