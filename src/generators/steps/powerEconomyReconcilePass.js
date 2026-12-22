@@ -108,7 +108,12 @@ function governTheBirth(ctx, pins) {
       const first = ctx.simulationTrace.findIndex((/** @type {any} */ t) => t.step === 'economyReconcilePass');
       const again = ctx.simulationTrace.filter((/** @type {any} */ t) => t.step === 'economyReconcilePass').slice(patch.traced);
       const others = ctx.simulationTrace.filter((/** @type {any} */ t) => t.step !== 'economyReconcilePass');
-      if (first >= 0) ctx.simulationTrace.splice(0, ctx.simulationTrace.length, ...others.slice(0, first), ...again, ...others.slice(first));
+      if (first >= 0) {
+        // the receipts keep one unbroken count in the order they stand, as a trace nothing was taken from does
+        const kept = [...others.slice(0, first), ...again, ...others.slice(first)].map((entry, ts) => ({ ...entry, ts }));
+        ctx.simulationTrace.splice(0, ctx.simulationTrace.length, ...kept);
+        if (typeof ctx._traceClock === 'number') ctx._traceClock = kept.length;
+      }
     }
     delete patch.traced;
     reconcilePowerStructure(ctx.powerStructure, patch.economicState, powerIntent, { pins });
