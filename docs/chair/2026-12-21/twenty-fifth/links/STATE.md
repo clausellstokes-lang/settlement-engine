@@ -75,6 +75,9 @@ LINKS 2 CARRIES THIS LANE ON, from 9ed3c056a2 (LINKS 1's tip; its record stands 
   sides; OLD 2d1dd06fc4 above NEW, 390 and 1280: relationships, power, history, npcs; and institutions and services, which this seat
   changed. The site's bar and footer are hidden in the pictures alone.
 
+- FOR THE OWNER, `links/pictures/owner/`: the names as links, Dhanmura (a town, the walk's seed `links-town`) and BealachSeisreach (a
+  city, `links-city`), the maker's page, 1280 at device scale 2: overview, power, institutions of each, from the page's top.
+
 ## LINKS 2: H, THE CROWDED LINES (nothing changed for them)
 
 - Counted: a paragraph that is a sentence of six words or more, on six settlements and both faces, 2655 of them. More than one word in
