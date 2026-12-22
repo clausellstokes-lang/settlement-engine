@@ -10,11 +10,12 @@ Every commit below is HELD for READER 1.
   `countedAddress` and `readBodyWithin` moved letter for letter from `engine-generate/index.ts` to
   `_shared/rateLimit.ts`; `engine-generate` imports them.
 - B, `auth-recovery`: 60f2d0152a. Its counts. `tests/security/authRecoveryCounts.pglite.test.js` is new.
-- C, `engine-generate`: ef17f57221, 4bb20f65b9 and the commit after fd843ed35f. A posted town is measured before it
+- C, `engine-generate`: ef17f57221, 4bb20f65b9 and b3d9387f49. A posted town is measured before it
   is read: critical, primaryImports, primaryExports and stressTypes 60 entries, activeChains 75, tradeDependencies 80,
   another list of words 600, a list of rows 700; a word of a named list, a faction, a resource, a pair or a party 200
   letters; a pins bag without the run's own keys; the whole body 2 MiB. `tests/security/enginePostedLists.test.js` is new.
-  The longest found in towns forged with everything on: 12, 23, 23, 1, 44, 47, 248 and 463.
+  The longest found in towns forged with everything on, in the order
+  above: 12, 18, 23, 1, 44, 47, 248 and 463.
 - C, the engine: fd843ed35f. The need list of a deal is worked out once for each record.
   `tests/generators/needListOnce.test.js` is new.
 - D, `send-email`: 902e782770, and its pin 94630ff47d. The open list is empty. 4ffb0f92b3: the provider's
@@ -24,9 +25,23 @@ Every commit below is HELD for READER 1.
 - A again: 2c16d24831. Each text is stored whole.
 - F's second half, `health`: 39eab647af. The deep probe reads one row.
 
-## NOT BUILT YET
+## HELD FOR READER 1
 
-- F, `unsubscribe`: the page's words and the two shared files it needs are with the second chair.
+- 8dacc0d7a3, ef17f57221, 902e782770, 94630ff47d, 8d5af6cd95, 39eab647af, 4bb20f65b9, 4ffb0f92b3, 2c16d24831,
+  1e3e8acae7, fd843ed35f, b3d9387f49. Read and standing: 60f2d0152a.
+
+## NOT BUILT
+
+- G: on the list after the opening; its particulars are with the second chair.
+- F, the page for leaving the letters: on the list before the first letter goes out. The function's GET answers 303 to
+  the site's `/unsubscribe`, the page sends the POST the function takes when its button is pressed. The five places a new
+  page needs: `src/lib/routes.js`, `src/AppViews.jsx`, `src/lib/seo.js`, `public/robots.txt`, `src/config/pageBackgrounds.js`.
+- F's words, approved by the second chair:
+  - "Unsubscribe from product updates" / "You will get no more emails about new features. Notices about your account are
+    still sent." / the button "Unsubscribe"
+  - "You are unsubscribed" / "You will get no more emails of this kind. Messages already in your account stay there."
+  - "This link does not work" / "Choose which emails you get in Account, under Preferences."
+  - "You are still subscribed" / "Your preference was not changed. Change it in Account, under Preferences."
 
 ## RED, NOT SORTED
 
@@ -64,7 +79,6 @@ Every commit below is HELD for READER 1.
 - D: the open path's code stands with nothing on its list; `notifyCapWarning` in `src/lib/emailLifecycle.js` has no
   caller; `docs/abuse-model.md`, `docs/email-lifecycle.md` and a comment of `supabase/config.toml` still name the
   letter on the open path.
-- E: the body is held to its cap as before; `readBodyWithin` stands ready for it.
 
 ## AT THE JOIN
 
@@ -78,4 +92,4 @@ Every commit below is HELD for READER 1.
 1. `npm ci`; `npm i deno@2` in a scratch folder; edge cases run with `deno test --allow-env --allow-net --no-check
    --frozen <path>` from the repository's root.
 2. The private part of each point comes from the second chair by message; ask for it.
-3. Next: the first point under NOT BUILT YET.
+3. The list of this lane is closed. What stands under NOT BUILT waits for the second chair's word.
