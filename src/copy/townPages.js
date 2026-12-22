@@ -243,7 +243,7 @@ export function refusalLine(code, town, detail) {
     case 'unknown_person': return `This person is no longer in ${town}.`;
     case 'not_an_option': return 'This no longer fits. Choose another.';
     // A POWER'S NAME (TOWN SECOND 7): the codes of rename-powers beyond a person's
-    case 'name_held_power': return `Another power in ${town} already has this name.`;
+    case 'name_held_power': return `A power in ${town} already has this name. Choose another.`;
     case 'name_held_person': return `Someone in ${town} already has this name. Choose another.`;
     case 'name_held_institution':
     case 'name_held_quarter':

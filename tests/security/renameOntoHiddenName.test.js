@@ -41,7 +41,7 @@ describe('no power is renamed onto the name of a power the town keeps hidden', (
 
   it('R2 the refusal is one the page prints', () => {
     const answer = rename('Quiet Hand', 'Merchant Council', 'The Quiet Hand');
-    expect(refusalLine(answer.code, 'Orderby')).toBe('Another power in Orderby already has this name.');
+    expect(refusalLine(answer.code, 'Orderby')).toBe('A power in Orderby already has this name. Choose another.');
   });
 
   it('R3 a name that only shares a word is not refused by this rule; a hidden power may itself be renamed', () => {
