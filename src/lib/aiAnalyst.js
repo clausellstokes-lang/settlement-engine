@@ -14,6 +14,7 @@
 import { supabase, isConfigured } from './supabase.js';
 import { selectSlices } from '../domain/ai/index.js';
 import { track, EVENTS } from './analytics.js';
+import { surveyorRefusalSentence } from './surveyorRefusal.js';
 
 /** Coarse band for a 0..1 quality metric (never the raw float in telemetry). Shared
  *  by citation coverage and §3b register purity — both are §5 eval metrics computed
@@ -64,7 +65,7 @@ export async function askAnalyst({ question, worldState = null, settlements = []
     let status = error.context?.status ?? 0;
     try {
       const ctx = await error.context?.json?.();
-      if (ctx?.error) message = ctx.error;
+      message = surveyorRefusalSentence(ctx) || message;
     } catch { /* keep the generic message */ }
     const refusalKind = classifyRefusal(status);
     track(EVENTS.AI_ANALYST_ANSWER, {

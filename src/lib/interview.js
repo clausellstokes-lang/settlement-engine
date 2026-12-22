@@ -17,6 +17,7 @@
 import { supabase, isConfigured } from './supabase.js';
 import { selectSlices } from '../domain/ai/index.js';
 import { track, EVENTS } from './analytics.js';
+import { surveyorRefusalSentence } from './surveyorRefusal.js';
 
 /** Coarse band for a 0..1 quality metric (never the raw float in telemetry). */
 function qualityBand(value) {
@@ -117,7 +118,7 @@ export async function askInterview({ question, worldState = null, settlements = 
     let doors = null;
     try {
       const ctx = await error.context?.json?.();
-      if (ctx?.error) message = ctx.error;
+      message = surveyorRefusalSentence(ctx) || message;
       if (ctx?.refused === true) refused = true;
       if (typeof ctx?.refusalClass === 'string') refusalClass = ctx.refusalClass;
       if (Array.isArray(ctx?.doors)) doors = ctx.doors;

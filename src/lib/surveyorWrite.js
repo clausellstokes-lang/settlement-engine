@@ -24,6 +24,7 @@
 import { supabase, isConfigured } from './supabase.js';
 import { selectSlices } from '../domain/ai/index.js';
 import { deriveAnchor, anchorSettlement } from '../domain/ai/contextAnchor.js';
+import { surveyorRefusalSentence } from './surveyorRefusal.js';
 
 /** A unique, minifier-stable string literal proving this graph stays off first paint
  *  (the interiorLazy/townMapLazy fingerprint idiom). Asserted ABSENT from the entry
@@ -87,7 +88,7 @@ async function postWrite(slug, body) {
     /** @type {string[]|null} */ let doors = null;
     try {
       const ctx = await error.context?.json?.();
-      if (ctx?.error) message = ctx.error;
+      message = surveyorRefusalSentence(ctx) || message;
       if (typeof ctx?.refusalClass === 'string') refusalClass = ctx.refusalClass;
       if (Array.isArray(ctx?.doors)) doors = ctx.doors;
     } catch { /* keep the generic message */ }
