@@ -16,7 +16,8 @@
  * THE SHAPE: `{ edits: { [rumour id]: Choice }, added: Added[] }`. A Choice holds any of: `words` (the maker's own words for the
  * telling), `truth` (the maker's truth, for words the maker wrote), `line` (a line of the rumour's own pool, by its place),
  * `people` (`{ person?, other?, target? }`: the people the line's slots name, by id), `place` (the name of a house the town
- * holds where it is heard; '' for nowhere). An Added holds its own id (`rumour.own.<n>`) and either the maker's `words` (with
+ * holds where it is heard; '' for nowhere). `removed` (REMOVING 1) lists the made rumours the maker deleted, by id; a record without
+ * it holds none, and it is written only where it holds one. An Added holds its own id (`rumour.own.<n>`) and either the maker's `words` (with
  * `truth`) or a `pool` of ADDABLE_POOLS, a `line` and its `people`; and `place`.
  *
  * Pure: no randomness, no clock, no write.
@@ -54,7 +55,7 @@ const str = (v) => (typeof v === 'string' ? v.trim() : '');
 /**
  * @typedef {{ words?: string, truth?: string, line?: number, people?: Record<string, string>, place?: string }} RumourChoice
  * @typedef {RumourChoice & { id: string, pool?: string }} AddedRumour
- * @typedef {{ edits: Record<string, RumourChoice>, added: AddedRumour[] }} RumourEdits
+ * @typedef {{ edits: Record<string, RumourChoice>, added: AddedRumour[], removed?: string[] }} RumourEdits
  */
 
 /** @param {unknown} raw @returns {RumourChoice | null} a choice read fail closed: a field of the wrong shape is left out */
@@ -100,6 +101,8 @@ export function rumourEditsOf(settlement) {
       else if (!pool && c.words) out.added.push({ ...c, id });
     }
   }
+  const removed = Array.isArray(stored.removed) ? [...new Set(stored.removed.map(str).filter(Boolean))] : [];
+  if (removed.length) out.removed = removed;
   return out;
 }
 

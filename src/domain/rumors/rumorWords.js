@@ -288,13 +288,13 @@ function truthWordsOf(s, matter, ids) {
  * @param {Record<string, unknown>} s @param {RumorWords[]} made @returns {RumorWords[]}
  */
 function layRumourEdits(s, made) {
-  const { edits, added } = rumourEditsOf(s);
-  if (!Object.keys(edits).length && !added.length) return made;
+  const { edits, added, removed } = rumourEditsOf(s);
+  if (!Object.keys(edits).length && !added.length && !removed) return made;
   const facts = rumorFactsOf(s);
   const byId = new Map(townRumorsOf(s).map((r) => [r.id, r]));
   const here = (/** @type {Record<string, string> | undefined} */ people) => Object.values(people || {}).every((id) => facts.people.has(id));
   const names = (/** @type {Record<string, string> | undefined} */ people) => Object.fromEntries(Object.entries(people || {}).map(([k, id]) => [k, spokenNameOf(facts.people.get(id))]));
-  const out = made.map((w) => {
+  const out = made.filter((w) => !removed?.includes(w.id)).map((w) => { // REMOVING 1: a deleted one is told nowhere
     const e = edits[w.id];
     const r = byId.get(w.id);
     if (!e || !r || !here(e.people)) return w;
