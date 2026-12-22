@@ -637,7 +637,7 @@ export function downloadAccountExport(state = {}) {
 export const DELETION_GRACE_DAYS = 7;
 
 /**
- * WHY NOTHING WAS EXPORTED, IN ONE OF FOUR LINES (NEW WORDS 13, row 937): eleven sentences told one thing that did not happen. The
+ * WHY NOTHING WAS EXPORTED, IN ONE OF SIX LINES (NEW WORDS 13, row 937): eleven sentences told one thing that did not happen. The
  * program's own words stay on the error, for the log.
  * @param {any} error
  * @returns {string}
@@ -646,6 +646,8 @@ export function exportFailureLine(error) {
   const code = String(error?.code || '');
   if (code === 'account_changed') return 'The signed-in account changed, so nothing was exported. Try again.';
   if (code === 'custom_content' || /^account_export_content_/.test(code)) return 'Your custom content did not load, so nothing was exported. Try again.';
+  if (code === 'account_export_messages') return 'Your messages did not load, so nothing was exported. Try again.';
+  if (code === 'account_export_consents') return 'Your consent records did not load, so nothing was exported. Try again.';
   if (error instanceof AccountExportPreflightError || code === 'account_export_too_large') return 'Your account could not be made into one file, so nothing was exported. Write to Support.';
   return 'Your saved settlements did not load, so nothing was exported. Try again.';
 }

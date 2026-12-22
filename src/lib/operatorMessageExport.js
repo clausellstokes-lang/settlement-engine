@@ -106,8 +106,13 @@ export function normalizeOperatorServiceExport(value) {
 export async function getMyOperatorServiceExport() {
   if (!isConfigured || !supabase) return emptyOperatorServiceExport();
   const { data, error } = await supabase.rpc('get_my_operator_service_export');
-  if (error) {
-    throw new Error('Your message and consent records could not be loaded for export. Please try again.');
+  // One call reads both records; each is said to have not loaded by its own name (lib/accountData.js :: exportFailureLine).
+  const raw = Array.isArray(data) && data.length === 1 ? data[0] : data;
+  if (error || !Array.isArray(raw?.operator_messages ?? raw?.operatorMessages)) {
+    throw Object.assign(new Error('The messages could not be loaded for the export.', { cause: error }), { code: 'account_export_messages' });
+  }
+  if (!Array.isArray(raw?.consent_changes ?? raw?.consentChanges)) {
+    throw Object.assign(new Error('The consent records could not be loaded for the export.'), { code: 'account_export_consents' });
   }
   return normalizeOperatorServiceExport(data);
 }
