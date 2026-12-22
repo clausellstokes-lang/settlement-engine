@@ -1,0 +1,105 @@
+/**
+ * power/seatDecision.js: THE GOVERNMENT OF A BIRTH, DECIDED ONCE (GOVERNMENT TWO 7; seat law 3). Called by the last power pass
+ * (`steps/powerEconomyReconcilePass.js`) when the contest over the last economy is reckoned: the way of ruling is rolled for
+ * the power that holds the standing seat, the crisis's government and the occupiers' stand in front of it, and the whole is
+ * laid on the structure (`domain/seat/governmentRecord.js :: layGovernment`). Every later replay reads what is laid.
+ *
+ * @enforced-by tests/generators/seatDecidedAfterTheLastEconomy.test.js
+ */
+import { getInstFlags, getPriorities } from '../helpers.js';
+import { rowNameOf } from './seatedRoster.js';
+import { KIND_OF_POWER, boxFor, folkBoxFor, governmentOfBox, governmentOfCrisis } from '../../data/governmentGrid.js';
+import { leaningsThatHold, wayOfABirth } from '../../domain/seat/wayOfRuling.js';
+import { layGovernment } from '../../domain/seat/governmentRecord.js';
+import { defenseFactsOf } from '../../domain/defense/defenseFacts.js';
+import { nativeSemanticName } from '../../domain/content/customContentSemanticAuthority.js';
+
+/** @typedef {import('./seatedRoster.js').SeatedRoster} SeatedRoster */
+/** @typedef {import('../../domain/seat/governmentRecord.js').SeatDecision} SeatDecision */
+
+/** What the grid's names ask of a place. @param {Array<any>} institutions @param {any} config @returns {import('../../data/governmentGrid.js').GridFacts} */
+export function gridFactsOf(institutions, config) {
+  const { inst } = getInstFlags(config, institutions);
+  const garrison = inst.hasGarrison === true;
+  return {
+    garrison,
+    watchAlone: inst.hasWatch === true && inst.hasMilitia !== true,
+    cityState: institutions.some((i) => nativeSemanticName(i) === 'City-state government'),
+    soldiers: garrison || defenseFactsOf({ institutions }).hasMercenary === true,
+  };
+}
+
+/** What stands in a place and leans on the way. @param {{ institutions: Array<any>, config: any, economicState: any, crisis: string[] }} at
+ *  @returns {import('../../domain/seat/wayOfRuling.js').WhatStands} */
+export function whatStandsOf({ institutions, config, economicState, crisis }) {
+  const { inst } = getInstFlags(config, institutions);
+  const names = new Set(institutions.map((i) => nativeSemanticName(i)));
+  const magic = getPriorities(config).magic > 0;
+  const academy = names.has('Academy of magic') || names.has("Mages' district");
+  return {
+    walls: inst.hasWalls, garrison: inst.hasGarrison, port: inst.hasPort, citadel: names.has('Citadel'),
+    monsters: config?.monsterThreat === 'plagued' || crisis.includes('monster_pressure'),
+    crossroads: config?.tradeRouteAccess === 'crossroads',
+    wealth: ['Prosperous', 'Wealthy'].includes(economicState?.prosperity),
+    academy: magic && academy,
+    loneTower: magic && !academy && !names.has("Mages' guild") && (names.has("Wizard's tower") || names.has('Hedge wizard')),
+  };
+}
+
+/**
+ * The decision, from what the contest told. One roll (`wayOfABirth`), for the standing seat, whatever stands in front of it.
+ * @param {{ told: SeatedRoster, tier: string, seed: string|number, config: any, institutions: Array<any>, economicState: any, crisis: string[], past?: ReadonlyArray<import('../../domain/seat/wayOfRuling.js').PastEvent> }} at
+ * @returns {SeatDecision}
+ */
+export function decideTheSeat({ told, tier, seed, config, institutions, economicState, crisis, past = [] }) {
+  const answer = /** @type {import('../../domain/seat/seatContest.js').SeatAnswer} */ (told.answer);
+  const power = answer.standing;
+  const kind = KIND_OF_POWER[power];
+  const facts = gridFactsOf(institutions, config);
+  const others = Object.entries(told.own).filter(([p]) => p !== power).map(([, weight]) => Number(weight));
+  const leanings = leaningsThatHold({ kind, tier, seat: told.own[power] ?? 0, others, stands: whatStandsOf({ institutions, config, economicState, crisis }), past });
+  const forced = institutions.filter((i) => i?.forcedByToggle === true).map((i) => nativeSemanticName(i));
+  const rolled = wayOfABirth({ kind, tier, seed, leanings, forced, facts }) ?? { way: /** @type {const} */ ('council'), share: 0, sex: null, reasons: [] };
+  const box = boxFor({ kind, tier, way: rolled.way, share: rolled.share, facts }) ?? folkBoxFor({ tier, way: rolled.way, share: rolled.share, facts });
+  /** @param {ReturnType<typeof governmentOfBox>} g the crisis's words about whoever governs are the standing government's */
+  const pressed = (g) => ({ ...g, desc: [g.desc, told.said.tail].filter(Boolean).join(' '), modifiers: [...told.said.modifiers] });
+  const standing = pressed(governmentOfBox(box, { sex: rolled.sex }));
+  const folk = pressed(governmentOfBox(folkBoxFor({ tier, way: rolled.way, share: rolled.share, facts }), { sex: rolled.sex }));
+  const vacant = told.said.modifiers.includes('vacant');
+  if (answer.power === 'occupiers') {
+    const occupiers = governmentOfBox(/** @type {NonNullable<ReturnType<typeof boxFor>>} */ (boxFor({ kind: 'occupation', tier, way: 'office' })));
+    return {
+      ...occupiers, from: 'born', power: rowNameOf('occupiers', tier), kind: KIND_OF_POWER.occupiers, sex: null, officePart: told.officePart, crisis: null,
+      standing: { power: rowNameOf(power, tier), kind, sex: rolled.sex, officePart: told.standing.officePart, government: standing },
+      folk, why: { seat: 'occupied', way: [] }, vacant: false, captureState: null,
+    };
+  }
+  const now = governmentOfCrisis(crisis, standing);
+  return {
+    ...standing, from: 'born', power: rowNameOf(power, tier), kind, sex: rolled.sex, officePart: told.officePart,
+    crisis: now ? { kind: now.kind, part: told.crisisPart, government: now.government } : null,
+    standing: null, folk, why: { seat: answer.why, way: rolled.reasons }, vacant, captureState: null,
+  };
+}
+
+/** The seat as the making's sentences are handed it: the standing government speaks, whatever stands in front of it.
+ *  @param {SeatDecision} decision @returns {import('./seatedRoster.js').SeatHeld} */
+export function heldSeatOf(decision) {
+  const standing = decision.standing?.government ?? decision;
+  return { power: decision.power, kind: decision.kind, name: standing.name, way: standing.way };
+}
+
+/**
+ * Lay the decision on the structure the replay wrote, in place. The replay's marked row carries the office's points already;
+ * at the first laying the leaf is handed the power's own part of it, as its birth asks.
+ * @param {any} powerStructure @param {SeatDecision} decision
+ */
+export function layTheSeat(powerStructure, decision) {
+  const parts = decision.officePart + (decision.crisis?.part ?? 0);
+  const first = !powerStructure.seat;
+  const handed = !first || parts >= 1 ? powerStructure : {
+    ...powerStructure,
+    factions: powerStructure.factions.map((/** @type {any} */ f) => (f.isGoverning ? { ...f, power: f.power * (1 - parts) } : f)),
+  };
+  Object.assign(powerStructure, layGovernment(handed, decision));
+}

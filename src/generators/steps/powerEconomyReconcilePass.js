@@ -10,9 +10,15 @@
  * institution roster and factionCorrelationPass does not run again, so the
  * institutions -> economy -> power -> institutions loop cannot become an
  * unbounded fixpoint.
+ *
+ * UNDER THE GRID'S LAW (seat law 3) THE GOVERNMENT IS DECIDED HERE, ONCE: over the last economy the contest says who holds the
+ * seat, one roll says how, and the answer is laid on the structure (`power/seatDecision.js`). No step before this one knows a
+ * government's name, and no step after it asks again.
  */
 
 import { registerStep } from '../pipeline.js';
+import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
+import { decideTheSeat } from '../power/seatDecision.js';
 import {
   assertPowerEconomyFreshness,
   reconcilePowerStructure,
@@ -21,8 +27,8 @@ import {
 
 registerStep('powerEconomyReconcilePass', {
   deps: ['economyReconcilePass'],
-  reads: ['economicState', 'powerIntent', 'powerStructure', 'tier'],
-  readsVersion: { economicState: 'reconciled' }, // the whole point of this pass
+  reads: ['economicState', 'effectiveConfig', 'institutions', 'powerIntent', 'powerStructure', 'stress', 'tier'],
+  readsVersion: { economicState: 'reconciled', stress: 'reconciled' }, // the whole point of this pass
   provides: [],
   mutates: ['powerStructure'],
   phase: 'power',
@@ -35,7 +41,10 @@ registerStep('powerEconomyReconcilePass', {
     ctx.powerStructure,
     ctx.economicState,
     ctx.powerIntent,
-    { pins },
+    ruledByTheGrid(ctx.effectiveConfig) ? { pins, decide: (/** @type {any} */ told) => decideTheSeat({
+      told, tier: ctx.tier, seed: ctx._seed, config: ctx.effectiveConfig, institutions: ctx.institutions, economicState: ctx.economicState,
+      crisis: (Array.isArray(ctx.stress) ? ctx.stress : ctx.stress ? [ctx.stress] : []).map((/** @type {any} */ e) => e?.type).filter(Boolean),
+    }) } : { pins },
   );
   refreshPowerGenerationTraces(
     ctx,

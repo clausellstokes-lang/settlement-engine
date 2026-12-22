@@ -497,7 +497,7 @@ import { SEAT_HOLDER_LINES, standingSaysSeated } from '../data/seatHolderLines.j
 import { fillAgreement } from '../data/people/powerSentenceName.js';
 import { pickVariantMixed } from '../kernel/proseHash.js';
 import { getActiveRng } from '../kernel/rngContext.js';
-import { seatsByHolder } from '../domain/seat/seatLaw.js';
+import { ruledByTheGrid, seatsByHolder } from '../domain/seat/seatLaw.js';
 import { holderOf } from '../domain/seat/holderOfSeat.js';
 import { isVeiledRow, pairLicense } from '../domain/seat/seatTable.js';
 import { isSeatVacant } from '../domain/people/seatKeeper.js'; // VACANT (CLOSE-3 unit (1)): the one reader of the empty seat
@@ -515,7 +515,7 @@ import { isSeatVacant } from '../domain/people/seatKeeper.js'; // VACANT (CLOSE-
  * @returns {{ form: Record<string, any>, holder: Record<string, any>, licensed: boolean, vacant: boolean } | null}
  */
 export function seatHolderApartOf(factions, config, record = null) {
-  if (!seatsByHolder(config) || !Array.isArray(factions)) return null;
+  if (!seatsByHolder(config) || ruledByTheGrid(config) || !Array.isArray(factions)) return null; // the grid's law: the holder IS the marked row
   const form = factions.find((f) => f?.isGoverning) || null;
   if (!form) return null;
   // the power step reads the roster alone (no one is cast yet); the final-record pass hands the record, so R2 (the person's first power) reads too
@@ -603,7 +603,7 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
   };
 
   const gov  = factions.find(f => f.isGoverning);
-  const mil  = find('military', 'guard');
+  const mil  = (gov?.faction === 'The Occupiers' ? findNonGov : find)('military', 'guard');
   const merc = findNonGov('merchant guild', 'merchant guilds', 'merchant oligarchy', 'grand guild', 'guild council');
   const craft= find('craft guild', 'artisan');
   const rel  = find('religious', 'church', 'clergy');
@@ -855,8 +855,10 @@ export { powerLabelOf } from '../domain/factions/powerBands.js'; // FIGURES: the
  * @param {Array}  factions
  * @param {Object} publicLeg   - from computePublicLegitimacy
  * @param {string} _tier
+ * @param {{ seatWeighed?: boolean }} [law] seatWeighed: the grid's law weighed the seat by legitimacy in its contest, so the
+ *   seat's own row is not multiplied a second time (the others' small shifts stay)
  */
-export function applyLegitimacyMultipliers(factions, publicLeg, _tier) {
+export function applyLegitimacyMultipliers(factions, publicLeg, _tier, { seatWeighed = false } = {}) {
   const POWER_FLOOR = 5;
 
   factions.forEach(f => {
@@ -870,7 +872,7 @@ export function applyLegitimacyMultipliers(factions, publicLeg, _tier) {
     let mult = 1.0;
 
     if (isGov) {
-      mult = publicLeg.govMultiplier;
+      mult = seatWeighed ? 1 : publicLeg.govMultiplier;
       // Tag legitimacy crisis on governing faction
       if (publicLeg.governanceFractured) {
         f.legitimacyCrisis = true;

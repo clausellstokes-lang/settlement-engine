@@ -362,7 +362,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
                 return he.isGoverning;
               }) || {}
             ).faction || null,
-          ye = N ? N.length % 3 : Math.floor(_rng() * 3);
+          ye = _stressEntries.find((e) => e?.type === 'religious_conversion')?.schism ?? (N ? N.length % 3 : Math.floor(_rng() * 3)); // the grid's law: the pick of its own stream, stored on the entry
         (factions.forEach(function (he) {
           ((bornNameOf(he.faction).toLowerCase().includes('religious') ||
             governmentMatchName(he.faction).toLowerCase().includes('church') ||
