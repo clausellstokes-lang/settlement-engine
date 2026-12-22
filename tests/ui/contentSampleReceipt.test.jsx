@@ -77,7 +77,7 @@ describe('ContentSampleReceipt category fixtures', () => {
     expect(screen.getByText(/minimum tier village/)).toBeTruthy();
     expect(screen.getByText(/unsaved APPLY_STRESSOR/)).toBeTruthy();
     expect(screen.getByText(/fixture severity 0.6/)).toBeTruthy();
-    expect(screen.getByText(/severity, affects/)).toBeTruthy();
+    expect(screen.getByText(/affects, severity/)).toBeTruthy();
     expect(screen.getByText(/dossier observance/)).toBeTruthy();
     expect(screen.getByText(/does not claim tick-time effects/)).toBeTruthy();
   });
