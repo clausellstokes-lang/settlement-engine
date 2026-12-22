@@ -184,6 +184,9 @@ describe('gallery maps member_count — net-current execution (pglite)', () => {
       -- 259: the maker's words in a member's record (its own test: newWordsEveryRoad.pglite.test.js)
       create or replace function public._own_words_placed(p jsonb, s public.settlements, c text[], r text)
         returns jsonb language sql stable as $$ select p $$;
+      -- 261: a search's words by their plain letters (its own test: gallerySearchPlainLetters.pglite.test.js)
+      create or replace function public._gallery_fold_case(t text)
+        returns text language sql immutable as $$ select lower(t) $$;
     `);
     // publish_map (088) is SECURITY DEFINER and calls account_is_active + a slug
     // minter; stub both. account_is_active returns true (the account-gate path is
