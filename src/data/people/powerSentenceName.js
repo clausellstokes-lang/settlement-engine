@@ -71,14 +71,13 @@ export function powerNameWithArticle(name, start = false) {
 }
 
 /**
- * A POWER IN A SENTENCE'S BARE SLOT (the chair's ruling of 2026-12-21): a slot whose text sets no article before the name
- * ("more weight lies with {name}", "{person} of {name}", "if it gives way, {name} loses most"). A simpler base name takes
- * its sentence form from the one table (`data/basePowerNames.js :: BASE_POWER_WORDS`: "the Military", "The Merchants" at
- * a sentence's head, "Religion"); every other name, an old base name among them, its prose form as it printed before.
+ * A POWER IN A SENTENCE'S BARE SLOT (row 1450): a slot whose text sets no article before the name ("more weight lies
+ * with {name}", "{person} of {name}", "if it gives way, {name} loses most") takes the name with its article, whatever
+ * the name: "the Grain Holders", "the Independent Bloc", "The Merchants" at a sentence's head, "Religion" with none.
  * @param {unknown} name @param {boolean} [start] the name opens its sentence @returns {string}
  */
 export function powerNameInSentence(name, start = false) {
-  return basePowerWordsOf(name) ? powerNameWithArticle(name, start) : powerSentenceName(name);
+  return powerNameWithArticle(name, start);
 }
 
 /**
@@ -95,24 +94,24 @@ export function withPowerArticle(text, name) {
 }
 
 /**
- * A COMPOSED LINE THAT NAMES A SIMPLER BASE NAME IN A BARE SLOT (d2's pools, the chair's ruling of 2026-12-21; a pool fills
- * the slot with `powerNameInSentence`): the name's own "the" opening a sentence takes its capital ("The Merchants and the
- * Military are at odds"), and each held seam whose verb and pronoun follow that name alone takes a plural name's number
- * (the `[one, many]` pairs the pool hands in: "the Merchants of Ashford are feuding with their rivals"). A line naming no
- * simpler name is returned as it is (the same object), so a town stored before reads as before.
+ * A COMPOSED LINE THAT NAMES A POWER IN A BARE SLOT (d2's pools; a pool fills the slot with `powerNameInSentence`): the
+ * name's own "the" opening a sentence takes its capital ("The Merchants and the Military are at odds"), and each held seam
+ * whose verb and pronoun follow that name alone takes a plural name's number (the `[one, many]` pairs the pool hands in:
+ * "the Merchants of Ashford are feuding with their rivals"). A line it does not change is the same object.
  * @template {{text?: unknown}|null} L @param {L} line @param {ReadonlyArray<unknown>} names
  * @param {ReadonlyArray<readonly [string, string]>} [seams] @returns {L}
  */
 export function withBornPowerLine(line, names, seams = []) {
   if (!line || typeof line.text !== 'string') return line;
+  const esc = (/** @type {string} */ v) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   let said = line.text;
   for (const name of names) {
-    const words = basePowerWordsOf(name);
-    if (!words) continue;
-    const body = String(name).trim();
-    if (words.article) said = said.replace(new RegExp(`(^|[.!?]["\u201d\u2019')]?\\s+)the ${body}\\b`, 'g'), `$1The ${body}`);
-    if (!words.plural) continue;
-    for (const [one, many] of seams) said = said.replace(new RegExp(`\\b([Tt]he ${body}\\b[^;.!?]*?)${one.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'g'), `$1${many}`);
+    const full = powerNameWithArticle(name);
+    if (!full) continue;
+    const body = esc(powerNameAfterArticle(String(name).trim()));
+    if (full.startsWith('the ')) said = said.replace(new RegExp(`(^|[.!?]["\u201d\u2019')]?\\s+)the (${body})(?!\\w)`, 'g'), '$1The $2');
+    if (!pluralPowerName(name)) continue;
+    for (const [one, many] of seams) said = said.replace(new RegExp(`(\\b[Tt]he ${body}(?!\\w)[^;.!?]*?)${esc(one)}`, 'g'), `$1${many}`);
   }
   return said === line.text ? line : /** @type {L} */ (Object.freeze({ ...line, text: said }));
 }

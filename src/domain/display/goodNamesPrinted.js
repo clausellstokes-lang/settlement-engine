@@ -31,6 +31,7 @@ export const GOOD_NAMES_PRINTED = Object.freeze({
   jewelry: 'jewellery',
   armor: 'armour',
   'Weapons & Armor': 'Weapons & Armour',
+  'Livestock for meat and draft': 'Livestock for meat and draught',
 });
 
 /**

@@ -62,10 +62,11 @@ export function outlookOf(s, v, showStaffChecks) {
 
 // ── 3 · a row's printed words ──
 /** An issue's text read against the route, its houses through the door (NAMES BUILD 6). @param {any} issue @param {any} s */
-export const issueTextOf = (issue, s) => houseLabelsInTextShownIn(viabilityIssueText(issue, s), s?.institutions, s);
+export const issueTextOf = (issue, s) => thorpePrinted(houseLabelsInTextShownIn(viabilityIssueText(issue, s), s?.institutions, s));
 /** An active stress effect's text. @param {any} item @param {any} s */
-export const stressTextOf = (item, s) => houseLabelsInTextShownIn(typeof item.description==='object'?item.description.short||item.description.text||'':item.description||item.message||'', s?.institutions, s);
+export const stressTextOf = (item, s) => thorpePrinted(houseLabelsInTextShownIn(typeof item.description==='object'?item.description.short||item.description.text||'':item.description||item.message||'', s?.institutions, s));
 /** A warning in its object form. @param {any} w */
 export const warningOf = (w) => (typeof w==='object' ? w : {description:w});
 /** A warning's description, its houses through the door. @param {any} wobj @param {any} s */
-export const warningTextOf = (wobj, s) => houseLabelsInTextShownIn(wobj.description, s?.institutions, s);
+export const warningTextOf = (wobj, s) => thorpePrinted(houseLabelsInTextShownIn(wobj.description, s?.institutions, s));
+import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

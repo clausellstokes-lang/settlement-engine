@@ -6,6 +6,7 @@
 
 import { plotHookText } from '../../lib/proseSeams.js';
 import { formatCount } from '../../domain/formatNumber.js';
+import { thorpePrinted } from '../../domain/display/thorpePrinted.js';
 import { curlyMarks } from '../../domain/display/curlyMarks.js';
 
 export function cap(s) {
@@ -207,7 +208,7 @@ export function safePct(n) {
  */
 export function noLig(s) {
   if (!s || typeof s !== 'string') return s || '';
-  return curlyMarks(s);
+  return curlyMarks(thorpePrinted(s));
 }
 
 /**
@@ -249,7 +250,7 @@ export function safe(s) {
  */
 export function stripZwnj(s) {
   if (s == null) return '';
-  return curlyMarks(String(s).replace(/\u200C/g, ''));
+  return curlyMarks(thorpePrinted(String(s).replace(/\u200C/g, '')));
 }
 
 /**

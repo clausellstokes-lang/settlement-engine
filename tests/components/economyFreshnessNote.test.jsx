@@ -277,8 +277,8 @@ describe('the freshness note speaks the settlement\'s own tier noun (SW-9, the a
   it('a thorp reads "this thorp", a town keeps the constant byte-for-byte', () => {
     const thorp = { ...makeSettlement(STALE_TRAIL), tier: 'thorp' };
     expect(economyFreshnessNote(thorp, 'tallies'))
-      .toBe('An event has changed this thorp since these figures were counted. They may not show it yet.');
-    expect(economyFreshnessNote(thorp, 'catalog')).toContain('changed this thorp since'); // RE-AIMED (WORDS 2, group B)
+      .toBe('An event has changed this thorpe since these figures were counted. They may not show it yet.');
+    expect(economyFreshnessNote(thorp, 'catalog')).toContain('changed this thorpe since'); // RE-AIMED (WORDS 2, group B)
     expect(economyFreshnessNote(makeSettlement(STALE_TRAIL), 'tallies')).toBe(ECONOMY_FRESHNESS_SENTENCES.tallies);
   });
 });

@@ -32,7 +32,7 @@ import { SectionHead, GroupLabel, labelWords } from '../../organic/Devices.jsx';
 import { useMemo } from 'react';
 import { activeConditionWords, conditionsSentence } from '../../../domain/display/conditionWords.js';
 import { deriveMagicRelianceView } from '../../../domain/display/dossierViewModel.js';
-import { foundationRowsShown } from '../../../domain/display/foundationRowsShown.js'; // the rows, their words and their order: the printed chapter's one reading too
+import { FOUNDATIONS_COPY, foundationRowsShown } from '../../../domain/display/foundationRowsShown.js'; // the rows, their words and their order: the printed chapter's one reading too
 import NameColumns from '../../primitives/NameColumns.jsx';
 
 /**
@@ -73,9 +73,9 @@ export default function SubstrateTab({ settlement, reader = false }) {
           and the "Under pressure" callout is CUT: it restated the rows sorted worst-first right
           below it (999/1000). The sixteen rows are the engine view and stay (R7). */}
       <SectionHead id="substrate-foundations">
-        <span data-testid="substrate-title">Foundations</span>
+        <span data-testid="substrate-title">{FOUNDATIONS_COPY.title}</span>
       </SectionHead>
-      <p className="lk-foundations-sub lk-detail">What is holding, what is strained</p>
+      <p className="lk-foundations-sub lk-detail">{FOUNDATIONS_COPY.sub}</p>
 
       {/* The 16-variable grid. */}
       <GroupLabel>Settlement foundations</GroupLabel>

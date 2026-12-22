@@ -364,7 +364,8 @@ export async function generateSettlementPDF(settlement, options = {}) {
 
   const props = {
     settlement: normalizedSettlement,
-    aiSettlement,
+    // the narrated copy goes through the same step (row 1454)
+    aiSettlement: aiSettlement ? printRecordOf(aiSettlement, { audience: 'owner' }) : aiSettlement,
     aiDailyLife,
     narrativeMode,
     systemState,

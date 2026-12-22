@@ -8,10 +8,11 @@
  * Pure: no draw, no clock, no write.
  * @enforced-by tests/pdf/foundationsChapter.test.jsx
  */
+import { activeConditionWords, conditionsSentence } from './conditionWords.js';
 import { causalBandWord, deriveCausalState, variablePolarity } from '../causalState.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { offersFoodSurplus } from '../foodSurplus.js';
-import { magicRowsGated } from './dossierViewModel.js';
+import { magicRowsGated, deriveMagicRelianceView } from './dossierViewModel.js';
 import { foodWordShown } from './foodWordShown.js';
 import { foundationBandShown } from './foundationBandShown.js';
 import { foundationRowsWithheld } from './foundationInputShown.js'; // AR-3
@@ -122,4 +123,14 @@ export function foundationRowsShown(settlement, reader = false) {
       (BAND_RANK[a.band] ?? 5) - (BAND_RANK[b.band] ?? 5)
       || healthOrientedScore(a) - healthOrientedScore(b)
       || compareCodepoint(a.label, b.label));
+}
+
+/** The page's title and the line under it. */
+export const FOUNDATIONS_COPY = Object.freeze({ title: 'Foundations', sub: 'What is holding, what is strained' });
+
+/** The lines the page prints under the rows: the reliance on magic, and the conditions counted in. @param {FoundationsRecord} settlement @returns {string[]} */
+export function foundationNotesOf(settlement) {
+  const reliance = deriveMagicRelianceView(settlement);
+  const conditions = activeConditionWords(settlement);
+  return [reliance.shown ? `Reliance on magic: ${reliance.word}` : '', conditions.length > 0 ? conditionsSentence(conditions) : ''].filter(Boolean);
 }

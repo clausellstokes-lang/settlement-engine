@@ -16,7 +16,7 @@ import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, GoldRule, HairRule } from '../primitives/Dense.jsx';
 import { NotesField } from '../primitives/Editable.jsx';
 import { type, palette, space, pt } from '../theme.js';
-import { composeTonightSheet, personTagOf, printsAsWant, secretLeadOf, TONIGHT_COPY } from '../../domain/summary/tonightSheet.js';
+import { composeTonightSheet, personTagOf, printsAsWant, secretLeadOf, tonightHeadOf, TONIGHT_COPY } from '../../domain/summary/tonightSheet.js';
 import { CrisisSections } from './CrisisSections.jsx';
 
 /** @param {{ children: string, color: string }} props */
@@ -42,11 +42,8 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, v
       {sheet.opening ? (
         <View style={{
           marginBottom: space.sm,
-          padding: 6,
-          backgroundColor: palette.badBg,
-          borderLeft: `2pt solid ${palette.bad}`,
         }} wrap={false}>
-          <Eyebrow color={palette.bad}>{sheet.crisis ? TONIGHT_COPY.crisis : TONIGHT_COPY.urgent}</Eyebrow>
+          <Eyebrow color={palette.bad}>{tonightHeadOf(sheet)}</Eyebrow>
           <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10.5'], lineHeight: 1.35 }}>
             {sheet.opening}
           </Text>
@@ -57,7 +54,7 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, v
         <View style={{ marginBottom: space.sm }}>
           <Eyebrow color={palette.cool}>{TONIGHT_COPY.people}</Eyebrow>
           {sheet.people.map((p) => (
-            <View key={p.name} style={{ marginBottom: 5, paddingLeft: 6, borderLeft: `1.5pt solid ${palette.border}` }} wrap={false}>
+            <View key={p.name} style={{ marginBottom: 5, paddingBottom: 3, borderBottom: `0.4pt solid ${palette.border}` }} wrap={false}>
               <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10.5'] }}>{p.name}</Text>
               <Text style={{ ...type.italic, color: palette.muted, fontSize: pt['8.5'] }}>
                 {personTagOf(p)}
@@ -96,7 +93,7 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, v
           {/* THE OWNER'S VETO 3 (2026-11-09, "No." to the connective lines): the pointer into Plot Hooks is struck;
               each hook prints its own text here, the prior state. */}
           {sheet.hooks.map((h) => (
-            <View key={h.text} style={{ marginBottom: 4, paddingLeft: 8, borderLeft: `2pt solid ${palette.gold}` }} wrap={false}>
+            <View key={h.text} style={{ marginBottom: 4, paddingBottom: 3, borderBottom: `0.4pt solid ${palette.border}` }} wrap={false}>
               {h.source ? <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['9'] }}>{h.source}</Text> : null}
               <Text style={{ ...type.body, color: palette.second, fontSize: pt['9'], lineHeight: 1.3 }}>{h.text}</Text>
             </View>

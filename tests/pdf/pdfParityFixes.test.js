@@ -260,7 +260,7 @@ describe('the PDF crisis note reads the Power tab\'s one reading (powerStrata.cr
 
   test('a rival outranks the governing faction: the PDF names that rival', () => {
     expect(noteOf(settlementWith(60), 'Town Council'))
-      .toBe('Holds the title; the decisions that matter are made by Merchant League. The council splits on the levy.');
+      .toBe('Holds the title; the decisions that matter are made by the Merchant League. The council splits on the levy.');
   });
 
   test('no rival outranks it: the unnamed claim is dropped and the rest of the note stands', () => {

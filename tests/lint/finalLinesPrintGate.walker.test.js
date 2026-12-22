@@ -114,8 +114,8 @@ const audienceOf = (span) => {
 };
   /** S-E-1-b (the chair, 04:43 UTC): ARM 3 asks that a caller state an audience; this pins WHICH, per file (a swap reds). */
   const PRINT_AUDIENCES = {
-    'src/utils/generateSettlementPDF.js': ["'owner'"],
-    'src/components/SettlementDetail.jsx': ["'owner'"],
+    'src/utils/generateSettlementPDF.js': ["'owner'", "'owner'"], // the plain copy and the narrated one (row 1454)
+    'src/components/SettlementDetail.jsx': ["'owner'", "'owner'"], // the plain copy and the narrated one (row 1454)
     'src/components/settlements/CampaignFolder.jsx': ["'owner'", "'owner'"],
     'src/components/dossier/DossierSearchResults.jsx': ["'owner'"],
     'src/components/dossier/DossierSearchBar.jsx': ["'owner'"],

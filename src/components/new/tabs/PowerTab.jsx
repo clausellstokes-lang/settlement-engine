@@ -67,9 +67,10 @@ const BLOCS_MOUNT = 'power.blocs';
 const cardAnchorOf = (name) => `power-card-${factionIdFromName(name) || 'x'}`;
 
 /** ProseParagraph.jsx :: MentionText, mirrored with the look's link form (E-28 point 6), as the Services bill mirrors it. */
-function RegisterMentions({ text, selfId = null }) {
+function RegisterMentions({ text: said, selfId = null }) {
   const { index, scope } = useDossierEntities();
-  if (typeof text !== 'string' || !text) return text ?? null;
+  if (typeof said !== 'string' || !said) return said ?? null;
+  const text = thorpePrinted(said);
   const segments = linkMentions(text, index, scope, { selfId, structural: false });
   if (segments.length === 1 && segments[0].type === 'text') return text;
   return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
@@ -352,7 +353,7 @@ function WhoRunsThisTown({ settlement }) {
         <GroupLabel>The boosts</GroupLabel>
         {view.boosts.map((b) => (
           <div key={b.powerName} data-testid="dm-boost">
-            <p className="lk-power-dm-row"><strong>{b.powerName}</strong>{` · ${boostWords(b.base, b.boost)}`}</p>
+            <p className="lk-power-dm-row"><strong>{b.powerName}</strong>{` · ${boostWords(b.base, b.boost, b.powerName)}`}</p>
             <p className="lk-power-dm-line">{b.line}</p>
           </div>
         ))}
@@ -379,7 +380,7 @@ function TheLadder({ settlement, factions, roster, publicDossier, playerView }) 
             <div key={i} className="lk-power-rungs">
               <GroupLabel>{f.faction}</GroupLabel>
               {instab > 0.05 && <p className="lk-power-churn"><span aria-label="Leadership churn: recent turnover at the top erodes effective power"><ClerksWord>unstable</ClerksWord></span></p>}
-              {drawn?.sentence && <p className="lk-power-desk">{drawn.sentence}</p>}
+              {drawn?.sentence && <p className="lk-power-desk">{thorpePrinted(drawn.sentence)}</p>}
               <Schedule columns={columns} rows={rungs.map((rung, j) => ({ rank: j + 1, name: rung.name, measure: <Rating word={null} level={Math.round(rung.standing * 100)} /> }))} />
             </div>
           );
@@ -450,7 +451,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
       </>}
       <FieldList rows={standing} />
       {drawnStab?.sentence && <RegisterLines lines={[drawnStab.sentence]} settlementName={s?.name} tier={s?.tier} />}
-      {governanceAccount?.text && <p className="lk-power-account" data-testid="power-governance-account">{governanceAccount.text}</p>}
+      {governanceAccount?.text && <p className="lk-power-account" data-testid="power-governance-account">{thorpePrinted(governanceAccount.text)}</p>}
       <ThePowers settlement={s} powers={noShare ? powers.filter((p) => p.role === 'ruler') : powers} factionSupport={factionSupport} showCoupChip={!coupRiskSpoken && !noShare} reader={reader} audience={audience} />
       <TheFactions settlement={s} roster={roster} reader={reader} audience={audience} rowRefs={rowRefs} noShare={noShare} />
       <TheWeb groups={groups} conflicts={r?.conflicts} />
@@ -475,3 +476,4 @@ function veiledRulerOf(settlement) {
 import PartMarks from '../../editKit/PartMarks.jsx'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; // EDIT TABS 1, unit (3): each power's eye through the kit; at the end of the file, so no cited line moves
 import { NameOnlyCard, isNameOnlyCard, powerCardNamed } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import PowersQuill from '../../townPages/PowersQuill.jsx'; // TOWN SECOND 7, unit 6: the one quill opens the town's powers page; at the end of the file, so no cited line moves
+import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

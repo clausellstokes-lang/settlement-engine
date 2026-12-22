@@ -108,8 +108,8 @@ const journalRows = (town) => {
   const vm = buildViewModel({ settlement: town });
   const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Resources & Production')?.markdown || '';
   const lines = (md.split('## Exploitation')[1] || '').split('\n').filter((l) => l.startsWith('| ') && !/^\| (Resource|---)/.test(l));
-  // the journal's escapes struck (foundry-module/scripts/markdownEscape.js), so the cell reads as Foundry shows it
-  const unesc = (/** @type {string} */ c) => c.replace(/\\(.)/g, '$1').replace(/&#39;|\u2019/g, "'").replace(/&quot;/g, '"')
+  // the journal's escapes struck (foundry-module/scripts/markdownEscape.js) and its curly marks (row 1462) read as the tab's, so the cell reads as Foundry shows it
+  const unesc = (/** @type {string} */ c) => c.replace(/\\(.)/g, '$1').replace(/&#39;|[\u2018\u2019]/g, "'").replace(/&quot;|[\u201c\u201d]/g, '"')
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
   return lines.map((l, i) => { const cells = l.split(' | ').map(unesc); const c = vm.resources.chainRows[i];
     return { resource: low(c?.resource), grade: c?.status, houses: cells[2] === '—' ? null : cells[2], goods: cells[3]?.replace(/ \|$/, '') === '—' ? null : cells[3]?.replace(/ \|$/, '') }; });

@@ -18,6 +18,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
+import { curlyMarks } from '../../src/domain/display/curlyMarks.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
@@ -93,7 +94,7 @@ describe('E12: a row the crisis stops is marked by the leaf, on the journal as o
   for (const [seed, page, own, marked] of RED) {
     test(`${seed} ${page}: not "${own}"; prints "${marked}"`, () => {
       const lines = linesOf(seed, page);
-      expectAbsentWithAnchor(lines, own, marked, `${seed} ${page}`);
+      expectAbsentWithAnchor(lines, curlyMarks(own), curlyMarks(marked), `${seed} ${page}`); // row 1462: the module's marks
     });
   }
   for (const [seed, page, noun] of HEADS) {

@@ -81,7 +81,7 @@ export function WhoRunsThisTown({ dm, settlement }) {
         {dm.boosts.length > 0 && <Text style={headStyle}>THE BOOSTS</Text>}
         {dm.boosts.map((b) => (
           <View key={b.powerName} wrap={false}>
-            <Text style={rowStyle}>{`${b.powerName} · ${boostWords(b.base, b.boost)}`}</Text>
+            <Text style={rowStyle}>{`${b.powerName} · ${boostWords(b.base, b.boost, b.powerName)}`}</Text>
             <Text style={lineStyle}>{b.line}</Text>
           </View>
         ))}

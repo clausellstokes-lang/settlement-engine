@@ -198,15 +198,17 @@ function askerLine(f) {
 
 /**
  * STYLE-2 SW-7: the DM page's boosts row in words the record holds (the boost against the power's own strength), in
- * place of "{base} on its own, +{boost}, {effective} in all". @param {number} base @param {number} boost @returns {string}
+ * place of "{base} on its own, +{boost}, {effective} in all", in the power's number (row 1451).
+ * @param {number} base @param {number} boost @param {unknown} [name] the power @returns {string}
  */
-export function boostWords(base, boost) {
+export function boostWords(base, boost, name = '') {
   const b = Number(base) || 0;
+  const own = agree(name, 'its own', 'their own'), it = agree(name, 'it', 'them');
   const r = b > 0 ? (Number(boost) || 0) / b : Infinity;
-  if (r < 0.2) return 'a little stronger than its own members make it';
-  if (r < 0.6) return 'much stronger than its own members make it';
-  if (r < 1.5) return 'about twice as strong as its own members make it';
-  return 'far stronger than its own members could make it';
+  if (r < 0.2) return `a little stronger than ${own} members make ${it}`;
+  if (r < 0.6) return `much stronger than ${own} members make ${it}`;
+  if (r < 1.5) return `about twice as strong as ${own} members make ${it}`;
+  return `far stronger than ${own} members could make ${it}`;
 }
 
 /** @typedef {(f: PatronFacts) => string} PatronLine */

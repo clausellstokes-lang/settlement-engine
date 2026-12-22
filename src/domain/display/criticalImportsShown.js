@@ -13,6 +13,8 @@
  * Display only: the record's lists do not change. Pure: no randomness, no clock, no write.
  */
 import { plainGoodName, tradeListsAsPrinted } from './tradeListDisplay.js';
+import { goodNamePrinted } from './goodNamesPrinted.js'; // row 1455
+import { upperFirst } from './labelCase.js';
 import { resourceDisplayName } from './resourceDisplayName.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 
@@ -63,4 +65,4 @@ export const ONE_GOOD_NAMES = Object.freeze(/** @type {Record<string, ReadonlyAr
  * @param {ReadonlyArray<string>} needs the needs no import meets (`tradeListsAsPrinted().needed`)
  * @returns {string[]}
  */
-export const neededNamesOf = (needs) => orderByName(neededNamesShown(needs.map((n) => plainGoodName(resourceDisplayName(n) || n)).map((n) => n.charAt(0).toLowerCase() + n.slice(1))), String);
+export const neededNamesOf = (needs) => orderByName(neededNamesShown(needs.map((n) => plainGoodName(resourceDisplayName(n) || n)).map((n) => n.charAt(0).toLowerCase() + n.slice(1))).map((n) => { const said = goodNamePrinted(upperFirst(n)); return said.charAt(0).toLowerCase() + said.slice(1); }), String); // row 1455: the printed name, last; A to Z (the owner's word of 2026-12-12)

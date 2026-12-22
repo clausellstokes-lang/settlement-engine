@@ -158,7 +158,7 @@ const EXEMPT = [
   ["src/domain/aiCharter.js", "addressed to the DM, never a line of the town (a caption, the AI desk, the tool)", "s account): \"The party"],
   ["src/domain/aiCharter.js", "addressed to the DM, never a line of the town (a caption, the AI desk, the tool)", "the town's opinion of the party"],
   ["src/domain/crisis/crisisPage.js", "addressed to the DM, never a line of the town (a caption, the AI desk, the tool)", "What the players see first"],
-  ["src/domain/summary/tonightSheet.js", "addressed to the DM, never a line of the town (a caption, the AI desk, the tool)", "What the players test first"],
+  ["src/domain/summary/tonightSheet.js", "addressed to the DM, never a line of the town (a caption, the AI desk, the tool)", "What the players see first"],
 ];
 
 /** OWED (INBOX point 128b, the chair's scope (ii)): [file, span]. SHRINK-ONLY: strike a row when its line is cured; never add one. */

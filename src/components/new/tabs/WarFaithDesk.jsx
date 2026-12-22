@@ -167,9 +167,10 @@ export function faithDeskReadings(settlement, model = faithPanelModel(settlement
  * the same `linkMentions`, each link in the look's form.
  * @param {{ text: unknown }} props
  */
-function DeskMentions({ text }) {
+function DeskMentions({ text: said }) {
   const { index, scope } = useDossierEntities();
-  if (typeof text !== 'string' || !text) return text ?? null;
+  if (typeof said !== 'string' || !said) return said ?? null;
+  const text = thorpePrinted(said);
   const segments = linkMentions(text, index, scope, { selfId: null, structural: false });
   if (segments.length === 1 && segments[0].type === 'text') return text;
   return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
@@ -308,7 +309,7 @@ export function WarDormantNote({ desk, fallback }) {
   // positions draw.
   return (
     <div data-testid="war-dormant" className="lk-warfaith-desk lk-war-dormant">
-      <p className="lk-i lk-warfaith-prose">{drawn?.sentence || fallback}</p>
+      <p className="lk-i lk-warfaith-prose">{thorpePrinted(drawn?.sentence || fallback)}</p>
     </div>
   );
 }
@@ -399,7 +400,8 @@ export function FaithNicheGlance({ desk }) {
   return (
     <p data-testid="faith-desk-niche-glance" className="lk-warfaith-glance">
       {`The patron's standing · ${drawn.glance}`}
-      {drawn.sentence && <span className="lk-warfaith-glance__sentence">{`: ${drawn.sentence}`}</span>}
+      {drawn.sentence && <span className="lk-warfaith-glance__sentence">{`: ${thorpePrinted(drawn.sentence)}`}</span>}
     </p>
   );
 }
+import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

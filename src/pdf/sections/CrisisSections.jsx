@@ -12,6 +12,7 @@ import { proseToPlainText } from '../primitives/ProseText.jsx';
 import { safe } from '../lib/format.js';
 import { composeCrisisPage, CRISIS_PAGE_COPY, stakeWordOf } from '../../domain/crisis/crisisPage.js';
 // One home per sentence on the crisis page (B4): shared with the Foundry journal's crisis page.
+import { cap } from '../lib/format.js';
 import { castByRole, stakeLines, unprintedFacts } from '../lib/crisisPrint.js';
 // ROUND THREE, ruling (a): a house in the cast or the levers is printed by its label, as the page prints it; NAMES BUILD 1,
 // unit 2 (CN-4): through the door, handed the print's record.
@@ -21,7 +22,7 @@ import { powerNameInSentence } from '../../domain/display/powerSentenceName.js';
 
 /** @param {{ children: string }} props */
 function Label({ children }) {
-  return <Text style={{ ...type.label, color: palette.bad, fontSize: pt['8.5'], marginTop: 3 }}>{children}</Text>;
+  return <Text minPresenceAhead={24} style={{ ...type.label, color: palette.bad, fontSize: pt['8.5'], marginTop: 3 }}>{children}</Text>;
 }
 
 /** @param {{ children: import('react').ReactNode }} props */
@@ -37,11 +38,11 @@ export function CrisisSections({ settlement: record, narrated = null, printedFac
   return (
     <View style={{ marginBottom: space.sm }}>
       {sections.map((s) => ({ s, stakes: stakeLines(s.stakes), seeFirst: unprintedFacts(s.seeFirst, printedFacts) })).map(({ s, stakes, seeFirst }) => (
-        <View key={s.id} style={{ marginBottom: space.sm, padding: 6, borderLeft: `2pt solid ${palette.bad}` }}>
+        <View key={s.id} style={{ marginBottom: space.sm }}>
           <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['10.5'] }}>{s.line}</Text>
           {s.summary ? <Line>{safe(proseToPlainText(s.summary))}</Line> : null}
           <Label>{CRISIS_PAGE_COPY.cast}</Label>
-          {s.cast.length ? castByRole(s.cast, (r) => (r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name)).map((r) => <Line key={`${r.role}-${r.id}`}>{`${r.roleLabel}: ${r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name} · ${r.reason}`}</Line>) : <Line>{CRISIS_PAGE_COPY.nobody}</Line>}
+          {s.cast.length ? castByRole(s.cast, (r) => (r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name)).map((r) => <Line key={`${r.role}-${r.id}`}>{`${cap(r.roleLabel)}: ${r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name} · ${r.reason}`}</Line>) : <Line>{CRISIS_PAGE_COPY.nobody}</Line>}
           {s.stakes.length ? <Label>{CRISIS_PAGE_COPY.stakes}</Label> : null}
           {orderByName(stakes.rows, (k) => powerNameInSentence(k.factionId, true)).map((k) => <Line key={k.factionId}>{`${powerNameInSentence(k.factionId, true)} ${CRISIS_PAGE_COPY.stake[stakeWordOf(k.factionId, k.stake)]} · ${k.reason}`}</Line>)}
           {stakes.untouched ? <Line>{stakes.untouched}</Line> : null}

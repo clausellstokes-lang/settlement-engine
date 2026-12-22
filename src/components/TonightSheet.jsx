@@ -16,7 +16,7 @@ import '../styles/organicKit.css'; // the kit's sheet, loaded with the kit (CURE
 import { FS } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
-import { TONIGHT_COPY, personTagOf, printsAsWant, secretLeadOf } from '../domain/summary/tonightSheet.js';
+import { TONIGHT_COPY, personTagOf, printsAsWant, secretLeadOf, tonightHeadOf } from '../domain/summary/tonightSheet.js';
 
 const serif = '"Crimson Text", Georgia, serif';
 
@@ -59,7 +59,7 @@ export default function TonightSheet({ sheet, palette, form = 'today' }) {
           padding: '10px 12px', background: palette.card,
           border: `1px solid ${palette.rule}`, borderLeft: `3px solid ${palette.alarm}`,
         }}>
-          <Eyebrow color={palette.alarm} kit={kit}>{sheet.crisis ? TONIGHT_COPY.crisis : TONIGHT_COPY.urgent}</Eyebrow>
+          <Eyebrow color={palette.alarm} kit={kit}>{tonightHeadOf(sheet)}</Eyebrow>
           <div style={{ fontFamily: serif, fontSize: proseFontSize(FS.lg, mobile), color: palette.ink, lineHeight: 1.4 }}>
             {sheet.opening}
           </div>

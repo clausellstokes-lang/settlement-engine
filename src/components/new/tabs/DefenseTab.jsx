@@ -410,7 +410,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
           read by `foodEnduranceLine`, the leaf the PDF's defence chapter prints too. The months
           in store stay the Economy tab's row: the stores words are the door to it. */}
       {foodEndurance&&<p data-testid="defense-food-endurance" className="lk-prose lk-defense-food">
-        <strong className="lk-strong">{foodEndurance.label}:</strong> {foodEndurance.before}<EntityLink id={FOOD_STORES_DOOR.id} type={FOOD_STORES_DOOR.type} fallback={foodEndurance.door} verbatim style={LOOK_LINK_STYLE} />{foodEndurance.after}
+        <strong className="lk-strong">{foodEndurance.label}:</strong> {thorpePrinted(foodEndurance.before)}<EntityLink id={FOOD_STORES_DOOR.id} type={FOOD_STORES_DOOR.type} fallback={foodEndurance.door} verbatim style={LOOK_LINK_STYLE} />{thorpePrinted(foodEndurance.after)}
       </p>}
 
       {/* ── CRIMINAL ARCHITECTURE & PUBLIC ORDER ─────────────────────────── */}
@@ -431,8 +431,8 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
                 {safetyShown.qualifier&&<p data-testid="defense-safety-beside-law" className="lk-i">{safetyShown.qualifier}</p>}
                 {/* THE DM'S FIELD, rendered exactly as before and BY IDENTITY. The corpus line sits
                     BESIDE it and never in its place. */}
-                {sp.safetyDesc&&<p>{safetyLine}</p>}
-                {orderBeside&&<p className="lk-i lk-secondary">{orderBeside}</p>}
+                {sp.safetyDesc&&<p>{thorpePrinted(safetyLine)}</p>}
+                {orderBeside&&<p className="lk-i lk-secondary">{thorpePrinted(orderBeside)}</p>}
               </div>
             </div>
           </section>}
@@ -518,7 +518,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
             <strong className="lk-strong">Unfortified.</strong> No perimeter walls. Defenders cannot control entry points or create chokepoints.
           </p>}
           {/* DS-DEF-11: why the wall, or why not — beside the works themselves. */}
-          {wallLine&&<p className="lk-prose lk-i lk-secondary">{wallLine}</p>}
+          {wallLine&&<p className="lk-prose lk-i lk-secondary">{thorpePrinted(wallLine)}</p>}
           {mainForces.length>0&&<div className="lk-defense-group">
             <GroupLabel>Standing forces</GroupLabel>
             {[...new Map(mainForces.map(m=>[m.name,m])).values()].map((w,i)=><ForceCard key={i} inst={w}/>)}
@@ -628,3 +628,4 @@ import { DOOR, doorClosed } from '../../../lib/underDevelopment.js'; // DOORS 27
 import { criminalHouseNameShown } from '../../../domain/display/criminalHouseNameShown.js'; // one house, one name: a listed operation under its house's printed name; at the END, so no cited line moves
 import { crimeKindsShown } from '../../../domain/display/crimeKindsShown.js'; // at the END, so no cited line moves
 export { sentencesNotIn, wholeSentencesWithin } from '../../../domain/display/crimeKindsShown.js'; // moved to the leaf the print reads
+import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

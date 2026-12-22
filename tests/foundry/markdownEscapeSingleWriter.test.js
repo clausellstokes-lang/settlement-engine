@@ -18,6 +18,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { escapeMarkdown } from '../../foundry-module/scripts/markdownEscape.js';
 import { esc as standaloneEsc } from '../../foundry-module/scripts/build-journals.js';
+import { curlyMarks } from '../../src/domain/display/curlyMarks.js';
 import { esc as inAppEsc } from '../../src/foundry/journalPages.js';
 
 const read = (p) => readFileSync(resolve(process.cwd(), p), 'utf-8');
@@ -42,7 +43,7 @@ const CORPUS = [
 describe('both Foundry lanes escape through the SAME writer', () => {
   it('agree byte-for-byte across a hostile corpus', () => {
     for (const input of CORPUS) {
-      expect(inAppEsc(input), input).toBe(standaloneEsc(input));
+      expect(inAppEsc(input), input).toBe(standaloneEsc(curlyMarks(input))); // the module's text door curls the marks first (row 1462)
       expect(standaloneEsc(input), input).toBe(escapeMarkdown(input));
     }
   });
@@ -51,7 +52,7 @@ describe('both Foundry lanes escape through the SAME writer', () => {
     expect(standaloneEsc).toBe(escapeMarkdown);
   });
 
-  it('the in-app lane adds ONLY its ZWNJ strip on top', () => {
+  it('the in-app lane strips ZWNJ', () => {
     // format.js's noLig() slips U+200C between ligature pairs for the PDF font;
     // it must never reach a Foundry page (F24 corruption class).
     expect(inAppEsc('con‌flict')).toBe('conflict');

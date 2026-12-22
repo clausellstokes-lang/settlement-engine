@@ -101,9 +101,10 @@ const AS_WORDS = Object.freeze({ border: undefined, padding: undefined, minHeigh
  * ProseParagraph.jsx :: MentionText, mirrored with the look's link form (E-28 point 6): the live component hands its links
  * no style, so the roll segments the words as it does (the same `linkMentions`) and draws each link in the look's form.
  */
-function RollMentions({ text, selfId = null }) {
+function RollMentions({ text: said, selfId = null }) {
   const { index, scope } = useDossierEntities();
-  if (typeof text !== 'string' || !text) return text ?? null;
+  if (typeof said !== 'string' || !said) return said ?? null;
+  const text = thorpePrinted(said);
   const segments = linkMentions(text, index, scope, { selfId, structural: false });
   if (segments.length === 1 && segments[0].type === 'text') return text;
   return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
@@ -414,3 +415,4 @@ import AddMark from '../../townPages/AddMark.jsx'; import { TOWN_PAGE_WORDS } fr
 import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay
 import BacksQuill, { useBacksQuillShown } from '../../townPages/BacksQuill.jsx'; // TOWN SECOND 4, STEP 6: the Backs line's quill opens the house's page through the town's door; at the end of the file, so no cited line moves
 import { backsLineHoldsHidden } from '../../../domain/dossier/powerSupport.js'; // TOWN SECOND 4, STEP 6: the old inline editors' write passes the hidden powers' refusal; at the end of the file, so no cited line moves
+import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

@@ -30,7 +30,7 @@ import {
   prominentPair, prominentType, prominentProse,
 } from '../pdf/lib/format.js';
 import { gateFaithEvents } from '../domain/display/faithEventFilter.js';
-import { composeTonightSheet, personTagOf, printsAsWant, secretLeadOf, TONIGHT_COPY } from '../domain/summary/tonightSheet.js';
+import { composeTonightSheet, personTagOf, printsAsWant, secretLeadOf, tonightHeadOf, TONIGHT_COPY } from '../domain/summary/tonightSheet.js';
 import { composeCrisisPage, CRISIS_PAGE_COPY, stakeWordOf } from '../domain/crisis/crisisPage.js';
 // ⛔ ONE HOME PER SENTENCE (STYLE-0 §3's keep-on rules, applied by STYLE-RULINGS-2 B4, 2026-11-09):
 // the crisis page's two print rules are the PDF's, from one module.
@@ -65,12 +65,16 @@ import {
  * ZWNJ (U+200C) strip that format.js's noLig() inserts as a PDF-renderer-only
  * fontkit workaround. Every helper-derived string funnels through here, so the
  * journal markdown never carries the F24 corruption class (invisible characters
- * that break Foundry text search and contaminate copy-paste).
+ * that break Foundry text search and contaminate copy-paste). It also takes out a narration's link marks, prints the
+ * smallest size as the site spells it, and turns the typewriter's marks into a book's (rows 1456, 1463, 1462).
  */
 export function esc(v) {
   if (v == null) return '';
-  return escapeMarkdown(stripZwnj(String(v)));
+  return escapeMarkdown(curlyMarks(thorpePrinted(withoutMarks(stripZwnj(String(v))))));
 }
+
+/** The marks that make a name a link on the settlement's page, taken out: the name alone is left (row 1456). */
+const withoutMarks = (text) => (text.includes('\u27e6') ? tokenizeProse(text).map((seg) => seg.value).join('') : text);
 
 const has = (v) => v != null && v !== '' && !(Array.isArray(v) && v.length === 0);
 
@@ -113,6 +117,7 @@ function overviewPage(vm, { historyPrinted = true } = {}) {
   return md(
     lede(overviewHeadline(o, id)),
     '',
+    o.arrivalScene ? md('', '## Arrival', `> ${esc(o.arrivalScene)}`) : null,
     kv('Tier', id.tier),
     kv('Population', id.population != null ? formatCount(id.population) : id.population),
     kv('Dominant race', id.dominantRace),
@@ -122,9 +127,8 @@ function overviewPage(vm, { historyPrinted = true } = {}) {
     inCrisisRow(o.prosperityInCrisis),
     kv('Safety', o.safety),
     kv('Viability', o.viabilityVerdict ? humanize(o.viabilityVerdict) : null),
-    o.stress.length ? md('', '## Active crises', o.stress.map(x =>
+    o.stress.length ? md('', o.stress.length > 1 ? `## ${TONIGHT_COPY.crises}` : `## ${TONIGHT_COPY.crisis}`, o.stress.map(x =>
       `- **${esc(x.label || 'Crisis')}**: ${esc(x.summary || '')}${x.hook ? ` *Hook: ${esc(x.hook)}*` : ''}`)) : null,
-    o.arrivalScene ? md('', '## Arrival', `> ${esc(o.arrivalScene)}`) : null,
     o.pressureSentence ? md('', `*${esc(o.pressureSentence)}*`) : null,
     o.settlementReason ? md('', '## Settlement Origin', esc(o.settlementReason)) /* TAIL-EXPORTS-PDF-3 (ruling E23, the heading lent): the Overview tab's heading over the same line */ : null,
     // The historical character prints once per journal: on the History page where the variant has
@@ -133,21 +137,16 @@ function overviewPage(vm, { historyPrinted = true } = {}) {
   );
 }
 
-function statePage(vm) {
-  const st = vm.systemState;
-  if (!st) return null;
-  const dims = [
-    ['Resilience', st.resilience], ['Volatility', st.volatility],
-    ['External threat', st.externalThreat], ['Resource pressure', st.resourcePressure],
-  ].filter(([, d]) => d);
-  if (!dims.length) return null;
+/** The Foundations, as the settlement's page of that name prints them (row 1501): the page's own rows, words and order. */
+function foundationsPage(record) {
+  const rows = foundationRowsShown(record);
+  if (!rows.length) return null;
+  const notes = foundationNotesOf(record);
   return md(
-    '| Dimension | Value | Band |',
-    '| --- | --- | --- |',
-    dims.map(([name, d]) => `| ${name} | ${esc(d.value)} | ${esc(d.band || '')} |`),
+    lede(FOUNDATIONS_COPY.sub),
     '',
-    dims.map(([name, d]) => (d.drivers || []).length
-      ? md(`## ${name}: drivers`, d.drivers.map(bullet)) : null),
+    rows.map(row => kv(row.label, row.word)),
+    ...notes.map(n => ['', esc(n)]),
   );
 }
 
@@ -163,7 +162,7 @@ function tonightPage(settlement) {
   // Plot Hooks page; no line points from one page to the other.
   const hookLine = (h) => `- ${esc(h.text)}${h.source ? ` *(${esc(h.source)})*` : ''}`;
   return md(
-    sheet.opening ? md(`## ${sheet.crisis ? TONIGHT_COPY.crisis : TONIGHT_COPY.urgent}`, esc(sheet.opening)) : null,
+    sheet.opening ? md(`## ${tonightHeadOf(sheet)}`, esc(sheet.opening)) : null,
     sheet.people.length ? md('', `## ${TONIGHT_COPY.people}`, sheet.people.map(p =>
       `- **${esc(p.name)}** (${esc(personTagOf(p))})${p.line ? `: ${!printsAsWant(p) ? esc([secretLeadOf(p), p.line].filter(Boolean).join(' ')) : p.sameAs ? `${TONIGHT_COPY.wantsSame} ${esc(p.sameAs)}.` : `${TONIGHT_COPY.wants} ${esc(p.line)}`}` : ''}`)) : null,
     sheet.facts.length ? md('', `## ${TONIGHT_COPY.facts}`, sheet.facts.map(f => `- **${esc(f.label)}**: ${esc(f.text)}`)) : null,
@@ -187,7 +186,7 @@ function crisisJournalPage(settlement) {
     '', `## ${esc(s.line)}`,
     s.summary ? esc(s.summary) : null,
     '', `### ${CRISIS_PAGE_COPY.cast}`,
-    s.cast.length ? castByRole(s.cast, r => (r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name)).map(r => `- **${esc(r.roleLabel)}**: ${esc(r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name)} · ${esc(r.reason)}`) : `- ${CRISIS_PAGE_COPY.nobody}`,
+    s.cast.length ? castByRole(s.cast, r => (r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name)).map(r => `- **${esc(cap(r.roleLabel))}**: ${esc(r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name)} · ${esc(r.reason)}`) : `- ${CRISIS_PAGE_COPY.nobody}`,
     s.stakes.length ? md('', `### ${CRISIS_PAGE_COPY.stakes}`,
       orderByName(s.stakeLines.rows, k => powerNameInSentence(k.factionId, true)).map(k => `- **${esc(powerNameInSentence(k.factionId, true))}** ${CRISIS_PAGE_COPY.stake[stakeWordOf(k.factionId, k.stake)]}: ${esc(k.reason)}.`),
       s.stakeLines.untouched ? `- ${esc(s.stakeLines.untouched)}` : null) : null,
@@ -405,7 +404,7 @@ function resourcesPage(vm) {
     lede(resourcesHeadline(r)),
     '',
     kv('Terrain', r.terrain),
-    kv('Strategic value', typeof r.strategicValue === 'object' ? (r.strategicValue?.label ?? r.strategicValue?.value) : r.strategicValue),
+    kv('Strategic value', strategicValuePrinted(typeof r.strategicValue === 'object' ? (r.strategicValue?.label ?? r.strategicValue?.value) : r.strategicValue)),
     // LEFT-PDF L19: the grounds the houses prove print under the list's own title, as the Resources tab prints them (the
     // view row's `nearbyProven`; a ground used up is in `nearbyDepleted`)
     kv('Nearby resources', orderByName([...(r.nearbyAbundant || []), ...(r.nearbyProven || [])].map((x) => goodNamePrinted(nearbyResourceName(x))), w => w).join(', ')),
@@ -438,7 +437,7 @@ function defensePage(vm, settlement = vm.raw) {
       // dropped its badge by R3-TABS ruling b1); the line prints the house and what it is. @enforced-by tests/pdf/journalForceNoProvenance.test.js
       bullet(typeof f === 'string' ? institutionHouseLabelShownIn(f, settlement) : `${institutionHouseLabelShownIn(f.name || '', settlement)}${f.desc ? `: ${f.desc}` : ''}`)) ) : null,
     (d.criminalOps || []).length ? md('', '## Criminal operations', d.criminalOps.map(o =>
-      `- **${esc(institutionStoredNameShownIn(o.name, settlement))}**${o.note ? `: ${esc(o.note)}` : ''}`)) : null, // the house's stored name, through the door (NAMES BUILD 5)
+      `- **${esc(criminalHouseNameShown(o.name, settlement))}**${o.note ? `: ${esc(o.note)}` : ''}`)) : null, // one house, one name (row 1452)
     (d.vulnerabilities || []).length ? md('', '## Vulnerabilities',
       orderByName(d.vulnerabilities.map(v => (typeof v === 'string' ? v : (v?.label || v?.description || ''))), w => w).map(bullet)) : null,
   );
@@ -587,9 +586,9 @@ export function buildJournalPages(vm, { variant = 'canon_dossier', faithUnlocked
   };
 
   if (inc('overview'))            push('Overview', overviewPage(vm, { historyPrinted: inc('historyFounding') }));
-  if (inc('systemState'))         push('Settlement State', statePage(vm));
+  if (inc('systemState'))         push(FOUNDATIONS_COPY.title, foundationsPage(vm.active || settlement));
   if (inc('tonightAtTheTable'))   push(TONIGHT_COPY.title, tonightPage(settlement));
-  if (inc('tonightAtTheTable'))   push(CRISIS_PAGE_COPY.tab, crisisJournalPage(settlement));
+  if (inc('tonightAtTheTable'))   push(CRISIS_PAGE_COPY.tab, crisisJournalPage(vm.narrativeMode && vm.active ? vm.active : settlement)); // row 1457: the narrated paragraph, as the settlement's page Crisis prints it
   if (inc('npcQuickRef'))         push('NPC Quick Reference', npcQuickRefPage(vm));
   if (inc('notableNpcs')) {
     for (const n of notableNpcs(vm.npcs.sorted || [])) {
@@ -657,3 +656,9 @@ function chainRowsInOrder(rows) {
     sequence: [...new Set(rows.map(c => String(c.status || '')))],
   }).flatMap(g => g.members);
 }
+import { foundationNotesOf, foundationRowsShown, FOUNDATIONS_COPY } from '../domain/display/foundationRowsShown.js'; // row 1501
+import { strategicValuePrinted } from '../domain/display/strategicValuePrinted.js'; // row 1529
+import { curlyMarks } from '../domain/display/curlyMarks.js'; // row 1462
+import { thorpePrinted } from '../domain/display/thorpePrinted.js'; // row 1463
+import { tokenizeProse } from '../lib/entityRefTokenizer.js'; // row 1456
+import { criminalHouseNameShown } from '../domain/display/criminalHouseNameShown.js'; // row 1452

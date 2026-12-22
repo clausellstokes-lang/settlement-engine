@@ -196,7 +196,7 @@ async function institutionsText(seed) {
 const journalInstitutions = (seed) => {
   const s = town(seed);
   const page = buildJournalPages(buildViewModel({ settlement: s }), { settlement: s }).find((p) => p.name === 'Institutions');
-  return String(page?.markdown ?? '').replace(/\\([\\`*_{}[\]()#+\-.!|>~<])/g, '$1').replace(/&#39;/g, "'");
+  return String(page?.markdown ?? '').replace(/\\([\\`*_{}[\]()#+\-.!|>~<])/g, '$1').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"'); // row 1462: the module's marks read as the record's
 };
 
 describe('BAR3-SERVICES-2 batch 2 (SV7): a house is "Stopped" only if every row of it is stopped', () => {

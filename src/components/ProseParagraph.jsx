@@ -36,9 +36,10 @@ import { LOOK_LINK_STYLE } from '../design/organic/lookLink.js'; // ONE LINK FOR
  * @param {boolean} [props.structural]    a structured name (a chip, a row): common-word
  *                                        families (resources, services) may link too
  */
-export function MentionText({ text, selfId = null, structural = false }) {
+export function MentionText({ text: said, selfId = null, structural = false }) {
   const { index, scope } = useDossierEntities();
-  if (typeof text !== 'string' || !text) return text ?? null;
+  if (typeof said !== 'string' || !said) return said ?? null;
+  const text = thorpePrinted(said);
   const segments = linkMentions(text, index, scope, { selfId, structural });
   if (segments.length === 1 && segments[0].type === 'text') return text;
   return (
@@ -69,3 +70,4 @@ export default function ProseParagraph({ text, selfId = null }) {
     </>
   );
 }
+import { thorpePrinted } from '../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

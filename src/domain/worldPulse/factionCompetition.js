@@ -15,7 +15,7 @@ import { memoryWeaveActive } from './relationshipEvolution.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { institutionSentenceNoun } from '../display/institutionSentenceNoun.js';
 import { powerNameInSentence, powerPossessive } from '../display/powerSentenceName.js';
-import { basePowerWordsOf } from '../../data/basePowerNames.js'; // d2's pools: the simpler names' article and number
+import { pluralPowerName } from '../display/pluralPowerName.js'; // a power's number
 import { factionPowerShare01 } from '../factionPowerShare.js';
 import { governingFactionOf } from '../rulingPower.js';
 // ES-5b — a REAL cross-layer pair (INFO→INTERIOR), TAKEN rather than avoided, and
@@ -744,17 +744,16 @@ const CHALLENGE_RANK_REASON = Object.freeze(['{name} {name|is|are} one of the th
 const INSTITUTION_MOVE_REASON = Object.freeze(["{town}'s troubles have given {name} {name|its|their} chance.", "{name} {name|has|have} seen {name|its|their} chance in {town}'s troubles.", 'With {town} in trouble, {name} {name|has|have} room to move.']);
 /** @param {string} line @param {Record<string, string>} x */
 const fillLine = (line, x) => line.replace(/\{(\w+)\}/g, (_, k) => x[k]);
-// d2's pools (the chair's ruling of 2026-12-21): a simpler base name in these lines takes its sentence form
-// (`powerNameInSentence`) and number from the one table (`data/basePowerNames.js :: BASE_POWER_WORDS`): "the Merchants
-// are", "the Military is", "Religion is", and "The Merchants" at a sentence's head. Every other name, an old base name
-// among them, prints as it did: its prose form and the singular verb these lines were written in.
+// A power in these lines takes its article (`powerNameInSentence`) and its number (`pluralPowerName`): "the Merchants are",
+// "the Grain Holders are", "the Military is", "Religion is", and "The Merchants" at a sentence's head (row 1450).
 /** @param {unknown} name @returns {boolean} */
-const manyPower = (name) => basePowerWordsOf(name)?.plural === true;
+const manyPower = (name) => pluralPowerName(String(name ?? ''));
+/** The rival in a sentence, or "its rival" where none is named. @param {string|null|undefined} rival @param {boolean} many @returns {string} */
+const rivalSaid = (rival, many) => (rival ? powerNameInSentence(rival) : many ? 'their rival' : 'its rival');
 /** A line opening on a simpler name's own "the" takes the capital. @param {string} line @returns {string} */
 const headed = (line) => line.replace(/^the /, 'The ');
-/** `{name|one|many}`: the power's verb or pronoun in its number. `{who|one|many}`: a verb these lines wrote plural for
- * every name ("from {name}, who want"), singular only for a simpler name the table marks singular, so an old name prints as
- * it did. @param {string} line @param {boolean} many @param {boolean} [single] @returns {string} */
+/** `{name|one|many}`: the power's verb or pronoun in its number. `{who|one|many}`: the same for
+ * "from {name}, who want". @param {string} line @param {boolean} many @param {boolean} [single] @returns {string} */
 const agree = (line, many, single = false) => line.replace(/\{name\|([^|{}]*)\|([^|{}]*)\}/g, (_, one, more) => (many ? more : one)).replace(/\{who\|([^|{}]*)\|([^|{}]*)\}/g, (_, one, more) => (single ? one : more));
 /** A pool line drawn, agreed and filled. @param {string} line @param {Record<string, string>} x @param {boolean} many @param {boolean} [single] @returns {string} */
 const sayLine = (line, x, many, single = false) => headed(fillLine(agree(line, many, single), x));
@@ -766,10 +765,10 @@ function candidateBase(/** @type {any} */ { item, entry, state, tick, candidateT
   const verb = factionVerbPhrase(candidateType, many);
   const id = `candidate.faction.${stablePart(candidateType)}.${stablePart(state.factionId)}.${tick}`;
   const pool = POWER_ACTION_SUMMARY[candidateType];
-  const said = powerNameInSentence(state.name); const rival = powerNameInSentence(say.rival || 'its rival');
+  const said = powerNameInSentence(state.name); const rival = rivalSaid(say.rival, many);
   // COHERENCE-POWERS-6 item 8: {targetS} is the suppressed institution's possessive via the leaf, never a literal "'s" ("the craft guilds'", not "craft guilds's")
   const fill = { town: townNameOf(item), pref: state.governmentPreference.replace(/_/g, ' '), target: 'institution', law: 'its own laws', ...say, name: said, nameS: powerPossessive(said), rival, rivalS: powerPossessive(rival), targetS: powerPossessive(say.target ?? 'institution') };
-  const summary = pool ? sayLine(pickLine(pool, id), fill, many, basePowerWordsOf(state.name)?.plural === false) : headed(`${said} ${verb.doing} in ${fill.town}.`);
+  const summary = pool ? sayLine(pickLine(pool, id), fill, many, !many) : headed(`${said} ${verb.doing} in ${fill.town}.`);
   return {
     id,
     type: 'faction',
@@ -1062,8 +1061,8 @@ function rivalryOrExhaustionCandidate(item, entry, state, tick, legitimacyPressu
     severity,
     probability: 0.08 + severity * 0.3,
     applyMode: severity >= 0.7 ? 'proposal' : 'auto',
-    reasons: [`With ${townNameOf(item)} unsettled, ${powerNameInSentence(state.name)} ${manyPower(state.name) ? 'see their' : 'sees its'} chance against ${powerNameInSentence(rivalName || 'its rival')}.`],
-    say: { rival: rivalName || 'its rival' },
+    reasons: [`With ${townNameOf(item)} unsettled, ${powerNameInSentence(state.name)} ${manyPower(state.name) ? 'see their' : 'sees its'} chance against ${rivalSaid(rivalName, manyPower(state.name))}.`],
+    say: rivalName ? { rival: rivalName } : {},
     factionPatch: {
       momentum: clamp01((state.momentum || 0) + severity * 0.1),
       exhaustion: clamp01((state.exhaustion || 0) + severity * 0.06),
