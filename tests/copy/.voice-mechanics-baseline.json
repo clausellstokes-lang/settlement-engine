@@ -63,10 +63,6 @@
   "em": 2,
   "bang": 0
  },
- "src/domain/compendium/generated/compendiumData.generated.js": {
-  "em": 2,
-  "bang": 0
- },
  "src/domain/content/customContentManifest.generated.js": {
   "em": 22,
   "bang": 0

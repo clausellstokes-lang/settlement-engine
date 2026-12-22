@@ -68,18 +68,39 @@ const BASE = JSON.parse(readFileSync(join(here, 'compendiumEntryCensus.base.json
 const SHUT = new Set(Object.values(DOOR_OPERATIONS).flat().filter((op) => !operationShown(op)).map((op) => `op-${slug(op)}`));
 // An entry's name the join reworded by ruling since this lane's base (the words a visitor reads are the newer ruling's),
 // by id: the census still holds every entry by id, section and name.
-const RENAMED = Object.freeze({ 'op-generatesettlement': 'Forge a settlement' });
+const RENAMED = Object.freeze({ 'op-generatesettlement': 'Forge a settlement', 'route-mountain-pass': 'Mountain pass',
+  'rel-trade-partner': 'Trade partner', 'rel-cold-war': 'Cold war', 'ladder-pantheon-rank': 'A god’s rank',
+  // rows 1319 to 1345: the systems under the names the Realm's rules give them
+  'system-doctrine': 'Supply-line war', 'system-upswing': 'Recovery and boom', 'system-resources': 'Resource discovery',
+  'system-generosity': 'Aid and generosity', 'system-peace': 'Causes of war and peace', 'system-navy': 'Sea lanes',
+  'system-convergence': 'Intervention', 'system-lifecycle': 'New & lost steadings', 'system-distancepricednews': 'News and distance',
+  'system-spatialconsequence': 'Where harm falls', 'system-provenance': 'Causes on record', 'system-urbanfabric': 'Quarters with a past',
+  'system-npcgrowth': 'People who change', 'system-npcladder': 'Rivals for rank', 'system-traditions': 'Feasts and customs',
+  'system-roads': 'Travellers on the roads' });
+// Entries the second pass takes off the pages (rows 1321, 1358), and those it writes under another address or adds
+// (rows 1364, 1372, 1374), each where it stands in the index.
+const GONE = new Set(['arcane-magic-suppression', 'arcane-arcane-criminal-ecosystem', 'arcane-religion-governance',
+  'arcane-magic-faith-unified', 'system-corruption', 'system-infostatecraft', 'xset-cross-settlement-conflicts',
+  'xset-bidirectional-cascade', 'xset-delink-cleanup']);
+const row = (id, term, section) => ({ id, term, section });
+const REPLACED = Object.freeze({
+  'arcane-magic-as-economic-buffer': [row('arcane-what-magic-can-make-up-for', 'What magic can make up for', 'magic-and-religion')],
+  'xset-npc-contacts': [row('xset-contacts', 'Contacts', 'neighbours'), row('xset-conflicts', 'Conflicts', 'neighbours'),
+    row('xset-renaming', 'Renaming', 'neighbours'), row('xset-ending-a-link', 'Ending a link', 'neighbours')],
+});
+const ADDED_AFTER = Object.freeze({ 'rel-neutral': [row('rel-vassal', 'Vassal', 'neighbours'), row('rel-criminal-network', 'Criminal network', 'neighbours')] });
+const kept = BASE.entries.filter((e) => !SHUT.has(e.id));
 const PIN = {
-  entries: BASE.entries.filter((e) => !SHUT.has(e.id)).map((e) => (RENAMED[e.id] ? { ...e, term: RENAMED[e.id] } : e)),
-  anchors: Object.fromEntries(Object.entries(BASE.anchors).map(([page, ids]) => [page, ids.filter((id) => !SHUT.has(id))])),
+  entries: kept.flatMap((e) => (GONE.has(e.id) ? [] : REPLACED[e.id] || [RENAMED[e.id] ? { ...e, term: RENAMED[e.id] } : e, ...(ADDED_AFTER[e.id] || [])])),
+  anchors: Object.fromEntries(Object.entries(BASE.anchors).map(([page, ids]) => [page, ids.filter((id) => !SHUT.has(id) && !GONE.has(id))])),
 };
 // THE ONE LIST (second pass, rows 1249 to 1251): what stood twice, or under a name no page prints, left, and the three crises took the
 // address of their own stored kind. Every other entry of the base is still reached by its id, on its own section, under the name its
 // page prints now (tests/ui/compendiumOneList.test.jsx reads the names).
-const GONE = new Set(['econ-prosperity-tiers', 'econ-priority-sliders', 'econ-supply-chains', 'econ-coherence-check',
+const ONE_LIST_GONE = new Set(['econ-prosperity-tiers', 'econ-priority-sliders', 'econ-supply-chains', 'econ-coherence-check',
   'living-advance-time', 'living-the-self-ending-war', 'living-the-living-pantheon', 'living-the-chronicle',
   'stress-plague', 'stress-siege', 'stress-political-fracture']);
-PIN.entries = PIN.entries.filter((e) => !GONE.has(e.id));
+PIN.entries = PIN.entries.filter((e) => !ONE_LIST_GONE.has(e.id));
 PIN.count = PIN.entries.length;
 
 afterEach(cleanup);
@@ -148,11 +169,15 @@ describe('the Compendium entry census (every entry reachable from the hub, entry
     const got = census();
     if (process.env.CENSUS_RECORD === '1') console.log(JSON.stringify({ count: got.length, entries: got }, null, 1));
     // Each withheld operation was a base entry, so the door takes out exactly its own and nothing else.
-    expect(BASE.count - PIN.count).toBe(SHUT.size + GONE.size);
+    expect(BASE.count - kept.length).toBe(SHUT.size);
     expect(got.length).toBeGreaterThan(PIN.count);
     const section = new Map(got.map((e) => [e.id, e.section]));
     expect(PIN.entries.filter((e) => section.get(e.id) !== e.section)).toEqual([]);
-    expect(got.filter((e) => GONE.has(e.id))).toEqual([]);
+    // Each entry the later rows rename, replace or add prints the term they give it.
+    const term = new Map(got.map((e) => [e.id, e.term]));
+    const worded = new Set([...Object.keys(RENAMED), ...[...Object.values(REPLACED), ...Object.values(ADDED_AFTER)].flat().map((e) => e.id)]);
+    expect(PIN.entries.filter((e) => worded.has(e.id) && term.get(e.id) !== e.term)).toEqual([]);
+    expect(got.filter((e) => GONE.has(e.id) || ONE_LIST_GONE.has(e.id))).toEqual([]);
     expect(got.length).toBe(COMPENDIUM_INDEX.length + distinctInstitutions().length);
   }, 120_000);
   it('keeps every element id of the hub and of each section page (no anchor lost)', () => {

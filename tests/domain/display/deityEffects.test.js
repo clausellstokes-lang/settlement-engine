@@ -80,13 +80,13 @@ describe('describeDeityEffects — per-axis', () => {
 
   test('evil → corruption onset string', () => {
     expect(describeDeityEffects({ alignmentAxis: 'evil' })).toContain(
-      'Evil-aligned worship lets corruption take root even without organized crime',
+      'Under an evil god, corruption can take root even without organized crime.',
     );
   });
 
   test('good → corruption purge string', () => {
     expect(describeDeityEffects({ alignmentAxis: 'good' })).toContain(
-      'Good-aligned worship exposes corruption and favors incorruptible successors',
+      'Under a good god, institutions expose corruption and choose honest successors.',
     );
   });
 
@@ -96,13 +96,13 @@ describe('describeDeityEffects — per-axis', () => {
   // inert to the read.
   test('warlike (derived from evil alignment) → aggression string', () => {
     expect(describeDeityEffects({ alignmentAxis: 'evil', temperamentAxis: 'warlike' })).toContain(
-      "A warlike creed raises the realm's aggression",
+      'A warlike god makes war likelier.',
     );
   });
 
   test('peacelike (derived from good alignment) → aggression-tempering string', () => {
     expect(describeDeityEffects({ alignmentAxis: 'good', temperamentAxis: 'peacelike' })).toContain(
-      "A peacelike creed tempers the realm's aggression",
+      'A peaceful god makes it less likely.',
     );
   });
 
@@ -132,8 +132,8 @@ describe('describeDeityEffects — per-axis', () => {
   test('a full war-god lists alignment, temperament, rank, and magic in order', () => {
     const out = describeDeityEffects({ alignmentAxis: 'evil', temperamentAxis: 'warlike', rankAxis: 'major' });
     expect(out).toEqual([
-      'Evil-aligned worship lets corruption take root even without organized crime',
-      "A warlike creed raises the realm's aggression",
+      'Under an evil god, corruption can take root even without organized crime.',
+      'A warlike god makes war likelier.',
       'A major orthodoxy anchors religious authority',
       'A major orthodoxy tightens magic legality: the art is openly opposed',
     ]);
@@ -141,11 +141,11 @@ describe('describeDeityEffects — per-axis', () => {
 
   // ── B5: the 4th axis (lawful/chaotic) → law_order ──────────────────────────
   test('lawful → strengthens law and order', () => {
-    expect(describeDeityEffects({ lawAxis: 'lawful' })).toContain('A lawful creed strengthens law and order');
+    expect(describeDeityEffects({ lawAxis: 'lawful' })).toContain('A lawful god strengthens order.');
   });
 
   test('chaotic → erodes order, tolerates corruption', () => {
-    expect(describeDeityEffects({ lawAxis: 'chaotic' })).toContain('A chaotic creed erodes order and tolerates corruption');
+    expect(describeDeityEffects({ lawAxis: 'chaotic' })).toContain('A chaotic god weakens it, and people put up with more corruption.');
   });
 
   test('a law-neutral deity (or a legacy 3-axis deity with no lawAxis) says nothing about law', () => {
@@ -159,11 +159,11 @@ describe('describeDeityEffects — per-axis', () => {
   test('law string is APPENDED last, leaving the first four axes order stable', () => {
     const out = describeDeityEffects({ alignmentAxis: 'evil', temperamentAxis: 'warlike', rankAxis: 'major', lawAxis: 'chaotic' });
     expect(out).toEqual([
-      'Evil-aligned worship lets corruption take root even without organized crime',
-      "A warlike creed raises the realm's aggression",
+      'Under an evil god, corruption can take root even without organized crime.',
+      'A warlike god makes war likelier.',
       'A major orthodoxy anchors religious authority',
       'A major orthodoxy tightens magic legality: the art is openly opposed',
-      'A chaotic creed erodes order and tolerates corruption',
+      'A chaotic god weakens it, and people put up with more corruption.',
     ]);
   });
 

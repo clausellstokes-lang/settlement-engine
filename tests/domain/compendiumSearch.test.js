@@ -61,7 +61,7 @@ describe('searchCompendium', () => {
 
   it('matches relationship types from the shared data', () => {
     const res = searchCompendium('cold war');
-    expect(res[0].term).toBe('Cold War');
+    expect(res[0].term).toBe('Cold war');
     expect(res[0].tab).toBe('neighbour');
   });
 

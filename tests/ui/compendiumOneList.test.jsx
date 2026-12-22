@@ -22,7 +22,7 @@ const LIST = compendiumGlobalSearchIndex();
 // Hidden as the build stands (the maker's own page, the Operations section), and the A to Z, which prints the list itself.
 const OPEN = COMPENDIUM_SECTIONS.filter((s) => !['custom', 'operations', 'az'].includes(s.tab));
 /** A name as a row prints it, without the note a page sets after it ("Realistic Regional · default"). */
-const printed = (el) => (el.firstChild?.textContent || '').trim().replace(/ · default$/, '');
+const printed = (el) => (el.firstChild?.textContent || '').trim().replace(/ \(the default\)$/, '');
 const curl = (s) => s.replace(/'/g, '\u2019');
 const straight = (s) => s.replace(/\u2019/g, "'");
 
@@ -49,7 +49,7 @@ describe('every name every open section prints is one entry of the list', () => 
   it('the words a reader meets on a settlement\'s page are found, and the four names no page prints are gone', () => {
     const first = (q) => matchCompendium(q, LIST)[0];
     for (const [q, kind] of [['Struggling', 'Prosperity'], ['Secure', 'Food security'], ['Tolerated', 'Public legitimacy'], ['Desert', 'Size and region'],
-      ['Norse', 'Magic and religion'], ['Under siege', 'Crisis'], ['Wartime', 'Crisis'], ['Disease outbreak', 'Crisis'], ['Coup', 'Powers']]) {
+      ['Norse-inspired', 'Magic and religion'], ['Under siege', 'Crisis'], ['Wartime', 'Crisis'], ['Disease outbreak', 'Crisis'], ['Coup', 'Powers']]) {
       expect([q, matchCompendium(q, LIST).find((e) => e.term === q)?.category]).toContain(q);
       expect(first(q)?.term.toLowerCase(), q).toContain(q.toLowerCase());
       expect(matchCompendium(q, LIST).some((e) => e.term === q && [kind, 'Magic legality'].includes(e.category)), q).toBe(true);
@@ -72,7 +72,7 @@ describe('an entry\'s own address opens the page at the entry', () => {
     Element.prototype.scrollIntoView = had;
     return { container, seen };
   };
-  for (const [id, name] of [['arch-merchant-republic', 'Merchant Republic'], ['stress-famine', 'Famine'], ['rel-cold-war', 'Cold War'], ['level-stability-critical', 'Critical'], ['level-strain-critical', 'Critical']]) {
+  for (const [id, name] of [['arch-merchant-republic', 'Merchant Republic'], ['stress-famine', 'Famine'], ['rel-cold-war', 'Cold war'], ['level-stability-critical', 'Critical'], ['level-strain-critical', 'Critical']]) {
     it(id, () => {
       const { seen } = open({ routeEntry: id });
       const at = seen.at(-1);

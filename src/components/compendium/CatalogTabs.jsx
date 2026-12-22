@@ -8,7 +8,8 @@ import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compend
 import Button from '../primitives/Button.jsx';
 import { SectionIndex, RollGroup, RollRow, RollFacts, NamedList, classAnchor, searchHolder } from './CompendiumRoll.jsx';
 import {
-  ARCANE_CARDS, CRISES, CROSS_HEAD, CROSS_SYSTEMS, EXPORTS_IMPORTS, SIZE_READING, THREATS, TRADE_ROUTES, axisName, cap, landName, sizeName, sizePeople,
+  CRISES, CROSS_HEAD, CROSS_SYSTEMS, CULTURE_HEAD, EXPORTS_IMPORTS, GODS_HEAD, SIZE_READING, THREATS, TRADE_ROUTES, WORKS_HEAD, WORKS_TEXT, cap, landName,
+  sizeName, sizePeople,
 } from '../../domain/compendium/sectionLists.js';
 import { REALM_LADDERS } from '../../domain/compendium/searchIndex.js';
 // The reader's word for a size (P38, 2026-12-06): the generated artifact keeps the token-cased
@@ -37,24 +38,25 @@ const laddersFor = (tab) => (CD.bandLadders || []).filter((l) => l.tab === tab);
 // the words as the page printed them.
 export function TiersTab({ _search='' }) {
   return <>
-    <div id="tiers" className="sg-prose cx-note"><p>A settlement's size sets its population range, the most institutions it can hold, and which kinds of institution it can have.</p></div>
+    <div id="tiers" className="sg-prose cx-note"><p>A settlement’s size sets its population and which institutions it can have.</p></div>
+    <h2 id="sizes">Sizes</h2>
     <dl className="sg-fields cx-side">
       {/* P19 (2026-12-06): each tier row is its own landing, as each institution row is,
           so /compendium/tier-village opens on the Village row (searchIndex.js anchors here). */}
       {CD.tiers.map((t) => (
-        <div key={t.id} id={`tier-${t.id}`}><dt>{sizeName(t)}<span className="cx-pop">{sizePeople(t)} pop.</span></dt><dd>{SIZE_READING[t.id] || ''}</dd></div>))}
+        <div key={t.id} id={`tier-${t.id}`}><dt>{sizeName(t)}<span className="cx-pop">population {sizePeople(t)}</span></dt><dd>{SIZE_READING[t.id] || ''}</dd></div>))}
     </dl>
     <h2 id="trade-routes">Trade routes</h2>
     <dl className="sg-fields cx-side">
       {TRADE_ROUTES.map(([name,desc])=>(<div key={name}><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
-    <h2 id="threat">Monster threat</h2>
-    <div className="sg-prose cx-note"><p>Chosen in Forge under Regional threat, or rolled when a settlement is forged.</p></div>
+    <h2 id="threat">Regional threat</h2>
+    <div className="sg-prose cx-note"><p>How dangerous the country around a settlement is. More danger makes walls, a militia and a siege more likely.</p></div>
     <dl className="sg-fields cx-side">
       {THREATS.map(([name,desc])=>(<div key={name} className="cx-long"><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
     <h2 id="terrain">Terrain</h2>
-    <div className="sg-prose cx-note"><p>Terrain shapes which resources lie near, how much food a settlement must import, and which kind of calamity it draws.</p></div>
+    <div className="sg-prose cx-note"><p>Terrain shapes which resources lie near, which institutions are likely, and how much food must be brought in.</p></div>
     <dl className="sg-fields cx-side">
       {orderByName(CD.terrain, landName).map((t)=>(<div key={t.id}><dt>{landName(t)}</dt><dd>{t.reading}</dd></div>))}
     </dl>
@@ -199,13 +201,14 @@ export function PowerTab_({ search='' }) {
 // `cultures`), its note and a roll of its names (a name with no text of its own is a plain row). The words as the page
 // printed them. UNDER A SEARCH the rows shown are the rows the page showed before its rebuild: each axis, entry, ladder
 // (whole) and culture by its own printed text, as the panel's in-place filter kept or hid each of them.
-const FAITH_HEAD = 'Deity axes';
-// `doors`: what the scale's line waits behind, its mark at the line's end; `children`: what stands in the part after the levels.
-function LadderClass({ l, doors, children }) {
+// `doors`: what the scale's line waits behind; its mark at the line's end, or with `own` on a line of its own.
+// `children`: what stands in the part after the levels.
+function LadderClass({ l, doors, own, children }) {
   return (
     <section>
       <h2 id={classAnchor(l.concept)}>{l.concept}</h2>
-      <p>{l.blurb}{doors && <UnderDevelopmentMark doors={doors} />}</p>
+      <p>{l.blurb}{doors && !own && <UnderDevelopmentMark doors={doors} />}</p>
+      {doors && own && <p><UnderDevelopmentMark doors={doors} block /></p>}
       <ul className="cx-roll">
         {l.levels.map((v) => (
           <RollRow key={v.name} name={v.name}>{v.reading}</RollRow>))}
@@ -217,57 +220,45 @@ function LadderClass({ l, doors, children }) {
 export function ArcaneTab({ search='' }) {
   const faith = CD.faith;
   const holds = searchHolder(search);
-  const axes = faith.axes.filter((a) => holds(`${axisName(a)}${a.lines.join('')}`));
-  const showFaith = axes.length > 0 || holds(`${FAITH_HEAD}${faith.authorship}${faith.temperNote}`);
-  const ladders = (anchor) => laddersFor('arcane').filter((l) => l.anchor === anchor && holds(ladderText(l)));
-  const faithLadders = ladders('faith');
-  const magicLadders = ladders('magic');
-  const cards = orderByName(ARCANE_CARDS, ([title]) => title).filter(([title, text]) => holds(`${title}${text}`));
-  const showMagic = cards.length > 0 || holds('Magic');
-  // "Mixed" is none of the cultures: it stands first (LISTS 113).
-  const cultures = [...CD.cultures.values.filter((c) => c.id === 'mixed'), ...orderByName(CD.cultures.values.filter((c) => c.id !== 'mixed'), (c) => c.label)].filter((c) => holds(c.label));
-  const showCultures = cultures.length > 0 || holds(`Cultures${CD.cultures.note}`);
-  const ladderPart = (l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length, body: <LadderClass key={l.id} l={l} /> });
-  // The parts A to Z by heading, one list for the index and the page; what waits on a closed door (the gods) after them (LISTS 111).
+  const axes = faith.axes.filter((a) => holds(`${a.label}${a.lines.join('')}`));
+  const showFaith = axes.length > 0 || holds(`${GODS_HEAD}${faith.authorship}`);
+  const ladders = (id) => laddersFor('arcane').filter((l) => l.id === id && holds(ladderText(l)));
+  const showMagic = holds(`${WORKS_HEAD}${WORKS_TEXT}`);
+  // A to Z by the name printed; "Mixed", which is none of them, last.
+  const cultures = [...orderByName(CD.cultures.values.filter((c) => c.id !== 'mixed'), (c) => c.label), ...CD.cultures.values.filter((c) => c.id === 'mixed')].filter((c) => holds(c.label));
+  const showCultures = cultures.length > 0 || holds(`${CULTURE_HEAD}${CD.cultures.note}`);
+  const ladderPart = (l, doors) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length, body: <LadderClass key={l.id} l={l} doors={doors} own /> });
+  // The parts in an order that means something: what stands in every settlement first, the gods, which wait on a closed door, last.
   const parts = [
-    ...orderByName([
-      ...magicLadders.map(ladderPart),
-      ...(showMagic ? [{ id: 'magic', word: 'Magic', count: cards.length, body: (
-        <section key="magic">
-          <h2 id="magic">Magic</h2>
-          {cards.length > 0 && (
-            <ul className="cx-roll">
-              {cards.map(([title, text]) => (
-                <RollRow key={title} name={title}><p>{text}</p></RollRow>))}
-            </ul>)}
-        </section>) }] : []),
-      ...(showCultures ? [{ id: 'cultures', word: 'Cultures', count: cultures.length, body: (
-        <section key="cultures">
-          <h2 id="cultures">Cultures</h2>
-          <p>{CD.cultures.note}</p>
-          {cultures.length > 0 && (
-            <ul className="cx-roll">
-              {cultures.map((c) => <RollRow key={c.id} name={c.label} />)}
-            </ul>)}
-        </section>) }] : []),
-    ], (k) => k.word),
-    ...orderByName([
-      /* THE DEITY AXES (owner doctrine: no premade roster; a custom
-          deity is authored on these four axes, projected from DEITY_AXIS_EFFECTS). */
-      ...(showFaith ? [{ id: 'faith', word: FAITH_HEAD, count: axes.length, body: (
-        <section key="faith">
-          <h2 id="faith">{FAITH_HEAD}</h2>
-          {/* The entry names custom-content authoring and the living pantheon, both closed (lib/underDevelopment.js): the mark at its end. */}
-          <p>{faith.authorship}<UnderDevelopmentMark doors={[DOOR.CUSTOM_CONTENT, DOOR.REALM]} /></p>
-          {axes.length > 0 && (
-            <ul className="cx-roll">
-              {axes.map((a) => (
-                <RollRow key={a.id} name={axisName(a)}>{a.lines.map((line, i) => <p key={i}>{line}</p>)}</RollRow>))}
-            </ul>)}
-          <p>{faith.temperNote}</p>
-        </section>) }] : []),
-      ...faithLadders.map(ladderPart),
-    ], (k) => k.word),
+    ...ladders('magic-level').map((l) => ladderPart(l)),
+    ...ladders('magic-legality').map((l) => ladderPart(l)),
+    ...(showMagic ? [{ id: 'magic', word: WORKS_HEAD, count: null, body: (
+      <section key="magic">
+        <h2 id="magic">{WORKS_HEAD}</h2>
+        <p>{WORKS_TEXT}</p>
+      </section>) }] : []),
+    ...(showCultures ? [{ id: 'cultures', word: CULTURE_HEAD, count: cultures.length, body: (
+      <section key="cultures">
+        <h2 id="cultures">{CULTURE_HEAD}</h2>
+        <p>{CD.cultures.note}</p>
+        {cultures.length > 0 && (
+          <ul className="cx-roll cx-names">
+            {cultures.map((c) => <RollRow key={c.id} name={c.label} />)}
+          </ul>)}
+      </section>) }] : []),
+    /* THE GODS (owner doctrine: no premade roster; a custom deity is authored, projected from DEITY_AXIS_EFFECTS). */
+    ...(showFaith ? [{ id: 'faith', word: GODS_HEAD, count: axes.length, body: (
+      <section key="faith">
+        <h2 id="faith">{GODS_HEAD}</h2>
+        {/* Custom content and the living pantheon are both closed (lib/underDevelopment.js): the mark on a line of its own. */}
+        <p>{faith.authorship}<UnderDevelopmentMark doors={[DOOR.CUSTOM_CONTENT, DOOR.REALM]} block /></p>
+        {axes.length > 0 && (
+          <ul className="cx-roll">
+            {axes.map((a) => (
+              <RollRow key={a.id} name={a.label}>{a.lines.map((line, i) => <p key={i}>{line}</p>)}</RollRow>))}
+          </ul>)}
+      </section>) }] : []),
+    ...ladders('pantheon-rank').map((l) => ladderPart(l, DOOR.REALM)),
   ];
   return <>
     <SectionIndex items={parts.map(({ id, word, count }) => ({ id, word, count }))} />
@@ -323,7 +314,7 @@ export function StressTab({ search='' }) {
 // page showed before its rebuild: a relationship by its label or effect (the typed string as given) and by its printed
 // text (the string trimmed), as the section's own filter and the panel's in-place filter kept it; a system by its
 // printed text; a class's head and lead shown when a row shows or they hold the string.
-const NEIGHBOUR_LEAD = "Before a settlement is forged, each neighbour's relationship shapes its economy, the weight of its powers, and which institutions it is likely to hold.";
+const NEIGHBOUR_LEAD = 'How two settlements of one campaign can stand to each other, and what passes between them.';
 export function NeighbourTab({ search='' }) {
   const holds = searchHolder(search);
   const rels = orderByName(CD.relationships.entries, (r) => r.label)
@@ -335,6 +326,8 @@ export function NeighbourTab({ search='' }) {
     {showRels && (
       <section id="neighbours" className="cx-anchor">
         <p>{NEIGHBOUR_LEAD}</p>
+        {/* The ties open with the Realm (lib/underDevelopment.js): the mark on a line of its own. */}
+        <p><UnderDevelopmentMark doors={DOOR.REALM} block /></p>
         {rels.length > 0 && (
           <ul className="cx-roll">
             {rels.map((r) => <RollRow key={r.id} name={r.label}>{r.effect}</RollRow>)}

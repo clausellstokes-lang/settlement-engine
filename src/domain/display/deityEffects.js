@@ -88,14 +88,14 @@ export const DEITY_AXIS_EFFECTS = Object.freeze({
       // sign −1 ⇒ drives the ONSET side.
       direction: DEITY_CORRUPTION_TUNING.axisSign.evil,
       magnitude: DEITY_CORRUPTION_TUNING.span,
-      effect: 'Evil-aligned worship lets corruption take root even without organized crime',
+      effect: 'Under an evil god, corruption can take root even without organized crime.',
     }),
     good: Object.freeze({
       system: 'corruption',
       // sign +1 ⇒ drives the EXPOSURE side.
       direction: DEITY_CORRUPTION_TUNING.axisSign.good,
       magnitude: DEITY_CORRUPTION_TUNING.span,
-      effect: 'Good-aligned worship exposes corruption and favors incorruptible successors',
+      effect: 'Under a good god, institutions expose corruption and choose honest successors.',
     }),
   }),
   temperament: Object.freeze({
@@ -103,13 +103,13 @@ export const DEITY_AXIS_EFFECTS = Object.freeze({
       system: 'aggression',
       direction: DEITY_TEMPER_SIGN.warlike,
       magnitude: AGGRESSION_TUNING.W_DEITY,
-      effect: "A warlike creed raises the realm's aggression",
+      effect: 'A warlike god makes war likelier.',
     }),
     peacelike: Object.freeze({
       system: 'aggression',
       direction: DEITY_TEMPER_SIGN.peacelike,
       magnitude: AGGRESSION_TUNING.W_DEITY,
-      effect: "A peacelike creed tempers the realm's aggression",
+      effect: 'A peaceful god makes it less likely.',
     }),
   }),
   rank: Object.freeze({
@@ -138,13 +138,13 @@ export const DEITY_AXIS_EFFECTS = Object.freeze({
       system: 'law_order',
       direction: DEITY_LAW_TUNING.axisSign.lawful,
       lawOrderLift: DEITY_LAW_TUNING.axisSign.lawful * DEITY_LAW_TUNING.lawOrderSwing,
-      effect: 'A lawful creed strengthens law and order',
+      effect: 'A lawful god strengthens order.',
     }),
     chaotic: Object.freeze({
       system: 'law_order',
       direction: DEITY_LAW_TUNING.axisSign.chaotic,
       lawOrderLift: DEITY_LAW_TUNING.axisSign.chaotic * DEITY_LAW_TUNING.lawOrderSwing,
-      effect: 'A chaotic creed erodes order and tolerates corruption',
+      effect: 'A chaotic god weakens it, and people put up with more corruption.',
     }),
   }),
   // WR-2's finite domain contract. The signed pressure is the read-side engine

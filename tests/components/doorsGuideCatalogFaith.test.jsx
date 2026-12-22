@@ -34,14 +34,14 @@ beforeEach(() => { H.open = null; });
 afterEach(cleanup);
 
 describe('the Magic & Religion tab, the doors closed', () => {
-  test('the mark ends the authorship entry and stands nowhere else', () => {
+  test('the mark ends the authorship entry, and stands besides on a god\'s rank alone (row 1363)', () => {
     expect(typeof ENTRY).toBe('string');
     expect(ENTRY.length).toBeGreaterThan(0);
     const { container } = render(<ArcaneTab />);
     const p = entryP(container);
     expect(p.textContent).toBe(`${ENTRY}${M}`);
     expect(p.querySelector('[data-under-development-mark]').previousSibling.textContent).toBe(ENTRY);
-    expect(marks(container).length).toBe(1);
+    expect(marks(container).length).toBe(2);
   });
 
   test('either door opened alone: the mark stays', () => {
@@ -49,7 +49,8 @@ describe('the Magic & Religion tab, the doors closed', () => {
       H.open = names;
       const { container } = render(<ArcaneTab />);
       expect(entryP(container).textContent, names[0]).toBe(`${ENTRY}${M}`);
-      expect(marks(container).length, names[0]).toBe(1);
+      // Custom content opened alone leaves both parts on the closed Realm; the Realm opened alone leaves the gods' (row 1363).
+      expect(marks(container).length, names[0]).toBe(names[0] === DOOR.REALM ? 1 : 2);
       cleanup();
     }
   });

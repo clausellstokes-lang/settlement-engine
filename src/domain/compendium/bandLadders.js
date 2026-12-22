@@ -119,9 +119,9 @@ const OUTLOOK_LEVELS = Object.freeze([
  * @type {ReadonlyArray<BandLevel>}
  */
 const PANTHEON_RANK_LEVELS = Object.freeze([
-  { name: 'Cult',  reading: 'A fringe following, with fewer than two settlement seats.' },
-  { name: 'Minor', reading: 'Two or three settlement seats.' },
-  { name: 'Major', reading: 'Four or more settlement seats, and only a major god can shift a realm\'s magic legality.' },
+  { name: 'Cult',  reading: 'One settlement or none. It has little authority.' },
+  { name: 'Minor', reading: 'Two or three settlements. It gives religion some authority.' },
+  { name: 'Major', reading: 'Four or more settlements. It gives religion great authority, and can make the law on magic stricter.' },
 ]);
 
 /**
@@ -131,10 +131,10 @@ const PANTHEON_RANK_LEVELS = Object.freeze([
  * @type {ReadonlyArray<BandLevel>}
  */
 const MAGIC_LEVEL_LEVELS = Object.freeze([
-  { name: 'None',   reading: 'Magic is disabled in this world. There is no magical economy.' },
-  { name: 'Low',    reading: 'A magic priority at or below 25. Magic is rare and limited.' },
-  { name: 'Medium', reading: 'A magic priority up to 65. A moderate, everyday presence.' },
-  { name: 'High',   reading: 'A magic priority above 65. Magic is broad and pervasive.' },
+  { name: 'None',   reading: 'There is no magic in the world.' },
+  { name: 'Low',    reading: 'Magic priority up to 25. Magic is rare and limited.' },
+  { name: 'Medium', reading: 'Magic priority up to 65. Magic is an everyday presence.' },
+  { name: 'High',   reading: 'Magic priority above 65. Magic is everywhere.' },
 ]);
 
 /**
@@ -146,7 +146,7 @@ const MAGIC_LEVEL_LEVELS = Object.freeze([
 const MAGIC_LEGALITY_LEVELS = Object.freeze([
   { name: 'Forbidden',  reading: 'Magic is outlawed; practising it is a crime.' },
   { name: 'Restricted', reading: 'Magic is tightly controlled, permitted only in narrow licensed forms.' },
-  { name: 'Regulated',  reading: 'Magic is legal but overseen, with rules on who may practice and how.' },
+  { name: 'Regulated',  reading: 'Magic is legal but overseen, with rules on who may practise and how.' },
   { name: 'Tolerated',  reading: 'Magic is accepted as an ordinary part of life.' },
   { name: 'Celebrated', reading: 'Magic is embraced and openly honoured.' },
 ]);
@@ -244,12 +244,12 @@ const LADDER_META = Object.freeze([
     blurb: 'How far the populace accepts the ruling power, on a 0 to 100 scale built from prosperity, safety, defence, and food. It scales how well the ruling power performs and, inversely, how much room crime finds.' },
   { id: 'capture', concept: 'Criminal capture', tab: 'power', anchor: 'power', category: 'capture-rung',
     blurb: 'How far a criminal interest has taken a seat of power.' },
-  { id: 'pantheon-rank', concept: 'Pantheon rank', tab: 'arcane', anchor: 'faith', levels: PANTHEON_RANK_LEVELS,
-    blurb: 'A seat is a settlement whose patron is this god. Rank rises with seats (cult to minor at two, minor to major at four) and falls back below them, but a change must hold for two ticks, and at most two ranks change across the whole realm each tick. Rank is earned through spread, so a single custom deity can rise on its own.' },
+  { id: 'pantheon-rank', concept: 'A god’s rank', tab: 'arcane', anchor: 'faith', levels: PANTHEON_RANK_LEVELS,
+    blurb: 'It rises and falls with the number of settlements that have the god as their patron.' },
   { id: 'magic-level', concept: 'Magic level', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEVEL_LEVELS,
-    blurb: 'The Magic priority slider resolves to one of these levels. None means magic is disabled in the world, not a slider position. The level sets how available magic is and feeds its legality, risk, and role.' },
+    blurb: 'How much magic there is in the world. It follows from the Magic priority, and shapes how easy magic is to come by, what the law says of it, and its risk.' },
   { id: 'magic-legality', concept: 'Magic legality', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEGALITY_LEVELS,
-    blurb: 'Where magic exists, its standing in law runs from forbidden to celebrated. Only a major god can shift a realm\'s legality (see the deity axes above). A world with no magic reads as absent.' },
+    blurb: 'How the law treats magic. The more magic there is, the looser the law; a strong temple makes it stricter, and strong mages looser.' },
 ]);
 
 /**

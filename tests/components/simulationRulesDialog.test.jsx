@@ -50,7 +50,7 @@ describe('SimulationRulesDialog', () => {
 
     // CL-0 dialog v2: the grid carries the four §11 presets (the legacy trio
     // stays resolvable in the catalog but off the grid).
-    fireEvent.click(screen.getByText('Full Simulation'));
+    fireEvent.click(screen.getByText('Full simulation'));
     fireEvent.click(screen.getByRole('button', { name: 'Preview' }));
 
     await waitFor(() => {
@@ -179,7 +179,7 @@ describe('SimulationRulesDialog', () => {
     // A default (realistic_regional) config carries no wave flags ⇒ every toggle off.
     expect(screen.getByRole('checkbox', { name: 'Momentum' }).checked).toBe(false);
     // Full Simulation lights all nine (warLayer is lit too, so the war-coupled ones unlock).
-    fireEvent.click(screen.getByText('Full Simulation'));
+    fireEvent.click(screen.getByText('Full simulation'));
     for (const label of WAVE_LABELS) {
       const box = screen.getByRole('checkbox', { name: label });
       expect(box.checked, `${label} lit`).toBe(true);

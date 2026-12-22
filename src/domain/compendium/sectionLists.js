@@ -41,12 +41,12 @@ export const curled = (s) => s.replace(/'/g, '\u2019');
 
 /** @type {Readonly<Record<string, string>>} */
 export const SIZE_READING = Object.freeze({
-  thorp: 'Single institution. Subsistence only.',
-  hamlet: '2-3 institutions. Local subsistence. Minimal trade.',
-  village: '4-6 institutions. Surplus production begins. Weekly market.',
-  town: '7-10 institutions. Specialization appears. Guilds form.',
-  city: '11-14 institutions. Full institutional diversity. Politics between the powers.',
-  metropolis: '15+ institutions. All systems active. Complex power dynamics.',
+  thorp: 'A few farmsteads clustered together.',
+  hamlet: 'A small rural settlement. Its house of worship stands elsewhere, and often its mill.',
+  village: 'An established farming community with a house of worship of its own, and often a mill.',
+  town: 'A centre of trade and crafts, with a market, guilds, a town hall and a watch.',
+  city: 'A major centre of government, faith, trade or arms, with walls, a garrison and courts.',
+  metropolis: 'The chief city of a region or a country, with a palace, several garrisons and more than one market.',
 });
 /** The reader's word for a size. @param {{ id: string, label: string }} t @returns {string} */
 export const sizeName = (t) => /** @type {Record<string, string>} */ (SIZE_LABEL)[t.id] || t.label;
@@ -55,25 +55,27 @@ export const sizePeople = (t) => (t.id === 'metropolis' ? `${formatCount(t.min)}
 
 /** @type {ReadonlyArray<readonly [string, string]>} */
 const ROUTES = [
-  ['Road', 'Standard land access. Moderate trade volume.'],
-  ['Crossroads', 'Multiple road intersections. Higher institution diversity.'],
-  ['Port', 'Sea or river access. Maritime exports, fishing, naval institutions.'],
-  ['River', 'Inland waterway. Cheaper bulk movement. Mill and granary likely.'],
-  ['Mountain Pass', 'Strategic chokepoint. Toll and garrison institutions likely.'],
+  ['Road', 'An ordinary road, with a moderate trade.'],
+  ['Crossroads', 'Several roads meet, so more trade passes. Even a village often has a market.'],
+  ['Port', 'A harbour on the sea or a great river. A village fishes; a town has docks and trades by ship.'],
+  ['River', 'An inland waterway that carries heavy goods cheaply. Fishing is likely, and a town usually has docks.'],
+  ['Mountain pass', 'The way through the mountains. Winter closes it, and food often runs short.'],
 ];
 /** Drawn A to Z by name, the route that is none after them (LISTS 98). @type {ReadonlyArray<readonly [string, string]>} */
 export const TRADE_ROUTES = Object.freeze([
   ...orderByName(ROUTES, ([name]) => name),
-  /** @type {const} */ (['Isolated', 'No trade route. Subsistence by necessity.']),
+  /** @type {const} */ (['Isolated', 'No trade route. Little comes in or goes out, and food often runs short.']),
 ]);
 /** @type {ReadonlyArray<readonly [string, string]>} */
 export const THREATS = Object.freeze([
-  /** @type {const} */ (['Safe heartland', 'Monsters are rumour. Civilian institutions dominate and the militia is law enforcement.']),
-  /** @type {const} */ (['Active frontier', 'A managed, active threat. Walls and garrison are elevated; raids and patrols are routine.']),
-  /** @type {const} */ (['Embattled region', 'Active war or monster pressure. The militia is the most important institution, and crisis conditions hold.']),
+  /** @type {const} */ (['Safe heartland', 'Monsters are a rumour. Few towns raise walls.']),
+  /** @type {const} */ (['Active frontier', 'The danger is real, and held at bay. Nearly every town has walls.']),
+  /** @type {const} */ (['Embattled region', 'Monsters or war press on the settlement. Even a village keeps a palisade and a militia.']),
 ]);
+/** A land under the name the Forge prints for it (ConfigurationPanel.jsx), where that is not the stored word. */
+const LAND_NAMES = { riverside: 'River valley', hills: 'Rolling hills', plains: 'Farmland' };
 /** @param {{ id: string }} t @returns {string} a land's name as the page prints it */
-export const landName = (t) => cap(t.id);
+export const landName = (t) => /** @type {Record<string, string>} */ (LAND_NAMES)[t.id] || cap(t.id);
 
 // ── Economy ─────────────────────────────────────────────────────────────────
 
@@ -85,16 +87,10 @@ export const EXPORTS_IMPORTS = Object.freeze(/** @type {const} */ ([
 
 // ── Magic and religion ──────────────────────────────────────────────────────
 
-/** @type {ReadonlyArray<readonly [string, string]>} */
-export const ARCANE_CARDS = Object.freeze(/** @type {const} */ ([
-  ['Magic as Economic Buffer', 'High Magic acts as a buffer against deficits. When the magic dial permits, four traditions can substitute for missing production, druidic strongest, then divine, arcane, and alchemical. Magical transport carries necessities through a blockade: a teleportation circle at full strength, an airship at half.'],
-  ['Magic Suppression', 'Religion 65+ with Magic 38 or less triggers Heresy Suppression. Magic goods suppressed.'],
-  ['Arcane-Criminal Ecosystem', 'Magic 52+ and Criminal 58+ creates an Arcane Black Market archetype.'],
-  ['Religion & Governance', 'Religion 72+ with low Military produces Theocracy. With strong Crime produces Religious Fraud.'],
-  ['Magic & Faith Unified', 'Magic 70+ and Religion 65+ produces Mage Theocracy. Arcane clergy governs.'],
-]));
-/** @param {{ label: string, derived?: boolean }} a @returns {string} a deity axis as the page prints it */
-export const axisName = (a) => `${a.label}${a.derived ? ' (derived)' : ''}`;
+export const WORKS_HEAD = 'What magic can make up for';
+export const WORKS_TEXT = 'Where a settlement runs short of food, timber or medicine, magic can supply part of it: druids the most, then temples, then mages. Under a siege a teleportation circle still brings food in, and an airship half as much.';
+export const CULTURE_HEAD = 'Cultural tradition';
+export const GODS_HEAD = 'Gods';
 
 // ── Crises and safety ───────────────────────────────────────────────────────
 
@@ -134,10 +130,10 @@ export const CALAMITY_SEVERITY_HEAD = 'Severity';
 
 /** @type {ReadonlyArray<readonly [string, string]>} */
 export const CROSS_SYSTEMS = Object.freeze(/** @type {const} */ ([
-  ['NPC Contacts', 'Named NPCs from both settlements paired by category and relationship type.'],
-  ['Cross-Settlement Conflicts', 'Disputes drawn from the two settlements and their relationship: market contests, border incursions, intelligence operations.'],
-  ['Bidirectional Cascade', 'Renaming an NPC or power propagates to all linked partner records.'],
-  ['Delink Cleanup', 'Removing a link removes all cross-settlement contacts and conflicts from both settlements.'],
+  ['Conflicts', 'Quarrels between the two, over markets, borders or spies.'],
+  ['Contacts', 'People of the two settlements who deal with each other.'],
+  ['Ending a link', 'Its contacts and conflicts leave both settlements.'],
+  ['Renaming', 'A person or a power that is renamed carries the new name in every linked settlement.'],
 ]));
 /** The heading over them. */
 export const CROSS_HEAD = 'Between linked settlements';

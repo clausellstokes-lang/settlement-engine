@@ -32,7 +32,7 @@
  *   vocabulary were removed from the Compendium by owner order 2026-09-16; neither
  *   feature ships. See docs/FIRST_CONTACT_BACKLOG.md.)
  *   Authored taxonomy (no engine source exists — verified): the 30 settlement
- *   ARCHETYPES and the 8 neighbour RELATIONSHIP types live in catalogData.js. They
+ *   ARCHETYPES and the 10 neighbour RELATIONSHIP types live in catalogData.js. They
  *   are routed THROUGH this generator so there is ONE render source with a freshness
  *   pin, but they are honestly labelled authored, not pretend-derived.
  *
@@ -50,7 +50,6 @@ import { dirname, join } from 'node:path';
 import { SYSTEM_VARIABLES, CAUSAL_BANDS, VARIABLE_LABEL } from '../src/domain/causalState.js';
 import { PRESSURE_KINDS } from '../src/domain/autonomy/signalRegistry.js';
 import { DEITY_AXIS_EFFECTS } from '../src/domain/display/deityEffects.js';
-import { DEITY_RANK_AUTHORITY } from '../src/domain/deityConstants.js';
 import { FACTION_ARCHETYPES } from '../src/domain/factionArchetypes.js';
 import { RULING_POWER_CAUSES } from '../src/domain/rulingPower.js';
 import { POPULATION_RANGES, TIER_ORDER, PROSPERITY_TIERS } from '../src/data/constants.js';
@@ -59,12 +58,13 @@ import {
   DISASTER_FLAVOR_TITLE, DISASTER_TYPE_BY_TERRAIN, CALAMITY_SEVERITY_BANDS,
 } from '../src/domain/spatial/calamity.js';
 import {
-  SIMULATION_RULE_PRESETS, DEFAULT_SIMULATION_PRESET_ID, DEFAULT_SIMULATION_RULES,
+  SIMULATION_RULE_PRESETS, DEFAULT_SIMULATION_PRESET_ID, DEFAULT_SIMULATION_RULES, infoModeOf,
 } from '../src/domain/worldPulse/simulationRules.js';
 import { ARCHETYPES, REL_TYPES } from '../src/domain/compendium/catalogData.js';
 import { buildBandLadders } from '../src/domain/compendium/bandLadders.js';
 import { APPROVED_CORPUS, corpusCompendiumBlock } from '../src/domain/compendium/corpusStaging.js';
 import { institutionalCatalog } from '../src/data/institutionalCatalog.js';
+import { CULTURE_PROFILES, CULTURE_PROFILE_KEYS } from '../src/data/cultureProfiles.js';
 import { fixture } from '../src/components/home/landingFixture.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -80,52 +80,48 @@ export const DATA_PATH = join(
 // simulation, grounded in its kernel/module (never an effect the code lacks). A
 // system with no default preset is honestly noted as off-by-default in its blurb.
 const ENDGAME_SYSTEMS = [
-  { id: 'doctrine',           label: 'Doctrine — supply-web warfare',   flag: 'supplyWebWarfareEnabled',
-    blurb: 'Lets a warring power fight indirectly by striking the enemy\'s supply villages, through raids, occupation, embargo, tolls, and interdiction, instead of meeting its army head on. The strangled supply can force an early peace, and preying on innocents drifts the aggressor\'s reputation.' },
-  { id: 'momentum',           label: 'Momentum',                        flag: 'momentumEnabled',
-    blurb: 'Tracks each power\'s public commitment to a course of action, built up by visible acts like sieges and mobilizations. Once commitment runs high it resists the rational exit, modeling sunk cost and the cost of losing face.' },
-  { id: 'upswing',            label: 'Upswing arcs',                    flag: 'upswingArcsEnabled',
-    blurb: 'Drives recovery and growth: rebuilding after calamity or siege, boom and bust from sustained trade, and bounded golden ages. Every gain is paid for from a real source, never conjured.' },
-  { id: 'resources',          label: 'Resource dynamics',               flag: 'resourceDynamicsEnabled',
-    blurb: 'Lets a settlement\'s resource nodes change over time, with rare discovery of a new terrain-appropriate resource and the loss of a nonrenewable one that has stayed depleted too long.' },
-  { id: 'generosity',         label: 'Constructive flows — generosity', flag: 'constructiveFlowsEnabled',
-    blurb: 'Models whether an ally gives or withholds relief to a settlement in need, weighing bond and conscience against its own margin and risks. Aid is a conserved transfer with a granary floor it never crosses, and every choice is remembered as an obligation.' },
-  { id: 'peace',              label: 'The peace engine',                flag: 'peaceEngineEnabled',
-    blurb: 'When a war ends in a suit for peace, the victor imposes treaty terms, from tribute and forced alliance to demilitarization and a puppet seat. Terms run on believed strength, can be cheated under fog, and a broken treaty becomes the cause of the next war.' },
-  { id: 'navy',               label: 'The naval layer',                 flag: 'navalEnabled',
-    blurb: 'Adds sea power to a mapped realm: convoys carry armies to reachable ports, hostile fleets fight where they share a sea lane, and a blockade can put a port under siege. It stays inert until a realm is placed on the map.' },
-  { id: 'convergence',        label: 'Foreign intervention',            flag: 'interventionEnabled',
-    blurb: 'Lets a foreign power throw its weight into another settlement\'s internal struggle, currently a coup, to tip the outcome toward the side it favors. Feasibility and motive decide whether the gamble pays off.' },
-  { id: 'lifecycle',          label: 'Settlement lifecycle',            flag: 'settlementLifecycleEnabled',
-    blurb: 'Lets settlements be born and die on their own: crowded, prosperous towns spawn satellite thorps that grow, starve, or merge, and a failing settlement can reach a terminal death, leaving a resettlable ruin only if it once grew large. Population and food move in conserved amounts at every step.' },
-  { id: 'corruption',         label: 'The corruption web',              flag: 'corruptionWebEnabled',
-    blurb: 'Lets a foreign patron covertly turn a corruptible official inside a rival settlement, buying sight into it and a measure of hidden influence. It is off in every default preset today and wakes only under a custom ruleset.' },
-  { id: 'infoStatecraft',     label: 'Information statecraft',          flag: 'infoStatecraftEnabled',
-    blurb: 'Gives each power a credibility standing and the ability to plant a lie, which can spread, be contradicted, and finally be exposed for a reputational cost. It is off in every default preset today and wakes only under a custom ruleset.' },
-  { id: 'distancePricedNews', label: 'News pays for distance',           flag: 'distancePricedNewsEnabled',
-    blurb: 'Makes reports from farther settlements arrive effectively older, with additional delay when a route is embattled. It stays inert without a canonized realm map or when the campaign uses omniscient information.' },
+  { id: 'doctrine',           label: 'Supply-line war',   flag: 'supplyWebWarfareEnabled', needs: 'war',
+    blurb: 'A settlement at war can strike at the villages that feed its enemy, by raid, occupation, embargo or toll, and never meet its army. Hunger can force an early peace. Harm done to innocents costs the attacker its good name.' },
+  { id: 'momentum',           label: 'Momentum',                        flag: 'momentumEnabled', needs: 'news',
+    blurb: 'The more openly a settlement commits to a course, by a siege or a blockade, the harder it is to turn back without losing face. It needs the realm’s geography mapped.' },
+  { id: 'upswing',            label: 'Recovery and boom',                    flag: 'upswingArcsEnabled',
+    blurb: 'A settlement can rebuild after a siege or a calamity, boom and bust with its trade, and pass through a golden age that ends. Every gain is paid for.' },
+  { id: 'resources',          label: 'Resource discovery',               flag: 'resourceDynamicsEnabled',
+    blurb: 'Now and then a settlement finds a new resource that its land can hold, or loses for good one that was worked out long ago.' },
+  { id: 'generosity',         label: 'Aid and generosity', flag: 'constructiveFlowsEnabled',
+    blurb: 'When a settlement goes hungry, its allies, trade partners and patrons may send grain, lend it, or take its people in. Each weighs the bond against its own stores, and never gives what it needs to live on. Both sides remember the answer.' },
+  { id: 'peace',              label: 'Causes of war and peace',                flag: 'peaceEngineEnabled', needs: 'war',
+    blurb: 'Wars begin and end for stated reasons. When a war ends in a suit for peace, the victor sets the terms, such as tribute, a forced alliance or a limit on the loser’s army. Terms can be broken in secret, and a broken treaty can cause the next war.' },
+  { id: 'navy',               label: 'Sea lanes',                 flag: 'navalEnabled',
+    blurb: 'Ships carry armies between ports, hostile fleets fight where they share a sea lane, and a blockade can put a port under siege. It needs the realm’s geography mapped.' },
+  { id: 'convergence',        label: 'Intervention',            flag: 'interventionEnabled', needs: 'war',
+    blurb: 'When a coup is brewing, a settlement with a reason and an army to spare may march in and tip it either way.' },
+  { id: 'lifecycle',          label: 'New & lost steadings',            flag: 'settlementLifecycleEnabled',
+    blurb: 'A crowded, prosperous town, city or metropolis can found a steading, a small settlement of its own. A settlement that fails for long enough dies, and leaves a ruin that can be settled again.' },
+  { id: 'distancePricedNews', label: 'News and distance',           flag: 'distancePricedNewsEnabled', needs: 'news',
+    blurb: 'News from far away arrives late, and later still from a place under siege. It needs the realm’s geography mapped.' },
   { id: 'reframe',            label: 'Gifts and debts remembered',       flag: 'reframeEnabled',
-    blurb: 'Lets a settlement reinterpret an old gift, tribute, or dependence as relationships change, while leaving the underlying receipt untouched. Meaning can sour or reconcile; recorded facts are never rewritten.' },
-  { id: 'spatialConsequence', label: 'Spatial consequence',            flag: 'spatialConsequenceEnabled',
-    blurb: 'On a mapped realm, it decides where a calamity\'s toll, a siege\'s breach, and corruption\'s creep actually fall across districts, without changing any totals.' },
-  { id: 'provenance',         label: 'The provenance ledger',           flag: 'provenanceLedgerEnabled',
-    blurb: 'Records the true parent cause of each durable outcome into a ledger, so the chronicle can mark a link as genuinely recorded rather than merely inferred from time and place.' },
-  { id: 'urbanFabric',        label: 'Urban fabric',                    flag: 'urbanFabricEnabled',
-    blurb: 'Gives each district a slowly decaying sense of prominence, so old power and wealth linger after a regime or economy shifts instead of flipping at once. It also tracks a gradual alignment grain and fading scars from past disasters.' },
-  { id: 'npcGrowth',          label: 'NPC growth',                      flag: 'npcGrowthEnabled',
-    blurb: 'Lets NPCs slowly change: lived events like calamity, betrayal, or a golden age build pressure that can, rarely, add an acquired trait over an NPC\'s authored core, never overwriting it.' },
-  { id: 'npcLadder',          label: 'The contested court',              flag: 'npcLadderEnabled',
-    blurb: 'Gives each power a persistent rank ladder. NPCs rise by displacing a named rival and fall when displaced, so advancement changes the court without creating titles or resolving anyone\'s fate.' },
-  { id: 'traditions',         label: 'Living traditions',                flag: 'traditionsEnabled',
-    blurb: 'Gives every settlement recurring observances with a durable origin, an accountable keeper, and outcomes shaped by the local economy. Traditions can flourish, fail, migrate, or be imposed without losing their history.' },
-  { id: 'roads',              label: 'Named travelers on the roads',     flag: 'roadsEnabled',
-    blurb: 'Lets named NPCs travel for diplomacy, trade, dominion, and observance across a canonized realm. Journeys take time and can lead to capture, ransom, rescue, or return, but the roads alone never end a traveler\'s life.' },
+    blurb: 'As two settlements grow closer or fall out, an old gift, a tribute or a dependence comes to mean something else to them. What happened is never rewritten.' },
+  { id: 'spatialConsequence', label: 'Where harm falls',            flag: 'spatialConsequenceEnabled',
+    blurb: 'Decides which quarters of a settlement bear a calamity, a breach in the walls or creeping corruption. The harm as a whole stays the same. It needs the realm’s geography mapped.' },
+  { id: 'provenance',         label: 'Causes on record',           flag: 'provenanceLedgerEnabled',
+    blurb: 'Every lasting event keeps what caused it, so the chronicle can say what led to it, and not only what came before it.' },
+  { id: 'urbanFabric',        label: 'Quarters with a past',                    flag: 'urbanFabricEnabled',
+    blurb: 'A quarter that was rich or powerful stays so for years after its fortunes change, and the scars of a siege or a fire fade slowly.' },
+  { id: 'npcGrowth',          label: 'People who change',                      flag: 'npcGrowthEnabled',
+    blurb: 'What a person lives through, such as a calamity or a betrayal, can now and then leave a new trait. It may fade, and the character they began with never changes.' },
+  { id: 'npcLadder',          label: 'Rivals for rank',              flag: 'npcLadderEnabled',
+    blurb: 'The people of a power stand in an order of rank. Each rises by pushing a named rival aside, and falls the same way.' },
+  { id: 'traditions',         label: 'Feasts and customs',                flag: 'traditionsEnabled',
+    blurb: 'Every settlement keeps its feasts and customs, each with an origin and a keeper. They flourish or fail with the local economy, travel with people, or are forced on them, and their history goes with them.' },
+  { id: 'roads',              label: 'Travellers on the roads',     flag: 'roadsEnabled',
+    blurb: 'People of note travel the realm for diplomacy, trade, rule or worship. A journey takes time, and can end in capture, ransom, rescue or a safe return. The road alone never kills them. It needs the realm’s geography mapped.' },
   // NOTE: the live gate for the calamity system is the real rules key
   // `disastersEnabled` (set true in dramatic_campaign + full_simulation). The
   // curated label `calamityEnabled` was NOT a real key, so the preset-membership
   // scan wrongly reported The Great Calamity as dormant. Corrected to the real key.
   { id: 'calamity',           label: 'The Great Calamity',              flag: 'disastersEnabled',
-    blurb: 'A rare disaster can strike a settlement, knocking out a few of its non-essential institutions and killing a bounded share of its people. The aftermath, from severed supply chains to exodus and unrest, emerges from the other systems rather than being scripted.' },
+    blurb: 'A rare disaster strikes a settlement. It ruins a few of its lesser institutions and kills some of its people. Broken supply chains, flight and unrest can follow.' },
 ];
 
 // ── Living-World vocabulary copy (authored here, drift-checked below) ──────────
@@ -140,86 +136,82 @@ const ENDGAME_SYSTEMS = [
 
 /** description per substrate variable (what the 0..100 score captures). */
 const CAUSAL_VARIABLE_DESC = {
-  food_security:            'How reliably the settlement can feed its population, weighing food production and stores against demand. It falls toward famine when granaries and trade cannot cover the mouths to feed.',
-  labor_capacity:           'The workforce available for production, services, and building. It reflects population, health, and how much labor is already committed elsewhere.',
-  public_legitimacy:        'How far the populace accepts the ruling power as rightful. Low legitimacy invites unrest, defiance, and challenges from rival powers.',
-  ruling_authority:         'The reach and grip of the governing power over the settlement. It measures how effectively decisions are enforced, not whether they are welcomed.',
-  faction_power:            'The combined strength of organized powers competing for influence. When it is high, rival blocs rather than the ruler increasingly set the agenda.',
-  trade_connectivity:       'How well the settlement is tied into trade routes and partners. It governs the flow of goods in and out, and the wealth that flow brings.',
-  healing_capacity:         'The settlement\'s ability to treat injury and disease through its healers, temples, and institutions. When it is low, plague and wounds run unchecked.',
-  defense_readiness:        'How prepared the settlement is to withstand attack, from walls and garrison to trained militia. It rises with fortification and falls under siege or neglect.',
-  criminal_opportunity:     'How much room the settlement leaves for crime to operate. Higher is worse here: it tracks the gaps in law, wealth, and oversight that let criminal networks thrive.',
-  religious_authority:      'The reach of religious institutions over settlement life. It reflects how strongly faith shapes governance, custom, and public order.',
-  housing_pressure:         'Whether the settlement has enough sound housing for its people. It is scored so higher is better, so a low score means crowding, sprawl, and strained shelter.',
-  infrastructure_condition: 'The state of the settlement\'s built fabric: roads, bridges, walls, and public works. It decays without upkeep and limits everything built on top of it.',
-  magical_stability:        'How stable and well-governed the settlement\'s magical forces are. Low stability signals unchecked arcane hazard, leakage, or contested magical authority.',
-  social_trust:             'The cohesion binding the populace together, the everyday confidence that neighbors and institutions will hold. It frays under stress, division, and betrayal.',
-  economic_capacity:        'The overall productive and financial strength of the settlement\'s economy. It underwrites what the settlement can afford to build, field, and endure.',
-  law_order:                'How firmly the rule of law holds day to day, from courts and watch to the plain absence of disorder. It falls as crime, fighting between powers, and unrest rise.',
+  food_security:            'How reliably the settlement can feed its people: by what it grows and brings in, and by the months of food it has in store.',
+  labor_capacity:           'Whether there are hands enough for the work. War, sickness or flight can take them away.',
+  public_legitimacy:        'How far the people accept whoever rules as rightful. When it is low, they defy the rulers, and rival powers challenge them.',
+  ruling_authority:         'How well the governing power can enforce its decisions, welcome or not.',
+  faction_power:            'Whether one power clearly leads. The mark is low where they are so evenly matched that none of them does.',
+  trade_connectivity:       'How well the settlement is tied to trade routes, and how freely goods come and go.',
+  healing_capacity:         'How well its healers and temples can treat wounds and sickness.',
+  defense_readiness:        'How well the settlement could withstand an attack, with the walls, garrison and militia it has.',
+  criminal_opportunity:     'How much room the settlement leaves for crime. Its marks run from negligible to rampant.',
+  religious_authority:      'How much say religion has in how the settlement is ruled and how its people live.',
+  housing_pressure:         'Whether there are homes enough for its people. Many newcomers at once crowd them.',
+  infrastructure_condition: 'The state of its roads, bridges, walls and public works.',
+  magical_stability:        'How steady its magic is. Much practice, and a power that oversees it, keep it so. Where there is no magic, a settlement’s page leaves this one out.',
+  social_trust:             'How far people trust one another and those who lead them. It frays under hardship, quarrels and betrayal.',
+  economic_capacity:        'How strong its economy is, and on how many trades it rests.',
+  law_order:                'How firmly the law holds from day to day. A court and a watch raise it, and crime lowers it.',
 };
+
+/** The names row 1352 gives three measures on this page; every other measure prints the engine's own label. */
+const MEASURE_NAMES = { labor_capacity: 'Labour capacity', defense_readiness: 'Defence readiness', housing_pressure: 'Housing' };
 
 /** label + description per pressure (the 0..1 directional strain on a settlement). */
 const PRESSURE_GLOSSARY = {
-  food:       { label: 'Food',       description: 'Strain from the settlement failing to feed itself, rising as production and stores fall short of demand. It is the pressure behind famine and food riots.' },
-  disease:    { label: 'Disease',    description: 'Strain from sickness and poor sanitation outpacing the settlement\'s ability to treat it. It is the pressure behind plague and its social fallout.' },
-  conflict:   { label: 'Conflict',   description: 'Internal strain from powers, classes, or rivals pulling against each other. It is the pressure behind feuds, unrest, and political fracture.' },
-  hostility:  { label: 'Hostility',  description: 'External strain from hostile neighbors and threats pressing on the settlement. It is the pressure behind raids, a war footing, and closed gates.' },
-  trade:      { label: 'Trade',      description: 'Strain from the settlement\'s trade being disrupted or unable to meet its needs. It rises when routes, partners, or exports falter.' },
-  economy:    { label: 'Economy',    description: 'Strain from economic weakness, scarcity, or collapse of livelihoods. It is the pressure behind hardship, debt, and decline.' },
-  legitimacy: { label: 'Legitimacy', description: 'Strain from the ruling power losing the populace\'s acceptance. It is the pressure behind defiance, succession disputes, and revolt.' },
-  defense:    { label: 'Defense',    description: 'Strain from the settlement being unready to defend itself against the threats it faces. It rises as garrison, walls, and readiness fall behind the danger.' },
-  crime:      { label: 'Crime',      description: 'Strain from criminal activity the settlement cannot contain. It is the pressure behind smuggling, extortion, and the erosion of order.' },
+  food:       { label: 'Food',       description: 'Too little is grown, stored or brought in for the people here. It leads to famine and debt, and people leave.' },
+  disease:    { label: 'Disease',    description: 'Sickness outruns the healers, the more so where homes are crowded. It leads to outbreaks.' },
+  conflict:   { label: 'Conflict',   description: 'War or raiders are near, and the settlement is too weakly held. It leads to raids, sieges and occupation.' },
+  hostility:  { label: 'Hostility',  description: 'Fear and anger grow between the settlement and a rival or an enemy. It feeds conflict.' },
+  trade:      { label: 'Trade',      description: 'A route, a partner or an export has failed. It leads to debt and to shocks in the market.' },
+  economy:    { label: 'Economy',    description: 'Trade, work, roads and food fall short together. It leads to institutions closing.' },
+  legitimacy: { label: 'Legitimacy', description: 'The people stop accepting whoever rules. It leads to a divided government, coups and revolt.' },
+  defense:    { label: 'Defence',    description: 'The walls, the garrison and the hands to man them fall short of what is needed.' },
+  crime:      { label: 'Crime',      description: 'There is more crime than the settlement can contain. It leads to smuggling, infiltration and betrayal.' },
 };
 
 // ── World-input vocabularies (Wave D): terrain + culture ──────────────────────
-// Terrain readings: what each of the seven terrains steers (resource lean, the low-
-// agriculture import bias for mountain/hills/desert, and the calamity flavour it
-// selects, cross-checked against DISASTER_TYPE_BY_TERRAIN). The terrain LIST is read
-// from DISASTER_TYPE_BY_TERRAIN keys; the build guard reds if a terrain lacks a reading.
+// Terrain readings: what each of the seven terrains steers. The terrain LIST is read
+// from DISASTER_TYPE_BY_TERRAIN keys (the Calamity page pairs each land with its calamity); the build guard reds if a terrain lacks a reading.
 const TERRAIN_READINGS = {
-  plains:    'Open, arable land. Strong agriculture, and fire is its calamity.',
-  hills:     'Rolling high ground. Stone and defensible sites, though low agriculture leans on imports, and quakes are its calamity.',
-  forest:    'Wooded country. Timber and game, and fire is its calamity.',
-  riverside: 'On a river. Mills, ferries, and cheap bulk trade, and floods are its calamity.',
-  coastal:   'On the sea. Fishing, ports, and maritime trade, and storms are its calamity.',
-  mountain:  'High and rugged. Ore and strong defense, though low agriculture leans on imports, and quakes are its calamity.',
-  desert:    'Arid land. Sparse agriculture and hard travel, and storms are its calamity.',
+  plains:    'Open, fertile land, the best for farming.',
+  hills:     'Stone, and sites easy to defend, with less land to farm.',
+  forest:    'Timber and game, and little open land to farm.',
+  riverside: 'Mills, ferries, and cheap transport of heavy goods.',
+  coastal:   'Fishing, ports, and trade by ship.',
+  mountain:  'Rich in ore and easy to defend, but short of farmland, so food is brought in.',
+  desert:    'Dry land, with little farming and hard travel.',
 };
 
-// Culture values: the config picker's authorable cultures. 'mixed' is the default
-// overlay (no single culture); the rest are the generator's own CULTURES list
-// (src/generators/steps/resolveConfig.js), pinned equal by tests/ui/compendiumWorldInputs
-// so a drift reds (authored inline to avoid importing resolveConfig's registerStep side
-// effect into the build). Culture is flavour more than math (see the note).
+// The cultural traditions: every profile the Forge offers (src/data/cultureProfiles.js), so that none can be missing,
+// and 'mixed', which draws on several of them.
 const CULTURE_VALUES = [
-  { id: 'mixed', label: 'Mixed' }, { id: 'germanic', label: 'Germanic' },
-  { id: 'latin', label: 'Latin' }, { id: 'celtic', label: 'Celtic' },
-  { id: 'arabic', label: 'Arabic' }, { id: 'norse', label: 'Norse' },
-  { id: 'slavic', label: 'Slavic' }, { id: 'east_asian', label: 'East Asian' },
-  { id: 'mesoamerican', label: 'Mesoamerican' }, { id: 'south_asian', label: 'South Asian' },
-  { id: 'steppe', label: 'Steppe' }, { id: 'greek', label: 'Greek' },
+  ...CULTURE_PROFILE_KEYS.map((id) => ({ id, label: CULTURE_PROFILES[id].label })),
+  { id: 'mixed', label: 'Mixed' },
 ];
-const CULTURE_NOTE = 'Culture shapes flavor more than math: the names of settlements and NPCs, the adjectives on traditions, the demand profile, and which gods a world tends to start with. Mixed is the default, with no single culture. This is distinct from the living world\'s measure of how alike two settlements behave.';
+const CULTURE_NOTE = 'It gives a settlement its names and titles, its food and customs, and the goods it wants, and makes some institutions likelier. Mixed draws on several of them.';
 
 // Preset copy (Wave E): the four quiet presets read identically ("lights no endgame
 // systems") with no basis to choose among them. A per-preset one-liner + the humanized
 // autonomy axis distinguish them. Summaries are authored per preset id (build-guarded);
 // intensity + autonomy are READ from SIMULATION_RULE_PRESETS. Keyed by preset id.
 const PRESET_SUMMARIES = {
-  quiet_local:        'A quiet local game. Time passes, but the wider region stays still.',
-  realistic_regional: 'The default. The region evolves at a measured, realistic pace.',
-  dramatic_campaign:  'A high-drama campaign. Events land hard and the world runs itself.',
-  static_campaign:    'Nothing moves without you. The world waits on your every decision.',
-  narrative_campaign: 'A quiet stage that proposes changes but waits for your approval.',
-  living_realm:       'A fully alive realm that runs the region on its own.',
-  full_simulation:    'Everything on. The most demanding preset.',
+  quiet_local:        'Time passes, but the wider region stays still.',
+  realistic_regional: 'The region changes at a measured pace.',
+  dramatic_campaign:  'Events land hard, wars break out, and the realm acts on its own.',
+  static_campaign:    'A recorded world: nothing moves unless you move it.',
+  narrative_campaign: 'An authored world that reacts and proposes, but never takes over.',
+  living_realm:       'Routine life runs itself. The major changes still ask you first.',
+  full_simulation:    'The whole living world: war, faith, trade, and politics act on their own.',
 };
+// The two axes under the names the Realm's rules give them (SimulationRulesAxes.jsx, SimulationRulesDialog.jsx).
+const INTENSITY_LABELS = { conservative: 'Quiet', normal: 'Normal', dramatic: 'Dramatic' };
 // Humanized reading of the politicalAutonomy axis (how much the world acts on its own).
 const AUTONOMY_LABELS = {
-  dm_only:         'you decide everything',
-  recommendations: 'it proposes, you approve',
-  routine:         'routine acts run, big moves come to you',
-  full:            'fully autonomous',
+  dm_only:         'Your word only',
+  recommendations: 'Proposes to you',
+  routine:         'Routine autonomy',
+  full:            'Full autonomy',
 };
 
 // Power family (Wave I): faction archetype readings (keyed by the FACTION_ARCHETYPES
@@ -257,23 +249,23 @@ const GOVERNANCE_NOTE = 'An active stress overrides the base label with a compou
 // (settlementLifecycleKernel), and the 10 NPC goal kinds the world pulse pursues
 // (npcAgency GOALS, authored labels; drift-pinned by tests/ui/compendiumLivingCompletions).
 const LIFECYCLE_REMNANTS = [
-  { label: 'Relic ruin',     reading: 'A settlement that peaked at city or larger; a privileged resettlement site.' },
-  { label: 'Abandoned site', reading: 'A settlement that died before it ever reached city.' },
+  { label: 'Relic ruin',     reading: 'What is left of a settlement that was once a city or larger.' },
+  { label: 'Abandoned site', reading: 'What is left of a settlement that never reached the size of a city.' },
 ];
-const LIFECYCLE_SATELLITES = 'A satellite thorp grows into a hamlet and can charter at village scale; a starving satellite returns its people to the parent, and adjacent steadings converge into one. Every step moves population in conserved amounts.';
+const LIFECYCLE_SATELLITES = 'A steading begins as a thorpe and can grow into a hamlet. One that starves sends its people back to the settlement that founded it, and two near each other can become one. When a settlement dies it leaves a ruin, which can be settled again after a year.';
 const NPC_GOALS = [
-  { id: 'secure_office',         label: 'Secure office',           reading: 'Win or hold a seat of power.' },
-  { id: 'protect_followers',     label: 'Protect followers',       reading: 'Shield the NPC\'s people from harm.' },
-  { id: 'expand_influence',      label: 'Expand influence',        reading: 'Grow reach and standing.' },
-  { id: 'settle_rivalry',        label: 'Settle a rivalry',        reading: 'Resolve a feud, by force or otherwise.' },
-  { id: 'restore_order',         label: 'Restore order',           reading: 'Put down disorder and reassert control.' },
-  { id: 'profit_from_change',    label: 'Profit from change',      reading: 'Turn upheaval to advantage.' },
-  { id: 'control_institution',   label: 'Control an institution',  reading: 'Capture a key body.' },
-  { id: 'win_public_legitimacy', label: 'Win public legitimacy',   reading: 'Earn the populace\'s acceptance.' },
-  { id: 'bind_external_patron',  label: 'Bind an external patron', reading: 'Secure a foreign backer.' },
-  { id: 'survive_crisis',        label: 'Survive a crisis',        reading: 'Get through an immediate threat.' },
+  { id: 'secure_office',         label: 'Secure office',           reading: 'Win a seat of power, or keep one.' },
+  { id: 'protect_followers',     label: 'Protect followers',       reading: 'Keep their own people from harm.' },
+  { id: 'expand_influence',      label: 'Expand influence',        reading: 'Widen their reach and standing.' },
+  { id: 'settle_rivalry',        label: 'Settle a rivalry',        reading: 'End a feud, by force or otherwise.' },
+  { id: 'restore_order',         label: 'Restore order',           reading: 'Put down disorder.' },
+  { id: 'profit_from_change',    label: 'Profit from change',      reading: 'Gain from the upheaval.' },
+  { id: 'control_institution',   label: 'Control an institution',  reading: 'Have the say in how it is run.' },
+  { id: 'win_public_legitimacy', label: 'Win public legitimacy',   reading: 'Earn the people’s acceptance.' },
+  { id: 'bind_external_patron',  label: 'Find a foreign patron', reading: 'Win the backing of a power from outside.' },
+  { id: 'survive_crisis',        label: 'Survive a crisis',        reading: 'Come through the danger of the moment.' },
 ];
-const NPC_GOAL_NOTE = 'An NPC acts toward a short-term and a long-term goal; a goal culminates once it reaches high progress.';
+const NPC_GOAL_NOTE = 'Each NPC works toward two goals, one near and one distant. Reaching the distant one raises their standing.';
 
 // Power-structure completions (Wave M): the ruling-power transfer causes (from
 // RULING_POWER_CAUSES, authored readings; drift-pinned) and the corruption machinery
@@ -314,8 +306,19 @@ export function buildCompendiumDataObject() {
 
   const presetIds = Object.keys(SIMULATION_RULE_PRESETS);
   const presetLabel = (id) => SIMULATION_RULE_PRESETS[id]?.label || titleCase(id);
-  const presetsThatLight = (flag) =>
-    presetIds.filter((id) => (SIMULATION_RULE_PRESETS[id]?.rules || {})[flag] === true);
+  // A system runs under a preset when its flag is on AND the rules give it what it waits for: war (the three war
+  // systems), or news that takes time (a realm that knows everything at once has no commitment and no late news).
+  const NEEDS = {
+    war: (rules) => rules.warLayerEnabled === true,
+    news: (rules) => infoModeOf(rules) !== 'omniscient',
+  };
+  const presetsThatLight = (flag) => {
+    const need = ENDGAME_SYSTEMS.find((s) => s.flag === flag)?.needs;
+    return presetIds.filter((id) => {
+      const rules = SIMULATION_RULE_PRESETS[id]?.rules || {};
+      return rules[flag] === true && (!need || NEEDS[need](rules));
+    });
+  };
 
   // Drift guard for the Living-World copy: every rendered vocabulary entry must
   // carry its authored label + description, so a new variable / pressure / system
@@ -336,7 +339,7 @@ export function buildCompendiumDataObject() {
     if (!op.label) throw new Error(`compendium: operation "${op.opType}" has no label`);
     if (!op.description) throw new Error(`compendium: operation "${op.opType}" has no description`);
   }
-  for (const axisId of ['alignment', 'law', 'rank', 'temperament']) {
+  for (const axisId of ['alignment', 'law', 'temperament']) {
     const eff = DEITY_AXIS_EFFECTS[axisId];
     if (!eff || Object.keys(eff).length === 0) throw new Error(`compendium: deity axis "${axisId}" missing from DEITY_AXIS_EFFECTS`);
     for (const v of Object.values(eff)) {
@@ -381,9 +384,10 @@ export function buildCompendiumDataObject() {
       isDefault: id === DEFAULT_SIMULATION_PRESET_ID,
       summary: PRESET_SUMMARIES[id],
       intensity,
+      intensityLabel: INTENSITY_LABELS[intensity] || intensity,
       autonomy,
       autonomyLabel: AUTONOMY_LABELS[autonomy] || autonomy,
-      lights: systemFlags.filter((f) => rules[f] === true),
+      lights: systemFlags.filter((f) => presetsThatLight(f).includes(id)),
     };
   });
 
@@ -419,7 +423,7 @@ export function buildCompendiumDataObject() {
       // renders these instead of splitting the snake_case id at render time.
       variableEntries: SYSTEM_VARIABLES.map((id) => ({
         id,
-        label: VARIABLE_LABEL[id],
+        label: MEASURE_NAMES[id] || VARIABLE_LABEL[id],
         description: CAUSAL_VARIABLE_DESC[id],
       })),
       bands: [...CAUSAL_BANDS],
@@ -487,8 +491,7 @@ export function buildCompendiumDataObject() {
     // source (never re-typed, so it can never disagree with the engine), each value's
     // effect string carrying its own name. Rank appends its authority lift (never re-typed).
     faith: {
-      authorship: 'Deities enter a world only through custom-content authoring; there is no premade roster. You author a god on the four axes below, and the living pantheon does the rest as the faith spreads.',
-      temperNote: 'Temperament is not a dial you set. It follows from the alignment and law axes: evil and chaos push a god warlike, good and law push it peacelike.',
+      authorship: 'There are no ready-made gods: each is your own, made in Custom content. What it is changes the settlements that worship it.',
       axes: [
         { id: 'alignment', label: 'Alignment', lines: [
           DEITY_AXIS_EFFECTS.alignment.good.effect,
@@ -498,12 +501,9 @@ export function buildCompendiumDataObject() {
           DEITY_AXIS_EFFECTS.law.lawful.effect,
           DEITY_AXIS_EFFECTS.law.chaotic.effect,
         ] },
-        { id: 'rank', label: 'Rank', lines: [
-          `${DEITY_AXIS_EFFECTS.rank.major.effect} (a lift of ${DEITY_RANK_AUTHORITY.major})`,
-          `${DEITY_AXIS_EFFECTS.rank.minor.effect} (a lift of ${DEITY_RANK_AUTHORITY.minor})`,
-          `${DEITY_AXIS_EFFECTS.rank.cult.effect} (a lift of ${DEITY_RANK_AUTHORITY.cult})`,
-        ] },
-        { id: 'temperament', label: 'Temperament', derived: true, lines: [
+        // Temperament is derived from the two above; a god's rank is told once, in the part below it.
+        { id: 'temperament', label: 'Temperament', lines: [
+          'It follows from alignment and law: evil and chaos make a god warlike, good and law make it peaceful.',
           DEITY_AXIS_EFFECTS.temperament.warlike.effect,
           DEITY_AXIS_EFFECTS.temperament.peacelike.effect,
         ] },

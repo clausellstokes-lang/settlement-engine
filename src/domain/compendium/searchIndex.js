@@ -15,8 +15,8 @@
 
 import { COMPENDIUM_DATA as CD } from './generated/compendiumData.generated.js';
 import {
-  ARCANE_CARDS, CALAMITY_SEVERITY, CALAMITY_SEVERITY_HEAD, CALAMITY_STRIKES, CRISES, CROSS_HEAD, CROSS_SYSTEMS, EXPORTS_IMPORTS,
-  SECTION_LABELS, SIZE_READING, THREATS, TRADE_ROUTES, axisName, cap, classAnchor, landName, sizeName, sizePeople,
+  CALAMITY_SEVERITY, CALAMITY_SEVERITY_HEAD, CALAMITY_STRIKES, CRISES, CROSS_HEAD, CROSS_SYSTEMS, EXPORTS_IMPORTS,
+  SECTION_LABELS, SIZE_READING, THREATS, TRADE_ROUTES, WORKS_HEAD, WORKS_TEXT, cap, classAnchor, landName, sizeName, sizePeople,
 } from './sectionLists.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { slugify } from '../../kernel/slugify.js';
@@ -87,9 +87,9 @@ export const operationEntries = () => (compendiumOperationsShown() ? shownOperat
  */
 export const COMPENDIUM_INDEX = Object.freeze(/** @type {CompendiumEntry[]} */ ([
   // Size and region. The address of a size keeps the artifact's label (tier-thorp); the reader sees SIZE_LABEL (P38).
-  ...CD.tiers.map((t) => entry('tiers', `tier-${slug(t.label)}`, sizeName(t), 'Size', `${sizePeople(t)} pop. ${SIZE_READING[t.id] || ''}`.trim(), { anchor: `tier-${t.id}` })),
+  ...CD.tiers.map((t) => entry('tiers', `tier-${slug(t.label)}`, sizeName(t), 'Size', `population ${sizePeople(t)}. ${SIZE_READING[t.id] || ''}`.trim(), { anchor: `tier-${t.id}` })),
   ...TRADE_ROUTES.map(([name, text]) => entry('tiers', `route-${slug(name)}`, name, 'Trade route', text, { part: 'trade-routes' })),
-  ...THREATS.map(([name, text]) => entry('tiers', `threat-${slug(name)}`, name, 'Monster threat', text, { part: 'threat' })),
+  ...THREATS.map(([name, text]) => entry('tiers', `threat-${slug(name)}`, name, 'Regional threat', text, { part: 'threat' })),
   ...CD.terrain.map((t) => entry('tiers', `terrain-${slug(t.id)}`, landName(t), SECTION_LABELS.tiers, t.reading, { part: 'terrain' })),
   entry('economy', 'econ-exports-imports', EXPORTS_IMPORTS[0], SECTION_LABELS.economy, EXPORTS_IMPORTS[1], { anchor: classAnchor(EXPORTS_IMPORTS[0]) }),
   // Powers
@@ -99,9 +99,9 @@ export const COMPENDIUM_INDEX = Object.freeze(/** @type {CompendiumEntry[]} */ (
   ...CD.powerStructure.transferCauses.map((r) => entry('power', `transfer-${slug(r.id)}`, r.label, SECTION_LABELS.power, r.reading)),
   ...CD.corruption.vectors.map((r) => entry('power', `corruption-${slug(r.label)}`, r.label, SECTION_LABELS.power, r.reading)),
   // Magic and religion
-  ...ARCANE_CARDS.map(([name, text]) => entry('arcane', `arcane-${slug(name)}`, name, SECTION_LABELS.arcane, text, { part: 'magic' })),
+  entry('arcane', `arcane-${slug(WORKS_HEAD)}`, WORKS_HEAD, SECTION_LABELS.arcane, WORKS_TEXT, { anchor: 'magic' }),
   ...CD.cultures.values.map((c) => entry('arcane', `culture-${slug(c.id)}`, c.label, SECTION_LABELS.arcane, CD.cultures.note, { part: 'cultures' })),
-  ...CD.faith.axes.map((a) => entry('arcane', `axis-${slug(a.id)}`, axisName(a), SECTION_LABELS.arcane, a.lines.join(' '), { part: 'faith', doors: GODS })),
+  ...CD.faith.axes.map((a) => entry('arcane', `axis-${slug(a.id)}`, a.label, SECTION_LABELS.arcane, a.lines.join(' '), { part: 'faith', doors: GODS })),
   // Crises and safety
   ...CRISES.map((c) => entry('stress', `stress-${slug(c.id)}`, c.name, 'Crisis', `${c.note} At the table: ${c.table}`, { part: 'stress' })),
   ...CD.causal.variableEntries.map((v) => entry('stress', `measure-${slug(v.id)}`, v.label, foundationsWord(), v.description, { part: classAnchor(foundationsWord()) })),

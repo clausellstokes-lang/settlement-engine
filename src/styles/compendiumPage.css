@@ -151,12 +151,16 @@
 .sg .cx-pop { display: block; margin-top: 2px; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400;
   letter-spacing: 0; text-transform: none; color: var(--oc-ink-secondary); font-variant-numeric: tabular-nums lining-nums; }
 .sg .cx-note { margin: 0 0 var(--space-4); max-width: 34.5rem; }
+/* A roll of names with no text of their own (the cultural traditions): three columns on a desk, two on a phone. */
+.sg .cx-roll.cx-names { columns: 3; column-gap: var(--space-5); }
+.sg .cx-roll.cx-names > li { break-inside: avoid; }
+@media (max-width: 600px) { .sg .cx-roll.cx-names { columns: 2; } }
 /* C3, ONE ORDER (CURES AFTER 14): a section's heading is the bare h2 on every page; above it the room the roll leaves (space-7) */
 .sg .sg-fields.cx-side { margin-bottom: var(--space-7); }
+/* the same room above every heading, also one that follows a closing line (row 1368) */
+.sg [data-compendium-filter-root] h2 { margin-top: var(--space-7); }
 .sg .sg-fields.cx-side > div { scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
-/* the chair's ruling 2 on the sample: at 390 a label of one or two short words sits beside its value (a label column of
-   about 112 px, as today's page set it); a longer label (`cx-long`) stays above */
+/* at 390 each name stands above its text, in all four lists (row 1403) */
 @media (max-width: 600px) {
-  .sg .sg-fields.cx-side > div { grid-template-columns: 112px 1fr; column-gap: var(--space-3); row-gap: 0; }
-  .sg .sg-fields.cx-side > div.cx-long { grid-template-columns: 1fr; row-gap: var(--space-1); }
+  .sg .sg-fields.cx-side > div { grid-template-columns: 1fr; row-gap: var(--space-1); }
 }
