@@ -104,15 +104,17 @@ function makeDoor(profile: Row = {}, plans: Row[] = []) {
       },
     } },
   };
+  /** The platform knows the token, or no longer does. */
+  const session = { known: true };
   const press = (body: Row, signedIn = true) => handleCreateCheckout(
     new Request('https://edge/create-checkout', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(signedIn ? { Authorization: 'Bearer jwt' } : {}) }, body: JSON.stringify(body) }),
     {
       stripeClient, adminClient: () => client, rateLimit: () => Promise.resolve(true),
-      userClient: () => ({ auth: { getUser: () => Promise.resolve({ data: { user: { id: ME, email: 'me@example.test' } }, error: null }) } }),
+      userClient: () => ({ auth: { getUser: () => Promise.resolve(session.known ? { data: { user: { id: ME, email: 'me@example.test' } }, error: null } : { data: { user: null }, error: { message: 'signed out' } }) }, rpc: () => Promise.resolve({ data: false, error: null }) }),
       // deno-lint-ignore no-explicit-any
     } as any,
   );
-  return { tables, me: tables.profiles[0], made, removed, pages, asked, hold, client, press, plans, service, openPages, stripeClient };
+  return { tables, me: tables.profiles[0], made, removed, pages, asked, hold, client, press, plans, service, openPages, stripeClient, session };
 }
 
 scopedEnv.test('one account, one customer: two pages opened at once are the same customer\'s, and the other is taken away', async () => {
@@ -267,4 +269,20 @@ scopedEnv.test('an older page that could not be ended: no new one is made', asyn
   d.service.stuck = true;
   assertEquals((await d.press({ product: 'premium' })).status, 400);
   assertEquals([d.pages.length, d.openPages()], [1, ['cs_1']]);
+});
+
+scopedEnv.test('a purchase for a saved settlement is its account\'s: a session that is no longer known is refused before anything is sold', async () => {
+  const d = makeDoor(MINE);
+  d.tables.settlements = [{ id: 'save_1', user_id: ME }];
+  const buy = { product: 'single_dossier', checkoutToken: 't'.repeat(40), saveId: 'save_1' };
+  d.session.known = false;
+  assertEquals((await d.press(buy)).status, 400);
+  assertEquals(d.pages, []);
+  // A settlement of the page itself is sold to such a buyer as to one without an account.
+  assertEquals((await d.press({ product: 'single_dossier', checkoutToken: 'u'.repeat(40), settlement: { name: 'Ashford' } })).status, 200);
+  assertEquals((d.pages[0].metadata as Row).anonymous, 'true');
+  // Signed in, it is bound to the settlement.
+  d.session.known = true;
+  assertEquals((await d.press(buy)).status, 200);
+  assertEquals([(d.pages[1].metadata as Row).save_id, (d.pages[1].metadata as Row).supabase_user_id], ['save_1', ME]);
 });

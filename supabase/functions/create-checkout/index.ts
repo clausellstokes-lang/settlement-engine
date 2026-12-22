@@ -519,7 +519,8 @@ export async function handleCreateCheckout(
         if (await isSessionSuperseded(adminClient(), authedUser.id, authHeader, deviceLabelFromRequest(req))) {
           return new Response(JSON.stringify({ error: 'session_superseded' }), { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
         }
-      } else if (!isAnonymousProduct) {
+      } else if (!isAnonymousProduct || saveId) {
+        // A saved settlement is an account's own: its purchase is never a buyer's without one.
         throw new Error('Not authenticated');
       }
     } else if (!isAnonymousProduct) {

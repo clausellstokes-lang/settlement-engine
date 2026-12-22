@@ -53,6 +53,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   both share (startCheckout in src/lib/stripe.js). No new word. tests/lib/standingPlanOpensBilling.test.js (3 cases), 2 red before it.
 - the endpoint is made with the version the calls are pinned to (scripts/deploy.sh, one word), and a notice in another version is said once in
   the log. HELD. One case, red before it.
+- a purchase for a saved settlement is its account's: a session that is no longer known is refused before anything is sold (create-checkout). HELD.
+  One case, red before it.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
