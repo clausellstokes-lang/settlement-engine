@@ -1,0 +1,151 @@
+diff --git a/src/components/townPages/TownBacksPage.jsx b/src/components/townPages/TownBacksPage.jsx
+index af70b3fc4f..5e078269c6 100644
+--- a/src/components/townPages/TownBacksPage.jsx
++++ b/src/components/townPages/TownBacksPage.jsx
+@@ -8,6 +8,7 @@ import { setLeaveGuard } from '../../hooks/useRoute.js';
+ import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
+ import { houseBackPointsOf } from '../../domain/dossier/powerSupport.js';
+ import { moveShare } from './backsSliders.js';
++import { useLastPress } from './useLastPress.js';
+ import { backsProjection } from './backsProjection.js';
+ import { applyTownChange } from '../../domain/townEdit/door.js';
+ import { getEditRecord } from '../../domain/userEdits.js';
+@@ -94,16 +95,19 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
+     return clear;
+   }, [count, moved, working]);
+ 
++  // THE LAST PRESS HERE, NOT YET SAVED (UNDO 1): a slider's one drag, or "As recorded"
++  const { mark, settle, undo } = useLastPress({ get, set, working, now: useMemo(() => ({ draft }), [draft]), lay: (was) => { setDraft(was.draft); setRefused(null); } });
+   /** ONE STEP through the working copy; every step stands until Save or Cancel. */
+   const step = async (change) => {
+     if (working) return;
++    const letGo = mark();
+     setWorking(true);
+     setRefused(null);
+     const result = await applyTownEditChange(get, set, change);
+     setWorking(false);
+-    if (!result.ok) setRefused(result.code);
++    if (!result.ok) { letGo(); setRefused(result.code); }
+   };
+-  const move = (/** @type {number} */ at, /** @type {number} */ value) => setDraft({ at: town, points: moveShare(shown, at, value) });
++  const move = (/** @type {number} */ at, /** @type {number} */ value) => { mark(`slider:${at}`); setDraft({ at: town, points: moveShare(shown, at, value) }); };
+   const asRecorded = () => step({ kind: 'set-backs', house: name, recorded: true });
+ 
+   const onSave = async () => {
+@@ -142,7 +146,7 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
+     { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working, ask },
+   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
+   ], [asking, saving, saveOff, working, count, held, blocked, moved, shown]);
+-  const inRail = useHandRailActions(acts);
++  const inRail = useHandRailActions(acts, blocked ? null : undo);
+ 
+   const heading = house ? houseNameShownIn(house, town) : name;
+   return (
+@@ -161,7 +165,7 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
+                   <div key={who} className="cr-slider" data-town-choice={who}>
+                     <span>{powerNameListed(town, who)}</span>
+                     <input type="range" aria-label={powerNameListed(town, who)} aria-valuetext={String(shown[i])} min={0} max={100} step={1} value={shown[i]}
+-                      disabled={working} onChange={(e) => move(i, Number(e.target.value))} />
++                      disabled={working} onPointerUp={settle} onKeyUp={settle} onBlur={settle} onChange={(e) => move(i, Number(e.target.value))} />
+                     <span className="cr-val">{shown[i]}</span>
+                   </div>
+                 ))}
+diff --git a/src/components/townPages/TownPowersPage.jsx b/src/components/townPages/TownPowersPage.jsx
+index 208108f021..0eb3de98f0 100644
+--- a/src/components/townPages/TownPowersPage.jsx
++++ b/src/components/townPages/TownPowersPage.jsx
+@@ -14,15 +14,15 @@ import { powerNameHeldBy } from '../../domain/powerNameHeld.js';
+ import { saves } from '../../lib/saves.js';
+ import { isCanonSave } from '../../domain/campaign/canon.js';
+ import { retryOutboxPersist, saveWriteWaiting } from '../../store/campaignSliceShared.js';
+-import { renameSaveCheck, writingsOf } from './renameHides.js';
+-import { writeShareVeil } from '../../domain/display/galleryVeil.js';
+-import { closeCardEyes } from '../editKit/editKitState.js';
++import { renameSaveCheck } from './renameHides.js';
++import { carryHides } from './carryHides.js';
+ import { CHOOSE_GOVERNMENT, chosenGovernmentOf, governmentChoicesOf } from '../../domain/townEdit/governmentChoose.js';
+ import { CHOOSE_RULER, occupiersRule, rulerChoicesOf } from '../../domain/townEdit/rulerChoose.js';
+ import { applyTownChange } from '../../domain/townEdit/door.js';
+ import { seatHeadOf } from '../../domain/dossier/seatHead.js';
+ import { governmentOwnLabel, ownNameLabel, powerNameListed } from '../../domain/display/powerOwnName.js';
+ import { Names, Told } from './AddingNames.jsx';
++import { useLastPress } from './useLastPress.js';
+ import { useTeller } from './useTeller.js';
+ import { TOWN_PAGE_WORDS as W, refusalLine, comesBackLine, nowReads } from '../../copy/townPages.js';
+ import '../../styles/editKit.css';
+@@ -128,8 +128,6 @@ export default function TownPowersPage({ saveId, onClose }) {
+   const picked = pick !== null && pick !== stands && choices.some((c) => c.id === pick) ? pick : null;
+   const after = useMemo(() => (picked ? throughTheDoor(seatedTown, { kind: CHOOSE_GOVERNMENT, name: picked }) : pickedRuler ? seatedTown : null), [seatedTown, picked, pickedRuler]);
+   const chosenKeys = useMemo(() => new Set([...[picked ?? stands].filter((id) => id !== null).map((id) => `government:${id}`), ...[pickedRuler ?? seated].filter((id) => id !== null).map((id) => `ruler:${id}`)]), [picked, stands, pickedRuler, seated]);
+-  const onPick = useCallback((/** @type {{ key: string }} */ entry, /** @type {boolean} */ yes) => { setRefused(null); setPick(yes ? entry.key.slice('government:'.length) : null); }, []);
+-  const onPickRuler = useCallback((/** @type {{ key: string }} */ entry, /** @type {boolean} */ yes) => { setRefused(null); setPick(null); setPickRuler(yes ? entry.key.slice('ruler:'.length) : null); }, []);
+   const explain = useCallback((/** @type {string} */ key) => {
+     const c = choices.find((x) => `government:${x.id}` === key) ?? rulers.find((x) => `ruler:${x.id}` === key);
+     return c ? { name: key.startsWith('ruler:') ? powerNameListed(town, c.name) : c.name, desc: c.line, needs: [], notes: [], facts: /** @type {Array<[string, string]>} */ ([]) } : null;
+@@ -140,6 +138,12 @@ export default function TownPowersPage({ saveId, onClose }) {
+   const ruleMoved = !!rule && typedRule !== null && settled(typedRule) !== ruleNow;
+   const moved = renames.length > 0 || ruleMoved || picked !== null || pickedRuler !== null;
+ 
++  // THE LAST PRESS HERE, NOT YET SAVED (UNDO 1): a name's words, the government, or who rules
++  const { mark, settle, undo } = useLastPress({ get, set, working, now: useMemo(() => ({ typed, typedRule, pick, pickRuler }), [typed, typedRule, pick, pickRuler]),
++    lay: (was) => { setTyped(was.typed); setTypedRule(was.typedRule); setPick(was.pick); setPickRuler(was.pickRuler); setRefused(null); } });
++  const onPick = useCallback((/** @type {{ key: string }} */ entry, /** @type {boolean} */ yes) => { mark(); setRefused(null); setPick(yes ? entry.key.slice('government:'.length) : null); }, [mark]);
++  const onPickRuler = useCallback((/** @type {{ key: string }} */ entry, /** @type {boolean} */ yes) => { mark(); setRefused(null); setPick(null); setPickRuler(yes ? entry.key.slice('ruler:'.length) : null); }, [mark]);
++
+   // THE WORKING COPY: begun when the page opens, thrown away when it closes unless Save wrote it
+   useEffect(() => {
+     const begun = beginTownEdit(get, set, saveId);
+@@ -163,25 +167,8 @@ export default function TownPowersPage({ saveId, onClose }) {
+   const carryLate = async () => {
+     const due = owedRef.current;
+     if (!due) return true;
+-    try {
+-      const again = await saves.read(saveId);
+-      if (!again || typeof again !== 'object') return 'gone';
+-      const late = again.gallery_member_overrides ?? null;
+-      // A LATE FIELD HIDE (the chair's ruling on S1): a field hidden since the first read is carried as a hide of its whole card, so the
+-      // card is closed at its new addresses (it hides more, never less) and the carry is done
+-      const asCards = writingsOf(late).filter((w) => w.type === 'field' && w.hidden).map((w) => ({ address: `card:${w.kind}:${w.id}`, hidden: true }));
+-      const judged = asCards.length
+-        ? writeShareVeil(null, [...writingsOf(late).filter((w) => w.type !== 'field').map((w) => ({ address: w.address, hidden: w.hidden })), ...asCards])
+-        : late;
+-      const check = renameSaveCheck(judged, due.baseTown, due.steps);
+-      if (check.refuse !== null) return false;
+-      get().updateSavedSettlement?.(saveId, { gallery_member_overrides: late });
+-      // THE RECORD HAS LANDED: the cards stand at these addresses now, so nothing this carry closed is asked open again
+-      await closeCardEyes(saveId, check.close, late,
+-        { takeBack: false, onAnswer: (answer) => { get().updateSavedSettlement?.(saveId, { gallery_member_overrides: answer }); } });
+-    } catch {
+-      return false;
+-    }
++    const done = await carryHides(get, saveId, due);
++    if (done !== true) return done;
+     owedRef.current = null;
+     return true;
+   };
+@@ -309,7 +296,7 @@ export default function TownPowersPage({ saveId, onClose }) {
+     { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working },
+   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
+   ], [saving, saveOff, working, count, held, blocked, moved, typed, typedRule, pick, pickRuler, owed]);
+-  useHandRailActions(acts);
++  useHandRailActions(acts, blocked || owed ? null : undo);
+ 
+   const heading = W.actPowers;
+   const changed = after ? whatMoves(town, after, seated, pickedRuler ?? seated) : [];
+@@ -337,14 +324,14 @@ export default function TownPowersPage({ saveId, onClose }) {
+             {rule && <p className="tp-changes__label">{W.governmentLabel}</p>}
+             {rule && <div className="tp-part tp-namerow" data-town-government-name="">
+               <textarea className="tp-line-edit" rows={1} aria-label={W.governmentLabel} maxLength={TYPED_NAME_MAX} disabled={working || owed}
+-                value={typedRule ?? ruleNow} onChange={(e) => setTypedRule(e.target.value.replace(/\n/g, ''))} />
++                value={typedRule ?? ruleNow} onBlur={settle} onChange={(e) => { mark('government'); setTypedRule(e.target.value.replace(/\n/g, '')); }} />
+               <OwnLabel own={governmentOwnLabel(after ?? town)} />
+             </div>}
+             {rule && <p className="tp-changes__label tp-part">{W.powersLabel}</p>}
+             {powers.map((name) => (
+               <div key={name} className="tp-part tp-namerow" data-town-power={name}>
+                 <textarea className="tp-line-edit" rows={1} aria-label={name} maxLength={TYPED_NAME_MAX} disabled={working || owed}
+-                  value={typed[name] ?? name} onChange={(e) => setTyped({ ...typed, [name]: e.target.value.replace(/\n/g, '') })} />
++                  value={typed[name] ?? name} onBlur={settle} onChange={(e) => { mark(`power:${name}`); setTyped({ ...typed, [name]: e.target.value.replace(/\n/g, '') }); }} />
+                 <OwnLabel own={ownNameLabel(town, name)} />
+               </div>
+             ))}

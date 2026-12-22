@@ -189,13 +189,57 @@ export default function EditingPage({ address }) {
   };
 
   const setField = (k, patch) => setNow((n) => ({ ...n, [k]: { ...n[k], ...patch } }));
+  // THE LAST PRESS HERE, NOT YET SAVED (UNDO 1): the fields it changed, each as it stood before and, once taken back, after. TYPED
+  // WORDS ARE ANSWERED BY THE FIELD'S OWN UNDO, by the writing helper; the state held here is laid only where that undo does not
+  // give it (a browser without one). `writing` is the field whose letters are one press, one after another; `quiet` a change of this page's own
+  const [last, setLast] = useState(/** @type {null | { was: Record<string, any>, after: Record<string, any> | null, typed: boolean }} */ (null));
+  const writing = useRef(/** @type {string | null} */ (null));
+  const quiet = useRef(false);
+  const mark = (/** @type {string[]} */ ks, typed = false) => {
+    if (typed && writing.current === ks[0]) return;
+    writing.current = typed ? ks[0] : null;
+    setLast({ was: Object.fromEntries(ks.map((k) => [k, now[k]])), after: null, typed });
+  };
+  /** Words put in whole: by the helper, and where that does not give them letter for letter, laid as the page's own. @param {string} k @param {string} html @param {(field: any) => string} by */
+  const layWords = (k, html, by) => {
+    quiet.current = true;
+    const got = refs.current[k] ? by(refs.current[k]) : null;
+    quiet.current = false;
+    setField(k, { html });
+    if (got !== html) setSeeds((s) => ({ ...s, [k]: (s[k] || 0) + 1 }));
+  };
   const putBack = (k) => {
-    setField(k, { html: start[k].generated, ...DEFAULT_LOOK });
-    setSeeds((s) => ({ ...s, [k]: (s[k] || 0) + 1 }));
+    mark([k]);
+    layWords(k, start[k].generated, (field) => field.lay(start[k].generated));
+    setField(k, DEFAULT_LOOK);
+  };
+  const onWritten = (/** @type {string} */ k, /** @type {string} */ html) => {
+    if (!quiet.current && html !== now[k].html) mark([k], true);
+    setField(k, { html });
+  };
+  const takeBack = () => {
+    if (!last) return;
+    const to = last.after ?? last.was;
+    const way = last.after ? 'redo' : 'undo';
+    const stood = Object.fromEntries(Object.keys(to).map((k) => [k, now[k]]));
+    for (const k of Object.keys(to).reverse()) {
+      if (to[k].html !== now[k].html) {
+        if (last.typed && !last.after) {
+          quiet.current = true;
+          const got = refs.current[k]?.step(way);
+          quiet.current = false;
+          if (got == null || got === now[k].html) layWords(k, to[k].html, () => '');
+        } else layWords(k, to[k].html, (field) => field.step(way));
+      }
+      const { html: _words, ...itsLook } = to[k];
+      setField(k, itsLook);
+    }
+    writing.current = null;
+    setLast({ ...last, after: last.after ? null : stood });
   };
   // a tool: the pointer keeps the live selection; the keyboard puts it back in the active field first
   const tool = (command, value) => ({
-    onMouseDown: (e) => { e.preventDefault(); exec(command, value); refs.current[active]?.emit(); },
+    onMouseDown: (e) => { e.preventDefault(); writing.current = null; exec(command, value); refs.current[active]?.emit(); },
     onClick: (e) => { if (e.detail !== 0) return; refs.current[active]?.restore(); exec(command, value); refs.current[active]?.emit(); },
   });
   const openLink = () => { refs.current[active]?.remember(); setLinkUrl(''); setLinkOpen(true); };
@@ -208,7 +252,7 @@ export default function EditingPage({ address }) {
     refs.current[active]?.emit();
   };
   const look = active && now[active] ? now[active] : DEFAULT_LOOK;
-  const choose = (key, v) => { if (active) setField(active, { [key]: v }); };
+  const choose = (key, v) => { if (active) { mark([active]); setField(active, { [key]: v }); } };
   // THE TOOLS' MARKS (the chair's ruling of 20:48 UTC, point 2): the four letters in their own styles, the rest the kit's own
   // outline marks (toolMarks.jsx), never the icon library; each press keeps its spoken name and its words as its tooltip
   const toolPress = (mark, name, cmd, value) => (
@@ -225,8 +269,8 @@ export default function EditingPage({ address }) {
 
   // THE PAGE'S ACTIONS, HANDED TO THE BOOKMARK (EDIT TABS 6, unit (a)): "Save", then "Cancel"; their words, states and handlers as
   // they stood on the page's own row, which is gone. The handlers are read when pressed.
-  const latest = useRef({ onSave, onCancel });
-  useLayoutEffect(() => { latest.current = { onSave, onCancel }; });
+  const latest = useRef({ onSave, onCancel, takeBack });
+  useLayoutEffect(() => { latest.current = { onSave, onCancel, takeBack }; });
   const stands = !!kit.owner && !!frame;
   // THE LEAVE QUESTION, ASKED IN PLACE (POP-UPS 1, unit (2)): in the Cancel line's place, its words and its two answers as before
   const ask = asking ? {
@@ -238,7 +282,10 @@ export default function EditingPage({ address }) {
     { id: 'ek-page-save', words: saving ? PAGE_WORDS.saving : PAGE_WORDS.save, onAction: () => latest.current.onSave(), disabled: saving },
     { id: 'ek-page-cancel', words: PAGE_WORDS.cancel, onAction: () => latest.current.onCancel(), disabled: saving, ask },
   ] : null), [stands, saving, asking, askKey]); // eslint-disable-line react-hooks/exhaustive-deps
-  const inRail = useHandRailActions(acts);
+  const stirred = !!last && (!!last.after || Object.keys(last.was).some((k) => !same(last.was[k], now[k])));
+  const undone = !!last?.after;
+  const undo = useMemo(() => (stands && stirred ? { undone, working: saving, press: () => latest.current.takeBack() } : null), [stands, stirred, undone, saving]);
+  const inRail = useHandRailActions(acts, undo);
 
   if (!stands) return null;
   const partName = (fields.find((f) => f.field.join('.') === 'name') || {}).words || headingMidSentence(frame.heading);
@@ -294,7 +341,7 @@ export default function EditingPage({ address }) {
                 {f.lead && <span className="ek-page__lead">{f.lead}</span>}
                 <EditingField ref={(r) => { refs.current[k] = r; }} id={`ek-field-${k}`} name={fieldName(f.field, f.lead)} state={now[k]}
                   seed={seeds[k] || 0} maker={makerAt(k)} onFocus={() => setActive(k)} onPutBack={() => putBack(k)}
-                  onChange={(html) => setField(k, { html })} />
+                  onChange={(html) => onWritten(k, html)} />
               </div>
             );
           })}

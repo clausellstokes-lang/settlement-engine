@@ -274,7 +274,7 @@ function AddingPage({ kind, saveId, onClose }) {
 
   // WHAT IS CHOSEN (NO FOLDS, G3): several at once, each a step of the working copy (useChosenSteps.js). What follows from them
   // together is told when every press is worked.
-  const { chosen, refused, working, press } = useChosenSteps(get, set, (laid) => {
+  const { chosen, refused, working, press, undo } = useChosenSteps(get, set, (laid) => {
     setShown(laid.length ? toldOf(tellTogether(laid), (line) => laid.some((c) => line.op === (String(c.change.kind).startsWith('remove') ? 'remove' : 'add') && isChoice(line.thing, c.change)),
       base, selectTownEdit(get())?.town?.settlement, summary) : null);
   });
@@ -354,7 +354,7 @@ function AddingPage({ kind, saveId, onClose }) {
     { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working || saving, ask },
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
   ], [asking, saving, saveOff, working, count, held, blocked]);
-  const inRail = useHandRailActions(acts);
+  const inRail = useHandRailActions(acts, blocked || saving ? null : undo); // "Undo": the last press here (UNDO 1)
   return (
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page={kind}>
       <div className="ek-page__top">
