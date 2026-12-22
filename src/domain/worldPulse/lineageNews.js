@@ -7,6 +7,7 @@
  * state writes, and no prose assembled from raw ids or numeric scores.
  */
 
+import { printedRuleNameOf } from '../seat/seatRead.js';
 import { lineageReceipt } from './eventProse.js';
 import { stablePart } from './stablePart.js';
 
@@ -50,7 +51,7 @@ function governingHouse(snapshot, id) {
   const save = asObject(row.save);
   const settlement = asObject(row.settlement || save.settlement);
   const power = asObject(settlement.powerStructure);
-  const named = text(power.governingName);
+  const named = printedRuleNameOf(settlement, () => text(power.governingName));
   if (named) return named;
   const factions = Array.isArray(power.factions) ? power.factions : [];
   const governing = factions.map(asObject).find((faction) => faction.isGoverning === true);

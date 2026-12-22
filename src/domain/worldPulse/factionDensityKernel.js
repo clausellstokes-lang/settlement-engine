@@ -87,6 +87,7 @@
  * (`interregnumSinceTick`) is exactly the trigger a stressor mint would read.
  */
 
+import { powersCounted } from '../seat/seatRead.js';
 import { num, asObject, compareCodepoint } from './npcLadderState.js';
 import { stablePart } from './stablePart.js';
 import { DRIFT_REEMIT_COOLDOWN_TICKS } from './worldPulseFeedCuration.js';
@@ -100,6 +101,7 @@ import { holdsMembership, membershipsOf } from '../people/membership.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { slugify } from '../../kernel/slugify.js';
 import { advanceNpcGrowthWithFabricAndConsequenceAndLadderAndTraditionsAndRoadsAndCommonsAndAssize } from './assizeKernel.js';
+import { blocNameUnderLaw, nameBlocs } from '../seat/blocRows.js';
 
 /** The mark an emptied ruling house carries while its succession is unresolved.
  *  It is BOTH the once-per-state-change latch for the beat AND the named seam a
@@ -419,8 +421,10 @@ export function densityCandidatePowersFrom(settlement) {
   const out = [];
   for (const category of present) {
     if (seatedCategories.has(category)) continue;
-    const name = POWER_NAME_OF_CATEGORY[category];
-    if (!name || seatedKeys.has(name)) continue;
+    if (category === 'government' && ps.seat) continue; // the government is no power, so none rises for its houses
+    const plain = POWER_NAME_OF_CATEGORY[category];
+    const name = plain && blocNameUnderLaw(plain, settlement); // the governments, ONE 13
+    if (!name || seatedKeys.has(plain) || seatedKeys.has(name)) continue;
     out.push({
       key: name,
       name,
@@ -589,7 +593,8 @@ function applyCadence(fresh, ctx) {
   const step = planDensityCadence({
     tier: tier || undefined,
     config: asObject(fresh.config),
-    powerStructure: { factions: seats },
+    powerStructure: { factions: seats, seat: ps.seat },
+    powersCounted: powersCounted(fresh), // the bands of a size counted the office as a power
     candidatePowers: densityCandidatePowersFrom(fresh),
   });
   if (step.step === 'at_band' || step.reason) return { settlement: null, beats: [] };
@@ -614,6 +619,7 @@ function applyCadence(fresh, ctx) {
       materializedBy: 'density_cadence',
       materializedAtTick: ctx.tick,
     };
+    nameBlocs([risen], fresh); // the governments, ONE 13: the power it leans on
     const founder = foundingMemberForEmergence({ sid: ctx.sid, tier, house, tick: ctx.tick, powerRow: risen });
     risen.memberNpcIds = [String(founder.id)];
     return {

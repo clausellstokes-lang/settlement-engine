@@ -337,7 +337,7 @@ describe('DefenseTab Supporting Capabilities — bands, not digits', () => {
       const settlement = withScores(base, { economic });
       const { container } = render(<DefenseTab settlement={settlement} />);
       openSupporting();
-      const row = screen.getByText('Economic Survival').closest('summary');
+      const row = screen.getByText('Economic Survival').closest('.lk-fold__summary');
       expect(row.textContent, `econScore ${economic}: the Economic Survival band`).toContain(statusCase(scoreBand(economic)));
       reached.add(scoreBand(economic));
       expect(container.textContent).not.toContain('Economic Backing'); // anchored: the Economic Survival row is asserted on this render above

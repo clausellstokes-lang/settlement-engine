@@ -13,6 +13,7 @@
  */
 
 import { prosperityLabelOf, prosperityRank01 } from '../domain/prosperityRank.js';
+import { governmentNameOf } from '../domain/seat/governmentRecord.js'; // GOVERNMENT ONE 11
 
 // ── Government antithesis map ─────────────────────────────────────────────────
 // For each government archetype, what is its ideological opposite?
@@ -191,6 +192,7 @@ export function extractNeighbourProfile(neighbour, relationshipType = 'neutral')
 
 function extractGovernmentType(power) {
   if (!power) return null;
+  if (power.seat) return governmentNameOf({ powerStructure: power }).toLowerCase() || null; // GOVERNMENT ONE 11: the record says it
   // Try institutions array first
   const insts = power.institutions || [];
   const govInst = insts.find(i =>

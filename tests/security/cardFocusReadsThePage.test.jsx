@@ -120,8 +120,8 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
         // RE-AIMED (10), by the chair's word of 01:59 UTC on 2026-12-22: the person whose label is the printed name, or ends it after the title
         ['npc', power, (c, name) => c.querySelector(`[id="${index.npcs.find((/** @type {any} */ n) => [n.label, n.currentName].some((l) => l && (l === name || name.endsWith(` ${l}`))))?.anchor}"] > .lk-fold--open`)],
         // RE-AIMED (10), by the chair's word of 02:25 UTC: likewise the power: the one whose label is the printed name, or is printed so in a sentence (powerSentenceName)
-        ['faction', person, (c, name) => [...c.querySelectorAll('details[open] > summary[aria-label$=" details"]')].find((x) => {
-          const label = String(x.getAttribute('aria-label')).slice(0, -' details'.length);
+        ['faction', person, (c, name) => [...c.querySelectorAll('.lk-power-roster .lk-power-at > .lk-fold--open')].find((el) => {
+          const label = String(el.querySelector('.lk-entry__name')?.textContent);
           return label === name || powerSentenceName(label) === name;
         })],
       ];
@@ -140,7 +140,7 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
         }
         expect(link, `anti-vacuity: the page holds a link (${kind})`).toBeTruthy();
         const name = String(/** @type {Element} */ (link).getAttribute('aria-label')).replace(/^Go to /, '');
-        expect(open(container, name), `closed before the click (${kind})`).toBeFalsy();
+        expect(open(container, name), `not drawn before the click (${kind})`).toBeFalsy();
         fireEvent.click(/** @type {Element} */ (link));
         await settle();
         await waitFor(() => expect(open(container, name), `the reader's click opens it (${kind})`).toBeTruthy(), { timeout: 10000 });
@@ -153,7 +153,7 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
   test("the maker's own page (the control): a focus target in the store opens the person's card and the power's row", async () => {
     for (const [entry, open] of /** @type {Array<[() => any, (c: Element) => Element|null|undefined]>} */ ([
       [() => person, (c) => c.querySelector(`[id="${person.anchor}"]`)?.querySelector(':scope > .lk-fold--open')],
-      [() => power, (c) => c.querySelector(`details[open] > summary[aria-label="${power.label} details"]`)],
+      [() => power, (c) => [...c.querySelectorAll('.lk-power-roster .lk-power-at > .lk-fold--open')].find((el) => el.querySelector('.lk-entry__name')?.textContent === power.label)],
     ])) {
       act(() => { useStore.setState({ ...EMPTY, ...held(entry()) }); });
       const { container, unmount } = render(<OutputContainer settlement={town} readOnly saveId={SID} />);

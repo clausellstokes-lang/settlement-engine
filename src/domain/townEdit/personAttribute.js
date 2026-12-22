@@ -722,7 +722,7 @@ function apply(settlement, change) {
     const key = base.fork(change.value !== undefined ? `value-${value}` : `ask-${ask}`);
     const pair = people.filter((p) => p === card || p === target);
     const powers = rec(settlement.powerStructure);
-    const [tie] = drawTies(pair, { config: rec(settlement.config), institutions: liveInstitutions(settlement) /* T9: the standing houses alone */, tier: settlement.tier, government: powers.government ?? null }, key.fork('tie'), { sources: new Set([card.id]) });
+    const [tie] = drawTies(pair, { config: rec(settlement.config), institutions: liveInstitutions(settlement) /* T9: the standing houses alone */, tier: settlement.tier, government: powers.government ?? null, ruler: seatedRulerOf(powers) }, key.fork('tie'), { sources: new Set([card.id]) });
     const next = at >= 0 ? ties.map((t, k) => (k === at ? tie : t)) : [...ties, tie];
     settlement.relationships = next;
     delta.push(old ? { op: 'change', thing: { kind: 'tie', id: `tie_${id}` }, cause: 'attribute_set' } : { op: 'add', thing: { kind: 'tie', id: `tie_${id}` }, cause: 'attribute_set' });
@@ -832,3 +832,4 @@ function leftOnRow(row, change) {
 
 export default { kind: SET_PERSON_ATTRIBUTE, apply, leftOnRow };
 import { liveInstitutions } from '../institutions/institutionRoster.js'; // TOWN SECOND 1, T9: a ruined house does not count for a new person (the chair's ruling of 05:25 UTC on 2026-12-20); at the end of the file, so no cited line moves
+import { seatedRulerOf } from '../seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves

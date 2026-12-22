@@ -12,20 +12,22 @@
  *                                each card read as the record's own card of that id when the record holds a roster, else
  *                                as handed (a birth in progress); `undefined` when the pair is not two cards (fail-closed)
  *
- * The governing power is the record's: its name as the birth hands it (`powerStructure.government`), else the governing
+ * The governing power is the record's: the power that holds the seat where the record has one (the government is no power, and
+ * no one is a member of it); on an unfolded record its name as the birth hands it (`powerStructure.government`), else the governing
  * faction (`rulingPower.js :: governingFactionOf`). No governing power: no seat is held (false).
  * Pure: no randomness, no clock, no write.
  *
  * @enforced-by tests/domain/bar6PeopleLaw10.test.js
  */
 import { governingFactionOf, nameOf } from '../rulingPower.js';
+import { seatOfRecord } from '../seat/seatRead.js';
 
 /** @typedef {{ id?: unknown, category?: unknown, memberships?: unknown }} SeatCard */
 
 /** @param {unknown} record @returns {string} */
 function governingNameOf(record) {
   const ps = /** @type {{ powerStructure?: { government?: unknown } } | null} */ (record)?.powerStructure;
-  if (typeof ps?.government === 'string' && ps.government.trim()) return ps.government.trim();
+  if (!seatOfRecord(record) && typeof ps?.government === 'string' && ps.government.trim()) return ps.government.trim();
   return nameOf(governingFactionOf(/** @type {import('../rulingPower.js').RulingPowerSettlement} */ (record)));
 }
 

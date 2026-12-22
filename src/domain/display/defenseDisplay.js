@@ -488,13 +488,13 @@ export function deriveDefenseReadiness(settlement) {
     // F9 unit 1: the row's one score, held to Weak under an active famine (threatAssessment.js).
     'Disasters & Famine': disasterReadinessScore(r),
   };
-  const upkept = namedForUpkeep(defenseFactsOf(r).defenceNames);
+  const upkept = namedForUpkeep([...new Set(defenseFactsOf(r).defenceNames.map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (r))).filter(Boolean))]); const patrols = !!factsOf(r).guardPresence; // NO FOLDS F9 (the note always stands on the page now): each thing named as the roster prints it, never by the catalogue's bracket; a place with no force to send out prints no line about its patrols
   return buildThreatAssessment(r).map((row) => {
     const score = scoreFor[row.label] ?? 0;
     const [gateKey, baseExpense] = READINESS_GATE_FOR[row.label] || [];
     const expense = gateKey === 'military' && upkept ? `${baseExpense} for ${upkept}` : baseExpense;
     const gate = gateKey ? gates[gateKey] : undefined;
-    const fundingNote = Number.isFinite(gate) && /** @type {number} */ (gate) < 1
+    const fundingNote = (gateKey !== 'monster' || patrols) && Number.isFinite(gate) && /** @type {number} */ (gate) < 1
       ? `Upkeep underfunded: ${expense} at ${Math.round(/** @type {number} */ (gate) * 100)}%`
       : null;
     return {
@@ -897,7 +897,7 @@ function sickTendedByOne(settlement) {
 function headedPowerAmongRivals(row, settlement) {
   if (row.key !== 'semi-organized') return row;
   const rings = criminalSeatsNotGoverning(/** @type {ReadonlyArray<{ category?: unknown, isGoverning?: unknown, faction?: unknown } | null | undefined>} */ (
-    settlement?.powerStructure?.factions || [])); // the crime home's reader (TAIL-CLOSE-SRC-4)
+    weighedRecord(settlement)?.powerStructure?.factions || [])); // the crime home's reader (TAIL-CLOSE-SRC-4)
   if (rings.length !== 1) return row;
   const name = String(rings[0]?.faction ?? '');
   const people = /** @type {{ npcs?: unknown }} */ (/** @type {unknown} */ (settlement))?.npcs;
@@ -908,6 +908,7 @@ function headedPowerAmongRivals(row, settlement) {
   return Object.freeze({ ...row, note: `The ${powerNameAfterArticle(name)} answers to one head and ${held}, but rival gangs contest its ground: no single authority rules all crime here. Less predictable than an unchallenged guild, more structured than street crime.` });
 }
 import { powerNameAfterArticle } from './powerSentenceName.js';
+import { weighedRecord } from '../seat/governmentRecord.js';
 
 // ─── TAIL-CLOSE-SRC-5 (SR5 (b)): A RUINED HOUSE IS NO FORCE THE TOWN FIELDS (at the end of the file, so no line above moves) ───
 /**

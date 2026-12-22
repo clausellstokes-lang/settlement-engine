@@ -540,7 +540,7 @@ async function loadProducers() {
     import('../../src/domain/dossier/realmEntityWeb.js'),
     import('../../src/domain/display/newsBody.js'),
     import('../../src/pdf/lib/viewModel.js'),
-    import('../../src/domain/normalizeSettlement.js'),
+    import('../../src/domain/openSettlement.js'),
     import('../../src/domain/state/deriveSystemState.js'),
     import('../../src/utils/generateWorldBook.js'),
     import('../../src/utils/generateCampaignPDF.js'),
@@ -672,7 +672,7 @@ export async function renderReaderDocuments({
   //    rendered bytes. The view model IS what the PDF prints under the parity contract; the
   //    bytes still prove the render.
   for (const save of saves) {
-    const normalized = P.normalize.normalizeSettlement(save.settlement);
+    const normalized = P.normalize.openSettlement(save.settlement);
     const derived = P.systemState.deriveSystemState(normalized);
     for (const entitlement of entitlements) {
       const suffix = entitlement === 'dm' ? '' : `.${entitlement}`;
@@ -995,7 +995,7 @@ async function renderDossierPdfs({ saves, campaign, P }) {
   const { SettlementPDF } = await import('../../src/pdf/SettlementPDF.jsx');
 
   for (const save of saves) {
-    const normalized = P.normalize.normalizeSettlement(save.settlement);
+    const normalized = P.normalize.openSettlement(save.settlement);
     const derived = P.systemState.deriveSystemState(normalized);
     const doc = await guardedAsync(`dossier-${save.id}.pdf`, async () => {
       const buffer = await withPinnedEntropy(save.id, () => pdf.renderToBuffer(react.default.createElement(SettlementPDF, {

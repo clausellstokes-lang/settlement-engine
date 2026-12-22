@@ -37,7 +37,8 @@ import { Ts } from '../new/tabConstants.js';
 import { Person, peoplePageOf } from '../new/tabs/NPCsTab.jsx';
 import { House, housesPageOf, rollOf } from '../new/tabs/InstitutionsTab.jsx';
 import { serviceChainDepthMap, Service, serviceEntriesOf } from '../new/tabs/ServicesTab.jsx';
-import { PowerRow, rosterRowsOf, noShareOf } from '../new/tabs/PowerTab.jsx';
+import { PowerRow, rosterRowsOf, noShareOf, seatPowersOf } from '../new/tabs/PowerTab.jsx';
+import { seatListNamed } from '../new/tabs/powerView.js';
 import InstitutionPageHost from '../primitives/InstitutionPageHost.jsx';
 import { NeighbourEntry, TieEntry, ConflictEntry, relationshipsEntriesOf } from '../new/tabs/RelationshipsTab.jsx';
 import { HistoryEventCard, TensionRow } from '../new/tabs/HistoryTab.jsx';
@@ -74,7 +75,7 @@ function renderContext(settlement) {
  * @param {{ publicDossier: boolean, playerView: boolean }} viewer
  */
 function pageContext(record, { publicDossier, playerView, canAuthor = false }) {
-  const { roster } = derivePowerStrata(record);
+  const { powers, roster } = derivePowerStrata(record);
   const noShare = noShareOf(roster, publicDossier || playerView);
   return {
     record,
@@ -83,7 +84,7 @@ function pageContext(record, { publicDossier, playerView, canAuthor = false }) {
     relationships: relationshipsEntriesOf(record),
     reader: publicDossier || playerView,
     ledger: ledgerEntriesOf(record),
-    power: { rows: rosterRowsOf(roster, record, noShare), noShare },
+    power: { rows: rosterRowsOf(roster, record), noShare, seatHead: seatListNamed(seatPowersOf(powers, noShare)) },
     houses: houseRollsOf(housesPageOf(record, { publicDossier, playerView, canAuthor })),
     people: peoplePageOf(record?.npcs, record, { publicDossier, playerView }),
   };
@@ -115,7 +116,6 @@ function PersonOrName({ nameOnly = null, ...props }) {
  * THE RENDERER REGISTRY: object family -> the tab's own component and a props builder.
  * A builder answers null when the page has nothing to mount (a faction absent from the roster),
  * and the object is then left out rather than drawn in some other shape.
- * `ui` is the result's own open state, for the cards whose tab holds that state for them.
  */
 const RENDERERS = Object.freeze({
   // THE RESULTS WITHOUT BOXES (SB2): the People page's own entry (NPCsTab.jsx :: Person), found among the people the page
@@ -155,17 +155,16 @@ const RENDERERS = Object.freeze({
   },
   // THE RESULTS WITHOUT BOXES (SP): the Power page's own row (PowerTab.jsx :: PowerRow), found among the rows the roster
   // lists for this reader and handed what the roster hands it, under the page's own class. No ref of the roster's: a result
-  // is no row of the page's roster, so the roster's focus and its one-row-open rule do not reach it, and it opens by itself.
+  // is no row of the page's roster, so the roster's focus does not reach it; its words stand open, as on its page (NO FOLDS F10).
   // Its jump verb goes to the power on its page, as the old card's did (the power's card is not drawn among the results).
   faction: {
     Component: PowerRow, page: 'lk-power-page',
-    props: (o, ctx, ui) => {
+    props: (o, ctx) => {
       const shown = ctx.page.power.rows.find(({ row }) => factionIdFromName(row.faction?.faction || row.faction?.name || row.name) === o.id);
       if (!shown) return null;
       return {
-        settlement: ctx.page.record, row: shown.row, i: shown.at, reader: ctx.page.reader, audience: ctx.page.audience,
-        noShare: ctx.page.power.noShare, onJump: (name) => ctx.navigateToEntity(factionIdFromName(name)),
-        open: ui.open || undefined, // X-20 (c), S0b: an exactly typed name lands with its fold open; any other lands shut, as on its page
+        settlement: ctx.page.record, row: shown.row, i: shown.at, shownAbove: shown.shownAbove, reader: ctx.page.reader, audience: ctx.page.audience,
+        noShare: ctx.page.power.noShare, seatHead: ctx.page.power.seatHead, onJump: (name) => ctx.navigateToEntity(factionIdFromName(name)),
       };
     },
   },
@@ -195,7 +194,7 @@ const RENDERERS = Object.freeze({
   },
   event: {
     Component: HistoryEventCard,
-    props: (o, ctx, ui) => ({ evt: o.raw, h: ctx.history, isExp: ui.open, onToggle: ui.toggle }),
+    props: (o, ctx) => ({ evt: o.raw, h: ctx.history }),
   },
   tension: { Component: TensionRow, props: (o, ctx) => ({ t: o.raw, settlement: ctx.settlement }) }, // R6: the row prints the tension's description as the tab does
   // TRAD-2 unit 2: the description (and, on a shared page, the drawn calendar line) the search indexed for this view's
@@ -237,14 +236,12 @@ function ShippedProse({ lines }) {
  * One found object, mounted through its tab's component. X-20 (c): the object whose NAME the
  * reader typed (an exact match) lands the way a link lands, fully expanded: an indexed card
  * opens through the one focus convention (useEntityFocus, forced by EntityFocusOverride, no
- * scroll), and a card whose open state the result holds starts open. Every other result keeps
- * its tab's collapsed shape (X-19b "same collapsibles").
+ * scroll). Every other result is drawn as its tab draws it (X-19b): open, but for a person on a phone (NO FOLDS F5).
  */
 function FoundObject({ object, ctx }) {
   const exact = object.score === MATCH.EXACT;
-  const [open, setOpen] = useState(exact);
   const entry = RENDERERS[object.type];
-  const props = entry ? entry.props(object, ctx, { open, toggle: () => setOpen((v) => !v) }) : null;
+  const props = entry ? entry.props(object, ctx) : null;
   if (!entry || !props) return null;
   const { Component } = entry;
   return (
@@ -255,7 +252,7 @@ function FoundObject({ object, ctx }) {
 }
 
 /** Whether a found object is drawn: its page has an entry for it (FoundObject draws nothing where its builder answers null). */
-const drawnObject = (object, ctx) => !!RENDERERS[object.type]?.props(object, ctx, { open: false, toggle: () => {} });
+const drawnObject = (object, ctx) => !!RENDERERS[object.type]?.props(object, ctx);
 
 /**
  * One group of results under its tab's heading. MORE THAN TWELVE (S5 (C), the twenty-fourth chair's closing of a gap, for the

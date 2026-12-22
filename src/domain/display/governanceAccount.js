@@ -126,6 +126,8 @@ export function legitimacyCausesOf(breakdown, adverse, safetyLabel = null) {
 // TAIL-TIES-7 (ruling T25 (b)): `pluralPowerName` moved verbatim to the pure leaf `./pluralPowerName.js` (so
 // `dossier/faithReading.js` reaches no `factsOf` through this file); re-exported here for every caller of this path.
 import { pluralPowerName } from './pluralPowerName.js';
+import { seatPowerOf } from '../seat/governmentRecord.js';
+import { printedRuleNameOf, seatOfRecord } from '../seat/seatRead.js';
 import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b R1: a renamed power's stored occupier verdict
 
 /**
@@ -318,8 +320,10 @@ export function governanceAccountOf(settlement, opts = {}) {
   const s = settlement && typeof settlement === 'object' ? /** @type {GovernedRecord} */ (settlement) : null;
   if (!s) return null;
   const chain = rulingChainOf(/** @type {import('../dossier/powerStrata.js').RulingChainSettlement} */ (/** @type {unknown} */ (s)));
-  const governing = text(chain.power?.name);
+  // the government governs; the power in the seat is who the others' ties are with (one name on a record never folded)
+  const governing = printedRuleNameOf(s, () => text(chain.power?.name));
   if (!governing) return null;
+  const inSeat = seatOfRecord(s) ? seatPowerOf(/** @type {import('../seat/governmentRecord.js').SeatedSettlement} */ (/** @type {unknown} */ (s))) : governing;
   const place = text(s.name) || 'this place';
   const ruler = powerNameInProse(governing);
   const sentences = [];
@@ -441,7 +445,7 @@ export function governanceAccountOf(settlement, opts = {}) {
   }
 
   // 3 + 4. THE POWERS THAT HAVE BROKEN WITH IT, AND WHAT THAT COSTS THE HALL.
-  const estranged = estrangedPowersOf(s, governing);
+  const estranged = estrangedPowersOf(s, inSeat);
   // TAIL-DISPLAY-CIVIC-3 V1: each name's number is read off the form the sentence prints ("Third Bloc (Neutrals)" -> "The
   // Neutrals": "their"), here and in the fracture's blocs
   // TAIL-POWERS-2 (P4): the occupier never took the hall's orders, so it is not among those who "take its orders no

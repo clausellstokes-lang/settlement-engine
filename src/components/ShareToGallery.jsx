@@ -32,13 +32,11 @@ import UnlistedShareBar from './gallery/UnlistedShareBar.jsx';
 import usePartyLiveSwitch from '../hooks/usePartyLiveSwitch.js';
 import { t } from '../copy/index.js';
 import { SHARE_SETTINGS as W, SUMMARY_LIMIT, shareErrorWords } from '../copy/shareSettings.js';
-import { CULTURE_LABELS } from './gallery/galleryUtils.js';
-import { resourceDisplayName } from '../domain/display/resourceDisplayName.js';
 import { validateDossier } from '../domain/validation/consistency.js';
-import { resolveTerrain } from '../domain/resolveTerrain.js';
 import { buildRealmArcSummary } from '../domain/display/realmArcSummary.js';
 import { settlementWarStatus } from '../domain/display/warStatus.js';
 import { computeAliveness } from '../lib/galleryAliveness.js';
+import { suggestedTagsFor } from '../lib/galleryListingFacts.js';
 import GalleryDescriptionEditor from './GalleryDescriptionEditor.jsx';
 import CoverImageField from './gallery/CoverImageField.jsx';
 import GalleryMemberVisibility from './GalleryMemberVisibility.jsx';
@@ -72,21 +70,7 @@ function isCampaignCanonized(campaignState) {
   );
 }
 
-export function suggestedTagsFor(settlement = {}) {
-  // Read the attributes the engine actually persists (config.terrainType via
-  // resolveTerrain, the governing faction name, config.culture) — the old paths
-  // (config.terrain, powerStructure.governmentType, viability.stability) were
-  // never written, so every suggested-tag list silently dropped them.
-  return [
-    settlement.tier,
-    resolveTerrain(settlement.config),
-    settlement.config?.magicLevel ? `${settlement.config.magicLevel} magic` : null,
-    // The words the dossier prints, never the code names (the word table's row 32).
-    settlement.config?.culture ? (CULTURE_LABELS[settlement.config.culture] || settlement.config.culture) : null,
-    settlement.powerStructure?.government || settlement.powerStructure?.governingName,
-    settlement.config?.nearbyResources?.[0] ? resourceDisplayName(settlement.config.nearbyResources[0]) : null,
-  ].filter(Boolean).slice(0, 6);
-}
+export { suggestedTagsFor }; // the one list of a listing's suggested tags (lib/galleryListingFacts.js)
 
 function Field({ label, hint = null, htmlFor, children }) {
   const mobile = useIsMobile();

@@ -64,7 +64,7 @@
  */
 
 import { compareCodepoint } from '../deterministicSort.js';
-import { factionEnvelopeForTier, tierKey } from './densityBands.js';
+import { factionEnvelopeForTier, powersBesideGovernment, tierKey } from './densityBands.js';
 import { rollsRegisterVii } from './densityLaw.js';
 import { seatKey } from './seatKey.js';
 // ⚠ THE KERNEL'S CLAMP, NOT A LOCAL COPY (`tests/lint/clampPrimitiveBaseline.test.js`).
@@ -115,7 +115,8 @@ function declined(step, reason) {
  * @param {{
  *   tier?: string,
  *   config?: Record<string, unknown>,
- *   powerStructure?: {factions?: Array<Record<string, unknown>>}|null,
+ *   powerStructure?: {factions?: Array<Record<string, unknown>>, seat?: unknown}|null,
+ *   powersCounted?: number,
  *   candidatePowers?: Array<Record<string, unknown>>,
  * }} input
  * @returns {{step: string, reason: string|null,
@@ -127,9 +128,12 @@ export function planDensityCadence(input) {
   if (!rollsRegisterVii(config)) return declined('at_band', 'dormant_law');
 
   const tier = tierKey(input?.tier);
-  const envelope = factionEnvelopeForTier(tier);
+  // a caller that counts the office itself (`powersCounted`) is held to the plain band; else the band is the one beside a government
+  const band = factionEnvelopeForTier(tier);
+  const envelope = input?.powersCounted === undefined ? powersBesideGovernment(band, input?.powerStructure?.seat) : band;
   const seats = Array.isArray(input?.powerStructure?.factions) ? input.powerStructure.factions : [];
-  const count = seats.length;
+  // how many powers stand as the bands count them (`seat/seatRead.js :: powersCounted`); a caller that names none counts the rows
+  const count = input?.powersCounted ?? seats.length;
 
   // ── R7: THICKEN toward the new band ────────────────────────────────────────
   if (count < envelope.min) {

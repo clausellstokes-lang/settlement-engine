@@ -50,7 +50,7 @@
  * hard band, so the coverage moved inside the roll rather than the band moving.
  */
 
-import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
+import { bornNameOf, oldNamesOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { matchFactionArchetype } from '../factionRoles.js';
 import { seatKey } from '../../domain/density/seatKey.js';
 import { FACTION_DESCRIPTORS, FACTION_NAME_SIBLINGS } from '../../data/powerData.js'; import { noteDeclared } from '../../domain/facts/drawDeclared.js'; import { REEVE_ANSWERS_TO_ELECTORS } from '../../data/powerSiblings.js'; // CENSUS-1f: one line; BAR8-K-POWERS (14d): the reeve's twin
@@ -70,6 +70,7 @@ import { renormalizeFactionPower } from '../power/rulingStructure.js';
 import { keepOneDominant, powerLabelOf } from '../../domain/factions/powerBands.js'; // ENGINE-CURE 18: the one band table
 import { settleClaimsToFinalLabel } from '../power/claimStanding.js'; import { isMaterializedCustomContent, nativeSemanticNames } from '../../domain/content/customContentSemanticAuthority.js'; // ENGINE-CURE 19: the claims read again
 import { settleHouselessPowers } from '../power/rulerKin.js';
+import { nameBlocs } from '../../domain/seat/blocRows.js';
 import { stressPowerRowOf } from '../../domain/people/stressPowerFaces.js';
 
 /** The stressor family that may lift the seat floor (§810.3 R13 / §810.5). ONE
@@ -188,6 +189,7 @@ function planFor(input, mode = {}) {
     tier: tierKey(input.tier),
     rng: lawRng,
     powers: densityPowersFrom(input.powerStructure),
+    governmentStandsBeside: Boolean(input.powerStructure?.seat),
     particulars: densityParticularsFrom({
       config, stress: input.stress, economicState: input.economicState || {},
     }),
@@ -253,7 +255,7 @@ export function resizePoliticalRoster(input) {
   const plan = planFor(input, { massOverride: input.massOverride ?? null });
   return {
     powerStructure: reeveToRoster(foldKin(resizeSeats(
-      input.powerStructure, plan, input.rng.fork('density-law').fork('niche-mint'),
+      input.powerStructure, plan, input.rng.fork('density-law').fork('niche-mint'), input.config,
     ), input.institutions), input.institutions),
     plan,
   };
@@ -292,11 +294,11 @@ function foldKin(powerStructure, institutions) {
  * compendium offers for the same purpose — so no new naming machinery, and no
  * new vocabulary, enters the world.
  */
-function resizeSeats(powerStructure, plan, rng) {
+function resizeSeats(powerStructure, plan, rng, config = null) {
   const seats = powerStructure?.factions || [];
   const keep = new Set(plan.factions.map(f => f.key));
   const kept = seats.filter(seat => keep.has(seatKey(seat)));
-  const taken = new Set(kept.map(s => seatKey(s).toLowerCase()));
+  const taken = new Set(kept.flatMap(s => oldNamesOf(seatKey(s))).map(n => n.toLowerCase()));
   /** @type {Array<Record<string, unknown>>} */
   const minted = [];
   for (const key of plan.doubledNiches) {
@@ -325,6 +327,7 @@ function resizeSeats(powerStructure, plan, rng) {
   }
   // The trim drops the unseated powers' shares and the mint adds each rival's, so this
   // roster does NOT total 100; `conservePower` restores it after the dispersal (below).
+  nameBlocs(minted, config); // the governments, ONE 13: a rival's name and the power it leans on, for a place born under the law
   const factions = [...kept, ...minted];
   const keptNames = new Set(factions.flatMap(seatNamesOf));
   const removed = new Set(seats.filter(seat => !keep.has(seatKey(seat)))

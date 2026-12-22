@@ -325,16 +325,16 @@ export function govCriminalRelation(gov, crim, crimCapture, publicLeg) {
 
   if (crimCapture === 'capture') {
     type = 'corrupted';
-    narrative = `${say(gov)} is a front. ${say(crim)} decides the taxes, who gets arrested and who gets office; the hall keeps up appearances because that suits ${say(crim)}.`;
+    narrative = `${say(gov)} ${verb(gov, 'is', 'are')} a front. ${say(crim)} decides the taxes, who gets arrested and who gets office; the hall keeps up appearances because that suits ${say(crim)}.`;
   } else if (crimCapture === 'corrupted') {
     type = 'corrupted';
     narrative = `${say(crim)} has bought key people in ${say(gov)}. Its own crimes go unpunished, and its rivals are the ones who get arrested.`;
   } else if (crimCapture === 'equilibrium') {
     type = 'tense';
-    narrative = `${say(gov)} leaves ${say(crim)} alone because stamping it out would cost more than it saves. ${say(crim)} keeps its head down, because it needs the hall standing to feed off it.`;
+    narrative = `${say(gov)} ${verb(gov, 'leaves', 'leave')} ${say(crim)} alone because stamping it out would cost more than it saves. ${say(crim)} keeps its head down, because it needs the hall standing to feed off it.`;
   } else {
     type = 'competitive';
-    narrative = `${say(gov)} is hunting ${say(crim)} in earnest but not catching all of it; ${say(crim)} pulls back and regroups, and does not go away.`;
+    narrative = `${say(gov)} ${verb(gov, 'is', 'are')} hunting ${say(crim)} in earnest but not catching all of it; ${say(crim)} pulls back and regroups, and does not go away.`;
   }
 
   // TAIL-POWERS-B (the chair's ruling P13(2)): THE DIRECTION READS THE CAPTURE RUNG: the truce rung (equilibrium: the two
@@ -497,7 +497,7 @@ import { SEAT_HOLDER_LINES, standingSaysSeated } from '../data/seatHolderLines.j
 import { fillAgreement } from '../data/people/powerSentenceName.js';
 import { pickVariantMixed } from '../kernel/proseHash.js';
 import { getActiveRng } from '../kernel/rngContext.js';
-import { seatsByHolder } from '../domain/seat/seatLaw.js';
+import { ruledByTheGrid, seatsByHolder } from '../domain/seat/seatLaw.js';
 import { holderOf } from '../domain/seat/holderOfSeat.js';
 import { isVeiledRow, pairLicense } from '../domain/seat/seatTable.js';
 import { isSeatVacant } from '../domain/people/seatKeeper.js'; // VACANT (CLOSE-3 unit (1)): the one reader of the empty seat
@@ -515,7 +515,7 @@ import { isSeatVacant } from '../domain/people/seatKeeper.js'; // VACANT (CLOSE-
  * @returns {{ form: Record<string, any>, holder: Record<string, any>, licensed: boolean, vacant: boolean } | null}
  */
 export function seatHolderApartOf(factions, config, record = null) {
-  if (!seatsByHolder(config) || !Array.isArray(factions)) return null;
+  if (!seatsByHolder(config) || ruledByTheGrid(config) || !Array.isArray(factions)) return null; // the grid's law: the holder IS the marked row
   const form = factions.find((f) => f?.isGoverning) || null;
   if (!form) return null;
   // the power step reads the roster alone (no one is cast yet); the final-record pass hands the record, so R2 (the person's first power) reads too
@@ -603,7 +603,7 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
   };
 
   const gov  = factions.find(f => f.isGoverning);
-  const mil  = find('military', 'guard');
+  const mil  = (gov?.faction === 'The Occupiers' ? findNonGov : find)('military', 'guard');
   const merc = findNonGov('merchant guild', 'merchant guilds', 'merchant oligarchy', 'grand guild', 'guild council');
   const craft= find('craft guild', 'artisan');
   const rel  = find('religious', 'church', 'clergy');
@@ -632,10 +632,10 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
       // R6 (soak 1000 rung 1, kind 4): the soldiers sentence needs soldiers on the record, a
       // garrison or a hired company (the defence-words check's own reading of the word).
       const soldiersStand = !defenseFacts || defenseFacts.hasGarrison || defenseFacts.hasMercenary;
-      narrative = `${say(mil)} carries out what ${say(gov)} decides.${soldiersStand ? ' The soldiers enforce the law; they do not make it.' : ''}`;
+      narrative = `${say(mil)} carries out what ${say(gov)} ${verb(gov, 'decides', 'decide')}.${soldiersStand ? ' The soldiers enforce the law; they do not make it.' : ''}`;
     } else if (ratio <= 0.85) {
       type = 'symbiotic';
-      narrative = `${say(gov)} gives the orders and ${say(mil)} carries them out; each needs the other to stay strong.`;
+      narrative = `${say(gov)} ${verb(gov, 'gives', 'give')} the orders and ${say(mil)} carries them out; each needs the other to stay strong.`;
     } else if (ratio <= 1.2) {
       type = 'tense';
       narrative = `${say(mil)} is now about as strong as ${say(gov)}. The hall asks for ${sayOf(mil)} agreement instead of giving orders, and less and less is decided without it.`;
@@ -644,12 +644,12 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
       // R3-CODE-C-2 (ROUND-3-CUT-INCREMENT #pf-591): "makes the decisions that matter" only where the force is the
       // strongest power; beside a stronger one (Religious Authorities 47 to the Guard's 19) the first sentence stands alone.
       const strongest = factions.every((f) => f === mil || (f.power || 0) <= (mil.power || 0));
-      narrative = `${say(mil)} no longer takes orders from ${say(gov)}.${strongest ? ` ${say(gov)} keeps the title; ${say(mil)} makes the decisions that matter.` : ''}`;
+      narrative = `${say(mil)} no longer takes orders from ${say(gov)}.${strongest ? ` ${say(gov)} ${verb(gov, 'keeps', 'keep')} the title; ${say(mil)} makes the decisions that matter.` : ''}`;
     }
     // The occupier's row (#1074): its kind from the same bands, never subordinate or symbiotic; its words the crisis's.
     if (occupier) {
       type = type === 'competitive' ? 'competitive' : 'tense';
-      narrative = `${say(gov)} carries out what ${say(mil)} decides.`;
+      narrative = `${say(gov)} ${verb(gov, 'carries', 'carry')} out what ${say(mil)} decides.`;
     }
 
     direction = stressed('under_siege') ? 'escalating'  // military power rising in crisis
@@ -673,10 +673,10 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
       if (stressed('occupied')) narrative = `Day-to-day trade here is run by ${say(merc)} more than by ${say(gov)}.`;
     } else if (ratio >= 0.6) {
       type = 'dependent';
-      narrative = `${say(gov)} needs the taxes and loans of ${say(merc)}, and ${say(merc)} ${verb(merc, 'needs', 'need')} ${say(gov)} to enforce ${verb(merc, 'its', 'their')} contracts and keep the law. Neither can afford to ruin the other.`;
+      narrative = `${say(gov)} ${verb(gov, 'needs', 'need')} the taxes and loans of ${say(merc)}, and ${say(merc)} ${verb(merc, 'needs', 'need')} ${say(gov)} to enforce ${verb(merc, 'its', 'their')} contracts and keep the law. Neither can afford to ruin the other.`;
     } else {
       type = 'subordinate';
-      narrative = `${say(merc)} ${verb(merc, 'works', 'work')} under the rules ${say(gov)} sets, and ${verb(merc, 'pays', 'pay')} for a hearing in the hall when it wants something.`;
+      narrative = `${say(merc)} ${verb(merc, 'works', 'work')} under the rules ${say(gov)} ${verb(gov, 'sets', 'set')}, and ${verb(merc, 'pays', 'pay')} for a hearing in the hall when it wants something.`;
     }
 
     direction = (instFlags?.economyOutput > 65) ? 'escalating'    // merchant wealth growing
@@ -709,7 +709,7 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
       type = 'dependent';
       // TAIL-POWERS-B: the seat, not an order a siege, a famine, an insurgency or an occupation denies (was "keeps order")
       // TAIL-POWERS-B-4 (P31 (5)): under an occupation the occupier takes the levy; the seat is said held, and no taxes are said
-      narrative = `${say(gov)} holds the seat${stressed('occupied') ? '' : ' and collects the taxes'}; ${say(rel)} ${verb(rel, 'tells', 'tell')} people that ${sayOf(gov)} rule is right and ordained. Each props up the other.`;
+      narrative = `${say(gov)} ${verb(gov, 'holds', 'hold')} the seat${stressed('occupied') ? '' : ` and ${verb(gov, 'collects', 'collect')} the taxes`}; ${say(rel)} ${verb(rel, 'tells', 'tell')} people that ${sayOf(gov)} rule is right and ordained. Each props up the other.`;
     } else {
       type = 'subordinate';
       narrative = `${rel.faction} answers to ${gov.faction}. Its priests look after their flocks and have no say in the hall.`;
@@ -855,8 +855,10 @@ export { powerLabelOf } from '../domain/factions/powerBands.js'; // FIGURES: the
  * @param {Array}  factions
  * @param {Object} publicLeg   - from computePublicLegitimacy
  * @param {string} _tier
+ * @param {{ seatWeighed?: boolean }} [law] seatWeighed: the grid's law weighed the seat by legitimacy in its contest, so the
+ *   seat's own row is not multiplied a second time (the others' small shifts stay)
  */
-export function applyLegitimacyMultipliers(factions, publicLeg, _tier) {
+export function applyLegitimacyMultipliers(factions, publicLeg, _tier, { seatWeighed = false } = {}) {
   const POWER_FLOOR = 5;
 
   factions.forEach(f => {
@@ -870,13 +872,13 @@ export function applyLegitimacyMultipliers(factions, publicLeg, _tier) {
     let mult = 1.0;
 
     if (isGov) {
-      mult = publicLeg.govMultiplier;
+      mult = seatWeighed ? 1 : publicLeg.govMultiplier;
       // Tag legitimacy crisis on governing faction
       if (publicLeg.governanceFractured) {
         f.legitimacyCrisis = true;
         // The owner's style law of 2026-11-07 (W3 POW #189): the note no longer repeats the Power tab's fracture banner and
         // DS-POW-1's fractured line; it says the one thing they do not, which powerStrata.crisisNoteFor names or drops.
-        f.crisisNote = 'Holds the title, but the decisions that matter are made elsewhere.';
+        if (!seatWeighed) f.crisisNote = 'Holds the title, but the decisions that matter are made elsewhere.';
       }
     } else if (isCrim) {
       mult = publicLeg.crimMultiplier;

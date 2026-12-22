@@ -13,11 +13,9 @@
  * a compact "holds power" marker instead, so the web is never duplicated. These
  * pins were updated to target the power card accordingly. The two fixture
  * factions carry no `isGoverning`, so both are coup contenders → both are powers.
- * The disclosure is still keyboard-operable end to end:
- *   - the support list is hidden until the POWER CARD is expanded;
- *   - the card is a keyboard-operable disclosure (Enter / Space toggles it, and
- *     aria-expanded tracks state);
- *   - once open, each supporting institution renders with its typed basis line;
+ * NO FOLDS F10 (the owner's words of 2026-12-21): the list is no disclosure any more:
+ *   - the support list stands on the POWER CARD with no press, and a press on its line shuts nothing;
+ *   - each supporting institution renders with its typed basis line;
  *   - the institution name is itself an interactive link (per ORDER B: institutions
  *     link to their in-context profile, which surfaces the compendium identity).
  */
@@ -63,14 +61,11 @@ function makeSettlement() {
 }
 
 
-// THE SWITCH'S FORM (TABS SWITCH F 1, T-19 point 2 (c)): the rebuilt tab's power card is the kit's fold, a <details>
-// whose summary carries the old toggle's spoken name; a summary is opened by a press (the browser activates it by Enter
-// and Space as a click); a closed fold's body is not shown. Each case's guarantee unchanged.
-const toggleOf = (name) => { const t = document.querySelector(`summary[aria-label="${name}"]`); if (!t) throw new Error(`no fold named ${name}`); return t; };
-const isOpen = (t) => t.parentElement.open;
-const detailOf = (t) => t.parentElement.querySelector(':scope > .lk-fold__body');
-/** The page's shown text: every closed fold's body left out. */
-const shownText = () => { const c = document.body.cloneNode(true); for (const d of c.querySelectorAll('details:not([open]) > :not(summary)')) d.remove(); return c.textContent; };
+// RE-AIMED (NO FOLDS F10; the owner's words of 2026-12-21, "Remember there are no collapsible in the dossier."): a power's
+// card is the kit's open form, pressed nowhere; the houses behind it always stand in its body. Each case's guarantee on what
+// the card lists is unchanged.
+const cardOf = (name) => { const c = [...document.querySelectorAll('.lk-power-seat .lk-power-at')].find((el) => el.querySelector('.lk-entry__name')?.textContent === name); if (!c) throw new Error(`no card named ${name}`); return c; };
+const detailOf = (card) => card.querySelector(':scope > .lk-fold--open > .lk-fold__body');
 
 const render_ = () => {
   const s = makeSettlement();
@@ -78,29 +73,20 @@ const render_ = () => {
 };
 
 describe('PowerTab — the institution-support web (on THE POWERS card)', () => {
-  it('hides the support list until the power card is expanded', () => {
+  it('shows the support list on the card with no press', () => {
     render_();
-    // The support heading is not present while every power card is collapsed.
-    expect(document.body.textContent, 'positive control: the folded body is in the page').toContain('Grand Market');
-    // anchored: the line above proves the institution is in the page, only folded away from the shown text
-    expect(shownText()).not.toMatch(/Institutions behind this power/i);
-    // anchored: the institution's name is asserted in the page two lines above
-    expect(shownText()).not.toContain('Grand Market');
+    expect(document.body.textContent).toMatch(/Institutions behind this power/i);
+    expect(document.body.textContent).toContain('Grand Market');
+    expect(document.querySelector('.lk-power-page details, .lk-power-page summary, .lk-power-page [aria-expanded]:not([aria-haspopup])'), 'no fold on the page (a house\'s link opens a dialog, not a fold)').toBeNull();
   });
 
-  it('expands on Enter and reveals the supporting institutions with their basis', () => {
+  it('lists the supporting institutions; the caption of their kind is said by the heading alone (row 1081)', () => {
     render_();
-    const card = toggleOf('Merchant Guild power details');
-    expect(isOpen(card)).toBe(false);
-
-    fireEvent.click(card);
-
-    expect(isOpen(card)).toBe(true);
+    const card = cardOf('Merchant Guild');
     const detail = detailOf(card);
     expect(detail).toBeTruthy();
-    // The aligned institution + its typed basis phrase are shown.
     expect(within(detail).getByText('Grand Market')).toBeTruthy();
-    expect(within(detail).getByText(SUPPORT_BASIS.aligned.merchant)).toBeTruthy();
+    expect(within(detail).queryByText(SUPPORT_BASIS.aligned.merchant)).toBeNull(); // anchored: the house itself is read on this render
     // Its name is an interactive link (opens the institution's in-context profile,
     // which surfaces the compendium-authored identity). RE-AIMED (WORDS 2, group D): the accessible name is "Go to" and the
     // institution name; the "View ... profile" hint rides the button title.
@@ -108,22 +94,17 @@ describe('PowerTab — the institution-support web (on THE POWERS card)', () => 
     expect(instLink.getAttribute('title')).toBe('Go to Grand Market'); // RE-AIMED (WORDS 2, group A row 125)
   });
 
-  it('toggles closed on a second Space press', () => {
+  it('a press on the card\'s line shuts nothing: its list stays', () => {
     render_();
-    const card = toggleOf('Merchant Guild power details');
-    fireEvent.click(card);
-    expect(isOpen(card)).toBe(true);
-    expect(shownText(), 'positive control: the open fold shows its institution').toContain('Grand Market');
-    fireEvent.click(card);
-    expect(isOpen(card)).toBe(false);
-    // anchored: the same shown text held 'Grand Market' while the fold stood open above
-    expect(shownText()).not.toContain('Grand Market');
+    const card = cardOf('Merchant Guild');
+    fireEvent.click(card.querySelector('.lk-fold__summary'));
+    fireEvent.click(card.querySelector('.lk-fold__summary'));
+    expect(within(detailOf(card)).getByText('Grand Market')).toBeTruthy();
   });
 
   it('lists a founded institution under the faction that raised it', () => {
     render_();
-    const card = toggleOf('The Watch power details');
-    fireEvent.click(card);
+    const card = cardOf('The Watch');
     const detail = detailOf(card);
     expect(within(detail).getByText('City Barracks')).toBeTruthy();
     expect(within(detail).getByText(SUPPORT_BASIS.founded)).toBeTruthy();
@@ -151,22 +132,21 @@ describe('PowerTab — the support basis is said once per group', () => {
     ],
   });
 
-  it('says the aligned phrase ONCE for a bucket holding several aligned institutions', () => {
+  it('says no caption over a bucket holding several aligned institutions', () => {
     const s = manyAligned();
     render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />);
-    const card = toggleOf('Merchant Guild power details');
-    fireEvent.click(card);
+    const card = cardOf('Merchant Guild');
     const detail = detailOf(card);
 
     // All three houses are listed…
     expect(within(detail).getByText('Grand Market')).toBeTruthy();
     expect(within(detail).getByText('Coin Hall')).toBeTruthy();
     expect(within(detail).getByText('Wool Exchange')).toBeTruthy();
-    // …under exactly one copy of the basis phrase.
-    expect(within(detail).getAllByText(SUPPORT_BASIS.aligned.merchant)).toHaveLength(1);
+    // …and no caption that says no more than the heading (row 1081).
+    expect(within(detail).queryAllByText(SUPPORT_BASIS.aligned.merchant)).toHaveLength(0);
   });
 
-  it('a bucket carrying both bases captions each group separately', () => {
+  it('a bucket carrying both bases captions the houses this power raised, after those that need no caption', () => {
     // The Watch raised the Barracks (founded) and backs the Armoury (aligned).
     const s = {
       id: 'settlement.bothburg',
@@ -180,20 +160,21 @@ describe('PowerTab — the support basis is said once per group', () => {
       ],
     };
     render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />);
-    const card = toggleOf('The Watch power details');
-    fireEvent.click(card);
+    const card = cardOf('The Watch');
     const detail = detailOf(card);
 
     expect(within(detail).getAllByText(SUPPORT_BASIS.founded)).toHaveLength(1);
-    expect(within(detail).getAllByText(SUPPORT_BASIS.aligned.military)).toHaveLength(1);
-    expect(within(detail).getByText('City Barracks')).toBeTruthy();
-    expect(within(detail).getByText('The Armoury')).toBeTruthy();
+    expect(within(detail).queryAllByText(SUPPORT_BASIS.aligned.military)).toHaveLength(0); // anchored: the raised houses' caption, the line above
+    const words = detail.textContent;
+    expect(words.indexOf('The Armoury')).toBeGreaterThan(-1);
+    expect(words.indexOf(SUPPORT_BASIS.founded)).toBeGreaterThan(words.indexOf('The Armoury'));
+    expect(words.indexOf('City Barracks')).toBeGreaterThan(words.indexOf(SUPPORT_BASIS.founded));
   });
 });
 
 // ── X-45 (the owner, 2026-11-02): every house backs a power, some back two ───────────────
 describe('PowerTab — every house backs a power (X-45)', () => {
-  it('a stranger with nothing of its own is listed under the seat, captioned as the default; a split house is listed under both powers', () => {
+  it('a stranger with nothing of its own is listed under the seat; a split house is listed under both powers', () => {
     const s = {
       id: 'settlement.totalburg',
       name: 'Totalburg',
@@ -207,18 +188,14 @@ describe('PowerTab — every house backs a power (X-45)', () => {
       ],
     };
     render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />);
-    const council = toggleOf('Town Council power details');
-    fireEvent.click(council);
+    const council = cardOf('Town Council');
     const councilDetail = detailOf(council);
     expect(within(councilDetail).getByText('Hermit shrine')).toBeTruthy();
-    expect(within(councilDetail).getAllByText(SUPPORT_BASIS.default)).toHaveLength(1);
     expect(within(councilDetail).getByText('Docks/port facilities')).toBeTruthy();
-    expect(within(councilDetail).getAllByText(SUPPORT_BASIS.aligned.government)).toHaveLength(1);
-    const guild = toggleOf('Merchant Guild power details');
-    fireEvent.click(guild);
+    for (const why of [SUPPORT_BASIS.default, SUPPORT_BASIS.aligned.government]) expect(within(councilDetail).queryAllByText(why)).toHaveLength(0); // anchored: both houses are read above (row 1081)
+    const guild = cardOf('Merchant Guild');
     const guildDetail = detailOf(guild);
     expect(within(guildDetail).getByText('Docks/port facilities')).toBeTruthy();
-    expect(within(guildDetail).getAllByText(SUPPORT_BASIS.aligned.merchant)).toHaveLength(1);
     expect(within(guildDetail).queryByText('Hermit shrine')).toBeNull(); // anchored: the shrine is under the seat above
   });
 });
@@ -246,7 +223,7 @@ describe('PowerTab — the §815 ruling chain ("Who runs this settlement?")', ()
     ];
     render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />);
     const chain = screen.getByTestId('ruling-chain');
-    expect(chain.textContent).toContain('Who runs this settlement?');
+    expect(chain.textContent).toContain('Who runs this settlement');
     expect(chain.textContent).toContain('Merchant Guild');
     expect(chain.textContent).toContain('Town Council');
     expect(screen.getByTestId('ruling-chain-npc').textContent).toBe('Aldric Vane');
@@ -259,7 +236,7 @@ describe('PowerTab — the §815 ruling chain ("Who runs this settlement?")', ()
     render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />);
     expect(screen.queryByTestId('ruling-chain-npc')).toBeNull();
     const absence = screen.getByTestId('ruling-chain-absence');
-    expect(absence.textContent).toMatch(/No named seat-holder stands in the record/);
+    expect(absence.textContent).toBe('No holder recorded.');
     expect(screen.getByTestId('ruling-chain').textContent).not.toContain('Plain Member'); // anchored: the chain block and its absence line were proven present above, so the surface lives; the absent name is the never-merely-senior claim.
   });
 
@@ -344,7 +321,7 @@ describe('PowerTab — the §815 ruling chain ("Who runs this settlement?")', ()
     const chain = screen.getByTestId('ruling-chain');
     expect(chain.textContent).toContain('Merchant Guild');
     // Re-keyed by identity 2026-11-09 (SW-8 RENAME-POWERS C9-4, the owner's map): the same absence line, "at the power".
-    expect(screen.getByTestId('ruling-chain-absence').textContent).toMatch(/ends, honestly, at the power/);
+    expect(screen.getByTestId('ruling-chain-absence').textContent).toBe('No holder recorded.');
   });
 });
 
@@ -396,13 +373,14 @@ describe('UX consolidation — Power (T2-17..T2-19)', () => {
     cleanup();
     const still = { ...town, powerStructure: { ...town.powerStructure, publicLegitimacy: { ...leg, breakdown: { prosperity: 0, safety: 0, defense: 0, food: 0 }, governanceFractured: true } } };
     const b = render(<PowerTab powerStructure={still.powerStructure} settlement={still} narrativeNote={null} publicDossier />).container.textContent;
-    expect(b).toContain('Governance fractured.');
-    expect(b).not.toContain('Breakdown'); // anchored: the fracture note on this render
+    expect(b).toContain('Public legitimacy');
+    expect(b).not.toContain('Governance fractured.'); // anchored: the label on this render (row 1099: the word beside it says it)
+    expect(b).not.toContain('Breakdown'); // anchored: the label on this render
   });
 
   // Re-keyed by identity, COHERENCE-POWERS-7 (the owner, 2026-11-13: ratings, never the machinery): the breakdown and
   // its label left the page; the score's own label stays.
-  it('T2-18, then 2026-11-13: no "Breakdown" label and no base figure; the fracture note is one sentence', () => {
+  it('T2-18, then 2026-11-13: no "Breakdown" label and no base figure; the fracture is said by the legitimacy word alone', () => {
     const text = view({ publicDossier: true });
     expect(text).toContain('Public legitimacy');
     expect(text).not.toContain('Breakdown'); // anchored: toContain('Public legitimacy') on this render
@@ -410,9 +388,10 @@ describe('UX consolidation — Power (T2-17..T2-19)', () => {
     const fractured = { ...town, powerStructure: { ...town.powerStructure, publicLegitimacy: { ...town.powerStructure.publicLegitimacy, governanceFractured: true } } };
     cleanup();
     const f = render(<PowerTab powerStructure={fractured.powerStructure} settlement={fractured} narrativeNote={null} publicDossier />).container.textContent;
-    expect(f).toContain('Governance fractured.');
+    expect(f).toContain('Public legitimacy');
+    expect(f).not.toContain('Governance fractured.'); // anchored: the label on this render (row 1099)
     // re-keyed by identity at W3 POW #189 (2026-11-08, the owner's style law: the crisis note says the one thing the banner does not): the unnamed claim's new words.
-    expect(f).not.toContain('decisions that matter are made elsewhere'); // anchored: toContain('Governance fractured.') on this render
+    expect(f).not.toContain('decisions that matter are made elsewhere'); // anchored: toContain('Public legitimacy') on this render
   });
 
   it('T2-18: the cut lenses do not draw (DS-POW-2 lens, legitimacy hold, governing title, dormant blocs) and the kept ones do', () => {
@@ -434,14 +413,15 @@ describe('UX consolidation — Power (T2-17..T2-19)', () => {
   it('T2-18: the coup-risk and capture chips stand on public and yield where their sentences speak', () => {
     expect(town.powerStructure.criminalCaptureState).toBe('equilibrium');
     const pub = view({ publicDossier: true });
-    expect(pub).toContain('Criminal: Tolerated');
-    expect(document.querySelector('[aria-label^="Coup risk:"]'), 'the public ruler card keeps its coup chip').toBeTruthy();
+    expect(pub).toContain('Living with the criminals');
+    expect(document.querySelector('.lk-power-seat')?.textContent, 'the public seat\'s mark says how firmly it is held (row 1098)').toMatch(/Holds the seat, (uncontested|contested|could lose it)/);
     cleanup();
     const d = desk(false);
     const dm = view({ publicDossier: false });
     expect(dm).toContain(d.successionRisk.sentence.slice(-40));
-    expect(document.querySelector('[aria-label^="Coup risk:"]'), 'the coup chip beside its own sentence').toBeNull();
-    if (d.captureReading?.sentence) expect(dm).not.toContain('Criminal: Tolerated'); // anchored: the succession sentence is asserted on this render
+    expect(document.querySelector('.lk-power-seat')?.textContent, 'the seat\'s mark stands').toContain('Holds the seat');
+    expect(document.querySelector('.lk-power-seat')?.textContent, 'the firmness beside its own sentence').not.toMatch(/Holds the seat,/); // anchored: the mark, the line above
+    if (d.captureReading?.sentence) expect(dm).not.toContain('Living with the criminals'); // anchored: the succession sentence is asserted on this render
   });
 
   it('T2-19: Current Tensions and Active Conflicts are not on the Power page', () => {

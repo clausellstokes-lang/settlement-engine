@@ -66,7 +66,7 @@ const VEILED_ROW_TOWN = {
   powerStructure: { factions: [
     { faction: 'Council of Notables', power: 46, category: 'criminal', isGoverning: true, modifier: 'corruption-riddled', modifiers: ['vacant'] },
     { faction: 'Temple Council', power: 30, category: 'religious', modifier: 'theocratic-aligned' },
-    { faction: 'The Hidden Hand', power: 12, category: 'criminal', contestsNiche: "Thieves' Guild" },
+    { faction: 'The Hidden Hand', power: 12, category: 'criminal', modifier: 'corruption-riddled', contestsNiche: "Thieves' Guild" },
     { faction: 'Lantern Guild', power: 10, category: 'economic', contestsNiche: 'Temple Council' },
     // a category with a non-ASCII capital (U+0130): the twins fold case alike (ASCII only), so they agree on this row too
     { faction: 'The Quiet Circle', power: 5, category: 'CR\u0130M\u0130NAL', modifier: 'shadow-run' },
@@ -337,9 +337,13 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
     const after = await whole.dossier('close-mere');
     const client = JSON.parse(JSON.stringify(toPublicSafe(VEILED_ROW_TOWN)));
     expect(before.powerStructure.factions[0].modifier, 'anchored: served at 213').toBe('corruption-riddled');
+    expect(before.powerStructure.factions[2].modifier, 'anchored: served at 213').toBe('corruption-riddled');
     expect(before.powerStructure.factions[2].contestsNiche, 'anchored: served at 213').toBe("Thieves' Guild");
     for (const [served, side] of [[after, 'server'], [client, 'client']]) {
-      expect(served.powerStructure.factions[0].faction, side).toBe('Council of Notables');
+      // RE-AIMED (254), by the chair's word of 2026-12-22: the seat's row is the reader's face (was: 'Council of Notables'); that a
+      // disguised power is served without its character word is said of the row beside it as well
+      expect(served.powerStructure.factions[0].faction, side).toBe('Town Council');
+      expect(Object.keys(served.powerStructure.factions[2]).filter((k) => k === 'modifier'), side).toEqual([]);
       expect(Object.keys(served.powerStructure.factions[0]).filter((k) => k === 'modifier'), side).toEqual([]);
       expect(served.powerStructure.factions[0].modifiers, side).toEqual(['vacant']); // the seat's vacancy is still read from it
       expect(served.powerStructure.factions[1].modifier, side).toBe('theocratic-aligned');

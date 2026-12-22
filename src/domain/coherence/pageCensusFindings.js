@@ -289,7 +289,7 @@ export function pageCensusFindings(settlement, views) {
   });
   run('P5b', () => {
     const diffuse = D.find((l) => /Criminal structure: Diffuse/i.test(l) || /books record no gang, guild or racket/.test(l));
-    const gangPower = PW.find((l) => /^Thieves' Guild|^Rival gangs|^Street gang|Thieves' Guild \(\d+\)|CriminalDominant|CriminalStrong|CriminalMinor|CriminalMajor/.test(l));
+    const gangPower = PW.find((l) => /^Thieves' Guild|^Organized Crime|^Rival gangs|^Street gang|(?:Thieves' Guild|Organized Crime) \(\d+\)|CriminalDominant|CriminalStrong|CriminalMinor|CriminalMajor/.test(l));
     const gangDefense = D.find((l) => /^Underworld: /.test(l));
     return diffuse && (gangPower || gangDefense) ? [diffuse, `Power: ${gangPower || ''} / Defense: ${gangDefense || ''}`] : null;
   });

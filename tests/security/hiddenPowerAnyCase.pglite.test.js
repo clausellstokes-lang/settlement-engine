@@ -400,16 +400,16 @@ describe('217 on the whole chain, as anon, beside 216', () => {
   });
 
   /** SERVER-VEIL 3, B1: a town whose every column a gallery row cuts from the record names its hidden power, in other letter cases. */
-  const TILED = (hidden = true) => ({
-    name: hidden ? 'Tilebury' : 'Tileford', tier: 'town', population: 2400,
+  const TILED = (hidden = true, rules = true) => ({
+    name: !hidden ? 'Tileford' : rules ? 'Tilebury' : 'Tilewick', tier: 'town', population: 2400,
     config: { terrainType: 'The Quiet Hand fen', magicLevel: 'the quiet hand', culture: 'THE QUIET HAND', nearbyResources: ['The quiet Hand salt'], primaryDeitySnapshot: { name: 'Saint of tHe QuIeT hAnD' } },
     economicState: { prosperity: 'held by the quiet hand' },
     threatProfile: { level: 'THE Quiet HAND' },
     powerStructure: {
       government: 'The Quiet Hand', stability: 'Tense: the Quiet Hand holds the seat',
       factions: [
-        { faction: 'The Quiet Hand', category: 'other', power: 60, isGoverning: true, ...(hidden ? { hidden: true } : {}) },
-        { faction: 'Town Council', category: 'civic', power: 40 },
+        { faction: 'The Quiet Hand', category: 'other', power: 60, ...(rules ? { isGoverning: true } : {}), ...(hidden ? { hidden: true } : {}) },
+        { faction: 'Town Council', category: 'civic', power: 40, ...(rules ? {} : { isGoverning: true }) },
       ],
     },
   });
@@ -437,7 +437,13 @@ describe('217 on the whole chain, as anon, beside 216', () => {
       // 234: the served record holds no threat, so that cell alone is empty
       expect(Object.entries(now[reader]).filter(([k, v]) => (v === null) !== (k === 'threat_level') || anyCase(String(v), 'The Quiet Hand')), reader).toEqual([]);
     }
+    // RE-AIMED (254), by the chair's word of 2026-12-22: where the hidden power rules, every column wears the reader's face (was: the mask)
     expect(now.listing).toEqual({
+      terrain: 'The Town Council fen', government_type: 'Town Council', magic_level: 'Town Council', stability: 'Tense: the Town Council holds the seat', primary_resource: 'The Town Council salt',
+      threat_level: null, culture: 'Town Council', prosperity: 'held by the Town Council', primary_deity: 'Saint of the Town Council',
+    });
+    // where it does not rule, every column wears the mask, as before
+    expect((await rowsOf(head, TILED(true, false))).listing).toEqual({
       terrain: `${MASK} fen`, government_type: MASK, magic_level: MASK, stability: `Tense: ${MASK} holds the seat`, primary_resource: `${MASK} salt`,
       threat_level: null, culture: MASK, prosperity: `held by ${MASK}`, primary_deity: `Saint of ${MASK}`,
     });

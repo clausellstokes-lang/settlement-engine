@@ -215,7 +215,7 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
     const lineOf = (/** @type {string} */ handler) => {
       const npc = agent(handler);
       const town = { id: 'town-1', name: 'Testford', npcs: [npc, crossed, own], relationships: [], powerStructure: { factions, conflicts: [] } };
-      const { container } = render(<NPCInlineCard npc={npc} pinnedIds={new Set()} settlement={town} />);
+      const { container } = render(<NPCInlineCard npc={npc} settlement={town} />);
       fireEvent.click(/** @type {Element} */ (container.querySelector('button[aria-expanded]')));
       const text = container.textContent || '';
       cleanup();

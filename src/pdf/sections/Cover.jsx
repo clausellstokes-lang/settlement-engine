@@ -166,10 +166,12 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
 
   const defenseLabel = situation.defense?.readiness || null;
 
-  const govLabel = situation.power?.governanceType
+  // the governments, ONE 9: the government by its name, then the power in the seat
+  const head = situation.power?.head || null;
+  const govLabel = head ? head.seat : situation.power?.governanceType
     ? humanize(situation.power.governanceType)
     : null;
-  const govName = situation.power?.governingName || null;
+  const govName = head?.government || situation.power?.governingName || null;
 
   // TAIL-EXPORTS-PDF-2 (the chair's ruling E15 (1)): the cover names the first export the tab's Exports print
   // (tradeListDisplay.js :: tradeListsAsPrinted, the economics slice's `exportsShown`), with the mark that list keeps,

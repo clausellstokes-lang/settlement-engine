@@ -27,7 +27,7 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import TOWNS from '../fixtures/surveyFinalTowns.json';
 
 function store(town) {
-  return { settlement: town, aiSettlement: null, setAiSettlement: vi.fn(), clearAiSettlement: vi.fn(), regenSection: vi.fn(), requestNarrative: vi.fn(), getCost: vi.fn(() => 0), creditBalance: 0, aiLoading: false, aiRegenerating: false, aiError: null, aiProgress: '', aiPartialFailure: null, aiViolations: null, clearAiViolations: vi.fn(), lastRegenerationDelta: null, clearLastRegenerationDelta: vi.fn(), showNarrative: false, setShowNarrative: vi.fn(), savedSettlements: [{ id: 's1', settlement: town }], campaigns: [], eventLog: [], systemState: null, pinNpc: vi.fn(), unpinNpc: vi.fn(), queueEdit: vi.fn(), applyUserEditAction: vi.fn(), revertUserEditAction: vi.fn(), focusEntity: vi.fn(), editMode: false, phase: 'draft', auth: { tier: 'premium' }, isElevated: () => false, isSettlementClockBound: () => false, userPrefs: { tableViewOpen: false }, setUserPref: vi.fn() };
+  return { settlement: town, aiSettlement: null, setAiSettlement: vi.fn(), clearAiSettlement: vi.fn(), regenSection: vi.fn(), requestNarrative: vi.fn(), getCost: vi.fn(() => 0), creditBalance: 0, aiLoading: false, aiRegenerating: false, aiError: null, aiProgress: '', aiPartialFailure: null, aiViolations: null, clearAiViolations: vi.fn(), lastRegenerationDelta: null, clearLastRegenerationDelta: vi.fn(), showNarrative: false, setShowNarrative: vi.fn(), savedSettlements: [{ id: 's1', settlement: town }], campaigns: [], eventLog: [], systemState: null, queueEdit: vi.fn(), applyUserEditAction: vi.fn(), revertUserEditAction: vi.fn(), focusEntity: vi.fn(), editMode: false, phase: 'draft', auth: { tier: 'premium' }, isElevated: () => false, isSettlementClockBound: () => false, userPrefs: { tableViewOpen: false }, setUserPref: vi.fn() };
 }
 
 beforeAll(() => {
@@ -106,7 +106,7 @@ describe('UNIT (d): A SECTION LINK SHOWS THE SECTION\'S NAME AND NOTHING ELSE', 
     links = Object.fromEntries(listOf(c));
     expect(links['#power-roster']).toBe('The powers');
     expect(links['#power-rulers']).toBe('Who runs this settlement');
-    expect(headOf(c, '#power-rulers').textContent).toBe('Who runs this settlement?');
+    expect(headOf(c, '#power-rulers').textContent).toBe('Who runs this settlement');
     cleanup();
     c = await open(SEED, 'maker', 'systems', 'defense');
     expect(Object.fromEntries(listOf(c))['#defense-forces']).toBe('Armed forces & fortifications');

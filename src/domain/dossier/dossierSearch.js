@@ -48,6 +48,8 @@ import { shownTraditionsOf, descriptionSetOf } from '../traditions/shownTraditio
 import { describeTradition } from '../traditions/traditionDescription.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { cardPowerNames, cardHouseOf } from '../people/cardPowers.js';
+import { seatPowerOf } from '../seat/governmentRecord.js';
+import { governmentNamesOf } from './governmentNames.js';
 
 /**
  * @typedef {{ publicDossier?: boolean, playerView?: boolean }} SearchViewer
@@ -265,6 +267,8 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   // element `i`: the id, tab, live name and traits come off the entry, and every field the card
   // shows is read off the settlement's own record (the same object the entry wraps).
   // PEOPLE — the NPC card's `npc`.
+  // the government's name finds the people of the power that rules by it (GOVERNMENT ONE 7)
+  const seatPower = seatPowerOf(view); const governmentNames = governmentNamesOf(view);
   const people = asList(view.npcs);
   index.npcs.forEach((/** @type {IndexEntry} */ entry, /** @type {number} */ i) => {
     const npc = asRecord(people[i]) || {};
@@ -273,7 +277,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       type: 'npc', key: `npc:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName],
       text: [
-        npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc), cardHouseOf(npc), npc.structuralPosition, // 127-35 (5): the role as printed (the one print door) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
+        npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc), ...(cardPowerNames(npc).includes(seatPower) ? governmentNames : []), cardHouseOf(npc), npc.structuralPosition, // 127-35 (5): the role as printed (the one print door) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
         ...traits.map((t) => (t ? t.value : '')),
         ...(dmFieldsSearchable ? [npc.activeConstraint, asRecord(npcGoalShownOf(view, npc).goal)?.short, npcGoalShownOf(view, npc).goal] : []), // FAITH-CURE D-3b
       ],
@@ -330,7 +334,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     const faction = asRecord(factionList[i]) || {};
     push({
       type: 'faction', key: `faction:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
-      names: [entry.currentName],
+      names: [entry.currentName, ...asList(/** @type {{ printedNames?: unknown }} */ (entry).printedNames).map(asText)], // the power in the seat answers to its government's name too (GOVERNMENT ONE 6)
       text: [faction.desc, faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null), baseNameTwinOf(entry.currentName)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled; BIRTHS 1 (e): a base power's other name (baseNameTwinOf, at the end)
       prominence: asNumber(faction.power),
       raw: faction, meta: {},

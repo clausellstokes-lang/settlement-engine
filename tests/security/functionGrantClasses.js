@@ -110,6 +110,9 @@
  * _own_words_names_house(text,text[],text[]), _own_words_placed(jsonb,settlements,text[],text), _own_words_served(text,text[],text[],text[],boolean),
  * _own_words_signs(text) and _own_words_text(text) NOBODY (revoked from public, anon and authenticated; they run only inside the shared readers, as their
  * owner). The six functions 248 re-states keep their rows. NOBODY +7.
+ * GOVERNMENT 3 (2026-12-22), by hand, by the grants migration 254 states (the chair's word): each function 254 creates, and each it keeps
+ * under a second name (`..._as_laid`), NOBODY (revoked from public, anon and authenticated; they run only inside the definer reads and
+ * triggers). The functions it lays round them keep their rows. NOBODY +37.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -227,6 +230,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_tile_kept()": 'TRIGGER', // 234
   "_gallery_tile_of(settlements)": 'NOBODY', // 234
   "_gallery_text_limits()": 'TRIGGER',
+  "_gallery_tile_of_as_laid(settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_gallery_unwrap_unkept_refs(text,text[])": 'NOBODY',
   "_gallery_stable_part(text)": 'NOBODY',
   "_gallery_unseen_capture_id(text,text[])": 'NOBODY',
@@ -237,11 +241,13 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_js_text(jsonb,text)": 'NOBODY',
   "_gallery_js_or(jsonb,text[])": 'NOBODY',
   "_gallery_veil_card_id(text,jsonb)": 'NOBODY',
+  "_gallery_veil_card_id_as_laid(text,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_gallery_veil_cards(jsonb)": 'NOBODY',
   "_gallery_unseen_veil_addresses(jsonb,jsonb,jsonb)": 'NOBODY',
   "_gallery_unseen_powers(jsonb,jsonb)": 'NOBODY',
   "_gallery_dm_full_unseen(jsonb)": 'NOBODY',
   "_gallery_event_legacy_id(jsonb,boolean)": 'NOBODY',
+  "_gallery_veil_cards_as_laid(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_gallery_veil_kinds()": 'NOBODY',
   "_gallery_veil_fields(jsonb,jsonb,jsonb,boolean)": 'NOBODY',
   "_gallery_veil_drawn(jsonb,jsonb,jsonb,jsonb)": 'NOBODY',
@@ -261,6 +267,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_guard_server_owned_columns()": 'TRIGGER',
   "_hides_carried(jsonb,jsonb,text[])": 'NOBODY', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "_hideable_house(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_hides_carried_as_laid(jsonb,jsonb,text[])": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_hooks_cut(jsonb,boolean)": 'NOBODY', // 233
   "_houses_run_names(jsonb,boolean)": 'NOBODY', // 243
   "_house_runs(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
@@ -282,8 +289,41 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_own_words_text(text)": 'NOBODY', // 248
   "_page_door_cut(jsonb,settlements)": 'NOBODY', // 226 (the page's door, held on the hosted side)
   "_page_door_cut(jsonb,text[],boolean,text[])": 'NOBODY', // 226
+  "_party_link_served_as_laid(settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_backs(text,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_halls(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_holder(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_housed(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_ids(jsonb,jsonb,text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_links(text,jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_many(text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_named(text,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_overrides(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_parted(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_parts(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_quarrels(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_record(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_ruler(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_says(jsonb,jsonb,text[])": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_stakes(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_str(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_strings(jsonb,jsonb,jsonb,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_text(text,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_told(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_word(text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_faced_row(settlements,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_power_keys()": 'NOBODY', // 227 (F1; the chair's named order of 2026-12-21: revoked from public, anon and authenticated)
   "_served_shares(jsonb)": 'NOBODY', // 250
+  "_reader_seat(jsonb,jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_seat_closed(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_seat_crisis(jsonb,boolean,boolean,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_seat_cut(jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_seat_picked(jsonb,text[])": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_seat_why(jsonb,jsonb,text,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_shared_row_as_laid(settlements,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_shared_veil_frozen_as_laid(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_shared_veil_whole_as_laid(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_without_push_lines(jsonb,text[])": 'NOBODY', // 227 (F1; likewise)
   "_page_house_forms(jsonb)": 'NOBODY', // 225 ((B), EDIT MODE 15)
   "_party_link_served(settlements)": 'NOBODY',

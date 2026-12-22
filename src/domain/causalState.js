@@ -58,7 +58,7 @@ import { foodLedger } from './foodLedger.js';
 import { institutionIsLawOrder } from './institutionClassify.js';
 import { governanceLedger } from './governanceLedger.js';
 import { governingFactionOf } from './rulingPower.js';
-import { storedFormOf } from './facts/powerKind.js';
+import { seatFormOf } from './seat/seatRead.js';
 import { orderOfLabel } from './seat/formPatterns.js';
 import { magicLedger } from './magicLedger.js';
 import { healingLedger } from './healingLedger.js';
@@ -93,6 +93,7 @@ import { DEITY_RANK_AUTHORITY } from './deityConstants.js';
 // (was 5,000 / 1,000 / 200, written for the old bands): dense/broad >= city, adequate/moderate/
 // baseline >= town, thin < village. tests/lint/barePopulationComparison.walker.test.js pins it.
 import { TIER_STAMP_CUTS } from '../data/constants.js';
+import { weighedRecord } from './seat/governmentRecord.js'; // GOVERNMENT ONE 3: a saved place is weighed as it was born
 
 // Phase 4 W-F4 (piety sites #6/#9): the LOCAL piety amplifier, read straight off
 // the projected read-model (config.faithProfile.piety, minted by the pulse at
@@ -899,7 +900,7 @@ function deriveLawOrder(s) {
   // returns it on powerStructure.government).
   const governmentLabel = String(s?.powerStructure?.government || s?.config?.government || '');
   // R8 (READER 124b; the chair's ruling (3), 20:17 UTC on 2026-11-29): the stored verdict of the old label, else the label's
-  const order = storedFormOf(governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (s)))?.order ?? orderOfLabel(governmentLabel);
+  const order = seatFormOf(s, governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (s)))?.order ?? orderOfLabel(governmentLabel);
   if (governmentLabel) {
     if (order === 'lawful') {
       score += 8;
@@ -1413,7 +1414,7 @@ function finalizeVariable(name, raw, contributors) {
 export function deriveSystemVariable(variable, settlement) {
   if (!variable || !DERIVERS[variable]) return null;
   if (!settlement) return finalizeVariable(variable, 50, []);
-  const { score, contributors } = DERIVERS[variable](settlement);
+  const { score, contributors } = DERIVERS[variable](weighedRecord(settlement));
   return finalizeVariable(variable, score, contributors);
 }
 
@@ -1432,11 +1433,12 @@ export function deriveSystemVariable(variable, settlement) {
 export function deriveCausalState(settlement) {
   /** @type {Record<string, SystemVariable>} */
   const variables = {};
+  const weighed = weighedRecord(settlement);
   for (const name of SYSTEM_VARIABLES) {
-    if (!settlement) {
+    if (!weighed) {
       variables[name] = finalizeVariable(name, 50, []);
     } else {
-      const { score, contributors } = DERIVERS[name](settlement);
+      const { score, contributors } = DERIVERS[name](weighed);
       variables[name] = finalizeVariable(name, score, contributors);
     }
   }

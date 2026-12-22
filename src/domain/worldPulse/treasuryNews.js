@@ -33,6 +33,7 @@
  * PURE + DETERMINISTIC: no rng, no wall clock (tick and `now` are passed in), no mutation.
  */
 
+import { printedRuleNameOf } from '../seat/seatRead.js';
 import { stablePart } from './stablePart.js';
 
 /**
@@ -52,7 +53,7 @@ function courtOf(state) {
   // the any-cast ratchet is right to refuse a hole here, and the guard costs one line.
   const power = state?.powerStructure;
   const seat = power && typeof power === 'object'
-    ? String(/** @type {Record<string, unknown>} */ (power).governingName || '').trim()
+    ? printedRuleNameOf(state, () => String(/** @type {Record<string, unknown>} */ (power).governingName || '').trim())
     : '';
   const town = String(state?.name || '').trim() || 'the settlement';
   return seat ? `${seat} of ${town}` : `The court of ${town}`;

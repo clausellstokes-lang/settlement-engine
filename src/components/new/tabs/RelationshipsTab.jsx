@@ -3,7 +3,7 @@ import '../../../styles/organicDevices.css';
 import '../../../styles/organicRelationships.css';
 import { relColor } from '../../../domain/display/relationshipColors.js';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionFold, SectionHead, Entry, ClerksWord, CommaLine, Unfolded, Verb } from '../../organic/Devices.jsx';
+import { SectionFold, SectionHead, Entry, ClerksWord, CommaLine, Unfolded, Verb, labelWords } from '../../organic/Devices.jsx';
 import { useStore } from '../../../store/index.js';
 import { NEIGHBOUR_MIRROR_HEADING, neighbourMirrorLines } from '../../../domain/display/neighbourMirror.js';
 import { relationshipsDeskLists } from '../../../domain/display/stateProse/relationshipsDeskRead.js'; // DS-REL-1 · the two lists, assembled ONCE
@@ -62,6 +62,19 @@ export const relationshipTypeStyle=(t)=>({
   family:{color:'#6a3a1a',bg:'#faf4ee',border:'#d8b898'},
 }[t]||{color:'#1a4a6a',bg:'#f0f8ff',border:'#a8c8e8'});
 
+/** A neighbour's fact as the People tab prints one: the small label opens the line, a colon, the words; any further words of
+ * the same label one under the other after the first. */
+function NeighbourFact({ label, words, selfId }) {
+  if (!words?.length) return null;
+  return (
+    <div className="lk-relationships-list">
+      {words.map((text, i) => (
+        <p key={i} className="lk-entry__line">{i === 0 && <><span className="lk-entry__label">{labelWords(label)}</span>{' '}</>}<MentionText text={text} selfId={selfId}/></p>
+      ))}
+    </div>
+  );
+}
+
 /**
  * A NEIGHBOUR (NeighbourLinkCard's reads, drawn from the kit). This entry IS the neighbour's card (its own anchor), so its
  * lead is not a self-link. A link to the neighbour (its id the index's `neighbourIdFor`) brings it into view; its body is
@@ -85,22 +98,10 @@ export function NeighbourEntry({ link, settlement }) {
           {link.sharedHistory && <span className="lk-relationships-line lk-relationships-detail">{link.sharedHistory}</span>}
         </div>
         <div className="lk-entry__desc lk-relationships-fold">
-          {link.cause && <div className="lk-relationships-list">
-            <p className="lk-entry__label">Cause</p>
-            <p><MentionText text={link.cause} selfId={neighbourId}/></p>
-          </div>}
-          {link.diplomaticStatus && <div className="lk-relationships-list">
-            <p className="lk-entry__label">Diplomatic status</p>
-            <p><MentionText text={link.diplomaticStatus} selfId={neighbourId}/></p>
-          </div>}
-          {link.tensions?.length > 0 && <div className="lk-relationships-list">
-            <p className="lk-entry__label">Tensions</p>
-            {link.tensions.map((t, i) => <p key={i}><MentionText text={t} selfId={neighbourId}/></p>)}
-          </div>}
-          {link.opportunities?.length > 0 && <div className="lk-relationships-list">
-            <p className="lk-entry__label">Opportunities</p>
-            {link.opportunities.map((o, i) => <p key={i}><MentionText text={o} selfId={neighbourId}/></p>)}
-          </div>}
+          <NeighbourFact label="Cause" words={link.cause ? [link.cause] : []} selfId={neighbourId} />
+          <NeighbourFact label="Diplomatic status" words={link.diplomaticStatus ? [link.diplomaticStatus] : []} selfId={neighbourId} />
+          <NeighbourFact label="Tensions" words={link.tensions} selfId={neighbourId} />
+          <NeighbourFact label="Opportunities" words={link.opportunities} selfId={neighbourId} />
           {link.npcConnections?.length > 0 && <div className="lk-relationships-list">
             <p className="lk-entry__label">NPC connections</p>
             {link.npcConnections.map((conn, i) => {

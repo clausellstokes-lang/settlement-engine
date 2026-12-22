@@ -12,6 +12,9 @@
 /** @typedef {{ category?: string, power?: number, faction?: string, name?: string }} BackingPower */
 /** @typedef {{ powerStructure?: { factions?: BackingPower[] } }} BackingSettlement */
 
+import { seatPowerOf } from '../seat/governmentRecord.js';
+import { seatOfRecord } from '../seat/seatRead.js';
+
 // Institution priorityCategory → the faction category that would back it.
 const INST_CATEGORY_TO_FACTION = /** @type {Record<string, string>} */ (Object.freeze({
   economy: 'economy',
@@ -40,6 +43,8 @@ export function institutionBackingFactionName(inst, settlement) {
   if (!wanted) return null;
   const factions = settlement?.powerStructure?.factions;
   if (!Array.isArray(factions)) return null;
+  // a civic house stands behind whoever holds the seat: the government is no power, so no row of its kind stands for it
+  if (wanted === 'government' && seatOfRecord(settlement)) return seatPowerOf(settlement) || null;
   /** @type {BackingPower | null} */ let best = null;
   for (const f of factions) {
     if (f && f.category === wanted && (!best || (f.power || 0) > (best.power || 0))) best = f;

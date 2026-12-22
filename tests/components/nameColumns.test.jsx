@@ -103,11 +103,9 @@ function openSupportAt(width, n = 25) {
   setViewport(width);
   const s = settlementWithHouses(n);
   render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />);
-  // THE SWITCH'S FORM (TABS SWITCH F 1, T-19 point 2 (c)): the power card is the kit's fold, its summary carrying the old
-  // toggle's spoken name, its body the detail
-  const card = document.querySelector('summary[aria-label="Merchant Guilds power details"]');
-  fireEvent.click(card);
-  const detail = card?.parentElement.querySelector(':scope > .lk-fold__body');
+  // RE-AIMED (NO FOLDS F10): the power card is the kit's open form, its body the detail, pressed nowhere
+  const card = [...document.querySelectorAll('.lk-power-seat .lk-power-at')].find((el) => el.querySelector('.lk-entry__name')?.textContent === 'Merchant Guilds');
+  const detail = card?.querySelector(':scope > .lk-fold--open > .lk-fold__body');
   expect(detail, 'the power card did not open').toBeTruthy();
   return detail;
 }
@@ -159,7 +157,7 @@ describe('NameColumns — the ladder', () => {
 // kit's Roll, three, two or one columns by the page's width (its stylesheet's container rule). The case of each name once
 // and the caption once reads the rebuilt tab, and stays.
 describe('the Power tab support list — 25 houses at three widths', () => {
-  test('every name renders exactly once, and the basis caption exactly once', () => {
+  test('every name renders exactly once, and no caption repeats the heading (row 1081)', () => {
     const detail = openSupportAt(1200);
     // ⛔ THE ARM THE COLUMNS COULD BREAK. Laying a list in columns must not
     // duplicate a row or drop one, and it must not re-open the stutter the
@@ -169,11 +167,9 @@ describe('the Power tab support list — 25 houses at three widths', () => {
       const name = `House ${String(i).padStart(2, '0')}`;
       expect(within(detail).getAllByText(name), `${name} does not render exactly once`).toHaveLength(1);
     }
-    expect(
-      within(detail).getAllByText(SUPPORT_BASIS.aligned.merchant),
-      'the group caption is repeated — the per-row stutter is back',
-    ).toHaveLength(1);
     expect(within(detail).getByText(/Institutions behind this power \(25\)/)).toBeTruthy();
+    // anchored: the heading is read on this render, the line above
+    expect(within(detail).queryAllByText(SUPPORT_BASIS.aligned.merchant), 'the caption of the kind is back').toHaveLength(0);
   });
 
 });

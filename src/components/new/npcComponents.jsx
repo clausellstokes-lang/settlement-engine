@@ -24,7 +24,7 @@ import { whereaboutsLine, whereaboutsBadge } from '../../domain/roads/whereabout
 import { cardTieLines } from '../../domain/relationships/cardTies.js';
 import { cardPowerLine, cardPowerNames, cardHouseOf, governingNameOf } from '../../domain/people/cardPowers.js';
 import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../domain/people/cardDoor.js'; // AR-17: the role word
-import { keeperFormOf, seatKeeperOf } from '../../domain/people/seatKeeper.js';
+import { keeperFormOf, seatKeeperOf, seatedKeeperForm } from '../../domain/people/seatKeeper.js'; import { seatTitleOnCard } from '../../domain/seat/rulerTitleShown.js'; import { seatPowerOf } from '../../domain/seat/governmentRecord.js'; import { governmentNamesOf } from '../../domain/dossier/governmentNames.js';
 import { shownHonorificOf } from '../../domain/people/seatKeeperDisplay.js';
 import { allegianceOf, handlerNameableOf } from '../../domain/people/allegiance.js';
 import { rowMarkText } from '../../domain/display/crisisStoppedRow.js'; import { officeAsHeld } from '../../data/officeHolderForms.js'; import { copiedRoleAsHeld, roleSearchWordsOf } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door
@@ -90,6 +90,7 @@ export function NPCCategoryGroup({
       return (npc.name||'').toLowerCase().includes(q) ||
              roleSearchWordsOf(npc).some((w) => w.toLowerCase().includes(q)) || // 127-35 (5): the role as printed, and as stored
              cardPowerNames(npc).some(p => p.toLowerCase().includes(q)) ||
+             (cardPowerNames(npc).includes(seatPowerOf(settlement)) && governmentNamesOf(settlement).some(p => p.toLowerCase().includes(q))) || // the government's name finds the people of the power in the seat
              (cardHouseOf(npc)||'').toLowerCase().includes(q);
     }
     return true;
@@ -298,7 +299,7 @@ export function NPCInlineCard({
   // The card's house, then its standing in each power by rank (PEOPLE-5A, M-1b). PEOPLE-6 LINKS:
   // the house is a door to its Institutions card; a minted face's door is its power's card.
   const cardDoor = cardInstitutionDoorOf(npc, settlement);
-  const cardPowerTail = cardPowerLine(npc, [], governingNameOf(settlement), !!npc?.id && seatKeeperOf(settlement)?.id === npc.id); // COHERENCE-POWERS: the leader's office (F7: an empty seat's keeper, its caretaker's form)
+  const cardPowerTail = cardPowerLine(npc, [], governingNameOf(settlement), !!npc?.id && seatKeeperOf(settlement)?.id === npc.id, { title: seatTitleOnCard(settlement, npc), keeperForm: seatedKeeperForm(settlement) }); // COHERENCE-POWERS: the leader's office (F7: an empty seat's keeper, its caretaker's form)
   const cardLineTail = cardDoor || cardPowerTail;
   // PEOPLE-6 LINKS step 2 (the owner's word): a face's heading is its full name alone, and its
   // role is the honorific of its institution's title, on its own row under the door. The card's

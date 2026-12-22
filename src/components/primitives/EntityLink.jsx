@@ -1,4 +1,4 @@
-import { swatch, FS } from '../theme.js';
+import { FS } from '../theme.js'; import { LOOK_LINK_STYLE } from '../../design/organic/lookLink.js';
 import { useDossierEntities } from '../dossier/DossierEntityContext.jsx';
 import { isMentionAllowed } from '../../domain/dossier/linkMentions.js';
 // NAMES BUILD 1, unit 2 (CN-4): a door to a house prints its name through the door, handed the record its caller hands.
@@ -7,7 +7,7 @@ import { institutionHouseLabelShownIn } from '../../domain/display/institutionDi
 /**
  * EntityLink — an inline, in-dossier cross-reference. Renders an entity's
  * CURRENT name (resolved live from the index at render, so a rename shows the
- * new name) as a calm gold-accented link. Clicking it navigates to that
+ * new name) as a link in the look's one form (design/organic/lookLink.js). Clicking it navigates to that
  * entity's tab and opens its card.
  *
  * Navigation is a JS tab switch, not a URL, so this is a <button> styled as an
@@ -100,12 +100,7 @@ export default function EntityLink({ id, type, fallback = '', verbatim = false, 
         font: 'inherit',
         // FIXES 7, i-30 to i-32: never under 12 px (a door inside a smaller line stood at 11); where the line is 12 or more, as it was.
         fontSize: 'max(1em, 12px)',
-        // LOOK 1, row L1 (the census's owner sheet, i-14 and i-15): the house's quiet ink, 6.31 to 1 on the paper, not the gold (3.62).
-        color: swatch['#6B5340'],
-        fontWeight: 700,
-        textDecoration: 'underline',
-        textDecorationColor: `${swatch['#6B5340']}80`,
-        textUnderlineOffset: 2,
+        ...LOOK_LINK_STYLE,
         cursor: 'pointer',
         WebkitTapHighlightColor: 'transparent',
         ...style,

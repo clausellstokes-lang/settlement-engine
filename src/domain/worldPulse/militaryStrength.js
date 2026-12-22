@@ -34,7 +34,7 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { nativeSemanticName } from '../content/customContentSemanticAuthority.js';
 import { deityTemper } from './deityAxes.js';
 import { governingFactionOf } from '../rulingPower.js';
-import { storedFormOf } from '../facts/powerKind.js';
+import { seatFormOf } from '../seat/seatRead.js';
 import { warOfLabel } from '../seat/formPatterns.js';
 
 const clamp01 = (/** @type {any} */ v) => Math.max(0, Math.min(1, Number(v) || 0));
@@ -257,7 +257,7 @@ export function deriveMilitaryCapacity(itemOrSettlement, ctx = {}) {
   let will = 50;
   const governmentLabel = String(s?.powerStructure?.government || s?.config?.government || '');
   // the chair's ruling (3) of 20:35 UTC on 2026-11-29: the stored verdict of the old label, else the label's
-  const war = storedFormOf(governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (s)))?.war ?? warOfLabel(governmentLabel);
+  const war = seatFormOf(s, governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (s)))?.war ?? warOfLabel(governmentLabel);
   if (war === 'martial') {
     will += 14; push('will', 'powerStructure.government', 'martial', +14, `${governmentLabel} is built for war.`);
   } else if (war === 'pacifist') {

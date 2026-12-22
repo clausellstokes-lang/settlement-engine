@@ -42,7 +42,7 @@ import { nativeSemanticName } from '../content/customContentSemanticAuthority.js
 import { firstRankMembershipOf, membersByRank, membershipsOf, powerOrderOf } from '../people/membership.js';
 import { allegianceOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1)
 import { isSeatVacant } from '../people/seatKeeper.js'; // ROUND THREE item 4: the empty seat's one home
-import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
+import { bornNameOf } from '../../data/basePowerNames.js'; import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
 
 // ── The tuning (the owner's dials; docs/DESIGN_CRISIS_TAB.md "Open for the owner's veto") ──
 
@@ -535,7 +535,7 @@ function rosterOf(s) {
  */
 function isOccupier(f) {
   // POINT 124b K3-2 (4): the stored verdict where the DM renamed the power (facts/powerKind.js), else the name
-  return factionArchetype(f) === A.OCCUPATION || (powerKindOf(f)?.occupier ?? /occupation|occupying|garrison\s+rule|imperial\s+presence|annex/i.test(factionName(f)));
+  return factionArchetype(f) === A.OCCUPATION || (powerKindOf(f)?.occupier ?? /occupation|occupying|garrison\s+rule|imperial\s+presence|annex|^the occupiers$/i.test(factionName(f)));
 }
 
 /**
@@ -651,14 +651,15 @@ export function deriveStakes(s, kind) {
       if (!base) continue;
       if ((base.governing && isGov) || base.archetypes.includes(arch)) { loses = true; break; }
     }
-    const losesSeat = !loses && isGov && (nature === 'social' || nature === 'engineered');
+    // an occupier that holds the seat gains by the occupation and loses nothing by it
+    const losesSeat = !loses && isGov && !occupierHere && (nature === 'social' || nature === 'engineered');
     /** @type {CastStake} */
     let stake;
     if (gains && (loses || losesSeat)) stake = { factionId: name, stake: 'split', reason: STAKE_REASONS.split };
     else if (gains) stake = { factionId: name, stake: 'gains', reason: gains };
     else if (loses) stake = { factionId: name, stake: 'loses', reason: STAKE_REASONS.loses };
     else if (losesSeat) stake = { factionId: name, stake: 'loses', reason: STAKE_REASONS.losesSeat };
-    else stake = { factionId: name, stake: 'split', reason: /** @type {Record<string, string>} */ (RAISED_TO_LEAD)[kind] === name ? STAKE_REASONS.leadsRevolt : (raisedReasonOf(kind, f, isGov) || STAKE_REASONS.untouched) };
+    else stake = { factionId: name, stake: 'split', reason: /** @type {Record<string, string>} */ (RAISED_TO_LEAD)[kind] === bornNameOf(name) ? STAKE_REASONS.leadsRevolt : (raisedReasonOf(kind, f, isGov) || STAKE_REASONS.untouched) };
     return stake;
   });
 }

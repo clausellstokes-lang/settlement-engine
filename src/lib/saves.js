@@ -12,6 +12,7 @@
 
 import { supabase, isConfigured } from './supabase.js';
 import { ACTIVE_SAVE_STATE, activeSaveCount, isSaveActive } from './saveAccess.js';
+import { loadSettlementDoor } from './settlementDoor.js';
 
 const LOCAL_KEY = 'dnd_settlement_saves';
 
@@ -78,10 +79,10 @@ let _normalize = null;
 async function loadNormalize() {
   if (!_normalize) {
     const [normalizer, schema] = await Promise.all([
-      import('../domain/normalizeSettlement.js'),
+      loadSettlementDoor(),
       import('../domain/settlement.schema.js'),
     ]);
-    _normalize = normalizer.normalizeSettlement;
+    _normalize = normalizer.openSave; // GOVERNMENT ONE 3: opened whole, its narrated copy and its events' undo with it
     _settlementSchemaVersion = schema.SCHEMA_VERSION;
   }
   return _normalize;
@@ -517,7 +518,7 @@ function withNeighbourNetworkFromRelationship(settlement) {
  */
 function migrateSettlementShape(entry) {
   if (!entry || !entry.settlement) return entry;
-  return { ...entry, settlement: _normalize(entry.settlement) };
+  return _normalize(entry);
 }
 
 // ── Supabase methods ────────────────────────────────────────────────────────

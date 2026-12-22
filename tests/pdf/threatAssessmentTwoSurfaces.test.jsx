@@ -63,18 +63,16 @@ const pdfRows = (town) => {
     (n) => typeof n.key === 'string' && n.key.startsWith('rd-'));
   return Object.fromEntries(rows.map((v) => { const t = leaves(v); return [t[0], t.join(' ')]; }));
 };
-/** The Defense tab's rows, each OPENED by its own header, label → the opened card's text. @param {any} town */
+/** The Defense tab's rows, label → the row's text. @param {any} town */
 const tabRows = (town) => {
   const { container } = render(<DefenseTab settlement={town} />);
   /** @type {Record<string, string>} */ const out = {};
   for (const label of LABELS) {
-    // (the rebuilt tab, LOOK SYSTEMS 3: a row's header is its fold's summary, the kit's fold as the Power tab's register rows)
-    const head = [...container.querySelectorAll('summary')].find((b) => (b.textContent || '').startsWith(label));
+    // RE-AIMED (NO FOLDS F9): a row is the kit's open form, its header and its assessment both standing, pressed nowhere
+    const head = [...container.querySelectorAll('.lk-defense-at > .lk-fold--open > .lk-fold__summary')].find((b) => (b.textContent || '').startsWith(label));
     if (!head) continue;
-    fireEvent.click(head);
-    // The opened card: its header, the town's own line, and the reader's sentence (printed only while it is open).
+    // The row: its header, the town's own line, and the reader's sentence.
     out[label] = head.parentElement?.textContent || '';
-    fireEvent.click(head);
   }
   cleanup();
   return out;

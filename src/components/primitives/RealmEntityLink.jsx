@@ -1,10 +1,10 @@
-import { swatch } from '../theme.js';
+import { LOOK_LINK_STYLE } from '../../design/organic/lookLink.js';
 import { useRealmEntities } from '../map/RealmEntityContext.jsx';
 
 /**
  * RealmEntityLink — an inline CROSS-SETTLEMENT reference in the Realm Inspector.
  * Renders one address-chain level (a settlement / power / faction / npc) as a
- * calm gold-accented link; clicking it opens that entity's card in ITS
+ * link in the look's one form (design/organic/lookLink.js); clicking it opens that entity's card in ITS
  * settlement's dossier (see useRealmEntityNav.navigateToRealmEntity).
  *
  * The realm analogue of the dossier's EntityLink. Same discipline:
@@ -52,11 +52,7 @@ export default function RealmEntityLink({ settlementSaveId, entityId = null, lab
         background: 'none',
         font: 'inherit',
         fontSize: 'inherit',
-        color: swatch['#A0762A'],
-        fontWeight: 700,
-        textDecoration: 'underline',
-        textDecorationColor: `${swatch['#A0762A']}80`,
-        textUnderlineOffset: 2,
+        ...LOOK_LINK_STYLE,
         cursor: 'pointer',
         WebkitTapHighlightColor: 'transparent',
         ...style,

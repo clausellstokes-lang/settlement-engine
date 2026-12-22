@@ -225,7 +225,8 @@ function familiesHeldOf(record) {
   const renamed = factions.filter((f) => powerKindOf(f) !== null);
   if (renamed.some((f) => powerKindOf(f)?.families === true)) return true;
   const bornRows = factions.filter((f) => !renamed.includes(f));
-  const names = bornRows.map((f) => /** @type {{ faction?: unknown } | null} */ (f)?.faction);
+  // the government's own name beside the powers' ("Elder Council" names the elders), where it no longer stands as a row
+  const names = [...bornRows.map((f) => /** @type {{ faction?: unknown } | null} */ (f)?.faction), ...(seatOfRecord(record) ? [ruleNameOf(record, () => '')] : [])];
   if (names.some((n) => typeof n === 'string' && NOBLE_NAMES.has(n))) return true;
   /** @type {string[]} */
   const renamedNames = [];
@@ -354,6 +355,7 @@ export function safetyLineSaidOnce(line, record, options = {}) {
   for (const re of NO_STABLE_AUTHORITY_SENTENCES) out = out.replace(re, (_, /** @type {string} */ rest) => rest[0].toUpperCase() + rest.slice(1));
   return out;
 }
+import { ruleNameOf, seatOfRecord } from '../seat/seatRead.js';
 import { isOwnWords } from './ownWords.js'; // S-D-Y1-e: a DM's own words are never trimmed; at the END, so no cited line moves
 /** NAME FORMS BUILD 1 (NF-3): the town's people's stored names, longest first (a name inside another is set aside after it) @param {unknown} record @returns {string[]} */
 function peopleNamesOf(record) {

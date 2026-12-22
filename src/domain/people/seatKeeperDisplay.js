@@ -6,7 +6,8 @@
 import { caretakerFormOf, cardOfficeOf } from './cardPowers.js';
 import { nameHoldsRole } from './nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { cardHonorificOf, faceNameOf } from './cardDoor.js';
-import { governmentOf, keeperHonorificOf, seatKeeperOf } from './seatKeeper.js';
+import { seatedKeeperForm, governmentOf, keeperHonorificOf, seatKeeperOf } from './seatKeeper.js';
+import { seatTitleOnCard } from '../seat/rulerTitleShown.js';
 import { OFFICE_WORDS } from '../../data/officeTitles.js';
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door
 
@@ -53,7 +54,10 @@ export function connectionOf(face, settlement, seatFaced) {
   const keeps = !!keeper && keeper.id === face?.id;
   if (seatFaced || cardOfficeOf(face)) {
     const office = officeAsHeld(face, cardOfficeOf(face)); // CULTURE-TRUE 127 (127-33): the office as its holder holds it (print)
-    const shown = keeps ? caretakerFormOf(office, governmentOf(settlement)) : office;
+    // GOVERNMENT ONE 7: where the record names its seat the title is the seat's; a body gives none, so its first stands by their own words
+    const seat = !!(/** @type {any} */ (settlement)?.powerStructure?.seat);
+    const shown = !seat ? (keeps ? caretakerFormOf(office, governmentOf(settlement)) : office) : (keeps ? seatedKeeperForm(settlement) || (office ? caretakerFormOf(office, governmentOf(settlement)) : '') : seatTitleOnCard(settlement, face) || office) || '';
+    if (seat && !shown) return { name: keeps ? String(face?.name || '') : faceNameOf(face, settlement), tail: '' };
     const title = String(face?.title || '');
     return { name: `${shown} ${face.name}`, tail: title && !nameHoldsRole(face.name, title) ? `, ${title}` : '' }; // K10: the one helper
   }

@@ -27,6 +27,7 @@ import { resolveSettlementTerrain, terrainOrNull } from '../domain/resolveTerrai
 import { clampAliveness } from './galleryAliveness.js';
 import { listedMakerFrom } from './avatarUpload.js';
 import { fetchGalleryCommentPage } from './galleryCommentReplies.js';
+import { readerGovernmentOf } from '../domain/seat/readerFace.js'; // the government a reader is told, on every old and new shape of a record
 
 const LIST_PAGE_SIZE = 24;
 const DEFAULT_SORT = 'relevant';
@@ -489,11 +490,10 @@ export async function setPartyLiveUpdates(settlementId, on) {
  */
 export async function fetchPublicDossier(slug, { answer = null } = {}) {
   // "Preview as reader" (EDIT PAGE 1, U2g): the preview's row, mapped here as this page maps its own; no votes, no view
-  if (answer) return sanitizeDossier(answer);
-  if (!isConfigured) return null;
-  if (!slug || typeof slug !== 'string') return null;
+  if (answer) return loadSettlementDoor().then(() => sanitizeDossier(answer));
+  if (!isConfigured || !slug || typeof slug !== 'string') return null;
 
-  const { data, error } = await supabase.rpc('get_gallery_dossier', { dossier_slug: slug });
+  const { data, error } = (await Promise.all([supabase.rpc('get_gallery_dossier', { dossier_slug: slug }), loadSettlementDoor()]))[0];
 
   if (error) {
     console.error('[gallery] dossier fetch failed:', error);
@@ -536,7 +536,7 @@ export async function fetchPublicDossier(slug, { answer = null } = {}) {
 export async function fetchPartyLinkDossier(slug, { throwOnError = false, answer = null } = {}) {
   // "Preview as reader" (EDIT PAGE 1, U2g): the preview's payload, mapped here as this page maps its own
   const unlisted = answer || await fetchUnlistedDossier(slug, { throwOnError });
-  if (!unlisted) return null;
+  if (!unlisted || !(await loadSettlementDoor())) return null;
   return {
     ...sanitizeDossier({
       id: unlisted.id,
@@ -734,21 +734,6 @@ export async function resolveGalleryReport(reportId, status = 'resolved', note =
 // keeps unit-test fixtures and older local databases from leaking fields
 // if a response shape drifts.
 
-// powerStructure.governmentType is never written by the generator — the
-// engine persists powerStructure.government as a STRING (the governing
-// entry's name doubles as the government type), with governingName as the
-// canonical "who governs" field. Legacy rows may carry an object with .type.
-// Walk the shapes that actually exist before the legacy top-level fallbacks.
-function readGovernmentType(data) {
-  const ps = data?.powerStructure || {};
-  return ps.governmentType
-    || (typeof ps.government === 'string' ? ps.government : ps.government?.type)
-    || ps.governingName
-    || data?.government?.type
-    || data?.governmentType
-    || '';
-}
-
 // THE PUBLIC-PAYLOAD VEIL SEAM (§9, VH-1) — see publicSafe.js `veilPublicPayload`.
 // Every builder below RETURNS through it. `row.name` is the raw DB display name and
 // the one the gallery page actually renders (GalleryDetail's
@@ -787,7 +772,7 @@ export function sanitizeTile(row) {
     //      read the NEVER-WRITTEN config.terrain and so showed nothing for every
     //      wizard-generated settlement; it now shows the real terrain.
     terrain:      terrainOrNull(row.terrain) || resolveSettlementTerrain(data) || '',
-    governmentType: row.government_type || readGovernmentType(data),
+    governmentType: row.government_type || readerGovernmentOf(data),
     magicLevel:   row.magic_level || data?.config?.magicLevel || data?.magicLevel || '',
     stability:    row.stability || data?.viability?.stability || data?.systemState?.stability || data?.stability || '',
     primaryResource: row.primary_resource || data?.config?.nearbyResources?.[0] || data?.nearbyResources?.[0] || '',
@@ -917,11 +902,12 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
   const pressed = row.pressed === true;
   // row 1223: the served record opened last: the record in plain words, and the maker's words beside it by part and field, which
   // leave through the same seam below as every other word
-  const { settlement, ownWords } = openOwnWords(projectShareVeil(toPublicSafe(source, {
+  const { settlement: opened, ownWords } = openOwnWords(projectShareVeil(toPublicSafe(source, {
     full: dmFull,
     memberOverrides: partyLink ? null : overrides,
     pressed,
   }), veilOverrides, { pressed, full: dmFull }));
+  const settlement = foldNow(opened, { audience: 'reader' });
   return veilPublicPayload({
     id:           row.id,
     slug:         row.public_slug,
@@ -1429,3 +1415,4 @@ export async function updateMapGalleryMetadata(campaignId, metadata = {}) {
 // DOORS 28 (U3, the chair's ruling E-51 point 5 (d)): a withheld filter is not sent with the listing's query; the one
 // question is the sidebar's (components/gallery/galleryUtils.js). At the END, so no cited line moves.
 import { galleryFilterWithheld } from '../components/gallery/galleryUtils.js';
+import { foldNow, loadSettlementDoor } from './settlementDoor.js';

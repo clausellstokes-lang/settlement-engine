@@ -64,6 +64,7 @@ import {
   contentRuntimeFromCampaignBinding,
 } from '../domain/content/contentEnvironment.js';
 import { PULSE_UNDO_CAP } from './pulseUndoCap.js';
+import { foldNow } from '../lib/settlementDoor.js'; // GOVERNMENT ONE 3: a stored settlement comes in folded
 
 /**
  * Per-campaign cap on retained pre-pulse snapshots (multi-step undo depth). The advance
@@ -1234,7 +1235,9 @@ export async function runResolveIntervalMajors({
   const epochTerm = simulationRules?.advanceEpochEnabled === true
     ? (options.epoch || cursor.advanceEpoch || null)
     : null;
-  const pre = cursor.preSnapshot || {};
+  const parked = cursor.preSnapshot || {};
+  // GOVERNMENT ONE 3: an advance paused before the government left the list of powers resumes on folded places
+  const pre = Array.isArray(parked.saves) ? { ...parked, saves: parked.saves.map((saved) => (saved?.settlement ? { ...saved, settlement: foldNow(saved.settlement) } : saved)) } : parked;
   const contentRuntime = contentRuntimeFromCampaignBinding(
     simCampaign.contentBinding,
   );

@@ -69,6 +69,7 @@ export { STRESS_DESCS };
 import { PRESSURE_SENTENCES } from './narrativeText.js';
 import { composeArrivalScene, ROUTE_TO_SCENE } from './narrative/arrivalScene.js';
 import { genRelNarrative, genSuccessionNarr } from './powerGenerator.js';
+import { printedRuleNameOf, seatOfRecord } from '../domain/seat/seatRead.js';
 import { mergeNPCLists } from './npcGenerator.js';
 import { enrichNPCsWithStructure } from './npcStructure.js';
 import { generateCrimeLevel, getStressHistory } from './npcGenerator.js'; import { heldByOthers } from './hookVariety.js'; import { settleMisfitSecrets, withoutMarketWords } from './npc/factionLeaderSecret.js'; import { hasMarketInstitution } from '../domain/facts/market.js'; /* S9 (PAGE-6) */ // REVIEW-INTAKE-4, one line so no cited line moves
@@ -111,6 +112,12 @@ export { generateSiegeCapability };
 // consumer import path keeps working.
 
 // ─── genSettSummary ───────────────────────────────────────────────────────────
+/** The government a line about the town's own council names: under an occupation the one the town goes back to, else the one that governs. @param {any} settlement @param {any[]} factions */
+const townsRulersOf = (settlement, factions) => {
+  const beneath = seatOfRecord(settlement)?.standing?.government?.name;
+  return beneath || printedRuleNameOf(settlement, () => factions.find(f => f.isGoverning)?.faction || '');
+};
+
 /**
  * Extract key settlement facts into a structured summary object used by
  * genArrivalDetail, genPressureDetail, and buildPoliticalNarrative.
@@ -132,8 +139,8 @@ export const genSettSummary = settlement => { // TOWN PEOPLE 2 (T9): exported so
   const primaryStress = resolvePrimaryStress(stresses);
 
   const factions = powerStructure.factions || [];
-  const govFaction =
-    factions.find(f => f.isGoverning)?.faction ||
+  const govFaction = // the government's name where it stands apart from the power in the seat; else the marked row's
+    townsRulersOf(settlement, factions) ||
     (tier === 'thorp'
       ? 'the household heads'
       : tier === 'hamlet' || tier === 'village'
@@ -474,8 +481,8 @@ const genPressureDetail = settlement => {
   const commodity = deriveTradeCommodity(economicState);
 
   const factions = powerStructure?.factions || [];
-  const govFaction =
-    factions.find(f => f.isGoverning)?.faction ||
+  const govFaction = // the government's name where it stands apart from the power in the seat; else the marked row's
+    townsRulersOf(settlement, factions) ||
     (tier === 'thorp'
       ? 'the household heads'
       : ['hamlet', 'village'].includes(tier)
@@ -541,6 +548,7 @@ const genPressureDetail = settlement => {
     prosperity: economicState?.prosperity || 'Moderate',
     govFaction,
     topFaction: topFaction || govFaction,
+    seatPower: powerStructure?.seat ? powerStructure.governingName : undefined, // the power behind that government: the two are one party
     stability: powerStructure?.stability || 'Stable',
     recentConflict: powerStructure?.recentConflict || null,
     topNPC: npcs?.[0] || null,
@@ -582,9 +590,9 @@ const genCoherence = settlement => {
 
   const crimeFaction = factions.find(
     f =>
-      f.faction?.toLowerCase().includes('thieve') ||
-      f.faction?.toLowerCase().includes('criminal') ||
-      f.faction?.toLowerCase().includes('underworld'),
+      bornNameOf(f.faction)?.toLowerCase().includes('thieve') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('criminal') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('underworld'),
   );
   const govFaction = factions.find(f => f.isGoverning);
 
@@ -631,7 +639,7 @@ const genCoherence = settlement => {
   // situation sentence it once wrote — that sentence is suppressed for an isolated place, the flag is not.
   const churchControlsEcon = economicState.safetyProfile?.flags?.theocraticEconomy === true;
   const govIsSecular =
-    govFaction &&
+    govFaction && seatOfRecord(settlement)?.kind !== 'religious' &&
     !governmentMatchName(govFaction.faction).toLowerCase().includes('church') &&
     !governmentMatchName(govFaction.faction).toLowerCase().includes('temple') &&
     !bornNameOf(govFaction.faction).toLowerCase().includes('clergy') &&
@@ -641,7 +649,7 @@ const genCoherence = settlement => {
       type: 'power_economic',
       severity: 'notable',
       tab: 'power',
-      note: `Economic activity flows through religious institutions, but formal governance rests with ${powerNameWithArticle(govFaction.faction)}. Whoever controls trade and tithes has a say the official seat must reckon with.`, // BAR3-PLACES (C18651, 2026-11-15): no power over the seat claimed (a Strong governorship beside a Minor clergy printed it)
+      note: `Economic activity flows through religious institutions, but formal governance rests with ${powerNameWithArticle(printedRuleNameOf(settlement, () => govFaction.faction))}. Whoever controls trade and tithes has a say the official seat must reckon with.`, // BAR3-PLACES (C18651, 2026-11-15): no power over the seat claimed (a Strong governorship beside a Minor clergy printed it)
     });
   }
 
@@ -1055,7 +1063,7 @@ export const generateCoherence = (settlement, coherenceRng = null, pins = null, 
   // `relationships` key is the DM's and is not redrawn.
   const relationships = chooseOrPin(pins, 'relationships', () => drawTies(
     mergedNpcs,
-    { config: settlement.config || {}, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null },
+    { config: settlement.config || {}, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null, ruler: seatedRulerOf(settlement.powerStructure) },
     coherenceRng?.fork ? coherenceRng : getActiveRng(),
   ));
   // ── A9, THE GOALS (the allegiance train, car 4; the design §2 and §6): every card's SHORT and LONG goal, drawn at the
@@ -1125,3 +1133,4 @@ import { powersStrongestFirst } from '../domain/display/powersStrongestFirst.js'
 
 import { governmentMatchName } from '../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b, 127-11 (4)): a renamed government matches as its old name
 import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
+import { seatedRulerOf } from '../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves

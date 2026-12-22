@@ -33,7 +33,7 @@ const GUILD_RE = /\bguilds?\b/i;
 const CRIMINAL_GUILD_RE = /\b(?:thie(?:f|ves)|assassin|beggar|smuggler|criminal)/i;
 
 /** @param {unknown} name @returns {boolean} */
-const namesGuild = (name) => typeof name === 'string' && GUILD_RE.test(bornNameOf(name)) && !CRIMINAL_GUILD_RE.test(name);
+const namesGuild = (name) => typeof name === 'string' && GUILD_RE.test(bornNameOf(name)) && !CRIMINAL_GUILD_RE.test(String(bornNameOf(name)));
 
 /**
  * THE ONE READER.

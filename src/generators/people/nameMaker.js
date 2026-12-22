@@ -120,7 +120,7 @@ export const withTableWoman = (second, pools) => pools?.womanOf?.[second]
   || (/ić$/.test(second) ? second : /sky$/.test(second) ? second.replace(/sky$/, 'skaya') : `${second}a`);
 export const withDaughtersForm = (/** @type {string} */ second) => second.replace(/^O'(?=\p{Lu})/u, 'Ni ').replace(/^Mac(?=\p{Lu})/u, 'Nic'); // NAMES 4: "Ni", in English letters
 /** THE TOWN'S LORD'S KINDRED (NAME FORMS B 1, N-18 point 5 (b)): the governing power's seat where that power is a noble lord, else none. */
-export const lordSeatOf = (/** @type {string | null | undefined} */ governing, /** @type {string | null | undefined} */ seat) => (governing && NOBLE_GOVERNING_POWERS.includes(governing) && seat) || null;
+export const lordSeatOf = (/** @type {string | null | undefined} */ governing, /** @type {string | null | undefined} */ seat, /** @type {{ kind: string } | null | undefined} */ office = null) => (governing && (office ? office.kind === 'noble' : NOBLE_GOVERNING_POWERS.includes(governing)) && seat) || null; // the record's seat, where it names one (GOVERNMENT ONE 7)
 
 /**
  * WHETHER THE ROW FORMS A COMPOUND of a prefix and an ending: never one of the ornamental shape of a later age (N-38 point 6 (f):

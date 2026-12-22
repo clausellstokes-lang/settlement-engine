@@ -133,6 +133,7 @@ import { activateFaithIfEntitled, resetSettlementIdentity, retiringDraftOf } fro
 // library shelf). This is the second, and the row that arm is owed is
 // 'src/store/settlementGenerateAction.js imports src/domain/edit/phantoms.js'.
 import { PHANTOM_RECORD_KEYS, isPhantomSave } from '../domain/edit/phantoms.js';
+import { loadSettlementDoor } from '../lib/settlementDoor.js';
 
 /**
  * THE ONE SIZE A SIGNED-OUT VISITOR FORGES (the owner, 2026-10-30): a Town, the top of the
@@ -365,7 +366,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // An IMPORTED NEIGHBOUR is a pre-generation input too — and it is already premium-only
   // (TIER_GATE.{tier}.neighbour is false for anon and free), so it is left exactly as it
   // was: a second gate here would be a second source for a rule that already has one.
-  const neighbor = curated ? null : state.importedNeighbour;
+  const neighbor = curated ? null : (state.importedNeighbour ? (await loadSettlementDoor()).foldSeat(state.importedNeighbour) : state.importedNeighbour);
 
   // Tier gate check
   const settType = config.settType;
@@ -658,7 +659,9 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   }
   const generationMs = Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - genStart);
 
-  const { settlement: withRoster, preservation: _preservation, resolvedConfig } = bundle;
+  const { preservation: _preservation, resolvedConfig } = bundle;
+  // GOVERNMENT ONE 3: a place forged under an earlier law comes in as a saved one does; one born under the grid is handed back as it is
+  const withRoster = (await loadSettlementDoor()).foldSeat(bundle.settlement);
   const pipelineHistory = (bundle.pipelineHistory || []).map((row, index) => ({
     id: row.id,
     ts: stepReceiptTimes[index] ?? Date.now(),

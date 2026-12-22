@@ -60,6 +60,7 @@ import {
  * @property {string} [faction]
  * @property {number} [power]
  * @property {boolean} [isGoverning]
+ * @property {unknown} [formerNames]
  * @property {Record<string, number>} [_timePressure]
  */
 
@@ -270,10 +271,12 @@ function applyFactionDeltasToSettlement(settlement, allDeltas) {
     const targetSlug = factionId.replace(/^faction\./, '');
 
     // Find the faction by stable id (slug match).
-    const faction = (cloned.powerStructure?.factions || []).find(f =>
-      f && typeof f.faction === 'string'
-      && f.faction.toLowerCase().replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '') === targetSlug
-    );
+    const rows = cloned.powerStructure?.factions || [];
+    const slugged = (/** @type {unknown} */ name) => typeof name === 'string'
+      && name.toLowerCase().replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '') === targetSlug;
+    // a change laid up under a name the power had before (an old council's, once its row became the power's) still finds it
+    const faction = rows.find(f => f && slugged(f.faction))
+      || rows.find(f => Array.isArray(f?.formerNames) && f.formerNames.some(slugged));
 
     if (!faction) continue;
 

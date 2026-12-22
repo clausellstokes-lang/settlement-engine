@@ -514,6 +514,9 @@ const isPlainRow = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
  */
 export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
   if (!isPlainRow(record) || !Array.isArray(chronicle)) return chronicle;
+  const face = faceOf(record);
+  if (face) [chronicle, rawEntries, record] = [facedBeside(chronicle, face), facedBeside(rawEntries, face), face.record]; // ONE 4: the log wears the record's face
+  if (!isPlainRow(record) || !Array.isArray(chronicle)) return chronicle;
   const hidden = hiddenPowerNamesOf(record);
   const ps = record.powerStructure;
   // SERVER-VEIL 2 (unit 4): a row's name by the estate's one reader (217 :: _gallery_power_name); a row with no name is no public power
@@ -553,6 +556,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
   // a front …") or is typed `corrupted` is DROPPED whole — never re-typed. The DM layer keeps them. Character for character
   // the SQL's root branch in _gallery_sanitize_public_json (208).
   if (isRow(ps)) {
+    if (isRow(ps.seat)) ps.seat = readerSeat(ps.seat, ps.factions, ps.governingName); // ONE 4: the seat is built from the closed list of keys a reader may have (READER_SEAT_KEYS)
     delete ps.criminalCaptureState;
     if (Array.isArray(ps.factions)) ps.factions = ps.factions.map((/** @type {Record<string, unknown>} */ f) => { if (!isRow(f)) return f; const veiled = isVeiledPower(f); const drop = (/** @type {string} */ k) => k === 'captureState' || k === 'formerNames' || (veiled && k === 'modifier'); const niche = (/** @type {string} */ k, /** @type {unknown} */ v) => veiled && k === 'contestsNiche' && typeof v === 'string' && v !== ''; return Object.entries(f).some(([k, v]) => drop(k) || niche(k, v)) ? Object.fromEntries(Object.entries(f).filter(([k]) => !drop(k)).map(([k, v]) => [k, niche(k, v) ? true : v])) : f; }); // D-10b(i): a power the veil classes as veiled is served without its character word, and with the presence of its contested niche alone (not the name); 214's twin
     if (Array.isArray(ps.factionRelationships)) ps.factionRelationships = ps.factionRelationships.filter((/** @type {Record<string, unknown>} */ r) => !(isRow(r) && (Object.hasOwn(r, 'captureState') || r.type === 'corrupted')));
@@ -597,7 +601,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
  */
 export function publicVeiledRecordOf(settlement) {
   if (!settlement || typeof settlement !== 'object' || Array.isArray(settlement)) return null;
-  const src = /** @type {Record<string, unknown>} */ (settlement);
+  const src = /** @type {Record<string, unknown>} */ (readerFaceOf(settlement)); // ONE 4: the reader's face, before every other rule
   const veiledIds = veiledCardIdsOf(src);
   const out = publicVeilPass(/** @type {Record<string, unknown>} */ (deepClone(src)), hiddenPowerNamesOf(src), veiledIds);
   if (veiledIds.length && Array.isArray(out.npcs)) {
@@ -658,6 +662,8 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null,
   // The settlement-level projection follows `full` ONLY — a per-member reveal restores
   // DM fields on THAT member alone and never widens settlement-level content. Mirrors
   // the server's _gallery_apply_member_overrides (migration 093).
+  // ONE 4: the reader's face, before every other rule, and the maker's entries at the face's own keys; the whole share is the maker's own opening
+  if (!full) [memberOverrides, settlement] = [readerFaceOverridesOf(memberOverrides, settlement), readerFaceOf(settlement)];
   const overrides = (memberOverrides && typeof memberOverrides === 'object' && !Array.isArray(memberOverrides))
     ? memberOverrides : {};
   /** @type {Record<string, unknown>} */
@@ -1226,3 +1232,5 @@ export function dropCrisisParts(record) {
   }
 }
 export { closedEventNewsIds, withoutClosedEventNews } from './closedEventNews.js'; // 227 (C1): the twin's chronicle rule, served beside the page's door (at the end)
+import { faceOf, facedBeside, readerFaceOf, readerFaceOverridesOf, readerSeat } from '../seat/readerFace.js'; // ONE 4: at the end, so no cited line moves
+export { READER_SEAT_KEYS } from '../seat/readerFace.js'; // the closed list of the seat's keys, beside the closed list of a power's

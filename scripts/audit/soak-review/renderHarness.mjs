@@ -53,7 +53,7 @@ export async function bootHarness() {
   const [React, RDS] = await Promise.all([import('react'), import('react-dom/server')]);
   const m = Object.fromEntries(await Promise.all(Object.entries({
     stub: 'scripts/review/readerStoreStub.mjs',
-    norm: 'src/domain/normalizeSettlement.js',
+    norm: 'src/domain/openSettlement.js',
     overview: 'src/components/new/tabs/OverviewTab.jsx',
     economics: 'src/components/new/tabs/EconomicsTab.jsx',
     services: 'src/components/new/tabs/ServicesTab.jsx',
@@ -125,7 +125,7 @@ function pdfLeaves(node, out, depth = 0) {
 export function renderSurfaces(h, settlement) {
   const { React, RDS, m } = h;
   const errors = {};
-  const s = m.norm.normalizeSettlement(settlement);
+  const s = m.norm.openSettlement(settlement);
   m.stub.setReaderStoreState({});
   const el = (mod, props) => React.createElement(mod.default, props);
   const P = { publicDossier: false, playerView: false, narrativeNote: null };

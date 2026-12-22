@@ -31,6 +31,7 @@
  *
  * @enforced-by tests/domain/roadsState.test.js + tests/property/roadsDormancyGolden.test.js
  */
+import { weighedRows } from '../seat/governmentRecord.js';
 import { isInStasis } from '../npc/npcOps.js';
 import { detPow } from '../../kernel/detPow.js';
 import { NPC_UNAVAILABLE_STATUSES, importanceWeight } from '../entities/npcs.js';
@@ -595,7 +596,7 @@ export function embassySuitIntensity01(envoyWeight01) {
 export function settlementWeight01(settlement) {
   const T = ROADS_TUNING;
   const ps = asObject(asObject(settlement).powerStructure);
-  const factions = Array.isArray(ps.factions) ? ps.factions : [];
+  const factions = weighedRows(/** @type {import('../seat/governmentRecord.js').SeatedSettlement | null | undefined} */ (settlement)); // a saved seat's share is the one it had
   let governingPower = null;
   for (const f of factions) {
     const fo = asObject(f);

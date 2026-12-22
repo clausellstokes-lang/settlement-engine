@@ -543,7 +543,7 @@ const buildBetrayalNarrative = ({
   hasRoyalAuthority,
   hasNoblePower,
   hasCivicInstitution,
-  governingFactionName,
+  governingFactionName, seat = null,
 }) => {
   if (hasRoyalAuthority && hasNoblePower) {
     return 'A noble house passed intelligence to a rival power. The crown knows. The house denies it. The crown cannot yet afford to act. It needs their levies.';
@@ -554,7 +554,7 @@ const buildBetrayalNarrative = ({
 
   // The null rendering is legacy output, not an attractive fallback. Preserve
   // it until the upstream governing-faction contract can guarantee a name.
-  const isFormalAuthority = FORMAL_AUTHORITY_LABELS.has(governingFactionName);
+  const isFormalAuthority = ['crown', 'office', 'steward'].includes(String(seat?.way)) || FORMAL_AUTHORITY_LABELS.has(governingFactionName);
   const location = isFormalAuthority ? 'within the office of the ' : 'inside ';
   const authority = isFormalAuthority
     ? governingFactionName.toLowerCase()
@@ -586,7 +586,7 @@ const buildStressNarratives = ({ failedFoodSource = null, // BAR3-POWERS (C36418
   governingFactionName,
   defenseGroupLabel,
   hasRoyalAuthority,
-  hasNoblePower,
+  hasNoblePower, seat = null,
 }) => {
   const {
     hasMilitaryInstitution,
@@ -620,7 +620,7 @@ const buildStressNarratives = ({ failedFoodSource = null, // BAR3-POWERS (C36418
       hasRoyalAuthority,
       hasNoblePower,
       hasCivicInstitution,
-      governingFactionName,
+      governingFactionName, seat,
     }),
     infiltrated: baselineConflict,
     plague_onset:
@@ -646,7 +646,7 @@ const buildStressNarratives = ({ failedFoodSource = null, // BAR3-POWERS (C36418
       institutionNames, // COHERENCE-POWERS-7: the roster's names, for the independent polity's crown
     ),
     religious_conversion:
-      buildReligiousConversionNarrative(governingFactionName),
+      buildReligiousConversionNarrative(governingFactionName, seat?.schism),
     mass_migration: buildMigrationNarrative(
       institutionFlags,
       governingFactionName,
@@ -673,7 +673,7 @@ export const buildGovernanceLabels = ({
   instNames: institutionNames,
   priorities,
   tier,
-  governingFaction: configuredGoverningFaction,
+  governingFaction: configuredGoverningFaction, seat = null, // seat: the grid's law, the standing government's name and way, and the schism's stored pick
   hasNobleInstitution,
   stressTypes,
   stressEntries = [],
@@ -710,20 +710,20 @@ export const buildGovernanceLabels = ({
   const stability = annotateMonsterThreat(stressStability, monsterThreat);
 
   const institutionSignals = deriveInstitutionSignals(institutionNames, magicWorks);
-  const hasRoyalAuthority =
+  const hasRoyalAuthority = seat ? seat.way === 'crown' && !SMALL_SETTLEMENT_TIERS.has(tier) && tier !== 'town' :
     configuredGoverningFaction &&
     configuredGoverningFaction.includes('Royal Authority');
   const hasNoblePower =
-    hasNobleInstitution ||
+    (hasNobleInstitution && !seat) ||
     factions.some(faction =>
-      [
+      !(seat && faction.isGoverning) && [
         'Noble Families',
         'Noble Houses',
         'Landed Gentry',
         'Manor Household',
       ].includes(bornNameOf(faction.faction))
     );
-  const governingFactionName =
+  const governingFactionName = seat ? seat.name :
     factions.find(faction => faction.isGoverning)?.faction || null;
 
   const baselineConflict = deriveBaselineConflict({
@@ -736,7 +736,7 @@ export const buildGovernanceLabels = ({
     hasRoyalAuthority,
     hasNoblePower,
     theocraticSeat,
-    seatIsReligious: RELIGIOUS.test(String(governingFactionName || '')),
+    seatIsReligious: seat ? factions.find((f) => f.isGoverning)?.category === 'religious' : RELIGIOUS.test(String(governingFactionName || '')),
     // TAIL-CLOSE-SRC-2 (the defence walker's first member): the seat is the commanders' own by the governing power's KIND
     // (its record's `category`, factionCategories.js), not its name sniffed for "garrison"; measured equal over the 720
     seatIsMilitary: factions.find((faction) => faction.isGoverning)?.category === 'military',
@@ -760,8 +760,7 @@ export const buildGovernanceLabels = ({
     institutionSignals,
     governingFactionName,
     defenseGroupLabel,
-    hasRoyalAuthority,
-    hasNoblePower,
+    hasRoyalAuthority, hasNoblePower, seat,
   });
 
   // F10, CENSUS-1c: a soldiers line its declared sibling where no garrison or hired company stands

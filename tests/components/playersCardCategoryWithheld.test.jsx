@@ -62,7 +62,7 @@ describe('1. the players\' People tab prints no category for a person whose role
       const page = partyPageOf(born(seed, tier));
       const withheld = (page.npcs || []).filter((c) => !c.role && typeof c.category === 'string' && c.category);
       expect(withheld.length, 'anchored: the page holds a person with no role').toBeGreaterThan(0);
-      const { container } = render(<NPCsTab npcs={page.npcs} settlement={page} narrativeNote={null} pinnedIds={new Set()} publicDossier />); // the players' page
+      const { container } = render(<NPCsTab npcs={page.npcs} settlement={page} narrativeNote={null} publicDossier />); // the players' page
       const text = container.textContent || '';
       for (const card of withheld) expect(text.includes(String(card.name)), `anchored: ${card.name} is listed`).toBe(true);
       expect(text.match(ARCHETYPE_LINE)?.[0] ?? null).toBeNull();
@@ -82,10 +82,10 @@ describe('2. the reader', () => {
     expect(cardCategoryShownOf({ name: 'A', role: '', category: 'criminal' })).toBe('criminal');
     expect(cardCategoryShownOf({ name: 'A', category: 'criminal' })).toBe('criminal');
     const card = { id: 'npc.empty-role', name: 'Ada Vey', role: '', category: 'criminal' };
-    const owner = render(<NPCInlineCard npc={card} settlement={{ npcs: [card] }} pinnedIds={new Set()} />).container.textContent || '';
+    const owner = render(<NPCInlineCard npc={card} settlement={{ npcs: [card] }} />).container.textContent || '';
     expect(owner).toContain('Criminal archetype');
     cleanup();
-    const reader = render(<NPCInlineCard npc={card} settlement={{ npcs: [card] }} pinnedIds={new Set()} reader />).container.textContent || '';
+    const reader = render(<NPCInlineCard npc={card} settlement={{ npcs: [card] }} reader />).container.textContent || '';
     expect(reader, 'anchored: the card renders').toContain('Ada Vey');
     expect(reader).not.toContain('archetype'); // anchored: the same render prints the card's name (the line above)
   });
@@ -109,14 +109,14 @@ describe('AR-17 · a players\' card with no sex in hand', () => {
     institution: { kind: 'house', key: 'Royal Court', title: 'the monarch', veiled: false } };
   const place = { name: 'Kashipur', config: { culture: 'south_asian' }, npcs: [card], institutions: [{ name: 'Royal Court' }], powerStructure: { factions: [] } };
   it('a pool with no neutral form: no gendered honorific, the role word stands', () => {
-    const { container } = render(<NPCInlineCard npc={card} settlement={place} pinnedIds={new Set()} />);
+    const { container } = render(<NPCInlineCard npc={card} settlement={place} />);
     const text = container.textContent || '';
     expect(text, 'anchored: the card is rendered').toContain('Asha Rao');
     expect(text).not.toMatch(/Maharaja|Maharani/); // anchored: the same render prints the card's name (the line above)
     expect(container.querySelector('[data-testid="npc-role"]')?.textContent).toBe('the monarch');
   });
   it('the owner\'s card, with the sex in hand, keeps her form', () => {
-    const { container } = render(<NPCInlineCard npc={{ ...card, gender: 'female' }} settlement={place} pinnedIds={new Set()} />);
+    const { container } = render(<NPCInlineCard npc={{ ...card, gender: 'female' }} settlement={place} />);
     expect(container.querySelector('[data-testid="npc-role"]')?.textContent).toBe('Maharani');
   });
 });
@@ -141,20 +141,27 @@ describe('AR-4 · the players\' chip of a veiled power reads its printed name', 
     cleanup();
     return text;
   };
-  // THE SWITCH'S FORM (TABS SWITCH F 1, T-19 point 2 (c)): the rebuilt card reads the power's name, then its word, then its chip
+  // THE SWITCH'S FORM (TABS SWITCH F 1, T-19 point 2 (c)): the rebuilt card reads the power's name, then its mark, its strength, and last its
+  // kind where the name does not say it (POWER-KINDS.md): Government is never printed, so on a reader's page a veiled ruler is given no kind at all
   for (const [seed, dials] of CRIM) {
     it(`${seed} (${dials.settType}): the ruler's chip on the players' page and the owner's preview is its printed name's; the owner's page as before`, () => {
       const owner = bornAt(seed, dials);
       const page = partyPageOf(owner);
       const ruler = (page.powerStructure?.factions || []).find((f) => f.isGoverning);
-      expect(ruler && isVeiledPower(ruler), 'anchored: the ruler is a power the veil classes as veiled').toBe(true);
+      const own = (owner.powerStructure?.factions || []).find((f) => f.isGoverning);
+      expect(own && isVeiledPower(own), 'anchored: the ruler is a power the veil classes as veiled').toBe(true);
+      expect(isVeiledPower(ruler), 'ONE 4: on the players\' record the seat wears the reader\'s face').toBe(false);
       const chip = LABEL[printedNameArchetypeOf(ruler.faction)];
       expect(chip, 'anchored').toBe('Government');
-      const players = tabText(page, { publicDossier: true });
-      expect(players).toContain(`${ruler.faction} Ruler${chip}`);
-      expect(players).not.toContain(`${ruler.faction} RulerCriminal`); // anchored: the same text holds the ruler's row with its printed name's chip (the line above)
-      expect(tabText(owner, { playerView: true }), 'the owner\'s preview').toContain(`${ruler.faction} Ruler${chip}`);
-      expect(tabText(owner, {}), 'the owner\'s page').toContain(`${ruler.faction} RulerCriminal`);
+      const headOf = (text, name = own.faction) => new RegExp(`${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} Holds the seat(?:, (?:uncontested|contested|could lose it))?(?: · (?:Dominant|Strong|Significant|Minor|Suppressed))?(?: · (Criminal|Government))?`).exec(text);
+      const players = headOf(tabText(page, { publicDossier: true }), ruler.faction);
+      expect(headOf(tabText(page, { publicDossier: true })), 'ONE 4: the seat\'s own name is nowhere at the head').toBeNull(); // anchored: the head stands under the face's name, the line above
+      expect(players, 'the ruler\'s head').toBeTruthy();
+      expect(players[1], 'no kind').toBeUndefined(); // anchored: the head itself, the line above
+      const preview = headOf(tabText(owner, { playerView: true }));
+      expect(preview, 'the owner\'s preview').toBeTruthy();
+      expect(preview[1], 'the owner\'s preview: no kind').toBeUndefined(); // anchored: the head itself, the line above
+      expect(headOf(tabText(owner, {}))?.[1], 'the owner\'s page').toBe('Criminal');
     }, 60_000);
   }
   for (const [seed, dials] of CRIM.slice(0, 2)) {

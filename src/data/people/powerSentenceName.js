@@ -13,6 +13,7 @@
  */
 
 import { boughtHallOldName } from '../boughtHallNames.js';
+import { blocPlural } from '../blocNames.js'; // the governments, ONE 13: the number of a bloc's new name
 import { basePowerWordsOf } from '../basePowerNames.js'; // the simpler names' article and number (a data leaf, no import)
 
 /**
@@ -143,6 +144,8 @@ export function pluralPowerName(name) {
   // plural; "Religion", "the Military" singular)
   const base = basePowerWordsOf(raw);
   if (base) return base.plural;
+  const bloc = blocPlural(raw);
+  if (bloc !== null) return bloc;
   // C1B (point 117; RULING C1B-2 (3)): a bought hall's birth name takes its OLD name's number ("The Council of Syndics is",
   // as "The Corrupt City Council is"), through the one home; an article before it is read past. No other name moves.
   const hall = boughtHallOldName(raw.replace(/^the\s+/i, ''));

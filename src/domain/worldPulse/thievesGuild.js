@@ -13,11 +13,13 @@
  * Pure data transforms — no rng/Date.
  */
 import { stablePart } from './worldState.js';
+import { seatOfRecord } from '../seat/seatRead.js';
 import { dmKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (5): the owner-only guild verdict
 import { GUILD_TUNING } from '../corruption.js';
 import { detExp } from '../../kernel/detMath.js';
 import { clamp01 } from '../../kernel/math.js';
 import { boughtHallOldNameOfCriminalRow } from '../../data/boughtHallNames.js';
+import { bornNameOf } from '../../data/basePowerNames.js'; // "Organized Crime" is floored and capped as the power "Thieves' Guild" was
 
 const CRIMINAL_NAME_RE = /thieves|criminal|gang|smuggl|fence|black\s*market|underworld|assassin|syndicate|racket|shadow|hidden\s*hand/i;
 /** C1B (RULING-R24 R24r item 4; the owner's line: advance time does not change for a new place): the guild reads a bought
@@ -28,7 +30,7 @@ export const isGuildRow = (f) => { // exported for its K3-2 (5) test (POINT 124b
   const stored = dmKindOf(f)?.guild; // POINT 124b K3-2 (5): the DM's rename stored the old name's answer
   if (typeof stored === 'boolean') return stored;
   const oldName = boughtHallOldNameOfCriminalRow(f);
-  return CRIMINAL_NAME_RE.test(String(f.faction || f.name || '')) || (oldName !== null && CRIMINAL_NAME_RE.test(oldName));
+  return CRIMINAL_NAME_RE.test(String(bornNameOf(f.faction || f.name || ''))) || (oldName !== null && CRIMINAL_NAME_RE.test(oldName));
 };
 const CAPTURED = new Set(['corrupted', 'capture']);
 
@@ -104,9 +106,13 @@ export function applyGuildToSettlement(settlement, strength) {
   if (Array.isArray(facs) && s > 0) {
     const floor = GUILD_TUNING.powerFloorBase + s * GUILD_TUNING.powerFloorRange;
     let changed = false;
+    // in the seat the floor is asked of the power's own weight; its office stands beside it
+    const seat = seatOfRecord(settlement);
+    const own = seat ? Math.max(0, 1 - (Number(seat.officePart) || 0) - (Number(seat.crisis?.part) || 0)) : 1;
     const mapped = facs.map((f) => {
       if (!isGuildRow(f)) return f;
-      const power = Math.max(Number(f.power) || 0, floor);
+      const held = Number(f.power) || 0;
+      const power = f.isGoverning === true && seat ? held + Math.max(0, floor - held * own) : Math.max(held, floor);
       const legitimacy = Math.min(Number.isFinite(f.legitimacy) ? f.legitimacy : 50, GUILD_TUNING.legitimacyCap);
       if (power === f.power && legitimacy === f.legitimacy) return f;
       changed = true;

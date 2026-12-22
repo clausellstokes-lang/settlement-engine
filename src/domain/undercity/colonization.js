@@ -79,6 +79,7 @@ import { deriveHighWater } from '../highWater.js';
 import { resolveSettlementTerrain } from '../resolveTerrain.js';
 import { factionPowerShare01 } from '../factionPowerShare.js';
 import { stablePart } from '../worldPulse/stablePart.js';
+import { weighedRows } from '../seat/governmentRecord.js';
 import { isJointKind } from './jointVocabulary.js';
 import { deriveStrataExistence, institutionAnchorKey } from './strataExistence.js';
 
@@ -315,7 +316,7 @@ export function withPowerHighWater(record, observed) {
  * @param {{ powerStructure?: unknown }|null|undefined} settlement @returns {SyndicateRow[]}
  */
 export function syndicateStandingOf(settlement) {
-  const rows = recordOf(recordOf(settlement).powerStructure).factions;
+  const rows = weighedRows(/** @type {import('../seat/governmentRecord.js').SeatedSettlement | null | undefined} */ (settlement)); // a saved place is weighed as it was born
   /** @type {SyndicateRow[]} */
   const out = [];
   for (const raw of Array.isArray(rows) ? rows : []) {

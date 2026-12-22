@@ -134,7 +134,8 @@ export default function ConstructionPanel({ initialPrompt = '', initialScope }) 
           dossier = generateSettlementPipeline(config, null, { seed });
         }
         const deviations = cmp.compareResultToConstraints(dossier, constraints);
-        setGenerated({ deviations, dossier, config, kind: 'settlement' });
+        const { foldSeat } = await import('../../domain/openSettlement.js'); // GOVERNMENT ONE 3
+        setGenerated({ deviations, dossier: foldSeat(dossier), config, kind: 'settlement' });
       }
     } catch (error) {
       // ENGINE-CURE 16 (unit B): the service's two refusals of the account are answered as the

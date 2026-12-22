@@ -48,6 +48,7 @@ vi.mock('../../src/lib/saves.js', () => ({
 }));
 
 import { createAiSlice } from '../../src/store/aiSlice.js';
+import { generateNarrative } from '../../src/lib/ai.js';
 
 const settlementA = {
   id: 'save.a', name: 'Ashford', tier: 'town', population: 2200,
@@ -162,5 +163,42 @@ describe('aiSlice — active-save guard on AI generation success', () => {
     expect(st.aiLoading).toBe(false);
     // A progression left behind is still thrown away (see the note above).
     expect(st.creditBalance).toBe(100);
+  });
+});
+
+/**
+ * THE PINS LEFT (the owner's words of 22:31 UTC on 2026-12-21, "Please remove the pins."): a save may still hold the list
+ * it stored; neither narration request carries it, so a person pinned earlier is narrated like every other.
+ */
+describe('aiSlice: a narration request from a save that still holds old pins carries none', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    armGate();
+    gateResolve();
+  });
+  const pinnedStore = () => {
+    const store = makeStore();
+    store.setState((s) => { s.savedSettlements[0].aiData = { pinnedNpcs: ['npc-1'], dossierNotes: { aiGuidance: 'Keep it grim.' } }; });
+    return store;
+  };
+  /** The one request sent, its options; the save's own guidance is the anchor that the save's ai_data was read. */
+  const sent = (type) => {
+    expect(generateNarrative).toHaveBeenCalledTimes(1);
+    const [kind, , saveId, opts] = generateNarrative.mock.calls[0];
+    expect([kind, saveId, opts.aiGuidance]).toEqual([type, 'save.a', 'Keep it grim.']);
+    return opts;
+  };
+
+  test('the narrative request', async () => {
+    const store = pinnedStore();
+    await store.getState().requestNarrative('save.a');
+    expect(sent('narrative')).not.toHaveProperty('pinnedNpcIds');
+  });
+
+  test('the progression request', async () => {
+    const store = pinnedStore();
+    store.setState((s) => { s.aiSettlement = { thesis: 'prior' }; });
+    await store.getState().requestProgression('save.a', { changeType: 'minor', changeLabel: 'tweak' });
+    expect(sent('progression')).not.toHaveProperty('pinnedNpcIds');
   });
 });
