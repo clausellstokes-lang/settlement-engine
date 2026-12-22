@@ -1102,6 +1102,7 @@ export const en = Object.freeze({
     usageLoadFail: 'Your usage did not load. Reload the page.',
     aiModelSaveFail: 'Your AI model was not saved. Try again.',
     billingOpenFail: 'The billing page did not open. Try again, or write to Support.',
+    accountInactive: 'This account is not active. Write to Support.',
     saveFailed:   'Not saved. Your work is still on screen. Try again.',
     libraryFull:  'The Library is full. Delete a saved settlement, then save again.',
     loadFailed:   'That dossier could not be loaded. Reload the page.',

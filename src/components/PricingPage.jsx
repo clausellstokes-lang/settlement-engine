@@ -81,6 +81,9 @@ export default function PricingPage({ onNavigate }) {
   const [checkoutError, setCheckoutError] = useState(null);
   // The pack whose checkout did not open: its line stands beside its own button, far down the page (row 723).
   const [packError, setPackError] = useState(null);
+  // The server answered that the account is not active: no retry can cure it, so none is offered.
+  const [inactive, setInactive] = useState(false);
+  const sayInactive = () => { setInactive(true); setCheckoutError(t('errors.accountInactive')); setLastAttempt(null); setLoading(null); };
   const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   const initAuth = useStore(s => s.initAuth);
   // Remember the last attempted checkout action so the error banner can offer a
@@ -170,6 +173,7 @@ export default function PricingPage({ onNavigate }) {
   async function buy(product) {
     setCheckoutError(null);
     setPackError(null);
+    setInactive(false);
     // A plan and a pack belong to an account (lib/stripe.js startCheckout), so a visitor meets the sign-in, over this page.
     if (!signedIn) { setAuthModalOpen(true, SIGNIN_ADDRESS_MODE.register); return; }
     setLastAttempt({ kind: 'buy', product });
@@ -195,6 +199,12 @@ export default function PricingPage({ onNavigate }) {
       // P11 — keep the raw Stripe/network text out of the UI (console only);
       // surface a domain-language message the reader can act on (P10).
       console.error('Checkout failed:', e);
+      if (e?.message === 'account_inactive') {
+        // A pack's words stand beside its own button (row 723).
+        if (product === TIERS.cartographer.stripeProduct) sayInactive();
+        else { setInactive(true); setPackError(product); setLastAttempt(null); setLoading(null); }
+        return;
+      }
       if (product === TIERS.cartographer.stripeProduct) setCheckoutError(tp('band1.checkoutFailed'));
       else setPackError(product);
       setLoading(null);
@@ -204,12 +214,14 @@ export default function PricingPage({ onNavigate }) {
   async function manageBilling() {
     setCheckoutError(null);
     setPackError(null);
+    setInactive(false);
     setLastAttempt({ kind: 'portal' });
     setLoading('portal');
     try {
       await startCustomerPortal();
     } catch (e) {
       console.error('Billing portal failed:', e);
+      if (e?.message === 'account_inactive') { sayInactive(); return; }
       setCheckoutError(tp('band1.portalFailed'));
       setLoading(null);
     }
@@ -385,7 +397,7 @@ export default function PricingPage({ onNavigate }) {
               </thead>
               <tbody>
                 {packs.map(pack => (
-                  <PackRow key={pack.key} pack={pack} onBuy={() => buy(pack.key)} loading={loading === pack.key} disabled={Boolean(authLoading)} failed={packError === pack.key} />
+                  <PackRow key={pack.key} pack={pack} onBuy={() => buy(pack.key)} loading={loading === pack.key} disabled={Boolean(authLoading)} failed={packError === pack.key} failedWords={inactive ? t('errors.accountInactive') : undefined} />
                 ))}
               </tbody>
             </table>

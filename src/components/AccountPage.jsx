@@ -295,7 +295,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       await startCustomerPortal();
     } catch (e) {
       console.error('The billing page did not open:', e);
-      setBillingError(t('errors.billingOpenFail'));
+      setBillingError(t(e?.message === 'account_inactive' ? 'errors.accountInactive' : 'errors.billingOpenFail'));
       setPortalBusy(false);
     }
   };
