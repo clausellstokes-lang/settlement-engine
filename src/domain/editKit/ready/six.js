@@ -53,6 +53,9 @@ export function saidOver(key, times, ask) {
 /** Texts that fill the one field that was asked for. @param {Array<string|number>} field @param {ReadonlyArray<string>} texts @returns {Ready[]} */
 export const asWords = (field, texts) => texts.map((words) => ({ lay: [{ field, words }], words }));
 
+/** A text in the settlement's own words: its size's and its culture's. @param {any} settlement @param {string} text */
+export const spoken = (settlement, text) => String(churchLineShown(speakTierNoun(text, tierNounFor(settlement.tier)), settlement)).trim();
+
 /** A text as it is compared: its letters alone. @param {unknown} v */
 export const bare = (v) => String(v ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
@@ -78,8 +81,7 @@ export function printedIn(settlement) {
  * @returns {{ texts: ReadyText[], more: boolean }}
  */
 export function sixOf({ settlement, address }, rows, turn) {
-  const noun = tierNounFor(settlement.tier);
-  const speak = (/** @type {string} */ t) => String(churchLineShown(speakTierNoun(t, noun), settlement)).trim();
+  const speak = (/** @type {string} */ t) => spoken(settlement, t);
   const printed = printedIn(settlement);
   const key = `${seedOf(settlement)}::ready::${address}`;
   /** @type {Set<string>} */

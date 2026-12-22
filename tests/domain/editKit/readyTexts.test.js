@@ -116,6 +116,18 @@ describe('each kind, on twelve settlements of every size', () => {
   }, 60000);
 });
 
+test('an old hook told by another voice is no other hook', async () => {
+  const tale = (line) => line.replace(/^.*?: (?=[a-z])/, '').toLowerCase();
+  let asked = 0;
+  for (const s of towns) for (const e of s.history.historicalEvents.filter((x) => x.plotHooks.length)) {
+    const { texts } = await readyTexts({ settlement: s, address: cardPartAddress('event', e), field: ['plotHooks', 0] });
+    const tales = [...e.plotHooks, ...texts.map((r) => r.words)].map(tale);
+    expect(new Set(tales).size).toBe(tales.length);
+    asked += texts.length;
+  }
+  expect(asked).toBeGreaterThan(0);
+}, 60000);
+
 test('an address with no ready texts, or one the settlement does not hold, answers an empty list', async () => {
   const none = { texts: [], more: false };
   const s = towns[8];

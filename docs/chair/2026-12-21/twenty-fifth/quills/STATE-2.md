@@ -117,6 +117,7 @@ The pick keeps after the line the sentences on the power's place among the power
 ## SEEN
 
 - `safetyProfile.js :: COURT_AND_PRISON`, `COURT_NO_PRISON`: "Offenders the garrison and city watch catches", a plural with a singular verb.
+- `historyGenerator.js`, `historyTemplate.js`: "legal maneuvering", an American spelling a forged past event prints; the ready texts of an event can hold it too.
 
 ## NOT BUILT
 
