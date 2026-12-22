@@ -1881,45 +1881,6 @@ export async function handleGenerateNarrative(
             }
           });
 
-          // Phase 3: daily-life beats, folded into the SAME narrative run.
-          // A narrative run now also produces dawn→night daily life under the
-          // single narrative spend (no second spend_credits). The beats stream
-          // as their own `dailyLife.<beat>` per-field messages so the client
-          // routes them into aiDailyLife state, and the final `done` carries a
-          // `dailyLife` object as the authoritative payload.
-          //
-          // Partial-failure policy mirrors the refinement passes above: a beat
-          // that fails is recorded in failedFields (and surfaced as a per-field
-          // error so the UI can note the fallback) but does NOT fail the run and
-          // does NOT trigger a refund. The user already got the thesis + prose,
-          // and re-running narrative would double-charge — so a stranded beat is
-          // a partial result, not a refundable failure.
-          send({ status: 'phase', phase: 'dailyLife', total: Object.keys(DAILY_LIFE_FIELDS).length });
-          const dailyLife: Record<string, string> = {};
-          await runWithConcurrency(Object.entries(DAILY_LIFE_FIELDS), 3, async ([beat, cfg]) => {
-            try {
-              const prompt = buildDailyLifePrompt(
-                cfg.instruction,
-                summary,
-                confirmedAiGuidance,
-                confirmedRelationshipMemoryContext,
-                confirmedChronicleContext,
-              );
-              const value = await callModel(prompt, cfg.max_tokens, 'dailyLife', selectedModelPreference, type, usageTelemetry, pricingConfig, clientAbortSignal);
-              // A blank beat is a partial failure (non-refundable here — the thesis +
-              // prose already landed), but it must be RECORDED in failedFields, not
-              // written as blank success. Throw into the per-beat catch below.
-              if (!value.trim()) throw new Error('Empty daily-life beat');
-              dailyLife[beat] = value;
-              succeededFields.push(`dailyLife.${beat}`);
-              send({ field: `dailyLife.${beat}`, value });
-            } catch (e) {
-              failedFields.push(`dailyLife.${beat}`);
-              console.error(`[generate-narrative] daily-life beat '${beat}' failed:`, (e as Error).message);
-              send({ field: `dailyLife.${beat}`, error: 'This section could not be generated.' });
-            }
-          });
-
           // Deterministic entity-link layer: wrap known entity names in the
           // refined free-form prose (thesis, tab notes, NPC bios) with id-bearing
           // tokens. Pure post-processing over the merged clone — structured
@@ -1933,10 +1894,6 @@ export async function handleGenerateNarrative(
           send({
             done: true,
             result: aiClone,
-            // Daily life rides home in the narrative `done` so the client can
-            // persist both halves of the single run. Object may be partial if a
-            // beat failed (see policy above); empty only if every beat failed.
-            dailyLife,
             creditsRemaining: postSpendBalance,
             // Additive (migration 118): true when THIS run was the account's free
             // narrative (nothing spent). The client may surface "your free narrative"
