@@ -33,7 +33,7 @@ const born = (settType, seed, crisis = true, census = false) => generateSettleme
 
 /** The titles of the noble line and the lord's own houses' faces (item 1), literals. */
 const NOBLE_FACES = Object.freeze(['the lord', 'the steward', "the lord's appointee", 'the governor', 'the reeve', 'the monarch']);
-const NOBLE_BODIES = Object.freeze(['Noble Families', 'Noble Houses', 'Landed Gentry', 'Manor Household']);
+const NOBLE_BODIES = Object.freeze(['Noble Families', 'Noble Houses', 'Landed Gentry', 'Manor Household', 'Nobility', 'Gentry', 'Manor']);
 
 /** RE-KEYED BY IDENTITY 2026-11-15 (TAIL-CLOSE-PEOPLE-1): TAIL-TITLES K-C's DECLARED MOVE 1036bf94 prints a face in its holder's
  *  form ("the lord" -> "the lady" for a woman; M-1b: the role is that title). The guard reads the card's FACE through the move's
@@ -74,14 +74,22 @@ describe('COHERENCE-POWERS-6 item 2: the keeper of a vacant seat heads no conten
   // rvf-succession_void-town-4 (its keeper heads it, which the rule allows: the arm above passes there); town-63 is the
   // lowest of its family (of 200, lit) whose keeper is a member of Landed Gentry while Landed Gentry contests the seat (the
   // premise's own predicate), and its keeper's title is the lit birth's value (was "the lord's appointee", at town-4)
-  it('the contender keeps its people: the keeper of rvf-succession_void-town-63 stays a member of Landed Gentry and heads it no longer; a lord leads it', () => {
-    const s = born('town', 'rvf-succession_void-town-63');
+  // RE-AIMED 2026-12-22 (the grid of governments): no keeper of the family is a member of a contending noble power any more, so the
+  // rule is read on r2s-succession_void-city-2, whose keeper is a member of the contending Merchants, and the noble power's lord on
+  // rvf-succession_void-town-8, the lowest of its family whose Gentry contests the seat (was rvf-succession_void-town-63, both in one)
+  it('the contender keeps its people: the keeper of r2s-succession_void-city-2 stays a member of the Merchants and heads them no longer; a lord leads the Gentry that contests', () => {
+    const s = born('city', 'r2s-succession_void-city-2', true, true);
+    const contenders = (/** @type {any} */ town) => derivePowerStrata(town).powers.filter((x) => x.role === 'contender').map((x) => x.name);
     const keeper = seatKeeperOf(s);
     expect(keeper?.title).toBe('the mine captain');
-    const held = (keeper?.memberships || []).find((m) => m.power === 'Landed Gentry');
+    expect(contenders(s)).toContain('Merchants');
+    const held = (keeper?.memberships || []).find((m) => m.power === 'Merchants');
     expect(held, 'the keeper stays a member of the body his house backs').toBeTruthy();
     expect(held?.rank, 'the keeper heads no contender').not.toBe(1);
-    expect(faceOf(firstOf(s, 'Landed Gentry'))).toBe('the lord');
+    expect(firstOf(s, 'Merchants'), 'somebody else heads it').toBeTruthy();
+    const gentry = born('town', 'rvf-succession_void-town-8');
+    expect(contenders(gentry)).toContain('Gentry');
+    expect(faceOf(firstOf(gentry, 'Gentry'))).toBe('the lord');
   });
 
   it('on fresh succession births at every size', () => {
