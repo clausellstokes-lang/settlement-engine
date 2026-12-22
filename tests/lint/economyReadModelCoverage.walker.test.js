@@ -158,7 +158,6 @@ const PRINT_DEFERRED = [
   'src/pdf/lib/viewModelBodySlices.js',
   'src/pdf/sections/Cover.jsx',
   'src/pdf/sections/EconomicsTrade.jsx',
-  'src/pdf/sections/IdentityDailyLife.jsx',
   'src/pdf/sections/Institutions.jsx',
   'src/pdf/sections/Overview.jsx',
   'src/pdf/sections/Services.jsx',
