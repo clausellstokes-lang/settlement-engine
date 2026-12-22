@@ -28,7 +28,7 @@ export const WORLD_SECTIONS = Object.freeze([
   ['worldClock', 'World clock', 'The in-world date, season, and how many ticks the realm has lived.'],
   ['pantheon', 'Pantheon', 'The deities, their tiers, and how many settlements hold each faith.'],
   ['warNetwork', 'War and network', 'Live sieges, trade wars, realm contest records, and the public channels between settlements.'],
-  ['dashboard', 'Dashboard', 'The simulation rules in play and the realm-arc summary of its epics.'],
+  ['dashboard', 'State of the realm', 'The simulation rules in play and the realm-arc summary of its epics.'],
 ]);
 
 /**

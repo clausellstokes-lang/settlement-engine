@@ -39,8 +39,8 @@ vi.mock('../../../src/lib/mapThumb.js', () => ({
 }));
 
 const PARTY = 'Players who open this link do not see what the settlement hides by default, such as criminal institutions.';
-const CAMPAIGN = 'Visitors who open a settlement on the shared map do not see the houses it hides by default, such as criminal houses.';
-const UNPUBLISHED = 'Anyone who opens the shared map can open the public page of every settlement on it, including ones you have not published.';
+const CAMPAIGN = 'They do not see what a settlement hides by default, such as criminal institutions.';
+const UNPUBLISHED = 'Anyone who opens the shared map can open every settlement on it, including ones you have not shared.';
 const has = (sentence) => document.body.textContent.replace(/\s+/g, ' ').includes(sentence);
 
 const town = { name: 'Rivermouth', tier: 'town', npcs: [] };

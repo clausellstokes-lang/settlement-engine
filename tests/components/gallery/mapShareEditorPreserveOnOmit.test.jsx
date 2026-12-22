@@ -106,7 +106,7 @@ describe('MapShareEditor import opt-in PRESERVE-ON-OMIT', () => {
     await waitFor(() => expect(screen.getByText('Public')).toBeTruthy());
 
     fireEvent.click(screen.getByRole('button', { name: /Gallery details/i }));
-    const checkbox = await screen.findByLabelText(/Allow others to import this map/i);
+    const checkbox = await screen.findByLabelText('Let others import a copy');
     fireEvent.click(checkbox); // concrete owner choice → a real boolean is written
     fireEvent.click(screen.getByRole('button', { name: /Save gallery details/i }));
     await waitFor(() => expect(updateMapGalleryMetadata).toHaveBeenCalled());
