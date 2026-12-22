@@ -46,6 +46,7 @@ import Button from './components/primitives/Button.jsx';
 import PageFailed from './components/PageFailed.jsx';
 import { purchasesOpen } from './lib/launchGate.js';
 import { DOOR, doorClosed } from './lib/underDevelopment.js';
+import { isSupportRole } from './lib/staffEntitlements.js';
 import { onCheckAgain, paidReturn, startPaidReturn } from './lib/paidReturn.js';
 import { IconBlotContext } from './components/primitives/IconButton.jsx';
 // The route→component registry + shared Loading live in AppViews (extracted so
@@ -174,6 +175,8 @@ export default function App() {
   const authUserId = useStore(s => s.auth.user?.id || null);
   const authLoading = useStore(s => s.auth.loading);
   const isElevated = useStore(s => s.isElevated());
+  // The admin panel's refusal stands on the page not found's ground, whose sheet it wears (components/StaffOnlyPage.jsx; row 1022).
+  const staffOnly = useStore(s => !s.auth.loading && !s.isElevated() && !isSupportRole(s.auth.role)) && view === 'admin';
   // Drive the per-view painted background (and the generation-flow override).
   const wizardMode = useStore(s => s.wizardMode);
   // F40: resolveViewBackground only reads `settlement` for TRUTHINESS (it treats
@@ -615,7 +618,7 @@ export default function App() {
 
   // Per-view painted background. On the Create page a generation flow blows up the
   // chosen settlement scene; see src/config/pageBackgrounds.js + index.css.
-  const pageBg = resolveViewBackground({ view: routeFailed ? NOT_FOUND_VIEW : SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement, params, search: typeof window !== 'undefined' ? window.location.search : '' });
+  const pageBg = resolveViewBackground({ view: routeFailed || staffOnly ? NOT_FOUND_VIEW : SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement, params, search: typeof window !== 'undefined' ? window.location.search : '' });
   // EVERY PAGE'S SHEET ITS OWN EDGE (PAPER 1, unit P2; src/styles/siteWash.css): a page on the wash takes its number from its
   // address, which shifts each of the four strips of edge along its side, so no two pages show the same edge and the same page
   // the same edge every time.

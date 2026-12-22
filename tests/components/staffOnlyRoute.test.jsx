@@ -60,13 +60,10 @@ describe('the staff-only refusal', () => {
     // Anchored on the alert: if the page had failed to render at all, "no
     // buttons" would pass vacuously.
     expect(screen.getByRole('alert'), 'liveness: the refusal rendered').toBeTruthy();
-    expect(screen.queryAllByRole('button')).toEqual([]);
-    // P27 (the sixteenth chair's ruling, 2026-12-06): this line pinned "no link at all",
-    // which left the visitor no way onward. One link to Create now ends the notice
-    // (tests/ui/staffRefusalOnwardContract.test.jsx); it sells nothing, which the
-    // words loop below still holds.
-    // RE-AIMED (CURES AFTER 7): STRICT L 1 unit (F): the Forge page's address is /forge (/create its alias)
-    expect(screen.queryAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/forge']);
+    // RE-AIMED (the second pass, rows 1017 and 1022): its one way onward is the page not found's own press, home
+    // (tests/ui/staffRefusalOnwardContract.test.jsx); it sells nothing, which the words loop below still holds.
+    expect(screen.queryAllByRole('button').map((b) => b.textContent)).toEqual(['Go to the home page']);
+    expect(screen.queryAllByRole('link')).toEqual([]);
     const words = screen.getByRole('alert').textContent.toLowerCase();
     for (const sell of ['upgrade', 'pricing', 'subscribe', 'cartographer', '$']) {
       // anchored: `words` is the rendered alert's own text (getByRole('alert') above throws when absent).

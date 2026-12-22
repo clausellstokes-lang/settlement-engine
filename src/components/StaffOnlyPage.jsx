@@ -9,16 +9,14 @@
  * already on. A staff-only route was the fifth, and it had never been counted.
  *
  * So the guard no longer moves anyone (App.jsx), and the route renders this: the
- * ONE refusal idiom (primitives/RefusalNotice.jsx), reading the ONE registered
- * reason (REFUSAL_REASONS.STAFF_ONLY), whose sentence lives in the ONE
+ * page not found's own sheet (NotFoundPage.jsx; the second pass, row 1022), reading the
+ * ONE registered reason (REFUSAL_REASONS.STAFF_ONLY), whose sentence lives in the ONE
  * `refusals.*` block in copy/en.js. Nothing is spelled here that the register
  * does not already own.
  *
  * ⚠ IT SELLS NOTHING. A staff role cannot be bought, so nothing here offers a
- * price or an upgrade. It ends in ONE link onward, to the Create page, in that
- * page's own call (`valueLadder.rungs.tries.cta`): before, the notice said whose page it was and stopped, and a
- * visitor's only ways out were the header and Back (P27, the sixteenth chair's
- * ruling, 2026-12-06; tests/ui/staffRefusalOnwardContract.test.jsx).
+ * price or an upgrade. It ends in ONE press onward, to the home page, as the page not
+ * found does (row 1017; tests/ui/staffRefusalOnwardContract.test.jsx).
  *
  * ⚠ IT IS DELIBERATELY BLIND TO WHETHER THE VISITOR IS SIGNED IN. An anonymous
  * visitor and a signed-in member get the identical sentence, so the page can
@@ -32,31 +30,11 @@
  *
  * @enforced-by tests/components/staffOnlyRoute.test.jsx
  */
-import Page from './primitives/Page.jsx';
-import RefusalNotice from './primitives/RefusalNotice.jsx';
-import { REFUSAL_REASONS, refusalOf } from '../lib/refusalReasons.js';
-import { navigate } from '../hooks/useRoute.js';
-import { viewToPath } from '../lib/routes.js';
-import { t } from '../copy/index.js';
-import { PROSE_MAX } from './theme.js';
+import NotFoundPage from './NotFoundPage.jsx';
+import { refusalCopy } from './primitives/RefusalNotice.jsx';
+import { REFUSAL_REASONS } from '../lib/refusalReasons.js';
 
 export default function StaffOnlyPage() {
-  return (
-    <Page max={PROSE_MAX}>
-      <RefusalNotice
-        refusal={refusalOf(REFUSAL_REASONS.STAFF_ONLY)}
-        actions={(
-          <a
-            href={viewToPath('generate')}
-            onClick={(e) => { e.preventDefault(); navigate('generate'); }}
-            style={{ color: 'inherit', textDecoration: 'underline' }}
-          >
-            {/* The Create page's own call, printed by the value ladder; a refusal's
-                words stay RefusalNotice's to render (refusalNoticeCoverage). */}
-            {t('valueLadder.rungs.tries.cta')}
-          </a>
-        )}
-      />
-    </Page>
-  );
+  const said = refusalCopy(REFUSAL_REASONS.STAFF_ONLY);
+  return <NotFoundPage role="alert" title={said?.rubric} body={said?.body} />;
 }
