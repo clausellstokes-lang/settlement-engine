@@ -602,8 +602,10 @@ describe('CW-1: the registers the braid answers to', () => {
       'src/domain/display/heraldIndex.js',
       'src/domain/display/humanizeEngineTokens.js',
       'src/domain/display/numberWords.js',
+      'src/domain/display/plainLetters.js', // R92: a pure leaf, the one table of plain letters, by the herald's search
       'src/domain/display/receiptClauseFloor.js',
       'src/domain/worldPulse/bandFamilies.js',
+      'src/lib/searchLetters.js', // R92: the finder's one reading of a typed word, a pure leaf over that table
     ]);
     const engine = [...closure].filter((rel) => rel.startsWith('src/domain/worldPulse/'));
     expect(engine).toEqual(['src/domain/worldPulse/bandFamilies.js']);
