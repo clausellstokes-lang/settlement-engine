@@ -15,7 +15,7 @@
 
 import { supabase, isConfigured } from './supabase.js';
 import { openOwnWords } from '../domain/editKit/ownWords.js'; import { toPublicSafe, veilPublicPayload, maskChronicleHiddenNames, closedEventNewsIds, withoutClosedEventNews } from '../domain/display/publicSafe.js';
-import { projectShareVeil, veilChronicle, clampVeilDeltas, clampShareMode, readShareMode, readShareVeil, writeShareVeil, VEIL_OVERRIDE_KEY, VEIL_VERSION } from '../domain/display/galleryVeil.js';
+import { projectShareVeil, veilChronicle, withVeilMarksOf, clampVeilDeltas, clampShareMode, readShareMode, readShareVeil, writeShareVeil, VEIL_OVERRIDE_KEY, VEIL_VERSION } from '../domain/display/galleryVeil.js';
 import { sanitizeGalleryHtml } from './sanitizeGalleryHtml.js';
 import { getDeviceToken } from './deviceToken.js';
 import { withSummaries } from './gallerySummaries.js';
@@ -902,12 +902,13 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
   const pressed = row.pressed === true;
   // row 1223: the served record opened last: the record in plain words, and the maker's words beside it by part and field, which
   // leave through the same seam below as every other word
-  const { settlement: opened, ownWords } = openOwnWords(projectShareVeil(toPublicSafe(source, {
+  const projected = projectShareVeil(toPublicSafe(source, {
     full: dmFull,
     memberOverrides: partyLink ? null : overrides,
     pressed,
-  }), veilOverrides, { pressed, full: dmFull }));
-  const settlement = foldNow(opened, { audience: 'reader' });
+  }), veilOverrides, { pressed, full: dmFull });
+  const { settlement: opened, ownWords } = openOwnWords(projected);
+  const settlement = withVeilMarksOf(projected, foldNow(opened, { audience: 'reader' })); // a copy made after the veil keeps its marks
   return veilPublicPayload({
     id:           row.id,
     slug:         row.public_slug,
