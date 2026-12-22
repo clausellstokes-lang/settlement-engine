@@ -291,6 +291,233 @@
         "LAW_ONE_TROUBLE_BARS"
       ],
       "note": "LAW ONE'S TWO BARS, today's values MOVED, not changed: the crime coin's 0.5 and the guild swap's 0.7 that historyGenerator.js :: buildHistoricalEvent compared _rng() against, moved byte for byte into the trouble-law leaf by KINDS-1 K1 (6a5132049; historyGenerator.js bare decimals 13 -> 11, this file 0). Indexed here as a table so the move is a relocation the register can see rather than a new bare-decimal population (KINDS-1 K3), DECLARED_GROWTH_CEILING held at 14."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/display/publicProse.js",
+      "exports": [
+        "PUBLIC_PROSE_LAW"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. PUBLIC_PROSE_LAW, the version a public record is written under. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/display/wholeShares.js",
+      "exports": [
+        "WHOLE"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. WHOLE, the hundred that every printed family of shares sums to. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/dossier/hookNames.js",
+      "exports": [
+        "SHARE",
+        "SHARE_OF"
+      ],
+      "note": "SHARE, of every SHARE_OF holders that take a name, this many do (two in three); SHARE_OF, the group SHARE is counted in. Unsuffixed, so the _TUNING glob cannot see them. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/editKit/ready/arrival.js",
+      "exports": [
+        "TRIES"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. TRIES, how often an arrival text is asked for the ready list before it stops. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/editKit/ready/event.js",
+      "exports": [
+        "TRIES"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. TRIES, how often each kind of event is asked for the ready list before it stops. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/editKit/ready/six.js",
+      "exports": [
+        "SIX",
+        "FIELD_LETTERS"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. SIX, how many ready texts one page of the quill shows; FIELD_LETTERS, the letters one field may hold. Unsuffixed, so the _TUNING glob cannot see them. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/factions/rulerPlace.js",
+      "exports": [
+        "RULER_PLACE_NEAR_TIE"
+      ],
+      "note": "RULER_PLACE_NEAR_TIE, a power counts above the ruler only where its share exceeds the ruler by more than this. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/rulingPower.js",
+      "exports": [
+        "ASCENDANT_GAIN"
+      ],
+      "note": "ASCENDANT_GAIN, what the power that takes a saved settlement's seat gains of its own weight. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/rumors/rumourEdits.js",
+      "exports": [
+        "RUMOUR_WORDS_MAX",
+        "RUMOUR_TRUTH_MAX",
+        "ADDED_MAX"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. RUMOUR_WORDS_MAX, the letters a maker's telling may hold; RUMOUR_TRUTH_MAX, the letters a maker's truth may hold; ADDED_MAX, the most rumours a maker may add. Unsuffixed, so the _TUNING glob cannot see them. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/seat/rulerOfOnePower.js",
+      "exports": [
+        "RANKS"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. RANKS, the ranks read on a card of a power. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/seat/seatContest.js",
+      "exports": [
+        "FOLK_WEIGHT",
+        "OFFICE_WEIGHT",
+        "OCCUPIER_ABOVE_FOLK",
+        "STRONG_MAGIC"
+      ],
+      "note": "FOLK_WEIGHT, the Elders' and the Officials' own weight, by size; OFFICE_WEIGHT, what the office weighs in the contest, where a government house stands and where none does; OCCUPIER_ABOVE_FOLK, what an occupier weighs above the Elders or the Officials; STRONG_MAGIC, above `from` points of magic each point adds perPoint, by size, to the mages' own weight (R-16). Unsuffixed, so the _TUNING glob cannot see them. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/seat/wayOfRuling.js",
+      "exports": [
+        "ROLL_BOUNDS"
+      ],
+      "note": "ROLL_BOUNDS, the bounds of the roll for a way of ruling: the product of its leanings, and the least an open way keeps. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/seat/whyThisGovernment.js",
+      "exports": [
+        "LEAST_WORTH",
+        "MOST_REASONS"
+      ],
+      "note": "LEAST_WORTH, a reason is named only where it added at least this much to the odds of the way that was drawn; MOST_REASONS, at most this many reasons are named. Unsuffixed, so the _TUNING glob cannot see them. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/townEdit/addPerson.js",
+      "exports": [
+        "NAME_TRIES"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. NAME_TRIES, how often a drawn name that another carries is drawn again. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/townEdit/backsFeed.js",
+      "exports": [
+        "BACKS_COUPLING"
+      ],
+      "note": "BACKS_COUPLING, how a house's part of the town's support moves the shares (point for point). Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/townEdit/crisisFit.js",
+      "exports": [
+        "MOST_DRAWN_CRISES"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. MOST_DRAWN_CRISES, the most crises the simulator's own roll gives a town, mirrored from the forge. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/townEdit/goodFit.js",
+      "exports": [
+        "MOST_EXPORTS"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. MOST_EXPORTS, the most goods the export writer sends out, mirrored from the forge. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/townEdit/houseGoods.js",
+      "exports": [
+        "LABEL_MAX"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. LABEL_MAX, the longest label taken. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/townEdit/townWeight.js",
+      "exports": [
+        "WEIGHT_SETTINGS"
+      ],
+      "note": "WEIGHT_SETTINGS, how much a house backs its power, by how far it is too big, and what a road, a siege, a plague or an occupation leaves of it. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/townEdit/typedWords.js",
+      "exports": [
+        "SURNAME_SHARE"
+      ],
+      "note": "SURNAME_SHARE, the share of a culture's family names a town of each size draws from, mirrored from the forge. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/townEdit/typedWords.js",
+      "exports": [
+        "TYPED_NAME_MAX",
+        "NAME_TRIES"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. TYPED_NAME_MAX, the letters a typed name may hold; NAME_TRIES, the tries one press of the name's die makes. Unsuffixed, so the _TUNING glob cannot see them. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/townEdit/wordsAnew.js",
+      "exports": [
+        "SECRET_TRIES"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. SECRET_TRIES, how often a secret's writer is asked before the secret is emptied. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/voices/personGrounds.js",
+      "exports": [
+        "CHILD_YEARS"
+      ],
+      "note": "CHILD_YEARS, \"I remember\" reads the years of a child taken off. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/voices/roots.js",
+      "exports": [
+        "OLD_FAMILY_MIN_YEARS",
+        "GROWN_AT",
+        "CHILD_AT_MOST"
+      ],
+      "note": "OLD_FAMILY_MIN_YEARS, no old family in a place younger than this; GROWN_AT, the years a person had when they came, to have come grown; CHILD_AT_MOST, \"as a child\" only of one who came at this age or under. Unsuffixed, so the _TUNING glob cannot see them. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/generators/economy/incomeShares.js",
+      "exports": [
+        "INCOME_SHARE_SETTINGS"
+      ],
+      "note": "INCOME_SHARE_SETTINGS, the settings of the income's shares: the houses' working, the chain's steps, the trade and the lean. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/generators/people/ties.js",
+      "exports": [
+        "CAP_REPICK_TRIES"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. CAP_REPICK_TRIES, how many keyed tries a re-pick of a tie past the cap takes. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/generators/power/seatedRoster.js",
+      "exports": [
+        "OFFICE_SCALE"
+      ],
+      "note": "STRUCTURAL, indexed not a dial. OFFICE_SCALE, what the office is weighed at while the crisis is reckoned, so that its factor reads to the thousandth. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:31 UTC; no value changed."
     }
   ],
   "moduleSide": [
@@ -332,10 +559,36 @@
         "tabBudget.weighty": "count",
         "tabBudget.lesser": "count",
         "tabCap": "count",
-        "personCap": "count"
+        "personCap": "count",
+        "place.odds": "probability",
+        "place.likes.warm": "probability",
+        "place.likes.steady": "probability",
+        "place.likes.drive": "probability",
+        "place.likes.firm": "probability",
+        "place.likes.hot": "probability",
+        "place.likes.wary": "probability",
+        "place.likes.none": "probability",
+        "place.temperLean.drive.0": "mixed",
+        "place.temperLean.drive.1": "mixed",
+        "place.temperLean.wary.0": "mixed",
+        "place.temperLean.warm.0": "mixed",
+        "place.temperLean.hot.0": "mixed",
+        "place.temperLean.steady.0": "mixed",
+        "place.temperLean.steady.1": "mixed",
+        "place.temperWeight": "multiplier",
+        "place.wantLean.standing.0": "mixed",
+        "place.wantLean.trade.0": "mixed",
+        "place.wantLean.trade.1": "mixed",
+        "place.wantLean.people.0": "mixed",
+        "place.wantLean.self.0": "mixed",
+        "place.wantWeight": "multiplier",
+        "place.mixCame": "share",
+        "hearth.odds": "probability",
+        "hearth.first": "probability",
+        "lean.ownFirst": "probability"
       },
       "band": null,
-      "note": "S-G1 VOICES-ENGINE (the eleventh chair's rulings E28 point 2 and G1-1, 2026-11-28): the townspeople's quotes, view time only (no birth reads it). odds: the chance a card of each weight speaks (weighty 0.75, lesser 0.25); sizeFactor: small places quieter (thorp 0.5, hamlet 0.5, village 0.75; larger 1); tabBudget: a tab expects at most this many quotes of each weight (weighty 2, lesser 1); tabCap: at most 3 quotes a tab; personCap: one quote a person a page. VOICES-CARDS' proposals as ruled; registered DRAFT, signed by none, the owner's to sign."
+      "note": "S-G1 VOICES-ENGINE (the eleventh chair's rulings E28 point 2 and G1-1, 2026-11-28): the townspeople's quotes, view time only (no birth reads it). odds: the chance a card of each weight speaks (weighty 0.75, lesser 0.25); sizeFactor: small places quieter (thorp 0.5, hamlet 0.5, village 0.75; larger 1); tabBudget: a tab expects at most this many quotes of each weight (weighty 2, lesser 1); tabCap: at most 3 quotes a tab; personCap: one quote a person a page. VOICES-CARDS' proposals as ruled; registered DRAFT, signed by none, the owner's to sign. DIAL 1 (2026-12-22, the chair's word of 13:31 UTC): the units of three groups the voices' own seats added on 2026-12-14 and after: place (what a person likes and cannot stand of the place), hearth (a bond or kin spoken of), lean (the grounds that name what is the town's own first). No value changed."
     },
     "src/domain/voices/bonds.js#BONDS_TUNING": {
       "role": null,
@@ -3328,6 +3581,476 @@
       },
       "band": null,
       "note": "Law one's two bars, today's values, moved from historyGenerator.js :: buildHistoricalEvent by KINDS-1 K1 (6a5132049), not changed: crimeWave 0.5 (a place with a criminal house draws a crime wave first where _rng() > 0.5) and guildSwap 0.7 (a fill pick is swapped for a guild conflict where _rng() > 0.7). The law-1 (dark default) values, byte for byte; registered DRAFT by KINDS-1 K3, signed by none."
+    },
+    "src/domain/display/publicProse.js#PUBLIC_PROSE_LAW": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "rank"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. The version a public record is written under. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/display/wholeShares.js#WHOLE": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "score100"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. The hundred that every printed family of shares sums to. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/dossier/hookNames.js#SHARE": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "Of every SHARE_OF holders that take a name, this many do (two in three). Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/dossier/hookNames.js#SHARE_OF": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "The group SHARE is counted in. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/editKit/ready/arrival.js#TRIES": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. How often an arrival text is asked for the ready list before it stops. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/editKit/ready/event.js#TRIES": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. How often each kind of event is asked for the ready list before it stops. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/editKit/ready/six.js#SIX": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. How many ready texts one page of the quill shows. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/editKit/ready/six.js#FIELD_LETTERS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. The letters one field may hold. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/factions/rulerPlace.js#RULER_PLACE_NEAR_TIE": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "points"
+      },
+      "band": null,
+      "note": "A power counts above the ruler only where its share exceeds the ruler by more than this. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/rulingPower.js#ASCENDANT_GAIN": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "points"
+      },
+      "band": null,
+      "note": "What the power that takes a saved settlement's seat gains of its own weight. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/rumors/rumourEdits.js#RUMOUR_WORDS_MAX": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. The letters a maker's telling may hold. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/rumors/rumourEdits.js#RUMOUR_TRUTH_MAX": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. The letters a maker's truth may hold. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/rumors/rumourEdits.js#ADDED_MAX": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. The most rumours a maker may add. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/seat/rulerOfOnePower.js#RANKS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. The ranks read on a card of a power. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/seat/seatContest.js#FOLK_WEIGHT": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "thorp": "points",
+        "hamlet": "points",
+        "village": "points",
+        "town": "points",
+        "city": "points",
+        "metropolis": "points"
+      },
+      "band": null,
+      "note": "The Elders' and the Officials' own weight, by size. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/seat/seatContest.js#OFFICE_WEIGHT": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "housed": "points",
+        "bare": "points"
+      },
+      "band": null,
+      "note": "What the office weighs in the contest, where a government house stands and where none does. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/seat/seatContest.js#OCCUPIER_ABOVE_FOLK": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "points"
+      },
+      "band": null,
+      "note": "What an occupier weighs above the Elders or the Officials. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/seat/seatContest.js#STRONG_MAGIC": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "from": "score100",
+        "perPoint.thorp": "multiplier",
+        "perPoint.hamlet": "multiplier",
+        "perPoint.village": "multiplier",
+        "perPoint.town": "multiplier",
+        "perPoint.city": "multiplier",
+        "perPoint.metropolis": "multiplier"
+      },
+      "band": null,
+      "note": "Above `from` points of magic each point adds perPoint, by size, to the mages' own weight (R-16). Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/seat/wayOfRuling.js#ROLL_BOUNDS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "least": "multiplier",
+        "most": "multiplier",
+        "open": "share"
+      },
+      "band": null,
+      "note": "The bounds of the roll for a way of ruling: the product of its leanings, and the least an open way keeps. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/seat/whyThisGovernment.js#LEAST_WORTH": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "share"
+      },
+      "band": null,
+      "note": "A reason is named only where it added at least this much to the odds of the way that was drawn. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/seat/whyThisGovernment.js#MOST_REASONS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "At most this many reasons are named. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/townEdit/addPerson.js#NAME_TRIES": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. How often a drawn name that another carries is drawn again. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/townEdit/backsFeed.js#BACKS_COUPLING": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "multiplier"
+      },
+      "band": null,
+      "note": "How a house's part of the town's support moves the shares (point for point). Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/townEdit/crisisFit.js#MOST_DRAWN_CRISES": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. The most crises the simulator's own roll gives a town, mirrored from the forge. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/townEdit/goodFit.js#MOST_EXPORTS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. The most goods the export writer sends out, mirrored from the forge. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/townEdit/houseGoods.js#LABEL_MAX": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. The longest label taken. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/townEdit/townWeight.js#WEIGHT_SETTINGS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "bySize.0": "points",
+        "bySize.1": "points",
+        "bySize.2": "points",
+        "bySize.3": "points",
+        "ceiling": "points",
+        "poorRoadFactor": "multiplier",
+        "siegeFactor": "multiplier",
+        "plagueFactor": "multiplier",
+        "occupiedFactor": "multiplier",
+        "passersNeedRoad": "mixed",
+        "lackingKind": "mixed",
+        "politicalWeight": "mixed",
+        "civicToSeat": "mixed",
+        "roadBacking": "mixed"
+      },
+      "band": null,
+      "note": "How much a house backs its power, by how far it is too big, and what a road, a siege, a plague or an occupation leaves of it. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/townEdit/typedWords.js#TYPED_NAME_MAX": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. The letters a typed name may hold. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/townEdit/typedWords.js#NAME_TRIES": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. The tries one press of the name's die makes. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/townEdit/typedWords.js#SURNAME_SHARE": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "thorp": "share",
+        "hamlet": "share",
+        "village": "share",
+        "town": "share",
+        "city": "share",
+        "metropolis": "share"
+      },
+      "band": null,
+      "note": "The share of a culture's family names a town of each size draws from, mirrored from the forge. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/townEdit/wordsAnew.js#SECRET_TRIES": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. How often a secret's writer is asked before the secret is emptied. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/voices/personGrounds.js#CHILD_YEARS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "years"
+      },
+      "band": null,
+      "note": "\"I remember\" reads the years of a child taken off. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/voices/roots.js#OLD_FAMILY_MIN_YEARS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "years"
+      },
+      "band": null,
+      "note": "No old family in a place younger than this. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/voices/roots.js#GROWN_AT": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "years"
+      },
+      "band": null,
+      "note": "The years a person had when they came, to have come grown. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/voices/roots.js#CHILD_AT_MOST": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "years"
+      },
+      "band": null,
+      "note": "\"as a child\" only of one who came at this age or under. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/generators/economy/incomeShares.js#INCOME_SHARE_SETTINGS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "belowStep": "multiplier",
+        "aboveCount.0": "count",
+        "aboveCount.1": "count",
+        "aboveCount.2": "count",
+        "aboveCount.3": "count",
+        "poolBend": "multiplier",
+        "chainSteps.raw": "multiplier",
+        "chainSteps.worked": "multiplier",
+        "chainSteps.whole": "multiplier",
+        "chainSteps.sold": "multiplier",
+        "importLink": "multiplier",
+        "tradeBend": "multiplier",
+        "tradeLow": "multiplier",
+        "tradeHigh": "multiplier",
+        "tradeMiddle.thorp": "count",
+        "tradeMiddle.hamlet": "count",
+        "tradeMiddle.village": "count",
+        "tradeMiddle.town": "count",
+        "tradeMiddle.city": "count",
+        "tradeMiddle.metropolis": "count",
+        "cutOff": "multiplier",
+        "leanSeat": "share",
+        "leanFirst": "share",
+        "leanBound": "points",
+        "floor": "points",
+        "ceiling": "points",
+        "nearlyOnly": "points"
+      },
+      "band": null,
+      "note": "The settings of the income's shares: the houses' working, the chain's steps, the trade and the lean. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/generators/people/ties.js#CAP_REPICK_TRIES": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. How many keyed tries a re-pick of a tie past the cap takes. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/generators/power/seatedRoster.js#OFFICE_SCALE": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "points"
+      },
+      "band": null,
+      "note": "STRUCTURAL, indexed not a dial. What the office is weighed at while the crisis is reckoned, so that its factor reads to the thousandth. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/data/criminalPowerTuning.js#CRIMINAL_POWER_TUNING": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "dial": "multiplier",
+        "ceilBase": "points",
+        "ceilStep": "points",
+        "watchFloor": "share",
+        "watchSpan": "points",
+        "brokenChain": "share",
+        "faithFloor": "share",
+        "faithSpan": "points",
+        "K": "points",
+        "S": "multiplier",
+        "orderCut": "share",
+        "floor": "points"
+      },
+      "band": null,
+      "note": "The criminal power's numbers (the chair's ruling R3 of 2026-12-21, the measure's values): what its money buys, the brakes of the watch and the faith, the reading of crime and what it cuts from order. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/data/criminalPowerTuning.js#SMUGGLING_TUNING": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "siegeWork": "multiplier",
+        "cutRoadWork": "multiplier"
+      },
+      "band": null,
+      "note": "A cornered market (SIEGE 1; the owner's word of 02:36 UTC on 2026-12-22): what a smuggling house counts under a siege, and on a road cut off. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
     }
   },
   "roles": {
