@@ -15,6 +15,7 @@
 --   20. a ticket with no owner is nobody's own (060's body).
 --   12. a hide is served only where its card is served (225's body).
 --   4. a map no reader can open is not judged again for what it stored (091's body).
+--   5. one account does not fill the report lists (059's, 022's and 173's bodies).
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -833,4 +834,161 @@ begin
 
   return new;
 end;
+$$;
+
+-- -- 5. one account does not fill the report lists (059's, 022's and 173's bodies) -----------------------------------
+create or replace function public.report_gallery_dossier(
+  target_settlement_id uuid,
+  report_reason text default 'other',
+  report_body text default ''
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  report_id uuid;
+  clean_reason text := left(trim(coalesce(report_reason, 'other')), 80);
+  clean_body text := left(trim(coalesce(report_body, '')), 2000);
+begin
+  if auth.uid() is null then
+    raise exception 'Sign in to report a dossier';
+  end if;
+  if not public.account_is_active(auth.uid()) then
+    raise exception 'account is not active';
+  end if;
+  -- 253: at most 30 reports an hour, as a comment's and a map's (125)
+  if public._consume_action_rate_limit(auth.uid(), 'gallery_dossier_report', 3600) > 30 then
+    raise exception 'You are reporting too quickly. Please slow down and try again shortly.';
+  end if;
+
+  if clean_reason = '' then
+    clean_reason := 'other';
+  end if;
+
+  perform 1 from public.settlements
+    where id = target_settlement_id and is_public = true;
+  if not found then
+    raise exception 'Settlement is not public';
+  end if;
+
+  insert into public.gallery_reports(settlement_id, user_id, reason, body, status)
+    values (target_settlement_id, auth.uid(), clean_reason, clean_body, 'open')
+    on conflict (settlement_id, user_id)
+    do update set
+      reason = excluded.reason,
+      body = excluded.body,
+      status = 'open',
+      -- 253: an open report keeps its date
+      updated_at = case when gallery_reports.status = 'open' then gallery_reports.updated_at else now() end
+    returning id into report_id;
+
+  return report_id;
+end;
+$$;
+
+create or replace function public.list_gallery_reports(
+  report_status text default 'open',
+  limit_count integer default 50
+)
+returns table (
+  report_id uuid,
+  settlement_id uuid,
+  public_slug text,
+  settlement_name text,
+  tier text,
+  gallery_image_url text,
+  is_public boolean,
+  report_reason text,
+  report_body text,
+  status text,
+  report_created_at timestamptz,
+  report_updated_at timestamptz,
+  resolved_at timestamptz,
+  resolution_note text,
+  reporter_label text,
+  report_count integer
+)
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select
+    r.id as report_id,
+    s.id as settlement_id,
+    s.public_slug,
+    s.name as settlement_name,
+    s.tier,
+    s.gallery_image_url,
+    s.is_public,
+    r.reason as report_reason,
+    r.body as report_body,
+    r.status,
+    r.created_at as report_created_at,
+    r.updated_at as report_updated_at,
+    r.resolved_at,
+    r.resolution_note,
+    case
+      when r.user_id = s.user_id then 'Creator'
+      else 'Gallery reader'
+    end as reporter_label,
+    count(*) over (partition by r.settlement_id)::integer as report_count
+  from public.gallery_reports r
+  join public.settlements s on s.id = r.settlement_id
+  where public.current_user_is_privileged()
+    and (
+      coalesce(report_status, 'open') = 'all'
+      or r.status = coalesce(report_status, 'open')
+    )
+  order by
+    case when r.status = 'open' then 0 else 1 end,
+    row_number() over (partition by r.user_id, r.status order by r.created_at, r.id), -- 253: each reporter's first before anyone's second
+    r.updated_at desc,
+    r.created_at desc
+  limit greatest(1, least(limit_count, 100));
+$$;
+
+create or replace function public.list_open_report_targets()
+returns table (
+  kind text,
+  target_id uuid,
+  label text,
+  is_public boolean,
+  report_count integer,
+  reasons text[],
+  latest_at timestamptz
+)
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  -- 253: 173's list, a target placed by the earliest place it holds in one of its reporters' own lines, each reporter's first open
+  -- report before anyone's second
+  with one as (
+    select 'settlement'::text as kind, r.settlement_id as target_id, r.id, r.user_id, r.reason, r.created_at from public.gallery_reports r where r.status = 'open'
+    union all
+    select 'map', mr.map_id, mr.id, mr.user_id, mr.reason, mr.created_at from public.gallery_map_reports mr where mr.status = 'open'
+    union all
+    select 'comment', cr.comment_id, cr.id, cr.user_id, cr.reason, cr.created_at from public.gallery_comment_reports cr where cr.status = 'open'
+  ), nth as (
+    select one.*, row_number() over (partition by one.user_id order by one.created_at, one.id) as n
+      from one where public.current_user_is_privileged()
+  ), g as (
+    select nth.kind, nth.target_id, min(nth.n) as n, count(*)::integer as c, array_agg(distinct nth.reason) as reasons, max(nth.created_at) as latest
+      from nth group by 1, 2
+  )
+  select case when g.kind = 'map' and m.share_kind = 'map_with_campaign' then 'campaign' else g.kind end,
+         g.target_id,
+         case g.kind when 'settlement' then s.name when 'map' then m.name else left(c.body, 140) end,
+         case g.kind when 'settlement' then s.is_public when 'map' then m.is_public else (cs.is_public and c.hidden_at is null) end,
+         g.c, g.reasons, g.latest
+    from g
+    left join public.settlements s on g.kind = 'settlement' and s.id = g.target_id
+    left join public.saved_maps m on g.kind = 'map' and m.id = g.target_id
+    left join public.gallery_comments c on g.kind = 'comment' and c.id = g.target_id
+    left join public.settlements cs on cs.id = c.settlement_id
+   order by g.n, g.latest desc;
 $$;

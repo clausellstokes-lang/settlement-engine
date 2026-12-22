@@ -217,3 +217,54 @@ describe('4. a map no reader can open is not judged again for what it stored', (
     await expect(signedIn(MAKER, `update public.saved_maps set gallery_world_snapshot = '{"schemaVersion": 1, "dmNotes": "y"}' where id = $1`, [id])).rejects.toThrow(/World snapshot/);
   });
 });
+
+describe('5. one account does not fill the report lists', () => {
+  const report = (who, id, why = 'spam') => signedIn(who, "select public.report_gallery_dossier($1, $2, 'words') as r", [id, why]);
+  it('thirty reports an hour, as its two sisters; an open report keeps its date, a closed one opened again takes a new one', async () => {
+    const id = await town(MAKER);
+    await report(SECOND, id);
+    await q("update public.gallery_reports set created_at = '2026-01-01', updated_at = '2026-01-01' where settlement_id = $1", [id]);
+    await report(SECOND, id, 'other words');
+    const r = () => one("select reason, status, updated_at < '2026-01-02' as kept from public.gallery_reports where settlement_id = $1", [id]);
+    expect(await r()).toEqual({ reason: 'other words', status: 'open', kept: true });
+    await signedIn(ADMIN, "select public.resolve_report_target('settlement', $1, 'resolved')", [id]);
+    await report(SECOND, id);
+    expect(await r()).toMatchObject({ status: 'open', kept: false });
+    for (let i = 3; i < 30; i += 1) await report(SECOND, id);
+    await expect(report(SECOND, id)).rejects.toThrow(/too quickly/);
+    await db.exec('delete from public.gallery_reports; delete from public.user_action_rate_limits;');
+  });
+  it("each reporter's first open report stands before anyone's second, in both lists", async () => {
+    const towns = [];
+    for (let i = 0; i < 5; i += 1) towns.push(await town(MAKER, { name: `Reported ${i}` }));
+    await report(READER, towns[4]);
+    for (const [i, id] of towns.slice(0, 4).entries()) {
+      await report(SECOND, id);
+      await q("update public.gallery_reports set created_at = now() + $2 * interval '1 minute', updated_at = now() + $2 * interval '1 minute' where settlement_id = $1", [id, i + 1]);
+    }
+    const names = (rows, key) => rows.map((x) => x[key]);
+    const lists = [names(await signedIn(ADMIN, 'select * from public.list_gallery_reports()'), 'settlement_name'), names(await signedIn(ADMIN, 'select * from public.list_open_report_targets()'), 'label')];
+    for (const list of lists) {
+      expect([...list.slice(0, 2)].sort(), 'one of each reporter').toEqual(['Reported 0', 'Reported 4']);
+      expect([...list.slice(2)].sort()).toEqual(['Reported 1', 'Reported 2', 'Reported 3']);
+    }
+    expect(await signedIn(READER, 'select * from public.list_open_report_targets()'), 'no list for a reader').toEqual([]);
+    await db.exec('delete from public.gallery_reports; delete from public.user_action_rate_limits;');
+  });
+  it('a map, a realm and a comment stand in the list with their kind, their count and whether readers see them', async () => {
+    const [m, realm, t] = [await map(MAKER, { name: 'A map' }), await map(MAKER, { name: 'A realm', data: { campaign: { settlementIds: [] } } }), await town(MAKER)];
+    await signedIn(MAKER, 'select public.publish_map($1)', [m]);
+    await signedIn(MAKER, "select public.publish_map($1, 'map_with_campaign')", [realm]);
+    const [{ c }] = await q("insert into public.gallery_comments (settlement_id, user_id, body) values ($1, $2, 'A fine town') returning id as c", [t, READER]);
+    for (const who of [SECOND, READER]) await signedIn(who, "select public.report_gallery_map($1, 'spam')", [m]);
+    await signedIn(SECOND, "select public.report_gallery_map($1, 'other')", [realm]);
+    await signedIn(SECOND, "select public.report_gallery_comment($1, 'rude')", [c]);
+    const list = await signedIn(ADMIN, 'select kind, target_id, label, is_public, report_count, reasons from public.list_open_report_targets()');
+    expect(list).toHaveLength(3);
+    expect(list).toEqual(expect.arrayContaining([
+      { kind: 'map', target_id: m, label: 'A map', is_public: true, report_count: 2, reasons: ['spam'] },
+      { kind: 'campaign', target_id: realm, label: 'A realm', is_public: true, report_count: 1, reasons: ['other'] },
+      { kind: 'comment', target_id: c, label: 'A fine town', is_public: true, report_count: 1, reasons: ['rude'] }]));
+    await db.exec('delete from public.gallery_map_reports; delete from public.gallery_comment_reports; delete from public.user_action_rate_limits;');
+  });
+});
