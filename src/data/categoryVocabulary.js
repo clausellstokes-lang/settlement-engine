@@ -82,7 +82,21 @@ export const PRIORITY_CATEGORIES = Object.freeze([
 // everywhere"; the chair's rulings of 18:08 and 18:11 UTC, Z-33 point 9): a grouping is STORED as it stands above
 // ("Defense"), letter for letter, in every save, catalogue row, comparison and view key; where it is PRINTED as a word a
 // person reads, it passes through this one map, keyed by the stored value. A word not in the map prints as stored.
-export const GROUPING_PRINTED = Object.freeze({ Defense: 'Defence' });
+export const GROUPING_PRINTED = Object.freeze({
+  Defense: 'Defence',
+  // the needs over the supply chains (LISTS W2)
+  'Arcane & Magical': 'Arcane and magical',
+  'Defense & Security': 'Defence and security',
+  'Entertainment & Culture': 'Entertainment and culture',
+  'Food Security': 'Food security',
+  'Healing & Medicine': 'Healing and medicine',
+  'Knowledge & Information': 'Knowledge and information',
+  'Manufacturing & Crafts': 'Manufacturing and crafts',
+  'Raw Materials & Fuel': 'Raw materials and fuel',
+  'Religion & Civic': 'Religion and civic',
+  'Trade & Entrep\u00f4t': 'Trade and transit',
+  'Criminal Economy': 'Underground economy',
+});
 
 /** The word a person reads for a stored grouping (or section) word. */
 export const printedGroupingOf = (stored) => GROUPING_PRINTED[stored] ?? stored;

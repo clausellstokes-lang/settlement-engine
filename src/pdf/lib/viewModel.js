@@ -809,7 +809,7 @@ function npcsSlice(active) {
       // THE PEOPLE CAR (PEOPLE-4 TIES, R-P7): the card's OWN directed tie first, then the ties
       // naming it ("called by"), each from the settlement's one tie list. The card's own
       // `relationships` field this row used to read is written by no producer (a dead arm, cut).
-      relationships: cleanRelationships(cardTieLines(s?.relationships, n?.id).map((t) => ({
+      relationships: cleanRelationships(tiesInOrder(cardTieLines(s?.relationships, n?.id)).map((t) => ({
         with: t.withName,
         type: t.direction === 'own' ? t.kind : `called by${t.kind ? ` · ${t.kind}` : ''}`,
         description: t.direction === 'own' ? t.description : '',
@@ -1023,3 +1023,14 @@ import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9 (RU
 import { tensionDescriptionShown } from '../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
 import { exportsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // MS-1 ROUTES 2: the printed exports' one home; at the end of the file, so no cited line moves
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
+import { orderByGroup } from '../../design/organic/lookOrder.js'; // LISTS 213; at the end of the file, so no cited line moves
+
+/**
+ * A person's ties as the page's card stands them: their own first, then those held to them; in each by the kind printed, A to Z,
+ * then by the other person's name.
+ * @template {{ direction: string, kind?: string, withName?: string }} T @param {ReadonlyArray<T>} ties @returns {T[]}
+ */
+function tiesInOrder(ties) {
+  const run = (/** @type {T[]} */ list) => orderByGroup(list, { nameOf: (t) => t.withName || '', groupOf: (t) => t.kind || '' }).flatMap((g) => g.members);
+  return [...run(ties.filter((t) => t.direction === 'own')), ...run(ties.filter((t) => t.direction !== 'own'))];
+}

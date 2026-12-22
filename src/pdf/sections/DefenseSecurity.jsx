@@ -113,9 +113,9 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
         THREAT ASSESSMENT
       </Text>
       <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.muted, fontStyle: 'italic', marginBottom: 4 }}>
-        {`How ready the settlement is for each threat, as judged at the first survey${doorClosed(DOOR.REALM) ? '' : '; Disasters & Famine is re-judged as your campaign goes on'}.`}
+        {`How ready the settlement is for each threat, as judged at the first survey${doorClosed(DOOR.REALM) ? '' : '; Disasters and famine is re-judged as your campaign goes on'}.`}
       </Text>
-      {d.threatReadiness.map((row, i) => (
+      {orderByName(d.threatReadiness, (row) => threatPrinted(row.label)).map((row, i) => (
         <View
           key={`rd-${i}`}
           wrap={false}
@@ -132,7 +132,7 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 2 }}>
             <Text style={{ ...type.body_em, fontSize: pt['10'], color: palette.ink, flex: 1, marginRight: 6 }}>
-              {row.label}
+              {threatPrinted(row.label)}
             </Text>
             <View style={{ width: 56, height: 4, backgroundColor: palette.border, borderRadius: 2, marginRight: 6, overflow: 'hidden' }}>
               <View style={{ width: `${Math.max(0, Math.min(100, row.score))}%`, height: '100%', backgroundColor: row.barColor }} />
@@ -166,8 +166,8 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
         <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
           ARMED FORCES & FORTIFICATIONS
         </Text>
-        {FORCE_GROUPS.map(group => {
-          const forces = d.armedForces?.[group.key] || [];
+        {orderByName(FORCE_GROUPS, (group) => tokenCase(group.label)).map(group => {
+          const forces = orderByName(d.armedForces?.[group.key] || [], (force) => institutionDisplayNameShownIn(force.name, settlement) || force.name);
           if (!forces.length) return null;
           return (
             <View key={group.key} style={{ marginBottom: 4 }}>
@@ -250,7 +250,7 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
           )}
           {d.crimeTypes?.length > 0 && (
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 3, marginBottom: 3 }}>
-              {d.crimeTypes.map((ct, i) => (
+              {orderByName(d.crimeTypes, (ct) => String(label(ct) || '')).map((ct, i) => (
                 <Tag key={`crm-${i}`} tone="bad">{label(ct)}</Tag>
               ))}
             </View>
@@ -316,7 +316,7 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
             SUPPORTING CAPABILITIES
           </Text>
           {/* T2-23: Economic Backing restates the threat row Economic Survival; dropped as on screen. */}
-          {d.supportingCapabilities.filter((sc) => sc.label !== 'Economic Backing').map((sc, i) => (
+          {orderByName(d.supportingCapabilities.filter((sc) => sc.label !== 'Economic Backing'), (sc) => sc.label).map((sc, i) => (
             <View
               key={`sc-${i}`}
               wrap={false}
@@ -370,7 +370,7 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
             VULNERABILITIES
           </Text>
           <BulletList
-            items={d.vulnerabilities}
+            items={orderByName(d.vulnerabilities, (v) => label(v) || (typeof v === 'string' ? v : ''))}
             tone="warn"
             itemRender={(v) => label(v) || (typeof v === 'string' ? v : '')}
           />
@@ -384,3 +384,5 @@ export default DefenseSecurity;
 import { NO_FORCE_LEAD, NO_FORCE_REST } from '../../domain/display/noForceLine.js'; // TAIL-EXPORTS-PDF batch 1 (ruling E1)
 import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // TAIL-EXPORTS-PDF-2 (E18); NAMES BUILD 6 (CN-4): through the door
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js'; // DOORS 27 (X3): the threat caption's clause on re-judging is the closed Realm's; at the END, so no cited line moves
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
+import { threatPrinted } from '../../domain/display/threatAssessment.js'; // LISTS W3: the threat as printed

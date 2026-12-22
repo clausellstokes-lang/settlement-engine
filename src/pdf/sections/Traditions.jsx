@@ -46,6 +46,12 @@ const OUTCOME_LABEL = {
   troubled: 'a troubled year', failure: 'a failure', cancelled: 'set aside',
 };
 
+/** The rites by their first week, equal weeks A to Z, those with no week last, A to Z. */
+function byWeek(recs) {
+  const weekOf = (rec) => (Number.isFinite(rec?.window?.startWeekOfYear) ? rec.window.startWeekOfYear : Infinity);
+  return orderByName(recs, (rec) => (rec && rec.name) || 'An observance').sort((a, b) => (weekOf(a) === weekOf(b) ? 0 : weekOf(a) - weekOf(b)));
+}
+
 /** Humanize a motif id ("the-dead" → "The Dead"). @param {unknown} id @returns {string} */
 function humanizeMotif(id) {
   return String(id || '').split('-').map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w)).join(' ');
@@ -84,7 +90,8 @@ export function Traditions({ settlement, narrativeMode, voices = null, customTra
         </ChapterHeadline>
       )}
 
-      {recs.map((rec, i) => {
+      {/* by the week each is kept, then A to Z; a rite with no week after them (LISTS 172, as the page) */}
+      {byWeek(recs).map((rec, i) => {
         const suppressed = !!(rec && rec.suppressedBy);
         const motif = (rec && rec.coreMotif) || {};
         // Owner and last outcome print only when the mirror carries them: a placeholder dash
@@ -141,3 +148,4 @@ export function Traditions({ settlement, narrativeMode, voices = null, customTra
 }
 
 export default Traditions;
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

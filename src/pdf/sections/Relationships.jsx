@@ -101,7 +101,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
           <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
             Neighbour network
           </Text>
-          {r.neighbours.map((n, i) => (
+          {byKindThenName(r.neighbours, relWord, (n) => humanize(n.name || 'Neighbour')).map((n, i) => (
             <NeighbourCard key={`n-${i}`} n={n} idx={i} />
           ))}
         </View>
@@ -134,7 +134,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
           <Text style={{ ...type.label_plain, color: palette.ai, fontSize: pt['8'], marginBottom: 3 }}>
             Emergent conditions
           </Text>
-          {r.emergentConditions.map((c, i) => (
+          {orderByName(r.emergentConditions, (c) => humanize(c.label || c.name || c.type || 'Condition')).map((c, i) => (
             <View
               key={`ec-${i}`}
               style={{
@@ -168,7 +168,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
           <Text style={{ ...type.label_plain, color: palette.cool, fontSize: pt['8'], marginBottom: 3 }}>
             Shared figures & stories
           </Text>
-          {r.interSettlement.map((rel, i) => (
+          {byKindThenName(r.interSettlement, (rel) => (rel.relationshipType ? relWord({ type: rel.relationshipType }) : ''), (rel) => humanize(rel.npcName || rel.title || rel.label || '')).map((rel, i) => (
             <View
               key={`is-${i}`}
               style={{
@@ -205,7 +205,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
           <Text style={{ ...type.label_plain, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
             Cross-settlement conflicts
           </Text>
-          {r.crossConflicts.map((c, i) => (
+          {orderByName(r.crossConflicts, (c) => humanize(c.title || (Array.isArray(c.parties) ? c.parties.join(' vs ') : ''))).map((c, i) => (
             <View
               key={`cc-${i}`}
               style={{
@@ -248,7 +248,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
           {/* VERIFIER F13 (X-2: a tie's tension is a FACT of the tie, not a hook) and N9: every tie
               prints, named by its pair and type rather than the "Link" fallback, with its tension
               line beside it, as the screen's tie card carries it. */}
-          {r.internal.map((rel, i) => (
+          {byKindThenName(r.internal, (rel) => rel.typeName || (rel.type ? humanize(rel.type) : ''), tieName).map((rel, i) => (
             <View key={`i-${i}`} style={{ flexDirection: 'row', marginBottom: 2 }} wrap={false}>
               <Text style={{ color: palette.cool, marginRight: 4, fontSize: pt['9'] }}>•</Text>
               <View style={{ flex: 1 }}>
@@ -273,6 +273,12 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
 }
 
 // ── Sub-components ─────────────────────────────────────────────
+
+/** A tie's kind as its pill prints it. */
+const relWord = ({ type: relType }) => (relType ? REL_LABELS[relType] || tokenCase(relType) : '');
+
+/** As the page: by the kind printed, A to Z, then by name (LISTS 171). */
+const byKindThenName = (list, groupOf, nameOf) => orderByGroup(list, { groupOf, nameOf }).flatMap((g) => g.members);
 
 /** True when the prominent tie's line is printed on an Internal relationships row of this chapter. */
 function prominentLineElsewhere(r) {
@@ -372,7 +378,7 @@ function RelPill({ type: relType }) {
   if (!relType) return null;
   // tokenCase, not cap(): cap() keeps the underscore, so an unlisted engine type printed
   // 'Vassal_extraction' on the page. The dead `_relLabel` twin of this line is deleted.
-  const labelStr = REL_LABELS[relType] || tokenCase(relType);
+  const labelStr = relWord({ type: relType });
   const color = relColor(relType);
   return (
     <View
@@ -405,3 +411,4 @@ function hexWithAlpha(hex, alpha) {
 }
 
 export default Relationships;
+import { orderByGroup, orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

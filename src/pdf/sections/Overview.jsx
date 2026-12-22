@@ -166,7 +166,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
               0-100 scores) */}
           {/* X-13 (2026-10-30): military and internal are CUT here as on screen; Foundations
               and the Defense chapter carry the same reading. */}
-          {Object.entries(o.defenseScores || {})
+          {orderByName(Object.entries(o.defenseScores || {}), ([key]) => cap(humanizeKey(key)))
             .filter(([key]) => !PRINT_CUT_SCORES.has(key))
             .map(([key, val]) => [key, scoreNum(val)])
             .filter(([, n]) => n != null)
@@ -256,7 +256,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
               {/* VERIFIER N6 (X-2): a tension's hooks print in the Plot Hooks chapter only, as on screen. */}
             </View>
           ))}
-          {o.conflicts.map((c, i) => (
+          {worstFirst(o.conflicts).map((c, i) => (
             <View
               key={`c-${i}`}
               style={{
@@ -588,3 +588,11 @@ export function enforcementWords(ratio, guarded = true, criminals = true) {
 }
 import { criminalsStandHere } from '../../domain/display/shadowEconomyShown.js'; // TAIL-EXPORTS-PDF batch 1
 import { foodBlockShown } from '../../domain/display/foodCarrier.js'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the druid's channel word by culture; // TAIL-EXPORTS-PDF batch 1 (ruling E1): one home for the food row
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 173; at the end of the file, so no cited line moves
+
+/** The quarrels worst first, equal ones A to Z by the parties printed (LISTS 173, as the page). */
+const INTENSITY_STEPS = ['high', 'moderate', 'low'];
+function worstFirst(conflicts) {
+  const step = (c) => { const at = INTENSITY_STEPS.indexOf(String(c?.intensity || '').toLowerCase()); return at < 0 ? INTENSITY_STEPS.length : at; };
+  return orderByName(conflicts, (c) => (Array.isArray(c.parties) ? c.parties.map(label).filter(Boolean).join(' vs ') : 'Conflict')).sort((a, b) => step(a) - step(b));
+}

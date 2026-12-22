@@ -361,7 +361,7 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
           <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>LIVING PANTHEON</Text>
           {cults.length > 0 && (
             <Line label="Cults:" tone="gold">
-              {cults.map((c, i) => `${i > 0 ? ', ' : ''}${c.name}${c.alignmentAxis ? ` (${c.alignmentAxis})` : ''}`).join('')}
+              {orderByName(cults, (c) => c.name).map((c, i) => `${i > 0 ? ', ' : ''}${c.name}${c.alignmentAxis ? ` (${c.alignmentAxis})` : ''}`).join('')}
             </Line>
           )}
           {livePantheon.length > 1 && livePantheon.map((d, i) => {
@@ -461,3 +461,4 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
 }
 
 export default FaithWar;
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

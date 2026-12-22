@@ -30,11 +30,8 @@ import { edged } from '../../design/edgedBox.js';
 import { markedOnPage, ordinaryTimesOnPage } from '../lib/crisisMarksOnPage.js';
 import { entityIdFor } from '../../domain/dossier/entityLinks.js';
 
-const CATEGORY_ORDER = [
-  'government', 'military', 'religious', 'economy', 'magic',
-  'crafts', 'infrastructure', 'defense', 'entertainment',
-  'adventuring', 'criminal', 'other',
-];
+/** A group's printed word: the stored category through the one map ("Defence"). @param {string} cat @returns {string} */
+const groupPrinted = (cat) => printedGroupingOf(cap(humanize(cat)));
 
 const STATUS_TONE = {
   healthy: 'good', stable: 'good', productive: 'good',
@@ -46,8 +43,6 @@ export function Institutions({ settlement, narrativeMode, vm, voices = null }) {
   const s = vm.services;
   const index = vm.entityIndex; // Phase-D id»card resolver
   const detailed = s.detailed || [];
-  const grouped  = groupBy(detailed, i => (i.category || 'other').toLowerCase());
-  const categories = orderedCategories(grouped);
   // T1-15 (the owner, 2026-10-30): each house lists the service rows that name it, the same
   // rows the screen's Institutions tab prints under it. Joined HERE on the display name
   // (the slice carries the display label, and `institutionDisplayName` is the one spelling
@@ -60,6 +55,12 @@ export function Institutions({ settlement, narrativeMode, vm, voices = null }) {
   // E17: the record's own house behind each card (the slice's anchor id is built from it), for the crisis leaf.
   const rawHouses = Array.isArray(settlement?.institutions) ? settlement.institutions.filter((x) => x && typeof x === 'object') : [];
   const rawById = new Map(rawHouses.map((inst) => [inst.id || entityIdFor('institution', inst), inst]));
+  // The groups A to Z as printed, what bears no group last; in each the houses A to Z (LISTS 166).
+  const groups = orderByGroup(detailed, {
+    nameOf: (i) => houseNameShownIn(rawById.get(i.id) || i, settlement),
+    groupOf: (i) => groupPrinted((i.category || 'other').toLowerCase()),
+    catchAll: [groupPrinted('other')],
+  });
   const ordinaryLine = ordinaryTimesOnPage(settlement, [
     ...detailed.map((inst) => /** @type {const} */ (['house', rawById.get(inst.id)])),
     ...[...servicesByHouse.values()].flat().map((svc) => /** @type {const} */ (['service', svc])),
@@ -90,7 +91,7 @@ export function Institutions({ settlement, narrativeMode, vm, voices = null }) {
       <StatStrip
         stats={[
           { label: 'Total', value: detailed.length },
-          { label: 'Categories', value: categories.length },
+          { label: 'Categories', value: groups.length },
         ]}
       />
 
@@ -102,8 +103,8 @@ export function Institutions({ settlement, narrativeMode, vm, voices = null }) {
       )}
 
       {/* ── Per-category blocks ──────────────────────────────── */}
-      {categories.map(cat => {
-        const list = grouped[cat] || [];
+      {groups.map(({ members: list }) => {
+        const cat = (list[0].category || 'other').toLowerCase();
         const catStats = countStatuses(list);
         return (
           <View key={`cat-${cat}`} style={{ marginBottom: space.sm }}>
@@ -138,7 +139,7 @@ function CategoryHeader({ cat, count, stats }) {
         }}
       />
       <Text style={{ ...type.label_em, color: palette.ink, fontSize: pt['9'] }}>
-        {humanize(cat)}
+        {groupPrinted(cat)}
       </Text>
       <Text style={{ ...type.caption, color: palette.muted, marginLeft: 5, fontSize: pt['8'] }}>
         {count} {plural(count, 'institution')}
@@ -281,14 +282,14 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
       {backs.length > 0 && (
         <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second, marginTop: 2 }}>
           <Text style={{ color: palette.muted }}>Backs </Text>
-          {backs.join(' · ')}
+          {orderByName(backs, (b) => String(b)).join(' · ')}
         </Text>
       )}
 
       {services.length > 0 && (
         <View style={{ marginTop: 2 }}>
           <Text style={{ ...type.label_plain, fontSize: pt['7'], color: palette.muted }}>Services</Text>
-          {services.map((svc, i) => (
+          {orderByName(services, (svc) => institutionHouseLabel(svc.name)).map((svc, i) => (
             <Text key={`sv-${idx}-${i}`} style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second }}>
               <Text style={{ color: palette.ink }}>{institutionHouseLabel(svc.name)}</Text>
               {((d) => (d ? `: ${d}` : ''))(markedOnPage(town, 'service', svc, svc.desc))}
@@ -301,7 +302,7 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
         <View style={{ marginTop: 2 }}>
           <Text style={{ ...type.label_plain, fontSize: pt['7'], color: palette.muted }}>Produces</Text>
           <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second }}>
-            {inst.products.slice(0, 6).map(p => label(p) || humanize(String(p))).filter(Boolean).join(', ')}
+            {orderByName(inst.products.slice(0, 6).map(p => label(p) || humanize(String(p))).filter(Boolean), (w) => w).join(', ')}
           </Text>
         </View>
       )}
@@ -310,7 +311,7 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
         <View style={{ marginTop: 2 }}>
           <Text style={{ ...type.label_plain, fontSize: pt['7'], color: palette.warn }}>Needs</Text>
           <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second }}>
-            {inst.requirements.slice(0, 6).map(r => label(r) || humanize(String(r))).filter(Boolean).join(', ')}
+            {orderByName(inst.requirements.slice(0, 6).map(r => label(r) || humanize(String(r))).filter(Boolean), (w) => w).join(', ')}
           </Text>
         </View>
       )}
@@ -321,7 +322,7 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
           {typeof inst.notableUnits === 'string'
             ? inst.notableUnits
             : (Array.isArray(inst.notableUnits)
-              ? inst.notableUnits.map(label).filter(Boolean).join(', ')
+              ? orderByName(inst.notableUnits.map(label).filter(Boolean), (w) => w).join(', ')
               : '')}
         </Text>
       )}
@@ -387,24 +388,6 @@ function servicesByDisplayName(availableServices) {
   return map;
 }
 
-function groupBy(list, fn) {
-  const out = {};
-  for (const item of (list || [])) {
-    const key = fn(item) || 'other';
-    if (!out[key]) out[key] = [];
-    out[key].push(item);
-  }
-  return out;
-}
-
-function orderedCategories(grouped) {
-  const known = CATEGORY_ORDER.filter(c => grouped[c]?.length);
-  const extra = Object.keys(grouped)
-    .filter(c => !CATEGORY_ORDER.includes(c) && grouped[c]?.length)
-    .sort();
-  return [...known, ...extra];
-}
-
 function countStatuses(list) {
   const out = { impaired: 0, degraded: 0, vulnerable: 0, healthy: 0 };
   for (const i of list) {
@@ -416,3 +399,5 @@ function countStatuses(list) {
 
 export default Institutions;
 import { servicesShownOf } from '../../domain/display/townOffers.js'; // BH: the derived rows under each house's card; at the end of the file, so no cited line moves
+import { orderByGroup, orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
+import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // LISTS W4: the stored category as printed

@@ -13,6 +13,7 @@
  *   short; a long crisis would empty the reserves." Its guard: r2r-thorp-1, where a force stands and keeps the line.
  * Births in the app's own shape (the census's 720, SECOND-WAVE-CENSUS/births.mjs: the r2r- and r2s- arms).
  */
+import { threatPrinted } from '../../src/domain/display/threatAssessment.js';
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
@@ -61,7 +62,9 @@ const pdfRows = (town) => {
   const vm = buildViewModel({ settlement: town });
   const rows = find(DefenseSecurity({ settlement: town, narrativeMode: false, vm, stateProse: null }),
     (n) => typeof n.key === 'string' && n.key.startsWith('rd-'));
-  return Object.fromEntries(rows.map((v) => { const t = leaves(v); return [t[0], t.join(' ')]; }));
+  // LISTS W3: a row prints its threat's printed word; the rows stay keyed by the label, as the tab's are here
+  const labelOf = new Map(LABELS.map((l) => [threatPrinted(l), l]));
+  return Object.fromEntries(rows.map((v) => { const t = leaves(v); return [labelOf.get(t[0]) ?? t[0], t.join(' ')]; }));
 };
 /** The Defense tab's rows, label → the row's text. @param {any} town */
 const tabRows = (town) => {
