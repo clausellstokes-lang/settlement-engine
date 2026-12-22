@@ -151,21 +151,21 @@ describe('P-6 · shared-dossier head terrain (src/lib/seoDossier.js)', () => {
     return document.querySelector('meta[property="og:description"]')?.getAttribute('content') || '';
   }
 
-  it('describes a contradicting legacy save by its engine terrain', async () => {
+  // RE-AIMED (NEW WORDS 4, row 263): the sentence names no terrain at all now, so no two reads of it can disagree
+  const BARE = 'Ashford, a settlement forged and shared on SettlementForge.';
+  it('a contradicting legacy save: no terrain is named', async () => {
     const text = await describeFor({ name: 'Ashford', slug: 'a1', settlement: { config: LEGACY_CONTRADICTION } });
-    expect(text).toContain('riverside terrain');
-    expect(text).not.toContain('coastal');
+    expect(text).toBe(BARE);
   });
 
-  it('a fresh save now gets the "on <terrain> terrain" clause the dead first leg dropped', async () => {
+  it('a fresh save: no terrain is named', async () => {
     const text = await describeFor({ name: 'Ashford', slug: 'a1', settlement: { config: FRESH } });
-    expect(text).toContain('riverside terrain');
+    expect(text).toBe(BARE);
   });
 
-  it("a dossier-level 'auto' sentinel falls through to the resolved terrain", async () => {
+  it("a dossier-level 'auto' sentinel is never printed", async () => {
     const text = await describeFor({ name: 'Ashford', slug: 'a1', terrain: 'auto', settlement: { config: FRESH } });
-    expect(text).toContain('riverside terrain');
-    expect(text).not.toContain('auto');
+    expect(text).toBe(BARE);
   });
 });
 

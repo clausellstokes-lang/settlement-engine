@@ -41,13 +41,11 @@ const CONFIG_TERRAIN_READ = /config\s*\??\.\s*terrain\b/;
 const ROUTED = Object.freeze([
   { rel: 'src/lib/gallery.js', allowedReceivers: ['row'] },
   { rel: 'src/lib/shareImage.js', allowedReceivers: ['p'] },
-  { rel: 'src/lib/seoDossier.js', allowedReceivers: ['dossier'] },
   { rel: 'src/components/gallery/GalleryDetail.jsx', allowedReceivers: [] },
-  // The crawler-head twin of seoDossier.js (R-4 verify finding: it served the
-  // dead chain, un-'auto'-guarded, to every scraper). Same routed expression;
-  // twin parity is additionally pinned in tests/build/injectGalleryMeta.test.js.
-  { rel: 'api/_galleryMeta.js', allowedReceivers: ['dossier'] },
 ]);
+/** The page's head and the crawler's, its twin: NO TERRAIN AT ALL since the shared link's sentence names none (NEW WORDS 4,
+ *  row 263), so the rule on them is the stricter one: no read of any terrain, by any road. */
+const NONE = Object.freeze(['src/lib/seoDossier.js', 'api/_galleryMeta.js']);
 
 /** Strip block + line comments so prose ABOUT `config.terrain` never trips the scan. */
 function codeOf(abs) {
@@ -117,6 +115,13 @@ describe('P-6 — resolveTerrain is the ONE terrain read on the display surfaces
     const found = [...codeOf(join(ROOT, rel)).matchAll(/([A-Za-z_$][\w$]*)\s*\??\.\s*terrain\b/g)].map((m) => m[1]);
     const unexpected = [...new Set(found)].filter((name) => !allowedReceivers.includes(name));
     expect(unexpected, `${rel} grew a raw terrain read on: ${unexpected.join(', ')}`).toEqual([]);
+  });
+
+  test.each(NONE)('%s reads no terrain at all', (rel) => {
+    const code = codeOf(join(ROOT, rel));
+    expect(code, `${rel} read as empty`).toMatch(/Forged and shared on SettlementForge/);
+    // anchored: the sentence above proves `code` is the live file
+    expect(code).not.toMatch(/terrain/i);
   });
 
   test('THE DENOMINATOR: nothing under src/ OR api/ reads config.terrain any more', () => {
