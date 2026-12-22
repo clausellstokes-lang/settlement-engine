@@ -55,14 +55,16 @@ const CREATE = Object.freeze({
 // name of that town in this file is the new name of the card that bore the old one at ff2447b81 (Zac Chel, Luchtan Coh, Owl Nauat,
 // Akna Tzuc, Ek Hau, Tecpatl Kakupacal, Acamapichtli Tut, Huana Coh, Atl Ox, Oc Ixim; "Iztli Cohuoh" is born on neither tree and stays)
 /** Each fixture's handlers as its record held them before D-2 (the birth at 05013bf60c), agent -> handler, by name. */
+// RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same three towns by seed under their new names, here and below: Chiatzonco was Uaxachuitz,
+// Nordwarden Breitenholz, Charmura Vedavaram (and Periyaner Nandakudi)
 const BEFORE_D2 = Object.freeze({
-  Uaxachuitz: { 'Eleven Eagle': 'Five Grass', 'Iztli Cohuoh': 'One Eagle', 'Eleven Serpent': 'Six Vulture', 'Two Rabbit': 'Seven Eagle', 'Four Flower': 'One Eagle', 'Seven Flower': 'Five Flower' },
-  Breitenholz: { 'Liutgar Gärtner': 'Herbert Schwarz', 'Aleidis Lenz': 'Adela Gärtner' },
-  Vedavaram: { 'Daksha Nair': 'Mohini Desai', 'Ganga Shah': 'Leela Shastri', 'Mohini Dubey': 'Dhara Reddy', 'Saraswati Gupta': 'Omkara Trivedi', 'Dayaram Ghosh': 'Omkara Trivedi', 'Aditya Iyer': 'Dhara Reddy', 'Dhruv Jha': 'Chhaya Nair' },
+  Chiatzonco: { 'Eleven Eagle': 'Five Grass', 'Iztli Cohuoh': 'One Eagle', 'Eleven Serpent': 'Six Vulture', 'Two Rabbit': 'Seven Eagle', 'Four Flower': 'One Eagle', 'Seven Flower': 'Five Flower' },
+  Nordwarden: { 'Liutgar Gärtner': 'Herbert Schwarz', 'Aleidis Lenz': 'Adela Gärtner' },
+  Charmura: { 'Daksha Nair': 'Mohini Desai', 'Ganga Shah': 'Leela Shastri', 'Mohini Dubey': 'Dhara Reddy', 'Saraswati Gupta': 'Omkara Trivedi', 'Dayaram Ghosh': 'Omkara Trivedi', 'Aditya Iyer': 'Dhara Reddy', 'Dhruv Jha': 'Chhaya Nair' },
 });
 /** Each fixture's governing seats as its record held them before D-2 (the birth at 05013bf60c), where a later birth moved them. */
 const SEATS_BEFORE_D2 = Object.freeze({
-  Vedavaram: { 'Daksha Nair': { rank: 3, importance: 'notable', structuralRank: 'inner_circle' }, 'Mohan Desai': { rank: null, importance: 'minor', structuralRank: 'member' } },
+  Charmura: { 'Daksha Nair': { rank: 3, importance: 'notable', structuralRank: 'inner_circle' }, 'Mohan Desai': { rank: null, importance: 'minor', structuralRank: 'member' } },
 });
 /** The town as saved before D-2: the D-2 birth with BEFORE_D2's handlers and SEATS_BEFORE_D2's seats restored. @param {any} t @returns {any} */
 function savedBeforeD2(t) {
@@ -111,13 +113,13 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
   }, 180000);
 
   it('the fixtures: each network\'s leader is the stored handler of the other\'s agents; the record keeps them', () => {
-    expect(uax.name).toBe('Uaxachuitz');
+    expect(uax.name).toBe('Chiatzonco');
     const card = (/** @type {string} */ name) => uax.npcs.find((/** @type {any} */ c) => c.name === name);
     expect(card('Five Grass').memberships.some((/** @type {any} */ m) => m.power === "Thieves' Guild" && m.rank === 1)).toBe(true);
     expect(card('Seven Eagle').memberships.some((/** @type {any} */ m) => m.power === 'The Black Circle' && m.rank === 1)).toBe(true);
     expect(card('Eleven Eagle').allegiance).toMatchObject({ power: 'The Black Circle', handler: String(card('Five Grass').id) });
     expect(card('Two Rabbit').allegiance).toMatchObject({ power: "Thieves' Guild", handler: String(card('Seven Eagle').id) });
-    expect(breit.name).toBe('Breitenholz');
+    expect(breit.name).toBe('Nordwarden');
     const adela = breit.npcs.find((/** @type {any} */ c) => c.name === 'Adela Gärtner');
     expect(adela.memberships.some((/** @type {any} */ m) => m.power === "Thieves' Guild" && m.rank === 1)).toBe(true);
     expect(breit.npcs.some((/** @type {any} */ c) => c.allegiance?.power === 'The Underground' && c.allegiance.handler === String(adela.id))).toBe(true);
@@ -160,7 +162,7 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
   it('the ruling three\'s "through": Vedavaram withholds a rival network\'s leader; Nandakudi keeps a handler who sits in a criminal SEAT', () => {
     const born = (/** @type {number} */ i, /** @type {string} */ settType) => generateSettlementPipeline(birthConfig({ ...CREATE, settType }), null, { seed: `ar28-create-${i}`, customContent: {} });
     const veda = savedBeforeD2(born(430, 'city'));
-    expect(veda.name).toBe('Vedavaram');
+    expect(veda.name).toBe('Charmura');
     const mohini = veda.npcs.find((/** @type {any} */ c) => c.name === 'Mohini Desai');
     expect(mohini.memberships.some((/** @type {any} */ m) => m.power === 'The Black Circle' && m.rank === 1)).toBe(true);
     expect(veda.npcs.find((/** @type {any} */ c) => c.name === 'Daksha Nair').allegiance).toMatchObject({ power: "Thieves' Guild", handler: String(mohini.id) });
@@ -173,7 +175,7 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
     expect(pdfText(WhoRunsThisTown({ dm: /** @type {any} */ (dmPowerViewOf(veda)) }))).toContain("Third · Daksha Nair, the ferryman\n\n · answers to Thieves' Guild\n");
     cleanup();
     const nanda = born(239, 'metropolis');
-    expect(nanda.name).toBe('Nandakudi'); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed place words (N-124 point 5) rename this birth's town
+    expect(nanda.name).toBe('Periyaner'); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed place words (N-124 point 5) rename this birth's town
     const kept = /** @type {any} */ (dmPowerViewOf(nanda)).rulingThree.find((/** @type {any} */ f) => f.name === 'Rakesh Chakravarti');
     expect(kept.answersTo).toEqual({ guild: "Thieves' Guild", handler: 'Dharmaraj Devdas' });
   }, 120000);
