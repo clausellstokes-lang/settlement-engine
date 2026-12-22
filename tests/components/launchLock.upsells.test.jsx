@@ -195,7 +195,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
     expectLockedWithPill(screen.getByText('See Cartographer', { selector: 'button' }));
   });
 
-  it('DeityAssignmentPanel: the free-tier "Upgrade to premium" upsell', () => {
+  it('DeityAssignmentPanel: the free-tier "See Cartographer" upsell', () => {
     DOORS_OPEN.names = ['realm', 'custom-content'];
     setStore({
       settlement: { tier: 'town', config: {} },
@@ -207,10 +207,10 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
     });
     render(<DeityAssignmentPanel />);
     const upsell = screen.getByTestId('deity-assignment-upsell');
-    expectLockedWithPill(within(upsell).getByText('Upgrade to premium', { selector: 'button' }));
+    expectLockedWithPill(within(upsell).getByText('See Cartographer', { selector: 'button' }));
   });
 
-  it('DeityAssignmentPanel: the lapsed renew "Upgrade to premium" is locked, the SHED Remove stays live', () => {
+  it('DeityAssignmentPanel: the lapsed renew "See Cartographer" is locked, the SHED Remove stays live', () => {
     DOORS_OPEN.names = ['realm', 'custom-content'];
     setStore({
       settlement: {
@@ -228,12 +228,12 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
     });
     render(<DeityAssignmentPanel />);
     expect(screen.getByTestId('deity-assignment-readonly')).toBeTruthy();
-    expectLockedWithPill(screen.getByText('Upgrade to premium', { selector: 'button' }));
+    expectLockedWithPill(screen.getByText('See Cartographer', { selector: 'button' }));
     // Removing owned faith content is not a purchase.
     expectLiveWithoutPill(screen.getByTestId('lapsed-clear-patron'));
   });
 
-  it('EventComposerDeityField: the patron and cult "Upgrade to premium" upsells', () => {
+  it('EventComposerDeityField: the patron and cult "See Cartographer" upsells', () => {
     DOORS_OPEN.names = ['realm', 'custom-content'];
     const props = {
       settlement: { tier: 'town', config: {} },
@@ -249,7 +249,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
     };
     for (const type of ['SET_PRIMARY_DEITY', 'IMPOSE_CULT']) {
       render(<EventComposerDeityField type={type} {...props} />);
-      expectLockedWithPill(screen.getByText('Upgrade to premium', { selector: 'button' }));
+      expectLockedWithPill(screen.getByText('See Cartographer', { selector: 'button' }));
       cleanup();
     }
   });
