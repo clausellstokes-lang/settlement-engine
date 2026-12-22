@@ -38,7 +38,7 @@ function rulingWord(s) {
 // [seed, the word that must not print, the word that prints]
 const CURED = [
   ['r2r-thorp-58', 'Adequate', 'Strained'],
-  ['r2s-plague_onset-thorp-3', 'Surplus', 'Adequate'],
+  ['r2s-plague_onset-thorp-3', 'Strong', 'Adequate'], // RE-AIMED 2026-12-22 (RUN 2, row 503): the highest mark prints "Strong" (was 'Surplus')
   ['r2r-hamlet-0', 'Adequate', 'Strained'],
 ];
 // [seed, the word that still prints]
@@ -47,7 +47,10 @@ const CURED = [
 // bands 'surplus' with no cap (`rulingAuthorityCapOf` null: 95 149). The original word kept (was r2r-city-27)
 // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): r2r-city-95's lit composite bands
 // 'adequate'; of r2r-city 0..199 the one whose row bands 'surplus' with no cap is r2r-city-149 (the flip's second).
-const KEPT = [['r2r-city-149', 'Surplus'], ['r2r-hamlet-10', 'Adequate'], ['r2s-succession_void-city-0', 'Strained']];
+// RE-AIMED 2026-12-22 (RUN 2, the same premise under the law of the seat, AB-20): r2r-city-149's composite bands 'adequate'; of r2r-city 0..199 the one
+// whose row bands 'surplus' with no cap is r2r-city-39 (was r2r-city-149), and by row 503 that mark prints "Strong".
+// r2r-hamlet-10 bands 'surplus' too, and no r2r-hamlet of 0..199 bands 'adequate' with no cap; r2r-village-0 is the lowest r2r-village that does.
+const KEPT = [['r2r-city-39', 'Strong'], ['r2r-village-0', 'Adequate'], ['r2s-succession_void-city-0', 'Strained']];
 const WORD = new Map();
 beforeAll(async () => {
   await loadGenerationLawPayloads();
