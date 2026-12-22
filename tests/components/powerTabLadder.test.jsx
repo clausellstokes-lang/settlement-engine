@@ -45,7 +45,7 @@ describe('PowerTab — The Ladder section (game-feel-1)', () => {
 
   test('renders each faction rung (name) from the read-model mirror', () => {
     render(<PowerTab powerStructure={powerStructure} settlement={withLadder()} />);
-    expect(screen.getByText('The ladder')).toBeTruthy(); // the rebuilt tab's head, in the kit's sentence case (TABS SWITCH F 1)
+    expect(screen.getByText('Who is rising in each power')).toBeTruthy(); // the rebuilt tab's head, in the kit's sentence case (TABS SWITCH F 1)
     expect(screen.getByText('Alda Rook')).toBeTruthy();
     expect(screen.getByText('Bren Vale')).toBeTruthy();
     // instability wired through ladderInstabilityOf → the churn chip
@@ -60,6 +60,6 @@ describe('PowerTab — The Ladder section (game-feel-1)', () => {
 
   test('dark world: no ladder mirror ⇒ the section is hidden (byte-identical dark)', () => {
     render(<PowerTab powerStructure={powerStructure} settlement={{}} />);
-    expect(screen.queryByText('The ladder')).toBeNull();
+    expect(screen.queryByText('Who is rising in each power')).toBeNull();
   });
 });

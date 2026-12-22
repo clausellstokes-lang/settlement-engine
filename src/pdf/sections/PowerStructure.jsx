@@ -31,6 +31,7 @@ import { StateProse } from '../primitives/StateProse.jsx';
 import { governingModifierWordsOf } from '../../domain/display/governingModifierWords.js';
 import { WhoRunsThisTown } from './WhoRunsThisTown.jsx';
 import { governanceAccountOf } from '../../domain/display/governanceAccount.js';
+import { stabilityPrinted } from '../../domain/display/stabilityWords.js';
 
 export function PowerStructure({ settlement, narrativeMode, vm, stateProse, primaryStress = null, voices = null }) {
   const p = vm.power;
@@ -73,7 +74,7 @@ export function PowerStructure({ settlement, narrativeMode, vm, stateProse, prim
         <View style={{ flex: 1, padding: 6, backgroundColor: swatch['#FAF3E8'], border: `0.4pt solid ${palette.border}`, borderRadius: 2 }}>
           <Text style={{ ...type.label, fontSize: pt['7'], color: palette.muted }}>STABILITY</Text>
           <Text style={{ ...type.body_em, fontSize: pt['11'], color: palette.ink, marginTop: 1 }}>
-            {cap(p.stability) || '–'}
+            {cap(stabilityPrinted(p.stability)) || '–'}
           </Text>
         </View>
         {p.head && <GovernmentHead head={p.head} modifier={governingModifier} />}

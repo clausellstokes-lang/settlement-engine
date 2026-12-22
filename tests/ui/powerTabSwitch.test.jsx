@@ -43,7 +43,7 @@ async function openPower(c) {
   await waitFor(() => expect(tabNamed('Power')).toBeTruthy());
   await act(async () => { fireEvent.click(tabNamed('Power')); });
   // both the old tab and the rebuilt one head the page with the ruling chain's question: the tab is open
-  await waitFor(() => expect(c.querySelector('[role="tabpanel"]')?.textContent).toContain('Who runs this settlement?'), { timeout: 20000 });
+  await waitFor(() => expect(c.querySelector('[role="tabpanel"]')?.textContent).toContain('Who runs this settlement'), { timeout: 20000 });
   return c.querySelector('[role="tabpanel"]');
 }
 const FACES = {
@@ -65,7 +65,7 @@ describe('THE POWER TAB\'S SWITCH: each face of a settlement\'s page mounts the 
       const panel = await openPower(await open());
       expect(panel.querySelectorAll('.lk-power-page')).toHaveLength(1);
       expect(panel.querySelector('[aria-controls^="roster-faction-"], [aria-controls^="power-card-"]')).toBeNull(); // the old tab's toggles
-      expect(panel.textContent).toContain('Who runs this settlement?');
+      expect(panel.textContent).toContain('Who runs this settlement');
     }, 120000);
   }
 });

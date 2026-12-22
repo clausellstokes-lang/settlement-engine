@@ -35,6 +35,7 @@ import { factionArchetype } from '../factionArchetypes.js';
 import { powerNameInSentence } from '../display/powerSentenceName.js';
 import { seatsByHolder } from '../seat/seatLaw.js';
 import { holderOf } from '../seat/holderOfSeat.js';
+import { seatVacantOf } from '../seat/governmentRecord.js';
 
 /** @typedef {import('../rulingPower.js').RulingPowerSettlement} RulingPowerSettlement */
 /** @typedef {import('../rulingPower.js').RulingFaction} RulingFaction */
@@ -66,7 +67,7 @@ import { holderOf } from '../seat/holderOfSeat.js';
  * @returns {{ holder: StrataFaction, person: import('./seatHolder.js').SeatNpc | null } | null}
  */
 function rulingHouseApartOf(settlement, options) {
-  if (!settlement || !seatsByHolder(settlement)) return null;
+  if (!settlement || seatOf(settlement) || !seatsByHolder(settlement)) return null; // a record that names its seat has the power itself for its marked row (GOVERNMENT ONE 6)
   const governing = governingFactionOf(settlement);
   if (!governing || (Array.isArray(governing.modifiers) && governing.modifiers.includes('vacant'))) return null;
   const audience = options?.audience === 'owner' ? 'owner' : 'reader';
@@ -93,6 +94,14 @@ function rulingHouseApartOf(settlement, options) {
  * the typecheck ratchet's own instruction (fix them; do not widen the baseline).
  * @typedef {RulingPowerSettlement & { npcLadder?: unknown, npcs?: unknown }} RulingChainSettlement
  */
+
+/** The seat as the record names it (`seat/governmentRecord.js`), or null. @param {unknown} settlement @returns {{ kind?: string, vacant?: boolean } | null} */
+function seatOf(settlement) {
+  const seat = /** @type {{ powerStructure?: { seat?: unknown } | null } | null | undefined} */ (settlement)?.powerStructure?.seat;
+  return seat && typeof seat === 'object' ? /** @type {{ kind?: string, vacant?: boolean }} */ (seat) : null;
+}
+/** A power's kind: the seat's own for the power in it (never worked out from its row), else the row's. @param {unknown} settlement @param {StrataFaction} f */
+const kindOf = (settlement, f) => (f?.isGoverning === true && seatOf(settlement)?.kind) || factionArchetype(f);
 
 /** @typedef {'ruler'|'contender'} PowerRole */
 
@@ -202,7 +211,7 @@ export function derivePowerStrata(settlement, options) {
     pushPower({
       ...(apart && governing ? { seatOf: nameOf(governing) } : {}),
       name,
-      archetype: factionArchetype(ruler),
+      archetype: kindOf(settlement, ruler),
       power: num(ruler.power),
       powerLabel: ruler.powerLabel || '',
       role: 'ruler',
@@ -229,7 +238,7 @@ export function derivePowerStrata(settlement, options) {
     return {
       faction: f,
       name,
-      archetype: factionArchetype(f),
+      archetype: kindOf(settlement, f),
       power: num(f.power),
       powerLabel: f.powerLabel || '',
       isPower: !!name && powerNames.has(name),
@@ -413,7 +422,7 @@ export function rulingChainOf(settlement, options) {
   // (the royal branch's 'Noble Claimant …'); a pool-named claimant carries no
   // claimant marker, so the line then says only that the succession is unsettled.
   // When R13's typed missing-seat stressor family lands, the view keys on THAT.
-  const vacant = !!governing && Array.isArray(governing.modifiers) && governing.modifiers.includes('vacant');
+  const vacant = !!governing && (seatVacantOf(settlement) || (Array.isArray(governing.modifiers) && governing.modifiers.includes('vacant')));
   // R6 (READER 124b; the chair's ruling of 20:40 UTC on 2026-11-29): a renamed power answers by its stored `kind.claimant`
   const claimants = vacant ? factions.filter((f) => powerKindOf(f)?.claimant ?? CLAIMANT_NAMED.test(nameOf(f))).map((f) => nameOf(f)) : [];
   // U7: under the seat law the ruling house is the holder where it stands apart from the form; else the governing row
@@ -473,7 +482,7 @@ export function rulingChainOf(settlement, options) {
       absence = {
         kind: /** @type {'unrecorded'} */ ('unrecorded'),
         claimants: [],
-        line: 'No named seat-holder stands in the record. The chain ends, honestly, at the power.',
+        line: 'No holder recorded.',
       };
     }
   }
