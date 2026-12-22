@@ -16,6 +16,9 @@ const asServer = async (sql, params) => {
 };
 const grant = (amount, source, metadata, until = null) => asServer('select public.system_grant_credits($1, $2, $3, $4::jsonb, $5) as r', [BUYER, amount, source, JSON.stringify(metadata), until]);
 const pack = (amount, session) => grant(amount, 'purchase', { stripe_session_id: session });
+const STAFF = '24610000-0000-4000-8000-000000000002';
+/** Staff's own hand: a number given to the account, or taken from it. */
+const staff = (delta) => asServer('select public.service_adjust_credits($1, $2, $3) as r', [STAFF, BUYER, delta]);
 const month = (invoice, days = 30) => grant(30, 'monthly_allowance', { stripe_invoice_id: invoice }, new Date(Date.now() + days * 86_400_000).toISOString());
 const ends = (invoice) => q("update public.credit_ledger set expires_at = now() - interval '1 minute' where metadata->>'stripe_invoice_id' = $1", [invoice]);
 const back = (key) => asServer("select public.system_clawback_credits($1, 'full_refund') as r", [key]);
@@ -38,7 +41,7 @@ const paid = async () => (await q("select g.metadata->>'stripe_invoice_id' as of
 
 beforeAll(async () => {
   ({ db } = await bootHostedChain());
-  await db.exec(`insert into auth.users (id, email) values ('${BUYER}', 'buyer@example.test');`);
+  await db.exec(`insert into auth.users (id, email) values ('${BUYER}', 'buyer@example.test'), ('${STAFF}', 'staff@example.test'); update public.profiles set role = 'admin' where id = '${STAFF}';`);
 }, PGLITE_BOOT_TIMEOUT_MS);
 beforeEach(async () => {
   await db.exec('delete from public.credit_spend_allocations; delete from public.credit_grant_idempotency; delete from public.credit_ledger; delete from public.credit_transactions; update public.profiles set credits = 0;');
@@ -158,6 +161,22 @@ describe('what an account owes is paid once', () => {
     const took = await q("select coalesce(g.metadata->>'stripe_invoice_id', 'lasting') as of, sum(a.amount)::int as n from public.credit_spend_allocations a join public.credit_ledger s on s.id = a.spend_id join public.credit_ledger g on g.id = a.grant_id where s.source = 'narrative' and s.created_at > (select created_at from public.credit_ledger where metadata->>'stripe_session_id' = 'cs_2') group by 1 order by 1");
     expect(took).toEqual([{ of: 'in_a', n: 30 }, { of: 'in_b', n: 10 }, { of: 'lasting', n: 20 }]);
     expect(await balance()).toBe(5);
+  });
+
+  it('what staff take from an account that has a month alone is paid by that month, and the next is whole', async () => {
+    await month('in_1');
+    expect(await staff(-10)).toMatchObject({ prev: 30, next: 20, delta: -10 });
+    expect([await balance(), await shown(), await paid()]).toEqual([20, 20, [['in_1', 10]]]);
+    expect(await press(1000)).toBe(20);
+    await ends('in_1');
+    expect([await balance(), await live('in_2'), await live('in_3'), await balance()]).toEqual([0, 30, 30, 0]);
+    // What they give stands, and what they take from credits that last is taken from those.
+    await staff(25);
+    await month('in_4');
+    await staff(-10);
+    expect([await balance(), (await paid()).length]).toEqual([45, 1]);
+    await ends('in_4');
+    expect(await balance()).toBe(15);
   });
 
   it('nobody runs the payment by itself: not a visitor, an account or the server', async () => {

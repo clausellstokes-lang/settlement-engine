@@ -84,6 +84,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   and on a read or a write refused then; eleven plants red, taken out. No line of a function moved.
 - (A) HELD: a correction after a return is written in the name of staff whose account stands (deductReferralCredits, deductFounderCredits; no
   other function of this seat picks staff by role). One case over both roads, red before it; four plants red, taken out.
+- (B: 246) HELD: what staff take from an account that has a month alone is paid by that month, once: service_adjust_credits, restated from 103,
+  its last body, with the one settling line. One case in debtPaidOnce, red before it; one plant red, taken out.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
@@ -104,6 +106,7 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - create-checkout/index.test.ts, five stubs: no purchase was paid with the token. No assertion moved. Cause: the point above.
 - creditsOfAReturnedPayment, my own case of a month: what is owed past the pack is nought once a later month has paid it. Cause: the point above.
 - stripe-webhook/index.test.ts, two stubs know the filter of a standing account. No assertion moved. Cause: the point on staff's name.
+- tests/lint/.migration-searchpath-baseline.json: the row of service_adjust_credits is taken out (the list may only shrink; 246 names its search path).
 
 ## FOR STRIKING
 - none

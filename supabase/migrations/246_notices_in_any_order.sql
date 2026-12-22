@@ -14,7 +14,8 @@
 --
 -- WHAT AN ACCOUNT OWES IS PAID ONCE. _settle_credit_debt(uuid), new, granted to no role, runs at the end of the reversal and
 -- at the end of system_grant_credits(uuid, integer, text, jsonb, timestamptz), restated from 240, its last body, with that
--- one line, its grants as 240 left them. Where the account's lasting credits stand below nought, its running credits that
+-- one line, its grants as 240 left them; and at the end of service_adjust_credits(uuid, uuid, integer, text), restated from 103,
+-- its last body, with that one line, its search path as 111 and its grants as 212 left them. Where the account's lasting credits stand below nought, its running credits that
 -- end pay for good, the one that ends first first: a spend taken from that grant, and beside it a lasting grant of the same
 -- number. The two come to nought, so the balance is the same at that moment; no row is changed, only added.
 --
@@ -23,7 +24,7 @@
 -- with nothing of the settlement in it. A row that was not paid is deleted as before. dossier_purchases.settlement may be
 -- null for it.
 --
--- @rollback: restate system_clawback_credits from 190, system_grant_credits from 240 and purge_dossier_purchases from 122;
+-- @rollback: restate system_clawback_credits from 190, system_grant_credits from 240, service_adjust_credits from 103 (its search path from 111) and purge_dossier_purchases from 122;
 -- drop function public._settle_credit_debt(uuid); the pairs it wrote stand (each comes to nought). Delete the rows of
 -- dossier_purchases whose settlement is null, then set the column not null. Until then no other data moves.
 -- ----------------------------------------------------------------------------
@@ -95,7 +96,7 @@ $$;
 revoke all on function public._settle_credit_debt(uuid) from public, anon, authenticated, service_role;
 
 comment on function public._settle_credit_debt(uuid) is
-  'Granted to no role; runs inside system_clawback_credits and system_grant_credits (246). Where an account''s lasting credits stand below nought, its running credits that end pay for good, the one that ends first first: a spend allocated to that grant and a lasting grant of the same number, source debt_payment, which come to nought together. Answers how much was paid.';
+  'Granted to no role; runs inside system_clawback_credits, system_grant_credits and service_adjust_credits (246). Where an account''s lasting credits stand below nought, its running credits that end pay for good, the one that ends first first: a spend allocated to that grant and a lasting grant of the same number, source debt_payment, which come to nought together. Answers how much was paid.';
 
 -- ── A payment's credits go back ─────────────────────────────────────────────
 create or replace function public.system_clawback_credits(
@@ -390,6 +391,109 @@ revoke all on function public.system_grant_credits(
 grant execute on function public.system_grant_credits(
   uuid, integer, text, jsonb, timestamptz
 ) to service_role;
+
+-- ── Staff's correction: 103's body ──────────────────────────────────────────
+create or replace function public.service_adjust_credits(
+  actor_user uuid,
+  target_user uuid,
+  delta integer,
+  reason text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  prev_balance integer;
+  effective_delta integer;
+  new_balance integer;
+begin
+  perform public._assert_service_admin_actor(actor_user);
+
+  if target_user is null then
+    raise exception 'target_user is required';
+  end if;
+  if delta is null or delta = 0 then
+    raise exception 'delta must be a non-zero integer';
+  end if;
+  if abs(delta) > 100000 then
+    raise exception 'delta exceeds per-call limit (100000)';
+  end if;
+
+  -- Serialize against concurrent balance writers: spend_credits (018) opens by
+  -- locking the spender's profiles row FOR UPDATE, so taking the same lock here
+  -- makes the read-compute-write below atomic w.r.t. user spends and other
+  -- admin adjustments.
+  perform 1 from public.profiles where id = target_user for update;
+  if not found then
+    raise exception 'target profile not found';
+  end if;
+
+  -- Ledger truth, not the legacy cached counter.
+  prev_balance := public.get_credit_balance(target_user);
+
+  -- Clamp: a refund/deduction never drives the balance below zero (the edge
+  -- function's previous Math.max(0, prev + delta) behavior, kept).
+  effective_delta := greatest(delta, -greatest(prev_balance, 0));
+
+  if effective_delta = 0 then
+    return jsonb_build_object(
+      'prev', prev_balance,
+      'next', prev_balance,
+      'delta', 0,
+      'requested_delta', delta
+    );
+  end if;
+
+  insert into public.credit_ledger (user_id, kind, amount, source, metadata)
+  values (
+    target_user,
+    case when effective_delta > 0 then 'grant' else 'spend' end,
+    abs(effective_delta),
+    'admin_adjust',
+    jsonb_build_object(
+      'admin_actor', actor_user,
+      'previous_balance', prev_balance,
+      'requested_delta', delta,
+      'reason', reason
+    )
+  );
+
+  insert into public.credit_transactions (user_id, amount, reason)
+  values (target_user, effective_delta, 'admin_adjust');
+
+  perform public._settle_credit_debt(target_user);  -- 246: what the account owes is paid once
+
+  new_balance := public.get_credit_balance(target_user);
+
+  update public.profiles
+    set credits = new_balance,
+        updated_at = now()
+    where id = target_user;
+
+  insert into public.admin_actions
+    (actor_id, target_id, action, before_value, after_value, reason)
+  values (
+    actor_user,
+    target_user,
+    'admin_adjust_credits',
+    jsonb_build_object('credits', prev_balance),
+    jsonb_build_object('credits', new_balance, 'delta', effective_delta),
+    reason
+  );
+
+  return jsonb_build_object(
+    'prev', prev_balance,
+    'next', new_balance,
+    'delta', effective_delta,
+    'requested_delta', delta
+  );
+end;
+$$;
+
+revoke all on function public.service_adjust_credits(uuid, uuid, integer, text) from public, anon, authenticated;
+grant execute on function public.service_adjust_credits(uuid, uuid, integer, text) to service_role;
 
 -- ── A paid token's mark ─────────────────────────────────────────────────────
 alter table public.dossier_purchases alter column settlement drop not null;
