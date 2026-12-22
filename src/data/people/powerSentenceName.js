@@ -15,6 +15,7 @@
 import { boughtHallOldName } from '../boughtHallNames.js';
 import { blocPlural } from '../blocNames.js'; // the governments, ONE 13: the number of a bloc's new name
 import { basePowerWordsOf } from '../basePowerNames.js'; // the simpler names' article and number (a data leaf, no import)
+import { governmentPersonOf, personWord } from './governmentPerson.js'; // "the Warrior Queen": her, never its
 
 /**
  * Every power name the estate writes with a slash or a bracket, and its prose form (the record's label is untouched).
@@ -183,7 +184,9 @@ export function pluralPowerName(name) {
  * hands both forms; the name chooses. @param {unknown} name @param {string} one @param {string} many @returns {string}
  */
 export function powerVerb(name, one, many) {
-  return pluralPowerName(name) ? many : one;
+  if (pluralPowerName(name)) return many;
+  const person = governmentPersonOf(name); // "the Warrior Queen" takes "her", never "its"
+  return person ? personWord(one, many, person) : one;
 }
 
 /**

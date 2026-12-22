@@ -85,7 +85,7 @@ import { powerNameInSentence, powerSentenceName, withBornPowerLine, withPossessi
 import { wallsAnswered } from '../../defense/defenseFacts.js';
 import { defenceOf } from '../../facts/defence.js';
 import { marketOf } from '../../facts/market.js';
-import { crisisAnswered } from '../../crisis/crisisFacts.js'; import { printedRuleNameOf } from '../../seat/seatRead.js';
+import { crisisAnswered } from '../../crisis/crisisFacts.js'; import { printedRuleNameOf } from '../../seat/seatRead.js'; import { withRulerPronouns } from './rulerPronouns.js';
 import { factsAnswered } from '../../facts/factsAnswered.js'; import { shapeYieldingKey } from '../../facts/shapingEvent.js'; // BAR4-HISTORY T1-SHAPE
 
 /** @typedef {import('./legibilityRung.js').LegibilityRung} LegibilityRung */
@@ -2202,10 +2202,10 @@ export function generalStateProse(settlement, readings = {}, options = {}) {
         ...[...new Set((Array.isArray(readings.clockIds) ? readings.clockIds : [])
           .map((id) => escalationClockPoolKey(id)).filter(Boolean))]
           .map((key) => (key
-            ? legibilityRung('', withPossessiveTurnedLine(composeStateProse(CORPUS, 'DS-HK-1', {
+            ? legibilityRung('', withRulerPronouns(withPossessiveTurnedLine(composeStateProse(CORPUS, 'DS-HK-1', {
               ...options, slots: { ...slots, governing: properFill(rules) },
               spineKey: key, candidates: generalStateProseCandidates('DS-HK-1', readings),
-            }), rules), [])
+            }), rules), rules), [])
             : null)),
       ].filter((line) => line && line.sentence)),
     }),

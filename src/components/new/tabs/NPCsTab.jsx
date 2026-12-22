@@ -127,7 +127,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
     <>
       <p className="lk-entry__lead lk-people-line">
         <span className="lk-entry__name">{c.shownName}</span>
-        {c.titled ? <span className="lk-people-title">{c.titled}</span> : !c.cardDoor && npc.title ? <span className="lk-people-title">{npc.title}</span> : null}
+        {c.titled ? <span className="lk-people-role">{c.titled}</span> : !c.cardDoor && npc.title ? <span className="lk-people-title">{npc.title}</span> : null}
         {c.hasSubline && c.honorific ? <span className="lk-people-role">{c.honorific}</span> : null}
         {c.cardLineTail || ownWords ? (
           <span className="lk-people-parts">
@@ -135,7 +135,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
             {/* NO LINE BEGINS WITH THE SEPARATING DOT (FIXES 6, (T7b); the owner's word of 2026-12-19, "Do fix 7"): each dot is a run of its
                 own held to the word before it (PARTS_DOT), the line folding after the plain space that follows it; the words as before */}
             {c.showRoleArchetype ? <>{c.born || c.nativeRole ? PARTS_DOT : ''}{`${c.roleArchetype} archetype`}</> : ''}
-            {c.cardLineTail && ownWords ? (c.born && !c.showRoleArchetype ? ' ' : PARTS_DOT) : ''}
+            {c.cardLineTail && ownWords ? PARTS_DOT : ''}
             {c.cardDoor && <span className="lk-people-house"><EntityLink id={c.cardDoor.id} type={c.cardDoor.type} fallback={houseNameShownIn(c.cardDoor.name, settlement)} verbatim style={LOOK_LINK_STYLE} /></span>}
             {c.cardDoor && c.cardPowerTail ? PARTS_DOT : ''}
             {c.cardPowerTail && <span className="lk-people-standing">{c.cardPowerTail}</span>}

@@ -70,8 +70,11 @@ export function personShownOf(settlement, card) {
 /** Everyone as a page prints them. @param {any} settlement @returns {any[]} */
 export const peopleShownOf = (settlement) => (Array.isArray(settlement?.npcs) ? settlement.npcs : []).map((/** @type {any} */ card) => personShownOf(settlement, card));
 
-/** "Born to the title.": the line that stands where another person's says the house they come from. */
+/** "Born to the title.": where it stands on a line of its own, in the place of the house another person comes from. */
 export const BORN_TO_IT = 'Born to the title.';
+/** The same as one part of a line ("Vilbirg Weise, Queen \u00b7 born to the title \u00b7 first of Military"), and where that line opens with it. */
+export const BORN_IN_LINE = 'born to the title';
+export const BORN_OPENS_LINE = 'Born to the title';
 /** The seat's own card, as a birth mints it (representatives.js :: SEAT_CARD_ID). */
 const CROWN_FACE = 'npc_seat';
 /**
