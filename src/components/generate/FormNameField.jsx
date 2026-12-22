@@ -54,7 +54,7 @@ export default function FormNameField({ locked = false }) {
         />
         {parts && <parts.DieMark label="Regenerate name" onPress={() => { updateConfig({ customName: '' }); draw(); }} />}
       </div>
-      {typed && <p className="sg-help-line">{LIMIT - typed.length} characters left</p>}
+      {typed && <p className="sg-help-line">{LIMIT - typed.length} of {LIMIT} characters left</p>}
     </div>
   );
 }

@@ -64,7 +64,7 @@ describe('the name\'s line', () => {
     type('Ashford');
     press('Greek-inspired');
     expect([line().value, typed()]).toEqual(['Ashford', 'Ashford']);
-    expect(container.querySelector('.cr-found').textContent).toMatch(/18 characters left/);
+    expect(container.querySelector('.cr-found').textContent).toMatch(/18 of 25 characters left/);
     type('');
     expect([line().value, line().placeholder]).toEqual(['', 'Random name']);
     fireEvent.blur(line());
