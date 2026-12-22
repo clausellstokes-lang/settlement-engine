@@ -76,6 +76,7 @@ describe('textOf', () => {
     // chair's cures of 15:35 declare six bare ones (fish dominant [6]-[8] `trade at work: fish`, arcane dominant [7]-[9]
     // `trade at work: arcane`): 40 + 6 = 46. No existing row changed shape.
     // 290 -> 293 (L2, the chair's three fish twins of 17:13; re-keyed by identity): the twins of fish dominant [6]-[8] join.
-    expect(rows.filter((r) => typeof r === 'object').length).toBe(293);
+    // 293 -> 301 (CULTURES WIRE, 2026-12-22): the West- and the East-African-inspired arrival lines join, four declared rows each.
+    expect(rows.filter((r) => typeof r === 'object').length).toBe(301);
   });
 });

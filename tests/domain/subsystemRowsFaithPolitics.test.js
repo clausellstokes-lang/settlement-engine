@@ -189,7 +189,7 @@ describe('faith-politics rows: the declared vocabulary is traced to its module',
     // every tick regardless of the flag, so it can never witness the chooser.
     expect([...row.aliveness.stateKeys]).toEqual([]);
     expect(source('src/domain/worldPulse/pulseKernel.js'), 'the unconditional factionStates writer moved; re-check the stateKeys refusal above')
-      .toContain('ensureFactionStates(worldState, snapshot');
+      .toContain('worldState = ensureFactionStates(withSeatKeysFolded(worldState, snapshot), snapshot'); // GOVERNMENT ONE 12: the writer folds a saved Realm's council keys first
   });
 
   test('the ledger-only rows name a sidecar their module writes, and claim no event they cannot emit', () => {

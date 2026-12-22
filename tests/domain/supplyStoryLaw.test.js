@@ -323,7 +323,9 @@ describe('BIRTH-2: the seed picks the supply story; every part of the page tells
     /** @param {string} d @returns {string[]} */
     const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : /\.(js|jsx)$/.test(e.name) ? [path.join(d, e.name)] : []));
     const PICKS = /\b(?:groundPicksAtBirth|boughtAtBirth|ventureAtBirth|seedPicks|BIRTH_PICKS|birthPicksOn)\b/;
-    const askers = walk(root).filter((f) => PICKS.test(fs.readFileSync(f, 'utf8'))).map((f) => path.relative(root, f)).sort();
+    // a comment that names a pick asks none (townEdit/importFit.js says which writer takes a chance)
+    const codeOnly = (/** @type {string} */ src) => src.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/^\s*\/\/.*$/gm, ' ');
+    const askers = walk(root).filter((f) => PICKS.test(codeOnly(fs.readFileSync(f, 'utf8')))).map((f) => path.relative(root, f)).sort();
     expect(askers, 'the files that name the birth\'s picks').toEqual(['domain/facts/supplyStory.js', 'generators/resourceGenerator.js']);
     // the readers at print name no seed
     const READERS = ['domain/facts/supplyStory.js', 'domain/facts/houseInputAtHand.js', 'domain/display/validationOnPage.js', 'domain/display/crisisStoppedRow.js', 'components/new/tabs/ResourcesTab.jsx'];

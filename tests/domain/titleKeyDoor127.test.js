@@ -74,6 +74,14 @@ describe('127-17 (1): the door', () => {
  * file, reds here until it reads through the door or is listed with its reason.
  */
 const EXEMPT = Object.freeze({
+  // 2026-12-22, the program's builds since, each read at its line
+  'src/components/townPages/TownPersonPage.jsx': { count: 1, reason: 'the maker\'s own choice: whether the card\'s role is one of the list\'s rows (the row prints in its words, a typed one as typed)' },
+  'src/domain/dossier/dossierSearch.js': { count: 2, reason: 'the search over the printed words: the words the page shows are what it must find' },
+  'src/domain/seat/readerFace.js': { count: 3, reason: 'inert: TRADE_TITLE (guildmaster, kingpin, crime, thief) holds none of 127\'s words' },
+  'src/domain/townEdit/houseCrisis.js': { count: 1, reason: 'the row castPowers.js reads: ofTheLine holds "the lord" and "the monarch", no face of 127' },
+  'src/domain/townEdit/personAttribute.js': { count: 1, reason: 'not a test: the title names the pool of lines the page offers (`titlePoolName`)' },
+  'src/foundry/journalPages.js': { count: 1, reason: 'a title already inside the printed name is not printed twice; form and face alike' },
+  'src/generators/people/nameMaker.js': { count: 1, reason: 'inert: elder, eldest, headman: "the elder priest" and "the elder priestess" alike' },
   'src/components/new/npcComponents.jsx': { count: 1, reason: 'NPC_ROLE_ARCHETYPES holds role KEYS ("Mayor"), never a face or a form' },
   'src/components/new/tabs/peopleView.js': { count: 1, reason: 'the proving twin of npcComponents.jsx (the people\'s roll, JOIN CURES 4): NPC_ROLE_ARCHETYPES holds role KEYS ("Mayor"), never a face or a form' },
   'src/data/people/personMention.js': { count: 1, reason: 'inert: /^the\\s/ and role-to-role equality (every face and every form begins "the ")' },

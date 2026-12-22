@@ -30,12 +30,14 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
 /** The trade-route <option> values the user can actually pick, read from the
  *  panel's own source. Anchored on the `config.tradeRouteAccess` binding so the
- *  scan cannot silently pick up a different <Sel>. */
+ *  scan cannot silently pick up a different row. */
 function panelRouteOptions() {
   const src = readFileSync(join(ROOT, 'src/components/ConfigurationPanel.jsx'), 'utf8');
-  const block = src.match(/value=\{config\.tradeRouteAccess\}[\s\S]*?<\/Sel>/);
-  expect(block, 'the tradeRouteAccess <Sel> block is no longer findable in ConfigurationPanel.jsx').toBeTruthy();
-  return [...block[0].matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
+  const row = src.match(/options=\{(\w+)\} chosen=\{is\(config\.tradeRouteAccess\)\}/);
+  expect(row, 'the tradeRouteAccess row of choices is no longer findable in ConfigurationPanel.jsx').toBeTruthy();
+  const block = src.match(new RegExp(`const ${row[1]}=[^\\n]*`));
+  expect(block, 'the list the row is handed is no longer findable in ConfigurationPanel.jsx').toBeTruthy();
+  return [...block[0].matchAll(/\['(\w+)','/g)].map((m) => m[1]);
 }
 
 describe('tradeRouteSemantics — canonical mapping', () => {

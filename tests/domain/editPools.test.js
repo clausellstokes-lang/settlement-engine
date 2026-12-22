@@ -177,10 +177,11 @@ function commoditySource() {
 /** The terrain `option` values the wizard renders, read from the component's own source. */
 function wizardTerrainValues() {
   const text = readFileSync(join(ROOT, WIZARD_REL), 'utf8');
-  const start = text.indexOf('<Lbl topic="terrain">');
-  const end = text.indexOf('</Sel>', start);
-  const block = text.slice(start, end);
-  return [...block.matchAll(/<option value="([^"]+)"/g)].map((hit) => hit[1]);
+  // the form's rows of words since 2026-12-22: the list the "Terrain" row is handed
+  expect(text).toMatch(/<ChoiceGroup label="Terrain" options=\{TERRAIN_CHOICES\}/);
+  const start = text.indexOf('const TERRAIN_CHOICES=');
+  const block = text.slice(start, text.indexOf('\n', start));
+  return [...block.matchAll(/\['(\w+)','/g)].map((hit) => hit[1]);
 }
 
 /** Every JavaScript and JSX source file under a directory, with its text. */

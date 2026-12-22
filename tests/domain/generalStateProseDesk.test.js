@@ -974,7 +974,7 @@ describe('DS-GEN-2 — one line per standing quarrel', () => {
   it('the parties fill faction and faction2, and a nameless party drops its variant', () => {
     const named = draw({ conflicts: [conflict('high')] }).conflicts[0];
     expect(named).toContain('The Grey Council');
-    expect(named).toContain('The Independent Bloc');
+    expect(named).toContain('the Independent Bloc'); // row 1450: a power's own article is small inside a sentence
     // EVERY DS-GEN-2 variant names both factions, so a conflict with no parties has no
     // eligible variant at all and the pool falls silent — anchored liveness, not a stub.
     expect(draw({ conflicts: [{ intensity: 'high' }] }).conflicts[0]).toBeNull();
