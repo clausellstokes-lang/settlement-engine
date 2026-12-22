@@ -135,9 +135,9 @@ describe("section sweep — no literal ', ' text node on sparse data", () => {
       },
     };
     const texts = collectText(AIAppendix({ settlement: SPARSE, narrativeMode: true, vm }));
-    expect(texts.filter(t => t === '–')).toHaveLength(2);
-    expect(texts).toContain('Mira Veld');
-    expect(texts).toContain('Harbor Guild');
+    // each connection is one sentence (row 1581), its missing end the dash
+    expect(texts).toContain('Mira Veld owes –');
+    expect(texts).toContain('– and Harbor Guild');
     expect(texts).not.toContain(', ');
   });
 });

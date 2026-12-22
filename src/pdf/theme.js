@@ -18,7 +18,7 @@
  * in mm (page margins).
  */
 import { Font, StyleSheet } from '@react-pdf/renderer';
-import { legacy as L } from '../design/tokens.js';
+import { color, legacy as L } from '../design/tokens.js';
 
 // ── Color palette ────────────────────────────────────────────────────────────
 // Neutrals that legitimately equal the screen tokens reference them directly (so a
@@ -44,10 +44,11 @@ export const palette = {
   cool:        L.BLUE,      // = blue; patron/client/infrastructure (print == screen)
   coolBg:      '#f0f4ff',
 
-  // AI narrative — purple lens; darker than violet-500 (L.SLATE) for print.
-  ai:          '#6a2a9a',
-  aiTint:      '#f4ecf8',
-  aiRule:      '#8a50b0',
+  // Narrated — the slate the site gives to AI Notes and to every narrated passage (row 1582; the
+  // owner's ruling of 2026-07-18, design/tokens.js: slate in violet's place). Text, ground, rule.
+  ai:          color['slate-700'],
+  aiTint:      color['slate-100'],
+  aiRule:      color['slate-500'],
 };
 
 // Faction / category colors — match the tab components
@@ -226,7 +227,7 @@ export const toneBg = {
   warn:  '#fdf6e8',
   bad:   '#fde8e8',
   cool:  '#f0f4ff',
-  ai:    '#f4ecf8',
+  ai:    palette.aiTint,
   gold:  palette.goldBg,
   muted: '#f5f0e8',
 };

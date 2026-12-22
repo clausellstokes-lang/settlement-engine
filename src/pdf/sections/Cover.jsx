@@ -220,7 +220,7 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
                   borderRadius: 3, borderLeft: `2pt solid ${palette.ai}`,
                 }}
               >
-                <Text style={{ ...type.label, color: palette.ai, fontSize: pt['8'] }}>AI NARRATIVE EDITION</Text>
+                <Text style={{ ...type.label_plain, color: palette.ai, fontSize: pt['8'] }}>Narrated</Text>
               </View>
             )}
           </View>

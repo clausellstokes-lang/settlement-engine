@@ -7,7 +7,7 @@
  *   3 → sub       (gold uppercase eyebrow-as-heading)
  *   4 → sub_alt   (muted variant for tertiary breaks)
  *
- * Pass `color` to override (e.g. AI purple for narrative-only headings).
+ * Pass `color` to override (e.g. the narrated slate for narrative-only headings).
  */
 import { View, Text } from '@react-pdf/renderer';
 import { type, palette, space } from '../theme.js';

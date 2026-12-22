@@ -3,7 +3,7 @@
  *
  * Every major chapter in the dossier opens with this primitive so the reader's
  * eye finds the section break without scanning. The accent prop lets a
- * narrative-only page swap the gold rule for the AI purple, signalling the
+ * narrative-only page swap the gold rule for the narrated slate, signalling the
  * tonal shift without an explicit label.
  */
 import { View, Text } from '@react-pdf/renderer';
