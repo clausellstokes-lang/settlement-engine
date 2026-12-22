@@ -13,6 +13,7 @@
 --   my_transfer_case_status(): 160.
 --   transfer_case_regress_awaiting_payment(text): 160.
 --   expire_stale_transfer_cases(): 160.
+--   transfer_case_finalize(uuid): 160.
 --
 -- @rollback: restate each function from the file named beside it. No data moves.
 -- ----------------------------------------------------------------------------
@@ -228,3 +229,92 @@ $$;
 
 revoke all on function public.expire_stale_transfer_cases() from public;
 grant execute on function public.expire_stale_transfer_cases() to service_role;
+
+-- -- 6. a seat passes to an active account that holds none ----------------------------------------------------------
+create or replace function public.transfer_case_finalize(p_case uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  caller_role text;
+  v_case public.founder_transfer_cases%rowtype;
+  v_seat public.founder_seats%rowtype;
+  v_from_name text;
+  v_floor_days int;
+  v_payout int;
+  v_updated uuid;
+begin
+  caller_role := coalesce(current_setting('request.jwt.claim.role', true), auth.role());
+  if caller_role <> 'service_role' then
+    raise exception 'transfer_case_finalize is service-role only (got: %)', caller_role;
+  end if;
+
+  select * into v_case from public.founder_transfer_cases where id = p_case;
+  if not found then return jsonb_build_object('ok', false, 'reason', 'no_case'); end if;
+  if v_case.state <> 'cooling' then return jsonb_build_object('ok', false, 'reason', 'wrong_state'); end if;
+  if v_case.cooling_ends_at is null or now() < v_case.cooling_ends_at then
+    return jsonb_build_object('ok', false, 'reason', 'cooling_not_elapsed');
+  end if;
+  if v_case.to_user is null then return jsonb_build_object('ok', false, 'reason', 'no_nominee'); end if;
+  -- 252: a seat passes to an active account that holds none; the profile first, as a purchase takes it
+  perform 1 from public.profiles where id = v_case.to_user for update;
+  if exists (select 1 from public.founder_seats where holder_user_id = v_case.to_user) then return jsonb_build_object('ok', false, 'reason', 'nominee_already_holder'); end if;
+  if not public.account_is_active(v_case.to_user) then return jsonb_build_object('ok', false, 'reason', 'nominee_inactive'); end if;
+
+  select * into v_seat from public.founder_seats where seat_id = v_case.seat_id;
+  -- A payout-blocking dispute would have flagged the seat (§6.7); refuse to finalize.
+  if v_seat.security_status = 'flagged' then
+    return jsonb_build_object('ok', false, 'reason', 'seat_flagged');
+  end if;
+
+  -- Claim-once: flip to finalized first (a concurrent runner loses here and no-ops).
+  v_floor_days := public._founder_transfer_dial('payout_floor_days', 14);
+  v_payout := coalesce(v_case.payout_amount_cents, v_case.price_cents / 2);
+  update public.founder_transfer_cases
+    set state = 'finalized', finalized_at = now(),
+        payout_status = 'scheduled',
+        payout_due_at = now() + make_interval(days => v_floor_days),
+        payout_amount_cents = v_payout,
+        updated_at = now()
+    where id = p_case and state = 'cooling'
+    returning id into v_updated;
+  if v_updated is null then
+    return jsonb_build_object('ok', false, 'reason', 'lost_claim');
+  end if;
+
+  -- Snapshot the OUTGOING holder's opted+approved display name for the lineage.
+  v_from_name := case when v_seat.display_name_status = 'approved'
+    then nullif(btrim(coalesce(v_seat.display_name_optin, '')), '') end;
+  insert into public.founder_seat_transfers (seat_id, from_holder, to_holder, from_display_name, note)
+    values (v_case.seat_id, v_case.from_user, v_case.to_user, v_from_name, 'transfer');
+
+  -- Move the seat entitlement. The incoming holder starts UN-OPTED and carries their
+  -- OWN fresh 12-month hold + cooldown.
+  update public.founder_seats
+    set holder_user_id = v_case.to_user, held_since = now(), acquired_via = 'transfer',
+        last_transfer_at = now(),
+        cooldown_until = now() + interval '12 months',
+        transfer_eligible_at = now() + interval '12 months',
+        display_name_optin = null, display_name_status = 'pending', gallery_author_slug = null,
+        security_status = 'normal', updated_at = now()
+    where seat_id = v_case.seat_id;
+
+  -- Move the flags (NOT account data). The auth.admin metadata mirror + emails are
+  -- the edge leg (M-7); handle_premium_downgrade for a subscribed ex-founder is also
+  -- the edge leg (it must respect their live Cartographer sub).
+  update public.profiles set is_founder = false, updated_at = now() where id = v_case.from_user;
+  update public.profiles set is_founder = true, tier = 'premium', updated_at = now() where id = v_case.to_user;
+
+  perform public._log_founder_transfer_event(p_case, 'system', 'finalized',
+    jsonb_build_object('seat_id', v_case.seat_id, 'from_user', v_case.from_user,
+      'to_user', v_case.to_user, 'payout_amount_cents', v_payout, 'payout_form', v_case.payout_form));
+  return jsonb_build_object('ok', true, 'case_id', p_case, 'seat_id', v_case.seat_id,
+    'from_user', v_case.from_user, 'to_user', v_case.to_user,
+    'payout_amount_cents', v_payout, 'payout_form', v_case.payout_form);
+end;
+$$;
+
+revoke all on function public.transfer_case_finalize(uuid) from public;
+grant execute on function public.transfer_case_finalize(uuid) to service_role;

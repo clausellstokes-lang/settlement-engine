@@ -153,3 +153,21 @@ describe('C: a code', () => {
     expect((await give(id, 'outgoing', 'initiate')).ok).toBe(true);
   });
 });
+
+describe('D: the seat at the end of the seventy-two hours', () => {
+  it('does not pass to an account that has closed', async () => {
+    const seat = await founder(SELLER);
+    const id = await cooling(SELLER, BUYER);
+    await q('update public.profiles set deleted_at = now() where id = $1', [BUYER]);
+    expect(await call('transfer_case_finalize', id)).toEqual({ ok: false, reason: 'nominee_inactive' });
+    expect((await caseOf(id)).state).toBe('cooling');
+    expect(await seatsOf(SELLER)).toEqual([seat]);
+  });
+  it('does not pass to a person who holds one by then', async () => {
+    const seat = await founder(SELLER);
+    const id = await cooling(SELLER, BUYER);
+    const own = (await call('claim_next_founder_seat', BUYER)).seat_id;
+    expect(await call('transfer_case_finalize', id)).toEqual({ ok: false, reason: 'nominee_already_holder' });
+    expect([await seatsOf(SELLER), await seatsOf(BUYER)]).toEqual([[seat], [own]]);
+  });
+});
