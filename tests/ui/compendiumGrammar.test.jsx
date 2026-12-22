@@ -223,11 +223,23 @@ describe('the Institutions section in the sample\'s form', () => {
     expect(pinned.trade).toHaveLength(30);
     const c = page();
     const field = c.querySelector('input.cx-search');
-    for (const [q, ids] of Object.entries(pinned)) {
+    // LISTS 110: the pinned rows, each class A to Z by the name printed: in the order they stand in at rest (held below).
+    const atRest = [...c.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].map((li) => li.id);
+    for (const [q, base] of Object.entries(pinned)) {
+      const ids = atRest.filter((id) => base.includes(id));
+      expect(ids, q).toHaveLength(base.length);
       fireEvent.change(field, { target: { value: q } });
       const rows = [...c.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(displayed).map((li) => li.id);
       expect(rows, q).toEqual(ids);
       if (ids.length) countsHold(c, (n) => `${n} results`);
+    }
+  });
+
+  it('prints the institutions of each class A to Z by the name printed (LISTS 110)', () => {
+    for (const ul of page().querySelectorAll('ul.cx-roll')) {
+      const names = [...ul.querySelectorAll(':scope > li[data-filter-entry] .cx-name')].map((n) => n.textContent);
+      expect(names.length).toBeGreaterThan(0);
+      expect(names).toEqual(orderByName(names, (n) => n));
     }
   });
 
