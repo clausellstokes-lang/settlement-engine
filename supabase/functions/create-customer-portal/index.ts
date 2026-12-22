@@ -103,13 +103,22 @@ export async function handleCreateCustomerPortal(
 
     const { data: profile, error: profileError } = await supabaseAdmin
       .from('profiles')
-      .select('stripe_customer_id')
+      .select('stripe_customer_id, banned_at, disabled_at, deleted_at')
       .eq('id', user.id)
       .maybeSingle();
     if (profileError) throw new Error(`Billing portal profile lookup failed: ${profileError.message}`);
 
     let customerId = profile?.stripe_customer_id || null;
     if (!customerId) {
+      // A closed, banned or disabled account is made no customer. One that names a customer still reaches its page
+      // below, where a plan is ended.
+      if (!profile) throw new Error('Billing portal profile lookup failed: profile missing');
+      if (profile.banned_at != null || profile.disabled_at != null || profile.deleted_at != null) {
+        return new Response(
+          JSON.stringify({ error: 'account_inactive' }),
+          { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+        );
+      }
       if (!user.email) throw new Error('Account email required for billing portal');
       // Bind by VERIFIED identity, never bare email: only reuse an existing
       // customer whose metadata.supabase_user_id matches the JWT-verified user

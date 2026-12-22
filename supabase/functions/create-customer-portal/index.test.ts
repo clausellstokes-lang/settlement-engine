@@ -283,3 +283,17 @@ scopedEnv.test('an account that could not be read makes no customer (400)', asyn
   assertEquals((await open({ id: 'u1', stripe_customer_id: 'cus_mine' }, stripe.stripeClient, { message: 'read refused' })).status, 400);
   assertEquals([stripe.created.length, stripe.portalSessions.length], [0, 0]);
 });
+
+scopedEnv.test('a closed, banned or disabled account that names no customer is refused (403), and none is looked for or made', async () => {
+  for (const mark of ['banned_at', 'disabled_at', 'deleted_at']) {
+    const stripe = makeStripe([{ id: 'cus_u1', metadata: { supabase_user_id: 'u1' } }]);
+    const row: Record<string, unknown> = { id: 'u1', stripe_customer_id: null, [mark]: '2026-07-24T00:00:00.000Z' };
+    const res = await open(row, stripe.stripeClient);
+    assertEquals([res.status, await res.json()], [403, { error: 'account_inactive' }], mark);
+    assertEquals([stripe.getListCalls(), stripe.created.length, stripe.portalSessions.length, row.stripe_customer_id], [0, 0, 0, null], mark);
+    // One that names a customer still reaches its own page, where a plan is ended.
+    row.stripe_customer_id = 'cus_mine';
+    assertEquals((await open(row, stripe.stripeClient)).status, 200, mark);
+    assertEquals([stripe.created.length, stripe.portalSessions[0].customer], [0, 'cus_mine'], mark);
+  }
+});
