@@ -7,6 +7,7 @@
  * views, and preserving deterministic presentation order. They never infer a new
  * cause, urgency, or permission.
  */
+import { searchLetters } from '../../lib/searchLetters.js';
 
 /**
  * The selectors consume only this deliberately small projection of RealmItem.
@@ -170,7 +171,7 @@ export function filterRealmItems(items, options = {}) {
     nameById = new Map(),
   } = options;
   const focus = focusId == null ? null : String(focusId);
-  const needle = text(query).toLowerCase();
+  const needle = searchLetters(text(query));
 
   return itemsForTimeLens(items, timeLens).filter((item) => {
     const settlementIds = settlementIdsOf(item);
@@ -180,13 +181,13 @@ export function filterRealmItems(items, options = {}) {
     if (!needle) return true;
 
     const topic = item?.topic || {};
-    const haystack = [
+    const haystack = searchLetters([
       item?.headline,
       item?.summary,
       topic.primary,
       ...(Array.isArray(topic.tags) ? topic.tags : []),
       ...settlementIds.map(id => nameById.get(id)),
-    ].map(text).filter(Boolean).join(' ').toLowerCase();
+    ].map(text).filter(Boolean).join(' '));
     return haystack.includes(needle);
   });
 }

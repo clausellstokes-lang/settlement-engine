@@ -31,6 +31,7 @@ import '../styles/searchTempText.css';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
 import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js';
+import { searchLetters } from '../lib/searchLetters.js';
 
 /** SPELLING 5 (E): an entry's printed name. A catalogue good's stored name prints British; a maker's own words never
  * re-spelt; the refId, the match and the stored name stay. @param {any} e */
@@ -92,7 +93,7 @@ export default function EntityPicker({
   // Suggestion list: anything in this category not already selected, filtered
   // by the search query.
   const suggestions = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = searchLetters(query.trim());
     const seen = new Set();
     const all = cats.flatMap(c => registry.listAll(c) || []).filter(e => {
       if (seen.has(e.refId)) return false;
@@ -103,10 +104,10 @@ export default function EntityPicker({
       if (selectedSet.has(e.refId)) return false;
       if (!q) return true;
       return (
-        (e.name || '').toLowerCase().includes(q) ||
-        (shownName(e) || '').toLowerCase().includes(q) ||
-        (e.subcategory || '').toLowerCase().includes(q) ||
-        (e.tags || []).some(t => (t || '').toLowerCase().includes(q))
+        searchLetters(e.name || '').includes(q) ||
+        searchLetters(shownName(e)).includes(q) ||
+        searchLetters(e.subcategory || '').includes(q) ||
+        (e.tags || []).some(t => searchLetters(t || '').includes(q))
       );
     });
     // custom items first when no query (encourage discovery of own content)

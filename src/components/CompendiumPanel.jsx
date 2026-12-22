@@ -33,6 +33,7 @@ import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 import { COMPENDIUM_INDEX } from '../domain/compendium/searchIndex.js';
 import { setCompendiumEntryMeta, clearCompendiumEntryMeta, setCompendiumSectionMeta } from '../lib/seoCompendium.js';
 import { COMPENDIUM_SECTIONS, sectionSlugForTab, tabForSectionSlug } from '../lib/compendiumSections.js';
+import { searchLetters } from '../lib/searchLetters.js';
 
 // The custom-content bucket keys a ?cat= deep-link may open (validated so an
 // arbitrary query value can never select a non-existent bucket).
@@ -269,7 +270,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
         el.style.display = el.getAttribute('data-filter-hidden');
         el.removeAttribute('data-filter-hidden');
       }
-      const q = search.trim().toLowerCase();
+      const q = searchLetters(search.trim());
       if (!q) { setNoneFound(false); return; }
       // Walk down from the page: a child that does not contain the string is hidden whole; a
       // child that does is kept, and is itself narrowed only when it is a list (five or more
@@ -278,7 +279,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
         for (const child of list.children) {
           // A section's index that narrows with the search (`data-filter-keep`, CompendiumRoll.jsx) is its own filter.
           if (child.hasAttribute('data-filter-keep')) continue;
-          if (!(child.textContent || '').toLowerCase().includes(q)) {
+          if (!searchLetters(child.textContent || '').includes(q)) {
             child.setAttribute('data-filter-hidden', child.style.display || '');
             child.style.display = 'none';
           } else if (child.children.length >= 5 && !child.hasAttribute('data-filter-entry')) {
@@ -290,7 +291,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
       };
       narrow(root);
       const found = [...root.querySelectorAll('*')].some((el) => !el.closest('[data-filter-hidden]') && !el.closest('[data-filter-keep]')
-        && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.toLowerCase().includes(q)));
+        && [...el.childNodes].some((n) => n.nodeType === 3 && searchLetters(n.textContent).includes(q)));
       setNoneFound(!found);
     };
     apply();
@@ -359,7 +360,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   };
 
   const renderTab = () => {
-    const q = search.toLowerCase();
+    const q = searchLetters(search);
     switch(activeTab) {
       case 'tiers':        return <TiersTab search={q}/>;
       case 'economy':      return <EconomyTab search={search}/>;
@@ -461,7 +462,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
           />
           {/* Read-only browse of any items already saved — the mobile read path.
               Renders nothing when there are no items, so the gate stands alone. */}
-          <ReadOnlyCustomContentList search={search.toLowerCase()} initialCat={initialCat} />
+          <ReadOnlyCustomContentList search={searchLetters(search)} initialCat={initialCat} />
         </div>
       </>
     );
@@ -470,7 +471,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
       <>
         {searchBar('Search custom content', 'Search custom content')}
         <div style={{ padding:'14px', background:CARD, ...(standalone ? {} : { maxHeight:'60vh', overflowY:'auto' }) }}>
-          <CustomContentManager search={search.toLowerCase()} initialCat={initialCat}/>
+          <CustomContentManager search={searchLetters(search)} initialCat={initialCat}/>
         </div>
       </>
     );

@@ -1,0 +1,47 @@
+/** tests/lib/searchLetters.test.js: a name with accents is found by its plain letters, everywhere a person types to find one (R92). */
+import { describe, expect, it } from 'vitest';
+import { searchLetters } from '../../src/lib/searchLetters.js';
+import { substituteWholeWord } from '../../src/lib/wholeWord.js';
+import { powerNameHits, substitutePowerName } from '../../src/domain/powerNameMatch.js';
+import { compareNames, orderByName } from '../../src/design/organic/lookOrder.js';
+import { foldSearchText } from '../../src/domain/dossier/dossierSearch.js';
+import { rankAddingRows } from '../../src/components/townPages/addingSearch.js';
+import { everyWord, wordsOf } from '../../src/components/generate/searchWords.js';
+import { matchCompendium } from '../../src/components/compendium/CompendiumGlobalSearch.jsx';
+import { matchesQuery, sortGroupsAlphabetical } from '../../src/components/map/heraldFilter.js';
+import { applyLibraryFilters } from '../../src/components/library/LibraryToolbar.jsx';
+
+/** One name of each people the maps mark, beside what a person types. */
+const NAMES = [['Björn Hrólfsson', 'bjorn hrolfsson'], ['Weißermel', 'weissermel'], ['Gráinne', 'grainne'], ['Siôn', 'sion'], ['Božidar Đorđević', 'bozidar dordevic'],
+  ['Khadīja al-Tamīmiyya', 'khadija al-tamimiyya'], ['Satō Shirō', 'sato shiro'], ["Hö'elün", "ho'elun"], ['Kümüsh', 'kumush'], ['Lakshmī', 'lakshmi'], ['Kọlade Ariyọ', 'kolade ariyo']];
+
+describe('a name is found by its plain letters', () => {
+  it('the word typed plain and the name as printed compare as one, in every finder', () => {
+    for (const [name, typed] of NAMES) {
+      expect(searchLetters(name)).toBe(typed);
+      expect(foldSearchText(name)).toBe(typed);
+      expect(foldSearchText(typed)).toBe(typed);
+      expect(everyWord(wordsOf(typed), [name])).toBe(true);
+      expect(rankAddingRows([{ name: 'Other' }, { name }], typed, (r) => [r.name])?.map((r) => r.name)).toEqual([name]);
+      expect(matchCompendium(typed, [{ term: name, category: '' }])).toHaveLength(1);
+      expect(matchesQuery({ headline: `${name} spoke.` }, typed)).toBe(true);
+      expect(matchesQuery({ headline: `${name} spoke.` }, name)).toBe(true);
+      expect(applyLibraryFilters([{ id: 'a', name, settlement: { name } }, { id: 'b', name: 'Other', settlement: { name: 'Other' } }], { query: typed }).map((s) => s.id)).toEqual(['a']);
+    }
+  });
+
+  it('a marked letter sorts with its plain one', () => {
+    expect(compareNames('Đurić', 'Duric')).toBe(0);
+    expect(orderByName(['Zayn', 'Āmina', 'Ásmund', 'Egil', 'Ọba'], (n) => n)).toEqual(['Āmina', 'Ásmund', 'Egil', 'Ọba', 'Zayn']);
+    expect(sortGroupsAlphabetical([{ settlementId: 'b', name: 'Bergen' }, { settlementId: 'a', name: 'Ásgard' }]).map((g) => g.name)).toEqual(['Ásgard', 'Bergen']);
+  });
+
+  it('a rename finds the name written plain, and leaves every other letter as it stands', () => {
+    expect(substituteWholeWord('Ísólf met Bjorn; Björn\'s son and Björnsson.', 'Björn', 'Kári')).toBe('Ísólf met Kári; Kári\'s son and Björnsson.');
+    expect(substituteWholeWord('Ísólf met Björn.', 'Bjorn', 'Kari')).toBe('Ísólf met Kari.');
+    expect(substituteWholeWord('Ísólf slept.', 'Bjorn', 'Kari')).toBe('Ísólf slept.');
+    expect(substituteWholeWord('Rusk and Ruskovia', 'Rusk', '$&')).toBe('$& and Ruskovia');
+    expect(substitutePowerName('Ísólf serves the Björn Guard. The Bjorn Guard pays.', 'The Björn Guard', 'The Watch')).toBe('Ísólf serves the Watch. The Watch pays.');
+    expect(powerNameHits('the Bjorn Guard', 'Björn Guard')).toBe(true);
+  });
+});

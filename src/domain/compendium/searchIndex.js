@@ -27,6 +27,7 @@ import { compareCodepoint } from '../deterministicSort.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { shownOperations } from '../../lib/underDevelopmentOperations.js';
 import { compendiumOperationsShown } from '../../lib/compendiumOperationsGate.js';
+import { searchLetters } from '../../lib/searchLetters.js';
 
 /** The reader's word for a size, keyed by the tier token (P38). @type {Readonly<Record<string, string>>} */
 const TIER_WORD = SIZE_LABEL;
@@ -264,8 +265,8 @@ export const COMPENDIUM_INDEX = Object.freeze(/** @type {CompendiumEntry[]} */ (
  * @returns {number}
  */
 function scoreEntry(entry, q, tokens) {
-  const term = entry.term.toLowerCase();
-  const haystack = `${term} ${(entry.keywords || '').toLowerCase()} ${entry.category.toLowerCase()}`;
+  const term = searchLetters(entry.term);
+  const haystack = `${term} ${searchLetters(entry.keywords)} ${searchLetters(entry.category)}`;
 
   if (term === q) return 100;
   if (term.startsWith(q)) return 80;
@@ -288,7 +289,7 @@ function scoreEntry(entry, q, tokens) {
 export function searchCompendium(query, opts = {}) {
   const limit = opts.limit ?? 8;
   const index = opts.index ?? COMPENDIUM_INDEX;
-  const q = String(query || '').trim().toLowerCase();
+  const q = searchLetters(query).trim();
   if (!q) return [];
 
   const tokens = q.split(/\s+/).filter(Boolean);

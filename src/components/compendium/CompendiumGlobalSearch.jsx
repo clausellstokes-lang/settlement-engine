@@ -19,6 +19,7 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
 // H6: the institutions join the search as targets (not as per-entry pages).
 import { compendiumGlobalSearchIndex } from './institutionSearchEntries.js';
+import { searchLetters } from '../../lib/searchLetters.js';
 
 // The category names each result in ONE ink (SITE-PAGE COMPENDIUM: the page's drop list is a ruled
 // list on the paper under the field, src/styles/compendiumPage.css; the accepted sample is silent on
@@ -35,14 +36,14 @@ import { compendiumGlobalSearchIndex } from './institutionSearchEntries.js';
  * @param {ReadonlyArray<{ term: string, category: string }>} index
  */
 export function matchCompendium(query, index) {
-  const q = String(query || '').trim().toLowerCase();
+  const q = searchLetters(query).trim();
   if (!q) return [];
   const hits = [];
   for (const e of index) {
-    const term = e.term.toLowerCase();
+    const term = searchLetters(e.term);
     const at = term.indexOf(q);
     if (at !== -1) hits.push({ e, rank: 0, at });
-    else if (String(e.category || '').toLowerCase().includes(q)) hits.push({ e, rank: 1, at: 0 });
+    else if (searchLetters(e.category).includes(q)) hits.push({ e, rank: 1, at: 0 });
   }
   hits.sort((a, b) => (a.rank - b.rank) || (a.at - b.at) || (a.e.term.length - b.e.term.length)
     || (a.e.term < b.e.term ? -1 : a.e.term > b.e.term ? 1 : 0));

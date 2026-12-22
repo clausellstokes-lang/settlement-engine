@@ -22,6 +22,7 @@ import { Tag } from './primitives.jsx';
 import { CUSTOM_CATEGORIES } from './customCategoryDefs.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { searchLetters } from '../../lib/searchLetters.js';
 
 export default function ReadOnlyCustomContentList({ search, initialCat }) {
   const mobile = useIsMobile();
@@ -36,8 +37,8 @@ export default function ReadOnlyCustomContentList({ search, initialCat }) {
   const items = customContent[activeCat] || [];
   const filtered = search
     ? items.filter(item => (
-        (item.name || '').toLowerCase().includes(search)
-        || (item.description || '').toLowerCase().includes(search)
+        searchLetters(item.name || '').includes(search)
+        || searchLetters(item.description || '').includes(search)
       ))
     : items;
   const totalLocal = Object.values(customContent).reduce(

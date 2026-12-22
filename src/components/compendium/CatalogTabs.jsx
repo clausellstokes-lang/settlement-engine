@@ -20,6 +20,7 @@ import { DOOR } from '../../lib/underDevelopment.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 import { institutionSizes } from '../../domain/townEdit/institutionSizes.js';
 import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES } from '../../copy/townFit.js';
+import { searchLetters } from '../../lib/searchLetters.js';
 
 // Banded concepts render their full ladder from the generated artifact (every rung
 // NAMED + a one-line reading). A tab pulls only the ladders routed to it.
@@ -86,8 +87,8 @@ export function TiersTab({ _search='' }) {
 const EXPORTS_IMPORTS = ['Exports and imports', "Exports are what a settlement makes beyond its needs; imports fill what its own supply chains cannot. A trade dependency is vulnerable when it leans on open trade routes that a siege or blockade would cut. It is critical when it is already under stress or isolated, living on stockpiles. Import capacity follows the trade route: highest for a port, then a crossroads, a river, and a road, and lowest when isolated."];
 const ladderPrinted = (l) => [l.concept, l.blurb, ...l.levels.map((v) => `${v.name}${v.reading}`)].join('');
 export function EconomyTab({ search = '' }) {
-  const q = String(search || '').trim().toLowerCase();
-  const keeps = (printed) => !q || printed.toLowerCase().includes(q);
+  const q = searchLetters(search).trim();
+  const keeps = (printed) => !q || searchLetters(printed).includes(q);
   const ladders = laddersFor('economy').filter((l) => keeps(ladderPrinted(l)));
   const [eiHead, eiText] = EXPORTS_IMPORTS;
   const card = keeps(`${eiHead}${eiText}`);
@@ -150,9 +151,9 @@ export function PowerTab_({ search='' }) {
   // active search forces 'All', and the picker still reflects the user's pick
   // once search clears.
   const effectiveCat = search ? 'All' : cat;
-  const filtered = CD.archetypes.entries.filter(a => (effectiveCat==='All'||a.cat===effectiveCat) && (!search||a.name.toLowerCase().includes(search)||a.desc.toLowerCase().includes(search)));
-  const q = String(search || '').trim().toLowerCase();
-  const holds = (text) => !q || text.toLowerCase().includes(q);
+  const filtered = CD.archetypes.entries.filter(a => (effectiveCat==='All'||a.cat===effectiveCat) && (!search||searchLetters(a.name).includes(search)||searchLetters(a.desc).includes(search)));
+  const q = searchLetters(search).trim();
+  const holds = (text) => !q || searchLetters(text).includes(q);
   const groups = CD.archetypes.categories.map((word) => ({ word, id: classAnchor(word), rows: filtered.filter((a) => a.cat === word) })).filter((g) => g.rows.length);
   const allLadders = laddersFor('power');
   const ladders = holds(allLadders.map(ladderText).join('')) ? allLadders : [];
@@ -241,8 +242,8 @@ function LadderClass({ l, open }) {
 }
 export function ArcaneTab({ search='' }) {
   const faith = CD.faith;
-  const q = String(search || '').trim().toLowerCase();
-  const holds = (text) => !q || text.toLowerCase().includes(q);
+  const q = searchLetters(search).trim();
+  const holds = (text) => !q || searchLetters(text).includes(q);
   const axisName = (a) => `${a.label}${a.derived ? ' (derived)' : ''}`;
   const axes = faith.axes.filter((a) => holds(`${axisName(a)}${a.lines.join('')}`));
   const showFaith = axes.length > 0 || holds(`${FAITH_HEAD}${faith.authorship}${faith.temperNote}`);
@@ -316,10 +317,10 @@ export function StressTab({ search='' }) {
     { label:'Siege', description:'Military encirclement. Imports cut. All resources redirected to defence.' },
     { label:'Political Fracture', description:'Governance contested. Multiple powers claim legitimacy.' },
   ];
-  const q = String(search || '').trim().toLowerCase();
-  const holds = (text) => !q || text.toLowerCase().includes(q);
+  const q = searchLetters(search).trim();
+  const holds = (text) => !q || searchLetters(text).includes(q);
   const open = !!q;
-  const shown = list.filter(s=>!search||(s.label||'').toLowerCase().includes(search)||(s.viabilityNote||s.description||s.desc||'').toLowerCase().includes(search)||(s.crisisHook||'').toLowerCase().includes(search));
+  const shown = list.filter(s=>!search||searchLetters(s.label||'').includes(search)||searchLetters(s.viabilityNote||s.description||s.desc||'').includes(search)||searchLetters(s.crisisHook||'').includes(search));
   const showStress = shown.length > 0 || holds(`${STRESS_HEAD}${STRESS_LINE}`);
   const ladders = laddersFor('stress').filter((l) => holds(ladderText(l)));
   const showReading = ladders.length > 0 || holds(READING_HEAD);
@@ -373,10 +374,10 @@ const NEIGHBOUR_LEAD = "Before a settlement is forged, each neighbour's relation
 const CROSS_HEAD = 'Between linked settlements';
 const CROSS_SYSTEMS = [['NPC Contacts','Named NPCs from both settlements paired by category and relationship type.'],['Cross-Settlement Conflicts','Disputes drawn from the two settlements and their relationship: market contests, border incursions, intelligence operations.'],['Bidirectional Cascade','Renaming an NPC or power propagates to all linked partner records.'],['Delink Cleanup','Removing a link removes all cross-settlement contacts and conflicts from both settlements.']];
 export function NeighbourTab({ search='' }) {
-  const q = String(search || '').trim().toLowerCase();
-  const holds = (text) => !q || text.toLowerCase().includes(q);
+  const q = searchLetters(search).trim();
+  const holds = (text) => !q || searchLetters(text).includes(q);
   const open = !!q;
-  const rels = CD.relationships.entries.filter(r=>!search||r.label.toLowerCase().includes(search)||r.effect.toLowerCase().includes(search))
+  const rels = CD.relationships.entries.filter(r=>!search||searchLetters(r.label).includes(search)||searchLetters(r.effect).includes(search))
     .filter((r) => holds(`${r.label}${r.effect}`));
   const showRels = rels.length > 0 || holds(NEIGHBOUR_LEAD);
   const systems = CROSS_SYSTEMS.filter(([label, desc]) => holds(`${label}${desc}`));
@@ -483,11 +484,11 @@ export function InstitutionsTab({ _config, search }) {
     // H7 (the owner, 2026-11-10: "the institution page should show ALL institutions"):
     // no first-48 cut and no cap on a search.
     if (!search) return pool;
-    const q = search.toLowerCase();
+    const q = searchLetters(search);
     // §934.13 — the DISPLAYED label is searchable too, or a reader who types the words
     // printed on the card in front of them gets no results. The raw key stays searchable
     // so a DM who knows the engine's spelling still finds the entry.
-    return pool.filter(i => (i.name||'').toLowerCase().includes(q) || institutionDisplayName(i).toLowerCase().includes(q) || catalogText(i).toLowerCase().includes(q) || (i.category||'').toLowerCase().includes(q) || (i.tags||[]).some(t=>(t||'').toLowerCase().includes(q)));
+    return pool.filter(i => searchLetters(i.name||'').includes(q) || searchLetters(institutionDisplayName(i)).includes(q) || searchLetters(catalogText(i)).includes(q) || searchLetters(i.category||'').includes(q) || (i.tags||[]).some(t=>searchLetters(t||'').includes(q)));
   }, [pool, search]);
   // THE ROWS A SEARCH SHOWS (SITE-PAGE COMPENDIUM 10, unit 1): exactly the rows the page showed before its
   // rebuild. Then each institution was a card the panel's in-place filter kept only when the card's printed text
@@ -495,9 +496,9 @@ export function InstitutionsTab({ _config, search }) {
   // whole, so the same narrowing is done here: a row the match above keeps is shown only when the card's text
   // (`printedCardText`) holds the string the filter reads (trimmed, case folded).
   const shown = useMemo(() => {
-    const q = String(search || '').trim().toLowerCase();
+    const q = searchLetters(search).trim();
     if (!q) return filtered;
-    return filtered.filter((i) => printedCardText(i).toLowerCase().includes(q));
+    return filtered.filter((i) => searchLetters(printedCardText(i)).includes(q));
   }, [filtered, search]);
   // A catalog-load failure (no data AND nothing was searched) is a real error,
   // not an empty result — surface it as such with a reload affordance (P10).
