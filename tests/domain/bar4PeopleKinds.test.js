@@ -70,8 +70,8 @@ const WARM_COLD_TOWNS = Object.freeze([
   // Flaherty|Emmet O'Meara) holds none lit; the town's one pair of two ties lit is this one, a lifelong teacher's (warm) first
   // and a formal teacher's second (the first's temper)
   // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one pair of two ties, the same lifelong and formal teacher's; was "Emmet O'Sullivan|Tailtiu Fitzgerald"
-  // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the town's one pair of two ties now
-  ['r2s-infiltrated-town-0', "Aedan O'Cronin|Seonag ingen Colla"],
+  // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the town's one pair of two ties now; RE-AIMED 2026-12-22 by NAMES WIRE 4 (one people a town): the same town's one such pair, a respect's tie first and a rival's second
+  ['r2s-infiltrated-town-0', "Ruaidri O'Cronin|Stiofainin ingen Colla"],
 ]);
 
 /** The read's rows: [town, the text that must not print (ties, secrets, presentations), what prints in its place] */
