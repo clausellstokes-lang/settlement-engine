@@ -8,8 +8,9 @@
  *   (2) at a power's new name a showing stands only where its name before showed the same part;
  *   (3) an eye closed on another device stays closed through a change made here;
  *   (4) every part of a person, not the secret alone, is shown for that person and for no later holder of their place;
- *   (5) a showing of a tie stands for its two people, and one of a rumour for the words it was made on, across a regeneration and
+ *   (5) a showing of a tie stands for its two people and what the tie says, and one of a rumour for the words it was made on, across a regeneration and
  *       a restore alike;
+ *   (6) a showing of a thing of the town's history, or of a house's people, stands for the words it was made on;
  * and the guards of the close: a row it cannot see, a town made canon meanwhile, the failure line of an earlier try,
  * and a re-roll that ends with no record sent.
  */
@@ -271,18 +272,32 @@ describe('(5) a tie and a rumour', () => {
     expect(shown.tension).toBeFalsy();
   }, 120_000);
 
-  it('a tie whose two people both stayed keeps its showing', async () => {
-    const rec = clone(town);
-    for (const n of rec.npcs) n._authored = true;
-    const { after, to } = await rolled(rec);
+  it.each([['says the same keeps its showing', true], ['says other words loses it', false]])('a tie whose two people both stayed and that %s', async (_name, same) => {
+    const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
+    const { galleryPayloadFor } = await import('../../src/domain/display/galleryVeil.js');
     const pair = (/** @type {any[]} */ ends) => [...ends].sort().join();
-    const id = after.relationships.find((/** @type {any} */ t) => t.tension && ![DEBT, 'political'].includes(t.type) && tieAt(rec, t.id)
-      && pair([to.get(tieAt(rec, t.id).from), to.get(tieAt(rec, t.id).to)]) === pair([t.from, t.to])).id;
-    const t = await shared(of({ [`field:relationship:${id}:tension`]: false }), { rec });
+    /** a tie a reader's copy holds @param {any} r @param {string} id */
+    const read = (r, id) => !!tieAt(galleryPayloadFor(r), id);
+    /** @type {any} */ let rec; /** @type {any} */ let found;
+    for (let i = 0; !found && i < 20; i += 1) {
+      rec = clone(generateSettlementPipeline(CFG, null, { seed: `zq-tie-${i}`, customContent: {} }));
+      for (const n of rec.npcs) n._authored = true;
+      const { after, to } = await rolled(rec);
+      found = after.relationships.find((/** @type {any} */ t) => {
+        const was = tieAt(rec, t.id);
+        if (!t.tension || !was?.tension || !read(rec, t.id) || !read(after, t.id) || [t.type, was.type].some((k) => [DEBT, 'political'].includes(k)) || pair([to.get(was.from), to.get(was.to)]) !== pair([t.from, t.to])) return false;
+        return same ? was.type === t.type && was.tension === t.tension && was.description === t.description : was.tension !== t.tension;
+      });
+    }
+    expect(found, 'the draw holds such a tie').toBeTruthy();
+    const t = await shared(of({ [`field:relationship:${found.id}:tension`]: false }), { rec });
+    expect(tieAt((await t.page()).data, found.id).tension, 'the control').toBeTruthy();
     await t.store.getState().regenSection('npcs');
     await settled();
-    expect(told((await t.row()).ov)).toEqual({ [`field:relationship:${id}:tension`]: false });
-    expect(tieAt((await t.page()).data, id).tension).toBeTruthy();
+    expect(told((await t.row()).ov)).toEqual(same ? { [`field:relationship:${found.id}:tension`]: false } : {});
+    const now = tieAt((await t.page()).data, found.id);
+    expect(now.npc1Name).toBe(found.npc1Name);
+    expect(!!now.tension).toBe(same);
   }, 120_000);
 
   it.each([['joins two others', true], ['joins the same two', false]])('a snapshot restored whose tie %s', async (_name, others) => {
@@ -319,6 +334,93 @@ describe('(5) a tie and a rumour', () => {
     const page = await t.page();
     expect(page.data.npcs[0].name).toBe(after.npcs[0].name);
     expect(JSON.stringify(page.data).includes(/** @type {string} */ (now.get(id)))).toBe(false);
+  }, 120_000);
+});
+
+describe('(6) a showing stands for the words it was made on', () => {
+  const eventAt = (/** @type {any} */ rec, /** @type {string} */ id) => (rec.history.historicalEvents || []).find((/** @type {any} */ e) => CARD_KINDS.event.idOf(e) === id);
+  /** a town whose history, rolled, holds an event of the same name with another description, and its key */
+  const retold = async () => {
+    const { generateSettlementPipeline, regenHistoryPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
+    for (let i = 0; i < 20; i += 1) {
+      const rec = clone(generateSettlementPipeline(CFG, null, { seed: `zq-past-${i}`, customContent: {} }));
+      const after = clone({ ...rec, .../** @type {any} */ (regenHistoryPipeline(clone(rec), rec.config)) });
+      const e = after.history.historicalEvents.find((/** @type {any} */ x) => { const was = eventAt(rec, CARD_KINDS.event.idOf(x)); return was?.description && x.description && was.description !== x.description; });
+      if (e) return { rec, after, id: CARD_KINDS.event.idOf(e) };
+    }
+    throw new Error('no such town in the draw');
+  };
+  const OPEN = (/** @type {string} */ id, /** @type {boolean} */ whole) => of({ 'class:event:description': true, [whole ? `card:event:${id}` : `field:event:${id}:description`]: false });
+
+  it.each([['one part', false], ['the whole card', true]])('an event\'s description closed for all and opened for one by %s: the same name retold is not served', async (_name, whole) => {
+    const { rec, after, id } = await retold();
+    const t = await shared(OPEN(id, whole), { rec });
+    const before = (await t.page()).data;
+    expect(eventAt(before, id).description, 'the control').toBe(eventAt(rec, id).description);
+    expect(before.history.historicalEvents.filter((/** @type {any} */ e) => e.description).length).toBe(1);
+    await t.store.getState().regenSection('history');
+    await settled();
+    expect(H.log.slice(0, 2)).toEqual(['read', 'hides']);
+    const page = (await t.page()).data;
+    expect(eventAt(page, id).name).toBe(eventAt(after, id).name);
+    expect(eventAt(page, id).description).toBeFalsy();
+    expect(told((await t.row()).ov)).toEqual({ 'class:event:description': true });
+  }, 120_000);
+
+  it.each(['read', 'hides'])('the history\'s roll: the first %s refused, nothing lands and the re-roll says it failed', async (what) => {
+    const { rec, id } = await retold();
+    const t = await shared(OPEN(id, false), { rec });
+    H.log.length = 0; H.count = {};
+    H.refuse = (w) => w === what;
+    expect((await t.store.getState().regenSection('history')).ok).toBe(false);
+    expect(t.store.getState().lastRefusal?.reason).toBe('rerollFailed');
+    expect(t.store.getState().settlement).toEqual(rec);
+    expect(eventAt((await t.row()).data, id).description).toBe(eventAt(rec, id).description);
+  }, 120_000);
+
+  it('the history\'s roll, the last write refused or the record refused: the retold event is not served', async () => {
+    const { rec, id } = await retold();
+    for (const refuse of [(/** @type {string} */ w, /** @type {number} */ nth) => w === 'hides' && nth === 2, (/** @type {string} */ w) => w === 'record']) {
+      const t = await shared(OPEN(id, false), { rec });
+      H.log.length = 0; H.count = {}; H.refuse = refuse;
+      await t.store.getState().regenSection('history');
+      await settled();
+      expect(eventAt((await t.page()).data, id).description).toBeFalsy();
+    }
+  }, 120_000);
+
+  it('a snapshot restored whose event says other words: not served', async () => {
+    const id = CARD_KINDS.event.idOf(town.history.historicalEvents.find((/** @type {any} */ e) => e.description));
+    const rec = clone(town);
+    eventAt(rec, id).description = 'Zq told another way.';
+    const t = await shared(OPEN(id, false), { rec });
+    expect(eventAt((await t.page()).data, id).description).toBe('Zq told another way.');
+    t.store.setState((/** @type {any} */ d) => { d.savedSettlements[0].versionHistory = [{ id: 'snap-1', ts: 1, label: 'Before', settlement: clone(town) }]; });
+    expect((await t.store.getState().revertToSnapshot({ saveId: t.id, snapshotId: 'snap-1' })).ok).toBe(true);
+    await settled();
+    const back = eventAt((await t.page()).data, id);
+    expect(back.name).toBe(eventAt(town, id).name);
+    expect(back.description).toBeFalsy();
+  }, 120_000);
+
+  it('the people of a house, closed for all and opened for one: the next people\'s place in it is not served', async () => {
+    const linked = (/** @type {any} */ page) => page.data.npcs.filter((/** @type {any} */ n) => n.institution).map((/** @type {any} */ n) => n.name);
+    const all = await (await shared(of({}))).page();
+    const { cardHouseOf } = await import('../../src/domain/people/cardPowers.js');
+    const { isHideableHouse } = await import('../../src/domain/people/cardVeil.js');
+    const house = town.institutions.find((/** @type {any} */ h) => !isHideableHouse(h) && town.npcs.some((/** @type {any} */ n) => (cardHouseOf(n) || n.institution) === h.name && linked(all).includes(n.name)));
+    const t = await shared(of({ 'class:institution:people': true, [`field:institution:${CARD_KINDS.institution.idOf(house)}:people`]: false }));
+    /** the people a reader sees in the house that was opened */
+    const inIt = (/** @type {any} */ page) => page.data.npcs.filter((/** @type {any} */ n) => (cardHouseOf(n) || n.institution) === house.name).map((/** @type {any} */ n) => n.name);
+    const first = await t.page();
+    expect(inIt(first).length, 'the control').toBeGreaterThan(0);
+    expect(linked(first).length).toBeLessThan(linked(all).length);
+    await t.store.getState().regenSection('npcs');
+    await settled();
+    expect(t.store.getState().settlement.npcs.some((/** @type {any} */ n) => (cardHouseOf(n) || n.institution) === house.name)).toBe(true);
+    const page = await t.page();
+    expect(page.data.npcs[0].name).toBe(t.store.getState().settlement.npcs[0].name);
+    expect(inIt(page)).toEqual([]);
   }, 120_000);
 });
 

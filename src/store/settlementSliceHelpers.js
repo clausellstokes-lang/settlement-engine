@@ -619,14 +619,45 @@ export function foldRegeneratedRoster(get, set, parts, preservation, record = un
     const veil = carryShareVeilAfterRegen(get, before, preservation, first, record);
     return Promise.all([pins, identity, veil]).then(([pinned]) => pinned);
   };
-  // H1 (LIFT 3): THE HIDE GOES FIRST. Where the save holds share overrides and there is a cloud, the closed set is written to the
-  // row and awaited before anything lands; refused, nothing lands and the fold answers `{ refused: true }`. Else no read, no wait.
+  return closeThenLand(get, before, land, async () => {
+    const { carryVeilAcrossRegeneration } = await import('../domain/display/veilRegeneration.js');
+    return (o) => carryVeilAcrossRegeneration(o, before, { ...before, ...parts }, /** @type {any} */ (preservation));
+  });
+}
+
+/**
+ * THE HISTORY'S FOLD (F6, LIFT 3; the chair's ruling of 2026-12-22): the re-rolled history lands, and a showing of an event or a
+ * tension stands only where it says the same words (`veilSameWords.js`). It reads those two kinds alone: every writing on a
+ * person stays as it was. The hides go first and the last write waits for the record, as the people's.
+ * @param {() => any} get @param {(fn: (draft: any) => void) => void} set
+ * @param {{ history: unknown, _regenSeed: unknown }} parts @param {unknown} [record] as `foldRegeneratedRoster`'s
+ * @returns {Promise<unknown>} `{ refused: true }` where nothing landed
+ */
+export function foldRegeneratedHistory(get, set, parts, record = undefined) {
+  const before = get().settlement;
+  const carrier = async () => {
+    const { keepSameWords, HISTORY_KINDS } = await import('../domain/display/veilSameWords.js');
+    return (/** @type {unknown} */ o) => keepSameWords(o, before, { ...before, ...parts }, HISTORY_KINDS);
+  };
+  return closeThenLand(get, before, (first) => {
+    set(s => { s.settlement.history = parts.history; s.settlement._regenSeed = parts._regenSeed; });
+    return carryAfterLanding(get, first, record, carrier);
+  }, carrier);
+}
+
+/**
+ * H1 (LIFT 3): THE HIDE GOES FIRST. Where the save holds share overrides and there is a cloud, the closed set is written to the row
+ * and awaited before anything lands; refused, nothing lands and the answer is `{ refused: true }`. Else no read and no wait.
+ * @param {() => any} get @param {unknown} before the town as it stood @param {(first: { closed: unknown, carried: unknown } | null) => Promise<any>} land
+ * @param {() => Promise<(overrides: unknown) => unknown>} carrier the pure carry across the change, fetched only when wanted
+ * @returns {Promise<any>}
+ */
+function closeThenLand(get, before, land, carrier) {
   const held = heldShareOverrides(get);
   if (!held || !savesService.isConfigured) return land(null);
   return (async () => {
-    const [{ closeShareFirst }, { carryVeilAcrossRegeneration }] = await Promise.all([import('./shareVeilFirst.js'), import('../domain/display/veilRegeneration.js')]);
-    const first = await closeShareFirst(held.saveId, held.overrides,
-      (o) => carryVeilAcrossRegeneration(o, before, { ...before, ...parts }, /** @type {any} */ (preservation)));
+    const [{ closeShareFirst }, carry] = await Promise.all([import('./shareVeilFirst.js'), carrier()]);
+    const first = await closeShareFirst(held.saveId, held.overrides, carry);
     // the town may have moved while the row was written (another town opened, an edit, a canonization): the regeneration is refused
     const now = get();
     if (!first.ok || now.settlement !== before || now.activeSaveId !== held.saveId || now.phase === 'canon') return { refused: true };
@@ -665,11 +696,22 @@ function heldShareOverrides(get) {
  * @returns {Promise<boolean>} true when the overrides moved
  */
 export async function carryShareVeilAfterRegen(get, before, preservation, first = null, record = undefined) {
+  return carryAfterLanding(get, first, record, async () => {
+    const { carryVeilAcrossRegeneration } = await import('../domain/display/veilRegeneration.js');
+    return (o) => carryVeilAcrossRegeneration(o, before, get().settlement, /** @type {any} */ (preservation));
+  });
+}
+
+/**
+ * The carried overrides written after a re-roll landed: what the close carried, or, with no cloud, the carry over the store's copy.
+ * @param {() => any} get @param {{ closed: unknown, carried: unknown } | null} first @param {unknown} record
+ * @param {() => Promise<(overrides: unknown) => unknown>} carrier @returns {Promise<boolean>} true when the overrides moved
+ */
+async function carryAfterLanding(get, first, record, carrier) {
   const held = heldShareOverrides(get);
   if (!held) return false;
   const { saveId, overrides } = held;
-  const { carryVeilAcrossRegeneration } = await import('../domain/display/veilRegeneration.js');
-  const next = first ? first.carried : carryVeilAcrossRegeneration(overrides, before, get().settlement, /** @type {any} */ (preservation));
+  const next = first ? first.carried : (await carrier())(overrides);
   if (next === overrides) return false;
   const { writeCarried } = await import('./shareVeilFirst.js');
   writeCarried(get, saveId, first ? first.closed : overrides, next, { cloud: savesService.isConfigured, tag: 'regenerate', record });
