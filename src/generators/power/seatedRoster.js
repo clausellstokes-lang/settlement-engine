@@ -80,12 +80,12 @@ export const officeRowOf = (tier) => ({ faction: rowNameOf('folk', tier), modifi
 
 /**
  * @param {Row[]} factions the roster, the office's row marked, the crisis reckoned
- * @param {{ tier: string, seat: SeatHeld | null, institutions: Array<any>, governmentHouse: boolean, legitimacy: number, crisis: string[], magic: number }} at
- *   institutions: the native roster; governmentHouse: one stands; legitimacy: the band's factor; crisis: the types that stand;
+ * @param {{ tier: string, seat: SeatHeld | null, settled: boolean, institutions: Array<any>, governmentHouse: boolean, legitimacy: number, crisis: string[], magic: number }} at
+ *   settled: the density law settles the list at the birth's end; institutions: the native roster; governmentHouse: one stands; legitimacy: the band's factor; crisis: the types that stand;
  *   magic: 0 to 100
  * @returns {SeatedRoster}
  */
-export function seatTheRoster(factions, { tier, seat, institutions, governmentHouse, legitimacy, crisis, magic }) {
+export function seatTheRoster(factions, { tier, seat, settled, institutions, governmentHouse, legitimacy, crisis, magic }) {
   const councils = CRISIS_GOVERNMENTS.map((c) => c.name);
   const office = /** @type {Row} */ (factions.find((f) => f.isGoverning));
   const said = { modifiers: /** @type {string[]} */ (office.modifiers || []), tail: String(office.desc || '').trim() };
@@ -95,7 +95,8 @@ export function seatTheRoster(factions, { tier, seat, institutions, governmentHo
 
   /** @type {Partial<Record<GridPower, number>>} */
   const own = { folk: Math.round((FOLK_WEIGHT[tier] ?? FOLK_WEIGHT.town) * eased) };
-  const houseless = houselessPowersOf(factions, institutions);
+  // a power no house stands behind is taken off the finished list by the density law: it is no contender where that law runs
+  const houseless = settled ? houselessPowersOf(factions, institutions) : new Set();
   for (const f of factions) if (Object.hasOwn(GRID_POWER_OF_ROW, f.faction) && !houseless.has(f.faction)) own[GRID_POWER_OF_ROW[f.faction]] = f.power;
   for (const f of factions) if (f.faction === 'Occupation Authority') Object.assign(f, {
     faction: 'The Occupiers', category: 'military',
