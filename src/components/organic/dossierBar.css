@@ -78,8 +78,8 @@
    and its rooms further left and is cut there, so that a dot at the head of a line is not seen and none is left at the end of one. */
 .lk-db__row { --_dot: 1.4rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0; margin-left: calc(0px - var(--_dot)); clip-path: inset(-0.3rem -0.3rem -0.3rem var(--_dot)); }
 .lk-db__fact { display: inline-flex; align-items: baseline; }
-.lk-db__fact:first-child { padding-left: var(--_dot); }
+.lk-db__row > .lk-db__fact:first-child { padding-left: var(--_dot); }
 .lk-db__row .lk-db__dot { flex: none; width: var(--_dot); text-align: center; }
 
 /* the players' link: by whom it is shared, on the paper under the bar (NEW WORDS 4, row 265) */
-.lk-db-said { margin: 0; padding: 0.75rem 1rem 0 clamp(1rem, 4%, 2.5rem); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
+.lk-db__said { margin: 0; padding: 0.75rem 1rem 0 clamp(1rem, 4%, 2.5rem); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }

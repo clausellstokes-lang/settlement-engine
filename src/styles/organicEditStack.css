@@ -67,9 +67,10 @@
 .lk-edit-row__name { flex: 1 1 auto; font-weight: 700; color: var(--_ink-strong); }
 
 /* The edit of names (settlementDetail/SettlementDetailEditNames.jsx): its fold's open and shut marker, drawn as the kit's
-   own section fold draws it (organicDevices.css .lk-secfold__summary::after), never printed; each name a ruled line. */
-.lk-edit-toggle--fold .lk-verb::after { content: '\25B4'; margin-left: 0.5rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
-.lk-edit-toggle--fold .lk-verb[aria-expanded="true"]::after { content: '\25BE'; }
+   own section fold draws it (organicDevices.css .lk-secfold__summary::after), never printed, after the verb's
+   words (the verb's own ::after is the kit's press target); each name a ruled line. */
+.lk-edit-toggle--fold .lk-verb__text::after { content: '\25B4'; display: inline-block; margin-left: 0.5rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
+.lk-edit-toggle--fold .lk-verb[aria-expanded="true"] .lk-verb__text::after { content: '\25BE'; }
 .lk-edit-foldbody { padding: 0.2rem 0 0.4rem; }
 .lk-edit-row__part { flex: 0 0 9rem; font-size: var(--lk-t4); color: var(--_ink-body); }
 .lk-edit-input { flex: 1 1 12rem; min-width: 0; min-height: 2.5rem; font: inherit; font-size: var(--lk-t3); color: var(--_ink-strong); background: none; border: 0; border-bottom: 1px solid var(--_ink-secondary); padding: 0.2rem 0; }
