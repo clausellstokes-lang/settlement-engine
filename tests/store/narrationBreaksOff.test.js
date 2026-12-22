@@ -124,13 +124,43 @@ describe('a narration that ends', () => {
   const done = (o) => ({ done: true, result: { ...TOWN, thesis: THESIS.value }, creditsRemaining: 4, partialFailure: true, failedFields: ['history'], ...o });
 
   it('three of ten parts made: what was written is kept, and the balance is read again', async () => {
-    wire([THESIS, done({ refunded: true })]);
+    wire([THESIS, done({ refunded: true, mostMissing: true })]);
     const store = storeOf();
     const s = await narrated(store);
     expect(s.aiSettlement.thesis).toBe(THESIS.value);
     expect(saved(s).aiSettlement.thesis).toBe(THESIS.value);
     expect(s.aiError).toBe(MOST);
     await vi.waitFor(() => expect(store.getState().creditBalance).toBe(9)); // never the balance before the refund
+  });
+
+  it('a SECOND one with most of its parts missing: the earlier one stays, on the page and in the row, and nothing of it is written', async () => {
+    const earlier = { ...TOWN, thesis: 'The earlier one.' };
+    const failed = { refund: 'failed', spend_id: 'row-7', reason: 'x', supportNote: 'y' };
+    const stays = 'Most of this narration could not be written, so your earlier one stays.';
+    for (const [lines, words] of [
+      [[THESIS, done({ refunded: true, mostMissing: true })], `${stays} Its credits are back.`],
+      [[THESIS, failed, done({ refunded: false, mostMissing: true })], `${stays} The credits for this narration were not returned. Write to Support and give this code: row-7.`],
+    ]) {
+      vi.clearAllMocks();
+      wire(lines);
+      const store = storeOf(earlier);
+      const row = saved(store.getState());
+      const s = await narrated(store);
+      expect(s.aiSettlement).toEqual(earlier);
+      expect(saved(s)).toEqual(row);
+      expect(saves.update).not.toHaveBeenCalled();
+      expect(s.aiError).toBe(words);
+      expect(s.aiPartialFailure).toBeNull();
+      expect([s.aiLoading, s.aiRegenerating]).toEqual([false, false]);
+    }
+  });
+
+  it('a second one with half or more of its parts takes the earlier one\'s place, as it does today', async () => {
+    wire([THESIS, done({ refunded: false, mostMissing: false })]);
+    const s = await narrated(storeOf({ ...TOWN, thesis: 'The earlier one.' }));
+    expect(s.aiSettlement.thesis).toBe(THESIS.value);
+    expect(saved(s).aiSettlement.thesis).toBe(THESIS.value);
+    expect(s.aiError).toBeNull();
   });
 
   it('five of ten parts made: kept and spent, with nothing said of credits', async () => {

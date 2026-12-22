@@ -31,7 +31,7 @@
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
-import { shouldRefundOnFailure } from './refundPolicy.ts';
+import { mostPartsMissing, shouldRefundOnFailure } from './refundPolicy.ts';
 import { repeatRefusal, requestFingerprint } from './requestFingerprint.ts';
 // Deterministic entity-link post-processor: wraps known entity names found in
 // refined free-form prose with id-bearing tokens the client tokenizer parses.
@@ -1938,7 +1938,8 @@ export async function handleGenerateNarrative(
             done: true,
             result: aiClone,
             creditsRemaining: postSpendBalance,
-            // True when most of the parts could not be written and the credits went back.
+            // Most of the parts could not be written; and whether the credits went back for it.
+            mostMissing: mostPartsMissing(1 + succeededFields.length, failedFields.length),
             refunded,
             // Additive (migration 118): true when THIS run was the account's free
             // narrative (nothing spent). The client may surface "your free narrative"

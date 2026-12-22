@@ -12,7 +12,10 @@
  */
 export function narrationEndingWords({ broke, earlier = false, refunded = false, code = null }) {
   const lost = code ? ` ${creditsNotReturnedWords(code)}` : '';
-  if (broke && earlier) return `The narration broke off, so your earlier one stays.${refunded ? ' Its credits are back.' : lost}`;
+  if (earlier) {
+    const stopped = broke ? 'The narration broke off' : 'Most of this narration could not be written';
+    return `${stopped}, so your earlier one stays.${refunded ? ' Its credits are back.' : lost}`;
+  }
   const kept = broke
     ? 'The narration broke off. What had arrived is kept'
     : 'Most of this narration could not be written. What was written is kept';

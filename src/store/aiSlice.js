@@ -488,7 +488,7 @@ export const createAiSlice = (set, get) => ({
         import('../lib/narrationWords.js'),
       ]);
       said = narrationWords;
-      const { result, creditsRemaining, partialFailure, failedFields, refunded } =
+      const { result, creditsRemaining, partialFailure, failedFields, refunded, mostMissing } =
         await generateNarrative('narrative', settlement, saveId, {
           pinnedNpcIds,
           aiGuidance,
@@ -551,10 +551,22 @@ export const createAiSlice = (set, get) => ({
         return;
       }
 
-      // An ending with most of its parts missing: the server gave the credits back, or tried to.
-      const words = refunded || refundNotice
-        ? said.narrationEndingWords({ broke: false, refunded, code: refundNotice?.spendId }) : null;
-      await land(result, { creditsRemaining: refunded ? null : creditsRemaining, partialFailure, failedFields, words });
+      // An ending with most of its parts missing: the server says so, and whether the credits went back.
+      const words = mostMissing
+        ? said.narrationEndingWords({ broke: false, earlier: isRegenerate, refunded, code: refundNotice?.spendId }) : null;
+      // Nobody loses a whole narration to a broken one: a second one ending so leaves the earlier, on the page and in the row.
+      if (mostMissing && isRegenerate) {
+        set(state => {
+          state.aiLoading = false; state.aiRegenerating = false;
+          state.aiProgress = '';
+          state.aiAbortController = null;
+          state.aiError = words;
+          if (!refunded && typeof creditsRemaining === 'number') state.creditBalance = creditsRemaining;
+        });
+        track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: 'server' });
+      } else {
+        await land(result, { creditsRemaining: refunded ? null : creditsRemaining, partialFailure, failedFields, words });
+      }
       if (refunded) resyncCreditBalanceAfterFailure(get, myRequestId, capturedSaveId);
     } catch (e) {
       // F19 — 'abandon' (superseded) leaves cleanup to the owner. Otherwise

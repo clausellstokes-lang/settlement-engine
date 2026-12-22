@@ -145,7 +145,7 @@ async function getAccessTokenSafe() {
  * @param {string} [opts.changeLabel] - progression only: human-readable label chronicled with the run
  * @param {object|null} [opts.priorNarrative] - progression only: the previous aiSettlement (refined)
  * @param {object|null} [opts.priorDailyLife] - progression only: the previous aiDailyLife (reserved for future)
- * @returns {Promise<{ result: object, creditsRemaining: number|null, type: string, partialFailure?: boolean, failedFields?: string[], succeededFields?: string[], refunded?: boolean }>}
+ * @returns {Promise<{ result: object, creditsRemaining: number|null, type: string, partialFailure?: boolean, failedFields?: string[], succeededFields?: string[], refunded?: boolean, mostMissing?: boolean }>}
  *   A run that stops early after some of its text arrived rejects with an error that carries it: `result` (the server's
  *   own text as it stood, or the parts received laid over a copy of the settlement) and `refunded` (the server's word).
  */
@@ -245,6 +245,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
   let succeededFields = [];
   let sawDone = false;
   let refunded = false;
+  let mostMissing = false;
   // The parts as they arrived, in order: laid over a copy of the settlement if the run stops without its last line.
   /** @type {Array<[string, unknown]>} */
   const received = [];
@@ -340,6 +341,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
       }
       if (typeof msg.creditsRemaining === 'number') creditsRemaining = msg.creditsRemaining;
       refunded = msg.refunded === true;
+      mostMissing = msg.mostMissing === true;
       if (msg.type) finalType = msg.type;
       if (typeof msg.partialFailure === 'boolean') partialFailure = msg.partialFailure;
       if (Array.isArray(msg.failedFields)) failedFields = msg.failedFields;
@@ -432,7 +434,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
   if (!sawDone) {
     throw withText(new Error('AI generation ended without a completion marker (truncated response): please retry.'));
   }
-  return { result, creditsRemaining, type: finalType, partialFailure, failedFields, succeededFields, refunded };
+  return { result, creditsRemaining, type: finalType, partialFailure, failedFields, succeededFields, refunded, mostMissing };
 }
 
 // ── Mock for local dev ──────────────────────────────────────────────────────

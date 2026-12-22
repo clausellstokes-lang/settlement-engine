@@ -311,6 +311,7 @@ scopedEnv.test("THREE OF TEN parts made: the run ends, its credits are back once
   assertEquals((r.done!.succeededFields as string[]).length, 2);
   assertEquals((r.done!.failedFields as string[]).length, 7);
   assertEquals(r.done!.refunded, true);
+  assertEquals(r.done!.mostMissing, true);
   assertEquals((r.done!.result as Line).thesis, THESIS);
   backOnce(r);
 });
@@ -319,6 +320,7 @@ scopedEnv.test("FIVE OF TEN parts made: spent", async () => {
   const r = await run({ written: 4 });
   assertEquals((r.done!.succeededFields as string[]).length, 4);
   assertEquals(r.done!.refunded, false);
+  assertEquals(r.done!.mostMissing, false);
   assertEquals(r.refunds.length, 0);
 });
 
@@ -346,6 +348,7 @@ scopedEnv.test("never for an elevated account: no refund, and no line says there
   assertEquals(elevated.error!.refunded, false);
   const few = await run({ written: 0, spend: { ok: true, spend_id: SPEND_ID, balance: 0, elevated: true } });
   assertEquals(few.done!.refunded, false);
+  assertEquals(few.done!.mostMissing, true); // its reader is told so all the same, with no word of credits
 });
 
 scopedEnv.test("a FREE first narration that breaks off is released by the same rule, once, and one half written is not", async () => {

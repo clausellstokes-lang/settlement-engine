@@ -46,5 +46,10 @@ export function shouldRefundOnFailure(run: RunEnding): boolean {
   if (run.delivered === 0) return true;
   if (run.readerGone) return false;
   if (!run.ended) return true;
-  return run.made * 2 < run.made + run.failed;
+  return mostPartsMissing(run.made, run.failed);
+}
+
+/** Fewer than half of the parts asked for were made. The closing line says so, whoever paid. */
+export function mostPartsMissing(made: number, failed: number): boolean {
+  return made * 2 < made + failed;
 }
