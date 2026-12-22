@@ -45,7 +45,7 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
 
 const press = () => useStore.getState().requestNarrative('save-1');
-const refused = () => /Insufficient credits/.test(String(useStore.getState().aiError));
+const refused = () => /^You need \d+ credits? for this\. You have \d+\.$/.test(String(useStore.getState().aiError));
 
 describe('the page does not refuse what the server grants', () => {
   test('no credits, the free one unused, a standard model: the press reaches the server', async () => {

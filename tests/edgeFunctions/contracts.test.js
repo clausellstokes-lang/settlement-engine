@@ -393,7 +393,8 @@ describe('Tier 3.3 — generate-narrative credit handling', () => {
   });
 
   it('handles insufficient-credit case with clear error', () => {
-    expect(src).toMatch(/Insufficient credits/);
+    // RE-AIMED (sheet 10, row 1191): OLD "Insufficient credits"; NEW the sheet's sentence.
+    expect(src).toMatch(/You need \$\{cost\} \$\{cost === 1 \? 'credit' : 'credits'\} for this\. You have \$\{balance\}\./);
   });
 
   it('refunds credits on failure via refund_credits RPC', () => {
