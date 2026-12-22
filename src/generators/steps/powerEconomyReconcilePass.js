@@ -19,7 +19,7 @@
  * way is not rolled again.
  */
 
-import { registerStep } from '../pipeline.js';
+import { chooseOrPin, registerStep } from '../pipeline.js';
 import { createPRNG } from '../../kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../../kernel/rngContext.js';
 import { institutionalCatalog } from '../../data/institutionalCatalog.js';
@@ -87,8 +87,9 @@ function governTheBirth(ctx, pins) {
       return decideTheSeat({ told, tier, seed, config, institutions, economicState: ctx.economicState, crisis, past: past.reasons });
     },
   });
-  // a HELD power structure decided nothing here: no past was asked for and no house gives way
-  const decision = past ? decisionOf(ctx.powerStructure) : null;
+  // a HELD power structure decided nothing here: no past was asked for and no house gives way; and HELD houses are the maker's: none is swapped
+  const housesHeld = chooseOrPin(pins, 'institutions', () => null) !== null;
+  const decision = past && !housesHeld ? decisionOf(ctx.powerStructure) : null;
   const swap = decision ? fitTheHouse(institutions, decision, tier, ({ category, name }) => {
     const row = /** @type {any} */ (institutionalCatalog)[tier]?.[category]?.[name];
     const house = row ? { category, name, ...row, source: 'generated' } : null;
