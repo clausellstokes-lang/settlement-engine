@@ -194,8 +194,8 @@ function TheFactions({ settlement, roster, reader, audience, rowRefs, noShare = 
   if (!roster.length) return null;
   return (
     <div className="lk-power-roster">
-      <SectionFold head={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} id="power-roster">
-        <PowersQuill />{/* TOWN SECOND 7, unit 6: the one quill, on the maker's own page wider than a phone */}
+      <SectionFold id="power-roster"
+        head={<>{headIn(`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`, DEVICE_CHOICES.headCase)}<PowersQuill /></>}>
         {rosterRowsOf(roster, settlement).map(({ row, at: i, shownAbove }) => (
           <PowerRow key={i} settlement={settlement} row={row} i={i} shownAbove={shownAbove} reader={reader} audience={audience} rowRef={(el) => { rowRefs.current[i] = el; }} noShare={noShare} seatHead={seatHead} onJump={jumpToPower} />
         ))}
@@ -507,3 +507,4 @@ export default React.memo(PowerTab);
 import PartMarks from '../../editKit/PartMarks.jsx'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; // EDIT TABS 1, unit (3): each power's eye through the kit; at the end of the file, so no cited line moves
 import { NameOnlyCard, isNameOnlyCard, powerCardNamed } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import PowersQuill from '../../townPages/PowersQuill.jsx'; // TOWN SECOND 7, unit 6: the one quill opens the town's powers page; at the end of the file, so no cited line moves
+import { DEVICE_CHOICES, headIn } from '../../../design/organic/deviceChoices.js'; // the roster's heading holds its quill, so it is cased here; at the end of the file, so no cited line moves
