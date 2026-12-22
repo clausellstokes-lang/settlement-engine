@@ -1066,7 +1066,7 @@ export const en = Object.freeze({
     referredByPlaceholder: 'SF-XXXXXXX',
     referredByRecord:      'Record referral',
     referredByRecording:   'Recording…',
-    referralRecorded:      'Referral recorded. The reward follows when you first subscribe.',
+    referralRecorded:      'Referral recorded. The reward follows your first paid month of Cartographer.',
     referralSelf:          'That is your own account ID. The referral was not recorded.',
     referralUnknown:       'No account has that ID. The referral was not recorded.',
     referralAlready:       'A referral is already recorded on this account.',

@@ -140,7 +140,7 @@ describe('PricingPage — the anti-double-subscribe hydration gate (LD-6 item 2)
 
   it('a Founder reads that the chair includes the plan, and meets no billing button', () => {
     renderWithAuth({ tier: 'premium', isFounder: true });
-    expect(screen.getByText('Your chair includes this plan’s features.').tagName).toBe('P');
+    expect(screen.getByText('Your chair includes this plan’s features, but not its monthly credits.').tagName).toBe('P');
     expect(screen.queryByRole('button', { name: MANAGE })).toBeNull();
     expect(screen.queryByRole('button', { name: SUBSCRIBE })).toBeNull();
   });

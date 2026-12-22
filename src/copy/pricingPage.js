@@ -153,7 +153,7 @@ export const pricingPage = {
     billing: 'Billed monthly. Cancel at any time; access continues to the end of the period paid for.',
     currentPlan: 'Current plan',
     // In the button's place for a Founder, who pays for no subscription.
-    founderPlan: 'Your chair includes this plan’s features.',
+    founderPlan: 'Your chair includes this plan’s features, but not its monthly credits.',
     openingCheckout: 'Opening checkout…',
     openingBilling: 'Opening billing…',
     included: 'Included',
