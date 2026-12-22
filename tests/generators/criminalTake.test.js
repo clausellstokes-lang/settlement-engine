@@ -63,12 +63,13 @@ const townAt = (opening, institutions, config = {}, activeChains = []) => {
   return { ...t, config, economicState: { ...t.economicState, activeChains } };
 };
 describe('a criminal house whose chain is stopped earns nothing (step (ii) 3)', () => {
-  it('a smuggling house under a siege earns nothing: no line where it is the only criminal house', () => {
-    expect(crimRow(townAt(40, [{ name: 'Smuggling network' }], { stressTypes: ['under_siege'] }))).toBeUndefined();
+  // RE-AIMED (SIEGE 1; the owner's word of 02:36 UTC on 2026-12-22): a siege stops no smuggling house; a cut road leaves a part
+  it('a smuggling house under a siege earns the opening: its line stands where it is the only criminal house', () => {
+    expect(crimRow(townAt(40, [{ name: 'Smuggling network' }], { stressTypes: ['under_siege'] }))?.percentage).toBe(40);
     expect(crimRow(townAt(40, [{ name: 'Smuggling network' }]))?.percentage).toBe(40);
   });
-  it('a smuggling house on a road the making reads as cut off earns nothing', () => {
-    expect(crimRow(townAt(40, [{ name: 'Smuggling network' }], { tradeRouteAccess: 'isolated' }))).toBeUndefined();
+  it('a smuggling house on a road the making reads as cut off earns half the opening', () => {
+    expect(crimRow(townAt(40, [{ name: 'Smuggling network' }], { tradeRouteAccess: 'isolated' }))?.percentage).toBe(20);
   });
   it('a criminal house whose chain is impaired or broken earns nothing', () => {
     for (const status of ['impaired', 'broken']) {

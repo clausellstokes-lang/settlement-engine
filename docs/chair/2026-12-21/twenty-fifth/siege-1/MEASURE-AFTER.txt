@@ -1,0 +1,21 @@
+places 240; read 240; failed 0
+| size | places | opening p/s | take p/s | agents p/s |
+|---|---|---|---|---|
+| thorp | 40 | 7 / 9 | 0 / 0 | 0 / 0 |
+| hamlet | 40 | 7 / 11 | 0 / 0 | 0 / 0 |
+| village | 40 | 7 / 15 | 0 / 0 | 0 / 0 |
+| town | 40 | 8 / 22 | 8 / 22 | 1 / 1 |
+| city | 40 | 12 / 32 | 12 / 32 | 3 / 5 |
+| metropolis | 40 | 20 / 40 | 20 / 40 | 5 / 8 |
+holds (1) the take falls: 0 of 240
+holds (1) the take does not grow though the opening does: 0 of 112
+holds (2) a smuggling house earns nothing under a siege: 0 of 75
+holds (2) the smuggling houses earn less than in peace: 0 of 74
+holds (2) smugglers of peace not on the roster: 0 of 74
+holds (3) a smuggling chain stopped: 0 of 240
+holds (4) the criminal power leaves: 0 of 110
+holds (4) its share falls: 0 of 103
+holds (5) the rung falls: 0 of 240
+FAILS (6) the people in their pay fall: 1 of 240  siege1-city-39(7>6)
+holds (cut off) a smuggling house earns nothing: 0 of 76
+peace, all records: d56e3269de86902c
