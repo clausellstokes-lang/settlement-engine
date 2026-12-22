@@ -440,3 +440,36 @@ scopedEnv.test('an account found by the name on the subscription, that records a
     }
   }
 });
+
+// ── Two notices handled at the same moment ───────────────────────────────────
+for (const [name, row, first, second, want] of [
+  ['paused, and resumed meanwhile', { ...PAUSED_ACCOUNT, tier: 'premium' }, p.paused, p.resumed, { tier: 'premium', subscription: SUB, frozen: false }],
+  ['resumed, and paused meanwhile', PAUSED_ACCOUNT, p.resumed, p.paused, { tier: 'free', subscription: SUB, frozen: true }],
+  ['resumed, and over meanwhile', PAUSED_ACCOUNT, p.resumed, p.over, { tier: 'free', subscription: null, frozen: true }],
+  ['bought, and paused meanwhile', FREE, p.bought, p.paused, { tier: 'free', subscription: SUB, frozen: true }],
+  ['bought, and over meanwhile', FREE, p.bought, p.over, { tier: 'free', subscription: null, frozen: true }],
+  ['bought while paused, and resumed meanwhile', FREE, { ...p.bought, live: PAUSED }, p.resumed, { tier: 'premium', subscription: SUB, frozen: false }],
+] as Array<[string, Row, Notice, Notice, Row]>) {
+  scopedEnv.test(`at the same moment: ${name}: the account ends as the subscription stands`, async () => {
+    const w = makeWorld([row], { live: first.live });
+    w.payment.meanwhile = async () => { w.payment.live = second.live; await deliver(w, second); };
+    await deliver(w, first);
+    const { tier, subscription, shown, frozen } = shownAs(w);
+    assertEquals({ tier, subscription, frozen }, want);
+    assertEquals(shown, tier);
+    const asked = w.payment.asked.length;
+    // Asked once more after a write, and no more than that: nothing goes round.
+    assertEquals(asked <= 4, true, `asked ${asked} times`);
+  });
+}
+
+scopedEnv.test('asked once more, and no answer: the notice is not taken for heard, and the next one does the whole', async () => {
+  const w = makeWorld([{ ...PAUSED_ACCOUNT, tier: 'premium' }], { live: PAUSED });
+  const answer = w.deps.stripeClient.subscriptions.retrieve;
+  let asked = 0;
+  w.deps.stripeClient.subscriptions.retrieve = (id: string) => ++asked === 2 ? Promise.reject(new Error('no answer')) : answer(id);
+  await assertRejects(() => deliver(w, p.paused), Error, 'no answer');
+  w.payment.live = RUNS;
+  await deliver(w, p.paused);
+  assertEquals([w.standing().tier, w.frozen.has(ME)], ['premium', false]);
+});

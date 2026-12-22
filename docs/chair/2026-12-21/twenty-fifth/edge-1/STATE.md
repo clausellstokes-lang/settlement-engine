@@ -34,6 +34,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - unit 1, more (A) HELD: a resumption gives the settlements back before the tier is written, so a refused write is made good when the notice
   comes again. One case, red before it; two cases more hold an ended plan's kept id and an account that records another subscription. Four
   plants red, taken out.
+- unit 1, more (A) HELD: two notices at the same moment: after a write the payment service is asked once more, and its answer is laid; once, no
+  more. Seven cases, red before it; four plants red, taken out.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
