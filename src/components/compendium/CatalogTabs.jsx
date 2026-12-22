@@ -359,7 +359,7 @@ const tierLabel = (id) => SIZE_LABEL[id] || (CD.tiers.find((t) => t.id === id) |
 // The facts as the field list of the entry's fold (CompendiumRoll.jsx `RollFacts`), in today's order.
 // The size is printed once, on the row under the roll's head "Size" (`RollRow`'s `fact`), not here.
 // An institution's text (its description) as the page prints it: for every culture, in plain words and the one spelling.
-const catalogText = (i) => (i.desc ? descPrintedBritish(descForEveryCulture(i.desc)) : '');
+const catalogText = (i) => descPrintedBritish(descForEveryCulture(i.desc || ''));
 // TOWN FIT 1 (F4, the chair's ruling of 20:19 UTC on 2026-12-18): the row's "Size" prints the institution's span of
 // sizes from the catalogue (`institutionSizes`, worded by `copy/townFit.js :: sizeSpan`: "Village", "Town and larger",
 // "Hamlet to village"), and the fold's first fact line "People" prints the population a row asks, where it asks one.
