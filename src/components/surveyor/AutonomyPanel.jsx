@@ -161,7 +161,7 @@ export default function AutonomyPanel({ initialPrompt = '' }) {
     // undefined (not null) so serialization DROPS the key entirely when cleared —
     // the campaign record returns to its pre-S7 shape (dormancy-lawful).
     updateSavedCampaign(activeCampaignId, { [STANDING_INSTRUCTIONS_KEY]: next ?? undefined });
-    setSavedNote(next ? `Saved (v${next.version}). Every compile now carries this.` : 'Cleared.');
+    setSavedNote(next ? 'Saved. The Surveyor follows these in every run you describe.' : 'Cleared.');
     setDraftText(null);
   }, [draftText, activeCampaignId, persisted, updateSavedCampaign]);
 

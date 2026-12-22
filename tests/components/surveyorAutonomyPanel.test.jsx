@@ -200,5 +200,6 @@ describe('AutonomyPanel', () => {
     expect(id).toBe('camp-1');
     expect(patch[STANDING_INSTRUCTIONS_KEY]).toMatchObject({ text: 'favor diplomacy', version: 1 });
     expect(typeof patch[STANDING_INSTRUCTIONS_KEY].updatedAt).toBe('string');
+    expect(screen.getByText('Saved. The Surveyor follows these in every run you describe.')).toBeTruthy();
   });
 });
