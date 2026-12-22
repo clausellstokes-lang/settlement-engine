@@ -117,7 +117,8 @@ describe('the grade cards read the chain leaf through the sentence\'s own readin
     expect(resourceWorkReading(town, 'timber').worked, 'anchored: the leaf').toBe(true);
     const cards = cardsOf(town).filter((c) => c.resource === resourceDisplayName('timber'));
     expect(cards.map((c) => c.badge)).toEqual(['Partially exploited']);
-    expect(cards[0].chips, 'the body: the resource alone').toEqual([resourceDisplayName('timber')]);
+    // RE-AIMED 2026-12-22 (RUN 2, 1708234ed5): an entry with no goods prints its resource once, in its head (read above); no line repeats it
+    expect(cards[0].chips, 'the body: nothing beside the head').toEqual([]);
     const rows = resourcesSlice(town).chainRows.filter((/** @type {any} */ r) => r.resource === 'timber');
     expect(rows.map((/** @type {any} */ r) => [r.status, r.processing, r.output])).toEqual([['partial', null, null]]);
   }, 60000);
