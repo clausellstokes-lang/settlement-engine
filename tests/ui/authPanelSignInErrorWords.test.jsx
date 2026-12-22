@@ -163,10 +163,14 @@ describe('AuthPanel: create account', () => {
     expect(storeState.authSignIn).not.toHaveBeenCalled(); // anchored: each press above was answered
   });
 
-  it('the length is said under the password', async () => {
+  it('the length is said under the password, and the consent under the press, with its two links', async () => {
     const AuthPanel = (await import('../../src/components/auth/AuthPanel.jsx')).default;
     render(<AuthPanel initialMode="signup" showTabs={false} onAuthed={vi.fn()} />);
     expect(screen.getByLabelText('Password', { selector: 'input' }).getAttribute('aria-describedby')).toBe(screen.getByText('At least eight characters.').id);
+    const terms = screen.getByRole('link', { name: 'Terms' });
+    expect(terms.parentElement.textContent).toBe('By creating an account you agree to the Terms and the Privacy policy.');
+    expect([terms, screen.getByRole('link', { name: 'Privacy policy' })].map((a) => a.getAttribute('href'))).toEqual(['/terms', '/privacy']);
+    expect(screen.getByRole('button', CREATE).compareDocumentPosition(terms) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('once it is made, the closing line names the address and the hour', async () => {

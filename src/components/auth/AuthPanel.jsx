@@ -26,6 +26,7 @@ import { isConfigured } from '../../lib/supabase.js';
 import { getTierDisplayName } from '../../config/pricing.js';
 import { flag } from '../../lib/flags.js';
 import { PASSWORD_MIN_LENGTH } from '../../lib/passwordRule.js';
+import { viewToPath } from '../../lib/routes.js';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -350,6 +351,17 @@ export default function AuthPanel({
           ? (mode === 'signup' ? t('auth.button.creatingAcct') : t('auth.button.signingIn'))
           : (mode === 'signup' ? t('auth.button.createAcct') : t('auth.button.signIn'))}
       </AuthCTAButton>
+
+      {/* Row 889 (HELD: the consent): under the gold press. Each link opens in a new tab, so nothing typed is lost. */}
+      {mode === 'signup' && (
+        <p {...box({ fontSize: FS.md, color: SECOND, margin: 0, lineHeight: 1.5 }, 'sg-help-line')}>
+          {t('auth.legal.before')}
+          <a href={viewToPath('terms')} target="_blank" rel="noopener">{t('auth.legal.terms')}</a>
+          {t('auth.legal.between')}
+          <a href={viewToPath('privacy')} target="_blank" rel="noopener">{t('auth.legal.privacy')}</a>
+          {t('auth.legal.after')}
+        </p>
+      )}
 
       {/* Forgot-password, surfaced directly for sign-in (no longer buried in a
           disclosure). Routes to the security-question reset mode. */}

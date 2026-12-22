@@ -362,7 +362,14 @@ export const en = Object.freeze({
       magicLinkFailed:  'The sign-in link was not sent. Try again.',
       oauthFailed:      'Sign-in did not complete. Try again.',
     },
-    legal: 'By continuing you agree to the Terms and Privacy Policy.',
+    // Under the press "Create account": the two slots are links, so the sentence stands in four parts.
+    legal: {
+      before:  'By creating an account you agree to the ',
+      terms:   'Terms',
+      between: ' and the ',
+      privacy: 'Privacy policy',
+      after:   '.',
+    },
   },
 
   // ── Refusals ──────────────────────────────────────────────────────────────
