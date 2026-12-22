@@ -162,6 +162,22 @@ describe('W4d — Data & Privacy export + import wiring', () => {
     fireEvent.click(importBtn);
     await waitFor(() => expect(onImport).toHaveBeenCalled());
   });
+
+  // The second pass, row 1054: the site's own sentence, never the program's message.
+  test('an import that breaks off says the site\'s own sentence', async () => {
+    const AccountDataPrivacySection = (await import('../../src/components/account/AccountDataPrivacySection.jsx')).default;
+    const PROGRAM = 'Failed to fetch dynamically imported module';
+    const { container } = render(
+      <AccountDataPrivacySection auth={{ user: {}, tier: 'free' }} onImport={vi.fn().mockRejectedValue(new Error(PROGRAM))} canSave maxSaves={3} settlementCount={0} campaignCount={0} />
+    );
+    const text = '{"version":1,"settlements":[],"campaigns":[]}';
+    const file = new File([text], 'export.json', { type: 'application/json' });
+    Object.defineProperty(file, 'text', { value: () => Promise.resolve(text) });
+    fireEvent.change(screen.getByLabelText('Choose export file'), { target: { files: [file] } });
+    fireEvent.click(await screen.findByRole('button', { name: /^import$/i }));
+    expect(await screen.findByText('The import did not finish. Check your Library before you try again.')).toBeTruthy();
+    expect(container.textContent).not.toContain(PROGRAM); // anchored: the sentence above
+  });
 });
 
 describe('W4d — per-category email opt-out preserved (OURS-ahead, migration 126)', () => {
