@@ -23,6 +23,7 @@ import { applyUserEdit } from '../../src/domain/userEdits.js';
 import { replaceOustedNpcs } from '../../src/domain/worldPulse/successorNpc.js';
 import { projectShareVeil, writeShareVeil, applyVeil, resolveVeil, defaultVeilFor } from '../../src/domain/display/galleryVeil.js';
 import { veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
+import { sharesOfPrinted } from '../../src/domain/display/wholeShares.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
@@ -261,6 +262,11 @@ function pageHolds(rec, served) {
   // the server no longer serves (the page prints neither: printedFigures.js): a power's `rawPower`, an income row's `weight`
   for (const f of Array.isArray(exp?.powerStructure?.factions) ? exp.powerStructure.factions : []) if (f && typeof f === 'object') delete f.rawPower;
   for (const r of Array.isArray(exp?.economicState?.incomeSources) ? exp.economicState.incomeSources : []) if (r && typeof r === 'object') delete r.weight;
+  // RE-AIMED (250, the second chair's word of 2026-12-22): both families of shares are dealt over the rows the record carries, by the
+  // page's own rule (wholeShares.js), as the page prints them
+  for (const [rows, figure] of [[exp?.powerStructure?.factions, 'power'], [exp?.economicState?.incomeSources, 'percentage']]) {
+    sharesOfPrinted(rows, figure)?.forEach((share, i) => { rows[i][figure] = share; });
+  }
   return exp;
 }
 
