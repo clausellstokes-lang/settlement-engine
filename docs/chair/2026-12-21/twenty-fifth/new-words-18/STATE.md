@@ -7,10 +7,11 @@ The order: `docs/chair/2026-12-21/twenty-fifth/seats/SEAT-NEW-WORDS-18.txt` and 
 
 | Rows | Commit |
 |---|---|
-| 1271 to 1276, 1285 to 1288, 1289 (but two of its lines), 1292 to 1294: the scales, their names, lines and levels | 98422147c5 |
+| 1271 to 1276, 1285 to 1288, 1289 (but two of its lines, below), 1292 to 1294: the scales, their names, lines and levels | 98422147c5 |
 | 1300, 1305, 1307 to 1310, 1312 to 1315: the institutions' own lines, six houses' names, twenty-six services' names; 1306's words | a3be0182a9 |
 | 1243: either apostrophe, in the twelve searches the row names (the Compendium's own two in 1a3e442201); 1277, 1281, 1282 on a settlement's pages | ffa06f2d78 |
 | 1244 to 1261, 1263 to 1270, 1272 to 1274 (their marks), 1277 to 1283, 1290, 1291, 1296 to 1299, 1301 to 1304, 1306, 1311, 1354 | 1a3e442201 |
+| 1289, "Secure" and "Deficit", in the words the chair gave at 07:14 UTC on 2026-12-22 (the sheet's own were not true on this ground) | dc560c3aa2 |
 | The pins that followed | 2614592b25, f37d56f2ea |
 | 1262 (The Great Calamity under G) | already so: c9f284c238 |
 | 1284 (the heading "Reading a settlement" gone) | already so: 0eb95f32c0 |
@@ -21,13 +22,7 @@ The order: `docs/chair/2026-12-21/twenty-fifth/seats/SEAT-NEW-WORDS-18.txt` and 
 
 ## NOT BUILT
 
-- 1289, the line "Secure" ("It has the food it needs, or within 5% of it, grown here or brought in."). Not true on this ground: a
-  settlement with any food missing prints "Pressured" (`src/domain/facts/foodBandShown.js`); of 901 forged, 602 print "Secure" and
-  none of them is short. The smallest answer: "It has the food it needs, grown here or brought in." The old line stands meanwhile.
-- 1289, the line "Deficit" ("More than 40% of its food is missing. It cannot feed its people."). True of 18 of the 22 that print
-  the word; the other 4 are short by 20% to 40%, and nothing can be brought in. The smallest answer: "More than 40% of its food is
-  missing, or more than 15% where nothing can be brought in. It cannot feed its people." The old line stands meanwhile.
-- 1243, the Gallery's search: it runs on the server (`supabase/`, guarded).
+- 1243, the Gallery's search: it runs on the server (`supabase/`, guarded). The chair, 07:14 UTC on 2026-12-22: on the list for after the opening.
 
 ## ELSEWHERE (the same words on a page that is not mine)
 
@@ -93,11 +88,20 @@ None: no row of this list is held.
 - New: `tests/ui/compendiumOneList.test.jsx`, `tests/ui/compendiumSecondPass.test.jsx`,
   `tests/domain/display/institutionDescPlain.test.js`.
 
-## STOP (tests/security, the chair's)
+## STOP (tests/security), ANSWERED
 
-- `tests/security/houseDescReadCensus.test.js` "the census holds every row": `CatalogTabs.jsx BARE` is pinned 3, found 2. Rows 1300 and 1307
-  to 1315: the institution card prints the plain line through one reader (`catalogText`), so one bare read went and none was added.
-  Proposed answer: the row's count 3 to 2, and the pinned total 21 to 20. The file is not touched.
+- `houseDescReadCensus`: the row `CatalogTabs.jsx BARE` 3 to 2 and the pinned total 21 to 20, named by the chair at 07:14 UTC on
+  2026-12-22: 59dd29ff8c. The file is green.
+
+## RED BY THIS LANE, THE CHAIR'S TO RULE
+
+- `tests/lint/presumedThings.walker.test.js` (left out of the first STATE by mistake; found at the last run). Its register asks a row for
+  every printed line that names a thing. By this lane 107 lines have none (institutionDescPlain.js 82, sectionLists.js 12, bandLadders.js 4,
+  its generated twin 4, institutionDisplayName.js 4, CatalogTabs.jsx 1) and 33 rows fit no line any more (CatalogTabs.jsx 12,
+  searchIndex.js 11, bandLadders.js 5, the generated twin 5). Most are the catalogue's own lines and the pages' own words, moved to a new file or put in plain
+  words. The register only shrinks, and a new line enters it by the chair's word alone, so nothing was banked. The other rows it reds on
+  are other lanes' files. Proposed answer: bank the 107 by hand under one reason of their own, and let `--shrink` drop the 33.
+- `tests/lint/proseNumerics.test.js`: beside the rows of other files, `InstitutionalGrid.jsx` stands three lines higher (972 to 969).
 
 ## RED, NOT SORTED
 
@@ -126,7 +130,7 @@ place or a count the ground no longer gives.
 - tests/security (28 files that read what this lane changed, run by name): printedFiguresOnPlayersPage "one writer and one category" (a line
   of rumorLift.js, not touched here, that the case does not list); playerBookFeedAtRest "real campaigns" (6 lines dropped for 5, all six by
   the stored name "Black market", not touched here); traditionDescriptionSharedPage "born towns the pool found repeating" (the two towns
-  have other names). houseDescReadCensus is this lane's own: see STOP.
+  have other names). houseDescReadCensus was this lane's own: see STOP.
 
 ## SEEN
 
