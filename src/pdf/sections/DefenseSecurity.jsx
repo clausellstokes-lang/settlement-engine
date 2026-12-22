@@ -114,7 +114,7 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
         THREAT ASSESSMENT
       </Text>
       <Text style={{ ...type.caption, fontSize: pt['7.5'], color: palette.muted, fontStyle: 'italic', marginBottom: 4 }}>
-        {`How ready the settlement is for each threat, as judged at the first survey${doorClosed(DOOR.REALM) ? '' : '; Disasters & Famine is re-judged as your campaign goes on'}.`}
+        {`How ready the settlement is for each threat.${doorClosed(DOOR.REALM) ? '' : ' As your campaign goes on, only Disasters & famine is judged again.'}`}
       </Text>
       {d.threatReadiness.map((row, i) => (
         <View
