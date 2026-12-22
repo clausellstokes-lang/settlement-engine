@@ -1922,3 +1922,37 @@ otherwise.
   - 16. THE TRIAL OF MODELS IS JUDGED: two like lists of approved words, the same reader, no fault of either builder's
     own making. The lighter seat did a row for less than half the other's cost. Words go to the lighter one from here;
     whatever touches the server, a town's rules, sharing or money stays with the heavier.
+
+### AB-17. THE NAMED RE-AIMS, WHAT IS READ AND STANDING, AND A SECOND PAIR OF EYES (about 01:21 UTC, 2026-12-22)
+
+- 1. THE CHAIR'S NAMED RE-AIMS OF 01:04 TO 01:16, each a commit of its own. MEND 2 (Q): two cases of
+  `supabase/functions/generate-narrative/emptyOutput.test.ts` (8488c81142). NEW WORDS 4, under `tests/security`:
+  `editPageSharing.test.jsx` (never shared; Off's last answer; the chronicle's line; the first section on Private; the
+  phone's last words), `editPageLockedShare.test.jsx` (row 270), `editPagePreview.test.jsx` ("By this maker" added
+  beside "From the maker"), all in e59b53e395. NEW WORDS 1: the three old reds of
+  `supabase/functions/send-email/index.test.ts`, d8a94e57eb. FIX 5: `registerClassesMadeTrue.pglite.test.js`, the one
+  write of the case "a stored time that is not finite ...", laid as the server lays it. BASE 1:
+  `hideGoesFirst.pglite.test.jsx`, case (3), its one write of the old record laid as the signed-in maker lays it, if
+  it is green so.
+- 2. ROWS MOVED OR CHANGED. Row 355 goes from NEW WORDS 11 to the builder of sheet 10 (no page says "first survey" any
+  more). Row 1039 says "restored". Row 132 with a name alone reads as rows 23 and 263 do. Row 779 speaks for one
+  listed settlement among several, and for private links. Rows 767 and 780 have three answers, yes, no and not known:
+  a reading that failed is not told as a "no".
+- 3. READ AND STANDING, 01:10: MEND 2's 50b6e8cc1e (one narrow fault ordered), 0932e2ab60, f7cfcb8353; NEW WORDS 1's
+  43310ffcda; NEW WORDS 9's 69a3abc51d, 25f010fcc9, 8438c8bb9a, d4d423fac1, 57f9c6fd5a, 07a3cd2e72; NEW WORDS 10's
+  81055d2cba, cde2560215, 1ef9bd3869 and rows 768, 785, 786, 803; NEW WORDS 3's 8a14e4f2c5; NEW WORDS 4's 1d5a85fb6a,
+  c6531adc0b, 0174a83a41, 68c5ded20b, bc59d68f92 and rows 268, 277. Built and with the reader: MEND 2 (Q) 106e176b32
+  with 286c5285e8; MEND 1's last two, 2fc71020fb; NEW WORDS 4's 9325234d4d and b1e5a08799.
+- 4. CLOSED WITH THEIR LISTS DONE: MEND 1 (tip 7dfe476b84), NEW WORDS 1 (b208c0d5ec), NEW WORDS 4 (a7bf7ef01a), NEW
+  WORDS 9 (f28923ba90), NAMES WIRE 3 (7a5b688a3b and one small commit after it). The three towns with the new names
+  went to the owner at 01:19 (`name-pools/THREE-TOWNS.md` on the names' lane).
+- 5. A SECOND PAIR OF EYES: READER 5 (`seats/SEAT-READER-5.txt`) reads the held rows of the word builders, NEW WORDS 9
+  first; READER 4 keeps money, sharing and the server.
+- 6. ONE NARRATION NEVER COSTS ANOTHER. A second narration that ends with most of its parts missing leaves the earlier
+  one standing, as a broken one does; its credits come back.
+- 7. FOR THE JOIN. Rows 23, 132 and 263 are one line built three times: NEW WORDS 3's one maker of it
+  (`src/lib/sharedDossierLine.js`) stays and the others give way. Rows 143 and 260 are one act built twice; either is
+  right. NEW WORDS 9's rows 757 and 760 meet MEND 1 in `App.jsx` and `ExportUnlockDialog.jsx`; its STATE says which
+  lines to keep. Row 721 must not go out before MEND 2's (Q).
+- 8. MIGRATION 237 is FIX 5's too: ticket numbers of any length, and a thread that is read once. The next free number
+  is 238.
