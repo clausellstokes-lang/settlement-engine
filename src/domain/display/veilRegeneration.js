@@ -10,11 +10,16 @@
  * and a person's entry holding the old switch's true (read as that secret's eye written shown), are taken out at every other
  * key, whether or not a person stood there before. A kept person who moved takes a showing along as the secret's eye written
  * shown at the new key, in the veil's spelling (the carry never writes a true), where no writing of that eye stands there.
+ * A TIE AND A RUMOUR are keyed by place too (F5, LIFT 3): a showing of a tie stands only where the tie at its key joins the same two
+ * people before and after, a showing of a rumour only where the rumour at its key says the same words. A house, a power, a quarrel
+ * and a thing of the town's history are keyed by what they are called, so a showing of one stays. A hide of any of them stays.
  * Nothing else moves. This is the carry of a regeneration of THE PEOPLE: with no report of who was kept it takes every showing
  * out, so a regeneration of history alone never calls it. Through the veil's own reader and writer; pure; where nothing moves
  * the overrides come back as they came.
  */
-import { VEIL_OVERRIDE_KEY, parseVeilAddress, readShareVeil, writeShareVeil } from './galleryVeil.js';
+import { townRumorWordsOf } from '../rumors/rumorWords.js';
+import { CARD_KINDS, VEIL_OVERRIDE_KEY, parseVeilAddress, readShareVeil, writeShareVeil } from './galleryVeil.js';
+import { galleryMemberKey } from './publicSafe.js';
 
 /** @param {unknown} v @returns {v is Record<string, unknown>} */
 const isRec = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -37,14 +42,38 @@ function withoutTrues(memberOverrides, keep) {
   return out || memberOverrides;
 }
 
+/** @param {unknown} rec @param {string} key @returns {Array<Record<string, unknown>>} the records of one of a town's lists */
+const listOf = (rec, key) => (isRec(rec) && Array.isArray(rec[key]) ? /** @type {unknown[]} */ (rec[key]).filter(isRec) : []);
+
+/**
+ * The two people a tie joins, by their keys: its ends, or its names where it holds no end (one bearer alone). Null where either
+ * end is not known, or where the tie's key is not one tie's alone.
+ * @param {unknown} rec @param {string} id the tie's key @returns {[string, string] | null}
+ */
+function pairAt(rec, id) {
+  const ties = listOf(rec, 'relationships').filter((t) => CARD_KINDS.relationship.idOf(t) === id);
+  if (ties.length !== 1) return null;
+  const end = (/** @type {unknown} */ key, /** @type {unknown} */ name) => {
+    if (key != null && key !== '') return String(key);
+    const named = name ? listOf(rec, 'npcs').filter((n) => n.name === name) : [];
+    return named.length === 1 ? galleryMemberKey(named[0]) : '';
+  };
+  const [tie] = ties;
+  const pair = /** @type {[string, string]} */ ([end(tie.from, tie.npc1Name), end(tie.to, tie.npc2Name)]);
+  return pair[0] && pair[1] ? pair : null;
+}
+
+/** What a rumour of the town says, or empty. @param {unknown} rec @param {string} id @returns {string} */
+const wordsAt = (rec, id) => (isRec(rec) ? townRumorWordsOf(rec).find((w) => w.id === id)?.telling || '' : '');
+
 /**
  * @param {unknown} memberOverrides the save row's `gallery_member_overrides`
- * @param {unknown} _before the record before the regeneration (read by no rule since 22:04 UTC: a showing stands only where the
- *   report kept the same person, so a wrong record handed in fails closed) @param {unknown} _after the record after it
+ * @param {unknown} before the record before the regeneration @param {unknown} after the record after it (read for the ties and the
+ *   rumours alone; a person's showing stands by the report, and a wrong record handed in fails closed)
  * @param {{ preserved?: Array<{ id: string, fromId: string }> } | null | undefined} report the pipeline's `_preservation`
  * @returns {unknown} the overrides (the same object where nothing moves)
  */
-export function carryVeilAcrossRegeneration(memberOverrides, _before, _after, report) {
+export function carryVeilAcrossRegeneration(memberOverrides, before, after, report) {
   /** @type {Map<string, string>} */
   const keptTo = new Map();
   for (const p of Array.isArray(report?.preserved) ? report.preserved : []) {
@@ -52,6 +81,14 @@ export function carryVeilAcrossRegeneration(memberOverrides, _before, _after, re
   }
   // the person at a key is still the person a writing was made on only where the regeneration kept that person at that key
   const samePerson = (/** @type {string} */ key) => keptTo.get(key) === key;
+  const sameTie = (/** @type {string} */ id) => {
+    const [was, now] = [pairAt(before, id), pairAt(after, id)];
+    const ends = was && was.map((key) => keptTo.get(key));
+    return !!ends && !!now && !!ends[0] && !!ends[1] && [...ends].sort().join('\u0000') === [...now].sort().join('\u0000');
+  };
+  const sameWords = (/** @type {string} */ id) => { const was = wordsAt(before, id); return was !== '' && was === wordsAt(after, id); };
+  /** Does a showing of this card stand? @param {string} kind @param {string} id */
+  const stands = (kind, id) => (kind === 'npc' ? samePerson(id) : kind === 'relationship' ? sameTie(id) : kind === 'rumor' ? sameWords(id) : true);
   const veil = readShareVeil(memberOverrides);
   /** @type {Array<{ address: string, hidden: boolean }>} */
   const added = [];
@@ -64,7 +101,7 @@ export function carryVeilAcrossRegeneration(memberOverrides, _before, _after, re
   /** @type {Array<{ address: string, hidden: boolean }>} */
   const kept = veil.deltas.filter((d) => {
     const p = d.hidden ? null : parseVeilAddress(d.address);
-    return !p || (p.type !== 'card' && p.type !== 'field') || p.kind !== 'npc' || samePerson(String(p.id));
+    return !p || (p.type !== 'card' && p.type !== 'field') || stands(p.kind, String(p.id));
   });
   if (kept.length !== veil.deltas.length) changed = true;
   const held = new Set(kept.map((d) => d.address));

@@ -8,7 +8,10 @@
  *   (2) at a power's new name a showing stands only where its name before showed the same part;
  *   (3) an eye closed on another device stays closed through a change made here;
  *   (4) every part of a person, not the secret alone, is shown for that person and for no later holder of their place;
- * and three guards of the close: a row it cannot see, a town made canon meanwhile, and the failure line of an earlier try.
+ *   (5) a showing of a tie stands for its two people, and one of a rumour for the words it was made on, across a regeneration and
+ *       a restore alike;
+ * and the guards of the close: a row it cannot see, a town made canon meanwhile, the failure line of an earlier try,
+ * and a re-roll that ends with no record sent.
  */
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { create } from 'zustand';
@@ -223,6 +226,102 @@ describe('(4) every part of a person', () => {
   }, 120_000);
 });
 
+describe('(5) a tie and a rumour', () => {
+  const DEBT = 'debtor_creditor';
+  const tieAt = (/** @type {any} */ rec, /** @type {string} */ id) => (rec.relationships || []).find((/** @type {any} */ t) => t.id === id);
+  /** the town after its re-roll, worked aside on the same draw */
+  const rolled = async (/** @type {any} */ rec) => {
+    const { regenNPCsPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
+    const { _preservation, ...parts } = /** @type {any} */ (regenNPCsPipeline(clone(rec), rec.config, { locks: {} }));
+    return { after: clone({ ...rec, ...parts }), to: new Map((_preservation?.preserved || []).map((/** @type {any} */ x) => [x.fromId, x.id])) };
+  };
+  /** a tie whose place holds a debt after the re-roll, itself a debt before it */
+  const debtTown = async () => {
+    const { after } = await rolled(town);
+    const id = after.relationships.find((/** @type {any} */ t) => t.type === DEBT && t.tension && tieAt(town, t.id)?.tension).id;
+    const rec = clone(town);
+    tieAt(rec, id).type = DEBT;
+    return { rec, id };
+  };
+
+  it.each([['its tension', 'field', ':tension'], ['a debt shown whole', 'card', '']])('%s: served for the two it was opened for, not for the next two at its place', async (_name, type, field) => {
+    const { rec, id } = await debtTown();
+    const t = await shared(of({ [`${type}:relationship:${id}${field}`]: false, ...(type === 'field' ? { [`card:relationship:${id}`]: false } : {}) }), { rec });
+    const before = tieAt((await t.page()).data, id);
+    expect(type === 'field' ? before?.tension : before?.id, 'the control').toBeTruthy();
+    await t.store.getState().regenSection('npcs');
+    await settled();
+    const now = tieAt(t.store.getState().settlement, id);
+    expect([now.type, now.npc1Name === tieAt(rec, id).npc1Name]).toEqual([DEBT, false]);
+    const page = await t.page();
+    expect(page.data.npcs.map((/** @type {any} */ n) => n.name)).toContain(now.npc1Name);
+    expect(tieAt(page.data, id)).toBeUndefined();
+  }, 120_000);
+
+  it('a tie\'s tension, its card open to all: the next two\'s is not served', async () => {
+    const { after } = await rolled(town);
+    const open = (/** @type {any} */ t) => t?.tension && ![DEBT, 'political'].includes(t.type);
+    const id = after.relationships.find((/** @type {any} */ t) => open(t) && open(tieAt(town, t.id))).id;
+    const t = await shared(of({ [`field:relationship:${id}:tension`]: false }));
+    expect(tieAt((await t.page()).data, id).tension).toBeTruthy();
+    await t.store.getState().regenSection('npcs');
+    await settled();
+    const shown = tieAt((await t.page()).data, id);
+    expect(shown.npc1Name).toBe(tieAt(after, id).npc1Name);
+    expect(shown.tension).toBeFalsy();
+  }, 120_000);
+
+  it('a tie whose two people both stayed keeps its showing', async () => {
+    const rec = clone(town);
+    for (const n of rec.npcs) n._authored = true;
+    const { after, to } = await rolled(rec);
+    const pair = (/** @type {any[]} */ ends) => [...ends].sort().join();
+    const id = after.relationships.find((/** @type {any} */ t) => t.tension && ![DEBT, 'political'].includes(t.type) && tieAt(rec, t.id)
+      && pair([to.get(tieAt(rec, t.id).from), to.get(tieAt(rec, t.id).to)]) === pair([t.from, t.to])).id;
+    const t = await shared(of({ [`field:relationship:${id}:tension`]: false }), { rec });
+    await t.store.getState().regenSection('npcs');
+    await settled();
+    expect(told((await t.row()).ov)).toEqual({ [`field:relationship:${id}:tension`]: false });
+    expect(tieAt((await t.page()).data, id).tension).toBeTruthy();
+  }, 120_000);
+
+  it.each([['joins two others', true], ['joins the same two', false]])('a snapshot restored whose tie %s', async (_name, others) => {
+    const id = town.relationships.find((/** @type {any} */ t) => t.tension && ![DEBT, 'political'].includes(t.type)).id;
+    const rec = clone(town);
+    rec.population += 1;
+    if (others) { rec.npcs.find((/** @type {any} */ n) => n.id === tieAt(rec, id).from).name = 'Zq Later'; tieAt(rec, id).npc1Name = 'Zq Later'; }
+    const t = await shared(of({ [`field:relationship:${id}:tension`]: false }), { rec });
+    expect(tieAt((await t.page()).data, id).tension).toBeTruthy();
+    t.store.setState((/** @type {any} */ d) => { d.savedSettlements[0].versionHistory = [{ id: 'snap-1', ts: 1, label: 'Before', settlement: clone(town) }]; });
+    expect((await t.store.getState().revertToSnapshot({ saveId: t.id, snapshotId: 'snap-1' })).ok).toBe(true);
+    await settled();
+    const back = tieAt((await t.page()).data, id);
+    expect(back.npc1Name).toBe(tieAt(town, id).npc1Name);
+    expect(!!back.tension).toBe(!others);
+  }, 120_000);
+
+  it('a rumour shown: the one that comes back at its place about others is not served', async () => {
+    const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
+    const { townRumorWordsOf, rumorLiftable } = await import('../../src/domain/rumors/rumorWords.js');
+    const { composePublicProse } = await import('../../src/components/new/publicProseCompose.js');
+    const rec = clone(generateSettlementPipeline({ ...CFG, settType: 'village' }, null, { seed: 'zq-lift-17', customContent: {} }));
+    const { after } = await rolled(rec);
+    const say = (/** @type {any} */ r) => new Map(townRumorWordsOf(r).filter((w) => rumorLiftable(r, w.id)).map((w) => [w.id, w.telling]));
+    const [was, now] = [say(rec), say(after)];
+    const id = /** @type {string} */ ([...was.keys()].find((k) => now.has(k) && now.get(k) !== was.get(k)));
+    expect(id, 'a rumour of the town comes back at its place about others').toBeTruthy();
+    const ov = of({ [`card:rumor:${id}`]: false });
+    const t = await shared(ov, { rec: { ...rec, publicProse: composePublicProse(rec, { memberOverrides: ov }) } });
+    expect(JSON.stringify((await t.page()).data)).toContain(was.get(id));
+    await t.store.getState().regenSection('npcs');
+    await settled();
+    expect(say(t.store.getState().settlement).get(id)).toBe(now.get(id));
+    const page = await t.page();
+    expect(page.data.npcs[0].name).toBe(after.npcs[0].name);
+    expect(JSON.stringify(page.data).includes(/** @type {string} */ (now.get(id)))).toBe(false);
+  }, 120_000);
+});
+
 describe('the guards of the close', () => {
   const HIDDEN = () => of({ [part(OLD())]: true });
   const roads = /** @type {const} */ ([
@@ -253,5 +352,19 @@ describe('the guards of the close', () => {
     H.refuse = () => false;
     await t.store.getState().regenSection('npcs');
     expect(t.store.getState().lastRefusal).toBe(null);
+  }, 120_000);
+  it('a re-roll that ends with no record sent does not hold the next change of the save', async () => {
+    const t = await shared(of({ [part(OLD())]: true, [`field:npc:${galleryMemberKey(town.npcs[0])}:secret`]: false }));
+    // the town is closed on screen after the people landed and before the record is sent
+    const off = t.store.subscribe((/** @type {any} */ s) => { if (s.lastRegenerationDelta && s.activeSaveId) t.store.setState({ activeSaveId: null }); });
+    await t.store.getState().regenSection('npcs');
+    off();
+    await settled(false);
+    // the row itself, not the log: an earlier case's refused record may be tried again meanwhile
+    expect((await t.row()).data.npcs[0].name, 'no record was sent').toBe(town.npcs[0].name);
+    expect(t.store.getState().settlement.npcs[0].name).not.toBe(town.npcs[0].name);
+    t.store.setState({ activeSaveId: t.id });
+    const went = await Promise.race([rename(t.store, NEW).then((/** @type {any} */ r) => r.changed), new Promise((r) => { setTimeout(() => r('held'), 10_000); })]);
+    expect(went).toBe(true);
   }, 120_000);
 });
