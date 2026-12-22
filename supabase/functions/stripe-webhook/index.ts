@@ -1294,6 +1294,11 @@ async function clawbackReferralByKey(
   return true;
 }
 
+/** A notice about a dispute: it is opened, or its money is taken. Its object is the dispute, not the charge. */
+function isDisputeNotice(event: Stripe.Event): boolean {
+  return event.type === 'charge.dispute.created' || event.type === 'charge.dispute.funds_withdrawn';
+}
+
 /**
  * Resolve the invoice/session ids a charge-level event (refund / dispute)
  * could have rewarded under. A subscription charge carries its invoice id, and
@@ -1309,7 +1314,7 @@ async function resolveChargeClawbackKeys(
   stripeApi: typeof stripe,
 ): Promise<string[]> {
   let charge: Stripe.Charge | null;
-  if (event.type === 'charge.dispute.created') {
+  if (isDisputeNotice(event)) {
     const dispute = event.data.object as Stripe.Dispute;
     charge = typeof dispute.charge === 'string'
       ? await stripeApi.charges.retrieve(dispute.charge)
@@ -1343,7 +1348,7 @@ async function resolveChargeClawbackKeys(
 export type ChargeReversalClass = 'full_refund' | 'partial_refund' | 'dispute';
 
 /**
- * Name the reversal class of a charge.refunded / charge.dispute.created event:
+ * Name the reversal class of a charge.refunded / charge.dispute.* event:
  * 'dispute' for dispute events; for refunds, amount_refunded vs amount decides
  * 'partial_refund' (walked back in part) vs 'full_refund'. Classification is
  * OBSERVATIONAL ONLY — BY POLICY (red-team CRIT-1, ruling 2026-07-26) every
@@ -1361,7 +1366,7 @@ export function classifyChargeReversal(
   charge?: Stripe.Charge | null,
 ): ChargeReversalClass {
   try {
-    if (event.type === 'charge.dispute.created') return 'dispute';
+    if (isDisputeNotice(event)) return 'dispute';
     const c = charge ?? (event.data.object as Stripe.Charge);
     const refunded = typeof c?.amount_refunded === 'number' ? c.amount_refunded : null;
     const total = typeof c?.amount === 'number' ? c.amount : null;
@@ -3480,7 +3485,8 @@ async function dispatchStripeEvent(
     // all of these events concern payments that never rewarded a referral;
     // clawback_referral answers no_granted_referral and the case no-ops.
     case 'charge.refunded':
-    case 'charge.dispute.created': {
+    case 'charge.dispute.created':
+    case 'charge.dispute.funds_withdrawn': {
       // POLICY (CRIT-1; Wave 8 H20/M22 ruling 2026-07-26): the class is named and
       // recorded so the routing is EXPLICIT, and ALL classes — full_refund,
       // partial_refund, dispute — route to the SAME full clawback lattice below.
@@ -3488,8 +3494,10 @@ async function dispatchStripeEvent(
       // are credit GRANTS, never partial refunds, so no partial-clawback path
       // exists BY POLICY. classifyChargeReversal never throws (ambiguity reads
       // as full_refund semantics — which every class receives anyway).
+      // A dispute is heard when it is opened and when its money is taken; both
+      // names run the same way, and each taking back is once by its key.
       // A bank's QUESTION (status warning_*) has moved no money: nothing is taken.
-      if (event.type === 'charge.dispute.created' && isBankQuestion(event.data.object as Stripe.Dispute)) {
+      if (isDisputeNotice(event) && isBankQuestion(event.data.object as Stripe.Dispute)) {
         console.log(`[stripe-webhook] ${event.type} (${event.id}) is a bank's question, no money moved: nothing is taken`);
         break;
       }
@@ -3532,7 +3540,7 @@ async function dispatchStripeEvent(
       // MONEY LEDGER (156): flip the mirrored row's status (refund → 'refunded',
       // dispute → 'disputed') on the SAME candidate keys. The one sanctioned
       // mutation on money_events; NEVER-throw so it can't stall the clawbacks above.
-      await flipMoneyEventStatus(supabase, keys, event.type === 'charge.dispute.created' ? 'disputed' : 'refunded');
+      await flipMoneyEventStatus(supabase, keys, isDisputeNotice(event) ? 'disputed' : 'refunded');
       break;
     }
 

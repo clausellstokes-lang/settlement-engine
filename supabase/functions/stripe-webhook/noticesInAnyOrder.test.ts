@@ -972,3 +972,34 @@ scopedEnv.test('a plan whose purchase was never heard is taken up when it is bil
     assertEquals([w.standing().tier, w.standing().subscription], [tier, notice.type === 'invoice.paid' || row !== FOUNDER ? subscription : null]);
   }
 });
+
+scopedEnv.test('a question of a bank that becomes a dispute: the money taken is heard under its own name, and each credit goes back once', async () => {
+  const says = (type: string, status: string) => ({ type, object: { id: 'dp_1', charge: 'ch_1', status } });
+  const asked = says('charge.dispute.created', 'warning_needs_response');
+  const askedToo = says('charge.dispute.funds_withdrawn', 'warning_needs_response');
+  const opened = says('charge.dispute.created', 'needs_response');
+  const taken = says('charge.dispute.funds_withdrawn', 'needs_response');
+  for (const [what, world, paid, credits] of PAYMENTS) {
+    const stands = (w: ReturnType<typeof makeWorld>) => [w.standing().credits, w.tables.money_events.map((e) => e.status)];
+    const w = world();
+    await deliver(w, paid);
+    Object.assign(w.charge, { disputed: true, inquiry: true });
+    for (const n of [asked, askedToo]) {
+      await deliver(w, n);
+      assertEquals(stands(w), [credits, ['paid']], what);
+    }
+    w.charge.inquiry = false;
+    for (let i = 0; i < 2; i++) {
+      await deliver(w, taken);
+      assertEquals(stands(w), [0, ['disputed']], what);
+    }
+    for (const order of [[paid, opened, taken], [paid, taken, opened], [taken, paid, opened], [opened, taken, paid]]) {
+      const both = world();
+      for (const n of order) {
+        if (n !== paid) both.charge.disputed = true;
+        await deliver(both, n);
+      }
+      assertEquals(stands(both), [0, ['disputed']], `${what}: ${order.map((n) => n.type).join(', ')}`);
+    }
+  }
+});

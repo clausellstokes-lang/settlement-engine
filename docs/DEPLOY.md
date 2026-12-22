@@ -849,6 +849,7 @@ Events: checkout.session.completed,
         invoice.payment_failed,
         charge.refunded,
         charge.dispute.created,
+        charge.dispute.funds_withdrawn,
         customer.subscription.updated,
         customer.subscription.deleted
 ```

@@ -161,6 +161,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - 14bdb030ba (C): a code rides the page that is handed out, or the buyer is told
 - 0b07e24626 (C): a payment on its way is told from an abandoned page
 - 9cbeb5543c (B: migration 246): what staff set is owed once
+- (A) HELD: charge.dispute.funds_withdrawn is heard as charge.dispute.created is, and stands in the endpoint's list (scripts/deploy.sh,
+  docs/DEPLOY.md). One case, red before it; four plants red, taken out. An endpoint that already stands needs the event added to its list.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
@@ -187,6 +189,7 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - tests/lint/.migration-searchpath-baseline.json: the row of service_set_credits is taken out as well, by the same cause.
 - noticesInAnyOrder.test.ts, my own cases: a subscription that names the account is now taken up (unit 1's case restated to one that names
   nobody); a code's grant that fails is loud (unit 3's case restated). Cause: the second chair's list of 05:25.
+- tests/docs/deployRunbookFreshness.test.js: its list of events grows by charge.dispute.funds_withdrawn. Cause: the second chair's word of 05:39.
 
 ## FOR STRIKING
 - none
