@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 export const MIGRATION_TRAIN_BASE_HEAD = 121;
-export const MIGRATION_TRAIN_REPO_HEAD = 217;
+export const MIGRATION_TRAIN_REPO_HEAD = 261;
 
 const FORWARD_ONLY_REASON = [
   'No automatic schema rollback is admitted for this wave.',
@@ -1080,6 +1080,105 @@ export const MIGRATION_WAVES = Object.freeze([
       Object.freeze({ kind: 'function', name: '_gallery_mask_strings' }),
       Object.freeze({ kind: 'function', name: '_gallery_public_chronicle_json' }),
       Object.freeze({ kind: 'function', name: '_gallery_sanitize_public_json' }),
+    ]),
+  }),
+  // THE FOUR LAST WAVES (the twenty-fifth chair, 2026-12-22): 218 to 261, each a stretch of files that belong together.
+  Object.freeze({
+    id: 'gallery-people-and-private-links',
+    from: 218,
+    to: 224,
+    purpose: '218 to 224: the Gallery\'s people and the ways to share. Votes on comments and one pick of a reaction '
+      + '(218, 219), the maker\'s public name and picture (220, 223), replies, pins and notices of comments '
+      + '(221), one way of sharing at a time and private links kept as names of their own (222), more from the '
+      + 'maker (224). DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head '
+      + 'bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'Six of the seven files carry their own @rollback annotation; 222 carries none, so the wave as a whole '
+        + 'is mended forward. New tables hold new rows only.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'table', name: 'public.gallery_comment_votes' }),
+      Object.freeze({ kind: 'table', name: 'public.gallery_comment_notices' }),
+      Object.freeze({ kind: 'table', name: 'public.settlement_link_slugs' }),
+      Object.freeze({ kind: 'function', name: 'toggle_gallery_comment_vote' }),
+      Object.freeze({ kind: 'function', name: 'reply_gallery_comment' }),
+      Object.freeze({ kind: 'function', name: 'stop_sharing_settlement' }),
+      Object.freeze({ kind: 'function', name: 'list_gallery_from_maker' }),
+    ]),
+  }),
+  Object.freeze({
+    id: 'edit-mode-and-the-shared-copy',
+    from: 225,
+    to: 242,
+    purpose: '225 to 242: the maker\'s edits and what a shared copy serves of them (225 to 229, 232 to 234), the '
+      + 'first hundred and the Gallery by a maker\'s name (230, 231), a printed settlement bought again and the '
+      + 'columns the server owns (235, 236), requests and support tickets (237, 238), redeem codes and grants '
+      + 'that name their source (239, 240), the helpers that find their extension (241), words kept as written '
+      + 'and as removed (242). DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the '
+      + 'applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'Each file carries its own @rollback annotation; several re-state readers of one page together, so the '
+        + 'wave is taken back file by file from the last, or mended forward.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'function', name: 'save_dossier_part' }),
+      Object.freeze({ kind: 'function', name: 'set_dossier_eye' }),
+      Object.freeze({ kind: 'function', name: '_shared_overrides' }),
+      Object.freeze({ kind: 'function', name: '_default_veil' }),
+    ]),
+  }),
+  Object.freeze({
+    id: 'makers-words-counts-and-the-seat',
+    from: 243,
+    to: 257,
+    purpose: '243 to 257: faster reads and limits (243 to 245), notices in any order and the day of its own (246, '
+      + '247), the makers\' own words on a served page (248), pictures counted and the counts (249, 250), a '
+      + 'maker\'s key read from the vault (251), seats passed on (252), staff\'s lists, maps and doors (253, '
+      + '256), one face for the seat of power (254), the Founders\' Hall (255), small cures (257). DEPLOYMENT '
+      + 'remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'Each file carries its own @rollback annotation; 254 re-states the readers 248 and 253 also touch, so '
+        + 'the wave is taken back file by file from the last, or mended forward.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'function', name: '_own_words_served' }),
+      Object.freeze({ kind: 'function', name: '_served_shares' }),
+      Object.freeze({ kind: 'function', name: '_picture_has_room' }),
+      Object.freeze({ kind: 'function', name: '_settle_credit_debt' }),
+      Object.freeze({ kind: 'function', name: '_reader_face_holder' }),
+    ]),
+  }),
+  Object.freeze({
+    id: 'names-with-marks-and-the-last-readers',
+    from: 258,
+    to: 261,
+    purpose: '258 to 261: names with their accents and the letters that find them (258), new words and eyes of one '
+      + 'text (259), the readers\' face of a power (260), the Gallery\'s search in plain letters (261). '
+      + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'Each file carries its own @rollback annotation and re-states functions of the waves before it, so the '
+        + 'wave is taken back file by file from the last, or mended forward.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'function', name: '_plain_letters' }),
+      Object.freeze({ kind: 'function', name: '_edit_parts' }),
+      Object.freeze({ kind: 'function', name: '_reader_rivals_unsaid' }),
     ]),
   }),
 ]);
