@@ -140,8 +140,12 @@ describe('STATECRAFT-BAND U1 — the seeded run: the chain at the band', () => {
     // only it is re-keyed: the dark twin - 10 (12 - 10 = 2). The scandal band holds (28 inside 27-57); the 0.06 mutant was not
     // re-run here (SIGHT_TUNING is frozen to an import-time write), so the ceiling stays as recorded. The head again RAISES
     // mobilizations above the twin (27 vs 12); recorded, not pinned.
-    expect.soft(scandals, 'spy scandals in twenty years').toBeGreaterThanOrEqual(27);
-    expect.soft(scandals).toBeLessThanOrEqual(57);
-    expect.soft(mobilizations, 'war mobilizations in twenty years (the dark twin: 12)').toBeGreaterThanOrEqual(2);
+    // RE-MEASURED 2026-12-22 (the whole copy: the seat law 3, the names by people, the new cultures; the four courts are re-dealt), this
+    // test's seeded-run code at the three settings: 0.01 (live) -> scandals 72, mobilizations 242; head dark -> mobilizations 221;
+    // 0.06 -> scandals 95, mobilizations 294. Re-keyed by the relations recorded above: the ceiling two under the mutant (95 - 2 = 93;
+    // the mutant is still caught), the floor at the floor-to-live ratio 5:7 (72 x 5/7 -> 51), the mobilization floor the dark twin - 10.
+    expect.soft(scandals, 'spy scandals in twenty years').toBeGreaterThanOrEqual(51);
+    expect.soft(scandals).toBeLessThanOrEqual(93);
+    expect.soft(mobilizations, 'war mobilizations in twenty years (the dark twin: 221)').toBeGreaterThanOrEqual(211);
   }, 480_000);
 });
