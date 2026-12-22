@@ -1219,6 +1219,11 @@ export default defineConfig({
           // (the built site did not start). Pinned beside its reader.
           if (id.includes('/src/lib/wholeWord.js') || id.includes('/src/domain/display/plainLetters.js'))
             return 'kernel';
+          // The plain letters of a name with accents (2026-12-22): a leaf that imports nothing, read by wholeWord.js above (kernel), by the
+          // name parts (data) and by the domain. In engine-core, which reads both, it closed a ring of three chunks and the built site did
+          // not start. It rides kernel with its first reader, below everything that reads it.
+          if (id.includes('/src/domain/display/plainLetters.js'))
+            return 'kernel';
 
           if (id.includes('/src/lib/narrativeMutations.js'))
             return 'narrative-mutations';

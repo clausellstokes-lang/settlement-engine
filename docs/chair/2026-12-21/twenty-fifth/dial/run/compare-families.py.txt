@@ -1,0 +1,28 @@
+import json,sys,re,collections,glob
+S=sys.argv[3]+'/'
+def load(d):
+    r={}
+    for f in sorted(glob.glob(S+d+'/*.json')): r.update(json.load(open(f)))
+    return r
+a,b=load(sys.argv[1]),load(sys.argv[2])
+def walk(x,y,p,out):
+    if type(x)!=type(y): out[p]+=1; return
+    if isinstance(x,dict):
+        for k in x.keys()|y.keys():
+            if k not in x: out[p+'.'+k+' (+)']+=1
+            elif k not in y: out[p+'.'+k+' (-)']+=1
+            else: walk(x[k],y[k],p+'.'+k,out)
+    elif isinstance(x,list):
+        if len(x)!=len(y): out[p+'[] length']+=1
+        for u,v in zip(x,y): walk(u,v,p+'[]',out)
+    elif x!=y: out[p]+=1
+fam=collections.Counter(); moved=0
+for k in a:
+    if k not in b: print('gone',k); continue
+    if a[k]==b[k]: continue
+    moved+=1; o=collections.Counter(); walk(json.loads(a[k]),json.loads(b[k]),'',o)
+    for f in o: fam[f]+=1
+print('old',len(a),'new',len(b),'moved',moved,'added',len([k for k in b if k not in a]),'families',len(fam))
+top=collections.defaultdict(int)
+for f,n in fam.items(): t='.'.join(f.split('.')[:3]); top[t]=max(top[t],n)
+for t,n in sorted(top.items(),key=lambda x:-x[1])[:90]: print(n,t)
