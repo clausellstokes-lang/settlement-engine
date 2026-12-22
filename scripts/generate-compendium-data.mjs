@@ -288,11 +288,17 @@ const GOVERNING_POWERS = {
   nobility: 'Nobility', merchants: 'Merchants', religion: 'Religion', military: 'Military', mages: 'Arcane', artisans: 'Artisans',
   folk: 'Elders and Officials', occupiers: 'The Occupiers',
 };
+/** The two governments a crisis brings, each on the row of the one power it belongs to (R89), with when it stands. */
+const CRISIS_LINES = {
+  military: [{ name: 'War Council', when: 'while a siege, a war or monsters press' }],
+  religion: [{ name: 'Quarantine Council', when: 'while a plague does' }],
+};
 /** Each power's ways, each with its names and the sizes they stand at. */
 function governmentRows() {
   return Object.entries(GOVERNING_POWERS).map(([id, label]) => ({
     id,
     label,
+    ...(CRISIS_LINES[id] ? { crisis: CRISIS_LINES[id] } : {}),
     ways: WAYS.map((way) => {
       const names = new Map();
       for (const box of GOVERNMENT_BOXES.filter((b) => b.power === id && b.way === way)) {
