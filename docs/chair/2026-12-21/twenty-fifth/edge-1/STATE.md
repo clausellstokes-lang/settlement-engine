@@ -46,6 +46,9 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   itself, and only what was spent of it stands against the account, so no other month's credits move. The paid notice asks how its charge
   stands. Seven cases more in creditsOfAReturnedPayment (14 now), seven in noticesInAnyOrder, thirteen red before it; sixteen plants red,
   taken out. A plan that ends takes nothing.
+- unit 7, more (C) HELD: the order the second chair ruled: the account's record; the payment service's; the older open pages for the plan are
+  ended, one just paid standing for a plan; only then a page is made. A question that is not answered is loud. Three cases more and two
+  restated, four red before it; eleven plants red, taken out.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
@@ -66,9 +69,13 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 ## FOR STRIKING
 - none
 
+## LIMITS
+- Two presses at the same instant are closed here as well (the newest page alone stays), beyond the ruling's order; the payment service's own
+  setting, one subscription a customer, stands on the launch list all the same.
+
 ## NOT BUILT
 - The purchase list's row for a subscription that was already over when its checkout was heard: not written, as before.
-- Three findings were sent to the second chair by message; its word decides them.
+- An account paused before this ships, with no id recorded: purchases have never been open, so none can stand.
 
 ## RESUME PLAN
 1. Read SEAT-EDGE-1.txt and COMMON-TWENTY-FIFTH.md; the private part comes from the second chair.

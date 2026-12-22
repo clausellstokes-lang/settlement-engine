@@ -348,32 +348,28 @@ async function planStands(stripeApi: typeof stripe, customerId: string, product:
 
 type PaymentPage = { id: string; url: string | null; created?: number };
 
-/**
- * ONE PAGE FOR A PLAN: of this customer's open pages for it the newest stays, and the others are ended. The page that
- * stays is answered, which is another request's where that one is newer. Throws where an older page stays open.
- */
-async function keepNewestPage(
-  stripeApi: typeof stripe,
-  customerId: string,
-  product: string,
-  mine: PaymentPage,
-): Promise<PaymentPage> {
+/** This customer's open pages for the plan. */
+async function openPagesFor(stripeApi: typeof stripe, customerId: string, product: string): Promise<PaymentPage[]> {
   const listed = await stripeApi.checkout.sessions.list({ customer: customerId, status: 'open', limit: 100 });
-  const pages: PaymentPage[] = [
-    mine,
-    ...listed.data.filter((s: Stripe.Checkout.Session) => s.id !== mine.id && s.metadata?.product === product),
-  ].sort((a, b) => ((b.created ?? 0) - (a.created ?? 0)) || (a.id < b.id ? 1 : -1));
-  const [newest, ...older] = pages;
-  for (const page of older) {
+  return listed.data.filter((s: Stripe.Checkout.Session) => s.metadata?.product === product);
+}
+
+/**
+ * Ends the pages. Answers whether one of them was paid by then: a plan just paid is a plan that stands, listed at the
+ * payment service or not. Throws where a page stays open.
+ */
+async function endPages(stripeApi: typeof stripe, pages: PaymentPage[]): Promise<boolean> {
+  let paid = false;
+  for (const page of pages) {
     try {
       await stripeApi.checkout.sessions.expire(page.id);
     } catch (expireErr) {
-      // Paid or ended meanwhile is no hindrance here: the caller asks again whether the plan stands.
       const now = await stripeApi.checkout.sessions.retrieve(page.id);
-      if (now.status === 'open') throw expireErr;
+      if (now.status === 'complete') paid = true;
+      else if (now.status !== 'expired') throw expireErr;
     }
   }
-  return newest;
+  return paid;
 }
 
 // Exported (not just inlined into serve) so the money gate can be EXECUTION-
@@ -678,8 +674,10 @@ export async function handleCreateCheckout(
           stripeCustomerId = customer.id;
         }
       }
-      if (SUBSCRIPTION_PRODUCTS.has(product) && stripeCustomerId && await planStands(stripeApi, stripeCustomerId, product)) {
-        return alreadySubscribed();
+      // The payment service's record; then this customer's open pages for the plan are ended. Only then is one made.
+      if (SUBSCRIPTION_PRODUCTS.has(product) && stripeCustomerId) {
+        if (await planStands(stripeApi, stripeCustomerId, product)) return alreadySubscribed();
+        if (await endPages(stripeApi, await openPagesFor(stripeApi, stripeCustomerId, product))) return alreadySubscribed();
       }
     }
 
@@ -835,21 +833,24 @@ export async function handleCreateCheckout(
       }
     }
 
-    // A PLAN, BOUGHT ONCE: this page is handed out only when no other one for the plan is open, and the plan does not
-    // stand by then. A page ended here hands its code's seat back by its own expiry's notice.
+    // TWO PRESSES AT THE SAME INSTANT: of the pages open for the plan by now the newest stays, whichever request made
+    // it, and it is the one handed out. A page ended here hands its code's seat back by its own expiry's notice.
     if (mode === 'subscription' && stripeCustomerId) {
-      const mine = session.id;
+      const mine = session;
       try {
-        session = await keepNewestPage(stripeApi, stripeCustomerId, product, session);
-        if (await planStands(stripeApi, stripeCustomerId, product)) {
-          await stripeApi.checkout.sessions.expire(session.id);
+        const beside = await openPagesFor(stripeApi, stripeCustomerId, product);
+        const [newest, ...older] = [mine, ...beside.filter((page) => page.id !== mine.id)]
+          .sort((a, b) => ((b.created ?? 0) - (a.created ?? 0)) || (a.id < b.id ? 1 : -1));
+        if (await endPages(stripeApi, older) || await planStands(stripeApi, stripeCustomerId, product)) {
+          await endPages(stripeApi, [newest]);
           return alreadySubscribed();
         }
+        session = newest;
       } catch (planErr) {
         try {
-          await stripeApi.checkout.sessions.expire(mine);
+          await stripeApi.checkout.sessions.expire(mine.id);
         } catch (endErr) {
-          logError('create-checkout', user?.id ?? null, endErr, { stage: 'end_own_checkout', session_id: mine });
+          logError('create-checkout', user?.id ?? null, endErr, { stage: 'end_own_checkout', session_id: mine.id });
         }
         throw planErr;
       }

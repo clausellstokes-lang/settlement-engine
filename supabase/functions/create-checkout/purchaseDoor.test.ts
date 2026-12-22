@@ -112,7 +112,7 @@ function makeDoor(profile: Row = {}, plans: Row[] = []) {
       // deno-lint-ignore no-explicit-any
     } as any,
   );
-  return { tables, me: tables.profiles[0], made, removed, pages, asked, hold, client, press, plans, service, openPages };
+  return { tables, me: tables.profiles[0], made, removed, pages, asked, hold, client, press, plans, service, openPages, stripeClient };
 }
 
 scopedEnv.test('one account, one customer: two pages opened at once are the same customer\'s, and the other is taken away', async () => {
@@ -212,20 +212,59 @@ scopedEnv.test('two tabs at the same moment: one page stays open, and both are l
   assertEquals([d.openPages(), urls], [['cs_2'], ['https://pay.test/2', 'https://pay.test/2']]);
 });
 
-scopedEnv.test('an older page paid at that very moment: the plan stands, and the new page is ended', async () => {
-  const d = makeDoor(MINE);
-  await d.press({ product: 'premium' });
-  d.service.clock += 1;
-  d.service.onEnd = (id) => { if (id === 'cs_1') { d.service.pages[0].status = 'complete'; d.plans.push(plan('active')); } };
-  assertEquals(await refused(await d.press({ product: 'premium' })), [409, 'already_subscribed']);
-  assertEquals(d.openPages(), []);
+scopedEnv.test('an older page paid at that very moment: the plan stands, listed by then or not, and no page is made', async () => {
+  for (const listed of [[plan('active')], [plan('incomplete')], []]) {
+    const d = makeDoor(MINE);
+    await d.press({ product: 'premium' });
+    d.service.clock += 1;
+    d.service.onEnd = () => { d.service.pages[0].status = 'complete'; d.plans.push(...listed); };
+    assertEquals(await refused(await d.press({ product: 'premium', redeemCode: 'SFC-ANYCODE00000' })), [409, 'already_subscribed']);
+    assertEquals([d.pages.length, d.openPages(), d.asked.some(([fn]) => fn === 'reserve_redemption')], [1, [], false]);
+  }
 });
 
-scopedEnv.test('an older page that could not be ended: the new one is ended, and none is handed out', async () => {
+scopedEnv.test('a page opened beside this one and paid at that very moment: the plan stands, and this one is ended', async () => {
+  for (const older of [true, false]) {
+    const d = makeDoor(MINE);
+    // It is opened after this customer's open pages were asked for, and before this page was made.
+    const list = d.stripeClient.checkout.sessions.list;
+    let asked = 0;
+    d.stripeClient.checkout.sessions.list = (q: Row) => {
+      if (++asked === 2) d.service.pages.push({ id: 'cs_0', url: 'https://pay.test/0', created: older ? -1 : 1, status: 'open', customer: 'cus_mine', metadata: { product: 'premium' } });
+      return list(q);
+    };
+    d.service.onEnd = (id) => { if (id === 'cs_0') d.service.pages.find((x) => x.id === 'cs_0')!.status = 'complete'; };
+    const res = await d.press({ product: 'premium' });
+    // Where the other one is the newer, both are led to it, and it is the one that stays.
+    if (older) assertEquals(await refused(res), [409, 'already_subscribed']);
+    else assertEquals([res.status, (await res.json()).url], [200, 'https://pay.test/0']);
+    assertEquals(d.openPages(), older ? [] : ['cs_0']);
+  }
+});
+
+scopedEnv.test('a question the payment service does not answer is loud: no page is made, or the one made is ended', async () => {
+  const silent = () => Promise.reject(new Error('no answer'));
+  const plans = makeDoor(MINE);
+  plans.stripeClient.subscriptions.list = silent;
+  const pages = makeDoor(MINE);
+  pages.stripeClient.checkout.sessions.list = silent;
+  for (const d of [plans, pages]) {
+    assertEquals((await d.press({ product: 'premium' })).status, 400);
+    assertEquals(d.pages, []);
+  }
+  const later = makeDoor(MINE);
+  const list = later.stripeClient.checkout.sessions.list;
+  let asked = 0;
+  later.stripeClient.checkout.sessions.list = (q: Row) => ++asked === 2 ? silent() : list(q);
+  assertEquals((await later.press({ product: 'premium' })).status, 400);
+  assertEquals([later.pages.length, later.openPages()], [1, []]);
+});
+
+scopedEnv.test('an older page that could not be ended: no new one is made', async () => {
   const d = makeDoor(MINE);
   await d.press({ product: 'premium' });
   d.service.clock += 1;
   d.service.stuck = true;
   assertEquals((await d.press({ product: 'premium' })).status, 400);
-  assertEquals(d.openPages(), ['cs_1']);
+  assertEquals([d.pages.length, d.openPages()], [1, ['cs_1']]);
 });
