@@ -40,7 +40,7 @@ describe('N-43, find 2: on the product\'s births', () => {
   /** @type {Array<{ seed: string, town: any, again: any }>} */ const births = [];
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    const birth = (/** @type {string} */ seed, /** @type {string} */ size) => generateSettlementPipeline({ ...configOf({ seed, size, crisis: null }, DEFAULT_CONFIG, birthConfig), culture: 'germanic' }, null, { seed, customContent: {} });
+    const birth = (/** @type {string} */ seed, /** @type {string} */ size) => generateSettlementPipeline({ ...configOf({ seed, size, crisis: null }, DEFAULT_CONFIG, birthConfig), culture: 'germanic', _seatLawVersion: 2 /* the law before the grid of governments, where a governing power is a seat's own (2026-12-22) */ }, null, { seed, customContent: {} });
     for (const size of ['city', 'metropolis']) for (let i = 0; i < 10; i += 1) {
       const seed = `nfs-germanic-${size}-${i}`;
       births.push({ seed, town: birth(seed, size), again: i === 0 ? birth(seed, size) : null });

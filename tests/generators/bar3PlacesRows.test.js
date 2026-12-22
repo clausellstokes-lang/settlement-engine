@@ -38,8 +38,12 @@ const slotOf = (pool, gone) => new RegExp(pool.map((l) => { const t = textOf(l);
   .filter((t) => !gone.test(t)).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').split('@@NAME@@').join('[^"]+?')).join('|'));
 
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
+/** BORN UNDER LAW 2 (2026-12-22): C24313's twins are the elder's line beside a council that governs as a power of its own, which only the law before the grid of governments seats. */
+const OLDER = new Set(['bar0-thorp-calm-rand-6', 'r2r-thorp-2', 'r2s-succession_void-thorp-2', 'r2r-thorp-28', 'r2r-thorp-5']);
+/** @param {string} seed @returns {any} */
+const cfgFor = (seed) => ({ ...cfgOf(seed), ...(OLDER.has(seed) ? { _seatLawVersion: 2 } : {}) });
 /** The census's own configuration for its two seed families (CENSUS-3 seedcfg.mjs, r2r- and r2s-). @param {string} seed */
-const cfgFor = (seed) => {
+const cfgOf = (seed) => {
   let m = seed.match(/^r2r-(thorp|hamlet|village|town|city|metropolis)-\d+$/);
   if (m) return birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] });
   // the bar's own read (REVIEW-BAR-0 render.bar0.jsx's cfgFor, its bar0- arm, as CENSUS-3 seedcfg.mjs copies it)
@@ -72,7 +76,7 @@ describe('BAR3-PLACES: the rows read the town', () => {
     ['C8717 class: no crown requisition', 'r2r-hamlet-53', /on crown requisition/, /Supply caravans pass through on army requisition\./],
     ['H2 class: no crown receipts', 'r2r-hamlet-5', /when the crown returns them/, /the receipts do not say when the army returns them\./],
     ['H2 class: no crown colours', 'r2s-wartime-town-0', /clerk in crown colours/, /a clerk with an army seal records what comes and goes\. This is a war.s traffic, not trade.s\./],
-    ['H2 class: no crown paying', 'r2s-wartime-city-1', /the crown is paying/, /and the war chest is paying\./],
+    ['H2 class: no crown paying', 'r2s-wartime-city-11', /the crown is paying/, /and the war chest is paying\./],
     ['C4391 no runner out of a shut gate', 'r2s-under_siege-metropolis-2', /A runner comes out of the small side gate/, /A face shows at the grille of the small side gate, sees your group, and is gone\./],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): the anchor was the line then drawn on the slot; the reader's
     // town keeps the guard, the slot computed from its pool's export (`slotOf`)
@@ -100,7 +104,7 @@ describe('BAR3-PLACES: the rows read the town', () => {
     // governed by a Church Council); the lowest of the file's read families that prints it is bar0-town-calm-rand-103 (a Feudal
     // Appointee beside the flagged economy; of every bar0 shape's 0..199)
     ['C18651 no power over the seat', 'bar0-town-calm-rand-103', /holds more practical power than whoever holds the official seat/, /has a say the official seat must reckon with/],
-    ['C5938 no grain by a covert route under a siege', 'bar0-city-under_siege+famine-rand-8', /through a covert route/, /before the siege closed the roads, and is selling it at triple the official price after dark/],
+    ['C5938 no grain by a covert route under a siege', 'bar0-city-under_siege+famine-rand-1', /through a covert route/, /brought in past the besiegers by night, and is selling it at triple the official price after dark/],
     ['C8742 the sovereign city: no crown officer', 'bar0-city-wartime-rand-7', /A crown officer has arrived/, /An army requisition officer has arrived with orders/],
     ['C8717 the sovereign city: no kingdom', 'bar0-city-wartime-rand-7', /is in a kingdom/, /is at war and doing well out of it/],
     ['C34091 the sovereign city: no kingdom', 'bar0-city-wartime-rand-13', /is in a kingdom/, /is at war and doing well out of it/],

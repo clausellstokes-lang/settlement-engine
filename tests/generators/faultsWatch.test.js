@@ -40,6 +40,7 @@ import { institutionsPoolKey } from '../../src/domain/display/stateProse/general
 import { generalDeskLines } from '../../src/components/new/generalDeskRead.js';
 import { variantByVid } from '../helpers/drawnProse.js';
 import { pickKeyOf } from '../../src/domain/display/pickKey.js'; // point 124: the desks' seed is the town's pick key
+// RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: bar0-city-under_siege+famine-rand-31 -> bar0-city-under_siege+famine-rand-2, r2r-town-4 -> r2r-town-7, bar0-city-wartime-rand-51 -> bar0-city-wartime-rand-40
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -58,12 +59,12 @@ function configOf(seed) {
 const SEEDS = Object.freeze([
   'r2r-city-41', 'r2r-city-31',
   'bar0-town-calm-rand-36', 'bar0-town-calm-rand-37', 'bar0-town-calm-rand-40', 'bar0-town-calm-rand-39',
-  'bar0-city-under_siege+famine-rand-31', 'bar0-city-under_siege+famine-rand-46', 'bar0-city-under_siege+famine-rand-36',
+  'bar0-city-under_siege+famine-rand-2', 'bar0-city-under_siege+famine-rand-46', 'bar0-city-under_siege+famine-rand-36',
   // RE-PICKED BY THE PREMISE (SIEGE 1; the owner's word of 02:36 UTC on 2026-12-22): -31's stronger criminal power leaves it another
   // second claimant; the lowest of its family where the Garrison Bloc stands with that twin is -4
   'bar0-city-under_siege+famine-rand-4',
   'bar0-hamlet-under_siege-rand-29', 'bar0-hamlet-under_siege-rand-34',
-  'r2r-town-5', 'r2r-town-4', // FR19 item 6: a town hall the stamped flag calls a court; the Legal row names none
+  'r2r-town-5', 'r2r-town-7', // FR19 item 6: a town hall the stamped flag calls a court; the Legal row names none
   'bar0-town-calm-rand-35', 'r2r-town-1', // FR22 (3) item 7: the Holding cells beside a sitting court, and beside a council's bench
   // RE-PICKED BY THE PREMISE (the flip, 2026-11-23, CLOSE-5 F-SEAT), each the lowest of its family of 200 lit by the premise's
   // own predicate, never the line's words: FR25's NEGATIVE bar0-city-wartime-rand-7 (was -36, whose bitter-history cycle no
@@ -77,9 +78,11 @@ const SEEDS = Object.freeze([
   // tie no longer drawn there; -7 stays in the guard's loops); FR25's NEGATIVE is bar0-city-wartime-rand-51, the lowest of its
   // family of 200 with a courthouse on the roster whose ties print both the judge's line and the magistrate's (of 0..51 the
   // others print one or none)
-  'bar0-city-wartime-rand-51',
+  'bar0-city-wartime-rand-40',
 ]);
 
+/** The Garrison Bloc is a power of the law before the grid of governments alone, so its town is born under that law (2026-12-22). */
+const BLOC_TOWN = 'bar0-city-under_siege+famine-rand-4';
 /** @type {Map<string, any>} */
 const BORN = new Map();
 beforeAll(async () => {
@@ -87,7 +90,7 @@ beforeAll(async () => {
   const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
   const { DEFAULT_CONFIG } = await import('../../src/store/configSlice.js');
   await boundary.loadGenerationLawPayloads();
-  for (const seed of SEEDS) BORN.set(seed, generateSettlementPipeline(boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), null, { seed, customContent: {} }));
+  for (const seed of SEEDS) BORN.set(seed, generateSettlementPipeline({ ...boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), ...(seed === BLOC_TOWN ? { _seatLawVersion: 2 } : {}) }, null, { seed, customContent: {} }));
 }, 240_000);
 
 const OUTBID = /\beasily outbid\b/;
@@ -162,15 +165,15 @@ describe('2 · a gate held is a post, not a round by day; a levy at need walks n
 
 describe('3 · a power with no old standing takes the final roster\'s sentence (BR30 (3))', () => {
   /** @param {string} name */
-  const power = (name, seed = 'bar0-city-under_siege+famine-rand-31') => (BORN.get(seed)?.powerStructure?.factions || []).find((/** @type {any} */ f) => f?.faction === name);
-  it('POSITIVE: bar0-city-under_siege+famine-rand-31: Military/Guard prints "They and the religious authorities both keep people in line"', () => {
+  const power = (name, seed = 'bar0-city-under_siege+famine-rand-2') => (BORN.get(seed)?.powerStructure?.factions || []).find((/** @type {any} */ f) => f?.faction === name);
+  it('POSITIVE: bar0-city-under_siege+famine-rand-2: Military/Guard prints "They and the religious authorities both keep people in line"', () => {
     const guard = power('Military');
     expect(guard, 'premise: the guard power stands').toBeTruthy();
     expect(power('Religion'), 'premise: the religious authorities stand on the final roster').toBeTruthy();
     expect(String(guard.desc)).toMatch(/ They and the religious authorities both keep people in line\. /);
   });
   it('NEGATIVE: the Garrison Bloc\'s twin (no standing of its own) takes no sentence', () => {
-    const bloc = power('The Garrison Bloc', 'bar0-city-under_siege+famine-rand-4');
+    const bloc = power('The Garrison Bloc', BLOC_TOWN);
     expect(bloc, 'premise: the bloc stands').toBeTruthy();
     expect(String(bloc.desc)).toBe('A rival bloc that wants a say over rationing, conscription and defence spending, and disputes the emergency committee\'s hold on them.');
   });
@@ -284,7 +287,7 @@ describe('5 · the Legal row\'s prison is the live roster\'s (the chair\'s item 
       // FR22 (2), measured: DS-GEN-17 is the base's (its pool declares the live court and prison per variant), so
       // r2r-town-5 keeps ADMINISTERED and its true v4 "keeps a gaol of its own, though no court sits here to try anyone"
       ['r2r-town-5', 'Prison only', 'People are locked up without trial.', true],
-      ['r2r-town-4', 'None', 'No court and no gaol; order rests on whoever is armed.', false],
+      ['r2r-town-7', 'None', 'No court and no gaol; order rests on whoever is armed.', false],
     ], ([seed, row, line, administered]) => {
       const t = BORN.get(seed);
       expect(t.economicState?.compound?.inst?.hasCourtSystem, `premise: ${seed}'s stamped flag says a court`).toBe(true);
@@ -366,8 +369,8 @@ describe('8 · the court\'s ties print only where a court sits (FR25)', () => {
     });
     expectNoSeedFailures(failures, 'FR25 positives');
   });
-  it('NEGATIVE: where a courthouse sits (bar0-city-wartime-rand-51) both lines still print', () => {
-    const t = BORN.get('bar0-city-wartime-rand-51');
+  it('NEGATIVE: where a courthouse sits (bar0-city-wartime-rand-40) both lines still print', () => {
+    const t = BORN.get('bar0-city-wartime-rand-40');
     expect(courtHoldersOf({ institutions: t.institutions }).length, 'premise: a courthouse on the roster').toBeGreaterThan(0);
     const lines = tieLines(t);
     expect(lines.some((l) => JUDGE.test(l)), 'the judge').toBe(true);
