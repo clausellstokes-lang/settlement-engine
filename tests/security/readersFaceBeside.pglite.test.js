@@ -7,7 +7,7 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
-import { maskChronicleHiddenNames } from '../../src/domain/display/publicSafe.js';
+import { closedEventNewsIds, maskChronicleHiddenNames, withoutClosedEventNews } from '../../src/domain/display/publicSafe.js';
 import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { stablePart } from '../../src/domain/worldPulse/stablePart.js';
 import { readerFaceOf } from '../../src/domain/seat/readerFace.js';
@@ -144,6 +144,22 @@ describe('254: what is kept beside the settlement', () => {
     expect(maskChronicleHiddenNames(log, s).map((e) => e.id), 'the browser\'s').toEqual(['wizard_news.12.faction_capture.t1:officials']);
     const deltas = [{ address: `card:event:${CARD_KINDS.event.idOf(change)}`, hidden: true }];
     expect((await page(await shared(s, { log, overrides: { $veil: { v: 1, deltas } } }))).chronicle, 'the event closed').toEqual([]);
+  });
+
+  it('two captures of one season are told of one power by one id: the event closed takes its line from the log, whoever else the season names', async () => {
+    const took = (who, name) => ({ name, description: `${name}.`, type: 'political', yearsAgo: 0, campaignEventId: `campaign.faction_capture.t1:${stablePart(who)}.12` });
+    const line = (who, narrativeSummary) => ({ id: `wizard_news.12.faction_capture.t1:${stablePart(who)}`, type: 'NOTE', timestamp: '2026-01-01T00:00:00Z', narrativeSummary });
+    const [mine, theirs] = [took(RED, 'The change at the council house'), took('Officials', 'The quarrel of the clerks')];
+    const log = [line(RED, 'The council house changed hands by night, and three were killed.'), line('Officials', 'The clerks were bought.')];
+    const s = { ...town(RED, 'merchant', [{ ...red, hidden: true }, faith, { faction: 'Officials', category: 'government' }]), history: { historicalEvents: [mine, theirs], currentTensions: [] } };
+    const overrides = { $veil: { v: 1, deltas: [{ address: `card:event:${CARD_KINDS.event.idOf(mine)}`, hidden: true }] } };
+    const closed = (await page(await shared(s, { log, overrides }))).chronicle.map((e) => e.narrativeSummary);
+    expect(closed.join()).not.toContain('three were killed');
+    expect(withoutClosedEventNews(maskChronicleHiddenNames(log, s), closedEventNewsIds(readerFaceOf(s), overrides)).map((e) => e.narrativeSummary), 'the browser\'s').toEqual(closed);
+    const told = 'campaign.faction_capture.t1:officials.12';
+    const open = await page(await shared(s, { log }));
+    expect([open.data.history.historicalEvents.map((e) => e.campaignEventId), open.chronicle.length], 'nothing closed').toEqual([[told, told], 2]);
+    expect(readerFaceOf(s).history.historicalEvents.map((e) => e.campaignEventId), 'the browser\'s').toEqual([told, told]);
   });
 
   it('a power of crime kept back by hand is told, or masked, in every casing in the log', async () => {

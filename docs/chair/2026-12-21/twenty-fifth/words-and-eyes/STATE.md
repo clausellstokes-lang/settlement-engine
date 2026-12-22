@@ -1,8 +1,8 @@
 # FIX 9: the new words and the single eyes (259), the hidden powers (260), the Gallery's searches (261). STATE
 
-LANE `lane/words-and-eyes-2026-12-22`, cut from the server lane at dd2bef52bb; its tip at 86f8e1476e is merged in (2de9056b6f).
+LANE `lane/words-and-eyes-2026-12-22`, cut from the server lane at dd2bef52bb; its tip at 0ea99c7fc0 is merged in (b8b99f18fd).
 
-BUILT. READER 4: 259, 261 and the lines of 260 STAND at 7c48ffa3ba. Read the lane at 2de9056b6f. HELD for READER 4 and READER 5: 5f902d5e11 (260) and 6c6622c6cd (259)
+BUILT. READER 4: 259, 261 and the lines of 260 STAND at 7c48ffa3ba. Read the lane at b8b99f18fd. HELD for READER 4 and READER 5: 5f902d5e11 (260) and 6c6622c6cd (259)
 - 1d0f8e7c34, 3224a8585a, d161561ab2, 59fc9e61c5, db31469175, 183402b3f9: `supabase/migrations/259_new_words_and_single_eyes.sql`: (a) to (e) of the order, one table read by the write, the reads, the eye's door and the cut.
 - The cases: `newWordsEveryRoad`, `singleTextEyes`, `wordsFollowARename` (`.pglite.test.js`, 25 cases) with `newWordsBench.js`. `functionGrantClasses.js`: the new functions' rows, by the grants 259 states.
 - db219c33fe, 5f902d5e11: `supabase/migrations/260_hidden_powers_unsaid.sql` and its twin in `src/domain/seat/readerFace.js`: the reader's face. Cases: `tests/security/hiddenPowersUnsaid.pglite.test.js`, `tests/domain/seat/hiddenPowersUnsaid.test.js`.
@@ -12,7 +12,7 @@ BUILT. READER 4: 259, 261 and the lines of 260 STAND at 7c48ffa3ba. Read the lan
 
 MEASURED
 - 261: a search over 400 listed settlements, two in three of them with a marked name or Summary: 9 thousandths of a second before, 17 after; an empty search 9 and 9. Plain searches answer row for row as before.
-- 260 at 5f902d5e11, on 60 settlements: each base power hidden in turn (185 hides), none is spoken of by a row's line after; 24 hidden holders, no house of theirs left in the public answer in any casing, and no ruler without a role and a seat; the page and the server alike in 155 of 155. The new cases are red at 7c48ffa3ba. Green: `readersFaceWhole1`, `2`, `3`, the seven other files of the reader's face, `hostedDefaultGrants`, and 259's three. The listed read 612 beside 609, the players' 601 beside 601, with 259 and 260 both (thousandths of a second, the least of the rounds). All of it run again at 2de9056b6f, with `editModeSharedCopy` (163 green) at 6c6622c6cd.
+- 260 at 5f902d5e11, on 60 settlements: each base power hidden in turn (185 hides), none is spoken of by a row's line after; 24 hidden holders, no house of theirs left in the public answer in any casing, and no ruler without a role and a seat; the page and the server alike in 155 of 155. The new cases are red at 7c48ffa3ba. Green: `readersFaceWhole1`, `2`, `3`, the seven other files of the reader's face, `hostedDefaultGrants`, and 259's three. The listed read 612 beside 609, the players' 601 beside 601, with 259 and 260 both (thousandths of a second, the least of the rounds). The cases and the page beside the server run again at b8b99f18fd, with `editModeSharedCopy` (163 green) at 6c6622c6cd.
 - The largest settlement (410,000 signs), median of 14 reads, the two chains asked in turn: the listed read 601 before, 604 after; the players' read 576 before, 580 after (thousandths of a second).
 - The same with a settlement of 410,000 signs whose every one of 261 texts is reworded: 1.3 seconds beside 0.8 with none reworded.
 - Each of the nine eyes closed in turn on six forged settlements with their stamped prose: none of 95 closed texts is left in the listed read.
