@@ -37,7 +37,14 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   cancel: 'Cancel',
   add: 'Add',
   // WHAT AN ADD COSTS, once a page, under its heading (NO FOLDS, G7; the chair's words, row 1213 of the second pass)
-  addStays: 'Once saved, what you add here cannot be taken out again. To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.',
+  addStays: 'To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.',
+  // THE REMOVING PAGES (REMOVING 1; the owner's words of 2026-12-18 and 2026-12-22): the headings, the bookmark's lines, the one line under the heading
+  removeInstitution: 'Remove an institution', removePerson: 'Remove an NPC', removeCrisis: 'Remove a crisis', removeTrade: 'Remove a trade good',
+  actRemoveInstitution: 'Remove institution', actRemovePerson: 'Remove NPC', actRemoveCrisis: 'Remove crisis', actRemoveTrade: 'Remove trade good',
+  removeStays: 'What you remove does not come back as it was. To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.',
+  removeCustomContent: 'This settlement holds custom content, so nothing can be removed here.',
+  alsoRemoved: 'Also removed',
+  working: 'Working\u2026',
   // THE NAMES IN RED, said once at the head of a page's names (LISTS 1); only the middle words are in red
   redKeyBefore: 'Names ',
   redKeyRed: 'in red',
@@ -146,6 +153,21 @@ export function partPage(part) {
   return PART_PAGE[/** @type {keyof typeof PART_PAGE} */ (part)] || null;
 }
 
+/** The pages whose words can still say a removed name, beyond those above (REMOVING 1): the people's, their ties', the Overview's. */
+const WORDS_PAGE = Object.freeze({ npcs: 'NPCs', relationships: 'Relationships', arrivalScene: 'Overview', culturalIdentity: 'Overview', culturalNotes: 'Overview', rumours: 'Rumours', rumors: 'Rumours' });
+/** @param {string} part @returns {string | null} the page whose words these are */
+export const namedPage = (part) => WORDS_PAGE[/** @type {keyof typeof WORDS_PAGE} */ (part)] || partPage(part);
+/** A run of names as a reader says it. @param {string[]} names */
+const runOf = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
+/** A removed name that words still say (REMOVING 1). @param {string} name @param {string[]} pages */
+export const stillNamedLine = (name, pages) => `${name} is still named on ${runOf(pages)}.`;
+/** The same in a maker's own words, which are never touched. @param {string} name @param {string[]} pages */
+export const ownNamesLine = (name, pages) => `Your own words on ${runOf(pages)} still name ${name}.`;
+/** A search field's temporary text, with a name that finds a row (REMOVING 1). @param {string} example */
+export const searchThisList = (example) => `Search this list: ${example}`;
+/** A choice that has left with an earlier one (REMOVING 1). @param {string} town */
+export const goneAlready = (town) => `This is no longer in ${town}.`;
+
 /** The constraint's link: "Edit {its heading}", the quill's form. @param {string} heading */
 export const editPartLine = (heading) => `Edit ${heading}`;
 /** A person's step in "What changes": the person's name and the part's heading. @param {string} name @param {string} part */
@@ -209,6 +231,30 @@ export function leftPlace(cause, thing, town, where = '') {
     case 'not_taken_in': return { left: `${thing} stays and is not taken in.` };
     case 'seat_empty': return { left: `The seat of government in ${town} stays empty.` };
     case 'name_still_stands': return { left: 'Some words still name what was taken in.' };
+    // WHAT A REMOVAL LEAVES (REMOVING 1, (c)): where the names still stand is told by the page itself (`stillNamedLine`)
+    case 'still_names':
+    case 'makers_words_name_removed':
+    case 'history_names_removed':
+    case 'income_still_names':
+    case 'words_name_removed': return null;
+    case 'lever_lost': return { changed: 'Crisis' };
+    case 'no_member': return { left: `${thing} still stands, with no members.` };
+    case 'no_face': return { left: `${thing} stays, with no person of its own.` };
+    case 'power_faces_not_made': return { left: `${thing} has no person of its own yet.` };
+    case 'placeless': return { left: `${thing} stays, with no institution.` };
+    case 'stand_in_left': return { left: `${thing} stays, though the crisis is over.` };
+    case 'handler_none': return { left: `${thing} still answers to someone in secret, with nobody between them.` };
+    case 'secret_empty': return { left: `${thing} stays, with no secret.` };
+    case 'role_empty': return { left: 'One part in the crisis stays empty.' };
+    case 'lever_empty': return { left: `${where.slice(where.indexOf(':') + 1)} still counts in the crisis, with nobody to speak for it.` };
+    case 'no_market': return { left: `${town} is left with no market.` };
+    case 'no_civic_seat': return { left: `${town} is left with no house of government.` };
+    case 'history_held': return { left: `The history of ${town} stays as it was.` };
+    case 'not_redealt': return { left: `The other people of ${town} stay.` };
+    case 'words_name_gone': return { left: thing ? `Some words on ${thing} still speak of what left.` : 'Some words still speak of what left.' };
+    case 'makers_words_on_removed': return { left: `Your own words on ${thing} leave too.` };
+    case 'hide_on_removed': return { left: `What you hid of ${thing} stays hidden.` };
+    case 'maker_mark_on_removed': return { left: /^(?:_userEdits|userCanon)\b/.test(where) ? `Your own words on ${thing} stay as you wrote them.` : `What you hid of ${thing} stays hidden.` };
     case 'handler_house_gone': return { left: `${thing} is still listed with an institution that is gone.` };
     case 'face_not_made': return { left: `${thing} still has no person of its own.` };
     // THE SEAM OF WEIGHT (TOWN PAGES 3): two WARNINGS (the twenty-third chair, 10:33 UTC), printed first, above the lists

@@ -70,7 +70,9 @@ describe('the crisis kinds', () => {
       expect(types(next), t.label).not.toContain(type);
       expect(next.config.stressTypes, t.label).not.toContain(type);
       for (const home of ['config', '_config']) expect(next[home].stressorEdits.resolved, t.label).toContain(type);
-      expect(next.history, t.label).toEqual(s.history);
+      // the founding's one line about the crisis of today leaves with it (REMOVING 1, (g)); the rest of the history is held
+      expect(next.history.founding.stressNote, t.label).not.toBe(s.history.founding.stressNote);
+      expect({ ...next.history, founding: { ...next.history.founding, stressNote: s.history.founding.stressNote } }, t.label).toEqual(s.history);
       heldPeople(s, next, r);
     }
     expect(n).toBeGreaterThan(2);

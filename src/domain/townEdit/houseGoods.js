@@ -38,6 +38,7 @@
  */
 import { workTown, takeUnits, WORKED_PARTS, holdsCustomContent } from './houseWorking.js';
 import { unitLines } from './houseAdd.js';
+import { heldSeatOf } from './heldSeat.js';
 import { exactGoodId, GOOD_CATALOG } from '../region/goodsCatalog.js';
 import { goodsUniverse } from './goodFit.js';
 
@@ -170,8 +171,9 @@ function applyGood(spec, settlement, change) {
   const changed = { ...settlement };
   const settingsDelta = writeGoods(changed, spec, label);
   const roster = Array.isArray(settlement.institutions) ? settlement.institutions : [];
-  const first = workTown(settlement, roster, { holdTradeLists: true });
-  const second = workTown(changed, roster, { holdTradeLists: true });
+  const holdSeat = heldSeatOf(settlement); // a good never moves the seat
+  const first = workTown(settlement, roster, { holdTradeLists: true, holdSeat });
+  const second = workTown(changed, roster, { holdTradeLists: true, holdSeat });
   const { parts, units } = takeUnits(settlement, first, second, first, GOODS_PARTS);
 
   const before = structuredClone(eco);

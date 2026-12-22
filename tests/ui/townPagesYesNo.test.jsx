@@ -259,7 +259,7 @@ describe('the mouse and the keyboard', () => {
 });
 
 describe('G7: an add stays', () => {
-  const LINE = 'Once saved, what you add here cannot be taken out again. To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.';
+  const LINE = 'To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.';
   const page = (kind, phase) => {
     watch.store.setState((d) => { d.savedSettlements = [{ id: 's1', name: town.name, timestamp: '2026-12-22T00:00:00.000Z', settlement: town, ...(phase ? { phase } : null) }]; d.settlement = town; d.townEdit = null; });
     return render(<DossierRail name="A page" settlement={town}><TownAddingPage kind={kind} saveId="s1" onClose={() => {}} /></DossierRail>).container;
