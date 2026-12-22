@@ -130,7 +130,7 @@ const CHART_CENSUS = Object.freeze([
     id: 'overview-score-row',
     path: 'src/components/new/tabs/OverviewTab.jsx', dim: 'level',
     drawn: 'n',
-    figure: 'statusCase(scoreBand(n))',
+    figure: 'scoreWordOf(score)',
     verdict: 'one-source', sharedOn: ['score'],
   },
   {
@@ -246,18 +246,6 @@ const CHART_CENSUS = Object.freeze([
     verdict: 'one-source', sharedOn: ['storageMonths'],
   },
   // ── PRINT
-  {
-    id: 'pdf-overview-produced',
-    path: 'src/pdf/sections/Overview.jsx', dim: 'width',
-    drawn: '`${prodPct}%`', figure: 'foodFigure(prod)',
-    verdict: 'one-source', sharedOn: ['production'],
-  },
-  {
-    id: 'pdf-overview-needed',
-    path: 'src/pdf/sections/Overview.jsx', dim: 'width',
-    drawn: '`${needPct}%`', figure: 'foodFigure(need)',
-    verdict: 'one-source', sharedOn: ['need'],
-  },
   {
     id: 'pdf-defense-threat-row',
     path: 'src/pdf/sections/DefenseSecurity.jsx', dim: 'width',
@@ -580,7 +568,7 @@ describe('chart proportion census (ODQ §934.20) — every drawn run and the fig
     // and `history-timeline-tick`. 17 + 2 = 19.
     // 19 → 17 (row 1515, 2026-12-22): LOST `pdf-economics-produced` and `pdf-economics-needed`; the print's food account is
     // the page's, rows of figures with no drawn run.
-    expect(CHART_CENSUS.length).toBeGreaterThanOrEqual(16); // and row 1501's bar left the print
+    expect(CHART_CENSUS.length).toBeGreaterThanOrEqual(14); // and row 1501's bar, and the two food runs of the print's Overview (row 1489)
     expect(new Set(CHART_CENSUS.map((r) => r.id)).size).toBe(CHART_CENSUS.length);
     for (const row of CHART_CENSUS) {
       expect(typeof row.id, JSON.stringify(row)).toBe('string');
@@ -605,7 +593,7 @@ describe('chart proportion census (ODQ §934.20) — every drawn run and the fig
 
   it('ARM 3 — a one-source pair really reads one field, and exactly the declared one', () => {
     const graded = CHART_CENSUS.filter((r) => r.verdict === 'one-source');
-    expect(graded.length).toBeGreaterThanOrEqual(9); // 12 → 9: row 1501's bar, and the two runs of the print's food block (row 1515)
+    expect(graded.length).toBeGreaterThanOrEqual(7); // 12 → 7: row 1501's bar, the two food runs of the print's Overview (row 1489), and the two runs of the print's food block (row 1515)
     for (const row of graded) {
       const bindings = bindingsOf(row.path);
       const drawn = resolvedFields(row.drawn, bindings);

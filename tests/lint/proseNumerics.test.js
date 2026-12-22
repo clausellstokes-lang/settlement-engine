@@ -653,10 +653,11 @@ function isWordReadAsNumber(hit) {
 // 165 -> 159 (rows 1515 and 1524, 2026-12-22: the print's Economics chapter; floatInterpolation 113 -> 109, percentToken 36 -> 34):
 // its six rows leave with the food block's shares, the issue's bare severity and the custom chain's flow.
 // 159 -> 158, floatInterpolation 109 -> 108 (row 1501): SystemStateSnapshot.jsx's `{row.score}` left the print.
-const REVIEWED_TOTAL_CEILING = 158;
+// 158 -> 155, floatInterpolation 108 -> 106, percentToken 34 -> 33 (row 1489): the food line left the print's Overview.
+const REVIEWED_TOTAL_CEILING = 155;
 const REVIEWED_CATEGORY_CEILINGS = Object.freeze({
-  floatInterpolation: 108,
-  percentToken: 34,
+  floatInterpolation: 106,
+  percentToken: 33,
   multiplier: 7,
   twoDecimalScore: 9,
   pushIndirection: 0,

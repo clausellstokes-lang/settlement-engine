@@ -41,7 +41,6 @@ const IMPORTERS = [
   'src/pdf/lib/viewModelBodySlices.js',
   'src/pdf/sections/Cover.jsx',
   'src/pdf/sections/EconomicsTrade.jsx',
-  'src/pdf/sections/Overview.jsx',
   'src/pdf/sections/ResourcesProduction.jsx',
   'src/pdf/sections/SupplyChainFlow.jsx',
 ];

@@ -319,19 +319,19 @@
   },
   {
     "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 230,
+    "line": 235,
     "category": "floatInterpolation",
     "snippet": "{incomeEntry.percentage}"
   },
   {
     "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 230,
+    "line": 235,
     "category": "percentToken",
     "snippet": "{incomeEntry.percentage}"
   },
   {
     "path": "src/components/new/tabs/PowerTab.jsx",
-    "line": 231,
+    "line": 233,
     "category": "floatInterpolation",
     "snippet": "{r.power}"
   },
@@ -853,43 +853,43 @@
   },
   {
     "path": "src/pdf/primitives/Visuals.jsx",
-    "line": 140,
+    "line": 137,
     "category": "floatInterpolation",
     "snippet": "{score ?? '–'}"
   },
   {
     "path": "src/pdf/primitives/Visuals.jsx",
-    "line": 192,
+    "line": 184,
     "category": "floatInterpolation",
     "snippet": "{score ?? '–'}"
   },
   {
     "path": "src/pdf/sections/FaithWar.jsx",
-    "line": 383,
+    "line": 382,
     "category": "floatInterpolation",
     "snippet": "`${i > 0 ? ', ' : ''}${o.name} ${Math.round(o.odds * 100)}%`"
   },
   {
     "path": "src/pdf/sections/FaithWar.jsx",
-    "line": 383,
+    "line": 382,
     "category": "percentToken",
     "snippet": "`${i > 0 ? ', ' : ''}${o.name} ${Math.round(o.odds * 100)}%`"
   },
   {
     "path": "src/pdf/sections/FaithWar.jsx",
-    "line": 453,
+    "line": 452,
     "category": "floatInterpolation",
     "snippet": "{b.confidence}"
   },
   {
     "path": "src/pdf/sections/FaithWar.jsx",
-    "line": 453,
+    "line": 452,
     "category": "floatInterpolation",
     "snippet": "{b.readiness}"
   },
   {
     "path": "src/pdf/sections/FaithWar.jsx",
-    "line": 453,
+    "line": 452,
     "category": "floatInterpolation",
     "snippet": "{b.strength}"
   },
@@ -901,49 +901,31 @@
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 188,
+    "line": 187,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 340,
+    "line": 339,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 393,
+    "line": 392,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
-  },
-  {
-    "path": "src/pdf/sections/Overview.jsx",
-    "line": 548,
-    "category": "floatInterpolation",
-    "snippet": "` · imports cover ${fb.coveragePct}% of gap`"
-  },
-  {
-    "path": "src/pdf/sections/Overview.jsx",
-    "line": 548,
-    "category": "floatInterpolation",
-    "snippet": "{fb.coveragePct != null ? ` · imports cover ${fb.coveragePct}% of gap` : ''}"
-  },
-  {
-    "path": "src/pdf/sections/Overview.jsx",
-    "line": 548,
-    "category": "percentToken",
-    "snippet": "` · imports cover ${fb.coveragePct}% of gap`"
   },
   {
     "path": "src/pdf/sections/PowerStructure.jsx",
-    "line": 105,
+    "line": 104,
     "category": "floatInterpolation",
     "snippet": "{p.criminalCapture.score}"
   },
   {
     "path": "src/pdf/sections/PowerStructure.jsx",
-    "line": 239,
+    "line": 238,
     "category": "floatInterpolation",
     "snippet": "{f.power}"
   }
