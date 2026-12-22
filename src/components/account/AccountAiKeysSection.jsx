@@ -268,7 +268,7 @@ export default function AccountAiKeysSection() {
                   style={{ ...inputStyle, maxWidth: 320 }}
                 >
                   <option value="">Default</option>
-                  {models.map((m) => (
+                  {orderByName(models, (m) => m.id).map((m) => (
                     <option key={m.id} value={m.id}>{m.id}, retention: {m.retentionClass}</option>
                   ))}
                 </select>
@@ -339,3 +339,4 @@ export default function AccountAiKeysSection() {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 29; at the end of the file, so no cited line moves

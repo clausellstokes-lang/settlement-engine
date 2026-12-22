@@ -191,7 +191,7 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
             ))}
           </tr>
         </tbody>
-        {ENTITLEMENT_LADDER.map((group) => (
+        {orderByName(ENTITLEMENT_LADDER, (group) => areas[group.area] || group.area).map((group) => (
           <tbody key={group.area}>
             <tr className="sg-group">
               <th scope="rowgroup" colSpan={3}>{areas[group.area] || group.area}</th>
@@ -212,7 +212,7 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
                 </td>
               </tr>
             )}
-            {group.rows.filter((row) => !LADDER_ROWS_NOT_PRINTED.includes(row.id)).map((row) => (
+            {orderByName(group.rows.filter((row) => !LADDER_ROWS_NOT_PRINTED.includes(row.id)), (row) => rowLabels[row.id] || row.id).map((row) => (
               <tr key={row.id}>
                 <th scope="row">
                   {rowLabels[row.id] || row.id}
@@ -283,11 +283,12 @@ export function TaskMenu({ livePricing = null }) {
       resolveLiveStandardCost(feature, livePricing),
     ]),
   );
+  const taskNames = tp('band3.taskMenu.tasks') || {};
+  // Fewest credits first, the price printed on each row; equal prices A to Z (LISTS 159).
   const rows = [
     ...Object.entries(SURVEYOR_SURFACE.taskCosts),
     ...Object.entries(narrativeCosts),
-  ];
-  const taskNames = tp('band3.taskMenu.tasks') || {};
+  ].sort(([a, x], [b, y]) => x - y || compareNames(taskNames[a] || a, taskNames[b] || b));
   const workedRows = (tp('band3.taskMenu.worked') || []).map((w) => {
     const credits = w.tasks.reduce((sum, [key, n]) => {
       const cost = SURVEYOR_SURFACE.taskCosts[key] ?? narrativeCosts[key] ?? 0;
@@ -363,3 +364,4 @@ export function PricingFaq() {
     </section>
   );
 }
+import { compareNames, orderByName } from '../../design/organic/lookOrder.js'; // LISTS 29; at the end of the file, so no cited line moves

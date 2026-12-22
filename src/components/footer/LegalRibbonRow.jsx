@@ -63,7 +63,7 @@ const SEP = 'rgba(244,234,208,0.4)';
 
 /**
  * THE ROW'S LINKS, AS DATA. They were seven hand-written buttons with a separator
- * between each pair; the order below is the rendered order and is unchanged.
+ * between each pair; they are drawn A to Z by the words printed (LISTS 151).
  *
  * `view` is the route a link opens. Feedback & support opens its own page, `feedback`
  * (K1, POP-UPS 7: it was a corner panel opened through an app-wide event).
@@ -107,7 +107,7 @@ const LINKS = Object.freeze([
  */
 export function footerLinks(isMobile) {
   const shownByNav = new Set(barNav(isMobile).map((item) => item.id));
-  return LINKS.filter((row) => !(row.view && shownByNav.has(row.view)));
+  return orderByName(LINKS.filter((row) => !(row.view && shownByNav.has(row.view))), (row) => t(row.key));
 }
 
 /** The shared link register — ghost buttons in the footer's parchment tone. */
@@ -196,3 +196,4 @@ export default function LegalRibbonRow({
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 29; at the end of the file, so no cited line moves

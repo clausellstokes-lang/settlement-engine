@@ -127,15 +127,16 @@ export default function CommandPalette({ onClose }) {
   const q = query.trim().toLowerCase();
 
   const results = useMemo(() => {
-    if (!q) return items.filter((it) => it.page).slice(0, 12);
+    // Sorted here and not where the rows are drawn: the arrows and Enter go by place over this list (LISTS 152).
+    if (!q) return orderByName(items.filter((it) => it.page), (it) => it.label).slice(0, 12);
     const scored = [];
     for (const it of items) {
       const idx = it.label.toLowerCase().indexOf(q);
       if (idx === -1) continue;
       scored.push({ it, rank: idx === 0 ? 0 : 1 });
     }
-    // Stable rank sort; codepoint order for ties (no locale — deterministic).
-    scored.sort((a, b) => a.rank - b.rank || (a.it.label < b.it.label ? -1 : a.it.label > b.it.label ? 1 : 0));
+    // Stable rank sort; equal ranks A to Z by the one helper (no locale — deterministic).
+    scored.sort((a, b) => a.rank - b.rank || compareNames(a.it.label, b.it.label));
     return scored.slice(0, 12).map((s) => s.it);
   }, [q, items]);
 
@@ -262,3 +263,4 @@ export default function CommandPalette({ onClose }) {
     </div>
   );
 }
+import { compareNames, orderByName } from '../design/organic/lookOrder.js'; // LISTS 29; at the end of the file, so no cited line moves
