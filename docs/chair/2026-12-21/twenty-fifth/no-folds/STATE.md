@@ -2,6 +2,49 @@
 
 The sections of FOLDS 2 and FOLDS 1 stand below as handed over; where they differ, this one governs. The bookmark is not touched.
 
+## UNITS F AND G (the chair's orders of 01:57 and about 02:05 UTC on 2026-12-22; G on the owner's own words)
+
+- F `934aa3cc30` (its re-aims `e838d99089`): the institutions open on the town's own size, a search looks through all; in each group what
+  fits, then one warning, then what does not; what stands under every entry is said once at its list's head.
+- G `ea2cb731b1` (its re-aims `750e81ab41`): each entry asks, "Yes" and "No", "No" at first; several may be chosen; "Save" adds all of
+  them in one write.
+- `2f5ca5c1db` THE CHAIR'S NAMED CHANGE (02:13 UTC), HELD FOR READER 4: `tests/security/townPagesOneDoor.test.jsx`, two lines. 85, old
+  the entry whose `.tp-act button` reads "Add", new the entry whose `.tp-ask__words` reads "Add?". 87, old that button pressed, new the
+  radio "Yes" of the entry's radiogroup. Every assertion word for word. PLANT, run and taken out: each "Yes" also wrote the save; 2 of 2
+  red at "nothing is written before Save". No other case under `tests/security` presses the adding button: townPagesPersonOneDoor presses
+  the new person's own "Add", which stands; it is green.
+- Where things stand: `TownAddingPage.jsx` ChoiceGroup 157, SaidOnce 180, Choice 190, Ask 216, what is chosen 315, an entry's answer 334;
+  `useChosenSteps.js` (the steps, and `tellTogether`); `addingGroups.js` (fit first, said of all); `townFit.js` groupForceWarning;
+  `townPages.js` ask, askAnyway, yes, no, askSpoken. `townEditSession.js` is not touched.
+
+Heights at 1280 in px: before unit F, and now (every row open, nothing chosen):
+
+| Page | Village | City |
+|---|---|---|
+| Add an institution | 69930 to 13651 (266 rows to 57, the town's own size) | 60962 to 20336 (239 rows to 87) |
+| Add a trade good | 59750 to 32796 | 74318 to 40683 |
+| Add a crisis | 3088 to 3198 | 3228 to 3320 |
+
+Cases: `tests/ui/townPagesOpenList.test.jsx` (F, 11) and `tests/ui/townPagesYesNo.test.jsx` (G, 9): the default on the three pages; three
+chosen, the second taken out, the others kept; one write; a refusal at the press and one after another was taken out; the keyboard.
+Pictures, old (the tip before F) beside new: adding-institution at 1280 and 820, adding-trade and adding-crisis at 1280, both kinds in
+one group at 1280, one "Yes" chosen at 1280 and 820. They stand in place of unit E's adding pictures.
+
+Re-aimed: townPagesAddingSearch (reads every size first); town-adding-actions e2e (the group's one warning); townPagesWeightWarn,
+townPagesRailActions (press "Yes"). `styleLaw.walker` 1 is red for `veilHeldHouseFormerLines.js`, a file this lane does not touch.
+
+FOR STRIKING:
+1. Facts of a trade good that stand under every good (the cap) are said once too, by F3's rule.
+2. The search's results are one group: what fits stands first there also, each kind by relevance.
+3. The hard warning ("is never forged with it, even when it is forced") is drawn nowhere now; F2's one line speaks for both kinds.
+4. A smaller form chosen after its larger says "{town} already has its larger form, ...", the fit's own sentence.
+5. A refusal whose entry is not listed (another size, another search) stands beside what is chosen, with its name.
+6. "Smaller than a {size}." stands on the name's line, not under it.
+7. The entry pressed keeps its place on the screen when "What changes" opens beside the list; the old page moved to the panel.
+
+NOT BUILT: `forceWarning`, `crisisForceWarning`, `goodForceWarning` and `importForceWarning` in `townFit.js` are drawn by no page now; left, with
+their cases. On the development server a press on the trade page's 509 rows takes about a second to draw; not measured on a built copy.
+
 ## BUILT, by sha
 
 - A `15bf385806` the adding page: each choice stands open, the same parts in the same order, no word added or taken out. Short facts and
@@ -9,7 +52,7 @@ The sections of FOLDS 2 and FOLDS 1 stand below as handed over; where they diffe
 - B `b3a7c016c0` the two notices: "Show" and "Hide" gone; the overlay's findings on the paper, dismissed by "Dismiss".
 - C `e2786ba2f9` a house's name on Services and Power: it opens the house's card (a dialog, not a page) and carries no aria-expanded.
 - D `df2d3d4735` the guard, `tests/ui/noFoldOnASettlementsPage.test.jsx`, 17 cases, about 70 seconds.
-- E `pictures/`: adding-institution-1280, adding-institution-820, adding-trade-1280, adding-crisis-1280, notices-1280, power-1280-whole,
+- E `pictures/`: the adding pages (taken again with F and G), notices-1280, power-1280-whole,
   each `-old-beside-new.png`. The notices were handed to the page by the development server's store, with made-up findings.
 
 ## A: THE PAGE'S HEIGHT at 1280, in px, old to new (every row open)
@@ -68,18 +111,16 @@ The three adding pages also on the thorp. The powers' names page is closed on th
 
 ## FOR STRIKING (FOLDS 3)
 
-1. "Add" stood on a line of its own under the entry; it stands at the right end of the entry's last line, to save height.
+1. (unit A, overtaken by G) "Add" at the right end of the entry's last line.
 2. The overlay notice's soft findings: old amber, new the secondary ink.
 
 ## CHOICES NOT BUILT
 
-- Every "Add" has the same spoken name; naming its choice would add a spoken word.
-- The two long adding pages could open on the town's own size, not "All sizes".
 - On the Overview the first line's quill stands beside the first notice's "Dismiss" (seen in the notices' picture, old and new alike).
 
 ## RESUME PLAN (FOLDS 3)
 
-The list A to E is whole; nothing is half done. A strike is taken on this lane: fetch, check out, `npm ci`, run the guard and the files
+The list A to G is whole; nothing is half done. A strike is taken on this lane: fetch, check out, `npm ci`, run the guard and the files
 under TESTS RE-AIMED by name. After the join with the Rumours lane, run the guard once.
 
 # NO FOLDS: STATE, SEAT FOLDS 2 (lane `lane/no-folds-2026-12-21`; taken up at `1913b976b6`, 23:07 UTC on 2026-12-21)
