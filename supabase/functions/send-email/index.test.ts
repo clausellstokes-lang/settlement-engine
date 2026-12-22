@@ -552,3 +552,27 @@ scopedEnv.test('a caller the auth server does not know is still 401, and nothing
     assertEquals(limited.length, 0);
   });
 });
+
+/** A body with no declared length, and how much of it was pulled. */
+function endless(url: string, headers: Record<string, string>) {
+  const seen = { pulled: 0 };
+  const body = new ReadableStream<Uint8Array>({
+    pull(c) {
+      if (seen.pulled >= 4 * 1024 * 1024) return c.close();
+      seen.pulled += 4096;
+      c.enqueue(new Uint8Array(4096).fill(32));
+    },
+  });
+  return { seen, req: new Request(url, { method: 'POST', headers, body }) };
+}
+
+scopedEnv.test('a body past 64 KiB is 413 while it is read, and nothing leaves', async () => {
+  const { deps, sent, limited } = asAccount(makeDeps());
+  const declared = await handleSendEmail(signedInPost({ ...WELCOME, pad: 'x'.repeat(64 * 1024) }), deps);
+  assertEquals(declared.status, 413);
+  assertEquals(await declared.json(), { ok: false, reason: 'payload_too_large' });
+  const { req, seen } = endless('https://edge/send-email', { 'Content-Type': 'application/json' });
+  assertEquals((await handleSendEmail(req, deps)).status, 413);
+  assertEquals(seen.pulled <= 64 * 1024 + 2 * 4096, true, `read ${seen.pulled}`);
+  assertEquals(sent.length + limited.length, 0);
+});

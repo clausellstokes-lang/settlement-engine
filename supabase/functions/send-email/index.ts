@@ -35,6 +35,7 @@ import { botGuard } from "../_shared/requestMeta.ts";
 // This previously emitted "*"; the shared helper fails closed (echoes the
 // matched origin, never "*") and accepts the Cloudflare Pages preview origin.
 import { getCorsHeaders as sharedCorsHeaders } from "../_shared/cors.ts";
+import { readBodyWithin } from "../_shared/rateLimit.ts";
 import { selectMailAdapter } from "../_shared/mailAdapter.ts";
 import { logSafe, maskIp } from "../_shared/log.ts";
 import { logError } from "../_shared/logError.ts";
@@ -173,6 +174,8 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
     ].join("\n"),
   },
 };
+
+const MAX_BODY_BYTES = 64 * 1024;
 
 // The open list: templates sent without an authenticated caller, to a `recipient`
 // in the request body. It is EMPTY: the app has no sender for one. A template
@@ -417,7 +420,14 @@ export async function handleSendEmail(
   const { ip } = guard.meta;
 
   try {
-    const { template, payload = {}, recipient = null } = await req.json();
+    const wire = await readBodyWithin(req, MAX_BODY_BYTES);
+    if (wire === null) {
+      return new Response(
+        JSON.stringify({ ok: false, reason: "payload_too_large" }),
+        { status: 413, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+    const { template, payload = {}, recipient = null } = JSON.parse(new TextDecoder().decode(wire));
 
     // Template validation
     if (!template || !TEMPLATES[template]) {
