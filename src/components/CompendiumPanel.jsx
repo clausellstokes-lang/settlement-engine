@@ -403,7 +403,9 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   // THE SITE GRAMMAR (SITE-PAGE COMPENDIUM, the accepted sample): the standalone front page and every
   // section and entry page stand on the grammar's root; the custom content page (`/compendium/custom`,
   // the door's page) is NOT rebuilt and keeps today's frame below, as does the embedded panel.
-  const grammar = standalone && activeTab !== 'custom';
+  // THE OPEN PAGE STANDS ON THE SAME PAPER (row 1447): only while its door is closed does it keep the older frame.
+  const customOpen = activeTab === 'custom' && !doorClosed(DOOR.CUSTOM_CONTENT);
+  const grammar = standalone && (activeTab !== 'custom' || customOpen);
   // A section's own field (the sample's rule B), with its clear control inside it.
   // Its label stands above it and stays while the reader types (T-49 point 3 (g)).
   const searchField = (label) => (
@@ -452,12 +454,12 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     // items, and authoring sits behind a calm "best on desktop" panel.
     body = (
       <>
-        {searchBar('Search custom content', 'Search custom content')}
-        <div style={{ padding:'14px', background:CARD }}>
+        {grammar ? searchField('Search custom content') : searchBar('Search custom content', 'Search custom content')}
+        <div>
           <DesktopOnlyGate
-            title="Author custom content on desktop"
-            message="Building institutions, deities, trade goods, and content packs takes the full authoring workspace, which has room to work on a larger screen. Your existing items are listed below to read, and you can open this on desktop to add or edit them."
-            cta={<Button variant="secondary" size="sm" onClick={() => navigate('generate')}>Test custom content in a generation</Button>}
+            title="Open on a wider screen to add or change items"
+            message="On a phone you can search your items and read them."
+            cta={<Button variant="secondary" size="sm" onClick={() => navigate('generate')}>Forge a settlement</Button>}
           />
           {/* Read-only browse of any items already saved — the mobile read path.
               Renders nothing when there are no items, so the gate stands alone. */}
@@ -468,8 +470,8 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   } else {
     body = (
       <>
-        {searchBar('Search custom content', 'Search custom content')}
-        <div style={{ padding:'14px', background:CARD, ...(standalone ? {} : { maxHeight:'60vh', overflowY:'auto' }) }}>
+        {grammar ? searchField('Search custom content') : searchBar('Search custom content', 'Search custom content')}
+        <div style={{ ...(standalone ? {} : { maxHeight:'60vh', overflowY:'auto' }) }}>
           <CustomContentManager search={search.toLowerCase()} initialCat={initialCat}/>
         </div>
       </>
@@ -528,7 +530,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
             <h1>{section ? section.label : 'Compendium'}</h1>
             {!section && <p className="sg-deck">How a settlement is forged, what it is made of, and how it runs.</p>}
           </header>
-          {section ? (
+          {section && !customOpen ? (
             <>
               {searchField('Search this section')}
               <div ref={filterRoot} data-compendium-filter-root="" style={contentColumn}>

@@ -123,15 +123,14 @@ describe('manual custom-content taste gate', () => {
     render(<CustomContentManager search="" />);
 
     fireEvent.click(screen.getByRole('button', {
-      name: /add custom institution/i,
+      name: /add a custom institution/i,
     }));
     const name = document.querySelector('#ccm-field-name');
     fireEvent.change(name, { target: { value: 'Astral Observatory' } });
 
-    const commit = screen.getByRole('button', {
-      name: /add versioned definition/i,
-    });
-    expect(commit.disabled).toBe(true);
+    // Row 1413: the item can be saved with no sample; the sample stays for whoever wants one.
+    const commit = screen.getByRole('button', { name: 'Save' });
+    expect(commit.disabled).toBe(false);
     fireEvent.click(screen.getByRole('button', {
       name: /forge unsaved sample/i,
     }));
@@ -142,7 +141,7 @@ describe('manual custom-content taste gate', () => {
 
     fireEvent.change(name, { target: { value: 'Astral Orrery' } });
     await waitFor(() => {
-      expect(commit.disabled).toBe(true);
+      expect(commit.disabled).toBe(false);
       expect(screen.queryByTestId('content-sample-receipt')).toBeNull();
     });
   });
@@ -171,7 +170,7 @@ describe('manual custom-content taste gate', () => {
     render(<CustomContentManager search="" />);
 
     fireEvent.click(screen.getByRole('button', {
-      name: /add custom institution/i,
+      name: /add a custom institution/i,
     }));
     fireEvent.change(document.querySelector('#ccm-field-name'), {
       target: { value: 'Linked Observatory' },
@@ -187,7 +186,7 @@ describe('manual custom-content taste gate', () => {
     expect(previewRef.fn.mock.calls[0][0].accepted[0].entry.requires)
       .toEqual(['custom:linked-resource']);
     fireEvent.click(screen.getByRole('button', {
-      name: /add versioned definition/i,
+      name: 'Save',
     }));
     await waitFor(() => {
       expect(storeState.applyCustomContentCommand).toHaveBeenCalledTimes(1);
@@ -216,7 +215,7 @@ describe('manual custom-content taste gate', () => {
     const view = render(<CustomContentManager search="" />);
 
     fireEvent.click(screen.getByRole('button', {
-      name: /add custom institution/i,
+      name: /add a custom institution/i,
     }));
     fireEvent.change(document.querySelector('#ccm-field-name'), {
       target: { value: 'Environment Observatory' },
@@ -233,9 +232,6 @@ describe('manual custom-content taste gate', () => {
 
     await waitFor(() => {
       expect(screen.queryByTestId('content-sample-receipt')).toBeNull();
-      expect(screen.getByRole('button', {
-        name: /add versioned definition/i,
-      }).disabled).toBe(true);
     });
   });
 
@@ -261,7 +257,7 @@ describe('manual custom-content taste gate', () => {
       render(<CustomContentManager search="" />);
 
       fireEvent.click(screen.getByRole('button', {
-        name: /add custom institution/i,
+        name: /add a custom institution/i,
       }));
       fireEvent.change(document.querySelector('#ccm-field-name'), {
         target: { value: 'Unwritten Observatory' },
@@ -271,7 +267,7 @@ describe('manual custom-content taste gate', () => {
       }));
       await screen.findByTestId('content-sample-receipt');
       fireEvent.click(screen.getByRole('button', {
-        name: /add versioned definition/i,
+        name: 'Save',
       }));
 
       expect((await screen.findByRole('alert')).textContent).toMatch(

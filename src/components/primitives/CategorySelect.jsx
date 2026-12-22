@@ -94,17 +94,5 @@ export default function CategorySelect({
     </select>
   );
 }
-import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay
+import { categoryPrinted } from '../compendium/customContentPrinted.js'; // the stored category printed; the stored word, its keys and comparisons stay
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 205; at the end of the file, so no cited line moves
-import { serviceTypeKeyFromCategory } from '../../domain/customCategories.js';
-import { serviceLabel } from '../../domain/display/servicesDisplay.js';
-
-/** The six kinds of goods whose printed word is not the stored one. @type {Readonly<Record<string, string>>} */
-const GOODS_PRINTED = Object.freeze({ 'Raw Materials': 'Raw materials', 'Food/Processed': 'Processed food' });
-
-/** A built-in kind as the pages print it: a service's by the one table of the kinds (LISTS W1), a good's by its six kinds. */
-function categoryPrinted(type, stored) {
-  const key = type === 'services' ? serviceTypeKeyFromCategory(stored) : null;
-  if (key) return serviceLabel(key);
-  return (type === 'tradeGoods' && GOODS_PRINTED[stored]) || printedGroupingOf(stored);
-}

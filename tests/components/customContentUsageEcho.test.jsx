@@ -60,7 +60,7 @@ describe('CustomContentUsageEcho evidence labels', () => {
     );
 
     expect(screen.getByTestId('custom-content-usage-echo').textContent)
-      .toMatch(/historical evidence is inferred by name/i);
+      .toMatch(/some of these are counted by name alone/);
   });
 
   it('does not add an inference caveat to exact revision-backed usage', () => {
@@ -91,6 +91,6 @@ describe('CustomContentUsageEcho evidence labels', () => {
     );
 
     expect(screen.getByTestId('custom-content-usage-echo').textContent)
-      .not.toMatch(/inferred by name/i);
+      .not.toMatch(/counted by name alone/);
   });
 });

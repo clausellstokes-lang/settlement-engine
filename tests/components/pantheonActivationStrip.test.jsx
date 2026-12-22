@@ -74,6 +74,6 @@ describe('PantheonActivationStrip — render', () => {
     // The wall: the assigned deity's name never appears in the strip.
     expect(container.textContent).not.toContain(SECRET);
     // The authored count IS shown (a count, not a name).
-    expect(container.textContent).toMatch(/Authored: 1 deity/);
+    expect(container.textContent).toMatch(/Deities of your own: 1/);
   });
 });

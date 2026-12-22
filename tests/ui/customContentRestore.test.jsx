@@ -65,7 +65,7 @@ describe('CustomContentManager — restored affordances (RESTORATION #12)', () =
     render(<CustomContentManager search="" />);
 
     expect(screen.getByRole('alert')).toBeTruthy();
-    const retry = screen.getByRole('button', { name: /retry sync/i });
+    const retry = screen.getByRole('button', { name: /try again/i });
     fireEvent.click(retry);
     expect(state.loadCustomContentFromCloud).toHaveBeenCalled();
     state.customContentError = null;

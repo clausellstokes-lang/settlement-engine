@@ -8,8 +8,6 @@
  */
 import { useState } from 'react';
 import {
-  BORDER as BOR,
-  CARD,
   FS,
   INK,
   MUTED as MUT,
@@ -18,7 +16,8 @@ import {
 } from '../theme.js';
 import { useStore } from '../../store/index.js';
 import Button from '../primitives/Button.jsx';
-import { Tag } from './primitives.jsx';
+import { ENTRY, PART_HEAD } from './customContentLook.js';
+import { categoryPrinted } from './customContentPrinted.js';
 import { CUSTOM_CATEGORIES } from './customCategoryDefs.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -26,12 +25,13 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 export default function ReadOnlyCustomContentList({ search, initialCat }) {
   const mobile = useIsMobile();
   const customContent = useStore(state => state.customContent);
-  // Seed the active bucket from a validated ?cat= deep-link; institutions otherwise.
-  const [activeCat, setActiveCat] = useState(() => (
-    initialCat && CUSTOM_CATEGORIES.some(category => category.key === initialCat)
-      ? initialCat
-      : 'institutions'
+  // The kind shown: the one pressed, else a validated ?cat= deep-link, else the first kind, A to Z, that holds something
+  // (row 1422). It is read at each draw, for the items arrive after the page does.
+  const [chosen, setActiveCat] = useState(() => (
+    initialCat && CUSTOM_CATEGORIES.some(category => category.key === initialCat) ? initialCat : null
   ));
+  const activeCat = chosen || orderByName(CUSTOM_CATEGORIES, kind => kind.label)
+    .find(kind => (customContent[kind.key] || []).length > 0)?.key || 'institutions';
   const category = CUSTOM_CATEGORIES.find(candidate => candidate.key === activeCat);
   const items = customContent[activeCat] || [];
   const filtered = search
@@ -49,74 +49,37 @@ export default function ReadOnlyCustomContentList({ search, initialCat }) {
 
   return (
     <div style={{ marginTop: 16 }}>
-      <div style={{
-        fontSize: chromeFontSize(FS.xs, mobile),
-        fontWeight: 700,
-        color: MUT,
-        textTransform: 'uppercase',
-        letterSpacing: '0.05em',
-        marginBottom: 8,
-      }}>
-        Grandfathered items &middot; read only
+      <div style={PART_HEAD}>
+        Your items
       </div>
-      <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 10 }}>
+      <div data-blot-set style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 10 }}>
         {orderByName(CUSTOM_CATEGORIES, candidate => candidate.label).map(candidate => {
           const count = (customContent[candidate.key] || []).length;
           if (count === 0) return null;
           return (
             <Button
               key={candidate.key}
-              variant="ghost"
+              variant="secondary"
               size="sm"
               aria-pressed={activeCat === candidate.key}
               onClick={() => setActiveCat(candidate.key)}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 4,
-                padding: '4px 10px',
-                minHeight: 44,
-                fontSize: chromeFontSize(FS.xs, mobile),
-                fontWeight: activeCat === candidate.key ? 700 : 500,
-                fontFamily: 'inherit',
-                cursor: 'pointer',
-                border: `1px solid ${activeCat === candidate.key ? candidate.color : BOR}`,
-                borderRadius: 0,
-                background: activeCat === candidate.key ? `${candidate.color}14` : 'transparent',
-                color: activeCat === candidate.key ? candidate.color : SEC,
-              }}
+              style={{ minHeight: 44 }}
             >
-              {candidate.label}
-              <span style={{
-                fontSize: chromeFontSize(FS.micro, mobile),
-                fontWeight: 700,
-                background: `${candidate.color}20`,
-                color: candidate.color,
-                padding: '0 4px',
-                marginLeft: 2,
-              }}>
-                {count}
-              </span>
+              {`${candidate.label} ${count}`}
             </Button>
           );
         })}
       </div>
       {filtered.length === 0 ? (
-        <div style={{ padding: '14px', textAlign: 'center', fontSize: FS.sm, color: MUT }}>
-          No items in {category.label.toLowerCase()}.
+        <div style={{ padding: '10px 0', fontSize: FS.sm, color: MUT }}>
+          {items.length > 0 ? 'No item matches this search. Clear it to see the list.' : `No custom ${category.label.toLowerCase()}.`}
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
           {filtered.map(item => (
             <div
               key={item.id}
-              style={{
-                border: `1px solid ${BOR}`,
-                borderLeft: '3px solid #7c3aed',
-                padding: '8px 12px',
-                background: CARD,
-                opacity: 0.85,
-              }}
+              style={ENTRY}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span style={{
@@ -128,8 +91,7 @@ export default function ReadOnlyCustomContentList({ search, initialCat }) {
                 }}>
                   {item.name}
                 </span>
-                <Tag label="Local" color="#7c3aed" />
-                {item.category && <Tag label={item.category} color={category.color} />}
+                {item.category && <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: SEC }}>{categoryPrinted(activeCat, item.category)}</span>}
               </div>
               {item.description && (
                 <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: SEC, lineHeight: 1.4, marginTop: 4 }}>

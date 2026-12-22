@@ -3,7 +3,7 @@
  *
  * The canonical manifest owns field admission and bounded enum values. This
  * component adds only human-facing controls, explanations, dependency pickers,
- * the interpretation receipt, and the same-seed taste gate. Keeping the form
+ * the interpretation receipt, and the same-seed sample. Keeping the form
  * in a leaf prevents the Compendium manager from becoming a second schema.
  */
 
@@ -31,8 +31,9 @@ import {
   MUTED as MUT,
   SECOND as SEC,
   sans,
-  swatch,
 } from '../theme.js';
+import { PART, PART_HEAD } from './customContentLook.js';
+import { emptyRequiredFields, optionPrinted } from './customContentPrinted.js';
 import ContentInterpretation from '../contentStudio/ContentInterpretation.jsx';
 import ContentSampleReceipt from '../contentStudio/ContentSampleReceipt.jsx';
 import CustomContentCommitControls from './CustomContentCommitControls.jsx';
@@ -43,12 +44,10 @@ import {
   CUSTOM_CONTENT_CHARSET_HINTS as CHARSET_HINTS,
   CUSTOM_CONTENT_CHARSET_SURFACE_KEY as CHARSET_SURFACE_KEY,
   CUSTOM_CONTENT_FIELD_HINTS as FIELD_HINTS,
-  CUSTOM_CONTENT_FIELD_LABELS as FIELD_LABELS,
+  customContentFieldLabel as fieldLabel,
 } from './customContentEditorCopy.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
-
-const ESSENTIAL_FIELDS = Object.freeze(['name', 'category', 'description']);
 
 // These legacy arrays contribute copy only. The manifest supplies the admitted
 // enum values below, so adding or removing an option has one semantic authority.
@@ -74,13 +73,6 @@ const CONTROL_STYLE = Object.freeze({
   outline: 'none',
   background: CARD,
 });
-
-function humanize(value) {
-  return String(value || '')
-    .split('-')
-    .map(word => (word ? word[0].toUpperCase() + word.slice(1) : word))
-    .join(' ');
-}
 
 function listValue(value) {
   if (Array.isArray(value)) return value;
@@ -108,7 +100,7 @@ function ChoicePills({ field, options, draft, setDraft }) {
   const selected = new Set(listValue(draft[field]));
   return (
     <div data-blot-set style={{ display: 'flex', flexWrap: 'wrap', gap: 4, padding: '4px 0' }}>
-      {orderByName(options, humanize).map(option => {
+      {orderByName(options, option => optionPrinted(field, option)).map(option => {
         const active = selected.has(option);
         return (
           <Button
@@ -129,7 +121,7 @@ function ChoicePills({ field, options, draft, setDraft }) {
               letterSpacing: '0.03em',
             }}
           >
-            {humanize(option)}
+            {optionPrinted(field, option)}
           </Button>
         );
       })}
@@ -142,6 +134,7 @@ const SCALE_FIELDS = new Set(['economicWeight', 'criticality', 'severity', 'scal
 
 function EnumSelect({
   id,
+  field,
   labelledBy,
   value,
   options,
@@ -151,7 +144,7 @@ function EnumSelect({
   onChange,
 }) {
   // A scale keeps its steps; else the starting choice first, then A to Z by the words printed (LISTS 206).
-  const words = (option) => labels[option] || humanize(option);
+  const words = (option) => labels[option] || optionPrinted(field, option);
   const first = scale ? [] : options.filter(option => option === 'none' || option === 'neutral');
   const drawn = scale ? options : [...first, ...orderByName(options.filter(option => !first.includes(option)), words)];
   return (
@@ -224,7 +217,7 @@ function CustomContentFieldControl({
         options={satisfiesOptions(customContent)}
         value={value}
         onChange={next => setDraft(current => ({ ...current, satisfies: next }))}
-        placeholder="Does not fold into a trade category"
+        placeholder="No trade category"
         newLabel="+ Other category…"
         maxLength={spec?.maxLength}
         style={CONTROL_STYLE}
@@ -246,7 +239,6 @@ function CustomContentFieldControl({
         options={spec.values}
         draft={draft}
         setDraft={setDraft}
-        accent={swatch.danger}
       />
     );
   }
@@ -254,7 +246,7 @@ function CustomContentFieldControl({
     const maxLength = spec?.maxLength;
     const placeholder = field === 'portfolio'
       ? td('form.portfolioPlaceholder')
-      : 'A short flavour line, such as “kept since the first hearth was lit”.';
+      : 'Such as “kept since the first hearth was lit”';
     return (
       <>
         <textarea
@@ -288,7 +280,6 @@ function CustomContentFieldControl({
         onChange={change}
         rows={2}
         maxLength={spec?.maxLength}
-        placeholder="Description…"
         style={{ ...CONTROL_STYLE, resize: 'vertical' }}
       />
     );
@@ -297,19 +288,20 @@ function CustomContentFieldControl({
     return (
       <EnumSelect
         id={id}
+        field={field}
         labelledBy={labelledBy}
         value={field === 'lawAxis' ? value || 'neutral' : value}
         options={spec.values}
         labels={ENUM_LABELS[field]}
         scale={SCALE_FIELDS.has(field)}
         placeholder={field === 'tierMin'
-          ? 'Any tier'
+          ? 'Any size'
           : field === 'tierMax'
             ? 'No upper limit'
             : field === 'motifElement'
-              ? 'Any founding image…'
+              ? 'No founding image'
               : field === 'motifAct'
-                ? 'Any observance…'
+                ? 'No observance'
                 : 'Select…'}
         onChange={change}
       />
@@ -322,7 +314,6 @@ function CustomContentFieldControl({
       value={value}
       onChange={change}
       maxLength={spec?.maxLength ?? spec?.itemMaxLength}
-      placeholder={humanize(field)}
       style={CONTROL_STYLE}
     />
   );
@@ -400,7 +391,7 @@ function EditorField({
       flexWrap: 'wrap',
       marginBottom: 2,
     }}>
-      {FIELD_LABELS[field] || field.replace(/([A-Z])/g, ' $1')}
+      {fieldLabel(field)}
       <FieldLabelBadge
         kind={truth.label}
       />
@@ -409,9 +400,7 @@ function EditorField({
   const labelStyle = {
     fontSize: chromeFontSize(FS.xxs, mobile),
     fontWeight: 700,
-    color: MUT,
-    textTransform: 'uppercase',
-    letterSpacing: '0.04em',
+    color: INK,
   };
   const control = (
     <CustomContentFieldControl
@@ -440,7 +429,7 @@ function EditorField({
       {FIELD_HINTS[field] && (
         <div style={{
           fontSize: proseFontSize(FS.micro, mobile),
-          color: MUT,
+          color: SEC,
           fontStyle: 'italic',
           marginTop: 2,
           lineHeight: 1.4,
@@ -472,23 +461,14 @@ export default function CustomContentEditor({
   manualInterpretation,
   manualSample,
   manualSampleBusy,
-  manualSampleCurrent,
   manualSampleError,
   resetDraft,
   saveBusy,
   setDraft,
-  setShowAdvanced,
-  showAdvanced,
 }) {
   const mobile = useIsMobile();
-  const usesDisclosure = activeCat !== 'deities' && activeCat !== 'traditions';
-  const essentials = usesDisclosure
-    ? catDef.fields.filter(field => ESSENTIAL_FIELDS.includes(field))
-    : catDef.fields;
-  const advanced = usesDisclosure
-    ? catDef.fields.filter(field => !ESSENTIAL_FIELDS.includes(field))
-    : [];
-  const singular = catDef.singular || catDef.label.slice(0, -1);
+  const singular = (catDef.singular || catDef.label.slice(0, -1)).toLowerCase();
+  const missingFields = emptyRequiredFields(activeCat, catDef.fields, draft).map(fieldLabel);
   const renderField = field => (
     <EditorField
       key={field}
@@ -502,20 +482,8 @@ export default function CustomContentEditor({
   );
 
   return (
-    <div style={{
-      padding: '10px 12px',
-      background: swatch['#F8F4FF'],
-      border: `1px solid ${swatch.magic}40`,
-      marginBottom: 10,
-    }}>
-      <div style={{
-        fontSize: chromeFontSize(FS.xs, mobile),
-        fontWeight: 700,
-        color: swatch.magic,
-        textTransform: 'uppercase',
-        letterSpacing: '0.05em',
-        marginBottom: 8,
-      }}>
+    <div style={PART}>
+      <div style={PART_HEAD}>
         {editingId ? 'Edit item' : `New custom ${singular}`}
       </div>
       {activeCat === 'deities' && (
@@ -530,30 +498,8 @@ export default function CustomContentEditor({
       )}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-        {essentials.map(renderField)}
+        {catDef.fields.map(renderField)}
       </div>
-      {advanced.length > 0 && (
-        <div style={{ marginTop: 10 }}>
-          <Button
-            variant="ghost"
-            size="sm"
-            aria-expanded={showAdvanced}
-            onClick={() => setShowAdvanced(current => !current)}
-          >
-            {showAdvanced ? 'Hide' : 'Show'} advanced attributes ({advanced.length})
-          </Button>
-          {showAdvanced && (
-            <div style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 6,
-              marginTop: 8,
-            }}>
-              {advanced.map(renderField)}
-            </div>
-          )}
-        </div>
-      )}
 
       {activeCat === 'deities' && (
         <>
@@ -593,6 +539,7 @@ export default function CustomContentEditor({
             busy={manualSampleBusy}
             disabled={manualSampleBusy || !definitionReady}
             onClick={forgeManualSample}
+            style={{ alignSelf: 'flex-start' }}
           >
             Forge unsaved sample
           </Button>
@@ -611,10 +558,8 @@ export default function CustomContentEditor({
 
       <CustomContentCommitControls
         definitionReady={definitionReady}
-        draft={draft}
-        editingId={editingId}
         handleSave={handleSave}
-        manualSampleCurrent={manualSampleCurrent}
+        missingFields={missingFields}
         resetDraft={resetDraft}
         saveBusy={saveBusy}
       />
