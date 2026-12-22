@@ -127,3 +127,19 @@ describe('what a count names', () => {
     }
   });
 });
+
+describe('a limit in the settings', () => {
+  const read = async (window, limit) => {
+    await q(`insert into public.system_config (key, value) values ('ai_user_rate_limit', $1::jsonb) on conflict (key) do update set value = excluded.value`, [JSON.stringify({ window_seconds: window, per_user_limit: limit })]);
+    const [{ r }] = await q('select public.consume_ai_generate_rate_limit($1) as r', [ANNA]);
+    return [r.window_seconds, r.limit, r.allowed];
+  };
+  it('is read whatever its size, and as before where it is a number of the usual size or no number', async () => {
+    expect(await read(3600, 5)).toEqual([3600, 5, true]);
+    expect(await read('3600', '2147483647')).toEqual([3600, 2147483647, true]);
+    expect(await read(3600, 2147483648)).toEqual([3600, 2147483647, true]);
+    expect(await read('99999999999999999999', '99999999999999999999')).toEqual([2147483647, 2147483647, true]);
+    expect(await read('soon', -4)).toEqual([86400, 60, true]);
+    expect(await read(0, 0)).toEqual([86400, 60, true]);
+  });
+});

@@ -12,6 +12,7 @@
 --   report_trend(text, text, date, date) and report_summary(date, date): 117's bodies.
 --   report_regional_propagation(date, date): 043's body.
 --   the view v_ai_usage, from 038: the same columns, its spends counted in credit_ledger.
+--   consume_ai_generate_rate_limit(uuid, integer, integer): 087's body.
 --
 -- @rollback: restate each from the file named beside it. No data moves.
 -- ----------------------------------------------------------------------------
@@ -331,3 +332,61 @@ create or replace view public.v_ai_usage as
     where kind = 'spend'
     group by 1
   ) sp on sp.day = ev.day;
+
+-- -- 5. a limit in the settings, whatever its size ------------------------------------------------------------------
+create or replace function public.consume_ai_generate_rate_limit(
+  p_user           uuid,
+  p_window_seconds integer default null,
+  p_user_limit     integer default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_window     timestamptz;
+  v_user_key   text;
+  v_user_count integer;
+  v_cfg        jsonb;
+begin
+  -- When the caller doesn't override, read the operator-tunable config row.
+  if p_window_seconds is null or p_user_limit is null then
+    select value into v_cfg from public.system_config where key = 'ai_user_rate_limit';
+    -- Defensive cast: a malformed (non-integer) config value must FALL BACK to the
+    -- default, not RAISE — a raise propagates to the edge caller, which fails OPEN
+    -- on RPC error and would silently DISABLE the per-user rate limiter.
+    if p_window_seconds is null then
+      p_window_seconds := coalesce((case when (v_cfg ->> 'window_seconds') ~ '^[0-9]+$' then least((v_cfg ->> 'window_seconds')::numeric, 2147483647)::integer end), 86400);
+    end if;
+    if p_user_limit is null then
+      p_user_limit := coalesce((case when (v_cfg ->> 'per_user_limit') ~ '^[0-9]+$' then least((v_cfg ->> 'per_user_limit')::numeric, 2147483647)::integer end), 60);
+    end if;
+  end if;
+
+  if p_window_seconds is null or p_window_seconds < 1 then p_window_seconds := 86400; end if;
+  if p_user_limit is null or p_user_limit < 1 then p_user_limit := 60; end if;
+
+  v_window := to_timestamp(
+    floor(extract(epoch from now()) / p_window_seconds) * p_window_seconds
+  );
+  v_user_key := coalesce(nullif(btrim(p_user::text), ''), '00000000-0000-0000-0000-000000000000');
+
+  insert into public.ai_generate_rate_limits as arl (user_key, window_start, count)
+  values (v_user_key, v_window, 1)
+  on conflict (user_key, window_start)
+    do update set count = arl.count + 1
+  returning arl.count into v_user_count;
+
+  return jsonb_build_object(
+    'allowed',        (v_user_count <= p_user_limit),
+    'count',          v_user_count,
+    'limit',          p_user_limit,
+    'window_start',   v_window,
+    'window_seconds', p_window_seconds
+  );
+end;
+$$;
+
+revoke all on function public.consume_ai_generate_rate_limit(uuid, integer, integer) from public;
+grant execute on function public.consume_ai_generate_rate_limit(uuid, integer, integer) to service_role;
