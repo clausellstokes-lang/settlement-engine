@@ -37,7 +37,9 @@ const PAGES = [
   // Before: bafdeb5d…cc45.
   // Re-pinned (WORDS 3, group B, 2026-12-21) for the h1 "Privacy policy" and the note under the head (legal-privacy.txt
   // lines 2 and 4); no sentence of the legal text moved. Before: e341d1c2…ad69.
-  ['Privacy', PrivacyPage, '30744ac7b58e597b0c14493b299ca1d8a3030d0793aed2d8f3b058b0ca028675'],
+  // Re-pinned (LONG PAGES 3, 2026-12-22) for the whole page's new text, sent to the owner with every changed promise
+  // named. Before: 30744ac7…8675.
+  ['Privacy', PrivacyPage, '2667f2c64130a92f2966128cf839a6df07a5eb94cf30a5d41941fa4433ce91d4'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

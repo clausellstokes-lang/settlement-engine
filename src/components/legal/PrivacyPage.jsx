@@ -1,8 +1,8 @@
 /**
- * legal/PrivacyPage.jsx — /privacy. Describes the ACTUAL data model: cookieless
- * essential telemetry, the anonymous research-structure tier (consent model v2,
- * opt-out and silent), what is never collected, and how to control or delete
- * your data. Not yet reviewed legal text (see the under-review banner).
+ * legal/PrivacyPage.jsx — /privacy. Describes the ACTUAL data model: usage events
+ * without cookies, the two kinds of research (consent model v3, each off until it is
+ * turned on), what is never collected, and how to control or delete your data. Not
+ * yet reviewed legal text (see the note under the head).
  */
 import '../../styles/siteGrammar.css';
 import '../../styles/siteWash.css';
@@ -11,160 +11,246 @@ import '../../styles/legalPages.css';
 import LegalPage, { LegalSection, LegalP, LegalList, LegalLink } from './LegalPage.jsx';
 import { supportMailto } from '../../copy/support.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
+import { RETENTION_MONTHS } from '../../config/entitlementLadder.js';
+import { ANON_DRAFT_TTL_MS } from '../../store/persistMerge.js';
+
+/** The unsaved draft's life, printed in hours; the number is the store's own. */
+const ANON_DRAFT_HOURS = ANON_DRAFT_TTL_MS / (60 * 60 * 1000);
+/** The days before a deletion asked for is carried out: the default of the server's own setting of this name
+ *  (supabase/functions/account-actions), held to it by tests/components/privacyPolicyParity.test.js. */
+const DELETION_GRACE_DAYS = 7;
 
 export default function PrivacyPage() {
   return (
     <LegalPage
       eyebrow="Legal"
       title="Privacy policy"
-      subtitle="What SettlementForge collects, what it never collects, and how you stay in control."
+      subtitle="What SettlementForge keeps about you and why, what it leaves out, and how you change or end it."
     >
-      <LegalSection heading="What we collect" id="privacy-collect">
+      <LegalSection heading="Your account and your work" id="privacy-collect">
         <LegalP>
-          We keep data collection deliberately small and honest:
+          We collect little, on purpose, and we tell you what. If you create an account, we keep:
         </LegalP>
         <LegalList items={[
-          'Account data: if you register, your email address and account settings; the names and picture you enter or your sign-in provider passes on; a public author name, shown on what you share; and an account number. Recovery answers are stored so you can regain access.',
-          'Operator communications: service notices and announcements sent to your Account, plus whether you opened or dismissed them in the product. Direct notices are addressed to your account; broadcasts are one shared operator record.',
-          'Consent history: when you change a privacy setting, we keep the setting changed, its prior and new values, and the time of the change as a compliance record.',
-          'Essential product telemetry: cookieless usage events that keep the app working and let us find and fix problems. They are tied to a random token kept in your browser and, when you are signed in, to a pseudonymous id linked to your account. Each carries a session id and a country code, and a short summary of a settlement you generate or save (its size, prosperity and counts). Your IP address is used to limit abuse and is not stored with the events. This is on by default and turns off if your browser sends Do Not Track, or if you opt out.',
-          'Research structure: structural snapshots of generated settlements, with the seed that generates them, stored under the same pseudonymous id, that help improve the generator. This tier is off by default (opt-in) and reversible at any time.',
+          'Your email address and your account settings.',
+          'The names and picture you enter, or that your sign-in provider passes on.',
+          'A public name, which other people see.',
+          'An account ID.',
+          'Your recovery answers, as one-way codes, so that you can get back in.',
         ]} />
-      </LegalSection>
-
-      <LegalSection heading="What we never collect" id="privacy-never">
         <LegalP>
-          Telemetry never includes your private campaign text, NPC secrets, or
-          personal notes. What you save to your account is stored so that you can
-          open it again. When you use an AI feature, the content it works on is
-          sent to the AI provider that writes the result. The research tier captures a settlement’s structure and its
-          seed, never your own names, prose, or secrets. Generation seeds and private configuration are
-          not shown on shared or gallery pages. We do not sell your
-          personal data; if you opt in to anonymous market research, aggregate
-          structural statistics may be shared or licensed to the worldbuilding
-          market: never your names, prose, seeds, or campaign content, and never
-          anything tied to you.
+          Your public name is seen by everyone: on what you share, on your comments, and on a page of your own
+          in the Gallery. Every account has that page, even with nothing shared. A picture you upload stands
+          beside your name there and on the settlements you share in the Gallery. You can change both under
+          “Profile” in your account.
         </LegalP>
         <LegalP>
-          We do not place tracking pixels in the notices and announcements we
-          email you, and we do not measure whether you open them. Emails about
-          signing in (confirming your address, a sign-in link, a password reset)
-          may record whether they were opened. Message receipts may be created when a notice reaches Account Messages or its
-          email courier. An in-product read is recorded only when you open that
-          message’s detail. These are service records, not product analytics.
-          Message bodies never enter analytics.
+          The first hundred accounts are also shown to every visitor, by public name and picture, on the page
+          called “The First Hundred”.
+        </LegalP>
+        <LegalP>
+          What you save to your account is stored so that you can open it again. What you share leaves out a
+          settlement’s seed, the code it was forged from, and its private settings.
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="Your consent and control" id="privacy-consent">
+      <LegalSection heading="How you use the site" id="privacy-usage">
         <LegalP>
-          Telemetry consent has four plain-language settings in Account then
-          Privacy and data: essential product telemetry, the research
-          contribution, an opt-in anonymous market-research tier, and a reserved
-          AI-prose research tier that is off and collects nothing today. The
-          research contribution is off by default. The market-research tier is off by
-          default and covers aggregate, anonymous structure only. You can change
-          any of these there whenever you like, and your choice is remembered.
-          Each signed-in change also creates a durable consent-history record so
-          the basis for the setting can be audited without relying on analytics.
+          We record which features are used and where people get stuck. Each such record is a usage event;
+          together they keep the site working and let us find and fix problems.
         </LegalP>
         <LegalP>
-          If your browser sends a Do Not Track signal, we honour it as a full
-          opt-out of all telemetry, including the essential tier, regardless of
-          these toggles. Every research snapshot is stamped with the version of
-          the consent model it was captured under, so its basis is auditable.
+          Each event is tied to a random code kept in your browser. When you are signed in, it may also be tied
+          to an ID that is linked to your account without naming you.
         </LegalP>
         <LegalP>
-          Crash reports are separate: when the app fails it sends the error, the
-          page’s address, your browser’s name and the settlement’s seed, and a
-          hashed IP address is kept with it for 30 days.
+          An event carries an ID for the visit and a country code. When you forge or save a settlement, the
+          event also carries a summary of it: its size, culture, terrain, trade route, magic, regional threat
+          and prosperity, how its main measures stand, what its priorities lean toward, and counts, such as the
+          number of its people. It holds no name, and nothing you wrote.
         </LegalP>
+        <LegalP>
+          Your IP address is used to limit abuse. It is kept for that for about a month at most, and is not
+          stored with the events.
+        </LegalP>
+      </LegalSection>
+
+      <LegalSection heading="What you can turn on and off" id="privacy-consent">
+        <LegalP>
+          Three switches on your <LegalLink href="/account">Account page</LegalLink>, under “Data and privacy”,
+          control these events and our research. You can change them whenever you like.
+        </LegalP>
+        <LegalList items={[
+          '“Product analytics” is on until you turn it off. It records the usage events above.',
+          '“Forge research” is off until you turn it on. It records the structure of settlements you forge, each with its seed, to help us improve the simulator. These records are kept under the same ID as the events, and never hold your own names, prose or secrets.',
+          '“Market research” is off until you turn it on. Combined, anonymous statistics on which kinds of settlement people make, and which settings they choose, may then be shared with the worldbuilding market or licensed to it. They never hold your names, prose, seeds or campaign content, or anything tied to you.',
+        ]} />
+        <LegalP>
+          If your browser sends a Do Not Track signal, we honour it in full: no usage events and no research,
+          whatever the switches say.
+        </LegalP>
+        <LegalP>
+          Your choices are remembered. When you are signed in, your account keeps them too, so that an opt-out
+          follows you to your other devices.
+        </LegalP>
+        <LegalP>
+          Your account also keeps each change you make to these switches, as your consent history: which switch,
+          its old and new setting, and the time. It is a lasting record, kept with your account, so that what
+          you chose can be shown and checked without relying on analytics. Each research record is marked with
+          the version of the consent rules it was made under, so that it can be checked too.
+        </LegalP>
+        <LegalP>
+          Crash reports are separate, and neither the switches nor Do Not Track stops them. When the site fails,
+          it sends the error, the page’s address, your browser’s name and the settlement’s seed. A one-way code
+          made from your IP address is kept with the report for 30 days.
+        </LegalP>
+      </LegalSection>
+
+      <LegalSection heading="What usage and research leave out, and what we do not sell" id="privacy-never">
+        <LegalP>
+          Usage events and research never include your private campaign text, your NPCs’ secrets or your
+          personal notes. We do not sell your personal data.
+        </LegalP>
+      </LegalSection>
+
+      <LegalSection heading="What goes to an AI" id="privacy-ai">
+        <LegalP>
+          When you use an AI feature, such as narration, the content it works on goes to the AI provider that
+          writes the result: Anthropic or OpenAI. If the first of them does not answer, the other is asked, so
+          both may receive it.
+        </LegalP>
+        <LegalP>
+          What you write under “Campaign context”, in a settlement’s “Notes”, goes with every narration of it.
+        </LegalP>
+      </LegalSection>
+
+      <LegalSection heading="Who else handles your data" id="privacy-services">
+        <LegalP>
+          Other companies do some of the work:
+        </LegalP>
+        <LegalList items={[
+          'Our hosting and database providers run the site and store your account.',
+          'Stripe processes purchases and subscriptions.',
+          'Cloudflare checks sign-ups for automated abuse.',
+          'Our email provider sends our email.',
+        ]} />
       </LegalSection>
 
       <LegalSection heading="Messages and email" id="privacy-messages">
         <LegalP>
-          Account Messages is the source of truth for communications from
-          SettlementForge. Service messages, such as security, policy, account, or
-          moderation notices, appear there and may also be sent to your account
-          email even if you turn off marketing email. Announcements always appear
-          in Account Messages, but are emailed only after you explicitly opt in to
-          Product updates. Every announcement email includes an unsubscribe link.
+          “Messages”, in your account, holds our service messages, such as notices about security, policy, your
+          account or moderation, and every announcement. A few emails do not appear there, such as the welcome
+          and the one that tells you Support has answered.
         </LegalP>
         <LegalP>
-          Messages are one-way. If you reply, SettlementForge opens the existing
-          support-ticket flow and links it to the message; it does not create a
-          second private-messaging system.
+          Announcements are emailed only after you have turned on “Product updates” yourself, and every such
+          email has a link to unsubscribe. Service messages may be emailed to you whether that setting is on or
+          off.
+        </LegalP>
+        <LegalP>
+          We put no tracking pixels in the notices and announcements we email you, and we do not measure whether
+          you open them. Emails about signing in (confirming your address, a sign-in link, a password reset) may
+          record whether they were opened.
+        </LegalP>
+        <LegalP>
+          We keep each message, and whether you opened or dismissed it in your account. It counts as read only
+          when you open it there. We may also note when a message reaches your account or our email provider:
+          that note is its receipt.
+        </LegalP>
+        <LegalP>
+          A notice to you alone is kept with your account; one to everyone is kept once, as a shared record. All
+          of these are service records, not product analytics, and what a message says never enters analytics.
+        </LegalP>
+        <LegalP>
+          Messages go one way, and there is no private messaging beside them. If you reply, your reply opens a
+          ticket with Support, linked to the message.
         </LegalP>
       </LegalSection>
 
       <LegalSection heading="Payments" id="privacy-payments">
         <LegalP>
-          Purchases and subscriptions are processed by Stripe. Your card details
-          go to Stripe, not to us. We store the record of what you bought, the
-          entitlement it granted, and the ids that link your account to Stripe’s
-          records, so we can honour it.
+          Your card details go to Stripe, not to us. We keep a record of what you bought, what it entitles you
+          to, and the IDs that link your account to Stripe’s records, so that we can honour it.
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="Cookies and local storage" id="privacy-cookies">
+      <LegalSection heading="Cookies and your browser" id="privacy-cookies">
         <LegalP>
-          Our analytics are cookieless. We use your browser’s local storage to
-          keep you signed in, to remember settings such as your telemetry
-          choices, to hold work you have not saved to an account, and to keep a
-          random device token with the usage events waiting to be sent. When you are signed in, your consent settings are also mirrored
-          to your account so an opt-out follows you across devices.
+          Our analytics use no cookies. The site keeps these in your browser’s local storage:
+        </LegalP>
+        <LegalList items={[
+          'Your sign-in, so that you stay signed in.',
+          'Your settings, such as your choices on usage and research, and the notices you have already seen.',
+          `Work you have not saved to an account, for up to ${ANON_DRAFT_HOURS} hours.`,
+          'Your campaigns, which stay there after you sign out, until you clear this site’s data in your browser.',
+          'A dossier you are buying without an account, for up to 24 hours before you pay and 14 days after.',
+          'The random code, and the usage events waiting to be sent.',
+        ]} />
+      </LegalSection>
+
+      <LegalSection heading="Exporting and deleting your data" id="privacy-export">
+        <LegalP>
+          You can export your saved work on your <LegalLink href="/account">Account page</LegalLink>, under
+          “Data and privacy”. The export also holds the messages you received, their receipts and your consent
+          history.
+        </LegalP>
+        <LegalP>
+          At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing”
+          on its own page. A shared map or campaign comes down on your Account page. What you delete or take
+          down leaves the site at once. The file of a cover image you uploaded stays in our storage until you
+          ask Support to remove it.
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="Deleting your data" id="privacy-deletion">
+      <LegalSection heading="Deleting your account" id="privacy-deletion">
         <LegalP>
-          You can delete settlements and unpublish shared content from your
-          account at any time; that removes them immediately. Your Account data
-          export includes messages received, their in-product receipts, and your
-          consent-change history. To request deletion of your account, use Account
-          then Data and privacy (or contact support). After a
-          short grace window your sign-in is removed, billing stops, your email
-          address and display name are removed, and the profile is locked. Your
-          other profile details (the names and picture you entered or your
-          sign-in provider passed on, and your account number) stay on the
-          locked profile. Deleting your account does not delete your saved
-          settlements, maps and campaigns, and does not unpublish what you have
-          shared: delete and unpublish those first. The locked profile can never
-          be signed into or written to again. Some records required to
-          meet legal or tax obligations, such as payment receipts, may be
-          retained for the period the law requires. Deletion removes your direct
-          notices, message receipts, and consent history; shared broadcast records
-          remain as operator records without a receipt tied to you.
+          Your saved settlements, maps and campaigns are not deleted with your account, and what you have shared
+          stays shared under your public name. Delete them, and stop the sharing, first. If you do not want your
+          public name and picture to stay as they are, change them too, under “Profile”.
         </LegalP>
         <LegalP>
-          If a paid plan lapses, every save is frozen and you can reactivate up to {FREE_SAVE_LIMIT} of
-          them; the rest enter a three-month retention window. Export them during
-          that window, or resubscribe to keep them; when the window ends they are
-          permanently cleared. A settlement whose PDF you bought is kept.
+          Then ask for the deletion on your Account page, under “Data and privacy”, or write to Support.
+        </LegalP>
+        <LegalP>
+          After {DELETION_GRACE_DAYS} days, billing stops, and your sign-in, email address and display name are
+          removed. The notices sent to you alone, your message receipts, your consent history and the usage
+          events tied to your account go too. The profile is locked, and can never be signed in to or changed
+          again.
+        </LegalP>
+        <LegalP>
+          Some things stay, among them:
+        </LegalP>
+        <LegalList items={[
+          'On the locked profile, the other names and the picture you entered or your sign-in provider passed on, and your account ID.',
+          'Your comments, under your public name, and your likes, reactions and reports.',
+          'Your tickets to Support, with the email address they came from.',
+          'The record of your purchases and credits, and the codes made from your recovery answers.',
+          'The notices sent to everyone, as shared records with no receipt tied to you.',
+          'Some records needed to meet legal or tax obligations, such as payment receipts, which may be kept for the period the law requires.',
+        ]} />
+      </LegalSection>
+
+      <LegalSection heading="If a paid plan ends" id="privacy-lapse">
+        <LegalP>
+          Every settlement you have saved is then frozen, and you can reactivate up to {FREE_SAVE_LIMIT} of
+          them. The rest are kept for {RETENTION_MONTHS} months: export them in that time, or subscribe again to
+          keep them. After that they are permanently deleted, except a settlement whose PDF you bought, which is
+          kept. Your campaigns are frozen as well, and are deleted after the same {RETENTION_MONTHS} months
+          unless you subscribe again.
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="Services we use" id="privacy-services">
+      <LegalSection heading="What may change" id="privacy-changes">
         <LegalP>
-          Stripe takes payments. Our hosting and database providers run the site
-          and store your account. When you use an AI feature, the content it
-          works on goes to the provider that writes the result (Anthropic or
-          OpenAI). Our email provider sends our email. Cloudflare checks sign-ups
-          for automated abuse.
+          We may update this policy as the site changes. A change of substance raises the version number at the
+          top of this page.
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="Changes" id="privacy-changes">
+      <LegalSection heading="Questions" id="privacy-contact">
         <LegalP>
-          We may update this policy as the product changes. Substantive changes
-          bump the version stamped at the top of this page.
-        </LegalP>
-      </LegalSection>
-
-      <LegalSection heading="Contact" id="privacy-contact">
-        <LegalP>
-          Questions about your privacy or a deletion request? Reach us at{' '}
-          <LegalLink href={supportMailto('Privacy question')}>our support inbox</LegalLink>.
+          If you have a question about your privacy, or want your account deleted,{' '}
+          <LegalLink href={supportMailto('Privacy question')}>email Support</LegalLink>.
         </LegalP>
       </LegalSection>
     </LegalPage>
