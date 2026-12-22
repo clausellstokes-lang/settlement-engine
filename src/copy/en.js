@@ -1208,7 +1208,7 @@ export const en = Object.freeze({
     // string, never a person, and the copy has to sound like that is true.
     civilityName:        'That name cannot be used. If this is wrong, write to Support.',
     civilityComment:     'That comment cannot be posted. If this is wrong, write to Support.',
-    civilityShareText:   'Some of that wording can’t be published. Think this is wrong? Feedback & support.',
+    civilityShareText:   'Some of that wording can’t be published. If this is wrong, write to Support.',
     // THE PROFILE-IMAGE PIPELINE (DESIGN_PROFILE_IMAGE.md §3). Registered as a
     // burn-down correction: the identity section shipped its own failures as raw
     // literals and reddened the error-copy ratchet. The WORDING here is the
