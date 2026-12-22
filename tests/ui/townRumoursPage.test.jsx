@@ -159,7 +159,7 @@ describe('the Rumours page', () => {
     const [told, so] = [words.value, truth()];
     const ids = Object.values(toldIdsOf(/** @type {any} */ (two)));
     const other = TOWN.npcs.find((/** @type {any} */ p) => !ids.includes(p.id) && !told.includes(p.name));
-    const press = (/** @type {string} */ name) => fireEvent.click(/** @type {HTMLElement} */ (within(page).getAllByRole('button', { name }).find((b) => b.hasAttribute('data-ek-name') || b.hasAttribute('data-town-name'))));
+    const press = (/** @type {string} */ name) => fireEvent.click(/** @type {HTMLElement} */ (within(page).getAllByRole('button', { name }).find((b) => b.hasAttribute('data-ek-name') || b.hasAttribute('data-town-choice'))));
     press(other.name);
     expect([words.value !== told, truth() !== so]).toEqual([true, true]);
     fireEvent.change(words, { target: { value: 'They say  is a thief.' } });
@@ -167,14 +167,21 @@ describe('the Rumours page', () => {
     fireEvent.select(words);
     press(other.name);
     expect(words.value).toContain(`They say ${other.name} is a thief.`);
-    const printed = [...page.querySelectorAll('[data-town-name], [data-ek-name]')].map((b) => String(b.textContent));
+    const printed = [...page.querySelectorAll('[data-town-choice], [data-ek-name]')].map((b) => String(b.textContent));
     expect(printed.filter((n) => /\(\d/.test(n)), 'no name carries the catalogue\'s count').toEqual([]);
     const mills = /** @type {HTMLElement} */ ([...page.querySelectorAll('[data-ek-name]')].find((b) => b.getAttribute('data-ek-name') !== b.textContent));
     fireEvent.click(mills);
     expect(words.value, 'a house goes in as it is printed').toContain(String(mills.textContent));
     expect(words.value).not.toContain(String(mills.getAttribute('data-ek-name')));
     fireEvent.change(words, { target: { value: `They say ${other.name} is a thief.` } });
+    // "Heard at": one name on the black blot, the house the rumour holds, else "None"; a press on another takes the blot
+    const heard = () => [...page.querySelectorAll('[data-town-choice][aria-pressed="true"]')].map((b) => b.getAttribute('data-town-choice'));
+    expect(heard()).toEqual([String(two?.place?.name || '')]);
+    const house = /** @type {HTMLElement} */ ([...page.querySelectorAll('[data-town-choice]')].find((b) => ![...heard(), ''].includes(b.getAttribute('data-town-choice'))));
+    fireEvent.click(house);
+    expect(heard()).toEqual([house.getAttribute('data-town-choice')]);
     press('None');
+    expect(heard()).toEqual(['']);
     fireEvent.click(act_(container, 'Save'));
     await waitFor(() => expect(pageOf(container)).toBeNull());
     expect(stored().dmNotes.rumours.edits[String(two?.id)]).toMatchObject({ words: `They say ${other.name} is a thief.`, place: '' });

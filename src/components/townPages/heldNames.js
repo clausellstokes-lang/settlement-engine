@@ -9,6 +9,7 @@ import { rulerWordsOf } from '../../domain/seat/rulerTitleShown.js';
 import { governmentNameOf, seatPowerOf } from '../../domain/seat/governmentRecord.js';
 import { printedGovernmentName } from '../../data/governmentGrid.js';
 import { namesStanding } from '../../domain/townEdit/namesStanding.js';
+import { houseLabel } from './changeSummary.js';
 import { upperFirst } from '../new/tabs/economicsView.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { TOWN_PAGE_WORDS as W, namedPage, nowReads, ownNamesLine, stillNamedLine } from '../../copy/townPages.js';
@@ -81,7 +82,7 @@ function goneNames(before, after) {
     .map((label) => ({ name: upperFirst(String(goodNamePrinted(tradePillWord(label, side === 'primaryExports' ? 'exports' : 'imports')))), words: [String(label).replace(/\s*\([^)]*\)\s*$/, '')], anyCase: true }));
   return [
     ...gone(before?.npcs, after?.npcs, (p) => String(p?.id)).filter((p) => !standing.has(String(p.name))).map((p) => ({ name: String(p.name), words: [String(p.name).replace(/\s*\(.*\)$/, '')], anyCase: false })),
-    ...gone(before?.institutions, after?.institutions, (i) => String(i?.name)).map((i) => ({ name: houseName(i.name, before), words: [...new Set([String(i.name), houseName(i.name, before)])], anyCase: false })),
+    ...gone(before?.institutions, after?.institutions, (i) => String(i?.name)).map((i) => ({ name: houseLabel(i.name, before), words: [...new Set([String(i.name), houseName(i.name, before)])], anyCase: false })),
     ...gone(entriesOfStress(before), entriesOfStress(after), (e) => String(e.type)).map((e) => ({ name: crisisNamePrinted(String(e.label || e.type)), words: [String(e.label || e.type)], anyCase: true })),
     ...goods('primaryExports'), ...goods('primaryImports'),
   ];

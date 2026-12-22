@@ -21,11 +21,11 @@ const face = (on, fits) => {
 };
 
 /** One name. Hundreds stand on a page and a press changes one: `onPress` and `says` never change, so the rest are not drawn again. */
-const Name = memo(function Name({ entry, on, onPress, says }) {
+const Name = memo(function Name({ entry, on, onPress, says, disabled }) {
   const { key } = entry;
   useEffect(() => () => says.gone(key), [says, key]);
   return (
-    <Button {...face(on, entry.fits)} aria-pressed={on} aria-label={entry.fits ? undefined : notForgedSpoken(entry.name)}
+    <Button {...face(on, entry.fits)} aria-pressed={on} disabled={disabled} aria-label={entry.fits ? undefined : notForgedSpoken(entry.name)}
       data-town-choice={entry.key} data-town-red={entry.fits ? undefined : ''}
       onPointerEnter={(e) => says.enter(e, key)} onPointerLeave={(e) => says.leave(e, key)} onFocus={() => says.focus(key)} onBlur={() => says.blur(key)}
       onClick={() => { says.press(key); onPress(entry, !on); }}>{inOneRow(entry.name)}</Button>
@@ -39,12 +39,12 @@ function inOneRow(name) {
 
 /**
  * The names of one group, one run.
- * @param {{ entries: import('./addingGroups.js').Entry[], chosen: Set<string>, onPress: (entry: any, yes: boolean) => void, says: ReturnType<typeof import('./useTeller.js').useTeller>['says'] }} props
+ * @param {{ entries: import('./addingGroups.js').Entry[], chosen: Set<string>, onPress: (entry: any, yes: boolean) => void, says: ReturnType<typeof import('./useTeller.js').useTeller>['says'], disabled?: boolean }} props
  */
-export function Names({ entries, chosen, onPress, says }) {
+export function Names({ entries, chosen, onPress, says, disabled = false }) {
   return (
     <div className="tp-names">
-      {entries.map((entry) => <Name key={entry.key} entry={entry} on={chosen.has(entry.key)} onPress={onPress} says={says} />)}
+      {entries.map((entry) => <Name key={entry.key} entry={entry} on={chosen.has(entry.key)} onPress={onPress} says={says} disabled={disabled} />)}
     </div>
   );
 }

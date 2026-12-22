@@ -46,7 +46,6 @@ import { preloadCampaignRuntimeForStore } from '../../src/store/campaignRuntimeB
 /** THE MENUS, each by its name: a choice of one from a list, or a press that opens a dialog. None hides a part of the page. */
 const MENUS = [
   ['the page list of the docked row', 'select.lk-sl-select'],
-  ['the house a new person belongs to', '[data-town-page="new-person"] #tp-person-affiliation select, [data-town-page="person"] #tp-person-affiliation select'],
   ['a house\'s name, whose press opens the house\'s card', 'button[aria-haspopup="dialog"][aria-label^="Go to "]:not([aria-expanded])'],
 ];
 /** THE BOOKMARK, the owner's one exception: its box on a desk, its row and the row's "Actions" on a tablet. */

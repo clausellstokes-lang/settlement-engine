@@ -15,7 +15,7 @@ Lane `lane/quills-2-2026-12-22`, cut from server-with-254 dd2bef52bb, removing 1
 - MEASURED: fourteen settlements of every size, eight with a crisis, forged before and after: the same letter for letter, whole; then seventy-two more on the base and on the lane, twenty-four of them with their NPCs and their history rolled again: the same.
 - CASES: `tests/domain/editKit/readyTexts.test.js` (twelve settlements of every size, every kind), `readyTextsLate.test.js` (no file of the door in the first paint).
 
-- THE RUMOUR'S PAGE in the form of the page of a text (`TownRumoursPage.jsx`, `rumourNames.js`, `NamesRun.jsx`), with QUILLS 1's two components, `editKit/ReadyTexts.jsx` and `editKit/NamesToPress.jsx`; the page to add a rumour takes the same names and no drop-down list: the words; "Names" to press (in a line of the pool an NPC takes the place of the one the mark stands in, else the first, and the DM truth follows; elsewhere the name goes in at the mark); "Heard at" as names, the chosen one on the black blot; the truth; "Delete". At the right "Ready texts", up to six, "Use this", "In use", the die "Other texts" where there are more. The question on leaving is asked in place. Cases: `tests/ui/townRumoursPage.test.jsx`, `tests/domain/rumors/rumourNames.test.js`. Picture, looked at: `pictures/rumour-page-1280.jpg`.
+- THE RUMOUR'S PAGE in the form of the page of a text (`TownRumoursPage.jsx`, `rumourNames.js`), with REMOVING 1's `NameChoice.jsx` for "Heard at" and QUILLS 1's two components, `editKit/ReadyTexts.jsx` and `editKit/NamesToPress.jsx`; the page to add a rumour takes the same names and no drop-down list: the words; "Names" to press (in a line of the pool an NPC takes the place of the one the mark stands in, else the first, and the DM truth follows; elsewhere the name goes in at the mark); "Heard at" as names, the chosen one on the black blot; the truth; "Delete". At the right "Ready texts", up to six, "Use this", "In use", the die "Other texts" where there are more. The question on leaving is asked in place. Cases: `tests/ui/townRumoursPage.test.jsx`, `tests/domain/rumors/rumourNames.test.js`. Picture, looked at: `pictures/rumour-page-1280.jpg`.
 - The NPC's page asks the same question in place already, on REMOVING 1's 46135c75c8, taken in here: nothing to change.
 
 ## WHAT A PICK LAYS (for QUILLS 1)
@@ -114,6 +114,7 @@ The pick keeps after the line the sentences on the power's place among the power
 
 ## RED, NOT SORTED
 
+- `tests/security/townPagesPersonOneDoor.test.jsx:182`, one case: comes with REMOVING 1's (v), merged here at 2122d26282 for `NameChoice.jsx`. Its re-aim is REMOVING 1's 8c3c57c3ef, HELD FOR READER 5, so it is not merged here.
 - `tests/build/domainGeneratorsBoundary.test.js`, two cases: the town editor's files were over the list already; the ready texts reach the engine by the order and add fifteen files.
 - `tests/lint/entropyRootCensus.walker.test.js`: `createPRNG(` in src/domain, 39 pinned, 42 before me, 43 with `ready/six.js`; and the `rngSeed` lines.
 - Naming nothing of mine (the two under `generators` read forged settlements, which are the same as on the base): `heldKeyWriterCensus` A2 and A3 (powerEconomyReconcilePass, seatedRulerOf), `ruinFilterRoster` (two), `powerKindNameReads` (two), `presumptionClasses` (two), `drawDeclaredKeys` (two), `proseCorpusBytes` (two), `proseWiringCensus` (nine), `oneSpelling` (three), `engineChunkLazy` (one), `generators/tieDrawDeclared` (one), `generators/conflictRulingIssue` (one).
@@ -132,5 +133,6 @@ The pick keeps after the line the sentences on the power's place among the power
 
 ## RESUME PLAN
 
+0. The last change of QUILLS 1 to its two parts (the groups' heads in small capitals): merge its lane when it says they stand.
 1. The chair's answer on the line over the names: `RumorsTab.jsx`, or an optional note of `NamesToPress.jsx`.
 2. The owner's strikes on the fifty-four lines: `src/data/powerDescriptionLines.js` alone (the case counts six a kind).

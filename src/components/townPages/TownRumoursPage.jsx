@@ -17,9 +17,9 @@ import { orderByName } from '../../design/organic/lookOrder.js';
 import { rankAddingRows } from './addingSearch.js';
 import DieMark from './DieMark.jsx';
 import DeleteChoice from './DeleteChoice.jsx';
-import NamesToPress, { linkedNames } from '../editKit/NamesToPress.jsx';
+import NamesToPress, { linkedNames, NAMES_WORDS } from '../editKit/NamesToPress.jsx';
 import ReadyTexts from '../editKit/ReadyTexts.jsx';
-import NamesRun from './NamesRun.jsx';
+import NameChoice from './NameChoice.jsx';
 import { nameIn } from './rumourNames.js';
 import { useLastPress } from './useLastPress.js';
 import { takeBackRemoved } from './rumourTakeBack.js';
@@ -95,7 +95,7 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
     return orderByName([...map.entries()].map(([id, n]) => ({ id, name: String(n?.name || id), spoken: String(spokenNameOf(n) || n?.name || id) })), (p) => p.name);
   }, [base]);
   const houses = useMemo(() => (base ? orderByName([...new Set(liveInstitutions(base).map((i) => String(rec(i)?.name || '').trim()).filter(Boolean))]
-    .map((name) => ({ id: name, name: String(houseNameShownIn(name, base)) })), (h) => h.name) : []), [base]);
+    .map((name) => ({ key: name, name: String(houseNameShownIn(name, base)) })), (h) => h.name) : []), [base]);
   const names = useMemo(() => (base ? linkedNames(base) : []), [base]);
   // THE WRITING MARK of the field last written in: none until somebody stands in it; `next` is where it goes once the words are laid
   const writeAt = useRef(/** @type {null | { id: string, at: [number, number] }} */ (null));
@@ -292,7 +292,10 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
                     </>
                   ))}
                   {one && <NamesToPress record={base} disabled={off} onName={(name) => putName(w, toldBy, name)} />}
-                  {section('heard', W.rumourHeard, <NamesRun names={[{ id: '', name: W.none }, ...houses]} chosen={place} label={headOf('heard')} disabled={off} onPress={(h) => change(w.id, (c) => ({ ...c, place: h.id }))} />)}
+                  {section('heard', W.rumourHeard, (
+                    <NameChoice first={{ key: '', name: W.none }} groups={[{ names: houses }]} chosen={place} onChoose={(key) => change(w.id, (c) => ({ ...c, place: key }))}
+                      labelledBy={headOf('heard')} find={W.findInstitution} example={NAMES_WORDS.searchThis(houses[0]?.name || '')} disabled={off} />
+                  ))}
                   {section('truth', W.rumourTruth, (
                     <div className="tp-part" data-town-rumour-truth="">
                       {written ? (
