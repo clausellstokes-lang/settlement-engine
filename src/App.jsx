@@ -120,10 +120,7 @@ function RouteErrorTitle({ view }) {
 
 // THE CHECKOUT'S WORDS, one of each for every purchase: while it waits, when the wait has run out, and where Support is the way.
 const WAITING = 'Confirming your purchase…';
-const notYetConfirmed = (sessionId) => {
-  const ref = (sessionId || '').slice(0, 12);
-  return `Payment received, not yet confirmed. Reload later${ref ? ` (ref ${ref})` : ''}.`;
-};
+const NOT_YET_CONFIRMED = 'Your purchase is not confirmed yet. Reload the page later. If nothing has changed, send your Stripe receipt through Support.';
 const UNCONFIRMED = 'This purchase could not be confirmed. If you were charged, send your Stripe receipt through Support.';
 
 export default function App() {
@@ -241,7 +238,7 @@ export default function App() {
       // A saved settlement's PDF waits for its right in lib/awaitPaidPdf.js, with this page's words (MEND 1 (L2), (O)).
       const awaitPdf = () => import('./lib/awaitPaidPdf.js').then(({ awaitPaidPdf }) => awaitPaidPdf({
         verifySession: (sid) => stripeLib.verifyCheckoutSession(sid), store: useStore, toast: setCheckoutToast, stopped: () => cancelled,
-        words: { waiting: WAITING, notYetConfirmed, unconfirmed: UNCONFIRMED, unlocked: 'Your dossier PDF is unlocked. It stays yours while this settlement is saved.' },
+        words: { waiting: WAITING, notYetConfirmed: NOT_YET_CONFIRMED, unconfirmed: UNCONFIRMED, unlocked: 'Your dossier PDF is unlocked. It stays yours while this settlement is saved.' },
       }));
       if (!cancelled) onCheckAgain(awaitPdf);
 
@@ -320,7 +317,7 @@ export default function App() {
             setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 4000);
           }
         } else if (outcome.outcome === OUTCOME.PROCESSING) {
-          setCheckoutToast({ text: notYetConfirmed(result.sessionId), persistent: true });
+          setCheckoutToast({ text: NOT_YET_CONFIRMED, persistent: true });
         } else {
           setCheckoutToast({ text: UNCONFIRMED, persistent: true });
         }

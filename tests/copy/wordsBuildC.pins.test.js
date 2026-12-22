@@ -249,7 +249,7 @@ export const ROWS = [
   // unit's other lines, by the census row's id.
   ['PLAIN-REST-1', '400', 'src/components/FeedbackWidget.jsx', 'Thank you. Your note was sent.', 'Message sent.'],
   ['PLAIN-REST-1', '402', 'src/components/FeedbackWidget.jsx', 'Tell us what you found, or ask a question.', null],
-  ['PLAIN-REST-1', '7', 'src/App.jsx', 'Refresh in a minute', 'Payment received, not yet confirmed. Reload later'], // STRICT J 1, the chair's ruling of 05:36 UTC
+  ['PLAIN-REST-1', '7', 'src/App.jsx', 'Payment received, not yet confirmed. Reload later', 'Your purchase is not confirmed yet. Reload the page later. If nothing has changed, send your Stripe receipt through Support.'], // STRICT J 1; re-aimed by the second pass, row 1014
   ['PLAIN-REST-1', '8637', 'src/copy/en.js', 'The generator on the server has moved on from this page', "body:   'This page is out of date. Reload the page.',"],
   ['PLAIN-REST-1', '8648', 'src/copy/en.js', 'Nothing is missing from your account', "body:   'The admin panel is open to the team only.',"], // STRICT J 1, row 88
   ['PLAIN-REST-1', '9057', 'src/copy/en.js', "inputLabel:   'Jump to a page, a settlement, or a figure'", "inputLabel:   'Go to a page, a settlement or an NPC',"], // STRICT J 1, row 56

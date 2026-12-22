@@ -38,7 +38,7 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 const WAITS = 'Confirming your purchase…';
-const LATE = 'Payment received, not yet confirmed. Reload later (ref cs_1).';
+const LATE = 'Your purchase is not confirmed yet. Reload the page later. If nothing has changed, send your Stripe receipt through Support.';
 const NOT_YET = 'The payment is not confirmed yet';
 const visit = () => render(<BuyThisDossier settlement={{ name: 'Zq Ford' }} saveId="s1" />);
 

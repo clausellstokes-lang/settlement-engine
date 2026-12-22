@@ -36,7 +36,7 @@ describe('MONEY $5: the checkout notice is a line in the page\'s flow', () => {
       'Confirming your purchase\u2026',
       'You are on Cartographer.',
       'Credits added.',
-      'Payment received, not yet confirmed. Reload later',
+      'Your purchase is not confirmed yet. Reload the page later. If nothing has changed, send your Stripe receipt through Support.',
       'This purchase could not be confirmed. If you were charged, send your Stripe receipt through Support.',
       'The settlement you were about to buy is back.',
     ]) expect(app).toContain(words);
