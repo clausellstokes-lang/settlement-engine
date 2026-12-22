@@ -47,7 +47,7 @@ const normalizeId = (markup) => markup.replace(/_r_[0-9a-z]+_/g, '_ID_');
 const squareButtonCorner = (capture) => capture.replace(/border-radius: 4px; --sf-btn-bg:/g, 'border-radius: 0px; --sf-btn-bg:');
 
 /**
- * The third token (RE-AIMED 2026-12-22, RUN 2): the shared Button's blot (BLOT EACH 1, B1, f06cdb496a: no button shows its box before it is
+ * The third token (2026-12-22, RUN 2, signed by the twenty-fifth chair): the shared Button's blot (BLOT EACH 1, B1, f06cdb496a: no button shows its box before it is
  * pointed at) and the words' floor (a button's words 14 px, its count 12). On the capture side only, whole declarations by their exact
  * text, each found once in a capture; no other byte moves, so what the halo could move is held as before.
  */

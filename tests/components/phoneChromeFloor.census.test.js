@@ -658,7 +658,7 @@ describe('THE PHONE CHROME FLOOR — a census of the source, on every route the 
     expect(
       CENSUS.chrome.length + CENSUS.prose.length + CENSUS.bare.length + CENSUS.ruled.length,
       'the walk judged almost no sub-floor sizes — the `fontSize` shape it looks for has changed',
-    ).toBeGreaterThanOrEqual(1192); // 1340 -> 1192 (FIX 1, re-banked on join 27 with the five route rows below; no bare rose). 2000 -> 1341, the live count (CURES AFTER 6, Z-7 point 5 (g); Y-17 point 2 (d)): the inline sizes that left for style sheets are judged by tests/design/routeSheetFloors.test.js. 1341 -> 1340: the Library detail's one sized line left with its button (CURES AFTER 11, C5)
+    ).toBeGreaterThanOrEqual(1058); // 1192 -> 1058 (signed by the twenty-fifth chair, 2026-12-22: rows of the sheets took lines away; RUN 2). 1340 -> 1192 (FIX 1, re-banked on join 27 with the five route rows below; no bare rose). 2000 -> 1341, the live count (CURES AFTER 6, Z-7 point 5 (g); Y-17 point 2 (d)): the inline sizes that left for style sheets are judged by tests/design/routeSheetFloors.test.js. 1341 -> 1340: the Library detail's one sized line left with its button (CURES AFTER 11, C5)
   });
 
   test('every route the router declares carries a registry row, by path', () => {
