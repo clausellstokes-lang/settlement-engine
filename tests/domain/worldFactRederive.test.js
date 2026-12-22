@@ -604,7 +604,9 @@ describe('EM-B2b — world facts by consequence: the route, the refusals and the
     // cc11c9504, after the golden master and the fence: the prose manifest b0ec7651.. -> e4f5a46b.. (832 of 1,050 rows; the points' declared cures,
     // and the recorder's provenance moved by DESKS-2's A2).
     expect(shaOfFile(PROSE_GOLDEN), 'tests/fixtures/dossier-prose-manifest-golden.json moved')
-      .toBe('e4f5a46b18e3b4f6025f5f6c9d7268f48f9984c42faddc576c3dae2ec36b96d1');
+    // The whole copy of 2026-12-22 (2026-12-22-the-whole-copy-dossier-prose-manifest.json, DIAL 1): the prose manifest e4f5a46b.. -> 5040647e..
+    // (1,050 of 1,050 rows, and 168 more; the record's causes).
+      .toBe('5040647e76baabe840e8c7579ebd889280d8707228d41f3ccaa10dc020b0983c');
 
     // AND THE REASON THEY CANNOT MOVE: fresh generation passes no layer, so no world fact is ever
     // routed and `config′` is `config` itself. Measured against the committed manifest.
