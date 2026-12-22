@@ -132,7 +132,7 @@ export const COMPENDIUM_SECTION_META = Object.freeze({
   stress:       { title: 'Stress and stability: SettlementForge Compendium',
                   desc: 'Famine, siege, plague, and every other stress, how they compound, and how to read a settlement\'s stability.' },
   neighbour:    { title: 'Neighbours: SettlementForge Compendium',
-                  desc: 'Trade partner, ally, patron, client, rival, cold war, hostile: how linked settlements shape each other\'s economy, military, and crime.' },
+                  desc: 'How two settlements of one campaign can stand to each other, from allied to hostile, and what passes between them. Under development.' },
   institutions: { title: 'Institutions: SettlementForge Compendium',
                   desc: 'Every institution a settlement can hold, what selects it, what it brings, and how it ties to the others.' },
   operations:   { title: 'Operations: SettlementForge Compendium',

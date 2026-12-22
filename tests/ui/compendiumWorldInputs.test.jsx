@@ -35,7 +35,8 @@ describe('compendium world inputs — terrain', () => {
     expect(container.querySelector('#terrain'), 'id="terrain" anchor').toBeTruthy();
     const text = container.textContent || '';
     for (const t of CD.terrain) {
-      expect(text.toLowerCase().includes(t.id), `Tiers tab missing terrain "${t.id}"`).toBe(true);
+      const printed = { riverside: 'river valley', hills: 'rolling hills', plains: 'farmland' }[t.id] || t.id; // row 1400
+      expect(text.toLowerCase().includes(printed), `Tiers tab missing terrain "${t.id}"`).toBe(true);
       expect(text.includes(t.reading), `Tiers tab missing reading for "${t.id}"`).toBe(true);
     }
   });

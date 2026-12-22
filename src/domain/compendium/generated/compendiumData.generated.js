@@ -81,9 +81,9 @@ export const COMPENDIUM_DATA = Object.freeze({
     {"id":"defense-readiness","concept":"Defence Readiness","blurb":"Each of the five defence arms (beasts and monsters, invasion and war, internal security, economic survival, disasters and famine) carries a readiness badge on this scale. The settlement's overall defence reads from well defended down to undefended.","tab":"stress","anchor":"stress","levels":[{"name":"Strong","reading":"Readiness at or above 65. This pressure is well covered."},{"name":"Adequate","reading":"At or above 40. Covered, but with little margin."},{"name":"Weak","reading":"At or above 20. Thinly covered; a real threat would strain it."},{"name":"Critical","reading":"Below 20. Effectively uncovered against this pressure."}]},
     {"id":"legitimacy","concept":"Public legitimacy","blurb":"How far the populace accepts the ruling power, on a 0 to 100 scale built from prosperity, safety, defence, and food. It scales how well the ruling power performs and, inversely, how much room crime finds.","tab":"power","anchor":"power","levels":[{"name":"Endorsed","reading":"At or above 75. The ruling power is broadly accepted; it governs at full strength and crime finds little room."},{"name":"Approved","reading":"At or above 60. Accepted, with a modest edge in the ruling power's favor."},{"name":"Tolerated","reading":"At or above 45. The ruling power holds on sufferance, with no edge either way."},{"name":"Contested","reading":"At or above 30. Acceptance is fraying; the ruling power weakens and crime gains ground."},{"name":"Legitimacy Crisis","reading":"Below 30. The ruling power has lost the populace; governance can fracture and crime fills the vacuum."}]},
     {"id":"capture","concept":"Criminal capture","blurb":"How far a criminal interest has taken a seat of power.","tab":"power","anchor":"power","levels":[{"name":"None","reading":"No criminal capture. The seat answers to its lawful holder."},{"name":"Adversarial","reading":"A criminal interest is pushing at the seat, and the seat is pushing back."},{"name":"Equilibrium","reading":"The lawful holder and the criminal interest have reached an uneasy standoff."},{"name":"Corrupted","reading":"The criminal interest now bends the seat to its ends more often than not."},{"name":"Capture","reading":"The seat is captured. The criminal interest owns its decisions outright."}]},
-    {"id":"pantheon-rank","concept":"Pantheon Rank","blurb":"A seat is a settlement whose patron is this god. Rank rises with seats (cult to minor at two, minor to major at four) and falls back below them, but a change must hold for two ticks, and at most two ranks change across the whole realm each tick. Rank is earned through spread, so a single custom deity can rise on its own.","tab":"arcane","anchor":"faith","levels":[{"name":"Cult","reading":"A fringe following, with fewer than two settlement seats."},{"name":"Minor","reading":"Two or three settlement seats."},{"name":"Major","reading":"Four or more settlement seats, and only a major god can shift a realm's magic legality."}]},
-    {"id":"magic-level","concept":"Magic level","blurb":"The Magic priority slider resolves to one of these levels. None means magic is disabled in the world, not a slider position. The level sets how available magic is and feeds its legality, risk, and role.","tab":"arcane","anchor":"magic","levels":[{"name":"None","reading":"Magic is disabled in this world. There is no magical economy."},{"name":"Low","reading":"A magic priority at or below 25. Magic is rare and limited."},{"name":"Medium","reading":"A magic priority up to 65. A moderate, everyday presence."},{"name":"High","reading":"A magic priority above 65. Magic is broad and pervasive."}]},
-    {"id":"magic-legality","concept":"Magic legality","blurb":"Where magic exists, its standing in law runs from forbidden to celebrated. Only a major god can shift a realm's legality (see the deity axes above). A world with no magic reads as absent.","tab":"arcane","anchor":"magic","levels":[{"name":"Forbidden","reading":"Magic is outlawed; practising it is a crime."},{"name":"Restricted","reading":"Magic is tightly controlled, permitted only in narrow licensed forms."},{"name":"Regulated","reading":"Magic is legal but overseen, with rules on who may practice and how."},{"name":"Tolerated","reading":"Magic is accepted as an ordinary part of life."},{"name":"Celebrated","reading":"Magic is embraced and openly honoured."}]}
+    {"id":"pantheon-rank","concept":"A god’s rank","blurb":"It rises and falls with the number of settlements that have the god as their patron.","tab":"arcane","anchor":"faith","levels":[{"name":"Cult","reading":"One settlement or none. It has little authority."},{"name":"Minor","reading":"Two or three settlements. It gives religion some authority."},{"name":"Major","reading":"Four or more settlements. It gives religion great authority, and can make the law on magic stricter."}]},
+    {"id":"magic-level","concept":"Magic level","blurb":"How much magic there is in the world. It follows from the Magic priority, and shapes how easy magic is to come by, what the law says of it, and its risk.","tab":"arcane","anchor":"magic","levels":[{"name":"None","reading":"There is no magic in the world."},{"name":"Low","reading":"Magic priority up to 25. Magic is rare and limited."},{"name":"Medium","reading":"Magic priority up to 65. Magic is an everyday presence."},{"name":"High","reading":"Magic priority above 65. Magic is everywhere."}]},
+    {"id":"magic-legality","concept":"Magic legality","blurb":"How the law treats magic. The more magic there is, the looser the law; a strong temple makes it stricter, and strong mages looser.","tab":"arcane","anchor":"magic","levels":[{"name":"Forbidden","reading":"Magic is outlawed; practising it is a crime."},{"name":"Restricted","reading":"Magic is tightly controlled, permitted only in narrow licensed forms."},{"name":"Regulated","reading":"Magic is legal but overseen, with rules on who may practise and how."},{"name":"Tolerated","reading":"Magic is accepted as an ordinary part of life."},{"name":"Celebrated","reading":"Magic is embraced and openly honoured."}]}
   ],
   "operations": {
     "count": 159,
@@ -257,40 +257,40 @@ export const COMPENDIUM_DATA = Object.freeze({
     ]
   },
   "faith": {
-    "authorship": "Deities enter a world only through custom-content authoring; there is no premade roster. You author a god on the four axes below, and the living pantheon does the rest as the faith spreads.",
-    "temperNote": "Temperament is not a dial you set. It follows from the alignment and law axes: evil and chaos push a god warlike, good and law push it peacelike.",
+    "authorship": "There are no ready-made gods: each is your own, made in Custom content. What it is changes the settlements that worship it.",
     "axes": [
-      {"id":"alignment","label":"Alignment","lines":["Good-aligned worship exposes corruption and favors incorruptible successors","Evil-aligned worship lets corruption take root even without organized crime"]},
-      {"id":"law","label":"Law","lines":["A lawful creed strengthens law and order","A chaotic creed erodes order and tolerates corruption"]},
-      {"id":"rank","label":"Rank","lines":["A major orthodoxy anchors religious authority (a lift of 18)","Minor worship lends modest religious authority (a lift of 10)","A cult remains a fringe following with little authority (a lift of 5)"]},
-      {"id":"temperament","label":"Temperament","derived":true,"lines":["A warlike creed raises the realm's aggression","A peacelike creed tempers the realm's aggression"]}
+      {"id":"alignment","label":"Alignment","lines":["Under a good god, institutions expose corruption and choose honest successors.","Under an evil god, corruption can take root even without organized crime."]},
+      {"id":"law","label":"Law","lines":["A lawful god strengthens order.","A chaotic god weakens it, and people put up with more corruption."]},
+      {"id":"temperament","label":"Temperament","lines":["It follows from alignment and law: evil and chaos make a god warlike, good and law make it peaceful.","A warlike god makes war likelier.","A peaceful god makes it less likely."]}
     ]
   },
   "terrain": [
-    {"id":"riverside","reading":"On a river. Mills, ferries, and cheap bulk trade, and floods are its calamity."},
-    {"id":"coastal","reading":"On the sea. Fishing, ports, and maritime trade, and storms are its calamity."},
-    {"id":"mountain","reading":"High and rugged. Ore and strong defense, though low agriculture leans on imports, and quakes are its calamity."},
-    {"id":"hills","reading":"Rolling high ground. Stone and defensible sites, though low agriculture leans on imports, and quakes are its calamity."},
-    {"id":"forest","reading":"Wooded country. Timber and game, and fire is its calamity."},
-    {"id":"plains","reading":"Open, arable land. Strong agriculture, and fire is its calamity."},
-    {"id":"desert","reading":"Arid land. Sparse agriculture and hard travel, and storms are its calamity."}
+    {"id":"riverside","reading":"Mills, ferries, and cheap transport of heavy goods."},
+    {"id":"coastal","reading":"Fishing, ports, and trade by ship."},
+    {"id":"mountain","reading":"Rich in ore and easy to defend, but short of farmland, so food is brought in."},
+    {"id":"hills","reading":"Stone, and sites easy to defend, with less land to farm."},
+    {"id":"forest","reading":"Timber and game, and little open land to farm."},
+    {"id":"plains","reading":"Open, fertile land, the best for farming."},
+    {"id":"desert","reading":"Dry land, with little farming and hard travel."}
   ],
   "cultures": {
     "values": [
-      {"id":"mixed","label":"Mixed"},
-      {"id":"germanic","label":"Germanic"},
-      {"id":"latin","label":"Latin"},
-      {"id":"celtic","label":"Celtic"},
-      {"id":"arabic","label":"Arabic"},
-      {"id":"norse","label":"Norse"},
-      {"id":"slavic","label":"Slavic"},
-      {"id":"east_asian","label":"East Asian"},
-      {"id":"mesoamerican","label":"Mesoamerican"},
-      {"id":"south_asian","label":"South Asian"},
-      {"id":"steppe","label":"Steppe"},
-      {"id":"greek","label":"Greek"}
+      {"id":"germanic","label":"Germanic-inspired"},
+      {"id":"latin","label":"Latin-inspired"},
+      {"id":"celtic","label":"Celtic-inspired"},
+      {"id":"arabic","label":"Arabic-inspired"},
+      {"id":"norse","label":"Norse-inspired"},
+      {"id":"slavic","label":"Slavic-inspired"},
+      {"id":"east_asian","label":"East-Asian-inspired"},
+      {"id":"mesoamerican","label":"Mesoamerican-inspired"},
+      {"id":"south_asian","label":"South-Asian-inspired"},
+      {"id":"steppe","label":"Steppe-inspired"},
+      {"id":"greek","label":"Greek-inspired"},
+      {"id":"west_african","label":"West-African-inspired"},
+      {"id":"east_african","label":"East-African-inspired"},
+      {"id":"mixed","label":"Mixed"}
     ],
-    "note": "Culture shapes flavor more than math: the names of settlements and NPCs, the adjectives on traditions, the demand profile, and which gods a world tends to start with. Mixed is the default, with no single culture. This is distinct from the living world's measure of how alike two settlements behave."
+    "note": "It gives a settlement its names and titles, its food and customs, and the goods it wants, and makes some institutions likelier. Mixed draws on several of them."
   },
   "factionArchetypes": [
     {"id":"government","label":"Government","reading":"The ruling administration and its offices."},
@@ -451,17 +451,19 @@ export const COMPENDIUM_DATA = Object.freeze({
     ]
   },
   "relationships": {
-    "count": 8,
+    "count": 10,
     "authored": true,
     "entries": [
-      {"id":"trade_partner","label":"Trade Partner","color":"#1a5a28","effect":"Exports shift toward what the neighbor imports. Supply chains partially share. Complements rather than competes."},
-      {"id":"allied","label":"Allied","color":"#1a3a7a","effect":"Military and economic cooperation. Elevated garrison institutions and shared defense logic on both sides."},
-      {"id":"patron","label":"Patron","color":"#4a1a6a","effect":"The settlement being forged is client-dependent. Economy shaped by patron demands. Fewer autonomous institutions."},
-      {"id":"client","label":"Client","color":"#6a3a1a","effect":"Production biased toward what the patron needs. Trade dependency embedded in exports."},
-      {"id":"rival","label":"Rival","color":"#8a5010","effect":"Competing for the same markets. Exports tend to mirror the rival and stay contested. Criminal presence elevated."},
-      {"id":"cold_war","label":"Cold War","color":"#8a3010","effect":"Covert conflict. Intelligence infrastructure elevated. Criminal and military institutions higher on both sides."},
-      {"id":"hostile","label":"Hostile","color":"#8b1a1a","effect":"Open conflict. Military dominates. Exports embargoed. Safety degraded. Criminal infiltration likely."},
-      {"id":"neutral","label":"Neutral","color":"#6b5340","effect":"Leaves the settlement's scores, defense, and market as they are; a power echoing or opposing the neighbor's may rarely appear. Minor economic contact only."}
+      {"id":"trade_partner","label":"Trade partner","color":"#1a5a28","effect":"They buy from each other and sell to each other, and news travels with the goods."},
+      {"id":"allied","label":"Allied","color":"#1a3a7a","effect":"Each is bound to defend the other. Trade and news pass between them."},
+      {"id":"patron","label":"Patron","color":"#4a1a6a","effect":"The stronger of the two. It has a say in how its client is run, and may protect it or press it."},
+      {"id":"client","label":"Client","color":"#6a3a1a","effect":"It answers to a stronger settlement, its patron, and may owe it taxes or favours."},
+      {"id":"rival","label":"Rival","color":"#8a5010","effect":"They want the same markets and resources, and watch each other."},
+      {"id":"cold_war","label":"Cold war","color":"#8a3010","effect":"No open fighting. They want the same resources, and spy on each other."},
+      {"id":"hostile","label":"Hostile","color":"#8b1a1a","effect":"Enemies. They fight, and they do not trade."},
+      {"id":"neutral","label":"Neutral","color":"#6b5340","effect":"No tie between them, for good or ill."},
+      {"id":"vassal","label":"Vassal","color":"#5a2a5a","effect":"It is ruled by an overlord, which protects it and takes tribute."},
+      {"id":"criminal_network","label":"Criminal network","color":"#4a4a4a","effect":"Smugglers run goods between them, out of the law’s sight."}
     ]
   },
   "corpus": {

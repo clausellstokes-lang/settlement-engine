@@ -122,6 +122,9 @@ const ANCHOR_TO_TAB = Object.freeze({
  * @param {boolean} [operationsShown] whether the build draws the Operations section (lib/compendiumOperationsGate.js)
  * @returns {{ section?: string, search: string, hash: string }|null}
  */
+/** The example a section's field shows where the first entry on the page is a word nobody searches for (row 1366). */
+const FIELD_EXAMPLES = Object.freeze({ power: 'Arcane academy', arcane: 'Norse-inspired' });
+
 export function legacyCompendiumTarget(search, hash, customShown = customContentShown(), operationsShown = compendiumOperationsShown()) {
   const params = new URLSearchParams(search || '');
   const anchor = String(hash || '').replace(/^#/, '');
@@ -410,7 +413,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     <>
       <span id="cx-section-search-label" className="sg-label cx-field-label">{label}</span>
       <div className="cx-hubsearch cx-field">
-        <input id="cx-section-search" aria-labelledby="cx-section-search-label" className="cx-search" placeholder={firstTerm ? `Search this section: ${firstTerm}` : undefined} value={search} onChange={e=>setSearch(e.target.value)}/>
+        <input id="cx-section-search" aria-labelledby="cx-section-search-label" className="cx-search" placeholder={firstTerm ? `Search this section: ${FIELD_EXAMPLES[activeTab] || firstTerm}` : undefined} value={search} onChange={e=>setSearch(e.target.value)}/>
         {search && <span className="cx-clear"><Button onClick={()=>setSearch('')} variant="ghost" size="sm" aria-label="Clear search">×</Button></span>}
       </div>
     </>

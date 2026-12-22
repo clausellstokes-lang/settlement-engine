@@ -54,9 +54,9 @@ describe('C3: one order on every section page', () => {
     expect(runs(parts(c))).toEqual(['note', 'count', 'index', 'filter', 'list']);
   });
 
-  it('Living world: the index stands before the keys\' toggle, which stands directly above the list', () => {
+  it('Living world: the index stands directly above the list, with no keys\' toggle (row 1327)', () => {
     const c = page('living-world');
-    expect(runs(parts(c))).toEqual(['note', 'index', 'filter', 'list']);
+    expect(runs(parts(c))).toEqual(['note', 'index', 'list']);
   });
 
   it('Operations: the opening lines, the count, the index, then the filters with no figure in them, then the list', () => {
@@ -72,7 +72,7 @@ describe('C3: one heading for a section\'s heading', () => {
     const c = page('tiers');
     const heads = [...c.querySelectorAll('[data-compendium-filter-root] h2')];
     expect(heads.map((h) => [h.id, h.textContent, h.className])).toEqual([
-      ['trade-routes', 'Trade routes', ''], ['threat', 'Monster threat', ''], ['terrain', 'Terrain', ''],
+      ['sizes', 'Sizes', ''], ['trade-routes', 'Trade routes', ''], ['threat', 'Regional threat', ''], ['terrain', 'Terrain', ''],
     ]);
   });
 });

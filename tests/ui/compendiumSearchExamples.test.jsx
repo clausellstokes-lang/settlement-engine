@@ -31,13 +31,14 @@ describe('(C1) the Compendium\'s own search', () => {
 });
 
 describe('(C2) a section\'s search', () => {
-  for (const section of ['magic-and-religion', 'powers']) {
-    it(`"e.g. " and the first printed entry's term, in ${section}`, () => {
+  // Row 1366: these two pages open on words nobody searches for, so each names its own example, one the page prints.
+  for (const [section, example] of [['magic-and-religion', 'Norse-inspired'], ['powers', 'Arcane academy']]) {
+    it(`the example "${example}", in ${section}`, () => {
       const { container } = render(<CompendiumPanel standalone routeSection={section} />);
       const input = container.querySelector('#cx-section-search');
-      const first = container.querySelector('[data-compendium-filter-root] .cx-name')?.textContent.trim();
-      expect(first, 'the section prints an entry').toBeTruthy();
-      expect(input.getAttribute('placeholder')).toBe(`Search this section: ${first}`);
+      const printed = [...container.querySelectorAll('[data-compendium-filter-root] .cx-name')].map((n) => n.textContent.trim().toLowerCase());
+      expect(printed, 'the section prints the example').toContain(example.toLowerCase());
+      expect(input.getAttribute('placeholder')).toBe(`Search this section: ${example}`);
       expect(container.querySelector('#cx-section-search-label').textContent).toBe('Search this section');
     });
   }

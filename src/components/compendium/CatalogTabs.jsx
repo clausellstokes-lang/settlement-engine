@@ -33,17 +33,20 @@ const laddersFor = (tab) => (CD.bandLadders || []).filter((l) => l.tab === tab);
 // the engine's then 8-60; since X-46 car 1 the owner's historical table, Thorp 5-30). Only the institution-count
 // prose stays authored here. One colour for the tiers (the chair's ruling on the sample): no tier ink.
 const TIER_META = {
-  thorp:      { desc:'Single institution. Subsistence only.' },
-  hamlet:     { desc:'2-3 institutions. Local subsistence. Minimal trade.' },
-  village:    { desc:'4-6 institutions. Surplus production begins. Weekly market.' },
-  town:       { desc:'7-10 institutions. Specialization appears. Guilds form.' },
-  city:       { desc:'11-14 institutions. Full institutional diversity. Politics between the powers.' },
-  metropolis: { desc:'15+ institutions. All systems active. Complex power dynamics.' },
+  thorp:      { desc:'A few farmsteads clustered together.' },
+  hamlet:     { desc:'A small rural settlement. Its house of worship stands elsewhere, and often its mill.' },
+  village:    { desc:'An established farming community with a house of worship of its own, and often a mill.' },
+  town:       { desc:'A centre of trade and crafts, with a market, guilds, a town hall and a watch.' },
+  city:       { desc:'A major centre of government, faith, trade or arms, with walls, a garrison and courts.' },
+  metropolis: { desc:'The chief city of a region or a country, with a palace, several garrisons and more than one market.' },
 };
-const TRADE_ROUTES = [['Road','Standard land access. Moderate trade volume.'],['Crossroads','Multiple road intersections. Higher institution diversity.'],['Port','Sea or river access. Maritime exports, fishing, naval institutions.'],['River','Inland waterway. Cheaper bulk movement. Mill and granary likely.'],['Mountain Pass','Strategic chokepoint. Toll and garrison institutions likely.'],['Isolated','No trade route. Subsistence by necessity.']];
+const TRADE_ROUTES = [['Road','An ordinary road, with a moderate trade.'],['Crossroads','Several roads meet, so more trade passes. Even a village often has a market.'],['Port','A harbour on the sea or a great river. A village fishes; a town has docks and trades by ship.'],['River','An inland waterway that carries heavy goods cheaply. Fishing is likely, and a town usually has docks.'],['Mountain pass','The way through the mountains. Winter closes it, and food often runs short.'],['Isolated','No trade route. Little comes in or goes out, and food often runs short.']];
+// A land under the name the Forge prints for it (ConfigurationPanel.jsx), where that is not the stored word.
+const LAND_NAMES = { riverside: 'River valley', hills: 'Rolling hills', plains: 'Farmland' };
+const landName = (id) => LAND_NAMES[id] || cap(id);
 // Drawn A to Z by name, the route that is none after them (LISTS 98); the table keeps its order.
 const ROUTES_DRAWN = [...orderByName(TRADE_ROUTES.filter(([n]) => n !== 'Isolated'), ([n]) => n), ...TRADE_ROUTES.filter(([n]) => n === 'Isolated')];
-const THREATS = [['Safe heartland','Monsters are rumour. Civilian institutions dominate and the militia is law enforcement.'],['Active frontier','A managed, active threat. Walls and garrison are elevated; raids and patrols are routine.'],['Embattled region','Active war or monster pressure. The militia is the most important institution, and crisis conditions hold.']];
+const THREATS = [['Safe heartland','Monsters are a rumour. Few towns raise walls.'],['Active frontier','The danger is real, and held at bay. Nearly every town has walls.'],['Embattled region','Monsters or war press on the settlement. Even a village keeps a palisade and a militia.']];
 
 // The Tiers & Routes page in the sample's `entry-new.html` (SITE-PAGE COMPENDIUM 5): each list a field list of the
 // grammar (`dl.sg-fields`, `cx-side`: at 390 a short label beside its value, a long one (`cx-long`) above it), the
@@ -51,7 +54,8 @@ const THREATS = [['Safe heartland','Monsters are rumour. Civilian institutions d
 // the words as the page printed them.
 export function TiersTab({ _search='' }) {
   return <>
-    <div id="tiers" className="sg-prose cx-note"><p>A settlement's size sets its population range, the most institutions it can hold, and which kinds of institution it can have.</p></div>
+    <div id="tiers" className="sg-prose cx-note"><p>A settlement’s size sets its population and which institutions it can have.</p></div>
+    <h2 id="sizes">Sizes</h2>
     <dl className="sg-fields cx-side">
       {CD.tiers.map((t)=>{
         const meta = TIER_META[t.id] || { desc:'' };
@@ -60,22 +64,22 @@ export function TiersTab({ _search='' }) {
         // P19 (2026-12-06): each tier row is its own landing, as each institution row is,
         // so /compendium/tier-village opens on the Village row (searchIndex.js anchors here).
         return (
-          <div key={t.id} id={`tier-${t.id}`}><dt>{SIZE_LABEL[t.id] || t.label}<span className="cx-pop">{pop} pop.</span></dt><dd>{meta.desc}</dd></div>);
+          <div key={t.id} id={`tier-${t.id}`}><dt>{SIZE_LABEL[t.id] || t.label}<span className="cx-pop">population {pop}</span></dt><dd>{meta.desc}</dd></div>);
       })}
     </dl>
     <h2 id="trade-routes">Trade routes</h2>
     <dl className="sg-fields cx-side">
       {ROUTES_DRAWN.map(([name,desc])=>(<div key={name}><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
-    <h2 id="threat">Monster threat</h2>
-    <div className="sg-prose cx-note"><p>Chosen in Forge under Regional threat, or rolled when a settlement is forged.</p></div>
+    <h2 id="threat">Regional threat</h2>
+    <div className="sg-prose cx-note"><p>How dangerous the country around a settlement is. More danger makes walls, a militia and a siege more likely.</p></div>
     <dl className="sg-fields cx-side">
       {THREATS.map(([name,desc])=>(<div key={name} className="cx-long"><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
     <h2 id="terrain">Terrain</h2>
-    <div className="sg-prose cx-note"><p>Terrain shapes which resources lie near, how much food a settlement must import, and which kind of calamity it draws.</p></div>
+    <div className="sg-prose cx-note"><p>Terrain shapes which resources lie near, which institutions are likely, and how much food must be brought in.</p></div>
     <dl className="sg-fields cx-side">
-      {orderByName(CD.terrain, (t) => cap(t.id)).map((t)=>(<div key={t.id}><dt>{cap(t.id)}</dt><dd>{t.reading}</dd></div>))}
+      {orderByName(CD.terrain, (t) => landName(t.id)).map((t)=>(<div key={t.id}><dt>{landName(t.id)}</dt><dd>{t.reading}</dd></div>))}
     </dl>
   </>;
 }
@@ -220,19 +224,16 @@ export function PowerTab_({ search='' }) {
 // `cultures`), its note and a roll of its names (a name with no text of its own is a plain row). The words as the page
 // printed them. UNDER A SEARCH the rows shown are the rows the page showed before its rebuild: each axis, entry, ladder
 // (whole) and culture by its own printed text, as the panel's in-place filter kept or hid each of them.
-const ARCANE_CARDS = [
-  ['Magic as Economic Buffer', 'High Magic acts as a buffer against deficits. When the magic dial permits, four traditions can substitute for missing production, druidic strongest, then divine, arcane, and alchemical. Magical transport carries necessities through a blockade: a teleportation circle at full strength, an airship at half.'],
-  ['Magic Suppression', 'Religion 65+ with Magic 38 or less triggers Heresy Suppression. Magic goods suppressed.'],
-  ['Arcane-Criminal Ecosystem', 'Magic 52+ and Criminal 58+ creates an Arcane Black Market archetype.'],
-  ['Religion & Governance', 'Religion 72+ with low Military produces Theocracy. With strong Crime produces Religious Fraud.'],
-  ['Magic & Faith Unified', 'Magic 70+ and Religion 65+ produces Mage Theocracy. Arcane clergy governs.'],
-];
-const FAITH_HEAD = 'Deity axes';
-function LadderClass({ l, open }) {
+const WORKS_HEAD = 'What magic can make up for';
+const WORKS_TEXT = 'Where a settlement runs short of food, timber or medicine, magic can supply part of it: druids the most, then temples, then mages. Under a siege a teleportation circle still brings food in, and an airship half as much.';
+const CULTURE_HEAD = 'Cultural tradition';
+const GODS_HEAD = 'Gods';
+function LadderClass({ l, open, doors }) {
   return (
     <section>
       <h2 id={classAnchor(l.concept)}>{l.concept}</h2>
       <p>{l.blurb}</p>
+      {doors && <p><UnderDevelopmentMark doors={doors} block /></p>}
       <ul className="cx-roll">
         {l.levels.map((v) => (
           <RollRow key={v.name} name={v.name} open={open}>{v.reading}</RollRow>))}
@@ -244,59 +245,46 @@ export function ArcaneTab({ search='' }) {
   const faith = CD.faith;
   const q = String(search || '').trim().toLowerCase();
   const holds = (text) => !q || text.toLowerCase().includes(q);
-  const axisName = (a) => `${a.label}${a.derived ? ' (derived)' : ''}`;
-  const axes = faith.axes.filter((a) => holds(`${axisName(a)}${a.lines.join('')}`));
-  const showFaith = axes.length > 0 || holds(`${FAITH_HEAD}${faith.authorship}${faith.temperNote}`);
-  const ladders = (anchor) => laddersFor('arcane').filter((l) => l.anchor === anchor && holds(ladderText(l)));
-  const faithLadders = ladders('faith');
-  const magicLadders = ladders('magic');
-  const cards = orderByName(ARCANE_CARDS, ([title]) => title).filter(([title, text]) => holds(`${title}${text}`));
-  const showMagic = cards.length > 0 || holds('Magic');
-  // "Mixed" is none of the cultures: it stands first (LISTS 113).
-  const cultures = [...CD.cultures.values.filter((c) => c.id === 'mixed'), ...orderByName(CD.cultures.values.filter((c) => c.id !== 'mixed'), (c) => c.label)].filter((c) => holds(c.label));
-  const showCultures = cultures.length > 0 || holds(`Cultures${CD.cultures.note}`);
+  const axes = faith.axes.filter((a) => holds(`${a.label}${a.lines.join('')}`));
+  const showFaith = axes.length > 0 || holds(`${GODS_HEAD}${faith.authorship}`);
+  const ladders = (id) => laddersFor('arcane').filter((l) => l.id === id && holds(ladderText(l)));
+  const showMagic = holds(`${WORKS_HEAD}${WORKS_TEXT}`);
+  // A to Z by the name printed; "Mixed", which is none of them, last.
+  const cultures = [...orderByName(CD.cultures.values.filter((c) => c.id !== 'mixed'), (c) => c.label), ...CD.cultures.values.filter((c) => c.id === 'mixed')].filter((c) => holds(c.label));
+  const showCultures = cultures.length > 0 || holds(`${CULTURE_HEAD}${CD.cultures.note}`);
   const open = !!q;
-  const ladderPart = (l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length, body: <LadderClass key={l.id} l={l} open={open} /> });
-  // The parts A to Z by heading, one list for the index and the page; what waits on a closed door (the gods) after them (LISTS 111).
+  const ladderPart = (l, doors) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length, body: <LadderClass key={l.id} l={l} open={open} doors={doors} /> });
+  // The parts in an order that means something: what stands in every settlement first, the gods, which wait on a closed door, last.
   const parts = [
-    ...orderByName([
-      ...magicLadders.map(ladderPart),
-      ...(showMagic ? [{ id: 'magic', word: 'Magic', count: cards.length, body: (
-        <section key="magic">
-          <h2 id="magic">Magic</h2>
-          {cards.length > 0 && (
-            <ul className="cx-roll">
-              {cards.map(([title, text]) => (
-                <RollRow key={title} name={title} open={open}><p>{text}</p></RollRow>))}
-            </ul>)}
-        </section>) }] : []),
-      ...(showCultures ? [{ id: 'cultures', word: 'Cultures', count: cultures.length, body: (
-        <section key="cultures">
-          <h2 id="cultures">Cultures</h2>
-          <p>{CD.cultures.note}</p>
-          {cultures.length > 0 && (
-            <ul className="cx-roll">
-              {cultures.map((c) => <RollRow key={c.id} name={c.label} />)}
-            </ul>)}
-        </section>) }] : []),
-    ], (k) => k.word),
-    ...orderByName([
-      /* THE DEITY AXES (owner doctrine: no premade roster; a custom
-          deity is authored on these four axes, projected from DEITY_AXIS_EFFECTS). */
-      ...(showFaith ? [{ id: 'faith', word: FAITH_HEAD, count: axes.length, body: (
-        <section key="faith">
-          <h2 id="faith">{FAITH_HEAD}</h2>
-          {/* The entry names custom-content authoring and the living pantheon, both closed (lib/underDevelopment.js): the mark at its end. */}
-          <p>{faith.authorship}<UnderDevelopmentMark doors={[DOOR.CUSTOM_CONTENT, DOOR.REALM]} /></p>
-          {axes.length > 0 && (
-            <ul className="cx-roll">
-              {axes.map((a) => (
-                <RollRow key={a.id} name={axisName(a)} open={open}>{a.lines.map((line, i) => <p key={i}>{line}</p>)}</RollRow>))}
-            </ul>)}
-          <p>{faith.temperNote}</p>
-        </section>) }] : []),
-      ...faithLadders.map(ladderPart),
-    ], (k) => k.word),
+    ...ladders('magic-level').map((l) => ladderPart(l)),
+    ...ladders('magic-legality').map((l) => ladderPart(l)),
+    ...(showMagic ? [{ id: 'magic', word: WORKS_HEAD, count: null, body: (
+      <section key="magic">
+        <h2 id="magic">{WORKS_HEAD}</h2>
+        <p>{WORKS_TEXT}</p>
+      </section>) }] : []),
+    ...(showCultures ? [{ id: 'cultures', word: CULTURE_HEAD, count: cultures.length, body: (
+      <section key="cultures">
+        <h2 id="cultures">{CULTURE_HEAD}</h2>
+        <p>{CD.cultures.note}</p>
+        {cultures.length > 0 && (
+          <ul className="cx-roll cx-names">
+            {cultures.map((c) => <RollRow key={c.id} name={c.label} />)}
+          </ul>)}
+      </section>) }] : []),
+    /* THE GODS (owner doctrine: no premade roster; a custom deity is authored, projected from DEITY_AXIS_EFFECTS). */
+    ...(showFaith ? [{ id: 'faith', word: GODS_HEAD, count: axes.length, body: (
+      <section key="faith">
+        <h2 id="faith">{GODS_HEAD}</h2>
+        {/* Custom content and the living pantheon are both closed (lib/underDevelopment.js): the mark on a line of its own. */}
+        <p>{faith.authorship}<UnderDevelopmentMark doors={[DOOR.CUSTOM_CONTENT, DOOR.REALM]} block /></p>
+        {axes.length > 0 && (
+          <ul className="cx-roll">
+            {axes.map((a) => (
+              <RollRow key={a.id} name={a.label} open={open}>{a.lines.map((line, i) => <p key={i}>{line}</p>)}</RollRow>))}
+          </ul>)}
+      </section>) }] : []),
+    ...ladders('pantheon-rank').map((l) => ladderPart(l, DOOR.REALM)),
   ];
   return <>
     <SectionIndex label="Magic and religion by class" items={parts.map(({ id, word, count }) => ({ id, word, count }))} />
@@ -359,9 +347,9 @@ export function StressTab({ search='' }) {
 // page showed before its rebuild: a relationship by its label or effect (the typed string as given) and by its printed
 // text (the string trimmed), as the section's own filter and the panel's in-place filter kept it; a system by its
 // printed text; a class's head and lead shown when a row shows or they hold the string.
-const NEIGHBOUR_LEAD = "Before a settlement is forged, each neighbour's relationship shapes its economy, the weight of its powers, and which institutions it is likely to hold.";
+const NEIGHBOUR_LEAD = 'How two settlements of one campaign can stand to each other, and what passes between them.';
 const CROSS_HEAD = 'Between linked settlements';
-const CROSS_SYSTEMS = [['NPC Contacts','Named NPCs from both settlements paired by category and relationship type.'],['Cross-Settlement Conflicts','Disputes drawn from the two settlements and their relationship: market contests, border incursions, intelligence operations.'],['Bidirectional Cascade','Renaming an NPC or power propagates to all linked partner records.'],['Delink Cleanup','Removing a link removes all cross-settlement contacts and conflicts from both settlements.']];
+const CROSS_SYSTEMS = [['Conflicts','Quarrels between the two, over markets, borders or spies.'],['Contacts','People of the two settlements who deal with each other.'],['Ending a link','Its contacts and conflicts leave both settlements.'],['Renaming','A person or a power that is renamed carries the new name in every linked settlement.']];
 export function NeighbourTab({ search='' }) {
   const q = String(search || '').trim().toLowerCase();
   const holds = (text) => !q || text.toLowerCase().includes(q);
@@ -375,6 +363,8 @@ export function NeighbourTab({ search='' }) {
     {showRels && (
       <section id="neighbours" className="cx-anchor">
         <p>{NEIGHBOUR_LEAD}</p>
+        {/* The ties open with the Realm (lib/underDevelopment.js): the mark on a line of its own. */}
+        <p><UnderDevelopmentMark doors={DOOR.REALM} block /></p>
         {rels.length > 0 && (
           <ul className="cx-roll">
             {rels.map((r) => <RollRow key={r.id} name={r.label} open={open}>{r.effect}</RollRow>)}

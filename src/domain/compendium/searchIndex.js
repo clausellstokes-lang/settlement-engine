@@ -92,7 +92,7 @@ const ROUTE_ENTRIES = [
   ['Crossroads', 'multiple road intersections high diversity'],
   ['Port', 'sea river access maritime fishing naval'],
   ['River', 'inland waterway bulk movement mill granary'],
-  ['Mountain Pass', 'chokepoint toll garrison'],
+  ['Mountain pass', 'mountains chokepoint winter food'],
   ['Isolated', 'no trade route subsistence secrets'],
 ].map(([term, kw]) => ({
   id: `route-${slug(term)}`, term, category: 'Trade route', tab: 'tiers', anchor: 'trade-routes', keywords: kw,
@@ -106,7 +106,7 @@ const THREAT_ENTRIES = [
   ['Active frontier', 'frontier active managed threat walls garrison patrols'],
   ['Embattled region', 'plagued embattled dangerous monster plague crisis siege-like militia war'],
 ].map(([term, kw]) => ({
-  id: `threat-${slug(term)}`, term, category: 'Monster threat', tab: 'tiers', anchor: 'threat', keywords: kw,
+  id: `threat-${slug(term)}`, term, category: 'Regional threat', tab: 'tiers', anchor: 'threat', keywords: kw,
 }));
 
 const ECONOMY_ENTRIES = [
@@ -120,11 +120,7 @@ const ECONOMY_ENTRIES = [
 }));
 
 const ARCANE_ENTRIES = [
-  ['Magic as Economic Buffer', 'high magic buffer deficits substitute production'],
-  ['Magic Suppression', 'heresy religion magic goods suppressed'],
-  ['Arcane-Criminal Ecosystem', 'arcane black market criminal magic'],
-  ['Religion & Governance', 'theocracy religious fraud church'],
-  ['Magic & Faith Unified', 'mage theocracy arcane clergy governs'],
+  ['What magic can make up for', 'high magic buffer deficits substitute production food timber medicine siege'],
 ].map(([term, kw]) => ({
   id: `arcane-${slug(term)}`, term, category: 'Magic and religion', tab: 'arcane', anchor: 'magic', keywords: kw,
 }));
@@ -139,10 +135,10 @@ const STRESS_ENTRIES = [
 }));
 
 const CROSS_SETTLEMENT_ENTRIES = [
-  ['NPC Contacts', 'named npcs paired category relationship'],
-  ['Cross-Settlement Conflicts', 'disputes market contests border incursions intelligence'],
-  ['Bidirectional Cascade', 'rename npc faction power propagates linked partner'],
-  ['Delink Cleanup', 'removing link removes contacts conflicts'],
+  ['Contacts', 'named npcs paired category relationship'],
+  ['Conflicts', 'disputes market contests border incursions intelligence'],
+  ['Renaming', 'rename npc faction power propagates linked partner'],
+  ['Ending a link', 'removing link removes contacts conflicts'],
 ].map(([term, kw]) => ({
   id: `xset-${slug(term)}`, term, category: 'Neighbours', tab: 'neighbour', anchor: 'neighbours', keywords: kw,
 }));

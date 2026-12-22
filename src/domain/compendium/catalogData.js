@@ -14,17 +14,19 @@
  * tree. Display-only concerns (CAT_COLORS, icons) stay in the component.
  */
 
-// Neighbour-system relationship types. `effect` is the generation-time
-// influence; `color` is the display swatch the Neighbour tab paints.
+// Neighbour-system relationship types. `effect` is what the tie does on the
+// map; `color` is the display swatch the Neighbour tab paints.
 export const REL_TYPES = [
-  { id:'trade_partner',label:'Trade Partner',color:'#1a5a28',effect:'Exports shift toward what the neighbor imports. Supply chains partially share. Complements rather than competes.' },
-  { id:'allied',       label:'Allied',       color:'#1a3a7a',effect:'Military and economic cooperation. Elevated garrison institutions and shared defense logic on both sides.' },
-  { id:'patron',       label:'Patron',       color:'#4a1a6a',effect:'The settlement being forged is client-dependent. Economy shaped by patron demands. Fewer autonomous institutions.' },
-  { id:'client',       label:'Client',       color:'#6a3a1a',effect:'Production biased toward what the patron needs. Trade dependency embedded in exports.' },
-  { id:'rival',        label:'Rival',        color:'#8a5010',effect:'Competing for the same markets. Exports tend to mirror the rival and stay contested. Criminal presence elevated.' },
-  { id:'cold_war',     label:'Cold War',     color:'#8a3010',effect:'Covert conflict. Intelligence infrastructure elevated. Criminal and military institutions higher on both sides.' },
-  { id:'hostile',      label:'Hostile',      color:'#8b1a1a',effect:'Open conflict. Military dominates. Exports embargoed. Safety degraded. Criminal infiltration likely.' },
-  { id:'neutral',      label:'Neutral',      color:'#6b5340',effect:'Leaves the settlement\'s scores, defense, and market as they are; a power echoing or opposing the neighbor\'s may rarely appear. Minor economic contact only.' },
+  { id:'trade_partner',label:'Trade partner',color:'#1a5a28',effect:'They buy from each other and sell to each other, and news travels with the goods.' },
+  { id:'allied',       label:'Allied',       color:'#1a3a7a',effect:'Each is bound to defend the other. Trade and news pass between them.' },
+  { id:'patron',       label:'Patron',       color:'#4a1a6a',effect:'The stronger of the two. It has a say in how its client is run, and may protect it or press it.' },
+  { id:'client',       label:'Client',       color:'#6a3a1a',effect:'It answers to a stronger settlement, its patron, and may owe it taxes or favours.' },
+  { id:'rival',        label:'Rival',        color:'#8a5010',effect:'They want the same markets and resources, and watch each other.' },
+  { id:'cold_war',     label:'Cold war',     color:'#8a3010',effect:'No open fighting. They want the same resources, and spy on each other.' },
+  { id:'hostile',      label:'Hostile',      color:'#8b1a1a',effect:'Enemies. They fight, and they do not trade.' },
+  { id:'neutral',      label:'Neutral',      color:'#6b5340',effect:'No tie between them, for good or ill.' },
+  { id:'vassal',           label:'Vassal',           color:'#5a2a5a',effect:'It is ruled by an overlord, which protects it and takes tribute.' },
+  { id:'criminal_network', label:'Criminal network', color:'#4a4a4a',effect:'Smugglers run goods between them, out of the law’s sight.' },
 ];
 
 // Settlement archetypes — emergent labels keyed to slider + threat

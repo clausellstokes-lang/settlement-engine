@@ -32,7 +32,7 @@
  *   vocabulary were removed from the Compendium by owner order 2026-09-16; neither
  *   feature ships. See docs/FIRST_CONTACT_BACKLOG.md.)
  *   Authored taxonomy (no engine source exists — verified): the 30 settlement
- *   ARCHETYPES and the 8 neighbour RELATIONSHIP types live in catalogData.js. They
+ *   ARCHETYPES and the 10 neighbour RELATIONSHIP types live in catalogData.js. They
  *   are routed THROUGH this generator so there is ONE render source with a freshness
  *   pin, but they are honestly labelled authored, not pretend-derived.
  *
@@ -50,7 +50,6 @@ import { dirname, join } from 'node:path';
 import { SYSTEM_VARIABLES, CAUSAL_BANDS, VARIABLE_LABEL } from '../src/domain/causalState.js';
 import { PRESSURE_KINDS } from '../src/domain/autonomy/signalRegistry.js';
 import { DEITY_AXIS_EFFECTS } from '../src/domain/display/deityEffects.js';
-import { DEITY_RANK_AUTHORITY } from '../src/domain/deityConstants.js';
 import { FACTION_ARCHETYPES } from '../src/domain/factionArchetypes.js';
 import { RULING_POWER_CAUSES } from '../src/domain/rulingPower.js';
 import { POPULATION_RANGES, TIER_ORDER, PROSPERITY_TIERS } from '../src/data/constants.js';
@@ -65,6 +64,7 @@ import { ARCHETYPES, REL_TYPES } from '../src/domain/compendium/catalogData.js';
 import { buildBandLadders } from '../src/domain/compendium/bandLadders.js';
 import { APPROVED_CORPUS, corpusCompendiumBlock } from '../src/domain/compendium/corpusStaging.js';
 import { institutionalCatalog } from '../src/data/institutionalCatalog.js';
+import { CULTURE_PROFILES, CULTURE_PROFILE_KEYS } from '../src/data/cultureProfiles.js';
 import { fixture } from '../src/components/home/landingFixture.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -171,34 +171,25 @@ const PRESSURE_GLOSSARY = {
 };
 
 // ── World-input vocabularies (Wave D): terrain + culture ──────────────────────
-// Terrain readings: what each of the seven terrains steers (resource lean, the low-
-// agriculture import bias for mountain/hills/desert, and the calamity flavour it
-// selects, cross-checked against DISASTER_TYPE_BY_TERRAIN). The terrain LIST is read
-// from DISASTER_TYPE_BY_TERRAIN keys; the build guard reds if a terrain lacks a reading.
+// Terrain readings: what each of the seven terrains steers. The terrain LIST is read
+// from DISASTER_TYPE_BY_TERRAIN keys (the Calamity page pairs each land with its calamity); the build guard reds if a terrain lacks a reading.
 const TERRAIN_READINGS = {
-  plains:    'Open, arable land. Strong agriculture, and fire is its calamity.',
-  hills:     'Rolling high ground. Stone and defensible sites, though low agriculture leans on imports, and quakes are its calamity.',
-  forest:    'Wooded country. Timber and game, and fire is its calamity.',
-  riverside: 'On a river. Mills, ferries, and cheap bulk trade, and floods are its calamity.',
-  coastal:   'On the sea. Fishing, ports, and maritime trade, and storms are its calamity.',
-  mountain:  'High and rugged. Ore and strong defense, though low agriculture leans on imports, and quakes are its calamity.',
-  desert:    'Arid land. Sparse agriculture and hard travel, and storms are its calamity.',
+  plains:    'Open, fertile land, the best for farming.',
+  hills:     'Stone, and sites easy to defend, with less land to farm.',
+  forest:    'Timber and game, and little open land to farm.',
+  riverside: 'Mills, ferries, and cheap transport of heavy goods.',
+  coastal:   'Fishing, ports, and trade by ship.',
+  mountain:  'Rich in ore and easy to defend, but short of farmland, so food is brought in.',
+  desert:    'Dry land, with little farming and hard travel.',
 };
 
-// Culture values: the config picker's authorable cultures. 'mixed' is the default
-// overlay (no single culture); the rest are the generator's own CULTURES list
-// (src/generators/steps/resolveConfig.js), pinned equal by tests/ui/compendiumWorldInputs
-// so a drift reds (authored inline to avoid importing resolveConfig's registerStep side
-// effect into the build). Culture is flavour more than math (see the note).
+// The cultural traditions: every profile the Forge offers (src/data/cultureProfiles.js), so that none can be missing,
+// and 'mixed', which draws on several of them.
 const CULTURE_VALUES = [
-  { id: 'mixed', label: 'Mixed' }, { id: 'germanic', label: 'Germanic' },
-  { id: 'latin', label: 'Latin' }, { id: 'celtic', label: 'Celtic' },
-  { id: 'arabic', label: 'Arabic' }, { id: 'norse', label: 'Norse' },
-  { id: 'slavic', label: 'Slavic' }, { id: 'east_asian', label: 'East Asian' },
-  { id: 'mesoamerican', label: 'Mesoamerican' }, { id: 'south_asian', label: 'South Asian' },
-  { id: 'steppe', label: 'Steppe' }, { id: 'greek', label: 'Greek' },
+  ...CULTURE_PROFILE_KEYS.map((id) => ({ id, label: CULTURE_PROFILES[id].label })),
+  { id: 'mixed', label: 'Mixed' },
 ];
-const CULTURE_NOTE = 'Culture shapes flavor more than math: the names of settlements and NPCs, the adjectives on traditions, the demand profile, and which gods a world tends to start with. Mixed is the default, with no single culture. This is distinct from the living world\'s measure of how alike two settlements behave.';
+const CULTURE_NOTE = 'It gives a settlement its names and titles, its food and customs, and the goods it wants, and makes some institutions likelier. Mixed draws on several of them.';
 
 // Preset copy (Wave E): the four quiet presets read identically ("lights no endgame
 // systems") with no basis to choose among them. A per-preset one-liner + the humanized
@@ -348,7 +339,7 @@ export function buildCompendiumDataObject() {
     if (!op.label) throw new Error(`compendium: operation "${op.opType}" has no label`);
     if (!op.description) throw new Error(`compendium: operation "${op.opType}" has no description`);
   }
-  for (const axisId of ['alignment', 'law', 'rank', 'temperament']) {
+  for (const axisId of ['alignment', 'law', 'temperament']) {
     const eff = DEITY_AXIS_EFFECTS[axisId];
     if (!eff || Object.keys(eff).length === 0) throw new Error(`compendium: deity axis "${axisId}" missing from DEITY_AXIS_EFFECTS`);
     for (const v of Object.values(eff)) {
@@ -500,8 +491,7 @@ export function buildCompendiumDataObject() {
     // source (never re-typed, so it can never disagree with the engine), each value's
     // effect string carrying its own name. Rank appends its authority lift (never re-typed).
     faith: {
-      authorship: 'Deities enter a world only through custom-content authoring; there is no premade roster. You author a god on the four axes below, and the living pantheon does the rest as the faith spreads.',
-      temperNote: 'Temperament is not a dial you set. It follows from the alignment and law axes: evil and chaos push a god warlike, good and law push it peacelike.',
+      authorship: 'There are no ready-made gods: each is your own, made in Custom content. What it is changes the settlements that worship it.',
       axes: [
         { id: 'alignment', label: 'Alignment', lines: [
           DEITY_AXIS_EFFECTS.alignment.good.effect,
@@ -511,12 +501,9 @@ export function buildCompendiumDataObject() {
           DEITY_AXIS_EFFECTS.law.lawful.effect,
           DEITY_AXIS_EFFECTS.law.chaotic.effect,
         ] },
-        { id: 'rank', label: 'Rank', lines: [
-          `${DEITY_AXIS_EFFECTS.rank.major.effect} (a lift of ${DEITY_RANK_AUTHORITY.major})`,
-          `${DEITY_AXIS_EFFECTS.rank.minor.effect} (a lift of ${DEITY_RANK_AUTHORITY.minor})`,
-          `${DEITY_AXIS_EFFECTS.rank.cult.effect} (a lift of ${DEITY_RANK_AUTHORITY.cult})`,
-        ] },
-        { id: 'temperament', label: 'Temperament', derived: true, lines: [
+        // Temperament is derived from the two above; a god's rank is told once, in the part below it.
+        { id: 'temperament', label: 'Temperament', lines: [
+          'It follows from alignment and law: evil and chaos make a god warlike, good and law make it peaceful.',
           DEITY_AXIS_EFFECTS.temperament.warlike.effect,
           DEITY_AXIS_EFFECTS.temperament.peacelike.effect,
         ] },

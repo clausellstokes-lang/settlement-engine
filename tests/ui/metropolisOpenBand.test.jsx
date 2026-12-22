@@ -19,7 +19,7 @@ describe('the metropolis band reads open on every surface', () => {
   test('the compendium tiers tab prints 15,000+ and no ceiling', () => {
     const { container } = render(<TiersTab />);
     const text = container.textContent || '';
-    expect(text).toContain('15,000+ pop.');
+    expect(text).toContain('population 15,000+');
     expect(text).not.toContain('60,000'); // anchored: the line above pins the 15,000+ label in this same text
     expect(text).not.toContain('50,000'); // anchored: two lines up pins the 15,000+ label in this same text
   });

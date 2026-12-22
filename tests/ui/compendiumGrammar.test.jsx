@@ -291,11 +291,13 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
   });
 
   it('sets each tier, route, threat and terrain as a field list, its headings and anchors kept', () => {
-    const LANDS = orderByName(CD.terrain, (t) => t.id); // LISTS 99: the lands A to Z
+    const LAND = { riverside: 'River valley', hills: 'Rolling hills', plains: 'Farmland' }; // row 1400
+    const landName = (t) => LAND[t.id] || t.id.charAt(0).toUpperCase() + t.id.slice(1);
+    const LANDS = orderByName(CD.terrain, landName); // LISTS 99: the lands A to Z
     const c = entry();
     const root = c.querySelector('[data-compendium-filter-root]');
     expect(root.querySelector(':scope > div.sg-prose.cx-note#tiers > p')?.textContent)
-      .toBe("A settlement's size sets its population range, the most institutions it can hold, and which kinds of institution it can have.");
+      .toBe('A settlement’s size sets its population and which institutions it can have.');
     const lists = [...root.querySelectorAll(':scope > dl.sg-fields.cx-side')];
     expect(lists).toHaveLength(4);
     // the tiers: each its own landing, its word, its band under it in the label's column, its line
@@ -305,22 +307,22 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
       const band = t.id === 'metropolis' ? `${formatCount(t.min)}+` : `${formatCount(t.min)}–${formatCount(t.max)}`;
       const dt = tiers[i].querySelector(':scope > dt');
       expect(dt.firstChild.textContent, t.id).toBe(SIZE_LABEL[t.id] || t.label);
-      expect(dt.querySelector(':scope > span.cx-pop')?.textContent, t.id).toBe(`${band} pop.`);
+      expect(dt.querySelector(':scope > span.cx-pop')?.textContent, t.id).toBe(`population ${band}`);
       expect(tiers[i].querySelector(':scope > dd')?.textContent.length, t.id).toBeGreaterThan(0);
     });
     // RE-AIMED (CURES AFTER 14, C3 part two, the chair's order: one order on every section page): a section's heading is the bare h2 every section
     // page uses. Before, it read `:scope > h2.cx-sec`.
     expect([...root.querySelectorAll(':scope > h2:not([class])')].map((h) => [h.id, h.textContent]))
-      .toEqual([['trade-routes', 'Trade routes'], ['threat', 'Monster threat'], ['terrain', 'Terrain']]);
+      .toEqual([['sizes', 'Sizes'], ['trade-routes', 'Trade routes'], ['threat', 'Regional threat'], ['terrain', 'Terrain']]);
     expect([...lists[1].querySelectorAll(':scope > div > dt')].map((d) => d.textContent))
-      .toEqual(['Crossroads', 'Mountain Pass', 'Port', 'River', 'Road', 'Isolated']); // LISTS 98
+      .toEqual(['Crossroads', 'Mountain pass', 'Port', 'River', 'Road', 'Isolated']); // LISTS 98
     // a label longer than the phone's label column stays above its value
     expect([...lists[2].children].every((d) => d.classList.contains('cx-long'))).toBe(true);
     expect([...lists[2].querySelectorAll(':scope > div > dt')].map((d) => d.textContent))
       .toEqual(['Safe heartland', 'Active frontier', 'Embattled region']); // STRICT E 2 (ruled 17:46 UTC): Create's words (old Title Case)
-    expect([...lists[3].querySelectorAll(':scope > div > dt')].map((d) => d.textContent)).toEqual(LANDS.map((t) => t.id.charAt(0).toUpperCase() + t.id.slice(1)));
+    expect([...lists[3].querySelectorAll(':scope > div > dt')].map((d) => d.textContent)).toEqual(LANDS.map(landName));
     expect([...lists[3].querySelectorAll(':scope > div > dd')].map((d) => d.textContent)).toEqual(LANDS.map((t) => t.reading));
-    for (const id of ['tiers', 'trade-routes', 'threat', 'terrain', ...CD.tiers.map((t) => `tier-${t.id}`)]) {
+    for (const id of ['tiers', 'sizes', 'trade-routes', 'threat', 'terrain', ...CD.tiers.map((t) => `tier-${t.id}`)]) {
       expect(c.querySelectorAll(`[id="${id}"]`), id).toHaveLength(1);
     }
   });
@@ -341,10 +343,11 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
   // recomputed from the merged text, sent to the chair for the signing).
   // LISTS 98 and 99: the routes and the lands A to Z, no word moved: the sha moves. The length 2,135 stood already on the ground
   // cb1d721e76, where this pin was red (old 2,134 and 20c63e48..., the ground f914ff80...).
-  it('prints the words the pass ruled, to the character (2,135 characters)', () => {
+  // The second pass (rows 1390 to 1401) rewrote the page's words: 2,135 characters became 2,100.
+  it('prints the words the pass ruled, to the character (2,100 characters)', () => {
     const t = entry().querySelector('[data-compendium-filter-root]').textContent;
-    expect(t.length).toBe(2135);
-    expect(createHash('sha256').update(t).digest('hex')).toBe('54e9b1cb98d0b17ac8c0659e757c5b5d43ca37caf5e19ac8c37fee09fc955278');
+    expect(t.length).toBe(2100);
+    expect(createHash('sha256').update(t).digest('hex')).toBe('71795a1a273ff2268a152e87a45fc5fc24a847e52133d046def83d5729d248df');
   });
 
   it('no element of the page\'s own carries an inline size, stripe, corner, shadow, fill or colour (one colour for the tiers)', () => {
@@ -362,10 +365,11 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
     expect(css).not.toMatch(/h2\.cx-sec/);
     expect(css).toMatch(/\.sg \.sg-fields\.cx-side \{[^}]*margin-bottom: var\(--space-7\);/);
     expect(css).toMatch(/\.sg \.sg-fields\.cx-side > div\[id\] \{[^}]*scroll-margin-top: calc\(var\(--sf-header-h\) \+ var\(--space-4\)\);/);
-    const phone = css.match(/@media \(max-width: 600px\) \{\s*\.sg \.sg-fields\.cx-side > div \{([^}]*)\}\s*\.sg \.sg-fields\.cx-side > div\.cx-long \{([^}]*)\}/);
+    // Row 1403: on a phone each name stands above its text, in all four lists.
+    const phone = css.match(/@media \(max-width: 600px\) \{\s*\.sg \.sg-fields\.cx-side > div \{([^}]*)\}\s*\}/);
     expect(phone, 'the 390 rule').toBeTruthy();
-    expect(phone[1]).toMatch(/grid-template-columns: 112px 1fr;/);
-    expect(phone[2]).toMatch(/grid-template-columns: 1fr;/);
+    expect(phone[1]).toMatch(/grid-template-columns: 1fr;/);
+    expect(css).not.toMatch(/grid-template-columns: 112px/);
   });
 });
 
@@ -538,8 +542,8 @@ describe('the Magic and Religion section on the Institutions page\'s pattern', (
   const page = () => render(<CompendiumPanel standalone routeSection="magic-and-religion" />).container;
   const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
   const L = (id) => CD.bandLadders.find((l) => l.id === id);
-  const CARDS = ['Arcane-Criminal Ecosystem', 'Magic & Faith Unified', 'Magic as Economic Buffer', 'Magic Suppression', 'Religion & Governance']; // LISTS 112
-  const CLASSES = ['Cultures', 'Magic', 'Magic legality', 'Magic level', 'Deity axes', 'Pantheon Rank']; // LISTS 111: A to Z, what waits on a closed door last
+  // Row 1367: the parts in an order that means something; what waits on a closed door (the gods) last.
+  const CLASSES = ['Magic level', 'Magic legality', 'What magic can make up for', 'Cultural tradition', 'Gods', 'A god’s rank'];
   const rowsUnder = (h) => [...h.parentElement.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
   const names = (h) => rowsUnder(h).map((li) => li.querySelector('.cx-name').textContent);
 
@@ -553,38 +557,45 @@ describe('the Magic and Religion section on the Institutions page\'s pattern', (
     expect(heads.map((h) => h.textContent)).toEqual(CLASSES);
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
     const by = (word) => heads.find((h) => h.textContent === word);
-    const [faith, magic, cultures] = [by('Deity axes'), by('Magic'), by('Cultures')];
+    const [faith, magic, cultures] = [by('Gods'), by('What magic can make up for'), by('Cultural tradition')];
     expect([faith.id, magic.id, cultures.id]).toEqual(['faith', 'magic', 'cultures']);
-    heads.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
-    expect(names(faith)).toEqual(CD.faith.axes.map((a) => `${a.label}${a.derived ? ' (derived)' : ''}`));
+    expect(rowsUnder(magic)).toHaveLength(0);
+    heads.forEach((h, i) => {
+      const count = ix.querySelectorAll('.cx-ix')[i].querySelector('.cx-count');
+      if (h === magic) expect(count, h.textContent).toBeNull();
+      else expect(count.textContent, h.textContent).toBe(String(rowsUnder(h).length));
+    });
+    expect(names(faith)).toEqual(CD.faith.axes.map((a) => a.label));
     expect(rowsUnder(faith).map((li) => [...li.querySelectorAll('.cx-body p')].map((p) => p.textContent))).toEqual(CD.faith.axes.map((a) => a.lines));
     const faithPs = [...faith.parentElement.querySelectorAll(':scope > p')];
+    expect(faithPs).toHaveLength(1);
     expect(faithPs[0].textContent.startsWith(CD.faith.authorship), 'the authorship line').toBe(true);
-    expect(faithPs[1].textContent).toBe(CD.faith.temperNote);
     ['pantheon-rank', 'magic-level', 'magic-legality'].forEach((id) => {
       const h = by(L(id).concept);
       expect(h.parentElement.querySelector('p').textContent, id).toBe(L(id).blurb);
       expect(rowsUnder(h).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]), id)
         .toEqual(L(id).levels.map((v) => [v.name, v.reading]));
     });
-    expect(names(magic)).toEqual(CARDS);
-    expect(rowsUnder(magic).find((li) => li.querySelector('.cx-name').textContent === 'Magic & Faith Unified').querySelector('.cx-body').textContent).toBe('Magic 70+ and Religion 65+ produces Mage Theocracy. Arcane clergy governs.');
+    expect(magic.parentElement.querySelector('p').textContent).toBe('Where a settlement runs short of food, timber or medicine, magic can supply part of it: druids the most, then temples, then mages. Under a siege a teleportation circle still brings food in, and an airship half as much.');
     expect(cultures.parentElement.querySelector('p').textContent).toBe(CD.cultures.note);
-    expect(names(cultures)).toEqual(['Mixed', ...orderByName(CD.cultures.values.map((v) => v.label).filter((w) => w !== 'Mixed'), (w) => w)]);
+    expect(names(cultures)).toEqual([...orderByName(CD.cultures.values.map((v) => v.label).filter((w) => w !== 'Mixed'), (w) => w), 'Mixed']);
     expect(ownInlineBreaches(root)).toEqual([]);
   });
 
   it('under a search, shows exactly the rows the page showed before its rebuild, its counts equal to its rows', () => {
     const LEVEL = ['None', 'Low', 'Medium', 'High'];
     const LEGAL = ['Forbidden', 'Restricted', 'Regulated', 'Tolerated', 'Celebrated'];
+    // RE-AIMED (rows 1358 to 1365): every value of the same query, against the words the page prints now.
+    const ALL = [...LEVEL, ...LEGAL];
+    const RANKS = ['Cult', 'Minor', 'Major'];
     const before = {
-      magic: ['Arcane-Criminal Ecosystem', 'Magic & Faith Unified', 'Magic as Economic Buffer', 'Magic Suppression', 'Forbidden', 'Restricted', 'Regulated', 'Tolerated', 'Celebrated', 'None', 'Low', 'Medium', 'High', 'Cult', 'Minor', 'Major'],
-      faith: ['Magic & Faith Unified'],
-      law: ['Forbidden', 'Restricted', 'Regulated', 'Tolerated', 'Celebrated', 'Law'],
-      religion: ['Magic & Faith Unified', 'Magic Suppression', 'Religion & Governance'],
-      black: ['Arcane-Criminal Ecosystem'],
-      latin: ['Latin'],
-      the: ['Magic & Faith Unified', 'Magic as Economic Buffer', 'Religion & Governance', 'Forbidden', 'Restricted', 'Regulated', 'Tolerated', 'Celebrated', 'None', 'Low', 'Medium', 'High', 'Law', 'Temperament (derived)', 'Cult', 'Minor', 'Major'],
+      magic: [...ALL, ...RANKS],
+      faith: [],
+      law: [...ALL, 'Law', 'Temperament', ...RANKS],
+      religion: RANKS,
+      black: [],
+      latin: ['Latin-inspired'],
+      the: [...ALL, 'Law', ...RANKS],
     };
     const c = page();
     const field = c.querySelector('input.cx-search');
@@ -595,7 +606,8 @@ describe('the Magic and Religion section on the Institutions page\'s pattern', (
       expect(rows.map((li) => li.querySelector('.cx-name').textContent), q).toEqual(want);
       for (const a of root.querySelector('nav.sg-index').querySelectorAll('a')) {
         const h = root.querySelector(`h2[id="${a.getAttribute('href').slice(1)}"]`);
-        expect(a.parentElement.querySelector('.cx-count').textContent, `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
+        const count = a.parentElement.querySelector('.cx-count'); // the part of one paragraph carries none
+        if (count) expect(count.textContent, `${q}: ${a.textContent}`).toBe(String(rowsUnder(h).length));
       }
     }
   });
@@ -740,7 +752,7 @@ describe('the Neighbours section on the Institutions page\'s pattern', () => {
   const page = () => render(<CompendiumPanel standalone routeSection="neighbours" />).container;
   const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
   const REL = orderByName(CD.relationships.entries, (r) => r.label); // LISTS 119
-  const CROSS = ['Bidirectional Cascade', 'Cross-Settlement Conflicts', 'Delink Cleanup', 'NPC Contacts']; // LISTS 120
+  const CROSS = ['Conflicts', 'Contacts', 'Ending a link', 'Renaming']; // LISTS 120, the names of row 1374
   const pairs = (sec) => [...sec.querySelectorAll(':scope > ul.cx-roll > li[data-filter-entry]')].filter(shownEl)
     .map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]);
 
@@ -753,21 +765,23 @@ describe('the Neighbours section on the Institutions page\'s pattern', () => {
     expect(secs[0].id).toBe('neighbours');
     expect(root.querySelectorAll('[id="neighbours"]')).toHaveLength(1);
     // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
-    expect(secs[0].querySelector(':scope > p').textContent).toBe("Before a settlement is forged, each neighbour's relationship shapes its economy, the weight of its powers, and which institutions it is likely to hold.");
+    expect(secs[0].querySelector(':scope > p').textContent).toBe('How two settlements of one campaign can stand to each other, and what passes between them.');
+    expect(secs[0].querySelectorAll(':scope > p [data-under-development-mark]')).toHaveLength(1); // row 1371
     expect(pairs(secs[0])).toEqual(REL.map((r) => [r.label, r.effect]));
     expect([...root.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Between linked settlements']);
     expect(secs[1].querySelector(':scope > h2').textContent).toBe('Between linked settlements');
     expect(pairs(secs[1]).map(([n]) => n)).toEqual(CROSS);
-    expect(pairs(secs[1]).find(([n]) => n === 'Delink Cleanup')[1]).toBe('Removing a link removes all cross-settlement contacts and conflicts from both settlements.');
+    expect(pairs(secs[1]).find(([n]) => n === 'Ending a link')[1]).toBe('Its contacts and conflicts leave both settlements.');
     expect(ownInlineBreaches(root)).toEqual([]);
   });
 
   it('under a search, shows exactly the rows the page showed before its rebuild, open', () => {
+    // RE-AIMED (rows 1370 to 1374): every value of the same query, against the words the page prints now.
     const before = {
-      trade: ['Client', 'Trade Partner'], military: ['Allied', 'Cold War', 'Hostile'], npc: ['Bidirectional Cascade', 'NPC Contacts'],
-      conflict: ['Cold War', 'Hostile', 'Cross-Settlement Conflicts', 'Delink Cleanup'],
-      both: ['Allied', 'Cold War', 'Delink Cleanup', 'NPC Contacts'], the: ['Client', 'Neutral', 'Patron', 'Rival', 'Trade Partner', 'Cross-Settlement Conflicts'], // STRICT E 2: the two lines it rewrote now hold "the" (old: the first four)
-      settlement: ['Neutral', 'Patron', 'Cross-Settlement Conflicts', 'Delink Cleanup', 'NPC Contacts'], // STRICT E 2: Neutral's rewritten line holds "settlement" 'war ': [], cold: ['Cold War'],
+      trade: ['Allied', 'Hostile', 'Trade partner'], military: [], npc: [],
+      conflict: ['Conflicts', 'Ending a link'], both: ['Ending a link'],
+      the: ['Allied', 'Cold war', 'Criminal network', 'Hostile', 'Neutral', 'Patron', 'Rival', 'Trade partner', 'Conflicts', 'Contacts', 'Renaming'],
+      settlement: ['Client', 'Contacts', 'Ending a link', 'Renaming'], 'war ': [], cold: ['Cold war'],
     };
     const c = page();
     const field = c.querySelector('input.cx-search');
@@ -963,9 +977,11 @@ describe('the A to Z section on the Institutions page\'s pattern', () => {
 
   it('under a search, keeps or hides each letter whole, as the page did before its rebuild', () => {
     // LISTS 126: a name's leading "The" is not counted, so the entries under T that begin with it stand under their own letters: 24, 42, 6 and 109 became:
-    const before = { war: 26, trade: 36, // trade 41 to 42: part 8 row 199's label moves from P to S, beside "Set trade-good choices"
+    // RE-AIMED (rows 1319 to 1375, the second pass): war 26 to 44, trade 36 to 37, fire 7 as it was, the 117 to 109;
+    // the entries' own words moved (rows 1319 to 1345 rename the systems, 1358 takes four entries out, 1372 adds two ties).
+    const before = { war: 44, trade: 37, // trade 41 to 42: part 8 row 199's label moves from P to S, beside "Set trade-good choices"
       // STRICT E 2, signed: war 23 to 24, op-setbookmarksside under C beside "Cold War"
-      fire: 7, village: 1, the: 117, zzz: 0 }; // the: 110 to 111, the same entry ("Choose the side ..."); 111 to 109, part 8 row 199: P (Plague of Beasts, Patron) holds no "the" once "Persist ..." leaves it and hides whole (-3), S gains "Save an edit ..." (+1)
+      fire: 7, village: 2, the: 109, zzz: 0 }; // the: 110 to 111, the same entry ("Choose the side ..."); 111 to 109, part 8 row 199: P (Plague of Beasts, Patron) holds no "the" once "Persist ..." leaves it and hides whole (-3), S gains "Save an edit ..." (+1)
     const c = page();
     const field = c.querySelector('input.cx-search');
     for (const [q, n] of Object.entries(before)) {
