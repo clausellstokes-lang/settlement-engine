@@ -553,7 +553,7 @@ describe('the guards', () => {
       'src/domain/people/allegiance.js': ['return { power: a.power, rank: null, share: a.share, hidden: true };'],
       'src/domain/display/unseenCaptureIds.js': ['return { ...value, powerStructure: { ...ps, factions: ps.factions.map((f) => (marks(f) ? { ...f, hidden: true, ...(carry.length ? { formerNames: carry } : {}) } : f)) } };'],
       'src/components/editKit/editKitState.js': [': [...rest, { address, hidden: true }];'],
-      'src/components/townPages/TownPowersPage.jsx': ["const asCards = writingsOf(late).filter((w) => w.type === 'field' && w.hidden).map((w) => ({ address: `card:${w.kind}:${w.id}`, hidden: true }));"],
+      'src/components/townPages/carryHides.js': ["const asCards = writingsOf(late).filter((w) => w.type === 'field' && w.hidden).map((w) => ({ address: `card:${w.kind}:${w.id}`, hidden: true }));"],
     });
     const WRITE = /\bhidden\s*[:=]\s*(?:true|!0)\b/;
     const found = [];
