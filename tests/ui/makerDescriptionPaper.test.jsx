@@ -118,7 +118,7 @@ describe('UNIT D: the Description stands on the paper', () => {
     const field = await mountForm();
     const link = toolbarOf(field).querySelector('button[aria-label="Add link"]');
     await act(async () => { fireEvent.mouseDown(link); });
-    const url = screen.getByLabelText('Link URL');
+    const url = screen.getByLabelText('Link address');
     expect(url.classList.contains('ms-desc__url')).toBe(true);
     const sheet = readFileSync(join(process.cwd(), 'src/components/gallery/makerSharing.css'), 'utf8');
     expect((sheet.match(/\.ms-desc__url\s*\{([^}]*)\}/) || [])[1] || '').toMatch(/border:\s*0;[^}]*border-bottom:\s*1px solid var\(--oc-ink-hairline\)/);
@@ -197,7 +197,7 @@ describe('UNIT D: what it does is today\'s, against the old editor letter for le
         await act(async () => { fireEvent.click(p.press(name), { detail: 1 }); }); // a pointer's click, already acted on at its press
       }
       await act(async () => { fireEvent.mouseDown(p.press('Add link')); });
-      const url = screen.getByLabelText('Link URL');
+      const url = screen.getByLabelText('Link address');
       await act(async () => { fireEvent.change(url, { target: { value: ' https://example.test ' } }); });
       await act(async () => { fireEvent.keyDown(url, { key: 'Enter' }); });
       runs.push(exec.mock.calls.map((c) => [c[0], c[2]]));

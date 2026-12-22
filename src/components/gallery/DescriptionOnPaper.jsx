@@ -138,7 +138,7 @@ export default function DescriptionOnPaper({ value = '', onChange, maxLength = 4
         <span className="ms-desc__link">
           <input className="ms-desc__url" value={linkUrl} onChange={(e) => setLinkUrl(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); applyLink(); } if (e.key === 'Escape') setLinkOpen(false); }}
-            placeholder="https://…" aria-label="Link URL"
+            placeholder="https://…" aria-label="Link address"
             // eslint-disable-next-line jsx-a11y/no-autofocus -- the link field opens to be typed in, as today's editor's does
             autoFocus />
           <Button variant="ghost" aria-label="Apply link" title="Apply link" style={PLAIN}
@@ -156,7 +156,7 @@ export default function DescriptionOnPaper({ value = '', onChange, maxLength = 4
         onKeyUp={() => { saveSelection(); readPressed(); }} onMouseUp={() => { saveSelection(); readPressed(); }} onFocus={readPressed}
         onPaste={pasteWriting} onDrop={dropWriting} />
       <span className="ms-count" aria-live="polite">
-        {used >= maxLength && <>At the {maxLength.toLocaleString('en-US')}-character limit. Trimmed to fit. </>}
+        {used >= maxLength && <>The limit is {maxLength.toLocaleString('en-US')} characters. Anything past it is cut. </>}
         {used.toLocaleString('en-US')} / {maxLength.toLocaleString('en-US')}
       </span>
     </div>
