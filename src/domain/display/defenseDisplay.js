@@ -157,8 +157,8 @@ export function criminalOpNote(name) {
     return 'It rules the other criminals here, keeps chance crime away from those who pay it, and reaches deep into the life of the place.';
   if (n.includes('black market'))
     return 'It sells smuggled and stolen goods, and services that have no licence, and takes trade from the honest merchants.';
-  if (n.includes('smuggling'))
-    return 'It moves goods past customs and guild charters, with bribed officials, hidden landings and false papers.';
+  if (n.includes('smuggling')) // presumes no bribed official, by the ring notes' law below (W2-A-LEAVES-2): most towns with this house hold none
+    return 'It moves goods past customs and guild charters, with any official it can bribe, hidden landings and false papers.';
   if (n.includes('front business'))
     return 'Honest-looking houses that clean criminal money and hide what goes on behind them.';
   // BAR6-CRIME (LAW 5 widened, office): "the law", not "the watch": a gang house stands where no watch does
