@@ -108,7 +108,7 @@ RED ON THE BASE (6555226488, before any row)
   tests/lint/negativeAssertionAnchor (173, not moved here), tests/components/phoneChromeFloor.census (3),
   tests/components/launchLock.upsells (1), tests/components/gatheredAdjudication (1),
   tests/components/engineAbsentInstantWorld (1), tests/components/campaignFolderAdvanceInterval (1),
-  tests/build/vendorPdfLazy (above).
+  tests/build/vendorPdfLazy (above), tests/lint/presumedThings.walker (4, the same lines on the base).
 
 RE-AIMED (each in its row's commit, under the owner's signing of 19:28:49 UTC on 2026-12-20)
 - 1010 to 1012, 1044: feedbackWidget. 1014: checkoutNoticeInPlace, dossierNotSoldTwice, paidBuyerReturn, wordsBuildC.pins.
