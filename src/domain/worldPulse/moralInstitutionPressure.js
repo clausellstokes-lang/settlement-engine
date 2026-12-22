@@ -31,6 +31,8 @@ import { readinessOf } from './martialReadiness.js';
 import { normalizeSimulationRules } from './simulationRules.js';
 import { stablePart } from './stablePart.js';
 import { pickLine } from './proseSelection.js';
+import { withIndefinite } from '../nounNumber.js';
+import { institutionSentenceNoun } from '../display/institutionSentenceNoun.js';
 // W-C3 item 1: the MORAL FOUNDING catalog — the lifecycle-only benevolent/exploitative
 // institutions the founding lane can raise. A golden-inert worldPulse leaf generation
 // never imports (proven byte-identical by generatorGoldenMaster). Its `lean` is the
@@ -338,6 +340,7 @@ export function evaluateMoralInstitutionPressure(worldState, snapshot, context =
     if (best && cooled) {
       nextLastCandidateTick = tick;
       const instName = String(best.inst.name || best.key);
+      const instNoun = institutionSentenceNoun(instName);
       // The abolition's LEADER: the local seat if present, else the strongest reaching
       // (prescribing) foreign patron. Names the receipt without assuming a local patron.
       let prescriber = patron || null;
@@ -366,18 +369,15 @@ export function evaluateMoralInstitutionPressure(worldState, snapshot, context =
         // de-hedger carried no rule for "may disband" or "may abolish", so an APPLIED abolition
         // printed the proposal's "may" until this twin existed.
         headline: best.martial
-          ? `${item.name || item.id} is disbanding its ${instName}`
-          : `${item.name || item.id} is abolishing its ${instName}`,
+          ? `${item.name || item.id} is disbanding its ${instNoun}`
+          : `${item.name || item.id} is abolishing its ${instNoun}`,
         appliedHeadline: best.martial
-          ? `${item.name || item.id} disbands its ${instName}`
-          : `${item.name || item.id} abolishes its ${instName}`,
+          ? `${item.name || item.id} disbands its ${instNoun}`
+          : `${item.name || item.id} abolishes its ${instNoun}`,
         summary: best.martial
-          ? `Long peace under ${patronName} is letting the ${instName} lapse.`
-          : pickLine(ABOLITION_SUMMARY, `${stablePart(cid)}:${best.key}`, { name: String(item.name || item.id), inst: instName, cause, faithful: prescriber && prescriber.name ? `${prescriber.name}'s faithful` : 'the faithful' }),
+          ? `Long peace under ${patronName} is letting the ${instNoun} lapse.`
+          : pickLine(ABOLITION_SUMMARY, `${stablePart(cid)}:${best.key}`, { name: String(item.name || item.id), inst: instNoun, cause, faithful: prescriber && prescriber.name ? `${prescriber.name}'s faithful` : 'the faithful' }),
         reasons: [
-          best.martial
-            ? `A demilitarizing town no longer sustains the ${instName}.`
-            : `${String((prescriber && prescriber.name) || 'A reaching faith')} leads the abolition: ${cause}.`,
           best.martial ? 'It has stood idle through seasons of peace.' : 'The faithful have spoken against it for seasons.',
         ],
         institutionPatch: {
@@ -427,11 +427,6 @@ function foundingCause(entry, patron) {
   // exploitative: the patron's cruelty/disorder makes room for it
   const disorderLed = entry.lean.disorder > 0 && (2 * chaos01(patron) - 1) > 0.2;
   return disorderLed ? 'the plane\'s cruelty and disorder make room for it' : 'the plane\'s cruelty makes room for it';
-}
-
-/** Indefinite article for a founded institution's lowercase name (receipt copy). */
-function articleFor(/** @type {string} */ name) {
-  return /^[aeiou]/i.test(String(name || '')) ? 'an' : 'a';
 }
 
 /**
@@ -529,8 +524,8 @@ export function evaluateMoralInstitutionFounding(worldState, snapshot, context =
         probability,
         applyMode: rules.majorChangesRequireProposal && severity >= 0.78 ? 'proposal' : 'auto',
         // ⛔ THE HERALD SPEAKS IN DEEDS (owner, 2026-10-02: "Updates like these need to reflect actions not to potential"): under way, then done.
-        headline: `${item.name || item.id} is raising ${articleFor(entry.name)} ${nameLower}`,
-        appliedHeadline: `${item.name || item.id} raises ${articleFor(entry.name)} ${nameLower}`,
+        headline: `${item.name || item.id} is raising ${withIndefinite(institutionSentenceNoun(entry.name))}`,
+        appliedHeadline: `${item.name || item.id} raises ${withIndefinite(institutionSentenceNoun(entry.name))}`,
         summary: `Under ${patronName}, ${nameLower} rises because ${cause}.`,
         reasons: [
           `${String(patron.name || 'The patron')} raises the ${nameLower}: ${cause}.`,

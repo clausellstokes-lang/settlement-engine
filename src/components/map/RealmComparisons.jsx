@@ -22,6 +22,7 @@
 import { useMemo } from 'react';
 
 import { TIER_ORDER, prosperityRank } from '../../data/constants.js';
+import { settlementSizeLabel } from '../../domain/display/humanizeEngineTokens.js';
 import { warExhaustionStandings } from '../../domain/display/warStatus.js';
 import { BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, GREEN, INK, MUTED, RED, SECOND, SP, sans } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -34,6 +35,9 @@ const WAR_SEGMENTS = Object.freeze([
   { clause: 'under siege', color: RED, word: 'under siege' },
 ]);
 const EXHAUSTION_BANDS = Object.freeze(['near peace', 'war-weary', 'exhausted']);
+
+/** A size's plural: thorpes, cities, metropolises. */
+const pluralOf = (size) => (size.endsWith('y') ? `${size.slice(0, -1)}ies` : size.endsWith('s') ? `${size}es` : `${size}s`);
 
 /** One horizontal stacked bar with its sentence. */
 function BarRow({ label, sentence, segments, total, testid }) {
@@ -114,9 +118,10 @@ export default function RealmComparisons({ rows = [], worldState = null, nameFor
           // DM-instrument numeric: the per-tier population total, only when the
           // deriver built population at all (a proven owner session).
           const pop = hasPopulation ? tierRows.reduce((sum, r) => sum + (r.population || 0), 0) : null;
-          const plural = tierRows.length === 1 ? tier : `${tier}s`;
+          const size = settlementSizeLabel(tier);
+          const plural = tierRows.length === 1 ? size.toLowerCase() : pluralOf(size.toLowerCase());
           const sentence = `${tierRows.length} ${plural}: ${parts.join(', ')}${pop != null ? ` · ${pop} folk` : ''}.`;
-          return <BarRow key={tier} testid="comparison-tier-row" label={tier} sentence={sentence} segments={segments} total={tierRows.length} />;
+          return <BarRow key={tier} testid="comparison-tier-row" label={size} sentence={sentence} segments={segments} total={tierRows.length} />;
         })}
       </Question>
 

@@ -138,6 +138,8 @@ describe('RelationshipChronicleSection — ⛔ the fail-closed secrets seam', ()
     expect(container.textContent).toContain('Something was wrecked in the dark');
     const lines = screen.getAllByTestId('relationship-chronicle-line');
     expect(lines).toHaveLength(3);
+    // Each line is read aloud in its own words: none carries a spoken name over them.
+    expect(lines.filter((el) => el.hasAttribute('aria-label'))).toEqual([]);
     expect(lines.filter((el) => el.dataset.disclosure === 'covert')).toHaveLength(1);
     expect(container.textContent).toMatch(/gold entries are quiet business/);
   });

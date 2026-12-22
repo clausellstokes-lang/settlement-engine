@@ -158,13 +158,13 @@ describe('the register doors are real Herald tabs', () => {
 describe('THE GAZETTEER — the living roster', () => {
   test('a young realm with no settlements reads as in-world prose, not a broken panel', () => {
     render(<HeraldGazetteer campaign={{ id: 'c0', settlementIds: [], worldState: {} }} saves={[]} />);
-    expect(screen.getByText(/Place one on the map and it enters the register/)).toBeTruthy();
+    expect(screen.getByText('No settlement belongs to this realm yet. Add one and it is listed here.')).toBeTruthy();
   });
 
   test('a living settlement reads as name, tier, and a sentence — no raw numbers', () => {
     render(<HeraldGazetteer campaign={CAMPAIGN} saves={SAVES} />);
     expect(screen.getByRole('button', { name: 'Go to Ashford' })).toBeTruthy();
-    expect(screen.getByText('town')).toBeTruthy();
+    expect(screen.getByText('Town')).toBeTruthy();
     expect(screen.getByText('A prosperous town, at peace.')).toBeTruthy();
     // LEGIBILITY: the population that produced the tier word never reaches the page.
     const body = screen.getByTestId('herald-gazetteer').textContent;
@@ -186,7 +186,7 @@ describe('THE GAZETTEER — the living roster', () => {
 describe('RUINS & REMEMBRANCE — the graveyard', () => {
   test('a realm that has lost nothing says so in world words', () => {
     render(<HeraldRemembrance campaign={{ id: 'c0', settlementIds: ['ashford'], worldState: {} }} saves={[ASHFORD]} />);
-    expect(screen.getByText(/No ruins yet\. This realm is young/)).toBeTruthy();
+    expect(screen.getByText('No ruins yet. Every settlement of this realm still stands.')).toBeTruthy();
   });
 
   test('an engine remnant carries its grade, its chronicle epitaph, and when it fell', () => {
@@ -238,13 +238,13 @@ describe('RUINS & REMEMBRANCE — the graveyard', () => {
 
   test('the DM threat read is likewise never built for an unproven session', () => {
     render(<HeraldGazetteer campaign={CAMPAIGN} saves={SAVES} />);
-    expect(screen.getByText('Plagued')).toBeTruthy(); // owner session: built
+    expect(screen.getByText('Embattled')).toBeTruthy(); // owner session: built
     cleanup();
     storeState.auth = null;
     render(<HeraldGazetteer campaign={CAMPAIGN} saves={SAVES} />);
     const body = screen.getByTestId('herald-gazetteer').textContent;
     // anchored: the row itself is asserted present on the line below.
-    expect(body).not.toMatch(/Plagued/);
+    expect(body).not.toMatch(/Embattled/);
     expect(body).toContain('A prosperous town, at peace.');
   });
 });
@@ -372,6 +372,20 @@ describe('DESK-1 — register⇄table toggle over the ONE deriver', () => {
     expect(screen.getAllByTestId('gazetteer-table-row')[0].textContent).toContain('Ashford'); // town < city
     fireEvent.click(screen.getByRole('button', { name: 'Sort by Tier' }));
     expect(screen.getAllByTestId('gazetteer-table-row')[0].textContent).toContain('Elmwood');
+  });
+
+  test('the table prints each word with its capital, and the threat by its own word', () => {
+    render(<HeraldGazetteer campaign={TABLE_CAMPAIGN} saves={TABLE_SAVES} />);
+    fireEvent.click(screen.getByTestId('gazetteer-view-table'));
+    const cells = [...screen.getAllByTestId('gazetteer-table-row')[0].querySelectorAll('td')].map((td) => td.textContent);
+    expect(cells).toEqual(['Ashford', 'Town', 'Prosperous', 'At peace', 'Embattled', '1200']);
+  });
+
+  test('the smallest size reads "Thorpe" in the list and "thorpe" in its sentence', () => {
+    const small = { id: 'nook', name: 'Nook', settlement: { id: 'nook', name: 'Nook', tier: 'thorp', population: 40, economicState: { prosperity: 'Moderate' }, config: {} } };
+    render(<HeraldGazetteer campaign={{ id: 'c-small', settlementIds: ['nook'], worldState: {} }} saves={[small]} />);
+    expect(screen.getByText('Thorpe')).toBeTruthy();
+    expect(screen.getByText('A moderate thorpe, at peace.')).toBeTruthy();
   });
 
   test('an unproven session gets the banded table alone — no threat, no population, no numeric anywhere', () => {

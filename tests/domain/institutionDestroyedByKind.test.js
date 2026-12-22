@@ -170,7 +170,7 @@ function terminalTwo(sustainer) {
     reforms: out.reforms.length,
     recordKept: Boolean(out.causeLifecycleByCid?.a?.[key]),
     headline: out.events[0]?.headline ?? null,
-    reason: out.events[0]?.reasons?.[0] ?? null,
+    summary: out.events[0]?.summary ?? null,
   };
 }
 
@@ -186,7 +186,7 @@ describe('EM-B1i — institutionDestroyed reads the fate KIND, not the key', () 
     expect(row('closure', control), 'a destroyed paymaster stopped severing: the cure went too far').toBe('closure severed=true reforms=1 kept=false');
     // The DM-visible receipt the packet exists to stop telling about a STANDING institution.
     expect(control.headline).toBe('cap is cut loose');
-    expect(control.reason).toBe('Sustaining institution "Smuggling ring" destroyed; the compromise resolved (no live patron remained).');
+    expect(control.summary).toBe('Smuggling ring is destroyed, and with it the arrangement that held cap. The compromise dies with its paymaster.');
     // ⛔ NEGATIVE CONTROL: no fate and no non-standing status never severs in either direction,
     // so the driver cannot pass the three arms below by simply never severing anything.
     expect(row('bare', terminalTwo({ ...RING })), 'a STANDING paymaster severed, so this driver cannot measure the cure').toBe('bare severed=false reforms=0 kept=true');

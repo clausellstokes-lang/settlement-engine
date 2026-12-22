@@ -262,7 +262,6 @@ function calamityWhereBeat(sub, stamps, sid, town, tick, now) {
   return spatialBeat(sid, 'calamity_where', {
     headline: `The calamity fell hardest on ${town}'s ${worstCat} quarter`,
     summary: `The disaster did not fall evenly on ${town}: the ${worstCat} quarter bore the worst of the toll, the harm running along the crowded, timber-close lots${sparedClause}.`,
-    reason: 'The spatial substrate distributed the calamity toll by district adjacency and flammability. WHERE the harm fell, never HOW MUCH (the totals are unchanged); the disaster kind is never asserted (bucket-neutral).',
     tag: 'calamity_where',
   }, tick, now);
 }
@@ -304,7 +303,6 @@ function covertDiffusionBeat(sub, sid, town, tick, now) {
   return spatialBeat(sid, 'covert_diffusion', {
     headline: `The exposed corruption in ${town} runs through the ${rootCat} quarter`,
     summary: `The rot laid bare in ${town} is no town-wide miasma: its roots run through the ${rootCat} quarter${creptClause}`,
-    reason: 'The spatial substrate diffused the exposed covert corruption along real district adjacency (leash-bounded) instead of a uniform town-wide spread: a WHERE swap; the settlement-level corruption magnitudes are unchanged.',
     tag: 'covert_diffusion',
   }, tick, now);
 }
@@ -313,7 +311,7 @@ function covertDiffusionBeat(sub, sid, town, tick, now) {
 /** A spatial-consequence chronicle beat — an AGGREGATE district-scale narration of a
  *  durable outcome (a calamity's reach, a corruption's roots), never a named soul's
  *  fate. @param {string} sid @param {string} slug
- *  @param {{ headline: string, summary: string, reason: string, tag: string }} d
+ *  @param {{ headline: string, summary: string, tag: string }} d
  *  @param {number} tick @param {string|null} now @returns {Record<string, unknown>} */
 function spatialBeat(sid, slug, d, tick, now) {
   return {
@@ -325,6 +323,6 @@ function spatialBeat(sid, slug, d, tick, now) {
     settlementIds: [sid], impactIds: [], channelIds: [],
     sourceEventId: `spatial_consequence.${sid}.${slug}.${tick}`,
     tags: ['world_pulse', 'spatial_consequence', d.tag],
-    reasons: [d.reason],
+    reasons: [],
   };
 }

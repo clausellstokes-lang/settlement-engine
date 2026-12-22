@@ -18,7 +18,7 @@
  */
 
 // The durable calendar (mirrors seasonForTick — pinned in the unit test).
-const WEEKS_PER_YEAR = 52;
+export const WEEKS_PER_YEAR = 52;
 const WEEKS_PER_SEASON = 13;
 const SEASONS = Object.freeze(['spring', 'summer', 'autumn', 'winter']);
 /** @type {Readonly<Record<string, string>>} */
@@ -140,6 +140,11 @@ export function settlementSizeLabel(value, fallback = '') {
   if (SETTLEMENT_SIZE_LABELS[key]) return SETTLEMENT_SIZE_LABELS[key];
   const words = humanizeToken(value);
   return words ? `${words.charAt(0).toUpperCase()}${words.slice(1)}` : fallback;
+}
+
+/** The size as a noun inside a sentence ("a thorpe"). @param {unknown} value @returns {string} */
+export function settlementSizeNoun(value) {
+  return settlementSizeLabel(value).toLowerCase();
 }
 
 /**

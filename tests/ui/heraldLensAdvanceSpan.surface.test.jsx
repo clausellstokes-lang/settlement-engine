@@ -7,7 +7,7 @@
  * The selector pins live in tests/components/heraldLensAdvanceSpan.test.js; this file drives
  * the same campaign through the real RealmInspector → HeraldBody → HeraldSection →
  * HeraldHeadline chain in jsdom, so what is counted is what a DM would see on the War door
- * (one `herald-headline` article per filed beat, and the door's "Since the last turning"
+ * (one `herald-headline` article per filed beat, and the door's "News"
  * heading count). Before FP-21 this door showed one beat, the month's final week.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -91,7 +91,7 @@ describe('FP-21 U1 — the War door under "This advance" shows the whole month',
     render(<RealmInspector {...baseProps} campaign={monthCampaign()} />);
     await waitFor(() => expect(screen.getAllByTestId('herald-headline').length).toBeGreaterThan(0));
     expect(shownWeeks()).toEqual([5, 6, 7, 8]);
-    const heading = screen.getByText('Since the last turning');
+    const heading = screen.getByText('News');
     expect(within(heading.parentElement).getByText('4')).toBeTruthy();
   });
 

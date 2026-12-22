@@ -551,8 +551,8 @@ export default function HeraldAdjudication({
       {paused && (
         <div data-testid="paused-verdict-surface" style={{ border: `1px solid ${GOLD}`, borderLeft: `3px solid ${GOLD}`, padding: 12, background: CARD_ALT, display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, lineHeight: 1.5 }}>
-            The advance paused for your word. {pendingMajors.length > 0
-              ? `${pendingMajors.length} major turn${pendingMajors.length === 1 ? '' : 's'} await your verdict. Keep each (it applies as recommended) or dismiss it, then resume the interval.`
+            The advance is paused for you. {pendingMajors.length > 0
+              ? `${pendingMajors.length} major change${pendingMajors.length === 1 ? ' waits' : 's wait'}. Refuse any you do not want, then resume. The rest happen as recommended.`
               : 'Resume or undo the advance to continue.'}
           </div>
           {pendingMajors.map((row) => {
@@ -577,8 +577,8 @@ export default function HeraldAdjudication({
                   affectedIds={collectSettlementIds(major)}
                   tone={dismissed ? 'normal' : 'major'}
                   actions={(
-                    <SmallButton tone={dismissed ? 'danger' : 'good'} onClick={() => toggleDismissMajor(id)} disabled={resumeBusy}>
-                      {dismissed ? <><XCircle size={13} /> Dismissed</> : <><CheckCircle2 size={13} /> Keep</>}
+                    <SmallButton tone={dismissed ? 'good' : 'danger'} onClick={() => toggleDismissMajor(id)} disabled={resumeBusy}>
+                      {dismissed ? <><CheckCircle2 size={13} /> Allow</> : <><XCircle size={13} /> Refuse</>}
                     </SmallButton>
                   )}
                 />

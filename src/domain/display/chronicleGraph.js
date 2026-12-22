@@ -30,6 +30,7 @@
  *   bounded threads + no-wizardNews structural source scan)
  */
 
+import { printedNotes } from './buildersNotes.js';
 import { PULSE_IMPACT_FALLBACK, PULSE_OUTCOME_FALLBACK } from './receiptClauseFloor.js';
 
 /**
@@ -307,7 +308,7 @@ export function nodesFromRecord(record) {
       // own words (lane HR).
       headline: o?.headline || PULSE_OUTCOME_FALLBACK,
       summary: o?.summary || '',
-      reasons: Array.isArray(o?.reasons) ? o.reasons : [],
+      reasons: printedNotes(o?.reasons),
       settlementIds: entityKeysOf(o),
       namedSettlementIds: settlementIdsOf(o),
       raw: o,

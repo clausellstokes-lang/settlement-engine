@@ -45,6 +45,7 @@
  */
 
 import { lifecycleStatusOf } from '../../domain/worldPulse/settlementLifecycleFirstClass.js';
+import { settlementSizeLabel } from '../../domain/display/humanizeEngineTokens.js';
 import { settlementWarStatus } from '../../domain/display/warStatus.js';
 import { popToTier, prosperityRank } from '../../data/constants.js';
 import { activeCrisisTypes, crisisKindOf } from '../../domain/facts/crisisKind.js';
@@ -144,7 +145,7 @@ function warClauseOf(warStatus, settlement) {
  * @returns {string}
  */
 function livingLine(settlement, warStatus) {
-  const tier = tierWordOf(settlement);
+  const tier = settlementSizeLabel(tierWordOf(settlement)).toLowerCase();
   const prosperity = prosperityWordOf(settlement);
   const subject = prosperity ? `${prosperity} ${tier}` : tier;
   // No two-label sentence on this row (COHERENCE-UPKEEP-6, the chair's ruling C on the third read).

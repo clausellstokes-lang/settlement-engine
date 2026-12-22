@@ -200,5 +200,6 @@ describe('AssignDeityFromMap — the second mount stays wired', () => {
     expect(screen.getByTestId('deity-assignment-upsell')).toBeTruthy();
     expect(screen.queryByTestId('patron-deity-select')).toBeNull();
     expect(container.textContent).not.toContain('Aurelion');
+    expect(container.textContent).not.toMatch(/War|Realm Orders/); // anchored: the live upsell was read above; this page speaks of faith alone
   });
 });

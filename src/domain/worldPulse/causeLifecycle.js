@@ -469,13 +469,11 @@ export function advanceCauseLifecycle({ snapshot, worldState, priorLedger, rng, 
             cid, conditionId, npcId: conditionId, name: npc?.name || conditionId, role, situation,
             causeClass: newCause, family: rec.family, stage: 're-adjudicated', priorCause: record.causeClass,
             originTick: rec.originTick, ageBand: ageBandForElapsed(tick - rec.originTick),
-            headline: `${npc?.name || 'A compromised official'} finds a new patron`,
+            headline: `${npc?.name || 'A compromised official'} finds a new reason to stay corrupt`,
             summary: localSustainerGone
-              ? `${localName || 'The syndicate'} is gone, but ${npc?.name || 'the official'} reaches for ${causeLabel(newCause)}. The arrangement re-forms around a live patron.`
-              : `The foreign patron is gone, but ${npc?.name || 'the official'} reaches for ${causeLabel(newCause)}. The arrangement re-forms around a live patron.`,
-            reasons: [localSustainerGone
-              ? `Sustaining institution "${localName}" destroyed; re-adjudicated to ${causeLabel(newCause)}.`
-              : `Foreign patron withdrawn or fallen; re-adjudicated to ${causeLabel(newCause)}.`],
+              ? `${localName || 'The syndicate'} is gone, but ${npc?.name || 'the official'} stays corrupt because of ${causeLabel(newCause)}.`
+              : `The foreign patron is gone, but ${npc?.name || 'the official'} stays corrupt because of ${causeLabel(newCause)}.`,
+            reasons: [],
           }));
         } else {
           // Resolve: the arrangement died with its paymaster.
@@ -488,9 +486,7 @@ export function advanceCauseLifecycle({ snapshot, worldState, priorLedger, rng, 
             summary: localSustainerGone
               ? `${localName || 'The syndicate'} is destroyed, and with it the arrangement that held ${npc?.name || 'the official'}. The compromise dies with its paymaster.`
               : `The foreign patron is gone, and with it the arrangement that held ${npc?.name || 'the official'}. The compromise dies with its paymaster.`,
-            reasons: [localSustainerGone
-              ? `Sustaining institution "${localName}" destroyed; the compromise resolved (no live patron remained).`
-              : `Foreign patron withdrawn or fallen; the compromise resolved (no live patron remained).`],
+            reasons: [],
           }));
           return;   // record dropped — bearer will read clean
         }
@@ -523,7 +519,7 @@ export function advanceCauseLifecycle({ snapshot, worldState, priorLedger, rng, 
               causeClass: newCause, family: rec.family, stage: 're-caused', priorCause: oldCause,
               originTick: rec.originTick, ageBand: band,
               headline: `${npc?.name || 'A compromised official'} finds a new reason to stay corrupt`,
-              summary: `${npc?.name || 'The official'} first turned corrupt because of ${causeLabel(oldCause)}; that has passed, and now it is ${causeLabel(newCause)} that keeps them at it.`,
+              summary: `${npc?.name || 'The official'} first turned corrupt because of ${causeLabel(oldCause)}; that has passed, and they stay corrupt because of ${causeLabel(newCause)}.`,
               reasons: [],
             }));
           } else if (path === 'reform') {

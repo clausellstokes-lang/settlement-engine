@@ -7,7 +7,6 @@ import { clamp01, relationshipKeyFromEdge, getRelationshipSettlements, relations
 import { stablePart, mean, candidateBase, labelProposal, internalDrift, pairStableId, hasRecentIncident, itemFor, settlementStrength, relationshipTypeBetween, patronageEligibility, relationshipThirdParties, activeRebellionAgainstVassal } from './relationshipRuleHelpers.js';
 import { deriveActiveCondition } from '../activeConditions.js';
 // CURE-P1 U4 (FPQ-30): the casus speaks a count in THE ONE SPELLING OF A SMALL COUNT.
-import { numberWord } from '../display/numberWords.js';
 
 // CADENCE DAMPING (E4-2a): per-arc cooldown for the overlord-weakness memory
 // beat. The streak it maintains is still measured every tick (it feeds
@@ -724,7 +723,8 @@ function vassalRules(ctx) {
           overlordWeaknessActive
             ? "The overlord's weak legitimacy, economy, military, or defenses are becoming a remembered vassalage risk."
             : "The overlord is recovering, so vassal independence pressure cools gradually.",
-          `${townName(ctx, vassalId)} has watched ${townName(ctx, overlordId)} look weak for ${numberWord(nextStreak)} season${nextStreak === 1 ? '' : 's'} now.`,
+          ...(overlordWeaknessActive && nextStreak > 1
+            ? [`${townName(ctx, vassalId)} has watched ${townName(ctx, overlordId)} look weak for some time.`] : []),
         ],
         relationshipPatch: {
           overlordWeaknessStreak: nextStreak,
@@ -806,7 +806,7 @@ function vassalRules(ctx) {
         // clause is suppressed at zero (the base printed *looked weak 0 turns running*); above zero
         // the count reads in words. The Herald files this first reason under its war desk's Casus.
         weaknessStreak > 0
-          ? `The pull toward independence is ${relationLevelWordFor(independencePressure)}, and the overlord has looked weak ${numberWord(weaknessStreak)} turn${weaknessStreak === 1 ? '' : 's'} running.`
+          ? `The pull toward independence is ${relationLevelWordFor(independencePressure)}, and ${townName(ctx, overlordId)} ${weaknessStreak === 1 ? 'has begun to look weak' : 'has looked weak for some time'}.`
           : `The pull toward independence is ${relationLevelWordFor(independencePressure)}.`,
         `${itemFor(ctx.snapshot, vassalId)?.name || 'The vassal'} pays tribute to ${townName(ctx, overlordId)}, and the anger over it is ${relationLevelWordFor(relState.resentment)}.`,
         `If ${itemFor(ctx.snapshot, vassalId)?.name || 'the vassal'} wins, it is free of ${townName(ctx, overlordId)}, but what the tribute years took from it stays taken.`,

@@ -604,14 +604,6 @@
     {
       "rule": "try-again-forms",
       "file": "src/copy/en.js",
-      "text": "The chronicler set down the pen before this entry was ready. Try once more.",
-      "count": 1,
-      "unit": "OUT",
-      "keeps": "out of the pass (START-STRICT-PASS A 2): errors.chronicleFail: a settlement’s page, the Realm or the map prints it"
-    },
-    {
-      "rule": "try-again-forms",
-      "file": "src/copy/en.js",
       "text": "No interview can be taken down right now. Try again in a little while.",
       "count": 1,
       "unit": "OUT",

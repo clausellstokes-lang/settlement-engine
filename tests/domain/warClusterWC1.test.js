@@ -263,7 +263,7 @@ describe('W-C1 item 1b — suing-for-peace rust', () => {
       const sue = sueCandidate(out);
       // TE-HERALD-1: the sentence now reads "A misread of ITS OWN war-bankruptcy" — the
       // possessive arrived when the perceived/true scalars left the prose.
-      if (sue && sue.reasons.some((r) => /misread of its own war-bankruptcy/i.test(r))) { sawMisread = true; break; }
+      if (sue && sue.reasons.some((r) => /made it misjudge what the war was costing/.test(r))) { sawMisread = true; break; }
     }
     expect(sawMisread).toBe(true);
   });

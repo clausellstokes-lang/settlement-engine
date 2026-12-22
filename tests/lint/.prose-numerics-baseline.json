@@ -193,49 +193,25 @@
   },
   {
     "path": "src/components/map/PantheonPanel.jsx",
-    "line": 190,
-    "category": "floatInterpolation",
-    "snippet": "{aStrength}"
-  },
-  {
-    "path": "src/components/map/PantheonPanel.jsx",
-    "line": 190,
-    "category": "percentToken",
-    "snippet": "{aStrength}"
-  },
-  {
-    "path": "src/components/map/PantheonPanel.jsx",
-    "line": 192,
-    "category": "floatInterpolation",
-    "snippet": "{bStrength}"
-  },
-  {
-    "path": "src/components/map/PantheonPanel.jsx",
-    "line": 192,
-    "category": "percentToken",
-    "snippet": "{bStrength}"
-  },
-  {
-    "path": "src/components/map/PantheonPanel.jsx",
-    "line": 235,
+    "line": 232,
     "category": "floatInterpolation",
     "snippet": "`Faith strength ${Math.round(strength * 100)} percent (${statusWord})`"
   },
   {
     "path": "src/components/map/PantheonPanel.jsx",
-    "line": 235,
+    "line": 232,
     "category": "percentToken",
     "snippet": "`Faith strength ${Math.round(strength * 100)} percent (${statusWord})`"
   },
   {
     "path": "src/components/map/PantheonPanel.jsx",
-    "line": 236,
+    "line": 233,
     "category": "floatInterpolation",
     "snippet": "`Base faith strength: ${Math.round(strength * 100)}%`"
   },
   {
     "path": "src/components/map/PantheonPanel.jsx",
-    "line": 236,
+    "line": 233,
     "category": "percentToken",
     "snippet": "`Base faith strength: ${Math.round(strength * 100)}%`"
   },
@@ -247,13 +223,13 @@
   },
   {
     "path": "src/components/map/TimelapsePanel.jsx",
-    "line": 161,
+    "line": 145,
     "category": "floatInterpolation",
     "snippet": "` (peak ${Math.round(drill.peakSeverity * 100) / 100})`"
   },
   {
     "path": "src/components/map/TimelapsePanel.jsx",
-    "line": 161,
+    "line": 145,
     "category": "floatInterpolation",
     "snippet": "{drill.peakSeverity > 0 ? ` (peak ${Math.round(drill.peakSeverity * 100) / 100})` : ''}"
   },

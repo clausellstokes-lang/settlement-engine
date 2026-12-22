@@ -626,12 +626,6 @@
     "root",
     "Heavily garrisoned; spartan",
     "d83f4516868c1a74"
-   ],
-   [
-    "house: hunter's lodge",
-    "family",
-    "Monster hunters' lodge",
-    "aeb3b505f247ef99"
    ]
   ],
   "src/components/home/LandingArtifacts.jsx": [
@@ -921,18 +915,6 @@
    ]
   ],
   "src/components/map/PerspectiveStandings.jsx": [
-   [
-    "war",
-    "root",
-    "A live siege from the war ledgers: a public fact of the realm.",
-    "e08a6c9de90a3d72"
-   ],
-   [
-    "war",
-    "root",
-    "March-mates in the same named war, read from the war edges.",
-    "575f1096a9068677"
-   ],
    [
     "siege",
     "word",
@@ -20993,18 +20975,6 @@
   ],
   "src/domain/events/realmManifest.js": [
    [
-    "market",
-    "root",
-    "The sovereignty market is not active in this campaign.",
-    "e9bf1245f06a8cd8"
-   ],
-   [
-    "market",
-    "root",
-    "The sovereignty market is not active in this campaign. It rides the envoy layer, the demographic layer, and its own rule",
-    "ee42e58e42964806"
-   ],
-   [
     "siege",
     "word",
     "The ally under siege",
@@ -22349,18 +22319,6 @@
     "root",
     "'s granaries stayed shut: the army at the front eats first.",
     "f6a7fe7360577932"
-   ],
-   [
-    "granary",
-    "root",
-    " kept the granaries shut. The reserve sits a razor above its own hunger line.",
-    "7986ad72d49b6d78"
-   ],
-   [
-    "granary",
-    "root",
-    "'s flank: the granary opened as defense spending",
-    "c86ec1cceb421fed"
    ],
    [
     "market",
@@ -24417,20 +24375,6 @@
     "87a0f634cb4a83bb"
    ]
   ],
-  "src/domain/worldPulse/realmVerbExecution.js": [
-   [
-    "war",
-    "root",
-    ") now stands on the ledger. The war layer weighs it as it weighs the world's own.",
-    "3f2d38c77228e415"
-   ],
-   [
-    "walls",
-    "root",
-    " fled; the walls of the severity band held.",
-    "bcbe7220c8659ad3"
-   ]
-  ],
   "src/domain/worldPulse/reinforcement.js": [
    [
     "siege",
@@ -24730,18 +24674,6 @@
    ]
   ],
   "src/domain/worldPulse/spatialConsequenceKernel.js": [
-   [
-    "quarters",
-    "word",
-    "The spatial substrate distributed the calamity toll by district adjacency and flammability. WHERE the harm fell, never H",
-    "b530a552613d4cc0"
-   ],
-   [
-    "quarters",
-    "word",
-    "The spatial substrate diffused the exposed covert corruption along real district adjacency (leash-bounded) instead of a ",
-    "d26400b9fd25f14a"
-   ],
    [
     "streets",
     "family",
@@ -25167,26 +25099,6 @@
     "aa203752a86b7837"
    ]
   ],
-  "src/domain/worldPulse/urbanFabricKernel.js": [
-   [
-    "quarters",
-    "word",
-    "A catastrophe reset the struck district stocks and stamped a rebirth marker. Buildings resist rapid change EXCEPT catast",
-    "59671c40f78e4f02"
-   ],
-   [
-    "quarters",
-    "word",
-    "The dominant district class changed hands. The old stock decays on the masonry clock while the new deposits; never a fli",
-    "c78f08ac2c0a30a8"
-   ],
-   [
-    "quarters",
-    "word",
-    "A district class crossed the prominence floor with no prior incumbent: the first fabric dominance.",
-    "847a2e41aa9cb052"
-   ]
-  ],
   "src/domain/worldPulse/warCoalitionNews.js": [
    [
     "occupation",
@@ -25375,12 +25287,6 @@
     "root",
     "'s granary feeds ",
     "24962adfd72f5a24"
-   ],
-   [
-    "war",
-    "root",
-    " men and grain from its vassals and allies for the war against ",
-    "4442ca6a7539dc77"
    ],
    [
     "garrison",
@@ -28927,11 +28833,6 @@
    "not-a-draw"
   ],
   [
-   "src/components/auth/SecurityQuestionsFields.jsx",
-   "SECURITY_QUESTIONS",
-   "not-a-draw"
-  ],
-  [
    "src/components/gallery/CurateMode.jsx",
    "card.eyes",
    "not-a-draw"
@@ -29375,11 +29276,6 @@
   [
    "src/pdf/sections/AIAppendix.jsx",
    "a.dmCompass.redFlags",
-   "not-a-draw"
-  ],
-  [
-   "src/pdf/sections/AIAppendix.jsx",
-   "a.frictionPoints",
    "not-a-draw"
   ],
   [

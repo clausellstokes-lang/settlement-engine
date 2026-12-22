@@ -106,7 +106,7 @@ export function WandererCard({ row, seesSecrets, campaignId, places }) {
         )}
         {row.restingId && (
           <span>
-            {row.heldAbroad ? 'Held abroad at ' : row.roaming ? 'Resting at ' : 'Held at '}
+            {row.heldAbroad ? 'Held abroad at ' : row.roaming ? 'Resting at ' : 'Now at '}
             <RealmEntityLink settlementSaveId={row.restingId} label={row.restingName || 'an unnamed place'} />
           </span>
         )}
@@ -174,7 +174,7 @@ export default function HeraldWanderers({ campaign, saves = [] }) {
         )}
       </Section>
       {rows.settled.length > 0 && (
-        <Section heading="Found a place again" count={rows.settled.length}>
+        <Section heading="No longer on the road" count={rows.settled.length}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {rows.settled.map(row => (
               <WandererCard key={row.key} row={row} seesSecrets={seesSecrets} campaignId={campaignId} places={places} />

@@ -97,13 +97,11 @@ export default function PantheonPanel({ campaign }) {
     return map;
   }, [deities]);
 
-  // deity id → tier, so the conversion-contest rows can read each contender's base
-  // faith strength (the engine's DEITY_RANK_STRENGTH by tier) without re-deriving it.
-  const tierById = useMemo(() => {
-    const map = new Map();
-    for (const d of deities) map.set(String(d.id), d.tier || 'cult');
-    return map;
-  }, [deities]);
+  // settlement id → name: a contested settlement is named as every other list names it.
+  const settlementNameById = useMemo(
+    () => new Map(settlementItems.map(s => [String(s.id), s.name])),
+    [settlementItems],
+  );
 
   const arcs = useMemo(() => realmArcLines({
     worldState: campaign?.worldState,
@@ -118,6 +116,9 @@ export default function PantheonPanel({ campaign }) {
     regionalGraph: campaign?.regionalGraph || campaign?.worldState?.regionalGraph,
     carrierDeity: carrierDeityMap(settlementItems),
   }), [campaign, settlementItems]);
+
+  // A contest over a settlement the campaign no longer holds has no name to print, so it has no line.
+  const contests = depth.contests.filter(c => settlementNameById.get(String(c.contestedId)));
 
   if (!campaign) return null;
 
@@ -177,23 +178,19 @@ export default function PantheonPanel({ campaign }) {
             ))}
 
             {/* UX Phase 5 — conversion-contest preview (who's contesting whom). */}
-            {depth.contests.length > 0 && (
+            {contests.length > 0 && (
               <div data-testid="contest-preview" style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 900 }}>
                   <Swords size={14} color={GOLD} /> Conversion Contests
                 </div>
-                {depth.contests.map(c => {
-                  const aStrength = Math.round(deityTierStrength(tierById.get(String(c.aId))) * 100);
-                  const bStrength = Math.round(deityTierStrength(tierById.get(String(c.bId))) * 100);
-                  return (
-                    <div key={`${c.contestedId}-${c.aId}-${c.bId}`} style={{ padding: '8px 10px', border: `1px solid ${BORDER2}`, borderLeft: `3px solid ${TIER_COLOR.minor}`, background: CARD, color: INK, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.4 }}>
-                      <strong>{deityName(settlementItems, c.aId)}</strong> ({c.aSeats} seat{c.aSeats === 1 ? '' : 's'}, {aStrength}% strength)
-                      {' vs '}
-                      <strong>{deityName(settlementItems, c.bId)}</strong> ({c.bSeats} seat{c.bSeats === 1 ? '' : 's'}, {bStrength}% strength)
-                      <span style={{ color: BODY }}>: contesting {deityName(settlementItems, c.contestedId)}</span>
-                    </div>
-                  );
-                })}
+                {contests.map(c => (
+                  <div key={`${c.contestedId}-${c.aId}-${c.bId}`} style={{ padding: '8px 10px', border: `1px solid ${BORDER2}`, borderLeft: `3px solid ${TIER_COLOR.minor}`, background: CARD, color: INK, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.4 }}>
+                    <strong>{deityName(settlementItems, c.aId)}</strong> ({c.aSeats} settlement{c.aSeats === 1 ? '' : 's'})
+                    {' and '}
+                    <strong>{deityName(settlementItems, c.bId)}</strong> ({c.bSeats} settlement{c.bSeats === 1 ? '' : 's'})
+                    {' both claim '}{settlementNameById.get(String(c.contestedId))}.
+                  </div>
+                ))}
               </div>
             )}
           </>

@@ -332,7 +332,7 @@ function phraseFor(key, after) {
   const phrase = CHANGE_PHRASES[key];
   if (phrase) return phrase(after[key]);
   if (typeof after[key] === 'boolean') {
-    return `${humanKey(key)} ${after[key] ? 'now runs on its own' : 'now holds still'}`;
+    return `${RULE_SWITCH_NAMES[key] || humanKey(key)} is now ${after[key] ? 'on' : 'off'}`;
   }
   return `${humanKey(key)} is now ${String(after[key]).replace(/_/g, ' ')}`;
 }
@@ -462,3 +462,29 @@ export function prepareRulesUpdate(worldState, patch, wizardNews, now) {
     }], { now }),
   };
 }
+
+/**
+ * The name the rules page gives each of its finer switches, by the rule's key. The page's own rows
+ * (SimulationRulesAxes, SimulationRulesDialog) and the news of a change both read it here, so the news
+ * says the word the reader pressed. At the end of the file, so no cited line moves.
+ * @type {Readonly<Record<string, string>>}
+ */
+export const RULE_SWITCH_NAMES = Object.freeze({
+  emergentEventsEnabled: 'Surprise events',
+  stressorsEnabled: 'Lasting troubles',
+  npcAgencyEnabled: 'NPC agency',
+  factionCompetitionEnabled: 'Powers',
+  populationDynamicsEnabled: 'Population',
+  resourceDriftEnabled: 'Resources',
+  tierDriftEnabled: 'Towns rise and fall in size',
+  institutionLifecycleEnabled: 'Institution lifecycle',
+  momentumEnabled: 'Momentum',
+  navalEnabled: 'Sea lanes',
+  interventionEnabled: 'Intervention',
+  settlementLifecycleEnabled: 'New & lost steadings',
+  peaceEngineEnabled: 'Causes of war and peace',
+  supplyWebWarfareEnabled: 'Supply-line war',
+  upswingArcsEnabled: 'Recovery and boom',
+  resourceDynamicsEnabled: 'Resource discovery',
+  constructiveFlowsEnabled: 'Aid and generosity',
+});

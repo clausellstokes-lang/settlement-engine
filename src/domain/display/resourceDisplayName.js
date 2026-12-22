@@ -133,4 +133,13 @@ export function resourceDisplayName(value) {
   return /** @type {string} */ (tokenCase(authored ?? value.trim()));
 }
 
+/**
+ * The same name as a noun inside a sentence ("its hunting grounds"): the first of a slashed pair,
+ * in small letters.
+ * @param {unknown} value @returns {string}
+ */
+export function resourceSentenceNoun(value) {
+  return resourceDisplayName(value).split('/')[0].trim().toLowerCase();
+}
+
 export default resourceDisplayName;

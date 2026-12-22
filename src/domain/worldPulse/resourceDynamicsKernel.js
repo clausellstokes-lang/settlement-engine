@@ -378,7 +378,6 @@ export function evaluateResourceDynamics(worldState, snapshot, pressureIdx, cont
         reasons: [
           'Season after season of prospecting had been building toward this: an arc, not a decree.',
           `${label} is terrain-legal here. The ground could always have held it.`,
-          `Resource class: ${taxonomy.kind}.`,
         ],
         resourceMembership: { saveId: item.id, resource, op: 'add' },
         metadata: { resource, op: 'add', resourceTaxonomy: taxonomy },
@@ -433,7 +432,6 @@ export function evaluateResourceDynamics(worldState, snapshot, pressureIdx, cont
         headline: pickLine(RESOURCE_NEWS.removal.headline, `${cid}:${resource}:${tick}:h`, { label, labelLower: label.toLowerCase(), name }),
         summary: pickLine(RESOURCE_NEWS.removal.summary, `${cid}:${resource}:${tick}:s`, { label, labelLower: label.toLowerCase(), name }),
         reasons: [
-          `${label} has dwelled depleted for ${dwell} ticks (≥ ${T.REMOVAL_DWELL}).`,
           `A nonrenewable resource (${taxonomy.kind}) does not recover once truly exhausted.`,
         ],
         resourceMembership: { saveId: item.id, resource, op: 'remove' },

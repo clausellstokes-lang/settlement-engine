@@ -1103,7 +1103,7 @@ export const en = Object.freeze({
     galleryView:       'The Gallery could not be shown.',
     // Fold seams (quintuple fold): literals migrated off components so the
     // error-copy ratchet (tests/lint/errorCopyBaseline.test.js) stays honest.
-    chronicleFail:      'The chronicler set down the pen before this entry was ready. Try once more.',
+    chronicleFail:      'The chronicle was not written. Try again.',
     corpusDeclined:     'The draft was declined.',
     corpusEmpty:        'The draft produced no usable prose to stage.',
     corpusUnavailable:  'The Corpus Factory draft is unavailable right now.',

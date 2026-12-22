@@ -47,18 +47,12 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 /** How many entries a relationship shows before the reader asks for the rest. */
 const LINES_SHOWN = 6;
 
-const TERM_HELP = Object.freeze({
-  public: 'A recorded fact of the realm: the kind of thing neighbours would know.',
-  covert: 'Quiet business: spies, sabotage, bought men. DM knowledge; a player-facing view does not receive it.',
-  unclassified: 'The record keeps this one, but nothing yet says who would know of it. Withheld from a player-facing view for that reason. DM knowledge.',
-});
-
 /** The date a line carries, in the reader's own calendar; honest when undated. */
 function whenLabel(tick) {
   return tick == null ? 'undated' : tickCalendarDetailLabel(tick);
 }
 
-/** One dated entry. The disclosure word rides an aria-label, never a bare badge. */
+/** One dated entry, read aloud in its own words; a secret one ends "DM only". */
 function ChronicleLine({ line }) {
   const mobile = useIsMobile();
   const covert = line.disclosure !== 'public';
@@ -66,7 +60,6 @@ function ChronicleLine({ line }) {
     <div
       data-testid="relationship-chronicle-line"
       data-disclosure={line.disclosure}
-      aria-label={TERM_HELP[line.disclosure] || TERM_HELP.unclassified}
       style={{ display: 'flex', gap: 6, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}
     >
       <span aria-hidden="true" style={{ color: covert ? GOLD : SECOND, fontWeight: 900, flexShrink: 0 }}>

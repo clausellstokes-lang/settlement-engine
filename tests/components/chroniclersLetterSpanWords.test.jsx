@@ -21,4 +21,15 @@ describe('ChroniclersLetterPanel — the span header in the reader\'s words', ()
     expect(screen.getByText('week 3 of spring, year 1 to week 7 of spring, year 1')).toBeTruthy();
     expect(screen.queryByText(/tick \d+ →/)).toBeNull();
   });
+
+  test('a new part of the simulation is named as the exported letter names it', () => {
+    const campaign = {
+      id: 'c1', lastReadTick: 2, flagsSeen: [],
+      wizardNews: { currentTick: 6, entries: [] },
+      worldState: { simulationRules: { supplyWebWarfareEnabled: true } },
+    };
+    render(<ChroniclersLetterPanel campaign={campaign} />);
+    expect([...screen.getByTestId('letter-deepened').querySelectorAll('li')].map((li) => li.textContent))
+      .toEqual(['the supply web warfare']);
+  });
 });

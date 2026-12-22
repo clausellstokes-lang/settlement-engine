@@ -193,7 +193,9 @@ describe('GR-5b — the renewal window: a treaty inside its window renews throug
     // 1c490fa6679d1af95b2166e1f6abebcd3d4e31c78d64ef2a4af006133b3bc14e and
     // 05dc2d499c9ea9f888a3221fb3da695882054343d001c3f35598315ba0934ba1; with the receipt's fallback set back to the
     // raw id the verb digest passes (executed), so its move is this cause's alone.
-    expect(verbDigest(), 'every clause the dial offered at the base, staged and approved').toBe('51a2a632d2e8766a454eb08a7f01ac90110fc9a47e0354fd03dd5f1406c485a2');
+    // Moved 2026-12-22 by NEW WORDS 22, row 1700: a decree's own three sentences are said in new words; with the old
+    // three put back it passes (executed), so nothing but the words moved.
+    expect(verbDigest(), 'every clause the dial offered at the base, staged and approved').toBe('f3b7963fd0e7f718b0a39a3abc1e05973350bde1e9071fd8caafb98dd006e803');
     // RE-RECORDED 2026-10-02 by cure lane PACT-REASK (FPQ-72, one cause), BOTH lines below: every world here
     // holds the clause its crossings draft, so the tick's crossings now pass the held occasion over
     // (`pact_not_asked`) instead of re-asking it. Were f5c54332723e617f3df1191857ebe197a588d63c7710edcfb33500bb815b352f

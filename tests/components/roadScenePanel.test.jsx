@@ -62,9 +62,8 @@ describe('RoadScenePanel — pick → compose → render (§14)', () => {
     STORE = buildStore({ authed: true, selectedSettlementId: 'a' }); // origin defaults to the map selection
     const { container, getByLabelText } = render(<RoadScenePanel campaign={campaign} />);
     expect(container.querySelector('[data-testid="road-scene-panel"]')).toBeTruthy();
-    // STYLE-2 SW-12 (ledger D·94): the panel's note names no "truth" and no "writes".
     expect(container.querySelector('[data-testid="road-scene-panel"]').textContent)
-      .toMatch(/The road\s+shows the world as it really is, and staging it changes nothing\./);
+      .toContain('Choose where the road begins and ends, and see what the party would meet on it today. Nothing in the realm changes.');
     // origin pre-filled from selectedSettlementId; pick a destination.
     fireEvent.change(getByLabelText('To'), { target: { value: 'b' } });
     // THE ROAD section renders with the leg heading.
@@ -89,6 +88,14 @@ describe('RoadScenePanel itemLine — graceful fallback, never raw JSON (finding
     const line = itemLine('gates', {});
     expect(line).not.toMatch(JSON_CHARS);
     expect(line.length).toBeGreaterThan(0);
+  });
+
+  test('the road and the army are said in words, with no bare number of the program', () => {
+    expect(itemLine('road', { leg: 'Ashford → Penshaw', hops: 2, danger: 0.35, tolls: 0.1 })).toBe('Ashford → Penshaw: 2 stages');
+    expect(itemLine('road', { leg: 'Ashford → Penshaw', hops: 1, danger: 0 })).toBe('Ashford → Penshaw: 1 stage');
+    expect(itemLine('road', { at: 'Ashford', condition: 'quiet', toll: 0.1 })).toBe('Ashford: quiet, a toll is taken');
+    expect(itemLine('onRoad', { kind: 'army', banner: 'Penshaw', at: 'Ashford', posture: 'siege', heading: 'Stonebridge' }))
+      .toBe('An army of Penshaw at Ashford, bound for Stonebridge');
   });
 
   test('recognized items still render their existing lines (no regression)', () => {

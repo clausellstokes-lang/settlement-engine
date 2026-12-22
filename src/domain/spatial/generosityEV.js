@@ -775,24 +775,24 @@ export function generosityReceipt({ verdict, giverId, receiverId, giverName, rec
       return `${gLead} held the grain back. The road to ${r} is cut, and seized bushels feed the enemy.`;
     }
     if (terms.dependency > 0.3) {
-      return `${gLead}'s patience thins: ${r} asks again, and a repeated dole is a governance problem, not a harvest one.`;
+      return `${gLead} is losing patience: ${r} has had help before, and asks again.`;
     }
-    return `${gLead} kept the granaries shut. The reserve sits a razor above its own hunger line.`;
+    return `${gLead} kept its granaries shut: its own people come first.`;
   }
   if (verdict === VERDICTS.GIVE_AS_CREDIT) {
-    return `${gLead} advanced grain to ${r}. As a loan, not a gift: the ledger of the debt begins.`;
+    return `${gLead} sent grain to ${r} as a loan, not a gift.`;
   }
   // A gift (full or partial).
   const reasons = [];
-  if (strategicOverride) reasons.push(`their ground shields ${g}'s flank: the granary opened as defense spending`);
-  if (terms.history > 0.35) reasons.push('the old debt from the flood-year');
+  if (strategicOverride) reasons.push(`their ground shields ${g}’s flank`);
+  if (terms.history > 0.35) reasons.push('an old kindness returned');
   if (terms.bond > 0.4) reasons.push('the bond between the two courts');
   if (terms.conscience > 0.3) reasons.push('plain mercy for the hungry');
   if (terms.faith > 0.3) reasons.push('a shared altar');
   if (leverageIntent > 0.3) reasons.push('and a favour owed is a favour banked');
   const tail = reasons.length ? `: ${reasons.slice(0, 3).join(', ')}` : '';
   const head = verdict === VERDICTS.GIVE_PARTIAL
-    ? `A tenth of what was asked went to ${r}, with apologies`
+    ? `Part of what was asked went to ${r}, with apologies`
     : `Grain went to ${r}`;
   return `${head}${tail}.`;
 }

@@ -597,6 +597,8 @@ function sharedEnemyAllianceCandidate(/** @type {any} */ ctx) {
   // index, so this is no longer an unconditional O(E) scan per edge.
   const enemyId = sharedHostileThird(ctx, settlements.from, settlements.to);
   if (!enemyId) return null;
+  // The names the snapshot holds, in the headline's own order; a place it cannot name takes the world's stand-in.
+  const nameOf = (/** @type {unknown} */ id) => itemFor(ctx.snapshot, id)?.name || 'a neighbouring town';
   const trustGate = ctx.relState.trust + ctx.relState.pactStrength * 0.4 - ctx.relState.resentment * 0.35;
   if (trustGate < 0.22) return null;
   return labelProposal(ctx, "allied", "shared_enemy_alliance", {
@@ -605,8 +607,7 @@ function sharedEnemyAllianceCandidate(/** @type {any} */ ctx) {
     severity: clamp01(0.42 + trustGate * 0.24 + Math.max(ctx.sourcePressure.conflict, ctx.targetPressure.conflict) * 0.22),
     probability: clamp01(0.08 + trustGate * 0.16 + Math.max(ctx.sourcePressure.conflict, ctx.targetPressure.conflict) * 0.14),
     reasons: [
-      "Both settlements are independently threatened by the same hostile power, making alliance plausible.",
-      `Common hostile settlement: ${enemyId}.`,
+      `${[settlements.from, settlements.to].map(String).sort().map(nameOf).join(" and ")} have the same enemy: ${nameOf(enemyId)}.`,
     ],
     relationshipPatch: {
       trust: clamp01(ctx.relState.trust + 0.07),

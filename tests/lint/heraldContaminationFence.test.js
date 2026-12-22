@@ -109,6 +109,8 @@ const REVIEWED_CLOSURE = Object.freeze([
   // fence to learn one fact).
   'src/domain/display/receiptClauseFloor.js',
   'src/domain/display/newsBody.js',
+  // The three notes the feed keeps for its own comparing and no page prints; zero imports.
+  'src/domain/display/buildersNotes.js',
   'src/domain/formatNumber.js',
   'src/domain/realm/heraldRouting.js',
   // THE CASCADE GOVERNOR (FP CW-1): heraldFeed's one guarded delegation reaches the braid leaf and

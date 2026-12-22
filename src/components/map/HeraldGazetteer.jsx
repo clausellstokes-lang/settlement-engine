@@ -29,6 +29,7 @@ import { useMemo, useState } from 'react';
 import { TIER_ORDER, prosperityRank } from '../../data/constants.js';
 import { useStore } from '../../store/index.js';
 import { viewerSeesDmSecrets } from '../../domain/display/viewerSecrets.js';
+import { settlementSizeLabel } from '../../domain/display/humanizeEngineTokens.js';
 import { gazetteerRows } from './heraldRegister.js';
 import { isCalmThreat, threatDisplay } from './settlementThreat.js';
 import { canShowOnMap, showSettlementOnMap } from './showOnMap.js';
@@ -44,7 +45,7 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 function EmptyRegister() {
   return (
     <div style={{ border: `1px dashed ${BORDER}`, padding: 14, color: BODY, fontFamily: sans, fontSize: FS.sm, background: CARD_ALT }}>
-      No settlement stands in this realm yet. Place one on the map and it enters the register.
+      No settlement belongs to this realm yet. Add one and it is listed here.
     </div>
   );
 }
@@ -79,7 +80,7 @@ function RegisterRow({ row, onHover, onLeave, showable }) {
           label={row.name}
           style={{ color: INK, fontWeight: 900, fontSize: FS.sm }}
         />
-        <Pill>{row.tier}</Pill>
+        <Pill>{settlementSizeLabel(row.tier)}</Pill>
         {threat && (
           <span style={{ color: threat.text, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
             {threat.label}
@@ -131,6 +132,9 @@ function codepointCompare(a, b) {
   return x < y ? -1 : x > y ? 1 : 0;
 }
 
+/** A register word as a table cell prints it: with its capital, or the mark for no value. */
+const cellWord = (word) => (word ? `${word.charAt(0).toUpperCase()}${word.slice(1)}` : EMPTY_VALUE);
+
 function GazetteerTable({ rows, seesSecrets }) {
   const mobile = useIsMobile();
   const [sortKey, setSortKey] = useState('name');
@@ -171,10 +175,10 @@ function GazetteerTable({ rows, seesSecrets }) {
               <td style={td}>
                 <RealmEntityLink settlementSaveId={row.id} label={row.name} style={{ color: INK, fontWeight: 800, fontSize: chromeFontSize(FS.xs, mobile) }} />
               </td>
-              <td style={td}>{row.tier}</td>
-              <td style={td}>{row.prosperity || EMPTY_VALUE}</td>
-              <td style={td}>{row.war || EMPTY_VALUE}</td>
-              {seesSecrets && <td style={td}>{row.threat || EMPTY_VALUE}</td>}
+              <td style={td}>{settlementSizeLabel(row.tier)}</td>
+              <td style={td}>{cellWord(row.prosperity)}</td>
+              <td style={td}>{cellWord(row.war)}</td>
+              {seesSecrets && <td style={td}>{threatDisplay(row.threat)?.label || EMPTY_VALUE}</td>}
               {seesSecrets && <td style={{ ...td, textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{row.population ?? EMPTY_VALUE}</td>}
             </tr>
           ))}

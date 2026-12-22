@@ -630,6 +630,10 @@ const BASELINE_PATH = join(ROOT, 'tests/lint/.prose-numerics-baseline.json');
 // and snippet. The ceilings stood above the census (181 against 166) since the strict pass's cures; they come down to
 // the exact live census, 165 (floatInterpolation 113, percentToken 36, multiplier 7, twoDecimalScore 9,
 // pushIndirection 0), so the +1 arm below is red on arrival again. Never up.
+// The Herald's words (2026-12-22, rows 1726, 1736): the conversion contest prints no faith strength any more
+// (PantheonPanel.jsx 190 and 192, `{aStrength}` and `{bStrength}`, four rows; floatInterpolation 113 -> 111,
+// percentToken 36 -> 34): 165 -> 161; four PantheonPanel rows and two TimelapsePanel rows re-addressed (same path,
+// category and snippet), none added.
 const WORDS_READ_AS_NUMBERS = Object.freeze([
   Object.freeze({
     path: 'src/components/organic/Devices.jsx',
@@ -650,10 +654,10 @@ function isWordReadAsNumber(hit) {
     && row.category === hit.category && row.snippet === hit.snippet);
 }
 
-const REVIEWED_TOTAL_CEILING = 165;
+const REVIEWED_TOTAL_CEILING = 161;
 const REVIEWED_CATEGORY_CEILINGS = Object.freeze({
-  floatInterpolation: 113,
-  percentToken: 36,
+  floatInterpolation: 111,
+  percentToken: 34,
   multiplier: 7,
   twoDecimalScore: 9,
   pushIndirection: 0,
@@ -1005,8 +1009,8 @@ describe('prose numerics live-tree ratchet (exact legacy identity, shrink-only)'
     const temporaryRegeneratedBaseline = JSON.parse(JSON.stringify(mutatedLive));
     expect(mutatedLive).toEqual(temporaryRegeneratedBaseline);
     expect(ceilingViolations(temporaryRegeneratedBaseline)).toEqual([
-      'total 166 exceeds reviewed ceiling 165',
-      'floatInterpolation 114 exceeds reviewed ceiling 113',
+      'total 162 exceeds reviewed ceiling 161',
+      'floatInterpolation 112 exceeds reviewed ceiling 111',
     ]);
   });
 

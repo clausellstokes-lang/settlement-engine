@@ -63,23 +63,28 @@ describe('WhileYouWereAway digest banner', () => {
     expect(el.textContent).toMatch(/advanced quietly/i);
   });
 
-  test('surfaces a failure — never swallows it', () => {
-    setStore({ livingCatchUp: { campaignId: 'camp-1', weeksCaughtUp: 2, capped: false, majors: [], error: 'kernel exploded' } });
+  test('a failure says that no time has passed, with no count of weeks and no program message', () => {
+    setStore({ livingCatchUp: { campaignId: 'camp-1', weeksCaughtUp: 0, capped: false, majors: [], error: 'kernel exploded' } });
     const { getByTestId } = render(<WhileYouWereAway campaignId="camp-1" />);
-    const text = getByTestId('while-you-were-away').textContent;
-    // C2 (misc): the register sentence and the raw diagnostic are now SEPARATE —
-    // the sentence stays in the world's voice, the detail is still never swallowed.
-    expect(text).toMatch(/stopped early/i);
-    // STYLE-2 SW-12 (ledger D·100): no "the record" in the stop sentence.
-    expect(text).toMatch(/before it had covered all the time that passed\. Advance the realm to resume\./);
-    expect(text).toMatch(/kernel exploded/);
-    expect(text).not.toMatch(/stopped early[^.]*kernel exploded/i); // never spliced mid-sentence
+    // The whole box: its heading and the one line, nothing before or after.
+    expect(getByTestId('while-you-were-away').textContent)
+      .toBe('While you were awayThe realm could not catch up, so no time has passed. Reload to try again.');
+  });
+
+  test('a paused realm sends the reader to the Herald\'s Decisions', () => {
+    setStore({
+      livingCatchUp: { campaignId: 'camp-1', weeksCaughtUp: 2, capped: false, majors: [], error: null },
+      campaigns: [{ id: 'camp-1', worldState: { pausedAdvance: { ticksDone: 2 } } }],
+    });
+    const { getByTestId } = render(<WhileYouWereAway campaignId="camp-1" />);
+    expect(getByTestId('catchup-paused-note').textContent)
+      .toBe('A major change needs your decision. Open Decisions in the Herald, then resume the advance.');
   });
 
   test('notes when the catch-up was capped — and tells the TRUTH about the cap', () => {
     setStore({ livingCatchUp: { campaignId: 'camp-1', weeksCaughtUp: 26, capped: true, majors: [], error: null } });
     const text = render(<WhileYouWereAway campaignId="camp-1" />).getByTestId('while-you-were-away').textContent;
-    expect(text).toMatch(/more time had passed/i);
+    expect(text).toContain('You were away longer than a catch-up covers. The realm lived the first 26 weeks, and the rest was skipped.');
     // C3 finding 11: past the cap the realm lives the FIRST capped weeks and the
     // remainder is skipped for good (owner ruling: calendar-advances-past-cap).
     expect(text).toMatch(/lived the first 26 weeks/i);
