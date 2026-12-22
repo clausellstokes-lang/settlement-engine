@@ -517,6 +517,7 @@ export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
   const face = faceOf(record);
   if (face) [chronicle, rawEntries, record] = [facedBeside(chronicle, face), facedBeside(rawEntries, face), face.record]; // ONE 4: the log wears the record's face
   if (!isPlainRow(record) || !Array.isArray(chronicle)) return chronicle;
+  if (face?.holder.crime && face.holder.row.hidden === true) { const left = maskForms(face.holder.own); chronicle = chronicle.map((e) => maskHiddenNames(e, left)); } // what is left of the name of a crime kept back by hand
   const hidden = hiddenPowerNamesOf(record);
   const ps = record.powerStructure;
   // SERVER-VEIL 2 (unit 4): a row's name by the estate's one reader (217 :: _gallery_power_name); a row with no name is no public power

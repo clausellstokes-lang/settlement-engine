@@ -105,7 +105,10 @@ describe('254: a hidden power\'s name that is an ordinary word', () => {
     const crime = place("Thieves' Guild", 'criminal', 'criminal', { rows, hidden: false });
     const open = place('Merchants', 'merchant', 'economy', { rows, hidden: false });
     expect(readerFaceOf(crime).powerStructure.factions.slice(1).map((f) => f.desc)).toEqual(["The Officials want more. A thieves' guild is a house, and the thieves' guild has none.", rows[1], rows[2]]);
-    expect(readerFaceOf({ ...crime, powerStructure: { ...crime.powerStructure, factions: crime.powerStructure.factions.map((f) => (f.isGoverning ? { ...f, hidden: true } : f)) } }).powerStructure.factions[1].desc, 'a crime the maker hides too').toBe("The Officials want more. A thieves' guild is a house, and the thieves' guild has none.");
+    // RE-AIMED (254, the second chair's named change of 2026-12-22): one the maker keeps back by hand is told in any casing after its "the", as every such power is (was: in its own capitals alone)
+    const byHand = { ...crime, powerStructure: { ...crime.powerStructure, factions: crime.powerStructure.factions.map((f) => (f.isGoverning ? { ...f, hidden: true } : f)) } };
+    expect(readerFaceOf(byHand).powerStructure.factions[1].desc, 'a crime the maker hides too').toBe("The Officials want more. A thieves' guild is a house, and the Officials have none.");
+    expect(await server(byHand)).toEqual(browser(byHand));
     expect(readerFaceOf(open)).toBe(open);
     expect(await server(crime)).toEqual(browser(crime));
   });
