@@ -1,12 +1,42 @@
 {
  "tip": "22fe3fbd7c",
- "chunksDone": 17,
+ "chunksDone": 18,
  "chunksAll": 25,
- "filesRun": 3400,
+ "filesRun": 3600,
  "filesAll": 4920,
- "redFiles": 296,
- "redCases": 530,
- "notRunAfterFourMinutesOrLostWorker": [],
+ "redFiles": 324,
+ "redCases": 566,
+ "notRunAfterFourMinutesOrLostWorker": [
+  "tests/domain/bar4CorpusDefKinds.test.js",
+  "tests/domain/bar5LawBandFloor.test.js",
+  "tests/domain/bar5MarksLaw2.test.js",
+  "tests/domain/bar6MarksLaw8.test.js",
+  "tests/domain/display/priceListNames.test.js",
+  "tests/domain/distribution.test.js",
+  "tests/domain/livingContentPromiseBytes.test.js",
+  "tests/domain/mergeLadderHeldKeys.test.js",
+  "tests/domain/mergeLadderHistory.test.js",
+  "tests/domain/supplyStoryLaw.test.js",
+  "tests/domain/townEdit/addPerson.test.js",
+  "tests/domain/townEdit/addPersonOverlay.test.js",
+  "tests/domain/townEdit/addPersonReader.test.js",
+  "tests/domain/townEdit/personAttributeName.test.js",
+  "tests/generators/bar4HousesPresumptions.test.js",
+  "tests/generators/bar4ScenePresumption.test.js",
+  "tests/generators/bar8Powers.test.js",
+  "tests/generators/defenceMonotone.test.js",
+  "tests/generators/defenceMonotoneMade.test.js",
+  "tests/generators/foodModelSingleWriter.test.js",
+  "tests/generators/metropolisTailedRoll.test.js",
+  "tests/generators/people/castDerived.test.js",
+  "tests/generators/people/namesOffered.test.js",
+  "tests/generators/people/ties.test.js",
+  "tests/generators/rosterDuplicateDraws.test.js",
+  "tests/generators/safetyDescSpread.test.js",
+  "tests/generators/troubleHooksPools.test.js",
+  "tests/generators/urbanBandInstitutions.test.js",
+  "tests/generators/x46NpcBand.test.js"
+ ],
  "leftToTheEnd": [
   "tests/property/editCorpusRatchet.test.js",
   "tests/generators/generationForkCensus.test.js"
@@ -2661,6 +2691,186 @@
    "file": "tests/lib/instantWorld/mundaneRealmAcceptance.test.js",
    "case": "MG-4.2 - the twin-world envelope: a mundane realm is not a thinner realm the recorded census figures are the ones the harness actually produces",
    "first": "AssertionError: THE RECORDED TWIN-CENSUS HAS DRIFTED FROM THE HARNESS."
+  },
+  {
+   "file": "tests/lib/terrainReaderRouting.test.jsx",
+   "case": "P-6 . gallery detail meta terrain (GalleryDetail.jsx) a fresh save now shows a terrain in the meta line, where the dead first leg showed none",
+   "first": "AssertionError: expected 0 to be greater than 0"
+  },
+  {
+   "file": "tests/lib/terrainReaderRouting.test.jsx",
+   "case": "P-6 . gallery detail meta terrain (GalleryDetail.jsx) prints the engine terrain for a contradicting legacy save",
+   "first": "AssertionError: expected 0 to be greater than 0"
+  },
+  {
+   "file": "tests/lint/boundCardLinesReaders.walker.test.js",
+   "case": "E8b . one door for a reader of the bound card lines every reader of the twelve rows' tables reads through heldCardLine or is declared before the pass",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/chainPrintSites.walker.test.js",
+   "case": "F1: every file that makes words of an active chain's name or source asks the leaf no file reads a chain's name or source outside the three lists",
+   "first": "AssertionError: expected [ ...(2) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/chooserTotality.walker.test.js",
+   "case": "HB-1 - the chooser-totality partition and the named-domain checklist ?? U10 (a) - EVERY bare draw in src/domain is PLACED, and the declared ones are still bare",
+   "first": "AssertionError: a BARE DRAW is live in src/domain and no instrument has placed it. Measure the site, then either give it a habit-fork registry row or place it in the survey's Table 4 with the verdict "
+  },
+  {
+   "file": "tests/lint/clampPrimitiveBaseline.test.js",
+   "case": "clamp primitive baseline ratchet (code-quality-4) baseline exactly matches the files that still define a local clamp/clamp01",
+   "first": "AssertionError: expected [ ...(69) ] to deeply equal [ ...(70) ]"
+  },
+  {
+   "file": "tests/lint/contractTestAntiVacuity.walker.test.js",
+   "case": "contract-test anti-vacuity walker Rule 2 - no exhaustive claim is backed by a local literal in a non-deriving file",
+   "first": "AssertionError: literal-union vacuity:"
+  },
+  {
+   "file": "tests/lint/defenceFactReaders.walker.test.js",
+   "case": "the defence facts have one reader (shrink-only) every file reads exactly its banked count, and no file reads outside the register",
+   "first": "AssertionError: expected { ...(28) } to deeply equal { ...(27) }"
+  },
+  {
+   "file": "tests/lint/densityCreateBoundary.walker.test.js",
+   "case": "density create-boundary walker (which generation is a BIRTH) ? every reacher declares who awaits the lazy generation-law payload, and they really do",
+   "first": "AssertionError: a module that can reach generateSettlementPipeline has lost the await that loads the generation laws' lazy payloads, or no longer takes it BEFORE the generation call. On a world whose "
+  },
+  {
+   "file": "tests/lint/domainAnyCastBaseline.test.js",
+   "case": "domain any-cast ratchet - `--update` refuses to bank a declared overrun ? every LIVE declared row is refused against the LIVE register",
+   "first": "AssertionError: a clean-tip --update would still move the committed register: expected { ...(212) } to deeply equal { ...(167) }"
+  },
+  {
+   "file": "tests/lint/domainAnyCastBaseline.test.js",
+   "case": "domain any-cast ratchet - frozen baseline governance baseline exactly matches the tree (airtight against any drift mode)",
+   "first": "AssertionError: expected { ...(214) } to deeply equal { ...(169) }"
+  },
+  {
+   "file": "tests/lint/domainAnyCastBaseline.test.js",
+   "case": "domain any-cast ratchet - frozen baseline governance no file exceeds its baseline (new files get 0) - fix the types, do not widen",
+   "first": "AssertionError: any-cast debt grew - replace the any/* / ts-ignore with a real type. ? Widening the baseline is not the cure and neither is adding a DECLARED_OVERRUN row: both ledger ceilings are MONO"
+  },
+  {
+   "file": "tests/lint/domainAnyCastBaseline.test.js",
+   "case": "domain any-cast ratchet - the declared-overrun ledger is honest ? no UNDECLARED file exceeds its baseline (the ledger is the only widening path)",
+   "first": "AssertionError: undeclared overruns:"
+  },
+  {
+   "file": "tests/lint/drawDeclaredKeys.walker.test.js",
+   "case": "drawDeclared keys carry the settlement (R-AT, CENSUS-1i unit 5) a generator-time key leads with the stream seed or names the settlement; a display key uses its seed or identity; the rest are listed",
+   "first": "AssertionError: expected [ ...(2) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/drawDeclaredKeys.walker.test.js",
+   "case": "drawDeclared keys carry the settlement (R-AT, CENSUS-1i unit 5) every caller passes a key",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/economyReadModelCoverage.walker.test.js",
+   "case": "economy read-model census - fail closed on an unclassified reader EXACT SET: every economy reader is classified, and no classification is stale",
+   "first": "AssertionError:"
+  },
+  {
+   "file": "tests/lint/factLayers.walker.test.js",
+   "case": "nothing reads at or above its own layer (shrink-only) READERS: every file reads exactly its banked LINES (by content, each with its reason), and no file reads outside the register",
+   "first": "AssertionError: expected { ...(117) } to deeply equal { ...(107) }"
+  },
+  {
+   "file": "tests/lint/finalLinesPrintGate.walker.test.js",
+   "case": "S-A-2: the PDF worker and Foundry carry no table ARM 3b (S-E-1-b): each printRecordOf( caller and each <TableView mount states the audience its surface is",
+   "first": "AssertionError: the audience each surface states; a swap reds here: expected { ...(9) } to deeply equal { ...(9) }"
+  },
+  {
+   "file": "tests/lint/guideControls.guard.test.js",
+   "case": "the Guide names every control exactly as its page prints it each word is printed by its file, or stands in the register with its lane",
+   "first": "AssertionError: a word the Guide names that its file does not print: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/institutionLabelSeam.census.test.js",
+   "case": "the institution label seam - the habitat is exactly the frozen one no surface prints a raw institution name outside the reasoned rows",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/institutionTable.walker.test.js",
+   "case": "the column census, measured across the estate PINS `settlement.services` PERMANENTLY ABSENT - the key is never written, on any tier",
+   "first": "AssertionError: the header claims 1,821 instantiated service rows over these thirty: expected 1818 to be 1821 // Object.is equality"
+  },
+  {
+   "file": "tests/lint/ledgerCitationIntegrity.test.js",
+   "case": "<file>",
+   "first": "Command failed: git -C /home/user/settlement-engine ls-tree -r --name-only -z refs/heads/review-fixes-2026-07-08 -- docs"
+  },
+  {
+   "file": "tests/lint/loadingNarrationRatchet.test.js",
+   "case": "witnessed-wait ratchet - bare loading + silent boundaries are pinned debts bare \"Loading\" literals in src/components stay at exactly 29",
+   "first": "AssertionError: a NEW bare \"Loading...\" confession appeared (30 > 29) - narrate the wait in the world's voice instead: expected 30 to be 29 // Object.is equality"
+  },
+  {
+   "file": "tests/lint/lucideTotality.test.js",
+   "case": "lucide totality - the icons-off gate is enforced, not merely documented honesty: every frozen offender still exists and still offends",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/moduleScopeCwdRatchet.test.js",
+   "case": "module-scope working-directory ratchet (tests/build, tests/lint) A4 - NO GUARDED DIRECTORY CARRIES MORE MODULE-SCOPE WORKING-DIRECTORY ROOTS THAN BANKED",
+   "first": "AssertionError:"
+  },
+  {
+   "file": "tests/lint/mutationCoverageManifest.test.js",
+   "case": "mutation-coverage manifest - the totality contract (E-A) TOTALITY: every enumerated invariant file has a manifest entry",
+   "first": "AssertionError:"
+  },
+  {
+   "file": "tests/lint/negativeAssertionAnchor.walker.test.js",
+   "case": "negative-assertion anchor walker (habitat removal) inventory honesty: every frozen row still exists and still offends at its count",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/negativeAssertionAnchor.walker.test.js",
+   "case": "negative-assertion anchor walker (habitat removal) no NEW un-anchored negative assertion anywhere in the test corpus",
+   "first": "AssertionError: expected [ ...(171) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/negativeAssertionAnchor.walker.test.js",
+   "case": "negative-assertion anchor walker (habitat removal) the generation-facing quarantine is EXACT (a new, grown or unbanked offender reds)",
+   "first": "AssertionError: the live generation-facing population must equal READMITTED_GENERATION_FACING EXACTLY - a new un-anchored negative in a swept tree, or growth in a quarantined one, reds here: expected "
+  },
+  {
+   "file": "tests/lint/netCurrentExtractorAnchor.walker.test.js",
+   "case": "unanchored net-current extractor walker (habitat removal) no NEW unanchored create-or-replace-function regex in tests/ or scripts/",
+   "first": "AssertionError: expected [ ...(7) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/newsHeadlineContract.walker.test.js",
+   "case": "<file>",
+   "first": ""
+  },
+  {
+   "file": "tests/lint/newsVoiceContract.walker.test.js",
+   "case": "<file>",
+   "first": ""
+  },
+  {
+   "file": "tests/lint/noClampOnDossierText.walker.test.js",
+   "case": "no clamp on dossier text (ODQ ?934.23) - the product prints what it wrote ARM 2b - a registry row without a real proof is not a registry row",
+   "first": "AssertionError: expected 1 to be greater than or equal to 2"
+  },
+  {
+   "file": "tests/lint/noLegacyCorruptReaders.walker.test.js",
+   "case": "no legacy corrupt readers outside the dormant list (I-15, ALLEGIANCE-CAR1) every read, write or delete outside the dormant list and the two declared classes is red; zero at the car",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/noLegacyFactionReaders.walker.test.js",
+   "case": "no legacy faction readers outside FPZ (PEOPLE-5, M-2; landed by PEOPLE-LAND) every read outside the FPZ list is red; zero at the landing",
+   "first": "AssertionError: expected [ ...(2) ] to deeply equal []"
+  },
+  {
+   "file": "tests/lint/noLegacyFactionReaders.walker.test.js",
+   "case": "the retired per-card fields: every remaining site is a named row (PULSE-SITES, S3) the scan of src/ equals the named list exactly (shrink-only)",
+   "first": "AssertionError: a retired-field read NOT on the list (cure it, or name it with its class): expected [ Array(1) ] to deeply equal []"
   }
  ]
 }
