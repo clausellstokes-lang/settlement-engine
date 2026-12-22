@@ -3,11 +3,12 @@
  * settlementCardLinksShut.test.jsx: THE LIBRARY'S CARD SAYS NOTHING OF LINKS THE SITE DOES NOT SHOW (MEND 1, unit (J); the
  * twenty-fifth chair's message of 23:55 UTC on 2026-12-21, by the owner's word "No green words"). While DOOR.REALM is closed neither
  * what a link does to the settlement nor the counts of changes is drawn; opened, both as before. No comma stands before the
- * campaign's name (its own pin: settlementCardRealmName.test.jsx).
+ * campaign's name (its own pin: settlementCardRealmName.test.jsx). Unit (M), the message of 00:04 UTC on 2026-12-22: opened, they stand in
+ * the ink of the card's own line, with no ground.
  */
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 
 const M = vi.hoisted(() => ({ open: false }));
 vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
@@ -42,5 +43,14 @@ describe('the card and the Realm\'s door', () => {
       cleanup(); M.open = true;
       const open = said(props);
       expect(words.filter((w) => open.includes(w))).toEqual(words);
+    });
+  it.each([['what a link does to it', { allModifiers: modifiers }, EFFECTS], ['the counts of changes', { regionalCounts: { queued: 2, applied: 1, resolved: 3 } }, COUNTS]])(
+    '%s: the ink of the card\'s own line, no ground', (_n, props, words) => {
+      M.open = true;
+      said(props);
+      const ink = screen.getByText('The Reach').style.color;
+      expect(ink).toBeTruthy();
+      const marks = words.map((w) => screen.getByText((_t, el) => el.tagName === 'SPAN' && el.textContent.trim() === w));
+      expect(marks.map((m) => [m.style.color, m.style.background])).toEqual(words.map(() => [ink, '']));
     });
 });

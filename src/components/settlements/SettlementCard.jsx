@@ -11,7 +11,7 @@ const DestroySettlementControl = lazy(() => import('./DestroySettlementControl.j
 const generateSettlementPDF = (...args) =>
   import('../../utils/generateSettlementPDF.js').then(m => m.generateSettlementPDF(...args));
 import { EFFECT_CATEGORIES } from '../../lib/relationshipGraph.js';
-import { GOLD, GOLD_BG, GOLD_TXT, INK, MUTED, BODY, SECOND, BORDER, BORDER_STRONG, CARD, FS, SP, swatch, sans, serif_ } from '../theme.js';
+import { GOLD, GOLD_TXT, INK, MUTED, BODY, SECOND, BORDER, BORDER_STRONG, CARD, FS, SP, swatch, sans, serif_ } from '../theme.js';
 import { isPlanInactiveSave, isSaveActive } from '../../lib/saveAccess.js';
 import { canonPhaseOf } from './helpers.js';
 import { settlementSignals, healthPip } from './livingWorldSignals.js';
@@ -470,7 +470,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                     {(s.settlement.neighbourNetwork||[]).length > 3 && <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:BODY}}>+{s.settlement.neighbourNetwork.length - 3} more</span>}
                   </div>
                 )}
-                {/* Network effect badges — kept their semantic green/red at weight 500. */}
+                {/* What a link does to it: the ink of the card's own line, no green word, no ground (MEND 1 (M)). */}
                 {linksShown && (() => {
                   const m = allModifiers.get(s.id);
                   if (!m || m.sources.length === 0) return null;
@@ -479,7 +479,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   return <div style={{display:'flex',gap:SP.xs,flexWrap:'wrap'}}>
                     {badges.map(c => {
                       const v = m.totals[c.key]; const pos = v >= 0;
-                      return <span key={c.key} style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:pos?swatch.success:swatch.danger, background:pos?swatch.successBg:swatch.dangerBg, padding:'1px 5px', whiteSpace:'nowrap' }}>
+                      return <span key={c.key} style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, padding:'1px 5px', whiteSpace:'nowrap' }}>
                         {c.label}: {pos ? 'helped' : 'hurt'}
                       </span>;
                     })}
@@ -488,17 +488,17 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 {linksShown && regionalCounts && (regionalCounts.queued || regionalCounts.applied || regionalCounts.resolved) > 0 && (
                   <div style={{ display:'flex', gap:SP.xs, flexWrap:'wrap' }}>
                     {regionalCounts.queued > 0 && (
-                      <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, background:GOLD_BG, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
+                      <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
                         {regionalCounts.queued} changes queued
                       </span>
                     )}
                     {regionalCounts.applied > 0 && (
-                      <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, background:swatch.successBg, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
+                      <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
                         {regionalCounts.applied} applied
                       </span>
                     )}
                     {regionalCounts.resolved > 0 && (
-                      <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, background:swatch.infoBg, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
+                      <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
                         {regionalCounts.resolved} resolved
                       </span>
                     )}
