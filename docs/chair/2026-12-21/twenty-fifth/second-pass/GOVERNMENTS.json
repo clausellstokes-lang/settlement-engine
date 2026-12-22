@@ -1,0 +1,7259 @@
+{
+"read_me": [
+"The final grid of governments, filed by the chair on 2026-12-22 for the builders. Government = power x way x band. Bands: small (thorp, hamlet, village), town, large (city, metropolis).",
+"A figure written {\"per_thousand\": n} is the fraction n out of a thousand.",
+"rows are the weights of the one roll, by size, in a hundred; they govern where weight (0 to 10) rounds otherwise. taste is a summary and is never multiplied in again.",
+"pick says how a name is chosen inside its box: only; size (it follows the size); fact (it follows a force or a house that stands, and a fact is asked first); share (the same one number of the roll, read within the box). There is no second roll.",
+"tiers are the sizes where the roll can reach the name; by_hand_tiers the sizes where only a maker's hand can seat that power (rows_by_hand).",
+"A crown is a title and never a class: a Wizard King or Queen need cast no spell, and no sentence says or implies otherwise.",
+"blocs: every bloc and movement with the power it leans on and, where it changes, its new name (all of them are built; must and should are only how pressing the chair's reader found it).",
+"today: today's names, kept or read on saved places alone, with the box each belongs to."
+],
+"governments": [
+{
+"power": "nobility",
+"way": "crown",
+"band": "small",
+"name": "Lord of the Manor",
+"female_name": "Lady of the Manor",
+"share": 1,
+"never": false,
+"ruler": "Lord",
+"ruler_female": "Lady",
+"line": "One family has owned the land for generations, and its head rules everyone who lives on it.",
+"house": "none yet",
+"weight": 10,
+"pick": "only",
+"tiers": [
+"hamlet",
+"village"
+],
+"share_by_tier": {
+"hamlet": 1,
+"village": 1
+}
+},
+{
+"power": "nobility",
+"way": "crown",
+"band": "town",
+"name": "Ruling Lord",
+"female_name": "Ruling Lady",
+"share": 1,
+"never": false,
+"ruler": "Lord",
+"ruler_female": "Lady",
+"line": "One landed family rules the town, and its heir will rule it next.",
+"house": "none yet",
+"weight": 10,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "nobility",
+"way": "crown",
+"band": "large",
+"name": "Royal Authority",
+"share": 1,
+"never": false,
+"ruler": "King",
+"ruler_female": "Queen",
+"line": "A king or queen rules from this city, and the crown passes from parent to child.",
+"house": "Royal seat",
+"houses": [
+{
+"name": "Royal seat",
+"sizes": [
+"city",
+"metropolis"
+]
+}
+],
+"weight": 10,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "nobility",
+"way": "office",
+"band": "small",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "whoever a lord sends to a village is a steward, and that box stands beside this one",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "nobility",
+"way": "office",
+"band": "town",
+"name": "Noble Governorship",
+"share": 1,
+"never": false,
+"ruler": "Governor",
+"line": "A lord appointed one noble to govern the town, and can dismiss that noble again.",
+"house": "Lord's appointee",
+"houses": [
+{
+"name": "Lord's appointee",
+"sizes": [
+"town"
+]
+}
+],
+"weight": 4,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "nobility",
+"way": "office",
+"band": "large",
+"name": "Noble Governorship",
+"share": 1,
+"never": false,
+"ruler": "Governor",
+"line": "A noble governor rules the city, named to the post and not born to it.",
+"house": "Noble governor",
+"houses": [
+{
+"name": "Noble governor",
+"sizes": [
+"city",
+"metropolis"
+]
+}
+],
+"weight": 4,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "nobility",
+"way": "council",
+"band": "small",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "one manor, one family, and nobody to share with",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "nobility",
+"way": "council",
+"band": "town",
+"name": "Noble Council",
+"share": 1,
+"never": false,
+"ruler": "First Councillor",
+"line": "The landed families rule the town together, and none of them alone.",
+"house": "none yet",
+"weight": 4,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "nobility",
+"way": "council",
+"band": "large",
+"name": "Noble Council",
+"share": 1,
+"never": false,
+"ruler": "First Councillor",
+"line": "A few great families share the rule and watch each other closely.",
+"house": "none yet",
+"weight": 4,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "nobility",
+"way": "assembly",
+"band": "small",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "one manor, one family",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "nobility",
+"way": "assembly",
+"band": "town",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "a town's landed families are a handful, and a handful is a council",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "nobility",
+"way": "assembly",
+"band": "large",
+"name": "Nobles' Assembly",
+"share": 1,
+"never": false,
+"ruler": "Speaker of the Assembly",
+"line": "Every noble family has one vote, the poorest as much as the richest.",
+"house": "none yet",
+"weight": 1,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "nobility",
+"way": "steward",
+"band": "small",
+"name": "Feudal Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Steward",
+"line": "The land belongs to a lord who lives elsewhere, and a steward runs it and sends the rents on.",
+"house": "Lord's steward",
+"houses": [
+{
+"name": "Lord's steward",
+"sizes": [
+"hamlet",
+"village"
+]
+}
+],
+"weight": 9,
+"pick": "only",
+"tiers": [
+"hamlet",
+"village"
+],
+"share_by_tier": {
+"hamlet": 1,
+"village": 1
+}
+},
+{
+"power": "nobility",
+"way": "steward",
+"band": "town",
+"name": "Feudal Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Steward",
+"line": "The town belongs to a lord who lives elsewhere, and a steward runs it and sends the rents on.",
+"house": "none yet",
+"weight": 7,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "nobility",
+"way": "steward",
+"band": "large",
+"name": "Royal Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Royal Steward",
+"line": "The crown sits in another city, and a steward governs this one in its name.",
+"house": "Royal seat",
+"houses": [
+{
+"name": "Royal seat",
+"sizes": [
+"city",
+"metropolis"
+]
+}
+],
+"weight": 4,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "merchants",
+"way": "crown",
+"band": "small",
+"name": "Merchant Lord",
+"female_name": "Merchant Lady",
+"share": 1,
+"never": false,
+"ruler": "Merchant Lord",
+"ruler_female": "Merchant Lady",
+"line": "One family rules the village, parent to child, and the traders' money keeps it there.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"village"
+],
+"share_by_tier": {
+"village": 1
+}
+},
+{
+"power": "merchants",
+"way": "crown",
+"band": "town",
+"name": "Merchant Lord",
+"female_name": "Merchant Lady",
+"share": 1,
+"never": false,
+"ruler": "Merchant Lord",
+"ruler_female": "Merchant Lady",
+"line": "One family rules the town, parent to child, and the merchants' money keeps it there.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "merchants",
+"way": "crown",
+"band": "large",
+"name": "Merchant King",
+"female_name": "Merchant Queen",
+"share": 1,
+"never": false,
+"ruler": "Merchant King",
+"ruler_female": "Merchant Queen",
+"line": "The crown passes down in one family, and the merchants' money keeps it there.",
+"house": "Royal seat",
+"houses": [
+{
+"name": "Royal seat",
+"sizes": [
+"city",
+"metropolis"
+]
+}
+],
+"weight": 2,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "merchants",
+"way": "office",
+"band": "small",
+"name": "Merchant Warden",
+"share": 1,
+"never": false,
+"ruler": "Warden",
+"line": "The traders name one of their own to keep order, and can name another.",
+"house": "none yet",
+"weight": 8,
+"pick": "only",
+"tiers": [
+"hamlet",
+"village"
+],
+"by_hand_tiers": [
+"thorp"
+],
+"share_by_tier": {
+"hamlet": 1,
+"village": 1
+}
+},
+{
+"power": "merchants",
+"way": "office",
+"band": "town",
+"name": "Merchant Governor",
+"share": 1,
+"never": false,
+"ruler": "Governor",
+"line": "The merchants choose one of their own to govern, and judge the work by the year's takings.",
+"house": "none yet",
+"weight": 5,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "merchants",
+"way": "office",
+"band": "large",
+"name": "Merchant Governor",
+"share": 1,
+"never": false,
+"ruler": "Governor",
+"line": "The great merchants name a governor, who keeps the post while trade is good.",
+"house": "none yet",
+"weight": 5,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "merchants",
+"way": "council",
+"band": "small",
+"name": "Merchant Council",
+"share": 1,
+"never": false,
+"ruler": "First Merchant",
+"line": "The few who buy and sell for everyone else also decide for everyone else.",
+"house": "none yet",
+"weight": 10,
+"pick": "only",
+"tiers": [
+"hamlet",
+"village"
+],
+"by_hand_tiers": [
+"thorp"
+],
+"share_by_tier": {
+"hamlet": 1,
+"village": 1
+}
+},
+{
+"power": "merchants",
+"way": "council",
+"band": "town",
+"name": "Merchant Council",
+"share": 1,
+"never": false,
+"ruler": "First Merchant",
+"line": "The leading merchants govern together, and trade comes first in everything they decide.",
+"house": "Merchant oligarchy",
+"houses": [
+{
+"name": "Merchant oligarchy",
+"sizes": [
+"town"
+]
+}
+],
+"weight": 10,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "merchants",
+"way": "council",
+"band": "large",
+"name": "Merchant Council",
+"share": {
+"per_thousand": 500
+},
+"never": false,
+"ruler": "First Merchant",
+"line": "The great merchant families hold the seats, and the law follows the trade.",
+"house": "Merchant oligarchy",
+"houses": [
+{
+"name": "Merchant oligarchy",
+"sizes": [
+"city"
+]
+}
+],
+"weight": 10,
+"pick": "size",
+"tiers": [
+"city"
+],
+"share_by_tier": {
+"city": 1
+}
+},
+{
+"power": "merchants",
+"way": "council",
+"band": "large",
+"name": "Grand Merchant Senate",
+"share": {
+"per_thousand": 500
+},
+"never": false,
+"ruler": "First Senator",
+"line": "The richest merchant families sit as a senate, and a seat costs a fortune.",
+"house": "Merchant oligarchy",
+"houses": [
+{
+"name": "Merchant oligarchy",
+"sizes": [
+"metropolis"
+]
+}
+],
+"weight": 10,
+"pick": "size",
+"tiers": [
+"metropolis"
+],
+"share_by_tier": {
+"metropolis": 1
+}
+},
+{
+"power": "merchants",
+"way": "assembly",
+"band": "small",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "too few traders to fill a room",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "merchants",
+"way": "assembly",
+"band": "town",
+"name": "Merchants' Assembly",
+"share": 1,
+"never": false,
+"ruler": "Speaker of the Assembly",
+"line": "Every merchant with a shop or a stall has a vote in how the town is run.",
+"house": "none yet",
+"weight": 4,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "merchants",
+"way": "assembly",
+"band": "large",
+"name": "Merchants' Assembly",
+"share": 1,
+"never": false,
+"ruler": "Speaker of the Assembly",
+"line": "Every merchant has a vote, from the richest family to the stallholder.",
+"house": "none yet",
+"weight": 4,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "merchants",
+"way": "steward",
+"band": "small",
+"name": "Company Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Company Steward",
+"line": "A trading company from elsewhere owns the place, and its steward runs it.",
+"house": "none yet",
+"weight": 4,
+"pick": "only",
+"tiers": [
+"hamlet",
+"village"
+],
+"by_hand_tiers": [
+"thorp"
+],
+"share_by_tier": {
+"hamlet": 1,
+"village": 1
+}
+},
+{
+"power": "merchants",
+"way": "steward",
+"band": "town",
+"name": "Company Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Company Steward",
+"line": "A trading company from elsewhere owns the town, and its steward runs it for profit.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "merchants",
+"way": "steward",
+"band": "large",
+"name": "Company Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Company Steward",
+"line": "A trading company from elsewhere owns the city, and its steward answers only to the company.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "religion",
+"way": "crown",
+"band": "small",
+"name": "Priest Lord",
+"female_name": "Priest Lady",
+"share": 1,
+"never": false,
+"ruler": "Priest Lord",
+"ruler_female": "Priest Lady",
+"line": "One family rules the village, parent to child, and the temple stands behind it.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"village"
+],
+"share_by_tier": {
+"village": 1
+}
+},
+{
+"power": "religion",
+"way": "crown",
+"band": "town",
+"name": "Priest Lord",
+"female_name": "Priest Lady",
+"share": 1,
+"never": false,
+"ruler": "Priest Lord",
+"ruler_female": "Priest Lady",
+"line": "One family rules the town, parent to child, and the temple blesses each heir.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "religion",
+"way": "crown",
+"band": "large",
+"name": "Priest King",
+"female_name": "Priest Queen",
+"share": 1,
+"never": false,
+"ruler": "Priest King",
+"ruler_female": "Priest Queen",
+"line": "The crown passes down in one family, and the temple blesses each heir.",
+"house": "Royal seat",
+"houses": [
+{
+"name": "Royal seat",
+"sizes": [
+"city",
+"metropolis"
+]
+}
+],
+"weight": 3,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "religion",
+"way": "office",
+"band": "small",
+"name": "Priestly Guidance",
+"share": 1,
+"never": false,
+"ruler": "Elder Priest",
+"ruler_female": "Elder Priestess",
+"line": "People bring their quarrels to the priest, and the priest's word settles them.",
+"house": "none yet",
+"weight": 10,
+"pick": "only",
+"tiers": [
+"hamlet",
+"village"
+],
+"by_hand_tiers": [
+"thorp"
+],
+"share_by_tier": {
+"hamlet": 1,
+"village": 1
+}
+},
+{
+"power": "religion",
+"way": "office",
+"band": "town",
+"name": "High Priest",
+"female_name": "High Priestess",
+"share": 1,
+"never": false,
+"ruler": "High Priest",
+"ruler_female": "High Priestess",
+"line": "The clergy choose one of their own, who governs the town as well as the temple.",
+"house": "none yet",
+"weight": 10,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "religion",
+"way": "office",
+"band": "large",
+"name": "High Priest",
+"female_name": "High Priestess",
+"share": 1,
+"never": false,
+"ruler": "High Priest",
+"ruler_female": "High Priestess",
+"line": "The clergy choose one of their own, and nobody in the city stands higher.",
+"house": "none yet",
+"weight": 10,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "religion",
+"way": "council",
+"band": "small",
+"name": "Temple Council",
+"share": 1,
+"never": false,
+"ruler": "First Priest",
+"ruler_female": "First Priestess",
+"line": "The priest and a few of the most devout decide things together.",
+"house": "none yet",
+"weight": 5,
+"pick": "only",
+"tiers": [
+"hamlet",
+"village"
+],
+"by_hand_tiers": [
+"thorp"
+],
+"share_by_tier": {
+"hamlet": 1,
+"village": 1
+}
+},
+{
+"power": "religion",
+"way": "council",
+"band": "town",
+"name": "Temple Council",
+"share": 1,
+"never": false,
+"ruler": "First Priest",
+"ruler_female": "First Priestess",
+"line": "The senior priests sit together, and their law is the law of the town.",
+"house": "none yet",
+"weight": 7,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "religion",
+"way": "council",
+"band": "large",
+"name": "High Temple Council",
+"share": 1,
+"never": false,
+"ruler": "First Priest",
+"ruler_female": "First Priestess",
+"line": "The heads of the city's temples govern together, and holy law is the city's law.",
+"house": "none yet",
+"weight": 8,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "religion",
+"way": "assembly",
+"band": "small",
+"name": "Assembly of the Faithful",
+"share": 1,
+"never": false,
+"ruler": "Speaker of the Assembly",
+"line": "All who keep the faith gather after worship and vote on what is to be done.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"hamlet",
+"village"
+],
+"share_by_tier": {
+"hamlet": 1,
+"village": 1
+}
+},
+{
+"power": "religion",
+"way": "assembly",
+"band": "town",
+"name": "Assembly of the Faithful",
+"share": 1,
+"never": false,
+"ruler": "Speaker of the Assembly",
+"line": "Everyone who keeps the faith has a vote, and no one else in the town does.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "religion",
+"way": "assembly",
+"band": "large",
+"name": "Assembly of the Faithful",
+"share": 1,
+"never": false,
+"ruler": "Speaker of the Assembly",
+"line": "Everyone who keeps the faith has a vote, and no one else in the city does.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "religion",
+"way": "steward",
+"band": "small",
+"name": "Temple Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Temple Steward",
+"line": "The land belongs to a great temple elsewhere, and a steward keeps it in the temple's name.",
+"house": "none yet",
+"weight": 3,
+"pick": "only",
+"tiers": [
+"hamlet",
+"village"
+],
+"by_hand_tiers": [
+"thorp"
+],
+"share_by_tier": {
+"hamlet": 1,
+"village": 1
+}
+},
+{
+"power": "religion",
+"way": "steward",
+"band": "town",
+"name": "Temple Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Temple Steward",
+"line": "The town belongs to a great temple elsewhere, and a steward governs it in the temple's name.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "religion",
+"way": "steward",
+"band": "large",
+"name": "Temple Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Temple Steward",
+"line": "The faith's highest seat is in another city, and a steward governs this one in its name.",
+"house": "none yet",
+"weight": 3,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "military",
+"way": "crown",
+"band": "small",
+"name": "Warrior Lord",
+"female_name": "Warrior Lady",
+"share": 1,
+"never": false,
+"ruler": "Warrior Lord",
+"ruler_female": "Warrior Lady",
+"line": "One family rules the village, parent to child, and its fighters stand behind it.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"village"
+],
+"share_by_tier": {
+"village": 1
+}
+},
+{
+"power": "military",
+"way": "crown",
+"band": "town",
+"name": "Warrior Lord",
+"female_name": "Warrior Lady",
+"share": 1,
+"never": false,
+"ruler": "Warrior Lord",
+"ruler_female": "Warrior Lady",
+"line": "One family rules the town, parent to child, and those who guard the town stand behind it.",
+"house": "none yet",
+"weight": 3,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "military",
+"way": "crown",
+"band": "large",
+"name": "Warrior King",
+"female_name": "Warrior Queen",
+"share": 1,
+"never": false,
+"ruler": "Warrior King",
+"ruler_female": "Warrior Queen",
+"line": "The crown passes down in one family, and the city's soldiers stand behind it.",
+"house": "Royal seat",
+"houses": [
+{
+"name": "Royal seat",
+"sizes": [
+"city",
+"metropolis"
+]
+}
+],
+"weight": 4,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "military",
+"way": "office",
+"band": "small",
+"name": "Militia Command",
+"share": {
+"per_thousand": 942
+},
+"never": false,
+"ruler": "Militia Captain",
+"line": "One captain leads the place in a fight, and leads it the rest of the time too.",
+"house": "none yet",
+"weight": 10,
+"pick": "fact",
+"tiers": [
+"hamlet",
+"village"
+],
+"by_hand_tiers": [
+"thorp"
+],
+"share_by_tier": {
+"hamlet": 1,
+"village": {
+"per_thousand": 884
+}
+},
+"fact": "no watch stands without a militia"
+},
+{
+"power": "military",
+"way": "office",
+"band": "small",
+"name": "Watch Command",
+"share": {
+"per_thousand": 58
+},
+"never": false,
+"ruler": "Watch Captain",
+"line": "The captain of the watch gives the orders, by day as well as by night.",
+"house": "none yet",
+"weight": 10,
+"pick": "fact",
+"tiers": [
+"hamlet",
+"village"
+],
+"by_hand_tiers": [
+"thorp"
+],
+"share_by_tier": {
+"hamlet": 0,
+"village": {
+"per_thousand": 116
+}
+},
+"fact": "a watch stands and no militia does"
+},
+{
+"power": "military",
+"way": "office",
+"band": "town",
+"name": "Garrison Command",
+"share": {
+"per_thousand": 495
+},
+"never": false,
+"ruler": "Garrison Commander",
+"line": "The commander of the garrison rules the town, and the town follows orders.",
+"house": "none yet",
+"weight": 10,
+"pick": "fact",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": {
+"per_thousand": 495
+}
+},
+"fact": "a garrison stands"
+},
+{
+"power": "military",
+"way": "office",
+"band": "town",
+"name": "Watch Command",
+"share": {
+"per_thousand": 505
+},
+"never": false,
+"ruler": "Watch Captain",
+"line": "The captain of the watch gives the orders, by day as well as by night.",
+"house": "none yet",
+"weight": 10,
+"pick": "fact",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": {
+"per_thousand": 505
+}
+},
+"fact": "no garrison stands"
+},
+{
+"power": "military",
+"way": "office",
+"band": "large",
+"name": "High Commander",
+"share": 1,
+"never": false,
+"ruler": "High Commander",
+"line": "One commander rules the city, and every other office waits for orders.",
+"house": "none yet",
+"weight": 10,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "military",
+"way": "council",
+"band": "small",
+"name": "Military Council",
+"share": 1,
+"never": false,
+"ruler": "First Captain",
+"line": "The few who lead the place in a fight also decide everything else.",
+"house": "none yet",
+"weight": 5,
+"pick": "only",
+"tiers": [
+"hamlet",
+"village"
+],
+"by_hand_tiers": [
+"thorp"
+],
+"share_by_tier": {
+"hamlet": 1,
+"village": 1
+}
+},
+{
+"power": "military",
+"way": "council",
+"band": "town",
+"name": "Military Council",
+"share": 1,
+"never": false,
+"ruler": "First Captain",
+"line": "The senior officers govern together, and defence comes before everything else.",
+"house": "none yet",
+"weight": 6,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "military",
+"way": "council",
+"band": "large",
+"name": "Military Council",
+"share": {
+"per_thousand": 500
+},
+"never": false,
+"ruler": "First Captain",
+"line": "The commanders of the city's forces govern together, and the army is paid first.",
+"house": "none yet",
+"weight": 7,
+"pick": "size",
+"tiers": [
+"city"
+],
+"share_by_tier": {
+"city": 1
+}
+},
+{
+"power": "military",
+"way": "council",
+"band": "large",
+"name": "Grand Military Council",
+"share": {
+"per_thousand": 500
+},
+"never": false,
+"ruler": "First Captain",
+"line": "The commanders of every force in the metropolis govern together, and all else waits on the army.",
+"house": "none yet",
+"weight": 7,
+"pick": "size",
+"tiers": [
+"metropolis"
+],
+"share_by_tier": {
+"metropolis": 1
+}
+},
+{
+"power": "military",
+"way": "assembly",
+"band": "small",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "where everyone can hold a spear, that is the households' assembly",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "military",
+"way": "assembly",
+"band": "town",
+"name": "Soldiers' Assembly",
+"share": 1,
+"never": false,
+"ruler": "Speaker of the Assembly",
+"line": "Every soldier has a vote, recruits and captains alike, and the rest of the town has none.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+},
+"open_if": "soldiers stand: a garrison or a hired company"
+},
+{
+"power": "military",
+"way": "assembly",
+"band": "large",
+"name": "Soldiers' Assembly",
+"share": 1,
+"never": false,
+"ruler": "Speaker of the Assembly",
+"line": "Every soldier has a vote, and the commanders carry out what they choose.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "military",
+"way": "steward",
+"band": "small",
+"name": "Army Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Army Steward",
+"line": "The place belongs to an army that lies elsewhere, and its steward runs it and sends the supplies on.",
+"house": "none yet",
+"weight": 3,
+"pick": "only",
+"tiers": [
+"hamlet",
+"village"
+],
+"by_hand_tiers": [
+"thorp"
+],
+"share_by_tier": {
+"hamlet": 1,
+"village": 1
+}
+},
+{
+"power": "military",
+"way": "steward",
+"band": "town",
+"name": "Army Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Army Steward",
+"line": "The town belongs to an army that lies elsewhere, and its steward runs it and sends the supplies on.",
+"house": "none yet",
+"weight": 3,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "military",
+"way": "steward",
+"band": "large",
+"name": "Army Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Army Steward",
+"line": "The city belongs to an army that lies elsewhere, and its steward runs it and sends the supplies on.",
+"house": "none yet",
+"weight": 3,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "mages",
+"way": "crown",
+"band": "small",
+"name": "Wizard Lord",
+"female_name": "Wizard Lady",
+"share": 1,
+"never": false,
+"ruler": "Wizard Lord",
+"ruler_female": "Wizard Lady",
+"line": "One family rules the village, parent to child, and the mages stand behind it.",
+"house": "none yet",
+"weight": 4,
+"pick": "only",
+"tiers": [
+"village"
+],
+"share_by_tier": {
+"village": 1
+}
+},
+{
+"power": "mages",
+"way": "crown",
+"band": "town",
+"name": "Wizard Lord",
+"female_name": "Wizard Lady",
+"share": 1,
+"never": false,
+"ruler": "Wizard Lord",
+"ruler_female": "Wizard Lady",
+"line": "One family rules the town, parent to child, and the mages stand behind it.",
+"house": "none yet",
+"weight": 3,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "mages",
+"way": "crown",
+"band": "large",
+"name": "Wizard King",
+"female_name": "Wizard Queen",
+"share": 1,
+"never": false,
+"ruler": "Wizard King",
+"ruler_female": "Wizard Queen",
+"line": "The crown passes down in one family, and the city's mages stand behind it.",
+"house": "Royal seat",
+"houses": [
+{
+"name": "Royal seat",
+"sizes": [
+"city",
+"metropolis"
+]
+}
+],
+"weight": 3,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "mages",
+"way": "office",
+"band": "small",
+"name": "Mage Warden",
+"share": 1,
+"never": false,
+"ruler": "Warden",
+"line": "The village has asked a mage to lead, and brings every quarrel to that door.",
+"house": "none yet",
+"weight": 8,
+"pick": "only",
+"tiers": [
+"village"
+],
+"by_hand_tiers": [
+"thorp",
+"hamlet"
+],
+"share_by_tier": {
+"village": 1
+}
+},
+{
+"power": "mages",
+"way": "office",
+"band": "town",
+"name": "Archmage",
+"share": 1,
+"never": false,
+"ruler": "Archmage",
+"line": "The mages choose the greatest among them, and that one mage governs the town.",
+"house": "none yet",
+"weight": 6,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "mages",
+"way": "office",
+"band": "large",
+"name": "Archmage",
+"share": 1,
+"never": false,
+"ruler": "Archmage",
+"line": "The mages name one archmage to rule, for as long as the others agree.",
+"house": "none yet",
+"weight": 6,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "mages",
+"way": "council",
+"band": "small",
+"name": "Arcane Council",
+"share": 1,
+"never": false,
+"ruler": "First Mage",
+"line": "The few mages who live here decide things between them.",
+"house": "none yet",
+"weight": 10,
+"pick": "only",
+"tiers": [
+"village"
+],
+"by_hand_tiers": [
+"thorp",
+"hamlet"
+],
+"share_by_tier": {
+"village": 1
+}
+},
+{
+"power": "mages",
+"way": "council",
+"band": "town",
+"name": "Arcane Council",
+"share": 1,
+"never": false,
+"ruler": "First Mage",
+"line": "The senior mages govern together, and skill in magic is what earns a seat.",
+"house": "none yet",
+"weight": 10,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "mages",
+"way": "council",
+"band": "large",
+"name": "Arcane Council",
+"share": {
+"per_thousand": 500
+},
+"never": false,
+"ruler": "First Mage",
+"line": "The senior mages govern the city together, and skill in magic is what earns a seat.",
+"house": "none yet",
+"weight": 10,
+"pick": "size",
+"tiers": [
+"city"
+],
+"share_by_tier": {
+"city": 1
+}
+},
+{
+"power": "mages",
+"way": "council",
+"band": "large",
+"name": "Arcane Senate",
+"share": {
+"per_thousand": 500
+},
+"never": false,
+"ruler": "First Senator",
+"line": "A senate of senior mages governs, and the stronger the mage, the louder the voice.",
+"house": "none yet",
+"weight": 10,
+"pick": "size",
+"tiers": [
+"metropolis"
+],
+"share_by_tier": {
+"metropolis": 1
+}
+},
+{
+"power": "mages",
+"way": "assembly",
+"band": "small",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "too few mages to fill a room",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "mages",
+"way": "assembly",
+"band": "town",
+"name": "Conclave of Mages",
+"share": 1,
+"never": false,
+"ruler": "Speaker of the Conclave",
+"line": "Every mage in the town has a voice, from the oldest master to the newest pupil.",
+"house": "none yet",
+"weight": 3,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "mages",
+"way": "assembly",
+"band": "large",
+"name": "Conclave of Mages",
+"share": 1,
+"never": false,
+"ruler": "Speaker of the Conclave",
+"line": "Every mage in the city has a vote, and the arguments run late.",
+"house": "none yet",
+"weight": 3,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "mages",
+"way": "steward",
+"band": "small",
+"name": "Tower Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Tower Steward",
+"line": "The village belongs to a mages' tower elsewhere, and a steward runs it in the tower's name.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"village"
+],
+"by_hand_tiers": [
+"thorp",
+"hamlet"
+],
+"share_by_tier": {
+"village": 1
+}
+},
+{
+"power": "mages",
+"way": "steward",
+"band": "town",
+"name": "Tower Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Tower Steward",
+"line": "The town belongs to a mages' tower elsewhere, and a steward runs it in the tower's name.",
+"house": "none yet",
+"weight": 1,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "mages",
+"way": "steward",
+"band": "large",
+"name": "Tower Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Tower Steward",
+"line": "The city belongs to a mages' tower elsewhere, and a steward runs it in the tower's name.",
+"house": "none yet",
+"weight": 1,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "artisans",
+"way": "crown",
+"band": "small",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "a craft family owns a workshop, not the land",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "artisans",
+"way": "crown",
+"band": "town",
+"name": "Artisan Lord",
+"female_name": "Artisan Lady",
+"share": 1,
+"never": false,
+"ruler": "Artisan Lord",
+"ruler_female": "Artisan Lady",
+"line": "One family rules the town, parent to child, and the guilds stand behind it.",
+"house": "none yet",
+"weight": 1,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "artisans",
+"way": "crown",
+"band": "large",
+"name": "Artisan King",
+"female_name": "Artisan Queen",
+"share": 1,
+"never": false,
+"ruler": "Artisan King",
+"ruler_female": "Artisan Queen",
+"line": "The crown passes down in one family, and the city's guilds stand behind it.",
+"house": "Royal seat",
+"houses": [
+{
+"name": "Royal seat",
+"sizes": [
+"city",
+"metropolis"
+]
+}
+],
+"weight": 1,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "artisans",
+"way": "office",
+"band": "small",
+"name": "Guild Warden",
+"share": 1,
+"never": false,
+"ruler": "Warden",
+"line": "The craftsfolk choose one master to decide for the village.",
+"house": "none yet",
+"weight": 6,
+"pick": "only",
+"tiers": [
+"village"
+],
+"by_hand_tiers": [
+"thorp",
+"hamlet"
+],
+"share_by_tier": {
+"village": 1
+}
+},
+{
+"power": "artisans",
+"way": "office",
+"band": "town",
+"name": "High Guildmaster",
+"share": 1,
+"never": false,
+"ruler": "High Guildmaster",
+"line": "The guilds choose one master to stand over them all and govern the town.",
+"house": "none yet",
+"weight": 4,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "artisans",
+"way": "office",
+"band": "large",
+"name": "High Guildmaster",
+"share": 1,
+"never": false,
+"ruler": "High Guildmaster",
+"line": "The guilds of the city choose one master to govern, and can choose another.",
+"house": "none yet",
+"weight": 4,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "artisans",
+"way": "council",
+"band": "small",
+"name": "Guild Council",
+"share": 1,
+"never": false,
+"ruler": "First Guildmaster",
+"line": "The masters of the village's few crafts settle its business between them.",
+"house": "none yet",
+"weight": 10,
+"pick": "only",
+"tiers": [
+"village"
+],
+"by_hand_tiers": [
+"thorp",
+"hamlet"
+],
+"share_by_tier": {
+"village": 1
+}
+},
+{
+"power": "artisans",
+"way": "council",
+"band": "town",
+"name": "Guild Council",
+"share": 1,
+"never": false,
+"ruler": "First Guildmaster",
+"line": "Each guild sends its master, and the richer the guild, the more say it has.",
+"house": "Guild governance",
+"houses": [
+{
+"name": "Guild governance",
+"sizes": [
+"town"
+]
+}
+],
+"weight": 10,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "artisans",
+"way": "council",
+"band": "large",
+"name": "Guild Council",
+"share": {
+"per_thousand": 500
+},
+"never": false,
+"ruler": "First Guildmaster",
+"line": "The heads of the guilds run the city, and each looks after its own craft.",
+"house": "Guild consortium",
+"houses": [
+{
+"name": "Guild consortium",
+"sizes": [
+"city"
+]
+}
+],
+"weight": 10,
+"pick": "size",
+"tiers": [
+"city"
+],
+"share_by_tier": {
+"city": 1
+}
+},
+{
+"power": "artisans",
+"way": "council",
+"band": "large",
+"name": "Grand Guild Council",
+"share": {
+"per_thousand": 500
+},
+"never": false,
+"ruler": "First Guildmaster",
+"line": "The heads of the greatest guilds run the metropolis, and the richer the guild, the more say it has.",
+"house": "Guild consortium",
+"houses": [
+{
+"name": "Guild consortium",
+"sizes": [
+"metropolis"
+]
+}
+],
+"weight": 10,
+"pick": "size",
+"tiers": [
+"metropolis"
+],
+"share_by_tier": {
+"metropolis": 1
+}
+},
+{
+"power": "artisans",
+"way": "assembly",
+"band": "small",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "the crafts of a village fit round one table",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "artisans",
+"way": "assembly",
+"band": "town",
+"name": "Guild Assembly",
+"share": 1,
+"never": false,
+"ruler": "Speaker of the Assembly",
+"line": "Every master of every craft has a vote, the candle-maker as much as the goldsmith.",
+"house": "none yet",
+"weight": 8,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "artisans",
+"way": "assembly",
+"band": "large",
+"name": "Guild Assembly",
+"share": 1,
+"never": false,
+"ruler": "Speaker of the Assembly",
+"line": "Every master of every craft has a vote, and the hall is never quiet.",
+"house": "none yet",
+"weight": 8,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "artisans",
+"way": "steward",
+"band": "small",
+"name": "Guild Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Guild Steward",
+"line": "A guild elsewhere owns the workshops here, and its steward runs the village.",
+"house": "none yet",
+"weight": 4,
+"pick": "only",
+"tiers": [
+"village"
+],
+"by_hand_tiers": [
+"thorp",
+"hamlet"
+],
+"share_by_tier": {
+"village": 1
+}
+},
+{
+"power": "artisans",
+"way": "steward",
+"band": "town",
+"name": "Guild Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Guild Steward",
+"line": "A great guild elsewhere owns the town's workshops, and its steward governs in the guild's name.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "artisans",
+"way": "steward",
+"band": "large",
+"name": "Guild Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Guild Steward",
+"line": "A great guild elsewhere owns the city's workshops, and its steward governs in the guild's name.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "folk",
+"way": "crown",
+"band": "small",
+"name": "Chieftain",
+"share": 1,
+"never": false,
+"ruler": "Chieftain",
+"line": "The same family has led this place for as long as anyone remembers.",
+"house": "none yet",
+"weight": 1,
+"pick": "only",
+"tiers": [
+"thorp",
+"hamlet",
+"village"
+],
+"share_by_tier": {
+"thorp": 1,
+"hamlet": 1,
+"village": 1
+}
+},
+{
+"power": "folk",
+"way": "crown",
+"band": "town",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "a family that rules a town by blood is the Gentry",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "folk",
+"way": "crown",
+"band": "large",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "a family that rules a city by blood is the Nobility",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "folk",
+"way": "office",
+"band": "small",
+"name": "Headman's Authority",
+"female_name": "Headwoman's Authority",
+"share": {
+"per_thousand": 883
+},
+"never": false,
+"ruler": "Headman",
+"ruler_female": "Headwoman",
+"line": "One respected person settles the disputes and speaks for everyone.",
+"house": "Household elder; Village headman",
+"houses": [
+{
+"name": "Household elder",
+"sizes": [
+"thorp"
+]
+},
+{
+"name": "Village headman",
+"sizes": [
+"hamlet",
+"village"
+]
+}
+],
+"weight": 8,
+"pick": "share",
+"tiers": [
+"thorp",
+"hamlet",
+"village"
+],
+"share_by_tier": {
+"thorp": 1,
+"hamlet": 1,
+"village": {
+"per_thousand": 650
+}
+},
+"roll_share_by_tier": {
+"thorp": 1,
+"hamlet": 1,
+"village": {
+"per_thousand": 650
+}
+}
+},
+{
+"power": "folk",
+"way": "office",
+"band": "small",
+"name": "Elected Overseer",
+"share": {
+"per_thousand": 117
+},
+"never": false,
+"ruler": "Overseer",
+"line": "The village elects one of its own to settle disputes and share out the work.",
+"house": "Village reeve",
+"houses": [
+{
+"name": "Village reeve",
+"sizes": [
+"village"
+],
+"printed": "Village overseer"
+}
+],
+"weight": 8,
+"pick": "share",
+"tiers": [
+"village"
+],
+"share_by_tier": {
+"village": {
+"per_thousand": 350
+}
+},
+"roll_share_by_tier": {
+"village": {
+"per_thousand": 350
+}
+}
+},
+{
+"power": "folk",
+"way": "office",
+"band": "town",
+"name": "Town Mayor",
+"share": 1,
+"never": false,
+"ruler": "Mayor",
+"line": "The townsfolk choose a mayor, and the mayor runs the town.",
+"house": "Mayor and council",
+"houses": [
+{
+"name": "Mayor and council",
+"sizes": [
+"town"
+]
+}
+],
+"weight": 7,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "folk",
+"way": "office",
+"band": "large",
+"name": "City Mayor",
+"share": 1,
+"never": false,
+"ruler": "Mayor",
+"line": "The citizens choose a mayor, who runs the city through its clerks.",
+"house": "Mayor and council",
+"houses": [
+{
+"name": "Mayor and council",
+"sizes": [
+"city",
+"metropolis"
+]
+}
+],
+"weight": 6,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "folk",
+"way": "council",
+"band": "small",
+"name": "Elder Council",
+"share": 1,
+"never": false,
+"ruler": "First Elder",
+"line": "The oldest heads of the place decide things together, and people follow them out of custom.",
+"house": "Informal elder consensus; Village elder",
+"houses": [
+{
+"name": "Informal elder consensus",
+"sizes": [
+"thorp",
+"hamlet",
+"village"
+]
+},
+{
+"name": "Village elder",
+"sizes": [
+"village"
+]
+}
+],
+"weight": 10,
+"pick": "only",
+"tiers": [
+"thorp",
+"hamlet",
+"village"
+],
+"share_by_tier": {
+"thorp": 1,
+"hamlet": 1,
+"village": 1
+}
+},
+{
+"power": "folk",
+"way": "council",
+"band": "town",
+"name": "Town Council",
+"share": {
+"per_thousand": 750
+},
+"never": false,
+"ruler": "First Councillor",
+"line": "A few elected townsfolk see to the taxes, the laws and the streets.",
+"house": "Town council",
+"houses": [
+{
+"name": "Town council",
+"sizes": [
+"town"
+],
+"printed": "Council chamber"
+}
+],
+"weight": 10,
+"pick": "share",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": {
+"per_thousand": 750
+}
+},
+"roll_share_by_tier": {
+"town": {
+"per_thousand": 750
+}
+}
+},
+{
+"power": "folk",
+"way": "council",
+"band": "town",
+"name": "Council of Notables",
+"share": {
+"per_thousand": 250
+},
+"never": false,
+"ruler": "First Councillor",
+"line": "The best-known families of the town hold the seats on its council.",
+"house": "Town council",
+"houses": [
+{
+"name": "Town council",
+"sizes": [
+"town"
+],
+"printed": "Council chamber"
+}
+],
+"weight": 10,
+"pick": "share",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": {
+"per_thousand": 250
+}
+},
+"roll_share_by_tier": {
+"town": {
+"per_thousand": 250
+}
+}
+},
+{
+"power": "folk",
+"way": "council",
+"band": "large",
+"name": "City Council",
+"share": {
+"per_thousand": 471
+},
+"never": false,
+"ruler": "First Councillor",
+"line": "The council governs the city, and sees to its taxes, its laws and its streets.",
+"house": "City administration",
+"houses": [
+{
+"name": "City administration",
+"sizes": [
+"city"
+]
+}
+],
+"weight": 10,
+"pick": "size",
+"tiers": [
+"city"
+],
+"share_by_tier": {
+"city": {
+"per_thousand": 942
+}
+}
+},
+{
+"power": "folk",
+"way": "council",
+"band": "large",
+"name": "Grand Council",
+"share": {
+"per_thousand": 310
+},
+"never": false,
+"ruler": "First Councillor",
+"line": "A great council runs the metropolis, and every other office answers to it.",
+"house": "City administration",
+"houses": [
+{
+"name": "City administration",
+"sizes": [
+"metropolis"
+]
+}
+],
+"weight": 10,
+"pick": "share",
+"tiers": [
+"metropolis"
+],
+"share_by_tier": {
+"metropolis": {
+"per_thousand": 621
+}
+},
+"roll_share_by_tier": {
+"metropolis": {
+"per_thousand": 750
+}
+}
+},
+{
+"power": "folk",
+"way": "council",
+"band": "large",
+"name": "Senate",
+"share": {
+"per_thousand": 104
+},
+"never": false,
+"ruler": "First Senator",
+"line": "The city's leading citizens sit for life and govern together.",
+"house": "City administration",
+"houses": [
+{
+"name": "City administration",
+"sizes": [
+"metropolis"
+]
+}
+],
+"weight": 10,
+"pick": "share",
+"tiers": [
+"metropolis"
+],
+"share_by_tier": {
+"metropolis": {
+"per_thousand": 207
+}
+},
+"roll_share_by_tier": {
+"metropolis": {
+"per_thousand": 250
+}
+}
+},
+{
+"power": "folk",
+"way": "council",
+"band": "large",
+"name": "City-State Council",
+"share": {
+"per_thousand": 115
+},
+"never": false,
+"ruler": "First Councillor",
+"line": "The city answers to no lord and no crown, and its own council decides everything.",
+"house": "City-state government",
+"houses": [
+{
+"name": "City-state government",
+"sizes": [
+"city",
+"metropolis"
+]
+}
+],
+"weight": 10,
+"pick": "fact",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": {
+"per_thousand": 58
+},
+"metropolis": {
+"per_thousand": 172
+}
+},
+"fact": "the house City-state government stands"
+},
+{
+"power": "folk",
+"way": "assembly",
+"band": "small",
+"name": "Household Council",
+"share": {
+"per_thousand": 900
+},
+"never": false,
+"ruler": "Speaker of the Households",
+"line": "Every household sends its head, and every voice counts the same.",
+"house": "Head-of-household consensus",
+"houses": [
+{
+"name": "Head-of-household consensus",
+"sizes": [
+"thorp"
+]
+}
+],
+"weight": 5,
+"pick": "share",
+"tiers": [
+"thorp",
+"hamlet",
+"village"
+],
+"share_by_tier": {
+"thorp": 1,
+"hamlet": 1,
+"village": {
+"per_thousand": 700
+}
+},
+"roll_share_by_tier": {
+"thorp": 1,
+"hamlet": 1,
+"village": {
+"per_thousand": 700
+}
+}
+},
+{
+"power": "folk",
+"way": "assembly",
+"band": "small",
+"name": "Commons Assembly",
+"share": {
+"per_thousand": 100
+},
+"never": false,
+"ruler": "Speaker of the Assembly",
+"line": "Everyone grown may come, speak and vote, with land or without.",
+"house": "none yet",
+"weight": 5,
+"pick": "share",
+"tiers": [
+"village"
+],
+"share_by_tier": {
+"village": {
+"per_thousand": 300
+}
+},
+"roll_share_by_tier": {
+"village": {
+"per_thousand": 300
+}
+}
+},
+{
+"power": "folk",
+"way": "assembly",
+"band": "town",
+"name": "Town Assembly",
+"share": 1,
+"never": false,
+"ruler": "Speaker of the Assembly",
+"line": "The townsfolk gather, argue and vote, and the majority decides.",
+"house": "none yet",
+"weight": 4,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "folk",
+"way": "assembly",
+"band": "large",
+"name": "City Assembly",
+"share": 1,
+"never": false,
+"ruler": "Speaker of the Assembly",
+"line": "The citizens gather, argue and vote, and the majority decides.",
+"house": "Democratic assembly",
+"houses": [
+{
+"name": "Democratic assembly",
+"sizes": [
+"city",
+"metropolis"
+]
+}
+],
+"weight": 5,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "folk",
+"way": "steward",
+"band": "small",
+"name": "Elder Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Steward",
+"line": "The land belongs to someone who lives elsewhere, and one of the elders answers for it.",
+"house": "Lord's reeve",
+"houses": [
+{
+"name": "Lord's reeve",
+"sizes": [
+"thorp"
+],
+"printed": "Lord's overseer"
+}
+],
+"weight": 2,
+"pick": "only",
+"tiers": [
+"thorp",
+"hamlet",
+"village"
+],
+"share_by_tier": {
+"thorp": 1,
+"hamlet": 1,
+"village": 1
+}
+},
+{
+"power": "folk",
+"way": "steward",
+"band": "town",
+"name": "Civic Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Civic Steward",
+"line": "The town belongs to a ruler who lives elsewhere, and one of its officials runs it in that name.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "folk",
+"way": "steward",
+"band": "large",
+"name": "Civic Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Civic Steward",
+"line": "The city belongs to a ruler who lives elsewhere, and one of its officials runs it in that name.",
+"house": "City administration",
+"houses": [
+{
+"name": "City administration",
+"sizes": [
+"city",
+"metropolis"
+]
+}
+],
+"weight": 2,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "crime",
+"way": "crown",
+"band": "small",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "closed",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "crime",
+"way": "crown",
+"band": "town",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "closed",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "crime",
+"way": "crown",
+"band": "large",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "closed",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "crime",
+"way": "office",
+"band": "small",
+"name": "Headman's Authority",
+"female_name": "Headwoman's Authority",
+"share": {
+"per_thousand": 825
+},
+"never": false,
+"ruler": "Headman",
+"ruler_female": "Headwoman",
+"line": "People still bring their disputes to the same door, and the gang decides the answers.",
+"reader_line": "One respected person settles the disputes and speaks for everyone.",
+"house": "Household elder; Village headman",
+"houses": [
+{
+"name": "Household elder",
+"sizes": [
+"thorp"
+]
+},
+{
+"name": "Village headman",
+"sizes": [
+"hamlet",
+"village"
+]
+}
+],
+"weight": 5,
+"pick": "share",
+"tiers": [
+"hamlet",
+"village"
+],
+"by_hand_tiers": [
+"thorp"
+],
+"share_by_tier": {
+"hamlet": 1,
+"village": {
+"per_thousand": 650
+}
+},
+"roll_share_by_tier": {
+"hamlet": 1,
+"village": {
+"per_thousand": 650
+}
+}
+},
+{
+"power": "crime",
+"way": "office",
+"band": "small",
+"name": "Elected Overseer",
+"share": {
+"per_thousand": 175
+},
+"never": false,
+"ruler": "Overseer",
+"line": "People still bring their disputes to the same door, and the gang decides the answers.",
+"reader_line": "The village elects one of its own to settle disputes and share out the work.",
+"house": "Village reeve",
+"houses": [
+{
+"name": "Village reeve",
+"sizes": [
+"village"
+],
+"printed": "Village overseer"
+}
+],
+"weight": 5,
+"pick": "share",
+"tiers": [
+"village"
+],
+"share_by_tier": {
+"village": {
+"per_thousand": 350
+}
+},
+"roll_share_by_tier": {
+"village": {
+"per_thousand": 350
+}
+}
+},
+{
+"power": "crime",
+"way": "office",
+"band": "town",
+"name": "Town Mayor",
+"share": 1,
+"never": false,
+"ruler": "Mayor",
+"line": "The mayor was bought before the vote.",
+"reader_line": "The townsfolk choose a mayor, and the mayor runs the town.",
+"house": "Mayor and council",
+"houses": [
+{
+"name": "Mayor and council",
+"sizes": [
+"town"
+]
+}
+],
+"weight": 5,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "crime",
+"way": "office",
+"band": "large",
+"name": "City Mayor",
+"share": 1,
+"never": false,
+"ruler": "Mayor",
+"line": "The mayor signs, and someone else decides what is put on the desk.",
+"reader_line": "The citizens choose a mayor, who runs the city through its clerks.",
+"house": "Mayor and council",
+"houses": [
+{
+"name": "Mayor and council",
+"sizes": [
+"city",
+"metropolis"
+]
+}
+],
+"weight": 5,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "crime",
+"way": "council",
+"band": "small",
+"name": "Elder Council",
+"share": 1,
+"never": false,
+"ruler": "First Elder",
+"line": "The elders still sit, and each of them owes the gang a favour.",
+"reader_line": "The oldest heads of the place decide things together, and people follow them out of custom.",
+"house": "Informal elder consensus; Village elder",
+"houses": [
+{
+"name": "Informal elder consensus",
+"sizes": [
+"thorp",
+"hamlet",
+"village"
+]
+},
+{
+"name": "Village elder",
+"sizes": [
+"village"
+]
+}
+],
+"weight": 10,
+"pick": "only",
+"tiers": [
+"hamlet",
+"village"
+],
+"by_hand_tiers": [
+"thorp"
+],
+"share_by_tier": {
+"hamlet": 1,
+"village": 1
+}
+},
+{
+"power": "crime",
+"way": "council",
+"band": "town",
+"name": "Town Council",
+"share": {
+"per_thousand": 750
+},
+"never": false,
+"ruler": "First Councillor",
+"line": "The seats on the council are bought, and the buyer sits in none of them.",
+"reader_line": "A few elected townsfolk see to the taxes, the laws and the streets.",
+"house": "Town council",
+"houses": [
+{
+"name": "Town council",
+"sizes": [
+"town"
+],
+"printed": "Council chamber"
+}
+],
+"weight": 10,
+"pick": "share",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": {
+"per_thousand": 750
+}
+},
+"roll_share_by_tier": {
+"town": {
+"per_thousand": 750
+}
+}
+},
+{
+"power": "crime",
+"way": "council",
+"band": "town",
+"name": "Council of Notables",
+"share": {
+"per_thousand": 250
+},
+"never": false,
+"ruler": "First Councillor",
+"line": "The seats on the council are bought, and the buyer sits in none of them.",
+"reader_line": "The best-known families of the town hold the seats on its council.",
+"house": "Town council",
+"houses": [
+{
+"name": "Town council",
+"sizes": [
+"town"
+],
+"printed": "Council chamber"
+}
+],
+"weight": 10,
+"pick": "share",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": {
+"per_thousand": 250
+}
+},
+"roll_share_by_tier": {
+"town": {
+"per_thousand": 250
+}
+}
+},
+{
+"power": "crime",
+"way": "council",
+"band": "large",
+"name": "City Council",
+"share": {
+"per_thousand": 471
+},
+"never": false,
+"ruler": "First Councillor",
+"line": "The council votes, and the gangs know the result the night before.",
+"reader_line": "The council governs the city, and sees to its taxes, its laws and its streets.",
+"house": "City administration",
+"houses": [
+{
+"name": "City administration",
+"sizes": [
+"city"
+]
+}
+],
+"weight": 10,
+"pick": "size",
+"tiers": [
+"city"
+],
+"share_by_tier": {
+"city": {
+"per_thousand": 942
+}
+}
+},
+{
+"power": "crime",
+"way": "council",
+"band": "large",
+"name": "Grand Council",
+"share": {
+"per_thousand": 310
+},
+"never": false,
+"ruler": "First Councillor",
+"line": "The council votes, and the gangs know the result the night before.",
+"reader_line": "A great council runs the metropolis, and every other office answers to it.",
+"house": "City administration",
+"houses": [
+{
+"name": "City administration",
+"sizes": [
+"metropolis"
+]
+}
+],
+"weight": 10,
+"pick": "share",
+"tiers": [
+"metropolis"
+],
+"share_by_tier": {
+"metropolis": {
+"per_thousand": 621
+}
+},
+"roll_share_by_tier": {
+"metropolis": {
+"per_thousand": 750
+}
+}
+},
+{
+"power": "crime",
+"way": "council",
+"band": "large",
+"name": "Senate",
+"share": {
+"per_thousand": 104
+},
+"never": false,
+"ruler": "First Senator",
+"line": "The council votes, and the gangs know the result the night before.",
+"reader_line": "The city's leading citizens sit for life and govern together.",
+"house": "City administration",
+"houses": [
+{
+"name": "City administration",
+"sizes": [
+"metropolis"
+]
+}
+],
+"weight": 10,
+"pick": "share",
+"tiers": [
+"metropolis"
+],
+"share_by_tier": {
+"metropolis": {
+"per_thousand": 207
+}
+},
+"roll_share_by_tier": {
+"metropolis": {
+"per_thousand": 250
+}
+}
+},
+{
+"power": "crime",
+"way": "council",
+"band": "large",
+"name": "City-State Council",
+"share": {
+"per_thousand": 115
+},
+"never": false,
+"ruler": "First Councillor",
+"line": "The council votes, and the gangs know the result the night before.",
+"reader_line": "The city answers to no lord and no crown, and its own council decides everything.",
+"house": "City-state government",
+"houses": [
+{
+"name": "City-state government",
+"sizes": [
+"city",
+"metropolis"
+]
+}
+],
+"weight": 10,
+"pick": "fact",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": {
+"per_thousand": 58
+},
+"metropolis": {
+"per_thousand": 172
+}
+},
+"fact": "the house City-state government stands"
+},
+{
+"power": "crime",
+"way": "assembly",
+"band": "small",
+"name": "Household Council",
+"share": {
+"per_thousand": 700
+},
+"never": false,
+"ruler": "Speaker of the Households",
+"line": "The households still vote, and they know who is counting.",
+"reader_line": "Every household sends its head, and every voice counts the same.",
+"house": "none yet",
+"weight": 2,
+"pick": "share",
+"tiers": [
+"village"
+],
+"share_by_tier": {
+"village": {
+"per_thousand": 700
+}
+},
+"roll_share_by_tier": {
+"village": {
+"per_thousand": 700
+}
+}
+},
+{
+"power": "crime",
+"way": "assembly",
+"band": "small",
+"name": "Commons Assembly",
+"share": {
+"per_thousand": 300
+},
+"never": false,
+"ruler": "Speaker of the Assembly",
+"line": "The households still vote, and they know who is counting.",
+"reader_line": "Everyone grown may come, speak and vote, with land or without.",
+"house": "none yet",
+"weight": 2,
+"pick": "share",
+"tiers": [
+"village"
+],
+"share_by_tier": {
+"village": {
+"per_thousand": 300
+}
+},
+"roll_share_by_tier": {
+"village": {
+"per_thousand": 300
+}
+}
+},
+{
+"power": "crime",
+"way": "assembly",
+"band": "town",
+"name": "Town Assembly",
+"share": 1,
+"never": false,
+"ruler": "Speaker of the Assembly",
+"line": "Anyone may vote, and the gangs count who voted for what.",
+"reader_line": "The townsfolk gather, argue and vote, and the majority decides.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "crime",
+"way": "assembly",
+"band": "large",
+"name": "City Assembly",
+"share": 1,
+"never": false,
+"ruler": "Speaker of the Assembly",
+"line": "The citizens vote, and the crime bosses pay for the crowd.",
+"reader_line": "The citizens gather, argue and vote, and the majority decides.",
+"house": "Democratic assembly",
+"houses": [
+{
+"name": "Democratic assembly",
+"sizes": [
+"city",
+"metropolis"
+]
+}
+],
+"weight": 2,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "crime",
+"way": "steward",
+"band": "small",
+"name": "Elder Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Steward",
+"line": "The steward sends the accounts to the owner and the money to the gang.",
+"reader_line": "The land belongs to someone who lives elsewhere, and one of the elders answers for it.",
+"house": "Lord's reeve",
+"houses": [
+{
+"name": "Lord's reeve",
+"sizes": [
+"thorp"
+],
+"printed": "Lord's overseer"
+}
+],
+"weight": 1,
+"pick": "only",
+"tiers": [
+"hamlet",
+"village"
+],
+"by_hand_tiers": [
+"thorp"
+],
+"share_by_tier": {
+"hamlet": 1,
+"village": 1
+}
+},
+{
+"power": "crime",
+"way": "steward",
+"band": "town",
+"name": "Civic Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Civic Steward",
+"line": "The steward sends the accounts to the owner and the money to the gangs.",
+"reader_line": "The town belongs to a ruler who lives elsewhere, and one of its officials runs it in that name.",
+"house": "none yet",
+"weight": 2,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "crime",
+"way": "steward",
+"band": "large",
+"name": "Civic Stewardship",
+"share": 1,
+"never": false,
+"ruler": "Civic Steward",
+"line": "The steward sends the accounts to the owner and the money to the crime bosses.",
+"reader_line": "The city belongs to a ruler who lives elsewhere, and one of its officials runs it in that name.",
+"house": "City administration",
+"houses": [
+{
+"name": "City administration",
+"sizes": [
+"city",
+"metropolis"
+]
+}
+],
+"weight": 2,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "occupiers",
+"way": "crown",
+"band": "small",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "a conqueror who takes the crown is the new lord, and the occupation is over",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "occupiers",
+"way": "crown",
+"band": "town",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "a conqueror who takes the crown is the new lord, and the occupation is over",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "occupiers",
+"way": "crown",
+"band": "large",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "a conqueror who takes the crown is the new king or queen, and the occupation is over",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "occupiers",
+"way": "office",
+"band": "small",
+"name": "Occupation Authority",
+"share": 1,
+"never": false,
+"ruler": "Occupation Captain",
+"line": "An officer of the occupying force gives the orders, and the old ways last only where the occupiers allow them.",
+"house": "none yet",
+"weight": 10,
+"pick": "only",
+"tiers": [
+"thorp",
+"hamlet",
+"village"
+],
+"share_by_tier": {
+"thorp": 1,
+"hamlet": 1,
+"village": 1
+}
+},
+{
+"power": "occupiers",
+"way": "office",
+"band": "town",
+"name": "Occupation Authority",
+"share": 1,
+"never": false,
+"ruler": "Occupation Governor",
+"line": "An officer of the occupying force governs, and the old laws stand only where the occupiers allow them.",
+"house": "none yet",
+"weight": 10,
+"pick": "only",
+"tiers": [
+"town"
+],
+"share_by_tier": {
+"town": 1
+}
+},
+{
+"power": "occupiers",
+"way": "office",
+"band": "large",
+"name": "Occupation Authority",
+"share": 1,
+"never": false,
+"ruler": "Occupation Governor",
+"line": "An officer of the occupying force governs, and the old laws stand only where the occupiers allow them.",
+"house": "none yet",
+"weight": 10,
+"pick": "only",
+"tiers": [
+"city",
+"metropolis"
+],
+"share_by_tier": {
+"city": 1,
+"metropolis": 1
+}
+},
+{
+"power": "occupiers",
+"way": "council",
+"band": "small",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "an occupation has one government at every size, and one officer gives its orders",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "occupiers",
+"way": "council",
+"band": "town",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "an occupation has one government at every size, and one officer gives its orders",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "occupiers",
+"way": "council",
+"band": "large",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "an occupation has one government at every size, and one officer gives its orders",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "occupiers",
+"way": "assembly",
+"band": "small",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "nobody is asked",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "occupiers",
+"way": "assembly",
+"band": "town",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "nobody is asked",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "occupiers",
+"way": "assembly",
+"band": "large",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "nobody is asked",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "occupiers",
+"way": "steward",
+"band": "small",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "the officer already answers to a ruler elsewhere, and one name says it",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "occupiers",
+"way": "steward",
+"band": "town",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "the officer already answers to a ruler elsewhere, and one name says it",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+},
+{
+"power": "occupiers",
+"way": "steward",
+"band": "large",
+"name": null,
+"share": 0,
+"never": true,
+"never_why": "the officer already answers to a ruler elsewhere, and one name says it",
+"ruler": null,
+"line": null,
+"house": null,
+"weight": 0
+}
+],
+"crisis": [
+{
+"crisis": "siege",
+"key": "under_siege",
+"name": "War Council",
+"power_rule": "the power that holds the seat",
+"ruler": null,
+"ruler_rule": "the standing ruler keeps the standing title",
+"line": "Until the siege ends, a few people decide everything, from the watch to the bread.",
+"ends_when": "the siege leaves the record; the standing government is back, with no new roll",
+"when": "always",
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+]
+},
+{
+"crisis": "war",
+"key": "wartime",
+"name": "War Council",
+"power_rule": "the power that holds the seat",
+"ruler": null,
+"ruler_rule": "the standing ruler keeps the standing title",
+"line": "Until the war ends, a few people decide who fights and what is spared for it.",
+"ends_when": "the war leaves the record; the standing government is back, with no new roll",
+"when": "always",
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+]
+},
+{
+"crisis": "plague",
+"key": "plague_onset",
+"name": "Quarantine Council",
+"power_rule": "the power that holds the seat",
+"ruler": null,
+"ruler_rule": "the standing ruler keeps the standing title",
+"line": "Until the sickness passes, a few people decide who comes in and who goes out.",
+"ends_when": "the plague leaves the record; the standing government is back, with no new roll",
+"when": "always",
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+]
+},
+{
+"crisis": "famine",
+"key": "famine",
+"name": null,
+"never_why": "the standing government rules on, since the owner was promised no other",
+"power_rule": "the power that holds the seat",
+"ruler": null,
+"ruler_rule": "the standing ruler keeps the standing title",
+"line": null,
+"ends_when": null,
+"proposed": {
+"name": "Granary Council",
+"line": "Until the next harvest, a few people hold the granary keys and decide who eats.",
+"sizes": [
+"town",
+"city",
+"metropolis"
+],
+"when": "only on the owner's yes, and then always where a granary stands",
+"ends_when": "the famine leaves the record"
+}
+},
+{
+"crisis": "succession void",
+"key": "succession_void",
+"name": "Regency",
+"power_rule": "the power that holds the seat",
+"ruler": "Regent",
+"ruler_rule": "only over a crown; an empty office or stewardship keeps its name and is kept by an \"Acting Mayor\" and the like; a council or an assembly rules on",
+"line": "The ruler is gone and no heir is agreed, so a regent governs until one is.",
+"ends_when": "an heir is agreed and the empty seat leaves the record; the crown is back, with no new roll",
+"when": "always over a crown, never over any other way",
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+]
+},
+{
+"crisis": "uprising",
+"key": "slave_revolt",
+"name": null,
+"never_why": "the standing government rules on, and part of the place no longer obeys it",
+"power_rule": "the power that holds the seat",
+"ruler": null,
+"ruler_rule": "the standing ruler keeps the standing title",
+"line": null,
+"ends_when": null
+},
+{
+"crisis": "insurgency",
+"key": "insurgency",
+"name": null,
+"never_why": "the insurgents want this government's seat, so it must stand there for them to want",
+"power_rule": "the power that holds the seat",
+"ruler": null,
+"ruler_rule": "the standing ruler keeps the standing title",
+"line": null,
+"ends_when": null
+},
+{
+"crisis": "occupation",
+"key": "occupied",
+"name": "Occupation Authority",
+"in_grid": "occupiers/office",
+"power_rule": "The Occupiers hold the seat; the standing holder and its government lie underneath",
+"ruler": "Occupation Captain (thorp, hamlet, village); Occupation Governor (town and larger)",
+"ruler_by_band": {
+"small": "Occupation Captain",
+"town": "Occupation Governor",
+"large": "Occupation Governor"
+},
+"line": "as in the grid, by size",
+"ends_when": "the occupation leaves the record; the standing holder and its government are back, with no new roll",
+"when": "always",
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+]
+},
+{
+"crisis": "every other crisis",
+"key": null,
+"name": null,
+"never_why": "these press on a government and replace none",
+"power_rule": "the power that holds the seat",
+"ruler": null,
+"ruler_rule": "the standing ruler keeps the standing title",
+"line": null,
+"ends_when": null
+}
+],
+"crisis_order": [
+"occupied",
+"under_siege",
+"wartime",
+"plague_onset",
+"succession_void"
+],
+"taste": {
+"nobility": {
+"crown": 10,
+"office": 4,
+"council": 4,
+"assembly": 1,
+"steward": 6
+},
+"merchants": {
+"crown": 2,
+"office": 6,
+"council": 10,
+"assembly": 4,
+"steward": 3
+},
+"religion": {
+"crown": 2,
+"office": 10,
+"council": 6,
+"assembly": 2,
+"steward": 3
+},
+"military": {
+"crown": 3,
+"office": 10,
+"council": 6,
+"assembly": 2,
+"steward": 3
+},
+"mages": {
+"crown": 3,
+"office": 6,
+"council": 10,
+"assembly": 3,
+"steward": 2
+},
+"artisans": {
+"crown": 1,
+"office": 5,
+"council": 10,
+"assembly": 8,
+"steward": 3
+},
+"folk": {
+"crown": 2,
+"office": 7,
+"council": 10,
+"assembly": 5,
+"steward": 2
+},
+"crime": {
+"crown": 0,
+"office": 5,
+"council": 10,
+"assembly": 2,
+"steward": 2
+},
+"occupiers": {
+"crown": 0,
+"office": 10,
+"council": 0,
+"assembly": 0,
+"steward": 0
+}
+},
+"rows": {
+"ways": [
+"crown",
+"office",
+"council",
+"assembly",
+"steward"
+],
+"nobility": {
+"hamlet": [
+54,
+0,
+0,
+0,
+46
+],
+"village": [
+54,
+0,
+0,
+0,
+46
+],
+"town": [
+40,
+17,
+17,
+0,
+26
+],
+"city": [
+42,
+18,
+18,
+6,
+16
+],
+"metropolis": [
+42,
+18,
+18,
+6,
+16
+]
+},
+"merchants": {
+"hamlet": [
+0,
+36,
+44,
+0,
+20
+],
+"village": [
+8,
+32,
+42,
+0,
+18
+],
+"town": [
+8,
+22,
+42,
+18,
+10
+],
+"city": [
+8,
+22,
+42,
+18,
+10
+],
+"metropolis": [
+8,
+22,
+42,
+18,
+10
+]
+},
+"religion": {
+"hamlet": [
+0,
+52,
+26,
+8,
+14
+],
+"village": [
+8,
+48,
+24,
+8,
+12
+],
+"town": [
+10,
+43,
+29,
+8,
+10
+],
+"city": [
+12,
+40,
+30,
+8,
+10
+],
+"metropolis": [
+12,
+40,
+30,
+8,
+10
+]
+},
+"military": {
+"hamlet": [
+0,
+52,
+30,
+0,
+18
+],
+"village": [
+11,
+52,
+24,
+0,
+13
+],
+"town": [
+13,
+41,
+26,
+8,
+12
+],
+"city": [
+14,
+40,
+26,
+8,
+12
+],
+"metropolis": [
+14,
+40,
+26,
+8,
+12
+]
+},
+"mages": {
+"village": [
+16,
+32,
+42,
+0,
+10
+],
+"town": [
+12,
+27,
+43,
+12,
+6
+],
+"city": [
+12,
+25,
+44,
+13,
+6
+],
+"metropolis": [
+12,
+25,
+44,
+13,
+6
+]
+},
+"artisans": {
+"village": [
+0,
+30,
+50,
+0,
+20
+],
+"town": [
+5,
+17,
+40,
+30,
+8
+],
+"city": [
+5,
+17,
+40,
+30,
+8
+],
+"metropolis": [
+5,
+17,
+40,
+30,
+8
+]
+},
+"crime": {
+"hamlet": [
+0,
+30,
+55,
+0,
+15
+],
+"village": [
+0,
+28,
+54,
+10,
+8
+],
+"town": [
+0,
+24,
+52,
+12,
+12
+],
+"city": [
+0,
+24,
+52,
+12,
+12
+],
+"metropolis": [
+0,
+24,
+52,
+12,
+12
+]
+},
+"folk": {
+"thorp": [
+6,
+31,
+33,
+24,
+6
+],
+"hamlet": [
+6,
+30,
+37,
+18,
+9
+],
+"village": [
+5,
+30,
+38,
+18,
+9
+],
+"town": [
+0,
+29,
+43,
+18,
+10
+],
+"city": [
+0,
+26,
+43,
+22,
+9
+],
+"metropolis": [
+0,
+26,
+43,
+22,
+9
+]
+},
+"occupiers": {
+"thorp": [
+0,
+100,
+0,
+0,
+0
+],
+"hamlet": [
+0,
+100,
+0,
+0,
+0
+],
+"village": [
+0,
+100,
+0,
+0,
+0
+],
+"town": [
+0,
+100,
+0,
+0,
+0
+],
+"city": [
+0,
+100,
+0,
+0,
+0
+],
+"metropolis": [
+0,
+100,
+0,
+0,
+0
+]
+}
+},
+"rows_by_hand": {
+"merchants": {
+"thorp": [
+0,
+36,
+44,
+0,
+20
+]
+},
+"religion": {
+"thorp": [
+0,
+57,
+28,
+0,
+15
+]
+},
+"military": {
+"thorp": [
+0,
+52,
+30,
+0,
+18
+]
+},
+"mages": {
+"hamlet": [
+0,
+38,
+50,
+0,
+12
+],
+"thorp": [
+0,
+38,
+50,
+0,
+12
+]
+},
+"artisans": {
+"hamlet": [
+0,
+30,
+50,
+0,
+20
+],
+"thorp": [
+0,
+30,
+50,
+0,
+20
+]
+},
+"crime": {
+"thorp": [
+0,
+30,
+55,
+0,
+15
+]
+}
+},
+"row_military_town_without_soldiers": [
+14,
+45,
+28,
+0,
+13
+],
+"today": [
+{
+"name": "Elder Council",
+"power": "folk",
+"way": "council",
+"band": "small",
+"bands": [
+"small"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "Free Elder Council",
+"power": "folk",
+"way": "council",
+"band": "small",
+"bands": [
+"small"
+],
+"sizes": [
+"hamlet"
+],
+"kept": false,
+"new_name": "Elder Council"
+},
+{
+"name": "Elder Consensus",
+"power": "folk",
+"way": "council",
+"band": "small",
+"bands": [
+"small"
+],
+"sizes": [
+"hamlet"
+],
+"kept": false,
+"new_name": "Elder Council"
+},
+{
+"name": "Household Council",
+"power": "folk",
+"way": "assembly",
+"band": "small",
+"bands": [
+"small"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village"
+],
+"kept": true,
+"new_name": null,
+"note": "the one council among the assemblies: every household has a seat"
+},
+{
+"name": "Headman's Authority",
+"power": "folk",
+"way": "office",
+"band": "small",
+"bands": [
+"small"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village"
+],
+"kept": true,
+"new_name": null,
+"note": "Headwoman's Authority under a woman"
+},
+{
+"name": "Elected Reeve",
+"power": "folk",
+"way": "office",
+"band": "small",
+"bands": [
+"small"
+],
+"sizes": [
+"village"
+],
+"kept": false,
+"new_name": "Elected Overseer",
+"note": "its house is printed Village overseer already"
+},
+{
+"name": "Commons Assembly",
+"power": "folk",
+"way": "assembly",
+"band": "small",
+"bands": [
+"small"
+],
+"sizes": [
+"village"
+],
+"kept": true,
+"new_name": null,
+"note": "in a village only from now on"
+},
+{
+"name": "Town Mayor",
+"power": "folk",
+"way": "office",
+"band": "town",
+"bands": [
+"town"
+],
+"sizes": [
+"town"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "Town Council",
+"power": "folk",
+"way": "council",
+"band": "town",
+"bands": [
+"town"
+],
+"sizes": [
+"town"
+],
+"kept": true,
+"new_name": null,
+"note": "its house is printed Council chamber"
+},
+{
+"name": "City Council",
+"power": "folk",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"city"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "Grand Council",
+"power": "folk",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"metropolis"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "City-State Council",
+"power": "folk",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"city",
+"metropolis"
+],
+"kept": true,
+"new_name": null,
+"note": "only where the house City-state government stands"
+},
+{
+"name": "Mixed Council",
+"power": "folk",
+"way": "council",
+"band": "small",
+"bands": [
+"small",
+"town",
+"large"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+],
+"kept": false,
+"new_name": "Elder Council / Town Council / City Council / Grand Council",
+"new_name_by_size": {
+"thorp": "Elder Council",
+"hamlet": "Elder Council",
+"village": "Elder Council",
+"town": "Town Council",
+"city": "City Council",
+"metropolis": "Grand Council"
+}
+},
+{
+"name": "Democratic assembly",
+"power": "folk",
+"way": "assembly",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"city",
+"metropolis"
+],
+"kept": false,
+"new_name": "City Assembly",
+"note": "the name stays a house's",
+"printed": "Democratic Assembly"
+},
+{
+"name": "Workers' Assembly",
+"power": "folk",
+"way": "assembly",
+"band": "town",
+"bands": [
+"town"
+],
+"sizes": [
+"town"
+],
+"kept": false,
+"new_name": "Town Assembly"
+},
+{
+"name": "Grand Commons Assembly",
+"power": "folk",
+"way": "assembly",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"city",
+"metropolis"
+],
+"kept": false,
+"new_name": "City Assembly"
+},
+{
+"name": "Council of Notables",
+"power": "folk",
+"way": "council",
+"band": "town",
+"bands": [
+"town"
+],
+"sizes": [
+"town"
+],
+"kept": true,
+"new_name": null,
+"note": "honest Officials and Organized Crime draw it in the same share",
+"also": [
+"crime"
+]
+},
+{
+"name": "Senate",
+"power": "folk",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"metropolis"
+],
+"kept": true,
+"new_name": null,
+"note": "honest Officials and Organized Crime draw it in the same share",
+"also": [
+"crime"
+]
+},
+{
+"name": "Council of Aldermen",
+"power": "folk",
+"way": "council",
+"band": "town",
+"bands": [
+"town"
+],
+"sizes": [
+"town"
+],
+"kept": false,
+"new_name": "Council of Notables",
+"note": "read as Council of Notables already",
+"also": [
+"crime"
+]
+},
+{
+"name": "Feudal Stewardship",
+"power": "nobility",
+"way": "steward",
+"band": "small",
+"bands": [
+"small",
+"town"
+],
+"sizes": [
+"hamlet",
+"village",
+"town"
+],
+"kept": true,
+"new_name": null,
+"note": "a saved thorp keeps it; a new thorp gets Elder Stewardship"
+},
+{
+"name": "Feudal Appointee",
+"power": "nobility",
+"way": "office",
+"band": "town",
+"bands": [
+"town"
+],
+"sizes": [
+"town"
+],
+"kept": false,
+"new_name": "Noble Governorship",
+"note": "its own sentence says that a lord's official governs and can be dismissed: an office"
+},
+{
+"name": "Noble Governorship",
+"power": "nobility",
+"way": "office",
+"band": "town",
+"bands": [
+"town",
+"large"
+],
+"sizes": [
+"town",
+"city",
+"metropolis"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "Ducal Governorship",
+"power": "nobility",
+"way": "office",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"metropolis"
+],
+"kept": false,
+"new_name": "Noble Governorship"
+},
+{
+"name": "Royal Authority",
+"power": "nobility",
+"way": "crown",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"city",
+"metropolis"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "Noble Regency",
+"power": "nobility",
+"way": "crown",
+"band": "small",
+"bands": [
+"small",
+"town",
+"large"
+],
+"sizes": [
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+],
+"kept": false,
+"new_name": "Regency",
+"note": "the crown while it stands empty: a crisis government now"
+},
+{
+"name": "Militia Command",
+"power": "military",
+"way": "office",
+"band": "small",
+"bands": [
+"small"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "Garrison Command",
+"power": "military",
+"way": "office",
+"band": "town",
+"bands": [
+"town"
+],
+"sizes": [
+"town"
+],
+"kept": true,
+"new_name": null,
+"note": "only where a garrison stands"
+},
+{
+"name": "Military Council",
+"power": "military",
+"way": "council",
+"band": "small",
+"bands": [
+"small",
+"town",
+"large"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "Military City Council",
+"power": "military",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"city"
+],
+"kept": false,
+"new_name": "Military Council"
+},
+{
+"name": "Grand Military Council",
+"power": "military",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"metropolis"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "Priestly Guidance",
+"power": "religion",
+"way": "office",
+"band": "small",
+"bands": [
+"small"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "Temple Council",
+"power": "religion",
+"way": "council",
+"band": "small",
+"bands": [
+"small",
+"town"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "High Temple Council",
+"power": "religion",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"city",
+"metropolis"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "Theocratic Council",
+"power": "religion",
+"way": "council",
+"band": "town",
+"bands": [
+"town"
+],
+"sizes": [
+"town"
+],
+"kept": false,
+"new_name": "Temple Council"
+},
+{
+"name": "High Theocratic Council",
+"power": "religion",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"metropolis"
+],
+"kept": false,
+"new_name": "High Temple Council"
+},
+{
+"name": "Church Council",
+"power": "religion",
+"way": "council",
+"band": "town",
+"bands": [
+"town"
+],
+"sizes": [
+"town"
+],
+"kept": false,
+"new_name": "Temple Council",
+"note": "read as Temple Council already"
+},
+{
+"name": "Ecclesiastical Council",
+"power": "religion",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"city",
+"metropolis"
+],
+"kept": false,
+"new_name": "High Temple Council",
+"note": "read as High Temple Council already"
+},
+{
+"name": "Merchant Council",
+"power": "merchants",
+"way": "council",
+"band": "small",
+"bands": [
+"small",
+"town",
+"large"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "Merchant City Council",
+"power": "merchants",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"city"
+],
+"kept": false,
+"new_name": "Merchant Council"
+},
+{
+"name": "Grand Merchant Senate",
+"power": "merchants",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"metropolis"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "Merchant oligarchy",
+"power": "merchants",
+"way": "council",
+"band": "town",
+"bands": [
+"town",
+"large"
+],
+"sizes": [
+"town",
+"city",
+"metropolis"
+],
+"kept": false,
+"new_name": "Merchant Council / Grand Merchant Senate",
+"new_name_by_size": {
+"town": "Merchant Council",
+"city": "Merchant Council",
+"metropolis": "Grand Merchant Senate"
+},
+"note": "the name stays a house's",
+"printed": "Merchant Oligarchy"
+},
+{
+"name": "Grand Merchant Oligarchy",
+"power": "merchants",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"metropolis"
+],
+"kept": false,
+"new_name": "Grand Merchant Senate"
+},
+{
+"name": "Merchant Guild Council",
+"power": "merchants",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"city"
+],
+"kept": false,
+"new_name": "Merchant Council",
+"note": "a saved place keeps the Merchants in its seat; in a new one the house Guild consortium speaks for the Artisans"
+},
+{
+"name": "Grand Guild Consortium",
+"power": "merchants",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"metropolis"
+],
+"kept": false,
+"new_name": "Grand Merchant Senate",
+"note": "a saved place keeps the Merchants in its seat; in a new one the house Guild consortium speaks for the Artisans"
+},
+{
+"name": "Guild Council",
+"power": "artisans",
+"way": "council",
+"band": "small",
+"bands": [
+"small",
+"town",
+"large"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "Guild Authority",
+"power": "artisans",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"city"
+],
+"kept": false,
+"new_name": "Guild Council"
+},
+{
+"name": "Grand Guild Council",
+"power": "artisans",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"metropolis"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "Guildmasters' Moot",
+"power": "artisans",
+"way": "council",
+"band": "small",
+"bands": [
+"small"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village"
+],
+"kept": false,
+"new_name": "Guild Council"
+},
+{
+"name": "Guildhall Council",
+"power": "artisans",
+"way": "council",
+"band": "town",
+"bands": [
+"town"
+],
+"sizes": [
+"town"
+],
+"kept": false,
+"new_name": "Guild Council"
+},
+{
+"name": "Grand Guild Assembly",
+"power": "artisans",
+"way": "assembly",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"city",
+"metropolis"
+],
+"kept": false,
+"new_name": "Guild Assembly"
+},
+{
+"name": "Arcane Council",
+"power": "mages",
+"way": "council",
+"band": "small",
+"bands": [
+"small",
+"town",
+"large"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "Arcane Senate",
+"power": "mages",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"metropolis"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "Grand Arcane Council",
+"power": "mages",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"city",
+"metropolis"
+],
+"kept": false,
+"new_name": "Arcane Council / Arcane Senate",
+"new_name_by_size": {
+"city": "Arcane Council",
+"metropolis": "Arcane Senate"
+}
+},
+{
+"name": "Circle of Adepts",
+"power": "mages",
+"way": "council",
+"band": "small",
+"bands": [
+"small"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village"
+],
+"kept": false,
+"new_name": "Arcane Council"
+},
+{
+"name": "Council of Syndics",
+"power": "crime",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"city"
+],
+"kept": false,
+"new_name": "City Council",
+"note": "read on saved places alone"
+},
+{
+"name": "Corrupt Council",
+"power": "crime",
+"way": "council",
+"band": "small",
+"bands": [
+"small",
+"town"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town"
+],
+"kept": false,
+"new_name": "Elder Council / Town Council",
+"new_name_by_size": {
+"thorp": "Elder Council",
+"hamlet": "Elder Council",
+"village": "Elder Council",
+"town": "Town Council"
+},
+"note": "read on saved places alone"
+},
+{
+"name": "Corrupt City Council",
+"power": "crime",
+"way": "council",
+"band": "town",
+"bands": [
+"town",
+"large"
+],
+"sizes": [
+"town",
+"city",
+"metropolis"
+],
+"kept": false,
+"new_name": "Town Council / City Council / Grand Council",
+"new_name_by_size": {
+"town": "Town Council",
+"city": "City Council",
+"metropolis": "Grand Council"
+},
+"note": "read on saved places alone"
+},
+{
+"name": "Shadow Senate",
+"power": "crime",
+"way": "council",
+"band": "large",
+"bands": [
+"large"
+],
+"sizes": [
+"metropolis"
+],
+"kept": false,
+"new_name": "Grand Council",
+"note": "read on saved places alone"
+},
+{
+"name": "Corrupt Oligarchy",
+"power": "crime",
+"way": "council",
+"band": "small",
+"bands": [
+"small",
+"town",
+"large"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+],
+"kept": false,
+"new_name": "Elder Council / Town Council / City Council / Grand Council",
+"new_name_by_size": {
+"thorp": "Elder Council",
+"hamlet": "Elder Council",
+"village": "Elder Council",
+"town": "Town Council",
+"city": "City Council",
+"metropolis": "Grand Council"
+},
+"note": "read on saved places alone"
+},
+{
+"name": "Shadowed Council",
+"power": "crime",
+"way": "council",
+"band": "small",
+"bands": [
+"small",
+"town",
+"large"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+],
+"kept": false,
+"new_name": "Elder Council / Town Council / City Council / Grand Council",
+"new_name_by_size": {
+"thorp": "Elder Council",
+"hamlet": "Elder Council",
+"village": "Elder Council",
+"town": "Town Council",
+"city": "City Council",
+"metropolis": "Grand Council"
+},
+"note": "read on saved places alone"
+},
+{
+"name": "Foreign Stewardship",
+"power": "occupiers",
+"way": "steward",
+"band": "small",
+"bands": [
+"small",
+"town",
+"large"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+],
+"kept": false,
+"new_name": "Occupation Authority",
+"note": "the Occupiers have one government at every size, so their steward is not born again"
+},
+{
+"name": "Foreign Administration",
+"power": "occupiers",
+"way": "steward",
+"band": "town",
+"bands": [
+"town",
+"large"
+],
+"sizes": [
+"town",
+"city",
+"metropolis"
+],
+"kept": false,
+"new_name": "Occupation Authority",
+"note": "as Foreign Stewardship"
+},
+{
+"name": "Occupation Authority",
+"power": "occupiers",
+"way": "office",
+"band": "small",
+"bands": [
+"small",
+"town",
+"large"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+],
+"kept": true,
+"new_name": null
+},
+{
+"name": "Martial Administration",
+"power": "occupiers",
+"way": "office",
+"band": "small",
+"bands": [
+"small",
+"town",
+"large"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+],
+"kept": false,
+"new_name": "Occupation Authority"
+},
+{
+"name": "<occupier's town> occupation authority",
+"power": "occupiers",
+"way": "office",
+"band": "small",
+"bands": [
+"small",
+"town",
+"large"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+],
+"kept": false,
+"new_name": "Occupation Authority",
+"note": "two fields from now on: the occupier's town beside the seat, and the government",
+"printed": "<occupier's town> Occupation Authority"
+},
+{
+"name": "War Council",
+"power": "the power that holds the seat",
+"way": "council",
+"band": "small",
+"bands": [
+"small",
+"town",
+"large"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+],
+"kept": true,
+"new_name": null,
+"note": "a crisis government: a siege or a war; no longer a power on the list",
+"crisis": true
+},
+{
+"name": "Quarantine Council",
+"power": "the power that holds the seat",
+"way": "council",
+"band": "small",
+"bands": [
+"small",
+"town",
+"large"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+],
+"kept": true,
+"new_name": null,
+"note": "a crisis government: a plague; no longer a power on the list",
+"crisis": true
+},
+{
+"name": "<form> Ascendant",
+"power": "that of the name before the word",
+"way": "that of the name before the word",
+"band": "small",
+"bands": [
+"small",
+"town",
+"large"
+],
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+],
+"kept": false,
+"new_name": "<form>",
+"note": "read without the word: power and way now stand beside the name"
+}
+],
+"powers": [
+{
+"name": "Nobility",
+"key": "nobility",
+"kind": "noble",
+"sizes": [
+"city",
+"metropolis"
+],
+"said": "the Nobility rules"
+},
+{
+"name": "Gentry",
+"key": "nobility",
+"kind": "noble",
+"sizes": [
+"town"
+],
+"said": "the Gentry rules"
+},
+{
+"name": "Manor",
+"key": "nobility",
+"kind": "noble",
+"sizes": [
+"hamlet",
+"village"
+],
+"said": "the Manor rules"
+},
+{
+"name": "Merchants",
+"key": "merchants",
+"kind": "merchant",
+"sizes": [
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+],
+"said": "the Merchants rule"
+},
+{
+"name": "Religion",
+"key": "religion",
+"kind": "religious",
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+],
+"said": "Religion rules"
+},
+{
+"name": "Military",
+"key": "military",
+"kind": "military",
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+],
+"said": "the Military rules"
+},
+{
+"name": "Mages",
+"key": "mages",
+"kind": "arcane",
+"sizes": [
+"town",
+"city",
+"metropolis"
+],
+"by_hand_sizes": [
+"thorp",
+"hamlet",
+"village"
+],
+"said": "the Mages rule",
+"note": "the forge gives them no weight below a town; a village has them by a maker's hand only"
+},
+{
+"name": "Artisans",
+"key": "artisans",
+"kind": "craft",
+"sizes": [
+"village",
+"town",
+"city",
+"metropolis"
+],
+"said": "the Artisans rule"
+},
+{
+"name": "Elders",
+"key": "folk",
+"kind": "folk",
+"sizes": [
+"thorp",
+"hamlet",
+"village"
+],
+"said": "the Elders rule",
+"note": "the holder where no other power holds the seat"
+},
+{
+"name": "Officials",
+"key": "folk",
+"kind": "folk",
+"sizes": [
+"town",
+"city",
+"metropolis"
+],
+"said": "the Officials rule",
+"note": "the holder where no other power holds the seat"
+},
+{
+"name": "Organized Crime",
+"key": "crime",
+"kind": "criminal",
+"sizes": [
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+],
+"said": "Organized Crime rules",
+"reader_name": {
+"small": "Elders",
+"town": "Officials",
+"large": "Officials"
+},
+"note": "was Thieves' Guild; its reader_name is the reader's face"
+},
+{
+"name": "The Occupiers",
+"key": "occupiers",
+"kind": "occupation",
+"sizes": [
+"thorp",
+"hamlet",
+"village",
+"town",
+"city",
+"metropolis"
+],
+"said": "the Occupiers rule",
+"note": "only while an occupation stands, and then always"
+}
+],
+"blocs": [
+{
+"name": "Resistance Network",
+"class": "movement",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "Loyalist Noble Bloc",
+"class": "bloc",
+"power": "nobility",
+"new_name": null
+},
+{
+"name": "Reform Noble Bloc",
+"class": "bloc",
+"power": "nobility",
+"new_name": null
+},
+{
+"name": "Third Bloc (Neutrals)",
+"class": "bloc",
+"power": "folk",
+"new_name": "The Undecided",
+"rename": "should"
+},
+{
+"name": "Crown Creditors (Noble Coalition)",
+"class": "bloc",
+"power": "nobility",
+"new_name": "The Crown's Creditors",
+"rename": "should"
+},
+{
+"name": "Creditor's Representative",
+"class": "bloc",
+"power": "merchants",
+"new_name": "The Creditors",
+"rename": "should"
+},
+{
+"name": "The Inquiry",
+"class": "bloc",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "Noble Claimant (Senior Line)",
+"class": "bloc",
+"power": "nobility",
+"new_name": "The Senior Line",
+"rename": "should"
+},
+{
+"name": "Noble Claimant (Reform Line)",
+"class": "bloc",
+"power": "nobility",
+"new_name": "The Rival Line",
+"rename": "should"
+},
+{
+"name": "Grain Holders",
+"class": "bloc",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "Monster Hunters / Adventurers",
+"class": "bloc",
+"power": "military",
+"new_name": "The Monster Hunters",
+"rename": "should"
+},
+{
+"name": "Commons' Reform Assembly",
+"class": "movement",
+"power": "folk",
+"new_name": "The Commons for Reform",
+"rename": "must"
+},
+{
+"name": "Journeymen's League",
+"class": "movement",
+"power": "artisans",
+"new_name": null
+},
+{
+"name": "People's Council",
+"class": "movement",
+"power": "folk",
+"new_name": "The People's Cause",
+"rename": "must"
+},
+{
+"name": "Loyalist Noble Opposition",
+"class": "movement",
+"power": "nobility",
+"new_name": null
+},
+{
+"name": "Reform Stewards' Coalition",
+"class": "movement",
+"power": "nobility",
+"new_name": "The Reforming Landholders",
+"rename": "must"
+},
+{
+"name": "Reform Movement",
+"class": "movement",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "Newcomers' Settlement",
+"class": "movement",
+"power": "folk",
+"new_name": "The Newcomers",
+"rename": "should"
+},
+{
+"name": "Departure Committee",
+"class": "movement",
+"power": "folk",
+"new_name": "The Emigrants",
+"rename": "must"
+},
+{
+"name": "Peace Movement",
+"class": "movement",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "New Faith Community",
+"class": "movement",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "Reform Congregation",
+"class": "movement",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "Conversion Enforcement Office",
+"class": "bloc",
+"power": "religion",
+"new_name": "The Enforcers of the New Faith",
+"rename": "must"
+},
+{
+"name": "Underground Old Faith",
+"class": "movement",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "Revolt Leadership",
+"class": "movement",
+"power": "folk",
+"new_name": "The Rebel Leaders",
+"rename": "must"
+},
+{
+"name": "Abolitionist Network",
+"class": "movement",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "Reformist Faction",
+"class": "movement",
+"power": "folk",
+"new_name": null,
+"note": "an old label, read on saved places only"
+},
+{
+"name": "Investigation Faction",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"note": "an old label, read on saved places only"
+},
+{
+"name": "Peace Faction",
+"class": "movement",
+"power": "folk",
+"new_name": null,
+"note": "an old label, read on saved places only"
+},
+{
+"name": "Claimant Bloc A",
+"class": "bloc",
+"power": "nobility",
+"new_name": null,
+"note": "an old label, read on saved places only"
+},
+{
+"name": "Claimant Bloc B",
+"class": "bloc",
+"power": "nobility",
+"new_name": null,
+"note": "an old label, read on saved places only"
+},
+{
+"name": "Rival Faction B",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"note": "an old label, read on saved places only"
+},
+{
+"name": "Newcomers' Committee",
+"class": "movement",
+"power": "folk",
+"new_name": null,
+"note": "an old label, read on saved places only"
+},
+{
+"name": "Unnamed power",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"note": "a blank, not a bloc"
+},
+{
+"name": "Unnamed power <number>",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"note": "a blank, not a bloc"
+},
+{
+"name": "The Trade Compact",
+"class": "bloc",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "The Merchant Bloc",
+"class": "bloc",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "The Guild Alliance",
+"class": "bloc",
+"power": "merchants",
+"new_name": "The Traders' Alliance",
+"rename": "should"
+},
+{
+"name": "The Commercial Circle",
+"class": "bloc",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "The Governing Council",
+"class": "bloc",
+"power": "folk",
+"new_name": "The Old Hands",
+"rename": "must"
+},
+{
+"name": "The Establishment",
+"class": "bloc",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "The Civic Authority",
+"class": "bloc",
+"power": "folk",
+"new_name": "The Law-keepers",
+"rename": "must"
+},
+{
+"name": "The Administrative Circle",
+"class": "bloc",
+"power": "folk",
+"new_name": "The Clerks",
+"rename": "must"
+},
+{
+"name": "The Garrison Bloc",
+"class": "bloc",
+"power": "military",
+"new_name": "The Soldiers' Bloc",
+"rename": "should"
+},
+{
+"name": "The Order of the Watch",
+"class": "bloc",
+"power": "military",
+"new_name": "The Watchful",
+"rename": "should"
+},
+{
+"name": "The Martial Alliance",
+"class": "bloc",
+"power": "military",
+"new_name": null
+},
+{
+"name": "The Shield Compact",
+"class": "bloc",
+"power": "military",
+"new_name": null
+},
+{
+"name": "The Faithful Assembly",
+"class": "bloc",
+"power": "religion",
+"new_name": "The Believers",
+"rename": "must"
+},
+{
+"name": "The Devout Circle",
+"class": "bloc",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "The Clergy Alliance",
+"class": "bloc",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "The Holy Compact",
+"class": "bloc",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "The Arcane Circle",
+"class": "bloc",
+"power": "mages",
+"new_name": null
+},
+{
+"name": "The Mages' Compact",
+"class": "bloc",
+"power": "mages",
+"new_name": null
+},
+{
+"name": "The Enlightened",
+"class": "bloc",
+"power": "mages",
+"new_name": null
+},
+{
+"name": "The Tower Alliance",
+"class": "bloc",
+"power": "mages",
+"new_name": null
+},
+{
+"name": "The Hidden Hand",
+"class": "bloc",
+"power": "crime",
+"new_name": null
+},
+{
+"name": "The Shadow Compact",
+"class": "bloc",
+"power": "crime",
+"new_name": null
+},
+{
+"name": "The Underground",
+"class": "bloc",
+"power": "crime",
+"new_name": null
+},
+{
+"name": "The Black Circle",
+"class": "bloc",
+"power": "crime",
+"new_name": null
+},
+{
+"name": "The Artisans' Compact",
+"class": "bloc",
+"power": "artisans",
+"new_name": null
+},
+{
+"name": "The Craftsmen's League",
+"class": "bloc",
+"power": "artisans",
+"new_name": null
+},
+{
+"name": "The Makers' Guild-Alliance",
+"class": "bloc",
+"power": "artisans",
+"new_name": "The Makers' Alliance",
+"rename": "should"
+},
+{
+"name": "The Artificers' Circle",
+"class": "bloc",
+"power": "artisans",
+"new_name": null
+},
+{
+"name": "The Highborn Circle",
+"class": "bloc",
+"power": "nobility",
+"new_name": null
+},
+{
+"name": "The Peerage",
+"class": "bloc",
+"power": "nobility",
+"new_name": null
+},
+{
+"name": "The Old Houses",
+"class": "bloc",
+"power": "nobility",
+"new_name": null
+},
+{
+"name": "The Landed Bloc",
+"class": "bloc",
+"power": "nobility",
+"new_name": null
+},
+{
+"name": "The Independent Bloc",
+"class": "bloc",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "The Free Alliance",
+"class": "bloc",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "The Common Interest",
+"class": "bloc",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "The Grey Council",
+"class": "bloc",
+"power": "folk",
+"new_name": "The Grey Heads",
+"rename": "must"
+},
+{
+"name": "The Merchants' Consortium",
+"class": "bloc",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "The Trade Syndicate",
+"class": "bloc",
+"power": "merchants",
+"new_name": "The Trade Partners",
+"rename": "must"
+},
+{
+"name": "The Market Guild",
+"class": "bloc",
+"power": "merchants",
+"new_name": "The Market Circle",
+"rename": "should"
+},
+{
+"name": "The Ledger Houses",
+"class": "bloc",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "The Commerce League",
+"class": "bloc",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "The Factors' Union",
+"class": "bloc",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "The Civic Assembly",
+"class": "bloc",
+"power": "folk",
+"new_name": "The Civic Circle",
+"rename": "must"
+},
+{
+"name": "The Municipal Council",
+"class": "bloc",
+"power": "folk",
+"new_name": "The Ward Leaders",
+"rename": "must"
+},
+{
+"name": "The Magistrates' Court",
+"class": "bloc",
+"power": "folk",
+"new_name": "The Magistrates' Circle",
+"rename": "must"
+},
+{
+"name": "The Chancery Bench",
+"class": "bloc",
+"power": "folk",
+"new_name": "The Seal-keepers",
+"rename": "must"
+},
+{
+"name": "The Aldermen's Board",
+"class": "bloc",
+"power": "folk",
+"new_name": "The Old Councillors",
+"rename": "must"
+},
+{
+"name": "The Governors' Seat",
+"class": "bloc",
+"power": "folk",
+"new_name": "The Governor's Friends",
+"rename": "must"
+},
+{
+"name": "The Guard Union",
+"class": "bloc",
+"power": "military",
+"new_name": null
+},
+{
+"name": "The Garrison Order",
+"class": "bloc",
+"power": "military",
+"new_name": "The Barracks Fellowship",
+"rename": "should"
+},
+{
+"name": "The Knights' Charter",
+"class": "bloc",
+"power": "military",
+"new_name": "The Knights' Circle",
+"rename": "should"
+},
+{
+"name": "The Soldiers' League",
+"class": "bloc",
+"power": "military",
+"new_name": null
+},
+{
+"name": "The Watchmen's Company",
+"class": "bloc",
+"power": "military",
+"new_name": "The Watchmen's Circle",
+"rename": "should"
+},
+{
+"name": "The Mercenary Compact",
+"class": "bloc",
+"power": "military",
+"new_name": null
+},
+{
+"name": "The Temple Union",
+"class": "bloc",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "The Congregation League",
+"class": "bloc",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "The Ecclesiastical Council",
+"class": "bloc",
+"power": "religion",
+"new_name": "The High Clergy",
+"rename": "must"
+},
+{
+"name": "The Faithful Order",
+"class": "bloc",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "The Devout League",
+"class": "bloc",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "The Clergy Chapter",
+"class": "bloc",
+"power": "religion",
+"new_name": "The Clergy Circle",
+"rename": "should"
+},
+{
+"name": "The Mages' Conclave",
+"class": "bloc",
+"power": "mages",
+"new_name": "The Mages' Fellowship",
+"rename": "must"
+},
+{
+"name": "The Arcane Order",
+"class": "bloc",
+"power": "mages",
+"new_name": "The Arcane Union",
+"rename": "must"
+},
+{
+"name": "The Wizards' League",
+"class": "bloc",
+"power": "mages",
+"new_name": null
+},
+{
+"name": "The Tower Union",
+"class": "bloc",
+"power": "mages",
+"new_name": null
+},
+{
+"name": "The Alchemists' Circle",
+"class": "bloc",
+"power": "mages",
+"new_name": null
+},
+{
+"name": "The Sorcerers' Compact",
+"class": "bloc",
+"power": "mages",
+"new_name": null
+},
+{
+"name": "The Thieves' Union",
+"class": "bloc",
+"power": "crime",
+"new_name": "The Thieves' Pact",
+"rename": "should"
+},
+{
+"name": "The Shadow League",
+"class": "bloc",
+"power": "crime",
+"new_name": null
+},
+{
+"name": "The Underworld Compact",
+"class": "bloc",
+"power": "crime",
+"new_name": null
+},
+{
+"name": "The Smugglers' Ring",
+"class": "bloc",
+"power": "crime",
+"new_name": null
+},
+{
+"name": "The Cartel",
+"class": "bloc",
+"power": "crime",
+"new_name": null
+},
+{
+"name": "The Assassins' Circle",
+"class": "bloc",
+"power": "crime",
+"new_name": null
+},
+{
+"name": "The Craftsmen's Union",
+"class": "bloc",
+"power": "artisans",
+"new_name": null
+},
+{
+"name": "The Artisans' League",
+"class": "bloc",
+"power": "artisans",
+"new_name": null
+},
+{
+"name": "The Makers' Compact",
+"class": "bloc",
+"power": "artisans",
+"new_name": null
+},
+{
+"name": "The Guild of Artificers",
+"class": "bloc",
+"power": "artisans",
+"new_name": "The Artificers' Fellowship",
+"rename": "should"
+},
+{
+"name": "The Craft Consortium",
+"class": "bloc",
+"power": "artisans",
+"new_name": null
+},
+{
+"name": "The Journeymen's Circle",
+"class": "bloc",
+"power": "artisans",
+"new_name": null
+},
+{
+"name": "The Noble Houses",
+"class": "bloc",
+"power": "nobility",
+"new_name": "The Great Families",
+"rename": "must"
+},
+{
+"name": "The Landed Gentry",
+"class": "bloc",
+"power": "nobility",
+"new_name": "The Landowners",
+"rename": "must"
+},
+{
+"name": "The Manor Bloc",
+"class": "bloc",
+"power": "nobility",
+"new_name": "The Country Families",
+"rename": "must"
+},
+{
+"name": "The Aristocratic Circle",
+"class": "bloc",
+"power": "nobility",
+"new_name": null
+},
+{
+"name": "The Feudal Order",
+"class": "bloc",
+"power": "nobility",
+"new_name": "The Sworn Vassals",
+"rename": "should"
+},
+{
+"name": "The Heritage Houses",
+"class": "bloc",
+"power": "nobility",
+"new_name": null
+},
+{
+"name": "The Independent Circle",
+"class": "bloc",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "The Free League",
+"class": "bloc",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "The Common Union",
+"class": "bloc",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "The Neutral Bloc",
+"class": "bloc",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "The Popular Front",
+"class": "bloc",
+"power": "folk",
+"new_name": "The Commoners' Bloc",
+"rename": "should"
+},
+{
+"name": "The Unaligned Bloc",
+"class": "bloc",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "Joint Defense Compact (with <n>)",
+"class": "bloc",
+"power": "military",
+"new_name": "The Defence Compact with <n>",
+"rename": "should"
+},
+{
+"name": "Merchants of the <n> Alliance",
+"class": "bloc",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "Faithful of the Shared Covenant",
+"class": "bloc",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "Allied Administrative Council",
+"class": "bloc",
+"power": "folk",
+"new_name": "The Friends of <n>",
+"rename": "must",
+"while_occupied": "occupiers"
+},
+{
+"name": "Cross-border Syndicate",
+"class": "bloc",
+"power": "crime",
+"new_name": null
+},
+{
+"name": "Arcane Exchange Circle",
+"class": "bloc",
+"power": "mages",
+"new_name": null
+},
+{
+"name": "<n> Trading House",
+"class": "bloc",
+"power": "merchants",
+"new_name": "The <n> Traders",
+"rename": "should"
+},
+{
+"name": "Trade Liaison Office",
+"class": "bloc",
+"power": "folk",
+"new_name": "The <n> Trade Agents",
+"rename": "must",
+"while_occupied": "occupiers"
+},
+{
+"name": "Smugglers running the <n> route",
+"class": "bloc",
+"power": "crime",
+"new_name": null
+},
+{
+"name": "<n> Garrison Overseer",
+"class": "bloc",
+"power": "military",
+"new_name": "The <n> Garrison Officers",
+"rename": "should"
+},
+{
+"name": "<n> Revenue Collectors",
+"class": "bloc",
+"power": "merchants",
+"new_name": "The <n> Tribute-takers",
+"rename": "must"
+},
+{
+"name": "<n> Temple Authority",
+"class": "bloc",
+"power": "religion",
+"new_name": "The <n> Clergy",
+"rename": "must"
+},
+{
+"name": "<n> Administrative Prefects",
+"class": "bloc",
+"power": "folk",
+"new_name": "The Agents of <n>",
+"rename": "must",
+"while_occupied": "occupiers"
+},
+{
+"name": "<n> Arcane Envoys",
+"class": "bloc",
+"power": "mages",
+"new_name": null
+},
+{
+"name": "Suppliers to <n>",
+"class": "bloc",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "Pilgrims bound for <n>",
+"class": "bloc",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "<n> Liaison Office",
+"class": "bloc",
+"power": "folk",
+"new_name": "The <n> Go-betweens",
+"rename": "must",
+"while_occupied": "occupiers"
+},
+{
+"name": "<n> Intelligence Agents (embedded)",
+"class": "bloc",
+"power": "military",
+"new_name": null
+},
+{
+"name": "<n> Merchant Spies",
+"class": "bloc",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "<n>-backed Saboteurs",
+"class": "bloc",
+"power": "crime",
+"new_name": null
+},
+{
+"name": "<n> Diplomatic Mission",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"while_occupied": "occupiers"
+},
+{
+"name": "<n> Proselytizers",
+"class": "bloc",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "<n> Arcane Observers",
+"class": "bloc",
+"power": "mages",
+"new_name": null
+},
+{
+"name": "<n> Deep Cover Operatives",
+"class": "bloc",
+"power": "military",
+"new_name": null
+},
+{
+"name": "<n> Commercial Front",
+"class": "bloc",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "<n> Clandestine Network",
+"class": "bloc",
+"power": "crime",
+"new_name": null
+},
+{
+"name": "<n> Official Delegation",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"while_occupied": "occupiers"
+},
+{
+"name": "<n> Cultural Mission",
+"class": "bloc",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "<n> Black Market Contacts",
+"class": "bloc",
+"power": "crime",
+"new_name": null
+},
+{
+"name": "<n>-backed Insurgents",
+"class": "bloc",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "<n> Collaborators",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"while_occupied": "occupiers"
+},
+{
+"name": "Anti-<n> Militia",
+"class": "movement",
+"power": "military",
+"new_name": "The Sworn against <n>",
+"rename": "should"
+},
+{
+"name": "Counter-<n> Merchant Brotherhood",
+"class": "movement",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "Anti-<n> Vigilantes",
+"class": "movement",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "<n> Opposition Council",
+"class": "movement",
+"power": "folk",
+"new_name": "The Opponents of <n>",
+"rename": "must"
+},
+{
+"name": "Anti-<n> Reform Movement",
+"class": "movement",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "Anti-<n> Arcane Resistance",
+"class": "movement",
+"power": "mages",
+"new_name": null
+},
+{
+"name": "<n> Resistance Cell",
+"class": "movement",
+"power": "military",
+"new_name": null
+},
+{
+"name": "Anti-<n> Economic Bloc",
+"class": "movement",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "Underground <n> Opposition",
+"class": "movement",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "Shadow Council Against <n>",
+"class": "movement",
+"power": "folk",
+"new_name": "The Quiet Opposition to <n>",
+"rename": "must"
+},
+{
+"name": "Theological Opposition to <n>",
+"class": "movement",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "Arcane Counter-intelligence",
+"class": "movement",
+"power": "mages",
+"new_name": null
+},
+{
+"name": "Resistance Against <n>",
+"class": "movement",
+"power": "military",
+"new_name": null
+},
+{
+"name": "Self-sufficiency League (anti-<n>)",
+"class": "movement",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "Anti-<n> Underground",
+"class": "movement",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "Exile Government",
+"class": "movement",
+"power": "folk",
+"new_name": "The Exiles",
+"rename": "must"
+},
+{
+"name": "Faith-driven Resistance",
+"class": "movement",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "Arcane Defenders",
+"class": "movement",
+"power": "mages",
+"new_name": null
+},
+{
+"name": "<n> Liberation Front",
+"class": "movement",
+"power": "military",
+"new_name": null
+},
+{
+"name": "Anti-tribute Merchant Brotherhood",
+"class": "movement",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "Independence Movement",
+"class": "movement",
+"power": "folk",
+"new_name": null
+},
+{
+"name": "Religious Freedom Movement",
+"class": "movement",
+"power": "religion",
+"new_name": null
+},
+{
+"name": "Autonomy Militia",
+"class": "movement",
+"power": "military",
+"new_name": "The Home Defenders",
+"rename": "should"
+},
+{
+"name": "Free Market Advocates",
+"class": "movement",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "Sovereign Council",
+"class": "movement",
+"power": "folk",
+"new_name": "The Self-rule Movement",
+"rename": "must"
+},
+{
+"name": "Shared Lore Athenaeum (with <n>)",
+"class": "bloc",
+"power": "folk",
+"new_name": "The Scholars who share with <n>",
+"rename": "should",
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "Compact of Letters (with <n>)",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "Joint Scriveners' Chapter (with <n>)",
+"class": "bloc",
+"power": "folk",
+"new_name": "The Scriveners allied with <n>",
+"rename": "should",
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "Fellowship of Shared Records (with <n>)",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "<n> Lettered Envoys",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "<n> Chancery Scholars",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "<n> Archivists in Residence",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "<n> Surveyors and Reckoners",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "<n> Chartered Observers",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "<n> Naturalists Abroad",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "<n> Almanac-Keepers",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "<n> Itinerant Lecturers",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "<n> Quiet Correspondents",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "<n> Cartographic Survey",
+"class": "bloc",
+"power": "folk",
+"new_name": "The <n> Mapmakers",
+"rename": "should",
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "<n> Antiquarian Society",
+"class": "bloc",
+"power": "folk",
+"new_name": "The <n> Antiquaries",
+"rename": "should",
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "<n> Reading Circle",
+"class": "bloc",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "Anti-<n> Scholars' League",
+"class": "movement",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "Counter-<n> Chroniclers",
+"class": "movement",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "The <n> Refutation Society",
+"class": "movement",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "Anti-<n> Almanac Guild",
+"class": "movement",
+"power": "folk",
+"new_name": "The Almanac-makers against <n>",
+"rename": "should",
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "Cipher and Post Office",
+"class": "movement",
+"power": "folk",
+"new_name": "The Cipher-readers",
+"rename": "should",
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "The Quiet Reading Room",
+"class": "movement",
+"power": "folk",
+"new_name": "The Quiet Readers",
+"rename": "should",
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "Chapter of Careful Records",
+"class": "movement",
+"power": "folk",
+"new_name": "The Careful Recorders",
+"rename": "should",
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "The Unsigned Correspondents",
+"class": "movement",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "Keepers of the Muniments",
+"class": "movement",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "The Wardens of Record",
+"class": "movement",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "Chapter of the Sealed Archive",
+"class": "movement",
+"power": "folk",
+"new_name": "The Archive-keepers",
+"rename": "should",
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "The Last Librarians",
+"class": "movement",
+"power": "folk",
+"new_name": null,
+"note": "scholars of a world without magic: the folk's, since no Mages stand there"
+},
+{
+"name": "Rising Merchants",
+"class": "bloc",
+"power": "merchants",
+"new_name": null
+},
+{
+"name": "Devout Assembly",
+"class": "bloc",
+"power": "religion",
+"new_name": "The Rising Faithful",
+"rename": "must"
+},
+{
+"name": "Sworn Companies",
+"class": "bloc",
+"power": "military",
+"new_name": "The Rising Swords",
+"rename": "should"
+},
+{
+"name": "Arcane Circle",
+"class": "bloc",
+"power": "mages",
+"new_name": "The Rising Mages",
+"rename": "must"
+},
+{
+"name": "Shadow Interests",
+"class": "bloc",
+"power": "crime",
+"new_name": null
+}
+],
+"houses": [
+{
+"name": "Informal elder consensus",
+"sizes": [
+"thorp",
+"hamlet",
+"village"
+],
+"power": "folk",
+"way": "council",
+"governments": "Elder Council",
+"forced": "binds"
+},
+{
+"name": "Village elder",
+"sizes": [
+"village"
+],
+"power": "folk",
+"way": "council",
+"governments": "Elder Council",
+"forced": "plain"
+},
+{
+"name": "Head-of-household consensus",
+"sizes": [
+"thorp"
+],
+"power": "folk",
+"way": "assembly",
+"governments": "Household Council",
+"forced": "binds"
+},
+{
+"name": "Household elder",
+"sizes": [
+"thorp"
+],
+"power": "folk",
+"way": "office",
+"governments": "Headman's Authority",
+"forced": "binds"
+},
+{
+"name": "Village headman",
+"sizes": [
+"hamlet",
+"village"
+],
+"power": "folk",
+"way": "office",
+"governments": "Headman's Authority",
+"forced": "binds"
+},
+{
+"name": "Village reeve",
+"sizes": [
+"village"
+],
+"power": "folk",
+"way": "office",
+"governments": "Elected Overseer",
+"forced": "plain"
+},
+{
+"name": "Lord's reeve",
+"sizes": [
+"thorp"
+],
+"power": "folk",
+"way": "steward",
+"governments": "Elder Stewardship",
+"forced": "binds"
+},
+{
+"name": "Lord's steward",
+"sizes": [
+"hamlet",
+"village"
+],
+"power": "nobility",
+"way": "steward",
+"governments": "Feudal Stewardship",
+"forced": "binds"
+},
+{
+"name": "Lord's appointee",
+"sizes": [
+"town"
+],
+"power": "nobility",
+"way": "office",
+"governments": "Noble Governorship",
+"forced": "binds"
+},
+{
+"name": "Noble governor",
+"sizes": [
+"city",
+"metropolis"
+],
+"power": "nobility",
+"way": "office",
+"governments": "Noble Governorship",
+"forced": "binds"
+},
+{
+"name": "Royal seat",
+"sizes": [
+"city",
+"metropolis"
+],
+"power": "nobility",
+"way": "crown",
+"governments": "Royal Authority, and every other King's crown; Royal Stewardship",
+"forced": "binds"
+},
+{
+"name": "Town council",
+"sizes": [
+"town"
+],
+"power": "folk",
+"way": "council",
+"governments": "Town Council; Council of Notables",
+"forced": "plain"
+},
+{
+"name": "Mayor and council",
+"sizes": [
+"town",
+"city",
+"metropolis"
+],
+"power": "folk",
+"way": "office",
+"governments": "Town Mayor; City Mayor (its words fit a council too)",
+"forced": "plain"
+},
+{
+"name": "City administration",
+"sizes": [
+"city",
+"metropolis"
+],
+"power": "folk",
+"way": "council",
+"governments": "City Council; Grand Council; Senate; Civic Stewardship",
+"forced": "plain"
+},
+{
+"name": "City-state government",
+"sizes": [
+"city",
+"metropolis"
+],
+"power": "folk",
+"way": "council",
+"governments": "City-State Council",
+"forced": "plain"
+},
+{
+"name": "Democratic assembly",
+"sizes": [
+"city",
+"metropolis"
+],
+"power": "folk",
+"way": "assembly",
+"governments": "City Assembly",
+"forced": "binds"
+},
+{
+"name": "Merchant oligarchy",
+"sizes": [
+"town",
+"city",
+"metropolis"
+],
+"power": "merchants",
+"way": "council",
+"governments": "Merchant Council; Grand Merchant Senate",
+"forced": "binds"
+},
+{
+"name": "Guild governance",
+"sizes": [
+"town"
+],
+"power": "artisans",
+"way": "council",
+"governments": "Guild Council",
+"forced": "binds"
+},
+{
+"name": "Guild consortium",
+"sizes": [
+"city",
+"metropolis"
+],
+"power": "artisans",
+"way": "council",
+"governments": "Guild Council; Grand Guild Council",
+"forced": "binds"
+},
+{
+"name": "Town crier",
+"sizes": [
+"town",
+"city",
+"metropolis"
+],
+"power": null,
+"way": null,
+"governments": null,
+"forced": "no government"
+}
+],
+"house_prints": {
+"Town council": "Council chamber",
+"Village reeve": "Village overseer",
+"Lord's reeve": "Lord's overseer"
+}
+}
