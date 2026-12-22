@@ -246,7 +246,9 @@ describe('kind A1: no arrival or overview line shows what the town\'s present st
       const e = town.economicState || {};
       return { ...town, economicState: { ...e, primaryExports: (e.primaryExports || []).filter((/** @type {unknown} */ w) => !traded(w)), incomeSources: (e.incomeSources || []).filter((/** @type {unknown} */ w) => !traded(w)) } };
     };
-    const unproved = twins.filter((/** @type {any} */ x) => ![...BORN.values()].some(({ town: born, lines }) => {
+    // 2026-12-22: no census town of today draws the stonecutters' chisels on the sixty streams; r2r-hamlet-81, the lowest hamlet that does, stands beside them
+    const reached = [...BORN.values(), born0('r2r-hamlet-81')];
+    const unproved = twins.filter((/** @type {any} */ x) => !reached.some(({ town: born, lines }) => {
       // a town whose scene speaks from this pool (its sense and its field the ones the slot draws from), or, for a `lines` pool no
       // census town reaches, a town of the same sense that speaks from its `dominant` pool, its trade words struck
       let town = born;
