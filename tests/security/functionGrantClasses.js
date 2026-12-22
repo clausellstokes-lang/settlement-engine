@@ -272,6 +272,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_page_door_cut(jsonb,settlements)": 'NOBODY', // 226 (the page's door, held on the hosted side)
   "_page_door_cut(jsonb,text[],boolean,text[])": 'NOBODY', // 226
   "_reader_power_keys()": 'NOBODY', // 227 (F1; the chair's named order of 2026-12-21: revoked from public, anon and authenticated)
+  "_served_shares(jsonb)": 'NOBODY', // 250
   "_without_push_lines(jsonb,text[])": 'NOBODY', // 227 (F1; likewise)
   "_page_house_forms(jsonb)": 'NOBODY', // 225 ((B), EDIT MODE 15)
   "_party_link_served(settlements)": 'NOBODY',
@@ -311,6 +312,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_shared_veil_frozen(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_shared_veil_now(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_shared_veil_whole(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 226 (225's _shared_veil_now, for the import read)
+  "_shares_of_printed(jsonb,text)": 'NOBODY', // 250
   "_surveyor_byok_secret()": 'NOBODY',
   "_trunc_unit(text)": 'NOBODY',
   "_veil_address_ok(text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
@@ -324,14 +326,14 @@ export const FUNCTION_CLASSES = Object.freeze({
   "add_internal_note(uuid,uuid,text)": 'SERVER',
   "admin_billing_summary(uuid,uuid)": 'SERVER',
   "admin_diagnostic_bundle(uuid,uuid,boolean,text)": 'SERVER',
-  "admin_grant_credits(uuid,integer,text)": 'ANYONE',
+  "admin_grant_credits(uuid,integer,text)": 'NOBODY',
   "admin_list_internal_notes(uuid)": 'USER',
   "admin_list_warnings(uuid)": 'USER',
   "admin_remove_gallery_item(uuid,uuid,text)": 'SERVER',
   "admin_remove_gallery_map(uuid,uuid,text)": 'SERVER',
   "admin_revoke_share_link(uuid,uuid,text)": 'SERVER',
   "admin_set_content_banned(uuid,text,uuid,boolean,text)": 'SERVER',
-  "admin_set_role(uuid,text)": 'ANYONE',
+  "admin_set_role(uuid,text)": 'NOBODY',
   "admin_soft_delete_map(uuid,uuid,boolean,text)": 'SERVER',
   "admin_soft_delete_settlement(uuid,uuid,boolean,text)": 'SERVER',
   "admin_support_messages(text,integer)": 'USER',
@@ -352,7 +354,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "assert_current_session()": 'USER',
   "attach_ai_spend_to_claim(uuid,text,uuid)": 'SERVER',
   "bind_redemption_session(uuid,text)": 'SERVER',
-  "bump_map_import(text)": 'USER',
+  "bump_map_import(text)": 'SERVER',
   "bump_public_view(text,text)": 'ANYONE',
   "can_email_user(uuid,text)": 'SERVER',
   "cancel_operator_broadcast(uuid,uuid)": 'SERVER',

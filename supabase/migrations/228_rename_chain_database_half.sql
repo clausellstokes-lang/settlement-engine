@@ -172,14 +172,23 @@ declare
   i text;
   f text;
   sid text;
+  -- what the world itself writes on a card (and every key that begins with an underscore): a card is known by the rest
+  moved constant text[] := array[
+    'impairments', 'status', 'removedByEventId', 'destroyedByEventId', 'worldPulseFate', 'closedByWorldPulseOutcomeId',
+    'removedByWorldPulseOutcomeId', 'removedReason', 'reopenedByWorldPulseOutcomeId', 'foundedByWorldPulseOutcomeId',
+    'createdByWorldPulseOutcomeId', 'demotedByWorldPulseOutcomeId', 'remnantReason', 'builtReason', 'required', 'requiredForTier', 'power',
+    'powerLabel', 'powerHighWater', 'modifiers', 'updatedByPulse', 'rivals', 'captureState', 'momentumBand', 'legitimacy',
+    'legitimacyCrisis', 'crisisNote', 'isGoverning', 'controlledInstitutions', 'suppressedInstitutions', 'interregnumSinceTick'];
 begin
   if addrs is null or cardinality(addrs) = 0 then return out; end if;
-  select coalesce(jsonb_object_agg(y.key, y.card), '{}'::jsonb) into om
+  select coalesce(jsonb_object_agg(y.key, (select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb) from jsonb_each(y.card) as e
+                                            where left(e.key, 1) <> '_' and not (e.key = any(moved)))), '{}'::jsonb) into om
     from (select distinct on (x.key) x.key, x.card
             from (select v.kind || ':' || public._gallery_veil_card_id(v.kind, v.card) as key, v.card, v.n
                     from public._gallery_veil_cards(case when jsonb_typeof(old_rec) = 'object' then old_rec end) with ordinality as v(kind, card, n)) as x
            where x.key is not null order by x.key, x.n) as y;
-  select coalesce(jsonb_object_agg(y.key, y.card), '{}'::jsonb) into nm
+  select coalesce(jsonb_object_agg(y.key, (select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb) from jsonb_each(y.card) as e
+                                            where left(e.key, 1) <> '_' and not (e.key = any(moved)))), '{}'::jsonb) into nm
     from (select distinct on (x.key) x.key, x.card
             from (select v.kind || ':' || public._gallery_veil_card_id(v.kind, v.card) as key, v.card, v.n
                     from public._gallery_veil_cards(case when jsonb_typeof(new_rec) = 'object' then new_rec end) with ordinality as v(kind, card, n)) as x
