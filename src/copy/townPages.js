@@ -7,6 +7,11 @@
  * code, with one plain line for a code not named here. DRAFTS until the twenty-third chair passes them.
  */
 
+/** THE GOVERNMENT A MAKER CHOOSES (R82), under a crisis's own. @param {string} crisis the crisis government's name */
+export const comesBackLine = (crisis) => `The ${crisis} rules for now. What you choose here is the government that comes back after it.`;
+/** Under "What changes": the old and the new. @param {string} was @param {string} now */
+export const nowReads = (was, now) => (was ? `${was}, now ${now}` : now);
+
 /** The page's own words. */
 export const TOWN_PAGE_WORDS = Object.freeze({
   addInstitution: 'Add an institution',
@@ -34,7 +39,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   coreTitle: 'Always appears at this size.',
   sizes: 'Sizes',
   changes: 'What changes',
-  governmentLabel: 'Government', powersLabel: 'Powers', // GOVERNMENT ONE 8: the two groups of that page, the labels the Library's Edit Names has
+  governmentLabel: 'Government', powersLabel: 'Powers', rulerLabel: 'Ruler', // GOVERNMENT ONE 8: the two groups of that page, the labels the Library's Edit Names has
   powersHeading: 'The Powers', // TOWN SECOND 7: the town's powers page, the Power tab's own head
   // THE RUMOURS PAGE (RUMOURS EDIT 1; the owner's words of about 21:07 UTC on 2026-12-21): DRAFTS, each in the lane's STATE for striking
   rumoursHeading: 'Rumours',

@@ -239,12 +239,13 @@ export const todayOfficeTitle = (government, tier) =>
  * a council or an assembly the title of its first member. A king or a queen stands in a city and in a metropolis alike:
  * no box makes an emperor. Null where the seat holds no box (a name the grid does not know): the culture's word then stands.
  * A title says nothing of what its holder can do, and is worked out from the seat alone.
- * @param {{ box?: string|null, name?: string|null, title?: string|null, sex?: string|null }|null|undefined} seat
+ * @param {{ box?: string|null, name?: string|null, title?: string|null, first?: string|null, sex?: string|null }|null|undefined} seat
  *   `powerStructure.seat`, or any government on it (the crisis's, the standing one, the reader's)
  * @param {string|null} [sex] the ruler's, where the seat states none @returns {string|null}
  */
 export function officeTitleOfSeat(seat, sex = null) {
   if (typeof seat?.title === 'string' && seat.title) return seat.title;
+  if (typeof seat?.first === 'string' && seat.first) return seat.first; // a body's first, stored in the culture's word
   if (!seat?.box) return null;
   const boxes = GOVERNMENT_BOXES.filter((b) => b.key === seat.box);
   const box = boxes.find((b) => b.name === seat.name || b.femaleName === seat.name) ?? boxes[0];
