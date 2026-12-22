@@ -12,6 +12,7 @@
 --   2. a map its plan no longer covers begins no share and changes none (148's and 168's bodies).
 --   3. what a shared map sends (225's, 045's, 232's and 168's bodies).
 --   13. a revoked share ends every link (053's body).
+--   20. a ticket with no owner is nobody's own (060's body).
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -619,5 +620,79 @@ begin
   );
 
   return jsonb_build_object('revoked', true);
+end;
+$$;
+
+-- -- 20. a ticket with no owner is nobody's own (060's body) ---------------------------------------------------------
+create or replace function public.post_ticket_reply(
+  p_actor uuid, p_id uuid, p_body text, p_visibility text default 'user'
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_owner   uuid;
+  v_status  text;
+  v_role    text;
+  v_is_agent boolean;
+  v_is_owner boolean;
+  v_kind    text;
+  v_vis     text;
+  v_body    text;
+  v_event   uuid;
+begin
+  if p_actor is null then raise exception 'an actor is required'; end if;
+  v_body := nullif(btrim(coalesce(p_body, '')), '');
+  if v_body is null then raise exception 'a reply body is required'; end if;
+  if p_id is null then raise exception 'a ticket id is required'; end if;
+
+  select user_id, status into v_owner, v_status
+    from public.support_messages where id = p_id;
+  if not found then raise exception 'ticket not found'; end if;
+
+  v_is_agent := public.has_role(p_actor, array['support', 'admin', 'developer']);
+  v_is_owner := coalesce(p_actor = v_owner, false); -- 253: a ticket with no owner is nobody's own
+  if not v_is_agent and not v_is_owner then
+    raise exception 'not authorized';
+  end if;
+  -- Trust-boundary gate (060): a banned/disabled/soft-deleted actor may not post a
+  -- reply, even via a direct service_role RPC call that bypasses the account-actions
+  -- edge gate. UNCONDITIONAL on p_actor — applies to BOTH owner and agent actors (a
+  -- disabled staff account is equally cut off). Mirrors the 057/059 backstop.
+  if not public.account_is_active(p_actor) then
+    raise exception 'account is not active' using errcode = 'check_violation';
+  end if;
+
+  v_role := (select role from public.profiles where id = p_actor);
+
+  -- Resolve visibility: an owner can only ever post user-visible replies; an
+  -- internal note is agent-only. The CHECK constraint backstops this.
+  if p_visibility = 'internal' then
+    if not v_is_agent then
+      raise exception 'not authorized: only agents post internal notes';
+    end if;
+    v_kind := 'internal_note';
+    v_vis  := 'internal';
+  else
+    v_kind := 'user_reply';
+    v_vis  := 'user';
+  end if;
+
+  insert into public.support_ticket_events (
+    ticket_id, author_id, author_role, kind, visibility, body
+  ) values (p_id, p_actor, v_role, v_kind, v_vis, v_body)
+  returning id into v_event;
+
+  -- An owner's user-reply on a resolved/closed ticket reopens it.
+  if v_is_owner and v_vis = 'user' and v_status in ('resolved', 'closed') then
+    update public.support_messages set status = 'reopened' where id = p_id;
+  end if;
+
+  -- Internal notes are NOT audited as material (they're append-only and
+  -- elevated-read-only already); user/agent replies are not a privileged
+  -- mutation. Status-affecting changes (reopen) are reflected in the row.
+  return jsonb_build_object('id', v_event, 'kind', v_kind, 'visibility', v_vis);
 end;
 $$;

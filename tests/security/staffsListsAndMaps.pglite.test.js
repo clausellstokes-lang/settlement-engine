@@ -166,3 +166,16 @@ describe('13. a revoked share ends every link', () => {
     });
   }
 });
+
+describe("20. a ticket with no owner is nobody's own", () => {
+  it('another account answers it by neither word; staff do; an owner answers their own', async () => {
+    const [{ id }] = await q("insert into public.support_messages (user_id, email, subject, message) values (null, 'v@example.test', 'Hello', 'A word') returning id");
+    await expect(server("select public.post_ticket_reply($1, $2, 'Mine')", [READER, id])).rejects.toThrow(/not authorized/);
+    expect(await q('select 1 from public.support_ticket_events where ticket_id = $1', [id])).toEqual([]);
+    await server("select public.post_ticket_reply($1, $2, 'Our answer')", [ADMIN, id]);
+    expect(await q('select body, author_id from public.support_ticket_events where ticket_id = $1', [id])).toEqual([{ body: 'Our answer', author_id: ADMIN }]);
+    const [{ own }] = await q("insert into public.support_messages (user_id, email, subject, message, status) values ($1, 'r@example.test', 'Mine', 'A word', 'resolved') returning id as own", [READER]);
+    await server("select public.post_ticket_reply($1, $2, 'More')", [READER, own]);
+    expect((await one('select status from public.support_messages where id = $1', [own])).status).toBe('reopened');
+  });
+});
