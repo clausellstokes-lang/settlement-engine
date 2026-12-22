@@ -109,7 +109,7 @@ export function seatPassedTo(town, { winner, cause, tick, gain, fallen }) {
   // a title of two forms is the ruler's own: the first of the power, where the record holds one
   const ruler = firstOf(town.npcs, winner)?.gender;
   const wears = ruler === 'male' || ruler === 'female' ? ruler : 'male';
-  const government = /** @type {import('./governmentRecord.js').Government} */ ({ verdicts: null, ...governmentOfBox(box, { sex: sex ? (ruler ? wears : sex) : null }) });
+  const government = /** @type {import('./governmentRecord.js').Government} */ ({ ...governmentOfBox(box, { sex: sex ? (ruler ? wears : sex) : null }) });
   const { standing: _standing, ...kept } = was;
   return layGovernment(roster, {
     ...kept, ...government, modifiers: [cause === 'coup' ? 'seized_power' : cause],
@@ -121,7 +121,7 @@ export function seatPassedTo(town, { winner, cause, tick, gain, fallen }) {
       power: was.power, kind: was.kind, sex: was.sex, officePart: standingPartOf(was),
       government: { way: was.way, box: was.box, name: was.name, title: was.title, desc: was.desc, modifier: was.modifier, modifiers: was.modifiers, verdicts: was.verdicts },
     },
-    folk: /** @type {import('./governmentRecord.js').Government} */ ({ verdicts: null, ...governmentOfBox(folkBoxFor({ tier, way: box.way })) }),
+    folk: /** @type {import('./governmentRecord.js').Government} */ ({ ...governmentOfBox(folkBoxFor({ tier, way: box.way })) }),
     why: null, vacant: false,
   });
 }
