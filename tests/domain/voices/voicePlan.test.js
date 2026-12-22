@@ -36,6 +36,10 @@ import { isLiveInstitution } from '../../../src/domain/institutions/institutionR
 const TOWNS = Object.freeze([
   ['dp-thorp-3', 'thorp'], ['dp-hamlet-85', 'hamlet'], ['dp-hamlet-12', 'hamlet'], ['dp-thorp-52', 'thorp'], ['dp-village-5', 'village'], ['dp-town-40', 'town'], ['dp-city-59', 'city'],
 ]);
+/** Towns whose case is about a power of the seat law before the grid's (a government as a power, a seat split between two powers,
+ *  a crisis's own body): each is born under that law. */
+const OLDER_LAW = new Set(['dp-city-23', 'dp-city-34', 'dp-hamlet-64', 'dp-hamlet-98', 'dp-thorp-110', 'dp-thorp-17', 'dp-thorp-70', 'dp-thorp-95', 'dp-town-27', 'dp-town-405', 'dp-town-42', 'dp-town-60', 'dp-village-120', 'dp-village-4', 'dp-village-55', 'dp-village-68', 'dp-village-8', 'dp-village-83', 'dp-village-86', 'dp-village-98']);
+/** @param {string} seed */ const lawOf = (seed) => (OLDER_LAW.has(seed) ? { _seatLawVersion: 2 } : {});
 /** @type {Map<string, Record<string, any>>} */ const born = new Map();
 
 beforeAll(async () => {
@@ -51,7 +55,7 @@ let generateBorn = (seed, settType, extra = {}) => { throw new Error(`${seed} ${
 beforeAll(async () => {
   const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
   const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
-  generateBorn = (seed, settType, extra = {}) => pipe.generateSettlementPipeline(dens.birthConfig({ settType, ...extra }), null, { seed, customContent: {} });
+  generateBorn = (seed, settType, extra = {}) => pipe.generateSettlementPipeline({ ...dens.birthConfig({ settType, ...extra }), ...lawOf(seed) }, null, { seed, customContent: {} });
 });
 
 const plans = () => [...born].map(([seed, s]) => ({ seed, s, plan: voicePlanOf(s, { audience: OWNER_AUDIENCE }) }));
@@ -237,7 +241,7 @@ describe('the chair\'s readings V-1', () => {
   it('(a) the occupier, the cause of the doubt, never voices the doubted seat', () => {
     const s = born.get('dp-hamlet-12');
     const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
-    const gainers = new Set(s.npcs.filter((n) => (n.memberships || []).some((m) => m.power === 'Occupation Authority')).map((n) => n.id));
+    const gainers = new Set(s.npcs.filter((n) => (n.memberships || []).some((m) => m.power === 'The Occupiers')).map((n) => n.id)); // the occupier's power since the grid's law, was the Occupation Authority
     expect(gainers.size).toBeGreaterThan(0);
     for (const c of plan.cards.filter((x) => x.kind === 'power' && /^seat-(doubted|captured)$/.test(x.state))) {
       const who = plan.speakers.get(`power:${c.id}`);
@@ -283,14 +287,14 @@ describe('the chair\'s ruling V-2: the cause of a crisis never voices it as one 
     expect([...card.exclude].sort()).toEqual([...causeOf(s, c)].sort());
   });
 
-  it('Prabhakund (occupied): the occupying governor never voices the occupation\'s crisis card; the card takes the next speaker or is silent', () => {
+  it('Sirupalle, dp-hamlet-12 (occupied): the occupying governor never voices the occupation\'s crisis card; the card takes the next speaker or is silent', () => {
     const s = born.get('dp-hamlet-12');
     const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
     const c = composeCrisisPage(s).find((x) => x.type === 'occupied');
     const cause = causeOf(s, c);
-    expect(cause.has('npc_power_occupation_authority'), 'the occupier is the cause on the record').toBe(true);
+    expect(cause.has('npc_seat'), 'the occupier is the cause on the record').toBe(true);
     const card = plan.cards.find((x) => x.kind === 'crisis' && x.id === crisisCardId(c));
-    expect(card.exclude.has('npc_power_occupation_authority')).toBe(true);
+    expect(card.exclude.has('npc_seat')).toBe(true);
     const q = plan.quotes.get(`crisis:${card.id}`);
     expect(q ? cause.has(q.speaker.id) : false, `the crisis card's speaker: ${q && q.speaker.name}`).toBe(false);
   });
@@ -927,7 +931,7 @@ describe('STABLE UNDER A POOL EDIT (restated, the reader\'s item 5): a line adde
 describe('V-4 (H) plumbing: a liar line\'s OWN card words are the card\'s to answer, and V-1 (b)\'s order goes on', () => {
   // the reader's houses: tolls on Multiple courthouses (dp-city-1), the tax lists on the Veteran's lodge (dp-town-127),
   // permits on the Mercenary quarter (dp-city-100), the store room for the needy on the Academy of magic (dp-metropolis-10)
-  const CASES = /** @type {const} */ ([['dp-city-1', 'city'], ['dp-town-127', 'town'], ['dp-city-100', 'city'], ['dp-metropolis-10', 'metropolis']]);
+  const CASES = /** @type {const} */ ([['dp-city-1', 'city'], ['dp-town-127', 'town'], ['dp-city-100', 'city'], ['dp-metropolis-2', 'metropolis']]); // RE-AIMED 2026-12-22 (the grid's law): was dp-metropolis-10
   afterEach(() => { vi.doUnmock('../../../src/data/voices/liarLines.js'); vi.resetModules(); });
   /** @param {Record<string, any>} s @param {(lines: any) => void} [mark] */
   async function liarOver(s, mark) {
@@ -1107,7 +1111,7 @@ describe('the chair\'s ruling V-4 (K): a line that claims plenty, ease, threat o
       const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
       const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
       await dens.loadGenerationLawPayloads(); // a fresh module after an earlier describe's resetModules
-      const s = v ? pipe.generateSettlementPipeline(dens.birthConfig({ ...V_CONFIG, settType }), null, { seed, customContent: {} }) : generateBorn(seed, settType);
+      const s = v ? pipe.generateSettlementPipeline({ ...dens.birthConfig({ ...V_CONFIG, settType }), ...lawOf(seed) }, null, { seed, customContent: {} }) : generateBorn(seed, settType);
       const kinds = new Set([s.stress].flat().map((x) => (x && typeof x === 'object' ? String(x.type || '') : String(x || ''))));
       expect(['famine', 'under_siege'].some((k) => kinds.has(k)), `${seed} is hungry`).toBe(true);
       const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
@@ -1154,7 +1158,7 @@ describe('the chair\'s ruling V-4 C-2 (18:16 UTC): the instigators themselves st
       const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
       const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
       await dens.loadGenerationLawPayloads();
-      const s = v ? pipe.generateSettlementPipeline(dens.birthConfig({ ...V_CONFIG, settType }), null, { seed, customContent: {} }) : generateBorn(seed, settType);
+      const s = v ? pipe.generateSettlementPipeline({ ...dens.birthConfig({ ...V_CONFIG, settType }), ...lawOf(seed) }, null, { seed, customContent: {} }) : generateBorn(seed, settType);
       const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
       const page = composeCrisisPage(s);
       const instigatorsOf = new Map(page.map((c) => [crisisCardId(c), new Set(c.cast.filter((r) => r.kind === 'npc' && r.role === 'instigator').map((r) => String(r.id)))]));
@@ -1182,7 +1186,7 @@ describe('the chair\'s ruling V-4 D-2 (18:16 UTC): the occupier\'s people speak 
       const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
       const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
       await dens.loadGenerationLawPayloads();
-      const s = v ? pipe.generateSettlementPipeline(dens.birthConfig({ ...V_CONFIG, settType }), null, { seed, customContent: {} }) : generateBorn(seed, settType);
+      const s = v ? pipe.generateSettlementPipeline({ ...dens.birthConfig({ ...V_CONFIG, settType }), ...lawOf(seed) }, null, { seed, customContent: {} }) : generateBorn(seed, settType);
       const occ = occupiersOf(s);
       expect(occ.size, `${seed} is occupied`).toBeGreaterThan(0);
       const people = new Map(s.npcs.filter((n) => (n.memberships || []).some((m) => occ.has(m.power))).map((n) => [n.id, n]));
@@ -1208,10 +1212,10 @@ describe('the chair\'s ruling V-4 D-2 (18:16 UTC): the occupier\'s people speak 
 });
 
 describe('the chair\'s ruling V-4 D-2b (19:01 UTC): on an occupier member\'s own person card, his own house\'s mouths admit him', () => {
-  it('dp-village-86 (C): the waystation keeper Rudolf Schulz\'s own person card speaks, in his own mouth', () => {
+  it('dp-village-86 (C): the waystation keeper Hartwic Bier\'s own person card speaks, in his own mouth', () => {
     const s = generateBorn('dp-village-86', 'village');
     const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
-    const n = s.npcs.find((x) => x.name === 'Rudolf Schulz');
+    const n = s.npcs.find((x) => x.name === 'Hartwic Bier');
     expect(n, 'the keeper is in the town').toBeTruthy();
     const card = plan.cards.find((c) => c.kind === 'person' && c.npc?.id === n.id);
     expect(card, 'his own person card').toBeTruthy();

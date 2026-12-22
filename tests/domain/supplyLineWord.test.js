@@ -164,7 +164,7 @@ describe('(8) OVER THE TOWNS THE LANE\'S GUARDS BIRTH, THE WORDS EQUAL W0\'S COU
     expect(wordCounts([born.city])).toEqual({ 'Trade dependent': 11, 'On a substitute': 1, Strained: 2 });
     expect(wordCounts([born.thorp])).toEqual({});
   });
-  test('the look corpus\'s sixty births: 275 lines', () => {
-    expect(wordCounts(born.corpus)).toEqual({ 'Trade dependent': 189, 'On a substitute': 38, 'Feeder disrupted': 10, 'No supplier': 1, Strained: 37 });
+  test('the look corpus\'s sixty births: 276 lines', () => {
+    expect(wordCounts(born.corpus)).toEqual({ 'Trade dependent': 189, 'On a substitute': 39, 'Feeder disrupted': 10, 'No supplier': 1, Strained: 37 });
   });
 });
