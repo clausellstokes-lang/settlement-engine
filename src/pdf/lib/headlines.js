@@ -503,7 +503,7 @@ export function npcsHeadline(npcs) {
 // ── Hooks ──────────────────────────────────────────────────────────────────
 /** The group a reader knows, by the page the chapter prints the hook under (plotHooks.js :: PLOT_HOOK_SOURCE_PAGES). */
 const HOOK_GROUP_PLAIN = Object.freeze({
-  npcs: 'the people', relationships: 'the town\'s ties', history: 'its history and its tensions',
+  npcs: 'the people', relationships: 'the settlement’s ties', history: 'its history and its tensions',
   traditions: 'its traditions', viability: 'its outlook', defense: 'its defence',
 });
 export function hooksHeadline(hooks) {
@@ -519,7 +519,7 @@ export function hooksHeadline(hooks) {
     byPage[id] = (byPage[id] || 0) + 1;
   }
   const [topId, topCount] = Object.entries(byPage).sort((a, b) => b[1] - a[1])[0];
-  const where = HOOK_GROUP_PLAIN[topId] || 'the town';
+  const where = HOOK_GROUP_PLAIN[topId] || 'the settlement';
   const total = all.length;
   const count = total <= 12 ? capFirst(countWord(total)) : String(total);
   if (topCount === total) return `${count} hook${total === 1 ? '' : 's'} to pull, all of them belonging to ${where}.`;

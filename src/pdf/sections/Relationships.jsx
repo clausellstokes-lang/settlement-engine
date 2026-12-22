@@ -1,11 +1,10 @@
 /**
- * Relationships — chapter 12. Prominent relationship banner, neighbour
+ * Relationships — chapter 12. Neighbour
  * network with per-link plot hooks / lastEvent / flavour, inter-settlement
  * shared figures, cross-settlement conflicts, internal alliances, emergent
  * conditions, and cross-faction notes.
  *
  * Editable fields:
- *   - relationships.prominent.note
  *   - relationships.neighbour.<i>.description
  *   - relationships.neighbour.<i>.lastEvent
  *   - relationships.neighbour.<i>.flavour
@@ -19,13 +18,10 @@ import {
   ChapterBand, ChapterHeadline, HairRule,
 } from '../primitives/Dense.jsx';
 import { relationshipsHeadline } from '../lib/headlines.js';
-import { Callout } from '../primitives/Callout.jsx';
-import { EditableText, EditableProse } from '../primitives/Editable.jsx';
-import { type, palette, space, pt, swatch } from '../theme.js';
+import { EditableText } from '../primitives/Editable.jsx';
+import { type, palette, space, pt } from '../theme.js';
 import { relColor } from '../../domain/display/relationshipColors.js';
-import {
-  label, hookText, humanize, prominentPair, prominentType, prominentProse,
-} from '../lib/format.js';
+import { label, hookText, humanize } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { StateProse } from '../primitives/StateProse.jsx';
 
@@ -43,23 +39,24 @@ const REL_LABELS = {
   criminal_network: 'Criminal network',
 };
 
+/**
+ * Whether the chapter has anything in it (row 1553): with no neighbour, contact, conflict or tie it is left out of the book,
+ * its line in the contents with it. @param {any} r the view model's `relationships` @returns {boolean}
+ */
+export const relationshipsHold = (r) => !!r && (
+  r.neighbours?.length > 0 || r.interSettlement?.length > 0 || r.crossConflicts?.length > 0
+  || r.internal?.length > 0 || r.emergentConditions?.length > 0 || !!r.neighborSingle);
+
 export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
   const r = vm.relationships;
-  const hasAny =
-    r.neighbours?.length > 0 ||
-    r.interSettlement?.length > 0 ||
-    r.crossConflicts?.length > 0 ||
-    r.internal?.length > 0 ||
-    r.emergentConditions?.length > 0 ||
-    !!r.prominentRelationship ||
-    !!r.neighborSingle;
+  if (!relationshipsHold(r)) return null;
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
         eyebrow="14"
         title="Relationships"
-        accent={narrativeMode ? palette.ai : palette.gold}
+        accent={narrativeMode ? palette.cool : palette.gold}
         sub={r.neighbours?.length ? `${r.neighbours.length} neighbour${r.neighbours.length === 1 ? '' : 's'}` : null}
       />
 
@@ -70,36 +67,11 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
       {/* ── The mounted state prose (the screen's ProseBlock positions) ── */}
       <StateProse stateProse={stateProse} tab="relationships" />
 
-      {!hasAny && (
-        <Text style={{ ...type.body, color: palette.muted, fontStyle: 'italic' }}>
-          This settlement is not yet linked to any neighbours, conflicts, or shared NPCs.
-        </Text>
-      )}
-
-      {/* ── Prominent relationship banner ────────────────────── */}
-      {r.prominentRelationship && (
-        <Callout
-          tone="cool"
-          kicker="PROMINENT RELATIONSHIP"
-          title={`${prominentPair(r.prominentRelationship) || 'Notable pair'} · ${prominentType(r.prominentRelationship) || 'Linked'}`}
-        >
-          {/* ⛔ THE KEEP-ON RULE (STYLE-0 §3; STYLE-RULINGS-2 B4, 2026-11-09): the tie's line prints once
-              in this chapter, on its own row under Internal relationships; the banner keeps the pair
-              and the tie's label, and its note field opens empty. tests/pdf/restoredSubsections.test.js (B4) */}
-          <EditableProse
-            name="relationships.prominent.note"
-            defaultValue={prominentLineElsewhere(r) ? '' : prominentProse(r.prominentRelationship)}
-            lines={2}
-            style={{ ...type.body, fontSize: pt['9.5'] }}
-          />
-        </Callout>
-      )}
-
       {/* ── Neighbour network ───────────────────────────────── */}
       {r.neighbours?.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
           <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            Neighbour network
+            {`Neighbours (${r.neighbours.length})`}
           </Text>
           {byKindThenName(r.neighbours, relWord, (n) => humanize(n.name || 'Neighbour')).map((n, i) => (
             <NeighbourCard key={`n-${i}`} n={n} idx={i} />
@@ -111,7 +83,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
       {!r.neighbours?.length && r.neighborSingle && (
         <View style={{ marginBottom: space.sm }}>
           <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            Generated neighbour
+            Neighbours (1)
           </Text>
           <NeighbourCard
             n={{
@@ -131,7 +103,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
       {r.emergentConditions?.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.ai, fontSize: pt['8'], marginBottom: 3 }}>
+          <Text style={{ ...type.label_plain, color: palette.cool, fontSize: pt['8'], marginBottom: 3 }}>
             Emergent conditions
           </Text>
           {orderByName(r.emergentConditions, (c) => humanize(c.label || c.name || c.type || 'Condition')).map((c, i) => (
@@ -141,16 +113,16 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
                 flexDirection: 'row',
                 marginBottom: 2,
                 padding: 4,
-                backgroundColor: swatch['#F5F0FF'],
-                borderLeft: `2pt solid ${palette.ai}`,
+                backgroundColor: palette.coolBg,
+                borderLeft: `2pt solid ${palette.cool}`,
                 borderRadius: 1,
               }}
               wrap={false}
             >
-              <Text style={{ color: palette.ai, marginRight: 4, fontSize: pt['9'] }}>»</Text>
+              <Text style={{ color: palette.cool, marginRight: 4, fontSize: pt['9'] }}>»</Text>
               <View style={{ flex: 1 }}>
                 <Text style={{ ...type.body, fontSize: pt['9'] }}>
-                  <Text style={{ ...type.body_em, color: palette.ai }}>
+                  <Text style={{ ...type.body_em, color: palette.cool }}>
                     {humanize(c.label || c.name || c.type || 'Condition')}
                   </Text>
                   {c.description ? `  ${c.description}` : ''}
@@ -166,7 +138,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
           <Text style={{ ...type.label_plain, color: palette.cool, fontSize: pt['8'], marginBottom: 3 }}>
-            Shared figures & stories
+            {`Cross-settlement contacts (${r.interSettlement.length})`}
           </Text>
           {byKindThenName(r.interSettlement, (rel) => (rel.relationshipType ? relWord({ type: rel.relationshipType }) : ''), (rel) => humanize(rel.npcName || rel.title || rel.label || '')).map((rel, i) => (
             <View
@@ -259,7 +231,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
                   {rel.description ? `  ${churchLineShown(rel.description, settlement)}` : ''}
                 </Text>
                 {tieTensionLine(rel) ? (
-                  <Text style={{ ...type.caption, color: palette.warn, fontSize: pt['8.5'], fontStyle: 'italic', marginTop: 1 }}>
+                  <Text style={{ ...type.body, fontSize: pt['9'], fontStyle: 'italic', marginTop: 1 }}>
                     {churchLineShown(tieTensionLine(rel), settlement)}
                   </Text>
                 ) : null}
@@ -279,12 +251,6 @@ const relWord = ({ type: relType }) => (relType ? REL_LABELS[relType] || tokenCa
 
 /** As the page: by the kind printed, A to Z, then by name (LISTS 171). */
 const byKindThenName = (list, groupOf, nameOf) => orderByGroup(list, { groupOf, nameOf }).flatMap((g) => g.members);
-
-/** True when the prominent tie's line is printed on an Internal relationships row of this chapter. */
-function prominentLineElsewhere(r) {
-  const line = prominentProse(r?.prominentRelationship);
-  return !!line && (r?.internal || []).some((rel) => tieTensionLine(rel) === line || (rel?.description || '').trim() === line);
-}
 
 /** A tie's tension: the generator's sentence about what strains it (prose, never a scalar). */
 function tieTensionLine(rel) {

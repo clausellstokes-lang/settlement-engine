@@ -14,6 +14,7 @@ import '../../../styles/organicPlotHooks.css';
 
 import { collectPlotHooks, groupPlotHooksBySourcePage, PLOT_HOOK_CATEGORIES } from '../../../domain/dossier/plotHooks.js';
 import { collectPlotHooksShown } from '../../../domain/dossier/storedHookShown.js';
+import { groupHooksBySource } from '../../../domain/dossier/hookGroups.js'; // THE TRIM: a source's name once over its hooks; the printed chapter reads it too
 import { nameOrTokenCase } from '../labelLadder.js';
 import { linkMentions } from '../../../domain/dossier/linkMentions.js';
 import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
@@ -76,26 +77,6 @@ export function PlotHookCard({ hook }) {
 }
 
 /**
- * THE TRIM (the owner, 2026-11-01, ODQ §934.103; rubric R6): within a page group, every hook
- * of one source sits under that source's name ONCE, in the collector's order of first
- * appearance, instead of one card per hook repeating the name. A source with a single hook
- * keeps the single card (which the dossier search also mounts).
- * @param {Array<{source:string}>} hooks
- * @returns {Array<{source:string, hooks:any[]}>}
- */
-export function groupHooksBySource(hooks) {
-  const groups = [];
-  const bySource = new Map();
-  for (const hook of hooks) {
-    const key = String(hook?.source ?? '');
-    let g = bySource.get(key);
-    if (!g) { g = { source: key, hooks: [] }; bySource.set(key, g); groups.push(g); }
-    g.hooks.push(hook);
-  }
-  return groups;
-}
-
-/**
  * ONE HOOK SENTENCE ONCE (X-50, "boilerplate once"; MERGE-CAR, the chair's ruling on tabSentencesOnce, the
  * people car's lane 3: one hook per card, so in a city or metropolis two cards of one kind can draw the
  * same line once their pools run dry). Within a page group, a hook whose TEXT an earlier hook already
@@ -146,6 +127,8 @@ function withNames(hooks, names) {
     return typeof named === 'string' ? { ...hook, text: named } : hook;
   });
 }
+
+export { groupHooksBySource };
 
 export default function PlotHooksTab({ settlement, publicDossier = false }) {
   const hookNames = useHookNames();

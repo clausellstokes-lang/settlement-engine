@@ -366,8 +366,9 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
     expect(over).toContain('The Wharf / The Hall');
     expect(over).not.toContain('The guilds quarrel over the wharf.'); // anchored: the row's label and parties are asserted above
     const plot = joined(PlotHooks({ settlement, vm: { ...vm, hooks: { ...vm.hooks, tensions: [t] } } }));
-    expect(plot).toContain('UNDERLYING TENSIONS');
-    expect(plot).not.toContain('The guilds quarrel over the wharf.'); // anchored: the list's heading is asserted one line above
+    expect(plot).toContain('hooks to pull');
+    expect(plot).not.toContain('Guild Conflict\n'); // anchored: the chapter is on this render; row 1558: the bare list of tensions left it
+    expect(plot).not.toContain('The guilds quarrel over the wharf.'); // anchored: the same render
     const hist = joined(HistoryFounding({ settlement, vm: { ...vm, history: { ...vm.history, tensions: [t] } } }));
     expect(hist).toContain('The guilds quarrel over the wharf.');
   });
@@ -384,13 +385,14 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
     expect(over).not.toContain('Each holds a letter'); // anchored: the pair's names are asserted above
   });
 
-  it('the Relationships banner opens empty when the tie\'s own row prints the line', () => {
+  it('a tie\'s line prints once, on its own row: the box over the chapter is gone (row 1551)', () => {
     const line = 'Each holds a letter the other wants burned.';
     const rel = joined(Relationships({ settlement, vm: { ...vm, relationships: { ...vm.relationships,
       prominentRelationship: { npc1: 'Anna Weber', npc2: 'Karl Brandt', type: 'mutual leverage', tension: line },
       internal: [{ npc1Name: 'Anna Weber', npc2Name: 'Karl Brandt', typeName: 'Mutual Leverage', description: 'They work together.', tension: line }],
     } } }));
-    expect(rel).toContain('PROMINENT RELATIONSHIP');
+    expect(rel).toContain('Anna Weber and Karl Brandt');
+    expect(rel).not.toContain('PROMINENT RELATIONSHIP'); // anchored: the pair's own row is asserted one line above
     expect(rel.split(line).length - 1, 'the line prints once, on its row').toBe(1);
   });
 

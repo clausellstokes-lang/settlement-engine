@@ -39,7 +39,7 @@ import { ViabilityAssessment } from './sections/ViabilityAssessment.jsx';
 import { HistoryFounding } from './sections/HistoryFounding.jsx';
 import { NotableNPCs } from './sections/NotableNPCs.jsx';
 import { PlotHooks } from './sections/PlotHooks.jsx';
-import { Relationships } from './sections/Relationships.jsx';
+import { Relationships, relationshipsHold } from './sections/Relationships.jsx';
 import { AIAppendix } from './sections/AIAppendix.jsx';
 import { SystemStateSnapshot } from './sections/SystemStateSnapshot.jsx';
 import { FaithWar } from './sections/FaithWar.jsx';
@@ -183,7 +183,7 @@ export function SettlementPDF({
     inc('viabilityAssessment') && { no: '11', title: 'Outlook' },
     inc('npcQuickRef')         && { no: '12', title: 'NPC quick reference' },
     inc('notableNpcs')         && { no: '13', title: 'Notable NPCs' },
-    inc('relationships')       && { no: '14', title: 'Relationships' },
+    inc('relationships') && relationshipsHold(vm.relationships) && { no: '14', title: 'Relationships' },
     inc('identityDailyLife')   && { no: '15', title: 'Identity & daily life' },
     showTraditions             && { no: '16', title: 'Traditions' },
     inc('historyFounding')     && { no: '17', title: 'History & founding' },
@@ -224,7 +224,7 @@ export function SettlementPDF({
       {inc('viabilityAssessment') && <ViabilityAssessment  settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
       {inc('npcQuickRef')         && <NPCQuickRef          settlement={safe} narrativeMode={useAi} vm={vm} />}
       {inc('notableNpcs')         && <NotableNPCs          settlement={safe} narrativeMode={useAi} vm={vm} voices={voiceQuotes} lines={cardLines} />}
-      {inc('relationships')       && <Relationships        settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
+      {inc('relationships') && relationshipsHold(vm.relationships) && <Relationships        settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
       {inc('identityDailyLife')   && <IdentityDailyLife    settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
       {showTraditions             && <Traditions           settlement={safe} narrativeMode={useAi} vm={vm} voices={voiceQuotes} customTraditions={dmRitesOnly ? customTraditions : null} />}
       {inc('historyFounding')     && <HistoryFounding      settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} voices={voiceQuotes} />}
