@@ -8,6 +8,7 @@ import { partAt } from '../../domain/editKit/partFields.js';
 import { saveDossierPart, setDossierEye, writeSwitchToRow } from '../../lib/dossierEdits.js';
 import { isSaveActive } from '../../lib/saveAccess.js';
 import { partEntriesOf } from '../../store/lastChange.js';
+import { writtenOnce } from './writtenOnce.js';
 
 /**
  * editKit/editKitState.js: THE STATE BEHIND EditKitContext ON THE MAKER'S OWN PAGE (EDIT KIT 1, units K1 and K2).
@@ -372,6 +373,8 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
       /** @type {object | null} */
       let laid = null;
       try {
+        const due = hide ? writtenOnce(saveId, record) : null; // a settlement of an older shape, before its first eye closes
+        if (due) await due;
         let answer = /** @type {unknown} */ (shown);
         if (hide) answer = await closeCardEyes(saveId, every, shown, { setEye });
         else {
@@ -395,6 +398,8 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     // state wanted (never a toggle); the row's hides are taken from its answer, never from this page's memory
     setHeld({ base: overrides, value: secret ? secretWritten(shown, address, act === 'hide') : overridesAfterEye(shown, address) });
     try {
+      const due = act === 'hide' ? writtenOnce(saveId, record) : null; // the same
+      if (due) await due;
       const answer = await setEye(saveId, address, act === 'hide');
       setHeld({ base: overrides, value: /** @type {object} */ (answer) });
       updateSavedSettlement?.(saveId, { gallery_member_overrides: answer });

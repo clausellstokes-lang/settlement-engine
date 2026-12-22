@@ -43,6 +43,9 @@ export const unstamped = (v) => {
 /** The same letters, whatever the order of the keys. @param {unknown} a @param {unknown} b */
 const same = (a, b) => a === b || JSON.stringify(ordered(a)) === JSON.stringify(ordered(b));
 
+/** Two records of one settlement, the stamp aside. @param {unknown} a @param {unknown} b */
+export const sameRecord = (a, b) => same(unstamped(a), unstamped(b));
+
 /** One part's entries of a row's list of edits, as its Save hands them. @param {unknown} edits @param {string} address */
 export const partEntriesOf = (edits, address) => readEdits(edits).filter((e) => e.part === address)
   .map(({ field, html, font, size, ink }) => ({ field, html, font, size, ink }))
