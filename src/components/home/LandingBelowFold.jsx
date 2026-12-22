@@ -53,7 +53,7 @@ const CLOSED_TIER_SENTENCE = Object.freeze({ Cartographer: 'The Realm:' });
 // (anon size ceiling, free save cap) can never drift from what the strip shows.
 // tierFacts imports only config/pricing.js and rides this lazy below-fold chunk,
 // so it adds nothing to the first-paint closure.
-import { ANON_MAX_SIZE_LABEL, FREE_SAVE_LIMIT, FOUNDER_SEATS } from '../../config/tierFacts.js';
+import { ANON_MAX_SIZE_LABEL, FREE_SAVE_LIMIT, FOUNDER_SEATS, SIZE_LABEL } from '../../config/tierFacts.js';
 import { isInvitationOnly } from '../../config/pricing.js';
 import { fetchPublicGallery } from '../../lib/gallery.js';
 // The one client-side truth about what the gallery can return. gallery.js already
@@ -412,7 +412,7 @@ function GalleryCards({ onNavigate }) {
               position: 'absolute', top: 10, right: 10, fontFamily: sans, fontSize: FS['14'], fontWeight: 800,
               letterSpacing: '0.05em', textTransform: 'uppercase', color: PARCH_100,
               background: 'rgba(27,20,8,0.6)', padding: '2px 8px',
-            }}>{tile.tier}</span>
+            }}>{SIZE_LABEL[tile.tier] || tile.tier}</span>
             <span style={{
               position: 'absolute', left: 0, right: 0, bottom: 0, padding: '26px 14px 10px',
               backgroundImage: 'linear-gradient(rgba(20,14,5,0), rgba(20,14,5,0.72))',

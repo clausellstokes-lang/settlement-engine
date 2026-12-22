@@ -135,7 +135,7 @@ describe('P-6 · share-card terrain (src/lib/shareImage.js)', () => {
     const svg = buildShareCardSvg(settlementToShareSummary({
       name: 'Ashford', tier: 'town', config: LEGACY_CONTRADICTION,
     }));
-    expect(svg).toContain('Riverside');
+    expect(svg).toContain('River valley');
     expect(svg).not.toContain('Coastal');
   });
 });
@@ -153,18 +153,18 @@ describe('P-6 · shared-dossier head terrain (src/lib/seoDossier.js)', () => {
 
   it('describes a contradicting legacy save by its engine terrain', async () => {
     const text = await describeFor({ name: 'Ashford', slug: 'a1', settlement: { config: LEGACY_CONTRADICTION } });
-    expect(text).toContain('riverside terrain');
+    expect(text).toContain('river valley terrain');
     expect(text).not.toContain('coastal');
   });
 
   it('a fresh save now gets the "on <terrain> terrain" clause the dead first leg dropped', async () => {
     const text = await describeFor({ name: 'Ashford', slug: 'a1', settlement: { config: FRESH } });
-    expect(text).toContain('riverside terrain');
+    expect(text).toContain('river valley terrain');
   });
 
   it("a dossier-level 'auto' sentinel falls through to the resolved terrain", async () => {
     const text = await describeFor({ name: 'Ashford', slug: 'a1', terrain: 'auto', settlement: { config: FRESH } });
-    expect(text).toContain('riverside terrain');
+    expect(text).toContain('river valley terrain');
     expect(text).not.toContain('auto');
   });
 });

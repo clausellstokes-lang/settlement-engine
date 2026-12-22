@@ -41,6 +41,18 @@ export const SIZE_LABEL = Object.freeze({
   town: 'Town', city: 'City', capital: 'Metropolis', metropolis: 'Metropolis',
 });
 
+// The terrain words a reader is shown, keyed by the stored token: Create's own <option> lines
+// (ConfigurationPanel.jsx), read by the Gallery's chips, the share picture and the share heads.
+export const TERRAIN_LABELS = Object.freeze({
+  plains: 'Farmland',
+  forest: 'Forest',
+  hills: 'Rolling hills',
+  riverside: 'River valley',
+  coastal: 'Coastal',
+  mountain: 'Mountain',
+  desert: 'Desert',
+});
+
 // Anonymous (no-account) size ceiling. The gate's source is TIER_GATE.anon.maxTier
 // ('town'); held here for the display layer and pinned to it by the contract test.
 export const ANON_MAX_TIER = 'town';

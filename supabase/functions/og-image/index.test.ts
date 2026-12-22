@@ -180,6 +180,6 @@ scopedEnv.test('buildCardSvg tolerates an empty projection without throwing', ()
     name: '', tier: '', terrain: '', population: null,
     governmentType: '', magicLevel: '', stability: '',
   });
-  assertStringIncludes(svg, 'A Settlement');       // name fallback
+  assertStringIncludes(svg, 'A settlement');       // name fallback
   assertStringIncludes(svg, 'Living settlement');  // subtitle fallback
 });

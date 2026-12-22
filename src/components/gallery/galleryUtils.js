@@ -2,6 +2,7 @@
 // through their stable DOMAIN address rather than spelling them again here.
 import { TERRAINS, CHOSEN_CULTURES as CANONICAL_CULTURES } from '../../domain/worldFactOptions.js'; // CULTURES WIRE 1: the chosen list (the eleven, then the new)
 import { CULTURE_PROFILES } from '../../domain/cultureProfiles.js';
+import { TERRAIN_LABELS } from '../../config/tierFacts.js';
 import { formatCount } from '../../domain/formatNumber.js';
 
 // Facet vocabularies aligned to what the engine ACTUALLY persists AND what the
@@ -14,17 +15,9 @@ export const TIER_OPTIONS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metr
 export const TERRAIN_OPTIONS = [...TERRAINS];
 // P12 (2026-12-06): a chip names a value as Create names it. Create's terrain words
 // are its own <option> lines (ConfigurationPanel.jsx), held equal to these by
-// tests/design/galleryFilterNames.census.test.jsx; its culture words are the
+// tests/design/galleryFilterNames.census.test.jsx (their home is config/tierFacts.js); its culture words are the
 // profiles' own labels, read from their one home.
-export const TERRAIN_LABELS = Object.freeze({
-  plains: 'Farmland',
-  forest: 'Forest',
-  hills: 'Rolling hills',
-  riverside: 'River valley',
-  coastal: 'Coastal',
-  mountain: 'Mountain',
-  desert: 'Desert',
-});
+export { TERRAIN_LABELS };
 export const CULTURE_LABELS = Object.freeze(Object.fromEntries(
   CANONICAL_CULTURES.map((key) => [key, CULTURE_PROFILES[key]?.label || key]),
 ));

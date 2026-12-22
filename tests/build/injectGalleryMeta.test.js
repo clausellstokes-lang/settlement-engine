@@ -286,7 +286,7 @@ describe('terrain twin routing (crawler head = client head)', () => {
       { name: 'Oakmere', tier: 'town', settlement: { config: { terrainType: 'riverside', terrain: 'coastal' } } },
       { origin: ORIGIN },
     );
-    expect(meta.description).toContain('on riverside terrain');
+    expect(meta.description).toContain('on river valley terrain');
     expect(meta.description).not.toContain('coastal');
   });
 
@@ -296,7 +296,7 @@ describe('terrain twin routing (crawler head = client head)', () => {
       { name: 'Oakmere', tier: 'town', terrain: 'auto', settlement: { config: { terrainType: 'hills' } } },
       { origin: ORIGIN },
     );
-    expect(meta.description).toContain('on hills terrain');
+    expect(meta.description).toContain('on rolling hills terrain');
     expect(meta.description).not.toContain('auto');
   });
 
