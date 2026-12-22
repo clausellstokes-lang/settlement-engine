@@ -15,7 +15,8 @@ import { asWords, linesHere } from './handful.js';
 export function ready({ settlement, id, field }) {
   const row = itemAt(settlement.economicViability?.plotHooks, id, (/** @type {any} */ h) => h?.hook);
   const filed = String(row?.category ?? '');
-  const category = filed === 'Survival Crisis' && atomHolds('food: <= deficit', factsOf(settlement)) === false ? 'Import-Dependent' : filed;
+  const facts = /** @type {import('../../facts/factVocabulary.js').FactsLike} */ (/** @type {unknown} */ (factsOf(settlement)));
+  const category = filed === 'Survival Crisis' && atomHolds('food: <= deficit', facts) === false ? 'Import-Dependent' : filed;
   if (field[0] !== 'hook' || !Object.hasOwn(OUTLOOK_HOOK_LINES, category)) return [];
   return asWords(field, linesHere(settlement, OUTLOOK_HOOK_LINES[/** @type {keyof typeof OUTLOOK_HOOK_LINES} */ (category)], `outlookHooks:${category}`));
 }
