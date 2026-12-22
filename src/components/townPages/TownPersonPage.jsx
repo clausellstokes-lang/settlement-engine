@@ -438,7 +438,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading || W.addPerson} data-town-page={fresh ? 'new-person' : 'person'}>
       <div className="ek-page__top">
         <h2 className="ek-page__heading">{heading}</h2>
-        {fresh && !blocked && <p className="tp-lead" data-town-stays="">{W.addStays}</p>}
+        {fresh && !blocked && <p className="tp-lead" data-town-stays="">{W.changeStays}</p>}
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>
       {blocked ? (

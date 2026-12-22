@@ -173,6 +173,7 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page="rumours">
       <div className="ek-page__top">
         <h2 className="ek-page__heading">{heading}</h2>
+        {!one && !blocked && <p className="tp-lead" data-town-stays="">{W.changeStays}</p>}
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>
       {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p> : (
