@@ -23,7 +23,7 @@ import { crimeWaveCoordinated, crimeWaveStands } from '../../src/domain/facts/la
 import { crimeWaveStands as crimeWaveShown } from '../../src/domain/display/foundationBandShown.js';
 import { criminalStructureKeyOf } from '../../src/domain/facts/criminalStructureKey.js';
 import { orderForceOf } from '../../src/domain/facts/orderForce.js';
-import { defenceOf } from '../../src/domain/facts/defence.js';
+import { courtHoldersOf, defenceOf } from '../../src/domain/facts/defence.js';
 import { rowMarkText } from '../../src/domain/display/crisisStoppedRow.js';
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
 import { FUNDED_EMBATTLED } from '../../src/generators/structuralValidator.js';
@@ -88,7 +88,8 @@ const instances = (t) => {
   for (const r of p.reasons) if (PRESENT_AND_PAID.test(r) && !f.paid) out.push(`6d-paid: ${r}`);
   for (const h of p.hooks) if (HOOK_HIS_SEX.test(h)) out.push(`10b: ${h}`);
   const d = defenceOf(t);
-  for (const s of p.services) if (d.court && d.prison && OUTBID.test(String(/** @type {any} */ (s).desc ?? ''))) out.push(`9a.lawless: ${/** @type {any} */ (s).desc}`);
+  // the court that SITS, the fact the row itself reads since BAR8-K-WATCH (`serviceRollMaterialization.js :: lawlessRow`), never a hall's name
+  for (const s of p.services) if (courtHoldersOf(t).length > 0 && d.prison && OUTBID.test(String(/** @type {any} */ (s).desc ?? ''))) out.push(`9a.lawless: ${/** @type {any} */ (s).desc}`);
   for (const name of t.economicState?.safetyProfile?.criminalInstitutions || []) {
     const house = liveInstitutions(t).find((h) => String(h?.name ?? '').toLowerCase() === String(name).toLowerCase());
     const mark = house ? rowMarkText(t, 'house', /** @type {never} */ (house)) : null;
