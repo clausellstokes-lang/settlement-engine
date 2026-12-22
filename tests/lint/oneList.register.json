@@ -338,14 +338,6 @@
       "keeps": "the strict pass, unit D (the Gallery), cures it"
     },
     {
-      "rule": "tier",
-      "file": "src/components/gallery/WorldSectionToggles.jsx",
-      "text": "The deities, their tiers, and how many settlements hold each faith.",
-      "count": 1,
-      "unit": "D",
-      "keeps": "the strict pass, unit D (the Gallery), cures it"
-    },
-    {
       "rule": "british",
       "file": "src/components/home/landingFixture.js",
       "text": "· goal: have the old rights of the house of worship read out and recognised before anyone challenges them.",
