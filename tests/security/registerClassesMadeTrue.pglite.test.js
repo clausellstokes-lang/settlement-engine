@@ -233,6 +233,12 @@ describe('the public lists read three stored values within their type', () => {
     }
     await db.query('update public.settlements set gallery_updated_at = now() where id = $1', [CRESS.id]);
   });
+  it('a time ahead of today earns the age term of today, and no more', async () => {
+    await db.query("update public.settlements set gallery_updated_at = now(), published_at = now() - interval '1 day' where id = any($1)", [[ASH.id, BIRCH.id]]);
+    await db.query("update public.settlements set gallery_updated_at = '3000-01-01', published_at = now() - interval '2 days' where id = $1", [CRESS.id]);
+    expect((await listed()).map((r) => r.name).at(-1), 'level on the age term, the last one shared stands last').toBe('Cresswell');
+    await db.query('update public.settlements set gallery_updated_at = now(), published_at = now() where id = $1', [CRESS.id]);
+  });
   it('the age term still orders a finite time: the newer row before the older', async () => {
     await db.query("update public.settlements set gallery_updated_at = now() - interval '100 days' where id = $1", [CRESS.id]);
     await db.query('update public.settlements set gallery_updated_at = now() where id = any($1)', [[ASH.id, BIRCH.id]]);
@@ -268,6 +274,13 @@ const record = async (id, data) => {
 };
 const hiddenPowers = (all) => ({ factions: all.map((faction) => ({ faction, power: 5, hidden: true })) });
 
+/** Each of a tile's nine labels, laid alone where its reader looks first in the record. */
+const LABELS = {
+  terrain: (v) => ({ config: { terrainType: v } }), government_type: (v) => ({ powerStructure: { government: v } }), magic_level: (v) => ({ config: { magicLevel: v } }),
+  stability: (v) => ({ powerStructure: { stability: v } }), primary_resource: (v) => ({ config: { nearbyResources: [v] } }), threat_level: (v) => ({ threatProfile: { level: v } }),
+  culture: (v) => ({ config: { culture: v } }), prosperity: (v) => ({ economicState: { prosperity: v } }), primary_deity: (v) => ({ config: { primaryDeitySnapshot: { name: v } } }),
+};
+
 describe('the public lists read a long value once and never grow it', () => {
   it('a ten-letter label holding eight one-letter names comes back at ten phrases, 180 letters', async () => {
     await record(CRESS.id, { name: 'Cresswell', config: { terrainType: 'anuseitran' }, powerStructure: hiddenPowers([...'anuseitr']) });
@@ -286,6 +299,15 @@ describe('the public lists read a long value once and never grow it', () => {
     for (const [n, served] of [[200, 'x'.repeat(200)], [201, null], [5000, null]]) {
       await record(CRESS.id, { name: 'Cresswell', population: 300, config: { terrainType: 'x'.repeat(n), magicLevel: 'low' } });
       expect(await row('Cresswell'), `${n} characters`).toMatchObject({ terrain: served, magic_level: 'low', population: 300 });
+    }
+  });
+  it('each of the nine labels, alone: the hidden name it holds is masked; past 200 characters it is left out whole, never cut', async () => {
+    for (const [column, lay] of Object.entries(LABELS)) {
+      for (const [value, served] of [['Rule of THE QUIET HAND', `Rule of ${PHRASE}`], [`${'x'.repeat(190)} The Quiet Hand`, null]]) {
+        const data = lay(value);
+        await record(CRESS.id, { name: 'Cresswell', ...data, powerStructure: { ...data.powerStructure, ...hiddenPowers(['The Quiet Hand']) } });
+        expect((await row('Cresswell'))[column], `${column}: ${value.length} characters`).toBe(served);
+      }
     }
   });
   it('names the labels do not hold are folded once each, and reach no mask', async () => {
@@ -312,6 +334,29 @@ describe('the public lists read a long value once and never grow it', () => {
     expect(tile.gallery_tags.map((t) => [t.slice(0, 2), t.length])).toEqual(Array.from({ length: 20 }, (_, i) => [String(i).padStart(2, '0'), 64]));
     await db.query("update public.settlements set name = 'Cresswell', gallery_image_alt = null, gallery_tags = '{}' where id = $1", [CRESS.id]);
     await press(CRESS.id);
+  });
+  it('a tile\'s size word is served to a length; a description or a picture address past its length is left out whole', async () => {
+    const lay = async (set, ...values) => {
+      await db.query(`update public.settlements set ${set} where id = $1`, [CRESS.id, ...values]);
+      await press(CRESS.id);
+      return row('Cresswell');
+    };
+    expect((await lay('tier = $2', 't'.repeat(5000))).tier).toBe('t'.repeat(64));
+    for (const [n, served] of [[25_000, true], [25_001, false]]) expect((await lay('gallery_description = $2', '<br>'.repeat(n))).gallery_description, `${n * 4} characters`).toBe(served ? '<br>'.repeat(n) : null);
+    for (const [n, served] of [[1000, true], [1001, false]]) expect((await lay('gallery_image_url = $2', 'https://example.test/'.padEnd(n, 'p'))).gallery_image_url, `${n} characters`).toBe(served ? 'https://example.test/'.padEnd(n, 'p') : null);
+    await lay("tier = 'village', gallery_description = null, gallery_image_url = null");
+  });
+  it('a map\'s tags are served to a length; a cover address past its length is left out whole', async () => {
+    const map = async (set, ...values) => {
+      await db.query(`update public.saved_maps set ${set} where id = $1`, [MAPS[1].id, ...values]);
+      return (await visitor('select * from public.list_gallery_maps()')).rows.find((m) => m.slug === MAPS[1].slug);
+    };
+    const tags = (await map('gallery_tags = $2', Array.from({ length: 30 }, (_, i) => `${String(i).padStart(2, '0')}${'t'.repeat(98)}`))).tags;
+    expect(tags.map((t) => [t.slice(0, 2), t.length])).toEqual(Array.from({ length: 20 }, (_, i) => [String(i).padStart(2, '0'), 64]));
+    expect((await map("gallery_tags = '{}'")).tags).toEqual([]);
+    expect((await map('gallery_tags = null')).tags).toBe(null);
+    for (const [n, served] of [[1000, true], [1001, false]]) expect((await map('gallery_image_url = $2', 'https://example.test/'.padEnd(n, 'c'))).image_url, `${n} characters`).toBe(served ? 'https://example.test/'.padEnd(n, 'c') : null);
+    await map('gallery_image_url = null');
   });
   it('a map\'s name, description, picture text and backdrop address are served to a length', async () => {
     const url = `https://example.test/${'b'.repeat(2000)}`;

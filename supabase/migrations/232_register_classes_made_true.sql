@@ -14,17 +14,21 @@
 --     3. account_is_active(uuid): execute for authenticated (the row rules of settlements, saved_maps and profiles call it).
 --     4. _gallery_mask_text(text, text[]): 217's body; the phrase is written once, at the end.
 --     5. _gallery_public_tile_rows(): 225's body; the population is read where it is one to nine digits; a label of more than
---        200 characters is left out whole; the names the labels hold are read once; the name, the picture's text and the tags are
---        served to a length. Its grants as 225 leaves them.
---     6. list_gallery_dossiers(...): 147's body, the age term read of a finite time alone, under `public, pg_temp` (094's
---        convention); its grants as 147 leaves them.
+--        200 characters is left out whole; the names the labels hold are read once; the name, the size word, the picture's text
+--        and the tags are served to a length; a longer description or picture's address is left out whole. Its grants as 225
+--        leaves them.
+--     6. list_gallery_dossiers(...): 147's body, the age term read of a finite time alone and at most 30, under
+--        `public, pg_temp` (094's convention); its grants as 147 leaves them.
 --     7. list_gallery_maps(...): 148's body; the member list is read where it is a list; the name, the description, the picture's
---        text and the backdrop's address are served to a length. Its grant as 148 leaves it.
+--        text, the backdrop's address and the tags are served to a length; a longer cover's address is left out whole. Its grant
+--        as 148 leaves it.
 --
 -- ── THE LENGTHS (none below what the site's own fields let a maker write)
 --   The tile's name 480 (settlements_gallery_title_length, 146; GALLERY_TITLE_LIMIT 120); the picture's text 500 (gallery.js
---   writes 220); 20 tags of 64 (TAG_COUNT_LIMIT 12, TAG_LENGTH_LIMIT 40). A map: the name 480, as a tile's; the description
---   8,000 (publish_map's own, 148); the picture's text 220 (gallery.js); the backdrop's address 1,000 (gallery.js, an image's address).
+--   writes 220); 20 tags of 64 (TAG_COUNT_LIMIT 12, TAG_LENGTH_LIMIT 40); the size word 64; a description of at most 100,000
+--   characters (gallery.js reads 64,000) and a picture's address of at most 1,000 (gallery.js), a longer one left out whole. A
+--   map: the name 480 and the tags, as a tile's; the description 8,000 (publish_map's own, 148); the picture's text 220
+--   (gallery.js); the backdrop's address 1,000 (gallery.js, an image's address); the cover's address as a tile's picture's.
 --
 -- ── WHAT THIS DOES NOT DO
 --   No table, column, row, row rule, trigger or default is touched, and no stored value. The bodies of has_role,
@@ -185,13 +189,13 @@ as $$
     -- 148: the sharer's display title (147), falling back to the settlement
     -- name: the ONE fallback chokepoint for every gallery surface.
     left(coalesce(nullif(btrim(s.gallery_title), ''), s.name), 480) as name,
-    s.tier,
+    left(s.tier, 64) as tier,
     s.published_at,
     coalesce(s.gallery_updated_at, s.updated_at, s.published_at) as updated_at,
     s.view_count,
     s.is_curated,
-    s.gallery_description,
-    s.gallery_image_url,
+    case when char_length(s.gallery_description) <= 100000 then s.gallery_description end as gallery_description,
+    case when char_length(s.gallery_image_url) <= 1000 then s.gallery_image_url end as gallery_image_url,
     left(s.gallery_image_alt, 500) as gallery_image_alt,
     case when s.gallery_tags is null then null
          else coalesce((select array_agg(left(u.tag, 64) order by u.n)
@@ -379,7 +383,7 @@ as $$
         + least(floor(sqrt(greatest(r.view_count, 0)))::integer, 60)
         + case when r.gallery_image_url is not null and r.gallery_image_url <> '' then 8 else 0 end
         + case when isfinite(coalesce(r.updated_at, r.published_at, now()))
-               then greatest(0, 30 - floor(extract(epoch from (now() - coalesce(r.updated_at, r.published_at, now()))) / 86400 / 7)::integer)
+               then least(30, greatest(0, 30 - floor(extract(epoch from (now() - coalesce(r.updated_at, r.published_at, now()))) / 86400 / 7)::integer))
                else 0 end
         -- 148: the aliveness term — a MILD liveness nudge (at most +10 beside
         -- votes' 120): a lived-in world edges out an identical fresh one, and
@@ -512,7 +516,9 @@ create or replace function public.list_gallery_maps(
       left(m.name, 480) as name,
       m.share_kind,
       left(m.gallery_description, 8000) as gallery_description,
-      m.gallery_tags,
+      case when m.gallery_tags is null then null
+           else coalesce((select array_agg(left(u.tag, 64) order by u.n)
+                            from unnest(m.gallery_tags) with ordinality as u(tag, n) where u.n <= 20), '{}'::text[]) end as gallery_tags,
       -- 083: an FMG map with no customBackdrop still gets a tile image when it
       -- carries a galleryThumb (the render-inert share snapshot). Both share the
       -- { imageUrl, w, h } shape, so the projection is identical. We resolve the
@@ -534,7 +540,7 @@ create or replace function public.list_gallery_maps(
       ap.external_name as author_name,
       -- 088: the owner's cover image (separate from the auto thumb_url) so a tile
       -- can show a curated cover.
-      m.gallery_image_url as image_url,
+      case when char_length(m.gallery_image_url) <= 1000 then m.gallery_image_url end as image_url,
       left(m.gallery_image_alt, 220) as image_alt,
       -- 149: the campaign-card facets (088/147 columns). at_war coalesces false
       -- (a boolean posture); world_age/aliveness stay NULL when never stamped
