@@ -226,8 +226,9 @@ export default function StructuredCampaignReconciliation({
       } else {
         await admitSource(result.value);
       }
-    } catch {
-      setError(t('errors.importUnreadable')); // never the program's own message (row 1054)
+    } catch (readError) {
+      console.error('[library] the export file could not be read:', readError); // the log's, never the page's (row 1054)
+      setError(t('errors.importUnreadable'));
     } finally {
       setBusy(false);
     }

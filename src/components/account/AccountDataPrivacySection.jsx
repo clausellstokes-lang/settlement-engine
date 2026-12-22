@@ -347,8 +347,9 @@ export default function AccountDataPrivacySection({
       }
       setImportResult(result);
       setImportStage('result');
-    } catch {
-      setImportError(t('errors.importCommandFail')); // never the program's own message (row 1054)
+    } catch (err) {
+      console.error('[account] the import broke off:', err); // the program's own message is the log's, never the page's (row 1054)
+      setImportError(t('errors.importCommandFail'));
       setImportStage('result');
     } finally {
       setImportBusy(false);
