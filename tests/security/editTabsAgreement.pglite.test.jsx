@@ -21,6 +21,7 @@ import { closedCardAddresses, overridesAfterEye, switchDrawn, secretEyeState, ov
 import PublicDossierView from '../../src/components/PublicDossierView.jsx';
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
 import { PUBLIC_PROSE_VERSION, PUBLIC_PROSE_LAW } from '../../src/domain/display/publicProse.js';
+import { thorpePrinted } from '../../src/domain/display/thorpePrinted.js';
 import { SITE, BLOCK, linesOf, said, bornSpokenWitness, cutTexts } from './heldLineForms.js';
 
 vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true, supabase: { from: () => { throw new Error('rpc only'); }, rpc: () => { throw new Error('no read here'); } } }));
@@ -192,10 +193,11 @@ async function agreeOn(label, id, rec, houses, open, { closedName = false, only 
   }
   for (const [road, p] of Object.entries(await pages(all))) {
     const text = drawn(p.record);
-    if (open) for (const f of forms) expect(text.includes(f), `${label} ${road} (P) positive control: drawn`).toBe(true);
+    // the page prints the size word "thorpe" where a stored line says "thorp": a line is looked for in both spellings
+    if (open) for (const f of forms) expect(text.includes(thorpePrinted(f)), `${label} ${road} (P) positive control: drawn`).toBe(true);
     else {
       expect(sends(p.record, forms), `${label} ${road} (P)`).toEqual([]);
-      for (const f of forms) expect(text.includes(f), `${label} ${road} (P) drawn`).toBe(false);
+      for (const f of forms) expect(text.includes(f) || text.includes(thorpePrinted(f)), `${label} ${road} (P) drawn`).toBe(false);
       if (!closedName && rec.publicProse.blocks[SITE].structure.sentence.startsWith(SPINE(rec.name))) expect(text.includes(SPINE(rec.name)), `${label} ${road} (P) the rest drawn`).toBe(true);
     }
   }
