@@ -205,6 +205,7 @@ const NO_STAFF_RIGHT = {
   'admin_diagnostic_bundle(uuid,uuid,boolean,text)': "the target's own", 'admin_user_full(uuid,text)': "the target's own", 'admin_user_summary(uuid)': "the target's own", 'reconcile_credit_balances()': "the target's own",
   'admin_set_role(uuid,text)': 'the role it writes', 'service_update_profile_metadata(uuid,uuid,jsonb,text)': 'the role it writes',
   'current_user_has_premium_access()': "a person's own plan", 'profile_has_premium_access(uuid)': "a person's own plan", 'enforce_save_limit()': "a person's own plan", 'first_hundred_roll()': 'who the roll leaves out',
+  'reserve_ai_spend(uuid,numeric)': "the size of a person's own day", 'list_founder_chairs_public()': 'the ring drawn on a chair',
 };
 
 describe('7: the bodies that read a role', () => {
