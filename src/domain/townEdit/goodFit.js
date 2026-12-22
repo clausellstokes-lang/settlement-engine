@@ -12,6 +12,7 @@
  * is a rule that stops the good; THE CAP AND THE FOLDING ARE FACTS, NOT REASONS (the chair's point 3): a good the maker
  * adds always stands, beyond the cap and marked as the maker's. Draws nothing and changes nothing.
  */
+import { foldNameMarks } from '../display/nameMarks.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { SUPPLY_CHAIN_NEEDS } from '../../data/goods/chains.js';
 import { deriveExportsFromChains } from '../../generators/computeActiveChains.js';
@@ -45,6 +46,8 @@ export const GOOD_FACT_CODES = Object.freeze(['cap', 'folded', 'by-sea-only', 'o
 export const MOST_EXPORTS = 12;
 
 const fold = (/** @type {unknown} */ s) => String(s ?? '').toLowerCase();
+/** The words of a search, either apostrophe read as one (row 1243). */
+const searchFold = (/** @type {unknown} */ s) => foldNameMarks(fold(s));
 
 /** @type {GoodEntry[] | null} */
 let universeMemo = null;
@@ -235,14 +238,14 @@ export function goodFit(town, label, _options = {}) {
 export function goodChoices(town, options = {}) {
   const w = exportWriterInputs(town);
   const held = new Set(w.exports.map((e) => fold(e).replace(/\s*\((transit|naval route only|taxed by occupation)\)$/, '')));
-  const q = String(options.search || '').trim().toLowerCase();
+  const q = searchFold(options.search || '').trim();
   /** @type {Map<string, { group: string, groupLabel: string, rows: Array<GoodEntry & { fit: GoodFit }> }>} */
   const groups = new Map();
   for (const entry of goodsUniverse()) {
     if (held.has(fold(entry.label))) continue;
     if (options.group && entry.group !== options.group) continue;
     const words = [entry.label, ...entry.chains.flatMap((c) => [c.label, c.resource, ...c.houses]), ...entry.resources.map((rk) => RESOURCES[rk]?.label || rk)];
-    if (q && !words.some((t) => fold(t).includes(q))) continue;
+    if (q && !words.some((t) => searchFold(t).includes(q))) continue;
     const g = groups.get(entry.group) || groups.set(entry.group, { group: entry.group, groupLabel: entry.groupLabel, rows: [] }).get(entry.group);
     g?.rows.push({ ...entry, fit: goodFit(town, entry.label) });
   }

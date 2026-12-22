@@ -1,3 +1,4 @@
+import { foldNameMarks } from '../../domain/display/nameMarks.js';
 import CardVoice, { CardRoots } from '../primitives/CardVoice.jsx'; import { cardCategoryShownOf } from '../../domain/display/cardCategoryShown.js'; // AR-4: one line, so no cited line moves
 import { personCardId } from '../../domain/voices/cardIds.js'; import { churchLineShown, houseNameShownIn, titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { Fragment, useState, useMemo } from 'react';
@@ -86,11 +87,11 @@ export function NPCCategoryGroup({
   const displayLabel = label || (category.charAt(0).toUpperCase() + category.slice(1));
   const filtered = group.filter(npc => {
     if (search) {
-      const q = search.toLowerCase();
-      return (npc.name||'').toLowerCase().includes(q) ||
-             roleSearchWordsOf(npc).some((w) => w.toLowerCase().includes(q)) || // 127-35 (5): the role as printed, and as stored
-             cardPowerNames(npc).some(p => p.toLowerCase().includes(q)) ||
-             (cardHouseOf(npc)||'').toLowerCase().includes(q);
+      const holds = (text) => foldNameMarks(String(text || '').toLowerCase()).includes(foldNameMarks(search.toLowerCase()));
+      return holds(npc.name) ||
+             roleSearchWordsOf(npc).some(holds) || // 127-35 (5): the role as printed, and as stored
+             cardPowerNames(npc).some(holds) ||
+             holds(cardHouseOf(npc));
     }
     return true;
   });

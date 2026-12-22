@@ -8,6 +8,7 @@
  * the map), and so does this list. It draws nothing and changes nothing; the adding page that draws it is another
  * builder's.
  */
+import { foldNameMarks } from '../display/nameMarks.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
 import { crisisFit, crisisTownFacts } from './crisisFit.js';
 
@@ -24,7 +25,7 @@ import { crisisFit, crisisTownFacts } from './crisisFit.js';
  */
 export function crisisChoices(town, options = {}) {
   const held = new Set(crisisTownFacts(town).heldTypes);
-  const q = String(options.search || '').trim().toLowerCase();
+  const q = foldNameMarks(String(options.search || '').trim().toLowerCase());
   /** @type {CrisisChoice[]} */
   const rows = [];
   for (const [type, data] of Object.entries(STRESS_TYPE_MAP)) {
@@ -32,7 +33,7 @@ export function crisisChoices(town, options = {}) {
     const label = String(data.label || '');
     const note = String(data.viabilityNote || '');
     const hook = String(data.crisisHook || '');
-    if (q && ![label, note, hook].some((text) => text.toLowerCase().includes(q))) continue;
+    if (q && ![label, note, hook].some((text) => foldNameMarks(text.toLowerCase()).includes(q))) continue;
     rows.push({ type, label, note, hook, fit: crisisFit(town, type) });
   }
   return { count: rows.length, rows };
