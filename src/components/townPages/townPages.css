@@ -142,3 +142,12 @@
 .tp-page .cr-slider span { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-strong); }
 .tp-page .cr-slider .cr-val { text-align: right; color: var(--oc-ink-body); font-variant-numeric: tabular-nums lining-nums; }
 .tp-page .cr-slider input[type="range"] { width: 100%; margin: 0; accent-color: var(--oc-ink-strong); }
+
+/* the one line over the names to press, in the size of the page's other small lines */
+.tp-page .tp-class > .tp-lead { margin: 0 0 0.75rem; }
+/* THE READY TEXTS beside a rumour's words (QUILLS 2): each on its hairline, its press under it */
+.tp-pick .tp-ready { padding: 0.75rem 0; }
+.tp-pick .tp-ready > .tp-changes__run { margin: 0 0 0.5rem; }
+.tp-pick .tp-namerow > .tp-pick__head { flex: 1 1 auto; margin: 0; }
+/* the die's larger mark never pushes the heading off the line of the heading beside it */
+.tp-pick .tp-namerow > .ek-mark--die { margin-block: -0.5rem; }
