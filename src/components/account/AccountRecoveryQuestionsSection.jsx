@@ -162,7 +162,9 @@ export default function AccountRecoveryQuestionsSection() {
           </div>
         )}
 
-        {!editing ? (
+        {/* Offered only once the questions have loaded: set over a reading that failed, new ones would write over questions
+            the reader cannot see (row 907). */}
+        {current === null || loadFailed ? null : !editing ? (
           <div>
             <Button variant="secondary" size="md" onClick={handleEdit}>
               {hasQuestions
