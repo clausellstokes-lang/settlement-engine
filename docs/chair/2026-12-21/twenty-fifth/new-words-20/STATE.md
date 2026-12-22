@@ -2,7 +2,7 @@
 
 Lane `lane/new-words-20-2026-12-21`, cut from fac3d07657. Both lists are whole: rows 1404 to 1449, 1628 to 1645 and point
 M; rows 1768 to 1829. Counts: 126 rows and point M built; not built: the server's own copies of rows 1822, 1823 and 1825
-(`supabase/`), whose sentences are turned where they are printed. Ten held commits.
+(`supabase/`), whose sentences are turned where they are printed. Eleven held commits.
 
 ## BUILT
 
@@ -107,6 +107,7 @@ Half of row 1412 (the cut at sixty) was already so on this ground.
 | 1822, HELD plans | 66ab71e87f |
 | 1823, HELD sign-in | 8cfb124f34 |
 | 1825, HELD AI | 1875ed2d6b |
+| 1823, HELD sign-in, the second sentence | 0e0490c968 |
 | the words of 1445 and 1787 on two more lines | f340594d34 |
 | the mark of 1797 in the chat's list | 8570c54d7f |
 | a pin of row 1411 of the first list | f89ee9b6b6 |
@@ -126,8 +127,8 @@ Half of row 1412 (the cut at sixty) was already so on this ground.
   "pressure"; and Prosperity, Legitimacy, At war, Relationship, Week, Season. The others are the settlement page's.
 - 1815, 1816: one institution or one NPC takes the singular; the prosperity word on the phone's view stays as it was.
 - 1821: the line stands only where the rules were written.
-- 1823: the signed-out notice is printed for every refusal of the session, as the row says. It speaks of another device,
-  which is untrue where the session only ran out.
+- 1823: built in two sentences by the chair's ruling: "You are signed out. Sign in, then try again." where no other
+  device is known.
 - 1822, 1823: twenty-four of the service's sentences on credits, limits and refunds print as they did (an exact list): no
   row names them and they say what was charged.
 - 1825: on the Account page, open today, the five sentences after a failed check of a key change, and so no longer say that
@@ -153,7 +154,7 @@ Half of row 1412 (the cut at sixty) was already so on this ground.
 - Values on a proposed change's card, and on an entry's card in Content, can still be a stored word.
 - In no row, still in builders' words: "Unroutable", "blocked (needs consent)", "Held back as protected", "This op
   touches a protected constraint", "Presentation", "Conditional".
-- One finding on the consent of a proposed change was sent to the chair by message.
+- One finding on the consent of a proposed change was sent to the chair by message, and is on the chair's list.
 
 ## RE-AIMED
 
