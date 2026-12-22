@@ -151,6 +151,15 @@ describe('3. what a shared map sends', () => {
   });
 });
 
+describe("the chain's own bodies stand beside 253", () => {
+  it('a settlement still a draft, as every new save is, is shared to the Gallery', async () => {
+    const id = await town(MAKER, { name: 'A draft', more: { campaign_state: JSON.stringify({ phase: 'draft' }) } });
+    const { is_public: listed, public_slug: slug, campaign_state: state } = await row(id);
+    expect([listed, state]).toEqual([true, { phase: 'draft' }]);
+    expect((await visitor('select name from public.get_gallery_dossier($1)', [slug]))[0].name).toBe('A draft');
+  });
+});
+
 describe('13. a revoked share ends every link', () => {
   for (const way of ['link', 'listed']) {
     it(`a settlement shared ${way === 'link' ? 'by its private link' : 'in the Gallery, a private link parked behind it'}`, async () => {

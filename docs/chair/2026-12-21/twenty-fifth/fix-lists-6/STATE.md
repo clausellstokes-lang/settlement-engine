@@ -14,7 +14,7 @@ whole chain 225 to 242). Everything here is HELD for READER 1; what a share show
   PROOF on a native database: 57 made settlements in nine states, five roads each, 285 answers equal to the byte; some 75,000 questions
   to each helper beside its body before, the same answers; run twice, the file changes nothing more; no grant or path moves.
 
-- 253_staffs_lists_and_maps.sql, a part a point, a commit a point; staffsListsAndMaps.pglite.test.js (28 cases): every point's cases red
+- 253_staffs_lists_and_maps.sql, a part a point, a commit a point; staffsListsAndMaps.pglite.test.js (29 cases): every point's cases red
   without the file. (3) and (12) HELD for READER 4 as well.
   0aebceb3c8 (1), a map staff took down is shared by no way, and one set private keeps no link
   b4362f1c73 (2), a map its plan no longer covers begins no share and changes none
@@ -42,11 +42,9 @@ whole chain 225 to 242). Everything here is HELD for READER 1; what a share show
   list_gallery_comments (five arguments), list_gallery_comment_replies, set_gallery_comment_hidden, admin_remove_gallery_item,
   service_update_profile_metadata, queue_operator_broadcast, list_ticket_pool, create_ticket.
   NEW: _saved_map_takedown_guard(), a trigger.
+  publish_settlement is not stated here: 229's body stands, held by a case of its own.
 - ade0db19f8 HELD for READER 1 and READER 4: 255_founders_hall.sql: list_founder_chairs_public(), set_founder_chair_bio(text), the column
   profiles.founder_bio the account page reads. foundersHallOnTheServer.pglite.test.js (5 cases).
-
-## LEFT
-- (7), its import half: import_gallery_dossier tells the pressed title; written from 248's body when the second chair names its sha.
 
 ## RED, NOT SORTED
 - gallerySeedLeak.pglite.test.js, "an explicitly provided empty value still clears its column": a page's own mock, no database function.
@@ -77,10 +75,11 @@ whole chain 225 to 242). Everything here is HELD for READER 1; what a share show
 - (255) the consent is 170's (profiles.founder_credit_listed).
 
 ## CHOICES NOT BUILT
+- (253, 7) its import half: dropped by the second chair, on the list after the opening; import_gallery_dossier is stated by 248 alone.
 - The live stamp of an open players' page asking nothing at a save (named to the second chair; a unit of its own).
 
 ## RESUME PLAN
 1. Read SEAT-FIX-6.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; work at this lane's tip.
 2. The words of the order are in the second chair's and READER 1's messages; ask the second chair for them again.
-3. Build what stands under LEFT; cure what READER 1 and READER 4 find, each in a commit of its own.
+3. Nothing is left to build; cure what READER 1 and READER 4 find, each in a commit of its own.
 4. Memory: at most three heavy test processes at once.
