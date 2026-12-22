@@ -93,6 +93,14 @@ Order: H1, the hide goes first, with READER 3's amendment of 22:14 UTC (the last
 - RED BEFORE AND AFTER ALIKE: tests/components/npcAuthoringScope.test.jsx (16), densityCreateBoundary.walker (1).
 - FOR STRIKING: the history's roll of a town that holds share overrides now reads and writes the row first, and is refused where
   the row cannot be written, as the people's.
+### F7 BUILT (the chair's order of 02:00 UTC on 2026-12-22, ruling R39; HELD for READER 4)
+- 803e273845 veilSameWords.js reads every part of a house, a power and a quarrel, so a showing of one stands only while it says the
+  same; a card a restore puts back under another key is read against itself, at the key it had (veilRestore.js hands the keys).
+- CASES: tests/domain/display/veilSameWords.test.js, now 18; tests/security/showingKeepsToItsOwn.pglite.test.jsx, now 34: a
+  tension in the history's roll (a guard: green before, red with the tension left out of the kinds read), and a house, a power and
+  a quarrel across a restore (3 red before the cure). PLANTS red by name, in scratch copies.
+- RULED, nothing to build: a maker who opens a whole section opens it for whoever comes later; a re-roll whose row cannot be
+  written is refused.
 ### LIMITS AND FOR STRIKING
 - A town with share overrides that was never shared is closed first too (its first share would serve the words); a town never
   shared that holds none is untouched.
@@ -439,9 +447,9 @@ on the born town rr-germanic-town-5 with one rumour lifted, in pictures/ (old be
 
 ## RESUME PLAN (LIFT 3, current at each push)
 1. Read SEAT-LIFT-3.txt and COMMON-TWENTY-FIFTH on the record lane, then the LIFT 3 and LIFT 2 sections at the head of this file.
-2. LIFT 2's list and LIFT 3's H1, H2, H3, H4, F5 and F6 ARE DONE AND PUSHED. FINDING (2) of LIFT 2 is cured by H1.
+2. LIFT 2's list and LIFT 3's H1, H2, H3, H4, F5, F6 and F7 ARE DONE AND PUSHED. FINDING (2) of LIFT 2 is cured by H1.
 3. HELD for READER 4: H1 (6c997cf924, 428f125e18), H2 (6eaf267bfe), H3 (f7e51b22a9), their cases (76610704db), H4 (5017ec70cb,
-   b338378f9e), F5 (dfca60681e), F6 (d1482bad7b), H3's three cures (59ce82645e) and the cases of both roads (517f256ea4). For READER 3: L1d, L1e, L1e2, L1f. For READER 2: as the
+   b338378f9e), F5 (dfca60681e), F6 (d1482bad7b), F7 (803e273845), H3's three cures (59ce82645e) and the cases of both roads (517f256ea4). For READER 3: L1d, L1e, L1e2, L1f. For READER 2: as the
    LIFT 2 section lists.
 4. OPEN: nothing ordered; LIFT 3's list is done.
 5. Not run here: the first-paint byte ratchet, the whole suite, the whole security run.
