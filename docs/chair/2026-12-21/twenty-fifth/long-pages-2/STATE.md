@@ -11,6 +11,7 @@ BUILT
 - the Guide's last piece (the chair, 09:27 UTC on 2026-12-22): "Change a saved settlement" anew, "Remove what is gone" out, one
   sentence of "Choose what readers see", one paragraph of About, and the line under About's drawing centred. The registers follow:
   5 rows out, 4 in.
+- the Roadmap's four marks are plain italic words in the ink, with no tint, box or colour (the chair, 09:34 UTC on 2026-12-22).
 
 AT THE JOIN
 - tests/lint/guideControls.guard.test.js, "each word is printed by its file", red by nineteen names until their lanes join: "Restore
@@ -56,7 +57,6 @@ RE-AIMED (the cause of each: the long pages' text), in the commit of its page
 
 FOR STRIKING
 - The Roadmap's directions stand A to Z inside each state, by the rule of lists already on this ground, not in the notes' order.
-- Its chips "Available" and "Available at launch" take the look of "Under development"; no green.
 - About: a paragraph stands clear of the button above it, and of the mark above it (two spacing rules in aboutPage.css).
 - With the Realm open, the Guide's World Map step stands as a paragraph at the end of "Keep your settlements in order".
 

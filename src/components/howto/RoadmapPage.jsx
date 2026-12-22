@@ -9,9 +9,8 @@
  * THE SITE GRAMMAR (SITE-PAGE ABOUT, the seventeenth chair, 2026-12-08; the roadmap's
  * 4.I4): a reading page on the wash, composed as the legal frame is: the root `.sg`, the
  * reading sheet, the grammar's head, then the states in the ledger's order, each a
- * section under the grammar's rule (no heading of its own: the state's word stands on each
- * item's chip, as before). Each item is its title with its chip beside it, drawn as it
- * was, and its line in the reading prose. The product's gold Button is the page's one
+ * section under the grammar's rule (no heading of its own: the state's word stands beside
+ * each item's title, in italics), and its line in the reading prose. The product's gold Button is the page's one
  * action, in the grammar's action row. It ceased to use primitives/Page and PageHeader.
  *
  * ZERO EAGER. Lazy route (AppViews registers it via lazy()); the ledger is a pure data
@@ -25,31 +24,12 @@ import '../../styles/siteWash.css';
 import '../../styles/wash/wash-roadmap.css';
 import Button from '../primitives/Button.jsx';
 import { orderedRoadmap, ROADMAP_STATUS_LABELS } from '../../data/roadmapLedger.js';
-import {
-  GOLD_BG, BORDER, sans, FS, swatch,
-} from '../theme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
-// THE FLOORS (FIXES 1, rows i-45 and i-25; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the
-// words in the house's #6B5340, which reaches 4.5 to 1 on each ground; ink only. No word is in green (the owner, 2026-12-21).
-const STATUS_STYLE = {
-  available: { color: swatch['#6B5340'], bg: GOLD_BG },
-  launch: { color: swatch['#6B5340'], bg: GOLD_BG },
-  building: { color: swatch['#6B5340'], bg: GOLD_BG },
-  exploring: { color: swatch['#6B5340'], bg: 'transparent' },
-};
-
-function StatusPill({ status }) {
-  const mobile = useIsMobile();
-  const s = STATUS_STYLE[status] || STATUS_STYLE.exploring;
+/** An entry's state, said in plain italic words in the page's ink, as the marks of About and the Guide stand: no tint, no box,
+ *  no colour of its own (the chair, 2026-12-22). */
+function StatusMark({ status }) {
   return (
-    <span style={{
-      fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, letterSpacing: '0.08em',
-      textTransform: 'uppercase', color: s.color, background: s.bg,
-      border: status === 'exploring' ? `1px solid ${BORDER}` : 'none',
-      padding: '3px 9px', borderRadius: 2, whiteSpace: 'nowrap',
-    }}>
+    <span style={{ fontStyle: 'italic', whiteSpace: 'nowrap' }}>
       {ROADMAP_STATUS_LABELS[status] || status}
     </span>
   );
@@ -60,7 +40,7 @@ function RoadmapRow({ entry }) {
     <div className="sg-block">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16 }}>
         <h2>{entry.title}</h2>
-        <StatusPill status={entry.status} />
+        <StatusMark status={entry.status} />
       </div>
       <p>{entry.summary}</p>
     </div>
