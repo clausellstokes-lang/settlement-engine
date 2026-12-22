@@ -97,7 +97,7 @@ export const VIEW_DESCRIPTIONS = {
   // /refunds is a back-compat alias that renders the Terms "Refunds and
   // cancellation" section — kept so a shared /refunds link still unfurls with an
   // accurate refund-policy description, even though the URL is noindex (below).
-  refunds:    'The SettlementForge refund policy: refunds of credits for a failed forge, how to cancel a plan, and what a PDF purchase includes.',
+  refunds:    'The SettlementForge refund policy: credits returned when a task fails, how to cancel a plan, and what a PDF purchase includes.',
   // SB4 (SEO bar 14): the public content routes below previously fell back to
   // DEFAULT_DESCRIPTION, so sharing /roadmap unfurled with the
   // whole-product tagline. Copy is receipt-true to each page's actual content.
