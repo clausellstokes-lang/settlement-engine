@@ -76,7 +76,7 @@ describe('S-E-3-a: the crisis hook re-answered on the final record, on every sur
     const { container, unmount } = render(<CrisisTab settlement={town} />);
     const text = container.textContent || '';
     unmount();
-    expect(text).toContain('Religious Conversion'); // the tab rendered the crisis
+    expect(text).toContain('Religious conversion'); // the tab rendered the crisis
     expect(text).toContain(TWIN);
     expect(text).not.toContain('The contested religious authority'); // anchored: the two lines above show the tab rendered the crisis and prints the twin
   });
