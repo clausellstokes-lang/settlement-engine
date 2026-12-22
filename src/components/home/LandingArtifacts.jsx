@@ -41,7 +41,7 @@ import { tx } from '../../copy/index.js';
 // The shared StateBadge and Badge are rounded; the landing draws their words as square labels (StateLabel, below).
 import { fontFamily, radius } from '../../design/tokens.js';
 import {
-  INK, SECOND, BODY, GOLD, GOLD_DEEP,
+  INK, SECOND, BODY, GOLD,
   BORDER, CARD,
   SLATE_DEEP, RED, GREEN, AMBER, AMBER_DEEP,
   FS, SP, sans, serif_,
@@ -111,7 +111,7 @@ const dotColor = { danger: RED, success: GREEN, gold: GOLD, warning: AMBER };
 const HAIRLINE = `1px solid ${BORDER}`;
 /** A row of a list on the sheet: a hairline above it, and below the last. */
 const hairRow = (last) => ({ borderTop: HAIRLINE, ...(last ? { borderBottom: HAIRLINE } : null), padding: '10px 0' });
-const eyebrowGold = { fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: GOLD_DEEP };
+const eyebrow = { fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--oc-ink-secondary)' };
 // The pale notes on the cards' paper: the house's secondary ink (#6B5340), not MUTED (step 5).
 const NOTE_INK = 'var(--oc-ink-secondary)';
 const monoTag = { fontFamily: MONO, fontSize: FS['14'], color: NOTE_INK };
@@ -384,14 +384,14 @@ export function AdvanceTimeCard() {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: SP.sm, marginBottom: SP.md }}>
-        <span style={eyebrowGold}>{tl('realm.whyTraceTitle', { week: fixture.weeks })}</span>
+        <span style={eyebrow}>{tl('realm.whyTraceTitle', { week: fixture.weeks })}</span>
         <span style={monoTag}>{chapters[0]?.season}</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
         {chapters.map((chapter, ci) => (
           <div key={chapter.season + ci} style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
             {chapters.length > 1 && (
-              <span style={{ ...eyebrowGold, color: NOTE_INK, letterSpacing: '0.08em' }}>{chapter.season}</span>
+              <span style={{ ...eyebrow, letterSpacing: '0.08em' }}>{chapter.season}</span>
             )}
             {chapter.entries.map((entry) => (
               <div key={entry.week + entry.headline} style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>

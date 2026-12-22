@@ -381,13 +381,13 @@ export function advanceTimelineFor(news, townId = 't', limit = ADVANCE_ENTRIES) 
  * ("blacksmith · selected (Base chance 4% lifted by ×2.50 from nearby resources + terrain.)").
  * tests/copy/landingNarrationGrounding.test.js now holds every name and figure here to a derived field.
  */
-const STOCK_NARRATION = 'The road made Cnocby by a coin’s width, three chances of it against two of nothing, and the mountain stands are being cleared faster than they grow back. The village keeps a smith on four chances in a hundred, more than doubled by the mountain and by what lies near it.';
+const STOCK_NARRATION = 'The road comes up through Cnocby, past stands of mountain timber cut faster than they can grow back. The village keeps one smith, for the mountain favours the craft.';
 
 /**
  * ── THE CHRONICLE TAG IS THE EVENT'S OWN CATEGORY ────────────────────────────
  *
  * ⛔ A SLOT IS NOT A CATEGORY (VISIBLE-BUGS item 2, 2026-11-12). The chronicle
- * picks one beat per SLOT (faith, stressor, trade/economy) by id pattern, and it
+ * picks one beat per SLOT (faith, war, trade/economy) by id pattern, and it
  * used to print the slot's name as the beat's tag. The trade slot's pattern also
  * takes `condition.crime`, so a crime beat ("Thieves and racketeers are working
  * Cnocby's streets in the open.") shipped under a TRADE chip. Measured on seeds
@@ -396,8 +396,8 @@ const STOCK_NARRATION = 'The road made Cnocby by a coin’s width, three chances
  *
  * The tag is now decided HERE, from the event's own `impactKind`, for every kind
  * the landing has a chip for. A kind this table does not name keeps its slot's
- * tag (a religious-pact betrayal is honestly both faith and stressor, and is
- * left as its slot reads). Which beats SHIP is unchanged — the slot patterns are
+ * tag (a religious-pact betrayal is honestly both faith and betrayal: the
+ * faith slot's reads faith, the war slot's betrayal). Which beats SHIP is unchanged — the slot patterns are
  * the chair's call (the `townFirst` note above).
  * @enforced-by tests/build/landingChronicleTagCategory.test.js
  */
@@ -405,11 +405,11 @@ export const CHRONICLE_TAG_OF_IMPACT = Object.freeze({
   crime_pressure: Object.freeze({ kind: 'crime', tone: 'danger' }),
   trade_pressure: Object.freeze({ kind: 'trade', tone: 'economic' }),
   trade_route_disruption: Object.freeze({ kind: 'trade', tone: 'economic' }),
-  conflict_pressure: Object.freeze({ kind: 'stressor', tone: 'war' }),
-  stressor_birth_monster_raider_pressure: Object.freeze({ kind: 'stressor', tone: 'war' }),
-  stressor_birth_betrayal: Object.freeze({ kind: 'stressor', tone: 'war' }),
-  stressor_birth_wartime: Object.freeze({ kind: 'stressor', tone: 'war' }),
-  stressor_birth_siege: Object.freeze({ kind: 'stressor', tone: 'war' }),
+  conflict_pressure: Object.freeze({ kind: 'war', tone: 'war' }),
+  stressor_birth_monster_raider_pressure: Object.freeze({ kind: 'raid', tone: 'war' }),
+  stressor_birth_betrayal: Object.freeze({ kind: 'betrayal', tone: 'war' }),
+  stressor_birth_wartime: Object.freeze({ kind: 'war', tone: 'war' }),
+  stressor_birth_siege: Object.freeze({ kind: 'war', tone: 'war' }),
   stressor_birth_religious_conversion_fracture: Object.freeze({ kind: 'faith', tone: 'faith' }),
 });
 
@@ -422,7 +422,10 @@ export const CHRONICLE_TAG_OF_IMPACT = Object.freeze({
  */
 export function chronicleTagFor(entry, slot) {
   const own = CHRONICLE_TAG_OF_IMPACT[/** @type {keyof typeof CHRONICLE_TAG_OF_IMPACT} */ (String(entry?.impactKind ?? ''))];
-  return own ? { kind: own.kind, tone: own.tone } : { kind: slot.kind, tone: slot.tone };
+  if (own) return { kind: own.kind, tone: own.tone };
+  // A broken faith pact picked by the war slot is a betrayal, not a war (NEW WORDS 2, row 5); the faith slot keeps its own.
+  if (slot.kind === 'war' && /betrayal/.test(String(entry?.impactKind ?? ''))) return { kind: 'betrayal', tone: slot.tone };
+  return { kind: slot.kind, tone: slot.tone };
 }
 
 /**
@@ -436,7 +439,7 @@ export function chroniclePicksFor(newsEntries) {
   const townFirst = (base) => findNews(new RegExp(`${base}[^]*\\.t\\b`)) || findNews(new RegExp(base));
   return [
     { entry: townFirst('religious_conversion_fracture|conversion|deity|faith'), kind: 'faith', tone: 'faith' },
-    { entry: townFirst('stressor\\.(monster_raider_pressure|betrayal|wartime|siege)|condition\\.conflict'), kind: 'stressor', tone: 'war' },
+    { entry: townFirst('stressor\\.(monster_raider_pressure|betrayal|wartime|siege)|condition\\.conflict'), kind: 'war', tone: 'war' },
     { entry: townFirst('condition\\.trade|trade_route|blockade|condition\\.crime'), kind: 'trade', tone: 'economic' },
   ].filter(p => p.entry).map(p => ({ entry: p.entry, ...chronicleTagFor(p.entry, p) }));
 }

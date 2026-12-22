@@ -46,7 +46,7 @@ describe('Compendium section routes (H2)', () => {
       const h = compendiumSectionHead(slug);
       expect(h, slug).not.toBeNull();
       expect(h.canonical).toBe(`https://settlementforge.com/compendium/${slug}`);
-      expect(h.title).toMatch(/SettlementForge Compendium$/);
+      expect(h.title).toMatch(/^\S.* · Compendium · SettlementForge$/);
     }
   });
 });

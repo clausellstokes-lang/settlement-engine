@@ -56,7 +56,7 @@ export function SampleCard({ sample, onFork, forking }) {
           marginLeft: 'auto', fontSize: FS['14'], color: swatch['#6B5340'], // FIXES 7, i-14: 14 px at every width (it was 12 on a desk)
           textTransform: 'capitalize',
         }}>
-          {sample.tier}, {sample.terrain}
+          {sample.tier} · {sample.terrain}
         </span>
       </div>
       <p style={{

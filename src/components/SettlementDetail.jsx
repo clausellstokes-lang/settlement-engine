@@ -14,6 +14,7 @@ const generateFoundryModule = (settlement, ...rest) =>
   Promise.all([import('../foundry/generateFoundryModule.js'), import('../domain/display/printRecord.js')])
     .then(([m, g]) => m.generateFoundryModule(g.printRecordOf(settlement, { audience: 'owner' }), ...rest));
 import { validateDossier } from '../domain/validation/consistency.js';
+import { setViewStateTitle } from '../lib/seo.js';
 import { flag } from '../lib/flags.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';
 // The shared export seam (campaign assembly + faith premium gate) — one
 // resolver for BOTH export formats so PDF and Foundry can never drift.
@@ -260,6 +261,9 @@ export default function SettlementDetail({
       : null
   ));
   const currentSettlement = liveSettlement || detail.settlement;
+  // The tab carries the open settlement's name, and the Library's comes back when it closes (NEW WORDS 2, row 71).
+  const tabName = currentSettlement?.name || detail.name || null;
+  useEffect(() => { setViewStateTitle('settlements', tabName); return () => setViewStateTitle('settlements', null); }, [tabName]);
   // EDIT MODE (the design's point (1)): free for any signed-in maker of this saved row, by the same owner scope as the editors
   // above less the paid gate; its own state lives in the kit's hook, so leaving the page leaves it.
   const editKitOwner = editKitOwnerOf({ saveId, entry: liveSaveEntry, authId: authenticatedOwnerId, libraryOwnerId: savedLibraryOwnerId });

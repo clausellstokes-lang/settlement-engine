@@ -182,8 +182,8 @@ export const landing = {
     waypointPill: 'Cartographer',
     // "let the world RUN" describes a machine starting; "let the world HAPPEN TO
     // IT" keeps Cnocby the subject, which is what the card beside it now shows.
-    h2:    'Make it canon. Then let the world happen to it.',
-    body1: 'A canon settlement keeps a chronicle. Advance time and it answers.',
+    h2:    'Then let the world happen to it.',
+    body1: 'It keeps a chronicle. Advance time and it answers.',
     // ⚑ FIXTURE-GROUNDED, EVENT BY EVENT. Every beat in this sentence is one row
     // of realm.advance — the same six records the card beside it renders, in the
     // same order, at the same weeks (4 the faiths' split over · 5 war footing · 9 capture
@@ -211,7 +211,7 @@ export const landing = {
     // `body2` (the twelve weeks retold in a sentence) went with ruled line 24: the card beside it prints them.
     // The chronicle beside the realm map is the REGION's band, not the town's —
     // two cards that now say different things, and a reader needs to be told why.
-    regionLine: 'Meanwhile, the neighbours.',
+    regionLine: 'The same weeks, across the region.',
     // ⛔ KEPT, AGAINST THE APPROVED DRAFT, AND THE REASON IS RECORDED. The other
     // two middle asks (forge.cta, commons.cta) are deleted; this one is not.
     // 'See Cartographer' is CONTROL #5 OF THE PURCHASE LOCKOUT the owner ordered
@@ -251,10 +251,10 @@ export const landing = {
     waypoint: 'The Gallery',
     // Owner amendment: was 'Towns other DMs have forged.' — softened to not
     // gatekeep the audience, keeping the knowing/dry voice.
-    h2:   'Settlements others have forged.',
+    h2:   'Settlements already forged.',
     // Printed over the PUBLISHED rows alone (X-3 4 (a) (i), 2026-12-15): copying from the
     // Gallery is Cartographer's act on a published row; over the curated strip no paragraph.
-    body: 'Copy any of them into your Library with Cartographer.',
+    body: 'With Cartographer, import into your Library a settlement whose maker allows it.',
     // ⛔ The section ask ('Browse the gallery') is DELETED with the other two. The
     // gallery is still one click from this very section: every real published row
     // in the strip carries its own 'Open' button (commons.open, below).

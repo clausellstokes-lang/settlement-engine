@@ -36,8 +36,8 @@ const SIGN_IN_HREF = `/signin?next=${encodeURIComponent('/founders')}`;
 function refusal(reason) {
   if (reason === 'empty') return 'Answer both questions.';
   if (reason === 'short') return 'Write a line or two more.';
-  if (reason === 'long') return `Keep this under ${HALL_LETTER_MAX} characters.`;
-  if (reason === 'blocked') return 'That wording can’t be used here. Think this is wrong? Feedback & support.';
+  if (reason === 'long') return `Keep this under ${HALL_LETTER_MAX.toLocaleString('en-US')} characters.`;
+  if (reason === 'blocked') return 'That wording cannot be used. If this is wrong, write to Support.';
   return null;
 }
 
@@ -109,7 +109,7 @@ export default function RequestChairLetter({ auth, onSubmit, onLoadStanding, civ
 
       {/* EXPECTATION HONESTY — stated before the control, never after it. */}
       <div className="sg-prose">
-        <p>Not every letter is answered with a chair.</p>
+        <p>Ask by letter. Not every letter is answered with a chair.</p>
       </div>
 
       {sent ? (
@@ -125,7 +125,7 @@ export default function RequestChairLetter({ auth, onSubmit, onLoadStanding, civ
       ) : !writing ? (
         <div className="sg-actions">
           <Button variant="primary" size="lg" onClick={() => setWriting(true)}>
-            Request a chair
+            Write your letter
           </Button>
         </div>
       ) : (

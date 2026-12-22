@@ -8,6 +8,7 @@ import { useStore } from '../../store/index.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { resolveSettlementTerrain } from '../../domain/resolveTerrain.js';
 import { setSharedDossierMeta } from '../../lib/seoDossier.js';
+import { setViewStateTitle } from '../../lib/seo.js';
 import { NOT_OPEN_TITLE, SHARE_LINK_NOT_AVAILABLE } from '../../hooks/useGalleryPageState.js';
 import { backgroundImageUrl } from '../../config/pageBackgrounds.js';
 
@@ -111,6 +112,13 @@ export default function GalleryDetail({
   React.useEffect(() => {
     if (dossier?.slug) setSharedDossierMeta(dossier);
   }, [dossier]);
+  // The settlement's own name stays the tab's: App's per-route pass runs after this page's effects, and again on later
+  // renders, and reads the name the page gives here (lib/seo.js; NEW WORDS 2, row 70). Given back when it goes.
+  const ownName = dossier?.slug ? (dossier.name || dossier.settlement?.name || null) : null;
+  React.useEffect(() => {
+    setViewStateTitle('gallery', ownName);
+    return () => setViewStateTitle('gallery', null);
+  }, [ownName]);
 
   if (loading) {
     // Skeleton the dossier open so the detail load reads as a page, not a bare

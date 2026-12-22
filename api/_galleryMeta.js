@@ -12,8 +12,7 @@
  * per-settlement card, and the browser still boots the app normally.
  *
  * This module is the PURE, deploy-independent half: no fetch, no fs, no env —
- * string transforms plus one pure domain import (resolveTerrain, itself
- * import-free) — so it is unit-testable in isolation
+ * string transforms plus one pure domain import (tierStockImage) — so it is unit-testable in isolation
  * (tests/build/injectGalleryMeta.test.js). The `_` filename prefix keeps Vercel
  * from treating it as its own function route.
  *
@@ -24,8 +23,7 @@
  * (still per-slug URL + image) card rather than leaking anything.
  */
 
-import { resolveSettlementTerrain, terrainOrNull } from '../src/domain/resolveTerrain.js';
-import { SIZE_LABEL, TERRAIN_LABELS } from '../src/config/tierFacts.js';
+import { SIZE_LABEL } from '../src/config/tierFacts.js';
 import { settlementCardImage } from '../src/domain/display/tierStockImage.js';
 
 export const ORIGIN = 'https://settlementforge.com';
@@ -52,11 +50,6 @@ export function isValidGallerySlug(slug) {
 function humanize(v) {
   if (!v || typeof v !== 'string') return '';
   return v.replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()).trim();
-}
-
-/** A stored terrain as every page prints it (riverside → River valley). */
-function shownTerrain(v) {
-  return TERRAIN_LABELS[v] || humanize(v);
 }
 
 /**
@@ -121,7 +114,7 @@ export function buildGalleryMeta(slug, dossier, opts = {}) {
   if (!name) {
     return {
       title: `Shared settlement · ${SITE_NAME}`,
-      description: 'A living settlement generated and shared on SettlementForge.',
+      description: 'A settlement forged and shared on SettlementForge.',
       image,
       url,
       type: 'article',
@@ -129,26 +122,17 @@ export function buildGalleryMeta(slug, dossier, opts = {}) {
   }
 
   const tier = SIZE_LABEL[dossier.tier] || humanize(dossier.tier);
-  // THE ONE terrain read (domain/resolveTerrain.js) — the crawler-head TWIN of
-  // src/lib/seoDossier.js, same expression shape (twin parity pinned in
-  // tests/build/injectGalleryMeta.test.js). R-4 lane P-6 follow-up: the old
-  // chain led with the never-written config.terrain and had no 'auto' guard,
-  // so this crawler head could disagree with the routed client head (or print
-  // "on auto terrain") for the very same shared dossier.
-  const terrain = shownTerrain(
-    terrainOrNull(dossier.terrain) || resolveSettlementTerrain(dossier.settlement),
-  );
   const population = Number(dossier.settlement?.population) || null;
-  const facts = [
-    tier ? `a ${tier.toLowerCase()}` : '',
-    terrain ? `on ${terrain.toLowerCase()} terrain` : '',
-    // Node-side, an EXPLICIT 'en-US' locale is device-stable (the display-locale
-    // ruling in domain/formatNumber.js) — never a bare/host toLocaleString.
-    population ? `with about ${population.toLocaleString('en-US')} people` : '',
-  ].filter(Boolean);
-  const description = facts.length
-    ? `${name}, ${facts.join(', ')}. A living settlement generated and shared on SettlementForge.`
-    : `${name}, a living settlement generated and shared on SettlementForge.`;
+
+  // What it is and how many live there: the figure is exact, so no "about"; the picture beside the line names the terrain.
+  // The page's own head says the same line (src/lib/seoDossier.js).
+  const kind = [
+    tier ? `a ${tier.toLowerCase()}` : 'a settlement',
+    population ? `of ${population.toLocaleString('en-US')} people` : '',
+  ].filter(Boolean).join(' ');
+  const description = tier || population
+    ? `${name}, ${kind}. Forged and shared on SettlementForge.`
+    : `${name}, a settlement forged and shared on SettlementForge.`;
 
   return {
     title: `${name} · ${SITE_NAME}`,

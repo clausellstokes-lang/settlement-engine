@@ -41,13 +41,13 @@ const CONFIG_TERRAIN_READ = /config\s*\??\.\s*terrain\b/;
 const ROUTED = Object.freeze([
   { rel: 'src/lib/gallery.js', allowedReceivers: ['row'] },
   { rel: 'src/lib/shareImage.js', allowedReceivers: ['p'] },
-  { rel: 'src/lib/seoDossier.js', allowedReceivers: ['dossier'] },
   { rel: 'src/components/gallery/GalleryDetail.jsx', allowedReceivers: [] },
-  // The crawler-head twin of seoDossier.js (R-4 verify finding: it served the
-  // dead chain, un-'auto'-guarded, to every scraper). Same routed expression;
-  // twin parity is additionally pinned in tests/build/injectGalleryMeta.test.js.
-  { rel: 'api/_galleryMeta.js', allowedReceivers: ['dossier'] },
 ]);
+
+// RE-AIMED (NEW WORDS 2, row 23, 2026-12-22): the two heads of a shared settlement (the page's own and the crawler's twin)
+// were routed readers; their line names no terrain now, so they read none in any spelling. A read that comes back goes
+// through resolveTerrain and into ROUTED above. Twin parity: tests/build/injectGalleryMeta.test.js.
+const READS_NO_TERRAIN = Object.freeze(['src/lib/seoDossier.js', 'api/_galleryMeta.js']);
 
 /** Strip block + line comments so prose ABOUT `config.terrain` never trips the scan. */
 function codeOf(abs) {
@@ -96,6 +96,15 @@ describe('P-6 — resolveTerrain is the ONE terrain read on the display surfaces
   test.each(ROUTED)('$rel imports domain/resolveTerrain.js', ({ rel }) => {
     // src files reach it as ../domain/…; api/ files as ../src/domain/….
     expect(codeOf(join(ROOT, rel))).toMatch(/from '(\.\.\/)+(src\/)?domain\/resolveTerrain\.js'/);
+  });
+
+  test('the two heads of a shared settlement read no terrain, in any spelling', () => {
+    for (const rel of READS_NO_TERRAIN) {
+      const code = codeOf(join(ROOT, rel));
+      expect(code, `${rel} read as empty`).toMatch(/Forged and shared on SettlementForge/);
+      // anchored: the head's own line is asserted present in the same code just above
+      expect(code, `${rel} reads a terrain again: route it through resolveTerrain`).not.toMatch(/terrain/i);
+    }
   });
 
   test.each(ROUTED)('$rel reads neither config.terrain nor geography.terrain', ({ rel }) => {

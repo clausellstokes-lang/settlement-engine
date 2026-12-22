@@ -293,10 +293,10 @@ export const ROWS = [
   // RE-AIMED (HUNDRED 1, the owner's order of 2026-12-21, "For the first 100 it requires them to sign in."): NEW was
   // '...the first hundred people to make a home in SettlementForge.', now the order's sentence, letter for letter.
   ['PLAIN-REST-1', '2811', 'src/components/founders/FirstHundredPage.jsx', 'thank-you, nothing more', 'A place here is a thank-you to the first hundred people to sign in to SettlementForge.'],
-  ['PLAIN-REST-1', '2812', 'src/components/founders/FirstHundredPage.jsx', 'a separate thing, with their own page', 'The founder chairs are separate:'],
-  ['PLAIN-REST-1', '2817', 'src/components/founders/FirstHundredPage.jsx', 'quietly counted', 'remaining: {remaining}.'],
+  ['PLAIN-REST-1', '2812', 'src/components/founders/FirstHundredPage.jsx', 'a separate thing, with their own page', 'The founder chairs are a separate roll, in'], // NEW WORDS 2, row 40
+  ['PLAIN-REST-1', '2817', 'src/components/founders/FirstHundredPage.jsx', 'quietly counted', 'places held`}'], // NEW WORDS 2, rows 32, 33
   ['PLAIN-REST-1', '2822', 'src/components/founders/FoundersHallPage.jsx', 'could carry itself.', null],
-  ['PLAIN-REST-1', '2827', 'src/components/founders/FoundersHallPage.jsx', 'a different roll, and an open one', 'is a separate roll, and not for sale.'],
+  ['PLAIN-REST-1', '2827', 'src/components/founders/FoundersHallPage.jsx', 'a different roll, and an open one', 'is a separate roll, for the first hundred people to sign in.'], // NEW WORDS 2, row 39
   ['PLAIN-REST-1', '2835', 'src/components/founders/RequestChairLetter.jsx', 'This is a letter.', "return 'Write a line or two more.';"],
   ['PLAIN-REST-1', '2842', 'src/components/founders/RequestChairLetter.jsx', 'There is nothing to track.', '<p>Letter sent.</p>'],
   ['PLAIN-REST-1', '45561', 'src/lib/foundersHall.js', 'nothing to qualify on', null],
