@@ -24,7 +24,7 @@ import {
 } from 'react';
 import { Upload, Check, X, Plus, Trash2, ScrollText, FileJson } from 'lucide-react';
 import {
-  INK, BODY, MUTED, BORDER, CARD, CARD_ALT, GOLD, RED, GREEN,
+  INK, BODY, MUTED, BORDER, CARD, GOLD, RED,
   sans, serif_, FS, SP,
 } from '../theme.js';
 import { t } from '../../copy/index.js';
@@ -32,7 +32,7 @@ import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import { useStore } from '../../store/index.js';
 import {
-  TABLE_EVENT_KINDS, MAGNITUDE_BANDS, TABLE_EVENT_META,
+  TABLE_EVENT_KINDS, MAGNITUDE_BANDS, MAGNITUDE_LABELS, TABLE_EVENT_META,
 } from '../../domain/tableEvents.js';
 import {
   createImportSession, addBlankRow, updateRow, setRowConfirmed, setRowSkipped,
@@ -40,6 +40,7 @@ import {
 } from '../../lib/campaignImport.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 // Structured reconciliation pulls in hostile JSON admission and the settlement
 // migration seam. Keep that graph behind its own user action; opening the notes
@@ -66,22 +67,21 @@ function currentTick(campaign) {
 /** One reviewable event row. Every control carries a label (keyboard-completable). */
 function ReviewRow({ row, settlements, onPatch, onConfirm, onSkip }) {
   const mobile = useIsMobile();
-  const meta = TABLE_EVENT_META[row.kind] || { label: row.kind };
   return (
     <li style={{
-      listStyle: 'none', border: `1px solid ${row.confirmed ? GREEN : BORDER}`,
-      background: CARD_ALT,
-      padding: SP.md, marginBottom: SP.sm, opacity: row.skipped ? 0.5 : 1,
+      // On the page's paper, a hairline between two (second pass, sheet 8, row 881); "Confirmed" says the rest.
+      listStyle: 'none', borderTop: `1px solid ${BORDER}`,
+      padding: `${SP.md}px 0`, opacity: row.skipped ? 0.5 : 1,
       display: 'flex', flexDirection: 'column', gap: SP.sm,
     }}>
       <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', alignItems: 'center' }}>
         <span style={descStyle(mobile)}>What happened</span>
-        <select aria-label="What happened" value={row.kind} onChange={e => onPatch({ kind: e.target.value })} style={fieldStyle(mobile)}>
-          {TABLE_EVENT_KINDS.map(k => <option key={k} value={k}>{TABLE_EVENT_META[k]?.label || k}</option>)}
+        <select aria-label="What happened" value={row.kind} onChange={e => onPatch({ kind: e.target.value, confident: true })} style={fieldStyle(mobile)}>
+          {orderByName(TABLE_EVENT_KINDS, k => TABLE_EVENT_META[k]?.label || k).map(k => <option key={k} value={k}>{TABLE_EVENT_META[k]?.label || k}</option>)}
         </select>
         <span style={descStyle(mobile)}>How much</span>
         <select aria-label="How much" value={row.band} onChange={e => onPatch({ band: e.target.value })} style={fieldStyle(mobile)}>
-          {MAGNITUDE_BANDS.map(b => <option key={b} value={b}>{b}</option>)}
+          {MAGNITUDE_BANDS.map(b => <option key={b} value={b}>{MAGNITUDE_LABELS[b] || b}</option>)}
         </select>
         <span style={descStyle(mobile)}>Weeks from the start</span>
         <input aria-label="Weeks from the start" type="number" min={0} step={1} value={row.tick}
@@ -89,7 +89,7 @@ function ReviewRow({ row, settlements, onPatch, onConfirm, onSkip }) {
           style={{ ...fieldStyle(mobile), width: 76 }} />
         {!row.confident && (
           <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, fontStyle: 'italic', fontFamily: sans }}>
-            Unsure: set it yourself
+            Choose what happened.
           </span>
         )}
       </div>
@@ -105,7 +105,7 @@ function ReviewRow({ row, settlements, onPatch, onConfirm, onSkip }) {
       {settlements.length > 0 && (
         <fieldset style={{ border: 'none', padding: 0, margin: 0, display: 'flex', gap: SP.md, flexWrap: 'wrap' }}>
           <legend style={{ ...descStyle(mobile), padding: 0 }}>Which settlements</legend>
-          {settlements.map(s => {
+          {orderByName(settlements, s => s.name || s.settlement?.name || String(s.id)).map(s => {
             const id = String(s.id);
             const on = row.settlementIds.includes(id);
             const label = s.name || s.settlement?.name || id;
@@ -130,9 +130,6 @@ function ReviewRow({ row, settlements, onPatch, onConfirm, onSkip }) {
         <Button variant="ghost" size="sm" icon={<Trash2 size={12} />} onClick={() => onSkip(!row.skipped)}>
           {row.skipped ? 'Keep' : 'Skip'}
         </Button>
-        <span aria-hidden="true" style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, fontFamily: sans }}>
-          {meta.label} · {row.band}
-        </span>
       </div>
     </li>
   );
@@ -149,6 +146,7 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
   const [session, setSession] = useState(null);
   const [committed, setCommitted] = useState(0);
   const [error, setError] = useState(null);
+  const [fileError, setFileError] = useState(null);
   const fileRef = useRef(null);
   const regionRef = useRef(null);
   // Opened from a menu's row, the row leaves with its menu and the writing mark is on nothing: the region takes it.
@@ -184,8 +182,15 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => setNotes(String(reader.result || ''));
+    // The file's words are added below what was typed, and a file that cannot be read says so (row 841).
+    reader.onload = () => {
+      const words = String(reader.result || '');
+      setFileError(null);
+      setNotes(typed => (typed.trim() ? `${typed.replace(/\n+$/, '')}\n${words}` : words));
+    };
+    reader.onerror = () => setFileError(t('errors.importNotesUnreadable'));
     reader.readAsText(file);
+    e.target.value = '';
   }
   function patchRow(index, patch) { setSession(s => updateRow(s, index, patch)); }
   function confirmRow(index, on) { setSession(s => setRowConfirmed(s, index, on)); }
@@ -244,6 +249,7 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
                   Add events by hand
                 </Button>
               </div>
+              {fileError && <div role="alert" style={{ fontSize: chromeFontSize(FS.xs, mobile), color: RED, fontFamily: sans }}>{fileError}</div>}
               <div style={{
                 borderTop: `1px solid ${BORDER}`,
                 paddingTop: SP.md,
@@ -252,16 +258,13 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
                 alignItems: 'flex-start',
                 gap: SP.sm,
               }}>
-                <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900 }}>
-                  Export file
-                </span>
                 <Button
                   variant="secondary"
                   size="sm"
                   icon={<FileJson size={12} />}
                   onClick={() => setStep('reconcile')}
                 >
-                  Add settlements
+                  Add settlements from an export file
                 </Button>
               </div>
             </div>

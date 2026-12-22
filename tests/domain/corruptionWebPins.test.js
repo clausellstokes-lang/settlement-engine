@@ -489,7 +489,7 @@ describe('W-DOCTRINE-3b §4 — leash re-pointing on patron death/retreat (cause
     const out = advanceCauseLifecycle({ snapshot: { settlements: [item(npc)] }, worldState: litWs(npc, true), priorLedger: priorFor(npc), rng: createPRNG('rp').fork('x'), tick: 12 });
     const evt = out.events.find((e) => e.stage === 're-adjudicated');
     expect(evt).toBeTruthy();
-    expect(evt.reasons.join(' ')).toMatch(/Foreign patron/i);
+    expect(evt.summary).toMatch(/^The foreign patron is gone/);
   });
 
   it('NEGATIVE CONTROL: the patron ALIVE and present ⇒ no re-pointing (the asset holds)', () => {

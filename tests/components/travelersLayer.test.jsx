@@ -88,13 +88,13 @@ describe('TravelersLayer — sub-layers (§13)', () => {
     expect(container.querySelector('[data-testid="travelers-overlay"]')).toBeNull();
   });
 
-  test('army marker carries a banner + ETA tooltip; envoy carries purpose', () => {
+  test('army marker carries a banner + ETA tooltip; envoy carries where it is bound', () => {
     STORE = buildStore({ worldState: litWorld({ roads: roadsLedger }) });
     const { container } = render(<svg><TravelersLayer /></svg>);
     const army = container.querySelector('[data-traveler="armies"] title');
     expect(army.textContent).toMatch(/army on the march, ETA 5w/);
     const envoy = container.querySelector('[data-traveler="envoys"] title');
-    expect(envoy.textContent).toMatch(/Envoy of A, trade/);
+    expect(envoy.textContent).toMatch(/^Envoy of A, bound for B$/);
   });
 });
 

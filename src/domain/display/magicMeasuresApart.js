@@ -21,6 +21,7 @@
  *
  * Pure: reads the record, writes nothing, draws nothing. Every clause is read from the record.
  */
+import { orderByName } from '../../design/organic/lookOrder.js';
 import { scoreBand } from './defenseScoreBands.js';
 import { deriveMagicPosture, deriveMagicRelianceView, deriveMagicSupplyView, magicRowsGated } from './dossierViewModel.js';
 import { foodAmongMagicDependents, magicDependentChainsShown } from './magicProvisionShown.js';
@@ -56,13 +57,13 @@ const STRENGTH_WORD = Object.freeze({ CRITICAL: 'very weak', WEAK: 'weak', ADEQU
 export function magicRelyNames(settlement) {
   const reliance = deriveMagicRelianceView(/** @type {RelianceTown} */ (settlement));
   if (!reliance.reliesOnMagic) return [];
-  return [...new Set([
+  return orderByName([...new Set([
     ...magicDependentChainsShown(settlement).map((c) => chainPrintName(/** @type {PrintedChain} */ (c), /** @type {PrintTown} */ (settlement)).label)
       .filter((l) => typeof l === 'string' && l !== ''),
     ...(foodAmongMagicDependents(settlement)
       ? [churchLineShown(`food (${magicFoodChannelWord(foodRowShown(/** @type {FoodTown} */ (settlement), false)?.fb.magicFoodNote)} provision)`, /** @type {never} */ (settlement))]
       : []),
-  ])].map(String);
+  ])].map(String), (name) => name);
 }
 
 /**

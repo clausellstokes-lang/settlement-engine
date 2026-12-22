@@ -19,31 +19,31 @@
  * in it already (N-19 point 8 (b): "Lal", "Balan", "Oommen"), and the research's 16. Every one also a father's name ("son
  * of"). SHORT OF THE BAR (70) BY 12: listed, not filled (N-123 point 6 (b)).
  */
-export const SOUTH_ASIAN_MEN = Object.freeze(['Aditya', 'Anand', 'Arjun', 'Ashoka', 'Bharat', 'Chandra', 'Daksha', 'Dev',
-  'Devraj', 'Gopal', 'Govind', 'Kailash', 'Karan', 'Madhav', 'Mahesh', 'Mohan', 'Prasad', 'Prithvi', 'Rajan', 'Ravi', 'Sanjiv',
-  'Shashi', 'Shyam', 'Uday', 'Vijay', 'Vikram', 'Vivek', 'Chandrasekhar', 'Gautam', 'Kalyan', 'Narayanan', 'Raghuvir',
-  'Tribhuvan', 'Udayan', 'Yudhisthir', 'Ekalavya', 'Lakshmana', 'Nagendra', 'Ratnakara',
-  'Lal', 'Balan', 'Oommen',
-  'Devapala', 'Dharmapala', 'Mahipala', 'Kumarapala', 'Vigraharaja', 'Nagabhata', 'Anangapala', 'Govindachandra', 'Jayachandra',
-  'Padmagupta', 'Harsha', 'Kalhana', 'Bilhana', 'Rajyavardhana', 'Grahavarman', 'Bhoja',
-  'Abhinava', 'Ajjaka', 'Ajjaraja', 'Alaka', 'Amritakara', 'Anala', 'Bhaga', 'Bhagika', 'Bhavaka', 'Bhupala', 'Bhutikalasha',
-  'Bhuvanaraja', 'Bhuyya', 'Bijjaraja', 'Chakrabhanu', 'Chandradeva', 'Chandrakara', 'Chandramukha', 'Chandraraja', 'Choja',
-  'Chitraratha', 'Devakalasha', 'Devanayaka', 'Devaprasada', 'Devasharman', 'Dhanaka', 'Dhanya', 'Dhira', 'Dinna', 'Domba',
-  'Gargachandra', 'Gauraka', 'Gayapala', 'Gunadeva', 'Hamsaraja', 'Harshamitra', 'Harshata', 'Hasta', 'Helaraja', 'Hilla',
-  'Induraja', 'Induchandra', 'Jalha', 'Jalhana', 'Janakachandra', 'Janakaraja', 'Jayadatta', 'Jayagupta', 'Jayamalla',
-  'Jayananda', 'Jayanta', 'Jayaraja', 'Jayyaka', 'Jyeshthapala', 'Kalyanaraja', 'Kalyanavarman', 'Kamaliya', 'Kanaka',
-  'Kandaraja', 'Kardamaraja', 'Karnabhuti', 'Kirtiraja', 'Kshemadeva', 'Kshemananda', 'Kularaja', 'Kumarasena', 'Kumuda',
-  'Lakshmaka', 'Lavaraja', 'Loshtaka', 'Lulla', 'Mahiman', 'Mahodaya', 'Malhana', 'Mallaka', 'Mallakoshtha', 'Mammaka',
-  'Manikya', 'Manoratha', 'Mayya', 'Meruvardhana', 'Milla', 'Mitrasharman', 'Mummuni', 'Nagapala', 'Nagavatta', 'Nandimukha',
-  'Naravahana', 'Nonaka', 'Oja', 'Padmaka', 'Padmaraja', 'Padmaratha', 'Panchachandra', 'Pinchadeva', 'Pitthaka',
-  'Prabhakaradeva', 'Prabhakaravarman', 'Prajji', 'Prakata', 'Pramoda', 'Prashastakalasha', 'Prashastaraja', 'Pratapapala',
-  'Preman', 'Prithvihara', 'Prithvipala', 'Radda', 'Rahila', 'Rajaka', 'Rajakalasha', 'Rakka', 'Rakkaka', 'Ralha', 'Ralhana',
-  'Ratnakalasha', 'Ratnavardhana', 'Rilhana', 'Sadda', 'Sahajapala', 'Sajjaka', 'Sajjala', 'Shaktisena', 'Samara',
-  'Shankaravardhana', 'Samvardhana', 'Sanjapala', 'Siddharaja', 'Sillana', 'Simha', 'Simharatha', 'Shivadasa', 'Shivaratha',
-  'Somapala', 'Shrivardhana', 'Shringara', 'Sthanaka', 'Sujanakara', 'Sujanavardhana', 'Sujji', 'Sukharaja', 'Sukhavarman',
-  'Sulhana', 'Sunna', 'Shura', 'Shurapala', 'Shuravarman', 'Teja', 'Thakkana', 'Tilaka', 'Tilakaraja', 'Tilakasimha', 'Tilha',
-  'Trailokyaraja', 'Tukka', 'Tulla', 'Udayagupta', 'Udayaraja', 'Udayasimha', 'Ulhana', 'Uppa', 'Vajra', 'Vajrendra', 'Vasanta',
-  'Vatta', 'Vijayamalla', 'Vijayamitra', 'Vijayapala', 'Vijayaraja', 'Vijayasimha', 'Yashoraja', 'Dharmadatta', 'Bhavasharman',
+export const SOUTH_ASIAN_MEN = Object.freeze(['Āditya', 'Ānand', 'Arjun', 'Ashoka', 'Bharat', 'Chandra', 'Daksha', 'Dev',
+  'Devrāj', 'Gopāl', 'Govind', 'Kailāsh', 'Karan', 'Mādhav', 'Mahesh', 'Mohan', 'Prasād', 'Prithvī', 'Rājan', 'Ravi', 'Sanjīv',
+  'Shashi', 'Shyām', 'Uday', 'Vijay', 'Vikram', 'Vivek', 'Chandrasekhar', 'Gautam', 'Kalyān', 'Nārāyanan', 'Raghuvīr',
+  'Tribhuvan', 'Udayan', 'Yudhisthir', 'Ekalavya', 'Lakshmana', 'Nāgendra', 'Ratnākara',
+  'Lāl', 'Bālan', 'Oommen',
+  'Devapāla', 'Dharmapāla', 'Mahīpāla', 'Kumārapāla', 'Vigraharāja', 'Nāgabhata', 'Anangapāla', 'Govindachandra', 'Jayachandra',
+  'Padmagupta', 'Harsha', 'Kalhana', 'Bilhana', 'Rājyavardhana', 'Grahavarman', 'Bhoja',
+  'Abhinava', 'Ajjaka', 'Ajjarāja', 'Alaka', 'Amritākara', 'Anala', 'Bhaga', 'Bhāgika', 'Bhavaka', 'Bhūpāla', 'Bhūtikalasha',
+  'Bhuvanarāja', 'Bhuyya', 'Bijjarāja', 'Chakrabhānu', 'Chandradeva', 'Chandrākara', 'Chandramukha', 'Chandrarāja', 'Choja',
+  'Chitraratha', 'Devakalasha', 'Devanāyaka', 'Devaprasāda', 'Devasharman', 'Dhanaka', 'Dhanya', 'Dhīra', 'Dinna', 'Domba',
+  'Gargachandra', 'Gauraka', 'Gayāpāla', 'Gunadeva', 'Hamsarāja', 'Harshamitra', 'Harshata', 'Hasta', 'Helārāja', 'Hilla',
+  'Indurāja', 'Induchandra', 'Jalha', 'Jalhana', 'Janakachandra', 'Janakarāja', 'Jayadatta', 'Jayagupta', 'Jayamalla',
+  'Jayānanda', 'Jayanta', 'Jayarāja', 'Jayyaka', 'Jyeshthapāla', 'Kalyānarāja', 'Kalyānavarman', 'Kamaliya', 'Kanaka',
+  'Kandarāja', 'Kardamarāja', 'Karnabhūti', 'Kīrtirāja', 'Kshemadeva', 'Kshemānanda', 'Kularāja', 'Kumārasena', 'Kumuda',
+  'Lakshmaka', 'Lavarāja', 'Loshtaka', 'Lulla', 'Mahiman', 'Mahodaya', 'Malhana', 'Mallaka', 'Mallakoshtha', 'Mammaka',
+  'Mānikya', 'Manoratha', 'Mayya', 'Meruvardhana', 'Milla', 'Mitrasharman', 'Mummuni', 'Nāgapāla', 'Nāgavatta', 'Nandimukha',
+  'Naravāhana', 'Nonaka', 'Oja', 'Padmaka', 'Padmarāja', 'Padmaratha', 'Panchachandra', 'Pinchadeva', 'Pitthaka',
+  'Prabhākaradeva', 'Prabhākaravarman', 'Prajji', 'Prakata', 'Pramoda', 'Prashastakalasha', 'Prashastarāja', 'Pratāpapāla',
+  'Preman', 'Prithvīhara', 'Prithvīpāla', 'Radda', 'Rahila', 'Rājaka', 'Rājakalasha', 'Rakka', 'Rakkaka', 'Ralha', 'Ralhana',
+  'Ratnakalasha', 'Ratnavardhana', 'Rilhana', 'Sadda', 'Sahajapāla', 'Sajjaka', 'Sajjala', 'Shaktisena', 'Samara',
+  'Shankaravardhana', 'Samvardhana', 'Sanjapāla', 'Siddharāja', 'Sillana', 'Simha', 'Simharatha', 'Shivadāsa', 'Shivaratha',
+  'Somapāla', 'Shrīvardhana', 'Shringāra', 'Sthānaka', 'Sujanākara', 'Sujanavardhana', 'Sujji', 'Sukharāja', 'Sukhavarman',
+  'Sulhana', 'Sunna', 'Shūra', 'Shūrapāla', 'Shūravarman', 'Teja', 'Thakkana', 'Tilaka', 'Tilakarāja', 'Tilakasimha', 'Tilha',
+  'Trailokyarāja', 'Tukka', 'Tulla', 'Udayagupta', 'Udayarāja', 'Udayasimha', 'Ulhana', 'Uppa', 'Vajra', 'Vajrendra', 'Vasanta',
+  'Vatta', 'Vijayamalla', 'Vijayamitra', 'Vijayapāla', 'Vijayarāja', 'Vijayasimha', 'Yashorāja', 'Dharmadatta', 'Bhavasharman',
   'Nidhidatta']);
 
 /**
@@ -51,44 +51,44 @@ export const SOUTH_ASIAN_MEN = Object.freeze(['Aditya', 'Anand', 'Arjun', 'Ashok
  * second stands), the research's 16 and the six of a tale (N-125 point 4 (a), as N-126 confirms the re-marking). SHORT OF THE
  * BAR (70) BY 7: listed, not filled.
  */
-export const SOUTH_ASIAN_WOMEN = Object.freeze(['Aditi', 'Anuradha', 'Damayanti', 'Devaki', 'Geetha', 'Girija', 'Hema',
-  'Jayanti', 'Kamala', 'Lalita', 'Leela', 'Malati', 'Mandakini', 'Meena', 'Meera', 'Mohini', 'Nalini', 'Nandini', 'Rajani',
-  'Rohini', 'Shanti', 'Sharada', 'Sumitra', 'Tara', 'Usha', 'Vasudhara', 'Vijayalakshmi', 'Yashodha', 'Anusaya', 'Bharati',
-  'Chandravathi', 'Devayani', 'Gangamma', 'Hemavati', 'Indumati', 'Mandodari', 'Nalayani', 'Padmini', 'Renuka', 'Shakuntala',
-  'Suvarchala',
-  'Didda', 'Sugandha', 'Yashovati', 'Vijjika', 'Shilabhattarika', 'Avantisundari', 'Kumaradevi', 'Dhruvadevi', 'Prabhavati',
-  'Yashomati', 'Rajyashri', 'Mayanalla', 'Karpuradevi', 'Lilavati', 'Chandralekha', 'Kalyanadevi',
-  'Vasavadatta', 'Ratnavali', 'Malavika', 'Kadambari', 'Mahashveta', 'Patralekha',
-  'Ambaputrika', 'Amritaprabha', 'Anangalekha', 'Asamati', 'Bappatadevi', 'Bappika', 'Bhuvanamati', 'Bijja', 'Bijjala',
-  'Chakramardika', 'Chandravati', 'Chandri', 'Chinta', 'Devalekha', 'Gajja', 'Gunadevi', 'Gunalekha', 'Hamsi', 'Indradevi',
-  'Ishanadevi', 'Jayadevi', 'Jayalakshmi', 'Jayamati', 'Kalhanika', 'Kamaladevi', 'Kavyadevi', 'Khadana', 'Kumudalekha',
-  'Lothika', 'Mammanika', 'Manjarika', 'Meghamanjari', 'Meghavali', 'Menila', 'Mrigavati', 'Nagalekha', 'Narendraprabha',
-  'Padmalekha', 'Padmashri', 'Padmavati', 'Prakashadevi', 'Raddadevi', 'Rajalakshmi', 'Ratnadevi', 'Ratnaprabha', 'Sahaja',
-  'Saubhagyalekha', 'Senamukhi', 'Somaladevi', 'Shrilekha', 'Sugala', 'Sulla', 'Surendravati', 'Suryamati', 'Shveta',
-  'Taralalekha', 'Trailokyadevi', 'Vasantalekha', 'Vibhavamati', 'Vimalaprabha', 'Yukadevi', 'Lalla', 'Sambavati', 'Kshillika',
-  'Ajinavati', 'Ambaraprabha', 'Amritalata', 'Anangalila', 'Anangamanjari', 'Anangaprabha', 'Ashokavati', 'Avantivati',
-  'Bandhumati', 'Bhogadatta', 'Chandrarekha', 'Chapalekha', 'Chaturika', 'Chutamanjari', 'Devamati', 'Dhanavati', 'Dharmavati',
-  'Gunavati', 'Hemaprabha', 'Indivaraprabha', 'Indulekha', 'Kalyanavati', 'Kambuvati', 'Kanakaprabha', 'Kanakarekha',
-  'Kanakavati', 'Kanakamanjari', 'Kantimati', 'Kumudika', 'Kuvalayavati', 'Lasavati', 'Lavanyavati', 'Madanalekha', 'Madanamala',
-  'Madanasundari', 'Makarandika', 'Mandaradevi', 'Mandaravati', 'Manjumati', 'Manorama', 'Manorathaprabha', 'Manovati',
-  'Matridatta', 'Mayavati', 'Medhavati', 'Mekhala', 'Mrigankavati', 'Mrigankalekha', 'Muktalata', 'Muktavati', 'Nagashri',
-  'Nandayanti', 'Padmaprabha', 'Rajavati', 'Ratnarekha', 'Ratnavati', 'Rupalata', 'Rupavati', 'Rupashikha', 'Shaktimati',
-  'Shashikala', 'Shashiprabha', 'Somaprabha', 'Sulochana', 'Sundari', 'Taradatta', 'Tejovati', 'Trailokyaprabha', 'Viravati',
-  'Vasudatta', 'Vidyullekha', 'Vidyutprabha', 'Vijayavati', 'Vinayavati', 'Vindumati', 'Vindurekha', 'Yashasvati',
-  'Kanchanamala', 'Shringaravati', 'Vegavati', 'Bhavanika', 'Manoharika', 'Rakshitika', 'Simhashri', 'Tejasvati', 'Chandrashri',
-  'Hamsavali', 'Induyashas', 'Kamasena', 'Padmishtha', 'Shaktiyashas', 'Tribhuvanaprabha', 'Vinayasvamini', 'Patali', 'Kurangi',
-  'Ratnangi']);
+export const SOUTH_ASIAN_WOMEN = Object.freeze(['Aditi', 'Anurādhā', 'Damayantī', 'Devakī', 'Gīthā', 'Girijā', 'Hemā',
+  'Jayantī', 'Kamalā', 'Lalitā', 'Līlā', 'Mālatī', 'Mandākinī', 'Mīnā', 'Mīrā', 'Mohinī', 'Nalinī', 'Nandinī', 'Rajanī',
+  'Rohinī', 'Shānti', 'Shāradā', 'Sumitrā', 'Tārā', 'Ushā', 'Vasudhara', 'Vijayalakshmī', 'Yashodhā', 'Anusayā', 'Bhāratī',
+  'Chandravathī', 'Devayānī', 'Gangamma', 'Hemavatī', 'Indumatī', 'Mandodarī', 'Nālāyanī', 'Padminī', 'Renukā', 'Shakuntalā',
+  'Suvarchalā',
+  'Diddā', 'Sugandhā', 'Yashovatī', 'Vijjikā', 'Shīlābhattārikā', 'Avantisundarī', 'Kumāradevī', 'Dhruvadevī', 'Prabhāvatī',
+  'Yashomatī', 'Rājyashrī', 'Mayanallā', 'Karpūradevī', 'Līlāvatī', 'Chandralekhā', 'Kalyānadevī',
+  'Vāsavadattā', 'Ratnāvalī', 'Mālavikā', 'Kādambarī', 'Mahāshvetā', 'Patralekhā',
+  'Ambāputrikā', 'Amritaprabhā', 'Anangalekhā', 'Asamati', 'Bappatadevī', 'Bappikā', 'Bhuvanamatī', 'Bijjā', 'Bijjalā',
+  'Chakramardikā', 'Chandravatī', 'Chandrī', 'Chintā', 'Devalekhā', 'Gajjā', 'Gunadevī', 'Gunalekhā', 'Hamsī', 'Indradevī',
+  'Īshānadevī', 'Jayādevī', 'Jayalakshmī', 'Jayamatī', 'Kalhanikā', 'Kamalādevī', 'Kāvyadevī', 'Khādanā', 'Kumudalekhā',
+  'Lothikā', 'Mammanikā', 'Manjarikā', 'Meghamanjarī', 'Meghāvalī', 'Menilā', 'Mrigāvatī', 'Nāgalekhā', 'Narendraprabhā',
+  'Padmalekhā', 'Padmashrī', 'Padmāvatī', 'Prakāshadevī', 'Raddādevī', 'Rājalakshmī', 'Ratnādevī', 'Ratnaprabhā', 'Sahajā',
+  'Saubhāgyalekhā', 'Senāmukhī', 'Somalādevī', 'Shrīlekhā', 'Sugalā', 'Sullā', 'Surendravatī', 'Sūryamatī', 'Shvetā',
+  'Taralalekhā', 'Trailokyadevī', 'Vasantalekhā', 'Vibhavamatī', 'Vimalaprabhā', 'Yūkadevī', 'Lallā', 'Sāmbavatī', 'Kshillikā',
+  'Ajināvatī', 'Ambaraprabhā', 'Amritalatā', 'Anangalīlā', 'Anangamanjarī', 'Anangaprabhā', 'Ashokavatī', 'Avantivatī',
+  'Bandhumatī', 'Bhogadattā', 'Chandrarekhā', 'Chāpalekhā', 'Chaturikā', 'Chūtamanjarī', 'Devamatī', 'Dhanavatī', 'Dharmavatī',
+  'Gunavatī', 'Hemaprabhā', 'Indīvaraprabhā', 'Indulekhā', 'Kalyānavatī', 'Kambuvatī', 'Kanakaprabhā', 'Kanakarekhā',
+  'Kanakavatī', 'Kanakamanjarī', 'Kāntimatī', 'Kumudikā', 'Kuvalayavatī', 'Lāsavatī', 'Lāvanyavatī', 'Madanalekhā', 'Madanamālā',
+  'Madanasundarī', 'Makarandikā', 'Mandāradevī', 'Mandāravatī', 'Manjumatī', 'Manoramā', 'Manorathaprabhā', 'Manovatī',
+  'Mātridattā', 'Māyāvatī', 'Medhāvatī', 'Mekhalā', 'Mrigānkavatī', 'Mrigānkalekhā', 'Muktālatā', 'Muktāvatī', 'Nāgashrī',
+  'Nandayantī', 'Padmaprabhā', 'Rājavatī', 'Ratnarekhā', 'Ratnavatī', 'Rūpalatā', 'Rūpavatī', 'Rūpashikhā', 'Shaktimatī',
+  'Shashikalā', 'Shashiprabhā', 'Somaprabhā', 'Sulochanā', 'Sundarī', 'Tārādattā', 'Tejovatī', 'Trailokyaprabhā', 'Vīravatī',
+  'Vasudattā', 'Vidyullekhā', 'Vidyutprabhā', 'Vijayavatī', 'Vinayavatī', 'Vindumatī', 'Vindurekhā', 'Yashasvatī',
+  'Kānchanamālā', 'Shringāravatī', 'Vegavatī', 'Bhavanikā', 'Manohārikā', 'Rakshitikā', 'Simhashrī', 'Tejasvatī', 'Chandrashrī',
+  'Hamsāvalī', 'Induyashas', 'Kāmasenā', 'Padmishthā', 'Shaktiyashas', 'Tribhuvanaprabhā', 'Vinayasvāminī', 'Pātalī', 'Kurangī',
+  'Ratnāngī']);
 
 /**
  * THE NAMES ONE FAMOUS PERSON BORE WHOLE (N-34 point 3 (d), N-125 point 4 (a)): never drawn as one name alone. The research's
  * entries are each a king's, a queen's or a poet's of the age, the six a tale's heroines; "Ashoka" an emperor's.
  */
 export const SOUTH_ASIAN_FAMOUS_ALONE = Object.freeze(['Ashoka',
-  'Devapala', 'Dharmapala', 'Mahipala', 'Kumarapala', 'Vigraharaja', 'Nagabhata', 'Anangapala', 'Govindachandra', 'Jayachandra',
-  'Padmagupta', 'Harsha', 'Kalhana', 'Bilhana', 'Rajyavardhana', 'Grahavarman', 'Bhoja',
-  'Didda', 'Sugandha', 'Yashovati', 'Vijjika', 'Shilabhattarika', 'Avantisundari', 'Kumaradevi', 'Dhruvadevi', 'Prabhavati',
-  'Yashomati', 'Rajyashri', 'Mayanalla', 'Karpuradevi', 'Lilavati', 'Chandralekha', 'Kalyanadevi',
-  'Vasavadatta', 'Ratnavali', 'Malavika', 'Kadambari', 'Mahashveta', 'Patralekha']);
+  'Devapāla', 'Dharmapāla', 'Mahīpāla', 'Kumārapāla', 'Vigraharāja', 'Nāgabhata', 'Anangapāla', 'Govindachandra', 'Jayachandra',
+  'Padmagupta', 'Harsha', 'Kalhana', 'Bilhana', 'Rājyavardhana', 'Grahavarman', 'Bhoja',
+  'Diddā', 'Sugandhā', 'Yashovatī', 'Vijjikā', 'Shīlābhattārikā', 'Avantisundarī', 'Kumāradevī', 'Dhruvadevī', 'Prabhāvatī',
+  'Yashomatī', 'Rājyashrī', 'Mayanallā', 'Karpūradevī', 'Līlāvatī', 'Chandralekhā', 'Kalyānadevī',
+  'Vāsavadattā', 'Ratnāvalī', 'Mālavikā', 'Kādambarī', 'Mahāshvetā', 'Patralekhā']);
 
 /**
  * HELD OUT OF EVERY POOL, as the record marks them. A god's or a goddess's bare name, the sacred syllable (the peoples'
@@ -99,39 +99,39 @@ export const SOUTH_ASIAN_FAMOUS_ALONE = Object.freeze(['Ashoka',
  * "Lopamudra" and "Jambavati" (of legend). "Sharda" (one name with "Sharada"). The research's "Hammira" (struck) and
  * "Samyukta", "Kamalavati" (not found). Every entry the count marks of another age, invented or another culture's.
  */
-export const SOUTH_ASIAN_HELD_OUT = Object.freeze(['Ganesh', 'Hari', 'Krishna', 'Om', 'Ram', 'Shiv', 'Varun', 'Vishnu', 'Ishwar',
-  'Jagannath', 'Balarama', 'Chitragupta', 'Harihara', 'Murugan', 'Omkara', 'Parshuram', 'Subramanya', 'Annapurna', 'Durga',
-  'Ganga', 'Gayatri', 'Lakshmi', 'Parvati', 'Radha', 'Sita', 'Yamuna', 'Saraswati', 'Abhimanyu', 'Dharmaraj', 'Siddharth',
-  'Tukaram', 'Lopamudra', 'Jambavati', 'Sharda', 'Hammira', 'Samyukta', 'Kamalavati']);
+export const SOUTH_ASIAN_HELD_OUT = Object.freeze(['Ganesh', 'Hari', 'Krishna', 'Om', 'Rām', 'Shiv', 'Varun', 'Vishnu', 'Īshwar',
+  'Jagannāth', 'Balarāma', 'Chitragupta', 'Harihara', 'Murugan', 'Omkāra', 'Parshurām', 'Subramanya', 'Annapūrnā', 'Durgā',
+  'Gangā', 'Gāyatrī', 'Lakshmī', 'Pārvatī', 'Rādhā', 'Sītā', 'Yamunā', 'Saraswatī', 'Abhimanyu', 'Dharmarāj', 'Siddhārth',
+  'Tukārām', 'Lopāmudrā', 'Jāmbavatī', 'Shārdā', 'Hammira', 'Samyukta', 'Kamalavati']);
 
 /**
  * SA3 AND SA5, THE PLACES: a village a family came from ("from") and a noble house's seat ("of"), each made of the culture's
  * town halves as they stand (N-32 point 5 (c): the halves are the cultures' lane's, and the forms read them as they stand),
  * the gods' and the holy cities' halves left out (NAME FORMS MEASURE 3's AUTHOR line: the count's FAITH and "Kashi").
  */
-export const SOUTH_ASIAN_PLACE_PREFIXES = Object.freeze(['Nava', 'Maha', 'Shri', 'Raji', 'Chandra', 'Puri', 'Deva', 'Arya',
-  'Dharma', 'Satya', 'Kripa', 'Amar', 'Nanda', 'Bhaga', 'Soma', 'Jaya', 'Vara', 'Padma', 'Kamala', 'Prabha',
-  'Thiru', 'Chikka', 'Hosa', 'Pedda', 'Chinna', 'Pudu', 'Puthu', 'Naya', 'Chhota', 'Vata', 'Vad', 'Bans', 'Sambal', 'Basti',
-  'Vijaya', 'Naga', 'Kil', 'Mel', 'Vada', 'Singha', 'Am', 'Bel', 'Pipar', 'Jam', 'Char', 'Bagh', 'Bhains', 'Hathi', 'Panch',
-  'Tumri', 'Dhan', 'Rani', 'Raja', 'Kotta', 'Lal', 'Ane', 'Kanaka', 'Periya', 'Madhu', 'Rai', 'Son', 'Shanti', 'Vadakku',
-  'Thekke', 'Bara', 'Thulo', 'Ratna', 'Puli', 'Poon', 'Perum', 'Sem', 'Vella', 'Mayil', 'Karun', 'Kal', 'Then', 'Idai', 'Pazha',
+export const SOUTH_ASIAN_PLACE_PREFIXES = Object.freeze(['Nava', 'Mahā', 'Shrī', 'Raji', 'Chandra', 'Purī', 'Deva', 'Ārya',
+  'Dharma', 'Satya', 'Kripā', 'Amar', 'Nanda', 'Bhaga', 'Soma', 'Jaya', 'Vara', 'Padma', 'Kamalā', 'Prabhā',
+  'Thiru', 'Chikka', 'Hosa', 'Pedda', 'Chinna', 'Pudu', 'Puthu', 'Nayā', 'Chhotā', 'Vata', 'Vad', 'Bāns', 'Sambal', 'Bastī',
+  'Vijaya', 'Nāga', 'Kīl', 'Mel', 'Vada', 'Singha', 'Ām', 'Bel', 'Pipar', 'Jām', 'Char', 'Bāgh', 'Bhains', 'Hāthī', 'Panch',
+  'Tumri', 'Dhan', 'Rānī', 'Rājā', 'Kotta', 'Lāl', 'Āne', 'Kanaka', 'Periya', 'Madhu', 'Rai', 'Son', 'Shānti', 'Vadakku',
+  'Thekke', 'Bara', 'Thūlo', 'Ratna', 'Puli', 'Pūn', 'Perum', 'Sem', 'Vella', 'Mayil', 'Karun', 'Kal', 'Then', 'Idai', 'Pazha',
   'Siru', 'Nedu',
   // WIRED 2026-12-21 by NAMES WIRE 2 (WIRE-STATE kind (ii)): the list's wired town halves the pool's copy did not take, in the list's order
-  'Dera', 'Gin', 'Kolon', 'Mee', 'Bad', 'Teka', 'Mur', 'Yera', 'Kappa', 'Shira', 'Narayan', 'Chak', 'Kali', 'Vadakke',
-  'Juna', 'Sano', 'Kovil', 'Chhui', 'Puthen', 'Gopal', 'Mala', 'Fateh', 'Di', 'Pal', 'Thalai', 'Aatru', 'Kuru', 'Mettu']);
+  'Derā', 'Gin', 'Kolon', 'Mī', 'Bad', 'Teka', 'Mur', 'Yera', 'Kappa', 'Shira', 'Nārāyan', 'Chak', 'Kālī', 'Vadakke',
+  'Jūnā', 'Sāno', 'Kovil', 'Chhui', 'Puthen', 'Gopāl', 'Mala', 'Fateh', 'Di', 'Pal', 'Thalai', 'Ātru', 'Kuru', 'Mettu']);
 /** The endings: the culture's town endings as they stand. */
-export const SOUTH_ASIAN_PLACE_ENDINGS = Object.freeze(['kheta', 'sthana', 'giri', 'nagara', 'pura', 'thal', 'ghatta', 'kund',
-  'pat', 'kuta', 'kataka', 'dvara', 'prastha', 'vataka', 'vati', 'mala', 'pataka', 'agrahara', 'kota', 'bari', 'hatta', 'samudra', 'nand',
-  'durga', 'pattana', 'agam', 'vasaka', 'parvata', 'tala', 'grama',
-  'palle', 'ur', 'uru', 'patnam', 'cherla', 'gudem', 'seema', 'vada', 'gaon', 'para', 'padra', 'vasana', 
-  'wari', 'auli', 'oli', 'vali', 'ner', 'khed', 'tur', 'bhavi', 'gud', 'keri', 'pete', 'kote', 'cheri', 'nad', 'kulam', 'angadi',
-  'kad', 'kunnu', 'puzha', 'kode', 'kara', 'kal', 'patti', 'madai', 'adam', 'pettai', 'mura', 'chhara', 'mau', 'gama', 'goda',
-  'pitiya', 'tota', 'watta', 'wela', 'wila', 'mulla', 'ana', 'pe', 'tar', 'pokhari', 'chowk', 'dih', 'sar', 'pani', 'bandh',
-  'khapa', 'wara', 'wala', 'mati', 'sagar', 'jhar', 'dhara', 'mer', 'pada', 'gada', 'danga', 'goth', 'pakkam', 'konda', 'kere',
-  'kolla', 'kadu', 'hatti', 'palya', 'koppa', 'gudda', 'betta', 'gund', 'gatti', 'guppe', 'gundi', 'hole', 'hal', 'gadde']); // NAMES 4 (ROWS-1b): the six endings of another tongue leave for Sanskrit, as the list's
+export const SOUTH_ASIAN_PLACE_ENDINGS = Object.freeze(['kheta', 'sthāna', 'giri', 'nagara', 'pura', 'thal', 'ghatta', 'kund',
+  'pat', 'kūta', 'kataka', 'dvāra', 'prastha', 'vātaka', 'vatī', 'mala', 'pātaka', 'agrahāra', 'kota', 'bāri', 'hatta', 'samudra', 'nand',
+  'durga', 'pattana', 'agam', 'vāsaka', 'parvata', 'tala', 'grāma',
+  'palle', 'ūr', 'ūru', 'patnam', 'cherla', 'gūdem', 'sīma', 'vāda', 'gāon', 'pārā', 'padra', 'vasana', 
+  'wārī', 'aulī', 'olī', 'vali', 'ner', 'khed', 'tur', 'bhāvi', 'gud', 'keri', 'pete', 'kote', 'cheri', 'nād', 'kulam', 'angadi',
+  'kād', 'kunnu', 'puzha', 'kode', 'kara', 'kal', 'patti', 'madai', 'adam', 'pettai', 'mura', 'chhara', 'mau', 'gama', 'goda',
+  'pitiya', 'tota', 'watta', 'wela', 'wila', 'mulla', 'ana', 'pe', 'tār', 'pokharī', 'chowk', 'dīh', 'sar', 'pānī', 'bāndh',
+  'khapa', 'wārā', 'wālā', 'mati', 'sāgar', 'jhar', 'dhara', 'mer', 'pada', 'gada', 'dāngā', 'goth', 'pākkam', 'konda', 'kere',
+  'kolla', 'kādu', 'hatti', 'pālya', 'koppa', 'gudda', 'betta', 'gund', 'gatti', 'guppe', 'gundi', 'hole', 'hal', 'gadde']); // NAMES 4 (ROWS-1b): the six endings of another tongue leave for Sanskrit, as the list's
 /** The halves the places leave out: a god's or a goddess's, the scriptures', the holy river's and the holy city's. */
-export const SOUTH_ASIAN_PLACE_HELD_OUT = Object.freeze(['Surya', 'Ganga', 'Kashi', 'Vishnu', 'Shiva', 'Brahma', 'Indra', 'Veda',
-  'Uma', 'Radha']);
+export const SOUTH_ASIAN_PLACE_HELD_OUT = Object.freeze(['Sūrya', 'Gangā', 'Kāshī', 'Vishnu', 'Shiva', 'Brahma', 'Indra', 'Veda',
+  'Umā', 'Rādhā']);
 
 /**
  * SA2, THE TRADE: the card's own trade by its title, in plain English after "the" ("Jai the bowyer"), the crafts and the trade
@@ -152,7 +152,7 @@ export const SOUTH_ASIAN_TRADE_OF = Object.freeze({
  * "Pratihara", "Tomara", "Chandela", "Guhila"). The ruled forms hold no slot for a lineage's name (SA5 bears the house's
  * seat with "of", N-32 point 5 (b)); they wait for a ruling and nothing reads them.
  */
-export const SOUTH_ASIAN_HOUSES_NOT_BUILT = Object.freeze(['Chahamana', 'Paramara', 'Chaulukya', 'Pratihara', 'Tomara',
+export const SOUTH_ASIAN_HOUSES_NOT_BUILT = Object.freeze(['Chahamana', 'Paramara', 'Chaulukya', 'Pratihāra', 'Tomara',
   'Chandela', 'Guhila']);
 
 /**
@@ -163,7 +163,7 @@ export const SOUTH_ASIAN_POOLS = Object.freeze({
   givens: Object.freeze({ male: SOUTH_ASIAN_MEN, female: SOUTH_ASIAN_WOMEN }),
   fathers: SOUTH_ASIAN_MEN,
   famousAlone: SOUTH_ASIAN_FAMOUS_ALONE,
-  devi: Object.freeze({ ending: 'devi', share: 1 / 4 }),
+  devi: Object.freeze({ ending: 'devī', share: 1 / 4 }),
   tradeOf: SOUTH_ASIAN_TRADE_OF,
   officeOf: Object.freeze({}),
   originPrefixes: SOUTH_ASIAN_PLACE_PREFIXES,

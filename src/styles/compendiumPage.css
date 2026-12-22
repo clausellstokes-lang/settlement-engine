@@ -69,10 +69,14 @@
   .sg .cx-hub-groups > section.cx-half:has(.cx-tiles > li:only-child) .cx-tiles { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
-  .sg .cx-hub-groups { grid-template-columns: 1fr; }
-  .sg .cx-hub-groups > section, .sg .cx-hub-groups > section.cx-half { grid-column: auto; }
+  .sg .cx-hub-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); }
+  .sg .cx-hub-groups > section, .sg .cx-hub-groups > section.cx-half { grid-column: span 2; }
+  /* two groups of ONE tile stand side by side, after the full group, as every other pair does (row 1258) */
+  .sg .cx-hub-groups > section.cx-half:has(.cx-tiles > li:only-child) { grid-column: span 1; order: 1; }
+  .sg .cx-hub-groups > section.cx-half:has(.cx-tiles > li:only-child) .cx-tiles { grid-template-columns: minmax(0, 1fr); }
   .sg .cx-tiles, .sg .cx-hub-groups > section.cx-half .cx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
   .sg .cx-hub-groups .cx-nohead { padding-top: 0; }
+  .sg .cx-hub-groups .cx-nohead:has(.cx-tiles > li:only-child) { padding-top: calc(14px * 1.3 + var(--space-3)); }
 }
 @media (max-width: 600px) {
   .sg .cx-group { font-size: 14px; } /* the floor of writing (the roadmap's item 5): 14 px at every width */
@@ -117,6 +121,19 @@
    wraps evenly, four options above three, no option alone on a line. 340 px holds four of either row and not five (measured on the
    built site: four need 322.9 and 325.5 px, five 397.1 and 404.6); at 390 the row is 350 px and wraps the same. */
 .sg .cx-filters:has(> :nth-child(7):last-child) { max-width: 340px; }
+/* AN ENTRY WITH ITS TEXT BESIDE IT (second pass, rows 1248 and 1296): every roll but the institutions' prints as Size and region's
+   lists do, by the same measures (device 6, `.sg-fields`): the name in the label's voice and column, the text in the other; the name
+   above the text on a phone. Nothing to press. */
+.sg .cx-pair { display: grid; grid-template-columns: 11rem 1fr; column-gap: var(--space-6); padding: var(--space-3) 0; }
+.sg .cx-pair .cx-name { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--oc-rubric); }
+.sg .cx-pair .cx-body { padding: 0; font-size: 16px; color: var(--oc-ink-body); }
+.sg .cx-pair .cx-body > p:last-child { margin-bottom: 0; }
+@media (max-width: 600px) { .sg .cx-pair { grid-template-columns: 1fr; row-gap: var(--space-1); } }
+/* The A to Z in two columns, as an index in a book (row 1263); one on a phone. A name does not break across the columns. */
+@media (min-width: 901px) {
+  .sg .cx-roll--index { max-width: none; columns: 2; column-gap: var(--space-7); }
+  .sg .cx-roll--index > li { break-inside: avoid; }
+}
 .sg .cx-plain { display: block; padding: var(--space-2) 0; }
 .sg .cx-anchor { scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
 .sg .cx-facts { margin: 0; }
@@ -134,12 +151,16 @@
 .sg .cx-pop { display: block; margin-top: 2px; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400;
   letter-spacing: 0; text-transform: none; color: var(--oc-ink-secondary); font-variant-numeric: tabular-nums lining-nums; }
 .sg .cx-note { margin: 0 0 var(--space-4); max-width: 34.5rem; }
+/* A roll of names with no text of their own (the cultural traditions): three columns on a desk, two on a phone. */
+.sg .cx-roll.cx-names { columns: 3; column-gap: var(--space-5); }
+.sg .cx-roll.cx-names > li { break-inside: avoid; }
+@media (max-width: 600px) { .sg .cx-roll.cx-names { columns: 2; } }
 /* C3, ONE ORDER (CURES AFTER 14): a section's heading is the bare h2 on every page; above it the room the roll leaves (space-7) */
 .sg .sg-fields.cx-side { margin-bottom: var(--space-7); }
-.sg .sg-fields.cx-side > div[id] { scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
-/* the chair's ruling 2 on the sample: at 390 a label of one or two short words sits beside its value (a label column of
-   about 112 px, as today's page set it); a longer label (`cx-long`) stays above */
+/* the same room above every heading, also one that follows a closing line (row 1368) */
+.sg [data-compendium-filter-root] h2 { margin-top: var(--space-7); }
+.sg .sg-fields.cx-side > div { scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
+/* at 390 each name stands above its text, in all four lists (row 1403) */
 @media (max-width: 600px) {
-  .sg .sg-fields.cx-side > div { grid-template-columns: 112px 1fr; column-gap: var(--space-3); row-gap: 0; }
-  .sg .sg-fields.cx-side > div.cx-long { grid-template-columns: 1fr; row-gap: var(--space-1); }
+  .sg .sg-fields.cx-side > div { grid-template-columns: 1fr; row-gap: var(--space-1); }
 }

@@ -63,6 +63,7 @@ import { resolvePrimaryStress } from '../generators/stressPriority.js';
 import { slugify } from '../kernel/slugify.js';
 import { track, EVENTS } from '../lib/analytics.js';
 import { captureFingerprint } from '../lib/researchCapture.js';
+import { searchLetters } from '../lib/searchLetters.js'; // a file's name stands in plain letters (R92)
 
 /** duration_band vocabulary (taxonomy §Banding): lt_5s · 5_15s · 15_60s · 1_5m · 5_30m · gt_30m */
 function durationBand(ms) {
@@ -436,7 +437,7 @@ export async function generateSettlementPDF(settlement, options = {}) {
   // re-trim is therefore this caller's business. Both siblings carry the same
   // latent flaw (generateWorldBook.js:490 via `max: 40`, generateCampaignPDF.js
   // via `.slice(0, 40)`); they are OUT OF SCOPE here and recorded for the chair.
-  const safeName = slugify(settlement?.name, {
+  const safeName = slugify(searchLetters(settlement?.name), {
     sep: '_', max: 40, empty: 'settlement', fallback: 'settlement',
   }).replace(/_+$/, '') || 'settlement';
   const suffix = narrativeMode ? '_narrative' : '_dossier';

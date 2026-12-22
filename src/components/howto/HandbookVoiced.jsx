@@ -11,10 +11,8 @@
  */
 
 
-/** The voiced handbook header — the eyebrow / title / subtitle strings. The Compendium
- *  LINK stays present and plain (findability is clarity, not voice). */
+/** The voiced handbook header: the title and the line under it, the same words as the plain header's. */
 export const VOICED_HEADER = Object.freeze({
   title: 'Guide',
-  subtitleLead: 'Every rule and list is in the ',
-  subtitleTail: '.',
+  subtitleLead: 'What to press, from your first settlement to the night you run it.',
 });

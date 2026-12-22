@@ -40,5 +40,6 @@ describe("the Interview's answer is written on the paper", () => {
     expect(guess.classList.contains('lk-quote'), 'the kit\'s quotation').toBe(true);
     expect(guess.textContent).toContain('Conjecture · not on record');
     expect(screen.getByTestId('interview-citation').textContent, 'its receipt stays').toContain('the miller');
+    expect(screen.getByText('1 of 2 on record')).toBeTruthy();
   });
 });

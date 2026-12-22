@@ -36,7 +36,7 @@ export const DOOR_SITES = Object.freeze([
   { file: 'src/components/gallery/galleryUtils.js', doors: ['realm', 'custom-content'], cure: 'withheld', what: "the Gallery's filter Has patron deity (the Realm and custom content), neither drawn, counted nor sent with the query (U3, E-51 point 5 (d))" },
   { file: 'src/lib/pricingMoments.js', doors: ['realm'], cure: 'withheld', what: "the two cards that name the paid tier leave the neighbour network and the living realm out (rows 14 and N2, E-51 point 5 (c))" },
   { file: 'src/lib/seo.js', doors: ['realm', 'share-maps', 'share-campaign'], cure: 'withheld', what: "the three search lines (the Guide's, the Gallery's, every page's default) leave the living world and shared realms out, where they are made and so on every baked page (row 5, (j))" },
-  { file: 'src/components/howto/AboutManifesto.jsx', doors: ['realm'], cure: 'marked', what: "the About page's paragraph on the causal variables and the war layer: the mark ends it (U1, (g))" },
+  { file: 'src/components/howto/AboutManifesto.jsx', doors: ['realm'], cure: 'marked', what: "the About page's section When time passes: the mark under its heading (U1, (g))" },
   { file: 'src/components/new/tabs/DefenseTab.jsx', doors: ['realm'], cure: 'withheld', what: "the threat caption leaves out its clause on re-judging as the campaign goes on, where its words are made (DOORS 27, X3)" },
   { file: 'src/pdf/sections/DefenseSecurity.jsx', doors: ['realm'], cure: 'withheld', what: "the PDF's threat caption leaves out the same clause, where its words are made (DOORS 27, X3)" },
 ]);

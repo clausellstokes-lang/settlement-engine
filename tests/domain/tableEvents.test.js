@@ -223,7 +223,7 @@ describe('tableEventToNewsEntry — history projection, flavor stays display-onl
     expect(entry.source).toBe('table');
     expect(entry.summary).toBe('the harvest failed and winter came early'); // verbatim flavor
     expect(entry.headline).not.toContain('harvest'); // headline is typed-only, never the free text
-    expect(entry.headline).toMatch(/Incident/);
+    expect(entry.headline).toBe('From your table: a happening'); // row 861
     expect(entry.significance).toBe('major');
     expect(entry.impactKind).toBe('table_incident');
     expect(entry.tags).toEqual(['table', 'incident', 'major']);

@@ -244,7 +244,8 @@ function dedupeByChair(chairs) {
  * list too (the ban is pinned in tests/lint/localeCompareGuard.test.js for the
  * seeded trees; the reasoning applies here by choice, not by rule).
  *
- * So names are FOLDED first — case-lowered and diacritic-stripped via NFD — and
+ * So names go through the site's one order helper (design/organic/lookOrder.js, LISTS 160): FOLDED first —
+ * case-lowered, diacritic-stripped via NFD, a leading article not counted — and
  * then compared by codepoint. "Élodie" lands beside "Elodie" instead of after
  * every ASCII name, and every device agrees. Equal folds tie-break on the chair
  * number, so the order is TOTAL and the same ledger always renders identically.
@@ -292,10 +293,8 @@ function compareChairs(a, b) {
   if (an && !bn) return -1;
   if (!an && bn) return 1;
   if (an && bn) {
-    const fa = foldName(an);
-    const fb = foldName(bn);
-    if (fa < fb) return -1;
-    if (fa > fb) return 1;
+    const byName = compareNames(an, bn);
+    if (byName) return byName;
   }
   return a.chair - b.chair;
 }
@@ -470,3 +469,4 @@ export function composeChairLetter(answers) {
     .map((p) => `${p.label}\n\n${String(answers?.[p.key] ?? '').trim()}`)
     .join('\n\n---\n\n');
 }
+import { compareNames } from '../design/organic/lookOrder.js'; // LISTS 29; at the end of the file, so no cited line moves

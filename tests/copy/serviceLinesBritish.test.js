@@ -1,0 +1,24 @@
+/**
+ * serviceLinesBritish.test.js: the names and lines of the catalogue's services and goods print in the one spelling (the
+ * second pass, sheet 4, row 335), by the one spelling's own table; the stored lines stay as they are.
+ */
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { INSTITUTION_SERVICES } from '../../src/data/institutionServices.js';
+import { GOODS_MODIFIERS_BY_TIER } from '../../src/data/tradeGoodsData.js';
+import { institutionDisplayName } from '../../src/domain/display/institutionDisplayName.js';
+import { lineBritish } from '../../src/domain/display/servicesLineBritish.js';
+
+const TABLE = JSON.parse(readFileSync(new URL('../lint/oneSpelling.table.json', import.meta.url), 'utf8')).forms;
+const american = (line) => (line.match(/[A-Za-z]+/g) || []).filter((w) => Object.hasOwn(TABLE, w.toLowerCase())
+  || /^(organis|neutralis|authoris|centralis|specialis|stabilis)(e|ed|es|ing|ation|ations)$/i.test(w)).concat(/\bdraft (animals|work)\b/i.test(line) ? ['draft'] : []);
+const services = Object.values(INSTITUTION_SERVICES).flatMap((rows) => Object.entries(rows));
+
+describe('row 335', () => {
+  it('every service name and line, and every good\'s line', () => {
+    const lines = [...services.map(([, def]) => def.desc), ...Object.values(GOODS_MODIFIERS_BY_TIER).flatMap((rows) => Object.values(rows).map((g) => g.desc))].filter(Boolean);
+    expect(lines.filter((l) => american(l).length).length, 'not vacuous: the stored lines hold American forms').toBeGreaterThan(20);
+    expect(lines.map(lineBritish).filter((l) => american(l).length)).toEqual([]);
+    expect(services.map(([name]) => institutionDisplayName(name)).filter((n) => american(n).length)).toEqual([]);
+  });
+});

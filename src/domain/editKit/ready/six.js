@@ -5,7 +5,7 @@
  *   - never a text the settlement prints already, nor another of the list;
  *   - the house's spelling, once it is chosen (`speltSo`);
  *   - the record's own battery (`recordBatteryFindings`): beside the record it raises nothing the record did not raise.
- * The order is the settlement's own (its seed and the address), so a turn follows the turn before it and no text stands twice.
+ * The order is the settlement's own (its seed and the address), the texts least like those before them first, so a turn follows the turn before it and no text stands twice.
  */
 import { createPRNG } from '../../../kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../../../kernel/rngContext.js';
@@ -115,9 +115,30 @@ export function sixOf({ settlement, address }, rows, turn) {
     .sort((a, b) => b.at - a.at || (a.r.words < b.r.words ? -1 : 1))
     .map(({ r }) => ({ lay: r.lay.map(({ field, words }) => ({ field, words })), words: r.words }));
   const need = (turn + 1) * SIX + 1;
-  const passed = trueBeside(settlement, fit, need);
+  const passed = trueBeside(settlement, unlikeFirst(fit), need);
   const spelt = (/** @type {ReadyText} */ r) => ({ lay: r.lay.map((l) => ({ ...l, words: speltSo(l.words) })), words: speltSo(r.words) });
   return { texts: passed.slice(turn * SIX, (turn + 1) * SIX).map(spelt), more: passed.length >= need };
+}
+
+/** A text's sentences, as they are compared. @param {string} text */
+const sentencesOf = (text) => text.split(/(?<=[.!?][\u201d"]?)\s+/u).map(bare).filter(Boolean);
+
+/**
+ * SIX THAT DIFFER: a text of several sentences is composed of parts, so two of them can say nearly the same. The next one is always the
+ * one that shares the fewest sentences with the five before it; between equals the settlement's own order stands.
+ * @param {ReadyText[]} fit @returns {ReadyText[]}
+ */
+function unlikeFirst(fit) {
+  const left = fit.map((r) => ({ r, says: sentencesOf(r.words) }));
+  if (left.every(({ says }) => says.length < 2)) return fit;
+  /** @type {typeof left} */
+  const out = [];
+  while (left.length) {
+    const near = new Set(out.slice(1 - SIX).flatMap(({ says }) => says));
+    const shared = left.map(({ says }) => says.filter((one) => near.has(one)).length);
+    out.push(left.splice(shared.indexOf(Math.min(...shared)), 1)[0]);
+  }
+  return out.map(({ r }) => r);
 }
 
 /**

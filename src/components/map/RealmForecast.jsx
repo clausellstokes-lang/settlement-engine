@@ -16,6 +16,9 @@ import { useStore } from '../../store/index.js';
 import { forecastFingerprint } from '../../domain/worldPulse/forecastFingerprint.js';
 import { MUTED, INK, BORDER, CARD, sans, FS, SP } from '../theme.js';
 import Button from '../primitives/Button.jsx';
+import { settlementSizeLabel } from '../../domain/display/humanizeEngineTokens.js';
+import { actionLabel } from '../../domain/events/actionLabel.js';
+import { vetoSentence } from '../../domain/events/affordanceManifest.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -23,11 +26,6 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 const INTERVALS = Object.freeze([
   ['one_week', 'Week'], ['one_month', 'Month'], ['one_season', 'Season'], ['one_year', 'Year'],
 ]);
-
-/** @param {unknown} value @returns {string} */
-function human(value) {
-  return String(value || 'order').replace(/[_-]+/g, ' ').trim().toLowerCase();
-}
 
 /** @param {string} interval @returns {string} */
 function intervalLabel(interval) {
@@ -157,8 +155,7 @@ export default function RealmForecast({ campaign }) {
                 {view.refusals.map(refusal => (
                   <li key={refusal.queueId || `${refusal.saveId}:${refusal.eventType}`}>
                     {settlementNameById.get(String(refusal.saveId)) || 'A campaign settlement'}:{' '}
-                    {human(refusal.eventType)}. Reason: {human(refusal.code)}
-                    {refusal.detail ? `: ${String(refusal.detail)}` : ''}
+                    {actionLabel(refusal.eventType) || 'order'}. {vetoSentence(refusal.code, refusal.detail)}
                   </li>
                 ))}
               </ul>
@@ -171,7 +168,7 @@ export default function RealmForecast({ campaign }) {
                   {m.name}
                   <span style={{ color: MUTED, fontWeight: 400, marginLeft: 8 }}>
                     {formatCount(m.populationBefore)} → {formatCount(m.populationAfter)}
-                    {m.tierBefore !== m.tierAfter ? ` · ${m.tierBefore} → ${m.tierAfter}` : ''}
+                    {m.tierBefore !== m.tierAfter ? ` · ${settlementSizeLabel(m.tierBefore)} → ${settlementSizeLabel(m.tierAfter)}` : ''}
                   </span>
                 </div>
                 {m.beats.slice(0, 5).map((b, i) => (

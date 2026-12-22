@@ -72,6 +72,8 @@ import { advanceNpcGrowthWithFabricAndConsequenceAndLadder } from './npcLadderKe
 import { advancePolitics, routedLegitimacyHit } from '../traditions/politics.js';
 import { advanceRelations } from '../traditions/relations.js';
 import { traditionBeatProse } from '../traditions/prose.js';
+import { institutionSentenceNoun } from '../display/institutionSentenceNoun.js';
+import { powerNameWithArticle } from '../display/powerSentenceName.js';
 import { memoryWeaveActive, mintMemoryWeaveIncident, edgeBetween, MEMORY_WEAVE_INCIDENT_TYPES } from './relationshipEvolution.js';
 import { relationshipKeyFromEdge } from './relationshipState.js';
 import { clamp01 } from '../../kernel/math.js';
@@ -514,17 +516,16 @@ function traditionBeat(a) {
   // land, who answer for its fortune."). A power is people and answers for the observance; an
   // institution is a place or a body the observance is held at, and answers for nothing.
   const byPower = named && rec.ownerKind === 'faction';
-  const ownerBit = !named ? '' : byPower ? ` It is kept by ${named}, who answer for its fortune.` : ` It is held at ${named}.`;
-  const keeper = byPower ? `${named} keep it` : `it is held at ${named}`;
-  const answerer = byPower ? `${named}, who answer for it` : named;
+  const ownerBit = !named ? '' : byPower ? ` It is kept by ${named}, who answer for its fortune.` : ` It is held at the ${institutionSentenceNoun(named)}.`;
+  const standing = !named ? 'its rulers' : byPower ? powerNameWithArticle(named) : `the ${institutionSentenceNoun(named)}`;
   const outcomeId = `tradition.${outcome}.${sid}.${year}`;
   const { phrase, summary } = traditionBeatProse({ outcome, name: rec.name, town: townName, ownerBit, seed: outcomeId });
   const headline = outcome === TRADITION_OUTCOME.CANCELLED
     ? `${townName} sets aside ${rec.name}`
     : `${rec.name} ${phrase} in ${townName}`;
   const reason = outcome === TRADITION_OUTCOME.CANCELLED
-    ? `Set aside under hard stress or a lean season. No observance was held, at a mild cost to ${named ? `the town's standing, borne lightly since ${keeper}` : "the seat's standing"}.`
-    : `The observance was held and its fortune weighed: it ${positive ? 'lifted' : 'weighed on'} the town's trade and the standing of ${named ? answerer : 'the seat'}.`;
+    ? `Times were hard, and it was not held. It cost ${named ? townName : `${townName}’s rulers`} a little standing.`
+    : `It ${positive ? 'lifted' : 'weighed on'} ${townName}’s trade and the standing of ${standing}.`;
   return {
     id: `wizard_news.${tick}.tradition.${sid}.${rec.id}.${year}`,
     tick,

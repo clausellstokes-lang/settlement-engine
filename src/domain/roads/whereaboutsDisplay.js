@@ -18,8 +18,8 @@ function placeOf(id, resolveName) {
 }
 
 const PURPOSE_LABEL = Object.freeze({
-  observance: 'a tradition', trade: 'trade business', diplomacy: 'a diplomatic errand', ladder: 'a personal matter',
-  embassy: 'a peace embassy', dominion: 'a dominion inspection', verification: 'confirming a rumour',
+  observance: 'for a tradition', trade: 'on trade business', diplomacy: 'on a diplomatic errand', ladder: 'on a personal matter',
+  embassy: 'on a peace embassy', dominion: 'on a dominion inspection', verification: 'to confirm a rumour',
 });
 
 /**
@@ -32,12 +32,12 @@ export function whereaboutsLine(whereabouts, resolveName) {
   const w = whereabouts && typeof whereabouts === 'object' ? /** @type {Record<string, unknown>} */ (whereabouts) : null;
   if (!w || !w.state) return null;
   const place = placeOf(String(w.placeId || ''), resolveName);
-  const purpose = (/** @type {Record<string, string>} */ (PURPOSE_LABEL))[String(w.purposeKind || '')] || 'business abroad';
+  const purpose = (/** @type {Record<string, string>} */ (PURPOSE_LABEL))[String(w.purposeKind || '')] || 'on business abroad';
   switch (w.state) {
     case 'hostage': return `Held in ${place}. The ransom is being raised.`;
     case 'returning': return `On the road home from ${place}.`;
-    case 'visiting': return `Away in ${place}, on ${purpose}.`;
-    case 'traveling': return `On the road to ${place}, on ${purpose}.`;
+    case 'visiting': return `Away in ${place}, ${purpose}.`;
+    case 'traveling': return `On the road to ${place}, ${purpose}.`;
     default: return null;
   }
 }

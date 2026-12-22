@@ -380,14 +380,14 @@ export function canonizeSavedSettlementImpl(get, set, id) {
  * the store's row, then the owner's row in the cloud, not awaited (`shareVeilFirst.js :: writeCarried`). H1 (LIFT 3): with a
  * cloud the hides went first, under both names, and `first` holds what was written and what is carried.
  * @param {Function} get @param {any} saveId @param {unknown} overrides @param {unknown} before
- * @param {{ closed: unknown, carried: unknown } | null} [first]
+ * @param {{ closed: unknown, carried: unknown } | null} [first] @param {unknown} [record] the answer of the renamed record's save
  */
-export async function carryShareVeil(get, saveId, overrides, before, first = null) {
+export async function carryShareVeil(get, saveId, overrides, before, first = null, record = undefined) {
   const { carryVeilAcrossRename } = await import('../domain/display/veilRename.js');
   const next = first ? first.carried : carryVeilAcrossRename(overrides, before, get().settlement);
   if (next === overrides) return;
   const { writeCarried } = await import('./shareVeilFirst.js');
-  writeCarried(/** @type {() => any} */ (get), saveId, first ? first.closed : overrides, next, { cloud: savesService.isConfigured, tag: 'rename' });
+  writeCarried(/** @type {() => any} */ (get), saveId, first ? first.closed : overrides, next, { cloud: savesService.isConfigured, tag: 'rename', record });
 }
 
 export async function renameFactionImpl(get, set, factionIndex, newName) {
@@ -466,8 +466,8 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
   });
   if (!touched.length) return idle;
 
-  get().persistActiveSaveEdit?.();
-  if (veilSave && veilBefore) await carryShareVeil(get, veilSave.id, veilSave.gallery_member_overrides, veilBefore, veilFirst);
+  const record = get().persistActiveSaveEdit?.();
+  if (veilSave && veilBefore) await carryShareVeil(get, veilSave.id, veilSave.gallery_member_overrides, veilBefore, veilFirst, record);
   // Read the finalized rows back out of the store rather than closing over the
   // Immer drafts: a draft is revoked the moment its producer returns, so
   // cloning one here would throw.

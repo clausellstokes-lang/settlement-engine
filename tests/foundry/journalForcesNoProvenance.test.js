@@ -9,10 +9,11 @@
  * journal now prints the force and its description, and no bracket. Births in the app's own shape (the census's 720,
  * SECOND-WAVE-CENSUS/births.mjs): the smallest size (an occupation, r2r-thorp-1), a siege, a famine, the largest size.
  */
+import { orderByName } from '../../src/design/organic/lookOrder.js';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages, esc } from '../../src/foundry/journalPages.js';
-import { institutionHouseLabel } from '../../src/domain/display/institutionDisplayName.js';
+import { institutionHouseLabel, nameMarkPrinted } from '../../src/domain/display/institutionDisplayName.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -39,7 +40,8 @@ const forceBullets = (town) => {
 /** @param {any} town */
 const forcesOf = (town) => {
   const af = buildViewModel({ settlement: town }).defense.armedForces || {};
-  return ['fortifications', 'standing', 'contracted', 'charter', 'arcane'].flatMap((k) => af[k] || []);
+  // LISTS 174: A to Z by the name printed
+  return orderByName(['fortifications', 'standing', 'contracted', 'charter', 'arcane'].flatMap((k) => af[k] || []), (f) => institutionHouseLabel(typeof f === 'string' ? f : f.name || ''));
 };
 
 describe('the journal\'s Armed forces bullets print no provenance key (EXPORTS-B24 · B4)', () => {
@@ -55,7 +57,7 @@ describe('the journal\'s Armed forces bullets print no provenance key (EXPORTS-B
       expect(bullets.length, 'the guard: one bullet a force').toBe(forces.length);
       expect(forces.some((f) => typeof f === 'object' && f?.desc), 'anchored: a force with a description').toBe(true);
       // the guard: each bullet is the force's label and its description, as the PDF's force row prints them
-      expect(bullets, `${seed}: every force still prints`).toEqual(forces.map((f) => `- ${esc(typeof f === 'string' ? institutionHouseLabel(f) : `${institutionHouseLabel(f.name || '')}${f.desc ? `: ${f.desc}` : ''}`)}`));
+      expect(bullets, `${seed}: every force still prints`).toEqual(forces.map((f) => `- ${esc(typeof f === 'string' ? nameMarkPrinted(institutionHouseLabel(f)) : `${nameMarkPrinted(institutionHouseLabel(f.name || ''))}${f.desc ? `: ${f.desc}` : ''}`)}`));
     }), 'B4: no journal force bullet ends in a provenance key, and every force still prints');
   }, 180000);
 });

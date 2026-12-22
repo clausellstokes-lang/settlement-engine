@@ -5568,7 +5568,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "market"
           ],
-          "text": "{settlement}'s market still keeps its hours and has almost nothing to sell, because nothing has come in since the siege began.",
+          "text": "{settlement}'s market still keeps its hours and has almost nothing to sell, because nothing has come in openly since the siege began.",
           "slots": [
             "settlement"
           ],
@@ -11918,7 +11918,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: under_siege"
           ],
-          "text": "Some of the work at {settlement} needs goods that nothing here makes, and since the siege nothing comes in from outside.",
+          "text": "Some of the work at {settlement} needs goods that nothing here makes, and since the siege nothing comes in openly from outside.",
           "slots": [
             "settlement"
           ],
@@ -12076,7 +12076,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: under_siege"
           ],
-          "text": "{settlement} bought its {good} from outside, and since the siege nothing has come in; what is left is being made to last.",
+          "text": "{settlement} bought its {good} from outside, and since the siege nothing has come in openly; what is left is being made to last.",
           "slots": [
             "settlement",
             "good"

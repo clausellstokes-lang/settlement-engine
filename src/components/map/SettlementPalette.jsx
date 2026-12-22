@@ -6,6 +6,7 @@
  * Placed settlements show a "placed" badge and are visually muted.
  */
 
+import { foldNameMarks } from '../../domain/display/nameMarks.js';
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Lock, MapPin, MapPinned, Search, GripVertical, PlusCircle } from 'lucide-react';
 import { useStore } from '../../store';
@@ -22,6 +23,8 @@ import { threatDisplay, isCalmThreat } from './settlementThreat.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
+import { searchLetters } from '../../lib/searchLetters.js';
+import { settlementSizeLabel } from '../../domain/display/humanizeEngineTokens.js';
 import '../../styles/searchTempText.css';
 
 // S2r re-home (C5): InstantWorldEntry — the premium one-click realm composer —
@@ -77,9 +80,9 @@ export default function SettlementPalette({
 
   const filtered = useMemo(() => {
     if (!query.trim()) return saves;
-    const q = query.trim().toLowerCase();
+    const q = foldNameMarks(searchLetters(query.trim()));
     return saves.filter(s => {
-      const name = (s.name || s.settlement?.name || '').toLowerCase();
+      const name = foldNameMarks(searchLetters(s.name || s.settlement?.name || ''));
       return name.includes(q);
     });
   }, [saves, query]);
@@ -220,8 +223,8 @@ export default function SettlementPalette({
         {/* List */}
         {!filtered.length ? (
           saves.length === 0 ? (
-            // Actionable no-settlements empty state: the hint keeps naming the
-            // Create tab, and the CTA IS the first click (guarded — the palette
+            // Actionable no-settlements empty state: the hint says which
+            // settlements are listed, and the CTA IS the first click (guarded — the palette
             // renders without onNavigate in isolated/test mounts).
             <div style={{
               display: 'grid', gap: SP.sm, justifyItems: 'center', textAlign: 'center',
@@ -229,7 +232,7 @@ export default function SettlementPalette({
             }}>
               <MapPin size={20} color={MUTED} />
               <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: SECOND, fontFamily: sans, lineHeight: 1.5 }}>
-                No settlements yet. Generate one on the Create tab.
+                No settlements to place yet. Only canon settlements are listed here.
               </div>
               {typeof onNavigate === 'function' && (
                 <Button
@@ -251,7 +254,7 @@ export default function SettlementPalette({
             </div>
           )
         ) : (
-          filtered.map(save => (
+          orderByName(filtered, save => save.name || save.settlement?.name).map(save => (
             <SettlementCard
               key={save.id}
               save={save}
@@ -315,6 +318,7 @@ function SettlementCard({ save, placed, onSelect, onHover }) {
   const settlement = save.settlement || {};
   const name = save.name || settlement.name || 'Untitled';
   const tier = save.tier || settlement.tier || EMPTY_VALUE;
+  const size = settlementSizeLabel(tier, EMPTY_VALUE);
   const pop  = settlement.population || 0;
   const threat = settlement.config?.monsterThreat;
   // 'frontier' and 'heartland' are the calm baselines both surfaces suppress
@@ -367,7 +371,7 @@ function SettlementCard({ save, placed, onSelect, onHover }) {
       tabIndex={0}
       aria-label={placed
         ? `${name}, already placed on the map`
-        : `${name}, ${tier}. Press Enter for placement options.`}
+        : `${name}, ${size}. Press Enter to place it.`}
       onDragStart={handleDragStart}
       onKeyDown={handleKeyDown}
       style={{
@@ -405,7 +409,7 @@ function SettlementCard({ save, placed, onSelect, onHover }) {
           )}
         </div>
         <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: SECOND, marginTop: 1 }}>
-          {tier} · {formatCount(pop)}
+          {size} · {formatCount(pop)} people
         </div>
         {(threat || stressLabel) && (
           <div style={{
@@ -449,3 +453,4 @@ function SettlementCard({ save, placed, onSelect, onHover }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 189; at the end of the file, so no cited line moves

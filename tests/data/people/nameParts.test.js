@@ -13,6 +13,9 @@ import { guardLineUnderTheLaw } from '../../../src/domain/display/guardLineUnder
 import { makeName } from '../../../src/generators/people/nameMaker.js';
 import { NAME_FORM_ROWS } from '../../../src/data/people/nameFormRows.js';
 
+/** the peoples who write the family name first, as the table declares them (NAMES WIRE 4) */
+const FAMILY_FIRST = (NAME_PART_DECLARATIONS.east_asian.familyFirst || []).map((f) => ({ families: new Set(f.families), givens: new Set(f.givens) }));
+
 /** today's rule, as it stood before the reader (personMention.js at eff5c5af3e02), for the parity arm */
 const todaysLaterWords = (/** @type {string} */ name) => {
   if (/^The\s/.test(name)) return [`the${name.slice(3)}`];
@@ -135,6 +138,10 @@ describe('a name of today\'s shape reads exactly as today', () => {
         const father = key === 'arabic' && /^ibn\s/.test(second);
         // a given name that already carries a ruler's number reads the same words either way (the later words agree);
         // a declared given name of two words is read whole, today's first word re-aimed (N-138 point 4 (b), signed by the chair)
+        // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): where one East-Asian-inspired people's lists hold the two
+        // words as a family name and then a given name ("Li Wei"), they read so and the whole name prints again; every other name as today
+        const familyFirst = key === 'east_asian' && FAMILY_FIRST.some((f) => f.families.has(given) && f.givens.has(second));
+        if (familyFirst) { expect(laterMentionWords(name), `${key}: ${name}`).toEqual([]); expect(laterMentionWords(`${name} (the miller)`)).toEqual([]); read++; continue; }
         const todays = (/** @type {string} */ n) => { const w = todaysLaterWords(n); return DECLARED_TWO_WORDS.includes(given) && w.length === 2 ? [w[0], given] : w; };
         expect(laterMentionWords(name), `${key}: ${name}`).toEqual(father ? [given] : todays(name));
         expect(laterMentionWords(`${name} (the miller)`), `${key}: ${name} (the miller)`).toEqual(father ? [given] : todays(`${name} (the miller)`));

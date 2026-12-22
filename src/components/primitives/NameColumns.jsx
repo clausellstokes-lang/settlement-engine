@@ -23,14 +23,7 @@
  * So: multi-column. DOM order is reading order down each column, and nothing has
  * to know how many rows there are.
  *
- * ── THE ROWS STAY BLOCK CONTAINERS, AND THAT IS LOAD-BEARING ─────────────────
- * This takes the caller's EXISTING row nodes as children and wraps nothing. That
- * is deliberate: `InstitutionLink` returns a FRAGMENT — the inline trigger and,
- * BESIDE IT, the `InstitutionCard` dialog rendered in place rather than portalled
- * (see that primitive's docblock and `tests/components/institutionLinkBlockContainer.test.jsx`).
- * A row that is a `<div>` today keeps being a `<div>`; a caller that wrapped its
- * rows in `<p>` would nest block content in a paragraph the moment a reader opens
- * a card, and this component neither causes nor cures that.
+ * This takes the caller's EXISTING row nodes as children: a row that is a `<div>` keeps being a `<div>`.
  *
  * `breakInside: 'avoid'` on the wrapper is what keeps a row from being sliced in
  * half across a column boundary. It is declared here rather than asked of every
@@ -148,14 +141,7 @@ export default function NameColumns({ children, count, min = 6, width, max, styl
           WOULD BE THE OPPOSITE OF THIS COMPONENT. `break-inside: avoid` on a single
           box holding all twenty-five names makes the list one unbreakable block, so
           the browser lays it in column one and leaves the other two empty — the
-          layout would look exactly like the defect it was written to cure.
-
-          ⚠ EACH WRAPPER IS A `<div>`, WHICH IS ALSO WHY THE ROWS KEEP WORKING. A row
-          holding `InstitutionLink` needs a BLOCK container, because that primitive
-          returns the trigger AND the `InstitutionCard` dialog beside it (its own
-          docblock; tests/components/institutionLinkBlockContainer.test.jsx). A
-          `<span>` here would put a `<section role="dialog">` inside inline content
-          the moment a reader opened a card. */}
+          layout would look exactly like the defect it was written to cure. */}
       {Children.map(children, (child) => (
         <div style={{ breakInside: 'avoid', WebkitColumnBreakInside: 'avoid' }}>{child}</div>
       ))}

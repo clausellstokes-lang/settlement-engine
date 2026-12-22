@@ -371,9 +371,10 @@ export async function writeSavedRecord(get, set, row, settlement, also = {}) {
  * (`save_failed`) and leaves nothing of the write behind (`writeSavedRecord`); "Save" pressed again writes afresh.
  * @param {() => any} get
  * @param {(fn: (draft: any) => void) => void} set
+ * @param {{ hides?: string[] }} [also] the hidden cards a deletion takes off with their eyes, so that "Undo" closes them again
  * @returns {Promise<{ok: true, written: boolean, left: LeftLine[]} | {ok: false, code: string}>}
  */
-export async function saveTownEdit(get, set) {
+export async function saveTownEdit(get, set, also = {}) {
   const state = get();
   const edit = editOf(state);
   if (!edit) return { ok: false, code: 'no_edit' };
@@ -399,7 +400,7 @@ export async function saveTownEdit(get, set) {
     back: (draft) => { const held = mine(draft); if (held) { held.inFlight = false; held.base = edit.base; } },
   });
   if (result.ok === false) return { ok: false, code: result.code };
-  rememberChange(get, set, edit.saveId, { road: 'record', before: row.settlement, after: settlement, steps: edit.steps.map((s) => ({ change: s.change, town: s.town })) });
+  rememberChange(get, set, edit.saveId, { road: 'record', before: row.settlement, after: settlement, steps: edit.steps.map((s) => ({ change: s.change, town: s.town })), ...(also.hides?.length ? { hides: also.hides } : {}) });
   set((draft) => { if (mine(draft)) draft[TOWN_EDIT_KEY] = null; });
   return { ok: true, written: true, left: leftOfSteps(edit.steps) };
 }

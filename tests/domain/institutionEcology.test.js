@@ -148,7 +148,7 @@ describe('faith prescribes over the carriers', () => {
     expect(fired.institutionPatch.action).toBe('abolish');
     expect(fired.institutionPatch.name).toBe('Slave market');
     // the receipt names the reaching (prescribing) foreign patron.
-    expect(fired.reasons.join(' ')).toMatch(/Lawgiver/);
+    expect(fired.summary).toMatch(/Lawgiver/);
   });
 
   it('no reach ⇒ a patron-less settlement is untouched (byte-identical, local-only lane)', () => {

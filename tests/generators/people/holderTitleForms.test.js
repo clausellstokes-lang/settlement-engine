@@ -43,7 +43,7 @@ function cardOf(seed, name) {
 /** [seed, name, gender, the face (must not print as the title or role), what prints instead, the role where an office holds it]. */
 const MOVE = Object.freeze([
   ['r2r-thorp-3', 'Walun the Clever', 'female', 'the boat-headman', 'the boat-master', 'Elder'], // RE-PINNED 2026-12-14 (NAME FORMS C 5, the Steppe-inspired row): the same card, npc_fishing_community; was Borchigid Kiyad
-  ['r2r-thorp-41', 'Tianmei Yang', 'female', 'the camp foreman', 'the camp overseer', null],
+  ['r2r-thorp-41', 'Cheon Minjung', 'female', 'the camp foreman', 'the camp overseer', null], // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same card (npc_woodcutter_s_camp), was Tianmei Yang
   ['r2r-hamlet-1', 'Egor Tverdislavov', 'male', 'the alewife', 'the brewster', null], // NAME FORMS B 2: the same card, its name in the Slavic-inspired row's forms (was "Alexei Volkov"; signed by the seat under N-96)
   ['r2r-hamlet-43', 'Indira Chatterjee', 'female', 'the headman', 'the chief', null],
   ['r2r-village-2', 'Raisa Sviatopolkova', 'female', 'the ferryman', 'the ferry keeper', null], // NAME FORMS B 2: the same card (was "Cveta Klimov"; signed by the seat under N-96)
@@ -51,7 +51,7 @@ const MOVE = Object.freeze([
   ['r2r-town-15', 'Kyriake Limniotes', 'female', 'the lord', 'the lady', null],
   ['r2r-town-15', 'Alexandros Kurtikios', 'male', 'the madam', 'the keeper of the house', null],
   ['r2r-town-19', 'Günji daughter of Belgütei', 'female', 'the abbot', 'the abbess', null], // RE-PINNED 2026-12-14 (NAME FORMS C 5, the Steppe-inspired row): the same card, npc_monastery_or_friary; was Bayarmaa Mangghud
-  ['r2r-city-2', 'Dong Wu', 'male', 'the district madam', 'the keeper of the houses', null],
+  ['r2r-city-2', 'Qu Sheng', 'male', 'the district madam', 'the keeper of the houses', null], // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same card (npc_red_light_district), was Dong Wu
   ['r2r-city-3', 'Komnenou Kamytzes', 'female', 'the senior abbot', 'the senior abbess', null],
   ['r2r-city-3', 'Emmanuel Chrysoberges', 'male', 'the foundling-mother', 'the foundling-keeper', null],
 ]);

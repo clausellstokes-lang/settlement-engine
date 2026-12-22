@@ -161,7 +161,7 @@ describe('the catalogue pickers of Make changes', () => {
     it(`${what}: "${temporaryText(words, example)}", its spoken name the words it had; the example finds an item by the picker's own filter, a made-up word none`, () => {
       const { container } = open(items(), words, example);
       const input = container.querySelector('input');
-      expect(input.getAttribute('placeholder')).toBe(`${words.replace(/(…|\.\.\.)$/, '')}, e.g. ${example}`);
+      expect(input.getAttribute('placeholder')).toBe(`${words.replace(/(…|\.\.\.)$/, '')}: ${example}`);
       expect(input.getAttribute('aria-label')).toBe(words);
       const before = rows(container);
       fireEvent.change(input, { target: { value: example } });
@@ -179,7 +179,7 @@ describe('the custom content pickers', () => {
     it(`${bucket}: "${example}" finds a suggestion by the picker's own filter; a made-up word none`, () => {
       const { container } = render(<EntityPicker category={bucket} value={[]} onChange={() => {}} placeholder={`Search ${bucket}…`} example={example} />);
       const input = container.querySelector('input');
-      expect(input.getAttribute('placeholder')).toBe(`Search ${bucket}, e.g. ${example}`);
+      expect(input.getAttribute('placeholder')).toBe(`Search ${bucket}: ${example}`);
       expect(input.getAttribute('aria-label')).toBe(`Search ${bucket}…`);
       expect(example, 'a common noun reads in lower case').toBe(example.toLowerCase());
       fireEvent.focus(input);

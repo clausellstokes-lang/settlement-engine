@@ -13,6 +13,8 @@ import { deityDisplayNameFromRef } from '../display/deityNames.js';
 // STYLE-2 C2 (SW-12): the realm and pantheon lines carry variants by vantage, chosen by the house
 // idiom — the zero-import selection kernel keyed on the entry's own stable id.
 import { pickLine } from './proseSelection.js';
+import { stressorReaderNounIndefinite } from './stressorsCore.js';
+import { listWords } from '../nounNumber.js';
 /** The slots a prose line fills (STYLE-2 SW-12). @typedef {Record<string, string>} RealmLineSlots */
 const COUNT_WORDS = Object.freeze(['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']);
 /** @param {number} n */
@@ -114,7 +116,7 @@ const REALM_LABELS = Object.freeze({
   succession_void: 'The Succession Crisis',
   market_shock: 'The Great Depression',
   indebtedness: 'The Debt Crisis',
-  monster_raider_pressure: 'The Raids',
+  monster_raider_pressure: 'The Raiding',
   criminal_corridor: 'The Crime Wave',
   religious_conversion_fracture: 'The Schism',
   magical_instability: 'The Arcane Turmoil',
@@ -219,7 +221,7 @@ export function synthesizeCompoundSignatures({ worldState, tick = 0, now = null 
       scope: ids.length >= REALM_STRESSOR_THRESHOLD ? 'realm' : 'regional',
       significance: 'major',
       score: 78 + ids.length * 2,
-      headline: `${signature.label}: ${signature.types.map(t => t.replace(/_/g, ' ')).join(' + ')}`,
+      headline: `${signature.label}: ${listWords(signature.types.map(stressorReaderNounIndefinite))} at once`,
       summary: signature.summary,
       kind: 'compound',
       impactKind: `compound_${signature.key}`,
@@ -229,7 +231,6 @@ export function synthesizeCompoundSignatures({ worldState, tick = 0, now = null 
       impactIds: [],
       channelIds: [],
       reasons: [
-        `All of ${signature.types.join(', ')} grip the same settlement${ids.length > 1 ? 's' : ''}.`,
         ...signature.hooks,
       ],
       tags: ['world_pulse', 'compound', signature.key, ...signature.types],

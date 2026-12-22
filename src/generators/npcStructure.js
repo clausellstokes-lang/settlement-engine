@@ -664,10 +664,24 @@ const CONSTRAINT_ROW_GATES = Object.freeze({
  */
 function pooledLineOf(pools, field, looked, line, npc, settlement, facts, gates = {}) {
   const canonical = /** @type {string} */ (lineText(line));
-  const poolKey = POSITION_POOL_OF[looked] || looked;
-  const siblings = pools[poolKey];
   const seed = settlement?._seed;
-  if (!siblings || !seed || npc?.id == null || npc.id === '') return canonical;
+  if (!pools[POSITION_POOL_OF[looked] || looked] || !seed || npc?.id == null || npc.id === '') return canonical;
+  const { candidates, notes, slotsOf } = pooledRowsOf(pools, looked, line, npc, settlement, facts, gates);
+  if (candidates.length < 2) return canonical;
+  const chosen = /** @type {{ row: Readonly<{ text: string, house?: string }>, at: number }} */ (pickVariantMixed(candidates, `${seed}::npcStructure.${field}::${npc.id}`));
+  if (chosen.at === 0) return canonical;
+  for (const n of notes) if (n.lineId === chosen.at) notePresumption(/** @type {any} */ (n));
+  return /** @type {string} */ (fillLine(chosen.row.text, slotsOf(chosen.row)));
+}
+
+/**
+ * The rows the card's line is chosen among: the `T` row's own line first, then each pooled row the record admits and whose slots fill.
+ * @param {Parameters<typeof pooledLineOf>[0]} pools @param {string} looked @param {Parameters<typeof pooledLineOf>[3]} line
+ * @param {Record<string, any>} npc @param {Record<string, any>} settlement @param {ReturnType<typeof factsOf>} facts @param {Parameters<typeof pooledLineOf>[7]} [gates]
+ */
+function pooledRowsOf(pools, looked, line, npc, settlement, facts, gates = {}) {
+  const poolKey = POSITION_POOL_OF[looked] || looked;
+  const siblings = pools[poolKey] || [];
   /** @type {ReadonlyArray<any>} */ const pool = [line, ...siblings];
   /** @type {Array<Record<string, any>>} */ const notes = [];
   const { result: admitted } = withPresumptionLedger(() => filterDeclared(pool, { facts, ctx: { npc }, poolId: `NPC_STRUCTURE.${looked}`, surface: 'npcs', drawKind: 'H' }), /** @type {any} */ (notes));
@@ -684,17 +698,45 @@ function pooledLineOf(pools, field, looked, line, npc, settlement, facts, gates 
     const gate = gates[`${poolKey}#${at}`];
     if (at > 0 && (!gate || gate(npc, settlement)) && fillLine(row.text, slotsOf(row)) !== null) candidates.push({ row, at });
   }
-  if (candidates.length < 2) return canonical;
-  const chosen = /** @type {{ row: Readonly<{ text: string, house?: string }>, at: number }} */ (pickVariantMixed(candidates, `${seed}::npcStructure.${field}::${npc.id}`));
-  if (chosen.at === 0) return canonical;
-  for (const n of notes) if (n.lineId === chosen.at) notePresumption(/** @type {any} */ (n));
-  return /** @type {string} */ (fillLine(chosen.row.text, slotsOf(chosen.row)));
+  return { candidates, notes, slotsOf };
 }
 
 /** @param {Record<string, any>} npc */
 const isMintedLord = (npc) => npc?.institution?.kind === 'power' && (npc?.institution?.title ?? npc?.title) === CLAIMANT_FACE.title; // TAIL-TITLES K-C: the face, not the holder's form
 /** The enrichment cut over a cast of `n`. @param {number} n */
 const cutOf = (n) => Math.min(5, Math.max(2, Math.floor(n * 0.45)));
+
+/**
+ * THE POST A CARD STANDS IN, as its lines are read: its kind (`cat`), the `T` key looked up and that row as the record admits it (`tmpl`,
+ * null where the facts refuse it); null where the card takes no row. The enrichment and the page's list of limits (`constraintLinesOf`)
+ * read the one rule here.
+ * @param {Record<string, any>} npc @param {ReturnType<typeof structuralStandingOf>} standing @param {boolean} isHolder @param {string} condition
+ * @param {Record<string, any>} settlement @param {() => ReturnType<typeof factsOf>} factsNow
+ */
+function postRowOf(npc, standing, isHolder, condition, settlement, factsNow) {
+  const powerFactions = settlement.powerStructure?.factions || [];
+  const cat  = isHolder ? 'government' : npc.category || 'other';
+  // POWERS-9: a row that speaks of the card's own body is not the card's where its first-rank power is another kind
+  if (!isHolder && !inItsBody(cat, standing, powerFactions)) return null;
+  // COHERENCE-POWERS-7 (the chair's R1): the trade's and the old families' subordinate rows say the card stands "behind the
+  // leading one" of its kind; the head of the strongest power of its own kind is that leading one, whatever its weight
+  // beside the ruler, and reads its kind's head row ("Heads the leading house in the trade", "Heads an old family")
+  const rank = isHolder ? 'dominant' : headsItsKind(standing, powerFactions, HOUSE_KINDS[cat] || UNDER_KINDS[cat]) ? 'dominant' : getRank(standing, powerFactions, ownWeightOf(settlement.powerStructure));
+  // COHERENCE-POWERS-8: a card that heads its power is never "under" its own body's leaders; a lesser body's head takes no row
+  if (!isHolder && UNDER_KINDS[cat] && standing.standing === STANDING.head && rank === 'subordinate') return null;
+  if (!isHolder && rank === 'subordinate' && noHouseOfItsKind(cat, powerFactions)) return null; // TAIL-TIES-3 (T11)
+  const key  = `${cat}__${condition}__${rank}`;
+  const looked = T[key] ? key : T[`${cat}__stable__${rank}`] ? `${cat}__stable__${rank}` : OTHER_STABLE_DOMINANT;
+  // ⭐ CENSUS-1d unit 2 (the chair's R-A ruling of 2026-11-05 02:30; Appendix B item 3, kind T):
+  // the registry entry is resolved through `resolveDeclared` against the record's `factsOf`
+  // (CENSUS-4b's `tags`: the stable entries are CALM_ONLY, `no crisis`). A refused entry is
+  // not applied: the NPC keeps its own role goal and carries no structural position that claims
+  // a calm the record denies (4b's measurement: the slot never empties, so no twin is owed).
+  const tmpl = T[looked]
+    ? resolveDeclared(T[looked], { facts: factsNow(), tagged: true, poolId: `NPC_STRUCTURE.${looked}`, surface: 'npcs' }).line
+    : null;
+  return { cat, looked, tmpl };
+}
 
 // ── Main export ────────────────────────────────────────────────────────────────
 export { NOT_A_GOOD }; // after the census extractor's slice (`census4-extract-pools.mjs` evaluates the file up to the line above)
@@ -726,26 +768,9 @@ export function enrichNPCsWithStructure(npcs, settlement) {
     const within = isMintedLord(npc) ? idx < TOP_N : unminted++ < TOP_N_UNMINTED;
     if (!within && !isHolder) return { ...npc, structuralRank: standing.standing };
 
-    const cat  = isHolder ? 'government' : npc.category || 'other';
-    // POWERS-9: a row that speaks of the card's own body is not the card's where its first-rank power is another kind
-    if (!isHolder && !inItsBody(cat, standing, powerFactions)) return { ...npc, structuralRank: standing.standing };
-    // COHERENCE-POWERS-7 (the chair's R1): the trade's and the old families' subordinate rows say the card stands "behind the
-    // leading one" of its kind; the head of the strongest power of its own kind is that leading one, whatever its weight
-    // beside the ruler, and reads its kind's head row ("Heads the leading house in the trade", "Heads an old family")
-    const rank = isHolder ? 'dominant' : headsItsKind(standing, powerFactions, HOUSE_KINDS[cat] || UNDER_KINDS[cat]) ? 'dominant' : getRank(standing, powerFactions, ownWeightOf(settlement.powerStructure));
-    // COHERENCE-POWERS-8: a card that heads its power is never "under" its own body's leaders; a lesser body's head takes no row
-    if (!isHolder && UNDER_KINDS[cat] && standing.standing === STANDING.head && rank === 'subordinate') return { ...npc, structuralRank: standing.standing };
-    if (!isHolder && rank === 'subordinate' && noHouseOfItsKind(cat, powerFactions)) return { ...npc, structuralRank: standing.standing }; // TAIL-TIES-3 (T11)
-    const key  = `${cat}__${condition}__${rank}`;
-    const looked = T[key] ? key : T[`${cat}__stable__${rank}`] ? `${cat}__stable__${rank}` : OTHER_STABLE_DOMINANT;
-    // ⭐ CENSUS-1d unit 2 (the chair's R-A ruling of 2026-11-05 02:30; Appendix B item 3, kind T):
-    // the registry entry is resolved through `resolveDeclared` against the record's `factsOf`
-    // (CENSUS-4b's `tags`: the stable entries are CALM_ONLY, `no crisis`). A refused entry is
-    // not applied: the NPC keeps its own role goal and carries no structural position that claims
-    // a calm the record denies (4b's measurement: the slot never empties, so no twin is owed).
-    const tmpl = T[looked]
-      ? resolveDeclared(T[looked], { facts: facts ??= factsOf(settlement), tagged: true, poolId: `NPC_STRUCTURE.${looked}`, surface: 'npcs' }).line
-      : null;
+    const post = postRowOf(npc, standing, isHolder, condition, settlement, () => (facts ??= factsOf(settlement)));
+    if (!post) return { ...npc, structuralRank: standing.standing };
+    const { cat, looked, tmpl } = post;
 
     // COHERENCE-POWERS-5 (N1): where the record's facts refuse the seat's calm row (a crisis the condition does not name),
     // the holder still holds the seat on the card — the bare fact the seat row prints, the house second; no constraint
@@ -781,4 +806,21 @@ export function enrichNPCsWithStructure(npcs, settlement) {
       structuralRank:     standing.standing,
     };
   });
+}
+
+/**
+ * THE LIMITS OF A CARD'S POST THAT MAY STAND (REMOVING 1, (z); the page of one person): every wording the birth would choose the card's
+ * `activeConstraint` among in the town as it stands, filled as it fills them, the row's own line first. Nothing is drawn. None where the
+ * card takes no row, or the record's facts refuse it.
+ * @param {Record<string, any>} npc a card of the roster @param {Record<string, any>} settlement @returns {string[]}
+ */
+export function constraintLinesOf(npc, settlement) {
+  const isHolder = npc === seatHolderAmong(settlement.npcs || [], settlement);
+  const facts = factsOf(settlement);
+  const post = postRowOf(npc, structuralStandingOf(npc, powerOrderOf(settlement)), isHolder, getPrimaryCondition(settlement), settlement, () => facts);
+  if (!post?.tmpl || (!isHolder && HOLDS_A_SEAT.test(String(lineText(post.tmpl.position) ?? '')))) return [];
+  const own = String(lineText(post.tmpl.constraint) ?? '');
+  if (post.looked === OTHER_STABLE_DOMINANT && post.cat !== 'other') return own ? [own] : [];
+  const { candidates, slotsOf } = pooledRowsOf(CONSTRAINT_VARIANTS, post.looked, post.tmpl.constraint, npc, settlement, facts, CONSTRAINT_ROW_GATES);
+  return [...new Set(candidates.map(({ row, at }) => (at === 0 ? own : String(fillLine(row.text, slotsOf(row)) ?? ''))).filter(Boolean))];
 }

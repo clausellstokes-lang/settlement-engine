@@ -220,12 +220,12 @@ export default function RegionalCausalChainViewer({
                 }}>
                   <DetailBlock
                     label="Cause"
-                    value={human(row.event?.sourceEvent?.type || row.impact.sourceChange?.kind || row.impact.kind)}
+                    value={row.event?.sourceEvent?.type ? actionLabel(row.event.sourceEvent.type) : human(row.impact.sourceChange?.kind || row.impact.kind)}
                   />
                   <DetailBlock
                     label="Link"
                     value={human(row.channelType)}
-                    meta={row.channel ? `${Math.round((row.channel.confidence || 0) * 100)}% likely · ${Math.round((row.channel.strength || 0) * 100)}% strong · ${row.channel.visibility}` : null}
+                    meta={row.channel ? `${Math.round((row.channel.confidence || 0) * 100)}% likely · ${Math.round((row.channel.strength || 0) * 100)}% strong · ${row.channel.visibility === 'public' ? 'known to all' : 'for the DM only'}` : null}
                   />
                   <DetailBlock
                     label="Condition"
@@ -303,3 +303,4 @@ function DetailBlock({ label, value, meta }) {
   );
 }
 
+import { actionLabel } from '../../domain/events/actionLabel.js'; // row 1692; at the end of the file, so no cited line moves

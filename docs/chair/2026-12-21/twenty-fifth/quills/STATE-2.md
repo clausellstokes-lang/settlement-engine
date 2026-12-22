@@ -15,6 +15,10 @@ Lane `lane/quills-2-2026-12-22`, cut from server-with-254 dd2bef52bb, removing 1
 - MEASURED: fourteen settlements of every size, eight with a crisis, forged before and after: the same letter for letter, whole; then seventy-two more on the base and on the lane, twenty-four of them with their NPCs and their history rolled again: the same.
 - CASES: `tests/domain/editKit/readyTexts.test.js` (twelve settlements of every size, every kind), `readyTextsLate.test.js` (no file of the door in the first paint).
 
+- SIX THAT DIFFER, the chair's patch of 10:31 UTC as it was given (`ready/six.js :: unlikeFirst`): the next text is the one that shares the fewest sentences with the five before it. Over fourteen settlements, sentences that stood already in an earlier one of the six: arrival 126 of 390, now 70 of 384; public order 23 of 96, now 2; the guard 84 of 173, now 76 of 168 (its reserve is made of few parts). Case: `readyTexts.test.js`, 'six that differ'.
+- THE RUMOUR'S PAGE in the form of the page of a text (`TownRumoursPage.jsx`, `rumourNames.js`), with REMOVING 1's `NameChoice.jsx` for "Heard at" and QUILLS 1's two components, `editKit/ReadyTexts.jsx` and `editKit/NamesToPress.jsx`; the page to add a rumour takes the same names and no drop-down list: the words; "Names" to press (in a line of the pool an NPC takes the place of the one the mark stands in, else the first, and the DM truth follows; elsewhere the name goes in at the mark); "Heard at" as names, the chosen one on the black blot; the truth; "Delete". At the right "Ready texts", up to six, "Use this", "In use", the die "Other texts" where there are more. The question on leaving is asked in place. Cases: `tests/ui/townRumoursPage.test.jsx`, `tests/domain/rumors/rumourNames.test.js`. Picture, looked at: `pictures/rumour-page-1280.jpg`.
+- The NPC's page asks the same question in place already, on REMOVING 1's 46135c75c8, taken in here: nothing to change.
+
 ## WHAT A PICK LAYS (for QUILLS 1)
 
 - `lay` with words '' empties that place of a list.
@@ -107,6 +111,7 @@ The pick keeps after the line the sentences on the power's place among the power
 
 - `tests/lint/heldKeyWriterCensus.walker.test.js`: four rows of readers become one, `withGuardPaidFromDefence`, which moved out of the assembly step whole (e8c96ad5b4).
 - `tests/domain/facts/census2dTables.test.js`: the miller's line is read in `src/data/smallPlacePressures.js`, where it moved (ffaa845560).
+- `tests/ui/townRumoursPage.test.jsx`: the parts read "Names" for "NPCs"; the case of the die and the drop-down lists reads the ready texts and the names to press (in the page's own commit, which takes them away).
 
 ## RED, NOT SORTED
 
@@ -119,11 +124,18 @@ The pick keeps after the line the sentences on the power's place among the power
 - `safetyProfile.js :: COURT_AND_PRISON`, `COURT_NO_PRISON`: "Offenders the garrison and city watch catches", a plural with a singular verb.
 - `historyGenerator.js`, `historyTemplate.js`: "legal maneuvering", an American spelling a forged past event prints; the ready texts of an event can hold it too.
 
+- The line "It becomes a link to its card." over the names: the chair's answer of 10:26 UTC: LINKS 2 (88a5fc13a6) prints a rumour's telling through `MentionText`, so it is true once the lanes are joined. `RumorsTab.jsx` is left alone here. A house goes in by its printed name ("Bakers").
+- `TownPowersPage.jsx` still asks its question on leaving in a pop-up (`ConfirmDialog`); not in my order.
+
+## MERGED HERE
+
+- REMOVING 1 whole (4f7cecc9e7), with its ea8d57608d, which waits for READER 5. In `TownPersonPage.jsx` UNDO 1's last press now takes back the six that stood (`dealt`).
+- QUILLS 1 (0114e05a49), with its 7f85b4ecd2, marked HELD (the founding's eye keeps the age): it lies under the two parts.
+
 ## NOT BUILT
 
-- One rumour's page in the two columns: waits for QUILLS 1's page.
+- Nothing of the order.
 
 ## RESUME PLAN
 
-1. The rumour's page: take QUILLS 1's lane when its two columns stand; ready lines from `src/domain/townEdit/rumourEdit.js`.
-2. The owner's strikes on the fifty-four lines: `src/data/powerDescriptionLines.js` alone (the case counts six a kind).
+1. The owner's strikes on the fifty-four lines: `src/data/powerDescriptionLines.js` alone (the case counts six a kind).

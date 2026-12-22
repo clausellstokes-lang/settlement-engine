@@ -498,6 +498,8 @@ export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
   const face = faceOf(record);
   if (face) [chronicle, rawEntries, record] = [facedBeside(chronicle, face), facedBeside(rawEntries, face), face.record]; // ONE 4: the log wears the record's face
   if (!isPlainRow(record) || !Array.isArray(chronicle)) return chronicle;
+  const left = face ? maskForms(leftOfNames(face.holder)) : [];
+  const lines = left.length ? chronicle.map((entry) => maskHiddenNames(entry, left)) : chronicle;
   const hidden = hiddenPowerNamesOf(record);
   const ps = record.powerStructure;
   // SERVER-VEIL 2 (unit 4): a row's name by the estate's one reader (217 :: _gallery_power_name); a row with no name is no public power
@@ -507,7 +509,7 @@ export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
   for (const name of hidden) publicNames.delete(name); // a name a hidden row also carries is not a public power's
   const global = maskForms(hidden);
   const raws = Array.isArray(rawEntries) ? rawEntries.slice(-50).filter(isPlainRow) : [];
-  return unseenCaptureIds(chronicle.map((entry, i) => {
+  return unseenCaptureIds(lines.map((entry, i) => {
     const ev = isPlainRow(raws[i]) && isPlainRow(raws[i].event) ? /** @type {Record<string, unknown>} */ (raws[i].event) : null;
     const ref = ev && typeof ev.type === 'string' && POWER_EVENT_TYPES.includes(ev.type) ? powerRefName(ev.targetId) : ''; // B0: the target read as a name is
     const target = ref && !publicNames.has(ref) ? ref : null;
@@ -1213,6 +1215,6 @@ export function dropCrisisParts(record) {
   }
 }
 export { closedEventNewsIds, withoutClosedEventNews } from './closedEventNews.js'; // 227 (C1): the twin's chronicle rule, served beside the page's door (at the end)
-import { faceOf, facedBeside, readerFaceOf, readerFaceOverridesOf, readerSeat } from '../seat/readerFace.js'; // ONE 4: at the end, so no cited line moves
+import { faceOf, facedBeside, leftOfNames, readerFaceOf, readerFaceOverridesOf, readerSeat } from '../seat/readerFace.js'; // ONE 4: at the end, so no cited line moves
 export { READER_SEAT_KEYS } from '../seat/readerFace.js'; // the closed list of the seat's keys, beside the closed list of a power's
 import { foldCase } from './caseFold.js'; import { oneLetter } from './plainLetters.js'; // 258: a name with accents and its plain letters compare as one (at the end, so no cited line moves)

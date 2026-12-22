@@ -75,8 +75,9 @@ describe('the projection', () => {
       'Merchants now outranks the ruler',
     ]);
     expect(backsProjection(city, pushRulerHouse(city).after)).toEqual([
-      'Merchant Guild Council: influence 23 to 20',
-      'Merchants: influence 16 to 19, now significant',
+      // MEASURED ON THE WORDS BASE (the births lane and the crime lane both moved these lines): the merged tree's own figures
+      'Merchant Guild Council: influence 24 to 21',
+      'Merchants: influence 17 to 20, now significant',
     ]);
   });
 

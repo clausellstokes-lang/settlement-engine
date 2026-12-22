@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
-import { MUTED as MUT, SECOND as SEC, BORDER as BOR, FS, swatch } from '../theme.js';
+import { BODY, MUTED as MUT, FS, swatch } from '../theme.js';
+import { PART, SMALL_HEAD } from './customContentLook.js';
+import { entryNamePrinted } from './customContentPrinted.js';
 import { useStore } from '../../store/index.js';
 import EntityPicker, { missingReferenceLabel } from '../EntityPicker.jsx';
 import { buildRegistry, customRefIdFromItem } from '../../lib/customRegistry.js';
@@ -20,17 +22,25 @@ const REVERSE_VERB = {
   produces:             'Produced by',
   requires:             'Used by',
   requiredResources:    'Used by',
-  subsumes:             'Subsumed by',
+  subsumes:             'Included in',
   enables:              'Enabled by',
   yields:               'Yielded by',
   controls:             'Controlled by',
   rivals:               'Rival of',
-  disablesInstitutions: 'Disabled by',
-  disablesGoods:        'Disabled by',
+  disablesInstitutions: 'Closed by',
+  disablesGoods:        'Stopped by',
 };
-const CUSTOM_INK = swatch['#7C3AED'];
-const CUSTOM_BG = swatch['#7C3AED12'];
-const CUSTOM_BORDER = swatch['#7C3AED40'];
+
+/** One line of links: what the link is, then the names, in plain words. */
+function LinkLine({ label, names }) {
+  const mobile = useIsMobile();
+  return (
+    <div style={{ marginTop:3, fontSize:chromeFontSize(FS.xs, mobile), color:BODY, lineHeight:1.45 }}>
+      <span style={{ fontWeight:700, marginRight:6 }}>{label}</span>
+      <span>{names.join(', ')}</span>
+    </div>
+  );
+}
 
 /**
  * DependencySummary — read-only inline display of dependency refs on a saved
@@ -67,7 +77,7 @@ export function DependencySummary({ deps, item }) {
         }
       }
     }
-    return [...groups.entries()].map(([verb, names]) => ({ verb, names: [...names] }));
+    return orderByName([...groups.entries()], ([verb]) => verb).map(([verb, names]) => ({ verb, names: orderByName([...names], n => n) }));
   }, [item, customContent]);
 
   if (!item || !Array.isArray(deps)) return null;
@@ -84,9 +94,8 @@ export function DependencySummary({ deps, item }) {
       const e = registry.resolve(r);
       return {
         refId: r,
-        name: e?.name || missingReferenceLabel(r),
+        name: entryNamePrinted(e) || missingReferenceLabel(r),
         missing: !e,
-        source: e?.source,
       };
     });
     return { dep, entries };
@@ -99,65 +108,19 @@ export function DependencySummary({ deps, item }) {
   );
 
   return (
-    <div style={{ marginTop:6, paddingTop:5, borderTop:`1px dashed ${BOR}` }}>
+    <div style={{ marginTop:6 }}>
       {fields.map(({ dep, entries }) => (
-        <div key={dep.key} style={{ display:'flex', gap:6, alignItems:'flex-start', marginTop:3 }}>
-          <span style={{
-            fontSize:chromeFontSize(FS.micro, mobile), fontWeight:700, color:MUT, minWidth:84, flexShrink:0,
-            textTransform:'uppercase', letterSpacing:'0.04em', paddingTop:2,
-          }}>{dep.label.replace(/\s*\(.*\)$/, '')}</span>
-          <div style={{ display:'flex', flexWrap:'wrap', gap:3, flex:1 }}>
-            {entries.map((e, i) => (
-              <span
-                key={`${e.refId}-${i}`}
-                title={e.missing ? 'This linked item no longer exists.' : ''}
-                style={{
-                  fontSize:chromeFontSize(FS.micro, mobile), fontWeight:700,
-                  color: e.missing ? '#8b1a1a' : (e.source==='custom' ? '#7c3aed' : SEC),
-                  background: e.missing ? '#fdebec' : (e.source==='custom' ? '#7c3aed14' : '#0001'),
-                  border:`1px solid ${e.missing ? '#f0c8cc' : (e.source==='custom' ? '#7c3aed44' : BOR)}`,
-                  padding:'1px 5px',
-                }}
-              >
-                {e.name}
-              </span>
-            ))}
-          </div>
-        </div>
+        <LinkLine key={dep.key} label={dep.label.replace(/\s*\(.*\)$/, '')} names={orderByName(entries, e => e.name).map(e => e.name)} />
       ))}
       {totalMissing > 0 && (
-        <div style={{
-          marginTop:4, fontSize:chromeFontSize(FS.xxs, mobile), color:swatch.danger,
-          fontStyle:'italic',
-        }}>
-          {totalMissing} linked item{totalMissing===1?' could':'s could'} not be found. Edit this item to repair the link{totalMissing===1?'':'s'}.
+        <div style={{ marginTop:4, fontSize:chromeFontSize(FS.xs, mobile), color:swatch.danger }}>
+          Some linked items are archived or missing. Edit this item to remove or replace them.
         </div>
       )}
       {reverseLinks.length > 0 && (
-        <div style={{ marginTop:5, paddingTop:4, borderTop:`1px dotted ${BOR}` }}>
-          <div style={{
-            fontSize:chromeFontSize(FS.nano, mobile), fontWeight:700, color:MUT, marginBottom:2,
-            textTransform:'uppercase', letterSpacing:'0.05em',
-          }}>
-            Auto-linked from your other custom content
-          </div>
-          {reverseLinks.map(({ verb, names }) => (
-            <div key={verb} style={{ display:'flex', gap:6, alignItems:'flex-start', marginTop:3 }}>
-              <span style={{
-                fontSize:chromeFontSize(FS.micro, mobile), fontWeight:700, color:CUSTOM_INK, minWidth:84, flexShrink:0,
-                textTransform:'uppercase', letterSpacing:'0.04em', paddingTop:2,
-              }}>{verb}</span>
-              <div style={{ display:'flex', flexWrap:'wrap', gap:3, flex:1 }}>
-                {names.map((n, i) => (
-                  <span key={`${verb}-${i}`} style={{
-                    fontSize:chromeFontSize(FS.micro, mobile), fontWeight:700, color:CUSTOM_INK,
-                    background:CUSTOM_BG, border:`1px solid ${CUSTOM_BORDER}`,
-                    padding:'1px 5px',
-                  }}>{n}</span>
-                ))}
-              </div>
-            </div>
-          ))}
+        <div style={{ marginTop:5 }}>
+          <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:MUT }}>Links from your other items</div>
+          {reverseLinks.map(({ verb, names }) => <LinkLine key={verb} label={verb} names={names} />)}
         </div>
       )}
     </div>
@@ -165,7 +128,7 @@ export function DependencySummary({ deps, item }) {
 }
 
 // Human labels for registry category keys, used to build friendly picker
-// placeholders ("Search goods / services…" rather than "Add tradeGoods…").
+// placeholders ("Search goods and services" rather than "Add tradeGoods").
 // ONE EXAMPLE, in lower case as a common noun reads, that a picker's own (case-blind) filter finds, by the registry bucket its field searches (the first bucket when it searches several);
 // a bucket whose catalogue holds nothing of its own (factions) has none, and says only what it searches (FIXES 8).
 export const PICKER_EXAMPLE_BY_BUCKET = {
@@ -173,7 +136,7 @@ export const PICKER_EXAMPLE_BY_BUCKET = {
 };
 const CAT_LABEL = {
   tradeGoods: 'goods', services: 'services', resources: 'resources',
-  institutions: 'institutions', factions: 'factions', stressors: 'stressors',
+  institutions: 'institutions', factions: 'powers', stressors: 'stressors',
   resourceChains: 'chains',
 };
 
@@ -187,36 +150,15 @@ export function DependenciesSection({ deps, draft, setDraft }) {
   // Always-visible (not collapsible): dependencies are what wire custom content
   // into generation + supply-chain discovery, so they shouldn't be hidden.
   const mobile = useIsMobile();
-  const total = deps.reduce((sum, d) => {
-    const v = draft[d.key];
-    if (d.single) return sum + (v ? 1 : 0);
-    return sum + (Array.isArray(v) ? v.length : 0);
-  }, 0);
   return (
-    <div style={{ marginTop:10, borderTop:`1px dashed ${BOR}`, paddingTop:8 }}>
-      <div style={{ display:'flex', alignItems:'center', gap:6, padding:'2px 0', marginBottom:4 }}>
-        <span style={{
-          fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:swatch.magic,
-          textTransform:'uppercase', letterSpacing:'0.05em',
-        }}>
-          Dependencies {total > 0 && (
-            <span style={{
-              marginLeft:6, background:'rgba(124,58,237,0.15)', color:swatch.magic,
-              padding:'1px 6px', fontSize:chromeFontSize(FS.micro, mobile), fontWeight:800,
-            }}>{total}</span>
-          )}
-        </span>
-        <span style={{ marginLeft:'auto', fontSize:chromeFontSize(FS.micro, mobile), color:MUT, fontStyle:'italic' }}>
-          wire this into generation &amp; supply chains
-        </span>
-      </div>
+    <div style={{ ...PART, marginTop:10, marginBottom:0 }}>
+      <div style={SMALL_HEAD}>Links to other items</div>
       <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
         {deps.map(dep => (
           <div key={dep.key}>
             {/* eslint-disable-next-line jsx-a11y/label-has-for -- deprecated rule; label nests the EntityPicker control + has htmlFor, but the static nesting check can't see through the component. label-has-associated-control passes. */}
             <label htmlFor={`ccm-dep-${dep.key}`} style={{
-              fontSize:chromeFontSize(FS.xxs, mobile), fontWeight:700, color:MUT,
-              textTransform:'uppercase', letterSpacing:'0.04em',
+              fontSize:chromeFontSize(FS.xxs, mobile), fontWeight:700, color:BODY,
               display:'block', marginBottom:3,
             }}>
               {dep.label}
@@ -226,7 +168,7 @@ export function DependenciesSection({ deps, draft, setDraft }) {
                 single={!!dep.single}
                 value={draft[dep.key] ?? (dep.single ? '' : [])}
                 onChange={(next) => setDraft(d => ({ ...d, [dep.key]: next }))}
-                placeholder={`Search ${(dep.categories || [dep.category]).filter(Boolean).map(c => CAT_LABEL[c] || c).join(' / ') || 'catalog'}…`}
+                placeholder={`Search ${(dep.categories || [dep.category]).filter(Boolean).map(c => CAT_LABEL[c] || c).join(', ').replace(/, ([^,]*)$/, ' and $1') || 'catalog'}`}
                 example={PICKER_EXAMPLE_BY_BUCKET[(dep.categories || [dep.category]).filter(Boolean)[0]] || ''}
               />
             </label>
@@ -241,3 +183,4 @@ export function DependenciesSection({ deps, draft, setDraft }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 207; at the end of the file, so no cited line moves

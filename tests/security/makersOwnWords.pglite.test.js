@@ -141,8 +141,9 @@ describe("row 1223: readers are given the maker's words in place of the forged w
     for (const at of [(r) => r.history.founding, (r) => r.history.currentTensions, (r) => r.history.historicalEvents[0], (r) => r.arrivalScene, (r) => r.settlementReason, (r) => r.relationships[0].description]) expect(at(mine)).toEqual(at(page));
     expect(withOwnWords(town, [])).toBe(town);
     // a rewritten tie lends its forged line to no banner
-    const banner = { npc1: 'Ana', npc2: 'Bo', phrasing: 'FORGED TIE', full: 'MORE OF IT' };
-    expect(withOwnWords({ ...town, prominentRelationship: banner }, [own('tie', 'X')]).prominentRelationship).toEqual({ npc1: 'Ana', npc2: 'Bo' });
-    expect(withOwnWords({ ...town, prominentRelationship: banner }, [own('fair', 'X')]).prominentRelationship).toEqual(banner);
+    const tied = { ...town, relationships: town.relationships.map((tie) => ({ ...tie, description: 'FORGED TIE OF OLD FRIENDS' })) };
+    const banner = { npc1: 'Ana', npc2: 'Bo', phrasing: 'FORGED TIE OF OLD FRIENDS', full: 'MORE OF IT' };
+    expect(withOwnWords({ ...tied, prominentRelationship: banner }, [own('tie', 'X')]).prominentRelationship).toEqual({ npc1: 'Ana', npc2: 'Bo' });
+    expect(withOwnWords({ ...tied, prominentRelationship: banner }, [own('fair', 'X')]).prominentRelationship).toEqual(banner);
   });
 });

@@ -11,6 +11,7 @@
  *      stressTextOf, warningOf.
  * The hooks (the store's elevated read, the memoised general desk) stay in the tab, above its early return.
  */
+import { orderByName } from '../../../design/organic/lookOrder.js';
 import { viabilityVerdict } from '../../../domain/display/viabilityVerdict.js';
 import { flag } from '../../../lib/flags.js';
 import { isViabilityItem, trimViabilitySummary } from '../../../domain/display/viabilityFilter.js';
@@ -39,22 +40,22 @@ export function summaryOf(s, v, publicDossier) {
  */
 export function outlookOf(s, v, showStaffChecks) {
   // A CRITICAL stress consequence is in the Critical Issues list; only the non-critical ones are listed apart.
-  const stressConsequences = stressEffectsShown(stressEffectsOf(v), s);
+  const stressConsequences = orderByName(stressEffectsShown(stressEffectsOf(v), s), (e) => e.title);
   // The generator's checks print only on the staff panel (READER-R1 ruling 1).
   const staffRows = showStaffChecks ? staffValidationRows(s) : [];
-  const byDesignIssues = byDesignItemsOf(v, s);
+  const byDesignIssues = orderByName(byDesignItemsOf(v, s), (e) => e.institution);
   // ONE COUNT, ONE HOME: the record's critical issues.
-  const criticalIssues = [...criticalIssuesOf(v)].sort((a,b)=>(a.title||'').localeCompare(b.title||''));
+  const criticalIssues = orderByName(criticalIssuesOf(v), (e) => e.title);
   // Two critical stress rows can share one priority note; the note prints once, under the first (X-50).
   const firstNoteAt = new Map();
   criticalIssues.forEach((issue, i) => { if (issue.priorityNote && !firstNoteAt.has(issue.priorityNote)) firstNoteAt.set(issue.priorityNote, i); });
   // The ONE shared adjudicator (isViabilityItem), so the tab and the PDF's viabilitySlice cannot drift (pdf-6).
-  const filteredWarnings = (v.warnings||[]).filter(isViabilityItem);
-  const otherIssues    = [...(v.issues||[]).filter(i =>
+  const filteredWarnings = orderByName((v.warnings||[]).filter(isViabilityItem), (w) => warningOf(w).title);
+  const otherIssues    = orderByName((v.issues||[]).filter(i =>
     i.severity!=='critical' && i.severity!=='by_design' &&
     i.type !== 'stress_consequence' &&
     isViabilityItem(i)
-  )].sort((a,b)=>(a.title||'').localeCompare(b.title||''));
+  ), (e) => e.title);
   // ONE VERDICT, BOTH SURFACES: the shared leaf owns the word, the tone and the glyph.
   const verdict = viabilityVerdict(v);
   return { stressConsequences, staffRows, byDesignIssues, criticalIssues, firstNoteAt, filteredWarnings, otherIssues, verdict };

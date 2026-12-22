@@ -29,7 +29,7 @@ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import * as H from '../../src/pdf/lib/headlines.js';
 import { tradeListsAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
 import { foodBlockShown } from '../../src/domain/display/foodCarrier.js';
-import { institutionDisplayName } from '../../src/domain/display/institutionDisplayName.js';
+import { institutionDisplayName, nameMarkPrinted } from '../../src/domain/display/institutionDisplayName.js';
 import { plotHookPrintGroups } from '../../src/pdf/lib/plotHookIndex.js';
 import { plotHookSourcePage } from '../../src/domain/dossier/plotHooks.js';
 import { powerNameInSentence } from '../../src/domain/display/powerSentenceName.js'; // RE-AIMED 2026-12-21: the headline's own door (a simpler base name in its sentence form, "the Military"; every other name its prose form as before)
@@ -140,7 +140,7 @@ const ARMS = [
   // ── 10 Defense ────────────────────────────────────────────────────────────────────────────────────────────────────
   ['defense', 'the enclosure named is among FORTIFICATIONS; "no walls" has none', 'DefenseSecurity.jsx ARMED FORCES & FORTIFICATIONS (deriveArmedForces)', (t) => {
     const h = t.heads.defense || '';
-    const forts = (t.vm.defense.armedForces?.fortifications || []).map((/** @type {any} */ f) => bare(institutionDisplayName(f.name) || f.name));
+    const forts = (t.vm.defense.armedForces?.fortifications || []).map((/** @type {any} */ f) => bare(nameMarkPrinted(institutionDisplayName(f.name)) || f.name));
     if (/: no walls/.test(h)) return forts.length ? `"no walls" beside ${forts.join(', ')}` : null;
     const m = /^[^:]+: (?:an? )?([^,]+),/.exec(h);
     if (!m) return null;
@@ -149,7 +149,7 @@ const ARMS = [
   ['defense', 'the force named is among the forces printed; "all that stands guard" is the only one; "no one trained" / "no organized force" has none', 'DefenseSecurity.jsx standing / contracted / charter / arcane groups', (t) => {
     const h = t.heads.defense || '';
     const af = t.vm.defense.armedForces || {};
-    const forces = [...new Set([...(af.standing || []), ...(af.contracted || []), ...(af.charter || []), ...(af.arcane || [])].map((/** @type {any} */ f) => bare(institutionDisplayName(f.name) || f.name)))];
+    const forces = [...new Set([...(af.standing || []), ...(af.contracted || []), ...(af.charter || []), ...(af.arcane || [])].map((/** @type {any} */ f) => bare(nameMarkPrinted(institutionDisplayName(f.name)) || f.name)))];
     if (/no one trained to hold it|no organized force/.test(h)) return forces.length ? `none claimed beside ${forces.join(', ')}` : null;
     const m = /(?:held by|; ) ?the ([^.]+?)(?: is all that stands guard)?\./.exec(h);
     if (!m) return null;

@@ -1,7 +1,7 @@
 /**
  * tests/domain/display/basePowerHouseLink.test.js: A BASE POWER'S NEW NAME FINDS ITS HOUSE (POWER LAW 5).
  *
- * `resolveInstitutionByName` (domain/display/institutionProfile.js) matched a power's name word for word to a house, so
+ * `resolveInstitutionByName` (domain/display/houseByName.js) matched a power's name word for word to a house, so
  * on a town born now the power 'Merchants' no longer found "Merchant guilds (3-8)" and 'Artisans' no longer found
  * "Craft guilds (5-15)", and the Power tab printed the name with no link. A new name that finds nothing is read as the
  * old name it stands for (`bornNameOf`). A town stored before keeps its old names and resolves exactly as before: the
@@ -10,7 +10,7 @@
 import { describe, expect, test } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
-import { resolveInstitutionByName } from '../../../src/domain/display/institutionProfile.js';
+import { resolveInstitutionByName } from '../../../src/domain/display/houseByName.js';
 
 const towns = JSON.parse(readFileSync(new URL('../../fixtures/base-power-names/towns-born-before.json', import.meta.url), 'utf8'));
 

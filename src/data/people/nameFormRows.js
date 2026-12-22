@@ -20,7 +20,7 @@
 import { GERMANIC_POOLS } from './nameFormPoolsGermanic.js';
 import { NORSE_POOLS } from './nameFormPoolsNorse.js';
 import { LATIN_POOLS } from './nameFormPoolsLatin.js';
-import { CELTIC_POOLS } from './nameFormPoolsCeltic.js';
+import { BRITTONIC_BLOCK_POOLS, CELTIC_POOLS, GAELIC_BLOCK_POOLS, WELSH_TOWN_FIRSTS, WELSH_TOWN_SECONDS } from './nameFormPoolsCeltic.js';
 import { SLAVIC_ENDINGS, SLAVIC_POOLS } from './nameFormPoolsSlavic.js';
 import { GREEK_KINDREDS, GREEK_NEVER_ALONE, GREEK_POOLS, GREEK_WEIGHTS } from './nameFormPoolsGreek.js';
 import { NAMING_DATA } from '../namingData.js';
@@ -28,6 +28,8 @@ import { SOUTH_ASIAN_POOLS } from './nameFormPoolsSouthAsian.js';
 import { MESOAMERICAN_POOLS } from './nameFormPoolsMesoamerican.js';
 import { ARABIC_POOLS } from './nameFormPoolsArabic.js';
 import { STEPPE_POOLS } from './nameFormPoolsSteppe.js';
+import { TURKIC_PEOPLE } from './nameFormPoolsTurkic.js';
+import { EAST_ASIAN_PEOPLES } from './nameFormPoolsEastAsian.js';
 import { EAST_AFRICAN_PEOPLES, WEST_AFRICAN_PEOPLES, peopleGivens } from './nameFormPoolsAfrican.js';
 
 /** The houses whose face is a SOVEREIGN (NAME FORMS MEASURE 1's standings: the ruler of a Royal seat or a Palace). */
@@ -63,16 +65,17 @@ export const VILLAGE_LAND = Object.freeze([...LAND_AND_LOW_CRAFTS, 'the head she
  * Slavic-inspired woman's form, by the endings' table where it holds the word, else by rule (NAME FORMS B 2, N-28 point 3 (d)).
  * A row with `blocks` names its people by one block a town, keyed by the birth: each block's columns stand in the row's place.
  * `blockLabel`: the keyed hash's own label (default 'block'); `strictHalves`: the town's name never joins two blocks' halves
- * (CULTURES WIRE 1: one people a town).
+ * (CULTURES WIRE 1: one people a town). A block's `pools.ownHalves`: the halves of its towns' names, where they stand apart from the
+ * culture's list (NAMES WIRE 4).
  * @typedef {{ kind: FormKind, kin: 'second' | 'stem' | 'house' | 'none', later: 'second' | 'house' | 'given' | 'whole', before: boolean, woman?: 'in' | 'daughter' | 'table', particle?: string, womanParticle?: string }} FormColumns
  */
 /** @typedef {Record<string, number> & { mix?: string, house?: number, houseTiers?: string[] }} StandingWeights */
 /**
  * `aloneElse`: the share of the one name alone at every standing but the countryfolk's and the sovereign's (the Norse-inspired,
- * N-25 point 4 (a)). A mark's `sameFather`: borne only where the father's name the form draws is the bearer's own.
+ * N-25 point 4 (a)).
  * @typedef {{ forms: Record<string, FormColumns>, standings: Record<string, StandingWeights>, alone: Record<string, number>,
  *   aloneElse?: number,
- *   womanEnding: number, marks: Array<{ mark: string, share: number, standings: string[], sex: 'male' | 'female' | 'any', old?: boolean, sameFather?: boolean, people?: 'gaelic' | 'brittonic' }>,
+ *   womanEnding: number, marks: Array<{ mark: string, share: number, standings: string[], sex: 'male' | 'female' | 'any', old?: boolean, people?: 'gaelic' | 'brittonic' }>,
  *   numbers: { words: string[], share: number }, pools: Record<string, any>, guard: { shorterThan: number, words: string[] },
  *   blocks?: Readonly<Record<string, { share: number, forms: Record<string, FormColumns>, standings: Record<string, StandingWeights>,
  *   alone: Record<string, number>, pools: Record<string, any>, marks?: NameFormRow['marks'] }>>, houseAlone?: boolean,
@@ -152,10 +155,10 @@ const NORSE = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ (
   alone: { thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 3, town: 1 / 5, city: 1 / 10, metropolis: 1 / 10 },
   aloneElse: 1 / 5,
   womanEnding: 0,
-  marks: [{ mark: 'inn ungi', share: 1, standings: ['middling', 'noble'], sex: 'male', sameFather: true }], // NAMES 4: "the Young" in Old Norse, English letters (ROWS-1 (iii))
+  marks: [], // NAMES WIRE 4: no father's name is the bearer's own, so "inn ungi", borne by such a man alone, is drawn no more; it stays read for a stored name
   numbers: { words: [], share: 0 },
   pools: NORSE_POOLS,
-  guard: { shorterThan: 4, words: ['Bard', 'Finn', 'Pall', 'Aslaug'] },
+  guard: { shorterThan: 4, words: ['Bárd', 'Finn', 'Páll', 'Áslaug'] },
 })));
 
 /**
@@ -207,7 +210,7 @@ const LATIN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ (
  * of the high (N-21 point 3 (b) amends the Germanic-inspired alone). The lord's servant is not of his blood: the middling row
  * without the lord's kindred. "The Younger" on about one man in twenty-five (N-18 point 5 (e)).
  */
-const CELTIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+const CELTIC_ROW = Object.freeze({
   forms: {
     alone: { kind: 'alone', kin: 'none', later: 'whole', before: false },
     father: { kind: 'father', kin: 'none', later: 'given', before: false, particle: 'mac', womanParticle: 'ingen' },
@@ -229,18 +232,46 @@ const CELTIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ 
   },
   alone: { thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 3, town: 1 / 5, city: 1 / 10, metropolis: 1 / 10 },
   womanEnding: 1,
-  // NAMES 4: "the Younger" in the bearer's own language (ROWS-1 (iii)): a Gael's "Og", a Welsh-named man's "Fychan"
-  marks: [{ mark: 'Og', share: 1 / 25, standings: ['noble', 'servant', 'high', 'bishop', 'middling', 'country'], sex: 'male', people: 'gaelic' },
+  // NAMES 4: "the Younger" in the bearer's own language (ROWS-1 (iii)): a Gael's "Óg", a Welsh-named man's "Fychan"
+  marks: [{ mark: 'Óg', share: 1 / 25, standings: ['noble', 'servant', 'high', 'bishop', 'middling', 'country'], sex: 'male', people: 'gaelic' },
     { mark: 'Fychan', share: 1 / 25, standings: ['noble', 'servant', 'high', 'bishop', 'middling', 'country'], sex: 'male', people: 'brittonic' }],
   numbers: { words: [], share: 0 },
   pools: CELTIC_POOLS,
-  guard: { shorterThan: 4, words: ['Finn', 'Ness', 'Flann', 'Lann', 'Uasal', 'Mor'] },
+  guard: { shorterThan: 4, words: ['Finn', 'Ness', 'Flann', 'Lann', 'Uasal', 'Mór'] },
+});
+/** The culture's halves but those tagged Welsh: a Gaelic town's own (NAMES WIRE 4). */
+const GAELIC_HALVES = Object.freeze({
+  prefixes: Object.freeze(NAMING_DATA.celtic.settlementPrefixes.filter((h) => !WELSH_TOWN_FIRSTS.slice(0, 9).includes(h))),
+  suffixes: Object.freeze(NAMING_DATA.celtic.settlementSuffixes.filter((h) => !WELSH_TOWN_SECONDS.includes(h))),
+});
+/** The Welsh block's forms and weights: the row's, a kindred's and a house's weight the father's (NAMES WIRE 4). */
+const BRITTONIC_MIDDLING = Object.freeze({ father: 78, tradeOwn: 10, nickname: 12 });
+const BRITTONIC_BLOCK = Object.freeze({
+  forms: Object.freeze({ alone: CELTIC_ROW.forms.alone, father: CELTIC_ROW.forms.father, tradeOwn: CELTIC_ROW.forms.tradeOwn, nickname: CELTIC_ROW.forms.nickname }),
+  standings: Object.freeze({ sovereign: Object.freeze({ father: 1 }), noble: Object.freeze({ father: 1 }), servant: BRITTONIC_MIDDLING, high: BRITTONIC_MIDDLING,
+    bishop: BRITTONIC_MIDDLING, middling: BRITTONIC_MIDDLING, country: Object.freeze({ father: 75, tradeOwn: 10, nickname: 15 }) }),
+  alone: CELTIC_ROW.alone,
+  marks: Object.freeze(CELTIC_ROW.marks.filter((m) => m.people === 'brittonic')),
+  pools: BRITTONIC_BLOCK_POOLS,
+});
+/**
+ * ONE PEOPLE A TOWN (NAMES WIRE 4; the chair's word of 06:21 UTC on 2026-12-22): the Gaels in four towns of five, the Welsh, the
+ * Britons' people of the row, in one of five, which was their share of the people of every town before.
+ */
+const CELTIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+  ...CELTIC_ROW,
+  blocks: Object.freeze({
+    gaelic: Object.freeze({ share: 0.8, forms: CELTIC_ROW.forms, standings: CELTIC_ROW.standings, alone: CELTIC_ROW.alone,
+      marks: Object.freeze(CELTIC_ROW.marks.filter((m) => m.people === 'gaelic')), pools: Object.freeze({ ...GAELIC_BLOCK_POOLS, ownHalves: GAELIC_HALVES }) }),
+    brittonic: Object.freeze({ share: 0.2, ...BRITTONIC_BLOCK }),
+  }),
+  blockLabel: 'people',
 })));
 
 /** THE EAST BLOCK'S FATHERS' NAMES BY THE TABLE (N-28 point 3 (f)): the short forms, the full forms, and the woman's of each. */
 const SLAVIC_WOMAN_OF = Object.freeze(Object.fromEntries(SLAVIC_ENDINGS.flatMap(([, short, full, woman, womanFull]) => [[short, woman], [full, womanFull]])));
 const SLAVIC_EAST_POOLS = Object.freeze({ ...SLAVIC_POOLS, givens: SLAVIC_POOLS.blocks.east.givens, womanOf: SLAVIC_WOMAN_OF,
-  fathers: Object.freeze(SLAVIC_ENDINGS.map(([, short]) => short)), fullFathers: Object.freeze(SLAVIC_ENDINGS.map(([, , full]) => full)), fatherGenitive: 0 });
+  fatherOf: Object.freeze(Object.fromEntries(SLAVIC_ENDINGS.flatMap(([given, short, full]) => [[short, given], [full, given]]))), fathers: Object.freeze(SLAVIC_ENDINGS.map(([, short]) => short)), fullFathers: Object.freeze(SLAVIC_ENDINGS.map(([, , full]) => full)), fatherGenitive: 0 });
 const SLAVIC_SOUTH_POOLS = Object.freeze({ ...SLAVIC_POOLS, givens: SLAVIC_POOLS.blocks.south.givens, fathers: SLAVIC_POOLS.southFathers,
   womanFathers: SLAVIC_POOLS.blocks.south.givens.male, fatherGenitive: 0, trades: Object.freeze([]), nicknames: Object.freeze([]),
   founderHouses: null, seatPrefixes: SLAVIC_POOLS.southFathers, seatEndings: Object.freeze(['']) });
@@ -476,7 +507,7 @@ const ARABIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ 
 const STEPPE_MIDDLING = Object.freeze({ clan: 30, lordClan: 8, father: 30, trait: 20, town: 20 });
 const STEPPE_COUNTRY = Object.freeze({ clan: 35, lordClan: 10, father: 20, trait: 15 });
 const STEPPE_HIGH = Object.freeze({ house: 25, ...Object.fromEntries(Object.entries(STEPPE_MIDDLING).map(([k, v]) => [k, v * 0.75])) });
-const STEPPE = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+const STEPPE_MONGOL = Object.freeze({
   forms: {
     alone: { kind: 'alone', kin: 'none', later: 'whole', before: false },
     clan: { kind: 'clan', kin: 'second', later: 'given', before: false },
@@ -497,11 +528,34 @@ const STEPPE = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ 
     country: STEPPE_COUNTRY,
   },
   alone: { thorp: 0.3, hamlet: 0.3, village: 0.3, town: 0.3, city: 0.3, metropolis: 0.3 },
+  pools: STEPPE_POOLS,
+});
+/**
+ * THE TURKIC BLOCK (NAMES WIRE 4): one given name alone, or with "of the" and a tribe, in the Mongol block's own form (`clan`): three
+ * in ten the one name alone at the townsfolk's and the countryfolk's standings, else a tribe, the lord's poorer kin his; the noble
+ * and the ruler their house's tribe. No father's form, no trait, no home elsewhere, no Golden Kin: the lists hold none for this people.
+ */
+const TURKIC_MIDDLING = Object.freeze({ alone: 30, clan: 60, lordClan: 10 });
+const TURKIC_HIGH = Object.freeze({ house: 25, alone: 22.5, clan: 45, lordClan: 7.5 });
+const STEPPE_TURKIC = Object.freeze({
+  forms: Object.freeze({ alone: STEPPE_MONGOL.forms.alone, clan: STEPPE_MONGOL.forms.clan, lordClan: STEPPE_MONGOL.forms.lordClan, house: STEPPE_MONGOL.forms.house }),
+  standings: Object.freeze({ sovereign: Object.freeze({ house: 1 }), noble: Object.freeze({ house: 1 }), servant: TURKIC_MIDDLING, high: TURKIC_HIGH, bishop: TURKIC_HIGH,
+    middling: TURKIC_MIDDLING, country: Object.freeze({ clan: 60, lordClan: 10 }) }),
+  alone: STEPPE_MONGOL.alone,
+  pools: Object.freeze({ steppe: true, givens: Object.freeze({ male: TURKIC_PEOPLE.male, female: TURKIC_PEOPLE.female }), fathers: Object.freeze([]), clans: TURKIC_PEOPLE.tribes,
+    consortClans: Object.freeze([]), traits: Object.freeze([]), goldenKin: '', refused: Object.freeze([]), seatPrefixes: TURKIC_PEOPLE.tribes, seatEndings: Object.freeze(['']),
+    originPrefixes: Object.freeze([]), originEndings: Object.freeze([]),
+    ownHalves: Object.freeze({ prefixes: TURKIC_PEOPLE.prefixes, suffixes: TURKIC_PEOPLE.suffixes }), refusedTowns: TURKIC_PEOPLE.refusedTowns }),
+});
+/** ONE PEOPLE A TOWN (NAMES WIRE 4): the Mongol block, the row as it stood, in seven towns of ten; the Turkic in three. */
+const STEPPE = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+  ...STEPPE_MONGOL,
   womanEnding: 0,
   marks: [],
   numbers: { words: [], share: 0 },
-  pools: STEPPE_POOLS,
   guard: { shorterThan: 0, words: [] },
+  blocks: Object.freeze({ mongol: Object.freeze({ share: 0.7, ...STEPPE_MONGOL }), turkic: Object.freeze({ share: 0.3, ...STEPPE_TURKIC }) }),
+  blockLabel: 'people',
 })));
 
 /** THE AFRICAN-INSPIRED ROWS' FORMS (CULTURES WIRE 1): the one name alone, the father's, the Yoruba praise name, a title before. */
@@ -562,10 +616,46 @@ const EAST_AFRICAN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknow
   guard: { shorterThan: 0, words: [] },
 })));
 
+/** THE EAST-ASIAN-INSPIRED FORM (NAMES WIRE 4): the family name before the given name, at every size and standing; read whole at a later mention. */
+const EAST_ASIAN_FORMS = Object.freeze({ family: Object.freeze({ kind: 'family', kin: 'second', later: 'whole', before: true }) });
+const EAST_ASIAN_STANDINGS = Object.freeze(Object.fromEntries(Object.keys(AFRICAN_STANDINGS).map((st) => [st, Object.freeze({ family: 1 })])));
+/** Each half of the culture's town names to its people, or to both peoples who write it ('ji', 'po'). */
+const EAST_ASIAN_TOWN_HALVES = Object.freeze(Object.entries(EAST_ASIAN_PEOPLES).reduce((/** @type {Record<string, string[]>} */ out, [key, p]) => {
+  for (const h of [...p.prefixes, ...p.suffixes]) out[h] = [...(out[h] || []), key];
+  return out;
+}, {}));
+const eastAsianBlock = (/** @type {'chinese' | 'japanese' | 'korean'} */ key, /** @type {number} */ share) => {
+  const { families, male, female, refusedTowns } = EAST_ASIAN_PEOPLES[key];
+  return Object.freeze({
+    share, forms: EAST_ASIAN_FORMS, standings: EAST_ASIAN_STANDINGS, alone: AFRICAN_NONE_ALONE, marks: Object.freeze([]),
+    pools: Object.freeze({ familyFirst: true, families, givens: Object.freeze({ male, female }), townHalves: EAST_ASIAN_TOWN_HALVES, refusedTowns,
+      seatPrefixes: Object.freeze([]), seatEndings: Object.freeze([]), originPrefixes: Object.freeze([]), originEndings: Object.freeze([]) }), // no seat, no origin byname
+  });
+};
+const EAST_ASIAN_BLOCKS = Object.freeze({ chinese: eastAsianBlock('chinese', 0.5), japanese: eastAsianBlock('japanese', 0.25), korean: eastAsianBlock('korean', 0.25) });
+
+/**
+ * THE EAST-ASIAN-INSPIRED ROW (NAMES WIRE 4; the owner's words of 2026-12-20, "subcultures kept together"): ONE PEOPLE A TOWN, the
+ * Chinese in half the towns, the Japanese in a quarter, the Korean in a quarter, read once a town by its birth.
+ */
+const EAST_ASIAN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+  forms: EAST_ASIAN_FORMS,
+  standings: EAST_ASIAN_STANDINGS,
+  alone: AFRICAN_NONE_ALONE,
+  womanEnding: 0,
+  marks: [],
+  numbers: { words: [], share: 0 },
+  pools: EAST_ASIAN_BLOCKS.chinese.pools,
+  guard: { shorterThan: 0, words: [] },
+  blocks: EAST_ASIAN_BLOCKS,
+  blockLabel: 'people',
+  strictHalves: true,
+})));
+
 /**
  * THE ROWS, BY CULTURE. A culture with no row here is named by today's rule (`npcGenerator.js :: pickFirst`).
  * @type {Readonly<Record<string, NameFormRow>>}
  */
 export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, norse: NORSE, latin: LATIN, celtic: CELTIC, slavic: SLAVIC, greek: GREEK,
   south_asian: SOUTH_ASIAN, mesoamerican: MESOAMERICAN, arabic: ARABIC, steppe: STEPPE, west_african: WEST_AFRICAN,
-  east_african: EAST_AFRICAN });
+  east_african: EAST_AFRICAN, east_asian: EAST_ASIAN });

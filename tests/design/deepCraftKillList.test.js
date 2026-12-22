@@ -320,7 +320,7 @@ const CEILINGS = Object.freeze({
   // rgba inks with them; boxShadow holds 49. Nothing lifted, rounded or tinted added.
   // LOWERED AGAIN BY CURES REDS 2 (the chair's ruling of 02:56 UTC on 2026-12-16, Home's collision): the landing closer's
   // marker left its shadow and its label its rounded corner; borderRadius 45->44, boxShadow 49->48. Nothing added.
-  borderRadius: 37,     // 44->37 by FIX 1: the eight unsets left the count and DieMark.jsx's was the one over (45 counted). The rounded-card tell — plates are rule-framed, not rounded
+  borderRadius: 36,     // 37->36 by NEW WORDS 2, row 10: the welcome-back card's box went (WelcomeBackCard.jsx). 44->37 by FIX 1: the eight unsets left the count and DieMark.jsx's was the one over (45 counted). The rounded-card tell — plates are rule-framed, not rounded
                         // (82->64, SITE-PAGE LANDING 3 step 3, 2026-12-08: the landing's
                         // journey cards, chips, pills, labels and tier strip squared; win locked)
                         // (75->58, LOOK SITE 1 unit 4, 2026-12-15: Home's demonstrations, seventeen corners struck in

@@ -63,7 +63,7 @@ describe('(2) the lever\'s want names a scarce thing the town has', () => {
   it('r2r-thorp-5 (no walls and no standing force): the stand-in wants shelter, never guards', () => {
     const t = composeTonightSheet(born('r2r-thorp-5'));
     expect(t.facts.find((f) => f.id === 'defence')?.text).toBe('No walls and no standing force.');
-    const p = t.people.find((x) => x.name === 'Deirdre Murphy');
+    const p = t.people.find((x) => x.name === 'Rút NicPherson'); // RE-AIMED 2026-12-22 by NAMES WIRE 4 (one people a town): the same card (npc_temp_warden), was Myfanwy; RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one stand-in (npc_temp_warden); was Deirdre Murphy
     expect(p?.line).toMatch(/\bshelter\b/);
     // anchored: the shelter match directly above shows the want's line prints
     expect(p?.line).not.toMatch(/guards/);
@@ -79,9 +79,9 @@ describe('(2) the lever\'s want names a scarce thing the town has', () => {
 describe('(3) the plague hook names a stand-in without calling them a healer', () => {
   const plagueHookOf = (s) => crisisHookFor(s, entriesOf(s).find((e) => e?.type === 'plague_onset'));
   it('r2s-plague_onset-thorp-0 (no healer is kept here): the stand-in is named, the word "healer" is not', () => {
-    expect(plagueHookOf(born('r2s-plague_onset-thorp-0'))).toMatch(/^Jiahao Wu, the first to name the outbreak, has gone quiet\./); // no healer stands: the twin, the stand-in named
+    expect(plagueHookOf(born('r2s-plague_onset-thorp-0'))).toMatch(/^Lang Bingwen, the first to name the outbreak, has gone quiet\./); // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same card (npc_temp_healer), was Zonghan Sato; RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card (npc_temp_healer); was Jiahao Wu. No healer stands: the twin, the stand-in named
   }, 60_000);
   it('keep-guard: r2r-city-19\'s apothecary, a healer, keeps the word', () => {
-    expect(plagueHookOf(born('r2r-city-19'))).toMatch(/^Una Murray, the healer who identified the outbreak first, has gone quiet\./);
+    expect(plagueHookOf(born('r2r-city-19'))).toMatch(/^Agata ingen Muiredach, the healer who first named the outbreak, has gone quiet\./); // RE-AIMED 2026-12-22 by NAMES WIRE 4 (one people a town): the same card (npc_apothecary_district), was Bluinse ingen Muiredach; RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same line; was Una Murray
   }, 60_000);
 });

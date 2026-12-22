@@ -36,21 +36,21 @@ export const GERMANIC_TRADES = Object.freeze(['Müller', 'Schmidt', 'Bauer', 'Wa
   'Richter', 'Koch', 'Becker', 'Schulz', 'Hoffmann', 'Schäfer', 'Schröder', 'Zimmermann', 'Krüger', 'Köhler', 'Maier', 'Huber',
   'Wirth', 'Keller', 'Brauer', 'Pfeiffer', 'Schenk', 'Forster', 'Gärtner', 'Jäger', 'Vogt', 'Zimmerer', 'Meister', 'Schmitt',
   'Mayer', 'Schubert', 'Lehmann', 'Stahl',
-  'Ackermann', 'Armbruster', 'Bader', 'Baumann', 'Becherer', 'Beutler', 'Binder', 'Bogner', 'Brenner', 'Buettner', 'Decker',
-  'Drechsler', 'Dreher', 'Drescher', 'Droste', 'Falkner', 'Fiedler', 'Fuhrmann', 'Faehrmann', 'Gerber', 'Glaser', 'Gloeckner',
-  'Grapengiesser', 'Guertler', 'Hafner', 'Hirte', 'Kannengiesser', 'Kastner', 'Kaufmann', 'Kellner', 'Kirchner', 'Knochenhauer',
-  'Kretschmer', 'Kraemer', 'Kaemmerer', 'Koerber', 'Kuefer', 'Kuerschner', 'Kuester', 'Lederer', 'Leitgeb', 'Laeufer', 'Maler',
-  'Marschall', 'Maurer', 'Metzger', 'Maelzer', 'Muenzer', 'Pauker', 'Pelzer', 'Pfister', 'Pflueger', 'Pfoertner', 'Rademacher',
+  'Ackermann', 'Armbruster', 'Bader', 'Baumann', 'Becherer', 'Beutler', 'Binder', 'Bogner', 'Brenner', 'Büttner', 'Decker',
+  'Drechsler', 'Dreher', 'Drescher', 'Droste', 'Falkner', 'Fiedler', 'Fuhrmann', 'Fährmann', 'Gerber', 'Glaser', 'Glöckner',
+  'Grapengießer', 'Gürtler', 'Hafner', 'Hirte', 'Kannengießer', 'Kastner', 'Kaufmann', 'Kellner', 'Kirchner', 'Knochenhauer',
+  'Kretschmer', 'Krämer', 'Kämmerer', 'Körber', 'Küfer', 'Kürschner', 'Küster', 'Lederer', 'Leitgeb', 'Läufer', 'Maler',
+  'Marschall', 'Maurer', 'Metzger', 'Mälzer', 'Münzer', 'Pauker', 'Pelzer', 'Pfister', 'Pflüger', 'Pförtner', 'Rademacher',
   'Riemer', 'Salzer', 'Sattler', 'Sauter', 'Scherer', 'Schiffer', 'Schlosser', 'Schnitter', 'Schreiber', 'Schumacher',
-  'Schuster', 'Schuetze', 'Seiler', 'Singer', 'Spengler', 'Sporer', 'Steinhauer', 'Steinmetz', 'Stellmacher', 'Taschner',
-  'Toepfer', 'Vogler', 'Walker', 'Weissgerber', 'Waechter', 'Zehender', 'Zeidler', 'Zoellner', 'Truchsess', 'Messner',
-  'Weinmann', 'Fleischmann', 'Wollenweber', 'Schwerdtfeger', 'Kleinschmidt', 'Messerer', 'Huter', 'Boettcher', 'Kuebler',
+  'Schuster', 'Schütze', 'Seiler', 'Singer', 'Spengler', 'Sporer', 'Steinhauer', 'Steinmetz', 'Stellmacher', 'Taschner',
+  'Töpfer', 'Vogler', 'Walker', 'Weißgerber', 'Wächter', 'Zehender', 'Zeidler', 'Zöllner', 'Truchsess', 'Messner',
+  'Weinmann', 'Fleischmann', 'Wollenweber', 'Schwerdtfeger', 'Kleinschmidt', 'Messerer', 'Huter', 'Böttcher', 'Kübler',
   'Holzschuher', 'Schindler', 'Plattner', 'Fleischer', 'Fleischhauer', 'Tischler', 'Goldschmidt', 'Messerschmidt', 'Hufschmidt',
-  'Kupferschmied', 'Schnitzer', 'Kessler', 'Weingaertner', 'Kalkbrenner', 'Wamser']);
+  'Kupferschmied', 'Schnitzer', 'Kessler', 'Weingärtner', 'Kalkbrenner', 'Wamser']);
 
 /** G4, WHERE THE HOUSE STANDS: the naming list's names of a place or a dwelling. */
 export const GERMANIC_DWELLINGS = Object.freeze(['Gruber', 'Berger', 'Steiner', 'Moser', 'Baum', 'Brandt', 'Fischbach', 'Waldmann',
-  'Hofer', 'Pichler', 'Busch', 'Dorn', 'Hagedorn', 'Backhaus', 'Bruehl', 'Brink', 'Horst', 'Kamp', 'Pohl', 'Teichmann',
+  'Hofer', 'Pichler', 'Busch', 'Dorn', 'Hagedorn', 'Backhaus', 'Brühl', 'Brink', 'Horst', 'Kamp', 'Pohl', 'Teichmann',
   'Bachmann', 'Brinkmann', 'Lindemann', 'Grundmann', 'Steinweg', 'Buschmann', 'Kirchhof', 'Baumgarten', 'Strauch', 'Angermann',
   'Thalmann', 'Eichler']);
 
@@ -62,11 +62,11 @@ export const GERMANIC_NICKNAMES = Object.freeze(['Klein', 'Wolf', 'Braun', 'Krau
   'Haas', 'Fink', 'Adler', 'Groß', 'Roth', 'Weis', 'Weise', 'Held', 'Reich', 'Sauer', 'Licht', 'Neumann', 'Naumann', 'Biber',
   'Kern', 'Engel', 'Friedmann',
   'Kraushaar', 'Haupt', 'Wrede', 'Herbst', 'Schilling', 'Vetter', 'Hahn', 'Hirsch', 'Holzapfel', 'Sonntag', 'Kranich', 'Specht',
-  'Storch', 'Geier', 'Sperling', 'Taube', 'Gans', 'Ochs', 'Bock', 'Kalb', 'Hecht', 'Froehlich', 'Freund', 'Gut', 'Kopf', 'Bart',
-  'Frosch', 'Schwan', 'Sommer', 'Winter', 'Schnee', 'Freitag', 'Apfel', 'Pfeffer', 'Stolz', 'Riese', 'Koenig', 'Vater', 'Oheim',
-  'Wurm', 'Sonne', 'Hering', 'Kahle', 'Loewe', 'Habenicht', 'Biedermann', 'Falke', 'Ostertag', 'Pfau', 'Senf', 'Brot', 'Bier',
-  'Schenkel', 'Wurst', 'Schaf', 'Duerr', 'Kurz', 'Glatz', 'Klug', 'Baer', 'Pilz', 'Wind', 'Nebel', 'Sturm', 'Hornung', 'Pfund',
-  'Ehrlich', 'Schaden', 'Spatz', 'Wunderlich', 'Fruehauf', 'Stiefel', 'Korb', 'Huebsch', 'Mock', 'Mueck', 'Bruder', 'Sohn']);
+  'Storch', 'Geier', 'Sperling', 'Taube', 'Gans', 'Ochs', 'Bock', 'Kalb', 'Hecht', 'Fröhlich', 'Freund', 'Gut', 'Kopf', 'Bart',
+  'Frosch', 'Schwan', 'Sommer', 'Winter', 'Schnee', 'Freitag', 'Apfel', 'Pfeffer', 'Stolz', 'Riese', 'König', 'Vater', 'Oheim',
+  'Wurm', 'Sonne', 'Hering', 'Kahle', 'Löwe', 'Habenicht', 'Biedermann', 'Falke', 'Ostertag', 'Pfau', 'Senf', 'Brot', 'Bier',
+  'Schenkel', 'Wurst', 'Schaf', 'Dürr', 'Kurz', 'Glatz', 'Klug', 'Bär', 'Pilz', 'Wind', 'Nebel', 'Sturm', 'Hornung', 'Pfund',
+  'Ehrlich', 'Schaden', 'Spatz', 'Wunderlich', 'Frühauf', 'Stiefel', 'Korb', 'Hübsch', 'Mock', 'Mück', 'Bruder', 'Sohn']);
 
 /**
  * THE ORNAMENTAL SHAPE OF A LATER AGE IS NOT FORMED (N-38 point 6 (f), reading N-21 point 3 (d) for the maker's own compounds): a

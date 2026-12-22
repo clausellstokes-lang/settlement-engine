@@ -18,14 +18,14 @@ const HAUSA_WOMEN_NOT_DATED = Object.freeze(['Lami', 'Balaraba', 'Hauwa', 'Halim
   'Maryamu', 'Altine', 'Ladi', 'Talatu', 'Jummai', 'Asabe', 'Binta']);
 
 /** THE YORUBA (ROWS west, YORUBA). Every name NOT DATED. The praise names (oriki) are the rows marked "an oriki, a man's/woman's". */
-const YORUBA_PRAISE_MEN = Object.freeze(['Akanni', 'Adigun', 'Ajadi', 'Ariyo', 'Ajani', 'Ajala', 'Adio']);
-const YORUBA_PRAISE_WOMEN = Object.freeze(['Ajoke', 'Adunni', 'Abebi', 'Abeke', 'Ajike', 'Asake', 'Abike', 'Arike', 'Akanke', 'Ayoka',
-  'Atunke', 'Alake', 'Apeke', 'Amoke', 'Agbeke', 'Anike']);
+const YORUBA_PRAISE_MEN = Object.freeze(['Akanni', 'Adigun', 'Ajadi', 'Ariyọ', 'Ajani', 'Ajala', 'Adio']);
+const YORUBA_PRAISE_WOMEN = Object.freeze(['Ajọkẹ', 'Adunni', 'Abẹbi', 'Abẹkẹ', 'Ajikẹ', 'Ashakẹ', 'Abikẹ', 'Arikẹ', 'Akankẹ', 'Ayọka',
+  'Atunkẹ', 'Alakẹ', 'Apekẹ', 'Amọkẹ', 'Agbekẹ', 'Anikẹ']);
 /** The given names: the rest of each sex's rows (men 23 in all, women 28 in all, with the praise names above). */
-const YORUBA_GIVEN_MEN = Object.freeze(['Ojo', 'Ajayi', 'Ige', 'Taiwo', 'Kehinde', 'Dada', 'Idowu', 'Alaba', 'Adisa', 'Kayode', 'Iyanda',
-  'Taye', 'Kolade', 'Isola', 'Akinleye', 'Ilori']);
-const YORUBA_GIVEN_WOMEN = Object.freeze(['Aina', 'Ige', 'Taiwo', 'Kehinde', 'Talabi', 'Atinuke', 'Abeni', 'Funke', 'Motunrayo', 'Taye',
-  'Wuraola', 'Abosede']);
+const YORUBA_GIVEN_MEN = Object.freeze(['Ojo', 'Ajayi', 'Ige', 'Taiwo', 'Kẹhinde', 'Dada', 'Idowu', 'Alaba', 'Adisa', 'Kayọde', 'Iyanda',
+  'Taye', 'Kọlade', 'Ishọla', 'Akinlẹyẹ', 'Ilọri']);
+const YORUBA_GIVEN_WOMEN = Object.freeze(['Aina', 'Ige', 'Taiwo', 'Kẹhinde', 'Talabi', 'Atinukẹ', 'Abẹni', 'Funkẹ', 'Motunrayọ', 'Taye',
+  'Wuraọla', 'Abọsẹde']);
 
 /**
  * THE WEST-AFRICAN-INSPIRED CULTURE'S PEOPLES (the chair's rulings 1 and 7: the Hausa and the Yoruba; the Mande not wired).
@@ -49,7 +49,7 @@ export const WEST_AFRICAN_PEOPLES = Object.freeze({
     given: Object.freeze({ male: YORUBA_GIVEN_MEN, female: YORUBA_GIVEN_WOMEN }),
     praise: Object.freeze({ male: YORUBA_PRAISE_MEN, female: YORUBA_PRAISE_WOMEN }),
     // "Oba Ajayi" (the ruler), "Baale Idowu Adigun" (the headman), "Bashorun Kolade" (of the council); Ajele the governor
-    titles: Object.freeze({ sovereign: 'Oba', headman: 'Baale', council: 'Bashorun', appointed: 'Ajele' }),
+    titles: Object.freeze({ sovereign: 'Ọba', headman: 'Baalẹ', council: 'Bashọrun', appointed: 'Ajẹlẹ' }),
     prefixes: Object.freeze(['Ile-', 'Oke-', 'Okiti-']),
     suffixes: Object.freeze(['pupa']),
     refusedTowns: Object.freeze(['Okiti-pupa']), // the real town Okitipupa (ROWS west, Yoruba place names)

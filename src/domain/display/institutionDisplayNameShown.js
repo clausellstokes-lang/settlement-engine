@@ -18,9 +18,9 @@
  * @enforced-by tests/domain/display/houseNameCallers.scan.test.js
  */
 import { houseNameShownIn } from './churchLinesElsewhere.js';
-import { institutionDisplayName, institutionHouseLabel, houseLabelsInText } from './institutionDisplayName.js';
+import { institutionDisplayName, institutionHouseLabel, houseLabelsInText, nameMarkPrinted } from './institutionDisplayName.js';
 
-export { institutionDisplayName, institutionHouseLabel, houseLabelsInText };
+export { institutionDisplayName, institutionHouseLabel, houseLabelsInText, nameMarkPrinted };
 
 /**
  * A house's label as this town prints it: the door (the culture's name where its table holds a cell, else the seam's label).
@@ -29,7 +29,7 @@ export { institutionDisplayName, institutionHouseLabel, houseLabelsInText };
  * @returns {string}
  */
 export function institutionHouseLabelShownIn(instOrName, record) {
-  return houseNameShownIn(instOrName, record);
+  return nameMarkPrinted(houseNameShownIn(instOrName, record));
 }
 
 /**
@@ -40,6 +40,14 @@ export function institutionHouseLabelShownIn(instOrName, record) {
  * @returns {string}
  */
 export function institutionDisplayNameShownIn(instOrName, record) {
+  return nameMarkPrinted(institutionDisplayNameStraightIn(instOrName, record));
+}
+
+/**
+ * The same name with the catalogue's straight mark: for a line that is stored or compared (row 336), never for a print.
+ * @param {unknown} instOrName @param {Parameters<typeof houseNameShownIn>[1]} record @returns {string}
+ */
+export function institutionDisplayNameStraightIn(instOrName, record) {
   const shown = houseNameShownIn(instOrName, record);
   return shown !== institutionHouseLabel(instOrName) ? shown : institutionDisplayName(instOrName);
 }
@@ -54,7 +62,7 @@ export function institutionDisplayNameShownIn(instOrName, record) {
  */
 export function institutionStoredNameShownIn(storedName, record) {
   const shown = houseNameShownIn(storedName, record);
-  return shown !== institutionHouseLabel(storedName) ? shown : storedName;
+  return nameMarkPrinted(shown !== institutionHouseLabel(storedName) ? shown : storedName);
 }
 
 /** @param {string} s @returns {string} the text, every RegExp metacharacter escaped */
@@ -81,7 +89,7 @@ export function houseLabelsInTextShownIn(text, houses, record) {
     const raw = typeof h === 'string' ? h : (h && typeof h === 'object' ? /** @type {{ name?: unknown }} */ (h).name : null);
     if (typeof raw !== 'string' || !raw) continue;
     const label = institutionHouseLabel(raw);
-    const shown = houseNameShownIn(raw, record);
+    const shown = nameMarkPrinted(houseNameShownIn(raw, record));
     if (label && shown && shown !== label && !swaps.has(label)) swaps.set(label, shown);
   }
   if (!swaps.size) return labelled;

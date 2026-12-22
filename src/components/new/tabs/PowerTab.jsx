@@ -30,10 +30,9 @@ import { powerDeskRead, powerDeskReadings, powerLadderRead, powerLadderRowsOf, g
 import { readerChipOf, rulerRiskOf, highQuarrelPairsOf } from './power/PowerStrata.jsx';
 import { NarrativeNote } from '../NarrativeNote';
 import InstitutionLink from '../../primitives/InstitutionLink.jsx';
-import InstitutionPageHost from '../../primitives/InstitutionPageHost.jsx';
 import EntityLink from '../../primitives/EntityLink.jsx';
 import CardVoice from '../../primitives/CardVoice.jsx';
-import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
+import { DossierSelf, useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
 import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import { stabilityPrinted } from '../../../domain/display/stabilityWords.js';
 import { tieLineShown } from '../../../domain/display/tieLineShown.js';
@@ -70,10 +69,10 @@ const BLOCS_MOUNT = 'power.blocs';
 const cardAnchorOf = (name) => `power-card-${factionIdFromName(name) || 'x'}`;
 
 /** ProseParagraph.jsx :: MentionText, mirrored with the look's link form (E-28 point 6), as the Services bill mirrors it. */
-function RegisterMentions({ text, selfId = null }) {
+function RegisterMentions({ text, selfId = null, structural = false }) {
   const { index, scope } = useDossierEntities();
   if (typeof text !== 'string' || !text) return text ?? null;
-  const segments = linkMentions(text, index, scope, { selfId, structural: false });
+  const segments = linkMentions(text, index, scope, { selfId, structural });
   if (segments.length === 1 && segments[0].type === 'text') return text;
   return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
 }
@@ -100,8 +99,8 @@ function headRowsOf(head, settlement, reader) {
     </> });
   }
   if (head.seat) rows.push({ label: 'The seat', value: <><strong data-testid="ruling-chain-seat">{doorTo(head.seat.name)}</strong><OwnName own={ownNameOf(settlement, head.seat.name, { reader })} />{head.seat.strength ? (ownNameOf(settlement, head.seat.name, { reader }) ? ` · ${head.seat.strength.toLowerCase()}` : ` (${head.seat.strength.toLowerCase()})`) : ''}</> });
-  if (head.ruler) rows.push({ label: 'Ruler', value: <><strong data-testid="ruling-chain-npc">{head.ruler.name}</strong>{head.ruler.title ? `, ${head.ruler.title}` : null}</> });
-  else if (head.absence) rows.push({ label: 'Ruler', value: <span className="lk-i" data-testid="ruling-chain-absence">{head.absence}</span> });
+  if (head.ruler) rows.push({ label: 'Ruler', value: <><strong data-testid="ruling-chain-npc"><RegisterMentions text={head.ruler.name} structural /></strong>{head.ruler.title ? `, ${head.ruler.title}` : null}</> });
+  else if (head.absence) rows.push({ label: 'Ruler', value: <span className="lk-i" data-testid="ruling-chain-absence"><RegisterMentions text={head.absence} /></span> });
   return rows;
 }
 
@@ -127,15 +126,15 @@ function TheAccount({ account, conflict }) {
   const stands = useFieldStands()(POWER_CONFLICT, ['recentConflict']);
   const marks = { address: POWER_CONFLICT, eyeAddress: 'block:power.conflict', label: 'the recent conflict', quill: true };
   return <>
-    <p className="lk-power-account" data-testid="power-governance-account">{account}</p>
+    <p className="lk-power-account" data-testid="power-governance-account"><RegisterMentions text={account} /></p>
     {conflict && (stands
-      ? <p className="lk-power-account ek-part" data-testid="power-recent-conflict"><FieldWords part={POWER_CONFLICT} field={['recentConflict']}>{conflict}</FieldWords><PartMarks {...marks} /></p>
+      ? <p className="lk-power-account ek-part" data-testid="power-recent-conflict"><FieldWords part={POWER_CONFLICT} field={['recentConflict']}><RegisterMentions text={conflict} /></FieldWords><PartMarks {...marks} /></p>
       : <TakenOut heading="Recent conflict" {...marks} />)}
   </>;
 }
 
 /** PowerStrata :: ThePowers, each power an entry; the houses behind it always beneath (NO FOLDS F10). */
-function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader, audience }) {
+function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader }) {
   if (!powers.length) return null;
   return (
     <div className="lk-power-seat">
@@ -164,7 +163,7 @@ function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader, a
                 {groups.map((g) => (
                   <div key={g.why} className="lk-power-basis">
                     {g.why && <p className="lk-power-why">{g.why}</p>}
-                    <Roll items={g.edges.map((edge) => ({ name: <InstitutionLink name={edge.name} settlement={settlement} audience={audience} style={LOOK_LINK_STYLE} /> }))} />
+                    <Roll items={g.edges.map((edge) => ({ name: <InstitutionLink name={edge.name} settlement={settlement} style={LOOK_LINK_STYLE} /> }))} />
                   </div>
                 ))}
               </Unfolded>
@@ -205,14 +204,14 @@ function groupSupportByBasis(support) {
 }
 
 /** PowerStrata :: TheFactions and FactionRow, each power an entry; its description and crisis note always beneath (NO FOLDS F10). */
-function TheFactions({ settlement, roster, reader, audience, rowRefs, noShare = false, seatHead }) {
+function TheFactions({ settlement, roster, reader, rowRefs, noShare = false, seatHead }) {
   const own = useOwnEdit();
   if (!roster.length) return null;
   return (
     <div className="lk-power-roster">
       <SectionFold head={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} id="power-roster">
         {rosterRowsOf(roster, settlement, (f) => !!own(cardPartAddress('faction', f), ['desc'])).map(({ row, at: i, shownAbove }) => (
-          <PowerRow key={i} settlement={settlement} row={row} i={i} shownAbove={shownAbove} reader={reader} audience={audience} rowRef={(el) => { rowRefs.current[i] = el; }} noShare={noShare} seatHead={seatHead} onJump={jumpToPower} />
+          <PowerRow key={i} settlement={settlement} row={row} i={i} shownAbove={shownAbove} reader={reader} rowRef={(el) => { rowRefs.current[i] = el; }} noShare={noShare} seatHead={seatHead} onJump={jumpToPower} />
         ))}
       </SectionFold>
     </div>
@@ -245,9 +244,9 @@ const NOTHING_SHOWN = Object.freeze(/** @type {string[]} */ ([]));
  * PowerStrata :: ONE ROW OF THE POWERS, lifted whole out of `TheFactions`'s map (SEARCH 3, the chair's ruling (SP) of 04:11
  * UTC on 2026-12-20: no result wears a box, so the dossier's search draws a found power by this row). It is handed what the
  * inline row read: the row and its place (`rosterRowsOf`), its place's ref in the roster's focus refs, the jump verb's action, the share rule
- * (`noShare`), the reader and the audience; it reads Edit mode from the kit as the roster did.
+ * (`noShare`) and the reader; it reads Edit mode from the kit as the roster did.
  */
-export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare = false, onJump, shownAbove = NOTHING_SHOWN, seatHead = '' }) { // `shownAbove`: the sentences the rows above print on the page (rosterRowsOf), handed by the page and by the search alike
+export function PowerRow({ settlement, row, i, reader, rowRef, noShare = false, onJump, shownAbove = NOTHING_SHOWN, seatHead = '' }) { // `shownAbove`: the sentences the rows above print on the page (rosterRowsOf), handed by the page and by the search alike
   // EDIT MODE (EDIT TABS 1, unit (3)): each power's eye by the veil's own address, in Edit mode first in its lead line (a phone
   // floats it at the right of the first line), out of it last; its quill opens its description alone (QUILLS 1; its share is worked out),
   // and the powers' names, the ruler and the government change on the page "Change powers" of the bookmark's Actions (AddMark.jsx).
@@ -256,6 +255,7 @@ export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare
   const r = shareKnown(row) ? row : { ...row, power: '' }; const f = r.faction || {};
   const members = membersByRank(settlement?.npcs || [], r.name);
   const memberCount = members.length;
+  const selfId = factionIdFromName(f.faction || r.name); // the power's own card: its own name there stays text
   const ranked = members.map((npc) => ({ npc, rank: rankIn(npc, r.name) })).filter((x) => x.rank).slice(0, 3);
   const leaderless = memberCount === 0 ? leaderlessLineOf(settlement, r.name) : '';
   const [desc, crisisNote] = rowWordsOf(settlement, f).map((words) => withoutShownSentences(words, shownAbove));
@@ -267,7 +267,7 @@ export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare
   const marks = address ? <PartMarks address={address} label={r.name} eye quill={typeof f.desc === 'string' && !!f.desc.trim()} /> : null;
   const entry = (
     <Entry className="lk-power-row" crisis={!!f.legitimacyCrisis}
-      name={<>{editing && marks}<InstitutionLink name={r.name} settlement={settlement} audience={audience} style={LOOK_LINK_STYLE} /><OwnName own={ownNameOf(settlement, r.name, { reader })} /></>}
+      name={<>{editing && marks}<InstitutionLink name={r.name} settlement={settlement} style={LOOK_LINK_STYLE} /><OwnName own={ownNameOf(settlement, r.name, { reader })} /></>}
       particulars={<>
         {partsOf([
           r.isPower && !(noShare && !holds) && <Verb id={`power-jump-${i}`} onAction={() => onJump(r.name)}
@@ -285,19 +285,21 @@ export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare
           ))}
         </p>
       )}
-      {memberCount === 0 && leaderless && <p className="lk-power-members">{leaderless}</p>}
+      {memberCount === 0 && leaderless && <p className="lk-power-members"><RegisterMentions text={leaderless} selfId={selfId} /></p>}
       <CardVoice kind="power" id={powerCardId(r.name, settlement)} inset={24} />
     </Entry>
   );
   return (
+    <DossierSelf anchor={selfId}>
     <div className="lk-power-at" ref={rowRef}>
       {expandable ? (
         <Unfolded summary={entry}>
-          {described && <p><FieldWords part={address} field={['desc']} selfId={factionIdFromName(f.faction)}><RegisterMentions text={desc} selfId={factionIdFromName(f.faction)} /></FieldWords></p>}
-          {crisisNote && <p className="lk-i">{crisisNote}</p>}
+          {described && <p><FieldWords part={address} field={['desc']} selfId={selfId}><RegisterMentions text={desc} selfId={selfId} /></FieldWords></p>}
+          {crisisNote && <p className="lk-i"><RegisterMentions text={crisisNote} selfId={selfId} /></p>}
         </Unfolded>
       ) : entry}
     </div>
+    </DossierSelf>
   );
 }
 
@@ -324,7 +326,7 @@ function TheWeb({ groups, conflicts = [] }) {
                     <span className="lk-power-party"><EntityLink id={factionIdFromName(e.pair[1])} type="faction" fallback={e.pair[1]} style={LOOK_LINK_STYLE} /></span>
                     {direction && <>{' · '}<ClerksWord>{directionWordOf(direction)}</ClerksWord></>}{!editing && marks}
                   </>}>
-                  {e.narrative && stands(address, ['narrative']) && <p><FieldWords part={address} field={['narrative']}>{e.narrative}</FieldWords></p>}
+                  {e.narrative && stands(address, ['narrative']) && <p><FieldWords part={address} field={['narrative']}><RegisterMentions text={e.narrative} /></FieldWords></p>}
                 </Entry>
               );
             })}
@@ -356,28 +358,28 @@ function WhoRunsThisTown({ settlement }) {
     <div className="lk-power-dm" data-testid="who-runs-this-town" data-layer="dm">
       <SectionFold head={`Who really runs this ${view.tierNoun}`} id="power-dm">
       <p className="lk-power-caption">For the DM only. Readers never see it.</p>
-      <div data-testid="dm-ruling-head"><GroupLabel>{rulingHeadOf(view.rulingThree.length, view.ruler)}</GroupLabel></div>
+      <div data-testid="dm-ruling-head"><GroupLabel><RegisterMentions text={rulingHeadOf(view.rulingThree.length, view.ruler)} /></GroupLabel></div>
       {view.rulingThree.map((f) => (
         <div key={f.id} data-testid="dm-ruling-face">
           <p className="lk-power-dm-row">
             <strong>{f.place || PANEL_PLACE[f.rank]}</strong>{' · '}<Face face={f} />{titleAfter(f)}
-            {f.openPowers.length > 0 && ` · also ${f.openPowers.map((m) => (m.rank ? `${PANEL_RANK_WORD[m.rank]} in ${powerNameWithArticle(m.powerName)}` : `in ${powerNameWithArticle(m.powerName)}`)).join(', ')}`}
-            {f.answersTo && ` · answers to ${powerNameWithArticle(f.answersTo.guild)}${f.answersTo.handler ? ` through ${f.answersTo.handler}` : ''}`}
+            {f.openPowers.length > 0 && <RegisterMentions text={` · also ${f.openPowers.map((m) => (m.rank ? `${PANEL_RANK_WORD[m.rank]} in ${powerNameWithArticle(m.powerName)}` : `in ${powerNameWithArticle(m.powerName)}`)).join(', ')}`} />}
+            {f.answersTo && <RegisterMentions text={` · answers to ${powerNameWithArticle(f.answersTo.guild)}${f.answersTo.handler ? ` through ${f.answersTo.handler}` : ''}`} />}
           </p>
-          {f.lends.map((l) => <p key={l.powerName} className="lk-power-dm-line">{l.line}</p>)}
+          {f.lends.map((l) => <p key={l.powerName} className="lk-power-dm-line"><RegisterMentions text={l.line} /></p>)}
         </div>
       ))}
       {view.answers.length > 0 && <>
         <GroupLabel>Who answers to whom</GroupLabel>
         {view.answers.map((g) => (
           <div key={g.guild} data-testid="dm-answers-group">
-            <p className="lk-power-dm-row"><strong>{g.guild}</strong>{g.boss && <>{' · led by '}<Face face={g.boss} />{titleAfter(g.boss)}</>}</p>
+            <p className="lk-power-dm-row"><strong><RegisterMentions text={g.guild} structural /></strong>{g.boss && <>{' · led by '}<Face face={g.boss} />{titleAfter(g.boss)}</>}</p>
             {g.handlers.map((h) => (
               <div key={h.id} className="lk-power-dm-in">
-                <p className="lk-power-dm-row">{'handled by '}<Face face={h} />{titleAfter(h)}{h.house ? ` (${institutionHouseLabelShownIn(h.house, settlement)})` : ''}</p>
+                <p className="lk-power-dm-row">{'handled by '}<Face face={h} />{titleAfter(h)}{h.house ? <RegisterMentions text={` (${institutionHouseLabelShownIn(h.house, settlement)})`} structural /> : ''}</p>
                 {h.agents.map((a) => (
                   <p key={a.id} className="lk-power-dm-row lk-power-dm-in">
-                    <Face face={a} />{titleAfter(a)}{a.house ? ` (${institutionHouseLabelShownIn(a.house, settlement)})` : ''}{` · brings ${a.brings}${a.tie ? ` · ${a.tie}` : ''}`}
+                    <Face face={a} />{titleAfter(a)}{a.house ? <RegisterMentions text={` (${institutionHouseLabelShownIn(a.house, settlement)})`} structural /> : ''}<RegisterMentions text={` · brings ${a.brings}${a.tie ? ` · ${a.tie}` : ''}`} />
                   </p>
                 ))}
               </div>
@@ -389,18 +391,18 @@ function WhoRunsThisTown({ settlement }) {
         <GroupLabel>The fronts</GroupLabel>
         {view.fronts.map((f) => (
           <p key={f.id} className="lk-power-dm-row">
-            <strong>{institutionHouseLabelShownIn(f.house, settlement)}</strong>{' · '}<Face face={f} />{` · fronts for ${powerNameWithArticle(f.guild)}`}{f.handler ? ` · handled by ${f.handler}` : ''}
+            <strong><RegisterMentions text={institutionHouseLabelShownIn(f.house, settlement)} structural /></strong>{' · '}<Face face={f} /><RegisterMentions text={` · fronts for ${powerNameWithArticle(f.guild)}`} />{f.handler ? <RegisterMentions text={` · handled by ${f.handler}`} /> : ''}
           </p>
         ))}
       </>}
       <GroupLabel>The hall and the criminals</GroupLabel>
-      <p className="lk-power-dm-row" data-testid="dm-hall"><strong>{view.hall.label}</strong>{'. '}{view.hall.line}</p>
+      <p className="lk-power-dm-row" data-testid="dm-hall"><strong><RegisterMentions text={view.hall.label} /></strong>{'. '}<RegisterMentions text={view.hall.line} /></p>
       {view.boosts.length > 0 && <>
         <GroupLabel>Borrowed strength</GroupLabel>
         {view.boosts.map((b) => (
           <div key={b.powerName} data-testid="dm-boost">
-            <p className="lk-power-dm-row"><strong>{b.powerName}</strong>{` · ${boostWords(b.base, b.boost)}`}</p>
-            <p className="lk-power-dm-line">{b.line}</p>
+            <p className="lk-power-dm-row"><strong><RegisterMentions text={b.powerName} structural /></strong>{` · ${boostWords(b.base, b.boost)}`}</p>
+            <p className="lk-power-dm-line"><RegisterMentions text={b.line} /></p>
           </div>
         ))}
       </>}
@@ -476,7 +478,6 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
   const coupRiskSpoken = successionLines.length > 0;
   const captureSpoken = !!drawnCapture?.sentence;
   const reader = publicDossier || playerView;
-  const audience = publicDossier ? 'reader' : 'owner';
   const head = seatHeadOf(s, { reader });
   const { powers, roster } = derivePowerStrata(s);
   const noShare = noShareOf(roster, reader); // P (EDIT TABS 4): no power of the readers' roster carries a share
@@ -491,8 +492,6 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
 
   return (
     <Surface as="article" className="lk-page lk-power-page">
-      {/* P1 (POP-UPS 9): a house's profile is a page drawn here, in the tab's place. */}
-      <InstitutionPageHost>
       <NarrativeNote note={narrativeNote} />
       <div className="lk-power-chain" data-testid="ruling-chain" ref={headRef}>
         {head && <SectionHead id="power-rulers">Who runs this settlement</SectionHead>}
@@ -507,8 +506,8 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
           governanceAccount?.text && <TheAccount key="account" account={governanceAccount.text} conflict={governanceAccount.conflict || ''} />,
         ]} />
       </div>
-      <ThePowers settlement={s} powers={seatPowers} factionSupport={factionSupport} showCoupChip={!coupRiskSpoken && !noShare} reader={reader} audience={audience} />
-      <TheFactions settlement={s} roster={roster} reader={reader} audience={audience} rowRefs={rowRefs} noShare={noShare} seatHead={seatListNamed(seatPowers)} />
+      <ThePowers settlement={s} powers={seatPowers} factionSupport={factionSupport} showCoupChip={!coupRiskSpoken && !noShare} reader={reader} />
+      <TheFactions settlement={s} roster={roster} reader={reader} rowRefs={rowRefs} noShare={noShare} seatHead={seatListNamed(seatPowers)} />
       <TheWeb groups={groups} conflicts={r?.conflicts} />
       <DeskBlock id="power-shape" head="The shape of authority" lines={structureLines} settlement={s} />
       <DeskBlock id="power-succession" head="Rule and succession" lines={successionLines} settlement={s} />
@@ -516,7 +515,6 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
       {!publicDossier && !playerView && <WhoRunsThisTown settlement={s} />}
       <DeskBlock id="power-blocs" head="Sides and combinations" lines={blocLines} settlement={s} />
       {!noShare && <TheLadder settlement={s} factions={pf} roster={roster} publicDossier={publicDossier} playerView={playerView} />}
-      </InstitutionPageHost>
     </Surface>
   );
 }

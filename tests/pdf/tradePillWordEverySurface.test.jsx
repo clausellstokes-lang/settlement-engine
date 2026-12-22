@@ -8,6 +8,7 @@
  * 83 of the 772 births. Towns: the smallest (a thorp), a famine city, a war metropolis (the largest), a calm town; the
  * guard: an import's raw resource key is still resolved by the seam on every surface.
  */
+import { orderByName } from '../../src/design/organic/lookOrder.js';
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
@@ -75,7 +76,9 @@ describe('a trade pill prints one word on the tab, the PDF and the journal (SURF
       try {
         const town = TOWNS[seed];
         const trade = tradeListsAsPrinted({ ...town, economicState: town.economicState });
-        const want = { exports: trade.exports.map((x) => tradePillWord(x, 'exports')), imports: trade.imports.map((x) => tradePillWord(x, 'imports')) };
+        // LISTS 167, 174: A to Z by the word printed
+        const aToZ = (/** @type {string[]} */ list) => orderByName(list, (w) => w);
+        const want = { exports: aToZ(trade.exports.map((x) => tradePillWord(x, 'exports'))), imports: aToZ(trade.imports.map((x) => tradePillWord(x, 'imports'))) };
         expect(want.exports.some((w) => w !== resourceDisplayName(w)), `${seed}: a town whose export the seam re-spells`).toBe(true);
         // the tab: every pill's first text is its word
         const { container } = render(<EconomicsTab settlement={town} narrativeNote={null} />);

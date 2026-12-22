@@ -7,7 +7,7 @@
  * A real forged town held as the maker's saved row in a real store (zustand with immer, as the app's); the door the real
  * `applyTownChange`, watched. HELD: each pick is its own step through the door and none is stepped back; "What changes" shows
  * the whole; Save writes the saved row exactly once, the door's last town letter for letter, holding every step; Cancel
- * throws every step away and writes nothing; the constraint's link to the kit's editing page stands only while no step waits;
+ * throws every step away and writes nothing; the constraint is a line of this page, before a step and after, and no link leaves it;
  * the bookmark names the sections by name alone and holds Save then Cancel.
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
@@ -103,12 +103,13 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
     expect(container.querySelector('[data-town-part="name"] textarea').maxLength, 'the name\'s line keeps the door\'s limit').toBe(TYPED_NAME_MAX); // RE-AIMED ((PT), the owner's word of about 17:39 UTC on 2026-12-19, the twenty-third chair's ruling): every part is one line on paper and its options are the house's own picks
     expect(sectionsOf(container)).toEqual(['Name', 'Temperament', 'Goal', 'Secret', 'Presentation', 'Hook', 'Tie', 'Standing', 'Title', 'Constraint', 'Delete']);
     expect([...container.querySelectorAll('.lk-dr__actions button')].map((b) => b.textContent)).toEqual(['Save', 'Cancel']);
-    expect(container.querySelector('[data-town-constraint]'), 'the link stands while no step waits').not.toBeNull();
+    const inPlace = () => { expect(container.querySelector('[data-town-constraint]'), 'no link').toBeNull(); expect(container.querySelector('[data-town-part="constraint"] textarea'), 'the constraint is a line of this page').not.toBeNull(); };
+    inPlace();
     const hook = hooks[0].textContent;
     fireEvent.click(hooks[0]);
     await waitFor(() => expect(container.querySelector('.tp-changes')).toBeTruthy(), { timeout: 60_000 });
-    expect(container.querySelector('[data-town-constraint]'), 'the link is gone once a step waits').toBeNull();
-    expect(sectionsOf(container)).not.toContain('Constraint');
+    inPlace();
+    expect(sectionsOf(container)).toContain('Constraint');
 
     const flaws = await waitOptions(container, 'flaw');
     const flaw = flaws[0].textContent;

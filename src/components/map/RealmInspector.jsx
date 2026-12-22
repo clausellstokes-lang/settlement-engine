@@ -200,6 +200,7 @@ function SectionTab({ active, label, Icon, count = null, onClick }) {
  * @param {() => void} [props.onSelectCampaign]
  * @param {boolean} [props.hasCampaigns]
  * @param {boolean} [props.advancing]
+ * @param {boolean} [props.undoing] the running session is an undo, not an advance
  * @param {'min'|'default'|'expanded'} [props.inspectorSize]
  * @param {(size: 'min'|'default'|'expanded') => void} [props.onSetSize]
  * @param {(() => void)|null} [props.onOpenGatheredDocket] J-D7: the Adjudication door
@@ -211,6 +212,7 @@ export default function RealmInspector({
   campaign, canManageCampaigns, tier, onUpgrade,
   onCreateCampaign, onSelectCampaign, hasCampaigns = false,
   advancing = false,
+  undoing = false,
   inspectorSize = 'default', onSetSize,
   onOpenGatheredDocket = null,
 }) {
@@ -607,7 +609,7 @@ export default function RealmInspector({
 
       {advancing && (
         <div role="status" style={{ padding: `${SP.xs}px ${SP.md}px`, borderBottom: `1px solid ${BORDER}`, background: CARD_ALT, color: GOLD, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800 }}>
-          Advancing the realm… the paper updates when it settles.
+          {undoing ? 'Undoing the last advance…' : 'Advancing the realm… the paper updates when it settles.'}
         </div>
       )}
 

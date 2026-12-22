@@ -20,7 +20,7 @@
 import { describe, test, expect, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 
-import { buildBandLadders } from '../../src/domain/compendium/bandLadders.js';
+import { buildBandLadders, NEVER_PRINTED } from '../../src/domain/compendium/bandLadders.js';
 import { COMPENDIUM_DATA as CD } from '../../src/domain/compendium/generated/compendiumData.generated.js';
 import { EconomyTab, StressTab, PowerTab_, ArcaneTab } from '../../src/components/compendium/CatalogTabs.jsx';
 import { PROSPERITY_TIERS } from '../../src/data/constants.js';
@@ -71,8 +71,9 @@ describe('compendium band ladders — coverage is pinned to the canonical tables
   const byId = Object.fromEntries(CD.bandLadders.map((l) => [l.id, l]));
   const names = (id) => byId[id].levels.map((lvl) => lvl.name);
 
-  test('prosperity rungs ARE PROSPERITY_TIERS, in order, each read', () => {
-    expect(names('prosperity')).toEqual([...PROSPERITY_TIERS]);
+  test('prosperity rungs ARE PROSPERITY_TIERS, in order, each read, less the one no settlement is ever marked with (second pass, row 1285)', () => {
+    expect(NEVER_PRINTED).toBe('Subsistence');
+    expect([NEVER_PRINTED, ...names('prosperity')]).toEqual([...PROSPERITY_TIERS]);
     for (const lvl of byId.prosperity.levels) {
       expect(lvl.reading.trim().length, `prosperity "${lvl.name}" unread`).toBeGreaterThan(0);
     }
@@ -87,8 +88,8 @@ describe('compendium band ladders — coverage is pinned to the canonical tables
     expect(byId.stability.levels.length).toBe(Object.keys(BAND_HINT).length);
   });
 
-  test('strain rungs cover every CAPACITY_BANDS band', () => {
-    expect(names('strain').map((n) => n.toLowerCase())).toEqual([...CAPACITY_BANDS]);
+  test('the Foundations marks cover every CAPACITY_BANDS band a settlement\'s page prints: the top one as "Strong", never "Absent" (row 1272)', () => {
+    expect(names('strain').map((n) => n.toLowerCase())).toEqual(CAPACITY_BANDS.filter((b) => b !== 'absent').map((b) => (b === 'surplus' ? 'strong' : b)));
   });
 
   test('capture rungs cover every CAPTURE_LADDER rung', () => {

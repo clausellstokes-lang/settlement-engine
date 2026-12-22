@@ -1,6 +1,6 @@
 # UNDO 1: "Undo", then "Redo", in the bookmark's Actions
 
-Lane `lane/undo-2026-12-22`, cut from `lane/removing-2026-12-22` at 1beb496fa6. The ground is NOT merged in yet (HELD, below).
+Lane `lane/undo-2026-12-22`, cut from `lane/removing-2026-12-22` at 1beb496fa6. The ground f5dac4e926 is merged in (4661016893).
 
 BUILT
 - 5419302842: the line, the memory, the four roads, the open pages.
@@ -13,17 +13,16 @@ BUILT
 - ce23d2eb5d: one sentence at the head of every page that adds or takes out (the chair, 09:16 UTC). It is drawn on a new rumour's page too,
   where no line stood.
 - aaae3b47d9: the re-aim that goes with it.
+- f34c4c84df: REMOVING 1's tip 46135c75c8 merged in. cc4df36ed3: its deletion (`townPages/partRemoval.js`) is one change with two halves.
+  "Undo" lays the record, closes the card's eye again where it was closed, then lays the words; where the eye cannot be closed the card does
+  not come back. "Redo" leaves the closed eye on the row, where no page draws it.
+- ed8d0aff55: a part's words go back through the kit's one door (`tests/security/editKitPage.test.jsx` asks it).
+- HELD FOR READER 5, 2dc4310e79: a settlement of an older shape is written once before its first eye closes. Case:
+  `tests/components/eyeOnAnOlderShape.test.jsx`, red before the cure; its plant reds it.
 
-SEEN IN A BROWSER at 1280, on a forged town saved on the device: Undo gave the record from before letter for letter, Redo the one from after;
-on a text's page the field's own undo took typed words back, and "Put back" was one press. PICTURE: `pictures/institutions-redo-1280.jpg`.
-
-HELD: THE MERGE OF THE GROUND (d8a1a1d27a).
-- The commit check refuses it: packet EM-R3 in `docs/implementation/PACKET_MANIFEST.json` names
-  `function assertStableGeneratedRoster(currentFactions, projectedFactions) {`; d25acbb09b gave that function a third argument.
-- Proposed: that one line of the manifest takes the function's new head, on the ground, by its keeper. Not cured here, and no check passed by.
-- Two files meet: `TownBacksPage.jsx` and `TownPowersPage.jsx`. Settled already: `two-files-on-the-ground.patch` holds both as they stand on
-  the ground with this lane's lines (`git checkout d8a1a1d27a -- <the two>`, then `git apply` it). With it `undoLine`, `lastChange` and the
-  pages' cases passed on the merged tree; only `townPowersPage` (10) and one pin of `townPowersSaveFails` were red there.
+SEEN IN A BROWSER at 1280, on a forged town saved on the device: on the merged tree too, Undo gave the record from before letter for letter, Redo the one from after;
+on a text's page the field's own undo took typed words back, and "Put back" was one press. PICTURES: `pictures/npcs-redo-1280.jpg`, `pictures/institutions-redo-1280.jpg`.
+SEEN on the NPCs page, not of this lane: a finding was sent to the chair.
 
 FOR STRIKING
 - "Undo the last change on {page}", "Redo the last change on {page}": the page is the tab the change was made on.
@@ -40,6 +39,8 @@ FOR STRIKING
 RE-AIMED, under the owner's signing of 19:28:49 UTC on 2026-12-20
 - `tests/ui/townPagesYesNo.test.jsx` (G7) and `townChangingPage.test.jsx:87`: the old sentences, now the chair's one (aaae3b47d9).
 - `tests/build/townEditSessionLazy.test.js`: one case added, none changed.
+- HELD FOR READER 5, dfca713590, granted by the chair by name: `tests/security/printedFiguresOnPlayersPage.test.js`, "a hidden power has one writer": one row's
+  file, `TownPowersPage.jsx`, now `townPages/carryHides.js`, the line itself letter for letter.
 
 RED, NOT SORTED (none names a file changed here, unless said)
 - `townPowersSaveFails`, last case: expects "Could not save this. Try again.", the page's word is "This was not saved. Try again.".
@@ -49,12 +50,15 @@ RED, NOT SORTED (none names a file changed here, unless said)
 - `lifecycleRoundTrip`: `gallery_summary` not registered; a cleared anonymous draft.
 - `libraryDetailNoApplyRegenerate`: a word of `NextActionRail.jsx`. `forcedHouseNotes`: the picker's help line.
 - `observedShapeReaders` (6): the frozen inventory; its own list names no file changed here.
+- `tests/security`: `editKitCarryFold` (a kept person keeps the same id), `editTabsAgreement` A12 (the Officials where the Town Council stood),
+  `printedFiguresOnPlayersPage`, the two twins (nine towns). None reads a file changed here.
 - `townPagesPersonQuill`, "Add NPC": red once beside 55 other files, green alone and in a second run of 17.
-- On the merged tree alone: `townPowersPage` (10), which presses a quill the ground no longer draws.
+- `printedFiguresOnPlayersPage`, "a hidden power has one writer": the rows of `rumorLift.js` and `foldSeat.js`, left for the full run by the chair.
+- Since the ground came in: `townPowersPage` (10), which presses a quill the ground no longer draws; `tests/security/editKitPage.test.jsx`, "no other
+  path in the product writes the edits", which names the ground's `store/accountImportBody.js`.
 
 NOT RUN: the whole suite; `tests/build/vendorPdfLazy.test.js` (it needs a build): two first-paint files grew by one argument each.
 
 RESUME PLAN
-1. When the manifest's line is cured on the ground, merge it: the two files by the patch, everything else meets by itself.
-2. Run `undoLine`, `lastChange`, `townPowersPage`, `townBacksPage`, `townRumoursPage` by name; push.
-3. QUILLS 1 and REMOVING 1 hold by message how a press that writes two things is one change (`asOneChange`) and how a page hands its last press.
+1. Nothing is left to build. READER 5 reads 2dc4310e79 and dfca713590.
+2. QUILLS 1 and REMOVING 1 hold by message how a press that writes two things is one change (`asOneChange`) and how a page hands its last press.

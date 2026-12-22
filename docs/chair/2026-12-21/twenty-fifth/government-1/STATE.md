@@ -44,7 +44,17 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 ## STALE IN THE PICTURES
 - After H, J and K the five older ones are stale: the besieged city says War Council over the Officials, and rulers stand beside their trades in the lower parts. All five were shot again after G and after GOVERNMENT 4's tip; the ruler's title is now the culture's own (Lampikon: Demarch; Yerapatti: Nagarsheth; Xiaoyuan: Toshiyori; EasMadra: Queen under the Wizard Queen's name).
 
+## THE ONE GROUND (`lane/ground-2026-12-22`, kept here until the builders close)
+- CLOSED. Joined, in this order at the end: the server's lane to 0ea99c7fc0; REMOVING 1 a77c532a2e; UNDO 1 241343b3de; QUILLS 2 ad16e41c53; QUILLS 1 ca68044ae3; FIX 9 cb164ec45c; the chair's small lane 25109d1176.
+- Built on it: a government named for the one who rules takes "her" or "his" (`governmentPerson.js`, `seatRead.js :: ruleSaidOf`; eleven by the one in the seat, "the office of" where nobody is seen there); one born to the title is of the old family; the ruler's entry in the form of every other; who holds the seat for one power is first of no other (`rulerOfOnePower.js`), not at a change of ruler in the Realm; the packets' record follows two heads.
+- HELD for the readers: a14c9784af and 821abc64a3 (READER 4 and READER 5); 373641307c, 28c018c4d7 and 5f990131a3 (READER 5).
+- On the last tip: the app builds; the reader's face is green file by file (Whole 1 to 3, the server's, Cases, TwoPages, Beside, Names, Hides).
+- 260 states `_reader_face_ids`, `_reader_face_told` and `_reader_face_record` of 254 anew: a later change of one of them is made in both. The next free number is 262.
+
 ## RED, NOT SORTED
+- On the ground, red at d8a1a1d27a too, the same cases: dailyLifeDawn (1), dailyLifeOffice (2), dailyLifeMagicPractitioner (1), dailyLifeSickCareClergy (1), powersReadTheRosterP31 (4), proseWiringCensus (9). Red without the five cures of the ruler's page too: voicePlan (2), goalSentencesOnceInTown (thorp, hamlet, village), npcCardAllegianceHandler, hallDecidesUnderOccupation, seatHatsFace127, voicesPlaceGrounds, nameRowsLatin, seatHolderLines, printedCardLinesAndRumors, peopleRollProves.
+- On the ground, red and not compared: councilSeatsOfTheKind (3), heldKeyWriterCensus (2), castPowers' case over 525 towns (the machine was out of memory).
+- printedFiguresOnPlayersPage (1), "a hidden power has one writer and one category": it finds two lines more that write `hidden`, `src/domain/display/rumorLift.js: keep.push({ address, hidden: true });` and `src/domain/seat/foldSeat.js: if (council.hidden === true) target.hidden = true;`.
 - NOT READ: the 401 test files that name what ONE 3 and ONE 11 touched were started once and the run was stopped at its time limit with no result. Read by name and green: governmentRecord, foldSeat, savedTownKeepsItsFigures (both), laterStepsOneSeat, governmentNeverAPower.walker (its arms in three runs, never in one).
 
 - Run by name after G. Green: whyThisGovernment with its three new cases and birthContest (29), governmentRecord, seatRead, governanceAccount, powerGovernanceAccount, laterStepsOneSeat, readersFaceCases, tailPowers3Labels, tailDisplayCivic3V1, vocabularyPageFindings, bar7Lines, and the governance account's case of powerKindKeepsOnRename (its other 48 were not run).
@@ -77,6 +87,7 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 - A criminal government that no power holds folds into Organized Crime, not into the Officials (the plan names no case; the veil stays closed).
 
 ## SIGNED BY THE SEAT (tests re-aimed)
+- On the ground: removeEntry (the writer of a pair's note is handed the seat, as a birth does); rulerBornChosenSent ("born to the title" as a part of a line); basePowerNamesWords ("The Arcane rules"); by the chair's named word, printedFiguresOnPlayersPage (the seat's row by its mark).
 - For J and K: governmentGrid (whose council, over which ways), governmentChoose (the council over the Military, and a crown that ends it), newHolderRollsOnce (a vote for another power ends the council, one for the Military raises it), foldSeat (a siege over the Officials), dualHatReaders, seatHead, seatOffice, seatHatsFace127 and seatChainHolder's words (the office alone, never beside the trade), savedTownKeepsItsFigures (the clock of a split is told of the two strongest rows of the list, so it is left out with the rows; that case was red before).
 - To the new value of the same line, for G: whyThisGovernment (two lines that were silent where another power is stronger), tailPowers3Labels, occupiedSeatReads, tailDisplayCivic3V1, r3c9ReaderLinesTrue (n15) and powerKindKeepsOnRename ("the hall's orders" for "its orders").
 - For H: supportAboveNought, the town under three crises at once: the two houses they lean are listed behind neither the Military nor the Noble Families.

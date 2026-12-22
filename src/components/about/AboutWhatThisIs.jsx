@@ -31,7 +31,6 @@ import '../../styles/siteWash.css';
 import '../../styles/wash/wash-about.css';
 import '../../styles/aboutPage.css';
 import AboutManifesto from '../howto/AboutManifesto.jsx';
-import CompareSection from './CompareSection.jsx';
 import useAboutHashScroll from './useAboutHashScroll.js';
 
 export default function AboutWhatThisIs() {
@@ -45,10 +44,9 @@ export default function AboutWhatThisIs() {
       <div className="sg-sheet sg-sheet--reading">
         <div className="sg-head">
           <div className="sg-kicker">About</div>
-          <h1>A settlement where every fact has a cause.</h1>
+          <h1>A settlement that can tell you why.</h1>
         </div>
         <AboutManifesto />
-        <CompareSection />
       </div>
     </div>
   );

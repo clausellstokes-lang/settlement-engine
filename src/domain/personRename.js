@@ -10,7 +10,7 @@
 import { bareNameOf, qualifiedPossessiveOf } from '../data/people/personMention.js'; // K12-S2: the printed forms, by the leaf that prints them
 import { otherNamesOf, printedFormsOf, ruleOf, stepOver, storedNamesOf, storedShieldsOf, text } from './townRename.js';
 import { slugify } from '../kernel/slugify.js';
-import { substituteWholeWord } from '../lib/wholeWord.js'; // K12-S37: his own present name masked, by the cascade's whole-word test
+import { oneLetter, plainLetters } from './display/plainLetters.js'; import { substituteWholeWord } from '../lib/wholeWord.js'; // K12-S37: his own present name masked, by the cascade's whole-word test
 import { findNpc, labelFromTarget } from './events/mutateHelpers.js'; // FINAL 6 (7): the name an authored event gives a new person, as the mutator writes it // K12-S25: the kernel's slug, the coarsest fold any person lookup by name makes
 
 /** @typedef {import('./townRename.js').RenameStep} RenameStep */
@@ -469,9 +469,10 @@ export function personNameRefusal(record, copies, oldName, newName) {
   const hay = [record, ...PERSON_COPY_TEXT_HOMES.map((k) => cp?.[k])].flatMap((v) => stringsOf(ownHomesOut(v, selfIds))).filter((x) => !MASK.test(x)).map(masked).join('\u0000');
   // K12-S34 (5): the narration's wrapper links a person's FULL name whole word in ANY case (`entityRefWrapper.ts :: wrapProse`), so
   // the name standing in the town's text in another case ("hope" for "Hope") would be linked to this person at the next narration
-  const anyCase = new RegExp(`(?<![\\p{L}\\p{N}_])${to.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}_])`, 'giu');
-  const otherCase = [...hay.matchAll(anyCase)].find((m) => m[0] !== to);
-  if (otherCase) return { name: to, held: false, holder: otherCase[0], kind: 'text' };
+  const anyCase = new RegExp(`(?<![\\p{L}\\p{N}_])${plainLetters(oneLetter(to)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}_])`, 'giu');
+  const shown = oneLetter(hay); // R92: read by its plain letters, one sign for one, so the place is the same in the words as they stand
+  const otherCase = [...plainLetters(shown).matchAll(anyCase)].map((m) => shown.slice(m.index, m.index + m[0].length)).find((n) => n !== to);
+  if (otherCase) return { name: to, held: false, holder: otherCase, kind: 'text' };
   const hit = steps.find((st) => ruleOf([st])(hay) !== hay);
   return hit ? { name: to, held: false, holder: hit.from, kind: 'text' } : null;
 }

@@ -11,7 +11,7 @@
 
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
-import SaveQuotaMeter, { PREMIUM_PITCH } from '../../src/components/settlements/SaveQuotaMeter.jsx';
+import SaveQuotaMeter from '../../src/components/settlements/SaveQuotaMeter.jsx';
 import { FREE_SAVE_LIMIT } from '../../src/config/tierFacts.js';
 
 // These pins describe the funnel as it behaves once purchases open (lib/launchGate.js).
@@ -27,12 +27,14 @@ vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
 afterEach(cleanup);
 
 describe('SaveQuotaMeter — no size gate', () => {
-  it('the premium pitch names the SIMULATION, never settlement size / a cap', () => {
-    const lower = PREMIUM_PITCH.toLowerCase();
-    expect(lower).toContain('simulation');
-    expect(lower).toMatch(/advance time|campaign|pantheon/);
-    // Must NOT sell size — no metropolis/capital/city/size/larger language.
-    expect(lower).not.toMatch(/size|metropolis|capital\b|bigger|larger|city tier/);
+  // RE-AIMED (the second pass, sheet 8, rows 791 and 792): a working page does not sell; no pitch at any tier.
+  it('no pitch is drawn for a Wanderer or a Cartographer', () => {
+    for (const [tier, max] of [['free', 3], ['premium', Infinity]]) {
+      render(<SaveQuotaMeter tier={tier} used={1} max={max} />);
+      expect(screen.queryByTestId('premium-pitch')).toBeNull();
+      expect(document.body.textContent).not.toMatch(/simulation|living world|size|metropolis|bigger|larger/i);
+      cleanup();
+    }
   });
 
   it('free meter references the save COUNT remaining + tier name, not a size limit', () => {
@@ -41,9 +43,9 @@ describe('SaveQuotaMeter — no size gate', () => {
     // Remaining-count framing on the tier name (RE-AIMED BY STRICT F 1, row 14): Room for 1 more saved settlement on Wanderer.
     expect(label).toBe('Room for 1 more saved settlement on Wanderer.');
     expect(label.toLowerCase()).not.toMatch(/size|metropolis/);
-    // The meter bar is present (the count gauge) and the premium pitch is shown.
+    // The meter bar is present (the count gauge) and no pitch stands beside it (rows 791 and 792).
     expect(screen.getByTestId('quota-bar')).toBeTruthy();
-    expect((screen.getByTestId('premium-pitch').textContent || '').toLowerCase()).toContain('simulation');
+    expect(screen.queryByTestId('premium-pitch')).toBeNull();
   });
 });
 

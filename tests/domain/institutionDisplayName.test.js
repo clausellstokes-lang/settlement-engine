@@ -103,7 +103,7 @@ describe('institutionDisplayName — pass-through', () => {
     expect(institutionDisplayName('Burial grounds and charnel house'))
       .toBe('Burial grounds and charnel house');
     expect(institutionDisplayName('Graveyard')).toBe('Graveyard');
-    expect(institutionDisplayName('Cemetery network')).toBe('Cemetery network');
+    expect(institutionDisplayName('Cemetery network')).toBe('Outer cemeteries'); // second pass, row 1305
   });
 
   test('nothing in, nothing out — no "undefined" ever reaches a page', () => {
@@ -172,13 +172,24 @@ describe('institutionDisplayName — the enumeration is pinned to the catalogue'
     // SPELLING 2, group (A) (the owner's word of 2026-12-19, "British spelling everywhere"; the chair's ruling of 01:49 UTC on
     // 2026-12-20): eight more keys join the seam, each printed in its British spelling; the keys stay.
     // SPELLING 3, group (D) (the same ruling): four SERVICES' names join the seam, each printed British; the keys stay.
-    expect(others).toEqual([
+    // Second pass, row 335 (the owner's word of 2026-12-22): thirteen more SERVICES' names, each printed British; the keys stay.
+    // Second pass, rows 1305 and 1315: five houses more (the sixth, "International trade center", stands below) and twenty-six services.
+    const SECOND_PASS = [
+      'Cemetery network', 'Hospital network', 'Aqueduct or water system', 'Advanced water infrastructure', 'Barge and river transport company',
+      'Instant messaging', 'Secure communications', 'Rapid response', 'Information hub', 'Information network', 'Educational network', 'Merchant networking',
+      'Investment brokering', 'Political lobbying', 'Technical consulting', 'Weather and wind consulting', 'Hazardous material disposal',
+      'Wastewater removal', 'Fire suppression', 'Recruitment screening', 'High-end retail', 'Emergency dispatch', 'Emergency extraction', 'Urban grove access', 'Aerial deterrence',
+      'Theft coordination', 'Customs bypass', 'Long-term incarceration', 'Full gambling services', 'Full accommodation', 'Full spell services',
+    ];
+    expect(others.filter((k) => SECOND_PASS.includes(k))).toEqual([...SECOND_PASS].sort());
+    expect(others.filter((k) => !SECOND_PASS.includes(k))).toEqual([
       'Apprenticeship programs', 'Bakers (5-15)', 'Blacksmiths (3-10)', 'Butchers (3-8)', 'Carpenters (5-15)',
       'Cathedral (10,000+ only)', 'Dream Parlor', 'Dream parlors (high magic)', 'Gates (if walled)', 'Gray market goods', 'Great cathedral', 'International trade center',
       "Lord's reeve", 'Mills (2-5)', 'Monastery or friary',
       'Multiple criminal factions', 'Multiple theaters', 'Theater', 'Theaters', "Travelers' inn", 'Traveling hedge wizard', 'Traveling performers',
       'Undead labor', 'Village reeve',
-    ]);
+      'Cordage (specialty)', 'Emergency defense', 'Heavy labor', 'Labor hire', 'Labor placement', 'Laborer hire', 'Organised games', 'Perimeter defense', 'Price stabilisation', 'Seasonal specialties', 'Skilled labor matching', 'Specialty markets', 'Specialty repairs',
+    ].sort());
     expect(institutionDisplayName('Multiple criminal factions')).toBe('Rival gangs');
     for (const key of others) expect({ key, inCatalogue: keys.has(key) }).toEqual({ key, inCatalogue: true });
     // …and no relabel keeps a count, so a city reader never sees a town's number.
@@ -221,10 +232,8 @@ describe('institutionDisplayName — the enumeration is pinned to the catalogue'
     // 'Burial grounds' (plural) must not BE another entry; 'Burial ground' is a
     // different string and is proved un-meetable by the ladder arm above.
     const keys = everyCatalogueKey();
-    for (const label of Object.values(INSTITUTION_DISPLAY_NAMES)) {
-      // A label that IS another institution's name would make two different
-      // institutions print the same word on one roster.
-      expect(keys.has(label)).toBe(false);
-    }
+    // A label that IS another institution's name would make two different institutions print the same word on one
+    // roster. The two below are SERVICES the catalogue holds in both spellings (row 335): one service, one name.
+    expect(Object.values(INSTITUTION_DISPLAY_NAMES).filter((label) => keys.has(label)).sort()).toEqual(['Heavy labour', 'Labour hire']);
   });
 });

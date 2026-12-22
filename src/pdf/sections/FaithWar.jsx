@@ -51,7 +51,7 @@ const ALIGN_TONE = { evil: 'bad', good: 'good', neutral: 'muted' };
  * honest statement, so `sub` is undefined and Stat renders no caption line.
  */
 const WAR_WEARY_CAUSE = Object.freeze({
-  'near peace': 'The worst of the fighting is over; this realm leans toward peace.',
+  'near peace': 'The worst of the fighting is over, and the settlement leans toward peace.',
   exhausted: 'Sustained fighting is pushing it to sue for peace.',
 });
 
@@ -91,9 +91,9 @@ function legitimacyBand(v) {
 // may not import from src/components (tests/architecture/layerBoundaries.test.js).
 function shareBandLabel(share) {
   const s = Number(share) || 0;
-  if (s >= 75) return 'nearly the whole town';
-  if (s >= 50) return 'most of the town';
-  if (s >= 35) return 'about half the town';
+  if (s >= 75) return 'nearly everyone';
+  if (s >= 50) return 'most people';
+  if (s >= 35) return 'about half the people';
   if (s >= 15) return 'a large minority';
   if (s >= 5) return 'a small following';
   return 'a handful';
@@ -141,12 +141,6 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
   const treaties = Array.isArray(lw.treaties) ? lw.treaties : [];
   const postureTone = POSTURE_TONE[posture.label] || 'muted';
 
-  const headline = lw.atWar // A7: a god is named only when `deity` is read and present
-    ? (deity ? 'This settlement is at war. Below: where the fighting stands, how hard it means to press it, and the god it keeps.' : 'This settlement is at war. Below: where the fighting stands and how hard it means to press it.')
-    : deity
-      ? 'The god this settlement keeps, and where it stands with its neighbours.'
-      : 'Where this settlement stands with its neighbours.';
-
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
@@ -155,7 +149,7 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
         accent={narrativeMode ? palette.ai : palette.bad}
         sub={lw.hasLive ? 'live campaign state' : 'pantheon'}
       />
-      <ChapterHeadline tone={lw.atWar ? 'bad' : 'gold'}>{headline}</ChapterHeadline>
+      {lw.atWar && <ChapterHeadline tone="bad">This settlement is at war.</ChapterHeadline>}
 
       {/* ── The faith prose, THE SECOND HALF OF ITS HOME (review 5).
           It normally renders from chapter 15 (IdentityDailyLife), because this chapter is
@@ -178,7 +172,7 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
         />
         {exhaustion && (
           <Stat
-            label="WAR-WEARY"
+            label="War weariness:"
             value={cap(exhaustion.band)}
             sub={WAR_WEARY_CAUSE[exhaustion.band]}
             tone={exhaustion.band === 'exhausted' ? 'bad' : exhaustion.band === 'near peace' ? 'good' : 'warn'}
@@ -188,7 +182,7 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
           <Stat
             label={REALM_CONTEST_RECORD_LABEL.toUpperCase()}
             value={`${standing.wins}W / ${standing.losses}L`}
-            sub={`net ${standing.score > 0 ? '+' : ''}${standing.score} · ${REALM_CONTEST_RECORD_HELP}`}
+            sub={REALM_CONTEST_RECORD_HELP}
             tone={standing.score > 0 ? 'good' : standing.score < 0 ? 'bad' : 'muted'}
           />
         )}
@@ -222,7 +216,7 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
       {(mobilization || army || occupationLive || holdings || tradePressure.length > 0) && (
         <View style={{ marginBottom: space.sm }}>
           {mobilization && (
-            <Line label="Mobilization." tone="warn">
+            <Line label="War readiness." tone="warn">
               {mobilization.phrase}
               {mobilization.ticksToDeploy > 0
                 ? `. Roughly ${tickDurationLabel(mobilization.ticksToDeploy)} from marching.`
@@ -268,7 +262,7 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
                   ? `Now the primary supplier of ${prize.commodityLabel} to ${prize.buyer}.`
                   : prize.role === 'displaced'
                     ? `Displaced as supplier of ${prize.commodityLabel} to ${prize.buyer}.`
-                    : `Contesting ${prize.commodityLabel} for ${prize.buyer}'s market.`}
+                    : `Contesting ${prize.buyer}’s market for ${prize.commodityLabel}.`}
             </Line>
           ))}
         </View>
@@ -294,11 +288,11 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
             <View key={doc.pairKey} style={{ marginBottom: 4 }} wrap={false}>
               <Text style={{ ...type.body_em, fontSize: pt['9.5'], color: palette.ink }}>
                 {doc.title}
-                <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['7.5'] }}> · under {doc.victorName}&apos;s terms · {doc.complianceState}</Text>
+                <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['7.5'] }}> · under {doc.victorName}’s terms · {doc.complianceState === 'honored' ? 'kept' : doc.complianceState}</Text>
               </Text>
               {doc.terms.map((term, i) => (
                 <Text key={i} style={{ ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 }}>
-                  {term.label}{Number.isFinite(term.yearsRemaining) ? ` (${term.yearsRemaining}y)` : ''} · {term.strainLine}
+                  {term.label}{Number.isFinite(term.yearsRemaining) ? ` (${term.yearsRemaining} ${term.yearsRemaining === 1 ? 'year' : 'years'} left)` : ''} · {term.strainLine}
                 </Text>
               ))}
               {doc.frayingLine && (
@@ -313,7 +307,7 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
       {flowDrift && (
         <View style={{ marginBottom: space.sm }}>
           <Line label="Trade flow." tone="warn">
-            {flowDrift.label}: {flowDrift.headline} (inbound {flowDrift.inbound}, outbound {flowDrift.outbound}).
+            {flowDrift.label}: {flowDrift.headline} (imports {flowDrift.inbound}, exports {flowDrift.outbound}).
           </Line>
         </View>
       )}
@@ -341,7 +335,7 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
           )}
           {deity.effects.length > 0 && (
             <View>
-              <Text style={{ ...type.label, color: palette.gold, fontSize: pt['7'] }}>FAITH EFFECTS</Text>
+              <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['7'] }}>What worship changes</Text>
               {deity.effects.map((eff, i) => (
                 <View key={i} style={{ flexDirection: 'row', marginBottom: 2, alignItems: 'flex-start' }}>
                   <Text style={{ color: palette.gold, marginRight: 5, fontSize: pt['9.5'] }}>•</Text>
@@ -358,10 +352,10 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
       {(livePantheon.length > 1 || cults.length > 0 || contestOdds || mandate) && (
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
-          <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>LIVING PANTHEON</Text>
+          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>Pantheon standings</Text>
           {cults.length > 0 && (
             <Line label="Cults:" tone="gold">
-              {cults.map((c, i) => `${i > 0 ? ', ' : ''}${c.name}${c.alignmentAxis ? ` (${c.alignmentAxis})` : ''}`).join('')}
+              {orderByName(cults, (c) => c.name).map((c, i) => `${i > 0 ? ', ' : ''}${c.name}${c.alignmentAxis ? ` (${c.alignmentAxis})` : ''}`).join('')}
             </Line>
           )}
           {livePantheon.length > 1 && livePantheon.map((d, i) => {
@@ -378,8 +372,8 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
             );
           })}
           {contestOdds && contestOdds.length > 0 && (
-            <Line label="Faith contest:" tone="bad">
-              A rival presses the patron&apos;s niche. Odds next turn:{' '}
+            <Line label="A rival faith may take the patron’s place." tone="bad">
+              Chances:{' '}
               {contestOdds.map((o, i) => `${i > 0 ? ', ' : ''}${o.name} ${Math.round(o.odds * 100)}%`).join('')}.
             </Line>
           )}
@@ -400,9 +394,9 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
             <View key={p.id} style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 2 }}>
               <Text style={{ ...type.body_em, fontSize: pt['9.5'], color: palette.ink, width: 120 }}>{p.name}</Text>
               <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], flex: 1 }}>
-                {cap(p.tier)} · {p.seats} seat{p.seats === 1 ? '' : 's'}
-                {p.tier !== 'major' && p.fromMajor > 0 ? ` · ${p.fromMajor} from Major` : ''}
-                {p.wins || p.losses ? ` · ${p.wins}W/${p.losses}L` : ''}
+                {cap(p.tier)} · {p.seats} settlement{p.seats === 1 ? '' : 's'}
+                {p.tier !== 'major' && p.fromMajor > 0 ? ` · ${p.fromMajor} more to be a major faith` : ''}
+                {p.wins || p.losses ? ` · ${p.wins} won, ${p.losses} lost` : ''}
               </Text>
             </View>
           ))}
@@ -413,7 +407,7 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
       {realmArcs.length > 0 && (
         <View>
           <HairRule />
-          <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>REALM ARCS</Text>
+          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>Faiths and wars</Text>
           {realmArcs.map((arc, i) => (
             <View key={i} style={{ flexDirection: 'row', marginBottom: 2, alignItems: 'flex-start' }}>
               <Text style={{ color: palette.gold, marginRight: 5, fontSize: pt['9.5'] }}>•</Text>
@@ -427,7 +421,7 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
       {rumors.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
-          <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>WORD FROM THE ROADS</Text>
+          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>Word from the wider realm</Text>
           {rumors.map(r => (
             <View key={r.id} style={{ marginBottom: 3 }} wrap={false}>
               <Text style={{ ...type.body_em, fontSize: pt['9.5'], color: palette.ink }}>
@@ -446,7 +440,7 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
       {beliefs.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
-          <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>WHAT THEY BELIEVE</Text>
+          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>What it believes of its neighbours</Text>
           {beliefs.map((b, i) => (
             <Text key={i} style={{ ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4, marginBottom: 2 }}>
               <Text style={{ ...type.body_em, color: palette.ink }}>{b.subject}: </Text>
@@ -461,3 +455,4 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
 }
 
 export default FaithWar;
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

@@ -11,6 +11,10 @@ import React from 'react';
 import { describe, test, expect, afterEach, beforeAll, afterAll, vi } from 'vitest';
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import LibraryToolbar from '../../src/components/library/LibraryToolbar.jsx';
+// RE-AIMED (the second pass, sheet 8, row 797): the "Filters" press stands only while the Realm is open, so this file
+// reads that face with the Realm opened by the one helper; the closed face is held by doorsCuresLibraryFilters.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['realm']));
 vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), launchControlsShown: () => true }));
 
 // ── matchMedia width shim ─────────────────────────────────────────────────────
@@ -76,7 +80,7 @@ describe('K4: the phone Filters row', () => {
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
     expect(trigger.getAttribute('aria-controls')).toBe('library-filter-panel');
     expect(trigger.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'In crisis' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Needs attention' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Saved' })).toBeTruthy();
     fireEvent.click(trigger);
     expect(screen.queryByTestId('library-filter-panel')).toBeNull();

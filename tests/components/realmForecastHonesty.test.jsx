@@ -61,7 +61,13 @@ beforeEach(() => {
       saveId: 'ashford',
       eventType: 'REMOVE_TRADE_GOOD',
       code: 'trade_good_not_found',
-      detail: 'Moon sugar is no longer imported.',
+      detail: 'Moon sugar',
+    }, {
+      queueId: 'queue-2',
+      saveId: 'ashford',
+      eventType: 'OPENED_TRADE_ROUTE',
+      code: 'missing_target',
+      detail: '',
     }],
   });
   harness.forecastDigest.mockReturnValue({
@@ -92,16 +98,29 @@ describe('Realm forecast epistemic boundary', () => {
         .toBe('Projected interval: Month');
     });
     expect(screen.getByText(
-      /Ashford: remove trade good\. Reason: trade good not found/i,
+      "Ashford: Remove trade good. No trade good \"Moon sugar\" moves through the settlement's markets.",
     )).toBeTruthy();
-    expect(screen.getByText(/Moon sugar is no longer imported/i)).toBeTruthy();
+    // A refusal no sentence is written for names the decree alone, never the stored code.
+    expect(screen.getByText('Ashford: Opened trade route.')).toBeTruthy();
     // STYLE-2 SW-12 (ledger D·86): the same two honesty facts, in plain words — where it
     // starts and over what interval, and what it leaves out.
     expect(screen.getByText(/runs the realm forward from where it stands now, over the interval you chose/i)).toBeTruthy();
     expect(screen.getByText(/leaves out the wider\s+ripples of a queued party action, so treat it as guidance, not a promise/i)).toBeTruthy();
 
     const text = document.body.textContent;
+    expect(text).not.toMatch(/Reason:|missing.target/); // anchored: both refusals were read above
     expect(text).not.toMatch(/exact if nothing else changes/i);
     expect(text).not.toMatch(/this is the next tick/i);
+  });
+
+  test('a change of size is told in the sizes\' own words', async () => {
+    harness.forecastDigest.mockReturnValue({
+      members: [{ saveId: 'ashford', name: 'Ashford', populationBefore: 60, populationAfter: 90, tierBefore: 'thorp', tierAfter: 'hamlet', beats: [] }],
+      realm: [],
+      pauseMarkers: [],
+    });
+    render(<RealmForecast campaign={campaign} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Run forecast' }));
+    expect(await screen.findByText(/· Thorpe → Hamlet$/)).toBeTruthy();
   });
 });

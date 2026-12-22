@@ -284,7 +284,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
             <div style={{ fontSize: FS['14'], color: BODY }}>Loading sign-in methods…</div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
-              {LINKABLE.map(({ provider, label }) => {
+              {orderByName(LINKABLE, (p) => p.label).map(({ provider, label }) => {
                 const linked = (identities || []).find(i => i.provider === provider);
                 const busy = identityBusy === provider;
                 return (
@@ -352,3 +352,4 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
     </Section>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 29; at the end of the file, so no cited line moves

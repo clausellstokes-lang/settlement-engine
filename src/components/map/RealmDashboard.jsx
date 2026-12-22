@@ -24,6 +24,7 @@
 
 import { Lock, Sparkles, Globe, Flame, Users, ArrowUp, ArrowRight } from 'lucide-react';
 
+import { useStore } from '../../store/index.js';
 import {
   liveSieges,
   warExhaustionStandings,
@@ -36,6 +37,7 @@ import {
 } from '../../domain/display/warStatus.js';
 import { mobilizationStandings } from '../../domain/display/mobilizationStatus.js';
 import { occupationStandings } from '../../domain/display/occupationStatus.js';
+import { deityNameFromSnapshots } from '../../domain/display/deityNames.js';
 import { hegemonyRead } from '../../domain/display/hegemonyRead.js';
 import { WAR_SHAPED_TYPES } from './WorldPulseData.js';
 import { hasPantheon } from './PantheonPanel.jsx';
@@ -63,15 +65,14 @@ const SEASON_LABEL = { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', fal
 const FAITH_TIER_GLOSS = `Faith ranks by seats won, from ${(PANTHEON_TUNING.TIER_FOR_RANK || []).join(' to ')}.`;
 
 /** The dominant faith — the top deity by seats, with its tier. Null when dormant. */
-function dominantFaith(worldState) {
+function dominantFaith(worldState, settlements) {
   if (!worldState?.pantheon || typeof worldState.pantheon !== 'object') return null;
   const entries = Object.keys(worldState.pantheon).map(id => ({ id, ...(worldState.pantheon[id] || {}) }));
   if (!entries.length) return null;
   entries.sort((a, b) => (Number(b.seats) || 0) - (Number(a.seats) || 0) || (String(a.id) < String(b.id) ? -1 : 1));
   const top = entries[0];
-  const tail = String(top.id).split(/[:_]/).filter(Boolean).pop() || String(top.id);
   return {
-    name: tail.charAt(0).toUpperCase() + tail.slice(1),
+    name: deityNameFromSnapshots(settlements, top.id),
     tier: top.tier || 'cult',
     seats: Number(top.seats) || 0,
   };
@@ -234,6 +235,7 @@ export default function RealmDashboard({
   campaign, canManageCampaigns, tier, onUpgrade, onSignIn, nameById,
   onCreateCampaign, onSelectCampaign, hasCampaigns = false,
 }) {
+  const savedSettlements = useStore(s => s.savedSettlements);
   // Locked preview for anon / free — REACHABLE, not hidden.
   const mobile = useIsMobile();
   if (!canManageCampaigns) {
@@ -262,7 +264,7 @@ export default function RealmDashboard({
   const sieges = liveSieges({ worldState, regionalGraph });
   const weary = warExhaustionStandings(worldState);
   const weariest = weary.slice().sort((a, b) => b.warExhaustion - a.warExhaustion)[0] || null;
-  const faith = hasPantheon(campaign) ? dominantFaith(worldState) : null;
+  const faith = hasPantheon(campaign) ? dominantFaith(worldState, savedSettlements) : null;
   // DM-only Realm dashboard (canManageCampaigns gate) ⇒ includeCovert is safe here.
   const mobilizing = mobilizationStandings({ worldState, includeCovert: true });
   const occupations = occupationStandings({ worldState });
@@ -414,7 +416,7 @@ export default function RealmDashboard({
           label="Spheres of influence"
           value={hegemony.spheres.length ? hegemony.spheres.length : '–'}
           sub={topSphere ? topSphere.brief : 'No hegemony has formed'}
-          subTitle="A settlement that holds three or more others as tributaries, subjects, or puppets forms a sphere: an empire in all but name. Its name is the DM's to give."
+          subTitle="A settlement that holds three or more others as tributaries, subjects or puppets forms a sphere: an empire in all but name."
         />
       </div>
 

@@ -89,7 +89,7 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
             </Text>
             {r.terrainAdvantages?.length > 0 ? (
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 3 }}>
-                {r.terrainAdvantages.map((t, i) => (
+                {orderByName(r.terrainAdvantages, (t) => goodNamePrinted(resourceDisplayName(t))).map((t, i) => (
                   // THE RESOURCE LABEL SEAM (ODQ §934.22 item 2): these lists hold a MIX of
                   // authored phrases, bare commodity words and raw RESOURCE_DATA keys, and
                   // `humanize` could only GUESS a spelling from the key ('Hot Springs
@@ -109,7 +109,7 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
             </Text>
             {r.terrainCriticals?.length > 0 ? (
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 3 }}>
-                {r.terrainCriticals.map((t, i) => (
+                {orderByName(r.terrainCriticals, (t) => goodNamePrinted(resourceDisplayName(t))).map((t, i) => (
                   <Tag key={`crit-${i}`} tone="bad">{goodNamePrinted(resourceDisplayName(t))}</Tag>
                 ))}
               </View>
@@ -129,7 +129,7 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
             WHAT THE LAND OFFERS
           </Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }}>
-            {r.economicStrengths.map((s, i) => (
+            {orderByName(r.economicStrengths, (s) => String(label(s) || '')).map((s, i) => (
               <Pill key={`es-${i}`} tone="good">{label(s)}</Pill>
             ))}
           </View>
@@ -199,7 +199,7 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
               kicker="Commodities available"
               hint="processed or refined in this settlement"
               tone="muted"
-              items={r.availableCommodities}
+              items={orderByName(r.availableCommodities, (it) => (Object.hasOwn(RESOURCE_DISPLAY_LABELS, it) ? RESOURCE_DISPLAY_LABELS[it] : humanize(goodNamePrinted(label(it)))))}
             />
           )}
         </View>
@@ -218,7 +218,7 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
                 CRITICAL
               </Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 3 }}>
-                {importsCritical.map((imp, i) => (
+                {orderByName(importsCritical, (imp) => String(label(imp) || '')).map((imp, i) => (
                   <Tag key={`ci-${i}`} tone="bad">{label(imp)}</Tag>
                 ))}
               </View>
@@ -230,7 +230,7 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
                 RECOMMENDED
               </Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 3 }}>
-                {importsRecommended.map((imp, i) => (
+                {orderByName(importsRecommended, (imp) => String(label(imp) || '')).map((imp, i) => (
                   <Tag key={`ri-${i}`} tone="muted">{label(imp)}</Tag>
                 ))}
               </View>
@@ -246,8 +246,7 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
           <Text style={{ ...type.label, color: palette.good, fontSize: pt['8'], marginBottom: 3 }}>
             EXPORT POTENTIAL
           </Text>
-          {[...r.exportPotential]
-            .sort((a, b) => orderRank(b?.value) - orderRank(a?.value))
+          {orderByName(r.exportPotential, (e) => humanize(e?.product || e?.good || e?.name) || '')
             .map((e, i) => {
               const v = (e?.value || 'medium').toLowerCase();
               const tone = VALUE_TONE[v] || 'muted';
@@ -290,7 +289,7 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
           <Text style={{ ...type.label, color: palette.cool, fontSize: pt['8'], marginBottom: 3 }}>
             TERRAIN EFFECTS
           </Text>
-          {r.terrainEffects.map((te, i) => {
+          {orderByName(r.terrainEffects, (te) => (te && typeof te === 'object' ? humanize(te.feature || te.terrain || te.name || '') : String(te))).map((te, i) => {
             const feature = typeof te === 'object' ? (te?.feature || te?.terrain || te?.name) : null;
             const effect  = typeof te === 'object' ? (te?.effect || te?.description) : String(te);
             return (
@@ -414,7 +413,7 @@ function ChainGroup({ title, tone, rows }) {
           {rows.length}
         </Text>
       </View>
-      {rows.map((c, i) => (
+      {orderByName(rows, (c) => humanize(c.resource)).map((c, i) => (
         <ChainRow
           key={`c-${title}-${i}`}
           resource={humanize(c.resource)}
@@ -472,12 +471,5 @@ function ResourceRow({ kicker, hint, tone, items, customNames = [] }) {
   );
 }
 
-function orderRank(v) {
-  const k = (v || 'medium').toLowerCase();
-  if (k === 'very high') return 4;
-  if (k === 'high') return 3;
-  if (k === 'medium') return 2;
-  return 1;
-}
-
 export default ResourcesProduction;
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

@@ -185,7 +185,7 @@ export function WorldMapOverlays({
         open={!!importConfirm}
         tone="warning"
         title="Import this image as the map?"
-        body="The image becomes the map's surface. This disables the generated terrain features and charted trails, and overwrites the current map. You can revert with Undo or by reverting to the generated terrain."
+        body="The image takes the place of the land you see, and the Terrain and Routes tools are turned off. “Clear image” brings the land back."
         confirmLabel="Import image"
         onConfirm={performImportImage}
         onCancel={cancelImportImage}

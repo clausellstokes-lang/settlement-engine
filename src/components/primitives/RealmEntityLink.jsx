@@ -1,4 +1,4 @@
-import { LOOK_LINK_STYLE } from '../../design/organic/lookLink.js';
+import InlineLink from './InlineLink.jsx';
 import { useRealmEntities } from '../map/RealmEntityContext.jsx';
 
 /**
@@ -8,8 +8,8 @@ import { useRealmEntities } from '../map/RealmEntityContext.jsx';
  * settlement's dossier (see useRealmEntityNav.navigateToRealmEntity).
  *
  * The realm analogue of the dossier's EntityLink. Same discipline:
- *   - navigation is a JS route + focus, not an href, so it is a <button> styled
- *     as an inline link (keyboard-native: a real button fires on Enter/Space);
+ *   - navigation is a JS route + focus, not an href, so it is the one inline part
+ *     (InlineLink.jsx: Enter and Space press it);
  *   - a level with `linked: false`, or one rendered with no realm web/navigator
  *     in context, degrades to PLAIN TEXT — never a dead link.
  *
@@ -39,26 +39,13 @@ export default function RealmEntityLink({ settlementSaveId, entityId = null, lab
     .join(':');
 
   return (
-    <button
-      type="button"
+    <InlineLink
       aria-label={`Go to ${text}`}
       data-realm-entity-key={returnKey}
-      onClick={activate}
-      style={{
-        display: 'inline',
-        padding: 0,
-        margin: 0,
-        border: 'none',
-        background: 'none',
-        font: 'inherit',
-        fontSize: 'inherit',
-        ...LOOK_LINK_STYLE,
-        cursor: 'pointer',
-        WebkitTapHighlightColor: 'transparent',
-        ...style,
-      }}
+      onPress={activate}
+      style={style}
     >
       {text}
-    </button>
+    </InlineLink>
   );
 }

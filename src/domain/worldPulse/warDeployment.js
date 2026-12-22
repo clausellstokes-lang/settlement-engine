@@ -1270,7 +1270,7 @@ export function evaluateWarLayer({ snapshot, worldState, rng, tick = 0, now = nu
         + (overCommitted ? ` sent ${wildly ? 'far ' : ''}more soldiers than the march needs.` : ` sent ${wildly ? 'far ' : ''}too few soldiers for the march.`));
     }
     if (!coalitionDecision && Number.isFinite(seededRec?.deployedQuality) && seededRec.deployedQuality !== 1) {
-      deployReasons.push("Thin war-supply degraded the army's kit before it ever marched.");
+      deployReasons.push('Supplies ran short, and the army marched badly equipped.');
     }
     // W-PEACE-1 §14.4: the march's receipt NAMES its typed casus (empty when the
     // peace-engine gate is dark ⇒ the dormant outcome is byte-identical).
@@ -1278,7 +1278,7 @@ export function evaluateWarLayer({ snapshot, worldState, rng, tick = 0, now = nu
       // TE-HERALD-1: the ranking score rides `seededRecord.casusReasons` on the
       // deployment record; the receipt is the sentence, and it always said the thing
       // the score only ordered.
-      deployReasons.push(`Casus belli: ${c.type}. ${c.receipt}`);
+      deployReasons.push(String(c.receipt));
     }
     outcomes.push({
       id: `world_outcome.strategy_deploy.${stablePart(fromId)}.${stablePart(chosenTarget)}.${tick}`,

@@ -56,7 +56,8 @@ function readLegal(T) {
 }
 
 /** The threat bars of the Defense tab: { label, word, i, under: [{ i, text }] } (the lines printed under a bar until the next). */
-const BAR_LABELS = ['Beasts & Monsters', 'Invasion & War', 'Internal Security', 'Economic Survival', 'Disasters & Famine'];
+const BAR_LABELS = ['Beasts & Monsters', 'Invasion & War', 'Internal Security', 'Economic Survival', 'Disasters & Famine',
+  'Beasts and monsters', 'Invasion and war', 'Internal security', 'Economic survival', 'Disasters and famine']; // as the page prints them (LISTS 2, W3)
 function readBars(T) {
   const def = T.tabs['Systems/Defense'] || [];
   const out = [];

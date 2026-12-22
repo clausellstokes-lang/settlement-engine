@@ -33,7 +33,7 @@ export default function DisclosureHeader({ open, onToggle, regionId, title, summ
       }}
     >
       <span aria-hidden style={{ color: GOLD, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950 }}>
-        {open ? '▾' : '▸'}
+        {open ? '▾' : '▴'}
       </span>
       <span style={{ minWidth: 0, flex: 1 }}>
         <span style={{ display: 'block', color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950 }}>

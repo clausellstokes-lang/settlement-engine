@@ -9,7 +9,7 @@
 
 import { registerStep } from '../pipeline.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
-import { getCompatibleResources, getDefaultResources } from '../terrainHelpers.js';
+import { getCompatibleResources, getDefaultResources, getResourceTerrain } from '../terrainHelpers.js';
 import { recordTrace } from '../../domain/trace.js';
 import { customDeps } from '../../lib/dependencyEngine.js';
 import { slugify } from '../../lib/customRegistry.js';
@@ -125,8 +125,8 @@ registerStep('resolveResources', {
 
   if (config.nearbyResourcesRandom !== false) {
     // Random mode
-    const terrainOverride = resolvedTerrain
-      || (config.terrainOverride && config.terrainOverride !== 'auto' ? config.terrainOverride : null);
+    // PORTS 1: with no terrain chosen or drawn, a route that names its own (port, river, mountain pass) gives it.
+    const terrainOverride = getResourceTerrain(tradeRoute, resolvedTerrain || config.terrainOverride);
     const compatible = getCompatibleResources(tradeRoute, terrainOverride)
       .filter(r => r.compatible).map(r => r.key);
 
@@ -204,9 +204,8 @@ registerStep('resolveResources', {
     const magicOn = generationContext.worldLaw.magicFunctions();
     // COHERENCE-AGREE-6, committed by COHERENCE-AGREE-7 (REVIEW-AGREE-2 F5 (b), P3): the refill never fills a slot with
     // a member the town's terrain refuses (RESOURCE_DATA[key].requiresTerrain: the mountain pass on the mountains). The
-    // pool above does not read the key. The terrain is the RECORD's (`resolveConfig`'s `terrainType`): on a route the
-    // terrain is derived from (terrain left on 'auto', a "Mountain Pass" route) the step's own `terrainOverride` is
-    // null while the town stands on the mountains.
+    // pool above does not read the key. The terrain is the RECORD's (`resolveConfig`'s `terrainType`): on a road,
+    // a crossroads or an isolated town left on 'auto' the step's own `terrainOverride` is null while the record prints one.
     const admitsTerrain = (key) => {
       const terrains = /** @type {{ requiresTerrain?: string[] } | undefined} */ (RESOURCE_DATA[key])?.requiresTerrain;
       return !Array.isArray(terrains) || terrains.includes(String(terrainType));
@@ -271,8 +270,7 @@ registerStep('resolveResources', {
     // random branch does (terrainOverride derivation above) — otherwise every
     // terrain-specific resource the UI offered (desert/mountain, water unlocks) is
     // incompatible when terrain is null and silently dropped at generation.
-    const manualTerrain = resolvedTerrain
-      || (config.terrainOverride && config.terrainOverride !== 'auto' ? config.terrainOverride : null);
+    const manualTerrain = getResourceTerrain(tradeRoute, resolvedTerrain || config.terrainOverride);
     const allCompatible = getCompatibleResources(tradeRoute, manualTerrain).filter(r => r.compatible).map(r => r.key);
     const legacyList = config.nearbyResources ?? getDefaultResources(tradeRoute);
 

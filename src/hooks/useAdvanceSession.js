@@ -85,7 +85,7 @@ function withProgressBeat(session, detail = {}) {
   };
 }
 
-export function useAdvanceSession({ activeCampaignId, worldPulseInterval, openInspectorAt, showToast, campaign = null }) {
+export function useAdvanceSession({ activeCampaignId, worldPulseInterval, openInspectorAt, showToast, campaign = null, setAdvanceConfirm }) {
   const advanceCampaignWorld = useStore(s => s.advanceCampaignWorld);
   const resolveIntervalMajors = useStore(s => s.resolveIntervalMajors);
   const undoLastPulse = useStore(s => s.undoLastPulse);
@@ -184,14 +184,14 @@ export function useAdvanceSession({ activeCampaignId, worldPulseInterval, openIn
           // bare 'could not advance' (which would invite a re-advance / double-tick).
           showToast('error', 'The realm advanced here, but the change has not finished saving to the cloud. Reload to confirm once your connection recovers.');
         } else if (!gathering) {
-          showToast('success', `Realm advanced: ${publicAutoAppliedCount(result)} drift, ${result.proposals.length} proposal(s)`);
+          showToast('success', `Time advanced. Changes in the realm: ${publicAutoAppliedCount(result)}.`);
         }
       } else {
         if (result?.reason) console.warn('[WorldMap] advance realm reason:', result.reason);
         showToast(
           'error',
           ADVANCE_ERROR_TEXT[result?.reason] || 'The realm could not advance. Try again in a moment.',
-          result?.reason === 'world_not_canonized' ? { label: 'Canonize the world', onClick: () => openInspectorAt('adjudication') } : null,
+          result?.reason === 'world_not_canonized' ? { label: 'Canonize the realm', onClick: () => setAdvanceConfirm?.(true) } : null,
         );
       }
     } catch (err) {
@@ -201,7 +201,7 @@ export function useAdvanceSession({ activeCampaignId, worldPulseInterval, openIn
       unsubscribeProgress();
       if (!paused) setAdvanceSession(IDLE);
     }
-  }, [activeCampaignId, advanceSession.phase, advanceCampaignWorld, worldPulseInterval, openInspectorAt, showToast, worldTick]);
+  }, [activeCampaignId, advanceSession.phase, advanceCampaignWorld, worldPulseInterval, openInspectorAt, showToast, worldTick, setAdvanceConfirm]);
 
   // RESUME — apply the DM's verdicts on the batched majors and continue the
   // remaining ticks. `decisions` is the per-major verdict keyed by outcome id ({}
@@ -243,13 +243,13 @@ export function useAdvanceSession({ activeCampaignId, worldPulseInterval, openIn
   // store reverts the whole interval). Multi-step while session snapshots remain.
   const handleUndoRealm = useCallback(async () => {
     if (!activeCampaignId || advanceSession.phase !== 'idle') return;
-    setAdvanceSession({ phase: 'running', ticksDone: 0, ticksTotal: 0 });
+    setAdvanceSession({ phase: 'running', ticksDone: 0, ticksTotal: 0, undoing: true });
     try {
       const ok = await undoLastPulse(activeCampaignId);
       showToast(ok ? 'success' : 'info', ok ? 'Reverted the last realm advance' : 'Nothing to undo');
     } catch (err) {
       console.warn('[WorldMap] undo advance failed', err);
-      showToast('error', `Undo failed: ${err.message || err}`);
+      showToast('error', 'The advance could not be undone. Try again.');
     } finally {
       setAdvanceSession(IDLE);
     }
@@ -266,7 +266,7 @@ export function useAdvanceSession({ activeCampaignId, worldPulseInterval, openIn
       showToast('success', 'World canonized. Its history begins now: advance when ready.');
     } catch (err) {
       console.warn('[WorldMap] canonize world failed', err);
-      showToast('error', `Canonize failed: ${err?.message || err}`);
+      showToast('error', 'The realm could not be canonized. Try again.');
     } finally {
       setCanonizeBusy(false);
     }

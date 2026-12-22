@@ -26,14 +26,44 @@
   },
   {
    "kind": "button",
-   "name": "Merchants’ haven",
-   "text": "Merchants’ haven",
+   "name": "Arcane academy",
+   "text": "Arcane academy",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Trade crossroads",
-   "text": "Trade crossroads",
+   "name": "Mage city",
+   "text": "Mage city",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Monster hunters’ lodge",
+   "text": "Monster hunters’ lodge",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Safe province capital",
+   "text": "Safe province capital",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Criminal haven",
+   "text": "Criminal haven",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Lawless frontier",
+   "text": "Lawless frontier",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Merchants’ haven",
+   "text": "Merchants’ haven",
    "pressed": "false"
   },
   {
@@ -44,14 +74,14 @@
   },
   {
    "kind": "button",
-   "name": "Military fortress",
-   "text": "Military fortress",
+   "name": "Trade crossroads",
+   "text": "Trade crossroads",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Frontier outpost",
-   "text": "Frontier outpost",
+   "name": "Beset by creatures",
+   "text": "Beset by creatures",
    "pressed": "false"
   },
   {
@@ -62,8 +92,20 @@
   },
   {
    "kind": "button",
-   "name": "Beset by creatures",
-   "text": "Beset by creatures",
+   "name": "Frontier outpost",
+   "text": "Frontier outpost",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Military fortress",
+   "text": "Military fortress",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Crusader chapter",
+   "text": "Crusader chapter",
    "pressed": "false"
   },
   {
@@ -76,48 +118,6 @@
    "kind": "button",
    "name": "Holy sanctuary",
    "text": "Holy sanctuary",
-   "pressed": "false"
-  },
-  {
-   "kind": "button",
-   "name": "Crusader chapter",
-   "text": "Crusader chapter",
-   "pressed": "false"
-  },
-  {
-   "kind": "button",
-   "name": "Mage city",
-   "text": "Mage city",
-   "pressed": "false"
-  },
-  {
-   "kind": "button",
-   "name": "Arcane academy",
-   "text": "Arcane academy",
-   "pressed": "false"
-  },
-  {
-   "kind": "button",
-   "name": "Monster hunters’ lodge",
-   "text": "Monster hunters’ lodge",
-   "pressed": "false"
-  },
-  {
-   "kind": "button",
-   "name": "Lawless frontier",
-   "text": "Lawless frontier",
-   "pressed": "false"
-  },
-  {
-   "kind": "button",
-   "name": "Criminal haven",
-   "text": "Criminal haven",
-   "pressed": "false"
-  },
-  {
-   "kind": "button",
-   "name": "Safe province capital",
-   "text": "Safe province capital",
    "pressed": "false"
   },
   {
@@ -157,12 +157,12 @@
    "name": "Trade route",
    "options": [
     "Random",
-    "Road",
-    "River",
-    "Port",
     "Crossroads",
-    "Isolated",
-    "Mountain pass"
+    "Mountain pass",
+    "Port",
+    "River",
+    "Road",
+    "Isolated"
    ],
    "value": "Random"
   },
@@ -176,13 +176,13 @@
    "name": "Terrain",
    "options": [
     "From the trade route",
+    "Coastal",
+    "Desert",
     "Farmland",
     "Forest",
-    "Rolling hills",
-    "River valley",
-    "Coastal",
     "Mountain",
-    "Desert"
+    "River valley",
+    "Rolling hills"
    ],
    "value": "From the trade route"
   },
@@ -197,17 +197,19 @@
    "options": [
     "Random",
     "Mixed",
-    "Germanic-inspired",
-    "Latin-inspired",
-    "Celtic-inspired",
     "Arabic-inspired",
+    "Celtic-inspired",
+    "East-African-inspired",
+    "East-Asian-inspired",
+    "Germanic-inspired",
+    "Greek-inspired",
+    "Latin-inspired",
+    "Mesoamerican-inspired",
     "Norse-inspired",
     "Slavic-inspired",
-    "East-Asian-inspired",
-    "Mesoamerican-inspired",
     "South-Asian-inspired",
     "Steppe-inspired",
-    "Greek-inspired"
+    "West-African-inspired"
    ],
    "value": "Random"
   },
@@ -294,14 +296,44 @@
   },
   {
    "kind": "button",
-   "name": "Merchants’ haven",
-   "text": "Merchants’ haven",
+   "name": "Arcane academy",
+   "text": "Arcane academy",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Trade crossroads",
-   "text": "Trade crossroads",
+   "name": "Mage city",
+   "text": "Mage city",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Monster hunters’ lodge",
+   "text": "Monster hunters’ lodge",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Safe province capital",
+   "text": "Safe province capital",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Criminal haven",
+   "text": "Criminal haven",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Lawless frontier",
+   "text": "Lawless frontier",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Merchants’ haven",
+   "text": "Merchants’ haven",
    "pressed": "false"
   },
   {
@@ -312,14 +344,14 @@
   },
   {
    "kind": "button",
-   "name": "Military fortress",
-   "text": "Military fortress",
+   "name": "Trade crossroads",
+   "text": "Trade crossroads",
    "pressed": "false"
   },
   {
    "kind": "button",
-   "name": "Frontier outpost",
-   "text": "Frontier outpost",
+   "name": "Beset by creatures",
+   "text": "Beset by creatures",
    "pressed": "false"
   },
   {
@@ -330,8 +362,20 @@
   },
   {
    "kind": "button",
-   "name": "Beset by creatures",
-   "text": "Beset by creatures",
+   "name": "Frontier outpost",
+   "text": "Frontier outpost",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Military fortress",
+   "text": "Military fortress",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Crusader chapter",
+   "text": "Crusader chapter",
    "pressed": "false"
   },
   {
@@ -344,48 +388,6 @@
    "kind": "button",
    "name": "Holy sanctuary",
    "text": "Holy sanctuary",
-   "pressed": "false"
-  },
-  {
-   "kind": "button",
-   "name": "Crusader chapter",
-   "text": "Crusader chapter",
-   "pressed": "false"
-  },
-  {
-   "kind": "button",
-   "name": "Mage city",
-   "text": "Mage city",
-   "pressed": "false"
-  },
-  {
-   "kind": "button",
-   "name": "Arcane academy",
-   "text": "Arcane academy",
-   "pressed": "false"
-  },
-  {
-   "kind": "button",
-   "name": "Monster hunters’ lodge",
-   "text": "Monster hunters’ lodge",
-   "pressed": "false"
-  },
-  {
-   "kind": "button",
-   "name": "Lawless frontier",
-   "text": "Lawless frontier",
-   "pressed": "false"
-  },
-  {
-   "kind": "button",
-   "name": "Criminal haven",
-   "text": "Criminal haven",
-   "pressed": "false"
-  },
-  {
-   "kind": "button",
-   "name": "Safe province capital",
-   "text": "Safe province capital",
    "pressed": "false"
   },
   {
@@ -425,12 +427,12 @@
    "name": "Trade route",
    "options": [
     "Random",
-    "Road",
-    "River",
-    "Port",
     "Crossroads",
-    "Isolated",
-    "Mountain pass"
+    "Mountain pass",
+    "Port",
+    "River",
+    "Road",
+    "Isolated"
    ],
    "value": "Random"
   },
@@ -444,13 +446,13 @@
    "name": "Terrain",
    "options": [
     "From the trade route",
+    "Coastal",
+    "Desert",
     "Farmland",
     "Forest",
-    "Rolling hills",
-    "River valley",
-    "Coastal",
     "Mountain",
-    "Desert"
+    "River valley",
+    "Rolling hills"
    ],
    "value": "From the trade route"
   },
@@ -470,17 +472,19 @@
    "options": [
     "Random",
     "Mixed",
-    "Germanic-inspired",
-    "Latin-inspired",
-    "Celtic-inspired",
     "Arabic-inspired",
+    "Celtic-inspired",
+    "East-African-inspired",
+    "East-Asian-inspired",
+    "Germanic-inspired",
+    "Greek-inspired",
+    "Latin-inspired",
+    "Mesoamerican-inspired",
     "Norse-inspired",
     "Slavic-inspired",
-    "East-Asian-inspired",
-    "Mesoamerican-inspired",
     "South-Asian-inspired",
     "Steppe-inspired",
-    "Greek-inspired"
+    "West-African-inspired"
    ],
    "value": "Random"
   },
@@ -497,6 +501,11 @@
   },
   {
    "kind": "input:checkbox",
+   "name": "Allow hard-drug trade and use",
+   "checked": true
+  },
+  {
+   "kind": "input:checkbox",
    "name": "Allow human trafficking",
    "checked": false
   },
@@ -509,11 +518,6 @@
    "kind": "input:checkbox",
    "name": "Allow torture",
    "checked": false
-  },
-  {
-   "kind": "input:checkbox",
-   "name": "Allow hard-drug trade and use",
-   "checked": true
   },
   {
    "kind": "select",

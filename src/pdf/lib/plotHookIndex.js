@@ -9,7 +9,8 @@
  * number the reader finds. A hook this index cannot place keeps its full text where it is.
  */
 import { groupPlotHooksBySourcePage } from '../../domain/dossier/plotHooks.js';
-import { hookText } from './format.js';
+import { hookText, humanize } from './format.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 /** @param {unknown} text @returns {string} */
 function key(text) {
@@ -18,14 +19,15 @@ function key(text) {
 
 /**
  * The Plot Hooks chapter's groups as it prints them: one per source page, each list holding
- * only the hooks with text, in the collector's order.
+ * only the hooks with text. The pages A to Z, the sources A to Z in each, a source's hooks in the collector's order (LISTS
+ * 172), sorted here and not in the chapter, for the number the Tonight chapter prints is read here too.
  * @template {{ hook?: unknown, category?: unknown, sourceName?: unknown }} R
  * @param {ReadonlyArray<R>} all  the view model's `hooks.all`
  * @returns {Array<{ page: { id: string, label: string }, list: R[] }>}
  */
 export function plotHookPrintGroups(all) {
-  return groupPlotHooksBySourcePage((all || []).map((row) => ({ row, category: row.category, source: row.sourceName })))
-    .map(({ page, hooks }) => ({ page, list: hooks.map((m) => m.row).filter((h) => hookText(h?.hook).trim().length > 0) }))
+  return orderByName(groupPlotHooksBySourcePage((all || []).map((row) => ({ row, category: row.category, source: row.sourceName }))), (g) => g.page.label)
+    .map(({ page, hooks }) => ({ page, list: orderByName(hooks.map((m) => m.row).filter((h) => hookText(h?.hook).trim().length > 0), (h) => humanize(String(h?.sourceName ?? ''))) }))
     .filter((g) => g.list.length > 0);
 }
 

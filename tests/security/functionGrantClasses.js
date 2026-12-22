@@ -121,6 +121,12 @@
  * _plain_letters(text) and _closed_strings_plain_cut(jsonb,text[],text[]), and the two tables 258 keeps under a second name, _gallery_case_pairs(text)
  * and _page_fold_pairs(text), NOBODY (revoked from public, anon and authenticated; they run only inside the shared readers, as their owner). The
  * functions 258 re-states keep their rows. NOBODY +6.
+ * FIX 9 (2026-12-22), by hand, by the grants migration 259 states: the one table and what reads it, the cut of a single text and of a line that
+ * repeats one, the words that follow a power's new name, and the three functions 259 keeps under a second name (`..._as_laid`), NOBODY (each
+ * revoked from public, anon and authenticated); _dossier_edits_moved() TRIGGER (revoked likewise); _own_words_cards(jsonb) is dropped. The
+ * functions 259 re-states keep their rows. NOBODY +14, TRIGGER +1.
+ * FIX 9 (2026-12-22), by hand, by the grants migration 260 states: the two tables of a hidden power's lines and houses, the seven functions
+ * that read them and the face under its second name, NOBODY (revoked likewise). The functions 260 re-states keep their rows. NOBODY +10.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -161,6 +167,8 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_closed_cards(settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_cards_cut(jsonb,text[])": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_cards_cut(jsonb,text[],boolean)": 'NOBODY', // 225 (F2-B, EDIT MODE 11)
+  "_closed_addresses_cut_as_laid(jsonb,text[],jsonb)": 'NOBODY', // 259
+  "_closed_cards_cut_as_laid(jsonb,text[],boolean)": 'NOBODY', // 259
   "_closed_chronicle_cut(jsonb,jsonb,text[])": 'NOBODY', // 225 (the chronicle, EDIT MODE 13)
   "_closed_house_forms(jsonb,text[])": 'NOBODY', // 225 (the chronicle widened, EDIT MODE 14)
   "_closed_houses_cut(jsonb,text[],text[],boolean,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
@@ -170,6 +178,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_closed_names_cut(jsonb,text[])": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_strings_cut(jsonb,text[],text[])": 'NOBODY', // 225 ((B), EDIT MODE 15)
   "_closed_strings_plain_cut(jsonb,text[],text[])": 'NOBODY', // 258
+  "_closed_texts_cut(jsonb,jsonb,text[])": 'NOBODY', // 259
   "_consume_action_rate_limit(uuid,text,integer)": 'NOBODY',
   "_content_canonical_json(jsonb)": 'NOBODY',
   "_content_environment_valid(jsonb)": 'NOBODY',
@@ -199,12 +208,19 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_deletion_request_guard()": 'TRIGGER', // 238
   "_dossier_edits_check()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_dossier_edits_guard()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_dossier_edits_moved()": 'TRIGGER', // 259
   "_dossier_carry_cards()": 'TRIGGER', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "_dossier_people_kept()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_edit_field_path(jsonb,text,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_edit_item_mark(text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_edit_item_words(jsonb,text)": 'NOBODY', // 259
+  "_edit_marks(jsonb,text[],boolean)": 'NOBODY', // 259
+  "_edit_marks_moved(jsonb,jsonb)": 'NOBODY', // 259
   "_edit_part_at(jsonb,text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_edit_part_fields(text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_edit_part_key(text)": 'NOBODY', // 259
+  "_edit_part_places(jsonb,text[])": 'NOBODY', // 259
+  "_edit_parts()": 'NOBODY', // 259
   "_eye_after(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_eye_press(uuid,text[],boolean)": 'NOBODY', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "_founder_transfer_cron_should_dispatch(jsonb)": 'SERVER',
@@ -293,10 +309,11 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_page_fold(text)": 'NOBODY', // 225 (the chronicle widened, EDIT MODE 14)
   "_page_fold_pairs(text)": 'NOBODY', // 258 (225's table)
   "_picture_has_room(text,text)": 'USER', // 249: the two restrictive rules on storage.objects ask it as the account that writes
-  "_own_words_cards(jsonb)": 'NOBODY', // 248
   "_own_words_link(text)": 'NOBODY', // 248
+  "_own_words_moved(jsonb,jsonb,jsonb)": 'NOBODY', // 259
   "_own_words_names_house(text,text[],text[])": 'NOBODY', // 248
   "_own_words_placed(jsonb,settlements,text[],text)": 'NOBODY', // 248 (the maker's words in place of the forged words)
+  "_own_words_renamed(jsonb,jsonb)": 'NOBODY', // 259
   "_own_words_signs(text)": 'NOBODY', // 248
   "_own_words_served(text,text[],text[],text[],boolean)": 'NOBODY', // 248
   "_own_words_text(text)": 'NOBODY', // 248
@@ -312,7 +329,9 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_face_halls(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_holder(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_housed(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_id_told(text,text[],text,boolean)": 'NOBODY', // 254 (the second chair's session, 2026-12-22: an id told by its parts)
   "_reader_face_ids(jsonb,jsonb,text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_left(jsonb)": 'NOBODY', // 254 (the second chair's session, 2026-12-22: what may be left of a name kept back by hand)
   "_reader_face_links(text,jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_many(text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_maps(jsonb[],jsonb[],boolean[])": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
@@ -338,6 +357,17 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_face_told(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_word(text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_faced_row(settlements,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_faced_row_as_laid(settlements,boolean)": 'NOBODY', // 259
+  "_reader_base_kind(jsonb)": 'NOBODY', // 260
+  "_reader_face_as_laid(jsonb,jsonb,boolean)": 'NOBODY', // 260
+  "_reader_holder_house_names(jsonb)": 'NOBODY', // 260
+  "_reader_holder_houses()": 'NOBODY', // 260
+  "_reader_houses_unsaid(jsonb,text[])": 'NOBODY', // 260
+  "_reader_lives_by(jsonb,text[])": 'NOBODY', // 260
+  "_reader_people_kept(jsonb)": 'NOBODY', // 260
+  "_reader_rival_notes()": 'NOBODY', // 260
+  "_reader_rivals_unsaid(jsonb,jsonb)": 'NOBODY', // 260
+  "_reader_row_kinds(jsonb)": 'NOBODY', // 260
   "_reader_power_keys()": 'NOBODY', // 227 (F1; the chair's named order of 2026-12-21: revoked from public, anon and authenticated)
   "_served_shares(jsonb)": 'NOBODY', // 250
   "_reader_seat(jsonb,jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
@@ -349,6 +379,9 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_shared_row_as_laid(settlements,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_shared_veil_frozen_as_laid(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_shared_veil_whole_as_laid(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_stamped_texts_cut(jsonb,jsonb,boolean)": 'NOBODY', // 259
+  "_text_repeats(jsonb,text[],text[])": 'NOBODY', // 259
+  "_text_repeats_cut(jsonb,text[],jsonb,jsonb,jsonb)": 'NOBODY', // 259
   "_without_push_lines(jsonb,text[])": 'NOBODY', // 227 (F1; likewise)
   "_page_house_forms(jsonb)": 'NOBODY', // 225 ((B), EDIT MODE 15)
   "_party_link_served(settlements)": 'NOBODY',

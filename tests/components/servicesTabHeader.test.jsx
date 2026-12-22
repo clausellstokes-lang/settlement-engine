@@ -66,7 +66,7 @@ describe('ServicesTab — the header strip', () => {
     // "missing" chip, no Category Status grid with "not available" cards, no coaching
     // sentence after it, no "No impairments" chip, no footer repeating the strip.
     const text = container.textContent;
-    expect(text).toContain('Not available for a town: Food & Drink, Goods & Crafts, Information.');
+    expect(text).toContain('Not available for a town: Food and drink, Goods and crafts, Information.');
     expect(text.split('Not available').length - 1, 'the absence is said more than once').toBe(1);
     for (const cut of ['3 missing', 'Category Status', 'not available', 'No impairments',
       'look elsewhere', '4 services · 3 categories', '4 services across 3 categories']) {

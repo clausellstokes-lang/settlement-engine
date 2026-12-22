@@ -181,7 +181,7 @@ export default function DeityAssignmentPanel() {
                 {td('assign.clearAll')}
               </Button>
             </div>
-            {cults.map((c) => (
+            {orderByName(cults, (c) => c.name).map((c) => (
               <div key={String(c._deityRef || c.name)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, fontSize: proseFontSize(FS.micro, mobile), color: SECOND, lineHeight: 1.4 }}>
                 <span><strong style={{ color: INK }}>{c.name}</strong>{snapLine(c) ? ` · ${snapLine(c)}` : ''}</span>
                 <Button variant="ghost" size="sm" aria-label={`${td('assign.remove')} ${c.name}`} onClick={() => imposeCult?.(null, String(c._deityRef || c.name || ''))} style={{ minHeight: 0, padding: '0 6px', color: DEITY_ACCENT }}>
@@ -213,8 +213,7 @@ export default function DeityAssignmentPanel() {
           <Button variant="ghost" size="sm" disabled={!purchasesAreOpen} onClick={() => navigate('pricing')} style={{ background: 'none', border: 'none', padding: 0, minHeight: 0, color: DEITY_ACCENT, fontWeight: 800, ...(purchasesAreOpen ? null : { flexWrap: 'wrap' }) }}>
             {td('assign.upsellCta')}
             {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
-          </Button>{' '}
-          {td('assign.upsellTail')}
+          </Button>
         </div>
       </div>
     );
@@ -270,10 +269,10 @@ export default function DeityAssignmentPanel() {
             style={selectStyle}
           >
             <option value="">{td('assign.noPatron')}</option>
-            {options.map((d) => <option key={d.refId} value={d.refId}>{d.name}</option>)}
+            {orderByName(options, (d) => d.name).map((d) => <option key={d.refId} value={d.refId}>{d.name}</option>)}
             {worldOptions.length > 0 && (
               <optgroup data-testid="world-faiths-group" label={td('assign.worldFaithsGroup')}>
-                {worldOptions.map((f) => (
+                {orderByName(worldOptions, (f) => f.snapshot.name).map((f) => (
                   <option key={f.deityRef} value={`${WORLD_OPT}${f.deityRef}`}>{f.snapshot.name}</option>
                 ))}
               </optgroup>
@@ -325,7 +324,7 @@ export default function DeityAssignmentPanel() {
           </div>
           {cults.length > 0 && (
             <div style={{ display: 'grid', gap: 4, marginBottom: 8 }}>
-              {cults.map((c) => (
+              {orderByName(cults, (c) => c.name).map((c) => (
                 <div key={String(c._deityRef || c.name)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, fontSize: proseFontSize(FS.micro, mobile), color: SECOND, lineHeight: 1.4 }}>
                   <span><strong style={{ color: INK }}>{c.name}</strong>{snapLine(c) ? ` · ${snapLine(c)}` : ''}</span>
                   <Button variant="ghost" size="sm" aria-label={`${td('assign.remove')} ${c.name}`} onClick={() => imposeCult?.(null, String(c._deityRef || c.name || ''))} style={{ minHeight: 0, padding: '0 6px', color: DEITY_ACCENT }}>
@@ -364,7 +363,7 @@ export default function DeityAssignmentPanel() {
                 style={selectStyle}
               >
                 <option value="">{cultOptions.length ? td('assign.imposePlaceholder') : td('assign.noneToImpose')}</option>
-                {cultOptions.map((d) => <option key={d.refId} value={d.refId}>{d.name}</option>)}
+                {orderByName(cultOptions, (d) => d.name).map((d) => <option key={d.refId} value={d.refId}>{d.name}</option>)}
               </select>
               <div style={{ fontSize: proseFontSize(FS.micro, mobile), color: MUTED, marginTop: 6, lineHeight: 1.4 }}>{td('assign.cultHint')}</div>
             </>
@@ -374,3 +373,4 @@ export default function DeityAssignmentPanel() {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 219; at the end of the file, so no cited line moves

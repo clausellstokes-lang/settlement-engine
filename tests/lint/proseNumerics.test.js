@@ -630,6 +630,14 @@ const BASELINE_PATH = join(ROOT, 'tests/lint/.prose-numerics-baseline.json');
 // and snippet. The ceilings stood above the census (181 against 166) since the strict pass's cures; they come down to
 // the exact live census, 165 (floatInterpolation 113, percentToken 36, multiplier 7, twoDecimalScore 9,
 // pushIndirection 0), so the +1 arm below is red on arrival again. Never up.
+// The Herald's words (2026-12-22, rows 1726, 1736): the conversion contest prints no faith strength any more
+// (PantheonPanel.jsx 190 and 192, `{aStrength}` and `{bStrength}`, four rows; floatInterpolation 113 -> 111,
+// percentToken 36 -> 34): 165 -> 161; four PantheonPanel rows and two TimelapsePanel rows re-addressed (same path,
+// category and snippet), none added.
+// NEW WORDS 20, row 1792 (2026-12-22): the sample's severity left the line, so its two rows leave the baseline: 165 -> 163
+// (floatInterpolation 113 -> 111); no row moved, none added.
+// JOINED (MERGE 1): both sets of rows leave, different files: 165 -> 159 (floatInterpolation 113 -> 109,
+// percentToken 36 -> 34).
 const WORDS_READ_AS_NUMBERS = Object.freeze([
   Object.freeze({
     path: 'src/components/organic/Devices.jsx',
@@ -650,12 +658,10 @@ function isWordReadAsNumber(hit) {
     && row.category === hit.category && row.snippet === hit.snippet);
 }
 
-// 2026-12-22, sheet 12, rows 1505 and 1507: 165 -> 163, floatInterpolation 113 -> 111: the print's Power chapter lost the score of
-// the criminal capture and the bare figure of a power, two rows of src/pdf/sections/PowerStructure.jsx, a cure.
-const REVIEWED_TOTAL_CEILING = 163;
+const REVIEWED_TOTAL_CEILING = 159;
 const REVIEWED_CATEGORY_CEILINGS = Object.freeze({
-  floatInterpolation: 111,
-  percentToken: 36,
+  floatInterpolation: 109,
+  percentToken: 34,
   multiplier: 7,
   twoDecimalScore: 9,
   pushIndirection: 0,
@@ -1007,8 +1013,8 @@ describe('prose numerics live-tree ratchet (exact legacy identity, shrink-only)'
     const temporaryRegeneratedBaseline = JSON.parse(JSON.stringify(mutatedLive));
     expect(mutatedLive).toEqual(temporaryRegeneratedBaseline);
     expect(ceilingViolations(temporaryRegeneratedBaseline)).toEqual([
-      'total 164 exceeds reviewed ceiling 163',
-      'floatInterpolation 112 exceeds reviewed ceiling 111',
+      'total 160 exceeds reviewed ceiling 159',
+      'floatInterpolation 110 exceeds reviewed ceiling 109',
     ]);
   });
 

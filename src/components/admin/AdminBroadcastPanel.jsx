@@ -191,7 +191,7 @@ export default function AdminBroadcastPanel() {
           {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id; nesting would break the editor layout */}
           <label htmlFor={templateId} style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700 }}>Template</label>
           <select id={templateId} aria-label="Broadcast template" value={template} onChange={(event) => chooseTemplate(event.target.value)} style={fieldStyle}>
-            {Object.entries(BROADCAST_TEMPLATES).map(([key, value]) => <option key={key} value={key}>{value.label}</option>)}
+            {TEMPLATES_DRAWN.map(([key, value]) => <option key={key} value={key}>{value.label}</option>)}
           </select>
 
           {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id; nesting would break the editor layout */}
@@ -246,3 +246,7 @@ export default function AdminBroadcastPanel() {
     </section>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 176; at the end of the file, so no cited line moves
+
+/** The template the box opens on first, then A to Z by label. */
+const TEMPLATES_DRAWN = [['product_update', BROADCAST_TEMPLATES.product_update], ...orderByName(Object.entries(BROADCAST_TEMPLATES).filter(([key]) => key !== 'product_update'), ([, value]) => value.label)];

@@ -15,6 +15,7 @@ import { getEditRecord } from '../../domain/userEdits.js';
 import { powerNameListed } from '../../domain/display/powerOwnName.js';
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
 import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js';
+import { nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
@@ -148,7 +149,7 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
   ], [asking, saving, saveOff, working, count, held, blocked, moved, shown]);
   const inRail = useHandRailActions(acts, blocked ? null : undo);
 
-  const heading = house ? houseNameShownIn(house, town) : name;
+  const heading = house ? nameMarkPrinted(houseNameShownIn(house, town)) : name;
   return (
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page="backs">
       <div className="ek-page__top">

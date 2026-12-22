@@ -53,7 +53,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   nothingChosen: 'Nothing is chosen yet.',
   alsoAdded: 'Also added',
   size: 'Size',
-  coreTitle: 'Always appears at this size.',
+  core: 'Core',
+  coreTitle: 'Stands in almost every settlement of its size.',
   sizes: 'Sizes',
   changes: 'What changes',
   governmentLabel: 'Government', powersLabel: 'Powers', rulerLabel: 'Ruler', whoRules: 'Who rules', namesHeading: 'Names', legitimacyLabel: 'Legitimacy', occupiersRule: 'The Occupiers rule while the occupation lasts.', // GOVERNMENT ONE 8: the two groups of that page, the labels the Library's Edit Names has
@@ -65,15 +66,12 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   actRumour: 'Add rumour',
   rumourWords: 'Words',
   rumourLine: 'Another line',
-  rumourNamed: 'Named',
-  rumourAlsoNamed: 'Also named',
   rumourHeard: 'Heard at',
   rumourTruth: 'DM truth',
   rumourFromPool: 'From the pool',
   rumourOwnWords: 'Your own words',
   findRumour: 'Search the pool',
   searchRumours: 'Search this list: debt',
-  findPerson: 'Search people',
   added: 'Added',
   changed: 'Changed',
   removed: 'Removed',
@@ -102,6 +100,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   dealing: 'How they deal',
   hook: 'Hook',
   tie: 'Tie',
+  constraint: 'Constraint',
   standing: 'Standing',
   title: 'Title',
   role: 'Role',
@@ -176,8 +175,6 @@ export const deletePartQuestion = (kind, name) => deleteQuestion(name || THIS_PA
 /** A choice that has left with an earlier one (REMOVING 1). @param {string} town */
 export const goneAlready = (town) => `This is no longer in ${town}.`;
 
-/** The constraint's link: "Edit {its heading}", the quill's form. @param {string} heading */
-export const editPartLine = (heading) => `Edit ${heading}`;
 /** A person's step in "What changes": the person's name and the part's heading. @param {string} name @param {string} part */
 export const personPartLine = (name, part) => `${name}: ${part}`;
 /** A new person in "What changes": the name and the role. @param {string} name @param {string} role */

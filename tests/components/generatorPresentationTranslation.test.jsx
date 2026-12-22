@@ -33,7 +33,7 @@ describe('Create controls — meaning before numeric precision', () => {
     expect(screen.getByLabelText('Economy').getAttribute('aria-valuetext'))
       .toBe('Economy priority: Medium, setting 50');
     expect(screen.getByText('Medium').textContent).toBe('Medium · 50');
-    expect(screen.getByText('Very High').textContent).toBe('Very High · 92');
+    expect(screen.getByText('Very high').textContent).toBe('Very high · 92');
   });
 
   // re-aimed (JOIN CURES 5, 2026-12-14): the page that makes a settlement no longer prints the Random state's sentence
@@ -46,7 +46,7 @@ describe('Create controls — meaning before numeric precision', () => {
       />,
     );
 
-    expect(container.textContent).toMatch(/Stress/);
+    expect(container.textContent).toMatch(/Crises/);
     expect(container.querySelector('button[aria-pressed="true"]')?.textContent).toBe('Random');
     expect(container.textContent).not.toMatch(/40%|chance/i);
     expect(container.textContent).not.toMatch(/Settlement conditions decide|may have none/); // anchored: the region prints its label and its pressed Random switch above

@@ -252,6 +252,7 @@ export default function InterviewPanel({ open = false, onClose, initialQuestion 
           {thread.map((turn, ti) => {
             const r = turn.result || {};
             const band = confidenceBand(r.confidence);
+            const segmentCount = r.segments?.length ?? 0;
             const citedCount = Array.isArray(r.segments) ? r.segments.filter((s) => s.register === 'cited').length : 0;
             return (
               <div key={ti} style={{ borderTop: `1px solid ${BORDER}`, paddingTop: SP.sm, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
@@ -261,9 +262,9 @@ export default function InterviewPanel({ open = false, onClose, initialQuestion 
                 </div>
                 <AnswerSegments segments={r.segments} />
                 <div style={{ display: 'flex', gap: SP.sm, alignItems: 'center', fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
-                  <span>{citedCount}/{r.segments?.length ?? 0} cited</span>
-                  {band && <span>· {band}</span>}
-                  {r.byok && <span aria-label="Answered on your own provider key">· BYOK</span>}
+                  {segmentCount > 0 && <span>{citedCount} of {segmentCount} on record</span>}
+                  {segmentCount > 0 && band && <span>· {band}</span>}
+                  {segmentCount > 0 && r.byok && <span aria-label="Answered on your own provider key">· BYOK</span>}
                   {ti === lastIdx && (
                     <>
                       <span style={{ flex: 1 }} />

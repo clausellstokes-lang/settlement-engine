@@ -289,6 +289,17 @@ describe('W-H4 — the Herald door renders', () => {
     expect(screen.queryByText(/Resting at Greywatch/)).toBeNull();
   });
 
+  test('those who have settled stand under "No longer on the road", each "Now at" their place', () => {
+    const { campaign, wnpcId } = campaignWithWanderer();
+    const ledger = JSON.parse(JSON.stringify(campaign.worldState.spatialLedgers.npcLedger));
+    ledger.placed[wnpcId] = { ...ledger.roamers[wnpcId], hostSettlementId: 'sav_thorn', sinceTick: 12 };
+    delete ledger.roamers[wnpcId];
+    const settled = { ...campaign, worldState: { ...campaign.worldState, spatialLedgers: { ...campaign.worldState.spatialLedgers, npcLedger: ledger } } };
+    render(<HeraldWanderers campaign={settled} saves={SAVES} />);
+    expect(screen.getByText('No longer on the road')).toBeTruthy();
+    expect(screen.getByTestId('wanderer-row').textContent).toMatch(/Now at Thornreach/);
+  });
+
   test('STYLE-2 SW-12 (ledger D·57): a place with no name on file reads "an unnamed place"', () => {
     const { campaign } = campaignWithWanderer();
     const noOrigin = SAVES.filter((s) => s.id !== 'sav_kelder');

@@ -232,7 +232,7 @@ function opensClause(sentence, start, end) {
   if (!/^\s+[a-z]/.test(sentence.slice(end))) return false;
   const before = sentence.slice(0, start);
   if (/^\W*$/.test(before) || /[,;:—–]\s*$/.test(before)) return true;
-  const last = /(\w+)\s+$/.exec(before);
+  const last = /([\p{L}\p{N}_]+)\s+$/u.exec(before);
   return !!last && CLAUSE_OPENERS.has(last[1].toLowerCase());
 }
 

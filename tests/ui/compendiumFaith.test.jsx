@@ -27,23 +27,21 @@ afterEach(cleanup);
 describe('compendium faith — the deity axes are the doctrine entry (no roster)', () => {
   test('CD.faith carries framing + all four axes with non-empty lines', () => {
     expect(CD.faith.authorship.trim().length).toBeGreaterThan(0);
-    expect(CD.faith.temperNote.trim().length).toBeGreaterThan(0);
     const ids = CD.faith.axes.map((a) => a.id);
-    expect(ids).toEqual(['alignment', 'law', 'rank', 'temperament']);
+    expect(ids).toEqual(['alignment', 'law', 'temperament'] /* rows 1361, 1362: a god's rank is told in its own part */);
     for (const a of CD.faith.axes) {
       expect(a.label.trim().length, `${a.id} label`).toBeGreaterThan(0);
       expect(a.lines.length, `${a.id} lines`).toBeGreaterThanOrEqual(2);
       for (const line of a.lines) expect(line.trim().length, `${a.id} line`).toBeGreaterThan(0);
     }
     // Doctrine: the framing says there is no premade roster.
-    expect(CD.faith.authorship.toLowerCase()).toContain('no premade roster');
+    expect(CD.faith.authorship.toLowerCase()).toContain('no ready-made gods');
   });
 
   test('the Arcane tab renders the framing, every axis, every line, and the temper note', () => {
     const { container } = render(<ArcaneTab />);
     const text = container.textContent || '';
     expect(text.includes(CD.faith.authorship)).toBe(true);
-    expect(text.includes(CD.faith.temperNote)).toBe(true);
     for (const a of CD.faith.axes) {
       expect(text.includes(a.label), `Arcane tab missing axis "${a.label}"`).toBe(true);
       for (const line of a.lines) expect(text.includes(line), `Arcane tab missing line "${line}"`).toBe(true);

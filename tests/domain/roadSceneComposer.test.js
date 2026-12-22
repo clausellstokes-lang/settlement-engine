@@ -79,7 +79,7 @@ describe('roadScene composer — the three sections (§14)', () => {
     const gates = byId.gates.items;
     expect(gates.find(g => g.state === 'occupied')?.by).toBe('Xanthe');
     expect(gates.find(g => g.state === 'under siege')?.by).toBe('Xanthe');
-    expect(gates.find(g => g.state === 'a festival is on')?.guestRight).toMatch(/guest-right/);
+    expect(gates.find(g => g.state === 'a festival is on')?.guestRight).toBe('guest-right holds: a host is loath to seize a visitor while it lasts.');
   });
 });
 

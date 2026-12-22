@@ -374,7 +374,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // unaffected.
   const aiIsFullSettlement = !!(aiSettlement && (aiSettlement.name || aiSettlement.npcs || aiSettlement.institutions));
   const showNarrative = storeShowNarrative && aiIsFullSettlement;
-  const activeSettlementShown = showNarrative ? aiSettlement : rawSettlement; const activeSettlement = React.useMemo(() => (playerView ? recordWithRoleTitlesFollowed(activeSettlementShown) : activeSettlementShown), [playerView, activeSettlementShown]); // D-10a: the owner's preview of the players' page reads its cards' title homes as the projection serves them
+  const activeSettlementShown = withHistoryShown(showNarrative ? aiSettlement : rawSettlement); const activeSettlement = React.useMemo(() => (playerView ? recordWithRoleTitlesFollowed(activeSettlementShown) : activeSettlementShown), [playerView, activeSettlementShown]); // D-10a: the owner's preview of the players' page reads its cards' title homes as the projection serves them
   const dossierNotes = liveSaveEntry?.aiData?.dossierNotes || null;
   const aiGuidance = typeof dossierNotes?.aiGuidance === 'string' ? dossierNotes.aiGuidance.trim() : '';
   const chronicle = React.useMemo(
@@ -454,7 +454,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const voicesCustomTraditions = useStore(shownCustomTraditions);
   const voicesAudience = React.useMemo(() => ({
     audience: !playerView && !publicDossier ? 'owner' : 'reader',
-    settlement: rawSettlement,
+    settlement: withHistoryShown(rawSettlement),
     customTraditions: voicesCustomTraditions,
   }), [playerView, publicDossier, rawSettlement, voicesCustomTraditions]);
   // THE LAUNCH TONE (the owner, 2026-11-01, ODQ §934.103): the World tabs that are still
@@ -572,7 +572,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     // Rumors & News (World) — X-7a (the owner, 2026-10-30): always registered; with no
     // rumor ledger the tab itself shows its launch teaser (BUILD-T3). CURES LOOK 2, unit (28) (the owner, 2026-12-16: "change
     // rumors to be no longer be purple but everything else"): drawn as every other tab, no launch tone.
-    { id:'rumors', label:'Rumours & news' },
+    { id:'rumors', label:'Rumours' },
     // Versions — the P109/E-5 snapshot timeline. Owner-only (revert mutates the
     // save): needs an owning saved entry and never renders on the public player
     // view. Self-gates further inside (versionHistory flag, tier lock).
@@ -1051,3 +1051,4 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     </DossierEntityContext.Provider>
   );
 }
+import { withHistoryShown } from '../domain/display/historyShown.js'; // the history's stored lines as every page prints them; at the end of the file, so no cited line moves

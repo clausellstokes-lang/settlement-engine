@@ -74,6 +74,7 @@ describe('PantheonPanel — depth rendering', () => {
       savedSettlements: [
         { id: 's1', name: 'Ashford', settlement: { config: { primaryDeitySnapshot: { name: 'Aurel', _deityRef: 'deity:A', alignmentAxis: 'good', temperamentAxis: 'warlike', rankAxis: 'minor' } } } },
         { id: 's2', name: 'Bram', settlement: { config: { primaryDeitySnapshot: { name: 'Brakka', _deityRef: 'deity:B', alignmentAxis: 'evil', temperamentAxis: 'peacelike', rankAxis: 'cult' } } } },
+        { id: 'sZ', name: 'Calder', settlement: { config: {} } },
       ],
     };
     const campaign = {
@@ -92,6 +93,15 @@ describe('PantheonPanel — depth rendering', () => {
     // Conversion-contest preview block.
     expect(container.querySelector('[data-testid="contest-preview"]')).toBeTruthy();
     expect(container.textContent).toMatch(/Conversion Contests/i);
+    // The contested settlement is named from the campaign, never by a piece of its key.
+    expect(container.textContent).toContain('Aurel (3 settlements) and Brakka (1 settlement) both claim Calder.');
+    cleanup();
+
+    // A contested settlement that is gone has no name to print: its line stays away, and the heading with it.
+    STORE = { savedSettlements: STORE.savedSettlements.slice(0, 2) };
+    const gone = render(<PantheonPanel campaign={campaign} />);
+    expect(gone.container.textContent).toMatch(/from Major/i);
+    expect(gone.container.querySelector('[data-testid="contest-preview"]')).toBeNull(); // anchored: the live panel was read above
   });
 
   test('renders no depth for a dormant pantheon (self-gating)', () => {

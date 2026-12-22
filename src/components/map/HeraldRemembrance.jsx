@@ -68,11 +68,11 @@ import { BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, INK, MUTED, SECOND, SP, sans
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
-/** The calm nothing-here state. A young realm has buried no one, and that is news. */
+/** The calm nothing-here state. */
 function EmptyGraveyard() {
   return (
     <div style={{ border: `1px dashed ${BORDER}`, padding: 14, color: BODY, fontFamily: sans, fontSize: FS.sm, background: CARD_ALT }}>
-      No ruins yet. This realm is young, and every settlement it has raised still stands.
+      No ruins yet. Every settlement of this realm still stands.
     </div>
   );
 }

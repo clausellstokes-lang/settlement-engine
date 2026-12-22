@@ -79,7 +79,7 @@ import { drawTies } from '../../generators/people/ties.js';
 import { dealGoals, refuseWantsBesideSecrets } from '../../generators/people/goals.js';
 import { dealRareSecrets } from '../../generators/people/rareSecrets.js';
 import { dealingLinesOfTown } from '../../generators/people/dealingLinesOfTown.js';
-import { FORMAT_CLASS, TYPED_NAME_MAX, typedBound, typedWords, namePoolOf } from './typedWords.js';
+import { FORMAT_CLASS, TYPED_NAME_MAX, typedBound, typedWords, drawPoolName } from './typedWords.js';
 // the shared names, under this module's name as before (the pages and the cases import them from here)
 export { FORMAT_CLASS, TYPED_NAME_MAX, TYPED_BOUNDS, typedBound, typedWords } from './typedWords.js';
 
@@ -396,9 +396,9 @@ function apply(settlement, change) {
   if (!name) {
     const carried = new Set(people.map((p) => text(p.name).replace(/\s*\(.*\)$/, '').trim()));
     const town = townNamesOf(people); // the town's one rule of a taken name (nameMaker.js :: nameTakenInTown)
-    const pool = namePoolOf(settlement, {}).filter((n) => !carried.has(n) && !nameTakenInTown(n, town.takenNames, town.takenGivens));
-    if (!pool.length) return { ok: false, code: 'name_taken' };
-    name = pool[Math.floor(stream.fork('name').random() * pool.length)];
+    const drawn = drawPoolName(settlement, {}, `${id}|${stream.fork('name').random()}`, (n) => !carried.has(n) && !nameTakenInTown(n, town.takenNames, town.takenGivens));
+    if (!drawn) return { ok: false, code: 'name_taken' };
+    name = drawn;
   }
 
   const family = house ? familyOfInstitution(house) : null;

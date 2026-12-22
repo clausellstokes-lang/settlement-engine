@@ -26,6 +26,7 @@ import {
   DRAMA_CLASS_PRIORITY,
 } from './decisionTier.js';
 import { sublinearBonus, REALM_SCALING } from './realmScaling.js';
+import { listWords } from '../nounNumber.js';
 // Re-exported so the pulse (already importing this module) reaches the decision-budget
 // scaler without a second import line into the size-capped pulseKernel (D2).
 export { sublinearBudget, REALM_SCALING } from './realmScaling.js';
@@ -475,6 +476,16 @@ export function foldNarrativeTempo(prevLedger, selectedForApply, deferrals, elap
   return Object.keys(next).length ? next : null; // empty ⇒ drop the key (dormant).
 }
 
+/** Each kind of trouble as the news names it. @type {Readonly<Record<string, string>>} */
+const TROUBLE_WORDS = Object.freeze({
+  war: 'a war',
+  succession_coup: 'a struggle for power',
+  plague: 'a plague',
+  calamity: 'a calamity',
+  schism_contest: 'a revolt or a split in the faith',
+  economic_shock: 'hard times',
+});
+
 /**
  * Build the DM-visibility receipt entries for this tick's deferrals (design §2:
  * "pressure builds in the west"). Aggregate/regional, DM-only. Empty deferrals ⇒
@@ -496,7 +507,7 @@ export function tempoReceiptEntries(deferrals, tick) {
     if (d?.settlementId != null) settlementIds.add(String(d.settlementId));
   }
   const classes = Object.keys(byClass).sort();
-  const label = classes.map((c) => c.replace(/_/g, ' ')).join(', ');
+  const label = listWords(classes.map((c) => TROUBLE_WORDS[c]).filter(Boolean));
   return [{
     id: `tempo_pressure.${tick}`,
     kind: 'tempo_pressure',
@@ -505,7 +516,7 @@ export function tempoReceiptEntries(deferrals, tick) {
     severity: 0.4,
     tick,
     headline: 'Pressure builds beneath the calm',
-    summary: `The realm holds ${deferrals.length} gathering ${deferrals.length === 1 ? 'storm' : 'storms'} (${label}). The tempo governor is pacing their arrival.`,
+    summary: label ? `Trouble is brewing in the realm: ${label}.` : 'Trouble is brewing in the realm.',
     settlementIds: [...settlementIds].sort(),
   }];
 }

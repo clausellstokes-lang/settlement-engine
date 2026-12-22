@@ -12,6 +12,7 @@
  * Item (2), the Outlook's "critically impaired by siege" list, is LEFT by name in the seat's hand-back (its helper is
  * private to `ViabilityTab.jsx`): no arm here.
  */
+import { orderByName } from '../../src/design/organic/lookOrder.js';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 
 vi.mock('../../src/store/index.js', () => {
@@ -29,7 +30,7 @@ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { criminalOpMark } from '../../src/domain/display/defenseDisplay.js';
 import { complexityLabelShown } from '../../src/domain/display/labelBands.js';
-import { institutionHouseLabel } from '../../src/domain/display/institutionDisplayName.js';
+import { institutionHouseLabel, nameMarkPrinted } from '../../src/domain/display/institutionDisplayName.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -80,14 +81,15 @@ describe('SEAM-PDF (1): the PDF\'s criminal operations print the Defense tab\'s 
   test('every OPS town and every plain town prints the Defense tab mark', () => {
     expectNoSeedFailures(collectSeedFailures([...OPS_SAMPLE, ...PLAIN_SAMPLE], (seed) => {
       const { t, vm } = /** @type {{ t: any, vm: any }} */ (towns.get(seed));
-      const names = t?.economicState?.safetyProfile?.criminalInstitutions || [];
+      // LISTS 169: A to Z by the house printed
+      const names = orderByName(t?.economicState?.safetyProfile?.criminalInstitutions || [], (/** @type {string} */ n) => institutionHouseLabel(n));
       const text = leaves(DefenseSecurity(props(seed)));
       expect(vm.defense.criminalOps.map((/** @type {any} */ o) => o.name)).toEqual(names);
       names.forEach((/** @type {string} */ name, /** @type {number} */ i) => {
         const mark = criminalOpMark(t, name);
         expect(vm.defense.criminalOps[i].mark).toBe(mark);
         // the mark the tab prints follows the operation's name, as the tab says it; a house with no mark prints none
-        const at = text.indexOf(institutionHouseLabel(name));
+        const at = text.indexOf(nameMarkPrinted(institutionHouseLabel(name)));
         expect(at).toBeGreaterThanOrEqual(0);
         if (mark) expect(text[at + 1]).toBe(mark);
       });

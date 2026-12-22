@@ -84,7 +84,7 @@ export function africanName(row, input, standing, tier, { at, pickAt, taken, fal
 /**
  * THE AFRICAN-INSPIRED PEOPLES' NAMES AN EDITOR MAY OFFER (CULTURES WIRE 1): every name `africanName` can make for the sex, a
  * title before it where the people holds one.
- * @param {NameFormRow} row @param {'male' | 'female'} sex @param {Set<string>} out
+ * @param {NameFormRow} row @param {'male' | 'female'} sex @param {{ add: (name: string) => unknown }} out
  */
 export function offerAfrican(row, sex, out) {
   const p = row.pools.african;

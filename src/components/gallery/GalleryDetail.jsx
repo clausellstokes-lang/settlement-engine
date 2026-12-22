@@ -8,6 +8,7 @@ import { useStore } from '../../store/index.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { resolveSettlementTerrain } from '../../domain/resolveTerrain.js';
 import { setSharedDossierMeta } from '../../lib/seoDossier.js';
+import { setViewStateTitle } from '../../lib/seo.js';
 import { NOT_OPEN_TITLE, SHARE_LINK_NOT_AVAILABLE } from '../../hooks/useGalleryPageState.js';
 import { backgroundImageUrl } from '../../config/pageBackgrounds.js';
 
@@ -33,6 +34,7 @@ import './galleryVisit.css';
 import '../../styles/wash/wash-gallery.css';
 import { staffUnlocksPaidFeatures } from '../../lib/staffEntitlements.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 const PublicDossierView = React.lazy(() => import('../PublicDossierView.jsx'));
 // The players' page (SW-B7 row (b)): a party link renders here, never the gallery's
@@ -111,6 +113,13 @@ export default function GalleryDetail({
   React.useEffect(() => {
     if (dossier?.slug) setSharedDossierMeta(dossier);
   }, [dossier]);
+  // The settlement's own name stays the tab's: App's per-route pass runs after this page's effects, and again on later
+  // renders, and reads the name the page gives here (lib/seo.js; NEW WORDS 2, row 70). Given back when it goes.
+  const ownName = dossier?.slug ? (dossier.name || dossier.settlement?.name || null) : null;
+  React.useEffect(() => {
+    setViewStateTitle('gallery', ownName);
+    return () => setViewStateTitle('gallery', null);
+  }, [ownName]);
 
   if (loading) {
     // Skeleton the dossier open so the detail load reads as a page, not a bare
@@ -252,7 +261,7 @@ export default function GalleryDetail({
     <Surface as="article" className="lk-page gv-community">
       <SectionHead id="gv-description">Description</SectionHead>
       <div className="sf-rich gv-community__words" dangerouslySetInnerHTML={{ __html: sanitizeGalleryHtml(dossier.description) }} />
-      {dossier.tags?.length > 0 && <p className="gv-community__quiet" style={{ textTransform: 'capitalize' }}>{dossier.tags.map(human).join(' \u00B7 ')}</p>}
+      {dossier.tags?.length > 0 && <p className="gv-community__quiet" style={{ textTransform: 'capitalize' }}>{orderByName(dossier.tags.map(human), (w) => w).join(' \u00B7 ')}</p>}
     </Surface>
   ) : null;
   const comments = (

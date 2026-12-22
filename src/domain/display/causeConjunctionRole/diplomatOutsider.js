@@ -190,14 +190,14 @@ export const DIPLOMAT_OUTSIDER_ROLE_CONTENT = {
     ],
     reformed: [
       'The occupier withdrew and the envoy published the agreement that had hollowed the protests, with every reported name and an unsoftened apology.',
-      'With the occupation ended, the envoy came clean; the pre-approved theater was confessed, and the reported petitioners sought out one by one.',
+      'With the occupation ended, the envoy came clean; the pre-approved theatre was confessed, and the reported petitioners sought out one by one.',
     ],
     historicized: [
       'The occupier is gone, but the envoy still files protests as if the occupier were reading them.',
     ],
     'exposed-public': [
-      'It is public that the envoy\'s protests were theater by agreement, and the petitioners who were reported for asking help are the first to speak.',
-      'It is out that the envoy bought the occupier\'s favor with empty complaints and the names of those who asked for help.',
+      'It is public that the envoy\'s protests were theatre by agreement, and the petitioners who were reported for asking help are the first to speak.',
+      'It is out that the envoy bought the occupier\'s favour with empty complaints and the names of those who asked for help.',
       'The petitioners who asked the envoy for help, and were reported to the occupier for it, are the first to tell the town.',
     ],
     're-adjudicated': [
@@ -206,11 +206,11 @@ export const DIPLOMAT_OUTSIDER_ROLE_CONTENT = {
   },
   'conduct-drift': {
     attributed: [
-      'A dark patron rewards betrayal above all, and the envoy\'s work is full of trusts to betray. Each broken confidence brings the envoy favor, and the envoy has had a great deal of it.',
+      'A dark patron rewards betrayal above all, and the envoy\'s work is full of trusts to betray. Each broken confidence brings the envoy favour, and the envoy has had a great deal of it.',
       'A patron that rewards betrayed trust pays for the envoy\'s treacheries, and the mission\'s pouch is full of other people\'s secrets.',
     ],
     're-caused': [
-      "Whatever first drew the envoy in is over, but now a dark patron rewards the betrayals, and its favor keeps them coming.",
+      "Whatever first drew the envoy in is over, but now a dark patron rewards the betrayals, and its favour keeps them coming.",
     ],
     reformed: [
       "The patron's shadow lifted and the envoy stopped the betrayals; the broken confidences were confessed to their owners, unprompted and complete.",
@@ -225,7 +225,7 @@ export const DIPLOMAT_OUTSIDER_ROLE_CONTENT = {
       'Everyone the envoy betrayed is telling their story again, now that a dark patron is known to have paid for it.',
     ],
     're-adjudicated': [
-      "Whoever paid the envoy before is gone, but now a dark patron rewards betrayal, and the envoy betrays trusts for its favor.",
+      "Whoever paid the envoy before is gone, but now a dark patron rewards betrayal, and the envoy betrays trusts for its favour.",
     ],
   },
   'conversion-pressure': {
@@ -261,7 +261,7 @@ export const DIPLOMAT_OUTSIDER_ROLE_CONTENT = {
       "Whatever first drew the envoy in is over, but now the faith has gone cold, the oaths mean nothing, and the envoy sells safe-conducts twice.",
     ],
     reformed: [
-      'The faith revived and the envoy re-swore the office\'s oaths; the double-issued safe-conducts were honored twice over at the mission\'s cost.',
+      'The faith revived and the envoy re-swore the office\'s oaths; the double-issued safe-conducts were honoured twice over at the mission\'s cost.',
       'When belief returned, the envoy came clean; the opened seals were confessed, and the instruments made single and sacred again.',
     ],
     historicized: [
@@ -279,7 +279,7 @@ export const DIPLOMAT_OUTSIDER_ROLE_CONTENT = {
   'clergy-scandal': {
     attributed: [
       'The temple\'s disgrace must not reach foreign courts, and the temple pays the envoy well to see it does not. Each month the envoy knows more of the temple\'s secrets.',
-      'Abroad, the clergy scandal is only a rumor, and the envoy keeps it that way: dispatches are cut, questions are sent the wrong way, and the temple pays well for it.',
+      'Abroad, the clergy scandal is only a rumour, and the envoy keeps it that way: dispatches are cut, questions are sent the wrong way, and the temple pays well for it.',
     ],
     're-caused': [
       "The envoy's first reason is gone, but now the priesthood is tainted, and the priests pay the envoy to keep the scandal quiet abroad.",

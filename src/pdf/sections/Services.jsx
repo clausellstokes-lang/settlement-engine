@@ -24,11 +24,11 @@ import { type, palette, space, pt } from '../theme.js';
 import { humanize, label, plural, stripZwnj } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { StateProse } from '../primitives/StateProse.jsx';
-import { institutionHouseLabel, institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a pill's house through the door
+import { institutionHouseLabel, institutionHouseLabelShownIn, nameMarkPrinted } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a pill's house through the door
 import { chainHousesOf, chainSourceOf } from '../../domain/display/chainHouses.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 // RS-14: the card titles read the one label map the screen and the absences callout read.
-import { serviceLabel } from '../../domain/display/servicesDisplay.js';
+import { serviceLabel, SERVICE_LABELS } from '../../domain/display/servicesDisplay.js';
 // TAIL-EXPORTS-PDF-2 (rulings E3/E17): under a crisis a service or a chain that lives on what it stops is marked by the
 // tabs' one leaf (domain/display/crisisStoppedRow.js): a pill, which prints no description, takes the leaf's word after
 // its name, as the Institutions tab's doors do; a chain's card leads with the leaf's mark; the chapter says once, under
@@ -40,11 +40,8 @@ import { markedOnPage, ordinaryTimesOnPage, stoppedWordOnPage, shortOnPage } fro
 import { isVentureMark } from '../../domain/display/crisisStoppedRow.js';
 import { ventureMarkText } from '../../domain/facts/supplyStory.js';
 
-const SERVICE_CATEGORY_ORDER = [
-  'lodging', 'food', 'equipment', 'magic', 'healing',
-  'information', 'transport', 'legal', 'employment',
-  'entertainment', 'criminal',
-];
+/** The kinds of service, A to Z as the chapter prints them (LISTS 164). */
+const SERVICE_KINDS = orderByName(Object.keys(SERVICE_LABELS), serviceLabel);
 const SERVICE_CAT_TONE = {
   lodging: 'good',
   food: 'good',
@@ -80,9 +77,9 @@ export function Services({ settlement, narrativeMode, vm, stateProse }) {
   // BH: the owner's document lists the rows a town offers because it holds their house, after its stored rows; the
   // absences are read off the same list, so a category a derived row fills is not named absent.
   const available = /** @type {Record<string, unknown>} */ (servicesShownOf(settlement, { audience: 'owner', stored: s.available }) || {});
-  const absences = deriveNotableAbsences(s.tier, available);
-  const cats = SERVICE_CATEGORY_ORDER
-    .map(k => ({ key: k, items: normalizeServiceList(available[k]) }))
+  const absences = orderByName(deriveNotableAbsences(s.tier, available), (a) => a.label);
+  const cats = SERVICE_KINDS
+    .map(k => ({ key: k, items: orderByName(normalizeServiceList(available[k]), (svc) => svcLabel(svc, settlement)) }))
     .filter(c => c.items.length > 0);
   // AR-14: the figure counts what can be bought; a category left with nothing buyable leaves the category count.
   const buyableCats = cats.map((c) => c.items.filter((svc) => buyableOnPage(settlement, svc)).length).filter((n) => n > 0);
@@ -142,7 +139,7 @@ export function Services({ settlement, narrativeMode, vm, stateProse }) {
           <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
             ACTIVE SUPPLY CHAINS · {s.activeChains.length}
           </Text>
-          {s.activeChains.map((chain, i) => (
+          {orderByName(s.activeChains, (chain) => String(chainPrintName(chain, settlement).label || chain.chainId || '')).map((chain, i) => (
             <ChainCard key={`chain-${i}`} chain={chain} town={settlement} instNames={(settlement?.institutions || []).map((x) => x?.name)} />
           ))}
         </View>
@@ -266,7 +263,7 @@ function ChainCard({ chain, town, instNames = [] }) { const shown = chainPrintNa
     // Ruling (e): the roster is read, so a house held only as a road to elsewhere is named as the page names it.
     // PDF-2 item 1 (ruling BR10 (3), amended): handed the card and its town, as the tab's card is (chainHouses.js ::
     // chainHousesOf): no source house the supply rule reads at work on another ground of its own, on a spent ground's card.
-    chainHousesOf(chain.processingInstitutions, instNames, town ? { chain: onCard, town } : null).map((h) => humanize(h.name)).join(' + ') || null,
+    chainHousesOf(chain.processingInstitutions, instNames, town ? { chain: onCard, town } : null).map((h) => humanize(nameMarkPrinted(h.name))).join(' + ') || null,
     // SURFACES-1 item 2: the outputs the tab's card prints, as many as it prints; LEFT-PDF L2 (BRIEF-LEFT, 2026-11-17;
     // vetoable by the owner): by the tab card's own reading (`economicsCrisisMarks.js :: chainOutputsOnCard`, ruling CY1: a
     // refused yield names no service the page keeps on offer), not the reading beneath it (`chainOutputsShown`)
@@ -274,7 +271,7 @@ function ChainCard({ chain, town, instNames = [] }) { const shown = chainPrintNa
   ].filter(Boolean).join(' \u00bb ');
 
   const meta = [
-    chain.needLabel ? { label: 'NEED', value: chain.needLabel } : null,
+    chain.needLabel ? { label: 'NEED', value: printedGroupingOf(chain.needLabel) } : null,
     onCard.exportable ? { label: 'EXPORT', value: 'yes' } : null, // PDF-CURE AR-14b: the card's chain (`chainAsShown`), not the stored one
     // "BY local resource" left (B4, 2026-11-09): the engine's activation flag; the flow line names the resource.
   ].filter(Boolean);
@@ -321,8 +318,8 @@ function svcLabel(svc, town = null) { // NAMES BUILD 6 (CN-4): handed the chapte
   // rather than title-casing 'Access to a house of worship'.
   // ROUND THREE, ruling (a): through the house's label, the one display leaf (no catalogue count
   // range, household range, gate or condition).
-  if (typeof svc === 'string') return humanize(institutionHouseLabel(svc));
-  return humanize(institutionHouseLabel(svc)) ||
+  if (typeof svc === 'string') return humanize(nameMarkPrinted(institutionHouseLabel(svc)));
+  return humanize(nameMarkPrinted(institutionHouseLabel(svc))) ||
          (svc.institution ? humanize(institutionHouseLabelShownIn(svc.institution, town)) : '');
 }
 
@@ -335,3 +332,5 @@ import { chainCardOnPage } from '../lib/crisisMarksOnPage.js'; // PDF-2 items 5,
 import { chainOutputsOnCard } from '../../domain/display/economicsCrisisMarks.js'; // LEFT-PDF L2: the tab card's outputs
 import { servicesShownOf } from '../../domain/display/townOffers.js'; // BH: the derived rows the owner's document lists; at the end of the file, so no cited line moves
 import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js'; // BH: the absences read off the list the chapter prints
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
+import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // LISTS W2: a chain's need as printed

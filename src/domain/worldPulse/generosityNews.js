@@ -80,7 +80,7 @@ export function refusalNews({ giverName, receiverName, receipt, damage, tick, no
  * @returns {Record<string, unknown>}
  */
 export function defaultNews({ debtorName, creditorName, tick, now }) {
-  const summary = `${debtorName} defaulted on the grain-debt owed to ${creditorName}. The ledger sours into a grievance.`;
+  const summary = `${debtorName} has not paid ${creditorName} back for its grain, and ${creditorName} will not forget it.`;
   return {
     id: `wizard_news.${tick}.credit_default.${stablePart(debtorName)}.${stablePart(creditorName)}`,
     tick,
@@ -110,7 +110,7 @@ export function defaultNews({ debtorName, creditorName, tick, now }) {
  * @returns {Record<string, unknown>}
  */
 export function refugeNews({ giverName, receiverName, weight, tick, now }) {
-  const summary = `${giverName} opens its gates to the displaced of ${receiverName}: refuge in the ally's exodus.`;
+  const summary = `${giverName} has opened its gates to anyone fleeing ${receiverName}.`;
   return {
     id: `wizard_news.${tick}.refuge.${stablePart(giverName)}.${stablePart(receiverName)}`,
     tick,
@@ -118,7 +118,7 @@ export function refugeNews({ giverName, receiverName, weight, tick, now }) {
     scope: 'regional',
     significance: 'notable',
     score: Math.round(45 + clamp01(weight) * 20),
-    headline: `${giverName} opens refuge to ${receiverName}`,
+    headline: `${giverName} takes in people from ${receiverName}`,
     summary,
     kind: 'applied',
     impactKind: 'generosity_refuge',

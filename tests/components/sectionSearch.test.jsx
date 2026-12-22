@@ -14,6 +14,7 @@ import { selectCurrentCatalog } from '../../src/store/selectors.js';
 import LayeredConfigurationPanel from '../../src/components/generate/LayeredConfigurationPanel.jsx';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
 import { controlsOf, nameOf, notAChoice, openSections, requestOf, requests, rowOf } from '../helpers/createCensus.js';
+import { houseNamePrinted, serviceNamePrinted } from '../../src/components/generate/formNames.js';
 import EXPECTED from './createAdvancedCensus.expected.json';
 import { track } from '../../src/lib/analytics.js';
 
@@ -26,6 +27,13 @@ vi.mock('../../src/lib/analytics.js', () => ({
 
 const PIN = JSON.parse(readFileSync(join(process.cwd(), 'tests/fixtures/sectionSearchBase.json'), 'utf8'));
 const TEXTS = Object.keys(PIN.texts);
+// RE-AIMED (second pass, row 320): the lists print the names the town prints, and the search finds the printed names and
+// lines beside the kept ones. The pin's rows are read by their printed names; MORE holds, by text, each row the printed name
+// alone brings. The order (A to Z by the printed name) is held in formSaysWhatForgeDoes.test.jsx.
+const MORE = { institutions: { Temple: ['Grand temple', 'Great temple'] }, services: { Temple: ['Grand temple'] }, trade: {} };
+const MORE_SERVICE_ROWS = { Temple: 5 };   // the five services of the Grand temple
+const moreOf = (text, id) => MORE[id][text] || [];
+const wantRows = (text, id) => [...PIN.texts[text][id].rows.map((n) => (id === 'trade' ? n : houseNamePrinted(n))), ...moreOf(text, id)].sort();
 const reset = () => useStore.setState({ institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {} });
 const INITIAL = useStore.getState();
 beforeEach(() => { useStore.setState({ config: { ...useStore.getState().config, settType: PIN.tier } }); reset(); });
@@ -50,7 +58,7 @@ describe('commit 2a: each fold\'s count comes from its panel\'s own filter', () 
     const got = {}, want = {};
     for (const text of TEXTS) {
       got[text] = countsFor(text);
-      want[text] = Object.fromEntries(['institutions', 'services', 'trade'].map((p) => [p, PIN.texts[text][p].rows.length]));
+      want[text] = Object.fromEntries(['institutions', 'services', 'trade'].map((p) => [p, wantRows(text, p).length]));
     }
     expect(got).toEqual(want);
   });
@@ -59,11 +67,11 @@ describe('commit 2a: each fold\'s count comes from its panel\'s own filter', () 
 // ---- commit 2b, THE SWITCH (SITE-PAGE CREATE M): one field on the section's line in place of the three boxes ----
 const FIELD = 'Search this section';
 const FOLDS = ['institutions', 'services', 'trade'];
-const LABEL = { institutions: 'Institutions', services: 'Services', trade: 'Exports and imports' };
+const LABEL = { institutions: 'Institutions', services: 'Services', trade: 'Exports' };
 const BAG = { institutions: 'institutionToggles', services: 'servicesToggles', trade: 'goodsToggles' };
 const EXPAND = { institutions: ['Collapse all', 'Expand all'], services: ['Expand all'], trade: ['Expand all'] };
 // Today's fold lines with no text, word for word (the mark, the title, the shut hint), read on today's tree.
-const TODAY_LINE = { institutions: '▴Institutions', services: '▴Services', trade: '▴Exports and imports' };
+const TODAY_LINE = { institutions: '▴Institutions', services: '▴Services', trade: '▴Exports' };
 
 function drawSection() {
   useStore.setState({ ...INITIAL, settlement: null, wizardMode: 'advanced', config: { ...INITIAL.config, settType: PIN.tier },
@@ -114,7 +122,7 @@ describe('commit 2b, point (1): one field on the section\'s line', () => {
   test('on a phone (ruling (a)): the notice as today, no field', () => {
     view.mobile = true;
     drawSection();
-    expect(screen.getByText('Open on a wider screen to force or exclude.')).toBeTruthy();
+    expect(screen.getByText('Open on a wider screen to force or exclude institutions, services and exports.')).toBeTruthy();
     expect(screen.queryByRole('textbox', { name: FIELD })).toBeNull();
     expect(document.querySelector('.cr-search')).toBeNull();
   });
@@ -149,11 +157,13 @@ describe('commit 2b, point (2): typing filters all three lists at once, each by 
         pressIn(c, id, RESET); const afterReset = bagSize(BAG[id]);
         pressIn(c, id, EXCLUDE); const excludeAll = bagSize(BAG[id]);
         pressIn(c, id, RESET);
-        got[text][id] = { rows, serviceRows, bulk: { forceAll, excludeAll, afterReset }, forcedPillRows };
+        got[text][id] = { rows: [...rows].sort(), serviceRows, bulk: { forceAll, excludeAll, afterReset }, forcedPillRows };
         const p = PIN.texts[text][id];
         const shown = { institutions: p.forcedPillRows, services: p.serviceRows, trade: p.rows.length }[id];
         const bulk = text ? { forceAll: shown, excludeAll: shown, afterReset: 0 } : p.bulk;
-        want[text][id] = { rows: p.rows, serviceRows: p.serviceRows, bulk, forcedPillRows: p.forcedPillRows };
+        const more = moreOf(text, id).length;   // each joins the list, its pill and what the buttons change (none is required)
+        const by = id === 'services' ? MORE_SERVICE_ROWS[text] || 0 : more;
+        want[text][id] = { rows: wantRows(text, id), serviceRows: id === 'services' ? p.serviceRows + (MORE_SERVICE_ROWS[text] || 0) : p.serviceRows, bulk: text && id !== 'trade' ? { ...bulk, forceAll: bulk.forceAll + by, excludeAll: bulk.excludeAll + by } : bulk, forcedPillRows: p.forcedPillRows + more };
       }
       cleanup();
     }
@@ -171,8 +181,8 @@ describe('commit 2b, point (3): the folds while a text stands', () => {
     expect(FOLDS.map((id) => actionsOf(c, id))).toEqual(['28 matches', '23 matches', '2 matches']);
     expect(FOLDS.map((id) => isOpen(c, id))).toEqual([true, true, true]);
     typeText('Temple');
-    expect(FOLDS.map((id) => actionsOf(c, id))).toEqual(['No matches', '3 matches', 'No matches']);
-    expect(FOLDS.map((id) => isOpen(c, id))).toEqual([false, true, false]);
+    expect(FOLDS.map((id) => actionsOf(c, id))).toEqual(['2 matches', '4 matches', 'No matches']);
+    expect(FOLDS.map((id) => isOpen(c, id))).toEqual([true, true, false]);
     click(headOf(c, 'services'));                    // shut by hand: it stays shut while the text changes
     typeText('guild');
     expect(FOLDS.map((id) => isOpen(c, id))).toEqual([true, false, true]);
@@ -446,7 +456,9 @@ function chooseInside(c, id) {
   click(headOf(c, id));
   if (id === 'trade') click(foldOf(c, id).querySelector('.cr-goods-head'));
   else click(groupsOf(c, id)[0].head);
-  click(foldOf(c, id).querySelector(id === 'services' ? '.svc-card-row' : id === 'trade' ? '.cr-good' : '[role="button"][title]'));
+  // the first that stands allowed: a service left out unless pressed starts excluded, and may stand first by its kind (LISTS 2, Part 3)
+  click([...foldOf(c, id).querySelectorAll(id === 'services' ? '.svc-card-row' : id === 'trade' ? '.cr-good' : '[role="button"][title]')]
+    .find((r) => r.lastElementChild.textContent !== '✕ Excluded'));
   pressIn(c, id, 'Forced (1)');
 }
 describe('SITE-PAGE CREATE Q, cure (a): the return holds however the fold was shut', () => {
@@ -478,7 +490,7 @@ describe('SITE-PAGE CREATE Q, cure (a): the return holds however the fold was sh
 // pressed filter hides every match stands open, its filters in view with the pressed one marked.
 const shownRows = (c, id) => { pressIn(c, id, 'Expand all'); return rowsOf(id, foldOf(c, id)).length; };
 const firstRows = (c, id) => [...foldOf(c, id).querySelectorAll(id === 'services' ? '.svc-card-row' : id === 'trade' ? '.cr-good' : '[role="button"][title]')]
-  .filter((r) => !/^(Required|From another size)/.test(r.getAttribute('title') || ''));   // required and out-of-tier houses cycle otherwise
+  .filter((r) => !/^(Required|From another size)/.test(r.getAttribute('title') || '') && r.lastElementChild.textContent !== '✕ Excluded');   // one left out unless pressed starts excluded (row 314); required and out-of-tier houses cycle otherwise
 describe('SITE-PAGE CREATE Q, cure (c): the count is of what the fold shows; a filter never shuts the fold', () => {
   for (const id of FOLDS) {
     test(`${LABEL[id]}: "guild", one row forced and one excluded: under each filter the line equals the rows shown`, () => {
@@ -529,15 +541,15 @@ function namesShown(c, id) {
   const fold = foldOf(c, id);
   if (id === 'institutions') {
     const required = new Set(Object.values(selectCurrentCatalog(useStore.getState()))
-      .flatMap((insts) => Object.entries(insts).filter(([, def]) => def.required).map(([name]) => name)));
+      .flatMap((insts) => Object.entries(insts).filter(([, def]) => def.required).map(([name]) => houseNamePrinted(name))));
     return [...fold.querySelectorAll('div[role="button"]')].map((r) => leafTexts(r)[0]).filter((n) => !required.has(n)).sort();
   }
   if (id === 'services') return [...fold.querySelectorAll('.svc-card-row .cr-good-name')].map((e) => e.textContent).sort();
   return rowsOf('trade', fold).sort();
 }
 const NAME_OF_KEY = {
-  institutions: (k) => k.split('::')[2],
-  services: (k) => k.slice(k.indexOf('_service_') + '_service_'.length),
+  institutions: (k) => houseNamePrinted(k.split('::')[2]),
+  services: (k) => serviceNamePrinted(k.slice(k.indexOf('_service_') + '_service_'.length)),
   trade: (k) => k.slice(k.indexOf('_good_') + '_good_'.length),
 };
 // press one bulk button of the fold: the names of the rows whose state it changed, every other row left as it was
@@ -833,7 +845,7 @@ describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is 
       rest(499);
       expect(region.textContent).toBe('');
       rest(1);
-      expect(region.textContent).toBe('Institutions: 8 matches. Services: 9 matches. Exports and imports: No matches.');
+      expect(region.textContent).toBe('Institutions: 8 matches. Services: 9 matches. Exports: No matches.');
       expect(FOLDS.map((id) => actionsOf(c, id))).toEqual(['8 matches', '9 matches', 'No matches']);   // the lines' own words
       typeText('grai'); typeText('grain');                        // back to the text that rested, at once: not on the key
       expect(region.textContent).toBe('');
@@ -842,10 +854,10 @@ describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is 
       typeText('zzqx');
       expect(region.textContent).toBe('');                        // the text changed: emptied, not written
       rest(500);
-      expect(region.textContent).toBe('Institutions: No matches. Services: No matches. Exports and imports: No matches.');
+      expect(region.textContent).toBe('Institutions: No matches. Services: No matches. Exports: No matches.');
       const one = PIN.texts[''].trade.rows.find((g) => PIN.texts[''].trade.rows.filter((x) => x.toLowerCase().includes(g.toLowerCase())).length === 1);
       typeText(one); rest(500);
-      expect(region.textContent).toMatch(/Exports and imports: 1 match\.$/);
+      expect(region.textContent).toMatch(/Exports: 1 match\.$/);
       clearText();
       expect(regionOf(c)).toBeNull();                             // gone with the text
       rest(1000);

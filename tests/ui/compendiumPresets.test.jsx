@@ -37,7 +37,7 @@ describe('compendium presets — the quiet presets are distinguishable', () => {
     const text = container.textContent || '';
     for (const p of CD.presets) {
       expect(text.includes(p.summary), `Living World tab missing summary for "${p.id}"`).toBe(true);
-      expect(text.includes(p.intensity), `Living World tab missing intensity for "${p.id}"`).toBe(true);
+      expect(text.includes(`How eventful the realm is: ${p.intensityLabel}`), `Living World tab missing intensity for "${p.id}"`).toBe(true);
     }
   });
 });

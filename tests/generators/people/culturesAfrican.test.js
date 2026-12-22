@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { EAST_AFRICAN_PEOPLES, WEST_AFRICAN_PEOPLES } from '../../../src/data/people/nameFormPoolsAfrican.js';
 import { makeName, townNameYielding } from '../../../src/generators/people/nameMaker.js';
 import { readNameParts } from '../../../src/data/people/nameParts.js';
+import { asPrinted } from '../../helpers/peoplesAccents.js';
 import { NAMING_DATA } from '../../../src/data/namingData.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -47,7 +48,7 @@ function townOf(birth, culture = 'west_african', tier = 'town') {
 describe('the West-African-inspired peoples, wired', () => {
   for (const [id, held] of Object.entries(LISTS)) {
     it(`${id} holds its wired rows, each once, and nothing else`, () => {
-      expect([...held]).toEqual(rows(id));
+      expect([...held]).toEqual(asPrinted(id, rows(id)));
     });
   }
 
@@ -87,7 +88,7 @@ describe('the West-African-inspired peoples, wired', () => {
 
   it('the people\'s title stands before the ruler\'s name', () => {
     const titles = new Set(Array.from({ length: 40 }, (_, b) => townOf(`west-${b}`)[0].name.split(' ')[0]));
-    expect([...titles].sort()).toEqual(['Oba', 'Sarki']);
+    expect([...titles].sort()).toEqual(['Sarki', 'Ọba']);
   });
 });
 

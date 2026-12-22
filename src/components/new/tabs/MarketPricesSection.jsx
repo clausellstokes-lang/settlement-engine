@@ -57,8 +57,9 @@ function TradeColumn({ heading, color, quotes }) {
   // THE PHONE PROSE FLOOR — the steady fold, which is the column's one running
   // line. The heading and each movement's label keep their own steps.
   const mobile = useIsMobile();
-  const moved = quotes.filter(q => q.movement !== 'usual');
-  const steady = quotes.filter(q => q.movement === 'usual');
+  const byName = orderByName(quotes, q => q.label);
+  const moved = byName.filter(q => q.movement !== 'usual');
+  const steady = byName.filter(q => q.movement === 'usual');
   return (
     <div>
       <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color,marginBottom:4}}>{heading}</div>
@@ -125,3 +126,4 @@ export default function MarketPricesSection({ prices }) {
     </SectionFold>
   );
 }
+import { orderByName } from '../../../design/organic/lookOrder.js'; // LISTS 181; at the end of the file, so no cited line moves

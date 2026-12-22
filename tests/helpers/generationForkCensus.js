@@ -37,7 +37,7 @@ import { codeOnly } from './codeOnlySource.js';
 import '../../src/generators/generateSettlementPipeline.js';
 
 /** The index the golden corpus's structured GRID ends at; everything after it is the tail. */
-const GRID_END = 504;
+const GRID_END = 588; // 504 -> 588 (the chair's yes by name): the two new cultures' own 84 grid rows (6 sizes x 7 terrains each)
 /** The value-hash index's minimum serialisation, in bytes (the recon's floor, kept). */
 const HASH_FLOOR_BYTES = 12;
 /** The record walk's depth ceiling (the recon's). */

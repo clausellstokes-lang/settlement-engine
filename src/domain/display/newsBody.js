@@ -32,6 +32,7 @@
  */
 
 import { humanizeToken } from './humanizeEngineTokens.js';
+import { printedNotes } from './buildersNotes.js';
 
 /** FNV-1a 32-bit — the pure variant-selection hash (no rng, no Date). A LOCAL copy
  *  of the 8-line helper (the newsVoice.js precedent — a display sidecar keeps its
@@ -291,7 +292,7 @@ export function newsReaderSummary(entry) {
  */
 export function newsReasonPhrases(entry) {
   if (entry?.kind === 'momentum_climb_down') return [...MOMENTUM_CLIMB_DOWN_REASONS];
-  const reasons = Array.isArray(entry?.reasons) ? entry.reasons : [];
+  const reasons = printedNotes(entry?.reasons);
   /** @type {string[]} */
   const out = [];
   const seen = new Set();
@@ -314,6 +315,15 @@ export function newsReasonPhrases(entry) {
 /** @param {string} v */
 function foldText(v) {
   return String(v || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * The notes that say more than the line above them: one that repeats it is left out.
+ * @param {string[]} notes @param {string|null|undefined} line @returns {string[]}
+ */
+export function notesBeyondLine(notes, line) {
+  const told = foldText(line || '');
+  return told ? notes.filter(note => !told.includes(foldText(note))) : notes;
 }
 
 /**

@@ -1,0 +1,190 @@
+/**
+ * domain/display/historyShown.js: A SETTLEMENT'S HISTORY AS ITS PAGES PRINT IT. The words of `history` are written into the
+ * record when the settlement is forged and stay there letter for letter; a page and a document print the record this
+ * function hands them. It changes, in the copy alone:
+ *   1. two events' names that are plural where every line that names an event speaks of one thing ("The Plague Years" is
+ *      "The Plague", "The Heresy Trials" "The Heresy Trial"), wherever the history names them. The event keeps the address
+ *      its old name gave it (`eventIdFor`), so what the maker hid stays hidden and a link still lands;
+ *   2. a past event told as if it went on today, told as past;
+ *   3. a tension of today told as past (it took the sentence of its own event on the line of years), told in its kind's
+ *      own words for the present (`byMemory.unanchored`), the names of the old sentence kept in their places;
+ *   4. the British spelling of the few lines that hold another, and a small number of seasons in words.
+ * A line the maker edited is never touched. The record handed back is the same object where nothing moves; memoised.
+ * Pure: no randomness, no clock, no write.
+ *
+ * @enforced-by tests/domain/display/historyShown.test.js
+ */
+import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
+import { HISTORY_DESC_VARIANTS } from '../../data/historyDescVariants.js';
+import { eventIdFor } from '../dossier/entityLinks.js';
+import { isEdited } from '../userEdits.js';
+
+/** @typedef {Record<string, unknown>} Row */
+
+/** The two plural names, and the name each prints by. @type {Readonly<Record<string, string>>} */
+export const EVENT_NAMES_SHOWN = Object.freeze({ 'The Plague Years': 'The Plague', 'The Heresy Trials': 'The Heresy Trial' });
+const NAMES_RE = /\b(Plague) Years\b|\b(Heresy Trial)s\b/g;
+
+/** The forged lines in another spelling, each by enough of its words to be that line and no other. */
+/** @type {ReadonlyArray<readonly [RegExp, string]>} */
+const SPELLINGS = Object.freeze([
+  [/\brivals maneuvered quietly\b/g, 'rivals manoeuvred quietly'],
+  [/\bcommon laborers\b/g, 'common labourers'],
+  [/\blegal maneuvering\b/g, 'legal manoeuvring'],
+  [/\brest stop for traveling\b/g, 'rest stop for travelling'],
+  [/\bwaystation for travelers\b/g, 'waystation for travellers'],
+  [/\bagricultural market center\b/g, 'agricultural market centre'],
+  [/\bthe neighboring kingdom\b/g, 'the neighbouring kingdom'],
+  [/\bto audit officials afterward\b/g, 'to audit officials afterwards'],
+]);
+
+const SMALL_NUMBERS = Object.freeze(['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']);
+
+/** @param {string} line @returns {string} the line spelled as the site spells, an event by its one name */
+function spelled(line) {
+  let out = line.replace(NAMES_RE, (_, plague, trial) => plague || trial);
+  for (const [from, to] of SPELLINGS) out = out.replace(from, to);
+  return out.replace(/\b(for|lingered) ([1-9]) seasons\b/gi, (_, lead, n) => `${lead} ${SMALL_NUMBERS[Number(n)]} season${n === '1' ? '' : 's'}`);
+}
+
+/** The past events' sentences that stand in the present, each told as past. @type {Readonly<Record<string, string>>} */
+export const EVENT_TOLD_AS_PAST = Object.freeze({
+  'The merchants are getting richer and the labourers are not, and the labourers have noticed':
+    'The merchants were getting richer and the labourers were not, and the labourers had noticed',
+  'A widening gulf between the well-off and the working poor breeds lasting resentment':
+    'A widening gulf between the well-off and the working poor bred lasting resentment',
+  'The merchant class prospers while common labourers fall behind, and the bitterness spreads':
+    'The merchant class prospered while common labourers fell behind, and the bitterness spread',
+  'The young want to change how things are done, and the old will not let them':
+    'The young wanted to change how things were done, and the old would not let them',
+  'Established custom and new thinking pull the generations into open conflict':
+    'Established custom and new thinking pulled the generations into open conflict',
+  'The old defend tradition while the young press for change, and the two will not meet':
+    'The old defended tradition while the young pressed for change, and the two would not meet',
+  'Evidence of official corruption has surfaced but powerful figures resist investigation':
+    'Evidence of official corruption had surfaced but powerful figures resisted investigation',
+  'Proof of official graft has come to light, and the implicated are blocking any inquiry':
+    'Proof of official graft had come to light, and the implicated were blocking any inquiry',
+  'Corruption among officials has been exposed, but those in power are stifling the investigation':
+    'Corruption among officials had been exposed, but those in power were stifling the investigation',
+  'A land claim from an old charter contradicts current occupation, with both sides legally plausible':
+    'A land claim from an old charter contradicted the occupation of the time, with both sides legally plausible',
+  'An old charter grants land to one party that another now holds, and neither claim is easily dismissed':
+    'An old charter granted land to one party that another then held, and neither claim was easily dismissed',
+  'A forgotten charter and the present occupation contradict each other, each side with law on its side':
+    'A forgotten charter and the occupation of the time contradicted each other, each side with law on its side',
+  'Newcomers have come faster than they can be housed or given work, and the old families and the new now compete for the same jobs':
+    'Newcomers had come faster than they could be housed or given work, and the old families and the new competed for the same jobs',
+  'Season after season families have moved away, and the houses, fields and posts they left are hard to fill':
+    'Season after season families had moved away, and the houses, fields and posts they left were hard to fill',
+  'The last strong leader died or left, and no one has yet consolidated their position':
+    'The last strong leader had died or left, and no one had yet consolidated their position',
+});
+
+/** The one kind whose own words for the present say "recently", which an old event makes untrue. */
+export const FRICTION_TODAY = 'Newcomers and long-settled residents have settled into a slow, grinding antagonism that has never quite boiled over';
+
+/**
+ * A kind's past sentences as matchers, with its words for the present; null for a kind whose own sentence is told in the
+ * present already. @typedef {{ live: string, past: ReadonlyArray<{ re: RegExp, slots: string[] }> }} Kind
+ */
+/** @type {Map<string, Kind | null>} */
+const KINDS = new Map();
+
+/** @param {string} type @returns {Kind | null} */
+function kindOf(type) {
+  const held = KINDS.get(type);
+  if (held !== undefined) return held;
+  const template = /** @type {{ description: string, byMemory?: { unanchored?: { description?: string } } } | undefined} */ (
+    HISTORICAL_EVENTS_DATA.find((e) => e.type === type));
+  const live = type === 'population_friction' ? FRICTION_TODAY : template?.byMemory?.unanchored?.description;
+  const variants = /** @type {Readonly<Record<string, readonly string[]>>} */ (HISTORY_DESC_VARIANTS)[type] || [];
+  const kind = template && live ? { live, past: [template.description, ...variants].map((line) => {
+    /** @type {string[]} */
+    const slots = [];
+    const source = line.split(/(\{\w+\})/).map((part) => {
+      if (/^\{\w+\}$/.test(part)) { slots.push(part); return '(.+?)'; }
+      return part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }).join('');
+    return { re: new RegExp(`^${source}$`), slots };
+  }) } : null;
+  KINDS.set(type, kind);
+  return kind;
+}
+
+/** @param {Row} tension @returns {string} the tension's sentence, in the present */
+function toldToday(tension) {
+  const line = String(tension.description);
+  const kind = kindOf(String(tension.type || ''));
+  for (const { re, slots } of kind?.past || []) {
+    const m = re.exec(line);
+    if (!m) continue;
+    const said = slots.reduce((out, slot, i) => out.replace(slot, m[i + 1]), kind?.live || '');
+    return /\{\w+\}/.test(said) ? line : said; // a name the old sentence does not hold: the line stays as it stands
+  }
+  return line;
+}
+
+/**
+ * A row with its strings changed by `turn`, a line the maker edited left alone; the same row where none moves.
+ * @template T @param {T} row @param {(line: string, key: string) => string} turn @param {(key: string) => boolean} edited @returns {T}
+ */
+function turned(row, turn, edited) {
+  if (!row || typeof row !== 'object') return row;
+  /** @type {Row | null} */
+  let out = null;
+  for (const [key, value] of Object.entries(/** @type {Row} */ (row))) {
+    if (key === 'plotHooks' || key === '_userEdits' || edited(key)) continue;
+    const next = typeof value === 'string' ? turn(value, key)
+      : Array.isArray(value) && value.some((v) => typeof v === 'string' && turn(v, key) !== v)
+        ? value.map((v) => (typeof v === 'string' ? turn(v, key) : v)) : value;
+    if (next !== value) (out ??= { .../** @type {Row} */ (row) })[key] = next;
+  }
+  return /** @type {T} */ (out || row);
+}
+
+/** @param {unknown} rows @param {(row: Row) => Row} each @returns {unknown} the same list where no row moves */
+function mapped(rows, each) {
+  if (!Array.isArray(rows)) return rows;
+  const out = rows.map((row) => (row && typeof row === 'object' ? each(row) : row));
+  return out.some((row, i) => row !== rows[i]) ? out : rows;
+}
+
+/** An event keeps the address its stored name gave it. @param {Row} event @returns {Row} */
+function eventShown(event) {
+  const row = turned(event, (line, key) => {
+    const said = spelled(line);
+    return key === 'description' ? EVENT_TOLD_AS_PAST[said] || said : said;
+  }, (key) => isEdited(/** @type {never} */ (event), key));
+  return row.name === event.name ? row : { ...row, id: eventIdFor(/** @type {never} */ (event)) };
+}
+
+/** @type {WeakMap<object, unknown>} */
+const MEMO = new WeakMap();
+
+/**
+ * @template T @param {T} settlement the record a page or a document prints from @returns {T}
+ */
+export function withHistoryShown(settlement) {
+  const s = /** @type {{ history?: Row | null } | null | undefined} */ (settlement);
+  const h = s?.history;
+  if (!s || !h || typeof h !== 'object') return settlement;
+  const held = MEMO.get(s);
+  if (held) return /** @type {T} */ (held);
+  const mine = (/** @type {string} */ path) => isEdited(/** @type {never} */ (s), `history.${path}`);
+  const own = turned(h, spelled, mine);
+  const history = {
+    ...own,
+    ...('founding' in h ? { founding: turned(h.founding, spelled, (key) => mine(`founding.${key}`)) } : {}),
+    ...('historicalEvents' in h ? { historicalEvents: mapped(h.historicalEvents, eventShown) } : {}),
+    ...('eventsTimeline' in h ? { eventsTimeline: mapped(h.eventsTimeline, eventShown) } : {}),
+    ...('legacyAnnotations' in h ? { legacyAnnotations: mapped(h.legacyAnnotations, (row) => turned(row, spelled, () => false)) } : {}),
+    ...('currentTensions' in h ? { currentTensions: mapped(h.currentTensions, (row) => turned(row, (line, key) => (
+      key === 'description' ? spelled(toldToday(row)) : key === 'type' ? line : spelled(line)), (key) => isEdited(/** @type {never} */ (row), key))) } : {}),
+  };
+  const moved = Object.keys(history).some((key) => /** @type {Row} */ (history)[key] !== h[key]);
+  const out = moved ? /** @type {T} */ (/** @type {unknown} */ ({ ...s, history })) : settlement;
+  MEMO.set(s, out);
+  if (moved) MEMO.set(/** @type {object} */ (/** @type {unknown} */ (out)), out);
+  return out;
+}

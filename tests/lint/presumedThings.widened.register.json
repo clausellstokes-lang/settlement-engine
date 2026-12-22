@@ -34,7 +34,8 @@
   "after-base: strict-pass-2026-12": "a line the strict pass wrote or reworded after the instrument's base by a row of its ruled table (2026-12-16; the pass, the row and its commit are cited in the lane's STATE, `docs/chair/2026-12-17/twenty-second/cures-after/STATE.md`), naming a thing of the catalogue where no declaration answers it; banked BY HAND under the twenty-second chair's ruling Y-15 point 4 (b) (2026-12-17: the rows follow the words; no ruled word changes), against the letter of the door's base rule, as record 405's seven; owed after the release: the line declares its thing through a draw door, or is cured at its print site, and the row leaves by --shrink",
   "after-base: action-line-text": "a strip site written after the instrument's base by DRAFT ACTIONS 7, S3 (`2573d6ee15`): `textOf` in src/components/organic/ActionLine.jsx flattens a React node's own children to text (for a spoken name and a hover title) and draws from no pool, so no declared line is unwrapped (not a draw); banked BY HAND under the twenty-second chair's ruling of 09:01 UTC on 2026-12-17, against the letter of the door's base rule, as record 405's row; no code rewritten",
   "after-base: spelling-2026-12": "the same paragraph and slot as its shrunk row, re-keyed by identity: the owner's order of 2026-12-19 (\"British spelling everywhere\"; the chair's rulings Z-32 point 4 and Z-33 point 9 of the twenty-third chair, AA-2 point 3 of the twenty-fourth): the line's SPELLING ALONE changed (rumour, harbour, defences, neighbours, armourer), no word chosen anew. The thing it names is the thing its shrunk row named; no row under this reason names a thing its old line did not.",
-  "after-base: site-legal-2026-12": "the legal pages' own note names a real-world lawyer, not a notary of a town: it prints in the site's chrome and in no town's page (the twenty-fifth chair's ruling of 2026-12-21, WORDS 3 group B)"
+  "after-base: site-legal-2026-12": "the legal pages' own note names a real-world lawyer, not a notary of a town: it prints in the site's chrome and in no town's page (the twenty-fifth chair's ruling of 2026-12-21, WORDS 3 group B)",
+  "after-base: long-pages-2026-12": "a line of the whole text of About, the Guide or the Roadmap, written after the instrument's base by the owner's word of 2026-12-21, 21:55 UTC, and placed letter for letter (docs/chair/2026-12-21/twenty-fifth/long-pages-2/STATE.md): it prints on a page about the site and in no town's text, so it presumes nothing of a town; the word is an example, a page's name or the site's own verb. Banked BY HAND under the twenty-fifth chair's order to this lane that the registers follow the pages' words."
  },
  "arm1": {
   "src/components/AccountPage.jsx": [
@@ -79,6 +80,14 @@
     "dce579bfc81d96ae"
    ]
   ],
+  "src/components/HomeHero.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge a settlement",
+    "4b089af875d12f18"
+   ]
+  ],
   "src/components/HowToUse.jsx": [
    [
     "smith",
@@ -93,28 +102,106 @@
     "d8e0a9cad5af7690"
    ],
    [
-    "garrison",
-    "root",
-    "Walls, garrison, fortifications, and how threats are met.",
-    "2b870707ffa0997e"
-   ],
-   [
     "smith",
     "family",
     "A settlement you forge is a draft until you mark it canon from your",
     "01485d154b7642d3"
    ],
    [
-    "house: library",
-    "after-base: site-library-2026-12",
-    "Use the Library and the Gallery",
-    "0289b595f5811535"
+    "smith",
+    "after-base: long-pages-2026-12",
+    "Forge a ${t(`generate.sizes.${pickedSize}`).toLowerCase()}",
+    "6d1e816bd149cb65"
    ],
    [
     "smith",
-    "after-base: site-verb-2026-12",
-    "Forge a settlement. Signed in, choose Basic or Advanced.",
-    "82150c4f0bb17218"
+    "after-base: long-pages-2026-12",
+    "Forge a town",
+    "843f5509cd4958eb"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-2026-12",
+    "With an account you can forge one after another, but only what you save is kept: save a settlement before you leave its ",
+    "124cb8ef40fdaac7"
+   ],
+   [
+    "walls",
+    "after-base: long-pages-2026-12",
+    "The guard and the walls against each threat, and how long the food would last.",
+    "c4256404bc6325d3"
+   ],
+   [
+    "armedForce",
+    "after-base: long-pages-2026-12",
+    "The guard and the walls against each threat, and how long the food would last.",
+    "c4256404bc6325d3"
+   ],
+   [
+    "house: alehouse",
+    "after-base: long-pages-2026-12",
+    "finds a person, an institution or a service. It knows everyday words too: type “pub” and it finds the alehouse.",
+    "d1899bd368fdf2de"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-2026-12",
+    "If you change the same thing every time, set it before you forge, on a tablet or larger screen.",
+    "4a782fca99c98a97"
+   ],
+   [
+    "house: shipyard",
+    "after-base: long-pages-2026-12",
+    "Two things overrule you. A shipyard needs the sea, and no magical institution is placed while",
+    "ee9f3bf76eef5fe3"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-2026-12",
+    "Your choices stay set, and shape every settlement you forge after this one.",
+    "f03c58893d9b4824"
+   ],
+   [
+    "house: library",
+    "after-base: long-pages-2026-12",
+    "Search this Library",
+    "53bfed3096686836"
+   ],
+   [
+    "house: library",
+    "after-base: long-pages-2026-12",
+    "on a settlement whose maker allows it, and a copy goes into your Library.",
+    "90aa8e83b617f930"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-2026-12",
+    "On a phone you can forge, save, read and search. To design, change, group or share a settlement, use a tablet or larger ",
+    "1cca7c5dab39f4b1"
+   ],
+   [
+    "house: library",
+    "after-base: long-pages-2026-12",
+    "On a tablet or larger screen, open the settlement by its name in the Library. A text you can change has a quill beside i",
+    "4b99463ae6de3be0"
+   ],
+   [
+    "granary",
+    "after-base: long-pages-2026-12",
+    "One change may bring others: a famine makes the merchants stronger, and the granary’s reeve goes with the granary.",
+    "38f1bb81a9a40efb"
+   ],
+   [
+    "famine",
+    "after-base: long-pages-2026-12",
+    "One change may bring others: a famine makes the merchants stronger, and the granary’s reeve goes with the granary.",
+    "38f1bb81a9a40efb"
+   ],
+   [
+    "house: reeve",
+    "after-base: long-pages-2026-12",
+    "One change may bring others: a famine makes the merchants stronger, and the granary’s reeve goes with the granary.",
+    "38f1bb81a9a40efb"
    ]
   ],
   "src/components/InterviewPanel.jsx": [
@@ -171,6 +258,32 @@
     "after-base: site-library-2026-12",
     "Go to Library",
     "fdfa9195b2903d57"
+   ]
+  ],
+  "src/components/about/CompareSection.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "A campaign wiki organizes and links the lore you already have. It does not build settlements. Forge them here, export th",
+    "37cfe0e2c6ba36f8"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-2026-12",
+    "A campaign wiki organizes and links the lore you already have. It does not build settlements. Forge them here, and keep ",
+    "3f078e9cbe52a58e"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-2026-12",
+    "Map-first tools are fine map and hex editors, and some fill a city with NPCs and shops as they draw. Few tell you why a ",
+    "5c0fb14c9233cffb"
+   ],
+   [
+    "streets",
+    "after-base: long-pages-2026-12",
+    "Map-first tools are fine map and hex editors, and some fill a city with NPCs and shops as they draw. Few tell you why a ",
+    "5c0fb14c9233cffb"
    ]
   ],
   "src/components/account/AccountDataPrivacySection.jsx": [
@@ -461,6 +574,14 @@
     "5ef882a0f111c47f"
    ]
   ],
+  "src/components/generate/FoundingWorldsCards.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge your own ",
+    "5ef882a0f111c47f"
+   ]
+  ],
   "src/components/generate/PlaceInRegionCard.jsx": [
    [
     "house: library",
@@ -505,12 +626,6 @@
     "root",
     "Heavily garrisoned; spartan",
     "d83f4516868c1a74"
-   ],
-   [
-    "house: hunter's lodge",
-    "family",
-    "Monster hunters' lodge",
-    "aeb3b505f247ef99"
    ]
   ],
   "src/components/home/LandingArtifacts.jsx": [
@@ -568,93 +683,111 @@
   "src/components/howto/AboutManifesto.jsx": [
    [
     "granary",
-    "root",
-    "Ask a table what happened after they burned the granary. In most games, nothing: the fire was a scene, and the scene is ",
-    "67edab5429542585"
+    "after-base: long-pages-2026-12",
+    "Your players burn the granary. In most games nothing comes of it: the fire was a scene, and the scene is over.",
+    "eb2a654e7b8ce522"
    ],
    [
-    "garrison",
-    "root",
-    "Ask a table what happened after they burned the granary. In most games, nothing: the fire was a scene, and the scene is ",
-    "67edab5429542585"
+    "granary",
+    "after-base: long-pages-2026-12",
+    "Here you know what the fire cost, because the dossier says what the granary was worth. It could feed the town for months",
+    "794462861e1fef30"
+   ],
+   [
+    "granary",
+    "after-base: long-pages-2026-12",
+    "The granary was there because you asked for a town. A village keeps none.",
+    "5952de72d9520dde"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-2026-12",
+    "Sometimes what comes out is not what you pictured. Play the settlement you were given, or forge another: force what must",
+    "32abe7f04bea0c4f"
    ],
    [
     "mill",
-    "root",
-    "Ask a table what happened after they burned the granary. In most games, nothing: the fire was a scene, and the scene is ",
-    "67edab5429542585"
+    "after-base: long-pages-2026-12",
+    "Say you marked the town’s grain fields as depleted. The mill and the bakers run short, and the taverns live on what the ",
+    "128d5f2ad9f3b747"
    ],
    [
-    "watch",
-    "root",
-    "It is also somewhere to go. A city here is full of working institutions: the mill, the forge, the church, the watch, eac",
-    "9672a742d6d25457"
+    "house: tavern",
+    "after-base: long-pages-2026-12",
+    "Say you marked the town’s grain fields as depleted. The mill and the bakers run short, and the taverns live on what the ",
+    "128d5f2ad9f3b747"
+   ],
+   [
+    "house: baker",
+    "after-base: long-pages-2026-12",
+    "Say you marked the town’s grain fields as depleted. The mill and the bakers run short, and the taverns live on what the ",
+    "128d5f2ad9f3b747"
+   ],
+   [
+    "openTrade",
+    "after-base: long-pages-2026-12",
+    "Say you marked the town’s grain fields as depleted. The mill and the bakers run short, and the taverns live on what the ",
+    "128d5f2ad9f3b747"
+   ],
+   [
+    "house: tavern",
+    "after-base: long-pages-2026-12",
+    "Start at the tavern. On “Economics” the dossier says: “Meals, ale and lodging here depend on grain brought in, which a s",
+    "34758756b1ad518f"
+   ],
+   [
+    "house: druid",
+    "after-base: long-pages-2026-12",
+    "Where magic stands in for a field or a road, the dossier marks it. Druids may coax a harvest from spent ground, and stro",
+    "8758384bcd292ae3"
    ],
    [
     "mill",
-    "root",
-    "It is also somewhere to go. A city here is full of working institutions: the mill, the forge, the church, the watch, eac",
-    "9672a742d6d25457"
+    "after-base: long-pages-2026-12",
+    "You can make up a town in an evening. The work is in keeping it: who ran the mill and what she wanted, still to hand whe",
+    "4f1d74a04cfb23d8"
    ],
    [
-    "temple",
-    "root",
-    "It is also somewhere to go. A city here is full of working institutions: the mill, the forge, the church, the watch, eac",
-    "9672a742d6d25457"
+    "granary",
+    "after-base: long-pages-2026-12",
+    "of them. Your own notes stay with it, the burned granary among them.",
+    "4cd6043d35f410b1"
    ],
    [
-    "smith",
-    "family",
-    "It is also somewhere to go. A city here is full of working institutions: the mill, the forge, the church, the watch, eac",
-    "9672a742d6d25457"
+    "granary",
+    "after-base: long-pages-2026-12",
+    "Behind most of a town’s doors is a named person who wants something, from the granary reeve to the tavern keeper. Ask wh",
+    "3e0a24068693704e"
    ],
    [
-    "temple",
-    "after-base: words-2026-12",
-    "Sometimes what comes out is not what you pictured. You imagined a cathedral town; your conditions gave you a garrison an",
-    "0726b42036f82a47"
+    "house: reeve",
+    "after-base: long-pages-2026-12",
+    "Behind most of a town’s doors is a named person who wants something, from the granary reeve to the tavern keeper. Ask wh",
+    "3e0a24068693704e"
    ],
    [
-    "garrison",
-    "after-base: words-2026-12",
-    "Sometimes what comes out is not what you pictured. You imagined a cathedral town; your conditions gave you a garrison an",
-    "0726b42036f82a47"
-   ],
-   [
-    "famine",
-    "after-base: words-2026-12",
-    "Famine in a divided settlement becomes a fight among its powers over food, which changes who hoards, who controls the gr",
-    "b2989283de40dc9d"
-   ],
-   [
-    "famine",
-    "after-base: words-2026-12",
-    "pressures, each with its reasons, so &ldquo;high external threat&rdquo; always names the army or the famine behind it. A",
-    "574c97df14b04e4f"
+    "house: tavern",
+    "after-base: long-pages-2026-12",
+    "Behind most of a town’s doors is a named person who wants something, from the granary reeve to the tavern keeper. Ask wh",
+    "3e0a24068693704e"
    ],
    [
     "smith",
-    "after-base: site-verb-2026-12",
-    "Your conditions forge the dossier; the dossier draws the maps; AI writes the narration from it; play sets the next condi",
-    "115b36e803b22940"
+    "after-base: long-pages-2026-12",
+    "Behind most of a town’s doors is a named person who wants something, from the granary reeve to the tavern keeper. Ask wh",
+    "3e0a24068693704e"
+   ],
+   [
+    "granary",
+    "after-base: long-pages-2026-12",
+    "On its own, a settlement stays as you left it. In the Realm, the map your settlements share, you can let time run, and t",
+    "5dfd8187713b37aa"
    ],
    [
     "smith",
-    "after-base: site-verb-2026-12",
-    "Your conditions and what came before go in; the same start forges the same settlement.",
-    "1f315efab6173709"
-   ],
-   [
-    "smith",
-    "after-base: spelling-2026-12",
-    "Every settlement you forge is yours. Name it, and rename anyone in it. Forge again if it does not fit. Keep your own not",
-    "bbfe309e721f8490"
-   ],
-   [
-    "house: tannery",
-    "after-base: spelling-2026-12",
-    "The five priorities make an institution more or less likely; they guarantee none. They also interact, so high Religion w",
-    "8f6d37e1dfd6befd"
+    "after-base: long-pages-2026-12",
+    "For one of your own, open “Forge”. Neither needs an account, and the",
+    "b1ae2ee0f820eadd"
    ]
   ],
   "src/components/howto/ForgeExactDemo.jsx": [
@@ -665,10 +798,16 @@
     "e04febde5dd17923"
    ],
    [
+    "granary",
+    "after-base: long-pages-2026-12",
+    "is a mountain village on a road, too small to keep a granary. Forge it, open “Economics” under “Systems”, and see what i",
+    "caf4c1c6bca274e6"
+   ],
+   [
     "smith",
-    "family",
-    "Forge this exact settlement",
-    "38a9451135e612ee"
+    "after-base: long-pages-2026-12",
+    "is a mountain village on a road, too small to keep a granary. Forge it, open “Economics” under “Systems”, and see what i",
+    "caf4c1c6bca274e6"
    ]
   ],
   "src/components/howto/LivingWorldTab.jsx": [
@@ -707,18 +846,20 @@
     "56be387813fdc240"
    ]
   ],
+  "src/components/legal/LegalPage.jsx": [
+   [
+    "notary",
+    "after-base: site-legal-2026-12",
+    ", a draft not yet reviewed by a lawyer.",
+    "fe4a513c9b01a714"
+   ]
+  ],
   "src/components/legal/PrivacyPage.jsx": [
    [
     "market",
     "after-base: words-2026-12",
-    "Telemetry consent has four plain-language settings in Account then Privacy and data: essential product telemetry, the re",
-    "12509f06279b88a4"
-   ],
-   [
-    "market",
-    "after-base: owner-129-s14",
-    "Telemetry never includes your private campaign text, NPC secrets, or personal notes. What you save to your account is st",
-    "80a4e3c7cb63805f"
+    "“Market research” is off until you turn it on. Combined, anonymous statistics on which kinds of settlement people make, ",
+    "588712edbe277de5"
    ]
   ],
   "src/components/library/LibraryToolbar.jsx": [
@@ -775,18 +916,6 @@
   ],
   "src/components/map/PerspectiveStandings.jsx": [
    [
-    "war",
-    "root",
-    "A live siege from the war ledgers: a public fact of the realm.",
-    "e08a6c9de90a3d72"
-   ],
-   [
-    "war",
-    "root",
-    "March-mates in the same named war, read from the war edges.",
-    "575f1096a9068677"
-   ],
-   [
     "siege",
     "word",
     "is besieged by ",
@@ -830,9 +959,9 @@
   "src/components/map/WarFaithMapOverlay.jsx": [
    [
     "siege",
-    "word",
-    "Under siege: coalition of ",
-    "bf773567d6988fb5"
+    "after-base: words-2026-12",
+    "Under siege by ",
+    "c63298bd07742c8c"
    ]
   ],
   "src/components/map/WarResolveSection.jsx": [
@@ -847,6 +976,14 @@
     "word",
     "Resolve is the will to keep resisting; hope is the odds a besieged town faces; supply reads the granary and any circle o",
     "7e95cd52b248ca10"
+   ]
+  ],
+  "src/components/map/WorldMapStage.jsx": [
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    ". Choose one in the list beside the map, or open its dossier in the Library.",
+    "c2467c2cfedcee3b"
    ]
   ],
   "src/components/map/heraldRegister.js": [
@@ -8870,16 +9007,22 @@
   ],
   "src/data/roadmapLedger.js": [
    [
-    "plague",
-    "word",
-    "The town map keeps its history: a burned quarter stays scarred, a boom district rises, and a temple grows after a plague",
-    "ef92a1ec955b5a5a"
+    "smith",
+    "after-base: long-pages-2026-12",
+    "Forge a settlement, read why it stands as it does, change it, and share its page with your players.",
+    "70d7c25d24dbd66b"
    ],
    [
-    "quarters",
-    "word",
-    "The town map keeps its history: a burned quarter stays scarred, a boom district rises, and a temple grows after a plague",
-    "ef92a1ec955b5a5a"
+    "temple",
+    "after-base: long-pages-2026-12",
+    "A burned quarter stays scarred, good years raise a new one, and a temple grows after a plague.",
+    "090382ad230e5adf"
+   ],
+   [
+    "plague",
+    "after-base: long-pages-2026-12",
+    "A burned quarter stays scarred, good years raise a new one, and a temple grows after a plague.",
+    "090382ad230e5adf"
    ]
   ],
   "src/data/roadsProse.js": [
@@ -11690,8 +11833,8 @@
    [
     "siege",
     "family",
-    "The roads into {name} end at the besiegers' lines, and nothing goes in or out without their leave.",
-    "ad33cfd02d2b194d"
+    "The roads into {name} end at the besiegers' lines, and nothing goes in or out openly without their leave.",
+    "f43760c382222149"
    ],
    [
     "siege",
@@ -11847,9 +11990,9 @@
    ],
    [
     "garrison",
-    "root",
-    "The garrison is hollowed out and cannot do its work, so this {role} contracts the gap to people who ask for favors inste",
-    "dd56f878e288bcfa"
+    "after-base: spelling-2026-12",
+    "The garrison is hollowed out and cannot do its work, so this {role} contracts the gap to people who ask for favours inst",
+    "6eea77c5fee4406a"
    ],
    [
     "garrison",
@@ -11991,9 +12134,9 @@
    ],
    [
     "occupation",
-    "word",
-    "The old reason has gone, but the occupier is here now, and their favor sustains the arrangement in its place.",
-    "90faf9b848824e18"
+    "after-base: spelling-2026-12",
+    "The old reason has gone, but the occupier is here now, and their favour sustains the arrangement in its place.",
+    "4347b7218d0086a3"
    ],
    [
     "occupation",
@@ -12155,9 +12298,9 @@
    ],
    [
     "clergy",
-    "family",
+    "after-base: spelling-2026-12",
     "The priest's sermons follow the doctrine and sound sincere, but the devotion behind them goes to a dark patron, who pays",
-    "f106157ccce53803"
+    "4894e26f9d129918"
    ],
    [
     "clergy",
@@ -12349,9 +12492,9 @@
    ],
    [
     "occupation",
-    "word",
-    "The occupier needs eyes, and the adept is the best scryer in town. The adept watches the neighbors for the occupier and ",
-    "c47461bd6bf6d17c"
+    "after-base: spelling-2026-12",
+    "The occupier needs eyes, and the adept is the best scryer in town. The adept watches the neighbours for the occupier and",
+    "2f5b0215a9abb89f"
    ],
    [
     "occupation",
@@ -12361,9 +12504,9 @@
    ],
    [
     "occupation",
-    "word",
-    "The adept's first reason is gone, but now the occupier's leave is what lets the adept practice, and the scrying pays for",
-    "7f8a61a2cc5523b2"
+    "after-base: spelling-2026-12",
+    "The adept's first reason is gone, but now the occupier's leave is what lets the adept practise, and the scrying pays for",
+    "4b277b89fe2518b4"
    ],
    [
     "occupation",
@@ -12519,21 +12662,21 @@
    ],
    [
     "garrison",
-    "root",
-    "The garrison was refilled and the shelved judgments came down; the official executed every one, beginning with the paid-",
-    "4883474712672d06"
+    "after-base: spelling-2026-12",
+    "The garrison was refilled and the shelved judgements came down; the official executed every one, beginning with the paid",
+    "ec868179654ff4c5"
    ],
    [
     "court",
-    "root",
-    "With enforcement restored, the official came clean; the theater was confessed, and the fees refunded on the courthouse s",
-    "d33792a31f467a6b"
+    "after-base: spelling-2026-12",
+    "With enforcement restored, the official came clean; the theatre was confessed, and the fees refunded on the courthouse s",
+    "d4c5ed12b48dd824"
    ],
    [
     "garrison",
-    "root",
-    "The garrison is back to strength, but the official still takes money from the guilty to leave their judgments unenforced",
-    "43a28327c870ce1f"
+    "after-base: spelling-2026-12",
+    "The garrison is back to strength, but the official still takes money from the guilty to leave their judgements unenforce",
+    "5945c801606b5267"
    ],
    [
     "garrison",
@@ -12597,9 +12740,9 @@
    ],
    [
     "temple",
-    "root",
-    "The rival faith needs deeds, licenses and registrations, and the official hurries them through. Temple land changes hand",
-    "4514c0cff88e6be0"
+    "after-base: spelling-2026-12",
+    "The rival faith needs deeds, licences and registrations, and the official hurries them through. Temple land changes hand",
+    "5ef11a567e72cf67"
    ],
    [
     "temple",
@@ -12690,12 +12833,6 @@
     "family",
     "Whoever paid the official before is gone, but now the supply lines are cut, and the official forges papers for whoever b",
     "3d26f05e35cc5c82"
-   ],
-   [
-    "house: theater",
-    "family",
-    "With enforcement restored, the official came clean; the theater was confessed, and the fees refunded on the courthouse s",
-    "d33792a31f467a6b"
    ],
    [
     "clergy",
@@ -12905,9 +13042,9 @@
    ],
    [
     "occupation",
-    "word",
-    "The occupier is gone, but the boss still keeps an informer's habits: careful lists of neighbors, careful silences.",
-    "c7e944fcd3af6cd2"
+    "after-base: spelling-2026-12",
+    "The occupier is gone, but the boss still keeps an informer's habits: careful lists of neighbours, careful silences.",
+    "2486f21a9c7698bd"
    ],
    [
     "occupation",
@@ -13207,9 +13344,9 @@
    ],
    [
     "temple",
-    "root",
-    "Abroad, the clergy scandal is only a rumor, and the envoy keeps it that way: dispatches are cut, questions are sent the ",
-    "8714f84a07cf759f"
+    "after-base: spelling-2026-12",
+    "Abroad, the clergy scandal is only a rumour, and the envoy keeps it that way: dispatches are cut, questions are sent the",
+    "b12877889117682e"
    ],
    [
     "temple",
@@ -13261,9 +13398,9 @@
    ],
    [
     "occupation",
-    "word",
-    "With the occupation ended, the envoy came clean; the pre-approved theater was confessed, and the reported petitioners so",
-    "c62b634d6c849222"
+    "after-base: spelling-2026-12",
+    "With the occupation ended, the envoy came clean; the pre-approved theatre was confessed, and the reported petitioners so",
+    "01e52605dae3063a"
    ],
    [
     "occupation",
@@ -13273,9 +13410,9 @@
    ],
    [
     "occupation",
-    "word",
-    "It is out that the envoy bought the occupier's favor with empty complaints and the names of those who asked for help.",
-    "efb8568d3437657d"
+    "after-base: spelling-2026-12",
+    "It is out that the envoy bought the occupier's favour with empty complaints and the names of those who asked for help.",
+    "e8e833d10fbdc3a8"
    ],
    [
     "occupation",
@@ -13290,22 +13427,10 @@
     "65c352ec7535dccf"
    ],
    [
-    "house: theater",
-    "family",
-    "With the occupation ended, the envoy came clean; the pre-approved theater was confessed, and the reported petitioners so",
-    "c62b634d6c849222"
-   ],
-   [
-    "house: theater",
-    "family",
-    "It is public that the envoy's protests were theater by agreement, and the petitioners who were reported for asking help ",
-    "7b3d4d6705fa48c3"
-   ],
-   [
     "clergy",
-    "family",
-    "Abroad, the clergy scandal is only a rumor, and the envoy keeps it that way: dispatches are cut, questions are sent the ",
-    "8714f84a07cf759f"
+    "after-base: spelling-2026-12",
+    "Abroad, the clergy scandal is only a rumour, and the envoy keeps it that way: dispatches are cut, questions are sent the",
+    "b12877889117682e"
    ],
    [
     "clergy",
@@ -13843,9 +13968,9 @@
    ],
    [
     "garrison",
-    "root",
-    "The garrison was refilled and the claimant paid the blades off in honest coin, canceling every promised favor with witne",
-    "c69a04372bf39e59"
+    "after-base: spelling-2026-12",
+    "The garrison was refilled and the claimant paid the blades off in honest coin, cancelling every promised favour with wit",
+    "9f71a672c36489fe"
    ],
    [
     "garrison",
@@ -13903,9 +14028,9 @@
    ],
    [
     "war",
-    "root",
+    "after-base: spelling-2026-12",
     "Whoever held the claimant's letters before is gone, but now the war presses in, and whoever holds the letters expects th",
-    "8f5c16a38dfe4b73"
+    "fcb43274374c02fe"
    ],
    [
     "temple",
@@ -14283,21 +14408,21 @@
    ],
    [
     "occupation",
-    "word",
-    "The occupier requisitions labor by the head, and the foreman draws up the list of who is taken and who is spared, and ch",
-    "db9e0d0c68eb6405"
+    "after-base: spelling-2026-12",
+    "The occupier requisitions labour by the head, and the foreman draws up the list of who is taken and who is spared, and c",
+    "0b838627b38c41a4"
    ],
    [
     "occupation",
-    "word",
-    "The labor drafts come through the yard, and the foreman has made them a business; the occupier gets its count, and the c",
-    "4e7c125a95fa9c2b"
+    "after-base: spelling-2026-12",
+    "The labour drafts come through the yard, and the foreman has made them a business; the occupier gets its count, and the ",
+    "94ef4567b1ba333a"
    ],
    [
     "occupation",
-    "word",
-    "The foreman's first reason is gone, but now the occupier drafts labor through the yard, and families pay the foreman to ",
-    "450ecf9a1d150630"
+    "after-base: spelling-2026-12",
+    "The foreman's first reason is gone, but now the occupier drafts labour through the yard, and families pay the foreman to",
+    "2691f9ca63540631"
    ],
    [
     "occupation",
@@ -14331,9 +14456,9 @@
    ],
    [
     "occupation",
-    "word",
-    "Whoever paid the foreman before is gone, but now the occupier drafts the labor, and its officials take the heads from th",
-    "8c8fba573c4b3aa5"
+    "after-base: spelling-2026-12",
+    "Whoever paid the foreman before is gone, but now the occupier drafts the labour, and its officials take the heads from t",
+    "3912b6a04620e631"
    ],
    [
     "openTrade",
@@ -14477,9 +14602,9 @@
    ],
    [
     "market",
-    "root",
-    "A dark patron rewards sharp dealing, and every cornered market and every broken rival brings the guildmaster its favor.",
-    "6537431501b2f1a4"
+    "after-base: spelling-2026-12",
+    "A dark patron rewards sharp dealing, and every cornered market and every broken rival brings the guildmaster its favour.",
+    "d5a619fcba053a58"
    ],
    [
     "market",
@@ -14585,15 +14710,15 @@
    ],
    [
     "occupation",
-    "word",
-    "Commerce under occupation runs on licenses, and the guildmaster collects them like debts; what the guildmaster gives the",
-    "52f2e23e6f799b3c"
+    "after-base: spelling-2026-12",
+    "Commerce under occupation runs on licences, and the guildmaster collects them like debts; what the guildmaster gives the",
+    "6aac794067dd84fe"
    ],
    [
     "occupation",
-    "word",
-    "The guildmaster's first reason is gone, but now the occupier issues the licenses, and the guildmaster's reports on rival",
-    "bd0e3cacd115ed6a"
+    "after-base: spelling-2026-12",
+    "The guildmaster's first reason is gone, but now the occupier issues the licences, and the guildmaster's reports on rival",
+    "9b453ff7aee7b1ce"
    ],
    [
     "occupation",
@@ -14603,15 +14728,15 @@
    ],
    [
     "occupation",
-    "word",
-    "With the occupation ended, the guildmaster came clean; the licenses were burned and the guild elected whether to keep hi",
-    "8e3146cef538d4ee"
+    "after-base: spelling-2026-12",
+    "With the occupation ended, the guildmaster came clean; the licences were burned and the guild elected whether to keep hi",
+    "8ff911912ac0535b"
    ],
    [
     "occupation",
-    "word",
-    "The occupier is gone, but the guildmaster still trades on the positions the occupier's licenses built, ahead of every ri",
-    "537aff6ff9e8f549"
+    "after-base: spelling-2026-12",
+    "The occupier is gone, but the guildmaster still trades on the positions the occupier's licences built, ahead of every ri",
+    "cf865b5e36a8c6a6"
    ],
    [
     "occupation",
@@ -14621,9 +14746,9 @@
    ],
    [
     "occupation",
-    "word",
+    "after-base: spelling-2026-12",
     "Whoever paid the guildmaster before is gone, but now the occupier rules, and its officials renewed the guildmaster's lic",
-    "9e3051c2d9eb529b"
+    "ba09848d2cb8f0d5"
    ],
    [
     "house: warehouse",
@@ -14731,9 +14856,9 @@
    ],
    [
     "militia",
-    "root",
-    "The stores are empty and the captain decides what is left in the armory; requisitions move for coin, and the militia dri",
-    "fa90d3beb887b6b4"
+    "after-base: spelling-2026-12",
+    "The stores are empty and the captain decides what is left in the armoury; requisitions move for coin, and the militia dr",
+    "53be558bd56516a3"
    ],
    [
     "garrison",
@@ -15007,9 +15132,9 @@
    ],
    [
     "occupation",
-    "word",
-    "The captain's first reason is gone; now the occupier's favor keeps the captain in command, and their protection is the p",
-    "6dd3a0002e2d9e00"
+    "after-base: spelling-2026-12",
+    "The captain's first reason is gone; now the occupier's favour keeps the captain in command, and their protection is the ",
+    "bfd8af0143669ec8"
    ],
    [
     "occupation",
@@ -15061,33 +15186,33 @@
    ],
    [
     "armoury",
-    "family",
-    "The stores are empty and the captain decides what is left in the armory; requisitions move for coin, and the militia dri",
-    "fa90d3beb887b6b4"
+    "after-base: spelling-2026-12",
+    "The stores are empty and the captain decides what is left in the armoury; requisitions move for coin, and the militia dr",
+    "53be558bd56516a3"
    ],
    [
     "armoury",
-    "family",
-    "With the reserves gone, nothing leaves the armory without the captain's signature, and the captain charges for it.",
-    "a5fb9cb64dfa0e3f"
+    "after-base: spelling-2026-12",
+    "With the reserves gone, nothing leaves the armoury without the captain's signature, and the captain charges for it.",
+    "b4d63def75c367be"
    ],
    [
     "armoury",
-    "family",
-    "The stores were refilled and the captain stopped selling access to them; the armory door opens by rank again, not by pur",
-    "7cb826f4a23bf750"
+    "after-base: spelling-2026-12",
+    "The stores were refilled and the captain stopped selling access to them; the armoury door opens by rank again, not by pu",
+    "6a326285cdf60e0c"
    ],
    [
     "armoury",
-    "family",
-    "It is known now that the captain sold armory requisitions while the stores ran dry, and the militiamen who drilled with ",
-    "ede505bb9c6c5f81"
+    "after-base: spelling-2026-12",
+    "It is known now that the captain sold armoury requisitions while the stores ran dry, and the militiamen who drilled with",
+    "2170faa5266c1ab7"
    ],
    [
     "armoury",
-    "family",
+    "after-base: spelling-2026-12",
     "Whoever bought from the captain before is gone, but now the stores are empty, and the captain sells what is left in the ",
-    "caf48865ad79de3e"
+    "c3d3360179e18fb8"
    ],
    [
     "openTrade",
@@ -15219,9 +15344,9 @@
    ],
    [
     "temple",
-    "root",
-    "With the stores replenished, the priest came clean; the favored rations were confessed at service, and the temple fasted",
-    "163e975fb49856df"
+    "after-base: spelling-2026-12",
+    "With the stores replenished, the priest came clean; the favoured rations were confessed at service, and the temple faste",
+    "a1e833d0cece327e"
    ],
    [
     "temple",
@@ -15573,9 +15698,9 @@
    ],
    [
     "clergy",
-    "family",
-    "Incense, oil, candles and wine no longer come by road, so the priest buys them from smugglers and owes them favors.",
-    "82c5bbdfc65b1689"
+    "after-base: spelling-2026-12",
+    "Incense, oil, candles and wine no longer come by road, so the priest buys them from smugglers and owes them favours.",
+    "535701239ed3d83c"
    ],
    [
     "clergy",
@@ -15627,9 +15752,9 @@
    ],
    [
     "clergy",
-    "family",
-    "Charity has run dry, and what little is left goes by the priest's favor; a place on the priest's list has a price.",
-    "c83805faa1958e07"
+    "after-base: spelling-2026-12",
+    "Charity has run dry, and what little is left goes by the priest's favour; a place on the priest's list has a price.",
+    "da958da3cc224eb5"
    ],
    [
     "clergy",
@@ -15645,9 +15770,9 @@
    ],
    [
     "clergy",
-    "family",
-    "With the stores replenished, the priest came clean; the favored rations were confessed at service, and the temple fasted",
-    "163e975fb49856df"
+    "after-base: spelling-2026-12",
+    "With the stores replenished, the priest came clean; the favoured rations were confessed at service, and the temple faste",
+    "a1e833d0cece327e"
    ],
    [
     "clergy",
@@ -15675,9 +15800,9 @@
    ],
    [
     "clergy",
-    "family",
-    "Whoever held the priest before is gone, but now the alms have run dry, and the priest hands out what is left by favor.",
-    "48be2669163cc5f7"
+    "after-base: spelling-2026-12",
+    "Whoever held the priest before is gone, but now the alms have run dry, and the priest hands out what is left by favour.",
+    "a49a577a049e849f"
    ],
    [
     "house: smuggling",
@@ -16005,9 +16130,9 @@
    ],
    [
     "clergy",
-    "family",
-    "The priest's first reason is gone, but now a dark patron rewards the deed, and its favor keeps the priest at it.",
-    "94e3d4c2f00f64bc"
+    "after-base: spelling-2026-12",
+    "The priest's first reason is gone, but now a dark patron rewards the deed, and its favour keeps the priest at it.",
+    "3b96c7455e227921"
    ],
    [
     "clergy",
@@ -16035,9 +16160,9 @@
    ],
    [
     "clergy",
-    "family",
+    "after-base: spelling-2026-12",
     "It is out that the priest served the power the priest preached against, and the congregation is asking what each rite re",
-    "3921eabad74613c0"
+    "521e83fb8530bccc"
    ],
    [
     "clergy",
@@ -16445,9 +16570,9 @@
    ],
    [
     "war",
-    "root",
-    "Under the war's pressure the ruler taxes for defense and spends for the seat; the difference is buried in the emergency.",
-    "a21ff9a6a0905259"
+    "after-base: spelling-2026-12",
+    "Under the war's pressure the ruler taxes for defence and spends for the seat; the difference is buried in the emergency.",
+    "0937a6b1c8fcfb3f"
    ],
    [
     "war",
@@ -16457,9 +16582,9 @@
    ],
    [
     "war",
-    "root",
-    "The war receded and the ruler published the defense accounts entire; the missing course of the wall was rebuilt from the",
-    "06bd96a6bf76397a"
+    "after-base: spelling-2026-12",
+    "The war receded and the ruler published the defence accounts entire; the missing course of the wall was rebuilt from the",
+    "da18f3aa424550b0"
    ],
    [
     "war",
@@ -16475,9 +16600,9 @@
    ],
    [
     "war",
-    "root",
-    "The defense accounts are public now and they come up short: the ruler spent the war levies on the seat, and the town can",
-    "a9888a6747e0948f"
+    "after-base: spelling-2026-12",
+    "The defence accounts are public now and they come up short: the ruler spent the war levies on the seat, and the town can",
+    "f02b7357ee40ec82"
    ],
    [
     "walls",
@@ -16499,9 +16624,9 @@
    ],
    [
     "temple",
-    "root",
-    "The rival faith is buying policy, and the ruler is selling it: edicts tilt toward the converts, and their temple's petit",
-    "dda352420092d308"
+    "after-base: spelling-2026-12",
+    "The rival faith is buying policy, and the ruler is selling it: edicts tilt towards the converts, and their temple's peti",
+    "9cfa2d61e4815463"
    ],
    [
     "temple",
@@ -20832,18 +20957,6 @@
   ],
   "src/domain/events/realmManifest.js": [
    [
-    "market",
-    "root",
-    "The sovereignty market is not active in this campaign.",
-    "e9bf1245f06a8cd8"
-   ],
-   [
-    "market",
-    "root",
-    "The sovereignty market is not active in this campaign. It rides the envoy layer, the demographic layer, and its own rule",
-    "ee42e58e42964806"
-   ],
-   [
     "siege",
     "word",
     "The ally under siege",
@@ -22188,18 +22301,6 @@
     "root",
     "'s granaries stayed shut: the army at the front eats first.",
     "f6a7fe7360577932"
-   ],
-   [
-    "granary",
-    "root",
-    " kept the granaries shut. The reserve sits a razor above its own hunger line.",
-    "7986ad72d49b6d78"
-   ],
-   [
-    "granary",
-    "root",
-    "'s flank: the granary opened as defense spending",
-    "c86ec1cceb421fed"
    ],
    [
     "market",
@@ -24256,20 +24357,6 @@
     "87a0f634cb4a83bb"
    ]
   ],
-  "src/domain/worldPulse/realmVerbExecution.js": [
-   [
-    "war",
-    "root",
-    ") now stands on the ledger. The war layer weighs it as it weighs the world's own.",
-    "3f2d38c77228e415"
-   ],
-   [
-    "walls",
-    "root",
-    " fled; the walls of the severity band held.",
-    "bcbe7220c8659ad3"
-   ]
-  ],
   "src/domain/worldPulse/reinforcement.js": [
    [
     "siege",
@@ -24569,18 +24656,6 @@
    ]
   ],
   "src/domain/worldPulse/spatialConsequenceKernel.js": [
-   [
-    "quarters",
-    "word",
-    "The spatial substrate distributed the calamity toll by district adjacency and flammability. WHERE the harm fell, never H",
-    "b530a552613d4cc0"
-   ],
-   [
-    "quarters",
-    "word",
-    "The spatial substrate diffused the exposed covert corruption along real district adjacency (leash-bounded) instead of a ",
-    "d26400b9fd25f14a"
-   ],
    [
     "streets",
     "family",
@@ -25006,26 +25081,6 @@
     "aa203752a86b7837"
    ]
   ],
-  "src/domain/worldPulse/urbanFabricKernel.js": [
-   [
-    "quarters",
-    "word",
-    "A catastrophe reset the struck district stocks and stamped a rebirth marker. Buildings resist rapid change EXCEPT catast",
-    "59671c40f78e4f02"
-   ],
-   [
-    "quarters",
-    "word",
-    "The dominant district class changed hands. The old stock decays on the masonry clock while the new deposits; never a fli",
-    "c78f08ac2c0a30a8"
-   ],
-   [
-    "quarters",
-    "word",
-    "A district class crossed the prominence floor with no prior incumbent: the first fabric dominance.",
-    "847a2e41aa9cb052"
-   ]
-  ],
   "src/domain/worldPulse/warCoalitionNews.js": [
    [
     "occupation",
@@ -25214,12 +25269,6 @@
     "root",
     "'s granary feeds ",
     "24962adfd72f5a24"
-   ],
-   [
-    "war",
-    "root",
-    " men and grain from its vassals and allies for the war against ",
-    "4442ca6a7539dc77"
    ],
    [
     "garrison",
@@ -28747,44 +28796,6 @@
     "Embattled region. Infrastructure exists on paper, but the defences are so underfunded that they are barely maintained an",
     "d58d6c2b46cc28f7"
    ]
-  ],
-  "src/components/about/CompareSection.jsx": [
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "A map-first tool is a fine map and hex editor, and some fill a city with NPCs and shops as they draw. Few tell you why a",
-    "29b27a438ace05a6"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "A campaign wiki organizes and links the lore you already have. It does not build settlements. Forge them here, export th",
-    "37cfe0e2c6ba36f8"
-   ]
-  ],
-  "src/components/legal/LegalPage.jsx": [
-   [
-    "notary",
-    "after-base: site-legal-2026-12",
-    ", a draft not yet reviewed by a lawyer.",
-    "fe4a513c9b01a714"
-   ]
-  ],
-  "src/components/HomeHero.jsx": [
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "Forge a settlement",
-    "4b089af875d12f18"
-   ]
-  ],
-  "src/components/generate/FoundingWorldsCards.jsx": [
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "Forge your own ",
-    "5ef882a0f111c47f"
-   ]
   ]
  },
  "strips": [
@@ -28801,11 +28812,6 @@
   [
    "src/components/auth/SecurityQuestionsFields.jsx",
    "secondOptions",
-   "not-a-draw"
-  ],
-  [
-   "src/components/auth/SecurityQuestionsFields.jsx",
-   "SECURITY_QUESTIONS",
    "not-a-draw"
   ],
   [
@@ -29252,11 +29258,6 @@
   [
    "src/pdf/sections/AIAppendix.jsx",
    "a.dmCompass.redFlags",
-   "not-a-draw"
-  ],
-  [
-   "src/pdf/sections/AIAppendix.jsx",
-   "a.frictionPoints",
    "not-a-draw"
   ],
   [

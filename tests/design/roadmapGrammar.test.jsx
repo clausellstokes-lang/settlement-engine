@@ -9,7 +9,7 @@
  *   (b) its text stands in the grammar's devices, and nothing in the page's own markup carries a size, a stripe, a
  *       border, a corner, a shadow or a fill of its own (the status chip and the product's Button are drawn as they
  *       were, and read apart);
- *   (c) the three states, in the ledger's order, each stand under the grammar's rule as a section, each item its
+ *   (c) the states, in the ledger's order, each stand under the grammar's rule as a section, each item its
  *       title with its chip beside it and its line in the prose; the one action is the product's gold button, in the
  *       grammar's action row;
  *   (d) the view is listed on the wash under its own outline, at the reading width.
@@ -44,8 +44,9 @@ describe('the Roadmap in the site grammar (SITE-PAGE ABOUT)', () => {
     expect(head?.querySelector('.sg-kicker')).toBeNull();
     expect(head?.querySelector('h1')?.textContent).toBe('Roadmap');
     // PLAIN REST 1 (unit 8): the deck ("What is here now, what we are building, ...") was a sentence about the page
-    // in the app's "we", and went; the head is the kicker and the title.
-    expect(head?.querySelector('.sg-deck'), 'the head carries no deck').toBeNull();
+    // in the app's "we", and went. RE-AIMED (the long pages, the owner's words of 21:55 UTC on 2026-12-21): the head carries
+    // the approved line on how to read the page, which speaks of no one.
+    expect(head?.querySelector('.sg-deck')?.textContent).toBe('What is here today, what opens at launch with purchases, what is being built and, marked “Exploring”, what is only a thought. What is still to come has no date.');
   });
 
   it('(b) none of the page\'s own markup carries a size, a stripe, a corner, a shadow or a fill', async () => {

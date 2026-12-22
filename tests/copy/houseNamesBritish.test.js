@@ -17,7 +17,7 @@ export const HOUSES = Object.freeze({
   'Traveling hedge wizard': ['Travelling hedge wizard', 'Travelling hedge wizard'],
   'Traveling performers': ['Travelling performers', 'Travelling performers'],
   'Dream parlors (high magic)': ['Dream parlours (high magic)', 'Dream parlours'],
-  'International trade center': ['International trade centre', 'International trade centre'],
+  'International trade center': ["Foreign merchants' exchange", "Foreign merchants' exchange"], // second pass, row 1305
   'Undead labor': ['Undead labour', 'Undead labour'],
 });
 

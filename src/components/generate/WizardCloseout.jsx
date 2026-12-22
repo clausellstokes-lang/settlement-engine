@@ -15,6 +15,9 @@
 
 import { useMemo } from 'react';
 import { useStore } from '../../store/index.js';
+import { resolveDisplayTier } from '../../store/selectors.js';
+import { goodsCounts } from './goodsStanding.js';
+import { standingCounts } from './institutionStanding.js';
 import { buildRegistry } from '../../lib/customRegistry.js';
 import { customContentMayDraw } from '../../lib/customContentDraw.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
@@ -24,7 +27,9 @@ import { CULTURE_PROFILES } from '../../domain/cultureProfiles.js';
 // the key "thorp"), a culture by its name, a route and a threat as their choices print them.
 const ROUTE_WORD = { road: 'Road', river: 'River', port: 'Port', crossroads: 'Crossroads', isolated: 'Isolated', mountain_pass: 'Mountain pass' };
 const THREAT_WORD = { heartland: 'Safe heartland', frontier: 'Active frontier', plagued: 'Embattled region' };
-const THEME_WORD = { heroic: 'Heroic', grounded: 'Grounded', grim: 'Grim', custom: 'Custom boundaries' };
+const THEME_WORD = { heroic: 'Heroic', grounded: 'Grounded', grim: 'Grim', custom: 'Custom' };
+const TERRAIN_WORD = { auto: 'From the trade route', plains: 'Farmland', forest: 'Forest', hills: 'Rolling hills', riverside: 'River valley', coastal: 'Coastal', mountain: 'Mountain', desert: 'Desert' };
+const AGE_WORD = { auto: 'Random', new: 'Newly founded', custom: 'Custom years' };
 function wordOf(map, v) {
   if (v == null || v === '' || /^random/i.test(String(v))) return humanize(v);
   return map[v] || humanize(v);
@@ -52,7 +57,7 @@ const PRIORITY_FIELDS = [
   ['priorityMilitary', 'Military'],
   ['priorityMagic',    'Magic'],
   ['priorityReligion', 'Religion'],
-  ['priorityCriminal', 'Criminal'],
+  ['priorityCriminal', 'Crime'],
 ];
 
 // A slider is "emphasized" once it sits meaningfully above the baseline.
@@ -61,7 +66,7 @@ const EMPHASIS_THRESHOLD = 65;
 /** Count {forced, excluded} across a toggle map. `forceKey` is the
  *  per-entry flag that marks a forced item (`require` for institutions,
  *  `force` for services/goods); exclusion is always `forceExclude`. */
-function countConstraints(map, forceKey) {
+export function countConstraints(map, forceKey) {
   let forced = 0;
   let excluded = 0;
   for (const v of Object.values(map || {})) {
@@ -91,18 +96,19 @@ function isDefaultEnum(v) {
  * secondary row — the verification detail, not the focal point.
  *
  * @param {Object} config  — the generation config (configSlice `config`).
- * @param {Object} toggles — { institutionToggles, servicesToggles, goodsToggles, campaignName, deityName }.
- * @returns {{ facts, emphasis, forced, excluded, constraintParts: string[], procedural: boolean, place: string|null }}
+ * @param {Object} toggles — { institutionToggles, servicesToggles, goodsToggles, campaignName, deityName,
+ *   randomSliderMode }: while `randomSliderMode` stands the forge rolls the priorities, so none is led by.
+ * @returns {{ facts, emphasis, forced, excluded, constraintParts: string[], procedural: boolean, place: string|null, patron: string|null }}
  */
 export function buildCloseoutSummary(config = {}, toggles = {}) {
-  const inst  = countConstraints(toggles.institutionToggles, 'require');
+  const inst  = standingCounts(toggles.institutionToggles, resolveDisplayTier(config));
   const svc   = countConstraints(toggles.servicesToggles,    'force');
-  const goods = countConstraints(toggles.goodsToggles,       'force');
+  const goods = goodsCounts(toggles.goodsToggles, resolveDisplayTier(config));
 
   const forced   = inst.forced   + svc.forced   + goods.forced;
   const excluded = inst.excluded + svc.excluded + goods.excluded;
 
-  const emphasis = PRIORITY_FIELDS
+  const emphasis = toggles.randomSliderMode === true ? [] : PRIORITY_FIELDS
     .map(([k, label]) => ({ label, value: config[k] ?? 50 }))
     .filter(p => p.value >= EMPHASIS_THRESHOLD)
     .sort((a, b) => b.value - a.value)
@@ -113,9 +119,9 @@ export function buildCloseoutSummary(config = {}, toggles = {}) {
   const hasCampaign = !!config.targetCampaignId;
   const hasDeity    = !!config.primaryDeityRef;
   let place = null;
-  if (hasCampaign || hasDeity) {
-    const parts = [];
-    if (hasCampaign) parts.push(toggles.campaignName || 'a campaign');
+  const patron = hasDeity && !hasCampaign ? toggles.deityName || 'deity' : null;
+  if (hasCampaign) {
+    const parts = [toggles.campaignName || 'a campaign'];
     if (hasDeity) parts.push(`patron ${toggles.deityName || 'deity'}`);
     place = parts.join(', ');
   }
@@ -136,26 +142,36 @@ export function buildCloseoutSummary(config = {}, toggles = {}) {
   if (config.contentProfile && config.contentProfile !== 'grounded') {
     nonDefaultEnums.push(['Themes', config.contentProfile]);
   }
+  if (config.terrainOverride && config.terrainOverride !== 'auto') nonDefaultEnums.push(['Terrain', config.terrainOverride]);
+  if (config.settlementAgeMode && config.settlementAgeMode !== 'auto') nonDefaultEnums.push(['Age', config.settlementAgeMode]);
+  // The two lists below the foundations, once Random is pressed off: how many of each are selected (row 329).
+  const picked = [];
+  if (config.nearbyResourcesRandom === false) picked.push({ label: 'Nearby resources', value: `${(config.nearbyResources || []).length} selected` });
+  if (config.selectedStressesRandom === false) picked.push({ label: 'Crises', value: `${(config.selectedStresses || []).length} selected` });
   const magicOff = config.magicExists === false;
 
   const procedural =
     emphasis.length === 0 && forced === 0 && excluded === 0 &&
-    nonDefaultEnums.length === 0 && !magicOff && !place;
+    nonDefaultEnums.length === 0 && picked.length === 0 && !magicOff && !place && !patron;
 
   return {
     facts: [
-      { label: 'Size',               value: config.settType === 'custom' ? 'Custom' : wordOf(SIZE_LABEL, config.settType) },
+      { label: 'Size',               value: config.settType === 'custom' ? `${Number(config.population || 1500).toLocaleString('en-US')} people` : wordOf(SIZE_LABEL, config.settType) },
+      { label: 'Trade route',        value: wordOf(ROUTE_WORD, config.tradeRouteAccess) },
+      { label: 'Terrain',            value: wordOf(TERRAIN_WORD, config.terrainOverride || 'auto') },
       { label: 'Cultural tradition', value: config.culture === 'mixed' ? 'Mixed' : (CULTURE_PROFILES[config.culture]?.label || humanize(config.culture)) },
       { label: 'Themes',             value: wordOf(THEME_WORD, config.contentProfile || 'grounded') },
-      { label: 'Trade route',        value: wordOf(ROUTE_WORD, config.tradeRouteAccess) },
+      { label: 'Age',                value: wordOf(AGE_WORD, config.settlementAgeMode || 'auto') },
       { label: 'Regional threat',    value: wordOf(THREAT_WORD, config.monsterThreat) },
-      { label: 'Magic in the world', value: magicOff ? 'No' : 'Yes' },
+      { label: 'Magic in the world?', value: magicOff ? 'No' : 'Yes' },
+      ...picked,
     ],
     emphasis: emphasis.length ? emphasis : null,
     forced,
     excluded,
     constraintParts,
     place,
+    patron,
     procedural,
   };
 }
@@ -172,6 +188,7 @@ export default function WizardCloseout() {
   const institutionToggles  = useStore(s => s.institutionToggles);
   const servicesToggles     = useStore(s => s.servicesToggles);
   const goodsToggles        = useStore(s => s.goodsToggles);
+  const randomSliderMode    = useStore(s => s.randomSliderMode);
   const campaigns           = useStore(s => s.campaigns || []);
   const customContent       = useStore(s => s.customContent);
 
@@ -190,12 +207,12 @@ export default function WizardCloseout() {
   }, [config.primaryDeityRef, customContent]);
 
   const summary = buildCloseoutSummary(config, {
-    institutionToggles, servicesToggles, goodsToggles, campaignName, deityName,
+    institutionToggles, servicesToggles, goodsToggles, campaignName, deityName, randomSliderMode,
   });
 
   // ON THE SHEET (SITE-PAGE CREATE V, section (f)): the close-out is a section of Create's working sheet, as the
   // constraints' section is: the grammar's h2 ("Your settings", where a tinted band carried it in capitals), the focal
-  // line in the sheet's serif, its quieter lines the grammar's help lines, the six facts a plain row of label and value.
+  // line in the sheet's serif, its quieter lines the grammar's help lines, the facts a plain row of label and value.
   // No card edge, band, ground, chip box or gold ink; nothing under 14 px. "Forge a draft" below stays the one gold
   // action. Every word and the group's name are today's.
   // @enforced-by tests/components/createFormFrame.test.jsx
@@ -209,7 +226,7 @@ export default function WizardCloseout() {
             baseline facts below are the secondary verification row. When
             nothing deviates, the headline says so outright. */}
         {/* Nothing chosen: no focal line; the facts below say every choice (STRICT C, row A53). */}
-        {summary.procedural ? null : (summary.emphasis || summary.constraintParts.length > 0 || summary.place) ? (
+        {summary.procedural ? null : (summary.emphasis || summary.constraintParts.length > 0 || summary.place || summary.patron) ? (
           <div className="cr-closeout-focal">
             {summary.emphasis && (
               <span>Led by {ledBy(summary.emphasis)}</span>
@@ -220,6 +237,11 @@ export default function WizardCloseout() {
             {summary.place && (
               <span className="cr-closeout-sub cr-closeout-place">
                 Placed in {summary.place}
+              </span>
+            )}
+            {summary.patron && (
+              <span className="cr-closeout-sub cr-closeout-place">
+                Patron deity: {summary.patron}
               </span>
             )}
           </div>

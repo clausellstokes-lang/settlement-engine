@@ -38,7 +38,7 @@
     "src/domain/seat/foldSeat.js": 5,
     "src/domain/seat/governmentRecord.js": 2,
     "src/domain/seat/holderOfSeat.js": 1,
-    "src/domain/seat/readerFace.js": 4,
+    "src/domain/seat/readerFace.js": 3,
     "src/domain/seat/rulerTitleShown.js": 1,
     "src/domain/seat/seatOffice.js": 2,
     "src/domain/simulationSpine.js": 2,

@@ -87,14 +87,13 @@ export const deityAuthoring = {
     tooSmall:       'This settlement is too small to sustain a cult beneath its patron. Larger settlements hold more faiths.',
     cultHint:       'One faith per moral × order niche, except the patron’s own: impose a cult there to spark a contest for the seat. A full settlement displaces its weakest cult to make room.',
     // Non-premium (free / anon): the in-place upsell (never a dead control).
-    upsellPatron:   'Assign a patron god to awaken the settlement’s religion layer.',
-    upsellCta:      'Upgrade to premium',
-    upsellTail:     'to author and assign deities.',
+    upsellPatron:   'Deities of your own come with Cartographer.',
+    upsellCta:      'See Cartographer',
     // Lapsed premium: the owned embed stays, and the SHED direction stays open
     // (Wave R-5b, owner-ratified 2026-07-27 — the store seam's deityWriteGate has
     // always allowed a lapsed clear/remove; the panel used to hide the controls).
     // One string, vetoable. It must not promise assigning, which stays refused.
-    lapsedNote:     'Your premium has lapsed. This settlement keeps its assigned faith, and you can still remove what it holds. Renew to assign again.',
+    lapsedNote:     'Your Cartographer plan has ended. This settlement keeps its gods, and you can still remove them.',
   },
 
   // ── The pantheon-activation strip (OUR four milestones) ─────────────────────
@@ -110,8 +109,8 @@ export const deityAuthoring = {
     dynamicsLabel:  'Dynamics advancing',
     dynamicsDetail: 'Advance the realm so faiths contest converts and gain seats.',
     dormantFoot:    'Until a deity is assigned and the realm advances, the pantheon stays dormant, byte-identical to a deity-free world.',
-    upsell:         'Author and assign your own gods with a premium campaign.',
-    upsellCta:      'Upgrade to premium',
+    upsell:         'Deities of your own come with Cartographer.',
+    upsellCta:      'See Cartographer',
   },
 };
 

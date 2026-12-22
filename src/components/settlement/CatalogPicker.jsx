@@ -41,12 +41,12 @@ export default function CatalogPicker({
     let list = items;
     if (catFilter !== 'All') list = list.filter(i => i.category === catFilter);
     if (query) {
-      const q = query.toLowerCase();
+      const q = searchLetters(query);
       list = list.filter(i =>
-        (i.name || '').toLowerCase().includes(q) ||
-        (i.desc || i.description || '').toLowerCase().includes(q) ||
-        (i.category || '').toLowerCase().includes(q) ||
-        (i.tags || []).some(t => (t || '').toLowerCase().includes(q))
+        searchLetters(i.name).includes(q) ||
+        searchLetters(i.desc || i.description).includes(q) ||
+        searchLetters(i.category).includes(q) ||
+        (i.tags || []).some(t => searchLetters(t).includes(q))
       );
     }
     return list.slice(0, 30);
@@ -114,3 +114,4 @@ export default function CatalogPicker({
   );
 }
 import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay
+import { searchLetters } from '../../lib/searchLetters.js';

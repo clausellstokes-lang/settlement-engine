@@ -33,6 +33,7 @@
 import { serializeOverlaySvg } from './mapThumb.js';
 import { downloadBlob } from './downloadBlob.js';
 import { slugify } from '../kernel/slugify.js';
+import { searchLetters } from './searchLetters.js'; // a file's name stands in plain letters (R92)
 
 // The FMG bridge exportThumb caps output at 1024px (the iframe-side shim); request the max
 // for the crispest honest export.
@@ -97,7 +98,7 @@ export async function renderRealmMapPngBlob({ bridge, size = REALM_EXPORT_SIZE }
 /** A filesystem-safe slug from a name — the ONE kernel slugify primitive
  * (code-quality-5; never inline the idiom), capped at 60 chars. */
 function slug(s) {
-  return slugify(s, { max: 60, fallback: 'realm' });
+  return slugify(searchLetters(s), { max: 60, fallback: 'realm' });
 }
 
 /** YYYY-MM-DD (local calendar day) filename date stamp. */

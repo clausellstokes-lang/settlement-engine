@@ -9,7 +9,9 @@
 // PURE. No store, no React. The FOCUS id itself is the store-global
 // mapSlice.selectedSettlementId, read by the shell and passed in — never duplicated.
 
+import { foldNameMarks } from '../../domain/display/nameMarks.js';
 import { primarySettlementOf } from './heraldGrammar.js';
+import { searchLetters } from '../../lib/searchLetters.js';
 
 /**
  * @typedef {import('./heraldFeed.js').HeraldItem} HeraldItem
@@ -58,17 +60,17 @@ export function matchesFocus(item, focusId) {
  * @param {HeraldItem} item @param {string} query @param {Map<string,string>} nameById
  */
 export function matchesQuery(item, query, nameById = new Map()) {
-  const q = String(query || '').trim().toLowerCase();
+  const q = foldNameMarks(searchLetters(query)).trim();
   if (!q) return true;
   const hay = [];
-  if (item.headline) hay.push(String(item.headline).toLowerCase());
-  if (item.kind) hay.push(String(item.kind).replace(/_/g, ' ').toLowerCase());
+  if (item.headline) hay.push(searchLetters(item.headline));
+  if (item.kind) hay.push(searchLetters(String(item.kind).replace(/_/g, ' ')));
   const ids = new Set([primarySettlementOf(item), ...(item.affectedIds || [])].filter(Boolean).map(String));
   for (const id of ids) {
     const nm = nameById.get(id);
-    if (nm) hay.push(String(nm).toLowerCase());
+    if (nm) hay.push(searchLetters(nm));
   }
-  return hay.some(h => h.includes(q));
+  return hay.some(h => foldNameMarks(h).includes(q));
 }
 
 /**
@@ -113,14 +115,14 @@ export function partitionUrgent(items = []) {
   return { urgent, rest };
 }
 
-/** Alphabetical-by-name group order (the realm-wide group always last). Codepoint,
+/** Alphabetical-by-name group order (the realm-wide group always last). Codepoint, a marked letter as its plain one,
  *  never localeCompare. @param {import('./heraldGrammar.js').HeraldGroup[]} groups */
 export function sortGroupsAlphabetical(groups = []) {
   return [...groups].sort((a, b) => {
     if (a.settlementId == null) return 1;
     if (b.settlementId == null) return -1;
-    const an = String(a.name).toLowerCase();
-    const bn = String(b.name).toLowerCase();
+    const an = searchLetters(a.name);
+    const bn = searchLetters(b.name);
     return an < bn ? -1 : an > bn ? 1 : 0;
   });
 }

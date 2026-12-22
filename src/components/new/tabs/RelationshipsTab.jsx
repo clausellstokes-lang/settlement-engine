@@ -3,7 +3,7 @@ import '../../../styles/organicDevices.css';
 import '../../../styles/organicRelationships.css';
 import { relColor } from '../../../domain/display/relationshipColors.js';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionFold, SectionHead, Entry, ClerksWord, CommaLine, Unfolded, Verb, labelWords } from '../../organic/Devices.jsx';
+import { SectionFold, SectionHead, Entry, ClerksWord, Unfolded, Verb, labelWords } from '../../organic/Devices.jsx';
 import { useStore } from '../../../store/index.js';
 import { NEIGHBOUR_MIRROR_HEADING, neighbourMirrorLines } from '../../../domain/display/neighbourMirror.js';
 import { relationshipsDeskLists } from '../../../domain/display/stateProse/relationshipsDeskRead.js'; // DS-REL-1 · the two lists, assembled ONCE
@@ -15,9 +15,12 @@ import { useEntityFocus } from '../../dossier/useEntityFocus.js';
 import { entityAnchor, neighbourIdFor, localNpcId } from '../../../domain/dossier/entityLinks.js';
 import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js';
 import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
+import { orderByName } from '../../../design/organic/lookOrder.js';
+import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js';
 import {
-  REL_TYPES, relationshipsPageOf, filteredTiesOf, typeFilterCountOf, emergentWordsOf, contactWordOf, engagementWordOf,
+  REL_TYPES, relationshipsPageOf, filteredTiesOf, typeFilterCountOf, contactWordOf, engagementWordOf,
   neighbourWordsOf, connectionLinesOf, tieRoleLineOf, tieHasBody, conflictWordOf,
+  byKindThenName, conflictsWorstFirst,
 } from './relationshipsView.js';
 // EDIT MODE ON THE MAKER'S OWN PAGE (EDIT TABS 1, unit (2), by the kit's recipe): each tie's and each conflict's eye, and a tie's
 // quill and its words through the kit; inert on every other page (editKit/EditKitContext.jsx).
@@ -95,7 +98,7 @@ export function NeighbourEntry({ link, settlement }) {
             {' '}<ClerksWord>{label}</ClerksWord>
             {link.neighbourTier && <span className="lk-entry__parts">{link.neighbourTier}</span>}
           </span>
-          {link.sharedHistory && <span className="lk-relationships-line lk-relationships-detail">{link.sharedHistory}</span>}
+          {link.sharedHistory && <span className="lk-relationships-line lk-relationships-detail"><MentionText text={link.sharedHistory} selfId={neighbourId} /></span>}
         </div>
         <div className="lk-entry__desc lk-relationships-fold">
           <NeighbourFact label="Cause" words={link.cause ? [link.cause] : []} selfId={neighbourId} />
@@ -103,8 +106,8 @@ export function NeighbourEntry({ link, settlement }) {
           <NeighbourFact label="Tensions" words={link.tensions} selfId={neighbourId} />
           <NeighbourFact label="Opportunities" words={link.opportunities} selfId={neighbourId} />
           {link.npcConnections?.length > 0 && <div className="lk-relationships-list">
-            <p className="lk-entry__label">NPC connections</p>
-            {link.npcConnections.map((conn, i) => {
+            <p className="lk-entry__label">Contacts</p>
+            {orderByName(link.npcConnections, (conn) => conn.primaryNPCName).map((conn, i) => {
               const lines = connectionLinesOf(conn, link, settlement);
               // The primary side is a LOCAL NPC -> link to its card (rename-safe). neighbourNPCName stays plain (foreign).
               const lid = localNpcId(index, conn.primaryNPCName);
@@ -122,9 +125,9 @@ export function NeighbourEntry({ link, settlement }) {
               );
             })}
           </div>}
-          {link.tradeGoods?.length > 0 && <CommaLine label="Trade goods" items={link.tradeGoods} />}
+          {link.tradeGoods?.length > 0 && <p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Trade goods')}</span>{' '}<MentionText text={orderByName(link.tradeGoods, goodNamePrinted).join(', ')} structural selfId={neighbourId} /></p>}
           {link.plotHooks?.length > 0 && <div className="lk-relationships-list">
-            {link.plotHooks.map((h, i) => <p key={i} className="lk-i">{Ti(typeof h === 'string' ? h : Ti(h))}</p>)}
+            {link.plotHooks.map((h, i) => <p key={i} className="lk-i"><MentionText text={Ti(typeof h === 'string' ? h : Ti(h))} selfId={neighbourId} /></p>)}
           </div>}
         </div>
       </div>
@@ -156,8 +159,7 @@ export function TieEntry({ rel, settlement, reader }) {
   const marks = address ? <PartMarks address={address} label={`${rel.npc1Name} and ${rel.npc2Name}`} eye quill={editable} /> : null;
   return (
     <Entry className="lk-relationships-tie" name={<>{editing && marks}{person(rel.from, rel.npc1Name)}</>} word={rel.typeName || rel.type}
-      particulars={<>{person(rel.to, rel.npc2Name)}{rel.flagDriven && <> <ClerksWord><span className="lk-mark lk-relationships-mark">◆</span> Emergent</ClerksWord></>}
-        {!editing && marks}</>}>
+      particulars={<span className="lk-relationships-second">{person(rel.to, rel.npc2Name)}{!editing && marks}</span>}>
       <p data-sf-chrome="" className="lk-relationships-roles">{roleLine}</p>
       {hasBody && <div className="lk-relationships-fold">
         {described && <p><FieldWords part={address} field={['description']}><MentionText text={churchLineShown(rel.description, settlement)}/></FieldWords></p>}
@@ -178,8 +180,8 @@ export function ConflictEntry({ conflict: c }) {
   const address = cardPartAddress('conflict', c);
   return (
     <Entry className="lk-relationships-conflict"
-      name={<><ClerksWord>{conflictWordOf(c)}</ClerksWord>{' '}<MentionText text={c.parties?.[0]} structural/> vs <MentionText text={c.parties?.[1]} structural/>{c.issue && stands(address, ['issue']) ? <>{' · '}<FieldWords part={address} field={['issue']}>{c.issue}</FieldWords></> : ''}
-        {address && <PartMarks address={address} label={`${conflictWordOf(c)} ${c.parties?.[0]} vs ${c.parties?.[1]}${c.issue ? ` · ${c.issue}` : ''}`} eye quill={!!c.issue || !!c.stakes} />}</>}>
+      name={<><ClerksWord>{conflictWordOf(c)}</ClerksWord>{' '}<MentionText text={c.parties?.[0]} structural/> against <MentionText text={c.parties?.[1]} structural/>{c.issue && stands(address, ['issue']) ? <>{' · '}<FieldWords part={address} field={['issue']}>{c.issue}</FieldWords></> : ''}
+        {address && <PartMarks address={address} label={`${conflictWordOf(c)} ${c.parties?.[0]} against ${c.parties?.[1]}${c.issue ? ` · ${c.issue}` : ''}`} eye quill={!!c.issue || !!c.stakes} />}</>}>
       {!c.issue && (c.desc || c.description) && <p><MentionText text={c.desc || c.description}/></p>}
       {c.stakes && stands(address, ['stakes']) && <p className="lk-entry__line"><span className="lk-entry__label">At stake:</span> <FieldWords part={address} field={['stakes']}><MentionText text={c.stakes}/></FieldWords></p>}
     </Entry>
@@ -238,53 +240,57 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
 
   if (!r) return null;
 
-  const { rels, npcContacts, conflicts, flagDriven, allSettlements, npcSettlement, hasAny, conflictsElsewhere } = entries.page;
+  const { rels, npcContacts, conflicts, allSettlements, npcSettlement, hasAny } = entries.page;
   const filteredRels = filteredTiesOf(rels, npcSettlement, typeFilter, fromFilter);
   const reader = playerView || publicDossier;
 
   return (
     <Surface as="article" className="lk-page lk-relationships-page">
 
-      {/* Neighbour Network */}
-      {neighbours.length>0&&<SectionFold id="relationships-neighbours" head={`Neighbour Network (${neighbours.length})`}>
-        {neighbours.map((link,i)=><NeighbourEntry key={link.id||i} link={link} settlement={r}/>)}
+      {/* What is alive today stands before the long lists, as on History. */}
+      {/* Active Conflicts (a section that never folded) */}
+      {conflicts.length>0&&<section className="lk-relationships-section">
+        <SectionHead id="relationships-conflicts">{`Active Conflicts (${conflicts.length})`}</SectionHead>
+        {conflictsWorstFirst(conflicts).map((c,i)=><ConflictEntry key={i} conflict={c}/>)}
+      </section>}
+
+      {/* Neighbours */}
+      {neighbours.length>0&&<SectionFold id="relationships-neighbours" head={`Neighbours (${neighbours.length})`}>
+        {byKindThenName(neighbours,{kindOf:l=>neighbourWordsOf(l).label,nameOf:l=>l.neighbourName||l.name}).map((link,i)=><NeighbourEntry key={link.id||i} link={link} settlement={r}/>)}
       </SectionFold>}
 
       {/* Inter-Settlement NPC Contacts */}
       {npcContacts.length>0&&<SectionFold id="relationships-contacts" head={`Cross-Settlement Contacts (${npcContacts.length})`}>
-        {npcContacts.map((isr,i)=>(
+        {byKindThenName(npcContacts,{kindOf:contactWordOf,nameOf:isr=>isr.npcName}).map((isr,i)=>(
           <Entry key={i} className="lk-relationships-contact" todayStripe={relColor(isr.relType)}
             name={<>
-              {isr.npcName}
+              <MentionText text={isr.npcName} structural />
               {isr.npcRole&&<span className="lk-entry__parts">({copiedRoleAsHeld(peopleShownOf(r),{id:isr.npcId,name:isr.npcName},isr.npcRole)})</span>}
               {' ↔ '}
               {isr.partnerName}
               {isr.partnerRole&&<span className="lk-entry__parts">({copiedRoleAsHeld(partnerPeople(isr.partnerSettlement),{name:isr.partnerName},isr.partnerRole)})</span>}
-              {' '}<span className="lk-entry__parts lk-i">{isr.partnerSettlement}</span>
+              {' '}<span className="lk-entry__parts lk-i"><MentionText text={isr.partnerSettlement} structural /></span>
             </>}>
-            {isr.description&&<p className="lk-i">{contactDescriptionAsHeld(isr,copiedRoleAsHeld(peopleShownOf(r),{id:isr.npcId,name:isr.npcName},isr.npcRole),copiedRoleAsHeld(partnerPeople(isr.partnerSettlement),{name:isr.partnerName},isr.partnerRole))}</p>}
+            {isr.description&&<p className="lk-i"><MentionText text={contactDescriptionAsHeld(isr,copiedRoleAsHeld(peopleShownOf(r),{id:isr.npcId,name:isr.npcName},isr.npcRole),copiedRoleAsHeld(partnerPeople(isr.partnerSettlement),{name:isr.partnerName},isr.partnerRole))} /></p>}
             <p><ClerksWord>{contactWordOf(isr)}</ClerksWord></p>
           </Entry>
         ))}
       </SectionFold>}
 
-      {/* Cross-Settlement Engagements */}
-      {crossConflicts.length>0&&<SectionFold id="relationships-engagements" head={`Cross-Settlement Engagements (${crossConflicts.length})`}>
-        {crossConflicts.map((c,i)=>{
+      {/* Cross-Settlement Conflicts */}
+      {crossConflicts.length>0&&<SectionFold id="relationships-engagements" head={`Cross-settlement conflicts (${crossConflicts.length})`}>
+        {byKindThenName(crossConflicts,{kindOf:engagementWordOf,nameOf:c=>c.type==='faction_engagement'?c.factionName:c.npcName}).map((c,i)=>{
           const isFaction = c.type==='faction_engagement';
           return (
             <Entry key={i} className="lk-relationships-engagement" todayStripe={relColor(c.relType)} word={engagementWordOf(c)}
               name={isFaction
-                ? <>{c.factionName} <span className="lk-entry__parts">vs</span> {c.partnerFactionName} <span className="lk-entry__parts lk-i">({c.partnerSettlement})</span></>
-                : <>{c.npcName} <span className="lk-entry__parts">({copiedRoleAsHeld(peopleShownOf(r),{id:c.npcId,name:c.npcName},c.npcRole)})</span> <span className="lk-entry__parts">vs</span> {c.partnerName} <span className="lk-entry__parts">({copiedRoleAsHeld(partnerPeople(c.partnerSettlement),{name:c.partnerName},c.partnerRole)}, {c.partnerSettlement})</span></>}>
-              {c.description&&<p>{c.description}</p>}
+                ? <><MentionText text={c.factionName} structural /> <span className="lk-entry__parts">against</span> {c.partnerFactionName} <span className="lk-entry__parts lk-i">(<MentionText text={c.partnerSettlement} structural />)</span></>
+                : <><MentionText text={c.npcName} structural /> <span className="lk-entry__parts">({copiedRoleAsHeld(peopleShownOf(r),{id:c.npcId,name:c.npcName},c.npcRole)})</span> <span className="lk-entry__parts">against</span> {c.partnerName} <span className="lk-entry__parts">({copiedRoleAsHeld(partnerPeople(c.partnerSettlement),{name:c.partnerName},c.partnerRole)}, <MentionText text={c.partnerSettlement} structural />)</span></>}>
+              {c.description&&<p><MentionText text={c.description} /></p>}
             </Entry>
           );
         })}
       </SectionFold>}
-
-      {/* Emergent ties: the count, once (chair ruling R5). Each such entry carries its own ◆ word. */}
-      {flagDriven.length>0&&<p data-testid="relationships-emergent" className="lk-relationships-emergent"><span className="lk-mark lk-relationships-mark">◆</span> {emergentWordsOf(flagDriven)}</p>}
 
       {/* NPC Relationships */}
       {rels.length>0&&<SectionFold id="relationships-ties" head={`NPC Relationships (${rels.length})`}>
@@ -298,26 +304,20 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
         {/* From filter (only when neighbours exist) */}
         {neighbours.length>0&&<p className="lk-relationships-filters">
           <span className="lk-entry__label">From:</span>
-          {['all',...allSettlements].map(name=>(
+          {['all',...orderByName(allSettlements,name=>name)].map(name=>(
             <Verb key={name} onAction={()=>setFromFilter(name)} pressed={fromFilter===name}>{name==='all'?'All settlements':name}</Verb>
           ))}
         </p>}
-        {filteredRels.map((rel,i)=><TieEntry key={`rel_${i}`} rel={rel} settlement={r} reader={reader}/>)}
+        {byKindThenName(filteredRels,{kindOf:rel=>rel.typeName||rel.type,nameOf:rel=>rel.npc1Name,thenOf:rel=>rel.npc2Name}).map((rel,i)=><TieEntry key={`rel_${i}`} rel={rel} settlement={r} reader={reader}/>)}
       </SectionFold>}
 
       {/* GS-2 (ODQ §934.101): the "Factions" section is CUT. Its groups were tie-components
           wearing minted names; the power factions are the factions now, the NPCs tab owns
           membership, and the conflicts below name power factions directly. */}
-      {/* Active Conflicts (a section that never folded) */}
-      {conflicts.length>0&&<section className="lk-relationships-section">
-        <SectionHead id="relationships-conflicts">{`Active Conflicts (${conflicts.length})`}</SectionHead>
-        {conflicts.map((c,i)=><ConflictEntry key={i} conflict={c}/>)}
-      </section>}
-
       {/* The neighbour mirror reads the campaign's own ledger, so it is campaign-only and closes
           the page (the block law, X-16 rung 6). */}
       {mirrorLines.length>0&&<SectionFold id="relationships-mirror" head={NEIGHBOUR_MIRROR_HEADING}>
-        {mirrorLines.map(l=><div key={l.counterpartId} className="lk-relationships-mirror">
+        {orderByName(mirrorLines,l=>l.counterpartName).map(l=><div key={l.counterpartId} className="lk-relationships-mirror">
           <p>{l.line}</p>
           {l.basis&&l.basis.length>0&&<Unfolded summary="DM truth"><p className="lk-relationships-detail">Built from {l.basis.join('; ')}.</p></Unfolded>}
         </div>)}
@@ -325,12 +325,9 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
 
       {/* The empty state says what the record holds, not an instruction to generate: it printed
           "Generate a settlement to see relationship data." on a generated thorp (STYLE-RULINGS-2
-          B10(b); SW-9). `hasAny` reads exactly the three lists the line names. */}
-      {!hasAny&&<p data-testid="relationships-empty" className="lk-i lk-relationships-empty">
-        {conflictsElsewhere
-          ? 'No neighbours or ties between people recorded.'
-          : 'No neighbours, ties between people or conflicts recorded.'}
-      </p>}
+          B10(b); SW-9). One line names the page and nothing else; a reader's page says what was shared, for the maker may
+          have hidden every tie. */}
+      {!hasAny&&<p data-testid="relationships-empty" className="lk-i lk-relationships-empty">{reader?'No relationships shared.':'No relationships recorded.'}</p>}
     </Surface>
   );
 }

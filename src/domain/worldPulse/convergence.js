@@ -1350,7 +1350,7 @@ function sideBattleNews({ winnerId, loserId, targetId, snapshot, tick, now }) {
     channelIds: [],
     sourceEventId: `intervention_clash.${pair[0]}.${pair[1]}.${tick}`,
     tags: ['world_pulse', 'war', 'intervention', 'field_battle'],
-    reasons: [`Converging interveners met in ${target}'s approaches; the loser retreats and the survivor tilts the verdict.`],
+    reasons: [],
     createdAt: now,
   };
 }

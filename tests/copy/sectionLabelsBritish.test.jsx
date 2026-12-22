@@ -5,7 +5,7 @@
  *   - The PDF: the chapter's title and its line in the contents, "Defence & Security"; the cover's line "Defence: ...";
  *     the rumours' chapter "Rumours in <town>", as the maker's tab already heads it. Nothing matches the old words after.
  *   - The maker's choice of what a share hides (`CurateMode.jsx`): the section the readers' veil names "Rumors & News"
- *     prints "Rumours & News"; the veil's own label, its id and every address stay as the veil's file holds them (that
+ *     prints "Rumours"; the veil's own label, its id and every address stay as the veil's file holds them (that
  *     file is not edited, the ruling (K)).
  *   - LEFT, proved here as stored: the Foundry journal's page name "Defense & Security" (matched by name, the readers'
  *     security cases among the matchers).
@@ -78,7 +78,7 @@ describe('SPELLING 3 (K): the labels that only print turn British; the matched o
     expect(names).toContain('Defense & Security');
   });
 
-  test('the share\'s choice: the section prints "Rumours & News"; the veil keeps its label and its addresses', () => {
+  test('the share\'s choice: the section prints "Rumours"; the veil keeps its label and its addresses', () => {
     const s = towns[0];
     const model = curateModelFor(s, []);
     const sec = model.sections.find((x) => x.id === 'rumors');
@@ -86,8 +86,8 @@ describe('SPELLING 3 (K): the labels that only print turn British; the matched o
     expect(sec?.groupings.map((g) => g.address)).toContain('block:rumors.dmTruth');
     const { container } = render(<CurateMode payload={s} deltas={[]} onDone={() => {}} onCancel={() => {}} />);
     const heads = [...container.querySelectorAll('h4')].map((h) => (h.textContent || '').trim());
-    expect(heads).toContain('Rumours & News');
+    expect(heads).toContain('Rumours');
     expect(heads).not.toContain('Rumors & News');
-    expect([...container.querySelectorAll('section')].map((x) => x.getAttribute('aria-label'))).toContain('Rumours & News');
+    expect([...container.querySelectorAll('section')].map((x) => x.getAttribute('aria-label'))).toContain('Rumours');
   });
 });

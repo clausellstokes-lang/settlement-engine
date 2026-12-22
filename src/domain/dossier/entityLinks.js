@@ -5,7 +5,8 @@ import { governmentNamesOf } from './governmentNames.js';
 import { seatPowerOf } from '../seat/governmentRecord.js';
 // THE LABEL SEAM (ODQ §934.13): a service entry's live name is the DISPLAY name, so every door
 // that prints it (EntityLink's label, the search) reads the setting-neutral word.
-import { institutionDisplayName } from '../display/institutionDisplayName.js';
+import { institutionDisplayName, institutionHouseLabel, institutionHouseLabelShownIn } from '../display/institutionDisplayNameShown.js';
+import { earlierPrintedNames } from '../display/institutionDisplayName.js';
 
 /**
  * @typedef {{ id?: string, refId?: string, name?: string, label?: string, faction?: string, [key: string]: unknown }} EntityLike
@@ -434,8 +435,12 @@ export function buildDossierEntityIndex(settlement = {}) {
     return entry;
   });
 
-  const institutions = (settlement.institutions || []).map((/** @type {any} */ inst) =>
-    decorateEntry('institution', { ...entityLink('institution', inst) }, inst));
+  // `printedNames` (LINKS 1, point D; second pass, row 1305): the house's name as this page prints it and its earlier printed ones, beside the stored one, for the mention linker.
+  const institutions = (settlement.institutions || []).map((/** @type {any} */ inst) => {
+    const entry = decorateEntry('institution', { ...entityLink('institution', inst) }, inst);
+    Object.defineProperty(entry, 'printedNames', { enumerable: true, get: () => [institutionDisplayName(entry.currentName), institutionHouseLabel(entry.currentName), institutionHouseLabelShownIn(inst, settlement), ...earlierPrintedNames(String(inst?.name || ''))] });
+    return entry;
+  });
 
   const resources = [
     ...(settlement.config?.nearbyResources || []),

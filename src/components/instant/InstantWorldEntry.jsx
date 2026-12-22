@@ -140,7 +140,7 @@ export default function InstantWorldEntry({ isMobile, onNavigate }) {
       <div style={{ padding: `${SP.md}px ${SP.lg}px`, background: CARD_HDR, borderBottom: `1px solid ${BORDER2}`, display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap' }}>
         <div style={{ flex: '1 1 240px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: SP.xs }}>
-            <span style={{ fontFamily: serif_, fontSize: FS.lg, fontWeight: 700, color: INK }}>Instant World</span>
+            <span style={{ fontFamily: serif_, fontSize: FS.lg, fontWeight: 700, color: INK }}>Instant realm</span>
             <span style={{
               fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900, letterSpacing: 0.4, textTransform: 'uppercase',
               color: swatch.white, background: GOLD, padding: '2px 6px',
@@ -149,7 +149,7 @@ export default function InstantWorldEntry({ isMobile, onNavigate }) {
             </span>
           </div>
           <p style={{ margin: `${SP.xs}px 0 0`, fontFamily: sans, fontSize: FS.sm, color: BODY, lineHeight: 1.45 }}>
-            One click and a little configuration builds a whole coherent realm: a map, a mix of settlements, and the ties between them, all staged and ready for you to shape. The advanced wizard stays here for full control.
+            Builds a whole realm at once: a map, a mix of settlements and the ties between them, for you to shape.
           </p>
         </div>
         <Button
@@ -196,7 +196,7 @@ export default function InstantWorldEntry({ isMobile, onNavigate }) {
             </select>
           </Knob>
 
-          <Knob hint="Surprise me rerolls every unpinned knob. Kept knobs hold.">
+          <Knob hint="Surprise me chooses again everything you have not kept.">
             <div style={{ display: 'flex', gap: SP.sm, alignItems: 'center', flexWrap: 'wrap' }}>
               <Button variant="ghost" size="sm" onClick={surpriseMe} data-testid="instant-world-surprise">
                 Surprise me
@@ -237,11 +237,11 @@ export default function InstantWorldEntry({ isMobile, onNavigate }) {
               fontFamily: serif_, fontSize: isMobile ? 20 : FS.xl, fontWeight: 600,
             }}
           >
-            {busy ? 'Building your realm…' : 'Generate Instant World'}
+            {busy ? 'Building your realm…' : 'Build this realm'}
           </Button>
           </LaunchGatedExport>
           <p style={{ margin: 0, textAlign: 'center', fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), color: MUTED }}>
-            It places everything and canonizes nothing. You can move, edit, or regenerate before mapping the geography.
+            Every settlement is placed and canon. You can move them until you canonize the realm.
           </p>
         </div>
       )}
@@ -254,7 +254,7 @@ export default function InstantWorldEntry({ isMobile, onNavigate }) {
         body="This shapes every settlement in the realm: its mages and arcane orders, its magical events, its enchanted trade. Gods and temples remain either way. Belief is not a spell."
         choices={MAGIC_OPTIONS}
         defaultChoiceId={rememberedMagic}
-        cancelLabel="Not yet"
+        cancelLabel="Cancel"
         onChoose={handleMagicAnswer}
         onCancel={() => setAskMagic(false)}
       />
@@ -293,7 +293,7 @@ function KnobPin({ knob, pins, setPin }) {
       onClick={() => setPin?.(knob, !pinned)}
       style={{ marginLeft: 'auto', padding: '0 6px', minHeight: 22, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, color: pinned ? GOLD_TXT : MUTED, letterSpacing: 0 }}
     >
-      {pinned ? '✦ kept' : 'keep this'}
+      {pinned ? 'Kept' : 'Keep'}
     </Button>
   );
 }

@@ -74,7 +74,7 @@ describe('GR-2b — PROPOSE_PACT, the DM verb on the realm proposal lane', () =>
     // anchored: no row stands between a and b here, so only the two courts' spent caps refuse the pair.
     expect(offered(capped, ctxOf('a', 'b')).available).toBe(false);
     expect(offered(withRows(lit(), [openRow('a', 'x')]), ctxOf('a', 'b')).available, 'one offer abroad leaves headroom').toBe(true);
-    expect(offered(dark(), ctxOf('a', 'b')).reasons[0]).toBe('The pact grammar is not active in this campaign.');
+    expect(offered(dark(), ctxOf('a', 'b')).reasons[0]).toBe('Under development.');
     expect(proposals.pactCounterpartiesFor(capped, ['a', 'b'], 'a').length + proposals.pactCounterpartiesFor(lit(), ['a', 'b'], 'a').length).toBe(1);
   });
 

@@ -61,12 +61,12 @@ describe('CURE-P1 U4 — the casus never voices a zero (FPQ-30)', () => {
     expect(casus, 'no weak-turns clause and no digit at zero').not.toMatch(/looked weak|\d/);
   });
 
-  it('at a streak of three the count reads in words', () => {
+  it('at a streak of three the overlord has looked weak for some time', () => {
     const casus = casusAt(3);
-    expect(casus).toMatch(/^The pull toward independence is [a-z-]+(?: [a-z-]+)*, and the overlord has looked weak three turns running\.$/);
+    expect(casus).toMatch(/^The pull toward independence is [a-z-]+(?: [a-z-]+)*, and Grünbach has looked weak for some time\.$/);
   });
 
-  it('at a streak of one the count reads in the singular', () => {
-    expect(casusAt(1)).toMatch(/, and the overlord has looked weak one turn running\.$/);
+  it('at a streak of one the overlord has begun to look weak', () => {
+    expect(casusAt(1)).toMatch(/, and Grünbach has begun to look weak\.$/);
   });
 });

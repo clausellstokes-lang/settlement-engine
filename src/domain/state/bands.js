@@ -142,10 +142,10 @@ export const BAND_COLOR = {
  *  (`bandForDimension`): "Already failing" is the right line for a settlement at
  *  volatility 95 exactly as it is for one at resilience 10. */
 export const BAND_HINT = {
-  Stable:     'Healthy. Shocks are absorbed without crisis.',
-  Strained:   'Functional but stretched. A bad season would hurt.',
+  Stable:     'It takes a blow without falling into crisis.',
+  Strained:   'It holds, but it is stretched. A bad season would hurt.',
   Vulnerable: 'One real shock away from failure.',
-  Critical:   'Already failing. This is plot fuel.',
+  Critical:   'Already failing.',
 };
 
 /**

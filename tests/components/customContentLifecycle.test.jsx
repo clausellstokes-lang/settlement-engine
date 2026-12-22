@@ -216,6 +216,7 @@ describe('ArchivedContentLibrary', () => {
 
     await act(async () => pending.resolve(ARCHIVED));
     expect(await screen.findByText('The Lantern Guild')).toBeTruthy();
+    expect(screen.getByText('Institution')).toBeTruthy();
     expect(screen.getByText(/loaded 1 archived definition/i)).toBeTruthy();
     expect(screen.getByText(/excluded from future generations/i)).toBeTruthy();
   });

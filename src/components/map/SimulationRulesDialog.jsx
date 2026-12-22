@@ -4,7 +4,7 @@ import { Eye, Settings2, X } from 'lucide-react';
 import { useStore } from '../../store/index.js';
 import {
   SIMULATION_RULE_PRESETS, normalizeSimulationRules, worldProgressionOf, } from '../../domain/worldPulse/simulationRules.js';
-import { validateSimulationProfile } from '../../domain/worldPulse/simulationProfile.js';
+import { RULE_SWITCH_NAMES, validateSimulationProfile } from '../../domain/worldPulse/simulationProfile.js';
 import { isPublicOutcome } from '../../domain/worldPulse/pulseHelpers.js';
 import { DomainRows, EngineWaves, WorldLawAxes } from './SimulationRulesAxes.jsx';
 import {
@@ -48,24 +48,30 @@ const INTENSITY_OPTIONS = [
 ];
 
 const MIGRATION_OPTIONS = [
+  // the default first, then A to Z (LISTS 191)
   ['roll', 'Roll outcome'],
-  ['void', 'Into void'],
-  ['distributed', 'Distribute'],
   ['concentrated', 'Concentrate'],
+  ['distributed', 'Distribute'],
+  ['void', 'Into void'],
 ];
+
+/** A chosen value as its list prints it. */
+function optionWord(options, value) {
+  return options.find(([key]) => key === value)?.[1] || human(value);
+}
 
 // The fine-grained subsystem switches that stay behind Detail. Diplomacy,
 // trade, migration, faith, war, and ambition moved UP into the tri-state
 // domain rows; the approval flag moved up into the "Who decides" axis.
 const TOGGLES = [
-  ['emergentEventsEnabled', 'Surprise events'],
-  ['stressorsEnabled', 'Lasting troubles'],
-  ['npcAgencyEnabled', 'NPC agency'],
-  ['factionCompetitionEnabled', 'Powers'],
-  ['populationDynamicsEnabled', 'Population'],
-  ['resourceDriftEnabled', 'Resources'],
-  ['tierDriftEnabled', 'Towns rise and fall in size'],
-  ['institutionLifecycleEnabled', 'Institution lifecycle'],
+  ['emergentEventsEnabled', RULE_SWITCH_NAMES.emergentEventsEnabled],
+  ['stressorsEnabled', RULE_SWITCH_NAMES.stressorsEnabled],
+  ['npcAgencyEnabled', RULE_SWITCH_NAMES.npcAgencyEnabled],
+  ['factionCompetitionEnabled', RULE_SWITCH_NAMES.factionCompetitionEnabled],
+  ['populationDynamicsEnabled', RULE_SWITCH_NAMES.populationDynamicsEnabled],
+  ['resourceDriftEnabled', RULE_SWITCH_NAMES.resourceDriftEnabled],
+  ['tierDriftEnabled', RULE_SWITCH_NAMES.tierDriftEnabled],
+  ['institutionLifecycleEnabled', RULE_SWITCH_NAMES.institutionLifecycleEnabled],
 ];
 
 // The §11 preset grid: the four control-layer presets. The legacy trio
@@ -467,7 +473,7 @@ function SimulationRulesDialogContent({ campaign, onClose }) {
             </div>
             {!GRID_PRESETS.some(([presetId]) => presetId === draft.presetId) && (
               <div style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800 }}>
-                {activePreset ? `${activePreset.label} (a classic preset)` : 'Custom: this world follows its own laws.'}
+                {activePreset ? `In use: ${activePreset.label}, from the map’s More menu.` : 'Custom: this world follows its own laws.'}
               </div>
             )}
           </div>
@@ -530,7 +536,7 @@ function SimulationRulesDialogContent({ campaign, onClose }) {
                   gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
                   gap: SP.sm,
                 }}>
-                  {TOGGLES.map(([key, label]) => (
+                  {orderByName(TOGGLES, ([, label]) => label).map(([key, label]) => (
                     <Toggle
                       key={key}
                       label={label}
@@ -557,7 +563,7 @@ function SimulationRulesDialogContent({ campaign, onClose }) {
                   One Month Preview
                 </div>
                 <div style={{ marginTop: 2, color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 750 }}>
-                  {human(draft.propagationMode)} / {human(draft.intensity)} / {human(draft.migrationMode)}
+                  {optionWord(PROPAGATION_OPTIONS, draft.propagationMode)} · {optionWord(INTENSITY_OPTIONS, draft.intensity)} · {optionWord(MIGRATION_OPTIONS, draft.migrationMode)}
                 </div>
               </div>
               <Button
@@ -574,7 +580,7 @@ function SimulationRulesDialogContent({ campaign, onClose }) {
             </div>
             {frozen ? (
               <div data-testid="rules-frozen-note" style={{ border: `1px dashed ${BORDER2}`, padding: SP.sm, color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800 }}>
-                Time is frozen: the world will not advance (the Advance action is disabled) until you set Time back to “On your mark”. Everything is preserved exactly as it stands.
+                Time is frozen. The realm stands still until you choose another setting under “Time”.
               </div>
             ) : previewResult ? (
               <>
@@ -604,7 +610,6 @@ function SimulationRulesDialogContent({ campaign, onClose }) {
                           fontWeight: 800,
                         }}
                       >
-                        <span style={{ color: GOLD, fontWeight: 950 }}>{human(outcome.ruleFamily || outcome.type)}</span>
                         <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{outcome.headline || human(outcome.candidateType)}</span>
                       </div>
                     ))}
@@ -636,3 +641,4 @@ function SimulationRulesDialogContent({ campaign, onClose }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 185; at the end of the file, so no cited line moves

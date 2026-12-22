@@ -13,7 +13,8 @@
  * change back and brings it back is `components/lastChange/pressLastChange.js`, whose writers load at the first press.
  *
  * @typedef {'before' | 'after'} Side
- * @typedef {{ road: 'record', before: any, after: any, steps: Array<{ change: any, town: any }> }} RecordHalf the whole record of the settlement
+ * @typedef {{ road: 'record', before: any, after: any, steps: Array<{ change: any, town: any }>, hides?: string[] }} RecordHalf the whole record of the settlement;
+ *   `hides`: the cards whose eyes were closed and that the change took off with their cards
  * @typedef {{ road: 'part', address: string, before: any[], after: any[] }} PartHalf the maker's words of one part
  * @typedef {{ road: 'name', before: string, after: string }} NameHalf the settlement's name
  * @typedef {{ road: 'notes', before: Notes, after: Notes }} NotesHalf the DM's notes and the campaign notes, one pair
@@ -41,6 +42,9 @@ export const unstamped = (v) => {
 };
 /** The same letters, whatever the order of the keys. @param {unknown} a @param {unknown} b */
 const same = (a, b) => a === b || JSON.stringify(ordered(a)) === JSON.stringify(ordered(b));
+
+/** Two records of one settlement, the stamp aside. @param {unknown} a @param {unknown} b */
+export const sameRecord = (a, b) => same(unstamped(a), unstamped(b));
 
 /** One part's entries of a row's list of edits, as its Save hands them. @param {unknown} edits @param {string} address */
 export const partEntriesOf = (edits, address) => readEdits(edits).filter((e) => e.part === address)

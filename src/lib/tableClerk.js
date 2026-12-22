@@ -54,7 +54,7 @@ export async function compileTableClerk({ text = '', targets = {} } = {}) {
   const notes = String(text || '').trim();
   if (!notes) return { ok: false, error: 'Write a line of what happened first.', refusalKind: 'input' };
   if (!isConfigured) {
-    return { ok: false, error: 'The clerk is resting: record it by hand below.', refusalKind: 'tier' };
+    return { ok: false, error: 'The Surveyor is unavailable. Record it by hand above.', refusalKind: 'tier' };
   }
   // The CLOSED VOCABULARY posted to the edge (the schema wall the server grounds
   // on): the kinds, the named bands, the obligation types, and the campaign's
@@ -78,12 +78,11 @@ export async function compileTableClerk({ text = '', targets = {} } = {}) {
   };
   const { data, error } = await supabase.functions.invoke('table-clerk', { body: { text: notes, vocabulary } });
   if (error) {
-    let message = 'The clerk is unavailable right now.';
-    try { const c = await error.context?.json?.(); if (c?.error) message = c.error; } catch { /* generic */ }
-    return { ok: false, error: message, refusalKind: 'error' };
+    console.warn('[table-clerk]', error?.message);
+    return { ok: false, error: 'The Surveyor is unavailable. Record it by hand above.', refusalKind: 'error' };
   }
   if (data && data.refused === true) {
-    return { ok: false, error: typeof data.error === 'string' ? data.error : 'The clerk declined this.', refusalKind: 'declined' };
+    return { ok: false, error: 'The Surveyor is unavailable. Record it by hand above.', refusalKind: 'declined' };
   }
   // THE SCHEMA WALL — re-validate the raw proposals on the client (the suspenders).
   const raw = Array.isArray(data?.proposals) ? data.proposals : [];

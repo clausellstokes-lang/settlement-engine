@@ -104,6 +104,7 @@ const TYPES_LEAF_SPECIFIER = /['"][^'"]*edit\/types\.js['"]/;
 
 /** The eleven modules the leaf may import, repo-relative, and nothing else. */
 const FENCE = [
+  'src/data/people/townNameJoin.js', // ADDED 2026-12-21 by NAMES WIRE 3 (g2): the one join of a town's halves, a pure function of two strings
   'src/kernel/prng.js',
   'src/domain/deterministicSort.js',
   'src/domain/institutionLookups.js',
@@ -313,7 +314,7 @@ describe('EM-A2a — the pool machinery and the eleven TABLE pools', () => {
     expect(poolValues('commodity', TOWN).length, 'the flattened commodity vocabulary, de-duplicated').toBe(33);
 
     const specifiers = importSpecifiers(readFileSync(join(ROOT, LEAF_REL), 'utf8'));
-    expect(specifiers.length, 'the import scan really found the leaf imports, so the filters below are live').toBe(12);
+    expect(specifiers.length, 'the import scan really found the leaf imports, so the filters below are live').toBe(13); // RE-AIMED 2026-12-21 by NAMES WIRE 3: 12 to 13, by exactly the one join of a town's halves the leaf now reads (g2)
     const reached = specifiers.map(addressOf);
     expect(reached.filter((address) => FORBIDDEN.some((pattern) => pattern.test(address))),
       'no generator path, no component, no store, no JSX, no display seam, no ambient RNG').toEqual([]);
@@ -505,7 +506,7 @@ describe('EM-A2a — the pool machinery and the eleven TABLE pools', () => {
 
   it('A7 the import fence, in both directions', () => {
     const specifiers = importSpecifiers(readFileSync(join(ROOT, LEAF_REL), 'utf8'));
-    expect(specifiers.length, 'the scan found imports at all, so the exclusions below are not vacuous').toBe(12);
+    expect(specifiers.length, 'the scan found imports at all, so the exclusions below are not vacuous').toBe(13); // RE-AIMED 2026-12-21 by NAMES WIRE 3: 12 to 13, by exactly the one join of a town's halves the leaf now reads (g2)
     const reached = specifiers.map(addressOf).sort(compareCodepoint);
     expect(reached, 'exactly the eleven fenced modules, and not one more').toEqual([...FENCE].sort(compareCodepoint));
     expect(reached.filter((address) => FORBIDDEN.some((pattern) => pattern.test(address))),
@@ -624,7 +625,7 @@ describe('EM-A2a — the pool machinery and the eleven TABLE pools', () => {
       'and a world carrying no bag answers empty rather than reaching for the real table').toEqual([]);
 
     const reached = importSpecifiers(readFileSync(join(ROOT, LEAF_REL), 'utf8')).map(addressOf);
-    expect(reached.length, 'the scan really found the leaf imports, so the exclusion below is live').toBe(12);
+    expect(reached.length, 'the scan really found the leaf imports, so the exclusion below is live').toBe(13); // RE-AIMED 2026-12-21 by NAMES WIRE 3: 12 to 13, by exactly the one join of a town's halves the leaf now reads (g2)
     const banned = (address) => address === 'src/data/namingData.js'
       || address === 'src/generators/npcGenerator.js'
       || /\.jsx$/.test(address);

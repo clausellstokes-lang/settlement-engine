@@ -10,7 +10,7 @@
  */
 
 import { describe, it, expect, afterEach, beforeAll, vi } from 'vitest';
-import { render, cleanup } from '@testing-library/react';
+import { render, cleanup, fireEvent, screen } from '@testing-library/react';
 import { SettlementCard } from '../../src/components/settlements/SettlementCard.jsx';
 import { useStore } from '../../src/store/index.js';
 import { preloadCampaignRuntimeForStore } from '../../src/store/campaignRuntimeBridge.js';
@@ -41,30 +41,28 @@ const memberSave = {
   },
 };
 
-/** The text after the name on the card's name line: the world's name, no mark before it (MEND 1 (J)). */
-function worldLine(container) {
+// RE-AIMED (the second pass, sheet 8, row 789): the folder's head names the campaign, so a row no longer repeats it. The
+// realm's name is still printed by this card in its "Move to" line, which is where point 129 is read now.
+function rowAndMenu(campaigns) {
+  const { container } = render(
+    <SettlementCard s={memberSave} {...baseProps} campaigns={[{ id: 'c-home', name: 'Home' }, ...campaigns]} currentCampaignId="c-home" />,
+  );
   const heading = container.querySelector('h3');
   expect(heading?.textContent, 'anchor: the card rendered its name heading').toBe('Greenhollow');
-  const world = heading.nextElementSibling;
-  expect(world, 'anchor: a member town prints its world after the name').toBeTruthy();
-  return world.textContent;
+  expect(heading.nextElementSibling, 'no campaign beside the name').toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Actions for Greenhollow' }));
+  return container;
 }
 
-describe('SettlementCard — the "name · world" line', () => {
-  it('a member town of a realm with a stored default prints the plain realm name', () => {
-    const campaigns = [{ id: 'c-old', name: `Instant Realm ${TOKEN}`, instantWorld: { seed: TOKEN }, settlementIds: ['s-member'] }];
-    const { container } = render(
-      <SettlementCard s={memberSave} {...baseProps} campaigns={campaigns} currentCampaignId="c-old" />,
-    );
-    expect(worldLine(container)).toBe('Instant Realm');
+describe('SettlementCard — a realm\'s name on a member town\'s row', () => {
+  it('a realm with a stored default prints the plain realm name', () => {
+    const container = rowAndMenu([{ id: 'c-old', name: `Instant Realm ${TOKEN}`, instantWorld: { seed: TOKEN }, settlementIds: [] }]);
+    expect(screen.getByRole('button', { name: 'Move to Instant Realm' })).toBeTruthy();
     expect(container.textContent.includes(TOKEN)).toBe(false);
   });
 
   it('a realm name the DM typed prints as typed', () => {
-    const campaigns = [{ id: 'c-typed', name: 'The Shattered Coast', instantWorld: { seed: TOKEN }, settlementIds: ['s-member'] }];
-    const { container } = render(
-      <SettlementCard s={memberSave} {...baseProps} campaigns={campaigns} currentCampaignId="c-typed" />,
-    );
-    expect(worldLine(container)).toBe('The Shattered Coast');
+    rowAndMenu([{ id: 'c-typed', name: 'The Shattered Coast', instantWorld: { seed: TOKEN }, settlementIds: [] }]);
+    expect(screen.getByRole('button', { name: 'Move to The Shattered Coast' })).toBeTruthy();
   });
 });

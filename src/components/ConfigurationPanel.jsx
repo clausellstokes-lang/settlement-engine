@@ -1,19 +1,23 @@
-import { createContext, useContext, useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import {STRESS_TYPE_MAP} from '../data/stressTypes';
 import { POPULATION_RANGES, TIER_ORDER } from '../data/constants.js';
 import {
   CULTURE_PROFILES,
   CULTURE_PROFILE_KEYS,
 } from '../domain/cultureProfiles.js';
-import {getCompatibleResources} from '../generators/terrainHelpers';
-import { GOLD, INK, MUTED, SECOND, BODY, BORDER2, CARD, sans, FS, swatch } from './theme.js';
+import {getCompatibleResources,getResourceTerrain} from '../generators/terrainHelpers';
 import { useStore } from '../store/index.js';
 import { ANON_SIZES, SIZE_LABEL, SIZE_LADDER } from '../config/tierFacts.js';
+import { resourceDisplayName } from '../domain/display/resourceDisplayName.js';
+import { tokenCase } from '../domain/display/labelCase.js';
 import Button from './primitives/Button.jsx';
 import Disclosure from './primitives/Disclosure.jsx';
 import { useRealmMagicDefault } from './generate/useRealmMagicDefault.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 import { crInkChip } from './generate/crChip.js';
+import ChoiceGroup from './generate/ChoiceGroup.jsx';
+import FormNameField from './generate/FormNameField.jsx';
+import { orderByGroup, orderByName } from '../design/organic/lookOrder.js';
 
 const DEFAULT_CONTENT_BOUNDARIES=Object.freeze({
   human_trafficking:false,
@@ -38,9 +42,9 @@ const CULTURAL_TRADITION_OPTIONS=Object.freeze(
 // owner, 2026-10-30; store/settlementGenerateAction.js clamps to the same derivation).
 const ANON_FORGE_SIZE = ANON_SIZES[ANON_SIZES.length - 1];
 
-// Population figure for a tier <option>, derived from the enforced source of
+// Population figure for a size's choice, derived from the enforced source of
 // truth POPULATION_RANGES (already in the eager data chunk — zero closure cost).
-// Mirrors THE GAUGE's popFigure in HomeHero.jsx so the dropdown and the ranges
+// Mirrors THE GAUGE's popFigure in HomeHero.jsx so the choices and the ranges
 // cannot drift: the top tier renders open-ended (min+). Copy-law: no hand-typed
 // population numbers here (thorp/hamlet had stale 20-80 / 81-400 bands).
 const popRange = (tier) => {
@@ -59,21 +63,19 @@ const popRange = (tier) => {
 // Applying a preset writes the SAME config values the old SliderPanel
 // dropdown wrote, so generation stays byte-identical.
 
-// ON THE SHEET (SITE-PAGE CREATE D, 2026-12-08): Basic's fields (and Advanced's on a phone, which the layered panel
-// hands the basic path) stand on Create's working sheet as the grammar's fields: the printed label in
-// `.sg-field-label` over a control the grammar draws (`.sg-field select`; the text and number inputs by
-// src/styles/createForms.css). The words, the "?" marks and their spoken names, every handler and value stay. Today's
-// path (Advanced at a desk) is drawn exactly as before.
-const SheetPath=createContext(false);
-function Lbl({children}){
-  const sheet=useContext(SheetPath);
-  if(sheet)return<div className="sg-field-label"><span>{children}</span></div>;
-  const base={fontSize:FS.xs,fontWeight:700,color:SECOND,letterSpacing:'0.05em',textTransform:'uppercase',marginBottom:4};
-  // No "?" beside a label (the owner's order of 2026-12-21: "Remove the ? And their associated text"): a `topic` a caller
-  // hands is not read.
-  return<div style={base}>{children}</div>;
-}
-function Sel({value,onChange,children,ariaLabel}){if(useContext(SheetPath))return<select aria-label={ariaLabel} value={value} onChange={onChange}>{children}</select>;return<select aria-label={ariaLabel} value={value} onChange={onChange} style={{width:'100%',padding:'5px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.sm,background:CARD,fontFamily:sans,color:INK,cursor:'pointer'}}>{children}</select>;}
+// THE FOUNDATIONS' CHOICES, each with the words and the stored values its dropdown had (the owner, 2026-12-21: "not
+// dropdowns but selections choosing from selectable things that use the ink blots"). What stands apart comes first (Random, the
+// form's own choice), then the names A to Z as printed; what means none of them stands last (LISTS 2, Part 3).
+const list=(rows)=>Object.freeze(rows.map(([value,label])=>Object.freeze({value,label})));
+const byName=(rows)=>orderByName(rows,([,label])=>label);
+const ROUTE_CHOICES=list([['random_trade','Random'],...byName([['road','Road'],['river','River'],['port','Port'],['crossroads','Crossroads'],['mountain_pass','Mountain pass']]),['isolated','Isolated']]);
+const TERRAIN_CHOICES=list([['auto','From the trade route'],...byName([['plains','Farmland'],['forest','Forest'],['hills','Rolling hills'],['riverside','River valley'],['coastal','Coastal'],['mountain','Mountain'],['desert','Desert']])]);
+const TRADITION_CHOICES=list([['random_culture','Random'],['mixed','Mixed'],...byName(CULTURAL_TRADITION_OPTIONS.map(o=>[o.key,o.label]))]);
+const THEME_CHOICES=list([['heroic','Heroic'],['grounded','Grounded'],['grim','Grim'],['custom','Custom…']]);
+const AGE_CHOICES=list([['auto','Random'],['new','Newly founded'],['custom','Custom years']]);
+const THREAT_CHOICES=list([['random_threat','Random'],['heartland','Safe heartland'],['frontier','Active frontier'],['plagued','Embattled region']]);
+const MAGIC_CHOICES=list([['yes','Yes'],['no','No']]); // the two answers are plain (STRICT C, row B35)
+const BOUNDARY_CHOICES=Object.freeze(byName(CONTENT_BOUNDARY_OPTIONS).map(([value,label])=>Object.freeze({value,label,name:`Allow ${label.toLowerCase()}`})));
 
 // FINE-TUNE'S INSIDES ON THE SHEET (SITE-PAGE CREATE H, 2026-12-09). Their one caller is the Fine-tune disclosure of
 // Advanced at a desk, a section of Create's working sheet: the grammar's label over its help line, the page's square
@@ -84,6 +86,9 @@ function Sel({value,onChange,children,ariaLabel}){if(useContext(SheetPath))retur
 // word on the blot; no chip gains a pressed state. The chosen stress wears the blot and is heavier, told by the
 // aria-pressed it already carries, and prints no tick (the owner's ruling (2)).
 // @enforced-by tests/components/createFormFrame.test.jsx
+// A long one ("Depleted gemstone deposits", "Indebted to Outside Power") takes a second line in its own column, so that two
+// chosen neighbours' blots never run into each other's words.
+const IN_COLUMN={whiteSpace:'normal',textAlign:'center'};
 const RES_FACE={
   random:{opacity:1,cursor:'default',userSelect:'none'},
   incompatible:{color:'var(--oc-ink-secondary)',opacity:0.45},
@@ -92,18 +97,18 @@ const RES_FACE={
 };
 // CURES LOOK B 2, unit (36)'s add: a resource included (allow, abundant, depleted) wears the kit's chosen blot at its
 // heavy weight; off, incompatible and the random pool are plain words, off and incompatible light. No edge in any state.
-const resChip=(face)=>{const chosen=face==='allow'||face==='abundant'||face==='depleted';const c=crInkChip(chosen,{weight:chosen?700:(face==='random'?600:400)});return{...c,style:{...c.style,...RES_FACE[chosen?'allow':face]}};};
+const resChip=(face)=>{const chosen=face==='allow'||face==='abundant'||face==='depleted';const c=crInkChip(chosen,{weight:chosen?700:(face==='random'?600:400)});return{...c,style:{...c.style,...IN_COLUMN,...RES_FACE[chosen?'allow':face]}};};
 
 export function StressPanel({config,updateConfig}){
   const isRandom=config.selectedStressesRandom!==false;
   const selected=config.selectedStresses||[];
   const allKeys=Object.keys(STRESS_TYPE_MAP);
-  const toggleRandom=()=>updateConfig(isRandom?{selectedStressesRandom:false,selectedStresses:allKeys}:{selectedStressesRandom:true,selectedStresses:[]});
+  const toggleRandom=()=>updateConfig(isRandom?{selectedStressesRandom:false,selectedStresses:[]}:{selectedStressesRandom:true,selectedStresses:[]});
   const toggleStress=key=>{if(isRandom)return;updateConfig({selectedStresses:selected.includes(key)?selected.filter(k=>k!==key):[...selected,key]});};
   return<div className="cr-fine">
     <div className="cr-fine-head">
       <div>
-        <p className="sg-label">Stress</p>
+        <p className="sg-label">Crises</p>
         {!isRandom && <p className="sg-help-line">{`${selected.length} of ${allKeys.length} selected`}</p>}
       </div>
       <div data-blot-set className="cr-fine-tools">
@@ -112,7 +117,7 @@ export function StressPanel({config,updateConfig}){
       </div>
     </div>
     {!isRandom&&<div data-blot-set className="cr-chips">
-      {allKeys.map(key=>{const d=STRESS_TYPE_MAP[key];const on=selected.includes(key);return<Button key={key} aria-pressed={on} onClick={()=>toggleStress(key)} {...crInkChip(on)} style={{...crInkChip(on).style,justifyContent:'flex-start',gap:8,textAlign:'left',whiteSpace:'normal'}}><span aria-hidden="true">{d.icon}</span><span>{d.label}</span></Button>;})}
+      {orderByName(allKeys,key=>tokenCase(STRESS_TYPE_MAP[key].label)).map(key=>{const d=STRESS_TYPE_MAP[key];const on=selected.includes(key);return<Button key={key} aria-pressed={on} onClick={()=>toggleStress(key)} {...crInkChip(on)} style={{...crInkChip(on).style,...IN_COLUMN}}>{d.icon&&<span aria-hidden="true">{d.icon}</span>}<span>{tokenCase(d.label)}</span></Button>;})}
     </div>}
   </div>;
 }
@@ -151,7 +156,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
       updateConfig({ nearbyResources: selected.filter(k=>k!==key), nearbyResourcesState: newState });
     }
   };
-  const terrain=config.terrainOverride&&config.terrainOverride!=='auto'?config.terrainOverride:null;
+  const terrain=getResourceTerrain(route,config.terrainOverride); // PORTS 1: the terrain the resources step deals from
   const allResources=useMemo(()=>{try{return getCompatibleResources(route,terrain);}catch{return[];}},[route,terrain]);
   const compatible=allResources.filter(r=>{
     if(!r.offered&&!(terrain&&r.terrain===terrain))return false; // COHERENCE-AGREE-3: the wizard's answer (a required access counts)
@@ -161,7 +166,8 @@ export function NearbyResourcesPanel({config,updateConfig}){
     // If terrain override set, boost terrain-matching resources to the top
     return true;
   });
-  const byCategory=useMemo(()=>{const cats={};allResources.forEach(r=>{(cats[r.category]=cats[r.category]||[]).push(r);});Object.values(cats).forEach(arr=>arr.sort((a,b)=>(a.label||a.name||a.key||'').localeCompare(b.label||b.name||b.key||'')));return cats;},[allResources]);
+  // drawn by kind, each kind A to Z by the name printed; "special" holds what fits no other and stands last. The list the form writes keeps its own order.
+  const byCategory=useMemo(()=>orderByGroup(allResources,{nameOf:r=>resourceDisplayName(r.key),groupOf:r=>r.category,catchAll:['special']}),[allResources]);
   const toggleRandom=()=>updateConfig(
     isRandom
       ? {nearbyResourcesRandom:false, nearbyResources:compatible.map(r=>r.key), nearbyResourcesState:{}}
@@ -184,8 +190,8 @@ export function NearbyResourcesPanel({config,updateConfig}){
   return<div className="cr-fine">
     <div className="cr-fine-head">
       <div>
-        <p className="sg-label">Nearby resources<span className="cr-aside">limited by the trade route</span></p>
-        {!isRandom && <p className="sg-help-line">{`${selected.filter(k=>compatible.some(r=>r.key===k)).length} of ${compatible.length} compatible resources selected`}</p>}
+        <p className="sg-label">Nearby resources<span className="cr-aside">limited by trade route and terrain</span></p>
+        {!isRandom && <p className="sg-help-line">{`${selected.filter(k=>compatible.some(r=>r.key===k)).length} of ${compatible.length} selected`}</p>}
       </div>
       <div data-blot-set className="cr-fine-tools">
         <Button aria-pressed={isRandom} onClick={toggleRandom} {...crInkChip(isRandom)}>Random</Button>
@@ -196,7 +202,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
       </div>
     </div>
     <div>
-      {Object.entries(byCategory).sort(([a],[b])=>a.localeCompare(b)).map(([cat,resources])=><div key={cat} className="cr-fine-group">
+      {byCategory.map(({label:cat,members:resources})=><div key={cat} className="cr-fine-group">
         <p className="sg-label">{cat}</p>
         <div className="cr-chips">
           {resources.map(r=>{
@@ -208,17 +214,18 @@ export function NearbyResourcesPanel({config,updateConfig}){
                   onClick={()=>cycleResourceState(r.key)}
                   title={incompatTip}
                   {...resChip('incompatible')}>
-                  {r.name||r.key.replace(/_/g,' ')}
+                  {resourceDisplayName(r.key)}
                 </Button>);
             }
 
             if (isRandom) {
-              // RANDOM MODE: all in pool — clearly shown as included/active
+              // RANDOM MODE: what the roll can deal; what the route or the terrain rules out stands dim (a route left to chance rules nothing out)
+              const ruledOut = !r.offered && !(route==='random_trade' && (!terrain || r.requires));
               return(
                 <Button key={r.key} disabled
-                  title="May be chosen at random"
-                  {...resChip('random')}>
-                  {r.name||r.key.replace(/_/g,' ')}
+                  title={ruledOut?'Not available on this trade route.':'May be chosen at random'}
+                  {...resChip(ruledOut?'incompatible':'random')}>
+                  {resourceDisplayName(r.key)}
                 </Button>);
             }
 
@@ -234,8 +241,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
               : 'Depleted';
             return(
               <Button key={r.key} onClick={()=>cycleResourceState(r.key)} title={tip} {...resChip(st)}>
-                {!isOff&&st!=='allow'&&<span className="cr-state">{STATE_LABELS[st].split(' ')[0]}</span>}
-                {r.name||r.key.replace(/_/g,' ')}
+                <span>{!isOff&&st!=='allow'&&<><span className="cr-state">{STATE_LABELS[st].split(' ')[0]}</span>{' '}</>}{resourceDisplayName(r.key)}</span>
               </Button>);
           })}
         </div>
@@ -258,12 +264,8 @@ export function NearbyResourcesPanel({config,updateConfig}){
  *   showFineTune — render the "Fine-tune" disclosure (nearby resources +
  *     settlement stress). Default on, so existing mounts are unchanged.
  */
-const CELLS_TODAY={display:'grid',gridTemplateColumns:'repeat(3, 1fr)',gap:'10px 16px',marginBottom:12};
-function Cells({sheet,children}){return sheet?<>{children}</>:<div style={CELLS_TODAY}>{children}</div>;}
-function Wide({sheet,children}){return sheet?<div className="cr-wide">{children}</div>:<>{children}</>;}
-
-export default function ConfigurationPanel({ showFineTune = true, sheet = false } = {}){
-  const F=sheet?'sg-field':undefined;
+export default function ConfigurationPanel({ showFineTune = true } = {}){
+  const sizeId=useId();
   const config = useStore(s => s.config);
   const updateConfig = useStore(s => s.updateConfig);
   // §14b — "Use custom content" toggle: only meaningful for users who can author
@@ -284,201 +286,83 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
   // premise. Pre-selection only — the control below stays sovereign.
   useRealmMagicDefault();
 
-  const fields=<>
-      <div className={sheet?'sg-field cr-wide':undefined} style={sheet?undefined:{marginBottom:12}}>
-        <Lbl>Name</Lbl>
-        <input type="text" aria-label="Name" maxLength={25} placeholder="Random name" value={config.customName||''} onChange={e=>updateConfig({customName:e.target.value.slice(0,25)})} style={sheet?undefined:{width:'100%',padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.md,fontFamily:sans,boxSizing:'border-box',background:config.customName?'#fffbf5':CARD}}/>
-        {config.customName&&(sheet
-          ?<p className="sg-help-line">{25-(config.customName||'').length} characters left</p>
-          :<div style={{fontSize:FS.xs,color:MUTED,marginTop:3,textAlign:'right'}}>{25-(config.customName||'').length} characters left</div>)}
-      </div>
+  const pick=key=>value=>updateConfig({[key]:value});
+  const is=value=>key=>key===value;
+  const boundaries=config.contentBoundaries||DEFAULT_CONTENT_BOUNDARIES;
+  // ON THE SHEET: each choice is a group of its own over the whole width, one below the other, in one rule of columns
+  // (`.cr-chips`, src/styles/createForms.css); a thing to write is a line under its label; what a choice opens stands
+  // right under its own group (the owner's words of 2026-12-21, 23:47 to 00:01 UTC).
+  return<div className="cr-found">
+      <FormNameField locked={anonTown}/>
       {/* §14b — Use custom content toggle (homebrew data layer). Default ON.
           Withheld while the custom content page is closed (src/lib/underDevelopment.js);
           its stored value is left as it is, and no town draws on custom content then
           (store/settlementContentRuntime.js). */}
       {!doorClosed(DOOR.CUSTOM_CONTENT) && canUseCustom && customCount > 0 && (() => {
         const on = config.useCustomContent !== false;
-        return (<Wide sheet={sheet}>
-          <label htmlFor="useCustomContent" style={{display:'flex',alignItems:'center',gap:8,cursor:'pointer',padding:'8px 10px',marginBottom:12,border:`1px solid ${on?swatch.magic:BORDER2}`,background:on?'rgba(124,58,237,0.06)':CARD}}>
-            <input id="useCustomContent" aria-label="Use my custom content" type="checkbox" checked={on} onChange={e=>updateConfig({useCustomContent:e.target.checked})} style={{accentColor:swatch.magic,width:15,height:15,flexShrink:0}}/>
-            <span style={{fontSize:FS.sm,fontWeight:700,color:on?swatch.magic:SECOND,fontFamily:sans}}>Use my custom content</span>
-            <span style={{fontSize:FS.xxs,color:MUTED,marginLeft:'auto',textAlign:'right',lineHeight:1.3}}>{customCount} item{customCount===1?'':'s'}: institutions, services, resources, trade, powers, stresses and chains</span>
-          </label>
-        </Wide>);
-      })()}
-      <Cells sheet={sheet}>
-        <div className={F}><Lbl topic="tier">Size</Lbl>
-          {/* ⛔ EVERY SIZE IS SHOWN; THE ONES THIS ACCOUNT CANNOT FORGE ARE LOCKED.
-              Nothing is hidden (the owner's law), so a reader learns what an account is
-              for by reading the list rather than by not seeing it. The lock is asked of
-              the STORE — `isTierAllowed`, the same predicate the generation action's
-              guard uses — so the picker and the gate can never disagree, and the rule
-              that puts a thorpe behind sign-in (§934.34) needed no edit here: it is a
-              property of the tier, answered by the one gate. The two sentinels stay
-              open for every account; the post-resolution re-gate catches a roll that
-              lands out of range. A SIGNED-OUT visitor sees one fixed Town instead
-              (the owner, 2026-10-30), and none of the size-dependent notes below. */}
-          {anonTown ? (
-            <div data-anon-size={ANON_FORGE_SIZE} aria-label="Size" className={sheet?'cr-fixed':undefined} style={sheet?undefined:{padding:'5px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.sm,background:CARD,fontFamily:sans,color:INK}}>
-              {`${SIZE_LABEL[ANON_FORGE_SIZE]} (${popRange(ANON_FORGE_SIZE)})`}
+        return (
+          <div className="cr-groupbox">
+            <div data-blot-set className="cr-chips">
+              <Button aria-pressed={on} onClick={()=>updateConfig({useCustomContent:!on})} {...crInkChip(on)}>Use my custom content</Button>
             </div>
-          ) : (
-          <Sel ariaLabel="Size" value={config.settType} onChange={e=>updateConfig({settType:e.target.value})}>
-            <option value="random">Random</option>
-            {SIZE_LADDER.map((key) => {
-              const allowed = isTierAllowed(key);
-              return (
-                <option key={key} value={key} disabled={!allowed}>
-                  {`${SIZE_LABEL[key]} (${popRange(key)})`}
-                </option>
-              );
-            })}
-            <option value="custom">Custom…</option>
-          </Sel>
-          )}
+            <p className="sg-help-line">{customCount} item{customCount===1?'':'s'}: institutions, services, resources, trade, powers, crises and chains</p>
+          </div>);
+      })()}
+      {/* ⛔ EVERY SIZE IS SHOWN; THE ONES THIS ACCOUNT CANNOT FORGE ARE LOCKED.
+          Nothing is hidden (the owner's law), so a reader learns what an account is
+          for by reading the list rather than by not seeing it. The lock is asked of
+          the STORE — `isTierAllowed`, the same predicate the generation action's
+          guard uses — so the choices and the gate can never disagree, and the rule
+          that puts a thorpe behind sign-in (§934.34) needed no edit here: it is a
+          property of the tier, answered by the one gate. The two sentinels stay
+          open for every account; the post-resolution re-gate catches a roll that
+          lands out of range. A SIGNED-OUT visitor sees one fixed Town instead
+          (the owner, 2026-10-30), as plain words. */}
+      {anonTown ? (
+        <div role="group" aria-labelledby={sizeId} className="cr-groupbox">
+          <p id={sizeId} className="sg-label cr-group">Size</p>
+          <p data-anon-size={ANON_FORGE_SIZE} className="cr-fixed">{`${SIZE_LABEL[ANON_FORGE_SIZE]} (${popRange(ANON_FORGE_SIZE)})`}</p>
         </div>
-        <div className={F}><Lbl topic="trade-route">Trade route</Lbl>
-          <Sel
-            ariaLabel="Trade route"
-            value={config.tradeRouteAccess}
-            onChange={e=>updateConfig({tradeRouteAccess:e.target.value})}>
-            <option value="random_trade">Random</option>
-            <option value="road">Road</option>
-            <option value="river">River</option>
-            <option value="port">Port</option>
-            <option value="crossroads">Crossroads</option>
-            <option value="isolated">Isolated</option>
-            <option value="mountain_pass">Mountain pass</option>
-          </Sel>
-        </div>
-        <div className={F}><Lbl topic="terrain">Terrain</Lbl>
-          <Sel ariaLabel="Terrain" value={config.terrainOverride||'auto'} onChange={e=>updateConfig({terrainOverride:e.target.value})}>
-            <option value="auto">From the trade route</option>
-            <option value="plains">Farmland</option>
-            <option value="forest">Forest</option>
-            <option value="hills">Rolling hills</option>
-            <option value="riverside">River valley</option>
-            <option value="coastal">Coastal</option>
-            <option value="mountain">Mountain</option>
-            <option value="desert">Desert</option>
-          </Sel>
-        </div>
-      </Cells>
-      {!anonTown&&config.settType==='custom'&&<div className={sheet?'sg-field cr-wide':undefined} style={sheet?undefined:{marginBottom:12}}><Lbl>Population</Lbl><input type="number" aria-label="Population" min={10} value={config.population||1500} onChange={e=>updateConfig({population:Number(e.target.value)})} style={sheet?undefined:{width:'100%',padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.md,fontFamily:sans,boxSizing:'border-box'}}/></div>}
-      <Cells sheet={sheet}>
-        <div className={F}><Lbl topic="culture">Cultural tradition</Lbl>
-          <Sel ariaLabel="Cultural tradition" value={config.culture||'random_culture'} onChange={e=>updateConfig({culture:e.target.value})}>
-            <option value="random_culture">Random</option>
-            <option value="mixed">Mixed</option>
-            {CULTURAL_TRADITION_OPTIONS.map(option=>(
-              <option key={option.key} value={option.key}>{option.label}</option>
-            ))}
-          </Sel>
-        </div>
-        <div className={sheet?`sg-field${config.contentProfile==='custom'?' cr-wide':''}`:undefined} style={sheet?undefined:{gridColumn:config.contentProfile==='custom'?'span 2':'auto'}}>
-          <Lbl>Themes</Lbl>
-          <Sel
-            ariaLabel="Themes"
-            value={config.contentProfile||'grounded'}
-            onChange={e=>{
-              const contentProfile=e.target.value;
-              updateConfig({
-                contentProfile,
-                ...(contentProfile==='custom'&&!config.contentBoundaries
-                  ? {contentBoundaries:{...DEFAULT_CONTENT_BOUNDARIES}}
-                  : {}),
-              });
-            }}
-          >
-            <option value="heroic">Heroic</option>
-            <option value="grounded">Grounded</option>
-            <option value="grim">Grim</option>
-            <option value="custom">Custom boundaries</option>
-          </Sel>
-          <p className={sheet?'sg-help-line':undefined} style={sheet?undefined:{fontSize:FS.xxs,color:MUTED,margin:'4px 0 0',lineHeight:1.35}}>
-            Grim allows themes of slavery, trafficking and torture.
-          </p>
-          {config.contentProfile==='custom'&&(
-            <fieldset
-              aria-label="Themes allowed"
-              style={{
-                display:'grid',
-                gridTemplateColumns:'repeat(2,minmax(0,1fr))',
-                gap:'5px 12px',
-                margin:'8px 0 0',
-                padding:'8px 10px',
-                border:`1px solid ${BORDER2}`,
-              }}
-            >
-              <legend style={{padding:'0 4px',fontSize:FS.xxs,fontWeight:700,color:SECOND}}>
-                Themes allowed
-              </legend>
-              {CONTENT_BOUNDARY_OPTIONS.map(([key,label])=>{
-                const boundaries=config.contentBoundaries||DEFAULT_CONTENT_BOUNDARIES;
-                const inputId=`content-boundary-${key}`;
-                return(
-                  <label key={key} htmlFor={inputId} style={{display:'flex',alignItems:'flex-start',gap:6,fontSize:FS.xs,color:BODY,lineHeight:1.3}}>
-                    <input
-                      id={inputId}
-                      aria-label={`Allow ${label.toLowerCase()}`}
-                      type="checkbox"
-                      checked={boundaries[key]===true}
-                      onChange={e=>updateConfig({
-                        contentBoundaries:{...boundaries,[key]:e.target.checked},
-                      })}
-                      style={{marginTop:1,accentColor:GOLD}}
-                    />
-                    <span>{label}</span>
-                  </label>
-                );
-              })}
-            </fieldset>
-          )}
-        </div>
-        <div className={F}>
-          <Lbl>Age</Lbl>
-          <Sel ariaLabel="Age" value={config.settlementAgeMode||'auto'} onChange={e=>updateConfig({settlementAgeMode:e.target.value})}>
-            <option value="auto">Random</option>
-            <option value="new">Newly founded</option>
-            <option value="custom">Custom years</option>
-          </Sel>
-          {config.settlementAgeMode==='custom'&&(
-            <input
-              type="number"
-              aria-label="Custom years"
-              min={0}
-              max={5000}
-              value={config.settlementAgeYears||0}
-              onChange={e=>updateConfig({settlementAgeYears:Number(e.target.value)})}
-              style={sheet?undefined:{width:'100%',marginTop:6,padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.sm,fontFamily:sans,boxSizing:'border-box'}}
-            />
-          )}
-        </div>
-        <div className={F}>
-          <Lbl topic="monster-threat">Regional threat</Lbl>
-          <Sel ariaLabel="Regional threat" value={config.monsterThreat||'random_threat'} onChange={e=>updateConfig({monsterThreat:e.target.value})}>
-            <option value="random_threat">Random</option>
-            <option value="heartland">Safe heartland</option>
-            <option value="frontier">Active frontier</option>
-            <option value="plagued">Embattled region</option>
-          </Sel>
-        </div>
-        <div className={F}>
-          <Lbl topic="magic-level">Magic in the world?</Lbl>
-          <Sel ariaLabel="Magic in the world" value={config.magicExists===false?'no':'yes'}
-            onChange={e=>{
-              const noMagicNow = e.target.value==='no';
-              updateConfig({
-                magicExists: !noMagicNow,
-                ...(noMagicNow ? {priorityMagic:0} : {priorityMagic: Math.max(5, config.priorityMagic||50)}),
-              });
-            }}>
-            <option value="yes">Yes</option>
-            {/* The two answers are plain (STRICT C, row B35): what "No" means is its note's. */}
-            <option value="no">No</option>
-          </Sel>
-        </div>
-      </Cells>
+      ) : (
+        <ChoiceGroup label="Size" chosen={is(config.settType)} onPick={pick('settType')} options={[
+          {value:'random',label:'Random'},
+          ...SIZE_LADDER.map(key=>({value:key,label:`${SIZE_LABEL[key]} (${popRange(key)})`,closed:!isTierAllowed(key)})),
+          {value:'custom',label:'Custom…'},
+        ]}>
+          {config.settType==='custom'&&<div className="sg-field cr-opened">
+            <p className="sg-label cr-group">Population</p>
+            <input type="number" aria-label="Population" min={10} value={config.population||1500} onChange={e=>updateConfig({population:Number(e.target.value)})}/>
+          </div>}
+        </ChoiceGroup>
+      )}
+      <ChoiceGroup label="Trade route" options={ROUTE_CHOICES} chosen={is(config.tradeRouteAccess)} onPick={pick('tradeRouteAccess')}/>
+      <ChoiceGroup label="Terrain" options={TERRAIN_CHOICES} chosen={is(config.terrainOverride||'auto')} onPick={pick('terrainOverride')}/>
+      <ChoiceGroup label="Cultural tradition" options={TRADITION_CHOICES} chosen={is(config.culture||'random_culture')} onPick={pick('culture')}/>
+      <ChoiceGroup label="Themes" options={THEME_CHOICES} chosen={is(config.contentProfile||'grounded')} onPick={contentProfile=>updateConfig({
+        contentProfile,
+        ...(contentProfile==='custom'&&!config.contentBoundaries
+          ? {contentBoundaries:{...DEFAULT_CONTENT_BOUNDARIES}}
+          : {}),
+      })}>
+        <p className="sg-help-line">Grim allows themes of slavery, trafficking and torture.</p>
+        {config.contentProfile==='custom'&&<div className="cr-opened">
+          <ChoiceGroup label="Themes allowed" many options={BOUNDARY_CHOICES} chosen={key=>boundaries[key]===true}
+            onPick={key=>updateConfig({contentBoundaries:{...boundaries,[key]:boundaries[key]!==true}})}/>
+        </div>}
+      </ChoiceGroup>
+      <ChoiceGroup label="Age" options={AGE_CHOICES} chosen={is(config.settlementAgeMode||'auto')} onPick={pick('settlementAgeMode')}>
+        {config.settlementAgeMode==='custom'&&<div className="sg-field cr-opened">
+          <input type="number" aria-label="Custom years" min={0} max={5000} value={config.settlementAgeYears||0} onChange={e=>updateConfig({settlementAgeYears:Number(e.target.value)})}/>
+        </div>}
+      </ChoiceGroup>
+      <ChoiceGroup label="Regional threat" options={THREAT_CHOICES} chosen={is(config.monsterThreat||'random_threat')} onPick={pick('monsterThreat')}/>
+      <ChoiceGroup label="Magic in the world?" options={MAGIC_CHOICES} chosen={is(config.magicExists===false?'no':'yes')} onPick={answer=>{
+        const noMagicNow = answer==='no';
+        updateConfig({
+          magicExists: !noMagicNow,
+          ...(noMagicNow ? {priorityMagic:0} : {priorityMagic: Math.max(5, config.priorityMagic||50)}),
+        });
+      }}/>
       {/* ── Fine-tune ───────────────────────────────────────────────────────
             Nearby resources + settlement stress behind ONE "Fine-tune"
             disclosure. Priority sliders live in the Character card (mounted by
@@ -487,19 +371,13 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
             collapsibles side by side); each shows its own compact "Random"
             default until tuned. Callers can hide the whole block with
             showFineTune=false. */}
-      {showFineTune && (<Wide sheet={sheet}>
+      {showFineTune && (
         <div style={{marginTop:10}}>
-          <Disclosure title="Resources and stress" sheet={sheet}>
+          <Disclosure title="Resources and crises" sheet>
             <NearbyResourcesPanel config={config} updateConfig={updateConfig}/>
             <div style={{marginTop:6}}><StressPanel config={config} updateConfig={updateConfig}/></div>
           </Disclosure>
         </div>
-      </Wide>)}
-  </>;
-  // Today's path keeps its card and its padding; the sheet's path is the section's one grid of fields.
-  return<SheetPath.Provider value={sheet}>{sheet
-    ?<div className="cr-grid">{fields}</div>
-    :<div style={{background:CARD,border:`1px solid ${BORDER2}`}}>
-      <div style={{padding:'0 16px 14px'}}>{fields}</div>
-    </div>}</SheetPath.Provider>;
+      )}
+  </div>;
 }

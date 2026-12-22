@@ -7,5 +7,5 @@
  */
 export function temporaryText(words, example = '') {
   if (!example) return words;
-  return `${String(words).replace(/(…|\.\.\.)$/, '')}, e.g. ${example}`;
+  return `${String(words).replace(/(…|\.\.\.)$/, '')}: ${example}`;
 }

@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 /**
  * resourceCardNeedsHousesHere.test.jsx — W2-C-LEAVES-3, #452 (2026-11-13; the chair's note: it joins R1, the same
- * fault). The Resources tab's Unexploited card printed "Needs: Tannery, Leatherworkers' guild" beside a "Tanner
+ * fault). The Resources tab's Unexploited card printed "Needs: Leatherworkers' guild, Tannery" beside a "Tanner
  * (established)" on the roster: the line printed the chain's list of houses (`resourceChains.js ::
  * processingInstitutions`) raw, so a house the town keeps under another name, or a house of the same finishing trade,
  * was still named as needed.
@@ -64,8 +64,8 @@ describe('"Needs:" names only the houses the live roster does not hold (#452, ru
     expect(cardNeeds(townOf(['Tanner (established)', "Cobbler's guild"])), 'every named house stands: no line').toEqual([]);
     expect(cardNeeds(townOf(["Furrier's district"])), 'the furriers finish the leather; no tannery stands').toEqual(['Needs: Tannery']);
     expect(cardNeeds(townOf(['Access to tannery', 'Blacksmith'])), 'a road to elsewhere and another trade meet nothing')
-      .toEqual(["Needs: Tannery, Leatherworkers' guild"]);
-    expect(cardNeeds(townOf([])), 'an empty roster: the chain\'s whole list').toEqual(["Needs: Tannery, Leatherworkers' guild"]);
+      .toEqual(["Needs: Leatherworkers' guild, Tannery"]);
+    expect(cardNeeds(townOf([])), 'an empty roster: the chain\'s whole list').toEqual(["Needs: Leatherworkers' guild, Tannery"]);
   });
 
   test('a ruined house meets no need (the live roster)', () => {

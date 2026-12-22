@@ -11,7 +11,7 @@
  *   (b) its body text stands in the grammar's devices, and nothing in the page's own markup carries a size, a
  *       stripe, a border, a corner, a shadow or a fill of its own (the shared parts it shows are read apart: the
  *       product's Button, the maker's seal, the door's mark, and the drawings, which are the subject's own);
- *   (c) every section stands under the grammar's rule with its heading, and the two drawings stand as plates;
+ *   (c) every section stands under the grammar's rule with its heading, and the drawing stands as a plate;
  *   (d) every anchor the page publishes is present, on its section, and lands clear of the header as today;
  *   (e) the view is listed on the wash under its own outline, at the reading width.
  */
@@ -35,8 +35,8 @@ vi.mock('../../src/store/index.js', () => {
 
 // The page's published anchors, as literals (the public contract; tests/components/aboutSplit.test.jsx holds the
 // same list against the manifest). The opening section carries no heading of its own.
-const ANCHORS = ['what-this-is', 'the-premise', 'for-everyone-at-the-table', 'how-it-works', 'where-the-ai-fits',
-  'examine-it', 'how-we-compare'];
+const ANCHORS = ['what-this-is', 'the-premise', 'how-it-works', 'where-the-ai-fits', 'for-everyone-at-the-table',
+  'when-time-passes', 'how-we-compare', 'examine-it'];
 
 // Shared parts the page shows and does not draw: read apart, as they are drawn for every page.
 const SHARED = 'button, svg, .oc-colophon, [data-under-development-mark]';
@@ -60,7 +60,7 @@ describe('About in the site grammar (SITE-PAGE ABOUT)', () => {
     expect(head, 'the grammar\'s head').toBeTruthy();
     // RE-AIMED (the strict pass, unit H, rows 3 to 5): the tab's word, the true title, the deck gone (it described the page).
     expect(head.querySelector('.sg-kicker')?.textContent).toBe('About');
-    expect(head.querySelector('h1')?.textContent).toBe('A settlement where every fact has a cause.');
+    expect(head.querySelector('h1')?.textContent).toBe('A settlement that can tell you why.');
     expect(head.querySelector('.sg-deck')).toBeNull();
     expect(container.querySelectorAll('h1').length, 'one h1').toBe(1);
   });
@@ -82,7 +82,7 @@ describe('About in the site grammar (SITE-PAGE ABOUT)', () => {
     expect(loose, 'a paragraph outside the grammar\'s prose, head or caption').toEqual([]);
   });
 
-  it('(c) each section stands under the grammar\'s rule with its heading; the two drawings stand as plates', async () => {
+  it('(c) each section stands under the grammar\'s rule with its heading; the drawing stands as a plate', async () => {
     const { container } = await renderAbout();
     for (const id of ANCHORS.slice(1)) {
       const s = container.querySelector(`#${id}`);
@@ -91,7 +91,7 @@ describe('About in the site grammar (SITE-PAGE ABOUT)', () => {
       expect(s.querySelector(':scope > h2'), `#${id} under its heading`).toBeTruthy();
     }
     const plates = [...container.querySelectorAll('figure.sg-plate')];
-    expect(plates.length, 'the loop and the tick, as plates').toBe(2);
+    expect(plates.length, 'the loop, as a plate').toBe(1);
     for (const f of plates) {
       expect(f.querySelector('.sg-plate-ring svg[role="img"]'), 'the drawing in the plate\'s ring').toBeTruthy();
       expect(f.querySelector('figcaption')?.textContent.trim().length, 'its caption').toBeGreaterThan(20);

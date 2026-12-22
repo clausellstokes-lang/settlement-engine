@@ -79,7 +79,7 @@ function n6MissesOf(s, key) {
   const office = holder && holder.institution?.kind === 'house' && holder.role !== holder.title && holder.role !== holder.institution?.title ? officeAsHeld(holder) : null;
   if (!office) return [];
   const c = render(<InstitutionsTab settlement={s} />).container;
-  const rows = [...c.querySelectorAll('[data-testid="institution-face"]')].map((r) => r.textContent || '').filter((t) => t.includes(name));
+  const rows = [...c.querySelectorAll('[data-testid="institution-face"]')].map((r) => r.textContent || '').filter((t) => new RegExp(`(?<!\\p{L})${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\p{L})`, 'u').test(t)); // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the holder's WHOLE name (was a part of a word too: "Teicuh" in another person's "Teicuhton")
   cleanup();
   return rows.filter((t) => !t.startsWith(`Connection: ${office} ${name}`)).map((t) => `${key}: "${t}" (the seat: ${office})`);
 }

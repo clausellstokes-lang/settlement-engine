@@ -65,8 +65,8 @@ describe('row 12: the custom content switch while the custom content page is clo
     doors.open = true;
     seed({ useCustomContent: undefined });
     render(<ConfigurationPanel />);
-    const box = screen.getByLabelText(SWITCH);
-    expect(box.checked).toBe(true);
+    const box = screen.getByRole('button', { name: SWITCH });
+    expect(box.getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByText(SWITCH)).toBeTruthy();
     expect(screen.getByText(/3 items: institutions/)).toBeTruthy();
     fireEvent.click(box);

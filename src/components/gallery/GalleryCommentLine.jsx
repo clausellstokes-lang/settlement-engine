@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
 import { fetchGalleryCommentMentionNames } from '../../lib/galleryCommentReplies.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 /** An @ being typed just before the caret: '@' at the start or after a character a name cannot hold, then a name's characters. */
 const TYPING_NAME = /(^|[^A-Za-z0-9_])@([A-Za-z0-9_]{0,24})$/;
@@ -29,7 +30,7 @@ export default function GalleryCommentLine({ value, onChange, dossierId, placeho
   const listId = useId();
 
   const offered = typing && Array.isArray(names)
-    ? names.filter((n) => n.toLowerCase().startsWith(typing.text.toLowerCase())).slice(0, MAX_OFFERED)
+    ? orderByName(names, (n) => n).filter((n) => n.toLowerCase().startsWith(typing.text.toLowerCase())).slice(0, MAX_OFFERED)
     : [];
 
   const onInput = (event) => {

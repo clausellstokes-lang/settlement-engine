@@ -52,8 +52,8 @@ describe('254: a hidden power\'s name that is an ordinary word', () => {
     const levies = LEVIES.replace('The merchants', 'The Officials');
     const said = [
       [merchants, 'pressureSentence', levies], [merchants, 'powerStructure.recentConflict', levies],
-      [merchants, 'powerStructure.factions.1.desc', 'The Officials consistently outvote them on pricing and labour standards, so craft masters now win what they can by adding their own conditions to each deal.'],
-      [merchants, 'powerStructure.factions.2.desc', 'The Officials are closing the gap, and the noble families are using every law and every social tie they have to slow them down.'],
+      [merchants, 'powerStructure.factions.1.desc', ''], // RE-AIMED (260): a line that weighs a row against the hidden power leaves the row
+      [merchants, 'powerStructure.factions.2.desc', ''],
       [merchants, 'powerStructure.factions.3.desc', at(merchants, 'powerStructure.factions.3.desc')],
       [merchants, 'powerStructure.factionRelationships.0.narrative', "The Officials and Religion want the same households' money: tithes on one side, debts and contracts on the other. Church land exemptions and the church's rules on lending are a standing grievance with the Officials."],
       [merchants, 'stress.cast.roles.0.reason', "a member of the Officials' power, with the seat itself in dispute"],
@@ -61,8 +61,8 @@ describe('254: a hidden power\'s name that is an ordinary word', () => {
       [merchants, 'history.historicalEvents.0.description', 'The Officials are getting richer and the labourers are not, and the labourers have noticed.'],
       [merchants, 'history.legacyAnnotations.0.annotation', 'The Debt Crisis (118 years ago) set up ways of doing things that have since changed: the merchants lost the place they held then, and have never won it back. What it left behind is still in use.'],
       [merchants, 'institutions.0.desc', at(merchants, 'institutions.0.desc')], [military, 'institutions.0.desc', at(military, 'institutions.0.desc')], [military, 'pressureSentence', LEVIES],
-      [military, 'powerStructure.factions.1.desc', 'They are roughly even with the Officials: the garrison can arrest their people, and the guild can make every investigation costly.'],
-      [military, 'powerStructure.factions.2.desc', 'They have more real pull than the Officials right now: officers on their payroll, and commanders who know better than to ask questions.'],
+      [military, 'powerStructure.factions.1.desc', ''], // RE-AIMED (260): a line that weighs a row against the hidden power leaves the row
+      [military, 'powerStructure.factions.2.desc', ''],
       [military, 'powerStructure.factions.3.desc', at(military, 'powerStructure.factions.3.desc')],
       [military, 'stress.cast.roles.0.reason', 'leads the Officials'],
       [military, 'stress.cast.stakes.0.reason', 'the Officials gain in a vacuum of governance']];
@@ -105,7 +105,10 @@ describe('254: a hidden power\'s name that is an ordinary word', () => {
     const crime = place("Thieves' Guild", 'criminal', 'criminal', { rows, hidden: false });
     const open = place('Merchants', 'merchant', 'economy', { rows, hidden: false });
     expect(readerFaceOf(crime).powerStructure.factions.slice(1).map((f) => f.desc)).toEqual(["The Officials want more. A thieves' guild is a house, and the thieves' guild has none.", rows[1], rows[2]]);
-    expect(readerFaceOf({ ...crime, powerStructure: { ...crime.powerStructure, factions: crime.powerStructure.factions.map((f) => (f.isGoverning ? { ...f, hidden: true } : f)) } }).powerStructure.factions[1].desc, 'a crime the maker hides too').toBe("The Officials want more. A thieves' guild is a house, and the thieves' guild has none.");
+    // RE-AIMED (254, the second chair's named change of 2026-12-22): one the maker keeps back by hand is told in any casing after its "the", as every such power is (was: in its own capitals alone)
+    const byHand = { ...crime, powerStructure: { ...crime.powerStructure, factions: crime.powerStructure.factions.map((f) => (f.isGoverning ? { ...f, hidden: true } : f)) } };
+    expect(readerFaceOf(byHand).powerStructure.factions[1].desc, 'a crime the maker hides too').toBe("The Officials want more. A thieves' guild is a house, and the Officials have none.");
+    expect(await server(byHand)).toEqual(browser(byHand));
     expect(readerFaceOf(open)).toBe(open);
     expect(await server(crime)).toEqual(browser(crime));
   });

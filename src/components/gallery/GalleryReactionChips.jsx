@@ -20,6 +20,7 @@ import Button from '../primitives/Button.jsx';
 import { BORDER2, CARD, GOLD_TXT, INK, sans, FS, SP } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 const SUMMARY_LIMIT = 3;
 
@@ -40,7 +41,7 @@ export default function GalleryReactionChips({ state, onReact, busyKey = null, i
   const mine = state?.mine || {};
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.xs, alignItems: 'center' }}>
-      {REACTION_VOCAB.map(({ key, label }) => {
+      {orderByName(REACTION_VOCAB, (r) => r.label).map(({ key, label }) => {
         const count = Math.max(0, Number(counts[key]) || 0);
         const pressed = mine[key] === true;
         const busy = busyKey === `${itemId}:${key}`;

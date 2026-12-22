@@ -22,10 +22,10 @@ export function ModeSwitch({ mapMode, setMapMode, imageMode }) {
   // Each mode carries a one-line affordance gloss (title=) so a first-time GM can
   // tell what a segment does before clicking it (the labels are bare verbs/nouns).
   const modes = [
-    { id: MAP_MODES.VIEW,     label: 'View',     Icon: Eye,      hint: 'Read the world. Pan and zoom without editing.' },
-    { id: MAP_MODES.TERRAIN,  label: 'Terrain',  Icon: Mountain, hint: 'Reshape the land. Edit the heightmap and biomes.' },
-    { id: MAP_MODES.ANNOTATE, label: 'Annotate', Icon: PenTool,  hint: 'Mark the map. Place labels and notes.' },
-    { id: MAP_MODES.ROUTES,   label: 'Routes',   Icon: LinkIcon, hint: 'Trace the ties. Roads, relationships, and supply chains.' },
+    { id: MAP_MODES.VIEW,     label: 'View',     Icon: Eye,      hint: 'Look around the map and place settlements' },
+    { id: MAP_MODES.TERRAIN,  label: 'Terrain',  Icon: Mountain, hint: 'Shape the land: heights and biomes' },
+    { id: MAP_MODES.ANNOTATE, label: 'Annotate', Icon: PenTool,  hint: 'Place labels, markers and forests' },
+    { id: MAP_MODES.ROUTES,   label: 'Routes',   Icon: LinkIcon, hint: 'Show relationships, roads and supply chains' },
   ].filter(m => !imageMode || (m.id !== MAP_MODES.TERRAIN && m.id !== MAP_MODES.ROUTES));
   const handleClick = (id) => {
     setMapMode(id);

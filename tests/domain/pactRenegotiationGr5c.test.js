@@ -220,7 +220,9 @@ describe('GR-5c — renegotiation from strength: a believed swing past the band 
     // drafted without names (the DM's verb path) reads "one court" / "the other court". This verb digest was
     // b93cec824f5b9e21efa985ad00cffada79e98c2fec18d9d48a68208f667ee65f; with the receipt's fallback set back to the
     // raw id it passes (executed), so the move is this cause's alone.
-    expect(verbDigest(), 'every clause word the dial offered at the base, against the war door instrument').toBe('80403a0b1b5c73cbcdce5c2508fa3a5dc94e5bb494151cedc8b5de4c139564ac');
+    // Moved 2026-12-22 by NEW WORDS 22, row 1700: a decree's own three sentences are said in new words; with the old
+    // three put back it passes (executed), so nothing but the words moved.
+    expect(verbDigest(), 'every clause word the dial offered at the base, against the war door instrument').toBe('ac12f155ae749a9280b4a4f8d6f88cec9b2b51be64ae1c5a8793b5430fd243cb');
     // RE-RECORDED 2026-10-02 by cure lane PACT-ANSWER (FP-42 at ODQ §934.89, FPQ-73, one cause): the answering
     // court has learned no risk appetite, and `reserveFor` now spends the appetite reader's own neutral stock where
     // it read the absence as zero (reserve 0.5 to 0.375 at a neutral posture). Was

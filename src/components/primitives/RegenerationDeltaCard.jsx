@@ -170,6 +170,7 @@ export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What change
         />
         <Section title="Daily-life shifts"
           items={delta.dailyLifeShifts}
+          asWorked
           describe={d => d.slot}
           detail={d => d.summary || `${d.beforeKey || ''} → ${d.afterKey || ''}`}
         />
@@ -226,6 +227,7 @@ export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What change
             list holds a thing; its lines HELD FOR THE OWNER (the chair's ruling of 23:49 UTC on 2026-12-18) */}
         <Section title={HAND_LABEL}
           items={handLines(delta.hand)}
+          asWorked
           describe={line => line}
           detail={() => ''}
         />
@@ -247,9 +249,11 @@ export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What change
   );
 }
 
-function Section({ title, items, describe, detail }) {
+/** One part of the card: its lines A to Z by the words printed (LISTS 209), but for a part whose own order means something (`asWorked`). */
+function Section({ title, items: given, describe, detail, asWorked = false }) {
   const mobile = useIsMobile();
-  if (!Array.isArray(items) || items.length === 0) return null;
+  if (!Array.isArray(given) || given.length === 0) return null;
+  const items = asWorked ? given : orderByName(given, (item) => String(safeText(describe(item)) ?? ''));
   return (
     <section style={{ marginBottom: 8 }}>
       <h4 style={{
@@ -325,7 +329,7 @@ function BrokenDependenciesRow({ items, removed }) {
         fontSize: proseFontSize(FS.xs, mobile), color: COLORS.body, lineHeight: 1.5,
       }}
     >
-      <strong style={{ color: COLORS.label }}>Broken dependencies:</strong> {items.map((id) => brokenDependencyName(id, removed)).join(' · ')}
+      <strong style={{ color: COLORS.label }}>Broken dependencies:</strong> {orderByName(items.map((id) => brokenDependencyName(id, removed)), (n) => n).join(' · ')}
     </div>
   );
 }
@@ -384,3 +388,4 @@ function safeText(v) {
 }
 
 export default RegenerationDeltaCard;
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 209; at the end of the file, so no cited line moves

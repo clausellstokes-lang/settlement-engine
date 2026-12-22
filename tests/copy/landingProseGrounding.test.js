@@ -111,7 +111,7 @@ describe('the landing prose quotes the fixture it is about', () => {
   // and no span, so nothing in it can disagree with the card; the card prints the weeks. Was: "the realm body names
   // the town and the span the advance card shows".
   it('the realm line names no town and no span the advance card could contradict', () => {
-    expect(landing.realm.body1).toBe('A canon settlement keeps a chronicle. Advance time and it answers.');
+    expect(landing.realm.body1).toBe('It keeps a chronicle. Advance time and it answers.');
     // X-3 4 (a) (ii): the line takes the product's own word for the act. RE-AIMED by CURES LOOK 4 (h1)(c): the plate's dummy
     // control (`realm.clockCta`) left the landing with its key; the word is the Realm's own control's, "Advance time".
     expect(landing.realm.body1).toContain('Advance time and it answers.');
@@ -266,7 +266,7 @@ describe('the landing prose quotes the fixture it is about', () => {
   // RE-AIMED (the strict pass, unit A, ruled line 30): the Gallery's line names no town now; it says what copying
   // needs. Was: "the commons body offers a town the curated trio actually carries".
   it('the Gallery\'s line names no town and says that copying is Cartographer\'s', () => {
-    expect(landing.commons.body).toBe('Copy any of them into your Library with Cartographer.');
+    expect(landing.commons.body).toBe('With Cartographer, import into your Library a settlement whose maker allows it.');
     // anchored: the same line is asserted word for word on the line above
     expect(landing.commons.body).not.toContain(fixture.town.name);
   });
@@ -276,7 +276,8 @@ describe('the landing prose quotes the fixture it is about', () => {
     // town-scoped. The line exists to keep a reader from reading one as the other.
     // RE-WORDED (the strict pass, unit A, ruled line 27): "Meanwhile, the neighbors." names the region's card.
     // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
-    expect(landing.realm.regionLine).toBe('Meanwhile, the neighbours.');
+    // RE-AIMED (NEW WORDS 2, row 1): the line names the region's weeks; two of the card's three events are the town's own.
+    expect(landing.realm.regionLine).toBe('The same weeks, across the region.');
     const regionNames = fixture.realm.chronicle.map((entry) => entry.text).join(' ');
     const neighbourNamed = fixture.realm.neighbors.some((n) => regionNames.includes(n.name));
     expect(

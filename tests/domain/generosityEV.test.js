@@ -140,7 +140,7 @@ describe('THE CANONICAL PIN (scenario 1) — ally famine + deployed army + razor
     expect(v.magnitudeFraction).toBe(0);
     // The withhold side clearly dominates.
     expect(v.withholdScore).toBeGreaterThan(v.giveScore);
-    expect(v.receipt).toMatch(/army at the front eats first|razor|road to/i);
+    expect(v.receipt).toMatch(/army at the front eats first|its own people come first|road to/i);
   });
 
   it('HALF B — the ally garrisons the pass that shields the flank ⇒ FLIP to GIVE_PARTIAL', () => {

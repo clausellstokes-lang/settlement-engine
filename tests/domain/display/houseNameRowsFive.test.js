@@ -18,7 +18,7 @@ import { INSTITUTION_FAMILIES, INSTITUTION_TIERS, familyNamesByTier, institution
 import { INSTITUTION_DESC_VARIANTS, DESC_LATE_SIBLINGS } from '../../../src/data/institutionDescVariants.js';
 import { INSTITUTION_SERVICES } from '../../../src/data/institutionServices.js';
 import { churchLineShown, houseNameShownIn, titleShownIn, HOUSE_NAMES_BY_CULTURE } from '../../../src/domain/display/churchLinesElsewhere.js';
-import { institutionHouseLabel } from '../../../src/domain/display/institutionDisplayName.js';
+import { institutionHouseLabel, earlierPrintedNames } from '../../../src/domain/display/institutionDisplayName.js';
 import { CHURCH_WORD_CULTURES } from '../../../src/domain/display/churchWordCultures.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
@@ -72,8 +72,9 @@ describe.each(BUILT.length ? BUILT : ['(none built)'])('THE ROWS OF %s', (cultur
 
   test('a town of the culture prints each new name; a culture with no cell, a record of no culture and a blend print as before', () => {
     const wrong = [];
-    for (const [stored, name] of rows) {
+    for (const [stored, row] of rows) {
       const label = institutionHouseLabel(stored);
+      const name = earlierPrintedNames(stored).includes(row) ? label : row; // a row that kept the plain label keeps it still (second pass, row 1305)
       if (houseNameShownIn(stored, town(culture)) !== name) wrong.push(`${culture}: ${stored} prints "${houseNameShownIn(stored, town(culture))}", not "${name}"`);
       for (const other of noCellIn(stored)) if (houseNameShownIn(stored, town(other)) !== label) wrong.push(`${other}: ${stored}`);
       if (houseNameShownIn(stored, {}) !== label) wrong.push(`no culture: ${stored}`);

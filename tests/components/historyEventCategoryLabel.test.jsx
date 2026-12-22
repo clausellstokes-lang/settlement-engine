@@ -48,11 +48,12 @@ describe("an event card's category word names the event's own template", () => {
     expect(ev.find((e) => e.type === 'exile_return')?.name).toBe('The Occupation');
     expect(ev.find((e) => e.type === 'occupation_infiltration')?.name).toBe('The Purge');
   });
-  test('"The Occupation" reads Occupation Legacy and "The Purge" reads Infiltration Fear', () => {
+  // RE-AIMED (row 682): the event is the occupation itself, and a kind its name says already is not said again; "The Purge" is "Infiltration"
+  test('"The Occupation" says no kind beside its name and "The Purge" reads Infiltration', () => {
     const after = (name) => nodes[nodes.indexOf(name) + 1];
-    expect(after('The Occupation')).toBe('Occupation Legacy');
-    expect(after('The Purge')).toBe('Infiltration Fear');
-    // anchored: the same text nodes hold 'Occupation Legacy' and 'Infiltration Fear', asserted on the two lines above
+    expect(after('The Occupation')).toBe(town.history.historicalEvents.find((e) => e.type === 'exile_return').severity);
+    expect(after('The Purge')).toBe('Infiltration');
+    // anchored: the same text nodes hold both events' names and 'Infiltration', asserted on the two lines above
     expect(nodes).not.toContain('Exile & Return');
   });
 });

@@ -15,6 +15,6 @@
 
 /** @type {Readonly<Record<string, import('../partFields.js').PartKind>>} */
 export const NPC_KINDS = Object.freeze({
-  person: { card: 'npc', lists: [['npcs']], heading: 'Key NPCs',
+  person: { card: 'npc', lists: [['npcs']], heading: 'NPCs',
     fields: [['activeConstraint', 'Constraint']] },
 });

@@ -51,6 +51,7 @@ import { asOneChange, lastChangeOf, partEntriesOf, rememberChange, TOWN_EDIT_KEY
 import { pressLastChange } from '../../src/components/lastChange/pressLastChange.js';
 import { saveDossierPart } from '../../src/lib/dossierEdits.js';
 import { closedCardAddresses } from '../../src/components/editKit/editKitState.js';
+import { saveRemoval } from '../../src/components/townPages/partRemoval.js';
 import { writingsOf } from '../../src/components/townPages/renameHides.js';
 import { writeShareVeil, CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 
@@ -265,7 +266,7 @@ describe('a press that writes two things is one change with two halves', () => {
   it('where the second cannot be written the first is laid back', async () => {
     const { get, set } = makeStore();
     await both(get, set);
-    server.refuse = 1;
+    server.refusePart = 1;
     await pressLastChange(get, set);
     expect(held(get)).toMatchObject({ undone: false, failed: true });
     expect(server.row.settlement.signs).toEqual(['Inn']);
@@ -297,6 +298,41 @@ describe('what was hidden stays hidden', () => {
     await pressLastChange(get, set);
     expect(held(get)).toMatchObject({ undone: false, failed: true });
     expect(server.row.settlement.powerStructure.factions[0].faction).toBe('New Guard');
+  });
+});
+
+describe('a deleted card comes back with its words, and hidden where it was hidden', () => {
+  const at = 'card:event:event.the-long-flood';
+  const REMOVE = { kind: 'remove-event', apply(/** @type {any} */ settlement) { settlement.floods = [];
+    return { ok: true, settlement, delta: [{ op: 'remove', thing: { kind: 'event', id: 'event.the-long-flood' }, cause: 'removed' }], left: [] }; } };
+  async function deleted() {
+    const { get, set } = makeStore();
+    const half = { settlement: { ...TOWN(), floods: ['The Long Flood'] }, dossier_edits: [{ part: at, ...ENTRY('My flood.') }], gallery_member_overrides: writeShareVeil(null, [{ address: at, hidden: true }]) };
+    set((/** @type {any} */ d) => { Object.assign(d.savedSettlements[0], half); });
+    server.row = { ...server.row, ...copy(half) };
+    expect(beginTownEdit(get, set, 'save-1')).toEqual({ ok: true });
+    await applyTownEditChange(get, set, { kind: 'remove-event' }, { door: (/** @type {any} */ save, /** @type {any} */ change) => runTownChange(kindsByWord({ REMOVE }), save, change) });
+    expect(await saveRemoval(get, set)).toMatchObject({ ok: true, cleared: true });
+    expect([server.row.settlement.floods, server.row.dossier_edits, closedCardAddresses(server.row.gallery_member_overrides).has(at)]).toEqual([[], [], false]);
+    return { get, set };
+  }
+  it('one change: "Undo" lays the record and the words and closes the eye again; "Redo" deletes it again', async () => {
+    const { get, set } = await deleted();
+    expect(held(get)?.halves.map((h) => h.road)).toEqual(['record', 'part']);
+    await pressLastChange(get, set);
+    expect(held(get)).toMatchObject({ undone: true });
+    expect([server.row.settlement.floods, server.row.dossier_edits[0].html, closedCardAddresses(server.row.gallery_member_overrides).has(at)]).toEqual([['The Long Flood'], 'My flood.', true]);
+    await pressLastChange(get, set);
+    expect([held(get)?.undone, server.row.settlement.floods, server.row.dossier_edits]).toEqual([false, [], []]);
+    await pressLastChange(get, set);
+    expect(closedCardAddresses(server.row.gallery_member_overrides).has(at)).toBe(true);
+  });
+  it('where its eye cannot be closed again the card does not come back', async () => {
+    const { get, set } = await deleted();
+    server.refuseEye = 1;
+    await pressLastChange(get, set);
+    expect(held(get)).toMatchObject({ undone: false, failed: true });
+    expect([server.row.settlement.floods, server.row.dossier_edits]).toEqual([[], []]);
   });
 });
 

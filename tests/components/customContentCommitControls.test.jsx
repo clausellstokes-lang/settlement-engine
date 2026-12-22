@@ -9,65 +9,21 @@ import CustomContentCommitControls from '../../src/components/compendium/CustomC
 afterEach(cleanup);
 
 describe('CustomContentCommitControls', () => {
-  it('keeps a named draft uncommittable until its current sample is reviewed', () => {
-    render(
-      <CustomContentCommitControls
-        definitionReady
-        draft={{ name: 'Astral Observatory' }}
-        editingId={null}
-        handleSave={vi.fn()}
-        manualSampleCurrent={false}
-        resetDraft={vi.fn()}
-        saveBusy={false}
-      />,
-    );
-
-    expect(screen.getByRole('button', { name: /add versioned definition/i }).disabled)
-      .toBe(true);
-    expect(screen.getByRole('status').textContent)
-      .toMatch(/forge the current unsaved sample/i);
-  });
-
-  it('commits only after the current sample and category requirements agree', () => {
+  it('saves an admitted item with no sample asked for (row 1413)', () => {
     const handleSave = vi.fn();
-    render(
-      <CustomContentCommitControls
-        definitionReady
-        draft={{
-          name: 'The Lantern Judge',
-          alignmentAxis: 'good',
-          rankAxis: 'major',
-        }}
-        editingId="definition:lantern-judge"
-        handleSave={handleSave}
-        manualSampleCurrent
-        resetDraft={vi.fn()}
-        saveBusy={false}
-      />,
-    );
-
-    const button = screen.getByRole('button', { name: /create revision/i });
+    render(<CustomContentCommitControls definitionReady handleSave={handleSave} resetDraft={vi.fn()} saveBusy={false} />);
+    const button = screen.getByRole('button', { name: 'Save' });
     expect(button.disabled).toBe(false);
+    expect(screen.queryByRole('status')).toBeNull();
     fireEvent.click(button);
     expect(handleSave).toHaveBeenCalledTimes(1);
   });
 
-  it('does not let a reviewed sample bypass manifest-required fields', () => {
+  it('does not save past the fields the kind requires, and names them (row 1425)', () => {
     render(
-      <CustomContentCommitControls
-        definitionReady={false}
-        draft={{ name: 'Incomplete God' }}
-        editingId={null}
-        handleSave={vi.fn()}
-        manualSampleCurrent
-        resetDraft={vi.fn()}
-        saveBusy={false}
-      />,
+      <CustomContentCommitControls definitionReady={false} missingFields={['Name', 'Rank']} handleSave={vi.fn()} resetDraft={vi.fn()} saveBusy={false} />,
     );
-
-    expect(screen.getByRole('button', { name: /add versioned definition/i }).disabled)
-      .toBe(true);
-    expect(screen.getByRole('status').textContent)
-      .toMatch(/required registered fields/i);
+    expect(screen.getByRole('button', { name: 'Save' }).disabled).toBe(true);
+    expect(screen.getByRole('status').textContent).toBe('Still needed: Name, Rank.');
   });
 });

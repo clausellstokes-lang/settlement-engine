@@ -24,10 +24,23 @@ import {
 } from '../../lib/engineAbsentPaths.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { definitionName, warnReason } from './customContentLifecycleSupport.jsx';
 
-function compactHash(value) {
-  const hash = String(value || '');
-  return hash ? `${hash.slice(0, 10)}…${hash.slice(-8)}` : 'Unavailable';
+const REVIEW_FAILED = 'The campaign content change could not be reviewed.';
+const APPLY_FAILED = 'The campaign binding could not be persisted.';
+
+const CHANGE_PRINTED = Object.freeze({
+  added: 'Added',
+  removed: 'Removed',
+  'revision-changed': 'Changed',
+});
+
+/** The name an item has in the versions compared, the new one first. */
+function changedItemName(definitionId, bindings) {
+  const found = bindings
+    .flatMap(binding => binding?.resolvedDefinitions || [])
+    .find(entry => entry.definitionId === definitionId);
+  return definitionName({ name: found?.data?.name || found?.data?.label });
 }
 
 function materializedCount(sample, side) {
@@ -39,7 +52,7 @@ function materializedCount(sample, side) {
   );
 }
 
-function BindingRow({ binding, onReview }) {
+function BindingRow({ binding, version, onReview }) {
   const mobile = useIsMobile();
   return (
     <div style={{
@@ -59,7 +72,7 @@ function BindingRow({ binding, onReview }) {
         fontSize: chromeFontSize(FS.micro, mobile),
         overflowWrap: 'anywhere',
       }}>
-        {compactHash(binding.bindingHash)}
+        Version {version}
       </span>
       <Button
         variant="secondary"
@@ -73,12 +86,13 @@ function BindingRow({ binding, onReview }) {
   );
 }
 
-function ReviewPanel({ review, busy, onCancel, onConfirm }) {
+function ReviewPanel({ review, currentBinding, busy, onCancel, onConfirm }) {
   const mobile = useIsMobile();
   if (!review) return null;
   const changes = review.definitionChanges || [];
   const visible = changes.slice(0, 10);
   const sample = review.sameSeedSample;
+  const itemCount = review.plan.targetBinding.resolvedDefinitions.length;
   return (
     <div
       role="group"
@@ -91,10 +105,8 @@ function ReviewPanel({ review, busy, onCancel, onConfirm }) {
       }}
     >
       <div style={{ color: SEC, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
-        This review pins {review.plan.targetBinding.resolvedDefinitions.length}{' '}
-        definitions. It changes {changes.length} definition{' '}
-        {changes.length === 1 ? 'head' : 'heads'} and{' '}
-        {review.environmentChanges?.length || 0} environment fields.
+        This version holds {itemCount} {itemCount === 1 ? 'item' : 'items'}.{' '}
+        {changes.length} {changes.length === 1 ? 'is' : 'are'} new, changed or removed.
       </div>
       {sample && (
         <div style={{
@@ -119,8 +131,8 @@ function ReviewPanel({ review, busy, onCancel, onConfirm }) {
               key={change.definitionId}
               style={{ color: MUT, fontSize: chromeFontSize(FS.micro, mobile) }}
             >
-              <strong style={{ color: SEC }}>{change.change}</strong>
-              {' · '}{change.category} · {change.definitionId}
+              <strong style={{ color: SEC }}>{CHANGE_PRINTED[change.change]}</strong>
+              : {changedItemName(change.definitionId, [review.plan.targetBinding, currentBinding])}
             </div>
           ))}
           {changes.length > visible.length && (
@@ -198,22 +210,19 @@ export default function CampaignContentBindingLifecycle() {
         ? await previewRollback?.(campaign.id, targetHash)
         : await previewMigration?.(campaign.id);
       if (!next?.ok) {
+        warnReason('campaign content review refused', next?.message || next?.reason);
         setError(
           next?.reason === 'campaign_content_binding_already_active'
             ? 'This campaign already uses the active account environment.'
             : next?.reason === ENGINE_LOCAL_ABSENT ? CONTENT_BINDING_SAMPLE_ABSENT
-            : next?.message || next?.reason
-              || 'The campaign content change could not be reviewed.',
+            : REVIEW_FAILED,
         );
         return;
       }
       setReview(next);
     } catch (previewError) {
-      setError(
-        previewError instanceof Error
-          ? previewError.message
-          : 'The campaign content change could not be reviewed.',
-      );
+      warnReason('campaign content review failed', previewError);
+      setError(REVIEW_FAILED);
     } finally {
       setBusy(false);
     }
@@ -231,6 +240,7 @@ export default function CampaignContentBindingLifecycle() {
         || receipt.status !== 'applied'
         || receipt.persistence?.state !== 'confirmed'
       ) {
+        warnReason('campaign content change refused', receipt?.message || receipt?.reason);
         setError(
           receipt?.reason === 'campaign_content_binding_conflict'
             ? 'Another tab or device changed this campaign binding first. '
@@ -240,8 +250,7 @@ export default function CampaignContentBindingLifecycle() {
                 + 'the command is idempotent and will not overwrite a newer binding.'
               : receipt?.status === 'stale'
                 ? 'The campaign binding changed after review. Forge a new review before applying.'
-            : receipt?.message || receipt?.reason
-              || 'The campaign binding was not durably confirmed.',
+            : 'The campaign binding was not durably confirmed.',
         );
         return;
       }
@@ -252,19 +261,17 @@ export default function CampaignContentBindingLifecycle() {
           : 'The reviewed account environment is now pinned to this campaign.',
       );
     } catch (applyError) {
-      setError(
-        applyError instanceof Error
-          ? applyError.message
-          : 'The campaign binding could not be persisted.',
-      );
+      warnReason('campaign content change failed', applyError);
+      setError(APPLY_FAILED);
     } finally {
       setBusy(false);
     }
   };
 
-  const historical = (campaign.contentBindingHistory || []).filter(binding => (
-    binding.bindingHash !== campaign.contentBinding.bindingHash
-  ));
+  // The record keeps every version in the order it came, the one in use among them, so a place in it never moves (row 1772).
+  const historical = (campaign.contentBindingHistory || [])
+    .map((binding, index) => ({ binding, version: index + 1 }))
+    .filter(({ binding }) => binding.bindingHash !== campaign.contentBinding.bindingHash);
 
   return (
     <section style={{
@@ -289,7 +296,7 @@ export default function CampaignContentBindingLifecycle() {
         </span>
         <span style={{ color: SEC, fontSize: chromeFontSize(FS.xs, mobile) }}>
           <strong>{campaign.contentBinding.resolvedDefinitions.length}</strong>{' '}
-          pinned definitions · {compactHash(campaign.contentBinding.bindingHash)}
+          pinned definitions
         </span>
         <Button
           variant="ghost"
@@ -336,10 +343,11 @@ export default function CampaignContentBindingLifecycle() {
               gap: 5,
               marginTop: 8,
             }}>
-              {historical.map(binding => (
+              {historical.map(({ binding, version }) => (
                 <BindingRow
                   key={binding.bindingHash}
                   binding={binding}
+                  version={version}
                   onReview={beginReview}
                 />
               ))}
@@ -347,6 +355,7 @@ export default function CampaignContentBindingLifecycle() {
           )}
           <ReviewPanel
             review={review}
+            currentBinding={campaign.contentBinding}
             busy={busy}
             onCancel={() => setReview(null)}
             onConfirm={applyReview}

@@ -52,7 +52,7 @@ describe('AdvanceReport — populated report', () => {
     // The decree section is ALWAYS present, even with no decrees.
     const section = screen.getByTestId('chronicle-decree-section');
     expect(section).toBeTruthy();
-    expect(within(section).getByText(/no orders this advance/i)).toBeTruthy();
+    expect(within(section).getByText('No decision of yours took effect in this advance.')).toBeTruthy();
   });
 
   test('the year advance opens at the full pyramid (headline visible)', () => {
@@ -195,6 +195,25 @@ describe('AdvanceReport — decree section (§5 / §5b)', () => {
     render(<AdvanceReport campaign={campaign} />);
     // re-keyed by identity to SW-3 REALM-PROSE's line (0991cc9e5, decreeTracker.js's honest-null finding), STYLE-2-MERGE point 5
     expect(screen.getByText(/Nothing that happened this time can be traced to this decree\./)).toBeTruthy();
+  });
+});
+
+describe('AdvanceReport — a decision bears its own name', () => {
+  test('a verb of the Decisions page is marked with the label that page prints, not its stored word', () => {
+    const campaign = {
+      id: 'c-name', settlementIds: ['A'],
+      worldState: {
+        pulseHistory: [{
+          tick: 1,
+          selectedOutcomes: [{ id: 'realm_verb.DECLARE_CASUS.A.1.aaaa', applyMode: 'proposal', targetSaveId: 'A' }],
+          impactDigest: [],
+        }],
+      },
+    };
+    render(<AdvanceReport campaign={campaign} />);
+    const card = screen.getByTestId('chronicle-decree');
+    expect(within(card).getByText('Declare a reason for war')).toBeTruthy();
+    expect(within(card).getByText('Your decision')).toBeTruthy();
   });
 });
 

@@ -8,6 +8,7 @@
  * (`chainPrintName`, the leaf every chain-name print site reads), and a chain with no name is not printed.
  * Guarded on three born towns (a thorp, a besieged city, a town) and on a hand-made record (the nameless chain).
  */
+import { orderByName } from '../../src/design/organic/lookOrder.js';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
@@ -34,12 +35,12 @@ beforeAll(async () => { await ensureLaws(); }, 120_000);
 
 describe('(j) the Foundry journal names each supply chain by its record', () => {
   for (const i of [9764, 2277, 6525]) {
-    it(`soak1k-${i}: every chain row is the record's printed name, in the record's order; none is "Chain"`, () => {
+    it(`soak1k-${i}: every chain row is the record's printed name, A to Z; none is "Chain"`, () => {
       const s = /** @type {any} */ (birth(i).settlement);
       const chains = s.economicState.activeChains;
       expect(chains.length, 'anti-vacuity: the town holds chains').toBeGreaterThan(0);
       const rows = chainRows(journalText(s));
-      expect(rows.map((r) => /^- \*\*(.+?)\*\* \*\(/.exec(r)?.[1])).toEqual(chains.map((/** @type {any} */ c) => esc(chainPrintName(c, s).label)));
+      expect(rows.map((r) => /^- \*\*(.+?)\*\* \*\(/.exec(r)?.[1])).toEqual(orderByName(chains.map((/** @type {any} */ c) => chainPrintName(c, s).label), (n) => n).map((n) => esc(n))); // LISTS 174
       expect(rows.filter((r) => r.startsWith('- **Chain** *('))).toEqual([]);
     });
   }

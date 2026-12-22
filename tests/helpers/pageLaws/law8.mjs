@@ -348,7 +348,7 @@ export function law8(T, town) {
     if (road) {
       const svc = T.tabs['Systems/Services'] || [];
       const catOf = (i) => { for (let k = i; k >= 0; k--) { const m = svc[k].match(/^(.+?) · \(\d+\)/); if (m) return m[1]; } return ''; };
-      const tr = T.services.filter((e) => catOf(e.titleIdx) === 'Transportation');
+      const tr = T.services.filter((e) => catOf(e.titleIdx) === 'Transport');
       const stopped = tr.filter((e) => e.marked);
       if (stopped.length) for (const e of tr) {
         if (e.marked || !bare(e.house)) continue;

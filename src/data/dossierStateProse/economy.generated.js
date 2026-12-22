@@ -3887,7 +3887,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: under_siege"
           ],
-          "text": "{settlement} grows far less food than it needs, and with the roads cut by the siege nothing comes in to make up the difference.",
+          "text": "{settlement} grows far less food than it needs, and with the roads cut by the siege nothing comes in openly to make up the difference.",
           "slots": [
             "settlement"
           ],

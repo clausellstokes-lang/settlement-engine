@@ -9,6 +9,7 @@
  *   3. the role rows the tab printed, each its band read through the one reader (`roleRowShown`): roleLinesOf;
  *   4. the dependence block's chain notes: dependenceNotesOf.
  */
+import { orderByName } from '../../../design/organic/lookOrder.js';
 import { deriveMagicPosture, deriveMagicRelianceView, deriveMagicSupplyView } from '../../../domain/display/dossierViewModel.js';
 import { describeDeityEffects } from '../../../domain/display/deityEffects.js';
 import { magicDeskRead } from '../magicDeskRead.js';
@@ -87,13 +88,13 @@ export function facetWordOf(value) {
 }
 
 /** The role rows the tab prints (X32, BAR3-LABELS L1: the band through its one reader). @param {any} settlement @param {any} posture @returns {string[]} */
-export const roleLinesOf = (settlement, posture) => posture.roleLines
+export const roleLinesOf = (settlement, posture) => orderByName(posture.roleLines
   .map((line, i) => [line, Object.keys(posture.roles || {})[i]])
   .map(([line, role]) => [line.replace(/[a-z]+$/, String(magicRoleBandShown(settlement, role, posture.roles?.[role]))), role])
   .filter(([, role]) => roleRowShown(settlement, role, magicRoleBandShown(settlement, role, posture.roles?.[role])))
-  .map(([line]) => line);
+  .map(([line]) => line), (line) => line); // A to Z last of all: a line and its role are paired by place above
 
 /** The dependence block's chain notes, each with the name its chain prints under (the card's own note, one home). @param {any} settlement */
-export const dependenceNotesOf = (settlement) => (settlement.economicState?.activeChains || [])
+export const dependenceNotesOf = (settlement) => orderByName((settlement.economicState?.activeChains || [])
   .map(c => [c, magicNoteShown(c, settlement)]).filter(([, note]) => note)
-  .map(([c, note]) => ({ label: chainPrintName(c, settlement).label, note }));
+  .map(([c, note]) => ({ label: chainPrintName(c, settlement).label, note })), ({ label }) => label);

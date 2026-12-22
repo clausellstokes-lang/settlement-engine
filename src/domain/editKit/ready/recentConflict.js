@@ -9,6 +9,7 @@ import { boycottReadsRelation } from '../../../generators/factionDynamics.js';
 import { getPriorities } from '../../../generators/helpers.js';
 import { CRISIS_BODY_SIBLINGS } from '../../../data/powerSiblings.js';
 import { factsOf } from '../../facts/factsOf.js';
+import { seatPowerOf } from '../../seat/governmentRecord.js';
 import { resolveSibling } from '../../facts/drawDeclared.js';
 import { asWords, bare } from './six.js';
 
@@ -32,7 +33,7 @@ export function ready({ settlement, houses, field }) {
   const roster = governanceLabelRosterOf(config, houses, settlement.economicState);
   const facts = {
     factions: power.factions, config, priorities: getPriorities(config), tier: settlement.tier, neighbourRelationship: null,
-    governingFaction: power.governingName ?? '', stressTypes: config.stressTypes || [], stressEntries: crises, fallbackStressType: config.stressType ?? null,
+    governingFaction: seatPowerOf(settlement), stressTypes: config.stressTypes || [], stressEntries: crises, fallbackStressType: config.stressType ?? null,
     seat: power.seat ? { name: power.seat.name ?? null, way: power.seat.way ?? null, schism: crises.find((e) => e.type === 'religious_conversion')?.schism } : null,
     failedFoodSource: settlement.economicState?.foodSecurity?.foodRecord?.failedSource ?? null,
     ...roster,
@@ -45,7 +46,7 @@ export function ready({ settlement, houses, field }) {
   const small = ['thorp', 'hamlet', 'village'].includes(settlement.tier);
   const sentencesOf = (/** @type {unknown} */ text) => String(text ?? '').split(/(?<=[.!?])\s+/).map(bare).filter(Boolean);
   const stands = new Set(sentencesOf(power.recentConflict));
-  return asWords(field, sentences.filter(Boolean).map((/** @type {string} */ said) => String(boycottReadsRelation(said, power.factionRelationships, power.governingName))
+  return asWords(field, sentences.filter(Boolean).map((/** @type {string} */ said) => String(boycottReadsRelation(said, power.factionRelationships, seatPowerOf(settlement)))
     .split(/(?<=[.!?])(\s+)/).map((part) => resolveSibling(part, CRISIS_BODY_SIBLINGS, opts)).join(''))
     // the same conflict told of the government that stood before is no other text; a field's quarrel is a small place's
     .filter((/** @type {string} */ said) => !sentencesOf(said).some((s) => stands.has(s)) && (small || !/\b(?:village|field rotation|two seasons)\b/.test(said))));

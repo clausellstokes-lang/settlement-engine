@@ -109,3 +109,15 @@ describe('world map, in words (SB5 — bar 9 equivalence)', () => {
     expect(words.textContent).toContain('no settlements placed yet');
   });
 });
+
+describe('the panel when the map does not load (rows 1651 to 1654)', () => {
+  it('offers the one press that does something: reload', () => {
+    mockState = { ...baseState(), mapReady: false, mapError: 'The map did not load.' };
+    const props = stageProps();
+    render(<WorldMapStage {...props} />);
+    const panel = screen.getByText('The map did not load.').parentElement;
+    expect(panel.textContent).toContain('Nothing can be placed until it does. Reload the map to try again.');
+    expect([...panel.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Reload map']);
+    expect(mockState.setMapMode).not.toHaveBeenCalled();
+  });
+});

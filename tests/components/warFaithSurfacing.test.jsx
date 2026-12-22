@@ -299,7 +299,7 @@ describe('PerspectiveStandings — one observer, plain words, DM-gated beliefs',
     },
   });
 
-  test('a premium DM sees the public war facts AND the believed half; terms carry explainers', async () => {
+  test('a premium DM sees the public war facts AND the believed half; each line is read aloud in its own words', async () => {
     storeState = { auth: { tier: 'premium' }, isElevated: () => false };
     const { default: PerspectiveStandings } = await import('../../src/components/map/PerspectiveStandings.jsx');
     render(<PerspectiveStandings campaign={campaignFixture()} nameById={NAMES} />);
@@ -309,8 +309,8 @@ describe('PerspectiveStandings — one observer, plain words, DM-gated beliefs',
     expect(block.textContent).toMatch(/Obsford campaigns beside Palmere/);
     // The believed half (DM): strength/readiness words + confidence + staleness.
     expect(block.textContent).toMatch(/believes Foehold formidable, in the field \(confident, word aging\)/);
-    // Term explainer rides the line (the churn-badge aria idiom).
-    expect(screen.getAllByLabelText(/DM knowledge/).length).toBeGreaterThan(0);
+    // No line carries a spoken name of its own: the picker alone is labelled.
+    expect([...block.querySelectorAll('[aria-label]')].map((el) => el.getAttribute('aria-label'))).toEqual(['Pick the observing settlement']);
   });
 
   // RE-KEYED BY CAUSE (lane TIER-PARITY-FIX V1-map, 2026-11-09, the owner's tier law): the
@@ -559,18 +559,18 @@ describe('§906 — War & Resolve is READ inside the real War door, not merely m
     flagMock.mockReturnValue(false);
     const { container } = render(<HeraldBody {...doorProps} />);
     // The door itself is unmistakably live — it is the same render, same fixture,
-    // same real siblings; only the flag moved. `Since the last turning` is the
+    // same real siblings; only the flag moved. `News` is the
     // HeraldSection feed heading, which travels the identical code path.
     expectAbsentWithAnchor(
       container.textContent,
       'At war',
-      'Since the last turning',
+      'News',
       'warEconomySurfacing OFF ⇒ the War & Resolve surface is dark in the real War door',
     );
     expectAbsentWithAnchor(
       container.textContent,
       'Under siege',
-      'Since the last turning',
+      'News',
       'warEconomySurfacing OFF ⇒ the siege badge is dark in the real War door',
     );
   });

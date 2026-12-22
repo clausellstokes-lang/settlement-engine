@@ -27,7 +27,7 @@ import { label, humanize, safe } from '../lib/format.js';
 import { EntityRef, anchorTarget } from '../primitives/EntityRef.jsx';
 import { ProseText } from '../primitives/ProseText.jsx';
 import { tokenCase } from '../../domain/display/labelCase.js';
-import { institutionHouseLabel } from '../../domain/display/institutionDisplayName.js';
+import { institutionHouseLabel, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
 // PDF-CURE AR-25a: a stored goal's raw resource key prints as its label (the read, not the birth)
 import { resourceKeysInLine } from '../../domain/display/resourceKeysInLine.js';
 
@@ -64,7 +64,7 @@ function TextRow({ label: l, value, multiline = false, labelWidth = 90, marginBo
 }
 
 export function NotableNPCs({ settlement, narrativeMode, vm, voices = null, lines = null }) {
-  const all = vm.npcs.sorted.map((n) => { const t = titleShownIn(n?.title, settlement, n?.gender); const h = n?.house ? houseNameShownIn(n.house, settlement) : n?.house; return t === n?.title && h === (n?.house ? institutionHouseLabel(n.house) : n?.house) ? n : { ...n, title: t, house: h }; }); // already sorted desc by power; SOUTH ASIAN BUILD 1, U1: the title in the culture's words
+  const all = vm.npcs.sorted.map((n) => { const t = titleShownIn(n?.title, settlement, n?.gender); const h = n?.house ? nameMarkPrinted(houseNameShownIn(n.house, settlement)) : n?.house; return t === n?.title && h === (n?.house ? institutionHouseLabel(n.house) : n?.house) ? n : { ...n, title: t, house: h }; }); // already sorted desc by power; SOUTH ASIAN BUILD 1, U1: the title in the culture's words
   const index = vm.entityIndex; // Phase-D: id»card resolver (anchors + links)
   // Relative tiering: top 3 (or any with power ≥ 8) → major; next 4 → notable.
   // NPC power is a 1-10 scale (npcGenerator: high 8-10, mid 4-7, low 1-3); the
@@ -209,7 +209,7 @@ function FullCard({ npc, index, voices = null, lines = null, town = null }) { //
       {(npc.house || npc.born || npc.powerLine) && (
         <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 2 }}>
           {/* ROUND THREE, ruling (a): the house by its label, as the page's NPC card door prints it. */}
-          {safe(npc.born && !npc.powerLine ? npc.born : [npc.born ? BORN_OPENS_LINE : npc.house ? institutionHouseLabel(npc.house) : '', npc.powerLine].filter(Boolean).join(' · '))}
+          {safe(npc.born && !npc.powerLine ? npc.born : [npc.born ? BORN_OPENS_LINE : npc.house ? nameMarkPrinted(institutionHouseLabel(npc.house)) : '', npc.powerLine].filter(Boolean).join(' · '))}
         </Text>
       )}
 

@@ -104,7 +104,7 @@ export default function AutoSaveChip({ saving = false }) {
     <span
       role="status"
       aria-live="polite"
-      title={saved ? `Last saved at ${new Date(saved).toLocaleString('en-US')}` : 'Not yet saved'}
+      title={saved ? `Last saved on ${new Date(saved).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}` : 'Not yet saved'}
       style={{
         display: 'inline-flex', alignItems: 'center', gap: 6,
         padding: '3px 9px',

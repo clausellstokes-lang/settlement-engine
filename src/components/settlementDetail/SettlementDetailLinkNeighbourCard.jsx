@@ -1,5 +1,6 @@
+import { orderByName } from '../../design/organic/lookOrder.js';
 import { lazy, Suspense, useState } from 'react';
-import { RELATIONSHIP_SELECTIONS } from '../../domain/relationships/canonicalRelationship.js';
+import { RELATIONSHIP_CHOICES } from '../../domain/relationships/canonicalRelationship.js';
 import '../../styles/organicDevices.css';
 import '../../styles/organicEditStack.css';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
@@ -43,7 +44,7 @@ export default function LinkNeighbourCard({currentSave, allSaves, onLink}){
     {roadOpen&&mode==='road'?null:<>
     <p className="lk-edit-kicker">Link as Neighbour</p>
     <div className="lk-edit-choices">
-      {others.map(s=><button type="button" key={s.id} aria-pressed={selected?.id===s.id} onClick={()=>setSelected(selected?.id===s.id?null:s)} className="lk-edit-choice">
+      {orderByName(others,s=>s.name).map(s=><button type="button" key={s.id} aria-pressed={selected?.id===s.id} onClick={()=>setSelected(selected?.id===s.id?null:s)} className="lk-edit-choice">
         <span className="lk-edit-choice__name">{s.name}</span>
         <span className="lk-edit-choice__part">{s.tier}</span>
       </button>)}
@@ -53,7 +54,7 @@ export default function LinkNeighbourCard({currentSave, allSaves, onLink}){
       <p className="lk-edit-pick__line">
         <span className="lk-edit-pick__label">Relationship:</span>
         <select value={relType} onChange={e=>setRelType(e.target.value)} className="lk-edit-select">
-          {RELATIONSHIP_SELECTIONS.map(option => (
+          {RELATIONSHIP_CHOICES.map(option => (
             <option key={option.value} value={option.value}>{option.label}</option>
           ))}
         </select>

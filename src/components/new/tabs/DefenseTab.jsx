@@ -1,10 +1,11 @@
+import { MentionText } from '../../ProseParagraph.jsx';
 import React from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { safetyLineSaidOnce } from '../../../domain/display/guardLineUnderTheLaw.js';
 import '../../../styles/organicDevices.css'; import '../../../styles/organicSystems.css'; // THE NEW LOOK (LOOK SYSTEMS 3): the kit's sheet and the lane's own
 import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionHead, SectionFold, Entry, GroupLabel, Rating, ClerksWord, Unfolded } from '../../organic/Devices.jsx';
 
-import {buildThreatAssessment, disasterReadinessScore} from '../../../domain/display/threatAssessment.js';
+import {buildThreatAssessment, disasterReadinessScore, threatLabelPrinted} from '../../../domain/display/threatAssessment.js';
 import { safetyShownOf, safetyAudienceOf } from '../../../domain/display/safetyShown.js'; // PAGE-1 SAFETY (F3a): the label, and the owner's line beside it
 import {NarrativeNote} from '../NarrativeNote';
 import { arcaneDefenseOf, blockListsCrime, criminalOpNote, deriveDefenseReadiness, deriveSupportingCapabilities, deriveGuardAssessment, deriveDefenseVulnerabilities, deriveSafetyLine, criminalOpMark, DEFENSE_STRESS_STATUS, FOOD_STORES_DOOR, foodEnduranceLine } from '../../../domain/display/defenseDisplay.js';
@@ -271,7 +272,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   // OverviewTab, SummaryTab, this tab and the PDF cannot drift apart.
 
   // Threat assessment with expandable rows
-  const threats = buildThreatAssessment(r);
+  const threats = orderByName(buildThreatAssessment(r), (row) => threatLabelPrinted(row.label));
   // F9 unit 1: Disasters & Famine takes the row's one score, held to Weak under an active
   // famine (threatAssessment.js :: disasterReadinessScore, which the PDF's rows read too).
   const threatScores = {
@@ -297,8 +298,8 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   const hasAnyFort = walls.length > 0;
 
   // Criminal architecture data
-  const crimInsts  = sp.criminalInstitutions || [];
-  const crimeTypes = sp.crimeTypes || [];
+  const crimInsts  = orderByName(sp.criminalInstitutions || [], (name) => institutionStoredNameShownIn(name, /** @type {never} */ (r))); // sorted before the notes are given out: a note two share prints under the first
+  const crimeTypes = orderByName(sp.crimeTypes || [], (ct) => ct?.type);
   const crimFaction = crimeVeiled ? null : r.powerStructure?.factions?.find(f=>f.category==='criminal');
   // R-5b item #20: the raw `safetyRatio` float ("ratio 1.23×") that used to sit
   // in the Internal Security banner is RETIRED here, extending the owner's
@@ -368,6 +369,21 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   // name now goes through the seam the roster prints a house with; the dedupe below and every match keep the raw key.
   // THE NEW LOOK (LOOK SYSTEMS 3): the card is the kit's entry. The copy's own line keeps its two reads in this file, as the
   // security census pins them: the presence test, and the margin under the name (a name with no line beneath it closes up).
+  // THE FIVE GROUPS OF ARMS, A TO Z BY THEIR LABELS, and the head's tally in the same order (LISTS 2, Part 11). What is said of the
+  // walls, or of their absence, stands with the walls. Equal names among the standing forces are one, as before.
+  const forceGroups = orderByName([
+    { label: 'Fortifications', members: walls, tally: `${walls.length} wall${walls.length>1?'s':''}`, after: <>
+      {!hasAnyFort&&<p className="lk-prose lk-defense-none">
+        <strong className="lk-strong">Unfortified.</strong> No perimeter walls. Defenders cannot control entry points or create chokepoints.
+      </p>}
+      {/* DS-DEF-11: why the wall, or why not — beside the works themselves. */}
+      {wallLine&&<p className="lk-prose lk-i lk-secondary"><MentionText text={wallLine} /></p>}
+    </> },
+    { label: 'Standing forces', members: [...new Map(mainForces.map(m=>[m.name,m])).values()], tally: `${mainForces.length} force${mainForces.length>1?'s':''}` },
+    { label: 'Contracted forces', members: mercForces, tally: `${mercForces.length} mercenary` },
+    { label: 'Monster response (charter)', members: charterForces, tally: `${charterForces.length} charter` },
+    { label: 'Arcane defence', members: magicDef, tally: `${magicDef.length} arcane` },
+  ], (g) => g.label);
   const ForceCard = ({inst:i}) => (
     <Entry className={i.desc ? 'lk-defense-force' : 'lk-defense-force lk-defense-force--bare'} name={institutionDisplayNameShownIn(i, /** @type {never} */ (r))}>
       {i.desc&&<p>{institutionDescShown(i, r, { audience: publicDossierPassed ? 'reader' : 'owner' })}</p>}
@@ -387,7 +403,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
         <p className="lk-defense-posture__word"><Rating word={statusCase(readiness.label)} /></p>
         {(guardAssessment||own(DEFENSE_GUARD, ['guardEffectivenessDesc']))&&(editing||stands(DEFENSE_GUARD, ['guardEffectivenessDesc']))&&<>
           <p className="ek-part"><span className="lk-entry__label">Guard assessment</span><PartMarks address={DEFENSE_GUARD} eyeAddress="block:defense.guard" label="the guard assessment" quill /></p>
-          {stands(DEFENSE_GUARD, ['guardEffectivenessDesc'])&&<p className="lk-prose"><FieldWords part={DEFENSE_GUARD} field={['guardEffectivenessDesc']}>{guardAssessment}</FieldWords></p>}
+          {stands(DEFENSE_GUARD, ['guardEffectivenessDesc'])&&<p className="lk-prose"><FieldWords part={DEFENSE_GUARD} field={['guardEffectivenessDesc']}><MentionText text={guardAssessment} /></FieldWords></p>}
         </>}
         {postureLines.length>0&&<SystemsLines lines={postureLines} settlementName={r.name} tier={r.tier} className="lk-defense-desk lk-i"/>}
       </div>
@@ -407,7 +423,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
       {/* ── THREAT ASSESSMENT ────────────────────────────────────────────── */}
       <section className="lk-block lk-defense-threat">
         <SectionHead id="defense-threat">Threat Assessment</SectionHead>
-        <div className="lk-defense-caption">{`How ready the settlement is for each threat, as judged at the first survey${doorClosed(DOOR.REALM) ? '' : '; Disasters & Famine is re-judged as your campaign goes on'}.`}</div>
+        <div className="lk-defense-caption">{`How ready the settlement is for each threat, as judged at the first survey${doorClosed(DOOR.REALM) ? '' : '; Disasters and famine is re-judged as your campaign goes on'}.`}</div>
         {/* ⛔ NO SENTENCE STACK ABOVE THE BARS (owner finding 3, 2026-09-18). DS-DEF-2's five
             readiness sentences used to print here as five paragraphs, one per row, ABOVE the
             rows they describe — so a reader had to pair sentence to bar by counting, and all
@@ -426,15 +442,15 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               // and the funding note.
               <div key={i} className="lk-defense-at">
                 <Unfolded summary={
-                    <Entry name={label} particulars={<Rating {...rating}/>}>
+                    <Entry name={threatLabelPrinted(label)} particulars={<Rating {...rating}/>}>
                       {/* DS-DEF-2 for THIS row, in the town's own voice, under the bar it is about.
                           A row whose pool the corpus is silent about shows nothing here (R-DST-K);
                           the bar, its band word and its assessment are untouched either way. */}
                       {rowLine&&<SystemsLines lines={[rowLine]} settlementName={r.name} tier={r.tier} className="lk-i"/>}
                     </Entry>
                 }>
-                  <p className="lk-prose">{assess}</p>
-                  {fundingNotes[label]&&<p className="lk-detail lk-i lk-secondary">{fundingNotes[label]}</p>}
+                  <p className="lk-prose"><MentionText text={assess} /></p>
+                  {fundingNotes[label]&&<p className="lk-detail lk-i lk-secondary"><MentionText text={fundingNotes[label]} /></p>}
                 </Unfolded>
               </div>
             );
@@ -465,13 +481,13 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
                   '<strain> — <Condition>'; rung 3 is sentence case on both halves. */}
               {orderLabelShown&&<p className="lk-entry__lead"><span className="lk-entry__name">{statusCase(safetyLabel)}</span></p>}
               <div className="lk-entry__desc">
-                {safetyShown.qualifier&&<p data-testid="defense-safety-beside-law" className="lk-i">{safetyShown.qualifier}</p>}
+                {safetyShown.qualifier&&<p data-testid="defense-safety-beside-law" className="lk-i"><MentionText text={safetyShown.qualifier} /></p>}
                 {/* THE DM'S FIELD, rendered exactly as before and BY IDENTITY. The corpus line sits
                     BESIDE it and never in its place. */}
                 {sp.safetyDesc&&(stands(DEFENSE_ORDER, ['safetyDesc'])
-                  ? <p className="ek-part"><FieldWords part={DEFENSE_ORDER} field={['safetyDesc']}>{safetyLine}</FieldWords><PartMarks {...orderMarks} /></p>
+                  ? <p className="ek-part"><FieldWords part={DEFENSE_ORDER} field={['safetyDesc']}><MentionText text={safetyLine} /></FieldWords><PartMarks {...orderMarks} /></p>
                   : <TakenOut heading="Public order" {...orderMarks} />)}
-                {orderBeside&&<p className="lk-i lk-secondary">{orderBeside}</p>}
+                {orderBeside&&<p className="lk-i lk-secondary"><MentionText text={orderBeside} /></p>}
               </div>
             </div>
           </section>}
@@ -480,7 +496,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               (`defenseDisplay.js`: 'Semi-Organized Networks'), which is correct there and shouting here; rung 3
               cases it at the mount, as the readiness word above already does. The PDF's line says the same word. */}
           {csd&&<Entry className="lk-defense-structure" name={`Criminal structure: ${statusCase(csd.label)}`}>
-            <p>{csdNote}</p>
+            <p><MentionText text={csdNote} /></p>
           </Entry>}
 
           {/* T2-20's static "No organized criminal infrastructure detected…" line LEFT (SW-B7b,
@@ -502,7 +518,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               return (
                 <Entry key={i} className="lk-defense-op" name={institutionStoredNameShownIn(name, /** @type {never} */ (r))}>
                   {mark&&<p className="lk-strong">{mark}</p>}
-                  {note&&<p>{note}</p>}
+                  {note&&<p><MentionText text={note} /></p>}
                 </Entry>
               );
             })}
@@ -514,7 +530,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               stale against the faction's own figure on 1,105 of 3,247 factions at aac79b808 ("Thieves'
               Guild · Minor" beside the Power tab's 18, which the generators' ladder calls Significant). */}
           {crimFaction&&<div className="lk-strong lk-defense-underworld">
-            Underworld: {crimFaction.faction}
+            Underworld: <MentionText text={crimFaction.faction} structural />
           </div>}
 
           {/* Crime types — as enforcement challenges, not economic statistics */}
@@ -530,7 +546,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               const described = own(at, ['desc']) ? stands(at, ['desc']) : !!desc;
               return (
                 <Entry key={i} name={<>{ct.type}{ct.desc&&at&&<PartMarks address={at} label={ct.type} quill />}</>}>
-                  {described&&<p><FieldWords part={at} field={['desc']}>{wholeSentencesWithin(desc, 200)}</FieldWords></p>}
+                  {described&&<p><FieldWords part={at} field={['desc']}><MentionText text={wholeSentencesWithin(desc, 200)} /></FieldWords></p>}
                 </Entry>
               );
             })}
@@ -551,38 +567,16 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
         {/* A tally, not a sentence: marked chrome (2026-09-30: a town with walls, forces, a mercenary company, a charter
             and an arcane post ran it past the phone walk's 45 characters). */}
         <span data-sf-chrome className="lk-defense-tally">
-          {walls.length>0&&`${walls.length} wall${walls.length>1?'s':''}  `}
-          {mainForces.length>0&&`${mainForces.length} force${mainForces.length>1?'s':''}  `}
-          {mercForces.length>0&&`${mercForces.length} mercenary  `}
-          {charterForces.length>0&&`${charterForces.length} charter  `}
-          {magicDef.length>0&&`${magicDef.length} arcane`}
+          {forceGroups.filter((g)=>g.members.length>0).map((g)=>g.tally).join('  ')}
         </span>
       </>}>
-          {walls.length>0&&<div className="lk-defense-group">
-            <GroupLabel>Fortifications</GroupLabel>
-            {walls.map((w,i)=><ForceCard key={i} inst={w}/>)}
-          </div>}
-          {!hasAnyFort&&<p className="lk-prose lk-defense-none">
-            <strong className="lk-strong">Unfortified.</strong> No perimeter walls. Defenders cannot control entry points or create chokepoints.
-          </p>}
-          {/* DS-DEF-11: why the wall, or why not — beside the works themselves. */}
-          {wallLine&&<p className="lk-prose lk-i lk-secondary">{wallLine}</p>}
-          {mainForces.length>0&&<div className="lk-defense-group">
-            <GroupLabel>Standing forces</GroupLabel>
-            {[...new Map(mainForces.map(m=>[m.name,m])).values()].map((w,i)=><ForceCard key={i} inst={w}/>)}
-          </div>}
-          {mercForces.length>0&&<div className="lk-defense-group">
-            <GroupLabel>Contracted forces</GroupLabel>
-            {mercForces.map((w,i)=><ForceCard key={i} inst={w}/>)}
-          </div>}
-          {charterForces.length>0&&<div className="lk-defense-group">
-            <GroupLabel>Monster response (charter)</GroupLabel>
-            {charterForces.map((w,i)=><ForceCard key={i} inst={w}/>)}
-          </div>}
-          {magicDef.length>0&&<div className="lk-defense-group">
-            <GroupLabel>Arcane defence</GroupLabel>
-            {magicDef.map((w,i)=><ForceCard key={i} inst={w}/>)}
-          </div>}
+          {forceGroups.map(({label,members,after})=><React.Fragment key={label}>
+            {members.length>0&&<div className="lk-defense-group">
+              <GroupLabel>{label}</GroupLabel>
+              {orderByName(members,(m)=>institutionDisplayNameShownIn(m, /** @type {never} */ (r))).map((m,i)=><ForceCard key={i} inst={m}/>)}
+            </div>}
+            {after}
+          </React.Fragment>)}
           {!hasAnyForce&&<p className="lk-prose lk-defense-none">
             <strong className="lk-strong">No organized force.</strong> Defence relies on individual armed citizens. No command structure, no training, no coordinated response.
           </p>}
@@ -596,15 +590,14 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
           empty-state line announcing an absence (R6). Each a kit's entry, its kind its name. */}
       {defViolations.length>0
         &&<SectionFold head={`Vulnerabilities (${defViolations.length})`} id="defense-vulnerabilities">
-          {defViolations.map((v,i)=>{
-            const crit=v.severity==='error'||v.severity==='critical';
-            return <Entry key={i} name={crit?'Structural':'Warning'}><p>{v.reason}</p></Entry>;
+          {orderByGroup(defViolations,{groupOf:violationWordOf,nameOf:(v)=>v.reason}).flatMap((g)=>g.members).map((v,i)=>{
+            return <Entry key={i} name={violationWordOf(v)}><p><MentionText text={v.reason} /></p></Entry>;
           })}
         </SectionFold>}
 
       {/* ── SUPPORTING CAPABILITIES (collapsed reference, after the open facts: X-16 rung 5) ── */}
       <SectionFold head="Supporting Capabilities" open={false} id="defense-supporting">
-          {caps.map((cap,i)=>{
+          {orderByName(caps,(cap)=>cap.label).map((cap,i)=>{
             /* R-5b item #20: the bare 0-100 digit beside this bar is the score's band word
                from the shared ladder. Arcane Support's status ("Present" / "None")
                is a presence read, not a grade, so there the band is the only word that says
@@ -645,7 +638,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
                 {!noteOpensOnStatus&&<span data-sf-cap-status="" className="lk-defense-part"><ClerksWord>{cap.status}</ClerksWord></span>}
                 {rating&&<span className="lk-defense-part"><Rating {...rating}/></span>}
               </>}>
-                <p>{cap.note}</p>
+                <p><MentionText text={cap.note} /></p>
               </Entry>
             );
           })}
@@ -674,3 +667,6 @@ import { beastsReadinessOf } from '../../../domain/facts/beastsReadiness.js'; //
 import { institutionDescShown } from '../../../domain/display/institutionDescShown.js'; // SURVEY S-A-4: the one reader of a house's description; at the END, so no cited line moves
 import { DOOR, doorClosed } from '../../../lib/underDevelopment.js'; // DOORS 27 (X3): the threat caption's clause on re-judging is the closed Realm's; at the END, so no cited line moves
 import PartMarks, { FieldWords, TakenOut, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useOwnEdit } from '../../editKit/ownEdit.js'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { itemPartAddress } from '../../../domain/editKit/partFields.js'; import { DEFENSE_GUARD, DEFENSE_ORDER } from '../../../domain/editKit/kinds/defense.js'; // QUILLS 1: the kit on Defence; at the end of the file, so no cited line moves
+import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js'; // LISTS 2, Part 11; at the end of the file, so no cited line moves
+/** A vulnerability's word as its entry prints it. @param {any} v */
+const violationWordOf = (v) => (v.severity==='error'||v.severity==='critical' ? 'Structural' : 'Warning');

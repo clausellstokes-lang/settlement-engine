@@ -66,11 +66,16 @@ describe('the Traditions tab in the kit\'s devices, on every face', () => {
       const { container } = render(<TraditionsTab {...props()} />);
       expect(container.querySelector('article.lk-page.lk-traditions-page[data-testid="traditions-tab"]'), 'the kit page').toBeTruthy();
       const entries = container.querySelectorAll('section.lk-entry.lk-traditions-rite');
+      /** @type {string[]} */ const words = [];
       expect(entries.length, 'each tradition an entry').toBeGreaterThan(0);
       for (const e of entries) {
         expect(e.querySelector('.lk-entry__name')?.textContent, 'its name the lead-in').toBeTruthy();
-        expect(e.querySelector('.lk-word')?.textContent, 'its motif the clerk\'s word').toBeTruthy();
+        // RE-AIMED (row 670): a motif the name already says is not said again; one it does not say is the clerk's word
+        const motif = e.querySelector('.lk-word')?.textContent || '';
+        for (const word of motif.split(' · ').filter(Boolean)) expect(e.querySelector('.lk-entry__name').textContent.toLowerCase()).not.toContain(word.toLowerCase()); // anchored: the name itself is asserted on the line above
+        words.push(motif);
       }
+      expect(words.filter(Boolean), 'the watch\'s stars and vigil stand as the clerk\'s word; this town\'s names say every motif they have').toEqual(face === 'mirror' ? ['Stars · Vigil'] : []);
       expect(container.querySelectorAll('[aria-hidden="true"]'), 'no glyph stamp').toHaveLength(0);
       expect(container.querySelectorAll('h2, h3, h4'), 'no head the old tab did not print as a head').toHaveLength(0);
       expect(ownBoxes(container).map((el) => el.getAttribute('style')), 'no box of the old tab').toEqual([]);

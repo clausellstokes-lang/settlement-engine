@@ -1,3 +1,4 @@
+import { MentionText } from '../../ProseParagraph.jsx';
 import React, { useMemo } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicSystems.css';
@@ -44,7 +45,7 @@ function Fixes({ fixes, label = null }) {
     <div className="lk-outlook-fixes">
       {label && <p className="lk-entry__label">{label}</p>}
       {fixes.map((fix, j) => (
-        <p key={j} className="lk-outlook-fix"><span className="lk-outlook-fix__mark">→</span><span>{fix}</span></p>
+        <p key={j} className="lk-outlook-fix"><span className="lk-outlook-fix__mark">→</span><span><MentionText text={fix} /></span></p>
       ))}
     </div>
   );
@@ -89,14 +90,14 @@ export function ViabilityTab({settlement:s, narrativeNote, publicDossier = false
           <Rating word={verdict.label} />
           {metrics.criticalIssueCount>0&&<> <ClerksWord>{metrics.criticalIssueCount} critical</ClerksWord></>}
         </p>
-        {summaryClean&&<p className="lk-prose">{summaryClean}</p>}
+        {summaryClean&&<p className="lk-prose"><MentionText text={summaryClean} /></p>}
         <p data-testid="viability-vintage" className="lk-detail lk-secondary">{FIRST_SURVEY_LABEL}</p>
         {verdictLines.length>0&&<SystemsLines lines={verdictLines} settlementName={s?.name} tier={s?.tier} className="lk-outlook-desk lk-i"/>}
       </div>
 
       {/* ── SUPPLY IN ISOLATION (DS-DEF-12, viability.isolationSupport) ── */}
       {isolationLine&&<div data-testid="viability-isolation-support">
-        <Entry name="Supply in isolation"><p>{isolationLine}</p></Entry>
+        <Entry name="Supply in isolation"><p><MentionText text={isolationLine} /></p></Entry>
       </div>}
 
       {/* The generation receipt lives on the Versions tab (T2-14); the "Structural Crises" block is cut from the DM
@@ -106,8 +107,8 @@ export function ViabilityTab({settlement:s, narrativeNote, publicDossier = false
       {criticalIssues.length>0&&<SectionFold head={`Critical Issues (${criticalIssues.length})`} id="viability-critical">
         {criticalIssues.map((issue,i)=>(
           <Entry key={i} name={issue.title} kind={kindOf(issue.category)}>
-            <p>{issueTextOf(issue, s)}</p>
-            {issue.priorityNote&&firstNoteAt.get(issue.priorityNote)===i&&<p className="lk-i">{issue.priorityNote}</p>}
+            <p><MentionText text={issueTextOf(issue, s)} /></p>
+            {issue.priorityNote&&firstNoteAt.get(issue.priorityNote)===i&&<p className="lk-i"><MentionText text={issue.priorityNote} /></p>}
             <Fixes fixes={issue.suggestedFixes} label="Suggested fixes" />
           </Entry>
         ))}
@@ -117,7 +118,7 @@ export function ViabilityTab({settlement:s, narrativeNote, publicDossier = false
       {otherIssues.length>0&&<SectionFold head={`Issues (${otherIssues.length})`} id="viability-issues">
         {otherIssues.map((issue,i)=>(
           <Entry key={i} name={issue.title} kind={kindOf(issue.category)}>
-            <p>{issueTextOf(issue, s)}</p>
+            <p><MentionText text={issueTextOf(issue, s)} /></p>
             <Fixes fixes={issue.suggestedFixes} />
           </Entry>
         ))}
@@ -126,7 +127,7 @@ export function ViabilityTab({settlement:s, narrativeNote, publicDossier = false
       {/* ── ACTIVE STRESS EFFECTS ── */}
       {stressConsequences.length>0&&<SectionFold head={`Active Stress Effects (${stressConsequences.length})`} id="viability-stress">
         {stressConsequences.map((item,i)=>(
-          <Entry key={i} name={item.title}><p>{stressTextOf(item, s)}</p></Entry>
+          <Entry key={i} name={item.title}><p><MentionText text={stressTextOf(item, s)} /></p></Entry>
         ))}
       </SectionFold>}
 
@@ -134,8 +135,8 @@ export function ViabilityTab({settlement:s, narrativeNote, publicDossier = false
       {byDesignIssues.length>0&&<SectionFold head={`By-Design Contradictions (${byDesignIssues.length})`} open={false} id="viability-by-design">
         {byDesignIssues.map((v2,i)=>(
           <Entry key={i} name={v2.institution}>
-            <p>{v2.reason}</p>
-            {v2.suggestedFixes?.[0] && <p className="lk-i lk-secondary">{v2.suggestedFixes[0]}</p>}
+            <p><MentionText text={v2.reason} /></p>
+            {v2.suggestedFixes?.[0] && <p className="lk-i lk-secondary"><MentionText text={v2.suggestedFixes[0]} /></p>}
           </Entry>
         ))}
       </SectionFold>}
@@ -144,8 +145,8 @@ export function ViabilityTab({settlement:s, narrativeNote, publicDossier = false
         {filteredWarnings.map((w,i)=>{
           const wobj = warningOf(w);
           return <Entry key={i} name={wobj.title} kind={kindOf(wobj.category)}>
-            {wobj.description&&<p>{warningTextOf(wobj, s)}</p>}
-            {wobj.impact&&<p className="lk-i"><span className="lk-entry__label">{labelWords('Impact')}</span> {wobj.impact}</p>}
+            {wobj.description&&<p><MentionText text={warningTextOf(wobj, s)} /></p>}
+            {wobj.impact&&<p className="lk-i"><span className="lk-entry__label">{labelWords('Impact')}</span> <MentionText text={wobj.impact} /></p>}
             <Fixes fixes={wobj.suggestedFixes} />
           </Entry>;
         })}

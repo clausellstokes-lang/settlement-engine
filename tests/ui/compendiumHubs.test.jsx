@@ -39,7 +39,7 @@ async function renderSection(slug) {
 }
 
 describe('Compendium — dashboard + registry hubs', () => {
-  it('opens on the landing with source-rendered catalog counts and no sample-world line', async () => {
+  it('opens on the landing with no figure on a tile and no sample-world line', async () => {
     const CompendiumPanel = (await import('../../src/components/CompendiumPanel.jsx')).default;
     const { container } = render(<CompendiumPanel standalone />);
     const text = container.textContent;
@@ -47,9 +47,9 @@ describe('Compendium — dashboard + registry hubs', () => {
     // roster was removed by owner ruling 2026-07-21; no deity count is published.)
     // The sample-world line left the landing (the owner, 2026-11-10: "remove the everything
     // here is rednedered by the deteremistic.... all the way to the sample world cnocby...");
-    // re-keyed BY IDENTITY to an anchored negative. The operations count still renders.
-    expectAbsentWithAnchor(text, `The sample world is ${CD.meta.demoWorld.name}`, String(OPS_SHOWN), 'the landing text');
-    expect(text).toContain(String(OPS_SHOWN));
+    // re-keyed BY IDENTITY to an anchored negative. No tile prints a figure (second pass, row 1252).
+    expectAbsentWithAnchor(text, `The sample world is ${CD.meta.demoWorld.name}`, 'Living world', 'the landing text');
+    expect([...container.querySelectorAll('nav[aria-label="Compendium sections"] li')].map((li) => li.textContent).join('')).not.toMatch(/\d/); // anchored: the line above reads the tiles
     expect(CD.deities).toBeUndefined();
   });
 
@@ -73,10 +73,13 @@ describe('Compendium — dashboard + registry hubs', () => {
     for (const k of Object.keys(CD.operations.byKlass)) expect(text.toLowerCase()).toContain(k);
   });
 
-  it('the Living World hub renders the REAL 16 vars / 9 pressures (drift killed)', async () => {
+  it('the Living World hub renders the REAL 9 pressures, and Crises and safety the 16 measures (row 1354) (drift killed)', async () => {
     const { container } = await renderSection('living-world');
     const text = container.textContent;
-    expect(text).toContain(String(CD.causal.variableCount)); // 16
+    cleanup();
+    const { container: safety } = await renderSection('stress');
+    for (const v of CD.causal.variableEntries) expect(safety.textContent).toContain(v.label);
+    expect(CD.causal.variableEntries).toHaveLength(16);
     expect(text).toContain(String(CD.pressures.count));      // 9
     // The real pressure kinds (not the stale "military, economic, social" list).
     expect(text).toContain(CD.pressures.kinds[0]);           // 'food'
@@ -108,7 +111,7 @@ describe('Compendium — dashboard + registry hubs', () => {
     expect(cal.container.textContent).toContain(CD.calamity.flavors[0].title);
     cal.unmount();
     const az = await renderSection('a-z');
-    expect(az.container.textContent.toLowerCase()).toContain('entries');
+    expect(az.container.querySelectorAll('#az li').length).toBeGreaterThan(500);
     // The A–Z index carries no Lens rows: every link lands on a live section page.
     const azPaths = [...az.container.querySelectorAll('#az a')].map((a) => new URL(a.getAttribute('href'), 'http://x').pathname);
     expectAbsentWithAnchor(azPaths, '/compendium/lenses', '/compendium/calamity', 'A–Z index destinations');
@@ -144,7 +147,7 @@ describe('Compendium — dashboard + registry hubs', () => {
         // The landing (the owner, 2026-11-10: it replaced the Overview tab): its grid
         // is on screen and no section page is.
         expect(container.querySelector('nav[aria-label="Compendium sections"]'), `${id} renders the landing grid`).not.toBeNull();
-        expect(document.title, `${id} panel head`).toBe('SettlementForge Compendium');
+        expect(document.title, `${id} panel head`).toBe('Compendium · SettlementForge');
         // The dead address is REPLACED, and what it resolves to now carries no entry.
         expect(here(), `${id} address`).toBe('/compendium');
         const replaced = resolveLocation(here());
@@ -179,8 +182,12 @@ describe('Compendium — dashboard + registry hubs', () => {
     }
   });
 
-  it('H9: keys are hidden behind one "Show keys" toggle on Operations and on Living World', async () => {
-    for (const slug of ['operations', 'living-world']) {
+  it('H9: keys are hidden behind one "Show keys" toggle on Operations; Living World has none (row 1327)', async () => {
+    const living = await renderSection('living-world');
+    expect([...living.container.querySelectorAll('button')].filter((b) => b.textContent.trim() === 'Show keys')).toHaveLength(0);
+    expect(living.container.querySelectorAll('[data-key]')).toHaveLength(0);
+    living.unmount();
+    for (const slug of ['operations']) {
       const { container, unmount } = await renderSection(slug);
       const toggles = [...container.querySelectorAll('button')].filter((b) => b.textContent.trim() === 'Show keys');
       expect(toggles, slug).toHaveLength(1);

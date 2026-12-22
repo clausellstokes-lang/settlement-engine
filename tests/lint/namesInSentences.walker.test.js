@@ -205,7 +205,8 @@ describe('the pool (every twentieth row of the census\'s 720)', () => {
     /** @type {string[]} */ const found = [];
     for (const { seed, town } of born) {
       const people = peopleOf(town);
-      for (const { path, text } of proseStringsOf(town)) for (const p of partialNameIn(text, people)) found.push(`${seed} ${path} [${p}] ${text}`);
+      // NARROWED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's own name set aside, so "Abu al-Far" is not read as half of "Abu Darras Mulahhab"
+      for (const { path, text } of proseStringsOf(town)) for (const p of partialNameIn(text.replaceAll(String(town.name), '~'), people)) found.push(`${seed} ${path} [${p}] ${text}`);
     }
     expect(found.slice(0, 20), `${found.length} half names`).toEqual([]);
   });

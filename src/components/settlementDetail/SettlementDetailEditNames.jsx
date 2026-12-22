@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
+import { orderByName } from '../../design/organic/lookOrder.js';
+import { groupsOf } from '../new/tabs/peopleView.js'; // the people as the NPCs page groups them
 import '../../styles/organicDevices.css';
 import '../../styles/organicEditStack.css';
 import { powerNameHeldBy, powerNameHeldSentence } from '../../domain/powerNameHeld.js';
@@ -84,8 +86,10 @@ export default function SettlementDetailEditNames({
           {/* NPCs */}
           {(settlement.npcs||[]).length>0&&<>
             <GroupLabel>NPCs</GroupLabel>
+            {groupsOf(settlement.npcs||[],settlement).map(({label,members})=><Fragment key={label}>
+            <p className="lk-edit-kicker">{label}</p>
             <ul className="lk-edit-rows">
-              {(settlement.npcs||[]).map(npc=>{
+              {members.map(npc=>{
                 const isEditing = editingName?.type==='npc' && editingName?.id===npc.id;
                 // CUT-3 (point 124d): the guard's refusal, said in the rename's own place, under the open row
                 const refusal = isEditing && renameRefusal?.id===npc.id
@@ -105,6 +109,7 @@ export default function SettlementDetailEditNames({
                 </div>{refusal}</li>;
               })}
             </ul>
+            </Fragment>)}
           </>}
 
           {/* The government */}
@@ -128,7 +133,7 @@ export default function SettlementDetailEditNames({
           {factionRows.length>0&&<>
             <GroupLabel>Powers</GroupLabel>
             <ul className="lk-edit-rows">
-              {factionRows.map(row=>{
+              {orderByName(factionRows,row=>row.name).map(row=>{
                 const isEditing = editingName?.type==='faction' && editingName?.id===row.name;
                 return <li key={row.key} className="lk-edit-namerow"><div className="lk-edit-row">
                   {/* The faction category is load-bearing DATA (which faction is being renamed), so it reads in the

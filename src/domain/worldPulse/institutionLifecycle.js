@@ -46,6 +46,8 @@ import { hasCascadeProvenance, hasOwnRequiredContract } from '../generationOwner
 import { institutionHasTag, TAG } from '../../lib/entities.js';
 import { stablePart } from './worldState.js';
 import { pickLine } from './proseSelection.js';
+import { withIndefinite } from '../nounNumber.js';
+import { institutionSentenceNoun } from '../display/institutionSentenceNoun.js';
 import { exactGoodId } from '../region/goodsCatalog.js';
 import { normalizeSimulationRules, intensityMultiplier } from './simulationRules.js';
 import { entriesForTier, catalogEntryByName, existingInstitutionNames } from './tierResourceDynamics.js';
@@ -771,13 +773,13 @@ export function evaluateInstitutionLifecycle(/** @type {any} */ worldState, /** 
         probability,
         applyMode: rules.majorChangesRequireProposal && severity >= 0.78 ? 'proposal' : 'auto',
         // ⛔ THE HERALD SPEAKS IN DEEDS (owner, 2026-10-02: "Updates like these need to reflect actions not to potential"): under way, then done.
-        headline: `${item.name || item.id} is raising a ${gap.name}`,
-        appliedHeadline: `${item.name || item.id} raises a ${gap.name}`,
+        headline: `${item.name || item.id} is raising ${withIndefinite(institutionSentenceNoun(gap.name))}`,
+        appliedHeadline: `${item.name || item.id} raises ${withIndefinite(institutionSentenceNoun(gap.name))}`,
         // STYLE-2 C2 (SW-12 third seat, A2·173, ·175): the summary names the deed in four vantages
         // and leaves the gap's reason to its pill (it printed twice); the streak in words without
         // the minimum; the odds line struck. Seeded by identity, never the tick (a drift outcome).
         // The pools sit inline because this file is at its 800-line ceiling with zero slack.
-        summary: pickLine([`Good years have given {name} the coin to build {inst}.`, `{name} has done well enough of late to afford {inst} of its own.`, `Builders are at work in {name}: the good years are paying for {inst}.`, `With times good, {name}'s rulers have found the money for {inst}.`], `${stablePart(item.id)}:${stablePart(gap.name)}`).replace(/\{(name|inst)\}/g, (_, k) => (k === 'name' ? String(item.name || item.id) : `${/^[aeiou]/i.test(gap.name) ? 'an' : 'a'} ${gap.name.toLowerCase()}`)),
+        summary: pickLine([`Good years have given {name} the coin to build {inst}.`, `{name} has done well enough of late to afford {inst} of its own.`, `Builders are at work in {name}: the good years are paying for {inst}.`, `With times good, {name}'s rulers have found the money for {inst}.`], `${stablePart(item.id)}:${stablePart(gap.name)}`).replace(/\{(name|inst)\}/g, (_, k) => (k === 'name' ? String(item.name || item.id) : withIndefinite(institutionSentenceNoun(gap.name)))),
         reasons: [gap.reason, pickLine([`{name} has prospered for {n} running.`, `Times have been good in {name} for {n} in a row.`, `For {n} now, {name} has done well.`], `${stablePart(item.id)}:build`).replace(/\{(name|n)\}/g, (_, k) => (k === 'name' ? String(item.name || item.id) : `${drift.streak} ${drift.streak === 1 ? 'pulse' : 'pulses'}`))],
         institutionPatch: {
           saveId: item.id,
@@ -831,8 +833,8 @@ export function evaluateInstitutionLifecycle(/** @type {any} */ worldState, /** 
       const severity = clamp01(0.3 + target.contribution * 0.35 + distress * 0.15);
       drift.lastCandidateTick = tick;
       settlementTickStates[item.id] = { ...previous, economyDrift: drift };
-      // One spelling of what is closing, read once, for both aspects of the deed.
-      const closing = `${target.inst.name} in ${item.name || item.id}`;
+      // One spelling of what is lost, read once, for both aspects of the deed.
+      const closing = institutionSentenceNoun(target.inst.name);
       candidates.push({
         id: `candidate.institution.close.${stablePart(item.id)}.${stablePart(target.inst.name)}.${tick}`,
         type: 'institution',
@@ -843,8 +845,8 @@ export function evaluateInstitutionLifecycle(/** @type {any} */ worldState, /** 
         severity,
         probability,
         applyMode: rules.majorChangesRequireProposal && severity >= 0.78 ? 'proposal' : 'auto',
-        headline: `${closing} is closing its doors`, appliedHeadline: `${closing} closes its doors`,
-        summary: 'Sustained economic decline is squeezing out the institutions the settlement leans on least.',
+        headline: `${item.name || item.id} is losing its ${closing}`, appliedHeadline: `${item.name || item.id} loses its ${closing}`,
+        summary: `Times have been bad for so long that ${item.name || item.id} can no longer keep what it needs least.`,
         reasons: [
           pickLine([`{name} has struggled for {n} running.`, `Times have been hard in {name} for {n} in a row.`, `For {n} now, {name} has done badly.`], `${stablePart(item.id)}:close`).replace(/\{(name|n)\}/g, (_, k) => (k === 'name' ? String(item.name || item.id) : `${drift.streak} ${drift.streak === 1 ? 'pulse' : 'pulses'}`)),
           target.impairment > target.contribution ? 'It costs the settlement more than it returns.' : 'It still returns something, but not enough to be missed.',

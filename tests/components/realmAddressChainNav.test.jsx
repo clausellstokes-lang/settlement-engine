@@ -49,15 +49,15 @@ describe('AddressChain — linked cross-settlement subject chain', () => {
 
     // Every level is a live link with its real name.
     for (const label of ['Jirak', 'Religious Authorities', 'Twin Towers', 'Abir ibn Jubayr']) {
-      expect(screen.getByRole('button', { name: `Go to ${label}` })).toBeTruthy();
+      expect(screen.getByRole('link', { name: `Go to ${label}` })).toBeTruthy();
     }
 
     // Clicking the NPC opens ITS settlement's dossier at the npc card.
-    fireEvent.click(screen.getByRole('button', { name: 'Go to Abir ibn Jubayr' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Go to Abir ibn Jubayr' }));
     expect(navSpy).toHaveBeenCalledWith({ settlementSaveId: 'jirak', entityId: 'npc_abir' });
 
     // Clicking the faction targets the faction card in the same dossier.
-    fireEvent.click(screen.getByRole('button', { name: 'Go to Twin Towers' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Go to Twin Towers' }));
     expect(navSpy).toHaveBeenLastCalledWith({ settlementSaveId: 'jirak', entityId: 'faction.twin_towers' });
   });
 

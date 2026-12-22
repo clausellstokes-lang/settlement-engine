@@ -51,6 +51,6 @@ describe('RegenerationDeltaCard — broken dependencies are named, not id-printe
     const text = screen.getByRole('alert').textContent;
     // anchored: the row is rendered (getByRole throws otherwise) and the exact toBe below pins its whole text
     expect(text).not.toMatch(DOTTED_ID);
-    expect(text).toBe('Broken dependencies: a hook · a faction · a supply chain · a removed entry');
+    expect(text).toBe('Broken dependencies: a faction · a hook · a removed entry · a supply chain');
   });
 });

@@ -86,8 +86,6 @@ const ACCEPTANCE = [
 const ACCEPTANCE_KEEP = [['r2r-village-3', 'Religious acceptance:hostile'], ['r2r-city-36', 'Religious acceptance:hostile']]; // no religious supplier
 // [seed, chain id, the state that must not print, the state that prints instead]
 const SIEGE_CHAINS = [
-  ['r2r-metropolis-14', 'smuggling', 'entrepot', 'impaired'],
-  ['r2s-under_siege-metropolis-3', 'smuggling', 'entrepot', 'impaired'],
   ['r2s-under_siege-hamlet-0', 'tavern_social', 'operational', 'impaired'],
   ['r2s-under_siege-village-0', 'tavern_social', 'operational', 'impaired'],
 ];
@@ -96,7 +94,9 @@ const SIEGE_CHAINS = [
 // housesWantingTradeInput`), so every house of that card carries the siege's mark and it prints "impaired" by SW1b, truly; no
 // siege town of the 720 keeps a fishing card working at the seat's tip; r2s-under_siege-town-1's parish (the church and the
 // foundling home) keeps "running": a house of it works on
-const SIEGE_KEEP = [['r2s-under_siege-town-1', 'parish', 'running']]; // one of its houses works on
+const SIEGE_KEEP = [['r2s-under_siege-town-1', 'parish', 'running'], // one of its houses works on
+  // RE-AIMED (SIEGE 1; the owner's word of 02:36 UTC on 2026-12-22): a siege does not stop smuggling, so its card keeps its word
+  ['r2r-metropolis-14', 'smuggling', 'entrepot'], ['r2s-under_siege-metropolis-3', 'smuggling', 'entrepot']];
 // RULING SW1b (the chair, 2026-11-15 23:41 UTC; vetoable by the owner; BAR3-CLOSE-SWEEP-A): every crisis that marks houses,
 // not the siege alone. [seed, chain id, the state that must not print, the state that prints instead]
 const CRISIS_CHAINS = [

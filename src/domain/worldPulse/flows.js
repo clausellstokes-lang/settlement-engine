@@ -94,7 +94,6 @@ function populationFlows(snapshot, tick, requireProposal) {
           summary: `~${refugees} people flee ${human} in ${source?.name || sourceId} toward ${dest?.name || destId}.`,
           reasons: [
             sourceSeverity >= 0.66 ? `A devastating ${human} is displacing people.` : `A severe ${human} is displacing people.`,
-            `A confirmed ${channel.type.replace(/_/g, ' ')} channel carries them.`,
           ],
           condition: deriveActiveCondition({
             archetype: 'regional_migration_pressure',

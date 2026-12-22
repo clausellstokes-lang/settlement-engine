@@ -5,25 +5,33 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { CRISIS_GOVERNMENTS, GOVERNMENT_BOXES } from '../../../src/data/governmentGrid.js';
-import { governmentPersonOf } from '../../../src/data/people/governmentPerson.js';
-import { fillAgreement, powerVerb } from '../../../src/data/people/powerSentenceName.js';
+import { NAMES_A_PERSON, governmentPersonOf, personWord } from '../../../src/data/people/governmentPerson.js';
+import { fillAgreement } from '../../../src/data/people/powerSentenceName.js';
 import { RULER_SEAMS, seamSaid, withRulerPronouns } from '../../../src/domain/display/stateProse/rulerPronouns.js';
 
 describe('a government named for a person', () => {
-  test('is every box with two forms, but the one that names an authority; nothing else', () => {
+  // where one rules, by a crown, an office or a post, but the name is a body's or an authority's
+  const NOT_A_PERSON = ['Royal Authority', 'Noble Governorship', 'Priestly Guidance', 'Militia Command', 'Watch Command', 'Garrison Command', "Headman's Authority", 'Occupation Authority'];
+
+  test('every government of the grid by which one rules is decided, a person or not; the two forms say the sex, one form takes it from the seat', () => {
+    const met = new Set();
     for (const b of GOVERNMENT_BOXES) {
-      const person = !!b.femaleName && !b.name.endsWith("'s Authority");
-      expect(governmentPersonOf(b.name)?.its ?? null, b.name).toBe(person ? 'his' : null);
-      if (b.femaleName) expect(governmentPersonOf(b.femaleName)?.its ?? null, b.femaleName).toBe(person ? 'her' : null);
+      const person = ['crown', 'office'].includes(b.way) && !NOT_A_PERSON.includes(b.name);
+      expect(NAMES_A_PERSON[b.name] ?? null, `${b.name}: a new name of the grid is decided here`).toBe(!person ? null : b.femaleName ? 'male' : 'either');
+      if (person && b.femaleName) expect(NAMES_A_PERSON[b.femaleName], b.femaleName).toBe('female');
+      met.add(b.name).add(b.femaleName);
     }
-    for (const c of CRISIS_GOVERNMENTS) expect(governmentPersonOf(c.name), c.name).toBe(null);
+    expect(Object.keys(NAMES_A_PERSON).filter((name) => !met.has(name))).toEqual([]);
+    for (const c of CRISIS_GOVERNMENTS) expect(governmentPersonOf(c.name, 'female'), c.name).toBe(null);
+    expect([governmentPersonOf('Warrior Queen')?.its, governmentPersonOf('Town Mayor', 'female')?.its, governmentPersonOf('Town Mayor', 'male')?.its, governmentPersonOf('Town Mayor'), governmentPersonOf('Town Council', 'male')]).toEqual(['her', 'her', 'his', null, null]);
   });
 
   test('takes "she", "her" and "herself" where another takes "it", "its" and "itself"; every other name is as it was', () => {
-    expect([powerVerb('Warrior Queen', 'it', 'they'), powerVerb('Warrior Queen', 'it', 'them'), powerVerb('the Priest King', 'its', 'their'), powerVerb('Priest King', 'is itself', 'are themselves'), powerVerb('Priest King', 'wants', 'want')])
+    const [her, him] = [governmentPersonOf('Warrior Queen'), governmentPersonOf('Priest King')];
+    expect([personWord('it', 'they', her), personWord('it', 'them', her), personWord('its', 'their', him), personWord('is itself', 'are themselves', him), personWord('wants', 'want', him)])
       .toEqual(['she', 'her', 'his', 'is himself', 'wants']);
-    expect(fillAgreement('they expect little of {gov|it|them}', { gov: 'High Priestess' })).toBe('they expect little of her');
-    expect([powerVerb('Elder Council', 'it', 'they'), powerVerb('Merchants', 'its', 'their')]).toEqual(['it', 'their']);
+    expect(fillAgreement('they expect little of {gov|it|them}', { gov: 'High Priestess' }, { gov: governmentPersonOf('High Priestess') })).toBe('they expect little of her');
+    expect(fillAgreement('they expect little of {gov|it|them}', { gov: 'Elder Council' }, { gov: null })).toBe('they expect little of it');
   });
 
   test('each seam stands in a banked line that names the seat, and turns there', () => {
@@ -31,8 +39,14 @@ describe('a government named for a person', () => {
     for (const seam of RULER_SEAMS) {
       const line = banks.find((l) => l.includes(seamSaid(seam, { it: 'it', them: 'it', its: 'its' })));
       expect(line, seam).toBeTruthy();
-      expect(withRulerPronouns({ text: line }, 'Warrior Queen')?.text).toContain(seamSaid(seam, { it: 'she', them: 'her', its: 'her' }));
-      expect(withRulerPronouns({ text: line }, 'Town Council')?.text).toBe(line);
+      expect(withRulerPronouns({ text: line }, { name: 'Warrior Queen', person: governmentPersonOf('Warrior Queen'), ofPerson: true })?.text).toContain(seamSaid(seam, { it: 'she', them: 'her', its: 'her' }));
+      expect(withRulerPronouns({ text: line }, { name: 'Town Council', person: null, ofPerson: false })?.text).toBe(line);
     }
+  });
+
+  test('a ruler nobody sees: the banked line speaks of the office', () => {
+    const office = { name: 'office of Town Mayor', person: null, ofPerson: true };
+    expect(withRulerPronouns({ text: 'Weide puts up with the Town Mayor. Nothing it asks is refused.' }, office)?.text).toBe('Weide puts up with the office of Town Mayor. Nothing it asks is refused.');
+    expect(withRulerPronouns({ text: "The Town Mayor's writ runs to the gate." }, office)?.text).toBe('The writ of the office of Town Mayor runs to the gate.');
   });
 });

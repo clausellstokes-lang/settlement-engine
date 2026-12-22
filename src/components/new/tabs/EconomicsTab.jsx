@@ -90,10 +90,10 @@ const TERRAIN_MARK = '*';
  * same `linkMentions`) and draws each link in the look's form (`lookLink.js :: LOOK_LINK_STYLE`). It changes how a link is
  * drawn, never whether a name is a link.
  */
-function LedgerMentions({ text }) {
+function LedgerMentions({ text, structural = false }) {
   const { index, scope } = useDossierEntities();
   if (typeof text !== 'string' || !text) return text ?? null;
-  const segments = linkMentions(text, index, scope, { selfId: null, structural: false });
+  const segments = linkMentions(text, index, scope, { selfId: null, structural });
   if (segments.length === 1 && segments[0].type === 'text') return text;
   return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
 }
@@ -133,7 +133,7 @@ function tradeItem(eco, list, raw, word, extra = {}) {
   const tail = ownership.customOnly
     ? <>{ownership.members.length ? <span> · incl. {ownership.members.length}</span> : null}<span>✦</span></>
     : ownership.mixed ? <span>{ownership.members.length ? ` · incl. ${ownership.members.length} ✦` : ' · also custom ✦'}</span> : null;
-  return { name: <span className={extra.className} title={title}>{word}{tail}</span>, mark: extra.mark || null };
+  return { name: <span className={extra.className} title={title}><LedgerMentions text={word} structural />{tail}</span>, mark: extra.mark || null };
 }
 
 /** The Trade Profile's body (exports, imports, the needs line, the posture, neighbours, local production). */
@@ -193,7 +193,7 @@ function LedgerTrade({ v, s, eco, posture }) {
       )}
       {v.shownLocal.length > 0 && (
         <div className="lk-ledger-part">
-          <Roll label="Produced locally" items={v.shownLocal.map((p) => <span key={p}>{upperFirst(p.replace(/_/g, ' '))}</span>)} />
+          <Roll label="Produced locally" items={v.shownLocal.map((p) => <LedgerMentions key={p} text={upperFirst(p.replace(/_/g, ' '))} structural />)} />
         </div>
       )}
     </>
@@ -222,8 +222,8 @@ function LedgerFlows({ eco, town, offerAudience }) {
         const needLine = chainNeedLine(chain, town, needFirst);
         const lines = [
           ...((facts.resource || facts.importedUpstream.length > 0) ? [{ label: 'From', value: [facts.resource && `${facts.resource}${facts.resourceDepleted ? ' (depleted)' : ''}`, ...facts.importedUpstream.map((imp) => `Import: ${imp}`)].filter(Boolean).join(' · ') }] : []),
-          ...(facts.institutions.length > 0 ? [{ label: 'Via', value: facts.institutions.map((inst) => `${institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town))}${inst.present ? '' : ' (missing)'}`).join(' · ') }] : []), // STAPLE BUILD 9 (N-43): a card that names no house prints no "Via" line
-          ...(outs.length > 0 ? [{ label: chainYieldRefused(chain) ? NORMALLY_YIELDS : 'Outputs', value: <CommaLine items={outs.slice(0, 3)} /> }] : []),
+          ...(facts.institutions.length > 0 ? [{ label: 'Via', value: orderByName(facts.institutions, (inst) => institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town))).map((inst) => `${institutionDisplayNameShownIn(inst.name, /** @type {never} */ (town))}${inst.present ? '' : ' (missing)'}`).join(', ') }] : []), // STAPLE BUILD 9 (N-43): a card that names no house prints no "Via" line
+          ...(outs.length > 0 ? [{ label: chainYieldRefused(chain) ? NORMALLY_YIELDS : 'Outputs', value: <CommaLine items={orderByName(outs.slice(0, 3), goodNamePrinted)} /> }] : []),
         ];
         const notes = [
           facts.upstreamNote && <p key="u" className="lk-i">{facts.upstreamNote}</p>,
@@ -235,7 +235,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
         ].filter(Boolean);
         return (
           <Entry key={k} className="lk-ledger-flow" lines={lines}
-            name={<>{chain.resourceIcon && <span>{chain.resourceIcon} </span>}{shown.label}{chain.needIcon && <span data-testid="flow-need-icon"> {chain.needIcon}</span>}</>}
+            name={<>{chain.resourceIcon && <span>{chain.resourceIcon} </span>}<LedgerMentions text={shown.label} structural />{chain.needIcon && <span data-testid="flow-need-icon"> {chain.needIcon}</span>}</>}
             word={chain.status !== '' ? supplyLineWord(chain, town, { [chain.status]: FLOW_STATUS_WORDS[chain.status] || FLOW_STATUS_WORDS.operational }).word : null}>
             {notes.length > 0 ? notes : null}
           </Entry>
@@ -256,7 +256,7 @@ function LedgerService({ svc, town, impairedHouses }) {
     <Entry className="lk-ledger-flow" name={svc.label}
       particulars={svc.exportable ? <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span> : null}
       word={card.state === 'impaired' ? FLOW_STATUS_WORDS.impaired : FLOW_STATUS_WORDS.operational}
-      lines={[{ label: 'Via', value: svc.institutions.map((h) => institutionHouseLabelShownIn(h, /** @type {never} */ (town))).join(' · ') }]}>
+      lines={[{ label: 'Via', value: orderByName(svc.institutions.map((h) => institutionHouseLabelShownIn(h, /** @type {never} */ (town))), (h) => h).join(', ') }]}>
       {svc.output}
     </Entry>
   );
@@ -345,7 +345,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
           <p className="lk-ledger-line">{v.food.sentence}</p>
           {drawnFoodGlance?.sentence && <p className="lk-ledger-line lk-i">{drawnFoodGlance.sentence}</p>}
           {v.storesLine && <p id="dossier-stores-economy-food-stores" data-testid="economics-food-stores" className="lk-ledger-line">{v.storesLine}</p>}
-          {v.foodwaysLine && <p data-testid="economics-foodways" className="lk-ledger-line">{v.foodwaysLine}</p>}
+          {v.foodwaysLine && <p data-testid="economics-foodways" className="lk-ledger-line"><LedgerMentions text={v.foodwaysLine} /></p>}
         </SectionFold>
       )}
       {drawnFoodLine?.sentence && <p data-testid="economics-food-security-line" className="lk-ledger-desk">{drawnFoodLine.sentence}</p>}
@@ -377,7 +377,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
             const nodes = [c.resource, ...(c.processingInstitutions || []), ...((c.outputs || []).slice(0, 3))].filter(Boolean);
             const reasons = presentation.reasons.slice(0, 3);
             return (
-              <Entry key={c.chainId || i} name={<>{c.label} <span>✦</span></>} word={presentation.label}>
+              <Entry key={c.chainId || i} name={<><LedgerMentions text={c.label} structural /> <span>✦</span></>} word={presentation.label}>
                 {nodes.length > 0 && <p>{nodes.map((n, j) => <React.Fragment key={j}>{j > 0 && <span> → </span>}<span className="lk-ledger-cap">{n}</span></React.Fragment>)}</p>}
                 <p>{reasons.length ? reasons.join(' ') : presentation.summary}{presentation.reasons.length > reasons.length ? ` +${presentation.reasons.length - reasons.length} more.` : ''}</p>
               </Entry>
@@ -437,3 +437,4 @@ export const FLOW_STATUS = {
 };
 import AddMark from '../../townPages/AddMark.jsx'; import TradeMarkFold from '../../townPages/TradeMarkFold.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 3: the trade goods' plus (the twenty-third chair's word of 09:27 UTC on 2026-12-19); at the end of the file, so no cited line moves
 import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useOwnEdit } from '../../editKit/ownEdit.js'; import { itemPartAddress } from '../../../domain/editKit/partFields.js'; // QUILLS 1: the words under an income source; at the end of the file, so no cited line moves
+import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js'; // LISTS 2, Part 9; at the end of the file, so no cited line moves

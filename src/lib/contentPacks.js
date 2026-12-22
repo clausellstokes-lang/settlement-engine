@@ -62,6 +62,9 @@ const DEFAULT_COMPATIBILITY = Object.freeze({
 });
 export const MAX_PACK_BYTES = 2 * 1024 * 1024;
 export const MAX_PACK_ITEMS = 1_000;
+const PACK_TOO_LARGE = 'Pack exceeds the 2 MiB import limit.';
+const PACK_TOO_MANY = `Pack exceeds the ${MAX_PACK_ITEMS}-item import limit.`;
+const PACK_NEEDS_PACK = 'Pack dependencies are not supported until dependency resolution is implemented.';
 const MAX_PACK_DEPTH = 40;
 const MAX_PACK_NODES = 30_000;
 const MAX_PACK_NAME_CHARS = 160;
@@ -248,9 +251,7 @@ function cleanDependencies(value) {
     throw new TypeError('dependencies must be an array.');
   }
   if (value.length > 0) {
-    throw new TypeError(
-      'Pack dependencies are not supported until dependency resolution is implemented.',
-    );
+    throw new TypeError(PACK_NEEDS_PACK);
   }
   return [];
 }
@@ -504,7 +505,7 @@ function legacyPackToV2(pack) {
     content[bucket] = items.map(item => entryForPack(bucket, item));
   }
   const name = cleanRequiredText(
-    String(pack.name || 'Legacy custom content pack'),
+    String(pack.name || 'Older custom content pack'),
     'name',
     MAX_PACK_NAME_CHARS,
   );
@@ -562,7 +563,7 @@ function parseObject(raw) {
     }
   }
   if (byteLength(serialized) > MAX_PACK_BYTES) {
-    throw new TypeError('Pack exceeds the 2 MiB import limit.');
+    throw new TypeError(PACK_TOO_LARGE);
   }
   if (typeof raw !== 'string') return raw;
   try {
@@ -675,7 +676,7 @@ function validatePackObject(raw) {
     for (const [index, entry] of entries.entries()) {
       itemCount += 1;
       if (itemCount > MAX_PACK_ITEMS) {
-        throw new TypeError(`Pack exceeds the ${MAX_PACK_ITEMS}-item import limit.`);
+        throw new TypeError(PACK_TOO_MANY);
       }
       if (!isPlainContentRecord(entry)) {
         throw new TypeError(`content.${bucket}[${index}] must be an object.`);
@@ -711,6 +712,14 @@ function validatePackObject(raw) {
   );
 }
 
+/** A pack's refusal in the reader's words: the three limits each say their own reason, anything else is one sentence. */
+function refusalWords(detail) {
+  if (detail === PACK_TOO_LARGE) return 'That file is over 2 MB, the most a content pack may be.';
+  if (detail === PACK_TOO_MANY) return 'That pack holds more than 1,000 items, the most one pack may hold.';
+  if (detail === PACK_NEEDS_PACK) return 'That pack needs another pack, so it cannot be imported.';
+  return 'That file is not a content pack, or it is damaged. Choose another file.';
+}
+
 /**
  * Parse and strictly admit an uploaded pack. Legacy v1 files are converted
  * through a one-way adapter with explicit warnings.
@@ -725,10 +734,10 @@ export function parseContentPack(raw) {
       adaptedFromVersion: pack.legacyAdapted ? 1 : null,
     };
   } catch (error) {
-    return {
-      ok: false,
-      error: error instanceof Error ? error.message : 'Invalid content pack.',
-    };
+    const detail = error instanceof Error ? error.message : 'Invalid content pack.';
+    // Second pass, sheet 8, rows 832 and 833: the reader is told what they can do; `detail` keeps the reason for the log.
+    console.warn('[contentPacks] the pack was refused:', detail);
+    return { ok: false, error: refusalWords(detail), detail };
   }
 }
 

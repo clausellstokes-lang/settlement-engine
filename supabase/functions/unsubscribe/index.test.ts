@@ -32,8 +32,14 @@ scopedEnv.test("GET renders confirmation and never mutates", async () => {
   const stub = client();
   const response = await handleUnsubscribe(request("GET"), { client: () => stub.value as never });
   assertEquals(response.status, 200);
-  assertEquals((await response.text()).includes("Confirm"), true);
+  assertEquals((await response.text()).includes("You will get no more emails about new features."), true);
   assertEquals(stub.calls.length, 0);
+});
+
+scopedEnv.test("the words stand on the paper: no box around them", async () => {
+  const stub = client();
+  const html = await (await handleUnsubscribe(request("GET"), { client: () => stub.value as never })).text();
+  assertEquals(/main\{[^}]*(border|background|box-shadow|radius)/.test(html), false);
 });
 
 scopedEnv.test("POST invokes the opt-out-only token RPC with fixed arguments", async () => {

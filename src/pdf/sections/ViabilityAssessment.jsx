@@ -178,7 +178,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
           <Text style={{ ...type.label, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
             ACTIVE ISSUES · {issues.length}
           </Text>
-          {issues.map((iss, i) => (
+          {orderByName(issues, (iss) => String(iss?.title || '')).map((iss, i) => (
             <IssueRow key={`iss-${i}`} iss={iss} idx={i} lead={viabilityHeadline(v)} />
           ))}
         </View>
@@ -193,7 +193,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
                 WARNINGS
               </Text>
               <BulletList
-                items={warnings}
+                items={orderByName(warnings, (w) => housed(noteText(w)))}
                 tone="warn"
                 bullet="•"
                 itemRender={(w) => housed(noteText(w))}
@@ -207,7 +207,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
                 STRUCTURAL VIOLATIONS
               </Text>
               <BulletList
-                items={violations}
+                items={orderByName(violations, (s) => noteText(s))}
                 tone="bad"
                 bullet="×"
                 itemRender={(s) => noteText(s)}
@@ -362,3 +362,4 @@ function formatVal(val) {
 }
 
 export default ViabilityAssessment;
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

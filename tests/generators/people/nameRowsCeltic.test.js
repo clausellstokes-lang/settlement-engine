@@ -8,10 +8,11 @@
  * name's parts, its family as `familyNameOf` reads it, and a father's or a byname's later mention its given name whole.
  */
 // RE-AIMED 2026-12-21 by NAMES 4 (the owner's order of 18:39 UTC on 2026-12-20 and words of 05:54 UTC on 2026-12-21): the daughter's "Ní" is written "Ni";
-// the mark "the Younger" is "Og" on a Gael and "Fychan" on a Welsh-named man. Every assertion kept.
+// the mark "the Younger" is "Óg" on a Gael and "Fychan" on a Welsh-named man. Every assertion kept.
 import { describe, expect, it } from 'vitest';
 import * as maker from '../../../src/generators/people/nameMaker.js';
 import { NAME_FORM_ROWS } from '../../../src/data/people/nameFormRows.js';
+import { BRITTONIC_BLOCK_POOLS } from '../../../src/data/people/nameFormPoolsCeltic.js';
 import { readNameParts } from '../../../src/data/people/nameParts.js';
 import { familyNameOf } from '../../../src/domain/voices/roots.js';
 
@@ -21,8 +22,12 @@ const GREAT = ["O'Brien", 'MacCarthy', "O'Connor", "O'Neill", "O'Sullivan", "O'F
   "O'Rourke", 'MacDermot', "O'Dowd", "O'Toole", 'MacMurrough', "O'Kennedy", "O'Carroll", "O'Driscoll", "O'Grady", "O'Callaghan",
   "O'Donovan", "O'Donoghue", 'MacGillycuddy', "O'Shea", "O'Connell", 'MacMahon', "O'Molloy", "O'Kearney", "O'Hagan", "O'Donnelly",
   "O'Devlin", "O'Gormley", 'MacCawell', 'MacDonlevy'];
-const HELD_OUT = ['Liam', 'Seamus', 'Connor', 'Nuada', 'Hugh', 'Saoirse', 'Aisling', 'Morrigan', 'Tailtiu', 'Clíodhna', 'Fiona'];
+const HELD_OUT = ['Liam', 'Séamus', 'Connor', 'Nuada', 'Hugh', 'Saoirse', 'Aisling', 'Morrígan', 'Tailtiu', 'Clíodhna', 'Fiona'];
 const make = (/** @type {Record<string, any>} */ over) => maker.makeName({ culture: 'celtic', gender: 'male', given: 'Cormac', second: 'Today', value: 0.5, id: 'npc_x', tier: 'town', ...over });
+/** a town of each people (NAMES WIRE 4: one people a town) */
+const birthOf = (/** @type {string} */ people) => String(Array.from({ length: 200 }, (_, i) => `celtic-${i}`).find((b) => maker.peopleOfTown(NAME_FORM_ROWS.celtic, b) === people));
+const GAELIC = birthOf('gaelic'); const WELSH = birthOf('brittonic');
+const WELSH_FATHERS = BRITTONIC_BLOCK_POOLS.brittonic.fathers.join('|');
 const value = (/** @type {number} */ i) => ((i * 7919) % 10007) / 10007;
 
 describe('the Celtic-inspired row: the guarantee', () => {
@@ -30,21 +35,22 @@ describe('the Celtic-inspired row: the guarantee', () => {
     const seen = new Set();
     for (let i = 0; i < 6000; i += 1) {
       const title = ['the miller', 'the guild master', 'the abbess', 'the potter'][i % 4];
-      const w = make({ id: `w${i}`, value: value(i), gender: 'female', given: i % 7 ? 'Sorcha' : 'Olwen', title, lordSeat: i % 2 ? 'MacCarthy' : null, tier: i % 3 ? 'town' : 'hamlet' });
-      const m = make({ id: `m${i}`, value: value(i), given: i % 7 ? 'Cormac' : 'Owen', title, lordSeat: i % 2 ? 'MacCarthy' : null, tier: i % 3 ? 'town' : 'hamlet' });
+      const birth = i % 5 ? GAELIC : WELSH; // RE-AIMED 2026-12-22 by NAMES WIRE 4 (one people a town): four towns in five the Gaels', one the Welsh
+      const w = make({ birth, id: `w${i}`, value: value(i), gender: 'female', given: i % 7 ? 'Sorcha' : 'Olwen', title, lordSeat: i % 2 ? 'MacCarthy' : null, tier: i % 3 ? 'town' : 'hamlet' });
+      const m = make({ birth, id: `m${i}`, value: value(i), given: i % 7 ? 'Cormac' : 'Owen', title, lordSeat: i % 2 ? 'MacCarthy' : null, tier: i % 3 ? 'town' : 'hamlet' });
       const words = w.name.split(' ');
       expect(words.some((x) => /^(O'|Mac)\p{Lu}/u.test(x))).toBe(false);
       expect(words).not.toContain('mac'); expect(words).not.toContain('ap');
       expect(m.name.split(' ').some((x) => /^(Ni|ingen|ferch)$|^Nic\p{Lu}/u.test(x))).toBe(false);
-      if (['kindred', 'lordsKin', 'tradeInherited'].includes(String(w.form))) { expect(w.name).toMatch(/ (Ni \p{Lu}|Nic\p{Lu})/u); seen.add(`${w.form}`); }
+      if (['kindred', 'lordsKin', 'tradeInherited'].includes(String(w.form))) { expect(w.name).toMatch(/ (Ní \p{Lu}|Nic\p{Lu})/u); seen.add(`${w.form}`); }
       if (w.form === 'father') { expect(w.name).toMatch(/ (ingen|ferch) /); seen.add(w.name.includes(' ferch ') ? 'ferch' : 'ingen'); }
     }
     expect([...seen].sort()).toEqual(['ferch', 'ingen', 'kindred', 'lordsKin', 'tradeInherited']);
     for (let i = 0; i < 200; i += 1) {
       const queen = make({ id: `q${i}`, value: value(i), gender: 'female', houseKey: 'Royal seat', title: 'the monarch', seat: "O'Brien", noblePower: 'Royal Authority' });
       const king = make({ id: `k${i}`, value: value(i), houseKey: 'Royal seat', title: 'the monarch', seat: 'MacCarthy', noblePower: 'Royal Authority' });
-      if (!NAME_FORM_ROWS.celtic.pools.brittonic.givens.includes(readNameParts(queen.name).given)) expect(queen.name).toMatch(/^\S+( \S+)? Ni Brien$/);
-      if (!NAME_FORM_ROWS.celtic.pools.brittonic.givens.includes(readNameParts(king.name).given)) expect(king.name).toMatch(/^\S+( \S+)? MacCarthy( Og)?$/);
+      if (!NAME_FORM_ROWS.celtic.pools.brittonic.givens.includes(readNameParts(queen.name).given)) expect(queen.name).toMatch(/^\S+( \S+)? Ní Brien$/);
+      if (!NAME_FORM_ROWS.celtic.pools.brittonic.givens.includes(readNameParts(king.name).given)) expect(king.name).toMatch(/^\S+( \S+)? MacCarthy( Óg)?$/);
     }
   });
 
@@ -69,7 +75,7 @@ describe('the Celtic-inspired row: the guarantee', () => {
     let high = 0; let highGreat = 0;
     for (let i = 0; i < 6000; i += 1) {
       const noble = make({ id: `n${i}`, value: value(i), houseKey: 'Noble governor', title: 'the governor', seat: "O'Neill", noblePower: 'Noble Governorship' });
-      if (!NAME_FORM_ROWS.celtic.pools.brittonic.givens.includes(readNameParts(noble.name).given)) expect(noble.name).toMatch(/ O'Neill( Og)?$/);
+      if (!NAME_FORM_ROWS.celtic.pools.brittonic.givens.includes(readNameParts(noble.name).given)) expect(noble.name).toMatch(/ O'Neill( Óg)?$/);
       for (const title of ['the miller', 'the guild master', 'the potter']) {
         const lord = make({ id: `c${i}${title}`, value: value(i), title, lordSeat: 'MacCarthy', tier: 'village' });
         const g = great(lord.name);
@@ -101,16 +107,17 @@ describe('the Celtic-inspired row: the guarantee', () => {
   it('a Welsh-named person bears no Gaelic kindred\'s name, a noble too: the father\'s name with "ap" or an epithet', () => {
     let welsh = 0;
     for (let i = 0; i < 6000; i += 1) {
-      const over = { id: `y${i}`, value: value(i), lordSeat: 'MacCarthy' };
+      const over = { birth: WELSH, id: `y${i}`, // RE-AIMED 2026-12-22 by NAMES WIRE 4 (one people a town): the Welsh stand in a Welsh town
+        value: value(i), lordSeat: 'MacCarthy' };
       for (const o of [{ title: 'the miller' }, { title: 'the guild master', gender: 'female' }, { houseKey: 'Noble governor', title: 'the governor', seat: "O'Neill", noblePower: 'Noble Governorship' }]) {
         const { name, form } = make({ ...over, ...o });
         const given = readNameParts(name).given;
-        if (!NAME_FORM_ROWS.celtic.pools.brittonic.givens.includes(given)) continue;
+        expect(NAME_FORM_ROWS.celtic.pools.brittonic.givens, name).toContain(given);
         welsh += 1;
         expect(['father', 'nickname', 'tradeOwn', 'alone']).toContain(form);
         // RE-AIMED 2026-12-21 by NAMES WIRE 2: the Welsh fathers 3 to 12, by exactly the 9 rows wired (the owner's order to quadruple the pools)
-        if (form === 'father') expect(name).toMatch(/^\S+ (ap|ferch) (Owain|Gwalchmai|Gwrtheyrn|Madog|Gruffydd|Iorwerth|Einion|Hywel|Cadwgan|Meurig|Rhys|Ieuan)( Fychan)?$/);
-        expect(name).not.toMatch(/O'|Mac|Ni |Nic| mac | ingen /);
+        if (form === 'father') expect(name).toMatch(new RegExp(`^\\S+ (ap|ferch) (${WELSH_FATHERS})( Fychan)?$`)); // NAMES WIRE 4: any of the Welsh men, 12 to 72
+        expect(name).not.toMatch(/O'|Mac|Ní |Nic| mac | ingen /);
       }
     }
     expect(welsh).toBeGreaterThan(200);

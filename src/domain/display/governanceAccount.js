@@ -26,7 +26,7 @@
  */
 import { rulingChainOf } from '../dossier/powerStrata.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { powerNameWithArticle, powerSentenceName, withPossessiveTurned } from './powerSentenceName.js';
-import { seatKeeperOf } from '../people/seatKeeper.js'; import { governmentPersonOf } from '../../data/people/governmentPerson.js';
+import { seatKeeperOf } from '../people/seatKeeper.js';
 import { drawDeclared, resolveDeclared } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 import { textOf } from '../facts/textOf.js';
@@ -128,7 +128,7 @@ export function legitimacyCausesOf(breakdown, adverse, safetyLabel = null) {
 // `dossier/faithReading.js` reaches no `factsOf` through this file); re-exported here for every caller of this path.
 import { pluralPowerName } from './pluralPowerName.js';
 import { seatPowerOf } from '../seat/governmentRecord.js';
-import { printedRuleNameOf, seatOfRecord } from '../seat/seatRead.js';
+import { ruleSaidOf, seatOfRecord } from '../seat/seatRead.js';
 import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b R1: a renamed power's stored occupier verdict
 
 /**
@@ -325,13 +325,12 @@ export function governanceAccountOf(settlement, opts = {}) {
   if (!s) return null;
   const chain = rulingChainOf(/** @type {import('../dossier/powerStrata.js').RulingChainSettlement} */ (/** @type {unknown} */ (s)));
   // the government governs; the power in the seat is who the others' ties are with (one name on a record never folded)
-  const governing = printedRuleNameOf(s, () => text(chain.power?.name));
+  const { name: governing, person, ofPerson } = ruleSaidOf(s, () => text(chain.power?.name));
   if (!governing) return null;
   const inSeat = seatOfRecord(s) ? seatPowerOf(/** @type {import('../seat/governmentRecord.js').SeatedSettlement} */ (/** @type {unknown} */ (s))) : governing;
   const place = text(s.name) || 'this place';
   const ruler = powerNameInProse(governing);
-  // "the Warrior Queen" is the one who rules, not a body with a seat: never "it", and the seat is one sentence with the ruler's own name
-  const person = governmentPersonOf(governing);
+  // "the Warrior Queen" is the one who rules, not a body with a seat (`ofPerson`): the seat is one sentence with the ruler's own name
   const sentences = [];
   const seed = String(pickKeyOf(s, s._seed ?? s.id ?? s.name ?? ''));
   /** @param {string} slot @param {number} n */
@@ -356,8 +355,8 @@ export function governanceAccountOf(settlement, opts = {}) {
     const role = text(chain.npc.role);
     const who = role ? `${text(chain.npc.name)}, ${role},` : text(chain.npc.name);
     const whoEnd = role ? `${text(chain.npc.name)}, ${role}` : text(chain.npc.name);
-    const i = person ? 0 : pick('seat', 3);
-    if (person) sentences.push(underOccupation(5, { ...slots, who }) ?? [`${who} rules ${place}.`, `${place} is ruled by ${whoEnd}.`][pick('seat', 2)]);
+    const i = ofPerson ? 0 : pick('seat', 3);
+    if (ofPerson) sentences.push(underOccupation(5, { ...slots, who }) ?? [`${who} rules ${place}.`, `${place} is ruled by ${whoEnd}.`][pick('seat', 2)]);
     else sentences.push(underOccupation(i, { ...slots, who, whoEnd }) ?? [
       `${place} is governed by ${ruler}. ${who} holds its seat.`,
       `${who} holds the seat of ${ruler}. ${capFirst(ruler)} governs ${place}.`,
@@ -376,8 +375,8 @@ export function governanceAccountOf(settlement, opts = {}) {
     // (people/seatKeeper.js :: seatKeeperOf); where one keeps the seat the power is not headless, and the tab's seat row
     // already names the keeper, so the sentence is left out rather than said twice.
     if (claimants.length) sentences.push(`${listOf(claimants)} ${claimants.length === 1 ? 'contends' : 'contend'} for it.`);
-    else if (!person && !seatKeeperOf(s)) sentences.push(underOccupation(3, slots) ?? `${capFirst(ruler)} governs without a head.`);
-  } else if (person) {
+    else if (!ofPerson && !seatKeeperOf(s)) sentences.push(underOccupation(3, slots) ?? `${capFirst(ruler)} governs without a head.`);
+  } else if (ofPerson) {
     sentences.push(`No one is named to the seat at ${place}.`);
   } else {
     sentences.push(underOccupation(4, slots) ?? `${place} is governed by ${ruler}. No one is named to its seat.`);

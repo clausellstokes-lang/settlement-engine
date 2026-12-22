@@ -189,7 +189,7 @@ describe('the advance pins the clock the screen reports against', () => {
     }));
 
     await act(async () => { await result.current.performAdvanceRealm(); });
-    expect(showToast).toHaveBeenCalledWith('success', expect.stringContaining('Realm advanced'));
+    expect(showToast).toHaveBeenCalledWith('success', 'Time advanced. Changes in the realm: 0.');
   });
 
   test('a cloud-pending advance still warns, gathered screen or not', async () => {

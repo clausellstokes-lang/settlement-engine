@@ -16,7 +16,9 @@ afterEach(() => cleanup());
 
 // STRICT I 1 (2026-12-16): the line moved with the strict pass (its table, row 42), one point a sentence.
 // FIXES 2, census row iv-32 (the twenty-third chair, Z-24 point 7): the apostrophe in its curly form, the site's one form.
-const GUIDE_LINE = "A forced institution is placed unless the world’s rules refuse it. Forced below its usual size, it keeps its own description, and the settlement’s other text might not mention it. Two forced institutions that usually exclude each other both stay.";
+// RE-AIMED (THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21)): the line as the long page says it, and beside it what overrules a force.
+const GUIDE_OVERRULED = 'Two things overrule you. A shipyard needs the sea, and no magical institution is placed while ';
+const GUIDE_LINE = 'A forced institution is placed whatever the size, even beside one it usually rules out. In a settlement too small for it, the rest of the dossier may not mention it.';
 
 describe('FORCED-A (3): what a forced institution does is said once, in the Guide', () => {
   it('the picker prints no help line of its own', () => {
@@ -30,5 +32,6 @@ describe('FORCED-A (3): what a forced institution does is said once, in the Guid
   it("the Guide's institutions section says it, word for word, once", () => {
     const guide = readFileSync(resolve(process.cwd(), 'src/components/HowToUse.jsx'), 'utf8');
     expect(guide.split(GUIDE_LINE).length - 1).toBe(1);
+    expect(guide.split(GUIDE_OVERRULED).length - 1).toBe(1);
   });
 });

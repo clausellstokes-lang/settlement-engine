@@ -68,6 +68,8 @@ function mountTab(props, editing, { overrides = writeShareVeil({}, []), shown = 
 }
 const eyes = () => screen.queryAllByRole('button', { name: /^(Show|Hide) / });
 
+/** RE-AIMED (row 695): a rumour's eye is named by its act alone, so it is found in the entry its rumour stands in. @param {string} telling @param {string} name */
+const eyeBeside = async (telling, name) => within(/** @type {HTMLElement} */ ((await screen.findByText(telling)).closest('[data-testid="town-rumor"]'))).findByRole('button', { name });
 describe('S: the Sharing page draws no rumours section', () => {
   test('a town with liftable rumours: no "Rumours & News" group, no rumour row, no eye of a rumour', async () => {
     expect(rows.length).toBeGreaterThan(1);
@@ -85,7 +87,7 @@ describe('S: the eye on the maker\'s own Rumours tab in Edit', () => {
     // RE-AIMED (O2, the owner's words of 2026-12-21: "Also remove the hide section in the picture. Each hide button should be the eye outline."): was one row a rumour (telling, heard, the state words 'Hidden from readers, by default'); now the eye stands in the
     // rumour's own entry (its telling and heard), closed, and no state words are drawn
     for (const r of rows) {
-      const eye = screen.getByRole('button', { name: `Show ${r.telling}` });
+      const eye = await eyeBeside(r.telling, 'Show this rumour');
       const line = /** @type {HTMLElement} */ (eye.closest('[data-testid="town-rumor"]'));
       expect(within(line).getByText(r.telling)).toBeTruthy();
       expect(within(line).getByText(r.heard)).toBeTruthy();
@@ -95,7 +97,7 @@ describe('S: the eye on the maker\'s own Rumours tab in Edit', () => {
   });
   test('an eye lifts a rumour: the overrides alone are written, one row shown; nothing saved, nothing pressed', async () => {
     mountTab({}, true);
-    fireEvent.click(await screen.findByRole('button', { name: `Show ${rows[0].telling}` }));
+    fireEvent.click(await eyeBeside(rows[0].telling, 'Show this rumour'));
     await waitFor(() => expect(sent.filter((x) => x.write === 'settlements').length).toBe(1));
     const w = sent.find((x) => x.write === 'settlements');
     expect(w.keys.filter((/** @type {string} */ k) => k !== 'gallery_updated_at')).toEqual(['gallery_member_overrides']);
@@ -123,7 +125,7 @@ describe('S, READER 2\'s fault: the press saves the save\'s own stored record, n
     test(`${name}: a take-back writes the stored record, its stamp composed from it`, async () => {
       const copy = { ...town, name: 'ZQ NARRATED COPY' };
       mountTab({}, true, { overrides: writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]), shown: shown === 'copy' ? copy : town });
-      fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
+      fireEvent.click(await eyeBeside(rows[0].telling, 'Hide this rumour'));
       await waitFor(() => expect(sent.some((x) => x.write === 'settlements' && x.keys.includes('data'))).toBe(true), { timeout: 60_000 });
       const data = sent.find((x) => x.write === 'settlements' && x.keys.includes('data')).patch.data;
       const { publicProse, ...written } = data;

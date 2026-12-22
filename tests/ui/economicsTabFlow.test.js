@@ -679,7 +679,7 @@ describe('DESK-ECON2 — the mounted positions are DRAWS, not citations', () => 
     // The village tier expects food, healing and equipment; this town keeps two of the
     // three, so the DATUM the sentence bands is on the page beside it, said ONCE, in the
     // Not-available line (RS-15: the "1 missing" header chip that also said it is cut).
-    expect(pub.container.textContent).toContain('Not available for a village: Healing.');
+    expect(pub.container.textContent).toContain('Not available for a village: Healing and faith.');
     // anchored: the line above proves this public render carries its Not-available line.
     expect(pub.container.textContent).not.toContain('1 missing');
   });
@@ -959,7 +959,7 @@ describe('DeskLines — the name props reach the real call sites, non-vacuously'
 
 /**
  * DAILY LIFE, CONSOLIDATED (chair rulings D1, D3+D6, X-1, X-3; 2026-10-30). The anchor strip
- * carries the four facts no other page owns (Food, Access, Culture, Active stress); the
+ * carries the four facts no other page owns (Food, Trade route, Culture, Active crisis); the
  * stress is said once, as its own anchor; the unsaved hint and the empty state are one plain
  * line; the product marketing is gone.
  */
@@ -970,15 +970,15 @@ describe('DAILY LIFE — the four anchors, no offer line, no marketing', () => {
     stress: [{ type: 'mass_migration', label: 'Mass Migration' }],
   });
 
-  test('the strip carries Food, Access, Culture and Active stress, and nothing the Overview or Power owns', () => {
+  test('the strip carries Food, Trade route, Culture and Active crisis, and nothing the Overview or Power owns', () => {
     useStore.setState({ campaigns: [] });
     const text = render(e(DailyLifeTab, { settlement: STRESSED(), publicDossier: true })).container.textContent;
-    for (const label of ['Food', 'Access', 'Culture', 'Active stress']) expect(text).toContain(label);
-    expect(text).toContain('Mass Migration');
+    for (const label of ['Food', 'Trade route', 'Culture', 'Active crisis']) expect(text).toContain(label);
+    expect(text).toContain('Mass migration');
     // Said once: the anchor, never again as a Safety suffix.
-    expect(text.split('Mass Migration').length - 1).toBe(1);
+    expect(text.split('Mass migration').length - 1).toBe(1);
     for (const gone of ['Settlement', 'Economy', 'Safety', 'Governed by', 'Terrain', 'Defense', 'Magic']) {
-      expectAbsentWithAnchor(text, gone, 'Active stress', `the ${gone} anchor (D1)`);
+      expectAbsentWithAnchor(text, gone, 'Active crisis', `the ${gone} anchor (D1)`);
     }
   });
 
@@ -991,7 +991,7 @@ describe('DAILY LIFE — the four anchors, no offer line, no marketing', () => {
       const text = container.textContent;
       expect(container.querySelectorAll('[data-testid="daily-life-offer"]')).toHaveLength(0);
       for (const gone of ['Ordinary life here in prose', 'Save this settlement', 'Generate Daily Life', 'Opus-grade', 'evocative', 'five paragraphs', 'Five paragraphs', 'What is daily life like here?', 'Anchor facts above remain available']) {
-        expectAbsentWithAnchor(text, gone, 'Active stress', 'the offer and the D3/D6 marketing');
+        expectAbsentWithAnchor(text, gone, 'Active crisis', 'the offer and the D3/D6 marketing');
       }
       cleanup();
     }
@@ -1178,7 +1178,7 @@ describe('writer reach — the facts the folded sections carried stay on a page'
     };
     const text = render(e(ResourcesTab, { settlement: town, publicDossier: true })).container.textContent;
     expect(text).toContain('Draws on: grazing land');
-    expect(text).toContain('Draws on: sheep, grazing land');
-    expect(text).toContain('Draws on: livestock, game');
+    expect(text).toContain('Draws on: grazing land, sheep');
+    expect(text).toContain('Draws on: game, livestock');
   });
 });

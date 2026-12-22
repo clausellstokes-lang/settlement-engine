@@ -176,7 +176,7 @@ scopedEnv.test("the sweep's own call is admitted: one warning leaves for its rec
   assertEquals((await res.json()).ok, true);
   assertEquals(sent.length, 1);
   assertEquals(sent[0].to, 'dm@example.com');
-  assertStringIncludes(sent[0].text, 'deleted after 2026-07-10.');
+  assertStringIncludes(sent[0].text, 'deleted after 10 July 2026.');
   assertStringIncludes(sent[0].text, 'Hello there,');
   assertEquals(/\{\w+\}/.test(sent[0].subject + sent[0].text), false);
   // The secret's way in consumes no visitor's budget.
@@ -271,6 +271,13 @@ scopedEnv.test('the date is held to its shape: free text, a false day or any oth
   const res = await handleSendEmail(sweepPost(warningBody({})), deps);
   assertEquals(res.status, 400);
   assertEquals(sent.length, 0);
+});
+
+scopedEnv.test('the date is printed written out', async () => {
+  const { deps, sent } = makeDeps();
+  const res = await handleSendEmail(sweepPost(warningBody({ retentionUntil: '2027-01-04' })), deps);
+  assertEquals(res.status, 200);
+  assertStringIncludes(sent[0].text, 'deleted after 4 January 2027.');
 });
 
 scopedEnv.test('keys beyond the date are dropped: the greeting is never the caller\'s', async () => {

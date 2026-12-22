@@ -29,8 +29,8 @@ describe('DeityEffectPreview — renders from a draft (single source)', () => {
     const { container } = render(<DeityEffectPreview draft={draft} />);
     const text = container.textContent;
     // Engine couplings (from describeDeityEffects — never hand-copied).
-    expect(text).toMatch(/exposes corruption/i);
-    expect(text).toMatch(/strengthens law and order/i);
+    expect(text).toMatch(/institutions expose corruption/i);
+    expect(text).toMatch(/lawful god strengthens order/i);
     expect(text).toMatch(/anchors religious authority/i);
     expect(text).toMatch(/magic legality/i);
     // Stance geometry (good ⇒ consolidated against evil).
@@ -44,8 +44,8 @@ describe('DeityEffectPreview — renders from a draft (single source)', () => {
   it('an evil · chaotic draft renders the transactional stance + mandate-undercut synergy', () => {
     const { container } = render(<DeityEffectPreview draft={{ alignmentAxis: 'evil', lawAxis: 'chaotic', rankAxis: 'cult' }} />);
     const text = container.textContent;
-    expect(text).toMatch(/lets corruption take root/i);
-    expect(text).toMatch(/tolerates corruption/i);          // chaotic law line
+    expect(text).toMatch(/corruption can take root/i);
+    expect(text).toMatch(/people put up with more corruption/i);          // chaotic law line
     expect(text).toMatch(/cooperate only transactionally/i); // evil stance
     expect(text).toMatch(/Undercuts a traditional ruler/i);
   });

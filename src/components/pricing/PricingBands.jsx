@@ -192,7 +192,7 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
             ))}
           </tr>
         </tbody>
-        {ENTITLEMENT_LADDER.map((group) => (
+        {orderByName(ENTITLEMENT_LADDER, (group) => areas[group.area] || group.area).map((group) => (
           <tbody key={group.area}>
             <tr className="sg-group">
               <th scope="rowgroup" colSpan={3}>
@@ -214,7 +214,7 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
                 <td colSpan={3}>{tp('band2.serviceLine')}</td>
               </tr>
             )}
-            {group.rows.filter((row) => !LADDER_ROWS_NOT_PRINTED.includes(row.id)).map((row) => (
+            {orderByName(group.rows.filter((row) => !LADDER_ROWS_NOT_PRINTED.includes(row.id)), (row) => rowLabels[row.id] || row.id).map((row) => (
               <tr key={row.id}>
                 <th scope="row">
                   {rowLabels[row.id] || row.id}
@@ -278,8 +278,10 @@ export function SurveyorBand() {
 export function TaskMenu() {
   // The pack whose price per credit the dollar figures use (`approxDollarsForCredits`): the starter pack.
   const starterPack = Object.values(getActivePacks()).find((p) => p.tier === 'starter') || Object.values(getActivePacks())[0];
-  const rows = Object.entries(SURVEYOR_SURFACE.taskCosts).filter(([key]) => !TASKS_NOT_PRINTED.includes(key));
   const taskNames = tp('band3.taskMenu.tasks') || {};
+  // Fewest credits first, the price printed on each row; equal prices A to Z (LISTS 159).
+  const rows = Object.entries(SURVEYOR_SURFACE.taskCosts).filter(([key]) => !TASKS_NOT_PRINTED.includes(key))
+    .sort(([a, x], [b, y]) => x - y || compareNames(taskNames[a] || a, taskNames[b] || b));
   return (
     <>
       <h3 id="task-menu" className="pr-h3-gap">{tp('band3.taskMenu.heading')}</h3>
@@ -335,3 +337,4 @@ export function PricingFaq() {
     </section>
   );
 }
+import { compareNames, orderByName } from '../../design/organic/lookOrder.js'; // LISTS 29; at the end of the file, so no cited line moves
