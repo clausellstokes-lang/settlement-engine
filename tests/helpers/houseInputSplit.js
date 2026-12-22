@@ -16,7 +16,7 @@
  * run at a base that predates the fact; this arm reads the fact (run at a base, it counts what that base never asked).
  */
 import { resourceGapLines } from '../../src/domain/display/validationOnPage.js';
-import { institutionDisplayName } from '../../src/domain/display/institutionDisplayName.js';
+import { institutionDisplayNameStraightIn } from '../../src/domain/display/institutionDisplayNameShown.js';
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
 import { isMaterializedCustomContent } from '../../src/domain/content/customContentSemanticAuthority.js';
 import { RESOURCE_CHAINS } from '../../src/data/goods/chains.js';
@@ -37,10 +37,12 @@ const arr = (x) => (Array.isArray(x) ? x : []);
  */
 export function houseInputSplits(record, { rungHeads = ['sawmill'] } = {}) {
   const lines = resourceGapLines(record).map((l) => String(l.impact));
+  // the house as its people call it, the name the page's own line prints (a caravanserai is a merchants' hostel in most cultures)
+  const nameInTown = (/** @type {unknown} */ name) => institutionDisplayNameStraightIn(arr(record?.institutions).find((i) => i?.name === name) || { name }, record);
   // RE-KEYED BY IDENTITY (BAR8-J-ROWS G1, 2026-11-17): the page says no input reaches a house by its general gap line, or, for a
   // house whose supply story has its own line (worked out on its spent ground; the failed venture), by that line alone: the
   // general line beside it is struck (one house, one material, one line)
-  const said = (/** @type {string} */ l) => l.match(/^No .+ reach(?:es)? the (.+)\.$/)?.[1] ?? l.match(/^The (.+?) (?:is|are) (?:worked out|failing):/)?.[1] ?? l.match(/^The (.+?) stands? abandoned\b/)?.[1];
+  const said = (/** @type {string} */ l) => l.match(/^No .+ reach(?:es)? the (.+)\.$/)?.[1] ?? l.match(/^The (.+?) (?:is|are) (?:worked out\.$|failing:)/)?.[1] ?? l.match(/^The (.+?) stands? abandoned\b/)?.[1];
   const reached = new Set(lines.map(said).filter(Boolean).map((h) => String(h).toLowerCase()));
   /** @type {Array<{ house: string, chain: string, lines: string[] }>} */
   const out = [];
@@ -48,7 +50,7 @@ export function houseInputSplits(record, { rungHeads = ['sawmill'] } = {}) {
   for (const g of arr(record?.resourceAnalysis?.gaps)) {
     if (!g?.institution || g.kind !== 'missing' || seen.has(g.institution)) continue;
     seen.add(g.institution);
-    const shown = String(institutionDisplayName(g.institution) || g.institution).replace(/^access to (?:an? )?/i, '').replace(/\s*\([^)]*\)/g, '').trim().toLowerCase();
+    const shown = String(nameInTown(g.institution) || g.institution).replace(/^access to (?:an? )?/i, '').replace(/\s*\([^)]*\)/g, '').trim().toLowerCase();
     if (!reached.has(shown)) out.push({ house: String(g.institution), chain: String(g.chain), lines });
     const made = /** @type {RegExp | undefined} */ (/** @type {Record<string, RegExp>} */ (OUTPUTS)[g.institution]);
     const es = record?.economicState || {};
@@ -65,7 +67,7 @@ export function houseInputSplits(record, { rungHeads = ['sawmill'] } = {}) {
     if (!chains.length || chains.some(([key, c]) => houseInputAtHand(record, key, inst, c) !== 'missing')) continue;
     const exploited = arr(record?.resourceAnalysis?.exploitation?.fullyExploited).concat(arr(record?.resourceAnalysis?.exploitation?.partiallyExploited));
     if (chains.some(([, c]) => exploited.some((x) => x?.rawResource === c.rawResource))) continue; // a chain worked here: the gap writer's own rule
-    const shown = String(institutionDisplayName(name) || name).replace(/^access to (?:an? )?/i, '').replace(/\s*\([^)]*\)/g, '').trim().toLowerCase();
+    const shown = String(nameInTown(name) || name).replace(/^access to (?:an? )?/i, '').replace(/\s*\([^)]*\)/g, '').trim().toLowerCase();
     if (!reached.has(shown)) out.push({ house: name, chain: `rung of ${chains.map(([k]) => k).join(',')}`, lines });
   }
   return out;
