@@ -208,6 +208,7 @@ function makeStub(
         calls.profileUpdates.push(vals);
         const chain: Record<string, unknown> = {
           eq: () => chain, is: () => Promise.resolve({ error: null }),
+          select: () => Promise.resolve({ data: [{}], error: null }),
           then: (res: (v: { error: null }) => unknown) => res({ error: null }),
         };
         return chain;
@@ -1794,7 +1795,7 @@ function makeDossierStub(cfg: {
           update: (vals: Record<string, unknown>) => ({
             eq: (_col: string, val: string) => {
               binds.push({ vals, token: val });
-              return Promise.resolve({ error: null });
+              return { select: () => Promise.resolve({ data: [{ checkout_token: val }], error: null }) }; // the row it was bound on
             },
           }),
         };

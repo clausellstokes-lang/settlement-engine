@@ -87,8 +87,9 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
           : { data: rows[0] ?? null, error: null });
       },
       then: (done: (v: unknown) => unknown, no?: (e: unknown) => unknown) => Promise.resolve(refused() ? REFUSED : { data: run(), error: null }).then(done, no),
-      upsert: (row: Row) => {
-        if (!(tables[table] ??= []).some((r) => row.event_key != null && r.event_key === row.event_key)) tables[table].push({ status: 'paid', ...row });
+      upsert: (row: Row, o: { onConflict: string }) => {
+        if (refuse.delete(`insert ${table}`)) return Promise.resolve(REFUSED);
+        if (!(tables[table] ??= []).some((r) => r[o.onConflict] === row[o.onConflict])) tables[table].push(table === 'money_events' ? { status: 'paid', ...row } : { ...row });
         return Promise.resolve({ data: null, error: null });
       },
     };
@@ -689,4 +690,87 @@ scopedEnv.test('a referral\'s reward to an account that is closed makes nothing 
   await deliver(w, p.billed);
   assertEquals([made, w.standing(THEM).customer], [[], null]);
   assertEquals(w.tables.credit_ledger.filter((r) => r.source === 'referral_reward').map((r) => r.user_id), [ME]);
+});
+
+// ── The mark of a token that was paid with ───────────────────────────────────
+scopedEnv.test('a paid purchase of a PDF leaves its mark on its token, whether or not a settlement was sent with it', async () => {
+  const token = 't'.repeat(40);
+  const buy = (over: Row) => ({ type: 'checkout.session.completed', object: { id: 'cs_1', payment_status: 'paid', amount_total: 299, currency: 'usd', payment_intent: 'pi_1',
+    metadata: { supabase_user_id: '', product: 'single_dossier', credits: '0', anonymous: 'true', checkout_token: token, save_id: '', ...over } } });
+  for (const over of [{}, { supabase_user_id: ME, anonymous: 'false' }, { supabase_user_id: ME, anonymous: 'false', save_id: 'save_1' }]) {
+    for (const sent of [[{ checkout_token: token, settlement: { name: 'Ashford' }, stripe_session_id: null }], []]) {
+      const w = makeWorld([FREE]);
+      w.tables.dossier_purchases = sent.map((r) => ({ ...r }));
+      const { rpc } = w.deps.adminClient();
+      w.deps.adminClient().rpc = (fn: string, args: Row) => fn === 'grant_dossier_entitlement' ? Promise.resolve({ data: { ok: true }, error: null }) : rpc(fn, args);
+      // A mark that could not be written is loud, and the notice again writes it.
+      for (const write of ['write dossier_purchases', ...(sent.length ? [] : ['insert dossier_purchases'])]) {
+        w.refuse.add(write);
+        await assertRejects(() => deliver(w, buy(over)), Error, 'refused once');
+      }
+      for (let i = 0; i < 2; i++) await deliver(w, buy(over));
+      assertEquals(w.tables.dossier_purchases, [{ checkout_token: token, settlement: sent.length ? { name: 'Ashford' } : null, stripe_session_id: 'cs_1' }]);
+    }
+  }
+});
+
+// ── The reads on the referral's road ─────────────────────────────────────────
+/** One granted referral; THEM is its referrer. */
+function referral(them: Row, me: Row = {}) {
+  const w = makeWorld([{ ...CARTOGRAPHER, ...me }, { id: THEM, ...them }]);
+  const client = w.deps.adminClient();
+  const { rpc } = client;
+  const answers: Record<string, unknown> = {
+    grant_referral: { ok: true, referral_id: 'r1', referrer_user_id: THEM },
+    record_referral_grant_detail: { ok: true },
+    clawback_referral: { ok: true, referral_id: 'r1', referrer_user_id: THEM, referee_user_id: ME, referrer_reward: 'free_month', referrer_coupon_applied: 'referral_free_month', referee_reward: null, referee_coupon_applied: null },
+  };
+  client.rpc = (fn: string, args: Row) => fn in answers ? Promise.resolve({ data: answers[fn], error: null }) : rpc(fn, args);
+  client.auth.admin.getUserById = () => Promise.resolve({ data: { user: { email: 'them@example.test' } }, error: null });
+  const at = { given: [] as string[], taken: [] as string[], beforeCustomer: () => {} };
+  Object.assign(w.deps.stripeClient, { coupons: { create: () => Promise.resolve({}) } });
+  Object.assign(w.deps.stripeClient.customers, {
+    create: () => { at.beforeCustomer(); return Promise.resolve({ id: 'cus_made' }); },
+    update: (id: string) => { at.given.push(id); return Promise.resolve({}); },
+    retrieve: (id: string) => Promise.resolve({ id, discount: { coupon: { id: 'referral_free_month' } } }),
+    deleteDiscount: (id: string) => { at.taken.push(id); return Promise.resolve({}); },
+  });
+  w.deps.referralEmailDispatch = () => Promise.resolve({ ok: true });
+  return { w, at };
+}
+
+scopedEnv.test('a reward whose earlier grant could not be read for is given: its referral was claimed once, and the log says it', async () => {
+  const { w } = referral({ is_founder: true, stripe_customer_id: 'cus_them' }, { is_founder: true });
+  const said: string[] = [];
+  const { rpc } = w.deps.adminClient();
+  // The first read of the ledger after the claim is the referral's own.
+  w.deps.adminClient().rpc = (fn: string, args: Row) => { if (fn === 'grant_referral') w.refuse.add('read credit_ledger'); return rpc(fn, args); };
+  await deliver(w, p.billed, said);
+  assertEquals(w.tables.credit_ledger.filter((r) => r.source === 'referral_reward').map((r) => [r.user_id, r.amount]), [[ME, 10], [THEM, 10]]);
+  assertEquals(said.filter((line) => line.includes('"stage":"earlier_grant_lookup"')).length, 1);
+});
+
+scopedEnv.test('a referrer whose standing customer could not be read is given nothing on another one, and the log says it', async () => {
+  const { w, at } = referral({ stripe_customer_id: null });
+  const said: string[] = [];
+  // Another request writes a customer meanwhile, and then the row cannot be read.
+  at.beforeCustomer = () => { w.tables.profiles[1].stripe_customer_id = 'cus_first'; w.refuse.add('read profiles after a write'); };
+  const { from } = w.deps.adminClient();
+  w.deps.adminClient().from = (table: string) => {
+    const q = from(table);
+    const { update } = q;
+    q.update = (vals: Row) => { const u = update(vals); const one = u.maybeSingle; u.maybeSingle = () => { if (vals.stripe_customer_id && w.refuse.delete('read profiles after a write')) w.refuse.add('read profiles'); return one(); }; return u; };
+    return q;
+  };
+  await deliver(w, p.billed, said);
+  assertEquals(at.given.includes('cus_made'), false);
+  assertEquals(said.filter((line) => line.includes('Referral customer lookup failed')).length, 1);
+});
+
+scopedEnv.test('a discount whose customer could not be read is not taken for gone: the log says it', async () => {
+  const { w, at } = referral({ stripe_customer_id: 'cus_them' });
+  const said: string[] = [];
+  w.refuse.add('read profiles');
+  await deliver(w, { type: 'invoice.payment_failed', object: { id: 'in_1' } }, said);
+  assertEquals([at.taken, said.filter((line) => line.includes('Referral customer lookup failed')).length], [[], 1]);
 });

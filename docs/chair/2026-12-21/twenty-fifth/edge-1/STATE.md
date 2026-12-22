@@ -39,8 +39,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - unit 3, more (A) HELD: a read that fails is loud and never taken for none. Eight reads: grantCreditsForSessionOnce (two),
   findUserIdForStripeCustomer (two), grantMonthlyAllowanceIfNeeded, ensureStripeCustomerForUser, applyReferralReward,
   removeReferralDiscountIfPresent. Where a code's seat or a referral was already taken once, a failed read is logged and the grant is still
-  made: no later notice would make it. Two cases red before it, four more hold what stood; seven plants red, taken out. No case of its own:
-  the three reads on the referral's road.
+  made: no later notice would make it. Two cases red before it, four more hold what stood; seven plants red, taken out. The three
+  on the referral's road have their cases with the token's mark, below.
 - unit 2, more (A and B, by the owner's decision of 2026-12-22) HELD: a returned or disputed bill takes back its own month's credits, and a
   plan's first bill the code's that its checkout gave. In 246 itself: a grant that ends with its period gives back what is unspent from
   itself, and only what was spent of it stands against the account, so no other month's credits move. The paid notice asks how its charge
@@ -64,9 +64,12 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - a bill of no plan, to somebody who has no account here, is heard and moves nothing. HELD. One case, red before it.
 - a referral's reward to an account that is closed makes nothing at the payment service. HELD. One case, red before it.
 - a settlement of up to 1024 KiB is sold (create-checkout). HELD. One case, red before it.
-- a token that was paid with takes no settlement any more (create-checkout, by the record of paid purchases, 108). HELD. One case, red before it;
-  tests/components/newTokenEachPurchase.test.jsx holds that the page makes a token for each purchase. Plants over this and the ten points
-  above: fifteen red, taken out.
+- a PDF's checkout token that was paid with takes no settlement any more. HELD. Its mark is its row in dossier_purchases (122): the webhook writes
+  the paid session on it, and makes the row where the purchase carried no settlement; the nightly sweep (purge_dossier_purchases, restated
+  in 246 from 122) empties a paid row and keeps it, and deletes an unpaid one as before; create-checkout refuses a token whose row is paid.
+  It takes the place of f96d182071, which read the record of 108. Four cases red before it; tests/components/newTokenEachPurchase.test.jsx
+  holds that the page makes a token at each press; ten plants red. The three reads on the referral's road have their cases with it, three
+  plants red. All taken out. verify-single-dossier answers an emptied row as one that was swept (run in scratch, both the same).
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
@@ -92,7 +95,6 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 ## LIMITS
 - Two presses at the same instant are closed here as well (the newest page alone stays), beyond the ruling's order; the payment service's own
   setting, one subscription a customer, stands on the launch list all the same.
-- The record of paid purchases (108) is written for a buyer without an account alone.
 
 ## NOT BUILT
 - The purchase list's row for a subscription that was already over when its checkout was heard: not written, as before.

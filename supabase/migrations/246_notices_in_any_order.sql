@@ -12,7 +12,13 @@
 -- since and nothing twice. A grant that ends with its period gives back what is unspent of it from itself, and only what
 -- was spent of it stands against the account: no other month's credits move.
 --
--- @rollback: restate system_clawback_credits from 190. No data moves either way.
+-- It restates purge_dossier_purchases(integer) from 122, its last body, its grants as 212 left them. A PDF's checkout
+-- token that was paid with keeps its row: after the window the settlement in it is taken out, and the row stays as a mark
+-- with nothing of the settlement in it. A row that was not paid is deleted as before. dossier_purchases.settlement may be
+-- null for it.
+--
+-- @rollback: restate system_clawback_credits from 190 and purge_dossier_purchases from 122; delete the rows of
+-- dossier_purchases whose settlement is null, then set the column not null. Until then no data moves either way.
 -- ----------------------------------------------------------------------------
 
 create or replace function public.system_clawback_credits(
@@ -178,3 +184,42 @@ grant execute on function public.system_clawback_credits(text, text) to service_
 
 comment on function public.system_clawback_credits(text, text) is
   'Service-role-only reversal of the credits one payment gave (190, restated in 246). The key is a checkout session (its pack and its redeem code), the payment of an automatic reload, or the bill of a plan''s month. Each grant is reversed once and in full, as an unallocated spend ledger row that names it (the balance may go negative; the debt nets against future grants); of a grant that ends with its period, what is unspent is taken from the grant itself by an allocated row, and only what was spent is unallocated; credit_transactions is mirrored, profiles.credits refreshed from ledger truth, admin_actions audited. A key that gave no credits reads no_pack_grant; one with nothing left to reverse reads already_clawed_back.';
+
+-- ── A paid token's mark ─────────────────────────────────────────────────────
+alter table public.dossier_purchases alter column settlement drop not null;
+
+create or replace function public.purge_dossier_purchases(
+  p_retention_seconds integer default 2592000   -- 30 days
+)
+returns integer
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_deleted integer := 0;
+  v_emptied integer := 0;
+begin
+  if p_retention_seconds is null or p_retention_seconds < 1 then
+    p_retention_seconds := 2592000;
+  end if;
+  delete from public.dossier_purchases
+    where created_at < now() - make_interval(secs => p_retention_seconds)
+      and stripe_session_id is null;
+  get diagnostics v_deleted = row_count;
+  -- Paid: the row stays, and nothing of the settlement stays in it.
+  update public.dossier_purchases
+     set settlement = null, byte_size = null
+    where created_at < now() - make_interval(secs => p_retention_seconds)
+      and stripe_session_id is not null
+      and settlement is not null;
+  get diagnostics v_emptied = row_count;
+  return v_deleted + v_emptied;
+end;
+$$;
+
+revoke all on function public.purge_dossier_purchases(integer) from public, anon, authenticated;
+grant execute on function public.purge_dossier_purchases(integer) to service_role;
+
+comment on function public.purge_dossier_purchases(integer) is
+  'Service-role-only nightly sweep of dossier_purchases (122, restated in 246): past the window an unpaid row is deleted, and a paid one is emptied of its settlement and kept as its checkout token''s mark. Answers how many rows it swept.';

@@ -298,18 +298,27 @@ scopedEnv.test('a settlement of up to a mebibyte is sold, and a larger one is re
   assertEquals([d.pages.length, d.tables.dossier_purchases.length], [1, 1]);
 });
 
-scopedEnv.test('a token that was paid with takes no settlement any more, whether or not what it carried is still kept', async () => {
+scopedEnv.test('a token that was paid with takes no settlement any more: signed in or not, while its settlement is kept and after', async () => {
   const token = 't'.repeat(40);
-  const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)))).map((b) => b.toString(16).padStart(2, '0')).join('');
-  for (const status of ['unclaimed', 'claimed', 'refunded']) {
-    const d = makeDoor();
-    d.tables.single_dossier_purchases = [{ stripe_session_id: 'cs_paid', checkout_token_hash: hash, status }];
-    for (const settlement of [{ name: 'Ashford' }, undefined]) assertEquals((await d.press({ product: 'single_dossier', checkoutToken: token, settlement }, false)).status, 400, status);
-    assertEquals([d.pages, d.tables.dossier_purchases], [[], []]);
-    assertEquals((await d.press({ product: 'single_dossier', checkoutToken: 'u'.repeat(40), settlement: { name: 'Ashford' } }, false)).status, 200);
+  const kept = { name: 'Ashford' };
+  for (const signedIn of [true, false]) {
+    for (const row of [{ settlement: kept }, { settlement: null }]) {
+      const d = makeDoor(MINE);
+      const paid = { checkout_token: token, stripe_session_id: 'cs_paid', ...row };
+      d.tables.dossier_purchases = [{ ...paid }];
+      for (const settlement of [kept, { name: 'Bramble' }, undefined]) {
+        assertEquals((await d.press({ product: 'single_dossier', checkoutToken: token, settlement }, signedIn)).status, 400);
+      }
+      assertEquals([d.pages, d.tables.dossier_purchases], [[], [paid]]);
+      // Another purchase has a token of its own.
+      assertEquals((await d.press({ product: 'single_dossier', checkoutToken: 'u'.repeat(40), settlement: kept }, signedIn)).status, 200);
+    }
   }
-  const d = makeDoor();
-  d.unread.add('single_dossier_purchases');
-  assertEquals((await d.press({ product: 'single_dossier', checkoutToken: token, settlement: { name: 'Ashford' } }, false)).status, 400);
-  assertEquals([d.pages, d.tables.dossier_purchases], [[], []]);
+  // Not paid yet, it opens a page again: turned back at the payment, a buyer is not turned away here.
+  const open = makeDoor();
+  for (let i = 0; i < 2; i++) assertEquals((await open.press({ product: 'single_dossier', checkoutToken: token, settlement: kept }, false)).status, 200);
+  const unread = makeDoor();
+  unread.unread.add('dossier_purchases');
+  assertEquals((await unread.press({ product: 'single_dossier', checkoutToken: token, settlement: kept }, false)).status, 400);
+  assertEquals([unread.pages, unread.tables.dossier_purchases], [[], []]);
 });

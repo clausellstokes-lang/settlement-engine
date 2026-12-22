@@ -3233,16 +3233,26 @@ async function dispatchStripeEvent(
         // settlement so verify-single-dossier can read it back keyed on the session.
         // Additive to the entitlement/voucher above and applies to BOTH signed-in
         // and anonymous buyers (the stash was written for any single_dossier that
-        // carried a settlement). Idempotent on replay (same session id → same row);
-        // a bind failure is non-fatal (the client-side stash remains the fallback).
+        // carried a settlement). Idempotent on replay (same session id → same row).
+        // The paid session on the row is also THE TOKEN'S MARK: create-checkout takes
+        // no settlement for it any more. So a purchase that carried none has a row
+        // without one, and a failure here is thrown on, and the event is sent again.
         const dossierToken = session.metadata?.checkout_token;
         if (dossierToken) {
-          const { error: bindErr } = await supabase
+          const { data: bound, error: bindErr } = await supabase
             .from('dossier_purchases')
             .update({ stripe_session_id: session.id })
-            .eq('checkout_token', dossierToken);
-          if (bindErr) {
-            console.warn(`[stripe-webhook] dossier session bind failed for token: ${bindErr.message}`);
+            .eq('checkout_token', dossierToken)
+            .select('checkout_token');
+          if (bindErr) throw new Error(`dossier session bind failed for token: ${bindErr.message}`);
+          if ((bound ?? []).length === 0) {
+            const { error: markErr } = await supabase
+              .from('dossier_purchases')
+              .upsert(
+                { checkout_token: dossierToken, settlement: null, stripe_session_id: session.id },
+                { onConflict: 'checkout_token', ignoreDuplicates: true },
+              );
+            if (markErr) throw new Error(`dossier token mark failed: ${markErr.message}`);
           }
         }
         console.log(`single_dossier purchased: session=${session.id}`);
