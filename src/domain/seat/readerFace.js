@@ -221,6 +221,8 @@ const nameOf = (name) => factionDisplayNameOf({ faction: name });
 const OTHER_NAME = Object.freeze({ Mages: 'Arcane', Arcane: 'Mages' });
 /** The words of a base power, by either of its names. @param {string} name */
 const powerWordsOf = (name) => basePowerWordsOf(name) ?? basePowerWordsOf(OTHER_NAME[name.trim().replace(/^the\s+/i, '')]);
+/** The base power the rows' words of the trade are written about, by either of its names: the server asks the same words. */
+const TRADES_OWN_POWER = /^(?:the )?(?:organi[sz]ed crime|thieves['\u2019] guild)$/i;
 /** A name that is also an ordinary word of a town's prose (the simpler base names): read by its exact capitals. @param {string} name */
 const isOrdinaryWord = (name) => powerWordsOf(name) !== null || /^(?:the )?(?:organi[sz]ed crime|thieves['\u2019] guild|arcane|elders|officials|occupiers)$/i.test(name);
 
@@ -670,8 +672,8 @@ function structureFaced(ps, h) {
   for (const k of ['legitimacyCrisis', 'crisisNote']) if (Object.hasOwn(row, k)) wears[k] = row[k];
   wears.isGoverning = true;
   wears.category = 'government';
-  // what a row says of the trade is said of the holder, where no other such power stands on the page
-  const saidOfHolder = h.crime && !rows.some((f) => isRec(f) && f !== row && !twins.includes(f) && f.hidden !== true && str(f.category).toLowerCase() === 'criminal');
+  // what a row says of the trade is said of the base power of that trade alone
+  const saidOfHolder = h.crime && !rows.some((f) => isRec(f) && f !== row && !twins.includes(f) && f.hidden !== true && TRADES_OWN_POWER.test(factionDisplayNameOf(f)));
   const factions = rows.filter((f) => !twins.includes(f)).map((each) => {
     if (each === row) return wears;
     const f = saidOfHolder && isRec(each) && typeof each.desc === 'string' ? withoutTradeNotes(each) : each;

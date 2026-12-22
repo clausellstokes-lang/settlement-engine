@@ -1000,9 +1000,9 @@ begin
     if r ? k then wears := wears || jsonb_build_object(k, r -> k); end if;
   end loop;
   wears := wears || '{"isGoverning": true, "category": "government"}'::jsonb;
-  -- what a row says of the trade is said of the holder, where no other such power stands on the page (withoutTradeNotes)
+  -- what a row says of the trade is said of the base power of that trade alone (withoutTradeNotes)
   if crime and not exists (select 1 from jsonb_array_elements(ps -> 'factions') as f(v) where jsonb_typeof(f.v) = 'object' and public._gallery_power_name(f.v) <> power and f.v <> r
-                              and (f.v -> 'hidden') is distinct from 'true'::jsonb and lower(public._reader_face_str(f.v -> 'category') collate "C") = 'criminal') then
+                              and (f.v -> 'hidden') is distinct from 'true'::jsonb and public._gallery_power_name(f.v) ~* '^(?:the )?(?:organi[sz]ed crime|thieves[''\u2019] guild)$') then
     foreach k in array array[
       'The guild is stronger than they are. They can only make arrests where it is safe to, and everyone knows it.',
       'They are stronger than the guild, enough to keep it down but not to stamp it out.',

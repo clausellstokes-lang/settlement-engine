@@ -130,6 +130,36 @@ describe('254: the server\'s face is the browser\'s', () => {
     expect(read, 'one laid in the new shape, one nobody has opened since').toBeGreaterThan(1);
   }, 120_000);
 
+  it('the words of the other powers\' rows, whoever stands beside the seat, in both faces', async () => {
+    const NOTES = ['They are stronger than the guild, enough to keep it down but not to stamp it out.', 'They tolerate the guild\'s cut because fighting it costs more than paying it, and nobody says so aloud.'];
+    const forgedPlace = forged(3);
+    const holder = { name: 'Organized Crime', kind: 'criminal', category: 'criminal', crime: true };
+    const place = (/** @type {string} */ ruler, /** @type {any} */ mark, /** @type {string | null} */ beside) => {
+      const s = clone(forgedPlace);
+      const rows = [{ faction: ruler, power: 40, category: 'criminal', isGoverning: true, desc: 'Their own words.', ...mark },
+        { faction: 'Military', power: 30, category: 'military', desc: `Soldiers. ${NOTES[0]}` }, { faction: 'Merchants', power: 20, category: 'economy', desc: `${NOTES[1]} Traders.` },
+        ...(beside ? [{ faction: beside, power: 10, category: 'criminal', desc: 'A row beside.' }] : [])];
+      return { ...s, powerStructure: { ...TOWN.powerStructure, governingName: ruler, government: 'HOLDER GOVERNMENT', seat: { ...TOWN.powerStructure.seat, from: 'folded', kind: holder.kind }, factions: rows, conflicts: [], factionRelationships: [] }, conflicts: [], npcs: [], relationships: [] };
+    };
+    const told = async (/** @type {any} */ s) => {
+      const face = readerFaceOf(s);
+      const [{ j }] = await q('select public._reader_face_record($1::jsonb) as j', [JSON.stringify(s)]);
+      const said = (/** @type {any} */ x) => x.powerStructure.factions.map((/** @type {any} */ f) => [f.faction, f.desc]);
+      expect(said(j)).toEqual(said(clone(face)));
+      return JSON.stringify(said(j));
+    };
+    for (const beside of [null, 'The Hidden Hand', "The Thieves' Pact"]) {
+      const said = await told(place(holder.name, {}, beside));
+      for (const note of NOTES) expect(said, String(beside)).not.toContain(note.slice(0, 30));
+      expect(said).toContain('Soldiers.');
+      expect(said).toContain('Traders.');
+    }
+    for (const beside of ['Organized Crime', "Thieves' Guild"]) {
+      const said = await told(place('The Red Hand', {}, beside));
+      for (const note of NOTES) expect(said, beside).toContain(note);
+    }
+  }, 60_000);
+
   it('a person\'s own tie is named by the person, in both faces', async () => {
     const town = clone(TOWN);
     const was = 'npc_power_red_hand';
