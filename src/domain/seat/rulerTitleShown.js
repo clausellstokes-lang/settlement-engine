@@ -53,7 +53,7 @@ export function rulerTitleOn(settlement, card) {
     return keeper && keeper.id != null && keeper.id === card.id ? keeperFormOf(settlement) || null : null;
   }
   if (!sits(settlement, card)) return null;
-  return seatTitleShownOf(settlement) || officeAsHeld(card, cardOfficeOf(card)) || null;
+  return officeAsHeld(card, seatTitleShownOf(settlement) || cardOfficeOf(card)) || null; // a folded seat states no sex: a woman's office prints as she holds it (127-33)
 }
 
 /**
@@ -95,7 +95,7 @@ export function bornToTheTitle(settlement, card) {
 export function rulerWordsOf(settlement, name) {
   const people = Array.isArray(settlement?.npcs) ? settlement.npcs : [];
   const card = people.find((/** @type {any} */ c) => c?.name === name && sits(settlement, c));
-  return seatTitleShownOf(settlement) || (card ? rulerTitleOn(settlement, card) : null);
+  return (card ? rulerTitleOn(settlement, card) : null) || seatTitleShownOf(settlement);
 }
 
 /**
