@@ -39,7 +39,7 @@ import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 // NAMES BUILD 2, unit 2 (CN-4): a house a hook names reads the door, handed the record the hooks are composed for.
 import { institutionHouseLabelShownIn } from '../display/institutionDisplayNameShown.js';
 import { pluralPowerName } from '../display/governanceAccount.js';
-import { powerNameInSentence } from '../display/powerSentenceName.js';
+import { powerNameInSentence, withPowerVerb } from '../display/powerSentenceName.js';
 
 /** @typedef {import('./crisisCast.js').CrisisCast} CrisisCast */
 /** @typedef {import('./crisisCast.js').CastRow} CastRow */
@@ -140,12 +140,28 @@ function holderWords(s, row) {
     const npc = (Array.isArray(s.npcs) ? s.npcs : []).find((n) => !!n && (str(n.id) || str(n.name)) === row.id);
     const house = str(firstRankMembershipOf(npc, powerOrderOf(s))?.power);
     // TAIL-CRISIS-2 batch 3: a power named in a sentence takes its prose form from its leaf ("Military/Guard" → "The Guard")
-    // the chair's ruling of 2026-12-21: a simpler base name takes its sentence form ("of the Military", "of Religion")
+    // row 1450: every power takes its article ("of the Military", "of the Town Council"; "of Religion")
     return house ? `${row.name} of ${powerNameInSentence(house)}` : row.name;
   }
   // ROUND THREE item 4 (the chair's ruling): a hook names a house through houseInProse, never raw.
-  return row.kind === 'institution' ? `the ${houseInProse(row.name, s)}` : row.name;
+  return row.kind === 'institution' ? `the ${houseInProse(row.name, s)}` : powerNameInSentence(row.name); // row 1450: a power with its article
 }
+
+/**
+ * A cast sentence whose holder is a power with a plural name takes its verbs and its "its" in the plural ("the Grain
+ * Holders take the worst of it"). Every other sentence as it is. @param {string} said @param {CastRow} holder @returns {string}
+ */
+function inHolderNumber(said, holder) {
+  if (holder.kind !== 'faction' || !pluralPowerName(holder.name)) return said;
+  let out = said;
+  for (const [one, many] of HOLDER_VERBS) out = withPowerVerb(out, holder.name, one, many);
+  for (const [one, many] of HOLDER_REASON_VERBS) out = out.replace(one, many);
+  return out.replace(/(: )(its|the hunger falls first on its)\b/, (_m, head, words) => `${head}${words.replace('its', 'their')}`);
+}
+/** The clauses' verbs in both numbers. @type {ReadonlyArray<readonly [string, string]>} */
+const HOLDER_VERBS = Object.freeze([['takes', 'take'], ['holds', 'hold'], ['is stirring', 'are stirring'], ['leads', 'lead'], ['is the one who', 'are the ones who']]);
+/** The reasons said of the holder in a relative clause, in both numbers. @type {ReadonlyArray<readonly [string, string]>} */
+const HOLDER_REASON_VERBS = Object.freeze([['which already carries', 'which already carry'], ['and gains as the seat', 'and gain as the seat'], ['which holds', 'which hold']]);
 
 /**
  * ROUND THREE item 4, ruling (c) (the third seat's named twin: "the houses of worship is stirring it"): every
@@ -243,7 +259,7 @@ function leverSentence(noun, house, holder, loser, s) {
  */
 function loserClause(loser) {
   // TAIL-CRISIS-2 batch 3 (READ-ALL 20875: "Military/Guard loses most"): the power by its prose form (`powerSentenceName`)
-  // the chair's ruling of 2026-12-21: a simpler base name takes its sentence form ("the Military loses most")
+  // row 1450: every power takes its article ("the Grain Holders lose most")
   const name = powerNameInSentence(loser.factionId);
   const plural = pluralPowerName(name);
   const reason = plural ? loser.reason.replace(/\bits\b/g, 'their') : loser.reason;
@@ -292,7 +308,7 @@ export function crisisHooksOf(settlement, entry, facts = settlementHookFacts(set
     }).line)
     : null;
   if (holder && clauseOf && str(holder.reason) && !pluralHouseHolder(holder, s)) {
-    const text = speakTrue((n) => castSentenceOf(n, clauseOf, holderWords(s, holder), holder), noun, facts);
+    const text = speakTrue((n) => inHolderNumber(castSentenceOf(n, clauseOf, holderWords(s, holder), holder), holder), noun, facts);
     if (text) out.push({ text, bound: 'cast', link: linkOf(holder) });
   }
 

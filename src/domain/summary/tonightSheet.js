@@ -47,10 +47,11 @@ import { isSeatVacant, keeperFormOf, seatKeeperOf } from '../people/seatKeeper.j
 export const TONIGHT_COPY = Object.freeze({
   title: 'Tonight',
   crisis: 'Active crisis',
+  crises: 'Active crises',
   urgent: 'What is urgent',
   people: 'People to voice',
-  facts: 'What the players test first',
-  hooks: 'Hooks',
+  facts: 'What the players see first',
+  hooks: 'Plot hooks',
   food: 'Food',
   defence: 'Defence',
   seat: 'Holds the seat',
@@ -258,6 +259,7 @@ const HOOK_COUNT = 3;
 /**
  * @typedef {Object} TonightCrisis
  * @property {string} type          the crisis's own label (e.g. 'Under Siege'), every active one joined
+ * @property {number} count       how many crises are active (the heading's number: `tonightHeadOf`)
  * @property {string} place         the settlement's name
  * @property {string | null} person the worst crisis's named person (the cast's); null where no cast names one
  * @property {Array<{ name: string, role: string, roleLabel: string, crisis: string, kind?: string }>} persons every crisis's person, worst first, each once
@@ -334,11 +336,25 @@ export function composeTonightSheet(settlement) {
   const crisis = crisisOf(source);
   return {
     crisis,
-    opening: crisis ? crisis.line : sentence(clean(source.pressureSentence)),
-    people: peopleOf(source),
-    facts: [foodFact(source), defenceFact(source)].filter(/** @returns {f is TonightFact} */ (f) => f !== null),
-    hooks: hooksOf(source),
+    opening: thorpePrinted(crisis ? crisis.line : sentence(clean(source.pressureSentence))),
+    people: peopleOf(source).map((p) => ({ ...p, line: thorpePrinted(p.line) })),
+    facts: [foodFact(source), defenceFact(source)].filter(/** @returns {f is TonightFact} */ (f) => f !== null).map((f) => ({ ...f, text: thorpePrinted(f.text) })),
+    hooks: hooksOf(source).map((h) => ({ ...h, text: thorpePrinted(h.text) })),
   };
+}
+
+/** The heading over the sheet's first lines: one crisis, or several, or none (row 1497). @param {TonightSheet} sheet @returns {string} */
+export function tonightHeadOf(sheet) {
+  if (!sheet.crisis) return TONIGHT_COPY.urgent;
+  return sheet.crisis.count > 1 ? TONIGHT_COPY.crises : TONIGHT_COPY.crisis;
+}
+
+/** The catalogue's crisis labels, all common words: inside a sentence they take small letters. */
+const CATALOGUE_CRISES = new Set(Object.values(STRESS_TYPE_MAP).map((t) => t.label));
+
+/** Two or more crises named in one sentence: "Under siege and famine". A maker's own label keeps its letters. @param {string[]} labels @returns {string} */
+function crisesInOneSentence(labels) {
+  return labels.map((l, i) => (!CATALOGUE_CRISES.has(l) ? l : i === 0 ? l[0] + l.slice(1).toLowerCase() : l.toLowerCase())).join(' and ');
 }
 
 /** @param {TonightSource} source @returns {TonightStress[]} */
@@ -386,7 +402,7 @@ function castsOf(source) {
 function crisisOf(source) {
   const labels = stressesOf(source).map((s) => clean(s.label) || clean(s.type)).filter(Boolean);
   if (labels.length === 0) return null;
-  const type = labels.join(' and ');
+  const type = labels.length > 1 ? crisesInOneSentence(labels) : labels[0];
   const place = clean(source.name);
   /** @type {Array<{ name: string, role: string, roleLabel: string, crisis: string, kind: string }>} */
   const persons = [];
@@ -408,7 +424,7 @@ function crisisOf(source) {
   const head = said ? `${type}. ${said}` : place ? `${place}: ${type}` : type;
   const tail = castTail(persons);
   const line = tail ? `${said ? head : `${head}.`} ${tail}` : head;
-  return { type, place, person: persons[0]?.name || null, persons, line };
+  return { type, count: labels.length, place, person: persons[0]?.name || null, persons, line };
 }
 
 /**
@@ -777,3 +793,4 @@ import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 import { titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the cast's role word; at the end, so no cited line moves
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
+import { STRESS_TYPE_MAP } from '../../data/stressTypes.js'; import { thorpePrinted } from '../display/thorpePrinted.js'; // rows 1497, 1463

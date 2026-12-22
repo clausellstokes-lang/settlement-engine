@@ -46,7 +46,9 @@ describe('the threat line names each crisis by its printed label (AR-25c)', () =
       });
     }
   });
-  it('the PDF card keeps no rule of its own: it prints the reader\'s lines', () => {
-    expect(readFileSync('src/pdf/sections/SystemStateSnapshot.jsx', 'utf8')).not.toMatch(/function riskShown/); // anchored: the reader's arm above proves the rule lives in dimensionLinesShown
+  it('the PDF prints no threat line of these cards (row 1501: its chapter is the Foundations)', () => {
+    const src = readFileSync('src/pdf/sections/SystemStateSnapshot.jsx', 'utf8');
+    expect(src).toMatch(/foundationRowsShown\(/);
+    expect(src).not.toMatch(/riskShown|dimensionLinesShown|\brisks\b/); // anchored: the chapter's own reader is found one line up
   });
 });

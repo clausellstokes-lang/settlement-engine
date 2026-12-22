@@ -69,9 +69,10 @@ const BLOCS_MOUNT = 'power.blocs';
 const cardAnchorOf = (name) => `power-card-${factionIdFromName(name) || 'x'}`;
 
 /** ProseParagraph.jsx :: MentionText, mirrored with the look's link form (E-28 point 6), as the Services bill mirrors it. */
-function RegisterMentions({ text, selfId = null, structural = false }) {
+function RegisterMentions({ text: said, selfId = null, structural = false }) {
   const { index, scope } = useDossierEntities();
-  if (typeof text !== 'string' || !text) return text ?? null;
+  if (typeof said !== 'string' || !said) return said ?? null;
+  const text = thorpePrinted(said);
   const segments = linkMentions(text, index, scope, { selfId, structural });
   if (segments.length === 1 && segments[0].type === 'text') return text;
   return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
@@ -401,7 +402,7 @@ function WhoRunsThisTown({ settlement }) {
         <GroupLabel>Borrowed strength</GroupLabel>
         {view.boosts.map((b) => (
           <div key={b.powerName} data-testid="dm-boost">
-            <p className="lk-power-dm-row"><strong><RegisterMentions text={b.powerName} structural /></strong>{` · ${boostWords(b.base, b.boost)}`}</p>
+            <p className="lk-power-dm-row"><strong><RegisterMentions text={b.powerName} structural /></strong>{` · ${boostWords(b.base, b.boost, b.powerName)}`}</p>
             <p className="lk-power-dm-line"><RegisterMentions text={b.line} /></p>
           </div>
         ))}
@@ -428,7 +429,7 @@ function TheLadder({ settlement, factions, roster, publicDossier, playerView }) 
             <div key={i} className="lk-power-rungs">
               <GroupLabel>{f.faction}</GroupLabel>
               {instab > 0.05 && <p className="lk-power-churn"><ClerksWord>unstable</ClerksWord></p>}
-              {drawn?.sentence && <p className="lk-power-desk">{drawn.sentence}</p>}
+              {drawn?.sentence && <p className="lk-power-desk">{thorpePrinted(drawn.sentence)}</p>}
               <Schedule columns={columns} rows={rungs.map((rung, j) => ({ rank: j + 1, name: rung.name, measure: <Rating word={null} level={Math.round(rung.standing * 100)} /> }))} />
             </div>
           );
@@ -523,3 +524,4 @@ export default React.memo(PowerTab);
 
 import PartMarks, { FieldWords, TakenOut, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useOwnEdit, isTakenOut } from '../../editKit/ownEdit.js'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress, itemPartAddress } from '../../../domain/editKit/partFields.js'; import { POWER_CONFLICT } from '../../../domain/editKit/kinds/power.js'; import { POWER_TIES_EYE } from '../../../domain/editKit/textEyes.js'; import { headIn } from '../../../design/organic/deviceChoices.js'; // EDIT TABS 1, unit (3): each power's eye through the kit; at the end of the file, so no cited line moves
 import { NameOnlyCard, isNameOnlyCard, powerCardNamed } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
+import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

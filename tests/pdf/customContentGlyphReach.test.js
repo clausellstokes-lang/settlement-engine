@@ -212,6 +212,7 @@ function sentinelPack() {
 const DECLARED_NOT_REACHED = Object.freeze([
   'deities.domain',
   'deities.name',
+  'institutions.category', // row 1500: the Overview's count of houses by kind is gone, the one place that printed the raw kind
   'institutions.tags',
   'resources.description',
   'services.description',

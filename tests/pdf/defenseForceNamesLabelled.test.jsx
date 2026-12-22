@@ -1,6 +1,6 @@
 /**
  * tests/pdf/defenseForceNamesLabelled.test.jsx — UPKEEP-14, the chair's row (1) of 2026-11-14 (HIGH; the r2-code-b
- * reader's H3-T2): the PDF's ARMED FORCES & FORTIFICATIONS list printed a force's catalogue key raw ("Gates (if
+ * reader's H3-T2): the PDF's Armed forces & fortifications list printed a force's catalogue key raw ("Gates (if
  * walled)", 18 of the 972) where the roster prints its label ("Town gates"). The list now prints each force's name
  * through the house-label seam the roster reads (`institutionDisplayName`).
  */
@@ -21,7 +21,7 @@ function deepText(node, out = []) {
   return deepText(node.props?.children, out);
 }
 /** The leaves of the forces list (between its heading and the next chapter block). @param {string[]} leaves */
-const forceLeaves = (leaves) => { const i = leaves.indexOf('ARMED FORCES & FORTIFICATIONS'); const j = leaves.findIndex((l, n) => n > i && /^(?:CRIMINAL ARCHITECTURE|SUPPORTING CAPABILITIES)$/.test(l)); return leaves.slice(i + 1, j < 0 ? undefined : j); };
+const forceLeaves = (leaves) => { const i = leaves.indexOf('Armed forces & fortifications'); const j = leaves.findIndex((l, n) => n > i && /^(?:Crime & public order|Supporting capabilities)$/.test(l)); return leaves.slice(i + 1, j < 0 ? undefined : j); };
 
 /** The capacity reader's r2r-town-11 (render5.mjs's census shape): a walled town whose roster holds the gate row. */
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };

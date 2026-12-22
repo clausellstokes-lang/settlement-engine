@@ -320,7 +320,8 @@ export function dmPowerViewOf(settlement) {
 
   // the DM view names a power `powerName` (a WORD), never `power` (the prose-numerics walker's float token)
   // the panel's title names the settlement by its own tier ("who really runs this thorp"), never a fixed "town"
-  const tierNoun = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].includes(String(s.tier)) ? String(s.tier) : 'place';
+  const tierNoun = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].includes(String(s.tier)) ? thorpePrinted(String(s.tier)) : 'place';
   return { ruler, tierNoun, rulingThree, answers, fronts, hall: hallOf(s, ruler, three), boosts, hunts: null };
 }
 import { rulerTitleOn } from '../seat/rulerTitleShown.js'; // R90: the ruler by the official title
+import { thorpePrinted } from '../display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

@@ -9,6 +9,7 @@
  * still prints its house label and its description) and a TAKEN-OFF GUARD (the record still carries the provenance, so
  * the absence is not vacuous).
  */
+import { curlyMarks } from '../../src/domain/display/curlyMarks.js'; // row 1462: the module's marks
 import { beforeAll, describe, expect, test } from 'vitest';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -43,7 +44,7 @@ beforeAll(async () => {
     const d = vm.defense || {};
     const forces = ['fortifications', 'standing', 'contracted', 'charter', 'arcane'].flatMap((k) => d.armedForces?.[k] || []).filter((f) => f && typeof f === 'object');
     const page = buildJournalPages(vm, { settlement: s }).map((p) => unescape(p.markdown ?? '')).join('\n');
-    const sec = page.split('\n## Armed forces\n')[1]?.split('\n## ')[0] ?? '';
+    const sec = page.split('\n## Armed forces & fortifications\n')[1]?.split('\n## ')[0] ?? '';
     rows.push({ seed, forces, lines: sec.split('\n').filter((l) => l.startsWith('- ')) });
   }
 }, 300000);
@@ -55,7 +56,7 @@ describe('M10: the journal prints a force without the generator\'s provenance', 
     let sourced = 0;
     for (const { seed, forces, lines } of rows) {
       for (const f of forces) {
-        const head = `- ${nameMarkPrinted(institutionHouseLabel(f.name || ''))}${f.desc ? `: ${f.desc}` : ''}`;
+        const head = curlyMarks(`- ${nameMarkPrinted(institutionHouseLabel(f.name || ''))}${f.desc ? `: ${f.desc}` : ''}`);
         if (!lines.some((l) => l.startsWith(head))) lost.push([seed, head]);
         if (!f.source) continue;
         sourced += 1;

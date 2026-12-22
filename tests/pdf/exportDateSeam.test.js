@@ -23,6 +23,8 @@ import { describe, test, expect } from 'vitest';
 import { existsSync, rmSync } from 'node:fs';
 import { Cover } from '../../src/pdf/sections/Cover.jsx';
 import { generateCampaignPDF } from '../../src/utils/generateCampaignPDF.js';
+import { generateWorldBook } from '../../src/utils/generateWorldBook.js';
+import { printedDay } from '../../src/domain/display/printedDay.js';
 import { paintedText } from '../helpers/jsPdfPaintedText.js';
 import { loadBookFace as loadFace } from '../helpers/bookFaceLoader.js';
 
@@ -50,8 +52,8 @@ describe('settlement Cover — the export date is injectable', () => {
 
   test('omitting it keeps the wall-clock read (the default is unchanged)', () => {
     const text = collectText(Cover({ settlement, vm })).join(' ');
-    const wallClock = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-    expect(text).toContain(wallClock);
+    const wallClock = new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+    expect(text).toContain(`Printed ${wallClock}`); // row 1460: day, month, year
   });
 });
 
@@ -64,9 +66,9 @@ describe('campaign PDF — the export date is injectable (the World Book seam)',
     try {
       await generateCampaignPDF(campaign, saves, { now: 'Cyfrin 1, 2026', loadFace });
       const text = paintedText(file);
-      expect(text).toContain('Generated Cyfrin 1, 2026');
+      expect(text).toContain('Printed Cyfrin 1, 2026');
       // The wall clock is NOT consulted when a label is injected.
-      expect(text).not.toContain(new Date().toLocaleDateString('en-US'));
+      expect(text).not.toContain(printedDay()); // anchored: the injected day is on this page, two lines up
     } finally {
       rmSync(file, { force: true });
     }
@@ -76,7 +78,30 @@ describe('campaign PDF — the export date is injectable (the World Book seam)',
     const file = 'campaign-seam-probe.pdf';
     try {
       await generateCampaignPDF(campaign, saves, { loadFace });
-      expect(paintedText(file)).toContain(`Generated ${new Date().toLocaleDateString('en-US')}`);
+      expect(paintedText(file)).toContain(`Printed ${printedDay()}`);
+    } finally {
+      rmSync(file, { force: true });
+    }
+  });
+});
+
+describe('the world book reads as the campaign\'s PDF does (rows 1459 to 1461)', () => {
+  const file = 'world-book-seam-probe.pdf';
+  const campaign = { id: 'c1', name: 'Seam Probe', settlementIds: ['a', 'b'] };
+  const saves = [{ id: 'a', name: 'Ashford', settlement }, { id: 'b', settlement: { tier: 'town', population: 900 } }];
+
+  test('the day it was printed, a place with no name, and every page once with the total', async () => {
+    try {
+      for (const now of ['Cyfrin 1, 2026', undefined]) {
+        await generateWorldBook(campaign, saves, { mode: 'dm', now, loadFace });
+        const text = paintedText(file);
+        expect(text.includes(`Printed ${now || printedDay()}`)).toBe(true);
+        expect(/untitled settlement/i.test(text)).toBe(true); // the chapter's bar prints it in capitals
+        expect(/unnamed/i.test(text)).toBe(false); // anchored: the place's name is on this book, one line up
+        const feet = [...text.matchAll(/Page (\d+) of (\d+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+        expect(feet.length).toBe(3); // the cover and the two places: a chapter with nothing in it is left out (row 1602)
+        expect(feet).toEqual(feet.map((_, i) => [i + 1, feet.length]));
+      }
     } finally {
       rmSync(file, { force: true });
     }

@@ -63,7 +63,7 @@ function read(seed, size) {
   const town = birth(seed, size);
   const rec = printRecordOf(normalizeSettlement(town), { audience: 'owner' });
   const stateProse = buildPrintProse(rec, { worldState: null, faithUnlocked: false });
-  const pdf = leaves(EconomicsTrade({ settlement: rec, narrativeMode: false, vm: buildViewModel({ settlement: rec }), stateProse })).join('\n');
+  const pdf = leaves(EconomicsTrade({ settlement: rec, narrativeMode: false, vm: buildViewModel({ settlement: rec }), stateProse })).join('\n').replace(/\u2019/g, "'"); // the print's curly mark (row 1462) read as the pool's
   return { name: town.name, chain: stalledChainOf(rec), tab: generalDeskLines(town, { tier: town.tier }).economics.craftReasonLine, pdf };
 }
 

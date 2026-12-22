@@ -6,19 +6,23 @@
  * a simple two-column row per entry: zero-padded number, chapter title, and
  * optional muted note (e.g. "narrative + raw" hint).
  *
- * Page numbers are intentionally omitted for now — react-pdf can resolve them
- * via @react-pdf/renderer's bookmark / pageNumber API in a later polish pass.
+ * Page numbers (row 1477): react-pdf lays every chapter out, then asks each `render` node
+ * once more with the final count, in document order. A chapter's head tells its page the
+ * first time (`entry.page()` reads it), so this page, asked again last, can print it.
  */
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { Section } from '../primitives/Section.jsx';
 import { type, palette } from '../theme.js';
+
+// No lineHeight on a text that is resolved again (PageChrome.jsx says why).
+const PAGE_TEXT = { fontFamily: type.caption.fontFamily, fontSize: type.caption.fontSize, color: palette.muted, width: 60, textAlign: 'right' };
 import { safe } from '../lib/format.js';
 
 export function TableOfContents({ settlement, narrativeMode = false, entries = [] }) {
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
-      <Section eyebrow="Index" title="Contents">
+      <Section title="Contents">
         <View>
           {entries.map((entry, i) => (
             <View
@@ -36,6 +40,9 @@ export function TableOfContents({ settlement, narrativeMode = false, entries = [
               <Text style={{ ...type.body_em, flex: 1, color: palette.ink }}>{safe(entry.title)}</Text>
               {entry.note && (
                 <Text style={{ ...type.caption, color: palette.muted }}>{safe(entry.note)}</Text>
+              )}
+              {entry.page && (
+                <Text style={PAGE_TEXT} render={() => (entry.page() ? `page ${entry.page()}` : '')} />
               )}
             </View>
           ))}

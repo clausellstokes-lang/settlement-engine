@@ -367,7 +367,10 @@ export async function generateSettlementPDF(settlement, options = {}) {
 
   const props = {
     settlement: withOwnWords(normalizedSettlement, dossierEdits),
-    aiSettlement: withOwnWords(foldSeat(aiSettlement, { twin: normalizedSettlement }), dossierEdits),
+    // the narrated copy goes through the same step (row 1454)
+    aiSettlement: aiSettlement
+      ? withOwnWords(printRecordOf(foldSeat(aiSettlement, { twin: normalizedSettlement }), { audience: 'owner' }), dossierEdits)
+      : aiSettlement,
     aiDailyLife,
     narrativeMode,
     systemState,
@@ -440,7 +443,7 @@ export async function generateSettlementPDF(settlement, options = {}) {
   const safeName = slugify(searchLetters(settlement?.name), {
     sep: '_', max: 40, empty: 'settlement', fallback: 'settlement',
   }).replace(/_+$/, '') || 'settlement';
-  const suffix = narrativeMode ? '_narrative' : '_dossier';
+  const suffix = narrativeMode ? '_narrated' : '_dossier';
   a.download = `${safeName}${suffix}.pdf`;
 
   document.body.appendChild(a);

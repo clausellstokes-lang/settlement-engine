@@ -25,7 +25,8 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { composeCrisisPage, CRISIS_PAGE_COPY, stakeWordOf } from '../../src/domain/crisis/crisisPage.js';
 import { stakeLines } from '../../src/pdf/lib/crisisPrint.js';
-import { PROSE_FORMS, powerSentenceName } from '../../src/domain/display/powerSentenceName.js';
+import { curlyMarks } from '../../src/domain/display/curlyMarks.js'; // row 1462: the journal's marks
+import { PROSE_FORMS } from '../../src/domain/display/powerSentenceName.js';
 import { powerNameInSentence } from '../../src/data/people/powerSentenceName.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
@@ -128,8 +129,8 @@ describe('K26: a stake row names its power by the one leaf, on the tab, the PDF 
       const plain = rows.find((k) => !Object.hasOwn(PROSE_FORMS, k.factionId));
       const tab = tabOf[seed];
       expect(reformed, `${seed}: the town holds the stake row the table names`).toBeDefined();
-      const word = CRISIS_PAGE_COPY.stake[reformed.stake];
-      const said = powerSentenceName(reformed.factionId);
+      const word = CRISIS_PAGE_COPY.stake[stakeWordOf(reformed.factionId, reformed.stake)];
+      const said = powerNameInSentence(reformed.factionId, true); // row 1450: with its article
       // the tab: "<name> <word>: <reason>" (sort 4, N-105 point 5: the middle dot gives way where its halves are one sentence)
       expectAbsentWithAnchor(tab, `${reformed.factionId} ${word}: ${reformed.reason}`, `${said} ${word}: ${reformed.reason}`, `${seed} tab`);
       // the PDF: one Line per row, "<name> <word> · <reason>"
@@ -137,7 +138,7 @@ describe('K26: a stake row names its power by the one leaf, on the tab, the PDF 
       expectAbsentWithAnchor(pdf, `${reformed.factionId} ${word} · ${reformed.reason}`, `${said} ${word} · ${reformed.reason}`, `${seed} pdf`);
       // the journal: "- **<name>** <word>: <reason>."
       const journal = journalLines(s);
-      expectAbsentWithAnchor(journal, `- **${reformed.factionId}** ${word}: ${reformed.reason}.`, `- **${said}** ${word}: ${reformed.reason}.`, `${seed} journal`);
+      expectAbsentWithAnchor(journal, curlyMarks(`- **${reformed.factionId}** ${word}: ${reformed.reason}.`), curlyMarks(`- **${said}** ${word}: ${reformed.reason}.`), `${seed} journal`);
       // KEEP: where the same town prints a power already named, it prints under its own name on all three
       if (plain) {
         // BIRTHS d2: a simpler base name as the doors print it (its article at the head, its verb's number); any other name as before
@@ -146,7 +147,7 @@ describe('K26: a stake row names its power by the one leaf, on the tab, the PDF 
         const keep = `${keepName} ${keepWord} · ${plain.reason}`;
         expect(tab, `${seed} tab keeps ${plain.factionId}`).toContain(`${keepName} ${keepWord}: ${plain.reason}`);
         expect(pdf, `${seed} pdf keeps ${plain.factionId}`).toContain(keep);
-        expect(journal, `${seed} journal keeps ${plain.factionId}`).toContain(`- **${keepName}** ${keepWord}: ${plain.reason}.`);
+        expect(journal, `${seed} journal keeps ${plain.factionId}`).toContain(curlyMarks(`- **${keepName}** ${keepWord}: ${plain.reason}.`));
       }
     });
     expectNoSeedFailures(failures, 'each town prints its re-formed stake row by the leaf on every surface');

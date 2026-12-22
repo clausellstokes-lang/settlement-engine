@@ -44,7 +44,7 @@ describe('the PDF names no rank of a house the roster does not hold', () => {
       const town = generateSettlementPipeline({ settType: i % 2 ? 'city' : 'metropolis' }, null, { seed: `r2b-pdf-${i}`, customContent: {} });
       const roster = new Set((town.institutions || []).flatMap((x) => [x.name, institutionDisplayName(x.name)]));
       const text = collect({ type: SettlementPDF, props: { settlement: town, phase: 'canon', variant: 'canon_dossier', faithUnlocked: true } }, []).join(' ');
-      chainRows += (text.match(/ > /g) || []).length;
+      chainRows += (text.match(/\bVia: /g) || []).length; // row 1522: a chain's houses stand on its line Via
       for (const m of text.matchAll(RANGED)) {
         const name = `${m[1].trim()} (${m[2]})`;
         if (![...roster].some((r) => r.endsWith(name))) wrong.push(`r2b-pdf-${i}: ${name}`);

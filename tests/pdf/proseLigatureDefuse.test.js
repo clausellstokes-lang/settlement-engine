@@ -131,7 +131,7 @@ describe('NotableNPCs — body prose renders verbatim (FullCard)', () => {
       personality: 'Fiercely efficient; a fixer who never reflects.',
       motivation: 'To fortify the guild.',
       secrets: ['She falsified the fief ledgers to shield a friend.'],
-      relationships: [{ with: 'The Guild', type: 'affiliate', description: 'a fickle, shifting truce' }],
+      relationships: [{ with: 'The Guild', type: 'affiliate', words: 'Affiliate: The Guild', description: 'a fickle, shifting truce' }],
     };
     const tree = NotableNPCs({ settlement: {}, vm: vmWithNpc(npc) });
     const text = deepText(tree).join("");
@@ -143,7 +143,7 @@ describe('NotableNPCs — body prose renders verbatim (FullCard)', () => {
     // The relationship row reaches the leaf verbatim by its name and its tie ("affiliate" carries the
     // ffi cluster). Its sentence's one home is the Relationships chapter (STYLE-RULINGS-2 B4,
     // 2026-11-09), so the card no longer prints it.
-    expect(text).toContain('The Guild - affiliate');
+    expect(text).toContain('Affiliate: The Guild');
     expect(text).not.toContain('fickle, shifting truce'); // anchored: the relationship row is on this render, one line above
   });
 });

@@ -190,8 +190,9 @@ describe('births: every surface prints the fact, never the band', () => {
       };
       const pdf = leaves(NotableNPCs({ settlement: t, narrativeMode: false, vm: vmFull })).join('\n');
       expect(/\bInfluence\b/.test(pdf), `${seed}: the PDF prints no "Influence"`).toBe(false);
-      const journal = buildJournalPages(vmFull).map((/** @type {any} */ p) => String(p.markdown)).join('\n');
-      expect(/\*\*Influence:\*\*/.test(journal), `${seed}: the journal prints no "Influence"`).toBe(false);
+      const pages = buildJournalPages(vmFull);
+      const journal = pages.map((/** @type {any} */ p) => String(p.markdown)).join('\n');
+      expect(/\*\*Influence:\*\* (?!\d+$)/m.test(journal), `${seed}: the journal prints no influence band (its figure alone, row 1593)`).toBe(false);
       for (const n of t.npcs || []) {
         const want = firstsOf(n, t).map((P) => [P, weightOf(t, P)]).filter(([, w]) => w);
         for (const [P, w] of want) {
@@ -199,8 +200,9 @@ describe('births: every surface prints the fact, never the band', () => {
           pdfLines += 1;
         }
         if (want.length) {
-          const line = `- **First of:** ${esc(want.map(([P, w]) => `${P}, ${w}`).join('; '))}`;
-          expect(journal.split('\n'), `${seed} ${n.name}: the journal's line "${line}"`).toContain(line);
+          const page = pages.find((/** @type {any} */ p) => p.name === n.name)?.markdown || '';
+          const line = page.split('\n').find((/** @type {string} */ l) => l.startsWith('- **Standing:** ')) || '';
+          for (const [P, w] of want) expect(line, `${seed} ${n.name}: the journal's Standing says first of ${P}, ${w}`).toContain(esc(`first of ${powerNameWithArticle(P)}, ${w}`));
           journalLines += 1;
         }
         for (const w of STANDING_WORDS) expect(new RegExp(`Standing:? ${w}\\b`).test(pdf + journal), `${seed}: no "Standing ${w}"`).toBe(false);

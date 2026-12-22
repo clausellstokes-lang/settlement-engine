@@ -3,17 +3,19 @@
  *
  * Every major chapter in the dossier opens with this primitive so the reader's
  * eye finds the section break without scanning. The accent prop lets a
- * narrative-only page swap the gold rule for the AI purple, signalling the
+ * narrative-only page swap the gold rule for the narrated slate, signalling the
  * tonal shift without an explicit label.
  */
 import { View, Text } from '@react-pdf/renderer';
 import { type, palette, space } from '../theme.js';
 
-export function Section({ eyebrow, title, accent, children, marginTop = 0 }) {
+export function Section({ eyebrow, chapter, title, accent, children, marginTop = 0 }) {
+  const no = chapter?.no || eyebrow; // the chapter's own number (Dense.jsx :: ChapterBand)
   return (
     <View style={{ marginTop, marginBottom: space.lg }}>
-      {eyebrow && (
-        <Text style={{ ...type.sub_alt, color: palette.muted, marginBottom: 4 }}>{eyebrow}</Text>
+      {chapter?.onPage && <View render={({ pageNumber }) => { chapter.onPage(pageNumber); return null; }} />}
+      {no && (
+        <Text style={{ ...type.sub_alt, color: palette.muted, marginBottom: 4 }}>{no}</Text>
       )}
       <Text style={type.page_head}>{title}</Text>
       <View

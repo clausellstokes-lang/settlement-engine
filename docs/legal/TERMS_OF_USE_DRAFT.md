@@ -372,12 +372,10 @@ arbitration terms to be set at legal review, tied to the operating entity in §1
 ## 15. Contact
 
 Questions about these terms? Reach us at
-`[[CONTACT EMAIL — support@settlementforge.com is selected; activate only after
-MX/forwarding and a round-trip test pass. The current runtime fallback remains
-settlementforge@gmail.com until that operational proof.]]`.
+`support@settlementforge.com`.
 
 *(Source of truth: `src/copy/support.js` — SUPPORT_EMAIL default
-`settlementforge@gmail.com`, overridable via `VITE_SUPPORT_EMAIL`.)*
+`support@settlementforge.com`, overridable via `VITE_SUPPORT_EMAIL`.)*
 
 ---
 
@@ -418,8 +416,7 @@ settlementforge@gmail.com until that operational proof.]]`.
 3. **`[[Surveyor price — $19.99/month, PROVISIONAL]]`** (§4) — owner-queued; not in
    force until the feature ships.
 4. **`[[CONTACT EMAIL]]`** (§15) — `support@settlementforge.com` is selected.
-   Operational activation still requires MX/forwarding and a successful round-trip;
-   `settlementforge@gmail.com` remains the runtime fallback until then.
+   Operational activation still requires MX/forwarding and a successful round-trip.
 5. **`[[Operating entity / legal name]]`** — no legal entity name appears anywhere in
    the terms; §13–§14 need it.
 6. **`[[Governing law, jurisdiction, disputes/arbitration]]`** (§14).

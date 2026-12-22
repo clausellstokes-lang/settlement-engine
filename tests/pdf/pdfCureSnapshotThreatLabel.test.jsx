@@ -1,7 +1,8 @@
 /** @vitest-environment jsdom */
 /**
- * pdfCureSnapshotThreatLabel.test.jsx — PDF-CURE AR-25b (the fifteenth chair's ruling, 2026-12-04): THE STATE SNAPSHOT
- * PRINTS NO RAW CRISIS KEY. Its External threat card's RISKS row printed "Active threat: under_siege" (8 of 600 births)
+ * pdfCureSnapshotThreatLabel.test.jsx — PDF-CURE AR-25b (the fifteenth chair's ruling, 2026-12-04): THE STATE CHAPTER
+ * PRINTS NO RAW CRISIS KEY. RE-AIMED (row 1501): the chapter is the page's Foundations and prints no threat line at all;
+ * the labelled line is held at its reader (`systemStateLinesShown.js`), which the owner's bar prints through. Its External threat card's RISKS row printed "Active threat: under_siege" (8 of 600 births)
  * and "Active threat: plague_onset" (9): the line is composed by `deriveSystemState.js` from `t.name || t.type`, and a
  * stored stressor carries its reader's word as `label`, never `name`. The page's own stress line prints `v.label || v.type`
  * (OverviewTab.jsx); the snapshot now prints each threat it names by that same reading. `deriveSystemState.js` is not
@@ -19,6 +20,7 @@ vi.mock('../../src/store/index.js', () => {
 
 import { SystemStateSnapshot } from '../../src/pdf/sections/SystemStateSnapshot.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
+import { dimensionLinesShown } from '../../src/domain/display/systemStateLinesShown.js';
 import { deriveSystemState } from '../../src/domain/state/deriveSystemState.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -45,17 +47,21 @@ function chapter(town) {
   return { text: leaves(SystemStateSnapshot({ settlement: town, narrativeMode: false, vm, causalDetail: false })).join(''), systemState };
 }
 const stressorsOf = (town) => [town.stressors].flat().filter(Boolean);
+/** The lines the owner's bar prints for the threat. @param {any} town @param {any} systemState */
+const barLines = (town, systemState) => dimensionLinesShown('externalThreat', systemState.dimensions?.externalThreat || systemState.externalThreat, town).risks.join('\n');
 /**
- * The composed line and each raw key on it are absent from the chapter, anchored by the labelled line the chapter prints
- * in its place (the same row, the same reader). @param {string} text @param {string} raw @param {string[]} labels @param {string} seed
+ * The composed line and each raw key on it are absent from the bar's lines, anchored by the labelled line in its place,
+ * and from the chapter, anchored by its own line. @param {{ text: string, bar: string }} on @param {string} raw @param {string[]} labels @param {string} seed
  */
-function expectNoRawThreat(text, raw, labels, seed) {
+function expectNoRawThreat({ text, bar }, raw, labels, seed) {
   const shown = `Active threat: ${labels.join(', ')}`;
-  expectAbsentWithAnchor(text, raw, shown, `${seed}: the composed line`);
-  for (const key of raw.match(/\b[a-z]+_[a-z_]+/g) || []) expectAbsentWithAnchor(text, key, shown, `${seed}: ${key}`);
+  for (const [where, anchor] of [[bar, shown], [text, 'What is holding, what is strained']]) {
+    expectAbsentWithAnchor(where, raw, anchor, `${seed}: the composed line`);
+    for (const key of raw.match(/\b[a-z]+_[a-z_]+/g) || []) expectAbsentWithAnchor(where, key, anchor, `${seed}: ${key}`);
+  }
 }
 
-describe('AR-25b: the snapshot\'s threat line names each crisis by its label', () => {
+describe('AR-25b: the threat line names each crisis by its label', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   test('a siege (pdfcure-thorp-12) and an outbreak (pdfcure-thorp-2)', () => {
@@ -67,8 +73,10 @@ describe('AR-25b: the snapshot\'s threat line names each crisis by its label', (
     expect(raw).toMatch(/Active threat: [a-z]+_[a-z_]+/);
     const labels = stressorsOf(town).map((s) => s.label);
     expect(labels.length).toBeGreaterThan(0);
-    expect(text).toContain(`Active threat: ${labels.join(', ')}`);
-    expectNoRawThreat(text, /** @type {string} */ (raw), labels, seed);
+    const bar = barLines(town, systemState);
+    expect(bar).toContain(`Active threat: ${labels.join(', ')}`);
+    expectAbsentWithAnchor(text, 'Active threat', 'What is holding, what is strained', seed);
+    expectNoRawThreat({ text, bar }, /** @type {string} */ (raw), labels, seed);
     });
     expectNoSeedFailures(failures, 'the threat line names each crisis by its label');
   }, 60000);
@@ -82,10 +90,11 @@ describe('AR-25b: the snapshot\'s threat line names each crisis by its label', (
     const failures = collectSeedFailures(SEEDS, (s) => {
       const town = birth(`pdfcure-${s}`, s.split('-')[0]);
       const { text, systemState } = chapter(town);
-      if (/Active threat: /.test(text)) lines++;
+      const bar = barLines(town, systemState);
+      if (/Active threat: /.test(bar)) lines++;
       const raw = (systemState.dimensions?.externalThreat?.risks || systemState.externalThreat?.risks || []).find((r) => /^Active threat: /.test(r));
       expect(raw, s).toMatch(/Active threat: [a-z]+_[a-z_]+/);
-      expectNoRawThreat(text, /** @type {string} */ (raw), stressorsOf(town).map((st) => st.label), s);
+      expectNoRawThreat({ text, bar }, /** @type {string} */ (raw), stressorsOf(town).map((st) => st.label), s);
     });
     expectNoSeedFailures(failures, 'no raw crisis key on the threat line');
     expect(lines).toBe(SEEDS.length);

@@ -31,6 +31,8 @@ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { TonightAtTheTable } from '../../src/pdf/sections/TonightAtTheTable.jsx';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { castWantOf, composeTonightSheet, TONIGHT_COPY } from '../../src/domain/summary/tonightSheet.js';
+import { curlyMarks } from '../../src/domain/display/curlyMarks.js';
+import { thorpePrinted } from '../../src/domain/display/thorpePrinted.js';
 import { firstRankMembershipOf, powerOrderOf } from '../../src/domain/people/membership.js';
 import { effectiveCastOf } from '../../src/domain/crisis/crisisCast.js';
 import { collectPlotHooks } from '../../src/domain/dossier/plotHooks.js';
@@ -172,7 +174,7 @@ describe('X-51: one Tonight sheet', () => {
         const miss = personMissOf(seed, settlement, p);
         if (miss) offenders.push(miss);
       }
-      const hookTexts = collectPlotHooks(settlement).map((h) => String(h.text).replace(/[.!?]$/, '').toLowerCase());
+      const hookTexts = collectPlotHooks(settlement).map((h) => String(h.text).replace(/[.!?]$/, '').toLowerCase()).map(thorpePrinted); // row 1463: printed, the smallest size's word
       for (const h of sheet.hooks) {
         if (!hookTexts.includes(h.text.replace(/[.!?]$/, '').toLowerCase())) offenders.push(`${seed}: hook not on the record: ${h.text}`);
       }
@@ -187,7 +189,7 @@ describe('X-51: one Tonight sheet', () => {
       if (food && !food.text.startsWith(`${FOOD_SECURITY_BANDS[ruled]?.label ?? '\u0000'}.`)) offenders.push(`${seed}: food fact misreads the band ${band}: ${food.text}`);
       for (const [name, s] of Object.entries(surfaces)) {
         for (const re of INVENTED) if (re.test(s.all)) offenders.push(`${seed} / ${name}: invented fallback prints (${re})`);
-        for (const p of sheet.people) if (!s.all.includes(p.name)) offenders.push(`${seed} / ${name}: ${p.name} is composed but not printed`);
+        for (const p of sheet.people) if (!s.all.includes(p.name) && !s.all.includes(curlyMarks(p.name))) offenders.push(`${seed} / ${name}: ${p.name} is composed but not printed`);
       }
     }
     expect(people, 'the sheet voiced almost no one').toBeGreaterThan(90);

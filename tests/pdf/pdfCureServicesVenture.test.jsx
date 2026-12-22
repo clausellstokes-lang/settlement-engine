@@ -74,7 +74,10 @@ function read(town) {
   const rows = pageRows(town);
   const buyable = rows.filter((r) => r.mark !== ABANDONED);
   const cats = new Set(buyable.map((r) => r.key));
-  return { text, rows, buyable: buyable.length, cats: cats.size };
+  // Row 1467: the chapter's own figure ("N buyable across M categories") is gone; the counts in brackets add up to it.
+  const counts = [...text.matchAll(/^.+ \((\d+)\)$/gm)].map((m) => Number(m[1]));
+  expectAbsentWithAnchor(text, 'buyable across', 'Goods and crafts (', 'the figure at the right of the chapter\'s name');
+  return { text, rows, buyable: buyable.length, cats: cats.size, counted: counts.reduce((n, k) => n + k, 0), kinds: counts.filter((n) => n > 0).length };
 }
 
 describe('AR-14: the PDF\'s Services chapter follows the page\'s venture marks', () => {
@@ -82,20 +85,19 @@ describe('AR-14: the PDF\'s Services chapter follows the page\'s venture marks',
 
   test('Novoichi (ACCEPT A w1-town-1): the abandoned rows carry the page\'s mark and leave the buyable figure', () => {
     const town = birth('mx99sgwy000dw6uq0d5pm5gk', 'town');
-    const { text, rows, buyable, cats } = read(town);
+    const { text, rows, buyable, cats, counted, kinds } = read(town);
     const marked = rows.filter((r) => r.mark);
     expect(marked.map((r) => [label(r.svc), r.mark])).toEqual([['Fired brick', ABANDONED], ['Roof tiles', ABANDONED]]);
     // the acceptance read saw 34 printed; the buy/hire seat's derived rows (its last sha) bring the page to 39
     expect(rows.length).toBe(39);
     for (const r of marked) expect(text).toContain(`${label(r.svc)} (${r.mark})`);
-    expect(text).toContain(`${buyable} buyable across ${cats} categories`);
+    expect([counted, kinds], 'the abandoned rows are not counted').toEqual([buyable, cats]);
     expect(buyable).toBe(37);
-    expectAbsentWithAnchor(text, '39 buyable', '37 buyable', 'Novoichi: the chapter figure (the abandoned rows are not counted)');
   });
 
   test('a failing venture still trades: its rows carry the page\'s mark and stay counted', () => {
     const town = birth('pdfcure-town-29', 'town');
-    const { text, rows, buyable, cats } = read(town);
+    const { text, rows, buyable, cats, counted, kinds } = read(town);
     const marked = rows.filter((r) => r.mark);
     expect(marked.length).toBeGreaterThan(0);
     for (const r of marked) {
@@ -103,7 +105,7 @@ describe('AR-14: the PDF\'s Services chapter follows the page\'s venture marks',
       expect(text).toContain(`${label(r.svc)} (${r.mark})`);
     }
     expect(buyable).toBe(rows.length);
-    expect(text).toContain(`${rows.length} buyable across ${cats} categories`);
+    expect([counted, kinds]).toEqual([rows.length, cats]);
   });
 
   test('a category left with nothing buyable leaves the category count (its card and marked pills still print)', () => {
@@ -112,10 +114,10 @@ describe('AR-14: the PDF\'s Services chapter follows the page\'s venture marks',
     const key = abandoned[0].key;
     // The same town, its category holding only the abandoned rows.
     const town = { ...born, availableServices: { ...born.availableServices, [key]: abandoned.filter((r) => r.key === key).map((r) => r.svc) } };
-    const { text, rows, buyable, cats } = read(town);
+    const { text, rows, buyable, cats, counted, kinds } = read(town);
     const allCats = new Set(rows.map((r) => r.key)).size;
     expect(cats).toBe(allCats - 1);
-    expect(text).toContain(`${buyable} buyable across ${cats} categories`);
+    expect([counted, kinds]).toEqual([buyable, cats]);
     for (const r of abandoned.filter((x) => x.key === key)) expect(text).toContain(`${label(r.svc)} (${ABANDONED})`);
   });
 });
@@ -128,7 +130,7 @@ function cardTexts(node, out = new Map()) {
   if (typeof node.type === 'function') return cardTexts(node.type(node.props), out);
   return cardTexts(node.props?.children, out);
 }
-/** The "N option(s)" count each card should print: the page's rows of the category less the abandoned. @param {any} town */
+/** The count in brackets (row 1527) each card should print: the page's rows of the category less the abandoned. @param {any} town */
 function expectCardCounts(town) {
   const vm = buildViewModel({ settlement: town });
   const cards = cardTexts(Services({ settlement: town, narrativeMode: false, vm, stateProse: null }));
@@ -136,12 +138,12 @@ function expectCardCounts(town) {
   expect(cards.size).toBe(new Set(rows.map((r) => r.key)).size);
   for (const [key, text] of cards) {
     const n = rows.filter((r) => r.key === key && r.mark !== ABANDONED).length;
-    expect(text, key).toMatch(new RegExp(`(?<!\\d)${n} option${n === 1 ? '' : 's'}(?!s)`));
+    expect(text, key).toMatch(new RegExp(`^[^(]+ \\(${n}\\)`));
   }
   return { cards, rows };
 }
 
-describe('AR-14c (the chair\'s ruling, 2026-12-04): each category card\'s "N options" follows the same rule', () => {
+describe('AR-14c (the chair\'s ruling, 2026-12-04): each kind\'s count in brackets follows the same rule', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   test('Novoichi: the card holding the abandoned rows counts them out; every other card unchanged', () => {
@@ -156,13 +158,13 @@ describe('AR-14c (the chair\'s ruling, 2026-12-04): each category card\'s "N opt
     expect(rows.some((r) => r.mark === FAILING)).toBe(true);
   });
 
-  test('a card left with nothing buyable prints "0 options" (the section\'s own empty count) and keeps its marked rows', () => {
+  test('a card left with nothing buyable prints "(0)" and keeps its marked rows', () => {
     const born = birth('mx99sgwy000dw6uq0d5pm5gk', 'town');
     const abandoned = pageRows(born).filter((r) => r.mark === ABANDONED);
     const key = abandoned[0].key;
     const town = { ...born, availableServices: { ...born.availableServices, [key]: abandoned.filter((r) => r.key === key).map((r) => r.svc) } };
     const { cards } = expectCardCounts(town);
-    expect(cards.get(key)).toContain('0 options');
+    expect(cards.get(key)).toMatch(/^[^(]+ \(0\)/);
     for (const r of abandoned.filter((x) => x.key === key)) expect(cards.get(key)).toContain(`${label(r.svc)} (${ABANDONED})`);
   });
 });

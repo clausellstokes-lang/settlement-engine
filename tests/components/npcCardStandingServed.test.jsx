@@ -52,7 +52,7 @@ function printedFor(t, name) {
   const rows = (vm.npcs?.sorted || []).map((/** @type {any} */ r) => ({ ...r, power: 100 }));
   const row = rows.find((/** @type {any} */ r) => r.name === name);
   const journal = buildJournalPages({ ...vm, npcs: { ...vm.npcs, sorted: rows } }).map((/** @type {any} */ p) => String(p.markdown)).join('\n');
-  const firstOfRows = journal.split('\n').filter((l) => l.startsWith('- **First of:**'));
+  const firstOfRows = journal.split('\n').filter((l) => l.startsWith('- **Standing:**'));
   return { row, journal, firstOfRows };
 }
 
@@ -88,14 +88,14 @@ describe('(a) a power the served document holds with no figure: "first of <power
     expect(standingRowOf(tam, t)).toBe('Standing first of the Temple');
     expect(standingRowOf(una, t)).toBe('Standing first of the Council, the stronger power here; first of the Temple');
   });
-  it('THE PDF and THE FOUNDRY JOURNAL: the view row\'s standingLine and firstOfLine, the journal\'s "First of" row', () => {
+  it('THE PDF and THE FOUNDRY JOURNAL: the view row\'s standingLine and firstOfLine, the journal\'s one Standing row (row 1596)', () => {
     const forTam = printedFor(t, 'Tam Vell');
     expect(forTam.row?.standingLine).toBe('first of the Temple');
     expect(forTam.row?.firstOfLine).toBe('Temple');
-    expect(forTam.firstOfRows).toContain(`- **First of:** ${esc('Temple')}`);
+    expect(forTam.firstOfRows).toContain(`- **Standing:** ${esc('first of the Temple')}`);
     const forUna = printedFor(t, 'Una Marsh');
     expect(forUna.row?.firstOfLine).toBe('Council, the stronger power here; Temple');
-    expect(forUna.firstOfRows).toContain(`- **First of:** ${esc('Council, the stronger power here; Temple')}`);
+    expect(forUna.firstOfRows).toContain(`- **Standing:** ${esc('first of the Council, the stronger power here · first of the Temple')}`);
   });
 });
 

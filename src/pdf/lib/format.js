@@ -7,6 +7,8 @@
 import { plotHookText } from '../../lib/proseSeams.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { tieKindShown } from '../../domain/relationships/cardTies.js';
+import { thorpePrinted } from '../../domain/display/thorpePrinted.js';
+import { curlyMarks } from '../../domain/display/curlyMarks.js';
 
 export function cap(s) {
   if (!s || typeof s !== 'string') return s || '';
@@ -207,7 +209,18 @@ export function safePct(n) {
  */
 export function noLig(s) {
   if (!s || typeof s !== 'string') return s || '';
-  return s;
+  return curlyMarks(thorpePrinted(s));
+}
+
+/**
+ * oneCapital — a heading written in capitals, with one (row 1468): "FOOD BALANCE" prints
+ * "Food balance". Any other string is returned as it is; short names keep their capitals.
+ */
+const KEEPS_CAPITALS = /\b(ai|npcs?|dm)\b/g;
+export function oneCapital(s) {
+  if (typeof s !== 'string' || !/[A-Z]{3}/.test(s) || s !== s.toUpperCase()) return s;
+  const low = s.toLowerCase().replace(KEEPS_CAPITALS, (w) => (w === 'npcs' ? 'NPCs' : w.toUpperCase()));
+  return low.charAt(0).toUpperCase() + low.slice(1);
 }
 
 /**
@@ -238,7 +251,7 @@ export function safe(s) {
  */
 export function stripZwnj(s) {
   if (s == null) return '';
-  return String(s).replace(/\u200C/g, '');
+  return curlyMarks(thorpePrinted(String(s).replace(/\u200C/g, '')));
 }
 
 /**

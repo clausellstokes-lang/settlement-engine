@@ -21,42 +21,33 @@
  *   the export pill's transit test (`transit=e.includes('(transit)')`): FLOW_STATUS_WORDS, isTransit.
  * The desk reads (economyDeskRead, generalDeskLines, drawnAtMount) stay in the tab's component, where the mount walker
  * follows them to the folds that host them.
+ * Row 1515 and 1514: derivations 2 and 6 (the food account and the needs' names) live in domain/display, where the
+ * printed dossier reads them too (foodAccountShown.js, criticalImportsShown.js); this file hands them on.
  */
-import { formatCount } from '../../../domain/formatNumber.js';
 import { foodStoresWords } from '../../../domain/summary/tonightSheet.js';
 import { foodwaysLineOf } from '../../../domain/foodways.js';
-import { deriveFoodBalance, deriveGranaryOutlook, deriveTreasuryGlance, foodBarSegments } from '../../../domain/display/dossierViewModel.js';
+import { deriveGranaryOutlook, deriveTreasuryGlance } from '../../../domain/display/dossierViewModel.js';
 import { deriveMarketPrices } from '../../../domain/display/marketPrices.js';
 import { customSupplyChainPresentation } from '../../../domain/content/customSupplyChainPresentation.js';
-import { tradeListsAsPrinted, tradeMarksOnPage, plainGoodName, foodCarriersShown } from '../../../domain/display/tradeListDisplay.js';
-import { resourceDisplayName } from '../../../domain/display/resourceDisplayName.js';
-import { carriersOf } from '../../../domain/display/foodCarrier.js';
-import { foodRowShown, foodBalanceShown } from '../../../domain/display/foodRowShown.js';
+import { tradeListsAsPrinted, tradeMarksOnPage } from '../../../domain/display/tradeListDisplay.js';
+import { upperFirst } from '../../../domain/display/labelCase.js';
+import { foodAccountOf } from '../../../domain/display/foodAccountShown.js';
 import { tradeStoppedHere, chainAsShown, serviceStateShown } from '../../../domain/display/chainStateShown.js';
 import { shadowCaptureShown } from '../../../domain/display/shadowEconomyShown.js';
-import { famineOf } from '../../../domain/facts/famine.js';
 import { factsOf } from '../../../domain/facts/factsOf.js';
-import { storesMonthsOf } from '../../../domain/facts/storesMonths.js';
-import { neededNamesShown } from '../../../domain/display/criticalImportsShown.js';
+import { neededNamesOf } from '../../../domain/display/criticalImportsShown.js';
 import { setsWithMarkedHousesWorse } from '../../../domain/display/crisisStoppedRow.js';
 import { computeChainSets } from '../tabHelpers.js';
 import { chainCardUnderSiege, flowCrisisMarks, serviceCardShown } from '../../../domain/display/economicsCrisisMarks.js';
 import { tradePillWord } from '../../../domain/display/tradePillWord.js';
-import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the druid's channel word by culture
+import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
 
 /** EconomicsTab :: FLOW_STATUS, its words only (the ledger draws no colour), less the glyphs "✓" and "○" (MIRROR ROWS 2); a line's state by cause has no entry: its word is the one function's (W2, `supplyLineWord.js`). */
 export const FLOW_STATUS_WORDS = Object.freeze({
   impaired: 'Supply disrupted', running: 'Running', entrepot: 'Transit',
   magically_sustained: 'Magically sustained', operational: 'Running',
 });
-/** F2 SHOWN A3: the food account's unit, printed once in its head (as Income sources prints "%"). */
-export const FOOD_UNIT = 'lbs/day';
-/**
- * F2 SHOWN A1 (the chair's ruling of 2026-12-06): a roll item's first letter in upper case, the rest exactly as the
- * catalogue has it ("furs and pelts" -> "Furs and pelts"); never `capitalize`, which raised every word.
- * @param {string} t
- */
-export const upperFirst = (t) => (typeof t === 'string' && t.length > 0 ? t[0].toUpperCase() + t.slice(1) : t);
+export { upperFirst };
 /** EconomicsTab :: the export pill's `transit` test. @param {string} e */
 export const isTransit = (e) => e.includes('(transit)');
 
@@ -76,35 +67,8 @@ export const isTerrainCritical = (imp, terrainCriticals) => terrainCriticals.som
 /** @param {string} imp @param {any} eco @returns {boolean} */
 export const isNecessity = (imp, eco) => !!eco.necessityImports?.some(x => imp.toLowerCase().includes(x.toLowerCase()));
 
-// ── 2 · the Food Security sentence (EconomicsTab :: foodSentence and its bands) ──
-const shareWords = (x, bands, top) => (bands.find(([under]) => x < under) || [0, top])[1];
-const GROWN_BANDS = Object.freeze([[0.15, 'less than a fifth'], [0.225, 'about a fifth'], [0.29, 'about a quarter'], [0.375, 'about a third'], [0.45, 'about two parts in five'], [0.55, 'about half'], [0.625, 'about three parts in five'], [0.7, 'about two parts in three'], [0.775, 'about three parts in four'], [0.85, 'about four parts in five'], [0.94, 'about nine parts in ten']]);
-/** Magic's share: the lowest band says how small it can be (row 585). */
-const MAGIC_BANDS = Object.freeze([[0.15, 'a very small part'], ...GROWN_BANDS.slice(1)]);
-const BROUGHT_BANDS = GROWN_BANDS.map(([under, w]) => [under, w === 'about half' ? 'about half the rest' : `${w} of the rest`]);
-const shortWords = (pct, famine = false, band = null) => (pct <= 0 ? 'Between them, nobody goes short.' : band === 'secure' ? (famine ? 'Between them, nearly every household is fed for now.' : 'Between them, nearly every household is fed, and a bad season would leave some of them short.')
-  : pct <= 5 ? (famine ? 'A few households still go short, and hunger is already here.' : 'A few households still go short, and a bad season would leave more of them hungry.')
-  : pct <= 15 ? (famine ? 'Some households still go short, and hunger is already here.' : 'Some households still go short, and a bad season would leave more of them hungry.')
-  : pct <= 35 ? (famine ? 'Many households go short, and hunger is already here.' : 'Many households go short, and a bad season would bring real hunger.')
-  : 'Most households go short, and hunger is already here.');
-/** @param {unknown} s @returns {boolean} */
-function storesHeld(s) { const m = storesMonthsOf(s); return typeof m === 'number' && m >= 3; }
-/** EconomicsTab :: foodSentence, unchanged. */
-export function foodSentenceOf(s, eco, fb, fbal, foodBar, foodDeficit, foodSurplus) {
-  const name = s?.name || 'This place';
-  const carriers = foodCarriersShown(carriersOf(s, eco), s?.economicViability?.metrics?.foodBalance?.importChannel);
-  const channel = String(churchLineShown(foodBar.magicChannel, s)); const magic = fb.magicFoodOffset > 0 ? ` ${channel.charAt(0).toUpperCase()}${channel.slice(1)} provision makes up ${shareWords(fb.magicFoodOffset / Math.max(1, fb.dailyNeed), MAGIC_BANDS, 'nearly all')} of what it needs.` : '';
-  if (!foodDeficit) {
-    if (!foodSurplus) return `What is grown here${fb.importCoverage > 0 && carriers ? ' and brought in' : ''} covers each day's food${Math.round(Number(eco?.foodSecurity?.foodRecord?.storageMonths)) >= 3 ? '.' : ', with nothing to spare against a bad year.'}`;
-    const over = fb.surplus / Math.max(1, fb.dailyNeed);
-    return `${name} grows ${over < 0.1 ? 'a little more than it eats' : over < 0.3 ? 'more than it eats' : 'far more than it eats'}${storesHeld(s) ? ', with some to put by against a bad year.' : ', though little of it is kept for a bad year.'}`;
-  }
-  const short = shortWords(fbal.deficitPct, famineOf(s).famine || tradeStoppedHere(s), eco?.foodSecurity?.foodRecord?.band);
-  if (!(fb.importCoverage > 0) || !carriers) return `No food comes into ${name} by trade.${magic} ${short}`;
-  const grown = shareWords(fb.dailyProduction / Math.max(1, fb.dailyNeed), GROWN_BANDS, 'nearly all');
-  const brought = shareWords(fb.importCoverage / (fb.rawDeficit || fb.importCoverage), BROUGHT_BANDS, 'nearly all the rest');
-  return `${name} grows ${grown} of what it needs, and ${carriers} in ${brought}.${magic} ${short}`;
-}
+// ── 2 · the food account (its rows, its unit and its sentence: domain/display/foodAccountShown.js, which the print reads too) ──
+export { FOOD_UNIT, foodSentenceOf } from '../../../domain/display/foodAccountShown.js';
 
 // ── 3 · the flows' head count (EconomicsTab :: flowHeaderCount, impairedHousesOf) ──
 /** @param {unknown} town @returns {Set<string>} */
@@ -170,8 +134,7 @@ export function shadowOf(s) {
 }
 
 // ── 6 · the needs no import meets (EconomicsTab :: NeedsNotMet) ──
-/** @param {ReadonlyArray<string>} needs @returns {string[]} */
-export const neededNamesOf = (needs) => orderByName(neededNamesShown(needs.map((n) => plainGoodName(resourceDisplayName(n) || n)).map((n) => n.charAt(0).toLowerCase() + n.slice(1))), String); // A to Z (the owner's word of 2026-12-12)
+export { neededNamesOf };
 
 // ── 7 · trade with neighbours (EconomicsTab :: byPartner) ──
 /** @param {ReadonlyArray<{partner: string, direction: string, good: string}>} links */
@@ -231,27 +194,10 @@ export function economicsViewOf({ settlement: s, economicState, offerAudience })
   if (!eco) return null;
   const storesLine = eco?.foodSecurity?.foodRecord ? foodStoresWords(eco.foodSecurity.foodRecord, s ? factsOf(s).crisis : null) : '';
   const foodwaysLine = foodwaysLineOf(s ? { ...s, economicState: eco } : { economicState: eco });
-  const via = s?.economicViability;
-  const fbRow = foodRowShown(s, !!carriersOf(s, eco)); const fb = foodBalanceShown(fbRow, via);
-  const fbal = fbRow ? { deficitPct: fbRow.deficitPct } : deriveFoodBalance(s);
-  const foodBar = foodBarSegments(fb, fbal.deficitPct);
+  const { fb, food } = foodAccountOf(s, eco);
   const terrainCriticals = terrainCriticalsOf(s);
   const trade = tradeListsAsPrinted({ ...s, economicState: eco }, { audience: offerAudience });
   const { exports: shownExports, arriving: shownImports, needed: unmetNeeds, local: shownLocal } = trade;
-  const foodSurplus = fb?.surplus > 0;
-  const foodDeficit = fb?.deficit > 0;
-  const food = fb ? {
-    rows: [
-      // F2 SHOWN A3 (L7, the chair's ruling of 2026-12-06, the owner may veto): each label in sentence case with no colon,
-      // the unit once in the account's head ("lbs/day", FOOD_UNIT), bare figures, no "+"; the same labels, figures and order.
-      { name: 'Production', figure: formatCount(fb.dailyProduction) },
-      ...(fb.importCoverage > 0 ? [{ figure: formatCount(fb.importCoverage), name: 'Imported' }] : []),
-      ...(fb.magicFoodOffset > 0 ? [{ figure: formatCount(fb.magicFoodOffset), name: upperFirst(`by ${churchLineShown(foodBar.magicChannel, s)} provision`) }] : []),
-      { name: 'Need', figure: formatCount(fb.dailyNeed), need: true },
-      ...(fb.deficit > 0 ? [{ name: 'Short', figure: formatCount(fb.deficit) }] : []),
-    ],
-    sentence: foodSentenceOf(s, eco, fb, fbal, foodBar, foodDeficit, foodSurplus),
-  } : null;
   return {
     eco, food, storesLine, foodwaysLine, terrainCriticals,
     // BY GROUP, THEN A TO Z (the owner's word of 2026-12-12): each roll A to Z by the word it prints.

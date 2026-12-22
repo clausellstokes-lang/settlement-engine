@@ -1,0 +1,148 @@
+/** @vitest-environment node */
+/**
+ * printedDossierCures.test.jsx: THE PRINT SAYS WHAT THE PAGE SAYS (the second pass over the printed dossier, rows 1540 to
+ * 1571). One case for each cure, on a hand-built slice of the view model or on the one function that writes the line.
+ */
+import { describe, expect, test } from 'vitest';
+import { cardTieWords } from '../../src/domain/relationships/cardTies.js';
+import { curlyMarks } from '../../src/domain/display/curlyMarks.js'; // row 1462: the book's marks
+import { secretPrinted, secretSentences } from '../../src/domain/people/secretSentence.js';
+import { buildPrintProse } from '../../src/domain/display/stateProse/printProse.js';
+import { FAITH_YOURS_LINE } from '../../src/domain/dossier/faithReading.js';
+import { buildJournalPages } from '../../src/foundry/journalPages.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { viabilityHeadline } from '../../src/pdf/lib/headlines.js';
+import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
+import { AIAppendix } from '../../src/pdf/sections/AIAppendix.jsx';
+import { HistoryFounding } from '../../src/pdf/sections/HistoryFounding.jsx';
+import { IdentityDailyLife } from '../../src/pdf/sections/IdentityDailyLife.jsx';
+import { NotableNPCs } from '../../src/pdf/sections/NotableNPCs.jsx';
+import { NPCQuickRef } from '../../src/pdf/sections/NPCQuickRef.jsx';
+import { PlotHooks } from '../../src/pdf/sections/PlotHooks.jsx';
+import { Relationships } from '../../src/pdf/sections/Relationships.jsx';
+import { ViabilityAssessment } from '../../src/pdf/sections/ViabilityAssessment.jsx';
+import { printedLines } from '../helpers/printedLines.js';
+
+const town = generateSettlementPipeline({ settType: 'town', culture: 'germanic' }, null, { seed: 'printed-dossier-cures', customContent: {} });
+const vm = buildViewModel({ settlement: town });
+/** @param {Function} Chapter @param {object} [slices] @param {object} [more] */
+const lines = (Chapter, slices = {}, more = {}) => printedLines(Chapter({ settlement: town, narrativeMode: false, vm: { ...vm, ...slices }, ...more }));
+
+describe('the people', () => {
+  test('1540: both kinds of tie are said in full, in the book and in the Foundry file', () => {
+    expect(cardTieWords({ direction: 'own', withName: 'Ix Kauil Kahuil', kind: 'Patron and Client' })).toBe('Patron and client: Ix Kauil Kahuil');
+    expect(cardTieWords({ direction: 'calledBy', withName: 'Ix Can Macun', kind: 'Outstanding Debt' })).toBe('Ix Can Macun holds a tie to them: Outstanding debt');
+    expect(cardTieWords({ direction: 'calledBy', withName: 'Ix Can Macun' })).toBe('Ix Can Macun holds a tie to them');
+    const tied = vm.npcs.sorted.slice(0, 3).flatMap((/** @type {any} */ n) => n.relationships);
+    expect(tied.length).toBeGreaterThan(0);
+    const book = lines(NotableNPCs);
+    const journal = JSON.stringify(buildJournalPages(vm));
+    for (const t of tied) expect(book).toContain(curlyMarks(t.words));
+    expect(`${book.join('\n')}${journal}`).not.toMatch(/called by/); // anchored: every tie's words are on this render, a line above
+  });
+
+  test('1541: the line over the table says what the number is and who has a full entry', () => {
+    expect(lines(NPCQuickRef)).toContain('The number is each person’s influence, out of ten. The most influential have a full entry under NPCs.');
+  });
+
+  test('1542: a line of the last list ends on the power, with no bare number', () => {
+    const cast = Array.from({ length: 9 }, (_, i) => ({ id: `p${i}`, name: `Person ${i}`, title: 'the master butcher', factionLabel: 'Officials', power: 2, relationships: [], secrets: [] }));
+    const printed = lines(NotableNPCs, { npcs: { all: cast, sorted: cast } });
+    expect(printed.slice(printed.indexOf('Person 8')).slice(0, 3)).toEqual(['Person 8', '· the master butcher', 'Officials']);
+    expect(printed).not.toContain('2'); // anchored: the row is on this render, a line above
+  });
+
+  test('1546: a secret and what would follow from it are two sentences', () => {
+    expect(secretSentences('On the payroll of an outside interest', 'Exposure would cost them their post')).toBe('On the payroll of an outside interest. Exposure would cost them their post.');
+    expect(secretPrinted({ what: 'Owes the guild.', stakes: '' })).toBe('Owes the guild.');
+  });
+});
+
+describe('the ties and the hooks', () => {
+  test('1553: a place where nobody has a tie has no chapter', () => {
+    expect(Relationships({ settlement: town, narrativeMode: false, vm: { ...vm, relationships: { neighbours: [], internal: [], interSettlement: [], crossConflicts: [], emergentConditions: [] } }, stateProse: null })).toBeNull();
+  });
+
+  test('1556 and 1559: a hook says whose it is first, a source once over all its hooks, no number and no mark', () => {
+    const all = [
+      { sourceName: 'Riko Kobayashi', hook: 'People ask their advice.', category: 'npc', priority: 'low' },
+      { sourceName: 'Under Siege', hook: 'The Military leads the defence.', category: 'tension', priority: 'high' },
+      { sourceName: 'Under Siege', hook: 'The siege turns on the granary.', category: 'tension', priority: 'high' },
+    ];
+    const printed = lines(PlotHooks, { hooks: { all, tensions: [{ type: 'resource_scarcity' }] }, overview: { stress: [{ label: 'Under Siege' }] } });
+    expect(printed.slice(printed.indexOf('History (2)')).slice(0, 7)).toEqual([
+      'History (2)', 'Under siege', 'The Military leads the defence.', 'The siege turns on the granary.',
+      'NPCs (1)', 'Riko Kobayashi', 'People ask their advice.',
+    ]);
+    const page = buildJournalPages({ ...vm, hooks: { all } }).find((/** @type {any} */ p) => p.name === 'Plot hooks')?.markdown;
+    expect(page).toContain('- **Riko Kobayashi**: People ask their advice.');
+  });
+});
+
+describe('daily life and the past', () => {
+  test('1560: the chapter gives no third account of the food', () => {
+    const printed = lines(IdentityDailyLife, { daily: { ...vm.daily, hasPassages: false, foodBalance: { deficit: 40, surplus: 0 } } });
+    expect(printed.filter((l) => l === 'Daily life')).toHaveLength(2); // the chapter's name and its part's
+    expect(printed.join('\n')).not.toMatch(/eat less than they need|FOOD BALANCE/); // anchored: the chapter's paragraphs are on this render
+  });
+
+  test('1561: nothing tells the reader to set a god and a name that nobody can set', () => {
+    const prose = buildPrintProse(town, {});
+    expect(Object.keys(prose.faith || {})).toContain('faith.teaser');
+    expect(JSON.stringify(prose)).not.toContain(FAITH_YOURS_LINE); // anchored: the paragraph it stood under is there
+  });
+
+  test('1563 and 1567: an event whose name says its kind does not say it twice, and the saying stands in quotation marks', () => {
+    const history = { ...vm.history, age: 296, historicalCharacter: "Everything before the fire is called 'the old settlement'.", tensions: [],
+      events: [{ title: 'The Religious Conflict', type: 'religious', yearsAgo: 4 }, { title: 'The Occupation', type: 'exile_return', yearsAgo: 9 }, { title: 'The Siege', type: 'disaster', yearsAgo: 12 }] };
+    const printed = lines(HistoryFounding, { history });
+    expect(printed).toEqual(expect.arrayContaining(['The Religious Conflict', 'The Occupation', 'The Siege  · Disaster', '“Everything before the fire is called ‘the old settlement’.”']));
+  });
+});
+
+describe('the outlook', () => {
+  test('1569: the line leans on the goods the place buys in, never on a count of roads', () => {
+    for (const dependencyCount of [1, 3]) {
+      expect(viabilityHeadline({ viable: true, summary: 'VIABLE WITH CRITICAL DEPENDENCIES: It can stand.', metrics: { dependencyCount, tradeAccess: 'road' } }))
+        .toBe('Viable, as long as the goods it must buy in keep arriving.');
+    }
+  });
+
+  test('1575: what else is critical is counted as the heading below counts it', () => {
+    const issue = { description: 'It cannot feed itself' };
+    expect(viabilityHeadline({ viable: false, criticalIssues: [issue, issue, issue] })).toBe('Not viable. It cannot feed itself. There are two more critical issues.');
+    expect(viabilityHeadline({ viable: false, criticalIssues: [issue, issue] })).toBe('Not viable. It cannot feed itself. There is one more critical issue.');
+  });
+
+  test('1570: no heading on magic where nothing stands under it', () => {
+    const quiet = { ...vm.viability, magicDependency: true, activeMagicChains: [] };
+    expect(lines(ViabilityAssessment, { viability: quiet })).not.toContain('Reliance on magic'); // anchored: the next line prints it
+    expect(lines(ViabilityAssessment, { viability: { ...quiet, activeMagicChains: [{ label: 'Spellcasting Services' }, { label: 'Magical Items & Enchanting' }] } }))
+      .toEqual(expect.arrayContaining(['Reliance on magic', 'These supply chains run on magic: Magical items & enchanting, Spellcasting services.']));
+    expect(lines(ViabilityAssessment, { viability: quiet }, { stateProse: { viability: { 'viability.magicDependency': 'The healers draw on it.' } } }))
+      .toEqual(expect.arrayContaining(['Reliance on magic', 'The healers draw on it.']));
+  });
+
+  test('1571 to 1573: each effect of a crisis has its own sentence; the issues stand under the page’s two headings, a note only where there is one', () => {
+    const viability = { ...vm.viability, stressConsequences: [{ title: 'Siege: supplies cut off', description: 'The siege has cut off these 2 institutions’ supplies.' }],
+      issues: [{ title: 'No water', severity: 'critical', description: 'The wells are dry.' }, { title: 'No smith', severity: 'high', description: 'Tools wear out.', priorityNote: 'Ask the next town.' }] };
+    const printed = lines(ViabilityAssessment, { viability });
+    expect(printed).toEqual(expect.arrayContaining(['Siege: supplies cut off', 'The siege has cut off these 2 institutions’ supplies.',
+      'Critical issues (1)', 'Issues (1)', 'Ask the next town.']));
+    expect(printed.join('\n')).not.toMatch(/DM NOTE|\nCritical\n|KEY METRICS|VERDICT/); // anchored: the issues are on this render
+  });
+});
+
+describe('a narrated settlement', () => {
+  test('1579 to 1581: the page’s names, a grievance by its two names, a connection as one sentence', () => {
+    const record = { ...town, institutions: [...town.institutions, { name: 'Toll house' }] };
+    const printed = printedLines(AIAppendix({ settlement: record, narrativeMode: true, vm: { ...vm, aiAppendix: {
+      dmCompass: { hooks: ['A hook.'], redFlags: ['A flag.'], twist: 'A twist.' },
+      frictionPoints: [{ who: ['Mira Voss', 'The Weavers'], what: 'A debt.' }],
+      connectionsMap: [{ from: 'Mira Voss', nature: 'Reports to', to: 'The Weavers', via: 'The Toll House' }],
+    } } }));
+    expect(printed).toEqual(expect.arrayContaining(['Red flags', 'Adventure hooks', 'If the session is dragging', 'Mira Voss and the Weavers',
+      'Mira Voss reports to the Weavers, through the toll house']));
+    expect(printed.filter((l) => l === 'Guidance')).toHaveLength(1); // the chapter's own name (row 1466) and no head under it; anchored: its three groups are on this render
+  });
+});

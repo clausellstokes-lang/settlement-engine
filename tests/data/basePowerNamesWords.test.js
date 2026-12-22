@@ -92,8 +92,8 @@ describe('a town born now: each simpler name through the doors', () => {
 
   test('the PDF headline: "more weight lies with the Military", "The Merchants hold the seat"', () => {
     const power = (/** @type {string} */ top, /** @type {string} */ rival) => ({ factions: [{ name: top, isGoverning: true, power: 10 }, { name: rival, power: 20 }] });
-    expect(powerHeadline(power('Elder Council', 'Military'))).toMatch(/^Elder Council holds the seat, but more weight lies with the Military\b/);
-    expect(powerHeadline(power('Elder Council', 'Religion'))).toMatch(/^Elder Council holds the seat, but more weight lies with Religion\b/);
+    expect(powerHeadline(power('Elder Council', 'Military'))).toMatch(/^The Elder Council holds the seat, but more weight lies with the Military\b/);
+    expect(powerHeadline(power('Elder Council', 'Religion'))).toMatch(/^The Elder Council holds the seat, but more weight lies with Religion\b/);
     expect(powerHeadline(power('Merchants', 'Nobility'))).toMatch(/^The Merchants hold the seat, but more weight lies with the Nobility\b/);
     expect(powerHeadline({ factions: [{ name: 'Arcane', isGoverning: true, power: 10 }] })).toMatch(/^The Arcane rules\b/);
   });
@@ -104,30 +104,31 @@ describe('a town born now: each simpler name through the doors', () => {
     expect(`${powerNameInSentence('Arcane', true)} ${word('Arcane', 'loses')}`).toBe('The Arcane loses');
     expect(`${powerNameInSentence('Military', true)} ${word('Military', 'loses')}`).toBe('The Military loses');
     expect(`${powerNameInSentence('Religion', true)} ${word('Religion', 'gains')}`).toBe('Religion gains');
-    expect(word('Artisans', 'split')).toBe('split');
+    expect(word('Artisans', 'split')).toBe('are split');
+    expect(word('Military', 'split')).toBe('is split');
   });
 });
 
-describe('a town stored before: every old name prints exactly as it did', () => {
+describe('a town stored before: every old name takes its article and its number too (row 1450)', () => {
   test('the eleven old names are the closed list', () => {
     expect(Object.keys(OLD).sort()).toEqual(Object.keys(BASE_POWER_RENAMES).sort());
   });
-  test.each(Object.entries(OLD))('%s: its forms are unchanged', (name, [said, inside, opening, plural, possessive]) => {
+  test.each(Object.entries(OLD))('%s: its forms', (name, [said, inside, opening, plural, possessive]) => {
     expect(powerSentenceName(name)).toBe(said);
-    expect(powerNameInSentence(name)).toBe(said); // a bare slot keeps the bare form it printed
-    expect(powerNameInSentence(name, true)).toBe(said);
+    expect(powerNameInSentence(name)).toBe(inside); // a bare slot brings the article (row 1450)
+    expect(powerNameInSentence(name, true)).toBe(opening);
     expect(powerNameWithArticle(name)).toBe(inside);
     expect(powerNameWithArticle(name, true)).toBe(opening);
     expect(pluralPowerName(name)).toBe(plural);
     expect(powerPossessive(name)).toBe(possessive);
     expect(withPowerArticle(`; the ${said} controls one district`, name)).toBe(`; the ${said} controls one district`);
   });
-  test('the old doors print as before: the headline, the stake words', () => {
+  test('the headline and the stake words', () => {
     const power = (/** @type {string} */ top, /** @type {string} */ rival) => ({ factions: [{ name: top, isGoverning: true, power: 10 }, { name: rival, power: 20 }] });
-    expect(powerHeadline(power('Elder Council', 'Military/Guard'))).toMatch(/^Elder Council holds the seat, but more weight lies with The Guard\b/);
-    expect(powerHeadline(power('Merchant Guilds', 'Noble Houses'))).toMatch(/^Merchant Guilds holds the seat, but more weight lies with Noble Houses\b/);
-    for (const name of Object.keys(OLD)) {
-      for (const stake of ['gains', 'loses', 'split']) expect(stakeWordOf(name, /** @type {any} */ (stake)), `${name} ${stake}`).toBe(stake);
+    expect(powerHeadline(power('Elder Council', 'Military/Guard'))).toMatch(/^The Elder Council holds the seat, but more weight lies with the Guard\b/);
+    expect(powerHeadline(power('Merchant Guilds', 'Noble Houses'))).toMatch(/^The Merchant Guilds (?:hold|holds) the seat, but more weight lies with the Noble Houses\b/);
+    for (const [name, [, , , plural]] of Object.entries(OLD)) {
+      for (const stake of ['gains', 'loses', 'split']) expect(stakeWordOf(name, /** @type {any} */ (stake)), `${name} ${stake}`).toBe(plural ? `${stake}Many` : stake);
     }
   });
 });

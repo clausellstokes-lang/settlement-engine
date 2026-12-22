@@ -52,7 +52,7 @@ const tabText = (town) => { const { container, unmount } = render(<EconomicsTab 
 /** @param {any} town @returns {string} the Foundry journal's text, every page */
 const journalText = (town) => {
   const text = buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).map((/** @type {any} */ p) => JSON.stringify(p)).join('\n');
-  expect(text, 'anti-vacuity: the journal prints its Income section').toContain('## Income');
+  expect(text, 'anti-vacuity: the journal prints its Income section').toContain('## Income sources');
   return text;
 };
 

@@ -61,7 +61,7 @@ describe('the record battery prints on the DM receipt only', () => {
       const judgment = (s.generationCoherenceReceipt?.judgments || []).find((j) => j?.id === 'record_coherence_battery');
       // the record still carries the judgment, needing review on these seeds (so the cut is live, not vacuous)
       expect(judgment?.status, `soak1k-${i}`).toBe('needs_review');
-      expect(text, `soak1k-${i}`).toContain('Identity & Daily Life');
+      expect(text, `soak1k-${i}`).toContain('Daily life');
       // anchored: the chapter text is asserted to carry its heading one line above
       expect(text, `soak1k-${i}`).not.toContain('GENERATION COHERENCE');
       expect(text, `soak1k-${i}`).not.toContain('checks passed'); // anchored: same chapter text

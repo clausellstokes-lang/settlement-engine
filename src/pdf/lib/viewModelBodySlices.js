@@ -18,7 +18,7 @@ import { printedName } from '../../domain/display/printedNames.js';
 import { criminalOpEcon } from '../../domain/criminalOpRole.js';
 import { criminalOpNote, deriveCriminalStructure, deriveSupportingCapabilities,
   deriveDefenseReadiness, deriveArmedForces, deriveGuardAssessment,
-  deriveDefenseVulnerabilities, DEFENSE_STRESS_STATUS, criminalOpMark } from '../../domain/display/defenseDisplay.js';
+  deriveDefenseVulnerabilities, DEFENSE_STRESS_STATUS, criminalOpMark, deriveSafetyLine } from '../../domain/display/defenseDisplay.js';
 import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js';
 import { fixesShown } from '../../domain/display/outlookShown.js';
 import { isViabilityItem } from '../../domain/display/viabilityFilter.js';
@@ -43,6 +43,10 @@ export const exploitName = (c) =>
 import { chainPrintName } from '../../domain/display/chainPrintName.js';
 import { pageSaysEntrepot } from '../../domain/display/entrepotShown.js';
 import { safetyShownOf } from '../../domain/display/safetyShown.js'; // PAGE-1 SAFETY: the label's one reader
+import { criminalHouseNameShown } from '../../domain/display/criminalHouseNameShown.js'; // one house, one name
+import { safetyLineSaidOnce } from '../../domain/display/guardLineUnderTheLaw.js';
+import { crimeKindsShown } from '../../domain/display/crimeKindsShown.js';
+import { isVeiled, veilGroupingsOf } from '../../domain/display/galleryVeil.js';
 import { complexityLabelShown } from '../../domain/display/labelBands.js'; // SEAM-PDF item 3: the tab's label (the chapter and the journal read it)
 
 export function economicsSlice(active) {
@@ -89,7 +93,7 @@ export function economicsSlice(active) {
     tradeLinks:         ec.tradeLinks || [],   // §14 Phase 3b — good-level neighbour trade
     localProduction:    ec.localProduction || [],
     tradeDependencies:  ec.tradeDependencies || [],
-    necessityImports:   !!ec.necessityImports,
+    necessityImports:   Array.isArray(ec.necessityImports) ? ec.necessityImports.length > 0 : !!ec.necessityImports, // row 1513: an empty list is no necessity
     isEntrepot:         pageSaysEntrepot(ec.activeChains), // TAIL-EXPORTS-PDF-3 (ruling E21): the tag where a chain on the page is an entrepôt, as the Economics tab's flows say it
     safetyHooks:        sp?.plotHooks || [],
     // pdf-6: the COMPLEMENT of the Viability filter — only the dependency/
@@ -184,12 +188,17 @@ export function defenseSlice(active) {
   // SEAM-PDF item 1 (2026-11-17; BAR6-CRIME's LAW 8 8e.crime, C8633): each operation carries the mark its own house's card
   // prints ("Stopped by the siege."), read through the Defense tab's one reader (`defenseDisplay.js :: criminalOpMark`).
   // A to Z by the house printed, before the notes are given out (LISTS 169 with 58): the first that shares a note carries it.
-  const criminalOps = orderByName(sp?.criminalInstitutions || [], (name) => (typeof name === 'string' ? institutionDisplayNameShownIn(name, s) || name : '')).map((name, i, all) => ({
+  const criminalOps = orderByName(sp?.criminalInstitutions || [], (name) => (typeof name === 'string' ? criminalHouseNameShown(name, s) : '')).map((name, i, all) => ({
     name,
     mark: criminalOpMark(s, name),
     note: all.slice(0, i).some((prev) => criminalOpNote(prev) === criminalOpNote(name)) ? null : criminalOpNote(name),
   }));
-  const criminalStructure = deriveCriminalStructure(s);
+  // THE MAKER'S HIDING HOLDS IN PRINT (row 1508), as on the page: a copy whose criminal architecture is hidden names no
+  // structure, kind of crime or criminal power, and every line of a veiled copy is a reader's, answered on what it shows.
+  const audience = veilGroupingsOf(s).length > 0 ? 'reader' : 'owner';
+  const crimeVeiled = isVeiled(s, 'block:defense.criminalStructure');
+  const criminalStructure = crimeVeiled ? null : deriveCriminalStructure(s);
+  const safetyLine = safetyLineSaidOnce(deriveSafetyLine(s, { audience }), s, { audience });
   const criminalFaction = (s?.powerStructure?.factions || []).find(f => (f?.category || '').toLowerCase() === 'criminal') || null;
   const orderHooks = sp?.plotHooks || [];
 
@@ -199,13 +208,15 @@ export function defenseSlice(active) {
     threatReadiness,
     militaryStress,
     readiness:             dp.readiness || null,
-    guardAssessment:       deriveGuardAssessment(s, { audience: 'owner' }), // S-D-Y1-e: the owner's document (the default fails closed)
+    guardAssessment:       deriveGuardAssessment(s, { audience }), // S-D-Y1-e: the owner's document, or a veiled copy's reader
     institutions:          dp.institutions || {},
     armedForces,
     safetyLabel:           safetyShownOf(s).band, // sheet 10, row 1120: the mark alone
     safetyRatio:           sp.safetyRatio,
     criminalInstitutions:  sp.criminalInstitutions || [],
     crimeTypes:            sp.crimeTypes || [],
+    safetyLine, // the page's paragraph on public order
+    crimeKinds:            crimeVeiled ? [] : crimeKindsShown(s, safetyLine), // each kind of crime with its lines, as the page prints them
     blackMarketCapture:    sp.blackMarketCapture || null,
     // foodSecurity lives on economicState (economicGenerator), not
     // economicViability; prefer the defense profile's disaster score when the
@@ -218,7 +229,7 @@ export function defenseSlice(active) {
     criminalCapture,
     criminalOps,
     criminalStructure,
-    criminalFaction,
+    criminalFaction:       crimeVeiled ? null : criminalFaction,
     orderHooks,
     // Computed from defense scores + institution presence, mirroring the web
     // Defense tab (the engine does not emit these as fields).
@@ -395,6 +406,7 @@ export function resourcesSlice(active) {
     exploitation:       exp,
     imports:            ra.imports || {},
     chainRows,
+    exploitationEntries: exploitationEntriesOf(s), // row 1516: what the PDF's Resource exploitation prints
     nearbyResources:    allNearby,
     nearbyDepleted:     depleted,
     nearbyAbundant:     abundant,
@@ -454,4 +466,36 @@ import { humanize as humanizeGround, label as groundLabel } from './format.js';
 /** Nearby grounds A to Z by the name both exports print. @param {string[]} keys @returns {string[]} */
 function byGroundName(keys) {
   return orderByName(keys, (k) => (Object.hasOwn(RESOURCE_DISPLAY_LABELS, k) ? /** @type {Record<string, string>} */ (RESOURCE_DISPLAY_LABELS)[k] : humanizeGround(goodNamePrinted(groundLabel(k)))));
+}
+import { fullCardWordUnderSiege } from '../../domain/display/economicsCrisisMarks.js';
+import { plainGoodName } from '../../domain/display/tradeListDisplay.js';
+import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
+import { upperFirst } from '../../domain/display/labelCase.js';
+
+/** The state each stage prints, in the order the chapter prints the stages. @type {ReadonlyArray<readonly ['full'|'partial'|'unexploited'|'failed', string]>} */
+const STAGE_WORDS = Object.freeze([['full', 'Fully exploited'], ['partial', 'Partially exploited'], ['unexploited', 'Unexploited'], ['failed', 'Failed this year']]);
+
+/**
+ * WHAT THE LAND YIELDS AND WHO WORKS IT (row 1516), as the Resources page's own entry says it (ResourcesTab.jsx ::
+ * LedgerCard, the same readers): the resource, its state (under a siege, the siege's word), what it is worth, the houses
+ * still needed, the goods and what it draws on. A worked resource names no goods the page's card does not; one whose
+ * filed state the record moved names its resource and value alone.
+ * @param {any} s the settlement record
+ */
+function exploitationEntriesOf(s) {
+  const groups = exploitationGroupsShown(s);
+  const listed = (/** @type {unknown[]} */ xs) => upperFirst(xs.filter((x) => typeof x === 'string' && x).join(', '));
+  return STAGE_WORDS.flatMap(([stage, word]) => orderByName(groups[stage].map(({ card, moved }) => {
+    const c = /** @type {any} */ (card);
+    const open = stage === 'unexploited';
+    const goods = moved || !(open || stage === 'partial') ? [] : [...(c.intermediateGoods || []).map(plainGoodName), ...(open ? (c.finalProducts || []).slice(0, 2) : [])];
+    return {
+      name: plainGoodName(resourceDisplayName(c.rawResource)),
+      state: String(upperFirst((stage === 'full' && fullCardWordUnderSiege(s, c)) || word)),
+      value: stage !== 'failed' && c.exportValue ? String(upperFirst(`${c.exportValue} value`)) : null,
+      needs: open ? orderByName(housesStillNeeded(s, c.processingInstitutions).map((n) => String(printedName(institutionDisplayNameShownIn(n, s) || n))), String).join(', ') : '',
+      goods: listed(goods.map((g) => printedName(goodNamePrinted(g)))),
+      drawsOn: stage === 'failed' || (open && moved) ? '' : listed(Array.isArray(c.dependsOn) ? c.dependsOn : []),
+    };
+  }), (e) => e.name));
 }

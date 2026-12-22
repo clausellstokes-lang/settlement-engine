@@ -31,7 +31,6 @@ import { migrationDirectionOf } from './migrationDirection.js';
 import { governingFactionOf } from '../rulingPower.js';
 import { pluralPowerName } from '../display/governanceAccount.js';
 import { powerNameInSentence } from '../display/powerSentenceName.js';
-import { basePowerWordsOf } from '../../data/basePowerNames.js';
 
 /** The page's one copy constant, on every surface that prints it. */
 export const CRISIS_PAGE_COPY = Object.freeze({
@@ -66,9 +65,9 @@ export const CRISIS_PAGE_COPY = Object.freeze({
   // record's quarrels name is said to be at odds already, and the governing power, which the crisis's choice falls on, to
   // answer for it (`stakeShown`). The record's stakes are untouched: the page reads them.
   stake: Object.freeze({
-    gains: 'gains', loses: 'loses', split: 'split',
-    // the chair's ruling of 2026-12-21: a plural simpler base name ("the Merchants") takes the plural verb (`stakeWordOf`)
-    gainsMany: 'gain', losesMany: 'lose',
+    gains: 'gains', loses: 'loses', split: 'is split',
+    // row 1453: a plural name takes the plural verb (`stakeWordOf`)
+    gainsMany: 'gain', losesMany: 'lose', splitMany: 'are split',
     untouched: 'has no stake yet', untouchedMany: 'have no stake yet',
     atOdds: 'is already at odds', atOddsMany: 'are already at odds',
     answers: 'must answer for it',
@@ -197,21 +196,59 @@ function eventLine(label, entry, noun) {
   const parts = [label];
   if (str(entry.type) === 'mass_migration') parts.push(CRISIS_PAGE_COPY.direction[migrationDirectionOf(entry)]);
   if (str(entry.addedByEventId)) parts.push(CRISIS_PAGE_COPY.begunByYou);
-  return speakTierNoun(parts.join(', '), noun);
+  return thorpePrinted(speakTierNoun(parts.join(', '), noun));
 }
 
-/** @typedef {'gains' | 'gainsMany' | 'loses' | 'losesMany' | 'split' | 'untouched' | 'untouchedMany' | 'atOdds' | 'atOddsMany' | 'answers'} StakeShown */
+/** @typedef {'gains' | 'gainsMany' | 'loses' | 'losesMany' | 'split' | 'splitMany' | 'untouched' | 'untouchedMany' | 'atOdds' | 'atOddsMany' | 'answers'} StakeShown */
 
 /**
- * A shown stake as its row's verb, where a surface prints the row (the chair's ruling of 2026-12-21): a plural simpler base
- * name ("Merchants", "Artisans", by the one table `data/basePowerNames.js :: BASE_POWER_WORDS`) takes the plural
- * verb ("the Merchants gain"); every other name, an old base name among them, the page's own word as before. The page's
- * `stake` itself is untouched (its readers key on the record's word).
- * @template {string} S @param {unknown} name @param {S} stake @returns {S | 'gainsMany' | 'losesMany'}
+ * A shown stake as its row's verb, where a surface prints the row (row 1453): a plural name ("the Merchants", "the Grain
+ * Holders", by the one reader `pluralPowerName`) takes the plural verb. The page's `stake` itself is untouched (its
+ * readers key on the record's word).
+ * @template {string} S @param {unknown} name @param {S} stake @returns {S | 'gainsMany' | 'losesMany' | 'splitMany'}
  */
 export function stakeWordOf(name, stake) {
-  if (basePowerWordsOf(name)?.plural !== true) return stake;
-  return stake === 'gains' ? 'gainsMany' : stake === 'loses' ? 'losesMany' : stake;
+  if (!pluralPowerName(String(name))) return stake;
+  return stake === 'gains' ? 'gainsMany' : stake === 'loses' ? 'losesMany' : stake === 'split' ? 'splitMany' : stake;
+}
+
+/**
+ * A stored stake reason said of a power with a plural name (row 1453): the record keeps its words, the page prints these.
+ * A reason that names no "it" and no verb of the power is not here. @type {Readonly<Record<string, string>>}
+ */
+export const STAKE_REASONS_MANY = Object.freeze({
+  [STAKE_REASONS.gainsRival]: 'already carry more weight than whoever holds the seat',
+  [STAKE_REASONS.gainsHolds]: 'hold what the crisis makes scarce',
+  [STAKE_REASONS.loses]: 'their own people feel the crisis first',
+  [STAKE_REASONS.split]: 'they gain and lose by it at once',
+  [STAKE_REASONS.leadsRevolt]: 'they lead the revolt, and rise or fall with it',
+  [STAKE_REASONS.holdsFood]: 'they hold what is left of the food stores',
+  [STAKE_REASONS.chargedWithSickness]: 'they hold the emergency powers against the sickness',
+  [STAKE_REASONS.leadsInquiry]: 'they lead the inquiry into the betrayal',
+  [STAKE_REASONS.claimsToGovern]: 'they claim the right to govern by other means',
+  [STAKE_REASONS.courted]: 'both sides are courting them, for a price',
+  [STAKE_REASONS.creditorAgent]: 'they speak for the creditor the town owes',
+  [STAKE_REASONS.holdsDebt]: "their houses hold the crown's debt",
+  [STAKE_REASONS.infiltrator]: 'they are the outside interest with their own people placed here',
+  [STAKE_REASONS.claimsSuccession]: 'they press their own claim to the succession',
+  [STAKE_REASONS.leadsChallenge]: 'they lead the challenge to the government',
+  [STAKE_REASONS.speaksForNewcomers]: 'they speak for the newcomers',
+  [STAKE_REASONS.aidsRevolt]: 'they have been aiding the revolt in secret',
+  [STAKE_REASONS.guildsThreatened]: 'newcomers working outside the guilds threaten their hold on the trades',
+  [STAKE_REASONS.claimantsNeedIt]: 'every claimant needs their backing',
+  [STAKE_REASONS.warNeedsIt]: 'the call-up and the grieving have made them indispensable',
+  [STAKE_REASONS.warDivides]: 'contracts have made some of them rich while others have lost their trade routes',
+  [STAKE_REASONS.revoltCutsLabour]: 'the revolt has cut into their labour and their trade',
+  [STAKE_REASONS.warCostsIt]: 'trade disruption and requisitions are costing them',
+  [STAKE_REASONS.someHoldDebt]: "some of their houses hold the crown's debt",
+  [STAKE_REASONS.termsWithOccupier]: 'some of their families have made private terms with the new authority',
+  [STAKE_REASONS.pressedToJudge]: 'both sides press them to call the revolt just or sacrilegious',
+});
+
+/** A stored stake reason as a row prints it, in the power's number. @param {unknown} name @param {string} reason @returns {string} */
+export function stakeReasonShown(name, reason) {
+  if (pluralPowerName(String(name))) return Object.hasOwn(STAKE_REASONS_MANY, reason) ? STAKE_REASONS_MANY[reason] : reason;
+  return reason === STAKE_REASONS.split ? 'it gains and loses by it at once' : reason;
 }
 
 /**
@@ -248,7 +285,7 @@ const andList = (names) => (names.length < 2 ? names.join('') : `${names.slice(0
  * @returns {{ stake: StakeShown, reason: string }}
  */
 function stakeShown(s, govName, k) {
-  if (!(k.stake === 'split' && k.reason === STAKE_REASONS.untouched)) return { stake: k.stake, reason: STAKE_PRINTED[k.reason] ?? churchLineShown(k.reason, /** @type {never} */ (s)) }; // SOUTH ASIAN BUILD 1, U1: the culture's words
+  if (!(k.stake === 'split' && k.reason === STAKE_REASONS.untouched)) return { stake: k.stake, reason: STAKE_PRINTED[k.reason] ?? churchLineShown(stakeReasonShown(k.factionId, k.reason), /** @type {never} */ (s)) }; // SOUTH ASIAN BUILD 1, U1: the culture's words
   const many = pluralPowerName(k.factionId);
   if (govName && k.factionId === govName) return { stake: 'answers', reason: many ? 'they govern here' : 'it governs here' };
   const others = quarrelsOf(s, k.factionId);
@@ -277,7 +314,7 @@ export function composeCrisisPage(settlement) {
   const governing = /** @type {{ faction?: unknown, name?: unknown } | null} */ (governingFactionOf(/** @type {never} */ (s)));
   const govName = governing ? str(governing.faction) || str(governing.name) : '';
   /** @template T @param {T} text @returns {T} a non-string passes through untouched */
-  const speak = (text) => /** @type {T} */ (typeof text === 'string' ? speakTierNoun(text, noun) : text);
+  const speak = (text) => /** @type {T} */ (typeof text === 'string' ? thorpePrinted(speakTierNoun(text, noun)) : text);
   const sections = entries.map(({ entry, index }) => {
     const type = str(entry.type);
     const label = crisisNamePrinted(str(entry.label) || type);
@@ -291,8 +328,8 @@ export function composeCrisisPage(settlement) {
       label,
       nature,
       line: eventLine(label, entry, noun),
-      summary: str(entry.summary),
-      hook: crisisHookFor(s, entry),
+      summary: thorpePrinted(str(entry.summary)),
+      hook: thorpePrinted(crisisHookFor(s, entry)),
       cast: (cast?.roles || []).map((r) => ({
         role: r.role,
         roleLabel: CRISIS_ROLE_LABEL[r.role] || r.role,
@@ -323,7 +360,7 @@ export function composeCrisisPage(settlement) {
       })),
       castHeld: 'cast' in entry,
       seeFirst: (entry.cast?.playersSeeFirst || []).flatMap((id) => facts.filter((f) => f.id === id).map((f) => ({ id: f.id, label: f.label, text: f.text }))),
-      ifNothingIsDone: churchLineShown(str(entry.viabilityNote), /** @type {never} */ (s)), // SOUTH ASIAN BUILD 1, U1
+      ifNothingIsDone: thorpePrinted(churchLineShown(str(entry.viabilityNote), /** @type {never} */ (s))), // SOUTH ASIAN BUILD 1, U1
     };
     return { section, rank: entry.cast?.rank || Number.MAX_SAFE_INTEGER };
   });
@@ -332,3 +369,4 @@ export function composeCrisisPage(settlement) {
     .sort((a, b) => (a.rank - b.rank) || (a.at - b.at))
     .map((x) => x.section);
 }
+import { thorpePrinted } from '../display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

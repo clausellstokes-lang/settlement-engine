@@ -13,6 +13,7 @@
  *   #20 SettlementPDF — campaign_state promotes Current State to causal-substrate
  *   #21 viewModel — the entity-anchor ids + lineage + magicProfile + collectPlotHooks
  */
+import { powerSentenceName } from '../../src/domain/display/powerSentenceName.js';
 import { describe, it, expect, beforeAll } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
@@ -59,18 +60,15 @@ let settlement, vm, vmState;
 beforeAll(() => {
   settlement = generateSettlementPipeline(CFG, null, { seed: SEED, customContent: {} });
   vm = buildViewModel({ settlement });
-  // A state-bearing vm so the Current State chapter renders its real body (not the
-  // "unavailable" shell) — the precondition for the causal-substrate subsection.
   vmState = buildViewModel({ settlement, systemState: { snapshotAtTick: 0 } });
 });
 
-// The substrate grid's own sub-line (UX consolidation 2026-10-30, T2-25/X-12: the header is
-// now "FOUNDATIONS", a word other chapters may carry; the sub-line is unique to the grid).
+// The Foundations chapter's own sub-line (T2-25/X-12), unique to it.
 // THE TRIM (the owner, 2026-11-01, ODQ §934.103): the conditions sentence that used to be
 // this marker now prints only when the reading folds a condition in (see the parity case).
 const SUBSTRATE_MARK = 'What is holding, what is strained';
 
-describe('#20 SettlementPDF — Current-State causal-detail restoration', () => {
+describe('#20 SettlementPDF: the Foundations chapter', () => {
   it('the conditions sentence prints only when a condition is active, naming it (screen parity, THE TRIM 2026-11-01)', () => {
     const plain = joined(SystemStateSnapshot({ settlement, vm: vmState, causalDetail: true }));
     expect(plain).toContain(SUBSTRATE_MARK);
@@ -81,29 +79,27 @@ describe('#20 SettlementPDF — Current-State causal-detail restoration', () => 
     expect(printed).toContain('This reading includes the current condition: siege.');
   });
 
-  it('the renderer prints the causal substrate ONLY when causalDetail is passed', () => {
+  // RE-AIMED (row 1501): the four scores left the print, so the foundations are the whole chapter, in every variant.
+  it('the renderer prints the same foundations whether or not a caller still hands causalDetail', () => {
     const on  = joined(SystemStateSnapshot({ settlement, vm: vmState, causalDetail: true }));
     const off = joined(SystemStateSnapshot({ settlement, vm: vmState, causalDetail: false }));
-    expect(on, 'causalDetail=true must render the 16-variable substrate grid')
-      .toContain(SUBSTRATE_MARK);
-    expect(off, 'causalDetail=false stays the byte-identical 4-dim snapshot')
-      .not.toContain(SUBSTRATE_MARK);
+    expect(off).toContain(SUBSTRATE_MARK);
+    expect(off).toBe(on);
   });
 
-  it('the campaign_state variant threads causalDetail=true into the State chapter', () => {
+  it('the campaign_state variant prints the foundations', () => {
     const doc = SettlementPDF({
       settlement, systemState: { snapshotAtTick: 0 }, phase: 'canon', variant: 'campaign_state',
     });
-    expect(joined(doc), 'campaign_state promotes Current State to state + substrate')
-      .toContain(SUBSTRATE_MARK);
+    expect(joined(doc)).toContain(SUBSTRATE_MARK);
   });
 
-  it('the default canon_dossier variant does NOT promote the State chapter to substrate', () => {
-    const doc = SettlementPDF({
+  it('the default canon_dossier variant prints them too, and no four-score snapshot', () => {
+    const doc = joined(SettlementPDF({
       settlement, systemState: { snapshotAtTick: 0 }, phase: 'canon', variant: 'canon_dossier',
-    });
-    expect(joined(doc), 'a non-campaign_state export keeps the substrate off')
-      .not.toContain(SUBSTRATE_MARK);
+    }));
+    expect(doc).toContain(SUBSTRATE_MARK);
+    expect(doc).not.toContain('Four dimensions'); // anchored: the chapter's own line is on this render
   });
 });
 
@@ -256,12 +252,12 @@ describe('X-40 / X-45 — the PDF Institutions chapter prints the Backs line und
     const backers = institutionBackers(settlement);
     expect(backers.size, 'fixture premise: the city has backed houses').toBeGreaterThan(0);
     const on = joined(Institutions({ settlement, vm }));
-    expect(on).toContain('Backs');
+    expect(on).toContain('Backs: ');
     for (const [raw, powers] of backers) {
       // RE-KEYED (R2-CODE-B round 3, ruling (a)): the chapter prints each house by its label, the one
       // display leaf (the display name less the catalogue's count range, gate or condition).
       expect(on, `${raw} prints`).toContain(institutionHouseLabel(raw));
-      for (const p of powers) expect(on, `${raw} backs ${p}`).toContain(p);
+      for (const p of powers) expect(on, `${raw} backs ${p}`).toContain(powerSentenceName(p)); // row 1538: by the name the page's line prints
     }
   });
 });
@@ -285,7 +281,7 @@ describe('N6 / X-2 — the PDF Notable NPCs chapter prints no hook text (the Plo
     const on = joined(Overview({ settlement, vm: vmHooked }));
     // The tension row prints by its label (STYLE-RULINGS-2 B4, 2026-11-09: its description's one home
     // is History › Live tensions, so the Overview keeps the label and the parties).
-    expect(on).toContain('Guild Conflict');
+    expect(on).toContain('Guild conflict');
     expect(on).not.toContain('The guilds quarrel over the wharf.'); // anchored: the tension row is on this render, one line above
     expect(on).toContain('Tolls');
     expect(on, 'the crisis card owns its hook (X-3)').toContain('The besiegers want the abbot.');
@@ -318,7 +314,7 @@ describe('#19 ViabilityAssessment — MAGIC LEGALITY subsection (liveWorld && ma
       } },
     };
     const on = joined(ViabilityAssessment({ settlement, vm: liveVm }));
-    expect(on, 'a live magical export surfaces MAGIC LEGALITY').toContain('MAGIC LEGALITY');
+    expect(on, 'a live magical export surfaces MAGIC LEGALITY').toContain('Magic legality');
     expect(on, 'and prints the summarized legality lines').toContain('Legality: restricted.');
   });
 
@@ -327,7 +323,7 @@ describe('#19 ViabilityAssessment — MAGIC LEGALITY subsection (liveWorld && ma
       exists: true, legality: 'restricted', availability: 'common', institutionalControl: 'guild', lines: ['x'],
     } } };
     expect(joined(ViabilityAssessment({ settlement, vm: noLive })), 'no liveWorld ⇒ no MAGIC LEGALITY block')
-      .not.toContain('MAGIC LEGALITY');
+      .not.toContain('Magic legality');
   });
 
   it('self-gates off a dead-magic world even on a live campaign export', () => {
@@ -335,7 +331,7 @@ describe('#19 ViabilityAssessment — MAGIC LEGALITY subsection (liveWorld && ma
       exists: false, legality: null, availability: null, institutionalControl: null, lines: [],
     } } };
     expect(joined(ViabilityAssessment({ settlement, vm: deadMagic })), 'dead magic ⇒ no MAGIC LEGALITY block')
-      .not.toContain('MAGIC LEGALITY');
+      .not.toContain('Magic legality');
   });
 });
 
@@ -361,12 +357,13 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
   it('the Overview keeps a tension\'s label and parties, not its description; History keeps the description', () => {
     const t = { label: 'guild_conflict', severity: 'high', description: 'The guilds quarrel over the wharf.', parties: ['The Wharf', 'The Hall'], hooks: [] };
     const over = joined(Overview({ settlement, vm: { ...vm, overview: { ...vm.overview, tensions: [t], conflicts: [] } } }));
-    expect(over).toContain('Guild Conflict');
+    expect(over).toContain('Guild conflict');
     expect(over).toContain('The Wharf / The Hall');
     expect(over).not.toContain('The guilds quarrel over the wharf.'); // anchored: the row's label and parties are asserted above
     const plot = joined(PlotHooks({ settlement, vm: { ...vm, hooks: { ...vm.hooks, tensions: [t] } } }));
-    expect(plot).toContain('UNDERLYING TENSIONS');
-    expect(plot).not.toContain('The guilds quarrel over the wharf.'); // anchored: the list's heading is asserted one line above
+    expect(plot).toContain('hooks to pull');
+    expect(plot).not.toContain('Guild conflict\n'); // anchored: the chapter is on this render; row 1558: the bare list of tensions left it
+    expect(plot).not.toContain('The guilds quarrel over the wharf.'); // anchored: the same render
     const hist = joined(HistoryFounding({ settlement, vm: { ...vm, history: { ...vm.history, tensions: [t] } } }));
     expect(hist).toContain('The guilds quarrel over the wharf.');
   });
@@ -383,13 +380,15 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
     expect(over).not.toContain('Each holds a letter'); // anchored: the pair's names are asserted above
   });
 
-  it('the Relationships banner opens empty when the tie\'s own row prints the line', () => {
+  it('a tie\'s line prints once, on its own row: the box over the chapter is gone (row 1551)', () => {
     const line = 'Each holds a letter the other wants burned.';
     const rel = joined(Relationships({ settlement, vm: { ...vm, relationships: { ...vm.relationships,
       prominentRelationship: { npc1: 'Anna Weber', npc2: 'Karl Brandt', type: 'mutual leverage', tension: line },
       internal: [{ npc1Name: 'Anna Weber', npc2Name: 'Karl Brandt', typeName: 'Mutual Leverage', description: 'They work together.', tension: line }],
     } } }));
-    expect(rel).toContain('PROMINENT RELATIONSHIP');
+    expect(rel).toContain('Anna Weber and Karl Brandt');
+    expect(rel).not.toContain('PROMINENT RELATIONSHIP'); // anchored: the pair's own row is asserted one line above
+    expect(rel).not.toContain('Prominent relationship'); // anchored: same row
     expect(rel.split(line).length - 1, 'the line prints once, on its row').toBe(1);
   });
 
@@ -413,10 +412,10 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
   it('the machinery leaves the reader\'s page: the assessment\'s counts, the anchor\'s units and score, the coherence box', () => {
     const via = joined(ViabilityAssessment({ settlement, vm: { ...vm, viability: { ...vm.viability,
       metrics: { criticalIssueCount: 1, dependencyCount: 2, warningCount: 0, tradeAccess: 'mountain_pass' } } } }));
-    expect(via).toContain('KEY METRICS');
-    expect(via).toContain('Mountain Pass');
-    expect(via).not.toMatch(/issue count|dependency count|warning count/i); // anchored: the metrics block is asserted above
-    expect(via).not.toContain('mountain_pass'); // anchored: same block
+    expect(via).toContain('Outlook');
+    expect(via).not.toMatch(/KEY METRICS|Trade access|Mountain Pass/i); // anchored: the chapter is on this render; row 1574: its figures stand in Economics
+    expect(via).not.toMatch(/issue count|dependency count|warning count/i); // anchored: same render
+    expect(via).not.toContain('mountain_pass'); // anchored: same render
   });
 
   // ONE HOME PER EXPORT (the chair's B4 ruling (2), 2026-11-09): the home is History where the variant
@@ -434,26 +433,27 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
     }
     const lean = joined(Overview({ settlement, vm, historyPrinted: false }));
     for (const d of descs) expect(lean, 'campaign_state: the Overview is the home').toContain(d);
-    const full = joined(Overview({ settlement, vm, historyPrinted: true }));
-    expect(full).toContain('Each tension in full: History & founding (17).');
+    const full = joined(Overview({ settlement, vm, historyPrinted: true, historyNo: 16 }));
+    expect(full).toContain('Each tension is described in chapter 16, History.');
     for (const d of descs) expect(full).not.toContain(d); // anchored: the pointer to History is asserted one line above
   });
 
   it('the cover prints one tier word: the free preview\'s where the export is anonymous', () => {
     const both = joined(Cover({ settlement, vm, isFounder: true, isAnonymous: true }));
     expect(both).toContain('Free preview');
-    expect(both).not.toContain('FOUNDER EDITION'); // anchored: the preview's word is asserted one line above
-    expect(joined(Cover({ settlement, vm, isFounder: true, isAnonymous: false }))).toContain('FOUNDER EDITION');
+    expect(both).not.toContain('Founder edition'); // anchored: the preview's word is asserted one line above
+    expect(joined(Cover({ settlement, vm, isFounder: true, isAnonymous: false }))).toContain('Founder edition');
   });
 
   it('the Foundry journal keeps the same homes: hooks on Plot Hooks, no coherence figures, no NPC hook text', () => {
     const pages = buildJournalPages(vm, { settlement });
+    const people = new Set(vm.npcs.sorted.map((n) => n.name));
     const page = (name) => pages.find((p) => p.name === name)?.markdown || '';
     const all = pages.map((p) => p.markdown).join('\n');
-    expect(page('Plot Hooks').length).toBeGreaterThan(0);
-    expect(pages.some((x) => x.name.startsWith('NPC — ')), 'fixture premise: an NPC page prints').toBe(true);
+    expect(page('Plot hooks').length).toBeGreaterThan(0);
+    expect(pages.some((x) => people.has(x.name)), 'fixture premise: an NPC page prints').toBe(true);
     // anchored: each NPC page is non-empty (its Role row), and the premise above proves one prints
-    for (const p of pages.filter((x) => x.name.startsWith('NPC — '))) expect(p.markdown).not.toContain('## Hooks');
+    for (const p of pages.filter((x) => people.has(x.name))) expect(p.markdown).not.toContain('## Hooks');
     expect(all).not.toContain('checks passed'); // anchored: the Plot Hooks page is asserted present above
     expect(all).not.toMatch(/aggression ×/); // anchored: same journal
   });

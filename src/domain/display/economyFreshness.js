@@ -206,5 +206,6 @@ export function economyFreshnessNote(settlement, variant = 'tallies') {
   // THE TIER NOUN (SW-9, the audit's A11 row): "this town" printed in a thorp. The constant keeps the
   // corpus's own noun (the annex's canonical rows resolve to these bytes); the reader speaks the tier's.
   const tier = settlement && typeof settlement === 'object' ? /** @type {{ tier?: unknown }} */ (settlement).tier : null;
-  return speakTierNoun(ECONOMY_FRESHNESS_SENTENCES[variant] || ECONOMY_FRESHNESS_SENTENCES.tallies, tierNounFor(tier));
+  return thorpePrinted(speakTierNoun(ECONOMY_FRESHNESS_SENTENCES[variant] || ECONOMY_FRESHNESS_SENTENCES.tallies, tierNounFor(tier)));
 }
+import { thorpePrinted } from './thorpePrinted.js'; // row 1463: the smallest size's word as printed

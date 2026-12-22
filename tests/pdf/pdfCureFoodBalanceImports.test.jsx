@@ -39,39 +39,39 @@ const leaves = (node, acc = []) => {
   if (typeof node.type === 'function') return leaves(node.type(node.props), acc);
   return leaves(node.props?.children, acc);
 };
-/** The FOOD BALANCE callout's sentence, and the balance it read. @param {any} town */
+/** The food sentences of the callout that left the chapter (row 1560: Economics gives the account), and the balance the view keeps. @param {any} town */
 function foodLine(town) {
   const vm = buildViewModel({ settlement: town, dmView: true });
   const lines = leaves(IdentityDailyLife({ settlement: town, narrativeMode: false, vm, stateProse: null }));
-  const at = lines.indexOf('FOOD BALANCE');
-  return { line: at >= 0 ? lines[at + 1] : null, fb: vm.daily.foodBalance };
+  expect(lines.filter((l) => l === 'Daily life'), 'the chapter and its part are on this render').toHaveLength(2);
+  return { line: lines.find((l) => l === FEEDS || l === MEETS || l === 'FOOD BALANCE' || l === 'Food balance') ?? null, fb: vm.daily.foodBalance };
 }
 
 const FEEDS = 'Production and need are in balance. The settlement feeds itself, with nothing spare against a bad year.';
 const MEETS = 'What is grown here and brought in meets what people eat each day, with nothing spare against a bad year.';
 
-describe('AR-18: the level food balance says "brought in" where the town buys food in', () => {
+describe('AR-18: the chapter says nothing of the level food balance, neither that a town feeds itself nor that it buys food in', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   test('Uaxachuitz (ACCEPT B W3-3): imports a third of its need, and is not said to feed itself', () => {
     const { line, fb } = foodLine(birth('accb-1204-w3-3', 'city', { culture: 'mesoamerican', magicExists: false, priorityMagic: 0 }));
     expect([fb.dailyProduction, fb.importCoverage, fb.dailyNeed, fb.deficit, fb.surplus]).toEqual([6710, 2872, 9582, 0, 0]);
-    expect(line).toBe(MEETS);
+    expect(line).toBe(null);
   });
 
-  test('a level town that imports nothing keeps the present sentence', () => {
+  test('a level town that imports nothing: no sentence', () => {
     const { line, fb } = foodLine(birth('pdfcure-thorp-0', 'thorp'));
     expect(fb.deficit > 0 || fb.surplus > 0).toBe(false);
     expect(fb.importCoverage ?? 0).toBe(0);
-    expect(line).toBe(FEEDS);
+    expect(line).toBe(null);
   });
 
-  test('a balance that writes its imports as 0 (not omitted) keeps the present sentence too', () => {
+  test('a balance that writes its imports as 0 (not omitted): no sentence either', () => {
     const born = birth('pdfcure-thorp-0', 'thorp');
     const ev = /** @type {any} */ (born).economicViability;
     const town = { ...born, economicViability: { ...ev, metrics: { ...ev.metrics, foodBalance: { ...ev.metrics.foodBalance, importCoverage: 0 } } } };
     const { line, fb } = foodLine(town);
     expect(fb.importCoverage).toBe(0);
-    expect(line).toBe(FEEDS);
+    expect(line).toBe(null);
   });
 });

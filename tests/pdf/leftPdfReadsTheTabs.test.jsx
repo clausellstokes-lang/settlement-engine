@@ -33,6 +33,7 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 import { EconomicsTrade } from '../../src/pdf/sections/EconomicsTrade.jsx';
+import { FactLine } from '../../src/pdf/sections/SupplyChainFlow.jsx';
 import { Services } from '../../src/pdf/sections/Services.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages, esc } from '../../src/foundry/journalPages.js';
@@ -66,7 +67,7 @@ const cfgFor = (seed) => {
 /** @param {any} node @param {string[]} acc @returns {string[]} */
 const leaves = (node, acc = []) => {
   if (node == null || typeof node === 'boolean') return acc;
-  if (typeof node === 'string' || typeof node === 'number') { acc.push(String(node)); return acc; }
+  if (typeof node === 'string' || typeof node === 'number') { acc.push(String(node).replace(/\u2019/g, "'")); return acc; }
   if (Array.isArray(node)) { for (const n of node) leaves(n, acc); return acc; }
   if (typeof node.type === 'function') return leaves(node.type(node.props), acc);
   return leaves(node.props?.children, acc);
@@ -128,7 +129,7 @@ describe('LEFT-PDF L1: an income share is marked in the PDF and the journal as t
     let marked = 0, short = 0;
     expectNoSeedFailures(collectSeedFailures(SAMPLE, (seed) => {
       const x = town(seed);
-      const lines = (page(x, 'Economics & Trade').split('## Income')[1] || '').split('\n').filter((l) => l.startsWith('- '));
+      const lines = (page(x, 'Economics').split('## Income sources')[1] || '').split('\n').filter((l) => l.startsWith('- '));
       /** @type {string[]} */ const bad = [];
       (x.vm.economics.incomeSources || []).forEach((/** @type {any} */ s, /** @type {number} */ i) => {
         const mark = incomeMarkShown(x.t, s);
@@ -163,7 +164,7 @@ describe('LEFT-PDF L1: an income share is marked in the PDF and the journal as t
 function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
 describe('LEFT-PDF L2: no PDF chain card names an output the tab\'s card withholds', () => {
-  test('the Services chapter\'s flow lines and the Economics chapter\'s flow rows, over the sample', () => {
+  test('the Economics chapter\'s entries, over the sample', () => {
     let withheldTowns = 0;
     expectNoSeedFailures(collectSeedFailures(SAMPLE, (seed) => {
       const x = town(seed);
@@ -178,12 +179,11 @@ describe('LEFT-PDF L2: no PDF chain card names an output the tab\'s card withhol
       if (withheld.size) withheldTowns++;
       /** @type {string[]} */ const printed = [];
       // WIDENED (PDF-2b item 2, the chair's second reader's MED 1 (a), 2026-11-18): every output a card prints is read, a
-      // refused card's ("Normally yields: …") and a bare one's: the Services card's flow line's last part, and each output
-      // node of the Economics chapter's flow rows (`SupplyChainFlow.jsx :: ChainRow`, its `o-` keys). Before, only the text
+      // refused card's ("Normally yields: …") and a bare one's: the outputs line of each entry of the Economics chapter
+      // (`SupplyChainFlow.jsx :: ChainRow`; the Services chapter prints no chain since row 1530). Before, only the text
       // after "Normally yields: " was read, so a card handed the stored chain (not refused, its outputs bare) went unread.
-      for (const l of x.svc) { const parts = l.split(' » '); if (parts.length >= 2) printed.push(...parts[parts.length - 1].replace(/^Normally yields: /, '').split(', ')); }
-      for (const n of findEls(EconomicsTrade({ settlement: x.t, narrativeMode: false, vm: x.vm, stateProse: null }), (m) => typeof m.key === 'string' && m.key.startsWith('o-'))) {
-        printed.push(leaves(n).join('').replace(/^Normally yields: /, '').replace(/\s+EXPORT$/, ''));
+      for (const n of findEls(EconomicsTrade({ settlement: x.t, narrativeMode: false, vm: x.vm, stateProse: null }), (m) => m.type === FactLine && /^(Outputs|Normally yields)$/.test(m.props.label))) {
+        printed.push(...String(n.props.value).split(', '));
       }
       expect(printed.filter((o) => withheld.has(String(o).toLowerCase())), `${seed}: outputs the tab's cards withhold`).toEqual([]);
     }), 'every card of every town');
@@ -197,8 +197,8 @@ describe('LEFT-PDF L3: the journal\'s person page prints the house\'s mark the t
     expectNoSeedFailures(collectSeedFailures(SAMPLE, (seed) => {
       const x = town(seed);
       /** @type {string[]} */ const bad = [];
-      for (const p of x.journal.filter((q) => q.name.startsWith('NPC — '))) {
-        const npc = (x.t.npcs || []).find((/** @type {any} */ n) => n.name === p.name.slice(6));
+      for (const p of x.journal.filter((q) => (x.t.npcs || []).some((/** @type {any} */ n) => n.name === q.name))) {
+        const npc = (x.t.npcs || []).find((/** @type {any} */ n) => n.name === p.name);
         if (!npc) continue;
         pages++;
         const mark = houseMarkShown(npc, x.t);
@@ -231,7 +231,7 @@ describe('LEFT-PDF L19: the land list holds the Resources tab\'s grounds', () =>
       const r = x.vm.resources;
       expect({ abundant: sorted(r.nearbyAbundant || []), proven: sorted(r.nearbyProven || []), depleted: sorted(r.nearbyDepleted || []) }, seed)
         .toEqual({ abundant: sorted(abundant), proven: sorted(there), depleted: sorted(depleted) });
-      const res = page(x, 'Resources & Production');
+      const res = page(x, 'Resources');
       const count = (/** @type {string} */ key) => { const m = new RegExp(`\\*\\*${key}:\\*\\* (.*)`).exec(res); return m ? m[1].split(', ').length : 0; };
       expect({ near: count('Nearby resources'), depleted: count('Depleted') }, `${seed}: the journal's rows`).toEqual({ near: abundant.length + there.length, depleted: depleted.length });
     }), 'every town');
@@ -260,7 +260,7 @@ describe('LEFT-PDF: the negatives print none of these marks, and agree', () => {
       const x = town(seed);
       expect((x.vm.economics.incomeSources || []).filter((/** @type {any} */ s) => incomeMarkShown(x.t, s) !== null), 'a share the tab marks').toEqual([]);
       expect(impliedGroundsOnPage(x.t), 'a ground the houses prove or tell used up').toEqual({ there: [], used: [] });
-      expect(x.journal.filter((p) => p.name.startsWith('NPC — ') && /\n {2}- \*/.test(p.markdown)).map((p) => p.name), 'a person page with a house mark').toEqual([]);
+      expect(x.journal.filter((p) => (x.t.npcs || []).some((/** @type {any} */ n) => n.name === p.name) && /\n {2}- \*/.test(p.markdown)).map((p) => p.name), 'a person page with a house mark').toEqual([]);
     }), 'every negative town prints none of these marks, and agrees');
   });
 });

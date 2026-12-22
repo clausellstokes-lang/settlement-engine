@@ -1,7 +1,7 @@
 {
  "about": "THE PRESUMPTION-CLASSES WALKER'S REGISTER (tests/lint/presumptionClasses.walker.test.js; BAR6-GUARD, the chair's ruling BG1 of 2026-11-16). TODAY'S DEBT, SHRINK-ONLY: one row a (file, class, line) that held a presumption-class word and declared nothing that answers it at the base. A row is [class, status at the base, the line's first 120 characters, literalHash(the whole line)]. Written ONLY by scripts/presumption-classes-door.mjs: --shrink removes the rows a cure leaves stale and lowers the ceiling; --bank debt-at-base banks only a line whose whole literal stood in its file at the base. A NEW line is never banked: it declares. No other seat edits this file or the walker (BG1); the round's close re-banks it through its door.",
  "base": "afa46d644",
- "ceiling": 1759,
+ "ceiling": 1756,
  "rows": {
   "src/components/dossier/EngineSections.jsx": [
    ["office","none","Besieged by a coalition (${warStatus.besiegedBy.map(nameFor).join(', ')}). The garrison is thinning under sustained assa","548678a29a9134ec"],
@@ -1244,9 +1244,6 @@
    ["office","none","troops of heavy horse","eab121a7a6ed97c4"]
   ],
   "src/domain/display/glossary.js": [
-   ["plenty","none","An open hand: most of the giver’s surplus above its floor goes out.","cdbccdbf87b2ad87"],
-   ["plenty","none","A gesture: a small share of the giver’s surplus above its own floor.","daa6b4b920f6316b"],
-   ["plenty","none","A considered gift: a meaningful share of the surplus, kept sustainable.","e3b9e6a965588780"],
    ["resource","none","A ${verb.family} order registered but deferred with its wave's own seam","bbb0b6bfb5a488d2"]
   ],
   "src/domain/display/governanceAccount.js": [

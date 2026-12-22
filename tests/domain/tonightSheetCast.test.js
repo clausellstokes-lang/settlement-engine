@@ -118,7 +118,7 @@ describe('the print block and the journal page print the Crisis tab\'s cast', ()
           // re-keyed by identity (SW-9b-B A13): the print reads as the tab does, "{role}: {name} · {reason}" (the reason a
           // fragment, never a sentence after a full stop).
           // RE-KEYED (R2-CODE-B round 3, ruling (a)): a HOUSE row prints by the house's label, as the tab's door does.
-          if (!printed.includes(`${r.roleLabel}: ${shown} · ${r.reason}`)) throw new Error(`print misses ${r.roleLabel} ${r.name}`);
+          if (!printed.includes(`${r.roleLabel.charAt(0).toUpperCase()}${r.roleLabel.slice(1)}: ${shown} · ${r.reason}`)) throw new Error(`print misses ${r.roleLabel} ${r.name}`);
         }
         if (!printed.includes(section.line)) throw new Error(`print misses ${section.line}`);
       }

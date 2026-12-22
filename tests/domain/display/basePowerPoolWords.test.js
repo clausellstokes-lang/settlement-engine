@@ -23,7 +23,6 @@ const BORN = {
   Nobility: ['the Nobility', 'The Nobility', false],
 };
 /** old name -> its sentence form as it printed before (no article added, the roster's verb) */
-const OLD = { 'Merchant Guilds': 'Merchant Guilds', 'Military/Guard': 'The Guard' };
 
 const esc = (/** @type {string} */ s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const SEEDS = Array.from({ length: 160 }, (_, i) => `pool-${i}`);
@@ -71,8 +70,9 @@ describe('DS-GEN-2: every quarrel line names a born power as the table gives', (
     });
   }
 
-  test('a town stored before: the old names print as they did (no article added)', () => {
-    const forms = { faction: /** @type {[string, string]} */ ([OLD['Merchant Guilds'], OLD['Merchant Guilds']]), faction2: /** @type {[string, string]} */ ([OLD['Military/Guard'], OLD['Military/Guard']]) };
+  test('a town stored before: the old names take their article too (row 1450)', () => {
+    const both = (/** @type {string} */ body) => /** @type {[string, string]} */ ([`the ${body}`, `The ${body}`]);
+    const forms = { faction: both('Merchant Guilds'), faction2: both('Guard') };
     for (const pool of POOLS) {
       const lines = SEEDS.map((seed) => draw('Merchant Guilds', 'Military/Guard', pool, seed));
       for (const variant of factionVariants('DS-GEN-2', pool)) {
@@ -80,7 +80,7 @@ describe('DS-GEN-2: every quarrel line names a born power as the table gives', (
         expect(lines.some((line) => pattern.test(/** @type {string} */ (line))), `${pool} :: ${variant.text}`).toBe(true);
       }
       for (const line of /** @type {string[]} */ (lines)) {
-        expect(line).not.toMatch(/[Tt]he Merchant Guilds|the Guard/);
+        expect(/(?<!\b[Tt]he )\b(?:Merchant Guilds|Guard)\b/.test(String(line)), String(line)).toBe(false);
       }
     }
   });
@@ -97,7 +97,7 @@ describe('DS-REL-1: the cross-settlement engagement line', () => {
     ['Arcane', LINE('The Arcane', 'is feuding with its rivals')],
     ['Military', LINE('The Military', 'is feuding with its rivals')],
     ['Religion', LINE('Religion', 'is feuding with its rivals')],
-    ['Merchant Guilds', LINE('Merchant Guilds', 'is feuding with its rivals')],
+    ['Merchant Guilds', LINE('The Merchant Guilds', 'are feuding with their rivals')],
     ['Military/Guard', LINE('The Guard', 'is feuding with its rivals')],
   ])('%s', (name, expected) => {
     const lines = draws(name);
@@ -163,28 +163,27 @@ describe('factionCompetition: a power\'s moves name it as the table gives', () =
     });
   }
 
-  // the relative clause after the name ("from {name}, who want {pref}") takes the name's number from the table; an old name
-  // keeps the line's own "want"
+  // the relative clause after the name ("from {name}, who want {pref}") takes the name's number
   test.each([
     ['Religion', 'Religion, who wants'],
     ['Military', 'the Military, who wants'],
     ['Merchants', 'the Merchants, who want'],
     ['Arcane', 'the Arcane, who wants'],
-    ['Merchant Guilds', 'Merchant Guilds, who want'],
-    ['Military/Guard', 'The Guard, who want'],
+    ['Merchant Guilds', 'the Merchant Guilds, who want'],
+    ['Military/Guard', 'the Guard, who wants'],
   ])('the challenge line: %s', (name, words) => {
     const said = sentencesOf(name, name === 'Nobility' ? 'Merchants' : 'Nobility');
     expect(said).toContain(`Ashford's rulers face a challenge from ${words} merchant charter.`);
   });
 
-  test('a town stored before: the old names print exactly as they did', () => {
+  test('a town stored before: the old names take their article and their number too (row 1450)', () => {
     const guilds = sentencesOf('Merchant Guilds', 'Noble Families');
-    expect(guilds).toContain('Merchant Guilds is maneuvering to change local power dynamics.');
-    expect(guilds).toContain('Merchant Guilds has the weight now to push for curfew.');
-    expect(guilds).toContain('Merchant Guilds is pressing a challenge to the government');
-    expect(guilds).toContain('Merchant Guilds is feeding and tending people through the hard times, and they will remember who helped.');
-    expect(guilds).toContain("Merchant Guilds' people are worn out from campaigning and handing out aid.");
-    expect(guilds.some((s) => /\bthe Merchant Guilds\b/i.test(s))).toBe(false);
+    expect(guilds).toContain('The Merchant Guilds are maneuvering to change local power dynamics.');
+    expect(guilds).toContain('The Merchant Guilds have the weight now to push for curfew.');
+    expect(guilds).toContain('The Merchant Guilds are pressing a challenge to the government');
+    expect(guilds).toContain('The Merchant Guilds are feeding and tending people through the hard times, and they will remember who helped.');
+    expect(guilds).toContain("The Merchant Guilds' people are worn out from campaigning and handing out aid.");
+    expect(guilds.filter((s) => /(?<!\b[Tt]he )\bMerchant Guilds\b/.test(s))).toEqual([]);
     const guard = sentencesOf('Military/Guard', 'Noble Families');
     expect(guard).toContain('The Guard is maneuvering to change local power dynamics.');
     expect(guard).toContain('The Guard has the weight now to push for curfew.');
