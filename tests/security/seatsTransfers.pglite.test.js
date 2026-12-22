@@ -34,6 +34,7 @@ async function call(name, ...args) {
 const profile = async (who) => (await q('select is_founder, tier from public.profiles where id = $1', [who]))[0];
 const seatsOf = async (who) => (await q('select seat_id from public.founder_seats where holder_user_id = $1 order by 1', [who])).map((r) => r.seat_id);
 const caseOf = async (id) => (await q('select state, payout_status, to_user from public.founder_transfer_cases where id = $1', [id]))[0];
+const isoDay = async (sql, params) => (await q(`select to_char((${sql}), 'YYYY-MM-DD HH24:MI') as d`, params))[0].d;
 
 /** A founder of 400 days who may transfer. */
 async function founder(who) {
@@ -169,5 +170,27 @@ describe('D: the seat at the end of the seventy-two hours', () => {
     const own = (await call('claim_next_founder_seat', BUYER)).seat_id;
     expect(await call('transfer_case_finalize', id)).toEqual({ ok: false, reason: 'nominee_already_holder' });
     expect([await seatsOf(SELLER), await seatsOf(BUYER)]).toEqual([[seat], [own]]);
+  });
+});
+
+describe('D2: the day a seat was paid for', () => {
+  const bought = (seat) => isoDay('select original_purchase_at from public.founder_seats where seat_id = $1', [seat]);
+  it("is the new holder's own payment, and after a reversal the first holder's again", async () => {
+    const seat = await founder(SELLER);
+    const first = await bought(seat);
+    const id = await cooling(SELLER, BUYER);
+    await q("update public.founder_transfer_cases set paid_at = now() - interval '3 days' where id = $1", [id]);
+    await call('transfer_case_finalize', id);
+    expect(await bought(seat)).toBe(await isoDay("now() - interval '3 days'"));
+    expect((await call('transfer_case_reverse', id, 'dispute_or_refund')).ok).toBe(true);
+    expect(await bought(seat)).toBe(first);
+  });
+  it('holds the payout of a seat sold back until its days are over', async () => {
+    await founder(SELLER);
+    await finished(SELLER, BUYER);
+    expect((await call('claim_founder_seat_buyback', BUYER, 'account_credits')).ok).toBe(true);
+    expect((await call('claim_due_buyback_payout')).reason).toBe('none_due');
+    await q("update public.founder_seat_buybacks set original_purchase_at = now() - interval '121 days'");
+    expect((await call('claim_due_buyback_payout')).ok).toBe(true);
   });
 });

@@ -14,6 +14,7 @@
 --   transfer_case_regress_awaiting_payment(text): 160.
 --   expire_stale_transfer_cases(): 160.
 --   transfer_case_finalize(uuid): 160.
+--   transfer_case_reverse(uuid, text): 160.
 --
 -- @rollback: restate each function from the file named beside it. No data moves.
 -- ----------------------------------------------------------------------------
@@ -294,6 +295,7 @@ begin
   -- OWN fresh 12-month hold + cooldown.
   update public.founder_seats
     set holder_user_id = v_case.to_user, held_since = now(), acquired_via = 'transfer',
+        original_purchase_at = coalesce(v_case.paid_at, now()), -- 252: this holder's own payment
         last_transfer_at = now(),
         cooldown_until = now() + interval '12 months',
         transfer_eligible_at = now() + interval '12 months',
@@ -309,7 +311,8 @@ begin
 
   perform public._log_founder_transfer_event(p_case, 'system', 'finalized',
     jsonb_build_object('seat_id', v_case.seat_id, 'from_user', v_case.from_user,
-      'to_user', v_case.to_user, 'payout_amount_cents', v_payout, 'payout_form', v_case.payout_form));
+      'to_user', v_case.to_user, 'payout_amount_cents', v_payout, 'payout_form', v_case.payout_form,
+      'original_purchase_at', v_seat.original_purchase_at)); -- 252
   return jsonb_build_object('ok', true, 'case_id', p_case, 'seat_id', v_case.seat_id,
     'from_user', v_case.from_user, 'to_user', v_case.to_user,
     'payout_amount_cents', v_payout, 'payout_form', v_case.payout_form);
@@ -318,3 +321,62 @@ $$;
 
 revoke all on function public.transfer_case_finalize(uuid) from public;
 grant execute on function public.transfer_case_finalize(uuid) to service_role;
+
+-- -- 7. a reversal gives back what the transfer moved ---------------------------------------------------------------
+create or replace function public.transfer_case_reverse(p_case uuid, p_reason text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  caller_role text; v_case public.founder_transfer_cases%rowtype;
+  v_seat public.founder_seats%rowtype; v_back_name text; v_updated uuid;
+begin
+  caller_role := coalesce(current_setting('request.jwt.claim.role', true), auth.role());
+  if caller_role <> 'service_role' then
+    raise exception 'transfer_case_reverse is service-role only (got: %)', caller_role;
+  end if;
+
+  select * into v_case from public.founder_transfer_cases where id = p_case;
+  if not found then return jsonb_build_object('ok', false, 'reason', 'no_case'); end if;
+  if v_case.state <> 'finalized' then return jsonb_build_object('ok', false, 'reason', 'wrong_state'); end if;
+  if v_case.payout_status in ('released','releasing') then
+    return jsonb_build_object('ok', false, 'reason', 'payout_released');
+  end if;
+
+  update public.founder_transfer_cases
+    set state = 'reversed', payout_status = 'held', updated_at = now()
+    where id = p_case and state = 'finalized' and payout_status not in ('released','releasing')
+    returning id into v_updated;
+  if v_updated is null then
+    return jsonb_build_object('ok', false, 'reason', 'lost_claim');
+  end if;
+
+  select * into v_seat from public.founder_seats where seat_id = v_case.seat_id;
+  v_back_name := case when v_seat.display_name_status = 'approved'
+    then nullif(btrim(coalesce(v_seat.display_name_optin, '')), '') end;
+  insert into public.founder_seat_transfers (seat_id, from_holder, to_holder, from_display_name, note)
+    values (v_case.seat_id, v_case.to_user, v_case.from_user, v_back_name, 'reversal');
+
+  -- Seat back to the ORIGINAL holder (their original hold stamps are re-established).
+  update public.founder_seats
+    set holder_user_id = v_case.from_user, held_since = now(), acquired_via = 'purchase',
+        original_purchase_at = coalesce((select (e.detail->>'original_purchase_at')::timestamptz from public.founder_transfer_events e
+          where e.case_id = p_case and e.event = 'finalized' order by e.at desc limit 1), original_purchase_at), -- 252
+        last_transfer_at = null, cooldown_until = null,
+        transfer_eligible_at = now() + interval '12 months',
+        display_name_optin = null, display_name_status = 'pending', gallery_author_slug = null,
+        security_status = 'normal', updated_at = now()
+    where seat_id = v_case.seat_id;
+  update public.profiles set is_founder = true, tier = 'premium', updated_at = now() where id = v_case.from_user;
+  update public.profiles set is_founder = false, updated_at = now() where id = v_case.to_user;
+
+  perform public._log_founder_transfer_event(p_case, 'system', 'reversed',
+    jsonb_build_object('seat_id', v_case.seat_id, 'reason', p_reason));
+  return jsonb_build_object('ok', true, 'case_id', p_case, 'seat_id', v_case.seat_id);
+end;
+$$;
+
+revoke all on function public.transfer_case_reverse(uuid, text) from public;
+grant execute on function public.transfer_case_reverse(uuid, text) to service_role;
