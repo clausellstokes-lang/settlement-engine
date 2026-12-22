@@ -46,7 +46,7 @@ Counts: built 47, not built 0, elsewhere 5, held 0. The list is done.
 - `src/components/session/SessionMode.jsx:118`: "Mobilizing" beside the same phrase as rows 1677 and 1680.
 - `src/components/admin/AdminSimTuningPanel.jsx:200`: "Mobilizing (incl. covert)".
 - `src/components/map/WhileYouWereAway.jsx:145`: "in the World Pulse panel", which row 1661 says does not exist.
-- `src/components/map/AssignDeityFromMap.jsx:134`: the same name.
+- `src/components/map/AssignDeityFromMap.jsx` (line 134 then): the same name.
 - `src/components/map/WorldPulsePanel.jsx:339`: "Advancing the realm... the pulse below updates when it settles".
 
 ## SEEN (one line each, not built)

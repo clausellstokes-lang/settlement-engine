@@ -1,5 +1,7 @@
 # WORDS-BUILD B, part: ABOUT (`/about/what-this-is`)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Built by a fork of WORDS-BUILD B on the local branch `wb/about`, base e5ce0621e7 (the fourth join). Files changed:
 `src/components/howto/AboutManifesto.jsx`, `src/components/about/CompareSection.jsx`,
 `src/components/about/AboutWhatThisIs.jsx`, `src/components/howto/aboutSchematics.jsx`,

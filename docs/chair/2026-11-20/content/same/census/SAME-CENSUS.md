@@ -1,5 +1,7 @@
 # SAME-CENSUS — the rendered sameness census (SAME-1, brief 1)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Commit measured: `669e2d72e`. Corpus: hxd (50 a size, six sizes); confirmation hxu. Wall time: hxd 5.8 min, hxu 5.6 min (300 places each, 4 forks, 4 cores).
 
 THE RULE, in five lines:

@@ -35,29 +35,10 @@
   "after-base: action-line-text": "a strip site written after the instrument's base by DRAFT ACTIONS 7, S3 (`2573d6ee15`): `textOf` in src/components/organic/ActionLine.jsx flattens a React node's own children to text (for a spoken name and a hover title) and draws from no pool, so no declared line is unwrapped (not a draw); banked BY HAND under the twenty-second chair's ruling of 09:01 UTC on 2026-12-17, against the letter of the door's base rule, as record 405's row; no code rewritten",
   "after-base: spelling-2026-12": "the same paragraph and slot as its shrunk row, re-keyed by identity: the owner's order of 2026-12-19 (\"British spelling everywhere\"; the chair's rulings Z-32 point 4 and Z-33 point 9 of the twenty-third chair, AA-2 point 3 of the twenty-fourth): the line's SPELLING ALONE changed (rumour, harbour, defences, neighbours, armourer), no word chosen anew. The thing it names is the thing its shrunk row named; no row under this reason names a thing its old line did not.",
   "after-base: site-legal-2026-12": "the legal pages' own note names a real-world lawyer, not a notary of a town: it prints in the site's chrome and in no town's page (the twenty-fifth chair's ruling of 2026-12-21, WORDS 3 group B)",
-  "after-base: long-pages-2026-12": "a line of the whole text of About, the Guide or the Roadmap, written after the instrument's base by the owner's word of 2026-12-21, 21:55 UTC, and placed letter for letter (docs/chair/2026-12-21/twenty-fifth/long-pages-2/STATE.md): it prints on a page about the site and in no town's text, so it presumes nothing of a town; the word is an example, a page's name or the site's own verb. Banked BY HAND under the twenty-fifth chair's order to this lane that the registers follow the pages' words."
+  "after-base: long-pages-2026-12": "a line of the whole text of About, the Guide or the Roadmap, written after the instrument's base by the owner's word of 2026-12-21, 21:55 UTC, and placed letter for letter (docs/chair/2026-12-21/twenty-fifth/long-pages-2/STATE.md): it prints on a page about the site and in no town's text, so it presumes nothing of a town; the word is an example, a page's name or the site's own verb. Banked BY HAND under the twenty-fifth chair's order to this lane that the registers follow the pages' words.",
+  "after-base: long-pages-3-2026-12": "a line of Privacy or Terms written after the instrument's base by the owner's word of 2026-12-21 (docs/chair/2026-12-21/twenty-fifth/long-pages-3/STATE.md, BANK AT THE FULL RUN, the chair's yes; five lines, no other): it prints on a page about the site and in no settlement's text; the word is the site's own name or verb, or the page of saved settlements. Banked BY HAND, as the lines of About and the Guide."
  },
  "arm1": {
-  "src/components/AccountPage.jsx": [
-   [
-    "house: library",
-    "family",
-    "Your account changed before deletion could start. Review the current Library and try again.",
-    "6ad0a10ea16bc581"
-   ],
-   [
-    "house: library",
-    "family",
-    "They remain in your Library. Try again.",
-    "b89e357e99a21d6b"
-   ],
-   [
-    "house: library",
-    "family",
-    "Your account changed while deletion was running. Review the current Library before trying again.",
-    "3043477adfefbc01"
-   ]
-  ],
   "src/components/CommandPalette.jsx": [
    [
     "war",
@@ -216,14 +197,8 @@
    [
     "market",
     "after-base: words-2026-12",
-    "Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed",
-    "16345c6df416a581"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "of settlements improve the forge. Your campaign text and notes are not collected. Research is pseudonymous and off until",
-    "57cac159f32da71f"
+    "Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shar",
+    "cd8bdd71fcd9fb49"
    ],
    [
     "smith",
@@ -290,8 +265,8 @@
    [
     "house: library",
     "family",
-    "Your Library has room for",
-    "4215a741e4f7787f"
+    "Your Library has room for ",
+    "33f0cad1b83ed62d"
    ],
    [
     "house: library",
@@ -386,8 +361,8 @@
    [
     "garrison",
     "root",
-    "). The garrison is thinning under sustained assault.",
-    "cb699f7e69e21212"
+    ". The garrison is thinning under sustained assault.",
+    "3d99d85789614645"
    ],
    [
     "walls",
@@ -409,23 +384,9 @@
    ],
    [
     "siege",
-    "word",
-    "Besieged by a coalition (",
-    "f1bb11392701b238"
-   ],
-   [
-    "siege",
     "family",
     "An army is abroad besieging",
     "833a8ac46f4adcac"
-   ]
-  ],
-  "src/components/founders/FirstHundredPage.jsx": [
-   [
-    "smith",
-    "family",
-    "Forge your first settlement",
-    "b1b784fcdabf6b4f"
    ]
   ],
   "src/components/gallery/GalleryCampaigns.jsx": [
@@ -542,12 +503,6 @@
     "word",
     " · goal: have the old rights of the house of worship read out and recognised before anyone challenges them.",
     "5818ccd8fd0a5aa5"
-   ],
-   [
-    "smith",
-    "family",
-    "The road made Cnocby by a coin’s width, three chances of it against two of nothing, and the mountain stands are being cl",
-    "04d62d122a0851a8"
    ],
    [
     "streets",
@@ -754,6 +709,38 @@
     "after-base: words-2026-12",
     "“Market research” is off until you turn it on. Combined, anonymous statistics on which kinds of settlement people make, ",
     "588712edbe277de5"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-3-2026-12",
+    "An event carries an ID for the visit and a country code. When you forge, save, narrate or export a settlement, the event",
+    "76473b22453fd462"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-3-2026-12",
+    "“Forge research” is off until you turn it on. It records the structure of settlements you forge, each with its seed, to ",
+    "516b686eb8195fc7"
+   ],
+   [
+    "house: library",
+    "after-base: long-pages-3-2026-12",
+    "At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing” on its own page. ",
+    "099ad1ef2bdab989"
+   ]
+  ],
+  "src/components/legal/TermsPage.jsx": [
+   [
+    "smith",
+    "after-base: long-pages-3-2026-12",
+    "SettlementForge is a tool for game masters. It forges settlements for tabletop role-playing games, each simulated from c",
+    "d1da66ba19755932"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-3-2026-12",
+    "You can forge settlements without an account. Saving them takes one, and so do some other features. When you create an a",
+    "71a3c3e9c7bd4a14"
    ]
   ],
   "src/components/library/LibraryToolbar.jsx": [
@@ -939,7 +926,7 @@
     "docks",
     "root",
     "Salt air, tidal rhythms, the permanent smell of fish. The sea is both livelihood and existential risk. Weather is watche",
-    "1172789a61efd547"
+    "8588e5a16bb8a991"
    ],
    [
     "refugees",
@@ -968,8 +955,8 @@
    [
     "streets",
     "family",
-    "There are defenses, but nobody would call this a fortress. The watch patrols the main streets at night. Most people feel",
-    "61350579f398099e"
+    "There are defences, but nobody would call this a fortress. The watch patrols the main streets at night. Most people feel",
+    "8ceccff3a00975eb"
    ],
    [
     "streets",
@@ -986,28 +973,12 @@
     "8661a7d5d04da3b0"
    ]
   ],
-  "src/components/new/tabs/DefenseTab.jsx": [
-   [
-    "famine",
-    "word",
-    "; Disasters & Famine is re-judged as your campaign goes on",
-    "f0249adf0ea978bb"
-   ]
-  ],
   "src/components/new/tabs/MagicTab.jsx": [
    [
     "plague",
     "word",
     "This place leans on its spellcasters: some of what it eats or makes, or some of the trouble it keeps at bay, depends on ",
     "e2581ae22f168324"
-   ]
-  ],
-  "src/components/new/tabs/ViabilityTab.jsx": [
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "No coherence data available. Forge a settlement first.",
-    "a84e75cc65a62eb7"
    ]
   ],
   "src/components/new/tabs/WarTab.jsx": [
@@ -1284,24 +1255,10 @@
     "c8c36750acc80b9a"
    ],
    [
-    "temple",
-    "root",
-    "%) drift back to the temples.",
-    "411e8ebcba215715"
-   ],
-   [
     "clergy",
     "family",
     "A compromised priesthood distorts the faith’s reach. The god arrives through bad priests.",
     "fab358818812ba23"
-   ]
-  ],
-  "src/components/settlements/CampaignFolder.jsx": [
-   [
-    "house: library",
-    "after-base: site-library-2026-12",
-    " in your Library, unassigned. The rest of the campaign is deleted with it",
-    "fe1ffd9e6115b12f"
    ]
   ],
   "src/components/settlements/DestroySettlementControl.jsx": [
@@ -1318,12 +1275,6 @@
     "root",
     "At war, besieging ",
     "6b4ce28d875f880f"
-   ],
-   [
-    "siege",
-    "word",
-    "Besieged by a coalition: ",
-    "be7649bc3f1fe417"
    ],
    [
     "siege",
@@ -2888,8 +2839,8 @@
    [
     "siege",
     "family",
-    "{settlement}'s market still keeps its hours and has almost nothing to sell, because nothing has come in since the siege ",
-    "34e9bfe65e6d0c42"
+    "{settlement}'s market still keeps its hours and has almost nothing to sell, because nothing has come in openly since the",
+    "04fc59094c161ede"
    ],
    [
     "armedForce",
@@ -3938,7 +3889,7 @@
     "plague",
     "word",
     "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
-    "7003b5830fac529b"
+    "6edb86dfa1fb6769"
    ],
    [
     "plague",
@@ -3949,8 +3900,8 @@
    [
     "plague",
     "word",
-    "Plague is at its onset, and a quarantine council sits among its powers.",
-    "7b27b6e993a2dbea"
+    "Plague is at its onset, and a quarantine council governs until it passes.",
+    "8e06bd5125d012e7"
    ],
    [
     "revolt",
@@ -3974,13 +3925,13 @@
     "house: thieves' guild",
     "family",
     "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
-    "7003b5830fac529b"
+    "6edb86dfa1fb6769"
    ],
    [
     "streets",
     "family",
     "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
-    "7003b5830fac529b"
+    "6edb86dfa1fb6769"
    ],
    [
     "house: thieves' guild",
@@ -7321,8 +7272,8 @@
    [
     "house: waystation",
     "family",
-    "was established as a waystation for travelers",
-    "8ee4c63bba9a262c"
+    "was established as a waystation for travellers",
+    "c73a1b28be290019"
    ],
    [
     "resource: defended_pass",
@@ -7405,46 +7356,10 @@
     "0b0c8ab0d719579b"
    ],
    [
-    "watch",
-    "implied",
-    " names. The watch reports show a fine record of arrests.",
-    "8bb7c76d9397ecf2"
-   ],
-   [
     "temple",
     "implied",
     " demands a church trial; ",
     "dc0b57e7bd14cbda"
-   ],
-   [
-    "granary",
-    "implied",
-    " must choose between the creditor and the granary.",
-    "688672c49482ce0f"
-   ],
-   [
-    "watch",
-    "implied",
-    " wants the watch under civil command; ",
-    "39ec144268aee3c1"
-   ],
-   [
-    "garrison",
-    "implied",
-    " wants the council out of the barracks. They meet monthly and settle nothing.",
-    "b6807ce3c9fecfb2"
-   ],
-   [
-    "market",
-    "implied",
-    "'s pay to fund the market repairs. ",
-    "48716f2fb470f164"
-   ],
-   [
-    "market",
-    "implied",
-    "A riot is expected on the next market day, and ",
-    "07dd0ec415add7a3"
    ],
    [
     "clergy",
@@ -7577,42 +7492,6 @@
     "word",
     "Restore a desecrated shrine before the annual festival (quietly, without scandal)",
     "fce913369761b21b"
-   ],
-   [
-    "shrine",
-    "word",
-    " raises the fighters. The shrine's coffers pay for the ",
-    "73e74ff62f39076d"
-   ],
-   [
-    "shrine",
-    "word",
-    "'s people have started praying at a different shrine. ",
-    "b1aa2b2c9eb96805"
-   ],
-   [
-    "shrine",
-    "word",
-    "'s shrine after evening prayers. ",
-    "ff90715452e88768"
-   ],
-   [
-    "shrine",
-    "word",
-    "A visiting cleric has asked to audit the shrine's books. ",
-    "42450e2632ba8b81"
-   ],
-   [
-    "shrine",
-    "word",
-    "'s people carrying crates out of the shrine at night, and has asked ",
-    "339d08e12845d3ab"
-   ],
-   [
-    "shrine",
-    "word",
-    "'s superior is coming to inspect the shrine's accounts. ",
-    "8a3372be2da0bdc7"
    ],
    [
     "housesCount",
@@ -8731,12 +8610,6 @@
     "family",
     "Deep Natural Harbour",
     "d31138a5ed637ae5"
-   ],
-   [
-    "resource: river_mills",
-    "family",
-    "Mill sites require river access.",
-    "6861b81689ccaa75"
    ],
    [
     "resource: river_clay",
@@ -10865,134 +10738,12 @@
     "5c363ffecd902668"
    ]
   ],
-  "src/domain/compendium/catalogData.js": [
-   [
-    "temple",
-    "root",
-    "Church dominates economic life. Sacred goods trade x1.55.",
-    "833aedfe371777e7"
-   ],
-   [
-    "garrison",
-    "root",
-    "Defense first. Civilian economy secondary to garrison supply.",
-    "d12ffc76d904680d"
-   ],
-   [
-    "temple",
-    "root",
-    "Church is the government. Civil and religious law unified.",
-    "08c7f716faa9d04a"
-   ],
-   [
-    "temple",
-    "root",
-    "Church and military fused. Sacred war is civic duty.",
-    "2e07e88d313e6aa4"
-   ],
-   [
-    "temple",
-    "root",
-    "Church persecutes arcane practitioners. Magic goods suppressed x0.25.",
-    "71c698a2445ce0de"
-   ],
-   [
-    "temple",
-    "root",
-    "Church hierarchy is corrupt. Indulgences, false relics, protection rackets.",
-    "dc4d6c941c96de2d"
-   ],
-   [
-    "siege",
-    "word",
-    "Stress: Under Siege active",
-    "999c2471f0b172a4"
-   ],
-   [
-    "siege",
-    "word",
-    "Under siege. Supply constrained. Morale is a resource.",
-    "7396e4a11eb5c5bd"
-   ],
-   [
-    "plague",
-    "word",
-    "Plague of Beasts",
-    "9d7566134803616c"
-   ],
-   [
-    "practitioner",
-    "word",
-    "Church persecutes arcane practitioners. Magic goods suppressed x0.25.",
-    "71c698a2445ce0de"
-   ],
-   [
-    "house: merchant guild",
-    "family",
-    "Merchant guilds control governance. Trade law is the law.",
-    "79682bafdbf42311"
-   ],
-   [
-    "clergy",
-    "family",
-    "Magic and faith unified. Arcane clergy governs.",
-    "63cf9d532f7c85a0"
-   ],
-   [
-    "house: hunter's lodge",
-    "family",
-    "Merchant Hunters Lodge",
-    "8317f176423f6514"
-   ]
-  ],
   "src/domain/compendium/generated/compendiumData.generated.js": [
    [
     "garrison",
     "root",
-    "The garrison, guard, or standing force.",
-    "3002f4ac62c18e9b"
-   ],
-   [
-    "temple",
-    "root",
-    "Temples, clergy, and faith institutions.",
-    "761cd05100577614"
-   ],
-   [
-    "temple",
-    "root",
-    "Church dominates economic life. Sacred goods trade x1.55.",
-    "833aedfe371777e7"
-   ],
-   [
-    "garrison",
-    "root",
-    "Defense first. Civilian economy secondary to garrison supply.",
-    "d12ffc76d904680d"
-   ],
-   [
-    "temple",
-    "root",
-    "Church is the government. Civil and religious law unified.",
-    "08c7f716faa9d04a"
-   ],
-   [
-    "temple",
-    "root",
-    "Church and military fused. Sacred war is civic duty.",
-    "2e07e88d313e6aa4"
-   ],
-   [
-    "temple",
-    "root",
-    "Church persecutes arcane practitioners. Magic goods suppressed x0.25.",
-    "71c698a2445ce0de"
-   ],
-   [
-    "temple",
-    "root",
-    "Church hierarchy is corrupt. Indulgences, false relics, protection rackets.",
-    "dc4d6c941c96de2d"
+    "The garrison, the guard, or another armed force.",
+    "81a280bda124127d"
    ],
    [
     "famine",
@@ -11001,76 +10752,10 @@
     "ce362445ae2bd0ce"
    ],
    [
-    "occupation",
-    "word",
-    "An occupying force holding the settlement.",
-    "9481d9b320c5e205"
-   ],
-   [
-    "occupation",
-    "word",
-    "An active stress overrides the base label with a compound form (for example Critical under an active siege, Suppressed u",
-    "39c3a614b62025cb"
-   ],
-   [
-    "siege",
-    "word",
-    "Stress: Under Siege active",
-    "999c2471f0b172a4"
-   ],
-   [
-    "siege",
-    "word",
-    "Under siege. Supply constrained. Morale is a resource.",
-    "7396e4a11eb5c5bd"
-   ],
-   [
-    "plague",
-    "word",
-    "Plague of Beasts",
-    "9d7566134803616c"
-   ],
-   [
-    "practitioner",
-    "word",
-    "Church persecutes arcane practitioners. Magic goods suppressed x0.25.",
-    "71c698a2445ce0de"
-   ],
-   [
     "house: library",
     "family",
     "Saves into an older campaign the custom content its owner had, so later edits to the library do not change how its world",
     "32a39d84b55bd832"
-   ],
-   [
-    "clergy",
-    "family",
-    "Temples, clergy, and faith institutions.",
-    "761cd05100577614"
-   ],
-   [
-    "house: academy",
-    "family",
-    "Mages, academies, and arcane orders.",
-    "25c2f0f1f1fcfdae"
-   ],
-   [
-    "house: merchant guild",
-    "family",
-    "Merchant guilds control governance. Trade law is the law.",
-    "79682bafdbf42311"
-   ],
-   [
-    "clergy",
-    "family",
-    "Magic and faith unified. Arcane clergy governs.",
-    "63cf9d532f7c85a0"
-   ],
-   [
-    "house: hunter's lodge",
-    "family",
-    "Merchant Hunters Lodge",
-    "8317f176423f6514"
    ],
    [
     "smith",
@@ -16419,18 +16104,6 @@
   ],
   "src/domain/display/defenseDisplay.js": [
    [
-    "market",
-    "root",
-    "Operates a parallel marketplace for contraband, stolen goods, and unlicensed services. Competes directly with legitimate",
-    "21121a5ba45662d3"
-   ],
-   [
-    "house: gambling",
-    "family",
-    "Operates unlicensed gambling. Revenue funds broader criminal network. Attracts debt spirals and desperation crime.",
-    "cb9bf44b9c2b3646"
-   ],
-   [
     "house: teleportation",
     "family",
     "A hostile fleet blockades the sea approaches. Only a teleportation circle still runs supply past it.",
@@ -16619,8 +16292,8 @@
    [
     "temple",
     "after-base: culture-true-127",
-    "Temple Tithes & Rents",
-    "a0b1fe2816e95240"
+    "Temple tithes & rents",
+    "14276a2d5ff924f9"
    ]
   ],
   "src/domain/display/incomeOrdinaryLines.js": [
@@ -18201,86 +17874,86 @@
    [
     "docks",
     "root",
-    "Deep Natural Harbour",
-    "d31138a5ed637ae5"
+    "Deep natural harbour",
+    "837cbba9e6d75b0d"
    ],
    [
     "resource: deep_harbour",
     "family",
-    "Deep Natural Harbour",
-    "d31138a5ed637ae5"
+    "Deep natural harbour",
+    "837cbba9e6d75b0d"
    ],
    [
     "resource: foraging_areas",
     "family",
-    "Wild Foraging Areas",
-    "15808ae5384af846"
+    "Wild foraging areas",
+    "8324501eda8f6b6c"
    ],
    [
     "resource: grain_fields",
     "family",
-    "Extensive Grain Fields",
-    "a001437d8d3b4a5b"
+    "Extensive grain fields",
+    "328c19b87ddb4667"
    ],
    [
     "resource: grazing_land",
     "family",
-    "Open Grazing Land",
-    "1721720dac9e822e"
+    "Open grazing land",
+    "26850f1436a93dad"
    ],
    [
     "resource: iron_deposits",
     "family",
-    "Iron Ore Deposits",
-    "9c2186dc3255e7f5"
+    "Iron ore deposits",
+    "be44174a624ea897"
    ],
    [
     "resource: precious_metals",
     "family",
-    "Precious Metal Veins",
-    "604f9ef648dbd27b"
+    "Precious metal veins",
+    "5b974285b2aa4fe8"
    ],
    [
     "resource: coal_deposits",
     "family",
-    "Coal or Peat Deposits",
-    "0a6ef59506b233df"
+    "Coal or peat deposits",
+    "5331a0578e121d7a"
    ],
    [
     "resource: hot_springs",
     "family",
-    "Hot Springs / Healing Waters",
-    "c807a74085dc1adb"
+    "Hot springs / healing waters",
+    "47955767bc89a3c4"
    ],
    [
     "resource: magical_node",
     "family",
-    "Magical Ley Line Node",
-    "d0a90e0473222e13"
+    "Magical ley line node",
+    "60abe7e2ab3a2e72"
    ],
    [
     "resource: oasis_water",
     "family",
-    "Oasis and Water Rights",
-    "b69a7fa4a557e241"
+    "Oasis and water rights",
+    "890fdba290f88372"
    ],
    [
     "resource: date_palms",
     "family",
-    "Date Palms and Orchards",
-    "a37914444f097363"
+    "Date palms and orchards",
+    "d09d399b670b1251"
    ],
    [
     "resource: glass_sand",
     "family",
-    "Fine Glass Sand",
-    "34dc7771735b4f86"
+    "Fine glass sand",
+    "1011e9f0cacee4e3"
    ],
    [
     "resource: hot_springs_mineral",
     "family",
-    "Mineral Hot Springs",
-    "917eb797d2bd84b7"
+    "Mineral hot springs",
+    "c36fc91d807b3b93"
    ]
   ],
   "src/domain/display/rumorFallbackPhrasePools.js": [
@@ -19499,38 +19172,8 @@
    [
     "garrison",
     "root",
-    "Embattled region: constant creature pressure. Walls and garrison have established a survivable posture. Defense is an on",
-    "1a7afbafcdf6784b"
-   ],
-   [
-    "garrison",
-    "root",
-    "No specialist monster hunters on retainer: the garrison handles everything.",
-    "6d45ba7a07e90cd7"
-   ],
-   [
-    "militia",
-    "root",
-    " and citizen militia provide a viable but demanding posture in an embattled region. Watch rotations are thin. Simultaneo",
-    "cfb2179db6098b11"
-   ],
-   [
-    "garrison",
-    "root",
-    "Military force present but no perimeter walls. The garrison engages in the open. Creatures can approach from any directi",
-    "dbb23c2525d11f76"
-   ],
-   [
-    "garrison",
-    "root",
-    "Active frontier. Walls and garrison provide credible deterrence: most creature threats will not press a defended perimet",
-    "16c899587fae32ca"
-   ],
-   [
-    "garrison",
-    "root",
-    "Charter hall handles anything above the garrison usual remit. ",
-    "0e74a399d0f5497e"
+    "The charter hall handles anything beyond the garrison’s usual work. ",
+    "9e5cbc33bb31617b"
    ],
    [
     "militia",
@@ -19547,26 +19190,8 @@
    [
     "garrison",
     "root",
-    "A palisade and a professional garrison provide",
-    "90cb86bfa83405e0"
-   ],
-   [
-    "garrison",
-    "root",
-    "Walls and professional garrison provide",
-    "eb1fc1d4dceaf5e0"
-   ],
-   [
-    "walls",
-    "root",
-    "Walls present but no organized military force to man them. A determined attacker takes the walls if they have ladders an",
-    "b83d1aa912f5b928"
-   ],
-   [
-    "garrison",
-    "root",
-    "Professional garrison without perimeter walls. Effective against raiders; cannot hold against a siege.",
-    "64f0b2072d0a3ef1"
+    "A professional garrison, but no walls: enough against raiders, not against a siege.",
+    "7efa00bd384a6c51"
    ],
    [
     "prison",
@@ -26011,12 +25636,6 @@
     "after-base: close-unprinted",
     "Alchemical preparations and curative potions, sold only to the people inside while the siege keeps outside customers awa",
     "61af27c3756972d6"
-   ],
-   [
-    "mason",
-    "after-base: close-unprinted",
-    "Stone masons work imported material; the quarrying income notation reflects processing margin only.",
-    "2a5cd329ae915b0a"
    ]
   ],
   "src/generators/economy/outlookHookSiblings.js": [
@@ -28939,6 +28558,131 @@
    "src/components/organic/ActionLine.jsx",
    "node",
    "after-base: action-line-text"
+  ],
+  [
+   "src/components/SettlementsPanel.jsx",
+   "[persistence, reactivationError].filter(error => error && !rowShown(error))",
+   "not-a-draw"
+  ],
+  [
+   "src/components/auth/SecurityQuestionsFields.jsx",
+   "orderByName(SECURITY_QUESTIONS, q => q.text)",
+   "not-a-draw"
+  ],
+  [
+   "src/components/compendium/CatalogTabs.jsx",
+   "parts",
+   "not-a-draw"
+  ],
+  [
+   "src/components/editKit/printedWords.js",
+   "collectPlotHooksShown(record, { own: () => null })",
+   "not-a-draw"
+  ],
+  [
+   "src/components/gallery/CurateMode.jsx",
+   "section.groupings",
+   "not-a-draw"
+  ],
+  [
+   "src/components/townPages/TownRumoursPage.jsx",
+   "(RUMOR_LINES[pool] || [])",
+   "not-a-draw"
+  ],
+  [
+   "src/components/townPages/TownRumoursPage.jsx",
+   "readyWordsOf(/** @type {any} */ ({ ...preview, dmNotes: { ...preview.dmNotes, rumours: plain } }), o",
+   "not-a-draw"
+  ],
+  [
+   "src/components/townPages/TownRumoursPage.jsx",
+   "found.slice(0, 12)",
+   "not-a-draw"
+  ],
+  [
+   "src/components/townPages/addingSearch.js",
+   "rows",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/display/institutionDescBritish.js",
+   "Array.isArray(set) ? set : []",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/display/serviceLinePrinted.js",
+   "(set)",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/display/veilHeldHouseLines.js",
+   "(pools[key] || [])",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/editKit/ready/founding.js",
+   "Object.values(table).flat()",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/editKit/ready/handful.js",
+   "filterDeclared(rows, { facts: () => factsOf(settlement), poolId: `ready:${id}`, surface: 'overview',",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/editKit/ready/tension.js",
+   "filterDeclared(/** @type {any} */ (pool), { facts, poolId: `ready:${template.type}`, surface: 'histo",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/rumors/rumorWords.js",
+   "(RUMOR_LINES[own.pool || ''] || [])",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/rumors/rumorWords.js",
+   "(RUMOR_LINES[frame.pool] || [])",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/townEdit/goneWords.js",
+   "[DESC_VARIANT_SIBLINGS, DESC_LATE_SIBLINGS].flatMap((table) => Object.values(table).flat()).filter((",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/townEdit/personAttribute.js",
+   "by[family] || []",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/townEdit/personAttribute.js",
+   "goalCandidates(settlement, card, /** @type {'short' | 'long'} */ (opts.part))",
+   "not-a-draw"
+  ],
+  [
+   "src/foundry/journalPages.js",
+   "passages",
+   "not-a-draw"
+  ],
+  [
+   "src/foundry/journalPages.js",
+   "v.stressConsequences",
+   "not-a-draw"
+  ],
+  [
+   "src/foundry/journalPages.js",
+   "key",
+   "not-a-draw"
+  ],
+  [
+   "src/pdf/sections/AIAppendix.jsx",
+   "orderByName(a.frictionPoints, whoOf)",
+   "not-a-draw"
+  ],
+  [
+   "src/pdf/sections/ViabilityAssessment.jsx",
+   "stressCons",
+   "not-a-draw"
   ]
  ]
 }

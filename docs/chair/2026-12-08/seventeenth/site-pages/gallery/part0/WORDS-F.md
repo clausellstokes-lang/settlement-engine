@@ -1,5 +1,7 @@
 # The Gallery's words: the fragment beside the product (part 0)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Written by `node docs/chair/2026-12-08/seventeenth/site-pages/gallery/tools/wordsTable.mjs` (run from the repository's root; no build, no browser). Do not edit by hand: change the
 script's map and run it again.
 

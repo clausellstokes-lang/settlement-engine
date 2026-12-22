@@ -105,7 +105,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 // LOOK CHROME 1 (2026-12-14): tightened 35 -> 32 and DossierTabStrip.jsx leaves the baseline. The index of tabs is drawn
 // by the kit's IndexTabs, whose tabs are the house Button: the old strip's three raw buttons (its two scroll arrows and
 // its tab) are gone, and their units are locked here, not left as headroom.
-const BUTTON_BUDGET = 32;
+// 2026-12-22: tightened 32 -> 26, the count measured on this tree. NarrativeNote.jsx leaves the baseline: the note at a tab's head
+// is always shown now (61495a60f0), so its fold's raw button is gone.
+const BUTTON_BUDGET = 26;
 
 const BUTTON_FILE_RE = /<button[\s/>]/;
 const BUTTON_OCC_RE = /<button[\s/>]/g;

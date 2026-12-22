@@ -1,5 +1,7 @@
 # M2, the readers of a town's supply fields
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 HEAD `e107924ab53ce6a6ff5da1d44c480f217a5fcdae`, tree `26b9e5a3b3738be6608a8bcfc82d5a1233470866`. Written by `docs/chair/2026-12-11/eighteenth/engine-step/tools/m2-readers.mjs` (rerunnable, node built-ins only; it reads src and changes nothing).
 
 Scope: every non-comment line under src/ that names `primaryImports`, `primaryExports`, `necessityImports`, `localProduction`, `economicState.transit`, `activeChains` or a chain note (`upstreamNote`, `magicNote`, `entrepotNote`, `externalMillNote`), `foodSecurity`/`foodRecord`, `tradeDependencies`, `incomeSources`, or the accessors `canonExports`/`canonImports`; plus lines that match a stored trade mark's text ("(transit)", "(naval route only)", "(taxed by occupation)") in a quoted string or regex without naming a field (field shown as "(mark text)"). Left out: the writers listed apart (src/generators/economy/, computeActiveChains.js, steps/generateEconomy.js, steps/economyReconcilePass.js, src/domain/supply/), *.generated.js prose data, JSON samples.

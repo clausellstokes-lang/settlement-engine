@@ -1,5 +1,7 @@
 # EDITOR OUT: STATE (lane `lane/editor-out-2026-12-20`)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Seat: EDITOR OUT 1, a builder of the twenty-fourth chair. Base: `1fd415e073a80ff941e3089d3186f7af121e3dc7` (the town editor's
 tip). Start file: `docs/chair/2026-12-19/twenty-fourth/prompts/START-EDITOR-OUT-1.txt` on the record at `c58bbe48ba`, sha256
 `6d603400...ef44a`, matched.

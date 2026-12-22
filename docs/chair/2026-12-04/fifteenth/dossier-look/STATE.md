@@ -1,4 +1,7 @@
 # LOOK LEDGER 13 (the eighteenth chair; `git rev-parse HEAD` at seating: c660967dd2dacb3b631260c720418cf50c71e940; seated 2026-12-13, the first clock read 00:38 UTC; this section written from 00:58 UTC; CLOSED `LOOK LEDGER 13 BUILT`, see CLOSE)
+
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-13.txt` on the record (its first paragraph ends "written
 23:30 UTC on 2026-12-12)", checked; the record at ef6dda1517); the seating message of 00:36 UTC held; COMMON-EIGHTEENTH read
 whole; LOOK LEDGER 12 below read whole; by search LOOK LEDGER 11's signing method and W3's take; START-LOOK-LEDGER-9's UNIT L'S

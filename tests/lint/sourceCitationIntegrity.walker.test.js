@@ -128,12 +128,16 @@
  *                class move — no live document left the gated corpus — and it hid
  *                nothing: the excluded past-EOF count stayed 377 and ARM 2 stayed
  *                0 on both sides.)
- *   banner (9)   a blockquote status banner naming HISTORICAL in the opening ten
+ *   banner (75)  a blockquote status banner naming HISTORICAL in the opening ten
  *                lines — the estate's OWN marker (docs/README.md §"HISTORICAL —
  *                point-in-time audit / plan / status exhaust (not maintained)"):
  *                A_PLUS_ROADMAP, CAPABILITY_REMEDIATION_PLAN, GAME_GRADE_AUDIT,
  *                GENERATION_COHERENCE_AUDIT, LANDING_HANDOFF_AMENDMENTS,
  *                SIMULATION_LOGIC_AUDIT, SOL_QUEUE, START_HERE, UIUX_AUDIT_AND_PLAN
+ *                (66 joined 2026-12-22, 9 -> 75: records of closed seats under docs/chair and two LANDED
+ *                packet bodies, each given the banner in the commit that added this line; the pages they
+ *                cite were rewritten shorter, which put 248 of their addresses past the end. The whole
+ *                roster is in the baseline.)
  *                (START_HERE joined 2026-10-23, 8 -> 9: P10 carried the successor
  *                bootstrap from the docs ledger onto master, born into the roster;
  *                a GROWTH that hid nothing, zero past-EOF of its own.)

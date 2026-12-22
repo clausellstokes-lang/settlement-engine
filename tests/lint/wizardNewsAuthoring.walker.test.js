@@ -158,12 +158,15 @@ describe('Wizard News authoring presence — static census wall', () => {
   // inside the restore, and the filter that drops the undone tick's lines — every one of
   // them ABOVE this site and none inside the excluded literal, whose bytes therefore still
   // hash to `f4ac01180f8aaf35`. MEASURED by running the census. Not widened.
+  // EXACT RE-PIN 2026-12-22, THE SAME SHAPE A FIFTH TIME: `line` moved 1010 -> 1011, SIGNATURE UNCHANGED and COLUMN UNCHANGED.
+  // The cause is 0fa49d2e9b (ONE 3, an old record comes in folded), which added one line above this site and none inside the
+  // literal. MEASURED by running the census. Not widened.
   test('the store-side proposal undo snapshot is the one exact non-authoring exclusion', () => {
     expect(census.candidateSites.length).toBe(census.sites.length + 1);
     expect(census.excludedSites).toEqual([
       expect.objectContaining({
         path: 'src/store/campaignWorldPulseDeferred.js',
-        line: 1010,
+        line: 1011,
         column: 23,
         signature: 'f4ac01180f8aaf35',
         routeField: 'kind',

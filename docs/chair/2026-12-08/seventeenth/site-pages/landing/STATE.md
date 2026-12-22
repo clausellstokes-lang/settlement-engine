@@ -1,3 +1,5 @@
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 SITE-PAGE LANDING BUILT 9ad81c362 (SITE-PAGE LANDING 5, 2026-12-08; the join 36da4bddd merged; the merge's one red, the phone census's floor, ruled by the chair the owner's figure: LANDING 5's last section)
 
 Base: `git rev-parse HEAD` at seating = ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25 (the join `lane/fourth-join-2026-12-06`, JOINER 11 CLOSED). Branch `lane/site-page-landing-2026-12-08`.

@@ -1,5 +1,7 @@
 # SITE-PAGE SIGNIN: STATE
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Seat: SITE-PAGE SIGNIN (the seventeenth chair, session_019yED1SKqbHW8cJMgVvEVp3). Branch `lane/site-page-signin-2026-12-08`,
 cut from the join `lane/fourth-join-2026-12-06` at **`15a9dfd50bbe433abc132d68d9c23548e0f9990c`** (my base; `git rev-parse HEAD`
 at seating). Family word `signin`. Measured 2026-12-08, 20:00 to 21:00 UTC.

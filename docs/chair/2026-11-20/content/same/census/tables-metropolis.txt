@@ -1,4 +1,7 @@
 # metropolis: table (a) ONE A PLACE (sentences per place <= 1.5), by top share — 141 rows
+
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 hold  dist  /plc    top share  seen  class       slot
  50     1   1.0  50/50 1.00 1.000 LABEL       web:Summary/Overview | COMPOSED@Tensions & Conflicts  [src/copy/sectionHelp.js]
       top: Who is at odds with whom, and how badly.

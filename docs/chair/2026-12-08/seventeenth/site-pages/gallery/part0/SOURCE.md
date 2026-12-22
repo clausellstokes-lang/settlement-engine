@@ -1,3 +1,5 @@
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 BASE ea155aa2ad (lane/site-page-gallery-2026-12-08). Read from source; no product file changed.
 
 # SITE-PAGE GALLERY, PART 0: SOURCE TABLES (c) (d) (e) (f-input) (g) (h)

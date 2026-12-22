@@ -1,5 +1,7 @@
 # CARDS 1: STATE (lane `lane/cards-2026-12-20`, made at `9ba59548ee643c7d70ff034a61b32255bb25b89f`)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 The boxed cards the owner refused (AA-9 point 4: "Look the card. I refuse any of those cards and they must be integrate
 in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this lane. Look work on the fast track.
 

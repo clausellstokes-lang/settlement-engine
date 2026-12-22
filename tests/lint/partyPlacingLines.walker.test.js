@@ -142,6 +142,9 @@ const EXEMPT = [
   ["src/domain/worldPulse/partyImpactKinds.js", "the DM recorded it (a party impact, said back)", "The party weakened a power\\'s standing."],
   ["src/domain/worldPulse/partyImpactKinds.js", "the DM recorded it (a party impact, said back)", "The party advanced an NPC\\'s position."],
   ["src/domain/worldPulse/partyImpactKinds.js", "the DM recorded it (a party impact, said back)", "The party removed a key NPC (killed, exiled, captured)."],
+  // a former text of a line cured since, held for matching alone (2026-12-22; the file's own header)
+  ["src/domain/display/veilHeldHouseFormerLines.js", "a former text, kept only to be recognized on a saved record (add, never replace); no page prints it", "Someone approached the party seeking legitimate authority to settle a dispute. The only \"authority\" here is the guild."],
+  ["src/domain/display/veilHeldHouseFormerLines.js", "a former text, kept only to be recognized on a saved record (add, never replace); no page prints it", "Someone approached the party seeking legitimate authority to settle a dispute. The only \"authority\" here is the local syndicate."],
   // another sense of the word (a party to a treaty, a side, gamblers, a holder)
   ["src/data/dossierCausalProse.generated.js", "another sense of the word (a party to a treaty, a side, gamblers, a holder)", "Terms were agreed at {settlement} for a place that had already changed hands, and the correction is still walking. The town will honour a clause about a town that no longer answers to the party that promised it."],
   ["src/data/dossierStateProse/warFaith.generated.js", "another sense of the word (a party to a treaty, a side, gamblers, a holder)", stateLine('warFaith', 'DS-WAR-4', 'Belligerent', 2)],

@@ -1,5 +1,7 @@
 # THE VETO LIST: points 33 to 47 and 53 (branch `lane/join-2026-11-14` at 70e557d5b, working tree clean)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 **How this was checked.** I read every row of LANDINGS-SIXTH.md, every hand-back those rows name, and section 6 of the handoff. Every quoted page sentence below was found by grep in the line's `src` at 70e557d5b. The handoff is `docs/chair/2026-11-17/sixth/CHAIR-HANDOFF-SIXTH.md` on the chair lane `lane/chair-2026-11-08`; hand-backs are under `docs/chair/2026-11-17/`.
 
 **Two notes on the slots.**

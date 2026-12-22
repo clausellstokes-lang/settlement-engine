@@ -1,5 +1,7 @@
 # STRICT K: the import of campaign notes, its reconciliation, and the regional system, the table (STRICT K 1, 2026-12-16)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Surface (seating point 5 (ii)): (1) THE IMPORT OF CAMPAIGN NOTES, reached by a Cartographer from a campaign folder's
 "Books and export" menu ("Import", STRICT F 1's row 103), and ITS RECONCILIATION of an account export file
 (`src/components/settlements/CampaignImportPanel.jsx`, `StructuredCampaignReconciliation.jsx`,

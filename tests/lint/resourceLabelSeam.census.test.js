@@ -51,7 +51,8 @@ const SEAM_MODULE = 'resourceDisplayName';
 /** The files the §934.22 census threaded, and what each one prints. */
 const THREADED = Object.freeze({
   'src/pdf/sections/ResourcesProduction.jsx': 'the terrain ADVANTAGES and CRITICALS tags',
-  'src/pdf/sections/Overview.jsx': "the Geography chapter's advantages, criticals and nearby lists",
+  // `src/pdf/sections/Overview.jsx` LEFT (2026-12-22): the print's first chapter prints no resource any more (rows 1499 and 1500); its
+  // Resources chapter, the row above, is the one print of them.
   // ODQ §934.22 item 2: threaded by lane 25. THE SWITCH (T-19 point 2 (c), FORM): the switched EconomicsTab.jsx reaches the
   // seam through the trade pill's leaf alone (its row in THREADED_VIA_PILL below; the leaf's row here), so its direct row left.
   // SURFACES-3 item 2 (r3, the tab's word governs): the trade pills' one word, the tab's, the PDF's and the journal's.

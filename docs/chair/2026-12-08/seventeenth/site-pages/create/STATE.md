@@ -1,5 +1,7 @@
 # SITE-PAGE CREATE M1: STATE (base `abf124ea217920e1b17139817cf032f743b6d2c7`)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 A MEASURE seat of the seventeenth chair. It measures and proposes; it changes no product file and no test.
 Branch `lane/site-page-create-2026-12-08`, cut from the join `lane/fourth-join-2026-12-06` at abf124ea21. The join holds
 the draft cure 6d19681de0 (`git merge-base --is-ancestor`: HOLDS). Pages: (1) BASIC, (2) THE FIRST SCREEN. ADVANCED is

@@ -309,9 +309,9 @@ Folds on a settlement's page, each opened by this lane (file:line on the base; w
 - F9 `src/components/new/tabs/DefenseTab.jsx:427` details per threat row: the assessment and funding note.
 - F10 `src/components/new/tabs/PowerTab.jsx:138` and `:239` (NamedFold, a details, defined at `:285`): the houses
   behind a power; a roster row's description and crisis note.
-- F11 `src/components/new/NarrativeNote.jsx:34` press "Narrative Layer" (open at first), a bordered card: the narrative
+- F11 `src/components/new/NarrativeNote.jsx` (line 34 then) press "Narrative Layer" (open at first), a bordered card: the narrative
   note. Drawn by Defense, History, NPCs, Overview, Power, Resources, Services, Viability.
-- F12 `src/components/new/tabs/MarketPricesSection.jsx:103` `Section collapsible` (Primitives, open at first), a
+- F12 `src/components/new/tabs/MarketPricesSection.jsx` (line 103 then) `Section collapsible` (Primitives, open at first), a
   bordered box: the market prices. Economics tab.
 
 LIFT 2's, not touched: `src/components/new/tabs/RumorsTab.jsx:74` and `:234` (kit Fold "DM truth").

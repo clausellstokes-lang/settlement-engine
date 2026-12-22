@@ -70,7 +70,7 @@ and a provenance echo. One question, zero new authorities.
 - **MG-LAW-4 — AUTHORED PREMISES SURVIVE.** A MANUALLY selected magical_node
   survives by design (resolveResources.js:169-177 — "authored premises stay
   visible for the validator to classify"); user custom content keeps its own
-  path; the DM's per-settlement override (ConfigurationPanel.jsx:443-450)
+  path; the DM's per-settlement override (ConfigurationPanel.jsx:360-363)
   remains sovereign AFTER mint — one strange glowing city in a mundane realm
   is a deliberate act. The validator warns (MG-3f), never erases.
 - **MG-LAW-5 — DETERMINISM + THE FINGERPRINT.** The knob joins the seed's
@@ -177,7 +177,7 @@ member at the ONE mint site:
    ...(plan.magic === 'no' ? { magicExists: false, priorityMagic: 0 } : {}) }`
 
 Both fields together, matching the per-settlement UI's own coupling
-(ConfigurationPanel.jsx:443-450 writes both). Because the member's `_config`
+(ConfigurationPanel.jsx:360-363 writes both). Because the member's `_config`
 persists this raw truth (assembleSettlement.js :: the `_config` key) and neither field is in
 the DERIVED strip list, the projection SURVIVES: full regen (restore-`_config`
 → generate), section reroll (reads resolved config — carries both), save/load,

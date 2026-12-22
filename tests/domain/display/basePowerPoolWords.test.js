@@ -5,7 +5,7 @@
  * "the Military" with a singular one, "Religion" with no article. The two homes:
  *   - `domain/display/stateProse/generalStateProse.js`: DS-GEN-2 (the quarrel lines, "{faction} and {faction2} are at odds")
  *     and DS-REL-1's cross-settlement engagement ("{faction} of {settlement} is feuding with its rivals").
- *   - `domain/worldPulse/factionCompetition.js`: the power's moves ("X is maneuvering", "X has the weight now", the
+ *   - `domain/worldPulse/factionCompetition.js`: the power's moves ("X is manoeuvring", "X has the weight now", the
  *     headlines, the summaries and the reasons).
  * A town stored before (old names) prints exactly as it did.
  */
@@ -145,9 +145,9 @@ describe('factionCompetition: a power\'s moves name it as the table gives', () =
   for (const [name, [inside, head, plural]] of Object.entries(BORN)) {
     test(`${name}: the article, the head, the verb and the pronoun`, () => {
       const said = sentencesOf(name);
-      const kinds = ['maneuvering', 'the weight now', 'feeding and tending', 'challenge to the government', 'institution', 'chance against', 'worn out'];
+      const kinds = ['manoeuvring', 'the weight now', 'feeding and tending', 'challenge to the government', 'institution', 'chance against', 'worn out'];
       for (const kind of kinds) expect(said.some((s) => s.includes(kind)), kind).toBe(true);
-      expect(said).toContain(`${head} ${plural ? 'are' : 'is'} maneuvering to change local power dynamics.`);
+      expect(said).toContain(`${head} ${plural ? 'are' : 'is'} manoeuvring to change local power dynamics.`);
       expect(said).toContain(`${head} ${plural ? 'have' : 'has'} the weight now to push for curfew.`);
       for (const s of said) {
         if (inside === name) expect(s, s).not.toMatch(new RegExp(`\\b[Tt]he ${name}\\b`));
@@ -178,14 +178,14 @@ describe('factionCompetition: a power\'s moves name it as the table gives', () =
 
   test('a town stored before: the old names take their article and their number too (row 1450)', () => {
     const guilds = sentencesOf('Merchant Guilds', 'Noble Families');
-    expect(guilds).toContain('The Merchant Guilds are maneuvering to change local power dynamics.');
+    expect(guilds).toContain('The Merchant Guilds are manoeuvring to change local power dynamics.');
     expect(guilds).toContain('The Merchant Guilds have the weight now to push for curfew.');
     expect(guilds).toContain('The Merchant Guilds are pressing a challenge to the government');
     expect(guilds).toContain('The Merchant Guilds are feeding and tending people through the hard times, and they will remember who helped.');
     expect(guilds).toContain("The Merchant Guilds' people are worn out from campaigning and handing out aid.");
     expect(guilds.filter((s) => /(?<!\b[Tt]he )\bMerchant Guilds\b/.test(s))).toEqual([]);
     const guard = sentencesOf('Military/Guard', 'Noble Families');
-    expect(guard).toContain('The Guard is maneuvering to change local power dynamics.');
+    expect(guard).toContain('The Guard is manoeuvring to change local power dynamics.');
     expect(guard).toContain('The Guard has the weight now to push for curfew.');
     expect(guard.some((s) => /\bMilitary\b/.test(s))).toBe(false);
   });

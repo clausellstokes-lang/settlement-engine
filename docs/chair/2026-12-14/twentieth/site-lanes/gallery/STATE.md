@@ -1,3 +1,5 @@
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 SITE-PAGE GALLERY 12: THE LISTING'S FORM BUILT (seated 2026-12-15 at 02ffcbe99510; its section below, its RESUME PLAN point 12). Before it: SITE-PAGE GALLERY 10 BUILT (the hubs' form, units (a) to (d); seated 2026-12-15 at 4676aabe3bd4; its section below, its RESUME PLAN point 10). Before it: SITE-PAGE GALLERY 9 BUILT (units (a) to (e); the twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated 2026-12-15 at a840e65356f000e3faf1061753d1d4031596950c). Its predecessor: SITE-PAGE GALLERY 8 CLOSED AFTER UNIT 3 (the base, the merge of the join at 997fec6966c6, its gates; the merge pushed on the chair's ruling). The lane's tip at seating: ebcc1c7f68f654f510e8f87dfe89eb0e810c6d04 (2026-12-15)
 
 The lane's old STATE, read as SITE-LANES-COMMON section B says and not rewritten:

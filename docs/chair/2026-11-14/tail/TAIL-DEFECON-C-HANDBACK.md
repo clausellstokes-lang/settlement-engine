@@ -1,5 +1,7 @@
 # TAIL-DEFECON-C · hand-back (kept current after every commit)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Seat: TAIL-DEFECON-C (builder), the third seat of the DEFECON group, split by file. Branch
 `lane/tail-defecon-c-2026-11-14`, cut from `lane/tail-defecon-2026-11-14` at **345f13157** (the first seat's tip);
 merges nothing. Files: `src/generators/computeActiveChains.js` whole, and the ONE call of

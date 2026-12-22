@@ -263,7 +263,7 @@ FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 16:55 UTC on 2026-1
 - (c) houseDescReadCensus: base 1 of 2 red (total 21 vs 19); the rows' check green (no unlisted reader). EVERY READER THE
   ROWS NAME, by the census's own measure: houseDescriptionLine.js:34 institutionDescShown, :38 identityForInstitution;
   InstitutionsTab.jsx:78 houseDescriptionLine, :313 institutionDescription; institutionProfile.js:280 houseDescriptionLine;
-  InstitutionCard.jsx:58 deriveInstitutionProfile, :133 and :135 .oneLiner; InstitutionLink.jsx:79 deriveInstitutionProfile;
+  InstitutionCard.jsx:58 deriveInstitutionProfile, :133 and :135 .oneLiner; InstitutionLink.jsx (line 79 then) deriveInstitutionProfile;
   TownAddingPage.jsx:298 institutionDescShown (NEW, row listed: owner audience, the maker's page alone); DefenseTab.jsx:370
   institutionDescShown, :369 and :370 BARE; printRecord.js:56 and :70 institutionDescShown; viewModelBodySlices.js:257 BARE;
   CatalogTabs.jsx:414, :558 x2 BARE; CatalogPicker.jsx:47 BARE; institutionsView.js:81 institutionDescription (NEW, row
