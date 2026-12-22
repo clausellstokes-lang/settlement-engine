@@ -1,11 +1,11 @@
 {
  "tip": "22fe3fbd7c",
- "chunksDone": 13,
+ "chunksDone": 17,
  "chunksAll": 25,
- "filesRun": 2600,
+ "filesRun": 3400,
  "filesAll": 4920,
- "redFiles": 187,
- "redCases": 344,
+ "redFiles": 296,
+ "redCases": 530,
  "notRunAfterFourMinutesOrLostWorker": [],
  "leftToTheEnd": [
   "tests/property/editCorpusRatchet.test.js",
@@ -1731,6 +1731,936 @@
    "file": "tests/edgeFunctions/aiOutputSchemaBundle.freshness.test.js",
    "case": "aiOutputSchema bundle is fresh the current source tree matches the recorded hash (regenerate via npm run build:edge-shared)",
    "first": "AssertionError: Bundle is stale. One of these inputs changed since the last bundle:"
+  },
+  {
+   "file": "tests/edgeFunctions/edgeSharedBundleReproducibility.test.js",
+   "case": "edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) aiCharterBundle.meta.json the recorded sourceHash equals the builder hash over INDEX content",
+   "first": "AssertionError: aiCharterBundle.meta.json was built from content that is neither committed nor staged."
+  },
+  {
+   "file": "tests/edgeFunctions/edgeSharedBundleReproducibility.test.js",
+   "case": "edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) aiGroundingBundle.meta.json the recorded sourceHash equals the builder hash over INDEX content",
+   "first": "AssertionError: aiGroundingBundle.meta.json was built from content that is neither committed nor staged."
+  },
+  {
+   "file": "tests/edgeFunctions/edgeSharedBundleReproducibility.test.js",
+   "case": "edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) aiOutputSchemaBundle.meta.json the recorded sourceHash equals the builder hash over INDEX content",
+   "first": "AssertionError: aiOutputSchemaBundle.meta.json was built from content that is neither committed nor staged."
+  },
+  {
+   "file": "tests/edgeFunctions/edgeSharedBundleReproducibility.test.js",
+   "case": "edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) engineBundle.meta.json the recorded sourceHash equals the builder hash over INDEX content",
+   "first": "AssertionError: engineBundle.meta.json was built from content that is neither committed nor staged."
+  },
+  {
+   "file": "tests/edgeFunctions/edgeSharedBundleReproducibility.test.js",
+   "case": "edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) intentAtlasBundle.meta.json the recorded sourceHash equals the builder hash over INDEX content",
+   "first": "AssertionError: intentAtlasBundle.meta.json was built from content that is neither committed nor staged."
+  },
+  {
+   "file": "tests/edgeFunctions/intentAtlasBundle.freshness.test.js",
+   "case": "intentAtlas bundle is fresh the current source tree matches the recorded hash (regenerate via npm run build:edge-shared)",
+   "first": "AssertionError: Bundle is stale. One of these inputs changed since the last bundle:"
+  },
+  {
+   "file": "tests/edgeFunctions/intentAtlasBundle.freshness.test.js",
+   "case": "runtime smoke: the intentAtlas bundle is loadable and behaves like the source the bundle carries the same distillate version and the same cells as the source",
+   "first": "AssertionError: expected [ ...(96) ] to deeply equal [ ...(96) ]"
+  },
+  {
+   "file": "tests/foundry/foundryWorldModule.test.js",
+   "case": "foundry-module - buildJournalDocuments (player variant leaks nothing) still renders the public settlement (not vacuous)",
+   "first": "AssertionError: expected '## Saltmoor Reach\\nA realm of **1** s...' to contain 'The River Guild'"
+  },
+  {
+   "file": "tests/foundry/journalMarksCrisisRows.test.js",
+   "case": "E12: a row the crisis stops is marked by the leaf, on the journal as on the tabs r2s-famine-town-1 Economics & Trade: not \"- Grain Sales: 5%\"; prints \"- Grain Sales (scarce): 5%\"",
+   "first": "AssertionError: LIVENESS ANCHOR [r2s-famine-town-1 Economics & Trade]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"correctly excluded\" from "
+  },
+  {
+   "file": "tests/foundry/journalMarksCrisisRows.test.js",
+   "case": "E12: a row the crisis stops is marked by the leaf, on the journal as on the tabs r2s-under_siege-town-3 Economics & Trade: not \"- Gate Tolls: 4%\"; prints \"- Gate Tolls (stopped): 4%\"",
+   "first": "AssertionError: LIVENESS ANCHOR [r2s-under_siege-town-3 Economics & Trade]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"correctly excluded\" "
+  },
+  {
+   "file": "tests/foundry/journalMarksCrisisRows.test.js",
+   "case": "KEEP: a row the crisis does not touch, and a calm town, print as in ordinary times KEEP r2s-famine-town-1 Economics & Trade: \"- Toll Revenue: 13%\"",
+   "first": "AssertionError: expected [ ...(37) ] to include '- Toll Revenue: 13%'"
+  },
+  {
+   "file": "tests/foundry/journalMarksCrisisRows.test.js",
+   "case": "KEEP: a row the crisis does not touch, and a calm town, print as in ordinary times KEEP r2s-under_siege-town-3 Economics & Trade: \"- Property Rents: 10%\"",
+   "first": "AssertionError: expected [ ...(33) ] to include '- Property Rents: 10%'"
+  },
+  {
+   "file": "tests/generation.test.js",
+   "case": "snapshot shape village_riverside_river structure is stable",
+   "first": "Error: Snapshot `snapshot shape > village_riverside_river structure is stable 1` mismatched"
+  },
+  {
+   "file": "tests/generators/arcaneAdvisoryNotOnHolder.test.js",
+   "case": "AR-13: the power that holds the seat is not told it stands outside it the fixture: Novoichi, the Arcane Council the form, Arcane Orders the holder",
+   "first": "AssertionError: expected 'Starogorsk' to be 'Novoichi' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/arcaneAdvisoryReadsTheSeat.test.js",
+   "case": "TAIL-POWERS-B-2 batch 6a . the arcane advisory line reads the seat r2r-city-176: an Arcane Council governs; the practitioners are not called unempowered, and take the twin",
+   "first": "AssertionError: LIVENESS ANCHOR [r2r-city-176: the twin prints where the advisory line is refused]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distingui"
+  },
+  {
+   "file": "tests/generators/arrivalConversionBurialCount.test.js",
+   "case": "under a conversion the arrival counts no burial houses the roster does not hold the towns that drew the row bury their dead in two rows, and count no houses",
+   "first": "AssertionError: the towns that drew the row - 1 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/generators/arrivalFishKeyDeclared.test.js",
+   "case": "the fish beat on the soak (R-AP) soak1k-170 (a river village whose food record holds fish) keeps its beat, and A-11's own water gate is open",
+   "first": "AssertionError: expected 'The horses in Texoitza\\'s paddocks ar...' to contain 'A basket of fish, still flapping, is ...'"
+  },
+  {
+   "file": "tests/generators/arrivalIndebtedDistrictTwin.test.js",
+   "case": "the indebted merchant district needs a market; its slot takes a twin (s2) D1: the collected towns print the twin, no district, and the rest of the scene unmoved",
+   "first": "AssertionError: the collected towns print the twin, no district, and the rest unmoved - 1 of 5 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stoppe"
+  },
+  {
+   "file": "tests/generators/bar2People2Trade.test.js",
+   "case": "BAR2-PEOPLE-2 . a rivalry claims a shared trade only where the pair shares one (PP3, PP3a, PP3b) KEEP r2r-hamlet-18: \"Daigh O'Connor has hired away Rian Fitzgerald's ...\" still prints",
+   "first": "AssertionError: expected '{\"relationships\":[{\"id\":\"tie_npc_fish...' to contain 'Daigh O\\'Connor has hired away Rian F...'"
+  },
+  {
+   "file": "tests/generators/bar2People2Trade.test.js",
+   "case": "BAR2-PEOPLE-2 . a rivalry claims a shared trade only where the pair shares one (PP3, PP3a, PP3b) KEEP r2r-hamlet-23: \"Cassius Severus and Egeria Calvus will both pres...\" still prints",
+   "first": "AssertionError: expected '{\"relationships\":[{\"id\":\"tie_npc_aleh...' to contain 'Cassius Severus and Egeria Calvus wil...'"
+  },
+  {
+   "file": "tests/generators/bar2People2Trade.test.js",
+   "case": "BAR2-PEOPLE-2 . a rivalry claims a shared trade only where the pair shares one (PP3, PP3a, PP3b) r2r-hamlet-18: not \"Daigh O'Connor and Rian Fitzgerald bid for the s...\"; its twin prints",
+   "first": "AssertionError: LIVENESS ANCHOR [r2r-hamlet-18: the shared-trade claim; its twin in the same slot]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distingui"
+  },
+  {
+   "file": "tests/generators/bar2People2Trade.test.js",
+   "case": "BAR2-PEOPLE-2 . a rivalry claims a shared trade only where the pair shares one (PP3, PP3a, PP3b) r2r-hamlet-23: not \"Every client Cassius Severus wins is one Egeria ...\"; its twin prints",
+   "first": "AssertionError: LIVENESS ANCHOR [r2r-hamlet-23: the shared-trade claim; its twin in the same slot]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distingui"
+  },
+  {
+   "file": "tests/generators/bar2People2Trade.test.js",
+   "case": "BAR2-PEOPLE-2 . a rivalry claims a shared trade only where the pair shares one (PP3, PP3a, PP3b) r2r-hamlet-52: not \"Rorik and Bera Pallsdottir are rivals in the sam...\"; its twin prints",
+   "first": "AssertionError: LIVENESS ANCHOR [r2r-hamlet-52: the shared-trade claim; its twin in the same slot]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distingui"
+  },
+  {
+   "file": "tests/generators/bar2PeopleTies.test.js",
+   "case": "BAR2-PEOPLE batch B . the ties and the seats claim what every town bears (PP4, PP6, PP7) KEEP bar0-hamlet-calm-rand-4: \"Xiao Gao and Tian Ma disagree often and trust co...\" still prints",
+   "first": "AssertionError: expected '{\"npcs\":[{\"id\":\"npc_lord_s_steward\",\"...' to contain 'Xiao Gao and Tian Ma disagree often a...'"
+  },
+  {
+   "file": "tests/generators/bar2PeopleTies.test.js",
+   "case": "BAR2-PEOPLE batch B . the ties and the seats claim what every town bears (PP4, PP6, PP7) bar0-hamlet-calm-rand-4: not \"They cooperate efficiently and neither trusts th...\"; the reworded line prints",
+   "first": "AssertionError: LIVENESS ANCHOR [bar0-hamlet-calm-rand-4: the refused line; its rewording in the same slot]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot "
+  },
+  {
+   "file": "tests/generators/bar2PeopleTies.test.js",
+   "case": "BAR2-PEOPLE batch B . the ties and the seats claim what every town bears (PP4, PP6, PP7) r2r-hamlet-48: not \"have been placed on the same council committee....\"; the reworded line prints",
+   "first": "AssertionError: LIVENESS ANCHOR [r2r-hamlet-48: the refused line; its rewording in the same slot]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguis"
+  },
+  {
+   "file": "tests/generators/bar2Places2Rows.test.js",
+   "case": "BAR2-PLACES-2: the rows read the town C3396: the exploiter is named by the standing the record holds CURED bar0-city-under_siege+famine-rand-5: the unranked blade captain is \"one of a power that gains",
+   "first": "AssertionError: expected 'Friedrich Schuetze' to be 'Bertram Forster' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/bar2RecordLines.test.js",
+   "case": "BAR2-LABELS batch 3: the record's lines read the record (LB3, LB5, LB6) LB3 NOT: \"Diversified\" where one source is half the income (Concentrated prints); KEEP: a spread city keeps it",
+   "first": "AssertionError: the read town: one source at half or more: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/generators/bar3People2Rows.test.js",
+   "case": "BAR3-PEOPLE-2 . one debt, a sentence name, the holder's honorific, (P1, P4, P6, P7) KEEP r2r-town-12: Maymuna al-Sulamiyya's good-humoured / wrathful stands as drawn",
+   "first": "AssertionError: expected [ undefined, undefined ] to deeply equal [ 'good-humoured', 'wrathful' ]"
+  },
+  {
+   "file": "tests/generators/bar3People2Rows.test.js",
+   "case": "BAR3-PEOPLE-2 . one debt, a sentence name, the holder's honorific, (P1, P4, P6, P7) KEEP r2r-town-25: Lakshmana Chaudhary's scholarly / suspicious stands as drawn",
+   "first": "AssertionError: expected [ undefined, undefined ] to deeply equal [ 'scholarly', 'suspicious' ]"
+  },
+  {
+   "file": "tests/generators/bar3People2Rows.test.js",
+   "case": "BAR3-PEOPLE-2 . one debt, a sentence name, the holder's honorific, (P1, P4, P6, P7) r2r-city-3: Theodora of Filopchorio is no Merchant Prince; she is the Merchant Princess",
+   "first": "AssertionError: expected undefined to be 'female' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/bar3People2Rows.test.js",
+   "case": "BAR3-PEOPLE-2 . one debt, a sentence name, the holder's honorific, (P1, P4, P6, P7) r2r-hamlet-2: Xochitl is no Dairyman; she is the Dairy Farmer",
+   "first": "AssertionError: expected undefined to be 'female' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/bar3People2Rows.test.js",
+   "case": "BAR3-PEOPLE-2 . one debt, a sentence name, the holder's honorific, (P1, P4, P6, P7) r2r-town-12: Jamila the Lame keeps the flaw \"cruel\" and is no longer \"merciful\"; holds \"tenacious\"",
+   "first": "AssertionError: expected undefined to be 'cruel' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/bar3People2Rows.test.js",
+   "case": "BAR3-PEOPLE-2 . one debt, a sentence name, the holder's honorific, (P1, P4, P6, P7) r2r-town-25: Hemavati Naidu keeps the flaw \"corrupt\" and is no longer \"incorruptible\"; holds \"warm-hearted\"",
+   "first": "AssertionError: expected undefined to be 'corrupt' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/bar3People2Rows.test.js",
+   "case": "BAR3-PEOPLE-2 . one debt, a sentence name, the holder's honorific, (P1, P4, P6, P7) r2s-religious_conversion-village-0: not \"Wilhelm Hoffmann owes Roswitha Becker for an old...\"; what prints instead",
+   "first": "AssertionError: LIVENESS ANCHOR [r2s-religious_conversion-village-0: the refused claim; the same slot's true text]: the anchor sibling is missing from the collection, so the exclusion assertion below "
+  },
+  {
+   "file": "tests/generators/bar3PeopleTies.test.js",
+   "case": "BAR3-PEOPLE . a vote from a seat, a trade taught shared, the tie's one state (P1, P5) r2r-hamlet-10: not \"Antonia Nero has asked Macer Varro for a vote ag...\"; what prints instead",
+   "first": "AssertionError: LIVENESS ANCHOR [r2r-hamlet-10: the refused claim; its twin in the same slot]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"c"
+  },
+  {
+   "file": "tests/generators/bar3PeopleTies.test.js",
+   "case": "BAR3-PEOPLE . a vote from a seat, a trade taught shared, the tie's one state (P1, P5) r2r-hamlet-3: not \"Guta M?ller has fallen on hard times...\"; what prints instead",
+   "first": "AssertionError: LIVENESS ANCHOR [r2r-hamlet-3: the refused claim; its twin in the same slot]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"co"
+  },
+  {
+   "file": "tests/generators/bar3PlacesRows.test.js",
+   "case": "BAR3-PLACES: the rows read the town the flagged line no longer prints, and its slot says what the record bears (every row)",
+   "first": "AssertionError: the flagged line no longer prints - 1 of 34 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/generators/bar3PowersLines.test.js",
+   "case": "BAR3-POWERS . a power line claims no more than the record bears (P3) C51168 r2r-town-34: \"each needs the other to stay strong. ?\" refused; \"Even so, the two are now at odds over\" prints instead",
+   "first": "AssertionError: expected 'The Guild Council gives the orders an...' to contain 'Even so, the two are now at odds over'"
+  },
+  {
+   "file": "tests/generators/bar4HistoryOneTelling.test.js",
+   "case": "BAR4-HISTORY T1: one past event, one telling (e) C26792: an accepted seat's legitimacy tension says most accept it (red at the base in each of the eight)",
+   "first": "AssertionError: C26792: no \"widely questioned\" beside an accepted seat - 1 of 8 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first "
+  },
+  {
+   "file": "tests/generators/bar4RecordHouseInput.test.js",
+   "case": "R1: a house the record calls short of its input is short on the page too (one reading, houseInputAtHand) KEEP: the gap line the record now asks for prints, and the mark has its line",
+   "first": "AssertionError: expected [ Array(1) ] to include 'No camels reach the caravanserai.'"
+  },
+  {
+   "file": "tests/generators/bar4RecordHouseInput.test.js",
+   "case": "R1: a house the record calls short of its input is short on the page too (one reading, houseInputAtHand) the detector reads zero in every census town where it fired at c4ac1ef84a",
+   "first": "AssertionError: no house short in the record and answered on the page - 1 of 132 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first"
+  },
+  {
+   "file": "tests/generators/bar7Scenes.test.js",
+   "case": "BAR7-SCENES item 3 (9g.margin, the chair's PM1): the war's requisition row denies no margin the purse holds C15153 . bar0-city-wartime-rand-170: a Comfortable purse; the row names the requisition and ",
+   "first": "AssertionError: expected 'Prosperous' to be 'Comfortable' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/bar8People.test.js",
+   "case": "BAR8 K-PEOPLE (14h) . \"win two more people\" in a power that holds them (C14564) THE POSITIVE: the line is still dealt where the power holds four (r2r-hamlet-8)",
+   "first": "AssertionError: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/generators/bar8Scenes.test.js",
+   "case": "BAR8-SCENES item 7 (9g.food-soft): \"nobody looks hungry\" wants the food band secure or better bar0-metropolis-calm-rand-29: a prosperous metropolis whose food band is pressured",
+   "first": "AssertionError: expected 'importDependent' to be 'pressured' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/bar8Watch.test.js",
+   "case": "13a . the slow-law service line says the court the Legal row prints POSITIVE: C39616's town keeps its lawless row, in its other description (no court sits there)",
+   "first": "AssertionError: bar0-town-occupied-rand-47: expected 1 to be +0 // Object.is equality"
+  },
+  {
+   "file": "tests/generators/blocLineSharedPower.test.js",
+   "case": "a line about a bloc needs the pair to share a power (s1) B3 (keep): the guard towns still print it, for a pair that shares a power",
+   "first": "AssertionError: the guard towns still print the bloc line, for a pair sharing a power - 3 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stoppe"
+  },
+  {
+   "file": "tests/generators/conflictRelationsTwin.test.js",
+   "case": "TAIL-POWERS-B-2 . P19: a pair at HIGH conflict is not called a stable bargain r2s-monster_pressure-metropolis-0: Grand Merchant Senate ~ Military/Guard names the quarrel and escalates",
+   "first": "AssertionError: anchored: the conflicts hold the pair at HIGH: expected undefined to be truthy"
+  },
+  {
+   "file": "tests/generators/conflictRelationsTwin.test.js",
+   "case": "TAIL-POWERS-B-2 . P19: a pair at HIGH conflict is not called a stable bargain r2s-religious_conversion-metropolis-13: City-State Council ~ Military names the quarrel and escalates",
+   "first": "AssertionError: anchored: the conflicts hold the pair at HIGH: expected undefined to be truthy"
+  },
+  {
+   "file": "tests/generators/famineFrameStore.test.js",
+   "case": "the reader's two thorps, born as the app births them Sahlfort (#40): no granary, so no reserves are promised",
+   "first": "AssertionError: LIVENESS ANCHOR: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"correctly excluded\" from \"the whole collection drifted away\". F"
+  },
+  {
+   "file": "tests/generators/famineReservesHolder.test.js",
+   "case": "the cold list's famine city, born as the app births it rw3-city-famine-1 (#891): no holder named; the reserves are the grain its granary keeps",
+   "first": "AssertionError: expected 'Mork-vaag is two bad weeks from genui...' to be 'Stormthorpe is two bad weeks from gen...' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/faultsNeed.test.js",
+   "case": "FAULTS-NEED item 0: the need list keeps a need a live house is marked short of the towns of the sample: no need is dropped by a service row where a live house is marked short of its good; the others s",
+   "first": "AssertionError: undefined - 1 of 4 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/generators/faultsNeed.test.js",
+   "case": "FAULTS-NEED item 4 (12d, as amended): DS-ECO-8 POOR v1 is refused wherever the need list is not empty; its twin v6 there the towns: v1 refused and v6 admitted where the list holds a need; the same fac",
+   "first": "AssertionError: undefined - 1 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/generators/faultsWatch.test.js",
+   "case": "3 . a power with no old standing takes the final roster's sentence (BR30 (3)) POSITIVE: bar0-city-under_siege+famine-rand-31: Military/Guard prints \"They and the religious authorities both keep people",
+   "first": "AssertionError: expected 'Undermanned and underfunded; unable t...' to match / They and the religious authorities b.../"
+  },
+  {
+   "file": "tests/generators/faultsWatch.test.js",
+   "case": "8 (c) . the standing names courts only where a court sits (FR25 (c)) POSITIVE: r2s-plague_onset-town-0 (\"None\") prints the twin, \"courts\" struck and nothing else changed",
+   "first": "AssertionError: expected 'The Gentry lives under the rule of th...' to match /keeps enough rights of its own \\(land.../"
+  },
+  {
+   "file": "tests/generators/faultsWatch.test.js",
+   "case": "8 . the court's ties print only where a court sits (FR25) NEGATIVE: where a courthouse sits (bar0-city-wartime-rand-51) both lines still print",
+   "first": "AssertionError: the magistrate: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/generators/fenceWordOfMouthTavern.test.js",
+   "case": "the fence names a tavern only where one stands r2r-town-15 (the fence house stands): the row names no house, beside the house's own rows",
+   "first": "AssertionError: expected [ 'Discreet sale' ] to deeply equal [ 'Contraband purchase', ...(1) ]"
+  },
+  {
+   "file": "tests/generators/fortuneLawSafety.test.js",
+   "case": "(d) FS4's ARM, born forced: under law 2 no score before the cut of the ruler's rank falls and no band of it is lower the place row, pinned: the three towns of the arm that carry it, and none at the ot",
+   "first": "AssertionError: expected { 'u5s-dials-village-1': -3, ...(1) } to deeply equal { 'u5s-dials-village-0': -3, ...(2) }"
+  },
+  {
+   "file": "tests/generators/gapSaysWhichKind.test.js",
+   "case": "a gap says which kind - READER R1's named births missing: the TRUE gaps stay written - the potter's and brickmaker's clay, the vintner's grapes, the sawmill's timber",
+   "first": "AssertionError: soak1k-9 Brickmaker -> clay: expected [] to deeply equal [ 'missing' ]"
+  },
+  {
+   "file": "tests/generators/generationCertificationSoak.test.js",
+   "case": "generation certification soak pairwise lattice fills every joint cell of every dimension pair across the full corpus",
+   "first": "AssertionError: expected [ ...(2) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/generationWorkerIdentity.test.js",
+   "case": "generation across the thread boundary - the same seed is the same world the tier x culture sample is 25 distinct pairs covering every tier and every culture",
+   "first": "AssertionError: expected 12 to be 25 // Object.is equality"
+  },
+  {
+   "file": "tests/generators/headOfItsPowerRow.test.js",
+   "case": "COHERENCE-POWERS-8 . the head of its power is not under its leaders rr2s-city-calm-rand-48: the first of Arcane Orders heads the casters; the first of the Thieves' Guild holds no place \"in a crew\"",
+   "first": "TypeError: Cannot read properties of undefined (reading 'structuralPosition')"
+  },
+  {
+   "file": "tests/generators/headOfItsPowerRow.test.js",
+   "case": "COHERENCE-POWERS-8 . the head of its power is not under its leaders rr2s-metropolis-plague_onset-port-1: Bebinn MacIntyre, the guild archmage, heads the casters",
+   "first": "TypeError: Cannot read properties of undefined (reading 'structuralPosition')"
+  },
+  {
+   "file": "tests/generators/hookSecretStarving.test.js",
+   "case": "hook secrets on their seeds soak1k-857: a besieged metropolis with fifteen months of stores has no one say people are starving",
+   "first": "AssertionError: expected 'deficit' to be 'importDependent' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/hookThemeDraws.test.js",
+   "case": "HK-3 draws - the corpus, through the real pipeline pin:no-hook-is-lost - the count the DM sees is byte-for-byte what it was",
+   "first": "AssertionError: the moved town, by identity: expected 'Chernaene' to be 'Plavinick' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/hookTruthAtBirth.test.js",
+   "case": "the record stores only hooks true of it rww-metropolis-under_siege-1 (a crown and a hospital): the poisoning hook is still stored",
+   "first": "AssertionError: expected [] to have a length of 1 but got +0"
+  },
+  {
+   "file": "tests/generators/institutionBudgetPromise.test.js",
+   "case": "X-46 car 3 - the promise: the factor at 1.0 is the tip before the budget every one of sixty seeds is byte-identical with the density factor forced to 1.0",
+   "first": "AssertionError: expected [ Array(60) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/legitimacyDefenseReconcile.test.js",
+   "case": "[generators-pipeline-6] faction powers agree with the patched legitimacy multipliers band-prone settlements (isolated/none routes) stay self-consistent before the cut of the ruler's rank",
+   "first": "AssertionError: expected { Military: 34, Religion: 20, ...(6) } to deeply equal { Military: 29, Religion: 17, ...(6) }"
+  },
+  {
+   "file": "tests/generators/legitimacyDefenseReconcile.test.js",
+   "case": "[generators-pipeline-6] faction powers agree with the patched legitimacy multipliers every settlement is self-consistent (powers == re-derived from final legitimacy before the cut of the ruler's rank)",
+   "first": "AssertionError: every settlement is self-consistent with its final legitimacy multipliers - 11 of 30 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and "
+  },
+  {
+   "file": "tests/generators/nameHeldThroughAssembly.test.js",
+   "case": "EM-R4 - the settlement name is held through assembly A1 - EM-R4: inert with no pins: the golden corpus and an empty bag leave every byte where it was",
+   "first": "AssertionError: a golden row moved with no pin bag anywhere: expected [ ...(41) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/npcCrimeSignalWriters.test.js",
+   "case": "the NPC writers read the crime signal control, soak1k-5: beside a roster Thieves' Guild a card's membership still names it",
+   "first": "AssertionError: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/generators/npcCrimeSignalWriters.test.js",
+   "case": "the NPC writers read the crime signal soak1k-20: the watch's goal names no thieves' guild",
+   "first": "AssertionError: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/generators/npcStructureBody.test.js",
+   "case": "POWERS-9 . a structural row of the card's own body THE GUARD: the true rows still print (the head of the town's one armed power; a noble body's lesser member)",
+   "first": "AssertionError: the armed head's row: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/generators/pdfCureMentorElderFirst.test.js",
+   "case": "AR-24: a mentor tie is written elder first the corpus: no mentor line whose teacher is younger than the pupil; each line names the teacher first",
+   "first": "AssertionError: expected 19 to be greater than 20"
+  },
+  {
+   "file": "tests/generators/people/boundCardLines.test.js",
+   "case": "E8b . the bound card lines every bound card line of the births reads its card's own reflexive; all twelve rows met; a rare row is still known by its words",
+   "first": "AssertionError: expected [ +0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11 ] to deeply equal [ +0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...(2) ]"
+  },
+  {
+   "file": "tests/generators/people/councilSeatsOfTheKind.test.js",
+   "case": "D-4 (b): a one-kind governing power seats its own members of that kind where its three hold fewer than two one seat changes where one is needed; a three already mostly of the kind is untouched",
+   "first": "AssertionError: expected { '1': 'Gwennhwyach ferch Rhys', ...(2) } to deeply equal { '1': 'Isolde ferch Gwrtheyrn', ...(2) }"
+  },
+  {
+   "file": "tests/generators/people/councilSeatsOfTheKind.test.js",
+   "case": "D-4 (b): a one-kind governing power seats its own members of that kind where its three hold fewer than two the fixtures: each governing line claims one kind",
+   "first": "AssertionError: expected [ Array(3) ] to deeply equal [ 'Dagoy', 'Cnocham', 'Aryakudi' ]"
+  },
+  {
+   "file": "tests/generators/people/councilSeatsOfTheKind.test.js",
+   "case": "D-4 (b): a one-kind governing power seats its own members of that kind where its three hold fewer than two the scholar town: the third seat goes to a mage by category, not to the librarian the house t",
+   "first": "AssertionError: expected { '1': 'Dagvid', ...(2) } to deeply equal { '1': 'Eindride', ...(2) }"
+  },
+  {
+   "file": "tests/generators/people/dealingLineOnceInTown.test.js",
+   "case": "POINT 128 U4 (128-S15): a reroll with a kept office holder never deals a second holder of that office V dp-village-126 and dp-village-100..119: the kept holder alone holds the office, five rerolls eac",
+   "first": "AssertionError: the reader's case: expected 'Wolfhilt Kessler (Elder Priest)' to be 'Eadgyth Klein (Elder Priest)' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/people/goalSentencesOnceInTown.test.js",
+   "case": "the gate's count: no goal sentence printed twice in one town (p) (p) city: every sentence printed twice is held by an 'exhausted' card, and the count is at most 1",
+   "first": "AssertionError: (u) city, under law 1, the reference's own law: only repeats and refused cards move (36 holdings moved): expected [ ...(72) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/people/goalSentencesOnceInTown.test.js",
+   "case": "the gate's count: no goal sentence printed twice in one town (p) (p) hamlet: every sentence printed twice is held by an 'exhausted' card, and the count is at most 0",
+   "first": "AssertionError: (u) hamlet, under law 1, the reference's own law: only repeats and refused cards move (94 holdings moved): expected [ ...(97) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/people/goalSentencesOnceInTown.test.js",
+   "case": "the gate's count: no goal sentence printed twice in one town (p) (p) metropolis: every sentence printed twice is held by an 'exhausted' card, and the count is at most 2",
+   "first": "AssertionError: (u) metropolis, under law 1, the reference's own law: only repeats and refused cards move (0 holdings moved): expected [ ...(44) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/people/goalSentencesOnceInTown.test.js",
+   "case": "the gate's count: no goal sentence printed twice in one town (p) (p) thorp: every sentence printed twice is held by an 'exhausted' card, and the count is at most 0",
+   "first": "AssertionError: (u) thorp, under law 1, the reference's own law: only repeats and refused cards move (19 holdings moved): expected [ ...(19) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/people/goalSentencesOnceInTown.test.js",
+   "case": "the gate's count: no goal sentence printed twice in one town (p) (p) town: every sentence printed twice is held by an 'exhausted' card, and the count is at most 0",
+   "first": "AssertionError: (u) town, under law 1, the reference's own law: only repeats and refused cards move (62 holdings moved): expected [ ...(93) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/people/goalSentencesOnceInTown.test.js",
+   "case": "the gate's count: no goal sentence printed twice in one town (p) (p) village: every sentence printed twice is held by an 'exhausted' card, and the count is at most 0",
+   "first": "AssertionError: (u) village, under law 1, the reference's own law: only repeats and refused cards move (186 holdings moved): expected [ ...(198) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/people/goalSentencesOnceInTown.test.js",
+   "case": "the gate's count: no goal sentence printed twice in one town (p) (u) D-4's set-aside bites (the U-ARM ruling's planted cases, on the towns just born)",
+   "first": "AssertionError: (iii) seventeen: expected '(u) read on 126 towns, under 264 | 6 ...' to match /17 towns set aside by D-4's pass/"
+  },
+  {
+   "file": "tests/generators/people/goalSentencesOnceInTown.test.js",
+   "case": "the gate's count: no goal sentence printed twice in one town (p) (u) over the six sizes: read on at least 264 of the 300 towns, at most 20 set aside on a withholding land, and exactly 18 by D-4's pass",
+   "first": "AssertionError: (u) towns read (set aside: hxd-hamlet-22 (desert), hxd-village-21 (desert), hxd-village-33 (desert), hxd-village-43 (desert), hxd-village-49 (desert), hxd-town-12 (desert), hxd-town-20"
+  },
+  {
+   "file": "tests/generators/people/goals.test.js",
+   "case": "I-13: keyed determinism GOALS-I13 (CLOSE-8 cure 3a): Portaminus by name, where pass two rotated a card whose receipt named none it read",
+   "first": "AssertionError: anti-vacuity: the slice holds Portaminus: expected undefined to be truthy"
+  },
+  {
+   "file": "tests/generators/people/goals.test.js",
+   "case": "I-13: keyed determinism removing a card leaves every card whose draw read nothing of it byte-identical",
+   "first": "AssertionError: anti-vacuity: expected 4 to be greater than 20"
+  },
+  {
+   "file": "tests/generators/people/handlerPoolAdmits.test.js",
+   "case": "D-2: a new town deals no handler who leads or sits in another independent criminal power the births: no stored handler crosses, and every agent is still handled",
+   "first": "AssertionError: expected [ 'Chiatzonco', 'Nordwarden', ...(2) ] to deeply equal [ 'Uaxachuitz', 'Breitenholz', ...(2) ]"
+  },
+  {
+   "file": "tests/generators/people/handlerPoolAdmits.test.js",
+   "case": "D-2: a new town deals no handler who leads or sits in another independent criminal power the re-deals, by name: each network is handled by its own people",
+   "first": "AssertionError: expected { 'Four Flower': 'Seven Eagle', ...(4) } to deeply equal { Object (Zac Chel, Iztli Cohuoh, ...) }"
+  },
+  {
+   "file": "tests/generators/people/holderTitleForms.test.js",
+   "case": "TAIL-TITLES K-C . a title in its holder's form, on births KEEP: a holder of the face's own sex, the owner's veto and an office keep their word",
+   "first": "AssertionError: expected [ ...(5) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/people/holderTitleForms.test.js",
+   "case": "TAIL-TITLES K-C . a title in its holder's form, on births MOVE: the face never prints as the title, the role or a row end of a holder of the other sex",
+   "first": "AssertionError: expected [ ...(10) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/people/mintedLordKeepsLines.test.js",
+   "case": "COHERENCE-POWERS-6 item 3: a minted lord pushes no true line off a card the review's six true house lines are on their cards again",
+   "first": "AssertionError: expected [ ...(2) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/people/noCrossedTieOrGoal.test.js",
+   "case": "D-3: a new town writes no crossed handler tie and no goal line of a crossed pair the nine births: 0 ties, 0 goal lines",
+   "first": "AssertionError: expected [ 'Melantopia', 'Khadatdavan', ...(7) ] to deeply equal [ 'Makroopolis', 'Gankhuubaliq', ...(7) ]"
+  },
+  {
+   "file": "tests/generators/people/npcConstraintPools.test.js",
+   "case": "PEOPLE-1 B1b . every printed constraint is the record's (100 places a size) a printed wording is admitted, of its house's kind, past its gates, and on its own category",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/people/reflexiveSlot.test.js",
+   "case": "E8 . the reflexive slot every bound line of the births agrees with its card's own gender (the wants and the tie), both genders met",
+   "first": "AssertionError: expected 0 to be greater than 0"
+  },
+  {
+   "file": "tests/generators/people/representatives.test.js",
+   "case": "the people car - the representative generator (step 2) one card per face house, zero duplicates, the seat always faced, the envelope: the soak 1,000's first 200",
+   "first": "AssertionError: village min house faces: expected 2 to be greater than or equal to 3"
+  },
+  {
+   "file": "tests/generators/people/seatHolderCard.test.js",
+   "case": "COHERENCE-POWERS-5 - the seat-holder's card (REVIEW-POWERS-2 N1-N3) N1: the review's four towns - the holder reads the seat's row, office first, house second",
+   "first": "AssertionError: expected [ ...(4) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/people/seatHolderCard.test.js",
+   "case": "COHERENCE-POWERS-5 - the seat-holder's card (REVIEW-POWERS-2 N1-N3) N2: the review's two towns - the city's Lord Burgomaster and the town's Archmage read high",
+   "first": "AssertionError: expected [ ...(2) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/people/seatKeeperContender.test.js",
+   "case": "COHERENCE-POWERS-6 item 2: the keeper of a vacant seat heads no contender the contender keeps its people: the keeper of rvf-succession_void-town-63 stays a member of Landed Gentry and heads it no long",
+   "first": "AssertionError: expected 'the wharfinger' to be 'the mine captain' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/people/styledTitleOnRows.test.js",
+   "case": "COHERENCE-POWERS-8 R2 . a woman's row agrees with her card on fresh births: no woman's row keeps a masculine word her title has a feminine for, and every man's row is his role",
+   "first": "AssertionError: expected 6 to be greater than or equal to 10"
+  },
+  {
+   "file": "tests/generators/people/styledTitleOnRows.test.js",
+   "case": "COHERENCE-POWERS-8 R2 . a woman's row agrees with her card r2r-town-15: Phano Limniotes, the lord of her body, is \"the lady\" on her rows",
+   "first": "AssertionError: expected 0 to be greater than 0"
+  },
+  {
+   "file": "tests/generators/people/styledTitleOnRows.test.js",
+   "case": "COHERENCE-POWERS-8 R2 . a woman's row agrees with her card r2r-town-19: G?nji daughter of Belg?tei is \"the abbess\"; r2r-city-3: Kleonike Kamytzes is \"the senior abbess\"",
+   "first": "AssertionError: expected 0 to be greater than 0"
+  },
+  {
+   "file": "tests/generators/people/titleLinesClaimTheTrade.test.js",
+   "case": "TAIL-POWERS-B-2 batch 5 . a title line claims the trade, not an input the record may deny r2s-indebted-hamlet-2: not \"Waters the milk before it goes to market and has...\"; the same card prints the hed",
+   "first": "AssertionError: LIVENESS ANCHOR [r2s-indebted-hamlet-2: the refused line; the same card prints the hedge]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot di"
+  },
+  {
+   "file": "tests/generators/pipelinePinnedChoosers.test.js",
+   "case": "EM-B2a3 - the institution and power choosers consult the pin seam A1 - the null change: an unpinned run and pins {} leave the golden corpus byte-identical",
+   "first": "AssertionError: the pin consults moved generated output: expected [ ...(41) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/pipelinePinnedChoosers.test.js",
+   "case": "EM-B2a3 - the institution and power choosers consult the pin seam A6 - the pin bag is never written through, and the uncloned control keeps that honest",
+   "first": "AssertionError: expected 33 to be 32 // Object.is equality"
+  },
+  {
+   "file": "tests/generators/pipelinePinnedMode.test.js",
+   "case": "EM-B2a2 - the pin primitive has ONE exported home: chooseOrPin lives on the runner A2 - the lift moves nothing: the golden corpus, the draw count and the one-stream shape",
+   "first": "AssertionError: the lift moved a byte of generated output: expected [ ...(41) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/pipelinePinnedMode.test.js",
+   "case": "EM-P0 - the pipeline seam: pins are consulted per chooser, on one stream A1 - the null change: no pins and pins {} leave the golden corpus byte-identical",
+   "first": "AssertionError: golden rows moved - version 1 of this packet moved 41 of 41 here: expected [ ...(41) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/pipelinePinnedMode.test.js",
+   "case": "EM-R1b - a recordPath-less chooser is not counted against a record-built bag A5 - EM-R1b: a supplied transient chooser is still handed back, and the unpinned path is inert",
+   "first": "AssertionError: the golden moved: an unpinned run took a branch this member added: expected [ ...(41) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/politicalFlavorHeresyHunted.test.js",
+   "case": "AR-10: the wariness row is not drawn where the faith hunts heresy now the fixture: Becanha hunts heresy",
+   "first": "AssertionError: expected 'Matlalapan' to be 'Becanha' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/politicalFlavorSacredHouse.test.js",
+   "case": "POLITICAL_FLAVOR religious_heavy declares sacredHouse (CENSUS-2f unit 5) a place with a sacred house keeps its row (soak1k-784, -866)",
+   "first": "AssertionError: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/generators/power/bar2PeoplePowers.test.js",
+   "case": "BAR2-PEOPLE batch A . the powers say what the record holds (PP1, PP2, PP9, PP10) KEEP r2r-city-41: \"Carters are waiting at the post because two sets...\" still prints",
+   "first": "AssertionError: expected '{\"hall\":\"The seat is not in criminal ...' to contain 'Carters are waiting at the post becau...'"
+  },
+  {
+   "file": "tests/generators/power/bar2PeoplePowers.test.js",
+   "case": "BAR2-PEOPLE batch A . the powers say what the record holds (PP1, PP2, PP9, PP10) bar0-city-under_siege+famine-rand-5: not \"Carters are waiting at the post because two sets...\"; \"The toll post has stoo",
+   "first": "AssertionError: LIVENESS ANCHOR [bar0-city-under_siege+famine-rand-5: the refused line; what prints in its place]: the anchor sibling is missing from the collection, so the exclusion assertion below c"
+  },
+  {
+   "file": "tests/generators/power/bar2PeoplePowers.test.js",
+   "case": "BAR2-PEOPLE batch A . the powers say what the record holds (PP1, PP2, PP9, PP10) r2r-hamlet-3: not \"Sells ore by the cart; hires workers by the week...\"; \"Sells ore by the cart, from what the wor...\" ",
+   "first": "AssertionError: LIVENESS ANCHOR [r2r-hamlet-3: the refused line; what prints in its place]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"corr"
+  },
+  {
+   "file": "tests/generators/power/bar2PeoplePowers.test.js",
+   "case": "BAR2-PEOPLE batch A . the powers say what the record holds (PP1, PP2, PP9, PP10) r2r-hamlet-8: not \"Has been sending miners into a gallery they know...\"; \"Has sent miners into a gallery they knew...\" ",
+   "first": "AssertionError: LIVENESS ANCHOR [r2r-hamlet-8: the refused line; what prints in its place]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"corr"
+  },
+  {
+   "file": "tests/generators/power/claimRungsCommanding.test.js",
+   "case": "POWERS-12 . the guard towns (the census's 720 shape) one town of each claim's cells reads its rung where the claim printed, and no power of the five prints a claim beside Minor or Suppressed",
+   "first": "AssertionError: the five guard towns - 1 of 5 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/generators/power/occupiedSeatReads.test.js",
+   "case": "TAIL-POWERS-2 . P4: under an occupation the seat does not govern; it answers to the occupiers r2r-metropolis-15 (no occupation): \"A duke or duchess governs\" and \"Nandamala is governed by\" still print",
+   "first": "AssertionError: expected 'Madhuadam is governed by the Ducal Go...' to contain 'Nandamala is governed by the Ducal Go...'"
+  },
+  {
+   "file": "tests/generators/power/standingReadsTheNamedPower.test.js",
+   "case": "TAIL-POWERS batch 2 . the towns read: what each prints instead (births) every false town prints its true line; every keep town keeps its line",
+   "first": "AssertionError: every town of the batch prints the line its state admits - 1 of 19 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the fir"
+  },
+  {
+   "file": "tests/generators/powerEconomyFreshness.test.js",
+   "case": "EM-R3 - the power structure is final under a held pin A4 - the golden is unmoved by construction, and a held bag does move it",
+   "first": "AssertionError: the pin-aware guards moved generated output with no pin bag: expected [ ...(41) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/powerEconomyFreshness.test.js",
+   "case": "EM-R3 - the power structure is final under a held pin A5 - no new stream, no new draw, and the later mint disappears",
+   "first": "AssertionError: expected 39 to be 35 // Object.is equality"
+  },
+  {
+   "file": "tests/generators/powerEconomyFreshness.test.js",
+   "case": "bounded final economy -> power reconciliation econ-power-freshness-875 consumes Moderate, not provisional Comfortable",
+   "first": "AssertionError: expected { Religion: 26, Military: 15, ...(7) } to deeply equal { Religion: 26, Military: 15, ...(7) }"
+  },
+  {
+   "file": "tests/generators/powerStructure.test.js",
+   "case": "F31: powerGenerator split structure every power/ module stays under the module line ceiling",
+   "first": "AssertionError: expected [ ...(2) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/powerStructure.test.js",
+   "case": "F31: powerGenerator split structure no power/ module packs more statements onto shared lines than its ceiling (shrink-only)",
+   "first": "AssertionError: expected [ 'claimStanding.js: 1 packed lines' ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/powerWordBandOfStoredShare.test.js",
+   "case": "ENGINE-CURE 18: every power's stored strength word is the band of its stored share through the create boundary, every fifth configuration of the golden master's corpus: no power's word is off its shar",
+   "first": "AssertionError: expected [ ...(14) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/powersReadTheRosterP31.test.js",
+   "case": "TAIL-POWERS-B-4 batch 8 (P31) . the powers lines read the roster, the conflicts and the land r2r-town-29: not \"The Merchant Guilds and the Craft Guilds vote to...\"; prints \"The Merchant Guilds and the",
+   "first": "AssertionError: LIVENESS ANCHOR [r2r-town-29: the cured line]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"correctly excluded\" from \"the who"
+  },
+  {
+   "file": "tests/generators/powersReadTheRosterP31.test.js",
+   "case": "TAIL-POWERS-B-4 batch 8 (P31) . the powers lines read the roster, the conflicts and the land r2r-town-48: not \"The Merchants and the Artisans vote together whe...\"; prints \"The Merchants and the Artis",
+   "first": "AssertionError: LIVENESS ANCHOR [r2r-town-48: the cured line]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"correctly excluded\" from \"the who"
+  },
+  {
+   "file": "tests/generators/powersReadTheRosterP31.test.js",
+   "case": "TAIL-POWERS-B-4 batch 8 (P31) . the powers lines read the roster, the conflicts and the land r2r-village-43: not \"dug clay from land that belongs to someone else...\"; prints \"Has been selling pots bou",
+   "first": "AssertionError: LIVENESS ANCHOR [r2r-village-43: the cured line]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"correctly excluded\" from \"the "
+  },
+  {
+   "file": "tests/generators/powersReadTheRosterP31.test.js",
+   "case": "TAIL-POWERS-B-4 batch 8 (P31) . the powers lines read the roster, the conflicts and the land r2s-wartime-town-3: the Thieves' Guild's card does not say \"Trade disruption and requisition are hur...\"; i",
+   "first": "AssertionError: anchored-negative misuse [r2s-wartime-town-3: the Thieves' Guild's card]: the collection is undefined, which cannot answer a toContain question. A negative assertion against a subject "
+  },
+  {
+   "file": "tests/generators/powersStrongestFirstReaders.test.js",
+   "case": "D4 (a): the template narrative takes the five strongest every case stores its powers out of power order (the measure, re-read), and its five are the five strongest",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/prosperityStanding.test.js",
+   "case": "the standing label (R3): the label with no crisis in force, stored by prosperity's writer the printed label is the label the tree printed before the change, on every pin",
+   "first": "AssertionError: expected { ...(13) } to deeply equal { ...(13) }"
+  },
+  {
+   "file": "tests/generators/rosterFinalUnderHeldRoster.test.js",
+   "case": "EM-R2 - the roster is final inside enrichNpcCoherence under a held roster A1 - inert with no pins: the golden corpus and the coherence tail are byte-unmoved",
+   "first": "AssertionError: a golden row moved with no pin bag anywhere: expected [ ...(41) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/safetySurvivalLineListed.test.js",
+   "case": "the survival line reads the block's own operations list soak1k-6759: beside a listed Gambling Den the survival line names no absence",
+   "first": "AssertionError: expected undefined to be 'Theft of food, livestock, and stored ...' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/safetySurvivalLineSignal.test.js",
+   "case": "the survival line reads the final crime signal soak1k-393: beside a roster Thieves' Guild the survival line names no absence",
+   "first": "AssertionError: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/generators/seat/seatHolderLines.test.js",
+   "case": "U6 (6): THE FINAL-RECORD PASS (E65): the holder known only on the final record (R2) u6p-village-3 (a village): the Merchant Guilds hold the Elder Council by R2; W1 and W3 land, and the pass runs after",
+   "first": "AssertionError: W1, then the conflicts' clause on the rewritten row: expected 'The Merchants sit in the Elder Counci...' to be 'The Merchants sit in the Elder Counci...' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/seat/standingSaysSeated.test.js",
+   "case": "AR-13b: the holder is said to sit in the form only where one of its members does Novoichi: Arcane Orders holds the seat, none of its members sits on the council, and its card claims no sitting",
+   "first": "AssertionError: expected 'Starogorsk' to be 'Novoichi' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/selfVouchReceipt.test.js",
+   "case": "the self-vouch line follows the receipt's battery judgment soak1k-8: the battery finds the contradiction and the page does not vouch",
+   "first": "AssertionError: expected [ 'battery.defense-words' ] to deeply equal [ 'battery.tier-noun' ]"
+  },
+  {
+   "file": "tests/generators/standingReadsTheRivalItRead.test.js",
+   "case": "TAIL-POWERS-B-3 batch 7 . a standing line reads the rival it read and the strength of its own card KEEP r2r-town-8 (Thieves' Guild): \"the nominal government tolerates this because it cannot curr\" stil",
+   "first": "AssertionError: expected 'Criminal organisations have captured ...' to contain 'the nominal government tolerates this...'"
+  },
+  {
+   "file": "tests/generators/standingReadsTheRivalItRead.test.js",
+   "case": "TAIL-POWERS-B-3 batch 7 . a standing line reads the rival it read and the strength of its own card r2s-religious_conversion-metropolis-19 (Thieves' Guild): \"the nominal government tolerates this becau",
+   "first": "AssertionError: LIVENESS ANCHOR [r2s-religious_conversion-metropolis-19 (Thieves' Guild)]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"corre"
+  },
+  {
+   "file": "tests/generators/standingReadsTheRivalItRead.test.js",
+   "case": "TAIL-POWERS-B-3 batch 7 . a standing line reads the rival it read and the strength of its own card r2s-under_siege-town-0 (Thieves' Guild): \"Criminal network operating in shadows; controls il\" does no",
+   "first": "AssertionError: LIVENESS ANCHOR [r2s-under_siege-town-0 (Thieves' Guild)]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"correctly excluded\" f"
+  },
+  {
+   "file": "tests/generators/stewardNoteReadsWhole.test.js",
+   "case": "COHERENCE-POWERS-8 #565 . the steward's note reads whole rr2s-town-plague_onset-rand-1 (the app's shape): \"each would say it does\", never \"both would say themselves\"",
+   "first": "AssertionError: expected '[\"Church holds substantial temporal p...' to contain 'Which one actually governs depends on...'"
+  },
+  {
+   "file": "tests/generators/stressFactionsClaimWhatTheRecordHolds.test.js",
+   "case": "TAIL-POWERS-B-3 batch 6b . the stress factions and the bread hook claim what the record holds r2r-city-12: \"a baker says he was told to raise it\" does not print; \"Bread went up twice this month, and o",
+   "first": "AssertionError: LIVENESS ANCHOR [r2r-city-12]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"correctly excluded\" from \"the whole collection dr"
+  },
+  {
+   "file": "tests/generators/stressFactionsClaimWhatTheRecordHolds.test.js",
+   "case": "TAIL-POWERS-B-3 batch 6b . the stress factions and the bread hook claim what the record holds r2r-town-10: \"a baker says he was told to raise it\" does not print; \"Bread went up twice this month, and o",
+   "first": "AssertionError: LIVENESS ANCHOR [r2r-town-10]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"correctly excluded\" from \"the whole collection dr"
+  },
+  {
+   "file": "tests/generators/stressFactionsClaimWhatTheRecordHolds.test.js",
+   "case": "TAIL-POWERS-B-3 batch 6b . the stress factions and the bread hook claim what the record holds r2s-recently_betrayed-town-0: \"a baker says he was told to raise it\" does not print; \"Bread went up twice ",
+   "first": "AssertionError: LIVENESS ANCHOR [r2s-recently_betrayed-town-0]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"correctly excluded\" from \"the wh"
+  },
+  {
+   "file": "tests/generators/tailDefeconCatalogueCommodities.test.js",
+   "case": "D34: the coast's salt is made only where a salt works stands each coast with a Salt works still lists \"salt\" (every row)",
+   "first": "AssertionError: D34: every coast with a Salt works still lists salt - 3 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one"
+  },
+  {
+   "file": "tests/generators/tailDefeconExportSide.test.js",
+   "case": "C1-E: a good is exported only where a house that digs, makes or works it stands (D18) KEEP (every row): seed exports the good where its house stands",
+   "first": "AssertionError: KEEP: each town exports the good its standing house works - 1 of 11 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the fi"
+  },
+  {
+   "file": "tests/generators/tailDefeconIncomeRows.test.js",
+   "case": "TAIL-DEFECON-2 batch 2: an income row says only what the record holds #06146 r2r-thorp-10: not \"the criminals who run them\"; \"Black Market Revenue :: Untaxed trade, fencing and theft bring money in he",
+   "first": "AssertionError: LIVENESS ANCHOR [#06146 r2r-thorp-10: gone beside what prints instead]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"correctl"
+  },
+  {
+   "file": "tests/generators/tailDefeconIncomeRows.test.js",
+   "case": "TAIL-DEFECON-2 batch 2: an income row says only what the record holds #06148 r2r-thorp-22: not \"the criminals who run them\"; \"Shadow Economy (untaxed) :: Untaxed trade, fencing and theft bring money i",
+   "first": "AssertionError: LIVENESS ANCHOR [#06148 r2r-thorp-22: gone beside what prints instead]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"correctl"
+  },
+  {
+   "file": "tests/generators/tailDefeconIncomeRows.test.js",
+   "case": "TAIL-DEFECON-2 batch 2: an income row says only what the record holds #B17543 r2s-under_siege-city-0: not \"A busy market for spell services\"; \"Spellcasting Services :: \"",
+   "first": "AssertionError: LIVENESS ANCHOR [#B17543 r2s-under_siege-city-0: gone beside what prints instead]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguis"
+  },
+  {
+   "file": "tests/generators/tailDefeconMadeListWhole.test.js",
+   "case": "D30 (a): a made good is listed only where a house of the whole table makes or works it each KEEP_A town still lists the good its house makes (every row)",
+   "first": "AssertionError: D30 (a): every KEEP_A town still lists the good, and its house stands - 1 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stoppe"
+  },
+  {
+   "file": "tests/generators/tailDefeconSafetyLines.test.js",
+   "case": "TAIL-DEFECON batch 1: the safety lines say only what the record holds #02876 r2s-wartime-town-2: not \"A part from the wizard's tower\"; silent by design",
+   "first": "AssertionError: LIVENESS ANCHOR [#02876 r2s-wartime-town-2]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"correctly excluded\" from \"the whole"
+  },
+  {
+   "file": "tests/generators/tailDefeconSafetyLines.test.js",
+   "case": "TAIL-DEFECON batch 1: the safety lines say only what the record holds #14654 r2s-plague_onset-village-3: not \"No single dominant organisation\"; \"Petty theft, minor fraud, and opportunistic violence ar",
+   "first": "AssertionError: LIVENESS ANCHOR [#14654 r2s-plague_onset-village-3]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"correctly excluded\" from \"t"
+  },
+  {
+   "file": "tests/generators/tailNarrativeRows.test.js",
+   "case": "B1 the narrative text rows read the town (TAIL-NARRATIVE batch 1) the flagged sentence no longer prints, and its slot says what the town bears (every row)",
+   "first": "AssertionError: the flagged sentence no longer prints - 2 of 22 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/generators/tailNarrativeRows.test.js",
+   "case": "B3 (N9) the political flavour claims no legitimacy the record lacks (TAIL-NARRATIVE-2 batch 3) the line that left the pool prints nowhere it printed; the slot holds a line of the same pool (every row)",
+   "first": "AssertionError: the political flavour claims no legitimacy the record lacks - 1 of 6 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the f"
+  },
+  {
+   "file": "tests/generators/tailNarrativeRows.test.js",
+   "case": "B6 the founder agrees with the Origin row in place and purpose (TAIL-NARRATIVE-4 FB) the founder and the Origin row agree; the founder that could not be is gone or its row moved (every row)",
+   "first": "AssertionError: the founder and the Origin row agree - 1 of 11 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/generators/tailTies2Batch1.test.js",
+   "case": "TAIL-TIES-2 batch 1 NOT (T6): the reversed mentor ties no longer say the pair backwards; each second tie is written in the first tie's order",
+   "first": "AssertionError: every reversed mentor town writes its second tie in the first tie's order - 3 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and st"
+  },
+  {
+   "file": "tests/generators/tailTies2Batch1.test.js",
+   "case": "TAIL-TIES-2 batch 1 NOT (T6): under one ruler no tie line is about a vote; the tie keeps its kind; KEEP: a ruling body's town still prints it",
+   "first": "AssertionError: under one ruler no tie line is about a vote and the tie keeps its kind - 4 of 8 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopp"
+  },
+  {
+   "file": "tests/generators/tailTies3Batch1.test.js",
+   "case": "TAIL-TIES-3 batch 1 INSTEAD (b): the contested seat-holder still holds the seat on the card, in the condition's words",
+   "first": "TypeError: Cannot read properties of undefined (reading 'structuralPosition')"
+  },
+  {
+   "file": "tests/generators/tailTies3Batch1.test.js",
+   "case": "TAIL-TIES-3 batch 1 NOT (b): no rival claimant on a contested seat; each row says what the condition holds",
+   "first": "TypeError: Cannot read properties of undefined (reading 'structuralPosition')"
+  },
+  {
+   "file": "tests/generators/tailTies4Batch2.test.js",
+   "case": "TAIL-TIES-4 batch 2: a tie gives its military end no office its house does not hold (T19, decided (B)) KEEP: the archetype's unchanged lines still print",
+   "first": "AssertionError: KEEP: every archetype's unchanged line still prints - 3 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one"
+  },
+  {
+   "file": "tests/generators/tailTies4Batch2.test.js",
+   "case": "TAIL-TIES-4 batch 2: a tie gives its military end no office its house does not hold (T19, decided (B)) NOT: the line that gave the card an office no longer prints; INSTEAD: the same tie prints the rew",
+   "first": "AssertionError: NOT: every old office line is gone and its tie prints the reworded line - 15 of 18 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and st"
+  },
+  {
+   "file": "tests/generators/tailTiesBatch1.test.js",
+   "case": "TAIL-TIES batch 1: the council lines need a ruling body (T1/T5); one state for the debt (T2) NOT (T2): \"repaid in small amounts ever since\" never sits beside \"has started repaying\"; KEEP: the debt lin",
+   "first": "AssertionError: the desc[4] debt tie prints with its sibling second beat, never the started repaying - 2 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have report"
+  },
+  {
+   "file": "tests/generators/tensionTemplateDeclaration.test.js",
+   "case": "URBAN-FIX D-1 - a tension's words follow its own event's age eight of the 61: the referee's reader:tension-memory finds nothing on the rendered page",
+   "first": "TypeError: Cannot read properties of undefined (reading 'institution')"
+  },
+  {
+   "file": "tests/generators/terrainPoolsDryRoles.test.js",
+   "case": "the soak seeds that printed ships or a fisherman inland soak1k-28: the cascade-added Ropemaker speaks of no ships",
+   "first": "AssertionError: expected undefined to be 'cascade' // Object.is equality"
+  },
+  {
+   "file": "tests/generators/tieDrawDeclared.test.js",
+   "case": "the tie draw resolves through drawDeclared (CENSUS-1f, site 19) a place that admits every line draws exactly the old cycle (byte witness)",
+   "first": "AssertionError: expected [ Array(13) ] to deeply equal [ +0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...(3) ]"
+  },
+  {
+   "file": "tests/generators/tieReserveHead.test.js",
+   "case": "GR3 for ties: the head frozen, a repeat reaches past it (GOALS-1) (c) a candidate whose trust differs from today's index is passed over",
+   "first": "AssertionError: mutual_leverage: the repeat moved: expected +0 not to be +0 // Object.is equality"
+  },
+  {
+   "file": "tests/generators/tieReserveHead.test.js",
+   "case": "GR3 for ties: the reserve arms, with the chair's approved pairs (GOALS-1 builder 5) (a) with the real reserve: head is the variants' count, size the head and its reserve, and the head deals the head-o",
+   "first": "AssertionError: mutual_leverage: size is the head and its reserve: expected 13 to be 14 // Object.is equality"
+  },
+  {
+   "file": "tests/generators/tieReserveHead.test.js",
+   "case": "GR3 for ties: the reserve arms, with the chair's approved pairs (GOALS-1 builder 5) (b) a repeat past the head takes the reserve's first free index, each at most once, then rung (ii)",
+   "first": "AssertionError: mutual_leverage: the reserve is there: expected 4 to be 5 // Object.is equality"
+  },
+  {
+   "file": "tests/generators/tieReserveHead.test.js",
+   "case": "GR3 for ties: the reserve arms, with the chair's approved pairs (GOALS-1 builder 5) (c) a saved tie inside the head re-renders as the head-only lines write it (KEEP, both directions)",
+   "first": "AssertionError: the five archetypes' heads, both ways: expected 88 to be 80 // Object.is equality"
+  },
+  {
+   "file": "tests/generators/tieReserveHead.test.js",
+   "case": "GR3 for ties: the reserve arms, with the chair's approved pairs (GOALS-1 builder 5) (d) a reserve index, and its exchanged form, resolves at every reader of proseVariant to the reserve's own line",
+   "first": "AssertionError: mutual_leverage: reserve index 13 lies inside the pool: expected 13 to be less than 13"
+  },
+  {
+   "file": "tests/generators/truceRowAndOneDominant.test.js",
+   "case": "TAIL-POWERS-B batch 3 . the truce row reads its rung; one Dominant power r2r-town-37: the hall's truce row with the thieves is stable, not escalating",
+   "first": "AssertionError: anchored: the truce row prints: expected 0 to be greater than 0"
+  },
+  {
+   "file": "tests/generators/truceRowAndOneDominant.test.js",
+   "case": "TAIL-POWERS-B batch 3 . the truce row reads its rung; one Dominant power r2s-famine-town-2: the hall's truce row with the thieves is stable, not escalating",
+   "first": "AssertionError: anchored: the truce row prints: expected 0 to be greater than 0"
+  },
+  {
+   "file": "tests/generators/upkeepVocation.test.jsx",
+   "case": "a house keeps its own service, whatever the place can pay RED-FIRST, the page: on the Services tab, every house shows each own service the roster offers when the place can pay in full",
+   "first": "AssertionError: expected [ ...(36) ] to deeply equal []"
+  },
+  {
+   "file": "tests/generators/w0WriterAgreement.test.js",
+   "case": "ONE FOOD-SOURCE COUNT (R-W7 c, cause 4b) activeChainsCount, the chains it marks live and the diversity note are the record foodSources' own types",
+   "first": "AssertionError: the rows with no food source are the literal table's rows: expected [ ...(16) ] to deeply equal [ ...(14) ]"
+  },
+  {
+   "file": "tests/generators/w0WriterAgreement.test.js",
+   "case": "ONE IMPORT SHARE (R-W7 c, cause 4a) the slice is not vacuous: a share above zero is carried somewhere",
+   "first": "AssertionError: expected [ { ...(2) }, { ...(2) }, { ...(2) }, ...(38) ] to have a length of 35 but got 41"
+  },
+  {
+   "file": "tests/generators/warContractsSecretProsperity.test.js",
+   "case": "the war-contracts secret needs a town the war made rich a town below comfortable carries no such secret (every row)",
+   "first": "AssertionError: a town below comfortable carries no such secret - 1 of 4 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/generators/weightPass.test.js",
+   "case": "TOWN WEIGHT 2: the rule of weight in the simulator's run (i) a town on a road cut off from trade carries what weighTown gives on the same record",
+   "first": "AssertionError: expected { 'City-State Council': 25, ...(8) } to deeply equal { 'City-State Council': 25, ...(9) }"
+  },
+  {
+   "file": "tests/generators/x46NpcBand.test.js",
+   "case": "X-46 car 4 (iii) - dark, the world is byte-identical; lit (in this test only), the roster follows the people sixty seeds (ten a tier) generate byte-identically to the dark digests captured at the wind",
+   "first": "AssertionError: v1 worlds this car moved: expected [ 'x46-dark-thorp-000', ...(59) ] to deeply equal []"
+  },
+  {
+   "file": "tests/joins/crisisTripleSync.test.js",
+   "case": "source scan - the trio is written only through the lifecycle the stressorEdits record vocabulary is closed over the frozen file set",
+   "first": "AssertionError: expected [ 'domain/crisisLifecycle.js', ...(7) ] to deeply equal [ 'domain/crisisLifecycle.js', ...(5) ]"
+  },
+  {
+   "file": "tests/joins/crisisTripleSync.test.js",
+   "case": "source scan - the trio is written only through the lifecycle the twin actions are referenced only by their definitions and the directive consumer",
+   "first": "AssertionError: expected [ ...(9) ] to deeply equal [ ...(8) ]"
+  },
+  {
+   "file": "tests/joins/labelJoins.test.js",
+   "case": "label-join habitat freeze (shrink-only inventory) no file gains a label-join site (new joins must use catalog ids)",
+   "first": "AssertionError: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/joins/ordering.test.js",
+   "case": "stressConfirmPass - walls suppress sieges, forced stress survives a walled town suppresses sieges measurably vs an unwalled one (120 paired seeds)",
+   "first": "Error: STACK_TRACE_ERROR"
+  },
+  {
+   "file": "tests/joins/supplyGoods.test.js",
+   "case": "supplyGoods (h): read by nothing under src but the recipes' table and the account (unit T) no file under src imports the table but src/data/supplyRecipes.js and files under src/domain/supply/",
+   "first": "AssertionError: expected [ 'src/domain/rumors/townRumors.js' ] to deeply equal []"
+  },
+  {
+   "file": "tests/joins/supplyGoods.test.js",
+   "case": "supplyGoods: LIST P, THE CULTURE PACKS' WANTS (E-115 point 3 (j); the chair's rulings of 18:01 and 18:28 UTC) (b2) THE WHOLE CRIMINAL CATEGORY GOES: every label of a criminal slot wants nothing; 148 l",
+   "first": "AssertionError: Smuggled gold and salt: expected undefined to deeply equal []"
+  },
+  {
+   "file": "tests/joins/supplyGoods.test.js",
+   "case": "supplyGoods: LIST P, THE CULTURE PACKS' WANTS (E-115 point 3 (j); the chair's rulings of 18:01 and 18:28 UTC) one entry a label of the packs, exactly the 195 the engine writes (198 slots), each a froz",
+   "first": "AssertionError: expected 229 to be 198 // Object.is equality"
+  },
+  {
+   "file": "tests/lib/instantWorld/mundaneRealmAcceptance.test.js",
+   "case": "MG-4.2 - the twin-world envelope: a mundane realm is not a thinner realm the recorded census figures are the ones the harness actually produces",
+   "first": "AssertionError: THE RECORDED TWIN-CENSUS HAS DRIFTED FROM THE HARNESS."
   }
  ]
 }
