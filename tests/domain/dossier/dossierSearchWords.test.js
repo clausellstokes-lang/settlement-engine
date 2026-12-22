@@ -47,7 +47,7 @@ describe('SEARCH 1 (W2, W3): the owner\'s own example, "forger" finds the scrive
   };
 
   it('the town holds the scrivener\'s house and its face', () => {
-    expect(town.name).toBe('Campovicus');
+    expect(town.name).toBe('Novemaria'); // RE-AIMED 2026-12-22: the same seed's town name, was Campovicus
     expect(town.institutions.map((i) => i.name)).toContain('Village scribe');
     expect(town.npcs.some((n) => n.title === 'the scribe')).toBe(true);
   });

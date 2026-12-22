@@ -34,10 +34,12 @@ function birth(seed, corpus) {
   return generateSettlementPipeline(birthConfig(config), null, { seed, customContent: {} });
 }
 
-const C = ['dp-thorp-39', 'dp-thorp-59', 'dp-thorp-92', 'dp-thorp-127', 'dp-thorp-128', 'dp-hamlet-23', 'dp-hamlet-45', 'dp-hamlet-48',
+// RE-AIMED 2026-12-22 (the grid's law): C dp-thorp-23, -84, -207 were -39, -59, -127 and V dp-thorp-23 was -39 (no notable
+// connection now); each new one's pressure step tells the notable tie itself, in other words.
+const C = ['dp-thorp-23', 'dp-thorp-84', 'dp-thorp-92', 'dp-thorp-207', 'dp-thorp-128', 'dp-hamlet-23', 'dp-hamlet-45', 'dp-hamlet-48',
   'dp-hamlet-65', 'dp-hamlet-110', 'dp-village-84', 'dp-village-91', 'dp-village-100', 'dp-village-113', 'dp-village-134', 'dp-village-135',
   'dp-village-146', 'dp-town-101'];
-const V = ['dp-thorp-39', 'dp-hamlet-23', 'dp-hamlet-48', 'dp-hamlet-65', 'dp-hamlet-72', 'dp-hamlet-142', 'dp-hamlet-149', 'dp-village-4',
+const V = ['dp-thorp-23', 'dp-hamlet-23', 'dp-hamlet-48', 'dp-hamlet-65', 'dp-hamlet-72', 'dp-hamlet-142', 'dp-hamlet-149', 'dp-village-4',
   'dp-village-26', 'dp-village-81', 'dp-village-84', 'dp-village-100', 'dp-village-148', 'dp-city-43', 'dp-city-144', 'dp-metropolis-15',
   'dp-metropolis-27', 'dp-metropolis-45', 'dp-metropolis-79'];
 

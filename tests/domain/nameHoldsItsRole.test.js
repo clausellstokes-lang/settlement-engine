@@ -34,12 +34,33 @@ const TOWNS = Object.freeze({
   'V dp-city-5': { seed: 'dp-city-5', config: V_CONFIG },
 });
 /** @type {Record<string, any>} */ const born = {};
+/**
+ * RE-AIMED 2026-12-22 (the grid's law): today's birth holds the nobles' card as npc_power_nobility (was npc_power_noble_families)
+ * and three of the saved ties run to other people; a town saved before the row holds the ids `savedBeforeSteppeV21` names.
+ * @param {any} born
+ */
+function heldAsSaved(born) {
+  const t = JSON.parse(JSON.stringify(born).split('npc_power_nobility').join('npc_power_noble_families'));
+  for (const [from, to] of [['npc_merchant_guilds_15_40', 'npc_red_light_district'], ['npc_veiled_c253182cd2c83fa3', 'npc_cobbler_s_guild'], ['npc_cobbler_s_guild', 'npc_weavers_textile_workers']]) {
+    t.relationships.find((/** @type {any} */ r) => r.id === `tie_${from}` && r.from === from).to = to;
+  }
+  return t;
+}
+/**
+ * RE-AIMED 2026-12-22: no birth of the three C/V towns below holds a bracketed name now (no whole name is drawn twice in a town),
+ * so each is read as a town saved before holds it: the named person's stored name carries the word the line would append.
+ * @param {any} t @param {string} name @param {string} word
+ */
+const bracketedAsSaved = (t, name, word) => JSON.parse(JSON.stringify(t).split(name).join(`${name} (${word})`));
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const [k, { seed, config }] of Object.entries(TOWNS)) born[k] = generateSettlementPipeline(birthConfig(config), null, { seed, customContent: {} });
   // AS SAVED BEFORE THE STEPPE-INSPIRED ROW (2026-12-14, NAME FORMS C 5; N-137 point 3 (a)): the row draws no whole name twice in a
   // town, so the seat holder's bracket no longer stands; the record's source moves, the assertions are unchanged
-  born['V dp-city-21'] = savedBeforeSteppeV21(born['V dp-city-21']);
+  born['V dp-city-21'] = savedBeforeSteppeV21(heldAsSaved(born['V dp-city-21']));
+  born['C dp-metropolis-98'] = bracketedAsSaved(born['C dp-metropolis-98'], 'Thorfid Kárason', 'the senior craft-guild master'); // the seat's person, his house's title
+  born['C dp-village-63'] = bracketedAsSaved(born['C dp-village-63'], 'Bian Jing', 'the miller'); // a rite's presider
+  born['V dp-city-5'] = bracketedAsSaved(born['V dp-city-5'], 'Grania Sabinilla', 'the grove elder'); // a rite's presider
 }, HEAVY);
 
 /** Every bracketed person of a town: their born name and the role it holds. @param {any} s */

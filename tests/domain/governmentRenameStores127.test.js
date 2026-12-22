@@ -47,7 +47,8 @@ beforeAll(async () => {
   const rows = JSON.parse(readFileSync(PLAN_V, 'utf8'));
   for (const seed of [...CASES.map(([sd]) => sd), 'dp-town-26', 'dp-city-20']) {
     const row = rows.find((/** @type {any} */ r) => r.seed === seed);
-    born[seed] = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    // its rule belongs to the seat law before the grid's
+    born[seed] = generateSettlementPipeline({ ...birthConfig(row.config), _seatLawVersion: 2 }, null, { seed: row.seed, customContent: {} });
   }
 }, 600_000);
 

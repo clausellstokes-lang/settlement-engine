@@ -70,9 +70,9 @@ describe('collectPlotHooks — THE TRADITIONS register (T-5)', () => {
 
   test('a failed festival raises a tradition-category hook naming the town', () => {
     const hooks = collectPlotHooks({ name: 'Ashford', traditions: [rec({ lastOutcome: 'failure' })] });
-    const t = hooks.filter(h => h.source === 'Traditions');
+    const t = hooks.filter(h => h.tradition === true); // row 508: a tradition's hook is headed by its own name
     expect(t.length).toBe(1);
-    expect(t[0].source).toBe('Traditions');
+    expect(t[0].source).toBe('The Harvest Feast');
     expect(t[0].role).toBe('The Harvest Feast');
     expect(t[0].text).toContain('The Harvest Feast');
     expect(t[0].priority).toBe(8);
@@ -83,7 +83,7 @@ describe('collectPlotHooks — THE TRADITIONS register (T-5)', () => {
       name: 'Ashford',
       traditions: [rec({ suppressedBy: { overlordId: 'b' }, lastOutcome: 'failure' })],
     });
-    const t = hooks.filter(h => h.source === 'Traditions');
+    const t = hooks.filter(h => h.tradition === true);
     expect(t.length).toBe(1);
     // the suppressed-rite theme (not the failure theme) — precedence resolved to 'suppressed'
     expect(t[0].text.toLowerCase()).toMatch(/overlord|banned|forced under|behind closed doors|secret|resistance/);
@@ -91,9 +91,9 @@ describe('collectPlotHooks — THE TRADITIONS register (T-5)', () => {
   });
 
   test('a settlement with no traditions mirror adds no tradition hooks (byte-identical)', () => {
-    expect(collectPlotHooks({ name: 'Ashford' }).filter(h => h.source === 'Traditions')).toEqual([]);
+    expect(collectPlotHooks({ name: 'Ashford' }).filter(h => h.tradition === true)).toEqual([]);
     expect(collectPlotHooks({ name: 'Ashford', traditions: [rec({ lastOutcome: 'good' })] })
-      .filter(h => h.source === 'Traditions')).toEqual([]); // a quiet rite raises none
+      .filter(h => h.tradition === true)).toEqual([]); // a quiet rite raises none
   });
 });
 
@@ -145,12 +145,12 @@ describe('collectPlotHooks: a crisis\'s cast hooks come first', () => {
   test('a hand-built town with one crisis and a cast: the hook list leads with the hook naming the holder', () => {
     const hooks = collectPlotHooks(crisisTown());
     expect(hooks[0]).toMatchObject({
-      text: 'In the famine, Mara Vell of Millers takes the worst of it: the hunger falls first on its people.',
+      text: 'In the famine, Mara Vell of the Millers takes the worst of it: the hunger falls first on its people.',
       source: 'Famine', category: 'tension', priority: 10, crisis: 'famine',
       links: [{ kind: 'npc', id: 'n1', label: 'Mara Vell' }],
     });
     expect(hooks[1]).toMatchObject({
-      text: 'The famine turns on the town granary, run by Mara Vell: if it gives way, Town Council loses most, because the crisis hits its base.',
+      text: 'The famine turns on the town granary, run by Mara Vell: if it gives way, the Town Council loses most, because the crisis hits its base.',
       crisis: 'famine', links: [{ kind: 'faction', id: 'Town Council', label: 'Town Council' }],
     });
     // the place's own hooks follow, in the order they always had: the count above them is a floor
@@ -168,7 +168,7 @@ describe('collectPlotHooks: a crisis\'s cast hooks come first', () => {
   test('the DM\'s cast is the one named: an edited line role moves the hook to the DM\'s person', () => {
     const town = crisisTown();
     town.stress[0] = { ...town.stress[0], _userEdits: { castRoles: { value: 'brunt=npc:n2' } } };
-    expect(collectPlotHooks(town)[0].text).toBe("In the famine, Oswin Hale of Town Council takes the worst of it: the DM's word.");
+    expect(collectPlotHooks(town)[0].text).toBe("In the famine, Oswin Hale of the Town Council takes the worst of it: the DM's word.");
   });
 
   test('the record check reads the crisis hooks, and a cast sentence the record contradicts is never spoken on either', () => {

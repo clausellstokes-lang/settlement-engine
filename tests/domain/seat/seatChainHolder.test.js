@@ -89,6 +89,8 @@ import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFai
 
 await loadGenerationLawPayloads();
 
+// RE-AIMED 2026-12-22 (the same seeds' older Germanic names): every person literal below is today's name of the same person,
+// e.g. u7p-town-8's Judith Weber and Felix Naumann, u7p-town-1's Konrad Berger and Martin Schaefer
 const KEY = '_seatLawVersion';
 const OWNER = { audience: 'owner' };
 const READER = { audience: 'reader' };
@@ -177,12 +179,12 @@ describe('1. RED FIRST: the six kept-form transfers, through U5-STALE: every sur
   it('the six: each form kept, the seat passed to Merchant Guilds, the hat on the holder\'s first, named by every surface', () => {
     build(true);
     expectNoSeedFailures(collectSeedFailures([
-      { settType: 'town', seed: 'u7p-town-8', form: 'Town Mayor', oldHouse: 'Artisans', oldPerson: 'Judith Weber', oldTitle: 'the smelt master', person: 'Felix Naumann', hats: 'Mayor' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-15', form: 'Democratic assembly', oldHouse: 'The Merchant Bloc', oldPerson: 'Dietrich Engel', oldTitle: 'the exchange master', person: 'Josefine Wolf', hats: 'Speaker of the Assembly' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-21', form: 'Grand Council', oldHouse: 'The Trade Compact', oldPerson: 'Dietmar Uhl', oldTitle: 'the exchange master', person: 'Christine Jäger', hats: 'Lord Mayor' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-26', form: 'Grand Council', oldHouse: 'The Commercial Circle', oldPerson: 'Brunhild Steiner', oldTitle: 'the exchange master', person: 'Gertrude Moser', hats: 'Lord Mayor' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-27', form: 'Grand Council', oldHouse: 'The Guild Alliance', oldPerson: 'Conrad Brandt', oldTitle: 'the exchange master', person: 'Katharina Rosenfeld', hats: 'Lord Mayor' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-28', form: 'Grand Council', oldHouse: 'The Trade Compact', oldPerson: 'Josef Frank', oldTitle: 'the exchange master', person: 'Notburga Weber', hats: 'Lord Mayor' },
+      { settType: 'town', seed: 'u7p-town-8', form: 'Town Mayor', oldHouse: 'Artisans', oldPerson: 'Helmerada Taginrad', oldTitle: 'the smelt master', person: 'Nordewin Maier', hats: 'Mayor' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-15', form: 'Democratic assembly', oldHouse: 'The Merchant Bloc', oldPerson: 'Otto Kirchhof', oldTitle: 'the exchange master', person: 'Andela Berger', hats: 'Speaker of the Assembly' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-21', form: 'Grand Council', oldHouse: 'The Trade Compact', oldPerson: 'Peppo Gruber', oldTitle: 'the exchange master', person: 'Peregrina Salzburger', hats: 'Lord Mayor' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-26', form: 'Grand Council', oldHouse: 'The Commercial Circle', oldPerson: 'Gertrud Schindler', oldTitle: 'the exchange master', person: 'Grima Brinkmann', hats: 'Lord Mayor' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-27', form: 'Grand Council', oldHouse: 'The Guild Alliance', oldPerson: 'Ludwig Overdorfer', oldTitle: 'the exchange master', person: 'Asiza Brandt', hats: 'Lord Mayor' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-28', form: 'Grand Council', oldHouse: 'The Trade Compact', oldPerson: 'Reinher Taschner', oldTitle: 'the exchange master', person: 'Pachilt Neumann die Junge', hats: 'Lord Mayor' },
     ], ({ settType, seed, form, oldHouse, oldPerson, oldTitle, person, hats }) => {
       const born = bear(settType, seed);
       expect(seatLaw.resolveSeatLawVersion(born), `${seed}: born under the seat law`).toBe(2);
@@ -221,30 +223,30 @@ describe('1b. the 24 lit births held by kind (R3) whose person moved under E70 d
   it('the 24: the chain names the record\'s hat-wearer, as law 1 reads it; the four that named nobody name their office person', () => {
     build(true);
     expectNoSeedFailures(collectSeedFailures([
-      { settType: 'town', seed: 'u7p-town-2', office: 'Beatrix Eisenberg' },
-      { settType: 'town', seed: 'u7p-town-25', office: 'Oskar Moser' },
-      { settType: 'town', seed: 'u7p-town-26', office: 'Adalbero Schulz' },
-      { settType: 'town', seed: 'u7p-town-30', office: 'Richardis Braun' },
-      { settType: 'town', seed: 'u7p-town-39', office: 'Ottilia Vogel' },
-      { settType: 'city', seed: 'u7p-city-2', office: 'Luise Braun' },
-      { settType: 'city', seed: 'u7p-city-4', office: 'Gunter Vogel' },
-      { settType: 'city', seed: 'u7p-city-5', office: 'Oskar Forster' },
-      { settType: 'city', seed: 'u7p-city-7', office: 'Andreas Gärtner' },
-      { settType: 'city', seed: 'u7p-city-8', office: 'Oda Uhl' },
-      { settType: 'city', seed: 'u7p-city-9', office: 'Cunigund Schmitt' },
-      { settType: 'city', seed: 'u7p-city-10', office: 'Liutbirg Brandt' },
-      { settType: 'city', seed: 'u7p-city-11', office: 'Benedikt Fischer' },
-      { settType: 'city', seed: 'u7p-city-12', office: 'Cyriak Lange' },
-      { settType: 'city', seed: 'u7p-city-18', office: 'Xavier Wenzel' },
-      { settType: 'city', seed: 'u7p-city-21', office: 'Diemut Vogt' },
-      { settType: 'city', seed: 'u7p-city-25', office: 'Elfriede Forster' },
-      { settType: 'city', seed: 'u7p-city-29', office: 'Josef Kern' },
-      { settType: 'city', seed: 'u7p-city-32', office: 'Uto Lenz' },
-      { settType: 'city', seed: 'u7p-city-33', office: 'Simon Huber' },
-      { settType: 'city', seed: 'u7p-city-34', office: 'Fastrada Steinberg' },
-      { settType: 'city', seed: 'u7p-city-35', office: 'Diemut Krause' },
-      { settType: 'city', seed: 'u7p-city-38', office: 'Walburga Jäger' },
-      { settType: 'city', seed: 'u7p-city-39', office: 'Judith Keller' },
+      { settType: 'town', seed: 'u7p-town-2', office: 'Nortrudis Pilzin' },
+      { settType: 'town', seed: 'u7p-town-25', office: 'Adalbold Großenhainer' },
+      { settType: 'town', seed: 'u7p-town-26', office: 'Waldobert Schneider' },
+      { settType: 'town', seed: 'u7p-town-30', office: 'Diezewib Wirth' },
+      { settType: 'town', seed: 'u7p-town-39', office: 'Bertana Bär' },
+      { settType: 'city', seed: 'u7p-city-2', office: 'Autberta Kessler' },
+      { settType: 'city', seed: 'u7p-city-4', office: 'Sigbert Koch' },
+      { settType: 'city', seed: 'u7p-city-5', office: 'Adalbold Zacharias' },
+      { settType: 'city', seed: 'u7p-city-7', office: 'Egmund Holzapfel' },
+      { settType: 'city', seed: 'u7p-city-8', office: 'Gerlint Heiligenhausenerin' },
+      { settType: 'city', seed: 'u7p-city-9', office: 'Wandala Goldhainer' },
+      { settType: 'city', seed: 'u7p-city-10', office: 'Gruzwib Maurer' },
+      { settType: 'city', seed: 'u7p-city-11', office: 'Irminfrid Droste' },
+      { settType: 'city', seed: 'u7p-city-12', office: 'Wolfrid Kiesbacher' },
+      { settType: 'city', seed: 'u7p-city-18', office: 'Megingoz Küster' },
+      { settType: 'city', seed: 'u7p-city-21', office: 'Wela Wamser' },
+      { settType: 'city', seed: 'u7p-city-25', office: 'Hildegund Gruber' },
+      { settType: 'city', seed: 'u7p-city-29', office: 'Diethelm Schmitt' },
+      { settType: 'city', seed: 'u7p-city-32', office: 'Liudiger Brandt' },
+      { settType: 'city', seed: 'u7p-city-33', office: 'Sigemar Schlosser' },
+      { settType: 'city', seed: 'u7p-city-34', office: 'Wisigard Buschmann' },
+      { settType: 'city', seed: 'u7p-city-35', office: 'Werinela Dorn' },
+      { settType: 'city', seed: 'u7p-city-38', office: 'Fara Wolfrid' },
+      { settType: 'city', seed: 'u7p-city-39', office: 'Hilda Kessler' },
     ], ({ settType, seed, office }) => {
       const born = bear(settType, seed);
       expect(seatLaw.resolveSeatLawVersion(born), `${seed}: born lit`).toBe(2);
@@ -258,7 +260,7 @@ describe('1b. the 24 lit births held by kind (R3) whose person moved under E70 d
 });
 
 describe('2. a veiled holder: the reads to a reader are today\'s', () => {
-  it('u7p-town-8, the Merchant Guilds hidden, then criminal: the reader reads today\'s chain (the record\'s hat-wearer, Felix Naumann, under the form)', () => {
+  it('u7p-town-8, the Merchant Guilds hidden, then criminal: the reader reads today\'s chain (the record\'s hat-wearer, Nordewin Maier, under the form)', () => {
     build(true);
     const after = dmTransfer(bear('town', 'u7p-town-8'), 'u7p-town-8', TAKER);
     expectNoSeedFailures(collectSeedFailures([
@@ -270,11 +272,11 @@ describe('2. a veiled holder: the reads to a reader are today\'s', () => {
       expect(holderOf(town, READER).holderName, `${kind}: the reader is refused the holder`).toBeNull();
       expect(reads(town), `${kind}: the reader's four reads are today's`).toBe(today(() => reads(town)));
       expect(reads(town, READER), `${kind}: the reader's, named`).toBe(today(() => reads(town, READER)));
-      expect(rulingChainOf(town).npc?.name, `${kind}: the reader's chain names the record's hat-wearer`).toBe('Felix Naumann');
+      expect(rulingChainOf(town).npc?.name, `${kind}: the reader's chain names the record's hat-wearer`).toBe('Nordewin Maier');
       expect(rulingChainOf(town).faction?.name, `${kind}: the reader's faction`).toBe('Town Mayor');
       // anchored: the owner's chain names the holder (the before list), so the reader's lacking it is the veil's work
       expectPresentThenAbsent([rulingChainOf(town, OWNER).faction?.name], [rulingChainOf(town).faction?.name], TAKER, `${kind}: the reader is never told the veiled holder`);
-      expect(rulingChainOf(town, OWNER).npc?.name, `${kind}: the owner's chain names the holder's person`).toBe('Felix Naumann');
+      expect(rulingChainOf(town, OWNER).npc?.name, `${kind}: the owner's chain names the holder's person`).toBe('Nordewin Maier');
     }), 'the veiled holder, both veils');
   }, 60_000);
 });
@@ -319,7 +321,7 @@ describe('4. the holder is the form\'s own row: unchanged', () => {
     const chain = rulingChainOf(born);
     expect(chain.power?.name, 'the power').toBe('Town Council');
     expect(chain.faction?.name, 'the faction is the form\'s own row').toBe('Town Council');
-    expect(chain.npc?.name, 'the person').toBe('Konrad Berger');
+    expect(chain.npc?.name, 'the person').toBe('Ercangar Hildowalds');
   }, 60_000);
 });
 
@@ -327,12 +329,12 @@ describe('5. the self-check: no false finding on the six, and a person truly out
   it('the six after the transfer: no finding; u7p-town-1 (R4), the seat\'s top rung named for a person outside it: seat_outside_governing_faction', () => {
     build(true);
     expectNoSeedFailures(collectSeedFailures([
-      { settType: 'town', seed: 'u7p-town-8', person: 'Felix Naumann' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-15', person: 'Josefine Wolf' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-21', person: 'Christine Jäger' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-26', person: 'Gertrude Moser' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-27', person: 'Katharina Rosenfeld' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-28', person: 'Notburga Weber' },
+      { settType: 'town', seed: 'u7p-town-8', person: 'Nordewin Maier' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-15', person: 'Andela Berger' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-21', person: 'Peregrina Salzburger' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-26', person: 'Grima Brinkmann' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-27', person: 'Asiza Brandt' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-28', person: 'Pachilt Neumann die Junge' },
     ], ({ settType, seed, person }) => {
       const after = dmTransfer(bear(settType, seed), seed, TAKER);
       expect(rulingChainOf(after).npc?.name, `${seed}: the chain's person`).toBe(person);
@@ -342,11 +344,11 @@ describe('5. the self-check: no false finding on the six, and a person truly out
     // another house only, who is not of the seat's house
     const town = bear('town', 'u7p-town-1');
     expect(holderOf(town, OWNER).holder, 'the office holds itself').toBeNull();
-    expect(housesOf(town, 'Martin Schäfer'), 'the rung\'s person is of the Merchant Guilds alone').toEqual([TAKER]);
-    const laddered = { ...town, npcLadder: { factions: { [ladderFactionKeyOf(governingFactionOf(town))]: { rungs: [{ npcId: 'u7.rung', name: 'Martin Schäfer', standing: 1 }] } } } };
-    expect(rulingChainOf(laddered).npc?.name, 'the converse chain names the rung').toBe('Martin Schäfer');
+    expect(housesOf(town, 'Wigold Rothenfurter'), 'the rung\'s person is of the Merchant Guilds alone').toEqual([TAKER]);
+    const laddered = { ...town, npcLadder: { factions: { [ladderFactionKeyOf(governingFactionOf(town))]: { rungs: [{ npcId: 'u7.rung', name: 'Wigold Rothenfurter', standing: 1 }] } } } };
+    expect(rulingChainOf(laddered).npc?.name, 'the converse chain names the rung').toBe('Wigold Rothenfurter');
     expect(seatHolderFindings(laddered).filter((f) => f.code === 'seat_outside_governing_faction'), 'a person outside the seat\'s house still raises it')
-      .toEqual([{ code: 'seat_outside_governing_faction', detail: 'Martin Schäfer is not of Town Council' }]);
+      .toEqual([{ code: 'seat_outside_governing_faction', detail: 'Wigold Rothenfurter is not of Town Council' }]);
   }, 300_000);
 });
 
@@ -365,7 +367,7 @@ describe('7. U5-STALE\'s controls: a law-1 place is untouched; a holder with no 
       ? { ...n, memberships: n.memberships.map((m) => (m.power === TAKER ? { ...m, rank: 2 } : m)) } : n)) };
     const after = dmTransfer(headless, 'u7p-town-8', TAKER);
     expect(holderOf(after, OWNER).holderName, 'the holder').toBe(TAKER);
-    expect(cardHatsOf((after.npcs || []).find((n) => n?.name === 'Judith Weber')), 'the old house\'s person wears the house title alone').toBe('the smelt master');
+    expect(cardHatsOf((after.npcs || []).find((n) => n?.name === 'Helmerada Taginrad')), 'the old house\'s person wears the house title alone').toBe('the smelt master');
     expect(seatCandidatesOf(after).map((n) => n.name), 'nobody wears the hat').toEqual([]);
     const chain = rulingChainOf(after);
     expect(chain.npc, 'the chain names nobody').toBeNull();
@@ -407,10 +409,10 @@ describe('8. the tonight sheet names the old house\'s person by no office word a
   it('the four whose hooks list the old person: the office word sits on the holder\'s first alone', () => {
     build(true);
     expectNoSeedFailures(collectSeedFailures([
-      { seed: 'u7p-metropolis-15', oldPerson: 'Dietrich Engel', person: 'Josefine Wolf', word: 'Speaker of the Assembly' },
-      { seed: 'u7p-metropolis-21', oldPerson: 'Dietmar Uhl', person: 'Christine Jäger', word: 'Lord Mayor' },
-      { seed: 'u7p-metropolis-26', oldPerson: 'Brunhild Steiner', person: 'Gertrude Moser', word: 'Lord Mayor' },
-      { seed: 'u7p-metropolis-28', oldPerson: 'Josef Frank', person: 'Notburga Weber', word: 'Lord Mayor' },
+      { seed: 'u7p-metropolis-15', oldPerson: 'Otto Kirchhof', person: 'Andela Berger', word: 'Speaker of the Assembly' },
+      { seed: 'u7p-metropolis-21', oldPerson: 'Peppo Gruber', person: 'Peregrina Salzburger', word: 'Lord Mayor' },
+      { seed: 'u7p-metropolis-26', oldPerson: 'Gertrud Schindler', person: 'Grima Brinkmann', word: 'Lord Mayor' },
+      { seed: 'u7p-metropolis-28', oldPerson: 'Reinher Taschner', person: 'Pachilt Neumann die Junge', word: 'Lord Mayor' },
     ], ({ seed, oldPerson, person, word }) => {
       const born = bear('metropolis', seed);
       const was = composeTonightSheet(born);
@@ -453,17 +455,17 @@ const crownCity = () => ({
 });
 
 describe('9. U5-STALE, both sides by name: the hat moves off the old house\'s person, and stays on the office\'s own', () => {
-  it('MOVES: u7p-town-8, Judith Weber (the Craft Guilds\' first) loses the Mayor\'s hat, Felix Naumann (the Merchant Guilds\' first) takes it', () => {
+  it('MOVES: u7p-town-8, Helmerada Taginrad (the Craft Guilds\' first) loses the Mayor\'s hat, Nordewin Maier (the Merchant Guilds\' first) takes it', () => {
     build(true);
     const born = bear('town', 'u7p-town-8');
     const after = dmTransfer(born, 'u7p-town-8', TAKER);
     const card = (s, name) => (s.npcs || []).find((n) => n?.name === name);
-    expect(rankIn(card(born, 'Judith Weber'), 'Artisans'), 'the old holder\'s first').toBe(1);
-    expect(rankIn(card(born, 'Judith Weber'), 'Town Mayor'), 'before: she wears the hat').toBe(1);
-    expect(rankIn(card(after, 'Judith Weber'), 'Town Mayor'), 'after: she does not').toBeUndefined();
-    expect(cardHatsOf(card(after, 'Judith Weber')), 'after: her own title alone').toBe('the smelt master');
-    expect(rankIn(card(after, 'Felix Naumann'), 'Town Mayor'), 'after: the winner\'s first wears it').toBe(1);
-    expect(cardHatsOf(card(after, 'Felix Naumann')), 'after: the office alone (R90)').toBe('Mayor');
+    expect(rankIn(card(born, 'Helmerada Taginrad'), 'Artisans'), 'the old holder\'s first').toBe(1);
+    expect(rankIn(card(born, 'Helmerada Taginrad'), 'Town Mayor'), 'before: she wears the hat').toBe(1);
+    expect(rankIn(card(after, 'Helmerada Taginrad'), 'Town Mayor'), 'after: she does not').toBeUndefined();
+    expect(cardHatsOf(card(after, 'Helmerada Taginrad')), 'after: her own title alone').toBe('the smelt master');
+    expect(rankIn(card(after, 'Nordewin Maier'), 'Town Mayor'), 'after: the winner\'s first wears it').toBe(1);
+    expect(cardHatsOf(card(after, 'Nordewin Maier')), 'after: the office alone (R90)').toBe('Mayor');
   }, 60_000);
   it('KEEPS, THE CROWN: Royal Authority kept by the Merchant Guilds; Aldric Vane, the sovereign (no other house\'s first), keeps it; Corin Marsh does not take it', () => {
     const r = transferRulingPower(crownCity(), 'Merchant Guilds', { cause: 'coup', seatCircumstances: ['trade_wealth'] });
@@ -477,18 +479,18 @@ describe('9. U5-STALE, both sides by name: the hat moves off the old house\'s pe
     expect(rankIn(card('Corin Marsh'), 'Royal Authority'), 'the taker\'s keeper takes no crown').toBeUndefined();
     expect(holderOf(after, OWNER).person?.name, 'the crown\'s person').toBe('Aldric Vane');
   });
-  it('KEEPS, THE COUNCIL\'S OWN PERSON: u7p-town-1, Konrad Berger (the Town Council\'s own Mayor, no other house\'s first) keeps the hat', () => {
+  it('KEEPS, THE COUNCIL\'S OWN PERSON: u7p-town-1, Ercangar Hildowalds (the Town Council\'s own Mayor, no other house\'s first) keeps the hat', () => {
     build(true);
     const born = bear('town', 'u7p-town-1');
     const card = (s, name) => (s.npcs || []).find((n) => n?.name === name);
     expect(holderOf(born, OWNER).rule, 'before: the office holds itself').toBe('R4');
-    expect(rankIn(card(born, 'Konrad Berger'), 'Town Council'), 'before: he wears the hat').toBe(1);
-    expect(rankIn(card(born, 'Konrad Berger'), TAKER), 'a Merchant Guilds member, not its first').toBeNull();
+    expect(rankIn(card(born, 'Ercangar Hildowalds'), 'Town Council'), 'before: he wears the hat').toBe(1);
+    expect(rankIn(card(born, 'Ercangar Hildowalds'), TAKER), 'a Merchant Guilds member, not its first').toBeNull();
     const after = dmTransfer(born, 'u7p-town-1', TAKER);
     expect(governingFactionOf(after)?.faction, 'the form is kept').toBe('Town Council');
     expect(holderOf(after, OWNER).holderName, 'the holder').toBe(TAKER);
-    expect(rankIn(card(after, 'Konrad Berger'), 'Town Council'), 'after: he still wears it').toBe(1);
-    expect(cardHatsOf(card(after, 'Konrad Berger')), 'after: both his hats').toBe(cardHatsOf(card(born, 'Konrad Berger')));
-    expect(rulingChainOf(after).npc?.name, 'the chain names him').toBe('Konrad Berger');
+    expect(rankIn(card(after, 'Ercangar Hildowalds'), 'Town Council'), 'after: he still wears it').toBe(1);
+    expect(cardHatsOf(card(after, 'Ercangar Hildowalds')), 'after: both his hats').toBe(cardHatsOf(card(born, 'Ercangar Hildowalds')));
+    expect(rulingChainOf(after).npc?.name, 'the chain names him').toBe('Ercangar Hildowalds');
   }, 60_000);
 });

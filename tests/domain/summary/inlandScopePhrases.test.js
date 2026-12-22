@@ -37,7 +37,8 @@ describe('an inland Norse or Slavic birth prints a scope phrase (was mute)', () 
   it('the identity sentence carries it too, and the seat takes its real name', () => {
     expect(composeSettlementQuickGuide(soak1k1).identitySentence)
       .toBe('Holm is a Norse-inspired hamlet of 40 people, built on kin, oath and the assembly.'); // TAIL-CRISIS-2 batch 2: no hall; re-keyed
-    expect(cultureScopeLine(soak1k41)).toBe('Norse-inspired, built around the Palace/government complex, on kin, oath and the assembly.');
+    // RE-AIMED 2026-12-22: a Norse town's palace is shown as its Great hall (houseNamesByCulture.js); was 'Palace/government complex'
+    expect(cultureScopeLine(soak1k41)).toBe('Norse-inspired, built around the Great hall, on kin, oath and the assembly.');
   });
 });
 
