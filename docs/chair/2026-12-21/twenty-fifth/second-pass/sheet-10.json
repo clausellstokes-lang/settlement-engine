@@ -1,0 +1,2763 @@
+[
+ {
+  "n": 1077,
+  "id": "U27-r278",
+  "type": "fault",
+  "kind": "string",
+  "page": "Every page",
+  "where": "A settlement\u2019s page, the bar: after the road, for the highest of the three levels of threat",
+  "old": "Plagued",
+  "new": "Embattled",
+  "why": "A settlement in an \u201cEmbattled region\u201d, beset by beasts and raiders, is marked \u201cPlagued\u201d on its own page, and a reader looks for a sickness that is not there.",
+  "files": [
+   "src/components/map/settlementThreat.js:36",
+   "src/components/organic/DossierBar.jsx:134",
+   "src/components/dossier/DossierHeaderRow.jsx:84",
+   "src/components/ConfigurationPanel.jsx:463"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1078,
+  "id": "U14-r014",
+  "type": "word",
+  "kind": "error",
+  "page": "Every page",
+  "where": "A settlement\u2019s page: in place of the whole page, when it cannot be drawn",
+  "old": "Error loading settlement output.",
+  "new": "The settlement did not open. Reload the page.",
+  "why": "\u201cOutput\u201d is the program\u2019s word, and the line gives no way on; a shared settlement that fails says the same (the row on \u201cDossier unavailable.\u201d).",
+  "files": [
+   "src/components/settlementDetail/DetailErrorBoundary.jsx:27"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1079,
+  "id": "U09-r018",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: Ties between the powers (now \u201cThe web\u201d), the line under a tie where the lesser power is the Merchants",
+  "old": "The Merchants work under the rules the Arcane Council sets, and pay for a hearing in the hall when it wants something.",
+  "new": "The Merchants work under the rules the Arcane Council sets, and pay for a hearing in the hall when they want something.",
+  "why": "\u201cThe Merchants \u2026 it wants\u201d is a slip of grammar.",
+  "files": [
+   "src/generators/factionDynamics.js:679 (stored in a made settlement: change it as it is printed)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1080,
+  "id": "U09-c001",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: The seat and its contenders and The powers, the word for the kind of power, on the Artisans and every other power of the crafts",
+  "old": "Artisans Merchant 10",
+  "new": "Artisans 10{percent sign}",
+  "why": "Artisans are not merchants: the page has one word for every power that lives by work or trade. The name says enough; a power of the crafts whose name does not say so reads \u201cCraft\u201d, last.",
+  "files": [
+   "src/components/new/tabs/powerView.js:35 to 41",
+   "src/components/new/tabs/PowerTab.jsx:128",
+   "src/components/new/tabs/PowerTab.jsx:222"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1081,
+  "id": "U09-c002",
+  "type": "fault",
+  "kind": "caption",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: The seat and its contenders, over the names under \u201cInstitutions behind this power\u201d",
+  "old": "A house of this faith (over Fish market, Sawmill, Taverns, Town watch and more; also \u201cA commercial house of this power\u201d, \u201cIn the service of this command\u201d, \u201cUnder this arcane power\u201d, \u201cBeholden to this line\u201d and the rest)",
+  "new": null,
+  "why": "It is not true of the names under it: most institutions give part of their weight to several powers, and a sawmill is no house of the faith. The heading says enough. \u201cRaised by this power\u201d and \u201cNamed by you\u201d stay, after the names that need no caption.",
+  "files": [
+   "src/domain/dossier/powerSupport.js (the captions by kind of power)",
+   "src/components/new/tabs/PowerTab.jsx:141 to 146"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1082,
+  "id": "U09-r001",
+  "type": "word",
+  "kind": "prose",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: Who runs this settlement, after the label \u201cSeat held by:\u201d",
+  "old": "Nobility holds the governing seat.",
+  "new": "The seat: Nobility",
+  "why": "The owner's words of 2026-12-22, 01:40 to 02:01 UTC: the government is not a power. The label changes as well: the row that named the power now reads \"Government: Royal Authority\", this one \"The seat: Nobility\", and the person's row \"Ruler:\".",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:100"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1083,
+  "id": "U09-r002",
+  "type": "word",
+  "kind": "caption",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: under the heading \u201cThe seat and its contenders\u201d",
+  "old": "Who holds and who contests the seat.",
+  "new": null,
+  "why": "It repeats the heading above it in other words.",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:117"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1084,
+  "id": "U09-r003",
+  "type": "consistency",
+  "kind": "link",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: The powers, the link on each power that goes up to its card, and its hover and spoken note",
+  "old": "Holds power / Contests the seat / Could contest the seat; note \u201cArcane Council holds power, jump to its power card\u201d",
+  "new": "Holds the seat / Contender / Could contend; note \"Go to Religion in The seat and its contenders\" (the heading as that settlement prints it: also \"The seat\", \"Contenders for the seat\")",
+  "why": "The owner's words of 2026-12-22, 01:40 to 02:01 UTC: the government is not a power. The mark on the power that holds the seat; \"Ruler\" is the person's word.",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:220",
+   "src/components/new/tabs/PowerTab.jsx:221",
+   "src/components/new/tabs/powerView.js:49 to 53 (the heading, as the settlement prints it)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1085,
+  "id": "U09-r004",
+  "type": "word",
+  "kind": "heading",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: the heading over the ties between powers, its line in the bookmark, and the caption under it",
+  "old": "The web (4), with the caption \u201cHow the powers stand to one another, grouped by the kind of tie.\u201d",
+  "new": "Ties between the powers (4)",
+  "why": "\u201cThe web\u201d says nothing until the caption explains it; a heading that says what it holds needs no caption.",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:256",
+   "src/components/new/tabs/PowerTab.jsx:257"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1086,
+  "id": "U09-r005",
+  "type": "word",
+  "kind": "prose",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: The web, the head of each tie",
+  "old": "Arcane Council escalating Merchants (also \u201cstable\u201d and \u201cdeclining\u201d between the two names)",
+  "new": "Arcane Council and Merchants \u00b7 tension rising (also \u201cstable\u201d and \u201ctension easing\u201d)",
+  "why": "Set between the two names, the word reads as one power doing something to the other. It tells how the tie between them is going, and it is printed where the two are falling out.",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:266 to 269",
+   "src/components/new/tabs/powerView.js:62"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1087,
+  "id": "U09-r006",
+  "type": "word",
+  "kind": "heading",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: The web, the small headings that group the ties",
+  "old": "Symbiotic / Dependent / Subordinate / Competitive",
+  "new": "Working together / Bound together / One under the other / Rivals",
+  "why": "These are textbook words for what the line under each tie says plainly, and \u201cDependent\u201d does not say on whom; \u201cTense\u201d and \u201cCorrupted\u201d stay.",
+  "files": [
+   "src/components/new/tabs/powerView.js:43"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1088,
+  "id": "U09-r007",
+  "type": "word",
+  "kind": "prose",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: Who really runs this town, wherever a power is named (\u201cReligion\u201d takes no \u201cthe\u201d, and a name with its own \u201cThe\u201d no second one)",
+  "old": "The ruling three of Arcane Council \u00b7 also first in Military \u00b7 answers to Thieves\u2019 Guild \u00b7 fronts for Thieves\u2019 Guild",
+  "new": "The ruling three of the Arcane Council \u00b7 also first in the Military \u00b7 answers to Organized Crime \u00b7 fronts for Organized Crime",
+  "why": "The owner's words of 2026-12-22, 01:40 to 02:01 UTC: the government is not a power. Organized Crime is the criminal power's name everywhere, and takes no \"the\"; a thieves' guild is a house.",
+  "files": [
+   "src/data/people/dmPowerLines.js:104 to 109",
+   "src/data/people/powerSentenceName.js:64 (the site\u2019s own hand for this)",
+   "src/components/new/tabs/PowerTab.jsx:350",
+   "src/components/new/tabs/PowerTab.jsx:351",
+   "src/components/new/tabs/PowerTab.jsx:378",
+   "src/pdf/sections/WhoRunsThisTown.jsx (the same lines in print)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1089,
+  "id": "U09-r008",
+  "type": "word",
+  "kind": "heading",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: Who really runs this town, the last small heading",
+  "old": "The boosts",
+  "new": "Borrowed strength",
+  "why": "\u201cBoost\u201d is a word from a game\u2019s rules; the lines under it name powers that stand stronger than their own members make them.",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:385",
+   "src/pdf/sections/WhoRunsThisTown.jsx (the same heading in print)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1090,
+  "id": "U09-r009",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: The powers, the figure at the end of each head",
+  "old": "Gentry Noble 12",
+  "new": "Gentry 12{percent sign}",
+  "why": "The figure is a share of the power in the settlement, and a bare \u201c12\u201d does not say so.",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:223"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1091,
+  "id": "U09-r010",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: the first heading of the page",
+  "old": "Who runs this settlement?",
+  "new": "Who runs this settlement",
+  "why": "The bookmark prints this heading with no question mark, and so does its twin lower down, \u201cWho really runs this town\u201d.",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:105"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1092,
+  "id": "U09-r011",
+  "type": "word",
+  "kind": "heading",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: Who really runs this town, the small heading before the last",
+  "old": "The hall",
+  "new": "The hall and the criminals",
+  "why": "\u201cThe hall\u201d does not say what the line under it tells: how far, if at all, the criminals have got into it.",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:382",
+   "src/pdf/sections/WhoRunsThisTown.jsx (the same heading in print)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1093,
+  "id": "U09-r012",
+  "type": "consistency",
+  "kind": "label and prose",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: the line under \u201cStability\u201d, where the section \u201cCrime and the hall\u201d is not drawn",
+  "old": "Criminal capture: Criminal: Adversarial / Criminal: Tolerated / Criminal: Corrupted Officials / Criminal: Governance Captured",
+  "new": "Crime and the hall: Fighting the criminals / Living with the criminals / Partly in criminal hands / Run by the criminals",
+  "why": "The DM\u2019s part of the same page says these four standings in plain words; here they say \u201ccriminal\u201d twice and use a builder\u2019s terms.",
+  "files": [
+   "src/components/new/tabs/powerView.js:26 to 29",
+   "src/components/new/tabs/PowerTab.jsx:476"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1094,
+  "id": "U09-r013",
+  "type": "word",
+  "kind": "prose",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: The seat and its contenders and The powers: the word for the kind of power (the table of every name is filed beside this sheet)",
+  "old": "Arcane Council Ruler Arcane Dominant / Religion Contender Religious Significant / Elder Council Ruler Government Strong / Town Mayor Ruler Other Dominant / The Tower Alliance Contender Arcane Significant",
+  "new": "Mages Holds the seat \u00b7 Dominant / Religion Contender \u00b7 Significant / Elders Holds the seat \u00b7 Strong / Officials Holds the seat \u00b7 Dominant / The Tower Alliance Contender \u00b7 Significant \u00b7 Arcane",
+  "why": "The owner's words of 2026-12-22, 01:40 to 02:01 UTC: the government is not a power. No government stands on the list of powers; its share is added to the power that holds the seat.",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:128",
+   "src/components/new/tabs/PowerTab.jsx:222"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1095,
+  "id": "U09-r014",
+  "type": "word",
+  "kind": "caption",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: under the heading of the DM\u2019s part; Daily life prints the same line",
+  "old": "For the DM only. Never on a player view or a shared page.",
+  "new": "For the DM only. Readers never see it.",
+  "why": "No page is called \u201ca player view\u201d any more; everyone the settlement is shared with is a reader.",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:344",
+   "src/components/new/tabs/DailyLifeTab.jsx:135"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 1096,
+  "id": "U09-r016",
+  "type": "word",
+  "kind": "empty state",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: Who runs this settlement, after the label \u201cThe seat:\u201d, where nobody is named for it",
+  "old": "No named seat-holder stands in the record. The chain ends, honestly, at the power.",
+  "new": "No holder recorded.",
+  "why": "The owner's words of 2026-12-22, 01:40 to 02:01 UTC: the government is not a power. The row is the person's: \"Ruler: Hild Bodmodsdottir, the watch captain\".",
+  "files": [
+   "src/domain/dossier/powerStrata.js:474"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1097,
+  "id": "U09-r017",
+  "type": "word",
+  "kind": "heading and caption",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: The ladder: its heading, the caption under it, and what is spoken over the word \u201cunstable\u201d (drawn only after a campaign has moved on, so it opens with the Realm)",
+  "old": "The ladder / Who is rising within each power: standing on the internal ladder, top rung first. / Leadership churn: recent turnover at the top erodes effective power",
+  "new": "Who is rising in each power",
+  "why": "The heading needs its caption to be understood; said as the heading, the caption can go, and the word \u201cunstable\u201d is spoken as it is printed.",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:407",
+   "src/components/new/tabs/PowerTab.jsx:408",
+   "src/components/new/tabs/PowerTab.jsx:414"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1098,
+  "id": "U09-r041",
+  "type": "word",
+  "kind": "prose",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: The seat and its contenders, the last word on the ruler\u2019s head",
+  "old": "Elder Council Ruler Dominant Contested (also \u201cCritical\u201d, \u201cHolding\u201d, \u201cUncontested\u201d; spoken \u201cCoup risk: Contested\u201d)",
+  "new": "Elders Holds the seat, contested \u00b7 Dominant (also \"Holds the seat, could lose it\", \"Holds the seat\" alone where it is held, \"Holds the seat, uncontested\"; spoken as printed)",
+  "why": "The owner's words of 2026-12-22, 01:40 to 02:01 UTC: the government is not a power. One mark says who holds the seat and how firmly.",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:130",
+   "src/components/new/tabs/power/PowerStrata.jsx:93 to 99"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1099,
+  "id": "U09-c003",
+  "type": "word",
+  "kind": "label and value",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: after the mark of \u201cPublic legitimacy\u201d, where the ruler has lost the people",
+  "old": "Public legitimacy: Legitimacy crisis Governance fractured.",
+  "new": "Public legitimacy: Legitimacy crisis",
+  "why": "The second is printed exactly when the first is, so it adds nothing, and it reads as the crisis called \u201cPolitically fractured\u201d, which is another thing.",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:485"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1100,
+  "id": "U09-c019",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power; the print; the Foundry file: the words after \u201cStability:\u201d, nine of them",
+  "old": "Fractured \u2014 no stable governing authority / Shaken \u2014 nobody trusts those in charge / Desperate \u2014 hunger is eroding order / Anxious \u2014 people fear the sickness more than they heed orders / Volatile \u2014 power is available to whoever moves first / Strained \u2014 the creditors have a say in every decision / Unstable \u2014 criminal governance / Tense \u2014 regional monster threat / Enforced Order (authoritarian)",
+  "new": "Fractured (no stable governing authority) / Shaken (nobody trusts those in charge) / Desperate (hunger is eroding order) / Anxious (people fear the sickness more than they heed orders) / Volatile (power is available to whoever moves first) / Strained (the creditors have a say in every decision) / Unstable (criminal governance) / Tense (regional monster threat) / Enforced order (authoritarian)",
+  "why": "The other words for stability give their reason in brackets, as \u201cTense (external threat)\u201d does: one page, one way of saying it, and one capital.",
+  "files": [
+   "src/generators/power/governanceNarrative.js:259, 260, 306 to 323, 351 (stored, and read by the start of the word: change what is printed)",
+   "src/components/new/tabs/PowerTab.jsx:475",
+   "src/pdf/sections/Overview.jsx:102",
+   "src/pdf/sections/PowerStructure.jsx:76",
+   "src/foundry/journalPages.js:271"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1101,
+  "id": "U09-r015",
+  "type": "look",
+  "kind": "prose",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: Who runs this settlement, after the label \u201cThe power:\u201d",
+  "old": "Arcane Council (strong) mage counsel",
+  "new": "Government: Arcane Council \u00b7 mage counsel, and under it The seat: Mages (strong)",
+  "why": "The owner's words of 2026-12-22, 01:40 to 02:01 UTC: the government is not a power. The strength is the power's, so it stands in the row of the seat.",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:96"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1102,
+  "id": "U09-r019",
+  "type": "look",
+  "kind": "rule over a heading",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: the later headings, from \u201cThe shape of authority\u201d down, and the lines under them",
+  "old": "A black rule stands over \u201cThe web\u201d and the headings before it; \u201cRule and succession\u201d, \u201cCrime and the hall\u201d and \u201cWho really runs this town\u201d have none, stand close together, and their lines run half as wide again as those above.",
+  "new": "One rule over each heading after the first, the same space before it, and one line length for the prose of the whole page.",
+  "why": "Parts of one kind are drawn in two ways, so the last three read as one block.",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:487 to 497 (the parts drawn without the section\u2019s rule)",
+   "src/styles/organicPowerRegister.css"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1103,
+  "id": "U09-r042",
+  "type": "look",
+  "kind": "rules",
+  "page": "Power",
+  "where": "A settlement\u2019s page, Power: Who runs this settlement, the four lines under it",
+  "old": "A thin rule parts \u201cThe power:\u201d and \u201cThe seat:\u201d; none parts \u201cThe seat:\u201d, \u201cPublic legitimacy:\u201d and \u201cStability:\u201d.",
+  "new": "A thin rule between each two of the four lines, wherever no sentence stands between them, as wide as the page\u2019s other rules (the one there now ends short of them).",
+  "why": "The four lines are one list, and drawn like this the first two look like a thing apart.",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:106",
+   "src/components/new/tabs/PowerTab.jsx:481 to 486"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1104,
+  "id": "U09-r034",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence; the print: Threat assessment, the text of Beasts & monsters",
+  "old": "Charter hall handles anything above the garrison usual remit. / \u2026 Adequate for the threat level.",
+  "new": "The charter hall handles anything beyond the garrison\u2019s usual work. / \u2026 Enough for the threats around it.",
+  "why": "The first line has lost its article and its possessive; the second says \u201cAdequate\u201d beside a mark that says \u201cStrong\u201d, and \u201cAdequate\u201d is the name of a lower mark.",
+  "files": [
+   "src/domain/display/threatAssessment.js:260",
+   "src/domain/display/threatAssessment.js:262"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1105,
+  "id": "U09-r035",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence; the print: Threat assessment, the text of Beasts & monsters where nothing defends the settlement",
+  "old": "embattled region with no organized defense and no perimeter. Survival depends on terrain, luck, and the ability to flee. This settlement is in extreme danger.",
+  "new": "An embattled region, with no organized defence and no walls. Survival depends on terrain, luck and the ability to flee.",
+  "why": "The sentence begins with a small letter; the last one repeats the mark beside it.",
+  "files": [
+   "src/domain/display/threatAssessment.js:254"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1106,
+  "id": "U09-r021",
+  "type": "word",
+  "kind": "heading",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence: the count beside the heading \u201cArmed forces & fortifications\u201d",
+  "old": "Armed forces & fortifications 1 wall 2 forces 1 charter 1 arcane",
+  "new": "Armed forces & fortifications",
+  "why": "Every wall and force it counts stands named right below, and \u201c1 arcane\u201d and \u201c1 charter\u201d name nothing.",
+  "files": [
+   "src/components/new/tabs/DefenseTab.jsx:551 to 560"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1107,
+  "id": "U09-r022",
+  "type": "word",
+  "kind": "heading",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence: Armed forces & fortifications, the small heading over the adventurers\u2019 charter hall",
+  "old": "Monster response (charter)",
+  "new": "Monster response",
+  "why": "The word in brackets tells a reader nothing; the text under each house says how it works.",
+  "files": [
+   "src/components/new/tabs/DefenseTab.jsx:580"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1108,
+  "id": "U09-r023",
+  "type": "word",
+  "kind": "heading",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence: the heading over the settlement\u2019s crime and safety, and its line in the bookmark",
+  "old": "Criminal architecture & public order",
+  "new": "Crime & public order",
+  "why": "\u201cArchitecture\u201d is an office word; the section holds the crime and how safe the streets are.",
+  "files": [
+   "src/components/new/tabs/DefenseTab.jsx:459",
+   "src/pdf/primitives/StateProse.jsx:93",
+   "src/pdf/sections/DefenseSecurity.jsx (its heading \u201cCRIMINAL ARCHITECTURE\u201d)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1109,
+  "id": "U09-r024",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence; the print: Supporting capabilities, the names of the four",
+  "old": "Arcane Support / Legal Infrastructure / Medical Readiness / Naval Defence",
+  "new": "Arcane support / Legal infrastructure / Medical readiness / Naval defence",
+  "why": "Every other heading and label on the page has one capital; the five threats above them get theirs in a row of the shared page.",
+  "files": [
+   "src/components/new/tabs/DefenseTab.jsx:607 to 640",
+   "src/pdf/sections/DefenseSecurity.jsx (row.label, sc.label)",
+   "src/domain/display/defenseDisplay.js:458 to 488 (the stored names are keys: change what is printed)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1110,
+  "id": "U09-r025",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence; the print: under \u201cActive criminal operations\u201d, the names of the houses",
+  "old": "Street Gang / Smuggling Network / Thieves\u2019 Guild Chapter / Front Businesses / Black Market / Gambling Halls",
+  "new": "Street gang / Smuggling network / Thieves\u2019 guild chapter / Front businesses / Black market / Gambling halls",
+  "why": "The Institutions page prints the same six houses with one capital.",
+  "files": [
+   "src/components/new/tabs/DefenseTab.jsx:505",
+   "src/pdf/sections/DefenseSecurity.jsx (d.criminalOps)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1111,
+  "id": "U09-r026",
+  "type": "word",
+  "kind": "prose",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence; the print: Supporting capabilities, Arcane support",
+  "old": "Arcane Support Present Strong \u00b7 Wizard\u2019s tower, Teleportation circle. Detection, wards, counterspell.",
+  "new": "Arcane support Strong \u00b7 Wizard\u2019s tower and teleportation circle: detection, wards and counterspells.",
+  "why": "\u201cStrong\u201d already says that it is there, and the note is two lists that never become a sentence.",
+  "files": [
+   "src/domain/display/defenseDisplay.js:363",
+   "src/domain/display/defenseDisplay.js:378",
+   "src/components/new/tabs/DefenseTab.jsx:631"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1112,
+  "id": "U09-r027",
+  "type": "word",
+  "kind": "prose",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence; the print: Supporting capabilities, Legal infrastructure, its four states",
+  "old": "Court + Prison \u00b7 Full enforcement chain. Arrest, prosecute, detain. / Court only \u00b7 Cases heard without detention. Fines and exile only. (or: Courts without detention. Fines and exile only.) / Prison only \u00b7 Detention without process. Arbitrary enforcement. / None \u00b7 No deterrence beyond force.",
+  "new": "Court and prison \u00b7 Wrongdoers can be arrested, tried and jailed. / Court only \u00b7 Cases are heard; with no prison, the sentence can only be a fine or exile. / Prison only \u00b7 People are jailed without a trial. / None \u00b7 Only force keeps order.",
+  "why": "The notes are written as an office memo; each says a plain thing about life in the settlement.",
+  "files": [
+   "src/domain/display/defenseDisplay.js:386",
+   "src/domain/display/defenseDisplay.js:388"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1113,
+  "id": "U09-r028",
+  "type": "word",
+  "kind": "prose",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence; the print: Supporting capabilities, Medical readiness",
+  "old": "Hospital present \u00b7 Casualty treatment, outbreak containment, recovery capacity. / Clergy care \u00b7 Clerical care. Basic wound and disease management.",
+  "new": "Hospital \u00b7 It treats the wounded, keeps the sick apart in an outbreak, and has beds for both. / Clergy \u00b7 The clergy treat wounds and common illness.",
+  "why": "\u201cClerical care\u201d reads as office work, and the note repeats its own mark; the healer\u2019s lines beside them are already plain.",
+  "files": [
+   "src/domain/display/defenseDisplay.js:392 to 400"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1114,
+  "id": "U09-r029",
+  "type": "word",
+  "kind": "prose",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence: Armed forces & fortifications, where there is no wall",
+  "old": "Unfortified. No perimeter walls. Defenders cannot control entry points or create chokepoints.",
+  "new": "Unfortified.",
+  "why": "\u201cUnfortified\u201d already says that no wall stands, and the settlement\u2019s own lines below say the rest, once in nearly the same words: \u201cThere is no perimeter, which means the village cannot control entry and cannot make a chokepoint of anything.\u201d",
+  "files": [
+   "src/components/new/tabs/DefenseTab.jsx:567"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1115,
+  "id": "U09-r030",
+  "type": "word",
+  "kind": "prose",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence; the print: Armed forces & fortifications, where there is no force",
+  "old": "No organized force. Defence relies on individual armed citizens. No command structure, no training, no coordinated response.",
+  "new": "No organized force. Armed citizens are the only defence.",
+  "why": "\u201cNo organized force\u201d already says that there is no command, no training and no plan.",
+  "files": [
+   "src/components/new/tabs/DefenseTab.jsx:588",
+   "src/domain/display/noForceLine.js:12",
+   "src/domain/display/noForceLine.js:13 (the print\u2019s copy still says \u201cDefense\u201d)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1116,
+  "id": "U09-r031",
+  "type": "consistency",
+  "kind": "label and prose",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence; the print: the box that stands over \u201cThreat assessment\u201d while a crisis is on",
+  "old": "Military status: Command split (also \u201cInternal pressure\u201d, \u201cUnder tribute\u201d, \u201cActive siege\u201d, \u201cQuarantine active\u201d, \u201cMigration surge\u201d and ten more)",
+  "new": "Active crisis: Politically fractured (also \u201cFamine\u201d, \u201cIndebted to outside power\u201d, \u201cUnder siege\u201d, \u201cDisease outbreak\u201d, \u201cMass migration\u201d and the rest, each by its one name)",
+  "why": "The page gives every crisis a second name, so a reader cannot tell that \u201cCommand split\u201d is the crisis the other pages call \u201cPolitically fractured\u201d; for a famine \u201cMilitary status\u201d is not even the right subject.",
+  "files": [
+   "src/components/new/tabs/DefenseTab.jsx:393",
+   "src/domain/display/defenseDisplay.js:31 to 47",
+   "src/pdf/sections/DefenseSecurity.jsx:63 (\u201cACTIVE MILITARY STATUS\u201d)",
+   "src/pdf/primitives/StateProse.jsx:91 (\u201cMilitary Status\u201d)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1117,
+  "id": "U09-r032",
+  "type": "word",
+  "kind": "heading",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence; the print: Crime & public order, its two small headings and the line between them",
+  "old": "Active criminal operations / Underworld: Thieves\u2019 Guild / Active crime patterns",
+  "new": "Criminal institutions / Criminal power: The Hidden Hand (the line stands only where the criminal power has a name of its own, never for Organized Crime) / Kinds of crime",
+  "why": "The first list holds institutions and the second kinds of crime; \u201coperations\u201d and \u201cpatterns\u201d are police words, and \u201cactive\u201d adds nothing. By the owner\u2019s word of 2026-12-22 the criminal power is Organized Crime everywhere and a thieves\u2019 guild is a house, so \u201cCriminal power: Organized Crime\u201d would say nothing.",
+  "files": [
+   "src/components/new/tabs/DefenseTab.jsx:496",
+   "src/components/new/tabs/DefenseTab.jsx:520",
+   "src/components/new/tabs/DefenseTab.jsx:525",
+   "src/pdf/sections/DefenseSecurity.jsx (\u201cACTIVE CRIMINAL OPERATIONS\u201d, \u201cUnderworld:\u201d)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1118,
+  "id": "U09-r033",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence: Vulnerabilities, the name of a grave one",
+  "old": "Structural",
+  "new": "Critical",
+  "why": "\u201cStructural\u201d does not say how grave it is; Outlook calls the same grade \u201cCritical\u201d, and the milder one is already \u201cWarning\u201d.",
+  "files": [
+   "src/components/new/tabs/DefenseTab.jsx:602"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1119,
+  "id": "U09-r036",
+  "type": "word",
+  "kind": "prose",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence; the print: Active criminal operations, the note under each house",
+  "old": "Controls the criminal hierarchy. Suppresses random crime in exchange for predictable extraction. Deeply embedded in civic life. / Operates a parallel marketplace for contraband, stolen goods, and unlicensed services. Competes directly with legitimate merchants. / Moves goods around customs and guild charters. Corrupt officials, unofficial landing points, and false manifests. / Legitimate-looking operations used to launder criminal revenue and provide cover for illegal activities. / Controls specific territory through violence. Extorts local businesses. Competes with the law for street-level authority. / Operates unlicensed gambling. Revenue funds broader criminal network. Attracts debt spirals and desperation crime. / An entire secondary economy operating below street level. Beyond enforcement reach without extraordinary effort.",
+  "new": "It rules the other criminals here, keeps chance crime away from those who pay it, and reaches deep into the life of the place. / It sells smuggled and stolen goods, and services that have no licence, and takes trade from the honest merchants. / It moves goods past customs and guild charters, with bribed officials, hidden landings and false papers. / Honest-looking houses that clean criminal money and hide what goes on behind them. / Streets held by violence, and businesses that pay to be left alone. On these streets the law has a rival. / Gambling without a licence. The takings feed the wider criminal network, and the debts drive people to crime. / A second economy below street level, where the law rarely reaches.",
+  "why": "The seven notes are clipped like an inspector\u2019s report (\u201cpredictable extraction\u201d, \u201cstreet-level authority\u201d), and one has lost its article (\u201cRevenue funds broader criminal network\u201d). Each can say in plain words what the house does, and stand under one gang or several.",
+  "files": [
+   "src/domain/display/defenseDisplay.js:144 to 161"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1120,
+  "id": "U09-c004",
+  "type": "consistency",
+  "kind": "label and prose",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence: Crime & public order, the first mark, and the text of Internal security, while a crisis is on, or where criminals govern or the rulers hold order by force",
+  "old": "Tense \u2014 mass migration / Dangerous \u2014 criminal governance / Controlled \u2014 authoritarian / Safety: Tense \u2014 Mass Migration.",
+  "new": "Tense / Dangerous / Controlled / Safety: Tense.",
+  "why": "The lines right under the mark tell the cause; pinned to it with a dash, the cause reads as a second name for how safe the place is. The Overview prints the mark alone.",
+  "files": [
+   "src/components/new/tabs/DefenseTab.jsx:471",
+   "src/domain/display/threatAssessment.js:336 to 339"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1121,
+  "id": "U09-c005",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence; the print: Crime & public order, the names of the kinds of crime that come with a crisis",
+  "old": "desperation theft / black market food / displacement crime / cultural friction / debt evasion / war profiteering and the other names of a crisis\u2019s crimes",
+  "new": "Desperation theft / Black market food / Displacement crime / Cultural friction / Debt evasion / War profiteering, and every other name with its capital",
+  "why": "They stand as headings in one list with \u201cSmuggling\u201d and \u201cStreet gang activity\u201d, which have theirs.",
+  "files": [
+   "src/components/new/tabs/DefenseTab.jsx:533",
+   "src/pdf/sections/DefenseSecurity.jsx (the kinds of crime)",
+   "src/generators/safetyProfile.js:585 to 900 (the names are stored and matched: change what is printed)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1122,
+  "id": "U09-c006",
+  "type": "word",
+  "kind": "prose",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence; the print: Threat assessment, the text of Beasts & monsters",
+  "old": "Embattled region: constant creature pressure. Walls and garrison have established a survivable posture. Defense is an ongoing operational necessity. Charter hall coordinates specialist monster response. (or: No specialist monster hunters on retainer: the garrison handles everything.) / Walls and citizen militia provide a viable but demanding posture in an embattled region. Watch rotations are thin. Simultaneous incursions will break coverage. Charter hall provides specialist backup. (or: No specialist monster hunters.) / No perimeter, but the charter hall provides specialist response for coordinated threats. Creatures that get past initial response reach homes directly. / Walls exist but no organized force to sustain a watch rotation. The wall creates a chokepoint but holding it requires people, and there are not enough for sustained watch. / Military force present but no perimeter walls. The garrison engages in the open. Creatures can approach from any direction. / Active frontier. Walls and garrison provide credible deterrence: most creature threats will not press a defended perimeter. / Active frontier with a garrison but no perimeter. Defense is reactive. Attackers choose the point of engagement. Adequate for routine threats; exposed to anything coordinated. / Safe heartland with minimal creature activity. Existing defenses are appropriate. The primary threats here are internal.",
+  "new": "An embattled region, with creatures always at its edges. Walls and a garrison make it a place to live in, as long as both are kept up. The charter hall sends specialists against monsters. (or: There are no monster hunters here, so everything falls to the garrison.) / An embattled region, with walls and a citizen militia to hold it. The watches are thin, and several attacks at once would break through. The charter hall can send specialists. (or: There are no monster hunters here.) / No walls, but the charter hall sends specialists against the larger threats. A creature that gets past them is among the houses at once. / Walls stand, but there are too few people to keep a watch on them. / A garrison, but no walls: it has to fight in the open, and creatures can come from any side. / Frontier country. Walls and a garrison turn most creatures away. / Frontier country, with a garrison but no walls, so an attacker chooses where to strike: enough for the usual dangers, not for a planned attack. / Safe heartland, where few creatures come. The defences kept here are enough, and what threatens the place comes from inside it.",
+  "why": "These are clipped like an inspector\u2019s report (\u201csurvivable posture\u201d, \u201csustain a watch rotation\u201d); the texts beside them already speak plainly, and now that nothing on the page is folded every reader sees them. A palisade, and a militia in the garrison\u2019s place, are said in the same words.",
+  "files": [
+   "src/domain/display/threatAssessment.js:233 to 291 (the rest of the frontier text is in U09-r034, the first text of all in U09-r035)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1123,
+  "id": "U09-c007",
+  "type": "word",
+  "kind": "prose",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence; the print: Threat assessment, the text of Invasion & war",
+  "old": "Walls and professional garrison provide meaningful deterrence against raiding and conventional assault. Not rated for sustained siege without significant supply stockpiles. / Walls present but no organized military force to man them. A determined attacker takes the walls if they have ladders and time. / Professional garrison without perimeter walls. Effective against raiders; cannot hold against a siege. / Armed citizens who know their ground. Effective against disorganized raiders. No counter to a disciplined military force. / No walls or garrison. Cannot resist organized military aggression. Survival depends entirely on distance, diplomacy, or irrelevance to the attacker.",
+  "new": "Walls and a professional garrison: enough to make raiders and most armies think twice, not enough for a long siege without full stores. / Walls stand, but nobody is organized to man them. A determined attacker with ladders and time would take them. / A professional garrison, but no walls: enough against raiders, not against a siege. / Armed citizens who know their ground: enough against raiders, not against a trained army. / No walls and no garrison. An army could not be kept out; the place lives by being far away, on good terms, or not worth taking.",
+  "why": "The same clipped report as Beasts & monsters, with articles missing; each says one plain thing about what the walls and the people can hold. A palisade is said in the same words.",
+  "files": [
+   "src/domain/display/threatAssessment.js:303 to 326"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1124,
+  "id": "U09-c008",
+  "type": "word",
+  "kind": "prose",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence; the print: Supporting capabilities, Arcane support where there is none, and Naval defence where there is only a port",
+  "old": "No arcane practitioners on the rolls. Wards, detection and counterspell are beyond this settlement. (or: No arcane practitioner stands with the defence, so wards, detection and counterspell are beyond it.) / Port facility but no naval force. Sea approaches are accessible to any vessel.",
+  "new": "Nobody here works arcane magic, so there are no wards, no detection and no counterspells. (or: Nobody who works magic stands with the defence, so it has no wards, no detection and no counterspells.) / No warships guard the port, so any ship can sail in.",
+  "why": "\u201cOn the rolls\u201d, \u201cport facility\u201d and \u201caccessible to any vessel\u201d are an official\u2019s words for a plain fact about the settlement.",
+  "files": [
+   "src/domain/display/defenseDisplay.js:254",
+   "src/domain/display/defenseDisplay.js:255",
+   "src/domain/display/defenseDisplay.js:427"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1125,
+  "id": "U09-c009",
+  "type": "word",
+  "kind": "label and prose",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence; the print: Crime & public order, how the criminals are organized: the three marks, and the text of the middle one",
+  "old": "Criminal structure: Organized syndicate / Semi-organized networks / Diffuse criminal presence. The middle one: Criminal activity is coordinated enough to maintain routes and territories but lacks a single controlling authority. Several gangs may be competing. Less predictable than a guild, more structured than street crime. (or, after a power\u2019s name: \u2026 no single authority rules all crime here. Less predictable than an unchallenged guild, more structured than street crime.)",
+  "new": "Criminal structure: Organized / Loosely organized / Scattered. The middle one: The criminals are organized enough to hold routes and streets, but nobody rules them all. Gangs may be at odds, so what they do is harder to foresee than under one guild. (or, after a power\u2019s name: \u2026 nobody rules all the crime here.)",
+  "why": "\u201cNetworks\u201d and \u201cdiffuse presence\u201d are police words; the other two texts already speak plainly, and the middle one is what most towns print.",
+  "files": [
+   "src/domain/display/defenseDisplay.js:179 to 189",
+   "src/domain/display/defenseDisplay.js:908",
+   "src/components/new/tabs/DefenseTab.jsx:485"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1126,
+  "id": "U09-c010",
+  "type": "word",
+  "kind": "prose",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence; the print: Threat assessment, the small line under a threat whose defences are short of money",
+  "old": "Upkeep underfunded: defence upkeep for the palisade at 60{percent sign} (also \u201cpatrol provisioning\u201d, \u201cwatch and court funding\u201d, \u201ccrisis logistics\u201d, \u201crelief funding\u201d)",
+  "new": "Money is short: the palisade gets 60{percent sign} of its upkeep. (also \u201cpatrols get 60{percent sign} of what they need\u201d, \u201ckeeping order gets \u2026\u201d, \u201cplanning for a crisis gets \u2026\u201d, \u201crelief gets \u2026\u201d)",
+  "why": "It is a bookkeeper\u2019s note with no verb and no full stop; now that nothing is folded, everyone reads it.",
+  "files": [
+   "src/domain/display/defenseDisplay.js:457 to 463",
+   "src/domain/display/defenseDisplay.js:497 to 499"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1127,
+  "id": "U09-r038",
+  "type": "look",
+  "kind": "label",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence: the two labels at the top of the page",
+  "old": "DEFENSIVE POSTURE and GUARD ASSESSMENT, brown, without a colon, each over its text",
+  "new": "The label every other tab uses: dark red small capitals with a colon.",
+  "why": "The first two labels of the page are drawn unlike the labels of Power, Magic and Economics.",
+  "files": [
+   "src/components/new/tabs/DefenseTab.jsx:383",
+   "src/components/new/tabs/DefenseTab.jsx:386"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1128,
+  "id": "U09-r039",
+  "type": "look",
+  "kind": "mark",
+  "page": "Defence",
+  "where": "A settlement\u2019s page, Defence and Power, on a phone: Threat assessment and The powers, a name so long that what follows it falls to the next line",
+  "old": "\u201cBeasts & Monsters\u201d, then \u201cCritical\u201d on the next line, 10 px in from the edge; \u201cElder Council Holds power\u201d, then \u201cGovernment 58\u201d the same way",
+  "new": "What falls to the next line starts at the left edge, under the name.",
+  "why": "The indent is the gap that parted it from the name; on a line of its own it looks like a mistake.",
+  "files": [
+   "src/styles/organicSystems.css:49",
+   "src/styles/organicSystems.css:50",
+   "src/styles/organicPowerRegister.css:17"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1129,
+  "id": "U09-r055",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Magic",
+  "where": "A settlement\u2019s page, Magic: the small lines at the foot of the page",
+  "old": "Bowyer & fletcher: The grove keepers\u2019 forest management speeds the regrowth of the cleared woodland / Timber & Lumber: The grove keepers\u2019 forest management speeds the regrowth of the cleared woodland / Grain & Bread: Arcane quickening of growth provides minor food supplement",
+  "new": "Bowyer & fletcher, Timber & lumber: the grove keepers\u2019 forest management speeds the regrowth of the cleared woodland. / Grain & bread: arcane quickening of growth adds a little to the food.",
+  "why": "One sentence is printed twice, none has its full stop, and the last has lost its small words. It is the same note as on the Economics card, so it takes the words settled there.",
+  "files": [
+   "src/components/new/tabs/MagicTab.jsx:99",
+   "src/domain/display/magicProvisionShown.js:100",
+   "src/generators/economy/foodBalance.js:363",
+   "src/generators/chainMagicSubstitution.js:68",
+   "src/domain/facts/magicSource.js:49"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1130,
+  "id": "U09-c013",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Magic",
+  "where": "A settlement\u2019s page, Economics and Magic; the print: the notes on what magic does for a trade: on a card under Economic flows, and at the foot of Magic",
+  "old": "Temple stores supplement grain shortage / Conjured game produces fish; minor supplement / Temple fishing rites improve depleted catch / Sacred hive-tending and flower-calling maintains honey production / Druidic beast-callers attract game to supplement depleted grounds / Druidic cultivation supplements depleted farmland / Blessed stores; divine provision fills the gap (or: eases the shortfall) / Arcane fabrication and stone-shaping partially offset depleted extraction / Arcane fabrication provides processed goods from alternative sources / Alchemical remedies supplement treatment",
+  "new": "The temple\u2019s stores make up part of the grain that is short. / Conjuring adds a little to the catch. / The temple\u2019s fishing rites bring back part of the lost catch. / Sacred hive-tending and flower-calling keep the honey coming. / Druids call game back to grounds that are hunted out. / Druids help the worn-out farmland to bear. / Blessed stores fill the gap. (or: Blessed stores ease the shortfall.) / Magic and stone-shaping make up part of what the worn-out workings no longer give. / Magic makes some of the goods without the usual materials. / Alchemists\u2019 remedies help with the healing.",
+  "why": "The first says that the stores add to the shortage, the second that game gives fish, the third and fourth are broken grammar; none is a whole sentence or has its full stop. The other notes of this kind take a full stop.",
+  "files": [
+   "src/generators/chainMagicSubstitution.js:50 to 113 (stored: change them as they are printed)",
+   "src/domain/display/magicProvisionShown.js:85 to 105",
+   "src/domain/facts/magicSource.js:36 to 53 (the list of these notes)",
+   "src/components/new/tabs/EconomicsTab.jsx:233",
+   "src/data/houseNameLinesByCulture.js (the druids\u2019 words by culture follow)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1131,
+  "id": "U09-r050",
+  "type": "word",
+  "kind": "caption and prose",
+  "page": "Magic",
+  "where": "A settlement\u2019s page, Magic: the first lines of the page",
+  "old": "Magic in the world at large, not the town\u2019s own: / High",
+  "new": "In the world at large: High",
+  "why": "It stands right under the heading \u201cMagic\u201d; \u201cin the world at large\u201d already says that it is not the settlement\u2019s own, and a label and its value belong on one line.",
+  "files": [
+   "src/domain/display/magicMeasuresApart.js:117",
+   "src/components/new/tabs/MagicTab.jsx:52",
+   "src/components/new/tabs/MagicTab.jsx:53"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1132,
+  "id": "U09-r051",
+  "type": "word",
+  "kind": "heading",
+  "page": "Magic",
+  "where": "A settlement\u2019s page, Magic: the heading over Availability, Legality and the rest, and its line in the bookmark",
+  "old": "Standing",
+  "new": "Magic in this settlement",
+  "why": "\u201cStanding\u201d does not say what is under it: how easy magic is to find here, whether it is lawful, what it costs and how risky it is.",
+  "files": [
+   "src/components/new/tabs/MagicTab.jsx:59"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1133,
+  "id": "U09-r052",
+  "type": "word",
+  "kind": "heading and prose",
+  "page": "Magic",
+  "where": "A settlement\u2019s page, Magic: the heading over the four uses of magic, and its lines",
+  "old": "Roles / Economic role: common / Military role: occasional / Medical role: absent / Infrastructure role: common",
+  "new": "Uses of magic / Economy: Common / Defence: Occasional / Healing: Absent / Infrastructure: Common",
+  "why": "Under a heading that says \u201cuses\u201d, the word \u201crole\u201d four times over adds nothing; drawn as the lines above them, label and value, they read at a glance.",
+  "files": [
+   "src/components/new/tabs/MagicTab.jsx:71",
+   "src/components/new/tabs/MagicTab.jsx:80",
+   "src/domain/display/dossierViewModel.js:547 to 552",
+   "src/domain/display/dossierViewModel.js:599"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1134,
+  "id": "U09-c011",
+  "type": "word",
+  "kind": "label and value",
+  "page": "Magic",
+  "where": "A settlement\u2019s page, Magic: three labels of the list under \u201cMagic in this settlement\u201d (now \u201cStanding\u201d), and their values",
+  "old": "Institutional control: Guild Controlled / Fragmented / Unregulated \u00b7 Service cost: Cheap / Moderate / Costly / Extortionate \u00b7 Religious acceptance: Indifferent / Wary / Hostile / Syncretic",
+  "new": "Control: Guild / Divided / None \u00b7 Price: Low / Moderate / High / Extortionate \u00b7 Religion: Indifferent / Wary / Hostile / Uses it in its rites",
+  "why": "The labels repeat their values (\u201ccontrol: controlled\u201d, \u201ccost: costly\u201d) or contradict them (\u201cacceptance: hostile\u201d), and \u201cinstitutional\u201d and \u201csyncretic\u201d are scholars\u2019 words. Availability, Legality and Risk stay.",
+  "files": [
+   "src/components/new/tabs/magicView.js:27 to 34",
+   "src/domain/magicProfile.js:216, 224, 231, 241 to 245, 318 (the stored words are keys: change what is printed)",
+   "src/pdf/lib/viewModel.js:626 (the print, where it says the same)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1135,
+  "id": "U09-c012",
+  "type": "word",
+  "kind": "empty state",
+  "page": "Magic",
+  "where": "A settlement\u2019s page, Magic: the whole page, for a settlement forged with \u201cMagic in the world: No\u201d",
+  "old": "Magic does not function in this world",
+  "new": "There is no magic in this world.",
+  "why": "\u201cFunction\u201d is said of a machine, the sentence has no full stop, and the Forge and the Compendium speak of magic as there or not there.",
+  "files": [
+   "src/domain/display/dossierViewModel.js:596"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1136,
+  "id": "U09-r053",
+  "type": "order",
+  "kind": "prose and heading",
+  "page": "Magic",
+  "where": "A settlement\u2019s page, Magic: the bold line that opens \u201cRoles\u201d, and the last heading of the page",
+  "old": "Roles: \u201cReliance on magic: Integral \u00b7 for Grain & Bread \u2026 \u00b7 supplied by Wizard\u2019s tower \u2026\u201d; then, last, the heading \u201cReliance on magic, as judged at the first survey\u201d with one sentence",
+  "new": "The bold line leaves \u201cUses of magic\u201d and opens the last part, under the heading \u201cReliance on magic\u201d: \u201cIntegral \u00b7 for grain & bread \u2026 \u00b7 supplied by the wizard\u2019s tower \u2026\u201d, then the sentence. (\u201cNone\u201d stands there the same way, and so does the line on a reader\u2019s page that has no sentence.)",
+  "why": "One thing is named twice on the page and told in two places; its answer should stand under its own heading.",
+  "files": [
+   "src/components/new/tabs/MagicTab.jsx:73 to 79",
+   "src/components/new/tabs/MagicTab.jsx:88 to 104"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1137,
+  "id": "U09-r056",
+  "type": "look",
+  "kind": "label and value",
+  "page": "Magic",
+  "where": "A settlement\u2019s page, Magic: the two columns of Availability, Legality and the rest",
+  "old": "Each value stands at the right end of its column, against the next column\u2019s label, and a long one (\u201cWary outside the faith\u2019s own houses\u201d) wraps to the left.",
+  "new": "Each value stands right after its label, at the left, as on Power and Defence.",
+  "why": "The eye reads \u201cPervasive LEGALITY\u201d as one thing, and the one long value breaks the column.",
+  "files": [
+   "src/styles/organicSystems.css",
+   "src/components/new/tabs/MagicTab.jsx:60 to 66"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1138,
+  "id": "U09-r020",
+  "type": "fault",
+  "kind": "caption",
+  "page": "Outlook",
+  "where": "A settlement\u2019s page, Defence and Outlook; the print (Overview, Defence, Outlook); the names of changed passages on Versions: the line under \u201cThreat assessment\u201d; the line under the verdict on Outlook; the same line in the print under \u201cSystems health\u201d; three names on Versions",
+  "old": "How ready the settlement is for each threat, as judged at the first survey. / Judged at the first survey. / Safety, as first surveyed; Guard effectiveness, as first surveyed; Economic drag, as first surveyed",
+  "new": "How ready the settlement is for each threat. / nothing under the verdict / Safety; Guard assessment; Shadow economy (once the Realm is open, the first goes on: \u201cAs your campaign goes on, only Disasters & famine is judged again.\u201d)",
+  "why": "No page says what \u201cthe first survey\u201d is, and it is not true once you add or remove an institution, a crisis or a trade good: every mark is worked out again then.",
+  "files": [
+   "src/components/new/tabs/DefenseTab.jsx:407",
+   "src/copy/sectionHelp.js:30 to 34",
+   "src/components/new/tabs/ViabilityTab.jsx:31",
+   "src/components/new/tabs/ViabilityTab.jsx:93",
+   "src/pdf/sections/DefenseSecurity.jsx:116",
+   "src/pdf/sections/ViabilityAssessment.jsx:83",
+   "src/pdf/sections/Overview.jsx:160",
+   "src/components/dossier/proseFieldLabels.js:44 to 46"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1139,
+  "id": "U09-r063",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Outlook",
+  "where": "A settlement\u2019s page, Outlook and Defence: the lines under that heading: a town or city chosen as isolated, and wherever an institution was forced in",
+  "old": "City Settlement: City has only 58/70 isolation-support capacity. Local food, reserves, seasonal access, patronage, and any functional magical transit do not cover the settlement\u2019s needs. / Citadel is a city-tier institution in a village settlement. This is a deliberate override. The settlement has infrastructure beyond its normal scale. This contradiction is intentional: no fix needed unless you want to remove the institution / Brothel (red light district) + Red light district: Brothel (red light district) and Red light district normally cannot coexist (exclusive group: redLightScale). This is a deliberate override: expect political tension, power struggle, or a unique historical circumstance. This contradiction is intentional. Use it as a plot seed: why do both exist? / Mayor and council / Royal seat: Only one government option would normally be selected, but the player explicitly preserved Mayor and council, Royal seat. Their coexistence is an intentional political premise. / \u2026 The institution was explicitly authored or required by the player, so the generator preserves this as an intentional premise.",
+  "new": "Isolated city: It has no dependable trade route, and its food, stores and patrons do not cover what it needs. / Citadel: Usually found in a city; here it stands in a village. / Brothel (red light district) and Red light district: A settlement usually has only one of the two. / Mayor and council, Royal seat: A settlement usually has only one of these governments. Both stand here by choice. / \u2026 It stands here by choice. (the slanted line under each goes)",
+  "why": "A score out of 70, a word of the program\u2019s own (\u201credLightScale\u201d), \u201coverride\u201d, \u201cthe generator\u201d: these are the simulator\u2019s notes to its builder, and a maker needs only what is unusual.",
+  "files": [
+   "src/generators/structuralValidator.js:369",
+   "src/generators/structuralValidator.js:545 to 550",
+   "src/generators/structuralValidator.js:706 to 716",
+   "src/generators/structuralValidator.js:822 to 828",
+   "src/generators/structuralValidator.js:852 to 859",
+   "src/domain/display/validationOnPage.js:622 (these sentences are stored in a made settlement: change them as they are printed)",
+   "src/pdf/sections/ViabilityAssessment.jsx:155 to 170 (the print of the same list)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1140,
+  "id": "U09-r037",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Outlook",
+  "where": "A settlement\u2019s page, Power, Defence and Outlook: Crime & public order, the first paragraph; the threat texts; the town\u2019s lines on this page",
+  "old": "Petty theft is the primary risk; organized crime has a limited foothold. With a working court, organised crime treads carefully.",
+  "new": "Petty theft is the primary risk; organized crime has a limited foothold. With a working court, organized crime treads carefully.",
+  "why": "One paragraph spells one word in two ways; the site writes \u201corganized\u201d.",
+  "files": [
+   "src/generators/safetyProfile.js:26, 325, 388, 389, 401, 573, 579, 616, 720, 891 to 897, 1128",
+   "src/domain/display/threatAssessment.js:274, 287, 288, 314, 315, 344",
+   "src/data/dossierStateProse/defense.generated.js:734, 969, 2984, 4586, 4707, 4755",
+   "src/generators/power/rulingStructure.js:353, 548, 585, 620, 632",
+   "src/generators/power/governanceNarrative.js:96, 274, 574",
+   "src/generators/economy/viability.js:388, 407 (stored: change them as they are printed)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1141,
+  "id": "U09-r060",
+  "type": "word",
+  "kind": "empty state",
+  "page": "Outlook",
+  "where": "A settlement\u2019s page, Power; Magic; Outlook: each page where the settlement holds nothing for it",
+  "old": "No powers recorded for this settlement. / No settlement. / Magic not assessed. / No coherence data available. Forge a settlement first.",
+  "new": "No powers recorded. / No magic recorded. / No magic recorded. / No outlook recorded.",
+  "why": "The other empty parts of a settlement\u2019s page say \u201cNo \u2026 recorded.\u201d; \u201ccoherence data\u201d is a builder\u2019s word, and the reader already has a settlement open.",
+  "files": [
+   "src/components/new/tabs/PowerTab.jsx:447",
+   "src/components/new/tabs/MagicTab.jsx:39",
+   "src/components/new/tabs/MagicTab.jsx:44",
+   "src/components/new/tabs/ViabilityTab.jsx:68"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1142,
+  "id": "U09-r061",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Outlook",
+  "where": "A settlement\u2019s page, Outlook; the print: the heading over what a crisis does to the settlement",
+  "old": "Active stress effects (2)",
+  "new": "Crisis effects (2)",
+  "why": "The word on every page is \u201ccrisis\u201d; \u201cstress\u201d is the builder\u2019s word for it, and all of these effects are active.",
+  "files": [
+   "src/components/new/tabs/ViabilityTab.jsx:127",
+   "src/pdf/sections/ViabilityAssessment.jsx:228"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1143,
+  "id": "U09-r062",
+  "type": "word",
+  "kind": "heading",
+  "page": "Outlook",
+  "where": "A settlement\u2019s page, Outlook; the print: the heading over what does not usually go together but was chosen",
+  "old": "By-design contradictions (1)",
+  "new": "Unusual by choice (1)",
+  "why": "\u201cContradiction\u201d sounds like a mistake in the settlement; this is a choice that its maker made, and the heading should say so.",
+  "files": [
+   "src/components/new/tabs/ViabilityTab.jsx:134",
+   "src/pdf/sections/ViabilityAssessment.jsx:152"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1144,
+  "id": "U09-r064",
+  "type": "word",
+  "kind": "heading",
+  "page": "Outlook",
+  "where": "A settlement\u2019s page, Outlook; the print: the names of the issues and warnings",
+  "old": "Uncovered Local Food Deficit / Isolated: Stockpile Dependency / Siege: Supply Chain Disruption / Crisis Cutting the Food Supply / Agricultural Surplus / No Grain Storage Facility / No Milling Facility / No Trade Infrastructure / Insufficient Craft Industries / Locally Sustained Isolation / Strong Magic: Informal Practice / Strong Magic Without Arcane Houses / Banking Without Economic Focus / Crisis Adding Mouths to Feed / Crisis Thinning the Harvest / Set on Arms Without Defences / Strong Faith Without Clergy",
+  "new": "Food shortfall / Isolated: supplies run short / Siege: supplies cut off / Crisis cutting the food supply / Food to spare / No granary / No mill / No market / Few crafts / Isolated, but able to live / Strong magic without arcane houses (both) / Banks without trade / Crisis adding mouths to feed / Crisis thinning the harvest / Set on arms without defences / Strong faith without clergy",
+  "why": "They shout in capitals and speak like a report. Each takes one capital, and those named first a plain name.",
+  "files": [
+   "src/generators/economy/foodBalance.js:33, 536, 555, 569, 588",
+   "src/generators/economy/viability.js:78, 225, 248, 332, 355, 383, 425, 530 (stored: change them as they are printed)",
+   "src/domain/display/validationOnPage.js",
+   "src/pdf/sections/ViabilityAssessment.jsx:299"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1145,
+  "id": "U09-r065",
+  "type": "word",
+  "kind": "prose",
+  "page": "Outlook",
+  "where": "A settlement\u2019s page, Outlook; the print: the lines under those names",
+  "old": "Settlement cannot cover ~466 lbs of food per day (62{percent sign} of needs) and has no dependable trade route. / 12 institutions operating on stockpiles only (isolated trade): \u2026 / 12 institutions supplied only irregularly over a poor road (isolated trade): \u2026 / 12 institutions with supply disrupted by siege: \u2026",
+  "new": "The settlement is short of about 466 lbs of food a day, 62{percent sign} of its need, and has no dependable trade route. / These 12 institutions live on what they have in store: \u2026 / These 12 institutions are supplied only now and then, over a poor road: \u2026 / The siege has cut off these 12 institutions\u2019 supplies: \u2026 (one: \u201cThis institution lives on what it has in store: \u2026\u201d, \u201cThe siege has cut off this institution\u2019s supplies: \u2026\u201d)",
+  "why": "The lines are clipped like a log, with \u201c~\u201d and a remark in brackets that means nothing to a reader.",
+  "files": [
+   "src/generators/economy/foodBalance.js:463, 508",
+   "src/generators/economy/viability.js:531 to 546 (stored: change them as they are printed)",
+   "src/domain/display/impairedListShown.js:55 (the line about the siege, as printed)",
+   "src/domain/display/validationOnPage.js:641 to 655 (looks for \u201cand has no dependable trade route.\u201d in the stored line)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1146,
+  "id": "U09-r066",
+  "type": "word",
+  "kind": "prose",
+  "page": "Outlook",
+  "where": "A settlement\u2019s page, Outlook: Critical issues, the slanted line under \u201cCrisis cutting the food supply\u201d",
+  "old": "The crisis is cutting into the food supply now.",
+  "new": null,
+  "why": "It says the name of the issue again as a sentence.",
+  "files": [
+   "src/generators/economy/foodBalance.js:592",
+   "src/components/new/tabs/ViabilityTab.jsx:110"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1147,
+  "id": "U09-r067",
+  "type": "word",
+  "kind": "prose",
+  "page": "Outlook",
+  "where": "A settlement\u2019s page, Outlook: beside the verdict",
+  "old": "Not viable 1 critical",
+  "new": "Not viable",
+  "why": "The heading \u201cCritical issues (1)\u201d a few lines below gives the same count with its noun.",
+  "files": [
+   "src/components/new/tabs/ViabilityTab.jsx:90"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1148,
+  "id": "U09-r068",
+  "type": "word",
+  "kind": "prose",
+  "page": "Outlook",
+  "where": "A settlement\u2019s page, Outlook: under each issue and warning, on the maker\u2019s page and on a reader\u2019s; only the critical ones have the label \u201cSuggested fixes\u201d",
+  "old": "Suggested fixes: Strengthen the local foodshed or reduce the supported population / Establish seasonal access, patronage, or a dependable trade route / Add reserves only as a temporary buffer, not a permanent food source",
+  "new": "Suggested fixes: Grow more food, or lower the population / Find a patron, a road open in one season, or a dependable trade route / Keep stores to bridge a bad season, not to feed the settlement for good (on the maker\u2019s page alone, with the label over every such list)",
+  "why": "\u201cFoodshed\u201d, \u201csupported population\u201d and \u201ctemporary buffer\u201d are a planner\u2019s words, and a reader can act on none of the fixes. Under an issue or a warning the lines stand with an arrow and no word that says what they are.",
+  "files": [
+   "src/generators/economy/foodBalance.js:466 to 470, 511 to 514 (stored: change them as they are printed)",
+   "src/components/new/tabs/ViabilityTab.jsx:111, 121, 137, 149 (not drawn on a reader\u2019s page)",
+   "src/pdf/sections/ViabilityAssessment.jsx:315 (the same lines in the maker\u2019s print)",
+   "src/pdf/sections/EconomicsTrade.jsx:433 (the same)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1149,
+  "id": "U09-c014",
+  "type": "word",
+  "kind": "prose",
+  "page": "Outlook",
+  "where": "A settlement\u2019s page, Outlook; the print: Warnings: the line and the line \u201cImpact:\u201d under each name",
+  "old": "Settlement of 1,240 lacks a granary. Cannot buffer harvests or maintain strategic food reserves. Impact: Vulnerable to seasonal shortages and siege starvation without grain reserves. / Settlement of 1240 people processes grain without a mill. Impact: Inefficient food processing, implausible for this population size. / Settlement produces 60{percent sign} more food than needed. Impact: Export opportunity: could generate significant trade income. / Population of 3,100 without any markets or trade institutions. Impact: Economy cannot support this population. / Population of 3,100 with only 0 craft institutions. \u2026 Impact: Lacks diversity to employ the population. (or: Craft economy depends on trade imports.) / Town remains viable through local foodshed, hinterland, reserves, seasonal access. Impact: The settlement is isolated, not inexplicably disconnected from the means of survival. / Impact: Military investment without physical infrastructure produces limited security. / Impact: Religious fervour without institutional anchoring produces instability. / Practice is local, itinerant, or domestic rather than institutional. Impact: The setting choice is present, but reliable commercial magical services remain scarce. / Impact: Magical potential is unrealised. Adventurers will find no magical services.",
+  "new": "1,240 people live here, and there is no granary. Impact: a bad harvest or a siege would soon bring hunger. / 1,240 people live here, and there is no mill. Impact: a town of this size usually needs one. / The settlement grows 60{percent sign} more food than it needs. Impact: it could sell the rest. / 3,100 people live here, and there is no market. Impact: so many cannot live without trade. / 3,100 people live here, and there is no guild or workshop. \u2026 Impact: there is not work enough for so many. (or: its crafts live on what trade brings in.) / The town lives on what it grows, the country around it, its stores and the tracks in a good season. (no \u201cImpact\u201d) / Impact: money spent on arms alone buys little safety. / Impact: a strong faith with nowhere to gather can turn to unrest. / Magic is practised at home, or by people who travel. Impact: it is hard to buy here. / Impact: nobody here sells magic.",
+  "why": "These are a planner\u2019s notes: \u201cbuffer harvests\u201d, \u201cinstitutional anchoring\u201d, \u201cthe setting choice is present\u201d, \u201conly 0 craft institutions\u201d. A maker wants to know what is missing and what it means for the people.",
+  "files": [
+   "src/generators/economy/foodBalance.js:536 to 580",
+   "src/generators/economy/viability.js:225 to 250, 306 to 430 (stored: change them as they are printed)",
+   "src/generators/narrative/settlementOriginProse.js:241 to 250 (the site\u2019s own words for what reaches a place with no trade route)",
+   "src/components/new/tabs/ViabilityTab.jsx:143 to 152",
+   "src/pdf/sections/ViabilityAssessment.jsx:188 to 200"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1150,
+  "id": "U09-c017",
+  "type": "word",
+  "kind": "prose",
+  "page": "Outlook",
+  "where": "A settlement\u2019s page, Outlook: Warnings: the fixes under each name, on the maker\u2019s page",
+  "old": "Add merchants to export surplus grain / Add granary for long-term storage / Develop food processing industries (brewing, baking) / Add Town granary, City granaries, or State granary complex / Add Mill (water-powered or windmill) or Mills (2-5) / Add Market Square, Merchants\u2019 Quarter, or Trade Guild / Develop local resource base to reduce trade dependency / Add craft guilds: smiths, weavers, tanners, etc. / Improve trade access and economy for trade-sustained crafts / Protect the support paths that make isolation viable / Add Town Walls or Garrison / Add Hedge Wizard, Alchemist Shop, or Wizard\u2019s Tower",
+  "new": "Add merchants to sell the surplus / Add a granary to keep it / Add a brewery or bakers / Add a granary / Add a mill / Add a market / Add resources of its own for the crafts to work / Add craft guilds, such as smiths, weavers and tanners / Give it a better trade route or a stronger economy / (nothing) / Add walls or a garrison / Add a hedge wizard, an alchemist or a wizard\u2019s tower",
+  "why": "They are clipped notes in a planner\u2019s words. \u201cMerchants\u2019 Quarter\u201d, \u201cTrade Guild\u201d and \u201cMill (water-powered or windmill)\u201d are the names of no institution on the site, so a maker looks for them in vain.",
+  "files": [
+   "src/generators/economy/foodBalance.js:540 to 580",
+   "src/generators/economy/viability.js:230, 251 to 259, 318, 335, 397 (stored: change them as they are printed)",
+   "src/components/new/tabs/ViabilityTab.jsx:149"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1151,
+  "id": "U09-c018",
+  "type": "word",
+  "kind": "label",
+  "page": "Outlook",
+  "where": "A settlement\u2019s page, Outlook: beside the name of each issue and warning; on a phone, on a line over it",
+  "old": "Food supply / Food production / Food storage / Food processing / Economic structure / Economic diversity / Economic isolation / Military priorities / Religious priorities / Magical priorities / Economic contradiction",
+  "new": null,
+  "why": "Each says over again what the name beside it says, as \u201cFood storage\u201d beside \u201cNo granary\u201d; \u201cstructure\u201d, \u201cpriorities\u201d and \u201ccontradiction\u201d are a builder\u2019s words.",
+  "files": [
+   "src/components/new/tabs/ViabilityTab.jsx:54, 108, 119, 146"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1152,
+  "id": "U09-c015",
+  "type": "word",
+  "kind": "heading",
+  "page": "Outlook",
+  "where": "A settlement\u2019s page, Outlook: the name over the line on a settlement that no dependable road, river or port reaches",
+  "old": "Supply in isolation",
+  "new": "Living without a trade route",
+  "why": "Three words of a report; the new ones say what the line under them tells.",
+  "files": [
+   "src/components/new/tabs/ViabilityTab.jsx:99"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1153,
+  "id": "U09-c016",
+  "type": "word",
+  "kind": "prose",
+  "page": "Outlook",
+  "where": "A settlement\u2019s page, Outlook: under \u201cUnusual by choice\u201d: an institution of great magic forced into a settlement where magic is absent or rare",
+  "old": "Magic does not function in this world: Teleportation circle cannot work as written, and stands here as a ruin, a fraud, or a mystery the table must answer for. / No magic is practised here: Teleportation circle has no local craft to draw on, and would be an authored oddity rather than a working institution. / Magic level is set to Low: Teleportation circle would be exceptionally rare and likely controversial in this setting.",
+  "new": "There is no magic in this world, so it stands here as a ruin, a fraud or a mystery. / Nobody here practises magic, so it has no one to work it. / Magic is rare here, so it is a wonder, and people are likely to quarrel over it.",
+  "why": "The institution\u2019s name already stands over the line. \u201cAs written\u201d, \u201cauthored oddity\u201d and \u201cis set to Low\u201d speak of the form and the program, not of the place.",
+  "files": [
+   "src/generators/structuralValidator.js:519 to 524 (stored: change them as they are printed)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1154,
+  "id": "U11-r001",
+  "type": "fault",
+  "kind": "hint",
+  "page": "DM notes and campaign context",
+  "where": "A new settlement on the Forge, Notes: the last line of DM notes and of AI notes on a new settlement. The better cure is that the site keeps its word: the first save takes these notes with it, and \u201cSave notes\u201d stands here once the settlement is saved; then today\u2019s line is true and stays. The new line is for as long as that is not built",
+  "old": "Notes are kept when the settlement is saved.",
+  "new": "Notes are kept when the settlement is saved. (the same line, and now it is true: the first save takes these notes with it, also when you must sign in first, and \u201cSave notes\u201d stands here once the settlement is saved)",
+  "why": "Today the save is not given the text, and \u201cSave notes\u201d never appears on this page, so the line promises what does not happen.",
+  "files": [
+   "src/components/new/tabs/NotesTab.jsx:146",
+   "src/components/generate/SaveToLibraryButton.jsx:67 to 72 (what the first save is given: no notes)",
+   "src/components/GenerateWizard.jsx:607 and src/components/OutputContainer.jsx:784 (the notes are never told that the settlement is saved)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1155,
+  "id": "U11-r023",
+  "type": "added",
+  "kind": "question",
+  "page": "DM notes and campaign context",
+  "where": "A settlement\u2019s page, DM notes and AI notes: a question in the place of \u201cSave notes\u201d, when you open another page or leave with words not yet saved, in the shape of the question the editing pages ask. Better still: keep the words while other pages of the settlement are read, and ask only on leaving it",
+  "old": "",
+  "new": "Leave these notes? / Your changes are not saved and will be lost. / Keep editing / Discard changes",
+  "why": "Today the words are gone without a question the moment another page is opened, as when a DM stops to look up a name; the pages of Edit mode ask first.",
+  "files": [
+   "src/components/new/tabs/NotesTab.jsx:45 (the text lives in the open page alone)",
+   "src/components/editKit/EditingPage.jsx:39 to 42 (the question the editing pages ask)",
+   "src/hooks/useRoute.js:50 to 69 (it asks on leaving the page, not on a change of tab)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1156,
+  "id": "U14-r015",
+  "type": "consistency",
+  "kind": "label",
+  "page": "DM notes and campaign context",
+  "where": "A settlement\u2019s page, Notes, Versions: the name of the snapshot kept before an older one is restored",
+  "old": "Before revert to ${\u2026} (\u201cBefore revert to snapshot\u201d where it has no name)",
+  "new": "Before restoring ${\u2026} (\u201cBefore restoring a snapshot\u201d where it has no name)",
+  "why": "The press becomes \u201cRestore this snapshot\u201d in the row on Versions, which names this place and not its new words.",
+  "files": [
+   "src/store/settlementVersionHistoryActions.js:121"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1157,
+  "id": "U11-r021",
+  "type": "consistency",
+  "kind": "empty state",
+  "page": "DM notes and campaign context",
+  "where": "A settlement\u2019s page, Notes, Chronicle: the tab and the page it opens, for as long as the settlement has no entries and the Realm is closed; one with entries keeps both. If the tab stays, its line becomes \u201cNothing is written here until the Realm opens.\u201d with the mark \u201cUnder development\u201d",
+  "old": "Chronicle: No chronicle yet.",
+  "new": null,
+  "why": "On every settlement this tab opens a page of three words, and no act can fill it before the Realm opens. War and Faith wait out of sight for the same reason, and a shared page already leaves an empty Chronicle out.",
+  "files": [
+   "src/components/OutputContainer.jsx:178",
+   "src/components/OutputContainer.jsx:534 (how a shared page does it)",
+   "src/config/dossierWorldTabs.js:10 (how War and Faith wait)",
+   "src/components/new/tabs/ChronicleTab.jsx:82"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1158,
+  "id": "U11-r022",
+  "type": "consistency",
+  "kind": "section link",
+  "page": "DM notes and campaign context",
+  "where": "A settlement\u2019s page, Notes: the second tab, and its spoken name; the Guide\u2019s list of the tabs follows. On a phone the longer word fits the one row of tabs only if the empty Chronicle leaves (U11-r021)",
+  "old": "AI notes",
+  "new": "Campaign context",
+  "why": "The page it opens is headed \u201cCampaign context\u201d, and Privacy and the Guide call it that; \u201cAI notes\u201d reads as notes the AI has written.",
+  "files": [
+   "src/components/OutputContainer.jsx:177",
+   "src/components/HowToUse.jsx:383 (being rewritten)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1159,
+  "id": "U11-c005",
+  "type": "word",
+  "kind": "field placeholder",
+  "page": "DM notes and campaign context",
+  "where": "A settlement\u2019s page, AI notes: the text that waits in the field, on a desk and on a phone",
+  "old": "How does this settlement fit your campaign? An orc warband hold with a militarized culture; the baron here owes the party a debt\u2026",
+  "new": "How does this settlement fit your campaign? For example: an orc warband camps to the north, and the baron owes the party a debt.",
+  "why": "\u201cAn orc warband hold\u201d reads as a slip, nothing says that an example begins, and three dots are this site\u2019s mark of a wait.",
+  "files": [
+   "src/components/new/tabs/NotesTab.jsx:124"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1160,
+  "id": "U11-r030",
+  "type": "look",
+  "kind": "state line",
+  "page": "DM notes and campaign context",
+  "where": "A settlement\u2019s page, AI notes: the count under the field, on a desk",
+  "old": "The count \u201c0 / 4,000\u201d ends some 70 px short of the field\u2019s right edge.",
+  "new": "The count ends at the field\u2019s right edge.",
+  "why": "On a phone, and under every field of the Sharing page, the count ends where its field ends; here it hangs in the open.",
+  "files": [
+   "src/styles/organicNotes.css:29 (.lk-notes-count: its width is counted in its own smaller letters, the field\u2019s in larger ones)",
+   "src/components/new/tabs/NotesTab.jsx:39"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1161,
+  "id": "U11-r031",
+  "type": "look",
+  "kind": "heading",
+  "page": "DM notes and campaign context",
+  "where": "A settlement\u2019s page, Notes: the first heading of each page",
+  "old": "On Versions the heading stands 22 px higher than on DM notes and AI notes.",
+  "new": "The heading stands at one height on every page of the group.",
+  "why": "Pressing from tab to tab makes the heading jump.",
+  "files": [
+   "src/styles/organicDevices.css:60 (.lk-block: the space above the heading, which only the notes pages have)",
+   "src/styles/organicVersions.css (.lk-versions-head)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1162,
+  "id": "U11-r002",
+  "type": "fault",
+  "kind": "state line",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: three dated lines that stand among the snapshots. If the last is kept, it reads \u201cExported\u201d (a settlement\u2019s page makes no JSON file and no AI prompt), and the day must be saved when the export is made",
+  "old": "Saved / Last edited / Exported (PDF / JSON / AI prompt)",
+  "new": null,
+  "why": "None of them can be opened, and their days mislead: \u201cLast edited\u201d does not move when you add or reword something, an export is not saved with the settlement, and \u201cSaved\u201d repeats the bar\u2019s \u201cLast updated\u201d.",
+  "files": [
+   "src/components/settlement/VersionsTab.jsx:108 to 134",
+   "src/store/townEditSession.js:324 and 338 (a save in Edit mode writes the settlement alone, not the day this line reads)",
+   "src/store/settlementSlice.js:926 to 931 (an export is marked in the open page, and never saved)",
+   "src/components/SettlementDetail.jsx:521 (the bar\u2019s day, the same as \u201cSaved\u201d)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1163,
+  "id": "U11-r015",
+  "type": "fault",
+  "kind": "heading",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: the comparison of two snapshots, the heading over the list of what changed; the list itself is rewritten by U07-c017 and U02-r024",
+  "old": "What the world did between these points",
+  "new": "What changed",
+  "why": "The world does nothing until the Realm opens: what changed between two snapshots is what the DM changed.",
+  "files": [
+   "src/components/settlement/VersionDiffView.jsx:188"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1164,
+  "id": "U11-r018",
+  "type": "fault",
+  "kind": "empty state",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: the comparison, when the two are the same",
+  "old": "These two snapshots read the same. Nothing changed between them.",
+  "new": "No difference was found between these two snapshots.",
+  "why": "It says one thing twice, and the second half can be untrue: a person\u2019s changed goal, or your own words, are not among the things compared.",
+  "files": [
+   "src/components/settlement/VersionDiffView.jsx:182",
+   "src/domain/regenerationDelta.js and src/domain/explanation.js:1171 (what is compared)",
+   "src/components/editKit/editKitState.js:394 to 403 (your own words are kept beside the settlement)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1165,
+  "id": "U11-r006",
+  "type": "added",
+  "kind": "prose",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: under the heading, before the field; on a desk only, as a phone takes no snapshot",
+  "old": "",
+  "new": "Saving takes no snapshot, so take one before you add to the settlement. The newest 50 are kept.",
+  "why": "A person expects a page called Versions to fill by itself. It does not: \u201cSave\u201d keeps no earlier version, and at the fifty-first snapshot the oldest goes without a word.",
+  "files": [
+   "src/components/settlement/VersionsTab.jsx:274",
+   "src/store/townEditSession.js:320 to 364 (a save takes no snapshot)",
+   "src/store/settlementSliceHelpers.js:57 (fifty)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1166,
+  "id": "U11-r020",
+  "type": "added",
+  "kind": "prose",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: beside \u201cComparing this\u201d on the first snapshot chosen. \u201cCompare\u201d itself is drawn only once there are two snapshots, as with one it leads nowhere",
+  "old": "",
+  "new": "Choose a second snapshot.",
+  "why": "After one press nothing happens that a person can see but the word itself changing.",
+  "files": [
+   "src/components/settlement/VersionsTab.jsx:339 to 343",
+   "src/components/settlement/VersionsTab.jsx:200 to 208"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1167,
+  "id": "U11-c006",
+  "type": "added",
+  "kind": "state line",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: in the place of the question, for a moment, once the settlement is restored, as \u201cSaved\u201d follows \u201cSave notes\u201d",
+  "old": "",
+  "new": "Restored",
+  "why": "The question closes and nothing says that it worked; the one trace, a new snapshot, stands at the top of the list, out of sight in a long one.",
+  "files": [
+   "src/components/settlement/VersionsTab.jsx:241 to 253"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1168,
+  "id": "U11-r003",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: the heading of the page, and its line in the bookmark",
+  "old": "Timeline",
+  "new": "Versions",
+  "why": "The word pressed to come here is \u201cVersions\u201d; everywhere else a timeline is the run of a settlement\u2019s events.",
+  "files": [
+   "src/components/settlement/VersionsTab.jsx:266"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1169,
+  "id": "U11-r004",
+  "type": "word",
+  "kind": "state line",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: the count beside the heading (\u201c1 entry\u201d, \u201c{n} entries\u201d)",
+  "old": "0 entries",
+  "new": null,
+  "why": "The list stands right under it, and \u201centries\u201d is one more name for what the page calls snapshots.",
+  "files": [
+   "src/components/settlement/VersionsTab.jsx:267 to 269"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1170,
+  "id": "U11-r005",
+  "type": "word",
+  "kind": "empty state",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: the place of the list when nothing stands in it; a phone too",
+  "old": "No history yet. A snapshot starts the timeline.",
+  "new": "No snapshots yet.",
+  "why": "\u201cHistory\u201d and \u201ctimeline\u201d are two more names for the snapshots, and a phone, which reads the second sentence too, has no control to take one.",
+  "files": [
+   "src/components/settlement/VersionsTab.jsx:320"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1171,
+  "id": "U11-r008",
+  "type": "word",
+  "kind": "label",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: the label of the field, and its spoken name",
+  "old": "Name this moment (optional)",
+  "new": "Name this snapshot (optional)",
+  "why": "The control beside the field says \u201cTake a snapshot\u201d; \u201cmoment\u201d is another name for the same thing.",
+  "files": [
+   "src/components/settlement/VersionsTab.jsx:279",
+   "src/components/settlement/VersionsTab.jsx:288"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1172,
+  "id": "U11-r009",
+  "type": "word",
+  "kind": "field placeholder",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: the text that waits in the field, and the name a snapshot gets when none is typed. The copy kept before a restore then reads \u201cBefore restoring a snapshot\u201d when the one restored has no name (U14-r015)",
+  "old": "Manual snapshot",
+  "new": "Snapshot",
+  "why": "\u201cManual\u201d answers a question nobody asks, and stands in the list as the name of each snapshot left unnamed.",
+  "files": [
+   "src/components/settlement/versionsView.js:12"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1173,
+  "id": "U11-r010",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: the control on each snapshot, the question it asks, and the answer. The snapshot taken first is then named \u201cBefore restoring {name}\u201d (U14-r015), and the error reads \u201cThe settlement was not restored. Try again.\u201d (U03-r040 says \u201creverted\u201d today). If \u201cRevert\u201d stays, the rest of the question holds",
+  "old": "Revert to this snapshot / Revert to this snapshot? A new snapshot is taken first. / Revert",
+  "new": "Restore this snapshot / Restore this snapshot? A new snapshot is taken first. Your own words, your notes and the narration stay as they are. / Restore",
+  "why": "The question leaves out what a snapshot does not hold, which a person finds out only afterwards; and the site\u2019s other lists of versions, like this page\u2019s own error, say \u201crestore\u201d.",
+  "files": [
+   "src/components/settlement/VersionsTab.jsx:330",
+   "src/components/settlement/VersionsTab.jsx:333",
+   "src/components/settlement/VersionsTab.jsx:338",
+   "src/store/settlementVersionHistoryActions.js:121",
+   "src/store/settlementVersionHistoryActions.js:129 to 158 (what is put back: the settlement alone)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1174,
+  "id": "U11-r012",
+  "type": "word",
+  "kind": "state line",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: the margin of each line of the list: the word before the day and time. On an old canon settlement the line \u201cCanonized. \u2026\u201d itself stays",
+  "old": "Snapshot \u00b7 21 Dec 2026, 22:36",
+  "new": "21 Dec 2026, 22:36",
+  "why": "Every line one can open here is a snapshot, so the word says nothing; before the other lines it repeats what they say (\u201cSave\u201d by \u201cSaved\u201d, \u201cEdit\u201d by \u201cLast edited\u201d).",
+  "files": [
+   "src/components/settlement/versionsView.js:25 to 31",
+   "src/components/settlement/versionsView.js:35"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1175,
+  "id": "U11-r014",
+  "type": "word",
+  "kind": "prose",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: the part under the list; a chair\u2019s ruling of 2026-11-08 left it here when the print dropped it",
+  "old": "Forge receipt: coherent / culture Mesoamerican-inspired \u00b7 themes Grounded / 17/17 checks passed \u00b7 1 repair / Formal judgements: 8/8 supported (or, in red, \u201cForge receipt: needs review\u201d with each finding)",
+  "new": null,
+  "why": "The program marks its own work here: nothing in it is about the settlement or its versions, and nobody can act on it.",
+  "files": [
+   "src/components/settlement/VersionsTab.jsx:143 to 175",
+   "src/components/settlement/versionsView.js:39 to 71",
+   "src/pdf/sections/IdentityDailyLife.jsx:224 (the print, where they went)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1176,
+  "id": "U11-r016",
+  "type": "word",
+  "kind": "heading",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: the comparison of two snapshots, the heading over its table and the table\u2019s first column",
+  "old": "What was written (3) / Field",
+  "new": "Words and figures (3) / Part",
+  "why": "The table holds the name, the size, the population and the settlement\u2019s own passages, and never the words you rewrote yourself, so \u201cWhat was written\u201d misleads; \u201cfield\u201d is a form\u2019s word.",
+  "files": [
+   "src/components/settlement/VersionDiffView.jsx:193",
+   "src/components/settlement/VersionDiffView.jsx:195"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1177,
+  "id": "U11-r017",
+  "type": "word",
+  "kind": "label",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: the comparison of two snapshots, a line of its table. The values are printed as the program keeps them (\u201ctown\u201d, \u201c1586\u201d) and take the form of the rest of the page (\u201cTown\u201d, \u201c1,586\u201d)",
+  "old": "Size tier",
+  "new": "Size",
+  "why": "The Forge and the adding pages say \u201cSize\u201d; \u201ctier\u201d is a builder\u2019s word.",
+  "files": [
+   "src/components/settlement/VersionDiffView.jsx:53",
+   "src/components/settlement/VersionDiffView.jsx:81 to 86 (the values)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1178,
+  "id": "U11-r019",
+  "type": "word",
+  "kind": "wait",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: the wait after a second \u201cCompare\u201d",
+  "old": "Working out what changed.",
+  "new": "Comparing the two snapshots\u2026",
+  "why": "A wait on this site ends with three dots and names what is being done; this one reads as a finished sentence.",
+  "files": [
+   "src/components/settlement/VersionsTab.jsx:307"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1179,
+  "id": "U11-r011",
+  "type": "look",
+  "kind": "error",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: the errors after \u201cRevert\u201d and after \u201cTake a snapshot\u201d",
+  "old": "Both errors are printed at the top of the page, under the heading.",
+  "new": "Each stands beside what was pressed: under the question of that snapshot, and under the field; and each is read out as it comes.",
+  "why": "On a list longer than the screen a person presses \u201cRevert\u201d low on the page, and the error comes out of sight above; a screen reader says nothing of it at all.",
+  "files": [
+   "src/components/settlement/VersionsTab.jsx:271",
+   "src/components/settlement/VersionsTab.jsx:272"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1180,
+  "id": "U11-c001",
+  "type": "look",
+  "kind": "heading",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: the comparison of two snapshots, as it opens after the second \u201cCompare\u201d; a phone too",
+  "old": "The comparison opens at the top of the page, above the whole list, wherever \u201cCompare\u201d was pressed.",
+  "new": "The page moves to its heading, \u201cComparing two snapshots\u201d, as it opens.",
+  "why": "When the second snapshot stands low in a long list, the answer opens out of sight above it, and nothing seems to happen.",
+  "files": [
+   "src/components/settlement/VersionsTab.jsx:303 to 317",
+   "src/components/settlement/ExportSheet.jsx:75 to 82 (how the export part brings itself into view)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1181,
+  "id": "U11-c003",
+  "type": "look",
+  "kind": "question",
+  "page": "Versions",
+  "where": "A settlement\u2019s page, Versions: the question before a snapshot is restored",
+  "old": "One run of bold red words, with \u201cRevert\u201d and then \u201cCancel\u201d after it.",
+  "new": "Drawn as every other question of the page: the question as its title, the rest under it in the page\u2019s own ink, then \u201cCancel\u201d and \u201cRestore\u201d.",
+  "why": "Nothing is lost here, so red is wrong, and the two answers stand the other way round than under \u201cNarrate again?\u201d and \u201cLeave this edit?\u201d.",
+  "files": [
+   "src/components/settlement/VersionsTab.jsx:328 to 335",
+   "src/styles/organicVersions.css:33",
+   "src/components/primitives/InPlaceQuestion.jsx (the site\u2019s one form, which also takes the keyboard to its first answer)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1182,
+  "id": "U11-c002",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The narration",
+  "where": "A narrated settlement\u2019s page, once an institution, a person, a crisis or a trade good was added after the narration: at the head of the page, while \u201cNarrated\u201d is chosen. The better cure: draw what was added under \u201cNarrated\u201d too, in its simulated words; then no line is needed",
+  "old": "(nothing is said, and what was just added and saved is nowhere on the page)",
+  "new": "What you added since the narration stands under \u201cSimulated\u201d only. \u201cNarrate again\u201d brings it in.",
+  "why": "A narrated settlement opens on the copy made when it was narrated, so a DM adds a person, presses \u201cSave\u201d, and does not find them.",
+  "files": [
+   "src/components/OutputContainer.jsx:376 to 378 (the narrated page draws that copy)",
+   "src/store/townEditSession.js:324 to 338 (an addition is saved in the simulated settlement alone)",
+   "src/store/aiSlice.js:266 (the site can tell already; nothing asks it)",
+   "src/components/dossier/DossierSessionNotices.jsx (where a narration\u2019s notices stand)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1183,
+  "id": "U28-r245",
+  "type": "fault",
+  "kind": "error",
+  "page": "The narration",
+  "where": "A settlement\u2019s page, narration: the notice when a narration does not start or breaks off",
+  "old": "HTTP ${\u2026} / Narrative generation failed",
+  "new": "The settlement was not narrated. Try again.",
+  "why": "The page prints whatever the service sends, such as \u201cHTTP 502\u201d or \u201csession_superseded\u201d, and the browser\u2019s own words when the connection drops (\u201cFailed to fetch\u201d).",
+  "files": [
+   "src/lib/ai.js:346",
+   "src/store/aiSlice.js:536",
+   "supabase/functions/generate-narrative/index.ts:691",
+   "supabase/functions/generate-narrative/index.ts:1973",
+   "src/store/aiOverlayLifecycle.js:78",
+   "src/lib/ai.js:399",
+   "supabase/functions/generate-narrative/index.ts:1815",
+   "supabase/functions/generate-narrative/index.ts:1368",
+   "supabase/functions/generate-narrative/index.ts:1371"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1184,
+  "id": "U28-r246",
+  "type": "fault",
+  "kind": "button",
+  "page": "The narration",
+  "where": "A settlement\u2019s page, narration: the notice when the service is at its limit, or when a narration broke off",
+  "old": "View plans",
+  "new": "(no press beside it)",
+  "why": "A person is sent to buy a plan that would not help: any sentence with the word \u201ccredit\u201d in it brings this press.",
+  "files": [
+   "src/components/OutputContainer.jsx:827",
+   "src/components/dossier/DossierSessionNotices.jsx:60",
+   "supabase/functions/generate-narrative/index.ts:1193"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 1185,
+  "id": "U28-r247",
+  "type": "fault",
+  "kind": "error",
+  "page": "The narration",
+  "where": "A settlement\u2019s page, narration: after a narration that failed when the credits could not be given back",
+  "old": "(nothing is printed)",
+  "new": "The credits for this narration were not returned. Write to Support and give this code: {code}.",
+  "why": "The page is told that the credits did not come back, and never says so.",
+  "files": [
+   "src/store/aiSlice.js:150",
+   "src/store/aiSlice.js:404",
+   "supabase/functions/generate-narrative/index.ts:1557"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 1186,
+  "id": "U28-r251",
+  "type": "fault",
+  "kind": "wait",
+  "page": "The narration",
+  "where": "A settlement\u2019s page, narration: the wait, for nine of the twenty parts of every narration",
+  "old": "Writing opening / Writing coherenceNotes / Writing safety / Writing narrativeNotes / Writing dailyLife.dawn (.morning, .midday, .evening, .night)",
+  "new": "Writing the arrival scene / Writing what the facts leave out / Writing safety and crime / Writing a note for each page / (nothing: a narration no longer writes these five) (the count then ends at its own total)",
+  "why": "Nine of the twenty parts print an inner name, and the count runs past its own total: \u201cWriting dailyLife.dawn\u2026 (16/12)\u201d. The new names are the headings a DM then finds in the dossier.",
+  "files": [
+   "src/store/aiSlice.js:423",
+   "src/store/aiRequestLifecycle.js:10",
+   "src/store/aiSlice.js:358",
+   "supabase/functions/generate-narrative/index.ts:1876",
+   "supabase/functions/generate-narrative/index.ts:1915",
+   "src/components/dossier/DossierSessionNotices.jsx:82"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1187,
+  "id": "U28-r250",
+  "type": "fault",
+  "kind": "wait",
+  "page": "The narration",
+  "where": "A settlement\u2019s page, narration: the wait, when a part could not be written",
+  "old": "\u26a0 ${\u2026} fell back to raw (${\u2026}/${\u2026})",
+  "new": "One part keeps its simulated text ({n}/{m})",
+  "why": "It prints the part\u2019s inner name with a warning sign: \u201c\u26a0 coherenceNotes fell back to raw (4/12)\u201d.",
+  "files": [
+   "src/store/aiSlice.js:416"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1188,
+  "id": "U28-r255",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The narration",
+  "where": "A settlement\u2019s page, narration: the notice when a finished narrative is not yet saved",
+  "old": "Narrative generated but save failed. It may not persist across sessions.",
+  "new": "The narrative is written, but it is not in your account yet. This browser keeps it and tries again.",
+  "why": "Today it says the text \u201cmay not persist across sessions\u201d. The program keeps the change in this browser and sends it again by itself.",
+  "files": [
+   "src/store/aiSlice.js:507",
+   "src/store/campaignSliceShared.js:414"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1189,
+  "id": "U28-r242",
+  "type": "word",
+  "kind": "refusal",
+  "page": "The narration",
+  "where": "A settlement\u2019s page, narration: the notice when nobody is signed in",
+  "old": "Not signed in. Please log in to generate narratives.",
+  "new": "Sign in to narrate this settlement.",
+  "why": "It says the one act; the site says \u201csign in\u201d and \u201cnarrate\u201d, not \u201clog in\u201d and \u201cgenerate\u201d.",
+  "files": [
+   "src/lib/ai.js:157"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 1190,
+  "id": "U28-r248",
+  "type": "word",
+  "kind": "refusal",
+  "page": "The narration",
+  "where": "A settlement\u2019s page, narration: the notice when the settlement is not saved",
+  "old": "Save this settlement first to generate an AI narrative.",
+  "new": "Save this settlement, then narrate it.",
+  "why": "The site\u2019s own verb, and the order of the two acts.",
+  "files": [
+   "src/store/aiSlice.js:289"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1191,
+  "id": "U28-r249",
+  "type": "word",
+  "kind": "refusal",
+  "page": "The narration",
+  "where": "A settlement\u2019s page, narration: the notice when the credits do not reach",
+  "old": "Insufficient credits (need ${\u2026}, have ${\u2026}) / Insufficient credits. Need ${\u2026}, have ${\u2026}.",
+  "new": "You need {cost} {credit/credits} for this. You have {balance}.",
+  "why": "A whole sentence, in the words the chat and the workshop now use. The word \u201ccredits\u201d must stay until the press beside it stops looking for it.",
+  "files": [
+   "src/store/aiSlice.js:305",
+   "src/components/OutputContainer.jsx:827",
+   "supabase/functions/generate-narrative/index.ts:1245",
+   "supabase/functions/generate-narrative/index.ts:1380"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 1192,
+  "id": "U28-r243",
+  "type": "word",
+  "kind": "error",
+  "page": "The narration",
+  "where": "A settlement\u2019s page, narration: the notice when the service falls silent partway",
+  "old": "AI generation stalled: the server stopped responding partway through. Please try again.",
+  "new": "The narration stopped before it was finished. Try again.",
+  "why": "\u201cStalled\u201d and \u201cthe server\u201d are the program\u2019s side of it.",
+  "files": [
+   "src/lib/ai.js:228"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1193,
+  "id": "U28-r244",
+  "type": "word",
+  "kind": "error",
+  "page": "The narration",
+  "where": "A settlement\u2019s page, narration: the notice when the text comes back broken",
+  "old": "AI generation completed without a result (malformed response). Please retry. / AI generation returned an empty response (no stream). Please retry. / AI generation ended without a completion marker (truncated response): please retry.",
+  "new": "The narration did not arrive whole. Try again.",
+  "why": "Three sentences for one fault, each with a note for a programmer in brackets.",
+  "files": [
+   "src/lib/ai.js:316",
+   "src/lib/ai.js:360",
+   "src/lib/ai.js:410"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1194,
+  "id": "U28-r252",
+  "type": "word",
+  "kind": "wait",
+  "page": "The narration",
+  "where": "A settlement\u2019s page, narration: the wait before the first part arrives",
+  "old": "Summoning the scribes\u2026 / Consulting the archives\u2026 / Weaving the threads\u2026 / Polishing the prose\u2026 / Almost there\u2026",
+  "new": "Reading the settlement\u2026",
+  "why": "Five lines change places every two and a half seconds and none says what is happening; \u201cAlmost there\u2026\u201d is said while the first part is being written.",
+  "files": [
+   "src/store/aiRequestLifecycle.js:26",
+   "src/store/aiRequestLifecycle.js:27",
+   "src/store/aiRequestLifecycle.js:28",
+   "src/store/aiRequestLifecycle.js:29",
+   "src/store/aiRequestLifecycle.js:30",
+   "src/store/aiSlice.js:340"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1195,
+  "id": "U28-r253",
+  "type": "consistency",
+  "kind": "wait",
+  "page": "The narration",
+  "where": "A settlement\u2019s page, narration: the wait, for the powers",
+  "old": "Reweaving faction blurbs",
+  "new": "Writing the powers",
+  "why": "The dossier calls them powers, and \u201cfaction\u201d is a word a visitor meets nowhere else.",
+  "files": [
+   "src/store/aiRequestLifecycle.js:13"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1196,
+  "id": "U28-r254",
+  "type": "consistency",
+  "kind": "wait",
+  "page": "The narration",
+  "where": "A settlement\u2019s page, narration: the wait, for the crises",
+  "old": "Grounding the stressors",
+  "new": "Writing the crises",
+  "why": "The site calls this a crisis; \u201cstressor\u201d is the program\u2019s word.",
+  "files": [
+   "src/store/aiRequestLifecycle.js:15"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1197,
+  "id": "U28-c006",
+  "type": "consistency",
+  "kind": "wait",
+  "page": "The narration",
+  "where": "A settlement\u2019s page, narration: the wait, for two of the parts",
+  "old": "Marking signature details / Mapping the political web",
+  "new": "Writing what sets it apart / Writing the connections",
+  "why": "The dossier heads these two parts \u201cWhat sets it apart\u201d and \u201cConnections\u201d; the wait should name what the DM will find.",
+  "files": [
+   "src/store/aiRequestLifecycle.js:19",
+   "src/store/aiRequestLifecycle.js:21"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1198,
+  "id": "U28-r256",
+  "type": "word",
+  "kind": "state line",
+  "page": "The narration",
+  "where": "A settlement\u2019s page, narration: the notice when a removed narrative is not yet removed from the cloud",
+  "old": "Reverted in view but save failed. It may persist on reload.",
+  "new": "The narrative is removed here, but not from your account yet. This browser tries again.",
+  "why": "\u201cReverted in view\u201d and \u201cpersist\u201d are the program\u2019s words; the program keeps the change and sends it again by itself.",
+  "files": [
+   "src/store/aiSlice.js:966",
+   "src/store/campaignSliceShared.js:414"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1199,
+  "id": "H14-r001",
+  "type": "consistency",
+  "kind": "refusal",
+  "page": "The narration",
+  "where": "A settlement\u2019s page, narration: the notices when a narration cannot begin: the service at its limit for the day, your own limit for the day, and credits that could not be used",
+  "old": "AI generation is temporarily unavailable (daily capacity reached). No credits were charged \u2014 please try again later. / You have reached today\u2019s AI generation limit. Please try again tomorrow. No credits were charged. / Credit spend failed. Try again \u2014 no credits were charged.",
+  "new": "Narration is unavailable for now. No credits were charged. Try again later. / You have reached today\u2019s limit for narrations. No credits were charged. Try again tomorrow. / Your credits could not be used, and none were charged. Try again.",
+  "why": "\u201cAI generation\u201d, \u201cdaily capacity\u201d and \u201ccredit spend\u201d are the service\u2019s words; the page calls this a narration.",
+  "files": [
+   "supabase/functions/generate-narrative/index.ts:1193",
+   "supabase/functions/generate-narrative/index.ts:1218",
+   "supabase/functions/generate-narrative/index.ts:1368",
+   "supabase/functions/generate-narrative/index.ts:1371"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 1200,
+  "id": "U11-r024",
+  "type": "fault",
+  "kind": "state line",
+  "page": "Export dossier",
+  "where": "A settlement\u2019s page, Export dossier: the list of kinds at the top, for every settlement that is not canon; an old canon settlement keeps its four (U13-r004 is the same change). On a new settlement the PDF is then the only choice left, so the press can make it at once and the part need not open",
+  "old": "\u201cDraft Brief\u201d, \u201cCanon Dossier\u201d, \u201cTimeline Packet\u201d, \u201cCampaign State / War Room\u201d; the last two greyed, each with \u201cAvailable once the settlement is canonized.\u201d in red",
+  "new": null,
+  "why": "Of the four choices the first two print the same pages, and the other two cannot be chosen, nor can the settlement be canonized any more. The one real choice, the format, stands below them.",
+  "files": [
+   "src/components/settlement/ExportSheet.jsx:42 (which two are closed)",
+   "src/components/settlement/ExportSheet.jsx:107",
+   "src/components/settlement/ExportSheet.jsx:129",
+   "src/pdf/variants.js:32 to 104 (the first two differ only in three parts that a canon settlement alone prints)",
+   "src/foundry/moduleBuilder.js:121 (the module\u2019s own id holds the kind: keep today\u2019s default, so that a module made again takes the place of the earlier one)"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1201,
+  "id": "U11-r025",
+  "type": "word",
+  "kind": "action",
+  "page": "Export dossier",
+  "where": "A settlement\u2019s page, Export dossier: the two formats",
+  "old": "PDF Dossier / Foundry VTT Module",
+  "new": "PDF / Foundry module",
+  "why": "The page is already headed \u201cExport dossier\u201d; and a file that fails to be made is told of by these same two names (U07-r013).",
+  "files": [
+   "src/components/settlement/ExportSheet.jsx:143"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1202,
+  "id": "U11-r026",
+  "type": "word",
+  "kind": "prose",
+  "page": "Export dossier",
+  "where": "A settlement\u2019s page, Export dossier: the note under the second format",
+  "old": "A module zip: the dossier as journal pages.",
+  "new": "A zip file for Foundry VTT, with the dossier as journal pages.",
+  "why": "\u201cA module zip\u201d is shorthand; the full name of the program belongs in this sentence once.",
+  "files": [
+   "src/components/settlement/ExportSheet.jsx:157"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1203,
+  "id": "U11-r027",
+  "type": "word",
+  "kind": "wait",
+  "page": "Export dossier",
+  "where": "A settlement\u2019s page, Export dossier: the button while the file is made; the same words stand in two places no page draws now, and the page after one dossier is bought says \u201cPreparing PDF\u2026\u201d for the same wait",
+  "old": "Building PDF\u2026 / Building Module\u2026",
+  "new": "Making the PDF\u2026 / Making the Foundry module\u2026",
+  "why": "The error beside it, and the Library\u2019s, say that a file \u201cwas not made\u201d; \u201cbuilding\u201d is a second word, and \u201cModule\u201d has a stray capital.",
+  "files": [
+   "src/components/settlement/ExportSheet.jsx:196",
+   "src/components/organic/editModeVerbs.jsx:39",
+   "src/components/settlementDetail/SettlementDetailActions.jsx:79",
+   "src/components/SingleDossierSuccessPage.jsx:368"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1204,
+  "id": "U11-r028",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Export dossier",
+  "where": "A settlement\u2019s page, Export dossier: the button that makes the file; on an old canon settlement, which keeps its four kinds, it still names the kind",
+  "old": "Export Draft Brief / Export Draft Brief Module",
+  "new": "Export PDF / Export Foundry module",
+  "why": "Without the four kinds the button names what you get, in the words of the choice just above it.",
+  "files": [
+   "src/components/settlement/ExportSheet.jsx:197"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1205,
+  "id": "U11-r029",
+  "type": "order",
+  "kind": "action",
+  "page": "Export dossier",
+  "where": "A settlement\u2019s page, Export dossier: the control at the right of the heading",
+  "old": "Close",
+  "new": null,
+  "why": "It does what \u201cCancel\u201d does at the foot, so one part of the page has two words for leaving it.",
+  "files": [
+   "src/components/settlement/ExportSheet.jsx:125"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1206,
+  "id": "U11-c004",
+  "type": "look",
+  "kind": "heading",
+  "page": "Export dossier",
+  "where": "A settlement\u2019s page, Export dossier: the whole part. No picture shows it: it opens at launch",
+  "old": "The heading is 14 px in the computer\u2019s own typeface, \u201cFormat\u201d and \u201cSource\u201d are 12 px capitals, and the note under the formats is 10 px on a desk.",
+  "new": "The heading in the face and size of the page\u2019s other headings, the labels as the page draws its labels, the note at the size of the page\u2019s other notes.",
+  "why": "It is the one part of the page in another typeface, and its note is too small to read.",
+  "files": [
+   "src/components/settlement/ExportSheet.jsx:141",
+   "src/components/settlement/ExportSheet.jsx:157",
+   "src/components/settlement/ExportSheet.jsx:166",
+   "src/components/settlement/ExportSheet.jsx:225",
+   "src/components/settlement/ExportSheet.jsx:270 to 274"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1207,
+  "id": "U14-r001",
+  "type": "fault",
+  "kind": "what a press does",
+  "page": "Edit mode and the adding pages",
+  "where": "A settlement\u2019s page, a part\u2019s own editing page: \u201cSave\u201d, when the words hold a link",
+  "old": "This was not saved. Try again. (each time, for as long as the words hold a link)",
+  "new": "Words that hold a link are saved like any others: the page sends the link\u2019s address alone, and sets its two marks (a new tab, no trust back) when it prints.",
+  "why": "\u201cAdd link\u201d stands among the tools, yet a part with a link can never be saved: the page sends two marks of its own with every link, and the server takes the address alone (tried with the server\u2019s own check: with a link the words are refused, without it they are taken).",
+  "files": [
+   "src/components/editKit/EditingField.jsx:48",
+   "src/lib/sanitizeGalleryHtml.js",
+   "src/lib/dossierEdits.js:24",
+   "supabase/migrations/225_edit_mode_shared_copy.sql:262"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 1208,
+  "id": "U14-r003",
+  "type": "fault",
+  "kind": "a press that does nothing",
+  "page": "Edit mode and the adding pages",
+  "where": "A settlement\u2019s page, a part\u2019s own editing page: the bookmark, \u201cJump to\u201d",
+  "old": "Jump to / Pages",
+  "new": null,
+  "why": "The rows of pages are not drawn while a part is edited (nor while something is added), so the one line under \u201cJump to\u201d leads nowhere; \u201cCancel\u201d is the way back.",
+  "files": [
+   "src/components/organic/SectionList.jsx:58",
+   "src/components/organic/SectionList.jsx:227",
+   "src/components/organic/SectionList.jsx:353",
+   "src/components/OutputContainer.jsx:890"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1209,
+  "id": "U14-r004",
+  "type": "fault",
+  "kind": "refusal",
+  "page": "Edit mode and the adding pages",
+  "where": "A settlement\u2019s page, a part\u2019s own editing page: under a field, once its words reach 4,000 characters",
+  "old": "(nothing is said: the words past 4,000 characters stay on the page and are gone after \u201cSave\u201d)",
+  "new": "The limit is 4,000 characters. Anything past it is cut.",
+  "why": "Words typed past the limit look kept and are lost when they are saved; Sharing meets the same limit with this line (as its own row has it) and trims the words before your eyes.",
+  "files": [
+   "src/components/editKit/EditingField.jsx:18",
+   "src/components/editKit/EditingField.jsx:48",
+   "src/components/gallery/DescriptionOnPaper.jsx:68",
+   "src/components/gallery/DescriptionOnPaper.jsx:157"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1210,
+  "id": "U14-r009",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Edit mode and the adding pages",
+  "where": "A settlement\u2019s page, a part\u2019s own editing page: the words a field opens with: some tensions, and some ties and arrival scenes in settlements of five of the cultures",
+  "old": "The page prints \u201cA critical resource, stone, is running short\u2026\u201d, and the field opens with \u201cA critical resource is running short\u2026\u201d; the page prints \u201cthe head nun\u2019s silence\u201d, and the field \u201cthe senior abbess\u2019s silence\u201d.",
+  "new": "The field opens with the very words the page prints.",
+  "why": "The page mends a few of the stored words as it prints them and the field shows them unmended, so whoever changes one word and saves puts the unmended ones on the page.",
+  "files": [
+   "src/components/editKit/EditingPage.jsx:82",
+   "src/domain/editKit/partFields.js:37",
+   "src/domain/display/tensionDescriptionShown.js",
+   "src/domain/display/churchLinesElsewhere.js:166",
+   "src/components/new/tabs/OverviewTab.jsx:301",
+   "src/components/new/tabs/OverviewTab.jsx:324",
+   "src/components/new/tabs/HistoryTab.jsx:110",
+   "src/components/new/tabs/RelationshipsTab.jsx:178"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1211,
+  "id": "U14-r011",
+  "type": "fault",
+  "kind": "state",
+  "page": "Edit mode and the adding pages",
+  "where": "A settlement\u2019s page, the marks of Edit: on a phone, the gold quill beside words you changed: its hover note and spoken name",
+  "old": "Edited: readers see your words",
+  "new": "Edited by you",
+  "why": "The mark is there to say whose words these are, and that is all it can truly say: a settlement you have not shared has no readers, and those of a shared one are not given your words today (the row on a shared settlement\u2019s page).",
+  "files": [
+   "src/components/editKit/PartMarks.jsx:82"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 1212,
+  "id": "U14-c003",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Edit mode and the adding pages",
+  "where": "A settlement\u2019s page, any part whose words you have changed: words written in more than one paragraph, as the page prints them",
+  "old": "\u2026 on the river road.Its bridge is contested.",
+  "new": "Each paragraph stands on its own, as it was typed.",
+  "why": "The row on paragraphs in the Description and the editing page keeps the break when the words are saved; this page would still lose it, because it draws every paragraph inside the line (tried in a browser).",
+  "files": [
+   "src/styles/editKit.css:49"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1213,
+  "id": "U11-r007",
+  "type": "added",
+  "kind": "prose",
+  "page": "Edit mode and the adding pages",
+  "where": "A settlement\u2019s page, the pages that add an institution, a person, a crisis or a trade good: under the heading of the page, before the first field. The better cure is a way to take an added thing out again, as an added rumour is to have; then this line is not needed",
+  "old": "",
+  "new": "Once saved, what you add here cannot be taken out again. To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.",
+  "why": "Nothing on these pages says that an addition is for good, and the one way back must be made before it.",
+  "files": [
+   "src/copy/townPages.js:12 (the words of these pages)",
+   "src/components/townPages/TownAddingPage.jsx",
+   "src/components/townPages/TownPersonPage.jsx"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1214,
+  "id": "U14-r002",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Edit mode and the adding pages",
+  "where": "A settlement\u2019s page, a part\u2019s own editing page: the page\u2019s heading",
+  "old": "Current Tensions / Settlement Origin / NPC Relationships",
+  "new": "Current tensions / Settlement origin / NPC relationships",
+  "why": "On the tabs the same headings take one capital, as every heading of the site does; the editing page prints them as they are stored.",
+  "files": [
+   "src/domain/editKit/partFields.js:37",
+   "src/domain/editKit/kinds/overview.js:26",
+   "src/domain/editKit/kinds/relationships.js:16",
+   "src/components/editKit/EditingPage.jsx:241"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1215,
+  "id": "U14-r007",
+  "type": "consistency",
+  "kind": "control",
+  "page": "Edit mode and the adding pages",
+  "where": "A settlement\u2019s page, a part\u2019s own editing page: \u201cBold\u201d, \u201cItalic\u201d, \u201cUnderline\u201d, \u201cHeading\u201d and the two lists",
+  "old": "The tools look the same whether they are on or off where the writing mark stands.",
+  "new": "A tool that is on where the writing mark stands wears the black blot, as on Sharing.",
+  "why": "The same tools on the Sharing page show it, and the font, size and colour beside them do too.",
+  "files": [
+   "src/components/editKit/EditingPage.jsx:202",
+   "src/components/gallery/DescriptionOnPaper.jsx:112"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1216,
+  "id": "U14-r010",
+  "type": "consistency",
+  "kind": "hover note, spoken name",
+  "page": "Edit mode and the adding pages",
+  "where": "A settlement\u2019s page, the marks of Edit: on a desk, the gold quill of a part whose words are yours",
+  "old": "Edit ${\u2026}",
+  "new": "Edit ${\u2026}. Edited by you.",
+  "why": "On a phone the gold quill says that the words are yours; on a desk only its colour tells it, so a person who cannot see the gold, or has not met it, is told nothing.",
+  "files": [
+   "src/components/editKit/PartMarks.jsx:53",
+   "src/components/editKit/PartMarks.jsx:82"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1217,
+  "id": "U14-r012",
+  "type": "consistency",
+  "kind": "state",
+  "page": "Edit mode and the adding pages",
+  "where": "A settlement\u2019s page, the marks of Edit: the closed eye of a criminal institution and of whatever else is hidden from the start",
+  "old": "Hidden from readers to start with",
+  "new": "Hidden from readers by default",
+  "why": "Sharing says \u201chides by default\u201d for the same thing, and \u201cto start with\u201d sends the maker looking for a way to show it, which there is not.",
+  "files": [
+   "src/components/editKit/PartMarks.jsx:36",
+   "src/components/gallery/CurateMode.jsx:30 (the older form says \u201cHidden from readers, by default\u201d)"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 1218,
+  "id": "U14-r013",
+  "type": "consistency",
+  "kind": "spoken name",
+  "page": "Edit mode and the adding pages",
+  "where": "A settlement\u2019s page, History: the quill beside the heading \u201cFounding\u201d, its hover note and spoken name",
+  "old": "Edit Founding",
+  "new": "Edit the founding",
+  "why": "The quills beside the other headings read as a sentence (\u201cEdit the settlement\u201d, \u201cEdit settlement origin\u201d); this one alone keeps the heading\u2019s capital.",
+  "files": [
+   "src/components/new/tabs/HistoryTab.jsx:242"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1219,
+  "id": "U14-c001",
+  "type": "word",
+  "kind": "choice",
+  "page": "Edit mode and the adding pages",
+  "where": "A settlement\u2019s page, a part\u2019s own editing page: \u201cSize\u201d, the middle one of the three letters: its hover note and spoken name",
+  "old": "Body",
+  "new": "Medium",
+  "why": "\u201cBody\u201d is a typesetter\u2019s word; between \u201cSmall\u201d and \u201cLarge\u201d a person looks for \u201cMedium\u201d.",
+  "files": [
+   "src/components/editKit/EditingPage.jsx:49"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1220,
+  "id": "U14-r005",
+  "type": "look",
+  "kind": "control",
+  "page": "Edit mode and the adding pages",
+  "where": "A settlement\u2019s page, a part\u2019s own editing page: the four dots of \u201cColour\u201d",
+  "old": "The colour in use is a dark dot on the black blot, so the chosen one looks empty.",
+  "new": "The dot in use can be seen on its blot: a thin ring of the paper\u2019s colour round it.",
+  "why": "The black blot says which choice is on, but here it swallows the very thing chosen.",
+  "files": [
+   "src/styles/editKitPage.css:34",
+   "src/components/editKit/EditingPage.jsx:259"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1221,
+  "id": "U14-r006",
+  "type": "look",
+  "kind": "rules",
+  "page": "Edit mode and the adding pages",
+  "where": "A settlement\u2019s page, a part\u2019s own editing page: the row of tools",
+  "old": "Three upright rules part the tools, one about 42 pixels tall and two of 20.",
+  "new": "The three rules are of one height, 20 pixels.",
+  "why": "They do one job in one row, so they are drawn one way.",
+  "files": [
+   "src/styles/editKitPage.css:29",
+   "src/styles/editKitPage.css:30"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1222,
+  "id": "U14-r008",
+  "type": "look",
+  "kind": "alignment",
+  "page": "Edit mode and the adding pages",
+  "where": "A settlement\u2019s page, the marks of Edit: Overview\u2019s quarrels, Institutions and Power, where a part has an eye and no quill",
+  "old": "A lone eye stands where the quill stands on the lines above it (Overview\u2019s quarrels, Institutions), or between the two places (Power).",
+  "new": "The eye always stands in the eyes\u2019 own column, and the quill\u2019s place stays empty.",
+  "why": "Down one page the eye jumps sideways from line to line; a hand that hides several things in a row should find each eye under the last.",
+  "files": [
+   "src/styles/editKit.css:35",
+   "src/components/new/tabs/OverviewTab.jsx:305",
+   "src/components/new/tabs/InstitutionsTab.jsx:147",
+   "src/components/new/tabs/PowerTab.jsx:215"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1223,
+  "id": "U14-c002",
+  "type": "fault",
+  "kind": "prose",
+  "page": "A shared settlement\u2019s page",
+  "where": "in the Gallery and by a private link; the print and the Foundry module: a part whose words you have changed with the quill, also after \u201cUpdate shared page\u201d",
+  "old": "Readers are given the words the settlement was forged with.",
+  "new": "Readers are given your words, as on your own page, wherever the part is not hidden.",
+  "why": "The mark on your page says \u201creaders see your words\u201d, and after the press Sharing says \u201cYour shared page is up to date.\u201d, but what you write with the quill is printed on your own page alone. The server keeps it with the shared copy and sends it to no reader, and the print and the module never read it.",
+  "files": [
+   "src/components/editKit/PartMarks.jsx:98 to 124 (your words are drawn on the maker\u2019s own page alone)",
+   "src/components/editKit/PartMarks.jsx:82",
+   "src/copy/sharing.js:47",
+   "src/components/SettlementDetail.jsx:271 (the one page that is handed them)",
+   "supabase/migrations/227_readers_page_door_second.sql:226 (the copy keeps them; no reader\u2019s page is sent them)"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 1224,
+  "id": "H14-r002",
+  "type": "consistency",
+  "kind": "wait",
+  "page": "Account",
+  "where": "passing on a Founder\u2019s chair: the nine waits of that section, in the order of its buttons",
+  "old": "Working\u2026 (on every one of its nine buttons)",
+  "new": "Sending the code\u2026 / Selling the chair\u2026 / Sending the code\u2026 / Checking the code\u2026 / Stopping the transfer\u2026 / Opening Stripe\u2026 / Adding the credits\u2026 / Sending the code\u2026 / Confirming\u2026",
+  "why": "Everywhere else on the site a wait names what is being done, and here some of the nine move money.",
+  "files": [
+   "src/components/account/AccountSeatTransferPanel.jsx:178",
+   "src/components/account/AccountSeatTransferPanel.jsx:191",
+   "src/components/account/AccountSeatTransferPanel.jsx:293",
+   "src/components/account/AccountSeatTransferPanel.jsx:315",
+   "src/components/account/AccountSeatTransferPanel.jsx:345",
+   "src/components/account/AccountSeatTransferPanel.jsx:362",
+   "src/components/account/AccountSeatTransferPanel.jsx:370",
+   "src/components/account/AccountSeatTransferPanel.jsx:408",
+   "src/components/account/AccountSeatTransferPanel.jsx:427"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 1225,
+  "id": "U14-r028",
+  "type": "fault",
+  "kind": "state",
+  "page": "Behind the closed doors",
+  "where": "The Compendium, Custom content, a deity (behind its closed door): the first of the four marks above your deities",
+  "old": "Latent pantheon in every seed / Every settlement is generated with gods already latent in its seed, identical for every account. Tier never touches generation.",
+  "new": null,
+  "why": "It is no longer so: new settlements are forged with no hidden gods, only old saves still carry them, and a reader could do nothing with either.",
+  "files": [
+   "src/copy/deityAuthoring.js:105",
+   "src/copy/deityAuthoring.js:106",
+   "src/components/compendium/PantheonActivationStrip.jsx:138",
+   "src/domain/worldPulse/latentPantheon.js:10"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1226,
+  "id": "U14-r016",
+  "type": "word",
+  "kind": "refusal",
+  "page": "Behind the closed doors",
+  "where": "The Library, a settlement\u2019s destruction (opens with the Realm): under the question, when the name typed no longer matches",
+  "old": "Destroying a settlement is a one-way canon act: pass its exact name as confirmName to confirm. Nothing was changed.",
+  "new": "That is not its exact name, so nothing was destroyed.",
+  "why": "The sentence was written for a programmer (\u201cpass \u2026 as confirmName\u201d) and stands ready to be printed to the maker.",
+  "files": [
+   "src/store/settlementSliceHelpers.js:283",
+   "src/components/settlements/DestroySettlementControl.jsx:91"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1227,
+  "id": "U14-r017",
+  "type": "consistency",
+  "kind": "label",
+  "page": "Behind the closed doors",
+  "where": "The Compendium, Custom content, a deity (behind its closed door): two of the form\u2019s labels",
+  "old": "Moral axis / Order axis",
+  "new": "Alignment / Law",
+  "why": "The Compendium\u2019s open page on gods calls the same two things Alignment and Law; \u201caxis\u201d is the simulator\u2019s word.",
+  "files": [
+   "src/copy/deityAuthoring.js:32",
+   "src/copy/deityAuthoring.js:35"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1228,
+  "id": "U14-r018",
+  "type": "word",
+  "kind": "hint",
+  "page": "Behind the closed doors",
+  "where": "The Compendium, Custom content, a deity (behind its closed door): the notes under Alignment, Law and Rank",
+  "old": "Good against evil. Under a GOOD creed, institutions expose corruption and choose incorruptible successors; under an EVIL creed, corruption can take root even without organized crime. Neutral takes no side. / Law against chaos. A LAWFUL creed strengthens law and order and props a traditional ruler\u2019s mandate; a CHAOTIC creed erodes order and makes corruption more tolerated. Neutral is inert here. / The faith\u2019s reach. A MAJOR orthodoxy anchors religious authority and can tighten a realm\u2019s magic legality; MINOR worship lends modest authority; a CULT is a fringe following with little sway.",
+  "new": "Under a good god, institutions expose corruption and choose honest successors. Under an evil one, corruption can take root even without organized crime. A neutral god changes neither. / A lawful god strengthens order and a traditional ruler\u2019s right to rule. A chaotic god weakens both, and people put up with more corruption. A neutral god changes neither. / How far the faith reaches. A major god gives religion great authority and can make the law on magic stricter. A minor god gives it some, a cult very little.",
+  "why": "Capitals shout in the middle of a sentence, and \u201cinert\u201d, \u201corthodoxy\u201d and \u201cmagic legality\u201d slow a reader who only wants to choose.",
+  "files": [
+   "src/copy/deityAuthoring.js:33",
+   "src/copy/deityAuthoring.js:36",
+   "src/copy/deityAuthoring.js:39"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1229,
+  "id": "U14-r019",
+  "type": "word",
+  "kind": "prose",
+  "page": "Behind the closed doors",
+  "where": "The Compendium, Custom content, a deity (behind its closed door): under the heading of a new deity",
+  "old": "Author a god your campaign can worship. Once a DM assigns it, the axes and supported domain describe how local worship, institutions, and policy lean. Nothing is rolled; every effect is derived.",
+  "new": "A god your settlements can worship. Once it is a settlement\u2019s patron, its alignment, law and rank change that settlement.",
+  "why": "The reader is the DM, so \u201ca DM assigns it\u201d speaks past him; the rest is about the program.",
+  "files": [
+   "src/copy/deityAuthoring.js:28"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1230,
+  "id": "U14-r020",
+  "type": "word",
+  "kind": "hint, field",
+  "page": "Behind the closed doors",
+  "where": "The Compendium, Custom content, a deity (behind its closed door): the field Portfolio: its note and the example in it",
+  "old": "What the god is \u201cof\u201d, in your own words: its sacred domains, myths, the tone of its worship. Pure flavour: it rides the deity onto a settlement for display and NEVER changes the simulation. / e.g. Sunrise oaths, honest courts, and the first seed of spring.",
+  "new": "What the god is \u201cof\u201d, in your own words, with its myths and the tone of its worship. It is shown with the god and changes nothing else. / Such as \u201csunrise oaths, honest courts, and the first seed of spring\u201d",
+  "why": "One plain sentence says that the words are only shown. \u201cDomains\u201d leaves the note, since Domain is a field of its own just below, and the example is written as the form\u2019s other example is.",
+  "files": [
+   "src/copy/deityAuthoring.js:42",
+   "src/copy/deityAuthoring.js:43"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1231,
+  "id": "U14-r021",
+  "type": "word",
+  "kind": "hint",
+  "page": "Behind the closed doors",
+  "where": "The Compendium, Custom content, a deity (behind its closed door): the field Domain: its note, and four lines under \u201cWhat worship changes\u201d",
+  "old": "A one-word sphere shown beside the faith. War and conquest lower a devoted settlement\u2019s bar for war, hunt lowers it slightly, and harvest raises it. This read stays dormant until assignment and disposition channels are enabled. Any other sphere remains presentation-only. / With disposition channels active, war-domain worship lowers the settlement\u2019s bar for war (and the same for conquest, hunt and harvest)",
+  "new": "One word for what the god rules over, such as \u201csun\u201d. It is shown with the god and changes nothing else. / (the four lines are not drawn)",
+  "why": "The part of the simulator these words describe is switched off everywhere, so a domain changes nothing today; if it is switched on when this door opens, the note can say what war, conquest, hunt and harvest do.",
+  "files": [
+   "src/copy/deityAuthoring.js:46",
+   "src/domain/display/deityEffects.js:164",
+   "src/domain/worldPulse/simulationRules.js:1041"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1232,
+  "id": "U14-r022",
+  "type": "word",
+  "kind": "hint",
+  "page": "Behind the closed doors",
+  "where": "The Compendium, Custom content, a deity (behind its closed door): the note on temperament",
+  "old": "Temperament (warlike / peacelike) is derived from the moral and order axes. You don\u2019t set it.",
+  "new": "Temperament follows from alignment and law: evil and chaos make a god warlike, good and law make it peaceful.",
+  "why": "It says how, as the Compendium\u2019s open page does, in place of a pair of codes.",
+  "files": [
+   "src/copy/deityAuthoring.js:48"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1233,
+  "id": "U14-r023",
+  "type": "word",
+  "kind": "empty, hint",
+  "page": "Behind the closed doors",
+  "where": "The Compendium, Custom content, a deity (behind its closed door): under \u201cWhat worship changes\u201d, while nothing is chosen, and the line at its foot",
+  "old": "No registered living-world effect is selected. Set a moral or order axis, a rank, or a supported domain to describe how worship shapes the settlement. / Dormant until you assign this deity as a settlement\u2019s patron and the realm advances. Only then can local worship and institutions touch the substrate; domain pressure also requires disposition channels.",
+  "new": "Nothing yet. Choose its alignment, law or rank. / None of this begins until the god is a settlement\u2019s patron.",
+  "why": "\u201cRegistered living-world effect\u201d, \u201csubstrate\u201d and \u201cdisposition channels\u201d are the program\u2019s names for its own parts. A new patron lifts religion and moves the law on magic at once, so \u201cand the realm advances\u201d is true of half of it only.",
+  "files": [
+   "src/copy/deityAuthoring.js:54",
+   "src/copy/deityAuthoring.js:55"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1234,
+  "id": "U14-r024",
+  "type": "word",
+  "kind": "prose",
+  "page": "Behind the closed doors",
+  "where": "The Compendium, Custom content, a deity (behind its closed door): the lines under \u201cToward other gods\u201d and \u201cUnder a ruler\u201d",
+  "old": "Good-aligned faiths tend to consolidate with one another and direct hostility toward evil rivals. / Evil-aligned faiths contest rivals of every stripe and cooperate only transactionally. Their pacts are betrayal-priced. / A lawful creed props a traditional ruler\u2019s divine mandate. Legitimacy leans on the throne. / A chaotic creed undercuts a traditional ruler\u2019s mandate. Order answers to no crown.",
+  "new": "Good faiths stand together and turn on evil rivals. / An evil faith contests every rival, and keeps a pact only while it pays. / A lawful god upholds a traditional ruler\u2019s right to rule. / A chaotic god weakens a traditional ruler\u2019s right to rule.",
+  "why": "The same four facts in half the words, with nothing priced or consolidated.",
+  "files": [
+   "src/copy/deityAuthoring.js:59",
+   "src/copy/deityAuthoring.js:60",
+   "src/copy/deityAuthoring.js:64",
+   "src/copy/deityAuthoring.js:65"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1235,
+  "id": "U14-r025",
+  "type": "consistency",
+  "kind": "choice, empty, hint",
+  "page": "Behind the closed doors",
+  "where": "A settlement\u2019s page, Power, the gods of a settlement (behind the closed door of custom content): the choice of a patron: its empty choice, its empty page and the note on old gods",
+  "old": "No patron (latent) / No deities authored yet. Author one in the Compendium under Custom Content, then assign it here. / Gods this settlement already worships or once worshipped, kept in the campaign record. Choose one to hand it the patron seat back.",
+  "new": "None / No deities yet. Create one in the Compendium. / Gods this settlement worships or once worshipped. Choose one to make it the patron.",
+  "why": "The Forge\u2019s field for the same god takes these words in its own rows (\u201cNone\u201d, \u201cNo deities yet. Create one in the Compendium.\u201d), and \u201clatent\u201d and \u201crecord\u201d are the program\u2019s.",
+  "files": [
+   "src/copy/deityAuthoring.js:74",
+   "src/copy/deityAuthoring.js:80",
+   "src/copy/deityAuthoring.js:86"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1236,
+  "id": "U14-r026",
+  "type": "word",
+  "kind": "field, hint",
+  "page": "Behind the closed doors",
+  "where": "A settlement\u2019s page, Power, the gods of a settlement (behind the closed door of custom content): the choice of a cult and the note under it",
+  "old": "Impose a cult\u2026 / No more deities to impose / One faith per moral \u00d7 order niche, except the patron\u2019s own: impose a cult there to spark a contest for the seat. A full settlement displaces its weakest cult to make room. / No cult slot at this settlement tier. A larger settlement hosts more deities.",
+  "new": "Add a cult\u2026 / No other deities to add / A new cult takes the place of one with the same alignment and temperament. One that shares them with the patron contests the patron\u2019s place. If there is no room for another, the weakest cult leaves. / This settlement is too small to sustain a cult beneath its patron. Larger settlements hold more faiths.",
+  "why": "\u201cMoral \u00d7 order niche\u201d is a formula; and what a press removes should be said before it is pressed.",
+  "files": [
+   "src/copy/deityAuthoring.js:75",
+   "src/copy/deityAuthoring.js:76",
+   "src/copy/deityAuthoring.js:88",
+   "src/domain/events/affordanceManifest.js:537",
+   "src/domain/events/affordanceManifest.js:694"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1237,
+  "id": "U14-r027",
+  "type": "word",
+  "kind": "plan line",
+  "page": "Behind the closed doors",
+  "where": "A settlement\u2019s page, Power, the gods of a settlement (behind the closed door of custom content): what stands in place of the choice for a person whose plan does not hold it",
+  "old": "Assign a patron god to awaken the settlement\u2019s religion layer. Upgrade to premium to author and assign deities. / Your premium has lapsed. This settlement keeps its assigned faith, and you can still remove what it holds. Renew to assign again. Upgrade to premium / Deities come from your custom Compendium. Requires premium custom content.",
+  "new": "Deities of your own come with Cartographer. See Cartographer / Your Cartographer plan has ended. This settlement keeps its gods, and you can still remove them. See Cartographer / Deities of your own come with Cartographer.",
+  "why": "The plan has a name, the other pages say \u201ccomes with Cartographer\u201d, and the press that leads to it is \u201cSee Cartographer\u201d on the home page and in the account; \u201cpremium\u201d and \u201creligion layer\u201d are nobody\u2019s words.",
+  "files": [
+   "src/copy/deityAuthoring.js:90",
+   "src/copy/deityAuthoring.js:91",
+   "src/copy/deityAuthoring.js:92",
+   "src/copy/deityAuthoring.js:97",
+   "src/store/settlementDeityHelpers.js:66",
+   "src/store/settlementDeityHelpers.js:67",
+   "src/domain/events/affordanceManifest.js:517",
+   "src/domain/events/affordanceManifest.js:525"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 1238,
+  "id": "U14-r029",
+  "type": "word",
+  "kind": "heading, states, prose",
+  "page": "Behind the closed doors",
+  "where": "The Compendium, Custom content, a deity (behind its closed door): the marks above your deities that say what a god still needs",
+  "old": "Pantheon activation / Live / Dormant / Your homebrew pantheon exists in the catalogue. / Assigned to a settlement / A deity must be a settlement\u2019s patron before its worship can affect local state. / Dynamics advancing / Advance the realm so faiths contest converts and gain seats. / Until a deity is assigned and the realm advances, the pantheon stays dormant, byte-identical to a deity-free world.",
+  "new": "How a god takes effect / In effect / Not yet / (nothing) / Patron of a settlement / A god changes nothing until a settlement worships it as its patron. / Time advances / In the Realm its faith then wins and loses settlements. / (nothing)",
+  "why": "A reader needs three plain steps and which of them are done; the rest is said in the program\u2019s own terms, one of them down to its bytes.",
+  "files": [
+   "src/copy/deityAuthoring.js:102",
+   "src/copy/deityAuthoring.js:103",
+   "src/copy/deityAuthoring.js:104",
+   "src/copy/deityAuthoring.js:107",
+   "src/copy/deityAuthoring.js:108",
+   "src/copy/deityAuthoring.js:109",
+   "src/copy/deityAuthoring.js:110",
+   "src/copy/deityAuthoring.js:111",
+   "src/copy/deityAuthoring.js:112"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1239,
+  "id": "U11-r013",
+  "type": "word",
+  "kind": "hover note",
+  "page": "Behind the closed doors",
+  "where": "A settlement\u2019s page, Chronicle (opens with the Realm): on hovering over the mark \u201cEdit\u201d",
+  "old": "A change you authored",
+  "new": "A change you made",
+  "why": "\u201cAuthored\u201d is an office\u2019s word for \u201cmade\u201d; the notes on the two other marks speak plainly.",
+  "files": [
+   "src/components/new/tabs/chronicleView.js:49"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1240,
+  "id": "U11-r032",
+  "type": "word",
+  "kind": "prose",
+  "page": "Behind the closed doors",
+  "where": "A settlement\u2019s page, Faith (opens with the Realm): the line under the measures of devotion",
+  "old": "Faith runs strong here. The gods\u2019 influence is amplified \u00d71.24. / Faith is thin here. The gods\u2019 influence is dampened \u00d7{0 dot 81}.",
+  "new": "Faith runs strong here, and the gods\u2019 influence with it. / Faith is thin here, and the gods\u2019 influence with it.",
+  "why": "A multiplier is the program\u2019s own figure; no DM can use \u201c\u00d71.24\u201d at a table.",
+  "files": [
+   "src/components/settlement/faithPanelModel.js:166",
+   "src/components/settlement/faithPanelModel.js:168"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1241,
+  "id": "U11-r033",
+  "type": "word",
+  "kind": "prose",
+  "page": "Behind the closed doors",
+  "where": "A settlement\u2019s page, Faith (opens with the Realm): the last line on where devotion is heading, while it rises. Its twin, \u201cComfort drains the pews: 12{percent sign} of the town keeps no god now.\u201d, stays",
+  "old": "Crisis calls the faithful home: the unaffiliated (12{percent sign}) drift back to the temples.",
+  "new": "Crisis calls the faithful home: some who kept no god drift back to the temples.",
+  "why": "\u201cThe unaffiliated\u201d is a word of surveys, and the sentence says that all of them come back.",
+  "files": [
+   "src/components/settlement/faithPanelModel.js:236"
+  ],
+  "held": ""
+ },
+ {
+  "n": 1242,
+  "id": "U14-r030",
+  "type": "look",
+  "kind": "card",
+  "page": "Behind the closed doors",
+  "where": "Forge, a new settlement\u2019s Power (behind the closed door of custom content): the last part of the page, \u201cPatron deity\u201d",
+  "old": "A boxed card with a gold bar down its left side, its heading in small spaced capitals, and \u201cRemove\u201d in gold.",
+  "new": "A part like the others on Power: the heading in the page\u2019s own face, a hairline, the god\u2019s name and what it is on one line, \u201cRemove\u201d as the page draws a control.",
+  "why": "Every other part of the page stands on the paper with no box; this one alone is drawn as a card.",
+  "files": [
+   "src/components/settlement/DeityAssignmentPanel.jsx:60",
+   "src/components/settlement/DeityAssignmentPanel.jsx:158",
+   "src/components/OutputContainer.jsx:754"
+  ],
+  "held": ""
+ }
+]

@@ -1956,3 +1956,93 @@ otherwise.
   lines to keep. Row 721 must not go out before MEND 2's (Q).
 - 8. MIGRATION 237 is FIX 5's too: ticket numbers of any length, and a thread that is read once. The next free number
   is 238.
+
+### AB-18. THE GOVERNMENT IS NOT A POWER, SHEET 10, AND THE NAMED RE-AIMS (about 02:07 UTC, 2026-12-22)
+
+- 1. THE OWNER'S WORDS, letter for letter.
+  - 01:28 UTC: "Religion contender religious seems redundant / And arcane council dominant arcane also seems
+    redundant. Rather would it make more sense to just say council dominant arcane / Abd religion contender make more
+    sense? And all other counterparts, I want your thoughts."
+  - 01:39: "The power should be different than the government. / So in the "ruling power" at the top, replace it with
+    government / The power remains the name of the power... "the seat": religion, military, etc / Also Thieves Guild
+    should not be a power. It should be Organized Crime / What do you think?"
+  - 01:45: "And military council is not a separate power to military. Military council is a government expression of
+    the seat ruling power of military"
+  - 01:48: "And all other counterparts! You know what the typical powers are military, religion, arcane, etc. anything
+    else that implies government types are government expressions of those powers that are in rule. What are your
+    thoughts?"
+  - 01:54: "Make sure these and the rest all are organized by government expression of a power vs power. Also make
+    sure to expand to be comprehensive and exhaustive yet contained like where is the Magic King for a magic king,
+    which is a variant of royal authority with Arcane as the seat of power. / But also make sure the government type
+    is weighted rng determined by the makeup of the settlement, history that may make a settlement lean more or away
+    from an authority, crisis, defense etc. what are your thoughts and how would you make it comprehensive?"
+  - 01:56: "Add anyway should be two side by side mutually exclusive buttons that get black ink blot when chosen yes
+    and no to the question add anyway. Save in the action is the final button that adds those that are chosen. The
+    default for add anyway is no."
+  - 01:58: "Yes but the seating power filters which can be chosen, a merchants in the ruling seat wouldn't have a
+    magic king, they would have a merchant king variant."
+  - 02:01: "In addition the ruling seat, only expressed as a nudge itself, also has a preference to preferred
+    government type. Merchants would like council, nobility may like a king, etc etc."
+  - 02:02: "Change magic king to wizard king. It's a title not necessarily tied to a class"
+- 2. WHAT IS RULED FROM THEM. A power is one row with one share; the government is how the power in the seat rules and
+  stands on no list of powers; its share is added to that power's. The top of the Power page: "Government:", "The
+  seat:", "Ruler:". A place that no other power holds is held by Elders (thorp, hamlet, village) or Officials (town
+  and larger). The criminal power is Organized Crime everywhere; a thieves' guild is a house. A government is a power
+  multiplied by one of five ways of ruling: a crown, an office, a council, an assembly, a steward; every box holds a
+  name or a firm never. The seat is drawn first, by weight, from the settlement's own seed; then only that power's own
+  row is open, and the way is drawn by weight, the power's own taste one nudge among the others. What leans: the
+  powers' strength, the houses that stand, walls and garrison, the route and its wealth, magic, the past's great
+  events (drawn before the government from now on), the crisis standing. Nothing is re-rolled in a settlement already
+  saved.
+- 3. BEING MADE NOW: the complete grid of names, the map of every place in the code that reads the governing row, and
+  one build plan. Two seats follow, from cb1d721e76. Three towns, old beside new, go to the owner before anything
+  joins. Until then no other builder touches `src/components/new/tabs/PowerTab.jsx`, `powerView.js`,
+  `src/domain/dossier/powerStrata.js`, `src/pdf/sections/PowerStructure.jsx`.
+- 4. SHEET 10, a settlement's page, the second part: rows 1077 to 1242, 166 of them, sent to the owner at 01:38 and
+  filed here as `second-pass/sheet-10.json` with two tables, `OUTLOOK-LINES.md` (rows 1139 to 1153) and
+  `POWER-KINDS.md` (rows 1079 to 1103 and point 2). Rows 1082, 1084, 1088, 1094, 1096, 1098 and 1101 already carry the
+  owner's words of point 1. In the file a percent sign is written {percent sign}. HELD for a second reader: 1095,
+  1184, 1185, 1189, 1191, 1199, 1207, 1211, 1217, 1223, 1224, 1237.
+- 5. WHO BUILDS IT. 1079 to 1103: the first of the two seats of point 3. 1182 to 1199: MEND 2, as its (R). 1224: NEW
+  WORDS 13. 1207 and 1223: a builder of the server's kind; for 1223 the maker's words reach readers in place of the
+  forged words, and are held back exactly as the forged words are. The rest: two word builders, from cb1d721e76. Row
+  1138 takes over row 355 of sheet 4 and rows 701 and 702 of sheet 6.
+- 6. THE CHAIR'S NAMED RE-AIMS OF 01:21 TO 02:05, each a commit of its own, held for a second reader where they stand
+  under `tests/security`:
+  - `houseDescEyeClosed.test.jsx` line 92, `button[data-institution-link]` to `[role="link"][data-institution-link]`
+    (LINKS 1);
+  - `editTabsNpcs.test.jsx` line 115, "Key NPCs" to "NPCs" (row 645), and `editTabsRelationships.test.jsx` line 115,
+    the word of row 653 (NEW WORDS 8), and the same one word wherever another file under `tests/security` says it;
+  - `cardFocusReadsThePage.test.jsx` line 119, the person is the one whose label is the printed name or ends with it
+    after a title (FIX 4); at the join it meets the change of the same line on the no-folds lane, and takes both;
+  - `dossierDeviceCeilings.test.js`, two cells (a5b463a4c6);
+  - FIX 5's three: `hiddenPowerAnyCase.test.js` "THE COLUMNS OF A SERVED ROW (B1)";
+    `registerClassesMadeTrue.pglite.test.js` "every column of every list" and "names the labels do not hold", 31 to 0;
+  - `townPagesPersonOneDoor.test.jsx` lines 104 and 186, "Presentation" to "How they deal" and "Standing" leaves (NEW
+    WORDS 5).
+  - Outside that folder: `tests/helpers/generationForkCensus.js` GRID_END 504 to 588, the 84 rows of the two new
+    traditions (BASE 1); `tests/components/purchaseModal.test.jsx`, the two cases "held while the account is not known
+    yet", and the path taken out of its row in the allowlist (NEW WORDS 9); `tests/edgeFunctions/contracts.test.js`,
+    "returns no daily life on the narrative done payload" reads to the end of that message (MEND 2, aeb28597bb);
+    `hideGoesFirst`, its one write laid signed in (BASE 1, 8882977bfd).
+- 7. FURTHER RULINGS. Nothing folds in a dossier on a desktop or a tablet but the bookmark's "Jump to" and "Actions";
+  on a phone the list of NPCs keeps one line a person that opens at a press. An institution's name goes to its entry
+  on Institutions; the small page of a house goes when nothing reaches it, and with it row 1041 of sheet 9 and rows
+  521 to 524 and 544 of sheet 6. A thing shown to players stays shown only while it says the same; a hide always
+  stays, a hide under a power's earlier name is kept, and a closed eye closes on every road. A failed or late reading
+  is never told as a "no". A second narration that ends mostly unwritten leaves the earlier one standing; one that
+  arrived whole is kept with its settlement wherever its maker has gone. A redeem code whose checkout was turned back
+  can be used again. No page says "first survey". Two greens that are no words stay unless the owner strikes them. An
+  adding page opens on the settlement's own size, says a warning that a whole group shares once and never once an
+  entry, and asks "Add anyway?" with Yes and No, No being chosen (the owner, 01:56); "Save" in the bookmark adds all
+  that are chosen.
+- 8. STANDING, read by a second pair of eyes: LIFT 3's d1482bad7b; NEW WORDS 4's 08be1df881; MEND 2's five commits of
+  (Q), 106e176b32, 8488c81142, 286c5285e8, 6645a5f0d3, 39f37c8a39; bf3b4aa67e. NEW WORDS 11 has built its list
+  (be8cd9ed03), 32 rows and six held.
+- 9. CLOSED SINCE AB-17: FORM 1 (df544a985c), INK 1 (ad47794d99), NAMES WIRE 3 (adcbca2936), NEW WORDS 3 (29a69a1d85).
+- 10. MIGRATIONS. 238: the day, the state and the number of an account's requests are the server's own, and a ticket
+  is held to the same limits on every road (FIX 5). 239: a redeem code after a checkout that was turned back (MEND 2).
+  The next free number is 240.
+- 11. FOR THE JOIN. `src/lib/dossierEntitlements.js`: keep NEW WORDS 10's three answers and MEND 1's
+  `fetchPaidDossierSaveId`. NEW WORDS 9 takes MEND 1's lane into its own, so that the two meet there and not at the
+  join.
