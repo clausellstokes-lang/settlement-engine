@@ -16,7 +16,7 @@ Cut from fac3d07657 (lane/lists-3-2026-12-22). Lane: lane/print-1-2026-12-21. Ro
 | 1465 | already so (LISTS 3) |
 | 1466, 1467, 1470, 1475 | 2015dd0d03; each chapter's share in 044b2f4a1f and f5d2b188d5 |
 | 1468, 1469, 1472, 1473, 1474 | 67d6b07b96 (the shared parts); the shares in 044b2f4a1f, f5d2b188d5, fc5fc8beff |
-| 1471 | 67d6b07b96, 0ff4fdb377 (Overview), 044b2f4a1f, f5d2b188d5 |
+| 1471 | 67d6b07b96, 0ff4fdb377 (Overview), 044b2f4a1f, f5d2b188d5, 18cf9c156b |
 | 1476 | 2015dd0d03, f5d2b188d5 |
 | 1477, 1478, 1498 | 67d6b07b96 |
 | 1479 to 1484, 1489 to 1495, 1499, 1500 | 2015dd0d03 (1483 also e8d7a5bef4) |
@@ -84,12 +84,22 @@ Cut from fac3d07657 (lane/lists-3-2026-12-22). Lane: lane/print-1-2026-12-21. Ro
 ## TESTS RE-AIMED (the owner's signing of 19:28:49 UTC on 2026-12-20)
 
 - With their rows' commits: each pin of an old word to the row's word; the commit's own diff lists them.
-- Alone: ffb27837c7 (the printed day, the marks), 351cce1987 (what a maker's words reach: a house's raw kind, row 1500), 81ac454cae (colour budget 840 to 803, drawn runs 17 to 14, numerals 158 to 155, a good's print sites).
+- Alone: ffb27837c7 (the printed day, the marks), 351cce1987 (what a maker's words reach: a house's raw kind, row 1500), 81ac454cae (colour budget 840 to 803, drawn runs 17 to 14, numerals 158 to 155, a good's print sites), 61a834120d (the Overview's old lines).
 - Floors lowered, by what a row took away: `pdf2ReadsTheTabs` 6 to 3 (each chain prints once, 1530); `chartProportionCensus` 19 to 14 and 12 to 7 (1489, 1501, 1515).
 
 ## RED, NOT SORTED
 
-- The one run of the print's own tests on the joined lane is under way; its reds are listed here with the next commit.
+No run was made on the base. These do not read a line I changed, by their own messages:
+
+- tests/pdf: chainStateThreeSurfaces ("Magically Sustained"), legitimacyChips ("Defence"), liveWorld ("Faith & War"), journalForceNoProvenance, restoredSubsections (the Backs line of "Coaching inn"), pdfCureChainVenture (Inverworth), tailExportsPdf2Batch2 (E17/income).
+- tests/foundry: foundryWorldModule ("The River Guild"), journalMarksCrisisRows (4 income rows), journalPrintsTheTabsLeaf (Tao Hau).
+- tests/domain: crisisHooks (a lever who is a healer), summary/inlandScopePhrases.
+- tests/components: overviewIdentityRow (a rule of the style sheet).
+- tests/lint: proseNumerics (rows of OutputContainer, Devices, TownAddingPage, TownPersonPage), chainPrintSites (2).
+- tests/architecture: layerBoundaries (4 cycles, none through a file of mine), factHomesLazy (2).
+- goldenViewModel: the chair's.
+
+The two chapter builders and the word builder ran wider lists and saw more reds, on files of other lanes and on a loaded machine (timeouts among them): the one full run sorts them. The word builder's wide run did not finish, so its rows (the powers' article and number, "thorpe") are the first to look at there: tests/domain/people, tests/domain/voices, tests/generators and tests/components that name a power or a thorp.
 
 ## RESUME PLAN
 
