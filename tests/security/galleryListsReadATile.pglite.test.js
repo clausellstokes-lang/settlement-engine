@@ -262,7 +262,8 @@ describe('the tile is written with what it is made from, and by the server alone
       await worked('its Sharing fields, before the press', 0, "update public.settlements set gallery_title = 'Later', gallery_facet_culture = 'later', gallery_updated_at = now() where id = $1", [T.id]);
       expect((await tile(T.id)).title).toBeUndefined();
       await worked('a visit', 0, "select public.bump_public_view($1, 'a-viewer')", [T.slug], run(db).anon);
-      await worked('a hide', 1, "select public.set_dossier_eye($1, 'card:faction:any', true)", [T.id]);
+      const [{ k }] = await q("select public._gallery_veil_card_id('faction', $1::jsonb) as k", [JSON.stringify(T.record.powerStructure.factions[0])]);
+      await worked('a hide', 1, 'select public.set_dossier_eye($1, $2, true)', [T.id, `card:faction:${k}`]);
       await worked('a press', 1, 'select public.update_shared_page($1)', [T.id]);
       expect(await tile(T.id)).toMatchObject({ title: 'Later', population: 7, culture: T.record.config.culture });
       await worked('a press that copies nothing new', 0, 'select public.update_shared_page($1)', [T.id]);
