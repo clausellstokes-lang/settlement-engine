@@ -6,7 +6,8 @@
  *
  * AND WHAT THE MAKER HIDES STAYS HIDDEN: printed from a copy whose criminal architecture is hidden,
  * the chapter names no structure, kind of crime, criminal house or criminal power, and its
- * paragraph is the one the players' page prints, never the maker's.
+ * paragraph is the one the players' page prints, never the maker's. The chapter's reader is
+ * src/pdf/lib/viewModelBodySlices.js (`defenseSlice`), reached here through `buildViewModel`.
  */
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, render } from '@testing-library/react';

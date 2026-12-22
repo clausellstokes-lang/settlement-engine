@@ -140,6 +140,8 @@ const SITES = Object.freeze({
   // players' record at rest, the file made for players. It returns `projectShareVeil(toPublicSafe(s), writeShareVeil({}, []))`
   // unchanged, the very composition the projectShareVeil arm builds, so that arm holds it.
   'src/domain/display/playersRecordAtRest.js :: playersRecordAtRest → projectShareVeil': 'galleryVeil.js :: projectShareVeil',
+  // The rumours a maker shows: the same composition, read only for the names that stand on the page; it hands on words, no record.
+  'src/components/new/publicProseCompose.js :: liftedRumorRowsOf → projectShareVeil': 'galleryVeil.js :: projectShareVeil',
 });
 
 // ── THE TOWN AND ITS TWO RECORD STATES ─────────────────────────────────────────────────────────────────────────────
@@ -193,7 +195,7 @@ describe('C1. every producer of a players\' record under src is listed with its 
   it('the producer census (count pinned): each call site of a producer is a site listed here', () => {
     const census = callCensus(['applyVeil', 'projectShareVeil', 'sanitizeDossier', 'atRestDossier']);
     expect(census).toEqual(Object.keys(SITES).sort());
-    expect(census).toHaveLength(8);
+    expect(census).toHaveLength(9);
   });
   it('every site is held by a producer arm below, and every producer arm holds a site or is a road of one', () => {
     expect(Object.values(SITES).filter((arm) => !Object.hasOwn(PRODUCERS, arm))).toEqual([]);
@@ -212,10 +214,14 @@ describe('C1. every producer of a players\' record under src is listed with its 
     expect(writers).toHaveLength(6);
     expect(callCensus(['markVeiled'])).toEqual(['src/domain/display/galleryVeil.js :: applyVeil → markVeiled']);
   });
-  it('the carry is called at projectShareVeil\'s two returns and nowhere else (each call site, in code)', () => {
+  it('the carry is called at projectShareVeil\'s two returns, at its cut of the seat, and at the copy the page opens, and nowhere else (each call site, in code)', () => {
     expect(callSites('withVeilMarksOf')).toEqual([
       'src/domain/display/galleryVeil.js :: projectShareVeil → return withVeilMarksOf',
       'src/domain/display/galleryVeil.js :: projectShareVeil → return withVeilMarksOf',
+      // the cut of the seat makes a copy inside the same function, and the second return carries on from that copy
+      'src/domain/display/galleryVeil.js :: projectShareVeil → withVeilMarksOf',
+      // the page folds an older record's roster into a copy of what the veil returned: the copy keeps the marks
+      'src/lib/gallery.js :: sanitizeDossier → withVeilMarksOf',
     ]);
   });
 });
