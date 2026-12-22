@@ -55,7 +55,7 @@ as $$
     "part:overview.origin":    {"homes": [[]], "fields": ["settlementReason"], "eye": "block:overview.origin"},
     "part:overview.pressure":  {"homes": [[]], "fields": ["pressureSentence"], "eye": "block:overview.pressure"},
     "part:power.conflict":     {"homes": [["powerStructure"]], "fields": ["recentConflict"], "eye": "block:power.conflict", "account": "power:governance", "drawn": [["power:desk", "stabilityLens"]]},
-    "part:defense.guard":      {"homes": [["economicState", "safetyProfile"]], "fields": ["guardEffectivenessDesc"], "eye": "block:defense.guard", "copies": [["defense:posture", "posture", "field"], ["defense:posture", "terrain", "field"]]},
+    "part:defense.guard":      {"homes": [["economicState", "safetyProfile"]], "fields": ["guardEffectivenessDesc"], "eye": "block:defense.guard", "copies": [["defense:posture", "posture", "field"], ["defense:posture", "terrain", "field"], ["defense:posture", "prize", "field"]]},
     "part:defense.order":      {"homes": [["economicState", "safetyProfile"]], "fields": ["safetyDesc"], "eye": "block:defense.order", "copies": [["defense:state", "publicOrder", "field"], ["defense:state", "firstSurvey", "field"]]},
     "card:event":              {"homes": [["history", "historicalEvents"]], "fields": ["name", "description", "lastingEffects", "plotHooks"], "alone": ["name"]},
     "card:tension":            {"homes": [["history", "currentTensions"]], "fields": ["description", "plotHooks"]},
