@@ -720,7 +720,12 @@ export const createAuthSlice = (set, get) => ({
     }
   },
 
-  /** Sign out. */
+  /**
+   * Sign out. THE PAGE STAYS SIGNED IN UNTIL IT IS TRUE (NEW WORDS 13, row 949): a sign-out that failed left the sign-in
+   * in this browser while the page showed the person as signed out, and the next visit opened the account again.
+   * Resolves false when it failed, and clears nothing then; the page that asked says so.
+   * @returns {Promise<boolean>}
+   */
   authSignOut: async () => {
     // B3-2: a sign-out the person asked for drops the eviction's memory, before and after the
     // service's own SIGNED_OUT (which could otherwise land while the eviction flag is still up).
@@ -729,9 +734,11 @@ export const createAuthSlice = (set, get) => ({
       await authService.signOut();
     } catch (e) {
       console.error('Sign out error:', e);
+      return false;
     }
     forgetEvictedSave();
     get().clearAuth();
+    return true;
   },
 
   /** Send password reset email. */

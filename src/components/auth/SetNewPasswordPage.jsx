@@ -113,8 +113,8 @@ export default function SetNewPasswordPage() {
       // store's authSignOut, called as the Account page calls it), and the sign-in is reached as "Back to sign in"
       // goes, the line that the password is set carried in memory alone (passwordSetNotice.js).
       setTimeout(async () => {
-        await authSignOut?.();
-        notePasswordSet();
+        // Only a session that is truly ended goes to a sign-in that says "Sign in with the new one".
+        if ((await authSignOut?.()) !== false) notePasswordSet();
         navigate('signin');
       }, 1500);
     } catch (e) {

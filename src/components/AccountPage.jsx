@@ -102,6 +102,11 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   const campaigns = useStore(s => s.campaigns);
   const maxSaves = useStore(s => s.maxSaves());
   const authSignOut = useStore(s => s.authSignOut);
+  const [signOutFailed, setSignOutFailed] = useState(false);
+  const handleSignOut = async () => {
+    setSignOutFailed(false);
+    if ((await authSignOut()) === false) setSignOutFailed(true);
+  };
   const removeSavedSettlement = useStore(s => s.removeSavedSettlement);
   const clearSavedSettlements = useStore(s => s.clearSavedSettlements);
   const withSettlementDeletionLock = useStore(s => s.withSettlementDeletionLock);
@@ -500,7 +505,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
           campaignCount={(campaigns || []).length}
           onDeleteAllSettlements={handleDeleteAllSettlements}
           onDeleteAllCampaigns={handleDeleteAllCampaigns}
-          onSignOut={authSignOut}
+          onSignOut={handleSignOut}
           onImport={importAccountData}
           canSave={canSave}
           maxSaves={maxSaves}
@@ -547,7 +552,8 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
             showAiKeys={surveyorEntitled}
             unreadCount={operatorUnreadCount}
             onNavigateAdmin={onNavigateAdmin}
-            onSignOut={authSignOut}
+            onSignOut={handleSignOut}
+            signOutFailed={signOutFailed}
           />
           {/* Content panel. tabIndex={-1} + aria-label make it a focusable, named
               landmark; focus moves here on section change (see effect). */}

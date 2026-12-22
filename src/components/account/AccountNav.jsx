@@ -30,11 +30,13 @@
  * @param {boolean} [props.showAiKeys=true]      show the Surveyor-gated "AI & keys" row
  * @param {number} [props.unreadCount=0]         shared unopened-message count
  * @param {() => void} [props.onNavigateAdmin]   admin-panel navigator
+ * @param {() => void} [props.onSignOut]         sign out
+ * @param {boolean} [props.signOutFailed=false]  the last press did not sign the person out (row 949)
  */
 import { useMemo } from 'react';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { viewToPath } from '../../lib/routes.js';
-import { SP } from '../theme.js';
+import { SP, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import UnreadMessageBadge, { normalizeUnreadCount } from './UnreadMessageBadge.jsx';
 
@@ -69,6 +71,7 @@ export default function AccountNav({
   unreadCount = 0,
   onNavigateAdmin,
   onSignOut,
+  signOutFailed = false,
 }) {
   const isMobile = useIsMobile();
   // The support desk (T9) gets the same door to /admin, under its own name;
@@ -131,6 +134,9 @@ export default function AccountNav({
           <Button variant="ghost" size="md" fullWidth className="acct-nav__plain" style={PLAIN} onClick={onSignOut}>
             Sign out
           </Button>
+          {signOutFailed && (
+            <div role="alert" className="acct-nav__line" style={{ color: swatch.danger }}>You were not signed out. Try again.</div>
+          )}
         </div>
       )}
     </nav>
