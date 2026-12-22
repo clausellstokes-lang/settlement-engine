@@ -30,11 +30,14 @@ describe('K1: feedback and support, a page', () => {
   });
 
   test('the page draws at once in the flow: its heading, its fields; no dialog, no fixed layer, no torn paper, no Close', () => {
+    // RE-AIMED (this lane's merge of the mending lane, MEND 1 (F1)): the form is an account's, sent with its own address.
+    mocks.state.auth = { user: { id: 'u1', email: 'keeper@example.com' } };
     const { container } = render(<FeedbackWidget />);
+    mocks.state.auth = { user: null };
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.getByRole('heading', { level: 1, name: 'Support' })).toBeTruthy();
     expect(screen.getByLabelText('Message')).toBeTruthy();
-    expect(screen.getByLabelText('Email')).toBeTruthy();
+    expect(screen.queryByLabelText('Email')).toBeNull(); // anchored: the message field above
     expect(screen.getByRole('button', { name: 'Send' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /close/i })).toBeNull();
     expect(container.querySelector('[data-paper-pop]')).toBeNull();
