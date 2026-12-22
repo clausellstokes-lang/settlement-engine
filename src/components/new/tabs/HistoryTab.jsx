@@ -110,7 +110,7 @@ export function TensionRow({t, settlement}) {
         {address && <PartMarks address={address} label={v.label} eye quill={!!desc} />}</p>
       {/* THE CARD'S ONE QUOTE (S-G1; ruling 4: the History card, never the Overview's row) */}
       {typeof t==='object'&&<TensionVoice id={tensionCardId(t)} />}
-      {t.factions?.length>0&&<CommaLine items={t.factions.map((f,j)=><HistoryMentions key={j} text={f} structural/>)} />}
+      {t.factions?.length>0&&<CommaLine items={orderByName(t.factions,(f)=>f).map((f,j)=><HistoryMentions key={j} text={f} structural/>)} />}
     </Entry>
   );
 }
@@ -220,7 +220,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
 
       {/* ── CURRENT TENSIONS (most DM-relevant: first) */}
       {currentTensions.length>0&&<SectionFold id="history-tensions" head={`Current Tensions (${currentTensions.length})`}>
-        {currentTensions.map((t,i)=><TensionRow key={i} t={t} settlement={r}/>)}
+        {orderByName(currentTensions,(t)=>tensionOf(t,r).label).map((t,i)=><TensionRow key={i} t={t} settlement={r}/>)}
       </SectionFold>}
 
       {/* ── FOUNDING */}
@@ -255,3 +255,4 @@ export default React.memo(HistoryTab);
 import { printRecordOf } from '../../../domain/display/printRecord.js'; // S-E-4: one gate on every surface; at the end of the file, so no cited line moves
 import { NameOnlyCard, NameOnlyCards, isNameOnlyCard, openCardsOf } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import DieMark from '../../townPages/DieMark.jsx'; // TOWN SECOND 3, STEP 4 (iii): the die in the sheet head; at the end of the file, so no cited line moves
+import { orderByName } from '../../../design/organic/lookOrder.js'; // LISTS 2, Part 17; at the end of the file, so no cited line moves

@@ -5,6 +5,7 @@
  * proving/servicesView.js). The colours stay beside their words as the tab held them; the kit draws no colour of its own,
  * so the page reads the words alone.
  */
+import { orderByName } from '../../../design/organic/lookOrder.js';
 import { SEV_COLORS, EVENT_COLORS } from '../tabConstants';
 import { tokenCase } from '../labelLadder.js';
 import { eventHasOpenThread, timelineEntryHasOpenThread } from '../../../domain/display/historyOpenThreads.js';
@@ -101,7 +102,7 @@ export function timelineOf(h) {
       at: te.pct / 100, open: te.open, words: `${te.yearsAgo}y`,
       title: `${te.ec.label}, ${yearsAgoWords(te.yearsAgo)}${te.open?', still relevant today':''}`,
     })),
-    legend: [...new Set(eventsTimeline.map(te=>te.type))].map((type) => (ALL_EC[type]||ALL_EC.political).label),
+    legend: orderByName([...new Set(eventsTimeline.map(te=>te.type))].map((type) => (ALL_EC[type]||ALL_EC.political).label), (word) => word),
   };
 }
 
