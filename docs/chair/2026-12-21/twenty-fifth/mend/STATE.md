@@ -20,6 +20,7 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
   - (F5) one list, "Exports". Picture `F5.jpg`, with (F6). The fold's own title still reads "Exports and imports" (ruled, below).
   - (F6) the panel offers what the chosen theme allows. MEASURED: the generator did NOT refuse a force (9 towns of 12 under the
     first theme carried it), so `src/generators/steps/resolveConfig.js` drops a force of a catalogue's good the theme refuses.
+    No stored reference town reads it: none carries a forced good.
   - (F7) while the deity's door is closed: "Choose the campaign this settlement joins."
   - (F8) while the Realm's door is closed neither the links' panel nor "Import notes" is drawn; on a phone the empty folder's line
     is its first sentence alone.
@@ -27,6 +28,9 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 
 - (J) the Library's card, the chair's message of 23:55 UTC: what a link does to a settlement and the counts of changes stand behind the
   Realm's door, as the links do; no comma before a campaign's name. BUILT. Picture `J.jpg`.
+- (K) a deleted settlement takes its cover's file with it, the chair's ruling of 23:57 UTC. BUILT. HELD: SHARE. One function carries both
+  of the Library's roads (one settlement, several by "Select"): `src/components/settlements/libraryDeleteHandlers.js`, with
+  `coversOfDeleted` in `src/lib/galleryCovers.js`. Case, both roads: `tests/ui/deletedCoverLeaves.test.jsx`.
 - The chair's message of 23:29 UTC, three more, all BUILT and HELD:
   - (G) the paid buyer's return: `8b67f98d23`. MONEY.
   - (H) what one bought PDF opens: `4f76fe2366`. PLANS.
@@ -108,7 +112,7 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
   new cover. A locked settlement whose row refuses the write keeps its cover.
 - Cases: `tests/lib/galleryCovers.test.js`, `tests/ui/coverLeavesTheForm.test.jsx`.
 - `src/components/gallery/MakerSharing.jsx` is also changed on the lift and rumours-edit lanes: tried, both merge clean.
-- NOT BUILT: a settlement deleted, or moved from Public to a private link, still leaves its cover's file.
+- NOT BUILT: a settlement moved from Public to a private link keeps its cover, on the maker's row and in its file.
 
 ## TESTS RE-AIMED (the owner's signing of 19:28:49 UTC on 2026-12-20)
 
@@ -177,5 +181,5 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 ## RESUME PLAN
 
 1. Read the seat page, COMMON-TWENTY-FIFTH.md and this file.
-2. The whole list is built and pushed. What is left: the second reader's findings on (G), (H) and (I).
+2. The whole list is built and pushed. What is left: the second reader's findings on (G), (H), (I) and (K).
 3. At the join: AT THE JOIN above, and the one line under (B).

@@ -67,3 +67,27 @@ export async function coverLeavesWithShare(settlementId) {
   await leave(settlementId, before);
   return true;
 }
+
+/** The longest a delete waits to learn which files its settlements hold; past it, what the Library already knows is enough. */
+const READ_WAIT_MS = 2000;
+
+/**
+ * A SETTLEMENT DELETED TAKES ITS COVER'S FILE WITH IT (MEND 1, unit (K); the chair's ruling of 23:57 UTC on 2026-12-21). Called with
+ * the Library's rows before they are deleted; answers the act to call once the delete itself has landed, and never before. Neither
+ * half refuses: a read that fails or lingers leaves the addresses the rows carry, a removal that fails leaves the file.
+ * @param {any[]} saves the Library's rows about to be deleted
+ * @returns {Promise<() => Promise<void>>}
+ */
+export async function coversOfDeleted(saves) {
+  const rows = (saves || []).filter((s) => s && (s.gallery_image_url || s.public_slug || s.unlisted_slug));
+  const urls = new Set(rows.map((s) => s.gallery_image_url));
+  if (rows.length) {
+    let timer;
+    const late = new Promise((resolve) => { timer = setTimeout(() => resolve([]), READ_WAIT_MS); });
+    const held = await Promise.race([Promise.all(rows.map((s) => coversOf(s.id))), late]);
+    clearTimeout(timer);
+    for (const h of held) { urls.add(h?.row); urls.add(h?.served); }
+  }
+  const files = [...urls].filter(isOwnGalleryUpload);
+  return async () => { await Promise.all(files.map((url) => removeGalleryCover(url))); };
+}
