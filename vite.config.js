@@ -833,8 +833,10 @@ const lucideIconChunk = (id) => {
 // out. Misclassifying eager is harmless (stays in 'data'); a missed eager
 // edge only re-enters the closure, which the first-paint byte budget fails
 // loudly. @enforced-by tests/build/vendorPdfLazy.test.js.
+// Since 2026-12-22 the TRUE first-paint graph decides (SOURCE_EAGER_MODULES): a table that only a derived engine-shared
+// module reaches rides `data-lazy`, as that module itself rides `engine-shared-lazy` since BOOT 1.
 const EAGER_DATA = new Set(
-  [...EAGER_MODULES]
+  [...SOURCE_EAGER_MODULES]
     .filter((p) => p.startsWith(`${join(SRC, 'data')}/`))
     .map((p) => p.slice(ROOT.length)),
 );
