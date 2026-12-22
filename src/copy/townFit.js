@@ -12,6 +12,8 @@ import { formatCount } from '../domain/formatNumber.js';
 import { institutionDisplayNameShownIn } from '../domain/display/institutionDisplayNameShown.js';
 import { COMPENDIUM_DATA } from '../domain/compendium/generated/compendiumData.generated.js';
 import { RESOURCE_DATA } from '../data/goods/identity.js';
+import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js';
+import { orderByName } from '../design/organic/lookOrder.js';
 
 /** @param {string} size a size id @returns {string} the size's word, capitalised */
 const sizeWord = (size) => SIZE_LABEL[/** @type {keyof typeof SIZE_LABEL} */ (size)] || String(size || '');
@@ -33,6 +35,9 @@ export function joinWords(items, word = 'and') {
   return `${list.slice(0, -1).join(', ')} ${word} ${list[list.length - 1]}`;
 }
 
+/** The words of one list A to Z by what is printed (LISTS 1, rows 12 and 13); `joinWords` itself never sorts. @param {string[]} words */
+const aToZ = (words) => orderByName(words, (w) => w);
+
 const ROUTE_WORD = Object.freeze({
   road: 'road', isolated: 'isolated', river: 'river', port: 'port', mountain_pass: 'mountain pass', crossroads: 'crossroads',
 });
@@ -42,6 +47,13 @@ const routeWord = (route) => ROUTE_WORD[/** @type {keyof typeof ROUTE_WORD} */ (
 const terrainWord = (terrain) => String(terrain || '').replace(/_/g, ' ');
 /** @param {string} key @returns {string} */
 const resourceWord = (key) => /** @type {Record<string, { label?: string }>} */ (RESOURCE_DATA)[key]?.label || String(key || '').replace(/_/g, ' ');
+/** The resources that are ONE thing, whose name takes an article in a sentence ("a magical ley line node"); the rest are many or a stuff. */
+const ONE_THING = new Set(['deep_harbour', 'fertile_floodplain', 'ancient_grove', 'crossroads_position', 'stone_quarry', 'magical_node', 'defended_pass']);
+/** @param {string} key @returns {string} the resource as a sentence names what is wanted of it */
+const oneResource = (key) => {
+  const word = resourceWord(key).toLowerCase();
+  return ONE_THING.has(key) ? `${/^[aeiou]/.test(word) ? 'an' : 'a'} ${word}` : word;
+};
 
 /**
  * THE SIZE LINE (as drawn): one size alone is that size's word; a span that reaches the largest size is
@@ -103,19 +115,19 @@ export function reasonSentence(reason, ctx) {
     }
     case 'size-below': return `${name} ${isFor(reason)}. ${townIs(ctx)}`;
     case 'population': return `${name} needs ${formatCount(reason.needs)} people. ${ctx.townName} has ${formatCount(reason.population)}.`;
-    case 'needs-institution': return `Needs ${joinWords(reason.anyOf.map((n) => inst(n, ctx.record)), 'or')} in ${ctx.townName}.`;
+    case 'needs-institution': return `Needs ${joinWords(aToZ(reason.anyOf.map((n) => inst(n, ctx.record))), 'or')} in ${ctx.townName}.`;
     case 'route-needed': {
-      const routes = `Needs a ${joinWords(reason.anyOf.map(routeWord), 'or')} route`;
-      const land = Array.isArray(reason.orTerrain) && reason.orTerrain.length ? `, or ${joinWords(reason.orTerrain.map(terrainWord), 'or')} land` : '';
+      const routes = `Needs a ${joinWords(aToZ(reason.anyOf.map(routeWord)), 'or')} route`;
+      const land = Array.isArray(reason.orTerrain) && reason.orTerrain.length ? `, or ${joinWords(aToZ(reason.orTerrain.map(terrainWord)), 'or')} land` : '';
       return `${routes}${land}.`;
     }
     case 'route-forbidden': return `Not found on ${/^[aeiou]/.test(routeWord(reason.route)) ? 'an' : 'a'} ${routeWord(reason.route)} route.`;
-    case 'terrain-needed': return `Needs ${joinWords(reason.anyOf.map(terrainWord), 'or')} land.`;
+    case 'terrain-needed': return `Needs ${joinWords(aToZ(reason.anyOf.map(terrainWord)), 'or')} land.`;
     case 'resource-forbidden': {
-      const list = reason.resources.map(resourceWord);
+      const list = aToZ(reason.resources.map(resourceWord));
       return `${joinWords(list)} nearby ${list.length > 1 ? 'rule' : 'rules'} it out.`;
     }
-    case 'excluded-by': return `Cannot stand beside ${joinWords(reason.institutions.map((n) => inst(n, ctx.record)), 'or')}.`;
+    case 'excluded-by': return `Cannot stand beside ${joinWords(aToZ(reason.institutions.map((n) => inst(n, ctx.record))), 'or')}.`;
     case 'group-seat-held': return `Only one of its kind stands in a settlement, and ${ctx.townName} has ${inst(reason.holder, ctx.record)}.`;
     case 'magic-absent': return 'Magic does not work in this world.';
     case 'sea-needed': return 'Needs the sea.';
@@ -126,7 +138,7 @@ export function reasonSentence(reason, ctx) {
     case 'land-withholds': return 'The land here cannot support it.';
     case 'deposit-withholds': return 'Needs a deposit the land lacks.';
     case 'planar-needs-circle': return 'Needs a teleportation circle.';
-    case 'absorbed-by': return `${ctx.townName} already has its larger form, ${joinWords(reason.larger.map((n) => inst(n, ctx.record)))}.`;
+    case 'absorbed-by': return `${ctx.townName} already has its larger form, ${joinWords(aToZ(reason.larger.map((n) => inst(n, ctx.record))))}.`;
     case 'not-in-catalogue': return `${name} is not in the Compendium.`;
     default: return '';
   }
@@ -144,7 +156,7 @@ export function sizeNote(steps, townSize) {
 
 /** WHAT IT WOULD TAKE IN (as drawn). @param {ReadonlyArray<string>} names @param {Record<string, any> | null} [record] the town's record, for the door @returns {string | null} */
 export function takesInSentence(names, record) {
-  return names.length ? `Takes in ${joinWords(names.map((n) => inst(n, record)))}.` : null;
+  return names.length ? `Takes in ${joinWords(aToZ(names.map((n) => inst(n, record))))}.` : null;
 }
 
 /** THE PRESS beside the warning (the pages' builder's; named here so the words agree). */
@@ -166,15 +178,7 @@ export const FORCE_WARNING = Object.freeze({
   goodCapFull: '{town} already exports twelve goods, the most a settlement is forged with.',
   // An import's warning, parallel to the export's (the chair's form of 23:11 UTC on 2026-12-18).
   forceWarningImport: '{town} would not be forged with importing this, so parts of the town may stop adding up.',
-  // NO FOLDS, unit F2 (the twenty-fifth chair's sentence of 01:57 UTC on 2026-12-22): said once over a group's entries that do not
-  // fit, of whatever kind; the pages draw this one, and none of the four above under an entry.
-  forceWarningThese: '{town} would not be forged with these, so parts of the town may stop adding up.',
 });
-
-/** THE ONE WARNING OVER A GROUP'S ENTRIES THAT DO NOT FIT. @param {string} townName @returns {string} */
-export function groupForceWarning(townName) {
-  return FORCE_WARNING.forceWarningThese.replace('{town}', townName);
-}
 
 /**
  * The warning for a town, in its hard form where the forge itself refuses the institution.
@@ -251,14 +255,14 @@ export function crisisForceWarning(townName) {
  * @returns {string}
  */
 export function goodReasonSentence(reason, ctx) {
-  const resources = (/** @type {unknown} */ list) => joinWords((Array.isArray(list) ? list : []).map((r) => resourceWord(r).toLowerCase()), 'or');
+  const resources = (/** @type {unknown} */ list) => joinWords(aToZ((Array.isArray(list) ? list : []).map((r) => resourceWord(r).toLowerCase())), 'or');
   switch (reason.code) {
     case 'not-in-universe': return 'No trade produces this.';
     case 'already-held': return `${ctx.townName} already exports it.`;
     case 'isolated-small': return `${ctx.townName} is an isolated ${sizeLower(reason.townSize || ctx.townSize)}: nothing leaves it.`;
     case 'under-siege': return `${ctx.townName} is under siege: nothing leaves it.`;
     case 'theme': return `Outside ${ctx.townName}'s themes.`;
-    case 'no-resource': return `Needs ${resources(reason.resources)} nearby.`;
+    case 'no-resource': return `Needs ${joinWords(aToZ((Array.isArray(reason.resources) ? reason.resources : []).map(oneResource)), 'or')} nearby.`;
     case 'resource-spent': return `Nothing is left of the ${resources(reason.resources)} near ${ctx.townName}.`;
     case 'no-house-digs': return `No institution in ${ctx.townName} works the ${resourceWord(reason.resource).toLowerCase()}.`;
     case 'no-house-finishes': return `No institution in ${ctx.townName} makes it.`;
@@ -278,7 +282,7 @@ export function goodReasonSentence(reason, ctx) {
 export function goodFactSentence(fact, ctx) {
   switch (fact.code) {
     case 'cap': return FORCE_WARNING.goodCapFull.replace('{town}', ctx.townName);
-    case 'folded': return `Counted under ${fact.under}, which ${ctx.townName} already exports.`;
+    case 'folded': return `Counted under ${goodNamePrinted(fact.under)}, which ${ctx.townName} already exports.`;
     case 'by-sea-only': return `Under siege, ${ctx.townName} exports at most three goods, by sea.`;
     case 'occupied': return `Under occupation, ${ctx.townName} exports at most five goods, taxed.`;
     default: return '';
@@ -321,7 +325,7 @@ export function importReasonSentence(reason, ctx) {
  */
 export function importFactSentence(fact, ctx) {
   switch (fact.code) {
-    case 'folded': return `Counted under ${fact.under}, which ${ctx.townName} already imports.`;
+    case 'folded': return `Counted under ${goodNamePrinted(fact.under)}, which ${ctx.townName} already imports.`;
     case 'by-chance': return `One of ${ctx.townName}'s institutions may import it.`;
     default: return '';
   }

@@ -29,15 +29,16 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   saving: 'Saving\u2026',
   cancel: 'Cancel',
   add: 'Add',
-  // ONE QUESTION AN ENTRY (NO FOLDS, unit G; the owner's words of 2026-12-22): the question as drawn, its two answers
   // WHAT AN ADD COSTS, once a page, under its heading (NO FOLDS, G7; the chair's words, row 1213 of the second pass)
   addStays: 'Once saved, what you add here cannot be taken out again. To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.',
-  ask: 'Add?',
-  askAnyway: 'Add anyway?',
-  yes: 'Yes',
-  no: 'No',
+  // THE NAMES IN RED, said once at the head of a page's names (LISTS 1); only the middle words are in red
+  redKeyBefore: 'Names ',
+  redKeyRed: 'in red',
+  redKeyAfter: ' would not normally be forged in {town}.',
+  sides: 'Exports or imports', // the spoken name of the row that picks the side of trade
+  nothingChosen: 'Nothing is chosen yet.',
+  alsoAdded: 'Also added',
   size: 'Size',
-  core: 'Core',
   coreTitle: 'Always appears at this size.',
   sizes: 'Sizes',
   changes: 'What changes',
@@ -169,13 +170,16 @@ export const outranksLine = (power) => `${power} now outranks the ruler`;
 /** (6) @param {boolean} rises @param {string | null} word the new word where it changes */
 export const legitimacyLine = (rises, word) => `${rises ? PROJECTION_WORDS.legitimacyRises : PROJECTION_WORDS.legitimacyFalls}${word ? nowWord(word) : ''}`;
 
-/** THE QUESTION AS SPOKEN, with the entry's name (NO FOLDS, G1). @param {string} name @param {boolean} fits */
-export const askSpoken = (name, fits) => (fits ? `Add ${name}?` : `Add ${name} anyway?`);
+/** A NAME IN RED AS SPOKEN: the colour's meaning in words (LISTS 1). @param {string} name */
+export const notForgedSpoken = (name) => `${name}, not normally forged here`;
+/** Under "What changes", only while a name in red is chosen (LISTS 1). @param {string} town */
+export const mayStopLine = (town) => `Parts of ${town} may stop adding up.`;
 
-/** @param {string} label an export's label @returns {string} */
-export const exportLine = (label) => `Export: ${label}`;
-/** @param {string} label an import's label @returns {string} */
-export const importLine = (label) => `Import: ${label}`;
+// A good inside a run of names, as a reader would say it (LISTS 1)
+/** @param {string} label an export's printed name @returns {string} */
+export const exportLine = (label) => `${label} as an export`;
+/** @param {string} label an import's printed name @returns {string} */
+export const importLine = (label) => `${label} as an import`;
 
 /**
  * Where a `left` line of the door goes: a thing that STILL STANDS after the change and now looks odd is said under "Left as

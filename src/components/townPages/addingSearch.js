@@ -2,6 +2,7 @@ import { rankDossierObjects, isSearchActive, matchScore, foldSearchText, searchQ
 import { INSTITUTION_SERVICES } from '../../data/institutionServices.js';
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { SEARCH_HELD_ROWS } from '../../domain/dossier/dossierSearchWords.js';
+import { compareNames } from '../../design/organic/lookOrder.js';
 
 /**
  * THE ROWS THE SEARCH'S TABLE HOLDS BACK (the chair's ruling of 00:16 UTC on 2026-12-20, point 1; the search's own list stands in
@@ -37,7 +38,8 @@ export function rankAddingRows(rows, query, namesOf, textOf = () => [], held = (
     const score = Math.max(...typed.map((t) => matchScore({ names: namesOf(row).filter(Boolean), text: [] }, t)));
     if (score !== MATCH.NONE) hits.push({ score, order, raw: row });
   });
-  hits.sort((a, b) => b.score - a.score || a.order - b.order);
+  // the best match first; equal matches A to Z by the name printed, the first of a row's names (LISTS 1)
+  hits.sort((a, b) => b.score - a.score || compareNames(namesOf(a.raw)[0] || '', namesOf(b.raw)[0] || '') || a.order - b.order);
   return hits.map((h) => h.raw);
 }
 
