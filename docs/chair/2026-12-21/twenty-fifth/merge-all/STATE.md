@@ -113,7 +113,7 @@ Every red read one by one. What the merge broke is cured (the Compendium's searc
 read an older line was re-aimed where the later row is plain. The rest are pins overtaken by a later row, or stand on the words base's list. Besides those under RED, NOT SORTED:
 - `editCorpusRatchet` A1 and A2 (63 rows stored, 147 now; its later cases were not run to the end), `engineBundleReplay` 3 (525 rows stored, 609 now): stored towns, the chair's.
 - `landingFixtureForgeRoad` 2: the script that makes the home page's sample does not lay the ground's seat, as the store does. For the chair, before the sample is made again.
-- `aiOutputSchemaBundle.freshness` 1: `lookOrder.js`, a leaf with no import, rides in a server bundle since the lists are put in order in `src/domain`.
+- `aiOutputSchemaBundle.freshness` 1: `lookOrder.js` (it reads `plainLetters.js` alone) rides in a server bundle since the lists are put in order in `src/domain`.
 - `seatChainHolder` 9, `patronageStyledTitle` 1 (births of their seeds); `governmentNameTwinPage127` 3 (a list A to Z follows the name; the rumours' draw reads it).
 - `overviewHeadRows` 2: the case plants the older field of the government's name; the page reads the ground's.
 - `houseNamesPrimitives` 11, `bar2ServicesRows` SV4, `servicesExcludeHolds`, `supplyLineWordSurfaces`, `houseWork`, `mendSmallTruths` F4, `generalStateProseDesk`, `w2FixData12Rows` 2,
@@ -125,7 +125,10 @@ read an older line was re-aimed where the later row is plain. The rest are pins 
   (`cardPowerLine`), `galleryByMaker` through `withSummaries`, the two rows of `noGreenWords`, the Guide's controls.
 - `tests/security` whole, and the clashing files with those that name a clashed file, in parts.
 - The server functions' shared engine, made once by `npm run build:edge-shared` from 45ab18df4e: a83f387f9c. A later change of a source file it holds asks for it again.
-- The three gates and the build; the site opened once more from the build at a2c3f18e32: every page the order names, no error in the console.
+- The three gates and the build at 96d924e1ec: green. The site opened once more from that build: every page the order names, no error in the console.
+- THE HOOKS DID NOT RUN from 742ff84a73 (13:36) to 96d924e1ec: the work moved to linked trees where the package install had not made the hooks' folder, and git then passes
+  them by without a word. Nobody asked for that and no flag was used. The push hook's three gates were run by hand at 3b910853a9 and at 96d924e1ec, green both times; the
+  tips pushed between were not gated. The folder stands since; the commit of this line and its push went through both hooks.
 
 ## WHERE TO GO ON
 - Nothing is left of the order. The chair's: the reds above, the stored towns, the samples of the home page and About, the presumed-things register.
