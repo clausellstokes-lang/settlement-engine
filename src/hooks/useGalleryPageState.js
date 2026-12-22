@@ -24,10 +24,12 @@ import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 export const NOT_AVAILABLE = 'This settlement is not available.';
 // (56): the page's title on every road on which a settlement does not open (the chair's order of 12:38 UTC on 2026-12-16)
 export const NOT_OPEN_TITLE = 'This settlement is unavailable';
-export const SHARE_LINK_NOT_AVAILABLE = 'This link is unavailable. Shared maps and campaigns are under development.';
+export const SHARE_LINK_NOT_AVAILABLE = 'Its maker may have stopped sharing it or made a new link. Shared maps and campaigns are under development.';
+/** The same line once shared maps and campaigns open: its first sentence stays, the second goes (NEW WORDS 4, row 264). */
+export const SHARE_ENDED = 'Its maker may have stopped sharing it or made a new link.';
 /** The longest a settlement's open is waited for before it is the same as any other that does not open. */
 export const OPEN_WAIT_MS = 20000;
-const notOpenLine = () => (doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? SHARE_LINK_NOT_AVAILABLE : NOT_AVAILABLE);
+const notOpenLine = () => (doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? SHARE_LINK_NOT_AVAILABLE : SHARE_ENDED);
 /** A read that settles within OPEN_WAIT_MS or is refused. */
 const waited = (promise) => {
   let timer;

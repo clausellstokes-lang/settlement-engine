@@ -9,7 +9,7 @@ import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { resolveSettlementTerrain } from '../../domain/resolveTerrain.js';
 import { setSharedDossierMeta } from '../../lib/seoDossier.js';
 import { setViewStateTitle } from '../../lib/seo.js';
-import { NOT_OPEN_TITLE, SHARE_LINK_NOT_AVAILABLE } from '../../hooks/useGalleryPageState.js';
+import { NOT_OPEN_TITLE, SHARE_ENDED, SHARE_LINK_NOT_AVAILABLE } from '../../hooks/useGalleryPageState.js';
 import { backgroundImageUrl } from '../../config/pageBackgrounds.js';
 
 /** (56) the Gallery's own painting, under the page of a settlement that does not open */
@@ -143,7 +143,7 @@ export default function GalleryDetail({
   // the same two presses. Never a word of an error: the shared link's line while both share doors are closed, else the page's own.
   if (error || !dossier) {
     // the title on every road; while both share doors are closed, the shared link's line under it (the chair's ruling of 13:05 UTC)
-    const line = error === SHARE_LINK_NOT_AVAILABLE ? SHARE_LINK_NOT_AVAILABLE : null;
+    const line = error === SHARE_LINK_NOT_AVAILABLE || error === SHARE_ENDED ? error : null;
     return (
       <div className="gv-page sg gv-gone">
         <div className="gv-ground gv-gone__ground" aria-hidden="true" style={{ backgroundImage: GALLERY_PAINTING }} />

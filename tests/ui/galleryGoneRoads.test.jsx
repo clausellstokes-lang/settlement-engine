@@ -71,7 +71,7 @@ vi.mock('../../src/components/PublicDossierView.jsx', () => ({ default: ({ dossi
 
 import GalleryPage from '../../src/components/GalleryPage.jsx';
 import { DOOR } from '../../src/lib/underDevelopment.js';
-import { NOT_OPEN_TITLE, SHARE_LINK_NOT_AVAILABLE } from '../../src/hooks/useGalleryPageState.js';
+import { NOT_OPEN_TITLE, SHARE_ENDED, SHARE_LINK_NOT_AVAILABLE } from '../../src/hooks/useGalleryPageState.js';
 import { applyDocumentHead } from '../../src/lib/seo.js';
 import { setSharedDossierMeta } from '../../src/lib/seoDossier.js';
 
@@ -130,7 +130,7 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
-for (const [doors, open, line] of [['both share doors closed (today)', null, SHARE_LINK_NOT_AVAILABLE], ['both share doors open', [DOOR.SHARE_MAPS, DOOR.SHARE_CAMPAIGN], null]]) {
+for (const [doors, open, line] of [['both share doors closed (today)', null, SHARE_LINK_NOT_AVAILABLE], ['both share doors open', [DOOR.SHARE_MAPS, DOOR.SHARE_CAMPAIGN], SHARE_ENDED]]) {
   describe(`M-GONE, ${doors}`, () => {
     test('presence controls: a settlement still shared opens at its own address, public and by link', async () => {
       H.open = open;

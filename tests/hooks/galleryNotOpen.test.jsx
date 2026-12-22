@@ -45,7 +45,7 @@ vi.mock('../../src/store/index.js', () => ({
   ),
 }));
 
-import { useGalleryPageState, NOT_AVAILABLE, SHARE_LINK_NOT_AVAILABLE, OPEN_WAIT_MS } from '../../src/hooks/useGalleryPageState.js';
+import { useGalleryPageState, NOT_AVAILABLE, SHARE_ENDED, SHARE_LINK_NOT_AVAILABLE, OPEN_WAIT_MS } from '../../src/hooks/useGalleryPageState.js';
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -74,7 +74,7 @@ async function outcome(road) {
 }
 
 describe('(55) one outcome on every road that does not open a settlement', () => {
-  for (const [state, want] of [['both share doors open', NOT_AVAILABLE], ['both share doors closed', SHARE_LINK_NOT_AVAILABLE]]) {
+  for (const [state, want] of [['both share doors open', SHARE_ENDED], ['both share doors closed', SHARE_LINK_NOT_AVAILABLE]]) {
     test(`${state}: every road ends in the same words, never an error's`, async () => {
       doors.closed = state.endsWith('closed');
       const seen = {};
