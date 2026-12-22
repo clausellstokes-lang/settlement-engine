@@ -1085,13 +1085,12 @@ export const en = Object.freeze({
     galleryView:       'The Gallery could not be shown.',
     // Fold seams (quintuple fold): literals migrated off components so the
     // error-copy ratchet (tests/lint/errorCopyBaseline.test.js) stays honest.
-    chronicleFail:      'The chronicler set down the pen before this entry was ready. Try once more.',
-    corpusDeclined:     'The draft was declined.',
-    corpusEmpty:        'The draft produced no usable prose to stage.',
-    corpusUnavailable:  'The Corpus Factory draft is unavailable right now.',
+    chronicleFail:      'The chronicle was not written. Try again.',
+    corpusDeclined:     'No lines were drafted. Try again.',
+    corpusEmpty:        'No lines were drafted. Describe them in other words, then try again.',
     // Vision V-N (V-26a): the Interview follow-on surfaces its transport failure through
     // the register (the setPendingError path), one voice with the analyst's sibling.
-    interviewUnavailable: 'No interview can be taken down right now. Try again in a little while.',
+    interviewUnavailable: 'The question was not answered. Try again.',
     // SB5 (error-copy burn-down): gallery + draft-export literals migrated off
     // their components so the ratchet keeps shrinking toward zero.
     reportSendFail: 'Report could not be sent.',
@@ -1150,7 +1149,7 @@ export const en = Object.freeze({
     decisionChanged:     'This decision had changed, so your answer was not recorded. Open Decisions again.',
     answerNotRecorded:   'Your answer was not recorded. Try again.',
     proposalReceiptMissing: 'Your answer was not confirmed. Reload the page to see what was recorded.',
-    canonRecoveryOpenFail: 'The recovery check could not be opened. No command was retried.',
+    canonRecoveryOpenFail: 'The check did not go through. Try again.',
     worldClockStartFail: 'The realm could not be canonized. Try again.',
     namingFail:          'That name was not saved. Try again.',
     // THE CIVILITY REFUSALS (DESIGN_PROFILE_IMAGE.md §9). Polite and

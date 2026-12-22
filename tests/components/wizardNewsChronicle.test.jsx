@@ -171,7 +171,7 @@ describe('WizardNewsPanel chronicle', () => {
     render(<WizardNewsPanel campaign={campaignWith(SKEWED_FEED)} />);
     fireEvent.click(screen.getByRole('button', { name: /chronicle/i }));
     // C2 (bar 18): the failure copy now speaks in the register (errors.chronicleFail).
-    expect(await screen.findByText(/set down the pen/i)).toBeTruthy();
+    expect(await screen.findByText(/^The chronicle was not written\. Try again\.$/)).toBeTruthy();
     const button = screen.getByRole('button', { name: /chronicle/i });
     expect(button.disabled).toBe(false);
     expect(appendSpy).not.toHaveBeenCalled();
