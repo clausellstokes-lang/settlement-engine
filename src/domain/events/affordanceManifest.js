@@ -712,6 +712,17 @@ const VETO_PROSE = {
   credit_nothing_to_lend: () => 'The granary holds nothing above the reserve floor. There is nothing to lend.',
 };
 
+/** The refusal sentence alone, or '' where no sentence is written for the code (the drain's own
+ *  codes for a settlement that is gone or asleep, and for a malformed entry).
+ * @param {string|null|undefined} code
+ * @param {string} [detail]
+ * @returns {string}
+ */
+export function vetoSentence(code, detail = '') {
+  const f = VETO_PROSE[String(code || '')];
+  return f ? f(String(detail || '')) : '';
+}
+
 /** The DM-facing refusal sentence for a veto warning. Falls back to the terse
  *  eager message shape for unknown codes (fail-open on prose, never on law).
  * @param {string|null|undefined} code
@@ -719,8 +730,7 @@ const VETO_PROSE = {
  * @returns {string}
  */
 export function vetoProse(code, detail = '') {
-  const f = VETO_PROSE[String(code || '')];
-  return f ? f(String(detail || '')) : `The change was refused (${code}${detail ? `: ${detail}` : ''}).`;
+  return vetoSentence(code, detail) || `The change was refused (${code}${detail ? `: ${detail}` : ''}).`;
 }
 
 /** Verb families for the browse rail, in display order. */

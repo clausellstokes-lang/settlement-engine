@@ -2,8 +2,8 @@
  * PerspectiveStandings.jsx — DESK-4: "the world as X believes it".
  *
  * One settlement picked as the OBSERVER; every relation it holds phrased in
- * plain language, each term carrying its explainer (tooltips via aria-label —
- * the churn-badge idiom, never a bare jargon word). HONESTLY BELIEF-SCOPED:
+ * plain language; a line has no spoken name of its own, so its own words are
+ * what is read aloud. HONESTLY BELIEF-SCOPED:
  * the war edges and treaty roles are the realm's own public facts (the same
  * warStatus / treatyDocument reads the War and Trade doors already render);
  * the BELIEVED half (what the observer privately models about its neighbours)
@@ -29,18 +29,10 @@ import { BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, INK, MUTED, SECOND, SP
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
-const TERM_HELP = Object.freeze({
-  siege: 'A live siege from the war ledgers: a public fact of the realm.',
-  coalition: 'March-mates in the same named war, read from the war edges.',
-  treaty: 'A standing treaty document; the role word is the ledger\'s own.',
-  belief: 'What this settlement privately believes: its own scouts and rumors, not necessarily the truth. DM knowledge.',
-});
-
 function Line({ kind, children }) {
   const mobile = useIsMobile();
   return (
     <div
-      aria-label={TERM_HELP[kind]}
       style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5, display: 'flex', gap: 6 }}
     >
       <span style={{ color: kind === 'belief' ? GOLD : SECOND, fontWeight: 900, flexShrink: 0 }}>•</span>

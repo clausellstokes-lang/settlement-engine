@@ -73,6 +73,6 @@ describe('WarResolveSection', () => {
 
   test('an empty roster renders the calm empty note (no crash)', () => {
     render(<WarResolveSection campaign={{ settlementIds: [] }} saves={[]} nameById={new Map()} />);
-    expect(screen.getByText(/reads each settlement's morale/i)).toBeTruthy();
+    expect(screen.getByText('Add a settlement to this campaign to see how it bears a war.')).toBeTruthy();
   });
 });

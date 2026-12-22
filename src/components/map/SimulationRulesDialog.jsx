@@ -4,7 +4,7 @@ import { Eye, Settings2, X } from 'lucide-react';
 import { useStore } from '../../store/index.js';
 import {
   SIMULATION_RULE_PRESETS, normalizeSimulationRules, worldProgressionOf, } from '../../domain/worldPulse/simulationRules.js';
-import { validateSimulationProfile } from '../../domain/worldPulse/simulationProfile.js';
+import { RULE_SWITCH_NAMES, validateSimulationProfile } from '../../domain/worldPulse/simulationProfile.js';
 import { isPublicOutcome } from '../../domain/worldPulse/pulseHelpers.js';
 import { DomainRows, EngineWaves, WorldLawAxes } from './SimulationRulesAxes.jsx';
 import {
@@ -59,14 +59,14 @@ const MIGRATION_OPTIONS = [
 // trade, migration, faith, war, and ambition moved UP into the tri-state
 // domain rows; the approval flag moved up into the "Who decides" axis.
 const TOGGLES = [
-  ['emergentEventsEnabled', 'Surprise events'],
-  ['stressorsEnabled', 'Lasting troubles'],
-  ['npcAgencyEnabled', 'NPC agency'],
-  ['factionCompetitionEnabled', 'Powers'],
-  ['populationDynamicsEnabled', 'Population'],
-  ['resourceDriftEnabled', 'Resources'],
-  ['tierDriftEnabled', 'Towns rise and fall in size'],
-  ['institutionLifecycleEnabled', 'Institution lifecycle'],
+  ['emergentEventsEnabled', RULE_SWITCH_NAMES.emergentEventsEnabled],
+  ['stressorsEnabled', RULE_SWITCH_NAMES.stressorsEnabled],
+  ['npcAgencyEnabled', RULE_SWITCH_NAMES.npcAgencyEnabled],
+  ['factionCompetitionEnabled', RULE_SWITCH_NAMES.factionCompetitionEnabled],
+  ['populationDynamicsEnabled', RULE_SWITCH_NAMES.populationDynamicsEnabled],
+  ['resourceDriftEnabled', RULE_SWITCH_NAMES.resourceDriftEnabled],
+  ['tierDriftEnabled', RULE_SWITCH_NAMES.tierDriftEnabled],
+  ['institutionLifecycleEnabled', RULE_SWITCH_NAMES.institutionLifecycleEnabled],
 ];
 
 // The §11 preset grid: the four control-layer presets. The legacy trio

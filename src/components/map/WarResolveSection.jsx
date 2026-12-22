@@ -153,7 +153,7 @@ export default function WarResolveSection({ campaign, saves = [], nameById }) {
   const atPeace = ordered.filter(s => !s.atWar);
 
   if (signals.length === 0) {
-    return <EmptyNote lead="War & Resolve reads each settlement's morale once a campaign holds settlements." />;
+    return <EmptyNote lead="Add a settlement to this campaign to see how it bears a war." />;
   }
 
   return (

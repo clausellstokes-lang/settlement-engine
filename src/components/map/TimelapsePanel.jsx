@@ -13,27 +13,11 @@
  * A new lazy chunk (mounted in RealmInspector under Suspense). Zero eager.
  */
 
-/*
- * §69.3 PROSE-LEAK ALLOWANCE — DM-TOOL TIER, recorded in-file as the ruling requires.
- * The scrubber's readout IS the control: the tick it names is the frame the
- * slider is parked on.
- *
- * §69.3 splits the tiers: a raw engine tick counter is ALLOWED on a DM-facing
- * instrument, where the number is the control the DM operates, and FORBIDDEN on
- * player, public and PDF surfaces, which cure to the calendar phrase
- * (src/domain/display/humanizeEngineTokens.js).
- *
- * This record is LOAD-BEARING, not decorative: tests/copy/proseLeak.test.js parses
- * the line below, exempts exactly that many hits of that class in this file, and
- * reds both ways — if the file grows one more, and if the allowance outlives the
- * sites it was granted for.
- * prose-leak-allowance: tick 1
- */
-
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { History, ChevronLeft, ChevronRight, Radio, Download } from 'lucide-react';
 import { useStore } from '../../store/index.js';
 import { buildTimelineTrack, frameAtTick, trackSettlementIds, settlementTimeline, serializeTimelapseClip } from '../../domain/display/timelineTrack.js';
+import { tickCalendarDetailLabel } from '../../domain/display/humanizeEngineTokens.js';
 import { BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, INK, MUTED, SECOND, SP, sans, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { slugify } from '../../kernel/slugify.js';
@@ -119,7 +103,7 @@ export default function TimelapsePanel({ campaign, nameFor }) {
           <ChevronLeft size={15} />
         </Button>
         <div style={{ flex: 1, textAlign: 'center', minWidth: 0 }}>
-          <div style={{ color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 900 }}>tick {activeFrame ? activeFrame.tick : '–'}</div>
+          <div style={{ color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 900 }}>{activeFrame ? tickCalendarDetailLabel(activeFrame.tick) : '–'}</div>
           <div style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.micro, mobile) }}>{idx + 1} of {frames.length}</div>
         </div>
         <Button variant="ghost" size="sm" aria-label="Later tick" disabled={idx >= frames.length - 1} onClick={() => goto(idx + 1)} style={{ minHeight: undefined, padding: 2 }}>
@@ -140,7 +124,7 @@ export default function TimelapsePanel({ campaign, nameFor }) {
       <div data-testid="timelapse-frame-summary" style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.micro, mobile), lineHeight: 1.5, padding: SP.xs, background: CARD, border: `1px solid ${BORDER2}` }}>
         {activeFrame && activeFrame.pulses.length > 0
           ? <>Struck: {struckNames.join(', ')}{activeFrame.pulses.length > 3 ? ` +${activeFrame.pulses.length - 3}` : ''}. </>
-          : 'A quiet advance. '}
+          : 'A quiet week. '}
         <span style={{ color: SECOND, fontWeight: 800 }}>{grew} grew · {fell} declined.</span>
       </div>
 
@@ -165,10 +149,10 @@ export default function TimelapsePanel({ campaign, nameFor }) {
       )}
 
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
-        <Button variant="ghost" size="sm" onClick={onExportClip} aria-label="Export the timelapse as a deterministic clip (JSON frame sequence)">
-          <Download size={12} /> Export clip
+        <Button variant="ghost" size="sm" onClick={onExportClip}>
+          <Download size={12} /> Export history (JSON)
         </Button>
-        <span style={{ fontSize: chromeFontSize(FS.micro, mobile), color: MUTED }}>A replayable frame sequence: no video, just the history itself.</span>
+        <span style={{ fontSize: chromeFontSize(FS.micro, mobile), color: MUTED }}>A plain file of these weeks, for your own tools.</span>
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 5, color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.micro, mobile) }}>

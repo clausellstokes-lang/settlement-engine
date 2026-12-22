@@ -41,6 +41,13 @@ describe('WarCausalBrief — mount', () => {
     expect(lane.textContent.toLowerCase()).toContain('peace reasons now present');
   });
 
+  test('a reason is its own sentence alone, with no name of the program before it', () => {
+    const world = worldWith({ war: { revanchism: 'Old wounds unforgotten' }, peace: { spheres_understanding: 'Each keeps to its own' } });
+    const { getByTestId } = render(<WarCausalBrief worldState={world} partyId="a" foeId="b" />);
+    const lines = [...getByTestId('war-causal-brief').querySelectorAll('li')].map((li) => li.textContent);
+    expect(lines).toEqual(['●Old wounds unforgotten', '●Each keeps to its own']);
+  });
+
   test('the irony line reads "this war is dying" once enough peace reasons land (IRONY_DYING_AT = 3)', () => {
     const world = worldWith({
       war: { grievance: 'g' },

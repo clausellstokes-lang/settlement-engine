@@ -12,26 +12,11 @@
  * Lazy: the auspice domain module is dynamic-imported on demand, so its advance
  * engine stays off the first-paint closure.
  */
-/*
- * §69.3 PROSE-LEAK ALLOWANCE — DM-TOOL TIER, recorded in-file as the ruling requires.
- * The omen beat's gutter stamp is the DM's index into a THROWAWAY future run;
- * the number is how the DM lines a glimpsed beat up against the real realm.
- *
- * §69.3 splits the tiers: a raw engine tick counter is ALLOWED on a DM-facing
- * instrument, where the number is the control the DM operates, and FORBIDDEN on
- * player, public and PDF surfaces, which cure to the calendar phrase
- * (src/domain/display/humanizeEngineTokens.js).
- *
- * This record is LOAD-BEARING, not decorative: tests/copy/proseLeak.test.js parses
- * the line below, exempts exactly that many hits of that class in this file, and
- * reds both ways — if the file grows one more, and if the allowance outlives the
- * sites it was granted for.
- * prose-leak-allowance: tick 1
- */
 
 import { useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { MUTED, INK, BODY, BORDER, GOLD_DEEP, AMBER_DEEP, sans, FS, SP, R } from '../theme.js';
+import { tickCalendarDetailLabel } from '../../domain/display/humanizeEngineTokens.js';
 import Card from '../primitives/Card.jsx';
 import Button from '../primitives/Button.jsx';
 import Badge from '../primitives/Badge.jsx';
@@ -42,12 +27,15 @@ const SPANS = [
   ['one_month', 'A month'], ['one_season', 'A season'], ['one_year', 'A year'],
 ];
 
+/** @param {string} text */
+const sentenceCase = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+
 /** @param {{ tick: any, headline: string }} b */
 function Beat({ b, tone }) {
   const mobile = useIsMobile();
   return (
     <li style={{ display: 'flex', gap: SP.sm, alignItems: 'baseline', fontFamily: sans, fontSize: FS.sm, color: tone || BODY, margin: `${SP.xs}px 0` }}>
-      <span style={{ color: MUTED, fontSize: chromeFontSize(FS.xs, mobile), minWidth: 44 }}>{b.tick != null ? `Tick ${b.tick}` : '–'}</span>
+      <span style={{ color: MUTED, fontSize: chromeFontSize(FS.xs, mobile), minWidth: 44 }}>{b.tick != null ? sentenceCase(tickCalendarDetailLabel(b.tick)) : '–'}</span>
       <span>{b.headline}</span>
     </li>
   );
@@ -118,7 +106,7 @@ export default function AuspicePanel({ campaign }) {
         <div>
           {omen.counts.major + omen.counts.notable + omen.counts.crossroads === 0 && (
             <p style={{ fontFamily: sans, fontSize: FS.sm, color: MUTED, margin: 0 }}>
-              The omens are quiet. The season ahead looks to pass without upheaval.
+              Nothing of note lies ahead in that time.
             </p>
           )}
           {omen.major.length > 0 && (

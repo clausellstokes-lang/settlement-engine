@@ -1,5 +1,5 @@
 import { infoModeOf, politicalAutonomyOf, realmMagicIsMundane, worldProgressionOf, } from '../../domain/worldPulse/simulationRules.js';
-import { domainState } from '../../domain/worldPulse/simulationProfile.js';
+import { RULE_SWITCH_NAMES, domainState } from '../../domain/worldPulse/simulationProfile.js';
 import { BODY, BORDER2, CARD, FS, GOLD_BG, INK, MUTED, SP, sans } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -366,15 +366,15 @@ export function DomainRows({ draft, advanceBlocked, onSetDomain }) {
 // perfect_delayed news rung). A custom config carries none of these keys ⇒ every
 // toggle reads off by default (absent ⇒ the gate's `=== true` is false).
 const ENGINE_WAVES = [
-  ['momentumEnabled', 'Momentum', 'Great undertakings gather their own momentum, and resist being lightly undone.'],
-  ['navalEnabled', 'Sea lanes', 'Fleets carry war and trade across open water.', 'map'],
-  ['interventionEnabled', 'Intervention', 'Foreign powers take sides in other realms’ succession fights.', 'war'],
-  ['settlementLifecycleEnabled', 'New & lost steadings', 'Fresh settlements are founded, and broken ones are abandoned or resettled.'],
-  ['peaceEngineEnabled', 'Causes of war and peace', 'Wars begin and end for stated reasons, and can be talked back down.', 'war'],
-  ['supplyWebWarfareEnabled', 'Supply-line war', 'Armies strangle each other’s supply lines, not only their walls.', 'war'],
-  ['upswingArcsEnabled', 'Recovery and boom', 'Ruined places rebuild, and fortunate ones flower into boom years.'],
-  ['resourceDynamicsEnabled', 'Resource discovery', 'New veins are struck, and worked-out ones run dry.'],
-  ['constructiveFlowsEnabled', 'Aid and generosity', 'Neighbours send aid, credit, and refuge when crisis strikes.'],
+  ['momentumEnabled', RULE_SWITCH_NAMES.momentumEnabled, 'Great undertakings gather their own momentum, and resist being lightly undone.'],
+  ['navalEnabled', RULE_SWITCH_NAMES.navalEnabled, 'Fleets carry war and trade across open water.', 'map'],
+  ['interventionEnabled', RULE_SWITCH_NAMES.interventionEnabled, 'Foreign powers take sides in other realms’ succession fights.', 'war'],
+  ['settlementLifecycleEnabled', RULE_SWITCH_NAMES.settlementLifecycleEnabled, 'Fresh settlements are founded, and broken ones are abandoned or resettled.'],
+  ['peaceEngineEnabled', RULE_SWITCH_NAMES.peaceEngineEnabled, 'Wars begin and end for stated reasons, and can be talked back down.', 'war'],
+  ['supplyWebWarfareEnabled', RULE_SWITCH_NAMES.supplyWebWarfareEnabled, 'Armies strangle each other’s supply lines, not only their walls.', 'war'],
+  ['upswingArcsEnabled', RULE_SWITCH_NAMES.upswingArcsEnabled, 'Ruined places rebuild, and fortunate ones flower into boom years.'],
+  ['resourceDynamicsEnabled', RULE_SWITCH_NAMES.resourceDynamicsEnabled, 'New veins are struck, and worked-out ones run dry.'],
+  ['constructiveFlowsEnabled', RULE_SWITCH_NAMES.constructiveFlowsEnabled, 'Neighbours send aid, credit, and refuge when crisis strikes.'],
 ];
 
 const WAVE_WAR_LOCK = 'A wartime dynamic: light War first, and this wakes with it.';

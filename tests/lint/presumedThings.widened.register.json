@@ -775,18 +775,6 @@
   ],
   "src/components/map/PerspectiveStandings.jsx": [
    [
-    "war",
-    "root",
-    "A live siege from the war ledgers: a public fact of the realm.",
-    "e08a6c9de90a3d72"
-   ],
-   [
-    "war",
-    "root",
-    "March-mates in the same named war, read from the war edges.",
-    "575f1096a9068677"
-   ],
-   [
     "siege",
     "word",
     "is besieged by ",
