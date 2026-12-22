@@ -13,33 +13,57 @@ Files: 244, 250, 252. All of it is HELD for READER 1 (252: READER 4 beside it).
   b5249e7a59, f1d33cce33 (4) a stored key has a known provider, a length and an active account; its re-aim first.
   e9aaedc254, 8a17cd8ca9, 1087ec4523 (5) the count of a map's imports is the server's own; its two re-aims after it.
   227bad051b (1, more; READER 4 beside READER 1) a settlement made active is answered with the true count.
+  25e0159d36 (3, more; READER 4) two cases: a stopped account's number, and the fifty-first referral.
 - (1), (3) and (7) tried with sessions at once on a scratch Postgres 16 holding the whole chain.
 - 250_the_counts.sql, each unit a commit, red on the base and green with its lines; theCounts.pglite.test.js.
   d85162d8a3 (1) the night's count is grouped by the word it writes.
   349a7970e2 (2) the trend reports read numbers alone where they add and average.
   ae9f3050b9 (3) the saves and the credit spends are counted where they are kept.
   737383d652 (4) a limit in the settings is read whatever its size.
+- 252_seats_transfers.sql, HELD for READER 1 and READER 4, each unit a commit, red on the base and green with its lines; seatsTransfers.pglite.test.js
+  (35 cases). No switch is touched.
+  cc2bc1a08d (A) the invited person sees the invitation.
+  0c398d69c2 (B) an ended pay page puts the transfer back where it can begin again.
+  388b8a365c (B2) so does a pay page that never opened.
+  2519b12f5d (C) a code is marked as given by the right code alone.
+  95cf5dcd35 (D) a seat passes to an active account that holds none.
+  964a04a5b2 (D2) a seat keeps the day its holder paid for it.
+  64f3663a4e (E) a reversal gives back what the transfer moved.
+  109fbec3ba (F) the calls of one buyer are answered one after the other.
+  ee85dd7fce (G) the payout of a finished transfer alone, and a held one in credits once a day.
+  0c4618e0aa (H) the payout of a finished transfer alone is chosen again.
+  95298f8f5d (I) a seat sold back is paid when its payment stands, and a held one once a day.
+  fb02ad33fc (K) every seat of the person is released.
+  7d475ca6c0 (L) a seat given back for abandonment ends its plan.
+  44d54dea17 (M) an address is named by one open transfer.
+- 252 with sessions at once on a scratch Postgres 16: one buyer's two calls, a transfer's end beside its buyer's own purchase in both orders, and ends,
+  purchases, reversals and refunds of nine transfers together: one seat to a person, and no session stops another.
 - (250) 20,000 ordinary events of eight kinds: the night's count and every report answer the same rows before and after.
-- Every line of both files has a plant that reds its case, taken out.
-- f9a6d5071b and the merge after it: the server ground (7db15a069c, 071a692849). No clash; none of its files states a function of 244 or 250.
+- Every line of the three files has a plant that reds its case, taken out.
+- f9a6d5071b and the merge after it: the server ground (7db15a069c, 071a692849). No clash; none of its files states a function of 244, 250 or 252.
 
 ## WAITING
-- 252 (C): its points and READER 1's SQL come by message.
+- What a reader sends back. Every unit ordered is built.
+- 232 to 242 are this lane's from now on (FIX 5 is closed), each cure a commit of its own.
 
 ## RED AND WHY
 - migrationSequenceAll "gapless", docCounts, architectureFreshness, migrationRehearsal: by the migrations' number; the holes close at the join.
+- On the bare ground (071a692849) as here: terrainReadSingleSource, moduleScopeCwdRatchet A4, netCurrentExtractorAnchor, testRatchet's owner-gated row.
 
 ## FOR STRIKING
 - 244 (1), (6): the two functions' search path gains pg_temp in the text of the file (111 set it on the live ones already).
 - 244 (3) an empty number is no try. (6) a refused name reads "That name is reserved", which the page already reads.
 - 250 (1) a word is written to 200 letters at most in the night's count. (3) a save is a settlement put in the Library that day; one deleted
   since leaves the count. (4) a limit past an integer is read as the largest one.
+- 252, four lines beside READER 1's draft: (B2) the move is written in the transfer's record; (D) the new holder's profile is held first, as (F) holds
+  it; (D2) a reversal gives the first holder the day of their own payment back; (K) the line of descent carries the name of its own seat.
 
 ## RE-AIMED, BY THE CHAIR'S WORD
 - b5249e7a59 surveyorProbeTierSql: a stand-in for account_is_active in its own small schema; no assertion moved.
 - 8a17cd8ca9 serverOwnedColumns: a map's import is counted by the server's call; the count stays 1.
 - 1087ec4523 hostedDefaultGrants, the list to 212: one row more, bump_map_import(text).
 - a95d852974 hostedDefaultGrants, the visitor's USER set: 54 to 53, digest 00d084a9ef11.
+- 767faa2bad referralFunnelTelemetry, the migrations that write the referral tables: 244_limits.sql beside 107 (red from d88ca31e81 to it).
 
 ## SIGNED BY THE SEAT
 - tests/lint/.migration-searchpath-baseline.json: two rows out (reactivate_free_settlement, update_external_name), as the guard asks.
@@ -51,4 +75,4 @@ Files: 244, 250, 252. All of it is HELD for READER 1 (252: READER 4 beside it).
 ## RESUME PLAN
 1. Read SEAT-FIX-8.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; work at this lane's tip.
 2. The words of A, B and C are in the second chair's and READER 1's messages; ask the second chair for them again.
-3. Next: 252 (C), the last; cure what READER 1 and READER 4 find, each in a commit of its own.
+3. Every unit is built and pushed; cure what READER 1 and READER 4 find, in 232 to 242 as well, each in a commit of its own.
