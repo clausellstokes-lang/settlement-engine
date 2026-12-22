@@ -3,7 +3,7 @@
  * V9, one food ledger, was withdrawn by the chair's ruling V12 and is not built here):
  *  - V8 THE CRIME'S HEAD: "lacks a single controlling authority" beside one criminal power whose first seat is a person of
  *    the roster: the note says the power answers to one head and rival gangs contest its ground.
- *  - V10 two narrower safety lines: the smuggling hook whose load "arrives" under a siege takes its twin; "organized
+ *  - V10 two narrower safety lines: the smuggling hook whose load "arrives" took a twin under a siege (SIEGE 1: no longer); "organized
  *    crime has a limited foothold" where no criminal house stands reads "has found no foothold".
  * Births of the census's own seeds (CENSUS-3 seedcfg.mjs :: cfgFor); every cured pair red at 6cf555801, kept pairs green.
  */
@@ -34,13 +34,14 @@ const textOf = (seed) => {
 // [seed, what must not print, what prints instead]
 const CURED = [
   ['r2r-city-15', 'lacks a single controlling authority', "The Thieves' Guild answers to one head and holds routes and territories, but rival gangs contest its ground: no single authority rules all crime here."],
-  ['r2s-under_siege-metropolis-0', 'Someone wants to know what it is before it arrives.', 'The smugglers have gone quiet since the siege closed the roads, and someone wants to know what their last load was.'],
   ['r2r-thorp-12', 'organized crime has a limited foothold', 'Petty theft is the primary risk; organized crime has found no foothold.'],
 ];
 // [seed, a true sibling that must still print]
 const KEPT = [
   ['r2r-city-5', 'lacks a single controlling authority'], // two criminal powers
   ['r2r-town-18', 'Someone wants to know what it is before it arrives.'], // no siege
+  // RE-AIMED (SIEGE 1; the owner's word of 02:36 UTC on 2026-12-22): a siege does not stop smuggling, so the line stands as drawn
+  ['r2s-under_siege-metropolis-0', 'Someone wants to know what it is before it arrives.'],
   ['r2r-town-33', 'Petty theft is the primary risk; organized crime has a limited foothold.'], // a criminal house stands
   ['r2r-city-58', 'Petty theft is the primary risk; organized crime has a limited foothold.'], // gambling halls (the Defense tab: semi-organized)
 ];
