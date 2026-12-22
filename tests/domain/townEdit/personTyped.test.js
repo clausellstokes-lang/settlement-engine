@@ -38,7 +38,7 @@ describe('(PT) the maker\'s own words on a person\'s lines', () => {
     ['goal', 'short', 'Mend the north wall before the rains', (c) => c.goal.short],
     ['goal', 'long', 'Raise a grandchild who never has to fish', (c) => c.goal.long],
     ['secret', null, 'Buried a stranger under the smokehouse floor', (c) => c.secret.what],
-    ['presentation', null, 'Smells of brine and woodsmoke; laughs too loudly', (c) => c.presentation.impression],
+    ['presentation', null, 'Smells of brine and woodsmoke; laughs too loudly', (c) => c.presentation.behaviour],
     ['hook', null, 'Wants someone to find out who keeps cutting the nets', (c) => c.plotHooks[0]],
   ];
   test('each line takes the maker\'s words, printed as written at the option\'s place; nothing the delta does not list changes', () => {

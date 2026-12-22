@@ -20,7 +20,7 @@
 // and its plural); the Grove Circle is every culture's plain cell. No house of its peoples' own word was admitted. The
 // East-African-inspired culture the same, and its highland people's two words: Katama (the royal seat), Gebeya (the market square).
 export const HOUSE_NAMES_BY_CULTURE = Object.freeze({
-  'Druid Circle': Object.freeze({ plain: 'Grove Circle', arabic: 'Grove Circle', east_asian: 'Grove Circle', mesoamerican: 'Grove Circle', south_asian: 'Grove Circle', steppe: 'Grove Circle', latin: 'Grove Circle', germanic: 'Grove Circle', slavic: 'Grove Circle', greek: 'Grove Circle', norse: 'Grove Circle', west_african: 'Grove Circle', east_african: 'Grove Circle' }),
+  'Druid Circle': Object.freeze({ plain: 'Grove circle', arabic: 'Grove circle', east_asian: 'Grove circle', mesoamerican: 'Grove circle', south_asian: 'Grove circle', steppe: 'Grove circle', latin: 'Grove circle', germanic: 'Grove circle', slavic: 'Grove circle', greek: 'Grove circle', norse: 'Grove circle', west_african: 'Grove circle', east_african: 'Grove circle' }),
   'Daily markets': Object.freeze({ south_asian: 'Daily bazaars' }),
   'District markets (5-10)': Object.freeze({ south_asian: 'District bazaars' }),
   'Annual fair': Object.freeze({ east_asian: 'Temple fair', south_asian: 'Temple fair' }),

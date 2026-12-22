@@ -51,8 +51,8 @@ describe('the projection', () => {
       'Elder Council: influence 47 to 41, now strong',
       'Religion: influence 40 to 46, now dominant',
       'Most influence: Religion',
-      'Risk to the seat: contested',
-      'Religion now outranks the ruler',
+      'The seat: now contested',
+      'Religion: now above the ruler',
       'Legitimacy falls',
     ]);
     // taken back: the shares and words return, the most influence returns, the risk returns, legitimacy rises
@@ -60,7 +60,7 @@ describe('the projection', () => {
       'Elder Council: influence 41 to 47, now dominant',
       'Religion: influence 46 to 40, now strong',
       'Most influence: Elder Council',
-      'Risk to the seat: holding',
+      'The seat: now holding',
       'Legitimacy rises',
     ]);
   });
@@ -71,7 +71,7 @@ describe('the projection', () => {
       'Town Mayor: influence 31 to 24, now significant',
       'Merchants: influence 18 to 25, now strong',
       'Most influence: Merchants',
-      'Merchants now outranks the ruler',
+      'Merchants: now above the ruler',
     ]);
     expect(backsProjection(city, pushRulerHouse(city).after)).toEqual([
       // MEASURED ON THE WORDS BASE (the births lane and the crime lane both moved these lines): the merged tree's own figures
@@ -91,10 +91,10 @@ describe('the projection', () => {
         return `${n}: influence ${was.power} to ${r.power}${was.powerLabel !== r.powerLabel && r.powerLabel ? `, now ${r.powerLabel.toLowerCase()}` : ''}`;
       }));
       const ra = rulerRiskOf(town)?.label; const rb = rulerRiskOf(after)?.label;
-      expect(lines.includes(`Risk to the seat: ${String(rb).toLowerCase()}`)).toBe(!!ra && !!rb && ra !== rb);
+      expect(lines.includes(`The seat: now ${String(rb).toLowerCase()}`)).toBe(!!ra && !!rb && ra !== rb);
       const va = powersAboveRulerOf(town); const vb = powersAboveRulerOf(after);
-      expect(lines.filter((l) => l.endsWith(' now outranks the ruler'))).toEqual(
-        [...b.keys()].filter((n) => vb.includes(n) && !va.includes(n)).map((n) => `${n} now outranks the ruler`),
+      expect(lines.filter((l) => l.endsWith(': now above the ruler'))).toEqual(
+        [...b.keys()].filter((n) => vb.includes(n) && !va.includes(n)).map((n) => `${n}: now above the ruler`),
       );
       const la = town.powerStructure.publicLegitimacy; const lb = after.powerStructure.publicLegitimacy;
       expect(lines.some((l) => l.startsWith('Legitimacy falls'))).toBe(lb.score < la.score);
@@ -114,14 +114,14 @@ describe('the projection', () => {
     const dropped = contenders.filter((n) => standOf(b.get(n)) === 'none');
     expect(dropped.length).toBeGreaterThan(0);
     const out = backsProjection(town, quiet);
-    for (const n of dropped) expect(out).toContain(`${n} no longer contends for the seat`);
+    for (const n of dropped) expect(out).toContain(`${n}: no longer a contender for the seat`);
     const back = backsProjection(quiet, town);
-    for (const n of dropped) expect(back).toContain(standOf(a.get(n)) === 'could' ? `${n} could now contend for the seat` : `${n} now contends for the seat`);
+    for (const n of dropped) expect(back).toContain(standOf(a.get(n)) === 'could' ? `${n}: could now contend for the seat` : `${n}: now a contender for the seat`);
   });
 
   test('where nothing changes, one line says so', () => {
     for (const town of TOWNS) {
-      expect(backsProjection(town, structuredClone(town))).toEqual(["Nothing changes in the town's powers."]);
+      expect(backsProjection(town, structuredClone(town))).toEqual(['Nothing changes among the powers.']);
     }
   });
 
@@ -145,11 +145,11 @@ describe('the projection', () => {
     const power = (t, n) => t.powerStructure.factions.find((f) => f.faction === n).power;
     expect(power(s, 'Military')).toBeGreaterThan(power(s, 'City Council'));
     const lines = backsProjection(s, result.town.settlement);
-    expect(lines).not.toContain('Military now outranks the ruler');
-    expect(lines.filter((l) => l.endsWith(' now outranks the ruler'))).toEqual(
+    expect(lines).not.toContain('Military: now above the ruler');
+    expect(lines.filter((l) => l.endsWith(': now above the ruler'))).toEqual(
       [...pageRows(result.town.settlement).keys()].filter((n) => n !== 'City Council'
         && power(s, n) <= power(s, 'City Council') && power(result.town.settlement, n) > power(result.town.settlement, 'City Council'))
-        .map((n) => `${n} now outranks the ruler`),
+        .map((n) => `${n}: now above the ruler`),
     );
   });
 
@@ -160,13 +160,13 @@ describe('the projection', () => {
     expect(powersAboveRulerOf(village).includes(rivals[0].faction) || powersAboveRulerOf(village).includes(rivals[1].faction)).toBe(false);
     const one = structuredClone(village);
     one.powerStructure.factions.find((f) => f.faction === rivals[0].faction).power = 99;
-    expect(backsProjection(village, one).filter((l) => l.endsWith(' now outranks the ruler'))).toEqual([`${rivals[0].faction} now outranks the ruler`]);
+    expect(backsProjection(village, one).filter((l) => l.endsWith(': now above the ruler'))).toEqual([`${rivals[0].faction}: now above the ruler`]);
     const two = structuredClone(one);
     two.powerStructure.factions.find((f) => f.faction === rivals[1].faction).power = 98;
-    expect(backsProjection(village, two).filter((l) => l.endsWith(' now outranks the ruler')).sort()).toEqual(
-      [`${rivals[0].faction} now outranks the ruler`, `${rivals[1].faction} now outranks the ruler`].sort(),
+    expect(backsProjection(village, two).filter((l) => l.endsWith(': now above the ruler')).sort()).toEqual(
+      [`${rivals[0].faction}: now above the ruler`, `${rivals[1].faction}: now above the ruler`].sort(),
     );
     // the one that already stood above: no line for it
-    expect(backsProjection(one, two).filter((l) => l.endsWith(' now outranks the ruler'))).toEqual([`${rivals[1].faction} now outranks the ruler`]);
+    expect(backsProjection(one, two).filter((l) => l.endsWith(': now above the ruler'))).toEqual([`${rivals[1].faction}: now above the ruler`]);
   });
 });

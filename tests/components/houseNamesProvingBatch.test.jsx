@@ -42,8 +42,8 @@ const townOf = (culture) => ({
 });
 /** RE-AIMED (row 535): the house's name keeps one capital. [culture, the word printed, the word never printed] */
 const CASES = /** @type {const} */ ([
-  ['latin', 'Grove Circle', 'Druid circle'], ['south_asian', 'Grove Circle', 'Druid circle'], ['mixed', 'Grove Circle', 'Druid circle'],
-  ['celtic', 'Druid circle', 'Grove Circle'], [null, 'Druid circle', 'Grove Circle'],
+  ['latin', 'Grove circle', 'Druid circle'], ['south_asian', 'Grove circle', 'Druid circle'], ['mixed', 'Grove circle', 'Druid circle'],
+  ['celtic', 'Druid circle', 'Grove circle'], [null, 'Druid circle', 'Grove circle'],
 ]);
 /** @param {string} text @param {string} word */
 const count = (text, word) => text.split(word).length - 1;

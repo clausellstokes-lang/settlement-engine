@@ -157,19 +157,19 @@ describe('U1b (3): U1\'s residue in its words (SOUTH ASIAN BUILD 2; E-157 point 
   // (e): "Druid Circle" prints "Grove Circle" in five of the six, a row of each culture's commit): a culture of the six whose
   // row is built prints "Grove Circle"; one not yet built, and the Celtic-inspired, print the seam's label.
   test('the house\'s name as the town prints it: "Grove Circle" in the five and in a culture of the six whose row is built, the seam\'s label in the rest of the six and with no culture', () => {
-    for (const culture of FIVE) expect(houseNameShownIn('Druid Circle', town(culture))).toBe('Grove Circle');
-    for (const culture of SIX) expect(houseNameShownIn({ name: 'Druid Circle' }, town(culture))).toBe(GROVE_BUILT_IN_SIX.includes(culture) ? 'Grove Circle' : 'Druid Circle');
-    expect(houseNameShownIn('Druid Circle', {})).toBe('Druid Circle');
+    for (const culture of FIVE) expect(houseNameShownIn('Druid Circle', town(culture))).toBe('Grove circle');
+    for (const culture of SIX) expect(houseNameShownIn({ name: 'Druid Circle' }, town(culture))).toBe(GROVE_BUILT_IN_SIX.includes(culture) ? 'Grove circle' : 'Druid circle');
+    expect(houseNameShownIn('Druid Circle', {})).toBe('Druid circle');
     expect(houseNameShownIn('Merchant guilds (15-40)', sa)).toBe('Merchant guilds'); // the seam's own label stands
   });
 });
 
 describe('THE DOOR (N-8 point 4, N-11 point 2): one table keyed by the stored name and the culture, with the blend\'s plain column', () => {
   test('a blend prints the plain column; a culture with no cell, the six and a record with no culture print the seam\'s label', () => {
-    expect(houseNameShownIn('Druid Circle', town('mixed'))).toBe('Grove Circle');
+    expect(houseNameShownIn('Druid Circle', town('mixed'))).toBe('Grove circle');
     expect(houseNameShownIn('Merchant guilds (15-40)', town('mixed'))).toBe('Merchant guilds');
-    expect(houseNameShownIn({ name: 'Druid Circle', id: 'x' }, town('south_asian'))).toBe('Grove Circle');
-    expect(HOUSE_NAMES_BY_CULTURE['Druid Circle']).toEqual({ plain: 'Grove Circle', arabic: 'Grove Circle', east_asian: 'Grove Circle', mesoamerican: 'Grove Circle', south_asian: 'Grove Circle', steppe: 'Grove Circle', west_african: 'Grove Circle', east_african: 'Grove Circle', ...Object.fromEntries(GROVE_BUILT_IN_SIX.map((c) => [c, 'Grove Circle'])) }); // RE-AIMED 2026-12-14, N-39 point 3 (e) (NAMES ROWS BUILD 6); RE-AIMED (CULTURES WIRE 1): the West- and East-African-inspired cells
+    expect(houseNameShownIn({ name: 'Druid Circle', id: 'x' }, town('south_asian'))).toBe('Grove circle');
+    expect(HOUSE_NAMES_BY_CULTURE['Druid Circle']).toEqual({ plain: 'Grove circle', arabic: 'Grove circle', east_asian: 'Grove circle', mesoamerican: 'Grove circle', south_asian: 'Grove circle', steppe: 'Grove circle', west_african: 'Grove circle', east_african: 'Grove circle', ...Object.fromEntries(GROVE_BUILT_IN_SIX.map((c) => [c, 'Grove circle'])) }); // RE-AIMED 2026-12-14, N-39 point 3 (e) (NAMES ROWS BUILD 6); RE-AIMED (CULTURES WIRE 1): the West- and East-African-inspired cells
   });
   // NARROWED 2026-12-13 by NAMES ROWS BUILD 2, as the chair's N-26 point 3 rules and signs (a case narrowed, no expected value
   // of the product moved): two rows print one name in one culture only where they are rungs of one catalogue family

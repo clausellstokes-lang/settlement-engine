@@ -248,7 +248,7 @@ describe('SEARCH 1 (W1): the table is measured by the catalogue', () => {
     for (const tier of Object.values(institutionalCatalog)) for (const shelf of Object.values(tier)) for (const name of Object.keys(shelf)) houses.add(name);
     const services = new Set(Object.values(INSTITUTION_SERVICES).flatMap((menu) => Object.keys(menu)));
     expect({ rows: SEARCH_WORD_GROUPS.length, houses: houses.size, housesHeld: [...houses].filter(holds).length, services: services.size, servicesHeld: [...services].filter(holds).length })
-      .toEqual({ rows: 113, houses: 282, housesHeld: 251, services: 854, servicesHeld: 219 });
+      .toEqual({ rows: 113, houses: 282, housesHeld: 251, services: 854, servicesHeld: 220 });
   });
 
   it('no common word is one its group\'s own words already hold, and none stands twice', () => {

@@ -25,7 +25,7 @@ import { resolveSettlementCulture } from '../resolveCulture.js';
 import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 import { INCOME_DISPLAY_NAMES } from './incomeDisplayName.js';
-import { institutionHouseLabel } from './institutionDisplayName.js';
+import { HOUSE_LABEL_WORDS, institutionEarlierLabel, institutionHouseLabel } from './institutionDisplayName.js';
 // THE NAMES' SEAM (SOUTH ASIAN BUILD 3; the chair's N-17 point 8 (b)): the door's table, the lines a renamed house needs and
 // a face's role word that follows it, each in a data file of its own, the names' seat's to write; read here.
 import { HOUSE_NAMES_BY_CULTURE } from '../../data/houseNamesByCulture.js';
@@ -208,6 +208,9 @@ export function houseNameShownIn(instOrName, record) {
   return typeof cell === 'string' && cell ? cell : label;
 }
 
+/** @type {Readonly<Record<string, readonly string[]>>} a house's culture cells as they read before their capitals changed */
+const EARLIER_CELL_FORMS = Object.freeze({ 'Druid Circle': Object.freeze(['Grove Circle']) });
+
 /** Every culture key a town can carry: the six, the five, the chosen (CULTURES WIRE 1), and the blend. */
 const EVERY_CULTURE = Object.freeze([...CHURCH_WORD_CULTURES, 'arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe', 'west_african', 'east_african', 'mixed']); // CULTURES WIRE 1
 
@@ -220,7 +223,11 @@ export function houseNameFormsOf(instOrName) {
   const label = institutionHouseLabel(instOrName);
   if (!label) return [];
   const row = Object.hasOwn(HOUSE_NAMES_BY_CULTURE, storedNameOf(instOrName)) ? HOUSE_NAMES_BY_CULTURE[storedNameOf(instOrName)] : {};
-  return [...new Set([label, ...Object.values(row), ...EVERY_CULTURE.map((culture) => houseNameShownIn(instOrName, { config: { culture } }))])];
+  // A HOUSE IS KNOWN BY ITS EARLIER NAMES TOO: the label before the new words, and a cell's earlier capitals
+  // and where the label itself was respelled (rows 533 and 535), the stored name it printed as before
+  const stored = storedNameOf(instOrName);
+  const earlier = [institutionEarlierLabel(instOrName), ...(Object.hasOwn(HOUSE_LABEL_WORDS, stored) ? [stored] : []), ...(EARLIER_CELL_FORMS[stored] || [])];
+  return [...new Set([label, ...earlier, ...Object.values(row), ...EVERY_CULTURE.map((culture) => houseNameShownIn(instOrName, { config: { culture } }))])];
 }
 
 /**

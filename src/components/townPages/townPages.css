@@ -125,12 +125,17 @@
   overflow: hidden; field-sizing: content; min-height: 2rem; box-shadow: inset 0 -1px 0 var(--_hairline); }
 .tp-line-edit:focus { outline: none; box-shadow: inset 0 -2px 0 var(--_ink); }
 .tp-line-edit:disabled { color: var(--_ink-secondary); }
-.tp-roll--roles { max-height: 18rem; overflow-y: auto; }
+.tp-roll--roles { max-height: 18rem; overflow-y: auto; margin-bottom: 1rem; }
+/* the list fades at its foot while there is more below it (the second pass's row 429) */
+.tp-roll--more { -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 3rem), transparent); mask-image: linear-gradient(to bottom, black calc(100% - 3rem), transparent); }
 
 /* A NEW PERSON'S NAME AND ITS DIE IN ONE ROW (TOWN SECOND 2, STEP 3; the owner's order of 03:29 UTC on 2026-12-20: the die
    "stands in the same row as the name"): the line takes the row, the die stands at its end. */
 .tp-namerow { display: flex; align-items: center; gap: 0.5rem; }
 .tp-namerow > .tp-line-edit { flex: 1 1 auto; min-width: 0; }
+/* a refused name's line, under its own field (row 451) */
+.tp-namerow:has(> .tp-line--under) { flex-wrap: wrap; }
+.tp-line--under { flex-basis: 100%; margin: 0; }
 
 /* THE ADDING PAGES' SEARCH FIELD (TOWN SECOND 2, STEP 2, R5): at the head of the page's list, in the dossier's own field's look
    (the kit's `.lk-search`), its label printed above; the temporary text in the site's second ink at full strength. */
@@ -147,3 +152,9 @@
 .tp-page .cr-slider span { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-strong); }
 .tp-page .cr-slider .cr-val { text-align: right; color: var(--oc-ink-body); font-variant-numeric: tabular-nums lining-nums; }
 .tp-page .cr-slider input[type="range"] { width: 100%; margin: 0; accent-color: var(--oc-ink-strong); }
+
+/* THE COLUMN AT THE RIGHT KEEPS ITS PLACE FROM THE START on the sliders' page, so nothing moves at the first move (row 445) */
+@container lkpage (min-width: 40.0625rem) {
+  .tp-page[data-town-page='backs'] .tp-body:has(> .tp-pick:empty) { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); }
+  .tp-page[data-town-page='backs'] .tp-body > .tp-pick:empty { display: block; }
+}

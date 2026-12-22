@@ -28,6 +28,7 @@ import { fitFirst, saidOfAll } from '../../src/components/townPages/addingGroups
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import { institutionChoices } from '../../src/domain/townEdit/institutionChoices.js';
 import { goodChoices } from '../../src/domain/townEdit/goodFit.js';
+import { goodListed, heldGoods } from '../../src/domain/townEdit/goodsListed.js';
 import { goodReasonSentence } from '../../src/copy/townFit.js';
 import { SIZE_LABEL } from '../../src/config/tierFacts.js';
 
@@ -113,7 +114,7 @@ describe('F3: what is true of every entry is said once', () => {
     const s = forge({ settType: 'village', tradeRouteAccess: 'isolated' });
     const c = await draw(s, 'trade');
     const text = c.querySelector('.tp-list').textContent;
-    const OUT = `${s.name} is an isolated village: nothing leaves it.`; const IN = `${s.name} is an isolated village: it imports nothing.`;
+    const OUT = `${s.name} is an isolated village: nothing leaves it.`; const IN = `${s.name} is an isolated village: it imports little or nothing.`;
     for (const [line, id] of [[OUT, 'tp-exports'], [IN, 'tp-imports']]) {
       expect(text.split(line), line).toHaveLength(2);
       const side = c.querySelector(`#${id}`);
@@ -124,7 +125,7 @@ describe('F3: what is true of every entry is said once', () => {
     }
     // no reason is lost: each good's every sentence stands under it, at its group's head or at its side's
     const ctx = { townName: s.name, townSize: s.tier, population: s.population };
-    for (const g of goodChoices(s).groups) for (const r of g.rows) {
+    for (const g of goodChoices(s).groups) for (const r of g.rows.filter((x) => goodListed(x.label, 'export', heldGoods(s).exports))) { // row 414: the goods the page lists
       const li = [...c.querySelectorAll('#tp-exports [data-town-choice]')].find((x) => x.getAttribute('data-town-choice') === `export:${r.label}`);
       const near = [li, li.closest('.tp-roll').parentElement.querySelector('.tp-reason--once'), c.querySelector('#tp-exports-once')].map((e) => e?.textContent || '').join(' ');
       for (const reason of r.fit.reasons) expect(near).toContain(goodReasonSentence(reason, ctx));
