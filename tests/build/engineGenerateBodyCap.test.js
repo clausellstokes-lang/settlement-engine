@@ -168,8 +168,8 @@ describe('the engine-generate `generate` body cap holds the largest body the wiz
       .toBeGreaterThanOrEqual(Math.ceil(bytes * MARGIN));
   }, 120_000);
 
-  it('the record ops keep their own 1 MiB cap', () => {
-    expect(FUNCTION_SRC).toMatch(/const MAX_DERIVE_BODY_BYTES = 1024 \* 1024;/);
+  it('the record ops keep their own 2 MiB cap', () => {
+    expect(FUNCTION_SRC).toMatch(/const MAX_DERIVE_BODY_BYTES = 2 \* 1024 \* 1024;/);
   });
 });
 

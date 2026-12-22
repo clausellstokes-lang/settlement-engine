@@ -51,7 +51,7 @@ import { filterDeclared, lineText, resolveSibling } from '../../domain/facts/dra
 import { factsOf } from '../../domain/facts/factsOf.js';
 import { notePresumption, withPresumptionLedger } from '../../domain/facts/presumptionLedger.js';
 import { magicOf } from '../../domain/facts/magic.js';
-import { goodNeededNotBroughtIn, goodsNeededNotBroughtIn } from '../../domain/facts/needNotBroughtIn.js'; // FAULTS-NEED item 2 (11e.wantBuy): the page's need list
+import { goodNeededNotBroughtIn, goodsNeededNotBroughtIn, needListOf } from '../../domain/facts/needNotBroughtIn.js'; // FAULTS-NEED item 2 (11e.wantBuy): the page's need list
 import { allegianceOf, criminalHousesOf, criminalPowersOf, organizedCrimeOf } from '../../domain/people/allegiance.js';
 import { sharesPower } from '../../domain/facts/sharedPower.js'; // GR1: a wording held twice is never held by two of one power where another is free
 import { NPC_GOAL_SIBLINGS, SIEGE_GOALS, STRESS_GOAL_OVERRIDES, stressBucketOf } from '../npcGenerator.js';
@@ -321,6 +321,9 @@ export function goalContextOf(settlement, cards, relationships) {
   const stresses = stressTypes.length ? stressTypes : (stressType ? [stressType] : []);
   /** @type {ReturnType<typeof factsOf> | null} */
   let facts = null;
+  /** The record's need list, worked out once. @type {string[] | null} */
+  let needs = null;
+  const needList = () => (needs ??= needListOf(settlement));
   return {
     view, houses, houseByName, famKey, rosterByFamily, chains, chainsByHouse, depsByHouse, crimHouseNames, crimPowers, powers, strengthOf, byId, ties,
     isolation: iso.applicable === true && ISOLATION_STATUSES.includes(str(iso.status)),
@@ -332,9 +335,9 @@ export function goalContextOf(settlement, cards, relationships) {
     organized: organizedCrimeOf(settlement),
     facts: () => (facts ??= factsOf(view)),
     /** FAULTS-NEED item 2: whether a dependency's good is one the page's need list says is needed and not brought in */
-    needUnmet: (/** @type {unknown} */ resource) => goodNeededNotBroughtIn(settlement, resource),
+    needUnmet: (/** @type {unknown} */ resource) => goodNeededNotBroughtIn(settlement, resource, needList()),
     // LAST-VARIETY (LR6 (5)): the unmet goods themselves, as the need list prints them (the `want` cell's {resource})
-    needUnmetGoods: (/** @type {unknown} */ resource) => goodsNeededNotBroughtIn(settlement, resource),
+    needUnmetGoods: (/** @type {unknown} */ resource) => goodsNeededNotBroughtIn(settlement, resource, needList()),
     /** the held texts refused so far (the receipt's `refused`, per card) */
     refusals: { n: 0 },
     // GOALS-I13 (CLOSE-8 cure 3a; the chair's ruling: the receipt records every card EITHER pass read): the ids the card in

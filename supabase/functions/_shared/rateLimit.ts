@@ -25,7 +25,13 @@
  * reuse for metering RARE, expensive, authed actions; it is not a precise burst
  * control. `x-forwarded-for` is client-spoofable (see requestMeta.ts) so the IP
  * dimension is advisory; `cf-connecting-ip` is the trustworthy edge value.
+ *
+ * Beside the gate stand the two measures an open door takes before it counts or reads:
+ * `countedAddress` (the address a caller with no account is counted by) and `readBodyWithin`
+ * (a body held to its cap).
  */
+
+import { UNKNOWN_CLIENT_IP } from './requestMeta.ts';
 
 /** The subset of a supabase-js client this module needs (keeps it stub-friendly). */
 type RateAdmin = {
@@ -111,6 +117,81 @@ export async function checkUserIpRate(
     }
   }
   return true;
+}
+
+/**
+ * THE ADDRESS A CALLER WITH NO ACCOUNT IS COUNTED BY (ENGINE-CURE 4, unit C): counted once.
+ * An IPv4 address is itself, as before. An IPv6 address is its network, the first 64 bits,
+ * written one way whatever way the edge wrote it (`<g0>:<g1>:<g2>:<g3>::/64`, lower-case hex,
+ * no leading zeros). An IPv4 address written inside an IPv6 one (`::ffff:0:0/96`, dotted or in
+ * hex) is its IPv4 address. The shared sentinel stays itself. `edgeClientIp` has already held
+ * the value to an address's shape, so anything else is the sentinel.
+ */
+export function countedAddress(ip: string): string {
+  if (ip === UNKNOWN_CLIENT_IP || !ip.includes(':')) return ip;
+  const groups = ipv6Groups(ip);
+  if (!groups) return UNKNOWN_CLIENT_IP;
+  if (groups.slice(0, 5).every((g) => g === 0) && groups[5] === 0xffff) {
+    return [groups[6] >> 8, groups[6] & 0xff, groups[7] >> 8, groups[7] & 0xff].join('.');
+  }
+  return `${groups.slice(0, 4).map((g) => g.toString(16)).join(':')}::/64`;
+}
+
+/** The eight 16-bit groups of an IPv6 address of `edgeClientIp`'s shape (an IPv4 tail allowed), or null. */
+function ipv6Groups(ip: string): number[] | null {
+  let text = ip;
+  const tail: number[] = [];
+  const last = text.slice(text.lastIndexOf(':') + 1);
+  if (last.includes('.')) {
+    const o = last.split('.').map(Number);
+    if (o.length !== 4 || o.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) return null;
+    tail.push((o[0] << 8) | o[1], (o[2] << 8) | o[3]);
+    const head = text.slice(0, text.lastIndexOf(':') + 1); // ends '::' or one ':' to drop
+    text = head.endsWith('::') ? head : head.slice(0, -1);
+  }
+  const halves = text.split('::');
+  if (halves.length > 2) return null;
+  const part = (h: string) => (h === '' ? [] : h.split(':').map((g) => parseInt(g, 16)));
+  const head = part(halves[0]);
+  const rest = halves.length === 2 ? part(halves[1]) : [];
+  const want = 8 - tail.length;
+  const fill = halves.length === 2 ? want - head.length - rest.length : 0;
+  const groups = [...head, ...new Array(Math.max(0, fill)).fill(0), ...rest, ...tail];
+  if (groups.length !== 8 || groups.some((g) => !Number.isInteger(g) || g < 0 || g > 0xffff)) return null;
+  return groups;
+}
+
+/**
+ * THE BODY IS HELD TO ITS CAP BEFORE IT IS READ (the sixteenth chair's ruling on part C,
+ * 2026-12-06). A request whose `content-length` declares more than `cap` bytes is answered
+ * without reading its body (null). Any other request — no `content-length`, or one the body does
+ * not match — is read chunk by chunk and abandoned (null) as soon as the bytes read pass `cap`.
+ * Otherwise the bytes, exactly as sent. A read error propagates, as `req.text()`'s did.
+ */
+export async function readBodyWithin(req: Request, cap: number): Promise<Uint8Array | null> {
+  const declared = (req.headers.get('content-length') ?? '').trim();
+  if (/^\d+$/.test(declared) && Number(declared) > cap) return null;
+  if (!req.body) return new Uint8Array(0);
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > cap) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(total);
+  let at = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, at);
+    at += chunk.byteLength;
+  }
+  return out;
 }
 
 // ── AI per-IP burst gate (Wave-D item 2) ─────────────────────────────────────
