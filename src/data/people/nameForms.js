@@ -196,17 +196,17 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
       Object.freeze({ words: 'of', reads: 'place', plain: true }),
       Object.freeze({ words: 'the', reads: 'byname', plain: true }),
     ]),
-    bynames: Object.freeze(['Sechen', 'Mergen', 'Boke', 'Bayan',
+    bynames: Object.freeze(['Sechen', 'Mergen', 'Böke', 'Bayan',
       // WIRED 2026-12-21 by NAMES WIRE 2 (WIRE-STATE kind (ii)): the pool's wired rows, so the reader reads them
-      'Soqor', 'Mungqaq', 'Ebugen', 'Yeke', 'Uchugen', 'Kuluk', 'Sem', 'Girte', 'Otchigin', 'Doqshin']), // NAMES 4: the traits, which stand after the given name with no particle
+      'Soqor', 'Mungqaq', 'Ebügen', 'Yeke', 'Üchügen', 'Külük', 'Sem', 'Girte', 'Otchigin', 'Doqshin']), // NAMES 4: the traits, which stand after the given name with no particle
     kin: Object.freeze({
       words: Object.freeze(['of the']),
-      names: Object.freeze(['Kiyad', 'Jadaran', 'Taichiud', 'Merkit', 'Qonggirad', 'Jalayir', 'Suldus', 'Mangghud', 'Noyakin', 'Besud',
+      names: Object.freeze(['Kiyad', 'Jadaran', 'Taichiud', 'Merkit', 'Qonggirad', 'Jalayir', 'Suldus', 'Mangghud', 'Noyakin', 'Besüd',
         'Budaad', 'Arulad', 'Geniges', "Olqunu'ud", 'Qatagin', "Salji'ud", "Ba'arin", 'Yorqin', 'Jirgin', 'Barlas',
         // WIRED 2026-12-21 by NAMES WIRE 2 (WIRE-STATE kind (ii)): the clans' wired rows, as STEPPE_CLANS
-        'Belgunud', 'Bugunud', "Je'ured", 'Adargin', "Uru'ud", 'Oronar', 'Qongqotan', 'Qabturqas', 'Jurkin', 'Qorilar',
+        'Belgünüd', 'Bügünüd', "Je'üred", 'Adargin', "Uru'ud", 'Oronar', 'Qongqotan', 'Qabturqas', 'Jürkin', 'Qorilar',
         'Ikires', 'Saqayid', 'Qorulas', "Toqura'ud", 'Tarqud', 'Uduyid', "U'as", "Qa'ad", "Duta'ud", 'Alchi', 'Aruqai',
-        "Ayiri'ud", "Buiru'ud", 'Dongqayid', 'Tubegen', 'Chinos', 'Sukeken', 'Nichugud', 'Guchugud', "Qarta'ad",
+        "Ayiri'ud", "Buiru'ud", 'Dongqayid', 'Tübegen', 'Chinos', 'Sükeken', 'Nichügüd', 'Güchügüd', "Qarta'ad",
         'Kingqiyadai', "Jarchi'ud", 'Mangqol', 'Jait', "Qongqa'ud", 'Kirkin', 'Turi',
         "Kumsa'ud", 'Nilqan', 'Sungqud', 'Kuyin', "Nira'ud", 'Mudan', 'Tudaqlin', 'Albad', "Toba'ud", "Changshi'ud",
         'Harigan', "Sanchi'ud", "Suqai'ud", "Budu'ud", 'Kilungqud', 'Qirjin', 'Ildurgin', 'Qaranud', "Ja'uriyad",
