@@ -592,7 +592,7 @@ function whyFor(why, list, power, face) {
   const rows = listOf(list).filter(isRec);
   const figure = (/** @type {Rec} */ f) => (typeof f.power === 'number' && Number.isFinite(f.power) ? f.power : 0);
   const seat = rows.filter((f) => factionDisplayNameOf(f) === power).reduce((n, f) => Math.max(n, figure(f)), 0);
-  const others = rows.filter((f) => factionDisplayNameOf(f) !== power && f.hidden !== true && !f.of).map(figure);
+  const others = rows.filter((f) => factionDisplayNameOf(f) !== power && f.hidden !== true && !f.of && typeof f.power === 'number' && Number.isFinite(f.power)).map(figure);
   const next = Math.max(0, ...others);
   const stand = others.length > 0;
   const farAhead = stand && next * 100 <= seat * 40;
