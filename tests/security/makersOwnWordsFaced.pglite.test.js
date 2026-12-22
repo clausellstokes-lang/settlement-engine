@@ -72,6 +72,15 @@ describe("the maker's words beside the reader's face of the seat", () => {
     }
   });
 
+  it('so is a name it had before its maker gave it another', async () => {
+    const town = seated('The Silver Exchange');
+    town.powerStructure.factions[0].formerNames = ['Merchants'];
+    await w.q('update public.settlements set data = $2::jsonb where id = $1', [T, JSON.stringify(town)]);
+    for (const [html, words] of [['OWN Only merchants decide here.', 'OWN Only an unseen interest decide here.'], ['OWN the merchants rule.', 'OWN the Officials rule.'], ['OWN by the Silver Exchange.', 'OWN by the Officials.']]) {
+      expect([...new Set(await written(html))], html).toEqual([words]);
+    }
+  });
+
   it('so is a power of crime that its maker keeps back by hand', async () => {
     await seat("Thieves' Guild", { kind: 'criminal', category: 'criminal' });
     for (const [html, words] of [["OWN The thieves' guild have run this place since the coup.", 'OWN The Officials have run this place since the coup.'], ["OWN Behind the council <b>the thieves' guild</b> rule.", 'OWN Behind the council the Officials rule.'],

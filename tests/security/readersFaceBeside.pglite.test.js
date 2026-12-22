@@ -3,7 +3,7 @@
  *
  * WHAT IS GUARANTEED: a narrated copy, or a frozen page, told while another power ruled names a power the maker keeps back nowhere; the
  * log's ids and lines are told as the record's are, so a line whose event the maker closed leaves with it; a hide kept at the address a
- * card is drawn by stands; and the row of the folk in a folded place has no words of the government's.
+ * card is drawn by stands; a log is told by the settlement it is read beside; and a folded place's face is an honest folded place's.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
@@ -81,6 +81,59 @@ describe('254: what is kept beside the settlement', () => {
     }
   });
 
+  it('so it is where two powers are kept back and one had another name, whoever ruled when the copy was told', async () => {
+    const CLOAKS = { faction: 'Grey Cloaks' };
+    for (const former of [[], ['Old Name']]) for (const holder of [RED, 'Grey Cloaks', 'Religion', 'Old Name']) {
+      const stored = town(RED, 'merchant', [{ ...red, hidden: true, ...(former.length ? { formerNames: former } : {}) }, faith, { ...CLOAKS, hidden: true }]);
+      const copy = town(holder, holder === 'Religion' ? 'religious' : 'merchant', [holder === 'Old Name' ? { faction: 'Old Name' } : red, faith, CLOAKS], { thesis: `Here ${holder} hold the seat, and Grey Cloaks watch.` });
+      if (holder === 'Old Name' && !former.length) continue;
+      const { data } = await page(await shared(stored, { narrated: copy }));
+      const at = `${former.join() || 'no other name'}, ${holder} ruled`;
+      expect(JSON.stringify(data).match(/red.?hand|grey.?cloak|old.?name/gi), at).toBeNull();
+      const ps = data.powerStructure;
+      expect([ps.governingName, ps.factions.filter((f) => f.isGoverning).map((f) => f.faction)], at).toEqual(holder === 'Religion' ? ['Religion', ['Religion']] : ['Officials', ['Officials']]);
+      expect(data.thesis, at).toBe({ Religion: 'Here Religion hold the seat, and an unseen interest watch.', 'Grey Cloaks': 'Here the Officials hold the seat, and the Officials watch.' }[holder] ?? 'Here the Officials hold the seat, and an unseen interest watch.');
+    }
+  });
+
+  it('a log is told by the settlement it is read beside, not by one that is not sent', async () => {
+    const cap = (who, to) => `t1:${to ?? stablePart(who)}`;
+    const change = { name: 'The change at the council house', description: 'It changed hands by night.', type: 'political', yearsAgo: 0, campaignEventId: `campaign.faction_capture.${cap(RED)}.12` };
+    const line = { id: `wizard_news.12.faction_capture.${cap(RED)}`, type: 'NOTE', timestamp: '2026-01-01T00:00:00Z', narrativeSummary: 'The Red Hand took the council house.' };
+    const history = { historicalEvents: [change], currentTensions: [] };
+    const open = { ...town('Religion', 'religious', [red, faith]), history }; // nobody is kept back
+    const held = { ...town(RED, 'criminal', [{ ...red, category: 'criminal' }, faith]), history };
+    const close = { $veil: { v: 1, deltas: [{ address: `card:event:${CARD_KINDS.event.idOf(change)}`, hidden: true }] } };
+    // a narrated copy nobody shares, told while the Red Hand ruled
+    const unshared = async (overrides) => {
+      const k = await shared(open, { log: [line], overrides });
+      await q("update public.settlements set ai_data = $2::jsonb where right(id::text, 4) = $1 and id::text like '%00000027%'", [k, JSON.stringify({ aiSettlement: held })]);
+      return (await page(k)).chronicle;
+    };
+    // pressed while Religion ruled, saved since with the Red Hand in the seat
+    const savedSince = async (overrides) => {
+      const k = await shared(open, { log: [line], overrides });
+      await as('authenticated', OWNER, () => q("update public.settlements set data = $2::jsonb where right(id::text, 4) = $1 and id::text like '%00000027%'", [k, JSON.stringify(held)]));
+      return (await page(k)).chronicle;
+    };
+    for (const [name, read] of [['a copy nobody shares', unshared], ['saved since the press', savedSince]]) {
+      expect((await read({})).map((e) => [e.id, e.narrativeSummary]), name).toEqual([[line.id, line.narrativeSummary]]);
+      expect(await read(close), `${name}, the event closed`).toEqual([]);
+    }
+  });
+
+  it('the id of a house that bears the power\'s name is told with the name; one of an ordinary word keeps both', async () => {
+    const hall = (name, id) => ({ id, name, category: 'civic', desc: 'A hall.', tags: ['civic'] });
+    const s = { ...clone(STORED), institutions: [hall('The Red Hand Hall', 'institution.the_red_hand_hall')] };
+    const guild = { ...town('Merchants', 'merchant', [{ faction: 'Merchants', hidden: true }, faith], { thesis: 'A town.' }), institutions: [hall("Merchants' Hall", 'institution.merchants_hall')] };
+    const close = (id) => ({ $veil: { v: 1, deltas: [{ address: `card:institution:${id}`, hidden: true }] } });
+    const read = await page(await shared(s, { overrides: close('institution.the_red_hand_hall') }));
+    expect(JSON.stringify([read.data.institutions, read.gallery_member_overrides]).match(/red.?hand/gi)).toBeNull();
+    expect(Object.keys(read.data.institutions[0]).sort(), 'closed by its true address').toEqual(['id', 'name']);
+    expect((await page(await shared(guild))).data.institutions.map((h) => [h.id, h.name])).toEqual([['institution.merchants_hall', "Merchants' Hall"]]);
+    for (const place of [s, guild]) expect((await q('select public._reader_face_record($1::jsonb) -> \'institutions\' as j', [JSON.stringify(place)]))[0].j).toEqual(clone(readerFaceOf(place).institutions));
+  });
+
   it('the log\'s ids are told as the record\'s are: a closed event\'s line leaves with it, and an open one\'s id names nobody', async () => {
     const at = `t1:${stablePart(RED)}`;
     const change = { name: 'The change at the council house', description: 'It changed hands by night.', type: 'political', yearsAgo: 0, campaignEventId: `campaign.faction_capture.${at}.12` };
@@ -100,6 +153,25 @@ describe('254: what is kept beside the settlement', () => {
     const want = ['The Officials took the council house by night.', 'Only an unseen interest men were seen.', 'A quiet day.'];
     expect((await page(await shared(s, { log }))).chronicle.map((e) => e.narrativeSummary)).toEqual(want);
     expect(maskChronicleHiddenNames(log, s).map((e) => e.narrativeSummary), 'the browser\'s').toEqual(want);
+    // an honest power kept back by hand too, by the name it has and by one it had
+    const silver = town('The Silver Exchange', 'merchant', [{ faction: 'The Silver Exchange', hidden: true, formerNames: ['Merchants'] }, faith], { thesis: 'A town.' });
+    for (const place of [town('Merchants', 'merchant', [{ faction: 'Merchants', hidden: true }, faith], { thesis: 'A town.' }), silver]) {
+      const lines = ['Only merchants decide here.', 'MERCHANTS RULE HERE.', 'The merchants took the hall.'].map((narrativeSummary, i) => ({ id: `log-${i}`, type: 'NOTE', timestamp: '2026-01-01T00:00:00Z', narrativeSummary }));
+      const said = ['Only an unseen interest decide here.', 'an unseen interest RULE HERE.', 'The Officials took the hall.'];
+      expect((await page(await shared(place, { log: lines }))).chronicle.map((e) => e.narrativeSummary)).toEqual(said);
+      expect(maskChronicleHiddenNames(lines, place).map((e) => e.narrativeSummary), 'the browser\'s').toEqual(said);
+    }
+  });
+
+  it('a power\'s name is read as a whole name, not inside a longer word', async () => {
+    const s = town('Garrison Command', 'military', [{ faction: 'Garrison Command', category: 'military', hidden: true }, { ...faith, desc: 'The garrison commander and Garrison Command drink with them; so do two garrison commanders.' }], { thesis: 'A town.' });
+    const m = { ...town('Military', 'military', [{ faction: 'Military', category: 'military', hidden: true }, faith], { thesis: 'A town.' }), availableServices: { arms: [{ name: 'Smith', desc: 'Military-grade work for any purse.' }] } };
+    expect(readerFaceOf(s).powerStructure.factions[1].desc).toBe('The garrison commander and the Officials drink with them; so do two garrison commanders.');
+    expect(readerFaceOf(m).availableServices.arms[0].desc).toBe('Military-grade work for any purse.');
+    for (const place of [s, m]) {
+      const [{ j }] = await q('select public._reader_face_record($1::jsonb) as j', [JSON.stringify(place)]);
+      expect([j.powerStructure.factions, j.availableServices]).toEqual(clone([readerFaceOf(place).powerStructure.factions, readerFaceOf(place).availableServices ?? null]).map((x) => x ?? undefined));
+    }
   });
 
   it('a hide kept at the address a card is drawn by stands', async () => {
@@ -112,13 +184,13 @@ describe('254: what is kept beside the settlement', () => {
     expect(JSON.stringify(await link(await shared(s, { overrides, way: 'link' })))).not.toContain('HELD WORDS');
   });
 
-  it('in a folded place the government\'s words stand on the government alone, as an honest one has them', async () => {
+  it('in a folded place the government\'s words stand on the government alone, and it has no title, as an honest one', async () => {
     const s = clone(STORED);
     Object.assign(s.powerStructure.seat, { from: 'folded', officePart: 0.5 });
     const row = readerFaceOf(s).powerStructure.factions.find((f) => f.isGoverning);
-    expect([row.faction, row.desc]).toEqual(['Officials', '']);
+    expect([row.faction, row.desc, readerFaceOf(s).powerStructure.seat.title]).toEqual(['Officials', '', null]);
     const closed = { $veil: { v: 1, deltas: [{ address: 'field:government:seat:description', hidden: true }] } };
-    expect((await page(await shared(s))).data.powerStructure).toMatchObject({ seat: { desc: FOLK.desc } });
+    expect((await page(await shared(s))).data.powerStructure).toMatchObject({ seat: { desc: FOLK.desc, title: null } });
     expect(JSON.stringify((await page(await shared(s, { overrides: closed }))).data)).not.toContain(FOLK.desc);
   });
 });

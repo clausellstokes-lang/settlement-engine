@@ -52,6 +52,14 @@ describe('a withheld name with accents and its plain letters compare as one, on 
       ['OWN words.', 'OWN words.'], ['OWN more words.', 'OWN more words.'], ['OWN last words.', 'OWN last words.']]);
   });
 
+  it('so is a name in a script whose signs are written in two ways, beside a mark typed as a sign of its own', async () => {
+    const LOUD = 'OWN Bjo\u0308rn came. ';
+    for (const name of ['\u095c\u093e\u091c Pact', '\u09df\u09be Pact', '\u1112\u1161\u11ab Pact']) {
+      await readersAreGiven(named(name, 'Lantern Cellar'), [[`${LOUD}By the ${name}.`, `OWN Bj\u00f6rn came. By the ${MASK}.`], [`OWN the ${name}.`, `OWN the ${MASK}.`], [`OWN the ${name.normalize('NFC')}.`, `OWN the ${MASK}.`],
+        ['OWN words.', 'OWN words.'], ['OWN more words.', 'OWN more words.'], ['OWN last words.', 'OWN last words.']]);
+    }
+  });
+
   it('words that name a house held back whole are withheld, by its own capitals and as a whole word', async () => {
     await readersAreGiven(named('Raven Court', 'Bj\u00f6rn Cellar'), [
       ['OWN beside the Bjorn Cellar.', null], ["OWN the Bjorn Cellar's door.", null], ['OWN the Bjo\u0308rn Cellar.', null],
