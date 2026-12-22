@@ -20,6 +20,7 @@
 --   7. the title a notice and a picked list tell is the one the page prints (237's and 168's bodies).
 --   8. what a reporter and an author read of their own rows, by columns.
 --   9. a comment has one date (237's bodies).
+--   10. a visit moves the count and no date.
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -1279,3 +1280,15 @@ begin
   limit 20;
 end;
 $$;
+
+-- -- 10. a visit moves the count and no date -------------------------------------------------------------------------
+drop trigger if exists set_updated_at_settlements on public.settlements;
+create trigger set_updated_at_settlements
+  before update on public.settlements
+  for each row when (new.view_count is not distinct from old.view_count)
+  execute function public.update_updated_at();
+drop trigger if exists set_updated_at_saved_maps on public.saved_maps;
+create trigger set_updated_at_saved_maps
+  before update on public.saved_maps
+  for each row when (new.view_count is not distinct from old.view_count and new.import_count is not distinct from old.import_count)
+  execute function public.update_updated_at();

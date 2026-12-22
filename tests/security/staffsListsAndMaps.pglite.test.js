@@ -334,3 +334,22 @@ describe('9. a comment has one date', () => {
     await db.exec('delete from public.user_action_rate_limits;');
   });
 });
+
+describe('10. a visit moves the count and no date', () => {
+  it('a visitor opens the page and the map: their dates stand; the maker saves: they move', async () => {
+    const id = await town(MAKER);
+    const m = await map(MAKER);
+    const [{ slug }] = await signedIn(MAKER, 'select public.publish_map($1) as slug', [m]);
+    await db.exec('alter table public.settlements disable trigger user; alter table public.saved_maps disable trigger user;');
+    await q("update public.settlements set updated_at = '2026-01-01' where id = $1", [id]);
+    await q("update public.saved_maps set updated_at = '2026-01-01' where id = $1", [m]);
+    await db.exec('alter table public.settlements enable trigger user; alter table public.saved_maps enable trigger user;');
+    await visitor("select public.bump_public_view($1, 'a-visitor-token')", [(await row(id)).public_slug]);
+    await sharedMap(slug);
+    const day = async () => [await one("select view_count as n, updated_at < '2026-01-02' as old from public.settlements where id = $1", [id]), await one("select view_count as n, updated_at < '2026-01-02' as old from public.saved_maps where id = $1", [m])];
+    expect(await day()).toEqual([{ n: 1, old: true }, { n: 1, old: true }]);
+    await signedIn(MAKER, "update public.settlements set name = 'Saved' where id = $1", [id]);
+    await signedIn(MAKER, "update public.saved_maps set name = 'Saved' where id = $1", [m]);
+    expect(await day()).toEqual([{ n: 1, old: false }, { n: 1, old: false }]);
+  });
+});
