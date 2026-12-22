@@ -263,8 +263,8 @@ describe('W-F8 institution viability lifecycle', () => {
     expect(fired).toBeTruthy();
     expect(fired.institutionPatch.action).toBe('abolish');
     expect(fired.ruleId).toBe('institution_moral_abolition');
-    // the legibility law: the cause chain names the patron leading the abolition.
-    expect(fired.reasons.join(' ')).toMatch(/Lawgiver/);
+    // the legibility law: the news names the patron whose faithful lead the abolition.
+    expect(fired.summary).toMatch(/Lawgiver/);
     // and it takes MANY ticks (an arc, not a decree).
     expect(worldState.settlementTickStates.s1.moralViability).toBeTruthy();
   });

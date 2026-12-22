@@ -266,7 +266,7 @@ describe('coherence-12 — political control biases the closure target (institut
   test('DARK: the more-vulnerable impaired institution (Bathhouse) is the closure target', () => {
     const c = closeCandidateWith(undefined, {});
     expect(c?.candidateType).toBe('institution_closure');
-    expect(c.headline).toContain('Bathhouse');
+    expect(c.headline).toBe('Forgeham is losing its bathhouse');
   });
 
   test('LIT: controlling the dark target (Bathhouse ×0.5) + suppressing its rival (Almshouse ×1.5) flips the closure', () => {
@@ -274,13 +274,13 @@ describe('coherence-12 — political control biases the closure target (institut
     const factions = { powerStructure: { factions: [{ name: 'The Cartel', controlledInstitutions: ['bathhouse'], suppressedInstitutions: ['almshouse'] }] } };
     const c = closeCandidateWith({ institutionLifecycleEnabled: true, institutionPoliticalControlEnabled: true }, factions);
     expect(c?.candidateType).toBe('institution_closure');
-    expect(c.headline).toContain('Almshouse'); // the suppressed rival now closes first
-    expect(c.headline).not.toContain('Bathhouse'); // the controlled institution is spared
+    expect(c.headline).toBe('Forgeham is losing its almshouse'); // the suppressed rival now closes first
+    expect(c.headline).not.toContain('bathhouse'); // the controlled institution is spared
   });
 
   test('LIT but nothing controlled: byte-identical to dark (Bathhouse still closes)', () => {
     const c = closeCandidateWith({ institutionLifecycleEnabled: true, institutionPoliticalControlEnabled: true }, {});
     expect(c?.candidateType).toBe('institution_closure');
-    expect(c.headline).toContain('Bathhouse');
+    expect(c.headline).toBe('Forgeham is losing its bathhouse');
   });
 });
