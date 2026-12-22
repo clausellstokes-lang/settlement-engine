@@ -701,6 +701,8 @@ export const createAiSlice = (set, get) => ({
       state.aiPartialFailure = null;
     });
 
+    // One line until the first part arrives (FIRST_AI_PROGRESS): nothing takes turns with it.
+
     const pinnedNpcIds = Array.isArray(saveEntry?.aiData?.pinnedNpcs)
       ? saveEntry.aiData.pinnedNpcs
       : [];
