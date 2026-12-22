@@ -195,7 +195,7 @@ const RECORD_BAGS: Readonly<Record<string, ReadonlyArray<string>>> = Object.free
  * (tests/security/enginePostedLists.test.js).
  */
 const NAMED_LISTS: Readonly<Record<string, number>> = Object.freeze({
-  critical: 60, primaryImports: 60, primaryExports: 60, stressTypes: 60,
+  critical: 60, primaryImports: 60, primaryExports: 120, stressTypes: 60,
   tradeDependencies: 80, activeChains: 75,
 });
 const MAX_LIST_ENTRIES = Object.freeze({ words: 600, rows: 700 });
