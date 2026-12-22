@@ -32,13 +32,13 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - bbcc898762 (238) HELD for READER 1: the day, the state and the number of an account's requests are the server's own; a ticket is held to the same
   limits on every road. process_account_deletions from 175, support_ticket_assign_number from 213. requestsAndTickets.pglite.test.js (12 cases),
   11 red without it; four plants red, taken out. One register row TRIGGER.
-- fce773b958 (233, more) HELD for READER 1 and READER 4: a tab or a box the maker closed is closed for every reader, whatever the switch over secrets
+- 61a88c28f9 (233, more) HELD for READER 1 and READER 4: a tab or a box the maker closed is closed for every reader, whatever the switch over secrets
   says. _hooks_cut, new, NOBODY; _closed_cards and the three-argument _closed_cards_cut from 225. Two cases added to sharedCopyFollowsThePage, both
   red without the lines; the file 23 of 23.
-- 61a88c28f9 (241) HELD for READER 1: the functions that hash or seal find the extension in the schema where it stands; a staff report returns the
+- 6b7c3b0764 (241) HELD for READER 1: the functions that hash or seal find the extension in the schema where it stands; a staff report returns the
   type it declares. hashAndSealFindTheirExtension.pglite.test.js (8 cases), 5 red without it.
-- 6b7c3b0764 (241) HELD for READER 1: the re-aim the chair named (RE-AIMED below).
-- f704580c62: the merge of FIX 4's closed tip, adabec6dd6: its re-aims, its STATE, and the print's and the journal's levers. No clash.
+- f704580c62 (241) HELD for READER 1: the re-aim the chair named (RE-AIMED below).
+- 2efa9e01e9: the merge of FIX 4's closed tip, adabec6dd6: its re-aims, its STATE, and the print's and the journal's levers. No clash.
 - READ AND STANDING, by READER 1: 237 at 21f928f347 and B3 at 9fe09a26c0.
 
 ## WHO WRITES THE SEVEN COLUMNS, AND THE GALLERY'S DATE (B1; every caller under src)
@@ -87,7 +87,7 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
   gives added lines alone.
 
 ## RE-AIMED
-- 6b7c3b0764 (241), by the chair's word: securityAnswers, founderTransferCases, seatStewardship, fraudCharterSession and surveyorProbeTierSql lose their
+- f704580c62 (241), by the chair's word: securityAnswers, founderTransferCases, seatStewardship, fraudCharterSession and surveyorProbeTierSql lose their
   stand-ins and load the real extension through a new helper, pgcryptoHosted.js; no assertion moved.
 - hostedDefaultGrants: ANYONE 58 -> 59, in the merge, by the order (A).
 - 5b81b93ed0 creditLedgerHarness and 5bdb30baec founderTransferPayout, by the chair's word: each loads the grant's real text, no word changed.
