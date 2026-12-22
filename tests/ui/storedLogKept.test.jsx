@@ -41,3 +41,11 @@ test('a row with no log is given an empty one, as before', async () => {
   expect(state.eventLog).toEqual([]);
   expect(line).toBe(SHARING.publicYouLine);
 });
+
+test('a stored log that is not a list is given an empty one, as a row with none', async () => {
+  for (const eventLog of ['x', 7, true, { id: 'e1' }]) {
+    const { state } = await brought({ canonizedAt: '2026-01-15T00:00:00Z', eventLog });
+    expect(state.eventLog).toEqual([]);
+    cleanup();
+  }
+});
