@@ -41,7 +41,7 @@ export function canonicalJson(value: unknown): string {
   const seen = new WeakSet<object>();
   const norm = (v: unknown): unknown => {
     if (v === null || v === undefined) return undefined;
-    if (Array.isArray(v)) return v.map((x) => (norm(x) === undefined ? null : norm(x)));
+    if (Array.isArray(v)) return v.map((x) => norm(x) ?? null);
     if (typeof v === 'object') {
       const o = v as Record<string, unknown>;
       if (seen.has(o)) return undefined;
@@ -51,6 +51,7 @@ export function canonicalJson(value: unknown): string {
         const nv = norm(o[k]);
         if (nv !== undefined) out[k] = nv;   // drop nulls/undefined — compaction
       }
+      seen.delete(o);   // only a row that holds ITSELF is a cycle; one met twice stands twice
       return out;
     }
     return v;
