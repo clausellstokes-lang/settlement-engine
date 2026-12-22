@@ -386,3 +386,46 @@ scopedEnv.test('one page for one saved settlement: a newer one ends the older, t
   assertEquals(await refused(await paid.press(buy('save_1', 'b'))), [409, 'already_entitled']);
   assertEquals([paid.pages.length, paid.openPages()], [1, []]);
 });
+
+/** One code, whose seat is bound to a page; `lost` answers of the binding are refused first. */
+function withACode(lost: number) {
+  const d = makeDoor(MINE);
+  const { rpc } = d.client;
+  const seat = { session: null as string | null, status: 'free', asked: 0 };
+  d.client.rpc = (fn: string, args: Row) => {
+    const say = (data: unknown) => Promise.resolve({ data, error: null } as never);
+    if (fn === 'reserve_redemption') { if (seat.status === 'reserved') return say({ ok: false, reason: 'checkout_open', stripe_session_id: seat.session }); Object.assign(seat, { status: 'reserved', session: null }); return say({ ok: true, redemption_id: 'red_1', kind: 'free_month', stripe_coupon_id: 'coupon' }); }
+    if (fn === 'bind_redemption_session') {
+      if (++seat.asked <= lost) return Promise.resolve({ data: null, error: { message: 'no answer' } } as never);
+      seat.session = args.p_session_id as string;
+      return say({ ok: true });
+    }
+    if (fn === 'revert_redemption') { if (seat.session !== args.p_session_id) return say({ ok: false }); seat.status = 'reverted'; return say({ ok: true }); }
+    return rpc(fn, args);
+  };
+  return { d, seat };
+}
+
+scopedEnv.test('a code whose page could not be written on its seat: asked once more, then the page is ended, and the seat is given back', async () => {
+  const buy = { product: 'premium', redeemCode: 'SFC-MONTH0000000' };
+  const once = withACode(1);
+  assertEquals((await once.d.press(buy)).status, 200);
+  assertEquals([once.seat.session, once.d.openPages()], ['cs_1', ['cs_1']]);
+  const twice = withACode(2);
+  assertEquals((await twice.d.press(buy)).status, 400);
+  assertEquals([twice.d.openPages(), twice.seat.status], [[], 'reverted']);
+});
+
+scopedEnv.test('led to another press\'s page, a buyer whose code rode the one that ended is told that it does not ride this one', async () => {
+  const { d } = withACode(0);
+  const list = d.stripeClient.checkout.sessions.list;
+  let asked = 0;
+  d.stripeClient.checkout.sessions.list = (q: Row) => {
+    if (++asked === 2) d.service.pages.push({ id: 'cs_0', url: 'https://pay.test/0', created: 1, status: 'open', customer: 'cus_mine', metadata: { product: 'premium' } });
+    return list(q);
+  };
+  const res = await (await d.press({ product: 'premium', redeemCode: 'SFC-MONTH0000000' })).json();
+  assertEquals(res, { url: 'https://pay.test/0', redeemNotice: 'That code could not be applied, so this purchase continues at the regular price.' });
+  // Its own page tells nothing: the code rides it.
+  assertEquals('redeemNotice' in await (await withACode(0).d.press({ product: 'premium', redeemCode: 'SFC-MONTH0000000' })).json(), false);
+});

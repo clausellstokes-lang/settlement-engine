@@ -854,19 +854,24 @@ export async function handleCreateCheckout(
     if (redemptionId) {
       // Stamp the session id onto the reserved seat so the webhook can flip
       // it: apply_redemption on paid completion, revert_redemption on expiry.
-      // Write-once in the RPC (a retry with the same id succeeds idempotently).
-      // NON-FATAL: the session already exists and (for free_month) carries the
-      // discount, so a bind failure must not kill the checkout — the
-      // structured log + the unbound reserved row are the operator's
-      // remediation surface.
-      const { data: bound, error: bindErr } = await adminClient().rpc('bind_redemption_session', {
+      // Write-once in the RPC (a retry with the same id succeeds idempotently), so
+      // it is asked once more where it fails. A page whose seat does not name it
+      // would never use the code up: it is ended, its seat given back, and the
+      // checkout refused.
+      const bindSeat = () => adminClient().rpc('bind_redemption_session', {
         p_redemption_id: redemptionId,
         p_session_id: session.id,
       });
+      let { data: bound, error: bindErr } = await bindSeat();
+      if (bindErr || !bound?.ok) ({ data: bound, error: bindErr } = await bindSeat());
       if (bindErr || !bound?.ok) {
-        logError('create-checkout', user?.id ?? null, bindErr?.message ?? `bind refused: ${bound?.reason ?? 'unknown'}`, {
+        const why = bindErr?.message ?? `bind refused: ${bound?.reason ?? 'unknown'}`;
+        logError('create-checkout', user?.id ?? null, why, {
           stage: 'bind_redemption_session', redemption_id: redemptionId, session_id: session.id,
         });
+        await stripeApi.checkout.sessions.expire(session.id);
+        if (user) await releaseUnusedReservation(adminClient(), user.id, redemptionId);
+        throw new Error(`Redeem code could not be bound to its checkout: ${why}`);
       }
     }
 
@@ -881,6 +886,10 @@ export async function handleCreateCheckout(
         if (await endPages(stripeApi, older) || await once.stands(stripeCustomerId)) {
           await endPages(stripeApi, [newest]);
           return once.refuse();
+        }
+        // The code rode the page that was ended here, not the one that is handed out.
+        if (newest.id !== mine.id && redemptionId) {
+          redeemNotice = 'That code could not be applied, so this purchase continues at the regular price.';
         }
         session = newest;
       } catch (planErr) {

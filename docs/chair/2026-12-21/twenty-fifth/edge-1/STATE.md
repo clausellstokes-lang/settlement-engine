@@ -107,6 +107,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   billing portal). Two cases, red before it.
 - (C) HELD: one open page for one saved settlement's PDF, as for a plan; an older one just paid refuses with already_entitled. One case, red
   before it.
+- (C) HELD: a code whose page could not be written on its seat: asked once more, then the page is ended, the seat given back and the checkout
+  refused; a buyer led to another press's page is told that the code does not ride it. Two cases, red before it.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
