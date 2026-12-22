@@ -16,6 +16,8 @@
 --   set_curated: 213.
 --   set_featured: 213.
 --   set_featured_map: 213.
+--   resolve_gallery_report: 022.
+--   resolve_report_target: 173.
 --
 -- @rollback: restate each function from the file named beside it; the rules from 050, 052 and 009; the two grants from 009. No data moves.
 -- ----------------------------------------------------------------------------
@@ -291,6 +293,12 @@ begin
     ),
     null
   );
+
+  -- 256: and its line in the audit log
+  perform public.write_audit(
+    p_action => case when curated then 'gallery_curate' else 'gallery_uncurate' end, p_target_type => 'settlement', p_target_id => target_id::text,
+    p_reason => null, p_before => before_state, p_after => jsonb_build_object('is_curated', curated, 'curated_order', sort_order)
+  );
 end;
 $$;
 
@@ -332,6 +340,12 @@ begin
     jsonb_build_object('settlement_id', target_id, 'is_featured', featured, 'featured_order', sort_order),
     null
   );
+
+  -- 256: and its line in the audit log
+  perform public.write_audit(
+    p_action => case when featured then 'gallery_feature' else 'gallery_unfeature' end, p_target_type => 'settlement', p_target_id => target_id::text,
+    p_reason => null, p_before => before_state, p_after => jsonb_build_object('is_featured', featured, 'featured_order', sort_order)
+  );
 end;
 $$;
 
@@ -371,8 +385,139 @@ begin
     jsonb_build_object('map_id', target_id, 'is_featured', featured, 'featured_order', sort_order),
     null
   );
+
+  -- 256: and its line in the audit log
+  perform public.write_audit(
+    p_action => case when featured then 'gallery_feature_map' else 'gallery_unfeature_map' end, p_target_type => 'map', p_target_id => target_id::text,
+    p_reason => null, p_before => before_state, p_after => jsonb_build_object('is_featured', featured, 'featured_order', sort_order)
+  );
 end;
 $$;
 
--- -- 5. the older table of staff actions is the server's own --------------------------------------------------------
+-- -- 5. each leaves its line in the audit log -----------------------------------------------------------------------
+create or replace function public.resolve_gallery_report(
+  target_report_id uuid,
+  next_status text default 'resolved',
+  resolution_note text default ''
+)
+returns void
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  before_state jsonb;
+  clean_status text := lower(trim(coalesce(next_status, 'resolved')));
+  clean_note text := left(trim(coalesce(resolution_note, '')), 2000);
+begin
+  if not public.current_user_is_privileged() then
+    raise exception 'Only admins can resolve gallery reports';
+  end if;
+
+  if clean_status not in ('open', 'resolved', 'dismissed') then
+    raise exception 'Invalid report status: %', clean_status;
+  end if;
+
+  select to_jsonb(r) into before_state
+    from public.gallery_reports r
+    where r.id = target_report_id;
+
+  if before_state is null then
+    raise exception 'Report not found';
+  end if;
+
+  update public.gallery_reports
+    set status = clean_status,
+        resolved_at = case when clean_status = 'open' then null else now() end,
+        resolved_by = case when clean_status = 'open' then null else auth.uid() end,
+        resolution_note = case when clean_status = 'open' then '' else clean_note end,
+        updated_at = now()
+    where id = target_report_id;
+
+  perform public._audit_action(
+    auth.uid(),
+    null,
+    'gallery_report_' || clean_status,
+    before_state,
+    jsonb_build_object(
+      'report_id', target_report_id,
+      'status', clean_status,
+      'resolution_note', clean_note
+    ),
+    clean_note
+  );
+
+  -- 256: and its line in the audit log
+  perform public.write_audit(
+    p_action => 'gallery_report_' || clean_status, p_target_type => 'gallery_report', p_target_id => target_report_id::text,
+    p_reason => clean_note, p_before => jsonb_build_object('status', before_state->>'status'), p_after => jsonb_build_object('status', clean_status)
+  );
+end;
+$$;
+
+create or replace function public.resolve_report_target(
+  p_kind      text,
+  p_target_id uuid,
+  p_status    text default 'resolved',
+  p_note      text default ''
+)
+returns integer
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  clean_status text := lower(trim(coalesce(p_status, 'resolved')));
+  clean_note text := left(trim(coalesce(p_note, '')), 2000);
+  moved integer := 0;
+begin
+  if not public.current_user_is_privileged() then
+    raise exception 'Only admins can resolve reports';
+  end if;
+  if clean_status not in ('open', 'resolved', 'dismissed') then
+    raise exception 'Invalid report status: %', clean_status;
+  end if;
+
+  if p_kind = 'settlement' then
+    update public.gallery_reports
+      set status = clean_status,
+          resolved_at = case when clean_status = 'open' then null else now() end,
+          resolved_by = case when clean_status = 'open' then null else auth.uid() end,
+          resolution_note = case when clean_status = 'open' then '' else clean_note end,
+          updated_at = now()
+      where settlement_id = p_target_id and status = 'open';
+    get diagnostics moved = row_count;
+  elsif p_kind in ('map', 'campaign') then
+    update public.gallery_map_reports
+      set status = clean_status, updated_at = now()
+      where map_id = p_target_id and status = 'open';
+    get diagnostics moved = row_count;
+  elsif p_kind = 'comment' then
+    update public.gallery_comment_reports
+      set status = clean_status, updated_at = now()
+      where comment_id = p_target_id and status = 'open';
+    get diagnostics moved = row_count;
+  else
+    raise exception 'Invalid report kind: %', p_kind;
+  end if;
+
+  perform public._audit_action(
+    auth.uid(), null,
+    'report_group_' || clean_status,
+    jsonb_build_object('kind', p_kind, 'target_id', p_target_id),
+    jsonb_build_object('resolved', moved, 'status', clean_status),
+    clean_note
+  );
+
+  -- 256: and its line in the audit log
+  perform public.write_audit(
+    p_action => 'report_group_' || clean_status, p_target_type => p_kind, p_target_id => p_target_id::text,
+    p_reason => clean_note, p_before => null, p_after => jsonb_build_object('resolved', moved, 'status', clean_status)
+  );
+
+  return moved;
+end;
+$$;
+
+-- -- 6. the older table of staff actions is the server's own --------------------------------------------------------
 drop policy if exists "Privileged users read admin actions" on public.admin_actions;

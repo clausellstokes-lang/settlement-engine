@@ -223,6 +223,17 @@ describe('7: the bodies that read a role', () => {
   });
 });
 
+describe('8: the line each leaves', () => {
+  it.each([
+    ['select public.set_curated($1, true, 1)', TOWN, 'gallery_curate', 'settlement'], ['select public.set_curated($1, false, null)', TOWN, 'gallery_uncurate', 'settlement'],
+    ['select public.set_featured($1, true, 1)', TOWN, 'gallery_feature', 'settlement'], ['select public.set_featured_map($1, false, null)', MAP, 'gallery_unfeature_map', 'map'],
+    ["select public.resolve_gallery_report($1, 'dismissed', 'words')", REPORT, 'gallery_report_dismissed', 'gallery_report'], ["select public.resolve_report_target('settlement', $1, 'resolved', 'words')", TOWN, 'report_group_resolved', 'settlement'],
+  ])('%s', async (sql, target, action, type) => {
+    expect(typeof await at('a live admin', sql, [target], true)).toBe('object');
+    expect(await q("select action, target_type, target_id, actor_id, actor_role from public.audit_log where action <> 'a line'")).toEqual([{ action, target_type: type, target_id: target, actor_id: id('admin'), actor_role: 'admin' }]);
+  });
+});
+
 describe('5: the older table of staff actions', () => {
   it.each(Object.keys(SIGN_INS))('%s reads nothing of it', async (signIn) => {
     const said = await at(signIn, 'select count(*)::int as n from public.admin_actions');
