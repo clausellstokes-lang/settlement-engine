@@ -24,28 +24,28 @@
 export const CUSTOM_CHAIN_STATE_PRESENTATION = Object.freeze({
   active: Object.freeze({
     label: 'Active',
-    summary: 'Every reviewed component materialized; trade endpoints are live.',
+    summary: 'Every part of this chain is here, and its goods can be traded.',
     color: '#1a5a28',
     background: '#f0faf2',
     border: '#a8d8b0',
   }),
   blocked: Object.freeze({
     label: 'Blocked',
-    summary: 'This settlement is eligible, but one or more components are unavailable.',
+    summary: 'Some part of this chain is missing here.',
     color: '#8a5010',
     background: '#fdf8ec',
     border: '#e0c070',
   }),
   ineligible: Object.freeze({
-    label: 'Ineligible',
-    summary: 'One or more reviewed components fall outside this settlement tier.',
+    label: 'Not for this size',
+    summary: 'Some part of this chain does not belong in a settlement of this size.',
     color: '#6b5340',
     background: '#f8f5f0',
     border: '#c8b898',
   }),
   unverified: Object.freeze({
-    label: 'Needs reevaluation',
-    summary: 'This saved chain predates runtime activation evidence. Regenerate to evaluate it.',
+    label: 'Not checked',
+    summary: 'This settlement was forged in an older version of the site, which did not check custom chains.',
     color: '#6b5340',
     background: '#f8f5f0',
     border: '#c8b898',
@@ -81,30 +81,30 @@ export function customSupplyChainReasonText(reason) {
       const min = reason.tierMin ? title(reason.tierMin) : '';
       const max = reason.tierMax ? title(reason.tierMax) : '';
       if (min && max) return `${component} is eligible from ${min} through ${max}.`;
-      if (min) return `${component} requires a ${min}-or-larger settlement.`;
+      if (min) return `${component} belongs in a ${String(min).toLowerCase()} or larger.`;
       if (max) return `${component} is limited to ${max}-or-smaller settlements.`;
-      return `${component} is outside this settlement tier.`;
+      return `${component} does not belong in a settlement of this size.`;
     }
     case 'not_materialized':
-      return `${component} did not materialize in this generation.`;
+      return `${component} is not in this settlement.`;
     case 'materialization_ambiguous':
-      return `${component} is present by name, but this settlement cannot prove it is the reviewed definition.`;
+      return `Something here is named ${component}, but it may not be the one this chain was made with.`;
     case 'resource_depleted':
       return `${component} is present but depleted.`;
     case 'definition_unavailable':
-      return `${component}'s reviewed definition is unavailable in this content environment.`;
+      return `${component} is not in the custom content this settlement uses.`;
     case 'dependency_unavailable':
-      return `A required ${String(reason.requiredKind || 'component')} for ${component} is unavailable in this content environment.`;
+      return `The ${String(reason.requiredKind || 'component')} ${component} needs is not in the custom content this settlement uses.`;
     case 'review_evidence_missing':
-      return `${component} predates exact revision review evidence. Review the chain again before it can trade.`;
+      return `${component} was reviewed in an older version of the site. Review the chain again before it can trade.`;
     case 'reviewed_projection_changed':
-      return 'The reviewed path changed after confirmation. Review the current projection again before it can trade.';
+      return 'This chain changed after it was reviewed. Review it again before it can trade.';
     case 'reviewed_revision_changed':
-      return `${component} changed after this chain was reviewed. Review the current projection again before it can trade.`;
+      return `${component} changed after this chain was reviewed. Review the chain again before it can trade.`;
     case 'unreviewable_projection':
-      return 'This legacy chain has no reviewable dependency snapshot. Review it again, then regenerate.';
+      return 'This chain was made in an older version of the site. Review it again before it can trade.';
     default:
-      return `${component} is not currently available.`;
+      return reason?.component ? `${component} is not currently available.` : 'A part of this chain is not available here.';
   }
 }
 
