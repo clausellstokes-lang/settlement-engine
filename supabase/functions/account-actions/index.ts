@@ -498,7 +498,7 @@ export async function handleAccountActions(
                 text:
                   `You asked for your account to be deleted. After a ` +
                   `${graceDays()}-day grace period it is closed, and your sign-in, ` +
-                  `email address and public name are removed. If this wasn’t you, ` +
+                  `email address and display name are removed. If this wasn’t you, ` +
                   `or you change your mind, write to Support before then.`,
               }),
             });

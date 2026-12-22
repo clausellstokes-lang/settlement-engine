@@ -27,8 +27,8 @@ export const DIRECT_MESSAGE_TEMPLATES = Object.freeze({
   display_name_reset: {
     label: 'Display name reset',
     messageClass: 'service',
-    subject: 'Your public name was changed',
-    body: 'Your public name was changed after a review. You can choose another in Account, under Profile. If this is wrong, write to Support.',
+    subject: 'Your display name was changed',
+    body: 'Your display name was changed after a review. You can choose another in Account, under Profile. If this is wrong, write to Support.',
   },
   custom_service: {
     label: 'Custom service notice',
