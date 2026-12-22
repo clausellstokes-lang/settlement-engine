@@ -14,6 +14,7 @@ import { visible } from './ownEdit.js';
 import DeleteChoice from '../townPages/DeleteChoice.jsx';
 import WhatChanges from '../townPages/WhatChanges.jsx';
 import { useDeletePart } from '../townPages/useDeletePart.js';
+import { calledAt } from './calledBy.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { exec } from '../GalleryDescriptionEditor.jsx';
@@ -373,7 +374,10 @@ export default function EditingPage({ address, saveId = null }) {
   const inRail = useHandRailActions(acts, undo);
 
   if (!stands) return null;
-  const partName = (fields.find((f) => f.field.join('.') === 'name') || {}).words || headingMidSentence(frame.heading);
+  // the page of a thing whose name no field holds is headed by that name, as its quill said it; any other by its section's words
+  const nameField = fields.find((f) => f.field.join('.') === 'name')?.words;
+  const thing = nameField ? null : calledAt(address);
+  const partName = nameField || thing || headingMidSentence(frame.heading);
   return (
     <Surface ref={pageRef} as="section" className="lk-page ek-page" aria-label={`${PAGE_WORDS.editing} ${partName}`} data-edit-kit-page={address}>
       <div className="ek-page__top">
@@ -383,7 +387,7 @@ export default function EditingPage({ address, saveId = null }) {
         {refused && <p className="ek-page__refused" role="status">{PAGE_WORDS.refused}</p>}
         {whole?.refused && <p className="ek-page__refused" role="status">{refusalLine(whole.refused.code, String(record?.name || ''), whole.refused.detail)}</p>}
         {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}
-        <h2 className="ek-page__heading">{frame.heading}</h2>
+        <h2 className="ek-page__heading">{thing || frame.heading}</h2>
         <div className="ek-tools" role="toolbar" aria-label="Formatting">
           <span className="ek-tools__set">
             {toolPress(<b>B</b>, 'Bold', 'bold')}

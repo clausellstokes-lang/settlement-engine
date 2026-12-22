@@ -69,7 +69,7 @@ function HookMentions({ text, structural = false }) {
  * No eye: players do not see this page unless the maker opens it for them.
  */
 function HookQuill({ hook }) {
-  return hook.place ? <PartMarks address={hook.place.part} field={hook.place.field} label={`the hook of ${nameOrTokenCase(hook.of ?? hook.source)}`} quill /> : null;
+  return hook.place ? <PartMarks address={hook.place.part} field={hook.place.field} label={`the hook of ${nameOrTokenCase(hook.of ?? hook.source)}`} called={hook.place.part.startsWith('card:') && hook.of ? nameOrTokenCase(hook.of) : ''} quill /> : null;
 }
 /** A hook's words: the forged, or the maker's own as written, their names links. */
 function HookWords({ hook }) {
