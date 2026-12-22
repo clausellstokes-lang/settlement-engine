@@ -21,7 +21,7 @@ import { useReturnVisit } from '../../hooks/useReturnVisit.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
 import { t } from '../../copy/index.js';
 import { isGuidanceDismissed, markGuidanceDismissed } from '../../lib/guidance.js';
-import { BORDER, sans, SP, R } from '../theme.js';
+import { sans, SP } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 
 // content-immersion-r2-3: the registered home_welcome_back whisper — the return-
@@ -52,9 +52,6 @@ export default function WelcomeBackCard({ onOpen }) {
   return (
     <div style={{
       maxWidth: 520, margin: `${SP.lg}px auto`,
-      background: `linear-gradient(180deg, #FBF5E6 0%, #F4EAD0 100%)`,
-      border: `1px solid ${BORDER}`,
-      borderRadius: R.lg, overflow: 'hidden', // no lift: Home draws no shadow (CURES REDS 2, unit 5; the kill list's count of shadows)
       fontFamily: sans,
     }}>
       <div style={{ padding: SP.lg, position: 'relative' }}>
