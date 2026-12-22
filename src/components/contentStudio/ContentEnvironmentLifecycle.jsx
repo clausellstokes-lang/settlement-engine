@@ -28,6 +28,7 @@ import {
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { warnReason } from './customContentLifecycleSupport.jsx';
 
 const EMPTY_CUSTOM_CONTENT = Object.freeze({});
 
@@ -39,12 +40,10 @@ function confirmed(receipt) {
   );
 }
 
-function displayValue(value) {
-  if (value == null) return 'Not set';
-  if (typeof value === 'string') return value;
-  const text = JSON.stringify(value);
-  return text.length > 90 ? `${text.slice(0, 87)}…` : text;
-}
+const LOAD_FAILED = 'The versions did not load. Try again.';
+const REVIEW_FAILED = 'This setting revision could not be reviewed.';
+const LIBRARY_FAILED = 'The authored library could not be prepared for review.';
+const ACTIVATE_FAILED = 'The setting revision could not be activated.';
 
 function environmentName(environment) {
   if (
@@ -93,7 +92,7 @@ function EnvironmentHistoryRow({ activeRevisionId, environment, onReview }) {
         fontSize: chromeFontSize(FS.micro, mobile),
         overflowWrap: 'anywhere',
       }}>
-        {environment.environmentRevisionId}
+        Version {environment.revisionNumber}
       </span>
       {isActive ? (
         <span style={{
@@ -122,8 +121,7 @@ function EnvironmentHistoryRow({ activeRevisionId, environment, onReview }) {
 function EnvironmentChangeReview({ review, busy, onCancel, onConfirm }) {
   const mobile = useIsMobile();
   if (!review) return null;
-  const visibleChanges = review.changes.slice(0, 12);
-  const hiddenCount = Math.max(0, review.changes.length - visibleChanges.length);
+  const itemCount = review.target.directDefinitions?.length || 0;
   return (
     <div
       role="group"
@@ -141,39 +139,9 @@ function EnvironmentChangeReview({ review, busy, onCancel, onConfirm }) {
         lineHeight: 1.45,
         marginBottom: 7,
       }}>
-        Review {review.changes.length} deterministic environment{' '}
-        {review.changes.length === 1 ? 'change' : 'changes'} before activation.
-        Existing campaign bindings will not be rewritten.
+        {environmentName(review.target)} · {itemCount} {itemCount === 1 ? 'item' : 'items'}.
+        New settlements will draw on it. Campaigns keep the content they have.
       </div>
-      {visibleChanges.length > 0 && (
-        <div style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 4,
-          marginBottom: 8,
-        }}>
-          {visibleChanges.map(change => (
-            <div key={change.path} style={{
-              display: 'grid',
-              gridTemplateColumns: 'minmax(120px, 0.8fr) minmax(0, 1fr)',
-              gap: 8,
-              fontSize: chromeFontSize(FS.micro, mobile),
-            }}>
-              <strong style={{ color: SEC, overflowWrap: 'anywhere' }}>
-                {change.path}
-              </strong>
-              <span style={{ color: MUT, overflowWrap: 'anywhere' }}>
-                {displayValue(change.before)} → {displayValue(change.after)}
-              </span>
-            </div>
-          ))}
-          {hiddenCount > 0 && (
-            <span style={{ color: MUT, fontSize: chromeFontSize(FS.micro, mobile) }}>
-              {hiddenCount} additional {hiddenCount === 1 ? 'change' : 'changes'}
-            </span>
-          )}
-        </div>
-      )}
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <Button
           variant="ai"
@@ -242,11 +210,8 @@ export default function ContentEnvironmentLifecycle() {
     try {
       await loadEnvironments();
     } catch (loadError) {
-      setError(
-        loadError instanceof Error
-          ? loadError.message
-          : 'Setting revision history could not be loaded.',
-      );
+      warnReason('content versions did not load', loadError);
+      setError(LOAD_FAILED);
     } finally {
       setLoading(false);
     }
@@ -260,21 +225,18 @@ export default function ContentEnvironmentLifecycle() {
     try {
       const preview = await previewMigration(target);
       if (!preview?.ok) {
-        setError(preview?.reason || 'This setting revision could not be reviewed.');
+        warnReason('content version review refused', preview?.reason);
+        setError(REVIEW_FAILED);
         return;
       }
       setReview({
         action,
         target,
-        changes: preview.changes || [],
         previewFingerprint: preview.previewFingerprint,
       });
     } catch (previewError) {
-      setError(
-        previewError instanceof Error
-          ? previewError.message
-          : 'This setting revision could not be reviewed.',
-      );
+      warnReason('content version review failed', previewError);
+      setError(REVIEW_FAILED);
     } finally {
       setBusy(false);
     }
@@ -295,11 +257,8 @@ export default function ContentEnvironmentLifecycle() {
       });
       await beginReview(target, 'library');
     } catch (libraryError) {
-      setError(
-        libraryError instanceof Error
-          ? libraryError.message
-          : 'The authored library could not be prepared for review.',
-      );
+      warnReason('content review not prepared', libraryError);
+      setError(LIBRARY_FAILED);
     }
   };
 
@@ -319,12 +278,11 @@ export default function ContentEnvironmentLifecycle() {
             options,
           );
       if (!confirmed(receipt)) {
+        warnReason('content version not confirmed', receipt?.reason);
         setError(
           receipt?.status === 'stale'
             ? 'The environment changed after review. Review it again before activating.'
-            : `The revision was not confirmed. ${
-                receipt?.reason || 'No active defaults were changed.'
-              }`,
+            : 'The revision was not confirmed. No active defaults were changed.',
         );
         return;
       }
@@ -338,11 +296,8 @@ export default function ContentEnvironmentLifecycle() {
       );
       await loadEnvironments?.();
     } catch (applyError) {
-      setError(
-        applyError instanceof Error
-          ? applyError.message
-          : 'The setting revision could not be activated.',
-      );
+      warnReason('content version not activated', applyError);
+      setError(ACTIVATE_FAILED);
     } finally {
       setBusy(false);
     }

@@ -109,6 +109,11 @@ describe('ContentEnvironmentLifecycle', () => {
     expect(await screen.findByRole('group', {
       name: /content environment change confirmation/i,
     })).toBeTruthy();
+    expect(screen.getByText(
+      'Vanilla defaults · 0 items. New settlements will draw on it. Campaigns keep the content they have.',
+    )).toBeTruthy();
+    expect(screen.getByText('Version 2')).toBeTruthy();
+    expect(screen.getByText('Version 1')).toBeTruthy();
     expect(storeRef.current.resetCustomContentEnvironmentToVanilla)
       .not.toHaveBeenCalled();
 
@@ -125,6 +130,18 @@ describe('ContentEnvironmentLifecycle', () => {
     });
     expect(await screen.findByText(/vanilla generation defaults are active/i))
       .toBeTruthy();
+  });
+
+  it('says its own sentence when the versions do not load (row 1782)', async () => {
+    storeRef.current.loadCustomContentEnvironments = vi.fn(async () => {
+      throw new Error('content_environment_invalid');
+    });
+    render(<ContentEnvironmentLifecycle />);
+    fireEvent.click(screen.getByRole('button', {
+      name: /manage revisions/i,
+    }));
+    expect((await screen.findByRole('alert')).textContent)
+      .toBe('The versions did not load. Try again.');
   });
 
   it('rolls back by immutable revision id only after review', async () => {

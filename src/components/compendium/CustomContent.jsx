@@ -31,6 +31,12 @@ import {
   ArchivedContentLibrary,
   ContentDefinitionHistory,
 } from '../contentStudio/CustomContentLifecycle.jsx';
+import {
+  readableFailure,
+  receiptIsAmbiguous,
+  receiptIsConfirmed,
+  warnReason,
+} from '../contentStudio/customContentLifecycleSupport.jsx';
 import ContentEnvironmentLifecycle from '../contentStudio/ContentEnvironmentLifecycle.jsx';
 export { default as ReadOnlyCustomContentList } from './ReadOnlyCustomContentList.jsx';
 import ReadOnlyCustomContentList from './ReadOnlyCustomContentList.jsx';
@@ -59,17 +65,11 @@ const CampaignContentBindingLifecycle = campaignLazy(() => import(
 // Buckets with a prebuilt catalog to clone from ("start from a built-in").
 const SEEDABLE = new Set(['institutions', 'services', 'resources', 'stressors', 'tradeGoods']);
 
-function commandWasConfirmed(receipt) {
-  return receipt?.ok === true
-    && receipt.status === 'applied'
-    && receipt.persistence?.state === 'confirmed';
-}
-
-function commandFailureMessage(receipt, fallback) {
-  const reason = typeof receipt?.reason === 'string'
-    ? receipt.reason.replaceAll('_', ' ')
-    : '';
-  return reason ? `${fallback}: ${reason}.` : `${fallback}.`;
+/** A save or an archive that did not go through: refused, or not confirmed either way (rows 1784, 1787). */
+function commandFailureMessage(receipt, refused, unconfirmed) {
+  if (!receiptIsAmbiguous(receipt)) return readableFailure(receipt, refused);
+  warnReason('custom content change not confirmed', receipt?.reason);
+  return unconfirmed;
 }
 
 export function CustomContentManager({ search, initialCat }) {
@@ -91,7 +91,7 @@ export function CustomContentManager({ search, initialCat }) {
   const canUseCustomContent = useStore(s => s.canUseCustomContent());
   const authTier = useStore(s => s.auth.tier);
   const customContentLoading = useStore(s => s.customContentLoading);
-  const customContentError = useStore(s => s.customContentError);
+  const customContentSyncFailed = useStore(s => s.customContentSyncFailed);
   // TRANSIENT: what the paid surfaces cannot draw in the last authoring command.
   const customContentCharsetRejections = useStore(
     s => s.customContentCharsetRejections,
@@ -261,11 +261,8 @@ export function CustomContentManager({ search, initialCat }) {
       setManualSampleReviewKey(reviewKey);
     } catch (error) {
       if (error?.name !== 'AbortError') {
-        setManualSampleError(
-          error instanceof Error
-            ? error.message
-            : t('errors.customContentSampleFail'),
-        );
+        warnReason('sample not forged', error);
+        setManualSampleError(t('errors.customContentSampleFail'));
         setManualSampleErrorReviewKey(reviewKey);
       }
     } finally {
@@ -307,9 +304,10 @@ export function CustomContentManager({ search, initialCat }) {
           ? { headRevisionId: existing.revisionId }
           : {},
       });
-      if (!commandWasConfirmed(receipt)) {
+      if (!receiptIsConfirmed(receipt)) {
         setCommandError(commandFailureMessage(
           receipt,
+          t('errors.customContentRevisionSaveFail'),
           t('errors.customContentRevisionUnconfirmed'),
         ));
         return;
@@ -323,13 +321,8 @@ export function CustomContentManager({ search, initialCat }) {
       setManualSampleErrorReviewKey(null);
       setJustSaved(draft.name.trim());
     } catch (error) {
-      setCommandError(
-        error instanceof Error
-          ? t('errors.customContentRevisionSaveDetail', {
-              detail: error.message,
-            })
-          : t('errors.customContentRevisionSaveFail'),
-      );
+      warnReason('custom content not saved', error);
+      setCommandError(t('errors.customContentRevisionSaveFail'));
     } finally {
       setSaveBusy(false);
     }
@@ -351,22 +344,18 @@ export function CustomContentManager({ search, initialCat }) {
         source: { type: 'manual', ref: null, pack: null },
         expected: item?.revisionId ? { headRevisionId: item.revisionId } : {},
       });
-      if (!commandWasConfirmed(receipt)) {
+      if (!receiptIsConfirmed(receipt)) {
         setCommandError(commandFailureMessage(
           receipt,
+          t('errors.customContentArchiveFail'),
           t('errors.customContentArchiveUnconfirmed'),
         ));
         return;
       }
       setDeleteId(null);
     } catch (error) {
-      setCommandError(
-        error instanceof Error
-          ? t('errors.customContentArchiveDetail', {
-              detail: error.message,
-            })
-          : t('errors.customContentArchiveFail'),
-      );
+      warnReason('custom content not archived', error);
+      setCommandError(t('errors.customContentArchiveFail'));
     }
   };
 
@@ -413,18 +402,18 @@ export function CustomContentManager({ search, initialCat }) {
           which bucket is active. Without it, switching to a cached bucket during
           a background sync showed no status, so a later sync error popped with no
           preceding process to end (P10). */}
-      {customContentLoading && !customContentError && (
+      {customContentLoading && !customContentSyncFailed && (
         <div role="status" style={{ display:'flex', alignItems:'center', gap:8, padding:'6px 12px', marginBottom:10, fontSize:chromeFontSize(FS.xs, mobile), color:BODY, fontStyle:'italic' }}>
           Syncing your custom content…
         </div>
       )}
 
-      {/* Sync failure — a paid synced-write surface must not fail silently.
-          Surface the error in plain language with a one-click retry. */}
-      {customContentError && (
+      {/* Sync failure: a paid synced-write surface must not fail silently. A failed save or archive has its own line
+          below (row 1785). */}
+      {customContentSyncFailed && (
         <div role="alert" style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap', ...PART }}>
           <span style={{ flex:1, minWidth:180, fontSize:FS.sm, color:BODY, lineHeight:1.45 }}>
-            Your custom content could not sync: {customContentError}
+            Your custom content did not sync. Try again.
           </span>
           <Button variant="secondary" size="sm" onClick={() => loadCustomContentFromCloud()}>Try again</Button>
         </div>

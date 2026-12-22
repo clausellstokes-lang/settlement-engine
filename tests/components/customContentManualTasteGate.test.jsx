@@ -235,6 +235,27 @@ describe('manual custom-content taste gate', () => {
     });
   });
 
+  it.each([
+    ['not confirmed', { ok: false, status: 'reconcile-required', reason: 'timeout', persistence: { state: 'unconfirmed' } },
+      'The change was not confirmed. Reload the page to see what was saved.'],
+    ['refused', { ok: false, status: 'failed', reason: 'definition_head_changed', persistence: { state: 'not-required' } },
+      'The revision could not be saved. Nothing changed. Try again.'],
+  ])('says one sentence when a save is %s (rows 1784, 1787)', async (_name, receipt, sentence) => {
+    storeState.applyCustomContentCommand.mockResolvedValue(receipt);
+    const { CustomContentManager } = await import(
+      '../../src/components/compendium/CustomContent.jsx'
+    );
+    render(<CustomContentManager search="" />);
+    fireEvent.click(screen.getByRole('button', {
+      name: /add a custom institution/i,
+    }));
+    fireEvent.change(document.querySelector('#ccm-field-name'), {
+      target: { value: 'Doubtful Observatory' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect((await screen.findByRole('alert')).textContent).toBe(sentence);
+  });
+
   it('fails closed when the immutable command writer is unavailable', async () => {
     previewRef.fn = vi.fn(async request => ({
       schemaVersion: 1,

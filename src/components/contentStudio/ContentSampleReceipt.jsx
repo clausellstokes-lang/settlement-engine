@@ -2,6 +2,9 @@ import { BODY, MUTED, BORDER, GREEN, FS, SP, sans } from '../theme.js';
 import { Eyebrow } from '../surveyor/surveyorPanelKit.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { statusCase } from '../../domain/display/labelCase.js';
+import { TIER_LABELS } from '../new/design.js';
+import { fieldPrinted } from './customContentLifecycleSupport.jsx';
 
 function MaterializedList({ label, entries }) {
   const mobile = useIsMobile();
@@ -19,13 +22,27 @@ const FIXTURE_LABELS = Object.freeze({
   services: 'Service',
   deities: 'Deity',
   factions: 'Power',
-  stressors: 'Stressor',
+  stressors: 'Crisis',
   traditions: 'Tradition',
 });
 
-function FieldTruth({ receipt }) {
+/** The names of the sample's own figures, as the dossier has them (row 1790). */
+const FIGURE_LABELS = Object.freeze({
+  tier: 'Size',
+  population: 'Population',
+  prosperity: 'Prosperity',
+  foodStatus: 'Food security',
+});
+
+const figurePrinted = (field, value) => {
+  if (value == null) return '–';
+  return String(field === 'tier' ? TIER_LABELS[value] || value : statusCase(value));
+};
+
+function FieldTruth({ bucket, receipt }) {
   const mobile = useIsMobile();
   const truth = receipt?.fieldTruth;
+  const printed = (fields) => orderByName(fields.map(field => fieldPrinted(bucket, field)), (w) => w).join(', ');
   const presentation = truth?.presentationOnly || [];
   const unsupported = truth?.unsupported || [];
   if (presentation.length === 0 && unsupported.length === 0) return null;
@@ -33,12 +50,12 @@ function FieldTruth({ receipt }) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
       {presentation.length > 0 && (
         <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
-          Presentation only: {orderByName(presentation, (w) => w).join(', ')}
+          Words only: {printed(presentation)}
         </div>
       )}
       {unsupported.length > 0 && (
         <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
-          Unsupported here: {orderByName(unsupported.map(item => item.field), (w) => w).join(', ')}
+          Not used: {printed(unsupported.map(item => item.field))}
         </div>
       )}
     </div>
@@ -70,7 +87,7 @@ function FixtureResult({ fixture }) {
                   : 'Not present'}
               : {definition.name}
             </div>
-            <FieldTruth receipt={{ fieldTruth: definition.fieldTruth }} />
+            <FieldTruth bucket={fixture.bucket} receipt={{ fieldTruth: definition.fieldTruth }} />
           </div>
         ))}
       </>
@@ -96,11 +113,8 @@ function FixtureResult({ fixture }) {
   if (fixture.kind === 'stressor-event') {
     return (
       <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans }}>
-        <strong>Stressor · unsaved APPLY_STRESSOR:</strong>{' '}
+        <strong>Crisis · tried in the sample:</strong>{' '}
         {fixture.result?.active ? fixture.name : `${fixture.name} was not applied`}
-        {fixture.result?.fixtureSeverity != null
-          ? ` · fixture severity ${fixture.result.fixtureSeverity}`
-          : ''}
       </div>
     );
   }
@@ -148,22 +162,7 @@ function CategoryFixtures({ fixtures }) {
         >
           <FixtureResult fixture={fixture} />
           {fixture.kind !== 'generation-boundary' && (
-            <FieldTruth receipt={fixture.receipt} />
-          )}
-          {fixture.receipt?.note && (
-            <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
-              {fixture.receipt.note}
-            </div>
-          )}
-          {fixture.receipt?.assumption && (
-            <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
-              {fixture.receipt.assumption}
-            </div>
-          )}
-          {fixture.event?.veto && (
-            <div role="alert" style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
-              Event refused: {fixture.event.veto.code}
-            </div>
+            <FieldTruth bucket={fixture.bucket} receipt={fixture.receipt} />
           )}
         </div>
       ))}
@@ -227,16 +226,16 @@ export default function ContentSampleReceipt({ sample }) {
             </tr>
           </thead>
           <tbody>
-            {orderByName(changes, (change) => String(change.field)).map((change) => (
+            {orderByName(changes, (change) => FIGURE_LABELS[change.field]).map((change) => (
               <tr key={change.field}>
                 <th
                   scope="row"
                   style={{ textAlign: 'left', fontWeight: 600 }}
                 >
-                  {change.field}
+                  {FIGURE_LABELS[change.field]}
                 </th>
-                <td>{String(change.before ?? '–')}</td>
-                <td>{String(change.after ?? '–')}</td>
+                <td>{figurePrinted(change.field, change.before)}</td>
+                <td>{figurePrinted(change.field, change.after)}</td>
               </tr>
             ))}
           </tbody>

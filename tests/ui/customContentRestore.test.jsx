@@ -27,6 +27,7 @@ const state = {
   auth: { tier: 'premium', user: { id: 'u1' } },
   customContentLoading: false,
   customContentError: null,
+  customContentSyncFailed: false,
   loadCustomContentFromCloud: vi.fn(),
   setPurchaseModalOpen: vi.fn(),
 };
@@ -61,13 +62,25 @@ describe('CustomContentManager — restored affordances (RESTORATION #12)', () =
 
   test('a cloud-sync failure surfaces a role=alert with a one-click retry', async () => {
     state.customContentError = 'the network is down';
+    state.customContentSyncFailed = true;
     const { CustomContentManager } = await import('../../src/components/compendium/CustomContent.jsx');
     render(<CustomContentManager search="" />);
 
-    expect(screen.getByRole('alert')).toBeTruthy();
+    expect(screen.getByRole('alert').textContent).toContain('Your custom content did not sync. Try again.');
     const retry = screen.getByRole('button', { name: /try again/i });
     fireEvent.click(retry);
     expect(state.loadCustomContentFromCloud).toHaveBeenCalled();
+    state.customContentError = null;
+    state.customContentSyncFailed = false;
+  });
+
+  test('a failed save or archive does not draw the line of a failed sync (row 1785)', async () => {
+    state.customContentError = 'rankAxis: invalid_value';
+    const { CustomContentManager } = await import('../../src/components/compendium/CustomContent.jsx');
+    render(<CustomContentManager search="" />);
+
+    expect(screen.getByRole('button', { name: /add a custom institution/i })).toBeTruthy();
+    expect(screen.queryByRole('alert')).toBeNull();
     state.customContentError = null;
   });
 

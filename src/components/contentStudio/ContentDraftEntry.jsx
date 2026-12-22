@@ -26,6 +26,7 @@ import IconButton from '../primitives/IconButton.jsx';
 import { FieldLabelBadge } from '../surveyor/surveyorPanelKit.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { fieldPrinted } from './customContentLifecycleSupport.jsx';
 
 const ENTRY_LABEL_TONE = {
   required: 'gold',
@@ -62,7 +63,7 @@ function FieldEditor({ bucket, field, value, onChange }) {
   const type = inputType(spec, value);
   const values = valuesFor(spec);
   const common = {
-    'aria-label': `Edit ${field}`,
+    'aria-label': fieldPrinted(bucket, field),
     style: {
       flex: 1,
       minWidth: 120,
@@ -84,7 +85,7 @@ function FieldEditor({ bucket, field, value, onChange }) {
         <input
           id={controlId}
           type="checkbox"
-          aria-label={`Edit ${field}`}
+          aria-label={fieldPrinted(bucket, field)}
           checked={value === true}
           onChange={(event) => onChange(event.target.checked)}
         />
@@ -248,7 +249,7 @@ export default function ContentDraftEntry({
           return (
             <div key={field} style={{ display: 'flex', alignItems: 'center', gap: SP.xs, flexWrap: 'wrap' }}>
               <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, minWidth: 92 }}>
-                {field.replace(/([A-Z])/g, ' $1')}
+                {fieldPrinted(candidate?.bucket, field)}
               </span>
               <FieldLabelBadge kind={truth.label} />
               {editable ? (
@@ -263,7 +264,7 @@ export default function ContentDraftEntry({
                   {displayedValue(value)}
                 </span>
               )}
-              {truth.explanation && (
+              {truth.label === 'unsupported' && truth.explanation && (
                 <span style={{ flexBasis: '100%', marginLeft: 100, fontSize: chromeFontSize(FS.micro, mobile), color: MUTED, lineHeight: 1.35 }}>
                   {truth.explanation}
                 </span>

@@ -95,7 +95,6 @@ async function surveyorAtForge(staff) {
   fireEvent.click(screen.getByRole('button', { name: /draft it/i }));
   await waitFor(() => screen.getByTestId('content-entry-0'));
   fireEvent.click(screen.getByRole('button', { name: /approve this entry/i }));
-  fireEvent.click(screen.getByRole('button', { name: /inspect effect map/i }));
   return screen.getByRole('button', { name: /forge unsaved sample/i });
 }
 

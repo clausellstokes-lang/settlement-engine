@@ -630,6 +630,8 @@ const BASELINE_PATH = join(ROOT, 'tests/lint/.prose-numerics-baseline.json');
 // and snippet. The ceilings stood above the census (181 against 166) since the strict pass's cures; they come down to
 // the exact live census, 165 (floatInterpolation 113, percentToken 36, multiplier 7, twoDecimalScore 9,
 // pushIndirection 0), so the +1 arm below is red on arrival again. Never up.
+// NEW WORDS 20, row 1792 (2026-12-22): the sample's severity left the line, so its two rows leave the baseline: 165 -> 163
+// (floatInterpolation 113 -> 111); no row moved, none added.
 const WORDS_READ_AS_NUMBERS = Object.freeze([
   Object.freeze({
     path: 'src/components/organic/Devices.jsx',
@@ -650,9 +652,9 @@ function isWordReadAsNumber(hit) {
     && row.category === hit.category && row.snippet === hit.snippet);
 }
 
-const REVIEWED_TOTAL_CEILING = 165;
+const REVIEWED_TOTAL_CEILING = 163;
 const REVIEWED_CATEGORY_CEILINGS = Object.freeze({
-  floatInterpolation: 113,
+  floatInterpolation: 111,
   percentToken: 36,
   multiplier: 7,
   twoDecimalScore: 9,

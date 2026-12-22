@@ -218,6 +218,7 @@ export function createCustomContentArchiveActions({
               set(state => {
                 state.customContentError = receipt?.reason
                   || 'The custom-content transfer is awaiting reconciliation.';
+                state.customContentSyncFailed = true;
               });
               return receipt;
             }
@@ -238,6 +239,7 @@ export function createCustomContentArchiveActions({
               state.customContentLastCommandReceipt = stale;
               state.customContentError =
                 'Local custom content changed during cloud transfer. It will retry safely.';
+              state.customContentSyncFailed = true;
             });
             return stale;
           }
@@ -258,6 +260,7 @@ export function createCustomContentArchiveActions({
               state.customContentError = error instanceof Error
                 ? error.message
                 : 'Local custom content could not be transferred.';
+              state.customContentSyncFailed = true;
             });
           }
           return commandFailure(

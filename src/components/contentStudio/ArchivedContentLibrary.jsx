@@ -17,9 +17,11 @@ import {
   definitionIdOf,
   definitionName,
   ErrorNotice,
+  kindPrinted,
   readableFailure,
   receiptIsConfirmed,
   StatusNotice,
+  warnReason,
 } from './customContentLifecycleSupport.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -81,9 +83,8 @@ function ArchivedDefinitionRow({
           color: MUTED,
           fontSize: chromeFontSize(FS.micro, mobile),
           fontWeight: 700,
-          textTransform: 'uppercase',
         }}>
-          {category}
+          {kindPrinted(category)}
         </span>
       </div>
       {item?.description && (
@@ -191,11 +192,8 @@ export default function ArchivedContentLibrary() {
       return next;
     } catch (loadError) {
       setLoaded(false);
-      setError(
-        loadError instanceof Error
-          ? loadError.message
-          : t('errors.customContentArchiveLoadFail'),
-      );
+      warnReason('archived content did not load', loadError);
+      setError(t('errors.customContentArchiveLoadFail'));
       return {};
     } finally {
       setLoading(false);
@@ -249,11 +247,8 @@ export default function ArchivedContentLibrary() {
         setError(t('errors.customContentRestoreRefreshFail'));
       }
     } catch (restoreError) {
-      setError(
-        restoreError instanceof Error
-          ? restoreError.message
-          : t('errors.customContentRestoreFail'),
-      );
+      warnReason('archived content not restored', restoreError);
+      setError(t('errors.customContentRestoreFail'));
     } finally {
       setRestoreBusyId(null);
     }

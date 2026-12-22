@@ -90,18 +90,6 @@
     "snippet": "{percent}"
   },
   {
-    "path": "src/components/contentStudio/ContentSampleReceipt.jsx",
-    "line": 101,
-    "category": "floatInterpolation",
-    "snippet": "{fixture.result?.fixtureSeverity != null ? ` · fixture severity ${fixture.result.fixtureSeverity}` : ''}"
-  },
-  {
-    "path": "src/components/contentStudio/ContentSampleReceipt.jsx",
-    "line": 102,
-    "category": "floatInterpolation",
-    "snippet": "` · fixture severity ${fixture.result.fixtureSeverity}`"
-  },
-  {
     "path": "src/components/dossier/DossierNarrativeButtons.jsx",
     "line": 81,
     "category": "floatInterpolation",
