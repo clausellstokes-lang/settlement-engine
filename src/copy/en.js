@@ -1110,6 +1110,16 @@ export const en = Object.freeze({
 
   // ── Errors (user-facing only — internal logs stay in console) ────────────
   errors: {
+    // The Account page's own failures (NEW WORDS 13, rows 907, 908, 914, 918, 936, 990).
+    ticketsLoadFail: 'Your tickets did not load. Press “Reload”.',
+    ticketLoadFail: 'This ticket did not load. Go back to tickets and open it again.',
+    ticketCreateFail: 'Your ticket was not created. Try again.',
+    ticketReplyFail: 'Your reply was not sent. Try again.',
+    deletionSendFail: 'Your deletion request was not sent, and you are still signed in. Try again, or write to Support.',
+    autoReloadSaveFail: 'Your auto-reload settings were not saved. Try again.',
+    usageLoadFail: 'Your usage did not load. Reload the page.',
+    aiModelSaveFail: 'Your AI model was not saved. Try again.',
+    billingOpenFail: 'The billing page did not open. Try again, or write to Support.',
     saveFailed:   'Not saved. Your work is still on screen. Try again.',
     libraryFull:  'The Library is full. Delete a saved settlement or change your plan.',
     loadFailed:   'That dossier could not be loaded. Reload the page.',

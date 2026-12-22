@@ -276,7 +276,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       setTimeout(() => setProfileSaved(false), 1800);
     } catch (e) {
       console.error('The AI model was not saved:', e);
-      setProfileError('Your AI model was not saved. Try again.');
+      setProfileError(t('errors.aiModelSaveFail'));
     } finally {
       setProfileSaving(false);
     }
@@ -289,7 +289,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       await startCustomerPortal();
     } catch (e) {
       console.error('The billing page did not open:', e);
-      setBillingError('The billing page did not open. Try again, or write to Support.');
+      setBillingError(t('errors.billingOpenFail'));
       setPortalBusy(false);
     }
   };

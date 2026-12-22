@@ -9,6 +9,7 @@
  * the truth.
  */
 import { useEffect, useState } from 'react';
+import { t } from '../../copy/index.js';
 import { INK, BODY, MUTED, BORDER, GOLD, SP, FS, sans, swatch } from '../theme.js';
 import { modelNameOf } from '../../config/pricing.js';
 import { tp } from '../../copy/pricingPage.js';
@@ -91,7 +92,7 @@ export default function AiUsageDashboard({ provider = 'anthropic' }) {
     let alive = true;
     Promise.all([getUsageEvents(30), getPriceEstimates()])
       .then(([ev, pr]) => { if (alive) { setEvents(ev); setPrices(pr); } })
-      .catch((e) => { if (alive) { console.error('The usage did not load:', e); setError('Your usage did not load. Reload the page.'); } });
+      .catch((e) => { if (alive) { console.error('The usage did not load:', e); setError(t('errors.usageLoadFail')); } });
     return () => { alive = false; };
   }, []);
 

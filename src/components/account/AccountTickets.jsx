@@ -18,7 +18,7 @@
  */
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
-import { tOptional } from '../../copy/index.js';
+import { t, tOptional } from '../../copy/index.js';
 import { SUPPORT_EMAIL, supportMailto } from '../../copy/support.js';
 import Button from '../primitives/Button.jsx';
 import Pill from '../primitives/Pill.jsx';
@@ -138,7 +138,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       setTickets(Array.isArray(data?.tickets) ? data.tickets : []);
     } catch (e) {
       logged('list', e);
-      setError('Your tickets did not load. Press “Reload”.');
+      setError(t('errors.ticketsLoadFail'));
     } finally {
       setLoading(false);
     }
@@ -169,7 +169,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       setEvents(Array.isArray(data?.events) ? data.events : []);
     } catch (e) {
       logged('open', e);
-      setError('This ticket did not load. Go back to tickets and open it again.');
+      setError(t('errors.ticketLoadFail'));
     } finally {
       setLoading(false);
     }
@@ -199,7 +199,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       await loadTickets();
     } catch (e) {
       logged('create', e);
-      setError('Your ticket was not created. Try again.');
+      setError(t('errors.ticketCreateFail'));
     } finally {
       setCreating(false);
     }
@@ -213,7 +213,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       setReplyBody('');
     } catch (e) {
       logged('reply', e);
-      setError('Your reply was not sent. Try again.');
+      setError(t('errors.ticketReplyFail'));
       setReplying(false);
       return;
     }
@@ -223,7 +223,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       setEvents(Array.isArray(data?.events) ? data.events : []);
     } catch (e) {
       logged('open', e);
-      setError('This ticket did not load. Go back to tickets and open it again.');
+      setError(t('errors.ticketLoadFail'));
     } finally {
       setReplying(false);
     }

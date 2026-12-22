@@ -41,7 +41,7 @@ export default function AccountDeleteAccount({ auth, onSignOut }) {
       if (typeof onSignOut === 'function') await onSignOut();
     } catch (e) {
       console.error('The deletion request was not sent:', e);
-      setDeleteError('Your deletion request was not sent, and you are still signed in. Try again, or write to Support.');
+      setDeleteError(t('errors.deletionSendFail'));
     } finally {
       setDeleteBusy(false);
     }

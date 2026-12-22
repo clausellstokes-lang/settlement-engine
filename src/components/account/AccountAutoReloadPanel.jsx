@@ -10,6 +10,7 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import Section from './AccountSection.jsx';
+import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
@@ -104,7 +105,7 @@ export default function AccountAutoReloadPanel({ auth }) {
       if (st) setStatus(st);
     } catch (e) {
       console.error('Auto-reload settings were not saved:', e);
-      setError('Your auto-reload settings were not saved. Try again.');
+      setError(t('errors.autoReloadSaveFail'));
     } finally {
       setSaving(false);
     }
