@@ -26,8 +26,10 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { suitesOf } from '../../scripts/floored-suites.mjs';
 import { decideDeploy, runGate, REQUIRED_CHECKS } from '../../scripts/vercel-ignore-build.mjs';
 import { readAppliedHeadLedger } from '../../scripts/check-migration-head.mjs';
 
@@ -375,8 +377,8 @@ describe('ci.yml redeploy job retriggers Vercel after CI goes green', () => {
  * workflow's list is parsed out of the `run:` block's bash array.
  *
  * ⭐ WHY (c) IS ONE LIST AND NOT TWO. The workflow spells the seven paths ONCE, in
- * `FLOORED`, and both uses expand that array — the `related` positionals and the
- * `--coverage.include` rows. Asserting the array's CONTENT is therefore not enough:
+ * `FLOORED`, and both uses expand that array — the choice of the test files
+ * (scripts/floored-suites.mjs) and the `--coverage.include` rows. Asserting the array's CONTENT is therefore not enough:
  * the assertions below also pin that both uses really read it, because a step that
  * kept the array but hard-coded either use could drift while this list stayed right.
  */
@@ -384,14 +386,22 @@ function flooredFromWorkflowStep(runText) {
   const block = /(?:^|\n)\s*FLOORED=\(([^)]*)\)/.exec(runText || '');
   return {
     files: block ? block[1].split('\n').map((line) => line.trim()).filter(Boolean) : [],
-    // `related` takes the array itself, quoted (so a path with a space stays one argument).
-    positionalsReadTheArray: /npx vitest related "\$\{FLOORED\[@\]\}"/.test(runText || ''),
+    // the script that names the test files takes the array itself, quoted (so a path with a space stays one argument),
+    // and the run takes what it printed and nothing else.
+    positionalsReadTheArray: /suites="\$\(node scripts\/floored-suites\.mjs "\$\{FLOORED\[@\]\}"\)"/.test(runText || '')
+      && /mapfile -t suite_files <<< "\$suites"/.test(runText || '')
+      && /npx vitest run "\$\{suite_files\[@\]\}"/.test(runText || ''),
     // …and the include rows are BUILT from the same array, then passed quoted.
     includesReadTheArray: /for\s+\w+\s+in\s+"\$\{FLOORED\[@\]\}"/.test(runText || '')
       && /include\+=\("--coverage\.include=\$\w+"\)/.test(runText || '')
       && /"\$\{include\[@\]\}"/.test(runText || ''),
   };
 }
+
+const FLOORED_FILES = Object.freeze([
+  'src/lib/stripe.js', 'src/lib/creditLedger.js', 'src/lib/checkoutReconcile.js', 'src/lib/pendingDossier.js',
+  'src/lib/saves.js', 'src/store/aiSlice.js', 'src/store/creditsSlice.js',
+]);
 
 /** The `--coverage.include=<path>` rows of a package.json script command. */
 function includesFromScript(script) {
@@ -422,11 +432,12 @@ describe('the floored money/security file list is ONE set in all three places', 
 
     // anchored: the three readings are proven non-empty and of equal size above
     expect(fromScript, 'the npm script and vite.config.js floors have drifted apart').toEqual(fromThresholds);
+    expect([...FLOORED_FILES].sort(), 'this file\'s own list has drifted from vite.config.js').toEqual(fromThresholds);
     expect(fromWorkflow, 'the ci.yml step and vite.config.js floors have drifted apart').toEqual(fromThresholds);
 
     // …and the workflow's ONE array really feeds BOTH of its uses.
     expect(workflow.positionalsReadTheArray,
-      'the `related` positionals no longer expand "${FLOORED[@]}" — the list has been forked').toBe(true);
+      'the choice of the test files no longer reads "${FLOORED[@]}" — the list has been forked').toBe(true);
     expect(workflow.includesReadTheArray,
       'the --coverage.include rows are no longer built from "${FLOORED[@]}" — the list has been forked').toBe(true);
 
@@ -435,5 +446,20 @@ describe('the floored money/security file list is ONE set in all three places', 
     const planted = flooredFromWorkflowStep(stepRun.replace(/\n\s*src\/lib\/saves\.js/, ''));
     expect(planted.files, 'the plant did not actually drop a row — this control is broken').toHaveLength(6);
     expect(planted.files.sort()).not.toEqual(fromThresholds);
+  });
+
+  it('the set the floors are measured over holds each file\'s own tests, and a file no test imports is refused', () => {
+    const suites = suitesOf(FLOORED_FILES);
+    // each of the seven is read by at least one test written against it, and a mock alone does not count
+    for (const file of FLOORED_FILES) expect(suites.get(file)?.length, `${file}: no test imports it`).toBeGreaterThan(0);
+    expect(suites.get('src/lib/creditLedger.js')).toContain('tests/lib/creditLedger.test.js');
+    expect(suites.get('src/lib/checkoutReconcile.js')).toContain('tests/lib/checkoutReconcile.test.js');
+    expect(suites.get('src/lib/pendingDossier.js')).toContain('tests/lib/pendingDossier.test.js');
+    expect(suites.get('src/lib/saves.js')).toContain('tests/lib/savesSaveOwnerRace.test.js');
+    expect(suites.get('src/store/aiSlice.js')).toContain('tests/store/aiSlice.orchestration.test.js');
+    const refused = spawnSync(process.execPath, [join(ROOT, 'scripts/floored-suites.mjs'), 'src/lib/noSuchFile.js'], { encoding: 'utf8' });
+    expect(refused.status).toBe(1);
+    expect(refused.stdout).toBe('');
+    expect(refused.stderr).toContain('no test imports src/lib/noSuchFile.js');
   });
 });

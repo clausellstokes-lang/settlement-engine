@@ -321,7 +321,8 @@ jobs:
   check-build:  # deploy-gate: optional — required transitively by the `check` aggregate
     name: Gate / build and dist
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # 2026-12-22: 7m12s on run 51056404164; x 1.5, rounded UP to the next 15 = 15.
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -645,6 +646,14 @@ jobs:
     # and is green, with three of the seven reporting byte-identical numbers to the
     # 2026-07-09 whole-suite baseline recorded in vite.config.js and the other four
     # reporting HIGHER (coverage grew since July). No floor is near.
+    # ⭐ THE SET IS NAMED, NOT GRAPHED (2026-12-22, the twenty-fifth chair). `vitest
+    # related` follows the import graph through the store, which nearly every page test
+    # loads: on run 51056404164 it was cut at 60 minutes with 298 test files done and no
+    # floor reported. The step now asks scripts/floored-suites.mjs for the test files that
+    # import one of the seven THEMSELVES: 125 files, 1,016 cases, four minutes on the
+    # chair's box, and every floor holds. The argument above carries it: fewer tests can
+    # only lower a percentage. And the ratchet is the sharper for it, because a money test
+    # that is deleted can no longer be covered up by a page that touches the same lines.
     # ⭐ THE EXHAUSTIVE FORM IS NOT RETIRED: the package.json script
     # `test:coverage:floors` still runs the WHOLE suite under coverage and is
     # unchanged, byte for byte. It is the local form to reach for when the question
@@ -707,10 +716,10 @@ jobs:
           cache: npm
       - run: npm ci
       # THE SEVEN PATHS ARE SPELLED ONCE, in FLOORED, and BOTH uses read that one
-      # array: the `related` positionals and the --coverage.include rows. They cannot
-      # drift from each other because there is only one list. Every expansion is
-      # quoted (`"${FLOORED[@]}"`), so a path containing a space could never be split
-      # into two arguments. The mutex is spelled here rather than reached through the
+      # array: the choice of the test files (scripts/floored-suites.mjs) and the
+      # --coverage.include rows. They cannot drift from each other because there is
+      # only one list. Every expansion is quoted (`"${FLOORED[@]}"`), so a path
+      # containing a space could never be split into two arguments. The mutex is spelled here rather than reached through the
       # npm script because that script is the exhaustive whole-suite form and stays
       # that way; this job is the scoped proof of it.
       - name: Coverage floors (scoped to the tests that can reach the seven floored files)
@@ -729,8 +738,10 @@ jobs:
           for floored_file in "${FLOORED[@]}"; do
             include+=("--coverage.include=$floored_file")
           done
-          sh scripts/gate-mutex.sh --run -- npx vitest related "${FLOORED[@]}" \
-            --run --coverage --coverage.reporter=text "${include[@]}"
+          suites="$(node scripts/floored-suites.mjs "${FLOORED[@]}")"
+          mapfile -t suite_files <<< "$suites"
+          sh scripts/gate-mutex.sh --run -- npx vitest run "${suite_files[@]}" \
+            --coverage --coverage.reporter=text "${include[@]}"
 
   deno-tests:
     name: Edge function execution tests (Deno)
