@@ -16,6 +16,8 @@ The order: `docs/chair/2026-12-21/twenty-fifth/seats/SEAT-LISTS-3.txt` and the t
   448b24c8da part 38, row 219. 3c8c56e8ae the re-aim of the foot of the page (part 29).
 - 01dc741075 HELD for READER 5: row 155, the security questions, on the chair's word of 04:20 UTC on 2026-12-22 (a guarded path, two lines).
   New: tests/ui/listsSecurityQuestionsOrder (each question's id as sent; a plant that took the id by place turned it red, and is out).
+- 84e0535f33 HELD for READER 5: row 198's channels, sorted on the chair's word; line 206 of tests/security/campaignPanelPrintsNoSaveId.test.jsx,
+  named by the chair, reads the new order (red with a planted address, then green).
 - Pictures, old above new at 1280, in `lists-3/pictures/`: the Compendium's Magic and religion page; a Library shelf sorted by Name.
 
 Every heading is sorted by what it prints, so a heading that a words lane renames finds its new place by itself.
@@ -25,10 +27,6 @@ Every heading is sorted by what it prints, so a heading that a words lane rename
 - Rows 109 and 115: they stand on lane/new-words-5; joined, `tests/ui/compendiumGrammar.test.jsx` "has an index by class" reads the eleven
   groups A to Z, and the Stress case reads the fifteen A to Z; `tests/design/compendiumSearchWords.test.jsx` reads the first of
   Adventuring.
-- ROW 198, one list of it: the channels of a shared campaign keep their stored order. `tests/security/campaignPanelPrintsNoSaveId.test.jsx`,
-  the PLANTED case, pins that order (a STOP: green on the ground, red with the sort; the sort is taken out again). The smallest answer: the
-  chair lets its line 206 read military protection, trade route, war front, and `channels` in CampaignStatePanel.jsx goes through
-  `orderByName(channels, (c) => channelTitle(c, held))`. The sieges, the trade wars and the settlements of row 198 are sorted.
 - ROW 182, the Realm's economics: Inbound and Outbound stand A to Z already; when row 583's words land they read Exports, Imports.
 - ROW 185, the map's lens commands in the palette: they are drawn only after typing, and row 152's order sorts them already.
 - PART 22, THE POWERS PAGE, left to the builders of the governments (the seat's point 3 C). Its rows as they stand
@@ -87,6 +85,8 @@ townLeaveInPlace Q22 (the pop-up that asked and the button "Add" are both gone),
 
 ## AT THE JOIN
 
+- `threatPrinted` here and `threatLabelPrinted` on lane/lists-2-2026-12-22 (threatAssessment.js) are one function under two names: keep
+  `threatLabelPrinted`, and src/pdf/sections/DefenseSecurity.jsx (its import and two uses) and tests/pdf/threatAssessmentTwoSurfaces.test.jsx take that name.
 - Part 31 meets lanes new-words-5, 6, 7, 8, 12, 15 line by line. The words of W1 and W2 here stand over 5's and 6's ("and" for "&"); where 7 prints
   a need through `printedName`, `printedGroupingOf` stands. Sort by what the joined line prints.
 
@@ -97,4 +97,4 @@ townLeaveInPlace Q22 (the pop-up that asked and the button "Add" are both gone),
 ## RESUME PLAN
 
 1. The list is done: parts 20 to 38 with W1, W2, W3, but for part 22 and rows 109, 115, 182 (NOT BUILT, above).
-2. One waits on the chair's word: the channels of row 198 (a case under tests/security). Parts 29 and 35 are HELD for the chair and a second reader.
+2. Nothing waits on a ruling. Parts 29 and 35 are HELD for the chair and a second reader.
