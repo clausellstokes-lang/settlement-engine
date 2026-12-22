@@ -15,11 +15,11 @@ import { cardAt, pastOf } from './past.js';
 import { asWords } from './six.js';
 
 /** @param {import('./index.js').Asked} asked @returns {import('./six.js').Ready[]} */
-export function ready({ settlement, address, field }) {
+export function ready({ settlement, houses, address, field }) {
   const tension = cardAt(settlement.history?.currentTensions, 'tension', address);
   const template = tension && HISTORICAL_EVENTS_DATA.find((/** @type {any} */ t) => t.type === tension.type);
   if (!template) return [];
-  const { context, config, facts } = pastOf(settlement, 'events');
+  const { context, config, facts } = pastOf(settlement, houses, 'events');
   const timeline = settlement.history.historicalEvents || [];
   const seated = (/** @type {any} */ t) => /** @type {any} */ (legitimacyHeldTensions([{ type: template.type, ...t }], settlement.powerStructure)[0]);
   if (field[0] === 'plotHooks') {

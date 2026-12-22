@@ -13,7 +13,7 @@
 
 /** @typedef {{ field: Array<string|number>, words: string }} Laid  one field and the words a pick puts in it; '' empties a place of a list */
 /** @typedef {{ lay: Laid[], words: string }} ReadyText  what a pick lays, and the text the column prints */
-/** @typedef {{ settlement: any, address: string, id: string, field: Array<string|number> }} Asked */
+/** @typedef {{ settlement: any, houses: any[], address: string, id: string, field: Array<string|number> }} Asked  `houses`: those that stand, a ruined one left out, in `settlement` too */
 
 /** Each kind's address (its own id, if it has one, is what follows) and its file. @type {ReadonlyArray<readonly [string, () => Promise<{ ready: (asked: Asked) => ReadyText[] }>]>} */
 const KINDS = Object.freeze([
@@ -24,6 +24,14 @@ const KINDS = Object.freeze([
   ['part:overview.arrival', () => import('./arrival.js')],
   ['part:overview.origin', () => import('./origin.js')],
   ['part:overview.pressure', () => import('./pressure.js')],
+  ['card:faction:', () => import('./power.js')],
+  ['card:conflict:', () => import('./quarrel.js')],
+  ['card:relationship:', () => import('./tie.js')],
+  ['part:power.conflict', () => import('./recentConflict.js')],
+  ['part:defense.order', () => import('./safety.js')],
+  ['part:defense.guard', () => import('./safety.js')],
+  ['item:economicState.safetyProfile.plotHooks:', () => import('./safety.js')],
+  ['item:economicState.incomeSources:', () => import('./income.js')],
 ]);
 
 /**
@@ -35,7 +43,8 @@ export async function readyTexts({ settlement, address, field, turn = 0 }) {
   const kind = typeof address === 'string' && settlement && typeof settlement === 'object'
     ? KINDS.find(([at]) => (at.endsWith(':') ? address.startsWith(at) && address.length > at.length : address === at)) : null;
   if (!kind) return { texts: [], more: false };
-  const [{ ready }, { sixOf }] = await Promise.all([kind[1](), import('./six.js')]);
-  const asked = { settlement, address, id: address.slice(kind[0].length), field: Array.isArray(field) ? field : [field] };
+  const [{ ready }, { sixOf, housesOf }] = await Promise.all([kind[1](), import('./six.js')]);
+  const houses = housesOf(settlement);
+  const asked = { settlement: { .../** @type {any} */ (settlement), institutions: houses }, houses, address, id: address.slice(kind[0].length), field: Array.isArray(field) ? field : [field] };
   return sixOf(asked, ready(asked), Number.isInteger(turn) && turn > 0 ? turn : 0);
 }

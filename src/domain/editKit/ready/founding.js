@@ -11,11 +11,11 @@ import { asWords, onReadyStream, saidOver } from './six.js';
 const LINES = Object.freeze(['reason', 'foundedBy', 'initialChallenge', 'overcoming', 'stressNote']);
 
 /** @param {import('./index.js').Asked} asked @returns {import('./six.js').Ready[]} */
-export function ready({ settlement, address, field }) {
+export function ready({ settlement, houses, address, field }) {
   const founding = settlement.history?.founding;
   const line = String(field[0]);
   if (!founding || !LINES.includes(line)) return [];
-  const { worldLaw, context, config } = pastOf(settlement, 'events');
+  const { worldLaw, context, config } = pastOf(settlement, houses, 'events');
   const key = `${config._seed}::ready::${address}`;
   // the note of a crisis is chosen by the seed the config carries, every other line by the stream
   const again = (/** @type {string} */ seed) => /** @type {any} */ (genArrivalDetail(/** @type {any} */ ({ ...config, _seed: seed }), /** @type {any} */ (context), /** @type {any} */ (worldLaw)));

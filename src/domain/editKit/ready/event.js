@@ -10,23 +10,26 @@ import { withSiegeEndings } from '../../../generators/history/siegeEnding.js';
 import { HISTORICAL_EVENTS_DATA } from '../../../data/historyData.js';
 import { eventsTheSeatNames } from '../../seat/pastReasons.js';
 import { cardAt, inPlaces, pastOf } from './past.js';
-import { asWords, onReadyStream } from './six.js';
+import { asWords, bare, onReadyStream, spoken } from './six.js';
 
 /** How often each kind is asked. */
 const TRIES = 8;
+/** An old hook without the words that say who tells it ("The records of that time say: ..."): the same tale told by another is no other text. @param {unknown} line */
+const tale = (line) => bare(String(line ?? '').replace(/^[A-Z][^:]{12,90}: (?=[a-z])/, ''));
 
 /** @param {import('./index.js').Asked} asked */
-export function ready({ settlement, address, field }) {
+export function ready({ settlement, houses, address, field }) {
   const timeline = settlement.history?.historicalEvents;
   const event = cardAt(timeline, 'event', address);
   const kinds = event && /** @type {Record<string, ReadonlyArray<string>>} */ (TIMELINE_CATEGORY_TYPES)[event.type];
   if (!kinds || !event.templateType) return [];
-  const { worldLaw, age, context, config, facts } = pastOf(settlement, 'events');
+  const { worldLaw, age, context, config, facts } = pastOf(settlement, houses, 'events');
   // an event the government's own reason names stays the event it is; so does one asked for a hook or an effect
   const own = field[0] === 'plotHooks' || field[0] === 'lastingEffects' || eventsTheSeatNames(settlement).some((/** @type {any} */ e) => e.name === event.name);
   const told = new Set(timeline.filter((/** @type {any} */ e) => e !== event).flatMap((/** @type {any} */ e) => [e.templateType, e.name]));
   const templates = HISTORICAL_EVENTS_DATA.filter((/** @type {any} */ t) => (own ? t.type === event.templateType : kinds.includes(t.type) && !told.has(t.type))
     && [t.severity || 'major'].flat().includes(event.severity) && worldLaw.allowsHistoryEvent(t) && trueToRecordAt(t, facts, false));
+  const heard = new Set(timeline.flatMap((/** @type {any} */ e) => e.plotHooks || []).map(tale));
   /** @type {import('./six.js').Ready[]} */
   const out = [];
   for (const template of templates) {
@@ -34,17 +37,22 @@ export function ready({ settlement, address, field }) {
       const key = `${config._seed}::ready::${address}::${template.type}::${i}`;
       const drawn = onReadyStream(key, () => collapseAtFounding(generateEventNarrative({ ...template, severity: [event.severity] }, event.yearsAgo,
         generateTradeNarrative2(event.type, context) || {}, /** @type {any} */ (key), /** @type {any} */ (facts)), template.type, age));
-      const [told1] = withSiegeEndings([{ ...drawn, templateType: template.type }], config, settlement.institutions || []);
-      if (told.has(told1.name)) continue;
+      const [anew] = withSiegeEndings([{ ...drawn, templateType: template.type }], config, houses);
+      if (told.has(anew.name)) continue;
       if (own && (field[0] === 'plotHooks' || field[0] === 'lastingEffects')) {
-        out.push(...asWords(field, /** @type {any} */ (told1)[field[0]]));
+        for (const line of /** @type {string[]} */ (/** @type {any} */ (anew)[field[0]])) {
+          const itsTale = tale(spoken(settlement, line));
+          if (heard.has(itsTale)) continue;
+          heard.add(itsTale);
+          out.push(...asWords(field, [line]));
+        }
         continue;
       }
       out.push({
-        lay: [{ field: ['name'], words: told1.name, stands: told1.name === event.name }, { field: ['description'], words: told1.description },
-          ...inPlaces('lastingEffects', event.lastingEffects, told1.lastingEffects).map((l) => ({ ...l, stands: true })),
-          ...inPlaces('plotHooks', event.plotHooks, told1.plotHooks).map((l) => ({ ...l, stands: true }))],
-        words: `${told1.name}: ${told1.description}`,
+        lay: [{ field: ['name'], words: anew.name, stands: anew.name === event.name }, { field: ['description'], words: anew.description },
+          ...inPlaces('lastingEffects', event.lastingEffects, anew.lastingEffects).map((l) => ({ ...l, stands: true })),
+          ...inPlaces('plotHooks', event.plotHooks, anew.plotHooks).map((l) => ({ ...l, stands: true }))],
+        words: `${anew.name}: ${anew.description}`,
       });
     }
   }
