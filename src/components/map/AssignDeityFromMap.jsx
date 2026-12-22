@@ -88,7 +88,7 @@ export default function AssignDeityFromMap({ campaign }) {
               }}
             >
               <option value="">Select a settlement…</option>
-              {members.map(m => (
+              {orderByName(members, m => m.name).map(m => (
                 <option key={m.id} value={String(m.id)}>{m.name}</option>
               ))}
             </select>
@@ -138,3 +138,4 @@ export default function AssignDeityFromMap({ campaign }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 189; at the end of the file, so no cited line moves

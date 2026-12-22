@@ -165,7 +165,7 @@ export function WorldLawAxes({ draft, advanceBlocked, frozenAutonomyLaw, onSetFi
       <div style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900 }}>
         World laws
       </div>
-      {AXES.map(axis => {
+      {orderByName(AXES, axis => axis.title).map(axis => {
         const value = axisValue(draft, axis.key, spatialMapped);
         const axisLocked = axis.key === 'politicalAutonomy' && frozen;
         // Distance/Travel are engine-derived facts, never a click: the map sets them.
@@ -294,7 +294,7 @@ export function DomainRows({ draft, advanceBlocked, onSetDomain }) {
         </div>
       </div>
       <div style={{ display: 'grid', gap: 6 }}>
-        {DOMAIN_ROWS.map(([domain, label, description]) => {
+        {orderByName(DOMAIN_ROWS, ([, label]) => label).map(([domain, label, description]) => {
           const state = domainState(draft, domain);
           const warRow = domain === 'war';
           const warBlocked = (domain === 'war' || domain === 'strategy') && draft.relationshipDynamicsEnabled !== true;
@@ -403,7 +403,7 @@ export function EngineWaves({ draft, advanceBlocked, spatialMapped = false, onSe
         gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
         gap: SP.sm,
       }}>
-        {ENGINE_WAVES.map(([key, label, assumption, dep]) => {
+        {orderByName(ENGINE_WAVES, ([, label]) => label).map(([key, label, assumption, dep]) => {
           const warLocked = dep === 'war' && !warLit;
           const disabled = advanceBlocked || warLocked;
           const checked = draft[key] === true;
@@ -448,3 +448,4 @@ export function EngineWaves({ draft, advanceBlocked, spatialMapped = false, onSe
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 185, 192; at the end of the file, so no cited line moves

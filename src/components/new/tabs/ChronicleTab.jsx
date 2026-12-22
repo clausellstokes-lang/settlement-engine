@@ -59,7 +59,7 @@ function ChronicleRow({ event, web }) {
             </div>
           ) : address.affectedNames ? (
             <div className="lk-chronicle-affects">
-              <CommaLine label="Affects" items={address.affectedNames} />
+              <CommaLine label="Affects" items={orderByName(address.affectedNames, (n) => String(n))} />
             </div>
           ) : null}
           {address.reason && (
@@ -92,3 +92,4 @@ export default function ChronicleTab({ entries = [] }) {
     </Surface>
   );
 }
+import { orderByName } from '../../../design/organic/lookOrder.js'; // LISTS 183; at the end of the file, so no cited line moves

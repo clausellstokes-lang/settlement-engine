@@ -107,6 +107,7 @@ export function affectedLevelsOf(web, ids, max = 4) {
     if (level) resolved.push(level);
   }
   if (resolved.length === 0) return null;
-  const shown = resolved.slice(0, max);
+  const shown = orderByName(resolved, (level) => String(level.label ?? '')).slice(0, max); // A to Z before the cut (LISTS 183)
   return { shown, extra: resolved.length - shown.length };
 }
+import { orderByName } from '../../../design/organic/lookOrder.js'; // LISTS 183; at the end of the file, so no cited line moves

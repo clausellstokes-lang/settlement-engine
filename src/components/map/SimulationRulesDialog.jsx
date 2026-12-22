@@ -48,10 +48,11 @@ const INTENSITY_OPTIONS = [
 ];
 
 const MIGRATION_OPTIONS = [
+  // the default first, then A to Z (LISTS 191)
   ['roll', 'Roll outcome'],
-  ['void', 'Into void'],
-  ['distributed', 'Distribute'],
   ['concentrated', 'Concentrate'],
+  ['distributed', 'Distribute'],
+  ['void', 'Into void'],
 ];
 
 // The fine-grained subsystem switches that stay behind Detail. Diplomacy,
@@ -530,7 +531,7 @@ function SimulationRulesDialogContent({ campaign, onClose }) {
                   gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
                   gap: SP.sm,
                 }}>
-                  {TOGGLES.map(([key, label]) => (
+                  {orderByName(TOGGLES, ([, label]) => label).map(([key, label]) => (
                     <Toggle
                       key={key}
                       label={label}
@@ -636,3 +637,4 @@ function SimulationRulesDialogContent({ campaign, onClose }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 185; at the end of the file, so no cited line moves

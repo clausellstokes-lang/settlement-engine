@@ -127,7 +127,8 @@ export default function PerspectiveStandings({ campaign, nameById }) {
           onChange={(e) => setPickedId(e.target.value)}
           style={{ marginLeft: 'auto', fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: INK, background: CARD, border: `1px solid ${BORDER2}`, padding: '2px 6px' }}
         >
-          {ids.map(id => <option key={id} value={id}>{nameFor(id)}</option>)}
+          {/* the names in the box alone: it still opens on the realm's first (LISTS 189) */}
+          {orderByName(ids, nameFor).map(id => <option key={id} value={id}>{nameFor(id)}</option>)}
         </select>
       </div>
       {rows.length === 0 ? (
@@ -142,3 +143,4 @@ export default function PerspectiveStandings({ campaign, nameById }) {
     </section>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 189; at the end of the file, so no cited line moves

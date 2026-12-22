@@ -151,7 +151,7 @@ export default function TimelapsePanel({ campaign, nameFor }) {
             Drill into
             <select id="timelapse-drill" aria-label="Drill into a settlement's history" value={drillId} onChange={(e) => setDrillId(e.target.value)} style={selectStyle(mobile)}>
               <option value="">the whole realm</option>
-              {drillIds.map((id) => <option key={id} value={id}>{resolveName(id) || id}</option>)}
+              {orderByName(drillIds, (id) => resolveName(id) || String(id)).map((id) => <option key={id} value={id}>{resolveName(id) || id}</option>)}
             </select>
           </label>
           {drill && (
@@ -177,3 +177,4 @@ export default function TimelapsePanel({ campaign, nameFor }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 189; at the end of the file, so no cited line moves

@@ -88,7 +88,7 @@ export default function PantheonPanel({ campaign }) {
     const pantheon = campaign?.worldState?.pantheon || {};
     return Object.keys(pantheon)
       .map(id => ({ id, ...(pantheon[id] || {}) }))
-      .sort((a, b) => (Number(b.seats) || 0) - (Number(a.seats) || 0) || (String(a.id) < String(b.id) ? -1 : 1));
+      .sort((a, b) => (Number(b.seats) || 0) - (Number(a.seats) || 0) || compareNames(String(a.name || a.id), String(b.name || b.id)) || (String(a.id) < String(b.id) ? -1 : 1));
   }, [campaign]);
 
   const byTier = useMemo(() => {
@@ -269,3 +269,4 @@ function DeityRow({ deity, tierColor, name, snapshot }) {
     </div>
   );
 }
+import { compareNames } from '../../design/organic/lookOrder.js'; // LISTS 180; at the end of the file, so no cited line moves

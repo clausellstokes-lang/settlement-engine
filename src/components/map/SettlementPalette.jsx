@@ -251,7 +251,7 @@ export default function SettlementPalette({
             </div>
           )
         ) : (
-          filtered.map(save => (
+          orderByName(filtered, save => save.name || save.settlement?.name).map(save => (
             <SettlementCard
               key={save.id}
               save={save}
@@ -449,3 +449,4 @@ function SettlementCard({ save, placed, onSelect, onHover }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 189; at the end of the file, so no cited line moves

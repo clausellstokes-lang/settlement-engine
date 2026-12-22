@@ -136,10 +136,7 @@ export default function UnaffiliatesSection({ saveId = null, settlement = null, 
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-          {rows.roaming.map(row => (
-            <UnaffiliateCard key={row.key} row={row} campaignId={campaignId} seesSecrets={seesSecrets} people={settlement?.npcs} />
-          ))}
-          {rows.settled.map(row => (
+          {orderByName([...rows.roaming, ...rows.settled], row => row.name).map(row => (
             <UnaffiliateCard key={row.key} row={row} campaignId={campaignId} seesSecrets={seesSecrets} people={settlement?.npcs} />
           ))}
         </div>
@@ -147,3 +144,4 @@ export default function UnaffiliatesSection({ saveId = null, settlement = null, 
     </div>
   );
 }
+import { orderByName } from '../../../design/organic/lookOrder.js'; // LISTS 178; at the end of the file, so no cited line moves

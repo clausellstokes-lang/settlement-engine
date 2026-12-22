@@ -77,7 +77,7 @@ export default function SteadingsSection({ settlement, publicDossier = false, pl
       {steadings.length ? (
         <>
           <GroupLabel>Steadings ({steadings.length})</GroupLabel>
-          {steadings.map((rec, i) => (
+          {orderByName(steadings.map((rec, i) => ({ rec, i })), ({ rec }) => rec.name).map(({ rec, i }) => (
             <Entry key={rec.id} name={rec.name} kind={rec.tier}>
               <p>
                 {formatCount(rec.population)} folk
@@ -85,7 +85,7 @@ export default function SteadingsSection({ settlement, publicDossier = false, pl
                 {rec.provenance === 'forced' ? ' · founded by decree' : ''}
                 {rec.charterPending ? ' · a charter awaits' : ''}
               </p>
-              {/* INDEX-PAIRED with the desk's own list, which keeps a null in place. */}
+              {/* INDEX-PAIRED with the desk's own list, which keeps a null in place: `i` is the ledger's place, not the line's (LISTS 177). */}
               {desk.steadingLines[i] ? <p className="lk-i">{desk.steadingLines[i]}</p> : null}
             </Entry>
           ))}
@@ -94,3 +94,4 @@ export default function SteadingsSection({ settlement, publicDossier = false, pl
     </section>
   );
 }
+import { orderByName } from '../../../design/organic/lookOrder.js'; // LISTS 177; at the end of the file, so no cited line moves

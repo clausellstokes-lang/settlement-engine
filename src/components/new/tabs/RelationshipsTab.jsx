@@ -317,7 +317,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
       {/* The neighbour mirror reads the campaign's own ledger, so it is campaign-only and closes
           the page (the block law, X-16 rung 6). */}
       {mirrorLines.length>0&&<SectionFold id="relationships-mirror" head={NEIGHBOUR_MIRROR_HEADING}>
-        {mirrorLines.map(l=><div key={l.counterpartId} className="lk-relationships-mirror">
+        {orderByName(mirrorLines,l=>l.counterpartName).map(l=><div key={l.counterpartId} className="lk-relationships-mirror">
           <p>{l.line}</p>
           {l.basis&&l.basis.length>0&&<Unfolded summary="DM truth"><p className="lk-relationships-detail">Built from {l.basis.join('; ')}.</p></Unfolded>}
         </div>)}
@@ -338,3 +338,4 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
 export default React.memo(RelationshipsTab);
 import { copiedRoleAsHeld } from '../../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { contactDescriptionAsHeld } from '../../../domain/relationships/neighbourBackLink.js'; // 127-40 N4: the stored contact sentence, as the card prints its two people
+import { orderByName } from '../../../design/organic/lookOrder.js'; // LISTS 179; at the end of the file, so no cited line moves

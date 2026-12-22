@@ -115,7 +115,7 @@ export default function RoadScenePanel({ campaign }) {
       {label}
       <select id={id} aria-label={label} value={value} onChange={e => onChange(e.target.value)} style={selectStyle(mobile)}>
         <option value="">–</option>
-        {members.filter(m => m.id !== exclude).map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
+        {orderByName(members.filter(m => m.id !== exclude), m => m.name).map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
       </select>
     </label>
   );
@@ -175,3 +175,4 @@ export default function RoadScenePanel({ campaign }) {
     </div>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 189; at the end of the file, so no cited line moves
