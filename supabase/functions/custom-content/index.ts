@@ -54,7 +54,7 @@ import { thinkingBudgetForTierClass } from '../ai-analyst/modelResolver.ts';
 // sentences and shown to the model that sat the exam. Empty for a managed key, an unprobed
 // key, or a clean sweep, and the profile arrives on the SAME RPC that decrypted the key.
 import { renderCoachingFor } from '../_shared/modelCoaching.ts';
-import { overTokenBudget } from '../_shared/promptEfficiency.ts';
+import { countedInputTokens, overTokenBudget } from '../_shared/promptEfficiency.ts';
 import {
   buildContentPrompt, compileCustomContent, contentLogRecord, contentDraftSummary,
   contentRepairViolations, mergeContentCompiled,
@@ -344,7 +344,7 @@ export async function handleCustomContent(
           }
           const data = await resp.json();
           const usage = {
-            input: typeof data?.usage?.input_tokens === 'number' ? data.usage.input_tokens : null,
+            input: countedInputTokens(data?.usage),
             output: typeof data?.usage?.output_tokens === 'number' ? data.usage.output_tokens : null,
           };
           // A provider REFUSAL is not a validation failure: the model declined, and

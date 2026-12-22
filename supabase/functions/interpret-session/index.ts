@@ -45,6 +45,7 @@ import {
 import type { RefusalClass, ProviderErrorClass } from '../ai-analyst/providerErrors.ts';
 import { isStageEnabled, killSwitchRefusal } from '../_shared/surveyorStage.ts';
 import { splitForAnthropic } from '../_shared/anthropicCache.ts';
+import { countedInputTokens } from '../_shared/promptEfficiency.ts';
 // THE CONSTRAINED-OUTPUT SEAM (wave L-WIRE): the surface's output schema rides the request
 // as a forced tool, so an unregistered value stops being something the model emits and the
 // wall rejects. The free-text parse stays as the fallback.
@@ -340,7 +341,7 @@ export async function handleInterpretSession(
           }
           const data = await resp.json();
           const usage = {
-            input: typeof data?.usage?.input_tokens === 'number' ? data.usage.input_tokens : null,
+            input: countedInputTokens(data?.usage),
             output: typeof data?.usage?.output_tokens === 'number' ? data.usage.output_tokens : null,
           };
           // A provider REFUSAL is not a validation failure: the model declined, and

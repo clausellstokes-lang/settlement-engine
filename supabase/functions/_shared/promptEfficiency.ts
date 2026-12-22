@@ -89,6 +89,18 @@ export function compactSlices(
   return { text: parts.join('\n\n'), sliceCount: kept.length, truncated };
 }
 
+/**
+ * What went into a call, whole: the words sent fresh, those written to the provider's cache and
+ * those read from it, each reported apart and each paid for. Null when the provider gave no count.
+ */
+export function countedInputTokens(usage: unknown): number | null {
+  const u = (usage && typeof usage === 'object' ? usage : {}) as Record<string, unknown>;
+  const count = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+  const fresh = count(u.input_tokens);
+  if (fresh === null) return null;
+  return fresh + (count(u.cache_creation_input_tokens) ?? 0) + (count(u.cache_read_input_tokens) ?? 0);
+}
+
 /** The operator anomaly flag (directive 7): a call past its class budget. Pure; 0/absent
  *  budget never flags. */
 export function overTokenBudget(totalTokens: number | null | undefined, budget: number | null | undefined): boolean {
