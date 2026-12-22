@@ -1,0 +1,298 @@
+[
+ {
+  "n": 1243,
+  "note": "Build it before or with row 336 (sheet-4), row 468 (sheet-6), row 534 (sheet-6), row 471 (sheet-6) and row 1462 (sheet-12), which turn the names\u2019 apostrophes. The Gallery\u2019s search runs on the server and wants the same."
+ },
+ {
+  "n": 1247,
+  "note": "A line leaves the page."
+ },
+ {
+  "n": 1249,
+  "note": "The list holds the names of the ladders and not their levels, 4 crises of 15 under other names (\u201cPlague\u201d, \u201cSiege\u201d), and no terrain or culture; the words kept beside each entry are never searched."
+ },
+ {
+  "n": 1252,
+  "note": "Six figures leave the page."
+ },
+ {
+  "n": 1253,
+  "note": "The page behind the name is read in U19, whose own row for it gave way to this one. The address /compendium/stress can stay. The Guide\u2019s new text has this name already."
+ },
+ {
+  "n": 1254,
+  "note": "The same \u201c, e.g.\u201d waits behind the closed doors: where custom items are linked (src/components/searchTempText.js:10) and in the Realm\u2019s two searches (src/components/map/HeraldStrip.jsx:22, src/components/map/SettlementPalette.jsx:115). One form should serve them all."
+ },
+ {
+  "n": 1256,
+  "note": "The page sets its own copy of these two when it is opened; row 15 (sheet-1) and row 24 (sheet-1) change the other copy."
+ },
+ {
+  "n": 1257,
+  "note": "A level that joins the list with row 1249 takes the name of its scale: \u201cStruggling \u00b7 Prosperity\u201d."
+ },
+ {
+  "n": 1259,
+  "note": "The search on the front page leads the same way (src/domain/compendium/searchIndex.js). row 1244 is the same change for each entry\u2019s own address."
+ },
+ {
+  "n": 1260,
+  "note": "Entries join a page. If they are not to join, one line must say what is missing: \u201cInstitutions and crises have their own pages.\u201d"
+ },
+ {
+  "n": 1261,
+  "note": "The names are those of row 1330 to row 1345; two systems leave both pages (row 1321). Both pages read one list, so the change is made once."
+ },
+ {
+  "n": 1262,
+  "note": "The name stays as the Living world page prints it (row 1346); only its place in the order changes."
+ },
+ {
+  "n": 1264,
+  "note": "Seventeen figures leave the page. The figures beside the parts of a section stand close to their words, and stay."
+ },
+ {
+  "n": 1285,
+  "note": "One entry leaves the page. \u201cSubsistence\u201d stays on a settlement\u2019s Economics page as the word for how its living is made, which is another scale."
+ },
+ {
+  "n": 1287,
+  "note": "\u201cBroken\u201d leaves the page. The new names are those of row 588 (sheet-6), row 590 (sheet-6) and row 617 (sheet-6). In A to Z, \u201cOn a substitute\u201d stands after \u201cNo supplier\u201d, and \u201cSupply disrupted\u201d and \u201cTrade dependent\u201d before \u201cTransit\u201d."
+ },
+ {
+  "n": 1289,
+  "note": "Of 78 settlements marked Pressured, 36 were short by 5 per cent or less: a shortage of the main grain lowers the mark too, so \u201cabove 5 percent\u201d is not true either. The rule that would lift prosperity adds 0.4 and is rounded to nothing (src/generators/economy/prosperity.js, computeBaseProsperity): the chair may want that looked at."
+ },
+ {
+  "n": 1292,
+  "note": "The Forge prints \u201cVery Low\u201d and \u201cVery High\u201d beside each priority. The other parts of these pages have rows of their own, with the same capitals; this one holds if any of those is struck."
+ },
+ {
+  "n": 1296,
+  "note": "The search inside a section opens them today; it would need to do nothing. row 1248 says the same of four other pages."
+ },
+ {
+  "n": 1300,
+  "note": "A saved settlement holds the old sentence: turn it where it is printed too."
+ },
+ {
+  "n": 1301,
+  "note": "The sentence hangs on the rows that match (\u201cfiltered\u201d), not on the rows that are shown (\u201cshown\u201d)."
+ },
+ {
+  "n": 1306,
+  "note": "row 518 (sheet-6) adds amphitheater and gynecological to that step\u2019s table. Add \u201cthorp\u201d as well: a settlement\u2019s page prints it too, in the three lines of the Mine, and every page calls the size a thorpe."
+ },
+ {
+  "n": 1307,
+  "note": "The resident priest\u2019s line, which row 539 (sheet-6) mends, takes its form with rites here: \u201cPerforms the rites and collects the offerings.\u201d For Great temple and Grand temple a settlement\u2019s page prints the same jotted notes; give it these two sentences as well."
+ },
+ {
+  "n": 1308,
+  "note": "Change them where they are printed: other code finds these lines by their words, and saved settlements hold them. A settlement\u2019s page draws on the same lines. row 525 (sheet-6), row 538 (sheet-6) and row 539 (sheet-6) mend the others of the kind. Where a text here holds only part of a line, the rest of the line stays."
+ },
+ {
+  "n": 1309,
+  "note": "As in row 1308."
+ },
+ {
+  "n": 1310,
+  "note": "As in row 1308."
+ },
+ {
+  "n": 1312,
+  "note": "As in row 1308. The court buildings\u2019 line changes \u201cecclesiastical\u201d with r091."
+ },
+ {
+  "n": 1313,
+  "note": "As in row 1308."
+ },
+ {
+  "n": 1314,
+  "note": "As in row 1308."
+ },
+ {
+  "n": 1315,
+  "note": "It goes on from row 556 (sheet-6), which is sent. Print only, through the same table (row 376 (sheet-5) sends the Compendium through it); the stored names are matched. None of the new names is borne by another service or institution."
+ },
+ {
+  "n": 1358,
+  "note": "Four entries leave the page; what they told is in the part \u201cWhen priorities combine\u201d on Powers. They also leave the search."
+ },
+ {
+  "n": 1360,
+  "note": "The list should be read from the Forge\u2019s own (src/data/cultureProfiles.js), so that a new tradition cannot be missing again. Names with no text beside them need no line each: three columns on a desk, two on a phone."
+ },
+ {
+  "n": 1362,
+  "note": "The words are those of row 1228 (sheet-10) and row 1232 (sheet-10), so the two places say one thing. The same lines print on a settlement\u2019s Faith page once the door opens. \u201cRank\u201d is told once, in the part below."
+ },
+ {
+  "n": 1363,
+  "note": "The mark joins this part of the page; the part on gods above it has it already."
+ },
+ {
+  "n": 1366,
+  "note": "Only with row 1295 and row 1367, which change what stands first. An archetype and a tradition, each as the page will print it (row 1377, row 1360)."
+ },
+ {
+  "n": 1368,
+  "note": "The three closing lines leave with the rows on their own parts; this one holds for any that stays, and for every later one."
+ },
+ {
+  "n": 1377,
+  "note": "The notes are the Forge\u2019s own, as row 299 (sheet-4) to r025 leave them; one list should feed both pages. The search\u2019s description (row 16 (sheet-1), row 18 (sheet-1)) then names \u201cMerchants\u2019 haven\u201d, not Merchant Republic. The six class headings give way to this one."
+ },
+ {
+  "n": 1378,
+  "note": "Heresy says \u201ccan\u201d in the line over the list, and no figure."
+ },
+ {
+  "n": 1379,
+  "note": "The page\u2019s own label is \u201cStability:\u201d, without \u201cGovernance\u201d."
+ },
+ {
+  "n": 1380,
+  "note": "Four entries leave the page. A conquest in the Realm makes a power of the kind Occupation, and a power of the reader\u2019s own can be read as Labour or Outsider by its name; the entries can come back with those pages. With this row, \u201cLabour\u201d in row 1385 and the four names in the order of row 1402 fall away. \u201cCraft\u201d stays: row 1080 (sheet-10) gives that word to the powers of the crafts."
+ },
+ {
+  "n": 1381,
+  "note": "The mark joins the page; the other pages of the Realm wear the same one."
+ },
+ {
+  "n": 1383,
+  "note": "The words are those of row 1093 (sheet-10) and of the DM\u2019s own part of the Power page (src/data/people/dmPowerLines.js:238)."
+ },
+ {
+  "n": 1388,
+  "note": "A row of buttons leaves the page, and with it the lines \u201cNo archetype matches this filter.\u201d and \u201cClear filter\u201d."
+ },
+ {
+  "n": 1391,
+  "note": "The first half of each new line is the owner\u2019s own table of sizes (src/data/constants.js:19-24)."
+ },
+ {
+  "n": 1392,
+  "note": "Measured on the site as it stands. If a port, a river and a mountain pass are to draw on the resources of their own land, measure these lines once more."
+ },
+ {
+  "n": 1395,
+  "note": "A heading joins the page."
+ },
+ {
+  "n": 1397,
+  "note": "The five other routes have one word each and stay."
+ },
+ {
+  "n": 1402,
+  "note": "The Forge prints the routes and the lands in an order of its own (src/components/ConfigurationPanel.jsx:346 and :357); one order should serve both pages."
+ },
+ {
+  "n": 1404,
+  "note": "These words are in no list of lines. The Surveyor\u2019s form prints the same keys (U28-r067) and should take this list. \u201cCore\u201d is the mark the Compendium\u2019s Institutions page gives an institution that stands in almost every settlement of its size (row 1298)."
+ },
+ {
+  "n": 1405,
+  "note": "The note under the last field already says what it is for, so the example stands alone."
+ },
+ {
+  "n": 1406,
+  "note": "Today a signed-out reader is offered \u201cSee Cartographer\u201d and a signed-in one \u201cUpgrade to Premium\u201d, for the same page of plans."
+ },
+ {
+  "n": 1407,
+  "note": "Events open with the Realm. If this page opens first, the line waits for them."
+ },
+ {
+  "n": 1408,
+  "note": "The other words of these marks are in row 1225 (sheet-10) and row 1238 (sheet-10)."
+ },
+ {
+  "n": 1411,
+  "note": "Only what is printed changes; the stored words stay. Every other choice of two words takes one capital (\u201cMage tower\u201d, \u201cMoot hall\u201d), and the seventeen kinds of building drop their first word (\u201cIndustrial Forge\u201d is \u201cForge\u201d). \u201cTransport\u201d is row 551 (sheet-6)\u2019s, \u201cCivic & financial\u201d row 554 (sheet-6)\u2019s and \u201cHealing & faith\u201d row 548 (sheet-6)\u2019s, which does not name this list."
+ },
+ {
+  "n": 1412,
+  "note": "The names come right through the site\u2019s own three lists of printed names (institutionDisplayName.js, resourceDisplayName.js, goodNamesPrinted.js). A copy also carries the raw category into the form: a copied service is filed under \u201cChurch/Temple +4\u201d, a copied good under \u201cfood_processed\u201d, as if the reader had made up that category."
+ },
+ {
+  "n": 1413,
+  "note": "The served site forges its settlements on a server (VITE_ENGINE_REMOTE), and the sample is one of three things that server does not do. With this row, \u201cForge a sample first.\u201d in row 1425 goes."
+ },
+ {
+  "n": 1414,
+  "note": "The words stand in U04\u2019s list and are printed on this page alone. row 368 (sheet-4) then reads \u201cSome linked items are archived or missing. Remove or replace them.\u201d \u201cArchived items\u201d is U28-r025\u2019s."
+ },
+ {
+  "n": 1415,
+  "note": "The same words as the panel under it, \u201cContent for new settlements\u201d (U28-r070 to r088)."
+ },
+ {
+  "n": 1419,
+  "note": "The red line (CustomContent.jsx:439) is told in U28-r140; with this press beside it, it ends at \u201cdid not sync.\u201d, as other such lines do. \u201cEnabled / Not enabled\u201d, \u201cSelect\u2026\u201d and \u201cForge unsaved sample\u201d in this form are told in U28-r068, row 1075 (sheet-9) and U28-r127, each with its place here."
+ },
+ {
+  "n": 1420,
+  "note": "The heading cuts the last letter off the plural; once the kind is \u201cCrises\u201d that prints \u201ccrise\u201d. It should take the kind\u2019s own singular."
+ },
+ {
+  "n": 1422,
+  "note": "On a phone the list opens at Institutions even when you have none, with no kind marked; it should open at the first kind that holds something."
+ },
+ {
+  "n": 1423,
+  "note": "A mark leaves the page."
+ },
+ {
+  "n": 1425,
+  "note": "While the name itself is empty, the button is dead and nothing says why; \u201cStill needed: Name.\u201d should stand there too."
+ },
+ {
+  "n": 1426,
+  "note": "\u201cActivated\u201d and \u201cmap structure\u201d leave the line: the first repeats the settlements, the second counts marks inside them. A link can also be a rival\u2019s, so \u201cneeds it\u201d would not be true."
+ },
+ {
+  "n": 1427,
+  "note": "A field that says \u201cnone\u201d should print no mark: today it prints \u201cDefence \u00b7 Does not contribute to defense\u201d and \u201cFood \u00b7 No food impact\u201d."
+ },
+ {
+  "n": 1428,
+  "note": "U28-c019 turns \u201cSubsumes\u201d into \u201cIncludes\u201d and U28-c020 says that a crisis \u201ccloses\u201d and \u201cstops\u201d; these are the same links read from the other end. The two labels \u201cDisables institutions\u201d and \u201cDisables trade goods\u201d then become \u201cCloses institutions\u201d and \u201cStops trade goods\u201d (schema/custom-content.manifest.json). \u201cArchived\u201d, not \u201cdeleted\u201d: see row 1414."
+ },
+ {
+  "n": 1429,
+  "note": "A second line on every confirmed chain, in no list (\u201cReviewed definition. Runtime status is evaluated per generated settlement; this card does not claim the chain is running.\u201d), goes with it."
+ },
+ {
+  "n": 1430,
+  "note": "With U28-c021 (Category, Trade category, Material) and U28-r095 (the marks), so that the whole list reads as one."
+ },
+ {
+  "n": 1433,
+  "note": "Here built-in items and your own stand in one list, so the mark says something and stays, unlike the two of row 1423."
+ },
+ {
+  "n": 1435,
+  "note": "The program\u2019s own message is never printed after it."
+ },
+ {
+  "n": 1438,
+  "note": "For one: \u201c1 item\u201d, \u201c1 setting\u201d; the page prints \u201c1 setting defaults\u201d today. With no settings the last part is left out, as in U28-c003."
+ },
+ {
+  "n": 1440,
+  "note": "The program\u2019s own message is never printed after it. And one case is told wrongly: when the items are in and only the step after them fails (preparing the pack for new settlements), the page says \u201cNothing imported.\u201d There the line of r117 should stand."
+ },
+ {
+  "n": 1445,
+  "note": "The program\u2019s own message is never printed after it."
+ },
+ {
+  "n": 1446,
+  "note": "Institutions have fifteen such fields, services nine, resources six, powers nine. The press leaves the page."
+ },
+ {
+  "n": 1447,
+  "note": "row 1448 does the same for the bar of content packs and three buttons, U28-r260 for the lists of entries in the workshop."
+ }
+]

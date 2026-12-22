@@ -2219,3 +2219,81 @@ otherwise.
   hole; 243 to 254 are being written on it; 255 gives the Founders' Hall its two functions (FIX 6). The next free
   number is 256.
 - 11. STILL TRUE: no join until everything is built; the one stop is at 97 of the account's allowance.
+
+## AB-21 (05:34 UTC, 2026-12-22). THE FINISH LINE: less ceremony, six last builders, three new orders, what has closed
+
+- 1. THE OWNER'S WORDS SINCE AB-20, letter for letter (UTC). 04:56:03: "The institution / goods or trade descriptions
+  goes above the what changes". 04:56:48: "But why is building taking so long." 05:07:54: "The one issue solution is
+  that when not hovering over an option when adding institution, crisis or trade, anything above what changed
+  dissapears and shoots to the top. Because now you can't fully see it. Your thoughts?" 05:18:58: "I feel like this
+  has become so much more expensive and time consuming than to be expected? Why abd can we reduce all the ceremony to
+  make it faster and more efficient?" 05:19:19: "To the appropriate level?" 05:21:02: "So why has it been taking so
+  long" 05:21:41: "Tell me in detail please" 05:23:27: "Also war council as a contender during a siege or something.
+  It should be removed and just boost the already existing military power. What are your thoughts? Abd all other
+  examples from crises" 05:24:50: "Tell me about this: deferring word changes on closed pages. If there are actual
+  reasons to do. Better word changes do them." 05:28:54: "Also, if a user changes government type. Yes they should be
+  able to change government type, the titles (culturally dependent) should reflect the government type. Also make sure
+  to expand cultural titles to match (where there is historical or mythological precedence in that culture) titles
+  correlating with both government type and role. For example, a cultural title for wizard king for Chinese or each
+  steppe appropriate subculture, defaulting to a generic yet culturally relevant title where one is not available."
+  05:31:35: "Also. There is no longer ANY need to build a before and after image. Just show me the current ones every
+  time"
+- 2. THE FINISH LINE (my ruling on those words, told to the owner). (a) Nobody hunts for new faults any more; what
+  stands on the lists is finished. (b) A second reader reads money, sign-in, secrets and what a share shows, and
+  nothing else. (c) A builder writes one short report, at its end; pictures are of the new page alone, and only where
+  the look changes. (d) The server's work finishes what it has begun; only a fault that loses money, lets one person
+  reach another's things, shows what a maker hides, or locks a person out is still built; the rest stands on one list,
+  "after the opening". (e) The full test run comes once, on the joined copy. (f) The chair's own entries are few and
+  short.
+- 3. THE LIGHT LAW ON TESTS (R77, since 05:00) stands over every older line, those of COMMON too: a builder runs once,
+  by name, the cases it wrote and the files that name what it changed; a red that reads its change is its own; any
+  other goes by file and case into STATE under RED, NOT SORTED; no test is run on the base to learn whose red it is;
+  BASE 1's one list sorts them all at the end. No test is deleted, skipped or weakened.
+- 4. SIX LAST BUILDERS for sheets 11 and 12, each on a lane of its own cut from the newest tip of
+  `lane/lists-3-2026-12-22`: NEW WORDS 18 (rows 1243 to 1294, 1296 to 1315, 1354), NEW WORDS 19 (1316 to 1353, 1355 to
+  1375, 1390 to 1403), NEW WORDS 20 (the closed doors: 1404 to 1449, 1628 to 1645, then what is wrong or unclear on
+  the other closed pages), PRINT 1 (1450 to 1501, 1508 to 1531), PRINT 2 (1532 to 1582, and rows 79 and 80: the one
+  support address), PRINT 3 (1583 to 1627). GOVERNMENT 6 has built 1295, 1376 to 1389 and 1502 to 1507. Notes beside
+  the rows of sheet 11 stand in `second-pass/sheet-11-notes.json`. After these only the builders of the five long
+  pages are seated.
+- 5. CLOSED SINCE AB-20, with the last commit: LISTS 1 (481198bb72), LISTS 2 (ec34e5d4da), LISTS 3 (fac3d07657), LINKS
+  2 (88a5fc13a6), NEW WORDS 5 (f96bc0ddfc), NEW WORDS 7 (27693478d1), NEW WORDS 15 (92633bbc17), PORTS 1 (950f6d7dde,
+  `lane/ports-2026-12-21`), GOVERNMENT 6 (1beb58b100), and of the second chair's EDGE 2 (fea2f8b1cc) and FIX 7
+  (17bd735b0c). SIEGE 1 stands at 63cc3c3205 with one small commit to come.
+- 6. ONE LANE FOR THE GOVERNMENTS, `lane/governments-2026-12-22`: GOVERNMENT 1 keeps it, merges the tips of the others
+  and makes the pictures; ONE LANE FOR THE SERVER, `lane/server-base-2026-12-22`: the second chair merges each closed
+  seat's tip into it. These two are what the join takes.
+- 7. RULINGS SINCE R75 (the numbers are the chair's own list). R76: the Founders' Hall gets its two functions as file
+  255. R77: point 3. R78 (the second chair's, standing): the larger daily amount of AI work is also for a developer or
+  an admin; the maker's own words reach readers in place of the forged words and are held back exactly as the forged
+  words are; when an automatic reload is given back to a person, automatic reload is switched off for that account.
+  R79 (the owner's word of 05:07:54), built: on the three adding pages the explanation stands only while the mouse, or
+  the keyboard, is on a name; a quarter of a second after it has left every name it goes, and "What changes" stands at
+  the top of the column; on a tablet a tap elsewhere takes it away. R80: the sentence of a power that rules alone:
+  "{power} {rules} because no other power here could take the seat."
+- 8. R81, POWERS IN A CRISIS (the owner's word of 05:23:27), GOVERNMENT 2 builds it, for places born under law 3: a
+  crisis makes a standing power stronger or weaker and adds a row of its own only for the Occupiers and for rebels.
+  War Council, Monster Hunters, Quarantine Council, the claimants, the noble blocs and the creditors leave the list,
+  the crisis's own factor on the Military, Religion, the Nobility and the Merchants being the boost; the Grain
+  Holders' figure joins the Merchants, a new or old faith's joins Religion; the Inquiry, the infiltrator's row, a
+  split realm's third bloc, the newcomers, the emigrants and the peace movement leave and join nobody. The people a
+  crisis brings are still made, and the Crisis tab still tells of them. "War Council" and "Quarantine Council" stay as
+  what the government is called while the crisis lasts.
+- 9. R82, A MAKER MAY CHOOSE THE GOVERNMENT (the owner's word of 05:28:54), GOVERNMENT 4 builds it: on the page the
+  quill of Power opens, the governments the power in the seat can have at that size, names to press; who rules, the
+  figures and the houses do not change; the name, the ruler's title and the sentences follow. R83, TITLES BY CULTURE:
+  every people and culture gets its own word for each box (power, way, size) where its history or its myths hold one,
+  else a general word that fits it; no sacred or prophetic title of a living faith; crown words only under a crown.
+  The chair has the list made and checked and shows it to the owner before it is wired; the leaf is
+  `src/data/cultureSeatTitles.js`.
+- 10. THE CHAIR'S NAMED RE-AIMS SINCE AB-20, each a commit of its own, HELD: LISTS 3,
+  `tests/security/campaignPanelPrintsNoSaveId.test.jsx` line 206, the three channels A to Z (84e0535f33); NEW WORDS
+  17, `sessionNoticesReadThePage.test.jsx` line 110 with its phone file (row 476); NEW WORDS 15's three pins
+  (d950e30388); GOVERNMENT 3's five for file 254 (closeHead214, hiddenPowerAnyCase, servedVeilWhole,
+  functionGrantClasses, hostedDefaultGrants).
+- 11. NUMBERS OF THE SERVER'S FILES: 243 the faster reads, 253 staff's lists and maps, 254 the governments' face
+  (written, c4e0e615e9), 255 the Founders' Hall, 256 the staff's doors ask for the second key and leave a line, 257
+  small cures. Next free: 258.
+- 12. WHOEVER FORGES TO CHECK the governments: `{ ...birthConfig(config), _seatLawVersion: 3 }`; without the first
+  half it is no birth a user can have.
+- 13. STILL TRUE: no join until everything is built; the one stop is at 97 of the account's allowance.
