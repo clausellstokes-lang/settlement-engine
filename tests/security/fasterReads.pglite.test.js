@@ -70,8 +70,10 @@ async function readAll() {
   const CALLS = "select funcname as f, sum(calls)::int as n from pg_stat_xact_user_functions where funcname = any($1) group by 1";
   for (const t of TOWNS) {
     await db.exec("begin; set local track_functions = 'all';");
+    // the server hands its counts on about once a second, so a read may begin with those of the read before: they are taken off
+    const already = Object.fromEntries((await q(CALLS, [COUNTED])).map((r) => [r.f, r.n]));
     [{ d: answers[`page ${t.slug}`] }] = await q('select to_jsonb(d)::text as d from public.get_gallery_dossier($1) d', [t.slug]);
-    calls[t.slug] = Object.fromEntries((await q(CALLS, [COUNTED])).map((r) => [r.f, r.n]));
+    calls[t.slug] = Object.fromEntries((await q(CALLS, [COUNTED])).map((r) => [r.f, r.n - (already[r.f] ?? 0)]));
     await db.exec('commit');
     [{ d: answers[`link ${t.slug}`] }] = await q('select public._party_link_served(l)::text as d from public.settlements s cross join lateral public._shared_row(s) l where s.id = $1', [t.id]);
     [{ d: answers[`tile ${t.slug}`] }] = await q('select public._gallery_tile_of(s)::text as d from public.settlements s where id = $1', [t.id]);
