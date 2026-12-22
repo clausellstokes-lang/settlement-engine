@@ -129,6 +129,9 @@ describe('every text of the table on every road', () => {
         for (const t of [words(k), ROWS[k].forged]) expect(says(held[road], t), `${road} ${k}: withheld`).toBe(false);
       }
     }
+    // the hidden power's own description stays off, in the maker's words as in the forged
+    const court = await w.served([{ part: cardOf('faction', { faction: 'Raven Court' }), field: ['desc'], html: 'WRITTEN COURT END' }]);
+    for (const road of ROADS) expect(says(court[road], 'WRITTEN COURT END') || says(court[road], 'FORGED COURT DESCRIPTION'), road).toBe(false);
     // and a hook that stands alone in its list, on the whole share, whose page is given every name
     await w.q('update public.settlements set gallery_share_dm = true where id = $1', [T]);
     const whole = await w.served([entry('defence', `${words('defence')} by the Raven Court.`)]);
