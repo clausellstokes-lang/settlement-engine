@@ -238,6 +238,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
   let result = {};
   let creditsRemaining = null;
   let finalType = type;
+  /** @type {(Error & { refunded?: boolean, result?: unknown }) | null} */
   let fatalError = null;
   let partialFailure = false;
   let failedFields = [];
@@ -299,10 +300,11 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
 
     // Terminal error (function-level, e.g. thesis failed or all passes failed)
     if (msg.error && !msg.field) {
-      fatalError = new Error(msg.error);
-      fatalError.refunded = msg.refunded === true;
-      // A run that broke off carries its text as it stands.
-      if (msg.result && typeof msg.result === 'object') fatalError.result = scrubClerkRegister(msg.result);
+      fatalError = Object.assign(new Error(msg.error), {
+        refunded: msg.refunded === true,
+        // A run that broke off carries its text as it stands.
+        ...(msg.result && typeof msg.result === 'object' ? { result: scrubClerkRegister(msg.result) } : null),
+      });
       return;
     }
 
