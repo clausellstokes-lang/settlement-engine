@@ -298,23 +298,37 @@ export const CRISIS_GOVERNMENTS = Object.freeze([
   Object.freeze({ kind: 'succession_void', power: null, name: 'Regency', way: null, ruler: 'Regent', over: Object.freeze(/** @type {Way[]} */ (['crown'])), line: 'The ruler is gone and no heir is agreed, so a regent governs until one is.' }),
 ]);
 
+/** THE REBELS OF A REVOLT AND OF AN INSURGENCY, by the names the crisis step pushes. */
+const REBELS = Object.freeze(["People's Council", 'Reform Movement', "Commons' Reform Assembly", "Journeymen's League", 'Loyalist Noble Opposition',
+  "Reform Stewards' Coalition", 'Revolt Leadership']);
 /**
- * THE ROWS A CRISIS BRINGS (R81, the owner's word of 2026-12-22: a crisis boosts the power that already stands). A crisis makes a
- * standing power stronger or weaker; it adds a row of its own only for the Occupiers and for rebels. By the names the crisis step
- * pushes (`power/stressFactions.js`), read by `power/seatedRoster.js` before the contest:
- *   `stays`  the Occupiers and the rebels, whole;
- *   `joins`  the row goes and its figure joins the power named here (nothing is added where that power is not on the list);
+ * THE POWERS A CRISIS RAISES OF ITS OWN (R123), by the names the crisis step pushes: each wants what no standing power wants. Those who
+ * hold the food in a famine; the creditors of a debt; the rival faith of a conversion; the newcomers of an arrival.
+ */
+const RAISED = Object.freeze(['Grain Holders', "Creditor's Representative", 'New Faith Community', 'Reform Congregation', 'Underground Old Faith',
+  "Newcomers' Settlement"]);
+
+/**
+ * THE ROWS A CRISIS BRINGS (R81 and R123, the owner's words of 2026-12-22: a crisis boosts the power that already stands, and raises a
+ * power of its own only where that power is significantly different from the standing ones). By the names the crisis step pushes
+ * (`power/stressFactions.js`), read by `power/seatedRoster.js` before the contest:
+ *   `stays`   the Occupiers and those who resist them, the rebels and the powers a crisis raises of its own, each whole;
+ *   `joins`   the row goes and its figure joins the power named here (nothing is added where that power is not on the list);
  *   any other row a crisis brings goes and joins nobody: its factor on the standing power is the boost (the councils, the
- *   hunters, the claimants, the creditors), or it leans on no power (an inquiry, a split realm's blocs, newcomers, emigrants, peace).
+ *   hunters, the claimants, the noble creditors), or it leans on no power (an inquiry, a split realm's blocs, emigrants, peace).
+ * `rebels` and `raised` name the two groups that stand wherever their crisis does (`density/applyDensityLaw.js`). A raised power is of
+ * no standing power's kind (`data/blocNames.js :: raisedByCrisis`), so no house of the place stands behind it for its kind.
  */
 export const CRISIS_ROWS = Object.freeze({
-  stays: Object.freeze(['Occupation Authority', 'Resistance Network', "People's Council", 'Reform Movement', "Commons' Reform Assembly",
-    "Journeymen's League", 'Loyalist Noble Opposition', "Reform Stewards' Coalition", 'Revolt Leadership']),
+  rebels: REBELS,
+  raised: RAISED,
+  stays: Object.freeze(['Occupation Authority', 'Resistance Network', ...REBELS, ...RAISED]),
   joins: Object.freeze(/** @type {Readonly<Record<string, string>>} */ ({
-    'Abolitionist Network': 'Revolt Leadership', 'Grain Holders': 'Merchants', 'New Faith Community': 'Religion',
-    'Reform Congregation': 'Religion', 'Conversion Enforcement Office': 'Religion', 'Underground Old Faith': 'Religion',
+    'Abolitionist Network': 'Revolt Leadership', 'Conversion Enforcement Office': 'Religion',
   })),
 });
+/** Is this the rebels' name, or that of a power a crisis raised of its own? @param {string} born the name the crisis step pushed @returns {boolean} */
+export const isPowerOfACrisis = (born) => REBELS.includes(born) || RAISED.includes(born);
 
 /** @typedef {Readonly<{ power: GridPower, way: Way, tiers: ReadonlyArray<string>, binds: boolean }>} GovernmentHouse */
 /** @param {GridPower} power @param {Way} way @param {string[]} tiers @param {boolean} [binds] @returns {GovernmentHouse} */

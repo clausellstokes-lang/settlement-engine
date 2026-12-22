@@ -10,6 +10,7 @@ import { pluralPowerName } from '../../domain/display/governanceAccount.js';
 import { powerLabelOf, seatHolderApartOf, seatHolderLineOf, seatHolderLinesOf, seatHolderRelationLineOf, tieReadsBought } from '../factionDynamics.js'; // SEAT-10 U6 (CS12, W3): the holder apart, and its line; 13G (N97): the relation rows read bought, their one definition beside the rows' builders
 import { NOBLE_STILL_AHEAD, seatIsCouncil, withoutSeatAccess } from './claimStanding.js'; // FAITH-CURE AR-13c: the noble rank note, one home
 import { STRESS_POWER_FACES } from '../../data/stressPowerFaces.js';
+import { isPowerOfACrisis } from '../../data/governmentGrid.js';
 import { coupContenders, coupRiskLabel } from '../../domain/rulingPowerCoup.js';
 import { inferFactionCategory } from './factionCategories.js';
 import { isCriminalPower } from '../../domain/people/allegiance.js';
@@ -94,6 +95,15 @@ export const LADDER = Object.freeze({
   worthBuying: Object.freeze(['Close enough to the two above that their support is worth buying; they play ', ' and ', ' against each other when they can.']),
   fewMatters: Object.freeze(['They have a say on only a few matters; on everything else they side with whoever will deal with them that week.']),
 });
+
+/** The rank lines that say how a power gets its way; the others say how near it stands to the first. */
+const MANNERS = Object.freeze([LADDER.behind, LADDER.atTable, LADDER.worthBuying, LADDER.fewMatters].map((parts) => parts[0]));
+/**
+ * ONE OF A CRISIS'S OWN POWERS SAYS ITSELF HOW IT GETS ITS WAY (R123, under the grid's law, whose rows carry `of`): rebels do not
+ * petition, the old faith keeps out of sight, and those who hold the food or the debt need not ask. So it takes none of MANNERS.
+ * @param {{ faction: string, of?: string }} f @returns {boolean}
+ */
+const saysItsOwnWay = (f) => !!f.of && isPowerOfACrisis(String(bornNameOf(f.faction)));
 
 /**
  * THE STANDING WRITER. Its inputs: the roster (`factions`, mutated in place), the force's words (`force`), and `seat`, which
@@ -377,6 +387,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
           }
         }
         if (rank > 0 && !faction.isGoverning && isAppointedOccupier(faction)) standing = occupierStanding(factions.find((f) => f.isGoverning)); // BAR2-PEOPLE (PP10)
+        if (saysItsOwnWay(faction) && MANNERS.some((line) => standing.startsWith(line))) standing = '';
         standing && (faction.desc = faction.desc ? faction.desc + ' ' + standing : standing);
       });
 };

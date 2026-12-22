@@ -72,6 +72,7 @@ import { settleClaimsToFinalLabel } from '../power/claimStanding.js'; import { i
 import { settleHouselessPowers } from '../power/rulerKin.js';
 import { nameBlocs } from '../../domain/seat/blocRows.js';
 import { stressPowerRowOf } from '../../domain/people/stressPowerFaces.js';
+import { isPowerOfACrisis } from '../../data/governmentGrid.js';
 
 /** The stressor family that may lift the seat floor (§810.3 R13 / §810.5). ONE
  *  closed vocabulary serves birth and play; `succession_void` already exists in
@@ -185,6 +186,9 @@ export function rollFloorLift(rng, config, stress) {
 function planFor(input, mode = {}) {
   const config = input.config || {};
   const lawRng = input.rng.fork('density-law');
+  const rows = input.powerStructure?.factions || [];
+  // R123: the rebels and the powers a crisis raises stand wherever their crisis does, under the grid's law alone, each with no second one
+  const ofACrisis = (input.powerStructure?.seat ? rows : []).filter((/** @type {any} */ seat) => isPowerOfACrisis(String(bornNameOf(seat.faction))));
   return rollDensityPlan({
     tier: tierKey(input.tier),
     rng: lawRng,
@@ -202,8 +206,9 @@ function planFor(input, mode = {}) {
     seatAll: mode.seatAll,
     massOverride: mode.massOverride ?? null,
     // COHERENCE-POWERS-3 (the chair's rulings (1), (2)): the powers a crisis seats (data/stressPowerFaces.js's `seated`)
-    crisisSeatKeys: (input.powerStructure?.factions || [])
-      .filter((seat) => stressPowerRowOf({ stress: input.stress }, seat)?.seated === true).map(seatKey),
+    crisisSeatKeys: rows
+      .filter((seat) => ofACrisis.includes(seat) || stressPowerRowOf({ stress: input.stress }, seat)?.seated === true).map(seatKey),
+    uncontestedKeys: ofACrisis.map(seatKey),
   });
 }
 

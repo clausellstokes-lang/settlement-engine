@@ -1,13 +1,20 @@
 /**
- * people/crisisPeople.js: THE PEOPLE A CRISIS BRINGS (R81, the owner's word of 2026-12-22), under the grid's law. A crisis adds no
- * power of its own there (`data/governmentGrid.js :: CRISIS_ROWS`), so the people its row would have faced are made here: a
- * claimant is a member of the Nobility, the creditor's agent and the grain holder of the Merchants, a new preacher of Religion.
- * Where that power is not listed, and for one that leans on none (an investigator, a split realm's speakers, the newcomers'
- * or the emigrants' spokesman, a peacemaker), the person stands in the crisis's own cast and leaves with it. Every one but the
- * outsiders' agent is named in that cast; the agent is veiled, as before.
+ * people/crisisPeople.js: THE PEOPLE A CRISIS BRINGS (R81 and R123, the owner's words of 2026-12-22), under the grid's law
+ * (`data/governmentGrid.js :: CRISIS_ROWS`).
+ *
+ * WHERE THE CRISIS RAISES A POWER OF ITS OWN (the Grain Holders, the Creditors, the rival faith, the Newcomers), that power's first is
+ * the person, made with it (`castPowers.js`): nobody is made here, and the crisis's cast names that first (`crisisCast.js ::
+ * raisedVoiceOf`).
+ *
+ * WHERE NO SUCH ROW STANDS, the people it would have faced are made here: a claimant is a member of the Nobility, the creditor's agent
+ * and the grain factor of the Merchants, a new preacher of Religion. Where that power is not listed, and for one that leans on none
+ * (an investigator, a split realm's speakers, the newcomers' or the emigrants' spokesman, a peacemaker), the person stands in the
+ * crisis's own cast and leaves with it. Every one but the outsiders' agent is named in that cast; the agent is veiled, as before.
  *
  * The rebels and the Occupiers keep a row, and so their people (`castPowers.js`). A council's and the hunters' people are the
  * faces of the houses that stand, as before.
+ *
+ * WHERE THE PEOPLE ARE HELD (a change by hand works the town over), nobody is made: whoever stands already is named again.
  * @enforced-by tests/generators/crisisAddsNoPower.test.js
  */
 import { bornNameOf } from '../../data/basePowerNames.js';
@@ -16,6 +23,7 @@ import { CLAIMANT_FACE } from '../../data/stressPowerFaces.js';
 import { migrationDirectionOfConfig } from '../../domain/migrationDirection.js';
 import { membershipInPower, veiledCardIdFor } from '../../domain/people/cardVeil.js';
 import { structuralStandingOf } from '../../domain/people/membership.js';
+import { RAISED_VOICES, raisedVoiceOf } from '../../domain/crisis/crisisCast.js';
 import { seatPowerOf } from '../../domain/seat/governmentRecord.js';
 import { factionArchetype } from '../../domain/factionArchetypes.js';
 import { createPRNG } from '../../kernel/prng.js';
@@ -32,8 +40,9 @@ import { otherMintRowFor } from './mintTitles.js';
 
 /** @typedef {{ title: string, role: string, category: string, titleKey: string }} Face */
 /**
- * One person of a crisis. `of`: the archetype of the power it is a member of; `says`: its line in the crisis's cast, null for
- * the one who is never named there; `second`: made in a village or a larger place alone; `where`: only where this holds.
+ * One person of a crisis. `of`: the archetype of the power it is a member of where the crisis raises none of its own; `says`: its
+ * line in the crisis's cast, null for the one who is never named there; `second`: made in a village or a larger place alone;
+ * `where`: only where this holds.
  * @typedef {Readonly<{ face: Face, of?: string, says: string | null, second?: boolean, where?: (config: any, institutions: any[]) => boolean }>} Brought
  */
 
@@ -44,14 +53,14 @@ const leaving = (/** @type {any} */ config) => migrationDirectionOfConfig(config
 /** @type {Readonly<Record<string, ReadonlyArray<Brought>>>} */
 export const PEOPLE_OF_A_CRISIS = Object.freeze({
   succession_void: [{ face: CLAIMANT_FACE, of: 'noble', says: 'presses a claim to the seat' }, { face: CLAIMANT_FACE, of: 'noble', says: 'presses a rival claim to the seat', second: true }],
-  indebted: [{ face: faceOf("Creditor's Representative"), of: 'merchant', says: 'speaks for the creditor' }],
-  famine: [{ face: { title: 'the grain factor', role: 'Merchant', category: 'economy', titleKey: 'merchant' }, of: 'merchant', says: 'holds what is left of the food stores' }],
-  religious_conversion: [{ face: { title: 'the new preacher', role: 'Street Preacher', category: 'other', titleKey: 'priest' }, of: 'religious', says: 'preaches the new faith' }],
+  indebted: [{ face: faceOf("Creditor's Representative"), of: 'merchant', says: RAISED_VOICES.indebted.says }],
+  famine: [{ face: faceOf('Grain Holders'), of: 'merchant', says: RAISED_VOICES.famine.says }],
+  religious_conversion: [{ face: faceOf('New Faith Community'), of: 'religious', says: RAISED_VOICES.religious_conversion.says }],
   recently_betrayed: [{ face: faceOf('The Inquiry'), says: 'leads the inquiry into the betrayal' }],
   politically_fractured: [{ face: faceOf('The Independent Bloc'), says: 'speaks for those who claim the right to govern by other means' }, { face: faceOf('Third Bloc (Neutrals)'), says: 'speaks for those both sides are courting', second: true }],
   infiltrated: [{ face: { title: "the outsiders' agent", role: 'Leader', category: 'other', titleKey: 'lord' }, says: null }],
   mass_migration: [
-    { face: faceOf("Newcomers' Settlement"), says: 'speaks for the newcomers', where: (config) => !leaving(config) },
+    { face: faceOf("Newcomers' Settlement"), says: RAISED_VOICES.mass_migration.says, where: (config) => !leaving(config) },
     { face: { title: "the emigrants' spokesman", role: 'Spokesman', category: 'other', titleKey: 'elder' }, says: 'speaks for those who are leaving', where: leaving },
   ],
   wartime: [{ face: faceOf('Peace Movement'), says: 'argues for peace', where: (config, institutions) => !warGoesWell(getInstFlags(config, institutions)) }],
@@ -61,12 +70,12 @@ const SMALL = Object.freeze(['thorp', 'hamlet']);
 
 /**
  * The people the standing crises brought, whole cards, each on a stream of its own (no other draw moves), and each one's row in
- * the crisis's cast.
+ * the crisis's cast. No card for the first of a power the crisis raised: that person is made already.
  * @param {any} settlement the assembled record @param {ReadonlyArray<string>} crises the types that stand, the worst first
- * @param {ReadonlyArray<any>} people everyone already made @param {string} seed the record's seed
- * @returns {Array<{ crisis: string, card: any, row: import('../../domain/crisis/crisisCast.js').CastRow | null }>}
+ * @param {ReadonlyArray<any>} people everyone already made @param {string} seed the record's seed @param {boolean} [held] whether the people are held
+ * @returns {Array<{ crisis: string, card: any | null, row: import('../../domain/crisis/crisisCast.js').CastRow | null }>}
  */
-export function peopleOfTheCrises(settlement, crises, people, seed) {
+export function peopleOfTheCrises(settlement, crises, people, seed, held = false) {
   const tier = String(settlement.tier || 'town');
   const config = settlement.config || {};
   const institutions = Array.isArray(settlement.institutions) ? settlement.institutions : [];
@@ -87,12 +96,20 @@ export function peopleOfTheCrises(settlement, crises, people, seed) {
   /** @type {ReturnType<typeof peopleOfTheCrises>} */
   const made = [];
   for (const crisis of crises) {
+    const raised = raisedVoiceOf(settlement, crisis);
+    if (raised) { made.push({ crisis, card: null, row: raised }); continue; }
     (PEOPLE_OF_A_CRISIS[crisis] || []).forEach((brought, at) => {
       if ((brought.second && SMALL.includes(tier)) || (brought.where && !brought.where(config, institutions))) return;
       const power = brought.of ? factions.find((/** @type {any} */ f) => !f.of && factionArchetype(f) === brought.of && f.hidden !== true) : null;
       const hidden = brought.says === null;
       const slug = `crisis_${crisis}_${at + 1}`;
       const id = hidden ? veiledCardIdFor(seed, slug) : `npc_${slug}`;
+      const named = (/** @type {any} */ card) => (hidden ? null : { role: /** @type {const} */ ('voice'), kind: /** @type {const} */ ('npc'), id, name: card.name, reason: /** @type {string} */ (brought.says), temporary: card.temporary === true });
+      if (held) {
+        const standing = people.find((c) => String(c?.id) === id);
+        if (standing) made.push({ crisis, card: null, row: named(standing) });
+        return;
+      }
       const noble = brought.face === CLAIMANT_FACE;
       const house = noble ? `${bornNameOf('Nobility')} ${slug}` : null; // each claimant's own seat
       const naming = {
@@ -111,14 +128,15 @@ export function peopleOfTheCrises(settlement, crises, people, seed) {
       else { delete card.institution; Object.assign(card, { temporary: true, temporaryKind: 'voice', crisisIds: [crisis] }); }
       if (noble) raiseToOfficeBand(card, seatPoolFor(tier).role);
       names.add(card.name);
-      made.push({ crisis, card, row: hidden ? null : { role: 'voice', kind: 'npc', id, name: card.name, reason: /** @type {string} */ (brought.says), temporary: !power } });
+      made.push({ crisis, card, row: named(card) });
     });
   }
-  if (!made.length) return made;
+  const cards = made.flatMap((m) => (m.card ? [m.card] : []));
+  if (!cards.length) return made;
   // each one's wants, as the cast's own are dealt; nobody already made is dealt again
   const keep = new Set(people.map((c) => String(c?.id)));
   const ties = Array.isArray(settlement.relationships) ? settlement.relationships : [];
-  const dealt = dealGoals(settlement, [...people, ...made.map((m) => m.card)], ties, createPRNG(seed).fork('crisis-people'), { keep });
+  const dealt = dealGoals(settlement, [...people, ...cards], ties, createPRNG(seed).fork('crisis-people'), { keep });
   const wanting = new Map(refuseWantsBesideSecrets(settlement, dealt, ties, { keep }).map((c) => [String(c?.id), c]));
-  return made.map((m) => ({ ...m, card: boundReflexives(wanting.get(m.card.id) ?? m.card) }));
+  return made.map((m) => (m.card ? { ...m, card: boundReflexives(wanting.get(m.card.id) ?? m.card) } : m));
 }

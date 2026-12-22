@@ -43,9 +43,14 @@
  * refusal of the removal refuses the change; a structural person stays. `power_faces_not_made` is listed only for a
  * raised power the forge would face by a mint alone (no lane has a mint's add: FOR LATER); `membership_power_gone` and
  * `stand_in_left` stay only where the unit does not cure them.
- * No id is minted. Nothing here reads the store, the browser, the network or a clock.
+ * A POWER THE CRISIS RAISES COMES WITH ITS ONE SPEAKER (R123, the owner's word of 2026-12-22; a town under the grid's law alone):
+ * the forge's own mint of that power's face (castPowers.js :: mintedFaceOf) joins the town as any newcomer (addPerson.js ::
+ * joinsTheTown), on streams of its own, listed `raised_by_crisis`, and the new crisis's cast names that person (crisisCast.js ::
+ * raisedVoiceOf). A power that works in secret has none, as at the birth. With the crisis both leave (`power_dropped`).
+ * No other id is minted. Nothing here reads the store, the browser, the network or a clock.
  */
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
+import { faceOfTitle } from '../../data/holderTitleForms.js';
 import { workTown, takeUnits, WORKED_PARTS, holdsCustomContent, sameJson } from './houseWorking.js';
 import { unitLines, powersLeft } from './houseAdd.js';
 import { heldSeatOf } from './heldSeat.js';
@@ -55,12 +60,17 @@ import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { backingArchetypeOf, dealDoubledNiches, houseOwnBacksOf } from '../dossier/powerSupport.js';
 import { BACKING_ARCHETYPES } from '../../data/institutionBacking.js';
 import { familyOfInstitution, isNoPowerInstitution } from '../../data/institutionalCatalog.js';
-import { NOBLE_BODY_FACE } from '../../generators/people/castPowers.js';
+import { mintedFaceOf, NOBLE_BODY_FACE } from '../../generators/people/castPowers.js';
 import { isVeiledPower } from '../people/cardVeil.js';
 import { isCriminalPower } from '../people/allegiance.js';
-import { stressPowerRowOf } from '../people/stressPowerFaces.js';
+import { leaderlessLineOf, stressPowerRowOf } from '../people/stressPowerFaces.js';
 import removePersonKind from './removePerson.js';
+import { joinsTheTown, personStream } from './addPerson.js';
 import { seatHeldThrough } from '../seat/changeOfRuler.js';
+import { ruledByTheGrid } from '../seat/seatLaw.js';
+import { raisedVoiceOf } from '../crisis/crisisCast.js';
+import { isPowerOfACrisis } from '../../data/governmentGrid.js';
+import { bornNameOf } from '../../data/basePowerNames.js';
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 /** @typedef {import('./delta.js').LeftLine} LeftLine */
@@ -160,6 +170,15 @@ function containerLines(a, b, cause) {
 }
 
 
+/** The fields beside the list of powers that a seat held through the crisis moves (the government's name). @param {Rec} before @param {Rec} after @returns {DeltaLine[]} */
+function heldSeatLines(before, after) {
+  const a = rec(before.powerStructure);
+  const b = rec(after.powerStructure);
+  if (!a.seat) return [];
+  return [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((field) => field !== 'factions' && !sameJson(a[field], b[field]))
+    .map((field) => ({ op: 'change', thing: { kind: 'part', name: 'powerStructure' }, field, cause: 'crisis_worked' }));
+}
+
 /** @typedef {{ power: string, share: number, weight: number | null, largest: boolean }} Landed */
 
 /**
@@ -256,8 +275,8 @@ function moveLanding(before, settlement) {
 
 /**
  * Whether the forge would face a power the change raised by a MINT alone (castPowers.js :: landMemberships, its
- * `sentFaced` and `lordless`), read over the people as they now stand, draw-free: a power with no archetype row; an
- * appointed power; a claimant with no member of its line; a criminal power no house face joins; a noble body (not
+ * `sentFaced` and `lordless`), read over the people as they now stand, draw-free: a power with no archetype row, unless it
+ * works in secret (the forge mints it nobody); an appointed power; a claimant with no member of its line; a criminal power no house face joins; a noble body (not
  * governing, not veiled, not a claimant) no landed house's head leads.
  * @param {Rec} settlement @param {Rec} f @param {Map<string, Landed[]>} landing @returns {boolean}
  */
@@ -269,9 +288,9 @@ function mintOnly(settlement, f, landing) {
   const members = list(settlement.npcs).filter((p) => memberOf(p, name));
   const housed = members.some((p) => rec(p.institution).kind === 'house');
   const ofTheLine = Array.isArray(row?.ofTheLine) ? row.ofTheLine : [];
-  if (!BACKING_ARCHETYPES.includes(/** @type {never} */ (backingArchetypeOf(/** @type {never} */ (f))))) return true;
+  if (!BACKING_ARCHETYPES.includes(/** @type {never} */ (backingArchetypeOf(/** @type {never} */ (f))))) return row?.veiled !== true;
   if (row?.appointed === true) return true;
-  if (row?.claimant === true && !members.some((p) => ofTheLine.includes(String(p.title ?? '')))) return true;
+  if (row?.claimant === true && !members.some((p) => ofTheLine.includes(String(faceOfTitle(p) ?? '')))) return true; // a lady is of the lord's line
   if (isCriminalPower(/** @type {never} */ (f)) && !housed) return true;
   const noble = backingArchetypeOf(/** @type {never} */ (f)) === 'noble' && !isVeiledPower(f) && row?.claimant !== true;
   if (!noble) return false;
@@ -388,6 +407,28 @@ function applyCrisis(add, settlement, change) {
     for (const line of r.delta) peopleLines.push(line.op === 'remove' && line.thing.kind === 'person' && line.thing.id === id ? { ...line, cause: why } : line);
     for (const line of r.left) if (!(line.thing.kind === 'power' && !powersNow.has(String(line.thing.name)))) peopleLeft.push(line);
   }
+  // R123: the one speaker of each power the crisis raises, and the crisis's cast names its own power's
+  /** @type {Set<string>} */
+  const faced = new Set();
+  if (add && ruledByTheGrid(rec(settlement.config))) {
+    for (const f of list(rec(settlement.powerStructure).factions)) {
+      const name = String(f.faction ?? '');
+      if (powersThen.has(name) || !isPowerOfACrisis(String(bornNameOf(name)))) continue;
+      const stream = personStream(settlement._seed ?? settlement.id, name);
+      const card = mintedFaceOf(settlement, name, stream);
+      if (!card) continue;
+      const joined = joinsTheTown(settlement, card, stream);
+      faced.add(name);
+      peopleLines.push({ op: 'add', thing: { kind: 'person', id: String(card.id) }, cause: 'raised_by_crisis' });
+      for (const tie of joined.ties) peopleLines.push({ op: 'add', thing: { kind: 'tie', id: String(tie.id) }, cause: 'tie_of_added' });
+      peopleLeft.push(...joined.left);
+    }
+    const voice = raisedVoiceOf(settlement, type);
+    for (const home of voice ? ['stress', 'stressors'] : []) {
+      const roles = rec(crisesOf(settlement[home]).find((e) => e.type === type)?.cast).roles;
+      if (Array.isArray(roles)) roles.push({ ...voice });
+    }
+  }
   // THE WORDS THE CRISIS LEFT (REMOVING 1, (e) and (g)): its goals, its secrets, its line of the founding, its notes, its descriptions
   if (!add) {
     const words = crisisWordsLeave(settlement, before, type, { first, second });
@@ -399,7 +440,9 @@ function applyCrisis(add, settlement, change) {
   /** @type {DeltaLine[]} */
   const delta = [
     ...containerLines(before.stress, settlement.stress, cause),
-    ...unitLines(storedParts, parts, units, 'crisis_worked', []),
+    // the powers as they stand: the seat held through the crisis weighs its own row again
+    ...unitLines(storedParts, Object.hasOwn(parts, 'powerStructure') ? { ...parts, powerStructure: settlement.powerStructure } : parts, units, 'crisis_worked', []),
+    ...heldSeatLines(before, settlement),
     ...councilLines,
     ...descLines,
     ...settingsLines(before, settlement),
@@ -414,10 +457,13 @@ function applyCrisis(add, settlement, change) {
   const powersBefore = new Set(list(rec(before.powerStructure).factions).map((f) => String(f.faction ?? '')));
   for (const f of list(rec(settlement.powerStructure).factions)) {
     const name = String(f.faction ?? '');
-    if (name && !powersBefore.has(name) && mintOnly(settlement, f, landing)) left.push({ thing: { kind: 'power', name }, cause: 'power_faces_not_made' });
+    if (name && !powersBefore.has(name) && !faced.has(name) && mintOnly(settlement, f, landing)) left.push({ thing: { kind: 'power', name }, cause: 'power_faces_not_made' });
   }
   const known = new Set(leftBefore.map((l) => JSON.stringify(l)));
-  for (const line of powersLeft(settlement)) if (!known.has(JSON.stringify(line))) left.push(line);
+  // R123: a power raised with nobody to speak for it says so in its own words (the old faith's rites are kept in secret)
+  const speaksForItself = (/** @type {LeftLine} */ l) => l.cause === 'power_without_member' && !powersThen.has(String(l.thing.name))
+    && ruledByTheGrid(rec(settlement.config)) && !!leaderlessLineOf(settlement, String(l.thing.name));
+  for (const line of powersLeft(settlement)) if (!known.has(JSON.stringify(line)) && !speaksForItself(line)) left.push(line);
   if (seatHeld && !rec(seatCandidatesOf(settlement)[0]).id) {
     const power = nameOf(governingFactionOf(settlement));
     if (power) left.push({ thing: { kind: 'power', name: power }, cause: 'seat_empty' });
