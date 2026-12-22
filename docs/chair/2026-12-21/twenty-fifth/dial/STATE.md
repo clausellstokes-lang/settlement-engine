@@ -102,9 +102,13 @@ MERGE 3's closing tip.
   `components/handlerNotCrossed`, `components/powerTabSupport`, `domain/dossier/criminalHouseNoDefault`, `domain/bar6PowersCards`.
 - `generators/people/powersDualHat`, ec3eeca52a, by the chair's named ruling of 14:31 UTC: the rule of the leader's house leaves out a crown, the rule of
   a house of its kind asks nothing of a hamlet's Manor.
-- FOR THE CHAIR, left red: `generators/people/nobleFaces` (2), other causes. `rvw-city-20` names one city, read under the law before: it would hand
-  law 2. `l2-plague_onset-village-1`: the Manor does not rule, stands at 35 (Strong), and its minted lord is of moderate weight where the
-  rule asks high; under law 2 it stood at 18. Not traced to its line.
+- `generators/people/nobleFaces`, by the chair's ruling of 15:01 UTC, green: the case of `rvw-city-20` hands law 2; and A CURE OF THE SITE, a minted lord reads
+  at the settled standing of his power (`people/castPowers.js :: mintedLordsAtStanding`, the grid's law alone). The rule of weight moves the shares on
+  the final record after the ranks were dealt, and nothing read his weight again. 312 places, before and after: 5 move, each by that lord's
+  weight and influence alone, none under law 2.
+- Two more files hand law 2: `generators/people/lordNotGovernment` (green), `generators/people/mintedLordKeepsLines` (4 lines missed, now 2).
+- RED, NOT SORTED: `lint/heldKeyWriterCensus` (`seatedRulerOf`; the power pass writes `institutions`), `lint/sourceCitationIntegrity` (lines cited in files
+  that grew shorter).
 - The rest is read from the list of the one full run.
 
 ## NOT YET
