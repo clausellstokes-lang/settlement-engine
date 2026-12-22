@@ -99,7 +99,7 @@ export function serviceStateShown(serviceHouses, impairedHouses) {
  * THE CHAIN AS ITS CARD PRINTS IT (W2-C-LEAVES-7 item 9: the Economics tab's own reader, `EconomicsTab.jsx ::
  * shownStateOf`, moved here whole, so the tab, the Foundry journal's chain line and the PDF's chain flow read ONE
  * reader): the state a crisis left (`chainStateShown`) and the magic note whose tradition the town holds
- * (`magicProvisionShown.js :: magicNoteShown`, W2-C-LEAVES-5 item 5), and the outputs a half-way gap leaves (BAR5-CHAINS,
+ * (`magicNoteShown.js :: magicNoteShown`, W2-C-LEAVES-5 item 5), and the outputs a half-way gap leaves (BAR5-CHAINS,
  * `outputsShown`). The record is not touched: the chain itself is
  * returned where nothing differs, else a copy.
  * @template {{ status?: unknown, magicNote?: unknown }} C
@@ -134,6 +134,6 @@ function outputsShown(chain, record) {
   if (denied.size === 0 || !outputs.some((o) => denied.has(String(o)))) return null;
   return outputs.filter((o) => !denied.has(String(o)));
 }
-import { magicNoteShown } from './magicProvisionShown.js';
+import { magicNoteShown } from './magicNoteShown.js';
 import { halfWayGoodsDenied } from '../facts/halfWayGoods.js';
 import { chainRunsOnlyThroughAbandoned } from './chainHouses.js'; // PDF-CURE AR-14b

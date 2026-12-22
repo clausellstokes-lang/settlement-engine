@@ -17,7 +17,7 @@ import { magicDeskRead } from '../magicDeskRead.js';
 import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.js';
 import { chainPrintName } from '../../../domain/display/chainPrintName.js'; // COHERENCE-AGREE-6 (F1): what a chain prints under
 import { religiousAcceptanceUnderHeresy } from '../../../domain/facts/heresyStance.js'; // HR2 (BAR6-CULTURE): the row reads the heresy flag the Faith tab's line reads
-import { magicNoteShown, magicRoleBandShown, magicRoleHeld, religiousAcceptanceShown } from '../../../domain/display/magicProvisionShown.js'; // X3 (TAIL-DISPLAY-ECON): the card's own note, one home
+import { magicNoteShown } from '../../../domain/display/magicNoteShown.js'; import { magicRoleBandShown, magicRoleHeld, religiousAcceptanceShown } from '../../../domain/display/magicProvisionShown.js'; // X3 (TAIL-DISPLAY-ECON): the card's own note, one home
 import { magicFacetShown } from '../../../domain/magicProfile.js';
 import { statusCase } from '../../../domain/display/labelCase.js';
 import { magicHeadlineScope, magicRelyNamesPrinted, spokenList } from '../../../domain/display/magicMeasuresApart.js'; // PAGE-1 MAGIC: the reliance names and the headline caption, one home

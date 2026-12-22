@@ -41,7 +41,7 @@ INSTITUTION_TIERS.forEach((tier, index) => {
  */
 export function sizesFromTown(name, tier) {
   const span = SPAN.get(String(name || ''));
-  const at = INSTITUTION_TIERS.indexOf(/** @type {any} */ (tier));
+  const at = INSTITUTION_TIERS.indexOf(/** @type {typeof INSTITUTION_TIERS[number]} */ (tier));
   if (!span || at < 0) return null;
   return {
     floor: INSTITUTION_TIERS[span.floor],

@@ -30,9 +30,9 @@ import { institutionAbsorbs } from './institutionAbsorbs.js';
 
 /** The Compendium page's entries: every distinct catalogue name with its class and row, the first placement winning. */
 function compendiumEntries() {
-  const catalog = /** @type {Record<string, Record<string, Record<string, any>>>} */ (getFullCatalogWithTierMeta());
+  const catalog = /** @type {Record<string, Record<string, Record<string, unknown>>>} */ (getFullCatalogWithTierMeta());
   const seen = new Set();
-  /** @type {Array<Record<string, any> & { name: string, category: string }>} */
+  /** @type {Array<Record<string, unknown> & { name: string, category: string }>} */
   const out = [];
   for (const [category, rows] of Object.entries(catalog)) {
     for (const [name, row] of Object.entries(rows || {})) {
@@ -47,7 +47,7 @@ function compendiumEntries() {
 /**
  * The page's search: a row is kept where its name, its printed name, its text, its class or a tag holds the typed
  * words (case folded), as `InstitutionsTab`'s first match reads them (CatalogTabs.jsx, the `filtered` memo).
- * @param {Record<string, any>} entry @param {string} typed the typed words, case folded
+ * @param {Record<string, unknown>} entry @param {string} typed the typed words, case folded
  */
 function searchHolds(entry, typed) {
   const q = foldNameMarks(typed);
@@ -60,7 +60,7 @@ function searchHolds(entry, typed) {
 
 /**
  * THE LIST A MAKER PICKS FROM.
- * @param {Record<string, any>} town a saved town record (read, never changed)
+ * @param {Record<string, unknown>} town a saved town record (read, never changed)
  * @param {{ size?: string | null, search?: string }} [options] `size` the page's size filter (null or absent: all
  *   sizes); `search` the page's search
  * @returns {{ count: number, groups: ChoiceGroup[] }}

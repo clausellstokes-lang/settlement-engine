@@ -39,7 +39,7 @@ let givenBack = null;
 /**
  * THE GIVEN-BACK SAVE'S REVIEW BASIS (ENGINE-CURE 14, unit 2): set by the give-back to the save's
  * revision as the memory recorded it at the eviction, and read by the commit's existing review
- * (settlementPendingEditActions.pendingEditRevisionOf) for that save on that town in place of the
+ * (pendingEditRevision.pendingEditRevisionOf) for that save on that town in place of the
  * Library's list entry, which the sign-in's owner boundary empties and a later list load answers
  * from a row this page's own waiting write has not reached. The edits staged before and during the
  * signed-out time carry this same revision, so they are current exactly when nothing else changed

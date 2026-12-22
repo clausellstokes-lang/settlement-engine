@@ -9,7 +9,7 @@
  * new shape: the rows are the server's rows exactly as a Library read gives them. A failed read changes nothing.
  */
 import { saves as savesService } from '../lib/saves.js';
-import { useStore } from './index.js';
+import { heldStore } from './heldStore.js';
 import {
   captureSavedSettlementsHydration,
   normalizeSavedSettlementsOwnerId,
@@ -20,14 +20,16 @@ import {
  * @returns {Promise<boolean>} whether the store took the rows
  */
 export function readListAfterFreshSave(freshId) {
-  const state = useStore.getState();
+  const store = heldStore();
+  if (!store) return Promise.resolve(false);
+  const state = store.getState();
   const reader = normalizeSavedSettlementsOwnerId(state.auth?.user?.id);
   if (normalizeSavedSettlementsOwnerId(state.savedSettlementsOwnerId) !== reader) {
     state.clearSavedSettlements(reader, { keepActiveSaveId: freshId });
   }
-  const hydration = captureSavedSettlementsHydration(useStore.getState(), reader);
+  const hydration = captureSavedSettlementsHydration(store.getState(), reader);
   if (!hydration) return Promise.resolve(false);
   return savesService.list()
-    .then(rows => useStore.getState().setSavedSettlements(rows, hydration) !== false)
+    .then(rows => store.getState().setSavedSettlements(rows, hydration) !== false)
     .catch(() => false);
 }

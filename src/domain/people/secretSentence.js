@@ -15,7 +15,7 @@ const sentence = (v) => {
 /** @param {unknown} what the secret @param {unknown} [stakes] what would follow @returns {string} */
 export const secretSentences = (what, stakes) => [sentence(what), sentence(stakes)].filter(Boolean).join(' ');
 
-/** A stored secret in any of its forms (words, or a record of them) as printed. @param {any} secret @returns {string} */
+/** A stored secret in any of its forms (words, or a record of them) as printed. @param {string | { text?: unknown, description?: unknown, what?: unknown, stakes?: unknown, label?: unknown } | null | undefined} secret @returns {string} */
 export function secretPrinted(secret) {
   if (!secret) return '';
   if (typeof secret === 'string') return sentence(secret);

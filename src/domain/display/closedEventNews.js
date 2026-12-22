@@ -12,10 +12,10 @@
  */
 import { eventIdFor, slugifyEntity } from '../dossier/entityLinks.js';
 
-/** @param {unknown} v @returns {v is Record<string, any>} */
+/** @param {unknown} v @returns {v is Record<string, unknown>} */
 const isRec = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 
-/** An event card's id, as galleryVeil.js :: CARD_KINDS.event.idOf makes it. @param {Record<string, any>} card @returns {string} */
+/** An event card's id, as galleryVeil.js :: CARD_KINDS.event.idOf makes it. @param {Record<string, unknown>} card @returns {string} */
 export function eventCardIdOf(card) {
   return eventIdFor(card) || (typeof card.id === 'string' && card.id ? card.id : `event.${slugifyEntity(typeof card.name === 'string' ? card.name : '')}`);
 }

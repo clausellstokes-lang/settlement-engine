@@ -37,7 +37,7 @@ function onTheLibrary() {
   return resolveLocation(`${pathname}${search}${hash}`).view === 'settlements';
 }
 
-/** The stored row's review revision, read as the Library's list entry is (settlementPendingEditActions.pendingEditRevisionOf). */
+/** The stored row's review revision, read as the Library's list entry is (pendingEditRevision.pendingEditRevisionOf). */
 function rowRevision(row) {
   const value = row?.timestamp ?? row?.campaignState?.editedAt ?? null;
   return value != null ? String(value) : null;

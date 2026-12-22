@@ -11,7 +11,7 @@
  * written there. A change of account drops every kept word.
  */
 import { create } from 'zustand';
-import { useStore } from './index.js';
+import { heldStore, whenStoreHeld } from './heldStore.js';
 
 /** @typedef {{ dmNotes?: string, aiGuidance?: string }} Words */
 
@@ -66,7 +66,8 @@ function write(saveId) {
   const id = String(saveId);
   const claim = claimed.get(id);
   if (!claim) return;
-  const state = useStore.getState();
+  const state = heldStore()?.getState();
+  if (!state) return;
   const row = state.savedSettlements?.find((e) => String(e.id) === id);
   if (!row) return;
   claimed.delete(id);
@@ -98,7 +99,7 @@ export function claimNotes(saveId, words, of) {
   }
 }
 
-useStore.subscribe?.((state, before) => {
+whenStoreHeld((store) => store.subscribe((state, before) => {
   // another account (or none) after this one: nothing kept passes to it
   const was = before.auth?.user?.id ?? null;
   if (was !== null && (state.auth?.user?.id ?? null) !== was) {
@@ -112,4 +113,4 @@ useStore.subscribe?.((state, before) => {
     const words = useNotesDraft.getState().drafts[draftKeyOf(state.settlement)];
     claimNotes(state.activeSaveId, words, identityOf(state.settlement));
   }
-});
+}));

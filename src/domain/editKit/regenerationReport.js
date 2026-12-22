@@ -20,12 +20,12 @@ import { partAt, PART_KINDS } from './partFields.js';
 /** The kinds of card each regeneration makes again. */
 const KINDS_OF = Object.freeze({ npcs: ['npc', 'relationship', 'conflict'], history: ['event', 'tension'] });
 
-/** @param {unknown} v @returns {v is Record<string, any>} */
+/** @param {unknown} v @returns {v is Record<string, unknown>} */
 const isRec = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 /** @param {unknown} v */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 
-/** A card's own name, as the record gives it. @param {string} kind @param {Record<string, any>} card @returns {string} */
+/** A card's own name, as the record gives it. @param {string} kind @param {Record<string, unknown>} card @returns {string} */
 export function cardNameOf(kind, card) {
   if (kind === 'relationship') {
     const a = str(card.from) || str(card.npc1Name);
@@ -38,7 +38,7 @@ export function cardNameOf(kind, card) {
 
 /** The cards of a kind in a record by their veil id (an id that more than one card answers to is no card). */
 function cardsById(/** @type {unknown} */ record, /** @type {string} */ kind) {
-  /** @type {Map<string, Record<string, any> | null>} */
+  /** @type {Map<string, Record<string, unknown> | null>} */
   const out = new Map();
   for (const card of veilCardsOf(record, kind)) {
     const id = CARD_KINDS[kind].idOf(card);
@@ -78,7 +78,7 @@ function shownSecrets(/** @type {unknown} */ overrides) {
 }
 
 /** A part's own name: a single part and an item of a list by their heading, a card by its name. */
-function partNameOf(/** @type {{ kind: string, part: Record<string, any> }} */ found) {
+function partNameOf(/** @type {{ kind: string, part: Record<string, unknown> }} */ found) {
   const k = PART_KINDS[found.kind];
   return k.address || k.item ? k.heading : cardNameOf(String(k.card), found.part);
 }

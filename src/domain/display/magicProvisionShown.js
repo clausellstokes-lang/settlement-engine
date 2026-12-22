@@ -17,7 +17,7 @@ import { MAGIC_NOTE_TRADITION } from '../facts/magicSource.js';
 import { chainNeedsMagic, deriveMagicReliance, foodMagicShare, FOOD_SUPPLY_DEPENDENT } from '../magicReliance.js';
 import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js'; // BAR2-LABELS-4: the standing (ruin-filtered) magic bucket
 import { magicSourceOf } from '../facts/magicSource.js'; // BAR3-LABELS-2 L1c: the houses that supply the magic, one home
-import { liveInstitutions } from '../institutions/institutionRoster.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // L1c: the live roster the supply names its houses from; U1b (3): the druid's words by culture
+import { liveInstitutions } from '../institutions/institutionRoster.js'; // L1c: the live roster the supply names its houses from
 
 /**
  * Whether the town holds the tradition a provision is of.
@@ -33,19 +33,19 @@ export function magicTraditionHolds(record, tradition) {
 }
 
 /**
- * The magic note a chain card prints: the record's note (`chain.magicNote`, written only by
+ * The magic note that stands on a chain card: the record's note (`chain.magicNote`, written only by
  * `generators/chainMagicSubstitution.js`) where the town holds the tradition that wrote it (`MAGIC_NOTE_TRADITION`),
- * else '' (the card claims nothing).
+ * else '' (the card claims nothing). The card prints it through `magicNoteShown.js`, in the town's culture's words.
  * @param {{ magicNote?: unknown } | null | undefined} chain
  * @param {unknown} record the settlement record
- * @returns {unknown} the note as the card prints it
+ * @returns {unknown} the note, before the culture's words
  */
-export function magicNoteShown(chain, record) {
+export function magicNoteStanding(chain, record) {
   const note = chain?.magicNote;
   if (typeof note !== 'string' || !note) return note;
   if (!magicTraditionHolds(record, MAGIC_NOTE_TRADITION[note])) return '';
   if (MAGIC_FOOD_NOTES.has(note) && !(foodMagicShare(record) > 0)) return '';
-  return churchLineShown(noteSentence(foodNoteAsWorded(note, chain, record)), /** @type {never} */ (record)); // SOUTH ASIAN BUILD 2, U1b (3): the druid's words in a town of the five
+  return noteSentence(foodNoteAsWorded(note, chain, record));
 }
 
 /**
@@ -164,7 +164,7 @@ export function economicRoleBandShown(record, band) {
 // THE ONE HOME OF THE MAGIC WORDS' FACTS. Every magic word the page prints reads what the record shows magic DOES here:
 // the share of the food magic makes (`foodMagicShare`), a house of magic among the defences (`defenceHoldsArcane`, the
 // defence's own `institutions.magicDef`), a made magical service (an active chain that needs magic, `chainNeedsMagic`),
-// and a chain card's magic note where the card prints it (`magicNoteShown`, above: a note of a tradition the town does
+// and a chain card's magic note where the card prints it (`magicNoteStanding`, above: a note of a tradition the town does
 // not hold is not printed, so it is not counted). Measured on the census's 720 at f8042b61a (the hand-back's truth table).
 
 /** @param {unknown} record @returns {Array<Record<string, unknown>>} */
@@ -191,9 +191,9 @@ export function magicAmongDefences(record) {
 const MEDICAL_NOTES = new Set(['Divine healing supplements mundane medicine', 'Alchemical remedies supplement treatment']);
 const WORKS_NOTES = new Set(['Arcane fabrication and stone-shaping partially offset depleted extraction']);
 
-/** The chain notes the page prints (`magicNoteShown` non-empty). @param {unknown} record @returns {string[]} the record's notes */
+/** The chain notes the page prints (`magicNoteStanding` non-empty). @param {unknown} record @returns {string[]} the record's notes */
 function notesShown(record) {
-  return activeChainsOf(record).filter((c) => { const shown = magicNoteShown(c, record); return typeof shown === 'string' && shown !== ''; })
+  return activeChainsOf(record).filter((c) => { const shown = magicNoteStanding(c, record); return typeof shown === 'string' && shown !== ''; })
     .map((c) => String(c.magicNote));
 }
 
@@ -219,7 +219,7 @@ export function magicDependentsShown(record) {
 export function magicDependentChainsShown(record) {
   return activeChainsOf(record).filter((c) => {
     if (chainNeedsMagic(c)) return true;
-    const shown = magicNoteShown(c, record);
+    const shown = magicNoteStanding(c, record);
     return typeof shown === 'string' && shown !== '';
   });
 }

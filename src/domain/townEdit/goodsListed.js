@@ -49,7 +49,7 @@ export function goodListed(label, side, held = []) {
 }
 
 /** The settlement's own two lists, for what the page leaves out and names as held: a match, never a print of the record.
- * @param {any} town @returns {{ exports: string[], imports: string[] }} */
+ * @param {{ economicState?: { primaryExports?: unknown, primaryImports?: unknown } } | null | undefined} town @returns {{ exports: string[], imports: string[] }} */
 export function heldGoods(town) {
   const list = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.map(String) : []);
   return { exports: list(town?.economicState?.primaryExports), imports: list(town?.economicState?.primaryImports) };

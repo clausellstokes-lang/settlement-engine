@@ -41,7 +41,7 @@ export function addressesGone(delta) {
 /**
  * What the saved row holds on some cards: each part's words, as the kit's door takes them, and the addresses that hide it.
  * @typedef {{ words: Array<{ part: string, entries: Array<Record<string, unknown>> }>, hides: string[] }} RowHalf
- * @param {any} row the saved row @param {ReadonlyArray<string>} addresses @returns {RowHalf}
+ * @param {{ dossier_edits?: unknown, gallery_member_overrides?: Parameters<typeof readShareVeil>[0] } | null | undefined} row the saved row @param {ReadonlyArray<string>} addresses @returns {RowHalf}
  */
 export function rowHalfOf(row, addresses) {
   const edits = /** @type {Array<Record<string, unknown>>} */ (Array.isArray(row?.dossier_edits) ? row.dossier_edits : []);

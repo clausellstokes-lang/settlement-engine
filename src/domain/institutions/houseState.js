@@ -17,7 +17,7 @@ import { WEIGHT_SETTINGS } from '../townEdit/townWeight.js';
 /**
  * A house's factor on its weight in its town: 0 when not live, else how far it works (1, a half, or 0).
  * @param {import('./institutionRoster.js').InstLike | null | undefined} inst
- * @param {any} town  the town record the house stands in (read only)
+ * @param {unknown} town  the town record the house stands in (read only)
  * @returns {number}
  */
 export function houseStateFactor(inst, town) {
