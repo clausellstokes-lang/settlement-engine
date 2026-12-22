@@ -29,6 +29,7 @@ import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { townRumorWordsOf } from '../../src/domain/rumors/rumorWords.js';
 import { seatCandidatesOf } from '../../src/domain/dossier/seatHolder.js';
 import { rulerTitleOn } from '../../src/domain/seat/rulerTitleShown.js';
+import { chooseName, comeTo, lineOf } from '../helpers/personSheet.js';
 
 let town;
 beforeAll(async () => {
@@ -62,16 +63,19 @@ describe('"Delete" on the page where the thing is edited', () => {
   test('a person, the ruler: the last section, "No" chosen; "Yes" tells who takes the seat and leaves the page\'s other changes out, "No" brings them back; only Save deletes; never for a new person', async () => {
     const old = town.npcs.find((p) => p.id === seatCandidatesOf(town)[0].id);
     const page = open(`person:${galleryMemberKey(old)}`);
-    await waitFor(() => expect(page.q('#tp-person-tie [data-town-choice]')).toBeTruthy(), { timeout: 30_000 });
-    expect([...page.container.querySelectorAll('.tp-list > .tp-class')].at(-1).id).toBe('tp-person-delete');
+    // RE-AIMED (the owner's words of 2026-12-22, about 14:20 and 16:00 UTC): the parts are lines of one sheet, the ready texts stand under the line one is in, a tie
+    // is found by typing; the title and whom the NPC leads stand under the name at the head of the page
+    const ready = await comeTo(page.container, 'hook');
+    expect([...page.container.querySelectorAll('.tp-list .tp-class')].at(-1).id).toBe('tp-person-delete');
     expect(page.q('#tp-person-delete').getAttribute('data-lk-mark')).toBe('Delete');
     // a ruler goes by the ruler's title, as on their own card, and both lines begin with a capital
-    expect(page.q('#tp-person-title p').textContent).toBe(rulerTitleOn(town, old).replace(/^./, (c) => c.toUpperCase()));
-    expect(page.q('#tp-person-standing p')?.textContent ?? 'A').toMatch(/^\p{Lu}/u);
+    const [titled, ...leads] = page.q('[data-town-standing]').textContent.split(/(?<=\.) /);
+    expect(titled).toBe(`${rulerTitleOn(town, old).replace(/^./, (c) => c.toUpperCase())}.`);
+    for (const line of leads) expect(line).toMatch(/^\p{Lu}/u);
     expect(page.q('[data-town-delete] p').textContent).toBe(`Are you sure you want to delete ${old.name}?`);
     const { yes, no } = choice(page);
     expect([yes().textContent, no().textContent, yes().getAttribute('aria-pressed'), no().getAttribute('aria-pressed')]).toEqual(['Yes', 'No', 'false', 'true']);
-    fireEvent.click(page.q('#tp-person-temperament button[data-town-choice]'));
+    fireEvent.click(ready[0]);
     await waitFor(() => expect(watch.store.getState().townEdit.steps).toHaveLength(1), { timeout: 30_000 });
     const before = watch.store.getState().townEdit.steps[0].change;
     await waitFor(() => expect(yes().disabled).toBe(false));
@@ -92,14 +96,32 @@ describe('"Delete" on the page where the thing is edited', () => {
     expect(open('person').q('[data-town-delete]')).toBeNull();
   }, 90_000);
 
-  test('a tie\'s first choice is "None": the person\'s own tie goes, and nothing else of the ties', async () => {
+  test('"Yes" pressed straight from a line still being written is taken at the first press; the page\'s bookmark stays to the foot, where "Delete" stands', async () => {
+    const old = town.npcs.find((p) => p.id !== seatCandidatesOf(town)[0].id);
+    const page = open(`person:${galleryMemberKey(old)}`);
+    await comeTo(page.container, 'hook');
+    const hook = lineOf(page.container, 'hook');
+    fireEvent.change(hook, { target: { value: `${hook.value} It was delivered twice.` } });
+    fireEvent.blur(hook);
+    fireEvent.click(choice(page).yes());
+    await waitFor(() => expect(watch.store.getState().townEdit.steps.map((s) => s.change)).toEqual([{ kind: 'remove-person', id: old.id }]), { timeout: 30_000 });
+    await waitFor(() => expect(choice(page).yes().getAttribute('aria-pressed')).toBe('true'));
+    // "No" brings the line's words back
+    fireEvent.click(choice(page).no());
+    await waitFor(() => expect(watch.store.getState().townEdit.steps.map((s) => s.change.kind)).toEqual(['set-person-attribute']), { timeout: 30_000 });
+    await waitFor(() => expect(lineOf(page.container, 'hook').value).toMatch(/It was delivered twice\.$/));
+    expect(page.q('.lk-dr-frame').hasAttribute('data-page-acts')).toBe(true);
+  }, 60_000);
+
+  test('a tie\'s line emptied is "None": the person\'s own tie goes, and nothing else of the ties', async () => {
     const { personAttributeOptions } = await import('../../src/domain/townEdit/personAttribute.js');
     const who = town.npcs.find((p) => { const o = personAttributeOptions(town, p.id, 'tie'); return o.none && o.current; });
     const page = open(`person:${galleryMemberKey(who)}`);
-    await waitFor(() => expect(page.q('#tp-person-tie [data-town-choice]')).toBeTruthy(), { timeout: 30_000 });
-    const none = page.q('#tp-person-tie [data-town-choice]');
-    expect([none.textContent, none.getAttribute('aria-pressed')]).toEqual(['None', 'false']);
-    fireEvent.click(none);
+    // RE-AIMED (the owner's words of 2026-12-22, about 14:20 and 19:49 UTC): whom a tie joins is found by typing; the line left empty is no tie
+    await comeTo(page.container, 'hook');
+    expect([lineOf(page.container, 'tie').value, lineOf(page.container, 'tie').placeholder]).toEqual([town.npcs.find((p) => String(p.id) === String(personAttributeOptions(town, who.id, 'tie').current)).name, 'None']);
+    expect(page.q('#tp-person-tie .ek-hint').textContent).toBe('Type a letter to find an NPC, or leave it empty.');
+    chooseName(page.container, 'tie', '');
     await waitFor(() => expect(watch.store.getState().townEdit.steps).toHaveLength(1), { timeout: 30_000 });
     expect(watch.store.getState().townEdit.steps[0].town.settlement.relationships).toEqual(town.relationships.filter((t) => t.id !== `tie_${who.id}`));
     await waitFor(() => expect(page.q('.tp-pick').textContent).toContain(`${who.name}: Tie`));

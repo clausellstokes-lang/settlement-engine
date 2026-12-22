@@ -52,7 +52,8 @@ import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
 import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { cardPartAddress } from '../../src/domain/editKit/partFields.js';
-import { TYPED_NAME_MAX } from '../../src/domain/townEdit/addPerson.js';
+import { curly } from '../../src/domain/display/townText.js';
+import { comeTo, lineOf } from '../helpers/personSheet.js';
 
 beforeAll(() => {
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
@@ -90,11 +91,6 @@ function drawPage(settlement, kind, kit) {
   );
   return { ...view, onClose };
 }
-// RE-AIMED ((PT), the owner's word of about 17:39 UTC on 2026-12-19, the twenty-third chair's ruling): every part is one line on paper and its options are the house's own picks
-const options = (container, part) => [...container.querySelectorAll(`[data-town-part="${part}"] [data-town-choice] button`)];
-const rail = (container, words) => [...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === words);
-const waitOptions = (container, part) => waitFor(() => { const o = options(container, part); expect(o.length).toBeGreaterThan(0); return o; }, { timeout: 60_000 });
-const sectionsOf = (container) => [...container.querySelectorAll('[data-town-page] [id][data-lk-mark]')].map((s) => s.getAttribute('data-lk-mark'));
 
 
 describe('the goal\'s two lines', () => {
@@ -104,14 +100,17 @@ describe('the goal\'s two lines', () => {
     watch.withhold = { id: person.id, part: 'long', words: person.goal.long };
     seedStore(settlement);
     const { container } = drawPage(settlement, `person:${galleryMemberKey(person)}`, { ...INERT_KIT, owner: true, editing: true });
-    const longs = await waitOptions(container, 'goal-long');
-    const lineOf = (part) => container.querySelector(`[data-town-part="${part}"] textarea`);
-    expect(lineOf('goal-short').value, 'the season\'s goal on its line').toBe(person.goal.short);
-    expect(lineOf('goal-long').value, 'a half the door withholds starts empty').toBe('');
+    // RE-AIMED (the owner's words of 2026-12-22, about 16:00 UTC, "one central ready text that changes when clicked into one of those fields"): the ready goals
+    // stand under the line one is in, no longer under each part; what a line shows wears the page's own marks (curly), as the words are printed
+    const longs = await comeTo(container, 'goal-long');
+    expect(lineOf(container, 'goal-short').value, 'the season\'s goal on its line').toBe(curly(person.goal.short));
+    expect(lineOf(container, 'goal-long').value, 'a half the door withholds starts empty').toBe('');
     const words = longs[0].textContent;
     fireEvent.click(longs[0]);
-    await waitFor(() => expect(lineOf('goal-long').value).toBe(words), { timeout: 60_000 });
-    expect(watch.calls.at(-1).change).toEqual({ kind: 'set-person-attribute', id: person.id, attribute: 'goal', part: 'long', value: words });
+    await waitFor(() => expect(lineOf(container, 'goal-long').value).toBe(words), { timeout: 60_000 });
+    const { value } = watch.calls.at(-1).change;
+    expect(curly(value)).toBe(words);
+    expect(watch.calls.at(-1).change).toEqual({ kind: 'set-person-attribute', id: person.id, attribute: 'goal', part: 'long', value });
     watch.withhold = null;
   }, 180_000);
 });

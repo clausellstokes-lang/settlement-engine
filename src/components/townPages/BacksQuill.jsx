@@ -7,7 +7,7 @@ import '../../styles/editKit.css';
 
 /**
  * townPages/BacksQuill.jsx: THE QUILL ON A HOUSE'S BACKS LINE (TOWN SECOND 4, STEP 6; the chair's ruling of 11:01 UTC on
- * 2026-12-20, point 2 (c)). In place of the old "✎ Edit" verb: the kit's quill, spoken "Edit who <house> backs" as the verb was;
+ * 2026-12-20, point 2 (c)). In place of the old "✎ Edit" verb: the kit's quill, spoken "Edit who is backed by <house>";
  * a press opens the house's page (`backs:<house>`, TownBacksPage.jsx) through the adding pages' door, as a person's quill opens
  * the person's page. Drawn only where that door stands (the maker's own saved page) and wider than a phone: at 600 px and under
  * a town is read and not changed (the owner's order of 05:19 UTC on 2026-12-20).

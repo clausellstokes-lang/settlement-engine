@@ -1,10 +1,11 @@
 /** @vitest-environment jsdom */
 /**
- * A PERSON'S PAGE IS SHORT (REMOVING 1, (w) and (x); the chair, 10:07 UTC on 2026-12-22; the owner's words: "as simple as possible for
- * users", "use consistent forms").
- * (w) A temperament and a flaw are single words: names to press, A to Z, the one in use on the black blot, with no search field.
- * (x) A goal, a secret, a presentation and a hook are sentences: at most six ready ones stand, the one in use among them; the die puts a
- *     new one in and deals five others, and nothing is shown again until every one has been shown.
+ * A PERSON'S PAGE IS SHORT (REMOVING 1, (w) and (x); the chair, 10:07 UTC on 2026-12-22; the owner's words: "as simple as possible for users", "use
+ * consistent forms"; RE-AIMED by the owner's words of the same day, about 13:58 UTC "just five below", 14:20 "to replace all the long list ... in every
+ * edit mode", 15:35 "at most up to 5 ready text ... you add the dice outline to the right and it rerolls ready text").
+ * (w) A temperament and a flaw are single words: found by typing, or written; no list of them stands on the page.
+ * (x) At most five ready ones stand under the line one is in, others than the one that stands; one pressed keeps its place on the black blot; the die
+ *     brings five others and chooses nothing, and nothing is shown again until every one has been shown.
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
@@ -28,9 +29,10 @@ import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
 import { personAttributeOptions } from '../../src/domain/townEdit/personAttribute.js';
-import { compareNames } from '../../src/design/organic/lookOrder.js';
 import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
-import { HAND, dealAgain, handNow, keepHand } from '../../src/components/townPages/readyHand.js';
+import { HAND, handNow, keepHand, otherHand } from '../../src/components/townPages/readyHand.js';
+import { curly } from '../../src/domain/display/townText.js';
+import { comeTo, foundIn, lineOf, readyOf, typeName } from '../helpers/personSheet.js';
 
 beforeAll(() => {
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
@@ -48,96 +50,91 @@ function draw(settlement, person) {
     </EditKitContext.Provider>,
   );
 }
-const partOf = (container, key) => container.querySelector(`[data-town-part="${key}"]`);
-const choices = (container, key) => [...partOf(container, key).querySelectorAll('[data-town-choice]')];
-const says = (choice) => choice.getAttribute('data-town-choice');
-const inUse = (container, key) => choices(container, key).filter((c) => (c.matches('button') ? c : c.querySelector('button')).getAttribute('aria-pressed') === 'true').map(says);
-const SENTENCES = [['goal-short', 'goal', 'short'], ['goal-long', 'goal', 'long'], ['secret', 'secret', null], ['presentation', 'presentation', null], ['hook', 'hook', null]];
+const said = (presses) => presses.map((b) => b.textContent);
+const onBlot = (presses) => said(presses.filter((b) => b.getAttribute('aria-pressed') === 'true'));
+const steps = () => watch.store.getState().townEdit?.steps ?? [];
 
 describe('an NPC\'s page is short', () => {
-  test('(w) a temperament and a flaw are names to press, the one in use among them on the black blot, with no search field', async () => {
+  test('(w) a temperament and a flaw are found by typing, five of them ready under the line; words of one\'s own go in as they are', async () => {
     const s = forge();
-    const person = s.npcs.find((p) => p.id != null && !p.activeConstraint);
+    const person = s.npcs.find((p) => p.id != null && !p.activeConstraint && p.personality?.dominant && p.personality?.flaw);
     const { container } = draw(s, person);
-    await waitFor(() => expect(choices(container, 'flaw').length).toBeGreaterThan(12), { timeout: 60_000 });
     for (const part of ['temperament', 'flaw']) {
       const listed = personAttributeOptions(s, person.id, 'temperament', { part });
-      const drawn = choices(container, part);
-      expect(drawn.every((c) => c.matches('button.tp-name, button')), part).toBe(true);
-      expect(drawn.map(says), part).toEqual([...new Set([listed.current, ...listed.options])].sort(compareNames));
-      expect(inUse(container, part), part).toEqual([listed.current]);
-      expect(partOf(container, part).querySelector('input'), `${part}: no search field`).toBeNull();
-      expect(partOf(container, part).querySelector('textarea').value).toBe(listed.current);
+      const five = said(await comeTo(container, part));
+      expect(five, part).toHaveLength(HAND);
+      expect(five.filter((x) => !listed.options.includes(x) || x === listed.current), part).toEqual([]);
+      expect(lineOf(container, part).value).toBe(listed.current);
     }
-    const other = choices(container, 'flaw').find((c) => c.getAttribute('aria-pressed') !== 'true');
-    const word = says(other);
-    fireEvent.click(other);
-    await waitFor(() => expect(inUse(container, 'flaw')).toEqual([word]), { timeout: 60_000 });
-    expect(watch.store.getState().townEdit.steps[0].change).toMatchObject({ kind: 'set-person-attribute', attribute: 'temperament', part: 'flaw', value: word });
+    const flaws = personAttributeOptions(s, person.id, 'temperament', { part: 'flaw' });
+    const word = flaws.options.find((o) => o !== flaws.current);
+    const found = typeName(container, 'flaw', word.slice(0, 3));
+    expect(said(found)).toContain(word);
+    expect(said(found).filter((x) => !flaws.options.includes(x)), 'ready ones alone').toEqual([]);
+    fireEvent.click(found.find((b) => b.textContent === word));
+    await waitFor(() => expect(steps()).toHaveLength(1), { timeout: 60_000 });
+    expect(steps()[0].change).toMatchObject({ kind: 'set-person-attribute', attribute: 'temperament', part: 'flaw', value: word });
+    await waitFor(() => expect(lineOf(container, 'flaw').value).toBe(word));
+    // a word of one's own: Enter takes what is written, never the name found beside it
+    typeName(container, 'temperament', 'mood');
+    fireEvent.keyDown(lineOf(container, 'temperament'), { key: 'Enter' });
+    await waitFor(() => expect(steps()).toHaveLength(2), { timeout: 60_000 });
+    expect(steps()[1].change).toEqual({ kind: 'set-person-attribute', id: person.id, attribute: 'temperament', part: 'temperament', typed: 'mood' });
+    expect(foundIn(container)).toEqual([]);
+    expect(container.querySelector('.tp-half'), 'never asked for a name from the list').toBeNull();
   }, 180_000);
 
-  test('(x) at most six ready sentences stand, A to Z, the one in use among them; the die puts in a new one, and nothing comes back before all have stood', async () => {
+  test('(x) at most five stand under the line one is in; the die brings five others and chooses nothing; one pressed keeps its place on the black blot', async () => {
     const s = forge();
     const person = s.npcs.find((p) => p.id != null && !p.activeConstraint);
     const { container } = draw(s, person);
-    await waitFor(() => expect(choices(container, 'secret').length).toBeGreaterThan(1), { timeout: 60_000 });
-    for (const [key, attribute, part] of SENTENCES) {
-      const listed = personAttributeOptions(s, person.id, attribute, part ? { part } : {});
-      const drawn = choices(container, key).map(says);
-      expect(drawn, key).toEqual([...drawn].sort(compareNames));
-      expect(drawn.length, key).toBe(Math.min(HAND, listed.options.length + (inUse(container, key).length && !listed.options.includes(inUse(container, key)[0]) ? 1 : 0)));
-    }
-    // the die, on the longest list: each press deals six not shown before, one of them in use, until no six are left unshown
     const pool = personAttributeOptions(s, person.id, 'hook', {}).options;
     expect(pool.length, 'NOT VACUOUS: more than two hands of hooks').toBeGreaterThan(HAND * 2);
-    const seen = new Set(choices(container, 'hook').map(says));
+    const seen = new Set(said(await comeTo(container, 'hook')));
     for (let press = 1; press <= 2; press += 1) {
-      fireEvent.click(partOf(container, 'hook').querySelector('button[aria-label^="Regenerate "]'));
-      await waitFor(() => expect(watch.store.getState().townEdit?.steps?.length).toBe(press), { timeout: 60_000 });
-      const value = watch.store.getState().townEdit.steps[press - 1].change.value;
-      await waitFor(() => expect(inUse(container, 'hook')).toEqual([value]), { timeout: 60_000 });
-      const drawn = choices(container, 'hook').map(says);
+      fireEvent.click(container.querySelector('button[aria-label="Other texts"]'));
+      const drawn = said(readyOf(container, 'hook'));
       expect(drawn).toHaveLength(HAND);
       expect(drawn.filter((x) => seen.has(x)), 'none that was shown').toEqual([]);
       drawn.forEach((x) => seen.add(x));
     }
-    // a row pressed: the six stay, the blot moves
-    const before = choices(container, 'hook').map(says);
-    const row = before.find((x) => x !== inUse(container, 'hook')[0]);
-    fireEvent.click(choices(container, 'hook').find((c) => says(c) === row).querySelector('button'));
-    await waitFor(() => expect(inUse(container, 'hook')).toEqual([row]), { timeout: 60_000 });
-    expect(choices(container, 'hook').map(says)).toEqual(before);
+    expect(steps(), 'the die chooses nothing').toHaveLength(0);
+    // one pressed: it goes into the line, the five stay, the blot is on it; another one pressed moves the blot
+    const before = said(readyOf(container, 'hook'));
+    for (const at of [3, 1]) {
+      fireEvent.click(readyOf(container, 'hook')[at]);
+      await waitFor(() => expect(lineOf(container, 'hook').value).toBe(before[at]), { timeout: 60_000 });
+      await waitFor(() => expect(onBlot(readyOf(container, 'hook'))).toEqual([before[at]]));
+      expect(said(readyOf(container, 'hook'))).toEqual(before);
+    }
+    expect(steps().map((x) => curly(x.change.value))).toEqual([before[3], before[1]]);
   }, 180_000);
 
   test('(x) the dealing: every ready one stands once before any stands again, whatever their number', () => {
     for (const size of [1, 2, 6, 7, 11, 12, 13, 51, 118]) {
       const pool = Array.from({ length: size }, (_, i) => `line ${i}`);
-      for (const first of [pool[0], pool[size - 1], null]) {
-        let dealt; let now = first; const shown = new Map();
-        const hand = handNow(pool, now, dealt);
-        expect(hand).toHaveLength(Math.min(HAND, size));
-        if (now !== null) expect(hand).toContain(now);
-        dealt = keepHand(hand, dealt);
-        hand.forEach((x) => shown.set(x, 1));
-        for (let press = 1; press <= Math.ceil(size / HAND); press += 1) {
-          const next = dealAgain(pool, now, dealt);
-          if (!next) { expect(size === 1 && now !== null).toBe(true); break; }
-          expect(next.value).not.toBe(now);
-          expect(next.dealt.hand).toContain(next.value);
-          expect(next.dealt.hand).toHaveLength(Math.min(HAND, size));
-          expect(new Set(next.dealt.hand).size).toBe(next.dealt.hand.length);
-          if (size > HAND) {
-            const left = pool.filter((x) => !shown.has(x));
-            // while any are unshown they come first, and the new one is of them
-            expect(next.dealt.hand.filter((x) => !shown.has(x)).length).toBe(Math.min(HAND, left.length));
-            if (left.length) expect(left).toContain(next.value);
-          }
-          next.dealt.hand.forEach((x) => shown.set(x, (shown.get(x) ?? 0) + 1));
-          ({ dealt } = next); now = next.value;
-          expect(handNow(pool, now, dealt), 'what was dealt is what stands').toEqual(size > HAND ? dealt.hand : pool);
-          if (shown.size === size) break;
+      for (const inUse of [pool[0], pool[size - 1], null]) {
+        const free = pool.filter((x) => x !== inUse);
+        let dealt; const shown = new Set();
+        const first = handNow(pool, inUse, dealt);
+        expect(first).toHaveLength(Math.min(HAND, free.length));
+        expect(first, 'never the one that stands').not.toContain(inUse);
+        dealt = keepHand(first, dealt);
+        first.forEach((x) => shown.add(x));
+        for (let press = 1; shown.size < free.length; press += 1) {
+          const next = otherHand(pool, inUse, dealt);
+          expect(next.hand).toHaveLength(Math.min(HAND, free.length - first.length >= HAND || free.length > HAND ? HAND : free.length));
+          expect(new Set(next.hand).size).toBe(next.hand.length);
+          expect(next.hand).not.toContain(inUse);
+          // while any are unshown they come first
+          expect(next.hand.filter((x) => !shown.has(x)).length).toBe(Math.min(HAND, free.length - shown.size));
+          next.hand.forEach((x) => shown.add(x));
+          dealt = next;
+          expect(handNow(pool, inUse, dealt), 'what was dealt is what stands').toEqual(dealt.hand);
+          expect(press).toBeLessThanOrEqual(Math.ceil(size / HAND));
         }
-        expect(shown.size, `${size}: every one has stood`).toBe(size);
+        expect(shown.size, `${size}: every one has stood`).toBe(free.length);
+        if (free.length <= HAND) expect(otherHand(pool, inUse, keepHand(first, undefined)), 'no die where every one stands').toBeNull();
       }
     }
   });

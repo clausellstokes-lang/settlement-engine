@@ -121,9 +121,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   // THE ADDING PAGES' SEARCH FIELDS (TOWN SECOND 2, STEP 2; R5 of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20): the
   // label printed above, the temporary text with ONE example that typed as it stands finds a row, and the line when none is found
   findInstitution: 'Search institutions',
-  findRole: 'Search roles',
   findPerson: 'Search NPCs',
-  searchRoles: 'Search this list: miller',
   findTrade: 'Search trade goods',
   searchInstitutions: 'Search this list: blacksmith',
   searchTrade: 'Search this list: salt',
@@ -133,14 +131,14 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   hashHint: 'Type # and a letter to add a name.',
   namesFound: 'Names',
   moreNames: 'Type another letter to see others.',
-  typeInstitution: 'Type a letter to find an institution.',
+  typeInstitution: 'Type a letter to find an institution, or leave it empty.',
   typePerson: 'Type a letter to find an NPC.',
+  typePersonOrNone: 'Type a letter to find an NPC, or leave it empty.',
   typePower: 'Type a letter to find a power.',
   typeRole: 'Type a letter to find a role, or write your own.',
   chooseName: 'Choose a name from the list.', // under a line whose name was left half typed (the owner, about 19:49 UTC on 2026-12-22)
   noInstitutionFound: 'No institution matches this search. Clear it to see the list.',
   noTradeGoodFound: 'No trade good matches this search. Clear it to see the list.',
-  choosePlaceholder: 'Choose a role or write your own',
   oldNameLeft: 'Some words still use the old name.',
   // A NEW PERSON IN THE OWNER'S ORDER (TOWN SECOND 2, STEP 3; the owner's order of 03:18 UTC on 2026-12-20): the name, the
   // affiliation (a pick, "Unaffiliated" first), the role; the die beside the name speaks the house word with the thing
