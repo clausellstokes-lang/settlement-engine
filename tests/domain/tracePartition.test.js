@@ -48,13 +48,13 @@ function stride63() {
   const all = goldenCorpus();
   const seen = new Set();
   const head = [];
-  for (const row of all.slice(0, 504)) {
+  for (const row of all.slice(0, 588)) {
     const key = `${row.settType}|${row.terrainOverride}`;
     if (seen.has(key)) continue;
     seen.add(key);
     head.push(row);
   }
-  return [...head, ...all.slice(504)];
+  return [...head, ...all.slice(588)];
 }
 
 const ROWS = stride63();

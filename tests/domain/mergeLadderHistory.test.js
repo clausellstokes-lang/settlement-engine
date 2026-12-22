@@ -74,13 +74,13 @@ function sample63() {
   const all = goldenCorpus();
   const seen = new Set();
   const oneEach = [];
-  for (const row of all.slice(0, 504)) {
+  for (const row of all.slice(0, 588)) {
     const pair = `${row.settType}|${row.terrainOverride}`;
     if (seen.has(pair)) continue;
     seen.add(pair);
     oneEach.push(row);
   }
-  return [...oneEach, ...all.slice(504)];
+  return [...oneEach, ...all.slice(588)];
 }
 
 /** THE LADDER'S OWN WORK, field by field: the receipt as the DECLARED POST-PASS PIPELINE leaves
