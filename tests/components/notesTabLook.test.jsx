@@ -29,8 +29,10 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 const { default: NotesTab } = await import('../../src/components/new/tabs/NotesTab.jsx');
+const { useNotesDraft } = await import('../../src/store/notesDraft.js');
 
-afterEach(() => { cleanup(); vi.useRealTimers(); });
+// the words not saved are kept past a tab's unmount (sheet 10 row 1155), so each case starts with none kept
+afterEach(() => { cleanup(); vi.useRealTimers(); useNotesDraft.setState({ drafts: {}, asking: null }); });
 
 const HEADS = { dm: 'DM notes', ai: 'Campaign context' }; // RE-AIMED (WORDS 2, group A rows 99, 101)
 const PLACEHOLDER = {

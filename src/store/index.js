@@ -236,6 +236,8 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
       // claim in it which was not true.
       try { useStore.getState().setActiveSaveId?.(result); }
       catch (e) { console.warn('[authIntent.save-settlement] binding the save id failed:', e); }
+      // the notes typed before the sign-in are written to the new row (store/notesDraft.js; also after a reload)
+      if (payload.notes) import('./notesDraft.js').then(m => m.claimNotes(result, payload.notes.words, payload.notes.of)).catch(() => {});
       // F34 — this is the REAL post-signup save chokepoint. Fire the
       // first_save/third_save pricing moment + 'saved' research capture here
       // (the dead store saveSettlement action used to host them). Fire-and-forget.
