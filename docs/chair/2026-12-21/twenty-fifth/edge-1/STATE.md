@@ -105,6 +105,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   and holds. Nine plants over these seven points red, taken out.
 - (C) HELD: a customer whose writing had no answer is taken away only where the account, asked, names another or none (create-checkout and the
   billing portal). Two cases, red before it.
+- (C) HELD: one open page for one saved settlement's PDF, as for a plan; an older one just paid refuses with already_entitled. One case, red
+  before it.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).

@@ -348,10 +348,14 @@ async function planStands(stripeApi: typeof stripe, customerId: string, product:
 
 type PaymentPage = { id: string; url: string | null; created?: number };
 
-/** This customer's open pages for the plan. */
-async function openPagesFor(stripeApi: typeof stripe, customerId: string, product: string): Promise<PaymentPage[]> {
+/** This customer's open pages for the same thing: a plan, or one saved settlement's PDF. */
+async function openPagesFor(
+  stripeApi: typeof stripe,
+  customerId: string,
+  same: (metadata: Record<string, string> | null) => boolean,
+): Promise<PaymentPage[]> {
   const listed = await stripeApi.checkout.sessions.list({ customer: customerId, status: 'open', limit: 100 });
-  return listed.data.filter((s: Stripe.Checkout.Session) => s.metadata?.product === product);
+  return listed.data.filter((s: Stripe.Checkout.Session) => same(s.metadata));
 }
 
 /**
@@ -602,6 +606,21 @@ export async function handleCreateCheckout(
       { status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
     );
 
+    // WHAT IS SOLD ONCE has one open page at a time: a plan, and the PDF of one saved settlement.
+    const once = SUBSCRIPTION_PRODUCTS.has(product)
+      ? {
+        same: (m: Record<string, string> | null) => m?.product === product,
+        stands: (customerId: string) => planStands(stripeApi, customerId, product),
+        refuse: alreadySubscribed,
+      }
+      : verifiedSaveId
+      ? {
+        same: (m: Record<string, string> | null) => m?.product === product && m?.save_id === verifiedSaveId,
+        stands: () => Promise.resolve(false), // the right itself was asked for above
+        refuse: () => new Response(JSON.stringify({ error: 'already_entitled' }), { status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }),
+      }
+      : null;
+
     if (user) {
       const admin = adminClient();
       const { data: profile, error: profileError } = await admin
@@ -692,10 +711,10 @@ export async function handleCreateCheckout(
           stripeCustomerId = customer.id;
         }
       }
-      // The payment service's answer; then this customer's open pages for the plan are ended. Only then is one made.
-      if (SUBSCRIPTION_PRODUCTS.has(product) && stripeCustomerId) {
-        if (await planStands(stripeApi, stripeCustomerId, product)) return alreadySubscribed();
-        if (await endPages(stripeApi, await openPagesFor(stripeApi, stripeCustomerId, product))) return alreadySubscribed();
+      // The payment service's answer; then this customer's open pages for the same are ended. Only then is one made.
+      if (once && stripeCustomerId) {
+        if (await once.stands(stripeCustomerId)) return once.refuse();
+        if (await endPages(stripeApi, await openPagesFor(stripeApi, stripeCustomerId, once.same))) return once.refuse();
       }
     }
 
@@ -851,17 +870,17 @@ export async function handleCreateCheckout(
       }
     }
 
-    // TWO PRESSES AT THE SAME INSTANT: of the pages open for the plan by now the newest stays, whichever request made
+    // TWO PRESSES AT THE SAME INSTANT: of the pages open for the same by now the newest stays, whichever request made
     // it, and it is the one handed out. A page ended here hands its code's seat back by its own expiry's notice.
-    if (mode === 'subscription' && stripeCustomerId) {
+    if (once && stripeCustomerId) {
       const mine = session;
       try {
-        const beside = await openPagesFor(stripeApi, stripeCustomerId, product);
+        const beside = await openPagesFor(stripeApi, stripeCustomerId, once.same);
         const [newest, ...older] = [mine, ...beside.filter((page) => page.id !== mine.id)]
           .sort((a, b) => ((b.created ?? 0) - (a.created ?? 0)) || (a.id < b.id ? 1 : -1));
-        if (await endPages(stripeApi, older) || await planStands(stripeApi, stripeCustomerId, product)) {
+        if (await endPages(stripeApi, older) || await once.stands(stripeCustomerId)) {
           await endPages(stripeApi, [newest]);
-          return alreadySubscribed();
+          return once.refuse();
         }
         session = newest;
       } catch (planErr) {

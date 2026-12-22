@@ -366,3 +366,23 @@ scopedEnv.test('a customer whose writing had no answer: the account is asked, an
   assertEquals((await none.press({ product: 'credits_25' })).status, 400);
   assertEquals([none.pages, none.removed], [[], ['cus_1']]);
 });
+
+scopedEnv.test('one page for one saved settlement: a newer one ends the older, two at the same moment are led to one, and one just paid refuses', async () => {
+  const door = () => { const d = makeDoor(MINE); d.tables.settlements = [{ id: 'save_1', user_id: ME }, { id: 'save_2', user_id: ME }]; return d; };
+  const buy = (saveId: string, token: string) => ({ product: 'single_dossier', checkoutToken: token.repeat(40), saveId });
+  const d = door();
+  for (const [saveId, token] of [['save_1', 'a'], ['save_2', 'b'], ['save_1', 'c']]) { d.service.clock += 1; assertEquals((await d.press(buy(saveId, token))).status, 200); }
+  // A PDF of the page itself is no saved settlement's, and holds none up.
+  await d.press({ product: 'single_dossier', checkoutToken: 'd'.repeat(40), settlement: { name: 'Ashford' } });
+  assertEquals(d.openPages(), ['cs_2', 'cs_3', 'cs_4']);
+
+  const together = door();
+  const urls = await Promise.all((await Promise.all([together.press(buy('save_1', 'a')), together.press(buy('save_1', 'b'))])).map(async (r) => (await r.json()).url));
+  assertEquals([together.openPages(), urls], [['cs_2'], ['https://pay.test/2', 'https://pay.test/2']]);
+
+  const paid = door();
+  await paid.press(buy('save_1', 'a'));
+  paid.service.onEnd = () => { paid.service.pages[0].status = 'complete'; };
+  assertEquals(await refused(await paid.press(buy('save_1', 'b'))), [409, 'already_entitled']);
+  assertEquals([paid.pages.length, paid.openPages()], [1, []]);
+});
