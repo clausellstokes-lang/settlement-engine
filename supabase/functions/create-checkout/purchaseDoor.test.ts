@@ -24,7 +24,10 @@ scopedEnv.release();
 type Row = Record<string, unknown>;
 const ME = '11111111-1111-4111-8111-111111111111';
 
-function makeDoor(profile: Row = {}) {
+/** A subscription as the payment service has it. */
+const plan = (status: string, product: string | null = 'premium', price = `price_${product}`): Row => ({ status, metadata: product ? { product } : {}, items: { data: [{ price: { id: price } }] } });
+
+function makeDoor(profile: Row = {}, plans: Row[] = []) {
   const tables: Record<string, Row[]> = {
     profiles: [{ id: ME, tier: 'free', is_founder: false, banned_at: null, disabled_at: null, deleted_at: null, stripe_customer_id: null, stripe_subscription_id: null, ...profile }],
     dossier_purchases: [],
@@ -34,6 +37,9 @@ function makeDoor(profile: Row = {}) {
   const pages: Row[] = [];
   const asked: Array<[string, Row]> = [];
   const hold: { customers?: Promise<void> } = {};
+  /** The pages as the payment service has them; `stuck` ones cannot be ended, and `onEnd` is asked before one is. */
+  const service = { pages: [] as Array<Row & { id: string }>, stuck: false, clock: 0, onEnd: (_id: string) => {} };
+  const openPages = () => service.pages.filter((p) => p.status === 'open').map((p) => p.id);
   const from = (table: string) => {
     const wants: Array<(r: Row) => boolean> = [];
     let set: Row | null = null;
@@ -78,7 +84,25 @@ function makeDoor(profile: Row = {}) {
       create: async () => { const id = `cus_${made.length + 1}`; made.push(id); await hold.customers; return { id }; },
       del: (id: string) => { removed.push(id); return Promise.resolve({ id, deleted: true }); },
     },
-    checkout: { sessions: { create: (p: Row) => { pages.push(p); return Promise.resolve({ id: `cs_${pages.length}`, url: 'https://pay.test/1' }); } } },
+    subscriptions: { list: (_p: Row) => Promise.resolve({ data: plans.map((x) => ({ ...x })) }) },
+    checkout: { sessions: {
+      create: (p: Row) => {
+        pages.push(p);
+        const page = { id: `cs_${pages.length}`, url: `https://pay.test/${pages.length}`, created: service.clock, status: 'open', customer: p.customer, metadata: p.metadata, payment_status: 'unpaid' };
+        service.pages.push(page);
+        return Promise.resolve({ ...page });
+      },
+      list: (p: Row) => Promise.resolve({ data: service.pages.filter((x) => x.status === p.status && x.customer === p.customer).map((x) => ({ ...x })) }),
+      retrieve: (id: string) => Promise.resolve({ ...service.pages.find((x) => x.id === id) }),
+      expire: (id: string) => {
+        const page = service.pages.find((x) => x.id === id)!;
+        service.onEnd(id);
+        if (service.stuck && id === 'cs_1') return Promise.reject(new Error('no answer'));
+        if (page.status !== 'open') return Promise.reject(new Error('only an open page can be ended'));
+        page.status = 'expired';
+        return Promise.resolve({ ...page });
+      },
+    } },
   };
   const press = (body: Row, signedIn = true) => handleCreateCheckout(
     new Request('https://edge/create-checkout', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(signedIn ? { Authorization: 'Bearer jwt' } : {}) }, body: JSON.stringify(body) }),
@@ -88,7 +112,7 @@ function makeDoor(profile: Row = {}) {
       // deno-lint-ignore no-explicit-any
     } as any,
   );
-  return { tables, me: tables.profiles[0], made, removed, pages, asked, hold, client, press };
+  return { tables, me: tables.profiles[0], made, removed, pages, asked, hold, client, press, plans, service, openPages };
 }
 
 scopedEnv.test('one account, one customer: two pages opened at once are the same customer\'s, and the other is taken away', async () => {
@@ -139,4 +163,69 @@ scopedEnv.test('one payment\'s token carries one settlement: the first one sent 
   // Another purchase has a token of its own, and carries its own.
   await d.press({ product: 'single_dossier', checkoutToken: 'u'.repeat(40), settlement: { name: 'Bramble' } }, false);
   assertEquals(d.tables.dossier_purchases.length, 2);
+});
+
+const MINE = { stripe_customer_id: 'cus_mine' };
+const refused = async (res: Response) => [res.status, (await res.json()).error];
+
+scopedEnv.test('a plan is sold where none stands: an account that is premium is refused, and nothing is made', async () => {
+  for (const stands of [{ tier: 'premium' }, { tier: 'premium', is_founder: true }, { is_founder: true }]) {
+    const d = makeDoor({ ...MINE, ...stands });
+    assertEquals(await refused(await d.press({ product: 'premium', redeemCode: 'SFC-ANYCODE00000' })), [409, 'already_subscribed']);
+    assertEquals([d.pages, d.asked.some(([fn]) => fn === 'reserve_redemption')], [[], false]);
+    // What it does not hold yet is sold to it as before.
+    for (const product of ['surveyor', 'credits_25']) assertEquals((await d.press({ product })).status, 200, product);
+  }
+});
+
+scopedEnv.test('a plan that stands at the payment service is a plan, whether or not its notice was heard; one that is over is not', async () => {
+  for (const status of ['active', 'trialing', 'past_due', 'unpaid', 'paused']) {
+    for (const own of [plan(status), plan(status, null), plan(status, null, 'price_of_old')]) {
+      const d = makeDoor(MINE, [own]);
+      assertEquals(await refused(await d.press({ product: 'premium' })), [409, 'already_subscribed'], status);
+      assertEquals(d.pages, []);
+      assertEquals((await d.press({ product: 'surveyor' })).status, 200);
+    }
+    for (const own of [plan(status, 'surveyor'), plan(status, null, 'price_surveyor')]) {
+      const d = makeDoor(MINE, [own]);
+      assertEquals(await refused(await d.press({ product: 'surveyor' })), [409, 'already_subscribed'], status);
+      assertEquals((await d.press({ product: 'premium' })).status, 200);
+    }
+  }
+  for (const status of ['canceled', 'incomplete', 'incomplete_expired']) assertEquals((await makeDoor(MINE, [plan(status)]).press({ product: 'premium' })).status, 200, status);
+});
+
+scopedEnv.test('one page for a plan: a newer one ends the older of the same plan, and no other', async () => {
+  const d = makeDoor(MINE);
+  for (const product of ['premium', 'surveyor', 'credits_25', 'credits_25', 'premium', 'premium']) {
+    d.service.clock += 1;
+    const res = await d.press({ product });
+    assertEquals([res.status, (await res.json()).url], [200, `https://pay.test/${d.pages.length}`]);
+  }
+  assertEquals(d.openPages(), ['cs_2', 'cs_3', 'cs_4', 'cs_6']);
+});
+
+scopedEnv.test('two tabs at the same moment: one page stays open, and both are led to it', async () => {
+  const d = makeDoor(MINE);
+  const both = await Promise.all([d.press({ product: 'premium' }), d.press({ product: 'premium' })]);
+  const urls = await Promise.all(both.map(async (r) => (await r.json()).url));
+  assertEquals([d.openPages(), urls], [['cs_2'], ['https://pay.test/2', 'https://pay.test/2']]);
+});
+
+scopedEnv.test('an older page paid at that very moment: the plan stands, and the new page is ended', async () => {
+  const d = makeDoor(MINE);
+  await d.press({ product: 'premium' });
+  d.service.clock += 1;
+  d.service.onEnd = (id) => { if (id === 'cs_1') { d.service.pages[0].status = 'complete'; d.plans.push(plan('active')); } };
+  assertEquals(await refused(await d.press({ product: 'premium' })), [409, 'already_subscribed']);
+  assertEquals(d.openPages(), []);
+});
+
+scopedEnv.test('an older page that could not be ended: the new one is ended, and none is handed out', async () => {
+  const d = makeDoor(MINE);
+  await d.press({ product: 'premium' });
+  d.service.clock += 1;
+  d.service.stuck = true;
+  assertEquals((await d.press({ product: 'premium' })).status, 400);
+  assertEquals(d.openPages(), ['cs_1']);
 });

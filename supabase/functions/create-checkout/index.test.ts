@@ -57,12 +57,14 @@ function makeStripe() {
         return Promise.resolve({ id, deleted: true });
       },
     },
+    subscriptions: { list: () => Promise.resolve({ data: [] }) }, // no plan stands
     checkout: {
       sessions: {
         create: (params: Record<string, unknown>) => {
           created.push(params);
           return Promise.resolve({ url: 'https://stripe.test/session', id: 'cs_stub' });
         },
+        list: () => Promise.resolve({ data: [] }), // and no other page is open
       },
     },
   };
@@ -432,7 +434,9 @@ function makeCodeWorld(older: 'open' | 'expired' | 'paid' | 'unpaid' | 'unreacha
   // deno-lint-ignore no-explicit-any
   const stripeClient: any = {
     customers: { create: () => Promise.resolve({ id: 'cus_new' }), del: () => Promise.resolve({}) },
+    subscriptions: { list: () => Promise.resolve({ data: [] }) }, // no plan stands
     checkout: { sessions: {
+      list: () => Promise.resolve({ data: [] }), // the older page is the code's own matter here
       create: (params: Record<string, unknown>) => {
         created.push(params);
         log.push('create');

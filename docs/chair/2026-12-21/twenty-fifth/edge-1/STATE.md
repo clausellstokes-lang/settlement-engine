@@ -25,6 +25,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   more, red on the base; six plants red, taken out.
 - unit 6 (C) HELD: one payment's token carries one settlement, the first one sent with it (create-checkout). One case in
   purchaseDoor.test.ts, red on the base and on the ground; one plant red, taken out.
+- unit 7 (C) HELD: a plan is sold where none stands, by the account's own record and by the payment service's (409 already_subscribed), and one
+  page for a plan is open at a time. Six cases in purchaseDoor.test.ts, red on the base; eleven plants red, taken out.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
@@ -40,6 +42,7 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - stripe-webhook/index.test.ts, makeEmailFallbackStub: the subscription, asked, names no account; create-customer-portal/index.test.ts,
   makeAdminClient: a write reaches the row where it names no customer. No assertion moved. Cause: unit 3.
 - create-checkout/index.test.ts, four stubs answer the account's count as under it. No assertion moved. Cause: unit 4.
+- create-checkout/index.test.ts, two stubs of the payment service: no plan stands and no other page is open. No assertion moved. Cause: unit 7.
 
 ## FOR STRIKING
 - none
