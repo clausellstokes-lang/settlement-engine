@@ -417,3 +417,14 @@ export function buildThreatAssessment(r) {
   return result;
 }
 import { beastsReadinessOf } from '../facts/beastsReadiness.js'; // P9 (RULING G22): the beasts grade read against the need; at the end of the file, so no cited line moves
+
+/** The five threats as a page prints them (W3 of the table of every list): the stored label stays the key every score, sentence and test reads. */
+const THREAT_PRINTED = Object.freeze({
+  'Beasts & Monsters': 'Beasts and monsters',
+  'Disasters & Famine': 'Disasters and famine',
+  'Economic Survival': 'Economic survival',
+  'Internal Security': 'Internal security',
+  'Invasion & War': 'Invasion and war',
+});
+/** @param {string} label @returns {string} */
+export const threatLabelPrinted = (label) => THREAT_PRINTED[/** @type {keyof typeof THREAT_PRINTED} */ (label)] ?? label;
