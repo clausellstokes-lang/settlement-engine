@@ -211,7 +211,10 @@ export const MANIFEST_PROVENANCE = Object.freeze({
     + '2026-11-11-style-2-merge-closing-2-composed-prose-manifest.json, ODQ §934.105): re-recorded ONCE at the stage of the final'
     + ' tip a3ea0d325 because five of the wave’s forty-one merge points (SW-B5 FRAMES, SW-B6 ECO-DEF-BLOCKS, SW-7 POWER-SIDE,'
     + ' SW-B1 CONTRADICTIONS, SW-8 RENAME-POWERS) moved the composed prose, each point’s cells named in the record; against the'
-    + ' train’s record 10 post-state 1050 of the 1,050 rows move, 0 added, 0 removed.',
+    + ' train’s record 10 post-state 1050 of the 1,050 rows move, 0 added, 0 removed.'
+    + ' 2026-12-22 (THE WHOLE COPY, docs/shift-records/2026-12-22-the-whole-copy-dossier-prose-manifest.json, ODQ §934.105 and the owner\'s word of 2026-12-20 19:28:49 UTC):'
+    + ' re-recorded with the stored towns, for the causes the record names, each in the order it was built; the corpus holds 609 configurations now (the two new'
+    + ' cultures), so all 1,050 rows move, 168 are added and none is removed.',
 });
 
 /** This surface's identity in tests/fixtures/.golden-freeze-register.json. */
