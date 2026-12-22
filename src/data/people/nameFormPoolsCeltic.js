@@ -100,10 +100,10 @@ export const CELTIC_BRITTONIC = Object.freeze({
   particle: 'ap',
   womanParticle: 'ferch',
   noForms: Object.freeze(['kindred', 'lordsKin', 'tradeInherited', 'house']),
-  /** C5 in Welsh (NAMES 4; ROWS-1 (iii)), in the order of the Gaels' below; the four with no Welsh form of the age found stay as they are */
-  nicknames: Object.freeze(['Goch', 'Ddu', 'Gwyn', 'Bach', 'Hir', 'Llwyd', 'the Brown', 'the Strong', 'the Quiet', 'the Swift', 'Hael', 'Doeth',
+  /** C5 in Welsh (NAMES 4; ROWS-1 (iii)), in the order of the Gaels' below; the four with no Welsh form of the age found (the Brown, the Strong, the Quiet, the Swift) have no word here (NAMES WIRE 4) */
+  nicknames: Object.freeze(['Goch', 'Ddu', 'Gwyn', 'Bach', 'Hir', 'Llwyd', 'Hael', 'Doeth',
   'Moel', 'Chwith', 'Mawr', 'Cryg', 'Hen', 'Cethin', 'Bongam', 'Cwtta', 'Melyn', 'Pengrych', 'Pen']),
-  nicknamesWomen: Object.freeze(['Goch', 'Ddu', 'Wen', 'Fach', 'Hir', 'Llwyd', 'the Brown', 'the Strong', 'the Quiet', 'the Swift', 'Hael', 'Ddoeth']),
+  nicknamesWomen: Object.freeze(['Goch', 'Ddu', 'Wen', 'Fach', 'Hir', 'Llwyd', 'Hael', 'Ddoeth']),
 });
 
 /**

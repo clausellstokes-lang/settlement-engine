@@ -72,10 +72,10 @@ export const VILLAGE_LAND = Object.freeze([...LAND_AND_LOW_CRAFTS, 'the head she
 /** @typedef {Record<string, number> & { mix?: string, house?: number, houseTiers?: string[] }} StandingWeights */
 /**
  * `aloneElse`: the share of the one name alone at every standing but the countryfolk's and the sovereign's (the Norse-inspired,
- * N-25 point 4 (a)). A mark's `sameFather`: borne only where the father's name the form draws is the bearer's own.
+ * N-25 point 4 (a)).
  * @typedef {{ forms: Record<string, FormColumns>, standings: Record<string, StandingWeights>, alone: Record<string, number>,
  *   aloneElse?: number,
- *   womanEnding: number, marks: Array<{ mark: string, share: number, standings: string[], sex: 'male' | 'female' | 'any', old?: boolean, sameFather?: boolean, people?: 'gaelic' | 'brittonic' }>,
+ *   womanEnding: number, marks: Array<{ mark: string, share: number, standings: string[], sex: 'male' | 'female' | 'any', old?: boolean, people?: 'gaelic' | 'brittonic' }>,
  *   numbers: { words: string[], share: number }, pools: Record<string, any>, guard: { shorterThan: number, words: string[] },
  *   blocks?: Readonly<Record<string, { share: number, forms: Record<string, FormColumns>, standings: Record<string, StandingWeights>,
  *   alone: Record<string, number>, pools: Record<string, any>, marks?: NameFormRow['marks'] }>>, houseAlone?: boolean,
@@ -155,7 +155,7 @@ const NORSE = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ (
   alone: { thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 3, town: 1 / 5, city: 1 / 10, metropolis: 1 / 10 },
   aloneElse: 1 / 5,
   womanEnding: 0,
-  marks: [{ mark: 'inn ungi', share: 1, standings: ['middling', 'noble'], sex: 'male', sameFather: true }], // NAMES 4: "the Young" in Old Norse, English letters (ROWS-1 (iii))
+  marks: [], // NAMES WIRE 4: no father's name is the bearer's own, so "inn ungi", borne by such a man alone, is drawn no more; it stays read for a stored name
   numbers: { words: [], share: 0 },
   pools: NORSE_POOLS,
   guard: { shorterThan: 4, words: ['Bard', 'Finn', 'Pall', 'Aslaug'] },
@@ -271,7 +271,7 @@ const CELTIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ 
 /** THE EAST BLOCK'S FATHERS' NAMES BY THE TABLE (N-28 point 3 (f)): the short forms, the full forms, and the woman's of each. */
 const SLAVIC_WOMAN_OF = Object.freeze(Object.fromEntries(SLAVIC_ENDINGS.flatMap(([, short, full, woman, womanFull]) => [[short, woman], [full, womanFull]])));
 const SLAVIC_EAST_POOLS = Object.freeze({ ...SLAVIC_POOLS, givens: SLAVIC_POOLS.blocks.east.givens, womanOf: SLAVIC_WOMAN_OF,
-  fathers: Object.freeze(SLAVIC_ENDINGS.map(([, short]) => short)), fullFathers: Object.freeze(SLAVIC_ENDINGS.map(([, , full]) => full)), fatherGenitive: 0 });
+  fatherOf: Object.freeze(Object.fromEntries(SLAVIC_ENDINGS.flatMap(([given, short, full]) => [[short, given], [full, given]]))), fathers: Object.freeze(SLAVIC_ENDINGS.map(([, short]) => short)), fullFathers: Object.freeze(SLAVIC_ENDINGS.map(([, , full]) => full)), fatherGenitive: 0 });
 const SLAVIC_SOUTH_POOLS = Object.freeze({ ...SLAVIC_POOLS, givens: SLAVIC_POOLS.blocks.south.givens, fathers: SLAVIC_POOLS.southFathers,
   womanFathers: SLAVIC_POOLS.blocks.south.givens.male, fatherGenitive: 0, trades: Object.freeze([]), nicknames: Object.freeze([]),
   founderHouses: null, seatPrefixes: SLAVIC_POOLS.southFathers, seatEndings: Object.freeze(['']) });
