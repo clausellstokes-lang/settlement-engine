@@ -412,7 +412,7 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     // this arm exists for is not on it yet. The page's own <h1> is waited for first so the
     // skeleton's absence cannot be read off a document the panel has not mounted into.
     await expect(page.getByRole('heading', { name: 'Library', exact: true })).toBeVisible();
-    await expect(page.getByRole('status', { name: 'Loading saved settlements' })).toHaveCount(0);
+    await expect(page.getByRole('status', { name: 'Opening the Library…' })).toHaveCount(0);
     const m = await unreachable(page);
     expect(m.barFound, 'the bottom bar carries no hook, so this measurement means nothing').toBe(true);
     expect(m.reachedEnd, reachEndReport('/settlements', m)).toBe(true);

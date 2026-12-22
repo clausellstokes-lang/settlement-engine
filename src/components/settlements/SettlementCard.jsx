@@ -84,7 +84,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   // Pre-launch lockout (lib/launchGate.js): the two upgrade routes on this row
   // render disabled and wear the pill until purchases open.
   const purchasesAreOpen = purchasesOpen();
-  const ts = (t) => {
+  const ts = (t, withHour = true) => {
     // An absent or unparseable timestamp must NEVER render the literal "Invalid
     // Date": new Date(undefined).toLocaleDateString() returns that string WITHOUT
     // throwing, so the try/catch alone never fires. Guard on getTime() NaN and
@@ -99,7 +99,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
     // The year in full (site defects B, section G, measured 2026-12-06: "Dec 6, 26,
     // 10:14 AM" read the year as a day): the product's date form elsewhere (the
     // Gallery's, the purchase ledger's "Dec 6, 2026"), with the row's time kept.
-    try { return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}); } catch { return ''; }
+    try { return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',...(withHour && {hour:'2-digit',minute:'2-digit'})}); } catch { return ''; }
   };
   const active = isSaveActive(s);
   const planInactive = isPlanInactiveSave(s);
@@ -123,7 +123,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   }, [askBought, bought, s.id]);
   // The saved-on line: prefer the durable `timestamp` (Supabase updated_at), fall
   // back to the numeric `savedAt` epoch that the local save path always stamps.
-  const savedWhen = ts(s.timestamp ?? s.savedAt);
+  const savedWhen = ts(s.timestamp ?? s.savedAt, !mobile);
   const campaignMutationVersion = useStore(state => {
     const advances = (state.advanceInFlight || []).map(String).join(',');
     const deletions = (state.campaignMutationLocks || []).map(lock => lock.token).join(',');
@@ -286,13 +286,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   const stressObj = s.settlement?.stress
     ? (Array.isArray(s.settlement.stress) ? s.settlement.stress[0] : s.settlement.stress)
     : null;
-  const memoLine = stressObj?.label || null;
-
-  // The row's "world" after the interpunct — its owning campaign's name (the
-  // ledger idiom "name · world"), resolved from the campaigns roster. Null for an
-  // unassigned row (no campaign ⇒ just the name). A stored default realm name prints
-  // plain: the found campaign is printed by realmNameOf (point 129).
-  const campaignName = currentCampaignId ? (realmNameOf((campaigns || []).find(c => c.id === currentCampaignId)) || null) : null;
+  // A crisis's name is written with one capital (row 795).
+  const memoLine = stressObj?.label ? stressObj.label.charAt(0) + stressObj.label.slice(1).toLowerCase() : null;
 
   // Whole-row click is a MOUSE-ONLY convenience: the explicit Open button (and,
   // in select mode, the checkbox) is the real accessible affordance, so the row
@@ -395,8 +390,6 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                     style={{ display:'inline', padding:0, minHeight:0, maxWidth:'100%', overflow:'hidden', textOverflow:'ellipsis', whiteSpace: mobile ? 'normal' : 'nowrap', textAlign:'left', fontFamily:serif_, fontSize:'inherit', fontWeight:'inherit', color:INK, textDecorationLine:'underline', textDecorationColor:BORDER, textDecorationThickness:'1px', textUnderlineOffset:'0.2em' }}>{s.name}</Button>
                 : s.name}
             </h3>
-            {/* "name · world" — the owning campaign after the interpunct. */}
-            {campaignName && <span style={{ fontSize:FS.sm, color:SECOND, whiteSpace: mobile ? 'normal' : 'nowrap', flexShrink: mobile ? 1 : 0 }}><span aria-hidden="true">{', '}</span>{campaignName}</span>}
           </div>
           {/* ⛔ THE FOLDED COLUMNS (browser pass 3, 2026-09-19). At phone width the Size and
               Status cells below do not render — six columns of ledger measured 547 px inside a
@@ -424,8 +417,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               )}
             </div>
           )}
-          {/* Memo-line — the settlement's live situation, in the surveyor's italic. */}
-          {memoLine && <div style={{ marginTop:2, fontStyle:'italic', fontSize:FS.sm, color:SECOND }}>{memoLine}</div>}
+          {/* Memo-line — the settlement's live situation, upright, at the size of the date under it (second pass, row 795). */}
+          {memoLine && <div style={{ marginTop:2, fontSize:FS['14'], color:SECOND }}>{memoLine}</div>}
 
           {/* Living-world detail — retained verbatim; the row is self-gating so a
               peaceful, non-campaign, deity-free card shows only the identity line. */}
@@ -531,7 +524,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 and its "AM" or "PM" broke onto a line alone; it no longer breaks, and the table gives the cell the few px it needs. */}
             {savedWhen && (
               <div style={{ fontSize:FS['14'], color:BODY, display:'flex', alignItems:'center', gap:6, whiteSpace:'nowrap' }}>
-                {savedWhen}
+                Updated {savedWhen}
               </div>
             )}
           </div>
@@ -618,7 +611,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   busy={exportBusy}
                   icon={<FileText size={12}/>}
                 >
-                  {exportBusy ? 'Exporting…' : 'Export PDF'}
+                  {exportBusy ? 'Making the PDF…' : 'Export PDF'}
                 </Button>
               </LaunchGatedExport>
               {deleteControl}

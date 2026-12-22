@@ -26,7 +26,7 @@ import { staffUnlocksPaidFeatures } from '../lib/staffEntitlements.js';
 
 export function buildNewCampaign(current, name, initial = {}) {
   const id = newCampaignId();
-  const campaignName = String(name || '').trim() || 'Untitled Campaign';
+  const campaignName = String(name || '').trim() || 'Untitled campaign';
   const contentCutoff = initial.contentBinding
     ? { binding: initial.contentBinding, failedClosed: false }
     : accountRuntimeBinding(current, 'account-environment');

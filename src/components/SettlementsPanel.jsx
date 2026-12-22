@@ -867,13 +867,9 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
       )}
 
       {savesLoading ? (
-        // Skeleton card rows: first paint matches the eventual list shape so
-        // the layout doesn't pop when saves resolve. PARCH-tinted, card-height
-        // rhythm; role=status announces the polite loading live region.
-        <div role="status" aria-live="polite" aria-busy="true" aria-label="Loading saved settlements" style={{ marginTop:SP.xl, display:'flex', flexDirection:'column', gap:SP.sm }}>
-          {[0,1,2].map(i => (
-            <div key={i} aria-hidden="true" style={{ height:76, borderTop:`1px solid ${BORDER}` }} />
-          ))}
+        // The wait is printed in the list's place and announced (second pass, row 784).
+        <div role="status" aria-live="polite" aria-busy="true" aria-label="Opening the Library…" style={{ marginTop:SP.xl, fontFamily:sans, fontSize:FS['14'], color:BODY }}>
+          Opening the Library…
         </div>
       ) : (shelfSaves.length === 0 && campaigns.length === 0) ? (
         // Tier 8.2 — show sample dossiers instead of a bare empty state.

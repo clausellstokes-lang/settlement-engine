@@ -296,7 +296,7 @@ export function CampaignFolder({
                   aria-haspopup="menu"
                   aria-expanded={exportOpen}
                   onClick={(e) => { e.stopPropagation(); setExportOpen(o => !o); }}>
-                  {wbBusy ? 'Binding…' : pdfBusy ? 'Exporting…' : 'Books and export'} <span aria-hidden="true">{exportOpen ? '▾' : '▴'}</span>
+                  {wbBusy ? 'Making the book…' : pdfBusy ? 'Making the PDF…' : 'Books and export'} <span aria-hidden="true">{exportOpen ? '▾' : '▴'}</span>
                 </Button>
                 {exportOpen && (
                   <div role="menu" style={{ position:'absolute', right:0, top:'100%', marginTop:4, zIndex:20, background:CARD, border:`1px solid ${BORDER}`, minWidth:240, padding:4, display:'flex', flexDirection:'column', gap:1, textAlign:'left' }}>
@@ -305,7 +305,7 @@ export function CampaignFolder({
                     <LaunchGatedExport block>
                       <ExportItem
                         Icon={BookOpen}
-                        label={wbBusy ? 'Binding…' : 'World book'}
+                        label={wbBusy ? 'Making the book…' : 'World book'}
                         desc="the full record, for the DM"
                         disabled={allSettlements.length === 0 || wbBusy}
                         onClick={(e) => { setExportOpen(false); handleWorldBook('dm')(e); }} />
@@ -321,8 +321,8 @@ export function CampaignFolder({
                     <LaunchGatedExport block>
                       <ExportItem
                         Icon={FileText}
-                        label={pdfBusy ? 'Exporting…' : 'Campaign PDF'}
-                        desc="a printable dossier"
+                        label={pdfBusy ? 'Making the PDF…' : 'Campaign PDF'}
+                        desc="a short overview, for the DM"
                         disabled={allSettlements.length === 0 || pdfBusy}
                         onClick={(e) => { setExportOpen(false); handleExportPdf(e); }} />
                     </LaunchGatedExport>
