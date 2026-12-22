@@ -385,7 +385,9 @@ const PICK_VARIANT_CALLS = 31;
 // fingerprintPowerEconomyInput 6, upkeep rolls 6, the tie prose 6, foodways 3); the +73 are the name maker's keyed hash
 // (generators/people/nameMaker.js :: keyed, 70 choices of the probe row's Germanic-inspired cards by `<value>|<id>|<label>`, and
 // seatsFor, 3 seats by `seat|<seed>|<power or id>`), N-43 (a) and its find 2. No stream draws; the register moves with it.
-const FNV_EXTERNAL_CALLS = 56;
+// COMPOSED ON THE WORDS BASE, MEASURED (2026-12-22): with the births, ties and names lanes together A6 reads 187. The three
+// notes above are each lane's own measure on its own tree; no caller is attributed anew here.
+const FNV_EXTERNAL_CALLS = 187;
 /** The fork law A1 pins: the mint wrapper's equivalence rests on this line and nothing else. */
 const FORK_LAW = 'fork: (label) => createPRNG(`${seed}::${label}`),';
 /** §6.4's off-corpus block: a wizard-reachable switch, the keys it moves, and 24 seeds. */
