@@ -10,6 +10,7 @@
 import React from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
+import { curlyMarks } from '../../src/domain/display/curlyMarks.js';
 import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
@@ -46,7 +47,7 @@ describe('the readers\' Power page, where no power carries a share and where the
     const c = page(s);
     expect([...c.querySelectorAll('.lk-power-share')].filter((e) => e.textContent.trim()), 'no figure').toEqual([]);
     expect(c.querySelector('.lk-power-roster [role="img"]'), 'no bar').toBeNull();
-    const sent = s.powerStructure.factions.map((f) => f.faction || f.name);
+    const sent = s.powerStructure.factions.map((f) => curlyMarks(f.faction || f.name)); // as the page prints an apostrophe
     expect(rosterNames(c).length, 'the roster drawn').toBe(sent.length);
     expect(rosterNames(c).map((n, i) => sent[i].includes(n) || n.includes(sent[i])), 'the order sent').toEqual(sent.map(() => true));
     expect(c.querySelectorAll('.lk-power-seat .lk-power-card').length, 'the seat names the ruler alone').toBe(1);
