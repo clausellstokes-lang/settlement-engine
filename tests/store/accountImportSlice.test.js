@@ -404,7 +404,8 @@ describe('importAccountData — tier / save-limit gate', () => {
     }));
 
     expect(res.ok).toBe(false);
-    expect(res.error).toMatch(/save limit reached/i);
+    // RE-AIMED (the second pass, sheet 8, row 813): the program's own words go to the log, not to the reader.
+    expect(res.error).toBe('The import stopped before it finished, so nothing was imported. Try again.');
     // The mocked same-owner cleanup removed the one landed row.
     expect(deleteMock).toHaveBeenCalledWith('fresh-1', 'IMPORTER-ID');
     expect(store.getState().savedSettlements).toHaveLength(0);

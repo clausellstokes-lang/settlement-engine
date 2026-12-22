@@ -178,7 +178,7 @@ export const createAccountImportSlice = (set, get) => ({
     }
     const session = captureCampaignSession(stateAtStart, stateAtStart.auth.user.id);
     if (!session) {
-      return { ok: false, error: 'Your account changed before the import could start.' };
+      return { ok: false, error: 'Your account changed before the import could start. Import the file again.' };
     }
     const isSessionCurrent = () => isCurrentCampaignSession(get(), session);
     const assertSessionCurrent = () => {
@@ -662,14 +662,13 @@ export const createAccountImportSlice = (set, get) => ({
         inserted,
         session.ownerId,
       );
-      const baseError = err?.message || 'Import failed while saving.';
+      logImportError('saving the settlements', err);
       return {
         ok: false,
-        // Surface the server's cap message verbatim, then disclose any cleanup
-        // failure rather than claiming every landed row was rolled back.
+        // Disclose any cleanup failure rather than claiming every landed row was rolled back (row 813).
         error: cleanupIncompleteCount > 0
-          ? `${baseError} ${cleanupIncompleteCount} partially imported settlement${cleanupIncompleteCount === 1 ? '' : 's'} may remain in this account.`
-          : baseError,
+          ? `The import stopped before it finished. ${cleanupIncompleteCount} of its settlements may still be in your Library. Delete them before you import it again.`
+          : 'The import stopped before it finished, so nothing was imported. Try again.',
         ...(cleanupIncompleteCount > 0 ? { cleanupIncompleteCount } : {}),
       };
     }
@@ -777,10 +776,7 @@ export const createAccountImportSlice = (set, get) => ({
       } else {
         for (const rawCampaign of rawCampaigns) {
           if (!isSessionCurrent()) {
-            return {
-              ok: false,
-              error: 'Your account changed while the import was running. Sign back in and try again.',
-            };
+            return accountChangedImportResult(inserted.length);
           }
           if (!rawCampaign || typeof rawCampaign !== 'object') {
             campaignsSkipped.push({ name: 'Imported campaign', reason: 'Not a campaign record.' });
