@@ -57,7 +57,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
+import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js'; import { foldSeat } from '../src/domain/openSettlement.js';
 import { advanceCampaignWorld } from '../src/domain/worldPulse/index.js';
 import { ensureRegionalGraph } from '../src/domain/region/index.js';
 import { deriveCausalState, compareCausalState } from '../src/domain/causalState.js';
@@ -146,11 +146,13 @@ export function birthOnTheButtonsRoad(config, seed) {
     _goodsToggles: {},
     _servicesToggles: {},
   });
-  return generateSettlementPipeline(born, null, {
+  // the lane opens every birth by the settlement's one door before it keeps it (settlementGenerateAction.js: `foldSeat`), so the seat stands as
+  // the button's town has it; a town born under the grid's law comes back as it was drawn
+  return foldSeat(generateSettlementPipeline(born, null, {
     seed,
     customContent: {},
     contentProvenance: { scope: 'standalone', environment: VANILLA_CONTENT_ENVIRONMENT, bindingHash: null },
-  });
+  }));
 }
 
 // Rival warlike major deities stamped on two neighbors (simulate-religion's
