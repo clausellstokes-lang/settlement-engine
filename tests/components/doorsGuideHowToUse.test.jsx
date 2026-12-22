@@ -57,7 +57,7 @@ describe('the Guide, the doors closed', () => {
     expectAbsentWithAnchor(container.textContent, 'Drag any saved settlement onto the embedded fantasy map', 'Keep your settlements in order', 'the Library\'s section');
     expectAbsentWithAnchor(container.textContent, 'map placement', 'Keep your settlements in order', 'the Library\'s section');
     for (const [tab, , line] of COMPENDIUM_TABS.filter(([, , , door]) => door)) {
-      expect(markAfter(container, line)?.parentElement.querySelector('a').getAttribute('href')).toBe(`/compendium?tab=${tab}`);
+      expect(markAfter(container, line)?.parentElement.parentElement.querySelector('a').getAttribute('href')).toBe(`/compendium?tab=${tab}`);
     }
     const h3s = [...container.querySelectorAll('h3')].map((h) => h.textContent);
     expectAbsentWithAnchor(h3s, 'The Realm’s map', 'Read what others have shared', 'the Reference, the Realm shut');
