@@ -35,6 +35,7 @@ import { incomeMixPoolKey } from '../../src/domain/display/stateProse/economySta
 import { speakTierNoun } from '../../src/domain/display/stateProse/stateProseKernel.js';
 import { tierNounFor } from '../../src/domain/display/stateProse/weaveBlock.js';
 import { defenseDeskRead } from '../../src/components/new/defenseDeskRead.js';
+import { courtHoldersOf } from '../../src/domain/facts/defence.js';
 import { criminalStructureOf } from '../../src/components/new/deskHostArgs.js';
 import { publicVeiledRecordOf } from '../../src/domain/display/publicSafe.js';
 import { shippedProseOf } from '../../src/domain/display/publicProse.js';
@@ -61,6 +62,8 @@ const servedOf = (owner) => projectShareVeil(toPublicSafe(owner), writeShareVeil
 /** @param {any} page */
 const stampedMix = (page) => /** @type {any} */ (publicProseOf(page, 'economy:economics'))?.incomeMix?.sentence ?? null;
 
+/** The birth the court is laid in by hand (THE NAMED LIMIT): the first of the corpus with no court and a house its page does not list. */
+const LAID = 12;
 const TWO = 'INCOME MIX: two or three sources between them';
 const ONE = 'INCOME MIX: one source carries the town';
 const BROAD = 'INCOME MIX: a broad spread, no leader';
@@ -133,11 +136,22 @@ describe('D-13b: the players\' page counts its income mix from the rows it shows
   }, 120000);
 
   test('THE NAMED LIMIT: three defence sentences are worded from the full record, and name nothing the page hides', () => {
-    // [the birth, the lens, the unit] (Karak al-Hawa's posture, Ormoy's law, Ardwick's public order: each reads harsher or calmer
+    // RE-AIMED 2026-12-22 (RUN 2, the chair's word of 21:55 UTC): no birth of today meets the second sentence's own condition (a court whose holder
+    // the page does not list; 1,500 read), so it is asked of a record laid by hand: a birth with no court, one of its houses given the court's service.
+    const courtLaidByHand = () => {
+      const owner = structuredClone(crim(LAID));
+      expect(courtHoldersOf(owner), 'anchored: the birth holds no court').toEqual([]);
+      const listed = new Set((servedOf(owner).institutions || []).map((/** @type {any} */ x) => x?.name));
+      const house = (owner.institutions || []).find((/** @type {any} */ x) => !listed.has(x?.name));
+      owner.availableServices = { ...owner.availableServices, legal: [...(owner.availableServices?.legal || []), { name: 'Dispute arbitration', institution: house.name, desc: 'Quarrels are heard and settled.' }] };
+      expect(courtHoldersOf(owner), 'anchored: the court is laid').toEqual([house.name]);
+      return owner;
+    };
+    // [the birth, the lens, the unit] (Karak al-Hawa's posture, the laid record's law, Ardwick's public order: each reads harsher or calmer
     // than the houses the page shows would suggest)
     const cases = /** @type {Array<[() => any, string, string]>} */ ([
       [() => crim(686), 'posture', 'posture'],
-      [() => crim(514), 'threat', 'internal'],
+      [courtLaidByHand, 'threat', 'internal'],
       [() => create('pdfcure-city-66', 'city'), 'state', 'publicOrder'],
     ]);
     /** The defence desk's draw of one unit on a record, as the composer's site draws it. @param {any} s @param {string} lens @param {string} unit */
