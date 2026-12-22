@@ -705,10 +705,11 @@ describe('P2 / F5 (c): the roll keeps no mountain pass off the mountains', () =>
     }), 'a rolled pass stands off the mountains');
   });
   // The terrain is the record's: on the wizard's "Mountain Pass" route with the terrain left on 'auto' the town stands
-  // on the mountains, and its rolled pass is kept (the step's own terrain override is null there).
+  // on the mountains, and its rolled pass is kept.
+  // Re-keyed (PORTS 1, 2026-12-22): the pass route is dealt the mountains' own resources, so village-4 rolls no pass; village-6 does.
   test('a village on the Mountain Pass route, terrain auto, stands on the mountains and keeps its rolled pass', () => {
     const settlement = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'village', tradeRouteAccess: 'mountain_pass',
-      terrainOverride: 'auto', nearbyResourcesRandom: true }), null, { seed: 'agree7-mp-village-4' });
+      terrainOverride: 'auto', nearbyResourcesRandom: true }), null, { seed: 'agree7-mp-village-6' });
     expect(settlement.config.terrainType).toBe('mountain');
     expect(settlement.config.nearbyResources).toContain('defended_pass');
   });
