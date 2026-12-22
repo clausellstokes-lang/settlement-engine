@@ -5,7 +5,7 @@ Seat of the twenty-fifth chair. Base `lane/words-base-2026-12-21` at 7d322e6ac9b
 ## RESUME PLAN
 1. Read `seats/SEAT-PORTS-1.txt` and the common page on the record lane, then this page.
 2. Built: (a) to (f), below. Open: Q1, below, the chair's answer. Nothing joins before the owner has seen the three towns.
-3. The test list and the reds are under TESTS. Stored test towns are recorded on no lane.
+3. Every unit is done and its tests are read against the base. The reds are under TESTS. Stored test towns are recorded on no lane.
 
 ## BUILT
 - ddbd405c15 (b): the resources step reads the terrain the route gives, on the random and on the manual road, through
@@ -97,12 +97,19 @@ THE COUNT. Sixty of each route (twenty villages, twenty towns, twenty cities), t
 - 8a1a0e0df8 `institutionBudgetRouteRequired`: joins-subsumption-9, now 3. Of 0 to 59 the premise stands on 3, 15, 46, 49, 50.
 - 0590fe1b80 `voicesPlaceGrounds`, THE MIX: thirty hamlets, now sixty; the floor of a quarter is unmoved. The thirty stood on the
   floor on the base (5 dislikes of 20) and fell under it (5 of 22). Over 150 hamlets: 32 of 101 before, 31 of 107 now.
+- d0c1d262d2 `economicsGoodsPillsBorneOut`: rr3w-village-famine-river-1, now river-0; rr3-town-under_siege-port-1, now port-26.
+  The old two are dealt their water's own resources and no longer export the goods the case follows.
+- 8279e47993 `arrivalIndebtedDistrictTwin`: rr3-village-indebted-port-0, now port-41, with its scene. Port-0 now has a fish
+  market, so its merchant district stands. The file stays red on rr3x-village-indebted-road-2, as on the base.
 
 ## (e) STORED TEST TOWNS
 - `goldenMasterCorpus.js`: none of its 609 rows shifts. Every one names its terrain or leaves the route to chance.
 - `espionageDormancyFence.test.js`, THE DRIVEN GOLDEN (one figure over 360 towns): its 90 port rows shift (six sizes, fifteen
   each), since its ports name no terrain. The figure is red on the base too, from earlier moves; left red.
   Of its road, isolated and crossroads rows, 18 of each were compared and none shifts.
+- `heraldKnowledgeDeskGolden.test.js`: its one stored figure shifts (red on the base too); left red.
+- `statecraftExposureBand.test.js`, not a stored town: spy scandals over twenty years 75, on the base 70, its ceiling 57. Red on
+  the base too; left as it is.
 
 ## TESTS
 - The two new files pass, 28 cases. The list run by name: every test file that names one of the three routes with a birth, or the files changed.
@@ -117,4 +124,13 @@ THE COUNT. Sixty of each route (twenty villages, twenty towns, twenty cities), t
   the base (it reads the stored corpus at 147 rows where 63 are declared, as its other base reds do).
 - Also red on the base, the same: engineServiceStoreParity, generation, locksEngine, institutionPageInPlace, presumedThings.
 - `tests/security`: dossierSearchWords (c) timed out once with the machine loaded and passes alone. No other case moved.
-- Running: a second list of 107 files, and editCorpusRatchet.
+- The second list, 107 files. Red on the base too, with the same message but for the three named under (e) and the twin above:
+  governmentNameTwinPage127, magicMeasuresApart, officeOneWord127, defencePrinted, faceHonorificsHolder,
+  gapLineReadsChainLeaf, tensionCause, livingContentPromiseBytes, recordInvariants, townCartographyCalibration,
+  arrivalIndebtedDistrictTwin, blocLineSharedPower, generationCertificationSoak, hookTruthAtBirth,
+  institutionBudgetPromise, goalSentencesOnceInTown, proseWiringCensus, heraldKnowledgeDeskGolden,
+  statecraftExposureBand, safetyReaderBytes, defenseForceCardNoProvenance, arrivalConversionBurialCount,
+  headOfItsPowerRow, sourceCitationIntegrity
+- NOT RUN TO ITS END: editCorpusRatchet, stopped after 56 minutes on a loaded machine and not run on the base. Its births are
+  rows of the stored corpus, of which none shifts.
+- NOT RUN: generatorGoldenMaster and dossierProseManifest; the stored corpus was compared old with new instead, row by row.
