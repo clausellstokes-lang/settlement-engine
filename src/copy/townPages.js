@@ -30,7 +30,6 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   exports: 'Exports',
   imports: 'Imports',
   atTable: 'At the table:',
-  adding: 'Adding',
   save: 'Save',
   saving: 'Saving\u2026',
   cancel: 'Cancel',
@@ -38,17 +37,17 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   // THE PAGES THAT CHANGE A KIND (REMOVING 1; the owner's words of about 07:56 UTC on 2026-12-22: "replace the action from add to change,
   // and the same pages can both add and remove"): the one line under the heading; what the pressing puts in and takes out
   // (UNDO 1; the chair's words of 09:16 UTC on 2026-12-22: one sentence for every page that adds or takes out)
-  changeStays: 'Once this is saved, \u201cUndo\u201d takes back one change. To keep an older way back, take a snapshot under \u201cNotes\u201d, \u201cVersions\u201d.',
+  changeStays: '\u201cUndo\u201d takes back the last change you saved. To go back further, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.',
   remove: 'Remove',
   alsoRemoved: 'Also removed',
-  working: 'Working\u2026',
+  working: 'Working out what changes\u2026',
   // A PERSON OR A RUMOUR DELETED ON ITS OWN PAGE (REMOVING 1, (l), (m)): the question stands on the page, "No" chosen; Save does it
   deleteHead: 'Delete',
   deleteRumour: 'Are you sure you want to delete this rumour?',
   yes: 'Yes',
   no: 'No',
   // THE NAMES IN RED, said once at the head of a page's names (LISTS 1); only the middle words are in red
-  redKeyBefore: 'What {town} has stands in black. Names ',
+  redKeyBefore: 'An ink blot marks what {town} has. Names ',
   redKeyRed: 'in red',
   redKeyAfter: ' are not normally forged here.',
   // A TIE'S PAGE (R115; the owner's words of about 16:01 UTC on 2026-12-22: "which NPCs have what kind of relationship with who"): its second
@@ -63,10 +62,9 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   conflictFirst: 'First power',
   conflictSecond: 'Second power',
   sides: 'Exports or imports', // the spoken name of the row that picks the side of trade
-  nothingChosen: 'Nothing is chosen yet.',
+  nothingChosen: 'Nothing changes yet.',
   alsoAdded: 'Also added',
   size: 'Size',
-  core: 'Core',
   coreTitle: 'Stands in almost every settlement of its size.',
   sizes: 'Sizes',
   changes: 'What changes',
@@ -90,12 +88,13 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   searchRumours: 'Search this list: debt',
   added: 'Added',
   changed: 'Changed',
+  pagesChange: 'Pages that change', // over a list of the dossier's pages (WhatChanges.jsx)
   removed: 'Removed',
   leftAsItWas: 'Left as it was',
-  leaveTitle: 'Leave this edit?',
-  leaveBody: 'This edit is not saved and will be lost.',
+  leaveTitle: 'Leave this page?',
+  leaveBody: 'Your changes are not saved and will be lost.',
   keep: 'Keep editing',
-  discard: 'Discard edit',
+  discard: 'Discard changes',
   // LEAVING WHILE A HIDE IS STILL OWED (the chair's words of 2026-12-21, for the owner to strike): the town is saved, the hide is not
   owedLeaveTitle: 'Leave before the power is hidden?',
   owedLeaveBody: 'Your settlement is saved, but the power you hid is not yet hidden under its new name.',
@@ -103,7 +102,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   owedLeave: 'Leave anyway',
   customContent: 'This settlement holds custom content, so it cannot be changed here.',
   // A PERSON'S ONE PAGE (TOWN PAGES 4): the plus and the heading, the sections by name (the card's own labels where it has one)
-  addPerson: 'Add an NPC',
+  addPerson: 'Add NPC',
   name: 'Name',
   temperament: 'Temperament',
   flaw: 'Flaw',
@@ -118,14 +117,12 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   standing: 'Standing',
   title: 'Title',
   role: 'Role',
-  chooseRole: 'Choose a role',
-  institution: 'Institution',
   none: 'None',
   // THE ADDING PAGES' SEARCH FIELDS (TOWN SECOND 2, STEP 2; R5 of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20): the
   // label printed above, the temporary text with ONE example that typed as it stands finds a row, and the line when none is found
   findInstitution: 'Search institutions',
   findRole: 'Search roles',
-  findPerson: 'Search people',
+  findPerson: 'Search NPCs',
   searchRoles: 'Search this list: miller',
   findTrade: 'Search trade goods',
   searchInstitutions: 'Search this list: blacksmith',
@@ -224,7 +221,7 @@ export const PROJECTION_WORDS = Object.freeze({
 /** @param {string} word the page's own word @returns {string} ", now {word}", the word in lower case */
 const nowWord = (word) => `, now ${String(word).toLowerCase()}`;
 /** (1) @param {string} power @param {number} a @param {number} b @param {string | null} word the new word where it changes */
-export const influenceLine = (power, a, b, word) => `${power}: influence ${a} to ${b}${word ? nowWord(word) : ''}`;
+export const influenceLine = (power, a, b, word) => `${power}: influence from ${a} to ${b}${word ? nowWord(word) : ''}`;
 /** (2) @param {string} power */
 export const mostInfluenceLine = (power) => `Most influence: ${power}`;
 /** (3) @param {string} power @param {'contends' | 'could' | 'none'} stand the power's stand after the change */
@@ -248,6 +245,9 @@ export const exportLine = (label) => `${label} as an export`;
 /** @param {string} label an import's printed name @returns {string} */
 export const importLine = (label) => `${label} as an import`;
 
+/** The parts of a record whose sentences a page prints. */
+const SENTENCE_PARTS = /^(?:npcs|history|relationships|conflicts|powerStructure|arrivalScene|settlementReason|pressureSentence|prominentRelationship|dmNotes)\b/;
+
 /**
  * Where a `left` line of the door goes: a thing that STILL STANDS after the change and now looks odd is said under "Left as
  * it was" as THE THING AND WHAT IT LACKS, WITH NO VERB (REMOVING 1, (u)), so that a name of many ("Merchant guilds") reads as well as a name
@@ -266,10 +266,10 @@ export function leftPlace(cause, thing, town, where = '') {
     case 'seat_passed': return { changed: 'Power' };
     case 'power_without_member': return { left: `${thing}, now with no members` };
     // the people listed in one power that is gone are one line, by the power (row 374)
-    case 'membership_power_gone': return where ? { gone: where } : { left: `${thing}, listed in a power that no longer stands` };
+    case 'membership_power_gone': return where ? { gone: where } : { left: `${thing}, listed in a power that is gone` };
     case 'not_taken_in': return { left: `${thing}, not taken in` };
     case 'seat_empty': return { left: `The seat of government in ${town} stays empty.` };
-    case 'name_still_stands': return { left: 'Some words still name what was taken in.' };
+    case 'name_still_stands': return { left: 'Some words still mention what was taken in.' };
     // WHAT A REMOVAL LEAVES (REMOVING 1, (c)): where the names still stand is told by the page itself (`stillNamedLine`)
     case 'still_names':
     case 'makers_words_name_removed':
@@ -288,14 +288,14 @@ export function leftPlace(cause, thing, town, where = '') {
     case 'stand_in_left': return { left: `${thing}, though the crisis is over` };
     case 'handler_none': return { left: `${thing}, who still answers to someone in secret, with nobody between them` };
     case 'secret_empty': return { left: `${thing}, now with no secret` };
-    case 'role_empty': return { left: 'One part in the crisis stays empty.' };
+    case 'role_empty': return { left: 'One role in the crisis stays empty.' };
     case 'lever_empty': return { left: `${where.slice(where.indexOf(':') + 1)}, still counted in the crisis, with nobody to speak for it` };
     case 'no_market': return { left: `${town} is left with no market.` };
     case 'no_civic_seat': return { left: `${town} is left with no house of government.` };
     case 'history_held': return { left: `The history of ${town} stays as it was.` };
-    case 'not_redealt': return { left: `The other people of ${town} stay.` };
-    case 'words_name_gone': return { left: thing ? `Some words on ${thing} still speak of what left.` : 'Some words still speak of what left.' };
-    case 'makers_words_on_removed': return { left: `Your own words on ${thing || 'it'} leave too.` };
+    case 'not_redealt': return { left: `The other NPCs of ${town} stay.` };
+    case 'words_name_gone': return { left: thing ? `Some words on ${thing} still mention what you removed.` : 'Some words still mention what you removed.' };
+    case 'makers_words_on_removed': return { left: `Your own words on ${thing || 'it'} are deleted too.` };
     case 'hide_on_removed': return { left: `What you hid of ${thing} stays hidden.` };
     case 'maker_mark_on_removed': return { left: /^(?:_userEdits|userCanon)\b/.test(where) ? `Your own words on ${thing} stay as you wrote them.` : `What you hid of ${thing} stays hidden.` };
     case 'handler_house_gone': return { left: `${thing}, listed with an institution that is gone` };
@@ -303,13 +303,10 @@ export function leftPlace(cause, thing, town, where = '') {
     // THE SEAM OF WEIGHT (TOWN PAGES 3): two WARNINGS (the twenty-third chair, 10:33 UTC), printed first, above the lists
     case 'not_fit': return { warn: `${countWords(Number(where))} institutions are too big for ${town}.` };
     case 'larger_hold_most': return { warn: `Institutions too big for ${town} hold most of its power.` };
-    // a new name, where some words keep the old one (row 405)
+    // a new name, where a sentence of the page keeps the old one (row 405): one whose name two things share, or a surname alone. What links to the
+    // thing has taken the new name (R119), the narration too; a label of the engine's or a receipt of the forge is no sentence of the page
     case 'still_names_old':
-    case 'history_names_old':
-    case 'receipt_names_old':
-    case 'settings_name_old':
-    case 'ai_copy_name_old':
-    case 'words_name_old':
+    case 'history_names_old': return SENTENCE_PARTS.test(where) ? { left: TOWN_PAGE_WORDS.oldNameLeft } : null;
     case 'neighbour_contacts_name_old':
     case 'neighbour_links_name_old': return { left: TOWN_PAGE_WORDS.oldNameLeft };
     default: return null;
@@ -329,18 +326,18 @@ export function refusalLine(code, town, detail) {
     // A PERSON (TOWN PAGES 4): the codes of add-person and set-person-attribute
     case 'unknown_role': return 'This role is not in the Compendium.';
     case 'name_refused': return 'This name cannot be used. Choose another.';
-    case 'name_taken': return `Someone in ${town} already has this name. Choose another.`;
+    case 'name_taken': return `An NPC in ${town} already has this name. Choose another.`;
     case 'name_too_long': return `A name can be at most ${typeof detail === 'number' ? detail : 60} characters.`;
-    case 'bad_name': return 'This name has a character that does not show. Type the name again.';
+    case 'bad_name': return 'This name contains an invisible character. Type it again.';
     case 'name_empty': return 'Enter a name.';
-    case 'page_unavailable': return 'This page could not be shown. Reload the page.';
+    case 'page_unavailable': return 'This page could not be shown. Reload it.';
     case 'unknown_house': return `This institution is no longer in ${town}.`;
     case 'unknown_entry': return goneAlready(town);
-    case 'unknown_person': return `This person is no longer in ${town}.`;
+    case 'unknown_person': return `This NPC is no longer in ${town}.`;
     case 'not_an_option': return 'This no longer fits. Choose another.';
     // A POWER'S NAME (TOWN SECOND 7): the codes of rename-powers beyond a person's
     case 'name_held_power': return `A power in ${town} already has this name. Choose another.`;
-    case 'name_held_person': return `Someone in ${town} already has this name. Choose another.`;
+    case 'name_held_person': return `An NPC in ${town} already has this name. Choose another.`;
     case 'name_held_institution':
     case 'name_held_quarter':
     case 'name_held_town':
@@ -349,11 +346,11 @@ export function refusalLine(code, town, detail) {
     case 'unknown_power': return `This power is no longer in ${town}.`;
     case 'shared_details': return `${typeof detail === 'string' && detail ? detail : 'This power'} cannot be renamed while one of its details is hidden or shown on its own.`;
     case 'hides_not_carried': return 'A hidden power could not be kept hidden under its new name. Nothing was saved. Try again.';
-    case 'hides_owed': return 'Saved. A hidden power is not yet hidden under its new name. Press Save again to finish.';
+    case 'hides_owed': return 'Saved. A hidden power is not yet hidden under its new name. Press \u201cSave\u201d again to finish.';
     // THE MAKER'S OWN WORDS ((PT), the twenty-third chair's words passed at 17:25 UTC on 2026-12-19)
-    case 'words_too_long': return `This can be at most ${typeof detail === 'number' ? detail : 30} characters.`;
+    case 'words_too_long': return `These words can be at most ${typeof detail === 'number' ? detail : 30} characters.`;
     case 'words_refused': return 'These words cannot be used. Choose others.';
-    case 'bad_words': return 'This has a character that does not show. Type it again.';
+    case 'bad_words': return 'These words contain an invisible character. Type them again.';
     case 'no_option': return 'Nothing else fits here.';
     case 'unknown_attribute':
     case 'unknown_part':
@@ -371,14 +368,14 @@ export function refusalLine(code, town, detail) {
     case 'bad_good': return 'This trade good is not in the Compendium.';
     case 'custom_content_held': return TOWN_PAGE_WORDS.customContent;
     case 'canon_locked': return `${town} is canon and cannot be changed here.`;
-    case 'saved_town_moved': return `${town} was changed somewhere else. Cancel and open it again.`;
-    case 'edit_open': return 'Another edit is open. Save or cancel it first.';
+    case 'saved_town_moved': return `${town} was changed somewhere else. Press \u201cCancel\u201d, then open this page again.`;
+    case 'edit_open': return 'Another page is open with changes you have not saved. Save or cancel it first.';
     case 'no_save':
     case 'no_settlement': return 'Save this settlement to the Library first.';
     case 'save_refused':
     case 'save_failed': return 'This was not saved. Try again.';
     // A REMOVED RUMOUR STILL SHOWN (RUMOURS EDIT 2; the chair's words of 2026-12-21): its showing not taken back; the press refused
-    case 'take_back_failed': return 'The rumour is removed, but readers may still see it. Try again.';
+    case 'take_back_failed': return 'The rumour is deleted, but readers may still see it. Try again.';
     case 'press_failed': return SHARING.updateFailed;
     default: return 'This was not changed. Try again.';
   }

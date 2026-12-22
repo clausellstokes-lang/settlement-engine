@@ -2,7 +2,7 @@
  * A QUESTION BEFORE AN ACT IS ASKED IN PLACE (POP-UPS 1, unit (2); the owner's order of 13:01 UTC on 2026-12-20, "the only pop
  * up in the whole site is now just the sign in", and the plan's line (2): the line pressed becomes the question in its place,
  * with its two answers). On the maker's own saved town, at 1440 by 900 (the bookmark's box) and at 820 by 1180 (the docked
- * row's "Actions"): the editing page's Cancel with a field changed asks "Leave this edit?", and a narrated town's "Narrate
+ * row's "Actions"): the editing page's Cancel with a field changed asks "Leave this page?", and a narrated town's "Narrate
  * again" asks "Regenerate the narrative?", each where its line stood in "Actions"; no layer stands above the page (no dialog,
  * nothing modal, and the point at the question's centre is the question's own); the answers keep their words and their acts.
  * Another reader: tests/ui/questionsInPlace.test.jsx.
@@ -59,7 +59,7 @@ async function askedInPlace(page, where) {
 const said = (q) => q.evaluate((el) => { const out = []; const w = document.createTreeWalker(el, 4); for (let n = w.nextNode(); n; n = w.nextNode()) out.push(n.nodeValue); return out.join(' ').replace(/\s+/g, ' ').trim(); });
 
 for (const viewport of [DESK, TABLET]) {
-  test(`at ${viewport.width} by ${viewport.height}: the editing page's "Leave this edit?" stands in the Cancel line's place, no layer`, async ({ page }) => {
+  test(`at ${viewport.width} by ${viewport.height}: the editing page's "Leave this page?" stands in the Cancel line's place, no layer`, async ({ page }) => {
     test.setTimeout(240_000);
     await forgeAndKeep(page, viewport);
     // by the keyboard: at 820 the docked row may stand over the first quill
@@ -72,13 +72,13 @@ for (const viewport of [DESK, TABLET]) {
     let where = await actions(page);
     await where.getByRole('button', { name: 'Cancel', exact: true }).click();
     const q = await askedInPlace(page, where);
-    expect(await said(q)).toBe('Leave this edit? This edit is not saved and will be lost. Keep editing Discard edit');
+    expect(await said(q)).toBe('Leave this page? Your changes are not saved and will be lost. Keep editing Discard changes');
     await expect(q.getByRole('button', { name: 'Keep editing' })).toBeFocused();
     await q.getByRole('button', { name: 'Keep editing' }).click();
     await expect(page.locator('[data-edit-kit-page]')).toBeVisible();
     where = await actions(page);
     await where.getByRole('button', { name: 'Cancel', exact: true }).click();
-    await (await askedInPlace(page, where)).getByRole('button', { name: 'Discard edit' }).click();
+    await (await askedInPlace(page, where)).getByRole('button', { name: 'Discard changes' }).click();
     await expect(page.locator('[data-edit-kit-page]')).toHaveCount(0);
   });
 

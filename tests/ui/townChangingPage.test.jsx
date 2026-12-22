@@ -84,8 +84,8 @@ describe('a page that changes its kind', () => {
     const page = open('institution');
     const own = town.institutions.map((i) => i.name).sort();
     expect(page.q('h2').textContent).toBe('Change institutions');
-    expect(page.q('[data-town-stays]').textContent).toMatch(/^\u201cUndo\u201d takes back one change\./);
-    expect(page.q('[data-town-red-key]').textContent).toBe(`What ${town.name} has stands in black. Names in red are not normally forged here.`);
+    expect(page.q('[data-town-stays]').textContent).toMatch(/^\u201cUndo\u201d takes back the last change you saved\./);
+    expect(page.q('[data-town-red-key]').textContent).toBe(`An ink blot marks what ${town.name} has. Names in red are not normally forged here.`);
     expect(black(page).sort()).toEqual(own);
     expect(page.names().length).toBeGreaterThan(own.length);
     expect(page.act('Save').disabled).toBe(true);
@@ -152,7 +152,7 @@ describe('a page that changes its kind', () => {
     expect(part(page, '[data-town-left]')).toContain(`The history of ${town.name} stays as it was.`);
     expect(page.told()).not.toContain('One more thing stays as it was.');
     fireEvent.click(page.act('Cancel'));
-    fireEvent.click(await page.findByText('Discard edit'));
+    fireEvent.click(await page.findByText('Discard changes'));
     await waitFor(() => expect(page.onClose).toHaveBeenCalled());
     expect([watch.writes, [saved().stress].flat()[0].type]).toEqual([[], 'under_siege']);
   }, 60_000);

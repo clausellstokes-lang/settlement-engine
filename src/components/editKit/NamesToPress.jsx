@@ -3,7 +3,7 @@ import Button from '../primitives/Button.jsx';
 import { crInkChip } from '../generate/crChip.js';
 import { buildDossierEntityIndex } from '../../domain/dossier/entityLinks.js';
 import { linkMentions } from '../../domain/dossier/linkMentions.js';
-import { withPrintedNames } from './printedNames.js';
+import { withPrintedNames } from '../../domain/editKit/namesPrinted.js';
 import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { orderByGroup } from '../../design/organic/lookOrder.js';
 import { rankAddingRows } from '../townPages/addingSearch.js';

@@ -281,7 +281,7 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
 
   it('a viewer who may author, in edit mode, moves the roster\'s sliders; the house keeps the DM word as one line and wears the mark', async () => {
     const { container } = render(<Live />);
-    const quill = within(cardOf(container, 'Granary')).getByRole('button', { name: 'Edit who Granary backs' });
+    const quill = within(cardOf(container, 'Granary')).getByRole('button', { name: 'Edit who is backed by Granary' });
     expect(quill.querySelector('[data-mark="quill"]'), 'the old verb is the kit\'s quill now').toBeTruthy();
     fireEvent.click(quill);
     const editor = pageOf(container);
@@ -327,7 +327,7 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
     expect(within(cardOf(container, 'Granary')).queryByRole('button', { name: /Edit who/ })).toBeNull();
     rerender(<Live />);
     // revert
-    fireEvent.click(within(cardOf(container, 'Granary')).getByRole('button', { name: 'Edit who Granary backs' }));
+    fireEvent.click(within(cardOf(container, 'Granary')).getByRole('button', { name: 'Edit who is backed by Granary' }));
     editor = pageOf(container);
     fireEvent.click(within(editor).getByRole('button', { name: 'Put back the original' }));
     await stepTaken(1);

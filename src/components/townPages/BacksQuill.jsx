@@ -31,7 +31,7 @@ export default function BacksQuill({ label, house }) {
   const door = useTownPagesOpen();
   const shown = useBacksQuillShown();
   if (!shown || !door || !isLiveInstitution(house)) return null;
-  const words = `Edit who ${label} backs`;
+  const words = `Edit who is backed by ${label}`;
   return (
     <Button variant="ghost" style={MARK_DRAWN} className="ek-mark ek-mark--quill" data-town-backs-quill="" aria-label={words} title={words}
       onClick={(e) => { e.preventDefault(); e.stopPropagation(); door.open(`backs:${house.name}`); }}>

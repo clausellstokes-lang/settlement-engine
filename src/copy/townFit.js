@@ -44,6 +44,8 @@ const ROUTE_WORD = Object.freeze({
 const routeWord = (route) => ROUTE_WORD[/** @type {keyof typeof ROUTE_WORD} */ (route)] || String(route || '').replace(/_/g, ' ');
 /** @param {string} terrain @returns {string} */
 const terrainWord = (terrain) => String(terrain || '').replace(/_/g, ' ');
+/** A terrain as a sentence names the land. @param {string} terrain @returns {string} */
+const landWord = (terrain) => ({ coastal: 'the coast', riverside: 'a riverside', mountain: 'mountains' })[terrain] || terrainWord(terrain);
 /** @param {string} key @returns {string} */
 const resourceWord = (key) => /** @type {Record<string, { label?: string }>} */ (RESOURCE_DATA)[key]?.label || String(key || '').replace(/_/g, ' ');
 
@@ -107,15 +109,15 @@ export function reasonSentence(reason, ctx) {
     case 'route-needed': {
       const some = reason.anyOf.filter((r) => r !== 'isolated');
       const routes = some.length && some.length < reason.anyOf.length
-        ? `Needs a ${joinWords(aToZ(some.map(routeWord)), 'or')} route, or none`
+        ? `Needs a ${joinWords(aToZ(some.map(routeWord)), 'or')} route, or no route at all`
         : `Needs a ${joinWords(aToZ(reason.anyOf.map(routeWord)), 'or')} route`;
-      const land = Array.isArray(reason.orTerrain) && reason.orTerrain.length ? `, or ${joinWords(aToZ(reason.orTerrain.map(terrainWord)), 'or')} land` : '';
+      const land = Array.isArray(reason.orTerrain) && reason.orTerrain.length ? `, or ${joinWords(aToZ(reason.orTerrain.map(landWord)), 'or')}` : '';
       return `${routes}${land}.`;
     }
     case 'route-forbidden': return reason.route === 'isolated' ? 'Not found in an isolated settlement.' : `Not found on ${/^[aeiou]/.test(routeWord(reason.route)) ? 'an' : 'a'} ${routeWord(reason.route)} route.`;
-    case 'terrain-needed': return `Needs ${joinWords(aToZ(reason.anyOf.map(terrainWord)), 'or')}.`;
+    case 'terrain-needed': return `Needs ${joinWords(aToZ(reason.anyOf.map(landWord)), 'or')}.`;
     case 'resource-forbidden': {
-      return `The land nearby rules it out: ${joinWords(aToZ(reason.resources.map((r) => resourceWord(r).toLowerCase())))}.`;
+      return `Not forged near ${joinWords(aToZ(reason.resources.map((r) => resourceWord(r).toLowerCase())), 'or')}.`;
     }
     case 'excluded-by': return `Cannot stand beside ${joinWords(aToZ(reason.institutions.map((n) => inst(n, ctx.record))), 'or')}.`;
     case 'group-seat-held': return `${ctx.townName} has ${inst(reason.holder, ctx.record)} instead.`;
@@ -221,7 +223,7 @@ export function crisisReasonSentence(reason, ctx) {
  */
 export function crisisReturnSentence(ret, ctx) {
   switch (ret.code) {
-    case 'chosen-in-settings': return `Chosen in ${ctx.townName}'s settings.`;
+    case 'chosen-in-settings': return `Chosen in ${ctx.townName}’s settings.`;
     case 'authored-event': return 'Added by an event.';
     case 'brought-by-isolation': return `An isolated ${sizeLower(ret.townSize)} can fall into famine.`;
     default: return '';
@@ -268,7 +270,7 @@ export function goodReasonSentence(reason, ctx) {
 }
 
 /** AN EXPORT OF WHAT THE SETTLEMENT IMPORTS (row 416): the line in place of the warning and the press. @param {string} townName @param {string} good */
-export const goodImportedSentence = (townName, good) => `${townName} imports ${good}, so it cannot export this.`;
+export const goodImportedSentence = (townName, good) => `${townName} imports ${good}, so it cannot export it.`;
 
 /**
  * THE SENTENCE OF A TRADE GOOD'S FACT: none of them stops an add.

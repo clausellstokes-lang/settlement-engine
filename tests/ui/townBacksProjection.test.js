@@ -49,8 +49,8 @@ describe('the projection', () => {
     const [village] = TOWNS;
     const { after } = pushRulerHouse(village);
     expect(backsProjection(village, after)).toEqual([
-      'Elder Council: influence 47 to 41, now strong',
-      'Religion: influence 40 to 46, now dominant',
+      'Elder Council: influence from 47 to 41, now strong',
+      'Religion: influence from 40 to 46, now dominant',
       'Most influence: Religion',
       'The seat: now contested',
       'Religion: now above the ruler',
@@ -58,8 +58,8 @@ describe('the projection', () => {
     ]);
     // taken back: the shares and words return, the most influence returns, the risk returns, legitimacy rises
     expect(backsProjection(after, village)).toEqual([
-      'Elder Council: influence 41 to 47, now dominant',
-      'Religion: influence 46 to 40, now strong',
+      'Elder Council: influence from 41 to 47, now dominant',
+      'Religion: influence from 46 to 40, now strong',
       'Most influence: Elder Council',
       'The seat: now holding',
       'Legitimacy rises',
@@ -69,15 +69,15 @@ describe('the projection', () => {
   test('the town and the city: only what changes is printed', () => {
     const [, town, city] = TOWNS;
     expect(backsProjection(town, pushRulerHouse(town).after)).toEqual([
-      'Merchants: influence 18 to 25, now strong',
-      'Town Mayor: influence 31 to 24, now significant',
+      'Merchants: influence from 18 to 25, now strong',
+      'Town Mayor: influence from 31 to 24, now significant',
       'Most influence: Merchants',
       'Merchants: now above the ruler',
     ]);
     expect(backsProjection(city, pushRulerHouse(city).after)).toEqual([
       // MEASURED ON THE WORDS BASE (the births lane and the crime lane both moved these lines): the merged tree's own figures
-      'Merchant Guild Council: influence 24 to 21',
-      'Merchants: influence 17 to 20, now significant',
+      'Merchant Guild Council: influence from 24 to 21',
+      'Merchants: influence from 17 to 20, now significant',
     ]);
   });
 
@@ -87,9 +87,9 @@ describe('the projection', () => {
       const lines = backsProjection(town, after);
       const a = pageRows(town); const b = pageRows(after);
       const moved = [...b].filter(([n, r]) => a.get(n) && a.get(n).power !== r.power);
-      expect(lines.filter((l) => / influence \d+ to \d+/.test(l))).toEqual(orderByName(moved, ([n]) => n).map(([n, r]) => { // the powers A to Z (LISTS 1, row 19)
+      expect(lines.filter((l) => / influence from \d+ to \d+/.test(l))).toEqual(orderByName(moved, ([n]) => n).map(([n, r]) => { // the powers A to Z (LISTS 1, row 19)
         const was = a.get(n);
-        return `${n}: influence ${was.power} to ${r.power}${was.powerLabel !== r.powerLabel && r.powerLabel ? `, now ${r.powerLabel.toLowerCase()}` : ''}`;
+        return `${n}: influence from ${was.power} to ${r.power}${was.powerLabel !== r.powerLabel && r.powerLabel ? `, now ${r.powerLabel.toLowerCase()}` : ''}`;
       }));
       const ra = rulerRiskOf(town)?.label; const rb = rulerRiskOf(after)?.label;
       expect(lines.includes(`The seat: now ${String(rb).toLowerCase()}`)).toBe(!!ra && !!rb && ra !== rb);
@@ -148,8 +148,8 @@ describe('the projection', () => {
     const lines = backsProjection(s, result.town.settlement);
     expect(lines).not.toContain('Military: now above the ruler');
     expect(lines.filter((l) => l.endsWith(': now above the ruler'))).toEqual(
-      [...pageRows(result.town.settlement).keys()].filter((n) => n !== 'City Council'
-        && power(s, n) <= power(s, 'City Council') && power(result.town.settlement, n) > power(result.town.settlement, 'City Council'))
+      orderByName([...pageRows(result.town.settlement).keys()].filter((n) => n !== 'City Council'
+        && power(s, n) <= power(s, 'City Council') && power(result.town.settlement, n) > power(result.town.settlement, 'City Council')), (n) => n) // A to Z, as every line of the projection
         .map((n) => `${n}: now above the ruler`),
     );
   });

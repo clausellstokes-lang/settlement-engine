@@ -31,7 +31,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 820, height: 1180
     const tab = page.locator('#sf-tab-institutions');
     if (!(await tab.isVisible())) await page.getByRole('tab', { name: /^Systems/ }).first().click();
     await tab.click();
-    const quill = page.getByRole('button', { name: /^Edit who .+ backs$/ }).first();
+    const quill = page.getByRole('button', { name: /^Edit who is backed by / }).first();
     await expect(quill, 'positive control: a Backs line with its quill').toBeVisible({ timeout: 15_000 });
     await quill.click();
     const backs = page.locator('[data-town-page="backs"]');

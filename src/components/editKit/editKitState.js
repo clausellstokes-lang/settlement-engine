@@ -432,7 +432,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     const list = await saveEdits(saveId, address, entries);
     updateSavedSettlement?.(saveId, { dossier_edits: list });
     // the words have landed: remembered for "Undo" (UNDO 1), what the part held before and what it holds now
-    onChanged?.({ road: 'part', address, before: partEntriesOf(edits, address), after: partEntriesOf(list, address) });
+    await Promise.resolve(onChanged?.({ road: 'part', address, before: partEntriesOf(edits, address), after: partEntriesOf(list, address) })).catch(() => {});
     return list;
   }, [owner, signedIn, onSignIn, saveId, saveEdits, updateSavedSettlement, edits, onChanged]);
 

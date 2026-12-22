@@ -59,7 +59,7 @@ import { formatDate } from './gallery/galleryUtils.js'; // the Gallery's day for
 import { EditKitContext } from './editKit/EditKitContext.jsx';
 import { HookNamesContext } from './dossier/HookNamesContext.jsx';
 import { hookNamesOf } from '../domain/dossier/hookNames.js';
-import { rememberChange } from '../store/lastChange.js';
+import { asOneChange, rememberChange } from '../store/lastChange.js';
 import { useEditKitState, editKitOwnerOf, sharingWayOf, secretsSwitchOf } from './editKit/editKitState.js';
 
 // §67.2: the copy that stood here carried the canonical VALUES but was missing
@@ -269,11 +269,16 @@ export default function SettlementDetail({
   const editKitSharing = React.useMemo(() => ({ way: sharingWayOf(liveSaveEntry), hideAll: secretsSwitchOf(liveSaveEntry) }), [liveSaveEntry]);
   // "UNDO" (UNDO 1): what is written here is remembered once it has landed; a name taken back reaches this view's own copy
   const remember = React.useCallback((half) => rememberChange(useStore.getState, fn => useStore.setState(fn), saveId, half), [saveId]);
+  // R119: a past event's own words may give it another name, which every text that links to it takes in the same change
+  const rememberPart = React.useCallback((half) => asOneChange(async () => {
+    remember(half);
+    if (half.address?.startsWith('card:event:')) await (await import('./editKit/namesFollow.js')).wordsFollowThePart(useStore.getState, fn => useStore.setState(fn), saveId, half.address, half.before);
+  }), [remember, saveId]);
   const savedName = liveSaveEntry?.settlement?.name; const detailName = detail?.settlement?.name;
   useEffect(() => { if (savedName && detailName && savedName !== detailName) setDetail(d => renameDetailSettlement(d, savedName)); }, [savedName, detailName, setDetail]);
   const editKitState = useEditKitState({ owner: editKitOwner, signedIn: authenticatedOwnerId != null, onSignIn: () => openSignIn?.(true), sharing: editKitSharing,
     saveId, overrides: liveSaveEntry?.gallery_member_overrides,
-    edits: liveSaveEntry?.dossier_edits, record: currentSettlement, updateSavedSettlement, onChanged: remember });
+    edits: liveSaveEntry?.dossier_edits, record: currentSettlement, updateSavedSettlement, onChanged: rememberPart });
   // the paid full editor and Edit mode never stand together: while the full editor is open, Edit mode's marks are off
   // and while the maker has put the marks away ("Hide marks" in the bookmark), the page reads clean: no eye, no quill, no sign
   const marksHidden = useStore(s => marksHiddenOf(s.displayPrefs));
@@ -344,7 +349,12 @@ export default function SettlementDetail({
     const trimmed = String(newName || '').trim();
     if (!saveId || !trimmed) return;
     const before = String(liveSaveEntry?.settlement?.name || liveSaveEntry?.name || '');
-    renameSettlement(saveId, trimmed, (landing) => landing.then(ok => { if (ok && before) remember({ road: 'name', before, after: trimmed }); })); // UNDO 1: held once it has landed
+    const named = liveSaveEntry?.settlement;
+    // UNDO 1: held once it has landed; R119: the maker's words beside the record take the new name as halves of the same change
+    renameSettlement(saveId, trimmed, (landing) => landing.then(ok => ok && before && asOneChange(async () => {
+      remember({ road: 'name', before, after: trimmed });
+      await (await import('./editKit/namesFollow.js')).wordsFollowTheTown(useStore.getState, fn => useStore.setState(fn), saveId, named, before, trimmed);
+    })).catch(() => {}));
     setDetail(d => renameDetailSettlement(d, trimmed));
   };
 

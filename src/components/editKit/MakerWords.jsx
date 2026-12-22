@@ -2,7 +2,7 @@ import { createElement, Fragment, useMemo } from 'react';
 import EntityLink from '../primitives/EntityLink.jsx';
 import { useDossierEntities } from '../dossier/DossierEntityContext.jsx';
 import { linkMentions } from '../../domain/dossier/linkMentions.js';
-import { withPrintedNames } from './printedNames.js';
+import { withPrintedNames } from '../../domain/editKit/namesPrinted.js';
 import { LOOK_LINK_STYLE } from '../../design/organic/lookLink.js';
 
 /**

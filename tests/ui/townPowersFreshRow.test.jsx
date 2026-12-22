@@ -173,7 +173,7 @@ describe('the Save of a rename refuses where the saved town itself has moved sin
   async function moved(container, before) {
     const page = container.querySelector('[data-town-page="powers"]');
     await waitFor(() => expect(page.querySelector('[data-town-refusal="saved_town_moved"]')).not.toBeNull());
-    expect(page.querySelector('[data-town-refusal]').textContent).toBe(`${row().settlement.name} was changed somewhere else. Cancel and open it again.`);
+    expect(page.querySelector('[data-town-refusal]').textContent).toBe(`${row().settlement.name} was changed somewhere else. Press \u201cCancel\u201d, then open this page again.`);
     await settle();
     expect(kinds()).toEqual(['read']);
     expect(JSON.stringify(row())).toBe(before);

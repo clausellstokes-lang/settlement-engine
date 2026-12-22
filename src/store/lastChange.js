@@ -15,7 +15,8 @@
  * @typedef {'before' | 'after'} Side
  * @typedef {{ road: 'record', before: any, after: any, steps: Array<{ change: any, town: any }>, hides?: string[] }} RecordHalf the whole record of the settlement;
  *   `hides`: the cards whose eyes were closed and that the change took off with their cards
- * @typedef {{ road: 'part', address: string, before: any[], after: any[] }} PartHalf the maker's words of one part
+ * @typedef {{ road: 'part', address: string, addressBefore?: string, before: any[], after: any[] }} PartHalf the maker's words of one part;
+ *   `addressBefore`: where the change gave the part another address with its new name, the one it had
  * @typedef {{ road: 'name', before: string, after: string }} NameHalf the settlement's name
  * @typedef {{ road: 'notes', before: Notes, after: Notes }} NotesHalf the DM's notes and the campaign notes, one pair
  * @typedef {{ dmNotes: string, aiGuidance: string }} Notes
@@ -53,6 +54,9 @@ export const partEntriesOf = (edits, address) => readEdits(edits).filter((e) => 
 /** The pair of notes of a row. @param {any} notes @returns {Notes} */
 export const notesPairOf = (notes) => ({ dmNotes: String(notes?.dmNotes || ''), aiGuidance: String(notes?.aiGuidance || '') });
 
+/** A part's address on one side of its change. @param {PartHalf} half @param {Side} side */
+export const addressAt = (half, side) => (side === 'before' ? half.addressBefore ?? half.address : half.address);
+
 /**
  * Does the row hold this side of a half? A half of the record is held by no settlement in play.
  * @param {Half} half @param {Side} side @param {any} row
@@ -61,7 +65,7 @@ export function holdsSide(half, side, row) {
   if (!row) return false;
   switch (half.road) {
     case 'record': return !isCanonSave(row) && isRecord(row.settlement) && (row.settlement === half[side] || same(unstamped(row.settlement), unstamped(half[side])));
-    case 'part': return same(partEntriesOf(row.dossier_edits, half.address), half[side]);
+    case 'part': return same(partEntriesOf(row.dossier_edits, addressAt(half, side)), half[side]);
     case 'name': return String(row.settlement?.name || row.name || '') === half[side];
     default: return same(notesPairOf(row.aiData?.dossierNotes), half[side]);
   }
@@ -89,7 +93,7 @@ let together = null;
  * @param {() => any} get @param {(fn: (draft: any) => void) => void} set @param {string | number} saveId @param {Half} half
  */
 export function rememberChange(get, set, saveId, half) {
-  if (same(half.road === 'record' ? unstamped(half.before) : half.before, half.road === 'record' ? unstamped(half.after) : half.after)) return;
+  if (!('addressBefore' in half) && same(half.road === 'record' ? unstamped(half.before) : half.before, half.road === 'record' ? unstamped(half.after) : half.after)) return;
   if (together) together.push(half);
   /** @type {LastChange} */
   const change = { saveId: String(saveId), ownerId: viewerOf(get()), page: pageNow, halves: together ? [...together] : [half], undone: false, working: false, failed: false };

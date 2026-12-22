@@ -15,10 +15,10 @@
  *     "Ana Ford", "Ford Abbey") is masked and left as it is;
  *   - where the old name IS another stored name (a house called what the town is called), nothing but `name` is
  *     rewritten: the sentence cannot say which it means, and the rename does not guess.
- *   - a home the DM EDITED (`userEdits.js :: EDITABLE_FIELDS.settlement`, the ledger `_userEdits[home]`) is not rewritten:
- *     the field and the ledger's `value` are the DM's words, as typed; the ledger's `originalValue` (the engine's sentence)
- *     follows the rename through the ledger's own writer (`rekeyUserEditOriginal`), so a revert prints it under the new name
- *     (point 124's cure, the chair's ruling K2-3);
+ *   - THE DM'S OWN WORDS FOLLOW TOO (R119, the owner on 2026-12-22: "if we change the name of something, all of its links' names
+ *     change as well"): an edited home, a rumour and every other sentence of the record that says the old name says the new one
+ *     (`editKit/sentenceHomes.js`, by the same shields), the field and the ledger's `value` alike; the ledger's `originalValue`
+ *     (the engine's sentence) follows as before, so a revert prints it under the new name (K2-3). The private notes stay as typed;
  *   - the AI narrative takes the same rewrite (`townNameRewrite`, read by `lib/narrativeMutations.js :: applyTownRenameToAiData`);
  *   - the campaign's stores take it too, over every member town's names (`renameTownInCampaign`, point 124c K2-12);
  *   - the town's event log takes it too, every rename record excepted (`renameTownInEventLog`, point 124c (A)).
@@ -39,6 +39,7 @@ import { bareNameOf, laterMentionWords, qualifiedPossessiveOf } from '../data/pe
 import { powerNameAfterArticle, powerNameWithArticle, powerPossessive, powerSentenceName } from '../data/people/powerSentenceName.js'; // K12-S2: a power's printed forms
 import { isEdited, rekeyUserEditOriginal } from './userEdits.js';
 import { deepClone } from './clone.js';
+import { sayInRecord } from './editKit/sentenceHomes.js';
 import { derivedSettlementIdOf } from './settlementId.js'; // K6: the id a record derives, one rule with the normalize
 
 /** The stored sentence homes of a town's own name, each a top-level key whose value is a sentence. */
@@ -435,5 +436,6 @@ export function renameTownInRecord(settlement, oldName, newName) {
       ? { ...c, causes: /** @type {{ causes: unknown[] }} */ (c).causes.map(reasoned) } : c));
   }
   if (Array.isArray(out.populationHistory)) out.populationHistory = out.populationHistory.map(reasoned);
-  return /** @type {T} */ (out);
+  // R119 (the owner, 2026-12-22): every other sentence, the maker's own and a rumour's too, says the new name; one already said is left
+  return /** @type {T} */ (sayInRecord(settlement, out, (words) => String(said(words))));
 }

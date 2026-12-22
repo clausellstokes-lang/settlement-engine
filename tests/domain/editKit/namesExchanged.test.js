@@ -5,7 +5,7 @@
 import { describe, expect, test } from 'vitest';
 import { buildDossierEntityIndex } from '../../../src/domain/dossier/entityLinks.js';
 import { linkMentions } from '../../../src/domain/dossier/linkMentions.js';
-import { withPrintedNames } from '../../../src/components/editKit/printedNames.js';
+import { withPrintedNames } from '../../../src/domain/editKit/namesPrinted.js';
 import { asItStood, namesExchanged, namesExchangedIn } from '../../../src/domain/editKit/namesExchanged.js';
 
 const record = {

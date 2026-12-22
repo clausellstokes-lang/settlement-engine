@@ -47,7 +47,7 @@ export default function WhatChanges({ told }) {
       {told.rulers.map(([label, line]) => <ToldPart key={label} label={label} lines={[line]} data-town-ruler-now={label} />)}
       <ToldPart label={W.alsoAdded} run={told.added} data-town-also="added" />
       <ToldPart label={W.alsoRemoved} run={told.removed} data-town-also="removed" />
-      <ToldPart label={W.changed} run={told.changed} />
+      <ToldPart label={W.pagesChange} run={told.changed} />
       <ToldPart label={W.leftAsItWas} lines={told.left} data-town-left="" />
     </div>
   );

@@ -34,7 +34,7 @@ describe('the warning beside "Add anyway" for a crisis (the chair\'s word of 22:
 
 describe('a sentence for every thing that brings a held crisis back', () => {
   const cases = [
-    [{ code: 'chosen-in-settings' }, "Chosen in Eastwick's settings."],
+    [{ code: 'chosen-in-settings' }, 'Chosen in Eastwick\u2019s settings.'],
     [{ code: 'authored-event' }, 'Added by an event.'],
     [{ code: 'brought-by-isolation', townSize: 'hamlet', route: 'isolated', byDraw: true }, 'An isolated hamlet can fall into famine.'],
   ];

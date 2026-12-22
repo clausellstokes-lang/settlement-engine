@@ -41,7 +41,7 @@ export const PART_KINDS = Object.freeze({
   founding: { address: 'part:history.founding', home: ['history', 'founding'], heading: 'Founding',
     fields: [['reason', 'Origin'], ['foundedBy', 'Founded by'], ['initialChallenge', 'Early trial'], ['overcoming', 'How it survived'], ['stressNote', null]] },
   event: { card: 'event', lists: [['history', 'historicalEvents']], heading: 'Past events',
-    fields: [['name', null], ['description', null], ['lastingEffects', 'Lasting Effects'], ['plotHooks', 'Hook']] },
+    fields: [['name', null], ['description', null], ['lastingEffects', 'Lasting effects'], ['plotHooks', 'Hook']] },
   tension: { card: 'tension', lists: [['history', 'currentTensions']], heading: 'Current Tensions',
     fields: [['description', null], ['plotHooks', 'Hook']] },
   ...TAB_KINDS,

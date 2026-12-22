@@ -398,7 +398,7 @@ function ChangeSettlement() {
       <div className="guide-group">
         <SubHead>Take back a change</SubHead>
         <p>Under <Q>Actions</Q>, <Q>Undo</Q> takes back your last change. The line then reads <Q>Redo</Q> until you change something else. An eye is taken back by pressing it again.</p>
-        <p>To keep an older way back, take a snapshot.</p>
+        <p>To go back further, take a snapshot first.</p>
         <ol className="guide-steps">
           <Step>Open <Q>Notes</Q>, then <Q>Versions</Q>, and press <Q>Take a snapshot</Q>.</Step>
           <Step>To go back, press <Q>Restore this snapshot</Q> there, then <Q>Restore</Q>. Going back leaves your own words, your notes and what you have hidden as they are now.</Step>
@@ -408,30 +408,31 @@ function ChangeSettlement() {
         <SubHead>Change a text</SubHead>
         <ol className="guide-steps">
           <Step>Press the quill beside it.</Step>
-          <Step>Write your own words, or press one of the texts under <Q>Ready texts</Q>. The die beside that heading brings others.</Step>
-          <Step>To name a person, an institution or a power, type # and its first letter, then press its name on the right. It becomes a link to its card.</Step>
+          <Step>Write your own words, or press one of the <Q>Ready texts</Q> for the field you are in. The die beside that heading brings others.</Step>
+          <Step>To name an NPC, an institution or a power, type # and its first letter, then press its name on the right. It becomes a link to its card.</Step>
           <Step>Press <Q>Save</Q> under <Q>Actions</Q>.</Step>
         </ol>
         <p>Your words change nothing else: the economy and the powers stay as they were. To have the original back, press the quill, the round arrow, then <Q>Save</Q>.</p>
-        <p>To take a text out, go to <Q>Delete</Q> at the foot of its page, press <Q>Yes</Q>, then <Q>Save</Q>. A past event, a tension, a tie or a conflict goes whole.</p>
+        <p>On the page of a tie or a conflict you also choose who stands in it and its kind: type a letter, then press the name you want.</p>
+        <p>To delete a text, go to <Q>Delete</Q> at the foot of its page, press <Q>Yes</Q>, then <Q>Save</Q>. A past event, a tension, a tie or a conflict is deleted whole.</p>
       </div>
       <div className="guide-group">
-        <SubHead>Change a person, or a name</SubHead>
+        <SubHead>Change an NPC or a name</SubHead>
         <ol className="guide-steps">
-          <Step>On <Q>NPCs</Q>, press the quill beside the person.</Step>
+          <Step>On <Q>NPCs</Q>, press the quill beside the NPC.</Step>
           <Step>Write over a line, choose from its list, or press its die for another.</Step>
           <Step>Press <Q>Save</Q>.</Step>
         </ol>
-        <p>To take someone out, go to <Q>Delete</Q> at the foot of their page, press <Q>Yes</Q>, then <Q>Save</Q>. When a ruler goes, <Q>What changes</Q> names who takes the seat.</p>
-        <p>The history keeps a person’s old name until you reword it. To rename the settlement, press its name at the top of its page, type, and press Enter.</p>
+        <p>To delete an NPC, go to <Q>Delete</Q> at the foot of their page, press <Q>Yes</Q>, then <Q>Save</Q>. When a ruler goes, <Q>What changes</Q> names who takes the seat.</p>
+        <p>To rename the settlement, press its name at the top of its page, type, and press Enter. A new name reaches every text that says the old one, your own words included.</p>
         {POWERS_PAGE_OPEN && <p>To choose who rules, how they govern, or what a power is called, open <Q>Power</Q> and press <Q>Change powers</Q> under <Q>Actions</Q>. Press the ruler and the government you want, or write over a name, then press <Q>Save</Q>. A renamed power keeps its own name in brackets after the new one: “The Dawn Choir (Religion)”.</p>}
       </div>
       <div className="guide-group">
-        <SubHead>Add a person or a rumour</SubHead>
+        <SubHead>Add an NPC or a rumour</SubHead>
         <ol className="guide-steps">
           <Step>Open <Q>NPCs</Q> or <Q>Rumours</Q>.</Step>
           <Step>Under <Q>Actions</Q>, press <Q>Add NPC</Q> or <Q>Add rumour</Q>.</Step>
-          <Step>Give a person a name and a role, and press <Q>Add</Q>. Give a rumour its words.</Step>
+          <Step>Give an NPC a name and a role, and press <Q>Add</Q>. Give a rumour its words.</Step>
           <Step>Press <Q>Save</Q>.</Step>
         </ol>
       </div>
@@ -440,12 +441,12 @@ function ChangeSettlement() {
         <ol className="guide-steps">
           <Step>Open <Q>Institutions</Q>, <Q>Economics</Q> or <Q>Crisis</Q>.</Step>
           <Step>Under <Q>Actions</Q>, press the line that begins &ldquo;Change&rdquo;.</Step>
-          <Step>What the settlement has stands in black. Press a name to take it out, or any other to add it.</Step>
+          <Step>An ink blot marks what the settlement has. Press a marked name to remove it, or any other to add it.</Step>
           <Step>Read <Q>What changes</Q>, then press <Q>Save</Q>.</Step>
         </ol>
         <p>A name in red would not normally be here, and the page says why.</p>
         <p>One change may bring others: a famine makes the merchants stronger, and the granary’s reeve goes with the granary.</p>
-        <p>What you take out and add again comes back new. To have the old one back, press <Q>Undo</Q> before you change anything else.</p>
+        <p>What you remove and add again comes back new. To have the old one back, press <Q>Undo</Q> before you change anything else.</p>
         <p>With Cartographer, the quill on an institution’s <Q>Backs</Q> line sets how far it backs each power, and that can change who has the most influence.</p>
       </div>
     </>
