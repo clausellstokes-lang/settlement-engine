@@ -35,6 +35,7 @@ import { isOldPowerShape, keepOneDominant, powerLabelOf } from '../factions/powe
  * @property {string | null} box        the grid's key, 'mages.large.crown'
  * @property {string} name              already in the ruler's form ("Wizard Queen")
  * @property {string | null} title      the ruler's title where ONE person rules; null under a council or an assembly
+ * @property {string | null} [first]    under a council or an assembly, the stored title of its first member; absent: the grid's
  * @property {string | null} desc
  * @property {string | null} modifier
  * @property {string[]} modifiers
@@ -346,7 +347,7 @@ export function withOwnMoved(ps, points) {
 
 /** @param {Government} from @returns {Government} */
 const governmentIn = (from) => ({
-  way: from.way, box: from.box, name: from.name, title: from.title, desc: from.desc, modifier: from.modifier, modifiers: from.modifiers, verdicts: from.verdicts,
+  way: from.way, box: from.box, name: from.name, title: from.title, ...(from.first ? { first: from.first } : {}), desc: from.desc, modifier: from.modifier, modifiers: from.modifiers, verdicts: from.verdicts,
 });
 
 /**

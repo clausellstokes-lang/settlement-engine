@@ -20,6 +20,7 @@ import { servicesHeadline } from '../lib/headlines.js';
 import { Pill } from '../primitives/Pill.jsx';
 import { type, palette, space, factionColors, pt } from '../theme.js';
 import { cap, label, humanize, hookText, plural } from '../lib/format.js';
+import { printedGroupingOf } from '../../data/categoryVocabulary.js';
 import { anchorTarget } from '../primitives/EntityRef.jsx';
 import { institutionDisplayName, institutionHouseLabel } from '../../domain/display/institutionDisplayName.js';
 import { institutionBackers } from '../../domain/dossier/powerSupport.js';
@@ -138,7 +139,7 @@ function CategoryHeader({ cat, count, stats }) {
         }}
       />
       <Text style={{ ...type.label_em, color: palette.ink, fontSize: pt['9'] }}>
-        {humanize(cat)}
+        {printedGroupingOf(humanize(cat))}
       </Text>
       <Text style={{ ...type.caption, color: palette.muted, marginLeft: 5, fontSize: pt['8'] }}>
         {count} {plural(count, 'institution')}

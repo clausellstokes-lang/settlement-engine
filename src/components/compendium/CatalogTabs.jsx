@@ -1,6 +1,8 @@
 import { useState, useMemo } from 'react';
 import { EMPTY_VALUE } from '../theme.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../generators/lookups.js';
 // THE REGISTRY-RENDER LAW: tiers, archetypes and relationships all render from the
 // generated drift-contract artifact (tiers from the engine's POPULATION_RANGES;
@@ -14,7 +16,6 @@ import { formatCount } from '../../domain/formatNumber.js';
 // 'Thorp'; what a reader sees is SIZE_LABEL's 'Thorpe', as on Create, the Gallery and the Guide.
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
-import { orderByName } from '../../design/organic/lookOrder.js';
 import { institutionAnchor } from './institutionSearchEntries.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
 import { DOOR } from '../../lib/underDevelopment.js';
@@ -406,11 +407,11 @@ function InstitutionFacts({ inst, addressOf }) {
     [PEOPLE_LABEL, peopleOf(inst)],
     // "Priority": the apple pass, row 104, ruled by the chair at 12:18 UTC on 2026-12-19 (the search's text above keeps its words)
     ['Priority', f.priority && cap(f.priority)],
-    // The powers named, largest share first — no figures (the owner, X-45: "just simply
-    // saying which ones they back in that row is plenty enough").
-    ['Backing', f.backing && f.backing.map((b) => cap(b.archetype)).join(', ')],
-    ['Services', f.services && f.services.length > 0 && <NamedList names={f.services} addressOf={(n) => addressOf(n, inst)} />],
-    ['Flows into', f.flowsInto && f.flowsInto.join(', ')],
+    // The powers named, no figures (the owner, X-45: "just simply saying which ones they back in that row is plenty enough"); no
+    // share is printed, so each run stands A to Z by the word printed (LISTS 1, rows 9 to 11)
+    ['Backing', f.backing && orderByName(f.backing.map((b) => cap(b.archetype)), (w) => w).join(', ')],
+    ['Services', f.services && f.services.length > 0 && <NamedList names={orderByName(f.services, (w) => w)} addressOf={(n) => addressOf(n, inst)} />],
+    ['Flows into', f.flowsInto && orderByName(f.flowsInto.map((good) => String(goodNamePrinted(good))), (w) => w).join(', ')],
   ]} />;
 }
 

@@ -12,6 +12,8 @@ import { galleryMemberKey } from '../../domain/display/publicSafe.js';
 import { cardPartAddress, partFields } from '../../domain/editKit/partFields.js';
 import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { personOf } from '../new/tabs/peopleView.js';
+import { orderByName, orderByGroup } from '../../design/organic/lookOrder.js';
+import { printedGroupingOf } from '../../data/categoryVocabulary.js';
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js';
 import { TOWN_PAGE_WORDS as W, refusalLine, personPartLine, newPersonLine, editPartLine } from '../../copy/townPages.js';
 import { housesAndFabricOf } from '../new/tabs/institutionsView.js';
@@ -279,8 +281,9 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
       }
     }
     const machinery = new Set(['NPCs', ...people.map((p) => p?.name).filter(Boolean)]);
-    return { ...all, added: [...added, ...all.added.filter((w) => !newNames.has(w) && !machinery.has(w))],
-      changed: [...changed, ...all.changed.filter((w) => !machinery.has(w))] };
+    // each part A to Z as printed, the page's own lines among the rest (LISTS 1, row 8)
+    return { ...all, added: orderByName([...added, ...all.added.filter((w) => !newNames.has(w) && !machinery.has(w))], (w) => w),
+      changed: orderByName([...changed, ...all.changed.filter((w) => !machinery.has(w))], (w) => w) };
   }, [count, steps, base, town, summarize]);
   const heading = fresh ? W.addPerson : (card?.name || '');
   const nameOf = (id) => (Array.isArray(town?.npcs) ? town.npcs : []).find((p) => p && String(p.id) === String(id))?.name || '';
@@ -321,7 +324,10 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     const standing = shown ? String(words(shown)) : '';
     const held = picked[key] && shown === picked[key].option && !(listed?.options || []).includes(shown) ? picked[key] : null;
     const rows = listed && Array.isArray(listed.rows) ? (held ? [held.row, ...listed.rows] : listed.rows) : null;
-    const options = listed ? (held ? [held.option, ...listed.options] : listed.options) : [];
+    const inOrder = listed ? (held ? [held.option, ...listed.options] : listed.options) : [];
+    // A TO Z BY THE LINE PRINTED (LISTS 1, rows 16 to 18), the chosen one in its place with its mark. The drawn copy alone is sorted: the
+    // lister's own order is the die's, and the note under a line is found by its option, never by its place
+    const options = orderByName(inOrder, words);
     const ownId = sub ? `tp-part-${key}` : labelId;
     const bound = key === 'name' ? domain?.nameMax : domain?.bound(LINE_OF[key], listed ? listed.options : []);
     // the chosen blot: the option the line holds, its words unchanged
@@ -340,8 +346,8 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
         </div>
         {key !== 'name' && options.length > 0 && (
           <ul className="tp-roll" data-blot-set="">
-            {options.map((option, i) => {
-              const r = rows ? rows[i] : null;
+            {options.map((option) => {
+              const r = rows ? rows[inOrder.indexOf(option)] : null;
               return (
                 <li key={option} className="tp-item" data-town-choice={option}>
                   <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={chosen(option)} disabled={working} onClick={() => pick(key, option)}>{words(option)}</Button>
@@ -367,30 +373,27 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const constraintSection = card && field && field.lead && !count && kit.owner && kit.hasPart(address) ? section('constraint', field.lead, (
     <p className="tp-act"><Button variant="secondary" size="sm" data-town-constraint="" onClick={() => kit.openPart(address)}>{editPartLine(field.lead)}</Button></p>
   )) : null;
-  // THE AFFILIATION'S PICK: the town's standing houses, grouped as the Institutions page groups them (houses, then the fabric; each
-  // run by its printed category), "Unaffiliated" first
+  // THE AFFILIATION'S PICK: the town's standing houses, grouped as the Institutions page groups them, each group once
+  // though the fabric of the place holds it too, the groups and the houses A to Z (LISTS 1, row 14); "Unaffiliated" first
   const houseGroups = useMemo(() => {
     if (!base) return [];
     const { houses, fabric } = housesAndFabricOf(base, 'owner');
-    /** @type {{ group: string, entries: any[] }[]} */
-    const out = [];
-    for (const entry of [...houses, ...fabric]) {
-      if (!entry?.inst?.name || !isLiveInstitution(entry.inst)) continue;
-      const group = entry.category ? tokenCase(entry.category) : '';
-      const last = out[out.length - 1];
-      if (last && last.group === group) last.entries.push(entry); else out.push({ group, entries: [entry] });
-    }
-    return out;
+    const standing = [...houses, ...fabric].filter((entry) => entry?.inst?.name && isLiveInstitution(entry.inst));
+    return orderByGroup(standing, {
+      nameOf: (entry) => entry.label || institutionDisplayNameShownIn(String(entry.inst.name), base),
+      groupOf: (entry) => (entry.category ? printedGroupingOf(tokenCase(entry.category)) : ''),
+    }).map(({ label, members }) => ({ group: label, entries: members }));
   }, [base]);
   // THE ROLE, FILTERED TO THE HOUSE PICKED: the house's own face where the catalogue gives it one; unaffiliated, every role
   const house = institution && base ? (Array.isArray(base.institutions) ? base.institutions : []).find((i) => i && i.name === institution) || null : null;
   const houseFace = house ? faceOfInstitution(house) : null;
-  const roleOptions = houseFace ? [houseFace] : (domain?.roles || []);
+  const roleOptions = houseFace ? [houseFace] : orderByName(domain?.roles || [], roleWords); // A to Z as printed (row 15); the pool it is drawn from stays
 
   return (
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading || W.addPerson} data-town-page={fresh ? 'new-person' : 'person'}>
       <div className="ek-page__top">
         <h2 className="ek-page__heading">{heading}</h2>
+        {fresh && !blocked && <p className="tp-lead" data-town-stays="">{W.addStays}</p>}
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>
       {blocked ? (

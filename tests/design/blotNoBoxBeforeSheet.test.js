@@ -23,7 +23,7 @@ const PLACES = [
   'src/components/HomeHero.jsx', 'src/components/generate/crChip.js', 'src/components/StaleNarrativeModal.jsx',
   'src/components/primitives/LockedDestination.jsx', 'src/components/primitives/ActionRail.jsx',
   'src/components/primitives/EditableText.jsx', 'src/components/primitives/CategorySelect.jsx',
-  'src/components/primitives/AiOverlayViolations.jsx', 'src/components/gallery/GalleryReactionChips.jsx',
+  'src/components/gallery/GalleryReactionChips.jsx',
   'src/styles/createForms.css', 'src/components/primitives/Button.jsx', 'src/styles/siteGrammar.css',
 ];
 const KEPT = {

@@ -1,12 +1,14 @@
-# GOVERNMENT 4: STATE (closed by the chair's word)
+# GOVERNMENT 4: STATE
 
-Lane `lane/government-4-2026-12-22`, base cb1d721e76 (THE GROUND). Merged in: GOVERNMENT 1 e23158df10, GOVERNMENT 2 11c394720d, GOVERNMENT 6 17b88fd7d9 (with 1 and 5).
+Lane `lane/government-4-2026-12-22`, base cb1d721e76 (THE GROUND). Merged in: GOVERNMENT 1 e23158df10, GOVERNMENT 2 11c394720d, GOVERNMENT 6 17b88fd7d9 (with 1 and 5); by the chair's word the governments' one lane 55d5bcb03a and LISTS 1 481198bb72.
 
 ## BUILT
 - A, B: f2504fb396, rows 1079 to 1081, 1083 to 1094, 1097 to 1100 of sheet 10; LISTS row 36.
 - A, C: b926f99573, the head (1082, 1096, 1101), rules and line length (1102, 1103), the government's name as a door, the old link, the search. 5f5f3409a4 its type.
 - D, ONE 7: 239bf125f3, db45105b2f. A crown's title stands on no card; the four wizard titles name no mage; the ruler's title is the seat's in the head, the cards, the seat's house and the print's head; a council's first reads First Captain, their own work beside it.
 - E, ONE 8: c259c72a86. The government's own field on TownPowersPage, SettlementDetailEditNames and fieldDeclarations; `rename-government`; `domain/seat/governmentNameAside.js`; one marked row and no power under the government's name in recordInvariants; one slider a power.
+- 24ffb071e3, e93f1a2ac8. R82, the maker chooses: "Who rules" (`townEdit/rulerChoose.js`), then "Government" (`townEdit/governmentChoose.js`), on TownPowersPage. The seat passes by `seat/changeOfRuler.js :: seatPassedTo` with a gain of 0. The page stays shut (`powersPageOpen.js`); its cases open it for themselves.
+- The titles by culture: the reader `data/seatTitles.js`, stored at a birth (`seatDecision.js`) and at a maker's choice; under a council or an assembly on `seat.first`. `data/cultureSeatTitles.js` holds three sample cells and waits for the chair's table.
 
 ## HELD
 - c1161495b6 (share), row 1095: READER 5.
@@ -14,8 +16,8 @@ Lane `lane/government-4-2026-12-22`, base cb1d721e76 (THE GROUND). Merged in: GO
 
 ## LEFT
 - F: the join with LINKS 2 in PowerTab.jsx, where it draws a house's name.
-- G: no picture was taken: Power, NPCs, the sliders' page, the renaming page, a town and a city of a named identity, and one page where a stronger power stands above the ruler (the rule of the seat, looked at in code alone).
-- The page has not been looked at in a browser since the change, at 1280 or at 390.
+- G: beside the two of R82 (`pictures/`), no picture was taken: Power, NPCs, the sliders' page, the renaming page, a town and a city of a named identity, and one page where a stronger power stands above the ruler (the rule of the seat, looked at in code alone).
+- The Power page has not been looked at in a browser since the change. TownPowersPage has, at 1280; at 390 its quill is not drawn.
 
 ## FOR GOVERNMENT 1
 - Two readers of the head stand: `domain/dossier/seatHead.js` (the page) and `domain/display/governmentHead.js` (the print); both take the ruler's words from `domain/seat/rulerTitleShown.js`.
@@ -28,6 +30,19 @@ Lane `lane/government-4-2026-12-22`, base cb1d721e76 (THE GROUND). Merged in: GO
 - 120 births of six sizes, laws 1 and 2, were byte for byte the base's at 239bf125f3, before GOVERNMENT 6 was merged; not run again since.
 
 ## FOR STRIKING
+- "Who rules"; "The Occupiers rule while the occupation lasts."; "The War Council rules for now. What you choose here is the government that comes back after it."; "Merchants, now Religion" (under What changes).
+- A name that stands by a fact (a garrison, a city-state's hall, soldiers) is offered only where the fact does.
+- The reason under a stronger power: "still trusts them" where legitimacy is Approved or Endorsed, else "is used to it".
+- The Elders or Officials join the list at their own weight beside a hundred, without a crisis's factor, which no record stores.
+- Where nobody stands first among them, the face of the house a birth would take leads them. Their people keep their place when they leave the list.
+- A regency ends when the maker takes the crown away.
+- A metropolis's crown reads the city's word (no emperor). Organized Crime reads the folk's word. An occupier's officer reads no word of the older table.
+- A change of ruler in the Realm lays the grid's own titles: the order names a birth and a maker's choice alone.
+
+## NOT BUILT
+- A steppe's or an East Asian culture's separate peoples: a town stores no people but the ones that name it (Hausa, Yoruba, the two Slavic). The table may key them; no town would answer to them.
+- The words of the place that tell of the old ruler, beyond the government's name, are not written anew.
+
 - A record that names no seat and no power apart prints "Government:" and "Ruler:" alone.
 - The renaming page's two labels, "Government" and "Powers", are the words Edit Names has.
 - Under a council the ruler reads "the watch captain and First Captain".

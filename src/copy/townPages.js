@@ -7,6 +7,11 @@
  * code, with one plain line for a code not named here. DRAFTS until the twenty-third chair passes them.
  */
 
+/** THE GOVERNMENT A MAKER CHOOSES (R82), under a crisis's own. @param {string} crisis the crisis government's name */
+export const comesBackLine = (crisis) => `The ${crisis} rules for now. What you choose here is the government that comes back after it.`;
+/** Under "What changes": the old and the new. @param {string} was @param {string} now */
+export const nowReads = (was, now) => (was ? `${was}, now ${now}` : now);
+
 /** The page's own words. */
 export const TOWN_PAGE_WORDS = Object.freeze({
   addInstitution: 'Add an institution',
@@ -29,12 +34,20 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   saving: 'Saving\u2026',
   cancel: 'Cancel',
   add: 'Add',
+  // WHAT AN ADD COSTS, once a page, under its heading (NO FOLDS, G7; the chair's words, row 1213 of the second pass)
+  addStays: 'Once saved, what you add here cannot be taken out again. To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.',
+  // THE NAMES IN RED, said once at the head of a page's names (LISTS 1); only the middle words are in red
+  redKeyBefore: 'Names ',
+  redKeyRed: 'in red',
+  redKeyAfter: ' would not normally be forged in {town}.',
+  sides: 'Exports or imports', // the spoken name of the row that picks the side of trade
+  nothingChosen: 'Nothing is chosen yet.',
+  alsoAdded: 'Also added',
   size: 'Size',
-  core: 'Core',
   coreTitle: 'Always appears at this size.',
   sizes: 'Sizes',
   changes: 'What changes',
-  governmentLabel: 'Government', powersLabel: 'Powers', // GOVERNMENT ONE 8: the two groups of that page, the labels the Library's Edit Names has
+  governmentLabel: 'Government', powersLabel: 'Powers', rulerLabel: 'Ruler', whoRules: 'Who rules', occupiersRule: 'The Occupiers rule while the occupation lasts.', // GOVERNMENT ONE 8: the two groups of that page, the labels the Library's Edit Names has
   powersHeading: 'The Powers', // TOWN SECOND 7: the town's powers page, the Power tab's own head
   // THE RUMOURS PAGE (RUMOURS EDIT 1; the owner's words of about 21:07 UTC on 2026-12-21): DRAFTS, each in the lane's STATE for striking
   rumoursHeading: 'Rumours',
@@ -163,10 +176,16 @@ export const outranksLine = (power) => `${power} now outranks the ruler`;
 /** (6) @param {boolean} rises @param {string | null} word the new word where it changes */
 export const legitimacyLine = (rises, word) => `${rises ? PROJECTION_WORDS.legitimacyRises : PROJECTION_WORDS.legitimacyFalls}${word ? nowWord(word) : ''}`;
 
-/** @param {string} label an export's label @returns {string} */
-export const exportLine = (label) => `Export: ${label}`;
-/** @param {string} label an import's label @returns {string} */
-export const importLine = (label) => `Import: ${label}`;
+/** A NAME IN RED AS SPOKEN: the colour's meaning in words (LISTS 1). @param {string} name */
+export const notForgedSpoken = (name) => `${name}, not normally forged here`;
+/** Under "What changes", only while a name in red is chosen (LISTS 1). @param {string} town */
+export const mayStopLine = (town) => `Parts of ${town} may stop adding up.`;
+
+// A good inside a run of names, as a reader would say it (LISTS 1)
+/** @param {string} label an export's printed name @returns {string} */
+export const exportLine = (label) => `${label} as an export`;
+/** @param {string} label an import's printed name @returns {string} */
+export const importLine = (label) => `${label} as an import`;
 
 /**
  * Where a `left` line of the door goes: a thing that STILL STANDS after the change and now looks odd is said under "Left as
