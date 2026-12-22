@@ -38,11 +38,12 @@ Rows 767 to 882: built 116, not built 0. HELD rows 15 (767, 768, 777, 779, 780, 
 | the engine-token budget 29 to 28 | 41b359334f |
 | 857 | 7db359aac6 (HELD) |
 | 839 to 843, 859 to 881 | 5831a179cc |
-| 803: a frozen settlement's row is not faded; the look pictures | the commit carrying this page |
+| 803: a frozen settlement's row is not faded; the look pictures | 9112ce7741 (HELD) |
+| 767, 780: the reading's third answer, run on the real function | a257c9093b (HELD) |
 
 ## HELD (for a second reader)
 f3b815077d, a366d95ab4, 8ffbf52538, 8dfcf03f70, 1ef9bd3869, 81055d2cba, cde2560215, f53f9d8068, 66053f9274,
-85317ff477, f495ea4d8b, 7db359aac6, and the 803 commit (it changes how a frozen row is drawn).
+85317ff477, f495ea4d8b, 7db359aac6, 9112ce7741 (row 803: how a frozen row is drawn), a257c9093b.
 
 ## Pictures (old left, new right)
 `pictures/`, at 1440 and 390: library (803, 805, 806, 807, 882), menu at 1440 (800, 809; a phone draws no menu),
@@ -109,6 +110,10 @@ none.
   rows 838, 847 to 849, 851, 857, 858, 859, 861.
 - tests/copy/proseLeak and its baseline: row 852, one flag key fewer (29 to 28).
 
+
+## FOR THE JOIN
+- MEND 1 changes `src/lib/dossierEntitlements.js` too: keep both, this lane's three answers (`fetchDossierBought`, with
+  `fetchHasDossierEntitlement` reading it) and its `fetchPaidDossierSaveId`.
 
 ## RESUME PLAN
 1. The list is done. Nothing is owed by this lane unless the chair or a strike says so.
