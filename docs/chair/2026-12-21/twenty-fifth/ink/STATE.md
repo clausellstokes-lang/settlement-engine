@@ -11,6 +11,9 @@ Cut from `lane/words-base-2026-12-21` at `7d322e6ac9b0323df414b41bdc564c7ddb589a
 - BEFORE (`walk-before.json`): 9 green words in three places (the landing's "NPC"; the Roadmap's "Available"; the
   account's count of saved settlements), 2 pale green grounds (Roadmap's "Available"), 158 states with a green frame,
   all one thing: the slip round the signed-in name on the arrow, whose word is ink.
+- AFTER (`walk-after.json`): 0 green words, 0 grounds, on the same 530 states; the slip's frame stands (FOR THE CHAIR, 1).
+- THE PRINT, a city exported by the site's own export, read from its content streams: 174 runs of green text before, 0
+  after, 54 pages both times; what is still drawn green is bars, chart segments and card rules.
 - A settlement's pages print NO green word on the base, on any tab of the five towns: the look's earlier passes took
   them. The greens there were in code no page draws now, in tables whose colour no word reads, and in the PRINT.
 - BY READING: 312 lines of `src/` held a green by value or by name. The words among them are cured below; what is left
@@ -61,19 +64,28 @@ Cut from `lane/words-base-2026-12-21` at `7d322e6ac9b0323df414b41bdc564c7ddb589a
 - `tests/copy/wordsBuildC.pins.test.js`: the one line "Your first narration is free.", twice: its colour left it.
 - `tests/design/contrast.test.js` (`5b64fe4d5b`): the notice's pair, green on pale green, now ink on the card; the home
   card's pair, green on pale green, now its ink on its paper.
-- `tests/design/deepCraftKillList.test.js`, `tests/lint/rawColorLiteral.test.js`: ceilings that fell, see below.
+- `tests/design/deepCraftKillList.test.js`: tintedCallouts 125 to 116 (nine lines, mine); rgbaLiterals 110 to 105 (one
+  line mine; four had fallen on the base).
+- `tests/lint/rawColorLiteral.test.js`: 846 to 822 (22 mine; two had fallen on the base). These are exact counts: a
+  later merge measures them again.
+- THE PLANT: the Roadmap's "Available" set back to the old green reds the guard by file and line; taken out.
 
-## RED ON THE BASE, not mine (20 of the first 25 files run by name, 45 cases; the same cases red with and without this
-lane)
+## RED ON THE BASE, not mine (each run on a clean copy of the base beside this lane: the same cases red on both)
 
 vendorPdfLazy, sovereigntyLightingContract, phoneChromeFloor.census, homeLanding (2), rawColorLiteral,
 economyReadModelCoverage, seatChainHolder (9), deepCraftKillList (boxShadow, rgbaLiterals), worldPulseFateTotality,
 dossierLabelCase, crisisTripleSync, restoredSubsections, lucideTotality, institutionLabelSeam, faultsWatch (3),
-powerKindNameReads, factLayers, titleKeyDoor127, layerBoundaries, chainPrintSites.
+powerKindNameReads, factLayers, titleKeyDoor127, layerBoundaries, chainPrintSites; and in the second batch 27 files, 53 cases:
+defenseForceCardNoProvenance, displayEconCrisisMarks, displayEconRelianceFoodWords, displayEconShortWords, engineAbsentContentSample, goalNotCrossed, kindClaimNotFlat, launchLock.upsells, npcAuthoringScope, npcCardAllegianceHandler, officeOneWord127, pdfCureIncomeMixServed, pdfCureTradeListRoutes, tailDisplayCivicBatch2, defencePrinted, terrainReaderRouting, finalLinesPrintGate.walker, terrainReadSingleSource, campaignRuntimeCallerCoverage, dossierWordsHold, libraryLivingSurface, neighbourMirrorLine, partyLinkView, relationshipsLookMount, relationshipsTab.determinism, safetyReaderBytes, townBacksProjection.
+
+## PICTURES (`pictures/`, old beside new; looked at)
+
+1 the landing's hooks (1280 alone: a phone's landing does not print them); 2 the Roadmap; 3 the account's count; 4 the
+status page (each 390 and 1280); 5 the print's Services; 6 the print's supply chains (paper has one width). Made by
+`pictures.mjs`. The sign-in's own dialog prints its notice in ink already; `0b2df33b53` is for the pages beside it.
 
 ## RESUME PLAN
 
-1. Bank the fallen ceilings (tintedCallouts, rgbaLiterals, raw colours) in one commit.
-2. The walk again on this tip; its count here and in `walk-after.json`.
-3. Six pairs of pictures under `pictures/`, looked at.
-4. The rest of the tests that name the changed files; then one line to the chair.
+1. The third batch by name (domain, print, generators) and the named files under `tests/security`; its reds against the
+   base, here.
+2. One line to the chair; then nothing is left.
