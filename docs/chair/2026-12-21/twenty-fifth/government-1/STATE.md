@@ -43,7 +43,9 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
   - tests/components/tailDisplayCivicBatch1: the cured account sentences (4 seeds) and the true siblings (3 seeds).
   - tests/domain/tailDisplayCivicBatch3: the truce rows (3 seeds; each asks for a sentence with the place's name in it).
   - tests/generators/bar3PowersLines: C51168 r2r-town-34.
-  - tests/security/readersFace.pglite: one case, a STOP, named to the chair by message.
+- After the merge of GOVERNMENT 2 at bbc059d96c and GOVERNMENT 3 at 181c0daf18: 400 places again, none without the seat's sentence; ten besieged cities, no council in the list; the besieged city's page is the same to the last point. Green: crisisAddsNoPower, laterStepsOneSeat, whyThisGovernment, governmentRecord, readersFaceCases, readersFace.pglite.
+  - tests/security/readersFaceTwoPages (new with GOVERNMENT 3's tip): red, a STOP; red at GOVERNMENT 3's own tip too, so not from this join. Its particulars went to the chair by message.
+  - tests/lint/governmentNeverAPower.walker (d) and the case of (e) that counts on it: `readerFace.js` reads the marked row's name five times, the list holds four. A held file: neither it nor the list was touched. `crisisPeople.js` was cured (it asks `seatPowerOf` now). The other 37 cases pass.
 
 ## NOT FOUND / NOT BUILT / CHOICES NOT BUILT
 - none

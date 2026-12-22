@@ -16,6 +16,7 @@ import { CLAIMANT_FACE } from '../../data/stressPowerFaces.js';
 import { migrationDirectionOfConfig } from '../../domain/migrationDirection.js';
 import { membershipInPower, veiledCardIdFor } from '../../domain/people/cardVeil.js';
 import { structuralStandingOf } from '../../domain/people/membership.js';
+import { seatPowerOf } from '../../domain/seat/governmentRecord.js';
 import { factionArchetype } from '../../domain/factionArchetypes.js';
 import { createPRNG } from '../../kernel/prng.js';
 import { resolveGenerationWorldLaw } from '../generationContext.js';
@@ -71,7 +72,7 @@ export function peopleOfTheCrises(settlement, crises, people, seed) {
   const institutions = Array.isArray(settlement.institutions) ? settlement.institutions : [];
   const factions = settlement.powerStructure?.factions || [];
   const culture = String(config.culture || 'germanic');
-  const governing = String(settlement.powerStructure?.governingName || '') || null;
+  const governing = seatPowerOf(settlement) || null;
   const govSeat = governingSeatOf(culture, governing, undefined, seed);
   const names = townNameLedger([...people], govSeat ? [govSeat] : []);
   const texts = (/** @type {(card: any) => any} */ of) => new Set(people.map(of).flat().filter(Boolean));
