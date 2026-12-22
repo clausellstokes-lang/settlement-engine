@@ -72,7 +72,7 @@
 import { dropCrisisParts, galleryMemberKey, pruneUserEdits, toPublicSafe } from './publicSafe.js';
 import { deriveDefenseVulnerabilities } from './defenseDisplay.js';
 import { entityIdFor, eventIdFor, slugifyEntity } from '../dossier/entityLinks.js';
-import { deepClone } from '../clone.js';
+import { deepClone } from '../clone.js'; import { GOVERNMENT_CARD, SEAT_HOME, dropCrisisDescription } from './governmentCard.js';
 import { factionIdFromName } from '../../lib/entities.js';
 import { cardHouseOf } from '../people/cardPowers.js';
 import { brokerageLegalityOf } from '../../data/informationBrokerageTuning.js';
@@ -212,7 +212,7 @@ export const CARD_KINDS = Object.freeze({
       capture: ['captureState'],
     },
   },
-  event: {
+  government: GOVERNMENT_CARD, event: { // ONE 4: the government is a card kind of its own (governmentCard.js)
     lists: [['history', 'historicalEvents'], ['history', 'eventsTimeline']],
     idOf: (card) => eventIdFor(card) || ownIdOr(card, 'event', card.name),
     floor: ['id', 'name', 'title', 'type', 'templateType', 'yearsAgo', 'year', 'era', 'severity'],
@@ -272,7 +272,7 @@ function cardsOf(s, kind) {
   const out = [];
   for (const path of k.lists) {
     const star = path.indexOf('*');
-    if (star < 0) { out.push(...listAt(s, path)); continue; }
+    if (star < 0) { out.push(...(path === SEAT_HOME ? recs([recAt(s, 'powerStructure')?.seat]) : listAt(s, path))); continue; }
     if (star === path.length - 1) { out.push(...bucketsAt(s, path.slice(0, star)).flat()); continue; }
     for (const owner of listAt(s, path.slice(0, star))) out.push(...listAt(owner, path.slice(star + 1)));
   }
@@ -778,7 +778,7 @@ export function applyVeil(publicSettlement, veil) {
       for (const f of cls || []) {
         if (!exceptions.has(`field:${kindName}:${id}:${f}`)) dropField(card, kind, f, removedTexts);
       }
-      for (const f of own || []) dropField(card, kind, f, removedTexts);
+      for (const f of own || []) dropField(card, kind, f, removedTexts); if (kindName === 'government' && !('desc' in card)) dropCrisisDescription(card);
     }
   }
 
@@ -1358,7 +1358,7 @@ export function projectShareVeil(publicSettlement, memberOverrides, { pressed = 
   // B2 (EDIT MODE 10): on a copy pressed under the new rules with the switch at No, the default rows that hold back what the switch
   // governs give way (isSwitchGovernedDefault); every other default row stands; a written hide still hides. Else, as it stands.
   const defaults = pressed && full ? defaultVeilFor(publicSettlement).filter((d) => !isSwitchGovernedDefault(d.address)) : defaultVeilFor(publicSettlement);
-  const veiled = closedPeopleCut(applyVeil(publicSettlement, resolveVeil(defaults, deltas)), memberOverrides); return withVeilMarksOf(veiled, withoutPowersWants(withPrintedFigures(veiled)));
+  const cut = closedPeopleCut(applyVeil(publicSettlement, resolveVeil(defaults, deltas)), memberOverrides); const veiled = withVeilMarksOf(cut, seatCut(cut, deltas)); return withVeilMarksOf(veiled, withoutPowersWants(withPrintedFigures(veiled)));
 }
 
 /**
@@ -1370,7 +1370,7 @@ export function isSwitchGovernedDefault(address) {
   return address === 'class:npc:secret' || address === 'class:npc:corruption' || address === 'tab:plot_hooks'
     || /^class:[a-z]+:hooks$/.test(String(address));
 }
-import { withPrintedFigures } from './printedFigures.js'; // FIGURES: the players' projection's end; at the end, so no cited line moves
+import { seatCut } from '../seat/readerFace.js'; import { withPrintedFigures } from './printedFigures.js'; // ONE 4; FIGURES: the players' projection's end; at the end, so no cited line moves
 
 /**
  * THE VEIL'S MARKS GO WITH THE PAGE (FIGURES): what the veil hid is recorded against the record it returned (the groupings,

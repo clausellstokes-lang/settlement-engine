@@ -148,6 +148,7 @@ export function veilCardsOf(rec, kind) {
   const at = (root, path) => path.reduce((/** @type {unknown} */ cur, seg) => (isRec(cur) ? cur[seg] : undefined), root);
   return CARD_KINDS[kind].lists.flatMap((/** @type {ReadonlyArray<string>} */ path) => {
     const star = path.indexOf('*');
+    if (kind === 'government') { const seat = at(rec, path); return isRec(seat) ? [seat] : []; } // one record, no list
     if (star < 0) return recsOf(at(rec, path));
     const owner = at(rec, path.slice(0, star));
     if (star === path.length - 1) return isRec(owner) ? Object.values(owner).flatMap(recsOf) : [];

@@ -1,19 +1,16 @@
 /**
  * domain/seat/readerFace.js: THE READER'S FACE of the power in the seat (the plan of the governments, ONE 4).
  *
- * WHAT IS GUARANTEED: where the power that holds the seat is one the veil classes as veiled (`people/cardVeil.js ::
- * isVeiledPower`), every record a reader is given wears the folk in the seat instead: one row with the whole figure, the
- * folk's government of that size and way, and no other word of the record that says otherwise. The maker's own record and the
- * whole share (the maker's opening of everything) never pass here.
+ * WHAT IS GUARANTEED: every record a reader is given of a seat is the reader's face of it, whole. The maker's own record and
+ * the whole share (the maker's opening of everything) never pass here.
  *
  * It runs over the WHOLE settlement, before a hidden row is dropped, before the mask, and before every list, search and
  * picture. It adds no figure and no rule of figures: `display/printedFigures.js` ends every players' record as before.
  *
- * TWO SHAPES OF RECORD. A record with `powerStructure.seat` (born under the seat's third law, or opened since) takes the row
- * Officials (Elders below a town) and the government `seat.folk`. A record that nobody has opened since keeps the shape it
- * has: its one row and its government are the plain council of the size, as an honest record of that shape has them.
+ * TWO SHAPES OF RECORD: one with `powerStructure.seat` (born under the seat's third law, or opened since), and one that nobody
+ * has opened since, which keeps the shape it has.
  *
- * The SQL twin is migration 254 (`_reader_face`), the same steps in the same order; `tests/security/readersFaceWhole.pglite`
+ * The SQL twin is migration 254 (`_reader_face`), the same steps in the same order; `tests/security/readersFace.pglite`
  * compares the two word for word. Pure: no roll, no clock, never mutates what it is handed.
  */
 import { basePowerWordsOf } from '../../data/basePowerNames.js';
@@ -33,7 +30,7 @@ import { governmentNameOf } from './governmentRecord.js';
  *   power: string, office: string, one: string, many: string }} Holder
  */
 
-/** The sizes whose folk are the Elders; every other size has the Officials. */
+/** The sizes whose folk are the Elders. */
 const SMALL = Object.freeze(['thorp', 'hamlet', 'village']);
 /** The plain council of a size: the only governments this leaf names. Any other comes with the record (`seat.folk`). */
 export const PLAIN_COUNCIL = Object.freeze({ small: 'Elder Council', town: 'Town Council', city: 'City Council', metropolis: 'Grand Council' });
@@ -54,10 +51,10 @@ const CLOSED_GOVERNMENT_KEYS = Object.freeze(['way', 'name', 'title', 'verdicts'
 const LISTED_WORD_KEYS = new Set(['category', 'priorityCategory', 'kind', 'type', 'tier', 'templateType', 'archetypeKey', 'status']);
 /** The names of old halls that no line reads to a player, in any record. */
 const OLD_HALL = /\b([Tt]he )?(?:Corrupt|Shadow(?:ed)?) (?:City )?(?:Council|Senate|Oligarchy)\b/g;
-/** A line that speaks of the trade itself. */
+/** The words of the trade. */
 const TRADE_WORDS = /\b(?:crim\w*|thie\w*|smuggl\w*|racket\w*|extort\w*|brib\w*|underworld|contraband|protection money|stolen|fencing|gangs?|payroll|ransom)\b/i;
 
-/** The stored lines of the birth that belong to a seat of the trade, and the birth's own line of the same kind for any other. */
+/** Two of the birth's stored lines. */
 const STABILITY = Object.freeze(['Unstable \u2014 criminal governance', 'Unstable (pervasive organized crime)']);
 const SAFETY_LABEL = Object.freeze(['Dangerous \u2014 Criminal Governance', 'Dangerous']);
 const SAFETY_LEAD = 'The criminals are the government here.';
@@ -111,8 +108,8 @@ const nameOf = (name) => factionDisplayNameOf({ faction: name });
 const isOrdinaryWord = (name) => basePowerWordsOf(name) !== null || /^(?:the )?(?:organi[sz]ed crime|thieves['\u2019] guild|elders|officials|occupiers)$/i.test(name);
 
 /**
- * Who holds the seat of a record, where that holder is veiled; null where the seat may be read as it stands. `held` is the
- * stored town beside an older copy of it (a narrated copy): what is veiled there is veiled in the copy.
+ * What the reader's face is made from; null where the seat may be read as it stands. `held` is the stored town beside an older
+ * copy of it (a narrated copy).
  * @param {unknown} settlement @param {unknown} [held] @returns {Holder|null}
  */
 export function veiledHolderOf(settlement, held = null) {
@@ -165,7 +162,7 @@ function written(before, after, phrase, many) {
   return [head + (capital ? 'T' : 't') + phrase.slice(1), tail];
 }
 
-/** A stored text with every name of the holder told as the folk's. @param {string} text @param {Holder} h @returns {string} */
+/** A stored text on the face. @param {string} text @param {Holder} h @returns {string} */
 function faceText(text, h) {
   let out = text;
   for (const { needle, exact, many } of h.forms) {
@@ -191,7 +188,7 @@ function faceText(text, h) {
   return out;
 }
 
-/** Whether a whole text is one of the holder's names. @param {string} text @param {Holder} h */
+/** Whether a whole text is one of the names read here. @param {string} text @param {Holder} h */
 function isHoldersName(text, h) {
   const t = text.trim();
   return t !== '' && h.forms.some((f) => (f.exact ? t === f.needle : foldCase(t) === foldCase(f.needle)));
@@ -204,9 +201,8 @@ const backsFaced = (line, h) => line.split(/([\u00b7\n])/).map((part) => {
 }).join('');
 
 /**
- * Every string of a value faced. A name standing alone is a key and becomes the folk's (a house or a past government that
- * wore the name takes the government's); a name inside a sentence becomes the sentence's words for the folk; an id is told
- * by the map of ids and is no text; no object's key is touched.
+ * Every string of a value on the face: a name standing alone is a key, a name inside a sentence is words, an id is told by the
+ * map of ids and is no text; no object's key is touched.
  * @param {unknown} v @param {Holder} h @param {Map<string, string>} ids @param {{ key?: string, house?: boolean, root?: boolean }} [at] @returns {unknown}
  */
 function faced(v, h, ids, { key = '', house = false, root = false } = {}) {
@@ -238,8 +234,7 @@ function faced(v, h, ids, { key = '', house = false, root = false } = {}) {
 const slugOf = (name) => stablePart(name);
 
 /**
- * The ids that name the holder, each to the id that names the folk: a person's or a power's, and a capture's; the ruler's own
- * id always. No two ids become one. @param {Rec} s @param {Holder} h @param {Rec|null} ruler @returns {Map<string, string>}
+ * The ids the face tells anew. No two ids become one. @param {Rec} s @param {Holder} h @param {Rec|null} ruler @returns {Map<string, string>}
  */
 function idsFaced(s, h, ruler) {
   /** @type {Set<string>} */
@@ -304,17 +299,31 @@ function cardFaced(card, h, ruler) {
   return out;
 }
 
-/** A line between the holder and another that cannot be told of the folk. @param {Rec} row @param {Holder} h @param {ReadonlyArray<string>} said the row's sentences */
+/** Whether a line is not told on the face. @param {Rec} row @param {Holder} h @param {ReadonlyArray<string>} said the row's sentences */
 function saysTheHolder(row, h, said) {
   if (Object.hasOwn(row, 'captureState') || row.type === 'corrupted') return true;
   if (h.crime && said.some((t) => TRADE_WORDS.test(t.replaceAll(h.own[0], '')))) return true;
-  // on an opened old record the council's own lines stand (they name the government); a line of the power's own does not
+  // an opened old record keeps the lines that name its government
   return h.seat !== null && h.seat.from === 'folded' && said.some((t) => t.includes(h.own[0]));
 }
 
 /**
- * The reasons a reader is told, worked out from the rows a reader may weigh (no hidden power, none of the trade): a reason
- * that rests on a stronger or an equal power stands only where such a row bears it out. `face`: the seat wears the folk.
+ * Why the seat is held, as an honest place with these rows would have stored it: `alone`, `strongest`, `old_order` (another's
+ * figure is equal), `good_name` or `old_order_over` (another's is higher). A key gives way only where the rows deny it.
+ * @param {string|null} key @param {{ stand: boolean, over: boolean, level: boolean }} rows @param {boolean} face @returns {string|null}
+ */
+function seatKeyFor(key, { stand, over, level }, face) {
+  if (key === null || key === 'occupied') return key;
+  if (!stand) return 'alone';
+  if (over) return !face || key === 'good_name' ? key : 'old_order_over';
+  if (level) return face || key === 'good_name' || key === 'old_order_over' ? 'old_order' : key;
+  return !face && key === 'bad_name' ? key : 'strongest';
+}
+
+/**
+ * The reasons a reader is told, worked out from the rows of the reader's own page (no hidden power; a movement leans on a
+ * power and is not counted): a reason that rests on a stronger or an equal power stands only where such a row bears it out.
+ * `face`: the reader's face.
  * @param {unknown} why @param {unknown} list @param {string} power @param {boolean} face @returns {unknown}
  */
 function whyFor(why, list, power, face) {
@@ -322,16 +331,15 @@ function whyFor(why, list, power, face) {
   const rows = listOf(list).filter(isRec);
   const figure = (/** @type {Rec} */ f) => (typeof f.power === 'number' && Number.isFinite(f.power) ? f.power : 0);
   const seat = rows.filter((f) => factionDisplayNameOf(f) === power).reduce((n, f) => Math.max(n, figure(f)), 0);
-  const others = rows.filter((f) => factionDisplayNameOf(f) !== power && f.hidden !== true && str(f.category).toLowerCase() !== 'criminal').map(figure);
+  const others = rows.filter((f) => factionDisplayNameOf(f) !== power && f.hidden !== true && !f.of).map(figure);
   const next = Math.max(0, ...others);
-  const farAhead = next * 100 <= seat * 40;
+  const stand = others.length > 0;
+  const farAhead = stand && next * 100 <= seat * 40;
   const manySmall = !farAhead && others.length >= 4 && Math.max(seat, next) * 10 <= 255;
-  const nearEqual = !farAhead && !manySmall && next * 100 >= seat * 75;
+  const nearEqual = stand && !farAhead && !manySmall && next * 100 >= seat * 75;
   /** @type {Record<string, boolean>} */
   const holds = { far_ahead: farAhead, many_small: manySmall, near_equal: nearEqual, ...(face ? { academy: false, lone_tower: false, magic_disaster: false } : {}) };
-  const key = why.seat ?? null;
-  const stands = key === 'occupied' || (key === 'good_name' ? next > seat : !face || key === null);
-  return { seat: stands ? key : 'none_stronger',
+  return { seat: seatKeyFor(typeof why.seat === 'string' ? why.seat : null, { stand, over: next > seat, level: next === seat }, face),
     way: listOf(why.way).filter((r) => isRec(r) && holds[str(r.key)] !== false) };
 }
 
@@ -369,6 +377,16 @@ export function closedSeat(seat) {
   return out;
 }
 
+const WEIGHING = Object.freeze(['far_ahead', 'many_small', 'near_equal']);
+/**
+ * The seat of a record on which some other power's card is closed: no reason that weighs the powers is told (the twin's
+ * `_reader_seat_cut`). @param {unknown} seat @returns {unknown}
+ */
+export function seatBesideClosed(seat) {
+  if (!isRec(seat) || !isRec(seat.why)) return seat;
+  return { ...seat, why: { seat: seat.why.seat === 'occupied' ? 'occupied' : null, way: listOf(seat.why.way).filter((r) => isRec(r) && !WEIGHING.includes(str(r.key))) } };
+}
+
 /** The power structure on the face, its names not yet faced. @param {Rec} ps @param {Holder} h @returns {Rec} */
 function structureFaced(ps, h) {
   const { row, folk, power, seat } = h;
@@ -400,7 +418,7 @@ function structureFaced(ps, h) {
   delete out.criminalCaptureState;
   if (seat) {
     out.seat = { ...picked(seat, ['v', 'from']), kind: 'government', sex: null, way: folk.way, box: folk.box, name: folk.name, title: folk.title, desc: folk.desc,
-      modifier: folk.modifier, modifiers: folk.modifiers, verdicts: folk.verdicts, officePart: 1, crisis: crisisFor(seat.crisis, READER_GOVERNMENT_KEYS, folk.title),
+      modifier: folk.modifier, modifiers: folk.modifiers, verdicts: folk.verdicts, officePart: seat.from === 'folded' ? 1 : 0, crisis: crisisFor(seat.crisis, READER_GOVERNMENT_KEYS, folk.title),
       why: whyFor(seat.why, factions, power, true), vacant: seat.vacant === true };
   }
   if (h.crime && out.stability === STABILITY[0]) out.stability = STABILITY[1];
@@ -421,7 +439,7 @@ function stakesFaced(entry, h) {
   return { ...entry, cast: { ...entry.cast, stakes: entry.cast.stakes.filter((st) => !(isRec(st) && isHoldersName(str(st.factionId), h) && TRADE_WORDS.test(str(st.reason)))) } };
 }
 
-/** The economy's own lines of the seat. @param {unknown} es @param {Holder} h @param {string} tier @returns {unknown} */
+/** The economy as the face has it. @param {unknown} es @param {Holder} h @param {string} tier @returns {unknown} */
 function economyFaced(es, h, tier) {
   if (!isRec(es) || !isRec(es.safetyProfile)) return es;
   /** @type {Rec} */
@@ -435,11 +453,11 @@ function economyFaced(es, h, tier) {
   return { ...es, safetyProfile: sp };
 }
 
-/** The services filed under the seat of the trade. @param {unknown} av @returns {unknown} */
+/** The services as the face has them. @param {unknown} av @returns {unknown} */
 const servicesFaced = (av) => (isRec(av)
   ? Object.fromEntries(Object.entries(av).map(([k, rows]) => [k, Array.isArray(rows) ? rows.filter((r) => !(isRec(r) && r.institution === SERVICE_MARK)) : rows])) : av);
 
-/** The ruler's ties that speak of the trade, and the words of its title on the ones that stay. @param {unknown} ties @param {Holder} h @param {string} rulerId @returns {unknown} */
+/** The ruler's ties as the face has them. @param {unknown} ties @param {Holder} h @param {string} rulerId @returns {unknown} */
 function tiesFaced(ties, h, rulerId) {
   if (!Array.isArray(ties) || !rulerId) return ties;
   return ties.filter((t) => !(isRec(t) && (t.from === rulerId || t.to === rulerId)
@@ -500,7 +518,7 @@ function hallsPlain(s) {
 }
 
 /**
- * The face and what it was made from: the record, the ids it told anew and the holder; null where the seat may be read as it stands.
+ * The face and what it was made from; null where the seat may be read as it stands.
  * @param {unknown} settlement @param {unknown} [held] the stored town beside an older copy of it
  * @returns {{ record: Rec, ids: Map<string, string>, holder: Holder }|null}
  */
@@ -557,13 +575,29 @@ export function facedBeside(value, face) {
   return face ? /** @type {T} */ (faced(value, face.holder, face.ids)) : value;
 }
 
+/**
+ * WHAT A POWER'S CLOSED CARD TAKES FROM THE GOVERNMENT (254 :: `_reader_seat_cut`): the seat's own card closed, the government
+ * keeps its name and its title alone; another power's closed, no reason that weighs the powers is told.
+ * @template T @param {T} record a reader's record @param {ReadonlyArray<{ address: string, hidden: boolean }>} deltas @returns {T}
+ */
+export function seatCut(record, deltas) {
+  const ps = isRec(record) && isRec(record.powerStructure) ? record.powerStructure : null;
+  if (!ps || !isRec(ps.seat)) return record;
+  /** @type {Map<string, boolean>} */
+  const last = new Map();
+  for (const d of deltas) if (d && str(d.address).startsWith('card:faction:')) last.set(d.address, d.hidden === true);
+  const closed = [...last].filter(([, hidden]) => hidden).map(([address]) => address);
+  if (!closed.length) return record;
+  const own = closed.includes(`card:faction:${cardIdOf(nameOf(ps.governingName))}`);
+  return { ...record, powerStructure: { ...ps, seat: own ? closedSeat(ps.seat) : seatBesideClosed(ps.seat) } };
+}
+
 /** The id a power's card is addressed by (lib/entities.js :: factionIdFromName). @param {string} name */
 const cardIdOf = (name) => `faction.${name.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase()}`;
 
 /**
- * THE MAKER'S HIDES AT THE ADDRESSES THE FACE IS READ BY: a hide of the holder's card or of one of its fields is a hide of
- * the folk's, and so for each person and event whose id the face told anew. A closing always stands: where several of the
- * holder's addresses become one, no opening among them lifts a closing. The same object where nothing moves.
+ * THE MAKER'S HIDES AT THE ADDRESSES THE FACE IS READ BY. A closing always stands: where several addresses become one, no
+ * opening among them lifts a closing. The same object where nothing moves.
  * @template T @param {T} overrides the share's gallery_member_overrides @param {unknown} settlement the maker's own record @returns {T}
  */
 export function readerFaceOverridesOf(overrides, settlement) {
