@@ -7,7 +7,7 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
-import { hiddenHolders, pairOf } from './readersFacePair.js';
+import { hiddenHolder, hiddenHolders, pairOf } from './readersFacePair.js';
 import { forged, laid, holderFor, wayAt, seatRow } from './readersFaceTowns.js';
 import { closedSeat, readerFaceOf, readerFaceOverridesOf, readerSeat, seatBesideClosed } from '../../src/domain/seat/readerFace.js';
 import { READER_SEAT_KEYS, toPublicSafe } from '../../src/domain/display/publicSafe.js';
@@ -94,6 +94,24 @@ describe('254: the server\'s face is the browser\'s', () => {
     }
     expect(apart).toEqual([]);
   }, 180_000);
+
+  it('places born with another power in the seat, by every way of ruling: the same record and the same ids, word for word', async () => {
+    const born = [['real-199', 'town', { priorityMilitary: 95 }], ['real-27', 'city', { priorityMagic: 95 }], ['real-118', 'city', { priorityEconomy: 95 }], ['real-170', 'village', { priorityReligion: 95 }],
+      ['real-74', 'hamlet', { priorityReligion: 95 }]].map(([seed, size, dials]) => hiddenHolder(seed, size, dials));
+    const places = [...born, ...hiddenHolders(14)];
+    const ruler = (s) => s.npcs.find((c) => (c.memberships ?? []).some((m) => m.power === s.powerStructure.governingName && m.rank === 1));
+    expect([...new Set(places.map((s) => s.powerStructure.seat.way))].sort()).toEqual(expect.arrayContaining(['council', 'crown', 'office', 'steward']));
+    expect(born.map((s) => ruler(s).id)).toEqual(['npc_seat', 'npc_royal_seat', 'npc_royal_seat', 'npc_seat', 'npc_seat']);
+    const apart = [];
+    for (const [n, s] of places.entries()) {
+      const want = readerFaceOf(s);
+      const ps = want.powerStructure;
+      if (n < born.length) expect(ruler(want), n).toMatchObject({ id: 'npc_seat', category: 'government', institution: { kind: 'power', key: ps.governingName, family: null, veiled: false } });
+      const [{ j }] = await q('select public._reader_face_record($1::jsonb) as j', [JSON.stringify(s)]);
+      try { expect(j).toEqual(clone({ ...want, powerStructure: { ...ps, seat: readerSeat(ps.seat, ps.factions, ps.governingName) } })); } catch (e) { apart.push(`${n} ${s.tier}: ${String(e.message).slice(0, 300)}`); }
+    }
+    expect(apart).toEqual([]);
+  }, 120_000);
 
   it('a person\'s own tie is named by the person, in both faces', async () => {
     const town = clone(TOWN);

@@ -7,6 +7,10 @@ import { describe, expect, it } from 'vitest';
 import { toPublicSafe, publicVeiledRecordOf, maskChronicleHiddenNames, READER_SEAT_KEYS } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { closedSeat, readerFaceOf, readerFaceOverridesOf, readerGovernmentOf } from '../../src/domain/seat/readerFace.js';
+import { seatOfficeOf } from '../../src/domain/seat/seatOffice.js';
+import { bornToTheTitle } from '../../src/domain/seat/rulerTitleShown.js';
+import { seatMintTitleFor } from '../../src/generators/people/mintTitles.js';
+import { TITLE_PRESENTATIONS } from '../../src/data/people/titleSecretsPresentations.js';
 import { rulerPlaceOf } from '../../src/domain/factions/rulerPlace.js';
 import { governsLine } from '../../src/domain/summary/settlementQuickGuide.js';
 import { whyLineOf } from '../../src/domain/seat/whyThisGovernment.js';
@@ -25,6 +29,11 @@ const town = (holder, rows, seat, more = {}) => ({ name: 'Face Ford', tier: 'tow
     { id: 'npc_tower_2', name: 'Bo', role: 'Adept', title: 'the adept', category: 'magic', institution: { kind: 'house', key: 'Tower', title: 'the adept', veiled: false }, memberships: [{ power: holder, rank: 2, share: 1, veiled: true }, { power: 'Merchants', rank: 1, share: 1, veiled: false }] }],
   relationships: [{ id: 't1', from: 'npc_tower_1', to: 'npc_tower_2', type: 'rivals', npc1Role: 'Archmage', npc2Role: 'Adept' }],
   institutions: [{ name: 'Tower', category: 'magic', factionSource: holder }], ...more });
+/** A town born under the grid's law, its seat held by a power the maker hides, and the ruler's card as such a birth writes it. */
+const ruled = (card, seat = {}, holder = 'Merchants') => town(holder, [[holder, 60, 'economy', { hidden: true }], ['Artisans', 40, 'economy']], seatOf('merchant', seat), { config: { _seatLawVersion: 3 },
+  npcs: [{ name: 'Ada', memberships: [{ power: holder, rank: 1, share: 1, veiled: true }], ...card },
+    { id: 'npc_inn', name: 'Bo', role: 'the innkeeper', title: 'the innkeeper', category: 'other', institution: { kind: 'house', key: 'Inn', title: 'the innkeeper', veiled: false }, memberships: [] }],
+  relationships: [{ id: 't1', from: card.id, to: 'npc_inn', type: 'rivals', npc1Role: card.role, npc2Role: 'the innkeeper' }] });
 const RED = 'The Red Hand';
 const second = () => town(RED, [['Merchants', 45, 'economy'], [RED, 30, 'criminal'], ['Religion', 25, 'religious']], seatOf('criminal'));
 const both = (s) => [['the players\' record', toPublicSafe(s)], ['the readings\' record', publicVeiledRecordOf(s)]];
@@ -50,6 +59,37 @@ describe('the reader\'s face: the seat\'s place', () => {
     expect(r.npcs[1].memberships).toEqual([{ power: 'Merchants', rank: 1, share: 1, veiled: false }]);
     expect(r.relationships[0]).toMatchObject({ from: 'npc_power_officials', npc1Role: 'Mayor' });
     expect(r.institutions[0].factionSource).toBe('Officials');
+  });
+
+  it('the ruler of a place born under the grid\'s law stands in the house they live by, by their own work or by the folk\'s title', () => {
+    const miller = { id: 'npc_mill', category: 'other', title: 'the miller', institution: { kind: 'house', key: 'Mill', family: 'Mills (2-5)', title: 'the miller', veiled: false } };
+    const council = { way: 'council', name: 'Holder Council', title: null, folk: { ...FOLK, way: 'council', name: 'Town Council', title: null, first: 'First Councillor' } };
+    for (const [seat, role, told] of [[{ way: 'office', title: 'Governor' }, 'Governor', 'Mayor'], [council, 'the miller', 'the miller']]) {
+      const r = toPublicSafe(ruled({ ...miller, role }, seat));
+      expect(r.npcs[0], role).toMatchObject({ ...miller, role: told, memberships: [{ power: 'Officials', rank: 1, veiled: false }] });
+      expect(r.relationships[0], role).toMatchObject({ from: 'npc_mill', npc1Role: told, npc2Role: 'the innkeeper' });
+    }
+  });
+
+  it('the ruler who comes from no house of the town is told as the folk\'s own is minted, and one born to a crown as the folk\'s ruler', () => {
+    const own = (title, key = 'Merchants', more = {}) => ({ id: 'npc_seat', category: 'government', role: title, title, institution: { kind: 'power', key, family: null, title, veiled: false }, ...more });
+    const royal = own('the monarch', '', { id: 'npc_royal_seat', institution: { kind: 'house', key: 'Palace city', family: 'Royal seat', title: 'the monarch', veiled: false } });
+    const [crown, council] = [{ way: 'crown', title: 'Merchant King' }, { ...FOLK, way: 'council', name: 'Town Council', title: null, first: 'First Councillor' }];
+    for (const [card, seat] of [[own('the guild master'), crown], [royal, crown], [own('the warden'), { way: 'office', title: 'Warden' }], [own('the first merchant'), { way: 'council', title: null, folk: council }]]) {
+      const r = toPublicSafe(ruled(card, seat));
+      const { title: word } = seatMintTitleFor('Officials', seatOfficeOf({ seat: seat.folk ?? FOLK })); // the birth's own word for the folk's
+      expect(['the mayor', 'the first councillor']).toContain(word);
+      expect(r.npcs[0], card.title).toMatchObject(own(word, 'Officials'));
+      expect(r.relationships[0], card.title).toMatchObject({ from: 'npc_seat', npc1Role: word });
+      expect(bornToTheTitle(r, r.npcs[0]), card.title).toBe(false);
+    }
+    // where the folk's own government is a crown, theirs is born to it too, and is met as one of their eldest
+    const met = { impression: 'Holder words.', disposition: 'cautious', behaviour: 'Holder words.' };
+    const small = { ...ruled(own('the guild master', 'Merchants', { presentation: met }), { ...crown, folk: { ...FOLK, way: 'crown', name: 'Chieftain', title: 'Chieftain' } }), tier: 'village' };
+    const r = toPublicSafe(small);
+    expect(r.npcs[0]).toMatchObject(own('the eldest', 'Elders'));
+    expect(TITLE_PRESENTATIONS['the eldest']).toContainEqual(r.npcs[0].presentation);
+    expect([bornToTheTitle(small, small.npcs[0]), bornToTheTitle(r, r.npcs[0])]).toEqual([true, true]);
   });
 
   it('the reasons rest on the rows of the reader\'s own page', () => {
