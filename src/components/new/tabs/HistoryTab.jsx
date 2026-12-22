@@ -26,6 +26,8 @@ import { headIn, DEVICE_CHOICES } from '../../../design/organic/deviceChoices.js
 
 /** The founding's address: a single part, a fixed name with no position in it (domain/editKit/partFields.js). */
 const FOUNDING = PART_KINDS.founding.address;
+/** Its eye; a share that holds its texts back still has the age, and a reader is shown no founding without a text. */
+const FOUNDING_EYE = 'block:history.founding';
 
 // Recency label (the event's era word; read here by the desk's and the arrival scene's own contracts)
 const recencyLabel = yrs => yrs<=10?'Recent':yrs<=30?'Living memory':yrs<=80?'Last century':yrs<=200?'Ancient':'Deep history';
@@ -227,7 +229,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
       </SectionFold>}
 
       {/* ── FOUNDING */}
-      {founding&&<SectionFold id="history-founding" head={<>{headIn('Founding', DEVICE_CHOICES.headCase)}<PartMarks address={FOUNDING} label="Founding" eyeAddress="block:history.founding" eyeSpoken="the founding" quill /></>}>
+      {founding&&(!publicDossier||textEyeStands(r, FOUNDING_EYE))&&<SectionFold id="history-founding" head={<>{headIn('Founding', DEVICE_CHOICES.headCase)}<PartMarks address={FOUNDING} label="Founding" eyeAddress={FOUNDING_EYE} eyeSpoken="the founding" quill /></>}>
         {foundingRows.length>0&&<FieldList rows={foundingRows} />}
         {founding.stressNote&&stands(FOUNDING, ['stressNote'])&&<p className="lk-i lk-history-prose"><FieldWords part={FOUNDING} field={['stressNote']}>{founding.stressNote}</FieldWords></p>}
         {/* ── DS-GEN-14 (history.founded): the one sentence of texture, coupled to the founding facts it explains
@@ -258,3 +260,4 @@ export default React.memo(HistoryTab);
 import { printRecordOf } from '../../../domain/display/printRecord.js'; // S-E-4: one gate on every surface; at the end of the file, so no cited line moves
 import { NameOnlyCard, NameOnlyCards, isNameOnlyCard, openCardsOf } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import DieMark from '../../townPages/DieMark.jsx'; // TOWN SECOND 3, STEP 4 (iii): the die in the sheet head; at the end of the file, so no cited line moves
+import { textEyeStands } from '../../../domain/editKit/textEyes.js'; // QUILLS 1: at the end of the file, so no cited line moves
