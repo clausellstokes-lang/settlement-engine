@@ -496,10 +496,10 @@ export async function handleAccountActions(
                 to: [to],
                 subject: "Your account deletion request",
                 text:
-                  `We received your request to delete your account.\n\n` +
-                  `Your account will be anonymised and locked after a ` +
-                  `${graceDays()}-day grace period. If this wasn't you, or you ` +
-                  `change your mind, contact support before then to cancel.`,
+                  `You asked for your account to be deleted. After a ` +
+                  `${graceDays()}-day grace period it is closed, and your sign-in, ` +
+                  `email address and public name are removed. If this wasn’t you, ` +
+                  `or you change your mind, write to Support before then.`,
               }),
             });
           }
