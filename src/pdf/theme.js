@@ -35,8 +35,9 @@ export const palette = {
   border:  '#e0d0b0',  // dividers/table borders — near parchment-200 (L.BORDER)
 
   // Tone accents — print-tuned darker variants of the screen status tokens.
-  good:        '#1a5a28',   // viability ok/allied — darker than green-600 (L.GREEN)
-  goodBg:      '#e8f5e8',
+  good:        L.INK,       // a good word reads in the ink of its line (INK 1: no green words); no ground of its own
+  goodBg:      'transparent',
+  goodBar:     '#1a5a28',   // a bar's drawing alone, never a word
   warn:        '#a0762a',   // friction/mid stress — matches print gold
   warnBg:      'rgba(160,118,42,0.08)',
   bad:         '#8b1a1a',   // critical/hostile/criminal — darker than red-600 (L.RED)
@@ -222,7 +223,7 @@ export const tone = (k) => ({ color: palette[k] || palette.second });
 // Slightly translucent background for a tone (used on Pill, Stat tiles).
 // @react-pdf doesn't accept rgba in some contexts; use hex8 for safety.
 export const toneBg = {
-  good:  '#e8f5e8',
+  good:  'transparent',
   warn:  '#fdf6e8',
   bad:   '#fde8e8',
   cool:  '#f0f4ff',

@@ -192,7 +192,7 @@ function DimensionCard({ dimKey, dim, settlement }) {
             {meta.label}
           </Text>
           <Text style={{ flex: 1 }} />
-          <Text style={{ ...type.label_em, color, fontSize: pt['9'] }}>
+          <Text style={{ ...type.label_em, color: dim.band === 'Stable' ? palette.ink : color, fontSize: pt['9'] }}>
             {statusCase(dim.band)}
           </Text>
           <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginLeft: 4 }}>
