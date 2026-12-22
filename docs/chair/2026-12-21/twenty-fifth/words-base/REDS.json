@@ -1,11 +1,11 @@
 {
  "tip": "22fe3fbd7c",
- "chunksDone": 5,
+ "chunksDone": 9,
  "chunksAll": 25,
- "filesRun": 1000,
+ "filesRun": 1800,
  "filesAll": 4920,
- "redFiles": 97,
- "redCases": 179,
+ "redFiles": 141,
+ "redCases": 249,
  "notRunAfterFourMinutesOrLostWorker": [],
  "leftToTheEnd": [
   "tests/property/editCorpusRatchet.test.js",
@@ -906,6 +906,356 @@
    "file": "tests/design/organicSamples.test.js",
    "case": "organic craft - the phase-2 sample set each committed fixture is byte-identical to a fresh SSR render (drift guard)",
    "first": "AssertionError: dossier-desk.html is stale - regen with UPDATE_ORGANIC_SAMPLES=1: expected '<!doctype html>\\n<html lang=\"en\">\\n<h...' to be '<!doctype html>\\n<html lang=\"en\">\\n<h...' // Object.is equa"
+  },
+  {
+   "file": "tests/docs/architectureFreshness.test.js",
+   "case": "ARCHITECTURE.md facts derive from the filesystem (F33) states the real migration count",
+   "first": "AssertionError: expected 225 to be 230 // Object.is equality"
+  },
+  {
+   "file": "tests/docs/architectureFreshness.test.js",
+   "case": "the onboarding docs carry no hand-kept machine figure (dom-1) CURRENT_STATE.md states the real migration head and the real applied-head gap",
+   "first": "AssertionError: expected 225 to be 231 // Object.is equality"
+  },
+  {
+   "file": "tests/docs/deployRunbookFreshness.test.js",
+   "case": "DEPLOY.md freshness - the runbook derives from the filesystem names the current migration head file",
+   "first": "AssertionError: docs/DEPLOY.md must name the current migration head (`231_gallery_by_maker_name.sql`). When a migration is added, update the \"Current migration head\" line.: expected false to be true /"
+  },
+  {
+   "file": "tests/docs/docCounts.test.js",
+   "case": "operational-doc counts match the filesystem ARCHITECTURE.md states the real migration count",
+   "first": "AssertionError: expected 225 to be 230 // Object.is equality"
+  },
+  {
+   "file": "tests/docs/enforcedByExists.test.js",
+   "case": "@enforced-by path targets exist (claims-parity-1) every @enforced-by path target resolves to a real file",
+   "first": "AssertionError:"
+  },
+  {
+   "file": "tests/docs/migrationContiguity.test.js",
+   "case": "supabase migrations are contiguously numbered (M5) no gaps in the migration numbering",
+   "first": "AssertionError: expected [ 229 ] to deeply equal []"
+  },
+  {
+   "file": "tests/domain/bar3Defecon2Lines.test.js",
+   "case": "BAR3-DEFECON-2: the crime lines read the crime wave and the rival gangs NOT C48585: with no timber import the carts and rafts that stopped are gone, and the twin prints",
+   "first": "AssertionError: undefined - 1 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/domain/bar3Defecon2Lines.test.js",
+   "case": "BAR3-DEFECON-2: the crime lines read the crime wave and the rival gangs NOT: under a crime wave each kept-in-hand line is gone, and its twin prints in its place",
+   "first": "AssertionError: undefined - 1 of 6 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/domain/bar3DefeconLines.test.js",
+   "case": "BAR3-DEFECON batch 1: the safety and food lines read the town they print in NOT C12387: \"No single dominant organisation\" is not printed beside the one ring; the background line keeps its theft",
+   "first": "AssertionError: the background-crime line prints: expected undefined to be type of 'string'"
+  },
+  {
+   "file": "tests/domain/bar4PeopleKinds.test.js",
+   "case": "BAR4-PEOPLE . P1 the pair's ties (detector: pairTieClashes) (a) warm-cold: each named pair still carries its two ties, the second now in the first's temper (a rival's, or a formal teacher's)",
+   "first": "AssertionError: P1 warm-cold: the pair keeps both ties - 3 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/domain/bar4PeopleKinds.test.js",
+   "case": "BAR4-PEOPLE . the read's rows (REVIEW-BAR-4), each red at 8aef8e7d46 C18802 bar0-hamlet-calm-rand-23: Lubna bint Kamil is no Landlord; she is the Landlady",
+   "first": "AssertionError: expected undefined to be 'female' // Object.is equality"
+  },
+  {
+   "file": "tests/domain/bar4PeopleKinds.test.js",
+   "case": "BAR4-PEOPLE . the read's rows (REVIEW-BAR-4), each red at 8aef8e7d46 C18833 bar0-hamlet-calm-rand-23: not \"Lubna bint Kamil lost a fortune and has not ...\"; what prints instead",
+   "first": "AssertionError: LIVENESS ANCHOR [C18833: the refused claim; the same slot's true text]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"correctl"
+  },
+  {
+   "file": "tests/domain/bar4PeopleKinds.test.js",
+   "case": "BAR4-PEOPLE . the read's rows (REVIEW-BAR-4), each red at 8aef8e7d46 C2708 bar0-city-under_siege+famine-rand-22: Umm Marwan Wafa is no Landlord; she is the Landlady",
+   "first": "AssertionError: expected undefined to be 'female' // Object.is equality"
+  },
+  {
+   "file": "tests/domain/bar4PeopleKinds.test.js",
+   "case": "BAR4-PEOPLE . the read's rows (REVIEW-BAR-4), each red at 8aef8e7d46 C37293 bar0-town-calm-rand-22: not \"Anwar ibn Bashir governs on Faris al-Jabali'...\"; what prints instead",
+   "first": "AssertionError: LIVENESS ANCHOR [C37293: the refused claim; the same slot's true text]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"correctl"
+  },
+  {
+   "file": "tests/domain/bar4PeopleKinds.test.js",
+   "case": "BAR4-PEOPLE . the read's rows (REVIEW-BAR-4), each red at 8aef8e7d46 C41801 bar0-town-occupied-rand-5: not \"Drifa Ormsson named B??vildr Eriksson as suc...\"; what prints instead",
+   "first": "AssertionError: LIVENESS ANCHOR [C41801: the refused claim; the same slot's true text]: the anchor sibling is missing from the collection, so the exclusion assertion below cannot distinguish \"correctl"
+  },
+  {
+   "file": "tests/domain/bar4PeopleKinds.test.js",
+   "case": "BAR4-PEOPLE . the read's rows (REVIEW-BAR-4), each red at 8aef8e7d46 KEEP r2r-hamlet-251: \"Genji Huang named Jin Wu as successor in fro...\" still prints (the namer heads a power the named sits in)",
+   "first": "AssertionError: expected '{\"relationships\":[{\"id\":\"tie_npc_ways...' to contain 'Genji Huang named Jin Wu as successor...'"
+  },
+  {
+   "file": "tests/domain/bar4PeopleKinds.test.js",
+   "case": "BAR4-PEOPLE . the read's rows (REVIEW-BAR-4), each red at 8aef8e7d46 KEEP r2r-village-41: \"Wen Tang named Haruka Wang as successor in f...\" still prints (the namer heads a power the named sits in)",
+   "first": "AssertionError: expected '{\"relationships\":[{\"id\":\"tie_npc_fish...' to contain 'Wen Tang named Haruka Wang as success...'"
+  },
+  {
+   "file": "tests/domain/bar4SafetyKinds.test.js",
+   "case": "BAR4-SAFETY: the three kinds read one settled fact each the read rows: what prints instead",
+   "first": "AssertionError: bar0-city-under_siege+famine-rand-2: the advancing twin prints: expected 'Under Siege and Famine Eudion Epikles...' to contain 'The besiegers around Evangeopolis tig...'"
+  },
+  {
+   "file": "tests/domain/bar5LawBandFloor.test.js",
+   "case": "BAR5-BAND LB1: a quiet place without an office of the law prints its law at least strained the controls keep their band",
+   "first": "AssertionError: every control keeps its band - 3 of 3 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/domain/bar5LawBandFloor.test.js",
+   "case": "BAR5-BAND LB1: a quiet place without an office of the law prints its law at least strained the wide read four rows: the model reads its band; the Foundations print Strained; the detector fired at the ",
+   "first": "AssertionError: every row the strict second check let stand - 3 of 4 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/domain/bar5SafetyLawBand.test.js",
+   "case": "BAR5-SAFETY: a line that says how a wrong is answered reads the law band the page prints (b) ruling LB2: the row reads the one home, and no row moves by it (the 720, town by town)",
+   "first": "AssertionError: BAR5-BAND LB1: the quiet places the floor lifts in the 720: expected 7 to be 21 // Object.is equality"
+  },
+  {
+   "file": "tests/domain/bar7OrderUnderTheLaw.test.js",
+   "case": "BAR7-ORDER: the siege's order clause reads the law band at print; the old families are named only where held (b) the control C5430: the stored clause stands, the printed line holds its twin, a DM's ow",
+   "first": "AssertionError: expected 'critical' to be 'collapsed' // Object.is equality"
+  },
+  {
+   "file": "tests/domain/bar7OrderUnderTheLaw.test.js",
+   "case": "BAR7-ORDER: the siege's order clause reads the law band at print; the old families are named only where held (e) planted: beside Collapsed each subject prints its own twin (\"holds out\", \"hold out\"), p",
+   "first": "AssertionError: expected 'critical' to be 'collapsed' // Object.is equality"
+  },
+  {
+   "file": "tests/domain/bar7OrderUnderTheLaw.test.js",
+   "case": "BAR7-ORDER: the siege's order clause reads the law band at print; the old families are named only where held (g) a hook is a lead, not the record's party: a families word only in a plot hook prints th",
+   "first": "AssertionError: r2r-village-58: a tension's sides name the old families: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/domain/birthKindsLaw.test.js",
+   "case": "BIRTH-1: a house that buys its material has it brought in; a source house is answered by its ground arm 1 . THE POSITIVE CONTROL: each control town, read blind (the birth's words struck), marks its ho",
+   "first": "AssertionError: every positive control fires - 1 of 9 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/domain/close7FoodFact.test.js",
+   "case": "(b) the controls: a printed \"Pressured\" keeps its shortage line (R24a (a)) the twin of dm24-hamlet-1 (read24/dm24-twins.jsonl: the visitor's hamlet config, seed dm24-hamlet-1) prints Pressured, and ke",
+   "first": "AssertionError: expected 'Ballut al-Ahmar' to be 'Khirbetpur' // Object.is equality"
+  },
+  {
+   "file": "tests/domain/close7Mirror.test.js",
+   "case": "(a) red first, by name: no fare line of a fed band beside a printed Famine C dp-village-51: Famine over production adequate reads the critical fare, and the row FEDFARE reads nothing",
+   "first": "AssertionError: dp-village-51: expected 'strained' to be 'adequate' // Object.is equality"
+  },
+  {
+   "file": "tests/domain/close7Mirror.test.js",
+   "case": "(c) where the chair's lines print C dp-village-51: Dawn Work prints K1; the fare prints neither C7 nor K2",
+   "first": "AssertionError: C dp-village-51: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/domain/close7SickCare.test.js",
+   "case": "(e) the door: the leaf rides lazy, beside factsOf the eager first-paint graph holds neither the leaf nor the catalogue; manualChunks routes the leaf where factsOf rides",
+   "first": "AssertionError: expected true to be false // Object.is equality"
+  },
+  {
+   "file": "tests/domain/composeStateProse.test.js",
+   "case": "? THE BASE-SIDE SYNTHESIS - every recorded cell, against the composer's own rule reproduces car 1's `pieces[0]` on every cell of the DRIFT corpus",
+   "first": "AssertionError: and the table is the full DRIFT corpus: expected 1218 to be 1050 // Object.is equality"
+  },
+  {
+   "file": "tests/domain/composeStateProse.test.js",
+   "case": "? THE BASE-SIDE SYNTHESIS - every recorded cell, against the composer's own rule ? THE CELL ARM CAN NOW TELL `vid` FROM `index`: the blind spot closed at car 8a-1",
+   "first": "AssertionError: cells that would tell the two coordinates apart: expected 285 to be 232 // Object.is equality"
+  },
+  {
+   "file": "tests/domain/corpusEcoTailGuards.test.js",
+   "case": "a cured sentence is not drawn in the census town that made it false; what is drawn instead is named DS-ECO-12::INCOME MIX: a criminal line is present at r2r-hamlet-1: no market: \"honest traders compet",
+   "first": "AssertionError: r2r-hamlet-1 no longer reads DS-ECO-12::INCOME MIX: a criminal line is present: re-key the row to a town of the case: expected [ ...(65) ] to include 'DS-ECO-12::INCOME MIX: a criminal"
+  },
+  {
+   "file": "tests/domain/corpusEcoTailGuards.test.js",
+   "case": "a cured sentence is not drawn in the census town that made it false; what is drawn instead is named DS-ECO-6::TIER: a large share off the books (?30) at r2s-insurgency-hamlet-0: no market, no office: ",
+   "first": "AssertionError: r2s-insurgency-hamlet-0 no longer reads DS-ECO-6::TIER: a large share off the books (?30): re-key the row to a town of the case: expected [ ...(75) ] to include 'DS-ECO-6::TIER: a larg"
+  },
+  {
+   "file": "tests/domain/corpusEcoTailGuards.test.js",
+   "case": "a true sibling of each cured sentence still draws in its town DS-ECO-6::TIER: a large share off the books (?30) v1 at r2r-metropolis-62: the stem",
+   "first": "AssertionError: r2r-metropolis-62 no longer reads DS-ECO-6::TIER: a large share off the books (?30): re-key the row: expected [ ...(90) ] to include 'DS-ECO-6::TIER: a large share off the...'"
+  },
+  {
+   "file": "tests/domain/corpusEcoTailGuards.test.js",
+   "case": "a true sibling of each cured sentence still draws in its town DS-GEN-13::COMMERCE: a market, no guild v2 at r2s-plague_onset-village-28: the stem (RE-KEYED by identity, BAR3-CLOSE-SWEEP-B 2026-11-16: ",
+   "first": "AssertionError: DS-GEN-13::COMMERCE: a market, no guild v2 is drawn at r2s-plague_onset-village-28: expected undefined to be type of 'string'"
+  },
+  {
+   "file": "tests/domain/crimeDeniedBesideBackgroundCrime.test.js",
+   "case": "R-E1: the denial prints beside a pattern that itself denies organisation soak1k-1801 (a conversion's patterns): still no denial",
+   "first": "TypeError: Cannot read properties of undefined (reading 'institution')"
+  },
+  {
+   "file": "tests/domain/crimeDeniedBesideBackgroundCrime.test.js",
+   "case": "R-E1: the denial prints beside a pattern that itself denies organisation soak1k-362 made with nothing criminal held (Background crime alone): the Defense tab and the print chapter print the denial",
+   "first": "TypeError: Cannot read properties of undefined (reading 'institution')"
+  },
+  {
+   "file": "tests/domain/crimeDeniedBesidePatterns.test.js",
+   "case": "R-D2: the criminal-structure denial reads the block's own crime patterns soak1k-1801: neither the Defense tab nor the print chapter prints a denial under the conversion's patterns",
+   "first": "TypeError: Cannot read properties of undefined (reading 'institution')"
+  },
+  {
+   "file": "tests/domain/criminalStructureFact.test.js",
+   "case": "the criminal structure reads the roster and the one detector soak1k-393: a Thieves' Guild faction with no premises is an organized structure",
+   "first": "AssertionError: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/domain/crisisHooks.test.js",
+   "case": "the plague slot on born towns: the dean is not named the healer, the healers still are r2s-plague_onset-thorp-0 and r2r-city-19: a lever who is a healer is still named",
+   "first": "AssertionError: expected 'Zonghan Sato, the first to name the o...' to match /^Jiahao Wu, the first to name the out.../"
+  },
+  {
+   "file": "tests/domain/crisisNamesWhatItHolds.test.js",
+   "case": "D7 (a): a crisis line names no body of the crisis the roster lacks C dp-city-93 (indebted)",
+   "first": "AssertionError: the case is live: no body of the crisis on the roster: expected true to be false // Object.is equality"
+  },
+  {
+   "file": "tests/domain/crisisRenameCascade.test.js",
+   "case": "the crisis cast follows a FACTION rename renaming every faction a crisis stakes leaves no stale name anywhere on the record",
+   "first": "AssertionError: a faction rename left the old name on the record:"
+  },
+  {
+   "file": "tests/domain/crisisRenameCascade.test.js",
+   "case": "the crisis cast follows a HOUSE rename the criminal service label is NOT a handle: where it names a house, its own institution is a different house",
+   "first": "AssertionError: anti-vacuity: no criminal service in the sample names a roster house: expected 0 to be greater than 0"
+  },
+  {
+   "file": "tests/domain/crisisRenameCascade.test.js",
+   "case": "the whole-record walk: a future writer cannot add an undeclared name path every path holding a faction, house or person name is declared by its ledger",
+   "first": "AssertionError:"
+  },
+  {
+   "file": "tests/domain/crisisStandInWords.test.js",
+   "case": "(2) the lever's want names a scarce thing the town has r2r-thorp-5 (no walls and no standing force): the stand-in wants shelter, never guards",
+   "first": "TypeError: .toMatch() expects to receive a string, but got undefined"
+  },
+  {
+   "file": "tests/domain/crisisStandInWords.test.js",
+   "case": "(3) the plague hook names a stand-in without calling them a healer keep-guard: r2r-city-19's apothecary, a healer, keeps the word",
+   "first": "AssertionError: expected 'Bluinse ingen Muiredach, the healer w...' to match /^Una Murray, the healer who identifie.../"
+  },
+  {
+   "file": "tests/domain/crisisStandInWords.test.js",
+   "case": "(3) the plague hook names a stand-in without calling them a healer r2s-plague_onset-thorp-0 (no healer is kept here): the stand-in is named, the word \"healer\" is not",
+   "first": "AssertionError: expected 'Zonghan Sato, the first to name the o...' to match /^Jiahao Wu, the first to name the out.../"
+  },
+  {
+   "file": "tests/domain/dailyLifeDawn.test.js",
+   "case": "the route on born places (ruling 11): eligible by declared atoms, then the keyed pick every place prints a line of its branch's pool whose atoms it holds, its houses live, nameable and said with \"the\"",
+   "first": "AssertionError: every born place prints an eligible line of its branch's pool, its houses live and said with \"the\" - 1 of 19 case(s) failed. This is the TRUE count: every case ran. A bare seed loop wo"
+  },
+  {
+   "file": "tests/domain/dailyLifeMagicPractitioner.test.js",
+   "case": "AR-15b: no line of people who work magic here where Arcane Support finds none the fixture: Kitatang prints \"Arcane Support . None\" and magic works there",
+   "first": "AssertionError: expected 'Akatian' to be 'Kitatang' // Object.is equality"
+  },
+  {
+   "file": "tests/domain/dailyLifeOffice.test.js",
+   "case": "(e) the door: the leaf rides lazy, beside factsOf the eager first-paint graph does not hold the leaf; manualChunks routes it to the chunk factsOf rides",
+   "first": "AssertionError: expected true to be false // Object.is equality"
+  },
+  {
+   "file": "tests/domain/dailyLifeSickCareClergy.test.js",
+   "case": "AR-15: no \"no healer\" line where the Defense tab prints care the fixture: Lipotsy prints \"Clergy care\"",
+   "first": "AssertionError: expected 'Chervenaaw' to be 'Lipotsy' // Object.is equality"
+  },
+  {
+   "file": "tests/domain/defenseEveryBandHasItsLine.test.js",
+   "case": "the Economic Survival row prints a sentence under every band (L3) the premise: each town's name opens on a capital outside A-Z, and its band has a pool",
+   "first": "AssertionError: a band with its pool - 6 of 6 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/domain/defenseRosterLines.test.js",
+   "case": "the culture Defense row is true on every roster no defensePattern variant of any culture names a garrison, soldiers or walls",
+   "first": "AssertionError: culture lines that claim a defence the roster may lack: expected [ [ 'west_african', ...(2) ] ] to deeply equal []"
+  },
+  {
+   "file": "tests/domain/display/gapLineReadsChainLeaf.test.js",
+   "case": "a gap line's \"worked here\" is the chain leaf's (item 2) a true line still prints: rw3-village-calm-1, a quarry no chain works",
+   "first": "AssertionError: expected [ Array(1) ] to include 'No one here works the stone near Lang...'"
+  },
+  {
+   "file": "tests/domain/display/houseNameTwinsOwnHouse.test.js",
+   "case": "A TWIN TOUCHES ITS OWN HOUSE'S LINES ALONE (N-29 point 3 (c)) east_african: the header is true: a house whose ruled cell is built in the culture, whose lines the twin reads",
+   "first": "AssertionError: expected [ ...(4) ] to deeply equal []"
+  },
+  {
+   "file": "tests/domain/display/houseNameTwinsOwnHouse.test.js",
+   "case": "A TWIN TOUCHES ITS OWN HOUSE'S LINES ALONE (N-29 point 3 (c)) west_african: the header is true: a house whose ruled cell is built in the culture, whose lines the twin reads",
+   "first": "AssertionError: expected [ ...(4) ] to deeply equal []"
+  },
+  {
+   "file": "tests/domain/display/tensionCause.test.js",
+   "case": "force_unpaid_or_cut holds on its served arms alone (CAUSES-PARITY B) the three plain-toPublicSafe faults (PAGE-9 caf3509e7, build/CAUSES-WIRING-PARITY/pairs.2026-11-20.txt) each is reborn with payCut ",
+   "first": "AssertionError: r2s-recently_betrayed-city-1: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/domain/dossier/dossierSearchWords.test.js",
+   "case": "SEARCH 1 (W2, W3): the owner's own example, \"forger\" finds the scriveners the town holds the scrivener's house and its face",
+   "first": "AssertionError: expected 'Novemaria' to be 'Campovicus' // Object.is equality"
+  },
+  {
+   "file": "tests/domain/dossier/storedHookShown.test.js",
+   "case": "S-A site 2: a stored hook re-answered on the final record NOT VACUOUS: each named town stores the hook the final record refuses",
+   "first": "AssertionError: expected false to be true // Object.is equality"
+  },
+  {
+   "file": "tests/domain/dossier/storedHookShown.test.js",
+   "case": "S-A site 2: a stored hook re-answered on the final record THE PDF, handed the gated record (S-A-2: printRecordOf on the caller's thread), prints the owner's hooks; handed the raw record it prints what",
+   "first": "AssertionError: expected '{\"all\":[{\"source\":\"npc\",\"sourceName\":...' to match /Three guards have gone missing in the.../"
+  },
+  {
+   "file": "tests/domain/editWorldFactResources.test.js",
+   "case": "EM-B2b2 - the DM's nearby-resources word survives resolveResources A2 - THE NO-EDIT PATH IS UNMOVED: a dormant re-derivation is byte-identical to the PRE-CHANGE step's own output",
+   "first": "AssertionError: a config carrying NO world-fact roster resolves exactly as it did before this change: the mark is absent, the branch is not taken, and not one byte of the world moves: expected [ +0, '"
+  },
+  {
+   "file": "tests/domain/editWorldFactResources.test.js",
+   "case": "EM-B2b2 - the DM's nearby-resources word survives resolveResources A6 - THE MARK IS NOT THE ECHO: the step's own resolved write-back, handed back in as a generation input, resolves exactly as before",
+   "first": "AssertionError: a replay from the resolved config is byte-identical to the PRE-CHANGE step's own replay: the generator's answer is never mistaken for the DM's word: expected [ +0, 21, 42 ] to deeply e"
+  },
+  {
+   "file": "tests/domain/factionRename.test.js",
+   "case": "faction rename - the INDEPENDENT denominator every stored path that carries a faction name is declared, or ruled out in writing",
+   "first": "AssertionError:"
+  },
+  {
+   "file": "tests/domain/factionRename.test.js",
+   "case": "faction rename - the INDEPENDENT denominator renaming any roster faction on any seed leaves nothing stale but the declared exemptions",
+   "first": "AssertionError: every roster faction on every denominator seed renames cleanly - 10 of 24 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at "
+  },
+  {
+   "file": "tests/domain/facts/textOf.test.js",
+   "case": "textOf the arrival tables carry their declarations (CENSUS-2b item 3), each read back to a template",
+   "first": "AssertionError: expected 301 to be 293 // Object.is equality"
+  },
+  {
+   "file": "tests/domain/faithGroundMagicGate.test.js",
+   "case": "AR-8b: DS-FTH-4 states no worked magic in a town configured without magic the fixture: Becanha is born magic off, and its twin with magic on",
+   "first": "AssertionError: expected 'Matlalapan' to be 'Becanha' // Object.is equality"
+  },
+  {
+   "file": "tests/domain/faultsBirth.test.js",
+   "case": "FAULTS-BIRTH (a) . the second ring proves its ground as the first does FR21 (3): on a river the fishing grounds a landing proves give fish and no salt; on the sea they give salt",
+   "first": "AssertionError: the six river towns - 6 of 6 case(s) failed. This is the TRUE count: every case ran. A bare seed loop would have reported 1 and stopped at the first one."
+  },
+  {
+   "file": "tests/domain/governmentNameClassifiers127.test.js",
+   "case": "127-31 F3: NO NEW RENAMED-WORD TEST LITERAL WHERE A POWER'S NAME IS READ (a closed list, shrink-only) a file that reads a power's name holds no more short literals of a renamed word than listed",
+   "first": "AssertionError: a NEW renamed-word literal where a name is read: expected [ Array(1) ] to deeply equal []"
+  },
+  {
+   "file": "tests/domain/institutionRename.test.js",
+   "case": "institution rename: the declared cascade over real pipeline saves A1 the independent three-arm denominator declares every name-bearing path, and version 2 lists red",
+   "first": "AssertionError: anti-vacuity: too few institutions to measure a cascade over: expected 1504 to be greater than or equal to 2000"
+  },
+  {
+   "file": "tests/domain/intentAtlasSoakDistiller.test.js",
+   "case": "intent atlas soak prior - the committed artifact is reproducible the documented default run reproduces the committed distillate byte for byte",
+   "first": "AssertionError: expected '{\\n  \"atlasVersion\": \"0.2.0\",\\n  \"gen...' to be '{\\n  \"atlasVersion\": \"0.2.0\",\\n  \"gen...' // Object.is equality"
   }
  ]
 }
