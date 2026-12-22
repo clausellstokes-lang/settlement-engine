@@ -868,6 +868,28 @@ describe('importAccountData — export→import round-trip', () => {
     expect(store.getState().savedSettlements).toEqual([]);
     expect(store.getState().campaigns).toEqual([]);
   });
+
+  const hall = { name: 'Kept Hall', localUid: 'lu_kept_hall', definitionId: 'source-kept-hall', revisionId: 'source-kept-hall-r2' };
+  const fileWithContent = () => JSON.stringify(buildAccountExport({
+    auth: { user: { id: 'USER-A', email: 'a@x.test' }, tier: 'premium' },
+    savedSettlements: [{ id: 'source-save', name: 'Ford', tier: 'town', settlement: { name: 'Ford', tier: 'town' } }],
+    campaigns: [],
+    customContent: { institutions: [hall] },
+    customContentArchive: fullContentArchive(hall, { ...hall, name: 'Earlier Kept Hall', revisionId: 'source-kept-hall-r1' }),
+  }));
+
+  // The second pass, sheet 8, row 813: the content is already in when the settlements fail, so "nothing" is not true.
+  test('content landed and no settlement stayed: the line says which came in', async () => {
+    saveMock.mockRejectedValueOnce(new Error('the save was refused'));
+    const store = makeStore();
+
+    const result = await store.getState().importAccountData(fileWithContent());
+
+    expect(store.getState().importCustomContentArchive).toHaveBeenCalledTimes(1);
+    expect(result.ok).toBe(false);
+    expect(result.error).toBe('The file’s custom content was imported, but its settlements and campaigns were not. Import the file again.');
+    expect(store.getState().savedSettlements).toEqual([]);
+  });
 });
 
 /**
