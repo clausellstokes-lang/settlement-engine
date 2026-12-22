@@ -152,7 +152,8 @@ MERGE 3's closing tip.
   live scan: 1,504 rows the same, 267 new, 8 grown, 1 fallen, 39 gone; each of the 275 has a reading (held outside the repository). None is admitted.
 - FOUND BY IT, READ AGAIN BY THIS SEAT, NOT CURED (outside the order, sent to the chair): `domain/seat/foldSeat.js:331` reads `council.vacant`, which nothing
   writes; the word stands in the row's `modifiers`. 8 of 8 old towns whose ruler's seat is empty open as if it were held.
-- `editCorpusRatchet` (24 minutes): A2 a new key, A3 322, A4 21, A7 [654, 443, 2853], A8 [25, 32], read once; read whole again after the last merge.
+- `editCorpusRatchet`: thirteen figures moved to what its own census reads and one new field, by a run that gathers every figure at once; the plain run (24
+  minutes) is owed after the last merge.
 - "The Crown That Will Not Hold"'s seed (`data/foundingSeeds.js`); `crisisPage` dp-village-5; the masked first figures of the prose corpus.
 
 ## HELD BY THE CHAIR'S WORD OF 20:16 UTC: RECORD NOTHING MORE UNTIL BOTH HAVE COME
@@ -166,7 +167,7 @@ MERGE 3's closing tip.
 - `property/statecraftExposureBand` (72 scandals, the band ends at 57), `property/habitNeutralIdentity` (a source text), `components/economicsFoodTail` (two seeds),
   `lint/institutionLabelSeam.census`, `lint/oneSpelling.walker` (41 lines, 52 stale: the register is another seat's).
 
-## (D) NOT BEGUN. FIRST the script behind `landingFixtureForgeRoad` lays the ground's seat as the store does.
+## (D) BEGUN: the script behind `landingFixtureForgeRoad` lays the ground's seat as the store does (2 of 2). The sample waits for the two changes.
 
 ## RESUME PLAN
 1. Merge what the chair names; forge the 609 and compare; record what moves, one surface a commit; the plain run is the receipt.
