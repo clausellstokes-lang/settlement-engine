@@ -1,7 +1,8 @@
-# NEW WORDS 20: STATE (06:11 UTC, 2026-12-22)
+# NEW WORDS 20: STATE (08:15 UTC, 2026-12-22)
 
-Lane `lane/new-words-20-2026-12-21`, cut from fac3d07657. The first list is whole: 64 rows and point M. Counts: 64
-built, 0 not built, 6 places elsewhere, 2 held commits. The second and last list has not come yet.
+Lane `lane/new-words-20-2026-12-21`, cut from fac3d07657. Both lists are whole: rows 1404 to 1449, 1628 to 1645 and point
+M; rows 1768 to 1829. Counts: 126 rows and point M built; not built: the server's own copies of rows 1822, 1823 and 1825
+(`supabase/`), whose sentences are turned where they are printed. Ten held commits.
 
 ## BUILT
 
@@ -90,8 +91,83 @@ Half of row 1412 (the cut at sixty) was already so on this ground.
   (NarrativeNote.jsx), styleLaw (npcData.js), negativeAssertionAnchor (three), noClampOnDossierText (arm 2b),
   oneSpelling (three), proseNumerics (three), observedShapeReaders (six).
 
+# THE SECOND LIST, ROWS 1768 TO 1829
+
+| rows | commit |
+|---|---|
+| 1768, 1769, 1828 | c152c27e67 |
+| 1770, HELD money | b9622b85f9 |
+| 1771, 1797, 1799 to 1801, 1803, 1804, 1807 to 1814, 1824, 1826 (Run) | 593e2104d7 |
+| 1772 to 1796, 1827, 1826 (Content) | 400a21c27a |
+| 1798, HELD consent | 817f93fff1 |
+| 1802, HELD money | ad36233e66 |
+| 1805, HELD AI | 9028e94dd7 |
+| 1806, HELD AI | 020f276d92 |
+| 1815 to 1821, 1829 | 209098fac3 |
+| 1822, HELD plans | 66ab71e87f |
+| 1823, HELD sign-in | 8cfb124f34 |
+| 1825, HELD AI | 1875ed2d6b |
+| the words of 1445 and 1787 on two more lines | f340594d34 |
+| the mark of 1797 in the chat's list | 8570c54d7f |
+| a pin of row 1411 of the first list | f89ee9b6b6 |
+
+1822, 1823 and 1825 stand on one leaf, `src/lib/surveyorRefusal.js`, and join in that order.
+
+## FOR STRIKING
+
+- 1772: a campaign's versions are numbered by their place in its record.
+- 1779: an add whose answer never came says the sentence of row 1787, for "Nothing was added" may be untrue there.
+- 1784: a refused save: "The revision could not be saved. Nothing changed. Try again."
+- 1785: a supply chain that is not saved still raises the page's line, for that part has none of its own.
+- 1797: the box to type a kind in is a list of printed names, of the same family as the change proposed.
+- 1798: where the change has no name: "Left out: it needs your word."
+- 1805: the version number beside the saved words is gone, as in 1806.
+- 1808: names of mine: Food, Disease, Conflict, Hostility, Trade, Economy, Legitimacy, Defence and Crime, each with
+  "pressure"; and Prosperity, Legitimacy, At war, Relationship, Week, Season. The others are the settlement page's.
+- 1815, 1816: one institution or one NPC takes the singular; the prosperity word on the phone's view stays as it was.
+- 1821: the line stands only where the rules were written.
+- 1823: the signed-out notice is printed for every refusal of the session, as the row says. It speaks of another device,
+  which is untrue where the session only ran out.
+- 1822, 1823: twenty-four of the service's sentences on credits, limits and refunds print as they did (an exact list): no
+  row names them and they say what was charged.
+- 1825: on the Account page, open today, the five sentences after a failed check of a key change, and so no longer say that
+  nothing was charged.
+- 1828: with nothing to count the whole line goes.
+
+## ELSEWHERE
+
+- `src/lib/surveyorByok.js` 134 to 173 (the Account page, open today): codes of the service, "the Surveyor plan" and "AI
+  settings".
+- "The Surveyor is unavailable right now." and "The analyst is unavailable right now.": the panels' own last word in
+  ConstructionPanel, CustomContentPanel, SurveyorWorkshop, AutonomyPanel, InterpretApplyPanel, AiAnalystPanel.
+- `src/components/admin/AdminSimTuningPanel.jsx`, `src/components/map/MapLegend.jsx`, `WarFaithMapOverlay.jsx`: "Mobilizing".
+- `TableLedgerPanel.jsx`, with no settlement open: "a hardship eased, a debt taken on".
+
+## BEFORE THE CLOSED DOORS OPEN
+
+- What Revise does (row 1802) waits for the day the Surveyor is sold.
+- The words on a person's own key also reach a person who has none, when the site's key fails: the service must say whose
+  key it was.
+- "Nothing was charged." also stands after an answer that failed and was refunded; the page does not check the refund.
+- The supply chains page needs a line of its own for a save that fails.
+- Values on a proposed change's card, and on an entry's card in Content, can still be a stored word.
+- In no row, still in builders' words: "Unroutable", "blocked (needs consent)", "Held back as protected", "This op
+  touches a protected constraint", "Presentation", "Conditional".
+- One finding on the consent of a proposed change was sent to the chair by message.
+
+## RE-AIMED
+
+- Sentences, each with its row's commit: the panels' and leaves' own test files (37 files, `git diff --name-only
+  68975ce515 -- tests`). Figures: proseNumerics 165 to 163 and 113 to 111, its rows by line.
+
+## RED, NOT SORTED (none reads a line of mine)
+
+- engineAbsentContentSample and engineAbsentBindingSample: three that look for a pop-up.
+- factHomesLazy, powerKindNameReads, doorsCuresCorpusCompile, phoneChromeFloor, crisisTripleSync, densityCreateBoundary,
+  presumedThings, presumptionClasses, proseNumerics, sourceCitationIntegrity, tuningRegister,
+  campaignRuntimeCallerCoverage.
+- surveyorInterpretApplyPanel, the case CUT-3: red once with four runs side by side, green alone.
+
 ## RESUME PLAN
 
-1. Pictures stand in `pictures/`: the new pages alone, every door opened in the picture's own browser and nowhere else;
-   1449 is the fold's own part drawn twice, shut and open.
-2. When the chair's second and last list comes, build it from this tip.
+Nothing is left to build. The pictures of the first list stand in `pictures/`.
