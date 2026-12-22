@@ -243,6 +243,10 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_make_unlisted_slug()": 'ANYONE',
   "_name_order_key(text)": 'NOBODY', // 225 (F2-B, EDIT MODE 11)
   "_page_fold(text)": 'NOBODY', // 225 (the chronicle widened, EDIT MODE 14)
+  "_page_door_cut(jsonb,settlements)": 'NOBODY', // 226 (the page's door, held on the hosted side)
+  "_page_door_cut(jsonb,text[],boolean,text[])": 'NOBODY', // 226
+  "_reader_power_keys()": 'NOBODY', // 227 (F1; the chair's named order of 2026-12-21: revoked from public, anon and authenticated)
+  "_without_push_lines(jsonb,text[])": 'NOBODY', // 227 (F1; likewise)
   "_page_house_forms(jsonb)": 'NOBODY', // 225 ((B), EDIT MODE 15)
   "_party_link_served(settlements)": 'NOBODY',
   "_party_live_base(settlements)": 'NOBODY',
@@ -278,6 +282,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_shared_row(settlements,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_shared_veil_frozen(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_shared_veil_now(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_shared_veil_whole(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 226 (225's _shared_veil_now, for the import read)
   "_surveyor_byok_secret()": 'NOBODY',
   "_trunc_unit(text)": 'NOBODY',
   "_veil_address_ok(text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)

@@ -1146,6 +1146,7 @@ import { withPrintedFigures } from './printedFigures.js'; // FIGURES: at the end
 import { factionDisplayNameOf } from '../factionRefs.js'; // SERVER-VEIL 2: a power's name, the estate's one reader (at the end, so no cited line moves)
 import { keptRefsOnly } from './keptEntityRefs.js'; // SERVER-VEIL 10 (H): the references a served string may carry (at the end, so no cited line moves)
 import { unseenCaptureIds } from './unseenCaptureIds.js'; // 217 (10): a captured hidden power's minted ids (at the end, so no cited line moves)
+export { closedEventNewsIds, withoutClosedEventNews } from './closedEventNews.js'; // 227 (C1): the twin's chronicle rule, served beside the page's door (at the end)
 
 /** A part of a house's line that ends in signed points (userEditLines.js writes a push so). */
 const PUSHED_PART = /\s[+-]\d{1,3}$/;

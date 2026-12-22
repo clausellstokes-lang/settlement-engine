@@ -174,7 +174,9 @@ describe('gallery client chronicle contract', () => {
     const dossier = functionBody(js, 'sanitizeDossier');
     // 6n (LL-15): the allowlisted entries then pass the page's veil (galleryVeil.js :: veilChronicle); 216's twin
     // (publicSafe.js :: maskChronicleHiddenNames) masks a held record's hidden names first, off the Reveal DM branch.
-    expect(dossier).toMatch(/chronicle:\s*veilChronicle\(settlement, \/\*\* @type \{any\} \*\/ \(dmFull \? sanitizeChronicle\(row\.chronicle\) : maskChronicleHiddenNames\(sanitizeChronicle\(row\.chronicle\), source\)\), snapshotAt\)/);
+    // RE-AIMED (C1, the chair's named re-aim (1) of 2026-12-21): the same veilChronicle with the same arguments, now inside
+    // withoutClosedEventNews with closedEventNewsIds(source, veilOverrides) (was: veilChronicle alone)
+    expect(dossier).toMatch(/chronicle:\s*withoutClosedEventNews\(veilChronicle\(settlement, \/\*\* @type \{any\} \*\/ \(dmFull \? sanitizeChronicle\(row\.chronicle\) : maskChronicleHiddenNames\(sanitizeChronicle\(row\.chronicle\), source\)\), snapshotAt\), closedEventNewsIds\(source, veilOverrides\)\)/);
     expect(js).not.toMatch(/toPublicSafe\(row\.chronicle/);
     // The mapper re-applies the server allowlist (defense in depth) — these
     // key lists mirror migration 032's _gallery_chronicle_entry exactly.
