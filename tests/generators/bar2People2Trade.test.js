@@ -37,12 +37,15 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
 const KEEP = /** @type {Array<[string, string]>} */ ([
   // RE-AIMED BY THE NEW KINDS (TIES 3, the owner's order of 2026-12-21): the lowest r2r-village of 200 that prints the line
   // now (was r2r-village-54, Genji Luo and Xin Ma)
-  ['r2r-village-148', 'Irini Kalojan and Podromissa Chrysoberges bid for the same contracts and sit at the same tables.'], // the pair shares a trade
+  // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-village-148 on the ties lane)
+  ['r2r-village-285', 'Vladislav Andreyev and Vadim Evgenyev bid for the same contracts and sit at the same tables.'], // the pair shares a trade
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-town-15's rivalry lit no longer draws the shared-trade line; the lowest r2r-town whose rival pair draws it
   // is town-95 (95 125 129 144 151 171 of 200)
   // RE-AIMED BY THE NEW KINDS (TIES 3): the lowest r2r-town of 200 that prints it now is town-13 (was r2r-town-95, Lei Tang and Yang Dong)
-  ['r2r-town-13', 'Every client Qutlugh Jirgin wins is one Ughul Dörbete lost'], // the pair shares a trade
-  ['r2r-hamlet-33', 'Chitragupta Acharya and Jyoti Chaudhary trained together and have competed ever since.'], // a shared past: any pair
+  // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-town-13 on the ties lane)
+  ['r2r-town-11', 'Every client Beathag NicFirbis wins is one Dubhdara mac Fionnlagh lost'], // the pair shares a trade
+  // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-33 on the ties lane)
+  ['r2r-hamlet-6', 'Frithurun and Hiltibald Herberts trained together and have competed ever since.'], // a shared past: any pair
   ['r2r-hamlet-18', "Daigh O'Connor has hired away Rian Fitzgerald's best assistant."], // the draw is not moved: the same index's tension
   ['r2r-hamlet-23', 'Cassius Severus and Egeria Calvus will both present proposals at the next council session.'], // likewise
 ]);
