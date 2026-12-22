@@ -434,17 +434,18 @@ describe('217 on the whole chain, as anon, beside 216', () => {
     expect([Object.keys(was.dossier).length, Object.keys(was.listing).length, Object.keys(was.more).length], 'anchored: the columns each reader serves').toEqual([6, 9, 9]);
     for (const reader of ['dossier', 'listing', 'more']) {
       expect(Object.values(was[reader]).every((v) => anyCase(String(v), 'The Quiet Hand')), `anchored: 216 served the name in every column of the ${reader}`).toBe(true);
-      expect(Object.values(now[reader]).filter((v) => v === null || anyCase(String(v), 'The Quiet Hand')), reader).toEqual([]);
+      // 234: the served record holds no threat, so that cell alone is empty
+      expect(Object.entries(now[reader]).filter(([k, v]) => (v === null) !== (k === 'threat_level') || anyCase(String(v), 'The Quiet Hand')), reader).toEqual([]);
     }
     expect(now.listing).toEqual({
       terrain: `${MASK} fen`, government_type: MASK, magic_level: MASK, stability: `Tense: ${MASK} holds the seat`, primary_resource: `${MASK} salt`,
-      threat_level: MASK, culture: MASK, prosperity: `held by ${MASK}`, primary_deity: `Saint of ${MASK}`,
+      threat_level: null, culture: MASK, prosperity: `held by ${MASK}`, primary_deity: `Saint of ${MASK}`,
     });
     expect(now.more, 'the sharer\'s other works read the one cut').toEqual(now.listing);
     expect(now.dossier, 'the dossier reads the one cut').toEqual(Object.fromEntries(Object.keys(now.dossier).map((k) => [k, now.listing[k]])));
     // the same town with nothing hidden: every column as 216 served it
     const [plainWas, plainNow] = [await rowsOf(base, TILED(false)), await rowsOf(head, TILED(false))];
-    expect(plainNow).toEqual(plainWas);
+    expect(plainNow).toEqual(Object.fromEntries(Object.entries(plainWas).map(([reader, r]) => [reader, { ...r, threat_level: null }])));
     expect(plainNow.dossier.government_type, 'anchored: a shown power\'s name stays').toBe('The Quiet Hand');
   });
 

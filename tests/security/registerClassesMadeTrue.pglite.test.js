@@ -319,7 +319,7 @@ describe('the public lists read a long value once and never grow it', () => {
       create function public._gallery_fold_case(t text) returns text language plpgsql volatile as $f$ begin perform nextval('public._folds'); return public._fold_as_it_is(t); end $f$;`);
     try {
       await db.query('select * from public._gallery_public_tile_rows()');
-      expect(Number((await db.query('select last_value as n from public._folds')).rows[0].n)).toBe(31); // thirty names and the labels together
+      expect(Number((await db.query('select case when is_called then last_value else 0 end as n from public._folds')).rows[0].n)).toBe(0); // 234: the tile holds the labels as they are served (31 before it)
     } finally {
       await db.exec('rollback');
     }
@@ -409,7 +409,8 @@ describe('towns and maps within the site\'s own fields are served letter for let
       expect(old.list_gallery_dossiers.map((r) => r.name).sort()).toEqual(['Alder on the Water', 'Bracken', 'Ćirić Žabljak']);
       expect(old.list_gallery_dossiers.find((r) => r.name === 'Bracken')).toMatchObject({ government_type: `Rule of ${PHRASE}`, stability: `Shaken by ${PHRASE} and ${PHRASE}`, primary_deity: PHRASE, gallery_tags: [] });
       expect(old.list_gallery_maps.length).toBe(2);
-      expect(now).toEqual(old);
+      // 234: the served record holds no threat, so that cell alone is empty; every other column is as it was
+      expect(now).toEqual(Object.fromEntries(Object.entries(old).map(([list, rows]) => [list, rows.map((r) => ('threat_level' in r ? { ...r, threat_level: null } : r))])));
     } finally {
       await before.db.close();
     }
