@@ -50,7 +50,7 @@ import { orderByName } from '../../../design/organic/lookOrder.js';
  * @param {{ deps?: unknown, mobile: boolean }} props
  */
 function DrawsOn({ deps, mobile }) {
-  const list = Array.isArray(deps) ? deps.filter((d) => typeof d === 'string' && d) : [];
+  const list = Array.isArray(deps) ? orderByName(deps.filter((d) => typeof d === 'string' && d), (d) => d) : [];
   if (!list.length) return null;
   return <div style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag3,marginTop:4}}>Draws on: {list.join(', ')}</div>;
 }
@@ -94,7 +94,7 @@ export function ResourceChainCard({ chain, stage, settlement = null, moved = fal
         ))}
       </div>
       {needs.length>0&&<div style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch['#5A3A10']}}>
-        Needs: {needs.map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (settlement)) || n).join(', ')}
+        Needs: {orderByName(needs.map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (settlement)) || n), (n) => n).join(', ')}
       </div>}
       {!moved&&<DrawsOn deps={chain.dependsOn} mobile={mobile} />}
     </div>
@@ -182,7 +182,7 @@ function LedgerLines({ mount, rungs, settlementName, tier }) {
 
 /** ResourcesTab :: DrawsOn, as an entry's line (its `deps` only). */
 function drawsOnOf(deps) {
-  const list = Array.isArray(deps) ? deps.filter((d) => typeof d === 'string' && d) : [];
+  const list = Array.isArray(deps) ? orderByName(deps.filter((d) => typeof d === 'string' && d), (d) => d) : [];
   return list.length ? [{ label: 'Draws on', value: list.join(', ') }] : [];
 }
 
@@ -200,7 +200,7 @@ export function LedgerCard({ chain, stage, settlement = null, moved = false }) {
     const goods = [name, ...(moved ? [] : (chain.intermediateGoods || [])).map((g) => plainGoodName(g)), ...(chain.finalProducts || []).slice(0, moved ? 0 : 2)];
     return (
       <Entry name={name} word="Unexploited" kind={value} todayStripe={cardStripeOf(stage)}
-        lines={[...(needs.length > 0 ? [{ label: 'Needs', value: needs.map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (settlement)) || n).join(', ') }] : []), ...(moved ? [] : drawsOnOf(chain.dependsOn))]}>
+        lines={[...(needs.length > 0 ? [{ label: 'Needs', value: orderByName(needs.map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (settlement)) || n), (n) => n).join(', ') }] : []), ...(moved ? [] : drawsOnOf(chain.dependsOn))]}>
         <FlowLine goods={goods} />
       </Entry>
     );
@@ -276,13 +276,14 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
 
       {g.shown && (
         <SectionFold head={RESOURCES_HEADS['resources-nearby']} id="resources-nearby">
-          {g.besieged && g.abundant.length > 0 && <Roll items={g.abundant.map((rk) => groundItem(g, rk))} />}
-          {g.proven.length > 0 && <Roll items={g.proven.map((rk) => ({ name: g.fmtKey(rk) }))} />}
-          {g.depleted.length > 0 && <Roll label="Depleted" items={g.depleted.map((rk) => groundItem(g, rk))} />}
+          {/* the rolls A to Z by their labels; those of no label last (LISTS 2, Part 10) */}
           {!g.besieged && g.abundant.length > 0 && <Roll label="Abundant" items={g.abundant.map((rk) => groundItem(g, rk))} />}
           {res.availableResources?.length > 0 && (
             <Roll label="Commodities available" items={orderByName(commoditiesShown(r), (item) => upperFirst(item.label)).map((item) => upperFirst(item.failed ? `${item.label} (${FAILED_MARK})` : item.label))} />
           )}
+          {g.depleted.length > 0 && <Roll label="Depleted" items={g.depleted.map((rk) => groundItem(g, rk))} />}
+          {g.besieged && g.abundant.length > 0 && <Roll items={g.abundant.map((rk) => groundItem(g, rk))} />}
+          {g.proven.length > 0 && <Roll items={g.proven.map((rk) => ({ name: g.fmtKey(rk) }))} />}
         </SectionFold>
       )}
 

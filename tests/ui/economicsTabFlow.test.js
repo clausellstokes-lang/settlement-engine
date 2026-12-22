@@ -1178,7 +1178,7 @@ describe('writer reach — the facts the folded sections carried stay on a page'
     };
     const text = render(e(ResourcesTab, { settlement: town, publicDossier: true })).container.textContent;
     expect(text).toContain('Draws on: grazing land');
-    expect(text).toContain('Draws on: sheep, grazing land');
-    expect(text).toContain('Draws on: livestock, game');
+    expect(text).toContain('Draws on: grazing land, sheep');
+    expect(text).toContain('Draws on: game, livestock');
   });
 });
