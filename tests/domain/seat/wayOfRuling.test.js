@@ -3,7 +3,7 @@
  */
 import { describe, expect, test } from 'vitest';
 import { GOVERNMENT_HOUSES, WAYS, WAY_ROWS, boxFor, boxHasTwoForms } from '../../../src/data/governmentGrid.js';
-import { WAY_LEANINGS, leaningsThatHold, makeupOf, reasonsFor, reasonsTheSharesBear, rollWayOnce, wayAt, wayBoundBy, wayOdds, wayOfABirth } from '../../../src/domain/seat/wayOfRuling.js';
+import { WAY_LEANINGS, leaningsThatHold, makeupOf, rollWayOnce, wayAt, wayBoundBy, wayOdds, wayOfABirth } from '../../../src/domain/seat/wayOfRuling.js';
 
 describe('the draw', () => {
   test('one number gives the way by weight and the place inside it; a closed way is never drawn', () => {
@@ -54,10 +54,9 @@ describe('the leanings', () => {
     expect(keys({ stands: { loneTower: true, academy: true } })).toEqual([]);
     expect(keys({ kind: 'arcane', stands: { loneTower: true } })).toEqual(['lone_tower']);
     expect(keys({ kind: 'arcane', stands: { loneTower: true, academy: true } })).toEqual(['academy']);
-    const past = [{ type: 'external_threat', severity: 'catastrophic', yearsAgo: 3 }, { type: 'tyranny', severity: 'minor', yearsAgo: 90 }, { type: 'tyranny', yearsAgo: 26 }, { type: 'wild_magic', severity: 'major', yearsAgo: 9 }];
+    const past = [{ key: 'tyranny', years: 26, type: 'tyranny' }, { key: 'magic_disaster', years: 9, type: 'wild_magic' }];
     expect(leaningsThatHold({ kind: 'military', tier: 'town', seat: 50, others: [30], stands: {}, past })).toEqual([{ key: 'tyranny', years: 26 }]);
     expect(leaningsThatHold({ kind: 'arcane', tier: 'town', seat: 50, others: [30], stands: {}, past })).toEqual([{ key: 'tyranny', years: 26 }, { key: 'magic_disaster', years: 9 }]);
-    expect(leaningsThatHold({ kind: 'military', tier: 'town', seat: 50, others: [30], stands: {}, past: [{ type: 'external_threat', severity: 'major', yearsAgo: 30 }] })).toEqual([{ key: 'siege_held', years: 30 }]);
   });
 
   test('the product stays between two fifths and two and a half, an open way keeps two in a hundred, a closed one stays closed', () => {
@@ -72,16 +71,6 @@ describe('the leanings', () => {
     const at = (years) => wayOdds([50, 0, 0, 50, 0], [{ key: 'tyranny', years }])[3];
     expect(at(10)).toBeGreaterThan(at(200));
     expect(at(200)).toBeGreaterThan(at(300));
-  });
-
-  test('a reason speaks for its way and is worth two points; two at most, the stronger first; a steward gives none', () => {
-    const held = [{ key: 'walls' }, { key: 'garrison' }, { key: 'monsters' }, { key: 'port' }];
-    const row = WAY_ROWS.military.town;
-    expect(reasonsFor(row, held, 'office').map((r) => r.key)).toEqual(['monsters', 'garrison']);
-    expect(reasonsFor(row, held, 'council').map((r) => r.key)).toEqual(['port']);
-    expect(reasonsFor(row, held, 'steward')).toEqual([]);
-    expect(reasonsTheSharesBear([{ key: 'far_ahead' }, { key: 'walls' }], 40, [35])).toEqual([{ key: 'walls' }]);
-    expect(reasonsTheSharesBear([{ key: 'near_equal' }], 40, [35])).toEqual([{ key: 'near_equal' }]);
   });
 });
 
@@ -98,7 +87,7 @@ describe('the way of a birth', () => {
   test('a house the maker forced binds the way whoever holds the seat; a closed box stays closed and the roll goes on; the plain houses bind nothing', () => {
     for (let i = 0; i < 30; i += 1) {
       const at = { ...from, seed: i, kind: 'military', leanings: [{ key: 'walls' }] };
-      expect(wayOfABirth({ ...at, forced: ['Merchant oligarchy'] })).toMatchObject({ way: 'council', reasons: [] });
+      expect(wayOfABirth({ ...at, forced: ['Merchant oligarchy'] })).toMatchObject({ way: 'council', bound: true });
       expect(wayOfABirth({ ...at, forced: ['Royal seat'] })?.way).toBe('crown');
       expect(wayOfABirth({ ...at, forced: ['City administration'] })).toEqual(wayOfABirth(at));
       expect(wayOfABirth({ ...at, kind: 'criminal', forced: ['Royal seat'] })).toEqual(wayOfABirth({ ...at, kind: 'criminal' }));

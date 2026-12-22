@@ -8,8 +8,10 @@
  */
 import { getInstFlags, getPriorities } from '../helpers.js';
 import { rowNameOf } from './seatedRoster.js';
-import { KIND_OF_POWER, boxFor, folkBoxFor, governmentOfBox, governmentOfCrisis } from '../../data/governmentGrid.js';
-import { leaningsThatHold, wayOfABirth } from '../../domain/seat/wayOfRuling.js';
+import { KIND_OF_POWER, WAYS, boxFor, folkBoxFor, governmentOfBox, governmentOfCrisis, wayRowOf } from '../../data/governmentGrid.js';
+import { leaningsThatHold, wayOdds, wayOfABirth } from '../../domain/seat/wayOfRuling.js';
+import { reasonsWorthNaming } from '../../domain/seat/whyThisGovernment.js';
+import { houseThatGivesWay } from '../../domain/seat/houseThatFits.js';
 import { layGovernment } from '../../domain/seat/governmentRecord.js';
 import { defenseFactsOf } from '../../domain/defense/defenseFacts.js';
 import { nativeSemanticName } from '../../domain/content/customContentSemanticAuthority.js';
@@ -48,7 +50,7 @@ export function whatStandsOf({ institutions, config, economicState, crisis }) {
 
 /**
  * The decision, from what the contest told. One roll (`wayOfABirth`), for the standing seat, whatever stands in front of it.
- * @param {{ told: SeatedRoster, tier: string, seed: string|number, config: any, institutions: Array<any>, economicState: any, crisis: string[], past?: ReadonlyArray<import('../../domain/seat/wayOfRuling.js').PastEvent> }} at
+ * @param {{ told: SeatedRoster, tier: string, seed: string|number, config: any, institutions: Array<any>, economicState: any, crisis: string[], past?: ReadonlyArray<import('../../domain/seat/wayOfRuling.js').Leaning> }} at
  * @returns {SeatDecision}
  */
 export function decideTheSeat({ told, tier, seed, config, institutions, economicState, crisis, past = [] }) {
@@ -59,7 +61,9 @@ export function decideTheSeat({ told, tier, seed, config, institutions, economic
   const others = Object.entries(told.own).filter(([p]) => p !== power).map(([, weight]) => Number(weight));
   const leanings = leaningsThatHold({ kind, tier, seat: told.own[power] ?? 0, others, stands: whatStandsOf({ institutions, config, economicState, crisis }), past });
   const forced = institutions.filter((i) => i?.forcedByToggle === true).map((i) => nativeSemanticName(i));
-  const rolled = wayOfABirth({ kind, tier, seed, leanings, forced, facts }) ?? { way: /** @type {const} */ ('council'), share: 0, sex: null, reasons: [] };
+  const rolled = wayOfABirth({ kind, tier, seed, leanings, forced, facts }) ?? { way: /** @type {const} */ ('council'), share: 0, sex: null, bound: true };
+  const row = wayRowOf({ kind, tier, facts }) ?? [];
+  const reasons = rolled.bound ? [] : reasonsWorthNaming({ way: rolled.way, holding: leanings, oddsOfTheWay: (holding) => wayOdds(row, holding)[WAYS.indexOf(rolled.way)] });
   const box = boxFor({ kind, tier, way: rolled.way, share: rolled.share, facts }) ?? folkBoxFor({ tier, way: rolled.way, share: rolled.share, facts });
   /** @param {ReturnType<typeof governmentOfBox>} g the crisis's words about whoever governs are the standing government's */
   const pressed = (g) => ({ ...g, desc: [g.desc, told.said.tail].filter(Boolean).join(' '), modifiers: [...told.said.modifiers] });
@@ -78,7 +82,7 @@ export function decideTheSeat({ told, tier, seed, config, institutions, economic
   return {
     ...standing, from: 'born', power: rowNameOf(power, tier), kind, sex: rolled.sex, officePart: told.officePart,
     crisis: now ? { kind: now.kind, part: told.crisisPart, government: now.government } : null,
-    standing: null, folk, why: { seat: answer.why, way: rolled.reasons }, vacant, captureState: null,
+    standing: null, folk, why: { seat: answer.why, way: reasons }, vacant, captureState: null,
   };
 }
 
@@ -102,4 +106,23 @@ export function layTheSeat(powerStructure, decision) {
     factions: powerStructure.factions.map((/** @type {any} */ f) => (f.isGoverning ? { ...f, power: f.power * (1 - parts) } : f)),
   };
   Object.assign(powerStructure, layGovernment(handed, decision));
+}
+
+/**
+ * THE HOUSE THAT FITS (TWO 8): on the roster, in place, the government house whose words deny the standing government gives
+ * way. The seat is laid before it: a Merchant King's new Royal seat must not hand the town to the Nobility.
+ * @param {Array<any>} institutions the live roster @param {SeatDecision} decision @param {string} tier
+ * @param {(house: { category: string, name: string }) => any} houseFrom the catalogue's row of a house, as this birth writes it, or null where the world's law refuses it
+ * @returns {{ leaves: string, comes: string|null } | null} what changed
+ */
+export function fitTheHouse(institutions, decision, tier, houseFrom) {
+  const standing = decision.standing ?? { kind: decision.kind, government: decision };
+  const native = institutions.filter((i) => nativeSemanticName(i) !== '');
+  const swap = houseThatGivesWay(native.map((i) => ({ name: nativeSemanticName(i), forced: i.forcedByToggle === true || i.source === 'forced' })),
+    { name: standing.government.name, way: standing.government.way, kind: standing.kind }, tier);
+  if (!swap) return null;
+  const at = institutions.findIndex((i) => nativeSemanticName(i) === swap.leaves);
+  const comes = swap.comes === null ? null : houseFrom({ category: 'Government', name: swap.comes });
+  institutions.splice(at, 1, ...(comes ? [comes] : []));
+  return { leaves: swap.leaves, comes: comes ? swap.comes : null };
 }

@@ -57,6 +57,9 @@ const TRANSIENT_PROJECTION_FIELDS = [
   'crisisNote',
 ];
 
+const ROSTER_CHANGED = 'Power intent replay changed the generated faction identity roster. '
+  + 'Only economy-dependent projections may change during finalization.';
+
 // THE UNPINNED SENTINEL. `chooseOrPin` returns the thunk's value only when the key is ABSENT
 // from the bag, and a held power structure is an object a `null`/`undefined` sentinel could
 // collide with; a unique Symbol cannot.
@@ -269,10 +272,7 @@ function assertStableGeneratedRoster(currentFactions, projectedFactions, { keyOf
   const current = factionKeyCounts(kept(currentFactions, projectedFactions), keyOf);
   const projected = factionKeyCounts(kept(projectedFactions, currentFactions), keyOf);
   if (JSON.stringify(current) !== JSON.stringify(projected)) {
-    throw new Error(
-      'Power intent replay changed the generated faction identity roster. '
-      + 'Only economy-dependent projections may change during finalization.',
-    );
+    throw new Error(ROSTER_CHANGED);
   }
 }
 
@@ -327,6 +327,8 @@ export function reconcilePowerStructure(
   const { decide = null, ...projecting } = options;
   const keyOf = rowKeyOf(intent);
   const held = decisionOf(powerStructure);
+  // a seat that stands is held by the row the record names: a mark that moved since the decision is a fault, never an answer
+  if (held && held.power !== powerStructure.governingName) throw new Error(ROSTER_CHANGED);
   const deciding = !held && decide !== null && keyOf === gridRowKey;
   let decision = held;
   if (deciding) {

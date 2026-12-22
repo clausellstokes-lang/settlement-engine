@@ -78,21 +78,16 @@ export const WAY_LEANINGS = Object.freeze({
   lone_tower: [220, 100, 75, 100, 100],
   magic_disaster: [40, 75, 100, 100, 100],
 });
-/** The three readings of the powers' makeup: never two of them. */
-const MAKEUP = Object.freeze(['far_ahead', 'near_equal', 'many_small']);
-
-/** The bounds of the roll: the product of a way's leanings, the least an open way keeps, what a reason must be worth, and
- *  how many are named. */
-const ROLL_BOUNDS = Object.freeze({ least: 0.4, most: 2.5, open: 0.02, reason: 0.02, named: 2 });
+/** The bounds of the roll: the product of a way's leanings, and the least an open way keeps. */
+const ROLL_BOUNDS = Object.freeze({ least: 0.4, most: 2.5, open: 0.02 });
 
 /** @typedef {{ key: string, years?: number }} Leaning  years: how long ago, for a leaning of the past */
-/** @typedef {{ type: string, severity?: string, yearsAgo?: number }} PastEvent */
 /** @typedef {{ walls?: boolean, citadel?: boolean, garrison?: boolean, monsters?: boolean, port?: boolean, crossroads?: boolean, wealth?: boolean, academy?: boolean, loneTower?: boolean }} WhatStands */
 
 /**
  * THE MAKEUP OF THE POWERS, one of three or none: far ahead (the next power has two fifths of the holder's weight or less),
  * many small (five powers or more, the largest at 25.5 in a hundred or less), near equal (the next has three quarters or more).
- * At a birth it is read on the powers' OWN weights; on a page's shares it says whether a stored reason still holds.
+ * It is read on the powers' OWN weights.
  * @param {number} seat the holder's own weight @param {ReadonlyArray<number>} others every other power's
  * @returns {'far_ahead'|'near_equal'|'many_small'|null}
  */
@@ -106,12 +101,10 @@ export function makeupOf(seat, others) {
   return next >= seat * 0.75 ? 'near_equal' : null;
 }
 
-/** The nearest event of the past that one of the tests answers. @param {ReadonlyArray<PastEvent>} past @param {(e: PastEvent) => boolean} test @returns {PastEvent|null} */
-const nearest = (past, test) => past.filter(test).reduce((/** @type {PastEvent|null} */ best, e) => (best === null || (e.yearsAgo ?? 0) < (best.yearsAgo ?? 0) ? e : best), null);
-
 /**
  * Every leaning that holds. Walls and a garrison stand in every city and larger place, so there the citadel speaks for both.
- * @param {{ kind: string, tier: string, seat: number, others: ReadonlyArray<number>, stands: WhatStands, past?: ReadonlyArray<PastEvent> }} of
+ * @param {{ kind: string, tier: string, seat: number, others: ReadonlyArray<number>, stands: WhatStands, past?: ReadonlyArray<Leaning> }} of
+ *   past: what the past says (`seat/pastReasons.js :: pastReasonsOf`)
  * @returns {Leaning[]}
  */
 export function leaningsThatHold({ kind, tier, seat, others, stands, past = [] }) {
@@ -124,16 +117,10 @@ export function leaningsThatHold({ kind, tier, seat, others, stands, past = [] }
     ['port', stands.port], ['crossroads', stands.crossroads], ['wealth', stands.wealth],
     ['academy', mages && stands.academy], ['lone_tower', mages && stands.loneTower && !stands.academy],
   ];
-  /** @type {Array<[string, PastEvent|null]>} */
-  const told = [
-    ['tyranny', nearest(past, (e) => e.type === 'tyranny')],
-    ['siege_held', nearest(past, (e) => e.type === 'external_threat' && e.severity === 'major')],
-    ['magic_disaster', mages ? nearest(past, (e) => (e.type === 'wild_magic' || e.type === 'magical_controversy') && e.severity === 'major') : null],
-  ];
   return [
     ...(makeup ? [{ key: makeup }] : []),
     ...plain.filter(([, holds]) => holds).map(([key]) => ({ key })),
-    ...told.flatMap(([key, e]) => (e ? [{ key, years: Math.max(0, Math.round(e.yearsAgo ?? 0)) }] : [])),
+    ...past.filter((r) => mages || r.key !== 'magic_disaster').map(({ key, years }) => ({ key, years })),
   ];
 }
 
@@ -161,23 +148,6 @@ export function wayOdds(row, leanings) {
   return odds.map((o, i) => (low[i] ? open : (o / kept) * left));
 }
 
-/**
- * The reasons a way may give: the leanings that speak for it, each worth two points of its odds or more, the best two, the
- * stronger first. A steward gives none.
- * @param {ReadonlyArray<number>} row @param {ReadonlyArray<Leaning>} leanings @param {Way} way @returns {Leaning[]}
- */
-export function reasonsFor(row, leanings, way) {
-  if (way === 'steward') return [];
-  const i = WAYS.indexOf(way);
-  const odds = wayOdds(row, leanings)[i];
-  return leanings.filter((l) => factorOf(l, i) > 1)
-    .map((l) => ({ l, worth: odds - wayOdds(row, leanings.filter((x) => x !== l))[i] }))
-    .filter((x) => x.worth >= ROLL_BOUNDS.reason)
-    .sort((a, b) => b.worth - a.worth)
-    .slice(0, ROLL_BOUNDS.named)
-    .map((x) => x.l);
-}
-
 /** The way a government house the maker forced binds, where it is open to the holder; null where none binds.
  * @param {ReadonlyArray<string>} forced @param {ReadonlyArray<number>} row @returns {Way|null} */
 export function wayBoundBy(forced, row) {
@@ -192,7 +162,7 @@ export function wayBoundBy(forced, row) {
  * THE WAY OF A BIRTH, once: the row under its leanings, one number, and the ruler's sex where the box has two forms.
  * @param {{ kind: string, tier: string, seed: string|number, leanings: ReadonlyArray<Leaning>, forced?: ReadonlyArray<string>, facts?: GridFacts }} from
  *   forced: the government houses the maker forced
- * @returns {(RolledWay & { reasons: Leaning[] }) | null} null where the power has no row at that size
+ * @returns {(RolledWay & { bound: boolean }) | null} `bound`: a forced house gave it; null where the power has no row at that size
  */
 export function wayOfABirth({ kind, tier, seed, leanings, forced = [], facts }) {
   const row = wayRowOf({ kind, tier, facts });
@@ -206,17 +176,6 @@ export function wayOfABirth({ kind, tier, seed, leanings, forced = [], facts }) 
   return {
     ...drawn,
     sex: boxHasTwoForms(box) ? (rng.random() < 0.5 ? 'female' : 'male') : null,
-    reasons: bound ? [] : reasonsFor(row, leanings, drawn.way),
+    bound: bound !== null,
   };
-}
-
-/**
- * The reasons of a way with the makeup's struck where the shares a page prints deny it: the shares are written after the
- * roll, and the government does not change for them.
- * @template {{ key: string }} T
- * @param {ReadonlyArray<T>} reasons @param {number} seat @param {ReadonlyArray<number>} others the printed shares @returns {T[]}
- */
-export function reasonsTheSharesBear(reasons, seat, others) {
-  const makeup = makeupOf(seat, others);
-  return reasons.filter((r) => !MAKEUP.includes(r.key) || r.key === makeup);
 }
