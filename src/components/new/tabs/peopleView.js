@@ -176,11 +176,10 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
   const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
   const dispositionShown = disposition.length > 0 && !(temper && norm(disposition.join(', ')) === norm(temper.value)) ? disposition.join(', ') : '';
 
-  // a card's own ties by kind A to Z ("Tie" last), then by the other's name; the ties another holds to them as handed
-  const own = tieLines.filter((t) => t.direction === 'own');
+  // a card's own ties first, then the ties others hold to them; in each run by kind A to Z ("Tie", no kind, last), then by the other's name
   const ties = [
-    ...orderByGroup(own, { nameOf: (t) => t.withName, groupOf: (t) => t.kind || 'Tie', catchAll: ['Tie'] }).flatMap((g) => g.members),
-    ...tieLines.filter((t) => t.direction !== 'own'),
+    ...tiesInOrder(tieLines.filter((t) => t.direction === 'own')),
+    ...tiesInOrder(tieLines.filter((t) => t.direction !== 'own')),
   ];
 
   return {
@@ -189,3 +188,6 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
     standingWords, dispositionShown, dealing, houseMark, publicTraits, compromiseLc, allegiance, allegianceGuild, allegianceHandler,
   };
 }
+
+/** Ties by the kind printed, A to Z (those of no kind last), then by the other person's name. @param {any[]} ties */
+const tiesInOrder = (ties) => orderByGroup(ties, { nameOf: (t) => t.withName, groupOf: (t) => t.kind || 'Tie', catchAll: ['Tie'] }).flatMap((g) => g.members);

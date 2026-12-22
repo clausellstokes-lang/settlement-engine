@@ -259,7 +259,7 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, canAuth
             </div>
           );
         })}
-        <NameOnlyCards kind="npc" cards={npcs} className="lk-people-person" />
+        <NameOnlyCards kind="npc" cards={orderByName(nameOnlyCardsOf('npc', npcs), (card) => nameOnlyOf('npc', card))} className="lk-people-person" />
         {unaffiliates}
       </div>
     </Surface>
@@ -275,3 +275,4 @@ function PersonFold({ folds, summary, open, children }) {
 import { NameOnlyCards, openCardsOf } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import AddMark, { useTownPagesOpen } from '../../townPages/AddMark.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 4: the plus and the adding pages' door; at the end of the file, so no cited line moves
 import DieMark from '../../townPages/DieMark.jsx'; // TOWN SECOND 3, STEP 4 (ii): the die in the head row; at the end of the file, so no cited line moves
+import { orderByName } from '../../../design/organic/lookOrder.js'; import { nameOnlyCardsOf, nameOnlyOf } from '../../../domain/display/nameOnlyCard.js'; // LISTS 2, Part 6; at the end of the file, so no cited line moves
