@@ -160,6 +160,11 @@ export function groupPlotHooksBySourcePage(hooks) {
  */
 
 /**
+ * Where a hook's line stands: the list its thing is in, the thing's place in it, the line's place on the thing.
+ * @typedef {{ kind: 'npc'|'quarrel'|'tension'|'event'|'outlook'|'defense', index: number, line: number }} HookPlace
+ */
+
+/**
  * A normalized dossier plot hook.
  * @typedef {Object} PlotHook
  * @property {string} text
@@ -172,6 +177,8 @@ export function groupPlotHooksBySourcePage(hooks) {
  * @property {'person' | 'tension' | 'history'} [class] the hook's class (PLOT_HOOK_CLASSES)
  * @property {Array<import('../coherence/hookTruth.js').HookParty>} [parties] who or what the hook is between
  * @property {Array<{ kind: string, label: unknown, id: unknown }>} [links]
+ * @property {{ words?: string, gone?: boolean }} [own] the maker's own words in this line's place (QUILLS 1)
+ * @property {HookPlace} [at] where the line stands in the record, where the caller asked (`options.own`)
  * @property {string} [crisis] the crisis kind a crisis hook belongs to (absent on every other hook)
  */
 
@@ -240,6 +247,12 @@ function dedupeHooks(sorted) {
   /** @type {Set<string>} */ const seenFamily = new Set();
   /** @type {PlotHook[]} */ const out = [];
   for (const hook of sorted) {
+    if (hook.own) { // QUILLS 1: the maker's own line leaves only where the same words stand already, never for a likeness
+      if (seenText.has(`own|${hook.text}`)) continue;
+      seenText.add(`own|${hook.text}`);
+      out.push(hook);
+      continue;
+    }
     // A PARTY IS A FACT (PEOPLE-3 HOOKS): a person hook is the hook OF that person, so two
     // representatives whose pools ran dry onto the same authored line are two hooks, each the
     // card's one (the owner's "one plot hook per NPC"); every other hook folds as it always did.
@@ -293,7 +306,7 @@ const FIXED_CONFLICT_HOOK = /^Evidence has surfaced suggesting a third party is 
  * @param {Record<string, unknown>} hook
  */
 function push(out, hook) {
-  const text = normalizePlotHook(hook.text);
+  const text = hook.own ? String(hook.text).trim() : normalizePlotHook(hook.text);
   if (!text) return;
   out.push(/** @type {PlotHook} */ ({
     ...hook,
@@ -327,6 +340,7 @@ function speakHooks(collected, facts, settlement) {
   let keptFoodHook = false;
   const roster = hookPartyRosterOf(settlement);
   for (const hook of collected) {
+    if (hook.own) { out.push(hook); continue; } // QUILLS 1: the maker's own words, as written
     // THE PARTY ARM (PEOPLE-3 HOOKS): a hook about a person not on the roster, or a power that
     // does not exist, is refused before its words are read.
     if (hookPartyViolations(hook.parties, roster).length > 0) continue;
@@ -473,11 +487,13 @@ const CRISIS_LINK_KINDS = new Set(['npc', 'faction']);
 
 /**
  * @param {PlotHookSettlement} [settlement]
- * @param {{ retention?: boolean, gate?: ((text: string, where: { kind: 'npc' } | { kind: 'event', type: unknown }) => string | null) | null }} [options]
+ * @param {{ retention?: boolean, gate?: ((text: string, where: { kind: 'npc' } | { kind: 'event', type: unknown }) => string | null) | null, own?: ((at: HookPlace) => { words?: string, gone?: boolean } | null) | null }} [options]
  *   `gate`: SURVEY S-A-2's re-answer of a stored hook, injected by the caller (none: as handed). `retention: true` engages the HK-2
  *   theme-retention layer (src/domain/dossier/hookRetention.js). It is OFF by
  *   default and every existing caller leaves it off, so this function's output
  *   is byte-identical to its pre-HK-2 output — see the seam note at the tail.
+ *   `own` (QUILLS 1): the maker's word on the line at a place, `{ words }` in its stead, `{ gone }` where it was taken out, null where
+ *   it is the forged one; given, each hook also says where it stands (`at`). A maker's own line passes every gate as written.
  * @returns {PlotHook[]}
  */
 export function collectPlotHooks(settlement = {}, options = {}) {
@@ -486,6 +502,15 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   const facts = settlementHookFacts(settlement);
   const drawConflictHook = createConflictHookDraw(() => factsOf(settlement));
   const powerNames = hookPartyRosterOf(settlement).rosterPowerNames || new Set();
+  const ownOf = typeof options.own === 'function' ? options.own : null;
+  /** The maker's word on a line: the caller's, else the laid record's own (display/makersWords.js). @param {HookPlace} at @param {unknown} words */
+  const mine = (at, words) => (ownOf ? ownOf(at) : isMakersWords(settlement, words) ? { words: String(words) } : null);
+  /** One stored line, the maker's word on it first. @param {HookPlace} at @param {unknown} words @param {(words: unknown) => unknown} said @param {Record<string, unknown>} rest */
+  const pushAt = (at, words, said, rest) => {
+    const own = mine(at, words);
+    if (own?.gone) return;
+    push(hooks, { ...rest, text: own ? own.words : said(words), ...(own ? { own } : {}), ...(ownOf ? { at } : {}) });
+  };
 
   // ── THE CRISIS HOOKS, FIRST (the HOOKS-UNDER-STRESS lane, SOAK-1000 §3) ─────────────────
   // Each active crisis adds the hooks its cast derives (`src/domain/crisis/crisisHooks.js ::
@@ -523,9 +548,8 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   // reader's page; the PDF worker and the Foundry module, handed a record already gated: `display/printRecord.js`).
   const gate = typeof options.gate === 'function' ? options.gate : null;
   const onFinal = (/** @type {unknown} */ text, /** @type {{ kind: 'npc' } | { kind: 'event', type: unknown }} */ where) => (gate && typeof text === 'string' ? gate(text, where) : text);
-  (settlement.npcs || []).forEach((npc) => {
-    (npc.plotHooks || []).forEach((hook) => push(hooks, {
-      text: churchLineShown(onFinal(plotHookText(hook), { kind: 'npc' }), /** @type {never} */ (settlement)), // SOUTH ASIAN BUILD 1, U1: the culture's words
+  (settlement.npcs || []).forEach((npc, index) => {
+    (npc.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'npc', index, line }, plotHookText(hook), (words) => churchLineShown(onFinal(words, { kind: 'npc' }), /** @type {never} */ (settlement)), { // SOUTH ASIAN BUILD 1, U1: the culture's words
       source: npc.name || 'NPC',
       role: officeAsHeld(personShownOf(settlement, npc)) || npc.title || '', // 127-33: the office as printed (the one print door)
       sub: [
@@ -540,19 +564,22 @@ export function collectPlotHooks(settlement = {}, options = {}) {
     }));
   });
 
-  (settlement.conflicts || []).forEach((conflict) => {
+  (settlement.conflicts || []).forEach((conflict, index) => {
     const intensity = conflict.intensity || 'moderate';
     // ONE HOOK PER CONFLICT, CHOSEN (the chair's ruling 3). The two sentences
     // `buildConflictPlotHooks` writes for every conflict in the estate are replaced by one
     // line drawn from this issue's own library, naming both parties and the issue from the
     // record; the writer's FLAG-CONDITIONED hooks are specific already and ride through.
-    const stored = (conflict.plotHooks || []).map((hook) => normalizePlotHook(plotHookText(hook)));
-    const specific = stored.filter((text) => !FIXED_CONFLICT_HOOK.test(text));
-    const texts = specific.length === stored.length
-      ? stored
-      : [...drawConflictHook(conflict), ...specific];
-    texts.forEach((hook) => push(hooks, {
-      text: hook,
+    const stored = (conflict.plotHooks || []).map((hook, line) => {
+      const words = plotHookText(hook);
+      return { line, words, text: normalizePlotHook(words), own: mine({ kind: 'quarrel', index, line }, words) };
+    });
+    const fixed = stored.filter((h) => FIXED_CONFLICT_HOOK.test(h.text));
+    // the drawn line stands in the place of the first of the two; where the maker wrote in either place, theirs stands and none is drawn
+    const draw = fixed.length ? [...drawConflictHook(conflict)] : []; // asked all the same, so no other quarrel's line moves
+    const drawn = fixed.some((h) => h.own) ? [] : draw.map((text) => ({ ...fixed[0], text: String(text) }));
+    const texts = [...drawn, ...stored.filter((h) => h.own || !fixed.includes(h))];
+    texts.forEach((hook) => pushAt({ kind: 'quarrel', index, line: hook.line }, hook.words, () => hook.text, {
       source: (conflict.parties || []).join(' vs ') || 'Conflict',
       role: conflict.issue || '',
       sub: `${intensity} tension`,
@@ -565,11 +592,10 @@ export function collectPlotHooks(settlement = {}, options = {}) {
     }));
   });
 
-  (settlement.history?.currentTensions || []).forEach((tension) => {
+  (settlement.history?.currentTensions || []).forEach((tension, index) => {
     // SW-6 CRISIS-SURFACES (B3): a type the map lacks is titled in words, never its raw key ("corruption_scandal").
     const label = TENSION_LABELS[/** @type {keyof typeof TENSION_LABELS} */ (tension.type)] || titleOfToken(tension.type) || 'Tension';
-    (tension.plotHooks || []).forEach((hook) => push(hooks, {
-      text: plotHookText(hook),
+    (tension.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'tension', index, line }, plotHookText(hook), (words) => words, {
       source: label,
       // Full description — tension prose runs ~95 chars and the role renders
       // small/muted; a hard slice left mid-word fragments ('…resist investi').
@@ -585,10 +611,9 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   // `tension` is a FACT of the tie, not a hook: it renders on the Relationships tab beside
   // its tie, and the Plot Hooks collector no longer repeats it as a card.
 
-  (settlement.economicViability?.plotHooks || []).forEach((hook) => {
+  (settlement.economicViability?.plotHooks || []).forEach((hook, index) => {
     const h = /** @type {{ hook?: unknown, text?: unknown, category?: unknown, severity?: unknown }} */ (typeof hook === 'object' && hook ? hook : { hook });
-    push(hooks, {
-      text: plotHookText(h),
+    pushAt({ kind: 'outlook', index, line: 0 }, plotHookText(h), (words) => words, {
       source: h.category || 'Economy',
       role: '',
       sub: ['high', 'critical'].includes(/** @type {string} */ (h.severity)) ? `${h.severity} severity` : null,
@@ -600,8 +625,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
     });
   });
 
-  (settlement.economicState?.safetyProfile?.plotHooks || []).forEach((hook) => push(hooks, {
-    text: churchLineShown(plotHookText(hook), /** @type {never} */ (settlement)), // SOUTH ASIAN BUILD 1, U1: the culture's words
+  (settlement.economicState?.safetyProfile?.plotHooks || []).forEach((hook, index) => pushAt({ kind: 'defense', index, line: 0 }, plotHookText(hook), (words) => churchLineShown(words, /** @type {never} */ (settlement)), { // SOUTH ASIAN BUILD 1, U1: the culture's words
     source: 'Safety & Crime',
     role: '',
     category: 'safety',
@@ -610,10 +634,9 @@ export function collectPlotHooks(settlement = {}, options = {}) {
     priority: 8,
   }));
 
-  (settlement.history?.historicalEvents || []).forEach((event) => {
+  (settlement.history?.historicalEvents || []).forEach((event, index) => {
     const label = EVENT_LABELS[/** @type {keyof typeof EVENT_LABELS} */ (event.type)] || EVENT_LABELS.political;
-    (event.plotHooks || []).forEach((hook) => push(hooks, {
-      text: onFinal(plotHookText(hook), { kind: 'event', type: event.type }),
+    (event.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'event', index, line }, plotHookText(hook), (words) => onFinal(words, { kind: 'event', type: event.type }), {
       source: `${label} Event`,
       role: event.yearsAgo ? `${event.yearsAgo}y ago` : '',
       sub: event.anchored ? 'Still affecting this settlement' : null,
@@ -690,3 +713,4 @@ export function countPlotHookCategories(hooks = []) {
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
+import { isMakersWords } from '../display/makersWords.js'; // QUILLS 1: a maker's own hook, as written
