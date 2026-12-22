@@ -654,3 +654,15 @@ scopedEnv.test('a refund that is settled later has its row, and the row names th
   await deliver(w, { type: 'refund.updated', object: { id: 're_1', metadata: { purpose: 'settlementforge_unfulfilled_payment' } } });
   assertEquals(w.tables.money_events.map((e) => [e.kind, e.status, e.user_id, e.stripe_session_id, (e.metadata as Row).attempt_id]), [['refund_note', 'refunded', ME, 'cs_owed', 'attempt_1']]);
 });
+
+scopedEnv.test('a row tells the day of the payment, whenever its notice is heard', async () => {
+  const day = (seconds: number) => new Date(seconds * 1000).toISOString();
+  const first = withCode('subscription_create')();
+  await deliver(first, { ...p.bought, created: 1_700_000_000 });
+  const later = withCode('subscription_cycle')();
+  const bill = billed('subscription_cycle');
+  await deliver(later, { ...bill, object: { ...bill.object, status_transitions: { paid_at: 1_700_000_100 } } });
+  const ofItself = reload();
+  await deliver(ofItself, { ...reloaded, object: { ...reloaded.object, created: 1_700_000_200 } });
+  assertEquals([first, later, ofItself].map((w) => w.tables.money_events.map((e) => e.occurred_at)), [[day(1_700_000_000)], [day(1_700_000_100)], [day(1_700_000_200)]]);
+});

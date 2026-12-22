@@ -1780,6 +1780,11 @@ interface MoneyEventRow {
   metadata?: Record<string, unknown>;
 }
 
+/** The day a payment was made, in the payment service's seconds; today where it names none. */
+function dayOfPayment(seconds: number | null | undefined): string {
+  return new Date((seconds ?? Date.now() / 1000) * 1000).toISOString();
+}
+
 /** Upsert one money_events row, deduped on event_key (a replayed webhook re-inserts
  *  nothing). NEVER throws — a mirror-write failure is logged, not propagated. */
 async function writeMoneyEvent(
@@ -1864,6 +1869,7 @@ async function mirrorCheckoutMoneyEvent(
   userId: string | null,
   credits: number,
   standing: ChargeStanding | null = null,
+  paidAt: number | null = null,
 ): Promise<void> {
   try {
     const isSubscription = kind === 'subscription_start' || kind === 'surveyor_start';
@@ -1893,7 +1899,7 @@ async function mirrorCheckoutMoneyEvent(
     await writeMoneyEvent(supabase, {
       event_key: `sess:${session.id}`,
       user_id: userId,
-      occurred_at: new Date().toISOString(),
+      occurred_at: dayOfPayment(paidAt),
       kind,
       amount_cents: typeof session.amount_total === 'number' ? session.amount_total : 0,
       currency: session.currency ?? 'usd',
@@ -1923,7 +1929,7 @@ async function mirrorInvoiceMoneyEvent(
     await writeMoneyEvent(supabase, {
       event_key: `inv:${invoice.id}`,
       user_id: userId,
-      occurred_at: new Date().toISOString(),
+      occurred_at: dayOfPayment(invoice.status_transitions?.paid_at),
       kind,
       amount_cents: typeof invoice.amount_paid === 'number' ? invoice.amount_paid : 0,
       currency: invoice.currency ?? 'usd',
@@ -2922,7 +2928,7 @@ async function handleAutoReloadSucceeded(
   await writeMoneyEvent(supabase, {
     event_key: `pi:${pi.id}`,
     user_id: userId,
-    occurred_at: new Date().toISOString(),
+    occurred_at: dayOfPayment(pi.created),
     kind: 'auto_reload',
     amount_cents: typeof pi.amount_received === 'number' ? pi.amount_received
       : (typeof pi.amount === 'number' ? pi.amount : 0),
@@ -3083,7 +3089,7 @@ async function dispatchStripeEvent(
         });
         if (paidErr) throw new Error(`transfer_case_mark_paid failed: ${paidErr.message}`);
         if (paid?.ok) {
-          await mirrorCheckoutMoneyEvent(supabase, stripeApi, session, 'seat_transfer_payment', session.metadata?.supabase_user_id ?? null, 0);
+          await mirrorCheckoutMoneyEvent(supabase, stripeApi, session, 'seat_transfer_payment', session.metadata?.supabase_user_id ?? null, 0, null, event.created);
         } else {
           // FP-2 (§6.8 family 8): a wrong-state session (aborted/expired, or a stale
           // nominee session superseded by a re-minted one). The seat never moved for THIS
@@ -3296,7 +3302,7 @@ async function dispatchStripeEvent(
       else if (product === 'surveyor') mirrorKind = 'surveyor_start';
       else if (credits > 0) mirrorKind = 'credit_pack';
       if (mirrorKind) {
-        await mirrorCheckoutMoneyEvent(supabase, stripeApi, session, mirrorKind, userId || null, credits, standing);
+        await mirrorCheckoutMoneyEvent(supabase, stripeApi, session, mirrorKind, userId || null, credits, standing, event.created);
       }
       break;
     }
