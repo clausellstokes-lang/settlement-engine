@@ -84,7 +84,8 @@ describe('BAR3-DEFECON batch 1: the safety and food lines read the town they pri
   }, 600_000);
 
   test('NOT C12387: "No single dominant organisation" is not printed beside the one ring; the background line keeps its theft', () => {
-    const lines = crimeLines(town('r2s-occupied-town-1'));
+    // RE-AIMED 2026-12-22 (the grid's law): was r2s-occupied-town-1, which prints no background-crime line now
+    const lines = crimeLines(town('r2s-occupied-town-199'));
     const background = lines.find((l) => l.startsWith('Petty theft, minor fraud, and opportunistic violence are persistent'));
     expect(background, 'the background-crime line prints').toBeTypeOf('string');
     expect(String(background).startsWith(NO_DOMINANT), 'its no-dominant lead').toBe(false);

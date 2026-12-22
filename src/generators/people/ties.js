@@ -146,7 +146,7 @@ export function drawTies(cards, place, rng, only = {}) {
   const tieCount = new Map();
   /** @type {{ order: [any, any] | null }} the tie being written: its two cards in the order its line names them */
   const writing = { order: null };
-  const drawTieProse = createTieProseDraw(forceWordsOf(defenseFactsOf({ institutions })), () => withPairTies(birthFactsOf({ institutions, config, tier, powerStructure: { government } }), tieCount, writing));
+  const drawTieProse = createTieProseDraw(forceWordsOf(defenseFactsOf({ institutions })), () => withPairTies(birthFactsOf({ institutions, config, tier, powerStructure: { government, ...(typeof place?.ruler === 'string' && place.ruler ? { ruler: place.ruler } : {}) } }), tieCount, writing));
   const family = rng.fork(TIES_FORK_LABEL);
   const weightOf = new Map(cast.map((c) => [c, targetWeightOf(c)]));
 

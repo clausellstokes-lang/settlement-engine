@@ -24,11 +24,13 @@ describe('COHERENCE-POWERS-8 · the patronage rows read the styled title', () =>
   // RE-ANCHORED (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal r2r-city-19's people (Grainne
   // Shaughnessy, the lord of Noble Families, is no longer born there); r2r-city-261 is the lowest r2r-city of 300 where a woman
   // whose face is the lord ("the lord" as the minted face's title) is named on the Power tab's rows (was r2r-city-19)
-  it('r2r-city-261: Zona Laenas, the lord of The Highborn Circle, is "the lady" on the Power tab\'s rows', async () => {
+  // RE-AIMED 2026-12-22 (the grid's law): was Zona Laenas; no woman is "the lord" on the rows of an r2r-city of 0..299 born today
+  it('r2r-city-261: Julia Laeva, the lord of The Highborn Circle, is "the lady" on the Power tab\'s rows', async () => {
     await loadGenerationLawPayloads();
-    const s = /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: 'city' }), null, { seed: 'r2r-city-261', customContent: {} }));
-    expect(s.npcs.find((/** @type {any} */ c) => c.name === 'Zona Laenas')?.institution?.title, 'the premise: her face is the lord').toBe('the lord');
-    const hers = faces(dmPowerViewOf(s)).filter((f) => f.name === 'Zona Laenas');
+    // its rule belongs to the seat law before the grid's: a noble power's minted face
+    const s = /** @type {any} */ (generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: 'city' }), _seatLawVersion: 2 }, null, { seed: 'r2r-city-261', customContent: {} }));
+    expect(s.npcs.find((/** @type {any} */ c) => c.name === 'Julia Laeva')?.institution?.title, 'the premise: her face is the lord').toBe('the lord');
+    const hers = faces(dmPowerViewOf(s)).filter((f) => f.name === 'Julia Laeva');
     expect(hers.length).toBeGreaterThan(0);
     for (const f of hers) expect(f.title).toBe('the lady');
     for (const f of faces(dmPowerViewOf(s))) {

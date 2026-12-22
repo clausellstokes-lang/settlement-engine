@@ -20,7 +20,8 @@ const birth = (seed) => {
   const m = seed.match(/^rv[234]-([a-z_+]+)-(thorp|hamlet|village|town|city|metropolis)-(\d+)$/);
   return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[2], selectedStresses: m[1] === 'calm' ? [] : m[1].split('+'), selectedStressesRandom: false }), null, { seed, customContent: {} });
 };
-const SIX = ['rv2-famine-thorp-0', 'rv2-famine-thorp-12', 'rv2-famine-village-0', 'rv2-famine-village-6', 'rv2-famine-village-18', 'rv2-succession_void-hamlet-33'];
+// RE-AIMED 2026-12-22 (the grid's law renamed the seeds): was rv2-famine-thorp-0, -12, rv2-famine-village-0, -6, -18, rv2-succession_void-hamlet-33
+const SIX = ['rv2-famine-thorp-58', 'rv2-famine-thorp-134', 'rv2-famine-village-33', 'rv2-famine-village-38', 'rv2-famine-village-78', 'rv2-succession_void-hamlet-65'];
 const TOWNS = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();

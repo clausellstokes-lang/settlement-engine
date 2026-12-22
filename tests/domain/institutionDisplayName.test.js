@@ -183,11 +183,13 @@ describe('institutionDisplayName — the enumeration is pinned to the catalogue'
     ];
     expect(others.filter((k) => SECOND_PASS.includes(k))).toEqual([...SECOND_PASS].sort());
     expect(others.filter((k) => !SECOND_PASS.includes(k))).toEqual([
+      // rows 533, 535 and 393: nine houses more, a slash read as "and" and a capital on the first word alone
       'Apprenticeship programs', 'Bakers (5-15)', 'Blacksmiths (3-10)', 'Butchers (3-8)', 'Carpenters (5-15)',
-      'Cathedral (10,000+ only)', 'Dream Parlor', 'Dream parlors (high magic)', 'Gates (if walled)', 'Gray market goods', 'Great cathedral', 'International trade center',
+      'Cathedral (10,000+ only)', 'Colosseum/arena', 'Docks/port facilities', 'Dream Parlor', 'Dream parlors (high magic)', 'Druid Circle', 'Elder Grove Council', 'Full religious coverage',
+      'Gates (if walled)', 'Gray market goods', 'Great cathedral', 'International trade center',
       "Lord's reeve", 'Mills (2-5)', 'Monastery or friary',
-      'Multiple criminal factions', 'Multiple theaters', 'Theater', 'Theaters', "Travelers' inn", 'Traveling hedge wizard', 'Traveling performers',
-      'Undead labor', 'Village reeve',
+      'Multiple criminal factions', 'Multiple theaters', 'Palace/government complex', 'Small prison/stocks', 'Theater', 'Theaters', "Travelers' inn", 'Traveling hedge wizard', 'Traveling performers',
+      'Undead labor', 'Village reeve', "Warden's Lodge", 'Weavers/Textile workers',
       'Cordage (specialty)', 'Emergency defense', 'Heavy labor', 'Labor hire', 'Labor placement', 'Laborer hire', 'Organised games', 'Perimeter defense', 'Price stabilisation', 'Seasonal specialties', 'Skilled labor matching', 'Specialty markets', 'Specialty repairs',
     ].sort());
     expect(institutionDisplayName('Multiple criminal factions')).toBe('Rival gangs');

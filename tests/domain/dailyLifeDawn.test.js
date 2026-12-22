@@ -88,7 +88,8 @@ describe('the route on born places (ruling 11): eligible by declared atoms, then
       for (const ref of s.references.filter((r) => r.type === 'institution')) {
         const row = (rec.institutions || []).find((/** @type {any} */ i) => i?.id === ref.id || i?.name === ref.label);
         expect(row && isLiveInstitution(row) && !isHideableHouse(row) && !ACCESS_ONLY.test(String(row.name)), `${seed}: ${ref.label}`).toBe(true);
-        expect(s.text, `${seed}: ${ref.label}`).toContain(`the ${institutionSentenceNoun(ref.label)}`);
+        // RE-AIMED 2026-12-22 (NAMES BUILD 4): the town's culture says its own noun for the house (the door reads the record)
+        expect(s.text, `${seed}: ${ref.label}`).toContain(`the ${institutionSentenceNoun(ref.label, rec)}`);
       }
       // anchored: the same text is pinned live above (`own`, a line of its branch's pool, checked truthy and eligible)
       expect(s.text, seed).not.toMatch(/[()]|\btowns?\b/i);

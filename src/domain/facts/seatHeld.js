@@ -26,7 +26,9 @@ import { seatOfRecord } from '../seat/seatRead.js';
 
 /** @param {unknown} record @returns {string} */
 function governingNameOf(record) {
-  const ps = /** @type {{ powerStructure?: { government?: unknown } } | null} */ (record)?.powerStructure;
+  const ps = /** @type {{ powerStructure?: { government?: unknown, ruler?: unknown } } | null} */ (record)?.powerStructure;
+  // a birth in progress hands the power in the seat beside its government's name (`people/ties.js`): under the grid's law the government is no power
+  if (typeof ps?.ruler === 'string' && ps.ruler) return ps.ruler;
   if (!seatOfRecord(record) && typeof ps?.government === 'string' && ps.government.trim()) return ps.government.trim();
   return nameOf(governingFactionOf(/** @type {import('../rulingPower.js').RulingPowerSettlement} */ (record)));
 }

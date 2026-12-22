@@ -67,6 +67,6 @@ describe('the crisis page names a thorp a thorp', () => {
       name: 'Testholm',
       stress: [{ type: 'succession_void', label: 'Succession Void', cast: { nature: 'social', roles: [], absent: [], stakes: [], levers: [] } }],
     });
-    expect(page[0].line).toBe('Succession Void');
+    expect(page[0].line).toBe('Succession void'); // a crisis's name carries one capital on every page
   });
 });

@@ -116,7 +116,7 @@ beforeAll(async () => {
   const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
   const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
   await dens.loadGenerationLawPayloads();
-  for (const [seed, settType] of [['dp-city-59', 'city'], ['dp-village-5', 'village']]) born.set(seed, pipe.generateSettlementPipeline(dens.birthConfig({ settType }), null, { seed, customContent: {} }));
+  for (const [seed, settType] of [['dp-city-59', 'city'], ['dp-village-5', 'village'], ['dp-village-1', 'village']]) born.set(seed, pipe.generateSettlementPipeline(dens.birthConfig({ settType }), null, { seed, customContent: {} }));
 }, 120_000);
 afterEach(() => { vi.doUnmock('../../../src/data/voices/saidLines.js'); vi.resetModules(); });
 /** @param {Record<string, any>} town @param {any} [said] */
@@ -131,10 +131,11 @@ const lineIn = (/** @type {any} */ pools, /** @type {string} */ id) => Object.va
 const versionPrinted = (/** @type {any} */ line, /** @type {string} */ text) => TEMPERS.find((t) => new RegExp(`^${String(line.versions[t].text).replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\w+\}/g, '.+')}$`).test(text));
 
 describe('THE PLANT: a winning version marked with a word its card does not hold prints nowhere', () => {
-  it('a power\'s winning version, marked with a power word its kind does not hold (dp-city-59, dp-village-5)', async () => {
+  // RE-AIMED 2026-12-22 (the grid's law): dp-village-5 quotes no power now; dp-village-1 is the family's first that does
+  it('a power\'s winning version, marked with a power word its kind does not hold (dp-city-59, dp-village-1)', async () => {
     /** @type {string[]} */ const failures = [];
     // seed-loop: collected — each town runs in its own try (the body awaits, so the sync helper cannot take it); every failure is listed and the whole list asserted after the loop
-    for (const seed of ['dp-city-59', 'dp-village-5']) {
+    for (const seed of ['dp-city-59', 'dp-village-1']) {
       try {
         const town = /** @type {Record<string, any>} */ (born.get(seed));
         const plan = await planOver(town);

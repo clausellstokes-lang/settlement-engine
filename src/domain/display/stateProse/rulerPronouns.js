@@ -20,8 +20,13 @@ export const RULER_SEAMS = Object.freeze([
   'nobody stands against {them}, so',
 ]);
 
+/** "they" takes the plural verb: "what they decide", "they carry", "they have". @param {string} said @returns {string} */
+const withTheyVerbs = (said) => said.replace(/\bthey (generally )?([a-z]+s)\b/g, (_m, adverb, verb) => `they ${adverb ?? ''}${verb === 'has' ? 'have' : verb.replace(/ies$/, 'ys').slice(0, -1)}`);
 /** @param {string} seam @param {{ it: string, them: string, its: string }} words @returns {string} */
-export const seamSaid = (seam, words) => seam.replace(/\{(it|them|its)\}/g, (_m, k) => words[/** @type {'it' | 'them' | 'its'} */ (k)]);
+export const seamSaid = (seam, words) => {
+  const said = seam.replace(/\{(it|them|its)\}/g, (_m, k) => words[/** @type {'it' | 'them' | 'its'} */ (k)]);
+  return words.it === 'they' ? withTheyVerbs(said) : said;
+};
 const IT = Object.freeze({ it: 'it', them: 'it', its: 'its' });
 
 /**

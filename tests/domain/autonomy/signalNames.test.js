@@ -1,6 +1,6 @@
 /** Row 1808: every registered signal has a plain printed name, once in the list. */
-import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
+import { VARIABLE_LABEL } from '../../../src/domain/causalState.js';
 import { signalRegistryEntries, signalName, signalOptionName, signalValueName } from '../../../src/domain/autonomy/index.js';
 
 describe('the names of signals', () => {
@@ -17,9 +17,8 @@ describe('the names of signals', () => {
   });
 
   test('a settlement variable wears the name the settlement page prints', () => {
-    const page = readFileSync('src/components/new/tabs/SubstrateTab.jsx', 'utf8');
     const bands = signalRegistryEntries().filter((e) => e.read.kind === 'causalBand');
     expect(bands).toHaveLength(16);
-    for (const entry of bands) expect(page).toContain(`${entry.read.key}: '${signalName(entry.id)}'`);
+    for (const entry of bands) expect(VARIABLE_LABEL[entry.read.key]).toBe(signalName(entry.id)); // the one list of names the page prints from (row 504)
   });
 });

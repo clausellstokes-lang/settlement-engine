@@ -48,11 +48,13 @@ const pressureTellsCovert = (town) => {
   return covertTies(town).filter((r) => r.npc1Name && r.npc2Name && ps.includes(r.npc1Name) && ps.includes(r.npc2Name));
 };
 
+// RE-AIMED 2026-12-22 (the grid's law): dp-town-128 (was C dp-town-77) and dp-town-90 (was V dp-town-0), the lowest towns that
+// store a covert tie as prominent with the cure's filter taken out.
 /** (a) Measured at 0ec96f13d (`gen/birth-1/d2/`): the births storing a covert prominent tie. */
 const PROMINENT = /** @type {const} */ ([
-  ['C', 'dp-town-77'], ['C', 'dp-city-28'], ['C', 'dp-city-60'], ['C', 'dp-city-72'], ['C', 'dp-city-86'],
+  ['C', 'dp-town-128'], ['C', 'dp-city-28'], ['C', 'dp-city-60'], ['C', 'dp-city-72'], ['C', 'dp-city-86'],
   ['C', 'dp-metropolis-28'], ['C', 'dp-metropolis-46'], ['C', 'dp-metropolis-120'],
-  ['V', 'dp-hamlet-76'], ['V', 'dp-town-0'], ['V', 'dp-city-23'], ['V', 'dp-city-69'], ['V', 'dp-city-92'], ['V', 'dp-city-148'],
+  ['V', 'dp-hamlet-76'], ['V', 'dp-town-90'], ['V', 'dp-city-23'], ['V', 'dp-city-69'], ['V', 'dp-city-92'], ['V', 'dp-city-148'],
   ['V', 'dp-metropolis-78'],
 ]);
 /** (a) The births whose pressure sentence names both ends of a covert tie. */

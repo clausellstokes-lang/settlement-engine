@@ -23,11 +23,12 @@ const account = (s) => governanceAccountOf(s, { primaryStress: resolvePrimaryStr
 
 // [seed, the sentence that must not print, the sentence of the account that still prints]
 const CURED = [
-  ['r2r-city-56', "The Thieves' Guild is at odds with it.", 'The Merchant Guild Council governs Moosdonn.'],
-  ['r2r-metropolis-44', "The Thieves' Guild is at odds with it.", 'The Grand Guild Consortium governs Hajar al-Zagh.'],
-  ['r2r-metropolis-59', "The Thieves' Guild is at odds with it.", 'The Democratic assembly governs Luotang.'], // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same three towns by seed, were Spitzgate, Tallchowk and Dongcheng; point 124: the arrangement the town's id draws
+  // RE-AIMED 2026-12-22 (the grid's law): the criminals' power is Organized Crime, and the lowest cities whose hall keeps the truce are 12 and 72 (were city-56 and metropolis-59, at another rung now)
+  ['r2r-city-12', 'Organized Crime is at odds with it.', 'The City Council governs Lahf al-Jamal.'],
+  ['r2r-metropolis-44', 'Organized Crime is at odds with it.', 'The Arcane Senate governs Hajar al-Z\u0101gh.'],
+  ['r2r-city-72', 'Organized Crime is at odds with it.', 'The Guild Council governs Tabernaeia.'], // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same three towns by seed, were Spitzgate, Tallchowk and Dongcheng; point 124: the arrangement the town's id draws
 ];
-const KEPT = [['r2r-thorp-27', 'The Occupation Authority is at odds with it.']];
+const KEPT = [['r2r-village-13', 'Religion is at odds with it.']]; // RE-AIMED 2026-12-22 (the grid's law): was r2r-thorp-27 and its Occupation Authority, which holds the seat itself now
 const TEXT = new Map();
 beforeAll(async () => {
   await loadGenerationLawPayloads();

@@ -56,7 +56,7 @@ describe('R11 · the Tonight sheet prefers the concrete', () => {
     // the merged tree, soak1k-78's seat still says 'want' with nothing: the frame refusal does not reach this roster.
     // RE-PINNED 2026-12-14 (NAME FORMS BUILD 10, a name pin signed by the seat, N-96 (a)): the same seat, named by the
     // Latin-inspired row (was Geta Aquila); it still says 'want' with nothing.
-    expect(seat).toMatchObject({ name: 'Felix son of Onesimus', says: 'want', line: '' });
+    expect(seat).toMatchObject({ name: 'Steise N\u00ed Donegan', says: 'want', line: '' }); // 2026-12-22: the same seat, the slave revolt's target, in the names of the day
   });
 
   it('soak1k-26 and -55: a crisis target whose own line falls back never voices that crisis\'s secret (F13 target_runs_plot)', () => {

@@ -42,6 +42,8 @@
  * miss, and the failure message names the colliding pair.
  */
 
+import { SEAT_RENAME_SURFACES } from '../../src/domain/seat/governmentNameAside.js';
+import { powerNameRe } from '../helpers/powerNameHeld.js';
 import { describe, expect, test, beforeAll } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { nameOf } from '../../src/domain/rulingPower.js';
@@ -106,12 +108,7 @@ function valuesAtPath(root, path) {
 }
 
 /** The whole-word test the module's own prose substitution uses. */
-function wholeWordRe(name) {
-  return new RegExp(
-    `(?<![\\p{L}\\p{N}\\p{M}_])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}\\p{M}_])`,
-    'u',
-  );
-}
+const wholeWordRe = powerNameRe; // an everyday word that is a power's name is told from the word (tests/helpers/powerNameHeld.js)
 
 /** Values a key-surface path returned that EXACTLY equal `name`. */
 function exactHits(values, name) {
@@ -162,7 +159,7 @@ function walkFactionNamePaths(root, name) {
   return shapes;
 }
 
-const DECLARED_PATHS = new Set(FACTION_RENAME_SURFACES.map(s => s.path));
+const DECLARED_PATHS = new Set([...FACTION_RENAME_SURFACES, ...SEAT_RENAME_SURFACES].map(s => s.path));
 
 /**
  * A crisis cast holding `name` at every faction surface it carries (RUNG1B-F7): a stake

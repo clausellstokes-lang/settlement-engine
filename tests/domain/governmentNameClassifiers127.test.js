@@ -115,6 +115,10 @@ describe('127-31 F3: NO NEW RENAMED-WORD TEST LITERAL WHERE A POWER\'S NAME IS R
     // it may only shrink. A NEW one reds until it reads through governmentMatchName and is listed with its reason.
     const NAME = /\.faction\b|\bnameOf\(|\bfactionName\(|\bnameOfRow\(|\bfactionLabel\(|\b(?:faction|power|governing|gov|seat|rival|holder)(?:\?\.|\.)name\b|\.government\b|\bgovernmentOf\(/;
     const LISTED = Object.freeze({
+      // 2026-12-22, the program's builds since; none tests a government's name
+      [join('src', 'components', 'new', 'tabs', 'powerView.js')]: 1, // the words that say a kind (KIND_SAID_BY), old name and new alike: a kind is printed only where the name does not say it
+      [join('src', 'domain', 'rumors', 'townRumors.js')]: 1, // 'temple': a family of places a rumour is heard at
+      [join('src', 'foundry', 'journalPages.js')]: 1, // 'notableNpcs': the key of a page
       [join('src', 'components', 'new', 'generalDeskRead.js')]: 1,
       [join('src', 'components', 'settlement', 'EventComposer.jsx')]: 3,
       [join('src', 'data', 'boughtHallNames.js')]: 1,

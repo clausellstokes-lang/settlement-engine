@@ -45,12 +45,14 @@ describe('the seventh seat\'s cells: the contradicted sentence does not print, a
   const ROWS = [
     ['rv2-calm-thorp-3', 'Beasts & Monsters', 'nothing organized is kept against it', 'Quiet country and no organized defence, which is all the country asks.'], // 233 rows: Critical, read against the need since P9 (RULING G22): Adequate, so the reassurance is the true line
     ['rv2-calm-thorp-1', 'Beasts & Monsters', 'The watches are thin', 'An embattled region, and only a palisade and a citizen militia to hold it.'], // 96: Critical
-    ['rv2-calm-town-0', 'Invasion & War', 'nobody is organized to man', 'Walls, and a watch to keep them.'], // 86 + 54: a watch stands
+    // RE-AIMED 2026-12-22 (the grid's law): town-0 now holds a garrison, hamlet-12 reads Adequate; the lowest of each family
+    // that prints the twin: town-3 (was town-0), hamlet-20 (was hamlet-12)
+    ['rv2-calm-town-3', 'Invasion & War', 'nobody is organized to man', 'Walls, and a watch to keep them.'], // 86 + 54: a watch stands
     ['rv2-calm-town-7', 'Beasts & Monsters', 'nobody organized to meet it', 'Active frontier, with walls and a watch to meet what comes.'], // 44 + 16: a watch stands
     // TAIL-CORPUS-DEF-5, RE-KEYED BY IDENTITY: 7509b3794 (UPKEEP-13 P4, the chair's ruling (3) of 2026-11-14, people.
     // milPerHead 1) holds rv2-calm-hamlet-1 (34 people) to Weak, where the contradicted clause is true and prints; the
     // nearest town of the same shape that reads Strong behind a palisade and armed townsfolk is rv2-calm-hamlet-12 (88).
-    ['rv2-calm-hamlet-12', 'Invasion & War', 'not enough against an army', 'A palisade and armed townsfolk who know how to hold it.'], // 28: Strong
+    ['rv2-calm-hamlet-20', 'Invasion & War', 'not enough against an army', 'A palisade and armed townsfolk who know how to hold it.'], // 28: Strong
   ];
   test("each cell's town: its twin prints and the contradicted sentence does not", () => {
     for (const [seed, label, cured, twin] of ROWS) {

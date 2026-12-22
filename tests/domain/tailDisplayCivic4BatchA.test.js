@@ -41,7 +41,7 @@ const BENCH = [
   ['r2r-town-1', 'Court + Prison', 'Council bench + Prison'],
   ['r2r-town-16', 'Court only', 'Council bench only'],
   ['r2r-town-6', 'Court only', 'Town hall bench only'],
-  ['r2r-town-54', 'Court + Prison', 'Town hall bench + Prison'],
+  ['r2r-town-149', 'Court + Prison', 'Town hall bench + Prison'], // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-54
 ];
 // V7 [seed, what must not print, what prints instead]
 const GATES = [

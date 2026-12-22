@@ -57,7 +57,8 @@ beforeAll(async () => {
   const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
   const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
   await dens.loadGenerationLawPayloads();
-  for (const [seed, settType] of TOWNS) born.set(seed, pipe.generateSettlementPipeline(dens.birthConfig({ settType }), null, { seed, customContent: {} }));
+  // dp-city-75 stands under the seat law before the grid's: no dp-city of 0 to 199 born today has a smuggler for its liar
+  for (const [seed, settType] of TOWNS) born.set(seed, pipe.generateSettlementPipeline({ ...dens.birthConfig({ settType }), ...(seed === 'dp-city-75' ? { _seatLawVersion: 2 } : {}) }, null, { seed, customContent: {} }));
 }, 300_000);
 
 const liarQuote = (/** @type {Record<string, any>} */ s) => [...voicePlanOf(structuredClone(s), { audience: OWNER_AUDIENCE }).quotes.values()].find((q) => q.liar) || null;

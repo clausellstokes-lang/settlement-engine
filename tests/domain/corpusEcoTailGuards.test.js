@@ -63,7 +63,8 @@ const GONE = [
   // RE-KEYED BY IDENTITY 2026-11-22 (point 89, e7096fe96: BUILD-1 13c57d9f6 with its cure 588967385, the pool's appended members): eligible 1,2 -> 1,2,4..8; the appended v8 takes the draw, the old words still gone: prints v2 -> v8.
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 8 -> 6, the cured words still not drawn
   { seed: 'r2r-thorp-17', pool: 'DS-ECO-12::INCOME MIX: one source carries the town', gone: /depends on one trade/, prints: 6, why: 'an isolated thorp under a famine, no trade either way: "depends on one trade" (B03337; v2 now "one source of income")' },
-  { seed: 'r2r-hamlet-1', pool: 'DS-ECO-12::INCOME MIX: a criminal line is present', gone: /honest traders compete/, prints: 2, why: 'no market: "honest traders compete against it" where no market stands (18271; v2 now claims no traders)' },
+  // RE-AIMED 2026-12-22 (the grid's law): the lowest r2r hamlet with a criminal line and no market is 17 and draws v1, was hamlet-1 and v2
+  { seed: 'r2r-hamlet-17', pool: 'DS-ECO-12::INCOME MIX: a criminal line is present', gone: /honest traders compete/, prints: 1, why: 'no market: "honest traders compete against it" where no market stands (18271; v2 now claims no traders)' },
   // TAIL-CLOSE-SWEEP-C (2026-11-15): RE-KEYED by identity from r2r-city-19: 9cc8c6826 (TAIL-DEFECON-5 R2, one shadow figure, a DECLARED
   // MOVE) holds its smuggling row at the capture, 23%: its leader passed 20 and it reads "two or three sources" now. r2r-city-18 is the case: a city, a leader at 19%, v1 drawn
   // RE-KEYED BY IDENTITY 2026-12-21 (INCOME SHARES 3, the owner's ordered rule: the reckoner lays the income shares): r2r-city-18's
@@ -306,7 +307,7 @@ const KEEP = [
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v2 no longer draws at r2r-thorp-21; r2r-thorp-9 is the first town of its case where it does
   { seed: 'r2r-thorp-9', pool: 'DS-ECO-1::COMBINATION C5: a low rung on a narrow approach', keep: 2, text: /feeds it and no more/, why: 'food secure, no siege' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v1 no longer draws at r2r-metropolis-4; r2r-metropolis-62 is the first town of its case where it does
-  { seed: 'r2r-metropolis-62', pool: 'DS-ECO-6::TIER: a large share off the books (≥30)', keep: 1, text: /^A large share of what \{settlement\} earns/, why: 'the stem' },
+  { seed: 'r2r-metropolis-76', pool: 'DS-ECO-6::TIER: a large share off the books (≥30)', keep: 1, text: /^A large share of what \{settlement\} earns/, why: 'the stem' },
   { seed: 'r2r-city-17', pool: 'DS-ECO-6::TIER: significant off-book activity (≥15)', keep: 1, text: /^A real portion of \{settlement\}'s trade/, why: 'the stem' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v1 no longer draws at r2r-hamlet-1; r2r-hamlet-0 is the first town of its case where it does
   { seed: 'r2r-hamlet-0', pool: 'DS-ECO-6::TIER: minor shadow activity (≥3)', keep: 1, text: /^Some of \{settlement\}'s trade is done out of sight/, why: 'the stem' }, // re-keyed by identity, BAR2-CORPUS (2026-11-15): v1 reworded (C14631: "too little to change" where the shadow income is a seventh or more)
@@ -395,6 +396,9 @@ const CONSTRUCTED = {
     return { ...t, economicState: { ...t.economicState, primaryImports: [...(t.economicState?.primaryImports || []), 'Livestock'] } };
   },
   'r2r-village-4 · nothing brought in': livestockNeeded,
+  // 2026-12-22 (the grid's law): no thorp, hamlet or village of some nine hundred births sells three tenths off the books, so the
+  // row's own hamlet (no market, no office) carries that share
+  'r2s-insurgency-hamlet-0': (town) => ({ ...town, economicState: { ...town.economicState, safetyProfile: { ...town.economicState?.safetyProfile, blackMarketCapture: 31 } } }),
 };
 /** @param {{ seed: string, as?: string }} row @returns {string} the key of the row's read */
 const readKey = (row) => (row.as ? `${row.seed} · ${row.as}` : row.seed);

@@ -38,12 +38,14 @@ beforeAll(async () => {
   // hxd-town-6 by RUMORS REDESIGN 1, whose dead wrong matters moved, to hxd-town-34; by RUMORS REDESIGN 3, whose rumors
   // were dealt on the stored seed, to hxd-town-4; and by RUMORS REDESIGN 4, whose rumors are dealt through the one door:
   // hxd-town-34 is the first of hxd-town-0 on to quote one)
-  born.push({ seed: 'hxd-town-34', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'hxd-town-34', customContent: {} }) });
+  // RE-AIMED 2026-12-22 (the grid's law): of hxd-town-0 on, 112 is the first to quote one, a dead wrong debt whose maker's line opens
+  // with the one named, and 131 the next; they stand for hxd-town-34 and wd-town-1303
+  born.push({ seed: 'hxd-town-131', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'hxd-town-131', customContent: {} }) });
   // a birth whose page quotes a whisper of a dead wrong debt, whose maker's line opens with the one named (RUMORS REDESIGN
   // 2: measured, the first of wd-<tier>-0 to -284 to quote one; RUMORS REDESIGN 3, the rumors dealt on the stored seed:
   // wd-town-936, the first of wd-town-0 to -1199; RUMORS REDESIGN 4, the rumors dealt through the one door: wd-town-1303,
   // the first of wd-town-0 on)
-  born.push({ seed: 'wd-town-1303', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'wd-town-1303', customContent: {} }) });
+  born.push({ seed: 'hxd-town-112', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'hxd-town-112', customContent: {} }) });
 }, 240_000);
 
 const COLD_TIES = ['rival', 'enemy', 'political'];

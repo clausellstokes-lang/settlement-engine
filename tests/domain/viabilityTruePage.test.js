@@ -335,7 +335,8 @@ describe('SURVEY S-B2: the solvency slots beside a place debt, and beside nothin
     // RE-POINTED by RULING 122-B-5 at the merge of points 122 and 123: C dp-thorp-8 and dp-town-48 and V dp-village-6 owed by the
     // Debt Crisis hook alone, which is no debt in force; they leave the list (the line's 122-B-4 block pins that C's two owe for no
     // one; V dp-village-6 now prints C3 v1, a margin line beside no debt).
-    const OWE = ['C:dp-thorp-0', 'C:dp-thorp-29', 'C:dp-town-83', 'C:dp-town-133', 'V:dp-city-2'];
+    // RE-AIMED 2026-12-22 (the grid's law): C dp-town-133 owes no one now; the family's first town that owes, dp-town-13
+    const OWE = ['C:dp-thorp-0', 'C:dp-thorp-29', 'C:dp-town-83', 'C:dp-town-13', 'V:dp-city-2'];
     const got = OWE.map((key) => { const s = born(key); const r = slots(s); return [key, owesDebtShown(s), Object.values(r).filter((v) => SOLVENT.has(v) || v === 'EMPTY')]; });
     expect(got).toEqual(OWE.map((key) => [key, true, []]));
   }, 240000);

@@ -43,8 +43,8 @@ const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', mon
 /** The census's own configuration of a seed (CENSUS-2 seedcfg.mjs: r2r-<size>-n calm-random, r2s-<stress>-<size>-n). @param {string} seed */
 const cfgOf = (seed) => {
   const m = /^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/.exec(seed);
-  if (m) return birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] });
-  return birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] });
+  if (m) return { ...birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] }), _seatLawVersion: 2 }; // its rule belongs to the seat law before the grid's
+  return { ...birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }), _seatLawVersion: 2 };
 };
 
 /** A label a sentence cannot hold: the catalogue's slashed and bracketed power names. */
@@ -55,12 +55,13 @@ const LABEL = /Military\/Guard|Monster Hunters \/ Adventurers|\((?:Senior Line|R
 /** seed -> what the town printed at 30b03024f with the label: [goal, quarrel, quarrel hook, standing, crisis note] lines. */
 const TOWNS = {
   'r2r-town-39': 'goal, quarrel, standing',
-  'r2s-wartime-metropolis-1': 'goal, quarrel, quarrel hook, standing (a war)',
+  'r2s-wartime-metropolis-2': 'goal, quarrel, quarrel hook, standing (a war)',
   'r2r-metropolis-8': 'goal, quarrel (Noble Claimant (Senior Line) / (Reform Line))',
   'r2r-metropolis-33': 'goal (Crown Creditors (Noble Coalition))',
   // RE-ANCHORED 2026-12-21 (the births re-deal the same seed; the chair's ruling D): metropolis-0 no longer names the
   // Neutrals in a sentence; the first of r2s-politically_fractured-metropolis 0 to 119 that does is metropolis-48 (a quarrel)
-  'r2s-politically_fractured-metropolis-48': 'quarrel (Third Bloc (Neutrals))',
+  // RE-AIMED 2026-12-22 (the ties and the names moved): metropolis-81, was metropolis-48
+  'r2s-politically_fractured-metropolis-81': 'quarrel (Third Bloc (Neutrals))',
   'r2r-hamlet-27': 'crisis note (a hamlet)',
   'r2s-famine-village-1': 'crisis note (a famine)',
   'r2r-hamlet-18': 'a patron line and the people headline (the PDF and the Foundry lede: "..., second of ..., carries the most weight"); the DM view: "holds a third share in ..., and that lends ..."; 56 souls, the smallest)',
@@ -73,7 +74,7 @@ const TWIN = 'r2r-village-18';
 
 /** The towns whose witness is the label "Military/Guard" printed by a reader of the record (the DM view, the people
  * headline): each read as the town stored before the simpler names. */
-const STORED_BEFORE = new Set(['r2r-hamlet-27', 'r2r-hamlet-18', 'r2r-city-18', 'r2s-famine-village-1']);
+const STORED_BEFORE = new Set(['r2s-wartime-metropolis-2', 'r2r-hamlet-27', 'r2r-hamlet-18', 'r2r-city-18', 'r2s-famine-village-1']);
 /**
  * A town as one stored before the simpler names: born now, then every string on the record that is exactly a simpler
  * base name written back as the old name the birth wrote for it (BASE_POWER_RENAMES read in reverse; "Nobility" by the
@@ -119,6 +120,7 @@ const FAMINE = 'r2s-famine-village-1';
  * written again by the writers that write them at birth: the quarrels (`generateConflicts`, on the town's own powers,
  * ties and cast), the goals (`dealGoals`, over the new quarrels), the standings (`settleStandingToRoster`, from the born
  * roster to the stored one). Each draw is on the witness's own stream. No sentence is written by the test.
+ * RE-AIMED 2026-12-22 (the ties and the names moved): r2s-wartime-metropolis-2 read as stored before, whose headline names the Guard.
  * r2s-wartime-metropolis-1 has no such witness: its quarrels are drawn over the three pairs its rival ties cross most
  * (the draw's cap), and both pairs of the Guard hold one tie each and rank fourth and fifth, so no quarrel names it.
  * @param {string} seed @param {any} born the town born now @param {any} s the same town read as stored before

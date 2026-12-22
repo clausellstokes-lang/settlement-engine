@@ -38,16 +38,18 @@ export const NAMES_A_PERSON = Object.freeze({
 /** @typedef {Readonly<{ it: string, them: string, its: string, itself: string }>} PersonWords `it` the subject, `them` the object */
 const HER = Object.freeze({ it: 'she', them: 'her', its: 'her', itself: 'herself' });
 const HIM = Object.freeze({ it: 'he', them: 'him', its: 'his', itself: 'himself' });
+/** The one in the seat is shown and the sex is not known. */
+const THEM = Object.freeze({ it: 'they', them: 'them', its: 'their', itself: 'themselves' });
 
 /** @param {unknown} name @returns {boolean} */
 export const governmentNamesAPerson = (name) => Object.hasOwn(NAMES_A_PERSON, String(name ?? ''));
 
-/** The words for a government that names a person; null for every other, and where the sex is not known. @param {unknown} name @param {unknown} [seated] the sex of the one in the seat @returns {PersonWords | null} */
+/** The words for a government that names a person; null for every other, and where nobody is seen in the seat. @param {unknown} name @param {unknown} [seated] the sex of the one in the seat, 'unsaid' where they are shown without it @returns {PersonWords | null} */
 export function governmentPersonOf(name, seated = null) {
   if (!governmentNamesAPerson(name)) return null;
   const said = NAMES_A_PERSON[String(name)];
   const sex = said === 'either' ? seated : said;
-  return sex === 'female' ? HER : sex === 'male' ? HIM : null;
+  return sex === 'female' ? HER : sex === 'male' ? HIM : sex ? THEM : null;
 }
 
 /**

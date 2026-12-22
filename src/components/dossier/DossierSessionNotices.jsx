@@ -90,7 +90,7 @@ export default function DossierSessionNotices({
           renamed proper noun, overwritten user edit) so the DM sees the AI output
           isn't safe to ship without inspection. */}
       {showNarrative && (
-        <AiOverlayViolations violations={violations} onDismiss={onDismissViolations} />
+        <AiOverlayViolations violations={violations} settlement={settlement} onDismiss={onDismissViolations} />
       )}
       {/* THE NARRATED PAGE DRAWS THE COPY MADE WHEN IT WAS NARRATED (sheet 10, row 1182): what was added since stands on the
           simulated page alone, and this line says where, in the page's own ink. */}
@@ -102,7 +102,7 @@ export default function DossierSessionNotices({
       {/* What changed in the most recent regenerate — visible regardless of
           narrative mode so the DM can audit engine-side decisions independently
           of AI prose. */}
-      <RegenerationDeltaCard delta={regenDelta} onDismiss={onDismissRegenDelta} />
+      <RegenerationDeltaCard delta={regenDelta} settlement={settlement} onDismiss={onDismissRegenDelta} />
     </div>
   );
 }

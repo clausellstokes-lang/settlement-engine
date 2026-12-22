@@ -202,11 +202,11 @@ describe('PowerTab — every house backs a power (X-45)', () => {
     const council = cardOf('Town Council');
     const councilDetail = detailOf(council);
     expect(within(councilDetail).getByText('Hermit shrine')).toBeTruthy();
-    expect(within(councilDetail).getByText('Docks and port facilities')).toBeTruthy();
+    expect(within(councilDetail).getByText('Docks and wharves')).toBeTruthy();
     for (const why of [SUPPORT_BASIS.default, SUPPORT_BASIS.aligned.government]) expect(within(councilDetail).queryAllByText(why)).toHaveLength(0); // anchored: both houses are read above (row 1081)
     const guild = cardOf('Merchant Guild');
     const guildDetail = detailOf(guild);
-    expect(within(guildDetail).getByText('Docks and port facilities')).toBeTruthy();
+    expect(within(guildDetail).getByText('Docks and wharves')).toBeTruthy();
     expect(within(guildDetail).queryByText('Hermit shrine')).toBeNull(); // anchored: the shrine is under the seat above
   });
 });

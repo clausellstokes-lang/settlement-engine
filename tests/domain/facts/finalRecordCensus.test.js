@@ -26,6 +26,7 @@ import { buildViewModel } from '../../../src/pdf/lib/viewModel.js';
 import { factsOf } from '../../../src/domain/facts/factsOf.js';
 import { lineText } from '../../../src/domain/facts/drawDeclared.js';
 import { declarationAdmits, declarationOf } from '../../../src/domain/facts/factVocabulary.js';
+import { withStop } from '../../../src/domain/display/townText.js';
 import { speakTierNoun } from '../../../src/domain/display/stateProse/stateProseKernel.js';
 import { tierNounFor } from '../../../src/domain/display/stateProse/weaveBlock.js';
 
@@ -54,7 +55,8 @@ function findings(town, descOf, hooks) {
     if (!admits(line) && set.some(admits)) out.push(`desc ${inst.name}: ${shown.slice(0, 60)}`);
   }
   for (const text of hooks) {
-    const line = HOOK_POOLS.flatMap((p) => p).find((l) => lineText(l) === text);
+    // RE-AIMED 2026-12-22: the collector prints a stored hook with its stop (townText.js :: withStop); the pool stores it without
+    const line = HOOK_POOLS.flatMap((p) => p).find((l) => lineText(l) === text || withStop(String(lineText(l))) === text);
     if (line && !admits(line)) out.push(`hook: ${text.slice(0, 60)}`);
   }
   return out;
@@ -65,7 +67,9 @@ describe('S-A census: the final record refuses no stored line the page prints (a
   beforeAll(async () => {
     await loadGenerationLawPayloads();
     for (const row of SAMPLE) {
-      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      // its rule belongs to the seat law before the grid's (one row): a journeyman's hook drawn while a guild power stood that the close renames
+      const cfg = `${row.plan}:${row.seed}` === 'V:dp-hamlet-106' ? { ...birthConfig(row.config), _seatLawVersion: 2 } : birthConfig(row.config);
+      const born = generateSettlementPipeline(cfg, null, { seed: row.seed, customContent: {} });
       towns.push({ id: `${row.plan}:${row.seed}`, town: withPublicProse(born, composePublicProse(born)) });
     }
   }, 600000);

@@ -71,8 +71,8 @@ const rowOf = (s, id) => s.powerStructure.factions.findIndex((/** @type {any} */
 /** @type {Record<string, any>} */ const born = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  born['C dp-town-14'] = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-14', customContent: {} });
-  born['V dp-city-32'] = generateSettlementPipeline(birthConfig({ ...V_CITY }), null, { seed: 'dp-city-32', customContent: {} });
+  born['C dp-town-14'] = generateSettlementPipeline({ ...birthConfig({ settType: 'town' }), _seatLawVersion: 2 }, null, { seed: 'dp-town-14', customContent: {} }); // its rule belongs to the seat law before the grid's
+  born['V dp-city-32'] = generateSettlementPipeline({ ...birthConfig({ ...V_CITY }), _seatLawVersion: 2 }, null, { seed: 'dp-city-32', customContent: {} });
 }, HEAVY);
 
 /** a capitalised word that opens a person's goal and is no entity's name, nor in one (124e-19's common word) @param {any} rec */

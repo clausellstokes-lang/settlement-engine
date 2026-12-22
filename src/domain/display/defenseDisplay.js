@@ -928,9 +928,9 @@ function headedPowerAmongRivals(row, settlement) {
     .some((/** @type {{ power?: unknown, rank?: unknown } | null} */ m) => m?.power === name && m?.rank === 1));
   if (!name || !headed) return row;
   const held = /** @type {{ powerLabel?: unknown } | null | undefined} */ (rings[0])?.powerLabel === 'Suppressed' ? 'is held down, keeping what routes it can' : 'holds routes and territories';
-  return Object.freeze({ ...row, note: `The ${powerNameAfterArticle(name)} answers to one head and ${held}, but rival gangs contest its ground: nobody rules all the crime here.` });
+  return Object.freeze({ ...row, note: `${powerNameWithArticle(name, true)} answers to one head and ${held}, but rival gangs contest its ground: nobody rules all the crime here.` });
 }
-import { powerNameAfterArticle } from './powerSentenceName.js';
+import { powerNameWithArticle } from './powerSentenceName.js';
 import { weighedRecord } from '../seat/governmentRecord.js';
 
 // ─── TAIL-CLOSE-SRC-5 (SR5 (b)): A RUINED HOUSE IS NO FORCE THE TOWN FIELDS (at the end of the file, so no line above moves) ───

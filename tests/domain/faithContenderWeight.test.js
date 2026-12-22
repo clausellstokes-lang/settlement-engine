@@ -42,7 +42,8 @@ const rows = [];
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const seed of SEEDS) {
-    const s = generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} });
+    // its rule belongs to the seat law before the grid's: the religious contender beside a governing power that is the government
+    const s = generateSettlementPipeline({ ...cfgFor(seed), _seatLawVersion: 2 }, null, { seed, customContent: {} });
     const reading = faithReadingOf(s);
     const f = reading.religiousFaction;
     const others = (s.powerStructure?.factions || []).filter((x) => (x?.faction || x?.name) !== f?.name);

@@ -37,8 +37,9 @@ const CLEARED = /takes orders from the criminals|gives [^.]* its orders/;
 const FIRST = /^Nobody at the head of .+ answers to a criminal house, and no criminal power here is strong enough to push it\.$/;
 /** seed -> [what the page says beside the hall line at 0ea65f574, the town's crime structure (factsOf(record).crime)] */
 const OUTSIDE = {
-  'r2s-occupied-town-1': ['occupied', 'organized'], // the reader's own; the smallest size the second line reaches under an occupation
-  'r2s-occupied-city-1': ['occupied', 'organized'],
+  // RE-AIMED 2026-12-22 (the grid's law): were the reader's r2s-occupied-town-1 and -city-1 (the guard r2r-city-0 below likewise)
+  'r2s-occupied-town-0': ['occupied', 'organized'], // the smallest size the second line reaches under an occupation
+  'r2s-occupied-city-0': ['occupied', 'organized'],
   'r2s-occupied-metropolis-0': ['occupied', 'organized'], // the largest
   // TAIL-POWERS-B-5, RE-KEYED BY IDENTITY: a DECLARED MOVE of the defence display (82e8fab6e W2-C-LEAVES-3, 0044e4f84
   // W2-C-LEAVES-11: the roster's "Multiple criminal factions" with no criminal seat and no thieves' guild is rival rings,
@@ -50,7 +51,7 @@ const OUTSIDE = {
   // (semi-organized), is metropolis-6 (6 9 10 13 19 of 200; 15 holds a syndicate)
   'r2s-infiltrated-metropolis-6': ['Vulnerable (decisions shaped from outside)', 'semi-organized'],
 };
-const GUARD = ['r2r-city-0', 'r2r-town-44']; // calm syndicate towns: the line still clears the three
+const GUARD = ['r2r-city-1', 'r2r-town-44']; // calm syndicate towns: the line still clears the three
 
 /** @type {Record<string, any>} */
 const births = {};

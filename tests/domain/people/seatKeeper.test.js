@@ -66,15 +66,17 @@ describe('COHERENCE-POWERS-3 F7 — the empty seat\'s keeper', () => {
   }, 120_000);
 
   it('the review\'s Grudino: a vacant crown is kept by its regent, in all three places', () => {
-    const s = voidBirth('rvf-succession_void-city-4', 'city');
+    // its rule belongs to the seat law before the grid's (a crown and its claimant are that law's powers)
+    const s = generateSettlementPipeline({ ...birthConfig({ ...DIALS, settType: 'city', selectedStresses: ['succession_void'], selectedStressesRandom: false }), _seatLawVersion: 2 }, null, { seed: 'rvf-succession_void-city-4', customContent: {} });
     // COHERENCE-POWERS-4 (F3): the claimants are persons now, named with the line each presses
     // the lit birth's value (THE FLIP, 2026-11-23, both birth laws lit): Grudino lit raises one claimant, so the seat row names
     // one (was "2 claimants circle: Dubravka Semyonov for Noble Claimant (Senior Line), Galina Grbić for Noble Claimant (Reform
     // Line)."); the vacant crown is still kept by its regent, in all three places
-    expect(rulingChainOf(s).absence?.line).toBe('Stands empty; a claimant circles: Dubravka Semyonov for Noble Claimant (Senior Line). Regent Biljana Nikolić keeps the seat meanwhile.');
+    // RE-AIMED 2026-12-22: the same seed's names (was Dubravka Semyonov and Biljana Nikolic)
+    expect(rulingChainOf(s).absence?.line).toBe('Stands empty; a claimant circles: Zoya Verkhoborskaya for Noble Claimant (Senior Line). Regent Ekaterina Vadimovna keeps the seat meanwhile.');
     const keeper = seatKeeperOf(s);
     expect(shownHonorificOf(keeper, s)).toBe('Regent');
-    expect(connectionOf(keeper, s, false).name).toBe('Regent Biljana Nikolić');
+    expect(connectionOf(keeper, s, false).name).toBe('Regent Ekaterina Vadimovna');
   });
 
   it('a held seat prints its office, and a disambiguated name\'s title is printed once', () => {

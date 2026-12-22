@@ -40,6 +40,7 @@ import { governingFactionOf } from '../rulingPower.js';
 const bareWant = (v) => (typeof v === 'string' ? v : '').replace(/\s+/g, ' ').trim().replace(/[.!?]$/, '').toLowerCase();
 import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js'; import { heldCardLine } from '../../data/people/personMention.js'; // E8b: a crisis secret matched as drawn
 import { migrationDirectionOf } from '../crisis/migrationDirection.js';
+import { CRISIS_ROLE_LABEL } from '../crisis/crisisCast.js';
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 import { printedRuleNameOf } from '../seat/seatRead.js';
 
@@ -172,11 +173,7 @@ function templatePattern(text) {
 }
 
 /** The cast role behind a printed label (`CRISIS_ROLE_LABEL`, read back). */
-const ROLE_OF_LABEL = Object.freeze(/** @type {Record<string, string>} */ ({
-  'bears the brunt': 'brunt', 'holds the lever': 'lever', 'exploits it': 'exploiter', 'takes the fall': 'scapegoat',
-  instigator: 'instigator', target: 'target', wavers: 'waverer', collaborates: 'collaborator', defends: 'defender',
-  'would treat': 'treater', "the occupier's local face": 'face', profits: 'profiteer', 'has a voice in it': 'voice',
-}));
+const ROLE_OF_LABEL = Object.freeze(/** @type {Record<string, string>} */ (Object.fromEntries(Object.entries(CRISIS_ROLE_LABEL).map(([role, label]) => [label, role]))));
 
 /** The governing house's own plotting sentence (the Power desk's institutional-insurgency vignette). */
 const MEETING_AGAINST = / is conducting meetings with people who should not be meeting privately\./;

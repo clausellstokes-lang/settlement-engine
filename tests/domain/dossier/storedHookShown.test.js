@@ -4,7 +4,7 @@
  * session sheet); no birth moves. Named towns of `docs/chair/2026-11-27/eleventh/survey/final/MEASURE.md` (B):
  *   C:dp-hamlet-26  "Someone is sabotaging both guilds…" (needs `guild`), drawn while the Merchant Guilds power stood;
  *                   the close renamed it, and the Overview prints "a market, no guild";
- *   V:dp-town-107   a loyalty hook that needs `population: ≥ middling`, drawn before the population settled below it.
+ *   V:dp-town-582   (first of the row dp-town-107's config, 2026-12-22) a loyalty hook that needs `population: ≥ middling`, drawn before the population settled below it.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import TOWNS from '../../fixtures/surveyFinalTowns.json';
@@ -18,14 +18,17 @@ import { printRecordOf } from '../../../src/domain/display/printRecord.js';
 import { buildViewModel } from '../../../src/pdf/lib/viewModel.js';
 import { factsOf } from '../../../src/domain/facts/factsOf.js';
 import { plotHookText } from '../../../src/lib/proseSeams.js';
+import { withStop } from '../../../src/domain/display/townText.js';
 
 /** @param {string} plan @param {string} seed */
-const bornTown = (plan, seed) => {
+const bornTown = (plan, seed, as = seed) => {
   const row = TOWNS.find((t) => t.plan === plan && t.seed === seed);
-  const town = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const town = generateSettlementPipeline(birthConfig(row.config), null, { seed: as, customContent: {} });
   return withPublicProse(town, composePublicProse(town));
 };
 const GUILD_HOOK = 'Someone is sabotaging both guilds to destabilize the market for a third party';
+// RE-AIMED 2026-12-22: the collector now prints a stored hook with its stop (townText.js :: withStop); the record stores it without
+const GUILD_PRINTED = withStop(GUILD_HOOK);
 const LOYALTY_HOOK = /^Three guards have gone missing in the same district on night patrol/;
 const LOYALTY_IN_TEXT = /Three guards have gone missing in the same district on night patrol/; // unanchored: for a chapter read as JSON
 const texts = (hooks) => hooks.map((h) => h.text);
@@ -35,7 +38,8 @@ describe('S-A site 2: a stored hook re-answered on the final record', () => {
   beforeAll(async () => {
     await loadGenerationLawPayloads();
     hamlet = bornTown('C', 'dp-hamlet-26');
-    town = bornTown('V', 'dp-town-107');
+    // RE-AIMED 2026-12-22 (the grid's law): was dp-town-107, which no longer stores the loyalty hook; dp-town-582 does, under the same row
+    town = bornTown('V', 'dp-town-107', 'dp-town-582');
     before = JSON.stringify([hamlet, town]);
   }, 120000);
 
@@ -46,11 +50,11 @@ describe('S-A site 2: a stored hook re-answered on the final record', () => {
   });
 
   it('THE OWNER\'s Plot Hooks: the guild hook is gone (every hook of its pool needs a guild), the loyalty hook takes the next admitted line', () => {
-    expect(texts(collectPlotHooksShown(hamlet))).not.toContain(GUILD_HOOK); // anchored: NOT VACUOUS above stores it, and the ungated collector prints it (the shared-page case)
+    expect(texts(collectPlotHooksShown(hamlet))).not.toContain(GUILD_PRINTED); // anchored: NOT VACUOUS above stores it, and the ungated collector prints it (the shared-page case)
     const shown = texts(collectPlotHooksShown(town));
     expect(shown.some((t) => LOYALTY_HOOK.test(t))).toBe(false);
     const stored = town.npcs.flatMap((n) => (n.plotHooks || []).map(plotHookText));
-    expect(shown.filter((t) => !stored.includes(t)).length).toBeGreaterThan(0); // the next admitted line stands in its place
+    expect(shown.filter((t) => !stored.map(withStop).includes(t)).length).toBeGreaterThan(0); // the next admitted line stands in its place
   });
 
   it('THE PDF, handed the gated record (S-A-2: printRecordOf on the caller\'s thread), prints the owner\'s hooks; handed the raw record it prints what it is given', () => {
@@ -63,13 +67,13 @@ describe('S-A site 2: a stored hook re-answered on the final record', () => {
   });
 
   it('THE SHARED PAGE (the collector with no gate) prints every stored hook as stored', () => {
-    expect(texts(collectPlotHooks(hamlet))).toContain(GUILD_HOOK);
+    expect(texts(collectPlotHooks(hamlet))).toContain(GUILD_PRINTED);
   });
 
   it('every other hook prints as before: only the refused ones move', () => {
     const owner = texts(collectPlotHooksShown(hamlet));
     const asStored = texts(collectPlotHooks(hamlet));
-    expect(asStored.filter((t) => t !== GUILD_HOOK)).toEqual(owner);
+    expect(asStored.filter((t) => t !== GUILD_PRINTED)).toEqual(owner);
   });
 
   it('NO BIRTH MOVES: the records are untouched by the print', () => {

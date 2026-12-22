@@ -54,7 +54,8 @@ const NOT = [
   { row: 'C22802', seed: 'r2r-village-10', read: said('economicDragDesc'), not: sentences(HARM[0])[1], instead: first(HARM[1]) },
   { row: 'C22802', seed: 'r2r-town-18', read: said('economicDragDesc'), not: sentences(HARM[0])[1], instead: first(HARM[1]) },
   { row: 'C31257', seed: 'r2r-thorp-1', read: said('safetyDesc'), not: OCCUPIED[0], instead: OCCUPIED[1] },
-  { row: 'C31257', seed: 'r2s-occupied-town-3', read: said('safetyDesc'), not: OCCUPIED[0], instead: OCCUPIED[1] },
+  // RE-AIMED 2026-12-22 (the grid's law): was r2s-occupied-town-3, which holds no crime wave now
+  { row: 'C31257', seed: 'r2s-occupied-town-28', read: said('safetyDesc'), not: OCCUPIED[0], instead: OCCUPIED[1] },
 ];
 /** KEEP: each original where no crime wave stands. */
 const KEEP = [
@@ -69,10 +70,12 @@ const CARTS = /** @type {string} */ (OUTLOOK_HOOK_SIBLINGS[TIMBER_RAFT_HOOK][1].
 // no timber and prints the short twin; with the guard (`foodBalance.js`, `!importHeld(facts, TIMBER_IMPORT)`) held open in
 // scratch it prints the carts line. r2r-metropolis-2 and r2s-insurgency-city-3 still buy no timber (measured on the 720).
 const TIMBER_NOT = [
-  { seed: 'r2r-metropolis-40', not: CARTS }, { seed: 'r2r-metropolis-2', not: CARTS }, { seed: 'r2s-insurgency-city-3', not: TIMBER_RAFT_HOOK },
+  // RE-AIMED 2026-12-22 (the grid's law): was r2r-metropolis-40, which prints no timber hook now
+  { seed: 'r2r-metropolis-14', not: CARTS }, { seed: 'r2r-metropolis-2', not: CARTS }, { seed: 'r2s-insurgency-city-3', not: TIMBER_RAFT_HOOK },
 ];
 const TIMBER_KEEP = 'r2r-city-4'; // imports Timber
-const RIVALS = ['r2r-metropolis-0', 'r2s-wartime-city-2'];
+// RE-AIMED 2026-12-22 (the grid's law): was r2r-metropolis-0 and r2s-wartime-city-2, both loosely organized now
+const RIVALS = ['r2r-metropolis-7', 'r2s-wartime-city-74'];
 const ONE_RING = 'r2r-city-21'; // organized, a thieves' guild and its trade, no gang house
 
 beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);

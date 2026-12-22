@@ -246,7 +246,9 @@ describe('force_unpaid_or_cut holds on its served arms alone (CAUSES-PARITY B)',
     // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): r2r-city-57 lit holds no crime wave, and no
     // r2r-city of the plan's 0..59 holds payCut and one; the plan's lowest r2r town that does, the next size down, is
     // r2r-town-15 (A JUDGEMENT, AT ANOTHER SIZE; lit, the plan holds it, hamlet-17, village-23, town-19, town-22 and the two r2s cities).
-    const WANT = ['r2r-town-15', 'r2s-religious_conversion-city-0', 'r2s-recently_betrayed-city-1'];
+    // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-15, r2s-religious_conversion-city-0 and r2s-recently_betrayed-city-1; the plan's
+    // lowest r2r town with payCut and a crime wave is town-18, and its only r2s cities or metropolises with them are these two
+    const WANT = ['r2r-town-18', 'r2s-recently_betrayed-metropolis-3', 'r2s-infiltrated-metropolis-3'];
     /** @type {Array<[string, any]>} */ let faults = [];
     beforeAll(async () => {
       const { generateSettlementPipeline } = await import('../../../src/generators/generateSettlementPipeline.js');

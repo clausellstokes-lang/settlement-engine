@@ -78,7 +78,9 @@ const FAMINE_TOWNS = ['bar0-city-under_siege+famine-rand-1', 'rr3p-thorp-famine-
 const CALM_TOWNS = ['r2r-village-3', 'bar0-town-calm-rand-1'];
 
 /** n240's towns: Gortfell, villages, towns and cities whose faith stood below half the hall, under siege and occupation. */
-const FAITH_TOWNS = ['bar0-town-calm-rand-1', 'r2r-village-12', 'r2r-village-15', 'r2s-occupied-town-1', 'rr3-town-under_siege-rand-0', 'rr3-city-under_siege-rand-2', 'r2r-metropolis-0'];
+// RE-AIMED 2026-12-22 (the grid's law): were bar0-town-calm-rand-1, r2r-village-12, r2s-occupied-town-1, rr3-town-under_siege-rand-0 and
+// r2r-metropolis-0; in each today no Religion power stands below half the power in the seat with its voice printed
+const FAITH_TOWNS = ['bar0-town-calm-rand-24', 'r2r-village-47', 'r2r-village-15', 'r2s-occupied-town-3', 'rr3-town-under_siege-rand-11', 'rr3-city-under_siege-rand-2', 'r2r-metropolis-60'];
 const NO_SAY = 'have no say in the hall';
 /** The beer towns: grain rows with no brewer standing (an occupied town among them), and towns whose brewer stands. */
 const NO_BREWER_TOWNS = ['r2r-town-24', 'r2r-town-2', 'r2s-occupied-town-1', 'rr3-town-wartime-rand-5', 'rr3p-city-calm-rand-0'];
@@ -101,7 +103,9 @@ const BREWER_TOWNS = ['r2r-town-39', 'r2r-city-1', 'r2r-metropolis-3'];
 // Council, which is born the Temple Council now; a renamed government re-deals its town (127-11 (1)), and Zhongba's hall no longer
 // hunts at the adversarial rung (hunted 0). The town-size seat is taken by the lowest r2r-town whose hall does, measured:
 // r2r-town-58 (Ainkarez; 58 145 171 of 200), the arm's own earlier specimen, back at that rung.
-const HUNTED_TOWNS = ['bar0-metropolis-calm-rand-4', 'r2r-town-58', 'r2r-city-16', 'r2r-metropolis-10'];
+// RE-AIMED 2026-12-22 (the grid's law): r2r-metropolis-10 (Botnhaug) hunts no rival today; the next r2r metropolis that does is -11.
+// r2r-town-58 is now also at odds with the Merchants, a second tie; the lowest r2r town whose only tie with the hall is that rung is -0
+const HUNTED_TOWNS = ['bar0-metropolis-calm-rand-4', 'r2r-town-0', 'r2r-city-16', 'r2r-metropolis-11'];
 const HOLD_ALONE = /make its orders hold alone|can no longer make them hold alone/;
 /** @param {any} s */
 const brewerStands = (s) => (s.institutions || []).some((/** @type {any} */ i) => /^brew/i.test(String(i?.name || '')));

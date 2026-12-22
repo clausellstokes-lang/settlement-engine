@@ -51,6 +51,7 @@ describe('127-18: THE GUARD: no reader passes a gender to a title or honorific f
     const bad = []; let calls = 0;
     for (const f of files('src')) {
       if (f.startsWith(join('src', 'generators'))) continue; // the mint: a birth writes the holder's form by sex (the stored title)
+      if (f === join('src', 'domain', 'townEdit', 'addPerson.js')) continue; // the mint too: a person the maker adds is born there (`titleForHolder` once, as the birth's own writers)
       if (f === join('src', 'data', 'faceHonorifics.js') || f === join('src', 'data', 'holderTitleForms.js')) continue; // the functions themselves
       const src = readFileSync(f, 'utf8');
       // 127-21 (2c): a variable bound from a gender (`const g = c.gender`) counts as the gender itself
@@ -114,8 +115,24 @@ describe('127-31 F3: EVERY READ OF A PERSON\'S `gender` OUTSIDE THE MINT IS ONE 
       [join('src', 'domain', 'prose', 'entryGround.js')]: 1,
       [join('src', 'domain', 'prose', 'entryWalker.js')]: 13,
       [join('src', 'pdf', 'lib', 'viewModel.js')]: 2,
-      [join('src', 'pdf', 'sections', 'NPCQuickRef.jsx')]: 3,
-      [join('src', 'pdf', 'sections', 'NotableNPCs.jsx')]: 2
+      [join('src', 'pdf', 'sections', 'NPCQuickRef.jsx')]: 4, // 3 -> 4, 2 -> 3: the title in the culture's words (`titleShownIn`)
+      [join('src', 'pdf', 'sections', 'NotableNPCs.jsx')]: 3,
+      // 2026-12-22, the program's builds since: each new reader with what it reads it for
+      [join('src', 'components', 'new', 'npcComponents.jsx')]: 2, // the title in the culture's words, handed to `titleShownIn`
+      [join('src', 'components', 'new', 'tabs', 'relationshipsView.js')]: 1, // the title in the culture's words, handed to `titleShownIn`
+      [join('src', 'domain', 'display', 'churchLinesElsewhere.js')]: 2, // `titleShownIn` itself, the one door for a title in the culture's words
+      [join('src', 'domain', 'people', 'patronage.js')]: 1, // the title in the culture's words, handed to `titleShownIn`
+      [join('src', 'domain', 'seat', 'changeOfRuler.js')]: 1, // the kin who follows a ruler, for the line's word (son, daughter)
+      [join('src', 'domain', 'seat', 'seatRead.js')]: 1, // the seat's `sex`, for the ruler's own title
+      [join('src', 'domain', 'summary', 'tonightSheet.js')]: 1, // the title in the culture's words, handed to `titleShownIn`
+      [join('src', 'domain', 'townEdit', 'addPerson.js')]: 1, // the mint of a person the maker adds, as a birth writes the holder's form
+      [join('src', 'domain', 'townEdit', 'governmentChoose.js')]: 1, // the seat's `sex`, for the ruler's own title
+      [join('src', 'domain', 'townEdit', 'typedWords.js')]: 2, // the name's maker: a given name of the person's list
+      [join('src', 'domain', 'traditions', 'traditionDescription.js')]: 5, // the title in the culture's words, handed to `titleShownIn`
+      [join('src', 'domain', 'voices', 'bonds.js')]: 8, // kin words (brother, sister) by the pair
+      [join('src', 'domain', 'voices', 'voicePlan.js')]: 1, // the title in the culture's words, handed to `titleShownIn`
+      [join('src', 'foundry', 'journalPages.js')]: 1, // the title in the culture's words, handed to `titleShownIn`
+      [join('src', 'utils', 'generateCampaignPDF.js')]: 1, // the title in the culture's words, handed to `titleShownIn`
     });
 /** a source file's code with its comments blanked (strings and regex literals kept) */
 const codeOf = (/** @type {string} */ src) => { let out = ''; let i = 0; const n = src.length; while (i < n) { const c = src[i], d = src[i + 1];

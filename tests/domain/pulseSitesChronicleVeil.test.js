@@ -13,11 +13,19 @@
  * in all three the `narrativeSummary` names the person and not the power.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
+import { cellFor, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
+import { birthConfig } from '../../src/domain/density/densityCreateBoundary.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { firstRankMembershipOf, powerOrderOf } from '../../src/domain/people/membership.js';
 import { isVeiledPower } from '../../src/domain/people/cardVeil.js';
 import { applyEvent } from '../../src/domain/events/applyEvent.js';
+
+// its rule belongs to the seat law before the grid's (a hidden crisis body and the Thieves' Guild are that law's powers)
+const birth = (i) => {
+  const cell = cellFor(i);
+  return { settlement: generateSettlementPipeline({ ...birthConfig(cell.input), _seatLawVersion: 2 }, null, { seed: cell.seed }) };
+};
 
 /** A first-rank member of a power picked by a predicate on its row, and a swap peer (a second member of the same
  *  power where there is one, else any other named card: the narration reads only the target). */

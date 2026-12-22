@@ -6,7 +6,7 @@
  */
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { VARIABLE_LABEL } from '../causalState.js';
-import { institutionHouseLabel } from './institutionDisplayName.js';
+import { institutionHouseLabelShownIn } from './institutionDisplayNameShown.js';
 import { withStop } from './townText.js';
 
 /** The kinds a page names one by one. The rest of the catalogue (measures, clocks, districts, the past's headings) is no thing a reader meets by name. */
@@ -15,19 +15,19 @@ const NAMED_KINDS = new Set(['institution', 'faction', 'npc', 'chain', 'supplyCh
 /** The two measures whose stored label is spelled in the American way, as the Foundations print them. @type {Readonly<Record<string, string>>} */
 const BRITISH_MEASURES = Object.freeze({ labor_capacity: 'Labour capacity', defense_readiness: 'Defence readiness' });
 
-/** @param {any} e @returns {string} */
-function nameOf(e) {
+/** @param {any} e @param {any} town @returns {string} */
+function nameOf(e, town) {
   const label = typeof e?.label === 'string' ? e.label.trim() : '';
   if (!label || label === e.id) return '';
-  if (e.type === 'institution') return institutionHouseLabel(label) || label;
+  if (e.type === 'institution') return institutionHouseLabelShownIn(label, town) || label;
   return e.type === 'hook' ? withStop(label) : label;
 }
 
-/** @param {any} list @returns {Map<string, string>} kind and name → the name */
-function namesOf(list) {
+/** @param {any} list @param {any} town @returns {Map<string, string>} kind and name → the name */
+function namesOf(list, town) {
   const out = new Map();
   for (const e of Array.isArray(list) ? list : []) {
-    const name = NAMED_KINDS.has(e?.type) ? nameOf(e) : '';
+    const name = NAMED_KINDS.has(e?.type) ? nameOf(e, town) : '';
     if (name) out.set(`${e.type}:${name}`, name);
   }
   return out;
@@ -38,11 +38,12 @@ const onlyIn = (mine, other) => orderByName([...mine].filter(([k]) => !other.has
 
 /**
  * @param {any} delta
+ * @param {any} [town] the settlement, whose culture names its houses
  * @returns {{ added: string[], gone: string[], changed: string[] }} each A to Z by the printed name
  */
-export function regenerationShown(delta) {
-  const added = namesOf(delta?.newEntities);
-  const gone = namesOf(delta?.removedEntities);
+export function regenerationShown(delta, town = null) {
+  const added = namesOf(delta?.newEntities, town);
+  const gone = namesOf(delta?.removedEntities, town);
   /** @type {Set<string>} */
   const changed = new Set();
   for (const d of delta?.rippleEffects || []) {

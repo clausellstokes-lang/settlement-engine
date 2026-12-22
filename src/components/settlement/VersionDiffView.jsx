@@ -195,7 +195,7 @@ export default function VersionDiffView({ earlier, later, onClose }) {
           )}
 
           {derivedCount > 0 && (
-            <RegenerationDeltaCard delta={delta} heading="What changed" />
+            <RegenerationDeltaCard delta={delta} settlement={laterPayload} heading="What changed" />
           )}
 
           {rows.length > 0 && (

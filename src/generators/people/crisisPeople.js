@@ -18,6 +18,7 @@
  * @enforced-by tests/generators/crisisAddsNoPower.test.js
  */
 import { bornNameOf } from '../../data/basePowerNames.js';
+import { temperamentYieldsToSecret } from '../../data/npcData.js';
 import { titleForHolder } from '../../data/holderTitleForms.js';
 import { CLAIMANT_FACE } from '../../data/stressPowerFaces.js';
 import { migrationDirectionOfConfig } from '../../domain/migrationDirection.js';
@@ -117,6 +118,7 @@ export function peopleOfTheCrises(settlement, crises, people, seed, held = false
         lordSeat: lordSeatOf(governing, govSeat), townName: settlement.name ?? null, takenNames: names.takenNames, takenGivens: names.takenGivens, heldSeats: names.heldSeats, birth: seed,
       };
       const card = /** @type {any} */ (onStream(createPRNG(seed).fork('crisis-people').fork(slug), () => mintPowerFace(brought.face, mintCtx, { naming })));
+      temperamentYieldsToSecret(card); // 10e-temper: as every other card's
       card.id = id;
       card.title = titleForHolder(brought.face.title, card.gender);
       card.role = card.title;

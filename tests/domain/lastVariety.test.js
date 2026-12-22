@@ -86,7 +86,7 @@ const SHORT = {
 const PRINTS = [
   { pool: 'Very Safe', vid: 6, seed: 'bar0-village-calm-rand-36' },
   { pool: 'Very Safe', vid: 7, seed: 'r2r-village-8' },
-  { pool: 'Safe', vid: 6, seed: 'r2r-town-4' },
+  { pool: 'Safe', vid: 6, seed: 'r2r-town-10' }, // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-4
   { pool: 'Safe', vid: 7, seed: 'r2r-thorp-28' },
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): bar0-thorp-calm-rand-28 lit holds no crime
   // wave (Safe v8 presumes one); no bar0 calm thorp, hamlet or village 0..149 and no small town of the census prints v8
@@ -110,7 +110,7 @@ const WANT_CARDS = [
 /** item 2: a card of the 900 the deal gives a want line (measured at the tip), and the vantage */
 const WANT_DEALT = [
   { seed: 'bar0-city-wartime-rand-45', id: 'npc_citadel', vantage: 'short' },
-  { seed: 'r2r-village-8', id: 'npc_citizen_militia', vantage: 'long' },
+  { seed: 'r2r-town-9', id: 'npc_carpenters_5_15', vantage: 'long' }, // RE-AIMED 2026-12-22 (the grid's law): was r2r-village-8's militia
 ];
 
 /** @type {Map<string, any>} */ const towns = new Map();

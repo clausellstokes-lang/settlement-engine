@@ -126,7 +126,7 @@ describe('L16 · the house that works only a surplus is short where the page\'s 
 });
 
 describe('M3 · the head line over a failed venture: no "marked short" sentence where no row is marked short', () => {
-  const SUPPLIED = 'A row marked short is what its house makes when supplied.';
+  const SUPPLIED = 'A line marked short says what the house does when it is supplied.'; // row 537
   /** @param {any} s @returns {{ inst: boolean, svc: boolean }} whether each rendered tab prints the sentence */
   const printed = (s) => {
     const inst = render(React.createElement(InstitutionsTab, { settlement: s })).container.textContent || '';

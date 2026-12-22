@@ -207,7 +207,9 @@ beforeAll(async () => {
   }
   await boundary.loadGenerationLawPayloads();
   for (const seed of new Set(GUARDS.map((g) => g.seed))) {
-    let town = generateSettlementPipeline(boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), null, { seed, customContent: {} });
+    // the three towns ruled by a Royal Authority stand under the seat law before the grid's, where it is a power
+    const older = ['w5-city-insurgency-1', 'w5-city-occupied-4', 'w5-metropolis-religious_conversion-1'].includes(seed) ? { _seatLawVersion: 2 } : {};
+    let town = generateSettlementPipeline({ ...boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), ...older }, null, { seed, customContent: {} });
     town = withPublicProse(town, composePublicProse(town));
     seen.cur = {};
     const ctx = { veiledRecord: publicVeiledRecordOf(town) };

@@ -33,13 +33,13 @@ const textOf = (seed) => {
 
 // [seed, what must not print, what prints instead]
 const CURED = [
-  ['r2r-city-15', 'but nobody rules them all', "The Thieves' Guild answers to one head and holds routes and territories, but rival gangs contest its ground: nobody rules all the crime here."],
-  ['r2s-under_siege-metropolis-0', 'Someone wants to know what it is before it arrives.', 'The smugglers have gone quiet since the siege closed the roads, and someone wants to know what their last load was.'],
+  ['r2r-city-3', 'but nobody rules them all', "Organized Crime answers to one head and holds routes and territories, but rival gangs contest its ground: nobody rules all the crime here."],
+  // the siege's twin LEFT with SIEGE 1 (the owner's word of 02:36 UTC on 2026-12-22, a siege does not stop smuggling): the same town's line is held under KEPT
   ['r2r-thorp-12', 'organized crime has a limited foothold', 'Petty theft is the primary risk; organized crime has found no foothold.'],
 ];
 // [seed, a true sibling that must still print]
 const KEPT = [
-  ['r2r-city-5', 'but nobody rules them all'], // two criminal powers
+  ['r2r-city-15', 'but nobody rules them all'], // two criminal powers; RE-AIMED 2026-12-22 (the grid's law): were city-15 above and city-5 here
   ['r2r-town-18', 'Someone wants to know what it is before it arrives.'], // no siege
   // RE-AIMED (SIEGE 1; the owner's word of 02:36 UTC on 2026-12-22): a siege does not stop smuggling, so the line stands as drawn
   ['r2s-under_siege-metropolis-0', 'Someone wants to know what it is before it arrives.'],

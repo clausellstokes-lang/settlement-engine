@@ -8,7 +8,7 @@
  * each arm a statement about the MERGE rather than about the generator.
  *
  * ⛔ THE STRIDE IS DERIVED FROM `goldenCorpus()`, AND NO FIXTURE IS COMMITTED: one row per
- * `settType|terrainOverride` pair over the first 504 configurations, plus the 21-row tail — the
+ * `settType|terrainOverride` pair over the first 588 configurations, plus the 21-row tail — the
  * 63-row structured sample this packet's evidence was measured on.
  *
  * ⛔ THE LOOPS COLLECT AND ASSERT ONCE, never `expect` inside the loop body

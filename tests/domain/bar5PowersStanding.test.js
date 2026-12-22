@@ -99,14 +99,16 @@ const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // RE-KEYED BY IDENTITY (PEOPLE-1 B1, 2026-11-20, the chair's ruling of 16:41 UTC): the trade's calm head row is pooled; what
   // prints in the low-standing head's slot is its twin or a pooled wording that claims no secure hold ('@<pool>': the member the
   // town prints, never index 0)
-  ['C35627', 'bar0-town-calm-rand-26', 'its hold is secure and its say is real', '@economy__stable__dominant'],
+  // RE-AIMED 2026-12-22 (the grid's law): was bar0-town-calm-rand-26, which seats no head of the trade now
+  ['C35627', 'bar0-town-calm-rand-2', 'its hold is secure and its say is real', '@economy__stable__dominant'],
 ]);
 /* THE NAMED EXCLUSION `AWAITS_THE_LATE_KEY` ('1c-force/roster') IS LIFTED (BAR6-POWERS, 2026-11-16): the force line reads the
  * SETTLED roster only, handed by the late replay (`projection.forces`; R-Q / R-U, tests/generators/census5cMilitiaReword.test.js),
  * and the key is handed now (`forces` in assembleSettlement.js's late reconcile options), so 1c-force joins the zero. */
 /** KEEP: a force line where its force stands, and a secure head of established standing, still print */
 const KEEP = /** @type {Array<[string, RegExp]>} */ ([
-  ['bar0-village-calm-rand-22', /^Significant military force for this scale/],
+  // RE-AIMED 2026-12-22 (the grid's law): was bar0-village-calm-rand-22, which raises no military power now
+  ['bar0-village-calm-rand-18', /^Significant military force for this scale/],
   // RE-KEYED BY IDENTITY (PEOPLE-1 B1, 2026-11-20, the chair's ruling of 16:41 UTC): the casters' calm head row is pooled
   // (`data/npcStructureVariants.js`); a head of established standing prints a member of it (its index 0 the secure line), never
   // the low-standing twin, which is no member

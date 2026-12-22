@@ -32,8 +32,10 @@ describe('Plot Hooks name an event as History does (F8)', () => {
       const events = (s.history?.historicalEvents || []).filter((e) => HISTORY_NAME[e.type] && (e.plotHooks || []).length);
       if (!events.length) throw new Error('premise: no such event with hooks');
       const sources = collectPlotHooks(s).map((h) => h.source);
-      for (const bad of ['Exile & Return Event', 'Occupation Legacy Event', 'Infiltration Fear Event']) if (sources.includes(bad)) throw new Error(`prints "${bad}"`);
-      for (const e of events) if (!sources.includes(`${HISTORY_NAME[e.type]} Event`)) throw new Error(`no "${HISTORY_NAME[e.type]} Event"`);
+      for (const bad of ['Exile & Return Event', 'Occupation Legacy Event', 'Infiltration Fear Event', 'Exile Return Event', 'Occupation Infiltration Event',
+        ...Object.values(HISTORY_NAME).map((n) => `${n} Event`)]) if (sources.includes(bad)) throw new Error(`prints "${bad}"`);
+      // RE-AIMED 2026-12-22 (row 508): the hook is named by the event's own name, which History prints (was "<kind> Event")
+      for (const e of events) if (!e.name || !sources.includes(e.name)) throw new Error(`no "${e.name}"`);
     });
     expectNoSeedFailures(failures, 'the event named once');
   });

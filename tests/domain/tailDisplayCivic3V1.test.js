@@ -23,8 +23,8 @@ const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', mon
 /** @param {string} seed the census's seed: r2r-<size>-<n> or r2s-<stress>-<size>-<n> */
 const cfgFor = (seed) => {
   const s = seed.match(/^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/);
-  if (s) return birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [s[1]], selectedStressesRandom: false, settType: s[2] });
-  return birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] });
+  if (s) return { ...birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [s[1]], selectedStressesRandom: false, settType: s[2] }), _seatLawVersion: 2 }; // its rule belongs to the seat law before the grid's
+  return { ...birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }), _seatLawVersion: 2 };
 };
 /** @param {unknown} v @param {string[]} out @returns {string[]} every string the reading holds */
 const strings = (v, out = []) => {

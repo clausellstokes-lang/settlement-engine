@@ -35,7 +35,7 @@ const declaring = () => {
 };
 
 /** the control: the census's town where the line printed beside an outranked seat at 600b7683a (CENSUS-3's r2s- shape) */
-const CONTROL = 'r2s-under_siege-city-4'; // ENGINE-CURE 19: was 'r2s-under_siege-city-1' (above)
+const CONTROL = 'r2s-under_siege-city-2'; // ENGINE-CURE 19: was 'r2s-under_siege-city-1' (above); RE-AIMED 2026-12-22 (the grid's law): was city-4
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** @type {any} */ let controlTown = null;
 beforeAll(async () => {
@@ -71,11 +71,14 @@ describe('the word, through the vocabulary\'s door', () => {
 });
 
 describe('its one declaring line: DS-POW-4 › Holding v3', () => {
-  it('declares no seat outranked (and no occupation), and is the only line that does (no other line re-keyed this round)', () => {
+  // RE-AIMED 2026-12-22 (845048afbd, "no line says the rulers weigh most where another power does"): was the only line; three more
+  // lines of the same Holding pool declare it now
+  it('declares no seat outranked (and no occupation); the Holding pool\'s four lines that claim the weight declare it', () => {
     const lines = declaring();
-    expect(lines.length).toBe(1);
-    expect(lines[0].text).toMatch(/no rival yet outweighs \{faction\}/);
-    expect(lines[0].marks).toEqual(expect.arrayContaining(['no seat outranked', 'no crisis: occupied']));
+    expect(lines.length).toBe(4);
+    const v3 = lines.filter((l) => /no rival yet outweighs \{faction\}/.test(l.text));
+    expect(v3.length).toBe(1);
+    expect(v3[0].marks).toEqual(expect.arrayContaining(['no seat outranked', 'no crisis: occupied']));
   });
   it(`control ${CONTROL}: the seat stands under a power the page rates higher, so the line is refused there`, () => {
     expect(seatOutrankedOf(controlTown)).toBe(true);

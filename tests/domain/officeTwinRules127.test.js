@@ -17,6 +17,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { OFFICE_HOLDER_FORMS, officeAsHeld } from '../../src/data/officeHolderForms.js';
 import { rosterIdentity } from '../../src/domain/worldPulse/envoyCasting.js';
 
+// RE-AIMED 2026-12-22 (the grid's law): the same seed's two were Eadgyth Klein and Meinhard Richter
 const PLAN_V = 'docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json';
 /** every holder form of an office (src's own table) */
 const FORMS = new Set(Object.values(OFFICE_HOLDER_FORMS).flatMap((f) => Object.values(f)));
@@ -28,7 +29,8 @@ beforeAll(async () => {
   const rows = JSON.parse(readFileSync(PLAN_V, 'utf8'));
   for (const seed of ['dp-village-127', 'dp-village-126']) {
     const row = rows.find((/** @type {any} */ r) => r.seed === seed);
-    born[seed] = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    // its rule belongs to the seat law before the grid's
+    born[seed] = generateSettlementPipeline({ ...birthConfig(row.config), _seatLawVersion: 2 }, null, { seed: row.seed, customContent: {} });
   }
 }, 600_000);
 
@@ -49,9 +51,9 @@ describe('127-33: STORED, the base word; PRINTED, her form through the one door'
 });
 
 describe('127-33: READER 127\'s fourth seat\'s case: a KEPT woman holder in a people reroll keeps the office\'s one slot', () => {
-  test('V dp-village-126, Eadgyth Klein edited (kept), five reroll seeds: one holder of the office each time, and it is she', () => {
+  test('V dp-village-126, Wolfhilt Kessler edited (kept), five reroll seeds: one holder of the office each time, and it is she', () => {
     const t = JSON.parse(JSON.stringify(born['dp-village-126']));
-    const her = t.npcs.find((/** @type {any} */ n) => n.name === 'Eadgyth Klein');
+    const her = t.npcs.find((/** @type {any} */ n) => n.name === 'Wolfhilt Kessler');
     expect(officeAsHeld(her), 'anti-vacuity: she prints her form').toBe('Elder Priestess');
     her._authored = true; // a DM's edit keeps her across a reroll (domain/npc/characterEdit.js)
     const out = [];
@@ -61,6 +63,6 @@ describe('127-33: READER 127\'s fourth seat\'s case: a KEPT woman holder in a pe
       const office = npcs.filter((/** @type {any} */ n) => OFFICE_OF(n.role) === 'Elder Priest').map((/** @type {any} */ n) => n.name);
       out.push(`${k}: ${office.join(', ')}`);
     }
-    expect(out).toEqual([0, 1, 2, 3, 4].map((k) => `${k}: Eadgyth Klein`));
+    expect(out).toEqual([0, 1, 2, 3, 4].map((k) => `${k}: Wolfhilt Kessler`));
   }, 600_000);
 });

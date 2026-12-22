@@ -281,7 +281,7 @@ describe('PRICE-NAMES: a printed price-list row is never named by a guess', () =
   // re-spelling by the same seam, an imported "Glass sand" as "Fine glass sand", named here (ENGINE STEP 14, for the owner).
   // RE-AIMED, sheet 6 rows 560 and 566: the pill prints "Precious metals" as the row does; the armour is spelt British.
   const RESPELLED = Object.freeze({ 'Advanced weapons and armor': 'Advanced weapons and armour', 'Glass sand': 'Fine glass sand' });
-  const RESPELLED_TOWNS = 92; // N-57: 83 (Precious metals alone, before) to 92, the 9 towns of an imported Glass sand added
+  const RESPELLED_TOWNS = 9; // RE-AIMED 2026-12-22 (sheet 6 row 560): was 92; the 83 of "Precious metals" print alike now, the 9 of Glass sand stay
 
   test('(e) on a players\' page the price list prints no label the same page\'s trade list does not print (the 600 at rest, and a share that reveals more)', () => {
     let rows = 0;
@@ -327,7 +327,7 @@ describe('PRICE-NAMES: a printed price-list row is never named by a guess', () =
     expect(rows, 'rows are read (non-vacuity)').toBeGreaterThan(5000);
     expect(own, 'OWN rows are read (non-vacuity)').toBeGreaterThan(300);
     expect(inWords, 'rows in their entry\'s own words are read (non-vacuity)').toBeGreaterThan(300);
-    expect(respelledTowns.size, 'the towns where the imports pill re-spells "Precious metals"').toBe(RESPELLED_TOWNS);
+    expect(respelledTowns.size, 'the towns where the imports pill re-spells a row\'s label').toBe(RESPELLED_TOWNS);
   }, 900_000);
 
   test('(f) a campaign: a KEEP row moves with its band, an OWN row reads usual, a REPOINT row reads the re-pointed good\'s band', () => {

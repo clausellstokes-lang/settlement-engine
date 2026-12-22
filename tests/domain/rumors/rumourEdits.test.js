@@ -92,14 +92,18 @@ describe('edit-rumours, through the one door', () => {
     expect(/** @type {any} */ (edit(town, { edits: { [r.id]: { place: 'No Such House Here' } } })).code).toBe('unknown_house');
   });
 
-  test('an added rumour from the pool: the people chosen, its truth read from the record for them', () => {
-    const tied = /** @type {any} */ (townRumorsOf(town).find((r) => r.matter === 'cold-tie'));
+  test('an added rumour from the pool: the people chosen, its truth read from the record for them', async () => {
+    // RE-AIMED 2026-12-22 (the grid's law): rr-germanic-town-5 makes no cold-tie rumour now; the family's first town that does
+    const { generateSettlementPipeline } = await import('../../../src/generators/generateSettlementPipeline.js');
+    const { birthConfig } = await import('../../../src/domain/density/densityCreateBoundary.js');
+    const tiedTown = /** @type {any} */ (generateSettlementPipeline(birthConfig({ settType: 'town', culture: 'germanic' }), null, { seed: 'rr-germanic-town-0', customContent: {} }));
+    const tied = /** @type {any} */ (townRumorsOf(tiedTown).find((r) => r.matter === 'cold-tie'));
     expect(tied).toBeTruthy();
-    const rival = (/** @type {string} */ a, /** @type {string} */ b) => town.relationships.some((/** @type {any} */ t) => [t.from, t.to].includes(a) && [t.from, t.to].includes(b));
-    const loose = peopleOf(town).all.find((id) => id !== tied.person && !rival(tied.person, id));
-    const add = (/** @type {string} */ other) => /** @type {any} */ (edit(town, { added: [{ id: `${OWN_RUMOUR_PREFIX}1`, pool: 'tell.cold-tie', line: 0, people: { person: tied.person, other } }] })).town.settlement;
+    const rival = (/** @type {string} */ a, /** @type {string} */ b) => tiedTown.relationships.some((/** @type {any} */ t) => [t.from, t.to].includes(a) && [t.from, t.to].includes(b));
+    const loose = peopleOf(tiedTown).all.find((id) => id !== tied.person && !rival(tied.person, id));
+    const add = (/** @type {string} */ other) => /** @type {any} */ (edit(tiedTown, { added: [{ id: `${OWN_RUMOUR_PREFIX}1`, pool: 'tell.cold-tie', line: 0, people: { person: tied.person, other } }] })).town.settlement;
     const w1 = /** @type {any} */ (wordsOf(add(tied.other), `${OWN_RUMOUR_PREFIX}1`));
-    expect(w1.telling).toContain(nameOf(town, tied.person).split(' ')[0]);
+    expect(w1.telling).toContain(nameOf(tiedTown, tied.person).split(' ')[0]);
     expect(w1.kind).toBe('True');
     expect(w1.so).toMatch(/ are at odds\.$/);
     const w2 = /** @type {any} */ (wordsOf(add(/** @type {string} */ (loose)), `${OWN_RUMOUR_PREFIX}1`));

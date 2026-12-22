@@ -135,12 +135,13 @@ describe('R3-CODE-C-3: an empty cast and an empty lever list claim no zero the r
 // the stored reason is not re-worded and no birth moves.
 describe('R1: the Crisis page never prints the next-in-line note of a stored cast reason', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  it('C dp-village-5: the brunt\'s row reads "its people tend the sick", and the record keeps the note', () => {
+  it('C dp-village-5: the brunt\'s row reads "one of a power that loses by the crisis", and the record keeps the note', () => {
     const s = generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'dp-village-5', customContent: {} });
     const stored = entriesOf(s).flatMap((e) => e.cast.roles).filter((r) => r.reason.endsWith(`; ${CAST_REASONS.nextInLine}`));
-    expect(stored.map((r) => `${r.role} ${r.name}`)).toEqual(['brunt Religion']);
+    expect(stored.map((r) => `${r.role} ${r.name}`)).toEqual(['brunt Ab\u016b Urayb Z\u0101fir']);
     const rows = composeCrisisPage(s).flatMap((x) => x.cast);
     expect(rows.filter((r) => r.reason.includes(CAST_REASONS.nextInLine))).toEqual([]);
-    expect(rows.find((r) => r.role === 'brunt' && r.name === 'Religion')?.reason).toBe('its people tend the sick');
+    // RE-AIMED 2026-12-22 (the grid's law): the brunt is a person of the losing power, was Religion and "its people tend the sick"
+    expect(rows.find((r) => r.role === 'brunt' && r.name === 'Ab\u016b Urayb Z\u0101fir')?.reason).toBe('one of a power that loses by the crisis');
   });
 });

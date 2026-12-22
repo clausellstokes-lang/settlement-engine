@@ -40,10 +40,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const LEAF = 'src/domain/edit/recordInvariants.js';
 
 /** ⭐ THE STRIDE RULE — one line of source, reproducible from the tree alone. */
-const strideOf = (rows) => rows.filter((_, at) => at % 8 === 6);
+const strideOf = (rows) => rows.filter((_, at) => at % 8 === 2);
 
 const PIN_KEY = 'town|germanic|mountain|mountain_pass|civilized|golden-master-v3';
-const STRIDE_ROWS = 65;
+const STRIDE_ROWS = 76; // 2026-12-22: the corpus is 609 rows since the two African cultures joined it (was 525); the stride starts at 2, so it still carries the pinned row
 const CHECK_COUNT = 33;
 const CROSS_KEY_COUNT = 7;
 const CROSS_KEY_IDS = [

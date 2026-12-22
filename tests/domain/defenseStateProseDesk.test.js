@@ -851,7 +851,10 @@ function rulingStructureNamesTheSeat() {
   const src = readFileSync(
     resolve(import.meta.dirname, '../../src/generators/power/rulingStructure.js'), 'utf8',
   );
-  return src.includes('government: (factions.find((f) => f.isGoverning) || {}).faction || null,');
+  // RE-AIMED 2026-12-22 (the grid's law): the row names the seat under the older law; the grid lays the government beside it
+  const laid = readFileSync(resolve(import.meta.dirname, '../../src/domain/seat/governmentRecord.js'), 'utf8');
+  return src.includes('government: grid ? null : (factions.find((f) => f.isGoverning) || {}).faction || null,')
+    && laid.includes('government: said.crisis ? said.crisis.government.name : /** @type {string} */ (said.name),');
 }
 
 /** A settlement with a named seat and a capture state. */

@@ -47,7 +47,7 @@ const asStoredBefore = (rec) => {
 /** @type {any} C dp-town-2 as stored before the simpler names */ let storedTown;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  town = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
+  town = generateSettlementPipeline({ ...birthConfig({ settType: 'town' }), _seatLawVersion: 2 }, null, { seed: 'dp-town-2', customContent: {} }); // its rule belongs to the seat law before the grid's
   storedTown = asStoredBefore(town);
 }, HEAVY);
 

@@ -23,7 +23,7 @@ import { STRESS_ECONOMIC_EFFECTS } from '../../src/data/npcData.js';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 /** the census's shapes and the bar's read shape (CENSUS-3 :: seedcfg.mjs, its r2r-, r2s- and bar0- arms) @param {string} seed */
-function born(seed) {
+function born(seed, law = 3) {
   let m = seed.match(new RegExp(`^r2r-${SIZE}-\\d+$`));
   let cfg = m ? { ...DEFAULT_CONFIG, ...DIALS, settType: m[1] } : null;
   if (!cfg && (m = seed.match(new RegExp(`^r2s-(\\w+)-${SIZE}-\\d+$`)))) cfg = { ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] };
@@ -31,7 +31,7 @@ function born(seed) {
     cfg = { ...DEFAULT_CONFIG, ...(m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] }), settType: m[1], selectedStressesRandom: false, selectedStresses: m[2] === 'calm' ? [] : m[2].split('+'), _randomizePriorities: true };
   }
   if (!cfg) throw new Error(`no shape for ${seed}`);
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  return generateSettlementPipeline({ ...birthConfig(cfg), ...(law === 3 ? {} : { _seatLawVersion: law }) }, null, { seed, customContent: {} });
 }
 
 /** P1: the census towns where the pair's ties clashed at 8aef8e7d46 ('broken' 5; 'successor' every sixth of its 288) */
@@ -63,15 +63,18 @@ const WARM_COLD_TOWNS = Object.freeze([
   // RE-AIMED 2026-12-14 by NAME FORMS C 4: the same two cards by id (npc_peat_cutter, npc_lord_s_steward) under the Steppe-inspired row (was
   // "Otgonbayar Ongut|Üljeytü Merkit"); the pair's two names in the case's own sorted order by NAME FORMS C 5 (C 4 wrote "Qabul|Möge the Clever")
   // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same two cards; was "Möge the Clever|Qabul"
-  ['r2r-hamlet-15', 'Ambaqai|Möge Bayan'],
+  // RE-AIMED 2026-12-22 (the grid's law): was r2r-hamlet-15, Ambaqai and Möge Bayan
+  ['r2r-hamlet-62', 'Ilhuicacihuatl|Tlacoehua'],
   // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one pair of a warm tie (a devoted mentorship) and a second in its temper; was "Ekaterina Kozlov|Nikoleta Komarov"
-  ['r2r-village-11', 'Radmila daughter of Todor|Teodora daughter of Goran'],
+  // RE-AIMED 2026-12-22 (the grid's law): was r2r-village-11, Radmila and Teodora
+  ['r2r-village-33', 'Kambuvatīdevī|Shashiprabhā daughter of Shyām'],
   // the lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): the town's ties moved and the base's pair (Dáirine
   // Flaherty|Emmet O'Meara) holds none lit; the town's one pair of two ties lit is this one, a lifelong teacher's (warm) first
   // and a formal teacher's second (the first's temper)
   // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one pair of two ties, the same lifelong and formal teacher's; was "Emmet O'Sullivan|Tailtiu Fitzgerald"
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the town's one pair of two ties now; RE-AIMED 2026-12-22 by NAMES WIRE 4 (one people a town): the same town's one such pair, a respect's tie first and a rival's second
-  ['r2s-infiltrated-town-0', "Ruaidrí O'Cronin|Stiofáinín ingen Colla"],
+  // RE-AIMED 2026-12-22 (the grid's law): was r2s-infiltrated-town-0, Ruaidri O'Cronin and Stiofainin ingen Colla
+  ['r2s-infiltrated-town-14', 'Herfríd Benadóttir|Hródthjód Hildisdóttir'],
 ]);
 
 /** The read's rows: [town, the text that must not print (ties, secrets, presentations), what prints in its place] */
@@ -96,14 +99,16 @@ const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // mentor_legacy #7, the successor line itself, which prints its twin where the namer heads no power the named sits in
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): no successor twin in -22 now; bar0-town-occupied-rand-5 is the lowest of its family that prints it
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the lowest of the family that prints the twin and is of neither culture whose names move next (was -5, Drifa Ormsson and Böðvildr Eriksson)
-  ['C41801', 'bar0-town-occupied-rand-3', 'Ah Paal Macun named Ix Zacbeliz Ueuet as successor in front of witnesses.', 'Ah Paal Macun once told a full room that Ix Zacbeliz Ueuet was the best pupil they had taught.'],
+  // RE-AIMED 2026-12-22 (the grid's law): was bar0-town-occupied-rand-3, Ah Paal Macun and Ix Zacbeliz Ueuet
+  ['C41801', 'bar0-town-occupied-rand-13', 'Asiza Müllerin named Wilmar Riedgrunder as successor in front of witnesses.', 'Asiza Müllerin once told a full room that Wilmar Riedgrunder was the best pupil they had taught.'],
   ['C4412', 'bar0-city-under_siege+famine-rand-22', 'Bought the vineyard by lending its old owner money', 'Came by the business by lending its old owner money'],
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS C 3, the Arabic-inspired row): the same town and the same magistrate
   // (npc_courthouse); the name-keyed draw moved the line off his tie with the mine captain, and his tie with the stable master now
   // draws it (gov_econ_dependence, the same line), so the refused claim and its twin stand there (was Bashir al-Jabbar on Imad al-Andalusi)
   // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same two cards (npc_courthouse, npc_stable_district), the same line; was Anwar ibn Bashir on Faris al-Jabali
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births), RE-PICKED BY THE PREMISE: the lowest of its family that draws the line (was -22, Ishaq ibn Nabil on Waheed al-Jabali)
-  ['C37293', 'bar0-town-calm-rand-25', "Anangamanjarīdevī daughter of Lāl governs on Nāgabhata son of Udayan's credit.", "Anangamanjarīdevī daughter of Lāl holds office on Nāgabhata son of Udayan's credit."],
+  // RE-AIMED 2026-12-22 (the grid's law): was bar0-town-calm-rand-25, Anangamanjaridevi on Nagabhata's credit
+  ['C37293', 'bar0-town-calm-rand-21', "Ernst Sauter governs on Jutta Schnitzerin's credit.", "Ernst Sauter holds office on Jutta Schnitzerin's credit."],
   ['C23720', 'bar0-metropolis-calm-rand-21', 'a good ear on the waterfront.', 'a good ear at the berths.'],
 ]);
 /** The read's honorific rows: [row, town, the woman, the refused word, her word] */
@@ -112,13 +117,14 @@ const HONORIFICS = /** @type {Array<[string, string, string, string, string]>} *
   ['C18802', 'bar0-hamlet-calm-rand-23', 'Radiya bint Jubayr', 'Landlord', 'Landlady'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card, was Lubna bint Kamil; RE-PINNED 2026-12-14 (NAME FORMS C 3): the same card, npc_wayside_inn; was Latifa al-Amin
 ]);
 /** KEEP: a successor's line that is true (the namer heads a power the named sits in: the place is the head's seat) still prints */
-const KEEP = /** @type {Array<[string, string]>} */ ([
+const KEEP = /** @type {Array<[string, string, number?]>} */ ([
   // RE-AIMED BY THE NEW KINDS (TIES 3): the lowest r2r-hamlet of 200 that prints the line now; the namer heads the Feudal
   // Stewardship (rank 1) the named sits in (was r2r-hamlet-18, Rian Fitzgerald and Sadhbh Doherty)
   // RE-AIMED BY THE GROWN HEADS (TIES 3, change (iii)): the lowest r2r-hamlet of 600 that prints it now; the namer heads the Free
   // Elder Council (rank 1) the named sits in (was r2r-hamlet-160)
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the lowest r2r-hamlet that prints it now; the namer heads the Elder Council (rank 1) the named sits in (was r2r-hamlet-251)
-  ['r2r-hamlet-97', 'Ivana daughter of Uglješa named Dragomir as successor in front of witnesses.'],
+  // its rule belongs to the seat law before the grid's: no r2r-hamlet of 400 born today prints a true successor's line
+  ['r2r-hamlet-97', 'Ivana daughter of Uglješa named Dragomir as successor in front of witnesses.', 2],
   // PDF-CURE AR-24k (the chair's ruling, 2026-12-04): r2r-village-16's namer was the YOUNGER of the pair, the class AR-24
   // (3079fdeecc) cures: its mentor line is now written elder first, so its successor line gives its twin. The witness moved
   // to r2r-village-41, where the namer is the elder (late sixties, the named late thirties) and heads the Elder Council the
@@ -126,7 +132,8 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools), RE-PICKED BY THE PREMISE: the lowest r2r village of 0 to 399 where it holds (she heads the Elected Reeve's power,
   // the named sits in it); was r2r-village-41, Wen Tang and Haruka Wang
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the lowest r2r-village where it holds now; the namer heads the Elder Council the named sits in (was r2r-village-113)
-  ['r2r-village-62', 'Evfimia named Milusha Dobrynina as successor in front of witnesses.'],
+  // RE-AIMED 2026-12-22 (the grid's law): was r2r-village-62, Evfimia and Milusha Dobrynina (namer and named are Elders)
+  ['r2r-village-171', 'Adelinga named Richwin Mock as successor in front of witnesses.'],
 ]);
 
 /** @type {Record<string, any>} */
@@ -134,7 +141,8 @@ const towns = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   const seeds = new Set([...P1_TOWNS, ...P2_TOWNS, ...WARM_COLD_TOWNS.map((r) => r[0]), ...ROWS.map((r) => r[1]), ...HONORIFICS.map((r) => r[1]), ...KEEP.map((r) => r[0])]);
-  for (const seed of seeds) towns[seed] = born(seed);
+  const lawOf = new Map(KEEP.map((r) => [r[0], r[2]]));
+  for (const seed of seeds) towns[seed] = born(seed, lawOf.get(seed));
 }, 900000);
 
 /** the ties' text, the secrets and the presentations, as one string @param {any} s */
