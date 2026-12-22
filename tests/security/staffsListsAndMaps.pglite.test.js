@@ -283,3 +283,21 @@ describe('6. a name in the report lists, to a length', () => {
     await db.exec('delete from public.gallery_reports; delete from public.gallery_map_reports; delete from public.user_action_rate_limits;');
   });
 });
+
+describe('7. the title a notice and a picked list tell is the one the page prints', () => {
+  it("the pressed title, never the working name nor a title written since; a page with none prints the settlement's name", async () => {
+    const titled = await town(MAKER, { name: 'Working name', more: { gallery_title: 'Pressed title' } });
+    const plain = await town(MAKER, { name: 'Plain name' });
+    await signedIn(MAKER, "update public.settlements set gallery_title = 'A later title' where id = $1", [titled]);
+    for (const id of [titled, plain]) {
+      await signedIn(ADMIN, 'select public.set_featured($1, true)', [id]);
+      const c = (await signedIn(READER, "select public.add_gallery_comment($1, 'A word') as id", [id]))[0].id;
+      await signedIn(SECOND, "select * from public.reply_gallery_comment($1, 'An answer')", [c]);
+    }
+    const notices = (await signedIn(READER, 'select settlement_name from public.list_my_gallery_comment_notices()')).map((r) => r.settlement_name).sort();
+    expect(notices).toEqual(['Plain name', 'Pressed title']);
+    const picked = (await visitor('select name from public.list_featured_dossiers()')).map((r) => r.name).sort();
+    expect(picked).toEqual(['Plain name', 'Pressed title']);
+    await db.exec('delete from public.user_action_rate_limits;');
+  });
+});

@@ -17,6 +17,7 @@
 --   4. a map no reader can open is not judged again for what it stored (091's body).
 --   5. one account does not fill the report lists (059's, 022's and 173's bodies).
 --   6. a name in the report lists, to a length.
+--   7. the title a notice and a picked list tell is the one the page prints (237's and 168's bodies).
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -996,3 +997,53 @@ $$;
 
 -- -- 6. a name in the report lists, to a length ----------------------------------------------------------------------
 -- the lengths stand in the two lists above, under 5
+
+-- -- 7. the title a notice and a picked list tell is the one the page prints (237's and 168's bodies) ----------------
+create or replace function public.list_my_gallery_comment_notices(p_limit integer default 50)
+returns table (
+  id uuid,
+  kind text,
+  created_at timestamptz,
+  read_at timestamptz,
+  settlement_name text,
+  settlement_slug text,
+  author_label text,
+  excerpt text
+)
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select
+    n.id,
+    n.kind,
+    n.created_at,
+    n.read_at,
+    left(coalesce(s.gallery_tile ->> 'title', s.name), 480) as settlement_name,
+    s.public_slug as settlement_slug,
+    coalesce(ap.external_name, case when c.user_id = s.user_id then 'Creator' else 'A DM' end) as author_label,
+    left(c.body, 140) as excerpt
+  from public.gallery_comment_notices n
+  join public.gallery_comments c on c.id = n.comment_id
+  join public.settlements s on s.id = c.settlement_id
+  left join public.profiles ap on ap.id = c.user_id
+  where n.recipient_id = auth.uid()
+    and c.deleted_at is null
+    and c.hidden_at is null
+    and s.is_public = true
+    and c.id in (select st.id from public._gallery_comments_standing(array(select x.comment_id from public.gallery_comment_notices x where x.recipient_id = auth.uid())) as st(id)) -- 237
+  order by n.created_at desc, n.id desc
+  limit greatest(1, least(coalesce(p_limit, 50), 100));
+$$;
+
+create or replace function public.list_featured_dossiers()
+returns table (id uuid, public_slug text, name text, tier text, published_at timestamptz, view_count integer, featured_order integer)
+language sql stable security definer set search_path = public, pg_temp
+as $$
+  select id, public_slug, left(coalesce(gallery_tile ->> 'title', name), 480), left(tier, 64), -- 253: the title the page prints
+         published_at, view_count, featured_order
+    from public.settlements
+    where is_public = true and is_featured = true
+    order by featured_order nulls last, published_at desc;
+$$;
