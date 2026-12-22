@@ -140,6 +140,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   typePerson: 'Type a letter to find an NPC.',
   typePower: 'Type a letter to find a power.',
   typeRole: 'Type a letter to find a role, or write your own.',
+  chooseName: 'Choose a name from the list.', // under a line whose name was left half typed (the owner, about 19:49 UTC on 2026-12-22)
   noInstitutionFound: 'No institution matches this search. Clear it to see the list.',
   noTradeGoodFound: 'No trade good matches this search. Clear it to see the list.',
   choosePlaceholder: 'Choose a role or write your own',

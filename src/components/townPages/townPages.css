@@ -118,6 +118,8 @@
   overflow: hidden; field-sizing: content; min-height: 2rem; box-shadow: inset 0 -1px 0 var(--_hairline); }
 .tp-line-edit:focus { outline: none; box-shadow: inset 0 -2px 0 var(--_ink); }
 .tp-line-edit:disabled { color: var(--_ink-secondary); }
+/* a name left half typed: the line under its field (R122), as a refusal reads on these pages */
+.tp-half { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); margin: 0 0 0.5rem; }
 /* ONE NAME CHOSEN AMONG MANY (REMOVING 1, (v)): its groups apart from each other as a page's groups are, each word near its names */
 .tp-choice { margin-top: 0.75rem; }
 .tp-choice .tp-choice__group { margin-top: 1.25rem; }

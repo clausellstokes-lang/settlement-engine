@@ -252,7 +252,7 @@ export default function EditingPage({ address, saveId = null }) {
 
   const onCancel = () => { if (changed) raise(() => close()); else close(); };
   const onSave = async () => {
-    if (saving) return;
+    if (saving || (!whole?.yes && hash.unfinished())) return; // a name left half typed is chosen first: the page goes to it
     setAsking(null); // the chair's cure 2: a question standing when Save is pressed is put away, so nothing discards under a save
     setSaving(true);
     setRefused(false);
