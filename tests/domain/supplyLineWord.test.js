@@ -19,7 +19,7 @@ const SOURCE = readFileSync(join(ROOT, 'src/domain/display/supplyLineWord.js'), 
 const WORDS = new Set(Object.values(LINE_WORDS));
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /** A surface's words for the other states (the twin's, for the arm of every other state). */
-const SURFACE = Object.freeze({ impaired: 'Supply disrupted', running: 'Running', entrepot: 'Entrepôt', magically_sustained: '✦ Magically Sustained', operational: 'Operational' });
+const SURFACE = Object.freeze({ impaired: 'Supply disrupted', running: 'Running', entrepot: 'Entrepôt', magically_sustained: '✦ Magically sustained', operational: 'Operational' });
 
 const born = {};
 const birth = (settType, seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType }), null, { seed, customContent: {} });
