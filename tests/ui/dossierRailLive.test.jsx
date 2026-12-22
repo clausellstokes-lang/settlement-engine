@@ -677,7 +677,7 @@ describe('THE ACTIONS AS LINES (S3): one line each, nothing under a line at rest
   /** What stands in a line: its press, then a state and a help mark, nothing else. */
   const partsOf = (line) => [...line.children].map((e) => [...e.classList].find((c) => c.startsWith('lk-act__')) ?? e.className);
 
-  test('THE RUNNING LINE: the progress words on the action\'s own line, the action inert, in the rail and in the row\'s menu; nothing under it', async () => {
+  test('THE RUNNING LINE: the progress words on the action\'s own line, the action inert, in the rail and in the row\'s menu; under it, what leaving costs', async () => {
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
     lay();
@@ -691,7 +691,9 @@ describe('THE ACTIONS AS LINES (S3): one line each, nothing under a line at rest
       expect(state && state.textContent).toBe('Weaving the market, 40%');
       expect(line.querySelector('.lk-act__press').disabled).toBe(true);
       expect((line.querySelector('.lk-act__press').getAttribute('aria-describedby') || '').split(' ')).toContain(state.id);
-      expect(partsOf(line)).toEqual(['lk-act__press', 'lk-act__state']);
+      // RE-AIMED (MEND 2 (Q), 2026-12-22): OLD nothing stood under a running narration's line; NEW the chair's one line on its credits does.
+      expect(partsOf(line)).toEqual(['lk-act__press', 'lk-act__state', 'lk-act__reason']);
+      expect(line.querySelector(':scope > .lk-act__reason').textContent).toBe('If you leave this page before it is done, its credits are spent.');
       expect(getComputedStyle(line).whiteSpace).toBe('nowrap');
       expect(line.parentElement.children).toHaveLength(1);
     }

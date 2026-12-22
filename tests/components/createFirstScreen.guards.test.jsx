@@ -145,15 +145,13 @@ describe.each(CARD_MOUNTS)('the act of "<verb> <name>" on %s', (_label, Cards, V
         fireEvent.click(getByRole('button', { name: `${VERB} ${sample.name}` }));
         await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('generate'));
         expect(S.state.clearRefusal).toHaveBeenCalled();
-        expect(S.state.updateConfig).toHaveBeenCalledTimes(1);
-        expect(S.state.updateConfig).toHaveBeenCalledWith({
-          ...migrateSettlementConfig(forkConfigFor(sample)),
-          _forkedFromSample: sample.id,
-        });
+        // RE-AIMED (MEND 2 (A)): OLD the configuration was a patch of the stored form; NEW the forge's own argument.
+        expect(S.state.updateConfig).not.toHaveBeenCalled();
+        const config = { ...migrateSettlementConfig(forkConfigFor(sample)), _forkedFromSample: sample.id };
         expect(S.state.generateSettlement).toHaveBeenCalledTimes(1);
         expect(S.state.generateSettlement).toHaveBeenCalledWith(
           forkSeedFor(sample, forkIdentity(who.user?.id)),
-          { intent: GENERATION_INTENT_SAMPLE_FORK, at: REFUSAL_SURFACES.FOUNDING_WORLDS },
+          { intent: GENERATION_INTENT_SAMPLE_FORK, config, at: REFUSAL_SURFACES.FOUNDING_WORLDS },
         );
         expect(onNavigate).toHaveBeenCalledTimes(1);
       });

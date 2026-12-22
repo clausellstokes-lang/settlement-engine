@@ -251,8 +251,8 @@ async function withinDossierRateLimit(req: Request): Promise<boolean> {
  * taken). There is deliberately no "unreserve" RPC, so this walks the same
  * lifecycle an abandoned checkout does: bind a phantom session id (write-once)
  * then revert it (claim-once flip + guarded uses_count decrement). The
- * (code, user) row persists as 'reverted' — once-per-user-EVER, identical to
- * an expired session. Best-effort: failures log and leave the reserved row as
+ * (code, user) row persists as 'reverted', identical to an expired session, and
+ * the next checkout takes it again (239). Best-effort: failures log and leave the reserved row as
  * the operator's remediation surface; they never fail the checkout path.
  */
 async function releaseUnusedReservation(
@@ -284,6 +284,44 @@ async function releaseUnusedReservation(
     logError('create-checkout', userId, err, {
       stage: 'release_unused_redemption', redemption_id: redemptionId,
     });
+  }
+}
+
+/**
+ * An older checkout of the same person still holds the code's seat (239): end that
+ * session at the payment service FIRST, so that it can never be paid with the code
+ * once the code rides another one, and only then hand its seat back.
+ *   'ended' : it can no longer be paid; its seat is back (by this call, or by the
+ *             webhook's own expiry, whichever came first: the revert is claim-once).
+ *   'paid'  : it was paid. The code is used.
+ *   'stands': it could not be ended or read. Nothing is taken.
+ */
+async function endOlderCheckout(
+  stripeApi: typeof stripe,
+  admin: ReturnType<typeof defaultAdminClient>,
+  userId: string,
+  sessionId: unknown,
+): Promise<'ended' | 'paid' | 'stands'> {
+  // No session: a checkout between its two steps, in another tab or cut off there.
+  if (typeof sessionId !== 'string' || sessionId === '') return 'stands';
+  try {
+    // A `released:` mark (releaseUnusedReservation) never was a session: there is none to end.
+    if (!sessionId.startsWith('released:')) {
+      try {
+        await stripeApi.checkout.sessions.expire(sessionId);
+      } catch (expireErr) {
+        // Only an open session can be ended; ask what this one is.
+        const older = await stripeApi.checkout.sessions.retrieve(sessionId);
+        if (older.status === 'complete' && older.payment_status !== 'unpaid') return 'paid';
+        if (older.status !== 'expired') throw expireErr;
+      }
+    }
+    const { error: revertErr } = await admin.rpc('revert_redemption', { p_session_id: sessionId });
+    if (revertErr) throw new Error(revertErr.message);
+    return 'ended';
+  } catch (err) {
+    logError('create-checkout', userId, err, { stage: 'end_older_checkout', session_id: sessionId });
+    return 'stands';
   }
 }
 
@@ -562,17 +600,22 @@ export async function handleCreateCheckout(
         // p_mode lets reserve_redemption reject an applies_to/mode mismatch BEFORE it
         // creates the once-per-user row (112) — so a code typed into the wrong modal is
         // never burned. The mismatch comes back as reason 'mode_mismatch' with no seat held.
-        const { data: reservation, error: reserveErr } = await admin.rpc('reserve_redemption', {
-          p_code: redeemCode.trim(),
-          p_user: user.id,
-          p_mode: mode,
-        });
+        const reserve = { p_code: redeemCode.trim(), p_user: user.id, p_mode: mode };
+        let { data: reservation, error: reserveErr } = await admin.rpc('reserve_redemption', reserve);
+        // The seat is held by an older checkout of this same person (239): end it, then ask ONCE more.
+        if (!reserveErr && reservation?.reason === 'checkout_open') {
+          const older = await endOlderCheckout(stripeApi, admin, user.id, reservation.stripe_session_id);
+          if (older === 'paid') reservation = { ok: false, reason: 'already_used' };
+          else if (older === 'ended') {
+            ({ data: reservation, error: reserveErr } = await admin.rpc('reserve_redemption', reserve));
+          }
+        }
         if (reserveErr || !reservation?.ok) {
           if (reserveErr) {
             logError('create-checkout', user.id, reserveErr.message, { stage: 'reserve_redemption' });
           }
-          // The RPC's reasons are already enumeration-collapsed; only the
-          // caller's OWN prior redemption reads differently (truthful to the
+          // The RPC's reasons are already enumeration-collapsed; only a code the
+          // caller has already BOUGHT with reads differently (truthful to the
           // one user it cannot leak to). mode_mismatch consumed NO redemption —
           // the code stays usable on the correct purchase type.
           redeemNotice = reservation?.reason === 'already_used'

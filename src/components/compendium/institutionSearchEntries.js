@@ -40,7 +40,7 @@ export function distinctInstitutions() {
 }
 
 let cached = null;
-/** The global search's index: the committed compendium index plus the institutions. */
+/** The global search's index: the committed compendium index, less the names no section prints (MEND 2 (L)), plus the institutions. */
 export function compendiumGlobalSearchIndex() {
   if (cached) return cached;
   const institutions = distinctInstitutions().map((i) => Object.freeze({
@@ -51,6 +51,6 @@ export function compendiumGlobalSearchIndex() {
     anchor: institutionAnchor(i.name),
     keywords: `${i.name} ${i.category || ''}`,
   }));
-  cached = Object.freeze([...COMPENDIUM_INDEX, ...institutions]);
+  cached = Object.freeze([...COMPENDIUM_INDEX.filter((e) => e.offered !== false), ...institutions]);
   return cached;
 }

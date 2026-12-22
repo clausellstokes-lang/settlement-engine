@@ -67,7 +67,9 @@ const BASE = JSON.parse(readFileSync(join(here, 'compendiumEntryCensus.base.json
 const SHUT = new Set(Object.values(DOOR_OPERATIONS).flat().filter((op) => !operationShown(op)).map((op) => `op-${slug(op)}`));
 // An entry's name the join reworded by ruling since this lane's base (the words a visitor reads are the newer ruling's),
 // by id: the census still holds every entry by id, section and name.
-const RENAMED = Object.freeze({ 'op-generatesettlement': 'Forge a settlement' });
+const RENAMED = Object.freeze({ 'op-generatesettlement': 'Forge a settlement',
+  // RE-AIMED (MEND 2 (L)): two names take the words their sections print; their addresses stand.
+  'econ-exports-imports': 'Exports and imports', 'stress-plague': 'Disease Outbreak' });
 const PIN = {
   entries: BASE.entries.filter((e) => !SHUT.has(e.id)).map((e) => (RENAMED[e.id] ? { ...e, term: RENAMED[e.id] } : e)),
   anchors: Object.fromEntries(Object.entries(BASE.anchors).map(([page, ids]) => [page, ids.filter((id) => !SHUT.has(id))])),

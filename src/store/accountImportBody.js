@@ -73,10 +73,12 @@ import { realmNameOf } from '../domain/display/realmName.js';
 /**
  * THE DOOR (lib/underDevelopment.js; the owner's order of 2026-12-06): while custom content
  * is closed, an import writes no custom content and says so in this one sentence, in place
- * of the tier's line; the rest of the import runs as it does for an account the tier does
- * not admit. Opened, the import is what it was.
+ * of the tier's line, for an archive and an older pack alike: the settlements and campaigns
+ * come in (MEND 2 (K): an archive had refused the whole file), and a campaign's own content
+ * is left out with the rest. The line stands without a name, so the page prints it in its
+ * own sentence. Opened, the import is what it was.
  */
-const CUSTOM_CONTENT_CLOSED = 'Custom content in this export was not imported: that feature is under development.';
+const CUSTOM_CONTENT_CLOSED = 'Custom content was left out: it is under development.';
 
 /** Whether an admitted archive's ledger holds any custom content (a definition, revision, pack or environment). */
 function archiveHoldsCustomContent(archive) {
@@ -226,7 +228,7 @@ export const createAccountImportSlice = (set, get) => ({
           ? stateAtStart.canUseCustomContent()
           : canImportCampaigns(stateAtStart.auth);
       if (doorClosed(DOOR.CUSTOM_CONTENT)) {
-        customContentSkipped.push({ name: 'Full custom-content archive', reason: CUSTOM_CONTENT_CLOSED });
+        customContentSkipped.push({ name: '', reason: CUSTOM_CONTENT_CLOSED });
       } else if (!canUseCustomContent) {
         customContentSkipped.push({
           name: 'Full custom-content archive',
@@ -248,7 +250,7 @@ export const createAccountImportSlice = (set, get) => ({
         ? stateAtStart.canUseCustomContent()
         : canImportCampaigns(stateAtStart.auth);
       if (doorClosed(DOOR.CUSTOM_CONTENT)) {
-        customContentSkipped.push({ name: customContentPack.name || 'Custom content pack', reason: CUSTOM_CONTENT_CLOSED });
+        customContentSkipped.push({ name: '', reason: CUSTOM_CONTENT_CLOSED });
       } else if (!canUseCustomContent) {
         customContentSkipped.push({
           name: customContentPack.name || 'Custom content pack',
@@ -300,7 +302,8 @@ export const createAccountImportSlice = (set, get) => ({
         }
       }
     }
-    if (customContentArchive && !contentArchivePlan) {
+    const contentLeftOut = customContentSkipped.some(entry => entry.reason === CUSTOM_CONTENT_CLOSED);
+    if (customContentArchive && !contentArchivePlan && !contentLeftOut) {
       const reason = customContentSkipped[0]?.reason
         || 'The full custom-content archive cannot be restored.';
       return {
@@ -819,20 +822,20 @@ export const createAccountImportSlice = (set, get) => ({
           )
             .map(oldId => idMap[String(oldId)])
             .filter(Boolean);
-          const remappedBinding = rawCampaign.contentBinding
+          const remappedBinding = rawCampaign.contentBinding && !contentLeftOut
             ? remapAccountCampaignContentBinding(
                 rawCampaign.contentBinding,
                 contentIdentityMap,
               )
             : null;
           const remappedBindingHistory =
-            rawCampaign.contentBindingHistory != null
+            rawCampaign.contentBindingHistory != null && !contentLeftOut
               ? remapAccountCampaignContentBindingHistory(
                   rawCampaign.contentBindingHistory,
                   contentIdentityMap,
                 )
               : null;
-          if (rawCampaign.contentBinding && remappedBinding?.ok !== true) {
+          if (rawCampaign.contentBinding && !contentLeftOut && remappedBinding?.ok !== true) {
             campaignContentWarnings.push({
               name: campaignName,
               reason: `Its saved content environment could not be remapped: ${
@@ -842,6 +845,7 @@ export const createAccountImportSlice = (set, get) => ({
           }
           if (
             rawCampaign.contentBindingHistory != null
+            && !contentLeftOut
             && remappedBindingHistory?.ok !== true
           ) {
             campaignContentWarnings.push({

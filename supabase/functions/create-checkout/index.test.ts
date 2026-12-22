@@ -410,6 +410,124 @@ scopedEnv.test('a mode_mismatch reservation returns a notice WITHOUT reverting (
   assertEquals(typeof body.redeemNotice, 'string');
 });
 
+// ── The same person's older checkout still holds the code (239) ──
+// One stateful world: the ledger's row as migration 239 moves it, and the payment service's sessions. Real calls in, real order kept.
+
+/** @param older the older session's own state at the payment service; null: the row holds no session yet. */
+function makeCodeWorld(older: 'open' | 'expired' | 'paid' | 'unpaid' | 'unreachable' | null, row = 'reserved') {
+  const log: string[] = [];
+  const created: Array<Record<string, unknown>> = [];
+  const state = { row, session: older === null ? null : 'cs_older', seats: row === 'reverted' ? 0 : 1, older };
+  // deno-lint-ignore no-explicit-any
+  const stripeClient: any = {
+    customers: { create: () => Promise.resolve({ id: 'cus_new' }), del: () => Promise.resolve({}) },
+    checkout: { sessions: {
+      create: (params: Record<string, unknown>) => {
+        created.push(params);
+        log.push('create');
+        return Promise.resolve({ url: 'https://stripe.test/session', id: `cs_new_${created.length}` });
+      },
+      expire: (id: string) => {
+        log.push(`expire ${id}`);
+        if (state.older !== 'open') return Promise.reject(new Error('only an open session can be expired'));
+        state.older = 'expired';
+        return Promise.resolve({ id, status: 'expired' });
+      },
+      retrieve: (id: string) => {
+        if (state.older === 'unreachable') return Promise.reject(new Error('no answer'));
+        const complete = state.older === 'paid' || state.older === 'unpaid';
+        return Promise.resolve({ id, status: complete ? 'complete' : state.older, payment_status: state.older === 'paid' ? 'paid' : 'unpaid' });
+      },
+    } },
+  };
+  const answer = (fn: string, args: Record<string, unknown>) => {
+    log.push(fn);
+    if (fn === 'reserve_redemption') {
+      if (state.row === 'applied') return { ok: false, reason: 'already_used' };
+      if (state.row === 'reserved') return { ok: false, reason: 'checkout_open', stripe_session_id: state.session };
+      Object.assign(state, { row: 'reserved', session: null, seats: state.seats + 1 });
+      return { ok: true, stripe_coupon_id: 'coupon_free_month', kind: 'free_month', credit_amount: null, applies_to: 'subscription', redemption_id: 'red_1' };
+    }
+    if (fn === 'revert_redemption') {
+      if (state.row !== 'reserved' || state.session !== args.p_session_id) return { ok: false, reason: 'no_reserved_redemption' };
+      Object.assign(state, { row: 'reverted', seats: state.seats - 1 });
+      return { ok: true, redemption_id: 'red_1' };
+    }
+    if (fn === 'bind_redemption_session') {
+      if (state.row !== 'reserved' || state.session !== null) return { ok: false, reason: 'not_found' };
+      state.session = args.p_session_id as string;
+      return { ok: true };
+    }
+    return null;
+  };
+  // deno-lint-ignore no-explicit-any
+  const admin: any = {
+    from: () => ({
+      select: () => ({ eq: () => ({ single: () => Promise.resolve({ data: { stripe_customer_id: 'cus_existing' }, error: null }) }) }),
+      update: () => ({ eq: () => Promise.resolve({ error: null }) }),
+    }),
+    rpc: (fn: string, args: Record<string, unknown> = {}) => Promise.resolve({ data: answer(fn, args), error: null }),
+  };
+  const press = async () => {
+    const res = await handleCreateCheckout(
+      req({ product: 'premium', redeemCode: 'SFC-TURNEDBACK00' }, { Authorization: 'Bearer jwt' }),
+      { stripeClient, userClient: makeUserClient({ id: 'u1', email: 'u1@x.com' }), adminClient: () => admin },
+    );
+    assertEquals(res.status, 200); // whatever the code does, the checkout opens
+    return (await res.json()) as { url: string; redeemNotice?: string };
+  };
+  return { log, created, state, press };
+}
+const withCode = (w: ReturnType<typeof makeCodeWorld>) => w.created.filter((p) => 'discounts' in p).length;
+
+scopedEnv.test('an older checkout left open is ended at the payment service FIRST, then the code rides the new one', async () => {
+  const w = makeCodeWorld('open');
+  assertEquals((await w.press()).redeemNotice, undefined);
+  assertEquals(w.log.filter((l) => l !== 'founder_seats_taken'), [
+    'reserve_redemption', 'expire cs_older', 'revert_redemption', 'reserve_redemption', 'create', 'bind_redemption_session',
+  ]);
+  assertEquals([withCode(w), w.state.session, w.state.seats], [1, 'cs_new_1', 1]);
+});
+
+scopedEnv.test('an older checkout already expired there is no hindrance, and a code turned back is simply taken again', async () => {
+  for (const w of [makeCodeWorld('expired'), makeCodeWorld('expired', 'reverted')]) {
+    assertEquals((await w.press()).redeemNotice, undefined);
+    assertEquals([withCode(w), w.state.session, w.state.seats], [1, 'cs_new_1', 1]);
+  }
+});
+
+scopedEnv.test('an older checkout that was in fact paid: the code is used, and rides nothing', async () => {
+  const w = makeCodeWorld('paid');
+  const notice = (await w.press()).redeemNotice!;
+  assertEquals(notice.startsWith('That code has already been redeemed on this account'), true);
+  assertEquals([withCode(w), w.log.includes('revert_redemption'), w.state.session], [0, false, 'cs_older']);
+});
+
+scopedEnv.test('a payment still on its way, a service that does not answer, or a checkout between its two steps: nothing is taken, and the code is not called used', async () => {
+  for (const older of ['unpaid', 'unreachable', null] as const) {
+    const w = makeCodeWorld(older);
+    const notice = (await w.press()).redeemNotice!;
+    assertEquals(notice.startsWith('That code could not be applied'), true, String(older));
+    assertEquals([withCode(w), w.log.includes('revert_redemption'), w.state.row], [0, false, 'reserved'], String(older));
+  }
+});
+
+scopedEnv.test('two tabs at once: the code rides one checkout and no more, and one seat is held', async () => {
+  for (const w of [makeCodeWorld('open'), makeCodeWorld('expired', 'reverted')]) {
+    const said = await Promise.all([w.press(), w.press()]);
+    assertEquals(withCode(w), 1);
+    assertEquals(said.filter((b) => b.redeemNotice).length, 1);
+    assertEquals([w.state.row, w.state.seats], ['reserved', 1]);
+  }
+});
+
+scopedEnv.test('a code already bought with is never taken twice, from two tabs at once included', async () => {
+  const w = makeCodeWorld('paid', 'applied');
+  const said = await Promise.all([w.press(), w.press()]);
+  assertEquals([withCode(w), w.log.some((l) => l.startsWith('expire'))], [0, false]);
+  assertEquals(said.every((b) => b.redeemNotice!.startsWith('That code has already been redeemed')), true);
+});
+
 scopedEnv.test('an anonymous single_dossier purchase IGNORES the redeem code (never reserves)', async () => {
   const stripe = makeStripe();
   const admin = makeRedeemAdminClient();

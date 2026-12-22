@@ -95,7 +95,8 @@ describe("'Visit <name>' (was 'Fork this sample') — the reviewed click, under 
     const [seed, options] = store.generateSettlement.mock.calls[0];
     expect(typeof seed, 'the seed is still the generation ARGUMENT').toBe('string');
     expect(options, 'the fork did not declare its intent — it would be capped like any generation')
-      .toEqual({ intent: GENERATION_INTENT_SAMPLE_FORK, at: REFUSAL_SURFACES.FOUNDING_WORLDS });
+      // RE-AIMED (MEND 2 (A)): the sample's own config is an argument of the forge, no patch of the stored form.
+      .toEqual({ intent: GENERATION_INTENT_SAMPLE_FORK, config: expect.objectContaining({ _forkedFromSample: samples[mossgate].id }), at: REFUSAL_SURFACES.FOUNDING_WORLDS });
     await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('generate'));
     expect(screen.queryByRole('alert'), 'a successful fork raised a notice').toBeNull();
   });
@@ -103,8 +104,9 @@ describe("'Visit <name>' (was 'Fork this sample') — the reviewed click, under 
   test('the intent never rides the PERSISTED config (the sticky-exemption trap)', async () => {
     const { samples } = await mount();
     fireEvent.click(forkButtons()[0]);
-    await waitFor(() => expect(store.updateConfig).toHaveBeenCalled());
-    const patch = store.updateConfig.mock.calls.at(-1)[0];
+    await waitFor(() => expect(store.generateSettlement).toHaveBeenCalled());
+    expect(store.updateConfig, 'the fork wrote the persisted config').not.toHaveBeenCalled();
+    const patch = store.generateSettlement.mock.calls.at(-1)[1].config;
     expect(Object.hasOwn(patch, 'seed'), 'the seed is back in the persisted config').toBe(false);
     expect(Object.hasOwn(patch, 'intent'), 'the INTENT is in the persisted config — it would outlive the fork').toBe(false);
     // The card's own provenance marker stays; it is not what grants the exemption.

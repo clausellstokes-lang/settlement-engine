@@ -32,6 +32,7 @@ import { useEffect, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { viewToPath } from '../../lib/routes.js';
+import { PASSWORD_MIN_LENGTH } from '../../lib/passwordRule.js';
 import { supabase, isConfigured, hasActiveRecoveryFlow, consumeRecoveryFlow } from '../../lib/supabase.js';
 import { t } from '../../copy/index.js';
 import { FooterLink } from './authUI.jsx';
@@ -100,7 +101,7 @@ export default function SetNewPasswordPage() {
 
   const handleSubmit = async () => {
     if (!password) { setError(t('auth.error.passwordRequired')); return; }
-    if (password.length < 6) { setError(t('auth.error.passwordTooShort')); return; }
+    if (password.length < PASSWORD_MIN_LENGTH) { setError(t('auth.error.passwordTooShort')); return; }
     if (password !== confirm) { setError(t('auth.error.passwordMismatch')); return; }
     setError(null);
     setLoading(true);

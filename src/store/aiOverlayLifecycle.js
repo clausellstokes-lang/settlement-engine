@@ -75,7 +75,7 @@ export function errorKindFromError(error) {
     error && typeof error.name === 'string' ? error.name : ''
   ).toLowerCase();
   if (name === 'aborterror' || message.includes('abort')) return 'aborted';
-  if (message.includes('insufficient credit') || message.includes('credits')) {
+  if (message.includes('insufficient credit') || message.includes('credits') || message.includes('credit for this')) {
     return 'credits';
   }
   if (

@@ -40,6 +40,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import ImageCropper from '../gallery/ImageCropper.jsx';
 import Button from '../primitives/Button.jsx';
+import AccountPublicName from './AccountPublicName.jsx';
 import { supabase } from '../../lib/supabase.js';
 import { useStore } from '../../store/index.js';
 // Every user-facing failure below speaks through the copy register, not through a
@@ -246,6 +247,8 @@ export default function AccountIdentitySection() {
         style={{ display: 'none' }}
       />
 
+      {/* The public name, with its own press (MEND 2 (M)); the sentence about it stands under it. */}
+      <AccountPublicName />
       {/* ID7 (ruled by message): the switch and its sentence are cut; the column and every stored value stay. */}
       <span style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans, marginTop: SP.xs }}>
         Your public name appears on what you publish to the Gallery, and your image beside it on the settlements you publish.

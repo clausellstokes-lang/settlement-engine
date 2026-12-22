@@ -49,8 +49,8 @@ describe('AuthPanel — confirm-password mismatch guard', () => {
   test('mismatched passwords block submit and show the mismatch copy', () => {
     openPasswordSignup();
     fill('auth.placeholder.email', 'gm@example.com');
-    fill('auth.placeholder.password', 'abcdef');
-    fill('auth.placeholder.confirmPassword', 'zzzzzz');
+    fill('auth.placeholder.password', 'abcdefgh');
+    fill('auth.placeholder.confirmPassword', 'zzzzzzzz');
 
     fireEvent.click(screen.getAllByRole('button', { name: t('auth.button.createAcct') }).find((b) => !b.hasAttribute('aria-pressed'))); // the action, not the tab that reads the same
 
@@ -62,14 +62,14 @@ describe('AuthPanel — confirm-password mismatch guard', () => {
     authSignUp.mockClear();
     openPasswordSignup();
     fill('auth.placeholder.email', 'gm@example.com');
-    fill('auth.placeholder.password', 'abcdef');
-    fill('auth.placeholder.confirmPassword', 'abcdef');
+    fill('auth.placeholder.password', 'abcdefgh');
+    fill('auth.placeholder.confirmPassword', 'abcdefgh');
 
     fireEvent.click(screen.getAllByRole('button', { name: t('auth.button.createAcct') }).find((b) => !b.hasAttribute('aria-pressed'))); // the action, not the tab that reads the same
 
     // The 3rd arg is the Wave-D captchaToken (ADDITIVE, undefined while the
     // perimeterCaptcha flag is off — the mocked flags.js returns false here, so
     // CaptchaGate never mints a token). The pass-through behaviour is unchanged.
-    await waitFor(() => expect(authSignUp).toHaveBeenCalledWith('gm@example.com', 'abcdef', undefined));
+    await waitFor(() => expect(authSignUp).toHaveBeenCalledWith('gm@example.com', 'abcdefgh', undefined));
   });
 });

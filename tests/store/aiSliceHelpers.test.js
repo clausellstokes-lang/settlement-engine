@@ -7,8 +7,8 @@ import { buildAiDataBlob } from '../../src/store/aiPersistenceEnvelope.js';
 import { buildChronicleContextFromSave } from '../../src/store/aiChronicleContext.js';
 import {
   aiRequestDisposition,
+  FIRST_AI_PROGRESS,
   NARRATIVE_FIELD_LABELS,
-  ROTATING_AI_PROGRESS,
 } from '../../src/store/aiRequestLifecycle.js';
 
 describe('AI slice helpers', () => {
@@ -56,10 +56,11 @@ describe('AI slice helpers', () => {
   });
 
   it('keeps request copy tables complete and immutable', () => {
-    expect(Object.keys(NARRATIVE_FIELD_LABELS)).toHaveLength(12);
-    expect(ROTATING_AI_PROGRESS.length).toBeGreaterThan(2);
+    // RE-AIMED (sheet 10, rows 1186 and 1194): OLD twelve names, one of a part never sent, and five lines that took turns; NEW a
+    // name for each of the fifteen parts, and one line before the first arrives.
+    expect(Object.keys(NARRATIVE_FIELD_LABELS)).toHaveLength(15);
+    expect(FIRST_AI_PROGRESS).toBe('Reading the settlement\u2026');
     expect(Object.isFrozen(NARRATIVE_FIELD_LABELS)).toBe(true);
-    expect(Object.isFrozen(ROTATING_AI_PROGRESS)).toBe(true);
   });
 });
 
