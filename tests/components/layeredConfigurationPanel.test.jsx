@@ -55,7 +55,7 @@ vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => __mobileFlag }
 import LayeredConfigurationPanel from '../../src/components/generate/LayeredConfigurationPanel.jsx';
 import { FORK_SEED_MAX, forkIdentity } from '../../src/lib/anonForkSalt.js';
 import { SAMPLE_SETTLEMENTS, forkSeedFor } from '../../src/data/sampleSettlements.js';
-import { generateSeed } from '../../src/kernel/prng.js';
+import { generateSeed, SEED_ENTROPY_LEN, SEED_SEQUENCE_LEN } from '../../src/kernel/prng.js';
 
 describe('LayeredConfigurationPanel — Create reorg', () => {
   beforeEach(() => { trackMock.mockClear(); __mobileFlag = false; });
@@ -106,7 +106,7 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
     expect(screen.getByText('Foundations')).toBeTruthy();
   });
 
-  it('the fork address ceiling admits every seed the product mints or forks', () => {
+  it('the fork address ceiling admits every seed the product forks, and a minted seed is its own declared width', () => {
     // ODQ §934.72's declared length outlives the field it was first read by: a minted
     // or forked seed may never exceed the address ceiling lib/anonForkSalt.js derives.
     for (const sample of SAMPLE_SETTLEMENTS) {
@@ -116,7 +116,10 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
           .toBeLessThanOrEqual(FORK_SEED_MAX);
       }
     }
-    expect(generateSeed().length).toBeLessThanOrEqual(FORK_SEED_MAX);
+    // RE-AIMED 2026-12-22 (RUN 2, the chair's ruling THE MINT'S LENGTH, kernel/prng.js :: SEED_ENTROPY_LEN 26): a minted seed is
+    // longer than a fork's on purpose; its width is the clock's (eight or nine digits), the sequence and the entropy, no more.
+    const minted = generateSeed();
+    expect(minted.length).toBe(Date.now().toString(36).length + SEED_SEQUENCE_LEN + SEED_ENTROPY_LEN);
   });
 
   it('can suppress the Place in Region card', () => {
