@@ -59,6 +59,8 @@ import {
 } from '../_shared/referralEmails.ts';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY')!, { apiVersion: '2023-10-16' });
+/** The version the calls above are pinned to, and the endpoint is made with (scripts/deploy.sh). */
+const NOTICE_API_VERSION = '2023-10-16';
 const webhookSecret = Deno.env.get('STRIPE_WEBHOOK_SECRET')!;
 const DEFAULT_PAYMENT_CURRENCY = 'usd';
 const UUID_PATTERN =
@@ -1466,6 +1468,12 @@ export async function handleStripeWebhook(
   } catch (err) {
     logError('stripe-webhook', null, err, { stage: 'signature_verification' });
     return new Response('Invalid signature', { status: 400 });
+  }
+
+  if (event.api_version && event.api_version !== NOTICE_API_VERSION) {
+    logError('stripe-webhook', null, `notice written in version ${event.api_version}, the endpoint is to be made with ${NOTICE_API_VERSION}`, {
+      stage: 'api_version', event_type: event.type,
+    });
   }
 
   const supabase = (deps.adminClient ?? adminClient)();

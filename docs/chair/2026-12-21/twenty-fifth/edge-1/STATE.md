@@ -51,6 +51,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   restated, four red before it; eleven plants red, taken out.
 - unit 7, more (C) HELD, it goes out no later than 1c07ca7da0: a plan that stands opens the billing page, from Pricing and from Account, by the one call
   both share (startCheckout in src/lib/stripe.js). No new word. tests/lib/standingPlanOpensBilling.test.js (3 cases), 2 red before it.
+- the endpoint is made with the version the calls are pinned to (scripts/deploy.sh, one word), and a notice in another version is said once in
+  the log. HELD. One case, red before it.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).

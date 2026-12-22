@@ -473,6 +473,7 @@ STRIPE_WEBHOOK_CURL_ARGS=(
   https://api.stripe.com/v1/webhook_endpoints
   -u "$STRIPE_SK:"
   -d "url=$WEBHOOK_URL"
+  -d "api_version=2023-10-16"
 )
 for event_type in "${STRIPE_WEBHOOK_EVENTS[@]}"; do
   STRIPE_WEBHOOK_CURL_ARGS+=(-d "enabled_events[]=$event_type")

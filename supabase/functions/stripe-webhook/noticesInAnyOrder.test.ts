@@ -179,13 +179,14 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
 const enc = new TextEncoder();
 const key = await crypto.subtle.importKey('raw', enc.encode(SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
 let sent = 0;
-async function deliver(world: ReturnType<typeof makeWorld>, notice: Pick<Notice, 'type' | 'object'>) {
-  const body = JSON.stringify({ id: `evt_${++sent}`, type: notice.type, created: 1_800_000_000, data: { object: notice.object } });
+async function deliver(world: ReturnType<typeof makeWorld>, notice: Pick<Notice, 'type' | 'object'> & { version?: string; created?: number }, said: string[] = []) {
+  const body = JSON.stringify({ id: `evt_${++sent}`, type: notice.type, created: notice.created ?? 1_800_000_000, ...(notice.version ? { api_version: notice.version } : {}), data: { object: notice.object } });
   const ts = Math.floor(Date.now() / 1000);
   const mac = await crypto.subtle.sign('HMAC', key, enc.encode(`${ts}.${body}`));
   const v1 = Array.from(new Uint8Array(mac)).map((b) => b.toString(16).padStart(2, '0')).join('');
   const quiet = [console.log, console.warn, console.error];
-  console.log = console.warn = console.error = () => {};
+  console.log = console.warn = () => {};
+  console.error = (line: unknown) => { said.push(String(line)); };
   try {
     const res = await handleStripeWebhook(new Request('https://edge/stripe-webhook', { method: 'POST', headers: { 'stripe-signature': `t=${ts},v1=${v1}` }, body }), world.deps);
     assertEquals(res.status, 200);
@@ -572,4 +573,15 @@ scopedEnv.test('a plan that ends keeps the credits its months gave', async () =>
   w.payment.live = OVER;
   await deliver(w, p.over);
   assertEquals([w.standing().tier, w.standing().credits], ['free', 40]);
+});
+
+// ── The version a notice is written in ───────────────────────────────────────
+scopedEnv.test('a notice in another version than the calls\' own is said once in the log; one in ours, or that names none, is not', async () => {
+  for (const [version, times] of [['2025-03-31.basil', 1], ['2023-10-16', 0], [undefined, 0]] as const) {
+    const said: string[] = [];
+    const w = makeWorld([CARTOGRAPHER]);
+    await deliver(w, { ...p.billed, version }, said);
+    assertEquals(said.filter((line) => line.includes('"stage":"api_version"')).length, times, String(version));
+    assertEquals(w.standing().credits, 30);
+  }
 });
