@@ -40,6 +40,7 @@ export const exploitName = (c) =>
 import { chainPrintName } from '../../domain/display/chainPrintName.js';
 import { pageSaysEntrepot } from '../../domain/display/entrepotShown.js';
 import { safetyShownOf } from '../../domain/display/safetyShown.js'; // PAGE-1 SAFETY: the label's one reader
+import { criminalHouseNameShown } from '../../domain/display/criminalHouseNameShown.js'; // one house, one name
 import { complexityLabelShown } from '../../domain/display/labelBands.js'; // SEAM-PDF item 3: the tab's label (the chapter and the journal read it)
 
 export function economicsSlice(active) {
@@ -181,7 +182,7 @@ export function defenseSlice(active) {
   // SEAM-PDF item 1 (2026-11-17; BAR6-CRIME's LAW 8 8e.crime, C8633): each operation carries the mark its own house's card
   // prints ("Stopped by the siege."), read through the Defense tab's one reader (`defenseDisplay.js :: criminalOpMark`).
   // A to Z by the house printed, before the notes are given out (LISTS 169 with 58): the first that shares a note carries it.
-  const criminalOps = orderByName(sp?.criminalInstitutions || [], (name) => (typeof name === 'string' ? institutionDisplayNameShownIn(name, s) || name : '')).map((name, i, all) => ({
+  const criminalOps = orderByName(sp?.criminalInstitutions || [], (name) => (typeof name === 'string' ? criminalHouseNameShown(name, s) : '')).map((name, i, all) => ({
     name,
     mark: criminalOpMark(s, name),
     note: all.slice(0, i).some((prev) => criminalOpNote(prev) === criminalOpNote(name)) ? null : criminalOpNote(name),

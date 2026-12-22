@@ -24,7 +24,7 @@ import { isVeiled } from '../../../domain/display/galleryVeil.js';
 import { crisisSummaryForSurface } from '../../../domain/crisis/crisisSummaryVantage.js'; import { pickKeyOf } from '../../../domain/display/pickKey.js';
 // THE FORCE CARD PRINTS A HOUSE AS THE ROSTER DOES (R3-TABS-5, the chair's ruling (a)): through the label seam.
 // NAMES BUILD 2, unit 2 (CN-4): a force card's house through the door, handed the tab's settlement.
-import { institutionDisplayNameShownIn, institutionStoredNameShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
+import { institutionDisplayNameShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 // THE ONE PARAGRAPH RENDERER (owner finding 2026-09-18). Every position on this tab used to
 // map its drawn sentences to one `<p>` EACH, so a five-lens position printed five paragraphs
 // that each opened on the town's name. The DRAW is unchanged: the lines handed over are the
@@ -494,7 +494,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               // card prints ("Stopped by the siege."), said before its note, as the Institutions tab says it
               const mark = criminalOpMark(r, name);
               return (
-                <Entry key={i} className="lk-defense-op" name={institutionStoredNameShownIn(name, /** @type {never} */ (r))}>
+                <Entry key={i} className="lk-defense-op" name={criminalHouseNameShown(name, /** @type {never} */ (r))}>
                   {mark&&<p className="lk-strong">{mark}</p>}
                   {note&&<p>{note}</p>}
                 </Entry>
@@ -665,3 +665,4 @@ export default React.memo(DefenseTab);
 import { beastsReadinessOf } from '../../../domain/facts/beastsReadiness.js'; // P9 (RULING G22): the beasts grade read against the need; at the end of the file, so no cited line moves
 import { institutionDescShown } from '../../../domain/display/institutionDescShown.js'; // SURVEY S-A-4: the one reader of a house's description; at the END, so no cited line moves
 import { DOOR, doorClosed } from '../../../lib/underDevelopment.js'; // DOORS 27 (X3): the threat caption's clause on re-judging is the closed Realm's; at the END, so no cited line moves
+import { criminalHouseNameShown } from '../../../domain/display/criminalHouseNameShown.js'; // one house, one name: a listed operation under its house's printed name; at the END, so no cited line moves

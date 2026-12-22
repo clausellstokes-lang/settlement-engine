@@ -185,8 +185,8 @@ const FROZEN_DEFERRED = {
   // SW-B7b fourth seat (B10(a), the faith family): the same one read MOVED with the readings into the desk's module.
   'src/components/new/tabs/WarFaithDesk.jsx':
     'Reads `economicState.safetyProfile.flags` ONLY, in `faithDeskReadings` (the FaithTab readings EXTRACTED so the tab and the public prose composer derive them once): the birth-time faith stress flags that choose DS-FTH-4\'s temple-ground pool. A flag is a fact of the faith, not an economy tally; the module prints no prosperity, chain, service or output figure, so it owns no freshness claim. RE-KEYED BY CAUSE: this is FaithTab.jsx\'s former entry (W4 PEOPLE, DS-FTH-4\'s mount at faith.templeGround, 86c893cc8); FaithTab no longer reads the record itself.',
-  'src/components/new/tabs/SubstrateTab.jsx':
-    'Reads `economicState.foodSecurity.foodRecord` ONLY, through domain/foodSurplus.js :: offersFoodSurplus, to keep the Foundations Food row from grading "Surplus" on a place whose record says it grows less than it eats (FOOD-EXPORTS residue, 2026-11-04). The record is written once at generation and the row is a band WORD, never a tally, so the tab owns no freshness claim of its own.',
+  // SubstrateTab.jsx left (row 1501, 2026-12-22): its one read, the food record through offersFoodSurplus, moved with the
+  // rows to domain/display/foundationRowsShown.js, outside the scanned roots; still a band word, never a tally.
   'src/components/new/tabs/magicView.js':
     'Reads `economicState.activeChains[].magicNote` ONLY (MagicTab.jsx\'s former entry: its reads moved unchanged into its view, LOOK SYSTEMS 1), to list the chain notes under the generation-frozen `magicDependency` record that moved here from ViabilityTab (UX consolidation 2026-10-30, RULINGS-T2 T2-15). Those notes are frozen with the record, the block they sit in is stamped "as judged at the first survey" on the page, and nothing in it is a tally, so it owns no freshness claim of its own.',
   'src/components/map/heraldRegister.js':

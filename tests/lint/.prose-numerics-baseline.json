@@ -946,11 +946,5 @@
     "line": 239,
     "category": "floatInterpolation",
     "snippet": "{f.power}"
-  },
-  {
-    "path": "src/pdf/sections/SystemStateSnapshot.jsx",
-    "line": 151,
-    "category": "floatInterpolation",
-    "snippet": "{row.score}"
   }
 ]

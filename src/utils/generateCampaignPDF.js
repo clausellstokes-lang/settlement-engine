@@ -36,6 +36,8 @@ import { sanitizeJsPdfText as s } from './jsPdfText.js';
 // which cannot print 41 of the names the product's own pools ship.
 import { BOOK_FAMILY, registerBookFont } from './jsPdfBookFont.js';
 import { realmNameOf } from '../domain/display/realmName.js';
+import { printedDay } from '../domain/display/printedDay.js';
+import { UNTITLED_SETTLEMENT } from '../domain/display/untitledSettlement.js';
 
 /** duration_band vocabulary (taxonomy §Banding): lt_5s · 5_15s · 15_60s · 1_5m · 5_30m · gt_30m */
 // Exported for generateWorldBook, which reports the same campaign-scope completion
@@ -249,7 +251,7 @@ function buildCover(d, campaign, settlements, generatedLabel) {
 
   // Footer byline
   d.setFont(BOOK_FAMILY,'italic'); d.setFontSize(7); st(d, MUTED);
-  d.text(`Generated ${generatedLabel}`, centerX, PH - 20, { align: 'center' });
+  d.text(`Printed ${generatedLabel}`, centerX, PH - 20, { align: 'center' });
   d.text('SettlementForge', centerX, PH - 15, { align: 'center' });
 }
 
@@ -295,7 +297,7 @@ function buildIndex(d, campaignName, settlements, pageN) {
     const links = (st_.neighbourNetwork || []).length;
 
     d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(8); st(d, INK);
-    d.text(truncate(save.name || st_.name || 'Unnamed', 32), ML + 1, y);
+    d.text(truncate(save.name || st_.name || UNTITLED_SETTLEMENT, 32), ML + 1, y);
 
     d.setFont(BOOK_FAMILY,'normal'); d.setFontSize(7); st(d, BROWN);
     d.text(truncate(st_.tier || '-', 14), ML + 65, y);
@@ -322,7 +324,7 @@ function buildMap(d, campaignName, settlements, pageN) {
   // Build nodes & edges
   const nodes = settlements.map(s => ({
     id: s.id,
-    label: s.name || s.settlement?.name || 'Unnamed',
+    label: s.name || s.settlement?.name || UNTITLED_SETTLEMENT,
     tier: s.settlement?.tier || '',
   }));
 
@@ -562,7 +564,7 @@ function buildDigest(d, campaignName, settlements, pageN) {
     // Title band
     rect(d, ML, y, CW, 7, INK);
     d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(10); st(d, [255,245,220]);
-    d.text(truncate(save.name || st_.name || 'Unnamed', 40), ML + 3, y + 4.8);
+    d.text(truncate(save.name || st_.name || UNTITLED_SETTLEMENT, 40), ML + 3, y + 4.8);
 
     // Tier | Culture | Pop (right-aligned pills in title band)
     const pill = (label) => {
@@ -896,7 +898,7 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   const settlements = (allSaves || []).filter(s => ids.has(String(s.id)));
 
   // THE CHAPTERS LIST THEM A TO Z (LISTS 175); the map is laid out from the order they are kept in, so it does not move.
-  const listed = orderByName(settlements, s => s.name || s.settlement?.name || 'Unnamed');
+  const listed = orderByName(settlements, s => s.name || s.settlement?.name || UNTITLED_SETTLEMENT);
 
   if (settlements.length === 0) {
     // Still emit a cover page so the user sees something.
@@ -910,7 +912,7 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   let pageN = 1;
 
   // Page 1: cover
-  buildCover(doc, campaign, settlements, opts.now || new Date().toLocaleDateString('en-US'));
+  buildCover(doc, campaign, settlements, printedDay(opts.now));
 
   // Page 2+: index
   doc.addPage();

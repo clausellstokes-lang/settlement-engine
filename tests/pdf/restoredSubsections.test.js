@@ -59,18 +59,15 @@ let settlement, vm, vmState;
 beforeAll(() => {
   settlement = generateSettlementPipeline(CFG, null, { seed: SEED, customContent: {} });
   vm = buildViewModel({ settlement });
-  // A state-bearing vm so the Current State chapter renders its real body (not the
-  // "unavailable" shell) — the precondition for the causal-substrate subsection.
   vmState = buildViewModel({ settlement, systemState: { snapshotAtTick: 0 } });
 });
 
-// The substrate grid's own sub-line (UX consolidation 2026-10-30, T2-25/X-12: the header is
-// now "FOUNDATIONS", a word other chapters may carry; the sub-line is unique to the grid).
+// The Foundations chapter's own sub-line (T2-25/X-12), unique to it.
 // THE TRIM (the owner, 2026-11-01, ODQ §934.103): the conditions sentence that used to be
 // this marker now prints only when the reading folds a condition in (see the parity case).
 const SUBSTRATE_MARK = 'What is holding, what is strained';
 
-describe('#20 SettlementPDF — Current-State causal-detail restoration', () => {
+describe('#20 SettlementPDF: the Foundations chapter', () => {
   it('the conditions sentence prints only when a condition is active, naming it (screen parity, THE TRIM 2026-11-01)', () => {
     const plain = joined(SystemStateSnapshot({ settlement, vm: vmState, causalDetail: true }));
     expect(plain).toContain(SUBSTRATE_MARK);
@@ -81,29 +78,27 @@ describe('#20 SettlementPDF — Current-State causal-detail restoration', () => 
     expect(printed).toContain('This reading includes the current condition: siege.');
   });
 
-  it('the renderer prints the causal substrate ONLY when causalDetail is passed', () => {
+  // RE-AIMED (row 1501): the four scores left the print, so the foundations are the whole chapter, in every variant.
+  it('the renderer prints the same foundations whether or not a caller still hands causalDetail', () => {
     const on  = joined(SystemStateSnapshot({ settlement, vm: vmState, causalDetail: true }));
     const off = joined(SystemStateSnapshot({ settlement, vm: vmState, causalDetail: false }));
-    expect(on, 'causalDetail=true must render the 16-variable substrate grid')
-      .toContain(SUBSTRATE_MARK);
-    expect(off, 'causalDetail=false stays the byte-identical 4-dim snapshot')
-      .not.toContain(SUBSTRATE_MARK);
+    expect(off).toContain(SUBSTRATE_MARK);
+    expect(off).toBe(on);
   });
 
-  it('the campaign_state variant threads causalDetail=true into the State chapter', () => {
+  it('the campaign_state variant prints the foundations', () => {
     const doc = SettlementPDF({
       settlement, systemState: { snapshotAtTick: 0 }, phase: 'canon', variant: 'campaign_state',
     });
-    expect(joined(doc), 'campaign_state promotes Current State to state + substrate')
-      .toContain(SUBSTRATE_MARK);
+    expect(joined(doc)).toContain(SUBSTRATE_MARK);
   });
 
-  it('the default canon_dossier variant does NOT promote the State chapter to substrate', () => {
-    const doc = SettlementPDF({
+  it('the default canon_dossier variant prints them too, and no four-score snapshot', () => {
+    const doc = joined(SettlementPDF({
       settlement, systemState: { snapshotAtTick: 0 }, phase: 'canon', variant: 'canon_dossier',
-    });
-    expect(joined(doc), 'a non-campaign_state export keeps the substrate off')
-      .not.toContain(SUBSTRATE_MARK);
+    }));
+    expect(doc).toContain(SUBSTRATE_MARK);
+    expect(doc).not.toContain('Four dimensions'); // anchored: the chapter's own line is on this render
   });
 });
 

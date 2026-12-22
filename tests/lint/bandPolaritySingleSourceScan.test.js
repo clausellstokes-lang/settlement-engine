@@ -131,8 +131,7 @@ describe('band polarity — one source, no bare ladder', () => {
 
 describe('causal band word — every renderer routes through causalBandWord', () => {
   const RENDERERS = [
-    'src/components/new/tabs/SubstrateTab.jsx',
-    'src/pdf/sections/SystemStateSnapshot.jsx',
+    'src/domain/display/foundationRowsShown.js', // the Foundations rows of the page, the print and the journal
     'src/components/map/ChronicleScrollback.jsx',
     'src/components/primitives/RegenerationDeltaCard.jsx',
   ];

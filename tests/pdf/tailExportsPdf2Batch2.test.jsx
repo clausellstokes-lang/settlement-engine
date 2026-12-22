@@ -120,7 +120,7 @@ const NOT = [
   // E15 (1): the cover names the tab's first export; under a siege that stops trade the tab's Exports print none
   ['29296', 'r2r-village-21', 'cover', /Top export: Salted fish/, null],
   // E18: a criminal house by its label (institutionHouseLabel), no catalogue grade beside it
-  ['28960', 'r2r-metropolis-23', 'defense', /Thieves' Guild \(Powerful\)/, /^Thieves' Guild$/m],
+  ['28960', 'r2r-metropolis-23', 'defense', /Thieves' Guild \(Powerful\)/, /^Thieves\u2019 guild$/m],
 ];
 // [seed, surface, must still print]
 const KEEP = [

@@ -283,10 +283,8 @@ beforeAll(() => {
   for (const [name, config, seed] of CASES) {
     const s = normalizeSettlement(generateSettlementPipeline(config, null, { seed, customContent: {} }));
     settlements.set(name, s);
-    // ⛔ THE SYSTEM STATE IS SUPPLIED, AND THE ARM IS WORTHLESS WITHOUT IT. `buildViewModel`
-    // defaults `systemState` to null and `SystemStateSnapshot` then renders its polite
-    // "snapshot unavailable" shell — so a view model built without it walks a chapter with
-    // no dimension cards in it, and every arm below passes on an absence. The screen strip
+    // The system state is supplied as an export supplies it. (Row 1501: the printed chapter is the
+    // Foundations, read from the settlement itself.) The screen strip
     // (`ReadSystemStateBar`) DERIVES the same four dimensions from the settlement when the
     // store has none, so deriving here is also what puts both surfaces on one input.
     viewModels.set(name, buildViewModel({
@@ -350,15 +348,15 @@ describe('the paid document descends the same label ladder as the screen', () =>
       // ANTI-VACUITY FIRST: an empty walk would pass every absence below.
       expect(leaves.length, 'the four chapters rendered no text at all, so absence proves nothing')
         .toBeGreaterThan(50);
-      // AND THE BAND CHAPTER SPECIFICALLY LIT. `SystemStateSnapshot` has a polite
-      // "snapshot unavailable" shell that renders when `vm.systemState` is null, and every
+      // AND THE BAND CHAPTER SPECIFICALLY LIT. `SystemStateSnapshot` has a polite line of its
+      // own where nothing was read of a settlement, and every
       // band assertion in this file would pass against it. The anchor is a word only the
       // REAL chapter prints, so this cannot pass on an empty page either.
       const words = leaves.map((leaf) => rendered(leaf));
       expectAbsentWithAnchor(
         words,
-        'No picture of how this settlement stands was saved with it; save it again to add one.',
-        'Resilience',
+        'The settlement’s underlying conditions have not been assessed.',
+        'What is holding, what is strained',
         `${town}: the state chapter rendered its empty shell, so the band arms are vacuous`,
       );
 

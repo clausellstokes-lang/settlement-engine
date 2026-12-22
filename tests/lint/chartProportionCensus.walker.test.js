@@ -285,26 +285,9 @@ const CHART_CENSUS = Object.freeze([
     // min + span × p, with span = age − 0.
     verdict: 'one-source', sharedOn: ['age'],
   },
-  // ── CURED 2026-09-19 (the §934.29 consist). This row was REPORTED: `fillPct` was
-  //    `dimensionPolarity(key) === 'lower_is_better' ? 100 - dim.value : dim.value` while
-  //    the figure printed in the same row was the RAW `dim.value`, so a card reading
-  //    "Volatility · Critical · 88" drew a bar 12 % full and nothing said so. The chair
-  //    ruled that THE BAR DRAWS THE NUMBER IT PRINTS and the row states the scale where the
-  //    dimension runs the other way. The run is now `dim.value` itself — the same expression
-  //    as the figure, which is why this grades one-source rather than derived — and the
-  //    always-visible caption carries `dimensionScaleNote(dimKey)` ("lower is better") from
-  //    domain/state/bands.js, beside the polarity it reads. The SCREEN TWIN
-  //    (src/components/settlement/SystemStateBar.jsx) took the identical cure off the same
-  //    leaf in the same commit: it is outside CENSUS_TREES, so this census never saw it, but
-  //    both files' headers pin the two surfaces to agree and curing one alone would have
-  //    manufactured the disagreement they forbid.
-  {
-    id: 'pdf-system-state-dimension',
-    path: 'src/pdf/sections/SystemStateSnapshot.jsx', dim: 'width',
-    drawn: '`${dim.value}%`',
-    figure: 'dim.value',
-    verdict: 'one-source', sharedOn: ['value'],
-  },
+  // `pdf-system-state-dimension` left with its bar (row 1501, 2026-12-22): the printed chapter is the
+  // page's Foundations, a word for each and no drawn run. Its screen twin
+  // (src/components/settlement/SystemStateBar.jsx) is outside CENSUS_TREES.
   // ── NOT CHARTS (the detector's own false positives, kept rather than filtered)
   {
     id: 'faithwar-stat-flex-default',
@@ -597,7 +580,7 @@ describe('chart proportion census (ODQ §934.20) — every drawn run and the fig
     // and `history-timeline-tick`. 17 + 2 = 19.
     // 19 → 17 (row 1515, 2026-12-22): LOST `pdf-economics-produced` and `pdf-economics-needed`; the print's food account is
     // the page's, rows of figures with no drawn run.
-    expect(CHART_CENSUS.length).toBeGreaterThanOrEqual(17);
+    expect(CHART_CENSUS.length).toBeGreaterThanOrEqual(16); // and row 1501's bar left the print
     expect(new Set(CHART_CENSUS.map((r) => r.id)).size).toBe(CHART_CENSUS.length);
     for (const row of CHART_CENSUS) {
       expect(typeof row.id, JSON.stringify(row)).toBe('string');
@@ -622,7 +605,7 @@ describe('chart proportion census (ODQ §934.20) — every drawn run and the fig
 
   it('ARM 3 — a one-source pair really reads one field, and exactly the declared one', () => {
     const graded = CHART_CENSUS.filter((r) => r.verdict === 'one-source');
-    expect(graded.length).toBeGreaterThanOrEqual(10); // 12 → 10: the two runs of the print's food block (row 1515)
+    expect(graded.length).toBeGreaterThanOrEqual(9); // 12 → 9: row 1501's bar, and the two runs of the print's food block (row 1515)
     for (const row of graded) {
       const bindings = bindingsOf(row.path);
       const drawn = resolvedFields(row.drawn, bindings);

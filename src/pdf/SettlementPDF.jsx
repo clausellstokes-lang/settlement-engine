@@ -142,7 +142,7 @@ export function SettlementPDF({
   const variantSpec = PDF_VARIANTS[variant] || PDF_VARIANTS.canon_dossier;
   const ctx = { phase, narrated: useAi, eventCount: eventLog?.length || 0 };
   const inc = (key) => shouldInclude(variantSpec.chapters[key], ctx);
-  const showState    = inc('systemState') && !!systemState;
+  const showState    = inc('systemState'); // Foundations reads the settlement itself (row 1501)
   const showTimeline = inc('timeline');
   // The live "Faith & War" chapter — variant + canon gated, self-gating on the
   // dormant liveWorld slice, AND premium-gated (faithUnlocked). All three must
@@ -152,10 +152,6 @@ export function SettlementPDF({
     variant, phase, hasLiveWorld: !!vm.liveWorld, faithUnlocked,
     narrated: useAi, eventCount: eventLog?.length || 0,
   });
-  // The "Campaign State / War Room" variant promotes the State chapter to its
-  // layered causal-detail form (16-var grid + pressures). Every other variant
-  // keeps the default 4-dim snapshot byte-identical.
-  const stateCausalDetail = variant === 'campaign_state';
   // THE TRADITIONS register (07B, T-5). A LIT town: variant/canon gated AND self-gating on the settlement.traditions
   // MIRROR (the FaithWar off-state precedent). An UNLIT town (no mirror): the DM's own rites, ONLY them, in every variant
   // the owner reads and in any phase (POINT 128 U3 (b), 128-S7 F6: variants.js :: dmRitesChapterVisible); with none, no chapter.
@@ -225,7 +221,7 @@ export function SettlementPDF({
           character on the Overview in full; with it, the Overview carries their labels. */}
       {inc('overview')            && <Overview             settlement={safe} chapter={chapterOf('overview')} narrativeMode={useAi} vm={vm} stateProse={stateProse} historyPrinted={inc('historyFounding')} historyNo={chapterNo('history')} />}
       {inc('tonightAtTheTable')   && <TonightAtTheTable    settlement={safe} chapter={chapterOf('tonight')} narrativeMode={useAi} vm={vm} />}
-      {showState                  && <SystemStateSnapshot  settlement={safe} chapter={chapterOf('state')} narrativeMode={useAi} vm={vm} causalDetail={stateCausalDetail} />}
+      {showState                  && <SystemStateSnapshot  settlement={safe} chapter={chapterOf('state')} narrativeMode={useAi} vm={vm} />}
       {inc('plotHooks')           && <PlotHooks            settlement={safe} chapter={chapterOf('plotHooks')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
       {inc('services')            && <Services             settlement={safe} chapter={chapterOf('services')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
       {inc('institutions')        && <Institutions         settlement={safe} chapter={chapterOf('institutions')} narrativeMode={useAi} vm={vm} voices={voiceQuotes} />}

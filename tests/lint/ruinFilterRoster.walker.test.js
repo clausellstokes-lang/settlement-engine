@@ -178,6 +178,7 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   // TAIL-TIES-10 (the chair's ruling T29 (3)): the crime fact's leaf. Its roster reads moved verbatim out of display/defenseDisplay.js
   // (T28), which this walker read as COMPLIANT file-granularly only because it imports liveInstitutions for its Legal row.
   'src/domain/facts/criminalStructureKey.js': 'penalty-side/name-lookup — criminalStructureKeyOf classifies the CRIMINAL structure by roster names (the thieves\' guild / syndicate / smuggling / fence ladder, THIEVES_GUILD_HOUSE) and hands the roster to crimeSignalOf / rivalRingsOf, and ringHousesOf (TAIL-CLOSE-SRC-5, SR5 (a): moved verbatim out of defenseDisplay.js :: ringWithoutSeat) names the same ladder\'s houses for the ring note; it credits no provider capacity. Moved verbatim (T28): it reads ruined rows exactly as the display did before the cut, so whether a ruined criminal house should key the structure is a behaviour question named for the owner, not this move\'s',
+  'src/domain/display/criminalHouseNameShown.js': 'name-lookup: finds the house a listed criminal operation is, on the roster handed in, to print the house\'s own name (row 1452); a ruined house still listed is still that house. Credits no provider capacity',
   // ALLEGIANCE-CAR1 (2026-11-08): the retired corruptionPass's roster read moved here with the deal (J-2), measured.
   'src/domain/people/allegiance.js': 'penalty-side — the allegiance deal reads the roster\'s CRIMINAL houses (isCriminalInstitution) for the corruption climate and organized-crime pressure (drag, not credit), as the retired corruptionPass did through corruption.js, and looks a card\'s house up by name (the handler pool, the `via` mark); it credits no provider capacity',
   'src/domain/state/deriveSystemState.js': 'penalty-side — countByStatus impaired/critical risk penalty (status-aware)',
@@ -719,7 +720,8 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // removePerson, townWeight, tradeGoodsHeld, weightSeam, weightWorking. Read from this arm's own failure ("expected 139 to be 122").
     // TOWN SECOND 5, unit 4 (2026-12-20, N-96 (a), SIGNED BY THE SEAT): 139 -> 140, src/domain/townEdit/backsFeed.js (the feed),
     // COMPLIANT (isLiveInstitution for every house it weighs). Read from this arm's own failure ("expected 140 to be 139").
-    expect(readers.length).toBe(140);
+    // LOOKS (row 1452, 2026-12-22): 140 -> 141, src/domain/display/criminalHouseNameShown.js (EXEMPT, name-lookup).
+    expect(readers.length).toBe(141);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

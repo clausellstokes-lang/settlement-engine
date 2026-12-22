@@ -41,6 +41,8 @@ import { collectPlotHooks } from '../domain/dossier/plotHooks.js';
 import { concludedWarRows, warRemembranceChapterLines } from '../domain/display/warRemembrance.js';
 import { slugify } from '../kernel/slugify.js';
 import { realmNameOf } from '../domain/display/realmName.js';
+import { printedDay } from '../domain/display/printedDay.js';
+import { UNTITLED_SETTLEMENT } from '../domain/display/untitledSettlement.js';
 
 // ── Page geometry + palette (mirrors the campaign PDF) ───────────────────────────
 const PW = 210, PH = 297;
@@ -80,16 +82,16 @@ function secBar(d, y, label, clr = INK) {
   d.text(s(label).toUpperCase(), ML + 3, y + 4.2);
   return y + bh + 3;
 }
-function footer(d, title, pageN) {
+// Stamped once, on every page, when the book is complete: only then is the total known (row 1459).
+function footer(d, title, pageN, totalPages) {
   d.setFont(BOOK_FAMILY, 'italic'); d.setFontSize(7); st(d, MUTED);
   d.text(s(title), ML, PH - 5);
-  const right = `Page ${pageN}`;
+  const right = `Page ${pageN} of ${totalPages}`;
   const w = d.getStringUnitWidth(right) * 7 / d.internal.scaleFactor;
   d.text(right, PW - MR - w, PH - 5);
 }
-function ensureSpace(d, y, h, title, pageN) {
+function ensureSpace(d, y, h, pageN) {
   if (y + h < BOT) return { y, pageN };
-  footer(d, title, pageN);
   d.addPage();
   return { y: MT, pageN: pageN + 1 };
 }
@@ -130,7 +132,7 @@ function buildDossierEntry(save, st_, player) {
   const hooks = player ? [] : collectPlotHooks(st_).map(h => h.text).filter(Boolean);
   return {
     id: save.id,
-    name: st_.name || save.name || 'Unnamed',
+    name: st_.name || save.name || UNTITLED_SETTLEMENT,
     tier: st_.tier || '',
     population: Number(st_.population) || 0,
     culture: resolveSettlementCulture(st_) || '',
@@ -315,7 +317,7 @@ function buildCover(d, book, generatedLabel) {
   }
   d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(9); st(d, MUTED);
   d.text(`${formatCount(book.settlementCount)} settlement${book.settlementCount === 1 ? '' : 's'} bound within`, cx, 236, { align: 'center' });
-  if (generatedLabel) { d.setFont(BOOK_FAMILY, 'italic'); d.setFontSize(8); st(d, MUTED); d.text(s(`Bound ${generatedLabel}`), cx, 250, { align: 'center' }); }
+  if (generatedLabel) { d.setFont(BOOK_FAMILY, 'italic'); d.setFontSize(8); st(d, MUTED); d.text(s(`Printed ${generatedLabel}`), cx, 250, { align: 'center' }); }
 }
 
 function chapterHeading(d, title, pageN) {
@@ -334,7 +336,7 @@ function buildChronicle(d, book, pageN) {
   for (const e of book.chronicle) {
     const lines = wrap(d, e.summary || e.headline, CW - 24, 8);
     const rowH = 8 + lines.length * 4;
-    const sp = ensureSpace(d, y, rowH, book.title, pageN); y = sp.y; pageN = sp.pageN;
+    const sp = ensureSpace(d, y, rowH, pageN); y = sp.y; pageN = sp.pageN;
     // The reader gets a calendar date, never a bare engine tick (fix wave 3).
     d.setFont(BOOK_FAMILY, 'bold'); d.setFontSize(8); st(d, e.source === 'table' ? BROWN : INK);
     const when = s(tickCalendarLabel(e.tick));
@@ -351,7 +353,6 @@ function buildChronicle(d, book, pageN) {
     for (const line of clampLines(lines, 4)) { d.text(line, ML + 6, y + 3); y += 4; }
     y += 3; hline(d, ML, y, ML + CW, TAN, 0.15); y += 3;
   }
-  footer(d, book.title, pageN);
   return pageN;
 }
 
@@ -375,7 +376,7 @@ function buildDossiers(d, book, pageN) {
       d.setFont(BOOK_FAMILY, 'bold'); d.setFontSize(8); st(d, GOLD); d.text('NOTABLE FIGURES', ML, y + 3); y += 5;
       d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(8); st(d, BROWN);
       for (const n of dos.npcs.slice(0, 12)) {
-        const sp2 = ensureSpace(d, y, 5, book.title, pageN); y = sp2.y; pageN = sp2.pageN;
+        const sp2 = ensureSpace(d, y, 5, pageN); y = sp2.y; pageN = sp2.pageN;
         d.text(s(`${n.name}${n.role ? ` - ${n.role}` : ''}`), ML + 3, y + 3); y += 4;
       }
       y += 3;
@@ -385,12 +386,11 @@ function buildDossiers(d, book, pageN) {
       d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(8); st(d, BROWN);
       for (const h of dos.hooks.slice(0, 6)) {
         for (const line of clampLines(wrap(d, `- ${h}`, CW - 6, 8), 2)) {
-          const sp3 = ensureSpace(d, y, 5, book.title, pageN); y = sp3.y; pageN = sp3.pageN;
+          const sp3 = ensureSpace(d, y, 5, pageN); y = sp3.y; pageN = sp3.pageN;
           d.text(line, ML + 3, y + 3); y += 4;
         }
       }
     }
-    footer(d, book.title, pageN);
   }
   return pageN;
 }
@@ -399,7 +399,7 @@ function buildMapChapter(d, book, pageN) {
   let sp = chapterHeading(d, 'The Realm Map', pageN); const y0 = sp.y; pageN = sp.pageN;
   if (!book.map.nodes.length) {
     d.setFont(BOOK_FAMILY, 'italic'); d.setFontSize(9); st(d, MUTED);
-    d.text('No settlements are bound into a realm yet.', ML, y0 + 4); footer(d, book.title, pageN); return pageN;
+    d.text('No settlements are bound into a realm yet.', ML, y0 + 4); return pageN;
   }
   const frameY = y0 + 2, frameH = 150;
   rect(d, ML, frameY, CW, frameH, CREAM, TAN);
@@ -430,7 +430,6 @@ function buildMapChapter(d, book, pageN) {
     d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(7); st(d, INK);
     d.text(s(n.name), px(p.x) + 2.4, py(p.y) + 1);
   }
-  footer(d, book.title, pageN);
   return pageN;
 }
 
@@ -438,17 +437,16 @@ function buildReceiptsAppendix(d, book, pageN) {
   if (!book.receipts.length) return pageN;
   let sp = chapterHeading(d, 'Receipts - the forces between places', pageN); let y = sp.y; pageN = sp.pageN;
   for (const r of orderByName(book.receipts, (x) => x.name)) {
-    const sp2 = ensureSpace(d, y, 8, book.title, pageN); y = sp2.y; pageN = sp2.pageN;
+    const sp2 = ensureSpace(d, y, 8, pageN); y = sp2.y; pageN = sp2.pageN;
     d.setFont(BOOK_FAMILY, 'bold'); d.setFontSize(9); st(d, INK); d.text(s(r.name), ML, y + 3); y += 5;
     d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(8); st(d, BROWN);
     for (const src of r.sources.slice(0, 8)) {
-      const sp3 = ensureSpace(d, y, 5, book.title, pageN); y = sp3.y; pageN = sp3.pageN;
+      const sp3 = ensureSpace(d, y, 5, pageN); y = sp3.y; pageN = sp3.pageN;
       const line = `- ${src.from ? `${src.from}: ` : ''}${src.effect}${src.detail ? ` (${src.detail})` : ''}`;
       d.text(s(truncateAtWord(line, 90, '...')), ML + 3, y + 3); y += 4;
     }
     y += 3;
   }
-  footer(d, book.title, pageN);
   return pageN;
 }
 
@@ -483,7 +481,7 @@ function buildRealmChapter(d, book, pageN) {
     d.setFont(BOOK_FAMILY, 'bold'); d.setFontSize(8); st(d, GOLD); d.text(s(label).toUpperCase(), ML, y + 3); y += 5;
     d.setFont(BOOK_FAMILY, 'normal'); d.setFontSize(8); st(d, BROWN);
     for (const row of rows.slice(0, 10)) {
-      const sp2 = ensureSpace(d, y, 5, book.title, pageN); y = sp2.y; pageN = sp2.pageN;
+      const sp2 = ensureSpace(d, y, 5, pageN); y = sp2.y; pageN = sp2.pageN;
       d.text(s(`- ${row}`), ML + 3, y + 3); y += 4;
     }
     y += 3;
@@ -493,7 +491,6 @@ function buildRealmChapter(d, book, pageN) {
   section('Under siege', rows.sieges);
   section('War-weary', rows.weary);
   section('Wars that ended', wars);
-  footer(d, book.title, pageN);
   return pageN;
 }
 
@@ -518,15 +515,19 @@ export async function generateWorldBook(campaign, allSaves = [], opts = {}) {
   // Before any setFont — see generateCampaignPDF.js.
   await registerBookFont(d, opts.loadFace);
   let pageN = 1;
-  const generatedLabel = opts.now || new Date().toLocaleDateString('en-US');
+  const generatedLabel = printedDay(opts.now);
   buildCover(d, book, generatedLabel);
-  footer(d, book.title, pageN);
   pageN = buildChronicle(d, book, pageN);
   pageN = buildDossiers(d, book, pageN);
   pageN = buildMapChapter(d, book, pageN);
   pageN = buildRealmChapter(d, book, pageN);
   // Last chapter: its returned page count is not read again (the doc saves next).
   buildReceiptsAppendix(d, book, pageN);
+  const totalPages = d.getNumberOfPages();
+  for (let p = 1; p <= totalPages; p++) {
+    d.setPage(p);
+    footer(d, book.title, p, totalPages);
+  }
   // ⚠ The kernel edge-trims BEFORE applying `max`, so a title whose 40th character
   // is a separator would download as `world-book-…-cliffs-.pdf`. Re-trimmed at the
   // call site (the kernel is deliberately untouched — several call sites mint

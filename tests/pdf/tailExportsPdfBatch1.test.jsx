@@ -85,7 +85,7 @@ const NOT = [
 const SURFACE_PRINTS = /** @type {Record<string, string>} */ ({
   economics: 'Income sources',
   overview: 'Food balance',
-  defense: 'GUARD ASSESSMENT',
+  defense: 'Guard assessment',
   powerHeadline: 'holds the seat',
   defenseHeadline: 'no walls and no organized force.',
   economicsHeadline: 'grows less food than it eats',
