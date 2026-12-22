@@ -63,3 +63,12 @@ describe('publicPathFromUrl', () => {
     expect(isOwnGalleryUpload('https://i.imgur.com/abc.jpg')).toBe(false);
   });
 });
+
+// NEW WORDS 4, rows 211 to 213: what a refused file says.
+describe('a refused cover image says what is wrong, and the act', () => {
+  it('the three sentences', () => {
+    expect(validateImageFile({ type: 'image/tiff', size: 1 }).error).toBe('Use a JPEG, PNG, WebP or GIF image.');
+    expect(validateImageFile({ type: 'image/png', size: 0 }).error).toBe('That file is empty. Choose another.');
+    expect(validateImageFile({ type: 'image/png', size: MAX_IMAGE_BYTES + 1 }).error).toBe('The image is over 8 MB. Choose a smaller one.');
+  });
+});

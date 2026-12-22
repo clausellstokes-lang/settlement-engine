@@ -76,9 +76,9 @@ describe('the gallery cover path is UNCHANGED by the profile-image extension', (
     expect(onCommit).toHaveBeenCalledTimes(1);
   });
 
-  it('still labels its confirm button "Apply crop"', () => {
+  it('labels its confirm button "Use this image" (row 226, RE-AIMED from "Apply crop")', () => {
     render(<ImageCropper src="blob:fake" aspect={16 / 9} onCommit={() => {}} onCancel={() => {}} />);
-    expect(screen.getByRole('button', { name: 'Apply crop' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Use this image' })).toBeTruthy();
   });
 
   it('still renders square corners — the circular treatment is opt-in only', () => {

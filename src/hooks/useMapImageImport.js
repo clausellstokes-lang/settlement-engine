@@ -17,6 +17,7 @@
 
 import { useCallback, useState } from 'react';
 import { useStore } from '../store/index.js';
+import { t } from '../copy/index.js';
 
 /**
  * @param {object} args
@@ -44,13 +45,15 @@ export function useMapImageImport({ activeCampaignId, setMapBackdrop, clearMapBa
     setPendingImportFile(null);
     if (!file || !activeCampaignId) return;
     try {
-      const { validateImageFile, downscaleImageFile, uploadMapBackdrop } = await import('../lib/imageUpload.js');
+      const { validateImageFile, downscaleImageFile, uploadMapBackdrop, IMAGE_NOT_READ } = await import('../lib/imageUpload.js');
       const v = validateImageFile(file);
       if (!v.ok) { showToast('error', v.error); return; }
       const ownerId = useStore.getState().auth?.user?.id;
       if (!ownerId) { showToast('error', 'Sign in to import a map image.'); return; }
       showToast('info', 'Processing image…');
-      const { blob, w, h, type } = await downscaleImageFile(file, 4096);
+      const read = await downscaleImageFile(file, 4096).catch(() => null);
+      if (!read) { showToast('error', IMAGE_NOT_READ); return; }
+      const { blob, w, h, type } = read;
       const { url } = await uploadMapBackdrop(blob, { ownerId, campaignId: activeCampaignId, contentType: type });
       setMapBackdrop({ imageUrl: url, w, h });
       // Do NOT eagerly delete the replaced backdrop object. The prior URL is still
@@ -61,8 +64,8 @@ export function useMapImageImport({ activeCampaignId, setMapBackdrop, clearMapBa
       // an offline unreferenced-object sweep; a stale object is cheap, a broken
       // reference is not.
       showToast('success', 'Custom map imported. Undo reverts to the generated terrain.');
-    } catch (err) {
-      showToast('error', err?.message || 'Map import failed.');
+    } catch {
+      showToast('error', t('errors.mapImageFail')); // never the storage's own message (row 274)
     }
   }, [pendingImportFile, activeCampaignId, setMapBackdrop, showToast]);
 

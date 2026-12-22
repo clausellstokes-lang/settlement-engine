@@ -43,7 +43,7 @@ export default function ImageCropper({
   src, aspect = 16 / 9, onCancel, onCommit, busy = false,
   // Output shape — every default is the gallery cover's pre-existing behavior.
   outputMaxWidth = 1280, outputType = 'image/jpeg', outputQuality = 0.85,
-  circular = false, applyLabel = 'Apply crop',
+  circular = false, applyLabel = 'Use this image',
 }) {
   const mobile = useIsMobile();
   const viewportRef = useRef(null);
@@ -153,15 +153,15 @@ export default function ImageCropper({
       canvas.width = out.w;
       canvas.height = out.h;
       const ctx = canvas.getContext('2d');
-      if (!ctx) { setError(t('errors.cropPrepFail')); return; }
+      if (!ctx) { setError(t('errors.cropFail')); return; }
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(img, rect.sx, rect.sy, rect.sWidth, rect.sHeight, 0, 0, out.w, out.h);
       canvas.toBlob((blob) => {
         if (blob) onCommit?.(blob);
-        else setError(t('errors.cropExportFail'));
+        else setError(t('errors.cropFail'));
       }, outputType, outputQuality);
     } catch {
-      setError(t('errors.cropExportFail'));
+      setError(t('errors.cropFail'));
     }
   };
 

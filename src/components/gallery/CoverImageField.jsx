@@ -25,6 +25,7 @@ import Button from '../primitives/Button.jsx';
 import { validateImageFile, uploadGalleryCover } from '../../lib/imageUpload.js';
 import { BORDER, BORDER2, CARD, CARD_ALT, INK, BODY, GOLD, MUTED, RED, sans, FS, SP } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
+import { t } from '../../copy/index.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
 const COVER_ASPECT = 16 / 9;
@@ -79,8 +80,8 @@ export default function CoverImageField({ value = '', onChange, ownerId, settlem
       closeCropper();
       // Deliberately NO delete of the replaced URL: the published row may
       // still point at it until the parent persists this draft (see header).
-    } catch (e) {
-      setError(e.message || 'Could not upload the image. Try again.');
+    } catch {
+      setError(t('errors.imageUploadFail')); // never the storage's own message (row 197)
     } finally {
       setBusy(false);
     }
@@ -160,7 +161,7 @@ export default function CoverImageField({ value = '', onChange, ownerId, settlem
 function ErrorLine({ text }) {
   const mobile = useIsMobile();
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile) }}>
+    <span role="alert" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile) }}>
       {text}
     </span>
   );
