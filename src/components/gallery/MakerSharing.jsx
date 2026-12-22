@@ -83,6 +83,16 @@ function focusLine(id) {
   });
 }
 
+/** Whether the record says for itself that it holds no event, on every path the Chronicle is read from (OutputContainer.jsx ::
+ *  collectChronicle): the settlement's own log, the pulse's events, its world's log, and the campaign that owns it. Where any holds
+ *  one, or the record cannot say (no log at all), false. @param {any} save @param {any} world the owning campaign's world, if any */
+function holdsNoEvent(save, world) {
+  const state = save?.campaignState;
+  const none = (/** @type {unknown} */ list) => list == null || (Array.isArray(list) && list.length === 0);
+  return Array.isArray(state?.eventLog) && [state.eventLog, state.worldPulse?.events, state.worldState?.eventLog, state.worldState?.pulseHistory,
+    world?.eventLog, world?.pulseHistory].every(none);
+}
+
 /**
  * @param {{ saveId: string, save: any, settlement?: any, auth?: any }} props
  */
@@ -265,6 +275,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const toHead = () => queueMicrotask(() => formRef.current?.scrollIntoView?.({ block: 'start' }));
   const press = async () => {
     setPressing(true);
+    setAtServer(null); // what the server said is stale from here on
     setBusy(true); setError(null);
     try {
       // FAIL CLOSED (the chair's ruling of 19:09 UTC, 10 (a)): a first public share with no record handed to the form
@@ -414,8 +425,17 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const head = (/** @type {string} */ id, /** @type {string} */ words) => ({ id, 'data-lk-mark': words });
   const wayNote = way === 'private' && choice === 'public' ? W.toPublicNote : (way === 'public' && choice === 'private' ? W.toLinkNote : null);
 
-  // said only where this device and the server both have it so: before the answer, or against it, nothing false is said
-  const notShared = way === 'none' && atServer?.shared === false;
+  // THE SWITCH'S LINE, each where it is true (NEW WORDS 4, rows 199, 200, 217, 227): a private link's own; Off pressed; Off standing
+  // only because the eye of a secret or a rumour is open (the stored switch still On); else On's
+  const eyesOnly = pending === null && secretsSwitchOf(save) === true;
+  const switchLine = onPrivate ? W.privateWithholds
+    : hideAll === false ? (eyesOnly ? W.hideAllEyesLine : phone ? W.hideAllOffLinePhone : W.hideAllOffLine)
+      : phone && hideAll === true ? W.hideAllLinePhone : W.hideAllLine;
+  // THE LINE OF PRIVACY (row 202; the chair's condition (b)): the short one only where the record itself says it holds no event
+  const noEvents = holdsNoEvent(save, campaign?.worldState);
+  // "NOT SHARED" (rows 196 and 207; the chair's condition (a)): where this settlement's own record holds no share and the server has
+  // not answered that there is one, and wherever the server answers that it is not shared; a read that failed changes nothing
+  const notShared = atServer ? !atServer.shared : way === 'none';
 
   // PHONE VIEW 1, AT A PHONE'S WIDTH: the page as it reads, each label with what is chosen under it in the values' own words and
   // every line the form prints beside it; no switch and no field
@@ -423,7 +443,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     // the Description's own paragraphs, cleaned as a reader's page cleans them (NEW WORDS 4, row 205)
     const words = sanitizeGalleryHtml(description);
     // a settlement nobody can see says so and no more (NEW WORDS 4, row 196): what the form would begin with is not what stands
-    if (way === 'none') {
+    if (notShared || way === 'none') {
       return (
         <div className="ms-form" data-sharing-form="" data-sharing-read="">
           {notShared && <p className="ms-status" role="status">{W.notShared}</p>}
@@ -435,6 +455,9 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
             </div>
           )}
           {error && <p className="ms-error" role="alert">{error}</p>}
+          {way !== 'none' && asking === 'stop' && (
+            <Ask kind="stop" question={W.stopQuestion} note={way === 'private' ? W.stopLinkNote : W.stopNote} actWords={W.stop} onAct={stop} {...askProps} />
+          )}
         </div>
       );
     }
@@ -451,7 +474,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           {value(onPrivate ? W.private : W.public)}
           <p className="ms-hint">{choice === 'public' ? W.publicHint : W.privateHint}</p>
           {wayNote && <p className="ms-hint ms-note" data-sharing-way-note="">{wayNote}</p>}
-          {choice === 'public' && <p className="ms-hint" data-sharing-chronicle="">{W.chronicleLine}</p>}
+          {choice === 'public' && <p className="ms-hint" data-sharing-chronicle="">{noEvents ? W.publicYouLine : W.chronicleLine}</p>}
           {address && (
             <div className="ms-address">
               <span className="ms-address__text" title={address}>{address}</span>
@@ -466,8 +489,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         <div className="ms-group">
           <span className="ms-label" {...head('ms-hide', W.hideAll)}>{W.hideAll}</span>
           {value(onPrivate || hideAll === true ? W.yes : (hideAll === false ? W.no : null))}
-          {onPrivate && <p className="ms-hint" data-sharing-private-secrets="">{W.privateNoSecrets}</p>}
-          <p className="ms-hint" data-sharing-switch-line="">{onPrivate ? W.privateWithholds : (hideAll === true ? W.hideAllLinePhone : W.hideAllLine)}</p>
+          <p className="ms-hint" data-sharing-switch-line="">{switchLine}</p>
           <p className="ms-hint" data-sharing-hiding="">{t('gallery.hidingIsNotProtection')}</p>
         </div>
         {hasNarrative && (
@@ -493,6 +515,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
 
   return (
     <div className="ms-form" data-sharing-form="" ref={formRef}>
+      {notShared && <p className="ms-status" role="status">{W.notShared}</p>}
       {current !== null && <p className="ms-status" role="status">{current ? W.upToDate : (fromBefore ? (onPrivate ? W.fromBeforePrivate : W.fromBeforePublic) : W.changes)}</p>}
       {error && <p className="ms-error" role="alert">{error}</p>}
       {way !== 'none' && asking === 'stop' && (
@@ -508,7 +531,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         {wayNote && <p className="ms-hint ms-note" data-sharing-way-note="">{wayNote}</p>}
         {/* the chronicle's line (a line of privacy), while Public is chosen; shown always there, as the listed read sends the
             chronicle and the page cannot know without a new read whether it is empty; the private link's read sends none */}
-        {choice === 'public' && <p className="ms-hint" data-sharing-chronicle="">{W.chronicleLine}</p>}
+        {choice === 'public' && <p className="ms-hint" data-sharing-chronicle="">{noEvents ? W.publicYouLine : W.chronicleLine}</p>}
         {address && (
           <div className="ms-address">
             <span className="ms-address__text" title={address}>{address}</span>
@@ -535,8 +558,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         </div>
         {/* P1: on Private the players' page is made from the town's public form alone, so the pair is fixed on Yes and says
             what the link withholds; choosing Private writes nothing, and the row's switch shows again on Public */}
-        {onPrivate && <p className="ms-hint" data-sharing-private-secrets="">{W.privateNoSecrets}</p>}
-        <p className="ms-hint" data-sharing-switch-line="">{onPrivate ? W.privateWithholds : W.hideAllLine}</p>
+        <p className="ms-hint" data-sharing-switch-line="">{switchLine}</p>
         <p className="ms-hint" data-sharing-hiding="">{t('gallery.hidingIsNotProtection')}</p>
         {notSaved('hide')}
       </div>

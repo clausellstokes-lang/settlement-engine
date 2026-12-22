@@ -19,7 +19,7 @@ vi.mock('../../src/lib/supabase.js', () => {
   };
   return { isConfigured: true, supabase: { from: builder,
     rpc: (name) => {
-      if (name === 'shared_page_status') return Promise.resolve({ data: S.status, error: null });
+      if (name === 'shared_page_status') return Promise.resolve(S.status?.refused ? { data: null, error: { message: 'no' } } : { data: S.status, error: null });
       if (S.hold) return S.hold;
       return Promise.resolve(S.refuse[name] ? { data: null, error: { message: S.refuse[name] } } : { data: 'zq-slug', error: null });
     },
@@ -48,15 +48,28 @@ describe('what a phone prints', () => {
     await mount(NEW);
     expect(form().textContent).toBe('This settlement is not shared.');
   });
-  test('shared from another device, or the answer not come: never "not shared" (196, READER 4)', async () => {
-    S.phone = true;
-    for (const [status, words] of [[null, ''], [{ shared: true, way: 'gallery', up_to_date: true }, 'Who can see thisPublicListed in the Gallery, where anyone can find it.'],
-      [{ shared: true, way: 'link', up_to_date: true }, 'Who can see thisPrivateNot listed. Anyone with the link can open it.']]) {
-      S.status = status;
-      await mount(NEW);
-      expect(form().textContent).toBe(words);
+  const SAID = 'This settlement is not shared.';
+  const REFUSED = { refused: true };
+  // the chair's condition (a), both widths: [the record, the server's answer, whether the sentence stands]
+  test.each([
+    ['no share, no answer yet', NEW, null, true], ['no share, the read failed', NEW, REFUSED, true], ['no share, not shared', NEW, { shared: false }, true],
+    ['no share, shared from another device', NEW, { shared: true, way: 'gallery', up_to_date: true }, false],
+    ['a share, not shared', PUBLIC, { shared: false }, true], ['a share, shared', PUBLIC, { shared: true, way: 'gallery', up_to_date: true }, false],
+    ['a share, the read failed', PUBLIC, REFUSED, false], ['a link, not shared', LINKED, { shared: false }, true],
+  ])('%s (196, 207)', async (_name, save, status, stands) => {
+    for (const phone of [true, false]) {
+      S.phone = phone; S.status = status;
+      await mount(save);
+      expect(form().textContent.includes(SAID), phone ? 'a phone' : 'a desk').toBe(stands);
+      if (phone && stands) expect(form().textContent).toBe(SAID);
       cleanup();
     }
+  });
+  test('a phone says the way another device shared it (196)', async () => {
+    S.phone = true;
+    S.status = { shared: true, way: 'link', up_to_date: true };
+    await mount(NEW);
+    expect(form().textContent).toBe('Who can see thisPrivateNot listed. Anyone with the link can open it.');
   });
   test('while On stands: no word of an eye a phone does not draw; the desk keeps both sentences (217)', async () => {
     S.phone = true;
@@ -173,4 +186,49 @@ test('the row\'s Actions list shuts when a line of it is pressed (231)', async (
   await press(within(list).getByRole('button', { name: 'Stop sharing' }));
   expect(list.open).toBe(false);
   expect(form().querySelector('[data-sharing-ask="stop"]')).toBeTruthy();
+});
+
+describe('Hide all secrets: each state prints its own sentence, and the form writes nothing for it (199, 200)', () => {
+  const line = () => form().querySelector('[data-sharing-switch-line]').textContent;
+  const ON = 'Keeps every secret off the shared page. To show one, open its eye.';
+  const OFF = 'Shows the secrets, the plot hooks and what each person wants. To hide one secret, close its eye.';
+  const EYES = 'Shows the secrets and rumours whose eyes are open, and no others.';
+  const open = (address) => ({ gallery_member_overrides: { $veil: { v: 1, deltas: [{ address, hidden: false }] } } });
+  const PEOPLE = { ...TOWN, npcs: [{ id: 'zq-a', name: 'Zq Ada', secret: 'words' }] };
+  test.each([['On', {}, ON], ['Off pressed', { gallery_share_dm: true }, OFF], ['Off, a secret\'s eye open', open('field:npc:zq-a:secret'), EYES],
+    ['Off, a rumour\'s eye open', open('card:rumor:r1'), EYES]])('%s', async (_name, over, words) => {
+    await act(async () => { render(<InRail><MakerSharing saveId="zq-save" save={{ ...PUBLIC, ...over }} settlement={PEOPLE} auth={{ user: { id: 'u' } }} /></InRail>); });
+    expect(line()).toBe(words);
+    expect(S.sent, 'drawing a line writes nothing').toEqual([]);
+  });
+  test('the press writes the switch alone, as before', async () => {
+    await mount(PUBLIC);
+    await press(within(group('ms-hide')).getByRole('button', { name: 'Off' }));
+    expect(S.sent.map((p) => Object.keys(p).sort())).toEqual([['gallery_share_dm', 'gallery_updated_at']]);
+    expect(S.sent[0].gallery_share_dm).toBe(true);
+  });
+});
+
+test('a phone\'s Off line ends after its first sentence, as On\'s does (199)', async () => {
+  S.phone = true;
+  await mount({ ...PUBLIC, gallery_share_dm: true });
+  expect(form().querySelector('[data-sharing-switch-line]').textContent).toBe('Shows the secrets, the plot hooks and what each person wants.');
+});
+
+describe('the line of privacy: the short one only where the record says it holds no event (202)', () => {
+  const SHORT = 'Your email stays private. The Gallery page shows your public name and picture.';
+  const LONG = 'Your email stays private. The Gallery page shows your public name and picture, and your settlement’s chronicle: each event’s title and summary.';
+  const E = [{ id: 'e' }];
+  const was = useStore.getState().campaigns;
+  afterEach(() => { useStore.setState({ campaigns: was }); });
+  test.each([
+    ['no event on any path', { eventLog: [] }, null, SHORT], ['its own log', { eventLog: E }, null, LONG],
+    ['the pulse', { eventLog: [], worldPulse: { events: E } }, null, LONG], ['its world\'s log', { eventLog: [], worldState: { eventLog: E } }, null, LONG],
+    ['the owning campaign\'s pulse', { eventLog: [] }, { pulseHistory: E }, LONG], ['a campaign with none', { eventLog: [] }, { pulseHistory: [] }, SHORT],
+    ['no record of its state', undefined, null, LONG], ['a state with no log', {}, null, LONG], ['a log that is no list', { eventLog: 'x' }, null, LONG],
+  ])('%s', async (_name, campaignState, worldState, words) => {
+    useStore.setState({ campaigns: worldState ? [{ id: 'c', settlementIds: ['zq-save'], worldState }] : [] });
+    await mount({ ...PUBLIC, campaignState });
+    expect(form().querySelector('[data-sharing-chronicle]').textContent).toBe(words);
+  });
 });

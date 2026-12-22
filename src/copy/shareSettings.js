@@ -30,7 +30,9 @@ export const SHARE_SETTINGS = Object.freeze({
   stopQuestion: 'Stop sharing this settlement?',
   /** One line more under the question on the Library card of a town the plan has locked (the chair's cure (i)); DRAFTED, HELD
    *  FOR THE OWNER. The Sharing form's question on an active town does not carry it. */
-  frozenStopNote: 'A frozen settlement cannot be shared again until you reactivate it.',
+  frozenStopNote: 'Until you reactivate it, nobody can open it and it cannot be shared again.',
+  /** The same where a private link is what ends (row 270, the chair's word of 00:14 UTC on 2026-12-22). */
+  frozenStopLinkNote: 'Its private link ends for good. Until you reactivate it, nobody can open it and it cannot be shared again.',
   saved: 'Saved',
   /** The fields, each name with its line under it. */
   galleryTitle: 'Gallery title',
