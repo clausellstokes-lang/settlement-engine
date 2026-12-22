@@ -105,7 +105,7 @@ export const VIEW_DESCRIPTIONS = {
   // every-indexable-route-has-its-own-description pin in prerenderRoutes.test.js.
   // `world` is DELIBERATELY absent: the seed-post family is noindex (below) and
   // its scraper-facing card is built by api/_metaShell.js from the decoded code.
-  roadmap:    'The SettlementForge roadmap: what is available, what is under development and what is being explored.',
+  roadmap:    'The SettlementForge roadmap: what is available, what comes at launch, what is under development and what is being explored.',
   'first-hundred': 'The First Hundred: a roll of thanks to the first hundred members of SettlementForge.',
 };
 
