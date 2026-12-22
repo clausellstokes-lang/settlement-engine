@@ -86,6 +86,8 @@
  * FIX 5 (2026-12-22), by hand, by the grants migration 237 states: _gallery_comments_standing(uuid[]) NOBODY (revoked from public, anon
  * and authenticated; it runs only inside the comments' definer readers, as their owner). The seven functions 237 re-states keep their
  * rows. NOBODY +1.
+ * FIX 5 (2026-12-22), by hand, by the grants migration 238 states: _deletion_request_guard() TRIGGER (revoked from public, anon and
+ * authenticated). The two functions 238 re-states keep their rows. TRIGGER +1.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -157,6 +159,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_custom_house(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_default_veil(jsonb)": 'NOBODY', // 225 ((B), EDIT MODE 15)
   "_deity_chart_axes_valid(jsonb)": 'ANYONE',
+  "_deletion_request_guard()": 'TRIGGER', // 238
   "_dossier_edits_check()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_dossier_edits_guard()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_dossier_people_kept()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
