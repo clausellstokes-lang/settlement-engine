@@ -157,8 +157,8 @@ const ALLOWLIST = Object.freeze([
   },
   {
     surface: 'derived, generated and observational readers',
-    at: ['src/domain/certification/', 'src/domain/content/', 'src/domain/display/', 'src/domain/highWater.js', 'src/generators/steps/assembleInstitutions.js', 'src/lib/analyticsEvents.js', 'src/lib/mapLayerAnalytics.js', 'src/lib/surveyorWrite.js', 'src/config/entitlementLadder.js', 'src/copy/en.js'],
-    why: 'Read-models, generated artifacts, the paid ladder and product copy. Most of the vocabulary here is TOMBSTONE — a record of what the strip removed, which §769.4 requires be phrased as an act rather than a token. Two rows in this group carry open questions and are named in the lane receipt rather than hidden here: the map-layer analytics module is now import-orphaned (its capture surface died), and one save-blob path predicate is a reader whose writer cannot be shown to exist.',
+    at: ['src/domain/certification/', 'src/domain/content/', 'src/domain/display/', 'src/domain/highWater.js', 'src/generators/steps/assembleInstitutions.js', 'src/lib/analyticsEvents.js', 'src/lib/mapLayerAnalytics.js', 'src/lib/surveyorWrite.js', 'src/config/entitlementLadder.js'],
+    why: 'Read-models, generated artifacts, and the paid ladder. Most of the vocabulary here is TOMBSTONE — a record of what the strip removed, which §769.4 requires be phrased as an act rather than a token. Two rows in this group carry open questions and are named in the lane receipt rather than hidden here: the map-layer analytics module is now import-orphaned (its capture surface died), and one save-blob path predicate is a reader whose writer cannot be shown to exist.',
   },
   {
     surface: 'the closure ASSERTIONS that name what they must never import',
