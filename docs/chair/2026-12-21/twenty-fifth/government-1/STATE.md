@@ -6,6 +6,9 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 - A, ONE 1: `src/domain/seat/governmentRecord.js`, `tests/domain/seat/governmentRecord.test.js` (26 cases green; the chair's word of 04:17 UTC, a holder that is not first, has cases of its own).
 - B, ONE 3: `src/domain/seat/foldSeat.js`, `src/domain/openSettlement.js`, `src/lib/settlementDoor.js` (the door's handle for what first paint reaches), every door of the plan; `holderOf` reads the stored seat first; `weighedRecord` in the leaf is asked by causalState, deriveSystemState, capacityModel, districtProfile, rulerPlace, rulingPowerCoup, importFit, cartographyMorphology. Tests: `foldSeat.test.js`, `savedTownKeepsItsFigures.test.js` and `.large` (66 stored places and 240 forged: no figure moves, none is owed to the chair by name).
 
+- C, ONE 11: `powersBesideGovernment` (densityBands), the roll, the trim, the cadence; criminalCapture, crimeReading, incomeShares, weightPass (`layCriminalPower` lays a seated criminal power's points on its own part), narrativeGenerator, npcGenerator, npcStructure, neighbourGenerator, headlines. Test `tests/generators/laterStepsOneSeat.test.js`. The bands of the seat's share (powerStateProse, coupRiskLabel) are still to be read under law 3.
+- D, ONE 14: `tests/lint/governmentNeverAPower.walker.test.js` with its register; arm (c) waits for the reader's face to stand beside it on the one lane.
+
 ## FOR THE OTHER FIVE SEATS (what the leaf does beyond the signature in the plan)
 - `layGovernment`: a marked row that is not `decision.power`, on a structure with no `seat`, is the old council: its figure joins the power's and it goes. With no such row the row's figure is the power's OWN weight and the whole is own / (1 less the parts). A power with no weight of its own (`officePart: 1`) must be handed in as a row with the office's points on it.
 - It makes ties and quarrels name the power, drops one of a power with itself, keeps one tie a pair (the power's own), and sets every power's word again from its share.
@@ -21,8 +24,8 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 - Beside the plan's names it exports `decisionOf(ps)`, `withCrisis(ps, crisis)`, `withoutCrisis(ps)`, `withStandingBack(ps)`: a crisis or an occupation that begins or ends (GOVERNMENT 5, GOVERNMENT 6). `withStandingBack` leaves the Occupiers' row on the roster; its caller takes it off afterwards.
 - `standingGovernmentOf` under an occupation is the government the town goes back to; `rulerTitleOf` keeps the title under a crisis unless the crisis's government has one (a regent).
 
-## RED AND WHY
-- none
+## RED, NOT SORTED
+- NOT READ: the 401 test files that name what ONE 3 and ONE 11 touched were started once and the run was stopped at its time limit with no result. Read by name and green: governmentRecord, foldSeat, savedTownKeepsItsFigures (both), laterStepsOneSeat, governmentNeverAPower.walker (its arms in three runs, never in one).
 
 ## NOT FOUND / NOT BUILT / CHOICES NOT BUILT
 - none
@@ -35,6 +38,6 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 - none
 
 ## RESUME PLAN
-1. Read the seat page, the plan (sections 1, 3 ONE 3, 11, 14, 5) and the maps' tables of the files owned.
-2. The tests that name what ONE 3 touched: read, re-aim (list below). 3. C, ONE 11. 4. D, ONE 14, the guard.
-5. E, the one lane. 6. F, three towns for the owner.
+1. E, the one lane: `lane/governments-2026-12-22`, made by GOVERNMENT 6, kept by this seat: merge the tips of 2, 3, 4 and 5 as they come (only a tip in which `git ls-files node_modules` prints nothing), forge a few dozen places under law 3, types and lint, push.
+2. F, the pictures, before anything else on that lane: the whole Power page at 1280, device scale 2, old above new: Merchants under stronger Mages, one where the strongest rules, a village, a city under a Wizard King or Queen.
+3. The guard's arm (c) on the one lane; the bands of ONE 11 read under law 3; the cases of plan 5; the test files of the plan's appendix, a part at a time.
