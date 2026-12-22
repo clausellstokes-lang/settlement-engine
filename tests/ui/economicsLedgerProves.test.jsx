@@ -621,15 +621,16 @@ async function arithmeticOf(rec, props, voices) {
       const m = /^(.*) \((\d+)\)$/.exec(button.textContent);
       await act(async () => { fireEvent.click(button); });
       const shown = entries();
+      // RE-AIMED 2026-12-22 (RUN 2, ed390b7f59, the second pass on Economics): the count stands in brackets after its label.
       // Each label's count is the cards drawn under it, and a label stands over at least one (E-72 point 4 (d)).
       const under = new Map();
       let label = null;
       for (const el of flows.querySelectorAll('.lk-group, .lk-ledger-flow')) {
         if (el.classList.contains('lk-group')) { label = el; under.set(el, 0); } else if (label) under.set(label, under.get(label) + 1);
       }
-      for (const [g, n] of under) if (g.querySelector('.lk-group__count')?.textContent !== String(n) || n === 0) misses.push(`filter "${button.textContent}": the label "${g.textContent}" over ${n} card(s)`);
+      for (const [g, n] of under) if (g.querySelector('.lk-group__count')?.textContent !== `(${n})` || n === 0) misses.push(`filter "${button.textContent}": the label "${g.textContent}" over ${n} card(s)`);
       const services = shown.filter((e) => { let a = e.previousElementSibling; while (a && !a.classList.contains('lk-group')) a = a.previousElementSibling; return a?.querySelector('.lk-group__text')?.textContent === 'Service economy'; }).length;
-      const n = /Services/.test(m[1]) ? services : /^All/.test(m[1]) ? shown.length : shown.length - (/^All/.test(m[1]) ? 0 : services);
+      const n = /^Service/.test(m[1]) ? services : /^All/.test(m[1]) ? shown.length : shown.length - (/^All/.test(m[1]) ? 0 : services);
       if (Number(m[2]) === n) continue;
       // KNOWN, the live tab's own (EconomicsTab :: EconomicFlowsSection): "✓ Productive (N)" counts the RUNNING cards
       // (`runningCount`) and its filter shows the running AND the resource-activated ones (`c.activatedByResource ||
