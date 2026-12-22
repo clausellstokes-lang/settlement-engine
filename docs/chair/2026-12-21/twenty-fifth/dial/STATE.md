@@ -151,7 +151,8 @@ MERGE 3's closing tip.
 ## (C) LEFT (after the merge, in this order)
 - `editCorpusRatchet`: thirteen figures moved to its own census; the plain run (24 minutes) is owed.
 - "The Crown That Will Not Hold"'s seed (`data/foundingSeeds.js`); `crisisPage` dp-village-5; the masked first figures of the prose corpus.
-- `pageClashCensus` C:dp-village-141: a line that needs a ruling body the place lacks: cured BEFORE anything is recorded, not banked.
+- `pageClashCensus` C:dp-village-141: CURED (12c018d093). A "Headwoman's Authority" was read as a council, a "Headman's Authority" as one ruler; both are one ruler now.
+  Left there: V:dp-hamlet-84 lost its "guild" row (a win), to be taken out of the register after the merge.
 
 ## HELD BY THE CHAIR'S WORD OF 20:16 UTC: RECORD NOTHING MORE UNTIL BOTH HAVE COME
 - `lane/gov-7-2026-12-22` (powers that rise out of a crisis, law 3) and RUN 3's one tie for a crisis's people. Merge both, then ONE pass:
@@ -171,7 +172,7 @@ MERGE 3's closing tip.
    at their last tips; RUN 3's one tie of a crisis's people only if it is built. KNOWN MEETINGS: with RUN 1 `livingContentPromiseBytes`, `mergeLadderHeldKeys`,
    `recordMerge` (the same 609 corpus; keep one form, then measure again); with RUN 4 the dark register, the mutation manifest (keep both sides' rows),
    `holderTable.js`, `entropyRootCensus`, `proseWiringCensus`, both presumed registers, `writerReach`.
-2. Cure what is a fault of the site before anything is recorded (dp-village-141).
+2. `node scripts/page-clash-census.mjs --sample --workers=2 --out=<a NEW folder>` (an old folder is read again, not made): a refused line is cured before anything is recorded.
 3. TUNING: `npx vitest run tests/lint/tuningRegister.walker.test.js`; a new bare number gets a name and a draft row; one refreeze (TUNING_INVENTORY_REFREEZE,
    TUNING_INVENTORY_NOTE), its own commit.
 4. WHAT MOVED: `run/forge-corpus` on the tree at c9cd959862 and on the merged one, `run/compare-families` over both; read twenty rows. Each difference has a cause or
