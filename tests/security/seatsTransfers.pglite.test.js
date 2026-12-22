@@ -327,3 +327,16 @@ describe('L: a seat given back for abandonment', () => {
     expect((await q('select access_state from public.settlements where user_id = $1', [SELLER]))[0].access_state).toBe(tier === 'free' ? 'inactive_plan' : 'active');
   });
 });
+
+describe('M: an address', () => {
+  it('is named by one open transfer at a time', async () => {
+    await founder(SELLER);
+    await founder(SECOND);
+    const { case_id: id } = await open(SELLER, mail(BUYER));
+    expect(await open(SECOND, ` ${mail(BUYER).toUpperCase()} `)).toEqual({ ok: false, reason: 'nominee_in_live_case' });
+    expect((await open(SELLER, mail(BUYER))).reason).toBe('live_case_exists');
+    await call('transfer_case_abort', id, 'outgoing', 'no');
+    expect((await open(SELLER, mail(BUYER))).ok).toBe(true);
+    expect((await open(SECOND, mail(THIRD))).ok).toBe(true);
+  });
+});

@@ -8,6 +8,7 @@
 -- The switches founder_transfers and founder_buyback are not touched: they stay as they stand, off.
 --
 -- Each function stands from its last body, with the lines marked 252:
+--   transfer_case_open(smallint, uuid, text, text): 160.
 --   issue_transfer_challenge(uuid, text, text): 160.
 --   verify_transfer_challenge(uuid, text, text, text): 160.
 --   my_transfer_case_status(): 160.
@@ -25,7 +26,83 @@
 -- @rollback: restate each function from the file named beside it. No data moves.
 -- ----------------------------------------------------------------------------
 
--- -- 1. a code that is replaced ends, and is not marked as given ----------------------------------------------------
+-- -- 1. a transfer is opened to an address that no other open transfer names ----------------------------------------
+create or replace function public.transfer_case_open(
+  p_seat smallint, p_from uuid, p_to_email text, p_payout_form text default 'connect_cash'
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  caller_role text;
+  v_seat public.founder_seats%rowtype;
+  v_from_email text;
+  v_to text := lower(btrim(coalesce(p_to_email, '')));
+  v_form text := lower(btrim(coalesce(p_payout_form, 'connect_cash')));
+  v_is_founder boolean;
+  v_id uuid;
+begin
+  caller_role := coalesce(current_setting('request.jwt.claim.role', true), auth.role());
+  if caller_role <> 'service_role' then
+    raise exception 'transfer_case_open is service-role only (got: %)', caller_role;
+  end if;
+  if v_form not in ('connect_cash', 'account_credits') then
+    return jsonb_build_object('ok', false, 'reason', 'bad_payout_form');
+  end if;
+  if v_to = '' or v_to not like '%@%' then
+    return jsonb_build_object('ok', false, 'reason', 'bad_email');
+  end if;
+
+  select * into v_seat from public.founder_seats where seat_id = p_seat;
+  if not found or v_seat.holder_user_id is distinct from p_from then
+    return jsonb_build_object('ok', false, 'reason', 'not_seat_holder');
+  end if;
+  if v_seat.security_status <> 'normal' then
+    return jsonb_build_object('ok', false, 'reason', 'seat_' || v_seat.security_status);
+  end if;
+  if v_seat.transfer_eligible_at is null or now() < v_seat.transfer_eligible_at then
+    return jsonb_build_object('ok', false, 'reason', 'not_yet_eligible');
+  end if;
+  if v_seat.cooldown_until is not null and now() < v_seat.cooldown_until then
+    return jsonb_build_object('ok', false, 'reason', 'cooldown');
+  end if;
+
+  select is_founder into v_is_founder from public.profiles where id = p_from;
+  if v_is_founder is distinct from true then
+    return jsonb_build_object('ok', false, 'reason', 'not_founder');
+  end if;
+
+  select lower(u.email) into v_from_email from auth.users u where u.id = p_from;
+  if v_from_email is not null and v_from_email = v_to then
+    return jsonb_build_object('ok', false, 'reason', 'self_transfer');
+  end if;
+  if exists (select 1 from public.founder_transfer_cases where to_email_lower = v_to and from_user <> p_from -- 252
+              and state in ('initiated','nominee_verified','awaiting_payment','cooling')) then
+    return jsonb_build_object('ok', false, 'reason', 'nominee_in_live_case');
+  end if;
+
+  begin
+    insert into public.founder_transfer_cases (seat_id, from_user, to_email_lower, payout_form, state)
+      values (p_seat, p_from, v_to, v_form, 'initiated')
+      returning id into v_id;
+  exception when unique_violation then
+    -- One of the three live-case partial uniques rejected it (a live case already
+    -- exists for this seat, this from_user, or this to_user).
+    return jsonb_build_object('ok', false, 'reason', 'live_case_exists');
+  end;
+
+  perform public._log_founder_transfer_event(v_id, 'outgoing', 'opened',
+    jsonb_build_object('seat_id', p_seat, 'payout_form', v_form));
+  return jsonb_build_object('ok', true, 'case_id', v_id);
+end;
+$$;
+
+revoke all on function public.transfer_case_open(smallint, uuid, text, text) from public;
+grant execute on function public.transfer_case_open(smallint, uuid, text, text) to service_role;
+
+-- -- 2. a code that is replaced ends, and is not marked as given ----------------------------------------------------
 create or replace function public.issue_transfer_challenge(p_case uuid, p_party text, p_purpose text)
 returns jsonb
 language plpgsql
@@ -71,7 +148,7 @@ $$;
 revoke all on function public.issue_transfer_challenge(uuid, text, text) from public;
 grant execute on function public.issue_transfer_challenge(uuid, text, text) to service_role;
 
--- -- 2. a code that is locked ends, and is not marked as given ------------------------------------------------------
+-- -- 3. a code that is locked ends, and is not marked as given ------------------------------------------------------
 create or replace function public.verify_transfer_challenge(p_case uuid, p_party text, p_purpose text, p_code text)
 returns jsonb
 language plpgsql
@@ -124,7 +201,7 @@ $$;
 revoke all on function public.verify_transfer_challenge(uuid, text, text, text) from public;
 grant execute on function public.verify_transfer_challenge(uuid, text, text, text) to service_role;
 
--- -- 3. the invited person sees the invitation ----------------------------------------------------------------------
+-- -- 4. the invited person sees the invitation ----------------------------------------------------------------------
 create or replace function public.my_transfer_case_status()
 returns table (
   case_id uuid, seat_id smallint, viewer_role text, state text,
@@ -168,7 +245,7 @@ $$;
 revoke all on function public.my_transfer_case_status() from public;
 grant execute on function public.my_transfer_case_status() to authenticated;
 
--- -- 4. an ended pay page puts the transfer back where it can begin again -------------------------------------------
+-- -- 5. an ended pay page puts the transfer back where it can begin again -------------------------------------------
 create or replace function public.transfer_case_regress_awaiting_payment(p_session text)
 returns jsonb
 language plpgsql
@@ -197,7 +274,7 @@ $$;
 revoke all on function public.transfer_case_regress_awaiting_payment(text) from public;
 grant execute on function public.transfer_case_regress_awaiting_payment(text) to service_role;
 
--- -- 5. so does a pay page that never opened ------------------------------------------------------------------------
+-- -- 6. so does a pay page that never opened ------------------------------------------------------------------------
 create or replace function public.expire_stale_transfer_cases()
 returns int
 language plpgsql
@@ -237,7 +314,7 @@ $$;
 revoke all on function public.expire_stale_transfer_cases() from public;
 grant execute on function public.expire_stale_transfer_cases() to service_role;
 
--- -- 6. a seat passes to an active account that holds none ----------------------------------------------------------
+-- -- 7. a seat passes to an active account that holds none ----------------------------------------------------------
 create or replace function public.transfer_case_finalize(p_case uuid)
 returns jsonb
 language plpgsql
@@ -328,7 +405,7 @@ $$;
 revoke all on function public.transfer_case_finalize(uuid) from public;
 grant execute on function public.transfer_case_finalize(uuid) to service_role;
 
--- -- 7. a reversal gives back what the transfer moved ---------------------------------------------------------------
+-- -- 8. a reversal gives back what the transfer moved ---------------------------------------------------------------
 create or replace function public.transfer_case_reverse(p_case uuid, p_reason text)
 returns jsonb
 language plpgsql
@@ -398,7 +475,7 @@ $$;
 revoke all on function public.transfer_case_reverse(uuid, text) from public;
 grant execute on function public.transfer_case_reverse(uuid, text) to service_role;
 
--- -- 8. the calls of one buyer are answered one after the other -----------------------------------------------------
+-- -- 9. the calls of one buyer are answered one after the other -----------------------------------------------------
 create or replace function public.claim_next_founder_seat(p_user uuid)
 returns jsonb
 language plpgsql
@@ -461,7 +538,7 @@ $$;
 revoke all on function public.claim_next_founder_seat(uuid) from public;
 grant execute on function public.claim_next_founder_seat(uuid) to service_role;
 
--- -- 9. every seat of the person is released ------------------------------------------------------------------------
+-- -- 10. every seat of the person is released ------------------------------------------------------------------------
 create or replace function public.release_founder_seat_on_clawback(p_user uuid)
 returns jsonb
 language plpgsql
@@ -528,7 +605,7 @@ $$;
 revoke all on function public.release_founder_seat_on_clawback(uuid) from public;
 grant execute on function public.release_founder_seat_on_clawback(uuid) to service_role;
 
--- -- 10. the payouts that are due ------------------------------------------------------------------------------------
+-- -- 11. the payouts that are due ------------------------------------------------------------------------------------
 create or replace function public.claim_due_transfer_payout()
 returns jsonb
 language plpgsql
@@ -569,7 +646,7 @@ $$;
 revoke all on function public.claim_due_transfer_payout() from public;
 grant execute on function public.claim_due_transfer_payout() to service_role;
 
--- -- 11. the payout of a finished transfer alone is chosen again -----------------------------------------------------
+-- -- 12. the payout of a finished transfer alone is chosen again -----------------------------------------------------
 create or replace function public.reelect_transfer_payout(p_case uuid, p_from uuid)
 returns jsonb
 language plpgsql
@@ -602,7 +679,7 @@ $$;
 revoke all on function public.reelect_transfer_payout(uuid, uuid) from public;
 grant execute on function public.reelect_transfer_payout(uuid, uuid) to service_role;
 
--- -- 12. the payouts of seats sold back ------------------------------------------------------------------------------
+-- -- 13. the payouts of seats sold back ------------------------------------------------------------------------------
 create or replace function public.claim_due_buyback_payout()
 returns jsonb
 language plpgsql
@@ -647,7 +724,7 @@ $$;
 revoke all on function public.claim_due_buyback_payout() from public;
 grant execute on function public.claim_due_buyback_payout() to service_role;
 
--- -- 13. a seat given back for abandonment ends its plan -------------------------------------------------------------
+-- -- 14. a seat given back for abandonment ends its plan -------------------------------------------------------------
 create or replace function public.sweep_seat_abandonment()
 returns table(action text, seat_id smallint, user_id uuid)
 language plpgsql
