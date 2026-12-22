@@ -162,10 +162,11 @@ describe('a list never reads the whole copy, by its plan', () => {
       expect(plan.filter((line) => READS_THE_COPY.test(line))).toEqual([]);
     });
   }
-  it('the two lists that read the row\'s own columns alone (the curated, the featured) read neither', async () => {
-    for (const name of ['list_curated_dossiers', 'list_featured_dossiers']) {
-      expect((await planOf(db, name, null)).filter((line) => READS_THE_COPY.test(line) || /gallery_tile/.test(line)), name).toEqual([]);
-    }
+  it('the curated list reads the row\'s own columns alone; the featured list reads the tile\'s title beside them (253), and never the copy', async () => {
+    expect((await planOf(db, 'list_curated_dossiers', null)).filter((line) => READS_THE_COPY.test(line) || /gallery_tile/.test(line))).toEqual([]);
+    const featured = await planOf(db, 'list_featured_dossiers', null);
+    expect(featured.filter((line) => READS_THE_COPY.test(line))).toEqual([]);
+    expect(featured.some((line) => /gallery_tile ->> 'title'/.test(line))).toBe(true);
   });
   it('every function a visitor may call that reads the rows of the lists is one of these, or the page itself', async () => {
     const { q } = run(db);
