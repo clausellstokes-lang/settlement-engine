@@ -188,6 +188,7 @@ function planFor(input, mode = {}) {
     tier: tierKey(input.tier),
     rng: lawRng,
     powers: densityPowersFrom(input.powerStructure),
+    governmentStandsBeside: Boolean(input.powerStructure?.seat),
     particulars: densityParticularsFrom({
       config, stress: input.stress, economicState: input.economicState || {},
     }),

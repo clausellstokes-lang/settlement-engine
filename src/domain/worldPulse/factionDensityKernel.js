@@ -589,7 +589,7 @@ function applyCadence(fresh, ctx) {
   const step = planDensityCadence({
     tier: tier || undefined,
     config: asObject(fresh.config),
-    powerStructure: { factions: seats },
+    powerStructure: { factions: seats, seat: ps.seat },
     candidatePowers: densityCandidatePowersFrom(fresh),
   });
   if (step.step === 'at_band' || step.reason) return { settlement: null, beats: [] };

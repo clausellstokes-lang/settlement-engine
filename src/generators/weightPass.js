@@ -33,6 +33,7 @@ import { CRIME_READER_FROM_OWN_PART } from '../data/criminalPowerTuning.js';
 import { withHallCapture } from './narrativeGenerator.js';
 import { generateDefenseProfile } from './defenseGenerator.js';
 import { keepOfRecord } from '../domain/facts/keep.js';
+import { markIsThePower, ownWeightOf, weighedRows, withOwnMoved } from '../domain/seat/governmentRecord.js'; // GOVERNMENT ONE 11
 
 const NOT_HELD = Symbol('weightPass:not-held');
 /** @param {unknown} a @param {unknown} b */
@@ -101,7 +102,7 @@ export function weighFinalRecord(settlement, forgeWithoutForced, pins = null) {
   if (settlement.economicState.incomeSources !== entry) {
     settleTithesLine(settlement);
     settleComplexityLabel(settlement, entry);
-    const theocratic = settleTheocraticFlag(settlement.economicState, settlement.powerStructure?.factions); // the third settler: one way, true to false alone
+    const theocratic = settleTheocraticFlag(settlement.economicState, weighedRows(settlement)); // the third settler: one way, true to false alone
     if (theocratic !== settlement.economicState) settlement.economicState = theocratic;
   }
   layDefenceAndRungs(settlement, held);
@@ -202,13 +203,18 @@ export function layIncomeShares(settlement) {
  */
 export function layCriminalPower(settlement) {
   const ps = settlement?.powerStructure;
-  const factions = /** @type {any[]} */ (ps?.factions || []);
+  // GOVERNMENT ONE 11: a criminal power in the seat holds its points on its OWN part of its row; the office's and a crisis's parts are
+  // no money's work, so they stand aside from the shares and are put back on the row
+  const row = markIsThePower(ps) && ps.seat.kind === 'criminal' ? ps.factions.find((/** @type {any} */ f) => f?.isGoverning === true) : null;
+  const ownPart = row ? ownWeightOf(ps) : 0;
+  const beside = row ? (Number(row.power) || 0) - Math.round(ownPart) : 0;
+  const factions = /** @type {any[]} */ (ps?.factions || []).map((/** @type {any} */ f) => (row && f === row ? { ...f, power: Math.round(ownPart) } : f));
   // CRIME 3, step (iv) b: the points that remain after the brakes, from the criminal houses' own part (R5's switch)
   const road = criminalBrakesOf(settlement, { part: CRIME_READER_FROM_OWN_PART ? 'own' : 'all' });
   if (road.power == null) return settlement;
   // every criminal power that does not hold the seat and stands openly shares the points, in its present proportion
   // (a gap of the order closed with the smallest thing: the design names one criminal power; FOR STRIKING)
-  const isCrim = (/** @type {any} */ f) => f?.isGoverning !== true && f?.hidden !== true && (f?.category === 'criminal' || String(f?.faction) === road.power);
+  const isCrim = (/** @type {any} */ f) => (f?.isGoverning !== true || row !== null) && f?.hidden !== true && (f?.category === 'criminal' || String(f?.faction) === road.power);
   const crims = factions.map((f, i) => ({ f, i })).filter(({ f }) => isCrim(f));
   if (!crims.length) return settlement;
   const open = factions.map((f, i) => ({ f, i })).filter(({ f }) => !isCrim(f) && f?.hidden !== true);
@@ -230,6 +236,11 @@ export function layCriminalPower(settlement) {
   shareOut(open, pool - power).forEach((v, k) => { next[open[k].i] = { ...open[k].f, power: v }; });
   if (same(factions.map((f) => f.power), next.map((f) => f.power))) return settlement;
   settlement.powerStructure = { ...ps, factions: next };
+  if (row) {
+    const at = factions.findIndex((/** @type {any} */ f) => f?.isGoverning === true);
+    settlement.powerStructure = withOwnMoved(ps, next[at].power - ownPart);
+    settlement.powerStructure.factions = next.map((f, i) => (i === at ? { ...f, power: next[at].power + beside } : f));
+  }
   // the rungs last, in the one fixed order (R6): the hall's capture state derived again over the laid powers by its ONE
   // writer, as the section regeneration derives it (`withHallCapture`, `rederive`)
   settlement.powerStructure = withHallCapture(settlement, /** @type {any[]} */ (settlement.npcs || []), { rederive: true });

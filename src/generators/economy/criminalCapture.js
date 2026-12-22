@@ -28,6 +28,7 @@ import { houseBacksOf } from '../../domain/dossier/powerSupport.js';
 import { isCriminalInstitution } from '../../domain/corruption.js';
 import { criminalPowersOf } from '../../domain/people/allegiance.js';
 import { INCOME_SHARE_SETTINGS, chainGrade, incomeLineKind, sizeCount } from './incomeShares.js';
+import { markIsThePower, weighedRecord } from '../../domain/seat/governmentRecord.js'; // GOVERNMENT ONE 11
 
 /**
  * @typedef {{ name: string, line: string | null, criminal: boolean, income: number, share: number, counted: number }} CaptureHouse
@@ -44,11 +45,14 @@ import { INCOME_SHARE_SETTINGS, chainGrade, incomeLineKind, sizeCount } from './
  *   `own`: the criminal houses' part; `backed`: the lawful houses' part; `power`: the first criminal power, or null
  */
 export function criminalCaptureOf(town, given = {}) {
+  town = weighedRecord(town); // a place saved before the government left the list of powers is weighed as it was born
   const s = INCOME_SHARE_SETTINGS;
   const tier = String(town?.tier || '');
   const rows = /** @type {any[]} */ (town?.economicState?.incomeSources || []);
   const live = liveInstitutions(town);
-  const powers = criminalPowersOf(town).filter((p) => p.isGoverning !== true).map((p) => String(p.faction ?? p.name ?? ''));
+  // a criminal power in the seat is the power itself, and its houses' money is its own; an old criminal council was its government
+  const seated = markIsThePower(town?.powerStructure);
+  const powers = criminalPowersOf(town).filter((p) => seated || p.isGoverning !== true).map((p) => String(p.faction ?? p.name ?? ''));
   const backs = houseBacksOf(town);
   /** The share of a house's backing that goes to the criminal power. @param {string} name */
   const toCrime = (name) => Math.min(1, (backs.get(name) || []).filter((b) => powers.includes(String(b.faction))).reduce((a, b) => a + (Number(b.share) || 0), 0));

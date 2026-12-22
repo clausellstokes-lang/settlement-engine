@@ -201,7 +201,7 @@ export function powerHeadline(power, _identity) {
   if (!power) return null;
   const govType = power.governmentType ? humanize(power.governmentType) : null;
   const factions = power.factions || [];
-  const top = factions.find(f => f?.isGoverning) || factions[0];
+  const top = factions.find(f => f?.isGoverning); // GOVERNMENT ONE 11: never the first row for the seat
   const challenger = factions.filter(f => !f?.isGoverning).sort((a, b) => (b?.power || 0) - (a?.power || 0))[0];
 
   if (!govType && !top) return null;

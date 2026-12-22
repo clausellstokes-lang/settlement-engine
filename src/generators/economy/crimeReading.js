@@ -22,6 +22,7 @@ import { houseBacksOf } from '../../domain/dossier/powerSupport.js';
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
 import { isDefenceOrOrder } from '../../domain/townEdit/weightWorking.js';
 import { isCriminalInstitution } from '../../domain/corruption.js';
+import { weighedRecord } from '../../domain/seat/governmentRecord.js'; // GOVERNMENT ONE 11
 
 /**
  * @typedef {{ dial: number, ceilBase: number, ceilStep: number, watchFloor: number, watchSpan: number, brokenChain: number,
@@ -117,7 +118,7 @@ export function crimeReadingAt(town, orderBefore, opts = {}, t = CRIMINAL_POWER_
   const capture = opts.part === 'own' ? road.own : road.capture;
   const rank = Math.max(0, prosperityRank(town?.economicState?.prosperity));
   const bought = crimePointsBoughtOf(capture, rank, t);
-  const backs = houseBacksOf(town);
+  const backs = houseBacksOf(weighedRecord(town));
   const toCrime = (/** @type {string} */ name) => (road.power ? (backs.get(name) || []).filter((b) => String(b.faction) === road.power).reduce((a, b) => a + (Number(b.share) || 0), 0) : 0);
   const guards = liveInstitutions(town).filter((i) => isDefenceOrOrder(String(i?.name)) && !isCriminalInstitution(/** @type {any} */ (i)));
   const weightOf = (/** @type {any} */ i) => Number((backs.get(String(i.name)) || [])[0]?.weight) || 0;
