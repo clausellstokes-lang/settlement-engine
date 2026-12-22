@@ -111,9 +111,10 @@ export function readersFaceWhole(from, to) {
         const [mine, honest] = [p.given.record, p.honest];
         const [a, b] = [mine.powerStructure, honest.powerStructure];
         expect(seatRow(mine).faction, label(p)).toBe(folkName(p.town.tier));
-        // a saved place's honest seat keeps the government it was born with; the face's is the folk's of that way, word for word
+        // a saved place's honest seat keeps the government it was born with; the face's is the folk's of that way, word for word;
+        // a folded place's seat has no title, whoever holds it (foldSeat.js)
         const { name, title, desc, modifier, modifiers, verdicts, way, box } = p.laid.powerStructure.seat.folk;
-        expect(a.seat, label(p)).toEqual({ ...b.seat, name, title, desc, modifier, modifiers, verdicts, way, box, why: a.seat.why });
+        expect(a.seat, label(p)).toEqual({ ...b.seat, name, title: p.laid.powerStructure.seat.from === 'folded' ? null : title, desc, modifier, modifiers, verdicts, way, box, why: a.seat.why });
         expect(Object.keys(a.seat), label(p)).toEqual(READER_SEAT_KEYS.filter((k) => k in b.seat));
         const told = (ps) => ps.factions.map((f) => [f.faction, f.category, f.isGoverning === true]).sort();
         expect(told(a), label(p)).toEqual(told(b));
