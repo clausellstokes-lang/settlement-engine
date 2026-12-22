@@ -6,25 +6,92 @@ NEW WORDS 17 CARRIES IT ON, from 347269f478 (over cb1d721e76, with LISTS 1's bas
 
 | Rows | Commit |
 | --- | --- |
-| 452, 461, 479 | 25a893c853 |
-| 462 (HELD) | c57c462b40 |
-| 463 (HELD) | 48c7d7739d |
-| 464 (HELD) | see the commit whose subject begins "HELD row 464" |
-| 461, the named line under tests/security (HELD) | 819b0cb895 |
+| 452, 461, 479 | 25a893c853; 479's margin 4898e32412 |
+| 475 | 86bd1b111c, 4898e32412 |
+| 476 | bc1700bd1a |
+| 477, 478 | 372ec6bb1e |
+| 486, the rest | 55e008200a |
+| 526, the verb read with its words | 1218b7fe7b |
+| 468, 471, 472, 480, 534 | e8b5f6a58d |
+| 518, 546, 547, the register's ten rows (named) | 82c102772f; 527's cured row a93a198bf2 |
+| The no-folds lane, by LISTS 1's base 8e4bf23790 | the merge before 819b0cb895 |
 
-## NEW WORDS 17: STOPS SENT TO THE CHAIR
+## NEW WORDS 17: HELD, for the second reader
 
-- tests/security/crisisHookPrintGate.test.jsx line 79 (row 494): 'Religious Conversion' to 'Religious conversion', one line. Waiting.
+| Row | Commit |
+| --- | --- |
+| 462 | c57c462b40 |
+| 463 | 48c7d7739d |
+| 464 | 01bda37fa2 |
+| 461, the named line | 819b0cb895 |
+| 494, the named line | 535c1be317 |
+| 486, the two named lines | 27102912da |
+| 476, the named line, and the phone's file | e8ff176c85, bc1700bd1a |
+| 455 and 456, the drawn case | b442afbc5c |
+| 457, its case | eb4da58bd7 |
+| 517, the Power page's case | 2bb1bd656a |
+| 468, 471, 534, withheld names | 31c430b131 |
 
-## NEW WORDS 17: THE RED FILES (point K)
+## NEW WORDS 17: NOT BUILT, with the words proposed
 
-- The 23 files and powerTabSupport compared with cb1d721e76: 24 cases red on both, listed by the names of the run; 26 red here alone, re-aimed
-  in 4e0a05dfc6, 5b4dac245d, a21a899f5a, dfb61558d1, 54f275bd41, 74b0267785 (rows 453, 459, 487, 494, 496, 504, 510, 528, 529, 531, 533, 535 to 537, 546).
-- powerTabSupport "a stranger with nothing of its own": row 533 made it (356806d764; the docks' name with "and"), re-aimed in 4e0a05dfc6.
-  "T2-18" is red on the ground.
-- No built row showed a real fault but two: row 475 (a result left out its house's kind: put back above the name) and row 526 (a phrase shaped like a name).
+- 526: "It answers to no one in particular" after the town's leading notables: "They answer to no one in particular".
+- 538, 539, 540, other notes in the catalogue: "Builds/repairs buildings and tools." to "Builds and repairs buildings and tools."; "Religious
+  community. May operate hospital/school." to "A religious community. It may keep a hospital or a school."; "Specialized adventuring gear.
+  Warded weapons, silver weapons, etc." to "Gear for adventurers: warded weapons, silver weapons and the like."; "Large facility for sick poor.
+  50-100 beds." to "A large house for the sick poor, with 50 to 100 beds."; "Care for sick poor. Usually religious-run." to "Care for the sick
+  poor. Usually kept by the faith."; "Housing for guards or small garrison." to "Housing for the guards or a small garrison."; "Multi-story
+  buildings. Tenements for poor." to "Buildings of several storeys, let by the room to the poor."; "Ancient wyrm living in city." to "An ancient
+  wyrm that lives in the city."; "High-level spellcaster residence. Multiple towers possible." to "The home of a great spellcaster. A city may
+  have several."; "Charter required. Major economic driver." to "It needs a charter, and much of the town's trade depends on it."
+- 480 and 468 in the print and in the module: the printing helper stands on the site's pages alone. Proposed: the same helper in the print's
+  own text part, a unit of its own.
+- 535: its fourth name is NEW WORDS 5's (row 392). 510 and 533 have nothing left.
 
-Cut from cb1d721e76 (THE GROUND, on lane/links-2026-12-21). Rows 452 to 558, less 519, 521 to 524, 532, 543 and 544.
+## NEW WORDS 17: ELSEWHERE
+
+- PowerTab.jsx (the governments' builder): its sentences with names (the mentions' printer) and the owner's panel still print the straight
+  mark: hand their text to townPrinted, as HistoryTab.jsx does; then PowerTab goes back into tests/ui/curlyMark.test.jsx.
+- "Named by you" on the maker's Power page (powerSupport.js) beside "Chosen by you" on Institutions.
+
+## NEW WORDS 17: FOR STRIKING
+
+- 461: "Changed" names a measure only where its mark moved, and "Daily life" where that text changed; escalation clocks, districts and
+  the past's headings are not listed, for no page names them. The notice's hover note left with its old words.
+- 462: a lock lost is "Changed: name"; an inside number of the record has no line. The hover note left too.
+- 452: the parts' names: "Defence" for safety and crime, "Relationships" for the conflicts, "The note on each page".
+- 463: not offered while a narration is being written; the old editor's own line reads the same and asks in place, its pop-up gone.
+- 472, 480: "Harbour Master", "Travelling Merchant" and "Travelling performers" turn wherever they stand.
+- A maker's words are known by the record (custom things, people they added, fields they edited, the name they gave). A shared page whose
+  served record does not mark them prints them curly.
+
+## NEW WORDS 17: TESTS RE-AIMED
+
+- The marks of who added a house (528, 529, 531) 5b4dac245d; the houses' names (533, 535) 4e0a05dfc6; the line of ordinary times (536, 537,
+  546) a21a899f5a; names of a crisis, a food mark, an event's kind, a heading (487, 494, 496, 504, 510) dfb61558d1; hand edits (459) 54f275bd41;
+  the printed file's slip (453) 74b0267785.
+- With their rows: RegenerationDeltaCard, regenerationDeltaCard, regenerationDeltaBrokenNames, lookPanelsRegenerationCard, advanceReportDecrees,
+  bandPolaritySingleSourceScan, noFoldOnASettlementsPage, sessionNoticesOnPaper, narrativeAsideOnPaper (461, 452, 466, 479, 503);
+  AiOverlayViolations (462); editModeVerbsInTheBox, dossierRailLive (463).
+- ONE SET-UP LINE, named by the chair: tests/setup/storedWords.js.
+
+## NEW WORDS 17: RED, NOT SORTED
+
+- tests/lint: proseNumerics.walker's lines moved; presumptionClasses (two rows of crisisStoppedRow.js stale, two lines of rows 549 and 556
+  new); oneSpelling's eight, none of this lane's.
+- tests/security: dossierSearchWords (c) (a time-out), oldRosterShapeOnPlayersPage, playerBookFeedAtRest, playerFilesAtRest (f),
+  townPagesConnectionsReaders (PC).
+- tests/ui, seen once on 347269f478 and not read: compendiumGrammar (3), compendiumSafetyDefense, dailyLifeLookMount (3), defenceRatingsNotMachinery,
+  dossierBarLive (7), dossierBarOneRow, dossierFrameSwitch, dossierWordsHold, economicsTabFlow, generalDeskTabFlow, institutionPageInPlace,
+  institutionsRollProves, overviewHeadRows (5), peopleRollProves (3), powerTabSwitch (3), servicesBillProves (2), evictedSaveRenewalOrder.
+- tests/store/campaignRuntimeCallerCoverage; tests/components: displayEconShortWords, displayEconStoresFacetTimber, defenseUnderworldLine,
+  cultureTrueGrid.owner, displayEconFlowsMagicFood, dailyLifeAutomatic, dailyLifePageEight, doorsCuresShownTraditions, bar2ServicesRows,
+  bar3ServicesRows, bar3LabelWords and the inherited rest of the 24.
+- Not run: the later parts of the named tests, by the chair's word of 05:00 UTC.
+
+## NEW WORDS 17: AT THE JOIN
+
+- The price of the account's own model is read in two ways on this lane and on NEW WORDS 13's (DossierRail.jsx, NextActionRail.jsx): MEND 2's
+  way of reading the price stands, with row 455's sentence. In DossierSessionNotices.jsx MEND 2's line and this lane's sizes both stand.
 
 ## BUILT
 
@@ -98,16 +165,5 @@ Cut from cb1d721e76 (THE GROUND, on lane/links-2026-12-21). Rows 452 to 558, les
 
 ## RESUME PLAN
 
-1. THE LANE IS NOT GREEN. Of 13 parts of the named tests two were run (parts of 45 files; 497 files name what the rows changed, in the
-   folders' search by module name). Red here, base comparison owed, each to be read and, where it holds an old word, re-aimed:
-   components/ bar3LabelWords, bar3ServicesRows, crisisStoppedRows, crisisTab, dailyLifeFoodTileBand, defenseForceCardNoProvenance,
-   displayEconCrisisMarks, displayEconRelianceFoodWords, dossierLabelCase, dossierPhoneFloorAllViews, forcedHouseNotes,
-   g5FirstSurveyCopy, historyEventCategoryLabel, houseNamesProvingBatch, institutionBadgeWhoAdded, institutionProvenanceBadges,
-   institutionsFabricGroup, institutionsInverted, lookPanelsPageHead, magicMeasuresApart (its count, 28 for 29), officeOneWord127,
-   phoneChromeFloor.census, seatWordsOnce. The other eleven parts were not run. Under tests/security only editTabsOverview (green but
-   for the two lines of 486, put back) and doorFormsWithheld (put back) were run: the rest of that folder that names these files is owed.
-2. tests/lint/oneSpelling.register.json: the new keys of the two printing tables (518, 546, 547) need the chair's word for their rows.
-3. The curly mark: curly-mark/wire.py.txt wires it, curlyNode.js.txt and curlyMark.test.jsx.txt are its two files; then the re-aims.
-4. 472 and 480: change the words where they are printed, not in the tables: old towns' lines are matched by their stored words.
-5. 454's picture and those of the look rows (474, 475, 500, 501, 541, 542, 558) are owed, old beside new, at 1440 and 390.
-6. 452, 463, 464, 476 to 479; then merge lane/no-folds-2026-12-21 and build 461 and 462.
+1. The list is built. What is left waits for the chair's words: NOT BUILT, above; and the print (480, 468).
+2. The pictures stand under pictures/, old beside new, at 1440 and 390; row 454 is the browser tab's title and has none.
