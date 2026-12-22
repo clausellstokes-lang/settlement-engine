@@ -517,7 +517,8 @@ export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
   const face = faceOf(record);
   if (face) [chronicle, rawEntries, record] = [facedBeside(chronicle, face), facedBeside(rawEntries, face), face.record]; // ONE 4: the log wears the record's face
   if (!isPlainRow(record) || !Array.isArray(chronicle)) return chronicle;
-  if (face?.holder.crime && face.holder.row.hidden === true) { const left = maskForms(face.holder.own); chronicle = chronicle.map((e) => maskHiddenNames(e, left)); } // what is left of the name of a crime kept back by hand
+  const left = face?.holder.crime && face.holder.row.hidden === true ? maskForms(face.holder.own) : []; // what is left of the name of a crime kept back by hand
+  const lines = left.length ? chronicle.map((entry) => maskHiddenNames(entry, left)) : chronicle;
   const hidden = hiddenPowerNamesOf(record);
   const ps = record.powerStructure;
   // SERVER-VEIL 2 (unit 4): a row's name by the estate's one reader (217 :: _gallery_power_name); a row with no name is no public power
@@ -527,7 +528,7 @@ export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
   for (const name of hidden) publicNames.delete(name); // a name a hidden row also carries is not a public power's
   const global = maskForms(hidden);
   const raws = Array.isArray(rawEntries) ? rawEntries.slice(-50).filter(isPlainRow) : [];
-  return unseenCaptureIds(chronicle.map((entry, i) => {
+  return unseenCaptureIds(lines.map((entry, i) => {
     const ev = isPlainRow(raws[i]) && isPlainRow(raws[i].event) ? /** @type {Record<string, unknown>} */ (raws[i].event) : null;
     const ref = ev && typeof ev.type === 'string' && POWER_EVENT_TYPES.includes(ev.type) ? powerRefName(ev.targetId) : ''; // B0: the target read as a name is
     const target = ref && !publicNames.has(ref) ? ref : null;
