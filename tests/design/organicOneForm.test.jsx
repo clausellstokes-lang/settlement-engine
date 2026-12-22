@@ -100,7 +100,7 @@ describe('UNIT 5, FLIPPED · the owner\'s colon: a capitals label that its value
       expect(seen[w], `"${w}" is read on the pages`).toBeGreaterThan(0);
     }
     expect(faults).toEqual([]);
-  });
+  }, 60_000); // TIME (RUN 2, 2026-12-22): the whole walk of the look pages takes 14 to 17 s alone
 
   it('the twin\'s labels, its campaign-only field list included (on no look page), print through the kit and take its colon', () => {
     // The twin's "Inbound" / "Outbound" (Live trade flow, campaign towns only: on no look page and on none of the 120 corpus

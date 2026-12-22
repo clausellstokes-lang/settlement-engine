@@ -97,7 +97,7 @@ function renderMount({ enabled = true, readOnly = false } = {}) {
 async function settled() {
   await waitFor(() => {
     expect(screen.queryByText(/Opening settlement tools/i)).toBeNull();
-  });
+  }, { timeout: 15000 }); // TIME (RUN 2, 2026-12-22): the first case is the lazy chunk's cold import, which takes over a second
 }
 
 beforeEach(() => seedState());

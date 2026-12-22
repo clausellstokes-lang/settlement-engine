@@ -52,7 +52,7 @@ describe('the one voice: a card\'s quote is one device on every look page', () =
         expect(v.querySelector('.lk-voice__by')?.textContent || '', s.id).not.toMatch(/^[—-]/); // anchored: the byline is read on the line above
       }
     }
-  });
+  }, 60_000); // TIME (RUN 2, 2026-12-22): the whole walk of the look pages takes 14 to 17 s alone
 
   // UNIT 2, THE VOICE, ONE AMENDMENT (the sixteenth chair, 2026-12-06): on a person's OWN card the byline under the quote
   // would repeat the name the card's head prints one line above it, so there it does not print. The rule: no byline when
