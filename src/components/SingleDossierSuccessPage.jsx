@@ -36,6 +36,7 @@ import { supportMailto } from '../copy/support.js';
 import { t } from '../copy/index.js';
 import { Funnel, EVENTS, track } from '../lib/analytics.js';
 import { setViewStateTitle } from '../lib/seo.js';
+import { viewToPath } from '../lib/routes.js';
 import { flag } from '../lib/flags.js';
 import { GOLD, INK, BORDER, sans, serif_, SP, FS, swatch, GREEN, RED } from './theme.js';
 import Button from './primitives/Button.jsx';
@@ -277,7 +278,9 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         </p>
         {/* The one main action, a link still: the grammar's gold blot (`.sg-btn--main`, as the Founders' letter draws
             its link), in the main button's gold on the paper (`--oc-btn-blotgold`, unit (18)). */}
-        <p style={{ margin: `${SP.lg}px 0 0` }}>
+        {/* The way back beside it (the strict pass, unit B, row 192): the Library for a reader signed in, Create for a visitor;
+            one plain button for both, at the gap the site's buttons keep (sheet 7, row 764). */}
+        <p className="sg-actions" style={{ marginTop: SP.lg, justifyContent: 'center', alignItems: 'center' }}>
           <a
             href={supportMailto('Dossier PDF not confirmed')}
             className="sg-btn sg-btn--main"
@@ -285,13 +288,10 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           >
             Email support
           </a>
-        </p>
-        {/* The way back (the strict pass, unit B, row 192): the Library for a reader signed in, Create for a visitor. */}
-        <p style={{ margin: `${SP.md}px 0 0` }}>
           {isSignedIn ? (
-            <a href="/settlements" style={{ color: INK, fontWeight: 700, fontFamily: sans, fontSize: FS.md }}>Go to Library</a>
+            <a href={viewToPath('settlements')} className="sg-btn sg-btn--plain">Go to Library</a>
           ) : (
-            <Button variant="secondary" size="md" onClick={handleGenerateAnother}>Forge a settlement</Button>
+            <Button variant="secondary" size="lg" onClick={handleGenerateAnother}>Forge a settlement</Button>
           )}
         </p>
       </Sheet>
