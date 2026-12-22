@@ -146,7 +146,7 @@ describe('239: a redeem code whose checkout was turned back', () => {
   });
 
   it('two tabs at once meet on the row\'s own lock, taken before anything is counted (one connection here, so the lock is pinned)', () => {
-    const body = UP.slice(UP.indexOf('create or replace function public.reserve_redemption'), UP.indexOf('$$;'));
+    const body = UP.match(/^create or replace function public\.reserve_redemption[\s\S]*?\$\$;/im)?.[0] ?? '';
     const lock = body.search(/from public\.redemptions\s+where code = v_key and user_id = p_user\s+for update;/);
     expect(lock).toBeGreaterThan(0);
     expect(body.indexOf('set uses_count = uses_count + 1')).toBeGreaterThan(lock);

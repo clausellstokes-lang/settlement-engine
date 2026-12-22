@@ -1,6 +1,12 @@
 -- 239_redeem_code_taken_again.down.sql
 -- Restores reserve_redemption as 112 left it and validate_redeem_code as 107 left it, letter for letter. No row is touched:
--- a row taken again under 239 stands as the reserved or applied row it is. It brings back the fault 239 cures.
+-- a row taken again under 239 stands as the reserved or applied row it is. It brings back the fault 239 cures. One
+-- transaction, so that no checkout meets the moment between the drop and the restored body.
+
+begin;
+
+drop function if exists public.reserve_redemption(text, uuid, text);
+drop function if exists public.validate_redeem_code(text);
 
 create or replace function public.reserve_redemption(p_code text, p_user uuid, p_mode text default null)
 returns jsonb
@@ -138,3 +144,5 @@ $$;
 
 revoke execute on function public.validate_redeem_code(text) from public, anon;
 grant execute on function public.validate_redeem_code(text) to authenticated;
+
+commit;
