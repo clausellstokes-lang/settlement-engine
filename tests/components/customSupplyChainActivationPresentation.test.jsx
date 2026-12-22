@@ -91,10 +91,10 @@ describe('custom supply-chain runtime state presentation', () => {
 
     expect(screen.getByText('Active')).toBeTruthy();
     expect(screen.getByText('Blocked')).toBeTruthy();
-    expect(screen.getByText('Ineligible')).toBeTruthy();
-    expect(screen.getByText(/Apothecary did not materialize/)).toBeTruthy();
-    expect(screen.getByText(/Twin Apothecary is present by name/)).toBeTruthy();
-    expect(screen.getByText(/Sun Foundry requires a City-or-larger settlement/))
+    expect(screen.getByText('Not for this size')).toBeTruthy();
+    expect(screen.getByText(/Apothecary is not in this settlement/)).toBeTruthy();
+    expect(screen.getByText(/Something here is named Twin Apothecary/)).toBeTruthy();
+    expect(screen.getByText(/Sun Foundry belongs in a city or larger/))
       .toBeTruthy();
   });
 
@@ -113,16 +113,16 @@ describe('custom supply-chain runtime state presentation', () => {
         activationState: 'blocked',
         activationLabel: 'Blocked',
         activationReasons: [
-          'Apothecary did not materialize in this generation.',
-          'Twin Apothecary is present by name, but this settlement cannot prove it is the reviewed definition.',
+          'Apothecary is not in this settlement.',
+          'Something here is named Twin Apothecary, but it may not be the one this chain was made with.',
         ],
         tradePromoted: false,
       }),
       expect.objectContaining({
         name: 'Sun ore to sunsteel',
         activationState: 'ineligible',
-        activationLabel: 'Ineligible',
-        activationReasons: ['Sun Foundry requires a City-or-larger settlement.'],
+        activationLabel: 'Not for this size',
+        activationReasons: ['Sun Foundry belongs in a city or larger.'],
         tradePromoted: false,
       }),
     ]);
@@ -138,7 +138,7 @@ describe('custom supply-chain runtime state presentation', () => {
 
     expect(vm.economics.customChains[0]).toMatchObject({
       activationState: 'unverified',
-      activationLabel: 'Needs reevaluation',
+      activationLabel: 'Not checked',
       tradePromoted: false,
     });
   });

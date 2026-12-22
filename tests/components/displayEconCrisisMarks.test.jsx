@@ -57,14 +57,14 @@ const textOf = (t) => { const v = page(t); v.container.querySelectorAll('.lk-acc
 
 /** [seed, the unmarked line that must NOT print, what prints instead] */
 const NOT = /** @type {const} */ ([
-  ['r2r-town-37', 'Port Duties Import and export taxes', 'Port Duties Curtailed by the outbreak. Import and export taxes'],
-  ['r2r-town-37', 'Market Taxes Market day stall fees', 'Market Taxes Curtailed by the outbreak. Market day stall fees'],
+  ['r2r-town-37', 'Port duties Import and export taxes', 'Port duties Curtailed by the outbreak. Import and export taxes'],
+  ['r2r-town-37', 'Market taxes Market day stall fees', 'Market taxes Curtailed by the outbreak. Market day stall fees'],
   // RE-KEYED BY IDENTITY (TAIL-CLOSE-DISPLAY-1) to the nearest town of the same shape that still shows the claim (a row
   // the crisis marks, then its description): the economy family's DECLARED MOVES on the joined line left both rows
   // with no description (TAIL-DEFECON-3 2ac50c55d: the fish row's line where the record holds none, in every famine birth
   // of the census's r2s- arm; TAIL-DEFECON-2 5f67f382d: Pilgrim Trade only where a house of pilgrimage stands, its line
   // off under a siege): the famine's grain row in a town, the siege's magical trade row in a town
-  ['r2s-famine-town-5', 'Grain Sales Grain purchased from farming regions', 'Grain Sales Scarce in the famine. Grain purchased from farming regions'],
+  ['r2s-famine-town-5', 'Grain sales Grain purchased from farming regions', 'Grain sales Scarce in the famine. Grain purchased from farming regions'],
   ['r2s-under_siege-town-2', 'Magical Trade Revenue Magical trade conduits generate modest fees', 'Magical Trade Revenue Stopped by the siege. Magical trade conduits generate modest fees'],
   ['r2s-plague_onset-thorp-2', 'Toll Revenue Tolls taken on the roads', 'Toll Revenue Curtailed by the outbreak. Tolls taken on the roads'],
   // PINNED 2026-11-18 (LEFT-KEYS K3, the chair's rulings BR11 and BR12): the TRUE claim on the anchor of the retired KEEP row
@@ -72,7 +72,7 @@ const NOT = /** @type {const} */ ([
   // besieged forge's share prints the siege's mark. Measured on the census: of the 720's 31 besieged towns 15 print the
   // Iron & Metalwork share marked "Curtailed by the siege." and 16 print no such share; of the 150's 30, 16 and 14. NONE
   // prints it bare (a bare one would be a fault to name, BR12).
-  ['r2s-under_siege-city-0', 'Iron & Metalwork Metal is smelted or worked here.', 'Iron & Metalwork Curtailed by the siege. Metal is smelted or worked here.'],
+  ['r2s-under_siege-city-0', 'Iron & metalwork Metal is smelted or worked here.', 'Iron & metalwork Curtailed by the siege. Metal is smelted or worked here.'],
 ]);
 /** [seed, the twin true in the state that made the unmarked row false] (red at the base by design) */
 const TWIN = /** @type {const} */ ([
@@ -89,7 +89,7 @@ const KEEP = /** @type {const} */ ([
   // claimed what no besieged town can bear under BR11: the siege curtails the town's own ground and the houses that work its
   // material. Its true claim is pinned on the same anchor among the NOT rows above; the same line keeps its KEEP row in a
   // state that cuts no supply and stops no forge: r2r-city-31, no crisis, its iron its own (none bought in).
-  ['r2r-city-31', 'Iron & Metalwork Metal is smelted or worked here.'],
+  ['r2r-city-31', 'Iron & metalwork Metal is smelted or worked here.'],
   ['r2r-town-37', 'Guild Fees Annual licensing fees'],
   // re-keyed by identity (TAIL-CLOSE-DISPLAY-1): the same claim in a famine hamlet that still holds the rents row (TAIL-DEFECON-2
   // df2fa5ca: r2s-famine-hamlet-0's own-fields share is "Harvest" now, the rents row only where a lord's steward or reeve stands)

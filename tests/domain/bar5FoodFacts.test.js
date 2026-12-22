@@ -95,7 +95,7 @@ describe('BAR5-FOOD · LAW 3 food rules over the cured leaves (the zero, and the
 
   it('what prints instead: the failed food is marked where it is listed; the food line names the fields\' grain; a stopped catch leaves the table', () => {
     const famine = BORN.get('bar0-village-famine-rand-24');
-    expect(commoditiesShown(famine).filter((c) => c.failed).map((c) => c.key)).toEqual(['grain_fields', 'grain', 'flour']);
+    expect(commoditiesShown(famine).filter((c) => c.failed).map((c) => c.key)).toEqual(['grain', 'flour']); // RE-AIMED, sheet 6 row 624: a ground is no commodity and leaves the list
     expect(String(foodwaysLineOf(BORN.get('bar0-village-calm-rand-24'))).startsWith('Its own fields give it grain;')).toBe(true);
     const hamlet = BORN.get('bar0-hamlet-under_siege-rand-24');
     expect(catchStoppedBySiege(hamlet)).toBe(true);

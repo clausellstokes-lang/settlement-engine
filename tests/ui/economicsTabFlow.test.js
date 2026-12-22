@@ -286,7 +286,7 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
     // ODQ §934.20 — the magic clause still speaks; its figure is the stat line's, beside the residual, so a
     // reader adds production, imports, provision and the shortfall in one row and lands on the need. The
     // fixture names no channel, so the neutral word stands rather than a guessed adjective.
-    expect(text).toContain('Magical provision makes up less than a fifth of what it needs.'); // re-keyed by identity at W2-C-LEAVES-5 (item 3: the provision states its own share, 80 of 1,000)
+    expect(text).toContain('Magical provision makes up a very small part of what it needs.'); // re-keyed by identity at W2-C-LEAVES-5 (item 3: the provision states its own share, 80 of 1,000)
     expect(text).toContain(`By magical provision${fb.magicFoodOffset}`);
     expect(text).toContain(`Short${fb.deficit}`);
     expect(text).not.toContain('of the food people need'); // anchored: the words sentence is pinned PRESENT above
@@ -367,7 +367,7 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
     // re-keyed by identity at SW-B6 (2026-11-09, STYLE-RULINGS-2 B6): the sentence says the same in words.
     expect(rows).toContain(`Short${fb.deficit}`);
     expect(text).toContain('Forge Town grows about three parts in four of what it needs, and carts bring in about three parts in four of the rest.'); // re-keyed by identity at W2-C-LEAVES-5 (item 3's bands: 169 of the 241 gap is not "most")
-    expect(text).toContain('Divine provision makes up less than a fifth of what it needs. A few households still go short'); // re-keyed by identity at W2-C-LEAVES-5 (item 3: 31 of 1,014)
+    expect(text).toContain('Divine provision makes up a very small part of what it needs. A few households still go short'); // re-keyed by identity at W2-C-LEAVES-5 (item 3: 31 of 1,014)
     expect(fb.rawDeficit - fb.importCoverage - fb.magicFoodOffset).toBe(fb.deficit);
   });
 
@@ -440,7 +440,7 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
       // would have satisfied a textContent check — which is why the clamp is asserted absent
       // from the style of every element in the same breath.
       expect(container.textContent, `${where}: the description is not rendered whole`).toContain(LONG_DESC);
-      expect(container.textContent, `${where}: the source name is not rendered whole`).toContain('Agricultural Rents');
+      expect(container.textContent, `${where}: the source name is not rendered whole`).toContain('Agricultural rents');
       const clamped = [...container.querySelectorAll('*')]
         .filter((node) => node.style?.textOverflow === 'ellipsis' || node.style?.webkitLineClamp);
       // anchored: the two positive assertions above read this very container, so an empty
@@ -656,7 +656,7 @@ describe('DESK-ECON2 — the mounted positions are DRAWS, not citations', () => 
     }
     // The DATUM is untouched by the gate — the terrain word and the strengths chips are the
     // page's and are not corpus prose.
-    expect(pubText).toContain('Plains');
+    expect(pubText).toContain('Farmland'); // RE-AIMED, sheet 6 row 627
     expect(pubText).toContain('Grain production');
     // ONE strategic-value sentence, DS-ECO-11's: the generator's rated line LEFT (SW-B7b; no owner
     // view reached it, 0 of 300 towns), so it is on neither page; the record still carries it.
@@ -1091,7 +1091,7 @@ describe('UX consolidation — the Economics page says each fact once', () => {
     };
     const { container } = render(e(EconomicsTab, { settlement: town, saveId: null, publicDossier: true }));
     const text = container.textContent;
-    expect(text).toContain('Economic flows');
+    expect(text).toContain('Supply chains');
     expect(text, 'the resource node, depleted').toContain('Iron ore (depleted)');
     // R2-CODE-B-SIDE item 2: a chain's label is not a good; the From line names no "Import: <a chain's label>".
     expect(text, 'no upstream import by a chain\'s label').not.toContain('Import: Grain & Bread'); // anchored: toContain('Iron ore (depleted)') on this render
@@ -1102,7 +1102,7 @@ describe('UX consolidation — the Economics page says each fact once', () => {
     expect(text, 'a present house is not').not.toContain('Smelter (missing)'); // anchored: toMatch(/Via:? Smelter/) on this render
     // R2-CODE-B-SIDE item 1: the generator's upstream note leaves the card (no read the card holds makes it true).
     expect(text, 'the upstream note leaves the card').not.toContain('Charcoal arrives by cart.'); // anchored: toContain('Iron ore (depleted)') on this render
-    expect(text, 'the duplicate section is gone').not.toContain('Supply chains'); // anchored: toContain('Economic flows') on this render
+    expect(text.split('Supply chains').length - 1, 'the one chain section, and no duplicate').toBe(1); // RE-AIMED, sheet 6 row 619: the section is headed Supply chains
   });
 
   test('T2-7: no Economic Plot Hooks, no Resource Exploitation, no Defense pointer on this page', () => {
@@ -1177,8 +1177,8 @@ describe('writer reach — the facts the folded sections carried stay on a page'
       },
     };
     const text = render(e(ResourcesTab, { settlement: town, publicDossier: true })).container.textContent;
-    expect(text).toContain('Draws on: grazing land');
-    expect(text).toContain('Draws on: sheep, grazing land');
-    expect(text).toContain('Draws on: livestock, game');
+    expect(text).toContain('Draws on: Grazing land');
+    expect(text).toContain('Draws on: Sheep, grazing land');
+    expect(text).toContain('Draws on: Livestock, game');
   });
 });

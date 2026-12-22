@@ -43,15 +43,15 @@ const RED = [
   // capture, the lawful rows share the rest) moved r2s-under_siege-town-3's Gate Tolls 8% -> 7% and Property Rents 8% -> 7%
   // (its Shadow Economy row 39%) and r2s-famine-town-1's Grain Sales 5% -> 4%; the rows and the marks are the same
   // (then 7% -> 4% at join 27 (9dfdb81e1), the powers and the economy, the owner's ordered rule; re-keyed by FIX 1; the row and the mark are the same)
-  ['r2s-under_siege-town-3', 'Economics & Trade', '- Gate Tolls: 4%', '- Gate Tolls (stopped): 4%'],
+  ['r2s-under_siege-town-3', 'Economics & Trade', '- Gate tolls: 4%', '- Gate tolls (stopped): 4%'],
   // r2s-famine-town-1's shares re-keyed by identity (TAIL-CRISIS-7): TAIL-DEFECON-2's D14 (5f67f382d, landed at ec1a14f27,
   // a declared move of the income row: Pilgrim Trade only where a house of pilgrimage stands) took the town's pilgrim share
   // and the rest renormalised: Grain Sales 4% -> 5%, Toll Revenue 14% -> 15%; the rows and the mark are the same
   // (then 5% -> 4% at 9cc8c6821, above; Toll Revenue stays 15%)
   // (then 4% -> 6% at INCOME SHARES 3, the owner's ordered rule: the reckoner lays the income shares; Toll Revenue 15% -> 13%)
   // (then 6% -> 5%, and r2s-plague_onset-town-0's Market Taxes 36% -> 27%, at join 27 (9dfdb81e1), the powers and the economy, the owner's ordered rule; re-keyed by FIX 1)
-  ['r2s-famine-town-1', 'Economics & Trade', '- Grain Sales: 5%', '- Grain Sales (scarce): 5%'],
-  ['r2s-plague_onset-town-0', 'Economics & Trade', '- Market Taxes: 27%', '- Market Taxes (curtailed): 27%'],
+  ['r2s-famine-town-1', 'Economics & Trade', '- Grain sales: 5%', '- Grain sales (scarce): 5%'],
+  ['r2s-plague_onset-town-0', 'Economics & Trade', '- Market taxes: 27%', '- Market taxes (curtailed): 27%'],
   // re-aimed (JOIN CURES 1 unit 5, 2026-12-13): the chain's word moved with the owner's word (E-130 point 3; the look's W3,
   // 46e6a99cad: "impaired" gives way to "Supply disrupted" through the print's helper the journal reads); the row and the mark are the same
   ['r2s-famine-town-1', 'Economics & Trade', '- **Grain & Bread** *(supply disrupted)*', '- **Grain & Bread** *(supply disrupted)*: Scarce in the famine.'],

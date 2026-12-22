@@ -55,7 +55,7 @@ describe('(1) THE CLOSED LIST: a line that stores the state prints one of five w
     }
   });
   test('the five words, A to Z as printed where they stand together (E-87 point 8)', () => {
-    expect(Object.values(LINE_WORDS).sort()).toEqual(['Feeder disrupted', 'Feeder missing', 'On a substitute', 'Strained', 'Trade dependent']);
+    expect(Object.values(LINE_WORDS).sort()).toEqual(['Feeder disrupted', 'No supplier', 'On a substitute', 'Strained', 'Trade dependent']);
     expect(LINE_WORD_ORDER.map((k) => LINE_WORDS[k])).toEqual(orderByName(Object.values(LINE_WORDS), (w) => w));
   });
 });
@@ -70,9 +70,9 @@ describe('(2) "TRADE DEPENDENT" ONLY WHERE A THING THAT CAN BE CARRIED, OR ACCES
   test('NEVER for a need that cannot be carried: every member of the first set prints "Strained"', () => {
     for (const r of NOT_CARRIED_NEEDS) expect(supplyLineWord({ status: 'vulnerable', chainId: 'x', dependency: need(r) }, townOf([])).word).toBe('Strained');
   });
-  test('a critical need is not this state\'s cause; a missing feeder whose good is not bought is "Feeder missing"', () => {
+  test('a critical need is not this state\'s cause; a missing feeder whose good is not bought is "No supplier"', () => {
     expect(supplyLineWord({ status: 'vulnerable', chainId: 'x', dependency: need('Iron', 'critical'), magicNote: 'n' }, townOf([])).word).toBe('Strained');
-    expect(supplyLineWord({ status: 'vulnerable', chainId: 'fortification', upstreamMissing: ['stone'] }, townOf([], ['Iron'])).word).toBe('Feeder missing');
+    expect(supplyLineWord({ status: 'vulnerable', chainId: 'fortification', upstreamMissing: ['stone'] }, townOf([], ['Iron'])).word).toBe('No supplier');
   });
   test('THE PRECEDENCE: trade, then a substitute, then the feeder\'s words, then "Strained"', () => {
     const imp = { chainId: 'iron', status: 'impaired' };
@@ -165,6 +165,6 @@ describe('(8) OVER THE TOWNS THE LANE\'S GUARDS BIRTH, THE WORDS EQUAL W0\'S COU
     expect(wordCounts([born.thorp])).toEqual({});
   });
   test('the look corpus\'s sixty births: 275 lines', () => {
-    expect(wordCounts(born.corpus)).toEqual({ 'Trade dependent': 189, 'On a substitute': 38, 'Feeder disrupted': 10, 'Feeder missing': 1, Strained: 37 });
+    expect(wordCounts(born.corpus)).toEqual({ 'Trade dependent': 189, 'On a substitute': 38, 'Feeder disrupted': 10, 'No supplier': 1, Strained: 37 });
   });
 });

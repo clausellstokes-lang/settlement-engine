@@ -63,8 +63,8 @@ import SessionMode from '../../src/components/session/SessionMode.jsx';
 import { ECONOMY_FRESHNESS_SENTENCES, economyFreshnessNote } from '../../src/domain/display/economyFreshness.js';
 
 // W1 ECO second seat (2026-11-07): re-keyed, not loosened, with the sentence's rewrite under the owner's style law.
-const ECON_NOTE = /^An event has changed this town since these figures were counted\. They may not show it yet\.$/; // RE-AIMED (WORDS 2, group B)
-const SVC_NOTE = /^An event has changed this town since this list was drawn up\. It may not show it yet\.$/;
+const ECON_NOTE = /^An event has changed this settlement since these figures were counted\. They may not show it yet\.$/; // RE-AIMED (WORDS 2, group B)
+const SVC_NOTE = /^An event has changed this settlement since this list was drawn up\. It may not show it yet\.$/;
 
 function entry(source, changeType) {
   return { at: null, source, changeType, changeLabel: null, preservedWorldConditionIds: [] };
@@ -274,11 +274,11 @@ describe('the sentence is ONE vetoable copy unit across every covered surface', 
 });
 
 describe('the freshness note speaks the settlement\'s own tier noun (SW-9, the audit\'s A11 tier-noun row)', () => {
-  it('a thorp reads "this thorp", a town keeps the constant byte-for-byte', () => {
+  it('row 569: a thorp and a town read the one sentence, "this settlement"', () => {
     const thorp = { ...makeSettlement(STALE_TRAIL), tier: 'thorp' };
     expect(economyFreshnessNote(thorp, 'tallies'))
-      .toBe('An event has changed this thorp since these figures were counted. They may not show it yet.');
-    expect(economyFreshnessNote(thorp, 'catalog')).toContain('changed this thorp since'); // RE-AIMED (WORDS 2, group B)
+      .toBe('An event has changed this settlement since these figures were counted. They may not show it yet.');
+    expect(economyFreshnessNote(thorp, 'catalog')).toContain('changed this settlement since'); // RE-AIMED (WORDS 2, group B)
     expect(economyFreshnessNote(makeSettlement(STALE_TRAIL), 'tallies')).toBe(ECONOMY_FRESHNESS_SENTENCES.tallies);
   });
 });

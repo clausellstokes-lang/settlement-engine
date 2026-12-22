@@ -47,7 +47,7 @@ describe('no word of plenty for the grounds under a siege (#937)', () => {
     const all = besieged.config.nearbyResources; const dep = besieged.config.nearbyResourcesDepleted || [];
     expect(all.filter((/** @type {string} */ k) => !dep.includes(k)).length, 'anchored: grounds not depleted').toBeGreaterThan(0);
     const t = textOf(besieged);
-    expectAbsentWithAnchor(t, 'Abundant', 'Grain Fields', 'the besieged grounds print without the word of plenty');
+    expectAbsentWithAnchor(t, 'Abundant', 'grain fields', 'the besieged grounds print without the word of plenty');
     const calm = birthApp('rr2s-town-calm-rand-1');
     expect(textOf(calm)).toMatch(/Abundant/);
   }, 60000);

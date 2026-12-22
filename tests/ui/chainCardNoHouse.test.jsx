@@ -80,13 +80,13 @@ describe('a chain\'s card that names no house prints no "Via" line', () => {
     const grain = s.economicState.activeChains.find((c) => c.chainId === 'grain');
     expect(grain.processingInstitutions).toEqual([]);
     const cards = tabCards(s);
-    expect(cards.find((c) => c.title === 'Grain & Bread')?.via).toBeNull();
-    expect(cards.find((c) => c.title === 'River Fishing')?.via).toBe('Cooper · Merchant guilds');
+    expect(cards.find((c) => c.title === 'Grain & bread')?.via).toBeNull();
+    expect(cards.find((c) => c.title === 'River fishing')?.via).toBe('Cooper · Merchant guilds');
   }, 60_000);
 
   it('r2r-hamlet-40 (K3, N-41 point 3 (b)): the grain card stands and prints no "Via"', () => {
     const cards = tabCards(birth('r2r-hamlet-40'));
-    const grain = cards.find((c) => c.title === 'Grain & Bread');
+    const grain = cards.find((c) => c.title === 'Grain & bread');
     expect(grain).toBeDefined();
     expect(grain.via).toBeNull();
   }, 60_000);

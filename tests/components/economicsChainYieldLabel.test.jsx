@@ -23,7 +23,7 @@ beforeAll(() => {
     const s = generateSettlementPipeline(config, null, { seed, customContent: {} });
     const { container } = render(<EconomicsTab economicState={s.economicState} settlement={s} />);
     // the Economic Flows section opens by default only when a chain is impaired: open it where it is shut
-    const toggle = [...container.querySelectorAll('[aria-expanded]')].find((b) => /Economic Flows/.test(b.textContent || ''));
+    const toggle = [...container.querySelectorAll('[aria-expanded]')].find((b) => /Supply chains/i.test(b.textContent || ''));
     if (toggle && toggle.getAttribute('aria-expanded') === 'false') fireEvent.click(toggle);
     // W2-C-LEAVES-13, re-keyed by identity: a card prints a header over the outputs it bears out (tradeListDisplay.js ::
     // chainOutputsShown, W2-C-LEAVES-6 item 7; no maker row, no output, W2-C-LEAVES-12); a card with none prints neither
@@ -34,7 +34,7 @@ beforeAll(() => {
     // reads the outputs the card prints, as the card reads them; the claim (one word per card, by the card's refusal) holds.
     const chains = (s.economicState?.activeChains || []).map((c) => chainCardUnderSiege(s, c, chainAsShown(c, s)))
       .filter((c) => chainOutputsOnCard(c, s).length > 0);
-    ROWS.push({ seed, text: container.textContent || '', refused: chains.filter((c) => chainYieldRefused(c)).length, whole: chains.filter((c) => !chainYieldRefused(c)).length });
+    ROWS.push({ seed, text: container.textContent || '', refused: chains.filter((c) => chainYieldRefused(c)).length, whole: chains.filter((c) => !chainYieldRefused(c)).length, services: (s.economicState.institutionalServices || []).filter((x) => x.output).length }); // row 593: a service's output is labelled too
     cleanup();
   }
 }, 600000);
@@ -42,8 +42,8 @@ afterEach(cleanup);
 
 describe('item 3′: the chain card labels a refused chain\'s outputs as what it normally yields', () => {
   test('one "Normally yields" per refused chain, one "Outputs" per chain that yields', () => {
-    const offenders = ROWS.filter((r) => countOf(r.text, NORMALLY_YIELDS) !== r.refused || countOf(r.text, 'Outputs') !== r.whole)
-      .map((r) => `${r.seed}: yields ${countOf(r.text, NORMALLY_YIELDS)}/${r.refused}, outputs ${countOf(r.text, 'Outputs')}/${r.whole}`);
+    const offenders = ROWS.filter((r) => countOf(r.text, NORMALLY_YIELDS) !== r.refused || countOf(r.text, 'Outputs') !== r.whole + r.services)
+      .map((r) => `${r.seed}: yields ${countOf(r.text, NORMALLY_YIELDS)}/${r.refused}, outputs ${countOf(r.text, 'Outputs')}/${r.whole + r.services}`);
     expect(ROWS.reduce((n, r) => n + r.refused, 0), 'no refused chain in the sample').toBeGreaterThan(5);
     expect(offenders).toEqual([]);
   });

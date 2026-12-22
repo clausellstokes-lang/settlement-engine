@@ -75,7 +75,7 @@ describe('the Crisis page, one section per active crisis', () => {
 
   it('a crisis the DM\'s own event began says so; a generated one prints no onset', () => {
     const page = composeCrisisPage({ stress: [{ type: 'famine', label: 'Famine', addedByEventId: 'e1' }, { type: 'wartime', label: 'Wartime' }] });
-    expect(page.map((x) => x.line)).toEqual([`Famine, ${CRISIS_PAGE_COPY.begunByYou}.`, 'Wartime.']);
+    expect(page.map((x) => x.line)).toEqual([`Famine, ${CRISIS_PAGE_COPY.begunByYou}`, 'Wartime']);
   });
 });
 
@@ -118,14 +118,14 @@ describe('R3-CODE-C-3: an empty cast and an empty lever list claim no zero the r
     const [section] = composeCrisisPage(appShape('rww-thorp-monster_pressure-1'));
     expect(section.cast.some((r) => r.role === 'lever' && r.temporary)).toBe(true);
     expect(section.levers).toEqual([]);
-    expect(CRISIS_PAGE_COPY.noLevers).toBe('No institution here holds what this crisis turns on.');
+    expect(CRISIS_PAGE_COPY.noLevers).toBe('No institution here holds it.');
   });
   it('rww-metropolis-infiltrated-1: the cast is empty (the infiltrator is the roster\'s secret), and the page does not say nobody', () => {
     const s = appShape('rww-metropolis-infiltrated-1');
     const [section] = composeCrisisPage(s);
     expect(section.cast).toEqual([]);
     expect((s.npcs || []).some((n) => /infiltrat/i.test(String(n?.secret?.what ?? '')))).toBe(true);
-    expect(CRISIS_PAGE_COPY.nobody).toBe('No one named yet.');
+    expect(CRISIS_PAGE_COPY.nobody).toBe('No one is named for it.');
   });
 });
 

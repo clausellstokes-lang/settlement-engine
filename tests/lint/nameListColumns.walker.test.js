@@ -228,8 +228,8 @@ const RULED = Object.freeze({
     'card - a worked-resource entry, the variant for the food a famine failed: the resource alone (TAIL-DISPLAY-CIVIC-3 V2).',
   'src/components/new/tabs/ResourcesTab.jsx :: gapLines':
     'prose - each row is one gap\'s sentence in the house voice, an entry with no name.',
-  'src/components/new/tabs/ResourcesTab.jsx :: goods':
-    'inline-run - the chain\'s goods run inline with arrow separators, as one flow.',
+  'src/components/new/tabs/ResourcesTab.jsx :: steps': // RE-KEYED, sheet 6 row 623
+    'inline-run - the chain\'s steps run inline with arrows, the goods of a step with commas, as one flow.',
   'src/components/new/tabs/ResourcesTab.jsx :: segments':
     'inline-run - the pieces of one sentence, split where a name is a link, printed back on one line.',
   // THE DM VIEW (ALLEGIANCE-CAR3, 2026-11-08; the allegiance design §9), the Power tab's DM panel:

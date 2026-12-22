@@ -11,6 +11,7 @@
  * chip (rww-village-under_siege-1). A port's sea grounds lie outside no wall a land siege holds (rw3-hamlet-under_siege-1:
  * "Fishing & Seafood · Impaired" beside its own "Salted fish (naval route only)" exports).
  */
+import { printedName } from '../../src/domain/display/printedNames.js';
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
@@ -39,15 +40,15 @@ const birthApp = (seed) => {
 /** The header row of each card titled `label`, as text, the Economic Flows section opened. @param {any} town @param {string} label */
 const cardHeaders = (town, label) => {
   const { container, unmount } = render(<EconomicsTab settlement={town} narrativeNote={null} />);
-  for (const e of [...container.querySelectorAll('[aria-expanded="false"]')]) if (/Economic Flows/.test(e.textContent || '')) fireEvent.click(e);
+  for (const e of [...container.querySelectorAll('[aria-expanded="false"]')]) if (/Supply chains/i.test(e.textContent || '')) fireEvent.click(e);
   // THE SWITCH (T-19): a card is the kit's Entry; its header row is the entry's lead (title, need, state word)
   const rows = [...container.querySelectorAll('section.lk-ledger-flow')]
-    .filter((e) => [...(e.querySelector('.lk-entry__name')?.childNodes || [])].some((c) => c.nodeType === 3 && c.textContent === label))
+    .filter((e) => [...(e.querySelector('.lk-entry__name')?.childNodes || [])].some((c) => c.nodeType === 3 && c.textContent === printedName(label)))
     .map((e) => e.querySelector('.lk-entry__lead')?.textContent || '');
   unmount();
   return rows;
 };
-const CHIPS = ['Running', 'Operational', 'Impaired', 'Feeder impaired', 'Feeder missing', 'On a substitute', 'Strained', 'Trade dependent', 'Entrepôt']; // W2: the five words of a line's state by cause in the old word's place
+const CHIPS = ['Running', 'Operational', 'Impaired', 'Feeder impaired', 'No supplier', 'On a substitute', 'Strained', 'Trade dependent', 'Transit']; // W2: the five words of a line's state by cause in the old word's place
 /** @param {any} town */
 const names = (town) => town.institutions.map((/** @type {any} */ i) => i.name);
 
