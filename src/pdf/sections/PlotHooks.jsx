@@ -7,14 +7,12 @@
  * Editable fields:
  *   - hooks.<source>.<i>
  */
-import { Fragment } from 'react';
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
   ChapterBand, ChapterHeadline, HairRule, Tag,
 } from '../primitives/Dense.jsx';
 import { hooksHeadline } from '../lib/headlines.js';
-import { HEADING_AHEAD } from '../primitives/Heading.jsx';
 import { Pill } from '../primitives/Pill.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { cap, hookText, humanize } from '../lib/format.js';
@@ -67,11 +65,9 @@ export function PlotHooks({ settlement, chapter = null, narrativeMode, vm, state
       {groups.map(({ page, list }) => {
         const source = page.id;
         return (
-          <Fragment key={`grp-${source}`}>
+          <View key={`grp-${source}`} style={{ marginBottom: space.sm }}>
             <View
-              minPresenceAhead={HEADING_AHEAD}
               style={{
-                marginTop: space.sm,
                 flexDirection: 'row',
                 alignItems: 'center',
                 marginBottom: 3,
@@ -86,7 +82,7 @@ export function PlotHooks({ settlement, chapter = null, narrativeMode, vm, state
               </Text>
             </View>
             <HookGrid items={list} source={source} />
-          </Fragment>
+          </View>
         );
       })}
 
@@ -123,8 +119,7 @@ export function PlotHooks({ settlement, chapter = null, narrativeMode, vm, state
 /**
  * HookGrid — 2-col layout for a hook source group. Each cell is a
  * HookCard. Pairs of cards share a row so the chapter stops being a tall
- * single-column scroll; long source groups now fit inside one page. A row goes to the next
- * page whole: split, its last card was squeezed over the line at the foot (row 1471).
+ * single-column scroll; long source groups now fit inside one page.
  */
 function HookGrid({ items, source }) {
   const rows = [];
@@ -134,7 +129,7 @@ function HookGrid({ items, source }) {
   return (
     <View>
       {rows.map((pair, ri) => (
-        <View key={`hr-${source}-${ri}`} wrap={false} style={{ flexDirection: 'row', marginBottom: 3 }}>
+        <View key={`hr-${source}-${ri}`} style={{ flexDirection: 'row', marginBottom: 3 }}>
           <View style={{ flex: 1, marginRight: 5 }}>
             {pair[0] && <HookCard hook={pair[0]} number={ri * 2 + 1} />}
           </View>
