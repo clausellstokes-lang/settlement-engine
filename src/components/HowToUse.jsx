@@ -431,39 +431,39 @@ function Reference() {
       ['Community', 'On a Gallery settlement: its description, its comments and more settlements by its maker.'],
     ]},
     { heading: 'Use the Library and the Gallery', rows: [
+      ['Canonize', <>In the {LIBRARY}, press <Q>Canonize</Q> in a saved settlement&rsquo;s <Q>Actions</Q> menu. Canon locks its NPC and power names and starts its campaign timeline.</>],
+      ['Export PDF', 'A printable dossier: a cover, an index, a relationship diagram, NPC cards and an economic appendix.'],
+      ['Gallery listing', <>To change a listed settlement or remove it from the Gallery, open <Q>Sharing</Q> in its <Q>Community</Q> tab. There you set its cover image, description, tags and visibility. Drop a cover image on its box or choose a file; it is cropped to landscape.</>],
+      ['Import', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Import</Q> to copy it into your {LIBRARY}.</>],
+      ['Import notes', <>In a campaign folder&rsquo;s <Q>Books and export</Q> menu, <Q>Import notes</Q> reads what you paste or upload, one event a line. You confirm each event before it joins the Chronicle. It also compares settlements from an earlier SettlementForge export with the campaign, and you choose what happens to each.</>],
+      ['Like', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Like</Q>.</>],
+      // TABLE-2 row 16, ruled at 13:15 UTC (ReadersSay.jsx: "Add yours" for a signed-in reader who is not the maker).
+      ['Readers say', <>On a Gallery settlement, the phrases its readers picked most. Signed in, press <Q>Add yours</Q> to pick.</>],
+      // TABLE-2 rows 10, 11 and 13, ruled at 10:19 UTC: a Gallery settlement's acts stand in its page's "Actions".
+      ['Reports', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Report</Q>. Beside a comment, press <Q>Report</Q>. It sends your reason and any notes for review.</>],
       // PLAIN REST 1 (ruling n): the matter of the instructions that left the Library's own surface stands here instead.
       ['Search and filters', <>Search finds settlements, NPCs and powers by name. Under <Q>Filters</Q>, <Q>Pending edits</Q> shows settlements edited since they were canonized. <Q>Has neighbours</Q> shows linked ones, and <Q>In crisis</Q> those whose health is vulnerable or critical.</>],
-      ['Canonize', <>In the {LIBRARY}, press <Q>Canonize</Q> in a saved settlement&rsquo;s <Q>Actions</Q> menu. Canon locks its NPC and power names and starts its campaign timeline.</>],
-      ['Import notes', <>In a campaign folder&rsquo;s <Q>Books and export</Q> menu, <Q>Import notes</Q> reads what you paste or upload, one event a line. You confirm each event before it joins the Chronicle. It also compares settlements from an earlier SettlementForge export with the campaign, and you choose what happens to each.</>],
       // ABOUT-CURRENT A2 (2026-11-10): sharing with the table, in the share panel's own
       // sentences (ShareToGallery.jsx). tests/components/aboutCurrent.test.jsx pins each
       // sentence to that source, so the Guide claims nothing the panel does not.
       // Row 98, RULED by the chair's message of 05:49 UTC on 2026-12-16: one sentence first, then the panel's own, word for word.
       ['Share', <>To share a saved settlement, open <Q>Sharing</Q> in its <Q>Community</Q> tab and press <Q>Share</Q>. After a change, press <Q>Update shared page</Q>. {SHARE_ENTRY}</>],
-      ['Gallery listing', <>To change a listed settlement or remove it from the Gallery, open <Q>Sharing</Q> in its <Q>Community</Q> tab. There you set its cover image, description, tags and visibility. Drop a cover image on its box or choose a file; it is cropped to landscape.</>],
-      // TABLE-2 rows 10, 11 and 13, ruled at 10:19 UTC: a Gallery settlement's acts stand in its page's "Actions".
-      ['Reports', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Report</Q>. Beside a comment, press <Q>Report</Q>. It sends your reason and any notes for review.</>],
-      ['Import', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Import</Q> to copy it into your {LIBRARY}.</>],
-      ['Like', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Like</Q>.</>],
-      // TABLE-2 row 16, ruled at 13:15 UTC (ReadersSay.jsx: "Add yours" for a signed-in reader who is not the maker).
-      ['Readers say', <>On a Gallery settlement, the phrases its readers picked most. Signed in, press <Q>Add yours</Q> to pick.</>],
-      ['Export PDF', 'A printable dossier: a cover, an index, a relationship diagram, NPC cards and an economic appendix.'],
       // CURES AFTER 1 (A): the session view is hidden (config/sessionView.js); its entry here and the quick start's step that
       // pressed its button left with it, the old words in that lane's STATE for the day the switch turns true.
     ]},
     // PLAIN REST 1 (ruling n): the matter of the instructions that left the Account page stands here instead. Each
     // row's label is the Account's own tab for it (T-49 point 4 (d)).
     { heading: 'Manage your account', rows: [
-      ['Security', <>Any provider you link signs you in, and the sign-in screen can also email you a link. If you lose a device, <Q>Sign out everywhere</Q> signs you out on every device.</>],
-      ['Recovery questions', 'Set two questions. If you forget your password, answer one to reset it.'],
-      ['Email preferences', 'Choose which of the optional emails you receive.'],
-      ['Redeem code', <>Under <Q>Subscription</Q>, enter a code to check it before you choose a purchase. An accepted code goes with that purchase to checkout.</>],
-      ['Profile image', 'An image you upload is cropped to a circle.'],
-      // TABLE-2 row 21, ruled at 10:19 UTC, its words the field's own (AccountModelPreferenceField.jsx).
-      ['Data and privacy', <>Choose your <Q>AI model</Q>, then press <Q>Save</Q>.</>],
-      ['Support', <>Press <Q>New ticket</Q> to ask anything its answers do not cover.</>],
       // PLAIN REST 1, unit 8 (ruling n): the matter of the key hint's tail ("You can still save and verify it.").
       ['AI provider and keys', <>A key that does not start with sk-ant- can still be saved. <Q>Save and verify</Q> checks it.</>],
+      // TABLE-2 row 21, ruled at 10:19 UTC, its words the field's own (AccountModelPreferenceField.jsx).
+      ['Data and privacy', <>Choose your <Q>AI model</Q>, then press <Q>Save</Q>.</>],
+      ['Email preferences', 'Choose which of the optional emails you receive.'],
+      ['Profile image', 'An image you upload is cropped to a circle.'],
+      ['Recovery questions', 'Set two questions. If you forget your password, answer one to reset it.'],
+      ['Redeem code', <>Under <Q>Subscription</Q>, enter a code to check it before you choose a purchase. An accepted code goes with that purchase to checkout.</>],
+      ['Security', <>Any provider you link signs you in, and the sign-in screen can also email you a link. If you lose a device, <Q>Sign out everywhere</Q> signs you out on every device.</>],
+      ['Support', <>Press <Q>New ticket</Q> to ask anything its answers do not cover.</>],
     ]},
     // PLAIN LAST 3, section 4 (START-PLAIN-LAST-1 5 (e)): a group whole behind the Realm's door is drawn only while it is
     // open, by the doors' one record, and comes back with it, its rows as they were.

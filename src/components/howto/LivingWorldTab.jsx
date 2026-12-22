@@ -203,7 +203,7 @@ export default function LivingWorldTab() {
       {systems.length > 0 && (
         <>
           <p>{t('aboutLiving.intro')}</p>
-          {systems.map(id => <LivingSystemCard key={id} id={id} />)}
+          {orderByName(systems, id => String(t(`aboutLiving.systems.${id}.title`))).map(id => <LivingSystemCard key={id} id={id} />)}
         </>
       )}
 
@@ -220,3 +220,4 @@ export default function LivingWorldTab() {
     </>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 162; at the end of the file, so no cited line moves

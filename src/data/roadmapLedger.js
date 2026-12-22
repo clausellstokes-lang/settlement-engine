@@ -89,14 +89,12 @@ export function isValidRoadmapEntry(entry) {
 
 /**
  * The ledger, ordered for display: most-certain first (available, then building, then
- * exploring), stable within a status. Pure; the page renders this and only this.
+ * exploring), A to Z by title within a status (LISTS 163). Pure; the page renders this and only this.
  * @param {ReadonlyArray<RoadmapEntry>} [ledger]
  */
 export function orderedRoadmap(ledger = ROADMAP_LEDGER) {
   const rank = (s) => ROADMAP_STATUSES.indexOf(s); // exploring 0 .. available 2
-  return (Array.isArray(ledger) ? ledger : [])
-    .filter(isValidRoadmapEntry)
-    .map((e, i) => ({ e, i }))
-    .sort((a, b) => (rank(b.e.status) - rank(a.e.status)) || (a.i - b.i))
-    .map(({ e }) => e);
+  return orderByName((Array.isArray(ledger) ? ledger : []).filter(isValidRoadmapEntry), (e) => e.title)
+    .sort((a, b) => rank(b.status) - rank(a.status));
 }
+import { orderByName } from '../design/organic/lookOrder.js'; // LISTS 163; at the end of the file, so no cited line moves
