@@ -154,9 +154,10 @@ describe('account_is_active: a signed-in caller and the server', () => {
     expect((await signedIn(MAKER, sql)).rows).toEqual([{ ok: true }]);
     expect((await server(sql)).rows).toEqual([{ ok: true }]);
   });
-  it('no function that runs with its caller\'s rights names it, so no open page reaches it as the caller', async () => {
+  it('one function that runs with its caller\'s rights names it, and only after it has refused a signed-out caller', async () => {
+    // 238: a ticket filed from a page; requestsAndTickets.pglite.test.js holds the order
     expect((await db.query(`select p.oid::regprocedure::text as sig from pg_proc p where p.pronamespace = 'public'::regnamespace
-      and not p.prosecdef and p.prosrc ~ '\\maccount_is_active\\M'`)).rows).toEqual([]);
+      and not p.prosecdef and p.prosrc ~ '\\maccount_is_active\\M'`)).rows).toEqual([{ sig: 'support_ticket_assign_number()' }]);
   });
   it('no rule a signed-out read passes through holds it', async () => {
     expect((await db.query(`select tablename || ': ' || policyname as rule from pg_policies
