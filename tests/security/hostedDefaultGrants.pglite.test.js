@@ -142,7 +142,9 @@ describe('the register guard: every class known, and both client roles held to i
     const digest = createHash('sha256').update(open.join('\n')).digest('hex');
     expect({ count: open.length, digest }).toEqual({ count: 58, digest: 'a3d0a5ad7d35cdc1bf24bedbf686fccb2f9cb735e6e18c0ab9d6d8ce35aae6dc' });
     // The other side of the same line: a row moved from USER to ANYONE, or added there, moves this count.
-    expect(Object.values(FUNCTION_CLASSES).filter((c) => c === 'ANYONE').length).toBe(59);
+    // 59 -> 61 on the words base (the chair's ruling of 2026-12-22 00:32 UTC): first_hundred_roll() (230, the Hall's own roll,
+    // read by every visitor) and list_gallery_by_maker_name(...) (231, a maker's page, read by every visitor).
+    expect(Object.values(FUNCTION_CLASSES).filter((c) => c === 'ANYONE').length).toBe(61);
   });
   // POINT 2: a trigger function is never called directly whatever its grant: every TRIGGER row returns type trigger, and a
   // direct call raises as anon and as authenticated.
