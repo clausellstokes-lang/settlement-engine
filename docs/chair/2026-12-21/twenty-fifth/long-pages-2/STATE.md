@@ -1,0 +1,57 @@
+# LONG PAGES 2, STATE (lane/long-pages-2-2026-12-22, base fac3d07657)
+
+The whole list is built: the Guide, About, the Roadmap, each read line by line against LONG-PAGES.json in the browser, with the
+doors shut and with purchases, the Surveyor's tab and the Operations open. Every line stands; what is absent waits for its door.
+
+BUILT
+- the Guide: the commit "The Guide, whole". About: 6c1100d0aa, with 2a38c4d729. The Roadmap: efe6715f26.
+- the search lines of About and the Roadmap (src/lib/seo.js), in their pages' commits.
+- the presumed-things registers: 87ac112dd1, 22 rows out and 43 in, for the five files of the pages alone.
+
+AT THE JOIN
+- tests/lint/guideControls.guard.test.js, "each word is printed by its file", red by ten names until their lanes join: "Restore
+  this snapshot" and "Restore" (VersionsTab.jsx), "Resources and crises" and "Crises" (ConfigurationPanel.jsx), "Allowed"
+  (InstitutionalGrid.jsx), "Exports" (LayeredConfigurationPanel.jsx), "Arrival scene" (OverviewTab.jsx), "Remove narration"
+  (DossierRail.jsx), "Delete account" (AccountDataPrivacySection.jsx), "Crises and safety" (CompendiumPanel.jsx).
+- tests/components/aboutCurrent.test.jsx, "each label is the dossier's own label": red until the dossier prints "Rumours" and
+  "Campaign context".
+- About quotes a settlement's own page: the council's line ("Poverty and insecurity have cost the Town Council its standing."),
+  the tavern's line and "Grain fields (depleted)" are read again once the governments are in.
+- About describes the home page's village (its size, its road, its mountains, no granary) as the fixture has it now: read again if
+  the fixture is made anew.
+- Links to /privacy#privacy-ai, #privacy-consent and #privacy-deletion land once LONG PAGES 3's page is in.
+
+FOR THE CHAIR
+- tests/lint/presumptionClasses.walker.test.js: two new lines of src/data/roadmapLedger.js (goods, outside) and its two stale rows.
+  Its own tool banks no new line and no other seat edits that register. Proposed: the ledger joins the walker's NOT_PAGE list, as
+  the how-to pages stand there. Not done.
+
+RED, NOT SORTED
+- tests/copy/defencePrinted.test.jsx, the battery's NEW1 on the Overview's row.
+- tests/ui/homeLanding.test.jsx, "the exact forge", both cases (the landing's button and About's): the forge gives another village
+  than the frozen one.
+- tests/lint/oneSpelling.walker.test.js, three cases; no row of these pages.
+- tests/lint/partyPlacingLines.walker.test.js, two cases, by src/domain/display/veilHeldHouseFormerLines.js.
+- tests/lint/presumedThings.walker.test.js: rows of other files, the strip ban, arm 2.
+- tests/lint/presumptionClasses.walker.test.js: rows of other files beside the two above.
+- tests/lint/sourceCitationIntegrity.walker.test.js, three cases; no citation of these pages.
+
+RE-AIMED (the cause of each: the long pages' text), in the commit of its page
+- Guide: aboutCurrent, aboutSplit, doorsCuresGuide, doorsGuideHowToUse, forcedHouseHelp, guideGrammar, handbookClaimsParity,
+  howToUseLivingWorld, tests/helpers/doorSites/guide.js. In aboutCurrent the cases on "Find each page" and on the old sharing row
+  now hold that the list has left, that the Library is named as the header names it, and that the sharing section names only
+  controls the Sharing page's copy prints.
+- guideControls.guard: one entry form more, a template with a copy key ("Forge a town").
+- About: aboutManifesto (the count of pressures left with its paragraph), aboutSchematicsFloor, aboutGrammar (two plates, now one),
+  lookSiteFiveSteps, aboutSplit, doorsCuresAboutCausal and doorsGuideAboutManifesto (four marks, now one), homeLanding (the button's
+  words), howToUseLivingWorld, wordsBuildC.pins (12 rows and 3650), doorSites/works.js and guide.js.
+- e2e/about-schematics-phone.spec.js (two drawings to one, eighteen words to eleven): written, NOT RUN.
+- Roadmap: roadmapGrammar (the head has its line), partyPlacingLines (one row, old line to new).
+
+FOR STRIKING
+- The Roadmap's directions stand A to Z inside each state, by the rule of lists already on this ground, not in the notes' order.
+- Its chips "Available" and "Available at launch" take the look of "Under development"; no green.
+- About: a paragraph stands clear of the button above it, and of the mark above it (two spacing rules in aboutPage.css).
+- With the Realm open, the Guide's World Map step stands as a paragraph at the end of "Keep your settlements in order".
+
+RESUME PLAN: nothing is left to build. At the join, take the lines under AT THE JOIN.
