@@ -92,6 +92,9 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   plant red, taken out.
 - (B: 246) HELD: a returned automatic reload switches its account's automatic reload off, in the same reversal. One case in autoReloadGoesOn, red
   before it. With it the case READER 4 asked for in debtPaidOnce: a staff account's own runs make no debt.
+- (A and B: 246) HELD: a redeem code's credits are not lost where their grant fails once: apply_redemption (from 107) answers the same for the
+  checkout it applied, the grant's own claim is the checkout's session, and the webhook throws. codeCreditsNotLost.pglite.test.js and one case
+  in noticesInAnyOrder, red before it; the older case that held the grant past a failed read is restated as loud.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).

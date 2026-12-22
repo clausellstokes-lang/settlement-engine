@@ -160,12 +160,7 @@ async function grantCreditsForSessionOnce(
     .eq('source', source)
     .eq('metadata->>stripe_session_id', sessionId)
     .maybeSingle();
-  if (existingErr) {
-    // A redeem code's seat was taken once, before this, and no later notice takes it again: its credits are given
-    // by that. Any other grant is asked for again when the notice comes again.
-    if (source !== 'redeem_code') throw new Error(`Earlier ${source} lookup failed: ${existingErr.message}`);
-    logError('stripe-webhook', userId, existingErr.message, { stage: 'earlier_grant_lookup', source, session_id: sessionId });
-  }
+  if (existingErr) throw new Error(`Earlier ${source} lookup failed: ${existingErr.message}`);
   if (existing?.id) {
     console.log(`[stripe-webhook] ${source} for session ${sessionId} already granted — skipping (idempotent redelivery)`);
     return;
@@ -1336,11 +1331,9 @@ export function classifyChargeReversal(
 //
 // create-checkout reserved the seat (reserve_redemption) and stamped the
 // session id (bind_redemption_session). When the PAID session completes,
-// apply_redemption flips reserved → applied exactly once — that flip is the
-// AUTHORITATIVE claim for this money: system_grant_credits takes NO atomic
-// claim for source 'redeem_code' (024's delivery-key list), so the RPC's
-// claim-once plus the ledger pre-check in grantCreditsForSessionOnce carry
-// the idempotency, mirroring the referral_reward discipline exactly.
+// apply_redemption flips reserved → applied once, and answers the same for that
+// session again (246). The credits are given once by system_grant_credits' own
+// claim, whose key for 'redeem_code' is the session (246).
 //
 //   * kind='credits'    → grant credit_amount through the same idempotent
 //                         session-scoped path the credit packs use.
@@ -1348,12 +1341,8 @@ export function classifyChargeReversal(
 //                         the checkout session itself (server-attached by
 //                         create-checkout; never allow_promotion_codes).
 //
-// FAILURE POSTURE (mirrors the referral grant): a TRANSPORT failure on the
-// apply RPC throws (non-2xx → Stripe redelivers; nothing was claimed). A
-// credits-grant failure AFTER the claim logs instead of throwing — the
-// redelivered event would read no_reserved_redemption and never re-run the
-// grant, so the throw buys no retry; the applied redemptions row with no
-// matching credit_ledger row is the operator's remediation surface.
+// FAILURE POSTURE: a failure of the apply RPC or of the grant throws (non-2xx →
+// Stripe redelivers), and the notice, heard again, does the whole once.
 //
 // RED-TEAM NOTE: a session carrying a redeem discount can complete at $0.
 // That must fulfil the PURCHASE (the customer legitimately paid with the
@@ -1394,14 +1383,8 @@ async function applyRedemptionIfBound(
     });
     return;
   }
-  try {
-    await grantCreditsForSessionOnce(supabase, userId, creditAmount, 'redeem_code', sessionId);
-  } catch (err) {
-    // Post-claim: log, don't throw (see the failure-posture note above).
-    logError('stripe-webhook', userId, err, {
-      stage: 'redeem_grant', redemption_id: redemption.redemption_id,
-    });
-  }
+  // Thrown on, so that the notice comes again: the seat answers it the same, and the grant is made once (246).
+  await grantCreditsForSessionOnce(supabase, userId, creditAmount, 'redeem_code', sessionId);
 }
 
 // The durable single-dossier export-rights helpers (migration 108) are defined

@@ -121,7 +121,7 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
     record_payment_refund_obligation: (a) => ({ status: a.p_status, payment_intent_id: a.p_payment_intent_id, purpose: a.p_purpose, amount_cents: a.p_amount_cents, reason: a.p_reason,
       user_id: a.p_user_id ?? ME, attempt_id: a.p_attempt_id ?? 'attempt_1', checkout_session_id: a.p_checkout_session_id ?? 'cs_owed' }),
     apply_redemption: (a) => {
-      if (!code || code.session !== a.p_session_id || code.status !== 'reserved') return { ok: false, reason: 'no_reserved_redemption' };
+      if (!code || code.session !== a.p_session_id || (code.status !== 'reserved' && code.status !== 'applied')) return { ok: false, reason: 'no_reserved_redemption' };
       code.status = 'applied';
       return { ok: true, redemption_id: 'red_1', kind: 'credits', user_id: ME, credit_amount: code.amount };
     },
@@ -142,7 +142,7 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attem
     },
     system_grant_credits: (a) => {
       const by = a.metadata.stripe_payment_intent_id ?? a.metadata.stripe_session_id ?? a.metadata.stripe_invoice_id;
-      if (a.source !== 'redeem_code' && tables.credit_ledger.some((r) => r.source === a.source && Object.values(r.metadata as Row).includes(by))) return 0;
+      if (tables.credit_ledger.some((r) => r.source === a.source && Object.values(r.metadata as Row).includes(by))) return 0;
       tables.credit_ledger.push({ id: `l${tables.credit_ledger.length}`, user_id: a.target_user, amount: a.amount, source: a.source, kind: 'grant', metadata: a.metadata });
       return 0;
     },
@@ -530,16 +530,18 @@ scopedEnv.test('whether credits were already given could not be read: loud, and 
     await assertRejects(() => deliver(w, notice), Error, 'refused once');
     assertEquals(w.standing().credits, 0);
     await deliver(w, notice);
-    assertEquals(w.standing().credits, w.code ? credits - 10 : credits);
+    assertEquals(w.standing().credits, credits);
   }
 });
 
-scopedEnv.test('a redeem code whose earlier grant could not be read for is given: its seat was taken once', async () => {
-  const w = pack();
-  w.refuse.add('read credit_ledger');
-  await deliver(w, packed);
-  await deliver(w, packed);
-  assertEquals(w.standing().credits, 35);
+scopedEnv.test('a redeem code whose credits could not be given, or looked for, is loud; the notice again gives them, once', async () => {
+  for (const refused of ['read credit_ledger', 'system_grant_credits']) {
+    const w = pack();
+    w.refuse.add(refused);
+    await assertRejects(() => deliver(w, packed), Error, 'refused once', refused);
+    for (let i = 0; i < 2; i++) await deliver(w, packed);
+    assertEquals(w.standing().credits, 35, refused);
+  }
 });
 
 // ── A bill returned or disputed ──────────────────────────────────────────────
