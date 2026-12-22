@@ -175,7 +175,8 @@ describe('NOTHING DROPS — dismissal writes nothing', () => {
     expect(screen.queryAllByTestId('gathered-decision-row')).toHaveLength(0);
     expect(screen.getByText(/Every matter is settled\. The realm runs on its own/)).toBeTruthy();
     expect(screen.getByTestId('gathered-held-promise').textContent).toBe('Every matter is settled.');
-    expect(screen.getByText('Close')).toBeTruthy();
+    // RE-AIMED 2026-12-22 (RUN 2, T-42 point 4 (c), (d)): the head's constant exit prints the word "Close" too, so the foot's is read in the foot.
+    expect(within(screen.getByTestId('gathered-held-promise').parentElement).getByText('Close')).toBeTruthy();
   });
 });
 

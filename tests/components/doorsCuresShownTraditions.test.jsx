@@ -91,7 +91,8 @@ async function exportedTraditions(traditions) {
   seed(traditions);
   generateSettlementPDF.mockClear();
   render(<ExportDraftButton />);
-  fireEvent.click(screen.getByText('Export PDF'));
+  // RE-AIMED 2026-12-22 (RUN 2, WORDS 2 group A, 6597eeb003): the draft's control reads "Export dossier".
+  fireEvent.click(screen.getByText('Export dossier'));
   fireEvent.click(await screen.findByTestId('export-trigger'));
   await waitFor(() => expect(generateSettlementPDF).toHaveBeenCalledTimes(1));
   cleanup();

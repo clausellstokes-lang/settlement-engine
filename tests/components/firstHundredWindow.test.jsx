@@ -72,7 +72,8 @@ describe("the Founders' Hall link", () => {
     const { container } = await renderHall();
     const link = screen.getByRole('link', { name: 'The First Hundred' });
     expect(link.getAttribute('href')).toBe('/first-hundred');
-    expect(container.textContent).toContain('is a separate roll, and not for sale.');
+    // RE-AIMED 2026-12-22 (RUN 2, row 39): the line says what the roll is.
+    expect(container.textContent).toContain('is a separate roll, for the first hundred people to sign in.');
   });
 
   test('outside the window: no link and no line naming it', async () => {
