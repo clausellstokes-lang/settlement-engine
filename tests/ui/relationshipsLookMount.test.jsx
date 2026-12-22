@@ -98,6 +98,9 @@ describe("the Relationships tab in the kit's devices, on every face", () => {
       const filters = [...container.querySelectorAll('button[aria-pressed]')];
       expect(filters.length, 'the filters').toBeGreaterThan(0);
       for (const f of filters) expect(f.classList.contains('lk-verb'), 'each filter a kit verb').toBe(true);
+      // THE NEIGHBOUR'S FACTS (the chair's order of 00:11 UTC on 2026-12-22): each small label opens its line, as on People
+      const facts = [...container.querySelectorAll('.lk-relationships-neighbour .lk-relationships-list > .lk-entry__line')].map((p) => p.textContent);
+      expect(facts).toEqual(['Cause: A shared market.', 'Diplomatic status: Cordial.', 'Tensions: Tolls on the ford.', 'Opportunities: A second market day.']);
       expect(container.textContent, 'the neighbour\'s words stand').toContain('A second market day.');
       expect(container.textContent, 'the tie\'s words stand').toContain('The guild wants Ilsa gone.');
       for (const mark of ['▲', '▼', '▸']) expectAbsentWithAnchor(container.textContent, mark, 'Old Grudge', 'no printed fold arrow or bullet');
