@@ -2046,3 +2046,104 @@ otherwise.
 - 11. FOR THE JOIN. `src/lib/dossierEntitlements.js`: keep NEW WORDS 10's three answers and MEND 1's
   `fetchPaidDossierSaveId`. NEW WORDS 9 takes MEND 1's lane into its own, so that the two meet there and not at the
   join.
+### AB-19. MORE SEATS AND A SECOND CHAIR, THE SEAT BY RANKING, THE ADDING PAGES, THE LISTS, THE SIEGE (about 03:38 UTC, 2026-12-22)
+
+- 1. THE OWNER'S WORDS, letter for letter.
+  - 02:08 UTC: "Careful with this, ruling seat is determined by power ranking and legitimacy, the expression of
+    government is the only thing nudged here.. regarding your listing of mages below" (followed by the chair's own
+    table of leanings).
+  - 02:25: "Also make sure where appropriate all default lists are grouped where appropriate, those groups are
+    alphabetically sorted where appropriate , and the objects in those groups, where appropriate are also
+    alphabetically sorted. Referring to the image example above"
+  - 02:28: "Doesn't this page deserve a what's added and would change column?" 02:32: "Bring the add: yes no to the
+    left side rather than the right" (overtaken by 02:47).
+  - 02:36: "Oh also the underground economy during a siege should not be dominated. You're focusing too much on the
+    smuggling piece where even that smuggling into and out of a sieges settlement is something that happens not to
+    mention if we broaden it, the underground market in a cornered market has more opportunity to grow expecting more
+    corruption."
+  - 02:47: "Let's rethink this one, can you have I this one the section arcane and magic section but then list all of
+    the available options that can be clicked with ink blots. And then a in red ink those that would not normally be
+    drawn to that settlement rather than each one have an add yes or no option. Tgis as one example. What do you
+    think? Same with add institutioms? How would you refine?"
+  - 02:55: "One adjustment, no need to add what's all the explanations added to the side, because it's easily
+    reviewable from the webpage and it would run the side column down long. Rather the only explanation is whatever
+    was last clicked. What are your thoughts?" 03:01, on resting the pointer on a name to have it explained: "I'd
+    rather not." 03:05: "Oh wait instead of clicking on the thing you want to know about. It shows in the right when
+    the mouse gets is over the button. Not hover but immediately over it. Your thoughts?"
+  - 03:38, on a picture of the drawing: "Don't separate what is coherent and not, that is what the red is for and the
+    warning of what is needed on the right column. Keep it alphabetized."
+  - 03:29: "Build more child sessions to get it all done faster and maybe even a second chair seat. The only rule. At
+    87 prepare for another account to take over. / But focus on building everything first before joining." 03:34:
+    "Meant 97".
+- 2. WHAT FOLLOWS FROM THE LAST TWO. Many more seats, and a SECOND CHAIR for the whole server side (its page:
+  `seats/SEAT-SECOND-CHAIR.txt`; its record: `second-chair/SECOND-CHAIR.md`). No join until everything is built. When
+  the account's allowance reads 97 the chair interrupts every seat, pushes the record and prepares everything for
+  another account.
+- 3. AB-18 POINT 2 IS WRONG IN ONE THING AND IS CORRECTED HERE. The seat is NOT drawn and nothing leans on it. Which
+  power holds the seat follows from the ranking of the powers and from legitimacy; walls, a port, an academy reach it
+  only through the ranking; an occupier holds it because it outranks everyone. One thing is drawn, by weight and once,
+  from the settlement's own seed: the WAY of ruling (a crown, an office, a council, an assembly, a steward), out of
+  the row of the power that holds the seat; each power's taste and the settlement's makeup, past and crisis are nudges
+  on that one draw. The complete grid of governments and the one build plan stand and are filed with the next push as
+  `second-pass/GOVERNMENTS.md` and `GOVERNMENT-PLAN.md`; the builders' pages rest on them.
+- 4. THE ADDING PAGES (an institution, a trade good, a crisis) list names to press. Chosen is on the black blot; a
+  name that would not normally be forged there is in red ink, in its place in the alphabet: every group is one run A
+  to Z, nothing that fits is put first (03:38), and goods stand in six kinds; no question under a name. The column at
+  the side holds "What changes" at its top from the start, and under it the explanation of one name, the one the mouse
+  is over, at once, until it is over another; a click only chooses or drops. The owner has seen a drawing and a film.
+  `second-pass/adding-pages.patch` is the drawing; LISTS 1 builds the page. AB-18's "Add anyway?" with Yes and No is
+  overtaken.
+- 5. THE LISTS. 559 were counted; 310 change, 249 stay. `second-pass/LISTS.md` is the table; LISTS 1, 2 and 3 build
+  it. The one helper is `src/design/organic/lookOrder.js`.
+- 6. A SIEGE MAKES THE UNDERGROUND ECONOMY GROW, in place of the chair's older rule that stopped every smuggling house
+  under a siege and on a cut-off road (AB-5 point 4). SIEGE 1 builds it; three besieged places go to the owner before
+  anything joins.
+- 7. FURTHER RULINGS. A maker's choice made at the size being forged wins, for goods as for institutions; only where
+  that size says nothing does another size's choice speak. The Forge form's second list of goods, "Imports", goes: it
+  wrote the same choices as "Exports" (LISTS 2). Every government's name takes capitals. Row 517's star stays on a
+  shared page; only a mark that says "you" leaves. The live voice's words and its speaker's name are links. Row 1183:
+  a sentence the server wrote for a reader passes through. Row 1213 is built (3b08f60054). Row 385 reads "Stands in
+  almost every settlement of its size."
+- 8. THE CHAIR'S NAMED RE-AIMS SINCE AB-18, each a commit of its own, HELD where it stands under `tests/security`:
+  - `townPagesOneDoor.test.jsx` lines 85 and 87 (FOLDS 3, 2f5ca5c1db; once more by LISTS 1, where the name is pressed
+    in place of the radio);
+  - `registerClassesMadeTrue.pglite.test.js`, the case of an account that is active (238, 79261f344b);
+    `referralRedeem.pglite.test.js`, two cases and the third line of one (MEND 2, bc895f8626); five files that load
+    the real extension (FIX 5, f704580c62), and `creditLedgerHarness.js:120-122` and
+    `founderTransferPayout.pglite.test.js:86` that load the real text (240);
+  - `cardFocusReadsThePage.test.jsx` lines 119 and 120 (eae127cc24, 05db999fd0) and `playerExportFeedAtRest.test.js`
+    line 143 (044b216847) (FIX 4);
+  - `houseDescEyeClosed.test.jsx`, two cases read the house's entry on Institutions (LINKS 2);
+    `editTabsOverview.test.jsx`, two lines (row 486, NEW WORDS 17); `doorFormsWithheld.test.js` line 45, one letter
+    (row 392, NEW WORDS 5);
+  - NEW WORDS 16's files for rows 1211, 1216 and 1217: `editTabsNpcs.test.jsx` line 196, `editPageNameOnly.test.jsx`
+    (the new words beside the old), `editKitSwitch.test.jsx` lines 175 to 180: three commits;
+  - to come: `servedStaleAddresses` (q) and `servedVeilAddresses` (j), to "a hide is served only where its card is
+    served" (FIX 6);
+  - outside that folder: `supabase/functions/generate-narrative/index.test.ts` line 285, one case for row 1186, line
+    632 (f3bc4eb5e1), lines 255, 335, 368, 518 (242e5d529e); `tests/store/aiActiveSaveGuard.test.js`,
+    "requestNarrative does not overwrite the now-open settlement view" (1843e14345);
+    `tests/lint/oneSpelling.register.json`, the rows for 518, 546, 547; `tests/ui/townPowersLateHide.test.jsx`, two
+    cases, to the question in the bookmark (NEW WORDS 5); PORTS 1's eight (0590fe1b80 reads sixty hamlets where it
+    read thirty).
+- 9. READ AND STANDING since AB-18. The server: 232, 233 with 61a88c28f9, 234, 236, 237, 238, 239, 240, 241 as they
+  stand at bb74e748af and 6846ed8cbf. MEND 2 whole, (P) bfd96b3353 with 8dd3ad1137 and (I) bf3b4aa67e the last. LIFT
+  3's 803e273845; NEW WORDS 3's 8d6b4dc621; 4's a069809c8d; 5's held four; 6's three; 8's three; 9's cures; 10's
+  a257c9093b, 85317ff477, f495ea4d8b, 7db359aac6; 11's six; 13 whole; 14's sixteen with 80b7ca8323, f203f59d6d and
+  44514e297d; FOLDS 3's 2f5ca5c1db; LINKS 1's dfa5a7b5b5 and afa74d9ccd; FIX 4's three; INK 1's 0b2df33b53.
+- 10. CLOSED SINCE AB-18: LIFT 3 (3389df7dba), NEW WORDS 4 (5c76c189df), 9 (5fabebbc92), 11 (f16d429b02), 13
+  (d61f48a48b), 14 (0442f29dcb), 6 (347269f478, carried on by NEW WORDS 17), 10 (0175ab519a), MEND 2 (6846ed8cbf), FIX
+  4 (adabec6dd6), FOLDS 3 (95644cd9a0), LINKS 1 (9ed3c056a2, carried on by LINKS 2).
+- 11. MIGRATIONS, none applied. 240: a grant of credits names its own source. 241: the functions that hash or seal
+  find the extension in the schema where it stands. 242: a closed account's name and address stay removed; an empty
+  Summary is kept as empty text; an edit whose words hold a link is saved; an entry the row already holds is not
+  judged again; a picture its maker removed stays removed; an old function that nothing calls is dropped. 243: staff's
+  lists and maps. 244: limits. 245: the balance is read faster. 246 and 247: with the functions that answer at the
+  edge. 248: the maker's own words (row 1223). 249: a count of pictures an account. 250: the counts. 251: a maker's
+  own key is read from the platform's vault first. 252: the seats' transfers, behind their switch. 253: the small
+  helpers are read faster. 254: the governments. The next free number is 255.
+- 12. FOR THE JOIN. In `cardFocusReadsThePage.test.jsx` both sides' lines of KINDS stand together; in
+  `src/domain/display/publicSafe.js` (its end) and `tests/security/functionGrantClasses.js` (its head comment) both
+  sides stay. NEW WORDS 13's 86a915f648 takes `handlePurchase` out of AccountPage.jsx, which NEW WORDS 9's 5d484d0da2
+  edits: 13's stands. For a house's curled mark NEW WORDS 12's way stands (curled where it is printed and nowhere
+  else).

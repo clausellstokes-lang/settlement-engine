@@ -1,0 +1,257 @@
+THE DRAWING OF THE ADDING PAGES (the chair, 2026-12-22). To be read, not applied: a percent sign after a figure is written {percent sign}. The newest word of the owner takes away its two runs, black before red, and its group "Suits <town>".
+diff --git a/src/components/townPages/TownAddingPage.jsx b/src/components/townPages/TownAddingPage.jsx
+index 8a88590c7a..822d0e4ebf 100644
+--- a/src/components/townPages/TownAddingPage.jsx
++++ b/src/components/townPages/TownAddingPage.jsx
+@@ -27,7 +27,9 @@ import TownPersonPage from './TownPersonPage.jsx';
+ import TownBacksPage from './TownBacksPage.jsx';
+ import TownPowersPage from './TownPowersPage.jsx';
+ import { fitFirst, saidOfAll } from './addingGroups.js';
++import { orderByName, orderByGroup, compareNames } from '../../design/organic/lookOrder.js';
+ import { useChosenSteps, tellTogether } from './useChosenSteps.js';
++import { crInkChip } from '../generate/crChip.js';
+ import { rankAddingRows, servicesOfInstitution, isHeldRow } from './addingSearch.js';
+ import { sentenceCase } from '../../design/organic/deviceChoices.js';
+ 
+@@ -154,10 +156,10 @@ export function summary(step, before, after) {
+  *   aboveId?: string, head?: string, entry: (row: any, own: { lines: string[], describedBy?: string }) => any }} props
+  *   `above` what the list this group stands in has already said of every entry, at `aboveId`; `head` the word over the sizes
+  */
+-function ChoiceGroup({ id, rows, town, keyOf, linesOf, above = [], aboveId, head, entry }) {
++function ChoiceGroup({ id, rows, town, keyOf, linesOf, above = [], aboveId, head, entry, nameOf }) {
+   const said = (row) => linesOf(row).filter((line) => !above.includes(line));
+   const once = saidOfAll(rows, said);
+-  const { fit, unfit } = fitFirst(rows);
++  const { fit, unfit } = fitFirst(nameOf ? orderByName(rows, nameOf) : rows);
+   const own = (row) => said(row).filter((line) => !once.includes(line));
+   const describedBy = [above.length ? aboveId : '', once.length ? `${id}-once` : '', `${id}-warning`].filter(Boolean).join(' ');
+   const roll = (list, first, why) => (
+@@ -176,6 +178,29 @@ function ChoiceGroup({ id, rows, town, keyOf, linesOf, above = [], aboveId, head
+   );
+ }
+ 
++/** TRY-OUT OF THE TWENTY-FIFTH CHAIR (never committed): a group's names, pressed to choose; those that do not fit in red, after the rest. */
++function Names({ rows, keyOf, nameOf, isOn, onPress }) {
++  const { fit, unfit } = fitFirst(orderByName(rows, nameOf));
++  const set = (list, red) => list.length > 0 && (
++    <div className={red ? 'tp-names tp-names--red' : 'tp-names'}>
++      {list.map((row) => { const on = isOn(row); const face = crInkChip(on); return (
++        <Button key={keyOf(row)} aria-pressed={on} data-town-choice={keyOf(row)} {...face} style={{ ...face.style, whiteSpace: 'normal', maxWidth: '100{percent sign}', ...(red && !on ? { color: 'var(--_rubric)' } : null) }}
++          onClick={(e) => onPress(row, !on, e.currentTarget)}>{nameOf(row)}</Button>); })}
++    </div>
++  );
++  return <>{set(fit, false)}{set(unfit, true)}</>;
++}
++
++/** TRY-OUT: the name under the mouse, explained. Alone in the column, so that a move of the mouse draws nothing else again. */
++function Told({ tellRef, toldOf }) {
++  const [key, setKey] = useState(null);
++  useEffect(() => { tellRef.current = setKey; return () => { tellRef.current = null; }; }, [tellRef]);
++  const t = key ? toldOf(key) : null;
++  return t ? (
++    <div className="tp-told" data-town-told={key}><h3 className="tp-pick__head">{t.name}</h3>{t.desc && <p>{t.desc}</p>}{t.lines.length > 0 && <p className={t.fits ? '' : 'tp-warning'}>{t.lines.join(' ')}</p>}</div>
++  ) : null;
++}
++
+ /** What is true of every entry of a list, said once at its head. @param {{ id: string, lines: string[] }} props */
+ function SaidOnce({ id, lines }) {
+   return lines.length ? <p className="tp-reason tp-reason--once" id={id}>{lines.join(' ')}</p> : null;
+@@ -386,6 +411,22 @@ function AddingPage({ kind, saveId, onClose }) {
+   const refusedElsewhere = Object.keys(refused).filter((key) => !listed.has(key));
+   const printed = (name) => (kind === 'institution' ? instName(name, base) : name);
+   useHandRailActions(acts);
++  const tellRef = useRef(null);
++  const [side, setSide] = useState('export');
++  const pressedWords = new Set(chosen.flatMap((c) => [printed(c.name), `Export: ${c.name}`, `Import: ${c.name}`, `Export: ${printed(c.name)}`, `Import: ${printed(c.name)}`]));
++  const unfitOf = (key) => { const r = kind === 'trade' ? (key.startsWith('import:') ? goods?.imports || [] : (goods?.exports || []).flatMap((g) => g.rows)).find((x) => key.endsWith(`:${x.label}`) && key.slice(key.indexOf(':') + 1) === x.label)
++    : kind === 'crisis' ? crises.find((x) => x.type === key) : choices.groups.flatMap((g) => g.rows).find((x) => x.name === key); return r || null; };
++  const toldOf = (key) => {
++    const r = unfitOf(key);
++    if (!r) return null;
++    if (kind === 'trade') { const [reason, fact] = key.startsWith('import:') ? [importReasonSentence, importFactSentence] : [goodReasonSentence, goodFactSentence];
++      return { name: r.label, fits: r.fit.fits, lines: [...r.fit.reasons.map((x) => reason(x, townFacts)), ...(r.fit.facts || []).map((f) => fact(f, townFacts))].filter(Boolean) }; }
++    if (kind === 'crisis') return { name: sentenceCase(r.label), fits: r.fit.fits, desc: r.note, lines: r.fit.reasons.map((x) => crisisReasonSentence(x, { ...townFacts, crisis: r.type })).filter(Boolean) };
++    return { name: instName(r.name, base), fits: r.fit.fits, desc: descOf(r), lines: oneLinePerFact(r.fit.reasons, fitContext(r)).map((x) => reasonSentence(x, fitContext(r))).filter(Boolean) };
++  };
++  const redChosen = chosen.some((c) => { const r = unfitOf(c.key); return r ? !r.fit.fits : false; });
++  const over = (e) => { const el = e.target.closest?.('[data-town-choice]'); if (el) tellRef.current?.(el.getAttribute('data-town-choice')); };
++  const keyLine = <p className="tp-names__key">Names <span className="tp-names__red">in red</span>{` would not normally be forged in ${town}.`}</p>;
+   return (
+     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page={kind}>
+       <div className="ek-page__top">
+@@ -395,28 +436,29 @@ function AddingPage({ kind, saveId, onClose }) {
+       {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, town)}</p> : (
+         <div className="tp-body">
+           {kind === 'trade' ? (
+-            <div className="tp-list">
++            <div className="tp-list" onPointerOver={over} onFocus={over}>
+               {searchField}
+-              {[['export', W.exports, 'tp-exports'], ['import', W.imports, 'tp-imports']].map(([side, words, id]) => {
++              {keyLine}
++              <div className="tp-sizes" role="group" aria-label="Trade goods">{[['export', W.exports], ['import', W.imports]].map(([k, w]) => <Button key={k} size="sm" variant={side === k ? 'primary' : 'ghost'} aria-pressed={side === k} onClick={() => setSide(k)}>{w}</Button>)}</div>
++              {[['export', W.exports, 'tp-exports'], ['import', W.imports, 'tp-imports']].filter(([k]) => k === side).map(([side, words, id]) => {
+                 const [reason, fact] = side === 'import' ? [importReasonSentence, importFactSentence] : [goodReasonSentence, goodFactSentence];
+                 const linesOf = (r) => [...(r.fit.facts || []).map((f) => fact(f, townFacts)), ...r.fit.reasons.map((x) => reason(x, townFacts))].filter(Boolean);
+                 const found = foundGoods ? foundGoods[side === 'export' ? 'exports' : 'imports'] : null;
+-                const groups = found ? [{ group: 'found', rows: found }] : side === 'export' ? (goods?.exports || []) : [{ group: 'all', rows: goods?.imports || [] }];
++                const andWord = (w) => String(w || '').replace(/&/g, 'and').replace('DEFENSE', 'DEFENCE').replace('Defense', 'Defence');
++                const allRows = side === 'export' ? (goods?.exports || []).flatMap((g) => g.rows) : (goods?.imports || []);
++                const suits = allRows.filter((r) => r.fit.fits);
++                const rest = side === 'export' ? (goods?.exports || []).map((g) => ({ ...g, groupLabel: andWord(g.groupLabel), rows: g.rows.filter((r) => !r.fit.fits) })).filter((g) => g.rows.length) : [{ group: 'all', groupLabel: 'The rest', rows: allRows.filter((r) => !r.fit.fits) }];
++                const groups = found ? [{ group: 'found', rows: found }] : [...(suits.length ? [{ group: 'suits', groupLabel: `Suits ${town}`, rows: suits }] : []), ...rest.sort((a, b) => compareNames(a.groupLabel || '', b.groupLabel || ''))];
+                 if (found && !found.length) return null;
+                 // what stands under every good of the side is said at the side's own head, over its groups
+                 const above = groups.length > 1 ? saidOfAll(groups.flatMap((g) => g.rows), linesOf) : [];
+                 return (
+-                  <section key={side} id={id} data-lk-mark={words} className="tp-class">
+-                    <h3 className="tp-class__head">{words}</h3>
+-                    <SaidOnce id={`${id}-once`} lines={above} />
++                  <section data-blot-set key={side} id={id} data-lk-mark={words} className="tp-class">
+                     {groups.map((g) => (
+                       <div key={g.group}>
+-                        {g.groupLabel && <p className="tp-changes__label">{g.groupLabel}</p>}
+-                        <ChoiceGroup id={`${id}-${slugify(g.group)}`} rows={g.rows} town={town} keyOf={(r) => r.label} linesOf={linesOf} above={above} aboveId={`${id}-once`}
+-                          entry={(r, own) => (
+-                            <Choice id={`${side}:${r.label}`} name={r.label} on={isOn(`${side}:${r.label}`)} fits={r.fit.fits} refusal={refusalOf(`${side}:${r.label}`)} {...own}
+-                              line={<span className="tp-name">{r.label}</span>} onAnswer={answerOf({ side, label: r.label }, !r.fit.fits, `${side}:${r.label}`)} />
+-                          )} />
++                        {g.groupLabel && <h3 className="tp-class__head">{g.groupLabel}</h3>}
++                        <Names rows={g.rows} keyOf={(r) => `${side}:${r.label}`} nameOf={(r) => r.label} isOn={(r) => isOn(`${side}:${r.label}`)}
++                          onPress={(r, yes, el) => answerOf({ side, label: r.label }, !r.fit.fits, `${side}:${r.label}`)(yes, el)} />
+                       </div>
+                     ))}
+                   </section>
+@@ -424,74 +466,48 @@ function AddingPage({ kind, saveId, onClose }) {
+               })}
+             </div>
+           ) : kind === 'crisis' ? (
+-            <div className="tp-list">
+-              <ChoiceGroup id="tp-crises" rows={crises} town={town} keyOf={(c) => c.type}
+-                linesOf={(c) => c.fit.reasons.map((r) => crisisReasonSentence(r, { ...townFacts, crisis: c.type })).filter(Boolean)}
+-                entry={(c, own) => (
+-                  <Choice id={c.type} name={sentenceCase(c.label)} on={isOn(c.type)} fits={c.fit.fits} refusal={refusalOf(c.type)} {...own}
+-                    line={<span className="tp-name">{sentenceCase(c.label)}</span>} onAnswer={answerOf(c, !c.fit.fits, c.type)}>
+-                    {c.note && <p>{c.note}</p>}
+-                    {c.hook && <p>{W.atTable} {c.hook}</p>}
+-                  </Choice>
+-                )} />
++            <div className="tp-list" onPointerOver={over} onFocus={over}>
++              {keyLine}
++              <div data-blot-set><Names rows={crises} keyOf={(c) => c.type} nameOf={(c) => sentenceCase(c.label)} isOn={(c) => isOn(c.type)}
++                onPress={(c, yes, el) => answerOf(c, !c.fit.fits, c.type)(yes, el)} /></div>
+             </div>
+           ) : (
+-          <div className="tp-list">
++          <div className="tp-list" onPointerOver={over} onFocus={over}>
+             {searchField}
++            {keyLine}
+             <div className="tp-sizes" role="group" aria-label={W.sizes}>
+               {[null, ...SIZES].map((id) => (
+                 <Button key={id || 'all'} size="sm" variant={size === id ? 'primary' : 'ghost'} aria-pressed={size === id} onClick={() => setSize(id)}>{id ? sizeWord(id) : ALL_SIZES}</Button>
+               ))}
+             </div>
++            <div data-blot-set>
+             {(foundInstitutions ? (foundInstitutions.length ? [{ category: '', rows: foundInstitutions }] : []) : sized).map((g) => {
+               const id = g.category ? `tp-class-${slugify(g.category)}` : 'tp-found';
+               return (
+                 <section key={g.category || 'found'} id={id} data-lk-mark={g.category || undefined} className="tp-class">
+                   {g.category && <h3 className="tp-class__head">{g.category}</h3>}
+-                  <ChoiceGroup id={id} rows={g.rows} town={town} head={W.size} keyOf={(c) => c.name}
+-                    linesOf={(c) => oneLinePerFact(c.fit.reasons, fitContext(c)).map((r) => reasonSentence(r, fitContext(c))).filter(Boolean)}
+-                    entry={(c, own) => {
+-                      const facts = factRows(c);
+-                      const note = sizeNote(c.fit.sizeSteps, String(base?.tier || ''));
+-                      const takesIn = takesInSentence(c.absorbs.takesIn.filter((n) => !n.protected).map((n) => n.name), base);
+-                      const desc = descOf(c);
+-                      return (
+-                        <Choice id={c.name} name={instName(c.name, base)} on={isOn(c.name)} fits={c.fit.fits} refusal={refusalOf(c.name)} {...own} onAnswer={answerOf(c, !c.fit.fits, c.name)}
+-                          line={<>
+-                            <span><span className="tp-name">{instName(c.name, base)}</span>{c.required && <span className="tp-core" title={W.coreTitle}>{W.core}</span>}
+-                              {note && <span className="tp-note tp-note--row">{note}</span>}</span>
+-                            {c.sizes && <span className="tp-fact"><span className="sr-only">{`${W.size}: `}</span>{sizeSpan(c.sizes)}</span>}
+-                          </>}>
+-                          {desc && <p>{desc}</p>}
+-                          {facts.length > 0 && <dl className="tp-facts">{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
+-                          {takesIn && <p className="tp-note">{takesIn}</p>}
+-                        </Choice>
+-                      );
+-                    }} />
++                  <Names rows={g.rows} keyOf={(c) => c.name} nameOf={(c) => instName(c.name, base)} isOn={(c) => isOn(c.name)}
++                    onPress={(c, yes, el) => answerOf(c, !c.fit.fits, c.name)(yes, el)} />
+                 </section>
+               );
+             })}
++            </div>
+           </div>
+           )}
+-          <aside className="tp-pick" aria-live="polite">
+-            {(shown || refusedElsewhere.length > 0) && (
+-              <>
+-                {refusedElsewhere.map((key) => <p key={key} className="tp-line" role="status" data-town-refusal="">{printed(refused[key].name)}: {refusalOf(key)}</p>)}
+-                {shown && <h3 className="tp-pick__head">{shown.names.map(printed).join(', ')}</h3>}
+-                {shown && (
+-                  <div className="tp-changes">
+-                    {shown.warn.length > 0 && <div className="tp-warn" role="note" data-town-warn="">{shown.warn.map((w) => <p key={w} className="tp-warning">{w}</p>)}</div>}
+-                    <p className="tp-changes__head">{W.changes}</p>
+-                    {[[W.added, shown.added], [W.changed, shown.changed], [W.removed, shown.removed], [W.leftAsItWas, shown.left]].filter(([, list]) => list.length).map(([label, list]) => (
+-                      <div key={label} className="tp-changes__part">
+-                        <p className="tp-changes__label">{label}</p>
+-                        <ul className="tp-changes__list">{list.map((w) => <li key={w}>{w}</li>)}</ul>
+-                      </div>
+-                    ))}
+-                  </div>
+-                )}
+-              </>
+-            )}
++          <aside className="tp-pick">
++            <div className="tp-changes" aria-live="polite">
++              {refusedElsewhere.map((key) => <p key={key} className="tp-line" role="status" data-town-refusal="">{printed(refused[key].name)}: {refusalOf(key)}</p>)}
++              <p className="tp-changes__head">{W.changes}</p>
++              {!shown && <p className="tp-changes__run">Nothing is chosen yet.</p>}
++              {shown && redChosen && <p className="tp-changes__run tp-warning">{`Parts of ${town} may stop adding up.`}</p>}
++              {shown && [['Also added', orderByName(shown.added, (w) => w).filter((w) => !pressedWords.has(w))], ['Removed', orderByName(shown.removed, (w) => w)], ['Changed', orderByName(shown.changed, (w) => w)]].filter(([, list]) => list.length).map(([label, list]) => (
++                <div key={label} className="tp-changes__part">
++                  <p className="tp-changes__label">{label}</p>
++                  <p className="tp-changes__run">{list.join(', ')}</p>
++                </div>
++              ))}
++            </div>
++            <Told tellRef={tellRef} toldOf={toldOf} />
+           </aside>
+         </div>
+       )}
+diff --git a/src/components/townPages/townPages.css b/src/components/townPages/townPages.css
+index dd6a21eab0..7572eb5c89 100644
+--- a/src/components/townPages/townPages.css
++++ b/src/components/townPages/townPages.css
+@@ -144,3 +144,30 @@
+ .tp-page .cr-slider span { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-strong); }
+ .tp-page .cr-slider .cr-val { text-align: right; color: var(--oc-ink-body); font-variant-numeric: tabular-nums lining-nums; }
+ .tp-page .cr-slider input[type="range"] { width: 100{percent sign}; margin: 0; accent-color: var(--oc-ink-strong); }
++
++/* TRY-OUT OF THE TWENTY-FIFTH CHAIR, never committed: the question on its own line at the left edge */
++.tp-open .tp-detail .tp-act, .tp-open > .tp-detail > .tp-facts + .tp-act { flex: 1 0 100{percent sign}; align-self: flex-start; margin: 0.35rem 0 0.25rem; justify-content: flex-start; }
++.tp-open:has(> .tp-detail > .tp-act:first-child) { display: block; }
++
++.tp-names { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr)); gap: 0.125rem 0.5rem; justify-items: center; align-items: center; margin: 0 0 0.25rem; }
++.tp-names--red { margin-top: 0.25rem; }
++.tp-names + .tp-names, .tp-names:last-child { margin-bottom: 1rem; }
++.tp-names__key { margin: 0 0 1.25rem; }
++.tp-body { grid-template-columns: minmax(0, 1fr) minmax(0, 16rem) !important; gap: 2rem !important; }
++.tp-told { margin: 0.5rem 0 0.75rem; }
++.tp-told p { margin: 0.125rem 0 0; }
++.tp-names__key + .tp-class, .tp-names__key + .tp-sizes { margin-top: 0.25rem; }
++.tp-list > .tp-names__key { margin: 0.25rem 0 1.5rem; }
++.tp-told + .tp-told { margin-top: 1rem; }
++.tp-pick .tp-told { margin: 0 0 1.25rem; }
++.tp-pick .tp-told p { font-family: var(--_serif); font-size: var(--lk-t4); line-height: 1.5; margin: 0.25rem 0 0; }
++.tp-pick .tp-told p.tp-warning { font-family: var(--_sans); }
++.tp-changes__run { font-family: var(--_serif); font-size: var(--lk-t4); line-height: 1.5; margin: 0.125rem 0 0; color: var(--_ink-body); }
++
++.tp-names__key { font-family: var(--_serif); font-size: var(--lk-t4); color: var(--_ink-body); }
++.tp-names__red { color: var(--_rubric); font-weight: 700; }
++.tp-pick .tp-changes { margin: 0 0 1.25rem; padding: 0 0 1rem; border: 0; border-bottom: 1px solid var(--_hairline, rgba(60,50,40,.25)); }
++.tp-pick .tp-changes__head { margin-top: 0; }
++.tp-changes__run.tp-warning { color: var(--_rubric); font-family: var(--_sans); }
++.tp-pick .tp-changes__run.tp-warning { margin: 0.25rem 0 0.75rem; }
++.tp-pick .tp-changes__head + .tp-changes__part, .tp-pick .tp-changes__head + .tp-changes__run { margin-top: 0.5rem; }
