@@ -101,7 +101,7 @@ describe('COHERENCE-POWERS-3 F2 — every text that names a power reads the fina
     // ("The Merchants" / "Religion"), and as a chip (the name alone), is named by the scan
     const left = new Map();
     for (const b of births) for (const name of b.gone) if (isSimplerName(name) && !left.has(name)) left.set(name, b);
-    expect([...left.keys()].sort()).toEqual(['Artisans', 'Gentry', 'Mages', 'Manor', 'Merchants', 'Military', 'Nobility', 'Religion']);
+    expect([...left.keys()].sort()).toEqual(['Arcane', 'Artisans', 'Gentry', 'Manor', 'Merchants', 'Military', 'Nobility', 'Religion']);
     for (const [name, b] of left) {
       const said = name === 'Religion' ? name : `the ${name}`;
       const head = name === 'Religion' ? name : `The ${name}`;

@@ -414,7 +414,8 @@ describe('THE AGREEMENT OVER THREE LAYERS: the maker\'s page, the read and the r
     }
     for (const [road, p] of Object.entries(await pages(all))) {
       const drawn = (p.record.settlement || {}).powerStructure?.factions || [];
-      expect(drawn.map((f) => [f.faction, typeof f.power === 'number']), `${road} (P) as before`).toEqual([['Town Council', true], ['Salt Ring', false], ['Ark Wardens', true]]);
+      // RE-AIMED (254, the second chair's named change of 2026-12-22): the page reads an old place's council as the government of the power that holds the seat, here the Officials (was: 'Town Council')
+      expect(drawn.map((f) => [f.faction, typeof f.power === 'number']), `${road} (P) as before`).toEqual([['Officials', true], ['Salt Ring', false], ['Ark Wardens', true]]);
     }
     await press();
   }, 120_000);

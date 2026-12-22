@@ -18,7 +18,7 @@ const CORPUS = [
 const made = CORPUS.map(([settType, seed, crises]) => generateSettlementPipeline(
   crises.length ? { settType, selectedStressesRandom: false, selectedStresses: crises } : { settType }, null, { seed, customContent: {} }));
 
-const WANT = { Religion: 'religious', Merchants: 'economy', Artisans: 'economy', Military: 'military', Mages: 'magic', Nobility: 'noble', Gentry: 'noble', Manor: 'noble' };
+const WANT = { Religion: 'religious', Merchants: 'economy', Artisans: 'economy', Military: 'military', Arcane: 'magic', Nobility: 'noble', Gentry: 'noble', Manor: 'noble' };
 
 /** The one old base name a birth under the laws before the grid of governments still writes: the criminals' power is born "Organized
  *  Crime" under law 3 alone (`generators/power/rulingStructure.js`, GOVERNMENT TWO 3), which these births are not made under. */

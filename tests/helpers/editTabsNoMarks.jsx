@@ -19,7 +19,7 @@ import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
 
 import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
-import { PART_KINDS } from '../../src/domain/editKit/partFields.js';
+import { PART_KINDS, partAt } from '../../src/domain/editKit/partFields.js';
 import { useStore } from '../../src/store/index.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -62,11 +62,14 @@ const lookWordsOf = (s) => (s?.npcs || []).flatMap((n) => [
 
 /**
  * @param {{ name: string, files: string[], recordKeys: string[], tier: string, seed: string, stress?: string, control: RegExp,
- *   draw: (settlement: any, props: Record<string, unknown>) => React.ReactElement, kitImport?: string|null }} spec
+ *   draw: (settlement: any, props: Record<string, unknown>) => React.ReactElement, kitImport?: string|null,
+ *   marks?: ((settlement: any) => { eyes: string[], quills: string[] })|null }} spec
+ *   `marks` (QUILLS 1; the chair's named ruling of 2026-12-22): a tab the one table hangs marks on holds, in Edit mode on the maker's own
+ *   page, exactly these, each by its address, so that a mark too many is as red as one too few; everywhere else it holds none, as before.
  *   `kitImport`: the one line of the kit a tab's files may hold (the Rumours tab alone, by the chair's named change under the
  *   owner's words of 2026-12-21, "So remove the rumors and news section from share"); none given, no line of the kit at all.
  */
-export function noMarksCases({ name, files, recordKeys, tier, seed, stress = null, control, draw, kitImport = null }) {
+export function noMarksCases({ name, files, recordKeys, tier, seed, stress = null, control, draw, kitImport = null, marks = null }) {
   let town;
   beforeAll(async () => { await loadGenerationLawPayloads(); town = await forgedTown(tier, seed, stress); }, 180_000);
   afterEach(() => { cleanup(); vi.restoreAllMocks(); });
@@ -81,21 +84,39 @@ export function noMarksCases({ name, files, recordKeys, tier, seed, stress = nul
       for (const props of [{}, { publicDossier: true }, { playerView: true }]) {
         const bare = drawn(null, props).container.innerHTML;
         cleanup();
-        for (const kit of kitsOf()) {
+        for (const kit of marks ? kitsOf().filter((k) => !k.owner) : kitsOf()) {
           const { container, unmount } = drawn(kit, props);
           expect(container.innerHTML).toBe(bare);
           unmount();
         }
       }
     });
-    it('the tab\'s files import nothing of the kit', () => {
+    if (!marks) it('the tab\'s files import nothing of the kit', () => {
       // RE-AIMED (the chair's named change, LIFT 2's S): was no line naming the kit; now exactly the lines `kitImport` names (none
       // for every tab but the Rumours tab, so the same as before for them)
       for (const f of files) expect(readFileSync(f, 'utf8').split('\n').filter((l) => /editKit\//.test(l))).toEqual(kitImport ? [kitImport] : []);
     });
   });
 
-  describe(`${name}: G-T2, a census of none`, () => {
+  if (marks) describe(`${name}: G-T2 and G-T3, exactly the marks of the table, and nothing written`, () => {
+    it('in Edit mode on the maker\'s own page: each mark of the table by its address, and not one more; a press opens its one door and writes nothing', () => {
+      const spies = [vi.spyOn(Storage.prototype, 'setItem'), vi.spyOn(Storage.prototype, 'removeItem')];
+      const before = Object.fromEntries(Object.entries(useStore.getState()).filter(([, v]) => typeof v !== 'function'));
+      const kit = { ...INERT_KIT, owner: true, editing: true, record: town, hasPart: (a) => partAt(town, a) !== null, toggleHide: vi.fn(), openPart: vi.fn() };
+      const { container } = drawn(kit);
+      const { eyes, quills } = marks(town);
+      expect(eyes.length + quills.length, 'the control: the forged town holds texts of the table').toBeGreaterThan(0);
+      for (const b of container.querySelectorAll('.ek-mark')) fireEvent.click(b);
+      expect(kit.toggleHide.mock.calls.map((c) => c[0]).sort()).toEqual([...eyes].sort());
+      expect(kit.openPart.mock.calls.map((c) => c[0]).sort()).toEqual([...quills].sort());
+      expect(container.querySelectorAll('[data-mark]').length).toBe(eyes.length + quills.length);
+      for (const s of spies) expect(s).not.toHaveBeenCalled();
+      const after = useStore.getState();
+      for (const [k, v] of Object.entries(before)) expect(after[k]).toBe(v);
+    });
+  });
+
+  if (!marks) describe(`${name}: G-T2, a census of none`, () => {
     it('in Edit mode on the maker\'s own page, every part answering hidden, edited and held: no part, mark, word or name', () => {
       for (const kit of kitsOf()) {
         const { container, unmount } = drawn(kit);
@@ -109,7 +130,7 @@ export function noMarksCases({ name, files, recordKeys, tier, seed, stress = nul
     });
   });
 
-  describe(`${name}: G-T3, nothing is written`, () => {
+  if (!marks) describe(`${name}: G-T3, nothing is written`, () => {
     it('no press reaches the kit\'s doors; no storage, no store key, no fold moves', () => {
       const spies = [vi.spyOn(Storage.prototype, 'setItem'), vi.spyOn(Storage.prototype, 'removeItem')];
       const before = Object.fromEntries(Object.entries(useStore.getState()).filter(([, v]) => typeof v !== 'function'));

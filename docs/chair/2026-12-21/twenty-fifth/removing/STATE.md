@@ -1,4 +1,4 @@
-# REMOVING 1, STATE (lane/removing-2026-12-22, cut from 76fdb4ebf0; the governments' tip fafc0881b8 taken in by 4b964a9226; the ground f5dac4e926 by e42d806539)
+# REMOVING 1, STATE (lane/removing-2026-12-22, cut from 76fdb4ebf0; the governments' tip fafc0881b8 taken in by 4b964a9226; the ground f5dac4e926 by e42d806539; QUILLS 1's ca68044ae3 by the merge after 3c66b9d94a)
 
 BUILT, the order (k) to (p) with the owner's later words of 2026-12-22:
 - (k) 7bab10f2fc: "Change institutions", "Change trade goods", "Change crises" in the Actions, one page a kind that adds and takes out
@@ -79,6 +79,8 @@ lines are now said again wherever they repeat the old tie's own words. `removeEn
 - A town the door refuses shows the refusal alone (the chair's yes of 10:50 UTC). The kit's row for the field stays in the tables; where no
   town page can open at all, the quill still opens the kit's page, as before.
 - What is told under a ready sentence stands flush with the sentence, and clear of the black blot.
+- Merged with QUILLS 1's ca68044ae3, which clashed in one place of `TownPersonPage.jsx`: a pick keeps UNDO 1's mark of the line it was written
+  on. The Save of the line and of the older words beside it is one change to "Undo", with both halves.
 CASES: `personAttributeConstraint` 3, `townPagesConstraint` 3. PICTURE: `npc-lower-1280.jpg`, the lower part of the ruler's page.
 
 TOLD, not of this unit: a city's pool of free names now holds about four million (the name maker, from the ground). One "Add NPC" there takes

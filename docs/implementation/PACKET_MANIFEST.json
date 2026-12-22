@@ -40706,7 +40706,7 @@
         {
           "path": "src/generators/power/economyReconciliation.js",
           "symbol": "function assertStableGeneratedRoster(currentFactions, projectedFactions, { keyOf = factionIntentKey, deciding = false } = {}) {",
-          "_note": "NEVER WEAKENED and never gated. It stays module-private and byte-identical; the member makes it unreachable under a held structure by not entering the replay, which is design section 22.1 correction 3's own reasoning. grep -c -F -> 1 at the compile tip."
+          "_note": "NEVER WEAKENED and never gated. It stays module-private; the member makes it unreachable under a held structure by not entering the replay, which is design section 22.1 correction 3's own reasoning. grep -c -F -> 1 at the compile tip."
         },
         {
           "path": "src/generators/power/economyReconciliation.js",

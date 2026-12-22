@@ -12,10 +12,13 @@
  * none) and its `words` (the generated words as stored). Only the town's own words are listed. A part of the Compendium's
  * foundations (Y-11) has no kind here, so it has no fields and takes no quill.
  *
- * REACH TODAY: the History tab's parts (the founding, each event, each tension). Every other tab is listed in STATE with the
- * kinds it would add here; a line a tab composes when it draws has no place in the record, so it has no field.
+ * THE ONE TABLE (QUILLS 1, 2026-12-22): the parts are the rows of `QUILL-PARTS.md` on the chair's record, name for name with the
+ * server's; an address, a home or a field changes on both sides or on neither. AN ITEM of a list with no id of its own is named
+ * by its list and the mark of its own words (`item:<list>:<mark>`), found only where exactly one answers; an item that is itself a
+ * string is a part with the one field `line`. A part with a SECOND HOME (a quarrel) is found in the first and laid in both.
  */
 import { CARD_KINDS } from '../display/galleryVeil.js';
+import { fnv1a32 } from '../../kernel/proseHash.js';
 import { TAB_KINDS } from './kinds/index.js'; // EDIT TABS 1: every other tab's kinds, one file a tab
 
 /**
@@ -24,18 +27,23 @@ import { TAB_KINDS } from './kinds/index.js'; // EDIT TABS 1: every other tab's 
  * editing page draws it, never editable); and, where a kind needs it, `fixed`, the keys of the part's lines that are plain
  * words and not fields, in reading order (named only where the part cannot be told without them). `heading` and `fixed` were
  * added by EDIT KIT 2 as the chair ruled (18:46 UTC on 2026-12-18), additive; the hand-off is frozen again from that commit.
- * @typedef {{ address?: string, home?: string[], card?: string, lists?: string[][], heading: string, fixed?: string[],
- *   fields: Array<[string, string|null]> }} PartKind
+ * An item's kind has `item`, its list, and `marked`, the words its mark is made of. `also`: further homes of the same card, never
+ * searched, where the words are laid too. `twins`: a field's other keys in the same part, laid with it where they hold words.
+ * @typedef {{ address?: string, home?: string[], card?: string, item?: string[], marked?: (item: any) => unknown, lists?: string[][],
+ *   also?: string[][], twins?: Record<string, string[]>, heading: string, fixed?: string[], fields: Array<[string, string|null]> }} PartKind
  */
+
+/** The one field of an item that is itself a string. */
+export const ITEM_LINE = 'line';
 
 /** @type {Readonly<Record<string, PartKind>>} */
 export const PART_KINDS = Object.freeze({
   founding: { address: 'part:history.founding', home: ['history', 'founding'], heading: 'Founding',
     fields: [['reason', 'Origin'], ['foundedBy', 'Founded by'], ['initialChallenge', 'Early trial'], ['overcoming', 'How survived'], ['stressNote', null]] },
   event: { card: 'event', lists: [['history', 'historicalEvents']], heading: 'Major Historical Events',
-    fields: [['name', null], ['description', null], ['lastingEffects', 'Lasting Effects']] },
+    fields: [['name', null], ['description', null], ['lastingEffects', 'Lasting Effects'], ['plotHooks', 'Hook']] },
   tension: { card: 'tension', lists: [['history', 'currentTensions']], heading: 'Current Tensions',
-    fields: [['description', null]] },
+    fields: [['description', null], ['plotHooks', 'Hook']] },
   ...TAB_KINDS,
 });
 
@@ -56,28 +64,51 @@ export function cardPartAddress(kind, card) {
   return id ? `card:${kind}:${id}` : null;
 }
 
-/**
- * The part an address names in the record, with its kind; null where the record holds no such part, or holds more than one.
- * @param {unknown} record @param {string} address @returns {{ kind: string, part: Record<string, unknown> }|null}
- */
-export function partAt(record, address) {
-  if (!isRec(record) || typeof address !== 'string') return null;
+/** The mark of an item: `fnv1a32` of its words as the record keeps them, eight figures of base sixteen (the server's `_edit_item_mark`). @param {string} words */
+export const itemMark = (words) => fnv1a32(words).toString(16).padStart(8, '0');
+
+/** An item's address in its list, by its kind; null where the item has no words to be marked by. @param {string} kind @param {unknown} item @returns {string|null} */
+export function itemPartAddress(kind, item) {
+  const k = PART_KINDS[kind];
+  const words = k?.item && k.marked && item != null ? k.marked(item) : null;
+  return typeof words === 'string' && words.trim() ? `item:${/** @type {string[]} */ (k.item).join('.')}:${itemMark(words)}` : null;
+}
+
+/** The address of an item of a kind's list, a card's or a marked one's. @param {string} kind @param {unknown} item @returns {string|null} */
+export const listedPartAddress = (kind, item) => (PART_KINDS[kind].card ? cardPartAddress(/** @type {string} */ (PART_KINDS[kind].card), item) : itemPartAddress(kind, item));
+
+/** The kind an address belongs to, by its form alone; null for an address of no kind. @param {unknown} address @returns {string|null} */
+export function partKindOf(address) {
+  if (typeof address !== 'string') return null;
   for (const [kind, k] of Object.entries(PART_KINDS)) {
-    if (k.address) {
-      if (k.address !== address) continue;
-      const part = at(record, /** @type {string[]} */ (k.home));
-      return isRec(part) ? { kind, part } : null;
-    }
-    if (!k.card || !address.startsWith(`card:${k.card}:`)) continue;
-    /** @type {Record<string, unknown>[]} */
-    const found = [];
-    for (const list of k.lists || []) {
-      const items = at(record, list);
-      if (Array.isArray(items)) for (const item of items) if (cardPartAddress(k.card, item) === address) found.push(item);
-    }
-    return found.length === 1 ? { kind, part: found[0] } : null;
+    if (k.address ? k.address === address : address.startsWith(k.card ? `card:${k.card}:` : `item:${/** @type {string[]} */ (k.item).join('.')}:`)) return kind;
   }
   return null;
+}
+
+/**
+ * The part an address names in the record, with its kind and the places it stands in, the first its home; null where the record
+ * holds no such part, or holds more than one. An item that is a string is given as `{ line: the string }`.
+ * @param {unknown} record @param {string} address
+ * @returns {{ kind: string, part: Record<string, unknown>, places: Array<Array<string|number>> }|null}
+ */
+export function partAt(record, address) {
+  const kind = isRec(record) ? partKindOf(address) : null;
+  if (!kind) return null;
+  const k = PART_KINDS[kind];
+  if (k.address) {
+    const part = at(record, /** @type {string[]} */ (k.home));
+    return isRec(part) ? { kind, part, places: [/** @type {string[]} */ (k.home)] } : null;
+  }
+  const answers = (/** @type {string[]} */ list) => {
+    const items = at(record, list);
+    return Array.isArray(items) ? items.flatMap((item, i) => (listedPartAddress(kind, item) === address ? [[...list, i]] : [])) : [];
+  };
+  const found = (k.item ? [k.item] : k.lists || []).flatMap(answers);
+  if (found.length !== 1) return null;
+  const item = at(record, found[0]);
+  const part = typeof item === 'string' ? { [ITEM_LINE]: item } : item;
+  return isRec(part) ? { kind, part, places: [found[0], ...(k.also || []).flatMap(answers)] } : null;
 }
 
 /**

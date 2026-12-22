@@ -29,17 +29,36 @@
 /* IN EDIT MODE: the fold marks hide (the heading still folds its section); every heading's and every card's marks stand in
    one column at the page's right, lined up with each other. */
 [data-edit-kit="on"] .lk-secfold__summary::after { content: none; }
+[data-edit-kit="on"] .lk-sechead:has(.ek-marks),
 [data-edit-kit="on"] .lk-secfold__summary,
 [data-edit-kit="on"] .lk-entry,
 [data-edit-kit="on"] .ek-part { position: relative; padding-right: 6.5rem; }
 .ek-marks--edit { position: absolute; right: 0; top: 0; }
+/* A PARAGRAPH WITH MARKS OF ITS OWN keeps the prose's measure for its words (the editing page's, 38.25rem), and its marks stand in the page's one column */
+[data-edit-kit="on"] :is(.lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose, .lk-block):has(> .ek-part) { max-width: none; }
+[data-edit-kit="on"] :is(.lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose):has(> .ek-part) > p { max-width: 38.25rem; }
+[data-edit-kit="on"] :is(.lk-head, .lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose, .lk-block) > p.ek-part { max-width: none; padding-right: max(6.5rem, calc(100% - 38.25rem)); }
+[data-edit-kit="on"] .lk-entry__body:has(> .lk-entry__desc > p.ek-part) { max-width: none; }
+[data-edit-kit="on"] .lk-entry__desc > p.ek-part { margin-right: -6.5rem; }
+.ek-taken { min-block-size: 2.75rem; }
+/* in an account the figure ends the line, so a mark stands right after the name, and the row keeps its height */
+.lk-account .ek-marks--edit { position: static; margin: -0.75rem 0 -0.75rem 0.25rem; vertical-align: middle; }
 
 /* ON A PHONE: a part's marks float at the right of its first line and the words wrap round them. */
 @container lkpage (max-width: 40rem) {
+  [data-edit-kit="on"] .lk-sechead:has(.ek-marks),
   [data-edit-kit="on"] .lk-secfold__summary,
   [data-edit-kit="on"] .lk-entry,
   [data-edit-kit="on"] .ek-part { padding-right: 0; }
   .ek-marks--edit { position: relative; float: right; margin: 0 0 0 0.5rem; }
+  [data-edit-kit="on"] :is(.lk-head, .lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose, .lk-block) > p.ek-part { padding-right: 0; margin-right: 0; }
+}
+
+/* A SECRET'S EYE stands at its own line, in the page's one column: the entry's first line holds the person's own marks */
+@container lkpage (min-width: 40.01rem) {
+  .lk-people-fold .ek-marks--secret { top: auto; margin-top: -0.75rem; }
+  /* beside a paragraph the failure line wraps within the marks' column, so that it lies on no word */
+  p.ek-part > .ek-marks .ek-failed { inline-size: 6.25rem; white-space: normal; text-align: right; }
 }
 
 /* THE MAKER'S WORDS in their fixed classes (the design's point (2)): the dossier's two faces, its own sizes, its own inks,

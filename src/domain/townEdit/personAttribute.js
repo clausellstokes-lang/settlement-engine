@@ -60,7 +60,7 @@ import { FORMAT_CLASS, TYPED_NAME_MAX, typedBound, typedWords, namePoolOf } from
 export { namePoolOf } from './typedWords.js';
 import { checkCivility } from '../../lib/civility.js';
 import { applyPersonRename } from '../factionRename.js';
-import { spareHookLine } from '../../generators/people/representatives.js';
+import { spareHookLine, titlePoolName } from '../../generators/people/representatives.js';
 import { rareRowOf, rareRowsStandingFor } from '../../generators/people/rareSecrets.js';
 import { resolveGenerationWorldLaw } from '../../generators/generationContext.js';
 import { DRAWN_FAMILIES, familyCandidates, goalContextOf, intentKeyOf, isLawFace, pursuitTargetsOf, refuseWantsBesideSecrets } from '../../generators/people/goals.js';
@@ -124,7 +124,7 @@ function hookOptions(settlement, card) {
   /** @type {string[]} */
   const out = [];
   // the walk is handed an accept that collects each admitted, unheld line and refuses it, so the walk reads every row
-  spareHookLine([pool], held, '', { worldLaw, institutions, tier: String(settlement.tier || 'town'), stress }, (line) => { if (!out.includes(line)) out.push(line); return false; });
+  spareHookLine([titlePoolName(text(card.title)), pool], held, '', { worldLaw, institutions, tier: String(settlement.tier || 'town'), stress }, (line) => { if (!out.includes(line)) out.push(line); return false; });
   return out;
 }
 
@@ -801,7 +801,7 @@ function belowTheTie(settlement, card, oldTo, value, key, gone = null) {
     const tied = next.some((t) => (t.from === oldTo.id && t.to === card.id) || (t.from === card.id && t.to === oldTo.id));
     const words = [gone?.description, gone?.tension].map(text).filter(Boolean);
     const tests = [card, oldTo].map((p) => wholeNameTest(text(p.name).replace(/\s*\(.*\)$/, '').trim()));
-    const repeats = (/** @type {unknown} */ v) => { const t = JSON.stringify(v ?? null); return words.some((w) => t.includes(JSON.stringify(w).slice(1, -1))) || (!tied && tests.every((re) => !!re && re.test(t))); };
+    const repeats = (/** @type {unknown} */ v) => { const t = JSON.stringify(v ?? null); return words.some((w) => t.includes(JSON.stringify(w).slice(1, -1))) || (!tied && tests.every((re) => !!re && re.test(t))); }; // its own words may name one of the two alone
     if (settlement.prominentRelationship && repeats(settlement.prominentRelationship)) {
       settlement.prominentRelationship = onStream(key.fork('prominent'), () => genRelNarrative(settlement)) ?? null;
       delta.push({ op: 'change', thing: { kind: 'part', name: 'prominentRelationship' }, cause: 'line_named_old_tie' });

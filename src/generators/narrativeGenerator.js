@@ -66,7 +66,7 @@ export { STRESS_DESCS };
 // PRESSURE_SENTENCES + POLITICAL_FLAVOR hold render-time rng/pickRandom2 closures,
 // so they live in the generators layer (A+ Track H data-schema.3), not src/data.
 // POLITICAL_FLAVOR is read by the history-coherence leaf now, not here.
-import { PRESSURE_SENTENCES } from './narrativeText.js';
+import { PRESSURE_SENTENCES } from './narrativeText.js'; import { SMALL_PLACE_PRESSURES } from '../data/smallPlacePressures.js';
 import { composeArrivalScene, ROUTE_TO_SCENE } from './narrative/arrivalScene.js';
 import { genRelNarrative, genSuccessionNarr } from './powerGenerator.js';
 import { printedRuleNameOf, seatOfRecord } from '../domain/seat/seatRead.js';
@@ -889,17 +889,8 @@ export const generatePressureSentence = settlement => {
 
   // Thorp/hamlet fallback — even stable small settlements have subsistence-level tensions
   if (['thorp', 'hamlet'].includes(detail.tier || '')) {
-    const thorpPressures = [
-      { text: 'A dispute over grazing rights and water access has been running for two seasons without resolution.', needs: ['livestock'], excludes: ['grain'] }, // WORDS-2 E3 (RULING G16): only where herding leads (foodSources [grain, livestock, …]: the herds first iff herds and no grain), the fact noGrazingQuarrelOf reads
-      { text: 'The harvest was thin this year. Everyone knows it. Nobody is saying it directly.', excludes: ['food: ≥ secure'] }, // WORDS-2 E3 (RULING G13 (3)): never beside a printed Secure
-      'A family moved away last spring. The reason is not discussed, but it affected the dynamics here.',
-      { text: "The question of who tends the shared fields when the miller's household falls ill has never been properly settled.", needs: ['institution: mill'] },
-      'Two families have been in a quiet feud over a boundary marker for longer than anyone can clearly remember.',
-      { text: 'The last frost came late and damaged the seedstock. Recovery is possible but the margin is narrow.', excludes: ['food: ≥ secure'] }, // WORDS-2 E3 (G13 (3))
-      'A stranger passed through a month ago and asked questions nobody found comfortable.',
-    ];
-    const at = Math.floor(_rng() * thorpPressures.length), facts = factsOf(settlement), admitted = (/** @type {unknown} */ t) => declarationAdmits(declarationOf(t), /** @type {any} */ (facts)).admitted; // WORDS-2 E3 (RULING G13 (3)): the stress pool's form: a row's declaration honoured after the one pick, a refused row resolving draw-free to the next admitted
-    return textOf([...thorpPressures.slice(at), ...thorpPressures.slice(0, at)].find(admitted) ?? thorpPressures[at]); // R-C (CENSUS-2d): a declared row gives back its text
+    const at = Math.floor(_rng() * SMALL_PLACE_PRESSURES.length), facts = factsOf(settlement), admitted = (/** @type {unknown} */ t) => declarationAdmits(declarationOf(t), /** @type {any} */ (facts)).admitted; // WORDS-2 E3 (RULING G13 (3)): the stress pool's form: a row's declaration honoured after the one pick, a refused row resolving draw-free to the next admitted
+    return textOf([...SMALL_PLACE_PRESSURES.slice(at), ...SMALL_PLACE_PRESSURES.slice(0, at)].find(admitted) ?? SMALL_PLACE_PRESSURES[at]); // R-C (CENSUS-2d): a declared row gives back its text
   }
 
   return null;

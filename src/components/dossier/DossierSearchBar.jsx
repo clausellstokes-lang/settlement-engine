@@ -18,6 +18,7 @@
  * the rebuilt Services tab keeps its own; the clear control is the house Button with its box unset, its mark drawn by
  * the sheet (organicChrome.css), named "Clear search" as before.
  */
+import { useEditKit } from '../editKit/EditKitContext.jsx';
 import { useMemo } from 'react';
 import '../../styles/organicDevices.css';
 import '../../styles/organicChrome.css';
@@ -46,6 +47,7 @@ const AS_WORDS = Object.freeze({ border: undefined, padding: undefined, minHeigh
  */
 export default function DossierSearchBar({ query, onQueryChange, settlement, tabs, publicDossier = false, playerView = false, onOpenTab }) {
   const { index, navigateToEntity } = useDossierEntities();
+  const { laid } = useEditKit(); // QUILLS 1: the maker's own words are what their search reads
   const customTraditions = useStore(shownCustomTraditions);
   const active = isSearchActive(query);
   const tabIds = (tabs || []).map((t) => t.id).join(' ');
@@ -57,7 +59,7 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
   // Enter: the best object of the best group. An indexed entity lands on its own card (the
   // navigator switches tab, focuses and scrolls); anything else opens its owning tab.
   const openBest = () => {
-    const { groups } = searchDossier(publicDossier ? settlement : printRecordOf(settlement, { audience: 'owner' }), query, { publicDossier, playerView }, // SURVEY S-A-2
+    const { groups } = searchDossier(publicDossier ? settlement : printRecordOf(laid || settlement, { audience: 'owner' }), query, { publicDossier, playerView }, // SURVEY S-A-2
       { tabs: (tabs || []).map((t) => t.id), customTraditions });
     const best = groups[0]?.objects[0];
     if (!best) return;

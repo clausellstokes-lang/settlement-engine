@@ -5,12 +5,13 @@
  * else the card would go on printing them over the new line.
  *
  * THE OLDER WORDS FIRST, then the record: where they cannot be taken off, nothing is saved and every step stands; where the record's own save
- * fails, they are laid back as they were.
+ * fails, they are laid back as they were. Both are one change to the bookmark's "Undo" (store/lastChange.js).
  */
 import { rowHalfOf } from '../../domain/townEdit/removalStep.js';
 import { readEdits, sameField } from '../../domain/editKit/editEntry.js';
 import { ownWordsText } from '../../domain/editKit/ownWords.js';
 import { saveTownEdit } from '../../store/townEditSession.js';
+import { asOneChange, partEntriesOf, rememberChange } from '../../store/lastChange.js';
 import { moveRowHalf } from '../editKit/editKitState.js';
 
 /** The one field of a person's part (editKit/kinds/npcs.js). */
@@ -35,8 +36,11 @@ export async function saveOverOlderWords(get, set, address, doors = {}) {
   const half = { words: address ? rowHalfOf(row, [address]).words : [], hides: [] };
   if (!half.words.length) return saveTownEdit(get, set);
   const how = { ...doors, onRow: (/** @type {any} */ partial) => { get().updateSavedSettlement?.(saveId, partial); } };
-  if (!(await moveRowHalf(saveId, half, how))) return { ok: false, code: 'save_failed' };
-  const saved = await saveTownEdit(get, set);
-  if (!saved.ok) await moveRowHalf(saveId, half, { ...how, back: true });
-  return saved;
+  return asOneChange(async () => {
+    if (!(await moveRowHalf(saveId, half, how))) return { ok: /** @type {const} */ (false), code: 'save_failed' };
+    const saved = await saveTownEdit(get, set);
+    if (!saved.ok) await moveRowHalf(saveId, half, { ...how, back: true });
+    else rememberChange(get, set, saveId, { road: 'part', address: String(address), before: partEntriesOf(row.dossier_edits, String(address)), after: [] });
+    return saved;
+  });
 }

@@ -134,4 +134,8 @@ test('older words beside the record open the line; they stay until the line is c
   expect(watch.writes).toEqual([['words', 0], 'record']);
   expect(row().dossier_edits).toEqual([]);
   expect(now()).toBe(person.activeConstraint);
+  // to the bookmark's "Undo" the two are one change, both halves as they stood
+  const { halves } = watch.store.getState().lastChange;
+  expect(halves.map((h) => h.road)).toEqual(['record', 'part']);
+  expect(halves[1]).toMatchObject({ address, before: [OLDER], after: [] });
 }, 120_000);

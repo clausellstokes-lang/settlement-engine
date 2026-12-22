@@ -43,7 +43,7 @@ import { isHideableHouse, isVeiledPower } from '../people/cardVeil.js';
 import { isCriminalPower } from '../people/allegiance.js';
 import { seatHouseFaceOf } from '../dossier/seatHolder.js';
 import { derivePowerStrata } from '../dossier/powerStrata.js';
-import { printedRuleNameOf } from '../seat/seatRead.js';
+import { printedRuleNameOf } from '../seat/seatRead.js'; import { rulerInOneSeat } from '../seat/rulerOfOnePower.js';
 import { composeCrisisPage } from '../crisis/crisisPage.js';
 import { STAKE_REASONS } from '../crisis/crisisCast.js';
 import { crisisNounOf, isVentureMark, rowShortOf, rowStoppedBy, stoppingCrisesOf } from '../display/crisisStoppedRow.js';
@@ -234,6 +234,8 @@ export function cardsOf(settlement, options = {}) {
   const occupierPeople = new Set(npcs.filter((n) => [...occupierPowers].some((p) => holdsMembership(n, p))).map((n) => str(n.id)));
   /** @type {VoiceCard[]} */
   const cards = [];
+  // who rules speaks for no other power: on the card of one that does not hold the seat they are no mouth (seat/rulerOfOnePower.js)
+  const rulerId = str(rec(rulerInOneSeat(s, npcs)).id);
   // V-4 D-2 (18:16 UTC, replacing (D)'s "on any card"): an occupier's member speaks only of what is THEIR OWN: the card of a
   // house they keep (its keeper, works-there and watch-officer mouths: `voicePlan.js :: speakerAdmits`) and their own person
   // card; every other card excludes them
@@ -339,7 +341,7 @@ export function cardsOf(settlement, options = {}) {
     // THE CHAIR'S READING V-1 (a): the power a crisis says GAINS by it (the occupier) is the doubt's cause, not a party
     // aggrieved by it: its members never voice a doubted or captured seat
     const exclude = ['seat-doubted', 'seat-captured'].includes(state)
-      ? new Set(npcs.filter((n) => [...gainers].some((p) => holdsMembership(n, p))).map((n) => str(n.id))) : new Set();
+      ? new Set(npcs.filter((n) => [...gainers].some((p) => holdsMembership(n, p))).map((n) => str(n.id))) : new Set(rulerId && !isSeat ? [rulerId] : []);
     push({
       kind: 'power', id, tab: 'power', label: name, state,
       pools: criminal || occupierPowers.has(name) || (isSeat && seatVacant) ? [] : [`power.${state}`],

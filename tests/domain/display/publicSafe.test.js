@@ -885,7 +885,7 @@ describe('galleryVeil — the curate model and the share mode (W2-VEIL-B U2)', (
     const { defaults } = curateModelFor(pub, []);
     const once = toggleVeilDelta([], 'tab:plot_hooks', defaults);
     expect(once).toEqual([{ address: 'tab:plot_hooks', hidden: false }]);
-    const shown = curateModelFor(pub, once).sections[0].groupings[0];
+    const shown = curateModelFor(pub, once).sections.find(sec => sec.id === 'plot_hooks').groupings[0]; // QUILLS 1: the Overview's section stands before it
     expect(shown).toMatchObject({ hidden: false, defaultHidden: true });
     expect(toggleVeilDelta(once, 'tab:plot_hooks', defaults)).toEqual([]);
     const church = curateModelFor(pub, []).sections.find(sec => sec.id === 'institutions').cards.find(c => c.name === 'Parish church');
