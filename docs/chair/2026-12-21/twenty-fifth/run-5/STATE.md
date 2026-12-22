@@ -46,6 +46,62 @@ chair's word of 19:57 UTC.
   the run of GitHub's machines too.
 - editCorpusRatchet held one worker for more than half an hour here: a file for the seat that cuts the slow ones.
 
-## RESUME PLAN
-1. The chair's answer on the two cards (foundingSeeds, foundingWorldBones), then their one commit.
-2. After DIAL 1's lane is merged: the nine files of its list once more by name.
+## CLOSED BY THE CHAIR'S WORD OF 21:19 UTC ON 2026-12-22: THE LIST FOR THE NEXT ACCOUNT
+
+### (1) Cured, by file (all green by name on this lane)
+- tests/store: aiCopyRenamesInOrder, backdropUrlGuard, campaignRuntimeCallerCoverage, curatedForgeOwnChoices, editSlice, lifecycleRoundTrip,
+  locksEngine, npcStateRegenRebind, operationRegistry.walker, personRename AiCopy, AiCopyBar, AiCopyHomes, AiCopyServerBar, Grid, Guard,
+  GuardWide and HeldForms, pinnedNpcRegenRemap, powerRename AiCopyOnce, AiCopySecondTarget, Guard, GuardCarried, GuardKeys, GuardText,
+  NameWhole and NeighbourCopy, savedSettlementPatchKeysWalker, townRenameReachesCampaign.
+- tests/lib: accountExportCarriesNoSeed, galleryImport, instantWorld/mundaneRealmAcceptance, savesColumnParity, settingNames,
+  terrainReaderRouting.
+- tests/data: categoryGovernance, criminalSecretsByHolder, dossierStateProseProjection.contract, faceHonorificsHolder, tailHistoryBatch1, 2, 3
+  and 6, tailHouses2Pronouns, 3DefenceDeposit, 4CoastCrown, 5ExportsTerrain, 7GovernanceWords and 10OwnTrade, w2FixData3Mine, 3Round, 6Rows
+  and 12Rows.
+- tests/pdf: chainStateThreeSurfaces, coverFootApart, houseNamesPrintBatchA, houseNamesPrintLibBatch, journalForceNoProvenance,
+  labelLadderParity, leftPdfReadsTheTabs, legitimacyChips, liveWorld, pdfCureChainVenture, pdfCureGoalResourceKeys, restoredSubsections,
+  seamPdfReadsTheTabs, tailExportsPdf2Batch2, tailExportsPdf3Batch3, tailExportsPdfBatch1.
+- tests/property: habitNeutralIdentity, statecraftExposureBand. tests/ui: galleryVisitorGuarantee (followed a cure of this lane).
+
+### (2) Left, by file and case
+- tests/data/foundingWorldBones, "every promise holds in at least 19 of 20 forks": Mossgate, 17 of 20. First cure: the chair's answer, then
+  the teaser and the tag in `src/data/sampleSettlements.js` and the same words in the case's table; look for the teaser elsewhere in tests.
+- tests/data/foundingSeeds.probe, 4 cases ("The Crown That Will Not Hold"; "fact: thieves outweigh"; the two links into and out of it). First
+  cure: the chair's answer, then crown-3 as the site forges it (birthConfig, the law payloads loaded): text, links and facts in
+  `src/data/foundingSeeds.js` and the probe. Measured at birth: seat Organized Crime 16 (raw 27), Military 84 (raw 24), Legitimacy Crisis,
+  fractured, plague at its onset, food Pressured, the garrison commander at the head. The other two entries keep their receipts under law 3.
+  The lint registers (presumedThings, presumptionClasses) hold this file's sentences: their rows move with the words.
+
+### (3) Never run, or not begun
+- tests/property/editCorpusRatchet: not finished here (stopped after more than half an hour); DIAL 1's.
+- THE BROWSER CASES: 150 red in 54 files on run 51131506143; nobody has begun them, and nothing below was run. The list:
+  account-questions-on-paper 2, blot-each 1, blot-reach 3, bookmark-no-blot 1, bookmarks-one-spot 1, box-action-lines 4, chosen-tab-no-rule 1,
+  create-search-echo 1, create-search-held 2, delete-question-on-paper 2, destroy-question-fields-ruled 2, dossier-bar-box-joint 2,
+  dossier-bar-one-row 3, dossier-box-outline 2, dossier-ground 1, dossier-sheet-head 9, dossier-wheel 3, draft-actions-box 2, draft-bar-name 2,
+  edit-mode-verbs-in-the-box 2, engine-remote-flagged 4, event-composer-on-paper 1, flow-a-generate-save-export 7, flow-b-auth-credits-ai 12,
+  flow-c-save-journey 1, flow-d-export 2, flow-e-checkout-reconcile 1, flow-f-single-dossier 2, footer-strip-fade 2, frozen-notice-on-paper 2,
+  gallery-card-foot 4, library-card-menu 3, library-date-one-line 1, library-phone-controls 2, library-questions-on-paper 1,
+  made-town-actions 9, mobile-pointer-targets 1, notes-in-place 2, page-widths-rule 1, phone-reads-pages 4, phone-reads 5, pinned-footer 1,
+  questions-in-place 2, regional-causality 2, search-results-as-page 2, search-temp-text-fits 2, sharing-jump-field-phone 1,
+  signin-escape-and-new-password 1, signin-one-container 12, tonight-sheet-pinned 4, town-adding-actions 6, town-powers-rename 2,
+  visual-polish 1, war-tab-column 1.
+- HOW TO START. (a) The widest cause, read in the source: the Forge's section is named "Forge a settlement" since 21b4b8658d and eight files of
+  e2e still wait for "Make a settlement": 31 cases name it in their failure (flow-b 12, made-town-actions 6, tonight-sheet-pinned 4,
+  dossier-wheel 3, signin-one-container 3, flow-c, mobile-pointer-targets and war-tab-column 1 each). Take the new name in one commit, run
+  those eight, and read again: a second cause may stand behind the first.
+  (b) 6 cases wait for "Actions for <name>" in the Library. The label still stands in `SettlementCard.jsx`, so look first at when the
+  card draws it (a phone's width reads and does not change), not at the word.
+  (c) town-powers-rename and phone-reads look for the old renaming quill, town-adding-actions for the old adding lines: R96 and R97 in AB-23 put
+  "Change institutions", "Change trade goods", "Change crises" and "Change powers" in their place (likely, not checked).
+  (d) event-composer-on-paper: the composer left every page with 918bfb8d1b (likely the cause, not checked): one line to the chair.
+  (e) The rest are single causes, read one by one from BROWSER.json (`ghreds.py`).
+  One file at a time, `--trace off`, with a config of your own that spreads playwright.config.js and points at /opt/pw-browsers/chromium.
+
+### (4) What waits, and for whom
+- THE CHAIR: the two answers of (2). Whether the five components off every page are deleted (stage two of EDITOR OUT).
+- DIAL 1: goldenViewModel, demographicsLifecycleGolden, dmLayerGoldenIsolation, dossierProseManifest, espionageDormancyFence,
+  generatorGoldenMaster, generatorGoldenMasterLit, heraldKnowledgeDeskGolden, presetLightingWitness (19 cases), and editCorpusRatchet. Once its
+  lane is merged, run the nine again by name.
+- gov-7: nothing from this part.
+- FOR RUN 1's LIST: tests/domain/personRenameReachesSentences can read its towns through `tests/helpers/townsSavedWithNamesakes.js`; a save of
+  another seed is born at 83d110ca1d^ (the last commit before the names of 2026-12-21) and stored beside the others.
