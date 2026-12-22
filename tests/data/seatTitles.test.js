@@ -78,9 +78,29 @@ describe('the people a town is', () => {
     const seeds = Array.from({ length: 200 }, (_, i) => `people-${i}`);
     const keys = (culture) => [...new Set(seeds.map((seed) => peopleKeyOf(culture, seed)))].sort();
     expect(['slavic', 'mesoamerican', 'west_african', 'east_african'].map(keys)).toEqual([['east', 'south'], ['day', 'maya', 'nahua'], ['hausa', 'yoruba'], ['highland']]);
-    for (const culture of ['germanic', 'celtic', 'latin', null, 'no_such']) expect(keys(culture), String(culture)).toEqual([null]);
+    for (const culture of ['germanic', 'greek', 'latin', null, 'no_such']) expect(keys(culture), String(culture)).toEqual([null]);
     for (const seed of seeds) for (const culture of ['slavic', 'west_african']) {
       expect(rowOfTown(NAME_FORM_ROWS[culture], seed).pools).toBe(NAME_FORM_ROWS[culture].blocks[peopleKeyOf(culture, seed)].pools);
     }
+  });
+  test('over the twelve cultures every people of the table is reached by some town, but those whose names no town is made from yet', () => {
+    const CULTURE_OF = { gaelic: 'celtic', brittonic: 'celtic', east: 'slavic', south: 'slavic', mongol: 'steppe', turkic: 'steppe', chinese: 'east_asian', japanese: 'east_asian', korean: 'east_asian',
+      hausa: 'west_african', yoruba: 'west_african', nahua: 'mesoamerican', maya: 'mesoamerican', day: 'mesoamerican', highland: 'east_african' };
+    // these wait for a town that is made from their names; the list may only get shorter
+    const WAITING = ['brittonic', 'chinese', 'gaelic', 'japanese', 'korean', 'mongol', 'turkic'];
+    const cultures = Object.keys(CULTURE_OFFICE_TITLES).filter((c) => c !== 'mixed');
+    const reached = new Set();
+    for (const culture of cultures) for (let i = 0; i < 60; i += 1) {
+      const people = peopleKeyOf(culture, `reach-${i}`);
+      const key = people && WHOLE[people] ? people : culture;
+      if (!WHOLE[key]) continue;
+      expect(CULTURE_OF[key] ?? key, `${culture} answers a people of its own`).toBe(culture);
+      reached.add(key);
+    }
+    expect(new Set([...cultures, ...Object.values(CULTURE_OF)]).size, 'every culture of the table is walked').toBe(cultures.length);
+    const missing = Object.keys(WHOLE).filter((people) => !reached.has(people)).sort();
+    expect(missing.filter((people) => !WAITING.includes(people))).toEqual([]);
+    // one that waits has no block in its culture's row: the day it has one, it must be reached
+    for (const people of missing) expect(Object.keys(NAME_FORM_ROWS[CULTURE_OF[people]]?.blocks ?? {}), people).not.toContain(people);
   });
 });

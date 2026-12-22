@@ -55,7 +55,7 @@ Lane `lane/government-4-2026-12-22`, base cb1d721e76 (THE GROUND). Merged in: GO
 - A metropolis's crown reads the city's word (no emperor). Organized Crime reads the folk's word. An occupier's officer reads no word of the older table.
 - The seat's strength stands after a dot where the power has its own name behind it: "The Dawn Choir (Religion)", a dot, "minor": two brackets would meet otherwise.
 - On a reader's page a renamed power of trade says Merchants or Artisans only where the rename stored which it is.
-- The Celtic-inspired culture has no people's key yet, so the Gaelic and Brittonic rows sleep; so do the Chinese, Japanese, Korean, Mongol and Turkic ones until NAMES WIRE 4 joins.
+- Seven peoples of the titles' table sleep until NAMES WIRE 4 joins and gives their cultures blocks: gaelic, brittonic, chinese, japanese, korean, mongol, turkic. A case walks the twelve cultures and holds that the other fourteen are reached, and that a people with a block is.
 
 ## NOT BUILT
 - A steppe's or an East Asian culture's separate peoples: a town stores no people but the ones that name it (Hausa, Yoruba, the two Slavic). The table may key them; no town would answer to them.

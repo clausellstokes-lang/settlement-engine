@@ -6,8 +6,7 @@
  *   'nahua' | 'maya' | 'day'    the Mesoamerican-inspired culture's three
  *   'hausa' | 'yoruba'          the West-African-inspired culture's two
  *   'highland'                  the East-African-inspired culture's one
- *   null                        a culture of one unnamed people; and the Celtic-inspired, whose two peoples live in one town: there a
- *                               person's own given name tells which they are, and no town does
+ *   null                        a culture whose names are made from one row: its words stand by the culture's own key
  *
  * A row that gains blocks is answered with no change here. Pure: no draw.
  * @enforced-by tests/data/seatTitles.test.js
