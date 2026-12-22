@@ -234,7 +234,7 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   // counted and listed as what the town fields, so they DECIDE what stands, and they now drop an entry whose house stands
   // ruined on the current roster (`isLiveInstitution` / `liveInstitutions`); `ringWithoutSeat`'s house lookup moved
   // verbatim to facts/criminalStructureKey.js :: ringHousesOf (its exempt row above). The discovery count is unmoved.
-  'src/domain/display/institutionProfile.js': 'display — defenseProfile.institutions buckets',
+  'src/domain/display/houseByName.js': 'name-lookup — finds the house a name names, for a link to its entry (a ruined house keeps its entry)',
   // ⭐ threatAssessment.js's exempt row is DELETED (lane DEFENSE, 2026-11-03): its rows now ask
   // `domain/defense/defenseFacts.js :: defenseFactsOf`, which reads the LIVE roster through
   // `standingDefenseForces` / `liveInstitutions`, so it names `.institutions` nowhere.
@@ -719,6 +719,7 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // removePerson, townWeight, tradeGoodsHeld, weightSeam, weightWorking. Read from this arm's own failure ("expected 139 to be 122").
     // TOWN SECOND 5, unit 4 (2026-12-20, N-96 (a), SIGNED BY THE SEAT): 139 -> 140, src/domain/townEdit/backsFeed.js (the feed),
     // COMPLIANT (isLiveInstitution for every house it weighs). Read from this arm's own failure ("expected 140 to be 139").
+    // LINKS 2 (2026-12-22): institutionProfile.js left and its lookup by name stands in houseByName.js: 140 holds.
     expect(readers.length).toBe(140);
   });
 

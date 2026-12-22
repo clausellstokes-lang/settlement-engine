@@ -72,7 +72,6 @@ const SEAM_MODULE = 'institutionDisplayName';
  * @type {Readonly<Record<string, string>>}
  */
 const THREADED = Object.freeze({
-  'src/domain/display/institutionProfile.js': "the profile card's heading and aria-label",
   'src/components/primitives/InstitutionLink.jsx': 'every inline institution trigger and its title',
   'src/components/new/SummaryTab.jsx': 'the Summary roster pills',
   'src/components/new/serviceComponents.jsx': "the service row's name",
@@ -196,7 +195,8 @@ describe('the institution label seam — the roster holds', () => {
     // to thread cannot hold a roster row; the cured-surface arm below keeps the WORD off it.
     // 14 -> 13 (2026-11-22, DAILY-3 U4b): the Daily Life tab prints NO institution name any more. Its one seam call, the
     // institution anchors in the day's prose, left with buildLocalDailyLifeNarrative (text no page prints since point 95).
-    expect(Object.keys(THREADED)).toHaveLength(13);
+    // 13 -> 12 (2026-12-22, LINKS 2): the small page of a house left, and its heading with it (institutionProfile.js).
+    expect(Object.keys(THREADED)).toHaveLength(12);
   });
 });
 

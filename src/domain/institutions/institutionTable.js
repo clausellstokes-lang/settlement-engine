@@ -178,7 +178,7 @@ export const COLUMN_SOURCES = Object.freeze({
     Object.freeze({ source: 'the seeded description variants', cite: 'institutionDescVariants.js:1-15', read: false }),
     Object.freeze({ source: 'the identity side-car', cite: 'institutionVocabulary.js:1-40', read: false }),
     Object.freeze({ source: 'the defence projection', cite: 'defenseInstitutionBuckets.js', read: false }),
-    Object.freeze({ source: 'the backing faction and the finite basis phrases', cite: 'institutionProfile.js:182-192; powerSupport.js:58-75', read: false }),
+    Object.freeze({ source: 'the backing faction and the finite basis phrases', cite: 'institutionBackingFaction.js:36-60; powerSupport.js:58-75', read: false }),
   ]),
   whatItDoesNotDo: Object.freeze([
     Object.freeze({ source: 'status in {ruined, removed, destroyed, remnant}', cite: 'institutionRoster.js:30-41', read: true, note: 'read on every row, and STRUCTURALLY SILENT on a LIVE one, because `isLiveInstitution` removes exactly the rows that could carry it. Measured: held = 0 on all three census tiers.' }),

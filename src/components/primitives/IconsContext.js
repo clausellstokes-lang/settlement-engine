@@ -32,7 +32,7 @@ import { createContext, useContext } from 'react';
  *   ROSTER A — they import lucide and render it only through the gate, so their
  *   glyphs appear inside the map Provider and nowhere else:
  *     ActionRail, Badge, BottomSheet, Button, DesktopOnlyGate, Dialog,
- *     Disclosure, FounderBadge, InstitutionCard
+ *     Disclosure, FounderBadge
  *
  *   ROSTER B — they import NO lucide at all: the glyph arrives as a prop and
  *   this gate decides whether it renders. The lucide source scan is blind to

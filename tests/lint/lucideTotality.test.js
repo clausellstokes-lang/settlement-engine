@@ -196,7 +196,6 @@ const GATE_PRIMITIVES = Object.freeze([
   'src/components/primitives/Dialog.jsx',
   'src/components/primitives/Disclosure.jsx',
   'src/components/primitives/FounderBadge.jsx',
-  'src/components/primitives/InstitutionCard.jsx',
 ]);
 
 /**
