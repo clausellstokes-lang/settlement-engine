@@ -293,10 +293,10 @@ describe('the owner line names an institution as a place, never a "who" (SW-9; S
     const rec = { ...makeRec({ ownerKind: 'institution' }), ownerLabel: 'Common grazing land' };
     for (const prosperity of ['Comfortable', 'Subsistence']) {
       const beat = beatOf(rec, prosperity);
-      expect(beat).toContain('Common grazing land');
-      expect(beat, 'an institution is no who').not.toMatch(/Common grazing land, who answer|Common grazing land keep it|kept by Common grazing land/); // anchored: beat is asserted to contain 'Common grazing land' on the line above
+      expect(beat).toContain('common grazing land');
+      expect(beat, 'an institution is no who').not.toMatch(/common grazing land, who answer|common grazing land keep it|kept by the common grazing land/); // anchored: beat is asserted to contain 'common grazing land' on the line above
     }
-    expect(beatOf(rec)).toContain('It is held at Common grazing land.');
+    expect(beatOf(rec)).toContain('It is held at the common grazing land.');
   });
   it('a power-kept observance still names the people who answer for it (the control)', () => {
     const rec = { ...makeRec({ ownerKind: 'faction' }), ownerLabel: 'the Merchant Guild' };

@@ -15,6 +15,8 @@ import { stablePart } from './worldState.js';
 import { pickLine } from './proseSelection.js';
 /** The slots a prose line fills (STYLE-2 SW-12). @typedef {Record<string, string|number|boolean>} TierLineSlots */
 import { formatCount } from '../formatNumber.js';
+import { settlementSizeNoun } from '../display/humanizeEngineTokens.js';
+import { resourceSentenceNoun } from '../display/resourceDisplayName.js';
 import { intensityMultiplier, normalizeSimulationRules } from './simulationRules.js';
 // CL-0: every candidate family consults the per-domain change-authority policy.
 // authorityFor passes each site's legacy gate through VERBATIM under
@@ -255,11 +257,11 @@ function tierCandidate(item, drift, tick, rules) {
     applyMode: authorityFor(rules, 'tier_change', rules.majorChangesRequireProposal ? 'proposal' : 'auto'),
     // ⛔ THE HERALD SPEAKS IN DEEDS (owner, 2026-10-02: "Updates like these need to reflect actions not to potential"): under way, then done.
     headline: drift.direction === 'promotion'
-      ? `${item.name || item.id} is growing into a ${drift.toTier}`
-      : `${item.name || item.id} is shrinking to a ${drift.toTier}`,
+      ? `${item.name || item.id} is growing into a ${settlementSizeNoun(drift.toTier)}`
+      : `${item.name || item.id} is shrinking to a ${settlementSizeNoun(drift.toTier)}`,
     appliedHeadline: drift.direction === 'promotion'
-      ? `${item.name || item.id} becomes a ${drift.toTier}`
-      : `${item.name || item.id} falls to a ${drift.toTier}`,
+      ? `${item.name || item.id} becomes a ${settlementSizeNoun(drift.toTier)}`
+      : `${item.name || item.id} shrinks to a ${settlementSizeNoun(drift.toTier)}`,
     // Eligibility is conjunctive in substance: population proximity/failure
     // and the support vector jointly decide a tier drift. Name both here so
     // the DM never reads the streak as a population-only threshold.
@@ -564,13 +566,13 @@ function resourceCandidatesFor(item, pressureIdx, rules, tick, previousDrift, rn
         probability: clamp01(0.05 + severity * 0.34),
         applyMode: authorityFor(rules, 'resource_depletion', rules.majorChangesRequireProposal && severity >= 0.78 ? 'proposal' : 'auto'),
         // ⛔ THE HERALD SPEAKS IN DEEDS (owner, 2026-10-02: "Updates like these need to reflect actions not to potential"): under way, then done.
-        headline: `${item.name || item.id} is exhausting its ${resource.replace(/_/g, ' ')}`,
-        appliedHeadline: `${item.name || item.id} has exhausted its ${resource.replace(/_/g, ' ')}`,
-        summary: pickLine(DEPLETION_SUMMARY, `candidate.resource.deplete.${stablePart(item.id)}.${stablePart(resource)}.${tick}`, { name: item.name || item.id, res: resource.replace(/_/g, ' ') }),
+        headline: `${item.name || item.id} is exhausting its ${resourceSentenceNoun(resource)}`,
+        appliedHeadline: `${item.name || item.id} has exhausted its ${resourceSentenceNoun(resource)}`,
+        summary: pickLine(DEPLETION_SUMMARY, `candidate.resource.deplete.${stablePart(item.id)}.${stablePart(resource)}.${tick}`, { name: item.name || item.id, res: resourceSentenceNoun(resource) }),
         reasons: [
           effectivePressure >= 0.5
-            ? pickLine(DEPLETION_DRAW_HEAVY, `candidate.resource.deplete.${stablePart(item.id)}.${stablePart(resource)}.${tick}:draw`, { name: item.name || item.id, res: resource.replace(/_/g, ' ') })
-            : `${item.name || item.id} is drawing steadily, if not yet heavily, on its ${resource.replace(/_/g, ' ')}.`,
+            ? pickLine(DEPLETION_DRAW_HEAVY, `candidate.resource.deplete.${stablePart(item.id)}.${stablePart(resource)}.${tick}:draw`, { name: item.name || item.id, res: resourceSentenceNoun(resource) })
+            : `${item.name || item.id} is drawing steadily, if not yet heavily, on its ${resourceSentenceNoun(resource)}.`,
           // The city floor: a city or larger depletes under a lighter draw (the gate above).
           rank >= tierRank('city')
             ? pickLine(DEPLETION_TIER, `candidate.resource.deplete.${stablePart(item.id)}.${stablePart(resource)}.${tick}:tier`, { name: item.name || item.id, tier: settlement.tier })
@@ -621,9 +623,9 @@ function resourceCandidatesFor(item, pressureIdx, rules, tick, previousDrift, rn
         severity,
         probability: clamp01((slow ? 0.02 : 0.08) + severity * (slow ? 0.1 : 0.34)),
         applyMode: authorityFor(rules, 'resource_recovery', 'auto'),
-        headline: `${item.name || item.id}'s ${resource.replace(/_/g, ' ')} is recovering`,
-        appliedHeadline: `${item.name || item.id}'s ${resource.replace(/_/g, ' ')} recovers`,
-        summary: `${item.name || item.id} is taking less from its ${resource.replace(/_/g, ' ')}, and the land is giving back.`,
+        headline: `${item.name || item.id} is getting its ${resourceSentenceNoun(resource)} back`,
+        appliedHeadline: `${item.name || item.id} has its ${resourceSentenceNoun(resource)} back`,
+        summary: `${item.name || item.id} is taking less from its ${resourceSentenceNoun(resource)}, and the land is giving back.`,
         reasons: [
           'The draw on it has eased enough for the ground to recover.',
           recovery.reason,

@@ -1098,10 +1098,10 @@ export const UPSWING_NEWS = Object.freeze({
       (x) => `Sustained, vigorous trade has carried ${x.name} into a boom. Its markets swell and coin moves fast.${x.dep}`,
     ],
     reasons: [
-      (x) => `The boom is fed by ${x.arteries} trade artery${x.arteryS}: a composition the trade movers already built.`, // canonical
-      (x) => `The boom rides on ${x.arteries} trade artery${x.arteryS}: a mix the trade movers had already laid.`,
-      (x) => `${x.arteries} trade artery${x.arteryS} feed the boom: the composition the trade movers built beforehand.`,
-      (x) => `Behind the boom stand ${x.arteries} trade artery${x.arteryS}: a structure the trade movers already assembled.`,
+      (x) => `The boom is fed by trade with ${x.arteries} settlement${x.arteryS}.`, // canonical
+      (x) => `The boom rides on trade with ${x.arteries} settlement${x.arteryS}.`,
+      (x) => `Trade with ${x.arteries} settlement${x.arteryS} feeds the boom.`,
+      (x) => `Behind the boom stands trade with ${x.arteries} settlement${x.arteryS}.`,
     ],
   },
   bust: {
@@ -1118,10 +1118,10 @@ export const UPSWING_NEWS = Object.freeze({
       (x) => `The trade that lifted ${x.name} has broken because ${x.cause}. The boom turns to flight and abandoned stalls.`,
     ],
     reasons: [
-      (x) => `The boom's own dependency concentration was its undoing${x.arteryClause}.`, // canonical
-      (x) => `Its boom leaned on too narrow a base, and that concentration undid it${x.arteryClause}.`,
-      (x) => `The boom had staked itself on too few threads. The concentration was its ruin${x.arteryClause}.`,
-      (x) => `Over-reliance on a narrow trade was the boom's undoing${x.arteryClause}.`,
+      (x) => `The boom leaned on too few partners${x.arteryClause}.`, // canonical
+      (x) => `It rested on too narrow a trade${x.arteryClause}.`,
+      (x) => `It hung by too few threads${x.arteryClause}.`,
+      (x) => `It lived by too few buyers${x.arteryClause}.`,
     ],
   },
   flourishing: {

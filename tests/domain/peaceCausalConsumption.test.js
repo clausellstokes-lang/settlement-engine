@@ -198,7 +198,7 @@ describe('warDeployment — the accumulated casus emboldens the march and stamps
     expect(rec.casusReasons.map((c) => c.type).sort()).toEqual(['encirclement', 'grievance', 'resource_pressure']);
     const deployOutcome = lit.outcomes.find((o) => o.candidateType === 'strategy_deploy');
     expect(deployOutcome, 'the march announced itself').toBeTruthy();
-    expect(deployOutcome.reasons.some((r) => /^Casus belli: /.test(r)), 'the receipt names the casus').toBe(true);
+    expect(rec.casusReasons.some((c) => deployOutcome.reasons.includes(c.receipt)), 'the receipt says the casus in its own sentence').toBe(true);
   });
 
   it('the termination flag pins the open-tick on new causes without changing the dark record shape', () => {
@@ -279,7 +279,7 @@ describe('settlementStrategy — the chosen move receipts name the reasons it co
 
   it('lit: the exhausted defender argmax-chooses sue_for_peace and its receipt names the Casus pacis it consumed', () => {
     // (The deploy-side receipt is pinned end-to-end at the warDeployment outcome
-    // above — 'Casus belli:' on the strategy_deploy reasons; the deploy WEIGHT
+    // above — the casus sentences on the strategy_deploy reasons; the deploy WEIGHT
     // loading is pinned directly at enumerateMoves. Here the argmax-deterministic
     // move in this fixture is the war-weary victim's suit.)
     const out = runStrategy({ lit: true, withLedger: true });

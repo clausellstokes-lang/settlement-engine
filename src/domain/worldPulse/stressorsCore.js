@@ -25,17 +25,18 @@ import { stablePart } from './stablePart.js';
 import { clamp01, effectiveStressorSeverity } from './stressorSeverity.js';
 // STYLE-2 C2 (SW-12): the zero-import selection kernel (no rng; keyed on the outcome id).
 import { pickLine } from './proseSelection.js';
+import { withIndefinite } from '../nounNumber.js';
 
 // STYLE-2 C2 (SW-12) — the aftermath of a resolved crisis, said as what it left behind.
 // The slots are the writer's own: the crisis label and its residual effects (catalog
 // tokens, humanised). No settlement name is held here (only the target id), so no line
 // names the place; no watch or office is claimed. Four vantages per intro pool.
-/** @typedef {{ label: string, effect1: string, effects: string }} ResidualSlots */
+/** @typedef {{ label: string, Noun: string, effect1: string, effects: string }} ResidualSlots */
 const RESIDUAL_HEADLINE = Object.freeze([
   (/** @type {ResidualSlots} */ x) => `${x.label} is over, but not forgotten`,
-  (/** @type {ResidualSlots} */ x) => `${x.label} has passed; ${x.effect1} remains`,
+  (/** @type {ResidualSlots} */ x) => `${x.Noun} has passed, and left ${x.effect1}`,
   (/** @type {ResidualSlots} */ x) => `${x.label} has ended, leaving ${x.effect1}`,
-  (/** @type {ResidualSlots} */ x) => `${x.label} is done, and ${x.effect1} is what it left`,
+  (/** @type {ResidualSlots} */ x) => `${x.Noun} is over, and has left ${x.effect1}`,
 ]);
 const RESIDUAL_SUMMARY = Object.freeze([
   (/** @type {ResidualSlots} */ x) => `${x.label} is over, but people still live with ${x.effects}.`,
@@ -59,7 +60,7 @@ const STRESSOR_READER_NOUN = Object.freeze({
   infiltration: 'the spy ring',
   disease_outbreak: 'the sickness',
   succession_void: 'the fight over the empty seat',
-  monster_raider_pressure: 'the raids',
+  monster_raider_pressure: 'the raiding',
   insurgency: 'the insurgency',
   religious_conversion_fracture: 'the split between the faiths',
   slave_revolt: 'the slave revolt',
@@ -80,6 +81,11 @@ const STRESSOR_READER_NOUN = Object.freeze({
 export function stressorReaderNoun(stressor, { capital = false } = {}) {
   const noun = STRESSOR_READER_NOUN[String(stressor?.type || '')] || String(stressor?.label || 'the crisis');
   return capital ? `${noun.charAt(0).toUpperCase()}${noun.slice(1)}` : noun;
+}
+
+/** The crisis as one of its kind ("a siege", "an insurgency"), for a line that names several. @param {unknown} type */
+export function stressorReaderNounIndefinite(type) {
+  return withIndefinite(stressorReaderNoun({ type, label: String(type ?? '').replace(/_/g, ' ') }).replace(/^the /, ''));
 }
 
 /** Residual-effect tokens given reader words (A1·49, the rebellion's three); others humanised. */
@@ -671,3 +677,6 @@ export function resolveStressorById(stressors = [], stressorId, opts = {}) {
   }
   return { stressors: remaining, resolved, residualOutcomes, found };
 }
+
+/** Every crisis the reader has a noun for (read by the case that walks them through their headings). */
+export const STRESSOR_READER_TYPES = Object.freeze(Object.keys(STRESSOR_READER_NOUN));

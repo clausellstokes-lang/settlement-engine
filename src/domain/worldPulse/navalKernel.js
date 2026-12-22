@@ -237,7 +237,7 @@ function seaBattleNews(b, snapshot, tick, now) {
     channelIds: [],
     sourceEventId: `sea_battle.${pair[0]}.${pair[1]}.${tick}`,
     tags: ['world_pulse', 'war', 'sea_battle'],
-    reasons: [`A shared-sea-edge collision on the approaches to ${nameOf(snapshot, b.region)}.`],
+    reasons: [],
     createdAt: now,
   };
 }

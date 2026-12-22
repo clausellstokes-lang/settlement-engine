@@ -1,6 +1,7 @@
 import { goodCriticality } from './goodsCatalog.js';
 import { ensureRegionalGraphOnce } from './graph.js';
 import { wallClockNow } from '../clock.js';
+import { nounVerb } from '../nounNumber.js';
 import { compareCodepoint } from '../deterministicSort.js';
 
 export const WIZARD_NEWS_SCHEMA_VERSION = 1;
@@ -650,8 +651,8 @@ function summaryForImpact(impact, transition, names, channels) {
     if (transition === 'expired' || transition === 'ignored') return `${leadCap(source)} sent help ${road}, but it never reached ${target}.`;
     return `${leadCap(source)} is sending help to ${target} ${road}${goods ? `, bringing ${goods}` : ''}.`;
   }
-  if (transition === 'ready') return `${what} is close to reaching ${target}, coming from ${source} ${road}${atStake}.`;
-  if (transition === 'applied') return `${what} has reached ${target} from ${source} ${road}${atStake}.`;
+  if (transition === 'ready') return `${what} ${nounVerb(phrase, 'is', 'are')} close to reaching ${target}, coming from ${source} ${road}${atStake}.`;
+  if (transition === 'applied') return `${what} ${nounVerb(phrase, 'has', 'have')} reached ${target} from ${source} ${road}${atStake}.`;
   if (transition === 'resolved') return `${town} is through ${phrase} that came from ${source}.`;
   if (transition === 'ignored') return `${town} paid no heed to ${phrase} from ${source}.`;
   if (transition === 'expired') return `${what} from ${source} died out before it reached ${target}.`;

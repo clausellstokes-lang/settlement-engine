@@ -94,6 +94,7 @@ import { readFactionLifecycle, factionRosterOf } from '../density/factionLifecyc
 import { planDensityCadence } from '../density/densityCadence.js';
 import { importanceForRung } from '../density/densityRungs.js';
 import { seatKey } from '../density/seatKey.js';
+import { powerNameWithArticle as the, powerVerb } from '../display/powerSentenceName.js';
 import { createNpc } from '../entities/npcs.js';
 import { membershipInPower } from '../people/cardVeil.js';
 import { holdsMembership, membershipsOf } from '../people/membership.js';
@@ -156,11 +157,11 @@ function interregnumCooldownActive(faction, tick) {
  * R18's own example sets the register: "the last factor of the weavers' house took
  * the north road; the house is no more." No engine scalar reaches the prose.
  *
- * @param {{sid: string, townName: string, houseName: string, reason: string,
+ * @param {{sid: string, townName: string, houseName: string,
  *          tick: number, now: string|null}} a
  * @returns {Record<string, unknown>}
  */
-function dissolvedBeat({ sid, townName, houseName, reason, tick, now }) {
+function dissolvedBeat({ sid, townName, houseName, tick, now }) {
   return {
     id: `wizard_news.${tick}.faction_dissolved.${stablePart(sid)}.${stablePart(houseName)}`,
     createdAt: now,
@@ -169,10 +170,9 @@ function dissolvedBeat({ sid, townName, houseName, reason, tick, now }) {
     significance: 'notable',
     severity: 0.5,
     score: 55,
-    headline: `${townName}: the ${houseName} is no more`,
-    summary: `The last named figure of the ${houseName} is off its roster, and a house `
-      + `with nobody in it is not a house. Its grudges and its receipts stay on the `
-      + `record; its seat among ${townName}'s powers does not. ${reason}`,
+    headline: `${townName}: ${the(houseName)} ${powerVerb(houseName, 'is', 'are')} no more`,
+    summary: `The last person who spoke for ${the(houseName)} is gone, and nobody has taken their `
+      + `place. ${powerVerb(houseName, 'It no longer counts', 'They no longer count')} among ${townName}’s powers.`,
     kind: 'applied',
     impactKind: 'faction_dissolved',
     channelType: 'political_authority',
@@ -181,7 +181,7 @@ function dissolvedBeat({ sid, townName, houseName, reason, tick, now }) {
     channelIds: [],
     sourceEventId: `faction_dissolved.${sid}.${stablePart(houseName)}.${tick}`,
     tags: ['world_pulse', 'faction_density', 'dissolution'],
-    reasons: [reason],
+    reasons: [],
   };
 }
 
@@ -192,11 +192,11 @@ function dissolvedBeat({ sid, townName, houseName, reason, tick, now }) {
  * dissolved the government" is not a story, it is a hole — so this beat announces a
  * LOUD standing state rather than an ending.
  *
- * @param {{sid: string, townName: string, houseName: string, reason: string,
+ * @param {{sid: string, townName: string, houseName: string,
  *          tick: number, now: string|null}} a
  * @returns {Record<string, unknown>}
  */
-function interregnumBeat({ sid, townName, houseName, reason, tick, now }) {
+function interregnumBeat({ sid, townName, houseName, tick, now }) {
   return {
     id: `wizard_news.${tick}.faction_interregnum.${stablePart(sid)}.${stablePart(houseName)}`,
     createdAt: now,
@@ -206,10 +206,8 @@ function interregnumBeat({ sid, townName, houseName, reason, tick, now }) {
     severity: 0.75,
     score: 78,
     headline: `${townName}: the ruling seat stands empty`,
-    summary: `The ${houseName} holds ${townName}'s seat and no longer holds a single `
-      + `named figure to sit in it. The house does not fall, for a settlement cannot be `
-      + `left with nobody running anything, so the seat stands empty and open, and `
-      + `whoever can make a claim will be heard. ${reason}`,
+    summary: `${the(houseName, true)} still ${powerVerb(houseName, 'rules', 'rule')} ${townName} in name, but nobody is `
+      + `left to lead ${powerVerb(houseName, 'it', 'them')}. Whoever can make a claim will be heard.`,
     kind: 'applied',
     impactKind: 'faction_interregnum',
     channelType: 'political_authority',
@@ -218,7 +216,7 @@ function interregnumBeat({ sid, townName, houseName, reason, tick, now }) {
     channelIds: [],
     sourceEventId: `faction_interregnum.${sid}.${stablePart(houseName)}.${tick}`,
     tags: ['world_pulse', 'faction_density', 'interregnum'],
-    reasons: [reason],
+    reasons: [],
   };
 }
 
@@ -267,7 +265,7 @@ function applyReactions(fresh, reactions, ctx) {
       moved = true;
       beats.push(dissolvedBeat({
         sid: ctx.sid, townName, houseName: key || 'house',
-        reason: String(dissolve.reason || ''), tick: ctx.tick, now: ctx.now,
+        tick: ctx.tick, now: ctx.now,
       }));
       continue; // R18: live state is swept. History (receipts, grudges) is untouched.
     }
@@ -278,7 +276,7 @@ function applyReactions(fresh, reactions, ctx) {
       next.push({ ...faction, [INTERREGNUM_MARK]: ctx.tick });
       beats.push(interregnumBeat({
         sid: ctx.sid, townName, houseName: key || 'house',
-        reason: String(interregnum.reason || ''), tick: ctx.tick, now: ctx.now,
+        tick: ctx.tick, now: ctx.now,
       }));
       continue;
     }
@@ -512,10 +510,9 @@ function emergenceBeat({ sid, townName, houseName, tick, now }) {
     significance: 'notable',
     severity: 0.4,
     score: 50,
-    headline: `${townName}: the ${houseName} rise among the powers`,
-    summary: `${townName} has grown past the politics it had. A standing interest that `
-      + `nobody spoke for has found a voice and a name, the ${houseName}, and takes a `
-      + `place among the houses that answer for this town.`,
+    headline: `${townName}: ${the(houseName)} ${powerVerb(houseName, 'rises', 'rise')} among the powers`,
+    summary: `${townName} has outgrown its old politics. ${the(houseName, true)} had no say until now, `
+      + `and ${powerVerb(houseName, 'takes its', 'take their')} place among the powers.`,
     kind: 'applied',
     impactKind: 'faction_seat_formed',
     channelType: 'political_authority',
@@ -524,7 +521,7 @@ function emergenceBeat({ sid, townName, houseName, tick, now }) {
     channelIds: [],
     sourceEventId: `faction_seat_formed.${sid}.${stablePart(houseName)}.${tick}`,
     tags: ['world_pulse', 'faction_density', 'emergence'],
-    reasons: ['the settlement carries a standing interest that holds no seat'],
+    reasons: [],
   };
 }
 
@@ -537,10 +534,7 @@ function emergenceBeat({ sid, townName, houseName, tick, now }) {
  * @returns {Record<string, unknown>}
  */
 function foldBeat({ sid, townName, houseName, intoName, moved, tick, now }) {
-  const people = moved > 0
-    ? `Its named figures do not vanish; they take their places under the ${intoName}, `
-      + `which is what a fold is and what a killing is not. `
-    : '';
+  const people = moved > 0 ? ', and their people answer to it' : '';
   return {
     id: `wizard_news.${tick}.faction_seat_folded.${stablePart(sid)}.${stablePart(houseName)}`,
     createdAt: now,
@@ -549,11 +543,9 @@ function foldBeat({ sid, townName, houseName, intoName, moved, tick, now }) {
     significance: 'notable',
     severity: 0.45,
     score: 52,
-    headline: `${townName}: the ${houseName} fold into the ${intoName}`,
-    summary: `${townName} no longer carries the politics it once did, and the weakest `
-      + `standing among its houses is the one that goes. The ${houseName} keep their hall `
-      + `no longer. ${people}The seat that ran this town is untouched: a shrinking place `
-      + `may lose a house, but never its government.`,
+    headline: `${townName}: ${the(houseName)} ${powerVerb(houseName, 'joins', 'join')} ${the(intoName)}`,
+    summary: `${townName} has grown too small for so many powers. ${the(houseName, true)} `
+      + `${powerVerb(houseName, 'is', 'are')} now part of ${the(intoName)}${people}.`,
     kind: 'applied',
     impactKind: 'faction_seat_folded',
     channelType: 'political_authority',
@@ -562,7 +554,7 @@ function foldBeat({ sid, townName, houseName, intoName, moved, tick, now }) {
     channelIds: [],
     sourceEventId: `faction_seat_folded.${sid}.${stablePart(houseName)}.${tick}`,
     tags: ['world_pulse', 'faction_density', 'fold'],
-    reasons: ['the settlement fell below the fabric its tier supports'],
+    reasons: [],
   };
 }
 

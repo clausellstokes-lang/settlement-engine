@@ -77,12 +77,12 @@ describe('5. generosityEV generosityReceipt', () => {
   it('every giver-led opener sentence-cases the fallback', () => {
     expect(generosityReceipt({ ...base, verdict: 'refuse', terms: terms({ commitment: 0.5 }) })).toMatch(/^The giver's granaries stayed shut/);
     expect(generosityReceipt({ ...base, verdict: 'refuse', terms: terms({ route: 0.5 }) })).toBe('The giver held the grain back. The road to the receiver is cut, and seized bushels feed the enemy.');
-    expect(generosityReceipt({ ...base, verdict: 'refuse', terms: terms({ dependency: 0.5 }) })).toMatch(/^The giver's patience thins: the receiver asks again/);
+    expect(generosityReceipt({ ...base, verdict: 'refuse', terms: terms({ dependency: 0.5 }) })).toBe('The giver is losing patience: the receiver has had help before, and asks again.');
     expect(generosityReceipt({ ...base, verdict: 'refuse', terms: terms({}) })).toMatch(/^The giver kept the granaries shut\./);
-    expect(generosityReceipt({ ...base, verdict: 'give_as_credit', terms: terms({}) })).toMatch(/^The giver advanced grain to the receiver\./);
+    expect(generosityReceipt({ ...base, verdict: 'give_as_credit', terms: terms({}) })).toBe('The giver sent grain to the receiver as a loan, not a gift.');
   });
   it('the mid-sentence giver keeps its lower-case filler; a held name is unchanged', () => {
-    expect(generosityReceipt({ ...base, verdict: 'give_full', strategicOverride: true, terms: terms({}) })).toBe("Grain went to the receiver: their ground shields the giver's flank: the granary opened as defense spending.");
+    expect(generosityReceipt({ ...base, verdict: 'give_full', strategicOverride: true, terms: terms({}) })).toBe('Grain went to the receiver: their ground shields the giver’s flank.');
     expect(generosityReceipt({ ...base, giverName: 'thornwall', verdict: 'refuse', terms: terms({}) })).toMatch(/^thornwall kept the granaries shut/);
   });
 });
@@ -99,12 +99,12 @@ describe('6. moralInstitutionPressure openers', () => {
     }
     return null;
   };
-  it('a nameless prescriber leads the abolition as "A reaching faith"', () => {
+  it('a nameless prescriber\'s abolition opens on the faithful, and no note repeats it', () => {
     const fired = drive(evaluateMoralInstitutionPressure, settlement({ alignmentAxis: 'good', lawAxis: 'lawful' }, [{ name: 'Slave market', status: 'active' }]), 40);
-    expect(fired?.reasons[0]).toMatch(/^A reaching faith leads the abolition: /);
+    expect(fired?.reasons).toEqual(['The faithful have spoken against it for seasons.']);
     // Re-keyed by identity (STYLE-2 C2, SW-12 third seat, A2·179): the summary is a four-vantage
     // pool now; the nameless prescriber's seeded line opens on the sentence-cased fallback.
-    expect(fired?.summary).toBe('The faithful want the Slave market in s1 closed: it is thought too cruel.');
+    expect(fired?.summary).toBe('The faithful want the slave market in s1 closed: it is thought too cruel.');
   });
   it('a nameless patron raises the founding as "The patron"', () => {
     const fired = drive(evaluateMoralInstitutionFounding, settlement({ alignmentAxis: 'good', lawAxis: 'lawful' }, []), 400);

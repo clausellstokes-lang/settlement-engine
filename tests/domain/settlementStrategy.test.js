@@ -664,10 +664,10 @@ describe('WR-1 current casus — the strategy producer cannot renew stale predat
     // TE-HERALD-1: the casus RANKING SCORE is retired from prose (it rides
     // `seededRecord.casusReasons` on the deployment record); the typed casus and its
     // authored receipt — which is what the score only ordered — still say it.
-    expect(dark.reasons).toContain('Casus belli: opportunism. The court remembers an undefended prize.');
+    expect(dark.reasons).toContain('The court remembers an undefended prize.');
     // Scoped to the casus line itself, so the pin measures THIS cure rather than every
     // other reason the chooser happens to emit.
-    const casusLine = dark.reasons.find((r) => r.startsWith('Casus belli:'));
+    const casusLine = dark.reasons.find((r) => r === 'The court remembers an undefended prize.');
     // LIVENESS FIRST: `.find` returns undefined when nothing matches, and a bare
     // not.toMatch on undefined passes vacuously — the exact shape this estate's
     // negative-assertion walker exists to refuse.

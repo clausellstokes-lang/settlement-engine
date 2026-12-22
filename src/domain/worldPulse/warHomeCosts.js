@@ -463,7 +463,7 @@ export function applyHomeWarCosts({
           headline: `${name} calls up its vassals`,
           // formatCount: persists into wizardNews/chronicle (see the conscription
           // summary above for the byte-identity rationale).
-          summary: `${name} levies ${formatCount(totalLevied)} men and grain from its vassals and allies for the war against ${targetName}.`,
+          summary: `${name} takes ${totalLevied > 0 ? `${formatCount(totalLevied)} men and grain` : 'grain'} from its vassals and allies for the war against ${targetName}.`,
           ...(levyPopDeltas.length ? { populationDeltas: levyPopDeltas } : {}),
           ...(levyFoodDeltas.length ? { foodStockpileDeltas: levyFoodDeltas } : {}),
           metadata: { warEconomy: 'levy', armyId: fromId, levied: totalLevied },
