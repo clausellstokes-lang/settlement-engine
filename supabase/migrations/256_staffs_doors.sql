@@ -14,3 +14,7 @@
 -- -- 1. requests and tickets are changed by the staff's own functions alone -----------------------------------------
 drop policy if exists "Elevated update deletion request" on public.deletion_requests;
 drop policy if exists "Elevated update support message status" on public.support_messages;
+
+-- -- 2. credits and roles are given by the staff's own functions alone ----------------------------------------------
+revoke all on function public.admin_grant_credits(uuid, integer, text) from public, anon, authenticated;
+revoke all on function public.admin_set_role(uuid, text) from public, anon, authenticated;

@@ -94,3 +94,10 @@ describe('1: requests and tickets', () => {
     expect(await standing()).toEqual(before);
   });
 });
+
+describe('2: credits and roles', () => {
+  it.each(Object.keys(SIGN_INS))('%s gives neither from a page', async (signIn) => {
+    expect(await at(signIn, 'select public.admin_grant_credits($1, 5, $2)', [id('stranger'), 'words'])).toMatch(/^42501 permission denied for function/);
+    expect(await at(signIn, "select public.admin_set_role($1, 'admin')", [id('stranger')])).toMatch(/^42501 permission denied for function/);
+  });
+});
