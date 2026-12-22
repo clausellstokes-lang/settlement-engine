@@ -92,12 +92,12 @@ const ARMS = [
   }, /It may not survive/],
   // ── 09 Power ──────────────────────────────────────────────────────────────────────────────────────────────────────
   ['power', 'the power named as governing holds the seat on the chapter\'s cards', 'PowerStructure.jsx faction cards (vm.power.factions, isGoverning)', (t) => {
-    const m = /^(.+?)(?: \([^)]*\))? (?:governs?|holds? the seat)/.exec(t.heads.power || ''); // a plural simpler name takes "govern", "hold"
+    const m = /^(.+?)(?: \([^)]*\))? (?:rules?|holds? the seat)/.exec(t.heads.power || ''); // a plural simpler name takes "rule", "hold"
     if (!m) return null;
     const gov = t.vm.power.factions.find((/** @type {any} */ f) => f?.isGoverning);
     if (!gov) return `"${m[1]}" said to govern; no card holds the seat`;
     return powerNameInSentence(gov.name, true) !== m[1] ? `"${m[1]}" said to govern; the seat's card is ${gov.name}` : null;
-  }, /governs?|holds? the seat/],
+  }, /rules?|holds? the seat/],
   ['power', '"more weight lies with Y" ⇒ Y outweighs the seat on the cards', 'PowerStructure.jsx faction cards (power)', (t) => {
     const m = /more weight lies with (.+)\.$/.exec(t.heads.power || '');
     if (!m) return null;
