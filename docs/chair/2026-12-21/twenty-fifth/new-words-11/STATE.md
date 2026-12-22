@@ -14,12 +14,14 @@ Lane lane/new-words-11-2026-12-21, cut from bb1b712f96.
 | 284 | ceb0d8b0b0 | 308 | 71e38363d2 |
 | 285 | 71e38363d2 | 310 | 71e38363d2 6a3f7aa27f |
 | 286 | ff658336e2 | 311 | 6a3f7aa27f |
-| 287 | 6a3f7aa27f | 356 | 015c66bb07 |
+| 287 | 6a3f7aa27f | 356 | 015c66bb07 e2fe44b833 |
 | 288 | c273450f26 | 291 | c273450f26 |
 | 289 | c160d01ccd | 292 | 6a3f7aa27f |
 | 290 | c273450f26 | 294, 295 | 71e38363d2 deb3d768fe |
 
 One note on order: the re-aim of the interrupted note's sentence (row 283) sits in b6f0fb4aff, its code in ceb0d8b0b0.
+
+FORM 1's last tip df544a985c merged at d78a30f3f5 (clean; rows 297 and 307 stand in its form of Foundations).
 
 ## HELD (a second reader)
 
@@ -32,7 +34,6 @@ One note on order: the re-aim of the interrupted note's sentence (row 283) sits 
 ## NOT BUILT
 
 - 355: taken off this list by the chair; src/copy/sectionHelp.js is untouched.
-- 356, the Overview only: the row says the Overview "would say the same"; it prints no age for such a town today. Smallest answer: leave it. To print it would put a fact on a page.
 
 ## FOR STRIKING (old beside new)
 
@@ -64,10 +65,16 @@ One note on order: the re-aim of the interrupted note's sentence (row 283) sits 
 - createFirstScreen.guards (the two markup snapshots), createFormFrame (one), foundingSeeds.probe, restoredSubsections, presumptionClasses (65 hits, the same set with my change), evictedSaveRenewalOrder, campaignRuntimeCallerCoverage, townPowersSaveFails (one), townBacksProjection (one).
 - Of my first run of 186 files, 39 were red, among them: engineServiceStoreParity, vendorPdfLazy, phoneChromeFloor, dossierStateProseProjection, proseNumerics, siteCoherenceRatchet, homeLanding.
 
+## AFTER THE MERGE
+
+- 744e2f3ee8: helpPopoverName reads the stored base with the label's question mark taken off (row 307); the stored file is unchanged.
+- 90 files run by name on the merged lane; every red but helpPopoverName (cured) is red on FORM 1's tip too.
+- 74 Overview files run; every red but one is red on d78a30f3f5 too; that one (sectionRerollBoundary, NPCs) passes alone.
+
 ## PICTURES (old beside new)
 
 pics/r287 (1440, 390), pics/r291-292 (1440, 390), pics/r310-311 (1440; a phone does not draw Designer mode).
 
 ## RESUME PLAN
 
-The list is done. Left: the chair's word on 356's Overview; the second reader on the HELD commits.
+The list is done. Left: the second reader (READER 5) on the HELD commits.
