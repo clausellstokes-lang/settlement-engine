@@ -103,7 +103,7 @@ export default function FirstHundredPage({ onNavigate }) {
             <div aria-live="polite" className="sg-roll-group">
               {`${roll.taken} of ${FIRST_HUNDRED_CAP} places held`}
             </div>
-            <ul className="sg-roll">
+            <ul className="sg-roll sg-roll--faces">
               {honorees.map((h, i) => <Honoree key={`${h.name}-${i}`} honoree={h} />)}
             </ul>
           </>

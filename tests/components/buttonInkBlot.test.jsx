@@ -118,7 +118,9 @@ describe('the kit\'s .sg-btn, the main and the plain (U5)', () => {
     const kit = read('src/styles/siteGrammar.css');
     const main = rule(kit, '.sg .sg-btn--main');
     const plain = rule(kit, '.sg .sg-btn--plain');
-    expect(main).toContain('--blot-ink: var(--color-gold-500);');
+    // RE-AIMED (NEW WORDS 2, row 42): the kit's main is the shared Button's main gold, ink and words
+    expect(main).toContain('--blot-ink: var(--oc-btn-blotgold);');
+    expect(main).toContain('--blot-words: var(--oc-btn-blotgoldink);');
     expect(plain).toContain('--blot-ink: var(--oc-btn-blotsepia);');
     expect(plain).toContain('--blot-words: var(--oc-btn-blotsepiaink);');
     // BLOT EACH 1 (B1): no line and no fill until the late sheet; the words in the body's ink until it turns them

@@ -276,12 +276,11 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           Send support the session ID from your payment receipt.
         </p>
         {/* The one main action, a link still: the grammar's gold blot (`.sg-btn--main`, as the Founders' letter draws
-            its link), in the main button's gold on the paper (`--oc-btn-blotgold`, unit (18)). */}
+            its link), which is the main button's gold on the paper (`--oc-btn-blotgold`, unit (18)). */}
         <p style={{ margin: `${SP.lg}px 0 0` }}>
           <a
             href={supportMailto('Settlement bundle not confirmed')}
             className="sg-btn sg-btn--main"
-            style={{ '--blot-ink': 'var(--oc-btn-blotgold)', color: 'var(--oc-btn-blotgoldink)' }}
           >
             Email support
           </a>

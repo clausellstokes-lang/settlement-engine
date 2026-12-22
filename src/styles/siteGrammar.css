@@ -205,7 +205,7 @@
   white-space: nowrap; cursor: pointer; text-decoration: none;
 }
 .sg .sg-btn--main {             /* the ONE gold action on a screen */
-  --blot-ink: var(--color-gold-500); --blot-words: var(--oc-ink-deepest);
+  --blot-ink: var(--oc-btn-blotgold); --blot-words: var(--oc-btn-blotgoldink);   /* the shared Button's main gold (NEW WORDS 2, row 42) */
   background: var(--blot-fill, transparent); color: var(--blot-on, var(--oc-ink-body));
   border: 1px solid var(--blot-line, transparent);
 }
@@ -280,6 +280,8 @@
 .sg .sg-roll li:first-child { border-top: 1px solid var(--oc-ink-hairline); }
 .sg .sg-roll .sg-num { font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; font-variant-numeric: tabular-nums lining-nums; color: var(--oc-ink-body); }
 @media (max-width: 600px) { .sg .sg-roll li { min-height: 44px; align-items: center; } }
+.sg .sg-roll--faces li { align-items: center; }   /* a name beside its picture: level with the picture's middle (NEW WORDS 2, row 43) */
+.sg .sg-roll + .sg-rule { display: none; }   /* the last row's own hairline stands for the rule after it (row 44), as the notice's does */
 
 /* ------------------------------------------------------------------ 13. THE NOTICE - */
 .sg .sg-notice { max-width: var(--sg-read); margin: 0 0 var(--space-6); padding: 0 0 var(--space-4);
