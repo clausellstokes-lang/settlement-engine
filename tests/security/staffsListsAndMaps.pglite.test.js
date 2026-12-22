@@ -150,3 +150,19 @@ describe('3. what a shared map sends', () => {
     expect((await sharedMap(slug)).backdrop).toEqual({ customBackdrop: { imageUrl: 'https://example.test/n.webp' } });
   });
 });
+
+describe('13. a revoked share ends every link', () => {
+  for (const way of ['link', 'listed']) {
+    it(`a settlement shared ${way === 'link' ? 'by its private link' : 'in the Gallery, a private link parked behind it'}`, async () => {
+      const id = await town(MAKER, { way: 'link' });
+      const s = (await row(id)).unlisted_slug;
+      if (way === 'listed') await signedIn(MAKER, 'select public.publish_settlement($1)', [id]);
+      await server("select public.admin_revoke_share_link($1, $2, 'a reason')", [ADMIN, id]);
+      expect(await row(id)).toMatchObject({ is_public: false, public_slug: null, unlisted_slug: null, parked_unlisted_slug: null, visibility: 'public' });
+      expect((await visitor('select public.get_unlisted_dossier($1) as d', [s]))[0]?.d ?? null).toBeNull();
+      const [{ again }] = await signedIn(MAKER, 'select public.share_settlement_unlisted($1) as again', [id]);
+      expect(again, 'a later share takes a new address').not.toBe(s);
+      expect((await one("select before_state as before from public.audit_log where action = 'revoke_share_link' and target_id = $1", [id])).before).toEqual({ had_slug: true });
+    });
+  }
+});

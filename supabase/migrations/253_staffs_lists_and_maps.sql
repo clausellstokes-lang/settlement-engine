@@ -11,6 +11,7 @@
 --   1. a map staff took down is shared by no way, and one set private keeps no link.
 --   2. a map its plan no longer covers begins no share and changes none (148's and 168's bodies).
 --   3. what a shared map sends (225's, 045's, 232's and 168's bodies).
+--   13. a revoked share ends every link (053's body).
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -573,4 +574,50 @@ as $$
   from public.saved_maps m
   where m.unlisted_slug = p_slug and m.visibility = 'unlisted'
   limit 1;
+$$;
+
+-- -- 13. a revoked share ends every link (053's body) ----------------------------------------------------------------
+create or replace function public.admin_revoke_share_link(
+  p_actor  uuid,
+  p_id     uuid,
+  p_reason text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  had_slug boolean;
+begin
+  if not public.has_role(p_actor, array['admin', 'developer']) then
+    raise exception 'not authorized';
+  end if;
+  if p_id is null then raise exception 'settlement id is required'; end if;
+
+  select (coalesce(public_slug, unlisted_slug, parked_unlisted_slug) is not null) into had_slug -- 253
+    from public.settlements where id = p_id;
+  if not found then raise exception 'settlement not found'; end if;
+
+  update public.settlements
+    set public_slug = null, unlisted_slug = null, parked_unlisted_slug = null, visibility = 'public', -- 253: every link of it
+        is_public = false, is_curated = false, curated_order = null, is_featured = false, featured_order = null
+    where id = p_id;
+
+  perform public.write_audit(
+    p_action          => 'revoke_share_link',
+    p_target_user_id  => null,
+    p_target_type     => 'settlement',
+    p_target_id       => p_id::text,
+    p_reason          => nullif(btrim(coalesce(p_reason, '')), ''),
+    p_before          => jsonb_build_object('had_slug', had_slug),
+    p_after           => jsonb_build_object('had_slug', false),
+    p_was_destructive => true,
+    p_was_reversible  => true,
+    p_user_notified   => false,
+    p_actor_id        => p_actor
+  );
+
+  return jsonb_build_object('revoked', true);
+end;
 $$;
