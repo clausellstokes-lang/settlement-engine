@@ -95,7 +95,12 @@
   .sg .gx-headrow { display: block; }
   .sg .gx-headrow .sg-actions { margin-top: var(--space-5); align-items: flex-start; } /* the head's action takes its words' width, not the line's (GALLERY 12, unit C) */
   .sg .gx-tabs { gap: var(--space-5); }
-  .sg .gx-find { grid-template-columns: minmax(0, 1fr) auto; }
+  .sg .gx-find { grid-template-columns: minmax(0, 1fr) 4.875rem; }
   .sg .gx-find > .sg-field:first-child { grid-column: 1 / -1; }
-  .sg .gx-find .gx-phonefilters[open] { grid-column: 1 / -1; }
+  /* the Filters press keeps its place beside Sort by, open or shut: the fold lies over the whole row with its press at the
+     right end, Sort by stands above it, and the filters open under both */
+  .sg .gx-find > .sg-field:nth-child(2) { grid-area: 2 / 1; position: relative; z-index: 1; align-self: start; }
+  .sg .gx-find > .gx-phonefilters { grid-area: 2 / 1 / auto / -1; }
+  .sg .gx-find > .gx-phonefilters > summary { display: flex; width: max-content; margin-left: auto; }
+  .sg .gx-find > .gx-phonefilters[open] > summary { margin-bottom: calc(var(--space-6) + var(--space-5)); }
 }
