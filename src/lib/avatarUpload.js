@@ -42,6 +42,7 @@
  */
 
 import { AVATAR_RUNGS, listedMakerOf } from './publicIdentity.js';
+import { PICTURES_FULL, picturesFull } from './imageUpload.js';
 import { supabase, isConfigured } from './supabase.js';
 
 /**
@@ -274,6 +275,7 @@ export async function uploadAvatarLadder(ladder, { userId } = {}) {
       upsert: true,
     });
     if (error) {
+      if (await picturesFull(AVATAR_BUCKET, folder, error)) throw new Error(PICTURES_FULL);
       const message = /bucket/i.test(error.message || '')
         ? 'Profile image storage isn’t set up yet (the avatars bucket is missing).'
         : (error.message || 'Upload failed.');

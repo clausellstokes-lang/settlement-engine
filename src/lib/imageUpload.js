@@ -17,6 +17,19 @@ import { supabase, isConfigured } from './supabase.js';
 
 export const GALLERY_IMAGE_BUCKET = 'gallery-images';
 
+/** The most files an account holds in a bucket of pictures (migration 249), and what the page says there. */
+const MOST_PICTURES = 300;
+export const PICTURES_FULL = 'You have reached the most pictures an account can hold. Remove one to add another.';
+
+/** True where storage's rules refused an upload and the caller's own folder holds the most it can. Never throws. */
+export async function picturesFull(bucket, folder, error) {
+  if (!/row-level security/i.test(error?.message || '')) return false;
+  try {
+    const { data } = await supabase.storage.from(bucket).list(folder, { limit: MOST_PICTURES });
+    return (data?.length ?? 0) >= MOST_PICTURES;
+  } catch { return false; }
+}
+
 /** Accepted SOURCE image types (the crop always re-encodes to JPEG). */
 export const ACCEPTED_IMAGE_TYPES = Object.freeze([
   'image/jpeg', 'image/png', 'image/webp', 'image/gif',
@@ -87,6 +100,7 @@ export async function uploadGalleryCover(blob, { ownerId, settlementId } = {}) {
     .from(GALLERY_IMAGE_BUCKET)
     .upload(path, blob, { contentType: 'image/jpeg', cacheControl: '3600', upsert: true });
   if (error) {
+    if (await picturesFull(GALLERY_IMAGE_BUCKET, ownerId, error)) throw new Error(PICTURES_FULL);
     const msg = /bucket/i.test(error.message || '')
       ? 'Image storage isn’t set up yet (the gallery-images bucket is missing).'
       : (error.message || 'Upload failed.');
