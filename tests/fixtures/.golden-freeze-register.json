@@ -257,11 +257,11 @@
       "suite": "tests/property/demographicsLifecycleGolden.test.js",
       "recordEnv": "UPDATE_GOLDEN",
       "proofForm": null,
-      "sha256": "03ab9c86e89466a8ac877ef430ecbe349a07d699ed6ffeeacb65668157ba731f",
+      "sha256": "8a64fe3838c34fbf6d0297f0b6926e8790016919ca9a025d9d0172b80a36b3c6",
       "rows": 4,
       "seedSet": null,
       "distinctFloor": null,
-      "ownerRow": "§934.105 of docs/OWNER_DECISION_QUEUE.md (RUNG 1 OF THE SOAK LADDER; the owner's delegation of 2026-11-06 to the cloud chair, session 01FE9mEvGxnFx6WTBkEC6ie9)",
+      "ownerRow": "§934.105 of docs/OWNER_DECISION_QUEUE.md (the owner's delegation to the cloud chair) and, for this signing, the owner's own word in the chair's chat on 2026-12-20 at 19:28:49 UTC, verbatim, \"I pre-sign everything and sign everything now\", in the chair's reading, told to the owner at about 19:30 UTC of that day: every item of the one signing list is signed as of that minute, and what comes later of the same classes is signed in advance (a figure that moves by a rule the owner ordered, a golden row, a re-aimed test), each named by the chair and made in a commit of its own (docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md, AA-19 point 2 (c), on lane/chair-2026-11-08; the twenty-fifth chair's hand-off, point 11 of its entry on the stored reference towns, names this recording). It never covers a merge to master, a deploy, a migration, or any touch of a hosted database or a production credential",
       "note": "FROZEN AT THE GENESIS 2026-09-16 at the bytes committed at d22ceff01 (the owner's signature 'sign the golden'; record docs/shift-records/2026-09-16-genesis-freeze-generator-golden-master.json); measured, not moved: sha256 = bytes of `path`, rows = the manifest's key count where it is JSON."
     },
     {
