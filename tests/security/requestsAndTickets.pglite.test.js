@@ -3,7 +3,8 @@
  * (tests/security/hostedDefaultHarness.js).
  *
  *   1. The day, the state and the number of an account's requests are the server's own.
- *   2. An account is deleted once, on the day of its oldest open request; its other open requests end with that one.
+ *   2. An account is deleted once, on the day of its oldest open request; its other open requests end with that one, and its
+ *      usage record leaves with it.
  *   3. A ticket is held to the same limits on every road.
  */
 import { afterAll, beforeAll, beforeEach, afterEach, describe, expect, it } from 'vitest';
@@ -94,6 +95,24 @@ describe("an account's own request", () => {
 });
 
 describe('the work over requests that stand from before', () => {
+  it("a deleted account's usage record leaves with it, and no other account's", async () => {
+    const TABLES = ['analytics_identity_links', 'analytics_device_links', 'analytics_events', 'edit_events'];
+    const actors = { [ANNA]: uid(91), [BRAM]: uid(92) };
+    for (const [who, actor] of Object.entries(actors)) {
+      await q('insert into public.analytics_identity_links (user_id, actor_id) values ($1, $2)', [who, actor]);
+      await q('insert into public.analytics_device_links (device_key, actor_id) values ($1, $2)', [`device of ${who}`, actor]);
+      await q("insert into public.analytics_events (consent_tier, batch_id, seq, event, props, actor_id) values ('product', $1, 0, 'settlement_saved', '{}', $1)", [actor]);
+      await q("insert into public.edit_events (batch_id, seq, edit_seq, settlement_uuid, kind, actor_id) values ($1, 0, 0, $1, 'rename-npc', $1)", [actor]);
+    }
+    const left = async (who) => { const out = []; for (const table of TABLES) out.push((await q(`select count(*)::int as n from public.${table} where actor_id = $1`, [actors[who]]))[0].n); return out; };
+    expect(await left(ANNA)).toEqual([1, 1, 1, 1]);
+    await lay(ANNA, 8);
+    await lay(BRAM, 1);
+    expect((await work()).processed).toBe(1);
+    expect(await left(ANNA)).toEqual([0, 0, 0, 0]);
+    expect(await left(BRAM)).toEqual([1, 1, 1, 1]);
+  });
+
   it('deletes an account once, on the day of its oldest open request, and ends its other rows with it', async () => {
     const oldest = await lay(ANNA, 9);
     for (const days of [8, 8, 2, 0, -400]) await lay(ANNA, days);

@@ -116,6 +116,7 @@ begin
              disabled_at  = coalesce(disabled_at, now()),
              updated_at   = now()
        where id = r.user_id;
+      perform public.purge_analytics_for_user(r.user_id); -- 238
     end if;
 
     update public.deletion_requests
