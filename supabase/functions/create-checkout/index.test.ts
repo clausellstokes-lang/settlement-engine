@@ -518,7 +518,7 @@ scopedEnv.test('an older checkout already expired there is no hindrance, and a c
 scopedEnv.test('an older checkout that was in fact paid: the code is used, and rides nothing', async () => {
   const w = makeCodeWorld('paid');
   const notice = (await w.press()).redeemNotice!;
-  assertEquals(notice.startsWith('That code has already been redeemed on this account'), true);
+  assertEquals(notice, 'This account has used that code.');
   assertEquals([withCode(w), w.log.includes('revert_redemption'), w.state.session], [0, false, 'cs_older']);
 });
 
@@ -544,7 +544,7 @@ scopedEnv.test('a code already bought with is never taken twice, from two tabs a
   const w = makeCodeWorld('paid', 'applied');
   const said = await Promise.all([w.press(), w.press()]);
   assertEquals([withCode(w), w.log.some((l) => l.startsWith('expire'))], [0, false]);
-  assertEquals(said.every((b) => b.redeemNotice!.startsWith('That code has already been redeemed')), true);
+  assertEquals(said.map((b) => b.redeemNotice), ['This account has used that code.', 'This account has used that code.']);
 });
 
 scopedEnv.test('an anonymous single_dossier purchase IGNORES the redeem code (never reserves)', async () => {

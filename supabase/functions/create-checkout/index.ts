@@ -763,6 +763,9 @@ export async function handleCreateCheckout(
             ? 'This account has used that code.'
             : reservation?.reason === 'mode_mismatch'
               ? 'That code does not apply to this type of purchase, so this purchase continues at the regular price.'
+              // Held by an older checkout that could not be ended: the code is good, and stays held for it.
+              : reservation?.reason === 'checkout_open'
+              ? 'That code could not be applied, so this purchase continues at the regular price.'
               : 'That code is not valid. Check it and try again.';
         } else {
           redemptionId = reservation.redemption_id as string;
