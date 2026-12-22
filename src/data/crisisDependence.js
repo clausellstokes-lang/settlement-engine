@@ -270,12 +270,12 @@ export const SERVICE_DEPENDENCE = Object.freeze({
   "Construction work": NONE,
   "Consultation": NONE,
   "Contraband": NONE,
-  "Contraband delivery": Object.freeze([GOODS]),
+  "Contraband delivery": NONE, // SIEGE 1: smuggling is what a siege does not stop
   "Contraband fencing": NONE,
   "Contraband goods": NONE,
-  "Contraband licensing": Object.freeze([GOODS]), // BAR3-SERVICES (S2): goods moving through; a siege stops it
+  "Contraband licensing": NONE, // SIEGE 1: smuggling is what a siege does not stop
   "Contraband purchase": NONE,
-  "Contraband transport": Object.freeze([GOODS]),
+  "Contraband transport": NONE, // SIEGE 1: smuggling is what a siege does not stop
   "Contract board": NONE,
   "Contract killing": NONE,
   "Contract recording": NONE,
@@ -319,7 +319,7 @@ export const SERVICE_DEPENDENCE = Object.freeze({
   "Custom printing": NONE,
   "Custom weaving": NONE,
   "Customs brokerage": Object.freeze([GOODS]),
-  "Customs bypass": Object.freeze([GOODS]),
+  "Customs bypass": NONE, // SIEGE 1: smuggling is what a siege does not stop
   "Cut stone": NONE,
   "Defence services": NONE,
   "Delivery contracts": Object.freeze([GOODS]),
@@ -456,7 +456,7 @@ export const SERVICE_DEPENDENCE = Object.freeze({
   "Gladiatorial combat": Object.freeze([GATHERINGS]),
   "Glass vessels": Object.freeze([INPUT]),
   "Glassware": NONE,
-  "Goods movement": Object.freeze([GOODS]),
+  "Goods movement": NONE, // SIEGE 1: smuggling is what a siege does not stop
   "Goods purchase": NONE,
   "Goods storage": NONE,
   "Graded purchase": NONE,
@@ -822,7 +822,7 @@ export const SERVICE_DEPENDENCE = Object.freeze({
   "Rope (standard)": NONE,
   "Rope repair": NONE,
   "Route consultation": NONE,
-  "Route handoff": Object.freeze([GOODS]),
+  "Route handoff": NONE, // SIEGE 1: smuggling is what a siege does not stop
   "Route information": NONE,
   "Route intelligence": Object.freeze([GOODS]),
   "Route planning": Object.freeze([GOODS]),
@@ -944,7 +944,7 @@ export const SERVICE_DEPENDENCE = Object.freeze({
   "Underground contacts": NONE,
   "Unlicensed enchantment": NONE,
   "Unofficial arbitration": NONE,
-  "Untaxed goods import": Object.freeze([GOODS]),
+  "Untaxed goods import": NONE, // SIEGE 1: smuggling is what a siege does not stop
   "Untaxed storage": NONE,
   "Urban grove access": NONE,
   "Utility enchantments": NONE,
@@ -1253,9 +1253,9 @@ export const HOUSE_DEPENDENCE = Object.freeze({
   "small_hospital": NONE,
   "small_prison_stocks": NONE,
   "smelter": Object.freeze([INPUT, IRON]), // BAR6-MARKS (8a.input, WM1 widened): the smelter works the metal the war takes
-  "smuggling_network": Object.freeze([GOODS]),
-  "smuggling_operation": Object.freeze([GOODS]),
-  "smuggling_waypoint": Object.freeze([GOODS]),
+  "smuggling_network": NONE, // SIEGE 1: smuggling is what a siege does not stop
+  "smuggling_operation": NONE, // SIEGE 1: smuggling is what a siege does not stop
+  "smuggling_waypoint": NONE, // SIEGE 1: smuggling is what a siege does not stop
   "specialized_metalworkers": Object.freeze([IRON, INPUT]), // BAR6-MARKS (8a.input, WM1 widened): the metalworkers work iron as the forge does
   "stable_district": Object.freeze([TRAVELLERS, WORKING_ANIMALS]), // BAR5-MARKS: its trade is the working animals (WM1), for merchants and travellers by its own description
   "stable_master": NONE,
@@ -1443,9 +1443,6 @@ export const SERVICE_FREE_OF_HOUSE = Object.freeze({
   "hunter_s_lodge": Object.freeze({ "Hunting guide hire": Object.freeze([INPUT]) }),
   // the market's stores and its buyers are fed by what is brought in; its morning catch is not (SV6)
   "fish_market": Object.freeze({ "Wholesale trade": Object.freeze([INPUT]), "Preserved fish": Object.freeze([INPUT]) }),
-  // concealment within the walls
-  "smuggling_operation": Object.freeze({ "Hidden storage": Object.freeze([GOODS]) }),
-  "smuggling_waypoint": Object.freeze({ "Safe house": Object.freeze([GOODS]) }),
   // the rolls and the ground's trade are kept in the office
   "cemetery_network": Object.freeze({ "Central register": Object.freeze([GATES]), "Plot brokerage": Object.freeze([GATES]) }),
   // the troupe in the town plays where it stands
@@ -1557,7 +1554,7 @@ export const CHAIN_DEPENDENCE = Object.freeze({
   "performance": Object.freeze([GATHERINGS]),
   "gambling_arena": Object.freeze([GATHERINGS]),
   // criminal_economy
-  "smuggling": Object.freeze([GOODS]),
+  "smuggling": NONE, // SIEGE 1: smuggling is what a siege does not stop
   "black_market": NONE,
   "guild_crime": NONE,
   "slave_trade": NONE,
@@ -1735,7 +1732,7 @@ export const INCOME_DEPENDENCE = Object.freeze({
   "Salt Sales": NONE,
   "Security Contracts": NONE,
   "Shadow Economy (untaxed)": NONE,
-  "Smuggling Network Revenue": Object.freeze([GOODS]),
+  "Smuggling Network Revenue": NONE, // SIEGE 1: smuggling is what a siege does not stop
   "Spellcasting Services": NONE,
   "Stone Quarrying": NONE,
   "Subsistence Production": Object.freeze([GRAIN]),
