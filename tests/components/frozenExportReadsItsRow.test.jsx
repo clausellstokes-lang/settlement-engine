@@ -105,7 +105,7 @@ describe('a frozen settlement can be exported', () => {
       await mountCard();
       set();
       fireEvent.click(await screen.findByRole('button', { name: /Export PDF/i }));
-      expect(await screen.findByText('The PDF could not be made. Try again.')).toBeTruthy();
+      expect(await screen.findByText('The PDF was not made. Try again.')).toBeTruthy();
       expect(generateSettlementPDF).not.toHaveBeenCalled();
     });
   }

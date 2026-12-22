@@ -85,7 +85,7 @@ describe('the heading', () => {
     const record = town();
     for (const [address, label, heading] of [
       [cardPartAddress('faction', record.powerStructure.factions[0]), 'Merchants', 'Merchants'],
-      [cardPartAddress('event', record.history.historicalEvents[0]), 'The Long Flood', 'Major Historical Events'],
+      [cardPartAddress('event', record.history.historicalEvents[0]), 'The Long Flood', 'Past events'],
       [FOUNDING, 'Founding', 'Founding'],
     ]) {
       render(<Pressed address={address} label={label} />);
@@ -122,7 +122,7 @@ describe('the names', () => {
     const kit = { owner: true, hasPart: () => true, editOf: () => edit };
     const { container } = render(<DossierEntityContext.Provider value={{ index: buildDossierEntityIndex(town()), navigateToEntity: () => {}, scope: null }}>
       <EditKitContext.Provider value={kit}><FieldWords part="card:faction:x" field={['desc']} selfId="npc_2" /></EditKitContext.Provider></DossierEntityContext.Provider>);
-    const linked = [...container.querySelectorAll('button')];
+    const linked = [...container.querySelectorAll('[role="link"]')]; // LINKS 1: a name is a link in the sentence's own ink, no button
     expect(linked.map((b) => b.textContent)).toEqual(['Mira Vale', 'Mira Vale']);
     expect(container.textContent).toBe('Mira Vale and Bo Ash, then Mira Vale.Mira Vale Bo Ash');
     expect(container.querySelector('a').getAttribute('rel')).toContain('noopener');
@@ -136,7 +136,7 @@ describe('a house by the name its page prints', () => {
     const kit = { owner: true, hasPart: () => true, editOf: () => ({ html: 'Ask the Bakers.', font: 'lora', size: 'body', ink: 'ink' }) };
     const { container } = render(<DossierEntityContext.Provider value={{ index: buildDossierEntityIndex(record), navigateToEntity: () => {}, scope: null }}>
       <EditKitContext.Provider value={kit}><FieldWords part="part:overview.arrival" field={['arrivalScene']} /></EditKitContext.Provider></DossierEntityContext.Provider>);
-    expect([...container.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Bakers']);
+    expect([...container.querySelectorAll('[role="link"]')].map((b) => b.textContent)).toEqual(['Bakers']);
   });
 });
 

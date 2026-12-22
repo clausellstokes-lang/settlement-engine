@@ -87,10 +87,27 @@ chair's message: accents, ground, then the pushed tips of MERGE 1 and MERGE 2 as
 - phoneChromeFloor (4 cases), terrainReaderRouting (2), terrainReadSingleSource (GalleryDetail), partyLinkView (the control), launchLock.upsells (Import):
   files on the words base's list.
 
+## TESTS/SECURITY, RUN WHOLE ONCE ON THE JOINED COPY (394 files; every case ran; 45 red; NONE re-aimed by this lane)
+Read one by one; none was found where a page shows more than it should. Each red, by file, with its cause:
+- On the base's own list: `editKitCarryFold` 1, `veilMarksPerProducer` 2 (two call sites more), `townPagesConnectionsReaders` 1, `playerBookFeedAtRest` 1 (6 for 5),
+  `playerFilesAtRest` (f), `tieTextNamesNoWithheldTitle` 1, `traditionDescriptionSharedPage` 3 (one names the plain council, the chair's ruling on such names).
+- Ruled beforehand: `publicPayloadVeilTotality` 4, `editKitPage` 1 (`accountImportBody.js`), `editTabsAgreement` 3 (A13, A13 name, A14: the page's own words moved).
+- `makerImportCopy` (4), first met here: the copy is stored opened (`openSettlement`), the case measures the page by `normalizeSettlement`. On 82 settlements the copy names no
+  other power in the seat than the page. Old: `normalizeSettlement(page.data)`; asked for: `openSettlement(page.data)`.
+- `cardFocusReadsThePagePhone` 3: line 154 finds a person by the bare name; asked for: the desk's own line of KINDS. Run so: the click opens the card.
+- `gallery_privacy.contract` 1: the line on the chronicle as row 202 has it. `editTabsOverview` 1: the tension's words stand in the links' part (LINKS 2).
+- `customContentAdmissionAdversarial` 3: refused as before; the reason is one sentence now (rows 834, 1404 to 1448).
+- `allegianceVeil` 2, `showingKeepsToItsOwn` 6, `editTabsPowerNoShare` 1, `veilMarksOnPlayersPage` 2 (two readers of the print without an arm), `printedFiguresOnPlayersPage` 1
+  (`rumorLift.js`, `foldSeat.js`): the ground's government beside its power; the lines stand where they stood.
+- Samples that moved: `readersFaceHides` 1 (fewer settlements of the kind), `fractionalRosterPrints` (b), `dossierSearchWords` 1 (time).
+- `pgliteHookTimeoutRatchet` 1: `gallerySearchPlainLetters.pglite` (261's) boots without its guard of time.
+- A LIMIT OF THE SERVER, for the chair: `enginePostedLists` 2: a settlement forged with everything on holds 77 exports; its list is held to 60.
+
 ## THE END
 - Done: the counted guards; wiring census, sitemap, glossary (unchanged), presumption classes (shrunk), each by its own tool; the later words; the print's fifth argument
   (`cardPowerLine`), `galleryByMaker` through `withSummaries`, the two rows of `noGreenWords`, the Guide's controls.
-- Not yet: the clashing test files and `tests/security` in parts; `npm run build:edge-shared`, once, LAST (after the last cure of a source file).
+- `tests/security` whole, and the clashing files with those that name a clashed file, in parts.
+- Not yet: `npm run build:edge-shared`, once, LAST (after the last cure of a source file).
 
 ## WHERE TO GO ON
 - The two lines above, then one line to the chair.
