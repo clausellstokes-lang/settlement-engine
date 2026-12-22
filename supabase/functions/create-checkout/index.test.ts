@@ -883,3 +883,22 @@ scopedEnv.test('row 762: a buyer without an account keeps today\'s two addresses
   assertEquals(backOf(stripe.created[0], 'success_url'), ['/', 'success', 'single_dossier', true, null]);
   assertEquals(backOf(stripe.created[0], 'cancel_url'), ['/', 'cancelled', null, false, null]);
 });
+
+// SHEET 7, ROW 726: what a code that brought nothing is told, letter for letter; the purchase goes on either way.
+const CODE_ANSWERS: [string, Record<string, unknown> | null, { message: string } | null, string][] = [
+  ['used by this account', { ok: false, reason: 'already_used' }, null, 'This account has used that code.'],
+  ['not valid', { ok: false, reason: 'invalid_code' }, null, 'That code is not valid. Check it and try again.'],
+  ['a reservation that could not be read', null, { message: 'down' }, 'The code was not checked. Try again.'],
+];
+for (const [name, reservation, reserveError, notice] of CODE_ANSWERS) {
+  scopedEnv.test(`row 726: ${name}`, async () => {
+    const stripe = makeStripe();
+    const res = await handleCreateCheckout(
+      req({ product: 'credits_25', redeemCode: 'SFC-ONE' }, { Authorization: 'Bearer jwt' }),
+      { stripeClient: stripe.stripeClient, userClient: makeUserClient({ id: 'u1', email: 'u1@x.com' }), adminClient: makeRedeemAdminClient({ reservation, reserveError }).adminClient },
+    );
+    assertEquals(res.status, 200);
+    assertEquals(stripe.created.length, 1);
+    assertEquals((await res.json()).redeemNotice, notice);
+  });
+}

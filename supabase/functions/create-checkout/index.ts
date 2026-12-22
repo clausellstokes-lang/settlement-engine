@@ -586,7 +586,10 @@ export async function handleCreateCheckout(
           // caller's OWN prior redemption reads differently (truthful to the
           // one user it cannot leak to). mode_mismatch consumed NO redemption —
           // the code stays usable on the correct purchase type.
-          redeemNotice = reservation?.reason === 'already_used'
+          // A reservation that could not be read says nothing about the code.
+          redeemNotice = reserveErr
+            ? 'The code was not checked. Try again.'
+            : reservation?.reason === 'already_used'
             ? 'This account has used that code.'
             : reservation?.reason === 'mode_mismatch'
               ? 'That code does not apply to this type of purchase, so this purchase continues at the regular price.'
