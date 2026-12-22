@@ -9,7 +9,7 @@ import { WAITS_BEFORE_SUPPORT, endPaidReturn, paidReturn, tellPaidReturn } from 
 
 /**
  * @param {{ verifySession: (sessionId: string) => Promise<any>, store: any, toast: (t: { text: string, persistent: boolean, onPage?: string }|null) => void,
- *   stopped: () => boolean, words: { waiting: string, notYetConfirmed: (sessionId: string|null) => string, unconfirmed: string, unlocked: string } }} deps
+ *   stopped: () => boolean, words: { waiting: string, notYetConfirmed: string, unconfirmed: string, unlocked: string } }} deps
  */
 export async function awaitPaidPdf({ verifySession, store, toast, stopped, words }) {
   const sessionId = paidReturn()?.sessionId ?? null;
@@ -32,7 +32,7 @@ export async function awaitPaidPdf({ verifySession, store, toast, stopped, words
   if (!mark || mark.sessionId !== sessionId) { toast(null); return; } // signed out meanwhile
   if (outcome === OUTCOME.PROCESSING || (outcome === OUTCOME.FAILED && mark.paid)) {
     const runs = mark.runs + 1;
-    say(outcome === OUTCOME.PROCESSING && runs < WAITS_BEFORE_SUPPORT ? words.notYetConfirmed(sessionId) : words.unconfirmed, { runs, over: true });
+    say(outcome === OUTCOME.PROCESSING && runs < WAITS_BEFORE_SUPPORT ? words.notYetConfirmed : words.unconfirmed, { runs, over: true });
     return;
   }
   endPaidReturn();

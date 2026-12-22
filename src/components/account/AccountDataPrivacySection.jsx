@@ -342,7 +342,8 @@ export default function AccountDataPrivacySection({
       setImportResult(result);
       setImportStage('result');
     } catch (err) {
-      setImportError(err?.message || 'The import did not finish. Check your Library before you try again.');
+      console.error('[account] the import broke off:', err); // the program's own message is the log's, never the page's (row 1054)
+      setImportError(t('errors.importCommandFail'));
       setImportStage('result');
     } finally {
       setImportBusy(false);

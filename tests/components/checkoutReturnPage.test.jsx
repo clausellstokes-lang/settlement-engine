@@ -149,7 +149,7 @@ describe('a signed-in buyer comes back from the checkout', () => {
     stashPendingDossier({ name: 'Zq Old Town' }, 'o'.repeat(40));
     at('/?checkout=cancelled', 'generate');
     render(<App />);
-    expect(await screen.findByText('The settlement you were about to buy is back.')).toBeTruthy();
+    expect(await screen.findByText('The purchase was cancelled. Your settlement is back.')).toBeTruthy();
     expect(screen.queryByText(CANCELLED)).toBeNull(); // anchored: the other line is read above
   });
 });

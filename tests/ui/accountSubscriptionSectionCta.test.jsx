@@ -188,3 +188,20 @@ describe('AccountSubscriptionSection: beside "Manage subscription"', () => {
     expect(screen.getByRole('alert').parentElement.contains(screen.getByRole('button', { name: 'Manage subscription' }))).toBe(true);
   });
 });
+
+// Row 1015 of the second pass: a failed reading of the credits is said, never printed as nought.
+describe('AccountSubscriptionSection: the credits that were not read', () => {
+  const draw = (props) => render(<AccountSubscriptionSection {...BASE_PROPS} auth={{ tier: 'free' }} isElevated={false} onNavigatePricing={vi.fn()} {...props} />);
+  const SAID = 'Your credits did not load. Reload the page.';
+  test('no count was ever read and the reading failed: the sentence, and no figure', () => {
+    draw({ creditBalance: null, creditReadFailed: true });
+    const said = screen.getByRole('alert');
+    expect(said.textContent).toBe(SAID);
+    expect(said.parentElement.querySelector('.acct-list__value').textContent).toBe('');
+  });
+  test('the last count stays through a failed reading, and nothing is said', () => {
+    draw({ creditBalance: 12, creditReadFailed: true });
+    expect(screen.getByText('12')).toBeTruthy();
+    expect(screen.queryByText(SAID)).toBeNull(); // anchored: the count above
+  });
+});

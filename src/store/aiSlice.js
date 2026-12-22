@@ -33,6 +33,7 @@ import { persistSaveUpdate } from './campaignSliceShared.js';
 import { settlementFingerprint } from '../lib/settlementFingerprint.js';
 import { getAiCostForModel, isFastModelPreference } from '../config/pricing.js';
 import { freeNarrationModel, readFreeNarrationUnused } from '../lib/freeNarration.js';
+import { CREDITS_UNREAD } from './creditsSlice.js';
 import { track, EVENTS } from '../lib/analytics.js';
 // researchCapture.js is reached through import() only (captureAiPolished below), the house
 // idiom saveMoments.js / settlementRenameHelpers.js / canonLifecycleTelemetry.js already use.
@@ -301,14 +302,14 @@ export const createAiSlice = (set, get) => ({
     const runDailyLife = get().aiDailyLife;
     const cost = getAiCostForModel('narrative', modelPreference);
     const elevated = get().isElevated();
-    if (!elevated && creditBalance < cost) {
+    if (!elevated && (creditBalance == null || creditBalance < cost)) {
       // THE FREE FIRST NARRATION (MEND 2 (D)): the refusal gives way while the server's own mark says the account's free
       // one is unused and its model is a standard one. The server stays the judge: it claims it, or refuses by its price.
       const free = freeNarrationModel(modelPreference) && await readFreeNarrationUnused(get().auth?.user?.id);
       // The settlement changed, or another run began, while the mark was read: this press is over.
       if (get().aiLoading || get().settlement !== settlement) return;
       if (!free) {
-        set(state => { state.aiError = creditsShortWords(cost, state.creditBalance); });
+        set(state => { state.aiError = creditBalance == null ? CREDITS_UNREAD : creditsShortWords(cost, state.creditBalance); });
         track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: 'credits' });
         return;
       }
@@ -655,8 +656,8 @@ export const createAiSlice = (set, get) => ({
     const modelPreference = get().auth?.modelPreference;
     const cost = getAiCostForModel('progression', modelPreference);
     const elevated = get().isElevated();
-    if (!elevated && creditBalance < cost) {
-      set(state => { state.aiError = creditsShortWords(cost, state.creditBalance); });
+    if (!elevated && (creditBalance == null || creditBalance < cost)) {
+      set(state => { state.aiError = creditBalance == null ? CREDITS_UNREAD : creditsShortWords(cost, state.creditBalance); });
       track(EVENTS.AI_GENERATION_FAILED, { type: 'progression', error_kind: 'credits' });
       return;
     }

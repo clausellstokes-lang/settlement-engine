@@ -196,20 +196,17 @@ export default function ContentDefinitionHistory({ category, item }) {
     try {
       const next = await listRevisions(definitionId);
       if (!Array.isArray(next)) {
-        throw new Error(t('errors.customContentHistoryInvalid'));
+        throw new Error('history_invalid');
       }
       setRevisions(next);
       setLoaded(true);
       const noun = next.length === 1 ? 'version' : 'versions';
       setStatus(`Loaded ${next.length} immutable ${noun}.`);
       return next;
-    } catch (loadError) {
+    } catch (dropped) {
+      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
       setLoaded(false);
-      setError(
-        loadError instanceof Error
-          ? loadError.message
-          : t('errors.customContentHistoryLoadFail'),
-      );
+      setError(t('errors.customContentHistoryLoadFail'));
       return [];
     } finally {
       setLoading(false);
@@ -238,7 +235,7 @@ export default function ContentDefinitionHistory({ category, item }) {
       if (!receiptIsConfirmed(receipt)) {
         setError(readableFailure(
           receipt,
-          t('errors.customContentRevisionRestoreUnconfirmed'),
+          t('errors.customContentVersionRestoreFail'),
         ));
         return;
       }
@@ -254,15 +251,13 @@ export default function ContentDefinitionHistory({ category, item }) {
         if (!Array.isArray(next)) throw new Error();
         setRevisions(next);
         setLoaded(true);
-      } catch {
+      } catch (dropped) {
+        console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
         setError(t('errors.customContentHistoryRefreshFail'));
       }
-    } catch (rollbackError) {
-      setError(
-        rollbackError instanceof Error
-          ? rollbackError.message
-          : t('errors.customContentRevisionRestoreFail'),
-      );
+    } catch (dropped) {
+      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
+      setError(t('errors.customContentVersionRestoreFail'));
     } finally {
       setRollbackBusy(false);
     }

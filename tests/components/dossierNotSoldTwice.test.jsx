@@ -8,12 +8,12 @@ import React from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
-const N = vi.hoisted(() => ({ held: false, asks: 0, refusal: 'already_entitled', hold: null }));
+const N = vi.hoisted(() => ({ held: false, asks: 0, refusal: 'already_entitled', hold: null, fails: false }));
 vi.mock('../../src/lib/supabase.js', async (importOriginal) => ({
   ...(await importOriginal()), isConfigured: true,
   supabase: {
     auth: { getSession: async () => ({ data: { session: { user: { id: 'u1' } } } }), getUser: async () => ({ data: { user: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },
-    rpc: async (fn) => { if (fn !== 'has_dossier_entitlement') return { data: null, error: null }; N.asks += 1; const held = N.held; await N.hold; return { data: held, error: null }; },
+    rpc: async (fn) => { if (fn !== 'has_dossier_entitlement') return { data: null, error: null }; N.asks += 1; const held = N.held; await N.hold; return N.fails ? { data: null, error: { message: 'offline' } } : { data: held, error: null }; },
     functions: { invoke: async () => ({ data: null, error: { context: new Response(JSON.stringify({ error: N.refusal }), { status: 409 }) } }) },
   },
 }));
@@ -32,13 +32,13 @@ const TOWN = generateSettlementPipeline({ settType: 'village', culture: 'germani
 const rights = () => useStore.getState().dossierEntitlements;
 beforeAll(async () => { await preloadCampaignRuntimeForStore(useStore); });
 beforeEach(() => {
-  Object.assign(N, { held: false, asks: 0, refusal: 'already_entitled', hold: null });
+  Object.assign(N, { held: false, asks: 0, refusal: 'already_entitled', hold: null, fails: false });
   endPaidReturn(); notePaidFor(null);
   useStore.setState((s) => ({ dossierEntitlements: {}, auth: { ...s.auth, tier: 'free', role: 'user', user: { id: 'u1' } } }));
 });
 afterEach(cleanup);
 const WAITS = 'Confirming your purchase…';
-const LATE = 'Payment received, not yet confirmed. Reload later (ref cs_1).';
+const LATE = 'Your purchase is not confirmed yet. Reload the page later. If nothing has changed, send your Stripe receipt through Support.';
 const NOT_YET = 'Your purchase is not confirmed yet'; // RE-AIMED: sheet 7, row 763
 const visit = () => render(<BuyThisDossier settlement={{ name: 'Zq Ford' }} saveId="s1" />);
 
@@ -55,6 +55,7 @@ describe('one settlement\'s PDF is sold once', () => {
   });
 
   it('the question closes itself once the right is held, and never prints the code', async () => {
+    useStore.setState({ dossierEntitlements: { s1: false } }); // read, and a "no" (row 1036: nothing is offered unread)
     const onClose = vi.fn();
     render(<ExportUnlockDialog open saveId="s1" onClose={onClose} />);
     fireEvent.click(screen.getByRole('button', { name: /continue to checkout/i }));
@@ -70,6 +71,7 @@ describe('one settlement\'s PDF is sold once', () => {
   // RE-AIMED (sheet 7, row 757): any other refusal prints the page's own line; the program's message never reaches the reader.
   it.each(['Zq other refusal', 'No checkout URL returned', 'You must be signed in to purchase'])('any other refusal, "%s": the page\'s line, never the program\'s', async (refusal) => {
     N.refusal = refusal;
+    useStore.setState({ dossierEntitlements: { s1: false } });
     render(<ExportUnlockDialog open saveId="s1" onClose={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: /continue to checkout/i }));
     expect(await screen.findByText('Checkout could not start. Try again.')).toBeTruthy();
@@ -118,11 +120,47 @@ describe('no second purchase while the first is still arriving (unit (O))', () =
     expect(screen.queryAllByRole('button', { name: NOT_YET })).toEqual([]); // anchored: the line above
   }, 60000);
 
-  it('signed out, the mark ends: it is its buyer\'s alone', () => {
+  it('signed out, the mark ends: it is its buyer\'s alone', async () => {
     startPaidReturn('cs_1', WAITS);
     useStore.getState().clearAuth();
     render(<ExportUnlockDialog open saveId="s1" onClose={() => {}} />);
-    expect(button(/continue to checkout/i)).toBeTruthy();
+    expect(await screen.findByRole('button', { name: /continue to checkout/i })).toBeTruthy();
+  });
+});
+
+describe('nothing is offered until the right is read (the second pass, row 1036)', () => {
+  const SAID = 'Your purchases did not load. Reload the page.';
+  it('a failed reading: the sentence in the place of the offer, on the question and on the control, and no export', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    N.fails = true;
+    render(<ExportUnlockDialog open saveId="s1" onClose={() => {}} />);
+    expect(await screen.findByRole('heading', { name: SAID })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /continue to checkout/i })).toBeNull(); // anchored: the sentence above
+    expect(document.body.textContent).not.toContain('$'); // anchored: the sentence above
+    expect(rights()).toEqual({ s1: null });
+    cleanup();
+    visit();
+    expect(screen.getByRole('alert').textContent).toBe(SAID);
+    expect(screen.queryByRole('button')).toBeNull(); // anchored: the sentence above
+    N.fails = false;
+    await act(() => useStore.getState().refreshDossierEntitlement('s1'));
+    expect(screen.getByRole('button', { name: /unlock/i })).toBeTruthy();
+    vi.restoreAllMocks();
+  });
+
+  it('while the question is out nothing is offered; a right that was read stays through a failed reading', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    let answer; N.hold = new Promise((go) => { answer = go; });
+    render(<ExportUnlockDialog open saveId="s1" onClose={() => {}} />);
+    await waitFor(() => expect(N.asks).toBe(1));
+    expect(document.body.textContent).toBe('');
+    answer();
+    expect(await screen.findByRole('button', { name: /continue to checkout/i })).toBeTruthy();
+    useStore.setState({ dossierEntitlements: { s1: true } });
+    N.fails = true;
+    await act(() => useStore.getState().refreshDossierEntitlement('s1'));
+    expect(rights()).toEqual({ s1: true });
+    vi.restoreAllMocks();
   });
 });
 

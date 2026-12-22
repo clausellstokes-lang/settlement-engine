@@ -90,6 +90,7 @@ const SECTION_HEADINGS = {
 export default function AccountPage({ onNavigateAdmin, routeSection, routeMessageId }) {
   const auth = useStore(s => s.auth);
   const creditBalance = useStore(s => s.creditBalance);
+  const creditReadFailed = useStore(s => s.creditReadFailed);
   const isElevated = useStore(s => s.isElevated());
   // The support desk (T9) is not staff, but /admin admits it; the nav offers it
   // the door so it is reachable without typing the address.
@@ -451,6 +452,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
             auth={auth}
             isElevated={isElevated}
             creditBalance={creditBalance}
+            creditReadFailed={creditReadFailed}
             activeSaves={activeSaves}
             inactiveSaves={inactiveSaves}
             maxSaves={maxSaves}

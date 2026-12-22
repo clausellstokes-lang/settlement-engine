@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ConfirmDialog } from '../primitives/Dialog.jsx';
+import { ChoiceDialog, ConfirmDialog } from '../primitives/Dialog.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { startCheckout } from '../../lib/stripe.js';
 import { createDossierCheckoutToken } from '../../lib/pendingDossier.js';
@@ -40,7 +40,9 @@ export default function ExportUnlockDialog({ open, saveId, onClose }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const refreshDossierEntitlement = useStore(s => s.refreshDossierEntitlement);
-  const held = useStore(s => (saveId ? s.dossierEntitlements?.[saveId] === true : false));
+  const right = useStore(s => (saveId ? s.dossierEntitlements?.[saveId] : false)); // undefined: not read yet; null: the reading failed
+  const held = right === true;
+  useEffect(() => { if (open && right === undefined) refreshDossierEntitlement?.(saveId); }, [open, right, saveId, refreshDossierEntitlement]);
   useEffect(() => { if (open && held) onClose?.(); }, [open, held, onClose]);
   const paid = usePaidReturn(saveId);
   // Pre-launch lockout (lib/launchGate.js): "Continue to checkout" renders disabled
@@ -80,6 +82,20 @@ export default function ExportUnlockDialog({ open, saveId, onClose }) {
         cancelLabel={t('dossierExport.buySaved.dismiss')}
         confirmDisabled={!paid.over}
         onConfirm={checkAgain}
+        onCancel={() => onClose?.()}
+      />
+    );
+  }
+
+  // NOTHING IS OFFERED UNTIL THE RIGHT IS READ (row 1036): a person who has paid is never asked to pay again.
+  if (right === undefined) return null;
+  if (right === null) {
+    return (
+      <ChoiceDialog
+        open={open}
+        tone="default"
+        title={t('dossierExport.buySaved.unread')}
+        cancelLabel={t('dossierExport.buySaved.dismiss')}
         onCancel={() => onClose?.()}
       />
     );

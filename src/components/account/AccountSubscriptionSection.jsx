@@ -11,6 +11,7 @@
 import { lazy as _lazy, Suspense as _Suspense, useEffect, useState } from 'react';
 import { getTierDisplayName } from '../../config/pricing.js';
 import { isConfigured, supabase } from '../../lib/supabase.js';
+import { CREDITS_UNREAD } from '../../store/creditsSlice.js';
 import { t } from '../../copy/index.js';
 import { BODY, MUTED, serif_, SP, FS, swatch, AMBER } from '../theme.js';
 import Section from './AccountSection.jsx';
@@ -28,6 +29,7 @@ export default function AccountSubscriptionSection({
   auth,
   isElevated,
   creditBalance,
+  creditReadFailed = false,
   activeSaves,
   inactiveSaves,
   maxSaves,
@@ -113,6 +115,9 @@ export default function AccountSubscriptionSection({
               {isElevated ? '\u221E' : creditBalance}
             </div>
           </div>
+          {!isElevated && creditBalance == null && creditReadFailed && (
+            <div role="alert" className="acct-list__note" style={{ color: swatch['#3A2F18'] }}>{CREDITS_UNREAD}</div>
+          )}
           {/* Packs are sold on the Pricing page and nowhere else: one press leads there, once purchases open (row 968). */}
           {!isElevated && purchasesAreOpen && (
             <div className="acct-list__note">

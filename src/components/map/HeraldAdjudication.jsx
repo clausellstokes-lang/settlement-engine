@@ -453,7 +453,7 @@ export default function HeraldAdjudication({
       if (!updated) {
         setActionError(canonicalMode
           ? 'No decision was recorded. The proposal changed or became unavailable before this action landed.'
-          : t('errors.proposalUpdateFail'));
+          : t('errors.decisionChanged'));
         return;
       }
       if (!canonicalMode) return;
@@ -483,7 +483,7 @@ export default function HeraldAdjudication({
         return next;
       });
     } catch {
-      setActionError(t('errors.proposalUpdateFail'));
+      setActionError(t('errors.answerNotRecorded'));
     } finally {
       setBusyProposalId(null);
     }
@@ -510,10 +510,10 @@ export default function HeraldAdjudication({
       const decisions = {};
       for (const id of dismissedMajorIds) decisions[String(id)] = { decision: 'dismissed' };
       const result = await resolveIntervalMajors(campaign.id, decisions);
-      if (result && result.ok === false) setActionError(t('errors.realmContinueFail'));
+      if (result && result.ok === false) setActionError(t('errors.advanceContinueFail'));
       else setDismissedMajorIds(new Set());
     } catch {
-      setActionError(t('errors.resumeFail'));
+      setActionError(t('errors.advanceContinueFail'));
     } finally {
       setResumeBusy(false);
     }

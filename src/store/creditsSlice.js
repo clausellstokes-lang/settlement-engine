@@ -51,21 +51,28 @@ export const CREDIT_COSTS = new Proxy({}, {
   },
 });
 
+/** What a page says where a reading of the credits failed and no count was ever read (row 1015). */
+export const CREDITS_UNREAD = 'Your credits did not load. Reload the page.';
+
 export const createCreditsSlice = (set, get) => ({
   // ── State ──────────────────────────────────────────────────────────────────
-  creditBalance:     0,         // current credit balance (mirrors the server)
+  creditBalance:     null,      // current credit balance (mirrors the server); null until one is read (row 1015)
+  creditReadFailed:  false,     // the last reading failed; a page says so only where no count was ever read
 
   // ── Actions ────────────────────────────────────────────────────────────────
   // THE ONLY WRITER of creditBalance, and it writes what the server said. See the
   // retirement note in the slice docstring for why there is no local debit/credit.
-  setCreditBalance: (balance) =>
-    set(state => { state.creditBalance = balance; }),
+  setCreditBalance: (balance, { failed = false } = {}) =>
+    set(state => {
+      if (failed) { state.creditReadFailed = true; return; } // the last count that was read stays
+      state.creditBalance = balance; state.creditReadFailed = false;
+    }),
 
   /** Pre-flight check: can the user afford this AI feature? */
   canAfford: (feature) => {
     if (get().isElevated()) return true;
     const cost = getAiCostForModel(feature, get().auth?.modelPreference);
-    return get().creditBalance >= cost;
+    return get().creditBalance != null && get().creditBalance >= cost;
   },
 
   /** Get the cost for a specific feature. */

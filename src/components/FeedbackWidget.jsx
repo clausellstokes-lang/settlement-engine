@@ -23,6 +23,9 @@
  * sheet: no corner layer, no dialog, no torn paper, no Close (the way back is the page's). Self-contained (reads the
  * store, owns its submit state). Styling uses this tree's theme vocabulary only — no new raw colors.
  */
+import '../styles/siteGrammar.css';
+import '../styles/siteWash.css';
+import '../styles/wash/wash-terms.css'; // the paper its row of config/pageBackgrounds.js names (row 1010)
 import { t } from '../copy/index.js';
 import { SUPPORT_EMAIL, supportMailto } from '../copy/support.js';
 import { viewToPath } from '../lib/routes.js';
@@ -114,7 +117,7 @@ export default function FeedbackWidget() {
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: SP.sm, padding: SP.md }}>
           <Check size={28} color={swatch.success} />
           <div style={{ fontSize: FS.sm, color: BODY, textAlign: 'center', lineHeight: 1.5 }}>
-            Message sent.
+            Message sent. Support answers in Account, under “Support”, and an email tells you when it has.
           </div>
           <Button variant="secondary" size="sm" onClick={reset}>Send another</Button>
         </div>
@@ -145,7 +148,7 @@ export default function FeedbackWidget() {
 
           {generationRef && (
             <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], lineHeight: 1.5 }}>
-              Sent with a reference to the settlement you are viewing.
+              Sent with a reference to the settlement you last opened.
             </div>
           )}
 

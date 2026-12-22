@@ -31,13 +31,13 @@ export const ROWS = [
   ['RULED-9', 'RT1', 'src/components/pageFailedCopy.js', '<h2>Render Error</h2>', "heading: 'This page could not be shown',"],
   ['RULED-9', 'RT3', 'src/components/pageFailedCopy.js', 'Reload the page to try again.', null],
   ['RULED-9', 'LD2', 'src/components/primitives/AvailableAtLaunchDialog.jsx', 'your settlement is saved and will be ready', "'Exports open at launch. Your saved work stays in your Library.'"],
-  ['RULED-9', 'SE1', 'src/components/SessionEvictedBanner.jsx', 'another device. Your work is saved.', 'Unsaved work stays only while this page is open.'], // re-pointed by ENGINE-CURE 8 (B3-1): the owner's new row beside SE1; STRICT J 1, row 53 (the chair, 04:17 UTC)
-  ['RULED-9', 'CS1', 'src/components/CampaignSyncBanner.jsx', "'Saving your changes to the cloud…'", "'Saving changes…'"],
-  ['RULED-9', 'CS2', 'src/components/CampaignSyncBanner.jsx', "'Some changes could not be saved to the cloud.'", "'Some changes could not be saved to your account.'"],
-  ['RULED-9', 'CS3', 'src/components/CampaignSyncBanner.jsx', '`${syncing} syncing`', '`${failed} not saved`'],
-  ['RULED-9', 'CS4', 'src/store/campaignEntryReporting.js', 'They are applied locally but may not persist', "'Some changes could not be saved to your account. '\n  + 'Check your connection, then try again.'"], // STRICT J 1, row 136
-  ['RULED-9', 'CS5', 'src/store/campaignLoadSession.js', 'Campaign data could not be safely loaded.', "'Your campaigns could not be loaded. Check your connection, then try again.'"], // STRICT J 1, row 137
-  ['RULED-9', 'CS6', 'src/components/CampaignSyncBanner.jsx', 'Dismiss cloud-sync warning', 'label="Dismiss"'], // STRICT J 1, row 52
+  ['RULED-9', 'SE1', 'src/components/SessionEvictedBanner.jsx', 'Unsaved work stays only while this page is open.', 'To keep unsaved work, leave this page open and sign in here with your password,'], // re-pointed by ENGINE-CURE 8 (B3-1): the owner's new row beside SE1; STRICT J 1, row 53 (the chair, 04:17 UTC)
+  ['RULED-9', 'CS1', 'src/components/CampaignSyncBanner.jsx', "'Saving changes…'", '`Saving ${changes(syncing)}…`'],
+  ['RULED-9', 'CS2', 'src/components/CampaignSyncBanner.jsx', "'Some changes could not be saved to your account.'", 'not saved to your account. Check your connection, then try again.`'],
+  ['RULED-9', 'CS3', 'src/components/CampaignSyncBanner.jsx', '`${failed} not saved`', '`${changes(failed)} '],
+  ['RULED-9', 'CS4', 'src/store/campaignEntryReporting.js', 'could not be saved to your account', "'Some changes were not saved to your account. '\n  + 'Check your connection, then try again.'"], // STRICT J 1, row 136
+  ['RULED-9', 'CS5', 'src/store/campaignLoadSession.js', 'Your campaigns could not be loaded.', "'Your campaigns did not load. Check your connection, then try again.'"], // STRICT J 1, row 137
+  ['RULED-9', 'CS6', 'src/components/SiteNotices.jsx', 'Dismiss cloud-sync warning', '              Dismiss\n'], // STRICT J 1, row 52
   ['RULED-9', 'EA3', 'src/components/surveyor/surveyorPanelKit.jsx', '>Early access</Badge>', '>In testing</Badge>'],
   // RULED-7: the Library and the DM Screen.
   ['RULED-7', 'N1', 'src/lib/routes.js', "title: 'Your Library'", "path: '/settlements',           title: 'Library',"],
@@ -55,7 +55,7 @@ export const ROWS = [
   ['RULED-7', 'T11', 'src/components/library/LibraryToolbar.jsx', '` · ${activeFilterCount} filter', '`, ${activeFilterCount} filter'],
   ['RULED-7', 'S4', 'src/copy/en.js', 'after freeing one of your three free slots', "'You have 3 active settlements, the limit. Delete one, then reactivate this one.'"],
   ['RULED-7', 'S5', 'src/copy/en.js', 'Your three free settlement slots are already active.', "'You have 3 active settlements, the limit. Delete one, then try again.'"],
-  ['RULED-7', 'S6', 'src/copy/en.js', "'That settlement could not be reactivated.'", "'That settlement could not be reactivated. Try again.'"],
+  ['RULED-7', 'S6', 'src/copy/en.js', "'That settlement could not be reactivated. Try again.'", "'That settlement was not reactivated. Try again.'"],
   ['RULED-7', 'C6', 'src/components/settlements/SettlementCard.jsx', 'Free a slot or Upgrade', "fontWeight:700, flexWrap: purchasesAreOpen ? undefined : 'wrap' }}>\n                  Upgrade\n"],
   ['RULED-7', 'C7', 'src/components/settlements/SettlementCard.jsx', "'Restoring...'", "'Reactivating…'"],
   ['RULED-7', 'C8', 'src/components/settlements/SettlementCard.jsx', 'yours to keep even while frozen', null],
@@ -249,9 +249,9 @@ export const ROWS = [
   // unit's other lines, by the census row's id.
   ['PLAIN-REST-1', '400', 'src/components/FeedbackWidget.jsx', 'Thank you. Your note was sent.', 'Message sent.'],
   ['PLAIN-REST-1', '402', 'src/components/FeedbackWidget.jsx', 'Tell us what you found, or ask a question.', null],
-  ['PLAIN-REST-1', '7', 'src/App.jsx', 'Refresh in a minute', 'Payment received, not yet confirmed. Reload later'], // STRICT J 1, the chair's ruling of 05:36 UTC
-  ['PLAIN-REST-1', '8637', 'src/copy/en.js', 'The generator on the server has moved on from this page', "body:   'This page is out of date. Reload the page.',"],
-  ['PLAIN-REST-1', '8648', 'src/copy/en.js', 'Nothing is missing from your account', "body:   'The admin panel is open to the team only.',"], // STRICT J 1, row 88
+  ['PLAIN-REST-1', '7', 'src/App.jsx', 'Payment received, not yet confirmed. Reload later', 'Your purchase is not confirmed yet. Reload the page later. If nothing has changed, send your Stripe receipt through Support.'], // STRICT J 1; re-aimed by the second pass, row 1014
+  ['PLAIN-REST-1', '8637', 'src/copy/en.js', 'This page is out of date', "body:   'SettlementForge was updated. Reload the page.',"], // re-aimed: the second pass, row 1027
+  ['PLAIN-REST-1', '8648', 'src/copy/en.js', 'Nothing is missing from your account', "body:   'Only the SettlementForge team can open this page.',"], // re-aimed: the second pass, row 1017
   ['PLAIN-REST-1', '9057', 'src/copy/en.js', "inputLabel:   'Jump to a page, a settlement, or a figure'", "inputLabel:   'Go to a page, a settlement or an NPC',"], // STRICT J 1, row 56
   ['PLAIN-REST-1', '9058', 'src/copy/en.js', "placeholder:  'Jump to a page, a settlement, or a figure…'", "placeholder:  'Search this site: Gallery',"], // STRICT J 1, row 57
   ['PLAIN-REST-1', '9062', 'src/copy/en.js', 'Nothing by that name in this realm.', "emptyNoMatch: 'No page, settlement or NPC by that name.',"],

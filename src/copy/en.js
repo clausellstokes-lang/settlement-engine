@@ -163,7 +163,7 @@ export const en = Object.freeze({
     },
     // Clerk's-note rubric heads (Deep Craft cluster 1 — the apparatus voice).
     notes: {
-      errorRubric: 'Forging failed',
+      errorRubric: 'Not forged',
     },
     // Mode selector (migrated from copy/strings.js `generate.*`). One verb per
     // action class: Forge (first generation) / Reforge (regenerate). "Draft" is
@@ -386,44 +386,27 @@ export const en = Object.freeze({
   // have their words in `errors.*`, written for exactly them and pinned by the
   // error-copy register. Those reasons point at the existing key instead of restating
   // it; the walker follows the pointer and proves it resolves.
-  // ⛔ `{sizes}` IS SUPPLIED BY THE NOTICE, NOT BY THE GATE (the owner, 2026-09-19).
-  // Two of these sentences typed the sizes a sign-in unlocks and so carried the same
-  // stale list the hero did. primitives/RefusalNotice.jsx's `refusalCopy` injects
-  // config/tierFacts.js signInUnlocksSizes() as a DEFAULT var for every reason, so a
-  // refusal can name them without its raiser having to know the ladder — and a raiser
-  // that passes its own `sizes` still wins, because the gate's facts beat a default.
+  // ⛔ A SIZE STANDS IN SMALL LETTERS INSIDE ITS SENTENCE, and every size of the ladder takes "a" (the second pass, row
+  // 1034; store/settlementGenerateAction.js hands it so). "Any size" is what a free account reaches; the tests hold it.
   refusals: {
     dailyCap: {
       rubric: 'Daily limit reached',
-      body:   'Sign in with a free account to keep forging and to reach {sizes}.',
+      body:   'Sign in with a free account to keep forging, in any size.',
     },
-    // ⛔ "THIS ACCOUNT" WAS SAID TO A VISITOR WITH NO ACCOUNT (REVIEW-P F13). The
-    // 2026-09-20 anonymous walk forked the Black Crag sample and was told "A City is
-    // past what THIS ACCOUNT forges" — a sentence that names a thing the reader does
-    // not have, on the one surface whose next clause is an invitation to make one.
-    // `{holder}` is the same class of fact as `{size}` and `{max}`: measured at the
-    // gate, which is the only place the tier is known, and derived in ONE home
-    // (config/tierFacts.js accountHolderPhrase) so the two phrasings cannot drift.
+    // The sentence names nobody's account (REVIEW-P F13): it says what the size needs.
     tier: {
-      rubric: 'Size limit reached',
-      body:   'A {size} is past what {holder} forges; it reaches up to a {max}. Sign in with a free account to reach {sizes}.',
+      rubric: 'Size needs an account',
+      body:   'A {size} needs an account. Without one you can forge a town. Sign in with a free account to forge any size.',
     },
-    // ⛔ THE FLOOR IS NOT THE CEILING, AND THE CEILING'S SENTENCE WAS FALSE ON IT
-    // (§934.34). `isTierAllowed` refuses a RANGE; for a thorpe at an anonymous visitor
-    // the refusal came from the FLOOR and the copy raised was `tier`, which reads "A
-    // Thorpe is past what this account forges; it reaches up to a Town". Its own reason,
-    // its own sentence: what this size costs is an account, not an upgrade, and the
-    // floor is named so the reader knows where the forge starts without one.
+    // The floor's own reason (§934.34); its sentence is the ceiling's since row 1034, for it is true of both.
     tierTooSmall: {
       rubric: 'Size needs an account',
-      body:   'A {size} takes an account. Without one the forge starts at a {min}. Sign in with a free account to reach {sizes}.',
+      body:   'A {size} needs an account. Without one you can forge a town. Sign in with a free account to forge any size.',
     },
-    // The SAME "this account" defect as `tier` above, reached by the other door: this
-    // is the sentence an anonymous visitor meets when a 'random' roll lands over the
-    // ceiling, so it is cured in the same edit rather than left as the next lane's find.
+    // The size a 'random' roll landed on, over the ceiling.
     resolvedTier: {
-      rubric: 'Size limit reached',
-      body:   'The random size came out a {size}, past what {holder} forges, so it was not kept. Pick a size, or sign in with a free account to reach every size.',
+      rubric: 'Size needs an account',
+      body:   'The random size came out a {size}, and a {size} needs an account. Sign in with a free account to forge any size.',
     },
     generationFailed: {
       rubric:  'Not forged',
@@ -437,7 +420,7 @@ export const en = Object.freeze({
     // server no longer serves. The error and its one cure, the reload (ENGINE-3).
     engineVersionRetired: {
       rubric: 'Not forged',
-      body:   'This page is out of date. Reload the page.',
+      body:   'SettlementForge was updated. Reload the page.',
     },
     // The engine service's rate guard answered 429 (remote-path R3). A limit, not a fault:
     // waiting cures it, and no clock time is promised (the client cannot tell which window).
@@ -445,7 +428,7 @@ export const en = Object.freeze({
     // by address, and behind a shared address other people can spend the limit.
     engineRateLimited: {
       rubric: 'Forge limit reached',
-      body:   'The forge has made as many settlements from here as it allows for now. Wait a while, then forge again.',
+      body:   'Too many settlements were forged from here. Wait a while, then forge again.',
     },
     // The engine service could not be reached: a network failure, a server fault, or a build
     // with no service configured (remote-path R3). The connection first. No "nothing was lost"
@@ -462,12 +445,12 @@ export const en = Object.freeze({
     // content, campaign); RefusalNotice resolves them and joins them with `join`.
     engineUnsupported: {
       rubric: 'Not forged',
-      body:   'A settlement cannot be forged {what}.',
+      body:   'A settlement cannot be forged {what} yet. Leave that out, then forge again.',
       join:   ' and ',
       what: {
-        neighbour: 'with a neighbour active',
+        neighbour: 'with a neighbour',
         customContent: 'with your custom content',
-        campaign: 'inside a campaign',
+        campaign: 'in a campaign',
       },
     },
     // A section re-roll the engine service refused for its size (ENGINE-CURE 3, the chair's T-3).
@@ -476,21 +459,21 @@ export const en = Object.freeze({
     // No figure and no code. The owner's to veto.
     rerollTooLarge: {
       rubric: 'Too large to regenerate',
-      body:   'This settlement is too large for the forge to regenerate, so it is unchanged. A second try meets the same limit.',
+      body:   'The settlement is unchanged. Trying again meets the same limit.',
     },
     // Any other failure of a section re-roll through the engine service (ENGINE-CURE 3): another
     // refusal, a reply that could not be read. Before this the re-roll said nothing at all. The
     // settlement is unchanged (the lane writes nothing before the reply is in hand).
     rerollFailed: {
-      rubric: 'Reroll failed',
-      body:   'That section was not regenerated, so the settlement is unchanged. Try again.',
+      rubric: 'Not regenerated',
+      body:   'The settlement is unchanged. Try again.',
     },
     // No price: the admin panel is not sold, so this sentence must not read as an
     // upgrade prompt. It says whose page it is; StaffOnlyPage ends it with one link
     // onward to Create (the chair's ruling on P27, 2026-12-06).
     staffOnly: {
-      rubric: 'Not this account',
-      body:   'The admin panel is open to the team only.',
+      rubric: 'Admin panel',
+      body:   'Only the SettlementForge team can open this page.',
     },
     // ⛔ THE PRE-GENERATION OPTIONS ARE AN ACCOUNT'S (the owner, §934.34: "only hamlet,
     // village, and town can be accessed without signing in and only with everything on
@@ -498,8 +481,8 @@ export const en = Object.freeze({
     // sentence beside them. `{sizes}` comes from the same derivation every other unlock
     // sentence reads, so the two halves of the offer cannot drift.
     preGenLocked: {
-      rubric: 'Everything on random',
-      body:   'Without an account, every settlement is a town with every dial rolled. To name it, set its dials and reach {sizes}, sign in with a free account.',
+      rubric: 'These options need an account',
+      body:   'Without one, every settlement is a town left to chance. To name it, shape it and choose any size, sign in with a free account.',
     },
     // ⛔ THE REALM LEAVES THE PHONE (the owner, ODQ §934.26). The first sentence is the
     // owner's own words. The second is the DOOR — the gate law's "every gate ends in an
@@ -533,11 +516,11 @@ export const en = Object.freeze({
     // the re-roll's outcomes differ, so each has its own. The owner's to veto (wave 0).
     accountInactiveForge: {
       rubric: 'Account not active',
-      body:   'The forge needs an active account, so no settlement was made.',
+      body:   'No settlement was made. If this is wrong, write to Support.',
     },
     accountInactiveReroll: {
       rubric: 'Account not active',
-      body:   'The forge needs an active account, so the settlement is unchanged.',
+      body:   'The settlement is unchanged. If this is wrong, write to Support.',
     },
     // ── end of the block
   },
@@ -750,7 +733,7 @@ export const en = Object.freeze({
     freeHint:     'Your first narration is free.',
     // Regenerate verbs (migrated from copy/strings.js `ai.*`).
     regenerateCta:  'Narrate again',
-    regenerateHint: '{cost} credits · replaces the prose',
+    regenerateHint: '{cost} credits · replaces the narration',
   },
 
   // ── THE ONE DOOR (C13) — the single Surveyor entry + the proposal register ─
@@ -1117,19 +1100,19 @@ export const en = Object.freeze({
     aiModelSaveFail: 'Your AI model was not saved. Try again.',
     billingOpenFail: 'The billing page did not open. Try again, or write to Support.',
     saveFailed:   'Not saved. Your work is still on screen. Try again.',
-    libraryFull:  'The Library is full. Delete a saved settlement or change your plan.',
+    libraryFull:  'The Library is full. Delete a saved settlement, then save again.',
     loadFailed:   'That dossier could not be loaded. Reload the page.',
     generateFail: 'Try again.',
     aiUnavailable: 'The Surveyor is unavailable. Wait a while, then try again.',
     // Vision V-H (R-23): user-facing failure copy routed off component literals
     // into the register, so failures speak in one voice and the i18n door stays open.
-    forgeStart:        'The settlement could not be forged. Try again.',
+    forgeStart:        'Try again.',
     // lib/staleDeploy.js: a tab left open across a deploy. forgeUpdated replaces
     // forgeStart when the failure was a chunk of the previous build (HomeHero is lazy,
     // so the register is loaded there; the EAGER notice keeps its own literals).
     forgeUpdated:      'SettlementForge was updated. Reload the page.',
-    realmSlots:        'There aren’t enough free save slots for a realm this size. Clear a few, then try again.',
-    realmBuild:        'The realm didn’t come together this time. Try once more.',
+    realmSlots:        'The Library has no room for a realm this size. Delete some settlements, then try again.',
+    realmBuild:        'The realm was not built. Try again.',
     mapExport:         'The map could not be exported. Try again.',
     prefSave:          'That preference was not saved. Try again.',
     galleryCollection: 'This collection could not be shown.',
@@ -1137,18 +1120,16 @@ export const en = Object.freeze({
     galleryView:       'The Gallery could not be shown.',
     // Fold seams (quintuple fold): literals migrated off components so the
     // error-copy ratchet (tests/lint/errorCopyBaseline.test.js) stays honest.
-    chronicleFail:      'The chronicler set down the pen before this entry was ready. Try once more.',
-    corpusDeclined:     'The draft was declined.',
-    corpusEmpty:        'The draft produced no usable prose to stage.',
-    corpusUnavailable:  'The Corpus Factory draft is unavailable right now.',
+    chronicleFail:      'The chronicle was not written. Try again.',
+    corpusDeclined:     'No lines were drafted. Try again.',
+    corpusEmpty:        'No lines were drafted. Describe them in other words, then try again.',
     // Vision V-N (V-26a): the Interview follow-on surfaces its transport failure through
     // the register (the setPendingError path), one voice with the analyst's sibling.
-    interviewUnavailable: 'No interview can be taken down right now. Try again in a little while.',
+    interviewUnavailable: 'The question was not answered. Try again.',
     // SB5 (error-copy burn-down): gallery + draft-export literals migrated off
     // their components so the ratchet keeps shrinking toward zero.
     reportSendFail: 'Report could not be sent.',
     galleryLoadFail: 'The Gallery could not be loaded.',
-    signInToVote:   'Sign in to like.',
     voteSaveFail:   'Your like could not be saved.',
     // WORDS 2, group B2 (the owner's sheet of 2026-12-21): the Gallery comments' failures, routed through the register.
     commentsLoadFail:  'Comments did not load. Try again.',
@@ -1161,30 +1142,30 @@ export const en = Object.freeze({
     // door stays open. Detail still goes to console; the user reads house voice.
     dossierSection:      'This section of the dossier did not load.',
     exportFail:          '{kind} export failed: {detail}',
-    libraryLoadFail:     'The Library could not be loaded. Check your connection, then reload.',
+    libraryLoadFail:     'The Library did not load. Check your connection, then reload the page.',
     reactivateNeedsSlot: 'You have 3 active settlements, the limit. Delete one, then reactivate this one.',
     reactivateSlotsFull: 'You have 3 active settlements, the limit. Delete one, then try again.',
-    reactivateFail:      'That settlement could not be reactivated. Try again.',
-    persistFail:         'That change could not be saved. The Library is back as it was.',
-    libraryPdfFail:      'The PDF could not be made. Try again.',
-    worldBookFail:       'The world book could not be made. Try again.',
-    feedbackSendFail:    'Message not sent. Try again.', // CURES AFTER 1 (L27): FeedbackWidget's line, its words unchanged
+    reactivateFail:      'That settlement was not reactivated. Try again.',
+    persistFail:         'That change was not saved. The Library is back as it was.',
+    libraryPdfFail:      'The PDF was not made. Try again.',
+    worldBookFail:       'The world book was not made. Try again.',
+    feedbackSendFail:    'The message was not sent. Try again.',
     shareCanonFirst:     '{action} before sharing this dossier publicly.',
     publishBlocked:      'Can’t share yet: {count} consistency {issues} to resolve: {details}',
-    mapPlaceFail:        'That placement could not be saved. Try once more.',
-    mapLoadFail:         'The map could not be loaded. Try once more.',
+    mapPlaceFail:        'That placement could not be saved. Try again.',
+    mapLoadFail:         'The map did not load. Try again.',
     mapNotReady:         'The map is not ready yet. Give it a moment, then try again.',
-    mapSaveFail:         'The map could not be saved. Try once more.',
-    mapRegenFail:        'The map could not be regenerated. Try once more.',
-    mapRender:           'The map could not be displayed.',
+    mapSaveFail:         'The map could not be saved. Try again.',
+    mapRegenFail:        'The map could not be regenerated. Try again.',
+    mapRender:           'The map could not be shown.',
     importTooLarge:      'That file is too large to import.',
     importUnreadable:    'That file could not be read. Download a fresh export and import it.',
     importReconcileFail: 'That file could not be compared with this campaign. Choose another file.',
     importUnsupported:   'That file is not an export file. Choose another file.',
     importDecisionsOpen: 'Make a choice for every settlement before previewing.',
-    importApplyFail:     'The changes could not be applied. Try again.',
-    importCommandFail:   'The changes stopped before they could be confirmed.',
-    importRecoveryFail:  'Your choices could not be saved as a file.',
+    importApplyFail:     'The changes were not applied. Try again.',
+    importCommandFail:   'The import did not finish. Check your Library before you try again.',
+    importRecoveryFail:  'Your choices were not saved as a file. Try again.',
     deleteConfirmPhrase: 'Type {phrase} to confirm.',
     seatCodeSent:        'A confirmation code was sent to your email.',
     seatSoldBack:        'Your chair has been sold back. Your payout follows.',
@@ -1196,16 +1177,16 @@ export const en = Object.freeze({
     cropPrepFail:        'Could not prepare the image for cropping.',
     cropExportFail:      'Could not export the cropped image. The source may not allow cross-origin use.',
     imageLoadFail:       'Could not load the image.',
-    previewFail:         'Preview could not be generated.',
+    previewFail:         'The preview could not be made. Try again.',
     realmAdvancingSaveLater: 'The realm is advancing. Give it a moment, then save your rules.',
-    rulesSaveFail:       'Rules could not be saved.',
-    realmContinueFail:   'The realm could not continue. Try again in a moment.',
-    resumeFail:          'The realm could not resume. Try again in a moment.',
-    proposalUpdateFail:  'That proposal could not be updated.',
-    proposalReceiptMissing: 'The realm returned without an exact terminal receipt for that proposal.',
-    canonRecoveryOpenFail: 'The recovery check could not be opened. No command was retried.',
-    worldClockStartFail: 'The world clock could not be started. Try again in a moment.',
-    namingFail:          'That name could not be saved. Try again.',
+    rulesSaveFail:       'The rules could not be saved. Try again.',
+    advanceContinueFail: 'The advance could not continue. Try again.',
+    decisionChanged:     'This decision had changed, so your answer was not recorded. Open Decisions again.',
+    answerNotRecorded:   'Your answer was not recorded. Try again.',
+    proposalReceiptMissing: 'Your answer was not confirmed. Reload the page to see what was recorded.',
+    canonRecoveryOpenFail: 'The check did not go through. Try again.',
+    worldClockStartFail: 'The realm could not be canonized. Try again.',
+    namingFail:          'That name was not saved. Try again.',
     // THE CIVILITY REFUSALS (DESIGN_PROFILE_IMAGE.md §9). Polite and
     // NON-ACCUSATORY by explicit design: no moralising, no lecture, and never an
     // echo of the matched word — checkCivility does not even return it, so no
@@ -1213,7 +1194,7 @@ export const en = Object.freeze({
     // positives are support tickets, not an appeals court. The guard rejects a
     // string, never a person, and the copy has to sound like that is true.
     civilityName:        'That name cannot be used. If this is wrong, write to Support.',
-    civilityComment:     'That comment can’t be posted. If this is wrong, write to Support.',
+    civilityComment:     'That comment cannot be posted. If this is wrong, write to Support.',
     civilityShareText:   'Some of that wording can’t be published. Think this is wrong? Feedback & support.',
     // THE PROFILE-IMAGE PIPELINE (DESIGN_PROFILE_IMAGE.md §3). Registered as a
     // burn-down correction: the identity section shipped its own failures as raw
@@ -1227,31 +1208,20 @@ export const en = Object.freeze({
     avatarRemoveSignIn:  'Sign in to change the profile image.',
     avatarRemoveFail:    'The profile image was not removed. Try again.',
     notesSaveFail:       'Those notes were not saved. Your text is still here. Try again.',
-    snapshotRestoreUnavailable: 'Snapshot restore is unavailable.',
-    snapshotRestoreFail: 'The snapshot was not restored. Try again.',
-    snapshotRecordUnavailable: 'Taking a snapshot is unavailable.',
-    snapshotRecordFail: 'That snapshot was not recorded. Nothing changed. Try again.',
-    timelineUndoBlocked: 'The latest mechanical timeline entry cannot be undone.',
-    timelineUndoUnavailable: 'No undoable timeline event is available.',
-    customContentSampleFail: 'The sample settlement could not be forged. Nothing was saved.',
-    customContentWriterSaveUnavailable: 'The immutable content writer is unavailable. Nothing was saved.',
-    customContentRevisionUnconfirmed: 'The revision was not durably confirmed, so nothing changed.',
-    customContentRevisionSaveFail: 'The revision could not be saved. Nothing changed.',
-    customContentRevisionSaveDetail: 'The revision could not be saved: {detail}',
-    customContentWriterArchiveUnavailable: 'The immutable content writer is unavailable. Nothing was archived.',
-    customContentArchiveUnconfirmed: 'The archive was not durably confirmed, so nothing changed.',
-    customContentArchiveFail: 'The definition could not be archived. Nothing changed.',
-    customContentArchiveDetail: 'The definition could not be archived: {detail}',
-    customContentArchiveInvalid: 'The archived-definition service returned an invalid response.',
-    customContentArchiveLoadFail: 'Archived definitions could not be loaded.',
-    customContentRestoreUnconfirmed: 'The definition was not restored.',
-    customContentRestoreRefreshFail: 'The restore is confirmed, but the archived list could not be refreshed.',
-    customContentRestoreFail: 'The definition could not be restored.',
-    customContentHistoryInvalid: 'The version-history service returned an invalid response.',
-    customContentHistoryLoadFail: 'Version history could not be loaded.',
-    customContentRevisionRestoreUnconfirmed: 'The forward revision was not confirmed.',
-    customContentHistoryRefreshFail: 'The new revision is confirmed, but the refreshed history could not be loaded.',
-    customContentRevisionRestoreFail: 'The forward revision could not be created.',
+    snapshotRestoreFail: 'The settlement was not restored. Try again.',
+    snapshotRecordFail: 'The snapshot was not taken. Try again.',
+    timelineUndoBlocked: 'The last event cannot be undone.',
+    timelineUndoUnavailable: 'There is nothing to undo.',
+    customContentSampleFail: 'The sample settlement could not be forged. Try again.',
+    customContentSaveFail: 'The item was not saved. Try again.',
+    customContentArchiveFail: 'The item was not archived. Try again.',
+    customContentChangeUnconfirmed: 'The change was not confirmed. Reload the page to see what was saved.',
+    customContentArchiveLoadFail: 'The archived items did not load.',
+    customContentRestoreFail: 'The item was not restored. Try again.',
+    customContentRestoreRefreshFail: 'The item is restored, but this list is not up to date. Reload the page.',
+    customContentHistoryLoadFail: 'The versions did not load.',
+    customContentVersionRestoreFail: 'The version was not restored. Try again.',
+    customContentHistoryRefreshFail: 'The version is restored, but this list is not up to date. Reload the page.',
     // CHARSET (HORIZON): what the paid surfaces can actually DRAW. Every hint is
     // a copy key the wall names, never prose the wall composes, and every one
     // speaks the product noun for the surface rather than its class token. The
@@ -1259,18 +1229,17 @@ export const en = Object.freeze({
     // folded or rewritten without a click.
     customContentCharset: {
       uncovered_codepoint: '{surfaceName} cannot print {char} (character {position}).',
-      control_character: 'Character {position} is a control code and cannot be saved in this field.',
-      bidi_override: 'Character {position} reverses reading direction and cannot be saved in this field.',
+      control_character: 'Character {position} is a hidden code, so it cannot be saved. Remove it.',
+      bidi_override: 'Character {position} turns the direction of reading, so it cannot be saved. Remove it.',
       invisible_format: 'Character {position} is invisible and would vanish when printed. Remove it, or use a plain space.',
-      malformed_encoding: 'This text carries an incomplete character and cannot be saved. Retype the affected word.',
+      malformed_encoding: 'One character is damaged, so this text cannot be saved. Type that word again.',
       length: 'This field holds {actual} characters. The limit is {max}.',
-      normalise: 'Normalize',
-      asciiPreview: 'Use ASCII preview',
+      normalise: 'Mend the letters',
       surface: {
         'web-display': 'The page',
         'dossier-pdf': 'The dossier PDF',
         'campaign-pdf': 'The campaign book',
-        'world-book': 'The World Book',
+        'world-book': 'The world book',
         foundry: 'The Foundry export',
         'json-export': 'The JSON export',
       },
@@ -1618,6 +1587,7 @@ export const en = Object.freeze({
       dismiss:  'Not now',
       busy:     'Opening checkout…',
       error:    'Checkout could not start. Try again.',
+      unread:   'Your purchases did not load. Reload the page.',
     },
     // Free account, dossier NOT saved yet. Export rights attach to a save, so the
     // honest path is to save first.

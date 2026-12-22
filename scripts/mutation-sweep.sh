@@ -2320,7 +2320,7 @@ check_caught "site-page-about each state of the Roadmap stands under the grammar
 #      tests/copy/wordsBuildC.pins.test.js must red on that row.
 #      Measured in this checkout (WORDS-BUILD C3, 2026-12-08): clean => 169 passed; planted => 1 red, 168 passed,
 #      title_matches=1; restored byte-identically => 169 passed.
-perl -0pi -e "s/    reactivateFail:      'That settlement could not be reactivated\. Try again\.',/    reactivateFail:      'That settlement could not be reactivated.',/" src/copy/en.js
+perl -0pi -e "s/    reactivateFail:      'That settlement was not reactivated\. Try again\.',/    reactivateFail:      'That settlement could not be reactivated. Try again.',/" src/copy/en.js
 check_caught "words-build-c/RULED-7 S6 the reactivation refusal says Try again" src/copy/en.js "npx vitest run tests/copy/wordsBuildC.pins.test.js --no-file-parallelism" "RULED-7 S6: src/copy/en.js"
 
 echo ""

@@ -121,6 +121,7 @@ describe('NextActionRail — the "Actions" panel census', () => {
 
 describe('ExportUnlockDialog — the export-unlock popup', () => {
   test('shows the $2.99 title + explainer only when open', () => {
+    storeRef.current = { dossierEntitlements: { 's-1': false } }; // read, and a "no" (the second pass, row 1036)
     const { rerender } = render(<ExportUnlockDialog open={false} saveId="s-1" onClose={() => {}} />);
     expect(screen.queryByText(/Unlock this settlement’s dossier PDF/i)).toBeNull();
     rerender(<ExportUnlockDialog open saveId="s-1" onClose={() => {}} />);
@@ -130,6 +131,7 @@ describe('ExportUnlockDialog — the export-unlock popup', () => {
   });
 
   test('with purchases open, Continue to checkout is live, unpilled, and starts the durable checkout', () => {
+    storeRef.current = { dossierEntitlements: { 's-1': false } }; // read, and a "no" (the second pass, row 1036)
     render(<ExportUnlockDialog open saveId="s-1" onClose={() => {}} />);
     const checkout = screen.getByRole('button', { name: 'Continue to checkout' });
     expect(checkout.disabled).toBe(false);
@@ -148,7 +150,7 @@ describe('BuyThisDossier — the unpurchased pitch is a popup, not a static capt
       isElevated: () => false,
       canExport: () => false,      // free-export gate OFF ⇒ not export-capable
       canSave: () => true,
-      dossierEntitlements: {},      // no durable right ⇒ the 'unpurchased' rung
+      dossierEntitlements: { 'save-1': false },      // read, no durable right ⇒ the 'unpurchased' rung
       refreshDossierEntitlement: () => {},
       setActiveSaveId: () => {},
     };

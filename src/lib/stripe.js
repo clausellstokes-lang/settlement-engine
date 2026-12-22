@@ -14,7 +14,7 @@
 
 import { supabase, isConfigured } from './supabase.js';
 import { getActivePacks, findPackByKey, SINGLE_DOSSIER, TIERS } from '../config/pricing.js';
-import { fetchCreditBalanceFromLedger } from './creditLedger.js';
+import { fetchCreditBalanceFromLedger, readBalanceOwner } from './creditLedger.js';
 import { track, EVENTS, Funnel } from './analytics.js';
 import { purchasesClosedError, purchasesOpen } from './launchGate.js';
 
@@ -378,13 +378,15 @@ export async function fetchProfileTier() {
 }
 
 /**
- * Fetch the user's current credit balance from the server.
+ * Fetch the user's current credit balance from the server. A FAILED READING IS NEVER A COUNT (row 1015): it throws, and the
+ * caller keeps the last count that was read. Nobody signed in is `null`.
+ * @returns {Promise<number|null>}
  */
 export async function fetchCreditBalance() {
   if (!isConfigured) return 0;
 
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return 0;
+  const user = await readBalanceOwner();
+  if (!user) return null;
 
   try {
     return await fetchCreditBalanceFromLedger();
@@ -398,11 +400,11 @@ export async function fetchCreditBalance() {
     .eq('id', user.id)
     .single();
 
-  if (error) {
+  if (error || !data) {
     console.error('Failed to fetch credits:', error);
-    return 0;
+    throw error || new Error('The credits could not be read.');
   }
-  return data?.credits || 0;
+  return data.credits || 0;
 }
 
 export { PRODUCTS };

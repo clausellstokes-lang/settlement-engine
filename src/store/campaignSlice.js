@@ -57,6 +57,7 @@ import {
   captureCampaignSession, isCurrentCampaignSession, persistCampaignState,
   deletePersistedCampaignState,
   clearCampaignSyncBookkeeping,
+  resendUnsentCampaigns,
   retryOutboxPersist,
   newCampaignId, isUuid, uuidFromLegacyId, findActiveCampaign,
 } from './campaignSliceShared.js';
@@ -435,7 +436,7 @@ export const createCampaignSlice = (set, get) => {
   /** Retry affordance: revive parked ops and re-drain, clearing the warning. */
   retryOutbox: () => {
     set(state => { state.campaignSyncError = null; });
-    return retryOutboxPersist();
+    return Promise.all([retryOutboxPersist(), resendUnsentCampaigns(get())]).then(([saves]) => saves);
   },
 
   // ── Actions ────────────────────────────────────────────────────────────────
