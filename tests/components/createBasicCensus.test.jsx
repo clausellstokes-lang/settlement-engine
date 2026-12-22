@@ -82,7 +82,8 @@ describe("Create, Basic: the census of the form's controls (36; 42 unfolded)", (
         expect(rows).toEqual(pressedRows(EXPECTED.folded.filter((r) => !isHelpRow(r))));
         act(() => unfold(container));
         const open = census(container);
-        expect(open.length).toBe(36);
+        // Row 295 of the second pass: the Torture choice is gone from under Themes (36 rows less that one).
+        expect(open.length).toBe(35);
         expect(open).toEqual(pressedRows(EXPECTED.unfolded.filter((r) => !isHelpRow(r))));
       });
     }
