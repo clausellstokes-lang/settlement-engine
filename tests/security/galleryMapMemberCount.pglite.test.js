@@ -181,6 +181,9 @@ describe('gallery maps member_count — net-current execution (pglite)', () => {
         returns public.settlements language sql stable as $$ select s $$;
       create or replace function public._reader_seat_cut(j jsonb, s public.settlements)
         returns jsonb language sql stable as $$ select j $$;
+      -- 259: the maker's words in a member's record (its own test: newWordsEveryRoad.pglite.test.js)
+      create or replace function public._own_words_placed(p jsonb, s public.settlements, c text[], r text)
+        returns jsonb language sql stable as $$ select p $$;
     `);
     // publish_map (088) is SECURITY DEFINER and calls account_is_active + a slug
     // minter; stub both. account_is_active returns true (the account-gate path is
