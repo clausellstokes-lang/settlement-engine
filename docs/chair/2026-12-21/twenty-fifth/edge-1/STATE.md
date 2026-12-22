@@ -113,6 +113,55 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - (B: 246) HELD: a number that staff set is owed once as well: service_set_credits, restated from 103, with the one settling line. One case in
   debtPaidOnce, red before it.
 
+## EVERY HELD COMMIT, IN ORDER
+- 32cecd2b66 (A, 1): the payment service's notices of one subscription, in any order
+- bc802bfa84 (A, 2; B: migration 246, applied by no seat): a returned payment takes back every credit it gave
+- 96587d5c4a (A, 3; C): a notice goes to the account its subscription names; one account, one customer
+- 13931ae56d (C, 4): an account opens thirty payment pages an hour
+- a98fc41d1f (A, 5): a one-time payment and its return, in either order, leave the account the same
+- e8adb48b73 (C, 6): one payment's token carries one settlement
+- bf8db476ae (C, 7): a plan is bought once
+- 79c04ed51b (C, 8): a closed or banned account is made no customer
+- a78535dee9 (C, 9): a session that is not the caller's is answered with nothing of it
+- f4c638e217 (A, 1, more): a resumption is done whole, the tier written last
+- 98feea4e10 (A, 2, more): a case, a reload's grant asked by another payment's key takes nothing
+- cd27cc3dcd (A, 1, more): two notices at the same moment end as the subscription stands
+- 53affffa98 (A, 3, more): a read that fails is never taken for none
+- 4c8f470ceb (A, 2, more; B: migration 246): a returned bill takes back its own month's credits
+- 1c07ca7da0 (C, 7, more): older pages for a plan are ended before a new one is made
+- be324fb05b (C, 7, more): a plan that stands opens the billing page
+- 84a644c169 (A): the notices' version is the calls' own
+- 880e143775 (C): a purchase for a saved settlement needs its account's session
+- 20dd6d6c22 (A): an account switched off names no ended plan and no ended customer
+- 7375e531ca (A): a reload that wants the person's word waits for it
+- 841aba27b0 (A): a purchase without an account has its row
+- e7973c2dd5 (A): a refund settled later names its account
+- da3713e817 (A): the purchase list tells the day of the payment
+- 107063ef41 (A): a bill of no plan and no account moves nothing
+- 762eadfefa (A): a closed account's reward makes no customer
+- b64ae54897 (C): a settlement of up to 1024 KiB is sold
+- f96d182071 (C, 6, more): a token that was paid with takes no settlement any more
+- 441789622e (A, B: migration 246, C, 6, more): a paid token's row is its mark, and stays
+- e39041ffaa (C, 7, more): the payment service is the judge of a plan that stands
+- ffdf033e91 (B: migration 246): what an account owes is paid once
+- 42aa384867 (A, C): cases for what comes between, and for a read or a write refused then
+- 7268089438 (A): a correction is written in the name of staff whose account stands
+- 31fe76e381 (B: migration 246): what staff take is owed once
+- 4dbc22542c (B: migration 246): an attempt left open does not end the reloads
+- 157a3e72b6 (C): a purchase for a saved settlement that sends no session is refused
+- bcf341d9d1 (B: migration 246): a returned reload switches the account's reload off
+- b260e3d53d (A, B: migration 246): a redeem code's credits are given once, and are not lost
+- db42651add (A): a plan paused before its purchase is heard freezes with its whole window
+- 6cdbf39f87 (A): a bank's question takes nothing
+- 6fdd9f52db (A): a case, an older pause while the plan is past due
+- 6786f9f8fa (A): a voucher that could not be written is written when the notice comes again
+- 8a8a9d2681 (A): a plan whose purchase was never heard is taken up by the account it names
+- 2f66edce37 (C): a customer is taken away only where the account names another or none
+- 6473225bd9 (C): one open page for one saved settlement's PDF
+- 14bdb030ba (C): a code rides the page that is handed out, or the buyer is told
+- 0b07e24626 (C): a payment on its way is told from an abandoned page
+- 9cbeb5543c (B: migration 246): what staff set is owed once
+
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
 - A hole in the migrations' count: 243 to 245 are other seats'; it closes at the join.
@@ -147,6 +196,7 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   setting, one subscription a customer, stands on the launch list all the same.
 
 ## NOT BUILT
+- Left: nothing of the second chair's last list. What a reader finds comes next.
 - The purchase list's row for a subscription that was already over when its checkout was heard: not written, as before.
 - An account paused before this ships, with no id recorded: purchases have never been open, so none can stand.
 
