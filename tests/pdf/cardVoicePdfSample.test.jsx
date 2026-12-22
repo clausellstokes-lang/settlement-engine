@@ -19,6 +19,7 @@
  * inputs.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { withHistoryShown } from '../../src/domain/display/historyShown.js';
 
 const renderedElements = [];
 vi.mock('@react-pdf/renderer', async (importOriginal) => {
@@ -76,7 +77,7 @@ describe('the PDF prints the screen\'s quotes on every town of the owner\'s samp
       try {
         const settType = seed.split('-')[1];
         const s = pipe.generateSettlementPipeline(dens.birthConfig({ ...extra, settType }), null, { seed, customContent: {} });
-        const screen = Object.fromEntries([...voicePlanOf(s, { audience: 'owner' }).quotes.values()].filter((q) => !q.liar)
+        const screen = Object.fromEntries([...voicePlanOf(withHistoryShown(s), { audience: 'owner' }).quotes.values()].filter((q) => !q.liar) // RE-AIMED (row 665): the page's voices read the history as it is shown
           .map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role }]));
         renderedElements.length = 0;
         await generateSettlementPDF(s);

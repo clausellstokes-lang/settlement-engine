@@ -63,8 +63,8 @@ const text = (seed, where) => {
 
 // [id, seed, surface, must NOT print, what prints instead (null: the slot is silent by design)]
 const NOT = [
-  ['05842', 'r2s-succession_void-thorp-1', 'economics', /Black market capture/, null], // capture under 3: the tab prints no Shadow Economy block
-  ['05842/c', 'r2r-city-4', 'economics', /Black market capture/, /CRIMINAL SUPPLY CHAINS/],
+  ['05842', 'r2s-succession_void-thorp-1', 'economics', /of trade unrecorded/, null], // capture under 3: the tab prints no Shadow Economy block
+  ['05842/c', 'r2r-city-4', 'economics', /of trade unrecorded/, /CRIMINAL SUPPLY CHAINS/],
   ['32399', 'r2r-thorp-58', 'economics', /luxury goods/, null], // a thorp trades in no luxury goods; the tab prints no such need
   ['32248', 'r2s-under_siege-town-2', 'overview', /imports cover/, /Deficit: /], // the siege brings nothing in: the tab's row
   ['07849', 'r2s-succession_void-thorp-1', 'defense', /Defense relies on armed citizens\./, /No organized force\. Defense relies on individual armed citizens\./],
@@ -92,7 +92,7 @@ const SURFACE_PRINTS = /** @type {Record<string, string>} */ ({
 });
 // [seed, surface, must still print]
 const KEEP = [
-  ['r2r-city-0', 'economics', /Black market capture: \d+% of economy/],
+  ['r2r-city-0', 'economics', /\d+% of trade unrecorded/],
   ['r2r-city-0', 'economics', /CRITICAL DEPENDENCIES/],
   ['r2r-city-4', 'economics', /CRIMINAL SUPPLY CHAINS/], // capture under 3: no capture line, the record's criminal chains still print
   ['r2r-city-0', 'overview', /The criminals outmatch those who keep order\.|keep order (clearly|roughly)/],

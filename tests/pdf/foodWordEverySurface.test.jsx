@@ -81,7 +81,7 @@ const disagreements = (town) => {
   const vm = buildViewModel({ settlement: town });
   const id = leaves(IdentityDailyLife({ settlement: town, narrativeMode: false, vm, stateProse: null }));
   const at = id.indexOf('Food'); const idWord = at >= 0 ? String(id[at + 1]).trim() : null;
-  if (idWord !== want.label) out.push(`pdf identity: ${idWord} / ${want.label}`);
+  if (idWord !== statusCase(want.label)) out.push(`pdf identity: ${idWord} / ${statusCase(want.label)}`); // RE-AIMED (row 706): in the case the page prints
   const tonight = leaves(TonightAtTheTable({ settlement: town, narrativeMode: false })).join(' ');
   if (!tonight.includes(`${want.label}.`)) out.push(`pdf tonight: no "${want.label}."`);
   const md = buildJournalPages(vm, { settlement: town }).map((p) => String(p.markdown || '')).join('\n');
