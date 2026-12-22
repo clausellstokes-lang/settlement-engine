@@ -11,15 +11,13 @@ import { crisisChoices } from '../../domain/townEdit/crisisChoices.js';
 import { goodChoices } from '../../domain/townEdit/goodFit.js';
 import { importChoices } from '../../domain/townEdit/houseGoods.js';
 import { importFit } from '../../domain/townEdit/importFit.js';
-import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
 import { holdsCustomContent } from '../../domain/townEdit/houseWorking.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
-import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { institutionDescShown } from '../../domain/display/institutionDescShown.js';
 import { slugify } from '../../kernel/slugify.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES, reasonSentence, takesInSentence, crisisReasonSentence, goodReasonSentence, goodFactSentence, importReasonSentence, importFactSentence } from '../../copy/townFit.js';
-import { TOWN_PAGE_WORDS as W, partPage, exportLine, importLine, leftPlace, refusalLine, mayStopLine, goneAlready } from '../../copy/townPages.js';
+import { TOWN_PAGE_WORDS as W, exportLine, importLine, refusalLine, mayStopLine, goneAlready } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
@@ -30,14 +28,13 @@ import TownRumoursPage from './TownRumoursPage.jsx'; // RUMOURS EDIT 1
 import { institutionGroups, goodGroups, oneRun, saidOnce } from './addingGroups.js';
 import { Names, Told, RedKey } from './AddingNames.jsx';
 import { useTeller } from './useTeller.js';
-import { orderByName } from '../../design/organic/lookOrder.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { useChosenSteps, tellTogether } from './useChosenSteps.js';
 import { rankAddingRows, servicesOfInstitution, isHeldRow } from './addingSearch.js';
-import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 import { institutionFit } from '../../domain/townEdit/institutionFit.js';
 import { heldEntries, heldTold } from './heldNames.js'; // REMOVING 1
 import WhatChanges, { ToldPart, toldOf } from './WhatChanges.jsx';
+import { aToZ, crisisName, instName, summary } from './changeSummary.js';
 
 /**
  * townPages/TownAddingPage.jsx: AN ADDING PAGE OF EDIT MODE (TOWN PAGES 1; the town chair's seating message of 2026-12-19).
@@ -64,14 +61,7 @@ import WhatChanges, { ToldPart, toldOf } from './WhatChanges.jsx';
 
 const SIZES = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 const sizeWord = (id) => SIZE_LABEL[/** @type {keyof typeof SIZE_LABEL} */ (id)] || id;
-/** A run of printed words A to Z. @param {string[]} words */
-const aToZ = (words) => orderByName(words, (w) => w);
 const cap = (w) => String(w || '').charAt(0).toUpperCase() + String(w || '').slice(1);
-/** An institution's name as the dossier prints it for this town (the label seam read through the door). */
-const instName = (name, town) => institutionDisplayNameShownIn(String(name || ''), town) || String(name || '');
-/** A crisis's name as the Compendium prints it (TOWN PAGES 3). @param {string} type */
-// (T6, STEP 5) a crisis's name in sentence case, as the page's other labels; the stored label is not changed
-const crisisName = (type) => crisisNamePrinted(String(STRESS_TYPE_MAP[/** @type {keyof typeof STRESS_TYPE_MAP} */ (type)]?.label || type || ''));
 /** The store's own reader and writer, as the working copy takes them (immer drafts). */
 const get = () => useStore.getState();
 const set = (fn) => useStore.setState(fn);
@@ -108,64 +98,7 @@ function factRows(choice) {
   ].filter(([, value]) => value));
 }
 
-/**
- * The door's delta and left, as the page prints them: what is added, changed and removed, by the name the dossier prints,
- * and what is left as it was; each list A to Z as printed. A part of the record is named by the dossier page that shows it.
- * @param {{ delta: any[], left: any[] }} step @param {any} before the town before @param {any} after the town after
- */
-export function summary(step, before, after) {
-  const personName = (id) => {
-    const find = (town) => (Array.isArray(town?.npcs) ? town.npcs : []).find((p) => p && String(p.id) === String(id));
-    return (find(after) || find(before))?.name || null;
-  };
-  const named = (thing) => {
-    switch (thing?.kind) {
-      case 'institution': return instName(thing.name, after || before);
-      case 'power': return thing.name;
-      case 'person': return personName(thing.id);
-      case 'export': return exportLine(String(goodNamePrinted(thing.label)));
-      case 'import': return importLine(String(goodNamePrinted(thing.label)));
-      case 'crisis': return crisisName(thing.type);
-      case 'part': return partPage(thing.name);
-      case 'tie': return null;
-      default: return thing?.name || thing?.label || null;
-    }
-  };
-  // "CHANGED" NAMES PAGES (the twenty-third chair, 09:22 UTC): a changed person, institution, power, good or crisis is named by
-  // the label of the page that shows it, never by its own name; an added or removed one keeps its own name.
-  const pageOf = (thing) => {
-    switch (thing?.kind) {
-      case 'person': return 'NPCs';
-      case 'institution': return partPage('institutions');
-      case 'power': return partPage('powerStructure');
-      case 'export': case 'import': return partPage('economicState');
-      case 'crisis': return partPage('stress');
-      default: return named(thing);
-    }
-  };
-  const lists = { add: [], change: [], remove: [] };
-  let ties = false;
-  for (const line of step.delta) {
-    if (line.thing?.kind === 'tie') { ties = true; continue; }
-    const changed = line.thing?.kind === 'part' || line.op === 'change';
-    const words = changed ? pageOf(line.thing) : named(line.thing);
-    const list = lists[changed ? 'change' : line.op];
-    if (words && list && !list.includes(words)) list.push(words);
-  }
-  if (ties && !lists.change.includes('NPCs')) lists.change.push('NPCs');
-  const town = after?.name || before?.name || '';
-  const left = [];
-  /** @type {string[]} */
-  const warn = [];
-  for (const line of step.left) {
-    const place = leftPlace(line.cause, named(line.thing) || '', town, typeof line.where === 'string' ? line.where : '');
-    if (!place) continue;
-    if ('warn' in place) { if (!warn.includes(place.warn)) warn.push(place.warn); continue; }
-    if ('changed' in place) { if (!lists.change.includes(place.changed)) lists.change.push(place.changed); continue; }
-    if (!left.includes(place.left)) left.push(place.left);
-  }
-  return { added: aToZ(lists.add), changed: aToZ(lists.change.filter((w) => !lists.add.includes(w) && !lists.remove.includes(w))), removed: aToZ(lists.remove), left: aToZ(left), warn };
-}
+export { summary };
 
 /** The names pressed, as the column names them, A to Z: a good with its side, since both sides are one Save. @param {any[]} pressed @param {Map<string, any>} entryOf @param {boolean} held */
 const pressedNames = (pressed, entryOf, held) => aToZ(pressed.map((c) => entryOf.get(c.key)).filter((e) => e && !!e.held === held)

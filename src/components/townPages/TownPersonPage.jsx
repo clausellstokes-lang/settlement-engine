@@ -329,10 +329,12 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const address = card ? cardPartAddress('npc', card) : null;
   // THE CARD'S ONE FIELD the quill opened (the kit's own list of the person's fields; its words printed only by the kit's page)
   const field = card && address && base ? partFields(base, address)[0] || null : null;
-  const engine = useMemo(() => (card && shownTown ? {
-    standing: personOf(card, { page: shownTown, town: shownTown, reader: false, placeNames: null, canAuthorNpc: false, editMode: false }).standingWords || '',
-    title: typeof card.title === 'string' ? card.title : '',
-  } : null), [card, shownTown]);
+  // both as the person's own card prints them: a ruler by the ruler's title, anyone else by their role; each begins with a capital
+  const engine = useMemo(() => {
+    if (!card || !shownTown) return null;
+    const own = personOf(card, { page: shownTown, town: shownTown, reader: false, placeNames: null, canAuthorNpc: false, editMode: false });
+    return { standing: cap(own.standingWords || ''), title: cap(own.titled || own.nativeRole || (typeof card.title === 'string' ? card.title : '')) };
+  }, [card, shownTown]);
   const off = working || !!aside; // while "Delete" stands at "Yes" the rest of the page rests
 
   /** A part's line: on paper, no box; named by its heading; Enter or leaving it writes its words. */
