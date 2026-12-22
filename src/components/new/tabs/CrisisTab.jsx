@@ -32,6 +32,7 @@
  * criminal mark stays on the tab itself in the index of tabs. Every read is the read the old tab made, through the same
  * helpers, in the same order, and every word is the old tab's; the old test ids are kept.
  */
+import { MentionText } from '../../ProseParagraph.jsx';
 import CardVoice from '../../primitives/CardVoice.jsx';
 import { crisisCardId } from '../../../domain/voices/cardIds.js';
 import { useMemo, useState } from 'react';
@@ -178,14 +179,14 @@ export function CrisisSection({ section, canAuthor = false, roster = [], settlem
 
       {section.seeFirst.length > 0 && <GroupLabel>{CRISIS_PAGE_COPY.seeFirst}</GroupLabel>}
       {section.seeFirst.map((f) => (
-        <p key={f.id} data-testid="crisis-see-first" className="lk-entry__line"><span className="lk-entry__label">{labelWords(f.label)}</span>{' '}{f.text}</p>
+        <p key={f.id} data-testid="crisis-see-first" className="lk-entry__line"><span className="lk-entry__label">{labelWords(f.label)}</span>{' '}<MentionText text={f.text} /></p>
       ))}
 
       {section.ifNothingIsDone && <GroupLabel>{CRISIS_PAGE_COPY.ifNothing}</GroupLabel>}
-      {section.ifNothingIsDone && <p data-testid="crisis-if-nothing" className="lk-crisis-prose">{section.ifNothingIsDone}</p>}
+      {section.ifNothingIsDone && <p data-testid="crisis-if-nothing" className="lk-crisis-prose"><MentionText text={section.ifNothingIsDone} /></p>}
 
       {section.hook && <GroupLabel>{CRISIS_PAGE_COPY.hook}</GroupLabel>}
-      {section.hook && <p data-testid="crisis-hook" className="lk-crisis-prose lk-i">{section.hook}</p>}
+      {section.hook && <p data-testid="crisis-hook" className="lk-crisis-prose lk-i"><MentionText text={section.hook} /></p>}
     </section>
   );
 }
